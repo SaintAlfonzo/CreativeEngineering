@@ -46,7 +46,16 @@ DF33 to DF35 answered 2026-12-10 (section 4.23 of the plan). Since then, from th
 - **DF44** Create: Dreams & Desires' own rose wood (13 blocks, about 410 states) is not cut in this pass
   (`performance-and-server #42`). Its Registrate entries are read again later (sliding door block entity,
   strippables, folding door model, recipes, tags), so it is a separate mixin set with its own boot test. Default:
-  left registered until that build (perf.md 11.4, "Not built yet").
+  left registered until that build. That build is `performance-and-server #44` (DF45, perf.md 11.4).
+- **DF45** Where Create: Dreams & Desires rose wood goes, and how far the cut reaches (`performance-and-server #44`,
+  perf.md 11.4). Default built: the cut also takes the Steam 'n' Rails rose tracks (228 states; Railways would otherwise
+  register them with no slab), and the rose ids other mods build from the wood type vanish with it. Saves swap each
+  to the oak twin the pack already merged rose into (`removed_woods.js`, recipes_wood.md 2.6): vanilla oak blocks (the
+  sliding door to the oak door: its block entity holds no items), Railways oak tracks, Supplementaries oak signs, oak
+  bark. The Every Compat items follow DF42 (Vinery cherry, the drawer to Quark azalea), and Supplementaries Squared's
+  shelf goes to its Vinery cherry shelf. None of these blocks is placed in `Workspace`. Alt: Vinery cherry for the D&D
+  blocks too (DF42's color rule), or D&D smoked for the door (keeps the sliding door); edit `MOD_CUTS` in
+  `tools/gen_block_cuts.py` and rerun.
 
 ## For you to do
 

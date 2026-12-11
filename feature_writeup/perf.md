@@ -1312,7 +1312,7 @@ client JFR of the next real launch would confirm them (`tools/perf/eval/eval_cli
 Worldgen and runtime: section 10 (options 1-4 of 10.7 built, Distant Horizons decision open in TODO
 `pack/server #11`).
 
-### 11.4 Every Compat block cut (built 2026-12-11, TODO `performance-and-server #42`, decision DF11)
+### 11.4 Every Compat block cut (built 2026-12-11, TODO `performance-and-server #42`, decision DF11) and D&D rose wood (`#44`)
 
 The owner marked 613 Every Compat blocks cut in [block_state_cut_list.csv](block_state_cut_list.csv) (marks
 2026-12-09, [block_state_cut_list.md](block_state_cut_list.md) "Owner marks"). These are all the furniture and decor of
@@ -1359,12 +1359,45 @@ dump (not hand-edited): the physics family tags (`required: false` entries, `ite
 silk-touch list (`gen_silk_touch_blocks.py`) and `jei_world/stripping/generated.json`. The JEI world tab skips ids that
 are not registered.
 
-Not built yet: Create: Dreams & Desires' own 13 rose wood blocks (about 410 states, owner: rose removed entirely). D&D
-builds them in `WoodEntry.create` (Registrate). `DesiresWoodType.ROSE` is read again later by the sliding door block
-entity's valid blocks, `regStrippables` (`entry.log.get()` at common setup), the folding door partial model and
-`CuttingRecipeGen`. The jar's own tags, recipes and loot also name the blocks. A cut there needs a registration
-mixin, guards on those reads, a tag loader filter (the 11.3 crash cause) and swaps. Once D&D rose planks are gone,
-Moonlight finds no rose wood type, so Every Compat's rose sets would vanish on their own (they are cut here already).
+Create: Dreams & Desires rose wood (built 2026-12-11, TODO `performance-and-server #44`, decision DF45): its own 13
+blocks (541 real states: planks 1, slab 6, stairs 80, four logs and woods 12, fence 32, fence gate 64, pressure plate
+2, button 24, trapdoor 64, sliding door 256), the Steam 'n' Rails rose tracks built on it (standard, wide and narrow, 76
+states each, 228) and their 3 incomplete items, and the ids other mods build from the rose wood type: Supplementaries
+hanging sign and sign post, Supplementaries Squared item shelf, Immersive Weathering bark, and the 5 Handcrafted items of
+Every Compat whose blocks #42 already cut. That is 769 states, plus the hanging sign and shelf blocks. D&D has no
+switch; Creative Common:
+- `DesiresWoodCutMixin` (on `WoodEntry.create`, HEAD) answers a cut wood with the mod's own `WoodTypes.NA` entry, which
+  registers nothing and leaves every field null. The wood is cut when `create_dd:<wood>_planks` is in the list.
+- `DesiresWoodTypeCutMixin` guards the two runtime readers of those fields: the sliding door block entity type's valid
+  blocks (class init; a null supplier would throw when the type is built) and `regStrippables(entry)` at common setup
+  (`entry.log.get()`). Not guarded because they never run in a game: `CuttingRecipeGen` (data generation only) and the
+  folding door partial model, which only names a model file in the jar.
+- `RailwaysDesiresTrackCutMixin` takes the cut wood out of Steam 'n' Rails' D&D track list
+  (`DreamsAndDesiresTrackCompat.register`). Without it Railways registers the rose tracks anyway: its
+  `shouldRegisterMissing` is true while D&D is loaded, with a missing slab as the sleeper.
+- With the rose planks gone, Moonlight finds no rose wood type, so the Every Compat, Supplementaries, Supplementaries
+  Squared and Immersive Weathering rose ids vanish without a mixin of their own.
+- `TagLoaderBlockCutsMixin` removes the listed ids from every loaded tag file before the tags are built. D&D names its
+  rose wood in about fifty vanilla, Forge and Create tags, and Railways its tracks in `create:tracks`,
+  `create:girdable_tracks`, `minecraft:mineable/pickaxe` and two relocation tags. A required entry that names an
+  unregistered id would drop the whole tag (the 11.3 crash cause).
+- `JsonReloadBlockCutsMixin` (on `SimpleJsonResourceReloadListener.prepare`, RETURN) leaves out every recipe that names a
+  listed id and the block loot table of every listed block, before vanilla or KubeJS parse them: 18 recipes (15 D&D, 3
+  Railways track assemblies) and 16 block loot tables in the current jars. Without it they would fail to parse, or,
+  once the swap aliases are in, turn into copies of the oak recipes.
+- The list is `creativecommon/mod_block_cuts.csv` in the jar (28 ids), the swaps
+  `data/creativecommon/swaps/mod_block_cuts.json`. Both come from the `MOD_CUTS` table in `tools/gen_block_cuts.py`,
+  which also checks every survivor against the item dumps (check_all `block_cuts`). The mixins are gated on
+  `create_dd` `[1.2c.Beta Mid-Dev,1.3)` and `railways` `[1.6.6+forge-mc1.19.2,1.7)`. Compiling needs the Steam 'n' Rails
+  jar in `development/creativeCommon/libs/`.
+- Survivors (DF45): the oak twins the pack already merged rose into (`removed_woods.js`, recipes_wood.md 2.6): D&D
+  blocks to vanilla oak (the sliding door to `minecraft:oak_door`), tracks to Railways' oak tracks, the sign and hanging
+  sign to Supplementaries oak and the bark to oak bark. The Every Compat items follow DF42 (Vinery cherry, the drawer to
+  Quark azalea), and the shelf goes to Supplementaries Squared's Vinery cherry shelf, the same block kind.
+- `Workspace` census (`block_census.py`, all three dimensions, all statuses): none of the 18 rose block ids is placed.
+- Catalogs: the 28 ids' `item_dict.js` keys and the `removedWoods.rose` group are gone. The rose tracks left
+  `global.removedWoodTracks`. The other groups also lost 162 pairs whose keys #42 had removed: undefined keys made
+  `NCH.remove` refuse the whole purge in `server_scripts/wood/removed_woods.js`.
 
 Tests:
 - [x] **PF-41 Cut list and swaps headless:** `python3 tools/gen_block_cuts.py --check` (check_all `block_cuts`): 613
@@ -1387,6 +1420,34 @@ Tests:
 - [ ] **PF-45 Client look:** on a client of that copy -> the swapped chests, drawers, cabinet and ladders render with
   their textures (no purple-black), the chests open, and JEI lists no Every Compat item of the cut woods (search
   `rose_`, `dreamwood_`, `river_`).
+- [x] **PF-120 Rose cut list headless:** `python3 tools/gen_block_cuts.py --check` -> "other mods: 28 ids, 28
+  survivors", every survivor in the item dumps. A javac harness on the built classes: `BlockCuts` cuts D&D Rose and the
+  rose tracks and keeps Smoked, Rubber and Spirit, and the `create_dd:rose_logs` tag is not listed. Creative Common
+  builds (2026-12-11).
+- [ ] **PF-121 Rose boot clean:** server boot with the new Creative Common -> the log has `[block cuts] 28 block and item
+  ids of cut woods of other mods listed`, `[block cuts] Create: Dreams & Desires Rose wood left out`, `[block cuts] 18
+  recipes of cut woods left out` and `[block cuts] 16 block loot tables of cut woods left out`. No mixin apply error for
+  the three D&D and Railways mixins, no `[creativecommon]` skip warning for `create_dd` or `railways`, no `Couldn't load
+  tag` and no recipe or loot parse error naming `create_dd:` or `railways:`. Railways logs `Registering tracks for
+  Dreams and Desires` once. `[removedWoods] 3 woods merged into oak`, no `[itemMerges] ... already merged` line, and
+  the `removed_woods.js` recipe purge raises no `remove refused`. `/reload` repeats the two "left out" lines and no
+  error.
+- [ ] **PF-122 Rose ids gone:** `/give @p create_dd:rose_planks`, `create_dd:rose_door`,
+  `railways:track_create_dd_rose` and `supplementaries:create_dd/hanging_sign_rose` fail with an unknown item.
+  `/give @p create_dd:smoked_door` and `railways:track_create_dd_smoked` work. A smoked sliding door placed and opened
+  slides (its block entity loads), a stripped smoked log comes from axing a smoked log, and an oak or smoked plank still
+  mines faster with an axe (`minecraft:mineable/axe` intact). JEI search `rose` shows no rose wood, track, sign, shelf or
+  bark.
+- [ ] **PF-123 Rose swap:** on a copy of `saves/Workspace` (never the original) with the old jar, fill a chest with
+  `/item replace block <chest> container.N with ...` (not through the inventory: the pack's merge turns rose items in
+  a player's inventory into oak): a rose plank, rose sliding door, rose track and rose hanging sign. Then load the copy
+  with the new jar -> the chest holds
+  oak planks, an oak door, an oak track and a Supplementaries oak hanging sign, and the log's `[swaps]` lines name no
+  `survivor is not registered`.
+- [ ] **PF-124 Rose state count:** with `[debug.block_state_sync] enabled=true`, sum `logs/cdev_block_state_ranges_server.txt`
+  for the old and new Creative Common (PF-43's two boots can serve) -> no `create_dd:*rose*` or
+  `railways:track_create_dd_rose*` row; record the drop here (expected about 770 more states than the Every Compat cut
+  alone).
 
 ## 12. Overall measurement, 2026-10-27 night (all changes together)
 

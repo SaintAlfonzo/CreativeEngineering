@@ -13972,8 +13972,7 @@ i.pineapple_sapling          = 'fruitsdelight:pineapple_sapling';
 i.pineapple_slice            = 'fruitsdelight:pineapple_slice';
 i.wild_pineapple             = 'fruitsdelight:wild_pineapple';
 
-// ===== immersive_weathering (22) =====
-i.create_dd_rose_bark                = 'immersive_weathering:create_dd/rose_bark';
+// ===== immersive_weathering (21) =====
 i.create_dd_rubber_bark              = 'immersive_weathering:create_dd/rubber_bark';
 i.create_dd_smoked_bark              = 'immersive_weathering:create_dd/smoked_bark';
 i.create_dd_spirit_bark              = 'immersive_weathering:create_dd/spirit_bark';
@@ -14612,27 +14611,7 @@ i.item_shelf_river                 = 'suppsquared:upgrade_aquatic/item_shelf_riv
 
 // ===== removed woods  -  Create: Dreams & Desires rose, rubber, spirit; 246 new (no tree, sapling or recipe makes a
 // log) =====
-i.cdd_rose_button                          = 'create_dd:rose_button';
-i.cdd_rose_door                            = 'create_dd:rose_door';
-i.cdd_rose_fence                           = 'create_dd:rose_fence';
-i.cdd_rose_fence_gate                      = 'create_dd:rose_fence_gate';
-i.cdd_rose_log                             = 'create_dd:rose_log';
-i.cdd_rose_planks                          = 'create_dd:rose_planks';
-i.cdd_rose_pressure_plate                  = 'create_dd:rose_pressure_plate';
-i.cdd_rose_slab                            = 'create_dd:rose_slab';
-i.cdd_rose_stairs                          = 'create_dd:rose_stairs';
-i.cdd_rose_trapdoor                        = 'create_dd:rose_trapdoor';
-i.cdd_rose_wood                            = 'create_dd:rose_wood';
-i.cdd_stripped_rose_log                    = 'create_dd:stripped_rose_log';
-i.cdd_stripped_rose_wood                   = 'create_dd:stripped_rose_wood';
-i.rose_board                               = 'everycomp:hc/create_dd/rose_board';
-i.rose_counter                             = 'everycomp:hc/create_dd/rose_counter';
-i.rose_cupboard                            = 'everycomp:hc/create_dd/rose_cupboard';
-i.everycomp_rose_drawer                    = 'everycomp:hc/create_dd/rose_drawer';
-i.everycomp_rose_shelf                     = 'everycomp:hc/create_dd/rose_shelf';
-i.hanging_sign_rose                        = 'supplementaries:create_dd/hanging_sign_rose';
-i.sign_post_rose                           = 'supplementaries:create_dd/sign_post_rose';
-i.item_shelf_rose                          = 'suppsquared:create_dd/item_shelf_rose';
+// Rose is cut whole (performance-and-server #44, perf.md 11.4): its ids never register, so they have no keys.
 i.cdd_rubber_button                        = 'create_dd:rubber_button';
 i.cdd_rubber_door                          = 'create_dd:rubber_door';
 i.cdd_rubber_fence                         = 'create_dd:rubber_fence';
@@ -14675,12 +14654,6 @@ i.everycomp_spirit_shelf                   = 'everycomp:hc/create_dd/spirit_shel
 i.hanging_sign_spirit                      = 'supplementaries:create_dd/hanging_sign_spirit';
 i.sign_post_spirit                         = 'supplementaries:create_dd/sign_post_spirit';
 i.item_shelf_spirit                        = 'suppsquared:create_dd/item_shelf_spirit';
-i.track_create_dd_rose                     = 'railways:track_create_dd_rose';
-i.track_create_dd_rose_narrow              = 'railways:track_create_dd_rose_narrow';
-i.track_create_dd_rose_wide                = 'railways:track_create_dd_rose_wide';
-i.track_incomplete_create_dd_rose          = 'railways:track_incomplete_create_dd_rose';
-i.track_incomplete_create_dd_rose_narrow   = 'railways:track_incomplete_create_dd_rose_narrow';
-i.track_incomplete_create_dd_rose_wide     = 'railways:track_incomplete_create_dd_rose_wide';
 i.track_create_dd_rubber                   = 'railways:track_create_dd_rubber';
 i.track_create_dd_rubber_narrow            = 'railways:track_create_dd_rubber_narrow';
 i.track_create_dd_rubber_wide              = 'railways:track_create_dd_rubber_wide';
