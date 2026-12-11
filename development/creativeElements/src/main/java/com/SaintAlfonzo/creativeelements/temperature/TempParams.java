@@ -144,8 +144,13 @@ public final class TempParams {
 	public double foodWarm = 15, foodCold = 15, foodSpicy = 30;
 	/** How long a food's temperature lasts, ticks (3 minutes). */
 	public int foodTicks = 3600;
-	/** Spicy food at burning: heat damage comes this many times as often (and stacks with fire and lava). */
-	public int spicyDamageRate = 3;
+	/**
+	 * Spicy food (CS-63, CS-118; row temperature #71): a short Spicy spell (spicyTicks) turning heat damage into burning
+	 * damage at spicyBurnFactor, and a longer Heat Immunity (heatImmunityTicks) stopping lava, fire and other heat
+	 * damage but not Spicy's burning, running together.
+	 */
+	public int spicyTicks = 600, heatImmunityTicks = 3600;
+	public double spicyBurnFactor = 2.0;
 	/** Cold Sweat body units (-100 to 100) to points, for its waterskins and foods. */
 	public double coldSweatBodyPoints = 0.5;
 

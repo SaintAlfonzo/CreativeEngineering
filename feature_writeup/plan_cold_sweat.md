@@ -1183,5 +1183,7 @@ CS-127), `biomes #23` (overlapping drifts lowered snow; wall cap to convergence;
 `temperature #37` (rerun FBB-05 first), `#43` (crevasse check), both for the next scratch wave. R2 part 1 (fourth
 agent): armor families and the target calculation, `temperature #54`, `#70`, `#67`, `#58` with `#41`, `#90` with `#59`,
 `#64`, `#50` built (readings CS-129 to CS-131). R2 part 2 (fifth agent): insulation kinds, the anvil-like sewing
-table and its JEI tab, `temperature #55`, `#56`, `#51` built (defaults CS-132 to CS-134). Next: `#57`, `#52`, `#53`,
-`#61`, `#62`, `#89`, `#71`.
+table and its JEI tab, `temperature #55`, `#56`, `#51` built (defaults CS-132 to CS-134). R2 part 3 (sixth agent):
+tooltips with `tooltipStyle` (`#57`), event-driven level effects (`#52`), the effect shown only by the pack's widget
+with its causes (`#53`), Thermoweave names (`#61`), no chameleon (`#62`), silk 6 string -> 2 (`#89`), Spicy and Heat
+Immunity (`#71`) built (defaults CS-135 to CS-137); R2 done. Next: R3 from `temperature #65`.

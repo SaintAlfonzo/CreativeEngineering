@@ -1,0 +1,153 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.creativeelements.temperature;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+import com.SaintAlfonzo.creativeelements.temperature.ClothingRules.Family;
+import com.SaintAlfonzo.creativeelements.temperature.InsulationKinds.Kind;
+import com.SaintAlfonzo.creativeelements.temperature.TempScale.Unit;
+
+/**
+ * Temperature tooltip lines (plan_cold_sweat.md section 9, CS-117; families doc cold_sweat_clothing_families.md section
+ * 5; row temperature #57) for armor, insulation and food. Two styles by the server option
+ * {@code [temperature.clothing] tooltipStyle}: exact ({@code [-12°F while warmer than 10.4°F]},
+ * {@code [6 toward 68°F]}) or simple words ({@code [lowers body temp]}). Degrees are the piece's own slot share of the
+ * family's full-set levels, one level being {@link TempParams#levelPoints} points (CS-117), shown as a difference in the
+ * player's display unit. Pure Java: the game side is {@link TempTooltip}; tested by tools/test_temperature.sh.
+ */
+public final class TempTooltips {
+
+	private TempTooltips() {}
+
+	public enum Style {
+		EXACT, SIMPLE;
+
+		public static Style of(String s) {
+			return "simple".equalsIgnoreCase(s == null ? "" : s.trim()) ? SIMPLE : EXACT;
+		}
+
+		public String id() {
+			return name().toLowerCase(Locale.ROOT);
+		}
+	}
+
+	/** One line: a lang key under {@code tooltip.creativeelements.temp.} and its arguments. */
+	public record Line(String key, List<String> args) {
+		static Line of(String key, String... args) {
+			return new Line(PREFIX + key, List.of(args));
+		}
+	}
+
+	public static final String PREFIX = "tooltip.creativeelements.temp.";
+
+	/** A piece's share of a full set: the slot's share, 25% for anything not in an armor slot. */
+	static double share(int slot, TempParams p) {
+		return slot >= 0 && slot < p.slotShares.length ? p.slotShares[slot] : 0.25;
+	}
+
+	/** A signed difference of {@code levels} temperature levels as shown: "+12°F", "-6". */
+	static String delta(double levels, Unit unit, TempParams p) {
+		// rounded on the magnitude, so -3.75 shows as -3.8 like +3.75 shows +3.8
+		String s = TempScale.formatDelta(Math.abs(levels) * p.levelPoints, unit, p);
+		return levels < 0 && s.startsWith("+") ? "-" + s.substring(1) : s;
+	}
+
+	/** An unsigned amount of {@code levels} levels as shown ("toward" lines). */
+	static String amount(double levels, Unit unit, TempParams p) {
+		String s = delta(Math.abs(levels), unit, p);
+		return s.startsWith("+") ? s.substring(1) : s;
+	}
+
+	static String at(double t, Unit unit, TempParams p) {
+		return TempScale.format(t, unit, p);
+	}
+
+	/** Lowers the body (exact: by {@code levels}, only while warmer than {@code floor}; NaN floor: always). */
+	static Line lowers(double levels, double floor, Style style, Unit unit, TempParams p) {
+		if (style == Style.SIMPLE) return Line.of("lowers");
+		if (Double.isNaN(floor)) return Line.of("flat", delta(-levels, unit, p));
+		return Line.of("while_warmer", delta(-levels, unit, p), at(floor, unit, p));
+	}
+
+	/** Raises the body (exact: by {@code levels}, only while colder than {@code cap}). */
+	static Line raises(double levels, double cap, Style style, Unit unit, TempParams p) {
+		if (style == Style.SIMPLE) return Line.of("raises");
+		if (Double.isNaN(cap)) return Line.of("flat", delta(levels, unit, p));
+		return Line.of("while_colder", delta(levels, unit, p), at(cap, unit, p));
+	}
+
+	/** Pulls the body toward comfortable's middle by {@code levels}. */
+	static Line toward(double levels, Style style, Unit unit, TempParams p) {
+		if (style == Style.SIMPLE) return Line.of("comfortable");
+		return Line.of("toward", amount(levels, unit, p), at(TempScale.comfortableCenter(p), unit, p));
+	}
+
+	/**
+	 * The lines of one armor piece in {@code family} worn in {@code slot} (0 head to 3 feet); {@code felsic}: the piece
+	 * is in the Felsic tag (a full set keeps the body from falling past chilly). PLAIN and NONE give nothing.
+	 */
+	public static List<Line> armor(Family family, int slot, boolean felsic, Style style, Unit unit, TempParams p) {
+		List<Line> out = new ArrayList<>();
+		double s = share(slot, p);
+		double[] e = p.edges;
+		switch (family) {
+			case METAL -> out.add(lowers(s * p.metalLevels, e[0], style, unit, p));
+			case DIAMOND -> out.add(lowers(s * p.diamondLevels, e[0], style, unit, p));
+			case BONE -> out.add(lowers(s * p.boneLevels, Double.NaN, style, unit, p));
+			case SHELL -> out.add(lowers(s * p.shellLevels, Double.NaN, style, unit, p));
+			case CLOTHING_WARM -> out.add(lowers(s * p.warmClothesLevels, e[1], style, unit, p));
+			case SUN_HAT -> out.add(lowers(s * p.warmClothesLevels, TempScale.comfortableCenter(p), style, unit, p));
+			case CLOTHES_CHILLY -> out.add(raises(s * p.chillyClothesLevels, e[4], style, unit, p));
+			case CLOTHING_COLD -> out.add(raises(s * p.coldClothesLevels, e[5], style, unit, p));
+			case SLIME -> out.add(style == Style.SIMPLE ? Line.of("raises")
+					: Line.of("range", delta(s * p.slimeLow, unit, p), delta(s * p.slimeHigh, unit, p), at(e[5], unit, p)));
+			case NETHERITE -> out.add(toward(s * p.netheriteLevels, style, unit, p));
+			case EPIC -> out.add(toward(s * p.epicLevels, style, unit, p));
+			case WOODEN -> out.add(style == Style.SIMPLE ? Line.of("comfortable")
+					: Line.of("toward_outside", amount(s * p.woodenLevels, unit, p),
+							at(TempScale.comfortableCenter(p), unit, p), at(e[1], unit, p), at(e[4], unit, p)));
+			case PRISMARINE -> out.add(style == Style.SIMPLE ? Line.of("water_simple")
+					: Line.of("water", TempScale.trim(Math.min(1, s * p.prismarineWater) * 100)));
+			case DRAGON -> out.add(Line.of("immune"));
+			case CARDBOARD, HATS, ELYTRA -> out.add(Line.of("none"));
+			default -> {}
+		}
+		if (felsic) out.add(style == Style.SIMPLE ? Line.of("felsic_simple") : Line.of("felsic", at(e[1], unit, p)));
+		return out;
+	}
+
+	/**
+	 * The line of one piece insulated with {@code kind} in {@code slot}: its share of the kind's set bonus toward
+	 * comfortable's middle, from below (cold insulation), above (heat) or both; dragon scales: immune.
+	 */
+	public static Line insulation(Kind kind, int slot, Style style, Unit unit, TempParams p) {
+		double lv = share(slot, p) * Math.min(kind.levels(), p.insulationMax);
+		double c = TempScale.comfortableCenter(p);
+		return switch (kind.side()) {
+			case IMMUNE -> Line.of("immune");
+			case COLD -> raises(lv, c, style, unit, p);
+			case HEAT -> lowers(lv, c, style, unit, p);
+			case BOTH -> toward(lv, style, unit, p);
+		};
+	}
+
+	/** Food lines: warm food up to comfortable's top, cold food down to its bottom, spicy on top (2.13). */
+	public static List<Line> food(boolean warm, boolean cold, boolean spicy, Style style, Unit unit, TempParams p) {
+		List<Line> out = new ArrayList<>();
+		double lv = p.levelPoints;
+		if (warm) out.add(raises(p.foodWarm / lv, p.edges[3], style, unit, p));
+		if (cold) out.add(lowers(p.foodCold / lv, p.edges[2], style, unit, p));
+		// Spicy (row temperature #71, CS-118): a short spell, then Heat Immunity running longer
+		if (spicy) out.add(style == Style.SIMPLE ? Line.of("spicy_simple")
+				: Line.of("spicy", duration(p.spicyTicks), delta(p.foodSpicy / lv, unit, p), duration(p.heatImmunityTicks)));
+		return out;
+	}
+
+	/** Ticks as "30 s" or "3 min". */
+	static String duration(int ticks) {
+		int sec = Math.round(ticks / 20f);
+		return sec >= 60 && sec % 60 == 0 ? sec / 60 + " min" : sec + " s";
+	}
+}

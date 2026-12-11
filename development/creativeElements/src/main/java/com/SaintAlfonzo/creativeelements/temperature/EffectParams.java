@@ -40,6 +40,12 @@ public final class EffectParams {
 	public double damageHearts = 1.0;
 	public int damageInterval = 60;
 
+	// ── level effect swaps (CS-106, row temperature #52) ───────────────
+	/** Ticks between two level effect swaps; a change inside it is applied once it ends (5 s). */
+	public int swapCooldown = 100;
+	/** Ticks between safety checks that put a missing or wrong level effect back (1 minute). */
+	public int safetyCheck = 1200;
+
 	// ── grace (EX-16) ───────────────────────────────────────────────────
 	public boolean graceEnabled = true;
 	/** Playtime without temperature damage for a new player, in ticks (1 hour). */

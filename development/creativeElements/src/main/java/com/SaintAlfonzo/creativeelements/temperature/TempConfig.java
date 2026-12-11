@@ -37,7 +37,7 @@ public final class TempConfig {
 	private final ForgeConfigSpec.DoubleValue bodyPerSecond, snowFactor, skyFactor, bareFactor, fireFactor, lavaFactor,
 			powderFactor, armorPiece, warmPiece, minFactor;
 	/** [temperature.clothing] (phase 4, row temperature #8). */
-	public final ForgeConfigSpec.ConfigValue<String> familyTagPrefix, felsicTag;
+	public final ForgeConfigSpec.ConfigValue<String> familyTagPrefix, felsicTag, tooltipStyle;
 	public final ForgeConfigSpec.ConfigValue<List<? extends String>> insulationKinds;
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> slotShares;
 	/** [temperature.clothing] family values (rows temperature #54, #58), levels for a full set. */
@@ -49,7 +49,8 @@ public final class TempConfig {
 	private final ForgeConfigSpec.DoubleValue acclimationMax, acclimationShare, acclimationDays;
 	/** [temperature.food] (row temperature #19). */
 	private final ForgeConfigSpec.DoubleValue foodWarm, foodCold, foodSpicy, coldSweatBodyPoints;
-	private final ForgeConfigSpec.IntValue foodTicks, spicyDamageRate;
+	private final ForgeConfigSpec.IntValue foodTicks, spicyTicks, heatImmunityTicks;
+	private final ForgeConfigSpec.DoubleValue spicyBurnFactor;
 	public final ForgeConfigSpec.BooleanValue enabled, coldSweatWorld;
 	/** [temperature.effects], [temperature.grace], [temperature.frost] (phase 3). */
 	public final EffectConfig effects;
@@ -197,6 +198,9 @@ public final class TempConfig {
 				.defineList("insulationKinds", InsulationKinds.DEFAULT_LINES, InsulationKinds::valid);
 		thermalLevels = dbl(b, "thermal", "Warmth and Frigidness (Hearth, Boiler, Icebox): flat levels, capped at warm and chilly.",
 				d.thermalLevels, 0, 10);
+		tooltipStyle = b.comment("Temperature tooltips on armor, insulation and food (row temperature #57): exact (degrees in the",
+				"player's unit, a piece's own share) or simple (raises, lowers, keeps comfortable). Server side: sent to players on join.")
+				.defineInList("tooltipStyle", "exact", java.util.Arrays.asList("exact", "simple"));
 		b.pop();
 
 		b.comment("Acclimation (CS-59): every level edge moves toward where the player lives, over a few in-game days. Shown on",
@@ -211,10 +215,13 @@ public final class TempConfig {
 				"temperatures. In points (15 = 1 level).").push("food");
 		foodWarm = dbl(b, "warm", "Warm food: up this much, never past comfortable's top.", d.foodWarm, 0, 100);
 		foodCold = dbl(b, "cold", "Cold food: down this much, never past comfortable's bottom.", d.foodCold, 0, 100);
-		foodSpicy = dbl(b, "spicy", "Spicy food: up this much, no cap; heat penalties except damage are canceled.", d.foodSpicy, 0, 100);
+		foodSpicy = dbl(b, "spicy", "Spicy food: up this much while Spicy lasts, no cap; heat penalties except damage are canceled.", d.foodSpicy, 0, 100);
 		foodTicks = b.comment("How long it lasts, ticks (3600 = 3 minutes).").defineInRange("ticks", d.foodTicks, 1, 1_000_000);
-		spicyDamageRate = b.comment("Spicy food at burning: heat damage this many times as often, stacking with fire and lava.")
-				.defineInRange("spicyDamageRate", d.spicyDamageRate, 1, 20);
+		spicyTicks = b.comment("Spicy food (CS-118): the Spicy spell, ticks (600 = 30 s); heat damage becomes burning damage,",
+				"spicyBurn times as much.").defineInRange("spicyTicks", d.spicyTicks, 1, 1_000_000);
+		spicyBurnFactor = dbl(b, "spicyBurn", "Spicy: heat damage taken as burning damage this many times as much.", d.spicyBurnFactor, 0, 20);
+		heatImmunityTicks = b.comment("Spicy food: Heat Immunity at the same time, ticks (3600 = 3 minutes); stops lava, fire and",
+				"other heat damage, not Spicy's burning.").defineInRange("heatImmunityTicks", d.heatImmunityTicks, 0, 1_000_000);
 		coldSweatBodyPoints = dbl(b, "coldSweatBodyPoints", "Cold Sweat body units (-100 to 100) to points, for its waterskins and foods.",
 				d.coldSweatBodyPoints, 0, 10);
 		b.pop();
@@ -348,7 +355,9 @@ public final class TempConfig {
 		p.foodCold = foodCold.get();
 		p.foodSpicy = foodSpicy.get();
 		p.foodTicks = foodTicks.get();
-		p.spicyDamageRate = spicyDamageRate.get();
+		p.spicyTicks = spicyTicks.get();
+		p.heatImmunityTicks = heatImmunityTicks.get();
+		p.spicyBurnFactor = spicyBurnFactor.get();
 		p.coldSweatBodyPoints = coldSweatBodyPoints.get();
 		return p;
 	}

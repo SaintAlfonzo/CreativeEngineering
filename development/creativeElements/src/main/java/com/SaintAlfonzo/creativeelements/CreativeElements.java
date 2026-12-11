@@ -163,6 +163,9 @@ public class CreativeElements {
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, com.SaintAlfonzo.creativeelements.temperature.Wetness::onRightClickItem);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.WaterTemp::onRightClickBlock);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.SoulFire::onTooltip);
+		// Temperature tooltips (row temperature #57): armor, insulators, food; the server's style is sent on join
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.TempTooltip::onTooltip);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.TempSync::onLogin);
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TagsUpdatedEvent.class, event -> {
 			com.SaintAlfonzo.creativeelements.temperature.BlockHeat.onTags();
 			com.SaintAlfonzo.creativeelements.temperature.FluidHeat.onTags();

@@ -27,8 +27,9 @@ import net.minecraftforge.registries.RegistryObject;
  * Food temperature (plan_cold_sweat.md 2.13, row temperature #19): eating or drinking an item in
  * {@code #creativeelements:food/warm} gives Warmed (up 1 level, never past comfortable's top), in {@code food/cold}
  * Chilled (down 1 level, never past its bottom), in {@code food/spicy} Spicy (up 2 levels, no cap; it cancels every heat
- * penalty except damage, and at burning its heat damage stacks with fire and lava and comes 3 times as often), each for
- * 3 minutes. The three are mob effects so the client sees them (the penalty handlers run on both sides). The offset is
+ * penalty except damage), each for 3 minutes. Since row temperature #71 (CS-63, CS-118) Spicy is a short spell (30 s)
+ * in which any heat damage is taken as burning damage at 2x, and a longer Heat Immunity (3 minutes) runs with it,
+ * stopping lava, fire and other heat damage but not Spicy's burning ({@link EffectRules#heatHit}). The three are mob effects so the client sees them (the penalty handlers run on both sides). The offset is
  * {@link ClothingRules#foodOffset}; Cold Sweat's own food temperatures arrive here through the bridge.
  */
 public final class FoodTemp {
@@ -37,7 +38,11 @@ public final class FoodTemp {
 
 	public static final TagKey<Item> WARM = tag("food/warm"), COLD = tag("food/cold"), SPICY = tag("food/spicy");
 
-	static RegistryObject<MobEffect> warmed, chilled, spicy;
+	static RegistryObject<MobEffect> warmed, chilled, spicy, heatImmunity;
+
+	/** Spicy's burning (row temperature #71): what heat damage becomes while Spicy runs; Heat Immunity does not stop it. */
+	public static final net.minecraft.world.damagesource.DamageSource SPICY_BURN =
+			new net.minecraft.world.damagesource.DamageSource(CreativeElements.MOD_ID + ".spicy_burn").bypassArmor();
 
 	private static TagKey<Item> tag(String path) {
 		return TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation(CreativeElements.MOD_ID, path));
@@ -47,6 +52,7 @@ public final class FoodTemp {
 		warmed = TempEffects.EFFECTS.register("warmed", () -> new FoodEffect(MobEffectCategory.BENEFICIAL, 0xE8A040, false));
 		chilled = TempEffects.EFFECTS.register("chilled", () -> new FoodEffect(MobEffectCategory.BENEFICIAL, 0x9CD0F0, false));
 		spicy = TempEffects.EFFECTS.register("spicy", () -> new FoodEffect(MobEffectCategory.NEUTRAL, 0xD8401C, true));
+		heatImmunity = TempEffects.EFFECTS.register("heat_immunity", () -> new FoodEffect(MobEffectCategory.BENEFICIAL, 0xF0B030, false));
 	}
 
 	private static boolean has(LivingEntity e, @Nullable RegistryObject<MobEffect> r) {
@@ -72,9 +78,35 @@ public final class FoodTemp {
 		UseAnim anim = stack.getUseAnimation();
 		if (anim != UseAnim.EAT && anim != UseAnim.DRINK) return;
 		int ticks = WorldTemperature.params().foodTicks;
-		if (stack.is(SPICY)) give(e, spicy, ticks);
+		if (stack.is(SPICY)) {
+			TempParams p = WorldTemperature.params();
+			give(e, spicy, p.spicyTicks);
+			if (p.heatImmunityTicks > 0) give(e, heatImmunity, p.heatImmunityTicks);
+		}
 		else if (stack.is(WARM)) apply(e, true, ticks);
 		else if (stack.is(COLD)) apply(e, false, ticks);
+	}
+
+	/**
+	 * Heat damage (fire, lava, hot floor, heatstroke) while Spicy or Heat Immunity runs (row temperature #71): Spicy
+	 * takes it as burning damage at spicyBurn times; Heat Immunity stops it. Server side, before armor.
+	 */
+	static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
+		LivingEntity e = event.getEntity();
+		if (e.level.isClientSide) return;
+		net.minecraft.world.damagesource.DamageSource src = event.getSource();
+		if (src == SPICY_BURN) return;
+		boolean heat = src.isFire() || src == TempEffects.HEATSTROKE;
+		boolean s = has(e, spicy), immune = has(e, heatImmunity);
+		switch (EffectRules.heatHit(heat, s, immune)) {
+			case STOPPED -> event.setCanceled(true);
+			case BURN -> {
+				event.setCanceled(true);
+				float amount = (float) (event.getAmount() * WorldTemperature.params().spicyBurnFactor);
+				if (amount > 0) e.hurt(SPICY_BURN, amount);
+			}
+			default -> {}
+		}
 	}
 
 	/** Warmed or Chilled for {@code ticks}; one replaces the other (Cold Sweat foods use this too). */

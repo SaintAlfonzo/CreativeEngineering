@@ -576,6 +576,30 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   insulation: 0.75 levels for 4 pieces, 0.19 each"; the feathers page says unsewing gives back Feather Fluff; leather
   armor is not on the leather pages and no dragon armor is on any page. Cold Sweat's own sewing tab shows no recipes.
   (`temperature #51`)
+- [ ] **CSW-75 Temperature tooltips:** pack config `tooltipStyle = "exact"`, client unit F. Hover an iron helmet ->
+  "[-5.4°F body temp while warmer than 10.4°F]"; leather boots -> "[+8.1°F body temp while colder than 104°F]"; a netherite
+  chestplate -> "[10.8°F toward 68°F]"; an elytra, a cardboard piece and a wardrobe hat -> "[no temperature effect]"; a
+  dragon piece -> "[immune to temperature]"; a Felsic piece also says "full set: body never colder than 32°F";
+  white wool -> "Sewn into armor, per piece: [+4°F body temp while colder than 68°F]"; a wool-sewn piece shows "Insulated with White Wool" and the
+  same share under it; a warm food -> "When eaten: [...]". Set `simple` on the server and rejoin -> the same items read
+  raises, lowers, keeps comfortable. (`temperature #57`, CS-117, CS-135)
+- [ ] **CSW-76 Thermoweave and no chameleon:** JEI search `thermoweave` -> Thermoweave Fiber, Helmet, Chestplate,
+  Leggings, Boots (old chameleon art until the owner's texture); no chameleon spawn egg; `/summon cold_sweat:chameleon`
+  -> nothing appears; a world with a saved chameleon loads without it. (`temperature #61`, `#62`)
+- [ ] **CSW-77 Silk recipe:** JEI on Wardrobe silk -> 6 string make 2 silk (not 4); the silkworm tray and silverfish
+  drops still give silk. (`temperature #89`)
+- [ ] **CSW-78 Level effects event-driven:** stand in a cold place until Cold; drink milk -> it stays; `/effect clear @s`
+  -> back within a minute; walk between chilly and cold spots quickly -> the level swaps at most once every 5 s; switch
+  to creative -> the effect goes at once, back to survival -> it returns at once; rejoin -> same level as before
+  (body saved); `/effect give @s creativeelements:freezing 30` -> `/elementstemp` body in freezing's middle and the
+  effect stays past 30 s. (`temperature #52`, CS-106, CS-136)
+- [ ] **CSW-79 Level effect display:** at Cold, open the inventory -> no Cold entry in the vanilla effect list and no
+  top-right effect icon, only the pack's temperature widget; hovering it adds "Affected by: armor, insulation, Warmth,
+  acclimation" with those worn or active. (`temperature #53`, CS-137)
+- [ ] **CSW-80 Spicy and Heat Immunity:** eat a spicy food -> Spicy (30 s) and Heat Immunity (3 min) in the effect list;
+  step into fire during Spicy -> burning damage ("burned up from the inside" on death) about twice a normal fire hit;
+  after Spicy ends, fire and lava do no damage until Heat Immunity ends; hovering the food reads "[Spicy 30 s: +... body
+  temp, heat burns twice as hard; then Heat Immunity 3 min]". (`temperature #71`, CS-118)
 
 ## 9. History
 
@@ -606,3 +630,7 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
 - 2026-12-11: R2 part 2 (plan_cold_sweat.md section 12): insulation is a kind per piece (`[temperature.clothing]
   insulationKinds`, `temperature/InsulationKinds`, `temperature/sewing/`) and Cold Sweat's sewing table opens the pack's
   anvil-like menu: rows `temperature #55`, `#56`, and its JEI tab, `#51`; CSW-71 to CSW-74 added; headless CSW-H02 rewritten for the kinds.
+- 2026-12-11: R2 part 3: temperature tooltips with `[temperature.clothing] tooltipStyle` (`temperature/TempTooltips`),
+  event-driven level effects shown only by the pack's widget, Thermoweave names, no chameleon, silk 6 string -> 2, Spicy
+  and Heat Immunity: rows `temperature #57`, `#52`, `#53`, `#61`, `#62`, `#89`, `#71`; CSW-75 to CSW-80 added; headless
+  CSW-H25 to H27.

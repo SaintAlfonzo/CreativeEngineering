@@ -18,7 +18,7 @@ public final class EffectConfig {
 	private final ForgeConfigSpec.DoubleValue slowness, miningPenalty, coldAttackSpeed, hotAttackDamage, jumpFactor,
 			hungerPerSecond, sprintJumpExtra, bowDrawSlow, speedWarm, speedHot, speedBurning, resistChilly, resistCold,
 			resistFreezing, damageHearts;
-	private final ForgeConfigSpec.IntValue damageInterval, graceTicks, graceNewPlayerTicks, frostTicks;
+	private final ForgeConfigSpec.IntValue damageInterval, swapCooldown, safetyCheck, graceTicks, graceNewPlayerTicks, frostTicks;
 	private final ForgeConfigSpec.BooleanValue graceEnabled;
 	private final ForgeConfigSpec.ConfigValue<List<? extends Integer>> frostDepths;
 	public final ForgeConfigSpec.ConfigValue<String> thermometerItem;
@@ -54,6 +54,10 @@ public final class EffectConfig {
 		damageHearts = b.comment("Hearts of frost damage (freezing) and heat damage (burning) per hit. Can kill on normal and hard",
 				"(EX-9); never on peaceful; on easy it stops at half a heart.").defineInRange("damageHearts", d.damageHearts, 0, 20);
 		damageInterval = b.comment("Ticks between temperature damage hits.").defineInRange("damageInterval", d.damageInterval, 20, 12000);
+		swapCooldown = b.comment("Level effects (CS-106): ticks between two swaps of the level effect; a change inside it is applied",
+				"once it ends. Join, respawn, gamemode switch, death and /reload re-evaluate at once.").defineInRange("swapCooldown", d.swapCooldown, 0, 12000);
+		safetyCheck = b.comment("Ticks between safety checks that put a missing or wrong level effect back (1200 = 1 minute).")
+				.defineInRange("safetyCheck", d.safetyCheck, 20, 72000);
 		thermometerItem = b.comment("The item that shows exact numbers and acclimation when hovering the temperature icon in the",
 				"inventory (carried or in a Curios slot).").define("thermometerItem", "cold_sweat:thermometer");
 		b.pop();
@@ -112,6 +116,8 @@ public final class EffectConfig {
 		p.resistFreezing = resistFreezing.get();
 		p.damageHearts = damageHearts.get();
 		p.damageInterval = damageInterval.get();
+		p.swapCooldown = swapCooldown.get();
+		p.safetyCheck = safetyCheck.get();
 		p.graceEnabled = graceEnabled.get();
 		p.graceTicks = graceTicks.get();
 		p.graceNewPlayerTicks = graceNewPlayerTicks.get();

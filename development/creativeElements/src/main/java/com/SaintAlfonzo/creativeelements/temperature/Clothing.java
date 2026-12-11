@@ -160,6 +160,13 @@ public final class Clothing {
 		return effect != null && entity.hasEffect(effect);
 	}
 
+	/** One piece of the Felsic set (tooltips, row temperature #57). */
+	public static boolean felsicPiece(ItemStack stack) {
+		refreshTags();
+		TagKey<Item> f = felsic;
+		return f != null && !stack.isEmpty() && stack.is(f);
+	}
+
 	/** A full Felsic set in the real armor slots: the body never falls past chilly (row temperature #90). */
 	public static boolean fullFelsic(LivingEntity entity) {
 		refreshTags();

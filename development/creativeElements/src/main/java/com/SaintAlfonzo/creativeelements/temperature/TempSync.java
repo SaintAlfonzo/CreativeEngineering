@@ -21,13 +21,13 @@ import net.minecraftforge.network.simple.SimpleChannel;
  * {@code creativeelements:temperature}. Message 1: the player's own felt body value and surroundings, their levels,
  * drift speed, grace left, Thermometer flag, acclimation shift and the drift target (clothing and heat sources in), once a second while it changes (the HUD icon and the inventory hover). Message 2:
  * one player's frost overlay stage, to that player and everyone tracking them. Body temperature itself stays server
- * side. A side without the channel is accepted (no HUD, no frost overlay).
+ * side. Message 3: the server's tooltip style, on join (row temperature #57). A side without the channel is accepted (no HUD, no frost overlay).
  */
 public final class TempSync {
 
 	private TempSync() {}
 
-	private static final String PROTOCOL = "2";
+	private static final String PROTOCOL = "3";
 
 	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
 			new ResourceLocation(CreativeElements.MOD_ID, "temperature"),
@@ -38,6 +38,33 @@ public final class TempSync {
 				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 		CHANNEL.registerMessage(2, Frost.class, Frost::encode, Frost::decode, Frost::handle,
 				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+		CHANNEL.registerMessage(3, Style.class, Style::encode, Style::decode, Style::handle,
+				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+	}
+
+	/** Message 3: the server's tooltip style (row temperature #57), sent on join. */
+	public record Style(boolean simple) {
+		void encode(FriendlyByteBuf buf) {
+			buf.writeBoolean(simple);
+		}
+
+		static Style decode(FriendlyByteBuf buf) {
+			return new Style(buf.readBoolean());
+		}
+
+		void handle(Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> TempClientState.tooltipStyle = simple ? TempTooltips.Style.SIMPLE : TempTooltips.Style.EXACT);
+			c.setPacketHandled(true);
+		}
+	}
+
+	/** Forge bus: a joining player gets the server's tooltip style. */
+	public static void onLogin(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+		boolean simple = TempTooltips.Style.of(com.SaintAlfonzo.creativeelements.ElementsConfig.TEMPERATURE.tooltipStyle.get())
+				== TempTooltips.Style.SIMPLE;
+		CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Style(simple));
 	}
 
 	public record State(float body, float world, byte bodyLevel, byte worldLevel, float factor, int grace, boolean thermometer,
