@@ -84,6 +84,8 @@ public class ElementsMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SrmLookOptionsMixin", SRM),
 			Map.entry("SrmLookSaveMixin", SRM),
 			Map.entry("SrmRenderMixin", SRM),
+			Map.entry("SrmHeldLayersMixin", SRM),
+			Map.entry("SrmSlabShapeMixin", SRM),
 			// BlockRunner surfaces (surface/)
 			Map.entry("BlockRunnerBlockStateMixin", BLOCKRUNNER),
 			Map.entry("BlockRunnerSpeedConfigMixin", BLOCKRUNNER),
