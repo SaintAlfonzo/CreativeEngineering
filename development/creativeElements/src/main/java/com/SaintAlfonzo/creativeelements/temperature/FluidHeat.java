@@ -50,6 +50,7 @@ public final class FluidHeat {
 		rules = null;
 		sticky = null;
 		FLUIDS.clear();
+		TYPES.clear();
 	}
 
 	public static void onTags() {
@@ -149,6 +150,10 @@ public final class FluidHeat {
 				return CreateFluids.pipe(be, h);
 			case 5:
 				return PowerGridHeat.device(be);
+			case MachineHeat.LISTED:
+				return MachineHeat.listed(be);
+			case MachineHeat.PNEUMATIC:
+				return MachineHeat.pneumatic(be, h);
 			default:
 				break;
 		}
@@ -177,6 +182,8 @@ public final class FluidHeat {
 			if (c != 0) return c;
 		}
 		if (PowerGridHeat.isDevice(be)) return 5;
+		byte m = MachineHeat.classify(be);
+		if (m != 0) return m;
 		try {
 			if (be.getCapability(ForgeCapabilities.FLUID_HANDLER).isPresent()) return 2;
 		} catch (RuntimeException e) {

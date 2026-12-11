@@ -58,6 +58,7 @@ public final class ElementsMixinSwitches {
 				+ "generate (off: worked out on first use, trees and builds included).");
 		put("NoSprintMixin", "Temperature: no sprinting at freezing and burning body temperature.");
 		put("FrozenHeartsMixin", "Temperature: frozen hearts at freezing body temperature (client).");
+		put("SoulFireOverlayMixin", "Temperature: a lowered soul fire overlay while standing in soul fire (client).");
 		put("DeepSnowFrostMixin", "Deep snow frost: vanilla freezing in 8+ layer snow piles, warm clothing needed by depth "
 				+ "([snow] deepSnowFrost).");
 		put("MobJumpMixin", "Temperature: slime and magma cube jump height by temperature ([temperature.mobs]).");

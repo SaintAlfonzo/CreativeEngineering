@@ -132,7 +132,7 @@ public final class Clothing {
 		TempParams p = WorldTemperature.params();
 		double[] ins = insulation(entity, p);
 		return ClothingRules.target(world, worn(entity), fullFelsic(entity), ins[0], ins[1], ins[2], has(entity, WARMTH),
-				has(entity, FRIGIDNESS), p);
+				has(entity, FRIGIDNESS), ClothingRules.stickyShare(Wetness.stickyContact(entity), p), p);
 	}
 
 	/**

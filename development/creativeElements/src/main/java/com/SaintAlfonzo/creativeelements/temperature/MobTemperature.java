@@ -328,9 +328,15 @@ public final class MobTemperature {
 			double w = WaterTemp.base(level, pos);
 			c.water = mp.sources ? BlockHeat.withSources(level, pos, w, true) : w;
 		}
-		if (pr.kind() == Kind.WATER && inWater) return c.water;
+		double water = c.water;
+		if (inWater) {
+			// heated water (CS-74, row temperature #77): per mob, not shared by the cell
+			double hw = WaterTemp.heatedWater(level, pos);
+			if (!Double.isNaN(hw) && hw > water) water = hw;
+		}
+		if (pr.kind() == Kind.WATER && inWater) return water;
 		double t = MobRules.reading(pr, c.total, c.time, c.height, c.base, c.depth);
-		if (inWater) t = HeatRules.inFluid(t, c.water, mob.isUnderWater() ? 1 : 0.5);
+		if (inWater) t = HeatRules.inFluid(t, water, mob.isUnderWater() ? 1 : 0.5);
 		return t;
 	}
 

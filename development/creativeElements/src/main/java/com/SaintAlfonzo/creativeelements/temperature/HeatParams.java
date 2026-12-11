@@ -29,6 +29,8 @@ public final class HeatParams {
 	public int lavaBurningTicks = 20;
 	/** Share of a tank's or pipe's pull (a full block of fluid is 1). */
 	public double pipeShare = 0.5;
+	/** PneumaticCraft heat blocks count once this many kelvin off their ambient (CS-68 machines, row temperature #91). */
+	public double pneumaticMinDelta = 10;
 
 	// ── heat and cold sources (2.11) ────────────────────────────────────
 	/** Reach in blocks. */

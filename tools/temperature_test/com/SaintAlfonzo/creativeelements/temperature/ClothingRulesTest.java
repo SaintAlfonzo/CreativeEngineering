@@ -27,8 +27,29 @@ public final class ClothingRulesTest {
 		spicy();
 		snowFrost();
 		tooltips();
+		sticky();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
+	}
+
+	// CSW-H32: sticky fluids give the slime effect (CS-71, row temperature #74)
+	static void sticky() {
+		near("touching = leggings and boots", 0.5, ClothingRules.stickyShare(1, P));
+		near("swimming = full set", 1, ClothingRules.stickyShare(2, P));
+		near("none", 0, ClothingRules.stickyShare(0, P));
+		Family[] bare = all(Family.NONE);
+		Family[] legsFeet = {Family.NONE, Family.NONE, Family.SLIME, Family.SLIME};
+		double x = 50;
+		near("touching = wearing slime leggings and boots",
+				ClothingRules.target(x, legsFeet, false, 0, 0, 0, false, false, P),
+				ClothingRules.target(x, bare, false, 0, 0, 0, false, false, 0.5, P));
+		near("swimming = a full slime set",
+				ClothingRules.target(x, all(Family.SLIME), false, 0, 0, 0, false, false, P),
+				ClothingRules.target(x, bare, false, 0, 0, 0, false, false, 1, P));
+		near("never past a full set",
+				ClothingRules.target(x, all(Family.SLIME), false, 0, 0, 0, false, false, P),
+				ClothingRules.target(x, all(Family.SLIME), false, 0, 0, 0, false, false, 1, P));
+		eq("sticky warms at comfortable", true, ClothingRules.target(x, bare, false, 0, 0, 0, false, false, 1, P) > x);
 	}
 
 	static Family[] all(Family f) {

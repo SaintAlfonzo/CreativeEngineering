@@ -175,3 +175,31 @@ ahead; temperate and cold only (tropical and dry keep steps). Fluctuation: off, 
 - a: as built (rec)
 - b: other numbers (name them)
 - Answer:
+
+CS-139. **Machine heat values (agent default 2026-12-11, built, unconfirmed).** CS-68 machines (11.9): Immersive
+Engineering coke oven 75, blast furnace and alloy smelter 82.5 (block rules, while `active`), advanced blast furnace
+82.5 and arc furnace 90 (`[temperature.sources] machineHeat`, master block entity only, while running); PneumaticCraft
+heat blocks by their own temperature once 10 K off ambient (`pneumaticMinDelta`), the side furthest from ambient
+counting; lit cooking blocks at 75: Creative Delight and Handcrafted ovens, Ender's Delight endstone stove, Quark and
+SecurityCraft keypad furnaces and smokers (keypad blast furnace 82.5), Engineer's Decor lab and electrical furnaces.
+Kegs are not heat sources (a keg over heat is warmed, it does not give heat). Row `temperature #91`.
+- a: as built (rec)
+- b: other values or blocks (name them)
+- Answer:
+
+CS-140. **Soul fire overlay and damage (agent default 2026-12-11, built, unconfirmed).** The overlay is vanilla's
+`soul_fire_1` sprite drawn like the fire overlay and 0.3 screen lower (a draw offset standing in for LowOnFire's
+lowered texture; a lowered soul fire texture is owner art, EX-3). Damage is vanilla's hot floor (2 per hit in the
+block, fire type: Fire Resistance and Heat Immunity stop it). Row `temperature #73`.
+- a: as built (rec)
+- b: a lowered soul fire texture from the owner's tools, offset removed
+- Answer:
+
+CS-141. **Supercooled water details (agent default 2026-12-11, built, unconfirmed).** Supercooled = a filled waterskin
+whose water is below 0 C (25 on the scale). "Frost" is Frostbitten Backport's Freezing effect (10 s), not given and
+taken off while the body is warm or above. The fridge is Cooking for Blockheads': opening it stamps the skins inside,
+and a skin stamped 5 minutes (6000 ticks) before a later opening is cooled to 17.5 (about -6 C); a skin carried in a
+player's inventory loses its stamp. Drinking and pouring both soak with freezing water (5). Row `temperature #88`.
+- a: as built (rec)
+- b: a ticking fridge check (cools without reopening), other numbers
+- Answer:

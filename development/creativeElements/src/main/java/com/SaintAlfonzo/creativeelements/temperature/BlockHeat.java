@@ -58,7 +58,7 @@ public final class BlockHeat {
 	/** Per player: the last reading. */
 	private static final Map<java.util.UUID, Cached> CACHE = new ConcurrentHashMap<>();
 
-	private record Cached(long pos, boolean water, long tick, Level level, double[] temps, double[] weights, int count) {}
+	private record Cached(long pos, boolean water, long tick, Level level, double[] temps, double[] weights, boolean[] open, int count) {}
 
 	public static void onConfig() {
 		rules = null;
@@ -201,15 +201,23 @@ public final class BlockHeat {
 	/** Sources found by one scan: their temperatures and weights, the first {@code count} filled. */
 	public static final class Reading {
 		public double[] temps = new double[16], weights = new double[16];
+		/** No wall between the source and the target (CS-68: only these dry a player, row temperature #72). */
+		public boolean[] open = new boolean[16];
 		public int count;
 
 		void add(double t, double w) {
+			add(t, w, true);
+		}
+
+		void add(double t, double w, boolean clear) {
 			if (count == temps.length) {
 				temps = java.util.Arrays.copyOf(temps, count * 2);
 				weights = java.util.Arrays.copyOf(weights, count * 2);
+				open = java.util.Arrays.copyOf(open, count * 2);
 			}
 			temps[count] = t;
 			weights[count] = w;
+			open[count] = clear;
 			count++;
 		}
 	}
@@ -275,7 +283,7 @@ public final class BlockHeat {
 			double dist = f.dist, strength = f.strength;
 			boolean below = water && f.pos.getY() < target.getY();
 			int walls = below ? 0 : walls(level, f.pos, target);
-			out.add(f.temp, HeatRules.weight(dist, walls, below, h) * strength);
+			out.add(f.temp, HeatRules.weight(dist, walls, below, h) * strength, walls == 0);
 		}
 		if (ElementsConfig.TEMPERATURE.heat.entities.get()) {
 			AABB box = new AABB(target).inflate(r);
@@ -346,15 +354,31 @@ public final class BlockHeat {
 		TempParams p = WorldTemperature.params();
 		Level level = player.level;
 		boolean nether = level.dimension() == Level.NETHER, end = level.dimension() == Level.END;
-		if (!HeatRules.worthScanning(base, nether, end, 100, 0, p, h)) return base;
+		if (!HeatRules.worthScanning(base, nether, end, 100, 0, p, h)) {
+			CACHE.remove(player.getUUID()); // nothing to dry with either (dryingForPlayer)
+			return base;
+		}
 		long now = level.getGameTime();
 		Cached c = CACHE.get(player.getUUID());
 		if (c == null || c.level != level || c.pos != eyes.asLong() || c.water != water || now - c.tick > h.cacheTicks || now < c.tick) {
 			Reading r = scan(level, eyes, water, h);
-			c = new Cached(eyes.asLong(), water, now, level, r.temps, r.weights, r.count);
+			c = new Cached(eyes.asLong(), water, now, level, r.temps, r.weights, r.open, r.count);
 			CACHE.put(player.getUUID(), c);
 		}
 		return HeatRules.applySources(base, c.temps, c.weights, c.count, nether, end, p, h);
+	}
+
+	/**
+	 * A player's sources for drying (CS-68, row temperature #72): as {@link #forPlayer}, from its cached scan, but only
+	 * the sources with no wall between them and the player; a walled source still warms but no longer dries.
+	 */
+	static double dryingForPlayer(net.minecraft.world.entity.player.Player player, double base) {
+		Cached c = CACHE.get(player.getUUID());
+		if (c == null || c.level != player.level) return base;
+		HeatParams h = heat();
+		boolean nether = player.level.dimension() == Level.NETHER, end = player.level.dimension() == Level.END;
+		double[] w = HeatRules.openOnly(c.weights, c.open, c.count);
+		return HeatRules.applySources(base, c.temps, w, c.count, nether, end, WorldTemperature.params(), h);
 	}
 
 	public static HeatParams heat() {

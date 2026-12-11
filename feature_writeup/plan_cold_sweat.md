@@ -1187,5 +1187,8 @@ table and its JEI tab, `temperature #55`, `#56`, `#51` built (defaults CS-132 to
 tooltips with `tooltipStyle` (`#57`), event-driven level effects (`#52`), the effect shown only by the pack's widget
 with its causes (`#53`), Thermoweave names (`#61`), no chameleon (`#62`), silk 6 string -> 2 (`#89`), Spicy and Heat
 Immunity (`#71`) built (defaults CS-135 to CS-137); R2 done. R3 part 1 (seventh agent): snow line region and season
-blend (`#65`, `#66`, `[temperature.season]`, default CS-138), ice marsh to cold (`#63`) built. Next: R3 from
-`temperature #72`.
+blend (`#65`, `#66`, `[temperature.season]`, default CS-138), ice marsh to cold (`#63`) built; part 2: walls stop
+drying (`#72`), machine heat (`#91`, CS-139), soul fire heat damage and overlay (`#73`, CS-140), heated water (`#77`)
+built; sticky fluids give the slime effect (`#74`, logic; its recolored dripping overlay is owner art, row stays In
+Progress), supercooled waterskins (`#88`, CS-141) built. Not built: `#75` (kegs and Vinery live in Creative Brewing,
+outside lane A). Next: R4 from `temperature #68`.

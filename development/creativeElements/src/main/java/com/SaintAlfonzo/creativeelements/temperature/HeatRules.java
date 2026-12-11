@@ -216,4 +216,99 @@ public final class HeatRules {
 		double f = high > low ? (TempScale.clamp(t) - low) / (high - low) : 0.5;
 		return h.kegSlow + (h.kegFast - h.kegSlow) * Math.max(0, Math.min(1, f));
 	}
+
+	/** CS-68 (row temperature #72): the weights with every walled source's set to 0 (only open sources dry a player). */
+	public static double[] openOnly(double[] weights, boolean[] open, int count) {
+		double[] out = new double[Math.max(count, 0)];
+		for (int i = 0; i < count; i++) out[i] = open[i] ? weights[i] : 0;
+		return out;
+	}
+
+	/** Kelvin (PneumaticCraft heat) to the scale through the display mapping, clamped (row temperature #91). */
+	public static double kelvinToScale(double kelvin, TempParams p) {
+		return TempScale.clamp(TempScale.fromCelsius(kelvin - 273.15, p));
+	}
+
+	// ── heated water (CS-74, row temperature #77) ──────────────────────
+
+	/** What the heated water rule reads around a water block. */
+	public interface WaterGrid {
+		boolean water(int x, int y, int z);
+
+		boolean magma(int x, int y, int z);
+
+		boolean lava(int x, int y, int z);
+
+		/** A solid block (heat passes up through it). */
+		boolean solid(int x, int y, int z);
+	}
+
+	private static final int[][] SIDES = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+
+	private static boolean touchesMagma(WaterGrid g, int x, int y, int z) {
+		for (int[] d : SIDES) if (g.magma(x + d[0], y + d[1], z + d[2])) return true;
+		return false;
+	}
+
+	/** Solid blocks between the water and magma or lava straight below (0 = right on it), or -1 for none within 4. */
+	static int belowGap(WaterGrid g, int x, int y, int z) {
+		for (int k = 1; k <= 4; k++) {
+			if (g.magma(x, y - k, z) || g.lava(x, y - k, z)) return k - 1;
+			if (!g.solid(x, y - k, z)) return -1;
+		}
+		return -1;
+	}
+
+	/** Hot or burning water: touching magma, next to water that touches it, or 0 to 1 solid block over magma or lava. */
+	private static boolean hotOrBurning(WaterGrid g, int x, int y, int z) {
+		if (!g.water(x, y, z)) return false;
+		if (touchesMagma(g, x, y, z)) return true;
+		for (int[] d : SIDES) {
+			int nx = x + d[0], ny = y + d[1], nz = z + d[2];
+			if (g.water(nx, ny, nz) && touchesMagma(g, nx, ny, nz)) return true;
+		}
+		int gap = belowGap(g, x, y, z);
+		return gap == 0 || gap == 1;
+	}
+
+	/**
+	 * Heated water (CS-74): 3 burning (touching a magma block), 2 hot (1 block from burning water, or 1 block between
+	 * magma or lava below and the water), 1 warm (1 or 2 blocks from hot water, or 2 to 3 solid blocks above lava or
+	 * magma), 0 not heated. Distances are block steps through any blocks (Manhattan).
+	 */
+	public static int heatedWater(WaterGrid g, int x, int y, int z) {
+		if (!g.water(x, y, z)) return 0;
+		if (touchesMagma(g, x, y, z)) return 3;
+		for (int[] d : SIDES) {
+			int nx = x + d[0], ny = y + d[1], nz = z + d[2];
+			if (g.water(nx, ny, nz) && touchesMagma(g, nx, ny, nz)) return 2;
+		}
+		int gap = belowGap(g, x, y, z);
+		if (gap == 0 || gap == 1) return 2;
+		for (int dx = -2; dx <= 2; dx++) {
+			for (int dy = -2; dy <= 2; dy++) {
+				for (int dz = -2; dz <= 2; dz++) {
+					int m = Math.abs(dx) + Math.abs(dy) + Math.abs(dz);
+					if (m == 0 || m > 2) continue;
+					if (hotOrBurning(g, x + dx, y + dy, z + dz)) return 1;
+				}
+			}
+		}
+		return gap == 2 || gap == 3 ? 1 : 0;
+	}
+
+	/** The temperature of a heated water step (the middle of warm, hot, burning), or NaN for 0. */
+	public static double heatedWaterTemp(int step, TempParams p) {
+		return switch (step) {
+			case 3 -> TempScale.center(TempScale.Level.BURNING, p);
+			case 2 -> TempScale.center(TempScale.Level.HOT, p);
+			case 1 -> TempScale.center(TempScale.Level.WARM, p);
+			default -> Double.NaN;
+		};
+	}
+
+	/** Supercooled water (11.7, row temperature #88): a skin's water below 0 C on the pack scale. */
+	public static boolean supercooled(double water, TempParams p) {
+		return water < TempScale.fromCelsius(0, p);
+	}
 }

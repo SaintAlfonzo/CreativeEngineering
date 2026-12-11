@@ -22,6 +22,9 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -75,10 +78,76 @@ public final class WaterTemp {
 		return HeatRules.water(seasonal, warmWater, p, h);
 	}
 
-	/** Water at {@code pos}: a water cauldron's own temperature, else the biome's water. */
+	/** Water at {@code pos}: a water cauldron's own temperature, else the biome's water, raised by heated water (CS-74). */
 	public static double at(Level level, BlockPos pos) {
 		if (level instanceof ServerLevel sl && level.getBlockState(pos).is(Blocks.WATER_CAULDRON)) return Cauldrons.get(sl).temp(level, pos);
-		return base(level, pos);
+		double b = base(level, pos), hw = heatedWater(level, pos);
+		return Double.isNaN(hw) ? b : Math.max(b, hw);
+	}
+
+	// ── heated water (CS-74, row temperature #77) ──────────────────────
+
+	/**
+	 * The heated water temperature at {@code pos} (magma beside it, magma or lava under it; {@link HeatRules#heatedWater}),
+	 * or NaN when it is not heated. Loaded chunks only; skipped at once when no section within 5 blocks holds magma or
+	 * lava.
+	 */
+	public static double heatedWater(Level level, BlockPos pos) {
+		if (!level.getFluidState(pos).is(FluidTags.WATER) || !heatNear(level, pos)) return Double.NaN;
+		LevelGrid g = new LevelGrid(level);
+		return HeatRules.heatedWaterTemp(HeatRules.heatedWater(g, pos.getX(), pos.getY(), pos.getZ()), WorldTemperature.params());
+	}
+
+	private static boolean heatNear(Level level, BlockPos pos) {
+		int r = 5;
+		for (int cx = (pos.getX() - r) >> 4; cx <= (pos.getX() + r) >> 4; cx++) {
+			for (int cz = (pos.getZ() - r) >> 4; cz <= (pos.getZ() + r) >> 4; cz++) {
+				LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+				if (chunk == null) continue;
+				for (int sy = Math.max(pos.getY() - r, level.getMinBuildHeight()) >> 4;
+						sy <= Math.min(pos.getY() + r, level.getMaxBuildHeight() - 1) >> 4; sy++) {
+					int idx = chunk.getSectionIndexFromSectionY(sy);
+					if (idx < 0 || idx >= chunk.getSections().length) continue;
+					LevelChunkSection sec = chunk.getSection(idx);
+					if (!sec.hasOnlyAir() && sec.getStates().maybeHas(WaterTemp::heatBlock)) return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean heatBlock(BlockState s) {
+		return s.is(Blocks.MAGMA_BLOCK) || s.getFluidState().is(FluidTags.LAVA);
+	}
+
+	/** The level as the pure rule's grid (loaded chunks; unloaded reads as nothing). */
+	private record LevelGrid(Level level) implements HeatRules.WaterGrid {
+		private BlockState state(int x, int y, int z) {
+			BlockPos p = new BlockPos(x, y, z);
+			return level.isLoaded(p) ? level.getBlockState(p) : Blocks.VOID_AIR.defaultBlockState();
+		}
+
+		@Override
+		public boolean water(int x, int y, int z) {
+			return state(x, y, z).getFluidState().is(FluidTags.WATER);
+		}
+
+		@Override
+		public boolean magma(int x, int y, int z) {
+			return state(x, y, z).is(Blocks.MAGMA_BLOCK);
+		}
+
+		@Override
+		public boolean lava(int x, int y, int z) {
+			return state(x, y, z).getFluidState().is(FluidTags.LAVA);
+		}
+
+		@Override
+		public boolean solid(int x, int y, int z) {
+			BlockPos p = new BlockPos(x, y, z);
+			BlockState s = state(x, y, z);
+			return s.getFluidState().isEmpty() && s.isCollisionShapeFullBlock(level, p);
+		}
 	}
 
 	/** {@link #at} warmed by the sources near it (a waterskin filled here takes this). */

@@ -98,7 +98,8 @@
     "CameraSnowFogMixin",
     "PassFovMixin",
     "BlockRunnerFovMixin",
-    "FrozenHeartsMixin"
+    "FrozenHeartsMixin",
+    "SoulFireOverlayMixin"
   ],
   "server": []
 }

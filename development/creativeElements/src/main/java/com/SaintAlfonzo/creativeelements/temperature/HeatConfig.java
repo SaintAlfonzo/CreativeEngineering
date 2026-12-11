@@ -26,6 +26,9 @@ public final class HeatConfig {
 	public final ForgeConfigSpec.ConfigValue<List<? extends String>> dryingItems;
 	public final ForgeConfigSpec.ConfigValue<String> stickyFluidTag, divingHelmetTag, divingChestTag, divingBootsTag;
 	public final ForgeConfigSpec.BooleanValue sources, entities, machines, wetness, soulFire;
+	/** Machines whose running state lives in the block entity (CS-68 machines, row temperature #91). */
+	public final ForgeConfigSpec.ConfigValue<List<? extends String>> machineHeat;
+	private final ForgeConfigSpec.DoubleValue pneumaticMinDelta;
 
 	private volatile HeatParams snapshot;
 
@@ -59,7 +62,7 @@ public final class HeatConfig {
 				"only when a source could change the value, from loaded chunks only.").push("sources");
 		sources = b.comment("false: no block, tank or entity sources.").define("enabled", true);
 		entities = b.comment("Burning mobs and fueled furnace minecarts count.").define("entities", true);
-		machines = b.comment("Tanks, pipes and Power Grid devices count (block entities).").define("machines", true);
+		machines = b.comment("Tanks, pipes, Power Grid devices, machineHeat machines and PneumaticCraft heat blocks count (block entities).").define("machines", true);
 		reach = b.comment("Reach in blocks.").defineInRange("reach", d.reach, 1, 8);
 		share = dbl(b, "share", "Share of the way to the source's temperature, beside it.", d.share, 0, 1);
 		wall = dbl(b, "wall", "Share kept per wall (full block) between source and player.", d.wall, 0, 1);
@@ -76,6 +79,11 @@ public final class HeatConfig {
 				"\"id=blaze\" (Create's Blaze Burner by its heat). A block with a lit, active or on property counts only while",
 				"it is true; a block with a blaze property counts only when fueled (not none or smouldering).")
 				.defineListAllowEmpty(List.of("blocks"), HeatConfig::defaultBlocks, o -> o instanceof String);
+		machineHeat = b.comment("Machine sources by block entity type, \"id=points\" (CS-68): the multiblock's master only, while",
+				"it runs (its shouldRenderAsActive, getIsActive or isActive is true). Needs machines = true.")
+				.defineListAllowEmpty(List.of("machineHeat"), HeatConfig::defaultMachines, o -> o instanceof String);
+		pneumaticMinDelta = dbl(b, "pneumaticMinDelta", "PneumaticCraft heat blocks count by their own temperature (hot or cold)"
+				+ " once this many kelvin off their ambient. Needs machines = true.", d.pneumaticMinDelta, 0, 2000);
 		b.pop();
 
 		b.comment("Wetness and drying (2.9).").push("wetness");
@@ -114,10 +122,22 @@ public final class HeatConfig {
 				"minecraft:furnace=75", "minecraft:smoker=75", "minecraft:blast_furnace=82.5",
 				"minecraft:nether_portal=75", "farmersdelight:stove=75", "create:blaze_burner=blaze",
 				"create:lit_blaze_burner=75",
+				// CS-68 machines (row temperature #91): Immersive Engineering furnaces by type, other mods' lit cooking
+				// blocks at 75 like the FD stove; the arc furnace and advanced blast furnace are in machineHeat
+				"immersiveengineering:coke_oven=75", "immersiveengineering:blast_furnace=82.5",
+				"immersiveengineering:alloy_smelter=82.5", "creativedelight:oven=75", "handcrafted:oven=75",
+				"endersdelight:endstone_stove=75", "quark:deepslate_furnace=75", "quark:blackstone_furnace=75",
+				"securitycraft:keypad_furnace=75", "securitycraft:keypad_smoker=75",
+				"securitycraft:keypad_blast_furnace=82.5", "engineersdecor:small_lab_furnace=75",
+				"engineersdecor:small_electrical_furnace=75",
 				"minecraft:blue_ice=5", "minecraft:packed_ice=17.5", "minecraft:ice=25", "minecraft:powder_snow=17.5",
 				// last, so the entries above win: the keg's own heat and cold tags (Brewin' and Chewin' heating cask and
 				// ice crate, FD heat sources, the pack's machines and cold blocks from blocktags.js; row brewin-port #2)
 				"#brewinandchewin:heat_sources=82.5", "#brewinandchewin:freeze_sources=17.5");
+	}
+
+	static List<String> defaultMachines() {
+		return java.util.Arrays.asList("immersiveengineering:advanced_blast_furnace=82.5", "immersiveengineering:arc_furnace=90");
 	}
 
 	private static ForgeConfigSpec.DoubleValue dbl(ForgeConfigSpec.Builder b, String key, String comment, double def,
@@ -150,6 +170,7 @@ public final class HeatConfig {
 		snapshot = null;
 		BlockHeat.onConfig();
 		FluidHeat.onConfig();
+		MachineHeat.onConfig();
 		Wetness.onConfig();
 	}
 
@@ -161,6 +182,7 @@ public final class HeatConfig {
 		p.neutralSkin = neutralSkin.get();
 		p.lavaBurningTicks = lavaBurningTicks.get();
 		p.pipeShare = pipeShare.get();
+		p.pneumaticMinDelta = pneumaticMinDelta.get();
 		p.reach = reach.get();
 		p.share = share.get();
 		p.wall = wall.get();
