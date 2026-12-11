@@ -75,7 +75,7 @@ public class CreativeOxidationTest {
 				if (!java.nio.file.Files.exists(java.nio.file.Path.of(file))) missingArt.add(file);
 			}
 		}
-		check(manifest.size() == 63 && missingArt.isEmpty(), "63 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
+		check(manifest.size() == 69 && missingArt.isEmpty(), "69 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
 		long partials = 0;
 		for (String stage : List.of("exposed", "weathered", "oxidized")) {
 			for (String part : List.of("steam_engine/gauge", "steam_engine/gauge_dial", "portable_fluid_interface/block_top",

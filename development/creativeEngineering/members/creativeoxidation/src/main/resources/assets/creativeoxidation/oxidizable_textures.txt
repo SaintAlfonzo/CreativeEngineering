@@ -1,6 +1,7 @@
 # Copper sprites with staged copies under textures/<block|item>/<stage>/[compat/<namespace>/]<path>.png
 # (plan_creative_oxidation.md P6): upstream createoxidized 1.0.0 entries whose sprite exists in the pack's Create 0.5.1
 # and Create Deco 1.3.3, plus two Design n' Decor sprites mapped from upstream's dndecor set.
+# Since 2026-12-11 (R41, mod-integration #147) also the Create 6.0.10 sprites the pack now carries as KubeJS assets.
 create:block/bars/copper_bars
 create:block/bars/copper_bars_edge
 create:block/boiler_gauge
@@ -25,6 +26,8 @@ create:block/fluid_tank_window_single
 create:block/fluid_valve
 create:block/funnel/copper_funnel_frame
 create:block/glass_fluid_pipe
+create:block/hose
+create:block/hose_pulley
 create:block/item_drain_side
 create:block/ladder_copper
 create:block/ladder_copper_hoop
@@ -38,8 +41,12 @@ create:block/scaffold/copper_scaffold_inside
 create:block/scaffold/copper_scaffold_inside_connected
 create:block/smart_pipe_1
 create:block/smart_pipe_2
+create:block/smart_pipe_3
 create:block/spout
+create:block/spout_nozzle
+create:block/valve_closed
 create:block/valve_handle/valve_handle_copper
+create:block/valve_open
 create:item/copper_door
 createdeco:block/copper_coinstack_bottom
 createdeco:block/copper_coinstack_side
