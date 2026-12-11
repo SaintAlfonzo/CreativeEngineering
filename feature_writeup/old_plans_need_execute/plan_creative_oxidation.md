@@ -110,6 +110,7 @@ Listed so nothing is assumed covered. No art means no oxidation (texture rule: n
 | R35 | Creative Oxidation tab under breakDrops NEVER | agent default | The tab stays registered and shows nothing (no staged items to list) rather than being removed (`mod-integration #156`); owner may overrule | 2026-12-11 | agent, unattended run |
 | R36 | `aging.js` when the member class is missing | agent default | Falls back to ALWAYS (staged spout and fan recipes on), as in the headless harness (`mod-integration #156`) | 2026-12-11 | agent, unattended run |
 | R37 | Where the Create 6 copper ingot override goes (R31) | agent default | KubeJS assets sit below every enabled resource pack zip (KubeJS 1902 inserts them under the first file pack), so `kubejs/assets/minecraft/textures/item/copper_ingot.png` alone loses to Create Tweaks Compats (enabled in options.txt, only flagged incompatible). The zip's `copper_ingot.png` is removed (rest kept; original and edited zips in `configs_edited/resourcepacks/`) and the Create 6 ingot is a KubeJS asset (`mod-integration #159`) | 2026-12-11 | agent, unattended run |
+| R38 | One copper nugget (R32): how | agent default | item_dict `nugget_copper` -> `create:copper_nugget`, IE's nugget as `nugget_copper_ie` in the removed list (JEI hidden, tags stripped); every recipe input and output of IE's and Everything Copper's nugget swapped to Create's; IE's two nugget <-> ingot crafting recipes removed, Create's kept; the two Terrain quest tasks moved to Create's nugget. Physics tags regenerated from the old dump: Create's nugget reads as `sink/burn` (copper by name) until the next dump gives it `#forge:nuggets` (fireproof) (`metal-and-materials #2`) | 2026-12-11 | agent, unattended run |
 
 ## 4. Phases (build order)
 
@@ -211,6 +212,8 @@ P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> 
 | CQ-OXD-04 | JEI lists all 7 variants per staged block; plain items at their usual place, variants in the oxidized family in block, stage, waxed order (R16, R17) | P8b |
 | CQ-OXD-05 | look at each stage and a waxed variant of one staged block -> WTHIT shows the stage and wax state; a plain block shows no line | P8c |
 | CQ-OXD-46 | inventory look: copper ingot, Create's copper nugget and crushed raw copper show Create 6.0.10 art (not Create 0.5.1's, not the Create Tweaks Compats ingot) (`mod-integration #159`) | P10 |
+| SQ-OXD-19 | `/recipescan` and JEI: no recipe names `immersiveengineering:nugget_copper` or `everythingcopper:copper_nugget`; 9 copper nuggets <-> 1 ingot through Create's recipes only; veridium crushing and compacting give or take Create's nugget; `#forge:nuggets/copper` holds only `create:copper_nugget` (`metal-and-materials #2`) | P10 |
+| CQ-OXD-47 | JEI search `copper nugget`: one item (Create's, Create 6 art); FTB Quests Terrain chapter's two copper nugget tasks show Create's nugget (`metal-and-materials #2`) | P10 |
 
 ## 6. Phase notes
 
