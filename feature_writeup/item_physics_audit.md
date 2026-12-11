@@ -15,7 +15,7 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 
 | Items | In a physics tag now | Differs from family | Mod default only | Unclassified |
 |---|---|---|---|---|
-| 20622 | 18765 | 1153 | 0 | 13 |
+| 20622 | 18765 | 1166 | 0 | 0 |
 
 | Rung | Items |
 |---|---|
@@ -23,7 +23,7 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 | tag | 3322 |
 | name | 2345 |
 | material+name | 1242 |
-| override | 1153 |
+| override | 1166 |
 | fire_resistant | 824 |
 | mod_ruling | 811 |
 | ruling | 342 |
@@ -38,7 +38,6 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 | edible+name | 39 |
 | edible | 38 |
 | material+name+P7 | 18 |
-| none | 13 |
 | name+R12 | 3 |
 | tag+R12 | 1 |
 
@@ -51,31 +50,31 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 | lavaproof_float | float | lavaproof | 456 | code fire-resistant non-block items (R29), purpur (R31), manaweave (R35), floating specials (R34) |
 | stone | sink | fireproof | 1895 | overworld stone, cobblestone, deepslate, overworld ores, stone tools, dead coral (P7, R31) |
 | metal | sink | fireproof | 4228 | ingots, plates, metal blocks, metal parts and tools, Create components (R12), compasses (R31) |
-| machine | sink | fireproof | 824 | composite devices: circuits, storage, computers, electronics, redstone components (R3) |
+| machine | sink | fireproof | 825 | composite devices: circuits, storage, computers, electronics, redstone components (R3) |
 | masonry | sink | fireproof | 1322 | fired clay, bricks, terracotta, concrete, tiles, plaster, sandstone, smooth stone (R6) |
 | earth | sink | fireproof | 406 | sand, gravel, dirt, mud, clay, ash, soot, soul sand, loose mineral |
 | gem | sink | lavaproof | 84 | gems, their shards, clusters, buds, storage and budding blocks: items skim on lava, blocks dip then rise (P11, P20) |
 | crystal | sink | fireproof | 193 | other crystals, gem tools and decor, nether geode crystals, prismarine (R6, P20) |
 | glass | sink | burn | 611 | burn transform: dirty glass |
-| container | sink | fireproof | 790 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
+| container | sink | fireproof | 792 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
 | powder | sink | fireproof | 57 | dense powders: redstone, glowstone, metal dusts (D4) |
 | fuel | sink | burn | 61 | coal, charcoal, torches, campfires, redstone lamps (R10) |
 | heavy_wood | sink | burn | 37 | treated wood (R11, no ash D2), crossbow, wooden shield, armor stand (R7) |
 | coral | sink | burn | 141 | living coral blocks, fans and plants: burn into their dead form (R31) |
-| ice | float | burn | 43 | ice and snow (R2) |
+| ice | float | burn | 44 | ice and snow (R2) |
 | sculk | float | fireproof | 9 | sculk blocks (R31) |
 | wood | float | burn | 4205 | burn transform: ash (R18); wooden and leather-free tools (R14) |
 | nether_wood | float | lavaproof | 155 | crimson and warped wood (R1); skims on lava (R17) |
 | produce | float | burn | 242 | crops, fruit, vegetables, mushrooms, kelp, gourds |
 | food | float | burn | 1374 | prepared food not in a container: jello, ice cream, feasts, pies (R15) |
-| organic | float | burn | 373 | mob drops: bone, flesh, hide, leather gear, slime, shell, horn; belts (R12, D1) |
+| organic | float | burn | 382 | mob drops: bone, flesh, hide, leather gear, slime, shell, horn; belts (R12, D1) |
 | packed | float | burn | 132 | storage forms of skim items: bales, sacks, petal blocks (R13, R27) |
 | foliage | skim | burn | 546 | leaves, flowers, petals, seeds, grass, saplings, vines |
 | fiber | skim | burn | 911 | wool, cloth, string, paper, books, feathers, hats |
 | light_powder | skim | burn | 37 | flour, sugar, bone meal, sawdust, pollen |
 | ethereal | skim | lavaproof | 14 | light magic: ectoplasm, phantom membrane, pixie dust, ghast tear, souls (R41, R45) |
 | technical | sink | burn | 320 | spawn eggs, debug and creative-only items |
-| unclassified | sink | burn | 13 | no rung matched: listed for the owner (R20) |
+| unclassified | sink | burn | 0 | no rung matched: listed for the owner (R20) |
 
 ## 3. By mod
 
@@ -96,7 +95,7 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | farmersrespite | 50 | 43 | 0 | 0 | 31 | container 23, food 12, foliage 8 |
 | floralench | 121 | 90 | 0 | 0 | 31 | foliage 42, stone 34, masonry 31 |
 | securitycraft | 562 | 559 | 0 | 0 | 31 | lavaproof 422, machine 35, metal 34 |
-| cold_sweat | 30 | 0 | 12 | 0 | 17 | unclassified 12, organic 6, stone 4 |
+| cold_sweat | 30 | 0 | 0 | 0 | 29 | organic 15, stone 4, container 3 |
 | hearthandharvest | 132 | 129 | 0 | 0 | 24 | food 34, container 23, wood 15 |
 | hostiledelight | 70 | 67 | 0 | 0 | 20 | food 62, container 6, lavaproof_float 1 |
 | brewinandchewin | 44 | 41 | 0 | 0 | 19 | food 22, container 17, wood 2 |
@@ -104,7 +103,7 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | supplementaries | 241 | 212 | 0 | 0 | 19 | wood 72, metal 57, fiber 37 |
 | botania | 846 | 788 | 0 | 0 | 18 | foliage 141, stone 118, lavaproof 103 |
 | railways | 529 | 510 | 0 | 0 | 18 | metal 484, fiber 32, nether_wood 6 |
-| frostbittenbackport | 15 | 0 | 1 | 0 | 13 | ice 13, technical 1, unclassified 1 |
+| frostbittenbackport | 15 | 0 | 0 | 0 | 14 | ice 14, technical 1 |
 | vintagedelight | 207 | 174 | 0 | 0 | 13 | food 73, metal 31, glass 21 |
 | dustrial_decor | 101 | 91 | 0 | 0 | 12 | metal 66, fiber 15, glass 10 |
 | create | 614 | 585 | 0 | 0 | 11 | metal 268, stone 223, lavaproof 44 |
@@ -471,14 +470,6 @@ Survivors whose family is not lavaproof (check each: an over-broad lavaproof ent
 ## 5. Gaps by mod
 
 Unclassified and mod-default items, at most 25 per mod (all of them in `kubejs/generation_scripts/physics/item_physics_families.json`).
-
-### cold_sweat (12)
-
-`chameleon_boots`, `chameleon_chestplate`, `chameleon_helmet`, `chameleon_leggings`, `chameleon_molt`, `filled_waterskin`, `hoglin_boots`, `hoglin_chestplate`, `hoglin_helmet`, `hoglin_leggings`, `thermometer`, `waterskin`
-
-### frostbittenbackport (1)
-
-`sharp_icicle`
 
 ## 6. Differs from family, by mod
 
@@ -888,18 +879,28 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `reinforced_sandstone_wall` | masonry (override) | sink/lavaproof | sink/fireproof |
 | ... 6 more | | | |
 
-### cold_sweat (17)
+### cold_sweat (29)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
 | `boiler` | stone (material) | sink/burn | sink/fireproof |
+| `chameleon_boots` | organic (override) | sink/burn | float/burn |
+| `chameleon_chestplate` | organic (override) | sink/burn | float/burn |
+| `chameleon_helmet` | organic (override) | sink/burn | float/burn |
+| `chameleon_leggings` | organic (override) | sink/burn | float/burn |
+| `chameleon_molt` | organic (override) | sink/burn | float/burn |
+| `filled_waterskin` | container (override) | sink/burn | sink/fireproof |
 | `goat_fur` | organic (name) | sink/burn | float/burn |
 | `goat_fur_boots` | organic (name) | sink/burn | float/burn |
 | `goat_fur_chestplate` | organic (name) | sink/burn | float/burn |
 | `goat_fur_helmet` | organic (name) | sink/burn | float/burn |
 | `goat_fur_leggings` | organic (name) | sink/burn | float/burn |
 | `hearth` | stone (material) | sink/burn | sink/fireproof |
+| `hoglin_boots` | organic (override) | sink/burn | float/burn |
+| `hoglin_chestplate` | organic (override) | sink/burn | float/burn |
+| `hoglin_helmet` | organic (override) | sink/burn | float/burn |
 | `hoglin_hide` | organic (name) | sink/burn | float/burn |
+| `hoglin_leggings` | organic (override) | sink/burn | float/burn |
 | `icebox` | wood (material) | sink/burn | float/burn |
 | `insulated_minecart` | metal (name) | sink/burn | sink/fireproof |
 | `minecart_insulation` | metal (name) | sink/burn | sink/fireproof |
@@ -907,8 +908,7 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `slush_bucket` | container (name) | sink/burn | sink/fireproof |
 | `smokestack` | stone (material) | sink/burn | sink/fireproof |
 | `soul_sprout` | foliage (material) | sink/burn | skim/burn |
-| `soulspring_lamp` | lavaproof_float (fire_resistant) | sink/lavaproof | float/lavaproof |
-| `thermolith` | stone (material) | sink/burn | sink/fireproof |
+| ... 4 more | | | |
 
 ### hearthandharvest (24)
 
@@ -1082,7 +1082,7 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `track_incomplete_create_dd_spirit_narrow` | metal (name) | sink/burn | sink/fireproof |
 | `track_incomplete_create_dd_spirit_wide` | metal (name) | sink/burn | sink/fireproof |
 
-### frostbittenbackport (13)
+### frostbittenbackport (14)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
@@ -1095,6 +1095,7 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `packed_ice_brick_stairs` | ice (material) | sink/burn | float/burn |
 | `packed_ice_brick_wall` | ice (material) | sink/burn | float/burn |
 | `packed_ice_bricks` | ice (material) | sink/burn | float/burn |
+| `sharp_icicle` | ice (override) | sink/burn | float/burn |
 | `snow_brick_slab` | ice (material) | sink/burn | float/burn |
 | `snow_brick_stairs` | ice (material) | sink/burn | float/burn |
 | `snow_brick_wall` | ice (material) | sink/burn | float/burn |

@@ -25,6 +25,8 @@
   - Clouds rest on water and burn; bottled clouds act like water bottles.
   - About 350 more modded items have a material: paper, cloth and hats rest on water, metal parts and tools sink and survive fire, bottled fluids act like bottles [sank and burned, or followed their mod].
   - Placeholder, icon and dummy items and the Yuushya modelling templates are hidden from JEI.
+  - Command blocks, barriers, debug items and creative-only items show in JEI only to operators and to creative players in single player [shown to everyone].
+  - Cold Sweat hide armor, waterskins and the thermometer and the Frostbitten sharp icicle have a material [sank and burned].
 - **Fixed:** Dedicated servers failed to start with the pack's world physics mod.
 - **Removed:** Dimensional Paintings and Witch Mobility; their items and brooms are gone from worlds.
 

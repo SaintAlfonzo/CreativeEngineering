@@ -4,17 +4,25 @@
 **Type:** decisions file of [plan_item_physics_3.md](plan_item_physics_3.md). Each item is an agent reading, built as
 described until the owner answers; delete it when answered; the file stays when empty, with a note saying so.
 
-Q1 to Q3 answered 2026-12-09 (R45 to R47 in [item_physics.md](item_physics.md) 9.6.2).
+Q1 to Q3 answered 2026-12-09 (R45 to R47 in [item_physics.md](item_physics.md) 9.6.2); Q4 and Q5 answered 2026-12-10
+(R48 to R50 there). Q6 and Q7 are agent readings of 2026-12-11 (unattended build of `jei-coverage #39` and
+`item-physics #26`), built as described.
 
-- **Q4** (`jei-coverage #38`, R42, R46): technical items R46 does not name stay visible in JEI for now: creative-only
-  and debug items (creative cells, controllers, upgrades, debug sticks and cards), vanilla admin blocks (command
-  blocks, barrier, light, structure block and void, jigsaw), FTB Quests barriers and task screen configurator,
-  Immersive Portals command stick, Decorative Blocks blockstate copy item (full split: plan log 2026-12-10). Hide
-  them too (creative players then reach them only through the creative tabs or `/give`), or keep them visible? Rec:
-  keep visible (they are real items for admins and creative building). Answer:
-- **Q5** (`item-physics #15`): the fresh dump (2026-12-10) has 13 items no rule reaches, from mods added after the
-  review: Cold Sweat chameleon and hoglin armor, chameleon molt, waterskin (empty and filled), thermometer, and the
-  Frostbitten backport sharp icicle. They sink and burn until ruled. Proposals are in `proposal_note` of
-  [item_physics_leftovers.csv](item_physics_leftovers.csv): armor and molt organic, waterskins container,
-  thermometer machine, icicle ice. Rec: as proposed (put them in `owner_family`, an agent turns them into overrides).
-  Answer:
+## Q6. Which items JEI shows to operators only (R48, `jei-coverage #39`)
+
+Reading built: the tag `creativecompat:physics/jei_operator_only` (50 items, `JEI_ALWAYS` and `JEI_CREATIVE_RX` in
+`tools/item_physics_audit.py`) holds (a) every technical-family item `JEI_HIDE` leaves visible except the real player
+items R46 keeps for everyone (spawn eggs, the FTB Quests loot crate, Botania placeholder, `kubejs:incomplete_item`,
+Yuushya tools and sparking flame), and (b) every item of any family whose id path has the word `creative` or `debug`
+(Create creative motor, crate and fluid tank, AE2 creative energy cell, Botania creative pool, IE creative capacitor,
+PneumaticCraft creative compressor, Create: Dreams & Desires creative casing, Power Grid creative sources). The
+recipe dump has no recipe producing any of (b). Options: keep; drop (b) (creative machines visible to all); move
+spawn eggs into the gated list too.
+
+## Q7. Unruled warning scope (R50, `item-physics #26`)
+
+Reading built: the exclude list `tools/item_physics_unruled_exclude.csv` starts empty; the pack's removed items
+(`global.removedItems`) are excluded without a row. Besides unclassified items, the lint also fails when the generated
+family tags miss an item of the dump (tags older than the dump: rerun the audit), since the game reads the tags. The
+server-start warning prints one summary line instead of one per item when over half the items are in no family tag
+(tags not loaded). Options: keep; warn per item always.

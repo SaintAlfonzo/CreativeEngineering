@@ -4,6 +4,8 @@ each item does as a dropped item today against what its family says it should do
 
     python3 tools/item_physics_audit.py            # writes the report and the family table
     python3 tools/item_physics_audit.py --check    # exit 1 when any item is unclassified (for /cdevgen warnExit)
+    python3 tools/item_physics_audit.py --lint     # check_all (R50): writes nothing; exit 1 when an item of the dump
+                                                   # is unclassified or in no family tag, and not on the exclude list
 
 Reads (kubejs/exported/, refresh with /dumpall):
   items_by_mod/*.json          every item id, by mod
@@ -35,6 +37,9 @@ EXP = os.path.join(ROOT, 'kubejs', 'exported')
 OUT_MD = os.path.join(ROOT, 'feature_writeup', 'item_physics_audit.md')
 OUT_JSON = os.path.join(ROOT, 'kubejs', 'generation_scripts', 'physics', 'item_physics_families.json')
 OVERRIDES = os.path.join(ROOT, 'tools', 'item_physics_overrides.csv')
+# R50 (item-physics #26): items no physics rule needs to reach; written with the removed items into
+# physics/unruled_exclude, which the server-start warning (Creative Elements ItemPhysicSplit) skips
+UNRULED_EXCLUDE = os.path.join(ROOT, 'tools', 'item_physics_unruled_exclude.csv')
 # family tags: in the pack's kubejs/data tree, copied into the Creative Elements jar (development/creativeElements/
 # build.gradle; Compat's build excludes them since creative-split #1); the namespace stays creativecompat, like the four
 # behavior tags ItemPhysicSplit reads (plan_cold_sweat_decisions.md CS-34)
@@ -502,19 +507,21 @@ def packed(item_id, tags, block):
 
 class Overrides:
 	"""tools/item_physics_overrides.csv: match (an item id, '#tag', 'mod:*' or '~regex' on the full id), family,
-    reason. Ids beat tags, tags beat mods and regexes, rows of a kind in file order."""
+    reason. Ids beat tags, tags beat mods and regexes, rows of a kind in file order. With family_col None (the R50
+    exclude list, match and reason only) every row maps to 'exclude'."""
 
-	def __init__(self, path):
+	def __init__(self, path, family_col='family'):
 		self.ids, self.tags, self.mods, self.rx = {}, [], {}, []
 		self.rows = 0
 		if not os.path.exists(path):
 			return
 		with open(path, newline='', encoding='utf-8') as fh:
 			for row in csv.DictReader(fh):
-				m, fam = (row.get('match') or '').strip(), (row.get('family') or '').strip()
+				m = (row.get('match') or '').strip()
+				fam = (row.get(family_col) or '').strip() if family_col else 'exclude'
 				if not m or m.startswith('//'):
 					continue
-				if fam not in FAMILIES:
+				if family_col and fam not in FAMILIES:
 					sys.exit('%s: unknown family %r for %s' % (os.path.relpath(path, ROOT), fam, m))
 				self.rows += 1
 				if m.startswith('#'):
@@ -704,6 +711,8 @@ def _classify(item_id, tags, dump_row, gear_row, block):
 def main():
 	ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
 	ap.add_argument('--check', action='store_true', help='exit 1 when any item is unclassified')
+	ap.add_argument('--lint', action='store_true', help='write nothing; exit 1 when an item of the dump is unclassified '
+					'or in no family tag and not on the exclude list (R50, check_all item_physics_unruled)')
 	ap.add_argument('--report-only', action='store_true', help='write the report and the JSON only, not the family tags')
 	ap.add_argument('--list-limit', type=int, default=25, help='items listed per mod in the gap tables')
 	args = ap.parse_args()
@@ -717,6 +726,7 @@ def main():
 	# items the pack removes (global.removedItems, kubejs/startup_scripts/removed/removed_items.js) get no family:
 	# not in the family tags, the JSON or the leftovers
 	removed = removed_ids()
+	all_ids = set(items)
 	for iid in removed:
 		items.pop(iid, None)
 	by_item_nested = load('tags/item_tags_by_item.json', {})
@@ -768,13 +778,18 @@ def main():
 		surv_src = ('tags + gear dump only (no physics/item_physics.json yet: run /dumpphysics for fire-resistant '
 					'non-gear items such as netherite scrap, ancient debris and modded fire-resistant items)')
 
+	excluded = unruled_excluded(all_ids, tags_of, removed)
+	if args.lint:
+		return lint_unruled(results, excluded)
 	write_json(results, survivors, dump is not None)
 	if not args.report_only:
 		write_tags(results, fire_res)
+		_write_tag(os.path.join(TAG_DIR, 'unruled_exclude.json'), excluded)
 		write_leftovers(results)
 		write_jei_hidden(results)
+		write_jei_operator_only(results)
 	write_md(results, survivors, surv_src, dump is not None, args.list_limit)
-	n_unc = sum(1 for r in results.values() if r['family'] == 'unclassified')
+	n_unc = sum(1 for i, r in results.items() if r['family'] == 'unclassified' and i not in excluded)
 	n_def = sum(1 for r in results.values() if r['rung'] == 'mod_default')
 	print('items %d | unclassified %d | mod-default only %d | lava survivors %d | dump %s' % (
 		len(results), n_unc, n_def, len(survivors), 'yes' if dump else 'no (run /dumpphysics)'))
@@ -782,6 +797,43 @@ def main():
 	if args.check and n_unc:
 		return 1
 	return 0
+
+
+def unruled_excluded(all_ids, tags_of, removed):
+	"""R50: the ids the unruled warning skips: the pack's removed items and every match of the exclude list."""
+	ex = Overrides(UNRULED_EXCLUDE, family_col=None)
+	return set(removed) | {i for i in all_ids if ex.lookup(i, tags_of.get(i, []))}
+
+
+def family_tag_members():
+	"""Item ids in the generated family tags as they are on disk (what the game reads)."""
+	out = set()
+	for f in glob.glob(os.path.join(TAG_DIR, 'family', '*.json')):
+		if os.path.basename(f)[:-5] == 'unclassified':
+			continue
+		with open(f, encoding='utf-8') as fh:
+			out.update(v['id'] if isinstance(v, dict) else v for v in json.load(fh)['values'])
+	return out
+
+
+def lint_unruled(results, excluded):
+	"""R50 (item-physics #26): every item of the dump a physics rule reaches, or on the exclude list. Two failures:
+    the rules place it nowhere (unclassified: add an override, rule or exclude row), or the generated family tags
+    miss it (tags older than the dump: rerun this tool). Writes nothing."""
+	tagged = family_tag_members()
+	unc = sorted(i for i, r in results.items() if r['family'] == 'unclassified' and i not in excluded)
+	stale = sorted(i for i, r in results.items() if r['family'] != 'unclassified' and i not in tagged and i not in excluded)
+	for i in unc:
+		print('UNRULED %s (%s): no physics rule reaches it; add a row to tools/item_physics_overrides.csv or '
+			  'tools/item_physics_unruled_exclude.csv' % (i, results[i]['mod']))
+	for i in stale[:40]:
+		print('UNTAGGED %s: classified %s but in no generated family tag; rerun python3 tools/item_physics_audit.py'
+			  % (i, results[i]['family']))
+	if len(stale) > 40:
+		print('UNTAGGED ... and %d more' % (len(stale) - 40))
+	print('item_physics_unruled: %d items, %d unruled, %d untagged, %d excluded' % (
+		len(results), len(unc), len(stale), len(excluded)))
+	return 1 if unc or stale else 0
 
 
 def write_json(results, survivors, have_dump):
@@ -864,6 +916,38 @@ def write_jei_hidden(results):
 				 '\t[\n%s\t].forEach(id => { if (Item.exists(id)) e.hide(id) })\n'
 				 '})\n' % body.replace('\t', '\t\t'))
 	print('jei hidden: %d technical items' % len(ids))
+
+
+# ---- JEI for operators only (R48, jei-coverage #39) --------------------------------------------------------------
+# Technical items JEI_HIDE leaves visible, minus the real player items R46 keeps for everyone, plus creative and debug
+# items of any family (by the path word): shown in JEI only to operators and to creative players in single player
+# (Creative Elements compat/jei/OperatorOnlyJEI). The split is plan_item_physics_3_decisions.md Q6.
+JEI_ALWAYS = [
+	r'spawn_egg',                                                   # spawn eggs (R46)
+	r'^ftbquests:lootcrate$',                                       # loot crate (R40, R46)
+	r'^botania:placeholder$', r'^kubejs:incomplete_item$',          # survival recipe (R46)
+	r'^yuushya:(?!debug_).*_item$', r'^yuushya:sparking_flame$',    # Yuushya tools (R46 split)
+]
+JEI_ALWAYS_RX = re.compile('|'.join('(?:%s)' % r for r in JEI_ALWAYS))
+JEI_CREATIVE_RX = re.compile(r':(?:.*_)?(?:creative|debug)(?:_|$)')
+OUT_JEI_OPERATOR = os.path.join(TAG_DIR, 'jei_operator_only.json')
+
+
+def jei_operator_only(results):
+	out = []
+	for i, r in results.items():
+		if JEI_HIDE_RX.search(i):
+			continue
+		if JEI_CREATIVE_RX.search(i) or (r['family'] == 'technical' and not JEI_ALWAYS_RX.search(i)):
+			out.append(i)
+	return sorted(out)
+
+
+def write_jei_operator_only(results):
+	"""Item tag creativecompat:physics/jei_operator_only (namespace of the physics tree the Creative Elements jar copies)."""
+	ids = jei_operator_only(results)
+	_write_tag(OUT_JEI_OPERATOR, ids)
+	print('jei operator only: %d items' % len(ids))
 
 
 LEFTOVER_KEEP = ('owner_family', 'proposal_note')

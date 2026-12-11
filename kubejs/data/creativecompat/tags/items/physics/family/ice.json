@@ -24,6 +24,7 @@
   {"id": "frostbittenbackport:packed_ice_brick_stairs", "required": false},
   {"id": "frostbittenbackport:packed_ice_brick_wall", "required": false},
   {"id": "frostbittenbackport:packed_ice_bricks", "required": false},
+  {"id": "frostbittenbackport:sharp_icicle", "required": false},
   {"id": "frostbittenbackport:snow_brick_slab", "required": false},
   {"id": "frostbittenbackport:snow_brick_stairs", "required": false},
   {"id": "frostbittenbackport:snow_brick_wall", "required": false},
