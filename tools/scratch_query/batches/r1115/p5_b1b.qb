@@ -12,6 +12,7 @@ waitlog \[zq\] biometag creativedelight:wild_crops/wild_carrots 30
 look is minecraft:forest in each tag
 
 ## SQ-HH-304-site1b | site 1 (P from p5_b1.qb vars) with an aligned-safe box
+@superseded r1115 site variant of SQ-HH-304 (live, r1201d/rows/HH.qb); vars of p5_b1.qb gone (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature hearth_and_harvest
 > forceload remove all

@@ -6,6 +6,7 @@
 pace 1
 
 ## SQ-HOP-11-fixture2 | old jar: place H&H hops (age 4 and 2, stone behind) and H&H tilled end stone, then save
+@superseded old-jar fixture of SQ-HOP-11, itself superseded by SQ-UPG-07 (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature hearth_and_harvest
 bootexpect Done \(

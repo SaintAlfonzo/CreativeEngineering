@@ -181,6 +181,7 @@ end
 look fluid tags list creativedelight: fluids only; composter level against the compost.js value (20 tries: about chance x 20 / 7 levels)
 
 ## SQ-SPF-91b | Brewing: bot drinks a beer, alcohol effect
+@superseded rerun or variant copy of SQ-SPF-91 (live row in r1201d/rows/SPF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/food
 @feature creative_split
 > item replace entity qa weapon.mainhand with brewinandchewin:beer
@@ -242,6 +243,7 @@ expect \[tcprobe\] done: 0 fail
 look one fluid (Create liquid experience); no Cycle, Stockpile, Recovery: checked in the enchanting dumps (compare.py)
 
 ## SQ-LP-RERUN | leaf piles with the pack's decay (tools/leaf_pile_probe.js; SQ-LP-00 to -06 summary)
+@superseded one-off r1106spf summary over the retired zlp probe; leaf piles passed SQ-LP-00 to -06 (mob_block_tweaks.md, 2026-10-22) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 > forceload add 288 288 351 351
 sleep 2

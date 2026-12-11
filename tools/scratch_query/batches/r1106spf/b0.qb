@@ -45,6 +45,7 @@ expect creativeengineering:copper_shield
 look note and label blocks/entities placed on the chest face and on the floor (data shows a sticky note or label); if the bot use did nothing, note it (labels then only checked in CQ-SPF-02)
 
 ## SQ-SPF-22-base | wine clock before the restart
+@superseded r1106spf fixture for SQ-SPF-22 (live, r1201d/rows/SPF.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature creative_split
 > wine time

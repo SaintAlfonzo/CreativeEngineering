@@ -229,11 +229,11 @@ look MG-33 cauldron half (water cauldron over a fire -> salt dust) runs in SQ-SA
 @family server/blocks/food
 @group A
 @commands a 15 x 15 sand pad with a water strip on one side; `/place feature vintagedelight:patch_salt` at its center; `/cdevtest count` the patch blocks; random ticks on the pad (60, `nofluids`); count again
-@pass MG-34: Salt Layers (`vintagedelight:salt`) and raw rock salt blocks placed, no Salt Block (`salt:salt_block`, `vintagedelight:salt_block`); the raw rock salt count is the same after the random ticks
+@pass MG-34: Salt Layers (`vintagedelight:salt`) and rock salt blocks (`hearthandharvest:placed_rock_salt_block`) placed, no Salt Block (`salt:salt_block`, `vintagedelight:salt_block`); the raw rock salt count is the same after the random ticks
 @fails the state swap `vintagedelight:salt_block` -> `salt:raw_rock_salt_block` (`tools/gen_soil_compat.py` STATE_SWAPS; its override of `patch_salt` is not in `kubejs/data/vintagedelight/` now, so the member jar's own feature may be the one that runs); Salt member `Dissolving` rock salt exemption
 @code tools/gen_soil_compat.py development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/worldgen/configured_feature/patch_salt.json development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Dissolving.java
 @jars creativedelight
-@reviewed 2026-12-04
+@reviewed 2026-12-11
 @from MG-34
 pace 0.5
 > gamerule doDaylightCycle false
@@ -258,7 +258,9 @@ expect verb=count block=salt:salt_block n=0\b
 expect verb=count block=vintagedelight:salt_block n=0\b
 > cdevtest randomtick 58137 -62 52008 58150 -61 52022 60 nofluids
 > cdevtest count 58136 -62 52008 58150 -58 52022 hearthandharvest:placed_rock_salt_block
-waitlog verb=count block=salt:raw_rock_salt_block n={RS1}\b 20
+# the patch places rock salt as hearthandharvest:placed_rock_salt_block (r1209ffr: 21 of them; salt:raw_rock_salt_block is
+# the mined block), so the second count reads that id too
+waitlog verb=count block=hearthandharvest:placed_rock_salt_block n={RS}\b 20
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|feature)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 look "Failed to place feature" or 0 layers: the patch needs sand under air at its tries; rerun the place once at another pad spot before calling it a FAIL
 

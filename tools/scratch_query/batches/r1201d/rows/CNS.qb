@@ -86,19 +86,27 @@ look both counts above 0 (event type names as written in events.jsonl; if both 0
 @commands Client on boot 2: WTHIT on a flower pot, a Supplementaries jar, a beehive, a sheared grass block, a glass block, a cake; WTHIT config screen; JEI world tabs (Weathering and Growth, Lightning, Salt) and a cycling crafting page; armor bar with dragon armor; What's New from the menu; hover a Curios item and a Create Central Kitchen cooking guide's meal slot; drop sand into water; open the creative search tab with D&D loaded
 @pass Every line reads as text (no raw `creativecommon.` keys), the plugin group is "Creative Common"; tabs have titles and rows; tinted armor bar; the changelog shows; "Slot:" line and the meal tooltip show; the sand splashes; no crash
 @fails Lang key renamed in Java but not in `assets/creativecommon/lang/en_us.json`, or `kubejs/assets/creativecommon/jei_world` missing
-@reviewed 2026-11-16
+@reviewed 2026-12-11
+# look.at names the target block (driver aim fixed in generators-and-tests G6a, #61: a pot or cake aimed at its
+# block center today passes over it)
 > fill -2 100 0 12 100 4 minecraft:stone
+> fill -2 101 0 12 104 4 minecraft:air
 > setblock 0 101 2 minecraft:potted_poppy
 > setblock 2 101 2 supplementaries:jar
 > setblock 4 101 2 minecraft:beehive
 > setblock 6 101 2 minecraft:glass
 > setblock 8 101 2 minecraft:cake
-do {"look": {"from": "0 102.6 0", "at": "0 101.3 2"}}
+do {"look": {"from": "0 102.62 0", "at": "0 101 2"}}
+do {"wait": 5}
 do {"target": true, "expect": "block minecraft:potted_poppy"}
 shot wthit_pot
-do {"look": {"from": "4 102.6 0", "at": "4 101.5 2"}}
+do {"look": {"from": "4 102.62 0", "at": "4 101 2"}}
+do {"wait": 5}
+do {"target": true, "expect": "block minecraft:beehive"}
 shot wthit_hive
-do {"look": {"from": "8 102.6 0", "at": "8 101.3 2"}}
+do {"look": {"from": "8 102.62 0", "at": "8 101 2"}}
+do {"wait": 5}
+do {"target": true, "expect": "block minecraft:cake"}
 shot wthit_cake
 do {"tooltip_text": "creativeequipment:red_stepstool", "expect": "Slot:"}
 do {"wait": "jei"}

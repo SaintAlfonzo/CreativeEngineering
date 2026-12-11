@@ -3,6 +3,7 @@
 pace 1
 
 ## SQ-SLK-01b | cow at 18 blocks: reaches the salt and licks it (lick interval 200, stage chance 1.0 in this boot)
+@superseded rerun or variant copy of SQ-SLK-01 (live row in r1201d/rows/HH.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/food
 @feature salt
 > forceload add 21690 3994 21750 4006

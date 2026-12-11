@@ -29,6 +29,7 @@ expect MELT09b-rareice-melted-on$
 look kept 60 s at false; melted (watch tick) after the edit to true; toml back to false at the end
 
 ## SQ-HH-1546c2 | netherite + tilling area till, each cell watched from before the use (randomTickSpeed 0: bare tilled end stone reverts on a random tick)
+@superseded r1115 diagnostic copy of SQ-HH-1546c (live, r1201d/rows/HOP.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/farming
 @feature hearth_and_harvest
 > gamerule randomTickSpeed 0

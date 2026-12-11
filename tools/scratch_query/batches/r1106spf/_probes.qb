@@ -3,6 +3,7 @@
 pace 1
 
 ## SQ-SPF-01@S@ | Common: NCH recipes, andesite alloy, copper ingot tag
+@superseded gen.sh probe template, not a row; the expanded row SQ-SPF-01 is live in r1201d/rows/SPF.qb (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature creative_split
 > zq recipes creativecommon:
@@ -11,6 +12,7 @@ pace 1
 look per-jar namespaces present; andesite alloy recipes same as base
 
 ## SQ-SPF-04@S@ | Common: potions registered, brewing ingredients
+@superseded gen.sh probe template, not a row; the expanded row SQ-SPF-04 is live in r1201d/rows/SPF.qb (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature creative_split
 > zq potion creativecommon:long_reach
@@ -21,6 +23,7 @@ look per-jar namespaces present; andesite alloy recipes same as base
 look every creativecommon: potion registered (new jars); brewing lines as base
 
 ## SQ-SPF-61@S@ | Engineering items: recipes making each item family
+@superseded gen.sh probe template, not a row; the expanded row SQ-SPF-61 is live in r1201d/rows/SPF.qb (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature creative_split
 > zq makes component_copper
@@ -35,6 +38,7 @@ look every creativecommon: potion registered (new jars); brewing lines as base
 look every family has recipes, counts as base
 
 ## SQ-SPF-80@S@ | Delight: cooking and cutting counts, five dishes
+@superseded gen.sh probe template, not a row; the expanded row SQ-SPF-80 is live in r1201d/rows/SPF.qb (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature creative_split
 > zq bytype farmersdelight:cooking
@@ -47,6 +51,7 @@ look every family has recipes, counts as base
 look counts and food values identical to base
 
 ## SQ-SPF-82@S@ | Delight moved in: torch and seeds recipes, millable seeds tag
+@superseded gen.sh probe template, not a row; the expanded row SQ-SPF-82 is live in r1201d/rows/SPF.qb (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature creative_split
 > zq recipes torch_crafting_animal_fat
@@ -56,6 +61,7 @@ look counts and food values identical to base
 look present under creativedelight: on the new jars; tags same as base
 
 ## SQ-SPF-90@S@ | Brewing: Vinery fermentation count
+@superseded gen.sh probe template, not a row; the expanded row SQ-SPF-90 is live in r1201d/rows/SPF.qb (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature creative_split
 > zq bytype vinery:wine_fermentation
@@ -63,6 +69,7 @@ look present under creativedelight: on the new jars; tags same as base
 look count identical to base
 
 ## SQ-SPF-91@S@ | Brewing: Brewin' fermenting count
+@superseded gen.sh probe template, not a row; the expanded row SQ-SPF-91 is live in r1201d/rows/SPF.qb (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature creative_split
 > zq bytype brewinandchewin:fermenting
@@ -70,6 +77,7 @@ look count identical to base
 look count identical to base
 
 ## SQ-SPF-62@S@ | Engineering: IE recipe count
+@superseded gen.sh probe template, not a row; the expanded row SQ-SPF-62 is live in r1201d/rows/SPF.qb (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature creative_split
 > zq bytype immersiveengineering:sawmill

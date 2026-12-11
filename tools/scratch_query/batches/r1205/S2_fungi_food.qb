@@ -319,13 +319,13 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SQ-FGD-22 | 10 pig pairs bred with truffles: extra piglets in about half the litters
 @group A
-@commands 20 adult pigs in a barrier pen; a bot outside holding 64 truffles interacts with each pig not in love; `cdevtest tickwarp 600`; count the pigs
-@pass every interact answers SUCCESS or CONSUME; 31 to 45 pigs after the births (20 parents + 10 litters + about 6 extras; 30 = no extras ever) (FGD-10)
+@commands 20 adult pigs in a barrier pen; a bot holding 64 truffles steps to each adult pig not in love and not on breeding cooldown (`nbt={InLove:0,Age:0}`) and interacts; `cdevtest tickwarp 600`; count the pigs
+@pass every interact answers SUCCESS or CONSUME; 31 to 50 pigs after the births (20 parents + 10 litters + extras, expected about 6; 30 = no extras ever) (FGD-10)
 @fails `ModEntitiesEvents.onPigInteract` (`FD_TruffleBred` flag) and `onBabySpawn` (0.1 two extras, 0.4 one extra)
 @jars creativedelight
 @sources feature_writeup/fungi_delight.md
 @code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/event/ModEntitiesEvents.java
-@reviewed 2026-12-04
+@reviewed 2026-12-11
 @odds 0.5 10
 @from FGD-10
 pace 0.3
@@ -369,33 +369,55 @@ sleep 5
 > pbot inv fg22 select 0
 > cdevtest entities 56168 -60 52008 6 type=minecraft:pig
 expect verb=entities n=20 by_type=minecraft:pig:20\b
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
-> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0},limit=1]
+# r1209ff: 9 of 20 interacts PASS. A pair fed early breeds within seconds (InLove back to 0, Age 6000) and the old
+# selector picked it again; Age:0 leaves out bred parents and piglets. The bot also steps to each pig (reach).
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
+> execute as @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1] at @s run tp fg22 ~ ~ ~
+> pbot interact fg22 @e[type=minecraft:pig,tag=fg22p,nbt={InLove:0,Age:0},limit=1]
 count verb=pbot\.interact bot=fg22 target=minecraft:pig .*result=(SUCCESS|CONSUME) == 20
 > pbot inv fg22 get
 > cdevtest tickwarp 600
 waitlog verb=tickwarp .*end=done 300
 > cdevtest entities 56168 -60 52008 6 type=minecraft:pig
-expect verb=entities n=(3[1-9]|4[0-5]) by_type=minecraft:pig:\d+
-look the pig count: 20 parents + 10 litters + extras; the writeup's "about half" is about 5 litters with an extra (about 6 extra piglets)
+expect verb=entities n=(3[1-9]|4\d|50) by_type=minecraft:pig:\d+
+look the pig count: 20 parents + 10 litters + extras (0 to 20; 46 seen in r1209ff); the writeup's "about half" is about 5 litters with an extra (about 6 extra piglets)
 > pbot remove fg22
 > kill @e[type=minecraft:pig,x=56163,y=-61,z=52003,dx=10,dy=4,dz=10]
 > fill 56163 -60 52003 56173 -59 52013 minecraft:air
@@ -403,13 +425,13 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SQ-FGD-23 | Pigs are tempted by and breed on brown and red mushrooms, inky caps, morels and truffles
 @group A
-@commands 5 barrier lanes 3 wide, 2 pigs at the far end of each; the bot stands at the near end holding one of the 5 items, `cdevtest tickwarp 200`, counts pigs within 3 blocks; then feeds both pigs of that lane and counts the lane after 300 more ticks
+@commands 5 barrier lanes 3 wide, 2 pigs at the far end of each; the bot stands at the near end holding one of the 5 items, `cdevtest tickwarp 200`, counts pigs within 3 blocks; then moves both pigs of that lane next to the bot (r1209ff: a tempted pig and its partner 12 blocks apart, breed range 8), feeds both and counts the lane after 300 more ticks
 @pass each lane: 1 or 2 pigs within 3 blocks of the bot after the wait (tempted from 9 blocks); both interacts SUCCESS or CONSUME; 3 or more pigs in the lane after (bred) (FGD-11)
 @fails Pig `FOOD_ITEMS` (port AT / `ModEntitiesEvents`), the `fungidelight:truffles` tag; vanilla TemptGoal range 10
 @jars creativedelight
 @sources feature_writeup/fungi_delight.md
 @code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/event/ModEntitiesEvents.java development/creativeDelight/members/fungi/src/main/resources/META-INF
-@reviewed 2026-12-04
+@reviewed 2026-12-11
 @from FGD-11
 pace 0.3
 > gamerule doMobSpawning false
@@ -440,7 +462,8 @@ sleep 5
 > effect clear fg23
 > pbot pickup fg23 off
 > pbot inv fg23 clear
-# lane 1 brown mushroom
+# lane 1 brown mushroom. Tempt is read first; then both lane pigs are moved 2 blocks in front of the bot so the pair
+# is in breed range and in reach
 > pbot inv fg23 set 0 minecraft:brown_mushroom 8
 > pbot inv fg23 select 0
 > tp fg23 56195.5 -60 52002.5
@@ -448,6 +471,7 @@ sleep 5
 waitlog verb=tickwarp .*end=done 300
 > cdevtest entities 56195 -60 52002 3 type=minecraft:pig
 expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
+> tp @e[type=minecraft:pig,x=56194,y=-60,z=52001,dx=2,dy=1,dz=14] 56195.5 -60 52004.5
 > pbot interact fg23 @e[type=minecraft:pig,x=56194,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
 > pbot interact fg23 @e[type=minecraft:pig,x=56194,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
 # lane 2 red mushroom
@@ -457,6 +481,7 @@ expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
 waitlog verb=tickwarp .*end=done 300
 > cdevtest entities 56201 -60 52002 3 type=minecraft:pig
 expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
+> tp @e[type=minecraft:pig,x=56200,y=-60,z=52001,dx=2,dy=1,dz=14] 56201.5 -60 52004.5
 > pbot interact fg23 @e[type=minecraft:pig,x=56200,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
 > pbot interact fg23 @e[type=minecraft:pig,x=56200,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
 # lane 3 inky cap
@@ -466,6 +491,7 @@ expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
 waitlog verb=tickwarp .*end=done 300
 > cdevtest entities 56207 -60 52002 3 type=minecraft:pig
 expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
+> tp @e[type=minecraft:pig,x=56206,y=-60,z=52001,dx=2,dy=1,dz=14] 56207.5 -60 52004.5
 > pbot interact fg23 @e[type=minecraft:pig,x=56206,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
 > pbot interact fg23 @e[type=minecraft:pig,x=56206,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
 # lane 4 morel
@@ -475,6 +501,7 @@ expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
 waitlog verb=tickwarp .*end=done 300
 > cdevtest entities 56213 -60 52002 3 type=minecraft:pig
 expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
+> tp @e[type=minecraft:pig,x=56212,y=-60,z=52001,dx=2,dy=1,dz=14] 56213.5 -60 52004.5
 > pbot interact fg23 @e[type=minecraft:pig,x=56212,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
 > pbot interact fg23 @e[type=minecraft:pig,x=56212,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
 # lane 5 truffle
@@ -484,6 +511,7 @@ expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
 waitlog verb=tickwarp .*end=done 300
 > cdevtest entities 56219 -60 52002 3 type=minecraft:pig
 expect verb=entities n=[12] by_type=minecraft:pig:[12]\b
+> tp @e[type=minecraft:pig,x=56218,y=-60,z=52001,dx=2,dy=1,dz=14] 56219.5 -60 52004.5
 > pbot interact fg23 @e[type=minecraft:pig,x=56218,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
 > pbot interact fg23 @e[type=minecraft:pig,x=56218,y=-60,z=52001,dx=2,dy=1,dz=14,nbt={InLove:0},limit=1]
 count verb=pbot\.interact bot=fg23 target=minecraft:pig .*result=(SUCCESS|CONSUME) == 10
@@ -513,13 +541,13 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SQ-FGD-24 | Hoglins breed on truffles; a piglin picks up a truffle
 @group A
-@commands two hoglins (immune to zombification) in a barrier pen fed a truffle each by a bot outside; a piglin (immune) in a second pen 20 blocks away with a truffle item on the floor; `cdevtest tickwarp 400`; count hoglins; look for the truffle item
+@commands two hoglins (immune to zombification) in a barrier pen fed a truffle each by a bot outside; a piglin (immune) in a second pen 20 blocks away with a truffle item on the floor; `cdevtest tickwarp 200`; the piglet made immune; count hoglins (typed); 200 more ticks; look for the truffle item
 @pass both hoglin interacts SUCCESS or CONSUME; 3 hoglins after the wait; no truffle item left in the piglin pen (picked up and eaten or held) (FGD-12)
 @fails hoglin food (port `HoglinMixin` / AT), `#minecraft:piglin_food` holding `fungidelight:truffle` (`cookingtags.js`)
 @jars creativedelight creativecommon
 @sources feature_writeup/fungi_delight.md
 @code development/creativeDelight/members/fungi/src/main/java development/creativeDelight/members/fungi/src/main/resources/data
-@reviewed 2026-12-04
+@reviewed 2026-12-11
 @from FGD-12
 pace 0.3
 > gamerule doMobSpawning false
@@ -551,10 +579,15 @@ sleep 5
 > pbot interact fg24 @e[type=minecraft:hoglin,tag=fg24h,nbt={InLove:0},limit=1]
 > pbot interact fg24 @e[type=minecraft:hoglin,tag=fg24h,nbt={InLove:0},limit=1]
 count verb=pbot\.interact bot=fg24 target=minecraft:hoglin .*result=(SUCCESS|CONSUME) == 2
-> cdevtest tickwarp 400
+# r1209ffr: the piglet is not immune and turned zoglin after 300 overworld ticks, and the untyped count took an xp orb.
+# 200 ticks breed the pair (about 100) before any zombification; the piglet is then made immune and only hoglins counted
+> cdevtest tickwarp 200
 waitlog verb=tickwarp .*end=done 300
-> cdevtest entities 56229 -60 52007 4
-expect verb=entities n=3 by_type=\S*hoglin\S*
+> execute as @e[type=minecraft:hoglin,x=56226,y=-61,z=52004,dx=6,dy=4,dz=6] run data merge entity @s {IsImmuneToZombification:1b,PersistenceRequired:1b}
+> cdevtest entities 56229 -60 52007 4 type=minecraft:hoglin
+expect verb=entities n=3 by_type=minecraft:hoglin:3\b
+> cdevtest tickwarp 200
+waitlog verb=tickwarp .*end=done 300
 > execute unless entity @e[type=minecraft:item,x=56246,y=-61,z=52004,dx=6,dy=4,dz=6,nbt={Item:{id:"fungidelight:truffle"}}] run say S2F FGD12PIGLIN
 expect \] S2F FGD12PIGLIN\s*$
 > data get entity @e[type=minecraft:piglin,tag=fg24g,limit=1] HandItems

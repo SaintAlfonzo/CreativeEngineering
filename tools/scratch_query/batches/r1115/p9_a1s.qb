@@ -10,6 +10,7 @@ sleep 45
 waitlog \[zp9\] unknown subcommand nothing 120
 
 ## SQ-FDI-04y | repeat bite of an eaten food (queue +1, tasted unchanged); pumpkin pie food data
+@superseded rerun or variant copy of SQ-FDI-04 (live row in r1201d/rows/FDI.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature food_dictionary
 > pbot spawn fd7 26 -60 1004 minecraft:overworld survival

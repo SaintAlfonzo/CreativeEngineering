@@ -35,6 +35,7 @@ expect S5R2 setup done
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-PSF-08a | start (r1103 p2_R2: air over the farmland before it is set, soil read back): melon stems on mulch and on farmland, fertileSoilBoost = false (read in SQ-PSF-08)
+@superseded rerun or variant copy of SQ-PSF-08 (live row in r1201d/rows/PSU.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature crops
 # stone on all four sides of each stem: no fruit can grow, so the stem stays melon_stem and its age is readable
@@ -82,6 +83,7 @@ reject S5SOIL farmland turned to dirt
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
 
 ## SQ-RB-21b | Copper Pot, 3 meals' inputs and 1 bowl in slot 5: no bowl lost (pure bowl-food recipe)
+@superseded rerun or variant copy of SQ-RB-21 (live row in r1201d/rows/RB.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature remainder_buffer
 # r1103 p2: the probe's last pick (rusticdelight:cooking/fried_chicken) also leaves a glass bottle (cooking oil); with
@@ -166,6 +168,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look tomatoes 9..18 in total (1 to 2 per vine)
 
 ## SQ-FCB-07c | granite cutting board cuts with a knife (cut half of SQ-FCB-07: the pack has no carrot cutting recipe)
+@superseded rerun or variant copy of SQ-FCB-07 (live row in r1201d/rows/PSU.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature kitchen
 > setblock {S5H1+404} {S5H2} {S5H3+10} farmersdelight:granite_cutting_board
@@ -257,6 +260,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look per-minute ages (rows/SQ-PSF-08.log, S5F8 lines; elapsed times in the shell file) and the final pair: mulch not more than 2 stages ahead at randomTickSpeed 3
 
 ## SQ-PSF-08b | (boot 2, fertileSoilBoost true; r1103 p2_R2 farmland fix) fertileSoilBoost = true: the mulch stem races ahead
+@superseded rerun or variant copy of SQ-PSF-08 (live row in r1201d/rows/PSU.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature crops
 # fresh stems east of the SQ-PSF-08 pair; read every minute for 6 min, verdict on the 4 min and the last reading

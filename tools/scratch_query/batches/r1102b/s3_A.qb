@@ -1265,6 +1265,7 @@ expect Slot: 6b?, id: "largemeals:potato_soup"
 reject Slot: 7b?, id: "minecraft:bowl"
 
 ## SQ-LGM-04b | Sweet Berry Custard cooks with a glass bottle (pot 186; stack size row SQ-LGM-04 above)
+@superseded rerun or variant copy of SQ-LGM-04 (live row in r1201d/rows/LGM.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature large_meals
 > setblock 186 -60 500 minecraft:campfire[lit=true]
@@ -1286,6 +1287,7 @@ expect \[zact\] kill minecraft:sheep x20 held minecraft:stone_sword dead 20: (?!
 look about half of each knife batch drops a rack; the burning batch has no raw rack
 
 ## SQ-LGM-06b | cutting board: raw and cooked rack give 4 chops (board at 195)
+@superseded rerun or variant copy of SQ-LGM-06 (live row in r1201d/rows/LGM.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature large_meals
 > setblock 195 -60 500 farmersdelight:cutting_board
@@ -1510,6 +1512,7 @@ look the two last reads (20 ticks apart) are the same burnt entry; no block-upda
 look sauce use on the raw skewer: no BBQSeasoning in the first grill read; chili powder: BBQSeasoning in the second; board: the cooked skewer gets the sauce, sauce Damage 1 (16 -> 15)
 
 ## SQ-RDX-03b | Pancakes plate serves Supplementaries pancakes (plate at 238; sneak-use half: s3_skip.md)
+@superseded rerun or variant copy of SQ-RDX-03 (live row in r1201d/rows/RDX.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature rustic_delight
 > setblock 238 -60 500 rusticdelight:pancakes
@@ -1526,6 +1529,7 @@ expect \[zact\] break 238 -60 500 rusticdelight:pancakes held none: true, .*supp
 > pbot remove rdx3
 
 ## SQ-RDX-08b | Glowing Calamari Crate places and drops itself (crate at 244)
+@superseded rerun or variant copy of SQ-RDX-08 (live row in r1201d/rows/RDX.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature rustic_delight
 > setblock 244 -60 500 rusticdelight:glowing_calamari_crate
@@ -1535,6 +1539,7 @@ expect \[zact\] break 238 -60 500 rusticdelight:pancakes held none: true, .*supp
 count \[zact\] break 244 -60 500 rusticdelight:glowing_calamari_crate held \S+: true, .*drops rusticdelight:glowing_calamari_crate x1$ == 2
 
 ## SQ-RDX-12b | knife on Glowing Calamari: 2 slices and a bone meal (board at 250)
+@superseded rerun or variant copy of SQ-RDX-12 (live row in r1201d/rows/RDX.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature rustic_delight
 > setblock 250 -60 500 farmersdelight:cutting_board

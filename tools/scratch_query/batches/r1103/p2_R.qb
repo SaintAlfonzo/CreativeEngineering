@@ -279,6 +279,7 @@ expect item:farmersrespite:wild_tea_bush
 bootreject RespitePottedTeaBush.*(WARN|could not|failed)
 
 ## SQ-CN-04 | knife on mature corn: about 10 cobs in 40; hand and age 3 none (loot run as a bot: LootJS matchMainHand)
+@superseded Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-04, r1201d/rows/RD.qb); zq probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature cans
 > setblock {R1+2} {R2-1} {R3+134} minecraft:farmland[moisture=7]

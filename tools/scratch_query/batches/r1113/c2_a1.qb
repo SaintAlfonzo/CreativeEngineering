@@ -617,6 +617,7 @@ kjsreject NoClassDefFoundError.*CommonConfig|ClassNotFoundException.*CommonConfi
 look no class-load error for com.SaintAlfonzo.creativecommon.CommonConfig; the interval is read (horse with mount armor effect: client / CQ row)
 
 ## SQ-CNS-04 | no Compat / CD / Common mixin failures; Curios hands, face, feet slots registered by Equipment
+@superseded renamed SQ-CSN-04 (live, r1201d/rows/CNS.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature raspberry_pie
 bootreject (creativecompat|creativedelight|creativecommon)\.mixins\.json.*(rror|ailed|could not)
@@ -629,6 +630,7 @@ expect (?i)feet
 look the curios list output names the slot types hands, face and feet (registered by Equipment)
 
 ## SQ-CNS-05 | Common's JFR events (creativecommon.ServerTick, LevelTick) are recorded
+@superseded renamed SQ-CSN-05 (live, r1201d/rows/CNS.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature raspberry_pie
 shell for p in $(pgrep -x java); do [ "$(readlink /proc/$p/cwd)" = "$PWD" ] && jcmd $p JFR.dump name=ce filename=$PWD/perf/c2_cns05.jfr 2>&1 | tail -1; done; ls -la perf/c2_cns05.jfr 2>&1 | tail -1

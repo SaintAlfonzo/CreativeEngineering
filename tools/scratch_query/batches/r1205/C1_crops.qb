@@ -51,6 +51,9 @@ look tobacco 0 %, 43 %, "Mature"; wheat and the melon stem one Growth line each.
 @pass CR-26: wooden / stone no harvest lines; copper / golden "Harvest area: 2x2, toward where you look"; iron / steel / manasteel "3x3"; diamond / netherite / elementium "4x4, toward where you look"; echo / felsic / dragon "5x5"; each with an area also has the right-click / break line
 @fails the hoe area table and tooltip (Creative Delight harvest)
 @from CR-26
+@reviewed 2026-12-11
+# manasteel 3x3 is the owner's ruling (crops #64, 2026-12-10): the game gave 4x4 in r1209ff, a product fix in the
+# scratch-fixes plan G4; the row stays as written
 do {"tooltip_text": "minecraft:wooden_hoe", "reject": "Harvest area"}
 do {"tooltip_text": "minecraft:stone_hoe", "reject": "Harvest area"}
 do {"tooltip_text": "everythingcopper:copper_hoe", "expect": "Harvest area: 2x2, toward where you look"}
@@ -374,7 +377,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass CR-34: a Farmer's Respite coffee bush beside wheat breaks on its first random tick (cell air), all 24 wheat stay, no Wither Roots or Wild Coffee Bush; a stage-2 stem picked by hand gives 1 `rusticdelight:coffee_beans` (the coffee merge, item_merges.md 2.8) and goes to age 0; CR-37: a fruiting leaf drops an orange and turns plain, hand-placed leaves never flower; CR-13: record whether red grape seeds plant on fertile soil, farmland refused; CR-46: no wild flax by rivers or beaches (group B); CR-70: `weights 6:1:1` and `[NCH.cfg] CROP_DROPS.redWeight overridden` in the log, `enabled = false` -> `rewrote 0 of 1`; CR-77: the 2nd melon about 5 minutes after the restart (stem_fruit.dat keeps the time); CR-76: winter melons grow slower than summer, WTHIT red line by hand; CR-91: open plot later than glass in winter (eyeball, client)
 @code development/creativeDelight/src/main development/creativeCommon/src/main
 @from CR-13 CR-34 CR-37 CR-46 CR-70 CR-76 CR-77 CR-91
-@reviewed 2026-12-08
+@reviewed 2026-12-11
 # ids: farmersrespite:coffee_bush[half] / coffee_stem[age,facing] / wither_roots / wild_coffee_bush (Farmer's Respite
 # blockstates), fruitsdelight:orange_leaves[type=leaves|flowers|fruits], Fertile Soil = immersive_weathering:mulch_block.
 # Pepper keys: creativedelight-common.toml [crop_drops.bell_peppers] enabled / redWeight / redBonusChance (CDConfig.java),
@@ -409,6 +412,7 @@ expect verb=state pos=12037,-60,12402 state=minecraft:air
 > cdevtest count 12039 -60 12407 12043 -59 12411 farmersrespite:wither_roots
 > cdevtest count 12039 -60 12407 12043 -59 12411 farmersrespite:wild_coffee_bush
 > cdevtest state 12041 -60 12409
+expect verb=count block=farmersrespite:wild_coffee_bush n=0\b
 count verb=count block=minecraft:wheat n=24\b == 2
 expect verb=count block=farmersrespite:wither_roots n=0\b
 expect verb=state pos=12041,-60,12409 state=minecraft:air
@@ -449,7 +453,7 @@ waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
 sleep 20
 > gamerule randomTickSpeed 3
 > fill 12032 -60 12400 12047 -54 12415 minecraft:air
-look CR-13: record the mulch_block state line (red grape bush planted or air; the test only records it); CR-34: the second wheat count below 24 and the wither_roots / wild_coffee_bush counts above 0, the coffee state grown; CR-70: after `enabled = false` the reload's crop-drops line (the doc's `rewrote 0 of 1`, or a skip line) and no second weights line. CR-77 / CR-76 (melon wait across a restart, winter vs summer), CR-46 (group B: no wild flax by rivers or beaches) and CR-91 (client) by hand or their own rows
+look CR-13: record the mulch_block state line (red grape bush planted or air; the test only records it); CR-34 is checked above (coffee bush cell air after the random ticks, both wheat counts 24, no wither roots; stem gives 1 rusticdelight:coffee_beans); the wild_coffee_bush count 0; CR-70: after `enabled = false` the reload's crop-drops line (the doc's `rewrote 0 of 1`, or a skip line) and no second weights line. CR-77 / CR-76 (melon wait across a restart, winter vs summer), CR-46 (group B: no wild flax by rivers or beaches) and CR-91 (client) by hand or their own rows
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## CQ-BOT-02 | Botany Pots: JEI times, soil modifier, no bone meal, tooltip

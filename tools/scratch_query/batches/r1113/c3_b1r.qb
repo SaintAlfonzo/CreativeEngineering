@@ -6,6 +6,7 @@
 pace 1
 
 ## SQ-CDW-02r | rubber trees in the c3_b1 jungle box (count was 0): is the box jungle, are there rubber trees
+@superseded rerun or variant copy of SQ-CDW-02 (live row in r1201d/rows/MIN.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature creative_delight
 > forceload add 32 -1600 191 -1441
@@ -42,6 +43,7 @@ reject Unknown or incomplete command|Expected whitespace
 look batch prints its start (or a result / "already running"), status answers; the async batch is stopped at once
 
 ## SQ-MIN-07r | fishing-net kelp table rolled AT the river and the ocean (c3_b1 rolled at the console origin)
+@superseded rerun or variant copy of SQ-MIN-07 (live row in r1201d/rows/MIN.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/food
 @feature creative_delight
 > forceload add -400 16
@@ -65,6 +67,7 @@ reject Couldn't parse loot table|Unknown loot table|biome_tag.*(not registered|U
 look river: some oceanic_delight:salmon_eggs (weight 3 of 28), no shrimp; ocean (minecraft:ocean, in shrimp_ocean): some oceanic_delight:shrimp (4 of 29), no salmon eggs. Neither in 30 rolls each = the biome_tag condition reads false (creativedelight/loot/BiomeTagCondition.java)
 
 ## SQ-FCK-08r | Mini Cantaloupe (delightful:cantaloupe) in the c3_b1 desert and badlands boxes
+@superseded rerun or variant copy of SQ-FCK-08 (live row in r1201d/rows/FCK.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature bee_nests
 > forceload add -1600 -832 -1377 -609

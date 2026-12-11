@@ -15,6 +15,7 @@
 pace 2
 
 ## SQ-CN-04b | corn knife harvest by a player: corncobs from age 7 with a knife only (x 100..106)
+@superseded corn knife harvest copy of SQ-CN-04; Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-04, r1201d/rows/RD.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/player/food
 @feature cans
 bootexpect Done \(

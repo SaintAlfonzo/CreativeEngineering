@@ -75,6 +75,7 @@ expect RSP14 brewed one
 look the data get line shows the brewed Green Tea in slot 4 (or 2 waiting); if Green Tea needs 2 leaves the level stays 3: judge from the recipe line of SQ-RSP-02
 
 ## SQ-FR-05a | (reference) Fruits Delight present in this boot: its three scripts ran
+@superseded rerun or variant copy of SQ-FR-05 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature fruits_delight
 # SQ-FR-05 proper is in s2_N.qb (Fruits Delight jar out); this row is the "with" baseline for the same greps.
@@ -949,6 +950,7 @@ expect food farmersrespite:coffee_cake_slice: nutrition \d+, modifier [\d.]+, ef
 expect food farmersrespite:rose_hip_pie_slice: nutrition \d+, modifier [\d.]+, effects \[minecraft:regeneration amp 0 400t x1(\.0)?\]
 
 ## SQ-CN-01 | corncob, corn popsicle, cob pipe exist; pipe stacks to 1
+@superseded Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-01, r1201d/rows/RD.qb); zq probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature cans
 > zq item creativeengineering:corncob
@@ -959,6 +961,7 @@ expect item creativeengineering:corn_popsicle: class
 expect item creativeengineering:cob_pipe: class .*max stack 1$
 
 ## SQ-CN-02 | corn recipes and the 0.1 corncob byproducts
+@superseded Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-02, r1201d/rows/RD.qb); zq probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature cans
 > zq rdetail corncob
@@ -975,6 +978,7 @@ expect createmilling/(wild_)?corn_cornmeal
 look cutting gives 6 kernels; popsicle uses the ice cubes tag; Create crushing / milling and the IE crusher list a 0.1 corncob (second results are not shown by rdetail: check JEI or the recipe JSON if needed); the mortar corn_cornmeal gives 3 cornmeal only
 
 ## SQ-CN-03 | corncob compost chance 0.3
+@superseded Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-03, r1201d/rows/RD.qb); zq probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/food
 @feature cans
 > dumpcompost
@@ -983,6 +987,7 @@ shell python3 -I -c "import json;d=json.load(open('kubejs/exported/compost/compo
 shell python3 -I -c "import json,sys;d=json.load(open('kubejs/exported/compost/compost.json'));sys.exit(0 if (d['now'].get('creativeengineering:corncob') or {}).get('chance')==0.3 else 1)"
 
 ## SQ-CN-04 | knife on mature corn: about 10 cobs in 40; hand and age 3 none
+@superseded Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-04, r1201d/rows/RD.qb); zq probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature cans
 > setblock {H1+2} {H2-1} {H3+134} minecraft:farmland[moisture=7]
@@ -1009,6 +1014,7 @@ waitlog \[zcount\] entities 30
 look first zcount: about 10 corncobs from the 40 knife rolls (merged stacks: add the counts); second zcount (hand on age 7, knife on age 3) has no corncob
 
 ## SQ-CN-05 | cob pipe in the curios tags
+@superseded Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-05, r1201d/rows/RD.qb); zq probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature cans
 > zq tagsof creativeengineering:cob_pipe
@@ -1017,6 +1023,7 @@ reject item tags of creativeengineering:cob_pipe: .*curios:mouth
 expect item tags of creativeengineering:cob_pipe: .*curios:face
 
 ## SQ-CN-07 | corn trades: farmer L1 and L2, wandering trader
+@superseded Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-07, r1201d/rows/RD.qb); zq probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature cans
 > ztrades farmer 1 3
@@ -1236,6 +1243,7 @@ bootreject handPieBake is not a function
 kjsreject (?i)\[NCH\].*error
 
 ## SQ-CN-06 | corn in villager wanted / food items
+@superseded Corn Delight queue ids renamed SQ-CORN- (live SQ-CORN-06, r1201d/rows/RD.qb); zq probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature cans
 bootexpect \[corn-delight\] corn is villager food \(\d+ wanted items, \d+ food items\)
@@ -1358,6 +1366,7 @@ expect recipes matching vintagedelight:pb_j: 0
 expect recipes matching fungidelight:inky_cap_salad: 0
 
 ## SQ-DF-03b | /kubejs errors after the boot
+@superseded rerun or variant copy of SQ-DF-03 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature delightful
 > kubejs errors

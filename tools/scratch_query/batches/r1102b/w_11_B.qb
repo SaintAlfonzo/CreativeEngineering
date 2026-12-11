@@ -63,6 +63,7 @@ bootreject (?i)(error|exception).*mushroom-spawns
 look "chunks with a match by surface biome": mushroom_fields at least 300 chunks; huge inky about 1 of 3 chunks, huge morel 1 of 4; inky and morel singles at depth 0..1; colonies next to dirt / podzol
 
 ## SQ-FGD-15c-nat | natural animals before any summon (by biome and Type)
+@superseded one-off r1103w diagnostic (natural animals before summons); live SQ-FGD-15c (r1201d/rows/FGD.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature fungi_delight
 shell for b in "MF {MF1} {MF2}" "DF {DF1} {DF3}" "MG {MG1} {MG3}"; do set -- $b; echo "== $1 square (natural)"; python3 -I $INST/tools/scratch_query/region_blocks.py entities cdj5c '^(minecraft:mooshroom|fungidelight:[a-z_]+_cow)$' --field Type --box $(($2-150)) $(($3-150)) $(($2+150)) $(($3+150)); done

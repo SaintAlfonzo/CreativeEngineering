@@ -13,27 +13,34 @@
 @@table
 ## SQ-NE-01 | an adult emu lays in its nest, not on the ground; a filled nest gives one egg; a hoe breaks it (NE-03, NE-08)
 @group A
-@commands fenced 5 x 5 pen with an emu nest and an adult Alex's Mobs emu; `tickwarp` up to 10 in-game minutes until the nest is `creativedelight:emu_egg_nest`; ground items counted; the filled nest used by an empty hand (`/cdevtest use`); the nest broken with an iron hoe
+@commands barrier-walled 5 x 5 pen with an emu nest and an adult Alex's Mobs emu; `tickwarp` up to 10 in-game minutes until the nest is `creativedelight:emu_egg_nest`; ground items counted; the filled nest used by an empty hand (`/cdevtest use`); the nest broken with an iron hoe
 @pass NE-03: `waituntil ... end=ok` (an egg nest within 12000 ticks), no `alexsmobs:emu_egg` item entity in the pen; NE-08: the use gives one `alexsmobs:emu_egg` (held after) and the nest goes back to `creativedelight:emu_nest` or keeps fewer eggs; the hoe break drops the nest's loot (oak bark for the emu nest; LOOK whether leftover eggs drop)
-@fails no lay: `EmuNests` goal not added to the emu (Alex's Mobs class name), `LayEggInNestGoalMixin`; egg on the ground: the emu's own lay tick not cancelled near a nest; use gives nothing: Incubation's nest `use` path for the emu egg item
+@fails emu missing after the wait: it left the pen or died (the entities reads); no lay: `EmuNests` goal not added to the emu (Alex's Mobs class name), `LayEggInNestGoalMixin`; egg on the ground: the emu's own lay tick not cancelled near a nest; use gives nothing: Incubation's nest `use` path for the emu egg item
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation
 @jars creativedelight
 @sources feature_writeup/nests.md
 @from feature_writeup/nests.md NE-03 NE-08
-@reviewed 2026-12-04
+@reviewed 2026-12-11
 > gamerule doMobSpawning false
 > forceload add 6848 6400 6879 6431
 sleep 2
-> fill 6850 -60 6402 6856 -60 6408 minecraft:oak_fence
-> fill 6851 -60 6403 6855 -60 6407 minecraft:air
+# r1209ff: the emu was gone after the wait and laid nowhere in the pen: /fill fences stand as unconnected posts. Barrier
+# walls 3 high hold it; the emu is read before and after the wait
+> fill 6850 -61 6402 6856 -61 6408 minecraft:stone
+> fill 6850 -60 6402 6856 -58 6408 minecraft:barrier
+> fill 6851 -60 6403 6855 -58 6407 minecraft:air
 > setblock 6853 -60 6405 creativedelight:emu_nest
-> summon alexsmobs:emu 6852.5 -60 6404.5 {PersistenceRequired:1b,Age:0}
+> summon alexsmobs:emu 6852.5 -60 6404.5 {PersistenceRequired:1b,Age:0,Tags:["ne01e"]}
 sleep 1
+> cdevtest entities 6853 -60 6405 4 type=alexsmobs:emu
+expect verb=entities n=1 by_type=alexsmobs:emu:1\b
 > cdevtest tickwarp 12000
 > cdevtest waituntil 6853 -60 6405 creativedelight:emu_egg_nest 12000
 waitlog verb=waituntil .*end=(ok|timeout) 900
 expect verb=waituntil .*end=ok
 > cdevtest tickwarp stop
+> cdevtest entities 6853 -60 6405 4 type=alexsmobs:emu
+count verb=entities n=1 by_type=alexsmobs:emu:1\b == 2
 > cdevtest items 6853 -60 6405 4 keep
 reject verb=items .*alexsmobs:emu_egg
 > cdevtest state 6853 -60 6405
@@ -44,7 +51,7 @@ expect verb=use .*alexsmobs:emu_egg
 look NE-08: the state lines before and after the use (egg count down or back to emu_nest); the break's drops (bark for the emu nest, and whether leftover eggs drop: note it)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 > kill @e[type=!minecraft:player,x=6853,y=-60,z=6405,distance=..10]
-> fill 6850 -60 6402 6856 -60 6408 minecraft:air
+> fill 6850 -60 6402 6856 -58 6408 minecraft:air
 > forceload remove 6848 6400 6879 6431
 
 ## CQ-NE-01 | duck, goose and emu egg nests show their own eggs; duck and goose egg sprites in hand and thrown (NE-11, NE-13, NE-03 look)

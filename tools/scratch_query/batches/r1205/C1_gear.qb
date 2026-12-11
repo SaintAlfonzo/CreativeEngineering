@@ -116,6 +116,9 @@ look each item prints one gold "Slot:" line (count them in the READ lines; two l
 @sources feature_writeup/corn_delight.md
 @code development/creativeDelight/src/main
 @from CORN-06
+@reviewed 2026-12-11
+# r1209ff ran it on the dead player of the CQ-FO-70 cascade (generators-and-tests #58); the old `expect
+# "creativedelight:cob_pipe"` also matched the item replace line, now it reads the data get feedback
 do {"wait": "jei"}
 do {"screen": "jei_recipes:creativedelight:cob_pipe"}
 shot cob_pipe_recipe
@@ -125,9 +128,10 @@ do {"screen": "close"}
 do {"slot": 0}
 do {"use": "item"}
 > curios list @s
+> item replace entity @s hotbar.0 with creativedelight:cob_pipe 1
 do {"use": "item"}
 > data get entity @s Inventory[{Slot:103b}].id
-expect "creativedelight:cob_pipe"
+expect has the following entity data: "creativedelight:cob_pipe"
 > clear @s
 > item replace entity @s armor.head with minecraft:iron_helmet
 > item replace entity @s hotbar.0 with creativedelight:cob_pipe 1

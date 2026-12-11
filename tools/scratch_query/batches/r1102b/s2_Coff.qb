@@ -44,6 +44,7 @@ expect item:minecraft:glass_bottle
 look the glass bottle came out as an item entity beside the pot (thrown); the oven half (keeps its leftover, gate CD [cooking] remainderBuffer) is not run: no oven milk-bottle recipe is pinned down for a scripted bake
 
 ## SQ-CDQ-05b | [qol] compost = false: the 101 rows fall back to a rule or drop out
+@superseded rerun or variant copy of SQ-CDQ-05 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/farming
 @feature creative_delight
 > dumpcompost
@@ -53,6 +54,7 @@ shell python3 -I -c "import json,sys;on=json.load(open('../cdq05_on.json'))['now
 look rows/SQ-CDQ-05b.shell.txt: none of the on-value rows keeps source value (rule or absent)
 
 ## SQ-CDQ-06b | manualOnlyRoutes = false: the mods' grid recipes are back
+@superseded rerun or variant copy of SQ-CDQ-06 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature creative_delight
 > zq recipes _manual_only

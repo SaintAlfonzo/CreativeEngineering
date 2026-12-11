@@ -101,15 +101,17 @@ shell ! grep -E "WARN.*equivalent_fluids" logs/latest.log
 @commands JEI: search `Carrot Juice`, `Egg Solution`, `Milk Coffee`, `Kiwi Tea` and open the fluid pages (U); hover the fluid in a Create tank
 @pass fluid names show (`Carrot Juice`, not `fluid.creativedelight.carrot_juice`); the bottle effect lines (Common `DrinkFluidEffects`) still show on each fluid; fluid colors as before
 @fails KubeJS lang for the new namespace (displayName), or a client script naming the old id
-@reviewed 2026-11-16
+@reviewed 2026-12-11
+# carrot_juice, egg_solution, milk_coffee are bucketless fluids (no item; kubejs/exported/fluids.json): the fluid form
+# jei_uses:fluid:ID needs the driver's JEI fluid lookup (generators-and-tests G6a); kiwi_tea is the fluid too, not the item
 do {"wait": "jei"}
-do {"screen": "jei_uses:creativedelight:carrot_juice"}
+do {"screen": "jei_uses:fluid:creativedelight:carrot_juice"}
 shot jei_carrot_juice
-do {"screen": "jei_uses:creativedelight:egg_solution"}
+do {"screen": "jei_uses:fluid:creativedelight:egg_solution"}
 shot jei_egg_solution
-do {"screen": "jei_uses:creativedelight:milk_coffee"}
+do {"screen": "jei_uses:fluid:creativedelight:milk_coffee"}
 shot jei_milk_coffee
-do {"screen": "jei_uses:creativedelight:kiwi_tea"}
+do {"screen": "jei_uses:fluid:creativedelight:kiwi_tea"}
 shot jei_kiwi_tea
 do {"screen": "close"}
 reject (fluid|block)\.creativedelight\.\w+

@@ -23,6 +23,7 @@ reject \[zqh\] error
 look Heap interior netherrack 0 (border cells only = surface rule zoom, not a rule fault); warped interior flesh 0
 
 ## SQ-HH-328c | candidates of the seed 8675309 corn maze search (no [locate] line: 7 or fewer misses under logMissesAtLeast 8)
+@superseded rerun or variant copy of SQ-HH-328 (live row in r1201d/rows/HH.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/farming
 @feature hearth_and_harvest
 > cwglocate stats

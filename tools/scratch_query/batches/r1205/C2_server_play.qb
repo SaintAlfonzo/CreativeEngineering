@@ -12,8 +12,9 @@
 
 ## SQ-AL-07 | Raging: Bloody Mary, four charged hits raise attack speed; stacks fall off
 @group A
-@commands bot drinks a Bloody Mary (`pbot eat`), reads attack speed; four charged `pbot attack` on a NoAI zombie 1 s apart, reads attack speed and effects; waits 40 s, reads again
-@pass AL-30: Raging present after the drink; attack speed after 4 hits higher than before; 40 s later lower again (stacks fall off). Particles: client LOOK, not here
+@commands bot drinks a Bloody Mary (`pbot eat`), holds an iron sword, reads attack speed; four charged `pbot attack` on a NoAI zombie about 0.5 s apart (a stack falls off every ~32 ticks), reads the raging capability (`data get entity ForgeCaps`) and attack speed; waits 20 s, reads both again
+@pass AL-30: Raging present after the drink; 3 or 4 stacks and attack speed above the sword base after the hits; 20 s later stacks 0 and attack speed back to the base. Particles: client LOOK, not here
+@reviewed 2026-12-11
 @fails `RagingEffect` stack attachment, `LivingEntityMixin` hit hook; Bloody Mary food (`BnCFoods` line 68)
 @sources feature_writeup/alcohol.md
 @code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/effect/RagingEffect.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/mixin/LivingEntityMixin.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/registry/BnCFoods.java
@@ -32,28 +33,41 @@ sleep 5
 waitlog verb=pbot\.(eat|useitem) .*end=(finish|released) 20
 > cdevtest player rag1
 expect name=rag1 .*effects=\S*brewinandchewin:raging
-> attribute rag1 minecraft:generic.attack_speed get
-capture AS0 Value of attribute .* for (?:entity )?rag1 is (\S+)
 # the test server is peaceful (discards zombies) and day (zombies burn): normal and night for this row, restored after
 > difficulty normal
 > time set night
 > summon minecraft:zombie 6004.5 -60 6407.5 {NoAI:1b,PersistenceRequired:1b,Health:1000f,Attributes:[{Name:"minecraft:generic.max_health",Base:1000d}],Tags:["c2rag"]}
+# base read with the sword already held (r1209ffr read it empty-handed: 4.0 vs 1.6, not comparable)
 > pbot inv rag1 set 0 minecraft:iron_sword 1
+> pbot inv rag1 select 0
 sleep 2
-> pbot attack rag1 @e[tag=c2rag,limit=1]
-sleep 2
-> pbot attack rag1 @e[tag=c2rag,limit=1]
-sleep 2
-> pbot attack rag1 @e[tag=c2rag,limit=1]
-sleep 2
-> pbot attack rag1 @e[tag=c2rag,limit=1]
-sleep 1
 > attribute rag1 minecraft:generic.attack_speed get
+capture AS0 Value of attribute Attack Speed for (?:entity )?rag1 is (\S+)
+# a stack falls off every 2.5 x the sword's attack delay (about 32 ticks, BnCCommonEvents / RagingAttachment.tick):
+# r1209ffr hit every 2 s and never held more than one stack. Four hits about 0.5 s apart (pbot attack is charged).
+pace 0.05
+> pbot attack rag1 @e[tag=c2rag,limit=1]
+sleep 0.5
+> pbot attack rag1 @e[tag=c2rag,limit=1]
+sleep 0.5
+> pbot attack rag1 @e[tag=c2rag,limit=1]
+sleep 0.5
+> pbot attack rag1 @e[tag=c2rag,limit=1]
+sleep 0.2
+> data get entity rag1 ForgeCaps
+> attribute rag1 minecraft:generic.attack_speed get
+pace 2
+count verb=pbot\.attack bot=rag1 target=minecraft:zombie == 4
+expect raging: \{[^}]*stacks: [3-4]\b
+capture AS1 Value of attribute Attack Speed for (?:entity )?rag1 is (\S+)
 > cdevtest player rag1
-sleep 40
+sleep 20
+> data get entity rag1 ForgeCaps
 > attribute rag1 minecraft:generic.attack_speed get
-reject Value of attribute .* for (?:entity )?rag1 is \{AS0\}\s*$
-look the three attack speed reads: base {AS0}, higher after the four hits, back down 40 s later (Raging stacks decayed)
+expect raging: \{[^}]*stacks: 0\b
+# three reads: base and decayed equal {AS0}, the one after the hits differs
+count Value of attribute Attack Speed for (?:entity )?rag1 is \{AS0\}\s*$ == 2
+look attack speed {AS0} with the sword, {AS1} after four hits (higher: MULTIPLY_TOTAL 0.05 per stack), back to {AS0} 20 s later (stacks decayed)
 > kill @e[tag=c2rag]
 > difficulty peaceful
 > time set day
@@ -62,6 +76,7 @@ look the three attack speed reads: base {AS0}, higher after the four hits, back 
 
 ## SQ-AE-03 | armor set effects: three netherite pieces none, four all three hidden; iron, wooden, dragon sets
 @group A
+@reviewed 2026-12-11
 @commands bots wearing (pbot inv 36-39): three netherite pieces, then the fourth; full iron; full Immersive Armors wooden; full dragon with `dragon_chestplate`, then `upgraded_dragon_chestplate`
 @pass AE-02: three pieces -> no fire_resistance; four -> fire_resistance, alexsmobs:lava_vision, alexsmobs:knockback_resistance, with ShowIcon:0b and ShowParticles:0b. AE-04: iron -> immersiveengineering:conductive; wooden -> immersiveengineering:flammable. AE-07: dragon set -> 7 effects (resistance, magic_resistance, fire_resistance, poison_resistance, knockback_resistance, feather_feet, long_reach); the upgraded chestplate keeps all 7
 @fails `gear_effects.js` set lists (`global.armorEffects.set`), the armor effect ticker in Creative Common (`armor_effects.js`)
@@ -116,7 +131,7 @@ sleep 4
 expect name=aei .*effects=\S*immersiveengineering:conductive
 expect name=aew .*effects=\S*immersiveengineering:flammable
 expect name=aed .*effects=\S*minecraft:resistance
-expect name=aed .*effects=\S*creativeengineering:magic_resistance
+expect name=aed .*effects=\S*creativecommon:magic_resistance
 expect name=aed .*effects=\S*minecraft:fire_resistance
 > pbot inv aed set 38 dragonloot:upgraded_dragon_chestplate 1
 > effect clear aed
@@ -187,6 +202,7 @@ count "minecraft:darkness", (?:(?!forge:id).)*Amplifier: 0b >= 4
 
 ## SQ-AE-05 | [magic_resistance] reductionPerLevel live: 0.2 -> 4.8 damage, 0.5 -> 3 from Instant Damage I
 @group A
+@reviewed 2026-12-11
 @commands bot (vulnerable) with Magic Resistance I takes Instant Damage I; health read; `reductionPerLevel = 0.5` written to creativecommon-common.toml while running (Forge file watch, the same reload the config screen fires); healed, again; set back to 0.2
 @pass AE-24: first hit leaves health 15.2 (6 x 0.8); after the edit the second leaves 17 (6 x 0.5) with no restart; the value back at 0.2 at the end
 @fails `MagicResistanceEffect` reads the value once (not live); `CommonConfig` `[magic_resistance]`; `minecraft:instant_damage` not in `#creativecommon:magic`
@@ -198,11 +214,13 @@ sleep 1
 > pbot spawn mrk 6196.5 -60 6404.5 minecraft:overworld survival
 sleep 5
 > clear mrk
-# a fed bot regenerates the 6 damage within 3 s: hunger 6 stops regeneration
+# peaceful heals 1 HP a second and refills food (r1209ffr: food 20 and health 18.2 at the read): normal for this row,
+# restored after; hunger 6 stops natural regeneration
+> difficulty normal
 > pbot hunger mrk 6 0
 > effect clear mrk
 > pbot vulnerable mrk on
-> effect give mrk creativeengineering:magic_resistance 120 0
+> effect give mrk creativecommon:magic_resistance 120 0
 > effect give mrk minecraft:instant_damage 1 0
 sleep 1
 > cdevtest player mrk
@@ -212,12 +230,13 @@ expect name=mrk .*health=15\.2
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml magic_resistance reductionPerLevel 0.5
 sleep 5
 > effect clear mrk
-> effect give mrk creativeengineering:magic_resistance 120 0
+> effect give mrk creativecommon:magic_resistance 120 0
 > effect give mrk minecraft:instant_damage 1 0
 sleep 1
 > cdevtest player mrk
 expect name=mrk .*health=17(\.0)?\b
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml magic_resistance reductionPerLevel 0.2
+> difficulty peaceful
 > pbot remove mrk
 > forceload remove 6192 6400 6223 6431
 

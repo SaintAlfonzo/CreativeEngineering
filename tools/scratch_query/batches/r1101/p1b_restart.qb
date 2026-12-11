@@ -23,6 +23,7 @@ expect "minecraft:sugar"
 > kill @e[type=item]
 
 ## SQ-KT-24b | spice rack: items kept in the BE and dropped on break
+@superseded rerun or variant copy of SQ-KT-24 (live row in r1201d/rows/KT.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature kitchen
 > setblock 40 -60 1 minecraft:oak_planks

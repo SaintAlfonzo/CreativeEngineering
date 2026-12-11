@@ -2,6 +2,7 @@
 # and a larger forest count (y 40 to 200).
 pace 2
 ## SQ-HR-05b | raspberry wild-crop tag, feature places, bushes in a 256 x 256 forest square
+@superseded rerun or variant copy of SQ-HR-05 (live row in r1201d/rows/HR.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature hearth_and_harvest
 > zq biometag creativedelight:wild_crops/raspberry

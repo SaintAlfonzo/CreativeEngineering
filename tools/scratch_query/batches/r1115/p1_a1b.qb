@@ -5,6 +5,7 @@
 pace 1
 
 ## SQ-GAP-04b | follow-up: recipes by result for powered rail, golden apple, golden carrot; nuggets and block recipe inputs; item storage tag
+@superseded rerun or variant copy of SQ-GAP-04 (live row in r1201d/rows/GAP.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature creative_common
 > zq itemtag forge:storage_blocks/gold

@@ -253,6 +253,7 @@ shell grep -iE "dragon_breathing|DragonBreathing" logs/latest.log | head -5
 look the fan processes the item with the dragon recipe (output differs from glass bottle if a bottle recipe exists; else judge from the bytype list); fan type registered once; sawmill needs a fed multiblock: count only here, operation in CQ-SPF-01 JEI
 
 ## SQ-SPF-80b | Delight: cooking pot finishes a meal
+@superseded rerun or variant copy of SQ-SPF-80 (live row in r1201d/rows/SPF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature creative_split
 > setblock -30 -60 -60 minecraft:campfire[lit=true]
@@ -279,6 +280,7 @@ end
 look fluid tags list creativedelight: fluids only; composter level against the compost.js value (20 tries: about chance x 20 / 7 levels)
 
 ## SQ-SPF-90b | Brewing: Vinery fermentation barrel and Brewin' keg run
+@superseded rerun or variant copy of SQ-SPF-90 (live row in r1201d/rows/SPF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature creative_split
 > setblock -40 -60 -60 vinery:fermentation_barrel
@@ -288,6 +290,7 @@ look fluid tags list creativedelight: fluids only; composter level against the c
 look block entities present with their NBT layout; a full brew needs filled fluid tanks (client or hopper chain): judge counts in SQ-SPF-90 / -91
 
 ## SQ-SPF-91b | Brewing: bot drinks a beer, alcohol effect
+@superseded rerun or variant copy of SQ-SPF-91 (live row in r1201d/rows/SPF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/data/food
 @feature creative_split
 > item replace entity qa weapon.mainhand with brewinandchewin:beer
@@ -297,6 +300,7 @@ sleep 3
 look Tipsy (or the pack's alcohol effect) with the alcohol_drinks.js values
 
 ## SQ-SPF-92b | Brewing: dragon's breath guard and lingerification (SQ-DEP-06)
+@superseded rerun or variant copy of SQ-SPF-92 (live row in r1201d/rows/SPF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature creative_split
 reject dragon's breath fluid brewing disabled
@@ -328,6 +332,7 @@ shell for f in config/creative*-common.toml; do echo "$f $(grep -c '^\[' $f)"; d
 look one file per jar with config (Common, Compat, Calendar, Devtools, Magic, Equipment, Worldgen, Delight, Brewing); creativeengineering-common.toml absent (or kept from boot 0 but unread); no duplicate table
 
 ## SQ-SPF-80c | Delight: Display Delight ctd_ plated blocks (compare_b0: 44 left counter_toppers, 882 fewer blocks)
+@superseded rerun or variant copy of SQ-SPF-80 (live row in r1201d/rows/SPF.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature creative_split
 > setblock -44 -60 -60 displaydelight:ctd_plated_avocado_toast

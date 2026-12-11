@@ -15,10 +15,10 @@
 
 ## SQ-KT-30 | sink fills a bucket with nothing piped in; Kitchen Corner and a wood fruit basket keep their items over a restart (KT-02, KT-10, KT-25 contents)
 @group A
-@commands a lone `cookingforblockheads:sink`, `/cdevtest use` with an empty bucket; a `cookingforblockheads:corner` and a `cookingforblockheads:oak_fruit_basket` given items with `/item replace block`; `restart`; `/cdevtest inv` both
+@commands a lone `cookingforblockheads:sink`, `/cdevtest use` with an empty bucket; a `cookingforblockheads:corner` and a `cookingforblockheads:oak_fruit_basket` fed apples by a hopper above each (neither is a Container); `restart`; `/cdevtest inv` both
 @pass KT-02: the use leaves `main=minecraft:water_bucket`. KT-10 / KT-25: after the restart the corner still holds 5 apples in slot 0 and the basket 3 apples
 @fails sink: `config/cookingforblockheads-common.toml` `sinkRequiresWater = false`; contents: the basket or corner block entity not saved (a wood basket not in the fruit basket block entity type's valid blocks, `BARacks`)
-@reviewed 2026-12-04
+@reviewed 2026-12-11
 @from KT-02 KT-10 KT-25
 > forceload add 4288 4000 4319 4031
 > fill 4288 -61 4000 4319 -61 4031 minecraft:stone
@@ -32,8 +32,12 @@ expect verb=use .*main=minecraft:water_bucket
 > cdevtest tickwarp 100
 waitlog verb=tickwarp end=done 60
 > setblock 4296 -59 4004 minecraft:air
+# the basket is no Container either (r1209ffr: `item replace` said not a container): a hopper feeds it too
 > setblock 4300 -60 4004 creativedelight:oak_fruit_basket
-> item replace block 4300 -60 4004 container.0 with minecraft:apple 3
+> setblock 4300 -59 4004 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:apple",Count:3b}]}
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done 60
+> setblock 4300 -59 4004 minecraft:air
 > save-all flush
 waitlog Saved the game 120
 restart
@@ -96,8 +100,10 @@ look the reg counts: spice racks and tool racks 21 each (20 woods plus CfB's own
 @commands two coasters filled by real-player uses: (Apple Cider, Hamburger, Long Black Tea, Red Wine) and (Stal Wine, Honey Jar, Enchanted Golden Carrot); a third coaster offered a Blueberry Jelly, a Golden Cookie, Cooked Goose, then Beer; tooltip of the hamburger; shots
 @pass KT-19: the be of coasters 1 and 2 holds the 7 items; tooltip line "Placeable on a coaster"; no `Failed to get model` in latest.log; LOOK: each a small 3D model (wine a bottle, jar a jar, carrot with glint), four fit without much overlap. KT-20: coaster 3 holds only the Beer
 @fails coaster model list `#brewinandchewin:...` tag (304) and `gen_coaster_models.py` models; refusal: the coaster tag check (SQ-KT-21 server half passed r1031)
-@reviewed 2026-12-04
+@reviewed 2026-12-11
 @from KT-19 KT-20
+# look.at names the coaster block itself (driver aim fixed in generators-and-tests G6a, #61); r1209ff failed only on
+# the dead player of the CQ-FO-70 cascade (#58)
 do {"macro": "clean_shot"}
 > forceload add 4352 4000 4383 4031
 sleep 2
@@ -106,7 +112,7 @@ sleep 2
 > setblock 4356 101 4004 brewinandchewin:coaster
 > setblock 4358 101 4004 brewinandchewin:coaster
 > setblock 4360 101 4004 brewinandchewin:coaster
-do {"look": {"from": "4356 103 4006", "at": "4356 100.55 4004"}}
+do {"look": {"from": "4356 103 4006", "at": "4356 101 4004"}}
 do {"wait": "chunks"}
 > item replace entity @s weapon.mainhand with farmersdelight:apple_cider
 do {"use": true}
@@ -117,14 +123,14 @@ do {"use": true}
 do {"use": true}
 > item replace entity @s weapon.mainhand with vinery:red_wine
 do {"use": true}
-do {"look": {"from": "4358 103 4006", "at": "4358 100.55 4004"}}
+do {"look": {"from": "4358 103 4006", "at": "4358 101 4004"}}
 > item replace entity @s weapon.mainhand with vinery:stal_wine
 do {"use": true}
 > item replace entity @s weapon.mainhand with vintagedelight:honey_jar
 do {"use": true}
 > item replace entity @s weapon.mainhand with goldenfood:enchanted_golden_carrot
 do {"use": true}
-do {"look": {"from": "4360 103 4006", "at": "4360 100.55 4004"}}
+do {"look": {"from": "4360 103 4006", "at": "4360 101 4004"}}
 > item replace entity @s weapon.mainhand with fruitsdelight:blueberry_jelly
 do {"use": true}
 > item replace entity @s weapon.mainhand with goldenfood:golden_cookie

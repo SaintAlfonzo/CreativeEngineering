@@ -1,5 +1,6 @@
 pace 1
 ## SQ-WCT-05c | diamond can recipe by output; supreme pizza id
+@superseded rerun or variant copy of SQ-WCT-05 (live row in r1201d/rows/WCT.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature hearth_and_harvest
 > zq makes hearthandharvest:diamond_watering_can

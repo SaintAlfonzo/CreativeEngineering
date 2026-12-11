@@ -19,33 +19,48 @@
 @pass VB-10: the pot takes 12 grapes (storage.12, one grape left in hand), 4 stomps -> 4 red grape juice bottles from 4 glass bottles, pot empty after; the JEI Grape Stomping page says 12 grapes / 4 stomps (shot); VB-06: sneak + empty hand on a pot with juice -> juice level 0 (splash sound by hand)
 @fails GrapevinePotBlock / GrapevinePotBlockEntity (MAX_GRAPES, POINTS_PER_STOMP, grapevinePotStomps); the pot's JEI category in the port's plugin
 @from VB-06 VB-10
+@reviewed 2026-12-11
+# r1209ff: in creative the pot keeps the grapes in hand (no shrink, held x13 matched "x1"), the jump step never left
+# the ground (stomp = fallOn), and juice is taken with vinery:wine_bottle (GrapevinePotBlock.takeJuice), not a glass
+# bottle. Now survival, stomps are four drops from 2 blocks up, juice counted with /clear ... 0.
 do {"macro": "clean_shot"}
-do {"look": {"from": "12004 103 12004", "at": "12004 101 12008"}}
+do {"look": {"from": "12004 102.62 12004", "at": "12004 101 12008"}}
 do {"wait": "chunks"}
 > forceload add 12000 12000 12015 12015
 > fill 12000 100 12000 12015 100 12015 minecraft:stone
 > fill 12000 101 12000 12015 106 12015 minecraft:air
 > setblock 12004 101 12006 vinery:grapevine_pot
 > item replace entity @s hotbar.0 with vinery:red_grape 13
-> item replace entity @s hotbar.1 with minecraft:glass_bottle 4
+> item replace entity @s hotbar.1 with vinery:wine_bottle 4
 do {"slot": 0}
-do {"look": {"from": "12004 103 12004", "at": "12004 100.7 12006"}}
+do {"look": {"from": "12004 102.62 12004", "at": "12004 101 12006"}}
+> gamemode survival
+do {"wait": 10}
 do {"target": true, "expect": "block vinery:grapevine_pot at 12004 101 12006"}
 do [{"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}]
 > cdevtest state 12004 101 12006
-expect verb=state pos=12004,101,12006 state="vinery:grapevine_pot\[.*storage.12
-do {"held": true, "expect": "main vinery:red_grape x1"}
+expect verb=state pos=12004,101,12006 state="vinery:grapevine_pot\[.*storage.12[],]
+do {"held": true, "expect": "main vinery:red_grape x1 off"}
 shot pot_full
-> gamemode survival
-> tp @s 12004.5 101.6 12006.5
-do [{"jump": 20}, {"jump": 20}, {"jump": 20}, {"jump": 20}]
-> gamemode creative
+> tp @s 12004.5 103.5 12006.5
+do {"wait": 30}
+> tp @s 12004.5 103.5 12006.5
+do {"wait": 30}
+> tp @s 12004.5 103.5 12006.5
+do {"wait": 30}
+> tp @s 12004.5 103.5 12006.5
+do {"wait": 30}
 > cdevtest be 12004 101 12006
-do {"slot": 1}
-do {"look": {"from": "12004 103 12004", "at": "12004 100.7 12006"}}
-do [{"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}]
-do {"slot_item": 1, "expect": "grapejuice"}
 > cdevtest state 12004 101 12006
+do {"slot": 1}
+do {"look": {"from": "12004 102.62 12004", "at": "12004 101 12006"}}
+do {"wait": 10}
+do [{"use": "block"}, {"use": "block"}, {"use": "block"}, {"use": "block"}]
+> clear @s vinery:red_grapejuice_wine_bottle 0
+expect CMD /clear @s vinery:red_grapejuice_wine_bottle 0 -> 4
+> gamemode creative
+> cdevtest state 12004 101 12006
+expect verb=state pos=12004,101,12006 state="vinery:grapevine_pot\[.*storage.0[],]
 look the be line after the jumps holds 4 bottles' worth of red juice; slot 1 holds red grape juice (4 bottles in all, the inventory shot); the pot reads storage=0 after
 > vinery pot fill 12004 101 12006
 > clear @s
@@ -65,14 +80,15 @@ look jei_grape_stomping shows 12 grapes and 4 stomps; pot_full shows the full po
 @pass VB-28: cask, press mashing, press fermenting, grape stomping, wine aging tabs, after Brewin's, no `creativeengineering:vinery_*` category; VB-48: the Cask page shows the juice bottle with its count in the juice slot and uses of red grape juice list the red wines; VB-49: hovering the empty top of the gauge on the page gives the juice tooltip; VB-61: with the items in the inventory [+] fills juice slot 0, ingredients 1-3, bottle 4; without juice the [+] is red; VB-60: Wine Aging page text stays inside the gray page, dark, no shadow
 @fails the port's JEI plugin (VineryJEIPlugin categories, order) and the Cask recipe category slot layout
 @from VB-28 VB-48 VB-49 VB-60 VB-61
+@reviewed 2026-12-11
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
 shell grep -cE "creativeengineering:vinery_" logs/latest.log; true
 do {"screen": "jei_recipes:vinery:red_wine"}
 do {"screen_info": true}
 shot cask_red_wine
-do {"hover": {"anchor": "gui", "x": 30, "y": 22}}
-shot cask_gauge_hover
+# VB-49 gauge hover is a hand check: hover anchors gui / gui_right need a container screen and JEI's RecipesGui is
+# not one (r1209ff); a "center" offset would be a guess at the page layout
 do {"screen": "jei_uses:vinery:red_grapejuice_wine_bottle"}
 shot uses_red_juice
 do {"screen": "jei_recipes:vinery:apple_mash"}
@@ -87,14 +103,14 @@ do {"screen": "close"}
 > forceload add 12032 12000 12047 12015
 > fill 12032 100 12000 12047 100 12015 minecraft:stone
 > setblock 12036 101 12006 vinery:fermentation_barrel
-do {"look": {"from": "12036 103 12004", "at": "12036 101.5 12006"}}
+do {"look": {"from": "12036 102.62 12004", "at": "12036 101 12006"}}
 do {"use": "block"}
 do {"wait": 10}
 do {"screen_info": true}
 shot cask_open_for_transfer
 do {"screen": "close"}
 do {"macro": "clean_shot_end"}
-look tabs after Brewin's in the order cask, press mashing, press fermenting, grape stomping, wine aging; the juice slot shows the bottle with its count; gauge hover tooltip names the juice; the wine aging text stays in the page. VB-61 [+] transfer: press [+] on the Cask page by hand with and without the juice bottles (no widget for JEI's [+] in the driver)
+look tabs after Brewin's in the order cask, press mashing, press fermenting, grape stomping, wine aging; the juice slot shows the bottle with its count; VB-49 by hand: hovering the empty gauge top on the Cask page names the juice; the wine aging text stays in the page. VB-61 [+] transfer: press [+] on the Cask page by hand with and without the juice bottles (no widget for JEI's [+] in the driver)
 
 ## CQ-VB-45 | WTHIT lines and the WTHIT Vinery config page
 @group client

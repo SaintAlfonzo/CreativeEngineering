@@ -3,6 +3,7 @@
 pace 2
 
 ## SQ-CS2-02f | swap remap with the fixed jar
+@superseded rerun or variant copy of SQ-CS2-02 (live row in r1201d/rows/CS2.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature creative_split
 bootexpect \[swaps\] 2 list file\(s\): 2 namespace move\(s\), 0 single id\(s\)

@@ -126,6 +126,7 @@ shell grep -oE "\[CE potions\] added [0-9]+ item-agnostic potion mixes|potion bo
 look counts against the user's 2026-10-31 log (58 mixes, 2295 bottling recipes, 127 potions x 2 tipping); the luck rows are SQ-LE-04
 
 ## SQ-VTD6-02a | Quark own-pick mixin and tag
+@superseded rerun or variant copy of SQ-VTD6-02 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/food
 @feature vintage_delight
 bootreject (?i)QuarkOwnPickMixin.*(error|failed|not apply)
@@ -929,6 +930,7 @@ reject \[zti\] error
 look "dayStart 22300" is the pack value (if the scratch toml differs, recompute); the off block: vanilla clock; SeasonHUD "Day x/24" comparison is client (CQ)
 
 ## SQ-VP-05b | /vtdtest compost after /reload
+@superseded rerun or variant copy of SQ-VP-05 (live row in r1201d/rows/RD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature vintage_delight
 > reload

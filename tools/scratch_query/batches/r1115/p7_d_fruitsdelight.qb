@@ -32,6 +32,7 @@ shell grep -nE "Unknown loot table called" logs/latest.log | cut -c1-260 | head 
 look no ERR line naming fruitsdelight (Unknown loot table WARNs for <ns>:mod_items/fruitsdelight/... are fine); the pack is not listed
 
 ## SQ-CDW-01-fruitsdelight | (rerun 5.2) fruitsdelight removed, new level: no datapack error, level created, wild crop packs line
+@superseded per-jar rerun of SQ-CDW-01 (live, r1201d/rows/MIN.qb) (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/farming
 @feature creative_delight
 bootexpect Done \(

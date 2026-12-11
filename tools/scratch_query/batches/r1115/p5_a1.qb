@@ -61,6 +61,7 @@ expect HH1546b-ender-tes$
 look "Test passed"
 
 ## SQ-HOP-10x | registry: no H&H lattice and no hearthandharvest:hops block; hops items present (full pack, positive control for SQ-HOP-01)
+@superseded rerun or variant copy of SQ-HOP-10 (live row in r1201d/rows/HOP.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/blocks/farming
 @feature hearth_and_harvest
 > zq blocks hearthandharvest:
@@ -341,6 +342,7 @@ waitlog \[zq\] items matching grapejuice: \d+ 30
 look group formed (controller 304 -60 208); ids exist; lone basin: wine bottle remainder 1 (one slot taken by the grapes)
 
 ## SQ-HH-266b-white | white grapes: fall stomp, then /zhh2 stomp if nothing happened
+@superseded r1115 per-grape split of SQ-HH-266b (live, r1201d/rows/HOP.qb); /zhh2 probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/farming
 @feature hearth_and_harvest
 > kill @e[type=minecraft:item]
@@ -360,6 +362,7 @@ sleep 1
 look after the fall (or the stomp): 1 vinery:white_grapejuice_wine_bottle (items line or basin slot); basin slots empty
 
 ## SQ-HH-266b-savanna | savanna red grapes
+@superseded r1115 per-grape split of SQ-HH-266b (live, r1201d/rows/HOP.qb); /zhh2 probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/farming
 @feature hearth_and_harvest
 > kill @e[type=minecraft:item]
@@ -378,6 +381,7 @@ sleep 1
 look 1 vinery:savanna_red_grapejuice_bottle; basin empty
 
 ## SQ-HH-266b-jungle | jungle white grapes
+@superseded r1115 per-grape split of SQ-HH-266b (live, r1201d/rows/HOP.qb); /zhh2 probe retired (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/farming
 @feature hearth_and_harvest
 > kill @e[type=minecraft:item]

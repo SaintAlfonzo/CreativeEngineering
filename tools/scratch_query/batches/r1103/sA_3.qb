@@ -40,6 +40,7 @@ expect Loot tuning: active
 look the "N rules" number equals SQ-CWG-04's /loottuning in sA_2.qb (rows/SQ-CWG-04.log)
 
 ## SQ-CNG-04b | the 5b golem after the restart; lightning and death run upstream code
+@superseded rerun or variant copy of SQ-CNG-04 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/entities/food
 @feature cans
 > data get entity @e[type=canned_goods:canned_golem,tag=sacng4,limit=1] Color
@@ -137,6 +138,7 @@ look before / after: the uses and recipes lines lose every creativedelight: Void
 reject (Unknown or incomplete command|\[zq\] error)
 
 ## SQ-MDL-01b | after /reload: one [loot-drops] line for this load
+@superseded rerun or variant copy of SQ-MDL-01 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
 @family server/load/food
 @feature miners_delight
 > say SA3 mdl01b check
