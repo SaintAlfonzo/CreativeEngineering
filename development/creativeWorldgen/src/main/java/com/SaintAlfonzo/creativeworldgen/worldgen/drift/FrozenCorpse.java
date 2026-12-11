@@ -37,8 +37,12 @@ import java.util.UUID;
  * <li>A stray corpse may wear boots and a chestplate (iron, or leather, chain, copper, wood or warming clothing, worn;
  * CS-100), which carry its frost (legs, upper arms);
  * the frost goes when the piece is taken. Frostbitten corpses wear nothing.</li>
+ * <li>Every corpse carries a kit ({@link #kit}, CS-101, row {@code corpses #13}): poor vanilla food, torches, 1 to 5
+ * wood, stone or copper tools (worn), logs and saplings of its biome, supercooled waterskins, and in the offhand a
+ * copper or rarely iron shield (or the torches or food); a tool may be in the main hand. It rises only once all of
+ * it is taken (Compat's CorpseDecayMixin waits for an empty corpse).</li>
  * <li>Forge persistent data {@code creativeloot:corpse_loot} = {@code creativeloot:corpse/frozen}: Creative Loot rolls
- * the cold equipment loot into the corpse when it is first opened.</li>
+ * the cold equipment loot into the corpse's free slots when it is first opened.</li>
  * </ul>
  */
 final class FrozenCorpse {
@@ -101,6 +105,116 @@ final class FrozenCorpse {
 		if (item != null && item != Items.AIR) pool.add(item);
 	}
 
+	// ── the kit (CS-101, CS-158) ───────────────────────────────────────────
+
+	/** Poor vanilla food, weighted: bread most of all. */
+	static final String[] FOOD = {"minecraft:bread", "minecraft:bread", "minecraft:bread", "minecraft:potato",
+			"minecraft:potato", "minecraft:beetroot", "minecraft:dried_kelp", "minecraft:apple"};
+	static final String[] TOOLS = {"pickaxe", "axe", "shovel", "sword", "hoe"};
+	/** Tool count weights for 1 to 5 tools: each more tool half as likely. */
+	static final int[] TOOL_COUNT_WEIGHTS = {16, 8, 4, 2, 1};
+	/** Woods read from the biome id (CS-158); none found -> spruce. Longer names first (dark_oak before oak). */
+	static final String[] WOODS = {"dark_oak", "mangrove", "jungle", "acacia", "birch", "cherry", "spruce", "oak"};
+	/** Offhand: shield, torches, food (weights); an iron shield (minecraft:shield) at {@link #IRON_SHIELD}. */
+	static final int SHIELD_W = 70, TORCH_W = 15, FOOD_W = 15;
+	static final double IRON_SHIELD = 0.15, TOOL_IN_HAND = 0.5;
+	/** A supercooled skin: Creative Elements' water mark and Cold Sweat's temperature for about -6 C (the fridge's
+	 * water, Supercooled#FRIDGE_WATER 17.5 -> 17.5 - 50). */
+	static final double SKIN_TEMP = 17.5 - 50;
+
+	/** The kit: main inventory stacks (a held tool first) and the offhand stack. */
+	record Kit(List<ItemStack> main, ItemStack mainHand, ItemStack offhand) {}
+
+	static Kit kit(RandomSource r, String biomePath) {
+		List<ItemStack> main = new ArrayList<>();
+		ItemStack food = stack(FOOD[r.nextInt(FOOD.length)], 1 + r.nextInt(3));
+		ItemStack torches = stack("minecraft:torch", 2 + r.nextInt(5));
+
+		List<ItemStack> tools = new ArrayList<>();
+		int n = weighted(r, TOOL_COUNT_WEIGHTS) + 1;
+		List<String> kinds = new ArrayList<>(List.of(TOOLS));
+		for (int i = 0; i < n && !kinds.isEmpty(); i++) {
+			String kind = kinds.remove(r.nextInt(kinds.size()));
+			ItemStack t = tool(kind, r);
+			if (!t.isEmpty()) tools.add(t);
+		}
+
+		String wood = wood(biomePath);
+		ItemStack logs = stack("minecraft:" + wood + "_log", 2 + r.nextInt(5));
+		ItemStack saplings = stack(wood.equals("mangrove") ? "minecraft:mangrove_propagule" : "minecraft:" + wood + "_sapling", 1 + r.nextInt(3));
+		if (saplings.isEmpty()) saplings = stack("minecraft:spruce_sapling", 1 + r.nextInt(3));
+		if (logs.isEmpty()) logs = stack("minecraft:spruce_log", 2 + r.nextInt(5));
+
+		ItemStack skins = stack("cold_sweat:filled_waterskin", 1);
+		if (!skins.isEmpty()) {
+			CompoundTag tag = skins.getOrCreateTag();
+			tag.putDouble("Temperature", SKIN_TEMP);
+			tag.putBoolean("creativeelements:water", true);
+		}
+
+		ItemStack offhand;
+		int o = weighted(r, new int[] {SHIELD_W, TORCH_W, FOOD_W});
+		if (o == 0) {
+			ItemStack copper = stack("creativeequipment:copper_shield", 1);
+			offhand = r.nextDouble() < IRON_SHIELD || copper.isEmpty() ? new ItemStack(Items.SHIELD) : copper;
+			wear(offhand, r);
+		} else if (o == 1) {
+			offhand = torches;
+			torches = ItemStack.EMPTY;
+		} else {
+			offhand = food;
+			food = ItemStack.EMPTY;
+		}
+
+		ItemStack held = ItemStack.EMPTY;
+		if (!tools.isEmpty() && r.nextDouble() < TOOL_IN_HAND) held = tools.remove(0);
+		if (!held.isEmpty()) main.add(held);
+		for (ItemStack s : List.of(food, torches)) if (!s.isEmpty()) main.add(s);
+		main.addAll(tools);
+		for (ItemStack s : List.of(logs, saplings, skins)) if (!s.isEmpty()) main.add(s);
+		return new Kit(main, held, offhand);
+	}
+
+	/** The wood named in the biome id, else spruce. */
+	static String wood(String biomePath) {
+		for (String w : WOODS) if (biomePath.contains(w)) return w;
+		return "spruce";
+	}
+
+	private static ItemStack tool(String kind, RandomSource r) {
+		List<String> mats = new ArrayList<>(List.of("minecraft:wooden_", "minecraft:stone_", "everythingcopper:copper_"));
+		while (!mats.isEmpty()) {
+			ItemStack s = stack(mats.remove(r.nextInt(mats.size())) + kind, 1);
+			if (!s.isEmpty()) {
+				wear(s, r);
+				return s;
+			}
+		}
+		return ItemStack.EMPTY;
+	}
+
+	/** Random durability: 10 to 90 percent worn. */
+	private static void wear(ItemStack s, RandomSource r) {
+		int max = s.getMaxDamage();
+		if (max > 0) s.setDamageValue((int) Math.round(max * (0.1 + 0.8 * r.nextDouble())));
+	}
+
+	private static int weighted(RandomSource r, int[] w) {
+		int total = 0;
+		for (int x : w) total += x;
+		int roll = r.nextInt(total);
+		for (int i = 0; i < w.length; i++) {
+			if (roll < w[i]) return i;
+			roll -= w[i];
+		}
+		return w.length - 1;
+	}
+
+	private static ItemStack stack(String id, int count) {
+		Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+		return item == null || item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item, count);
+	}
+
 	private static CompoundTag slotted(ItemStack stack, int slot) {
 		CompoundTag t = stack.save(new CompoundTag());
 		t.putInt("Slot", slot);
@@ -127,11 +241,23 @@ final class FrozenCorpse {
 		if (!boots.isEmpty()) armor.add(slotted(boots, 0));
 		if (!chest.isEmpty()) armor.add(slotted(chest, 2));
 		death.put("ArmorInventory", armor);
-		death.put("MainInventory", new ListTag());
-		death.put("OffHandInventory", new ListTag());
+		String biome = level.getBiome(pos).unwrapKey().map(k -> k.location().getPath()).orElse("");
+		Kit kit = kit(r, biome);
+		ListTag main = new ListTag();
+		for (int i = 0; i < kit.main().size(); i++) main.add(slotted(kit.main().get(i), i));
+		death.put("MainInventory", main);
+		ListTag off = new ListTag();
+		if (!kit.offhand().isEmpty()) off.add(slotted(kit.offhand(), 0));
+		death.put("OffHandInventory", off);
 		ListTag equipment = new ListTag();
 		for (EquipmentSlot slot : EquipmentSlot.values()) {
-			ItemStack shown = slot == EquipmentSlot.FEET ? boots : slot == EquipmentSlot.CHEST ? chest : ItemStack.EMPTY;
+			ItemStack shown = switch (slot) {
+				case FEET -> boots;
+				case CHEST -> chest;
+				case MAINHAND -> kit.mainHand();
+				case OFFHAND -> kit.offhand();
+				default -> ItemStack.EMPTY;
+			};
 			equipment.add(shown.save(new CompoundTag()));
 		}
 		death.put("Equipment", equipment);
