@@ -10,6 +10,7 @@ public final class FBConfig {
 	public static final ForgeConfigSpec SPEC;
 	public static final ForgeConfigSpec.DoubleValue ICE_BALL_CHANCE;
 	public static final ForgeConfigSpec.DoubleValue ICICLE_CHANCE;
+	public static final ForgeConfigSpec.ConfigValue<String> ICICLE_ITEM;
 	public static final ForgeConfigSpec.BooleanValue POWDER_SNOW_CONVERSIONS;
 	public static final ForgeConfigSpec.BooleanValue SKELETON_LEATHER;
 	public static final ForgeConfigSpec.IntValue ICICLE_BASE_MIN_LENGTH;
@@ -22,6 +23,8 @@ public final class FBConfig {
 				.defineInRange("iceBallChance", 0.25, 0.0, 1.0);
 		ICICLE_CHANCE = b.comment("Chance a Frostbitten without an ice ball spawns holding a sharp icicle (pack addition).")
 				.defineInRange("icicleChance", 0.15, 0.0, 1.0);
+		ICICLE_ITEM = b.comment("Item id of the icicle a Frostbitten holds; an unknown id falls back to the sharp icicle.")
+				.define("icicleItem", "frostbittenbackport:sharp_icicle");
 		b.pop();
 		b.push("conversions");
 		POWDER_SNOW_CONVERSIONS = b.comment("26.4 powder snow conversions: after 7 s in powder snow and 15 s more, a zombie "

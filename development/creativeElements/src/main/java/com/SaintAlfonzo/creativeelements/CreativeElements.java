@@ -178,6 +178,9 @@ public class CreativeElements {
 		// families, slimes, creepers, bugs; mixins MobJumpMixin, CreeperKnockbackMixin, SkeletonAimMixin.
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onLivingTick);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onBaby);
+		// 5% of natural strays hold the pack icicle instead of a bow (CS-82, temperature #85)
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.StrayIcicles::onCheckSpawn);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.StrayIcicles::onJoin);
 		// Glass near heat, heat-treated glass, soul fire drawn downward (rows temperature #34, #35, #36; glass/)
 		com.SaintAlfonzo.creativeelements.glass.ElementsGlass.register(modEventBus);
 		// Witch hats (row temperature #81, CS-75): Witch Mobility's four hats on GeckoLib, magic damage cut

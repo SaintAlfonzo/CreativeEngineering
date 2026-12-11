@@ -76,6 +76,8 @@ public final class CompatConfig {
 	public static final class Icicles {
 		public final ForgeConfigSpec.DoubleValue sharedItemThinChance;
 		public final ForgeConfigSpec.BooleanValue wthitNames;
+		public final ForgeConfigSpec.DoubleValue weaponDamage;
+		public final ForgeConfigSpec.IntValue weaponUses;
 
 		private Icicles(ForgeConfigSpec.Builder b) {
 			b.comment(
@@ -88,6 +90,10 @@ public final class CompatConfig {
 					"WTHIT: an icicle column of 1 or 2 is named 'Icicle'; from 3 on 'Thin Icicle' (26.4) or 'Thick Icicle'",
 					"(Immersive Weathering)."
 			).define("wthitNames", true);
+			weaponDamage = b.comment("The icicle is a weapon (plan_cold_sweat.md 11.5): attack damage added in the main hand.")
+					.defineInRange("weaponDamage", 2.5, 0.0, 20.0);
+			weaponUses = b.comment("Hits an icicle takes before it breaks off the stack (a Frostbitten never wears it). 0: not damageable.",
+					"Needs a restart.").defineInRange("weaponUses", 8, 0, 1000);
 			b.pop(); // icicles
 		}
 	}

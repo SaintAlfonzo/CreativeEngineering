@@ -422,4 +422,34 @@ public final class MobRules {
 		else out[1] = out[2] = true;
 		return out;
 	}
+	/** One piece a raider wears in a cold biome: armor slot name (feet, chest, legs), item id, leather dye color or -1. */
+	public record GearPiece(String slot, String item, int color) {}
+
+	private static final java.util.Map<String, java.util.List<GearPiece>> RAIDER_GEAR = java.util.Map.of(
+			// leather only in the slots the texture shows cloth, dyed that cloth's color (median of the 1.19.2 texture's
+			// region; CS-150, renders owed CS-121)
+			"minecraft:pillager", java.util.List.of(new GearPiece("feet", "minecraft:leather_boots", 0x4F2B19),
+					new GearPiece("chest", "minecraft:leather_chestplate", 0x391E1E),
+					new GearPiece("legs", "minecraft:leather_leggings", 0x1E2A2A)),
+			"minecraft:vindicator", java.util.List.of(new GearPiece("chest", "minecraft:leather_chestplate", 0x3B3734),
+					new GearPiece("legs", "minecraft:leather_leggings", 0x255557)),
+			// magic illagers: Immersive Armors robe pieces where their robe is (robe counts as leather, clothes_chilly)
+			"minecraft:evoker", java.util.List.of(new GearPiece("chest", "immersive_armors:robe_chestplate", -1),
+					new GearPiece("legs", "immersive_armors:robe_leggings", -1)),
+			"minecraft:illusioner", java.util.List.of(new GearPiece("chest", "immersive_armors:robe_chestplate", -1),
+					new GearPiece("legs", "immersive_armors:robe_leggings", -1)),
+			// witches: leather in every slot but the helmet, never drawn (the witch model has no armor layer), dyed the
+			// robe's purple
+			"minecraft:witch", java.util.List.of(new GearPiece("feet", "minecraft:leather_boots", 0x30174D),
+					new GearPiece("chest", "minecraft:leather_chestplate", 0x30174D),
+					new GearPiece("legs", "minecraft:leather_leggings", 0x30174D)));
+
+	/**
+	 * Cold-biome gear of pillagers, vindicators, evokers, illusioners and witches (CS-75, row {@code temperature #80};
+	 * plan_cold_sweat.md 11.4); empty for any other mob or outside cold climates.
+	 */
+	public static java.util.List<GearPiece> raiderGear(String entityId, boolean cold) {
+		if (!cold) return java.util.List.of();
+		return RAIDER_GEAR.getOrDefault(entityId, java.util.List.of());
+	}
 }

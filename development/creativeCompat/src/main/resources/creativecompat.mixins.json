@@ -38,6 +38,7 @@
     "VineBlockShearMixin",
     "IwAzaleaFlowersPlaceMixin",
     "IwIciclePlaceMixin",
+    "IwIcicleWeaponMixin",
     "MonsterBoxBlockEntityMixin",
     "CreateBreakerMonsterBoxMixin",
     "DiFeatherEntityMixin",

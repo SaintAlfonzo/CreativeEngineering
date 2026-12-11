@@ -672,6 +672,20 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   magic damage" (master), armor 2; splash a Potion of Harming on yourself with and without the hat -> less damage with
   it. Kill witches with Looting III -> an apprentice hat now and then. An old world with Witch Mobility hats in a chest
   loads them as these hats. Headless: MobRulesTest witchHats (CSW-H36). (`temperature #81`, CS-75, CS-147, CS-148)
+- [ ] **CSW-97 Pack icicle weapon:** JEI search `icicle` shows Immersive Weathering's Icicle, no Sharp Icicle; hover the
+  icicle -> "When in Main Hand: 3.5 Attack Damage, 2 Attack Speed" and a durability bar after the first hit; 8 hits on a
+  mob break one icicle off a stack of 4 (3 left, bar full again); right-click under ice still places an icicle. A
+  Frostbitten holding one hits you 20 times and its icicle never breaks. `/give @s frostbittenbackport:sharp_icicle`
+  -> the stack becomes the Icicle. Spawn 50 Frostbitten in a snowy plains -> about 20 hold an icicle, about 12 an ice
+  ball. Strays naturally spawned in a frozen biome over a night -> about 1 in 20 holds an icicle instead of a bow.
+  (`temperature #85`, CS-82, CS-89, CS-149)
+- [ ] **CSW-98 Pillager and witch cold gear:** in a snowy taiga, `/summon` each of pillager, vindicator, evoker,
+  illusioner and witch, wait 15 s for the first reading -> `/data get entity @e[type=pillager,limit=1] ArmorItems` lists
+  leather boots, chestplate and leggings dyed (feet 5188377, chest 3743262, legs 1976874); vindicator chest and legs
+  only; evoker and illusioner Immersive Armors robe chestplate and leggings; witch leather boots, chestplate and
+  leggings dyed 3151693, head empty (or its hat). None of them draw the armor. Kill 30 pillagers -> a dyed piece now
+  and then (8.5% a slot). In a plains biome they get nothing. Headless CSW-H38. Client check: each mob beside its dyed
+  drops (CS-121, user_checks.md CSW-98). (`temperature #80`, CS-75, CS-150)
 
 ## 9. History
 
