@@ -219,7 +219,9 @@ would slow you too.
 ### 3.3 Camouflage walks like its camo (Creative Common)
 
 With `[surface.camouflage] copyCamo = true`, a framed or copycat block walks like the block it's
-disguised as: framed concrete runs like concrete, framed honey drags like honey.
+disguised as: framed concrete runs like concrete, framed clay drags like clay. FramedBlocks takes only
+solid-render blocks or `#framedblocks:frameable` (glass, ice, leaves) as camo, so honey and slime never go in a frame
+(`blockrunner #37`).
 
 - **Speed:** [CamoSpeed](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/surface/CamoSpeed.java)
   runs from the same hook as 3.2. On a `#creativecompat:camo_speed` block it reads the camo and
@@ -858,7 +860,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
 
 **Camouflage speed (3.3)**
 - [x] **BR-14 Empty frame:** `M` on an empty framed cube -> "no modifier".
-- [x] **BR-15 Copies camo:** right-click the frame with concrete -> step off/on -> **+0.04**. Re-camo with honey -> **−0.055**, with wool -> **−0.012**.
+- [ ] **BR-15 Copies camo:** right-click the frame with concrete -> step off/on -> **+0.04**. Re-camo with clay -> **−0.04**, with wool -> **−0.012**. (Honey before 2026-12-11: FramedBlocks refuses it as camo, `blockrunner #37`.)
 - [x] **BR-16 Create copycat:** a copycat step with concrete as its material -> **+0.04**.
 - [x] **BR-17 Newest wins (FramedBlocks):** PASSED 2026-09-27.
   - Place a framed slab on a framed slab (makes a framed double slab).

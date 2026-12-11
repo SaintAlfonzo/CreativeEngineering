@@ -4518,6 +4518,7 @@ look log matches `ids sound hearthandharvest:entities\.fart true`; shell output 
 @pass LOOK: stack shows 1 to 4 waffles, syrup model on every size; log has no `Unable to load model.*waffle` and no `neoforge:composite`
 @fails Waffle models in `assets/hearthandharvest/models/block/waffle_stack*` (the composite fix of 4.4)
 @reviewed 2026-12-11
+# E 2026-12-11 rewrite (r1211w3a): a 1-tick sneak-use pressed use in the sneak's own tick, so the server saw a plain use and the survival player ate the waffle; walk 3 lets the driver send sneak first (the driver now stretches such holds itself)
 # G6b 2026-12-11 rewrite (r1209ff second BATCH-FAULT): `at` y 101.1 / 101.2 plus the driver's +0.5 aimed over the waffle (shape top 0.125) from two blocks back, so every use after the first missed. Now the eye stands in the next cell (z 7, eye 102.62 on the y 101 floor top) and `at` is the target block itself: the floor block 1 100 6 to place, the waffle 1 101 6 after; the steep ray hits the low shape whether the driver aims at the block center (fixed driver, generators-and-tests #61) or its corner
 > gamerule fallDamage false
 > fill 0 100 0 10 100 10 minecraft:stone
@@ -4548,7 +4549,7 @@ do {"use": "block"}
 expect verb=state .*state="hearthandharvest:waffle\[count=4,facing=\w+,syrup=true\]"
 shot hand_stack_syrup
 do {"slot": 0}
-do {"walk": 1, "keys": "sneak use", "after": 4}
+do {"walk": 3, "keys": "sneak use", "after": 4}
 > cdevtest state 1 101 6
 expect verb=state .*state="hearthandharvest:waffle\[count=3,facing=\w+,syrup=true\]"
 > clear @s hearthandharvest:waffle 0
@@ -4682,6 +4683,7 @@ look shots: shape is half depth (back half of the block space); the GUI has 3 ro
 @pass LOOK: pie model shows bites; a bite and a slice each restore 3 hunger (`HHFoods.PIE_SLICE`)
 @fails FD `PieBlock`; `assets/.../blockstates/*_pie.json`
 @reviewed 2026-12-11
+# E 2026-12-11 rewrite (r1211w3a): the knife look stood at z 0, four blocks back, past reach (target miss); now the next cell like the bite
 # G6b 2026-12-11 rewrite (r1209ff second BATCH-FAULT): `at` y 101.3 plus the driver's +0.5 aimed over the half-height pies from three blocks back; both uses hit nothing. Now the eye stands in the next cell (z 3, eye 102.62) and `at` is the pie block itself (generators-and-tests #61); a creative player eats a bite at any hunger
 > fill 0 100 0 10 100 10 minecraft:stone
 > fill 0 101 0 10 104 10 minecraft:air
@@ -4700,7 +4702,7 @@ do {"use": "block"}
 expect verb=state .*state="hearthandharvest:raspberry_pie\[bites=1
 > item replace entity @s hotbar.0 with farmersdelight:flint_knife
 do {"slot": 0}
-do {"look": {"from": "4 102.62 0", "at": "4 101 4"}}
+do {"look": {"from": "4 102.62 3", "at": "4 101 4"}}
 do {"target": true, "expect": "block hearthandharvest:grape_pie at 4 101 4"}
 do {"use": "block"}
 > cdevtest items 4 101 4 3 keep
@@ -6982,18 +6984,21 @@ look 8 mums, 8 potted mums, the clover block and wild hops show models and textu
 @pass LOOK: the crop's season line reads autumn fruit for hops and warm dry for the sunflower stem (J31, J32); if WTHIT shows no season line on these blocks, the WTHIT provider's block list is the cause, not the tag
 @fails `CropSeasons` WTHIT provider, `crop_seasons/<type>` tags
 @reviewed 2026-12-11
+# E 2026-12-11 rewrite (r1211w3a): facing=south hangs the lattice on the block north of it (canSurvive checks the facing's opposite) and the log stood south, so the lattice broke and the ray met the grass; facing=north hangs it on the log at z 5 (panel z 4.94 to 5), the look aims at that panel, and a state read proves it stands
 # G6b 2026-12-11 rewrite (r1209ff second BATCH-FAULT): positions were relative to wherever the last row left the player (~) and the looks were bare yaw/pitch, so the lattice landed on the log's cell and the target missed the stem. Now absolute blocks on the capture world's y 100 platform, the eye in the next cell (eye 102.62) and `at` the target block (generators-and-tests #61)
 > fill 0 100 0 10 100 10 minecraft:grass_block
 > fill 0 101 0 10 104 10 minecraft:air
 > setblock 4 100 4 minecraft:farmland
 > setblock 4 101 4 hearthandharvest:sunflower_stem[age=3]
 > setblock 6 101 5 minecraft:oak_log
-> setblock 6 101 4 vinery:grapevine_lattice[facing=south,age=2,grape=hops]
+> setblock 6 101 4 vinery:grapevine_lattice[facing=north,age=2,grape=hops]
+> cdevtest state 6 101 4
+expect verb=state .*state="vinery:grapevine_lattice\[
 do {"look": {"from": "4 102.62 3", "at": "4 101 4"}}
 do {"wait": "chunks"}
 do {"target": true, "expect": "block hearthandharvest:sunflower_stem at 4 101 4"}
 shot sunflower
-do {"look": {"from": "6 102.62 3", "at": "6 101 4.03"}}
+do {"look": {"from": "6 102.62 3", "at": "6 101 4.96"}}
 do {"target": true, "expect": "block vinery:grapevine_lattice at 6 101 4"}
 shot hops
 look WTHIT season line: warm dry for the sunflower stem, autumn fruit for the hops lattice (J31, J32; hops sit on a Vinery lattice since 2026-11-14); no season line = the WTHIT provider block list, not the tag
@@ -7059,6 +7064,7 @@ do {"tooltip_text": "hearthandharvest:trough", "expect": "Water makes nearby bab
 @pass LOOK: tooltip "Empty", then the fluid name and "%d mB"; action bar "Fluid does not match!" in red for the lava jug; action bar "Jug is full!" in red at 8000 mB
 @fails `JugBlockItem` client messages; lang keys `tooltip.hearthandharvest.jug.*`
 @reviewed 2026-12-11
+# E 2026-12-11 rewrite (r1211w3a): the void under the platform let the crosshair ray (which skips water) miss, so Quark's reacharound placed the jug block and survival used it up; stone under the water now, as in play. A use on the ground under water used to place the jug in the water: JugBlockItem.useOn fills from the source first since hearth-and-harvest #19
 # G6b 2026-12-11 rewrite (r1209ff second BATCH-FAULT): relative (~) positions and bare yaw/pitch looks: the jug never reached the water (tooltip stayed "Empty") and the placed jug was not targeted. Now absolute blocks on the y 100 platform (a water source set into the floor at 4 100 5, stone around it), the eye in the next cell and `at` the target block (generators-and-tests #61); the held jug's NBT is read as well as its tooltip
 > gamerule fallDamage false
 > fill 0 100 0 10 100 10 minecraft:stone
@@ -7066,11 +7072,12 @@ do {"tooltip_text": "hearthandharvest:trough", "expect": "Water makes nearby bab
 > tp @s 4 101 4
 > gamemode survival @s
 > clear @s
+> setblock 4 99 5 minecraft:stone
 > item replace entity @s weapon.mainhand with hearthandharvest:jug
 do {"tooltip_text": "held", "expect": "Empty"}
 > setblock 4 100 5 minecraft:water
 do {"look": {"from": "4 102.62 4", "at": "4 100 5"}}
-do {"use": "item"}
+do {"use": "auto"}
 do {"wait": 5}
 > data get entity @s Inventory
 > data get entity @s SelectedItem.tag.HHJugFluid
@@ -7086,7 +7093,7 @@ shot mismatch
 > setblock 4 100 5 minecraft:water
 > item replace entity @s weapon.mainhand with hearthandharvest:jug{HHJugFluid:{FluidName:"minecraft:water",Amount:8000}}
 do {"look": {"from": "4 102.62 4", "at": "4 100 5"}}
-do {"use": "item"}
+do {"use": "auto"}
 shot full
 > setblock 4 100 5 minecraft:stone
 > clear @s
@@ -7128,6 +7135,7 @@ look action bar `Water: <n> / 10000 mB | Fertilizer: None`, then `<n>x Bone Meal
 @pass LOOK: 3D models for potion, egg, FD milk; flat icons for the juice; item names "<Item> Crate", "Mixed Crate"; tooltip lines with counts, capped at 5 lines plus "+N more"; the held crate renders with its contents (J50)
 @fails `CrateRenderer`, `CrateItemRenderer`, `CrateBlockItem.getName` / `appendHoverText`
 @reviewed 2026-12-11
+# E 2026-12-11 rewrite (r1211w3a): a 2-tick sneak-use is too short for the driver's sneak-first delay, so the server saw a plain use (no pickup); walk 3
 # G6b 2026-12-11 rewrite (r1209ff second BATCH-FAULT): relative (~) positions and bare yaw/pitch looks: the target missed the first crate, so the sneak-use picked nothing up. Now absolute blocks on the y 100 platform, the eye in the next cell (z 3, eye 102.62) and `at` the crate block (generators-and-tests #61); the bottom-slab crate's top is y 101.5, which the steep ray reaches inside the block
 > fill 0 100 0 10 100 10 minecraft:stone
 > fill 0 101 0 10 104 10 minecraft:air
@@ -7142,7 +7150,7 @@ shot placed
 do {"look": {"from": "2 102.62 3", "at": "2 101 4"}}
 do {"slot": 0}
 do {"target": true, "expect": "block hearthandharvest:crate at 2 101 4"}
-do {"walk": 2, "keys": "sneak use", "after": 2}
+do {"walk": 3, "keys": "sneak use", "after": 2}
 do {"held": true, "expect": "main hearthandharvest:crate"}
 do {"tooltip_text": "held", "expect": "Crate"}
 shot held
@@ -12167,6 +12175,7 @@ look Health 10.0: never hurts (HNH-35)
 @pass LOOK: pick gives pips, both in the FD tab (HNH-34); movement slowed (HNH-35); tier names, "Area: NxN" and capacity tooltips and JEI pages match (HNH-38); soil looks soaked (HNH-31, -32)
 @fails `RaspberryBushBlock`, `HHJeiPlugin`
 @reviewed 2026-12-11
+# E 2026-12-11 (r1211w3a): no tab matched `farmersdelight` although Farmer's Delight builds its tab with that label (FarmersDelight.CREATIVE_TAB, repackedFarmers jar); the driver now logs every tab (`READ creative_tab <label> | <name>`) when none matches, so the next run names the label to use
 # G6b 2026-12-11 rewrite (r1209ff second BATCH-FAULT): `creative:farmersdelight.farmersdelight` names no tab; the driver matches a tab's label (recipe folder name) or display name, and Farmer's Delight's label is `farmersdelight` (as `creative:rusticdelight` worked). Bush placed at absolute coordinates on the y 100 platform, eye in the next cell, `at` the bush (generators-and-tests #61)
 do {"tooltip_text": "hearthandharvest:watering_can", "reject": "\\w+\\.hearthandharvest\\."}
 do {"tooltip_text": "hearthandharvest:netherite_watering_can", "expect": "Area"}

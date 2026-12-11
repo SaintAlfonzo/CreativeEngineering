@@ -479,7 +479,8 @@ final class Steps {
 	/**
 	 * {@code inventory}, {@code creative:<tab>}, {@code jei_recipes:<id>}, {@code jei_uses:<id>}, {@code jei_category:<uid>},
 	 * {@code close}. A jei id may be {@code fluid:<id>} (a fluid's recipes or uses); an id with no item but a fluid
-	 * is taken as the fluid.
+	 * is taken as the fluid; an item id may carry SNBT ({@code jei_recipes:minecraft:potion{Potion:"..."}}). An
+	 * unknown creative tab logs every tab's label and name ({@code READ creative_tab}) before the step fails.
 	 */
 	static class OpenScreen extends Step {
 		final String what;
@@ -510,6 +511,13 @@ final class Steps {
 						// "fluid:<id>" forces a fluid; an id with no item but a fluid (create:potion) is one too
 						boolean fluid = arg.startsWith("fluid:");
 						String id = fluid ? arg.substring(6) : arg;
+						// "<id>{nbt}": an item with its tag (a potion's tipped arrow); fluids ignore the tag
+						String nbt = null;
+						int brace = id.indexOf('{');
+						if (brace > 0) {
+							nbt = id.substring(brace);
+							id = id.substring(0, brace);
+						}
 						ResourceLocation rl = new ResourceLocation(id);
 						if (!fluid && !ForgeRegistries.ITEMS.containsKey(rl) && ForgeRegistries.FLUIDS.containsKey(rl)) fluid = true;
 						if (fluid) {
@@ -518,7 +526,7 @@ final class Steps {
 							CaptureJeiPlugin.showFluidRecipes(new FluidStack(f, 1000), uses);
 							note = "fluid " + id;
 						} else {
-							CaptureJeiPlugin.showRecipes(stack(id, 1, null), uses);
+							CaptureJeiPlugin.showRecipes(stack(id, 1, nbt), uses);
 						}
 					} else if (what.startsWith("jei_category:")) CaptureJeiPlugin.showCategory(arg);
 					else throw new IllegalArgumentException("unknown screen " + what);
@@ -536,7 +544,13 @@ final class Steps {
 					if (t.getRecipeFolderName().equalsIgnoreCase(arg)
 							|| t.getDisplayName().getString().equalsIgnoreCase(arg)) tab = t;
 				}
-				if (tab == null) throw new StepFailed("no creative tab " + arg);
+				if (tab == null) {
+					// every tab's label and display name, so a row can name the right one (CQ-HH-601)
+					for (CreativeModeTab t : CreativeModeTab.TABS) {
+						d.read("creative_tab", t.getRecipeFolderName() + " | " + t.getDisplayName().getString());
+					}
+					throw new StepFailed("no creative tab " + arg + " (READ creative_tab lists them)");
+				}
 				if (selectTab == null) {
 					selectTab = ObfuscationReflectionHelper.findMethod(CreativeModeInventoryScreen.class, "m_98560_",
 							CreativeModeTab.class);

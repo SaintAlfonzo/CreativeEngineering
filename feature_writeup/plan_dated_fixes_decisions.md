@@ -89,6 +89,15 @@ DF33 to DF35 answered 2026-12-10 (section 4.23 of the plan). Since then, from th
   so with Immersive Portals absent or in its `vanilla` mode a 1 x 2 frame lit with Dark Fire stays unlit. Default
   built: Dark Fire sends a closed frame whose inside is at least 2 tall to Immersive Portals; a 1 x 1 or 2 x 1 inside
   never lights. Alt: also fill small frames with vanilla portal blocks when Immersive Portals declines.
+- **DF50** Honey and slime as frame camo (`blockrunner #37`). FramedBlocks 6.8.6 takes as camo only solid-render
+  blocks or `#framedblocks:frameable` (glass, ice, leaves), so a frame refuses honey and slime blocks and BR-15's
+  "framed honey -0.055" cannot happen. Default: no change; BR-15 and CQ-BR-12 test clay (-0.04). Alt: add honey and
+  slime blocks to `#framedblocks:frameable` (framed honey then drags like honey; the frame renders the translucent
+  block).
+- **DF51** Fluid Jug clicked on water (`hearth-and-harvest #19`). The crosshair skips water, so a click on a source
+  with ground under it reached the jug as a click on the ground and placed the jug into the water. Default built: the
+  jug fills from the source the view ray meets first, as a bucket does; sneak + click still places it. Alt: place on
+  a plain click and fill only with a click into open air over water.
 
 ## For you to do
 

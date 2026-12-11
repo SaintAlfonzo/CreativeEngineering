@@ -27,7 +27,8 @@ import java.util.function.Function;
  * </pre>
  * The keys are pressed at the end of the tick the step starts in, so the first logged tick is the first tick of
  * input. With other keys held, {@code use} and {@code attack} go down {@code ACTION_DELAY} (2) ticks later, so a
- * sneak-use reaches the server as sneak first. Toggle-mode sprint/sneak mappings are pressed once at the start and once at the end.
+ * sneak-use reaches the server as sneak first; such a hold lasts at least {@code ACTION_DELAY + 1} ticks.
+ * Toggle-mode sprint/sneak mappings are pressed once at the start and once at the end.
  */
 final class Moves {
 
@@ -84,7 +85,11 @@ final class Moves {
 		Hold(String kind, int hold, Set<String> keys, int after) {
 			super(kind);
 			if (hold < 1) throw new IllegalArgumentException(kind + ": needs at least 1 tick");
-			this.hold = hold;
+			// A short sneak-use (walk 1 or 2) would press use in the sneak's own tick, so the server saw a plain use
+			// (r1211w3a CQ-HH-101, -206, FF-16): the hold grows to fit the action delay plus one tick of the action.
+			boolean mixed = keys.stream().anyMatch(k -> k.equals("use") || k.equals("attack"))
+					&& keys.stream().anyMatch(k -> !k.equals("use") && !k.equals("attack"));
+			this.hold = mixed ? Math.max(hold, ACTION_DELAY + 1) : hold;
 			this.keys = keys;
 			this.after = after;
 		}
