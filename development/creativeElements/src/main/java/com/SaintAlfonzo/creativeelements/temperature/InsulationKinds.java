@@ -45,14 +45,14 @@ public final class InsulationKinds {
 
 	/** The shipped kinds (families doc 3d). */
 	public static final List<String> DEFAULT_LINES = List.of(
-			// special: both sides or every side (owner, 2026-12-09)
+			// special: both sides or every side
 			"leather|both|0.5|minecraft:leather|minecraft:leather_helmet minecraft:leather_chestplate minecraft:leather_leggings minecraft:leather_boots|",
 			"thermoweave|both|2.0|cold_sweat:chameleon_molt|cold_sweat:chameleon_*|",
 			"manaweave|both|2.0|botania:manaweave_cloth|botania:manaweave_*|",
 			"canvas|both|0.5|farmersdelight:canvas||",
 			"hemp_fiber|both|0.5|immersiveengineering:hemp_fiber||",
 			"dragon_scales|immune|0|dragonloot:dragon_scale|dragonloot:dragon_*|",
-			// heat insulation, strongest first (owner, 2026-12-08 and 2026-12-09; CS-115)
+			// heat insulation, strongest first (CS-115)
 			"plastic|heat|1.75|pneumaticcraft:plastic||",
 			"hoglin_hide|heat|1.5|nethersdelight:hoglin_hide|cold_sweat:hoglin_*|",
 			"silk|heat|1.5|wardrobe:silk||",

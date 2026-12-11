@@ -20,8 +20,10 @@ global.LOOT.rules(function (L) {
 	var MASTERS = [i.gold_witch_hat, i.amethyst_witch_hat, i.diamond_witch_hat]
 	L.drop('minecraft:entities/witch', i.apprentice_witch_hat, { chance: 0.08, looting: 0.02 })
 	MASTERS.forEach(function (hat) { L.drop('minecraft:entities/witch', hat, { chance: 0.01, looting: 0.005 }) })
+	// G5 begin: loot table ids, not items; a rule on the table of an absent mod never matches
 	var CHESTS = ['betterwitchhuts:chests/hut_0', 'villagesandpillages:village_witch/house/attic_chest',
 		'villagesandpillages:village_witch/house/personal_chest']
+	// G5 end
 	L.add(CHESTS, i.apprentice_witch_hat, { share: 0.02, count: 1 })
 	MASTERS.forEach(function (hat) { L.add(CHESTS, hat, { share: 0.005, count: 1 }) })
 })
