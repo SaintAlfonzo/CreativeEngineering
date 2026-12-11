@@ -32,9 +32,15 @@
 
 ## Copper and Iron Aging <!-- icon: create:fluid_pipe -->
 
-- **Changed:** Looking at an aged or waxed copper block shows its stage and wax, and pipes keep both when wrenched or encased [they reset].
-- **Changed:** Copper coin stacks no longer age [they aged like copper machines]. Aged and waxed copper items sit at the end of the JEI list [after Storage Delight].
-- **Fixed:** Aged Fluid Pipes, Smart Fluid Pipes, Mechanical Pumps, Fluid Valves and Steam Engines showed black faces. Aged Item Drains had unframed sides. Aged and waxed copper items showed as plain copper in inventories, hands and item frames.
+- **Changed:** Copper aging:
+  - Design n' Decor Copper Boilers, Copper Bolts, Copper Catwalks and Copper Floodlights age and take wax [stayed plain]; Decorative Copper Coins age as items and Decorative Copper Coinstacks as blocks.
+  - Aged Create Deco copper lamps and the Design n' Decor Copper Light give 12, 8 and 4 fifteenths of their light when exposed, weathered and oxidized; waxed lamps keep their stage's light [full light at every stage].
+  - Create's copper machines, pipes, ladder, bars, door, backtank, steam whistle, shingles and tiles use Create 6 art and models; Create Deco copper blocks use Create Deco 2.1.3 art; Design n' Decor copper blocks use Design n' Decor 2.2b art and models.
+  - The copper ingot, Create's Copper Nugget and Crushed Raw Copper use Create 6 art.
+  - Create's Copper Nugget is the only copper nugget [Immersive Engineering and Everything Copper had their own].
+  - Looking at an aged or waxed copper block shows its stage and wax, and pipes keep both when wrenched or encased [they reset].
+  - Aged and waxed copper items sit at the end of the JEI list [after Storage Delight].
+- **Fixed:** Aged Fluid Pipes, Smart Fluid Pipes, Mechanical Pumps, Fluid Valves and Steam Engines showed black faces. Aged Item Drains had unframed sides. Aged and waxed copper items showed as plain copper in inventories, hands and item frames. Open aged Copper Doors showed plain copper panels.
 
 ## Electricity <!-- icon: creativeengineering:pylon_lv -->
 

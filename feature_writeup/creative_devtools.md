@@ -96,6 +96,8 @@ Tooling repointed: `tools/generators.json` readme, `tools/perf/suite/server.py` 
 
 World type "Structure Catalog" (`data/creativedevtools/worldgen/world_preset/structure_catalogue.json`): on first start it lays out every structure by family. `/cdevplace catalogue build | preview | status | stop`, switch `[features] structureCatalogue`, rules `kubejs/generation_scripts/worldgen/structure_world.json`, report `kubejs/exported/structure_catalogue_report.json`. Details and tests: [plan_structure_catalogue.md](old_plans_need_execute/plan_structure_catalogue.md).
 
+World type "Oxidized Test" (`data/creativedevtools/worldgen/world_preset/oxidized_test.json`, `oxidizedtest/OxidizedTestWorld`, registered only with Creative Oxidation loaded): on first start, one line per Creative Oxidation target block with a set per stage (plain, exposed, weathered, oxidized, waxed exposed, weathered, oxidized), each set every other property state; switch `[features] oxidizedTest`, report `kubejs/exported/oxidized_test_report.json`. Layout and test: [creative_oxidation.md](creative_oxidation.md) OXD-20, plan ruling R45.
+
 ### /cdevtest and the perfBot test verbs (added 2026-11-15)
 
 [plan_scratch_testing_expansion.md](old_plans_need_execute/plan_scratch_testing_expansion.md) item 3 (TX-20, TX-21, TX-22, owner decision
