@@ -511,17 +511,21 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   fish is slowed, never damaged; out of the water they read the air. (`temperature #9`)
 - [ ] **CSW-56 Villagers:** a new snowy village -> most villagers wear leather boots, some a leather chestplate or
   leggings, no helmets (drawn only with MCA); none take frost damage on a blizzard night. A desert villager moved by
-  boat into a snowy biome at night is slowed and stops breeding; a pillager or witch in the same spot loses a heart
-  every 10 s past +3. (`temperature #22`)
-- [ ] **CSW-57 Undead:** a skeleton in a snowy biome at night -> slowed, arrows scatter wider; frozen (freezing level)
-  for 30 s -> turns into a stray with the stray sound. A zombie in a desert at noon -> slowed and weak; burning level
-  for 30 s (lava nearby or a hot source) -> turns into a husk and is no longer on fire; a zombie frozen for 30 s stays a
-  zombie while Frostbitten Backport is not installed. (`temperature #21`)
+  boat into a snowy biome at night is slowed and stops breeding; a pillager or witch spawned in a desert (acclimated to
+  it, 30 points) and moved to the same spot at night loses a heart every 10 s once it reads freezing; one spawned in
+  the snowy village is acclimated and takes none (CS-75). Read the pad temperature and acclimation readouts first.
+  (`temperature #22`, `#48`)
+- [ ] **CSW-57 Undead:** a skeleton in a snowy biome at night -> cold level effect, arrows scatter wider; cold for 1
+  minute or freezing for 10 s -> turns into a stray with the stray sound; a skeleton hot for 1 minute turns into a
+  Parched once Frostbitten Backport has it (`creative-split #7`), until then stays a skeleton. A zombie in a desert at
+  noon -> hot level effect; hot for 1 minute or burning for 10 s (lava nearby or a hot source) -> turns into a husk and
+  is no longer on fire; cold for 1 minute or freezing for 10 s -> Frostbitten. (`temperature #21`, `#82`, CS-76)
 - [ ] **CSW-58 Nether mobs:** bring a blaze and a piglin to a snowy plains (spawn eggs): the blaze is very slow and
   weak and loses 2 hearts every 5 s at cold, 2 hearts every 2.5 s at freezing (a snowy plains winter night: dead in about 12 s); the piglin is very slow and weak; in the Nether both are fine. A flesh mob
   (Creative Flesh) in the cold is slowed and weak, frozen it takes frost damage. (`temperature #23`, `#45`)
 - [ ] **CSW-59 Slimes and magma cubes:** a slime in a cold biome jumps half as high, at freezing not at all; beside a
-  lava pool (hot) it jumps higher and now and then splits into two smaller slimes with no death puff. A magma cube in
+  lava pool (burning, 30% a minute; watch 5 big slimes for 2 minutes, or set `splitBurning = 1.0`) it jumps higher and
+  splits into two smaller slimes with no death puff (`temperature #48`: 2400 ticks of one hot slime was a 19% chance). A magma cube in
   the Overworld at comfortable jumps half as high; frozen, a big one takes damage, the smallest does not. (`temperature
   #24`)
 - [ ] **CSW-60 Creepers and bugs:** let a creeper explode beside you in a snowy biome at night and in a desert at noon
@@ -646,6 +650,22 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   flames, burning large flames. `gaugeUnit = "PACK"` in creativeelements-client.toml -> 0 to 100; `gaugeMode =
   "DISTANCE"` -> signed, 0 at the middle of comfortable. Left-handed main arm -> left of the hotbar. Headless:
   CSW-H35 in `tools/test_temperature.sh`. (`temperature #69`, 11.1, CS-143)
+- [ ] **CSW-92 Frozen mobs:** a stray, a snow golem and a Frostbitten in a snowy plains at night -> no level effect, no
+  frost damage; the same in a plains at noon (comfortable) -> hot level effect (slower, weaker hits); in a desert at
+  noon -> burning level effect and a heart every 10 s. A cod in a frozen ocean is unaffected; a cod in water over
+  magma (burning water) gets the burning effect and stops breeding. Headless CSW-H36. (`temperature #76`, CS-74)
+- [ ] **CSW-93 Mob level effects:** a zombie (spawn egg) at cold -> the cold level effect (slower, slower attacks, lower
+  jumps; WTHIT or `/data get entity` shows `creativeelements:cold`); at freezing -> no sprinting and a heart every 10 s;
+  in a desert at noon -> hot (weaker hits), burning -> heat damage; no breath or sweat particles on mobs. A creeper at
+  cold acts chilly, at freezing cold, at burning comfortable (knockback table unchanged). Headless CSW-H16, CSW-H36.
+  (`temperature #78`, `#79`)
+- [ ] **CSW-94 Mob acclimation and clothes:** a new desert village -> some villagers wear Wardrobe desert boots,
+  chestplate or leggings (savanna clothes in a savanna village), none take heat damage at noon; `/data get entity`
+  the acclimation readout shows at most 30 for villagers and 45 for animals. Headless CSW-H20, CSW-H36. (`temperature #79`, CS-75)
+- [ ] **CSW-95 Reading interval:** a zombie walked from a calm plains to the edge of a lava pool takes up to 15 s to get
+  its new level effect; once beside the lava, on snow or 2 levels out its effect follows changes within 3 s. Headless
+  CSW-H37.
+  (`temperature #83`, CS-78)
 
 ## 9. History
 

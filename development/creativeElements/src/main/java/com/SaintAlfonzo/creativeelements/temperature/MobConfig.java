@@ -16,12 +16,12 @@ public final class MobConfig {
 
 	public final ForgeConfigSpec.BooleanValue enabled;
 	private final ForgeConfigSpec.BooleanValue shareCells, sources;
-	private final ForgeConfigSpec.IntValue interval, animalPull, damageTicks, convertSeconds;
+	private final ForgeConfigSpec.IntValue intervalCalm, intervalNear, animalPull, damageTicks, convertTicks, convertExtremeTicks;
 	private final ForgeConfigSpec.DoubleValue animalAcclimation, villagerAcclimation, raiderAcclimation, gearPoints, bootsChance,
-			chestOnly, legsOnly, chestAndLegs, damage, netherMultiplier, fireMultiplier, convertPerMinute, aimMultiplier, aimAdd,
+			chestOnly, legsOnly, chestAndLegs, damage, netherMultiplier, fireMultiplier, aimMultiplier, aimAdd,
 			splitHot, splitBurning;
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> slimeJump, magmaJump, creeperKnockback;
-	public final ForgeConfigSpec.ConfigValue<String> frostbittenId;
+	public final ForgeConfigSpec.ConfigValue<String> frostbittenId, parchedId;
 	/** "entity id=kind,range[,small]" rows that replace the shipped table's row. */
 	public final ForgeConfigSpec.ConfigValue<List<? extends String>> overrides;
 
@@ -31,10 +31,14 @@ public final class MobConfig {
 		MobParams d = MobParams.DEFAULTS;
 		b.comment("Mobs (2.8): each mob type has a kind and a range (where it is comfortable) from the table shipped in the jar",
 				"(creativeelements/mob_temperature.csv); a mob outside its range is slowed, weakened, stops breeding or is hurt by",
-				"its kind. Read once every interval ticks per mob, staggered; mobs in the same 8x8x8 cell share a reading.")
+				"its kind. Read every intervalCalm ticks per mob (intervalNear near extreme temperatures), staggered; mobs in the",
+				"same 8x8x8 cell share a reading.")
 				.push("mobs");
 		enabled = b.comment("false: mobs ignore temperature.").define("enabled", true);
-		interval = b.comment("Ticks between two readings of one mob.").defineInRange("interval", d.interval, 10, 1200);
+		intervalCalm = b.comment("Ticks between two readings of one mob in calm places (no lava, fire or snow near; CS-78).")
+				.defineInRange("intervalCalm", d.intervalCalm, 10, 2400);
+		intervalNear = b.comment("Ticks between two readings near extreme temperatures (sources, snow, 2 or more levels out).")
+				.defineInRange("intervalNear", d.intervalNear, 10, 1200);
 		shareCells = b.comment("Mobs in the same 8x8x8 cell with the same sky and water state share one reading.")
 				.define("shareCells", d.shareCells);
 		sources = b.comment("Heat and cold sources (2.11) count for mobs.").define("sources", d.sources);
@@ -55,21 +59,23 @@ public final class MobConfig {
 		netherMultiplier = dbl(b, "netherMultiplier", "Nether mobs take this many times the damage, this many times as often (EX-10).",
 				d.netherMultiplier, 0.1, 10);
 		fireMultiplier = dbl(b, "fireMultiplier", "The fire family (blazes, striders, ghasts, ...) instead (EX-10).", d.fireMultiplier, 0.1, 10);
-		convertPerMinute = dbl(b, "convertPerMinute", "Skeletons and zombies: chance a minute to turn while cold (zombies also hot).",
-				d.convertPerMinute, 0, 1);
-		convertSeconds = b.comment("They turn after this many seconds freezing (zombies also burning).")
-				.defineInRange("convertSeconds", d.convertSeconds, 1, 3600);
+		convertTicks = b.comment("Skeletons and zombies turn after this many ticks cold or hot (CS-76).")
+				.defineInRange("convertTicks", d.convertTicks, 1, 72000);
+		convertExtremeTicks = b.comment("They turn after this many ticks freezing or burning.")
+				.defineInRange("convertExtremeTicks", d.convertExtremeTicks, 1, 72000);
 		aimMultiplier = dbl(b, "aimMultiplier", "Cold skeletons: arrow inaccuracy times this.", d.aimMultiplier, 1, 20);
 		aimAdd = dbl(b, "aimAdd", "Cold skeletons: plus this.", d.aimAdd, 0, 50);
 		frostbittenId = b.comment("Entity a cold zombie turns into; skipped while that entity is not registered.")
 				.define("frostbittenId", d.frostbittenId);
+		parchedId = b.comment("Entity a hot skeleton turns into (CS-120); skipped while that entity is not registered.")
+				.define("parchedId", d.parchedId);
 		slimeJump = nums(b, "slimeJump", "Slime jump height multipliers, freezing to burning.", d.slimeJump);
 		magmaJump = nums(b, "magmaJump", "Magma cube jump height multipliers, freezing to burning.", d.magmaJump);
 		splitHot = dbl(b, "splitHot", "Hot slimes: chance a minute to split.", d.splitHot, 0, 1);
 		splitBurning = dbl(b, "splitBurning", "Burning slimes: chance a minute to split.", d.splitBurning, 0, 1);
 		creeperKnockback = nums(b, "creeperKnockback", "Creeper explosion knockback multipliers, freezing to burning.", d.creeperKnockback);
 		overrides = b.comment("Rows that replace the shipped table: \"entity id=kind,range[,small]\". Kinds: animal, water, villager,",
-				"skeleton, zombie, fire, heat, flesh, slime, magma_cube, creeper, bug, generic, immune. Ranges: cold, temperate, warm,",
+				"skeleton, zombie, fire, heat, flesh, slime, magma_cube, creeper, bug, generic, frozen, immune. Ranges: cold, temperate, warm,",
 				"hot, none.").defineListAllowEmpty(List.of("overrides"), List::of, o -> o instanceof String);
 		b.pop();
 	}
@@ -110,7 +116,8 @@ public final class MobConfig {
 	private MobParams read() {
 		MobParams d = MobParams.DEFAULTS;
 		MobParams p = new MobParams();
-		p.interval = interval.get();
+		p.intervalCalm = intervalCalm.get();
+		p.intervalNear = intervalNear.get();
 		p.shareCells = shareCells.get();
 		p.sources = sources.get();
 		p.animalPull = animalPull.get();
@@ -126,11 +133,12 @@ public final class MobConfig {
 		p.damageTicks = damageTicks.get();
 		p.netherMultiplier = netherMultiplier.get();
 		p.fireMultiplier = fireMultiplier.get();
-		p.convertPerMinute = convertPerMinute.get();
-		p.convertSeconds = convertSeconds.get();
+		p.convertTicks = convertTicks.get();
+		p.convertExtremeTicks = convertExtremeTicks.get();
 		p.aimMultiplier = aimMultiplier.get();
 		p.aimAdd = aimAdd.get();
 		p.frostbittenId = frostbittenId.get();
+		p.parchedId = parchedId.get();
 		p.slimeJump = seven(slimeJump, d.slimeJump);
 		p.magmaJump = seven(magmaJump, d.magmaJump);
 		p.splitHot = splitHot.get();

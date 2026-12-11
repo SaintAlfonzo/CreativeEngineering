@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146 of R5 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -224,4 +224,40 @@ creativeelements-client.toml with only gaugeUnit = FAHRENHEIT (the rest fills in
 `temperature #68`, `#69`.
 - a: as built (rec)
 - b: other sizes, vignette and fog thresholds, a unit sign on the number
+- Answer:
+
+CS-144. **Mob level effects and the frozen kind (agent default 2026-12-11, built, unconfirmed).** Animals, water mobs,
+villagers and raiders, skeletons, zombies, generic mobs, frozen mobs and creepers get the player's level effect (its
+slowness, speed trade-off, attack speed and damage, low jump, slow bow, no sprint, damage reduction) at the levels
+they are outside their range; the fire, heat, flesh, slime, magma cube and bug tables of 2.8 stay as written. Frost or
+heat damage at freezing and burning (1 heart every 10 s) for all of those but pets, large animals and water mobs (none
+took damage before). Frozen mobs (stray, snow golem, Frostbitten) read on a temperate range so the mapping is exactly
+CS-74. Water mobs in water read comfortable unless the water is heated. The 28 "no natural spawns" mobs keep
+temperate; the audit with suggested ranges is
+[no_spawn_mob_audit.csv](cold_sweat/no_spawn_mob_audit.csv). Rows `temperature #76`, `#78`.
+- a: as built (rec)
+- b: apply the audit's suggested ranges (leafcutter ant, chimpanzee, plantain spider, flare warm; badloon, bloviator,
+  great thrasher cold)
+- c: large animals and water mobs also take damage at freezing and burning
+- Answer:
+
+CS-145. **Mob clothing and acclimation (agent default 2026-12-11, built, unconfirmed).** Caps: animals and water mobs
+45, villagers and traders 30, raiders and witches 30. Villagers and traders in dry, arid and permanent-summer biomes
+get Wardrobe desert clothes, in tropical biomes savanna clothes, with the same slot rolls as the cold leather (boots
+90%, then chestplate, leggings or both; no helmet); each cooling piece (clothing_warm family or sun hat) counts 7.5
+points on the hot side, as leather does on the cold side. Raider gear waits for `temperature #80`. Row
+`temperature #79`.
+- a: as built (rec)
+- b: other biomes or slot rolls for the hot clothes; the desert helmet too
+- Answer:
+
+CS-146. **Mob reading interval and conversions (agent default 2026-12-11, built, unconfirmed).** "Near extreme
+temperatures" reads as: a heat or cold source changed the cell's reading by 1 point or more, the mob is in heated
+water, stands in or on snow, is 2 or more levels outside its range, or is being hurt, turning or splitting; then every
+3 s (intervalNear 60), else every 15 s (intervalCalm 300). The chunk itself is not scanned for lava, fire or snow.
+Conversions count time at the level: 1 minute cold or hot, 10 s freezing or burning (mixed time adds up), reset when
+the mob leaves that side; the random 5% a minute is gone. A hot skeleton turns into `frostbittenbackport:parched`
+(config parchedId), skipped until that entity exists (`creative-split #7`). Rows `temperature #82`, `#83`.
+- a: as built (rec)
+- b: scan the chunk's sections for lava, fire and snow instead (costlier)
 - Answer:
