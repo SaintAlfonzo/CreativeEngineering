@@ -164,6 +164,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   JVM: wait for it to exit, never kill it (r1123cc lost 10 minutes to one).
 - A wait loop `while pgrep -f "drive resume RUN"` matches its own shell's command line and never ends: use a bracket
   pattern (`pgrep -f "[q]run.py drive resume RUN"`) (r1123cc).
+- `game_jvms.sh` skips headless test-harness JVMs (classpath under `/tmp/tmp.*`, from check_all) since r1211w1; they
+  had refused a drive start twice.
 ## Driving the server and processes
 
 - A running driver keeps the `qrows.py` it started with: a new row or section field added to the parser while it runs
@@ -216,6 +218,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 
 ## Configs and /reload
 
+- A toml key a jar defines with `defineInList(..., List.of(...))` and the file lacks crashes the boot (NPE in
+  `ForgeConfigSpec$ValueSpec.test`; seasoning #37, fixed b8d5a7876): a boot NPE there is a product bug, not a stale
+  srv; work around in OUT/srv only with `@@prep toml FILE SECTION KEY VALUE` (r1211w1).
 - Live toml edits are not picked up on scratch servers: the Forge config watcher thread is parked in ModernFix's
   NightConfigWatchThrottler (same family as SQ-WO-34). An in-place rewrite (`sed > tmp; cat tmp > file`, even a
   same-length `os.write`) is not seen either (no "changed" line in debug.log; r1114 fix_c3a1 FCK-13, PRT-05, superseding
@@ -586,6 +591,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   throws: compute the distance from `getX/getY/getZ` (r1111 `hh_crow_probe.js`). `new SimpleContainer(2)` resolves to
   the varargs constructor (size 1) (r1115). `JsonObject.addProperty('k', 400)` and `addProperty('k',
   Integer.valueOf(400))` both write the STRING "400.0": use `json.add('k', JsonParser.parseString('400'))` (r1107cc).
+- Creative Calendar `CropSeasons.typeOf` / `displayTypeOf` / `fertility` are overloaded (BlockState, ItemStack, Level
+  forms): call them by signature, `CS['typeOf(net.minecraft.world.level.block.state.BlockState)'](state)` (r1211w1;
+  `tools/scratch_query/csf_probe.js`).
 - Names Rhino does not reach: `Ingredient.getItems` (use `getStacks().toList()`); `ItemStack.getTag` (use `getNbt()` /
   `.nbt`; on a stack from `getMainHandItem()` or `ItemEntity#getItem` "Cannot find function getTag": save the stack to a
   CompoundTag); `ItemStack.hasTag()` (read `.nbt`); `level.getGameTime` (use `getLevelData().getGameTime()`);
@@ -710,6 +718,19 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Seed 8675309: spawn area is 76% ocean; 2144 -2592 is 92% land. structure_starts-status chunks have placeholder biomes
   (use getNoiseBiome). Jigsaw biome check point = center of the start piece.
 - `locate structure #tag` logging `NamedSet(...)[[]]` = the tag is empty at runtime.
+- Serene Seasons `/season set` takes CAPITAL sub-season names (`MID_SUMMER`); `mid_summer` is refused with "Enum
+  constant must be one of ..." and the season never changes, so a season sweep passes falsely. Rows carry `reject Enum
+  constant must be one of` (r1211w1).
+- A `locate biome` point can sit just outside the biome at the probe's y (seed 8675309 savanna -> forest, taiga + 1 ->
+  beach): read placed blocks with `/csf near` (first spot of the biome in the located chunk), not the bare point (r1211w1).
+- Seed 8675309: the nearest Mushroom Fields is about 6150 blocks from spawn (-4272 63 -4430), at the edge of the 6400
+  locate radius; one boot answered "Could not find a biome of type ... within reasonable distance" (that wording, not
+  "could not find minecraft:X"). Locate it with `execute positioned -4000 64 -4000 run locate biome ...` (r1211w1u).
+- Wild sugar cane counted 0 in single-biome zztest dimensions and in 128 x 128 river and beach squares of the real
+  overworld (r1211w1): vanilla cane is removed and the pack's rarity-6 feature is sparse; a cold-biome absence row needs
+  a positive control that actually grows cane before it can judge.
+- `weather thunder N` does not make `isThundering()` true at once (the thunder level ramps over a few seconds), and
+  `/season set` can end the weather: re-issue `weather thunder` after each season set, `sleep 8`, then read (r1211w1).
 - Checks: `[structure-tuning]`, `[structure-frequency]`, `[pool-tuning]`, `[biome-merges]` lines; `dumpstructuregen` then
   `tools/check_structure_live.py`; `/cdevplace structures @ns ...` proves templates load.
 - Earth fill judges (`efb_judge.py --except`): a bare `mine` in the regex matches every `minecraft:` id and hides all
@@ -720,6 +741,10 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `@phase worldgen` rows with `@group A` or `C` get a superflat world from the driver, so `locate` of a structure or biome answers "Could not find" in milliseconds (SQ-PST-12, SQ-TER-01b, SQ-META31-04b in r1129cmr). Such rows need `@group B` (or a fresh normal world) or a `/place` rewrite.
 ## Clients
 
+- `item replace ... with ITEM 64` is refused for an item that stacks lower ("can only stack up to 16", Yuushya
+  primitives): the row then shoots an empty screen; give the item's own stack size (r1211w1, CQ-YMB-09).
+- A pair client teleported to a fixed y falls (survival): put a barrier platform under it first, `srv> fill {X1-1} Y-1
+  {X3-1} {X1+1} Y-1 {X3+1} minecraft:barrier` (r1211w1, CQ-WE-37).
 - Clean shots (owner rule 2026-11-30, r1130pub review: pigs afloat under Nausea at night, a full hotbar in frame): every
   client row that takes shots starts with `do {"macro": "clean_shot"}` (effect clear, `doDaylightCycle false`, `time set
   day`, `doWeatherCycle false`, `weather clear`, `clear @s`; capture_specs/_macros.json, inlined by `qrun.py client`)
