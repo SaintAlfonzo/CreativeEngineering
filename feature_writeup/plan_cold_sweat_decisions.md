@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3 (plan section 12). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -202,4 +202,14 @@ and a skin stamped 5 minutes (6000 ticks) before a later opening is cooled to 17
 player's inventory loses its stamp. Drinking and pouring both soak with freezing water (5). Row `temperature #88`.
 - a: as built (rec)
 - b: a ticking fridge check (cools without reopening), other numbers
+- Answer:
+
+CS-142. **Keg and Vinery heat reads (agent default 2026-12-11, built, unconfirmed).** A fermenting keg keeps both its
+step (which recipes it accepts) and its speed from the last read, not only the speed; WTHIT's heat line stays live.
+A keg that is not fermenting follows the heat every 4 s as before. Vinery's cold and warm spots now come from the pack
+heat scale (keg steps 1 and 2 cold, 4 and 5 warm) when Creative Elements is present; storage blocks check their
+bottles every 5 s and a bottle re-reads its spot on the first check of a new aging day. The "takes time" line is on
+the keg item and on the wine storage blocks' tooltips. Row `temperature #75`.
+- a: as built (rec)
+- b: the step stays live (a keg can stop a recipe between reads); the line also on the wine bottles
 - Answer:

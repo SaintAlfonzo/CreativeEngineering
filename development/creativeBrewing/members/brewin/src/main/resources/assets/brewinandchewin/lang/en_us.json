@@ -154,6 +154,7 @@
   "tag.damage_type.brewinandchewin.triggers_raging": "Triggers Raging",
   "brewinandchewin.tooltip.keg.pipe_drain_idle": "Pipes can only drain it while it isn't fermenting",
   "brewinandchewin.tooltip.keg.temperature": "Sensitive to hot and cold blocks in the environment",
+  "brewinandchewin.tooltip.keg.temperature_delay": "Any temperature change in the environment takes time to affect brewing speed",
   "brewinandchewin.tooltip.heat_source": "Heats the surrounding environment",
   "brewinandchewin.tooltip.freeze_source": "Cools the surrounding environment",
   "brewinandchewin.tooltip.climate_source.use": "Useful for keg brewing and wine casking",

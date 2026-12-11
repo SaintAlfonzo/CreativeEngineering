@@ -55,6 +55,8 @@ public class KegItem extends BlockItem {
       }
       addPipeRuleLine(tooltip);
       tooltip.add(BnCTextUtils.getTranslation("tooltip.keg.temperature").withStyle(ChatFormatting.GRAY));
+      // row temperature #75, ruling CS-73: the keg reads the heat at checkpoints of progress (kegHeatReads)
+      tooltip.add(BnCTextUtils.getTranslation("tooltip.keg.temperature_delay").withStyle(ChatFormatting.GRAY));
    }
 
    public static void addPipeRuleLine(List<Component> tooltip) {

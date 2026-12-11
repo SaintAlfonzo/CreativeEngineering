@@ -49,6 +49,17 @@ public final class BnCPackHeat {
       at = null;
    }
 
+   /**
+    * Row temperature #75 (CS-73): the checkpoint index (0 to reads - 1) a ferment at time of total has reached; the
+    * keg re-reads the heat each time this grows.
+    */
+   public static int brewCheckpoint(int time, int total, int reads) {
+      if (total <= 0 || reads <= 1 || time <= 0) {
+         return 0;
+      }
+      return (int) Math.min(reads - 1, (long) time * reads / total);
+   }
+
    /** The pack's heat at pos, 0 to 100, or NaN when the pack scale is absent, off or failing. */
    public static double at(Level level, BlockPos pos) {
       if (!resolved) {

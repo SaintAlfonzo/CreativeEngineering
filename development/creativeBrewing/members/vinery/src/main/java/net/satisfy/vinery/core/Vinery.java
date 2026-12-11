@@ -39,6 +39,11 @@ public class Vinery {
                     WineYears.stopStorage(stack, level);
                 }
             }
+
+            @Override
+            public boolean onStoredTick(net.minecraft.world.item.ItemStack stack, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
+                return stack.getItem() instanceof net.satisfy.vinery.core.item.DrinkBlockItem && WineYears.refreshStorage(stack, level, pos);
+            }
         });
     }
 

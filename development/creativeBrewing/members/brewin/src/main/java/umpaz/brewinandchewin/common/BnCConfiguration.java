@@ -49,6 +49,18 @@ public class BnCConfiguration {
    private static ForgeConfigSpec.BooleanValue renderFluidInKeg;
    /** Port setting (wthit_lines.md 2.8): the WTHIT keg lines; read directly, it isn't part of the upstream records. */
    public static ForgeConfigSpec.BooleanValue wthitKeg;
+   /** Port setting (row temperature #75, CS-73): pack heat reads per ferment; read directly, not part of the records. */
+   private static ForgeConfigSpec.ConfigValue<Integer> kegHeatReads;
+
+   /** Heat reads per ferment (1, 2, 4, 8 or 16); 4 before the config loads. */
+   public static int kegHeatReads() {
+      try {
+         Integer reads = kegHeatReads.get();
+         return reads == null ? 4 : reads;
+      } catch (IllegalStateException e) {
+         return 4;
+      }
+   }
 
    static {
       Common.Keg kd = Common.Keg.DEFAULT;
@@ -82,6 +94,10 @@ public class BnCConfiguration {
       stallWhenFull = common.comment("Port setting (not in 4.5.0): with remainderBuffer on, should the Keg wait instead of fermenting when a batch's leftovers wouldn't fit?",
             "False ferments anyway and throws what doesn't fit.", "Default: " + kd.stallWhenFull())
          .define("stallWhenFull", kd.stallWhenFull());
+      kegHeatReads = common.comment("Port setting (not in 4.5.0): with Creative Elements' heat scale, how often a fermenting Keg reads the heat around it",
+            "and sets its step and speed: 1 = at the start only, 2 = start and half, 4 = each quarter, 8 = each 8th, 16 = each 16th.",
+            "Between reads the brew keeps the last reading. Default: 4")
+         .defineInList("kegHeatReads", 4, java.util.Arrays.asList(1, 2, 4, 8, 16));
       common.pop();
       common.push("recipe_book");
       enableRecipeBookKeg = common.comment("Should the Keg have a Recipe Book available on its interface?", "Default: " + Common.RecipeBook.DEFAULT.enabled())

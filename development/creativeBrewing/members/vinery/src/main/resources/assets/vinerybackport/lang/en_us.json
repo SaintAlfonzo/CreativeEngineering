@@ -11,6 +11,7 @@
   "label.vinerybackport.storage.climate_light": "%s %s",
   "command.vinerybackport.wine.storage": "Storage here: %s, wine ages at %s%%",
   "tooltip.vinerybackport.storage_hint": "Wine aging is sped up by dark and cold environments, slowed by warm ones",
+  "tooltip.vinerybackport.storage_delay": "Any temperature change in the environment takes time to affect aging speed",
   "command.vinerybackport.wine.clock": "Vintage clock: %s ticks (%s)",
   "command.vinerybackport.wine.time.clock": "Vintage clock: %s ticks (%s of clock time), mode %s, day unit %s",
   "command.vinerybackport.wine.time.units": "One day = %s, one month = %s, one effect level = %s of clock time",

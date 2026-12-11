@@ -43,7 +43,7 @@ potions are off by config and it is fed the pack's value.
 | Water freezing and frozen oceans | `Freezing`, `FreezeRules` | `#17` |
 
 Debug command `/elementstemp` prints the world value, the body value and the contributions. Headless checks:
-`tools/test_temperature.sh` (`tools/temperature_test`, ids `CSW-H01` to `CSW-H33`), `tools/test_passthrough.sh`,
+`tools/test_temperature.sh` (`tools/temperature_test`, ids `CSW-H01` to `CSW-H33`), `tools/test_brewing_heat.sh` (`CSW-H34`, keg and Vinery heat reads, Creative Brewing), `tools/test_passthrough.sh`,
 `tools/test_melting.sh`. The height graph: [temperature_by_height.png](cold_sweat/temperature_by_height.png).
 
 ## 3. Related
