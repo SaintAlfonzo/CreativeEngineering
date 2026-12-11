@@ -70,6 +70,18 @@ public final class SnowPileMath {
 		return 1.0 - (1.0 - MAX_SLOW) * d / MAX_DEPTH;
 	}
 
+	/**
+	 * Storm snow layers a column melts in one pass (CS-42, {@code compat.StormSnow}): its excess over the passes left
+	 * before {@code meltTicks} have gone by since the melt began, rounded up, so every column is back to its natural
+	 * height within {@code meltTicks} and a deeper excess melts in bigger steps; the last (or a late) pass takes all.
+	 */
+	public static int meltSteps(int excess, long sinceStart, int meltTicks, int step) {
+		if (excess <= 0) return 0;
+		long left = (meltTicks - Math.max(0L, sinceStart)) / Math.max(1, step);
+		if (left <= 1) return excess;
+		return (int) ((excess + left - 1) / left);
+	}
+
 	/** Drop height that sinks a fall 1 block further past the 3-block cushion (CS-109). */
 	public static final double DROP_PER_EXTRA_BLOCK = 64.0;
 

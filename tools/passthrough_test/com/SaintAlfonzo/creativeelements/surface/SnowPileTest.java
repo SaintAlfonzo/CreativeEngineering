@@ -40,6 +40,10 @@ final class SnowPileTest {
 						&& SnowPileMath.floorLayers(8, 10) == 8 && SnowPileMath.floorLayers(4, 10) == 4
 						&& SnowPileMath.floorLayers(16, 10) == 8 && SnowPileMath.floorLayers(32, 10) == 8
 						&& SnowPileMath.floorLayers(64, 10) == 40);
+		check("storm melt (CS-42): every excess gone within the day, deeper excess in bigger steps",
+				SnowPileMath.meltSteps(64, 0, 24000, 750) == 2 && SnowPileMath.meltSteps(5, 0, 24000, 750) == 1
+						&& SnowPileMath.meltSteps(0, 0, 24000, 750) == 0 && SnowPileMath.meltSteps(10, 23500, 24000, 750) == 10
+						&& SnowPileMath.meltSteps(10, 30000, 24000, 750) == 10 && meltDays(200) && meltDays(33) && meltDays(1));
 		check("deep snow: each full 64 blocks of drop sinks 1 block more, down to 1 block above the base (CS-109)",
 				SnowPileMath.floorLayers(64, 63.9) == 40 && SnowPileMath.floorLayers(64, 64) == 32
 						&& SnowPileMath.floorLayers(64, 130) == 24 && SnowPileMath.floorLayers(40, 200) == 8);
@@ -91,5 +95,12 @@ final class SnowPileTest {
 						&& p.depth() == 9 && SnowPiles.at(w, new BlockPos(0, 63, 0)) == null
 						&& SnowPiles.layersOn(w, new BlockPos(0, 63, 0)) == 19
 						&& new BlockPos(0, 66, 0).equals(SnowPiles.topCell(w, new BlockPos(0, 63, 0))));
+	}
+
+	/** A column of {@code excess} storm layers, melted pass by pass, is gone before 24000 ticks. */
+	static boolean meltDays(int excess) {
+		int left = excess;
+		for (long t = 0; t < 24000 && left > 0; t += 750) left -= SnowPileMath.meltSteps(left, t, 24000, 750);
+		return left == 0;
 	}
 }
