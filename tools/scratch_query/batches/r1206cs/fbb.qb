@@ -791,8 +791,8 @@ shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_c
 > execute in zztest:ice_caves run forceload add 1632 1432 1767 1567
 > pbot spawn f13 1700 200 1500 zztest:ice_caves creative
 sleep 20
-# r1206cs5: 4000 calls gave 13 mobs and no stray (weight 10 of about 330); 60000 calls for a sample
-> cdevtest natspawn 1656 1500 monster calls=60000 dim=zztest:ice_caves
+# r1206cs5: 4000 calls gave 13 mobs and no stray (weight 10 of about 330); 50000 calls (the verb caps at 50000) for a sample
+> cdevtest natspawn 1656 1500 monster calls=50000 dim=zztest:ice_caves
 waitlog verb=natspawn calls=.*biome=\S*ice_caves 300
 expect verb=natspawn type=minecraft:stray n=[1-9]
 reject /ERROR\].*(frostbittenbackport|creativeworldgen)

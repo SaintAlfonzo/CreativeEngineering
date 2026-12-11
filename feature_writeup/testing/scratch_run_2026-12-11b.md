@@ -205,3 +205,47 @@ Snapshot 07:14 in `perf/runs/r1211w2b/jars/` (taken under orch_gradle.lock; serv
   SQ-CR-119P, SQ-OXD-19, csw_new.qb, the r1206cs rows of rows logged 2026-12-11: CSW-13, -36, -39, -46, -56 to -59,
   -61, -62, FBB-05, FBB-13 (with the Terralith ice cave crystal check, temperature #43), SRM-12, -26, -36, CWG-12, -13).
   CSW-37 is `@draft` in csw.qb (left out). qprescreen: 1 likely (FBB-13 forceload in zztest:ice_caves, a false hit).
+- 07:33 steps 1 to 5: CSW-13 LOOK; CSW-39 FAIL on the old row's Fire Resistance check (stale: temperature #90 dropped
+  Felsic Fire Resistance; row rewrite, not product); FBB-05 FAIL again (temperature #37): the skeleton in the powder
+  snow pit stays minecraft:skeleton at 20/20 health while the zombie beside it froze to 18.2 (no freeze on the
+  skeleton at all); SRM-12 PASS; SQ-NP-06 PASS (Creative Magic 1.0.0+64c2898e4.dirty-699e0e, generators-and-tests #54).
+- 08:05 judge (scratch-judge) on s00 to s06, 24 rows: PASS 11 (CSW-13, SRM-12, SQ-NP-06, SQ-ELB-43, CSW-100, -64,
+  -65, -73, -81, -85, -95), FAIL 9 (FBB-05, CSW-67, -68, -69, -78, -86, -87, -88, -93), BATCH-FAULT 4 (CSW-39 stale
+  Fire Resistance check, CSW-80 `#spicy` capture took chili powder, CSW-83 wetness count, CSW-92 snow golem died
+  before its read). BF-FIX in csw_new.qb (CSW-80, -83, -92) and r1206cs/csw.qb (CSW-39); CSW-78 count and CSW-88 regex
+  tightened (still FAIL). Rerun list `perf/runs/r1211w2b/rerun.txt`.
+- 08:05 steps 8 to 11: IP-65 FAIL, much narrower: `[itemphysic-unruled] 6 unruled items (568 purged ids skipped)`:
+  the four new Creative Elements witch hats, frostbittenbackport:parched_spawn_egg, buzzier_bees:buttercup (new items
+  without a rule; item-physics #26). SQ-OXD-19 FAIL on one check: `[jeiRemove] everythingcopper:copper_nugget -> 2
+  recipe(s)`: biomancy:digesting/nutrient_paste_from_digesting_poor_food and solraspberrypie:diet_log list it as an
+  input (`uses ... alone=0 shared=2`, a shared tag ingredient); every other check passes (IE nugget n=0, Create's
+  9 <-> 1, veridium). SQ-CR-119P PASS: `place feature minecraft:patch_sugar_cane` puts cane on a sand bank and a
+  hand-set cane survives 200 random ticks, so wild-crops #19 is on the biome modifier side, not cane survival.
+  csw_new section 2: FBB-16, FBB-17, CSW-76 PASS; CSW-66, -96, -97 FAIL and CSW-70, -77, FBB-15 LOOK (to judge).
+- 08:55 steps 12 to 16: CSW-62 PASS; CSW-61 FAIL (no ice in the open basin; first run since temperature #84 moved
+  freezing to water random ticks: to judge); CSW-56, -57 FAIL on `minecraft:slowness` checks (stale since
+  temperature #78 replaced the slowness steps with level effects: to judge); CSW-59 FAIL (slime count); CSW-36, -46,
+  -58 LOOK; CWG-12 LOOK, CWG-13 HARNESS (shell exit on the shallow support check). FBB-13 (Terralith ice caves,
+  temperature #43): thin ice 2321, 399 beside water (crevasses place); ice crystals 0 again (FAIL; Frostbitten
+  Backport 1.0.0+0a935169b, before agent 13's creative-split #8 ice cave port); `natspawn` timed out at 300 s.
+- 09:10 judge (scratch-judge) on s07 to s17, 29 rows: PASS 11 (CSW-70, -76, -77, FBB-15, -16, -17, SQ-CR-119P, CSW-36,
+  -46, -58, -62, CSW-94, -98), FAIL product: CSW-66 (coldsweat_loot.js:16 swapDrop leather -> hide has no condition,
+  creativeLoot skips it: sword hoglins still drop leather), CSW-97 (`/give` of sharp_icicle stays sharp_icicle;
+  ItemMerges has no give or pickup hook), IP-65 (6 new unruled items), SQ-OXD-19 (EC nugget in two catalog recipes),
+  CSW-61 (0 ice, cause unproven), CWG-12, CWG-13 (biomes #23 drift rates, walls, permafrost; known), FBB-13 (0 ice
+  crystals, temperature #43), SRM-36 (path mean 0, melt wait too short); BATCH-FAULT fixed: CSW-96, -56, -57, -59,
+  SQ-FBB-15b; OWNER SRM-26 (landing size not read); INCONCLUSIVE CSW-82 (pads 1 to 2 layers after 6000 ticks).
+  FBB-13 natspawn `calls=60000` was over the verb cap 50000 (fixed to 50000; not rerun: the chunky pregen is long).
+- 09:16 rerun drive r1211w2bsr: 16 rows (CSW-39, -56, -57, -59, -61, -66, -78, -80, -83, -88, -92, -96, -97, SQ-FBB-15b,
+  SQ-OXD-19, SRM-36), same snapshot.
+- 10:10 judge (scratch-judge) on r1211w2bsr, 16 rows: PASS CSW-39, -57, -59, -80, -83, -92; FAIL product CSW-66
+  (sword hoglins drop leather:7, no hide), CSW-78 (no level effect right after `gamemode survival`; back by 35 s;
+  suspect TempEffects.onGameMode order), CSW-97 (`/give` sharp_icicle stays; also its `pbot attack` target finds no
+  golem: row fault), SQ-FBB-15b (no Parched in 20000 desert natspawn calls with the bot in place; parched_desert.json
+  weight 50), SQ-OXD-19 (EC nugget shared=2; veridium checks a row rewrite), SRM-36 (dirt path pile mean 0.00, melt
+  16.47 after 26000 ticks); BATCH-FAULT second faults left per rule 11: CSW-56 (raiders keep full health; first
+  reading may re-dress them in leather), CSW-88 (hand-set skin -20.0d is pack 30, use -32.5d), CSW-96 (hats work,
+  0/10/25 % cuts; about 0.3 regen breaks the exact regexes); CSW-61 BATCH-FAULT fixed (open basin at 11.1 is correctly
+  unfrozen below the surface ice; @target -> frozen_peaks), queued in `perf/runs/r1211w2b/rerun2.txt`.
+- 10:12 capture client served (pid 374117, world r1211w2bcap, --xmx 6G, DistantHorizons dropped, every snapshot jar by
+  --jar); qclient_list on `perf/runs/r1211w2b/client_list.txt` (17 lines).

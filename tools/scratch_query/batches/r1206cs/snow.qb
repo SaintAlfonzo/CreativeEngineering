@@ -1142,8 +1142,10 @@ shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace'); 
 waitlog verb=tickwarp end=done ticks=\d+ asked=5000 900
 > say SRM36 delay
 > cdevtest ages {SP1+18} 141 {SP3+18} {SP1+42} 146 {SP3+42} minecraft:snow prop=layers
-> cdevtest tickwarp 21000
-waitlog verb=tickwarp end=done ticks=\d+ asked=21000 2400
+# r1211w2bs: the melt delay is 5 REAL minutes after the storm (08:54:56 storm end, melted read 08:59:05 = inside it): wait real time, then a full in-game day
+sleep 240
+> cdevtest tickwarp 24000
+waitlog verb=tickwarp end=done ticks=\d+ asked=24000 2400
 > say SRM36 melted
 > cdevtest ages {SP1+18} 141 {SP3+18} {SP1+42} 146 {SP3+42} minecraft:snow prop=layers
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); t=re.findall(r'verb=season biome=minecraft:snowy_plains type=(\S+)', L)[-1].upper(); tot=lambda h: sum(int(k)*int(v) for k,v in (p.split(':') for p in h.split(',') if ':' in p)); g=lambda mark: tot(re.findall(r'verb=ages block=minecraft:snow prop=layers n=\d+ mean=\S+ hist=(\S+)', L[L.rfind(mark):])[0])/625.0; a,b,c=g('SRM36 storm'),g('SRM36 delay'),g('SRM36 melted'); hi=10 if t in ('FROZEN','WINTER') else 6 if t == 'COLD' else 3; print('SRM-36 type', t, 'mean storm %.2f after 5000 %.2f after 26000 %.2f natural top %d' % (a,b,c,hi)); sys.exit(0 if abs(a-b) <= 2 and c <= hi + 1 else 1)"
