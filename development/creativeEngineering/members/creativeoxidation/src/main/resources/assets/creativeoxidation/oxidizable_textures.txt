@@ -65,6 +65,7 @@ createdeco:block/palettes/metal_bars/copper_bars
 createdeco:block/palettes/metal_bars/copper_bars_overlay
 createdeco:block/palettes/sheet_metal/copper_sheet_metal
 createdeco:block/palettes/sheet_metal/copper_sheet_metal_connected
+createdeco:block/palettes/sheet_metal/copper_sheet_metal_top
 createdeco:block/palettes/support/copper_support
 createdeco:item/copper_coin
 createdeco:item/copper_coinstack
