@@ -700,6 +700,10 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   `mods/` (and Creative Delight in) -> it loads with no missing-dependency screen and no Creative Delight error in
   `latest.log`; salt dust used on ice or snow places a salt layer (no melting step); powdered sugar still slows. With
   Elements back -> salt dust on ice melts it one stage and spends 1 dust (CS-37, `creative-split #6`).
+- [ ] **CSW-102 Without Rare Ice:** a throwaway server with `rare-ice` taken out of `mods/` -> no mixin, tag or loot
+  error naming Rare Ice in `latest.log` (Compat's `RareIceNoInsertMixin`, Elements' `RareIceLightMeltMixin` skipped;
+  the melting tags drop it); with it back, a torch beside rare ice melts it like ice and its item drops (CS-36, CS-159,
+  `mod-integration #162`).
 
 ## 9. History
 
