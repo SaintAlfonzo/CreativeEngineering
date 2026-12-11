@@ -26,7 +26,10 @@ import java.util.stream.Stream;
  * &lt;dir&gt;/out/&lt;seq&gt;.json   reply, written by the driver as .tmp then renamed:
  *                        {"seq": 7, "id": ..., "status": "ok"|"fail", "error": ..., "files": [...],
  *                         "reads": [...], "steps": [...], "ticks": n}
- * &lt;dir&gt;/state.json      heartbeat every 20 ticks: {"phase", "current", "seq", "tick", "time"}
+ * &lt;dir&gt;/state.json      heartbeat every 2 s from a daemon thread: {"phase", "current", "seq", "tick", "time",
+ *                        "tick_time"}; time is the write, tick_time the last client tick. A stale time means the
+ *                        JVM is gone; an old tick_time with a fresh time means the client thread is busy (a resource
+ *                        or data reload) or hung, and the host waits longer before it gives up (chan.py HUNG_S)
  * &lt;dir&gt;/raw/            frames of capture steps (the plan's raw_dir in channel mode)
  * </pre>
  * Requests run one at a time in seq order; a request file is deleted when the driver takes it.
@@ -84,13 +87,42 @@ final class Channel {
 		write(out.resolve(seq + ".json"), r);
 	}
 
+	private volatile String hbPhase = "BOOT", hbCurrent = "";
+	private volatile long hbSeq = -1, hbTick, hbTickTime = System.currentTimeMillis();
+	private Thread beater;
+
+	/** Called every client tick: cheap, the file is written by the beat thread. The first call starts it. */
 	void heartbeat(String phase, String current, long seq, long tick) {
+		hbPhase = phase;
+		hbCurrent = current;
+		hbSeq = seq;
+		hbTick = tick;
+		hbTickTime = System.currentTimeMillis();
+		if (beater == null) {
+			writeState();
+			beater = new Thread(() -> {
+				while (true) {
+					try {
+						Thread.sleep(2000);
+					} catch (InterruptedException e) {
+						return;
+					}
+					writeState();
+				}
+			}, "cdevcapture-heartbeat");
+			beater.setDaemon(true);
+			beater.start();
+		}
+	}
+
+	private void writeState() {
 		JsonObject o = new JsonObject();
-		o.addProperty("phase", phase);
-		o.addProperty("current", current);
-		o.addProperty("seq", seq);
-		o.addProperty("tick", tick);
+		o.addProperty("phase", hbPhase);
+		o.addProperty("current", hbCurrent);
+		o.addProperty("seq", hbSeq);
+		o.addProperty("tick", hbTick);
 		o.addProperty("time", System.currentTimeMillis());
+		o.addProperty("tick_time", hbTickTime);
 		write(dir.resolve("state.json"), o);
 	}
 

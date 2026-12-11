@@ -6,6 +6,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -26,9 +27,14 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
@@ -90,6 +96,7 @@ final class Steps {
 		if (o.has("hover")) return new Hover(o.get("hover"));
 		if (o.has("key")) return new Key(o.get("key"));
 		if (o.has("reload")) return new Reload();
+		if (o.has("respawn")) return new Respawn();
 		if (o.has("capture")) return new CaptureShot(o.getAsJsonObject("capture"));
 		Step s = Reads.parse(o);
 		if (s == null) s = Moves.parse(o);
@@ -206,9 +213,13 @@ final class Steps {
 	// --- look ---------------------------------------------------------------------------------------------------
 
 	/**
-	 * {@code {"from": "x y z", "at": "x y z"}} or {@code {"from": ..., "yaw": a, "pitch": b}}. {@code from} is the
-	 * camera (eye) position; {@code at} aims at the center of that block. Flies, so the player doesn't fall.
-	 * {@code {"yaw": a, "pitch": b}} without {@code from} only turns the player where it stands (no teleport).
+	 * {@code {"from": "x y z", "at": "x y z"}} or {@code {"from": ..., "yaw": a, "pitch": b}}. Positions are an
+	 * {@code "x y z"} string or a JSON array {@code [x, y, z]}. {@code at} is the target block: a whole number aims at
+	 * that block's center on its axis (+0.5), a number with a decimal point is the exact point (no +0.5), so
+	 * {@code "4 101 4"} and {@code "4.5 101.5 4.5"} aim at the same spot and {@code "4 101.1 4"} at a low slab-height
+	 * point. {@code from} is the camera (eye) position: its y is always exact, x and z follow the same rule as
+	 * {@code at}. Flies, so the player doesn't fall. {@code {"yaw": a, "pitch": b}} without {@code from} only turns the
+	 * player where it stands (no teleport).
 	 */
 	static class Look extends Step {
 		final Cmd tp;
@@ -222,11 +233,11 @@ final class Steps {
 				pitch = o.get("pitch").getAsFloat();
 				return;
 			}
-			double[] from = pos(o.get("from").getAsString());
-			double ex = from[0] + 0.5, ey = from[1], ez = from[2] + 0.5;
+			double[] from = point(o.get("from"), false);
+			double ex = from[0], ey = from[1], ez = from[2];
 			if (o.has("at")) {
-				double[] at = pos(o.get("at").getAsString());
-				double dx = at[0] + 0.5 - ex, dy = at[1] + 0.5 - ey, dz = at[2] + 0.5 - ez;
+				double[] at = point(o.get("at"), true);
+				double dx = at[0] - ex, dy = at[1] - ey, dz = at[2] - ez;
 				yaw = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
 				pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
 			} else {
@@ -235,6 +246,28 @@ final class Steps {
 			}
 			tp = new Cmd(String.format(Locale.ROOT, "tp @s %.3f %.3f %.3f %.2f %.2f",
 					ex, ey - 1.62, ez, yaw, pitch), false);
+		}
+
+		/**
+		 * A look position: whole-number components are block coordinates and get +0.5 (the block's center), decimal
+		 * ones are exact; {@code centerY} false keeps y exact (the eye height of {@code from}).
+		 */
+		static double[] point(JsonElement e, boolean centerY) {
+			String[] p;
+			if (e.isJsonArray()) {
+				JsonArray a = e.getAsJsonArray();
+				p = new String[a.size()];
+				for (int i = 0; i < p.length; i++) p[i] = a.get(i).getAsString();
+			} else {
+				p = e.getAsString().trim().split("\\s+");
+			}
+			if (p.length != 3) throw new IllegalArgumentException("position needs 3 numbers: " + e);
+			double[] out = new double[3];
+			for (int i = 0; i < 3; i++) {
+				boolean exact = p[i].contains(".") || p[i].contains("e") || p[i].contains("E") || (i == 1 && !centerY);
+				out[i] = Double.parseDouble(p[i]) + (exact ? 0.0 : 0.5);
+			}
+			return out;
 		}
 
 		@Override
@@ -359,12 +392,33 @@ final class Steps {
 		}
 	}
 
-	/** {@code {"eat": true}}: holds the use key until one is used up: the held stack is smaller, or is another item (an empty bottle). */
+	/**
+	 * {@code {"eat": true}}: holds the use key until one serving is used up. Eaten = the use finished (Forge's
+	 * finish-using event for the player), the held stack changed (smaller, another item, other data: an empty bottle
+	 * or bowl, a can with one serving less) or hunger or saturation rose. Multi-serving foods that return a container
+	 * and keep the stack count read as eaten by the finish event.
+	 */
 	static class Eat extends Step {
+		/** Ticks of the last finish-using event of the client player (the game's tick count, -1 never). */
+		static volatile long lastFinish = -1;
+		static volatile String lastFinishItem = "";
+		private static boolean listening;
 		ItemStack had;
+		long startFinish;
+		int food;
+		float sat;
 
 		Eat() {
 			super("eat");
+			if (!listening) {
+				listening = true;
+				MinecraftForge.EVENT_BUS.addListener((LivingEntityUseItemEvent.Finish ev) -> {
+					if (ev.getEntity().level.isClientSide && ev.getEntity() == Minecraft.getInstance().player) {
+						lastFinish = ev.getEntity().level.getGameTime() + 1;
+						lastFinishItem = String.valueOf(ForgeRegistries.ITEMS.getKey(ev.getItem().getItem()));
+					}
+				});
+			}
 		}
 
 		@Override
@@ -374,14 +428,21 @@ final class Steps {
 			if (ticks == 0) {
 				if (held.isEmpty()) throw new StepFailed("eat: empty hand");
 				had = held.copy();
+				startFinish = lastFinish;
+				food = mc.player.getFoodData().getFoodLevel();
+				sat = mc.player.getFoodData().getSaturationLevel();
 				mc.options.keyUse.setDown(true);
 				return false;
 			}
-			boolean used = held.getItem() != had.getItem() || held.getCount() < had.getCount();
-			if (!used && ticks < 200) return false;
+			String how = null;
+			if (lastFinish != startFinish) how = "use finished (" + lastFinishItem + ")";
+			else if (!ItemStack.matches(held, had)) how = "stack changed";
+			else if (mc.player.getFoodData().getFoodLevel() > food || mc.player.getFoodData().getSaturationLevel() > sat) how = "hunger rose";
+			if (how == null && ticks < 200) return false;
 			mc.options.keyUse.setDown(false);
-			if (!used) throw new StepFailed("eat: nothing eaten in 200 ticks (full hunger, creative?)");
-			note = "used one, now " + held.getCount() + " " + held.getItem();
+			if (how == null) throw new StepFailed("eat: nothing eaten in 200 ticks (full hunger, creative?)");
+			note = how + ", now " + held.getCount() + " " + ForgeRegistries.ITEMS.getKey(held.getItem())
+					+ ", hunger " + food + " -> " + mc.player.getFoodData().getFoodLevel();
 			return true;
 		}
 	}
@@ -415,7 +476,11 @@ final class Steps {
 
 	private static Method selectTab;
 
-	/** {@code inventory}, {@code creative:<tab>}, {@code jei_recipes:<id>}, {@code jei_uses:<id>}, {@code jei_category:<uid>}, {@code close}. */
+	/**
+	 * {@code inventory}, {@code creative:<tab>}, {@code jei_recipes:<id>}, {@code jei_uses:<id>}, {@code jei_category:<uid>},
+	 * {@code close}. A jei id may be {@code fluid:<id>} (a fluid's recipes or uses); an id with no item but a fluid
+	 * is taken as the fluid.
+	 */
 	static class OpenScreen extends Step {
 		final String what;
 		boolean opened;
@@ -440,9 +505,22 @@ final class Steps {
 					else mc.setScreen(new InventoryScreen(mc.player));
 				} else if (what.startsWith("jei_")) {
 					if (!ModList.get().isLoaded("jei")) throw new StepFailed("JEI not loaded");
-					if (what.startsWith("jei_recipes:")) CaptureJeiPlugin.showRecipes(stack(arg, 1, null), false);
-					else if (what.startsWith("jei_uses:")) CaptureJeiPlugin.showRecipes(stack(arg, 1, null), true);
-					else if (what.startsWith("jei_category:")) CaptureJeiPlugin.showCategory(arg);
+					boolean uses = what.startsWith("jei_uses:");
+					if (uses || what.startsWith("jei_recipes:")) {
+						// "fluid:<id>" forces a fluid; an id with no item but a fluid (create:potion) is one too
+						boolean fluid = arg.startsWith("fluid:");
+						String id = fluid ? arg.substring(6) : arg;
+						ResourceLocation rl = new ResourceLocation(id);
+						if (!fluid && !ForgeRegistries.ITEMS.containsKey(rl) && ForgeRegistries.FLUIDS.containsKey(rl)) fluid = true;
+						if (fluid) {
+							Fluid f = ForgeRegistries.FLUIDS.getValue(rl);
+							if (f == null || f == Fluids.EMPTY || !ForgeRegistries.FLUIDS.containsKey(rl)) throw new StepFailed("no fluid " + id);
+							CaptureJeiPlugin.showFluidRecipes(new FluidStack(f, 1000), uses);
+							note = "fluid " + id;
+						} else {
+							CaptureJeiPlugin.showRecipes(stack(id, 1, null), uses);
+						}
+					} else if (what.startsWith("jei_category:")) CaptureJeiPlugin.showCategory(arg);
 					else throw new IllegalArgumentException("unknown screen " + what);
 				} else {
 					throw new IllegalArgumentException("unknown screen " + what);
@@ -606,6 +684,65 @@ final class Steps {
 				return false;
 			}
 			return future.isDone() && d.mc.getOverlay() == null;
+		}
+	}
+
+	/**
+	 * {@code {"respawn": true}}: a dead player (death screen) respawns, then fall distance and fire are zeroed on both
+	 * sides, so a survival row's fall or death does not carry into the next row. A respawned player is put in creative
+	 * flight (the capture world's spawn may be cleared down to the void). Fails ("respawn: ...") when the player
+	 * is still dead after 200 ticks; the driver then stops the batch.
+	 */
+	static class Respawn extends Step {
+		CompletableFuture<Void> zero;
+
+		Respawn() {
+			super("respawn");
+		}
+
+		@Override
+		boolean tick(CaptureDriver d) throws Exception {
+			Minecraft mc = d.mc;
+			LocalPlayer p = mc.player;
+			if (p == null) throw new StepFailed("respawn: no player");
+			if (p.isDeadOrDying()) {
+				if (ticks % 40 == 0) {
+					p.respawn(); // again every 2 s in case the server took the first one before the death landed
+					note = "respawned";
+				}
+				if (ticks > 200) throw new StepFailed("respawn: player still dead after 200 ticks");
+				return false;
+			}
+			if (mc.screen instanceof DeathScreen) mc.setScreen(null);
+			if (zero == null) {
+				p.fallDistance = 0;
+				p.clearFire();
+				IntegratedServer server = mc.getSingleplayerServer();
+				if (server == null) {
+					zero = CompletableFuture.completedFuture(null);
+				} else {
+					UUID uuid = p.getUUID();
+					boolean respawned = !note.isEmpty();
+					zero = CompletableFuture.runAsync(() -> {
+						ServerPlayer sp = server.getPlayerList().getPlayer(uuid);
+						if (sp != null) {
+							sp.fallDistance = 0;
+							sp.clearFire();
+							if (respawned) {
+								// a void world's spawn may have no floor left: hover in creative flight until the row moves the player
+								sp.setGameMode(GameType.CREATIVE);
+								sp.getAbilities().flying = true;
+								sp.onUpdateAbilities();
+								sp.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+							}
+						}
+					}, server);
+				}
+				return false;
+			}
+			if (!zero.isDone()) return false;
+			if (note.isEmpty()) note = "alive";
+			return ticks >= 2;
 		}
 	}
 

@@ -438,6 +438,13 @@ class DriverClient:
 	def cmd(self, c):
 		self.run([{"cmd": c, "allow_fail": True}])
 
+	def begin_row(self):
+		"""Row start: respawn a dead player and zero its fall distance (a survival row's death or fall must not cascade
+        into the next row, generators-and-tests #58). Returns '' or why the player could not be brought back."""
+		r = self.run([{"respawn": True}], timeout=300.0)
+		err = r.get("error", "") if r.get("status") != "ok" else ""
+		return "" if "unknown step" in err else err   # a driver jar older than the respawn step
+
 	def do(self, arg):
 		steps = json.loads(arg)
 		steps = expand_do_macros(steps if isinstance(steps, list) else [steps])
@@ -610,6 +617,13 @@ def run_row(t, row, res, checks=None):
 	if isinstance(drv, DriverClient):
 		drv.row = row["id"]
 		drv.judge = os.path.join(INST, "test_captures/judgement", "qrun_" + os.path.basename(os.path.normpath(res)))
+		why = drv.begin_row()
+		if why:
+			# a player the driver cannot respawn would fail every later row: stop the batch here
+			t.broken = "player dead: " + why
+			chk("respawn", "", False, t.broken, harness=True)
+			return {"result": "INCONCLUSIVE", "fails": fails, "looks": [], "shots": [], "title": row["title"],
+					"lines": 0, "at": time.strftime("%Y-%m-%d %H:%M:%S"), "started": t0, "ended": time.time()}
 	perf_mark(row["id"])
 	# a waitlog whose pattern an earlier waitlog of this row already matched waits for one more matching line, not the
 	# old one (judge-14, r1118 SQ-EF-01: the second "waitlog Task finished" hit the first Chunky task's line at once)
@@ -625,6 +639,14 @@ def run_row(t, row, res, checks=None):
 					"at": time.strftime("%Y-%m-%d %H:%M:%S"), "started": t0, "ended": time.time()}
 		VARS.update(TX=str(at[0]), TZ=str(at[1]), TDIM=at[2])
 		t.cmd(f"execute in {at[2]} run forceload add {at[0]} {at[1]}")
+	sided = sorted({w.partition(":")[0] for w, _, _ in row["steps"] if ":" in w})
+	if sided and not hasattr(t, "cli"):
+		# srv> / cli> and srv:expect lines name a side, and only a pair target has two (qrun.py pair, TX-30); a plain
+		# client or server run used to type them into the one game or crash on cmd(arg, side) (generators-and-tests #62)
+		why = f"HARNESS: {'/'.join(s + '>' for s in sided)} lines need a pair run (qrun.py pair OUT GAME BATCH RES)"
+		checks.append({"step": "pair", "arg": ",".join(sided), "ok": False, "detail": why, "harness": True})
+		return {"result": "INCONCLUSIVE", "fails": [why], "looks": [], "shots": [], "title": row["title"], "lines": 0,
+				"at": time.strftime("%Y-%m-%d %H:%M:%S"), "started": t0, "ended": time.time()}
 	pre, edits = [], []   # restart (A2): the segment before each restart; edit lines queued for the next restart
 	for word, arg, pace in row["steps"]:
 		watch_check(t)
@@ -1216,7 +1238,7 @@ def run_batch(a, mode, t=None):
 		if row["id"] in fl_release and not crash:
 			fl_sent += qforceload.send(t, fl_release[row["id"]], sub)
 		if getattr(t, "broken", None):
-			print(f"ABORT: restart failed ({t.broken})")
+			print(f"ABORT: {t.broken if t.broken.startswith('player dead') else f'restart failed ({t.broken})'}")
 			break
 		if crash:
 			print(f"  evidence: {os.path.join(res, crash['evidence_dir'])}")

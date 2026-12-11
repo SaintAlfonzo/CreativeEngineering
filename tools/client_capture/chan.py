@@ -2,7 +2,9 @@
 """Host side of the capture driver's file channel (feature_writeup/client_capture.md 2.11).
 
 The driver (cdevcapture, launched by run_captures.py serve) polls <dir>/in/ once per client tick and runs one
-request at a time; it answers in <dir>/out/<seq>.json and writes a heartbeat to <dir>/state.json every 20 ticks.
+request at a time; it answers in <dir>/out/<seq>.json and writes a heartbeat to <dir>/state.json every 2 s from a
+daemon thread: "time" is the write (stale = the JVM is gone), "tick_time" the last client tick (old = the client thread
+is busy, e.g. a /reload after F3+T, or hung).
 
     from chan import Channel
     c = Channel(GAME + "/cdev_channel")
@@ -19,7 +21,8 @@ import os
 import sys
 import time
 
-STALE_S = 60.0  # heartbeat older than this: the driver is gone or hung
+STALE_S = 60.0  # heartbeat file older than this: the driver is gone (or an old jar's client thread is busy)
+HUNG_S = 900.0  # last client tick older than this while the file is fresh: the client thread is hung
 
 
 class ChannelError(RuntimeError):
@@ -40,8 +43,21 @@ class Channel:
 				s = json.load(f)
 		except (OSError, ValueError):
 			return None
-		s["age_s"] = time.time() - s.get("time", 0) / 1000.0
+		now = time.time()
+		s["age_s"] = now - s.get("time", 0) / 1000.0
+		s["tick_age_s"] = now - s.get("tick_time", s.get("time", 0)) / 1000.0
 		return s
+
+	@staticmethod
+	def dead(s):
+		"""Why the driver is gone or hung, or '' (a busy client thread with a fresh heartbeat is waited for)."""
+		if s is None:
+			return "missing"
+		if s["age_s"] > STALE_S:
+			return f"{int(s['age_s'])} s old"
+		if s["tick_age_s"] > HUNG_S:
+			return f"no client tick for {int(s['tick_age_s'])} s"
+		return ""
 
 	def serving(self):
 		s = self.state()
@@ -75,10 +91,9 @@ class Channel:
 			now = time.time()
 			if now > end:
 				raise ChannelError(f"no reply to request {seq} in {int(timeout)} s")
-			s = self.state()
-			if s is None or s["age_s"] > STALE_S:
-				raise ChannelError("driver heartbeat stale (%s): client dead or hung" %
-								   ("missing" if s is None else f"{int(s['age_s'])} s old"))
+			why = self.dead(self.state())
+			if why:
+				raise ChannelError(f"driver heartbeat stale ({why}): client dead or hung")
 			time.sleep(poll)
 
 	def request(self, rid, steps, reset=False, timeout=300.0, timeout_ticks=None):

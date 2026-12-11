@@ -114,13 +114,13 @@ expect \] VN18 REGROWN\s*$
 > forceload remove 22040 22000 22071 22031
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-NP-06 | Smaller frame (SF-D10 confirm): the smallest frame Smaller Nether Portals allows lights by Dark Fire and ruins by flint and steel
+## SQ-NP-06 | Smaller frame (SF-D10 ruling): a 1 x 1 interior makes no portal, a 1 x 2 (walkable) interior lights by Dark Fire; flint and steel ruins a 1 x 2
 @family server/nether/player
 @feature nether_portal
 @group A
-@commands two 3 x 3 obsidian frames (1 x 1 inside); Flint and Terrasteel on one, flint and steel on the other (bot dnp6)
-@pass NP-06: the first holds 1 portal block; the second none, its 4 side blocks crying obsidian
-@fails PortalFailureHandler's flood fill (1-cell interior) or Smaller Nether Portals' minimum (if 1 x 1 is refused, the next run tries 1 x 2 and notes the minimum)
+@commands a 3 x 3 obsidian frame (1 x 1 inside) and two 3 x 4 frames (1 x 2 inside); Flint and Terrasteel on the 1 x 1 and the first 1 x 2, flint and steel on the second 1 x 2 (bot dnp6)
+@pass NP-06 (owner ruling 2026-12-10, generators-and-tests #54: the minimum interior is 1 x 2): the 1 x 1 frame holds no portal block; the first 1 x 2 holds 2; the second 1 x 2 none, with crying obsidian in its frame
+@fails Smaller Nether Portals' minimum size (1 x 2), PortalFailureHandler's flood fill
 @jars creativemagic creativecommon
 @code development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/block/DarkFireBlock.java development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/item/FlintAndTerraSteelItem.java
 @sources feature_writeup/nether_portal.md
@@ -133,22 +133,28 @@ sleep 3
 > fill 22080 -60 22000 22111 -55 22031 minecraft:air
 > fill 22090 -60 22008 22092 -58 22008 minecraft:obsidian
 > setblock 22091 -59 22008 minecraft:air
-> fill 22100 -60 22008 22102 -58 22008 minecraft:obsidian
-> setblock 22101 -59 22008 minecraft:air
+> fill 22100 -60 22008 22102 -57 22008 minecraft:obsidian
+> fill 22101 -59 22008 22101 -58 22008 minecraft:air
+> fill 22106 -60 22008 22108 -57 22008 minecraft:obsidian
+> fill 22107 -59 22008 22107 -58 22008 minecraft:air
 > pbot spawn dnp6 22091.5 -60 22011.5 minecraft:overworld survival
 sleep 5
 > clear dnp6
 > effect clear dnp6
 > cdevtest use 22091 -60 22008 as=dnp6 held=creativemagic:flint_and_terrasteel face=up
 > tp dnp6 22101.5 -60 22011.5
-> cdevtest use 22101 -60 22008 as=dnp6 held=minecraft:flint_and_steel face=up
+> cdevtest use 22101 -60 22008 as=dnp6 held=creativemagic:flint_and_terrasteel face=up
+> tp dnp6 22107.5 -60 22011.5
+> cdevtest use 22107 -60 22008 as=dnp6 held=minecraft:flint_and_steel face=up
 sleep 25
 > cdevtest count 22090 -60 22008 22092 -58 22008 imm_ptl_core:nether_portal_block
-expect verb=count block=imm_ptl_core:nether_portal_block n=1\b
-> cdevtest count 22100 -60 22008 22102 -58 22008 minecraft:crying_obsidian
-expect verb=count block=minecraft:crying_obsidian n=4\b
-> cdevtest count 22100 -60 22008 22102 -58 22008 imm_ptl_core:nether_portal_block
 expect verb=count block=imm_ptl_core:nether_portal_block n=0\b
+> cdevtest count 22100 -60 22008 22102 -57 22008 imm_ptl_core:nether_portal_block
+expect verb=count block=imm_ptl_core:nether_portal_block n=2\b
+> cdevtest count 22106 -60 22008 22108 -57 22008 imm_ptl_core:nether_portal_block
+expect verb=count block=imm_ptl_core:nether_portal_block n=0\b
+> cdevtest count 22106 -60 22008 22108 -57 22008 minecraft:crying_obsidian
+expect verb=count block=minecraft:crying_obsidian n=[1-9]\d*\b
 > pbot remove dnp6
 > fill 22080 -60 22000 22111 -55 22031 minecraft:air
 > forceload remove 22080 22000 22111 22031
