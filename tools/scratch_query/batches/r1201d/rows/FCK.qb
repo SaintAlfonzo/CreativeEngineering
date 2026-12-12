@@ -815,6 +815,7 @@ look the line for the quark:azalea_log input (not the hollow log) lists the stri
 @reviewed 2026-11-16
 @from batches/r1113/fix_c3a1.qb
 @code development/creativeDelight/members/rustic/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/rusticdelight
+> forceload add 1000 1040 1004 1041
 > fill 1000 -61 1040 1004 -61 1040 minecraft:basalt
 > setblock 1002 -60 1040 farmersrespite:coffee_bush[half=lower]
 > setblock 1002 -59 1040 farmersrespite:coffee_bush[half=upper]

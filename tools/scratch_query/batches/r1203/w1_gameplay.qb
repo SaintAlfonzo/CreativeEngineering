@@ -136,6 +136,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @reviewed 2026-12-03
 @from AL-79 (alcohol.md), SQ-OM-01
 > forceload add 400 456 447 471
+# r1212 fix (2026-12-12): the keg reads the pack heat scale since 2026-12-06 (ambient counts), so pin clear noon like SQ-W3G-05; dump the whole keg
+> weather clear 1000000
+> time set noon
 # r1204 fix (2026-12-04): Pale Jane takes #creativecommon:bark (no Farmer's Delight tree bark in it), and the campfire went out (rain) -> oak bark, stone roof
 > setblock 405 -58 464 minecraft:stone
 > setblock 405 -60 464 minecraft:campfire[lit=true]
@@ -147,6 +150,7 @@ waitlog verb=tickwarp end=done 600
 expect verb=state pos=405,-60,464 .*lit=true
 > data get block 404 -60 464 Inventory
 > data get block 404 -60 464 FluidTank
+> data get block 404 -60 464
 > cdevtest items 404 -60 464 4
 expect FluidName: "brewinandchewin:pale_jane"
 expect (Slot: 8, id: "minecraft:glass_bottle"|id: "minecraft:glass_bottle"[^}]*Slot: 8)

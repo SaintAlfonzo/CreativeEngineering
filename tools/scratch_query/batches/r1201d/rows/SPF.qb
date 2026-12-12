@@ -457,6 +457,12 @@ expect SPF51 water placed
 > cdevtest useair as=qa
 sleep 1
 > data get entity qa SelectedItem
+# r1212 control (third FAIL, aim never proven): the same aim with the VANILLA bucket, read below; a vanilla refill with a wooden FAIL = product
+> execute if block -10 -60 -42 minecraft:water[level=0] run say SPF51 source still there
+> pbot hold qa minecraft:bucket
+> cdevtest useair as=qa
+sleep 1
+> data get entity qa SelectedItem
 > cdevtest makes creativedelight:wooden_bucket
 > cdevtest recipes fletching
 > pbot remove qa

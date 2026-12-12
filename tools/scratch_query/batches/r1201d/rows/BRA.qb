@@ -9,7 +9,7 @@
 @@date 2026-11-10
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/blockrunner.md
-@@code kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#surface config/blockrunner.json tools/blockrunner_scan.py tools/blockrunner_tag_sim.js development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump kubejs/data/creativedevtools/kubejs/dump development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js
+@@code kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#surface config/blockrunner.json tools/blockrunner_scan.py tools/blockrunner_tag_sim.js development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump kubejs/data/creativedevtools/kubejs/dump development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
 @@text Targets `creativecommon-1.1.0.jar` (22:43, `has.js` fix), `creativecompat-1.0.0.jar` and `creativedevtools-1.0.0.jar`
@@ -147,7 +147,7 @@ expect Attribute Speed for entity br918 has no modifier
 @@date 2026-11-11
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/blockrunner.md
-@@code kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#surface config/blockrunner.json config/creativecompat-common.toml#surface development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js
+@@code kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#surface config/blockrunner.json config/creativeelements-common.toml#surface development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
 @@text Gap sweep of `unreleased.md` against the queue: every bullet already had a row except the Walk Speed values below and

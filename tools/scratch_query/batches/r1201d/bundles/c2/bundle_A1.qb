@@ -145,6 +145,8 @@ look stepstool in qa's Curios feet slot (checked); step-up packet needs the clie
 > data get block -20 -60 -19
 > data get block -17 -61 -22
 > execute as @e[type=creative_labels:label] run data get entity @s
+# BF-FIX r1212s prescreen 2026-12-12: row stands alone; spawn bot qa here (north of the chest face it uses)
+> execute unless entity qa run pbot spawn qa -17 -60 -21 minecraft:overworld survival
 > pbot hold qa creative_labels:sticky_note
 > pbot use qa -17 -60 -20 north
 look old note and label keep text/colour (same data as boot 0); new note placed

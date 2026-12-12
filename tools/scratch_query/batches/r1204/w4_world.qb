@@ -159,6 +159,8 @@ waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*plains 300
 > scoreboard players get #all w4
 > scoreboard players get #pct w4
 > execute if score #all w4 matches 20.. if score #pct w4 matches 0..12 run say W4W MB95plains
+# r1212s judge (BF-FIX): the say line landed 4 s after the row's last check (server busy with worldgen after the plains spawns); wait for it
+waitlog \] W4W MB95plains\s*$ 90
 expect \] W4W MB95plains\s*$
 > pbot remove w4c
 > execute in zztest:plains run kill @e[type=!minecraft:player]

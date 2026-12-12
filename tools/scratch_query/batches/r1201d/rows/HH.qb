@@ -5054,6 +5054,10 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @from batches/r1111/hh_mach.qb
 @reviewed 2026-12-10
 > weather clear
+# BF-FIX r1212s prescreen 2026-12-12: row stands alone; forceload its plot and spawn bot hb1 here
+> forceload add 240 48 242 48
+> execute unless entity hb1 run pbot spawn hb1 241 -60 50 minecraft:overworld survival
+sleep 3
 > setblock 240 -60 48 hearthandharvest:trough
 > pbot hold hb1 minecraft:water_bucket
 > pbot use hb1 240 -60 48 up
