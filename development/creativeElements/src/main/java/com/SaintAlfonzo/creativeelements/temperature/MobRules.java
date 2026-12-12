@@ -341,6 +341,11 @@ public final class MobRules {
 	}
 
 	/** The acclimation cap a mob gets at spawn (points; 0 for none). */
+	public static double acclimationCap(Profile pr, boolean villager, boolean trader, MobParams mp) {
+		if (trader && !pr.immune()) return mp.traderAcclimation;
+		return acclimationCap(pr, villager, mp);
+	}
+
 	public static double acclimationCap(Profile pr, boolean villager, MobParams mp) {
 		if (pr.immune()) return 0;
 		return switch (pr.kind) {
@@ -368,6 +373,152 @@ public final class MobRules {
 		if (want < 0) want = Math.min(0, want + gear);
 		if (want > 0) want = Math.max(0, want - coolGear);
 		return Math.max(-cap, Math.min(cap, want));
+	}
+
+	// ── villager outfits by biome (row temperature #98) ──
+
+	/** Share of cold-side pieces that are the biome's Wardrobe piece (else the cold pool, see {@link #coldPick}). */
+	public static final double BIOME_SET_SHARE = 0.6;
+	/** Desert and dry villagers: chance of each sun hat (sombrero, straw hat, summer hat), one at most. */
+	public static final double SOMBRERO_CHANCE = 0.05;
+	public static final String[] SUN_HATS = {"alexsmobs:sombrero", "vinery:straw_hat", "simplehats:summerhat"};
+	/** Villagers with ocean or beach within {@link #OCEAN_RADIUS} blocks: prismarine boots, prismarine in other slots. */
+	public static final double PRISMARINE_BOOTS = 0.25, PRISMARINE_OTHER = 0.05;
+	/** Always-cold biomes: first boot roll, leather boots (powder snow walking); the other boot rolls only on a miss. */
+	public static final double COLD_LEATHER_BOOTS = 0.75;
+	/** Clerics: chance of the hood; chance of the Divine piece instead of the robe piece (the chestplate much rarer). */
+	public static final double CLERIC_HOOD_CHANCE = 0.5, DIVINE_CHANCE = 0.05, DIVINE_CHEST_CHANCE = 0.005;
+	/** Cold pool after the biome set: Cold Sweat goat fur, then a slot extra (hats, the wool vest), else leather. */
+	public static final double GOAT_FUR_SHARE = 0.2, COLD_EXTRA_SHARE = 0.3;
+	/** Desert and dry: roadrunner boots; dry and tropical (savanna, outback): emu leggings. Replace the slot. */
+	public static final double ROADRUNNER_CHANCE = 0.1, EMU_CHANCE = 0.1;
+	/** Villagers outside cold biomes with an empty head slot: a flower crown (nitwits: boosted, see {@link #JOB_GEAR}). */
+	public static final double FLOWER_CROWN_CHANCE = 0.03;
+	/** Job-gear item that stands for one of the {@link #FLOWER_CROWNS}, picked at random. */
+	public static final String ANY_FLOWER_CROWN = "flower_crown";
+	/** Hot-side villagers: chance the chest slot is the Wardrobe chiton (warm-weather clothing) instead of the set coat. */
+	public static final double CHITON_CHANCE = 0.15;
+	public static final String[] FLOWER_CROWNS = {"floralench:black_crown", "floralench:blue_crown", "floralench:pink_crown",
+			"floralench:red_crown", "floralench:tulips_crown", "floralench:white_crown", "floralench:yellow_crown"};
+
+	/**
+	 * A cold-side piece that is not the biome set: goat fur, a slot extra, or "leather" (palette-dyed leather).
+	 * Extras: head = covered snowy hood or snow fox hat (snowy), fox hat or frontier cap (other cold); chest = wool vest.
+	 */
+	public static String coldPick(String set, String slot, double r1, double r2) {
+		if (r1 < GOAT_FUR_SHARE) return "cold_sweat:goat_fur_" + piece(slot);
+		if (r1 < GOAT_FUR_SHARE + COLD_EXTRA_SHARE) {
+			boolean snowy = "snowy".equals(set);
+			switch (slot) {
+				case "head":
+					if (snowy) return r2 < 0.5 ? "wardrobe:snowy_hood_covered_helmet" : "wardrobe:snow_fox_hat_helmet";
+					return r2 < 0.5 ? "wardrobe:fox_hat_helmet" : "alexsmobs:frontier_cap";
+				case "chest":
+					return "wardrobe:wool_vest_chestplate";
+				default:
+			}
+		}
+		return "leather";
+	}
+
+	/** One job-gear roll: the item goes in the slot with this chance, if the slot is empty or holds leather. */
+	public record Pick(String slot, String item, double chance) {}
+
+	/**
+	 * Job gear on a villager's first job (row temperature #98): Wardrobe job hats, aprons (chest slot) and the fletcher's
+	 * belt (legs slot), the Vinery winemaker set on farmers. Picks for one slot are tried in order; the first hit wins.
+	 */
+	public static final java.util.Map<String, java.util.List<Pick>> JOB_GEAR = java.util.Map.ofEntries(
+			java.util.Map.entry("farmer", java.util.List.of(new Pick("head", "wardrobe:farmers_hat_helmet", 0.3),
+					new Pick("head", "vinery:straw_hat", 0.15), new Pick("chest", "vinery:vinemaker_apron", 0.1),
+					new Pick("legs", "vinery:vinemaker_leggings", 0.1), new Pick("feet", "vinery:vinemaker_boots", 0.1))),
+			java.util.Map.entry("fletcher", java.util.List.of(new Pick("head", "wardrobe:fletchers_hat_helmet", 0.3),
+					new Pick("legs", "wardrobe:fletchers_belt", 0.2))),
+			java.util.Map.entry("fisherman", java.util.List.of(new Pick("head", "wardrobe:hat_helmet", 0.15),
+					new Pick("chest", "wardrobe:fishing_apron", 0.3))),
+			java.util.Map.entry("leatherworker", java.util.List.of(new Pick("head", "wardrobe:leather_top_hat_helmet", 0.2),
+					new Pick("chest", "wardrobe:leather_apron", 0.3))),
+			java.util.Map.entry("butcher", java.util.List.of(new Pick("chest", "wardrobe:leather_apron", 0.3))),
+			java.util.Map.entry("armorer", java.util.List.of(new Pick("chest", "wardrobe:leather_apron", 0.2))),
+			java.util.Map.entry("toolsmith", java.util.List.of(new Pick("chest", "wardrobe:leather_apron", 0.2))),
+			java.util.Map.entry("weaponsmith", java.util.List.of(new Pick("chest", "wardrobe:leather_apron", 0.2))),
+			java.util.Map.entry("cleric", java.util.List.of(new Pick("chest", "wardrobe:brewing_apron", 0.15))),
+			java.util.Map.entry("librarian", java.util.List.of(new Pick("head", "wardrobe:newsboy_cap_helmet", 0.15))),
+			java.util.Map.entry("cartographer", java.util.List.of(new Pick("head", "wardrobe:newsboy_cap_helmet", 0.25))),
+			java.util.Map.entry("shepherd", java.util.List.of(new Pick("head", "wardrobe:hat_helmet", 0.2))),
+			java.util.Map.entry("nitwit", java.util.List.of(new Pick("head", ANY_FLOWER_CROWN, 0.25),
+					new Pick("head", "wardrobe:hat_helmet", 0.1))));
+
+	public static java.util.List<Pick> jobGear(String profession) {
+		return JOB_GEAR.getOrDefault(profession, java.util.List.of());
+	}
+
+	/** Divine chance for a cleric robe piece. */
+	public static double divineChance(String piece) {
+		return "chestplate".equals(piece) ? DIVINE_CHEST_CHANCE : DIVINE_CHANCE;
+	}
+
+	/**
+	 * Points of cold a villager's clothes cover (row temperature #98): from its comfortable middle down to the coldest
+	 * base of the year, so cold-biome villagers dress for the extremes while acclimation still covers the middle.
+	 */
+	public static double coldNeed(Profile pr, double minBase, TempParams p) {
+		return TempScale.comfortableCenter(p) + pr.range.shift * p.levelPoints - minBase;
+	}
+
+	/** Biomes cold all year (frozen, extreme cold, permanent winter). */
+	public static boolean alwaysCold(TempCurves.Climate c) {
+		return c == TempCurves.Climate.FROZEN || c == TempCurves.Climate.EXTREME_COLD || c == TempCurves.Climate.PERMANENT_WINTER;
+	}
+	public static final int OCEAN_RADIUS = 48;
+
+	/** Signed points from the mob's comfortable middle to its biome's yearly middle: negative = colder. */
+	public static double spawnWant(Profile pr, double minBase, double maxBase, TempParams p) {
+		return (minBase + maxBase) / 2 - (TempScale.comfortableCenter(p) + pr.range.shift * p.levelPoints);
+	}
+
+	/**
+	 * How many pieces a villager wears for {@code need} points of cold or heat: need / gearPoints, rounded up or down by
+	 * the roll, 0 to 4. Acclimation covers what the pieces leave.
+	 */
+	public static int villagerPieceCount(double need, double gearPoints, double r) {
+		if (need <= 0 || gearPoints <= 0) return 0;
+		return (int) Math.max(0, Math.min(4, Math.floor(need / gearPoints + r)));
+	}
+
+	/** The first {@code k} slots a villager dresses: boots, then chest and legs in a rolled order, then the head. */
+	public static java.util.List<String> villagerSlots(int k, double r) {
+		java.util.List<String> order = r < 0.5 ? java.util.List.of("feet", "chest", "legs", "head")
+				: java.util.List.of("feet", "legs", "chest", "head");
+		return order.subList(0, Math.max(0, Math.min(4, k)));
+	}
+
+	/** The Wardrobe set for a biome: snowy, taiga, jungle by tag, else desert or savanna by climate; null for none. */
+	public static String biomeSet(boolean snowy, boolean taiga, boolean jungle, TempCurves.Climate c) {
+		if (snowy) return "snowy";
+		if (taiga) return "taiga";
+		if (jungle) return "jungle";
+		return c == null ? null : hotClothes(c);
+	}
+
+	/** Cold sets warm, the others cool. */
+	public static boolean coldSet(String set) {
+		return "snowy".equals(set) || "taiga".equals(set);
+	}
+
+	/** Whether a Wardrobe set has a piece for the slot (jungle and savanna have no hat). */
+	public static boolean setHas(String set, String slot) {
+		return !slot.equals("head") || !("jungle".equals(set) || "savanna".equals(set));
+	}
+
+	/** Armor item path suffix for a slot. */
+	public static String piece(String slot) {
+		return switch (slot) {
+			case "head" -> "helmet";
+			case "chest" -> "chestplate";
+			case "legs" -> "leggings";
+			default -> "boots";
+		};
 	}
 
 	/** Hot biomes, where villagers spawn in Wardrobe clothes (CS-75): desert clothes in dry and arid, savanna in tropical. */
@@ -422,34 +573,132 @@ public final class MobRules {
 		else out[1] = out[2] = true;
 		return out;
 	}
-	/** One piece a raider wears in a cold biome: armor slot name (feet, chest, legs), item id, leather dye color or -1. */
+	/** One piece a humanoid wears: armor slot name (head, feet, chest, legs), item id, dye color or -1 (undyed). */
 	public record GearPiece(String slot, String item, int color) {}
 
-	private static final java.util.Map<String, java.util.List<GearPiece>> RAIDER_GEAR = java.util.Map.of(
-			// leather only in the slots the texture shows cloth, dyed that cloth's color (median of the 1.19.2 texture's
-			// region; CS-150, renders owed CS-121)
+	private static GearPiece robe(String piece, int color) {
+		String slot = switch (piece) {
+			case "helmet" -> "head";
+			case "chestplate" -> "chest";
+			case "leggings" -> "legs";
+			default -> "feet";
+		};
+		return new GearPiece(slot, "immersive_armors:robe_" + piece, color);
+	}
+
+	// Villager clothing colors (row temperature #95). Boots draw from a dark palette, pants and helmets from a neutral
+	// one: a color between two palette entries (or plain leather), its brightness nudged a little; a small share is any
+	// color. Chestplates are any color. Robes lean vibrant: any hue, strong saturation, mid to high brightness.
+	public static final double VILLAGER_ANY_SHARE = 0.1;
+	private static final int[] DARK = {-1, 0x835432, 0x9D9D97, 0x474F52, 0x1D1D21, 0x5E7C16, 0xF9801D, 0x5A3A22};
+	private static final int[] NEUTRAL = {-1, 0x3C44AA, 0x3AB3DA, 0x835432, 0x9D9D97, 0x474F52, 0x1D1D21, 0xC9A23A, 0xEDE3C8};
+
+	/** HSV in [0,1] to RGB. */
+	public static int hsv(double h, double s, double v) {
+		h = (h % 1 + 1) % 1 * 6;
+		int i = (int) h;
+		double f = h - i, p = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f));
+		double r, g, b;
+		switch (i) {
+			case 0 -> { r = v; g = t; b = p; }
+			case 1 -> { r = q; g = v; b = p; }
+			case 2 -> { r = p; g = v; b = t; }
+			case 3 -> { r = p; g = q; b = v; }
+			case 4 -> { r = t; g = p; b = v; }
+			default -> { r = v; g = p; b = q; }
+		}
+		return ((int) Math.round(r * 255) << 16) | ((int) Math.round(g * 255) << 8) | (int) Math.round(b * 255);
+	}
+
+	private static int any(double r1, double r2, double r3) {
+		return hsv(r1, r2, 0.12 + 0.88 * r3);
+	}
+
+	private static int mix(int a, int b, double t, double bright) {
+		int out = 0;
+		for (int sh = 16; sh >= 0; sh -= 8) {
+			double c = (((a >> sh) & 255) * (1 - t) + ((b >> sh) & 255) * t) * bright;
+			out |= (int) Math.max(0, Math.min(255, Math.round(c))) << sh;
+		}
+		return out;
+	}
+
+	/**
+	 * A villager piece's color for five rolls in [0,1): an RGB value, or -1 for plain leather. {@code slot} is head,
+	 * chest, legs or feet; {@code robe} picks the vibrant robe rule (clerics).
+	 */
+	public static int villagerColor(String slot, boolean robe, double r1, double r2, double r3, double r4, double r5) {
+		if (robe) return hsv(r1, 0.6 + 0.4 * r2, 0.5 + 0.45 * r3);
+		if (slot.equals("chest") || r1 < VILLAGER_ANY_SHARE) return any(r2, r3, r4);
+		int[] pal = slot.equals("feet") ? DARK : NEUTRAL;
+		int i = Math.min(pal.length - 1, (int) (r2 * pal.length));
+		if (pal[i] < 0) return -1;
+		int j = 1 + Math.min(pal.length - 2, (int) (r3 * (pal.length - 1)));
+		return mix(pal[i], pal[j], r4 * 0.5, 0.9 + 0.2 * r5);
+	}
+
+	/**
+	 * A cleric robe's colors {head, chest, legs, feet} for five rolls in [0,1) (row temperature #95): one vibrant color,
+	 * or two, split either top (hood, chest) against bottom (legs, boots) or hood and boots against chest and legs. The
+	 * second color's hue is at least 0.15 away from the first's.
+	 */
+	public static int[] clericColors(double r1, double r2, double r3, double r4, double r5) {
+		int a = hsv(r2, 0.6 + 0.4 * r3, 0.5 + 0.45 * r4);
+		int b = hsv(r2 + 0.15 + 0.7 * r5, 0.6 + 0.4 * r4, 0.5 + 0.45 * r3);
+		if (r1 < 1.0 / 3) return new int[] {a, a, a, a};
+		if (r1 < 2.0 / 3) return new int[] {a, a, b, b};
+		return new int[] {a, b, b, a};
+	}
+
+	/** Clerics wear a full robe (row temperature #95), in {@link #clericColors}. */
+	public static final String[] CLERIC_ROBE = {"helmet", "chestplate", "leggings", "boots"};
+
+	// Every piece a humanoid can drop is worn from spawn, in every climate, and never drawn (the illager, witch and
+	// villager models have no armor layer). Leather and robes are dyed the cloth color of the mob's own texture (median
+	// of the texture region: jacket front upper half for chest, lower part for legs, leg bottom for feet; CS-150, CS-121,
+	// row temperature #93). Robes are dyeable (Immersive Armors DyeableExtendedArmorItem).
+	private static final java.util.Map<String, java.util.List<GearPiece>> HUMANOID_GEAR = java.util.Map.of(
 			"minecraft:pillager", java.util.List.of(new GearPiece("feet", "minecraft:leather_boots", 0x4F2B19),
 					new GearPiece("chest", "minecraft:leather_chestplate", 0x391E1E),
 					new GearPiece("legs", "minecraft:leather_leggings", 0x1E2A2A)),
-			"minecraft:vindicator", java.util.List.of(new GearPiece("chest", "minecraft:leather_chestplate", 0x3B3734),
+			"minecraft:vindicator", java.util.List.of(new GearPiece("feet", "minecraft:leather_boots", 0x3B3734),
+					new GearPiece("chest", "minecraft:leather_chestplate", 0x3B3734),
 					new GearPiece("legs", "minecraft:leather_leggings", 0x255557)),
-			// magic illagers: Immersive Armors robe pieces where their robe is (robe counts as leather, clothes_chilly)
-			"minecraft:evoker", java.util.List.of(new GearPiece("chest", "immersive_armors:robe_chestplate", -1),
-					new GearPiece("legs", "immersive_armors:robe_leggings", -1)),
-			"minecraft:illusioner", java.util.List.of(new GearPiece("chest", "immersive_armors:robe_chestplate", -1),
-					new GearPiece("legs", "immersive_armors:robe_leggings", -1)),
-			// witches: leather in every slot but the helmet, never drawn (the witch model has no armor layer), dyed the
-			// robe's purple
-			"minecraft:witch", java.util.List.of(new GearPiece("feet", "minecraft:leather_boots", 0x30174D),
-					new GearPiece("chest", "minecraft:leather_chestplate", 0x30174D),
-					new GearPiece("legs", "minecraft:leather_leggings", 0x30174D)));
+			"minecraft:evoker", java.util.List.of(new GearPiece("feet", "immersive_armors:robe_boots", 0x565B5C),
+					new GearPiece("chest", "immersive_armors:robe_chestplate", 0x1E1F24),
+					new GearPiece("legs", "immersive_armors:robe_leggings", 0x1E1C1A)),
+			"minecraft:illusioner", java.util.List.of(new GearPiece("feet", "immersive_armors:robe_boots", 0x565B5C),
+					new GearPiece("chest", "immersive_armors:robe_chestplate", 0x115187),
+					new GearPiece("legs", "immersive_armors:robe_leggings", 0x0E4B7E)),
+			// witches: the apprentice hat (drawn by its own layer) and robes dyed the witch's purple
+			"minecraft:witch", java.util.List.of(new GearPiece("head", "creativeelements:apprentice_witch_hat", -1),
+					robe("boots", 0x30174D), robe("chestplate", 0x30174D), robe("leggings", 0x30174D)),
+			// the wandering trader's robe: jacket back face (the front is open), leg bottom for the boots
+			// hood, chest and legs in the coat's color
+			"minecraft:wandering_trader", java.util.List.of(robe("helmet", 0x435482),
+					new GearPiece("feet", "immersive_armors:robe_boots", 0x784A37),
+					new GearPiece("chest", "immersive_armors:robe_chestplate", 0x435482),
+					new GearPiece("legs", "immersive_armors:robe_leggings", 0x435482)));
+
+	/** Worn witch hats drop with this chance (the vanilla default is 8.5%); the loot table drops none (row temperature #94). */
+	public static final float WITCH_HAT_DROP_CHANCE = 0.05F;
+
+	/** Gear a humanoid wears from spawn in every climate (rows temperature #80, #93, #94, #95); empty for other mobs. */
+	public static java.util.List<GearPiece> humanoidGear(String entityId) {
+		return HUMANOID_GEAR.getOrDefault(entityId, java.util.List.of());
+	}
+
+	/** Hostile humanoids (pillagers, illagers, witches): their worn armor is offset so their defense stays vanilla. */
+	public static boolean hostileHumanoid(String entityId) {
+		return HUMANOID_GEAR.containsKey(entityId) && !"minecraft:wandering_trader".equals(entityId);
+	}
 
 	/**
-	 * Cold-biome gear of pillagers, vindicators, evokers, illusioners and witches (CS-75, row {@code temperature #80};
-	 * plan_cold_sweat.md 11.4); empty for any other mob or outside cold climates.
+	 * The wandering trader's acclimation, every reading (row temperature #94): moves at most {@code step} points toward the
+	 * shift that would make this reading comfortable, within {@code cap}.
 	 */
-	public static java.util.List<GearPiece> raiderGear(String entityId, boolean cold) {
-		if (!cold) return java.util.List.of();
-		return RAIDER_GEAR.getOrDefault(entityId, java.util.List.of());
+	public static double traderPull(double shift, double reading, double cap, double step, TempParams p) {
+		double want = Math.max(-cap, Math.min(cap, reading - TempScale.comfortableCenter(p)));
+		return shift + Math.max(-step, Math.min(step, want - shift));
 	}
 }

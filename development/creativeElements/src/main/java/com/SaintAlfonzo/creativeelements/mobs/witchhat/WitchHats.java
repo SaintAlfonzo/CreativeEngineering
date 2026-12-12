@@ -56,11 +56,30 @@ public final class WitchHats {
 		software.bernie.geckolib3.GeckoLib.initialize();
 		ITEMS.register(modBus);
 		MinecraftForge.EVENT_BUS.addListener(WitchHats::onHurt);
+		MinecraftForge.EVENT_BUS.addListener(WitchHats::onAttack);
 	}
 
-	/** A worn witch hat cuts magic damage (potions, evoker fangs, Wither and Poison ticks: {@code isMagic}). */
+	private static boolean isTick(net.minecraft.world.damagesource.DamageSource src) {
+		return src == net.minecraft.world.damagesource.DamageSource.MAGIC || src == net.minecraft.world.damagesource.DamageSource.WITHER;
+	}
+
+	private static final java.util.Map<LivingEntity, float[]> CARRY = new java.util.WeakHashMap<>();
+
+	/** Poison and Wither ticks: a worn hat blocks a share of them (the cut), spread evenly, 1 durability per blocked tick. */
+	static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+		LivingEntity mob = e.getEntity();
+		if (mob.level.isClientSide || !isTick(e.getSource())) return;
+		ItemStack head = mob.getItemBySlot(EquipmentSlot.HEAD);
+		if (head.getItem() instanceof WitchHatItem hat
+				&& WitchHatRules.blockTick(CARRY.computeIfAbsent(mob, k -> new float[1]), hat.magicCut())) {
+			e.setCanceled(true);
+			head.hurtAndBreak(1, mob, m -> m.broadcastBreakEvent(EquipmentSlot.HEAD));
+		}
+	}
+
+	/** A worn witch hat cuts one-off magic damage (potions, evoker fangs); tick damage is thinned in {@link #onAttack}. */
 	static void onHurt(LivingHurtEvent e) {
-		if (!e.getSource().isMagic()) return;
+		if (!e.getSource().isMagic() || isTick(e.getSource())) return;
 		LivingEntity mob = e.getEntity();
 		ItemStack head = mob.getItemBySlot(EquipmentSlot.HEAD);
 		if (head.getItem() instanceof WitchHatItem hat) {

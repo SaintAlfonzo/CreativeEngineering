@@ -1092,6 +1092,31 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
 - Ruling CS-78: as built, except the reading interval: mobs in chunks with no lava, fire or snow are read every 15 s; mobs near
   extreme temperatures every 3 s.
 
+- Ruling CS-121, CS-175 (owner, 2026-12-11): slots and leather colors on the review sheet
+  ([sheet.png](cold_sweat/cs121/sheet.png)) are on the right track. Robes are dyeable, so evoker, illusioner and
+  wandering trader robes are dyed. Hostile humanoids wear every piece they drop (hidden), acclimation about equal to their
+  current defenses, comfortable in the biome's normal climate but harmed by its extremes (CS-175). Villagers spawn
+  with full-durability armor in random colors and acclimation to survive the biome's worst extreme; the wandering
+  trader wears robes with great acclimation that always pulls toward comfortable; villagers acclimate more than hostile
+  humanoids. Wetness (waterdrop particles), sweat (white droplets sliding down) and cold breath (smoke leaving the
+  mouth, rising) show on mobs and players to other players, frequency and opacity by level. Rows temperature #93 to
+  #96. Robe magic reduction (row temperature #92) also applies to mobs wearing robes, at twice the per-piece rate (2
+  pieces reach the full-robe reduction); their worn defense stays offset to vanilla. Witches spawn in the apprentice hat (5% drop, no hat in the loot table); hats thin Poison and Wither ticks
+  (temperature #81).
+- Ruling (owner, 2026-12-12), rows `temperature #92`, `#98`, `#100`, `#101`: cold-biome villagers keep their acclimation
+  and wear more clothes for the extremes; always-cold leather boots (75%) and then coastal prismarine boots (25%) are
+  first rolls, other boots only on a miss; Divine on clerics 5% a piece, chest 0.5%, dyed like robes (Divine made
+  dyeable). Robes 15% magic resistance a piece, Divine 25%; undead hit 10% / 15% less a piece; full set Smite +2 / +4
+  on melee and projectiles; Divine deflects every 30 s; enchantability robe = gold (highest vanilla armor), Divine
+  double; durability robe = leather, Divine = iron. New villager clothes (goat fur, Wardrobe hats, vest, job hats,
+  aprons in the chest slot, fletcher's belt in the legs slot, sun hats, roadrunner, emu, winemaker, flower crowns);
+  scarves, aprons, belts stay Curios too.
+- Ruling CS-176 (owner, 2026-12-12): the agent's villager clothing rates and places as built (cold pool: set 60%,
+  goat fur 20%, slot extras 30%; sun hats 5% each; roadrunner, emu 10%; flower crowns 3%; first-job gear per
+  `MobRules.JOB_GEAR`), plus: the Wardrobe chiton is warm-weather clothing (tagged warm; hot-side villagers wear it in
+  the chest slot 15%); nitwits get a flower crown on their first job 25%. Divine recipe shapes wait for the ingredient pick
+  ([divine_ingredients.png](cold_sweat/cs121/divine_ingredients.png)).
+
 ### 11.5 Freezing water (CS-79 to CS-82)
 
 - Ruling CS-79 to CS-81: as built, except: covered water freezes at freezing (10) and melts above freezing; water with sky

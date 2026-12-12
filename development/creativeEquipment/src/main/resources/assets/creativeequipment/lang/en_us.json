@@ -8,5 +8,8 @@
   "item.creativeequipment.felsic_shield": "Felsic Shield",
   "item.creativeequipment.dragon_shield": "Dragon Shield",
   "waila.h12y.tier.creativeengineering.copper": "Copper",
-  "item.creativeequipment.faraday_glove": "Faraday Gloves"
+  "item.creativeequipment.faraday_glove": "Faraday Gloves",
+  "creativeequipment.armor_effect.undead_resistance": "%d%% less damage from undead",
+  "creativeequipment.armor_effect.set_smite": "Full set: %s on melee and projectile hits",
+  "creativeequipment.armor_effect.divine_deflect": "Full set: deflects a hit once every %d seconds"
 }

@@ -17,7 +17,7 @@ public final class MobConfig {
 	public final ForgeConfigSpec.BooleanValue enabled;
 	private final ForgeConfigSpec.BooleanValue shareCells, sources;
 	private final ForgeConfigSpec.IntValue intervalCalm, intervalNear, animalPull, damageTicks, convertTicks, convertExtremeTicks;
-	private final ForgeConfigSpec.DoubleValue animalAcclimation, villagerAcclimation, raiderAcclimation, gearPoints, bootsChance,
+	private final ForgeConfigSpec.DoubleValue animalAcclimation, villagerAcclimation, raiderAcclimation, traderAcclimation, traderPullStep, gearPoints, bootsChance,
 			chestOnly, legsOnly, chestAndLegs, damage, netherMultiplier, fireMultiplier, aimMultiplier, aimAdd,
 			splitHot, splitBurning;
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> slimeJump, magmaJump, creeperKnockback;
@@ -46,10 +46,14 @@ public final class MobConfig {
 		animalPull = b.comment("Animals feel this many levels less outside their range.").defineInRange("animalPull", d.animalPull, 0, 3);
 		animalAcclimation = dbl(b, "animalAcclimation", "Spawn acclimation cap of animals and water mobs (points, EX-10).",
 				d.animalAcclimation, 0, 100);
-		villagerAcclimation = dbl(b, "villagerAcclimation", "Spawn acclimation cap of villagers and traders (points, EX-10).",
+		villagerAcclimation = dbl(b, "villagerAcclimation", "Spawn acclimation cap of villagers (points, EX-10); above the raiders' so villagers outlast their biome's extremes.",
 				d.villagerAcclimation, 0, 100);
 		raiderAcclimation = dbl(b, "raiderAcclimation", "Spawn acclimation cap of pillagers, other illagers and witches (points).",
 				d.raiderAcclimation, 0, 100);
+		traderAcclimation = dbl(b, "traderAcclimation", "Acclimation cap of wandering traders, which keeps pulling toward comfortable (points).",
+				d.traderAcclimation, 0, 150);
+		traderPullStep = dbl(b, "traderPullStep", "Points per reading a wandering trader's acclimation moves toward comfortable.",
+				d.traderPullStep, 0, 50);
 		gearPoints = dbl(b, "gearPoints", "Warmth per worn warm-clothing piece on a mob, cold side only (points).", d.gearPoints, 0, 50);
 		bootsChance = dbl(b, "bootsChance", "Villagers in cold biomes: chance of leather boots.", d.bootsChance, 0, 1);
 		chestOnly = dbl(b, "chestOnly", "With boots: share that also get a chestplate only.", d.chestOnly, 0, 1);
@@ -128,6 +132,8 @@ public final class MobConfig {
 		p.animalAcclimation = animalAcclimation.get();
 		p.villagerAcclimation = villagerAcclimation.get();
 		p.raiderAcclimation = raiderAcclimation.get();
+		p.traderAcclimation = traderAcclimation.get();
+		p.traderPullStep = traderPullStep.get();
 		p.gearPoints = gearPoints.get();
 		p.bootsChance = bootsChance.get();
 		p.chestOnly = chestOnly.get();

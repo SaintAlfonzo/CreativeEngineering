@@ -24,7 +24,10 @@
     "ArmorCapMixin",
     "CopperPoisoningEffectMixin",
     "EchoArmorEffectProcedureMixin",
-    "EchoArmorTooltipMixin"
+    "EchoArmorTooltipMixin",
+    "ImmersiveArmorMaterialAccessor",
+    "ImmersiveArmorMaterialMixin",
+    "WardrobeApronSlotMixin"
   ],
   "client": [
     "BackpackSkinItemRendererMixin",

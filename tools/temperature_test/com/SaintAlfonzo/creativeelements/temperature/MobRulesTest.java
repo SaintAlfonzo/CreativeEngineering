@@ -33,6 +33,7 @@ public final class MobRulesTest {
 		spawn();
 		witchHats();
 		raiderGear();
+		tickBlocking();
 		frozenAndCreepers();
 		interval();
 		if (args.length > 0) table(Path.of(args[0]));
@@ -244,14 +245,14 @@ public final class MobRulesTest {
 	static void spawn() {
 		Profile villager = pr(Kind.VILLAGER, Range.TEMPERATE, false);
 		double cap = MobRules.acclimationCap(villager, true, M);
-		near("villager cap (CS-75)", 30, cap);
+		near("villager cap (row temperature #95, above raiders)", 60, cap);
 		near("raider cap", 30, MobRules.acclimationCap(villager, false, M));
 		near("animal cap (CS-75)", 45, MobRules.acclimationCap(pr(Kind.ANIMAL, Range.TEMPERATE, false), false, M));
 		near("no cap for frozen mobs", 0, MobRules.acclimationCap(pr(Kind.FROZEN, Range.TEMPERATE, false), false, M));
 		near("no cap for zombies", 0, MobRules.acclimationCap(pr(Kind.ZOMBIE, Range.TEMPERATE, false), false, M));
 		// snowy village (frozen 17.5 all year): shift -32.5 without gear
 		double bare = MobRules.spawnShift(villager, P.frozen, P.frozen, cap, 0, P);
-		near("frozen village: -32.5 capped at -30", -30, bare);
+		near("frozen village: -32.5 within the cap", -32.5, bare);
 		double dressed = MobRules.spawnShift(villager, P.frozen, P.frozen, cap, 3 * M.gearPoints, P);
 		near("three pieces of leather replace 22.5 of it", -10, dressed);
 		// worst night: frozen 17.5 - 15 (night) - 30 (blizzard) clamps to 0; felt stays above cold's bottom edge
@@ -260,9 +261,9 @@ public final class MobRulesTest {
 		eq("bare villager survives the worst frozen night", true, TempScale.levelOf(feltBare, P).ordinal() >= Level.COLD.ordinal());
 		eq("dressed villager the same", true, TempScale.levelOf(feltDressed, P).ordinal() >= Level.COLD.ordinal());
 		double extreme = MobRules.spawnShift(villager, P.extremeCold, P.extremeCold, cap, 0, P);
-		near("extreme cold capped at -30", -30, extreme);
+		near("extreme cold: -45 within the villager cap of 60", -45, extreme);
 		double desert = MobRules.spawnShift(villager, P.arid, P.arid, cap, 0, P);
-		near("desert village: +32.5 capped at +30", 30, desert);
+		near("desert village: +32.5 within the cap", 32.5, desert);
 		near("desert clothes replace 22.5 of it", 10, MobRules.spawnShift(villager, P.arid, P.arid, cap, 0, 3 * M.gearPoints, P));
 		eq("desert noon (100) felt warm, not burning", Level.WARM, TempScale.levelOf(MobRules.felt(100, desert, 0, M, P), P));
 		near("temperate village: year middle 50 -> 0", 0, MobRules.spawnShift(villager, 32.5, 67.5, cap, 0, P));
@@ -289,21 +290,95 @@ public final class MobRulesTest {
 				com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.MASTER_MAGIC_CUT));
 	}
 
+	/** Tick thinning (row temperature #94): a 25% cut blocks 1 of 4 ticks, a 10% cut 1 of 10. */
+	static void tickBlocking() {
+		for (float cut : new float[] {0.25F, 0.10F}) {
+			float[] acc = new float[1];
+			int blocked = 0, n = 100;
+			for (int i = 0; i < n; i++) if (com.SaintAlfonzo.creativeelements.mobs.witchhat.WitchHatRules.blockTick(acc, cut)) blocked++;
+			eq("blocked ticks of 100 at cut " + cut, Math.round(cut * n), blocked);
+		}
+	}
+
 	// CSW-H38
 	/** Raider cold gear (temperature #80, CS-75, CS-150): cloth slots and colors, robes, witches never a helmet. */
 	static void raiderGear() {
-		var p = MobRules.raiderGear("minecraft:pillager", true);
+		var p = MobRules.humanoidGear("minecraft:pillager");
 		eq("pillager pieces", 3, p.size());
 		eq("pillager chest color", 0x391E1E, p.get(1).color());
-		eq("vindicator: no boots", 2, MobRules.raiderGear("minecraft:vindicator", true).size());
-		eq("evoker robe", "immersive_armors:robe_chestplate", MobRules.raiderGear("minecraft:evoker", true).get(0).item());
-		eq("illusioner robe legs", "immersive_armors:robe_leggings", MobRules.raiderGear("minecraft:illusioner", true).get(1).item());
-		for (var g : MobRules.raiderGear("minecraft:witch", true)) {
-			eq("witch never a helmet", false, g.slot().equals("head"));
-			eq("witch purple", 0x30174D, g.color());
+		eq("vindicator boots match the chest", 0x3B3734, MobRules.humanoidGear("minecraft:vindicator").get(0).color());
+		eq("vindicator pieces", 3, MobRules.humanoidGear("minecraft:vindicator").size());
+		eq("evoker robe boots", "immersive_armors:robe_boots", MobRules.humanoidGear("minecraft:evoker").get(0).item());
+		eq("evoker robe chest", "immersive_armors:robe_chestplate", MobRules.humanoidGear("minecraft:evoker").get(1).item());
+		eq("illusioner robe legs dyed", 0x0E4B7E, MobRules.humanoidGear("minecraft:illusioner").get(2).color());
+		eq("witch hat first", "creativeelements:apprentice_witch_hat", MobRules.humanoidGear("minecraft:witch").get(0).item());
+		for (var g : MobRules.humanoidGear("minecraft:witch")) {
+			if (!g.slot().equals("head")) {
+				eq("witch purple", 0x30174D, g.color());
+				eq("witch robes", true, g.item().startsWith("immersive_armors:robe_"));
+			}
 		}
-		eq("not cold: nothing", 0, MobRules.raiderGear("minecraft:pillager", false).size());
-		eq("other mob: nothing", 0, MobRules.raiderGear("minecraft:zombie", true).size());
+		var tr = MobRules.humanoidGear("minecraft:wandering_trader");
+		eq("trader robes with a hood", 4, tr.size());
+		eq("trader hood", "immersive_armors:robe_helmet", tr.get(0).item());
+		eq("trader hood = chest color", tr.get(2).color(), tr.get(0).color());
+		eq("trader legs = chest color", tr.get(2).color(), tr.get(3).color());
+		eq("boots: plain entry", -1, MobRules.villagerColor("feet", false, 0.5, 0.0, 0.5, 0.5, 0.5));
+		eq("boots: palette pair, no shift, no nudge", 0x835432, MobRules.villagerColor("feet", false, 0.5, 1.0 / 8 + 0.01, 0.0, 0.0, 0.5));
+		eq("hsv red", 0xFF0000, MobRules.hsv(0, 1, 1));
+		eq("chest: any color", MobRules.hsv(0.3, 0.7, 0.12 + 0.88 * 0.9), MobRules.villagerColor("chest", false, 0.9, 0.3, 0.7, 0.9, 0.0));
+		int vivid = 0;
+		java.util.Random rnd = new java.util.Random(7);
+		for (int k = 0; k < 500; k++) {
+			int c = MobRules.villagerColor("chest", true, rnd.nextDouble(), rnd.nextDouble(), rnd.nextDouble(), 0, 0);
+			int mx = Math.max((c >> 16) & 255, Math.max((c >> 8) & 255, c & 255)), mn = Math.min((c >> 16) & 255, Math.min((c >> 8) & 255, c & 255));
+			if (mx >= 127 && (mx - mn) >= 0.59 * mx) vivid++;
+		}
+		// row temperature #98: cold pool, Divine rates, job gear, first boot rolls
+		eq("cold pool: low roll goat fur", "cold_sweat:goat_fur_boots", MobRules.coldPick("taiga", "feet", 0.1, 0));
+		eq("cold pool: snowy head extra", "wardrobe:snowy_hood_covered_helmet", MobRules.coldPick("snowy", "head", 0.3, 0.2));
+		eq("cold pool: taiga head extra", "alexsmobs:frontier_cap", MobRules.coldPick("taiga", "head", 0.3, 0.8));
+		eq("cold pool: chest extra wool vest", "wardrobe:wool_vest_chestplate", MobRules.coldPick(null, "chest", 0.4, 0));
+		eq("cold pool: legs have no extra", "leather", MobRules.coldPick(null, "legs", 0.4, 0));
+		eq("cold pool: high roll leather", "leather", MobRules.coldPick("snowy", "head", 0.9, 0));
+		near("divine: chest 0.5%", 0.005, MobRules.divineChance("chestplate"));
+		near("divine: boots 5%", 0.05, MobRules.divineChance("boots"));
+		eq("job gear: fletcher belt in legs", "legs", MobRules.jobGear("fletcher").get(1).slot());
+		eq("job gear: nitwit flower crown first", MobRules.ANY_FLOWER_CROWN, MobRules.jobGear("nitwit").get(0).item());
+		eq("job gear: unknown job none", 0, MobRules.jobGear("mca:guard").size());
+		near("boots first roll: always cold 75%", 0.75, MobRules.COLD_LEATHER_BOOTS);
+		near("boots first roll: prismarine 25%", 0.25, MobRules.PRISMARINE_BOOTS);
+		eq("pieces: 32.5 cold at 7.5 -> 4", 4, MobRules.villagerPieceCount(32.5, 7.5, 0.0));
+		eq("pieces: 10 points, low roll -> 1", 1, MobRules.villagerPieceCount(10, 7.5, 0.0));
+		eq("pieces: 10 points, high roll -> 2", 2, MobRules.villagerPieceCount(10, 7.5, 0.9));
+		eq("pieces: comfortable biome -> 0", 0, MobRules.villagerPieceCount(0, 7.5, 0.9));
+		eq("slots: boots first", "[feet, chest]", MobRules.villagerSlots(2, 0.1).toString());
+		eq("slots: legs before chest", "[feet, legs, chest]", MobRules.villagerSlots(3, 0.9).toString());
+		eq("set: snowy wins", "snowy", MobRules.biomeSet(true, true, false, TempCurves.Climate.COLD));
+		eq("set: jungle", "jungle", MobRules.biomeSet(false, false, true, TempCurves.Climate.TROPICAL));
+		eq("set: desert by climate", "desert", MobRules.biomeSet(false, false, false, TempCurves.Climate.DRY));
+		eq("always cold: frozen", true, MobRules.alwaysCold(TempCurves.Climate.FROZEN));
+		eq("always cold: not plain cold", false, MobRules.alwaysCold(TempCurves.Climate.COLD));
+		near("prismarine boots 25%", 0.25, MobRules.PRISMARINE_BOOTS);
+		eq("jungle has no hat", false, MobRules.setHas("jungle", "head"));
+		eq("taiga has a hat", true, MobRules.setHas("taiga", "head"));
+		int[] one = MobRules.clericColors(0.1, 0.2, 0.5, 0.5, 0.5);
+		eq("cleric one color", true, one[0] == one[1] && one[1] == one[2] && one[2] == one[3]);
+		int[] tb = MobRules.clericColors(0.5, 0.2, 0.5, 0.5, 0.5);
+		eq("cleric top/bottom", true, tb[0] == tb[1] && tb[2] == tb[3] && tb[0] != tb[2]);
+		int[] hb = MobRules.clericColors(0.9, 0.2, 0.5, 0.5, 0.5);
+		eq("cleric hood and boots / chest and legs", true, hb[0] == hb[3] && hb[1] == hb[2] && hb[0] != hb[1]);
+		eq("robes always vibrant (saturation >= 0.6, value >= 0.5)", 500, vivid);
+		eq("trader not hostile", false, MobRules.hostileHumanoid("minecraft:wandering_trader"));
+		eq("pillager hostile", true, MobRules.hostileHumanoid("minecraft:pillager"));
+		near("hat drop 5%", 0.05, MobRules.WITCH_HAT_DROP_CHANCE);
+		eq("other mob: nothing", 0, MobRules.humanoidGear("minecraft:zombie").size());
+		TempParams tp = new TempParams();
+		double c = TempScale.comfortableCenter(tp);
+		near("trader pull: one step toward comfortable", 7.5, MobRules.traderPull(0, c + 40, 90, 7.5, tp));
+		near("trader pull: stops at the want", 40, MobRules.traderPull(35, c + 40, 90, 7.5, tp));
+		near("trader pull: capped", 90, MobRules.traderPull(88, c + 200, 90, 7.5, tp));
+		eq("villagers acclimate more than raiders", true, M.villagerAcclimation > M.raiderAcclimation);
 	}
 
 	static void table(Path csv) throws Exception {

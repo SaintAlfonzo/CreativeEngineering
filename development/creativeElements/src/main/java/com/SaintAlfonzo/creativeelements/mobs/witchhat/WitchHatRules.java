@@ -25,4 +25,18 @@ public final class WitchHatRules {
 	public static float magicDamage(float amount, float cut) {
 		return amount * (1.0F - cut);
 	}
+
+	/**
+	 * Magic tick damage (Poison, Wither) is thinned, not reduced: with a cut c a fraction c of the ticks is blocked, spread
+	 * evenly (row temperature #81; a 25% cut passes 3 ticks of every 4). Returns true when this tick is blocked; the hat
+	 * then takes 1 durability. {@code acc} is the entity's one-element carry, 0 at first.
+	 */
+	public static boolean blockTick(float[] acc, float cut) {
+		acc[0] += cut;
+		if (acc[0] >= 0.999F) {
+			acc[0] -= 1.0F;
+			return true;
+		}
+		return false;
+	}
 }

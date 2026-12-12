@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update, CS-161 to CS-162 of `mod-integration #163` (plan section 12), CS-163 to CS-170 of the r1211w2b fix pass (owner questions from scratch results, and three fix defaults). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-12: CS-176 (villager clothing pool rates) answered, a ruling in plan 11.4. Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update, CS-161 to CS-162 of `mod-integration #163` (plan section 12), CS-163 to CS-170 of the r1211w2b fix pass (owner questions from scratch results, and three fix defaults). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -16,7 +16,7 @@ CS-121. **Mob armor drop renders (plan 11.4).** Render each standard pillager ty
 witch beside the armor pieces it may drop (leather dyed its cloth color, robe pieces), for the owner to review the
 slots and colors. The render is client check CSW-98 in testing/user_checks.md (row `temperature #80` built with the CS-150
 defaults, 2026-12-11).
-- Answer: after the render.
+- Answer: after the render. Owner 2026-12-11: wants the picture (CSW-98); built as a PNG sheet (no game capture): [sheet.png](cold_sweat/cs121/sheet.png), from tools/cs121_mob_render.py. Owner 2026-12-11: slots and colors on the right track; follow-ups are rows temperature #93 to #96.
 
 CS-122. **Which biomes CS-104 tags temperate (agent default 2026-12-11, built, unconfirmed).** Built as: the 24
 untagged overworld land biomes (plains, sunflower plains, forest, flower, dark and birch forests, meadow and 17

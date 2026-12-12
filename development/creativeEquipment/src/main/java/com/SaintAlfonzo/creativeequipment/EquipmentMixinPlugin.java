@@ -34,7 +34,12 @@ public class EquipmentMixinPlugin extends GatedMixinPlugin {
 			Map.entry("EchoArmorTooltipMixin", List.of("create_deep_dark")),
 			// Detail Armor Bar overflow row
 			Map.entry("ArmorBarRendererAccessor", List.of("detailab")),
-			Map.entry("ArmorBarRendererOverflowTickMixin", List.of("detailab")));
+			Map.entry("ArmorBarRendererOverflowTickMixin", List.of("detailab")),
+			// Immersive Armors robe and Divine durability, enchantability, effects (robes/; temperature #92)
+			Map.entry("ImmersiveArmorMaterialAccessor", List.of("immersive_armors")),
+			Map.entry("ImmersiveArmorMaterialMixin", List.of("immersive_armors")),
+			// Wardrobe aprons in the chest armor slot (wardrobe/; temperature #101)
+			Map.entry("WardrobeApronSlotMixin", List.of("wardrobe")));
 
 	/** Tested version ranges. */
 	private static final Map<String, String> MOD_RANGE = Map.ofEntries(

@@ -23,8 +23,11 @@ public final class MobParams {
 	public int animalPull = 1;
 	/** Spawn acclimation caps (EX-10), in points: animals and water mobs, villagers, pillagers and witches. */
 	public double animalAcclimation = 45;
-	public double villagerAcclimation = 30;
+	public double villagerAcclimation = 60;
 	public double raiderAcclimation = 30;
+	/** Wandering traders: cap, and points per reading the acclimation moves toward comfortable (row temperature #94). */
+	public double traderAcclimation = 90;
+	public double traderPullStep = 7.5;
 	/** Points per worn clothing piece: warm clothing on the cold side, cooling clothing on the hot side (CS-75). */
 	public double gearPoints = 7.5;
 	/** Villagers in cold biomes: boots chance, then of those: chestplate only, leggings only, both (2.8). */

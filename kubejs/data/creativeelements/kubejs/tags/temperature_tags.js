@@ -83,7 +83,7 @@ ServerEvents.tags('item', e => {
 	// Warm-weather clothes: 1.5 levels cooler (half below comfortable's middle), down to chilly's cold edge.
 	t.add(e, i.t_clothing_clothing_warm, [i.desert_helmet, i.desert_chestplate, i.desert_leggings, i.desert_boots,
 		i.jungle_chestplate, i.jungle_leggings, i.jungle_boots, i.savanna_chestplate, i.savanna_leggings, i.savanna_boots,
-		i.unsettling_kimono, i.roadrunner_boots, i.flying_fish_boots, i.emu_leggings,
+		i.unsettling_kimono, i.chiton, i.roadrunner_boots, i.flying_fish_boots, i.emu_leggings,
 		i.cs_hoglin_helmet, i.cs_hoglin_chestplate, i.cs_hoglin_leggings, i.cs_hoglin_boots])
 	// Sun hats (CS-43): heat protection only, as warm-weather clothes above comfortable's middle.
 	t.add(e, i.t_clothing_sun_hat, [i.sombrero, i.straw_hat, i.summerhat])

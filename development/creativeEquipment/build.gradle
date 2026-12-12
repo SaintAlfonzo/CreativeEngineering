@@ -22,6 +22,10 @@ dependencies {
 	// Arrows): the pack's jars, shared with
 	// Creative Common (git-ignored libs/, SRG-named).
 	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'), include: '*.jar')
+	// Immersive Armors: the robe and Divine sets (robes/, mixin/ImmersiveArmorMaterial*; temperature #92).
+	compileOnly 'local:immersive_armors:1.5.6+1.19.2-forge'
+	// Wardrobe: the aprons' armor slot (mixin/WardrobeApronSlotMixin; temperature #101).
+	compileOnly 'local:wardrobe:1.0.3-1.19.2'
 }
 
 def scriptTrees = ['data/creativeequipment/kubejs', 'assets/creativeequipment/kubejs']

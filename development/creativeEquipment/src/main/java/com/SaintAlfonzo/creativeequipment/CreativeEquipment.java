@@ -124,6 +124,9 @@ public class CreativeEquipment {
 	private static void commonSetup(FMLCommonSetupEvent event) {
 		// Nock Enough Arrows' fletching RecipeBookType on a dedicated server (compat/NockRecipeBookSync).
 		event.enqueueWork(NockRecipeBookSync::register);
+		// Immersive Armors robe and Divine set effects and cauldron washing (robes/; temperature #92, #100).
+		if (ModList.get().isLoaded("immersive_armors"))
+			event.enqueueWork(com.SaintAlfonzo.creativeequipment.robes.RobeArmors::setup);
 	}
 
 	@Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -148,6 +151,9 @@ public class CreativeEquipment {
 		@SubscribeEvent
 		public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
 			if (ModList.get().isLoaded("curios")) FaradayGloveClient.addLayers(event);
+			// Wardrobe aprons worn in the chest armor slot, drawn with Wardrobe's Curios renderers (temperature #101).
+			if (ModList.get().isLoaded("curios") && ModList.get().isLoaded("wardrobe"))
+				com.SaintAlfonzo.creativeequipment.wardrobe.client.WardrobeArmorLayer.addLayers(event);
 		}
 
 		@SubscribeEvent

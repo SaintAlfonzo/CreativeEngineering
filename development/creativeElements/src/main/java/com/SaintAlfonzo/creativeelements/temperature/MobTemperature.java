@@ -223,43 +223,43 @@ public final class MobTemperature {
 	 */
 	static void init(Mob mob, Profile pr, MobParams mp) {
 		mob.getPersistentData().putBoolean(INIT_KEY, true);
-		boolean villager = mob instanceof AbstractVillager;
-		double cap = MobRules.acclimationCap(pr, villager, mp);
+		boolean trader = mob instanceof net.minecraft.world.entity.npc.WanderingTrader;
+		boolean villager = mob instanceof AbstractVillager && !trader;
+		double cap = MobRules.acclimationCap(pr, villager, trader, mp);
 		if (cap <= 0 && pr.kind() != Kind.VILLAGER) return;
 		Level level = mob.level;
 		BlockPos pos = mob.blockPosition();
 		TempParams p = WorldTemperature.params();
 		double min, max;
 		Climate climate = null;
+		Holder<Biome> spawnBiome = null;
 		if (level.dimension() == Level.NETHER) min = max = p.nether;
 		else if (level.dimension() == Level.END) min = max = p.end;
 		else {
 			Holder<Biome> biome = SeasonTypes.resolve(level, level.getBiome(pos), pos);
+			spawnBiome = level.getBiome(pos);
 			climate = WorldTemperature.climate(biome);
 			min = TempCurves.minBase(climate, p);
 			max = MobRules.maxBase(climate, p);
 		}
 		int pieces = 0, cool = 0;
-		if (pr.kind() == Kind.VILLAGER && villager && climate != null && MobRules.coldClimate(climate)) {
-			boolean[] wear = MobRules.villagerLeather(mob.getRandom().nextDouble(), mob.getRandom().nextDouble(), mp);
-			pieces += wear(mob, EquipmentSlot.FEET, wear[0] ? new ItemStack(Items.LEATHER_BOOTS) : ItemStack.EMPTY);
-			pieces += wear(mob, EquipmentSlot.CHEST, wear[1] ? new ItemStack(Items.LEATHER_CHESTPLATE) : ItemStack.EMPTY);
-			pieces += wear(mob, EquipmentSlot.LEGS, wear[2] ? new ItemStack(Items.LEATHER_LEGGINGS) : ItemStack.EMPTY);
+		if (pr.kind() == Kind.VILLAGER && villager && climate != null && spawnBiome != null) {
+			// biome outfit (rows temperature #95, #98): pieces cover the biome's cold or heat, acclimation the rest
+			// cold-biome villagers keep their full acclimation: their warm clothes cover the extremes on top of it
+			int[] worn = dressVillager(mob, spawnBiome, climate, pr, min, max, p, mp);
+			cool += worn[1];
 		}
 		if (pr.kind() == Kind.VILLAGER && !villager && climate != null) {
-			// pillagers, illagers and witches: cold-biome clothes (CS-75, row temperature #80)
-			var id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-			for (MobRules.GearPiece g : MobRules.raiderGear(String.valueOf(id), MobRules.coldClimate(climate))) {
-				pieces += wear(mob, EquipmentSlot.byName(g.slot()), gearStack(g));
+			// pillagers, illagers, witches and the wandering trader: every piece they can drop, worn from spawn in every
+			// climate and never drawn (rows temperature #80, #93 to #95)
+			String id = String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()));
+			for (MobRules.GearPiece g : MobRules.humanoidGear(id)) {
+				EquipmentSlot slot = EquipmentSlot.byName(g.slot());
+				int worn = wear(mob, slot, gearStack(g));
+				if (worn > 0 && g.item().endsWith("witch_hat")) mob.setDropChance(slot, MobRules.WITCH_HAT_DROP_CHANCE);
+				if (Clothing.familyOf(mob.getItemBySlot(slot)).warming()) pieces += worn;
 			}
-		}
-		String hot = climate == null ? null : MobRules.hotClothes(climate);
-		if (pr.kind() == Kind.VILLAGER && villager && hot != null) {
-			// Wardrobe desert or savanna clothes in hot biomes, same slot rolls as the cold leather (CS-75, row temperature #79)
-			boolean[] wear = MobRules.villagerLeather(mob.getRandom().nextDouble(), mob.getRandom().nextDouble(), mp);
-			cool += wear(mob, EquipmentSlot.FEET, wear[0] ? wardrobe(hot + "_boots") : ItemStack.EMPTY);
-			cool += wear(mob, EquipmentSlot.CHEST, wear[1] ? wardrobe(hot + "_chestplate") : ItemStack.EMPTY);
-			cool += wear(mob, EquipmentSlot.LEGS, wear[2] ? wardrobe(hot + "_leggings") : ItemStack.EMPTY);
+			if (MobRules.hostileHumanoid(id)) offsetArmor(mob);
 		}
 		if (cap > 0) {
 			Acclimation.setMax(mob, cap);
@@ -267,13 +267,211 @@ public final class MobTemperature {
 		}
 	}
 
-	/** A cold-gear piece, leather dyed its color; empty when its mod is not loaded. */
+	/** A gear piece dyed its color (leather and Immersive Armors robes keep it in display.color); empty when its mod is absent. */
 	private static ItemStack gearStack(MobRules.GearPiece g) {
 		var item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(g.item()));
 		if (item == null || item == Items.AIR) return ItemStack.EMPTY;
 		ItemStack stack = new ItemStack(item);
-		if (g.color() >= 0 && item instanceof net.minecraft.world.item.DyeableLeatherItem dye) dye.setColor(stack, g.color());
+		if (g.color() >= 0) stack.getOrCreateTagElement("display").putInt("color", g.color());
 		return stack;
+	}
+
+	/** A villager piece in its slot's colors (MobRules.villagerColor); plain when the roll says so. */
+	private static ItemStack villagerDyed(Mob mob, ItemStack stack, String slot) {
+		var r = mob.getRandom();
+		boolean robe = stack.getItem() instanceof net.minecraft.world.item.ArmorItem a
+				&& ForgeRegistries.ITEMS.getKey(a).getPath().startsWith("robe_");
+		int rgb = MobRules.villagerColor(slot, robe, r.nextDouble(), r.nextDouble(), r.nextDouble(), r.nextDouble(), r.nextDouble());
+		if (rgb >= 0 && !stack.isEmpty()) stack.getOrCreateTagElement("display").putInt("color", rgb);
+		return stack;
+	}
+
+	static final String ROBED_KEY = "creativeelements:cleric_robed";
+	static final String FIRST_JOB_KEY = "creativeelements:first_job";
+
+	/**
+	 * Profession gear (row temperature #95) goes on only with a villager's first job: the first reading that sees a
+	 * profession marks it, and later job changes leave the armor alone. Clerics get their robe then.
+	 */
+	static void firstJob(Mob mob) {
+		if (!(mob instanceof net.minecraft.world.entity.npc.Villager v)) return;
+		var data = mob.getPersistentData();
+		if (data.getBoolean(FIRST_JOB_KEY)) return;
+		var prof = v.getVillagerData().getProfession();
+		if (prof == net.minecraft.world.entity.npc.VillagerProfession.NONE) return;
+		data.putBoolean(FIRST_JOB_KEY, true);
+		jobGear(mob, prof.toString());
+		if (prof == net.minecraft.world.entity.npc.VillagerProfession.CLERIC && !data.getBoolean(ROBED_KEY)) robeCleric(mob);
+	}
+
+	/** Job hats, aprons, the fletcher's belt, winemaker pieces (MobRules.JOB_GEAR): into empty or leather slots. */
+	static void jobGear(Mob mob, String profession) {
+		var r = mob.getRandom();
+		java.util.Set<EquipmentSlot> done = java.util.EnumSet.noneOf(EquipmentSlot.class);
+		for (MobRules.Pick pick : MobRules.jobGear(profession)) {
+			EquipmentSlot slot = EquipmentSlot.byName(pick.slot());
+			if (done.contains(slot) || r.nextDouble() >= pick.chance() || !freeOrLeather(mob, slot)) continue;
+			String id = pick.item().equals(MobRules.ANY_FLOWER_CROWN)
+					? MobRules.FLOWER_CROWNS[r.nextInt(MobRules.FLOWER_CROWNS.length)] : pick.item();
+			ItemStack st = item(id);
+			if (st.isEmpty()) continue;
+			mob.setItemSlot(slot, st);
+			done.add(slot);
+		}
+	}
+
+	private static boolean freeOrLeather(Mob mob, EquipmentSlot slot) {
+		ItemStack old = mob.getItemBySlot(slot);
+		return old.isEmpty() || old.getItem() instanceof net.minecraft.world.item.DyeableLeatherItem;
+	}
+
+	/**
+	 * A cleric's robe: one or two vibrant colors (MobRules.clericColors), the hood only sometimes, and each piece a
+	 * small chance to be the Divine piece instead (the chestplate rarer), dyed the same colors. Pieces replace leather
+	 * or fill empty slots.
+	 */
+	static void robeCleric(Mob mob) {
+		mob.getPersistentData().putBoolean(ROBED_KEY, true);
+		var r = mob.getRandom();
+		int[] colors = MobRules.clericColors(r.nextDouble(), r.nextDouble(), r.nextDouble(), r.nextDouble(), r.nextDouble());
+		boolean hood = r.nextDouble() < MobRules.CLERIC_HOOD_CHANCE;
+		for (String piece : MobRules.CLERIC_ROBE) {
+			if (piece.equals("helmet") && !hood) continue;
+			boolean divine = r.nextDouble() < MobRules.divineChance(piece);
+			var item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("immersive_armors", (divine ? "divine_" : "robe_") + piece));
+			if (item == null || item == Items.AIR) return;
+			EquipmentSlot slot = ((net.minecraft.world.item.ArmorItem) item).getSlot();
+			if (!freeOrLeather(mob, slot)) continue;
+			ItemStack stack = new ItemStack(item);
+			int c = colors[switch (slot) { case HEAD -> 0; case CHEST -> 1; case LEGS -> 2; default -> 3; }];
+			stack.getOrCreateTagElement("display").putInt("color", c);
+			mob.setItemSlot(slot, stack);
+		}
+	}
+
+	private static final java.util.UUID ARMOR_OFFSET = java.util.UUID.fromString("5c0e7a52-1b8e-4c1f-9b0e-ce12a0a0f121");
+
+	/**
+	 * Hostile humanoids keep their vanilla defense (row temperature #94): the armor points of the worn pieces are taken
+	 * back by a permanent armor modifier, so the gear only changes temperature and drops.
+	 */
+	private static void offsetArmor(Mob mob) {
+		var attr = mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+		if (attr == null || attr.getModifier(ARMOR_OFFSET) != null) return;
+		int points = 0;
+		for (ItemStack st : mob.getArmorSlots()) {
+			if (st.getItem() instanceof net.minecraft.world.item.ArmorItem armor) points += armor.getDefense();
+		}
+		if (points > 0) attr.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ARMOR_OFFSET,
+				"creativeelements humanoid gear offset", -points, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
+	}
+
+	/**
+	 * A villager's outfit (row temperature #98). First boot rolls: leather in always-cold biomes, then prismarine near
+	 * the ocean; the normal boots only when both miss. Then as many pieces as the biome needs (cold side: down to the
+	 * year's coldest base, MobRules.coldNeed; hot side: the middle), boots first: the biome's Wardrobe set, else on the
+	 * cold side the cold pool (goat fur, hats, wool vest, palette leather). Then sun hats and roadrunner boots in dry
+	 * biomes, emu leggings in dry and tropical ones, a flower crown outside the cold, and prismarine in empty slots
+	 * near the ocean, rolled last. Returns {warm pieces, cool pieces}.
+	 */
+	static int[] dressVillager(Mob mob, Holder<Biome> biome, Climate climate, Profile pr, double min, double max,
+			TempParams p, MobParams mp) {
+		var r = mob.getRandom();
+		double want = MobRules.spawnWant(pr, min, max, p);
+		boolean cold = want < 0;
+		boolean ocean = nearOcean(mob);
+		String set = MobRules.biomeSet(biome.is(net.minecraftforge.common.Tags.Biomes.IS_SNOWY),
+				biome.is(net.minecraft.tags.BiomeTags.IS_TAIGA), biome.is(net.minecraft.tags.BiomeTags.IS_JUNGLE), climate);
+		String coldSetName = set;
+		if (set != null && MobRules.coldSet(set) != cold) set = null;
+		int[] n = {0, 0};
+		if (MobRules.alwaysCold(climate) && r.nextDouble() < MobRules.COLD_LEATHER_BOOTS) {
+			add(n, replace(mob, EquipmentSlot.FEET, villagerDyed(mob, new ItemStack(Items.LEATHER_BOOTS), "feet"), cold));
+		} else if (ocean && r.nextDouble() < MobRules.PRISMARINE_BOOTS) {
+			add(n, replace(mob, EquipmentSlot.FEET, item("immersive_armors:prismarine_boots"), cold));
+		}
+		double need = cold ? Math.max(-want, MobRules.coldNeed(pr, min, p)) : want;
+		int k = MobRules.villagerPieceCount(need, mp.gearPoints, r.nextDouble());
+		if (!mob.getItemBySlot(EquipmentSlot.FEET).isEmpty()) k--;
+		for (String slot : MobRules.villagerSlots(4, r.nextDouble())) {
+			if (k <= 0) break;
+			EquipmentSlot es = EquipmentSlot.byName(slot);
+			if (!mob.getItemBySlot(es).isEmpty()) continue;
+			ItemStack st = ItemStack.EMPTY;
+			if (!cold && slot.equals("chest") && r.nextDouble() < MobRules.CHITON_CHANCE) {
+				st = wardrobe("chiton");
+			} else if (set != null && MobRules.setHas(set, slot) && (!cold || r.nextDouble() < MobRules.BIOME_SET_SHARE)) {
+				st = wardrobe(set + "_" + MobRules.piece(slot));
+			} else if (cold) {
+				String pick = MobRules.coldPick(coldSetName, slot, r.nextDouble(), r.nextDouble());
+				st = pick.equals("leather") ? ItemStack.EMPTY : item(pick);
+				if (st.isEmpty()) st = villagerDyed(mob, item("minecraft:leather_" + MobRules.piece(slot)), slot);
+			}
+			int w = wear(mob, es, st);
+			if (cold) n[0] += w;
+			else n[1] += w;
+			k--;
+		}
+		boolean dry = climate == Climate.DRY || climate == Climate.ARID;
+		if (dry) {
+			for (String hat : MobRules.SUN_HATS) {
+				if (r.nextDouble() < MobRules.SOMBRERO_CHANCE && add(n, replace(mob, EquipmentSlot.HEAD, item(hat), cold))) break;
+			}
+			if (r.nextDouble() < MobRules.ROADRUNNER_CHANCE) add(n, replace(mob, EquipmentSlot.FEET, item("alexsmobs:roadrunner_boots"), cold));
+		}
+		if ((dry || climate == Climate.TROPICAL) && r.nextDouble() < MobRules.EMU_CHANCE) {
+			add(n, replace(mob, EquipmentSlot.LEGS, item("alexsmobs:emu_leggings"), cold));
+		}
+		if (!cold && mob.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && r.nextDouble() < MobRules.FLOWER_CROWN_CHANCE) {
+			String crown = MobRules.FLOWER_CROWNS[r.nextInt(MobRules.FLOWER_CROWNS.length)];
+			add(n, replace(mob, EquipmentSlot.HEAD, item(crown), cold));
+		}
+		if (ocean) {
+			// prismarine in the other slots: only into empty ones, rolled last
+			for (String slot : new String[] {"legs", "chest", "head"}) {
+				EquipmentSlot es = EquipmentSlot.byName(slot);
+				if (!mob.getItemBySlot(es).isEmpty() || r.nextDouble() >= MobRules.PRISMARINE_OTHER) continue;
+				add(n, replace(mob, es, item("immersive_armors:prismarine_" + MobRules.piece(slot)), cold));
+			}
+		}
+		return n;
+	}
+
+	/** Adds a {warm, cool} change to the running counts; true when something was put on. */
+	private static boolean add(int[] n, int[] d) {
+		n[0] += d[0];
+		n[1] += d[1];
+		return d[2] == 1;
+	}
+
+	private static ItemStack item(String id) {
+		var it = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+		return it == null || it == Items.AIR ? ItemStack.EMPTY : new ItemStack(it);
+	}
+
+	/** Puts {@code stack} in the slot over whatever is there; returns the change to {warm, cool} piece counts and 1 when it was put on. */
+	private static int[] replace(Mob mob, EquipmentSlot slot, ItemStack stack, boolean cold) {
+		if (stack.isEmpty()) return new int[] {0, 0, 0};
+		boolean had = !mob.getItemBySlot(slot).isEmpty();
+		mob.setItemSlot(slot, stack);
+		boolean warming = Clothing.familyOf(stack).warming();
+		int w = (warming ? 1 : 0) - (had && cold ? 1 : 0);
+		int c = (!warming ? 1 : 0) - (had && !cold ? 1 : 0);
+		return new int[] {w, c, 1};
+	}
+
+	/** Ocean or beach biome within MobRules.OCEAN_RADIUS blocks of the mob (16-block grid at sea level). */
+	private static boolean nearOcean(Mob mob) {
+		Level level = mob.level;
+		BlockPos at = mob.blockPosition();
+		int rad = MobRules.OCEAN_RADIUS;
+		for (int dx = -rad; dx <= rad; dx += 16) {
+			for (int dz = -rad; dz <= rad; dz += 16) {
+				Holder<Biome> b = level.getBiome(new BlockPos(at.getX() + dx, level.getSeaLevel(), at.getZ() + dz));
+				if (b.is(net.minecraft.tags.BiomeTags.IS_OCEAN) || b.is(net.minecraft.tags.BiomeTags.IS_BEACH)) return true;
+			}
+		}
+		return false;
 	}
 
 	/** A Wardrobe clothing piece; empty when Wardrobe is not loaded. */
@@ -318,6 +516,11 @@ public final class MobTemperature {
 			ClothingRules.Family f = Clothing.familyOf(st);
 			if (f.warming()) warm++;
 			if (f == ClothingRules.Family.CLOTHING_WARM || f == ClothingRules.Family.SUN_HAT) cool++;
+		}
+		firstJob(mob);
+		if (mob instanceof net.minecraft.world.entity.npc.WanderingTrader && Acclimation.max(mob) > 0) {
+			// the wandering trader's acclimation keeps pulling toward comfortable (row temperature #94)
+			Acclimation.set(mob, MobRules.traderPull(Acclimation.get(mob), reading, mp.traderAcclimation, mp.traderPullStep, p));
 		}
 		double felt = MobRules.felt(reading, Acclimation.get(mob), warm, cool, mp, p);
 		TempScale.Level lv = TempScale.levelOf(felt, p);
