@@ -255,3 +255,103 @@ SQ-SPF-02 spawns its own bot, SQ-NM-01 forceloads its own chunk. The SRM section
 (left, as for MELT.qb).
 
 - 06:36 drive r1212w3 started: 34 steps, 71 rows. qclean --old freed 2.0 GB (19.3 -> 21.2 GB).
+- 09:18 drive r1212w3 finished 34/34 (raw: PASS 20, FAIL 1, LOOK 49); three scratch-judge agents (s00-s11, s12-s22,
+  s23-s33). Disk 16.0 GB: `qclean --old` freed 0.1 GB, so `--all --apply --need 28` (perf parse caches, closed-session
+  recordings, finished srv data): 16.0 -> 28.1 GB.
+
+- 09:40 slice 2 judged (70 rows): PASS 64, FAIL 2, BATCH-FAULT 3, OWNER 1. FAIL: SQ-WCD-01 (`[wild-crops] ... 23
+  problems`: removed feature `minecraft:rubber_tree_placement` still in 23 biomes; crops #67, not the split; row
+  baselines 62/49/12 stale, run 69/51/12), SQ-PS15B-23 (second fault after the w2 fix: the iron-helmet zombie reads
+  y -58.95 then -59.03 at 30 to 36 s in 5-layer snow, the cow settles at -59.75; owner question: should a zombie
+  settle like a cow, and how fast, given the 22 s Frostbitten conversion?). BATCH-FAULT, not simple: SQ-FGD-12,
+  -13, -14 (the test squares hold the wrong biomes on this seed: mushroom square is deep ocean, fungi at Y 120-150,
+  no plain conifer square; need new located coordinates). OWNER: SQ-BBQ2-04 (crafting-grid half is client).
+  Reruns: SQ-PSM-03 PASS (pillagers in all 10 counts: slice 1 no-spawn result was a one-off), SQ-PS15B-02, -05 PASS.
+  Owner question: SQ-PS15B-05, a cow on a one-row age-0 strip between ripe rows still reads mod -0.5 (box overlap).
+
+#### Slice 2 verdicts
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-CDJ-05 / SQ-DDP-01 rerun (I1) | PASS | fresh world: [swaps] list line 49 removed id(s), no Unidentified mapping, no removed-id-dropped line expected |
+| SQ-CDJ-09 | PASS | five gives OK (Gave 1 x5), no backported jars in mods, members line ok; counts live in SQ-CDJ-09b (not in this drive); 499 error/exception lines, no baseline in row |
+| SQ-CAT-01 | PASS | bootreject Error occurred while handling event clean, mixin names 3 hits in debug.log |
+| SQ-FGD-06 | PASS | SQ-FGD-01 not in this drive; latest log r1203a/s24_res/rows/SQ-FGD-01.log: blocks 11 PASS 0 fail, done all 136 pass 0 fail (2026-12-03) |
+| SQ-FGD-08 | PASS | r1203a SQ-FGD-01.log cows 4 PASS 0 fail (2026-12-03, not rerun this drive) |
+| SQ-INV-07 | PASS | rdetail creativedelight:baking/zucchini_muffin serializer=creativedelight:baking; #forge:dough/wheat lists create:dough; OV-13 TODO note not written (judge forbidden from todo edits) |
+| SQ-RSP-01 | PASS | 3 checks passed |
+| SQ-RSP-02 | PASS | n=95 farmersrespitebrewing/, gamblers_tea rows present |
+| SQ-RSP-05 | PASS | block data: honey_bottle slot 0 and glass_bottle slot 3 of Size 5 inventory (leftover slot) |
+| SQ-RSP-06 | PASS | 2 checks passed |
+| SQ-RSP-12 | PASS | 6 checks passed |
+| SQ-RSP-14 | PASS | Inventory slot 4 farmersrespite:green_tea, Container glass_bottle gone from slots; same shape as SQ-RSP-06 black tea |
+| SQ-SNF-02 | PASS | 19 flavor recipes; all expects pass; _on_corn_delight_popcorn rejected |
+| SQ-VTD4-08 | PASS | 4 checks passed |
+| SQ-FGD-14 | BATCH-FAULT | reclassified from FAIL: judge r1212w3 2026-12-12: squares BI (-208,-110) and SW (1712,-1838) are birch_taiga / terralith haze_mountain, cold-forest-like, not a conifer biome that is neither; needs a coordinate with plain non-taiga conifer biome (rewrite pas... |
+| SQ-RD-11 | PASS | 4 checks passed |
+| SQ-VG-00 | PASS | 1 check passed |
+| SQ-WCD-01 | FAIL | [wild-crops] 69 crop modifiers / 51 off / 12 patches (baseline 62/49/12 stale), live check '23 problems': removed feature minecraft:rubber_tree_placement still in 23 biomes (swamp, grove, forest, jungle, terralith ...); pass wants no problems. Known tracked... |
+| SQ-WCD-07 | PASS | 5 checks passed |
+| SQ-SPF-02 | PASS | qa inventory slot 0 rusticdelight:roasted_coffee_beans x3; [swaps]/[itemMerges] stamp lines present |
+| SQ-SRM-01 | PASS | creativecalendar 'Snow! Real Magic loaded: Serene Seasons still melts snow' exactly once (log line 172; the other 2 matches are creativeelements lines); no injection failure, no outside-tested-range line |
+| SQ-STN-02 | PASS | after 12 s hoppers hold soup*2+bucket (pot, copper pot), bread*2+bucket (oven), pickle*2+bucket (jar); bowl/paper/jar containers and carrot slot 0 stay; jar side views list pickle (slot 0) and bucket (slot 2) in compacted numbering, not slots 7/9 as row tex... |
+| SQ-VDF-09 | PASS | noodle soup effects=farmersdelight:nourishment, bone broth effects=-; _broth recipes for bat soup, cave soup, insect stew; golden bar can type lists honey_bottle (can_types.js); all checks pass |
+| SQ-CWG-01 | PASS | 72 'from creativeworldgen.mixins.json' lines (71-74); moreMooblooms and babyMobs jars each seen, not in mods/; creativecommon.mixins.json still applies 6 mixins (ChunkGeneratorStructurePerf, LeafPiercingTrail, NaturalSpawnerPerf, PhantomSpawnerBaneSkip, Ste... |
+| SQ-CWG-03 | PASS | all worldgen md/json files 'rewritten', no 'differs, not rewritten' line (only match is the command echo) |
+| SQ-CWG-06 | PASS | pillager_camp_ruin located at [-336,~,2112] (no timeout); meteorite_desert_pyramid meta line shows punch r 3 column and ae2:meteorite; earth-fill and ground-match lines present |
+| SQ-CWG-07 | PASS | all listed tags non-empty (earth_fill/earth 34, sand_base 44, stone_base 25, ground_match/grass 6, not_ground 149, plants 159, grass_like_soils 7); creativeworldgen:bubble_column_immune 10 |
+| SQ-CWG-08 | PASS | clones 1 and 4 blocks = 08a; mooshroom n=3 (pair + calf), Type brown; oak_leaves replace count 0 (No blocks were filled); cdevperf mobcap/dumpspawns/cdevplace answered, no Unknown command (checks pass) |
+| SQ-CWG-08a | PASS | village_plains generated at 80,63,50; bell/bed clones 1 and 4 blocks; 169 chunks forceloaded (stay); SA1 brown/red ok |
+| SQ-CWG-09 | PASS | safv in the_end, y 479 after catch (x 210 -> 190), not dead, no fell-out line; pillager and witch wear copper diving helmet, backtank, boots; [farmers-donor] 177 files from Farmer's Structures 1.0.6 |
+| SQ-CWG-10 | PASS | build_deploy dry-run exit 0, no error output (donor pin and climate reader checks run inside it); tail-40 shows no Worldgen script tree or data/moremooblooms in the payload lists |
+| SQ-KT-21 | PASS | coaster 5,7,9 hold red_wine, hamburger, long_black_tea (use SUCCESS); coaster 11 (apple_jelly use FAIL) and 13 (golden_cookie CONSUME) hold Items [] |
+| SQ-PS-05 | PASS | vacuumizing powdered_sugar_bucket = bucket + 4 sugar; milling and crushing results include powdered_sugar@0.5; batter recipes (sliceanddice, createmixing batter_egg_solution, rusticdelight cooking) list wheat_flour/cornmeal/rice grain slot |
+| SQ-FGD-12 | BATCH-FAULT | reclassified from FAIL: judge r1212w3 2026-12-12: MF box (-4272,-4430) is deep ocean, mushroom_fields only 3 of 1444 chunks, so inky/huge-inky-in-mushroom-fields cannot be checked; region_blocks output has no inky/morel-by-surface-biome split. Needs a mushr... |
+| SQ-FGD-13 | BATCH-FAULT | reclassified from FAIL: judge r1212w3 2026-12-12: same boxes as SQ-FGD-12 (MF is open ocean); query does not split deep rule from surface swamp colonies and the squares have no Y<50 fungi to test; needs a deep-only filter (--box with y range) and an MF coor... |
+| SQ-INV-06 | PASS | nullscape:crystal_peaks found at [688,63,1170], nullscape:void_barrens at [592,63,722]; both found. TODO worldgen/biomes #8, #4 not written by judge (todo edits out of scope) |
+| SQ-NM-01 | PASS | 8 cow/sheep/pig CustomNames (Miriam, Rocilde, ...), cow ForgeData creativeengineering:named_mob 2b, rabbit query printed nothing (no rabbits named), no LegacyRandomSource line |
+| SQ-NM-02 | PASS | 1 check passed |
+| SQ-NM-03 | PASS | 2 checks passed |
+| SQ-WCD-02 | PASS | 7x7 chunk slices: cocoa 21/16/7/0, melon 13 on grass_block (other slices 0), 2nd beach wild_cabbages 6 and 13 on sand (first two slices 0, thin strip); checks pass |
+| SQ-CM-01 | PASS | [itemMerges] creativedelight: 49 merges, 52 recipes swapped (baseline 49 holds); no item_merges/veggies_foods/canning script error |
+| SQ-CM-07 | PASS | 7 checks passed |
+| SQ-CM-10 | PASS | 4 checks passed |
+| SQ-HOP-12 | PASS | tree/IE/botania/manure fertilizer: main *1 (one used), age 1->2; organic_mash *1, age 3; feather *2 PASS, age 1; items stack=0 (no hops dropped) |
+| SQ-SRM-08 | PASS | 2 checks passed |
+| SQ-SRM-10 | PASS | 4 checks passed |
+| SQ-SRM-11 | PASS | 4 checks passed |
+| SQ-FO-06 | PASS | fried_eggs_from_cooking_oil (cooking + mixing) result fried_egg*3 with rusticdelight:cooking_oil and 3 egg-group inputs; omelettes_from_fried_eggs result omelette*4 from 4 fried_egg |
+| SQ-DA-01 | PASS | items: oceansdelight:guardian:5 (5 kills x 1), prismarine shard 9, crystals 1; no guardianfillet; loot-drops 114 table rewrites line present |
+| SQ-DA-03 | PASS | 4 checks passed |
+| SQ-PG-01a | PASS | server half: 0 ExitLift lines in log; jar has only IPExitLiftMixin (client list), no PortalGunExitLift class; wall/wall and wall/floor portal pairs all adjustPositionAfterTeleport=1b regardless of colour/geometry; old-save half needs fixture world (none kept) |
+| SQ-EDL-03 | PASS | count n=1 after 30 random ticks; 'EN03 origin fruited' printed; fruiting sprout drops voidpepper:3, plain sprout 1 |
+| SQ-FF-08 | PASS | quiche_meat/fungus/greens: 6 ingredients, filling slot twice; horror_lasagna: scarlet_cheese_wedge twice |
+| SQ-FF-13 | PASS | 4 checks passed |
+| SQ-FO-13 | PASS | 6 checks passed |
+| SQ-PL-01 | PASS | both tags list wood_cup, tankards_milk, goblet; [placeable] placeable_on_coaster=365, no warning |
+| SQ-GLD-09 | PASS | items lines: chalk present (cartographer/plains rolls), 0 botania/computercraft stacks, no goldenfood or book; loot-tuning 0 reverted to vanilla, 0 injections restored |
+| SQ-VTDA-10 | PASS | 4 checks passed |
+| SQ-RE-40 | PASS | rdetail creativedelight:shaped/wooden_cauldron: crafting_shaped, ingredients spruce_planks x7 in cauldron shape (P_P/P_P/PPP), result wooden_cauldron*1 |
+| SQ-PTH-25 | PASS | bench ran (15 cases listed now, 10 in the row text is stale); tagged=true enabled=true; tick_field 391 ns, tick_web_cube 381 ns (<1000); tick_air 191 ns lowest tick case; json median_ns/p99_ns present; no watchdog crash (one startup Can't keep up warn only) |
+| SQ-SPF-71 | PASS | first census had no moobloom or baby types (chance event, recorded); bred pair mooshrooms: calf Age -23817, parents Age 5816/5817, all Type red (red x red = red) |
+| SQ-CM-08 | PASS | 5 checks passed |
+| SQ-RD-24 | PASS | 14 checks passed |
+| SQ-SPFX-07 | PASS | locate sky_island at [-480,~,512] 611 blocks; grass in y100-250 band 66+267+1068+1320=2721; structure_tag_report line 396 lists creativeworldgen:sky_island under sky |
+| SQ-RD-10 | PASS | region_blocks: rusticdelight:cotton=41 in minecraft:savanna_plateau (4/54 chunks), 2 bell pepper blocks in brushland |
+| SQ-BBQ2-04 | LOOK | open look 1: the powder vs sauce craft needs a crafting grid (client part of the row, CQ) |
+| SQ-PS15B-02 | PASS | PASS: s02b 995.5 snowball stops z 1000.7 (edge cell) gone t=50, 3 ticks after stopping; pearl stops z 1000.79 gone t=50; P ends x 1091.526 z 1000.788 = pearl stop; s02a 994.5 and s02c 996.2 gone at z 1001.675 (broke inside cube); PASS: s02d with breakStallT... |
+| SQ-PS15B-05 | PASS | counts first window 18 (592 calls), then 5,0,2,4,7,0 (single digits, 1200 calls); after harvest/replant 1,2,1,0,0; ages after harvest hist 0:7 mean 0. Cow at z 1155.2 on age-0 row still mod -0.5 (box overlaps ripe rows 1154/1156, ring count); Create harvest... |
+| SQ-PS15B-23 | FAIL | no line matches /verb=entities type=minecraft:zombie uuid=\S+ x=1\d+(\.\d+)? y=-59\.75 z=/; 9 of 10 lines right (rabbit fox chicken cat cow-baby wolf boots-zombie -59.375; cow -59.75; tiger -59.75). Iron-helmet zombie read at y -58.95 (30 s after summon) an... |
+| SQ-PSM-03 | PASS | rerun: 10 of 10 counts had pillagers in the tower (also evoker/illusioner/witch), probe line matches; no zombie/skeleton/creeper Pos lines in the tower box, so none inside the walls; cdevperf mobcap overworld level 0 (cap value 70 not printed, level 0 = unc... |
+
+Counts: PASS 64, BATCH-FAULT 3, FAIL 2, LOOK 1 (70 ids; long evidence cut, full text in `perf/runs/r1212w3/s*_res` verdicts).
+
+### Slice 3
+
+Next 60 oldest (`perf/runs/r1212w4/plan.json`, 1 never run, last verdicts up to 2026-12-03 22:47; 26 steps).
+Prescreen 5 likely -> 1: SQ-TIE-01 `@@code` (item physics) re-pointed to Creative Elements across IP.qb (IP.qb lint
+48 -> 21 errors, the rest dead Compat paths of rows outside this slice); SQ-SPF-73 left (`locate biome` needs no
+loaded chunk). IP.qb lines 591-610 (portal heartbeat keys) still edit `creativecompat-common.toml`, where the key still
+lives: correct.
+
+- 09:30 drive r1212w4 started while slice 2 is judged.
