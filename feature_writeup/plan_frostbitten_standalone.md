@@ -31,7 +31,7 @@ Rows: `python3 tools/todo.py find "" --plan plan_frostbitten_standalone.md --ope
 | 1 | `creative-split #13`, `#14` | agent | 2026-12-12 | none (metadata, comments) | none |
 | 2 | `creative-split #10`, `#11`, `#12` | agent | 2026-12-12 | not run | install waits for another session's scratch run |
 | 3 | `creative-split #9` | agent | 2026-12-12 | FBB-H04 pass; not run in game | same |
-| 4 | `creative-split #15` | agent | flow written | not run | same; one game JVM at a time |
+| 4 | `creative-split #15` | agent | flow written | not run | pinned by the owner 2026-12-12; runs when asked |
 
 ## Running changes
 
@@ -40,3 +40,5 @@ Rows: `python3 tools/todo.py find "" --plan plan_frostbitten_standalone.md --ope
   FBB-H04 pass; one real download 8 s); Creative Brewing and Creative Worldgen built for #11 and #12. Flow for #15
   written by a subagent (tools/scratch_query/batches/r1212fbb/, modset fbb_standalone): 17 server and 8 client rows,
   lint clean. The icicle base defaults of the jar became 26.4's (agent default, unconfirmed; pack values kept in config).
+- 2026-12-12 17:20: test run pinned by the owner before it started (`creative-split #15` Pinned); the wait for the
+  r1212w5 runner claim stopped. Rows #9 to #12 stay Testing until the run.
