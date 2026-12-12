@@ -124,8 +124,8 @@ expect \[zpth\] count s02b n=0
 expect \[zpth\] count p02 n=0
 look 995.5 snowball and pearl: slow in the edge cell (z about 1000.7), gone about 3 ticks after stopping where they stopped; P ends at the pearl's stop point (x, z of the pearl's gone line); 994.5 and 996.2 break inside the cube as SQ-PTH-11
 # breakStallTicks 0: the 995.5 snowball stops in the edge web and hangs (no gone line in 100 ticks, still counted)
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough breakStallTicks 0
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough breakStallTicks 0
+> cdevreload elements
 sleep 3
 > item replace entity P weapon.mainhand with minecraft:snowball
 > tp P 1091.5 -57 995.5 0 0
@@ -138,8 +138,8 @@ reject \[zpth\] w s02d t=\d+ gone
 expect \[zpth\] count s02d n=1
 look s02d: the snowball stops in the edge cell (z 1000 to 1001) and stays there (mot under 0.05) to the end of the watch
 > kill @e[type=minecraft:snowball,tag=s02d]
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough breakStallTicks 3
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough breakStallTicks 3
+> cdevreload elements
 sleep 3
 > tp P 1000.5 -60 990.5
 
@@ -292,8 +292,8 @@ restart
 bootexpect Done \(
 > forceload add 992 976 1231 1215
 sleep 3
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml debug.passthrough timing true
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml debug.passthrough timing true
+> cdevreload elements
 > fill 1039 -60 1149 1047 -60 1157 minecraft:oak_fence
 > fill 1040 -60 1150 1046 -60 1156 minecraft:air
 > fill 1040 -61 1150 1046 -61 1156 minecraft:farmland[moisture=7]
@@ -320,8 +320,8 @@ count \[passthrough-timing\] side=server .*counts=\d\b >= 3
 sleep 25
 > zpth mod c05
 look timing lines: counts= high in the first window after the setup, then near 0 for the 60 s; after the harvest (row z 1153: ages reset) and the replant row (z 1155 age 0) counts stays near 0; cows on age-0 cells mod none (Create harvester pass not run)
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml debug.passthrough timing false
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml debug.passthrough timing false
+> cdevreload elements
 
 ## SQ-PS15B-06 | 5x5 field: edge cell (3 of 4) dense; break its inner neighbour: 2 of 4 at once (0.75); plant it again: dense again with the seedling
 @group A
@@ -1301,9 +1301,9 @@ look tick_field and tick_web_cube medians under 1000; the two _recount rows pres
 @@table
 ## SQ-PS15B-23 | light mobs stand on snow layers 5, heavy mobs sink: rabbit, fox, chicken, cat, baby cow on top; cow, zombie, wolf, Alex's Mobs tiger in
 @group A
-@reviewed 2026-11-30
+@reviewed 2026-12-12
 @commands A walled row of ten 2 x 3 cells of snow layers 5 (x 1100 to 1131, z 1160 to 1162, one mob per cell, the tiger two cells from the wolf), one each of rabbit, fox, chicken, cat (Cozy's Improved Cats converts it to `cozys-improved-cats:improved_cat`), baby cow (`{Age:-24000}`), cow, zombie (iron helmet), wolf, `alexsmobs:tiger`, a zombie in leather boots, all `{PersistenceRequired:1b}` with movement speed base 0 and Jump Boost -9 (they cannot walk or jump, only fall); after 10 s read each mob's Y with `/cdevtest entities`
-@pass rabbit, fox, chicken, cat, baby cow: Y -59.375 (on top of 5 layers); cow, zombie, wolf, tiger: Y -60 (sunk to the ground); a zombie in leather boots stands on top
+@pass rabbit, fox, chicken, cat, baby cow, wolf (cold-adapted): Y -59.375 (on top of 5 layers); cow, zombie, tiger: Y -59.75 (held at stand height 2 layers, plan_cold_sweat.md 6.1); a zombie in leather boots stands on top
 @fails `PassThrough` light-mob collision (`creativecompat:passthrough_exempt/layers` and the layer collision for living entities, plan_passthrough.md); a mob not found: it was discarded (the row restarts with spawn-animals=true) or walked more than 1 block from its spawn x
 # r1126q (2026-11-26): prep servers run spawn-animals=false and discard every Animal (gotchas, Difficulty, spawning and mobs), so the row restarts once with spawn-animals=true and spawn-npcs=true and puts them back at the end; night + difficulty normal so the zombies live
 edit sed -i -e 's/^spawn-animals=.*/spawn-animals=true/' -e 's/^spawn-npcs=.*/spawn-npcs=true/' server.properties
@@ -1337,6 +1337,7 @@ sleep 3
 # a sunk mob walking into a block climbs at ladder speed), read mid-climb at y -59.74 / -59.35. Movement speed base 0 in
 # the summon NBT instead; Jump Boost works from NBT (read live). Whole-pen read and the cat's position added: the cat
 # was missing in both runs.
+# BF-FIX r1212w2 2026-12-12: stale values since the Snow S3 deep-pile rules (plan_cold_sweat.md 6.1: 4-5 layers = stand height 2 layers = y -59.75, not the ground -60; wolves are in #minecraft:freeze_immune_entity_types, snow_tags.js, so they stand on top at -59.375).
 # BF-FIX r1130pubr3 2026-11-30: Cozy's Improved Cats turns every summoned cat into cozys-improved-cats:improved_cat
 # (read that type; it sank to -59.58 until Compat added it to #creativecompat:snow_layer_light, owner ruling: cats are
 # light); the tiger hit the wolf over the wall (alexsmobs:tiger -> minecraft:wolf damage line): the tiger gets its own
@@ -1371,14 +1372,14 @@ expect verb=entities type=minecraft:fox uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=minecraft:chicken uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=cozys-improved-cats:improved_cat uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=minecraft:cow uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
-expect verb=entities type=minecraft:cow uuid=\S+ x=1\d+(\.\d+)? y=-60(\.0+)? z=
-expect verb=entities type=minecraft:zombie uuid=\S+ x=1\d+(\.\d+)? y=-60(\.0+)? z=
-expect verb=entities type=minecraft:wolf uuid=\S+ x=1\d+(\.\d+)? y=-60(\.0+)? z=
-expect verb=entities type=alexsmobs:tiger uuid=\S+ x=1\d+(\.\d+)? y=-60(\.0+)? z=
+expect verb=entities type=minecraft:cow uuid=\S+ x=1\d+(\.\d+)? y=-59\.75 z=
+expect verb=entities type=minecraft:zombie uuid=\S+ x=1\d+(\.\d+)? y=-59\.75 z=
+expect verb=entities type=minecraft:wolf uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
+expect verb=entities type=alexsmobs:tiger uuid=\S+ x=1\d+(\.\d+)? y=-59\.75 z=
 expect verb=entities type=minecraft:zombie uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 reject \[cdevtest\] verb=entities .*done=0
 count verb=entities done=1 == 11
-look each of the ten lines names its mob type and a y of -59.375 (light mobs, the leather-booted zombie) or -60 (cow, zombie, wolf, tiger); a missing line = the mob moved off its spawn or was discarded
+look each of the ten lines names its mob type and a y of -59.375 (light and cold-adapted mobs incl. the wolf, the leather-booted zombie) or -59.75 (cow, zombie, tiger: held at stand height 2 layers of the 5); a missing line = the mob moved off its spawn or was discarded
 > kill @e[tag=ps23]
 > kill @e[type=cozys-improved-cats:improved_cat,x=1099,y=-61,z=1159,dx=33,dy=4,dz=4]
 > fill 1099 -60 1159 1132 -57 1163 minecraft:air

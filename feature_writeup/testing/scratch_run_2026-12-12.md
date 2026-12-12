@@ -159,3 +159,99 @@ Prescreen slice 1: 4 likely -> 0 after two simple fixes: SQ-BRA-01, -03, -07 `@@
   design; only the lava source's tick schedules the lava_only melt: randomtick the lava cell 25 129 4),
   SQ-OM-01 (keg heated and fermenting: FermentTime 4132 / 4800 after 5000 warped ticks, about 0.83 a tick: warp about
   6500 or poll FermentTime).
+- 06:28 drive r1212w2 finished 23/23, step 14 (CBA.qb, 5 rows) failed: server not ready, FML "creativeelements
+  requires geckolib3": the `port_chain` modset predates Creative Elements' geckolib3 and cold_sweat dependencies.
+  Environment fix (rule 1): `tools/scratch_query/modsets/port_chain.toml` chain group + geckolib-forge, ColdSweat;
+  every mandatory dependency of the 18 chain jars checked present. 06:29 rerun drive r1212w2r (SQ-CBA-01, -02, -03,
+  -09, -15). Slice 1 judged by three scratch-judge agents (s00-s07, s08-s15, s16-s22).
+- 06:36 r1212w2r: SQ-CBA-01, -02, -03, -09, -15 PASS (modset fix confirmed).
+- Slice 1 judged (three scratch-judge agents): PASS 52 of 60 with the CBA reruns. Product FAIL: SQ-BRA-03 (9
+  walkable untiered blocks new since 2026-11-30: creativeengineering insulated_bars, _block, _door, _fence,
+  _fence_gate, pylon_hv, _lv, _mv, powergrid lv_button; `kubejs/exported/surface_audit.json`). Suspect, rerun queued:
+  SQ-PSM-03 (no hostile spawn at all near the birch pillager tower over 10 x 30 s at night; 6 pillagers in
+  r1130pubr2). BF-FIX, rerun queued: SQ-PS15B-02, -05 (`[surface.passthrough]` / `[debug.passthrough]` moved to
+  `creativeelements-common.toml`; toml file and `cdevreload elements` re-pointed, PS15B.qb), SQ-PS15B-23 (heights stale
+  since the Snow S3 deep-pile rules: 5 layers stand at y -59.75, wolves freeze-immune at -59.375; plan_cold_sweat.md
+  6.1). BATCH-FAULT, not simple: SQ-PS15B-10 (snow-layer zombies convert to Frostbitten after 22 s in deep snow,
+  temperature #30 / CS-86: needs `[conversions] powderSnow=false` in the test server or an earlier probe; other
+  zombie-in-snow rows will hit it), SQ-PTH-02 (repeat fault: razor wire lifts z02r out of its cell; product fine).
+  Same cause fixed ahead (run default 11): PTH.qb section preps (lines 197, 1379) re-pointed to the Elements toml
+  for SQ-PTH-25 in slice 2. Other PS15B rows not in any slice yet still name the Compat toml (lines 821-837,
+  1006-1146, 1243-1474: -12, -14, -15, -16, -20, -22, -26, -27): rewrite pass.
+
+#### Slice 1 verdicts
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-AD-00 | PASS | 15 reg lines (ends/hostile/miners/oceanic/oceans delight) all done=1, no grollrecp error in row log |
+| SQ-CAT-06 | PASS | 1 check passed |
+| SQ-CORN-04 | PASS | first zcount corncob 7+3+2=12 (about 10); second zcount corn/seeds/husk, no cob (CN04 no cob by hand or on age 3) |
+| SQ-DDP-01 | PASS | 6 checks passed |
+| SQ-DDP-02 | PASS | 9 foods, one per block: duck_noodles, dragon_meat_stew, chorus_stew, green_tea, cave_soup, cheesy_pasta, grilled_strider, vegan_hamburger, food_plate |
+| SQ-DF-01 | PASS | debug.log: repackedDelightful-3.4.1-ce-19.2-01.jar found valid |
+| SQ-FDB-01 | PASS | toml placeAs=FARMERSDELIGHT, sneakToPlace=false, farmlandBlocks=[rich_soil_farmland, mulch_block] |
+| SQ-FDB-04 | PASS | 4 use SUCCESS, 'leftovers stay' (block kept at 0 servings), 4 gleaming_salad found, bowl dropped, nourishment 2400 14 food; light not readable (CQ) |
+| SQ-FDB-05 | PASS | all expects pass: FD pie at +54; board has no block above; knife gives pie_slice; no toml edit in this row so lanes +56/+58/+60 all stay farmersdelight:pumpkin_pie (live edit not picked up by design) |
+| SQ-FDB-09 | PASS | vegetable_noodles has a mushroom tag (botania mushrooms +24 etc), dog_food a raw-meat tag (+39 ids); salvaging furniture recipes list planks per wood |
+| SQ-FFB-00 | PASS | 3 checks passed |
+| SQ-FGD-00 | PASS | shell: [mob-spawns] 23 of 23 rules matched (none idle); mushroom-spawns 9 modifiers in 9 tags; wild-crops load line present; item_dict check clean. Per-rule names not printed; note wild-crops live check 23 problems = rubber_tree_placement still in biomes (k... |
+| SQ-KT-01 | PASS | 34 [kttest] PASS, 0 FAIL: KT-03a/b, 05a/b/c, 15a-d, 16a/b, 17; oven results KT-01 burn, 04a/b at 3s/16s |
+| SQ-RD-08 | PASS | 10 kills: miners_delight:squid 2+6+2 = 10, no calamari/ink |
+| SQ-VP-04 | PASS | 6 checks passed |
+| SQ-VTD4-03 | PASS | 4 checks passed |
+| SQ-VTD6-01 | PASS | all 12 lines: crop kept on soul soil/rich soul soil/nulch, popped on farmland/grass/nylium; wild same plus nylium kept |
+| SQ-VTD6-02 | PASS | cucumber x1, ghost_pepper x1, zucchini x2 (age 4/5/5), 3 use CONSUME |
+| SQ-CDFW-10 | PASS | shell: tool keys=105 misc keys=227 (baseline unchanged), both dicts loaded, no dict problems |
+| SQ-CDJ-05 / SQ-DDP-01 rerun (I1) | PASS | fresh world: no 'removed id(s) dropped' line; swaps 44 lists, 49 removed ids, 50 merges, 1973 aliases |
+| SQ-DDP-07 | PASS | after takeAll-true sneak: inventory cookie*2, state displaydelight:food_plate[support=false] (plate stays, not air); takeAll false sneak took one (cookie*1) |
+| SQ-BBQ-01 | PASS | 4 checks passed |
+| SQ-PS15B-01 | PASS | plain hp 84 (16); lone web hp 87 (13, ~x0.8); 3 stacked hp 90 (10, x0.62); 3-face web hp 100 (0); bush hp 84 (16 plain); z01u fall 12.37 at y -54.5 then 17.6, never about 1 |
+| SQ-PS15B-02 | BATCH-FAULT | rerun in slice 2: reclassified from FAIL: judge r1212w2 2026-12-12: toml edit and /cdevreload compat target creativecompat-common.toml; [surface.passthrough] moved to creativeelements-common.toml (agent_notes/creative-elements-split.md); BF-FIX applied, rerun queued; /\[zpth... |
+| SQ-PS15B-05 | BATCH-FAULT | rerun in slice 2: reclassified from FAIL: judge r1212w2 2026-12-12: timing toml edit and reload target creativecompat-common.toml, [debug.passthrough] moved to creativeelements-common.toml in the 2026-12-06 split; BF-FIX applied, rerun queued; count /\[passthrough-timing\] s... |
+| SQ-PS15B-10 | BATCH-FAULT | reclassified from FAIL: judge r1212w2 2026-12-12: Frostbitten Backport powder snow conversion (7 s + 15 s) turns the snow-layer zombies into frostbitten before the paced mod probes; not simple (needs [conversions] powderSnow=false before boot or probing the... |
+| SQ-PTH-25c | PASS | 2 checks passed |
+| SQ-BRA-01 | PASS | 2 checks passed |
+| SQ-BRA-03 | FAIL | exit=3, untiered list not empty. Row output is tail -40 so the walkable head is cut; the instance dump (2026-12-05) lists 9 walkable untiered blocks: creativeengineering insulated_bars/block/door/fence/fence_gate, pylon_hv/lv/mv, powergrid lv_button (new si... |
+| SQ-PS15B-13 | PASS | 6 checks passed |
+| SQ-BRA-07 | PASS | 4 checks passed |
+| SQ-FSD-04 | PASS | all 5 placed (Generated structure lines); summed containers match: cacaos chest 1 + pot 1, fishs_stew pot 1 chest 0, ratatouilles chests 4 + pot 1, squids pot 1, shepherd_farms chests 2 + lootr_barrel 4; item frames: cacaos 2, stew 3 (+7 items), squids 7 (+... |
+| SQ-META31-04b | PASS | placed line meteorite_desert_pyramid at chunk [362,-512] and [-1087,225]: desert_pyramid 1/1 plus ae2:meteorite 1/1; second located; no short line for it |
+| SQ-TER-01b | PASS | bootexpect matched 'world load ... 7 sunk', bootreject no 'ancient_crypt ignored'; crypt located at -1568 ~ 928; sunk-vs-floating visual part goes to client tour |
+| SQ-PSM-02 | PASS | locate pillager_tower_siege at 9888 = chunk 618*16; anchor part boxed 'meta_tower_siege (part box towers)', trebuchet part twice 'part box vehicles' (only one outworks part placed); no camp part, camps half untested (not a FAIL) |
+| SQ-PSM-03 | FAIL | rerun in slice 2: count /PSM03 pillager in the tower/ = 0, wanted >= 3; open look 1: biome monsters (zombie/skeleton/creeper Pos lines) only outside the tower walls; mobcap shows the monster cap 70 at level 0; the tower base y is the ground 30 blocks east of the locate point |
+| SQ-PST-12 | PASS | grassOffPenalty=0.5; both pads 0 blocks away; PST12S ratio 0.99, PST12W 0.96 (0.6-1.6) exit 0; plains spring mean 313 so ticks ran |
+| SQ-PS15-21 | PASS | stacks A-C snow[layers=8] at gametime 943-1024 and 6224-6305 (about 4.4 min); stack D (salt) is air at 6345 |
+| SQ-PTH-02 | BATCH-FAULT | reclassified from FAIL: judge r1212w2 2026-12-12: z02r read 'mod=none' (hp 974, y -58.999, ground=false): razor wire hits lift it out of its cell again despite knockback_resistance 1 (BF-FIX r1130pubr2); product ok: q02m/q02w walker steps 0.115-0.147 in web... |
+| SQ-PS15B-23 | BATCH-FAULT | rerun in slice 2: reclassified from FAIL: judge r1212w2 2026-12-12: expectations stale since Snow S3 deep piles (plan_cold_sweat.md 6.1: 5 layers -> stand height 2 layers = y -59.75, not -60; wolf is freeze-immune so stands on top -59.375); all ten mobs present; expects set... |
+| SQ-CBA-15 | PASS | 8 checks passed |
+| SQ-SALT2-06 | PASS | shell: creativedelight-common.toml SaltBlockMeltingEnabled = false; ow_ice_water, ow_snow_air, ow_salt_kept, n_ice_air, n_snow_air all matched |
+| SQ-VP-06 (rerun) | PASS | be lines name vintagedelight:pepper_jam and relish after the bottle try (bottle use PASS, jar kept); each empty_mason_jar use ends with pepper_jam_jar / relish_jar in main (CONSUME) |
+| SQ-CBB-10 | PASS | 5 checks passed |
+| SQ-CBB-12 | PASS | 4 checks passed |
+| SQ-CMV-01 | PASS | 3 checks passed |
+| SQ-MG-22 | PASS | coffee bush lower+upper became air after 1 block tick (changed=2); wheat age=3 untouched; items none (young bush) |
+| SQ-FFB-02 | PASS | rdetail creativedelight:baking/sponge_cake: pie_crust, sponge, prismarine_shard, sugar/powdered_sugar/honey_bottle (+1) and sugar sweeteners, tool pie_tin |
+| SQ-PS-06 | PASS | 4 checks passed |
+| SQ-ENM-01 | PASS | 7 checks passed |
+| SQ-ENM-03 | PASS | chorus flame ages 1,2 (mean 1.5) after 60 rounds; void pepper block survives on end_stone (n=1; no spread, survival is the writeup criterion); stew end result=minecraft:air; crushed void pepper: farmersdelight cutting (knives), create milling, S&D cutting,... |
+| SQ-ENM-04b | PASS | members.endersadditions=false + reload: uses voidpepper alone=0, makes crushed_voidpepper n=0 and amberveil_stew n=0, recipes voidpepper n=0 (before: 4 recipes, alone=4); true restores |
+| SQ-ENM-05b | PASS | 5 checks passed |
+| SQ-GLD-05 | PASS | 6 checks passed |
+| SQ-GLD-11 | PASS | bread and carrot sequenced assembly: start golden form, step0 deploy gold_ingot/rose_gold_ingot, step1 fill create_enchantment_industry:experience@125mB, step2 press; outputs goldenfood:enchanted_golden_bread/carrot |
+| SQ-PF16-01 | PASS | 1 check passed |
+| SQ-CBA-01 | PASS | 2 checks passed |
+| SQ-CBA-02 | PASS | 1 check passed |
+| SQ-CBA-03 | PASS | 8 checks passed |
+| SQ-CBA-09 | PASS | 7 checks passed |
+
+Counts: PASS 53, BATCH-FAULT 5, FAIL 2 (60 ids; long evidence cut, full text in `perf/runs/r1212w2/` and `perf/runs/r1212w2r/` verdicts).
+
+### Slice 2
+
+Next 60 oldest (`perf/runs/r1212w3/plan.json`, 1 never run, last verdicts up to 2026-12-02 08:38) plus the 4 slice-1
+reruns. Prescreen 85 likely -> 3 (SQ-CWG-08 markers from SQ-CWG-08a, brought along by qneeds): helper agent re-pointed
+SQ-SRM-01, -08, -10, -11 `@@code` to Creative Elements (and SQ-SRM-01's bootreject to `creative(compat|elements)`),
+SQ-SPF-02 spawns its own bot, SQ-NM-01 forceloads its own chunk. The SRM sections' `@@jars` still name creativecompat
+(left, as for MELT.qb).
+
+- 06:36 drive r1212w3 started: 34 steps, 71 rows. qclean --old freed 2.0 GB (19.3 -> 21.2 GB).

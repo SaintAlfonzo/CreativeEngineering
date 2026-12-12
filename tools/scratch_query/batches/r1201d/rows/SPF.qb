@@ -79,6 +79,9 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass merged-away id becomes its survivor in the inventory; no recipe outputs a removed item; the merge rewrite stamp present (runs at most once per save)
 @fails `swap/ItemMerges` or `removed_item_tags.js` not reached; Forge remap uses STAGING (memory forge-missing-mappings-staging)
 @from batches/r1106spf/b1.qb
+# r1212w3 prescreen: the row stands alone; spawn its own bot when SQ-SPF-00 did not run this boot (as SQ-SPF-12 does)
+> execute unless entity qa run pbot spawn qa -20 -60 -24 minecraft:overworld survival
+sleep 3
 > clear qa
 > give qa farmersrespite:coffee_beans 3
 sleep 1
