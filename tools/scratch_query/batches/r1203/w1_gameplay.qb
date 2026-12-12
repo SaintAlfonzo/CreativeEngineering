@@ -774,8 +774,8 @@ sleep 15
 > data get entity @e[tag=cl24a,limit=1] Pos
 > data get entity @e[tag=cl24b,limit=1] Pos
 > kill @e[type=minecraft:cow,x=3243,y=-60,z=3242,distance=..12]
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers snowMobClimb false
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers snowMobClimb false
+> cdevreload elements
 sleep 3
 > fill 3239 -60 3239 3247 -58 3241 minecraft:glass
 > fill 3240 -60 3240 3246 -58 3240 minecraft:air
@@ -785,8 +785,8 @@ sleep 3
 sleep 15
 > execute if entity @e[tag=cl24c,x=3244,y=-59.1,z=3238,dx=3,dy=3,dz=10] run say CL off_out
 > data get entity @e[tag=cl24c,limit=1] Pos
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers snowMobClimb true
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers snowMobClimb true
+> cdevreload elements
 expect CL on_stone
 expect CL on_snow
 reject CL off_out

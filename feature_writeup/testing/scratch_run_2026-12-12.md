@@ -355,3 +355,94 @@ loaded chunk). IP.qb lines 591-610 (portal heartbeat keys) still edit `creativec
 lives: correct.
 
 - 09:30 drive r1212w4 started while slice 2 is judged.
+- 12:59 drive r1212w4 finished 29/29 (raw: PASS 12, FAIL 3, HARNESS 1, LOOK 44); three scratch-judge agents (s00-s09,
+  s10-s19, s20-s28).
+
+- 13:15 slice 3 judged (60 rows): PASS 50, FAIL 4, BATCH-FAULT 3 (rerun queued, `perf/runs/r1212w4/rerun.txt`), OWNER
+  2 (SQ-TER-02, SQ-EF-05: client looks, no shots), INCONCLUSIVE 1 (SQ-WGE-06d, piece-list compare not automated).
+  FAIL: SQ-HCS-03 (bee nests in about 1 in 16 forest chunks, docs 1 in 6; 1 in 10 on 2026-12-03; one nest at depth 8;
+  owner question: doc rate or placement?), SQ-FGD-12m (huge Fungi forms in 37 of 400 chunks, writeup 1 in 3 inky / 1
+  in 4 morel; 39 of 400 on 2026-12-03; owner question: are the writeup rates intended?), SQ-TER-04 (ruin_cluster: no
+  satellite fitted, structures/terrain #1, same since 2026-12-02), SQ-WGE-00 (`configs_edited/root_config/
+  creativeworldgen-common.toml` lacks the `[worldgen.snow_drifts]` section of the live toml: the 2026-12-06 snow drift
+  change was not backed up; plus 5 bullet-length warnings in unreleased.md). BF-FIX: SQ-FGD-15c (mooshroom sample 18 <
+  20 -> 30 rounds, FGD.qb), SQ-PF16-02 (one cow missed the whistle; 3 cows, any within 4 counts, PF16.qb; cause
+  unproven), SQ-WGE-00b (`--check` no longer prints group members -> read structure_groups.json, WGE.qb). A judge's
+  `gen_structure_groups.py --check` rewrote `kubejs/generation_scripts/worldgen/structure_group_estimates.md` (already
+  modified in the tree; not committed by this run).
+
+#### Slice 3 verdicts
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-CDJ-05 / SQ-DDP-01 rerun (I1) | PASS | fresh world: '[swaps] 44 list file(s): ... 49 removed id(s) ...' logged, no 'removed id(s) dropped' line (expected on a fresh world), no Unidentified mapping; the Boot 0 world half (SQ-CDJ-11 world) not available here |
+| SQ-VTD8-02 (new, I2) | PASS | PASS: (b) inv: slot0 4 cloves + slot1 honey; slots 0-1 2+2 cloves + slot2 honey; nothing in slot 7 after 1300 ticks; PASS: (c) slot 7 fermented_garlic_honey x3, slot 9 glass_bottle x64; items near the jar glass_bottle total 3 (2 stacks), none doubled |
+| SQ-TER-01 | PASS | world load: 109 structures tagged, modes {NONE=6, SOFT=96}, 99 trimmed, 1 air-trimmed, 7 sunk starts; identical to the 2026-11-01 PASS (109/99/1/7); no 'ignored' warning (bootreject ok) |
+| SQ-TER-02 | OWNER | row is @owner true (visual pad/notch/plinth look); structures placed with no 'failed to place' line, no shots taken |
+| SQ-TER-04 | FAIL | /(?i)failed to place/ matched: [12Dec2026 09:31:26.688] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Failed to place structure; OWNER: visual look not judgeable; known product FAIL structures/terrain #1: ruin_cluster 'not placed, no satelli... |
+| SQ-WGE-00 (all) | FAIL | shell exit 1: 641,698d640 < 	#Snow drifts: deep patches of snow layers in snowy biomes (wide snowfields in open snow, small patches and < 	#shallow buried balls in snowy forests, buried balls and mounds with a pock; merge harness ALL PASS, groups check no w... |
+| SQ-WGE-00b (step 3 to 5, all) | BATCH-FAULT | rerun queued: swaps 1514/117, 0 worldgen problems, moobloom OK; `--check` no longer prints group members, judge reads structure_groups.json |
+| SQ-WGE-06a (B1) | PASS | 4 checks passed |
+| SQ-WGE-06c (B1) | PASS | 11 checks passed |
+| SQ-WGE-01a (A1) | PASS | biome_config.json: shadowlands multiplier 0.75, result_pct 14.155; crystal_peaks multiplier 3; void_barrens multiplier 2 |
+| SQ-WGE-02a (A2) | PASS | CWGConfig.java:990 defineInRange searchTimeoutSeconds default 120; toml line 606 = 120 (delete-and-reboot half optional, not run) |
+| SQ-WGE-02b (A2) | PASS | three fortified locates answered (camps 1823 and 3019 blocks, ruins 5511 blocks); no timeout line, no 300 s |
+| SQ-WGE-02c (A2) | PASS | [locate] minecraft:mansion: not found (timed out after 5 s) after 1 misses, 1 loads, 299 candidates, 5031 ms; fortified_ruins timed out the same way (103 candidates, 5117 ms); no Can't keep up / ticks behind line |
+| SQ-WGE-03a (A3) | PASS | undead_castle True for land/plains and land/taiga, False for land/highlands; toml line 367 overrides = ["eugene:undead_castle=24,800,400"] |
+| SQ-WGE-04a (A4) | PASS | 8 'weight x3 by hand' strings; weights and estimates in structure_group_estimates.md match the look list exactly (acacia 30/115, birch 24/169, cherry 51/137, desert 3/355, end 3/232, jungle 30/91, mangrove 15/765, oak 15/190) |
+| SQ-WGE-05a (A5) | PASS | toml frequency 60, forceSpawnInVillages true; 0 waystones over 256 chunks (<= 4, same as the earlier PASS; about 1.4 % by chance), skipped_columns 0 |
+| SQ-WGE-06d (B1) | INCONCLUSIVE | village (2000 1856) and outpost (-1408 -3920) coordinates identical after the restart, no 'Element ... is not valid'; the piece-list compare of five fresh layouts is not automated by the row, not done |
+| SQ-WGE-16 (N9) | PASS | 1 check passed |
+| SQ-AR-01 | PASS | rdetail: 9 blueprint recipes listed (spectral, split x2, dropper, observer, piston, note block, jukebox, thunder); every ingredients= entry NxINGREDIENT, none repeated |
+| SQ-EN-25 | PASS | rdetail: oak log -> 6 oak planks, crimson stem -> 6 crimson planks, ancient planks -> 2 slabs, twisted planks -> button, oak planks -> 2 oak vertical slabs; 20 checks ok; IE sawmill secondary fields not printed by any verb (outside the row) |
+| SQ-PF16-02 | BATCH-FAULT | rerun queued: one cow missed the whistle in a single-cow sample (sheep came); row now summons 3 cows, any within 4 counts; cause unproven |
+| SQ-PF16-03 | PASS | 6 Pos reads: 1-2 differ (1503.89,21.07,1496.50 -> 1504.58,20,1500.34), 3-4 equal (qa 128 above), 5-6 differ (1499.21,24.01,1498.88 -> 1504.49,24.12,1503.83) |
+| SQ-CDF-06 | PASS | rdetail baking/carrot_cake part=fields value=tool:creativedelight:cake_pan; the id-filter expect matched |
+| SQ-FDB-06 | PASS | golems at x 54.5 and 57.5, y -60, z -15.5 (one over each soil); rich soil farmland kept, control farmland became dirt (zcount: rich_soil_farmland=1, dirt=1) |
+| SQ-FGD-01 | PASS | fgdtest done all: 136 pass, 0 fail (no FAIL line, truffle pie oven recipe PASS) |
+| SQ-FGD-10 | PASS | SQ-FGD-01 log stomach part: no FAIL line; run total 136 pass, 0 fail |
+| SQ-MDP-06 | PASS | pot slot 4: takoyaki, bat_soup, insect_stew, brewinandchewin:creamy_onion_soup, beef_stew x1, bone_broth x2 (pack recipe bone_to_2_bone_broth); takoyaki cooked from the calamari/dough/onion inputs |
+| SQ-VTD4-04 | PASS | jar A: chest under the hopper holds fermented_garlic_honey + glass_bottle (hopper empty); jar B broken with both in slots 7/9: drops glass_bottle, fermented_garlic_honey and the jar item (items stacks=3) |
+| SQ-SPF-73 | PASS | two plains boxes summed: grass 2395 (generated), wild_cabbages 4 (>0); wild carrots, onions, potatoes 0 (census compare not done here) |
+| SQ-SPF-40 | PASS | log: SPF40 crying (31 -61 70 crying obsidian); 'Portal Generation Attempted minecraft:overworld 36 -60 70' for the Flint and Terrasteel frame (Immersive Portals: no nether_portal block, as the row notes); recipes creativemagic n=23 incl. flint_to_flint_and_... |
+| SQ-SPF-52 | PASS | curios replace feet 0 qa ok; qa curios data holds creativeequipment:red_stepstool (expect matched); step-up packet left to CQ-SPF-02 |
+| SQ-VDF-04 | PASS | grid row 2 onion-free: dough, tomato_sauce, dough; sequenced assembly start = create:dough/sweet_potato_dough/oat_dough/+1 (forge:dough n=4); boat and bowl assemblies start on veggiesdelight:roasted_zucchini |
+| SQ-FGD-12m | FAIL | huge forms in 37 of 400 chunks (morel 874 blocks, inky 300) against 1 in 3 inky and 1 in 4 morel; same as 2026-12-03 (39 of 400); singles (inky 51, morel 84) and colonies (95 of 95 next to dirt-like) fine; mycelium surface 224 of 400 chunks |
+| SQ-FGD-15c | BATCH-FAULT | rerun queued: mooshroom sample 18 under the 20 minimum (brown 4 of 18 = 22 %, inside 10 to 40); sample raised to 30 rounds |
+| SQ-HH-304 | PASS | hops_vine 0 3 skipped 0 0: sum 3 >= 1 |
+| SQ-TIE-01 | PASS | built differs in 0 structures vs baseline; seconds 439 vs 448 (424 record), falseNegatives 0 vs 0 |
+| SQ-GFB-01 | PASS | 2 checks passed |
+| SQ-PSW-05 (ST-335) | PASS | 4 checks passed |
+| SQ-EF-05 | LOOK | open look 1: crypt: ground ring at the entrance roof, no pit, rooms open (screenshots in the client block at the logged positions); record how the seabed ruins sit for brief #3 (ST-238) |
+| SQ-META31-05 | PASS | [meta-structures] desert_temple_ruins at chunk [-281,-89]: anchor betterdeserttemples at -4496 120 -1424 + 3/3 small ruins at 50 to 75 blocks (badlands_structures x2, desert_structures), none on the anchor; jungle meta fitted 4/4 (judged by locate: found at... |
+| SQ-META31-07 | PASS | wagon at -2003 72/78 1094: no box (witch_coven referenced, vanilla list), hut at -2013 84 1140: box witch_huts_full part swamp_hut -> witch 1; hut 24 and wagon 26 from the coven (ST-317 met, no spec conflict this boot) |
+| SQ-SB-04 | PASS | 36 box lines name meta_tower_siege: anchor tower (towns_and_towers:pillager_outpost_forest, part box towers) and siege spot (illager_siege_weapons:catapult, part box vehicles); natspawn pillager 1492, vindicator 108, witch 33 |
+| SQ-SB-05 | PASS | camp part (pillager_outpost_wooded_badlands) box meta_camps -> pillager/vindicator/witch/evoker; no box line with a philipsruins part (reject passed); natspawn evoker 3, pillager 355 |
+| SQ-SB-06 | PASS | server half: box evoker ForgeData has box_spawn, no totem dropped (reject passed); control unmarked evoker dropped a totem (sb06-control-dropped-totem); mansion half stays client |
+| SQ-MDL-02 | PASS | 27 checks passed |
+| SQ-MDL-03 | PASS | 21 checks passed |
+| SQ-MDL-04 | PASS | 33 checks passed |
+| SQ-MDL-05 | PASS | squid 197 (170..230), glow squid 16 (10..35); listed drops sum 4172 incl. 213 squid (about 3960 fish/junk/treasure, 4000 rolls) |
+| SQ-HCS-03 | FAIL | forest 10/123 chunks with a nest (0.08), old growth birch 1/51, birch 1/18: 12/192 about 1 in 16, below 0.1 to 0.25 (1 in 6); 13 nests all with leaves neighbor, but by_depth 0=12, 8=1 (one buried). Same low rate as r1203 (about 1 in 10): rate vs docs questi... |
+| SQ-FF-26 | PASS | 19 checks passed |
+| SQ-FTH-59 | PASS | 15 kill lines all killed=20; RECORD Herpad (scp_6108) flesh 154 plain / 225 Looting III / 215 Despoil III (doc about 160 / 280 / 280; 12-Dec-03 158/230/201) |
+| SQ-PF-01 | PASS | recorded list full; not recorded names only deep launch-switch events; hooks line not-run list has no entity tick, random tick or AI goals |
+| SQ-PF-02 | PASS | report perf/reports/server-20261212-115858-smoke.md: iron_golem 0.7/tick (24.1 ms longest), hopper block entity, per-dimension rows (minecraft:overworld), KubeJS handlers creativecommon:kubejs/...:49 |
+| SQ-FN-02 | PASS | first river cell read terralith:gravel_beach (bad cell, 0 eggs), river2 cell read minecraft:river: salmon_eggs 70 kelp / 147 sea grass; shrimp warm kelp 73, lukewarm 59, ocean 78, cold 0, river 0; coral 48-79 only warm/lukewarm; nautilus 7-13 and heart 0-3... |
+| SQ-FN-03 | PASS | junk 20, 12, 20, 15 of 400 rolls; river sea grass salmon_eggs 116, river kelp 49; ocean shrimp 151 and 69 |
+| SQ-RD-26 | PASS | 15 checks passed |
+| SQ-PG-01b | PASS | 7 checks passed |
+| SQ-CM-09 | PASS | reg line names delightful:cantaloupe (Mini Cantaloupe, not hamimelon); count block=delightful:cantaloupe n=38 on sand 38 skipped_columns=0 |
+| SQ-WCD-04 | PASS | census: farmersdelight:wild_cabbages 18 in 3 chunks (radius 400 world) |
+| SQ-HOP-06 | PASS | 23 checks passed |
+
+Counts: PASS 50, FAIL 4, BATCH-FAULT 3 (rerun queued), OWNER 1, INCONCLUSIVE 1, LOOK 1 (60 ids).
+
+### Slice 4
+
+Next 60 oldest (`perf/runs/r1212w5/plan.json`, 1 never run, last verdicts up to 2026-12-04 19:30; 26 steps). Prescreen
+0 likely. Moved-key check (rows that edit `creativecompat-common.toml`): SQ-PS15B-24's `snowMobClimb` toml and reload
+lines re-pointed to `creativeelements-common.toml` / `cdevreload elements` (w1_gameplay.qb 777-789, same cause as
+SQ-PS15B-02, -05); the section's `golems cooldown` prep stays on the Compat toml, where `[golems]` still lives.
+
+- 13:00 drive r1212w5 started (26 steps, 60 rows) while slice 3 is judged.

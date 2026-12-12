@@ -75,7 +75,7 @@ pace 0.3
 > execute in zztest:mushroom run forceload add 1692 1492 1708 1508
 > pbot spawn natmf 1700 120 1500 zztest:mushroom creative
 sleep 60
-repeat 20
+repeat 30
 > cdevtest tickwarp 1200
 waitlog verb=tickwarp end=done ticks=1200 120
 > execute in zztest:mushroom positioned 1700 80 1500 as @e[type=minecraft:mooshroom,distance=..170,nbt={Type:"red"}] run say FGD15n MF red

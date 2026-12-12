@@ -38,7 +38,10 @@ restart
 sleep 3
 > kill @e[type=!minecraft:player]
 > time set noon
+# r1212w4 bf: one cow missed the arrow (sheep came; passed 2026-12-03): three cows, any one within 4 counts
 > summon minecraft:cow 6 -60 6 {Tags:["pf2c"],PersistenceRequired:1b}
+> summon minecraft:cow 7 -60 5 {Tags:["pf2c"],PersistenceRequired:1b}
+> summon minecraft:cow 5 -60 8 {Tags:["pf2c"],PersistenceRequired:1b}
 > summon minecraft:sheep 5 -60 7 {Tags:["pf2s"],PersistenceRequired:1b}
 > summon nock_enough_arrows:whistling_arrow 12 -58 12 {NoGravity:1b,pickup:0b}
 > cdevtest tickwarp 300

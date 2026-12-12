@@ -482,7 +482,9 @@ do {"player_pos": true, "expect": "dim minecraft:overworld"}
 @reviewed 2026-11-16
 shell cd $INST && python3 tools/gen_nether_swaps.py 2>&1 | tail -6
 shell cd $INST && python3 tools/check_worldgen_json.py 2>&1 | tail -6
-shell cd $INST && python3 tools/gen_structure_groups.py --check 2>&1 | grep -nE "waystone_ruins|WARN|warn" | head -12
+# r1212w4 bf: --check no longer prints the group members, only warnings; the ruins entry is read from structure_groups.json
+shell cd $INST && python3 tools/gen_structure_groups.py --check 2>&1 | grep -nE "WARN|warn" | head -12; true
+shell cd $INST && python3 -I -c "import json;e=json.load(open('kubejs/generation_scripts/worldgen/structure_groups.json'))['groups']['ruins']['structures']['creativeworldgen:meta/waystone_ruins'];print('waystone_ruins in ruins weight',e['weight'])"
 shell cd $INST && python3 tools/check_moobloom_data.py 2>&1 | tail -6
 shell cd $INST && node --check kubejs/data/creativeworldgen/kubejs/mobs/end_divers.js && echo END_DIVERS_PARSES
 look rows/<ID>.shell.txt: 1514 swaps in 117 templates (more is fine when later rules were added; fewer = a rule's `to` id or KEEP property); 0 worldgen problems; `creativeworldgen:meta/waystone_ruins` in `ruins` at weight 1, no new warning; moobloom check OK with 38 spawn rules; END_DIVERS_PARSES
