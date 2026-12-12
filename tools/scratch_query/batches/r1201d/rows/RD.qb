@@ -1963,9 +1963,12 @@ look the scan time (log timestamps between the command and `Scan complete`) and 
 @fails no names: is `SpecialSpawn` fired for CHUNK_GENERATION (breakpoint/log in `onSpecialSpawn`); mark 1b left: `EntityJoinLevelEvent` not reached for worldgen entities
 @from batches/r1106spf/b2.qb
 @code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen kubejs/data/creativedelight/worldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/data/minecraft/worldgen kubejs/generation_scripts/worldgen
+# r1212w3 prescreen: own forceload of the locate origin so the row stands alone (else qneeds pulls in SQ-FN-03 for it)
+> forceload add 3000 3000
 > execute positioned 3000 70 3000 run locate biome minecraft:plains
 waitlog nearest minecraft:plains is at 300
 capture PL is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload remove 3000 3000
 # the bot qa is spawned here (r1130w2 s102: no bot in the boot, every tp qa said No entity was found; judge r2-12, 2026-12-01)
 > execute unless entity qa run pbot spawn qa {PL1} 150 {PL3} minecraft:overworld survival
 sleep 5
