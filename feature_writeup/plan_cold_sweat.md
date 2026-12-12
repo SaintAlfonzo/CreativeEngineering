@@ -1114,7 +1114,13 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
 - Ruling CS-176 (owner, 2026-12-12): the agent's villager clothing rates and places as built (cold pool: set 60%,
   goat fur 20%, slot extras 30%; sun hats 5% each; roadrunner, emu 10%; flower crowns 3%; first-job gear per
   `MobRules.JOB_GEAR`), plus: the Wardrobe chiton is warm-weather clothing (tagged warm; hot-side villagers wear it in
-  the chest slot 15%); nitwits get a flower crown on their first job 25%. Divine recipe shapes wait for the ingredient pick
+  the chest slot 15%); nitwits get a flower crown on their first job 25%.
+- Ruling CS-177 to CS-179, CS-181 (owner, 2026-12-12): robe and Divine magic resistance pieces combine one after another
+  (full robes 48%, full Divine 68%); mobs in a full Divine set deflect too; robes take leather's defense and
+  durability, Divine iron's (row `temperature #92`). Zombies and skeletons may pick up and wear any villager clothes
+  and armor, and fresh ones get their own clothing pool: fewer armor pieces, more cosmetics, cosmetics drop often
+  (row `temperature #97`; agent rates: hat 25%, chest cosmetic 12%, armor piece 5% a slot, cosmetic drop 25%; overworld
+  zombie, husk, drowned, zombie villager, skeleton, stray). Divine recipe shapes wait for the ingredient pick
   ([divine_ingredients.png](cold_sweat/cs121/divine_ingredients.png)).
 
 ### 11.5 Freezing water (CS-79 to CS-82)

@@ -178,6 +178,7 @@ public class CreativeElements {
 		// families, slimes, creepers, bugs; mixins MobJumpMixin, CreeperKnockbackMixin, SkeletonAimMixin.
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onLivingTick);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onBaby);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.UndeadClothes::onJoin);
 		// 5% of natural strays hold the pack icicle instead of a bow (CS-82, temperature #85)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.StrayIcicles::onCheckSpawn);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.StrayIcicles::onJoin);

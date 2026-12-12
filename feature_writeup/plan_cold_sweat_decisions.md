@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-12: CS-176 (villager clothing pool rates) answered, a ruling in plan 11.4; CS-177 to CS-181 open (robe stacking, mob deflect, mob pickup, belt, defense audit). Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update, CS-161 to CS-162 of `mod-integration #163` (plan section 12), CS-163 to CS-170 of the r1211w2b fix pass (owner questions from scratch results, and three fix defaults). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-12: CS-176 (villager clothing pool rates) answered, a ruling in plan 11.4; CS-177 to CS-179, CS-181 answered 2026-12-12 (plan 11.4); CS-180 (fletcher's belt) open, render [belts.png](cold_sweat/cs121/belts.png). Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update, CS-161 to CS-162 of `mod-integration #163` (plan section 12), CS-163 to CS-170 of the r1211w2b fix pass (owner questions from scratch results, and three fix defaults). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -540,32 +540,9 @@ keeps the spring half (snow at y300, none at y260). Readouts in rain read lower 
 - b: make plains winter snow start higher (a product change to the region numbers)
 - Answer:
 
-CS-177. **Robe and Divine magic resistance stacking (agent default 2026-12-12, built, unconfirmed; row `temperature #92`).**
-Pieces stack one after another, the way Immersive Armors stacks its own effects: full robes cut 48%, full Divine 68%.
-- a: one after another, as built (rec)
-- b: added: full robes 60%, full Divine 100% (immune to magic damage)
-- Answer:
-
-CS-178. **Mobs in a full Divine set deflect hits (agent default 2026-12-12, built, unconfirmed; row `temperature #92`).**
-The set is now read from the worn slots; Immersive Armors' own tag only ever worked for players.
-- a: mobs deflect too, as built (rec)
-- b: players only
-- Answer:
-
-CS-179. **Loot-picking mobs wear aprons and the chiton (agent default 2026-12-12, built, unconfirmed; row `temperature #101`).**
-Zombies and other mobs that pick up items can now put them on as chest armor.
-- a: allowed, as built (rec)
-- b: villagers and players only
-- Answer:
-
 CS-180. **The fletcher's belt (row `temperature #101`).** Wardrobe 1.0.3 registers no fletcher's belt item; the jar
-only holds a leftover model and its icon art. Fletchers' belt roll (20%) does nothing today.
+only holds a leftover model and its icon art. The fletchers' belt roll (20%) does nothing today. Every belt in the
+pack side by side: [belts.png](cold_sweat/cs121/belts.png).
 - a: drop the belt from the villager pool (rec)
 - b: add the item in a pack namespace, icon copied from Wardrobe's art (no worn model; that needs a renderer)
-- Answer:
-
-CS-181. **Physical defense audit of robes and Divine (row `temperature #92`).** The 2026-12-12 ruling kept protection
-values as they are, so the audit part of the row is unaddressed.
-- a: close it: protection stays 2/3/2/1 and 3/7/5/3 (rec)
-- b: split it into its own row
 - Answer:

@@ -24,13 +24,16 @@ public final class RobeNumbers {
 	/** Vanilla durability multipliers: leather 5, iron 15 (ArmorMaterials). */
 	public static final int LEATHER_DURABILITY = 5;
 	public static final int IRON_DURABILITY = 15;
+	/** Vanilla defense per slot (feet, legs, chest, head): leather 1/2/3/1, iron 2/5/6/2 (ArmorMaterials). */
+	public static final int[] LEATHER_DEFENSE = {1, 2, 3, 1};
+	public static final int[] IRON_DEFENSE = {2, 5, 6, 2};
 	/** Gold armor's enchantability, the highest of vanilla armor. */
 	public static final int GOLD_ENCHANTABILITY = 25;
 
 	/** One set's numbers, keyed by the Immersive Armors material name. */
 	public enum Set {
-		ROBE("robe", 0.15F, 0.10F, 2, LEATHER_DURABILITY, GOLD_ENCHANTABILITY, 0),
-		DIVINE("divine", 0.25F, 0.15F, 4, IRON_DURABILITY, GOLD_ENCHANTABILITY * 2, 600);
+		ROBE("robe", 0.15F, 0.10F, 2, LEATHER_DURABILITY, LEATHER_DEFENSE, GOLD_ENCHANTABILITY, 0),
+		DIVINE("divine", 0.25F, 0.15F, 4, IRON_DURABILITY, IRON_DEFENSE, GOLD_ENCHANTABILITY * 2, 600);
 
 		/** ExtendedArmorMaterial#getName(). */
 		public final String material;
@@ -42,13 +45,16 @@ public final class RobeNumbers {
 		public final int smiteLevels;
 		/** Durability multiplier (Immersive Armors: robe 14, Divine 18). */
 		public final int durabilityMultiplier;
+		/** Defense per slot index, feet to head (Immersive Armors: robe 1/2/3/2 by its order, Divine 3/5/7/3). */
+		public final int[] defense;
 		/** Enchantability (Immersive Armors: robe 50, Divine 30). */
 		public final int enchantability;
 		/** Ticks between deflected hits, 0 for none (Immersive Armors' Divine: 1200). */
 		public final long deflectCooldownTicks;
 
 		Set(String material, float magicPerPiece, float undeadPerPiece, int smiteLevels, int durabilityMultiplier,
-				int enchantability, long deflectCooldownTicks) {
+				int[] defense, int enchantability, long deflectCooldownTicks) {
+			this.defense = defense;
 			this.material = material;
 			this.magicPerPiece = magicPerPiece;
 			this.undeadPerPiece = undeadPerPiece;

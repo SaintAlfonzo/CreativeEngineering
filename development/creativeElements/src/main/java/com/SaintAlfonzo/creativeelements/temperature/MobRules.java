@@ -421,6 +421,42 @@ public final class MobRules {
 		return "leather";
 	}
 
+	// ── zombie and skeleton clothes (row temperature #97) ──
+
+	/**
+	 * Fresh zombies and skeletons: a cosmetic hat, a cosmetic chest piece, and per empty slot a clothing armor piece
+	 * (rarer than on villagers); cosmetics drop often, armor pieces at the vanilla rate.
+	 */
+	public static final double UNDEAD_HAT = 0.25, UNDEAD_CHEST = 0.12, UNDEAD_ARMOR = 0.05, UNDEAD_COSMETIC_DROP = 0.25;
+	/** Hats any undead may wear, outside the cold and hot pools. */
+	public static final String[] UNDEAD_HATS = {"wardrobe:farmers_hat_helmet", "wardrobe:fletchers_hat_helmet",
+			"wardrobe:hat_helmet", "wardrobe:newsboy_cap_helmet", "wardrobe:leather_top_hat_helmet", ANY_FLOWER_CROWN};
+	public static final String[] COLD_HATS = {"wardrobe:fox_hat_helmet", "wardrobe:snow_fox_hat_helmet",
+			"alexsmobs:frontier_cap", "wardrobe:snowy_hood_covered_helmet"};
+	public static final String[] APRONS = {"wardrobe:leather_apron", "wardrobe:fishing_apron", "wardrobe:brewing_apron"};
+
+	/** The cosmetic hat for an undead: cold hats in cold climates, sun hats in dry ones (half the time), else any hat. */
+	public static String undeadHat(boolean cold, boolean dry, double r1, double r2) {
+		String[] pool = cold ? COLD_HATS : dry && r1 < 0.5 ? SUN_HATS : UNDEAD_HATS;
+		return pool[(int) Math.min(pool.length - 1, r2 * pool.length)];
+	}
+
+	/** The cosmetic chest piece: the wool vest in the cold, the chiton or an apron in hot climates, else an apron. */
+	public static String undeadChest(boolean cold, boolean hot, double r1, double r2) {
+		if (cold) return "wardrobe:wool_vest_chestplate";
+		if (hot && r1 < 0.5) return "wardrobe:chiton";
+		return APRONS[(int) Math.min(APRONS.length - 1, r2 * APRONS.length)];
+	}
+
+	/** Zombie-type and skeleton-type mobs that get clothes (not the Nether ones). */
+	public static boolean undeadDresses(String entityId) {
+		return switch (entityId) {
+			case "minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:zombie_villager",
+					"minecraft:skeleton", "minecraft:stray" -> true;
+			default -> false;
+		};
+	}
+
 	/** One job-gear roll: the item goes in the slot with this chance, if the slot is empty or holds leather. */
 	public record Pick(String slot, String item, double chance) {}
 

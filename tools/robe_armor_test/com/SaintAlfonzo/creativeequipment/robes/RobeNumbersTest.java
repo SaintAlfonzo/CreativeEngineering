@@ -26,6 +26,7 @@ public class RobeNumbersTest {
 		check(Set.ROBE.smiteLevels == 2 && Set.DIVINE.smiteLevels == 4, "set Smite: robe II, Divine IV");
 		check(Set.ROBE.enchantability == 25 && Set.DIVINE.enchantability == 50, "enchantability: robe 25 (gold), Divine 50");
 		check(Set.ROBE.durabilityMultiplier == 5 && Set.DIVINE.durabilityMultiplier == 15, "durability: robe leather (5), Divine iron (15)");
+		check(java.util.Arrays.equals(Set.ROBE.defense, new int[] {1, 2, 3, 1}) && java.util.Arrays.equals(Set.DIVINE.defense, new int[] {2, 5, 6, 2}), "defense: robe leather (1/2/3/1), Divine iron (2/5/6/2), feet to head");
 		check(Set.DIVINE.deflectCooldownTicks == 600 && Set.ROBE.deflectCooldownTicks == 0, "deflect: Divine every 30 s, robe none");
 		check(Set.of("robe") == Set.ROBE && Set.of("divine") == Set.DIVINE && Set.of("slime") == null && Set.of(null) == null,
 				"material lookup");

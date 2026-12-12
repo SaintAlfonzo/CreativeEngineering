@@ -345,6 +345,13 @@ public final class MobRulesTest {
 		near("divine: boots 5%", 0.05, MobRules.divineChance("boots"));
 		eq("job gear: fletcher belt in legs", "legs", MobRules.jobGear("fletcher").get(1).slot());
 		eq("job gear: nitwit flower crown first", MobRules.ANY_FLOWER_CROWN, MobRules.jobGear("nitwit").get(0).item());
+		eq("undead hat: cold pool", "wardrobe:fox_hat_helmet", MobRules.undeadHat(true, false, 0.9, 0.0));
+		eq("undead hat: dry sun hat", "alexsmobs:sombrero", MobRules.undeadHat(false, true, 0.1, 0.0));
+		eq("undead hat: temperate last is a crown", MobRules.ANY_FLOWER_CROWN, MobRules.undeadHat(false, false, 0.1, 0.99));
+		eq("undead chest: hot chiton", "wardrobe:chiton", MobRules.undeadChest(false, true, 0.2, 0));
+		eq("undead chest: cold vest", "wardrobe:wool_vest_chestplate", MobRules.undeadChest(true, false, 0.2, 0));
+		eq("undead: stray dresses", true, MobRules.undeadDresses("minecraft:stray"));
+		eq("undead: wither skeleton does not", false, MobRules.undeadDresses("minecraft:wither_skeleton"));
 		eq("job gear: unknown job none", 0, MobRules.jobGear("mca:guard").size());
 		near("boots first roll: always cold 75%", 0.75, MobRules.COLD_LEATHER_BOOTS);
 		near("boots first roll: prismarine 25%", 0.25, MobRules.PRISMARINE_BOOTS);
