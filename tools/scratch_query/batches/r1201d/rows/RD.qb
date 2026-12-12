@@ -238,8 +238,8 @@ look rows/SQ-FGD-01.log, part stomach: all PASS
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader development/creativeDelight/members/farmers development/creativeDelight/members/fungi/src/main development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/trader development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mooshroom development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/resources/packs/farmersdelight development/creativeWorldgen/src/main/resources/packs/fungidelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/worldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/data/minecraft/worldgen kubejs/generation_scripts/worldgen kubejs/startup_scripts/changes
 # zz_trades.js copied in before the boot; trades are built on this fresh boot (the "restart" of the row)
 > ztrades farmer 3 20
-> ztrades wandering 0 20
-waitlog \[ztrades\] wandering L0 #19 60
+> ztrades wandering 0 80
+waitlog \[ztrades\] wandering L0 #79 90
 expect \[ztrades\] farmer L3 .*fungidelight:inky_cap_mushroom_colony -> 1 minecraft:emerald
 expect \[ztrades\] farmer L3 .*fungidelight:morel_mushroom_colony -> 1 minecraft:emerald
 expect \[ztrades\] farmer L3 .*fungidelight:truffle -> 1 minecraft:emerald

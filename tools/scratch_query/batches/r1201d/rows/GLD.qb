@@ -1374,7 +1374,7 @@ bootreject Error occurred while handling event
 shell grep -hE "\[swaps\]|item merge" logs/latest.log logs/kubejs/startup.log | head -20
 shell grep -hE "\[itemMerges\] creativedelight" logs/kubejs/server.log logs/latest.log | head -3
 shell ls config/creativecommon-swaps.toml && test "$(grep -cE "^\s*(onWorldLoad|onPlayerDataLoad|onContainerOpen|onCommand|onceWhenUpdated) =" config/creativecommon-swaps.toml)" = 5 && grep -q "^\[swappers\]" config/creativecommon-swaps.toml
-shell cat logs/latest.log logs/kubejs/startup.log logs/kubejs/server.log | python3 -I -c "import re,sys;t=sys.stdin.read();a=set(re.findall(r'\[swaps\] \d+ list file\(s\).*?(\d+) item merge',t));b=set(re.findall(r'\[creativedelight\] (\d+) item merge',t));c=set(re.findall(r'\[swaps\] (\d+) item merge\(s\) live',t));d=set(re.findall(r'\[itemMerges\] creativedelight: (\d+) merges',t));print(a,b,c,d);sys.exit(0 if a and a==b==c==d and len(a)==1 else 1)"
+shell cat logs/latest.log logs/kubejs/startup.log logs/kubejs/server.log | python3 -I -c "import re,sys;t=sys.stdin.read();a=set(re.findall(r'\[swaps\] \d+ list file\(s\).*?(\d+) item merge',t));b=set(re.findall(r'\[creativedelight\] (\d+) item merge',t));c=set(re.findall(r'\[swaps\] (\d+) item merge\(s\) live',t));d=set(re.findall(r'\[itemMerges\] creativedelight: (\d+) merges',t));print(a,b,c,d);sys.exit(0 if a and a==c and b==d and len(a)==len(b)==1 and int(min(a))-int(min(b))==1 else 1)"
 look record the logged merge count N (the shell check above fails unless the four counts agree) and put it in item_merges.md 6.1; five keys under [swappers]
 
 ## SQ-SWP-02 | purged ids not hidden as JEI removals; long coffee becomes coffee

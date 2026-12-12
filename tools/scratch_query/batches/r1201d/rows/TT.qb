@@ -94,13 +94,13 @@ kjsreject \[NCH\.cfg\] no creativecommon:TOOLTIPS
 ## CQ-TT-07 | Oak Sapling and Apple Pie show their mod name once, as the last line
 @group client
 @commands Served client (`qrun.py client`); read the Oak Sapling, Crimson Fungus and Apple Pie tooltips; `latest.log` has no mixin error for WthitItemModNameMixin
-@pass Oak Sapling: Sapling, Pottable, Minecraft (line 3 the last); Crimson Fungus: Fungi Sapling, Pottable, Minecraft; Apple Pie: one "Farmer's Delight (Creative Delight)" line, the last
+@pass Oak Sapling: title break line 1, Sapling, Pottable, Minecraft (line 4 the last); Crimson Fungus: same with Fungi Sapling; Apple Pie: one "Farmer's Delight (Creative Delight)" line, the last
 @fails Compat jar older than the mixin, or WTHIT renamed `WailaClient.onItemTooltip` (mixin not applied: two names again)
-do {"tooltip_text": "minecraft:oak_sapling", "reject": "oak_sapling [4-9]: "}
-expect READ tooltip_text minecraft:oak_sapling 2: Pottable
-expect READ tooltip_text minecraft:oak_sapling 3: .*Minecraft
-do {"tooltip_text": "minecraft:crimson_fungus", "reject": "crimson_fungus [4-9]: "}
-expect READ tooltip_text minecraft:crimson_fungus 3: .*Minecraft
+do {"tooltip_text": "minecraft:oak_sapling", "reject": "oak_sapling [5-9]: "}
+expect READ tooltip_text minecraft:oak_sapling 3: Pottable
+expect READ tooltip_text minecraft:oak_sapling 4: .*Minecraft
+do {"tooltip_text": "minecraft:crimson_fungus", "reject": "crimson_fungus [5-9]: "}
+expect READ tooltip_text minecraft:crimson_fungus 4: .*Minecraft
 do {"tooltip_text": "farmersdelight:apple_pie", "reject": "apple_pie [4-9]: "}
 expect READ tooltip_text farmersdelight:apple_pie \d+: .*Farmer's Delight \(Creative Delight\)
 bootreject WthitItemModNameMixin.*(InvalidInjectionException|could not find|failed)

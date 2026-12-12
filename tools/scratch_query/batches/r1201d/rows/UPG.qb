@@ -294,7 +294,12 @@ shell grep -n "regrowChance\|squidBabyChance" config/moremooblooms-common.toml c
 @from rows/RFX.qb SQ-RFX-26 (r1118 R3: was its fixture copy)
 > cdevtest entities 40 -60 6 8 type=moremooblooms:moobloom
 > data get block 40 -61 10 Items
+# r1212 fix (2026-12-12): the row never read the Variants; read each moobloom's and expect the three summoned ids
+> execute as @e[type=moremooblooms:moobloom,x=40,y=-60,z=6,distance=..8] run data get entity @s Variant
 expect moremooblooms:moobloom_spawn_egg
+expect entity data: "moremooblooms:sunbloom"
+expect entity data: "moremooblooms:rosebloom"
+expect entity data: "moremooblooms:lilybloom"
 shell ! grep -E "has unknown variant 'more_mooblooms:" logs/latest.log
 look each moobloom's Variant reads the moremooblooms: id it was summoned with; the egg used on the ground gives a peonybloom
 
