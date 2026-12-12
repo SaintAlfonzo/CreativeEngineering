@@ -1,12 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-12 06:36
+Updated: 2026-12-12 09:21
 State: running
 Runner: session r1212 (owner away, unattended): out-of-date tests of plan_1.3.0 and plan_1.3.1 rows, server then client, then oldest backlog
-ETA: 23:41 (about 1025 min left)
-Phase: step 1/34 CDJ.qb section 1 group A (2 rows)
-Run: r1212w3 (qrun.py drive, state perf/runs/r1212w3/drive/state.json)
+ETA: 23:10 (about 829 min left)
+Phase: step 1/29 CDJ.qb section 1 group A (2 rows)
+Run: r1212w4 (qrun.py drive, state perf/runs/r1212w4/drive/state.json)
 Previous: 2026-12-11 18:10 CS-121 capture abandoned by owner (wants a built render, not captures)
 Previous: r1211w3d finished 2026-12-11 17:30: wave 3d (fix F and G retests, then backlog), drives r1211w3ds (10 steps) + r1211w3db (stopped 3/11 for the owner wrap-up): PASS 8, FAIL product 4 (CSW-04, -40, -67 Hearth lit=false; CSW-88), INCONCLUSIVE 1 (CR-119 0 cane), FAIL unjudged 2 (SQ-NP-01, SQ-MS-01), HARNESS 1 (SQ-MS-02), 21 backlog ids not run; [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 14
 Previous: r1211w3c finished 2026-12-11 16:20: wave 3c (fix E retests, then 24 backlog server ids), capture client, CQ-BR-12 pair, drives r1211w3cs + r1211w3csr: PASS 24, LOOK owner 8, FAIL product 2 (CQ-HH-101, CQ-PB-01), BATCH-FAULT 2 (CQ-PO-01, SQ-RE-16); [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 13
