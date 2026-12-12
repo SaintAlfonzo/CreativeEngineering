@@ -125,6 +125,7 @@ i.green_stepstool = 'creativeequipment:green_stepstool';
 i.red_stepstool = 'creativeequipment:red_stepstool';
 i.black_stepstool = 'creativeequipment:black_stepstool';
 i.t_stepstools = '#creativeequipment:stepstools';
+i.t_belts = '#creativeequipment:belts';  // belts that open the quiver slot (Creative Equipment quiver/QuiverSlot)
 // Tier shields — copper..dragon (iron = minecraft:shield), vanilla's shield model with a texture
 // per tier (kubejs/assets/creativeengineering/textures/entity/shield/). Java items:
 // Creative Common shield/ package | every tunable (reduction per damage type, wear, effects,
@@ -2380,6 +2381,9 @@ i.t_curios_head = '#curios:head';
 i.t_curios_face = '#curios:face';                     // pack slot: Creative Common compat/CuriosSlots (IMC)
 i.t_curios_hands = '#curios:hands';                   // pack slot: Creative Common compat/CuriosSlots (IMC)
 i.t_curios_feet = '#curios:feet';                     // pack slot: Creative Common compat/CuriosSlots (IMC)
+i.t_curios_back = '#curios:back';
+i.t_curios_belt = '#curios:belt';
+i.t_curios_quiver = '#curios:quiver';                 // pack slot: Creative Equipment quiver/QuiverSlot (IMC; opens while a belt is worn)
 i.t_trimmable_armor = '#creativecommon:trimmable_armor';  // Armor Trims allowlist, Creative Common compat/ArmorTrimsItemCache (gear/tuning #14)
 i.frosting = 'creativedelight:frosting';          // CD creativedelight/baking_ingredients.js
 i.cookie_dough = 'creativedelight:cookie_dough';  // CD creativedelight/baking_ingredients.js

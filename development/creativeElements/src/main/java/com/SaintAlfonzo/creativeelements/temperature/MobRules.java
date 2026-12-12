@@ -461,15 +461,14 @@ public final class MobRules {
 	public record Pick(String slot, String item, double chance) {}
 
 	/**
-	 * Job gear on a villager's first job (row temperature #98): Wardrobe job hats, aprons (chest slot) and the fletcher's
-	 * belt (legs slot), the Vinery winemaker set on farmers. Picks for one slot are tried in order; the first hit wins.
+	 * Job gear on a villager's first job (row temperature #98): Wardrobe job hats, aprons (chest slot), the Vinery
+	 * winemaker set on farmers. Picks for one slot are tried in order; the first hit wins.
 	 */
 	public static final java.util.Map<String, java.util.List<Pick>> JOB_GEAR = java.util.Map.ofEntries(
 			java.util.Map.entry("farmer", java.util.List.of(new Pick("head", "wardrobe:farmers_hat_helmet", 0.3),
 					new Pick("head", "vinery:straw_hat", 0.15), new Pick("chest", "vinery:vinemaker_apron", 0.1),
 					new Pick("legs", "vinery:vinemaker_leggings", 0.1), new Pick("feet", "vinery:vinemaker_boots", 0.1))),
-			java.util.Map.entry("fletcher", java.util.List.of(new Pick("head", "wardrobe:fletchers_hat_helmet", 0.3),
-					new Pick("legs", "wardrobe:fletchers_belt", 0.2))),
+			java.util.Map.entry("fletcher", java.util.List.of(new Pick("head", "wardrobe:fletchers_hat_helmet", 0.3))),
 			java.util.Map.entry("fisherman", java.util.List.of(new Pick("head", "wardrobe:hat_helmet", 0.15),
 					new Pick("chest", "wardrobe:fishing_apron", 0.3))),
 			java.util.Map.entry("leatherworker", java.util.List.of(new Pick("head", "wardrobe:leather_top_hat_helmet", 0.2),

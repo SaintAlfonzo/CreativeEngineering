@@ -343,7 +343,7 @@ public final class MobRulesTest {
 		eq("cold pool: high roll leather", "leather", MobRules.coldPick("snowy", "head", 0.9, 0));
 		near("divine: chest 0.5%", 0.005, MobRules.divineChance("chestplate"));
 		near("divine: boots 5%", 0.05, MobRules.divineChance("boots"));
-		eq("job gear: fletcher belt in legs", "legs", MobRules.jobGear("fletcher").get(1).slot());
+		eq("job gear: fletcher hat only (no belt, CS-180)", 1, MobRules.jobGear("fletcher").size());
 		eq("job gear: nitwit flower crown first", MobRules.ANY_FLOWER_CROWN, MobRules.jobGear("nitwit").get(0).item());
 		eq("undead hat: cold pool", "wardrobe:fox_hat_helmet", MobRules.undeadHat(true, false, 0.9, 0.0));
 		eq("undead hat: dry sun hat", "alexsmobs:sombrero", MobRules.undeadHat(false, true, 0.1, 0.0));

@@ -1120,7 +1120,11 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   durability, Divine iron's (row `temperature #92`). Zombies and skeletons may pick up and wear any villager clothes
   and armor, and fresh ones get their own clothing pool: fewer armor pieces, more cosmetics, cosmetics drop often
   (row `temperature #97`; agent rates: hat 25%, chest cosmetic 12%, armor piece 5% a slot, cosmetic drop 25%; overworld
-  zombie, husk, drowned, zombie villager, skeleton, stray). Divine recipe shapes wait for the ingredient pick
+  zombie, husk, drowned, zombie villager, skeleton, stray).
+- Ruling CS-180 (owner, 2026-12-12): the fletcher's belt is dropped (a quiver duplicate; Wardrobe registers no item);
+  fletchers keep only their hat. The Nock Enough Arrows quiver stays removed; Supplementaries' quiver goes in a quiver
+  slot that opens while a belt is worn, the belt slot or the back slot, and shift-click tries them in that order
+  ([belts.png](cold_sweat/cs121/belts.png)). Divine recipe shapes wait for the ingredient pick
   ([divine_ingredients.png](cold_sweat/cs121/divine_ingredients.png)).
 
 ### 11.5 Freezing water (CS-79 to CS-82)

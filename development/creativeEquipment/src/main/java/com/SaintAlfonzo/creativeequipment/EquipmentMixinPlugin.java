@@ -39,7 +39,9 @@ public class EquipmentMixinPlugin extends GatedMixinPlugin {
 			Map.entry("ImmersiveArmorMaterialAccessor", List.of("immersive_armors")),
 			Map.entry("ImmersiveArmorMaterialMixin", List.of("immersive_armors")),
 			// Wardrobe aprons in the chest armor slot (wardrobe/; temperature #101)
-			Map.entry("WardrobeApronSlotMixin", List.of("wardrobe")));
+			Map.entry("WardrobeApronSlotMixin", List.of("wardrobe")),
+			// Quiver shift-click order quiver, belt, back in the Curios screen (compat/QuiverSlot; temperature #101)
+			Map.entry("CuriosQuiverQuickMoveMixin", List.of("curios")));
 
 	/** Tested version ranges. */
 	private static final Map<String, String> MOD_RANGE = Map.ofEntries(

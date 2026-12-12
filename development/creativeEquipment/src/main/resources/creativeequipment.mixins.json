@@ -27,7 +27,8 @@
     "EchoArmorTooltipMixin",
     "ImmersiveArmorMaterialAccessor",
     "ImmersiveArmorMaterialMixin",
-    "WardrobeApronSlotMixin"
+    "WardrobeApronSlotMixin",
+    "CuriosQuiverQuickMoveMixin"
   ],
   "client": [
     "BackpackSkinItemRendererMixin",
