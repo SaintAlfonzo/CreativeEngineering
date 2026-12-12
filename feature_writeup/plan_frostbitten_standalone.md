@@ -22,6 +22,7 @@ Rows: `python3 tools/todo.py find "" --plan plan_frostbitten_standalone.md --ope
 | R8 | "the current code is all public, use the repo link for all jars currently" | Repo link in every in-tree jar's mods.toml; ports keep upstream displayURL (agent default, unconfirmed) | 2026-12-12 | chat |
 | R9 | "drop any pack comments in the jar" | Every file under development/frostbittenBackport | 2026-12-12 | chat |
 | R10 | Ice caves default | Stays on (26.4) in the jar, tested in the standalone flow; pack config keeps it off | 2026-12-12 | AskUserQuestion |
+| R12 | "use 26.4 defaults for the collar" | Jar icicle base defaults are 26.4's (every column); the pack config keeps 4 and 2/3 | 2026-12-12 | chat |
 | R11 | "build a scratch testing flow, client and server, that tests the features of this jar" | Standalone jar set only (Forge + Frostbitten Backport), run unattended once built | 2026-12-12 | AskUserQuestion |
 
 ## Order
@@ -39,6 +40,6 @@ Rows: `python3 tools/todo.py find "" --plan plan_frostbitten_standalone.md --ope
 - 2026-12-12: rows #9 to #14 built (jar 254 KB, no Mojang files; 275-file asset manifest pinned to the 26.4 release;
   FBB-H04 pass; one real download 8 s); Creative Brewing and Creative Worldgen built for #11 and #12. Flow for #15
   written by a subagent (tools/scratch_query/batches/r1212fbb/, modset fbb_standalone): 17 server and 8 client rows,
-  lint clean. The icicle base defaults of the jar became 26.4's (agent default, unconfirmed; pack values kept in config).
+  lint clean. The icicle base defaults of the jar became 26.4's (confirmed, R12; pack values kept in config).
 - 2026-12-12 17:20: test run pinned by the owner before it started (`creative-split #15` Pinned); the wait for the
   r1212w5 runner claim stopped. Rows #9 to #12 stay Testing until the run.
