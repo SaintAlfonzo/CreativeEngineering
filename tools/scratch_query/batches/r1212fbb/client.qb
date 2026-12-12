@@ -1,0 +1,269 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Frostbitten Backport standalone flow, client rows (plan_frostbitten_standalone.md, TODO creative-split #15, rulings
+# R1 to R3, R7, R11). Tests FBB-33 to FBB-38 (frostbitten_backport.md section 3, "Standalone (Forge + Frostbitten
+# Backport only)"); UI and capture lines also in feature_writeup/testing/user_checks.md.
+# Single-player client on the capture driver (run_captures.py serve, new superflat world each launch), driven by
+# `qrun.py client GAME client.qb RES --rows ...`. Own area x 40 to 120, z -3 to 30, floor y 99. Shots go to
+# test_captures/judgement/ for the owner; those rows end LOOK.
+#
+# Jar set (client): Forge + frostbittenbackport + the capture driver jar cdevcapture (Creative Devtools' nested member,
+# Forge only, inert without -Dcdevcapture.plan), nothing else: `--bare` empties the pack's kubejs/, config/,
+# defaultconfigs/ and resourcepacks/ (the pack's kubejs/assets would otherwise hide missing jar assets), every pack jar
+# is dropped, the loose driver is added with --jar (the default driver, creativedevtools, needs Creative Common and so
+# KubeJS). The client cache folder is GAME/frostbittenbackport_assets/ and is kept between launches unless removed.
+#   INST=<instance>; GAME=~/.cache/ce_capture/fbb_game   (own game dir: never share the cache with other runs)
+#   DRV=$INST/development/creativeDevtools/members/capture/build/libs/cdevcapture-0.1.0.jar
+#   mapfile -t J < <(cd "$INST/mods" && ls *.jar | grep -vE '^frostbittenbackport-' | sed 's/[][*?]/?/g'); D=(); for j in "${J[@]}"; do D+=(--drop "$j"); done
+#   S=(python3 "$INST/tools/client_capture/run_captures.py" serve --game "$GAME" --bare --jar "$DRV" --drop 'creativedevtools-*' "${D[@]}")
+#   (if frostbittenbackport-*.jar in build/libs is newer than mods/, add --jar with it: run_captures swaps it in)
+# Launches, in order (each: "${S[@]}" [extra], then qrun.py client "$GAME" client.qb RES --rows IDS, then
+# run_captures.py stop --game "$GAME"; game_jvms.sh empty before the next):
+#   L1 fresh cache:  rm -rf "$GAME/frostbittenbackport_assets"; "${S[@]}"                       rows FBB-33, CQ-FBB-33b, FBB-37, FBB-38
+#   L2 cache reuse:  "${S[@]}"                                                                    rows FBB-34
+#   L3 offline:      rm -rf "$GAME/frostbittenbackport_assets"; "${S[@]}" --config config/frostbittenbackport-client.toml:assets:offline=true    rows FBB-35
+#   L4 retry:        "${S[@]}"   (no cache, offline back to the jar default false: --bare re-empties config/)              rows CQ-FBB-35b
+#   L5 local jar:    rm -rf "$GAME/frostbittenbackport_assets"; "${S[@]}" --file "$J26=fbb_localjar/client-26.4.jar"
+#                    --config config/frostbittenbackport-client.toml:assets:offline=true --config 'config/frostbittenbackport-client.toml:assets:localJar="fbb_localjar/client-26.4.jar"'   rows FBB-36
+#                    J26 = a Minecraft 26.4 client jar on this machine (the launcher's versions folder; FBB-33's log line names
+#                    the one the finder used when its source was an installed jar). None on the machine: defer FBB-36.
+# ASSUMED until the jar is built (the main session aligns either side): the log lines start `FrostbittenAssets` and name
+# the source (installed or local jar, download, cache) and file counts; the warning chat line names
+# `frostbittenbackport_assets`; config file config/frostbittenbackport-client.toml, section [assets], keys offline and
+# localJar (localJar relative to the game dir); offline = true means no network and no installed-jar search.
+
+@@section 1
+@@title r1212fbb Frostbitten Backport standalone, client: first-launch assets, cache, offline, local jar, looks (FBB-33 to FBB-38)
+@@family client/load/pack
+@@feature frostbitten_backport
+@@phase client
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars frostbittenbackport
+@@sources feature_writeup/frostbitten_backport.md feature_writeup/plan_frostbitten_standalone.md feature_writeup/testing/user_checks.md
+@@code development/frostbittenBackport/src/main/java/com/SaintAlfonzo/frostbittenbackport/client development/frostbittenBackport/src/main/resources/assets
+@@table world
+
+## FBB-33 | First launch, empty cache: assets fetched (installed 26.4 jar or Mojang download), cache folder made, textures and sounds load
+@group client
+@client true
+@commands launch L1 (cache folder removed first); boot log reads; summon a Frostbitten and a Parched, place the nine blocks; shots
+@pass FBB-33: a `FrostbittenAssets` line names the source and file counts; no missing texture, failed texture or missing sound line for frostbittenbackport after the entities rendered; LOOK: the Frostbitten, the Parched and the blocks are textured (no magenta and black), owner
+@fails client asset fetcher (source order: installed 26.4 jar, then Mojang's piston-meta version manifest -> client jar + asset index -> sound objects), built-in resource pack registration (AddPackFindersEvent), the kept-file list (a texture or sound left out of the cache)
+bootexpect FrostbittenAssets.*(jar|download|Mojang|installed|local).*\d+
+bootreject FrostbittenAssets.*(offline|unavailable|failed|could not)
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode creative", "allow_fail": true}
+do {"cmd": "time set noon", "allow_fail": true}
+do {"cmd": "fill 40 99 -3 60 99 10 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 40 100 -3 60 104 10 minecraft:air", "allow_fail": true}
+do {"cmd": "summon frostbittenbackport:frostbitten 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c33\"]}"}
+do {"cmd": "summon frostbittenbackport:parched 47.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c33\"]}"}
+do {"cmd": "setblock 50 100 3 frostbittenbackport:snow_bricks"}
+do {"cmd": "setblock 51 100 3 frostbittenbackport:packed_ice_bricks"}
+do {"cmd": "setblock 52 100 3 frostbittenbackport:chiseled_packed_ice"}
+do {"cmd": "setblock 53 100 3 frostbittenbackport:ice_crystal[facing=up]"}
+do {"look": {"from": "48.5 100 -1.5", "yaw": 0, "pitch": 10}}
+do {"fly": true}
+do {"wait": 40}
+do {"target": true}
+shot assets_first_launch
+do {"cmd": "playsound frostbittenbackport:entity.frostbitten.ambient master @s", "allow_fail": true}
+do {"wait": 20}
+do {"cmd": "kill @e[tag=c33]", "allow_fail": true}
+do {"cmd": "fill 40 100 -3 60 104 10 minecraft:air", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+bootreject Missing textures in model .*frostbittenbackport|Failed to load texture: frostbittenbackport|frostbittenbackport:sounds/\S+ does not exist|Missing sound for event: frostbittenbackport
+look FBB-33 owner: assets_first_launch shows the 26.4 Frostbitten and Parched textures and the four blocks textured; the FrostbittenAssets line's counts look whole (textures, models and sounds all non-zero); the playsound line found its sound (no "Missing sound" line; the event id is assumed from 26.4's naming)
+
+## CQ-FBB-33b | First launch files: the cache folder holds the kept files; the client runs only Forge, Frostbitten Backport and the driver
+@group client
+@client true
+@commands shell reads in GAME after L1 (no game action)
+@pass FBB-33 file part: GAME/frostbittenbackport_assets/ exists and holds .png and .ogg files; GAME/mods holds only frostbittenbackport and cdevcapture jars; no 26.4 client jar kept in the cache (only the needed files, R1); LOOK: the cache size printed (MB) is small next to a full 26.4 client jar
+@fails the fetcher's cache layout and its cleanup of the downloaded jar; the launch recipe in this file's header (--drop list, --bare)
+shell test -d frostbittenbackport_assets
+shell test -n "$(find frostbittenbackport_assets -name '*.png' | head -1)"
+shell test -n "$(find frostbittenbackport_assets -name '*.ogg' | head -1)"
+shell test -z "$(find frostbittenbackport_assets -name '*.jar' | head -1)"
+shell ls mods; test -z "$(ls mods | grep -vE '^(frostbittenbackport|cdevcapture)-')"
+shell du -sm frostbittenbackport_assets; find frostbittenbackport_assets -type f | wc -l
+look CQ-FBB-33b: the size and file count in the shell output
+
+## FBB-34 | Second launch: the cache is reused, nothing downloaded
+@group client
+@client true
+@commands launch L2 (cache from L1 kept); boot log reads; a Frostbitten summoned and shot
+@pass FBB-34: a `FrostbittenAssets` line reports the cache (reuse) and its file counts; no download line in this launch; no missing texture or sound line for frostbittenbackport; LOOK: the Frostbitten is textured
+@fails the fetcher's cache check (a version or count marker in frostbittenbackport_assets that does not match makes it fetch again)
+bootexpect (?i)FrostbittenAssets.*cache
+bootreject (?i)FrostbittenAssets.*download
+do {"macro": "clean_shot"}
+do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 40 100 -3 50 104 10 minecraft:air", "allow_fail": true}
+do {"cmd": "summon frostbittenbackport:frostbitten 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c34\"]}"}
+do {"look": {"from": "45.5 100 0", "yaw": 0, "pitch": 10}}
+do {"fly": true}
+do {"wait": 40}
+shot assets_cache_reuse
+do {"cmd": "kill @e[tag=c34]", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+bootreject Missing textures in model .*frostbittenbackport|Failed to load texture: frostbittenbackport|Missing sound for event: frostbittenbackport
+look FBB-34 owner: assets_cache_reuse shows the textured Frostbitten; the launch took no longer than a plain launch (no fetch)
+
+## FBB-35 | Offline, no cache: the game loads, one chat warning names the cache folder, a log line
+@group client
+@client true
+@commands launch L3 (cache removed, `[assets] offline = true`); boot log reads; the world loads; chat read after 5 s; a Frostbitten summoned and shot
+@pass FBB-35: a `FrostbittenAssets` line reports that the assets are unavailable (offline); the client reaches the world (the driver serves); a chat line naming frostbittenbackport_assets at the world join and no second one during the row (summon, resource use); no crash; LOOK: the Frostbitten renders with the missing texture and the game is otherwise normal
+@fails the fetcher's failure path (must not throw out of the resource reload), the one-time warning (ClientPlayerNetworkEvent.LoggingIn or the first world join), FBConfig client spec ([assets] offline)
+bootexpect (?i)FrostbittenAssets.*(offline|unavailable|could not|failed|skipp)
+do {"macro": "clean_shot"}
+bootexpect \[CHAT\].*frostbittenbackport_assets
+do {"wait": 100}
+do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 40 100 -3 50 104 10 minecraft:air", "allow_fail": true}
+do {"cmd": "summon frostbittenbackport:frostbitten 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c35\"]}"}
+do {"look": {"from": "45.5 100 0", "yaw": 0, "pitch": 10}}
+do {"fly": true}
+do {"wait": 40}
+do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
+shot assets_offline
+do {"cmd": "kill @e[tag=c35]", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+reject \[CHAT\].*frostbittenbackport_assets
+look FBB-35 owner: the chat warning reads plainly (names the folder, says it retries next launch); assets_offline shows the missing-texture Frostbitten
+
+## CQ-FBB-35b | Offline retry: the next launch with the network allowed fetches again
+@group client
+@client true
+@commands launch L4 right after L3 (still no cache; `--bare` puts the client config back to the jar defaults, offline false); boot log reads
+@pass FBB-35 retry part: a `FrostbittenAssets` line names a source and file counts (fetched, not the offline line); no warning chat line this launch
+@fails the fetcher's retry (a failure marker left in the cache folder or config that stops the next attempt)
+bootexpect FrostbittenAssets.*(jar|download|Mojang|installed|local).*\d+
+bootreject (?i)FrostbittenAssets.*(offline|unavailable)
+do {"wait": 100}
+bootreject \[CHAT\].*frostbittenbackport_assets
+do {"cmd": "time set noon", "allow_fail": true}
+
+## FBB-36 | Local jar: [assets] localJar names a 26.4 client jar; the cache fills from it without the network
+@group client
+@client true
+@commands launch L5 (cache removed, a 26.4 client jar copied to GAME/fbb_localjar/, `offline = true`, `localJar` set to it); boot log reads; a Parched summoned and shot
+@pass FBB-36: a `FrostbittenAssets` line names the local jar as the source with file counts; no download and no offline warning line; LOOK: the Parched is textured; sounds: a client jar holds no sound objects, so the counts show what the jar alone gives (owner judges whether silent sounds are expected here)
+@fails FBConfig client spec ([assets] localJar, path resolution against the game dir), the fetcher's local-jar branch
+bootexpect (?i)FrostbittenAssets.*(local|fbb_localjar)
+bootreject (?i)FrostbittenAssets.*download
+do {"macro": "clean_shot"}
+do {"wait": 60}
+bootreject \[CHAT\].*frostbittenbackport_assets
+do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 40 100 -3 50 104 10 minecraft:air", "allow_fail": true}
+do {"cmd": "summon frostbittenbackport:parched 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c36\"]}"}
+do {"look": {"from": "45.5 100 0", "yaw": 0, "pitch": 10}}
+do {"fly": true}
+do {"wait": 40}
+shot assets_local_jar
+do {"cmd": "kill @e[tag=c36]", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look FBB-36 owner: assets_local_jar shows the textured Parched
+
+## FBB-37 | Standalone mob looks: Frostbitten with its frost layer, the baby Frostbitten drawn by the jar, Parched; names
+@family client/world/mobs
+@group client
+@client true
+@commands launch L1 (after FBB-33); night; summon a Frostbitten, a baby Frostbitten and a Parched (NoAI) in front of the player; target reads; front and back shots; tooltip names of the spawn eggs, ice ball and sharp icicle
+@pass FBB-37: the target reads entity frostbittenbackport:frostbitten; tooltips read "Frostbitten Spawn Egg", "Parched Spawn Egg", "Ice Ball", "Sharp Icicle"; LOOK: the 26.4 frost texture with the outer layer on arms and legs; the baby has the 26.1 baby zombie mesh (big head, short body) with the 26.4 baby texture and no frost layer, drawn by the jar (no Baby Mobs in this set, R7); the Parched with its wrapped limbs and head; the eggs untinted (owner)
+@fails client/FrostbittenRenderer (baby model and texture, R7), FrostbittenOuterLayer (skipped on babies), client/ParchedRenderer; assets/frostbittenbackport/lang/en_us.json; the fetched entity textures (FBB-33)
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"cmd": "time set 18000", "allow_fail": true}
+do {"cmd": "fill 40 99 -3 52 99 10 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 40 100 -3 52 104 10 minecraft:air", "allow_fail": true}
+do {"look": {"from": "46.5 100 0", "yaw": 0, "pitch": 10}}
+do {"fly": false}
+do {"cmd": "summon frostbittenbackport:frostbitten 44.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c37\"]}"}
+do {"cmd": "summon frostbittenbackport:frostbitten 46.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,IsBaby:1b,Rotation:[180f,0f],Tags:[\"c37\"]}"}
+do {"cmd": "summon frostbittenbackport:parched 48.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c37\"]}"}
+do {"wait": 20}
+do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
+shot mobs_front
+do {"look": {"from": "46.5 100 6.5", "yaw": 180, "pitch": 10}}
+do {"wait": 10}
+shot mobs_back
+do {"look": {"from": "46.5 100 2", "yaw": 0, "pitch": 35}}
+do {"wait": 10}
+shot baby_close
+do {"tooltip_text": "frostbittenbackport:frostbitten_spawn_egg", "expect": "Frostbitten Spawn Egg"}
+do {"tooltip_text": "frostbittenbackport:parched_spawn_egg", "expect": "Parched Spawn Egg"}
+do {"tooltip_text": "frostbittenbackport:ice_ball", "expect": "Ice Ball"}
+do {"tooltip_text": "frostbittenbackport:sharp_icicle", "expect": "Sharp Icicle"}
+do {"cmd": "kill @e[tag=c37]", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look FBB-37 owner: mobs_front, mobs_back, baby_close: frost layer on the adult only; the baby's 26.1 mesh and 26.4 baby texture; the Parched wraps; sounds and subtitles ("Frostbitten groans", "Parched crackles") by hand
+
+## FBB-38 | Standalone block and effect looks: the nine blocks, ice crystal, icicles, brittle ice stages, Freezing overlay and icon; names
+@family client/world/pack
+@group client
+@client true
+@commands launch L1; tooltip names of the blocks; a row of the nine blocks, an ice crystal, a thin icicle column of 4 with its base, brittle ice at ages 0 to 3; shots; `effect give @s frostbittenbackport:freezing 30`, overlay and inventory shots
+@pass FBB-38: tooltips read Snow Bricks, Snow Brick Slab, Snow Brick Stairs, Snow Brick Wall, Packed Ice Bricks, Packed Ice Brick Slab, Packed Ice Brick Stairs, Packed Ice Brick Wall, Chiseled Packed Ice, Ice Crystal, Brittle Ice; the effect read shows frostbittenbackport:freezing; LOOK: 26.4 textures on every block, the icicle segments and collar, four crack stages; the full frost overlay; the snowflake icon; the name "Freezing" (no pack rename standalone, R6 is the pack's) (owner)
+@fails assets/frostbittenbackport (lang, blockstates, models shipped or fetched), client/FreezingParticle and the effect icon; the fetched textures (FBB-33)
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode creative", "allow_fail": true}
+do {"cmd": "time set noon", "allow_fail": true}
+do {"tooltip_text": "frostbittenbackport:snow_bricks", "expect": "Snow Bricks"}
+do {"tooltip_text": "frostbittenbackport:snow_brick_slab", "expect": "Snow Brick Slab"}
+do {"tooltip_text": "frostbittenbackport:snow_brick_stairs", "expect": "Snow Brick Stairs"}
+do {"tooltip_text": "frostbittenbackport:snow_brick_wall", "expect": "Snow Brick Wall"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_bricks", "expect": "Packed Ice Bricks"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_brick_slab", "expect": "Packed Ice Brick Slab"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_brick_stairs", "expect": "Packed Ice Brick Stairs"}
+do {"tooltip_text": "frostbittenbackport:packed_ice_brick_wall", "expect": "Packed Ice Brick Wall"}
+do {"tooltip_text": "frostbittenbackport:chiseled_packed_ice", "expect": "Chiseled Packed Ice"}
+do {"tooltip_text": "frostbittenbackport:ice_crystal", "expect": "Ice Crystal"}
+do {"tooltip_text": "frostbittenbackport:brittle_ice", "expect": "Brittle Ice"}
+do {"cmd": "fill 60 99 -3 80 99 3 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 60 100 -3 80 106 3 minecraft:air", "allow_fail": true}
+do {"cmd": "setblock 61 100 2 frostbittenbackport:snow_bricks"}
+do {"cmd": "setblock 62 100 2 frostbittenbackport:snow_brick_slab"}
+do {"cmd": "setblock 63 100 2 frostbittenbackport:snow_brick_stairs"}
+do {"cmd": "setblock 64 100 2 frostbittenbackport:snow_brick_wall"}
+do {"cmd": "setblock 65 100 2 frostbittenbackport:packed_ice_bricks"}
+do {"cmd": "setblock 66 100 2 frostbittenbackport:packed_ice_brick_slab"}
+do {"cmd": "setblock 67 100 2 frostbittenbackport:packed_ice_brick_stairs"}
+do {"cmd": "setblock 68 100 2 frostbittenbackport:packed_ice_brick_wall"}
+do {"cmd": "setblock 69 100 2 frostbittenbackport:chiseled_packed_ice"}
+do {"cmd": "setblock 70 100 2 frostbittenbackport:ice_crystal[facing=up]"}
+do {"cmd": "setblock 72 99 2 frostbittenbackport:brittle_ice[age=0]"}
+do {"cmd": "setblock 73 99 2 frostbittenbackport:brittle_ice[age=1]"}
+do {"cmd": "setblock 74 99 2 frostbittenbackport:brittle_ice[age=2]"}
+do {"cmd": "setblock 75 99 2 frostbittenbackport:brittle_ice[age=3]"}
+do {"cmd": "setblock 77 105 2 minecraft:packed_ice"}
+do {"cmd": "setblock 77 104 2 frostbittenbackport:icicle[vertical_direction=down,thickness=base]"}
+do {"cmd": "setblock 77 103 2 frostbittenbackport:icicle[vertical_direction=down,thickness=middle]"}
+do {"cmd": "setblock 77 102 2 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]"}
+do {"cmd": "setblock 77 101 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
+do {"cmd": "setblock 79 100 2 frostbittenbackport:icicle[vertical_direction=up,thickness=tip]"}
+do {"look": {"from": "65.5 100 -1.5", "yaw": 0, "pitch": 15}}
+do {"fly": true}
+do {"wait": 10}
+shot blocks_row
+do {"look": {"from": "75.5 101 -2", "yaw": 0, "pitch": 20}}
+do {"wait": 10}
+shot ice_row
+do {"cmd": "fill 60 100 -3 80 106 3 minecraft:air", "allow_fail": true}
+do {"cmd": "fill 60 99 -3 80 99 3 minecraft:stone", "allow_fail": true}
+do {"cmd": "gamemode survival", "allow_fail": true}
+do {"look": {"from": "65.5 100 0", "yaw": 0, "pitch": 0}}
+do {"fly": false}
+do {"cmd": "effect give @s frostbittenbackport:freezing 30 0", "allow_fail": true}
+do {"wait": 10}
+do {"effects": true, "expect": "frostbittenbackport:freezing amp 0"}
+do {"wait": 160}
+shot freezing_overlay
+do {"screen": "inventory"}
+shot freezing_inventory
+do {"screen": "close"}
+do {"cmd": "effect clear @s", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look FBB-38 owner: blocks_row and ice_row show the 26.4 textures, the icicle column with its collar, the four crack stages; freezing_overlay the full frost overlay; freezing_inventory the snowflake icon and the name "Freezing"; the ice crystal chime on packed ice and the 26.4 packed ice sounds by hand

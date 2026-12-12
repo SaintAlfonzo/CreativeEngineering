@@ -9,6 +9,7 @@ issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
 [[mods]]
 modId="vinery"
 version="${mod_version}"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="${mod_name}"
 authors="${mod_authors}"
 itemIcon="vinery:red_wine"
@@ -48,6 +49,7 @@ side="BOTH"
 [[mods]]
 modId="foundation"
 version="1.0.1-ce-19.2"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="Foundation (Creative Brewing)"
 authors="satisfy (Foundation); 1.19.2 backport: SaintAlfonzo"
 description='''Satisfy's shared library for the Let's Do mods (furniture, storage, seats, banners, armor sets), ported to Forge 1.19.2 for the Vinery backport.'''

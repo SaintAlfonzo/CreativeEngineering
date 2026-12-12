@@ -8,10 +8,11 @@
 blocks, ice crystal, icicles), `#32` (ice caves, brittle ice, crevasses). Open questions:
 [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) CS-82 to CS-95. Test prefix `FBB-`.
 
-Built 2026-12-06 from the installed 26.4-rc-1 client (EX-6); recheck against the 26.4 release (scheduled 2026-12-08).
-Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are Mojang's 26.4 assets copied unchanged
-(rows in `texture_sources/sources.csv`). Part B (decorative ice and snow blocks, both icicles, the ice caves biome,
-`temperature #31`, `#32`) was built the same day.
+Built 2026-12-06 from the 26.4-rc-1 client (EX-6); since 2026-12-12 the assets are pinned to the 26.4 release (every
+file the mod uses is identical in both). Behavior is written on Forge 1.19.2 from what 26.4 does. The jar ships no
+Mojang assets ([plan_frostbitten_standalone.md](plan_frostbitten_standalone.md)): the client builds them on first launch
+(section 1.2). Part B (decorative ice and snow blocks, both icicles, the ice caves biome, `temperature #31`, `#32`) was
+built 2026-12-06.
 
 ## 1. What it adds
 
@@ -21,8 +22,10 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
   (`icicleChance` 0.5333, Forge default 0.15; item `icicleItem`, pack value Immersive Weathering's icicle, an unknown
   id falls back to the sharp icicle; pack addition), so 40% of all Frostbitten hold one (CS-149). Melee hits come every 1.5 s and give 3 s of Freezing. It walks on powder snow and
   through it without slowing, never freezes, is immune to Freezing, burns in daylight, and drowned it turns into a plain
-  zombie. Drops 0 to 2 rotten flesh and 0 to 3 ice balls (+1 each per Looting level). Spawn egg; baby Frostbitten use
-  Baby Mobs' 26.1 baby zombie mesh and the 26.4 baby texture, without the frost layer.
+  zombie. Drops 0 to 2 rotten flesh and 0 to 3 ice balls (+1 each per Looting level). Spawn egg; baby Frostbitten are
+  drawn by the jar (`creative-split #12`): 26.4's baby zombie mesh and baby texture, no frost layer, 26.4 baby armor
+  for vanilla armor (other mods' armor keeps 1.19.2's half-size baby armor), held items full size at the baby offset,
+  head items full size.
 - **Spawns** (CS-84): vanilla cold biomes at 26.4's weights from the jar's biome modifiers (10: snowy plains, snowy
   slopes, jagged peaks; 25: ice spikes, frozen river, frozen peaks, frozen and deep frozen ocean), groups of 4; the pack
   adds every other snowy biome at 10 and Terralith's ice caves at 50 (`mob_spawns.json` rules `frostbitten_snowy`,
@@ -34,14 +37,13 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
   `parched_desert`). No powder snow conversion and no Camel Husk jockey. Creative Elements turns hot skeletons into it
   (`temperature #82`).
 - **Ice ball** (stacks to 16): thrown like a snowball (by hand, dispenser, Frostbitten); deals its speed x 1.3 rounded
-  up (2 from a player, 3 from a Frostbitten). Recipe 2 snowballs + 2 ice in an X (CS-110); hammered on the cutting board (or with the
-  hammer in the grid) it gives 2 ice cubes (CS-83).
+  up (2 from a player, 3 from a Frostbitten). No recipe in the jar (26.4 has none); the pack's are in section 1.1.
 - **Sharp icicle**: a weapon, +1.5 attack damage and -2.0 attack speed (a stone knife), 4 uses (CS-82).
 - **Freezing** (`frostbittenbackport:freezing`, color 0x9EEEEE): freezes the holder as powder snow does (+1 frozen tick
   a tick) and stops thawing; fully frozen, freeze damage is 1.5 every 2 s instead of 1; snowflake particles; a sound when
-  it starts. Potions: awkward + ice ball -> Freezing (45 s), + redstone -> long (90 s); water + ice ball -> mundane.
-  Splash, lingering, tipped arrows and the machine brews come from the pack's potion pipeline (Creative Brewing
-  `potions.js`).
+  it starts. Potions (the jar's own potion mixes, `creative-split #11`): awkward + ice ball -> Freezing (45 s),
+  + redstone -> long (90 s); water + ice ball -> mundane. Splash, lingering and tipped arrows follow vanilla; Create's
+  and IE's mixers read the same mixes.
 - **Powder snow conversions** (CS-86): after 7 s in powder snow and 15 s more, a zombie turns Frostbitten, a husk or a
   drowned a zombie; skeletons keep turning into strays. Any freeze-immune armor piece (leather, warm clothing) stops it
   and leaving the snow cancels it. Switches `[conversions] powderSnow`, `skeletonLeather`.
@@ -97,9 +99,29 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
   crevasses 1 or 2 more lid layers already cracked twice (FB-4). Thin ice holds its water over air (Creative Compat
   `IwThinIceNoSpillMixin`: water never spreads out of a thin ice block). 26.4's brittle ice stays removed in the pack. Strays at 26.4's weight 10 (`mob_spawns.json` rule `stray_ice_caves`); the Frostbitten rule is part
   A's. No snow patches (EX-14).
+- **Ice ball recipes** (`creative-split #10`): 2 snowballs + 2 ice in an X (CS-110); hammered on the cutting board (or
+  with the hammer in the grid) it gives 2 ice cubes (CS-83) (`kubejs/server_scripts/other/frostbitten_backport.js`).
+- **Pack config**: icicle chance 0.5333 with Immersive Weathering's icicle, icicle base on columns of 4 and longer on 2/3
+  of them (jar defaults: 26.4's, every column), ice caves off.
+- **Frost**: the pack renames this mod's Freezing effect and potions to Frost (`kubejs/client_scripts/namechanges.js`).
 - **Recipes** (CS-94): Immersive Weathering's snow bricks and Architects Palette's polished packed ice lose their square
   recipe (26.4's bricks have it); both sets, the pillar and Architects Palette's chiseled packed ice come from the 26.4
   bricks in the stonecutter (`kubejs/server_scripts/other/frostbitten_backport.js`).
+
+### 1.2 26.4 assets on first launch (`creative-split #9`)
+
+The jar ships no Mojang textures, sounds or models. On the client's first launch (when the resource packs are first
+gathered) it builds `<game dir>/frostbittenbackport_assets/pack/`, served as a hidden, always-on resource pack just
+above vanilla. Sources, in order: `[assets] localJar` of `config/frostbittenbackport-client.toml`, the launcher's 26.4
+client jars and `assets/objects` (ATLauncher, Prism, vanilla launcher layouts; up to four folders above the game dir and
+the vanilla launcher folder), then Mojang: the 26.4 client jar (about 42 MB, read and deleted) and each sound object.
+Every file is checked against the SHA-1 in `frostbittenbackport/asset_manifest.csv` (275 files: 32 textures and 8 baby
+armor textures copied, 169 sounds, 56 models, block states and the particle file rewritten to the mod's namespace, 10
+block item models made from 26.4's item definitions). The pack is swapped in only when complete; a manifest change
+rebuilds it. Failure: the game loads without the 26.4 art and sounds, the log has a `FrostbittenAssets` warning, one
+yellow chat line names the cache folder, and the next launch tries again (an older complete cache is still served).
+`[assets] offline = true` uses nothing but `localJar`. The server never downloads; worldgen, loot and tag data stay in
+the jar. Measured 2026-12-12: download build 8 s, cache 4.1 MB; jar 254 KB.
 
 ## 2. Code
 
@@ -109,8 +131,9 @@ Behavior is written on Forge 1.19.2 from what 26.4 does; textures and sounds are
 refmap), `client/`, `block/` (`FBBlocks`, `IcicleBlock`, `IceCrystalBlock`, `BrittleIceBlock`, `FBTags`), `worldgen/`
 (`FBFeatures`, `CrevasseFeature` and config, `IcicleClusterFeature` and config, `LargeIcicleFeature`, `SequenceFeature`,
 `IceCaveBandsFeature` and their configs, `IceCaveBiomes`, `rule/FBRuleTests`; mixins `OreFeatureMixin`,
-`MultiNoiseBiomeSourceMixin`). Recipes:
-`kubejs/data/frostbittenbackport/kubejs/recipes.js` and `blocks.js` (copied into the jar). Worldgen data in
+`MultiNoiseBiomeSourceMixin`), `client/assets/` (`AssetManifest`, `AssetBuilder`, `AssetCache`: plain Java; `FBAssets`:
+pack and warning), `client/baby/` (baby model, armor model, layers), `FBClientConfig`, mixin `PotionBrewingInvoker`.
+Recipes: `data/frostbittenbackport/recipes/` (26.4's 18, converted once from the 26.4 jar). Worldgen data in
 `data/frostbittenbackport/worldgen/`. Agent note:
 [frostbitten-backport](agent_notes/frostbitten-backport.md).
 
@@ -120,6 +143,12 @@ Offline: `bash tools/test_frostbitten.sh` (FrostbittenRulesTest):
 
 - [x] **FBB-H01 Numbers:** ice ball damage, throw intervals and spread by difficulty, throw or melee choice, the
   conversion timer (140 then 300 ticks, cancel and restart), the Freezing frozen-tick hold, potion lengths; the Parched health, shot intervals and Weakness length (2026-12-11).
+
+Offline: `bash tools/test_frostbitten_assets.sh [CLIENT_JAR [OBJECTS_DIR]]` (AssetCacheTest):
+
+- [x] **FBB-H04 Asset cache:** built with downloads off from a local 26.4 client jar and sound objects: all manifest
+  files, every one equal to the file the jar shipped before (267; 8 baby armor textures new), a second run reuses the
+  cache, an offline run with no sources fails without a pack (2026-12-12, rc-1 and release jars).
 
 In game (`temperature #20`, `#29`, `#30`):
 
@@ -198,6 +227,60 @@ thick spots.
 - [x] **FBB-H03 Ice cave rules:** (`creative-split #8`) the large icicle profile (radius 8: 24 at the axis, 6 half
   way out, nothing at the rim, doubled by scale 2, flat inside the bluntness) and the five ice cave bands by noise
   value (outside -0.6 to 0.7 stone stays, the first band wins at an edge).
+
+### Standalone (Forge + Frostbitten Backport only)
+
+`creative-split #15`, [plan_frostbitten_standalone.md](plan_frostbitten_standalone.md) R10, R11. Jar set
+`tools/scratch_query/modsets/fbb_standalone.toml` (server: Forge, the jar and the dev-only perfBot for bots; no KubeJS),
+rows `tools/scratch_query/batches/r1212fbb/server.qb` and `client.qb` (client: Forge, the jar and the capture driver
+only; launch order in the file header). Jar defaults apply (empty config: `[iceCaves] generate = true`, icicleChance
+0.15, the sharp icicle held).
+
+- [ ] **FBB-18 Standalone boot:** a server with only Forge and the jar starts clean (no missing dependency, mixin,
+  recipe, tag or datapack error, no error naming `frostbittenbackport`); the jar holds its recipes as JSON and no
+  KubeJS scripts; the written `frostbittenbackport-common.toml` has `[iceCaves] generate = true`.
+- [ ] **FBB-19 Frostbitten:** `/summon` -> 24 health, stands on powder snow where a zombie sinks, burns at noon; the
+  spawn egg places one, and used on an adult makes a baby.
+- [ ] **FBB-20 Throwing and melee:** a Frostbitten holding an ice ball hits a golem 10 blocks off for 3 a hit and keeps
+  its ball; one without a ball hits in melee and gives Freezing (frozen ticks).
+- [ ] **FBB-21 Drops and sharp icicle:** killed by a player it drops rotten flesh and ice balls; `/give` a sharp icicle
+  works; it hits for +1.5 (a golem 100 -> 97.5) and breaks after 4 hits.
+- [ ] **FBB-22 Parched:** 16 health; its arrows give Weakness (30 s); killed by a player it drops arrows, bones and
+  sometimes a Tipped Arrow of Weakness.
+- [ ] **FBB-23 Ice ball:** a thrown one does 2 to a cow; a dispenser shoots them; no recipe makes one (26.4 has none).
+- [ ] **FBB-24 Freezing and brews:** Freezing holds 140+ frozen ticks and freeze hits of 1.5; in a brewing stand awkward
+  + ice ball -> Freezing, + redstone -> long Freezing, water + ice ball -> mundane, + gunpowder -> splash, + dragon's
+  breath -> lingering.
+- [ ] **FBB-25 Conversions:** in powder snow a zombie turns Frostbitten, a husk and a drowned a zombie, a skeleton a
+  stray; leather boots stop it; one pulled out and put back starts over.
+- [ ] **FBB-26 Blocks and recipes:** without KubeJS every 26.4 crafting and stonecutter recipe of the nine blocks is
+  known (`/recipe give`), snow bricks are shovel blocks and the packed ice set pickaxe blocks, each drops itself with
+  its tool and nothing bare-handed (cross-check of results and ingredients with Creative Devtools: SQ-FBB-26b).
+- [ ] **FBB-27 Ice crystal:** placed on a floor, wall and ceiling it faces out; placed in water it is waterlogged; mined
+  it drops itself.
+- [ ] **FBB-28 Thin icicle:** under packed ice columns grow to 4 and stop, about 2 of 3 with the collar, short ones none;
+  breaking the tip of a collared column removes the collar; a torch melts a column, which falls and hurts a mob; a
+  trident breaks one; landing on a standing tip hurts more than on stone.
+- [ ] **FBB-29 Brittle ice:** a zombie or a player standing on it cracks it to nothing and cracks its neighbors; strays
+  and Frostbitten do not; only Silk Touch drops it.
+- [ ] **FBB-30 Frostbitten spawns:** ice spikes at night -> Frostbitten among the spawns, some with ice balls, a few with
+  sharp icicles.
+- [ ] **FBB-31 Parched spawns:** the desert at night -> Parched among the spawns.
+- [ ] **FBB-32 Ice caves:** a new world with the jar default -> `/locate biome frostbittenbackport:ice_caves` finds one;
+  around it ice crystals, icicles, crevasses with brittle ice lids, packed ice cones, calcite and packed ice bands; no
+  worldgen error naming `frostbittenbackport` in `logs/latest.log`.
+- [ ] **FBB-33 First launch:** a client with an empty cache logs a `FrostbittenAssets` line naming its source (an
+  installed 26.4 jar or Mojang's download) and file counts, makes `frostbittenbackport_assets/` in the game folder
+  (needed files only, no jar kept), and the Frostbitten, Parched and blocks are textured, sounds play.
+- [ ] **FBB-34 Cache reuse:** the second launch logs the cache and downloads nothing.
+- [ ] **FBB-35 Offline:** with `[assets] offline = true` and no cache the game still loads, one chat warning names the
+  cache folder and the log says the assets are unavailable; the next launch with the network allowed fetches them.
+- [ ] **FBB-36 Local jar:** `[assets] localJar` naming a 26.4 client jar (offline on) fills the cache from that jar.
+- [ ] **FBB-37 Mob looks:** the Frostbitten with its frost layer; the baby Frostbitten in the 26.1 baby zombie mesh with
+  the 26.4 baby texture and no frost layer, drawn by the jar; the Parched; names of both spawn eggs, the ice ball and
+  the sharp icicle.
+- [ ] **FBB-38 Block and effect looks:** the nine blocks, ice crystal, icicle column with collar and four brittle ice
+  crack stages in 26.4 textures with their names; the Freezing overlay, snowflake icon and the name "Freezing".
 
 ## 4. History
 

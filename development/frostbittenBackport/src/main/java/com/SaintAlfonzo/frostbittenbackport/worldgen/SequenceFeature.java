@@ -8,7 +8,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /**
- * 26.4's {@code minecraft:sequence} feature (row {@code creative-split #8}): every listed placed feature runs at the same
+ * 26.4's {@code minecraft:sequence} feature: every listed placed feature runs at the same
  * origin, in order. The ice cave ores use it to clear a stone blob out of the packed ice and calcite first, then place
  * the ore inside it. Placed if any member placed.
  */

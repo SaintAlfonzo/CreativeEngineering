@@ -19,9 +19,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * The Parched (Minecraft 26.4's desert skeleton, row {@code creative-split #7}, CS-120): a skeleton with 16 health
- * that shoots slower and whose arrows give Weakness for 30 s. It does not convert in powder snow. Creative Elements
- * turns hot skeletons into it ({@code [temperature.mobs] parchedId}).
+ * The Parched (Minecraft 26.4's desert skeleton): a skeleton with 16 health that shoots slower and whose arrows give
+ * Weakness for 30 s. It does not convert in powder snow.
  */
 public class Parched extends AbstractSkeleton {
 	public Parched(EntityType<? extends AbstractSkeleton> type, Level level) {

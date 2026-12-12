@@ -8,6 +8,7 @@ issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
 [[mods]]
 modId="hearthandharvest"
 version="${mod_version}"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="${mod_name}"
 authors="${mod_authors}"
 credits="Hearth and Harvest by AlabasterLeking (1.4.1 art and data, MIT)"

@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 /**
- * 26.4's ice cave band rule (row {@code creative-split #8}, CS-154), as a first-step feature instead of a surface rule:
+ * 26.4's ice cave band rule, as a first-step feature instead of a surface rule:
  * every stone or deepslate block of the chunk whose biome is the ice caves turns calcite or packed ice by the 3D
  * {@code ice_cave_gradient} noise ({@link FrostbittenRules#iceBand}); the rest stays. Runs once per chunk from the
  * chunk's corner and writes only inside that chunk, skipping 4x4x4 cells of other biomes.

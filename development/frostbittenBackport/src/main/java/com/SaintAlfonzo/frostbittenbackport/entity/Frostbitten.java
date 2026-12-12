@@ -35,11 +35,10 @@ import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Frostbitten: Minecraft 26.4's Frostbite zombie, renamed (row {@code temperature #20}, plan_cold_sweat.md 2.8).
+ * The Frostbitten: Minecraft 26.4's Frostbite zombie, renamed.
  * A zombie with 24 health and 0.21 speed that holds an ice ball 25% of the time and then throws ice balls from up to 16
  * blocks; its melee hits (every 30 ticks) give 3 s of Freezing. It walks on and through powder snow without sinking,
- * does not freeze, and turns into a plain zombie after drowning. Pack addition: some spawn holding a sharp icicle.
- * Registry id {@code frostbittenbackport:frostbitten} (Creative Elements turns cold zombies into it by that id).
+ * does not freeze, and turns into a plain zombie after drowning. Not in 26.4: some spawn holding a sharp icicle.
  */
 public class Frostbitten extends Zombie implements RangedAttackMob {
 
@@ -94,7 +93,7 @@ public class Frostbitten extends Zombie implements RangedAttackMob {
 
 	// ------------------------------------------------------------------------------------------------ equipment
 
-	/** No armor or tools as zombies get: an ice ball (26.4, 25%), else sometimes a sharp icicle (pack). */
+	/** No armor or tools as zombies get: an ice ball (26.4, 25%), else sometimes a sharp icicle (not in 26.4). */
 	@Override
 	protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {
 		if (random.nextFloat() < FBConfig.ICE_BALL_CHANCE.get()) {
@@ -104,7 +103,7 @@ public class Frostbitten extends Zombie implements RangedAttackMob {
 		}
 	}
 
-	/** {@code icicleItem} of the config (a pack may hand out its own icicle); the sharp icicle when unknown. */
+	/** {@code icicleItem} of the config (another mod's icicle may be named); the sharp icicle when unknown. */
 	public static net.minecraft.world.item.Item heldIcicle() {
 		var id = net.minecraft.resources.ResourceLocation.tryParse(FBConfig.ICICLE_ITEM.get());
 		var item = id == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(id);

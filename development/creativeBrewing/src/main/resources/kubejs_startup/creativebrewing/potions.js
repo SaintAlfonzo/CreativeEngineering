@@ -181,16 +181,8 @@ if (global.has('cold_sweat')) {
 	[global.item.redstone,       'cold_sweat:ice_resistance', 'cold_sweat:long_ice_resistance'])
 }
 
-// Frostbitten Backport's Freezing (Minecraft 26.4, plan_cold_sweat.md 2.8, row temperature #29): 26.4's brews. Ice ball +
-// awkward -> Freezing (45 s), + redstone -> long (90 s); ice ball + water -> mundane. No strong Freezing in 26.4.
-// Splash, lingering and tipped arrows come from the vanilla container mixes and arrow recipe like every potion.
-const FB_POTION_MIXES = []
-if (global.has('frostbittenbackport')) {
-	FB_POTION_MIXES.push(
-	[global.item.ice_ball, 'minecraft:awkward',                 'frostbittenbackport:freezing'],
-	[global.item.redstone, 'frostbittenbackport:freezing',      'frostbittenbackport:long_freezing'],
-	[global.item.ice_ball, 'minecraft:water',                   'minecraft:mundane'])
-}
+// Frostbitten Backport's Freezing brews are registered by that jar itself as potion mixes (row creative-split #11),
+// so the brewing stand and every mixer below see them without a row here.
 
 // 1. The potions are registered by Creative Common (kubejs_startup/creativecommon/effects/potions.js).
 
@@ -283,8 +275,6 @@ MoreJSEvents.registerPotionBrewing(event => {
 	// Ice Resistance — Cold Sweat's own potions, made item-agnostic
 	CS_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
 
-	// Freezing — Frostbitten Backport's 26.4 potions
-	FB_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
 
 	// Toxin and the Antidote — Creative Common's potions
 	TOXIN_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))

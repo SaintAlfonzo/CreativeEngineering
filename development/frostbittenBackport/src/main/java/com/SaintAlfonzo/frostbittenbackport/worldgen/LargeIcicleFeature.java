@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 /**
- * 26.4's large icicles ({@code minecraft:large_speleothem} with packed ice; row {@code creative-split #8}), written for
+ * 26.4's large icicles ({@code minecraft:large_speleothem} with packed ice), written for
  * 1.19.2: 1.19.2's large dripstone shape with a configurable column block. In an open cave column at least 4 high, a
  * hanging cone grows from the ceiling and a standing cone from the floor, both of the same radius (capped by the cave
  * height); each cone's root moves back into the rock until its rim circle is solid, halving the radius when it cannot.

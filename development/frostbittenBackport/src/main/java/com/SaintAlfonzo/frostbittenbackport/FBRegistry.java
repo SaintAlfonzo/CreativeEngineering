@@ -46,12 +46,11 @@ public final class FBRegistry {
 
 	// ---------------------------------------------------------------------------------------------------- entities
 
-	/** The id Creative Elements' cold zombie conversion looks up ({@code [temperature.mobs] frostbittenId}). */
+	/** 26.4's Frostbite zombie, renamed. */
 	public static final RegistryObject<EntityType<Frostbitten>> FROSTBITTEN = ENTITY_TYPES.register("frostbitten",
 			() -> EntityType.Builder.<Frostbitten>of(Frostbitten::new, MobCategory.MONSTER)
 					.sized(0.6F, 1.95F).clientTrackingRange(8).build(ID + ":frostbitten"));
-	/** 26.4's desert skeleton (creative-split #7); Creative Elements' hot skeleton conversion looks up this id
-	 * ({@code [temperature.mobs] parchedId}). */
+	/** 26.4's desert skeleton. */
 	public static final RegistryObject<EntityType<Parched>> PARCHED = ENTITY_TYPES.register("parched",
 			() -> EntityType.Builder.<Parched>of(Parched::new, MobCategory.MONSTER)
 					.sized(0.6F, 1.99F).clientTrackingRange(8).build(ID + ":parched"));
@@ -104,7 +103,7 @@ public final class FBRegistry {
 	public static final RegistryObject<SoundEvent> PARCHED_DEATH = sound("entity.parched.death");
 	public static final RegistryObject<SoundEvent> PARCHED_STEP = sound("entity.parched.step");
 
-	// 26.4 block sound sets (part B, temperature #31, #32)
+	// 26.4 block sound sets
 	public static final RegistryObject<SoundEvent> BRITTLE_ICE_BREAK = sound("block.brittle_ice.break");
 	public static final RegistryObject<SoundEvent> BRITTLE_ICE_STEP = sound("block.brittle_ice.step");
 	public static final RegistryObject<SoundEvent> BRITTLE_ICE_PLACE = sound("block.brittle_ice.place");

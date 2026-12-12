@@ -1,7 +1,5 @@
-# Frostbitten Backport (feature_writeup/plan_cold_sweat.md 2.8, row creative-split #2): every Minecraft 26.4 backport of
-# the pack. Registers the Frostbitten (frostbittenbackport:frostbitten; Creative Elements turns cold zombies into it
-# by that id), the ice ball item and projectile, the sharp icicle, the Freezing effect and potions, the freezing
-# particle and the sounds. Needs nothing but Forge; the recipes are KubeJS scripts that use Creative Common's helpers.
+# Frostbitten Backport: Minecraft 26.4 content on Forge 1.19.2. Needs only Forge. The 26.4 textures, sounds and models
+# are built on the client's first launch from the player's own 26.4 client or Mojang's download servers.
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"

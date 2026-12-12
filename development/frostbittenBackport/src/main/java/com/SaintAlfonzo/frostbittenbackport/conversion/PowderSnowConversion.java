@@ -23,12 +23,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Minecraft 26.4's powder snow conversions (row {@code temperature #30}, plan_cold_sweat.md 2.8): after 140 ticks in
+ * Minecraft 26.4's powder snow conversions: after 140 ticks in
  * powder snow a conversion starts, and 300 ticks later a zombie turns Frostbitten, a husk or a drowned turns into a
- * zombie. Leaving the snow cancels it; any armor piece in {@code #minecraft:freeze_immune_wearables} (leather, the
- * pack's warm clothing) stops it. Zombie villagers, zombified piglins, the Frostbitten and other mods' zombies do not
- * turn. Skeletons turning into strays is vanilla; {@code mixin/SkeletonFreezeMixin} adds the armor rule there. The
- * temperature conversions of Creative Elements run beside these. A Frostbitten drowning back into a zombie is
+ * zombie. Leaving the snow cancels it; any armor piece in {@code #minecraft:freeze_immune_wearables} (leather, or
+ * other mods' warm clothing) stops it. Zombie villagers, zombified piglins, the Frostbitten and other mods' zombies do not
+ * turn. Skeletons turning into strays is vanilla; {@code mixin/SkeletonFreezeMixin} adds the armor rule there. A Frostbitten drowning back into a zombie is
  * {@code entity/Frostbitten#doUnderWaterConversion}.
  *
  * <p>Timers live in a server-side map and in the mob's persistent data ({@code frostbittenbackport:freeze}) so they

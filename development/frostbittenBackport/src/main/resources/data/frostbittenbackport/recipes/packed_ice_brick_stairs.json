@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "frostbittenbackport:packed_ice_bricks"
+    }
+  },
+  "result": {
+    "item": "frostbittenbackport:packed_ice_brick_stairs",
+    "count": 4
+  }
+}

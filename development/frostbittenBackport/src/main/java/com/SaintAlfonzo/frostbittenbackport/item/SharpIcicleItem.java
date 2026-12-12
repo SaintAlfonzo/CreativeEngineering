@@ -19,11 +19,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.core.NonNullList;
 
 /**
- * The sharp icicle a Frostbitten sometimes holds (pack addition to {@code temperature #20}, plan_cold_sweat.md 2.8):
+ * The sharp icicle a Frostbitten sometimes holds (not in 26.4):
  * hits like a stone or copper knife (+1.5 attack damage, -2.0 attack speed), 4 uses. A hit by a Frostbitten never
- * wears it; one dropped and used by a player breaks after 4 hits. When {@code icicleItem} names another item (a pack's
- * own icicle), a sharp icicle in a player's inventory becomes that item on its next inventory tick, count and data kept
- * (a {@code /give} or any other insert the pack's save swaps do not see; row {@code temperature #85}, CSW-97).
+ * wears it; one dropped and used by a player breaks after 4 hits. When {@code icicleItem} names another item (another
+ * mod's icicle), a sharp icicle in a player's inventory becomes that item on its next inventory tick, count and data
+ * kept (this also catches {@code /give}).
  */
 public class SharpIcicleItem extends Item {
 	private final Multimap<Attribute, AttributeModifier> modifiers;

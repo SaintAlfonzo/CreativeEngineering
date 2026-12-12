@@ -3,7 +3,7 @@ package com.SaintAlfonzo.frostbittenbackport;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
-/** {@code config/frostbittenbackport-common.toml}. Defaults are Minecraft 26.4's, except the pack's icicle chance and icicle base rule (26.4's values in the comments). */
+/** {@code config/frostbittenbackport-common.toml}. Defaults are Minecraft 26.4's. */
 public final class FBConfig {
 	private FBConfig() {}
 
@@ -22,7 +22,7 @@ public final class FBConfig {
 		b.push("frostbitten");
 		ICE_BALL_CHANCE = b.comment("Chance a Frostbitten spawns holding an ice ball (it throws only while it holds one). 26.4: 0.25.")
 				.defineInRange("iceBallChance", 0.25, 0.0, 1.0);
-		ICICLE_CHANCE = b.comment("Chance a Frostbitten without an ice ball spawns holding a sharp icicle (pack addition).")
+		ICICLE_CHANCE = b.comment("Chance a Frostbitten without an ice ball spawns holding a sharp icicle (not in 26.4).")
 				.defineInRange("icicleChance", 0.15, 0.0, 1.0);
 		ICICLE_ITEM = b.comment("Item id of the icicle a Frostbitten holds; an unknown id falls back to the sharp icicle.")
 				.define("icicleItem", "frostbittenbackport:sharp_icicle");
@@ -38,17 +38,17 @@ public final class FBConfig {
 		b.pop();
 		b.push("icicles");
 		ICICLE_BASE_MIN_LENGTH = b.comment("An icicle column shows the attached base (the frosty collar at its support) only at this "
-						+ "length and longer. 26.4: 1 (every column). Pack: 4 (FB-6).")
-				.defineInRange("baseMinLength", 4, 1, 16);
+						+ "length and longer. 26.4: 1 (every column).")
+				.defineInRange("baseMinLength", 1, 1, 16);
 		ICICLE_BASE_SHARE = b.comment("Share of long enough icicle columns that show the base, picked by the column's first "
-						+ "segment. 26.4: 1.0. Pack: 2/3 (FB-7; Immersive Weathering's thick icicles have no base state).")
-				.defineInRange("baseShare", 0.6667, 0.0, 1.0);
+						+ "segment. 26.4: 1.0.")
+				.defineInRange("baseShare", 1.0, 0.0, 1.0);
 		b.pop();
 		b.push("iceCaves");
 		ICE_CAVES = b.comment("26.4's ice caves biome in the overworld: cold, dry places under ocean-like continentalness with "
 						+ "packed ice and calcite bands, large icicles and their own ores. Added to the overworld's multi-noise "
 						+ "biome source when a world loads (no TerraBlender); the saved world does not depend on it. "
-						+ "26.4: on. Pack: off (CS-93).")
+						+ "26.4: on.")
 				.define("generate", true);
 		b.pop();
 		SPEC = b.build();

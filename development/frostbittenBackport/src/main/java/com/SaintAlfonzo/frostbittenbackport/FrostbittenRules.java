@@ -3,8 +3,7 @@ package com.SaintAlfonzo.frostbittenbackport;
 
 /**
  * Pure numbers and decisions of the Frostbitten Backport content (no Minecraft classes), tested headless by
- * {@code tools/test_frostbitten.sh}. Values are Minecraft 26.4-rc-1's (plan_cold_sweat.md 2.8, rows
- * {@code temperature #20}, {@code #29}, {@code #30}); recheck against the 26.4 release.
+ * {@code tools/test_frostbitten.sh}. Values are Minecraft 26.4's.
  */
 public final class FrostbittenRules {
 	private FrostbittenRules() {}
@@ -38,7 +37,7 @@ public final class FrostbittenRules {
 	public static final double ICICLE_DAMAGE = 1.5;
 	public static final double ICICLE_SPEED = -2.0;
 
-	/** Parched (26.4 desert skeleton, creative-split #7): 16 health, bow shots every 50 ticks on hard and 70 otherwise
+	/** Parched (26.4 desert skeleton): 16 health, bow shots every 50 ticks on hard and 70 otherwise
 	 * (skeletons: 20 and 40), its arrows give Weakness for 30 s. */
 	public static final double PARCHED_MAX_HEALTH = 16.0;
 	public static final int PARCHED_HARD_ATTACK_INTERVAL = 50;
@@ -155,7 +154,7 @@ public final class FrostbittenRules {
 	public static final int ICICLE_MELT_LIGHT = 4;
 	/** Brittle ice: ticks before the same block can crack again (26.4). */
 	public static final int BRITTLE_ICE_DELAY = 24;
-	/** WTHIT stages (FB-5): a column of this length or longer is named by its type (thin or thick). */
+	/** WTHIT stages: a column of this length or longer is named by its type (thin or thick). */
 	public static final int ICICLE_TYPE_NAME_LENGTH = 3;
 
 	/** A uniform number in [0, 1) from a position seed (splitmix64), the same on every call. */
@@ -168,7 +167,7 @@ public final class FrostbittenRules {
 	}
 
 	/**
-	 * Whether a column shows the attached base (FB-6, FB-7): only at {@code minLength} and longer, and then on a share of
+	 * Whether a column shows the attached base: only at {@code minLength} and longer, and then on a share of
 	 * columns picked by the seed of the column's first segment, so a column keeps its answer while it grows. 26.4
 	 * itself is {@code minLength} 1 and share 1.
 	 */
@@ -176,7 +175,7 @@ public final class FrostbittenRules {
 		return length >= Math.max(1, minLength) && unit(startSeed) < share;
 	}
 
-	/** WTHIT name of an icicle column (FB-5): "icicle" below {@link #ICICLE_TYPE_NAME_LENGTH}, else "thin" or "thick". */
+	/** WTHIT name of an icicle column: "icicle" below {@link #ICICLE_TYPE_NAME_LENGTH}, else "thin" or "thick". */
 	public static String icicleStageName(int length, boolean thin) {
 		if (length < ICICLE_TYPE_NAME_LENGTH) return "icicle";
 		return thin ? "thin" : "thick";
@@ -215,7 +214,7 @@ public final class FrostbittenRules {
 	}
 
 	/**
-	 * Crevasse thick spots (FB-3, FB-4, pack addition): extra stacked layers under the surface of an edge column of a
+	 * Crevasse thick spots (not in 26.4): extra stacked layers under the surface of an edge column of a
 	 * crevasse with at least {@code minFootprint} columns, with {@code chance}; {@code roll} is a uniform [0, 1) draw
 	 * and {@code layers} the drawn layer count. 0 means a single layer.
 	 */
@@ -225,7 +224,7 @@ public final class FrostbittenRules {
 	}
 
 	/**
-	 * Crevasse water level with an air gap under the lid (pack, CS-92): flat, {@code gap} blocks of air under the lowest
+	 * Crevasse water level with an air gap under the lid (not in 26.4): flat, {@code gap} blocks of air under the lowest
 	 * lid, the gap shrunk so the highest lid has at most {@code maxGap} blocks of air (never below 0; a crevasse whose
 	 * lids differ by more than {@code maxGap} has more air under its highest lids).
 	 */

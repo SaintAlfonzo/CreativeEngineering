@@ -23,8 +23,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import org.slf4j.Logger;
 
 /**
- * Places {@code frostbittenbackport:ice_caves} in the overworld without TerraBlender (row {@code creative-split #8},
- * CS-93, CS-155). Before the levels load, when {@code [iceCaves] generate} is on and the overworld uses a multi-noise
+ * Places {@code frostbittenbackport:ice_caves} in the overworld without TerraBlender. Before the levels load, when {@code [iceCaves] generate} is on and the overworld uses a multi-noise
  * biome source, that source gets a second parameter list: its own entries plus 26.4's ice caves point (cold, not
  * humid, ocean continentalness, underground depth, high weirdness). A mixin makes the source answer from it; the saved
  * world settings keep the plain source, so a world never needs this jar to load. The biome joins the source's possible

@@ -34,6 +34,8 @@ public final class ClientSetup {
 		bus.addListener(ClientSetup::renderers);
 		bus.addListener(ClientSetup::layers);
 		bus.addListener(ClientSetup::particles);
+		bus.addListener(com.SaintAlfonzo.frostbittenbackport.client.assets.FBAssets::addPack);
+		net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.frostbittenbackport.client.assets.FBAssets::onLogin);
 	}
 
 	private static void renderers(EntityRenderersEvent.RegisterRenderers e) {
@@ -46,6 +48,12 @@ public final class ClientSetup {
 		e.registerLayerDefinition(FROSTBITTEN, () -> body(CubeDeformation.NONE));
 		e.registerLayerDefinition(FROSTBITTEN_OUTER, () -> body(new CubeDeformation(0.25F)));
 		e.registerLayerDefinition(PARCHED, ClientSetup::parched);
+		e.registerLayerDefinition(com.SaintAlfonzo.frostbittenbackport.client.baby.BabyLayers.BODY,
+				com.SaintAlfonzo.frostbittenbackport.client.baby.BabyFrostbittenModel::createBodyLayer);
+		for (net.minecraft.world.entity.EquipmentSlot slot : com.SaintAlfonzo.frostbittenbackport.client.baby.BabyLayers.slots()) {
+			e.registerLayerDefinition(com.SaintAlfonzo.frostbittenbackport.client.baby.BabyLayers.armorLayer(slot),
+					() -> com.SaintAlfonzo.frostbittenbackport.client.baby.BabyArmorModel.createLayer(slot));
+		}
 	}
 
 	private static void particles(RegisterParticleProvidersEvent e) {

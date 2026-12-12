@@ -7,12 +7,14 @@
 modLoader="javafml"
 loaderVersion="[43,)"
 license="${mod_license}"
+issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
 logoFile="logo.png"
 logoBlur=false
 credits="GamingeckeSpace, mpustovoi, PExPE3, Roby1164, SABITRON, tankplanelaserkoala, TheLegendofSaram, unroman and many others!"
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="${mod_name}"
 authors="${mod_authors}"
 description='''${mod_description}'''
@@ -38,6 +40,7 @@ description='''${mod_description}'''
 [[mods]]
 modId="endersadditions"
 version="1.1.4-ce-19.2-05"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="Ender's Delight Additions (Creative Delight)"
 authors="Axedgaming (Ender's Delight 1.1.4, MIT); 1.19.2 rebuild: SaintAlfonzo"
 credits="Ender's Delight by Axedgaming (1.1.4 art and data, MIT)"

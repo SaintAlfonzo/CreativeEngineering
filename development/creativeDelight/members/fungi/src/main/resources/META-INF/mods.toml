@@ -8,6 +8,7 @@ issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
 [[mods]]
 modId="fungidelight"
 version="${mod_version}"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="${mod_name}"
 authors="${mod_authors}"
 itemIcon="fungidelight:inky_cap_mushroom"

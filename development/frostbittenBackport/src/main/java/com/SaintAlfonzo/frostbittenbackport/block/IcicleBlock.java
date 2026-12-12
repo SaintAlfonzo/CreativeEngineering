@@ -44,7 +44,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Minecraft 26.4's icicle (row {@code temperature #31}, plan_cold_sweat.md 2.8): a speleothem like pointed dripstone
+ * Minecraft 26.4's icicle: a speleothem like pointed dripstone
  * that hangs from (or stands on) a sturdy face or another icicle. Written for 1.19.2 from what 26.4 does:
  * <ul>
  *   <li>Columns of segments (tip, frustum, middle, base); opposing tips merge only when placed so, never by growth.</li>
@@ -54,7 +54,7 @@ import org.jetbrains.annotations.Nullable;
  *   <li>A hanging column falls when its support goes and hurts what it lands on (1 per block fallen and size, up to
  *       40), a trident breaks one, landing on a standing tip hurts like a stalagmite. Snow dust drips from free tips.</li>
  *   <li>The attached base (a frosty collar at the support): 26.4 shows it on every column; here only on columns of
- *       {@code [icicles] baseMinLength} and longer, on {@code baseShare} of them (FB-6, FB-7), picked by the seed of
+ *       {@code [icicles] baseMinLength} and longer, on {@code baseShare} of them, picked by the seed of
  *       the first segment ({@link FrostbittenRules#baseShown}).</li>
  * </ul>
  */

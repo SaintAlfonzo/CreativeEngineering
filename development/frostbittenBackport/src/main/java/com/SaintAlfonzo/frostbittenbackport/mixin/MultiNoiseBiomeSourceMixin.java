@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** The ice caves' extended parameter list on the overworld's multi-noise source ({@link IceCaveBiomes}; row {@code creative-split #8}). */
+/** The ice caves' extended parameter list on the overworld's multi-noise source ({@link IceCaveBiomes}). */
 @Mixin(MultiNoiseBiomeSource.class)
 public abstract class MultiNoiseBiomeSourceMixin implements IceCaveBiomes.Extended {
 	@Shadow

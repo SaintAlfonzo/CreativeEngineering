@@ -23,15 +23,15 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Minecraft 26.4's ice crevasse (row {@code temperature #32}, FB-3), written for 1.19.2 from what 26.4 does: from the
+ * Minecraft 26.4's ice crevasse, written for 1.19.2 from what 26.4 does: from the
  * origin two branches run in opposite directions along a wandering path (half of {@code max_length} each), tapering;
  * each step finds the carvable floor near the path and marks the columns within the current half width. Columns cut
  * off by a step of more than 1 block are dropped; a crevasse under {@code min_footprint} columns is not placed. Each
  * column is carved {@code carve_depth} deep (less toward the ends), filled with {@code fill_block} from the fill level
  * down, its outer sides and bottom sealed with the floor block it had, and capped with {@code surface_block}. 26.4
  * fills to {@code fill_depth} under the origin, leaving air under the lid; {@code fill_to_surface} fills each column to
- * just under its lid instead; {@code air_gap} (pack, CS-92) fills to one flat level 0 to 3 blocks under the lids
- * ({@link FrostbittenRules#crevasseGapFill}). Thick spots (pack, FB-4) stack more lid layers under edge columns of
+ * just under its lid instead; {@code air_gap} (not in 26.4) fills to one flat level 0 to 3 blocks under the lids
+ * ({@link FrostbittenRules#crevasseGapFill}). Thick spots (not in 26.4) stack more lid layers under edge columns of
  * large crevasses.
  */
 public class CrevasseFeature extends Feature<CrevasseConfig> {

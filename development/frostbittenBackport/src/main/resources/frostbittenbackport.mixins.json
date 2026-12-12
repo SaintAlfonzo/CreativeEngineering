@@ -8,6 +8,7 @@
     "AbstractSkeletonAccessor",
     "MultiNoiseBiomeSourceMixin",
     "OreFeatureMixin",
+    "PotionBrewingInvoker",
     "SkeletonFreezeMixin"
   ],
   "client": [],

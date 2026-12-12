@@ -3,11 +3,12 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/jkvin114/display-delight-neoforge/issues"
+issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
 
 [[mods]]
 modId="displaydelight"
 version="${mod_version}"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="${mod_name}"
 authors="${mod_authors}"
 itemIcon="displaydelight:food_plate"

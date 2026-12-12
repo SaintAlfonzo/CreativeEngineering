@@ -18,7 +18,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The thrown ice ball (row {@code temperature #29}): like a snowball, but it hurts anything it hits for its speed x 1.3,
+ * The thrown ice ball: like a snowball, but it hurts anything it hits for its speed x 1.3,
  * rounded up (2 from a player's throw, 3 from a Frostbitten's), and breaks with its own sound and ice bits.
  */
 public class IceBall extends ThrowableItemProjectile {

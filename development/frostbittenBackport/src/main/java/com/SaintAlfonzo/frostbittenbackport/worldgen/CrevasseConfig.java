@@ -13,10 +13,10 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /**
- * 26.4's crevasse fields (same names and ranges), plus three optional pack fields:
+ * 26.4's crevasse fields (same names and ranges), plus three optional fields (not in 26.4):
  * {@code fill_to_surface} (water up to just under each column's lid), {@code air_gap} (a flat water level 0 to 3 blocks
- * under the lids, CS-92; wins over fill_to_surface) and {@code thick_spots} (stacked lid layers at the edges of large
- * crevasses, FB-3, FB-4).
+ * under the lids, wins over fill_to_surface) and {@code thick_spots} (stacked lid layers at the edges of large
+ * crevasses).
  */
 public record CrevasseConfig(int maxWidth, int maxLength, int minFootprint, int cursorSurfaceSearchRange, int columnSurfaceSearchRange,
 		float twistiness, float tapering, float turnFactor, IntProvider carveDepth, IntProvider fillDepth, BlockStateProvider surfaceBlock,
@@ -43,7 +43,7 @@ public record CrevasseConfig(int maxWidth, int maxLength, int minFootprint, int 
 	).apply(i, (w, l, f, cs, cols, tw, ta, tu, cd, fd, sb, fb, cb, ab, pf, ts) ->
 			new CrevasseConfig(w, l, f, cs, cols, tw, ta, tu, cd, fd, sb, fb, cb, ab, pf.toSurface(), pf.airGap(), ts)));
 
-	/** The pack's fill fields, read inline (same JSON level): RecordCodecBuilder takes at most 16 fields. */
+	/** The optional fill fields, read inline (same JSON level): RecordCodecBuilder takes at most 16 fields. */
 	record PackFill(boolean toSurface, Optional<IntProvider> airGap) {
 		static final MapCodec<PackFill> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 				Codec.BOOL.optionalFieldOf("fill_to_surface", false).forGetter(PackFill::toSurface),
@@ -54,7 +54,7 @@ public record CrevasseConfig(int maxWidth, int maxLength, int minFootprint, int 
 	/**
 	 * Thick lid spots: in a crevasse of at least {@code min_footprint} columns, each edge column (one with a side
 	 * outside the crevasse) gets {@code layers} more lid layers under the surface with {@code chance}, made of
-	 * {@code lower_block} (the pack: thin ice already cracked, FB-4).
+	 * {@code lower_block} (for example thin ice already cracked).
 	 */
 	public record ThickSpots(int minFootprint, float chance, IntProvider layers, BlockStateProvider lowerBlock) {
 		public static final Codec<ThickSpots> CODEC = RecordCodecBuilder.create(i -> i.group(

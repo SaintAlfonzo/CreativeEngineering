@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Skeleton -> stray in powder snow with 26.4's rules (row {@code temperature #30}): a skeleton wearing any
- * freeze-immune armor piece (leather, the pack's warm clothing) does not start turning, and one that leaves the snow
+ * Skeleton -> stray in powder snow with 26.4's rules: a skeleton wearing any
+ * freeze-immune armor piece (leather, or other mods' warm clothing) does not start turning, and one that leaves the snow
  * (or puts such armor on) stops turning, its count reset. 1.19.2 kept going once started. Switch:
  * {@code [conversions] skeletonLeather}.
  */

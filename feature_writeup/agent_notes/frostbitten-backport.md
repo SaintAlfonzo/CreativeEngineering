@@ -9,9 +9,15 @@ Written 2026-12-06 at part A. Row status lives in `todo.csv`; this note keeps se
 
 **Setup**
 - Gradle: `ce.forge-mod-refmap` (mixins in Mojang names with a refmap, unlike Elements' SRG + `remap = false`), no
-  compile dependency on other pack jars; mods.toml needs only Forge. Script tree `kubejs/data/frostbittenbackport/kubejs/`
-  copied into the jar (`build.gradle`), registered in `tools/build_deploy.py` (IN_TREE_MODS, extra sources, staging) and
-  `tools/guard_check.py`. Headless: `tools/test_frostbitten.sh` (needs `build/classes`).
+  compile dependency on other pack jars, no shared sources; mods.toml needs only Forge. No KubeJS script tree since
+  2026-12-12 (recipes are jar JSON; the pack's ice ball recipes are in `kubejs/server_scripts/other/frostbitten_backport.js`).
+  Headless: `tools/test_frostbitten.sh` (rules), `tools/test_frostbitten_assets.sh` (asset cache; needs `build/classes`
+  and `build/resources`).
+- The jar ships no Mojang assets (`creative-split #9`): everything 26.4-made is listed in
+  `src/main/resources/frostbittenbackport/asset_manifest.csv` and built on the client's first launch. A new 26.4 texture,
+  sound or model is a new manifest row (target, kind copy/sound/json/item, 26.4 source path or index name, SHA-1,
+  render type), never a file under `assets/`. Only the lang file, `sounds.json` and the own `item/sharp_icicle` model
+  live in `assets/`. Jar comments carry no pack references (`creative-split #14`); pack facts go in the writeup's 1.1.
 - 26.4 source: the 26.4-rc-1 client jar is in ATLauncher's `libraries/net/minecraft/client/26.4-rc-1/` (unobfuscated,
   Vineflower reads it directly); sounds come from the 26.4 asset index (`assets/indexes/36.json`). The behavior is
   re-implemented, not translated; keep it that way for part B (Mojang code is ARR).
@@ -19,6 +25,11 @@ Written 2026-12-06 at part A. Row status lives in `todo.csv`; this note keeps se
   `freezing`). Asset file paths under `sounds/` keep 26.4's folders.
 
 **Gotchas**
+- `AddPackFindersEvent` (client resources) runs after Forge's CONFIG_LOAD state, so the client config is readable there;
+  the cache build is synchronous in that handler (first launch waits for the download on the loading screen).
+- 26.4 particle definitions name sprites without the `particle/` folder (`minecraft:freezing_0`); `AssetBuilder`
+  special-cases `particles/`. Shaped recipes from 26.4 have ragged patterns (`"#"`, `"##"`, `"###"`); 1.19.2 needs
+  equal-width rows.
 - A static method with a vanilla name and signature in an entity subclass (`Frostbitten.createAttributes`) is renamed to
   the SRG name by reobf (`m_34328_`), callers too: harmless, but javap shows it.
 - Vanilla 1.19.2 updates frozen ticks in `LivingEntity#aiStep` after travel (+1 in powder snow, else -2). The Freezing
@@ -28,8 +39,11 @@ Written 2026-12-06 at part A. Row status lives in `todo.csv`; this note keeps se
 - Zombie conversions call the protected `Zombie#convertToZombieType` (`m_34310_`) by reflection; conversion timers live
   in a `WeakHashMap` and the mob's persistent data `frostbittenbackport:freeze`. Creative Elements' deep snow sets
   `isInPowderSnow`, so deep snow converts too (CS-86).
-- Baby looks are Baby Mobs' kit (`UndeadBabies`, registered by id `frostbittenbackport:frostbitten`): a Creative
-  Worldgen rebuild when it changes. The outer frost layer skips babies.
+- Baby looks are the jar's own (`client/baby/`, `creative-split #12`), ported from Baby Mobs' undead kit without
+  mixins: the renderer swaps its `model` field per entity, and replaces the armor, held-item and head layers in its
+  constructor with wrappers. The head wrapper pre-applies the inverse of 1.19.2's baby head transform (translate
+  (0,-1,0), scale 1/0.7, translate (0,-0.03125,0)). Baby Mobs no longer registers a Frostbitten kit. The outer frost
+  layer skips babies.
 - Creative Elements reads `[temperature.mobs] frostbittenId` and its mob table row `frostbittenbackport:frostbitten`
   (`tools/gen_mob_temperature.py`, generic, cold).
 - Two "Freezing" effects exist (this mod's and Elements' temperature level): CS-85.

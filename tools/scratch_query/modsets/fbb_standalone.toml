@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Frostbitten Backport standalone (plan_frostbitten_standalone.md, row creative-split #15, rulings R10, R11): Forge plus
+# the frostbittenbackport jar. Batches: tools/scratch_query/batches/r1212fbb/. Row specs:
+#   fbb_standalone only       Forge + frostbittenbackport + the dev-only perfBot jar (cdevperfbot, Forge only, no mod
+#                             dependency): /pbot bots are the rows' players (attack, use, give targets, random ticks
+#                             and natural spawns need a player within 128 blocks). Every other check is a vanilla
+#                             command (data get, execute store, scoreboard, fill, locate, loot). No KubeJS.
+#   fbb_standalone devtools   only + Creative Devtools and its hard chain (Creative Common -> KubeJS, Rhino,
+#                             Architectury) for `/cdevtest makes` / `rdetail` (recipe results and ingredients). KubeJS is
+#                             loaded here: used by one cross-check row only (SQ-FBB-26b), never as the standalone proof.
+# Empty config/ and defaultconfigs/ (the jar writes its defaults: [iceCaves] generate = true), kubejs/ emptied but the
+# zz_ probes and zq data (inert without KubeJS), no *_upstream donor folders.
+description = "Frostbitten Backport standalone: Forge + frostbittenbackport (+ perfBot bots); devtools adds Creative Devtools for recipe reads"
+source = "pack"
+kubejs = "probes"
+config = "empty"
+upstream = "none"
+default = "only"
+require = ["frostbittenbackport-*", "cdevperfbot-*"]
+forbid = ["(?i)^creative(compat|calendar|engineering|equipment|magic|delight|brewing|worldgen|labels|elements|loot|flesh)-", "(?i)^babymobs", "(?i)^immersive_weathering"]
+
+[groups]
+base = ["frostbittenbackport-*", "cdevperfbot-*"]
+devtools = ["creativedevtools-*", "creativecommon-*", "kubejs-forge-*", "rhino-forge-*", "architectury-*"]
+
+[variants.only]
+keep = ["@base"]
+
+[variants.devtools]
+keep = ["@base", "@devtools"]

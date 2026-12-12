@@ -13,7 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/** The ice ball (row {@code temperature #29}): thrown like a snowball, a bit faster (1.5); stacks to 16. */
+/** The ice ball: thrown like a snowball, a bit faster (1.5); stacks to 16. */
 public class IceBallItem extends Item {
 
 	public IceBallItem(Properties props) {

@@ -83,12 +83,7 @@ public final class UndeadBabies {
 		armor(drowned, false);
 		BabyRender.register(EntityType.DROWNED, drowned);
 
-		// Frostbitten Backport's Frostbitten (row temperature #20): 26.4's BabyFrostbiteModel is the baby zombie mesh; its
-		// baby texture ships in that jar. Matched by id, so nothing happens without the mod. No frost layer on babies (26.4).
-		BabyKit<Zombie> frostbitten = BabyKit.<Zombie>of("frostbitten", ZombieModel.class, () -> zombie(CubeDeformation.NONE),
-				BabyZombieModel::new, e -> new ResourceLocation("frostbittenbackport", "textures/entity/frostbitten_baby.png"));
-		armor(frostbitten, false);
-		BabyRender.register(new ResourceLocation("frostbittenbackport", "frostbitten"), frostbitten);
+		// The baby Frostbitten (Frostbitten Backport) is drawn by that jar itself (row creative-split #12).
 
 		BabyKit<ZombieVillager> zombieVillager = BabyKit.<ZombieVillager>of("zombie_villager", ZombieVillagerModel.class,
 				UndeadBabies::zombieVillager, BabyZombieVillagerModel::new,

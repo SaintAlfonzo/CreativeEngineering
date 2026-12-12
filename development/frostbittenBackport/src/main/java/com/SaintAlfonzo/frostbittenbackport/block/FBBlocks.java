@@ -23,8 +23,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Minecraft 26.4's decorative ice and snow blocks, ice crystal, icicle and brittle ice (rows {@code temperature #31},
- * {@code #32}; plan_cold_sweat.md 2.8). Ids keep 26.4's names under this mod's namespace; properties are 26.4's,
+ * Minecraft 26.4's decorative ice and snow blocks, ice crystal, icicle and brittle ice. Ids keep 26.4's names under this mod's namespace; properties are 26.4's,
  * with 1.19.2 materials (snow bricks: snow; the ice blocks: solid ice, brittle ice: ice) and DESTROY push reaction
  * where 26.4 pops the block. Each block but brittle ice has an item; brittle ice has one too (26.4 drops it with
  * Silk Touch).

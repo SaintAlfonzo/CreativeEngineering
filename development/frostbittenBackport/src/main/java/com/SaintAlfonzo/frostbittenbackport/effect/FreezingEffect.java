@@ -8,7 +8,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * Freezing (row {@code temperature #29}): the holder freezes as if in powder snow and does not thaw while it lasts;
+ * Freezing: the holder freezes as if in powder snow and does not thaw while it lasts;
  * fully frozen, freeze damage is 1.5 instead of 1. The freezing itself runs in {@link FreezingEvents}; this class
  * only sheds the 26.4 snowflake particles (server side, so every player sees them).
  */

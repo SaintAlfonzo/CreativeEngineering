@@ -1,0 +1,1018 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Frostbitten Backport standalone flow, server rows (plan_frostbitten_standalone.md, TODO creative-split #15, rulings
+# R10, R11). Tests FBB-18 to FBB-32 (frostbitten_backport.md section 3, "Standalone (Forge + Frostbitten Backport only)").
+# Jar set: tools/scratch_query/modsets/fbb_standalone.toml. `only` = Forge + frostbittenbackport + the dev-only perfBot
+# jar (bots are the rows' players); every check is a vanilla command: `data get`, `execute store ... score` then
+# `scoreboard players get NAME fbb` (reply "NAME has N [fbb]"), `execute if ... run say` markers ("[Server] text"),
+# `fill ... replace` as a block counter (destructive, row areas only), `loot spawn ... kill|mine`, `locate biome`.
+# No /cdevtest and no tickwarp in `only`: waits are real time (pace and sleep), random ticks come from
+# `gamerule randomTickSpeed` with a bot within 128 blocks (1.19.2 random-ticks only chunks near a player).
+# One row (SQ-FBB-26b) uses `fbb_standalone devtools` (adds Creative Devtools, Creative Common and KubeJS) for
+# `/cdevtest makes` / `rdetail` / `state`: a cross-check only, never the standalone proof.
+# Section 1: group A superflat (ground y -61), own area x 30000-30420, z 30000-30015. Section 2: group B normal world
+# (seed 8675309, vanilla worldgen: the set has no Terralith), the jar default `[iceCaves] generate = true` in force from
+# the first boot (config/ empty, so the jar writes its defaults), so the B world is the "new world" FBB-32 needs.
+# Expected values come from frostbitten_backport.md section 1 at Forge defaults (icicleChance 0.15, icicleItem the
+# sharp icicle) and from the 26.4 rulings in plan_frostbitten_standalone.md (R4: no ice ball recipe standalone; R5:
+# the jar registers the 26.4 brews).
+# Run: qrun.py drive (the driver builds each step from @@modset). By hand: qmodset.py build OUT LEVEL A "fbb_standalone"
+# (or B), scratch_server.sh boot OUT, qrun.py run OUT tools/scratch_query/batches/r1212fbb/server.qb RES --section 1.
+
+@@section 1
+@@title r1212fbb Frostbitten Backport standalone, superflat (FBB-18 to FBB-29)
+@@family server/entities/mobs
+@@feature frostbitten_backport
+@@phase server
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars frostbittenbackport
+@@sources feature_writeup/frostbitten_backport.md feature_writeup/plan_frostbitten_standalone.md
+@@code development/frostbittenBackport
+@@modset fbb_standalone only
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true
+@@table world
+
+## FBB-18 | Standalone server boot: Forge + Frostbitten Backport alone start clean
+@family server/jarsets/pack
+@group A
+@commands boot with `fbb_standalone only` (Forge, frostbittenbackport, perfBot); boot log greps; `/locate biome frostbittenbackport:ice_caves` reply only (generation is FBB-32)
+@pass FBB-18: `Done (` reached; no missing-dependency, mixin, recipe-parse, tag or datapack error; no ERROR line naming frostbittenbackport; `/summon` and `/give` of the jar's ids parse
+@fails mods.toml dependencies (a leftover pack dependency); mixins `MultiNoiseBiomeSourceMixin`, `OreFeatureMixin`, `SkeletonFreezeMixin` (refmap); data/frostbittenbackport/recipes (R4 JSON); tags naming a mod that is not loaded
+@absent frostbittenbackport:parched_spawn_egg (registered after the last /dumpall)
+pace 1
+bootexpect Done \(
+bootreject Missing or unsupported mandatory dependencies|InvalidInjectionException|MixinApplyError|Mixin apply.*frostbittenbackport.*failed|Encountered an unexpected exception|Failed to load datapacks
+bootreject Parsing error loading recipe frostbittenbackport:|Couldn't parse element .*frostbittenbackport|Couldn't load tag .*frostbittenbackport|Couldn't load .*frostbittenbackport:.* as it is missing
+bootreject /(ERROR|FATAL)\].*frostbittenbackport
+> forceload add 30000 30000 30015 30015
+sleep 3
+> pbot spawn f18p 30000.5 -60 30000.5 minecraft:overworld survival
+sleep 5
+> clear f18p
+> give f18p frostbittenbackport:ice_ball 1
+> give f18p frostbittenbackport:sharp_icicle 1
+> give f18p frostbittenbackport:frostbitten_spawn_egg 1
+> give f18p frostbittenbackport:parched_spawn_egg 1
+expect Gave 1 \[Ice Ball\] to f18p
+expect Gave 1 \[Sharp Icicle\] to f18p
+expect Gave 1 \[Frostbitten Spawn Egg\] to f18p
+expect Gave 1 \[Parched Spawn Egg\] to f18p
+> pbot remove f18p
+> forceload remove 30000 30000 30015 30015
+reject Unknown item|Unknown or incomplete command|Incorrect argument
+
+## SQ-FBB-18b | Standalone jar contents and default config: JSON recipes, no KubeJS scripts, ice caves on
+@family server/jarsets/pack
+@group A
+@commands shell reads of srv/mods/frostbittenbackport-*.jar and config/frostbittenbackport-common.toml (written by the jar at boot: config/ starts empty)
+@pass FBB-18 file part: the jar holds `data/frostbittenbackport/recipes/*.json`; no `data/frostbittenbackport/kubejs/` folder; `[iceCaves] generate = true`; srv/mods holds only frostbittenbackport and cdevperfbot; LOOK: the count of `assets/frostbittenbackport/textures` and `sounds` files the jar still ships (R1: Mojang's assets come from the first-launch download, so 0 or only non-Mojang art)
+@fails development/frostbittenBackport build.gradle (resources copied from kubejs/data), FBConfig ICE_CAVES default; the modset keep list
+shell unzip -Z1 mods/frostbittenbackport-*.jar | grep -E '^data/frostbittenbackport/recipes/.+\.json$' | sort | tee /dev/stderr | grep -q .
+shell ! unzip -Z1 mods/frostbittenbackport-*.jar | grep -q '^data/frostbittenbackport/kubejs/'
+shell grep -A15 '^\s*\[iceCaves\]' config/frostbittenbackport-common.toml | grep -qE '^\s*generate\s*=\s*true'
+shell ls mods; test -z "$(ls mods | grep -vE '^(frostbittenbackport|cdevperfbot)-')"
+shell echo "shipped textures: $(unzip -Z1 mods/frostbittenbackport-*.jar | grep -cE '^assets/frostbittenbackport/textures/.+\.png$') sounds: $(unzip -Z1 mods/frostbittenbackport-*.jar | grep -cE '^assets/frostbittenbackport/sounds/.+\.ogg$')"
+look SQ-FBB-18b: the shell output lists the recipe files (the ids FBB-26 gives) and the shipped texture and sound counts (R1 expects none of Mojang's)
+
+## FBB-19 | Frostbitten standalone: 24 health, stands on powder snow where a zombie sinks, spawn egg and baby, burns in daylight
+@group A
+@commands night: a Frostbitten and a zombie (speed 0) on 2-deep powder snow pads, Health and Pos reads after 6 s; a bot uses the spawn egg on the floor and on an adult (baby); noon: a Frostbitten on stone, Fire and Health after 8 s
+@pass FBB-19: Health 24.0f; the Frostbitten's y x10 reads -580 (on the snow top), the zombie's -591 to -600 (sank to the floor); the egg places 1 Frostbitten, the egg on an adult 1 baby (IsBaby); at noon Fire above 0 and Health under 24
+@fails entity/Frostbitten (attributes, isSunSensitive), data/minecraft/tags/entity_types/powder_snow_walkable_mobs.json in the jar; FBRegistry spawn egg; Frostbitten baby handling (R7)
+pace 1
+> scoreboard objectives add fbb dummy
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 30000 30000 30031 30015
+sleep 3
+> fill 30000 -61 30000 30031 -61 30015 minecraft:stone
+> fill 30000 -60 30000 30031 -54 30015 minecraft:air
+> fill 30002 -60 30002 30004 -59 30004 minecraft:powder_snow
+> fill 30008 -60 30002 30010 -59 30004 minecraft:powder_snow
+> summon frostbittenbackport:frostbitten 30003.5 -58 30003.5 {Tags:["f19a"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:zombie 30009.5 -58 30003.5 {Tags:["f19z"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 6
+> data get entity @e[tag=f19a,limit=1] Health
+> execute store result score f19ay fbb run data get entity @e[tag=f19a,limit=1] Pos[1] 10
+> execute store result score f19zy fbb run data get entity @e[tag=f19z,limit=1] Pos[1] 10
+> scoreboard players get f19ay fbb
+> scoreboard players get f19zy fbb
+expect Frostbitten has the following entity data: 24\.0f
+expect f19ay has -(579|580) \[fbb\]
+expect f19zy has -(59[1-9]|600) \[fbb\]
+> kill @e[tag=f19a]
+> kill @e[tag=f19z]
+# spawn egg on the floor, then on a NoAI adult (a baby)
+> summon frostbittenbackport:frostbitten 30016.5 -60 30012.5 {Tags:["f19ad"],NoAI:1b,PersistenceRequired:1b}
+> pbot spawn f19p 30014.5 -60 30012.5 minecraft:overworld survival
+sleep 5
+> clear f19p
+> effect clear f19p
+> give f19p frostbittenbackport:frostbitten_spawn_egg 2
+> pbot use f19p 30014 -61 30008 up
+sleep 2
+> execute store result score f19egg fbb if entity @e[type=frostbittenbackport:frostbitten,x=30012,y=-61,z=30006,dx=4,dy=3,dz=4]
+> scoreboard players get f19egg fbb
+expect f19egg has 1 \[fbb\]
+> pbot interact f19p @e[tag=f19ad,limit=1] main
+sleep 2
+> execute store result score f19baby fbb if entity @e[type=frostbittenbackport:frostbitten,nbt={IsBaby:1b},x=30010,y=-61,z=30008,dx=10,dy=4,dz=8]
+> scoreboard players get f19baby fbb
+expect f19baby has 1 \[fbb\]
+> pbot remove f19p
+> kill @e[x=30000,y=-62,z=30000,dx=32,dy=10,dz=16,type=!minecraft:player]
+# daylight
+> weather clear 100000
+> time set 6000
+> summon frostbittenbackport:frostbitten 30020.5 -60 30004.5 {Tags:["f19b"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 8
+> execute store result score f19bf fbb run data get entity @e[tag=f19b,limit=1] Fire
+> scoreboard players get f19bf fbb
+> data get entity @e[tag=f19b,limit=1] Health
+expect f19bf has [1-9]\d* \[fbb\]
+expect Frostbitten has the following entity data: (1?\d|2[0-3])(\.\d+)?f$
+> kill @e[tag=f19b]
+> time set 18000
+> forceload remove 30000 30000 30031 30015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-20 | Frostbitten throws ice balls at range (3 damage a hit) and keeps its ball; its melee gives Freezing
+@group A
+@commands night; a Frostbitten holding an ice ball 10 blocks from a NoAI iron golem (both fixed); a second Frostbitten without a ball 0.6 blocks from another NoAI golem; 12 s; golem Health, hand item, TicksFrozen and ActiveEffects reads
+@pass FBB-20: the far golem's Health under 100 (ice ball hits) and the thrower still holds `frostbittenbackport:ice_ball`; the near golem has TicksFrozen above 0 and the Freezing effect (`forge:id` frostbittenbackport:freezing) and lost health
+@fails entity/FrostbittenGoals (throw range 5 to 16, interval by difficulty), entity/IceBall (speed x 1.3 rounded up), effect/FreezingEvents (melee 3 s of Freezing)
+pace 1
+> scoreboard objectives add fbb dummy
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 30040 30000 30071 30015
+> forceload add 30100 30000 30115 30015
+sleep 3
+> fill 30040 -61 30000 30071 -61 30015 minecraft:stone
+> fill 30040 -60 30000 30071 -54 30015 minecraft:air
+> fill 30100 -61 30000 30115 -61 30015 minecraft:stone
+> fill 30100 -60 30000 30115 -54 30015 minecraft:air
+> summon minecraft:iron_golem 30060.5 -60 30008.5 {Tags:["f20g"],NoAI:1b,PersistenceRequired:1b}
+> summon frostbittenbackport:frostbitten 30050.5 -60 30008.5 {Tags:["f20f"],PersistenceRequired:1b,HandItems:[{id:"frostbittenbackport:ice_ball",Count:1b},{}],HandDropChances:[0.0f,0.0f],Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:iron_golem 30107.5 -60 30008.5 {Tags:["f20h"],NoAI:1b,PersistenceRequired:1b}
+> summon frostbittenbackport:frostbitten 30106.9 -60 30008.5 {Tags:["f20m"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 12
+> execute store result score f20g fbb run data get entity @e[tag=f20g,limit=1] Health
+> scoreboard players get f20g fbb
+> data get entity @e[tag=f20f,limit=1] HandItems[0].id
+> execute store result score f20t fbb run data get entity @e[tag=f20h,limit=1] TicksFrozen
+> scoreboard players get f20t fbb
+> execute store result score f20e fbb if entity @e[tag=f20h,nbt={ActiveEffects:[{"forge:id":"frostbittenbackport:freezing"}]}]
+> scoreboard players get f20e fbb
+> data get entity @e[tag=f20h,limit=1] ActiveEffects
+> execute store result score f20h fbb run data get entity @e[tag=f20h,limit=1] Health
+> scoreboard players get f20h fbb
+expect f20g has [1-9]?\d \[fbb\]
+expect Frostbitten has the following entity data: "frostbittenbackport:ice_ball"
+expect f20t has [1-9]\d* \[fbb\]
+expect f20e has 1 \[fbb\]
+expect f20h has [1-9]?\d \[fbb\]
+look FBB-20: the far golem's health fell in steps of 3 (100 - 3n); the ActiveEffects dump shows the Freezing effect at about 60 ticks or less left
+> kill @e[tag=f20g]
+> kill @e[tag=f20f]
+> kill @e[tag=f20h]
+> kill @e[tag=f20m]
+> kill @e[type=frostbittenbackport:ice_ball]
+> forceload remove 30040 30000 30071 30015
+> forceload remove 30100 30000 30115 30015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-21 | Frostbitten drops rotten flesh and ice balls; the sharp icicle: /give, +1.5 damage, breaks after 4 hits
+@group A
+@commands 20 `loot spawn ... kill` rolls of a NoAI Frostbitten as a bot (player kill); item counts; `/give` a sharp icicle; the bot hits a NoAI iron golem 4 times
+@pass FBB-21: the rolls leave rotten flesh and ice ball item entities; `Gave 1 [Sharp Icicle]`; the first hit takes the golem from 100 to 97.5; after the 4th hit the bot's SelectedItem is gone (the icicle broke)
+@fails loot_tables/entities/frostbitten.json; item/SharpIcicleItem (hurtAndBreak), FBRegistry durability 4, attack modifiers +1.5 / -2.0
+pace 1
+> scoreboard objectives add fbb dummy
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 30220 30000 30235 30015
+sleep 3
+> fill 30220 -61 30000 30235 -61 30015 minecraft:stone
+> fill 30220 -60 30000 30235 -54 30015 minecraft:air
+> summon frostbittenbackport:frostbitten 30222.5 -60 30004.5 {Tags:["f21k"],NoAI:1b,PersistenceRequired:1b}
+> pbot spawn f21p 30232.5 -60 30012.5 minecraft:overworld survival
+sleep 5
+> clear f21p
+> effect clear f21p
+> pbot pickup f21p off
+pace 0.3
+repeat 20
+> execute as f21p run loot spawn 30222.5 -59 30002.5 kill @e[tag=f21k,limit=1]
+end
+pace 1
+sleep 2
+> execute store result score f21rf fbb if entity @e[type=minecraft:item,x=30220,y=-61,z=30000,dx=8,dy=4,dz=8,nbt={Item:{id:"minecraft:rotten_flesh"}}]
+> execute store result score f21ib fbb if entity @e[type=minecraft:item,x=30220,y=-61,z=30000,dx=8,dy=4,dz=8,nbt={Item:{id:"frostbittenbackport:ice_ball"}}]
+> scoreboard players get f21rf fbb
+> scoreboard players get f21ib fbb
+expect f21rf has [1-9]\d* \[fbb\]
+expect f21ib has [1-9]\d* \[fbb\]
+> kill @e[type=minecraft:item,x=30220,y=-62,z=30000,dx=16,dy=10,dz=16]
+> kill @e[tag=f21k]
+> give f21p frostbittenbackport:sharp_icicle 1
+expect Gave 1 \[Sharp Icicle\] to f21p
+> summon minecraft:iron_golem 30230.5 -60 30008.5 {Tags:["f21g"],NoAI:1b,PersistenceRequired:1b}
+> tp f21p 30228.5 -60 30008.5
+sleep 2
+> pbot inv f21p select 0
+> pbot attack f21p @e[tag=f21g,limit=1]
+> pbot attack f21p @e[tag=f21g,limit=1]
+> pbot attack f21p @e[tag=f21g,limit=1]
+> pbot attack f21p @e[tag=f21g,limit=1]
+waitlog verb=pbot\.attack bot=f21p .*health_before=9\d 20
+expect verb=pbot\.attack bot=f21p target=minecraft:iron_golem strength=1 main=frostbittenbackport:sharp_icicle\*1\S* health_before=100 health_after=97\.5
+sleep 1
+> data get entity f21p SelectedItem
+expect Found no elements matching SelectedItem
+look FBB-21: the four attack lines step the golem down 2.5 each; the inventory read is empty in the main hand
+> kill @e[tag=f21g]
+> pbot remove f21p
+> kill @e[type=minecraft:item,x=30220,y=-62,z=30000,dx=16,dy=10,dz=16]
+> forceload remove 30220 30000 30235 30015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-22 | Parched: 16 health, its arrows give Weakness, drops arrows and bones and a Weakness tipped arrow on a player kill
+@group A
+@commands hard, night; a Parched (speed 0) 10 blocks from a NoAI iron golem, 15 s, golem effects and health; 30 `loot spawn ... kill` rolls of a NoAI Parched as a bot; item counts
+@pass FBB-22: Parched Health 16.0f; the golem carries Weakness (Id 18) and lost health; the rolls leave arrows, bones and at least one tipped arrow with Potion minecraft:weakness
+@fails entity/Parched (attributes, arrow effect, shot interval), loot_tables/entities/parched.json (killed_by_player condition)
+@absent frostbittenbackport:parched (registered after the last /dumpall)
+pace 1
+> scoreboard objectives add fbb dummy
+> difficulty hard
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 30280 30000 30311 30015
+sleep 3
+> fill 30280 -61 30000 30311 -61 30015 minecraft:stone
+> fill 30280 -60 30000 30311 -54 30015 minecraft:air
+> summon frostbittenbackport:parched 30290.5 -60 30008.5 {Tags:["f22p"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> data get entity @e[tag=f22p,limit=1] Health
+expect Parched has the following entity data: 16\.0f
+> summon minecraft:iron_golem 30300.5 -60 30008.5 {Tags:["f22g"],NoAI:1b,PersistenceRequired:1b}
+sleep 15
+> execute store result score f22w fbb if entity @e[tag=f22g,nbt={ActiveEffects:[{Id:18b}]}]
+> scoreboard players get f22w fbb
+> data get entity @e[tag=f22g,limit=1] ActiveEffects
+> execute store result score f22h fbb run data get entity @e[tag=f22g,limit=1] Health
+> scoreboard players get f22h fbb
+expect f22w has 1 \[fbb\]
+expect f22h has [1-9]?\d \[fbb\]
+look FBB-22: the golem's Weakness Duration is 600 or less (30 s); hits came about every 2.5 s on hard (health steps over the 15 s)
+> kill @e[tag=f22p]
+> kill @e[tag=f22g]
+> kill @e[type=minecraft:arrow]
+> summon frostbittenbackport:parched 30284.5 -60 30004.5 {Tags:["f22k"],NoAI:1b,PersistenceRequired:1b}
+> pbot spawn f22q 30296.5 -60 30012.5 minecraft:overworld survival
+sleep 5
+> clear f22q
+> pbot pickup f22q off
+pace 0.3
+repeat 30
+> execute as f22q run loot spawn 30284.5 -59 30002.5 kill @e[tag=f22k,limit=1]
+end
+pace 1
+sleep 2
+> execute store result score f22ar fbb if entity @e[type=minecraft:item,x=30280,y=-61,z=30000,dx=8,dy=4,dz=8,nbt={Item:{id:"minecraft:arrow"}}]
+> execute store result score f22bo fbb if entity @e[type=minecraft:item,x=30280,y=-61,z=30000,dx=8,dy=4,dz=8,nbt={Item:{id:"minecraft:bone"}}]
+> execute store result score f22ta fbb if entity @e[type=minecraft:item,x=30280,y=-61,z=30000,dx=8,dy=4,dz=8,nbt={Item:{id:"minecraft:tipped_arrow",tag:{Potion:"minecraft:weakness"}}}]
+> scoreboard players get f22ar fbb
+> scoreboard players get f22bo fbb
+> scoreboard players get f22ta fbb
+expect f22ar has [1-9]\d* \[fbb\]
+expect f22bo has [1-9]\d* \[fbb\]
+expect f22ta has [1-9]\d* \[fbb\]
+> difficulty normal
+> pbot remove f22q
+> kill @e[x=30280,y=-62,z=30000,dx=32,dy=10,dz=16,type=!minecraft:player]
+> forceload remove 30280 30000 30311 30015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-23 | Ice ball standalone: a thrown one does 2 to a cow, a dispenser shoots them, no ice ball recipe
+@group A
+@commands a bot throws one at a fixed cow 4 blocks off; a powered dispenser with 4 ice balls; `recipe give` the ice ball id
+@pass FBB-23: the cow's Health x1 reads 8; the dispenser holds 3 and no ice ball item lies in front of it; `Unknown recipe: frostbittenbackport:ice_ball` (26.4 has no recipe, R4; SQ-FBB-26b checks every recipe for the item)
+@fails item/IceBallItem, entity/IceBall damage (speed 1.5 x 1.3 rounded up), the dispenser behavior in FrostbittenBackport setup; a recipe JSON shipped for the ice ball
+pace 1
+> scoreboard objectives add fbb dummy
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 6000
+> forceload add 30140 30000 30171 30015
+sleep 3
+> fill 30140 -61 30000 30171 -61 30015 minecraft:stone
+> fill 30140 -60 30000 30171 -54 30015 minecraft:air
+> summon minecraft:cow 30148.5 -60 30008.5 {Tags:["f23c"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> pbot spawn f23p 30144.5 -60 30008.5 minecraft:overworld survival
+sleep 5
+> clear f23p
+> effect clear f23p
+> pbot inv f23p set 0 frostbittenbackport:ice_ball 4
+> pbot inv f23p select 0
+> pbot lookat f23p 30148.5 -59.4 30008.5
+> pbot useitem f23p main
+sleep 3
+> execute store result score f23c fbb run data get entity @e[tag=f23c,limit=1] Health
+> scoreboard players get f23c fbb
+expect f23c has 8 \[fbb\]
+> recipe give f23p frostbittenbackport:ice_ball
+expect Unknown recipe: frostbittenbackport:ice_ball
+> setblock 30160 -60 30008 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"frostbittenbackport:ice_ball",Count:4b}]}
+sleep 1
+> setblock 30160 -60 30009 minecraft:redstone_block
+sleep 2
+> data get block 30160 -60 30008 Items[0].Count
+> execute store result score f23it fbb if entity @e[type=minecraft:item,x=30161,y=-61,z=30006,dx=8,dy=4,dz=4,nbt={Item:{id:"frostbittenbackport:ice_ball"}}]
+> scoreboard players get f23it fbb
+expect 30160, -60, 30008 has the following block data: 3b
+expect f23it has 0 \[fbb\]
+> kill @e[tag=f23c]
+> pbot remove f23p
+> fill 30140 -60 30000 30171 -54 30015 minecraft:air
+> forceload remove 30140 30000 30171 30015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-24 | Freezing standalone: frozen ticks build and hold, 1.5 freeze damage; the 26.4 brews in a brewing stand
+@family server/data/effects
+@group A
+@commands a vulnerable bot gets Freezing 30 s, TicksFrozen after 8 s, Health after 10 s more; five fuelled brewing stands (awkward + ice ball, Freezing + redstone, water + ice ball, Freezing + gunpowder, splash Freezing + dragon's breath), 24 s, slot 0 reads
+@pass FBB-24: TicksFrozen 140 or more; Health 14 or less (freeze hits of 1.5 every 2 s); the stands hold potion freezing, potion long_freezing, potion mundane, splash_potion freezing, lingering_potion freezing
+@fails effect/FreezingEffect, FreezingEvents (damage x1.5, thaw stop); the jar's brewing registration (R5: no pack copy any more), FBRegistry potions freezing / long_freezing
+@absent frostbittenbackport:freezing frostbittenbackport:long_freezing (registered after the last /dumpall)
+pace 1
+> scoreboard objectives add fbb dummy
+> gamerule naturalRegeneration false
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> forceload add 30120 30000 30135 30015
+> forceload add 30320 30000 30335 30015
+sleep 3
+> fill 30120 -61 30000 30135 -61 30015 minecraft:stone
+> fill 30120 -60 30000 30135 -54 30015 minecraft:air
+> fill 30320 -61 30000 30335 -61 30015 minecraft:stone
+> fill 30320 -60 30000 30335 -54 30015 minecraft:air
+> setblock 30322 -60 30008 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:awkward"}},{Slot:3b,id:"frostbittenbackport:ice_ball",Count:1b}]}
+> setblock 30324 -60 30008 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"frostbittenbackport:freezing"}},{Slot:3b,id:"minecraft:redstone",Count:1b}]}
+> setblock 30326 -60 30008 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:water"}},{Slot:3b,id:"frostbittenbackport:ice_ball",Count:1b}]}
+> setblock 30328 -60 30008 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"frostbittenbackport:freezing"}},{Slot:3b,id:"minecraft:gunpowder",Count:1b}]}
+> setblock 30330 -60 30008 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:splash_potion",Count:1b,tag:{Potion:"frostbittenbackport:freezing"}},{Slot:3b,id:"minecraft:dragon_breath",Count:1b}]}
+> pbot spawn f24p 30124.5 -60 30008.5 minecraft:overworld survival
+sleep 5
+> pbot vulnerable f24p on
+> clear f24p
+> effect clear f24p
+> effect give f24p frostbittenbackport:freezing 30 0
+sleep 8
+> execute store result score f24tf fbb run data get entity f24p TicksFrozen
+> scoreboard players get f24tf fbb
+expect f24tf has (1[4-9]\d|[2-9]\d\d) \[fbb\]
+sleep 10
+> data get entity f24p Health
+expect f24p has the following entity data: (\d|1[0-4])(\.\d+)?f$
+look FBB-24: the health is a 1.5-step drop from 20 (e.g. 12.5 after five hits), not whole numbers only
+sleep 6
+> data get block 30322 -60 30008 Items[0].tag.Potion
+> data get block 30324 -60 30008 Items[0].tag.Potion
+> data get block 30326 -60 30008 Items[0].tag.Potion
+> data get block 30328 -60 30008 Items[0].id
+> data get block 30328 -60 30008 Items[0].tag.Potion
+> data get block 30330 -60 30008 Items[0].id
+> data get block 30330 -60 30008 Items[0].tag.Potion
+expect 30322, -60, 30008 has the following block data: "frostbittenbackport:freezing"
+expect 30324, -60, 30008 has the following block data: "frostbittenbackport:long_freezing"
+expect 30326, -60, 30008 has the following block data: "minecraft:mundane"
+expect 30328, -60, 30008 has the following block data: "minecraft:splash_potion"
+expect 30330, -60, 30008 has the following block data: "minecraft:lingering_potion"
+count (30328|30330), -60, 30008 has the following block data: "frostbittenbackport:freezing" == 2
+> pbot remove f24p
+> gamerule naturalRegeneration true
+> fill 30320 -60 30000 30335 -54 30015 minecraft:air
+> forceload remove 30120 30000 30135 30015
+> forceload remove 30320 30000 30335 30015
+reject Unknown or incomplete command|Incorrect argument
+
+## FBB-25 | Powder snow conversions standalone: zombie -> Frostbitten, husk and drowned -> zombie, skeleton -> stray; leather boots stop it; leaving resets it
+@group A
+@commands night; seven mobs (speed 0) in 1x1 powder snow pits 2 deep: zombie, husk, drowned, skeleton, zombie and skeleton in leather boots, a zombie moved out at 10 s and back at 11 s; type counts per pit at 30 s; the moved one again at 50 s
+@pass FBB-25: at 30 s the pits hold a Frostbitten, a zombie (was husk), a zombie (was drowned), a stray; the booted zombie and skeleton unchanged; the moved zombie has no `frostbittenbackport:freeze` data after leaving and is still a zombie at 30 s; a Frostbitten at 50 s
+@fails conversion/PowderSnowConversion (140 + 300 ticks, freeze-immune armor), mixin/SkeletonFreezeMixin; [conversions] powderSnow, skeletonLeather defaults
+pace 0.5
+> scoreboard objectives add fbb dummy
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 30180 30000 30211 30015
+sleep 3
+> fill 30180 -61 30000 30211 -61 30015 minecraft:stone
+> fill 30180 -60 30000 30211 -54 30015 minecraft:air
+> fill 30180 -60 30004 30211 -59 30012 minecraft:stone
+> fill 30182 -60 30008 30182 -59 30008 minecraft:powder_snow
+> fill 30186 -60 30008 30186 -59 30008 minecraft:powder_snow
+> fill 30190 -60 30008 30190 -59 30008 minecraft:powder_snow
+> fill 30194 -60 30008 30194 -59 30008 minecraft:powder_snow
+> fill 30198 -60 30008 30198 -59 30008 minecraft:powder_snow
+> fill 30202 -60 30008 30202 -59 30008 minecraft:powder_snow
+> fill 30206 -60 30008 30206 -59 30008 minecraft:powder_snow
+> summon minecraft:zombie 30182.5 -59 30008.5 {Tags:["f25z"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 30186.5 -59 30008.5 {Tags:["f25h"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:drowned 30190.5 -59 30008.5 {Tags:["f25d"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:skeleton 30194.5 -59 30008.5 {Tags:["f25s"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:zombie 30198.5 -59 30008.5 {Tags:["f25zb"],PersistenceRequired:1b,CanPickUpLoot:0b,ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{}],Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:skeleton 30202.5 -59 30008.5 {Tags:["f25sb"],PersistenceRequired:1b,CanPickUpLoot:0b,ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{}],Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:zombie 30206.5 -59 30008.5 {Tags:["f25zc"],PersistenceRequired:1b,CanPickUpLoot:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 6
+> tp @e[tag=f25zc,limit=1] 30208.5 -58 30008.5
+sleep 1
+> data get entity @e[tag=f25zc,limit=1]
+> tp @e[tag=f25zc,limit=1] 30206.5 -59 30008.5
+sleep 15
+> execute store result score f25p1 fbb if entity @e[type=frostbittenbackport:frostbitten,x=30182,y=-60,z=30008,dx=0,dy=1,dz=0]
+> execute store result score f25p2 fbb if entity @e[type=minecraft:zombie,x=30186,y=-60,z=30008,dx=0,dy=1,dz=0]
+> execute store result score f25p3 fbb if entity @e[type=minecraft:zombie,x=30190,y=-60,z=30008,dx=0,dy=1,dz=0]
+> execute store result score f25p4 fbb if entity @e[type=minecraft:stray,x=30194,y=-60,z=30008,dx=0,dy=1,dz=0]
+> execute store result score f25p5 fbb if entity @e[type=minecraft:zombie,x=30198,y=-60,z=30008,dx=0,dy=1,dz=0]
+> execute store result score f25p6 fbb if entity @e[type=minecraft:skeleton,x=30202,y=-60,z=30008,dx=0,dy=1,dz=0]
+> execute store result score f25p7 fbb if entity @e[type=minecraft:zombie,x=30206,y=-60,z=30008,dx=0,dy=1,dz=0]
+> scoreboard players get f25p1 fbb
+> scoreboard players get f25p2 fbb
+> scoreboard players get f25p3 fbb
+> scoreboard players get f25p4 fbb
+> scoreboard players get f25p5 fbb
+> scoreboard players get f25p6 fbb
+> scoreboard players get f25p7 fbb
+expect f25p1 has 1 \[fbb\]
+expect f25p2 has 1 \[fbb\]
+expect f25p3 has 1 \[fbb\]
+expect f25p4 has 1 \[fbb\]
+expect f25p5 has 1 \[fbb\]
+expect f25p6 has 1 \[fbb\]
+expect f25p7 has 1 \[fbb\]
+reject Zombie has the following entity data: .*frostbittenbackport:freeze
+sleep 20
+> execute store result score f25p8 fbb if entity @e[type=frostbittenbackport:frostbitten,x=30206,y=-60,z=30008,dx=0,dy=1,dz=0]
+> scoreboard players get f25p8 fbb
+expect f25p8 has 1 \[fbb\]
+look FBB-25: the shaking and the conversion sound are the client's (not read here); the 30 s reads came 24 s after the summons at 20 TPS (440 ticks needed), so a slow server can make p1 to p4 late: rerun with a longer sleep before calling it a FAIL
+> kill @e[x=30180,y=-62,z=30000,dx=32,dy=10,dz=16,type=!minecraft:player]
+> forceload remove 30180 30000 30211 30015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+## FBB-26 | Blocks and recipes as plain JSON: the 26.4 crafting and stonecutter recipes, mineable tags, drops
+@family server/blocks/gameplay
+@group A
+@commands `recipe give` of the 26.4 recipe ids to a bot (no KubeJS loaded); each block placed: `execute if block` on the mineable tags; `loot spawn ... mine` with a shovel or pickaxe and bare-handed
+@pass FBB-26: every `recipe give` replies `Unlocked 1 recipes`, none `Unknown recipe`; snow bricks (and slab, stairs, wall) in minecraft:mineable/shovel, the packed ice set in minecraft:mineable/pickaxe; each drops itself with its tool; bare-handed drops 0
+@fails data/frostbittenbackport/recipes/*.json (R4; ids assumed from 26.4 naming: SQ-FBB-18b's shell output lists the real files, a renamed id is a simple batch fix); data/minecraft/tags/blocks/mineable; loot_tables/blocks; block/FBBlocks requiresCorrectToolForDrops
+@absent frostbittenbackport:packed_ice_bricks_from_packed_ice_stonecutting frostbittenbackport:packed_ice_brick_slab_from_packed_ice_stonecutting frostbittenbackport:packed_ice_brick_slab_from_packed_ice_bricks_stonecutting frostbittenbackport:packed_ice_brick_stairs_from_packed_ice_stonecutting frostbittenbackport:packed_ice_brick_stairs_from_packed_ice_bricks_stonecutting frostbittenbackport:packed_ice_brick_wall_from_packed_ice_stonecutting frostbittenbackport:packed_ice_brick_wall_from_packed_ice_bricks_stonecutting frostbittenbackport:chiseled_packed_ice_from_packed_ice_stonecutting frostbittenbackport:chiseled_packed_ice_from_packed_ice_bricks_stonecutting (registered after the last /dumpall, or 26.4 recipe ids assumed until the jar is built)
+pace 0.5
+> scoreboard objectives add fbb dummy
+> forceload add 30240 30000 30255 30015
+sleep 3
+> fill 30240 -61 30000 30255 -61 30015 minecraft:stone
+> fill 30240 -60 30000 30255 -54 30015 minecraft:air
+> pbot spawn f26p 30254.5 -60 30014.5 minecraft:overworld survival
+sleep 5
+> recipe take f26p *
+> recipe give f26p frostbittenbackport:snow_bricks
+> recipe give f26p frostbittenbackport:snow_brick_slab
+> recipe give f26p frostbittenbackport:snow_brick_stairs
+> recipe give f26p frostbittenbackport:snow_brick_wall
+> recipe give f26p frostbittenbackport:packed_ice_bricks
+> recipe give f26p frostbittenbackport:packed_ice_brick_slab
+> recipe give f26p frostbittenbackport:packed_ice_brick_stairs
+> recipe give f26p frostbittenbackport:packed_ice_brick_wall
+> recipe give f26p frostbittenbackport:chiseled_packed_ice
+> recipe give f26p frostbittenbackport:packed_ice_bricks_from_packed_ice_stonecutting
+> recipe give f26p frostbittenbackport:packed_ice_brick_slab_from_packed_ice_stonecutting
+> recipe give f26p frostbittenbackport:packed_ice_brick_slab_from_packed_ice_bricks_stonecutting
+> recipe give f26p frostbittenbackport:packed_ice_brick_stairs_from_packed_ice_stonecutting
+> recipe give f26p frostbittenbackport:packed_ice_brick_stairs_from_packed_ice_bricks_stonecutting
+> recipe give f26p frostbittenbackport:packed_ice_brick_wall_from_packed_ice_stonecutting
+> recipe give f26p frostbittenbackport:packed_ice_brick_wall_from_packed_ice_bricks_stonecutting
+> recipe give f26p frostbittenbackport:chiseled_packed_ice_from_packed_ice_stonecutting
+> recipe give f26p frostbittenbackport:chiseled_packed_ice_from_packed_ice_bricks_stonecutting
+count Unlocked 1 recipes for f26p >= 18
+reject Unknown recipe: frostbittenbackport:
+> setblock 30242 -60 30004 frostbittenbackport:snow_bricks
+> setblock 30243 -60 30004 frostbittenbackport:snow_brick_slab
+> setblock 30244 -60 30004 frostbittenbackport:snow_brick_stairs
+> setblock 30245 -60 30004 frostbittenbackport:snow_brick_wall
+> setblock 30246 -60 30004 frostbittenbackport:packed_ice_bricks
+> setblock 30247 -60 30004 frostbittenbackport:packed_ice_brick_slab
+> setblock 30248 -60 30004 frostbittenbackport:packed_ice_brick_stairs
+> setblock 30249 -60 30004 frostbittenbackport:packed_ice_brick_wall
+> setblock 30250 -60 30004 frostbittenbackport:chiseled_packed_ice
+> scoreboard players set f26sh fbb 0
+> scoreboard players set f26pk fbb 0
+> execute if block 30242 -60 30004 #minecraft:mineable/shovel run scoreboard players add f26sh fbb 1
+> execute if block 30243 -60 30004 #minecraft:mineable/shovel run scoreboard players add f26sh fbb 1
+> execute if block 30244 -60 30004 #minecraft:mineable/shovel run scoreboard players add f26sh fbb 1
+> execute if block 30245 -60 30004 #minecraft:mineable/shovel run scoreboard players add f26sh fbb 1
+> execute if block 30246 -60 30004 #minecraft:mineable/pickaxe run scoreboard players add f26pk fbb 1
+> execute if block 30247 -60 30004 #minecraft:mineable/pickaxe run scoreboard players add f26pk fbb 1
+> execute if block 30248 -60 30004 #minecraft:mineable/pickaxe run scoreboard players add f26pk fbb 1
+> execute if block 30249 -60 30004 #minecraft:mineable/pickaxe run scoreboard players add f26pk fbb 1
+> execute if block 30250 -60 30004 #minecraft:mineable/pickaxe run scoreboard players add f26pk fbb 1
+> scoreboard players get f26sh fbb
+> scoreboard players get f26pk fbb
+expect f26sh has 4 \[fbb\]
+expect f26pk has 5 \[fbb\]
+> loot spawn 30244.5 -58 30010.5 mine 30242 -60 30004 minecraft:diamond_shovel
+> loot spawn 30244.5 -58 30010.5 mine 30246 -60 30004 minecraft:diamond_pickaxe
+> loot spawn 30244.5 -58 30010.5 mine 30249 -60 30004 minecraft:diamond_pickaxe
+> loot spawn 30244.5 -58 30010.5 mine 30250 -60 30004 minecraft:diamond_pickaxe
+expect Dropped 1 \[Snow Bricks\]
+expect Dropped 1 \[Packed Ice Bricks\]
+expect Dropped 1 \[Packed Ice Brick Wall\]
+expect Dropped 1 \[Chiseled Packed Ice\]
+> loot spawn 30244.5 -58 30010.5 mine 30242 -60 30004
+> loot spawn 30244.5 -58 30010.5 mine 30246 -60 30004
+count Dropped 0 items >= 2
+look FBB-26: the bare-handed rolls (last two) are the `Dropped 0 items` lines; the packed ice bricks keep normal friction and 26.4's sounds (client, FBB-38)
+> pbot remove f26p
+> kill @e[type=minecraft:item,x=30240,y=-62,z=30000,dx=16,dy=10,dz=16]
+> fill 30240 -60 30000 30255 -54 30015 minecraft:air
+> forceload remove 30240 30000 30255 30015
+reject Unknown or incomplete command|Incorrect argument
+
+## SQ-FBB-26b | Recipe cross-check with Creative Devtools: results and ingredients of every 26.4 block recipe; none for the ice ball
+@family server/blocks/gameplay
+@group A
+@modset fbb_standalone devtools
+@commands `/cdevtest makes` for the nine blocks and the ice ball, `rdetail` of the snow bricks and packed ice bricks recipes; a placed ice crystal's `state` (light)
+@pass SQ-FBB-26b: snow bricks from 4 snow blocks (x4), packed ice bricks from 4 packed ice (x4), chiseled packed ice from 2 packed ice brick slabs, slab x6, stairs x4, wall x6 shapes, and the stonecutter rows from packed ice and packed ice bricks; `makes item=frostbittenbackport:ice_ball n=0`; the crystal reads light_block=4
+@fails data/frostbittenbackport/recipes/*.json; this set loads KubeJS: a recipe found here but not in FBB-26 is a KubeJS-only leftover in the jar (data/frostbittenbackport/kubejs/)
+pace 0.5
+> forceload add 30260 30000 30275 30015
+sleep 3
+> fill 30260 -61 30000 30275 -61 30015 minecraft:stone
+> fill 30260 -60 30000 30275 -54 30015 minecraft:air
+> cdevtest makes frostbittenbackport:snow_bricks
+> cdevtest makes frostbittenbackport:snow_brick_slab
+> cdevtest makes frostbittenbackport:snow_brick_stairs
+> cdevtest makes frostbittenbackport:snow_brick_wall
+> cdevtest makes frostbittenbackport:packed_ice_bricks
+> cdevtest makes frostbittenbackport:packed_ice_brick_slab
+> cdevtest makes frostbittenbackport:packed_ice_brick_stairs
+> cdevtest makes frostbittenbackport:packed_ice_brick_wall
+> cdevtest makes frostbittenbackport:chiseled_packed_ice
+> cdevtest makes frostbittenbackport:ice_ball
+waitlog verb=makes item=frostbittenbackport:ice_ball n=\d+ 30
+expect verb=makes id=\S+ result=frostbittenbackport:snow_bricks\*4 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:snow_brick_slab\*6 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:snow_brick_stairs\*4 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:snow_brick_wall\*6 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:packed_ice_bricks\*4 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:packed_ice_bricks\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+ result=frostbittenbackport:packed_ice_brick_slab\*2 serializer=minecraft:stonecutting
+expect verb=makes id=\S+ result=frostbittenbackport:packed_ice_brick_stairs\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+ result=frostbittenbackport:packed_ice_brick_wall\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+ result=frostbittenbackport:chiseled_packed_ice\*1 serializer=minecraft:crafting_shaped
+expect verb=makes id=\S+ result=frostbittenbackport:chiseled_packed_ice\*1 serializer=minecraft:stonecutting
+expect verb=makes item=frostbittenbackport:ice_ball n=0
+capture SBR verb=makes id=(\S+) result=frostbittenbackport:snow_bricks\*4 serializer=minecraft:crafting_shaped
+capture PBR verb=makes id=(\S+) result=frostbittenbackport:packed_ice_bricks\*4 serializer=minecraft:crafting_shaped
+> cdevtest rdetail {SBR}
+> cdevtest rdetail {PBR}
+waitlog verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=frostbittenbackport:packed_ice_bricks\*4 ingredients= 20
+expect verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=frostbittenbackport:snow_bricks\*4 ingredients=minecraft:snow_block,minecraft:snow_block,minecraft:snow_block,minecraft:snow_block\b
+expect verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=frostbittenbackport:packed_ice_bricks\*4 ingredients=minecraft:packed_ice,minecraft:packed_ice,minecraft:packed_ice,minecraft:packed_ice\b
+reject verb=makes id=\S*kubejs
+> setblock 30264 -60 30008 frostbittenbackport:ice_crystal[facing=up]
+> cdevtest state 30264 -60 30008
+expect verb=state pos=30264,-60,30008 state="frostbittenbackport:ice_crystal\[facing=up,waterlogged=false\]" .*light_block=4\b
+look SQ-FBB-26b: every makes id is in the frostbittenbackport namespace and matches a file SQ-FBB-18b listed (no other recipe for these items)
+> fill 30260 -60 30000 30275 -54 30015 minecraft:air
+> forceload remove 30260 30000 30275 30015
+reject Unknown or incomplete command|Incorrect argument
+
+## FBB-27 | Ice crystal standalone: faces out from floor, wall and ceiling, takes water, drops itself
+@family server/blocks/gameplay
+@group A
+@commands a stone floor, wall and ceiling; a bot uses an ice crystal on each face; a second crystal placed into a water source; state tests with `execute if block`; `loot spawn ... mine` with a pickaxe
+@pass FBB-27: floor crystal `facing=up`, wall `facing=east`, ceiling `facing=down`; the one in water `waterlogged=true`; mined it drops 1 Ice Crystal (light 4: SQ-FBB-26b; the chime: FBB-38)
+@fails block/IceCrystalBlock (AmethystClusterBlock placement), loot_tables/blocks/ice_crystal.json
+pace 1
+> forceload add 30260 30000 30275 30015
+sleep 3
+> fill 30260 -61 30000 30275 -61 30015 minecraft:stone
+> fill 30260 -60 30000 30275 -54 30015 minecraft:air
+> setblock 30264 -60 30004 minecraft:stone
+> setblock 30268 -57 30004 minecraft:stone
+> pbot spawn f27p 30266.5 -60 30006.5 minecraft:overworld creative
+sleep 5
+> clear f27p
+> pbot inv f27p set 0 frostbittenbackport:ice_crystal 8
+> pbot inv f27p select 0
+> pbot use f27p 30262 -61 30004 up
+> pbot use f27p 30264 -60 30004 east
+> pbot use f27p 30268 -57 30004 down
+> setblock 30270 -60 30004 minecraft:water
+> pbot use f27p 30270 -61 30004 up
+sleep 1
+> execute if block 30262 -60 30004 frostbittenbackport:ice_crystal[facing=up] run say f27 floor up
+> execute if block 30265 -60 30004 frostbittenbackport:ice_crystal[facing=east] run say f27 wall east
+> execute if block 30268 -58 30004 frostbittenbackport:ice_crystal[facing=down] run say f27 ceiling down
+> execute if block 30270 -60 30004 frostbittenbackport:ice_crystal[waterlogged=true] run say f27 waterlogged
+expect \[Server\] f27 floor up
+expect \[Server\] f27 wall east
+expect \[Server\] f27 ceiling down
+expect \[Server\] f27 waterlogged
+> loot spawn 30266.5 -58 30010.5 mine 30265 -60 30004 minecraft:diamond_pickaxe
+expect Dropped 1 \[Ice Crystal\]
+> pbot remove f27p
+> kill @e[type=minecraft:item,x=30260,y=-62,z=30000,dx=16,dy=10,dz=16]
+> fill 30260 -60 30000 30275 -54 30015 minecraft:air
+> forceload remove 30260 30000 30275 30015
+reject Unknown or incomplete command|Incorrect argument
+
+## FBB-28 | Thin icicle standalone: grows to 4 under packed ice and stops; base on about 2 of 3 long columns; melts by a torch and falls on a mob; a trident breaks one; a standing tip hurts more
+@family server/blocks/gameplay
+@group A
+@commands a bot stands near (random ticks need a player); randomTickSpeed 1000; 12 thin icicles under a packed ice ceiling (y -54) with room, 3 over a floor 2 below the ceiling; 150 s; `execute if block` per segment; break the tip of a based column; a torch beside a set column of 4 over a fixed zombie; a trident fired up into one; two zombies dropped 8 blocks onto a standing tip and onto stone
+@pass FBB-28: every long column reaches y -58 and none y -59; 3 to 11 of the 12 tops `attached=true`, none of the 3 short columns; the broken column's top turns `attached=false`; the melted column is gone and the zombie under it hurt; the trident's icicle is gone; the stone zombie's health minus the tip zombie's is above 0
+@fails block/IcicleBlock (grow, refreshBase, baseShown, melting, fallOn, onProjectileHit); FrostbittenRules growth cap; [icicles] baseMinLength 4, baseShare 0.6667 defaults
+pace 0.5
+> scoreboard objectives add fbb dummy
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 30340 30016 30403 30031
+sleep 3
+> fill 30340 -61 30016 30403 -61 30031 minecraft:stone
+> fill 30340 -60 30016 30403 -50 30031 minecraft:air
+> fill 30340 -54 30024 30372 -54 30024 minecraft:packed_ice
+> setblock 30342 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30344 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30346 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30348 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30350 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30352 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30354 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30356 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30358 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30360 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30362 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30364 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> fill 30366 -57 30024 30370 -57 30024 minecraft:stone
+> setblock 30366 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30368 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> setblock 30370 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> pbot spawn f28p 30356.5 -60 30028.5 minecraft:overworld creative
+sleep 5
+> gamerule randomTickSpeed 1000
+sleep 150
+> gamerule randomTickSpeed 3
+> execute if block 30342 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30342
+> execute if block 30344 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30344
+> execute if block 30346 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30346
+> execute if block 30348 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30348
+> execute if block 30350 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30350
+> execute if block 30352 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30352
+> execute if block 30354 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30354
+> execute if block 30356 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30356
+> execute if block 30358 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30358
+> execute if block 30360 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30360
+> execute if block 30362 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30362
+> execute if block 30364 -55 30024 frostbittenbackport:icicle[attached=true] run say f28att 30364
+> execute if block 30366 -55 30024 frostbittenbackport:icicle[attached=true] run say f28short 30366
+> execute if block 30368 -55 30024 frostbittenbackport:icicle[attached=true] run say f28short 30368
+> execute if block 30370 -55 30024 frostbittenbackport:icicle[attached=true] run say f28short 30370
+count \[Server\] f28att 303[4-6]\d$ >= 3
+count \[Server\] f28att 303[4-6]\d$ <= 11
+reject \[Server\] f28short
+# column lengths: `clone ... filtered` counts the icicles of the y -58 row (12 tips) and the y -59 row (none) by copying them 6 blocks away
+> execute store result score f28len4 fbb run clone 30342 -58 30024 30364 -58 30024 30342 -58 30030 filtered frostbittenbackport:icicle
+> execute store result score f28len5 fbb run clone 30342 -59 30024 30364 -59 30024 30342 -59 30030 filtered frostbittenbackport:icicle
+> scoreboard players get f28len4 fbb
+> scoreboard players get f28len5 fbb
+expect f28len4 has 12 \[fbb\]
+expect f28len5 has 0 \[fbb\]
+capture CX \[Server\] f28att (303[4-6]\d)$
+> setblock {CX} -58 30024 minecraft:air destroy
+sleep 2
+> execute if block {CX} -55 30024 frostbittenbackport:icicle[attached=false] run say f28 detached {CX}
+expect \[Server\] f28 detached 303[4-6]\d$
+# melt: a set column of 4 over a fixed zombie, a torch beside its tip, away from the growth row
+> setblock 30390 -54 30024 minecraft:packed_ice
+> setblock 30390 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=base]
+> setblock 30390 -56 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=middle]
+> setblock 30390 -57 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]
+> setblock 30390 -58 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> summon minecraft:zombie 30390.5 -60 30024.5 {Tags:["f28z"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> setblock 30391 -58 30024 minecraft:stone
+> setblock 30391 -57 30024 minecraft:torch
+> tp f28p 30386.5 -60 30028.5
+> gamerule randomTickSpeed 1000
+sleep 30
+> gamerule randomTickSpeed 3
+> execute store result score f28melt fbb run clone 30390 -58 30024 30390 -55 30024 30390 -58 30030 filtered frostbittenbackport:icicle
+> execute store result score f28zh fbb run data get entity @e[tag=f28z,limit=1] Health
+> scoreboard players get f28melt fbb
+> scoreboard players get f28zh fbb
+expect f28melt has 0 \[fbb\]
+expect f28zh has (\d|1\d) \[fbb\]
+# trident: one segment under packed ice, a trident fired straight up into it
+> setblock 30396 -54 30024 minecraft:packed_ice
+> setblock 30396 -55 30024 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]
+> summon minecraft:trident 30396.5 -59 30024.5 {Motion:[0.0d,1.5d,0.0d],pickup:0b}
+sleep 3
+> execute if block 30396 -55 30024 minecraft:air run say f28 trident broke it
+expect \[Server\] f28 trident broke it
+# landing: zombies dropped from y -52 onto a standing tip and onto stone
+> setblock 30400 -60 30020 frostbittenbackport:icicle[vertical_direction=up,thickness=tip]
+> summon minecraft:zombie 30400.5 -52 30020.5 {Tags:["f28t"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:zombie 30400.5 -52 30028.5 {Tags:["f28s"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 4
+> execute store result score f28ht fbb run data get entity @e[tag=f28t,limit=1] Health
+> execute store result score f28hs fbb run data get entity @e[tag=f28s,limit=1] Health
+> scoreboard players operation f28diff fbb = f28hs fbb
+> scoreboard players operation f28diff fbb -= f28ht fbb
+> scoreboard players get f28hs fbb
+> scoreboard players get f28diff fbb
+expect f28hs has 1[3-7] \[fbb\]
+expect f28diff has [1-9]\d* \[fbb\]
+look FBB-28: the share of attached tops is near 2 of 3 (8 of 12); a falling column hurt the melt zombie (its health line)
+> pbot remove f28p
+> kill @e[x=30340,y=-62,z=30016,dx=64,dy=14,dz=16,type=!minecraft:player]
+> fill 30340 -60 30016 30403 -50 30031 minecraft:air
+> forceload remove 30340 30016 30403 30031
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity|That position is not loaded
+
+## FBB-29 | Brittle ice standalone: a mob or player standing on it cracks it to nothing and cracks its neighbors; strays and Frostbitten do not; Silk Touch drops it
+@group A
+@commands night, mobGriefing on; a 3x3 brittle ice floor with a fixed zombie on the middle; single pads under a fixed stray, a fixed Frostbitten and a bot; 12 s; state tests; `loot spawn ... mine` with and without Silk Touch
+@pass FBB-29: the block under the zombie is air; its four side neighbors are air or `age` 1 to 3; the stray's and the Frostbitten's pads still `age=0`; the bot's pad is cracked or gone; only the Silk Touch roll drops Brittle Ice
+@fails block/BrittleIceBlock (stepOn, crack, 24-tick delay, spread), tag frostbittenbackport:does_not_break_brittle_ice; loot_tables/blocks/brittle_ice.json
+pace 0.5
+> scoreboard objectives add fbb dummy
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> gamerule mobGriefing true
+> time set 18000
+> forceload add 30390 30000 30421 30015
+sleep 3
+> fill 30390 -61 30000 30421 -61 30015 minecraft:stone
+> fill 30390 -60 30000 30421 -54 30015 minecraft:air
+> fill 30392 -61 30006 30394 -61 30008 frostbittenbackport:brittle_ice
+> setblock 30400 -61 30007 frostbittenbackport:brittle_ice
+> setblock 30404 -61 30007 frostbittenbackport:brittle_ice
+> setblock 30408 -61 30007 frostbittenbackport:brittle_ice
+> setblock 30414 -61 30007 frostbittenbackport:brittle_ice
+> setblock 30416 -61 30007 frostbittenbackport:brittle_ice
+> summon minecraft:zombie 30393.5 -60 30007.5 {Tags:["f29z"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:stray 30400.5 -60 30007.5 {Tags:["f29s"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon frostbittenbackport:frostbitten 30404.5 -60 30007.5 {Tags:["f29f"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> pbot spawn f29b 30408.5 -60 30007.5 minecraft:overworld survival
+sleep 12
+> scoreboard players set f29n fbb 0
+> execute if block 30393 -61 30007 minecraft:air run say f29 center gone
+> execute unless block 30392 -61 30007 frostbittenbackport:brittle_ice[age=0] run scoreboard players add f29n fbb 1
+> execute unless block 30394 -61 30007 frostbittenbackport:brittle_ice[age=0] run scoreboard players add f29n fbb 1
+> execute unless block 30393 -61 30006 frostbittenbackport:brittle_ice[age=0] run scoreboard players add f29n fbb 1
+> execute unless block 30393 -61 30008 frostbittenbackport:brittle_ice[age=0] run scoreboard players add f29n fbb 1
+> scoreboard players get f29n fbb
+> execute if block 30400 -61 30007 frostbittenbackport:brittle_ice[age=0] run say f29 stray pad whole
+> execute if block 30404 -61 30007 frostbittenbackport:brittle_ice[age=0] run say f29 frostbitten pad whole
+> execute unless block 30408 -61 30007 frostbittenbackport:brittle_ice[age=0] run say f29 bot pad cracked
+expect \[Server\] f29 center gone
+expect f29n has 4 \[fbb\]
+expect \[Server\] f29 stray pad whole
+expect \[Server\] f29 frostbitten pad whole
+expect \[Server\] f29 bot pad cracked
+> loot spawn 30410.5 -58 30012.5 mine 30414 -61 30007 minecraft:diamond_pickaxe{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}
+> loot spawn 30410.5 -58 30012.5 mine 30416 -61 30007 minecraft:diamond_pickaxe
+count Dropped 1 \[Brittle Ice\] == 1
+look FBB-29: the four neighbor tests count blocks that are no longer whole brittle ice (air or cracked); the crack sound and subtitle are the client's
+> pbot remove f29b
+> kill @e[x=30390,y=-64,z=30000,dx=32,dy=12,dz=16,type=!minecraft:player]
+> fill 30390 -61 30000 30421 -61 30015 minecraft:stone
+> forceload remove 30390 30000 30421 30015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
+
+@@section 2
+@@title r1212fbb Frostbitten Backport standalone, normal world: natural spawns and ice caves generation (FBB-30 to FBB-32)
+@@family server/worldgen/biomes
+@@feature frostbitten_backport
+@@phase worldgen
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars frostbittenbackport
+@@sources feature_writeup/frostbitten_backport.md feature_writeup/plan_frostbitten_standalone.md
+@@code development/frostbittenBackport
+@@modset fbb_standalone only
+@@prep B: difficulty=normal spawn-monsters=true
+@@table world
+
+## FBB-30 | Frostbitten spawn naturally in ice spikes at night; some hold ice balls
+@family server/entities/mobs
+@group B
+@odds 0.046 100
+@commands `/locate biome minecraft:ice_spikes`; a creative bot put on the surface there (spreadplayers); night, mob spawning on; 12 rounds of 20 s: count Frostbitten within 128 blocks (best round kept), then kill every other mob so the cap refills
+@pass FBB-30: the best round counts 1 or more Frostbitten; LOOK: some hold an ice ball (about 1 in 4), a few a sharp icicle (Forge default 0.15 of the rest)
+@fails data/frostbittenbackport/forge/biome_modifier/frostbitten_weight_25.json (ice spikes at 25, groups of 4); entity/Frostbitten spawn placement and finalizeSpawn equipment ([frostbitten] iceBallChance 0.25, icicleChance 0.15)
+pace 1
+> scoreboard objectives add fbb dummy
+> gamerule doDaylightCycle false
+> time set 18000
+> gamerule doMobSpawning false
+> locate biome minecraft:ice_spikes
+waitlog The nearest minecraft:ice_spikes is at 300
+capture P The nearest minecraft:ice_spikes is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> pbot spawn f30p {P1} 200 {P3} minecraft:overworld creative
+sleep 20
+> spreadplayers {P1} {P3} 0 2 false f30p
+sleep 10
+> gamerule doMobSpawning true
+> scoreboard players set f30best fbb 0
+> scoreboard players set f30ice fbb 0
+> scoreboard players set f30ici fbb 0
+repeat 12
+sleep 20
+> execute as f30p at @s store result score f30n fbb if entity @e[type=frostbittenbackport:frostbitten,distance=..128]
+> scoreboard players operation f30best fbb > f30n fbb
+> execute as f30p at @s store result score f30i fbb if entity @e[type=frostbittenbackport:frostbitten,distance=..128,nbt={HandItems:[{id:"frostbittenbackport:ice_ball"}]}]
+> scoreboard players operation f30ice fbb > f30i fbb
+> execute as f30p at @s store result score f30s fbb if entity @e[type=frostbittenbackport:frostbitten,distance=..128,nbt={HandItems:[{id:"frostbittenbackport:sharp_icicle"}]}]
+> scoreboard players operation f30ici fbb > f30s fbb
+> execute as f30p at @s run kill @e[distance=..160,type=!minecraft:player,type=!frostbittenbackport:frostbitten]
+end
+> gamerule doMobSpawning false
+> scoreboard players get f30best fbb
+> scoreboard players get f30ice fbb
+> scoreboard players get f30ici fbb
+expect f30best has [1-9]\d* \[fbb\]
+look FBB-30: f30ice is about a quarter of f30best and f30ici small (both can be 0 with few Frostbitten)
+> execute as f30p at @s run kill @e[distance=..200,type=!minecraft:player]
+> pbot remove f30p
+reject Unknown or incomplete command|Incorrect argument|Could not find a biome
+
+## FBB-31 | Parched spawn naturally in the desert at night
+@family server/entities/mobs
+@group B
+@odds 0.09 60
+@commands `/locate biome minecraft:desert`; a creative bot on the surface there; night, mob spawning on; 10 rounds of 20 s: count Parched within 128 blocks (best kept), kill every other mob
+@pass FBB-31: the best round counts 1 or more Parched
+@fails data/frostbittenbackport/forge/biome_modifier/parched_desert.json (weight 50, groups of 4); entity/Parched spawn rules (Monster.checkMonsterSpawnRules)
+@absent frostbittenbackport:parched (registered after the last /dumpall)
+pace 1
+> scoreboard objectives add fbb dummy
+> gamerule doDaylightCycle false
+> time set 18000
+> gamerule doMobSpawning false
+> locate biome minecraft:desert
+waitlog The nearest minecraft:desert is at 300
+capture Q The nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> pbot spawn f31p {Q1} 200 {Q3} minecraft:overworld creative
+sleep 20
+> spreadplayers {Q1} {Q3} 0 2 false f31p
+sleep 10
+> gamerule doMobSpawning true
+> scoreboard players set f31best fbb 0
+repeat 10
+sleep 20
+> execute as f31p at @s store result score f31n fbb if entity @e[type=frostbittenbackport:parched,distance=..128]
+> scoreboard players operation f31best fbb > f31n fbb
+> execute as f31p at @s run kill @e[distance=..160,type=!minecraft:player,type=!frostbittenbackport:parched]
+end
+> gamerule doMobSpawning false
+> scoreboard players get f31best fbb
+expect f31best has [1-9]\d* \[fbb\]
+> execute as f31p at @s run kill @e[distance=..200,type=!minecraft:player]
+> pbot remove f31p
+reject Unknown or incomplete command|Incorrect argument|Could not find a biome
+
+## FBB-32 | Ice caves generate with the jar default on: /locate finds the biome; crystals, icicles, brittle ice lids, packed ice and calcite bands; no worldgen errors
+@family server/worldgen/biomes
+@group B
+@commands the B world was created with `[iceCaves] generate = true` (jar default, config/ empty); `/locate biome frostbittenbackport:ice_caves`; forceload 96 x 96 blocks around the result; 90 s; block counts with `fill ... replace` over 9 boxes of 32 x 32 x 32 centered on the located height (destructive: test area only); log greps
+@pass FBB-32: locate succeeds; the 9 boxes hold ice crystals, icicles, brittle ice and calcite (each 1 or more) and 500 or more packed ice; no `Detected setBlock in a far chunk` naming frostbittenbackport, no ERROR naming frostbittenbackport, no `That position is not loaded`
+@fails mixin/MultiNoiseBiomeSourceMixin (26.4 climate point without TerraBlender, CS-155), worldgen/IceCaveBiomes; worldgen/biome/ice_caves.json features; CrevasseFeature (brittle ice lid), IcicleClusterFeature, LargeIcicleFeature, IceCaveBandsFeature (calcite and packed ice bands), SequenceFeature + OreFeatureMixin (ores); FBConfig ICE_CAVES default
+@absent frostbittenbackport:ice_caves (registered after the last /dumpall)
+pace 0.2
+> scoreboard objectives add fbb dummy
+> locate biome frostbittenbackport:ice_caves
+waitlog The nearest frostbittenbackport:ice_caves is at 600
+capture P The nearest frostbittenbackport:ice_caves is at \[(-?\d+), (-?\d+), (-?\d+)\]
+> forceload add {P1-48} {P3-48} {P1+47} {P3+47}
+sleep 90
+> scoreboard players set f32cr fbb 0
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3-48} {P1-17} {P2+15} {P3-17} minecraft:air replace frostbittenbackport:ice_crystal
+> scoreboard players operation f32cr fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3-16} {P1-17} {P2+15} {P3+15} minecraft:air replace frostbittenbackport:ice_crystal
+> scoreboard players operation f32cr fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3+16} {P1-17} {P2+15} {P3+47} minecraft:air replace frostbittenbackport:ice_crystal
+> scoreboard players operation f32cr fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3-48} {P1+15} {P2+15} {P3-17} minecraft:air replace frostbittenbackport:ice_crystal
+> scoreboard players operation f32cr fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3-16} {P1+15} {P2+15} {P3+15} minecraft:air replace frostbittenbackport:ice_crystal
+> scoreboard players operation f32cr fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3+16} {P1+15} {P2+15} {P3+47} minecraft:air replace frostbittenbackport:ice_crystal
+> scoreboard players operation f32cr fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3-48} {P1+47} {P2+15} {P3-17} minecraft:air replace frostbittenbackport:ice_crystal
+> scoreboard players operation f32cr fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3-16} {P1+47} {P2+15} {P3+15} minecraft:air replace frostbittenbackport:ice_crystal
+> scoreboard players operation f32cr fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3+16} {P1+47} {P2+15} {P3+47} minecraft:air replace frostbittenbackport:ice_crystal
+> scoreboard players operation f32cr fbb += f32t fbb
+> scoreboard players get f32cr fbb
+> scoreboard players set f32ic fbb 0
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3-48} {P1-17} {P2+15} {P3-17} minecraft:glass replace frostbittenbackport:icicle
+> scoreboard players operation f32ic fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3-16} {P1-17} {P2+15} {P3+15} minecraft:glass replace frostbittenbackport:icicle
+> scoreboard players operation f32ic fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3+16} {P1-17} {P2+15} {P3+47} minecraft:glass replace frostbittenbackport:icicle
+> scoreboard players operation f32ic fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3-48} {P1+15} {P2+15} {P3-17} minecraft:glass replace frostbittenbackport:icicle
+> scoreboard players operation f32ic fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3-16} {P1+15} {P2+15} {P3+15} minecraft:glass replace frostbittenbackport:icicle
+> scoreboard players operation f32ic fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3+16} {P1+15} {P2+15} {P3+47} minecraft:glass replace frostbittenbackport:icicle
+> scoreboard players operation f32ic fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3-48} {P1+47} {P2+15} {P3-17} minecraft:glass replace frostbittenbackport:icicle
+> scoreboard players operation f32ic fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3-16} {P1+47} {P2+15} {P3+15} minecraft:glass replace frostbittenbackport:icicle
+> scoreboard players operation f32ic fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3+16} {P1+47} {P2+15} {P3+47} minecraft:glass replace frostbittenbackport:icicle
+> scoreboard players operation f32ic fbb += f32t fbb
+> scoreboard players get f32ic fbb
+> scoreboard players set f32br fbb 0
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3-48} {P1-17} {P2+15} {P3-17} minecraft:glass replace frostbittenbackport:brittle_ice
+> scoreboard players operation f32br fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3-16} {P1-17} {P2+15} {P3+15} minecraft:glass replace frostbittenbackport:brittle_ice
+> scoreboard players operation f32br fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3+16} {P1-17} {P2+15} {P3+47} minecraft:glass replace frostbittenbackport:brittle_ice
+> scoreboard players operation f32br fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3-48} {P1+15} {P2+15} {P3-17} minecraft:glass replace frostbittenbackport:brittle_ice
+> scoreboard players operation f32br fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3-16} {P1+15} {P2+15} {P3+15} minecraft:glass replace frostbittenbackport:brittle_ice
+> scoreboard players operation f32br fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3+16} {P1+15} {P2+15} {P3+47} minecraft:glass replace frostbittenbackport:brittle_ice
+> scoreboard players operation f32br fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3-48} {P1+47} {P2+15} {P3-17} minecraft:glass replace frostbittenbackport:brittle_ice
+> scoreboard players operation f32br fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3-16} {P1+47} {P2+15} {P3+15} minecraft:glass replace frostbittenbackport:brittle_ice
+> scoreboard players operation f32br fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3+16} {P1+47} {P2+15} {P3+47} minecraft:glass replace frostbittenbackport:brittle_ice
+> scoreboard players operation f32br fbb += f32t fbb
+> scoreboard players get f32br fbb
+> scoreboard players set f32pi fbb 0
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3-48} {P1-17} {P2+15} {P3-17} minecraft:blue_ice replace minecraft:packed_ice
+> scoreboard players operation f32pi fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3-16} {P1-17} {P2+15} {P3+15} minecraft:blue_ice replace minecraft:packed_ice
+> scoreboard players operation f32pi fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3+16} {P1-17} {P2+15} {P3+47} minecraft:blue_ice replace minecraft:packed_ice
+> scoreboard players operation f32pi fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3-48} {P1+15} {P2+15} {P3-17} minecraft:blue_ice replace minecraft:packed_ice
+> scoreboard players operation f32pi fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3-16} {P1+15} {P2+15} {P3+15} minecraft:blue_ice replace minecraft:packed_ice
+> scoreboard players operation f32pi fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3+16} {P1+15} {P2+15} {P3+47} minecraft:blue_ice replace minecraft:packed_ice
+> scoreboard players operation f32pi fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3-48} {P1+47} {P2+15} {P3-17} minecraft:blue_ice replace minecraft:packed_ice
+> scoreboard players operation f32pi fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3-16} {P1+47} {P2+15} {P3+15} minecraft:blue_ice replace minecraft:packed_ice
+> scoreboard players operation f32pi fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3+16} {P1+47} {P2+15} {P3+47} minecraft:blue_ice replace minecraft:packed_ice
+> scoreboard players operation f32pi fbb += f32t fbb
+> scoreboard players get f32pi fbb
+> scoreboard players set f32ca fbb 0
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3-48} {P1-17} {P2+15} {P3-17} minecraft:tuff replace minecraft:calcite
+> scoreboard players operation f32ca fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3-16} {P1-17} {P2+15} {P3+15} minecraft:tuff replace minecraft:calcite
+> scoreboard players operation f32ca fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-48} {P2-16} {P3+16} {P1-17} {P2+15} {P3+47} minecraft:tuff replace minecraft:calcite
+> scoreboard players operation f32ca fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3-48} {P1+15} {P2+15} {P3-17} minecraft:tuff replace minecraft:calcite
+> scoreboard players operation f32ca fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3-16} {P1+15} {P2+15} {P3+15} minecraft:tuff replace minecraft:calcite
+> scoreboard players operation f32ca fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1-16} {P2-16} {P3+16} {P1+15} {P2+15} {P3+47} minecraft:tuff replace minecraft:calcite
+> scoreboard players operation f32ca fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3-48} {P1+47} {P2+15} {P3-17} minecraft:tuff replace minecraft:calcite
+> scoreboard players operation f32ca fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3-16} {P1+47} {P2+15} {P3+15} minecraft:tuff replace minecraft:calcite
+> scoreboard players operation f32ca fbb += f32t fbb
+> execute store result score f32t fbb run fill {P1+16} {P2-16} {P3+16} {P1+47} {P2+15} {P3+47} minecraft:tuff replace minecraft:calcite
+> scoreboard players operation f32ca fbb += f32t fbb
+> scoreboard players get f32ca fbb
+expect f32cr has [1-9]\d* \[fbb\]
+expect f32ic has [1-9]\d* \[fbb\]
+expect f32br has [1-9]\d* \[fbb\]
+expect f32pi has ([5-9]\d\d|\d{4,}) \[fbb\]
+expect f32ca has [1-9]\d* \[fbb\]
+bootreject Detected setBlock in a far chunk.*frostbittenbackport
+bootreject /(ERROR|FATAL)\].*frostbittenbackport
+reject Detected setBlock in a far chunk.*frostbittenbackport|That position is not loaded|Could not find a biome
+look FBB-32: the located y is underground (below sea level); the counts are plausible for an ice cave (crystals and icicles in the tens, packed ice in the thousands); ores and the look of crevasses are a client walk (not in this flow)
+> forceload remove {P1-48} {P3-48} {P1+47} {P3+47}

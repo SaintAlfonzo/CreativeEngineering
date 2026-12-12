@@ -200,7 +200,6 @@ IN_TREE_EXTRA_SRC = {
 	'creativeCompat': ['kubejs/data/creativecompat/kubejs', 'kubejs/assets/creativecompat/kubejs'],
 	'creativeElements': ['kubejs/data/creativeelements/kubejs', 'kubejs/data/creativecompat/tags/items/physics',
 						 'development/shared'],
-	'frostbittenBackport': ['kubejs/data/frostbittenbackport/kubejs'],
 	'creativeLoot': ['kubejs/data/creativeloot/kubejs'],
 	'creativeWorldgen': ['development/creativeWorldgen/members', 'kubejs/data/creativeworldgen/kubejs',
 						 'kubejs/data/moremooblooms/moobloom_spawns', 'development/shared'],
@@ -314,8 +313,6 @@ KUBEJS_CLASSES = [
 	('assets/creativecompat/kubejs/*', 'dev'),
 	# Creative Elements' server script tree: the same, shipped only inside the creativeelements jar
 	('data/creativeelements/kubejs/*', 'dev'),
-	# Frostbitten Backport's server script tree: the same, shipped only inside the frostbittenbackport jar
-	('data/frostbittenbackport/kubejs/*', 'dev'),
 	# Creative Loot's server script tree (with the loot framework's loot_config.json / loot_index.json): the same,
 	# shipped only inside the creativeloot jar
 	('data/creativeloot/kubejs/*', 'dev'),

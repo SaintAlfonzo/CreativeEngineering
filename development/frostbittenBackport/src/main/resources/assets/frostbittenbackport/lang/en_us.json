@@ -40,5 +40,6 @@
   "item.frostbittenbackport.parched_spawn_egg": "Parched Spawn Egg",
   "subtitles.entity.parched.ambient": "Parched crackles",
   "subtitles.entity.parched.hurt": "Parched is hurt",
-  "subtitles.entity.parched.death": "Parched dies"
+  "subtitles.entity.parched.death": "Parched dies",
+  "frostbittenbackport.assets.missing": "Frostbitten Backport could not get its Minecraft %1$s textures and sounds. It tries again on the next launch; to use a %1$s client jar you already have, set localJar in config/frostbittenbackport-client.toml. Details are in the log (FrostbittenAssets); the files go to %2$s in the game folder."
 }

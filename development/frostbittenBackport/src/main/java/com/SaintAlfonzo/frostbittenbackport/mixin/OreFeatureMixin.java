@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Records the position an ore target is tested at, for the {@code height_match} rule test (row {@code creative-split #8}). */
+/** Records the position an ore target is tested at, for the {@code height_match} rule test. */
 @Mixin(OreFeature.class)
 public abstract class OreFeatureMixin {
 	@Inject(method = "canPlaceOre", at = @At("HEAD"))

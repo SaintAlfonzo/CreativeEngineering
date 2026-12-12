@@ -19,7 +19,7 @@ import net.minecraft.world.level.material.Fluids;
  * Hanging icicles under a cave ceiling (26.4's icicle_cluster, ceiling only, written for 1.19.2 and simplified): around
  * the origin, each column within the radius finds the ceiling near the origin's and, by chance falling toward the rim,
  * hangs an icicle as long as the cluster height at the center and shorter outward (at least 1, never touching the
- * floor). Long enough columns get the attached base by the base rule (FB-6, FB-7). 26.4 also turns the ceiling above
+ * floor). Long enough columns get the attached base by the base rule. 26.4 also turns the ceiling above
  * into packed ice; this does not (its replaceable list is empty in 26.4's icicle_cluster).
  */
 public class IcicleClusterFeature extends Feature<IcicleClusterConfig> {

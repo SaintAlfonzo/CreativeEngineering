@@ -26,12 +26,12 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.PushReaction;
 
 /**
- * Minecraft 26.4's brittle ice (row {@code temperature #32}, FB-2), the lid of 26.4's ice crevasses. A living mob or
+ * Minecraft 26.4's brittle ice, the lid of 26.4's ice crevasses. A living mob or
  * player standing on it cracks it one stage (age 0 to 3, at most once per 24 ticks); past stage 3 it breaks into
  * nothing, and a break cracks the brittle ice beside it. Mobs crack it only with mobGriefing, players not in spawn
  * protection; {@code #frostbittenbackport:does_not_break_brittle_ice} (Frostbitten, stray) never do. It drops only
- * with Silk Touch and melts away in bright block light like ice. The pack generates Immersive Weathering's thin ice
- * instead (FB-2), so this block appears only through the ported ice caves biome or commands.
+ * with Silk Touch and melts away in bright block light like ice. It generates as the lid of the
+ * ice caves' crevasses.
  */
 public class BrittleIceBlock extends HalfTransparentBlock {
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_3;

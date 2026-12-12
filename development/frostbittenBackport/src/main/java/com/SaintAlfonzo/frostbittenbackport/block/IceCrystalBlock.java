@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Minecraft 26.4's ice crystal (row {@code temperature #31}): a crystal cluster 7 high and 10 wide on any sturdy face,
+ * Minecraft 26.4's ice crystal: a crystal cluster 7 high and 10 wide on any sturdy face,
  * waterloggable, light 4. On packed ice it chimes now and then (1 in 250 animate ticks).
  */
 public class IceCrystalBlock extends AmethystClusterBlock {

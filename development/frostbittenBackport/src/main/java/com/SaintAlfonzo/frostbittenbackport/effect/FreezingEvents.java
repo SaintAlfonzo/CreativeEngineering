@@ -11,7 +11,7 @@ import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
- * The Freezing effect's work (row {@code temperature #29}):
+ * The Freezing effect's work:
  * <ul>
  *   <li>Each tick the holder (if it can freeze) gains 1 frozen tick up to fully frozen and does not thaw: added at
  *       the start of the tick so that 1.19.2's own update in aiStep (+1 in powder snow, else -2) leaves a net +1

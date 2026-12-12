@@ -15,7 +15,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * 26.4's ore target predicates missing in 1.19.2 (row {@code creative-split #8}): {@code any_of}, {@code all_of} and
+ * 26.4's ore target predicates missing in 1.19.2: {@code any_of}, {@code all_of} and
  * {@code height_match}. 1.19.2's rule tests see only the block state; {@code height_match} reads the position the ore
  * feature is testing, which {@link com.SaintAlfonzo.frostbittenbackport.mixin.OreFeatureMixin} records around
  * {@code OreFeature.canPlaceOre}. Outside an ore feature it never matches.
