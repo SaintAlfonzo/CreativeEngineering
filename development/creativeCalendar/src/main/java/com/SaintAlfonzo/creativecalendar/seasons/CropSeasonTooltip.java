@@ -18,8 +18,9 @@ import java.util.Locale;
  * The crop type's seasons on its planting item (and, through {@link #summary}, on WTHIT): "Fertile: Spring" and
  * "Offseason: Winter, Dry" from the type's table (warm crops too: "Fertile: Summer, Dry"), Nether and End crops
  * "Season: Nether" / "Season: End", cave crops their heights, grapes their biome families ("Fertile: Cold biomes",
- * "Offseason: Warm biomes, Arid biomes"). After the seasons come the all-year climates: "Arid" where the arid column
- * is fertile or off, "Fungal" where the fungal one is (crops #66, seasons #4). Neutral seasons are not shown.
+ * "Offseason: Warm biomes, Arid biomes"). After the seasons come the all-year climates: "Frozen" (the winter column)
+ * and "Arid" where that column is fertile or off, "Fungal" only where the crop is fertile in it (crops #66, seasons #4,
+ * DF40). Neutral seasons are not shown.
  * feature_writeup/crops.md 2.12.1.
  */
 @Mod.EventBusSubscriber(modid = CreativeCalendar.MOD_ID, value = Dist.CLIENT)
@@ -92,8 +93,11 @@ public final class CropSeasonTooltip {
 		for (int i = 0; i < 2; i++) {
 			if (type.wetDry[i] == f) parts.add(Component.translatable(KEY + WET_DRY[i]));
 		}
+		// DF40 (owner ruling): Frozen (the winter column all year) and Arid on the fertile and the off line alike;
+		// Fungal only where the crop is fertile in it.
+		if (type.fourSeasons[3] == f) parts.add(Component.translatable(KEY + "frozen"));
 		if (type.arid == f) parts.add(Component.translatable(KEY + "arid"));
-		if (type.fungal == f) parts.add(Component.translatable(KEY + "fungal"));
+		if (type.fungal == f && f == CropSeasons.Fertility.FERTILE) parts.add(Component.translatable(KEY + "fungal"));
 		if (parts.isEmpty()) return null;
 		return list(parts);
 	}

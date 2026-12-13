@@ -716,6 +716,35 @@ From [plan_batch_faults_perf_1129.md](old_plans_need_execute/plan_batch_faults_p
 - **DF34**: Courier Spawn Point recipe and texture (`mod-integration #9`, `#8`) -> Both pinned: they wait on Creative
   Loot. Not a ruling on the recipe itself (owner, 2026-12-10)
 
+### 4.24 2026-12-13: DF36 to DF51 (crop season defaults, wood cut redesign)
+
+- **DF36**: Grass in arid biomes (`crops #66`) -> grass is off in arid biomes too (owner, 2026-12-13)
+- **DF37**, **DF39**: Fungal HUD color and sky; grapes in fungal biomes -> kept as built (Autumn's color, sky tint 0.5;
+  every grape neutral in fungal biomes) (owner, 2026-12-13)
+- **DF38**: Which biomes are fungal (`seasons #4`) -> Terralith Mirage Isles joins Mushroom Fields in the fungal season
+  list (owner, 2026-12-13)
+- **DF40**: Tooltip lines (`crops #66`) -> "Fungal" is shown only for crops that are fertile in it; "Arid" and "Frozen"
+  are shown on both the fertile and the off-season lines (owner, 2026-12-13)
+- **DF41**: Mini melon (`crops #65`) -> it should exist now (Delightful's, spawns in the world); verify the block and
+  type it in the season table (owner, 2026-12-13; the doc's claim that the pack registers none is to be checked)
+- **DF42 to DF48**: Every Compat and D&D wood cut (`performance-and-server #42`, `#44`, `#45`; perf.md 11.4) -> redesign
+  (owner, 2026-12-13, "assume a fresh install"): no save swaps and no twin swapping for any cut block (the DF42
+  nearest-wood table, DF45 oak twins, DF46 split, DF48 survivors and dummy handling are void); Every Compat
+  registration follows its config (DF43) and its content is dropped there; smoked wood and its Every Compat blocks are
+  removed; treated wood is added to the Every Compat wood list as a standard wood; every Create: Dreams & Desires wood
+  is dropped entirely (not only rose; the Steam 'n' Rails rose tracks and ids other mods build from those wood types go
+  with it, owner 2026-12-13: everything of those woods); the Handcrafted boards of the cut woods are cut too (DF47). Needs intake: rewrite `tools/gen_block_cuts.py`
+  (`NEAREST`, `MOD_CUTS`), the swap lists, the lint and tests PF-42 to PF-45 and PF-121 to PF-124; cut ids a world still
+  holds are replaced with the oak equivalent (owner, 2026-12-13, "replace w/ oak"): the one swap kept, one oak target per cut
+  block (oak where Every Compat or the base mod has none: the base mod's oak block), not the kept-wood table of DF42; a
+  chest or drawer loses its contents if the oak block has another block entity type, accepted.
+- **DF49**: Small Dark Fire frames (`generators-and-tests #54`) -> also fill small frames with vanilla portal blocks
+  when Immersive Portals declines (owner, 2026-12-13)
+- **DF50**: Honey and slime as frame camo (`blockrunner #37`) -> add honey and slime blocks to
+  `#framedblocks:frameable`; BR-15 then tests framed honey (-0.055) (owner, 2026-12-13)
+- **DF51**: Fluid Jug on water (`hearth-and-harvest #19`) -> behaves like a bucket (the built default), no change
+  (owner, 2026-12-13)
+
 ## 5. Merged from
 
 Records only, not edited any more: the plans linked in section 4, plus
@@ -758,3 +787,9 @@ questions, failures and looks moved here.
 - 2026-12-11: crop season rows built (orchestration 2026-12-11, unattended): `crops #65` to `#68`, `seasons #4`,
   `wild-crops #18` at Testing (Creative Calendar jar built; crops.md 2.12.1 "As built", CR-112 to CR-119, weather.md
   WE-37, WE-38). Agent defaults DF36 to DF41 in the decisions doc. No changelog bullet (plan not finished).
+- 2026-12-13: section 4.24 deltas built (orchestration 2026-12-13, lane C): DF36 grass off in arid, DF40 tooltip words
+  (`crops #66`), DF38 Mirage Isles fungal (`seasons #4`), DF41 mini melon typed warm_wet (`crops #65`) in Creative
+  Calendar and its runtime data; DF49 small Dark Fire frames get vanilla portal blocks (`generators-and-tests #54`,
+  Creative Magic). Not built: DF50 (`blockrunner #37`, needs a Creative Common block_dict key, asked), DF42 to DF48
+  (wood cut redesign: Creative Common and an intake first). DF37, DF39, DF51 need no change. No changelog bullet (plan
+  not finished).

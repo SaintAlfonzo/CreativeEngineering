@@ -10,6 +10,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.level.BlockEvent.PortalSpawnEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -150,6 +151,38 @@ public class PortalFailureHandler {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * DF49 (owner ruling, generators-and-tests #54): a Dark Fire frame smaller than vanilla's 2 x 3 that Immersive
+	 * Portals declined (or IP is not loaded) is filled with vanilla portal blocks, when its interior is closed and at
+	 * least 2 tall (a 1 x 2 lights, a 1 x 1 does not, NP-06). Placed with flags 18 like PortalShape.createPortalBlocks,
+	 * so the blocks do not run the vanilla shape check on each other; touching the frame breaks them as usual.
+	 * Returns false (nothing placed) when no axis closes or the interior is 1 tall.
+	 */
+	public static boolean lightSmallFrame(Level level, BlockPos pos) {
+		for (Direction.Axis axis : new Direction.Axis[] { Direction.Axis.X, Direction.Axis.Z }) {
+			Set<BlockPos> interior = new HashSet<>();
+			if (!fill(level, pos, axis, interior, new HashSet<>())) {
+				continue;
+			}
+			int minY = Integer.MAX_VALUE;
+			int maxY = Integer.MIN_VALUE;
+			for (BlockPos p : interior) {
+				minY = Math.min(minY, p.getY());
+				maxY = Math.max(maxY, p.getY());
+			}
+			if (maxY - minY < 1) {
+				return false;
+			}
+			BlockState portal = Blocks.NETHER_PORTAL.defaultBlockState().setValue(NetherPortalBlock.AXIS, axis);
+			for (BlockPos p : interior) {
+				level.setBlock(p, portal, 18);
+			}
+			LOGGER.info("[PortalFailureHandler] small frame lit with {} vanilla portal blocks at {} (DF49)", interior.size(), pos);
+			return true;
+		}
+		return false;
 	}
 
 	/** Flood fill of {@link #tryFrame}: true when the region closes; {@code interior} and {@code frame} hold it. */

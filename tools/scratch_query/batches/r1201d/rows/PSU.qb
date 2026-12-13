@@ -1037,7 +1037,7 @@ look grassOffPenalty = 0.5 in the toml; both pad locates report (0 blocks away) 
 ## CQ-PST-05
 @group client
 @commands `/season set mid_winter` in a temperate biome; hover a grass block item and a fern item; look at a grass block with WTHIT; `/season set mid_spring`, look again
-@pass tooltip "Offseason: Winter" on both; WTHIT on the grass block in winter red "Offseason here: grows slower", nothing in spring
+@pass tooltip "Offseason: Winter, Frozen, Arid" on both (grass off in arid and Frozen shown since DF36, DF40, 2026-12-13); WTHIT on the grass block in winter red "Offseason here: grows slower", nothing in spring
 @fails GRASS type missing from the tag, tooltip or WTHIT
 @jars creativecommon
 @superseded hand check in feature_writeup/testing/user_checks.md

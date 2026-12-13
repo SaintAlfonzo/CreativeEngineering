@@ -24,7 +24,7 @@
 ## CR-112 | retyped crop tooltips (crops #65, #68)
 @group B
 @commands `/csf item` on pumpkin seeds, tomato seeds, cabbage seeds, bamboo, potato, Floral Enchantment poppy and sunflower bush, Hearth and Harvest sunflower seeds; `/csf at` a treated-stick tomato
-@pass summary keys: pumpkin fertile(autumn) off(winter, arid); tomato fertile(summer, dry) off(winter) and the treated-stick tomato block type WARM_DRY; cabbage fertile(winter) off(summer, wet, dry, arid); bamboo fertile(spring) off(winter, arid); potato fertile(autumn); poppy and sunflower bush lines=0; H&H sunflower seeds fertile(summer, dry)
+@pass summary keys (frozen beside winter since DF40, 2026-12-13): pumpkin fertile(autumn) off(winter, frozen, arid); tomato fertile(summer, dry) off(winter) and the treated-stick tomato block type WARM_DRY; cabbage fertile(winter) off(summer, wet, dry, arid); bamboo fertile(spring) off(winter, arid); potato fertile(autumn); poppy and sunflower bush lines=0; H&H sunflower seeds fertile(summer, dry)
 @fails crop_seasons.json type lists (kubejs/generation_scripts/worldgen/crop_seasons.json) and the tags cropseasontags.js builds; CropSeasons.fertility / seasonal / familyAt; season_types.json biome types; SeasonTypes; CropSeasonTooltip.summary; the client half (real text) is CQ-CR-112
 @from CR-112
 pace 1
@@ -33,13 +33,13 @@ reject \[csf\] .*done=0
 reject \[cdevtest\] .*done=0
 reject Enum constant must be one of
 > csf item P112PUMP minecraft:pumpkin_seeds
-expect \[csf\] tag=P112PUMP item=minecraft:pumpkin_seeds .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.autumn\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.arid\)$
+expect \[csf\] tag=P112PUMP item=minecraft:pumpkin_seeds .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.autumn\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.frozen, creativeengineering.crop_season.arid\)$
 > csf item P112TOM farmersdelight:tomato_seeds
-expect \[csf\] tag=P112TOM item=farmersdelight:tomato_seeds .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.summer, creativeengineering.crop_season.dry\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter\)$
+expect \[csf\] tag=P112TOM item=farmersdelight:tomato_seeds .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.summer, creativeengineering.crop_season.dry\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.frozen\)$
 > csf item P112CAB farmersdelight:cabbage_seeds
-expect \[csf\] tag=P112CAB item=farmersdelight:cabbage_seeds .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.winter\) \| creativeengineering.crop_season.off\(desc.sereneseasons.summer, creativeengineering.crop_season.wet, creativeengineering.crop_season.dry, creativeengineering.crop_season.arid\)$
+expect \[csf\] tag=P112CAB item=farmersdelight:cabbage_seeds .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.winter, creativeengineering.crop_season.frozen\) \| creativeengineering.crop_season.off\(desc.sereneseasons.summer, creativeengineering.crop_season.wet, creativeengineering.crop_season.dry, creativeengineering.crop_season.arid\)$
 > csf item P112BAM minecraft:bamboo
-expect \[csf\] tag=P112BAM item=minecraft:bamboo .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.spring\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.arid\)$
+expect \[csf\] tag=P112BAM item=minecraft:bamboo .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.spring\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.frozen, creativeengineering.crop_season.arid\)$
 > csf item P112POT minecraft:potato
 expect \[csf\] tag=P112POT item=minecraft:potato .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.autumn\)( \|.*)?$
 > csf item P112POPPY floralench:poppy_bush
@@ -324,7 +324,7 @@ reject \[csf\] .*done=0
 reject \[cdevtest\] .*done=0
 reject Enum constant must be one of
 > csf item P117COL farmersdelight:red_mushroom_colony
-expect \[csf\] tag=P117COL item=farmersdelight:red_mushroom_colony .*summary=creativeengineering.crop_season.fertile\(creativeengineering.crop_season.fungal\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.arid\)$
+expect \[csf\] tag=P117COL item=farmersdelight:red_mushroom_colony .*summary=creativeengineering.crop_season.fertile\(creativeengineering.crop_season.fungal\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.frozen, creativeengineering.crop_season.arid\)$
 > cdevtest season minecraft:mushroom_fields,minecraft:plains
 > forceload add -4000 -4000
 > execute positioned -4000 64 -4000 run locate biome minecraft:mushroom_fields
@@ -389,9 +389,9 @@ reject \[csf\] .*done=0
 reject \[cdevtest\] .*done=0
 reject Enum constant must be one of
 > csf item P118BAN neapolitan:banana_frond
-expect \[csf\] tag=P118BAN item=neapolitan:banana_frond .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.summer, creativeengineering.crop_season.wet\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.arid\)$
+expect \[csf\] tag=P118BAN item=neapolitan:banana_frond .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.summer, creativeengineering.crop_season.wet\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.frozen, creativeengineering.crop_season.arid\)$
 > csf item P118RUB myrtrees:rubberwood_sapling
-expect \[csf\] tag=P118RUB item=myrtrees:rubberwood_sapling .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.summer, creativeengineering.crop_season.wet\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.arid\)$
+expect \[csf\] tag=P118RUB item=myrtrees:rubberwood_sapling .*summary=creativeengineering.crop_season.fertile\(desc.sereneseasons.summer, creativeengineering.crop_season.wet\) \| creativeengineering.crop_season.off\(desc.sereneseasons.winter, creativeengineering.crop_season.frozen, creativeengineering.crop_season.arid\)$
 > csf item P118OAK minecraft:oak_sapling
 expect \[csf\] tag=P118OAK item=minecraft:oak_sapling .*display=null lines=0( |$)
 > locate biome minecraft:plains

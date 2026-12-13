@@ -1179,23 +1179,25 @@ DF36 to DF41 in [plan_dated_fixes_decisions.md](plan_dated_fixes_decisions.md)):
 - `CropSeasons.Type` carries an `arid` and a `fungal` column beside the four seasons and wet/dry; frozen and permanent
   winter biomes read the winter column (the table's frozen column equals it for every type). New type `desert`
   (cactus). Temperate and autumn fruit are neutral in both wet/dry seasons. Mushroom has its own table and stays
-  fertile in any `#forge:is_mushroom` biome (Fungal Caves, Glimmering Weald, Mirage Isles included, DF38). Grass keeps
-  neutral in arid biomes (DF36).
+  fertile in any `#forge:is_mushroom` biome (Fungal Caves, Glimmering Weald, Mirage Isles included, DF38). Grass is off
+  in arid biomes (DF36, owner, 2026-12-13; built 2026-12-11 as neutral).
 - Grapes: `CropSeasons.grapeFertility` on the family chain (families frozen, cold, temperate, warm dry, warm wet,
   arid); grapes are neutral in fungal biomes (DF39). Tooltip off lists: temperate grapes "Frozen biomes, Arid biomes",
   cold grapes "Warm biomes, Arid biomes", warm grapes "Frozen biomes, Cold biomes".
-- Tooltips and WTHIT add "Arid" and "Fungal" to the fertile and offseason lists where those columns are fertile or
-  off (DF40): e.g. wheat "Offseason: Winter, Arid", cactus "Fertile: Arid" / "Offseason: Spring, Autumn, Winter, Wet",
-  mushroom colonies "Fertile: Fungal" / "Offseason: Winter, Arid".
+- Tooltips and WTHIT add "Frozen" (beside the winter column) and "Arid" to the fertile and offseason lists where
+  those columns are fertile or off, "Fungal" only to the fertile list (DF40, owner, 2026-12-13): e.g. wheat
+  "Offseason: Winter, Frozen, Arid", cactus "Fertile: Arid" / "Offseason: Spring, Autumn, Winter, Frozen, Wet",
+  mushroom colonies "Fertile: Fungal" / "Offseason: Winter, Frozen, Arid".
 - Cave crops off above y 64: `caveOffAboveY` default and `config/creativecalendar-common.toml` (copy in
   `configs_edited/root_config/`).
-- Fungal season: biome tag `creativecalendar:seasons/fungal` from season_types.json `fungal` (Mushroom Fields only,
-  DF38), kept outside `SeasonTypes.Type` so other jars that switch over the type (Creative Elements' climate) see an
+- Fungal season: biome tag `creativecalendar:seasons/fungal` from season_types.json `fungal` (Mushroom Fields and,
+  since 2026-12-13, Terralith Mirage Isles, DF38), kept outside `SeasonTypes.Type` so other jars that switch over the type (Creative Elements' climate) see an
   untagged biome; details in [weather.md](weather.md) 3.1.
 - Per-crop types in crop_seasons.json as the table above; flax dropped from the json; the 17 Floral Enchantment bushes
   untyped (`floralench:sunflower_bush` too; `hearthandharvest:sunflower_stem` stays warm_dry); tomato on a treated
-  stick (`creativedelight:treated_stick_tomatoes`) warm_dry. Mini melon: the pack registers no mini melon block (only a
-  lang key), so nothing to type (DF41).
+  stick (`creativedelight:treated_stick_tomatoes`) warm_dry. Mini melon: Delightful's `delightful:mini_melon` is in the pack
+  (the repacked Delightful jar in Creative Delight) and fires the crop-grow event: typed warm_wet, block and item
+  (DF41, owner, 2026-12-13).
 - Banana (`crops #67`): Neapolitan's `BananaFrondBlock` fires the crop-grow event when a frond grows a banana, so no
   hook: the three frond blocks are typed warm_wet. Rubber tree: `SaplingSeasonGrowHookMixin` fires the crop-grow event
   from the vanilla sapling random tick for typed sapling blocks only (`myrtrees:rubberwood_sapling`, warm_wet); untyped
@@ -1255,7 +1257,7 @@ Per crop (68 review rows; "kept" = type unchanged; "spread pass" and "spread pas
 | cantaloupe | warm_dry | warm_dry (kept) |  |
 | vanilla | warm_dry | autumn_fruit | spread pass 2 |
 | melon | warm_wet | warm_wet (kept) |  |
-| mini melon | none (untyped) | warm_wet |  |
+| mini melon | warm_wet (DF41) | warm_wet |  |
 | cocoa | warm_wet | warm_wet (kept) |  |
 | sugar cane | warm_wet | warm_wet (kept) | no wild spawns in cold biomes |
 | bamboo | warm_wet | temperate | spread pass |

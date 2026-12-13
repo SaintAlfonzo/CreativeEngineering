@@ -7,15 +7,22 @@ the owner.
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-D1 to D5 answered (2026-12-10: D1, D2 by R25, D3 by R26, D4 by R27, D5 by R30). D6 is an agent reading of
-2026-12-11 (unattended fix of SQ-OXD-19), built as described.
+D1 to D5 answered (2026-12-10: D1, D2 by R25, D3 by R26, D4 by R27, D5 by R30). D6 answered 2026-12-13 (inedible nugget kept).
 
-## D6. Everything Copper's nugget in "any edible item" recipes (`metal-and-materials #2`, SQ-OXD-19)
+D6 answered 2026-12-13: the merged copper nugget stays inedible (built fix kept, SQ-OXD-19 as written).
 
-Finding: the two recipes that still list `everythingcopper:copper_nugget` (Biomancy
-`digesting/nutrient_paste_from_digesting_poor_food`, Raspberry Pie `diet_log`) take a predicate ingredient (any food
-with nutrition 0 to 1; any edible item outside `#solraspberrypie:diet_log_excluded`), not the nugget or a tag, so an
-input swap to Create's nugget would replace the whole ingredient. The Diet Log exclude tag already names the nugget,
-but the pack strips every tag of a removed item. Reading built: the merged nugget loses its food properties at startup
-(`kubejs/startup_scripts/removed/merged_nugget_food.js`), like Create's nugget, so neither recipe lists it; SQ-OXD-19
-stays as written. Options: keep; keep it edible and accept the two listings (drop that check).
+## D7 Design n' Decor 2.2b art is ARR (mod-integration #172, 2026-12-13)
+
+Finding: the Design n' Decor repository (DrMango14/Create-Design-n-Decor) licenses code MIT and art ARR. Its ART
+section allows use and adaptation when the published assets are obtained from the valid download links (Modrinth,
+CurseForge); anything else needs the owners' permission. Every file copied under `kubejs/assets/design_decor/` is
+art in that sense: the 6 textures (boiler, bolt, 3 catwalk sheets plus the connected sheet, floodlight) and the 20
+models and 1 blockstate. Recorded in the `kubejs/assets/design_decor/textures/block/*.png` row of
+[sources.csv](../texture_sources/sources.csv) (status confirm).
+
+- **A (rec, safe default in effect):** accept as with Create 6 (R47): keep the 2.2b art and models as built.
+- **B:** drop the copied 2.2b files; the copper boiler, bolt, catwalk and floodlight go back to Design n' Decor 0.4's
+  own art (they stay oxidation targets only if aged art exists for 0.4's shapes; otherwise R18's cut returns).
+
+Answer:
+

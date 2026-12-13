@@ -19,6 +19,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -36,16 +37,35 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public abstract class BlockStateBaseMixin {
+	/**
+	 * Whether this state carries the two properties, cached per block state (performance-and-server #24): 0 not yet
+	 * read, 1 no, 2 yes. A state's properties never change, so the first read holds; isRandomlyTicking runs for every
+	 * random tick of every block and on chunk section loads (worker threads: a racing first read writes the same value).
+	 * The tag and the property values are not cached (tags reload, values are per state anyway).
+	 */
+	@Unique
+	private byte creativeoxidation$props;
+
+	@Unique
+	private boolean creativeoxidation$hasProps() {
+		byte cached = creativeoxidation$props;
+		if (cached == 0) {
+			cached = OxidationProperties.hasProperties((BlockState) (Object) this) ? (byte) 2 : (byte) 1;
+			creativeoxidation$props = cached;
+		}
+		return cached == 2;
+	}
+
 	@Inject(method = "isRandomlyTicking", at = @At("HEAD"), cancellable = true)
 	private void creativeoxidation$agingTicks(CallbackInfoReturnable<Boolean> cir) {
-		BlockState state = (BlockState) (Object) this;
-		if (!OxidationProperties.hasProperties(state)) return;
-		Boolean forced = OxidationRules.forceRandomTicking(OxidationProperties.isAging(state));
+		if (!creativeoxidation$hasProps()) return;
+		Boolean forced = OxidationRules.forceRandomTicking(OxidationProperties.isAging((BlockState) (Object) this));
 		if (forced != null) cir.setReturnValue(forced);
 	}
 
 	@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
 	private void creativeoxidation$age(ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
+		if (!creativeoxidation$hasProps()) return;
 		BlockState state = (BlockState) (Object) this;
 		if (!OxidationProperties.isAging(state)) return;
 		boolean aged = OxidationManager.randomTick(level, pos, state, random);
@@ -67,8 +87,8 @@ public abstract class BlockStateBaseMixin {
 	private void creativeoxidation$agedLight(CallbackInfoReturnable<Integer> cir) {
 		int clean = cir.getReturnValueI();
 		if (clean <= 0) return;
+		if (!creativeoxidation$hasProps()) return;
 		BlockState state = (BlockState) (Object) this;
-		if (!state.hasProperty(OxidationProperties.STAGE)) return;
 		OxidationStage stage = state.getValue(OxidationProperties.STAGE);
 		if (stage != OxidationStage.UNAFFECTED) cir.setReturnValue(OxidationRules.agedLight(clean, stage));
 	}

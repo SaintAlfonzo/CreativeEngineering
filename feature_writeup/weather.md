@@ -188,8 +188,8 @@ beaches off the gradient onto their land.
 | adaptive | the land's | the land's | unchanged (per biome, see 4) | the land's | the land's season |
 | fungal (`seasons #4`, 2026-12-11) | none, all year: no rain, thunder or snow | base, no seasonal offset | none; the sky tinted toward mycelium purple | crop seasons' fungal column (crops.md 2.12.1) | mushroom icon, Autumn's color, name "Fungal", day N of the year |
 
-Fungal (tag `creativecalendar:seasons/fungal`, season_types.json `fungal`: Mushroom Fields only) is kept apart from
-`SeasonTypes.Type`: other jars switch over the type (Creative Elements' climate reads it), so to them a fungal biome
+Fungal (tag `creativecalendar:seasons/fungal`, season_types.json `fungal`: Mushroom Fields and Terralith Mirage
+Isles, DF38) is kept apart from `SeasonTypes.Type`: other jars switch over the type (Creative Elements' climate reads it), so to them a fungal biome
 stays untagged. It is listed like a tagged biome, so Serene Seasons' blacklist (which names the Mushroom Fields) no
 longer turns its seasons off; `SeasonHooksTypesMixin` then answers "no rain" as for arid. The sky:
 `FungalSkyColorMixin` (client) moves the biome's sky color `fungalSkyTint` (0.5) of the way to `fungalSkyColor`

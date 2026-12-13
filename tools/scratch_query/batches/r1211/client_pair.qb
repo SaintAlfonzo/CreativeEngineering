@@ -16,7 +16,7 @@
 ## CQ-CR-112 | retyped crop tooltips as the client renders their text (CR-112)
 @group client
 @commands pair run; `tooltip_text` reads of pumpkin seeds, tomato seeds, cabbage seeds, bamboo, potato, Floral Enchantment poppy and sunflower bush, Hearth and Harvest sunflower seeds
-@pass READ lines: pumpkin "Fertile: Autumn" / "Offseason: Winter, Arid"; tomato "Fertile: Summer, Dry" / "Offseason: Winter"; cabbage "Fertile: Winter" / "Offseason: Summer, Wet, Dry, Arid"; bamboo "Fertile: Spring" / "Offseason: Winter, Arid"; potato "Fertile: Autumn"; poppy and sunflower bush no Fertile or Offseason line; H&H sunflower seeds "Fertile: Summer, Dry"
+@pass READ lines: pumpkin "Fertile: Autumn" / "Offseason: Winter, Frozen, Arid" (Frozen added by DF40, 2026-12-13); tomato "Fertile: Summer, Dry" / "Offseason: Winter, Frozen"; cabbage "Fertile: Winter, Frozen" / "Offseason: Summer, Wet, Dry, Arid"; bamboo "Fertile: Spring" / "Offseason: Winter, Frozen, Arid"; potato "Fertile: Autumn"; poppy and sunflower bush no Fertile or Offseason line; H&H sunflower seeds "Fertile: Summer, Dry"
 @fails lang en_us.json of creativecalendar (creativeengineering.crop_season.*), CropSeasonTooltip, crop_seasons.json; the server half CR-112 reads the same lines as keys
 @from CR-112
 srv> op @a
@@ -31,13 +31,13 @@ do {"tooltip_text": "floralench:poppy_bush"}
 do {"tooltip_text": "floralench:sunflower_bush"}
 do {"tooltip_text": "hearthandharvest:sunflower_seeds"}
 cli:expect READ tooltip_text minecraft:pumpkin_seeds \d+: Fertile: Autumn$
-cli:expect READ tooltip_text minecraft:pumpkin_seeds \d+: Offseason: Winter, Arid$
+cli:expect READ tooltip_text minecraft:pumpkin_seeds \d+: Offseason: Winter, Frozen, Arid$
 cli:expect READ tooltip_text farmersdelight:tomato_seeds \d+: Fertile: Summer, Dry$
-cli:expect READ tooltip_text farmersdelight:tomato_seeds \d+: Offseason: Winter$
-cli:expect READ tooltip_text farmersdelight:cabbage_seeds \d+: Fertile: Winter$
+cli:expect READ tooltip_text farmersdelight:tomato_seeds \d+: Offseason: Winter, Frozen$
+cli:expect READ tooltip_text farmersdelight:cabbage_seeds \d+: Fertile: Winter, Frozen$
 cli:expect READ tooltip_text farmersdelight:cabbage_seeds \d+: Offseason: Summer, Wet, Dry, Arid$
 cli:expect READ tooltip_text minecraft:bamboo \d+: Fertile: Spring$
-cli:expect READ tooltip_text minecraft:bamboo \d+: Offseason: Winter, Arid$
+cli:expect READ tooltip_text minecraft:bamboo \d+: Offseason: Winter, Frozen, Arid$
 cli:expect READ tooltip_text minecraft:potato \d+: Fertile: Autumn$
 cli:reject READ tooltip_text floralench:(poppy|sunflower)_bush \d+: (Fertile|Offseason):
 cli:expect READ tooltip_text hearthandharvest:sunflower_seeds \d+: Fertile: Summer, Dry$

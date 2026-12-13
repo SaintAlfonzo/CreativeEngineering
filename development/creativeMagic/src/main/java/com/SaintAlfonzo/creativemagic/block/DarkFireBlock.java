@@ -93,10 +93,15 @@ public class DarkFireBlock extends BaseFireBlock {
 		// vanilla path below then runs as before. Loaded only behind the ModList check, as it touches IP classes.
 		// IP takes frames of any shape, so a frame smaller than vanilla's 2 x 3 goes to it as well when its interior is
 		// closed and at least 2 tall (owner ruling, generators-and-tests #54, test NP-06: a 1 x 2 lights, a
-		// 1 x 1 does not). Without IP such a frame stays unlit: vanilla's PortalShape has no shape for it.
-		if ((optional.isPresent() || walkableFrame(level, pos)) && level instanceof ServerLevel serverLevel
+		// 1 x 1 does not). When IP declines such a frame, or IP is not loaded, it is filled with vanilla portal blocks
+		// (owner ruling DF49): vanilla's PortalShape has no shape for it, so the event below would do nothing.
+		boolean small = optional.isEmpty() && walkableFrame(level, pos);
+		if ((optional.isPresent() || small) && level instanceof ServerLevel serverLevel
 				&& ModList.get().isLoaded("imm_ptl_core")
 				&& IPNetherPortalBridge.light(serverLevel, pos)) {
+			return;
+		}
+		if (small && PortalFailureHandler.lightSmallFrame(level, pos)) {
 			return;
 		}
 

@@ -9,6 +9,7 @@
   "creativeengineering.crop_season.dry": "Dry",
   "creativeengineering.crop_season.arid": "Arid",
   "creativeengineering.crop_season.fungal": "Fungal",
+  "creativeengineering.crop_season.frozen": "Frozen",
   "creativeengineering.crop_season.cave_fertile": "y<%s",
   "creativeengineering.crop_season.cave_off": "y>%s",
   "creativeengineering.crop_season.family.frozen": "Frozen biomes",

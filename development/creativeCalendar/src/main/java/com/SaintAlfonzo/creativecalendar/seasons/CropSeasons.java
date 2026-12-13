@@ -103,10 +103,10 @@ public final class CropSeasons {
 		/** Fertile autumn, neutral spring and summer, off winter; otherwise as temperate. */
 		AUTUMN_FRUIT("autumn_fruit", new Fertility[]{N, N, F, O}, new Fertility[]{N, N}, O, N),
 		/**
-		 * Grasses (farming/crops #28): off in winter (and frozen) only, neutral everywhere else, arid included (not a
-		 * crop of the arid rule, DF36); their spread, see {@link #refuseSpread}.
+		 * Grasses (farming/crops #28): off in winter (and frozen) and all year in arid biomes (owner ruling DF36),
+		 * neutral everywhere else; their spread, see {@link #refuseSpread}.
 		 */
-		GRASS("grass", new Fertility[]{N, N, N, O}, new Fertility[]{N, N}, N, N),
+		GRASS("grass", new Fertility[]{N, N, N, O}, new Fertility[]{N, N}, O, N),
 		/** Cactus (crops #66): fertile in arid biomes; neutral in summer and the dry season of dry biomes; else off. */
 		DESERT("desert", new Fertility[]{O, N, O, O}, new Fertility[]{O, N}, F, N),
 		NETHER("nether", null, null, null, null),
