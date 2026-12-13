@@ -98,8 +98,10 @@ do {"wait": 20}
 shot hotbar
 do {"macro": "clean_shot_end"}
 
-## YMB-08 | Item Block screen: layers, color, AO and full-block reach the server
+## CQ-YMB-11 | Item Block screen: layers, color, AO and full-block reach the server
 @group client
+@from YMB-08 (ymb_client.qb; renamed 2026-12-12, YMB-08 stays the ymb_server.qb full-block row)
+@reviewed 2026-12-12
 @commands Add and copy a layer, color, AO, full block; read the server
 @pass Three layers, red color, enable_ao and full_block on
 @fails ItemBlockScreen, TransformDataOncePacket, UpdateAOPacket

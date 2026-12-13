@@ -849,11 +849,11 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @family server/blocks/gameplay
 @feature snow_real_magic
 @group A
-@commands Season mid spring, open ice and a snowy poppy, 60 s at randomTickSpeed 1000; season mid winter, a snowy poppy beside a sea lantern (mod-integration #19, SRM-12)
-@pass spring: poppy and water; winter: the snow stays
+@commands Season mid spring, a chunk of open ice and a chunk of 1-layer snowy poppies, 60 s at randomTickSpeed 1000; season mid winter, a snowy poppy beside a sea lantern (mod-integration #19, SRM-12)
+@pass spring: 10 or more of 256 ice turn to water and 10 or more of 256 snowy poppies to bare poppies; winter: the snow stays
 @fails the Calendar postApply (SQ-SRM-01)
 @jars creativecalendar creativecompat
-@reviewed 2026-12-03
+@reviewed 2026-12-12
 @from SQ-SRM-06 in r1201d/rows/SRM.qb (draft)
 > forceload add 3360 3360 3391 3391
 > gamerule doDaylightCycle false
@@ -862,44 +862,21 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 > pbot spawn sr06 3376 -60 3376 minecraft:overworld survival
 > season set MID_SPRING
 sleep 3
-> setblock 3364 -61 3364 minecraft:ice
-# r1212w5 BF-FIX: SRM tests one random column per chunk, a single poppy melts in 60 s about 1 time in 3 (srm writeup SRM-12); 16 snowy poppies in the chunk, any one melted passes
-> setblock 3366 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3367 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3368 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3369 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3370 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3371 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3372 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3373 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3366 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3367 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3368 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3369 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3370 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3371 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3372 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
-> setblock 3373 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+# 2026-12-12 rewrite (generators-and-tests #69): SRM-12 tests a chunk of open ice and a chunk of snowy poppies, 10 or more of each 256 melted (about 100 expected).
+# Serene Seasons melts one random column per chunk per roll, so one block (the r1212w5 ice) or 16 poppies (the r1212w5 BF-FIX) pass only by luck.
+> fill 3360 -61 3360 3375 -61 3375 minecraft:ice
+> fill 3360 -60 3376 3375 -60 3391 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> cdevtest count 3360 -61 3360 3375 -61 3375 minecraft:ice
+expect verb=count block=minecraft:ice n=256\b
+> cdevtest count 3360 -60 3376 3375 -60 3391 snowrealmagic:snow
+expect verb=count block=snowrealmagic:snow n=256\b
 > gamerule randomTickSpeed 1000
 sleep 60
 > gamerule randomTickSpeed 3
-> execute if block 3364 -61 3364 minecraft:water run say SRM06 water
-> execute if block 3366 -60 3366 minecraft:poppy run say SRM06 poppy
-> execute if block 3367 -60 3366 minecraft:poppy run say SRM06 poppy
-> execute if block 3368 -60 3366 minecraft:poppy run say SRM06 poppy
-> execute if block 3369 -60 3366 minecraft:poppy run say SRM06 poppy
-> execute if block 3370 -60 3366 minecraft:poppy run say SRM06 poppy
-> execute if block 3371 -60 3366 minecraft:poppy run say SRM06 poppy
-> execute if block 3372 -60 3366 minecraft:poppy run say SRM06 poppy
-> execute if block 3373 -60 3366 minecraft:poppy run say SRM06 poppy
-> execute if block 3366 -60 3368 minecraft:poppy run say SRM06 poppy
-> execute if block 3367 -60 3368 minecraft:poppy run say SRM06 poppy
-> execute if block 3368 -60 3368 minecraft:poppy run say SRM06 poppy
-> execute if block 3369 -60 3368 minecraft:poppy run say SRM06 poppy
-> execute if block 3370 -60 3368 minecraft:poppy run say SRM06 poppy
-> execute if block 3371 -60 3368 minecraft:poppy run say SRM06 poppy
-> execute if block 3372 -60 3368 minecraft:poppy run say SRM06 poppy
-> execute if block 3373 -60 3368 minecraft:poppy run say SRM06 poppy
+> cdevtest count 3360 -61 3360 3375 -61 3375 minecraft:water
+expect verb=count block=minecraft:water n=([1-9]\d{2}|[1-9]\d)\b
+> cdevtest count 3360 -60 3376 3375 -60 3391 minecraft:poppy
+expect verb=count block=minecraft:poppy n=([1-9]\d{2}|[1-9]\d)\b
 > season set MID_WINTER
 sleep 2
 > setblock 3376 -60 3364 snowrealmagic:snow[layers=3]{Block:"minecraft:poppy"}
@@ -908,8 +885,6 @@ sleep 2
 sleep 30
 > gamerule randomTickSpeed 3
 > execute if block 3376 -60 3364 snowrealmagic:snow run say SRM06 winter_snow
-expect SRM06 water
-expect SRM06 poppy
 expect SRM06 winter_snow
 > season set MID_SPRING
 > pbot remove sr06

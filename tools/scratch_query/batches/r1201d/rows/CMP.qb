@@ -9,7 +9,7 @@
 @@date 2026-11-01
 @@jars creativecommon creativecompat
 @@sources feature_writeup/creative_compat.md
-@@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/_compat_core.js kubejs/data/creativecompat/kubejs/tags
+@@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/_compat_core.js kubejs/data/creativecompat/kubejs/tags
 @@text
 @@text Run 2026-11-01 (rcs234, [scratch_run_2026-11-01.md](scratch_run_2026-11-01.md) 7): SQ-CMP-01 to -06 and -08 PASS; -07 LOOK (count is a client check).
 @@text
@@ -52,24 +52,28 @@ look Compat file rainOutTicks = 200; CE file lost the six sections (restart half
 ## SQ-CMP-03 | Compat startup pack, item physics
 @group A
 @commands Same boot: `grep -E "startup script packs in order\|creativecompat" logs/kubejs/startup.log logs/kubejs/server.log`
-@pass Pack `creativecompat` loads; no `[creativecompat] global.itemPhysics missing` error; item physics rules load (count line as before)
-@fails Startup tree not in the jar, or the ItemPhysic class names in `item_physics.js` wrong
+@pass Packs `creativecompat` and `creativeelements` load (item physics is in the Elements pack); no `[creativeelements] global.itemPhysics missing` error; item physics rules load (count line as before)
+@fails Startup tree not in the Elements jar, or the ItemPhysic class names in `item_physics.js` wrong
 @from batches/r1101/cs2_boot2.qb
-@reviewed 2026-11-26
-@code development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/item_physics.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemPhysicSplit.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemBurnTransform.java kubejs/data/creativecompat/kubejs/_compat_core.js
-shell grep -E "startup script packs in order|jar-startup\] creativecompat|item_physics\.js#[0-9]+: \[item_physics\]" logs/kubejs/startup.log | cut -c1-220 | head -12
+@reviewed 2026-12-12
+@jars creativecommon creativecompat creativeelements
+# 2026-12-12 (r1212L prescreen): item physics (Java, startup `item_physics.js`, tags) moved to Creative Elements on 2026-12-06
+@code development/creativeElements/src/main/resources/kubejs_startup/creativeelements/item_physics.js development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic/ItemPhysicSplit.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic/ItemBurnTransform.java kubejs/data/creativeelements/kubejs/_elements_core.js
+shell grep -E "startup script packs in order|jar-startup\] (creativecompat|creativeelements)|item_physics\.js#[0-9]+: \[item_physics\]" logs/kubejs/startup.log | cut -c1-220 | head -12
 kjsreject global\.itemPhysics missing|ItemPhysicSplit not on classpath
-look pack creativecompat loads; [item_physics] summary line as before
+look packs creativecompat and creativeelements load; [item_physics] summary line as before
 
 ## SQ-CMP-04 | /dumpphysics
 @family server/load/pack
 @group A
 @commands Same boot: `/dumpphysics` (Devtools)
-@pass Runs and lists rules (it loads `com.SaintAlfonzo.creativecompat.itemphysic.ItemPhysicSplit`)
+@pass Runs and lists rules (it loads `com.SaintAlfonzo.creativeelements.itemphysic.ItemPhysicSplit`)
 @fails dump_physics.js class name
 @from batches/r1101/cs2_boot2.qb
-@reviewed 2026-11-25
-@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/tags
+@reviewed 2026-12-12
+@jars creativecommon creativecompat creativeelements
+# 2026-12-12 (r1212L prescreen): item physics (Java, startup `item_physics.js`, tags) moved to Creative Elements on 2026-12-06
+@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/tags
 > dumpphysics
 sleep 5
 reject Unknown or incomplete command
@@ -81,10 +85,12 @@ look rules listed
 @group A
 @commands Same boot: throw a TNT-tagged item into fire (an item burn rule with shrapnel); throw a fireproof item into lava
 @pass Blast plus shrapnel as before; fireproof item survives
-@fails `BurnBursts` handler not registered by the shrapnel side
+@fails `BurnBursts` handler not registered by the shrapnel side (Creative Elements `CreativeElements`)
 @from batches/r1101/cs2_boot2.qb
-@reviewed 2026-11-25
-@code development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/item_physics.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemBurnTransform.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/BurnBlastDamage.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemPhysicSplit.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BurnBursts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/shrapnel development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java#BurnBursts kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js#fireproof,explosive
+@reviewed 2026-12-12
+@jars creativecommon creativecompat creativeelements
+# 2026-12-12 (r1212L prescreen): item physics and shrapnel (Java, startup `item_physics.js`, tags) moved to Creative Elements on 2026-12-06
+@code development/creativeElements/src/main/resources/kubejs_startup/creativeelements/item_physics.js development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic/ItemBurnTransform.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic/BurnBlastDamage.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic/ItemPhysicSplit.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BurnBursts.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/shrapnel development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/CreativeElements.java#BurnBursts kubejs/data/creativeelements/kubejs/tags/item_physics_tags.js#fireproof,explosive
 # self-contained since r1118 (judge-5, 2026-11-18): the {H} home marker came from a lost setup row; fixed superflat spot
 > forceload add 200 200 232 232
 > execute unless entity @e[type=minecraft:marker,tag=cmphome] run summon minecraft:marker 200 -60 200 {Tags:["cmphome"]}
@@ -149,8 +155,8 @@ look block, item and loot resolve; the block carries the BlockRunner soft surfac
 @pass 445 of 445 painting variants built (2026-11-23); no painting load error
 @fails Paintings not loaded from a mod jar datapack (move them back to the pack folder)
 @from batches/r1101/cs2_boot2.qb
-@reviewed 2026-11-26
-@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/_compat_core.js kubejs/data/creativecompat/kubejs/tags
+@reviewed 2026-12-12
+@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/_compat_core.js kubejs/data/creativecompat/kubejs/tags
 shell grep -ciE "paintings" logs/latest.log; grep -E "\[paintings\] [0-9]+ of [0-9]+" logs/latest.log | cut -c1-160; grep -iE "immersive_?paintings" logs/latest.log | grep -iE "error|fail|load" | head -3 | cut -c1-200; ls kubejs/data | head -40 | tr '\n' ' '
 look 445 of 445 painting variants built, no load error
 
@@ -160,8 +166,8 @@ look 445 of 445 painting variants built, no load error
 @pass No script error from the Compat server files (flowers, Botany Pots, tag rows; since 2026-11-22 coin, starter kit, feature ports and misc mods run from the pack folder, SQ-CMP-25); `/reload` clean
 @fails A moved script reading a top-level name from the pack's scope
 @from batches/r1101/cs2_boot2.qb
-@reviewed 2026-11-25
-@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/_compat_core.js kubejs/data/creativecompat/kubejs/tags
+@reviewed 2026-12-12
+@code development/creativeCompat/build.gradle development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/data/creativecompat/kubejs/_compat_core.js kubejs/data/creativecompat/kubejs/tags
 shell grep -E "Error occurred while handling event|creativecompat" logs/kubejs/server.log | head -6 | cut -c1-220; grep -c "Error occurred while handling event" logs/latest.log; true
 kjsreject Error occurred while handling event
 > reload
@@ -1569,32 +1575,35 @@ look first shell line 0 (no Trash Cans jar), second 0 (no mixin or Trash Cans cl
 @@family server/jarsets/worldgen
 @@feature creative_compat snow_real_magic
 @@date 2026-11-24
-@@jars creativecommon creativecompat
-@@sources feature_writeup/creative_compat.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SnowLayerFallMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java
-@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
+@@jars creativecommon creativecompat creativeelements
+@@sources feature_writeup/creative_compat.md development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/ElementsMixinPlugin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/FallingLayers.java
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/CreativeElements.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/ElementsMixinPlugin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/ElementsMixinSwitches.java development/creativeElements/src/main/resources/creativeelements.mixins.json development/creativeElements/src/main/resources/META-INF/mods.toml development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerFallMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/InsideBlocksMixin.java
+@@owns development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/ElementsMixinSwitches.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/ElementsMixinPlugin.java
 @@modset nosrm
-@@prep toml creativecompat-common.toml mixins snowLayerFall false
-@@prep toml creativecompat-common.toml mixins insideBlocks false
+@@prep toml creativeelements-common.toml mixins snowLayerFall false
+@@prep toml creativeelements-common.toml mixins insideBlocks false
 @@text
 @@text Full pack without Snow! Real Magic (with it loaded its snowGravity falls snow whatever the pack's switches; owner,
 @@text 2026-11-24) and two `[mixins]` keys off before boot 1, one of them the pass-through duck interface (`insideBlocks`),
-@@text to show a switched-off mixin is skipped without a crash.
+@@text to show a switched-off mixin is skipped without a crash. Since 2026-12-06 both mixins and their keys are Creative
+@@text Elements' (`creativeelements-common.toml`, read by `ElementsMixinPlugin`; `creativecompat-common.toml` only while the
+@@text Elements file does not exist yet).
 @@text
 @@table
 ## SQ-CMP-24 | A switched-off [mixins] key skips its mixin; pass-through off without a crash
 @group A
 @commands Boot 1 without Snow! Real Magic (prep: `snowLayerFall = false`, `insideBlocks = false`); grep the log; place a snow layer over air with `/setblock 0 120 0 minecraft:snow`
-@pass log line `mixins switched off in [mixins]: [...SnowLayerFallMixin..., ...InsideBlocksMixin...]`; neither mixin in `logs/debug.log` apply lines for this boot; no exception mentioning `PassHolder`, `PassChunkHolder` or `ClassCastException` after 60 s with a player or bot online; the floating snow layer stays (does not fall)
-@fails ClassCastException from a pass-through cast (a duck cast missed in surface/); the key not read (plugin reads before the file exists only on a first start); the snow fell: Snow! Real Magic in the set (the nosrm mod set did not drop it; with it loaded its snowGravity falls snow, SQ-CMP-38)
+@pass log line `[creativeelements] mixins switched off in [mixins]: [...SnowLayerFallMixin..., ...InsideBlocksMixin...]`; neither mixin in `logs/debug.log` apply lines for this boot; no exception mentioning `PassHolder`, `PassChunkHolder` or `ClassCastException` after 60 s with a player or bot online; the floating snow layer stays (does not fall)
+@fails ClassCastException from a pass-through cast (a duck cast missed in surface/); the key not read (`ElementsMixinPlugin` reads `creativeelements-common.toml`, the Compat file only before the Elements file exists); the snow fell: Snow! Real Magic in the set (the nosrm mod set did not drop it; with it loaded its snowGravity falls snow, SQ-CMP-38)
 @boot 1
-@reviewed 2026-11-25
-@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Mixins,MixinSwitches,mixins development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SnowLayerFallMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassChunkHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCounts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LevelChunkPassMixin.java
-@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
+@reviewed 2026-12-12
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/ElementsMixinSwitches.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/ElementsMixinPlugin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java#Mixins,MixinSwitches,mixins development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerFallMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/FallingLayers.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassThrough.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassHolder.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassChunkHolder.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassCounts.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassState.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/InsideBlocksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LevelChunkPassMixin.java
+@owns development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/ElementsMixinSwitches.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/ElementsMixinPlugin.java
 # r1124gate (2026-11-24): FAIL on the full pack: Snow! Real Magic fell the layer; owner ruling 2026-11-24 moves the row to a set without it
-bootexpect mixins switched off in \[mixins\]
+# 2026-12-12 (r1212L prescreen): the two mixins and their [mixins] keys moved to Creative Elements on 2026-12-06; the prep edits its file (the Compat file is read only while the Elements file is missing) and the plugin logs `[creativeelements]`
+bootexpect \[creativeelements\] mixins switched off in \[mixins\]
 shell ls mods | grep -ci "^snowrealmagic"; true
-bootreject ClassCastException.*creativecompat
+bootreject ClassCastException.*creative(compat|elements)
 > setblock 0 120 0 minecraft:snow
 sleep 5
 > execute if block 0 120 0 minecraft:snow run say SNOW_STAYED

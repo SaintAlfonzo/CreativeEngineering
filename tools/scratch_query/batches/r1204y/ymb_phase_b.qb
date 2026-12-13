@@ -180,6 +180,7 @@ expect ymb shape fence
 ## YMB-09 | A primitive goes into an Item Block as a layer
 @family client/screens/food
 @group client
+@superseded duplicate id of YMB-09 (ymb_client.qb, JEI); adding a layer through the Item Block screen is covered by CQ-YMB-11 (ymb_client.qb) (owner, 2026-12-12)
 @commands Item Block with a diamond layer, cube_0 in the offhand, add layer in the screen; read and shot
 @pass The block holds a yuushya:cube_0 layer; LOOK: the cube renders
 @fails ItemBlockScreen add, primitive item models

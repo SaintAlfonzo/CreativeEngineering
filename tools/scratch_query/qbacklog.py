@@ -69,8 +69,11 @@ def library():
 				old = idx.get(key)
 				# the row library first, then newer batch files: a later runnable copy replaces an older one only
 				# when the older is not runnable. A row library row marked @superseded is final: a run-only copy
-				# made before the mark (qbundle.py bundles) must not bring it back (r1212: SQ-CS2-02, SQ-SPF-100)
-				if old is None or (not old[4] and good and not (old[0] in lib_set and old[3].get('superseded'))):
+				# made before the mark (qbundle.py bundles) must not bring it back (r1212: SQ-CS2-02, SQ-SPF-100).
+				# Not final when the mark names the row's own id: that row moved ("runnable row SQ-SRM-06 in ...")
+				sup = old[3].get('superseded') if old else None
+				final = bool(old and old[0] in lib_set and sup and not re.search(rf"(?<![\w-]){re.escape(key)}(?![\w-])", str(sup)))
+				if old is None or (not old[4] and good and not final):
 					idx[key] = (p, sec, r, m, good)
 	return idx
 
