@@ -7,7 +7,7 @@
 Two sources, both limited to changes on or after --since (default 2026-12-10, the r1212 "up to date" line):
   todo   TODO rows in Testing / In Progress / Bug with an open S or C tier and a log entry on or after --since that
          records a code change (built, fixed, installed, rewrote, ...; scratch run entries do not count). Their test
-         ids (qbacklog.ids_for) are taken when the id has no PASS after the day of the row's newest such entry.
+         ids (qbacklog.ids_for; a bare id resolves to its SQ- / CQ- row) are taken when the id has no PASS after the day of the row's newest such entry.
   code   rows whose own code mapping (@code / @@code) is narrow (an entry covering at most --narrow tracked files,
          default 25, mapped by at most --shared runnable rows, default 12) and holds a file committed (or edited, uncommitted) on or after --since and after the row's last
          PASS day. Wide or shared entries (a whole jar tree, a tag file 600 rows map) are left out: they re-plan
@@ -141,6 +141,9 @@ def main(argv):
 
 	for r, day in todo_changes(since):
 		for i in sorted(qbacklog.ids_for(r, cache)):
+			# TODO rows often name a test without its SQ- / CQ- prefix (ELB-07 for SQ-ELB-07)
+			if i not in lib:
+				i = next((pre + i for pre in ('SQ-', 'CQ-') if pre + i in lib), i)
 			if i not in lib:
 				not_found.append((i, r['id']))
 				continue

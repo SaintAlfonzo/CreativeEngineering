@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1212L (2026-12-12), row writer group A: NM-12 (names.md display-name audit, in game) as rewritten when
+# Witch Mobility left the pack (2026-12-10, TODO `mod-integration #145`): the broom check is dropped. CQ-NM-04
+# (r1205/C2_names.qb) still reads `witchmobility:goldenwood_broom_item` and fails on that half now; this row is the
+# current NM-12 (CQ-NM-04 keeps its NM-13 half). Capture driver client, platform at y 100, x 27700, z 27600.
+
+@@section 1
+@@title r1212L display names in game: Lily of the Valley Bush, Acan Coral Fan, Ender Sconce ([names.md](../../../../feature_writeup/names.md) NM-12; TODO `mod-integration #145`)
+@@family client/tooltips/interface
+@@feature names
+@@phase client
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/names.md feature_writeup/testing/user_checks.md
+@@code kubejs/assets development/creativeCommon/src/main/resources/assets
+@@table
+
+## NM-12 | Names in game: JEI `@floralench lily` finds Lily of the Valley Bush; WTHIT on a wall Acan coral fan and a wall Ender sconce
+@group client
+@client true
+@commands JEI search `@floralench lily`; tooltip of floralench:lily_of_the_valley_bush; an Acan coral fan (under water) and an Ender sconce placed on a stone wall by `/cdevtest use`; WTHIT shots
+@pass `jei_search "@floralench lily"` lists floralench:lily_of_the_valley_bush; its tooltip reads "Lily of the Valley Bush"; the wall states are `upgrade_aquatic:acan_coral_wall_fan` and `supplementaries:sconce_wall_ender`. LOOK: WTHIT reads "Acan Coral Fan" and "Ender Sconce" (no raw key)
+@fails a raw key or old name: the name fix for that id (name_fixes.json in Creative Common, tools/name_audit.py) or the lang override under kubejs/assets/<mod>/lang
+@from NM-12
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "@floralench lily", "expect": "floralench:lily_of_the_valley_bush"}
+do {"tooltip_text": "floralench:lily_of_the_valley_bush", "expect": "Lily of the Valley Bush"}
+do {"jei_search": ""}
+> forceload add 27696 27600 27711 27615
+> fill 27696 100 27600 27708 100 27612 minecraft:stone
+> fill 27696 101 27600 27708 104 27612 minecraft:air
+> fill 27698 101 27608 27706 103 27608 minecraft:stone
+> fill 27698 101 27607 27700 102 27607 minecraft:water
+> cdevtest use 27699 102 27608 held=upgrade_aquatic:acan_coral_fan face=north
+> cdevtest use 27703 102 27608 held=supplementaries:sconce_ender face=north
+> cdevtest state 27699 102 27607
+> cdevtest state 27703 102 27607
+expect verb=state pos=27699,102,27607 state="?upgrade_aquatic:acan_coral_wall_fan
+expect verb=state pos=27703,102,27607 state="?supplementaries:sconce_wall_ender
+do {"look": {"from": "27699 103 27604", "at": "27699 102 27607"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot nm12_wthit_acan_coral_fan
+do {"look": {"from": "27703 103 27604", "at": "27703 102 27607"}}
+do {"wait": 10}
+shot nm12_wthit_ender_sconce
+reject \[cdevtest\] .*(done=0|error=)
+look NM-12: WTHIT "Acan Coral Fan" on the first shot and "Ender Sconce" on the second, no `block.` key
+> fill 27696 100 27600 27708 104 27612 minecraft:air
+> forceload remove 27696 27600 27711 27615
+do {"macro": "clean_shot_end"}

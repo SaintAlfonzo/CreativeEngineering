@@ -1,0 +1,198 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1212L (2026-12-12), group C writer: run-only rows for the checkable build defaults of
+# plan_shocked_electrified_decisions.md (SE-35, SE-36, SE-38; TODO electrified-blocks #11, #14). The other SE ids the
+# TODO rows name are decisions already covered by rows (see the r1212L group C report). Group A superflat (ground y -61),
+# own area x 20448-20503, z 20032-20087 (clear of r1210/elb.qb's 20000-20400 cells and elb_lines.qb's 20288-20375).
+# Powering route as r1210/elb.qb: creative energy with an IE connector on top, one `cdevtest use` with an NBT-linked coil.
+# Measured (r1210 SQ-ELB-23): a row fed by creative energy deals about 2 damage per shock, not 16, so these rows prove a
+# shock by a health read, not by a damage value.
+
+@@section 1
+@@title SE build defaults: lightning, feather line and the Shocked blame window (r1212L, 2026-12-12; [plan_shocked_electrified_decisions.md](../../../../feature_writeup/plan_shocked_electrified_decisions.md) SE-35, SE-36, SE-38; [electrified_blocks.md](../../../../feature_writeup/electrified_blocks.md) ELB-43)
+@@family server/entities/effects
+@@feature electrified_blocks
+@@phase server
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativecommon creativeengineering creativecompat creativedevtools
+@@sources feature_writeup/plan_shocked_electrified_decisions.md feature_writeup/electrified_blocks.md feature_writeup/old_plans_need_execute/plan_shocked_electrified.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/ShockDeaths.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/ShockRules.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/LineShocks.java
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep copy tools/scratch_query/elbq_probe.js kubejs/server_scripts/zz_elbq_probe.js
+
+## SQ-ELB-46 | SE-35 default: lightning deaths keep vanilla's "was struck by lightning", never an electric pool line
+@group A
+@commands three named 1 hp cows (speed 0) around one summoned lightning bolt; fire tick off for the row
+@pass SE-35 default (ELB-43 lightning half): each of d46a, d46b, d46c dies and reads "was struck by lightning"; no pool line (was electrocuted, discovered the dangers of electricity, completed the circuit, acted as a conductor, measured their electrical resistance)
+@fails ShockDeaths / ShockRules.pooled: lightning is in damage tag creativecommon:electric, so a pool line here means lightning is not excluded (the SE-35 alternative built by mistake)
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> time set midnight
+> forceload add 20448 20064 20471 20087
+sleep 2
+> kill @e[type=!minecraft:player,x=20448,y=-64,z=20064,dx=23,dy=80,dz=23]
+> fill 20448 -61 20064 20471 -61 20087 minecraft:stone
+> fill 20448 -60 20064 20471 -30 20087 minecraft:air
+pace 0
+> summon minecraft:cow 20459.5 -60 20075.5 {PersistenceRequired:1b,Silent:1b,CustomName:'"d46a"',Tags:["d46a"],Health:1.0f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:cow 20461.5 -60 20075.5 {PersistenceRequired:1b,Silent:1b,CustomName:'"d46b"',Tags:["d46b"],Health:1.0f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:cow 20460.5 -60 20077.5 {PersistenceRequired:1b,Silent:1b,CustomName:'"d46c"',Tags:["d46c"],Health:1.0f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+pace 0.3
+sleep 1
+> summon minecraft:lightning_bolt 20460.5 -60 20076.0
+sleep 3
+expect Named entity .* died: d46a was struck by lightning
+expect Named entity .* died: d46b was struck by lightning
+expect Named entity .* died: d46c was struck by lightning
+count Named entity .* died: d46[abc] (was electrocuted|discovered the dangers of electricity|completed the circuit|acted as a conductor|measured their electrical resistance|death\.creativecommon\.electric) == 0
+> fill 20448 -60 20064 20471 -58 20087 minecraft:air
+> gamerule doFireTick true
+> kill @e[type=!minecraft:player,x=20448,y=-64,z=20064,dx=23,dy=80,dz=23]
+> forceload remove 20448 20064 20471 20087
+reject Unknown or incomplete command|Incorrect argument for command|Unknown entity
+
+## SQ-ELB-47 | SE-38 default: a fall blames a real shock only within 5 s of it or its own Shocked; later /effect Shocked does not extend it; Shocked passed on by contact counts
+@group A
+@commands a 5-copper LV row (both ends wired to creative energy, hammered); three named 20 hp cows (speed 0) against its side for 0.6 s, health read; e47a lifted 50 blocks at once; e47b moved off, given Shocked by /effect, lifted after 6 s; e47c moved off, lifted after 6 s; a zombie with Shocked III from /effect, cow e47d teleported into it, effects read, lifted at once
+@pass SE-38 default (R121, ELB-43): e47a, e47b, e47c lost health at the row (real shock); e47a reads "was shocked off a ledge" (landed about 4 s after the shock); e47b and e47c read a vanilla fall line (landed about 10 s after: past the 5 s and the 2 s Shocked of the shock; the /effect Shocked on e47b does not extend it); e47d has Shocked II (amplifier 1) from the contact and reads "was shocked off a ledge" (contact is a real shock)
+@fails ShockDeaths (blame record: shock time plus the Shocked the shock gave; mark from Shocked.touch contact), ShockRules.blamed; e47b blamed: a later potion Shocked extends the window (the default says no); e47d vanilla: contact Shocked not recorded as a real shock (that is the SE-38 alternative); no health loss: the row is not live (Rows.onHammer, the wire use replies)
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> time set midnight
+> forceload add 20448 20064 20471 20087
+sleep 2
+> kill @e[type=!minecraft:player,x=20448,y=-64,z=20064,dx=23,dy=80,dz=23]
+> fill 20448 -61 20064 20471 -61 20087 minecraft:stone
+> fill 20448 -60 20064 20471 -5 20087 minecraft:air
+> setblock 20455 -60 20068 immersiveengineering:connector_lv[facing=east]
+> fill 20456 -60 20068 20460 -60 20068 minecraft:waxed_copper_block
+> setblock 20461 -60 20068 immersiveengineering:connector_lv[facing=west]
+> setblock 20452 -60 20068 createaddition:creative_energy
+> setblock 20452 -59 20068 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 20455 -60 20068 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20452,Y:-59,Z:20068,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 20464 -60 20068 createaddition:creative_energy
+> setblock 20464 -59 20068 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 20461 -60 20068 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20464,Y:-59,Z:20068,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 20455 -60 20068 held=immersiveengineering:hammer face=west
+> summon minecraft:zombie 20466.5 -60 20083.5 {PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Silent:1b,CustomName:'"z47"',Tags:["z47"],Health:1000.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:1000.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d},{Name:"minecraft:generic.follow_range",Base:0.0d}]}
+> effect give @e[tag=z47] creativecommon:shocked 60 2
+sleep 2
+pace 0
+> summon minecraft:cow 20456.5 -60 20067.55 {PersistenceRequired:1b,Silent:1b,CustomName:'"e47a"',Tags:["e47a"],Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:cow 20458.5 -60 20067.55 {PersistenceRequired:1b,Silent:1b,CustomName:'"e47b"',Tags:["e47b"],Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:cow 20460.5 -60 20067.55 {PersistenceRequired:1b,Silent:1b,CustomName:'"e47c"',Tags:["e47c"],Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+sleep 0.6
+> tp @e[tag=e47a,limit=1] 20452.5 -10 20080.5
+> tp @e[tag=e47b,limit=1] 20458.5 -60 20080.5
+> tp @e[tag=e47c,limit=1] 20462.5 -60 20080.5
+> effect give @e[tag=e47b] creativecommon:shocked 30 0
+> data get entity @e[tag=e47a,limit=1] Health
+> data get entity @e[tag=e47b,limit=1] Health
+> data get entity @e[tag=e47c,limit=1] Health
+> summon minecraft:cow 20468.5 -60 20083.5 {PersistenceRequired:1b,Silent:1b,CustomName:'"e47d"',Tags:["e47d"],Health:10.0f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> tp @e[tag=e47d,limit=1] 20466.5 -60 20083.5
+sleep 0.5
+> data get entity @e[tag=e47d,limit=1] ActiveEffects
+> tp @e[tag=e47d,limit=1] 20468.5 -10 20076.5
+pace 0.3
+sleep 6
+pace 0
+> tp @e[tag=e47b,limit=1] 20458.5 -10 20080.5
+> tp @e[tag=e47c,limit=1] 20462.5 -10 20080.5
+pace 0.3
+sleep 6
+count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 2
+expect \be47a has the following entity data: (?!20\.0f)\d
+expect \be47b has the following entity data: (?!20\.0f)\d
+expect \be47c has the following entity data: (?!20\.0f)\d
+expect \be47d has the following entity data: .*Amplifier:1b
+expect Named entity .* died: e47a (was shocked off a ledge|death\.creativecommon\.shocked\.fall)
+expect Named entity .* died: e47d (was shocked off a ledge|death\.creativecommon\.shocked\.fall)
+expect Named entity .* died: e47b (?!was shocked off|death\.creativecommon)\S
+expect Named entity .* died: e47c (?!was shocked off|death\.creativecommon)\S
+> gamerule doFireTick true
+> kill @e[type=!minecraft:player,x=20448,y=-64,z=20064,dx=23,dy=80,dz=23]
+> forceload remove 20448 20064 20471 20087
+reject Unknown or incomplete command|Incorrect argument for command|Unknown item|Unknown block
+reject verb=(use|break|state|items|energy|place|makes|tagsof) .*error=
+
+## SQ-ELB-48 | SE-36 default: a feather-on-a-stick line death draws the plain pool, never "went fishing for volts"
+@group A
+@commands a 5-copper LV row one block up (y -59), both ends wired, hammered; a 2-high stone landing shelf behind it (as SQ-ELB-31); three vulnerable bots, max health 1 (instant health clamps the health to it), 3.5 blocks north facing south 15 degrees up, each cast a Domestication Innovation feather on a stick (`pbot useitem`) across the row; `/elbq line` reads
+@pass SE-36 default (ELB-31 feather half, ELB-43): SETUP: each cast reads a line (`kind=rod`, FeatherEntity is a fishing hook); each bot that dies reads one of the five pool lines; none reads "went fishing for volts" (with the alternative about 1 in 6 per death would). At least one bot dies, else the row is open (the line shock may be slight from creative energy: no damage)
+@fails LineShocks (feather line as RodLine), ShockDeaths fishing check (only minecraft:fishing_rod adds the fishing line; the default); no death: line damage scaled to near 0 from the creative-energy source (r1211 note on electrified-blocks #15), not a product fault for this row; AIM: see r1210/elb_lines.qb header
+@family server/player/effects
+pace 0.3
+> gamerule doMobSpawning false
+> time set midnight
+> forceload add 20480 20032 20503 20055
+sleep 2
+> kill @e[type=!minecraft:player,x=20480,y=-64,z=20032,dx=23,dy=80,dz=23]
+> fill 20480 -61 20032 20503 -61 20055 minecraft:stone
+> fill 20480 -60 20032 20503 -50 20055 minecraft:air
+> setblock 20487 -59 20044 immersiveengineering:connector_lv[facing=east]
+> fill 20488 -59 20044 20492 -59 20044 minecraft:waxed_copper_block
+> setblock 20493 -59 20044 immersiveengineering:connector_lv[facing=west]
+> setblock 20484 -60 20044 createaddition:creative_energy
+> setblock 20484 -59 20044 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 20487 -59 20044 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20484,Y:-59,Z:20044,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 20496 -60 20044 createaddition:creative_energy
+> setblock 20496 -59 20044 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 20493 -59 20044 held=immersiveengineering:wirecoil_copper{linkingPos:{X:20496,Y:-59,Z:20044,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 20487 -59 20044 held=immersiveengineering:hammer face=west
+> fill 20488 -60 20046 20492 -59 20052 minecraft:stone
+> pbot spawn b48a 20488.5 -60 20040.5 minecraft:overworld survival
+> pbot spawn b48b 20490.5 -60 20040.5 minecraft:overworld survival
+> pbot spawn b48c 20492.5 -60 20040.5 minecraft:overworld survival
+sleep 5
+> clear b48a
+> clear b48b
+> clear b48c
+> effect clear b48a
+> effect clear b48b
+> effect clear b48c
+> pbot vulnerable b48a on
+> pbot vulnerable b48b on
+> pbot vulnerable b48c on
+> pbot pickup b48a off
+> pbot pickup b48b off
+> pbot pickup b48c off
+> attribute b48a minecraft:generic.max_health base set 1
+> attribute b48b minecraft:generic.max_health base set 1
+> attribute b48c minecraft:generic.max_health base set 1
+> effect give b48a minecraft:instant_health 1 0
+> effect give b48b minecraft:instant_health 1 0
+> effect give b48c minecraft:instant_health 1 0
+> pbot inv b48a set 0 domesticationinnovation:feather_on_a_stick 1
+> pbot inv b48b set 0 domesticationinnovation:feather_on_a_stick 1
+> pbot inv b48c set 0 domesticationinnovation:feather_on_a_stick 1
+> pbot inv b48a select 0
+> pbot inv b48b select 0
+> pbot inv b48c select 0
+> pbot look b48a 0 -15
+> pbot look b48b 0 -15
+> pbot look b48c 0 -15
+sleep 1
+> cdevtest player b48a
+> pbot useitem b48a main
+> pbot useitem b48b main
+> pbot useitem b48c main
+> elbq line b48a
+> elbq line b48b
+> elbq line b48c
+sleep 6
+count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 2
+expect verb=player name=b48a .* health=(0\.5|1(\.0)?) max=1(\.0)?\b
+count (?P<SETUP_feather_line_read>\[elbq\] line who=b48[abc] kind=rod end=hook ) >= 1
+count MinecraftServer/\]: b48[abc] (was electrocuted|discovered the dangers of electricity|completed the circuit|acted as a conductor|measured their electrical resistance|death\.creativecommon\.electric\.[a-z]+) >= 1
+reject MinecraftServer/\]: b48[abc] (went fishing for volts|death\.creativecommon\.electric\.fishing)
+> pbot remove b48a
+> pbot remove b48b
+> pbot remove b48c
+> kill @e[type=!minecraft:player,x=20480,y=-64,z=20032,dx=23,dy=80,dz=23]
+> forceload remove 20480 20032 20503 20055
+reject Unknown or incomplete command|Incorrect argument for command|Unknown item|Unknown block
+reject verb=(use|break|state|items|energy|place|makes|tagsof) .*error=
+reject \[elbq\] .*error

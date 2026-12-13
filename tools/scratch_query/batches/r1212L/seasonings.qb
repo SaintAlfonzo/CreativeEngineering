@@ -1,0 +1,186 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1212L (2026-12-12), row writer group A: client rows for the seasoned food icons.
+#   CQ-FO-76 (user_checks.md, seasonings.md "Overlay: first or last applied"; TODO `seasoning #36`): the first or last
+#     applied flavor's overlay, crafted in a crafting table so the FlavorFirst / FlavorLast notes come from real crafts.
+#   FO-55 (food.md; TODO `food/seasoning #9`): one overlay per seasoning, Salt's white one for salted food and for the
+#     six flavors without art (owner, 2026-12-10).
+# Capture driver client (run_captures.py serve, creative superflat); shots go to test_captures/judgement/ for the owner.
+# Platforms at y 100, x 27600 + 32 * N, z 27600. Config edits go through `qrun.py toml` on GAME/config (Creative
+# Common's own config watcher reloads creativedelight-common.toml); every row puts `[food] seasonedOverlay` back to
+# "last" (the default).
+# Crafting table menu slots: 0 result, 1 to 9 grid, 10 to 36 main inventory, 37 to 45 hotbar (hotbar.N = 37 + N).
+
+@@section 1
+@@title r1212L seasoned food icons: first or last applied overlay, one overlay per seasoning ([seasonings.md](../../../../feature_writeup/seasonings.md), [food.md](../../../../feature_writeup/food.md) FO-55; TODO `seasoning #36`, `food/seasoning #9`)
+@@family client/world/food
+@@feature seasonings food
+@@phase client
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/seasonings.md feature_writeup/food.md feature_writeup/testing/user_checks.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/FlavoredItemModel.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/Flavors.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/assets/creativedelight/models/item/seasoned
+@@table
+
+## CQ-FO-76 | Seasoned overlay first or last: three popcorn crafted in different orders show one overlay each; no second garlic; A and B do not stack; old popcorn shows every overlay (seasoning #36)
+@group client
+@client true
+@commands crafting table at 27604 100 27604; popcorn x3, garlic powder x3, onion powder x2, salt x1 in the hotbar; craft A = popcorn + garlic, then + onion (hotbar.5); B = popcorn + onion, then + garlic (hotbar.6); C = popcorn + salt, then + garlic (hotbar.7); A + garlic again; drop B on A; shots with `[food] seasonedOverlay` "last", then "first"; an old popcorn `{Flavors:[garlic, onion]}` with no notes in hotbar.8
+@pass slot reads: A `FlavorFirst:"creativedelight:garlic"`, `FlavorLast:"creativedelight:onion"`; B first onion, last garlic; C first `salt:salted`, last garlic; A + garlic gives no result (slot 0 empty); after dropping B on A, slot 42 still holds one popcorn (no stack). LOOK: with "last" A shows only the onion overlay, B only garlic, C only garlic; with "first" A garlic, B onion, C the salt sparkle; the old popcorn (hotbar.8) shows every overlay in both settings
+@fails Flavors.recordApplied (FIRST / LAST notes; the Salting mixin for salt:salted), Flavors.canAdd (no duplicate), FlavoredItemModel (one overlay by CDConfig seasonedOverlay; all overlays when no note); shots unchanged after the toml edit = the client did not reload creativedelight-common.toml (rerun on a client launched with `serve --config 'config/creativedelight-common.toml:food:seasonedOverlay="first"'`)
+@from CQ-FO-76
+do {"macro": "clean_shot"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml food seasonedOverlay '"last"'
+> forceload add 27600 27600 27615 27615
+> fill 27600 99 27600 27610 99 27610 minecraft:stone
+> fill 27600 100 27600 27610 104 27610 minecraft:air
+> setblock 27604 100 27604 minecraft:crafting_table
+> clear @s
+> item replace entity @s hotbar.0 with corn_delight:popcorn 3
+> item replace entity @s hotbar.1 with creativedelight:garlic_powder 3
+> item replace entity @s hotbar.2 with creativedelight:onion_powder 2
+> item replace entity @s hotbar.3 with salt:salt 1
+> item replace entity @s hotbar.8 with corn_delight:popcorn{Flavors:["creativedelight:garlic","creativedelight:onion"]} 1
+do {"look": {"from": "27604.5 101.62 27606.5", "at": "27604.5 100.5 27604.5"}}
+do {"wait": 10}
+do [{"slot": 4}, {"use": "block"}, {"wait": 10}]
+do {"screen_info": true, "expect": "CraftingScreen"}
+# A: popcorn + garlic -> hotbar.5 (42)
+do [{"click_slot": 37}, {"click_slot": 1, "button": 1}, {"click_slot": 37}, {"click_slot": 38}, {"click_slot": 2, "button": 1}, {"click_slot": 38}, {"wait": 5}]
+do {"slot_item": 0, "expect": "corn_delight:popcorn x1 nbt .*creativedelight:garlic"}
+do [{"click_slot": 0}, {"click_slot": 42}, {"wait": 5}]
+# A + onion
+do [{"click_slot": 42}, {"click_slot": 1}, {"click_slot": 39}, {"click_slot": 2, "button": 1}, {"click_slot": 39}, {"wait": 5}]
+do [{"click_slot": 0}, {"click_slot": 42}, {"wait": 5}]
+do {"slot_item": 42, "expect": "FlavorFirst:\"creativedelight:garlic\""}
+do {"slot_item": 42, "expect": "FlavorLast:\"creativedelight:onion\""}
+# B: popcorn + onion, then + garlic -> hotbar.6 (43)
+do [{"click_slot": 37}, {"click_slot": 1, "button": 1}, {"click_slot": 37}, {"click_slot": 39}, {"click_slot": 2, "button": 1}, {"click_slot": 39}, {"wait": 5}]
+do [{"click_slot": 0}, {"click_slot": 43}, {"wait": 5}]
+do [{"click_slot": 43}, {"click_slot": 1}, {"click_slot": 38}, {"click_slot": 2, "button": 1}, {"click_slot": 38}, {"wait": 5}]
+do [{"click_slot": 0}, {"click_slot": 43}, {"wait": 5}]
+do {"slot_item": 43, "expect": "FlavorFirst:\"creativedelight:onion\""}
+do {"slot_item": 43, "expect": "FlavorLast:\"creativedelight:garlic\""}
+# C: popcorn + salt, then + garlic -> hotbar.7 (44)
+do [{"click_slot": 37}, {"click_slot": 1, "button": 1}, {"click_slot": 37}, {"click_slot": 40}, {"click_slot": 2}, {"wait": 5}]
+do [{"click_slot": 0}, {"click_slot": 44}, {"wait": 5}]
+do [{"click_slot": 44}, {"click_slot": 1}, {"click_slot": 38}, {"click_slot": 2, "button": 1}, {"click_slot": 38}, {"wait": 5}]
+do [{"click_slot": 0}, {"click_slot": 44}, {"wait": 5}]
+do {"slot_item": 44, "expect": "FlavorFirst:\"salt:salted\""}
+do {"slot_item": 44, "expect": "FlavorLast:\"creativedelight:garlic\""}
+# garlic on A again: no output; then A and garlic back
+do [{"click_slot": 42}, {"click_slot": 1}, {"click_slot": 38}, {"click_slot": 2, "button": 1}, {"click_slot": 38}, {"wait": 5}]
+do {"slot_item": 0, "expect": "empty"}
+do [{"click_slot": 1}, {"click_slot": 42}, {"click_slot": 2}, {"click_slot": 38}, {"wait": 5}]
+# B dropped on A: no stack (a swap leaves A on the cursor, put it back in 43)
+do [{"click_slot": 43}, {"click_slot": 42}, {"wait": 5}]
+do {"slot_item": 42, "expect": "corn_delight:popcorn x1 "}
+do [{"click_slot": 43}, {"wait": 5}]
+do {"slot_item": 43, "expect": "corn_delight:popcorn x1 "}
+# swap back: A to 42, B to 43
+do [{"click_slot": 42}, {"click_slot": 43}, {"click_slot": 42}, {"wait": 5}]
+do {"slot_item": 42, "expect": "FlavorLast:\"creativedelight:onion\""}
+do {"screen": "close"}
+do {"wait": 10}
+do {"look": {"from": "27604.5 101.62 27606.5", "yaw": 0, "pitch": 60}}
+do {"slot": 5}
+do {"wait": 10}
+shot last_hotbar_held_a
+do {"slot": 6}
+do {"wait": 5}
+shot last_held_b
+do {"slot": 7}
+do {"wait": 5}
+shot last_held_c
+do {"slot": 8}
+do {"wait": 5}
+shot last_held_old
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml food seasonedOverlay '"first"'
+do {"wait": 60}
+do {"slot": 5}
+do {"wait": 10}
+shot first_hotbar_held_a
+do {"slot": 6}
+do {"wait": 5}
+shot first_held_b
+do {"slot": 7}
+do {"wait": 5}
+shot first_held_c
+do {"slot": 8}
+do {"wait": 5}
+shot first_held_old
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml food seasonedOverlay '"last"'
+look CQ-FO-76: last_*: hotbar slots 6 to 8 (A, B, C) show onion, garlic, garlic overlays only; first_*: garlic, onion, the salt sparkle; slot 9 (old popcorn) shows both overlays in both sets; the held item matches its hotbar icon
+> clear @s
+> fill 27600 99 27600 27610 104 27610 minecraft:air
+> forceload remove 27600 27600 27615 27615
+do {"macro": "clean_shot_end"}
+
+## FO-55 | Seasoned icons: cheese, onion, garlic popcorn each their own sparkle; salted popcorn and salted beef Salt's white one; six art-less flavors Salt's white one; plain none; hotbar, hand, ground, JEI, after F3+T
+@group client
+@client true
+@commands `[food] seasonedOverlay` "last"; hotbar: plain popcorn, popcorn with cheese, onion, garlic (each alone), salted popcorn (`Salted:1b`), salted cooked beef; shot hotbar and held; the same as item entities on the floor, shot; second hotbar: popcorn with ghost_pepper, ice, relish, chorus_sauce, glowing_sauce, ardent_sauce; shot; JEI uses of creativedelight:garlic_powder (the Flavor page); F3+T reload; hotbar shot again
+@pass LOOK: cheese yellow, onion tan, garlic pale pink sparkle in the top-right corner; salted popcorn and salted beef Salt's white sparkle; plain popcorn none; the six art-less flavors Salt's white sparkle; the same on the ground, in the hand and on the JEI Flavor page; after F3+T the same, no missing-texture squares
+@fails FlavoredItemModel (overlay model per flavor, creativedelight:item/seasoned/<id>), models/item/seasoned/*.json (the six on salt:item/salted_overlay), textures from textureswapper/seasoning/make_seasoning.py; Salt's own overlay showing on every salted stack = config/salt-client.toml SaltingOverlayEnabled not false
+@from FO-55
+@absent creativedelight:cheese creativedelight:onion creativedelight:garlic (flavor ids in the Flavors NBT list, not registry ids)
+do {"macro": "clean_shot"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-common.toml food seasonedOverlay '"last"'
+> forceload add 27632 27600 27647 27615
+> fill 27632 99 27600 27642 99 27610 minecraft:stone
+> fill 27632 100 27600 27642 104 27610 minecraft:air
+> clear @s
+> item replace entity @s hotbar.0 with corn_delight:popcorn 1
+> item replace entity @s hotbar.1 with corn_delight:popcorn{Flavors:["creativedelight:cheese"]} 1
+> item replace entity @s hotbar.2 with corn_delight:popcorn{Flavors:["creativedelight:onion"]} 1
+> item replace entity @s hotbar.3 with corn_delight:popcorn{Flavors:["creativedelight:garlic"]} 1
+> item replace entity @s hotbar.4 with corn_delight:popcorn{Salted:1b} 1
+> item replace entity @s hotbar.5 with minecraft:cooked_beef{Salted:1b} 1
+do {"look": {"from": "27637.5 101.62 27603.5", "at": "27637.5 100 27606.5"}}
+do {"wait": "chunks"}
+do {"slot": 1}
+do {"wait": 10}
+shot hotbar_held_cheese
+do {"slot": 3}
+do {"wait": 5}
+shot held_garlic
+> summon minecraft:item 27635.5 100.1 27606.5 {Item:{id:"corn_delight:popcorn",Count:1b},PickupDelay:32767,Age:-32768,NoGravity:1b}
+> summon minecraft:item 27636.5 100.1 27606.5 {Item:{id:"corn_delight:popcorn",Count:1b,tag:{Flavors:["creativedelight:cheese"]}},PickupDelay:32767,Age:-32768,NoGravity:1b}
+> summon minecraft:item 27637.5 100.1 27606.5 {Item:{id:"corn_delight:popcorn",Count:1b,tag:{Flavors:["creativedelight:onion"]}},PickupDelay:32767,Age:-32768,NoGravity:1b}
+> summon minecraft:item 27638.5 100.1 27606.5 {Item:{id:"corn_delight:popcorn",Count:1b,tag:{Flavors:["creativedelight:garlic"]}},PickupDelay:32767,Age:-32768,NoGravity:1b}
+> summon minecraft:item 27639.5 100.1 27606.5 {Item:{id:"corn_delight:popcorn",Count:1b,tag:{Salted:1b}},PickupDelay:32767,Age:-32768,NoGravity:1b}
+> summon minecraft:item 27640.5 100.1 27606.5 {Item:{id:"minecraft:cooked_beef",Count:1b,tag:{Salted:1b}},PickupDelay:32767,Age:-32768,NoGravity:1b}
+do {"look": {"from": "27637.5 101.2 27604.5", "at": "27637.5 100.2 27606.5"}}
+do {"wait": 20}
+shot ground_left_plain_cheese_onion_garlic_salted_beef
+> kill @e[type=minecraft:item,x=27632,y=98,z=27600,dx=16,dy=8,dz=16]
+> item replace entity @s hotbar.0 with corn_delight:popcorn{Flavors:["creativedelight:ghost_pepper"]} 1
+> item replace entity @s hotbar.1 with corn_delight:popcorn{Flavors:["creativedelight:ice"]} 1
+> item replace entity @s hotbar.2 with corn_delight:popcorn{Flavors:["creativedelight:relish"]} 1
+> item replace entity @s hotbar.3 with corn_delight:popcorn{Flavors:["creativedelight:chorus_sauce"]} 1
+> item replace entity @s hotbar.4 with corn_delight:popcorn{Flavors:["creativedelight:glowing_sauce"]} 1
+> item replace entity @s hotbar.5 with corn_delight:popcorn{Flavors:["creativedelight:ardent_sauce"]} 1
+do {"slot": 0}
+do {"wait": 10}
+shot hotbar_artless_six
+do {"wait": "jei"}
+do {"screen": "jei_uses:creativedelight:garlic_powder"}
+do {"wait": 20}
+shot jei_flavor_page
+do {"screen": "close"}
+do {"reload": true}
+do {"wait": 20}
+shot hotbar_artless_six_after_reload
+> item replace entity @s hotbar.0 with corn_delight:popcorn 1
+> item replace entity @s hotbar.1 with corn_delight:popcorn{Flavors:["creativedelight:cheese"]} 1
+> item replace entity @s hotbar.2 with corn_delight:popcorn{Flavors:["creativedelight:onion"]} 1
+> item replace entity @s hotbar.3 with corn_delight:popcorn{Flavors:["creativedelight:garlic"]} 1
+> item replace entity @s hotbar.4 with corn_delight:popcorn{Salted:1b} 1
+> item replace entity @s hotbar.5 with minecraft:cooked_beef{Salted:1b} 1
+do {"wait": 10}
+shot hotbar_after_reload
+look FO-55: hotbar slots 1 to 6 (plain, cheese, onion, garlic, salted popcorn, salted beef): none, yellow, tan, pale pink, white, white sparkle in the top-right corner; the ground shot left to right the same; the six art-less flavors each Salt's white sparkle; the JEI Flavor page popcorn shows the garlic sparkle; after F3+T the same, no purple-black squares
+> clear @s
+> fill 27632 99 27600 27642 104 27610 minecraft:air
+> forceload remove 27632 27600 27647 27615
+do {"macro": "clean_shot_end"}

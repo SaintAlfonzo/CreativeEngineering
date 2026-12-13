@@ -1,0 +1,177 @@
+# Scratch list r1212L (2026-12-12), row writer group B: Cold Sweat tests named by TODO rows with no batch row
+# (perf/runs/r1212L/latest/not_found.txt). Writeup tests keep their id (CSW-101); plan_cold_sweat.md items with a
+# checkable outcome that no writeup test covers get run-only rows SQ-CSW-2NN (2xx so they never shadow a writeup CSW id
+# in qlatest.py's SQ- prefix lookup). Plan items that are only rulings or already run by a writeup row get no row
+# (CS-48 -> CSW-81, CS-74 -> CSW-54/-55/-86/-92, CS-92 -> FBB-13, CS-104 -> CSW-64, CS-126 -> BR-99, SRM-05, CS-156 ->
+# CWG-13 to CWG-15; see the r1212L list hand-over).
+# Readout format and superflat conventions: tools/scratch_query/batches/r1206cs/csw.qb and r1211/csw_new.qb headers.
+# Temperature keys are in creativeelements-common.toml (Compat -> Elements split), reloaded with /cdevreload elements.
+# Areas: group A x 16000 + 32 * NN, z 18400 (csw.qb z 16000, csw_new.qb z 17000), platform at y 62 so a bot's eyes
+# are at y 64 (height share 0 with the winter entries of the temperate list at 0, csw_new.qb header).
+
+@@section 1
+@@title r1212L Cold Sweat plan items without a writeup row: cave season tags (CS-122), cold sources never warm (CS-125)
+@@family server/blocks/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativeelements creativecalendar creativedevtools
+@@sources feature_writeup/cold_sweat.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/HeatRules.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/Surroundings.java kubejs/generation_scripts/worldgen/season_types.json
+@@prep difficulty=normal spawn-monsters=false
+@@prep toml creativeelements-common.toml temperature.grace enabled false
+@@table world
+
+## SQ-CSW-211 | CS-122 caves stay untagged: vanilla and Terralith cave biomes have no season type, plains and forest are temperate
+@family server/data/gameplay
+@group A
+@commands `cdevtest season` for minecraft:dripstone_caves, lush_caves, deep_dark, four Terralith caves (andesite, deep, ice, underground jungle), and plains, forest as controls; season_types.json read offline for any cave biome in a type list
+@pass every cave biome `type=null`; plains and forest `type=TEMPERATE`; the offline read prints `cave entries 0`
+@fails season_types.json (temperature #60 added the temperate list; CS-122 ruled caves stay untagged): a cave id in a list, or Creative Calendar's SeasonTypes tagging caves by base temperature (the readme's "blacklisted biomes (caves) stay vanilla")
+pace 0.5
+> cdevtest season minecraft:dripstone_caves,minecraft:lush_caves,minecraft:deep_dark,terralith:cave/andesite_caves,terralith:cave/deep_caves,terralith:cave/ice_caves,terralith:cave/underground_jungle
+> cdevtest season minecraft:plains,minecraft:forest
+shell python3 -I -c "import json; d=json.load(open('kubejs/generation_scripts/worldgen/season_types.json')); bad=[(k,b) for k,v in d.items() if isinstance(v,list) for b in v if isinstance(b,str) and ('cave' in b or 'deep_dark' in b)]; print('CS-122 cave entries', len(bad), bad[:5]); raise SystemExit(1 if bad else 0)"
+count verb=season biome=(minecraft:(dripstone_caves|lush_caves|deep_dark)|terralith:cave/\S+) type=null\b == 7
+expect verb=season biome=minecraft:plains type=TEMPERATE
+expect verb=season biome=minecraft:forest type=TEMPERATE
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-CSW-212 | CS-125 cold sources never warm: packed ice and powder snow beside a bot at World 8.0 freezing leave its surroundings at 8.0; at World 80 packed ice cools
+@group A
+@commands temperate list X=8 (mid summer noon, clear: World 8.0 freezing at y64); bot s212 on a stone platform at y62; surroundings (ForgeData."creativeelements:world_temperature") read bare, then with a ring of packed ice around the bot (feet and head height), then with the ring as powder snow; temperate list X=80 (World 80.0), surroundings bare and with the packed ice ring again
+@pass World 8.0 freezing at y64; bare cold value 9.5 or less; packed ice and powder snow values no higher than the bare value + 0.5 (before the fix both read 17.5); hot ring value at least 1 below the bare hot value. Body drift to freezing on frozen peaks is CSW-28 / CSW-29 (temperature #47)
+@fails HeatRules.applySources (a block source under comfortable must only pull a warmer place down: CS-125, temperature #47), BlockHeat values of packed ice (17.5) and powder snow; HeatRulesTest is the headless half
+pace 0.5
+> forceload add 16384 18400 16399 18415
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 8.0, 8.0, 8.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 16384 62 18400 16399 62 18415 minecraft:stone
+> fill 16384 63 18400 16399 70 18415 minecraft:air
+> elementstemp 16390 64 18407
+> pbot spawn s212 16390.5 63 18407.5 minecraft:overworld survival
+sleep 4
+> clear s212
+> effect clear s212
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done ticks=100 120
+> say CSQ212 bare_cold
+> data get entity s212 ForgeData."creativeelements:world_temperature"
+> fill 16389 63 18406 16391 64 18408 minecraft:packed_ice
+> fill 16390 63 18407 16390 64 18407 minecraft:air
+> tp s212 16390.5 63 18407.5
+sleep 3
+> say CSQ212 ice_cold
+> data get entity s212 ForgeData."creativeelements:world_temperature"
+> fill 16389 63 18406 16391 64 18408 minecraft:powder_snow replace minecraft:packed_ice
+sleep 3
+> say CSQ212 powder_cold
+> data get entity s212 ForgeData."creativeelements:world_temperature"
+> fill 16389 63 18406 16391 64 18408 minecraft:air replace minecraft:powder_snow
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 80.0, 80.0, 80.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> elementstemp 16390 64 18407
+sleep 3
+> say CSQ212 bare_hot
+> data get entity s212 ForgeData."creativeelements:world_temperature"
+> fill 16389 63 18406 16391 64 18408 minecraft:packed_ice
+> fill 16390 63 18407 16390 64 18407 minecraft:air
+> tp s212 16390.5 63 18407.5
+sleep 3
+> say CSQ212 ice_hot
+> data get entity s212 ForgeData."creativeelements:world_temperature"
+expect World 8\.0 freezing \| .* at 16390 64 18407:
+expect World 80\.0 \S+ \| .* at 16390 64 18407:
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); g=lambda k: float(re.search(r's212 has the following entity data: (-?[0-9.]+)[df]', L[L.rfind('] CSQ212 '+k):]).group(1)); a,b,c,d,e=[g(k) for k in ('bare_cold','ice_cold','powder_cold','bare_hot','ice_hot')]; print('CS-125 bare_cold %.2f ice_cold %.2f powder_cold %.2f bare_hot %.2f ice_hot %.2f' % (a,b,c,d,e)); sys.exit(0 if a <= 9.5 and b <= a + 0.5 and c <= a + 0.5 and e <= d - 1 else 1)"
+count s212 has the following entity data: -?\d+(\.\d+)?[df]$ == 5
+reject s212 has the following entity data: 17\.5[df]$
+> pbot remove s212
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 16384 62 18400 16399 70 18415 minecraft:air
+> forceload remove 16384 18400 16399 18415
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found
+
+@@section 2
+@@title r1212L Creative Delight without Creative Elements (CSW-101, creative-split #6): the full pack minus creativeelements-*.jar, then Elements back
+@@family server/jarsets/food
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativedelight creativeelements creativedevtools
+@@sources feature_writeup/cold_sweat.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltLayerMelt.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/PowderedSugarBlock.java development/creativeDelight/src/main/resources/META-INF/mods.toml
+@@prep difficulty=normal spawn-monsters=false
+@@prep run mkdir -p "$OUT/csw101_jar" && mv mods/creativeelements-*.jar "$OUT/csw101_jar/"
+@@text
+@@text Its own section so the `@@prep run` (Elements jar moved out of srv/mods to $OUT/csw101_jar, not deleted) applies to
+@@text this boot only; the row moves it back with an `edit` and restarts for the second half. Client half (no
+@@text missing-dependency screen on a client without Elements) is not driven: a throwaway client without the jar.
+@@table world
+
+## CSW-101 | Creative Delight without Elements: loads clean, salt dust on ice places a layer, powdered sugar still slows; Elements back: salt dust melts ice one stage and spends 1
+@group A
+@commands boot without `creativeelements-*.jar`; salt dust (x4) used on ice: state of the ice and the block above; two bots walk 26 blocks on stone, one lane with a powdered sugar block at feet height; `edit` moves the Elements jar back, `restart`; salt dust (x4) on new ice
+@pass first boot: `Done (`, no `Missing or unsupported mandatory`, no ERROR naming Creative Delight or a missing creativeelements class; the ice stays ice and a `vintagedelight:salt` layer sits above it, dust 4 -> 3; powdered sugar lane speed below 0.8 of the stone lane. Second boot: Elements jar in mods, the click turns the ice to water (melt one stage), dust 4 -> 3, air above (no layer)
+@fails CD's mods.toml creativeelements dependency not optional, SaltLayerMelt.init or compat/ElementsRegistrations run without the loaded check (NoClassDefFoundError on Melting / StuckInBlock), PowderedSugarBlock.entityInside (its own makeStuckInBlock, not Elements'); second half: SaltLayerMelt.onUseSalt (CS-37, creative-split #6)
+bootexpect Done \(
+bootreject Missing or unsupported mandatory
+bootreject (NoClassDefFoundError|ClassNotFoundException).*creativeelements
+bootreject ^(?=.*/ERROR\])(?!.*RuntimeDistCleaner).*(creativedelight|SaltLayerMelt|PowderedSugar|ElementsRegistrations)
+shell test "$(ls mods | grep -c '^creativeelements')" = 0 && echo "CSW-101 elements jar gone"
+pace 0.5
+> forceload add 16416 18400 16447 18431
+> gamerule doDaylightCycle false
+> time set noon
+sleep 2
+> fill 16417 -60 18402 16446 -58 18416 minecraft:air
+> setblock 16420 -61 18404 minecraft:ice
+> cdevtest use 16420 -61 18404 held=vintagedelight:salt_dust*4 face=up
+> cdevtest state 16420 -61 18404
+> cdevtest state 16420 -60 18404
+expect verb=use main=vintagedelight:salt_dust\*3 off=empty state=minecraft:ice\b
+expect verb=state pos=16420,-61,18404 state=minecraft:ice\b
+expect verb=state pos=16420,-60,18404 state="?vintagedelight:salt\b
+> fill 16417 -61 18410 16446 -61 18414 minecraft:stone
+> fill 16418 -60 18414 16446 -60 18414 creativedelight:powdered_sugar_block
+> pbot spawn p101a 16418.5 -60 18410.5 minecraft:overworld survival
+> pbot spawn p101b 16418.5 -60 18414.5 minecraft:overworld survival
+sleep 5
+> clear p101a
+> clear p101b
+> effect clear p101a
+> effect clear p101b
+> pbot moveto p101a 16444.5 18410.5 walk 1200
+> pbot moveto p101b 16444.5 18414.5 walk 1200
+waitlog verb=pbot\.moveto bot=p101a end=\w+ 120
+waitlog verb=pbot\.moveto bot=p101b end=\w+ 300
+expect verb=pbot\.moveto bot=p101a end=reached
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); s=lambda b: float(re.findall(r'verb=pbot\.moveto bot='+b+r' end=\w+ .*?speed_bps=([0-9.]+)', L)[-1]); a=s('p101a'); b=s('p101b'); print('CSW-101 stone %.3f sugar %.3f ratio %.3f' % (a, b, b / a)); sys.exit(0 if b / a < 0.8 else 1)"
+> pbot remove p101a
+> pbot remove p101b
+edit mv "$OUT"/csw101_jar/creativeelements-*.jar mods/
+restart 900
+shell test "$(ls mods | grep -c '^creativeelements')" = 1 && echo "CSW-101 elements jar back"
+> forceload add 16416 18400 16447 18431
+sleep 2
+> setblock 16426 -61 18404 minecraft:ice
+> fill 16426 -60 18404 16426 -58 18404 minecraft:air
+> cdevtest use 16426 -61 18404 held=vintagedelight:salt_dust*4 face=up
+> cdevtest state 16426 -60 18404
+expect verb=use main=vintagedelight:salt_dust\*3 off=empty state="?minecraft:water
+expect verb=state pos=16426,-60,18404 state=minecraft:air\b
+look CSW-101: the first boot's log has no warning that Creative Delight skipped something it should not (salt melt and the sugar WTHIT speed line are the only Elements parts); the client half (no missing-dependency screen) needs a throwaway client without the jar
+> fill 16417 -61 18402 16446 -61 18416 minecraft:grass_block
+> fill 16417 -60 18402 16446 -58 18416 minecraft:air
+> forceload remove 16416 18400 16447 18431
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

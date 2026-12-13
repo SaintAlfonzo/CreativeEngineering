@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1212L (2026-12-12), group C writer: IP-57 (item_physics.md, JEI Burning rows; TODO rows naming it:
+# item-physics #15, mod-integration #144; built in item-physics #21, #16). r1210/ip3_client.qb CQ-IP-63 shot three of
+# the seven items for IP-63; this row runs IP-57 whole. Capture driver client; booth for the mini fizz at 5600 120 0
+# (away from the oxidation booths at 5000 to 5400).
+
+@@section 1
+@@title IP-57 JEI Burning rows and the mini fizz pop (r1212L, 2026-12-12; [item_physics.md](../../../../feature_writeup/item_physics.md) IP-57)
+@@family client/jei/gameplay
+@@feature item_physics
+@@phase client
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativecompat creativeelements creativedevtools
+@@sources feature_writeup/item_physics.md feature_writeup/testing/user_checks.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/jei/BurnRows.java
+
+## IP-57 | JEI Burning rows for a water bottle, glass, a glass pane, stew, a tube coral block, iron and diamond pickaxes; a mini fizz in fire pops after about 3 s
+@group client
+@commands clean_shot; JEI uses of each of the seven items (Burning tab picked by hand in the shots if it is not first); a fire on stone at 5600 121 0 with a mini fizz dropped in, shots at 1 s and 4 s
+@pass every screen opens (screen steps do not fail); LOOK: Burning rows: bottle -> glass bottle after 3 s; glass -> dirty glass or clear shards; pane -> dirty pane or shards; stew -> ash, no bowl; tube coral block -> dead tube coral block; iron pickaxe -> 3 iron ingots, iron nuggets, ash chance; diamond pickaxe in lava -> 3 diamonds; each row shows the fire delay and the lava note. Fizz: the 1 s shot shows the can in the fire, the 4 s shot shows nothing left (the hiss is heard only by a person)
+@fails no Burning tab: BurnRows not registered on the client (item-physics #24 moved it client side); a missing item's row: its built-in transform has no BurnRows entry (item-physics #21); the fizz still there at 4 s: the canned soda rule (item_physics.md 5 table, item-physics #16)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:minecraft:potion{Potion:'minecraft:water'}"}
+do {"wait": 10}
+shot jei_uses_water_bottle
+do {"screen": "close"}
+do {"screen": "jei_uses:minecraft:glass"}
+do {"wait": 10}
+shot jei_uses_glass
+do {"screen": "close"}
+do {"screen": "jei_uses:minecraft:glass_pane"}
+do {"wait": 10}
+shot jei_uses_glass_pane
+do {"screen": "close"}
+do {"screen": "jei_uses:minecraft:mushroom_stew"}
+do {"wait": 10}
+shot jei_uses_stew
+do {"screen": "close"}
+do {"screen": "jei_uses:minecraft:tube_coral_block"}
+do {"wait": 10}
+shot jei_uses_tube_coral_block
+do {"screen": "close"}
+do {"screen": "jei_uses:minecraft:iron_pickaxe"}
+do {"wait": 10}
+shot jei_uses_iron_pickaxe
+do {"screen": "close"}
+do {"screen": "jei_uses:minecraft:diamond_pickaxe"}
+do {"wait": 10}
+shot jei_uses_diamond_pickaxe
+do {"screen": "close"}
+> time set noon
+> forceload add 5584 -16 5616 16
+sleep 3
+> fill 5596 120 -4 5604 126 4 minecraft:air
+> fill 5596 120 -4 5604 120 4 minecraft:stone
+> setblock 5600 121 0 minecraft:fire
+do {"look": {"from": "5600 123.5 3", "at": "5600 121 0"}}
+do {"wait": "chunks"}
+> summon minecraft:item 5600.5 121.2 0.5 {Item:{id:"canned_goods:mini_fizz",Count:1b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
+do {"wait": 20}
+shot fizz_in_fire_1s hide=hud
+do {"wait": 60}
+shot fizz_in_fire_4s hide=hud
+> fill 5596 120 -4 5604 126 4 minecraft:air
+> forceload remove 5584 -16 5616 16
+do {"macro": "clean_shot_end"}
+look IP-57: the seven uses shots each show a Burning row as in @pass (tab strip shows Burning if another tab is first); fizz_in_fire_1s has the can in the fire, fizz_in_fire_4s has none

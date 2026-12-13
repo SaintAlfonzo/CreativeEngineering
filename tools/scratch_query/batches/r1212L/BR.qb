@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1212L (2026-12-12), group C writer: BR-107 and BR-108 (blockrunner.md deep snow, plan_cold_sweat.md
+# section 6; TODO blockrunner #35, #36). Group A superflat (ground y -61), own area x 17000-17047, z 15000-15031 (clear of
+# r1206cs/snow.qb's 15448-16100). Readers as r1206cs/snow.qb BR-100 and BR-103: `cdevtest player` y and health,
+# `pbot moveto` end lines, `data get entity` for mobs. Known: a bot may read the stand height instead of the sunk y
+# (blockrunner #33, r1212w6 BR-100 HARNESS); a y FAIL at exactly the stand height is that, not this row's product.
+
+@@section 1
+@@title BR deep snow falls and powder snow climb (r1212L, 2026-12-12; [blockrunner.md](../../../../feature_writeup/blockrunner.md) BR-107, BR-108)
+@@family server/player/gameplay
+@@feature blockrunner
+@@phase server
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativeelements creativecompat creativecalendar creativedevtools
+@@sources feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java
+
+## BR-107 | Long falls into deep snow: 10 blocks into 8 blocks stops 3 under the top, 70 blocks stops 4 under, a 2-block pile stops 1 above its base; no damage; no sideways move under the walk layer
+@group A
+@commands two 8-block piles (64 layers, top y -52) and a 2-block pile (top y -58); vulnerable bare bots dropped 10 blocks (b107a), 70 blocks (b107b) into the 8-block piles and 10 blocks (b107c) into the 2-block pile; y and health 3 s after landing; b107b then walks sideways for 8 ticks
+@pass b107a y -55.0 and health 20; b107b y -56.0 (one more block for the full 64 blocks of drop); b107c y -59.0 (1 above the base, not 3 under its top) and health 20; b107b's 8-tick moveto moves under 0.1 blocks sideways (it climbs first; 1 block takes about 17 ticks)
+@fails a and b both at -55.0: the drop term of SnowPileMath.floorLayers(pile, drop) / Pile.floor(drop) not applied; c at -61 or on top: the base clamp; health below 20: SnowFallDamageMixin depth scaling; sideways move: SnowPileMotion lock under the 3-block walk layer
+pace 0.5
+> forceload add 17000 15000 17047 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> fill 17000 -60 15000 17047 25 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:stone
+> fill 17002 -60 15004 17006 -53 15008 minecraft:snow[layers=8]
+> fill 17012 -60 15004 17016 -53 15008 minecraft:snow[layers=8]
+> fill 17022 -60 15004 17026 -59 15008 minecraft:snow[layers=8]
+> pbot spawn b107a 17004.5 -51 15010.5 minecraft:overworld survival
+> pbot spawn b107b 17014.5 -51 15010.5 minecraft:overworld survival
+> pbot spawn b107c 17024.5 -57 15010.5 minecraft:overworld survival
+sleep 5
+> clear b107a
+> clear b107b
+> clear b107c
+> effect clear b107a
+> effect clear b107b
+> effect clear b107c
+> pbot vulnerable b107a on
+> pbot vulnerable b107b on
+> pbot vulnerable b107c on
+> tp b107a 17004.5 -42 15006.5
+> tp b107b 17014.5 18 15006.5
+> tp b107c 17024.5 -48 15006.5
+sleep 8
+> cdevtest player b107a
+> cdevtest player b107b
+> cdevtest player b107c
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); g=lambda b,k: float(re.findall(r'verb=player name='+b+r' .*? '+k+r'=(-?[0-9.]+)', L)[-1]); y={b: g(b,'y') for b in ('b107a','b107b','b107c')}; h={b: g(b,'health') for b in ('b107a','b107c')}; print('BR-107 y', y, 'health', h, 'b107b health', g('b107b','health')); ok=abs(y['b107a']+55)<0.06 and abs(y['b107b']+56)<0.06 and abs(y['b107c']+59)<0.06 and h['b107a']==20 and h['b107c']==20; sys.exit(0 if ok else 1)"
+> pbot moveto b107b 17018.5 15006.5 walk 8
+waitlog verb=pbot\.moveto bot=b107b end=\w+ 10
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); d=float(re.findall(r'verb=pbot\.moveto bot=b107b end=\w+ .*?dist=([0-9.]+)', L)[-1]); print('BR-107 sideways distance in 8 ticks under the walk layer', d); sys.exit(0 if d < 0.1 else 1)"
+> pbot remove b107a
+> pbot remove b107b
+> pbot remove b107c
+> fill 17000 -61 15000 17047 25 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-108 | Powder snow climb: a bare bot and a zombie climb out of a 3-deep hole quickly; a stray and a bot in leather boots stand on top
+@group A
+@commands stone up to y -58 (top -57) with 3x3 holes of powder snow 3 deep (y -60 to -58); bare bot b108a at the bottom walks out east (`pbot moveto`, 200 ticks); a zombie (follow range 32) at the bottom of a second hole with target bot b108t on the rim; a stray and bot b108w (leather boots) on top of a third hole
+@pass b108a reaches the target (end=reached) within 100 ticks and stands at y -57 or above (3 blocks at 0.2 a tick is 15 ticks plus the walk); the zombie at y -57.3 or above after 8 s; the stray and b108w at y -57.05 or above after 3 s (on top, not sunk)
+@fails b108a end=stuck or timeout: SnowPileMotion.motion climb (0.2 per tick when jumping or walking into a side, no warm boots) not applied to players; zombie still at the bottom: not applied to mobs (or it never walked: check the zombie targeted b108t); stray sunk: the cold-adapted tag (SnowLayers.warmFeet / cold-adapted mobs)
+pace 0.5
+> forceload add 17000 15000 17047 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> time set midnight
+> fill 17000 -60 15000 17047 -50 15031 minecraft:air
+> fill 17000 -61 15000 17047 -58 15031 minecraft:stone
+> fill 17032 -60 15004 17034 -58 15006 minecraft:powder_snow
+> fill 17038 -60 15004 17040 -58 15006 minecraft:powder_snow
+> fill 17032 -60 15012 17034 -58 15014 minecraft:powder_snow
+> pbot spawn b108a 17033.5 -56 15005.5 minecraft:overworld survival
+> pbot spawn b108t 17045.5 -57 15005.5 minecraft:overworld survival
+> pbot spawn b108w 17033.5 -56 15013.5 minecraft:overworld survival
+sleep 5
+> clear b108a
+> clear b108t
+> clear b108w
+> effect clear b108a
+> effect clear b108t
+> effect clear b108w
+> pbot inv b108w set 36 minecraft:leather_boots
+> pbot vulnerable b108t on
+> tp b108a 17033.5 -60 15005.5
+> tp b108w 17033.5 -57 15013.5
+> summon minecraft:stray 17032.5 -57 15012.5 {PersistenceRequired:1b,Silent:1b,Tags:["s108"],HandItems:[{},{}],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+sleep 3
+> cdevtest player b108a
+expect verb=player name=b108a .* y=-60(\.0+)?
+> summon minecraft:zombie 17039.5 -60 15005.5 {PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Silent:1b,Tags:["z108"],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}],Attributes:[{Name:"minecraft:generic.follow_range",Base:32.0d}]}
+> pbot moveto b108a 17038.5 15009.5 walk 200
+waitlog verb=pbot\.moveto bot=b108a end=\w+ 15
+sleep 6
+> data get entity @e[tag=z108,limit=1] Pos[1]
+> data get entity @e[tag=s108,limit=1] Pos[1]
+> cdevtest player b108a
+> cdevtest player b108w
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); m=re.findall(r'verb=pbot\.moveto bot=b108a end=(\w+) ticks=(\d+)', L)[-1]; p=[float(x) for x in re.findall(r'has the following entity data: (-?[0-9.]+)d', L)[-2:]]; g=lambda b: float(re.findall(r'verb=player name='+b+r' .*? y=(-?[0-9.]+)', L)[-1]); print('BR-108 moveto', m, 'zombie y, stray y', p, 'b108a y', g('b108a'), 'b108w y', g('b108w')); ok=m[0]=='reached' and int(m[1])<=100 and g('b108a')>=-57.06 and p[0]>=-57.3 and p[1]>=-57.05 and g('b108w')>=-57.05; sys.exit(0 if ok else 1)"
+> pbot remove b108a
+> pbot remove b108t
+> pbot remove b108w
+> kill @e[tag=z108]
+> kill @e[tag=s108]
+> fill 17000 -61 15000 17047 -50 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

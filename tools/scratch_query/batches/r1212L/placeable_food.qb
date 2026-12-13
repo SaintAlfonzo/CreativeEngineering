@@ -1,0 +1,352 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1212L (2026-12-12), row writer group A: server rows for the placeable food tests that TODO row
+# `placeable-food #7` names and no batch had (placeable_food.md section 7, PL-12, PL-13, PL-16 to PL-18).
+# Not written here: PL-14, PL-15 (not in this writer's list). PL-12's corn popsicle half also runs in SQ-CORN-08
+# (r1205/S1_food.qb); this row adds the Beef Stew half, the stack merge and the bowl case.
+# Rows drive perfBot bots: `pbot sneak NAME on` + `pbot use NAME X Y Z up` is the sneak right click (Forge
+# RightClickBlock, which Creative Delight's PlacedFoodPickup handles at HIGH priority). Reads: `cdevtest state`, and
+# `execute if data entity ... Inventory[...]` / `execute if block` markers (one `say` line per fact).
+# Areas: group A superflat, floor of stone at y -61 (bots at y -60), x 27000 + 32 * N, z 27000.
+# Not driven (hand, user_checks.md PL-13/PL-14 and PL-17): the arm swing and the pickup sound, a real client's
+# predicted placement.
+
+@@section 1
+@@title r1212L placeable food: empty-hand take-back, crouch-click dish, coaster, unripe cheese wheels ([placeable_food.md](../../../../feature_writeup/placeable_food.md) 3 and 7; TODO `placeable-food #7`)
+@@family server/player/food
+@@feature placeable_food
+@@phase server
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/placeable_food.md feature_writeup/testing/user_checks.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/PlacedFoodPickup.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/DisplayDelightPickup.java development/creativeDelight/members/display/src/main/java/com/jkvin114/displaydelight/events/InterationManager.java
+@@table world
+
+## PL-12 | Empty-hand take-back: a sneak-placed Beef Stew and Corn Popsicle come back on an empty-hand click; a bowl does nothing new
+@group A
+@commands bot pl12 (survival) sneak-places farmersdelight:beef_stew and creativedelight:corn_popsicle on the stone floor (`pbot sneak on`, `pbot use ... up`); one popsicle already in inventory.0; empty main hand, not sneaking, `pbot use` on each placed block; a third stew sneak-placed, then a plain `pbot use` holding a minecraft:bowl
+@pass sneak-place gives `displaydelight:beef_stew` and `creativedelight:placed_corn_popsicle`; after the empty-hand uses both cells air, the stew is in the inventory and the popsicles stack to 2 in one slot; the stew under the bowl click stays (`PL12 bowl kept the stew`) and no second stew comes back
+@fails Display Delight member InterationManager.tryTakeItemWithBareHand (FoodBlock dishes, the pack's placed_* dish blocks); DisplayDelightDishBlocks (popsicle block); no placement at all = DD sneak placement (`#displaydelight:displayable`)
+@from PL-12
+pace 0.5
+> forceload add 27000 27000 27015 27015
+sleep 2
+> fill 27000 -61 27000 27015 -61 27015 minecraft:stone
+> fill 27000 -60 27000 27015 -55 27015 minecraft:air
+> pbot spawn pl12 27004.5 -60 27002.5 minecraft:overworld survival
+sleep 4
+> clear pl12
+> effect clear pl12
+> pbot pickup pl12 off
+> item replace entity pl12 hotbar.0 with farmersdelight:beef_stew
+> pbot inv pl12 select 0
+> pbot sneak pl12 on
+> pbot use pl12 27004 -61 27006 up
+> item replace entity pl12 hotbar.0 with creativedelight:corn_popsicle
+> pbot use pl12 27006 -61 27006 up
+> pbot sneak pl12 off
+sleep 1
+> cdevtest state 27004 -60 27006
+> cdevtest state 27006 -60 27006
+expect verb=state pos=27004,-60,27006 state="?displaydelight:beef_stew\b
+expect verb=state pos=27006,-60,27006 state="?creativedelight:placed_corn_popsicle\b
+> clear pl12
+> item replace entity pl12 inventory.0 with creativedelight:corn_popsicle
+> pbot inv pl12 select 0
+> pbot use pl12 27004 -60 27006 up
+> pbot use pl12 27006 -60 27006 up
+sleep 1
+> execute if block 27004 -60 27006 minecraft:air run say PL12 stew cell air
+> execute if block 27006 -60 27006 minecraft:air run say PL12 popsicle cell air
+> execute if data entity pl12 Inventory[{id:"farmersdelight:beef_stew"}] run say PL12 stew back
+> execute if data entity pl12 Inventory[{id:"creativedelight:corn_popsicle",Count:2b}] run say PL12 popsicles stacked
+expect PL12 stew cell air
+expect PL12 popsicle cell air
+expect PL12 stew back
+expect PL12 popsicles stacked
+# a bowl in hand (not sneaking) on a placed stew: nothing new happens
+> item replace entity pl12 hotbar.1 with farmersdelight:beef_stew
+> pbot inv pl12 select 1
+> pbot sneak pl12 on
+> pbot use pl12 27008 -61 27006 up
+> pbot sneak pl12 off
+> item replace entity pl12 hotbar.1 with minecraft:bowl
+> pbot use pl12 27008 -60 27006 up
+sleep 1
+> execute if block 27008 -60 27006 displaydelight:beef_stew run say PL12 bowl kept the stew
+expect PL12 bowl kept the stew
+> clear pl12 farmersdelight:beef_stew 0
+expect Found 1 matching items? on player pl12
+> pbot remove pl12
+> fill 27000 -61 27000 27015 -55 27015 minecraft:air
+> forceload remove 27000 27000 27015 27015
+reject \[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+
+## PL-13 | Crouch-click dish: holding stone, a sneak click takes a Beef Stew and a plate of three Hamburgers (plate stays, nothing placed); full inventory drops at the feet
+@group A
+@commands bot pl13 (survival); a stew sneak-placed; a displaydelight:food_plate set, three farmersdelight:hamburger put on it by plain `pbot use`; `pbot hold pl13 minecraft:stone 1`, sneak, `pbot use` on the stew and on the plate; then a set displaydelight:beef_stew, the inventory filled with stone (`give` 2304), sneak click again
+@pass the stew cell air and the stew in the inventory; the plate block entity lists hamburgers before, the plate cell is still `displaydelight:food_plate` after and three hamburgers are in the inventory; no stone above either cell and the bot still holds its 1 stone; with the full inventory the stew cell is air and a farmersdelight:beef_stew item entity lies by the bot. LOOK: the plate's block entity line before the click shows three hamburgers
+@fails PlacedFoodPickup (Kind DISPLAY with an item in hand, giveItemToPlayer drops when full), DisplayDelightPickup (Food Plate: every item, plate stays); stone placed = the event not canceled (client and server both cancel)
+@from PL-13
+pace 0.5
+> forceload add 27032 27000 27047 27015
+sleep 2
+> fill 27032 -61 27000 27047 -61 27015 minecraft:stone
+> fill 27032 -60 27000 27047 -55 27015 minecraft:air
+> kill @e[type=minecraft:item,x=27032,y=-62,z=27000,dx=16,dy=8,dz=16]
+> pbot spawn pl13 27036.5 -60 27002.5 minecraft:overworld survival
+sleep 4
+> clear pl13
+> effect clear pl13
+> pbot pickup pl13 off
+> item replace entity pl13 hotbar.0 with farmersdelight:beef_stew
+> pbot inv pl13 select 0
+> pbot sneak pl13 on
+> pbot use pl13 27036 -61 27006 up
+> pbot sneak pl13 off
+> setblock 27040 -60 27006 displaydelight:food_plate
+> pbot hold pl13 farmersdelight:hamburger 1
+> pbot use pl13 27040 -60 27006 up
+> pbot hold pl13 farmersdelight:hamburger 1
+> pbot use pl13 27040 -60 27006 up
+> pbot hold pl13 farmersdelight:hamburger 1
+> pbot use pl13 27040 -60 27006 up
+sleep 1
+> cdevtest state 27036 -60 27006
+expect verb=state pos=27036,-60,27006 state="?displaydelight:beef_stew\b
+> say PL13 plate before
+> data get block 27040 -60 27006
+expect 27040, -60, 27006 has the following block data: .*farmersdelight:hamburger
+> clear pl13
+> pbot hold pl13 minecraft:stone 1
+> pbot sneak pl13 on
+> pbot use pl13 27036 -60 27006 up
+> pbot use pl13 27040 -60 27006 up
+> pbot sneak pl13 off
+sleep 1
+> execute if block 27036 -60 27006 minecraft:air run say PL13 stew cell air
+> execute if block 27036 -59 27006 minecraft:air run say PL13 nothing placed on the stew
+> execute if block 27040 -60 27006 displaydelight:food_plate run say PL13 plate stays
+> execute if block 27040 -59 27006 minecraft:air run say PL13 nothing placed on the plate
+> execute if data entity pl13 Inventory[{id:"farmersdelight:beef_stew"}] run say PL13 stew taken
+> execute if data entity pl13 Inventory[{id:"farmersdelight:hamburger",Count:3b}] run say PL13 three hamburgers taken
+> execute if data entity pl13 SelectedItem{id:"minecraft:stone",Count:1b} run say PL13 still holds its stone
+expect PL13 stew cell air
+expect PL13 nothing placed on the stew
+expect PL13 plate stays
+expect PL13 nothing placed on the plate
+expect PL13 stew taken
+expect PL13 three hamburgers taken
+expect PL13 still holds its stone
+look PL-13: the `PL13 plate before` block data holds three hamburgers (a single hamburger item of count 3 or three entries)
+# full inventory: the taken stew drops at the bot
+> setblock 27044 -60 27006 displaydelight:beef_stew
+> tp pl13 27044.5 -60 27004.5
+> give pl13 minecraft:stone 2304
+> kill @e[type=minecraft:item,x=27032,y=-62,z=27000,dx=16,dy=8,dz=16]
+> pbot sneak pl13 on
+> pbot use pl13 27044 -60 27006 up
+> pbot sneak pl13 off
+sleep 1
+> execute if block 27044 -60 27006 minecraft:air run say PL13 full stew cell air
+> execute if entity @e[type=minecraft:item,x=27044.5,y=-60,z=27004.5,distance=..4,nbt={Item:{id:"farmersdelight:beef_stew"}}] run say PL13 stew dropped at the feet
+expect PL13 full stew cell air
+expect PL13 stew dropped at the feet
+> pbot remove pl13
+> kill @e[type=minecraft:item,x=27032,y=-62,z=27000,dx=16,dy=8,dz=16]
+> fill 27032 -61 27000 27047 -55 27015 minecraft:air
+> forceload remove 27032 27000 27047 27015
+reject \[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+
+## PL-17 | Coaster: holding stone, a sneak click on a Brewin' coaster with three drinks takes all three; the empty coaster stays, nothing placed
+@group A
+@commands bot pl17 (survival); a brewinandchewin:coaster on the floor, two vinery:red_wine and one farmersrespite:long_black_tea put on it by plain `pbot hold` + `pbot use` (SQ-KT-21's accepted drinks); block entity read; `pbot hold pl17 minecraft:stone 1`, sneak, `pbot use` on the coaster
+@pass the coaster block entity lists the drinks before; after the click the cell is still `brewinandchewin:coaster`, its block entity has no red_wine or long_black_tea, the inventory holds 2 red wine and 1 long black tea, no stone above, the bot still holds its stone
+@fails PlacedFoodPickup Kind COASTER (COASTER_CLASS umpaz.brewinandchewin.common.block.CoasterBlock, every item back, coaster stays); coaster gone = Brewin's own sneak take-the-coaster ran first; drinks refused on the coaster = SQ-KT-21 / placeable_on_coaster tags
+@from PL-17
+pace 0.5
+> forceload add 27064 27000 27079 27015
+sleep 2
+> fill 27064 -61 27000 27079 -61 27015 minecraft:stone
+> fill 27064 -60 27000 27079 -55 27015 minecraft:air
+> pbot spawn pl17 27068.5 -60 27002.5 minecraft:overworld survival
+sleep 4
+> clear pl17
+> effect clear pl17
+> pbot pickup pl17 off
+> setblock 27068 -60 27006 brewinandchewin:coaster
+> pbot hold pl17 vinery:red_wine 1
+> pbot use pl17 27068 -60 27006 up
+> pbot hold pl17 vinery:red_wine 1
+> pbot use pl17 27068 -60 27006 up
+> pbot hold pl17 farmersrespite:long_black_tea 1
+> pbot use pl17 27068 -60 27006 up
+sleep 1
+> say PL17 coaster before
+> data get block 27068 -60 27006
+expect 27068, -60, 27006 has the following block data: .*vinery:red_wine
+expect 27068, -60, 27006 has the following block data: .*farmersrespite:long_black_tea
+> clear pl17
+> pbot hold pl17 minecraft:stone 1
+> pbot sneak pl17 on
+> pbot use pl17 27068 -60 27006 up
+> pbot sneak pl17 off
+sleep 1
+> execute if block 27068 -60 27006 brewinandchewin:coaster run say PL17 coaster stays
+> execute if block 27068 -59 27006 minecraft:air run say PL17 nothing placed
+> execute if data entity pl17 Inventory[{id:"vinery:red_wine",Count:2b}] run say PL17 two wines taken
+> execute if data entity pl17 Inventory[{id:"farmersrespite:long_black_tea"}] run say PL17 tea taken
+> execute if data entity pl17 SelectedItem{id:"minecraft:stone",Count:1b} run say PL17 still holds its stone
+> say PL17 coaster after
+> data get block 27068 -60 27006
+expect PL17 coaster stays
+expect PL17 nothing placed
+expect PL17 two wines taken
+expect PL17 tea taken
+expect PL17 still holds its stone
+look PL-17: the `PL17 coaster after` block data names no red_wine and no long_black_tea
+> pbot remove pl17
+> fill 27064 -61 27000 27079 -55 27015 minecraft:air
+> forceload remove 27064 27000 27079 27015
+reject \[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+
+## PL-18 | Unripe cheese wheels: a sneak click picks up an Unripe Flaxen and an Unripe Goat Cheese Wheel; the aged one keeps age=1 when placed again
+@group A
+@commands randomTickSpeed 0; `setblock brewinandchewin:unripe_flaxen_cheese_wheel[age=1]` and `hearthandharvest:unripe_goat_cheese_wheel` (age 0); bot pl18 (survival, empty inventory) sneaks and `pbot use` on the flaxen wheel, then places the item from hotbar.0 again (plain use on the floor); then the goat wheel the same way
+@pass both cells air after the click; the flaxen item carries `BlockStateTag:{age:"1"}`; placed again its state has `age=1`; the goat wheel comes back as `hearthandharvest:unripe_goat_cheese_wheel` and places again at age 0
+@fails PlacedFoodPickup Kind AGING (age kept in BlockStateTag; vanilla BlockItem.updateBlockStateFromTag restores it); `Unknown block` / no age property = the block ids or the property name differ (read `cdevtest state` lines)
+@from PL-18
+pace 0.5
+> gamerule randomTickSpeed 0
+> forceload add 27096 27000 27111 27015
+sleep 2
+> fill 27096 -61 27000 27111 -61 27015 minecraft:stone
+> fill 27096 -60 27000 27111 -55 27015 minecraft:air
+> pbot spawn pl18 27100.5 -60 27002.5 minecraft:overworld survival
+sleep 4
+> clear pl18
+> effect clear pl18
+> pbot pickup pl18 off
+> pbot inv pl18 select 0
+> setblock 27100 -60 27006 brewinandchewin:unripe_flaxen_cheese_wheel[age=1]
+> setblock 27104 -60 27006 hearthandharvest:unripe_goat_cheese_wheel
+> cdevtest state 27100 -60 27006
+> cdevtest state 27104 -60 27006
+expect verb=state pos=27100,-60,27006 state="?brewinandchewin:unripe_flaxen_cheese_wheel\[.*age=1
+expect verb=state pos=27104,-60,27006 state="?hearthandharvest:unripe_goat_cheese_wheel\b
+> pbot sneak pl18 on
+> pbot use pl18 27100 -60 27006 up
+> pbot sneak pl18 off
+sleep 1
+> execute if block 27100 -60 27006 minecraft:air run say PL18 flaxen cell air
+> execute if data entity pl18 Inventory[{id:"brewinandchewin:unripe_flaxen_cheese_wheel",tag:{BlockStateTag:{age:"1"}}}] run say PL18 flaxen item keeps age 1
+> data get entity pl18 SelectedItem
+expect PL18 flaxen cell air
+expect PL18 flaxen item keeps age 1
+> pbot use pl18 27100 -61 27008 up
+sleep 1
+> cdevtest state 27100 -60 27008
+expect verb=state pos=27100,-60,27008 state="?brewinandchewin:unripe_flaxen_cheese_wheel\[.*age=1
+> clear pl18
+> pbot sneak pl18 on
+> pbot use pl18 27104 -60 27006 up
+> pbot sneak pl18 off
+sleep 1
+> execute if block 27104 -60 27006 minecraft:air run say PL18 goat cell air
+> execute if data entity pl18 Inventory[{id:"hearthandharvest:unripe_goat_cheese_wheel"}] run say PL18 goat wheel taken
+expect PL18 goat cell air
+expect PL18 goat wheel taken
+> pbot use pl18 27104 -61 27008 up
+sleep 1
+> cdevtest state 27104 -60 27008
+expect verb=state pos=27104,-60,27008 state="?hearthandharvest:unripe_goat_cheese_wheel\b
+> pbot remove pl18
+> gamerule randomTickSpeed 3
+> fill 27096 -61 27000 27111 -55 27015 minecraft:air
+> forceload remove 27096 27000 27111 27015
+reject \[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+
+@@section 2
+@@title r1212L placeable food: crouch-click blocked by adventure mode and spawn protection ([placeable_food.md](../../../../feature_writeup/placeable_food.md) PL-16; TODO `placeable-food #7`)
+@@family server/player/food
+@@feature placeable_food
+@@phase server
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/placeable_food.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/PlacedFoodPickup.java
+@@prep A: spawn-protection=16
+@@table world
+
+## PL-16 | Protection: in adventure mode, and as a non-op inside spawn protection, a sneak click picks up nothing from a Beef Stew and a full Cake and places nothing
+@group A
+@commands far from spawn: displaydelight:beef_stew and minecraft:cake set; bot pl16a in adventure mode, stone in hand, sneak + `pbot use` on each. At spawn (marker `pl16home` at the world spawn, as SQ-SNP-04): an op bot pl16op online (vanilla protection is active only with an op), non-op survival bot pl16b with stone in hand, sneak + `pbot use` on a stew and a cake 2 blocks from spawn
+@pass all four blocks stay (stew and cake, both cases), no beef stew or cake in either bot's inventory, no stone placed above any of them
+@fails PlacedFoodPickup: `player.mayBuild()` (adventure), `mayUseItemAt`, `ServerLevel.mayInteract` (spawn protection); spawn half picks up = server.properties spawn-protection still 0 (the section @@prep sets 16) or no op online
+@from PL-16
+pace 0.5
+> forceload add 27128 27000 27143 27015
+sleep 2
+> fill 27128 -61 27000 27143 -61 27015 minecraft:stone
+> fill 27128 -60 27000 27143 -55 27015 minecraft:air
+> setblock 27132 -60 27006 displaydelight:beef_stew
+> setblock 27136 -60 27006 minecraft:cake
+> pbot spawn pl16a 27134.5 -60 27003.5 minecraft:overworld adventure
+sleep 4
+> clear pl16a
+> pbot pickup pl16a off
+> pbot hold pl16a minecraft:stone 1
+> pbot sneak pl16a on
+> pbot use pl16a 27132 -60 27006 up
+> pbot use pl16a 27136 -60 27006 up
+> pbot sneak pl16a off
+sleep 1
+> execute if block 27132 -60 27006 displaydelight:beef_stew run say PL16 adventure stew stays
+> execute if block 27136 -60 27006 minecraft:cake[bites=0] run say PL16 adventure cake stays
+> execute if block 27132 -59 27006 minecraft:air if block 27136 -59 27006 minecraft:air run say PL16 adventure nothing placed
+> execute unless data entity pl16a Inventory[{id:"farmersdelight:beef_stew"}] unless data entity pl16a Inventory[{id:"minecraft:cake"}] run say PL16 adventure took nothing
+expect PL16 adventure stew stays
+expect PL16 adventure cake stays
+expect PL16 adventure nothing placed
+expect PL16 adventure took nothing
+> pbot remove pl16a
+# spawn protection half (SQ-SNP-04's setup)
+> execute unless entity @e[type=minecraft:marker,tag=pl16home] run summon minecraft:marker ~ ~ ~ {Tags:["pl16home"]}
+sleep 2
+> data get entity @e[type=minecraft:marker,tag=pl16home,limit=1] Pos
+capture P16H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> forceload add {P16H1-8} {P16H3-8} {P16H1+8} {P16H3+8}
+sleep 3
+> fill {P16H1-4} {P16H2-1} {P16H3-4} {P16H1+4} {P16H2-1} {P16H3+4} minecraft:stone
+> fill {P16H1-4} {P16H2} {P16H3-4} {P16H1+4} {P16H2+3} {P16H3+4} minecraft:air
+> setblock {P16H1+2} {P16H2} {P16H3+2} displaydelight:beef_stew
+> setblock {P16H1-2} {P16H2} {P16H3+2} minecraft:cake
+> pbot spawn pl16op {P16H1-6} {P16H2} {P16H3-6} minecraft:overworld survival
+> op pl16op
+> pbot spawn pl16b {P16H1} {P16H2} {P16H3} minecraft:overworld survival
+sleep 4
+> clear pl16b
+> pbot pickup pl16b off
+> pbot hold pl16b minecraft:stone 1
+> pbot sneak pl16b on
+> pbot use pl16b {P16H1+2} {P16H2} {P16H3+2} up
+> pbot use pl16b {P16H1-2} {P16H2} {P16H3+2} up
+> pbot sneak pl16b off
+sleep 1
+> execute if block {P16H1+2} {P16H2} {P16H3+2} displaydelight:beef_stew run say PL16 protected stew stays
+> execute if block {P16H1-2} {P16H2} {P16H3+2} minecraft:cake[bites=0] run say PL16 protected cake stays
+> execute if block {P16H1+2} {P16H2+1} {P16H3+2} minecraft:air if block {P16H1-2} {P16H2+1} {P16H3+2} minecraft:air run say PL16 protected nothing placed
+> execute unless data entity pl16b Inventory[{id:"farmersdelight:beef_stew"}] unless data entity pl16b Inventory[{id:"minecraft:cake"}] run say PL16 protected took nothing
+expect PL16 protected stew stays
+expect PL16 protected cake stays
+expect PL16 protected nothing placed
+expect PL16 protected took nothing
+> deop pl16op
+> pbot remove pl16op
+> pbot remove pl16b
+> fill {P16H1-4} {P16H2} {P16H3-4} {P16H1+4} {P16H2+3} {P16H3+4} minecraft:air
+> forceload remove {P16H1-8} {P16H3-8} {P16H1+8} {P16H3+8}
+> fill 27128 -61 27000 27143 -55 27015 minecraft:air
+> forceload remove 27128 27000 27143 27015
+reject \[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded

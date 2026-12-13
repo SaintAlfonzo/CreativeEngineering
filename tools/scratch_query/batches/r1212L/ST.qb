@@ -1,0 +1,64 @@
+# Scratch list r1212L (2026-12-12), row writer group B: structure_tuning.md ST-240 (undead castles survive earth
+# fill), named by worldgen/biomes #9 in perf/runs/r1212L/latest/not_found.txt. Its old run row SQ-EF-06
+# (r1201d/rows/EF.qb) leans on SQ-EF-05's world and capture; this row stands alone. ST-328 gets no row here: its
+# checks are the SQ-EFB-00 to SQ-EFB-16 rows (r1201d/rows/EFB.qb, queued on structures/earthfill #18).
+# Earth-fill log lines: `[earth-fill] <id> at chunk [x, z] [(predicted)] (<size>, beard): ... -> kept|CANCELLED`
+# (efb_judge.py log reads them, "(predicted)" lines skipped). Probe: `/cdevtest under X Z RCHUNKS IDTEXT` (loaded
+# chunks only), judged by efb_judge.py under.
+
+@@section 1
+@@title r1212L undead castles survive earth fill on slopes (ST-240): plains/taiga and highlands squares, fresh world
+@@family server/worldgen/structures
+@@feature structure_tuning
+@@phase worldgen
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/structure_tuning.md feature_writeup/briefs/structures_earthfill.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen kubejs/data/creativeworldgen/kubejs/worldgen/earth_fill.js
+@@prep B: toml creativeworldgen-common.toml worldgen.earth_fill log "ALL"
+@@prep B: toml creativeworldgen-common.toml worldgen.debug structureDensity 4.0
+@@text
+@@text Fresh normal world (group B, seed 8675309), scratch toml `[worldgen.earth_fill] log = "ALL"` and
+@@text `[worldgen.debug] structureDensity = 4.0` (as the SQ-EF rows, so two r 400 squares hold several castles). The
+@@text instance keeps the override `eugene:undead_castle=24,800,400` (`[worldgen.earth_fill] overrides`).
+@@table world
+
+## ST-240 | Undead castle survives: in a plains/taiga and a highlands square at least half the castles are kept, none with earth over more than 6 blocks of air
+@phase long
+@group B fresh normal world
+@commands locate plains from 0 0 and terralith:alpine_highlands 2000 blocks east of it; Chunky r 400 on each; `efb_judge.py log --id undead_castle` (kept / CANCELLED); locate the castle nearest the highlands center, forceload 9 x 9 chunks, `cdevtest under` filtered to the castle, `efb_judge.py under --id undead_castle --fail over6`
+@pass the castle lines (generation, not predicted) number 2 or more and at least half end `-> kept`; their limits read the override (`limit 400` for mound columns); the probed castle has `over6 0` (no column more than beardReach 6 over air). LOOK: the cancel reasons per square for the per-fit table (structure_tuning.md ST-240: drop `land/highlands` from the castle's fits if most cancels are on air there)
+@fails most canceled on air in the highlands: drop `land/highlands` from its fits (briefs/structures_earthfill.md #4 option 2) or raise its air limit; no castle line: the castle's structure set or the density (structureDensity 4 in this row); over6 > 0 on a kept castle: the earth-fill count misses this piece kind (efb_judge.py vslog)
+@absent eugene:undead_castle (a structure id: kubejs/exported/worldgen/structuregen.json lists it; the registry dump holds no structures)
+pace 0.5
+> execute positioned 0 70 0 run locate biome minecraft:plains
+waitlog (nearest minecraft:plains is at|Could not find) 600
+capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky center {PL1} {PL3}
+> chunky radius 400
+> chunky start
+waitlog Task finished 2400
+> execute positioned {PL1+2000} 70 {PL3} run locate biome terralith:alpine_highlands
+waitlog (nearest terralith:alpine_highlands is at|Could not find) 600
+capture AH nearest terralith:alpine_highlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> chunky center {AH1} {AH3}
+> chunky radius 400
+> chunky start
+waitlog Task finished 2400
+shell python3 -I "$INST/tools/scratch_query/efb_judge.py" log logs/latest.log --id undead_castle | head -30
+shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); d={}; [d.__setitem__(c, v) for c, v in re.findall(r'\[earth-fill\] eugene:undead_castle at chunk \[(-?\d+, -?\d+)\] (?!\(predicted\)).*-> (\w+)', T)]; k=sum(1 for v in d.values() if v == 'kept'); print('ST-240 castles', len(d), 'kept', k, sorted(d.items())[:12]); sys.exit(0 if len(d) >= 2 and 2 * k >= len(d) else 1)"
+expect \[earth-fill\] eugene:undead_castle at chunk .*limit 400
+> execute positioned {AH1} 70 {AH3} run locate structure eugene:undead_castle
+waitlog (nearest eugene:undead_castle is at|Could not find|undead_castle.*timed out) 600
+capture UC nearest eugene:undead_castle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {UC1-72} {UC3-72} {UC1+72} {UC3+72}
+sleep 20
+> cdevtest under {UC1} {UC3} 4 undead_castle
+waitlog verb=under starts=\d+ 120
+shell python3 -I "$INST/tools/scratch_query/efb_judge.py" under logs/latest.log --id undead_castle --fail over6
+> forceload remove {UC1-72} {UC3-72} {UC1+72} {UC3+72}
+look ST-240: cancel reasons per square from the judge's log summary (air / water / mound), for the per-fit table in briefs/structures_earthfill.md #4
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)

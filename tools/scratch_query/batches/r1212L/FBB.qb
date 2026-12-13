@@ -1,0 +1,47 @@
+# Scratch list r1212L (2026-12-12), row writer group B: Frostbitten Backport ice caves with `[iceCaves] generate` on
+# (plan_cold_sweat_decisions.md CS-154 bands as a feature, CS-155 placement by extending the overworld multi-noise
+# source; TODO creative-split #8). FBB-17 (boot log, generation off) and FBB-H03 (headless rules) cover the rest; with
+# the pack config off no ice caves generate (FBB-14). Run-only id SQ-FBB-211 (2xx: never shadows a writeup FBB id in
+# qlatest.py's SQ- prefix lookup; FBB-27 to FBB-38 are taken in frostbitten_backport.md).
+
+@@section 1
+@@title r1212L Frostbitten Backport ice caves generated (CS-154, CS-155): fresh world with [iceCaves] generate on
+@@family server/worldgen/biomes
+@@feature frostbitten_backport
+@@phase worldgen
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars frostbittenbackport creativedevtools
+@@sources feature_writeup/frostbitten_backport.md feature_writeup/plan_cold_sweat_decisions.md
+@@code development/frostbittenBackport/src/main/java/com/SaintAlfonzo/frostbittenbackport/mixin/MultiNoiseBiomeSourceMixin.java development/frostbittenBackport/src/main/java/com/SaintAlfonzo/frostbittenbackport/worldgen/IceCaveBiomes.java development/frostbittenBackport/src/main/java/com/SaintAlfonzo/frostbittenbackport/worldgen/IceCaveBandsFeature.java development/frostbittenBackport/src/main/java/com/SaintAlfonzo/frostbittenbackport/worldgen/LargeIcicleFeature.java development/frostbittenBackport/src/main/resources/data/frostbittenbackport/worldgen
+@@prep B: toml frostbittenbackport-common.toml iceCaves generate true
+@@text
+@@text Fresh normal world (group B, seed 8675309) with `[iceCaves] generate = true` in the scratch toml only (the pack
+@@text keeps it false, CS-93). The biome is added at server start (CS-155), so new chunks of any world get it.
+@@table world
+
+## SQ-FBB-211 | CS-154, CS-155 ice caves: with generate on the overworld gets frostbittenbackport:ice_caves; its stone is banded calcite and packed ice
+@group B fresh normal world, `[iceCaves] generate true`
+@commands boot log; `/locate biome frostbittenbackport:ice_caves` from 0 0; forceload a 48 x 48 square at the answer; `cdevtest state` there (biome); `cdevtest count` of calcite, packed ice and `#forge:ores` in a 48 x 32 x 48 box around it
+@pass boot log `Frostbitten Backport: ice caves added to the overworld (N biome points)`; the locate answers (no "Could not find"); the state line names `biome=frostbittenbackport:ice_caves`; calcite and packed ice counts both above 0 (the bands, CS-154; packed ice also from large icicles). LOOK: ores present (26.4's ice cave ores, sequence feature); the bands follow cave walls (needs a client: owner)
+@fails no "ice caves added" line: MultiNoiseBiomeSourceMixin / IceCaveBiomes not run or config not read (or "not multi-noise" line: the overworld source is another mod's); locate fails: 26.4 climate point (cold, dry, ocean continentalness, underground, high weirdness) absent on this seed; no calcite: IceCaveBandsFeature (first-step feature, noise ice_cave_gradient) not in the biome's features
+@absent frostbittenbackport:ice_caves (biome in the jar, data/frostbittenbackport/worldgen/biome/ice_caves.json; registered after the last /dumpall of 2026-12-01)
+bootexpect Frostbitten Backport: ice caves added to the overworld \(\d+ biome points\)
+bootreject Frostbitten Backport: overworld biome source is \S+, not multi-noise
+bootreject ^(?=.*/ERROR\]).*frostbittenbackport:
+pace 0.5
+> execute positioned 0 70 0 run locate biome frostbittenbackport:ice_caves
+waitlog (nearest frostbittenbackport:ice_caves|Could not find) 900
+capture IC nearest frostbittenbackport:ice_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {IC1-24} {IC3-24} {IC1+23} {IC3+23}
+sleep 30
+> cdevtest state {IC1} {IC2} {IC3}
+> cdevtest count {IC1-24} {IC2-16} {IC3-24} {IC1+23} {IC2+15} {IC3+23} minecraft:calcite
+> cdevtest count {IC1-24} {IC2-16} {IC3-24} {IC1+23} {IC2+15} {IC3+23} minecraft:packed_ice
+> cdevtest count {IC1-24} {IC2-16} {IC3-24} {IC1+23} {IC2+15} {IC3+23} #forge:ores
+expect verb=state pos=\S+ .*biome=frostbittenbackport:ice_caves\b
+expect verb=count block=minecraft:calcite n=[1-9]
+expect verb=count block=minecraft:packed_ice n=[1-9]
+look SQ-FBB-211: the #forge:ores count (26.4's ice cave ores, each in a cleared stone blob) and the skipped_columns of the counts (0: the square was loaded)
+> forceload remove {IC1-24} {IC3-24} {IC1+23} {IC3+23}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)

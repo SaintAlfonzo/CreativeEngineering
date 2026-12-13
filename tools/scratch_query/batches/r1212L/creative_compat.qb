@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1212L (2026-12-12), row writer group A: CMP-55 (creative_compat.md, frozen corpses; TODO `corpses #10`),
+# the risen stray with Supplementaries and Survivality loaded (both mix into Stray). Server half: the rise does not
+# crash, the stray is bare, the bare flag (`CreativeCompatBare`, StrayBareSaveMixin) is saved and survives a server
+# restart, and no SynchedEntityData error is logged on either boot. The client half (the stray drawn without clothes,
+# also after a rejoin) stays a hand check: user_checks.md CMP-55 (LOOK below). CMP-54 (r1206cs/drift.qb) is the
+# rising row on the full pack; this row adds the restart.
+# Area: group A superflat, x 27400 to 27415, z 27000; floor y -61, night fixed (time 18000) so the stray never burns.
+
+@@section 1
+@@title r1212L frozen stray rises bare with Supplementaries and Survivality; bare kept over a restart ([creative_compat.md](../../../../feature_writeup/creative_compat.md) CMP-55; TODO `corpses #10`)
+@@family server/entities/gear
+@@feature creative_compat
+@@phase server
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/creative_compat.md feature_writeup/testing/user_checks.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/StrayBareMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/StrayBareSaveMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java
+@@prep difficulty=normal spawn-monsters=true
+@@table world
+
+## CMP-55 | Risen stray with Supplementaries and Survivality: rising does not crash, the stray is bare, CreativeCompatBare saved and still set after a server restart
+@group A
+@commands Supplementaries and Survivality jars present (shell check); night; an empty stray-look frozen corpse summoned on stone (CMP-54's NBT); tickwarp 1300; entity read with NBT; `save-all flush`, `restart`; entity read with NBT again; grep both boot logs for a NullPointerException or SynchedEntityData.set (every boot logs an unrelated "Id called for" SynchedEntityData line)
+@pass a minecraft:stray stands at the corpse spot with empty hand and armor lists and `CreativeCompatBare:1b`; after the restart the stray is still there with `CreativeCompatBare:1b` and empty armor; no NullPointerException or `SynchedEntityData.set` / `.get` trace in either boot's log, no crash. LOOK (hand, user_checks.md CMP-55): on a client the stray is drawn without clothes, also after a rejoin
+@fails StrayBareMixin (key defined at the end of Stray's constructor), StrayBareSaveMixin (Mob addAdditionalSaveData / readAdditionalSaveData, tag CreativeCompatBare); a crash in SynchedEntityData.set = the key is not registered (Supplementaries' or Survivality's Stray mixin dropped the define); flag missing after the restart = the save mixin did not run
+@from CMP-55
+pace 1
+shell ls mods | grep -qi supplementaries && ls mods | grep -qi survivality
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> forceload add 27400 27000 27415 27015
+sleep 3
+> fill 27400 -61 27000 27415 -61 27015 minecraft:stone
+> fill 27400 -60 27000 27415 -54 27015 minecraft:air
+> fill 27400 -60 27000 27415 -58 27000 minecraft:glass
+> fill 27400 -60 27015 27415 -58 27015 minecraft:glass
+> fill 27400 -60 27000 27400 -58 27015 minecraft:glass
+> fill 27415 -60 27000 27415 -58 27015 minecraft:glass
+> kill @e[x=27400,y=-62,z=27000,dx=16,dy=10,dz=16,type=!minecraft:player]
+> summon corpse:corpse 27407.5 -60 27007.5 {Death:{PlayerName:"",MainInventory:[],ArmorInventory:[],OffHandInventory:[]},"creativecompat:corpse":{Frozen:1b,Stage:1b}}
+sleep 2
+> cdevtest entities 27407 -60 27007 4 type=corpse:corpse
+waitlog verb=entities n=1 by_type=corpse:corpse:1 20
+> cdevtest tickwarp 1300
+waitlog verb=tickwarp end=done 120
+> cdevtest entities 27407 -60 27007 8 type=minecraft:stray nbt
+waitlog verb=entities .*by_type= 20
+expect verb=entities type=minecraft:stray uuid=\S+ .*HandItems:\[\{\},\{\}\]
+expect verb=entities type=minecraft:stray uuid=\S+ .*ArmorItems:\[\{\},\{\},\{\},\{\}\]
+expect verb=entities type=minecraft:stray uuid=\S+ .*CreativeCompatBare:1b
+> save-all flush
+waitlog Saved the game 60
+restart 600
+> forceload add 27400 27000 27415 27015
+sleep 5
+> cdevtest entities 27407 -60 27007 8 type=minecraft:stray nbt
+waitlog verb=entities .*by_type= 20
+count verb=entities type=minecraft:stray uuid=\S+ .*CreativeCompatBare:1b >= 2
+count verb=entities type=minecraft:stray uuid=\S+ .*ArmorItems:\[\{\},\{\},\{\},\{\}\] >= 2
+shell ! grep -qE "SynchedEntityData\.(set|get)" logs/latest.log
+shell ! grep -qsE "SynchedEntityData\.(set|get)" logs/qrun_boot1.log
+look CMP-55: the client half (stray drawn without clothes on a client, also after a rejoin) is the hand check in user_checks.md CMP-55
+> kill @e[x=27400,y=-62,z=27000,dx=16,dy=10,dz=16,type=!minecraft:player]
+> fill 27400 -61 27000 27415 -54 27015 minecraft:air
+> forceload remove 27400 27000 27415 27015
+reject Unknown or incomplete command|Incorrect argument|Unable to summon entity|NullPointerException|SynchedEntityData\.(set|get)

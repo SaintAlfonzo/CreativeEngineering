@@ -1,0 +1,265 @@
+# Scratch list r1212L (2026-12-12), row writer group B: mob spawn tests from briefs/mobs_spawns.md (MS-27 to MS-31,
+# TODO mobs/spawns #4 lone villagers, #5 allays) and briefs/mobs_pillagers.md (MS-34, MS-35, TODO mobs/pillagers #2
+# End divers), named by worldgen/biomes #9 in perf/runs/r1212L/latest/not_found.txt. Writeup ids kept.
+# Natural spawns by `/cdevtest natspawn X Z CATEGORY calls=N [keep]` (the real NaturalSpawner path without the mob
+# cap; a player or bot must stand 24 to 128 blocks off); spawn lists from `/dumpspawns` (kubejs/exported/spawns.json:
+# biomes.<id>.spawners.<category>, tuning.matched.<rule> = biomes the rule matched).
+# Areas: group A superflat x 12400 to 13000, z 12400 to 12800 (far from the world spawn); the End around x 1500.
+# Villagers are Minecraft Comes Alive's (ST-1): selected with #zq:villagers.
+
+@@section 1
+@@title r1212L mob spawns on the superflat and in the End: lone villagers, allays, outpost allay cages, End divers (MS-27 to MS-29, MS-31, MS-34, MS-35)
+@@family server/data/mobs
+@@feature mob_spawns
+@@phase server
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/mob_spawns.md feature_writeup/briefs/mobs_spawns.md feature_writeup/briefs/mobs_pillagers.md
+@@code kubejs/generation_scripts/worldgen/mob_spawns.json kubejs/data/creativeworldgen/kubejs/worldgen/mob_spawns.js development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/SpawnerDataMiscMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MiscSpawnTypes.java
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true spawn-monsters=true
+@@table world
+
+## MS-27 | Lone villager rule: lone_villagers matches its biomes; plains creature list holds minecraft:villager 1 (1-1)
+@group A
+@commands `/dumpspawns`; spawns.json read: plains `creature` villager entry, `tuning.matched.lone_villagers`
+@pass `[dumpspawns] N biomes, M mobs` line; plains creature lists `minecraft:villager` weight 1 min 1 max 1; lone_villagers matched 1 or more biomes (7 in the 2026-12-12 dump); the KubeJS log has no `[mob-spawns] lone_villagers:` skip warning
+@fails rule lone_villagers in mob_spawns.json (where "temperate grassy plains", add terralith:highlands); villager turned into a pig: SpawnerDataMiscMixin / MiscSpawnTypes not applied (the MISC type is kept only for whitelisted mobs)
+> dumpspawns
+waitlog \[dumpspawns\] \d+ biomes, \d+ mobs 120
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/spawns.json')); v=[s for s in d['biomes']['minecraft:plains']['spawners'].get('creature',[]) if s['type']=='minecraft:villager']; n=d['tuning']['matched'].get('lone_villagers'); n=len(n) if isinstance(n,list) else n; print('MS-27 plains villager', v, 'matched', n); sys.exit(0 if v and v[0]['weight']==1 and v[0]['min']==1 and v[0]['max']==1 and n else 1)"
+kjsreject \[mob-spawns\] lone_villagers(_daylight)?:
+
+## MS-28 | Lone villager in play: a plains chunk in daylight spawns a lone villager, a dark covered chunk none; it joins as an MCA villager
+@family server/entities/mobs
+@group A
+@commands noon, mob spawning off; an open grass chunk and a closed stone box chunk (inside dark, barrier roof so nothing spawns on top); bot m28 between them; `cdevtest natspawn` creature 50000 calls on each; then 10000 calls with keep on the open chunk and `cdevtest entities` of #zq:villagers and of minecraft:villager there
+@pass the open chunk's natspawn lists `type=minecraft:villager` with n 1 or more; the covered chunk lists no villager; after the keep run #zq:villagers holds at least one `mca:male_villager` or `mca:female_villager` and no plain `minecraft:villager` remains. LOOK: villager share of the open chunk's creature mobs is small (weight 1: a few % of creature picks)
+@fails no villager: rule lone_villagers or SpawnerDataMiscMixin (villager kept as MISC), condition lone_villagers_daylight too strict; a villager in the dark box: lone_villagers_daylight (light_only) not applied; plain minecraft:villager left after keep: MCA's overwriteOriginalVillagers not catching natural spawns
+@absent minecraft:villager (the row checks that no vanilla villager is left once Minecraft Comes Alive swaps it; natspawn tallies the vanilla type it creates)
+@odds 0.0005 10000
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> forceload add 12400 12400 12447 12447
+sleep 3
+> fill 12400 -60 12400 12447 -50 12447 minecraft:air
+> fill 12400 -61 12400 12447 -61 12447 minecraft:grass_block
+> fill 12432 -61 12400 12447 -54 12415 minecraft:stone hollow
+> fill 12432 -53 12400 12447 -53 12415 minecraft:barrier
+> cdevtest state 12440 -58 12408
+> pbot spawn m28 12424.5 -60 12440.5 minecraft:overworld creative
+sleep 5
+> cdevtest natspawn 12408 12408 creature calls=50000
+waitlog verb=natspawn calls=50000 mobs=\d+ chunk=775,775 300
+> cdevtest natspawn 12440 12408 creature calls=50000
+waitlog verb=natspawn calls=50000 mobs=\d+ chunk=777,775 300
+expect verb=state pos=12440,-58,12408 state=minecraft:air .*light_block=0 light_sky=0\b
+expect verb=natspawn type=minecraft:villager n=[1-9]
+shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); m=re.findall(r'((?:.*verb=natspawn type=.*\n)*).*verb=natspawn calls=\d+ mobs=(\d+) chunk=(-?\d+,-?\d+)', T); o=[t for t,n,c in m if c=='775,775']; k=[t for t,n,c in m if c=='777,775']; print('MS-28 open villager', bool(o and 'type=minecraft:villager' in o[-1]), 'cave villager', bool(k and 'type=minecraft:villager' in k[-1])); sys.exit(0 if o and k and 'type=minecraft:villager' in o[-1] and 'type=minecraft:villager' not in k[-1] else 1)"
+> cdevtest natspawn 12408 12408 creature calls=10000 keep
+waitlog verb=natspawn calls=10000 mobs=\d+ chunk=775,775 300
+sleep 3
+> cdevtest entities 12408 -60 12408 40 type=#zq:villagers
+> cdevtest entities 12408 -60 12408 40 type=minecraft:villager
+expect verb=entities n=[1-9]\d* by_type=\S*mca:(male|female)_villager
+expect verb=entities n=0 by_type=-
+look MS-28: villager n against the open chunk's mobs total (a few % at weight 1)
+> kill @e[x=12384,y=-64,z=12384,dx=80,dy=30,dz=80,type=!minecraft:player]
+> pbot remove m28
+> fill 12432 -61 12400 12447 -53 12415 minecraft:air
+> fill 12432 -61 12400 12447 -61 12415 minecraft:grass_block
+> forceload remove 12400 12400 12447 12447
+> gamerule doMobSpawning true
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)
+
+## MS-29 | Allay rule: moonlight_grove creature list holds minecraft:allay 3 (1-2); allay_mystical matches its seven Terralith biomes
+@group A
+@commands `/dumpspawns`; spawns.json read: terralith:moonlight_grove `creature` allay entry, `tuning.matched.allay_mystical`
+@pass moonlight_grove creature lists `minecraft:allay` weight 3 min 1 max 2; allay_mystical matched 7 biomes (moonlight grove and valley, mirage isles, amethyst rainforest and canyon, lavender forest and valley); no `[mob-spawns] allay_mystical:` skip warning
+@fails rule allay_mystical in mob_spawns.json (add list), a Terralith id renamed (matches no biome); allay as MISC dropped: SpawnerDataMiscMixin whitelist
+> dumpspawns
+waitlog \[dumpspawns\] \d+ biomes, \d+ mobs 120
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/spawns.json')); v=[s for s in d['biomes']['terralith:moonlight_grove']['spawners'].get('creature',[]) if s['type']=='minecraft:allay']; n=d['tuning']['matched'].get('allay_mystical'); n=len(n) if isinstance(n,list) else n; print('MS-29 moonlight_grove allay', v, 'matched', n); sys.exit(0 if v and v[0]['weight']==3 and v[0]['min']==1 and v[0]['max']==2 and n==7 else 1)"
+kjsreject \[mob-spawns\] allay_(mystical|daylight):
+
+## MS-31 | Outpost cages: the allay cage piece weighs 3 of 16 feature rolls; placed outposts hold allays
+@family server/worldgen/structures
+@group A
+@commands 10 `/place structure minecraft:pillager_outpost` on the superflat, 160 blocks apart, each forceloaded first; `cdevtest entities` of minecraft:allay within 48 of each; PoolTuner's report in the scratch copy read for the cage weight
+@pass at least one outpost holds an allay (feature_cage_with_allays: 3 in 16 per feature roll, about 3 rolls an outpost); the pool report (kubejs/generation_scripts/worldgen/pool_tag_report.md in the server copy, written at boot) or pool_config.json shows `feature_cage_with_allays` current 3. LOOK: how many of the 10 have allays (about 4 to 5 expected)
+@fails no allay in 10: pool_config.json `minecraft:pillager_outpost/features` weight not applied (PoolTuner at world load) or template entities not placed; allays despawn (PersistenceRequired 0 in the template: they are creature category and should stay)
+@absent minecraft:pillager_outpost (a structure id: kubejs/exported/worldgen/structuregen.json lists it; the registry dump holds no structures)
+@code kubejs/generation_scripts/worldgen/pool_config.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/PoolTuner.java
+@odds 0.18 30
+pace 0.5
+> forceload add 12752 12752 12848 12848
+> place structure minecraft:pillager_outpost 12800 -60 12800
+sleep 3
+> cdevtest entities 12800 -55 12800 48 type=minecraft:allay
+> forceload remove 12752 12752 12848 12848
+> forceload add 12912 12752 13008 12848
+> place structure minecraft:pillager_outpost 12960 -60 12800
+sleep 3
+> cdevtest entities 12960 -55 12800 48 type=minecraft:allay
+> forceload remove 12912 12752 13008 12848
+> forceload add 13072 12752 13168 12848
+> place structure minecraft:pillager_outpost 13120 -60 12800
+sleep 3
+> cdevtest entities 13120 -55 12800 48 type=minecraft:allay
+> forceload remove 13072 12752 13168 12848
+> forceload add 13232 12752 13328 12848
+> place structure minecraft:pillager_outpost 13280 -60 12800
+sleep 3
+> cdevtest entities 13280 -55 12800 48 type=minecraft:allay
+> forceload remove 13232 12752 13328 12848
+> forceload add 13392 12752 13488 12848
+> place structure minecraft:pillager_outpost 13440 -60 12800
+sleep 3
+> cdevtest entities 13440 -55 12800 48 type=minecraft:allay
+> forceload remove 13392 12752 13488 12848
+> forceload add 12752 12912 12848 13008
+> place structure minecraft:pillager_outpost 12800 -60 12960
+sleep 3
+> cdevtest entities 12800 -55 12960 48 type=minecraft:allay
+> forceload remove 12752 12912 12848 13008
+> forceload add 12912 12912 13008 13008
+> place structure minecraft:pillager_outpost 12960 -60 12960
+sleep 3
+> cdevtest entities 12960 -55 12960 48 type=minecraft:allay
+> forceload remove 12912 12912 13008 13008
+> forceload add 13072 12912 13168 13008
+> place structure minecraft:pillager_outpost 13120 -60 12960
+sleep 3
+> cdevtest entities 13120 -55 12960 48 type=minecraft:allay
+> forceload remove 13072 12912 13168 13008
+> forceload add 13232 12912 13328 13008
+> place structure minecraft:pillager_outpost 13280 -60 12960
+sleep 3
+> cdevtest entities 13280 -55 12960 48 type=minecraft:allay
+> forceload remove 13232 12912 13328 13008
+> forceload add 13392 12912 13488 13008
+> place structure minecraft:pillager_outpost 13440 -60 12960
+sleep 3
+> cdevtest entities 13440 -55 12960 48 type=minecraft:allay
+> forceload remove 13392 12912 13488 13008
+shell grep -h "feature_cage_with_allays" kubejs/generation_scripts/worldgen/pool_tag_report.md kubejs/generation_scripts/worldgen/pool_config.json 2>/dev/null | head -4 | cut -c1-200; true
+count verb=entities n=\d+ by_type= == 10
+count verb=entities n=[1-9]\d* by_type=minecraft:allay: >= 1
+reject Could not place structure|Failed to place
+look MS-31: how many of the 10 entity lines have allays (3 in 16 per feature roll; vanilla weight 1 gave about 1 in 5 outposts)
+
+## MS-34 | End divers: a pillager summoned in the End wears the copper diving helmet, backtank and boots (drop chance 0); one in the Overworld does not; killed End pillagers drop no gear
+@family server/end/entities
+@group A
+@commands End platform at 1500 89 0 (forceloaded); `summon minecraft:pillager` there (NoAI, tag), ArmorItems and ArmorDropChances read; the same in the Overworld; `cdevtest kill` of 20 pillagers in the End, drops read
+@pass End ArmorItems name copper_diving_boots, copper_backtank and copper_diving_helmet; ArmorDropChances 0 for feet, chest and head; the Overworld pillager's ArmorItems hold no copper diving gear; the End kill's drops hold no copper_diving or copper_backtank item
+@fails end_divers.js (EntityEvents.spawned, dimension check, flag creativeengineering_end_diver), global.item ids; drops: setDropChance not 0
+@code kubejs/data/creativeworldgen/kubejs/mobs/end_divers.js
+pace 0.5
+> execute in minecraft:the_end run forceload add 1488 -16 1519 15
+sleep 5
+> execute in minecraft:the_end run fill 1494 89 -6 1506 89 6 minecraft:end_stone
+> execute in minecraft:the_end run summon minecraft:pillager 1500 90 0 {NoAI:1b,PersistenceRequired:1b,Tags:["ms34end"]}
+sleep 2
+> execute in minecraft:the_end run data get entity @e[tag=ms34end,limit=1] ArmorItems
+> execute in minecraft:the_end run data get entity @e[tag=ms34end,limit=1] ArmorDropChances
+> forceload add 12592 12592 12607 12607
+> summon minecraft:pillager 12600 -60 12600 {NoAI:1b,PersistenceRequired:1b,Tags:["ms34ow"]}
+sleep 2
+> data get entity @e[tag=ms34ow,limit=1] ArmorItems
+> execute in minecraft:the_end run cdevtest kill 1500 90 0 minecraft:pillager n=20
+expect has the following entity data: \[.*copper_diving_boots.*copper_backtank.*copper_diving_helmet
+expect has the following entity data: \[0\.0f, [0-9.]+f, 0\.0f, 0\.0f
+expect verb=kill drops=\S+ stacks=\d+ xp=\d+
+reject verb=kill drops=\S*create:copper_(diving|backtank)
+shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); L=re.findall(r'has the following entity data: (\[.*)', T); print('MS-34 armor lines', len(L)); sys.exit(0 if len(L) >= 3 and 'copper_diving' not in L[-1] and 'copper_backtank' not in L[-1] else 1)"
+> kill @e[tag=ms34ow]
+> execute in minecraft:the_end run kill @e[tag=ms34end]
+> execute in minecraft:the_end run fill 1494 89 -6 1506 89 6 minecraft:air
+> execute in minecraft:the_end run forceload remove 1488 -16 1519 15
+> forceload remove 12592 12592 12607 12607
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)
+
+## MS-35 | End tower garrison: the End tower's spawn box answers with its pool, and the illagers it spawns all wear the diving gear
+@family server/end/entities
+@phase long
+@group A
+@commands `/locate structure mysticrift_pillagers_towers_aris:end_pillager_tower` in the End; forceload around it; a bot on an obsidian pad 40 blocks east; `cwgspawnbox` at the tower at y 50 to 90; `cdevtest natspawn` monster 5000 calls with keep on the tower chunk; `cdevtest entities` of the illagers with NBT
+@pass the locate answers in the End; at least one `[spawn-boxes] monster at ...: box end_tower of mysticrift_pillagers_towers_aris:end_pillager_tower -> [...]` line naming minecraft:pillager; natspawn spawns illagers; every pillager, vindicator, evoker, illusioner and witch line carries copper_backtank in its NBT. LOOK: the box pool (large_tower mix)
+@fails locate fails: the tower's structure set or biome tag (ST-80); no box: spawn_boxes.json id end_tower (StructureSpawnBoxes); gear missing on box spawns: end_divers.js not firing for natural spawns (EntityEvents.spawned)
+@code kubejs/data/creativeworldgen/kubejs/mobs/end_divers.js kubejs/generation_scripts/worldgen/spawn_boxes.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/StructureSpawnBoxes.java
+pace 0.5
+> execute in minecraft:the_end run locate structure mysticrift_pillagers_towers_aris:end_pillager_tower
+waitlog (nearest mysticrift_pillagers_towers_aris:end_pillager_tower is at|Could not find|end_pillager_tower.*timed out) 900
+capture ET nearest mysticrift_pillagers_towers_aris:end_pillager_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_end run forceload add {ET1-48} {ET3-48} {ET1+48} {ET3+48}
+sleep 30
+> execute in minecraft:the_end run fill {ET1+38} 99 {ET3-2} {ET1+42} 99 {ET3+2} minecraft:obsidian
+> pbot spawn m35 {ET1+40}.5 100 {ET3}.5 minecraft:the_end creative
+sleep 5
+> execute in minecraft:the_end run cwgspawnbox {ET1} 50 {ET3}
+> execute in minecraft:the_end run cwgspawnbox {ET1} 60 {ET3}
+> execute in minecraft:the_end run cwgspawnbox {ET1} 70 {ET3}
+> execute in minecraft:the_end run cwgspawnbox {ET1} 80 {ET3}
+> execute in minecraft:the_end run cwgspawnbox {ET1} 90 {ET3}
+> execute in minecraft:the_end run cdevtest natspawn {ET1} {ET3} monster calls=5000 keep
+waitlog verb=natspawn calls=5000 mobs=\d+ 600
+sleep 3
+> execute in minecraft:the_end run cdevtest entities {ET1} 70 {ET3} 64 type=#minecraft:raiders nbt
+expect \[spawn-boxes\] monster at -?\d+ \d+ -?\d+: box end_tower of mysticrift_pillagers_towers_aris:end_pillager_tower -> .*minecraft:pillager
+expect verb=natspawn type=minecraft:pillager n=[1-9]
+shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); L=re.findall(r'verb=entities type=minecraft:(?:pillager|vindicator|evoker|illusioner|witch) .*', T); bad=[l[:120] for l in L if 'copper_backtank' not in l]; print('MS-35 illagers', len(L), 'without backtank', len(bad), bad[:3]); sys.exit(0 if L and not bad else 1)"
+look MS-35: the box pool on the spawn-boxes lines (large_tower: pillagers, vindicators, evokers, illusioners, witches) and the natspawn tallies
+> execute in minecraft:the_end run kill @e[x={ET1-64},y=0,z={ET3-64},dx=128,dy=200,dz=128,type=!minecraft:player]
+> pbot remove m35
+> execute in minecraft:the_end run forceload remove {ET1-48} {ET3-48} {ET1+48} {ET3+48}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)
+
+@@section 2
+@@title r1212L allays in play (MS-30): fresh world with a flat moonlight grove scratch dimension
+@@family server/entities/mobs
+@@feature mob_spawns
+@@phase worldgen
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/mob_spawns.md feature_writeup/briefs/mobs_spawns.md
+@@code kubejs/generation_scripts/worldgen/mob_spawns.json kubejs/data/creativeworldgen/kubejs/worldgen/mob_spawns.js
+@@prep B: spawn-animals=true
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && printf '%s' '{"type":"minecraft:overworld","generator":{"type":"minecraft:flat","settings":{"biome":"terralith:moonlight_grove","lakes":false,"features":false,"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"structure_overrides":[]}}}' > kubejs/data/zztest/dimension/moonlight_flat.json
+@@text
+@@text Fresh normal world (group B): the scratch dimension `zztest:moonlight_flat` (flat, grass at y -61, biome
+@@text terralith:moonlight_grove everywhere) is read from KubeJS data at world creation only (SQ-FGD-12m pattern).
+@@table world
+
+## MS-30 | Allays in play: a moonlight grove chunk in daylight spawns allays; a dark covered chunk none
+@group B fresh normal world with zztest:moonlight_flat
+@commands in zztest:moonlight_flat: noon, mob spawning off; an open chunk and a closed stone box chunk (dark inside, barrier roof); bot m30 between; `cdevtest natspawn` creature 30000 calls on each
+@pass the open chunk lists `type=minecraft:allay` n 1 or more; the covered chunk lists no allay (condition allay_daylight); the natspawn summary names `biome=terralith:moonlight_grove`
+@fails dimension missing (prep line, KubeJS data not read at world creation: BATCH-FAULT); no allay: rule allay_mystical or the MISC-type mixin whitelist; allay in the dark: allay_daylight (light_only) not applied
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> execute in zztest:moonlight_flat run forceload add 1600 1600 1647 1647
+sleep 5
+> execute in zztest:moonlight_flat run fill 1600 -60 1600 1647 -50 1647 minecraft:air
+> execute in zztest:moonlight_flat run fill 1632 -61 1600 1647 -54 1615 minecraft:stone hollow
+> execute in zztest:moonlight_flat run fill 1632 -53 1600 1647 -53 1615 minecraft:barrier
+> pbot spawn m30 1624.5 -60 1640.5 zztest:moonlight_flat creative
+sleep 5
+> execute in zztest:moonlight_flat run cdevtest natspawn 1608 1608 creature calls=30000
+waitlog verb=natspawn calls=30000 mobs=\d+ chunk=100,100 300
+> execute in zztest:moonlight_flat run cdevtest natspawn 1640 1608 creature calls=30000
+waitlog verb=natspawn calls=30000 mobs=\d+ chunk=102,100 300
+expect verb=natspawn calls=30000 mobs=\d+ chunk=100,100 category=creature biome=terralith:moonlight_grove
+shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); m=re.findall(r'((?:.*verb=natspawn type=.*\n)*).*verb=natspawn calls=\d+ mobs=(\d+) chunk=(-?\d+,-?\d+)', T); o=[t for t,n,c in m if c=='100,100']; k=[t for t,n,c in m if c=='102,100']; print('MS-30 open allay', bool(o and 'type=minecraft:allay' in o[-1]), 'cave allay', bool(k and 'type=minecraft:allay' in k[-1])); sys.exit(0 if o and k and 'type=minecraft:allay' in o[-1] and 'type=minecraft:allay' not in k[-1] else 1)"
+look MS-30: allay n against the open chunk's mobs total (weight 3 of the grove's creature list)
+> pbot remove m30
+> execute in zztest:moonlight_flat run forceload remove 1600 1600 1647 1647
+> gamerule doMobSpawning true
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)
