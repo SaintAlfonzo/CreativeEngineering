@@ -18,7 +18,7 @@
 @@reviewed 2026-12-06
 @@jars frostbittenbackport creativecommon creativecompat creativebrewing creativedevtools
 @@sources feature_writeup/frostbitten_backport.md
-@@code development/frostbittenBackport kubejs/data/frostbittenbackport/kubejs kubejs/server_scripts/other/frostbitten_backport.js
+@@code development/frostbittenBackport kubejs/server_scripts/other/frostbitten_backport.js
 @@prep difficulty=normal spawn-monsters=true spawn-animals=true
 @@table world
 

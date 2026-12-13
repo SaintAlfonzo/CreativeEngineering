@@ -446,3 +446,108 @@ lines re-pointed to `creativeelements-common.toml` / `cdevreload elements` (w1_g
 SQ-PS15B-02, -05); the section's `golems cooldown` prep stays on the Compat toml, where `[golems]` still lives.
 
 - 13:00 drive r1212w5 started (26 steps, 60 rows) while slice 3 is judged.
+- 14:52 timer event: load 31 (another session's Gradle / javac build; not ours, left alone) and step 12 (w1_gameplay.qb,
+  10 rows) failed: server not ready, Creative Common `NoSuchFieldError: ITEM_REGISTRY`. Cause: a parallel code
+  session is rebuilding the jars, and prep_srv.sh swaps in each newer build: s10, s11, s12 each pinned a different
+  creativeCommon (11:46, 14:43, 14:45), and s11 caught a broken mid-change build. Environment fix (rule 1, as r1211w2):
+  snapshot of s12's 23 pinned own jars (14:45 creativeCommon, booted fine) in `perf/runs/r1212w5/jars/`; drive stopped
+  at a row boundary and resumed with `OVERRIDEJARS` = the snapshot (14:55), step 12 retried on it. Every later slice
+  uses the same snapshot. A `timeout 20` foreground resume probe was killed after 20 s while the setsid driver ran on;
+  step 12 prep checked: its creativeCommon is the snapshot.
+- 17:59 drive r1212w5 finished 26/26 (raw: PASS 20, FAIL 14, HARNESS 3, LOOK 23; many FAILs may be jar churn in steps
+  s00-s10, judges told to check pinned.json against the snapshot). qclean --old + --all: 14.4 -> 28.2 GB. Three
+  scratch-judge agents (s00-s08, s09-s17, s18-s25).
+
+- 18:20 slice 4 judged (62 rows): PASS 37, FAIL 12, BATCH-FAULT 4, OWNER 3, INCONCLUSIVE 1, HARNESS 3 (2 product
+  zeros). No FAIL fits a mid-change build (pinned jars checked; no NoSuchField / NoClassDef in s00-s25).
+  Known product FAILs: SQ-VTD8-03 (5 pickles of 15), SQ-LGM-07 (omurice drops block + bowl, mod-updates #1),
+  SQ-HH-1563 (hearth-and-harvest #7), SQ-WGE-04b (census false negatives), SQ-W3G-06 (Hostile Delight B12 Ghast Brew,
+  B4 Collapsing), SQ-SRM-13 (no snow in rain), SQ-EFB-14 (server thread hang after forceload on the undead castle, the
+  2026-12-03b EFB deadlock finding), SQ-W4W-06 (wild sugar cane, wild-crops #19). New: SQ-PS15B-24 (with
+  `snowMobClimb=false` reloaded, the off cow still climbs onto the step: SnowLayers mobMove / SnowMobMixin, or vanilla
+  step-up over the 0.75 collision, no control), SQ-SB-08 (no swamp_hut part box; the grid sits 15 blocks higher than
+  on 2026-12-03: terrain changed or hut outside the grid, cause unproven), SQ-WGE-05b (7 of 10 villages with a
+  waystone, accepted 8), SQ-WGE-14 (waystone count B 0), SQ-SALT-06 (`isRainingAt false` in plains after `weather
+  rain`; passed 2026-12-03b), SQ-W4W-03 (no wild rice in the jungle sample; not in wild_crops.json, CR-52 expects it;
+  no TODO row). BF-FIX: SQ-SRM-06 (one poppy melts about 1 in 3 per 60 s -> 16 poppies, w1_gameplay.qb; rerun
+  queued `perf/runs/r1212w5/rerun.txt`). BATCH-FAULT, not simple: SQ-META31-03 (only witch caravan has hut 0/1),
+  SQ-W4W-02 (natspawn in the snowy world spawns no cows), SQ-CS2-02 (`@superseded` 1.1.06 migration row).
+  OWNER: SQ-WGE-01b (End sampler retired), SQ-EFB-03, -04 (side views). Fixed since last run: SQ-HH-1273 (hemp straw),
+  SQ-HH-262, SQ-PS15-14, SQ-HH-307.
+
+#### Slice 4 verdicts
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-CDJ-05 / SQ-DDP-01 rerun (I1) | PASS | fresh world: [swaps] 44 lists, 49 removed ids, 50 merges, 1973 aliases; no removed-id-dropped line (expected on fresh world), no Unidentified mapping; Boot 0 world half not available here (same as prior runs) |
+| SQ-VTD8-03 (Vintage -18, strict per slot) | FAIL | no line matches /verb=inv slot=7 item=vintagedelight:pickle\*15\b/; (a) 5 pickles slot 7; (b) 2,2,2 cucumbers + salt, nothing in slot 7; (c) 5 pickles only (wanted 15) after 3600 ticks; identical to r1121 and 2026-12-03 runs: product finding |
+| SQ-SB-07 | PASS | unwrecked_pillager_ships box (pillager 3, vindicator 1, evoker 1, witch) at the ship near [-2832,10240] (18 lines); other located ships answer no box |
+| SQ-SB-08 | FAIL | no line matches /box witch_huts_full of (minecraft:swamp_hut/creativeworldgen:meta/witch_coven, part minecraft:swamp_hut) -> \[minecraft:witch \d+ \(\d+-\d+\)\]$/; no line matches /creature at .*minecraft:swamp_hut.*minecraft:cat \d/ |
+| SQ-FF-23 | PASS | 3 kubejs:incomplete_* muffin/cupcake items registered (SequencedAssemblyItem): blueberry_muffin, cranberry_muffin, sweet_potato_cupcake |
+| SQ-LGM-07 | FAIL | no line matches /verb=break drops=largemeals:omurice_block:1 stacks=1\b/; PASS: servings state fits: servings=4 break drops block+bowl (2 stacks), servings=2 drops 1 bowl; row FAIL stays: full block drops 2 stacks, row wants 1 (known, TODO mod-updates #1) |
+| SQ-HH-1232 | PASS | 2 checks passed |
+| SQ-HH-1273 | PASS | bug fixed: bottom0 drops only immersiveengineering:seed:50, bottom4 drops straw:140 plus hemp_fiber (both checks ok) |
+| SQ-HH-1563 | FAIL | both Test failed with MID_SUMMER, noon, bot beside stem, 15 s at tick speed 3000; known product bug (hearth-and-harvest #7, same as 2026-12-04) |
+| SQ-HH-262 | PASS | 2 checks passed |
+| SQ-FCB-01 | PASS | rdetail inputs: taco onion/roasted bell pepper, stuffing baked or sweet potato, vinegar 3 apple mash + mushroom, Caesar cabbage/tomato/cheese/bread/bowl; kelp cod recipes list only its own output |
+| SQ-CS2-02 | BATCH-FAULT | reclassified from FAIL: judge r1212w5, 2026-12-12: stale 1.1.06 migration row, already @superseded (owner 2026-11-18); expects '2 list file(s): 2 namespace move(s)' and 'minecraft:block: N id(s) remapped', log has 44 lists, 5 moves, 1973 aliases; needs a re... |
+| SQ-PS15-14 | PASS | circuit_board x1 (components=3, design same) at end depot at t=1593, assembly seen 2/3 then done; depots wire_connector 8->6, resistor 8->7 (3 parts used); items=- stacks=0 loose; held-item NBT not printed by the probe |
+| SQ-HH-307 | PASS | mum counts: white 2, yellow 4, orange 1, red 1, pink 4, blue 3 = 15 >= 8 |
+| SQ-GFB-02 | PASS | falling blocks: 0 (no minecraft:falling_block line), gravel item count 3 (< 21); rows/SQ-GFB-02.shell.txt |
+| SQ-WGE-01b (A1) | OWNER | End climate dump verb retired; no sampler output in this step; judge from SQ-WG30-E03 or owner |
+| SQ-WGE-04b (A4) | FAIL | /\d+ false negatives \(prediction bug/ matched: [12Dec2026 14:18:55.086] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [cwglocate] census done: 178619/178619 slot chunks, 4597 starts, 6725 misses, 4 false negatives (prediction bug: ; open lo... |
+| SQ-WGE-05b (A5) | FAIL | count /\[cdevtest\] verb=count block=#waystones:waystones n=[1-9]/ = 7, wanted >= 8; open look 1: the villages with n=0 (accepted 2026-11-03: 8 of 10); right-click one waystone in a client session for the name screen (registered) |
+| SQ-WGE-09 (A7) | PASS | first 4 locates (lost_soul_city, lost_soul_dungeon, rare_ruin, start_nether_ruin) are Could not find; later 4 found |
+| SQ-WGE-11 (C4, C5) | INCONCLUSIVE | meta_shares: 10 starts, 0 wrong; decides lines for camp_siege (roll 0.626) and meteor (roll 0.380) prove those shares, great tower proven by table value + 0 wrong; no pre-change census file to compare camp/tower/meteorite counts within 15 % |
+| SQ-WGE-14 (A6) | FAIL | count /\[cdevtest\] verb=count block=#waystones:waystones n=[12] on=(?!-/waystones:)\S+/ = 3, wanted == 4; open look 1: the `on` value of each count line (the waystone stands on ground blocks, not in a wall); 4 to 12 blocks from the ruin centre and the name... |
+| AR-19 | PASS | 6 checks passed |
+| SQ-MT-03 | PASS | 11 checks passed |
+| SQ-MT-07 | PASS | 4 checks passed |
+| SQ-PS15B-17 | PASS | 35 checks passed |
+| SQ-PS15B-24 | FAIL | /CL off_out/ matched: [12Dec2026 15:07:29.005] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] CL off_out; off cow (snowMobClimb=false, reloaded 15:06:58) Pos x 3245.74 y -59 = on the stone step like the on cows (3245.58,... |
+| SQ-RPI-103 | PASS | first Pos y -56.009 (lava top, pool lava y -59..-57), after sneak y -59.0 (pool floor) |
+| SQ-SRM-06 | BATCH-FAULT | rerun queued (16 poppies, `perf/runs/r1212w5/rerun.txt`); batch fault: the 12-03 pass used 1 poppy |
+| SQ-SRM-14 | PASS | hist=5:16,6:65,7:120,8:55 -> melted n=201: 7 59.7%, 6 32.3%, 5 8.0%, none lower |
+| SQ-TN-11 | PASS | 5 checks passed |
+| SQ-TN-12 | PASS | 3 checks passed |
+| SQ-SRM-13 | FAIL | no line matches /verb=count .*n=[1-9]/; /SRM13 rain_falling/ matched: [12Dec2026 15:14:51.645] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Falling Block] SRM13 rain_falling |
+| SQ-SALT-01 | PASS | 15 checks passed |
+| SQ-SALT-02 | PASS | 5 checks passed |
+| SQ-SALT-06 | FAIL | no line matches /\[salttest\] PASS vintagedelight:salt in rain, open sky, stays/; no line matches /\[salttest\] (PASS salt:raw_rock_salt_block in rain, open sky, stays/FAIL salt:raw_rock_salt_block in rain, open sky, stays: now hearthandharvest:placed_rock_... |
+| SQ-EFB-11 (log vs world) | PASS | vslog pairs recorded (log water/air vs probe water-max/over6): aquacultures_common 0/0 vs 0/0; forest_ruins:ruin_7 0/0 vs 0/0; village_plains 0/0 vs 0/0; mini_clock_tower 0/0 vs 0/0; fresh_watchtower 0/6 vs 0/0; pairs 5, flagged 0 (rows/SQ-EFB-11 (log vs wo... |
+| SQ-EFB-14 (undead castle, new air limit) | FAIL | shell exit 1: / structure / chunk / logged water / air / probe water-below max / over6 / flag / /---/---/---/---/---/ pairs: 0, flagged 0; no line matches /\[cdevtest\] verb=under id=eugene:undead_castle/; INCONCLUSIVE: no probe ran: server thread silent af... |
+| SQ-EFB-02 (air) | PASS | 10 checks passed |
+| SQ-EFB-03 (air, mounds) | OWNER | side view needs a client or spectator bot; text: last 5 kept earth-fill lines all 0 mound columns, judge over6 0 on nonmineshaft/dungeon starts; no shot taken |
+| SQ-EFB-04 (air, earthless pieces) | OWNER | side view needs a client; text: judge camp/ruin starts all over6 0 (ruin_cluster, ruin_scatter, forest_ruins:ruin_7, field_stone_ruins), gone: contradictions 0 |
+| SQ-EFB-05 (water, lakes) | PASS | awk line: kept over 60:40: 0; kept 50:50 to 60:40: 0 (recorded) |
+| SQ-EFB-06 (water, coast) | PASS | 11 checks passed |
+| SQ-EFB-09 (earth, other grounds) | HARNESS | shell exit 1: biome minecraft:badlands: 0 of 86 starts; left out: minecraft:sparse_jungle 43, terralith:bryce_canyon 12, minecraft:wooded_badlands 10, terralith:rocky_jungle 5, terralith:brushland 4, terralith:lush; shell exit 1: biome terralith:volcanic_pe... |
+| SQ-W2G-15 | PASS | 2 checks passed |
+| SQ-W3G-03 | PASS | 12 checks passed |
+| SQ-W3G-06 | FAIL | no line matches /name=efd .*health=16/; no line matches /name=efe .*health=14/ |
+| SQ-W3G-08 | PASS | 2 checks passed |
+| SQ-W3G-09 | PASS | 8 checks passed |
+| SQ-W3D-12 | PASS | 19 checks passed |
+| SQ-PF-13 | PASS | 3 checks passed |
+| SQ-FDB-07 | PASS | 5 checks passed |
+| SQ-RFX-02 | PASS | recipes 224 ONLY_BASE/385 ONLY_NEW vs baseline 2026-12-04, tags 197 block tag diffs, food 35 CHANGED: all trace to commits since 12-04 (Compat block cut 613 blocks and D&D rose cut -> everycomp botania/myrtrees/quark + create_dd rose lines; D&D gilded rose... |
+| SQ-META31-02 | PASS | cloud_cluster at [-227,-57]: 2 clouds (sky_temple x2); balloon_fleet [-84,97]: 5 balloons; cloud_balloons [-212,-85]: 2 clouds + 2 balloons (1-2 each); sky_village_islands [5,-60]: village y213, 5 sky_island at y 210-225, 25-60 blocks off, none inside; clie... |
+| SQ-META31-03 | BATCH-FAULT | witch_cart_caravan [-19,217]: 2 wagons, hut 0/1 (optional 0-1, no short line; only one witch caravan in 300 s), so 'witch caravan has a hut' not shown by this sample; pillager_caravan carriages 3/3 and trader_caravan [-136,50] camps 2/2 + supplementaries:wa... |
+| SQ-META31-06 | PASS | meteor_shower [-364,-118]: 2 ae2:meteorite craters in desert (desert_pyramid meta 140 blocks away at -5958 87 -1910); struck_monument [-269,235]: minecraft:monument at -4304 6 3759 with ae2:meteorite 8 blocks off at -4312 6 3751 |
+| SQ-SVA-03 | PASS | 5 villages: beds 8/..., bell 1 each (orange/cyan/red beds >0 at all five boxes), addon house blocks [5,43,44,271,88], 5x Test passed (11,19,21,21,31); earlier village C fail not repeated |
+| SQ-W4W-02 | BATCH-FAULT | reclassified from FAIL: agent judge r1212w5, 2026-12-12: natspawn on zztest snowy_plains spawns no cows (rabbit, moose, bison, raccoon, tusklin), #all=0 so the moobloom share has no sample; same fault as 2026-12-04; needs a biome with cows and few flowers (... |
+| SQ-W4W-03 | HARNESS | shell exit 1: CR-52 jungle: wild rice: False |
+| SQ-W4W-06 | HARNESS | shell exit 1: CR-48 beach: sugar cane: False |
+| YMB-13 | PASS | 3 checks passed |
+
+Counts: PASS 37, FAIL 12, BATCH-FAULT 4, OWNER 3, HARNESS 3, INCONCLUSIVE 1
+
+### Slice 5
+
+Next 60 oldest (`perf/runs/r1212w6/plan.json`, 1 never run, last verdicts up to 2026-12-06 20:11) plus slice 3's
+reruns (SQ-FGD-15c, SQ-PF16-02, SQ-WGE-00b); 28 steps, on the snapshot jars (`OVERRIDEJARS` = `perf/runs/r1212w5/jars/`).
+Prescreen 30 likely -> 1 (YMB-09, a client row the server drive skips): dead Compat paths with an Elements successor
+re-pointed in IP.qb (5) and ip2.qb (3); fbb.qb `@@code` drops `kubejs/data/frostbittenbackport/kubejs` (removed when
+Frostbitten went standalone, 9c9417f95). Moved-key check: no row edits the Compat toml.
+
+- 18:05 drive r1212w6 started while slice 4 is judged.

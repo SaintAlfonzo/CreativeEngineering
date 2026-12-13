@@ -856,12 +856,43 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 > season set MID_SPRING
 sleep 3
 > setblock 3364 -61 3364 minecraft:ice
-> setblock 3368 -60 3364 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+# r1212w5 BF-FIX: SRM tests one random column per chunk, a single poppy melts in 60 s about 1 time in 3 (srm writeup SRM-12); 16 snowy poppies in the chunk, any one melted passes
+> setblock 3366 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3367 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3368 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3369 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3370 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3371 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3372 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3373 -60 3366 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3366 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3367 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3368 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3369 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3370 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3371 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3372 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> setblock 3373 -60 3368 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
 > gamerule randomTickSpeed 1000
 sleep 60
 > gamerule randomTickSpeed 3
 > execute if block 3364 -61 3364 minecraft:water run say SRM06 water
-> execute if block 3368 -60 3364 minecraft:poppy run say SRM06 poppy
+> execute if block 3366 -60 3366 minecraft:poppy run say SRM06 poppy
+> execute if block 3367 -60 3366 minecraft:poppy run say SRM06 poppy
+> execute if block 3368 -60 3366 minecraft:poppy run say SRM06 poppy
+> execute if block 3369 -60 3366 minecraft:poppy run say SRM06 poppy
+> execute if block 3370 -60 3366 minecraft:poppy run say SRM06 poppy
+> execute if block 3371 -60 3366 minecraft:poppy run say SRM06 poppy
+> execute if block 3372 -60 3366 minecraft:poppy run say SRM06 poppy
+> execute if block 3373 -60 3366 minecraft:poppy run say SRM06 poppy
+> execute if block 3366 -60 3368 minecraft:poppy run say SRM06 poppy
+> execute if block 3367 -60 3368 minecraft:poppy run say SRM06 poppy
+> execute if block 3368 -60 3368 minecraft:poppy run say SRM06 poppy
+> execute if block 3369 -60 3368 minecraft:poppy run say SRM06 poppy
+> execute if block 3370 -60 3368 minecraft:poppy run say SRM06 poppy
+> execute if block 3371 -60 3368 minecraft:poppy run say SRM06 poppy
+> execute if block 3372 -60 3368 minecraft:poppy run say SRM06 poppy
+> execute if block 3373 -60 3368 minecraft:poppy run say SRM06 poppy
 > season set MID_WINTER
 sleep 2
 > setblock 3376 -60 3364 snowrealmagic:snow[layers=3]{Block:"minecraft:poppy"}
