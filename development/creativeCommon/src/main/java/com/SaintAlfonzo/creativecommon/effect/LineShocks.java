@@ -26,7 +26,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -66,7 +65,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * cost (R117). MV and HV break the line at once with an MV shock. A zap and an MV shock deal the touched source's own
  * damage, scaled by the energy it holds, and drain it as its own touches do ({@link Discharge}, R114). A broken line
  * costs its item 20 % durability. Leads and tied lassos burn out at LV and are destroyed above. A death from a line
- * shock reads a message from the electric pool, a fishing rod's also "went fishing for volts" (R108, R119).
+ * shock reads a message from the electric pool, a fishing rod's or feather on a stick's also "went fishing for volts"
+ * (R108, R119, R123).
  * <p>
  * Sources: Creative Engineering's rows, pylons and Immersive Engineering wires, Creative Compat's Power Grid wires
  * ({@link #addSource}). Without a source nothing is tracked. Server thread.
@@ -435,7 +435,10 @@ public final class LineShocks {
 		shock(entity, level, discharge, slight, false);
 	}
 
-	/** As above; {@code fishing}: the line is a fishing rod's, whose deaths also draw "went fishing for volts" (R119). */
+	/**
+	 * As above; {@code fishing}: the line is a fishing rod's or feather on a stick's, whose deaths also draw "went
+	 * fishing for volts" (R119, R123).
+	 */
 	private static void shock(LivingEntity entity, int level, @Nullable Discharge discharge, boolean slight, boolean fishing) {
 		if (level <= 0 || !entity.isAlive() || Shocked.immune(entity)) return;
 		if (entity instanceof Player player && player.getAbilities().invulnerable) return;
@@ -448,9 +451,9 @@ public final class LineShocks {
 		if (entity.hurt(SOURCE, damage)) discharge.drain();
 	}
 
-	/** True for a vanilla fishing rod's line (not a feather on a stick, whose FeatherEntity is a FishingHook too). */
+	/** True for a fishing rod's or a feather on a stick's line (its FeatherEntity is a FishingHook too, R123). */
 	private static boolean fishing(Line line) {
-		return line.kind == LineRules.Kind.ROD && line.end.getType() == EntityType.FISHING_BOBBER;
+		return line.kind == LineRules.Kind.ROD;
 	}
 
 	private static void sparks(ServerLevel level, Vec3 at) {

@@ -245,4 +245,5 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-12-10: R28 closed with the 2026-11-29 picks (owner); R120 ruled (HV pylons cannot be insulated, tooltip), build row `electrified-blocks #16`.
 - 2026-12-13: SE-35 to SE-38 answered (R122 to R124); decisions file empty again.
 - 2026-12-13: R124 built (`electrified-blocks #16`, Creative Engineering `PylonBlock`, action-bar line); R122 needs no change (SE-35, SE-38 kept as built); R123 (`#11`) is a Creative Common `LineShocks` change, held for the orchestrator.
+- 2026-12-13: R123 built (`electrified-blocks #11`, Creative Common `LineShocks.fishing`: every rod-kind line, the feather on a stick's too, adds "went fishing for volts").
 - 2026-12-11: R121 ruled (owner, relayed by the scratch fixes 1210 session). Built unattended: R119 (`electrified-blocks #11`), R120 (`#16`), R121 (`#14`) in Creative Common `ShockDeaths`, `ShockRules`, `LineShocks` and Creative Engineering `PylonBlock`; build defaults SE-35 to SE-38.

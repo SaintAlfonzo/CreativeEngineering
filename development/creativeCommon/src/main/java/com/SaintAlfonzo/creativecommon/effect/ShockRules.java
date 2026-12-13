@@ -178,13 +178,13 @@ public final class ShockRules {
 			"death.creativecommon.electric.conductor",
 			"death.creativecommon.electric.resistance",
 	};
-	/** Only fishing-rod line deaths also draw this one (R119). */
+	/** Only fishing rod and feather on a stick line deaths also draw this one (R119, R123). */
 	public static final String FISHING_DEATH = "death.creativecommon.electric.fishing";
 	/** Blame keys ({@code ShockDeaths.blame}) that stand for a pick from the pool, not one message. */
 	public static final String POOL = "pool:electric";
 	public static final String POOL_FISHING = "pool:fishing";
 
-	/** The pool message for a random {@code roll} (any int); a fishing-rod line adds {@link #FISHING_DEATH}. */
+	/** The pool message for a random {@code roll} (any int); a fishing rod or feather line adds {@link #FISHING_DEATH}. */
 	public static String electricKey(int roll, boolean fishing) {
 		int i = Math.floorMod(roll, ELECTRIC_DEATHS.length + (fishing ? 1 : 0));
 		return i < ELECTRIC_DEATHS.length ? ELECTRIC_DEATHS[i] : FISHING_DEATH;
