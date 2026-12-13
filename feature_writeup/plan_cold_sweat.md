@@ -256,7 +256,7 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
   turn after 30 s burning, which puts them out.
 - **26.4 backports** (owner, chat 2026-12-05: "any 26.4 backports will be in a new mod called frostbitten backport"):
   the Frostbitten and every other 26.4 backport go into the new mod Frostbitten Backport. Reference textures from
-  26.4-rc-1: [cold_sweat/mc264_rc1/](cold_sweat/mc264_rc1/).
+  26.4-rc-1: formerly `cold_sweat/mc264_rc1/`; since 2026-12-12 an untracked copy in `frostbittenbackport_assets/reference/` (Mojang files stay out of git, row creative-split #17).
 - **Ice ball and Freezing** (owner, 2026-12-05): both are backported. "ice ball should be 2 snow + 2 ice in an x
   pattern, hammer on the cutting board similar to ice to ice cubes". The cutting board part: FB-1 below.
 - **Powder snow conversions** (owner, 2026-12-05): backported with leather armor blocking; the temperature-based

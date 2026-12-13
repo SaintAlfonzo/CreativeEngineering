@@ -123,6 +123,13 @@ yellow chat line names the cache folder, and the next launch tries again (an old
 `[assets] offline = true` uses nothing but `localJar`. The server never downloads; worldgen, loot and tag data stay in
 the jar. Measured 2026-12-12: download build 8 s, cache 4.1 MB; jar 254 KB.
 
+### 1.3 Compatibility
+
+- **Debugify** (`temperature #37`): its MC-214147 fix asks `Skeleton.canFreeze()`, which vanilla returns false, so with
+  it on no skeleton turns stray in powder snow (zombies, husks and drowned are unaffected). Turning the fix off in
+  `config/debugify.json` restores the conversion; the pack does that. The public text is
+  [frostbitten_backport_listing.md](frostbitten_backport_listing.md) (`creative-split #19`).
+
 ## 2. Code
 
 `FrostbittenRules` (pure numbers and decisions, headless), `FBRegistry`, `FBConfig`

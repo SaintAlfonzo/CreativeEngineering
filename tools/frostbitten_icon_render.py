@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Frostbitten Backport listing icon candidates (row creative-split #16): the Frostbitten head drawn isometrically,
+looking right, from its own entity texture, framed by vanilla's powder snow frost overlay, on ice and snow block
+backgrounds (Minecraft 26.4's new blocks first, then vanilla 1.19.2 ice and snow).
+
+    python3 tools/frostbitten_icon_render.py [-o DIR] [--size 512] [--overlays | --matched]
+
+--matched needs the frost scaled down first (owner's tool, whole factors, no stretching):
+    python3 textureswapper/scale_tex.py --down N <overlay_src>/powder_snow_outline.png <overlay_src>/powder_snow_outline_downN.png
+for N = 2, 4, 8, with powder_snow_outline.png copied from the 1.19.2 client.
+
+A render for review, not a texture (texture_sources.md): it only composes existing art. The 26.4 textures come from
+the first-launch asset cache (frostbittenbackport_assets/pack/, build it first), the vanilla ones from the 1.19.2
+client through render_recipe's asset lookup. Output goes to frostbittenbackport_assets/renders/icon/ by default: the
+images hold Mojang art, so they stay out of git (row creative-split #17).
+"""
+import argparse
+import io
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import render_recipe as R  # noqa: E402
+import cs121_mob_render as M  # noqa: E402
+
+CACHE = ROOT / 'frostbittenbackport_assets/pack/assets/frostbittenbackport/textures'
+
+# (label, source, path): 'fb' = the 26.4 cache, 'mc' = vanilla 1.19.2
+BACKGROUNDS = [
+	('Snow Bricks (26.4)', 'fb', 'block/snow_bricks'),
+	('Packed Ice Bricks (26.4)', 'fb', 'block/packed_ice_bricks'),
+	('Chiseled Packed Ice (26.4)', 'fb', 'block/chiseled_packed_ice'),
+	('Brittle Ice (26.4)', 'fb', 'block/brittle_ice_0'),
+	('Brittle Ice, cracked (26.4)', 'fb', 'block/brittle_ice_3'),
+	('Ice', 'mc', 'block/ice'),
+	('Packed Ice', 'mc', 'block/packed_ice'),
+	('Blue Ice', 'mc', 'block/blue_ice'),
+	('Snow Block', 'mc', 'block/snow'),
+	('Powder Snow', 'mc', 'block/powder_snow'),
+]
+
+
+# Border-shaped screen overlays installed in the pack, for the overlay comparison (--overlays): (label, jar or 'mc', path)
+OVERLAYS = [
+	('Powder Snow frost (vanilla)', 'mc', 'misc/powder_snow_outline'),
+	('Vignette (vanilla)', 'mc', 'misc/vignette'),
+	('Pumpkin blur (vanilla)', 'mc', 'misc/pumpkinblur'),
+	('Haze (Cold Sweat)', 'ColdSweat-2.4.5.jar', 'assets/cold_sweat/textures/gui/overlay/haze.png'),
+	('Vignette (Numa Revive)', 'numarevive-1.19-1.2-RELEASE.jar', 'assets/numarevive/textures/hud/vignette.png'),
+	('Insomnia (Upgrade Aquatic)', 'upgrade_aquatic-1.19.2-5.1.0.jar', 'assets/upgrade_aquatic/textures/gui/overlay/insomnia.png'),
+	('Blur (PneumaticCraft)', 'pneumaticcraft-repressurized-1.19.2-4.3.15-52.jar', 'assets/pneumaticcraft/textures/render/blur.png'),
+]
+
+
+def overlay_tex(src, path):
+	if src == 'mc':
+		return tex('mc', path)
+	import zipfile
+	with zipfile.ZipFile(ROOT / 'mods' / src) as z:
+		return Image.open(io.BytesIO(z.read(path))).convert('RGBA')
+
+
+def overlay_sheet(outdir, size):
+	"""Each overlay at its own resolution (size in the label): alone on gray, then over the head on Snow Bricks."""
+	s = size * 0.58 / (16 * 0.866)
+	h = head(True, s)
+	bg = tex('fb', 'block/snow_bricks')
+	cell, pad, label_h = 240, 12, 30
+	sheet = Image.new('RGBA', (pad + len(OVERLAYS) * (cell + pad), 36 + 2 * (cell + label_h + pad)), (28, 30, 36, 255))
+	sheet.alpha_composite(M.text('Border overlays in the pack: alone (top), on the icon (bottom)', scale=2), (pad, 6))
+	for c, (label, src, path) in enumerate(OVERLAYS):
+		ov = overlay_tex(src, path)
+		x = pad + c * (cell + pad)
+		alone = Image.new('RGBA', (cell, cell), (120, 120, 120, 255))
+		alone.alpha_composite(ov.resize((cell, cell), Image.NEAREST))
+		sheet.alpha_composite(alone, (x, 36))
+		im = icon(bg, h, ov, size)
+		im.save(outdir / f'overlay_{c + 1}_{path.split("/")[-1][:-4] if path.endswith(".png") else path.split("/")[-1]}.png')
+		sheet.alpha_composite(im.resize((cell, cell), Image.NEAREST), (x, 36 + cell + label_h + pad))
+		lab = M.text(f'{c + 1} {label}', scale=1)
+		sheet.alpha_composite(lab.crop((0, 0, min(lab.width, cell), lab.height)), (x, 36 + cell + 4))
+		lab = M.text(f'{ov.width}x{ov.height}', scale=1)
+		sheet.alpha_composite(lab, (x, 36 + cell + 16))
+	sheet.save(outdir / 'frostbitten_overlay_sheet.png')
+	print(f'wrote {outdir.relative_to(ROOT)}/frostbitten_overlay_sheet.png')
+
+
+SRC = ROOT / 'frostbittenbackport_assets/renders/icon/overlay_src'
+GRID_TEXEL = 16  # screen pixels per block and head texel in the matched icons (512 / 16 = a 32-texel icon)
+
+
+def matched_icon(bg, head_img, overlay, size):
+	"""No stretching: the block tiles at GRID_TEXEL per texel, the overlay at a whole factor of the icon size."""
+	tile = bg.resize((bg.width * GRID_TEXEL, bg.height * GRID_TEXEL), Image.NEAREST)
+	out = Image.new('RGBA', (size, size))
+	for y in range(0, size, tile.height):
+		for x in range(0, size, tile.width):
+			out.alpha_composite(tile, (x, y))
+	out.alpha_composite(head_img, ((size - head_img.width) // 2, (size - head_img.height) // 2))
+	f = size // overlay.width
+	assert f * overlay.width == size, 'overlay size must divide the icon size'
+	out.alpha_composite(overlay.resize((size, size), Image.NEAREST))
+	return out
+
+
+def matched_sheet(outdir, size):
+	"""Powder Snow frost only, scaled down by textureswapper/scale_tex.py --down 2/4/8 (overlay_src/), against every
+	background; blocks and head share one texel size so the rows differ only in the frost resolution."""
+	overlays = [('frost 32x32', 'powder_snow_outline_down8'), ('frost 64x64', 'powder_snow_outline_down4'),
+				('frost 128x128', 'powder_snow_outline_down2'), ('frost 256x256 (original)', 'powder_snow_outline')]
+	ovs = []
+	for name, stem in overlays:
+		f = SRC / (stem + '.png')
+		if not f.is_file():
+			sys.exit(f'missing {f.relative_to(ROOT)}: run scale_tex.py --down first (see the docstring)')
+		ovs.append((name, stem, Image.open(f).convert('RGBA')))
+	h = head(True, GRID_TEXEL)
+	cell, pad, label_h = 192, 12, 26
+	cols = len(BACKGROUNDS)
+	sheet = Image.new('RGBA', (pad + 130 + cols * (cell + pad), 36 + len(ovs) * (cell + label_h + pad)), (28, 30, 36, 255))
+	sheet.alpha_composite(M.text('Powder Snow frost at four resolutions; blocks and head on one texel grid', scale=2), (pad, 6))
+	for r, (name, stem, ov) in enumerate(ovs):
+		y = 36 + r * (cell + label_h + pad)
+		sheet.alpha_composite(M.text(name, scale=1), (pad, y + cell // 2))
+		for c, (label, src, path) in enumerate(BACKGROUNDS):
+			im = matched_icon(tex(src, path), h, ov, size)
+			im.save(outdir / f'matched_{path.split("/")[-1]}_{stem.replace("powder_snow_outline", "frost")}.png')
+			x = pad + 130 + c * (cell + pad)
+			sheet.alpha_composite(im.resize((cell, cell), Image.LANCZOS), (x, y))
+			lab = M.text(f'{r + 1}{"abcdefghij"[c]} {label}', scale=1)
+			sheet.alpha_composite(lab.crop((0, 0, min(lab.width, cell), lab.height)), (x, y + cell + 4))
+	sheet.save(outdir / 'frostbitten_icon_matched_sheet.png')
+	print(f'wrote {outdir.relative_to(ROOT)}/frostbitten_icon_matched_sheet.png and {len(ovs) * cols} icons at {size}px')
+
+
+def tex(src, path):
+	if src == 'fb':
+		f = CACHE / (path + '.png')
+		if not f.is_file():
+			sys.exit(f'missing {f.relative_to(ROOT)}: build the asset cache first (start the client once, or AssetCache)')
+		return Image.open(f).convert('RGBA')
+	b, _ = R.asset(f'assets/minecraft/textures/{path}.png')
+	if b is None:
+		sys.exit(f'missing vanilla texture {path}')
+	im = Image.open(io.BytesIO(b)).convert('RGBA')
+	return im.crop((0, 0, im.width, im.width)) if im.height > im.width else im  # first animation frame
+
+
+def head(frost_layer, s):
+	"""The Frostbitten head (model y 16..24, entity height 0..8, so it sits on the canvas center): base head, the frost outer layer (0.25 out), the hat layer (0.5 out), face to the right."""
+	base = tex('fb', 'entity/frostbitten')
+	outer = tex('fb', 'entity/frostbitten_outer_layer')
+	canvas = Image.new('RGBA', (int(40 * s), int(40 * s)), (0, 0, 0, 0))
+	ox, oy = canvas.width / 2, canvas.height / 2
+	parts = [(base, M.Box(-4, 16, -4, 8, 8, 8, 0, 0))]
+	if frost_layer:
+		parts.append((outer, M.Box(-4, 16, -4, 8, 8, 8, 0, 0, infl=0.25)))
+	parts.append((base, M.Box(-4, 16, -4, 8, 8, 8, 32, 0, infl=0.5)))
+	for t, b in parts:
+		M.draw_box(canvas, t, b, s, ox, oy, M.SHADE)
+	return canvas.crop(canvas.getbbox())
+
+
+def icon(bg, head_img, outline, size):
+	out = bg.resize((size, size), Image.NEAREST)
+	hx = (size - head_img.width) // 2
+	hy = (size - head_img.height) // 2
+	out.alpha_composite(head_img, (hx, hy))
+	out.alpha_composite(outline.resize((size, size), Image.NEAREST))
+	return out
+
+
+def main():
+	ap = argparse.ArgumentParser()
+	ap.add_argument('-o', default=str(ROOT / 'frostbittenbackport_assets/renders/icon'))
+	ap.add_argument('--size', type=int, default=512)
+	ap.add_argument('--overlays', action='store_true', help='compare the border overlays installed in the pack instead')
+	ap.add_argument('--matched', action='store_true', help='Powder Snow frost at 32/64/128/256 on one texel grid')
+	a = ap.parse_args()
+	outdir = Path(a.o)
+	outdir.mkdir(parents=True, exist_ok=True)
+	if a.overlays:
+		return overlay_sheet(outdir, a.size)
+	if a.matched:
+		return matched_sheet(outdir, a.size)
+	outline = tex('mc', 'misc/powder_snow_outline')
+	s = a.size * 0.58 / (16 * 0.866)  # head about 58% of the icon width
+	heads = {'frost layer': head(True, s), 'no frost layer': head(False, s)}
+	cell, pad, label_h = 192, 12, 26
+	cols = len(BACKGROUNDS)
+	sheet = Image.new('RGBA', (pad + cols * (cell + pad), pad + len(heads) * (cell + label_h + pad) + 30), (28, 30, 36, 255))
+	title = M.text('Frostbitten Backport icon candidates: head looking right, powder snow frost border', scale=2)
+	sheet.alpha_composite(title, (pad, 6))
+	for r, (hname, himg) in enumerate(heads.items()):
+		for c, (label, src, path) in enumerate(BACKGROUNDS):
+			im = icon(tex(src, path), himg, outline, a.size)
+			slug = path.split('/')[-1]
+			im.save(outdir / f'icon_{slug}_{hname.replace(" ", "_")}.png')
+			x, y = pad + c * (cell + pad), 30 + pad + r * (cell + label_h + pad)
+			sheet.alpha_composite(im.resize((cell, cell), Image.NEAREST), (x, y))
+			lab = M.text(f'{c + 1}{"ab"[r]} {label}', scale=1)
+			lab = lab.resize((lab.width * 1, lab.height * 1), Image.NEAREST)
+			sheet.alpha_composite(lab.crop((0, 0, min(lab.width, cell), lab.height)), (x, y + cell + 4))
+		rl = M.text(hname, scale=1)
+		sheet.alpha_composite(rl, (pad, 30 + pad + r * (cell + label_h + pad) + cell + 14))
+	sheet.save(outdir / 'frostbitten_icon_sheet.png')
+	print(f'wrote {outdir.relative_to(ROOT) if outdir.is_relative_to(ROOT) else outdir}/frostbitten_icon_sheet.png and '
+		  f'{len(heads) * cols} icons at {a.size}px')
+
+
+if __name__ == '__main__':
+	main()
