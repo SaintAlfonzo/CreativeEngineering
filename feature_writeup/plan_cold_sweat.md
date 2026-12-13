@@ -1034,6 +1034,9 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
 - Readout: a client config picks the unit (C, F, K or the pack value) and, per player, the mode: the actual
   temperature or the +/- distance from comfortable's middle (pack 50 = 20 C). The jar's default is the pack value
   (0 to 100, 50 comfortable); the pack's shipped config sets F.
+- Ruling CS-123 (owner, 2026-12-11): Cold Sweat's sleep check refuses sleep only at freezing or burning; hot and cold
+  may sleep. Code change (`temperature #42`).
+- Ruling CS-143 (owner, 2026-12-11): HUD and Thermometer widget details as built.
 
 ### 11.2 Water, sources, waterskins, soul fire (CS-67 to CS-70)
 
@@ -1043,6 +1046,21 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
 - Ruling CS-70: as built, except soul fire: it never keeps the player burning (no lingering fire), shows a soul fire overlay in
   place of the fire overlay (lowered by the pack resource pack, as the fire overlay is), and its damage is heat damage
   (a warm block), not freeze damage.
+- Ruling CS-125, CS-130 (owner, 2026-12-11): as built (cold sources never warm; drift speed in fire, lava and powder
+  snow).
+- Ruling CS-139 (owner, 2026-12-11): the machine heat values stand; owner spec for a later PneumaticCraft heat
+  integration (row `temperature #109`, priority low): heat blocks heat fluids like magma or lava without losing heat
+  to them; only radiant heat works in the End, cold sources give nothing there; heat blocks lose heat by convection
+  and warm the air near them, scaled by covered faces and the distance to the next face (capped): a small space heats
+  a lot and loses little, a larger one loses more and heats each block less; computed per heat network, efficiently;
+  contact damage unchanged; later heat on iron and steel blocks in the world, with recoloring.
+- Ruling CS-140 (owner, 2026-12-11): soul fire does the same damage as fire at half the rate; the burning animation is
+  reversed; the lowered soul fire overlay is made by `textureswapper/palette_swap.py` from the lowered fire, palette
+  picked by the owner after seeing the vanilla fire, lowered fire, vanilla soul fire (as drawn now) and the lowered
+  soul fire; palette question is CS-183 (rows `temperature #73`, `#36`).
+- Ruling CS-141 (owner, 2026-12-11): the Cooking for Blockheads fridge cools water to 30 (not freezing). The stamp
+  holds the skin's temperature on entry, entry time and cool rate, so cooling is gradual and hotter water takes
+  longer; fridge cooling updates at 8 fixed times a day (config). Code change (`temperature #88`).
 
 ### 11.3 Sticky, diving, glass, kegs (CS-71 to CS-73)
 
@@ -1056,6 +1074,12 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   read their temperature at the start of each day and keep it until the next. Player-facing note on the keg item and in
   Vinery's aging text: "Any temperature change in the environment takes time to affect brewing speed" (aging for
   Vinery).
+- Ruling CS-142 (owner, 2026-12-11): keg fermenting takes a long in-game time and progresses while unloaded, like wine
+  aging: the keg stores standard rate, temperature rate, time remaining and last check, and catches up on load. Kegs
+  and wine check temperature 8 times a day (config, the shared 8-a-day system), then update speed, GUI and text
+  ('slowly matches its environment's temperature'). In the Nether alcohol reads hot; in the End only radiant lava,
+  magma or fire, a bottle on a temperature block, or temperature blocks touching the keg count. Row `creative-brewing
+  #5`.
 
 ### 11.4 Mobs (CS-74 to CS-78)
 
@@ -1143,6 +1167,15 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   and swim through them as through water. Sticky is one effect, colored per fluid; full sticky = 2 slime pieces, half
   sticky = 1, stacking with worn slime armor up to the 4-piece effect. Code change, then rewrite and retest CSW-87
   (`temperature #74`).
+- Ruling CS-121, CS-150 (owner, 2026-12-11): every robe and armor piece is dyed to match that part of the mob (evoker
+  and illusioner robes too). Some magic humanoids, naturally spawning clerics among them, can spawn with the upgraded
+  robes. Code change (`temperature #80`).
+- Ruling CS-144 (owner, 2026-12-11): comfortable ranges: fire mobs burning and hot, heat mobs hot and warm, flesh mobs
+  warm, slime and magma cube keep their own rule, bugs warm with harsher cold penalties (audit the current bug list,
+  CS-185), cave centipede exempt (spawns acclimated to its depth). Rows `temperature #76`, `#78`, `#103`.
+- Ruling CS-145 (owner, 2026-12-11): mob clothing and acclimation as built, plus other desert or heat hats and hoods
+  (to identify, CS-186) for arid and dry villagers (`temperature #79`).
+- Ruling CS-146, CS-147, CS-148, CS-149 (owner, 2026-12-11): as built.
 
 ### 11.5 Freezing water (CS-79 to CS-82)
 
@@ -1153,6 +1186,11 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   Icicle is not obtainable in survival (hidden, swaps into the pack icicle). The pack icicle is also a weapon: +2.5
   attack damage, 8 durability, unbreakable while a Frostbitten holds it, and still places icicles. 40% of Frostbitten
   hold one; 5% of naturally spawned strays hold one instead of a bow.
+- Ruling CS-151, CS-152 (owner, 2026-12-11): as built.
+- Ruling CS-153 (owner, 2026-12-11): as built (no spread out of thin ice), plus broken thin ice turns to water only
+  with at least 2 water source neighbors on its sides (`biomes #26`).
+- Ruling CS-159 (owner, 2026-12-11): the pack's ice features (crevasse, ice caves, freezing water) also place rare ice
+  at Rare Ice's chance (`mod-integration #162`).
 
 ### 11.6 Frostbitten, 26.4 content, crevasses (CS-84 to CS-95)
 
@@ -1167,6 +1205,14 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
 - Ruling CS-93: Frostbitten Backport ports all of 26.4's ice cave content (large icicles, ore variants, ice band surface rule)
   because it is distributed on its own; the ice caves generate there through the jar's own biome source (no
   TerraBlender), switched off in the pack. Ice cave generation is not tested on its own (owner, 2026-12-10).
+- Ruling CS-168 (owner, 2026-12-11): no world holds the sharp icicle item yet: disable Frostbitten Backport's sharp
+  icicle item in the pack when it is loaded (`temperature #85`).
+- Ruling CS-171 (owner, 2026-12-11): as set, plus projectile temperature: stray arrows, ice and snowball projectiles
+  are cold (cool the player to mid cold); Parched arrows are warm (to mid warm). Row `temperature #104`.
+- Ruling CS-172 (owner, 2026-12-11): ice cave outer shell permafrost; the inside mostly packed ice, with ice or snow
+  surface layers 1 to 3 blocks common; cryosol patches on raised permafrost floors semi-common. Crystals spawn on any
+  natural block, and also in frozen peaks, frozen mountains, icebergs and the other extreme ice biomes (replaces the
+  Terralith-cave exclusion of `temperature #43`). Row `temperature #105`.
 
 ### 11.7 Snow drifts and frozen corpses (CS-96 to CS-103)
 
@@ -1188,6 +1234,32 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   freezing point, smooth undisturbed conditions have prevented ice crystals from forming". A waterskin left in a
   fridge also becomes supercooled. Drinking or pouring one gives Frost for 10 s and soaks the player with freezing
   water. Frost is negated while body temperature is warm or above.
+- Ruling CS-122, CS-126, CS-127 (owner, 2026-12-11): as built.
+- Ruling CS-124 (owner, 2026-12-11): the cold equipment warm piece list becomes a curated item tag via the tag helper
+  (`corpses #11`).
+- Ruling CS-128 (owner, 2026-12-11): deeper snowfields, centers 8 to 16 layers (`biomes #23`).
+- Ruling CS-138 (owner, 2026-12-11): temperate also snows from y48 to y64 (y128 was a misread of the old height snow
+  lines). A day fluctuation is picked twice a day (start of day, start of night), less than halfway to the nearest
+  neighboring season or temperature band (`temperature #107`). Season gradient: 3 days before and 3 days after each
+  change in temperate, cold, wet and dry climates, also for season effects such as precipitation, applied once a day
+  (`temperature #108`). Rows `temperature #65`, `#66`.
+- Ruling CS-157 (owner, 2026-12-11): snowball -> snow block at 1 in 8 by fan freezing; the D&D snowball -> layer
+  recipe is dropped (`mod-integration #165`).
+- Ruling CS-158 (owner, 2026-12-11): frozen corpse shield chance 20% (was 70%). Corpses also roll
+  `minecraft:chests/igloo_chest` at 65% (2 to 8 items) until the Creative Loot overhaul (`corpses #13`).
+- Ruling CS-160 (owner, 2026-12-11): clothing loot scales by world difficulty, a flat multiplier on the clothing loot
+  tables, lower on harder: peaceful x1.5, easy x1, normal x0.75, hard x0.5 (`loot-tables #6`; config or not: CS-187).
+- Ruling CS-161, CS-162 (owner, 2026-12-11): stairs hold up to 4 layers (vanilla snow layers clipped by the block
+  shape; snow drip overlay kept). Bottom slab snow is walk-through until 4 layers on a full bottom slab, then solid;
+  top slabs take snow layers underneath. Salt melts 2 layers at a time; snow in a block drops what a plain layer of
+  that height drops. Later: snow on copycat and framed shapes and other vanilla shapes (`mod-integration #169`). Row
+  `mod-integration #163`.
+- Ruling CS-170 (owner, 2026-12-11): snow covers dirt paths and farmland. The first layer renders as 2 (one at normal
+  height, one filling the 1/16 gap); the short block stays and breaking the snow leaves it as before (`mod-integration
+  #128`).
+- Ruling CS-174 (owner, 2026-12-11): y48 is the snow line in a temperate or cold biome's winter sub-seasons. In
+  transitions, local temperature decides rain or snow; height cooling is static and separate from seasons. Test text
+  change only (CSW-21).
 
 ### 11.8 Reading answers (CS-118, CS-119)
 
@@ -1207,6 +1279,34 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   running, 75 to 90 by type), PneumaticCraft heat blocks by their own temperature (cold sides too), and other mods'
   lit cooking blocks (ovens, grills, kettles, kegs over heat) at 75 like the Farmer's Delight stove.
 - Still open: Thermoweave texture and the Thermometer level textures (art, the owner's); CS-121 (render owed).
+- Ruling CS-129, CS-131, CS-132 (owner, 2026-12-11): each dragon piece gives 25% temperature immunity: distance from
+  comfortable x0.75, 0.5, 0.25, 0 for 1 to 4 pieces; a dragon-scale-sewn piece counts as one dragon piece. Vinery
+  apron, leggings and boots act as leather; `create_dd:visor_helmet` is dropped from the pack (row `mod-integration
+  #168`). Rest as built (`temperature #54`, `#70`).
+- Ruling CS-133 (owner, 2026-12-11): insulation kinds move from the config list to item tags per kind via the tag
+  helper (`temperature #55`, `#56`). CS-134 as built.
+- Ruling CS-135 (owner, 2026-12-11): Felsic works per piece (no full-set-only line), tooltip wording like the other
+  families. Insulated armor shows 'Insulated with X' with the effect on a new indented line. Every armor piece with a
+  temperature effect says so in its tooltip (`temperature #57`).
+- Ruling CS-136 (owner, 2026-12-11): the swap cooldown also holds the event evaluations (join, respawn, gamemode,
+  `/reload`). Body drift once every 3 s at 3x the step; level change cooldown 9 s (`temperature #52`).
+- Ruling CS-137 (owner, 2026-12-11): 'Affected by' also names wetness or stickiness when they act (detail stays in the
+  Thermometer). Warmth and Frigidness merge into Warmed and Chilled; the soul sprout gives no Chilled and pulls the
+  body toward warm (`temperature #53`, `#102`).
+- Ruling CS-165 (owner, 2026-12-11): plastic cooling stops at the comfortable middle (as built).
+- Ruling CS-166 (owner, 2026-12-11): metal armor in the cold never takes the body below 10 by itself; below 10 in
+  metal armor is possible from other factors (`temperature #8`, `#54`).
+- Ruling CS-167 (owner, 2026-12-11): chef's hats (16) like a leather helmet; farmer's hat sun hat; IE earmuffs
+  chilly-weather clothing; goggles and tiny potato no effect; durian helmet wooden; IE glider elytra; backpacks (6) no
+  effect; IE powerpack and Power Grid portable battery metal, fitting the Curios back slot (battery note: CS-184).
+  Curios items never affect temperature. Rename the families: 'warm clothing' = clothing that warms, 'cool clothing' =
+  clothing that cools (`temperature #106`). Curios back slot, backpack and elytra behavior, open order and render
+  layers: rows `creative-compat-publish #59`, `#60`; Sophisticated Backpacks switching arrows: `storage-and-item-loss
+  #19`. Row `temperature #50`.
+- Ruling CS-169 (owner, 2026-12-11): prismarine cuts rain wetness only, not the rain part of the world value
+  (`temperature #54`).
+- Ruling CS-173 (owner, 2026-12-11): a pack hook rechecks the smokestack when a neighbor changes, then debug the
+  remaining `lit=false` (CSW-04, -40, -67; rows `temperature #41`, `#58`).
 
 ## 12. Build order for sections 9 to 11 (agent, 2026-12-11)
 

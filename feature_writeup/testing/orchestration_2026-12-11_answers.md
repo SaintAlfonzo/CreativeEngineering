@@ -3,10 +3,16 @@
 
 **Type:** running record of the owner prompt pass (2026-12-11 to 2026-12-12) over the hand-over section of
 [orchestration_2026-12-11.md](orchestration_2026-12-11.md). Section 1 lists the answers; section 2 lists the new work
-they asked for, which goes to intake (skill `intake`) for rows; section 3 lists the items not yet asked. Answers still
-have to be moved into their decisions docs as rulings (each answered item leaves its decisions doc; see 4).
+they asked for, which goes to intake (skill `intake`) for rows; section 3 lists the items not yet asked. Section 1 is
+moved into [plan_cold_sweat.md](../plan_cold_sweat.md) 11.x as rulings and has left the decisions doc (2026-12-12).
 
 ## 1. Answers (owner, 2026-12-11 / 2026-12-12)
+
+Moved to plan 11.x (2026-12-12): CS-123 -> 11.1; CS-125, CS-130, CS-139, CS-140, CS-141 -> 11.2; CS-142 -> 11.3; CS-121,
+CS-150, CS-144 to CS-149, CS-163, CS-164 -> 11.4; CS-151 to CS-153, CS-159 -> 11.5; CS-168, CS-171, CS-172 -> 11.6;
+CS-122, CS-124, CS-126 to CS-128, CS-138, CS-157, CS-158, CS-160 to CS-162, CS-170, CS-174 -> 11.7; CS-129 to CS-137,
+CS-165 to CS-167, CS-169, CS-173 -> 11.9. Rows are logged and set Planned where code changes; the table below is the
+record of the owner's answers.
 
 "As built" = the agent default in the decisions doc stays; no code change. Ids refer to
 [plan_cold_sweat_decisions.md](../plan_cold_sweat_decisions.md).
@@ -56,6 +62,8 @@ CS-143, CS-146, CS-147, CS-148, CS-149, CS-151, CS-152, CS-165 (cooling stops at
 
 ### 2.1 Sticky fluids (from CS-164, CS-137)
 
+Rows: `temperature #74` (CS-164 ruling, 11.4).
+
 The honey block (not a fluid) applies sticky too. Sticky fluids are usually warm; in the fluid their sticky effect
 overrides the sticky clothing state. Outside a fluid, sticky slows movement only while grounded. Movement through
 sticky fluids slows close to vanilla lava; sprint swimming allowed; the fluid is murky like lava. Sugar Rush lets the
@@ -63,6 +71,8 @@ player see (tinted like water) and swim through sticky fluids as through water. 
 sticky = 1; sticky and slime armor stack up to the 4-piece effect. One sticky effect, colored per fluid.
 
 ### 2.2 Curios back slot, backpacks, render layers (from CS-167)
+
+Rows: `creative-compat-publish #59`, `#60`, `storage-and-item-loss #19`, `temperature #106`, `creative-compat-publish #38` (log).
 
 - Backpacks: tooltip "Fits in Curios back slot"; render in the Curios slot; keys and behaviors as on the back. Open
   order: Curios, then Sophisticated Backpacks inventory checks, then the cosmetic slot last.
@@ -78,6 +88,8 @@ sticky = 1; sticky and slime armor stack up to the 4-piece effect. One sticky ef
 
 ### 2.3 Kegs and wine aging on time (from CS-142)
 
+Rows: `creative-brewing #5`.
+
 Keg fermenting takes a long in-game time and progresses while unloaded, like wine aging: the keg stores standard rate,
 temperature rate, time remaining and last check, and catches up on load. Kegs and wine check temperature 8 times a day
 (config, the shared 8-a-day system), then update speed, GUI and text ("slowly matches its environment's
@@ -86,17 +98,23 @@ block, or temperature blocks touching the keg count.
 
 ### 2.4 Season fluctuation and blend (from CS-138, owner message)
 
+Rows: `temperature #107`, `#108`.
+
 A day fluctuation picked twice a day (start of day, start of night), less than halfway to the nearest neighboring
 season or temperature band. Season gradient: 3 days before and 3 days after each change in temperate, cold, wet and
 dry climates, also for season effects such as precipitation, applied once a day.
 
 ### 2.5 Ice caves and crystals (from CS-172)
 
+Rows: `temperature #105`.
+
 Ice cave outer shell permafrost; the inside mostly packed ice, with ice or snow surface layers 1 to 3 blocks common;
 cryosol patches on raised permafrost floors semi-common. Crystals spawn on any natural block, and also in frozen peaks,
 frozen mountains, icebergs and the other extreme ice biomes.
 
 ### 2.6 PneumaticCraft heat (from CS-139, later integration)
+
+Rows: `temperature #109` (priority low).
 
 PneumaticCraft heat blocks heat fluids like magma or lava, without losing heat to them. Only radiant heat works in the
 End, as for lava and magma; cold sources give nothing there. Heat blocks lose heat by convection and warm the air near
@@ -106,13 +124,22 @@ Later: heat on iron and steel blocks in the world, with recoloring.
 
 ### 2.7 Other
 
+Rows: `biomes #26` (thin ice, log), `temperature #73` (soul fire, log).
+
 - Thin ice turns to water only with at least 2 water source neighbors on its sides (CS-153).
 - Soul fire (CS-140): same damage as fire at half the rate; burning animation reversed. The owner wants to see the
   vanilla fire overlay, the lowered fire overlay, the vanilla soul fire overlay as drawn now, and a lowered soul fire
   overlay made by `textureswapper/palette_swap.py` from the lowered fire (palette to be picked by the owner).
 
+Other rows from section 1: `mod-integration #168` (drop create_dd:visor_helmet), `temperature #102` (merge Warmth and
+Frigidness), `#103` (bug audit), `#104` (projectile temperature), `mod-integration #169` (snow on copycat and framed
+shapes, later).
+
 ## 3. Not asked yet
 
+- New from the answers, in [plan_cold_sweat_decisions.md](../plan_cold_sweat_decisions.md): CS-183 (soul fire overlay
+  palette), CS-184 (Power Grid battery note), CS-185 (bug mob list), CS-186 (desert hat list), CS-187 (loot multiplier
+  config).
 - Cold Sweat: CS-154 (ice cave bands as a feature), CS-155 (ice caves via the multi-noise extension; pack config off),
   CS-156 (drift fixes).
 - [plan_dated_fixes_decisions.md](../plan_dated_fixes_decisions.md): DF36 to DF51 (DF46, DF47 are open questions).
@@ -130,7 +157,5 @@ Later: heat on iron and steel blocks in the world, with recoloring.
 
 ## 4. Next steps
 
-1. Doc pass: move each answer in section 1 into [plan_cold_sweat.md](../plan_cold_sweat.md) as a ruling and delete it
-   from the decisions doc; log the changed rows.
-2. Intake of section 2 into rows (or a plan section).
-3. Ask the items of section 3.
+1. Done 2026-12-12: section 1 moved into plan 11.x, rows logged; section 2 became rows.
+2. Ask the items of section 3 and the new CS-183 to CS-187.
