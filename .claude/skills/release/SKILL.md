@@ -23,6 +23,10 @@ release); **Distant Horizons settings are player config**, never pushed after 1.
      rules, drop bullets for reverted or pulled changes, add a missing plan or feature bullet. Then
      `python3 tools/changelog_lint.py` clean.
    - Release plan `feature_writeup/plan_<ver>.md` (if one exists) and the README release table current.
+   - License checklist: third-party art the owner accepted under a restrictive license, confirmed again before any
+     distribution (each item names its ruling; its sources.csv row stays at status confirm):
+     - Design n' Decor 2.2b art and models in `kubejs/assets/design_decor/` (art ARR; kept, owner 2026-12-13,
+       plan_creative_oxidation.md D7 ruling, `mod-integration #172`).
    - No open TODO row says "Blocks the next release" (`python3 tools/todo.py find "Blocks the next release" --open`);
      report any to the owner before staging.
 2b. **Clean-up pass** (plan_process_overhaul.md P3.6, D10), before staging. Run the fixers, then the report:
