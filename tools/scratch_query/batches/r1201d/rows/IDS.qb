@@ -147,11 +147,16 @@ look the overflow tint draws over the armor bar (more than 20 points with Detail
 
 ## CQ-IDS-06
 @group throwaway client
-@commands `/cdevdumpicons`; a capture plan run with `-Dcdevcapture.plan=<plan>` (tools/client_capture)
-@pass the icon dump file is written; the driver loads the world and saves shots
+@commands `/cdevdumpicons` typed in the client's chat (a client-registered command: `>` runs on the integrated server, which does not know it); a capture plan run with `-Dcdevcapture.plan=<plan>` (tools/client_capture)
+@pass the icon dump file is written (chat line `[cdevdumpicons] ... -> kubejs/exported/wthit_icons.json`); the driver loads the world and saves shots
 @fails a capture tool still passing `-Dcecapture.plan`
-@reviewed 2026-11-16
-> cdevdumpicons
-shell sleep 5; ls -lt --time-style=+%H:%M kubejs/exported | head -5
+@reviewed 2026-12-12
+# r1212 rewrite (BATCH-FAULT): `> cdevdumpicons` went to the integrated server ("Unknown command"). A client command
+# runs only from the client's own command path (Forge's LocalPlayer.commandSigned -> ClientCommandHandler), so the
+# row opens chat and types it, as a player does (qrun.py header: client commands)
+do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"type_into": {"class": "EditBox", "n": 0}, "text": "/cdevdumpicons", "enter": true}, {"wait": "20"}, {"assert_screen": "none"}]
+waitlog \[cdevdumpicons\] .*wthit_icons\.json 120
+shell find kubejs/exported -name wthit_icons.json -mmin -3 | head -1
 shell grep -rn "cecapture.plan" $INST/tools/client_capture 2>/dev/null | head -3; true
-look the icon dump file is written now; the driver itself loaded the world (this row runs on it); the grep prints nothing (no tool passes the old -Dcecapture.plan)
+reject Unknown or incomplete command
+look the shell line above lists kubejs/exported/wthit_icons.json (written in the last 3 minutes); the driver itself loaded the world (this row runs on it); the grep prints nothing (no tool passes the old -Dcecapture.plan)

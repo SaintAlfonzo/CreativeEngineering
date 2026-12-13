@@ -136,6 +136,7 @@ look crypt: ground ring at the entrance roof, no pit, rooms open (screenshots in
 @pass at least half the castles kept; lines show `limit 400` for mound; tp to one kept castle on a slope: no earth over more than 6 blocks of air (ST-240); write the per-fit table into brief #4
 @fails most cancels on air in highlands: drop `land/highlands` from its fits (brief #4 option 2)
 @from batches/r1031/w1_earthfill.qb
+@reviewed 2026-12-12
 # 2026-11-28 (judge-2a7, r1126q2a): {AH} was captured in SQ-EF-05, outside this selection (placeholders unset): capture it here as SQ-EF-05 does
 > execute positioned 2144 70 -2592 run locate biome terralith:alpine_highlands
 waitlog nearest terralith:alpine_highlands is at 300

@@ -8,7 +8,8 @@ PLAN is a todo.csv `plan` value (plan_food_farming.md); `--no-plan` adds the row
 `tests` field has an open S or C tier (S, S~, C, C~). Its test ids are read from the row's own fields (tests, log,
 details, change) and from the lines of its linked writeups that name the row (`family #N`). Each id is looked up in the
 row library (qrows.all_files, QROWS_DIR) plus every batch under tools/scratch_query/batches/; superseded and draft rows
-are left out.
+are left out, and an id the row library marks @superseded stays out even when an older run-only copy (a qbundle.py
+bundle, an old batch) of it has no mark.
 
 Cost: a row id costs the median wall time of its earlier verdicts (perf/runs/*/*_res/verdicts/ID.json), else
 --row-secs; a drive step (rows file, section, world group) adds --boot-secs once. Steps are picked greedily by
@@ -46,7 +47,9 @@ def opt(argv, name, default):
 def library():
 	"""id -> (file, section, row, meta) over the row library and every run batch; a runnable row wins over a draft."""
 	idx = {}
-	files = list(qrows.all_files()) + sorted(Path(p) for p in glob.glob(str(HERE / 'batches/**/*.qb'), recursive=True))
+	lib_files = list(qrows.all_files())
+	files = lib_files + sorted(Path(p) for p in glob.glob(str(HERE / 'batches/**/*.qb'), recursive=True))
+	lib_set = set(lib_files)
 	seen = set()
 	for p in files:
 		if p in seen:
@@ -65,8 +68,9 @@ def library():
 				key = r['id'].split()[0]
 				old = idx.get(key)
 				# the row library first, then newer batch files: a later runnable copy replaces an older one only
-				# when the older is not runnable
-				if old is None or (not old[4] and good):
+				# when the older is not runnable. A row library row marked @superseded is final: a run-only copy
+				# made before the mark (qbundle.py bundles) must not bring it back (r1212: SQ-CS2-02, SQ-SPF-100)
+				if old is None or (not old[4] and good and not (old[0] in lib_set and old[3].get('superseded'))):
 					idx[key] = (p, sec, r, m, good)
 	return idx
 

@@ -129,11 +129,11 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @family server/blocks/food
 @feature remainder_buffer
 @group A
-@commands Pale Jane (honey bottle) ferments beside a lit campfire, 5000 ticks (AL-79, remainder_buffer.md 3.6; alcohol/brewinport #6)
+@commands Pale Jane (honey bottle) ferments beside a lit campfire, warped until the tank turns (at most 8000 ticks) (AL-79, remainder_buffer.md 3.6; alcohol/brewinport #6)
 @pass slot 8 holds a glass bottle, no item on the ground
 @fails `KegBlockEntity` REMAINDER_SLOT; AL-80 (overflow and stall) and the GUI stay in game
 @jars creativebrewing
-@reviewed 2026-12-03
+@reviewed 2026-12-12
 @from AL-79 (alcohol.md), SQ-OM-01
 > forceload add 400 456 447 471
 # r1212 fix (2026-12-12): the keg reads the pack heat scale since 2026-12-06 (ambient counts), so pin clear noon like SQ-W3G-05; dump the whole keg
@@ -144,10 +144,17 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 > setblock 405 -60 464 minecraft:campfire[lit=true]
 > setblock 404 -60 464 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
 sleep 5
-> cdevtest tickwarp 5000
-waitlog verb=tickwarp end=done 600
+# r1212 rewrite (2026-12-12): no fixed warp. Keg speed under the pack heat scale is 0.75 to 1.25 inside the keg's step
+# (HeatRules.kegSpeed, HeatParams kegSlow/kegFast; plan_cold_sweat.md 2.11, CS-73), so 4800 ticks can need up to 6400;
+# r1212 read 4132 of 4800 after 5000 (about 0.83). Watch the keg (FermentTime as progress) and warp up to 8000 ticks
+# (6400 plus 25 %), stopping the warp once the tank holds Pale Jane. A slow keg then shows its FermentTime, not a bare miss
+> cdevtest watch 404 -60 464 8000 400 what=be
+> cdevtest tickwarp 8000
+waitlog verb=watch .*FluidName:\\?"brewinandchewin:pale_jane 300
+> cdevtest tickwarp stop
 > cdevtest state 405 -60 464
 expect verb=state pos=405,-60,464 .*lit=true
+> data get block 404 -60 464 FermentTime
 > data get block 404 -60 464 Inventory
 > data get block 404 -60 464 FluidTank
 > data get block 404 -60 464

@@ -159,8 +159,9 @@ reject Unknown or incomplete command|Incorrect argument
 @group A
 @commands `/cdevtest makes` and `rdetail` for the ice ball and the ice cubes; a bot throws one at a fixed cow 4 blocks off; a powered dispenser with 4 ice balls
 @pass FBB-04: a shaped recipe of 2 snowballs + 2 ice makes 1 ice ball; `ice_cubes_from_ice_ball` makes 2 neapolitan:ice_cubes; the cow reads `health=8 max=10`; the dispenser holds 3 and no ice ball item lies in front of it
-@fails kubejs/data/frostbittenbackport/kubejs/recipes.js (global.NCH shaped, hammering needs immersiveengineering and neapolitan); IceBallItem, the dispenser behavior in FrostbittenBackport setup
+@fails kubejs/server_scripts/other/frostbitten_backport.js (global.NCH shaped, hammering needs immersiveengineering and neapolitan); IceBallItem, the dispenser behavior in FrostbittenBackport setup
 @absent frostbittenbackport:ice_ball (registered after the last /dumpall)
+@reviewed 2026-12-12
 @from FBB-04
 pace 1
 > gamerule doDaylightCycle false
@@ -407,10 +408,11 @@ reject Unknown or incomplete command|Incorrect argument
 
 ## FBB-09 | Ice crystal: faces out from floor, wall and ceiling, light 4, takes water, drops itself
 @group A
-@commands a stone floor, wall and ceiling; `/cdevtest use` with an ice crystal on each face; `state` reads; a water bucket used on the floor crystal; `break` it
-@pass FBB-09 server part: floor crystal `facing=up`, wall `facing=east`, ceiling `facing=down`; light_block=4 at a crystal; after the bucket `waterlogged=true`; the broken wall crystal drops frostbittenbackport:ice_crystal:1
+@commands a stone floor, wall and ceiling; `/cdevtest use` with an ice crystal on each face; `state` reads; a fourth crystal placed into a water source cell; `break` the wall crystal
+@pass FBB-09 server part: floor crystal `facing=up`, wall `facing=east`, ceiling `facing=down`; light_block=4 at a crystal; a crystal placed into a water source reads `waterlogged=true` (waterloggable, frostbitten_backport.md); the broken wall crystal drops frostbittenbackport:ice_crystal:1
 @fails block/IceCrystalBlock (AmethystClusterBlock), FBBlocks lightLevel; loot_tables/blocks/ice_crystal.json
 @absent frostbittenbackport:ice_crystal (registered after the last /dumpall)
+@reviewed 2026-12-12
 @from FBB-09
 pace 1
 > forceload add 16260 16000 16275 16015
@@ -428,8 +430,11 @@ sleep 3
 expect verb=state pos=16262,-60,16008 state="frostbittenbackport:ice_crystal\[facing=up,waterlogged=false\]" .*light_block=4\b
 expect verb=state pos=16265,-60,16008 state="frostbittenbackport:ice_crystal\[facing=east,waterlogged=false\]"
 expect verb=state pos=16268,-58,16008 state="frostbittenbackport:ice_crystal\[facing=down,waterlogged=false\]"
-# r1206cs5 and r1206cs6: a bot bucket use places nothing, and water beside the crystal did not waterlog it in 100 ticks.
-# Place a second crystal INTO a water source cell instead (the placement state takes the fluid; untested edit, r1206cs6 judge)
+# r1206cs5 and r1206cs6: a bot bucket use placed nothing, and water set beside the crystal did not waterlog it. The second
+# is vanilla, not a product fault: flowing water never enters a SimpleWaterloggedBlock (canPlaceLiquid takes only a
+# source), so only a source placed into the cell, or the crystal placed into a source, waterlogs it. The row now places
+# the crystal into a water source: AmethystClusterBlock.getStateForPlacement sets waterlogged from the cell's fluid
+# (IceCrystalBlock does not override it). Reviewed 2026-12-12 (r1212L).
 > setblock 16270 -60 16008 minecraft:water
 > cdevtest use 16270 -61 16008 held=frostbittenbackport:ice_crystal face=up
 > cdevtest state 16270 -60 16008

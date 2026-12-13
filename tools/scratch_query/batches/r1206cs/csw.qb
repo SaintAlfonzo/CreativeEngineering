@@ -1697,12 +1697,20 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-07 | Seasons: temperate chilly in winter and warm in summer; cold biome cold then comfortable; tropical warm (dry) and hot (wet)
 @group B fresh normal world (plains, taiga, snowy taiga, jungle)
-@commands `cdevtest season` of the four biomes; plains target plus located taiga, snowy taiga, jungle; `season set MID_WINTER` and `MID_SUMMER`; `/elementstemp X 120 Z` at each
-@pass plains `temperate (..., mid_winter) base 32.5` and `mid_summer) base 67.5`; a cold-climate line base 17.5 in winter and 50.0 in summer; jungle `tropical` lines base 67.5 in one season and 82.5 in the other
+@commands `cdevtest season` of the four biomes; plains target plus located taiga, snowy taiga, jungle; `[temperature.season] snowRegion false` and `/cdevreload elements`; `season set MID_WINTER` and `MID_SUMMER`; `/elementstemp X 120 Z` at each; snowRegion back to true
+@pass with the snow line region off: plains `temperate (..., mid_winter) base 32.5` and `mid_summer) base 67.5` (TempParams temperate table, plan 2.3); a cold-climate line base 17.5 in winter and 50.0 in summer; jungle `tropical` lines base 67.5 in one season and 82.5 in the other
 @fails TempParams climate tables, Creative Calendar season types (`cdevtest season` type), SeasonHelper sub-season
 @target minecraft:plains biome
 @from CSW-07
+@reviewed 2026-12-12
 pace 0.5
+# r1212 rewrite: y120 over plains is inside the temperate snow line region (CS-48, plan 9; y48 up to the snow line), where
+# the winter value is lowered so base plus the region offset is regionSnowValue 25 (cold's edge; CSW-81 tests that):
+# r1212w7 printed base 28.0, height -3.0 (25 - (-3)). This row tests the plain season tables, so it turns the region off
+# for its reads (as CSW-17 does) and back on at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 > cdevtest season minecraft:plains,minecraft:taiga,minecraft:snowy_taiga,minecraft:jungle
 > execute positioned {TX} 70 {TZ} run locate biome minecraft:taiga
 waitlog (The nearest minecraft:taiga is at|Could not find a biome of type "minecraft:taiga") 600
@@ -1729,6 +1737,8 @@ sleep 5
 > elementstemp {JU1} 120 {JU3}
 > season set MID_SPRING
 waitlog Set season to Mid Spring 240
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
+> cdevreload elements
 expect \btemperate \(minecraft:plains, mid_winter\) base 32\.5
 expect \btemperate \(minecraft:plains, mid_summer\) base 67\.5
 count \bcold \(\S+, mid_winter\) base 17\.5 >= 1
@@ -1811,19 +1821,67 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-22 | Underground: lush caves 67.5, dripstone caves 32.5 (cave); under plains in spring y32 32.5, y-16 40, y-60 about 86 (depth); fromSurface false puts the line at y48
 @group B fresh normal world (plains, lush caves, dripstone caves)
-@commands plains target, mid spring: `/elementstemp` at y 32, -16, -60; located lush caves and dripstone caves (3D) read at their positions; `qrun.py toml` [temperature.underground] fromSurface false, `/cdevreload elements`, read at y 60; back to true
-@pass `32.5 ...: depth` at y32, `40.0 ...: depth` at y-16, 84 to 88 `: depth` at y-60; lush caves `67.5 warm ...: cave`; dripstone `32.5 chilly ...: cave`; after the reload `underground below y48`
-@fails [temperature.underground] caves / depth curve (dipY, joinY, depthShared), WorldTemperature cave lookup; the depth reads are a cave biome when the plains column has one there (check the biome with `cdevtest state`)
+@commands plains target plus 4 more plains columns located about 1500 blocks N, S, E and W of it, mid spring: `/elementstemp` and `cdevtest state` at y 32, -16, -60 in each; lush caves (located from y -32) and dripstone caves (from y 0) read at their located positions; `qrun.py toml` [temperature.underground] fromSurface false, `/cdevreload elements`, read at y 60; back to true
+@pass plan 2.5: a listed cave biome sets the value, every other position under a temperate surface goes by depth. At least one plains column reads `32.5 ...: depth` at y32, `40.0 ...: depth` at y-16 and 84 to 88 `: depth` at y-60 (shared part, -48 75 to -64 90); the lush caves position `67.5 warm ...: cave` and the dripstone caves position `32.5 chilly ...: cave`, each matched at its own located coordinates; after the reload `underground below y48`
+@fails [temperature.underground] caves / depth curve (dipY, joinY, depthShared), WorldTemperature cave lookup. A depth count of 0 with every `cdevtest state` biome a listed cave (terralith:cave/deep_caves, mantle_caves, ...) is not the depth curve failing: no column of the sample is cave-free at that y (LOOK)
 @target minecraft:plains biome
 @from CSW-22
+@reviewed 2026-12-12
 pace 0.5
+# r1212 rewrite: the target column alone (-416 416 on seed 8675309) is terralith:cave/deep_caves at y32 and -16 and
+# mantle_caves at y-60 (r1212w6 s21 state lines), so the depth curve was never read there; 1.19.2 has no /fillbiome,
+# so the row samples 5 plains columns and needs a depth read at each height in at least one. Lush caves located from
+# y0 came back at y64, above the underground line (read as surface); located from y-32 the samples are y-32, 32, 96.
+# The dripstone check matched the target's deep_caves 32.5 cave lines too: now anchored to the located coordinates
 > season set MID_SPRING
+> execute positioned {TX} 70 {TZ-1500} run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 600
+capture CWA The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {TX} 70 {TZ+1500} run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 600
+capture CWB The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {TX+1500} 70 {TZ} run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 600
+capture CWC The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {TX-1500} 70 {TZ} run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 600
+capture CWD The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {CWA1} {CWA3} {CWA1} {CWA3}
+> forceload add {CWB1} {CWB3} {CWB1} {CWB3}
+> forceload add {CWC1} {CWC3} {CWC1} {CWC3}
+> forceload add {CWD1} {CWD3} {CWD1} {CWD3}
+sleep 5
 > elementstemp {TX} 32 {TZ}
 > elementstemp {TX} -16 {TZ}
 > elementstemp {TX} -60 {TZ}
 > cdevtest state {TX} 32 {TZ}
+> cdevtest state {TX} -16 {TZ}
 > cdevtest state {TX} -60 {TZ}
-> execute positioned {TX} 0 {TZ} run locate biome minecraft:lush_caves
+> elementstemp {CWA1} 32 {CWA3}
+> elementstemp {CWA1} -16 {CWA3}
+> elementstemp {CWA1} -60 {CWA3}
+> cdevtest state {CWA1} 32 {CWA3}
+> cdevtest state {CWA1} -16 {CWA3}
+> cdevtest state {CWA1} -60 {CWA3}
+> elementstemp {CWB1} 32 {CWB3}
+> elementstemp {CWB1} -16 {CWB3}
+> elementstemp {CWB1} -60 {CWB3}
+> cdevtest state {CWB1} 32 {CWB3}
+> cdevtest state {CWB1} -16 {CWB3}
+> cdevtest state {CWB1} -60 {CWB3}
+> elementstemp {CWC1} 32 {CWC3}
+> elementstemp {CWC1} -16 {CWC3}
+> elementstemp {CWC1} -60 {CWC3}
+> cdevtest state {CWC1} 32 {CWC3}
+> cdevtest state {CWC1} -16 {CWC3}
+> cdevtest state {CWC1} -60 {CWC3}
+> elementstemp {CWD1} 32 {CWD3}
+> elementstemp {CWD1} -16 {CWD3}
+> elementstemp {CWD1} -60 {CWD3}
+> cdevtest state {CWD1} 32 {CWD3}
+> cdevtest state {CWD1} -16 {CWD3}
+> cdevtest state {CWD1} -60 {CWD3}
+> execute positioned {TX} -32 {TZ} run locate biome minecraft:lush_caves
 waitlog (The nearest minecraft:lush_caves is at|Could not find a biome of type "minecraft:lush_caves") 600
 capture LC The nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute positioned {TX} 0 {TZ} run locate biome minecraft:dripstone_caves
@@ -1833,19 +1891,25 @@ capture DC The nearest minecraft:dripstone_caves is at \[(-?\d+), (~|-?\d+), (-?
 > forceload add {DC1} {DC3} {DC1} {DC3}
 sleep 5
 > elementstemp {LC1} {LC2} {LC3}
+waitlog World 67\.5 warm \| .* at {LC1} {LC2} {LC3}: cave$ 30
+> cdevtest state {LC1} {LC2} {LC3}
 > elementstemp {DC1} {DC2} {DC3}
+waitlog World 32\.5 chilly \| .* at {DC1} {DC2} {DC3}: cave$ 30
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.underground fromSurface false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > elementstemp {TX} 60 {TZ}
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.underground fromSurface true
 > cdevreload elements
-expect World 32\.5 chilly \| .* at \S+ 32 \S+: depth$
-expect World 40\.0 \w+ \| .* at \S+ -16 \S+: depth$
-expect World 8[4-8]\.\d \w+ \| .* at \S+ -60 \S+: depth$
-expect World 67\.5 warm \| .*: cave$
-expect World 32\.5 chilly \| .*: cave$
+count World 32\.5 chilly \| .* at \S+ 32 \S+: depth$ >= 1
+count World 40\.0 \w+ \| .* at \S+ -16 \S+: depth$ >= 1
+count World 8[4-8]\.\d \w+ \| .* at \S+ -60 \S+: depth$ >= 1
 expect underground below y48$
+look CSW-22: the cdevtest state biome at each depth read; a column whose biome there is not a listed cave reads `: depth` (plan 2.5)
+> forceload remove {CWA1} {CWA3} {CWA1} {CWA3}
+> forceload remove {CWB1} {CWB3} {CWB1} {CWB3}
+> forceload remove {CWC1} {CWC3} {CWC1} {CWC3}
+> forceload remove {CWD1} {CWD3} {CWD1} {CWD3}
 > forceload remove {LC1} {LC3} {LC1} {LC3}
 > forceload remove {DC1} {DC3} {DC1} {DC3}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
@@ -1937,11 +2001,11 @@ look CSW-36: heat block (after CSW36 heat): n bare (about 82.5 or the reading), 
 > forceload remove {TX-8} {TZ-8} {TX+8} {TZ+8}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-43 | Acclimation: 3 in-game days in a desert with a Thermometer -> used to heat (about +10); kept through death; moves back in the snow
+## CSW-43 | Acclimation: 3 in-game days in a desert with a Thermometer -> used to heat (about +6, cap 10); kept through death; moves back in the snow
 @group B fresh normal world (desert, snowy plains)
 @commands desert target, daylight cycle on; bot c43 with `cold_sweat:thermometer` on a pad at y 120; `tickwarp 72000`; ForgeData."creativeelements:acclimation"; `kill c43`, read; tp to the located snowy plains, `tickwarp 24000`, read
-@pass acclimation about +10 (heat) after 3 days; the same value after the death; smaller after a day in the snow (LOOK on the three values). LOOK: the "Acclimation: +10, used to heat" hover and the hot level reading warm (client, CQ-CSW-32b)
-@fails Acclimation.tick (acclimationDays, acclimationMax), BodyTemperature.onClone copy
+@pass acclimation about +6 (heat) after 3 days (target = share 0.5 x distance from the comfort center, capped at 10: ClothingRules.acclimationTarget; 5.98 measured 2026-12-12); the same value after the death; smaller after a day in the snow (LOOK on the three values). LOOK: the "Acclimation: +6, used to heat" hover and the hot level reading warm (client, CQ-CSW-32b)
+@fails Acclimation.tick (acclimationTarget, acclimationDays, acclimationMax), BodyTemperature.onClone copy
 @target minecraft:desert biome
 @from CSW-43
 pace 0.5
@@ -1974,7 +2038,7 @@ sleep 4
 waitlog verb=tickwarp end=done ticks=24000 1800
 > data get entity c43 ForgeData."creativeelements:acclimation"
 count c43 has the following entity data: -?\d+(\.\d+)?d$ >= 3
-look CSW-43: first value about +10 toward heat (sign per Acclimation.java), second equal, third closer to 0
+look CSW-43: first value about +6 toward heat (sign per Acclimation.java), second equal, third closer to 0
 > pbot remove c43
 > forceload remove {TX-4} {TZ-4} {TX+4} {TZ+4}
 > forceload remove {SP1-4} {SP3-4} {SP1+4} {SP3+4}
@@ -2218,14 +2282,18 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
 @@table world
 
-## CSW-54 | Animals and pets in the cold: chicken slowed, parrot hurt, tamed wolf slowed but never hurt, a cow spawned in the snow fine
-@group B fresh normal world (snowy plains)
-@commands (summoned mobs are acclimated to the spawn biome at once, so the pen mobs' acclimation is reset to 0 after the summons: the doc's 'summoned elsewhere') snowy plains target, mid winter midnight; a pen on a stone pad at y 120 with a chicken, a parrot, a cow and a tamed wolf (movement speed 0); a bot nearby; tickwarp 200, ActiveEffects; tickwarp 1200, Health
-@pass chicken and wolf have `minecraft:slowness`; parrot Health below its max after 1200 ticks; wolf Health at max; cow (spawned here) no slowness. LOOK: breeding stop and the moved cow at +2 (not driven: no breed reader)
-@fails MobRules (kinds, ranges, acclimation caps), mob_temperature.csv
+## CSW-54 | Animals and pets in the cold: each mob gets the player level effect for its levels outside its range; a small animal is hurt only at freezing, a pet never
+@group B fresh normal world (snowy plains, frozen peaks)
+@commands (summoned mobs are acclimated to the spawn biome at once, so the pen mobs' acclimation is reset to 0 after the summons: the doc's 'summoned elsewhere') snowy plains target, mid winter midnight, clear; pen 1 on a stone pad at y 120: a chicken, a parrot, a cow (acclimation kept: spawned here) and a tamed wolf (movement speed 0); pen 2 on a pad 6 above the surface of a located frozen peaks: a chicken `c54chick`, a wild parrot `c54wild` and a tamed parrot `c54pet` (both parrots 20 max health so a hurt one lives through the read); a bot at each; tickwarp 200, ActiveEffects and Attributes; tickwarp 1200, Health
+@pass plan 2.8 and CS-74 (row temperature #78): a mob of the animal kind feels its level less the range shift (mob_temperature.csv: chicken temperate, parrot warm, wolf cold, cow temperate), then 1 level of pull toward its range; it gets the player level effect of what is left (2.6: chilly has no Slowness, cold and freezing have it); frost damage only at freezing, never pets or large animals. Snowy plains feels cold (2.3): chicken `creativeelements:chilly` and no `temperature slowness` modifier; parrot `creativeelements:cold` with the `temperature slowness` modifier, Health 6.0 (not hurt at cold); tamed wolf no level effect (comfortable); cow no level effect. Frozen peaks feels freezing (extreme cold): c54chick `creativeelements:cold` with `temperature slowness`; c54wild and c54pet `creativeelements:freezing`; c54wild Health below 20 after 1400 ticks (2 every 10 s), c54pet Health 20.0. LOOK: breeding stop (not driven: no breed reader)
+@fails MobRules.outcome / effective / outside (range shift, animalPull), MobTemperature.pet, LevelEffect slowness, mob_temperature.csv
 @target minecraft:snowy_plains biome
 @from CSW-54
+@reviewed 2026-12-12
 pace 0.5
+# r1212 rewrite: the row expected vanilla minecraft:slowness on the chicken and the wolf and a hurt parrot in the snowy
+# plains; CS-74 (plan 11.4, row temperature #78) replaced the slowed steps with the player level effects, and at cold a
+# warm-range parrot is not hurt. Hurt and pet checks moved to a freezing (frozen peaks) pen, where the plan says they apply
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
 > gamerule doMobSpawning false
@@ -2233,48 +2301,87 @@ pace 0.5
 > season set MID_WINTER
 > time set midnight
 > forceload add {TX-8} {TZ-8} {TX+8} {TZ+8}
+> execute positioned {TX} 70 {TZ} run locate biome minecraft:frozen_peaks
+waitlog (The nearest minecraft:frozen_peaks is at|Could not find a biome of type "minecraft:frozen_peaks") 900
+capture FP The nearest minecraft:frozen_peaks is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {FP1-8} {FP3-8} {FP1+8} {FP3+8}
 sleep 3
+> elementstemp {FP1} 200 {FP3}
+capture FS surface y(-?\d+), underground below
 > fill {TX-6} 120 {TZ-6} {TX+6} 120 {TZ+6} minecraft:stone
 > fill {TX-6} 121 {TZ-6} {TX+6} 124 {TZ+6} minecraft:air
+> fill {FP1-6} {FS+6} {FP3-6} {FP1+6} {FS+6} {FP3+6} minecraft:stone
+> fill {FP1-6} {FS+7} {FP3-6} {FP1+6} {FS+10} {FP3+6} minecraft:air
 > summon minecraft:chicken {TX-4}.5 121 {TZ}.5 {Tags:["c54","c54c"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:parrot {TX-2}.5 121 {TZ}.5 {Tags:["c54","c54p"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
 > summon minecraft:cow {TX}.5 121 {TZ}.5 {Tags:["c54","c54o"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:wolf {TX+2}.5 121 {TZ}.5 {Tags:["c54","c54w"],PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:chicken {FP1-4}.5 {FS+7} {FP3}.5 {Tags:["c54","c54k"],CustomName:'"c54chick"',PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:parrot {FP1}.5 {FS+7} {FP3}.5 {Tags:["c54","c54x"],CustomName:'"c54wild"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
+> summon minecraft:parrot {FP1+4}.5 {FS+7} {FP3}.5 {Tags:["c54","c54t"],CustomName:'"c54pet"',PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
 # r1206cs6: the chicken and parrot were still "No entity was found" 1.5 s after the summons (server 9 s behind): wait longer
 sleep 10
 > data modify entity @e[tag=c54c,limit=1] ForgeData."creativeelements:acclimation" set value 0d
 > data modify entity @e[tag=c54p,limit=1] ForgeData."creativeelements:acclimation" set value 0d
 > data modify entity @e[tag=c54w,limit=1] ForgeData."creativeelements:acclimation" set value 0d
+> data modify entity @e[tag=c54k,limit=1] ForgeData."creativeelements:acclimation" set value 0d
+> data modify entity @e[tag=c54x,limit=1] ForgeData."creativeelements:acclimation" set value 0d
+> data modify entity @e[tag=c54t,limit=1] ForgeData."creativeelements:acclimation" set value 0d
 > pbot spawn c54 {TX}.5 121 {TZ+5}.5 minecraft:overworld creative
+> pbot spawn c54f {FP1}.5 {FS+7} {FP3+5}.5 minecraft:overworld creative
 > cdevtest tickwarp 200
 waitlog verb=tickwarp end=done ticks=200 120
 > data get entity @e[tag=c54c,limit=1] ActiveEffects
+> data get entity @e[tag=c54p,limit=1] ActiveEffects
 > data get entity @e[tag=c54w,limit=1] ActiveEffects
 > data get entity @e[tag=c54o,limit=1] ActiveEffects
+> data get entity @e[tag=c54k,limit=1] ActiveEffects
+> data get entity @e[tag=c54x,limit=1] ActiveEffects
+> data get entity @e[tag=c54t,limit=1] ActiveEffects
+> data get entity @e[tag=c54c,limit=1] Attributes
+> data get entity @e[tag=c54p,limit=1] Attributes
+> data get entity @e[tag=c54k,limit=1] Attributes
 > cdevtest tickwarp 1200
 waitlog verb=tickwarp end=done ticks=1200 600
+> data get entity @e[tag=c54x,limit=1] Health
+> data get entity @e[tag=c54t,limit=1] Health
 > data get entity @e[tag=c54p,limit=1] Health
-> data get entity @e[tag=c54w,limit=1] Health
 > cdevtest entities {TX} 121 {TZ} 8 nbt
-expect Chicken has the following entity data: \[.*"forge:id": "minecraft:slowness"
-expect Wolf has the following entity data: \[.*"forge:id": "minecraft:slowness"
-reject Cow has the following entity data: \[.*"forge:id": "minecraft:slowness"
-expect Parrot has the following entity data: ([0-5]\.\d+|[0-5])f$
-expect Wolf has the following entity data: (8\.0|20\.0)f$
-look CSW-54: the entities nbt lines carry each mob's creativeelements acclimation (ForgeData) for the record
+> cdevtest entities {FP1} {FS+7} {FP3} 8 nbt
+expect Chicken has the following entity data: \[.*"forge:id": "creativeelements:chilly"
+reject Chicken has the following entity data: .*temperature slowness
+expect Parrot has the following entity data: \[.*"forge:id": "creativeelements:cold"
+expect Parrot has the following entity data: .*temperature slowness
+expect Parrot has the following entity data: 6\.0f$
+reject Wolf has the following entity data: \[.*"forge:id": "creativeelements:
+reject Cow has the following entity data: \[.*"forge:id": "creativeelements:
+expect c54chick has the following entity data: \[.*"forge:id": "creativeelements:cold"
+expect c54chick has the following entity data: .*temperature slowness
+expect c54wild has the following entity data: \[.*"forge:id": "creativeelements:freezing"
+expect c54pet has the following entity data: \[.*"forge:id": "creativeelements:freezing"
+expect c54wild has the following entity data: (1[0-9]|[0-9])\.\d+f$
+expect c54pet has the following entity data: 20\.0f$
+look CSW-54: the entities nbt lines carry each mob's creativeelements acclimation (ForgeData, 0 for the reset mobs) for the record
 > kill @e[tag=c54]
 > pbot remove c54
+> pbot remove c54f
 > forceload remove {TX-8} {TZ-8} {TX+8} {TZ+8}
+> forceload remove {FP1-8} {FP3-8} {FP1+8} {FP3+8}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-55 | Water mobs: a tropical fish brought into a frozen ocean is slowed, never damaged; a cod there is fine
+## CSW-55 | Water mobs: a tropical fish brought from a warm ocean into a frozen ocean tank, and a cod there, carries creativeelements:chilly (the cold level, not vanilla slowness), the cod none; never damaged
 @group B fresh normal world (frozen ocean)
 @commands frozen ocean target, mid winter; a stone tank of water at y 120 above it; a cod summoned there; a tropical fish summoned at the ocean target (warm ocean) for its first reading, then teleported into the tank; tickwarp 600; ActiveEffects, Health
-@pass tropical fish has `minecraft:slowness` and Health 3 (max); cod no slowness. LOOK: out of the water they read the air (not driven)
-@fails MobRules water kinds, MobTemperature water reading
+@pass CS-74 (plan 11.4, rows temperature #76, #78): water mobs ignore their water's own (biome) temperature and feel only heated water (none here), owner ruling 2026-12-12: chilly is not slowness, so the tropical fish carries `creativeelements:chilly` (its warm-ocean spawn acclimation against the cold) and no `minecraft:slowness`, the cod carries no `creativeelements:` effect and no slowness; tropical fish Health 3.0 (max). Heated water is CSW-86. LOOK: out of the water they read the air (not driven)
+@fails MobRules water kinds, MobTemperature.reading water home value, MobTemperature.init spawn acclimation of water mobs (MobRules.felt subtracts it from the home value)
 @target minecraft:frozen_ocean biome
 @from CSW-55
+@reviewed 2026-12-12
 pace 0.5
+# r1212 rewrite: the row expected minecraft:slowness from the frozen water; CS-74 has water mobs ignore the biome water
+# (MobTemperature.reading returns the range's home value), and #78 gives level effects, not vanilla slowness. r1212w6
+# read the fish chilly and the cod hot: both fit the spawn acclimation (warm ocean, frozen ocean) still being
+# subtracted from the home value (MobTemperature.init, MobRules.felt), a product finding; this row FAILs until that is fixed
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
 > season set MID_WINTER
@@ -2300,9 +2407,12 @@ waitlog verb=tickwarp end=done ticks=600 300
 > data get entity @e[tag=c55t,limit=1] ActiveEffects
 > data get entity @e[tag=c55c,limit=1] ActiveEffects
 > data get entity @e[tag=c55t,limit=1] Health
-expect Tropical Fish has the following entity data: \[.*"forge:id": "minecraft:slowness"
-reject Cod has the following entity data: \[.*"forge:id": "minecraft:slowness"
+> cdevtest entities {TX} 120 {TZ} 6 nbt
+reject (Tropical Fish|Cod) has the following entity data: \[.*"forge:id": "minecraft:slowness"
+reject Cod has the following entity data: \[.*"forge:id": "creativeelements:\w+"
+expect Tropical Fish has the following entity data: \[.*"forge:id": "creativeelements:chilly"
 expect Tropical Fish has the following entity data: 3\.0f$
+look CSW-55: the entities nbt lines carry each fish's creativeelements acclimation (ForgeData) for the record
 > kill @e[tag=c55]
 > pbot remove c55
 > forceload remove {TX-6} {TZ-6} {TX+6} {TZ+6}

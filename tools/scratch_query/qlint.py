@@ -92,6 +92,11 @@ def _strip_nbt(c):
 
 def _dim(cmd):
 	m = re.search(r"\bexecute\b.*?\bin ([a-z0-9_.-]+:[a-z0-9_/.-]+)", cmd)
+	if m:
+		return m.group(1)
+	# cdevtest verbs take dim=, `pbot spawn NAME X Y Z DIM` a trailing dimension
+	m = re.search(r"\bdim=([a-z0-9_.-]+:[a-z0-9_/.-]+)", cmd) or \
+		re.match(r"pbot\s+spawn\s+\S+\s+\S+\s+\S+\s+\S+\s+([a-z0-9_.-]+:[a-z0-9_/.-]+)\s*$", _run_part(cmd))
 	return m.group(1) if m else "minecraft:overworld"
 
 
@@ -444,6 +449,8 @@ def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=(), p
 				continue
 			if None in boxes.get(dim, []) or row_unloaded:
 				continue
+			if re.match(r"(locate|cwglocate)\b", rc):
+				continue  # a locate origin reads the biome source or structure starts, no loaded chunk needed
 			flat = _strip_nbt(c)
 			for m in re.finditer(rf"(?<![\w~^.-])({NUM})\s+({NUM}|~)\s+({NUM})(?![\w.])", flat):
 				x, z = float(m.group(1)), float(m.group(3))

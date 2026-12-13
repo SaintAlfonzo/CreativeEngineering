@@ -27,7 +27,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 12999 -64 12999 13033 -55 13013 minecraft:air
-> fill 12999 -65 12999 13033 -61 13013 minecraft:stone
+> fill 12999 -64 12999 13033 -61 13013 minecraft:stone
 > setblock 13002 -61 13002 minecraft:netherrack
 > setblock 13002 -60 13002 minecraft:fire
 > summon minecraft:item 13002.5 -59.9 13002.5 {Tags:["w"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:64b}}
@@ -53,7 +53,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13039 -64 12999 13073 -55 13013 minecraft:air
-> fill 13039 -65 12999 13073 -61 13013 minecraft:stone
+> fill 13039 -64 12999 13073 -61 13013 minecraft:stone
 > setblock 13042 -61 13002 minecraft:netherrack
 > setblock 13042 -60 13002 minecraft:fire
 > setblock 13047 -61 13002 minecraft:netherrack
@@ -125,7 +125,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13079 -64 12999 13113 -55 13013 minecraft:air
-> fill 13079 -65 12999 13113 -61 13013 minecraft:stone
+> fill 13079 -64 12999 13113 -61 13013 minecraft:stone
 > setblock 13082 -61 13002 minecraft:netherrack
 > setblock 13082 -60 13002 minecraft:fire
 > setblock 13087 -61 13002 minecraft:netherrack
@@ -193,7 +193,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13119 -64 12999 13153 -55 13013 minecraft:air
-> fill 13119 -65 12999 13153 -61 13013 minecraft:stone
+> fill 13119 -64 12999 13153 -61 13013 minecraft:stone
 > setblock 13122 -61 13002 minecraft:netherrack
 > setblock 13122 -60 13002 minecraft:fire
 > fill 13130 -62 13001 13134 -61 13003 minecraft:lava
@@ -227,7 +227,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13159 -64 12999 13193 -55 13013 minecraft:air
-> fill 13159 -65 12999 13193 -61 13013 minecraft:stone
+> fill 13159 -64 12999 13193 -61 13013 minecraft:stone
 > fill 13162 -62 13001 13168 -61 13005 minecraft:lava
 > summon minecraft:item 13163.5 -59 13003.5 {Tags:["l32"],PickupDelay:32767,Item:{id:"minecraft:glass",Count:1b}}
 > summon minecraft:item 13164.5 -59 13003.5 {Tags:["l32"],PickupDelay:32767,Item:{id:"minecraft:glass_pane",Count:1b}}
@@ -257,7 +257,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13199 -64 12999 13233 -55 13013 minecraft:air
-> fill 13199 -65 12999 13233 -61 13013 minecraft:stone
+> fill 13199 -64 12999 13233 -61 13013 minecraft:stone
 > setblock 13202 -61 13002 minecraft:netherrack
 > setblock 13202 -60 13002 minecraft:fire
 > setblock 13208 -61 13002 minecraft:netherrack
@@ -315,7 +315,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13239 -64 12999 13273 -55 13013 minecraft:air
-> fill 13239 -65 12999 13273 -61 13013 minecraft:stone
+> fill 13239 -64 12999 13273 -61 13013 minecraft:stone
 > setblock 13242 -61 13002 minecraft:netherrack
 > setblock 13242 -60 13002 minecraft:fire
 > setblock 13248 -61 13002 minecraft:netherrack
@@ -345,14 +345,17 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect arg
 @commands summoned items into fire or lava, `cdevtest items` reads
 @pass bot has minecraft:speed at 5 s; an area_effect_cloud at the second fire
 @fails splash and lingering burst in ItemFireBurn
-@reviewed 2026-12-06
+@reviewed 2026-12-12
 @from IP-35
 pace 0.3
 > forceload add 13278 12998 13314 13014
 sleep 2
 > gamerule doFireTick false
 > fill 13279 -64 12999 13313 -55 13013 minecraft:air
-> fill 13279 -65 12999 13313 -61 13013 minecraft:stone
+# REWRITE r1212 (2026-12-12, second fault): the bot did not drift. The floor fill started at y -65, below the world
+# (min y -64), so it failed ("That position is out of this world!") after the air fill had cleared the ground and
+# bedrock down to -64: the bot fell into the void and was read at y 112. Floor from -64; the reject catches a failed fill
+> fill 13279 -64 12999 13313 -61 13013 minecraft:stone
 > setblock 13284 -61 13002 minecraft:netherrack
 > setblock 13284 -60 13002 minecraft:fire
 > setblock 13294 -61 13002 minecraft:netherrack
@@ -375,7 +378,7 @@ expect \[cdevtest\] verb=entities n=[1-9]
 > kill @e[type=minecraft:item,x=13278,y=-66,z=12998,dx=36,dy=12,dz=16]
 > gamerule doFireTick true
 > forceload remove 13278 12998 13314 13014
-reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+reject (\[cdevtest\] .*(done=0|error=)|out of this world|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-IP-36 | Full tool salvage: a new iron pickaxe in fire -> 3 iron ingots (sometimes 1 ash), 10 times
 @group A
@@ -389,7 +392,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13319 -64 12999 13353 -55 13013 minecraft:air
-> fill 13319 -65 12999 13353 -61 13013 minecraft:stone
+> fill 13319 -64 12999 13353 -61 13013 minecraft:stone
 > setblock 13322 -61 13002 minecraft:netherrack
 > setblock 13322 -60 13002 minecraft:fire
 > setblock 13322 -61 13008 minecraft:netherrack
@@ -460,7 +463,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13359 -64 12999 13393 -55 13013 minecraft:air
-> fill 13359 -65 12999 13393 -61 13013 minecraft:stone
+> fill 13359 -64 12999 13393 -61 13013 minecraft:stone
 > setblock 13362 -61 13002 minecraft:netherrack
 > setblock 13362 -60 13002 minecraft:fire
 > setblock 13368 -61 13002 minecraft:netherrack
@@ -503,7 +506,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13399 -64 12999 13433 -55 13013 minecraft:air
-> fill 13399 -65 12999 13433 -61 13013 minecraft:stone
+> fill 13399 -64 12999 13433 -61 13013 minecraft:stone
 > setblock 13402 -61 13002 minecraft:netherrack
 > setblock 13402 -60 13002 minecraft:fire
 > setblock 13408 -61 13002 minecraft:netherrack
@@ -562,7 +565,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13439 -64 12999 13473 -55 13013 minecraft:air
-> fill 13439 -65 12999 13473 -61 13013 minecraft:stone
+> fill 13439 -64 12999 13473 -61 13013 minecraft:stone
 > setblock 13442 -61 13002 minecraft:netherrack
 > setblock 13442 -60 13002 minecraft:fire
 > fill 13448 -62 13001 13454 -61 13003 minecraft:lava
@@ -597,7 +600,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13479 -64 12999 13513 -55 13013 minecraft:air
-> fill 13479 -65 12999 13513 -61 13013 minecraft:stone
+> fill 13479 -64 12999 13513 -61 13013 minecraft:stone
 > setblock 13482 -61 13002 minecraft:netherrack
 > setblock 13482 -60 13002 minecraft:fire
 > fill 13488 -62 13001 13494 -61 13003 minecraft:lava
@@ -640,7 +643,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13519 -64 12999 13553 -55 13013 minecraft:air
-> fill 13519 -65 12999 13553 -61 13013 minecraft:stone
+> fill 13519 -64 12999 13553 -61 13013 minecraft:stone
 > setblock 13522 -61 13002 minecraft:netherrack
 > setblock 13522 -60 13002 minecraft:fire
 > fill 13528 -62 13001 13532 -61 13003 minecraft:lava
@@ -672,7 +675,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13559 -64 12999 13593 -55 13013 minecraft:air
-> fill 13559 -65 12999 13593 -61 13013 minecraft:stone
+> fill 13559 -64 12999 13593 -61 13013 minecraft:stone
 > setblock 13562 -61 13002 minecraft:netherrack
 > setblock 13562 -60 13002 minecraft:fire
 > fill 13568 -64 13001 13580 -61 13003 minecraft:lava
@@ -716,7 +719,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13599 -64 12999 13633 -55 13013 minecraft:air
-> fill 13599 -65 12999 13633 -61 13013 minecraft:stone
+> fill 13599 -64 12999 13633 -61 13013 minecraft:stone
 > setblock 13602 -61 13002 minecraft:netherrack
 > setblock 13602 -60 13002 minecraft:fire
 > setblock 13608 -61 13002 minecraft:netherrack
@@ -756,7 +759,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13639 -64 12999 13673 -55 13013 minecraft:air
-> fill 13639 -65 12999 13673 -61 13013 minecraft:stone
+> fill 13639 -64 12999 13673 -61 13013 minecraft:stone
 > setblock 13642 -60 13002 minecraft:soul_sand
 > setblock 13642 -60 13006 minecraft:soul_sand
 > summon minecraft:item 13642.5 -58 13002.5 {Tags:["lf0"],PickupDelay:32767,Item:{id:"minecraft:oak_leaves",Count:1b}}
@@ -850,7 +853,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13679 -64 12999 13713 -55 13013 minecraft:air
-> fill 13679 -65 12999 13713 -61 13013 minecraft:stone
+> fill 13679 -64 12999 13713 -61 13013 minecraft:stone
 > fill 13681 -63 13001 13710 -62 13001 minecraft:water
 > fill 13681 -63 13005 13710 -62 13005 minecraft:lava
 > fill 13681 -63 13009 13710 -62 13009 minecraft:lava
@@ -918,7 +921,7 @@ pace 0.3
 sleep 2
 > gamerule doFireTick false
 > fill 13719 -64 12999 13753 -55 13013 minecraft:air
-> fill 13719 -65 12999 13753 -61 13013 minecraft:stone
+> fill 13719 -64 12999 13753 -61 13013 minecraft:stone
 # r1212 BF-FIX: the -65 stone floor is out of the world, so the pool had void below it (the size 0 cube fell out of the world, outOfWorld); stone floor at -64, lava from -63
 > fill 13722 -64 13001 13732 -64 13005 minecraft:stone
 > fill 13722 -63 13001 13732 -61 13005 minecraft:lava

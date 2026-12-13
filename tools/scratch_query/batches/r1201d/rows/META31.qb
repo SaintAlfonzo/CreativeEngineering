@@ -68,12 +68,19 @@ restart
 
 ## SQ-META31-03 | caravans
 @group B
-@commands `/locate` `witch_cart_caravan`, `pillager_caravan`, `trader_caravan`
-@pass wagons/carriages/camps together; a swamp witch caravan has a hut; trader caravan has a way sign (ST-309)
-@fails none found in 300 s: rates are 1 per 152/273/193 chunks, widen with test overrides (share 1)
+@commands `/locate` `pillager_caravan`, `trader_caravan` and one overworld `witch_cart_caravan`; then 12 witch cart caravans in a scratch all-swamp dimension and 4 in an all-dark-forest one (locate from points 2000 blocks apart, force-load each start chunk); the hut part read from the `[meta-structures]` lines
+@pass wagons/carriages/camps together; trader caravan has a way sign; of 12 distinct swamp witch caravans at least one logs `1/1 [#creativeworldgen:meta/caravan_witch_huts]`, no dark-forest caravan has a hut (ST-309)
+@fails none found in 300 s: rates are 1 per 152/273/193 chunks, widen with test overrides (share 1); fewer than 12 distinct swamp caravans: a locate failed (HARNESS, not the hut rule); swamp huts rolled but never placed: the hut tag members' biome fits or the water rule (structure_tuning.md 3.31)
 @from batches/r1031/w2_metas_spawns.qb
+@odds 0.35 12
 # 2026-12-02 r1203 bf2: the two caravans are too rare for a 300 s locate: a new world with the soft test override share 1 on its anchor (structure_tuning.md 7.4.8), switched back at the end
-edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/witch_cart_caravan":{"share":1.0},"creativeworldgen:meta/pillager_caravan":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true && sed -i 's/^level-name=.*/level-name=bf2m03/' server.properties
+# 2026-12-12 (r1212 BATCH-FAULT): "a swamp witch caravan has a hut" was judged from the one overworld caravan a locate found ([-19, 217]: hut 0/1,
+# its anchor not in a swamp). meta_structures.json: the hut part has count [0, 1] (MetaStructure Range.pick: uniform, so rolled 1 half the time) and
+# places only where a member of #creativeworldgen:meta/caravan_witch_huts (swamps only, structure_tags.json) fits, so a caravan outside a swamp never
+# has one and one sample shows nothing. Sample instead: scratch dimensions zztest:m31_swamp and zztest:m31_dark_forest (overworld terrain, one biome
+# everywhere) on the fresh world. Per swamp caravan P(hut) = 0.5 x fit; with fit 0.7 or more, P >= 0.35 and 12 caravans all without a hut
+# = 0.65^12 = 0.6 % (0.5^12 = 0.02 % at fit 1). The dark forest caravans are the control: a hut there breaks the swamps-only rule
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/witch_cart_caravan":{"share":1.0},"creativeworldgen:meta/pillager_caravan":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true && mkdir -p kubejs/data/zztest/dimension && for b in swamp dark_forest; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:%s"}}}' "$b" > "kubejs/data/zztest/dimension/m31_$b.json"; done && rm -rf bf2m03b && sed -i 's/^level-name=.*/level-name=bf2m03b/' server.properties
 restart
 expect TEST OVERRIDES ACTIVE
 reject TEST OVERRIDES REFUSED
@@ -92,10 +99,142 @@ waitlog nearest creativeworldgen:meta/trader_caravan is at|type "?creativeworldg
 capture MBC nearest creativeworldgen:meta/trader_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {MBC1-80} {MBC3-80} {MBC1+80} {MBC3+80}
 sleep 90
+# the hut sample: swamp caravans from z -20000 (start chunk z -1350 to -1150), dark forest ones from z 20000 (chunk z 1150 to 1350), so the
+# shell below tells them from each other and from the overworld ones by chunk z; the origin chunk is force-loaded only while the locate is sent
+# (qlint unloaded), the start chunk until the start is built and logged
+> execute in zztest:m31_swamp run forceload add -11000 -20000
+> execute in zztest:m31_swamp positioned -11000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -11000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWA nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWA1} {SWA3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWA1} {SWA3}
+> execute in zztest:m31_swamp run forceload add -9000 -20000
+> execute in zztest:m31_swamp positioned -9000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -9000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWB nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWB1} {SWB3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWB1} {SWB3}
+> execute in zztest:m31_swamp run forceload add -7000 -20000
+> execute in zztest:m31_swamp positioned -7000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -7000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWC nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWC1} {SWC3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWC1} {SWC3}
+> execute in zztest:m31_swamp run forceload add -5000 -20000
+> execute in zztest:m31_swamp positioned -5000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -5000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWD nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWD1} {SWD3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWD1} {SWD3}
+> execute in zztest:m31_swamp run forceload add -3000 -20000
+> execute in zztest:m31_swamp positioned -3000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -3000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWE nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWE1} {SWE3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWE1} {SWE3}
+> execute in zztest:m31_swamp run forceload add -1000 -20000
+> execute in zztest:m31_swamp positioned -1000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -1000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWF nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWF1} {SWF3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWF1} {SWF3}
+> execute in zztest:m31_swamp run forceload add 1000 -20000
+> execute in zztest:m31_swamp positioned 1000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 1000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWG nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWG1} {SWG3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWG1} {SWG3}
+> execute in zztest:m31_swamp run forceload add 3000 -20000
+> execute in zztest:m31_swamp positioned 3000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 3000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWH nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWH1} {SWH3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWH1} {SWH3}
+> execute in zztest:m31_swamp run forceload add 5000 -20000
+> execute in zztest:m31_swamp positioned 5000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 5000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWI nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWI1} {SWI3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWI1} {SWI3}
+> execute in zztest:m31_swamp run forceload add 7000 -20000
+> execute in zztest:m31_swamp positioned 7000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 7000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWJ nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWJ1} {SWJ3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWJ1} {SWJ3}
+> execute in zztest:m31_swamp run forceload add 9000 -20000
+> execute in zztest:m31_swamp positioned 9000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 9000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWK nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWK1} {SWK3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWK1} {SWK3}
+> execute in zztest:m31_swamp run forceload add 11000 -20000
+> execute in zztest:m31_swamp positioned 11000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 11000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWL nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWL1} {SWL3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWL1} {SWL3}
+> execute in zztest:m31_dark_forest run forceload add -3000 20000
+> execute in zztest:m31_dark_forest positioned -3000 80 20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_dark_forest run forceload remove -3000 20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture DFA nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_dark_forest run forceload add {DFA1} {DFA3}
+sleep 15
+> execute in zztest:m31_dark_forest run forceload remove {DFA1} {DFA3}
+> execute in zztest:m31_dark_forest run forceload add -1000 20000
+> execute in zztest:m31_dark_forest positioned -1000 80 20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_dark_forest run forceload remove -1000 20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture DFB nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_dark_forest run forceload add {DFB1} {DFB3}
+sleep 15
+> execute in zztest:m31_dark_forest run forceload remove {DFB1} {DFB3}
+> execute in zztest:m31_dark_forest run forceload add 1000 20000
+> execute in zztest:m31_dark_forest positioned 1000 80 20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_dark_forest run forceload remove 1000 20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture DFC nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_dark_forest run forceload add {DFC1} {DFC3}
+sleep 15
+> execute in zztest:m31_dark_forest run forceload remove {DFC1} {DFC3}
+> execute in zztest:m31_dark_forest run forceload add 3000 20000
+> execute in zztest:m31_dark_forest positioned 3000 80 20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_dark_forest run forceload remove 3000 20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture DFD nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_dark_forest run forceload add {DFD1} {DFD3}
+sleep 15
+> execute in zztest:m31_dark_forest run forceload remove {DFD1} {DFD3}
 expect \[meta-structures\] creativeworldgen:meta/
-count nearest creativeworldgen:meta/(witch_cart_caravan|pillager_caravan|trader_caravan) is at == 3
-look meta lines: wagons / carriages / camps together; the swamp witch caravan has a hut; trader caravan has a way sign (ST-309). Not found in 300 s: rerun this row on a W2 boot with testOverrides (share 1)
-edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && mv -f bf2_sp.bak server.properties
+count nearest creativeworldgen:meta/(witch_cart_caravan|pillager_caravan|trader_caravan) is at == 19
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read(); s=dict(((int(a),int(b)),(int(p),int(w))) for a,b,p,w in re.findall(r'witch_cart_caravan at chunk \[(-?\d+), (-?\d+)\]: .* (\d+)/(\d+) \[#creativeworldgen:meta/caravan_witch_huts\]',t)); sw=[v for k,v in s.items() if k[1]<-1000]; df=[v for k,v in s.items() if k[1]>1000]; f=lambda g: '%d distinct caravans, hut rolled in %d, hut placed in %d' % (len(g),sum(w for p,w in g),sum(p for p,w in g)); print('M31-03 swamp:',f(sw)); print('M31-03 dark forest:',f(df)); ok=len(sw)>=12 and sum(p for p,w in sw)>=1 and len(df)>=1 and sum(p for p,w in df)==0; print('M31-03 hut rule:',ok); sys.exit(0 if ok else 1)"
+look meta lines: wagons / carriages / camps together; trader caravan has a way sign (ST-309); rows/SQ-META31-03.shell.txt: 12 or more distinct swamp caravans, at least one hut placed, hut placed / hut rolled near 1 (lower = huts often do not fit in swamps: note it), no hut in the dark forest
+edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && rm -f kubejs/data/zztest/dimension/m31_swamp.json kubejs/data/zztest/dimension/m31_dark_forest.json && mv -f bf2_sp.bak server.properties
 restart
 
 ## SQ-META31-04 | meteorite strikes

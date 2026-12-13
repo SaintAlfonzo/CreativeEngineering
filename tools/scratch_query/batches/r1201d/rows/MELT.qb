@@ -7,7 +7,7 @@
 @@family server/player/gameplay
 @@feature melting
 @@date 2026-11-14
-@@jars creativebrewing creativecommon creativecompat creativedelight powergrid
+@@jars creativebrewing creativecommon creativecompat creativeelements creativedelight powergrid
 @@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_bugfix_1114.md
 @@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/MovedKeys.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/FallingLayers.java kubejs/data/creativeelements/kubejs/tags/melting_tags.js kubejs/data/creativecompat/kubejs/_compat_core.js development/creativeDelight/members/salt development/creativeDelight/members/createsalt development/creativeDelight/members/vintage development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/salt kubejs/data/creativedelight/kubejs/salt development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SereneSeasonsMeltThrottleMixin.java tools/melting_test development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
@@ -15,8 +15,9 @@
 @@text Creative Common 1.2.0 of 2026-11-14 (installed), with Creative Delight rebuilt so its salt member no longer melts by
 @@text block tick. Group A superflat unless noted; `gamerule randomTickSpeed 1000` for every melt row (`-04` counts steps, so
 @@text note the speed), back to 3 for SQ-MELT-P1. Each case gets its own spot at least 12 blocks from the others; probe the
-@@text end state with `execute if block`. Config keys are in `config/creativecompat-common.toml` `[melting]` (added by Forge
-@@text on the first boot; `grep` before a `qrun.py toml` edit).
+@@text end state with `execute if block`. Config keys are in `config/creativeelements-common.toml` `[melting]` (Creative
+@@text Elements since the 2026-12-06 split; before it Compat's toml; added by Forge on the first boot; `grep` before a
+@@text `qrun.py toml` edit).
 @@text
 @@table
 ## SQ-MELT-01 | salt melts snow block / powder snow / layer to air and stays (cell A); salt melts touching ice to a water source, then dissolves (cell B)
@@ -333,7 +334,7 @@ reject \[cdevtest\] .*done=0
 ## SQ-MELT-06 | part 1 (switch off): torch, soul torch, lantern, sconce, copper lantern, glowstone melt at 3, not 4; sea lantern, redstone torch, jelly torch, unlit brazier nothing
 @family server/jarsets/gameplay
 @group A
-@commands Ice at distance 3 and at distance 4 from each of: `torch`, `soul_torch`, `lantern`, `supplementaries:sconce`, `everythingcopper:copper_lantern`, `glowstone`; ice touching each of `sea_lantern`, `redstone_torch`, `upgrade_aquatic:blue_jelly_torch`; ice 1 from `decorative_blocks:brazier[lit=false]`; wait 90 s. Then `qrun.py toml creativecompat-common.toml melting vanillaLightMelting true`, restart, ice touching a sea lantern again, wait 90 s
+@commands Ice at distance 3 and at distance 4 from each of: `torch`, `soul_torch`, `lantern`, `supplementaries:sconce`, `everythingcopper:copper_lantern`, `glowstone`; ice touching each of `sea_lantern`, `redstone_torch`, `upgrade_aquatic:blue_jelly_torch`; ice 1 from `decorative_blocks:brazier[lit=false]`; wait 90 s. Then `qrun.py toml creativeelements-common.toml melting vanillaLightMelting true`, restart, ice touching a sea lantern again, wait 90 s
 @pass distance 3 melted, 4 not, for all six; sea lantern, redstone torch, jelly torch and unlit brazier ice unchanged; with the switch on the sea-lantern ice melts
 @fails a modded id missing from the tag: `melting_tags.js` globs / `has()`; sea lantern melting with the switch off: `VanillaLightMeltMixin` not applied (grep `latest.log` for the mixin)
 @from batches/r1115/p3_a1.qb
@@ -478,7 +479,8 @@ expect SQ-MELT-06-redstonetorch_ice1_ice$
 expect SQ-MELT-06-jellytorch_ice1_ice$
 expect SQ-MELT-06-brazierunlit_ice1_ice$
 # part 2 (r1118 R4 A2): vanillaLightMelting true needs a boot: edit and restart in the row, then a sea lantern case again
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting vanillaLightMelting true
+# rewrite 2026-12-12 (r1212 batch faults): [melting] moved to creativeelements-common.toml in the 2026-12-06 split
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting vanillaLightMelting true
 restart
 > forceload add 1984 1984 2143 2143
 > gamerule randomTickSpeed 3
@@ -495,7 +497,7 @@ sleep 120
 > execute unless block 2091 -61 2120 minecraft:ice run say SQ-MELT-06-sealantern_on_melted
 expect SQ-MELT-06-sealantern_on_melted$
 # back to the default for the later rows
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting vanillaLightMelting false
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting vanillaLightMelting false
 restart
 
 ## SQ-MELT-07 | sealed dark room: magma 3 blocks from ice melts it (source-driven)
@@ -884,7 +886,9 @@ sleep 600
 capture MS2 Overall: Mean tick time: ([\d.]+) ms
 > fill 2300 -60 2200 2363 -53 2263 minecraft:air
 > fill 2300 -52 2200 2363 -45 2263 minecraft:air
-shell cp config/creativecompat-common.toml .meltp1b_compat.toml; python3 -c "import re;p='config/creativecompat-common.toml';s=open(p).read();i=s.index('[melting]');j=s.index('enabled',i);s=s[:j]+re.sub(r'enabled\s*=\s*true','enabled = false',s[j:],count=1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
+# rewrite 2026-12-12 (r1212 batch faults): [melting] moved to creativeelements-common.toml in the 2026-12-06 split; the
+# in-place save and the restore name that file (its first `enabled` after [melting] is the melting master switch)
+shell cp config/creativeelements-common.toml .meltp1b_elements.toml; python3 -c "import re;p='config/creativeelements-common.toml';s=open(p).read();i=s.index('[melting]');j=s.index('enabled',i);s=s[:j]+re.sub(r'enabled\s*=\s*true','enabled = false',s[j:],count=1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
 sleep 8
 > setblock 2210 -60 2210 salt:salt_block
 > setblock 2211 -60 2210 minecraft:ice
@@ -892,7 +896,7 @@ sleep 8
 waitlog verb=randomtick done= 60
 > cdevtest state 2211 -60 2210
 expect verb=state pos=2211,-60,2210 state=minecraft:ice
-shell cp .meltp1b_compat.toml config/creativecompat-common.toml
+shell cp .meltp1b_elements.toml config/creativeelements-common.toml
 sleep 8
 > setblock 2210 -60 2210 minecraft:air
 > setblock 2211 -60 2210 minecraft:air
@@ -905,7 +909,7 @@ look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `Fo
 @@family server/blocks/gameplay
 @@feature melting
 @@date 2026-11-17
-@@jars creativecompat
+@@jars creativecompat creativeelements
 @@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md
 @@text
 @@text Queued for a later perf run (owner, 2026-11-17: G8 "the perf comparison of G7.1 is queued for a later run"). Method: `tools/perf` session with JFR and the perfBot players (memory `perf-suite-bot-players`). Only the built method exists in code; (a) and (b) are approximated by config, as noted in the row.
@@ -1056,8 +1060,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @@family server/player/gameplay
 @@feature melting
 @@date 2026-11-17
-@@jars creativecompat
-@@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@@jars creativecompat creativeelements
+@@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting kubejs/data/creativeelements/kubejs/tags/melting_tags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/MovedKeys.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/FallingLayers.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BiomeMeltMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/EndFireMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/MeltingBlockStateMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/RareIceLightMeltMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/RareIceNoInsertMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/VanillaLightMeltMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmFallingSnowMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmGameruleDefaultsMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmGrassSpreadMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHooksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookOptionsMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookSaveMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmRenderMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmSnowCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmSnowPlaceLookMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmUseMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmWorldTickMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwSnowMeltSrmMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java development/creativeCalendar/src/main/resources/creativecalendar.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/SaltLayerRandomTickMixin.java development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
@@ -1212,7 +1216,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @commands In the Nether on netherrack, far from lava (16+ blocks, no lava above or below): `setblock` `minecraft:packed_ice`, `immersive_weathering:cryosol`, `minecraft:ice`, `minecraft:blue_ice`, `immersive_weathering:permafrost`; a second `minecraft:blue_ice` with a lava source touching it. Probe every 20 s for 5 minutes
 @pass ice -> air within about 1 minute (melt tick every 15 to 25 ticks, chance 0.4); packed ice -> ice -> air, cryosol -> dirt, each step within about 1 minute (chance 0.4 per tick, the slow tier too, owner 2026-11-17); the lone blue ice and permafrost unchanged; the blue ice touching lava -> packed ice (then melts on as packed ice)
 @fails nothing melts: `onPlaced` hot path (packed ice has no random tick, it needs the placement schedule) or `hotMeltTickInterval 0`; lone blue ice melts: lava_only flag skipped in `isHot`
-@reviewed 2026-11-26
+@reviewed 2026-12-12
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; Nether platform at the roof as SQ-MELT-05; the hot path needs no random tick
 > execute in minecraft:the_nether run forceload add 0 0 47 31
 > gamerule doFireTick false
@@ -1236,8 +1240,13 @@ pace 0.2
 > execute in minecraft:the_nether run setblock 26 129 4 minecraft:stone
 pace 2
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
-# r1212s judge (BF-FIX): blue ice has no placement schedule (lava_only, not hot), only random ticks; at speed 3 the chance of a missed melt over 2400 ticks is about 50 %, so force random ticks on the blue-ice-beside-lava cell as MELT-17 does
-> execute in minecraft:the_nether run cdevtest randomtick 24 129 4 24 129 4 500
+# r1212s judge (BF-FIX): blue ice has no placement schedule (lava_only, not hot); its melt comes from a source's tick
+# rewrite 2026-12-12 (r1212sr: block_ticks=0 changed=0): blue ice never random ticks; the lava source's own random tick
+# (Melting.onRandomTick -> sourceTick, touch reach 1 for lava_only, MeltingBlockStateMixin on BlockStateBase.randomTick)
+# schedules the melt tick on the blue ice, which then melts by chance and re-arms itself while the lava touches it
+# (onScheduledTick). At speed 3 a lava cell gets about 1.8 random ticks in 2400 ticks (none: about 1 in 6), so drive the
+# lava cell's random tick; the box covers both cells (only the lava ticks)
+> execute in minecraft:the_nether run cdevtest randomtick 24 129 4 25 129 4 20
 waitlog \[cdevtest\] verb=randomtick .*done=1 60
 > cdevtest tickwarp 2400
 waitlog verb=tickwarp end=done 600
@@ -1984,55 +1993,66 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @@family server/jarsets/gameplay
 @@feature melting
 @@date 2026-11-24
-@@jars creativecommon creativecompat creativedelight
-@@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@@jars creativecommon creativecompat creativeelements creativedelight
+@@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_wave2_publish.md feature_writeup/agent_notes/creative-elements-split.md development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting/Melting.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/MovedKeys.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ConfigRename.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting kubejs/data/creativeelements/kubejs/tags/melting_tags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/MovedKeys.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/FallingLayers.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BiomeMeltMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/EndFireMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/MeltingBlockStateMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/RareIceLightMeltMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/RareIceNoInsertMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/VanillaLightMeltMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmFallingSnowMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmGameruleDefaultsMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmGrassSpreadMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHooksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookOptionsMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookSaveMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmRenderMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmSnowCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmSnowPlaceLookMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmUseMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmWorldTickMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwSnowMeltSrmMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java development/creativeCalendar/src/main/resources/creativecalendar.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/SaltLayerRandomTickMixin.java development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java
-@@text Creative Common and Creative Compat built 2026-11-24 (wave 2 carve). `[melting]` now lives in `config/creativecompat-common.toml`; tags are `#creativecompat:melting/*`; Compat's `MovedKeys` copies an old `[melting]` from `creativecommon-common.toml` at construction. Fixtures: `tools/scratch_query/fixtures/wave2_carry/`. Group A superflat.
+@@text Creative Common and Creative Compat built 2026-11-24 (wave 2 carve); since the 2026-12-06 split `[melting]` lives in `config/creativeelements-common.toml` (it was in `creativecompat-common.toml` from 2026-11-24); tags stay `#creativecompat:melting/*`. Compat no longer carries anything; Elements' `MovedKeys` (at construction, before its config registers) copies `[melting]` (and the other moved sections) from `creativecompat-common.toml`, then from `creativecommon-common.toml`, into the Elements file when that file lacks them (`ConfigRename.carrySections` for a new file, `mergeSections` for an existing one). SQ-MELT-21 / -22 test those two paths. Fixtures: `tools/scratch_query/fixtures/wave2_carry/`. Group A superflat.
 @@table
-## SQ-MELT-21 | carry-over, merge: old Common [melting] copied into an existing Compat toml without [melting]
+## SQ-MELT-21 | carry-over, merge: an old Compat [melting] copied into an existing Elements toml without [melting]
 @group A (full pack, fixture tomls)
-@commands before boot put `old_creativecommon-common.toml` (saltRange 2, endNoFire false) as `config/creativecommon-common.toml` and `compat_without_melting.toml` as `config/creativecompat-common.toml`; boot; read both files and the log
-@pass `config/creativecompat-common.toml` `[melting]` has saltRange = 2 and endNoFire = false; `config/creativecommon-common.toml` has no `[melting]` after the boot; latest.log has `[swaps] config sections [melting] merged`; no WARN naming `[melting]`; no `Missing`, `missing registry` or `unknown` line naming `creativecommon:glass_shards` or `creativecommon:melting`
-@fails `MovedKeys.mergeSections` in Compat (runs before the config registers); Common still declaring `[melting]` (should have dropped it); a loot modifier id left in a saved list
+@commands before boot: add a `[melting]` table (saltRange 2, endNoFire false) to `config/creativecompat-common.toml` and drop `[melting]` from `config/creativeelements-common.toml`; boot; read both files and the log
+@pass `config/creativeelements-common.toml` `[melting]` has saltRange = 2 and endNoFire = false (the other keys back at their defaults); `config/creativecompat-common.toml` has no `[melting]` after the boot (Compat's spec drops it); latest.log has `[swaps] config sections [melting] merged from creativecompat-common.toml into creativeelements-common.toml`, no `carried over` line for it, no WARN naming `[melting]`; no `Missing` / `unknown` line naming `creativecommon:glass_shards` or `creativecommon:melting`
+@fails `MovedKeys.carryOver` in Elements (runs in the constructor before its config registers), `ConfigRename.mergeSections`; Compat still declaring `[melting]` (should have dropped it)
 @modset none
-@reviewed 2026-11-25
-# r1124gate (2026-11-24, runner-4): self-contained; the pack copies are kept as *.melt21bak and put back at the end
-# (Common's config watcher reloads them on the running server). Fixtures: tools/scratch_query/fixtures/wave2_carry/.
-edit cp config/creativecommon-common.toml config/creativecommon-common.toml.melt21bak; cp config/creativecompat-common.toml config/creativecompat-common.toml.melt21bak; cp "$INST/tools/scratch_query/fixtures/wave2_carry/old_creativecommon-common.toml" config/creativecommon-common.toml && cp "$INST/tools/scratch_query/fixtures/wave2_carry/compat_without_melting.toml" config/creativecompat-common.toml && ! grep -qE "^[[:space:]]*\[melting" config/creativecompat-common.toml
+@reviewed 2026-12-12
+@jars creativecommon creativecompat creativeelements
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/MovedKeys.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/CreativeElements.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ConfigRename.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java#MeltingConfig,saltRange,endNoFire
+# rewrite 2026-12-12 (r1212 batch faults): since the 2026-12-06 split Compat has no MovedKeys and no [melting]; Elements'
+# MovedKeys carries [melting] from Compat's toml first, then from Common's (agent_notes/creative-elements-split.md). This
+# row is the merge path from Compat: the old Compat [melting] is written in place by the edit (no fixture file needed),
+# Common's toml keeps no [melting]. The pack copies are kept as *.melt21bak and put back at the end (Common's watcher
+# reloads them on the running server).
+edit cp config/creativecommon-common.toml config/creativecommon-common.toml.melt21bak; cp config/creativecompat-common.toml config/creativecompat-common.toml.melt21bak; cp config/creativeelements-common.toml config/creativeelements-common.toml.melt21bak; python3 -c "import re;p='config/creativeelements-common.toml';s=open(p).read();s=re.sub(r'(?ms)^[ \t]*\[melting(\.[^\]]*)?\][^\n]*\n.*?(?=^[ \t]*\[(?!melting[\].])|\Z)','',s);open(p,'w').write(s)" && printf '\n[melting]\n\tsaltRange = 2\n\tendNoFire = false\n' >> config/creativecompat-common.toml && ! grep -qE "^[[:space:]]*\[melting" config/creativeelements-common.toml && ! grep -qE "^[[:space:]]*\[melting" config/creativecommon-common.toml
 restart
-bootexpect \[swaps\] config sections \[melting\] merged from creativecommon-common\.toml into creativecompat-common\.toml
+bootexpect \[swaps\] config sections \[melting\] merged from creativecompat-common\.toml into creativeelements-common\.toml
 bootreject \[swaps\] config sections \[melting\] carried over
-bootreject still has sections that moved|could not (merge|carry) config sections
+bootreject \[swaps\] config sections \[melting\] merged from creativecommon-common
+bootreject could not (merge|carry) config sections
 bootreject WARN\].*\[melting\]
 bootreject ^(?=.*([Mm]issing|[Uu]nknown)).*creativecommon:(glass_shards|melting)
-shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -E "^[[:space:]]*(saltRange|fireRange|meltChance|endNoFire|enabled) ="
-shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*saltRange = 2[[:space:]]*$"
-shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*endNoFire = false[[:space:]]*$"
-shell ! grep -nE "^[[:space:]]*\[melting" config/creativecommon-common.toml
-shell cp config/creativecompat-common.toml config/creativecompat-common.toml.melt21 && cp config/creativecommon-common.toml config/creativecommon-common.toml.melt21 && cp config/creativecommon-common.toml.melt21bak config/creativecommon-common.toml && cp config/creativecompat-common.toml.melt21bak config/creativecompat-common.toml
-look merged line names [melting]; the Compat [melting] keys printed show saltRange = 2, endNoFire = false (the carried files are kept as *.melt21)
-## SQ-MELT-22 | carry-over, new file: no Compat toml, Common's [melting] carried whole
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativeelements-common.toml | grep -E "^[[:space:]]*(saltRange|fireRange|meltChance|endNoFire|enabled) ="
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativeelements-common.toml | grep -qE "^[[:space:]]*saltRange = 2[[:space:]]*$"
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativeelements-common.toml | grep -qE "^[[:space:]]*endNoFire = false[[:space:]]*$"
+shell ! grep -nE "^[[:space:]]*\[melting" config/creativecompat-common.toml
+shell cp config/creativeelements-common.toml config/creativeelements-common.toml.melt21 && cp config/creativecompat-common.toml config/creativecompat-common.toml.melt21 && cp config/creativecommon-common.toml.melt21bak config/creativecommon-common.toml && cp config/creativecompat-common.toml.melt21bak config/creativecompat-common.toml && cp config/creativeelements-common.toml.melt21bak config/creativeelements-common.toml
+look merged line names [melting] and Compat as the source; the Elements [melting] keys printed show saltRange = 2, endNoFire = false (the carried files are kept as *.melt21)
+## SQ-MELT-22 | carry-over, new file: no Elements toml, an old Common [melting] carried whole into a new one
 @group A (full pack, fixture tomls)
-@commands as SQ-MELT-21 but only `old_creativecommon-common.toml` is put in `config/` (no `creativecompat-common.toml`)
-@pass Compat's new toml has `[melting]` with saltRange = 2 and endNoFire = false; Common's file has no `[melting]`; latest.log has `[swaps] config sections [melting] carried over`; no `Missing` / `missing registry` line naming `creativecommon:glass_shards`
-@fails `MovedKeys.carrySections` (new-file path)
+@commands before boot put `old_creativecommon-common.toml` (saltRange 2, endNoFire false) as `config/creativecommon-common.toml` and remove `config/creativeelements-common.toml` and `config/creativecompat-common.toml` (Compat's toml holds `[mixins]`, a moved section, which Elements would carry first and so take the merge path); boot; read the files and the log
+@pass Elements' new toml has `[melting]` with saltRange = 2 and endNoFire = false; Common's file has no `[melting]`; latest.log has `[swaps] config sections [melting] carried over from creativecommon-common.toml to creativeelements-common.toml` and no `merged` line for it; no `Missing` / `unknown` line naming `creativecommon:glass_shards`
+@fails `MovedKeys.carryOver` in Elements, `ConfigRename.carrySections` (new-file path)
 @modset none
-@reviewed 2026-11-25
-# r1124gate (2026-11-24, runner-4): as SQ-MELT-21, Compat's toml removed before the boot (backups *.melt22bak)
-edit cp config/creativecommon-common.toml config/creativecommon-common.toml.melt22bak; cp config/creativecompat-common.toml config/creativecompat-common.toml.melt22bak; cp "$INST/tools/scratch_query/fixtures/wave2_carry/old_creativecommon-common.toml" config/creativecommon-common.toml && rm -f config/creativecompat-common.toml
+@reviewed 2026-12-12
+@jars creativecommon creativecompat creativeelements
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/MovedKeys.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/CreativeElements.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ConfigRename.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java#MeltingConfig,saltRange,endNoFire
+# rewrite 2026-12-12 (r1212 batch faults): the Common -> Compat carry is gone (Compat has no MovedKeys since the
+# 2026-12-06 split); Elements' MovedKeys carries Common's [melting] when neither Elements' toml nor a Compat section
+# feeds it first. Backups *.melt22bak (Compat's and Elements' tomls removed before the boot, both written fresh by it).
+edit cp config/creativecommon-common.toml config/creativecommon-common.toml.melt22bak; cp config/creativecompat-common.toml config/creativecompat-common.toml.melt22bak; cp config/creativeelements-common.toml config/creativeelements-common.toml.melt22bak; cp "$INST/tools/scratch_query/fixtures/wave2_carry/old_creativecommon-common.toml" config/creativecommon-common.toml && rm -f config/creativecompat-common.toml config/creativeelements-common.toml
 restart
-bootexpect \[swaps\] config sections \[melting\] carried over from creativecommon-common\.toml to creativecompat-common\.toml
-bootreject \[swaps\] config sections \[melting\] merged
-bootreject still has sections that moved|could not (merge|carry) config sections
+bootexpect \[swaps\] config sections \[melting\] carried over from creativecommon-common\.toml to creativeelements-common\.toml
+bootreject \[swaps\] config sections \S+ merged from creativecommon-common
+bootreject \[swaps\] config sections .* from creativecompat-common
+bootreject could not (merge|carry) config sections
 bootreject ^(?=.*([Mm]issing|[Uu]nknown)).*creativecommon:glass_shards
-shell test -f config/creativecompat-common.toml && echo COMPAT-TOML-CREATED
-shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -E "^[[:space:]]*(saltRange|fireRange|meltChance|endNoFire|enabled) ="
-shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*saltRange = 2[[:space:]]*$"
-shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*endNoFire = false[[:space:]]*$"
+shell test -f config/creativeelements-common.toml && echo ELEMENTS-TOML-CREATED
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativeelements-common.toml | grep -E "^[[:space:]]*(saltRange|fireRange|meltChance|endNoFire|enabled) ="
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativeelements-common.toml | grep -qE "^[[:space:]]*saltRange = 2[[:space:]]*$"
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativeelements-common.toml | grep -qE "^[[:space:]]*endNoFire = false[[:space:]]*$"
 shell ! grep -nE "^[[:space:]]*\[melting" config/creativecommon-common.toml
-shell cp config/creativecompat-common.toml config/creativecompat-common.toml.melt22 && cp config/creativecommon-common.toml config/creativecommon-common.toml.melt22 && cp config/creativecommon-common.toml.melt22bak config/creativecommon-common.toml && cp config/creativecompat-common.toml.melt22bak config/creativecompat-common.toml
-look carried-over line names [melting]; COMPAT-TOML-CREATED; the printed Compat [melting] keys show saltRange = 2, endNoFire = false
+shell cp config/creativeelements-common.toml config/creativeelements-common.toml.melt22 && cp config/creativecommon-common.toml config/creativecommon-common.toml.melt22 && cp config/creativecommon-common.toml.melt22bak config/creativecommon-common.toml && cp config/creativecompat-common.toml.melt22bak config/creativecompat-common.toml && cp config/creativeelements-common.toml.melt22bak config/creativeelements-common.toml
+look carried-over line names [melting] and Common as the source; ELEMENTS-TOML-CREATED; the printed Elements [melting] keys show saltRange = 2, endNoFire = false (the carried files are kept as *.melt22)
 ## SQ-MELT-23 | melting still works under the new tag namespace
 @group A
 @commands block tag dumps `/cdevtest tag block creativecompat:melting/salt`, `/fire`, `/saltable`, `/meltable` and the biome tag `/cdevtest tag biome creativecompat:melting/hot` (a biome tag, not a block tag); salt block beside ice and snow with `gamerule randomTickSpeed 3`; grep latest.log for `[melting] tags:`
@@ -2102,21 +2122,23 @@ expect SQ-MELT-23-molten_snow2_air$
 expect SQ-MELT-23-molten_ice3_water$
 > forceload remove 2400 2000 2431 2031
 look tag counts match the pre-move dump (salt 40, fire 123, saltable 44, meltable 35); the old creativecommon tags are empty; salt and Molten Nether Bricks melt as SQ-MELT-01 / -02 (the bootexpect counts may move when a mod adds members: compare with the r1124 boot line)
-## SQ-MELT-24 | End refuses fire with Compat's EndFireMixin (enable key `[mixins] endFire`) and `[melting] endNoFire`
+## SQ-MELT-24 | End refuses fire with Elements' EndFireMixin (enable key `[mixins] endFire`) and `[melting] endNoFire`
 @family server/end/jarsets
 @group A
-@commands in the End place a torch-lit fire block (`setblock ~ ~ ~ minecraft:fire`) and flint-and-steel it with a bot; then `qrun.py toml config/creativecompat-common.toml melting endNoFire false` and repeat
+@commands in the End place a torch-lit fire block (`setblock ~ ~ ~ minecraft:fire`) and flint-and-steel it with a bot; then `qrun.py toml config/creativeelements-common.toml melting endNoFire false` and repeat
 @pass endNoFire true: no fire in the End and no sound; false: fire is placed; latest.log has no `EndFireMixin` apply error
-@fails `EndFireMixin` is in Compat's `mixin/`, listed in `MixinSwitches` as `EndFireMixin` (toml key `[mixins] endFire`, `MixinSwitches.key`: the name without `Mixin`, first letter lower case); a false `endFire` skips it; `Melting.onScheduledTick` removal of fire already there
-@reviewed 2026-11-25
+@fails `EndFireMixin` is in Elements' `mixin/` (moved from Compat in the 2026-12-06 split), listed in `ElementsMixinSwitches` as `EndFireMixin` (toml key `[mixins] endFire` in `creativeelements-common.toml`, `ElementsMixinSwitches.key`: the name without `Mixin`, first letter lower case); a false `endFire` skips it; `Melting.onScheduledTick` removal of fire already there
+@reviewed 2026-12-12
 @modset none
 # r1124gate (2026-11-24, runner-4): End void spot x 200 to 215, z 200 to 215, y 64 (clear of the main island); the
 # setblock refusal reads "Could not set the block"; cdevtest use = a fake player of the End with flint and steel.
 # endNoFire is set by a restart each way so the row does not depend on SQ-MELT-21/-22's carried values.
+# rewrite 2026-12-12 (r1212 batch faults): [melting] moved to creativeelements-common.toml in the 2026-12-06 split
+# (agent_notes/creative-elements-split.md); every endNoFire edit and the readback name that file.
 > forceload add 198 198 214 214
 sleep 2
 bootreject (?i)^(?=.*EndFireMixin).*(apply failed|InvalidInjection|exception|could not)
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire true
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting endNoFire true
 restart
 > execute in minecraft:the_end run forceload add 200 200 215 215
 sleep 5
@@ -2134,9 +2156,9 @@ expect SQ-MELT-24-on_setblock_refused$
 expect SQ-MELT-24-on_flint_refused$
 expect SQ-MELT-24-on_soulfire_kept$
 > execute in minecraft:the_end run forceload remove 200 200 215 215
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire false
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting endNoFire false
 restart
-shell grep -nE "^[[:space:]]*endNoFire = false" config/creativecompat-common.toml
+shell grep -nE "^[[:space:]]*endNoFire = false" config/creativeelements-common.toml
 > execute in minecraft:the_end run forceload add 200 200 215 215
 sleep 5
 > execute in minecraft:the_end run gamerule doFireTick false
@@ -2149,7 +2171,7 @@ expect SQ-MELT-24-off_setblock_fire$
 expect SQ-MELT-24-off_flint_fire$
 > execute in minecraft:the_end run fill 200 64 200 215 64 215 minecraft:air
 > execute in minecraft:the_end run forceload remove 200 200 215 215
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire true
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml melting endNoFire true
 restart
 look endNoFire true: setblock refused, flint and steel placed nothing, soul fire kept; false: both fires placed; sound by hand only (not judged here)
 ## CQ-MELT-02 | Saltable tooltip under the Compat lang key

@@ -95,7 +95,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @pass NP-11 is an observation for the owner: LOOK whether portal blocks form (count) and, if they do, where a walk through leads (the bot's dimension after it)
 @fails DarkFireBlock's dimension check (F2: the Overworld and the Nether only, or any dimension)
 @owner true
-@reviewed 2026-12-04
+@reviewed 2026-12-12
 @from NP-11
 pace 0.5
 > execute in minecraft:the_end run forceload add 300 300 331 331
@@ -104,15 +104,15 @@ sleep 5
 > execute in minecraft:the_end run fill 300 75 300 331 85 331 minecraft:air
 > execute in minecraft:the_end run fill 310 75 310 313 79 310 minecraft:obsidian
 > execute in minecraft:the_end run fill 311 76 310 312 78 310 minecraft:air
-> pbot spawn np11 311.5 75 313.5 minecraft:the_end survival
+> execute in minecraft:the_end run pbot spawn np11 311.5 75 313.5 minecraft:the_end survival
 sleep 5
 > clear np11
 > effect clear np11
-> cdevtest use 311 75 310 as=np11 held=creativemagic:flint_and_terrasteel face=up dim=minecraft:the_end
+> execute in minecraft:the_end run cdevtest use 311 75 310 as=np11 held=creativemagic:flint_and_terrasteel face=up dim=minecraft:the_end
 sleep 25
-> cdevtest count 310 75 310 313 79 310 imm_ptl_core:nether_portal_block dim=minecraft:the_end
-> cdevtest count 310 75 310 313 79 310 creativemagic:dark_fire dim=minecraft:the_end
-> tp np11 311.5 76 312.5 180 0
+> execute in minecraft:the_end run cdevtest count 310 75 310 313 79 310 imm_ptl_core:nether_portal_block dim=minecraft:the_end
+> execute in minecraft:the_end run cdevtest count 310 75 310 313 79 310 creativemagic:dark_fire dim=minecraft:the_end
+> execute in minecraft:the_end run tp np11 311.5 76 312.5 180 0
 > pbot moveto np11 311.5 307 walk 200
 sleep 10
 > cdevtest player np11

@@ -5,6 +5,7 @@
 pace 2
 
 ## SQ-CS2-02 | swap lists and registry remap
+@superseded 1.1.06 migration row (old-save swap remap); the swap lists changed since: SQ-SWP-01 (swap lists, merges live in the world) and SQ-SMK-01 (swaps load report, every listed id resolved) check them now (owner superseded the migration 2026-11-18; replacements named r1212 fix pass, 2026-12-12)
 @family server/load/pack
 @feature creative_split
 bootexpect \[swaps\] 2 list file\(s\): 2 namespace move\(s\), 0 single id\(s\)

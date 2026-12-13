@@ -442,13 +442,15 @@ look z08c y about -59 (hangs); bot crossings end reached (or note); left/right m
 ## SQ-PS15B-09 | boot 1 on the instance (r1115-model) toml: migration line, new table shape
 @group A
 @superseded none (migration dropped 2026-11-22: creative_compat.md "Config", PR-CP-17)
-@reviewed 2026-11-30
+@reviewed 2026-12-12
 @commands Boot once with the r1115 srv toml (RING / CUBE, denseFrom 6, `[surface.passthrough.leaf_pile]`)
 @pass log line "pass-through tables moved to the 2026-11-15 model"; toml has SIDES / FACES, denseFrom 3, surroundedAt 6, `[surface.passthrough.layers]`, no leaf_pile; second boot: no line
 @fails `PassConfigMigration`
 @from batches/r1116/ps15b_a.qb
+# rewrite 2026-12-12 (r1212 batch faults): the [surface.passthrough] tables moved to creativeelements-common.toml in the
+# 2026-12-06 split; the shape check reads that file (the row stays superseded: the migration was dropped)
 bootexpect pass-through tables moved to the 2026-11-15 model
-shell grep -c 'neighbours = "SIDES"' config/creativecompat-common.toml; grep -c 'neighbours = "FACES"' config/creativecompat-common.toml; grep -c 'neighbours = "RING"\|neighbours = "CUBE"' config/creativecompat-common.toml; grep -c 'denseFrom = 3' config/creativecompat-common.toml; grep -c 'surroundedAt = 6' config/creativecompat-common.toml; grep -c 'passthrough.layers\]' config/creativecompat-common.toml; grep -c 'passthrough.leaf_pile\]' config/creativecompat-common.toml; true
+shell grep -c 'neighbours = "SIDES"' config/creativeelements-common.toml; grep -c 'neighbours = "FACES"' config/creativeelements-common.toml; grep -c 'neighbours = "RING"\|neighbours = "CUBE"' config/creativeelements-common.toml; grep -c 'denseFrom = 3' config/creativeelements-common.toml; grep -c 'surroundedAt = 6' config/creativeelements-common.toml; grep -c 'passthrough.layers\]' config/creativeelements-common.toml; grep -c 'passthrough.leaf_pile\]' config/creativeelements-common.toml; true
 look shell: SIDES >= 1, FACES >= 1, RING/CUBE 0, denseFrom 3 in every table, surroundedAt 6 in every table, layers 1, leaf_pile 0 (second boot: SQ-PS15B-09b)
 
 ## SQ-PS15B-10 | layer tier (G7.4, 2.1a): snow 1-7 walk-through 1.0 to 0.514 (0.40 at 8, entered from deep snow only: SQ-PS15B-28), 8 stays a layer; leaf pile to 0.6 at 8; bamboo leaves and full bamboo leaves on one 8-layer scale to 0.6 at 8; sand, ashes, fodder, sawdust never
@@ -457,13 +459,21 @@ look shell: SIDES >= 1, FACES >= 1, RING/CUBE 0, denseFrom 3 in every table, sur
 @commands Layered blocks with a zombie (speed 0) in each height (setblock with `layers=`): snow 1 to 8, IW oak leaf pile 1 to 8, Twigs bamboo leaves 1 to 4, `creativecompat:bamboo_leaves_full` 5 to 8, IW sand layer, Supplementaries ash and fodder 1 to 8, IE sawdust 1 to 9; zombie y; then a random-tick burst on a lone 8-layer snow
 @pass snow modifier none, -0.086, -0.171, -0.257, -0.343, -0.429, -0.514 for 1 to 7 (2026-11-30 respread to 0.40 at 8, plan_passthrough.md 2.1a), the zombie stands at y -60 (inside, no collision), 8 none (dropped from above it lands on top: solid from above); leaf pile none at 1, -0.057 ... -0.4 at 8; bamboo (Twigs 1 to 4, then full 5 to 8) as the leaf pile: none at 1, -0.057, -0.114, -0.171, then -0.229, -0.286, -0.343, -0.4 (one rising scale, no step back at 5); sand, ash, fodder, sawdust: none at every height (not walk-through); the 8-layer snow stays a layer (R5)
 @fails `PassRule.layerWalk` (H = max for leaf layers, max - 1 for snow), tags `creativecompat:passthrough_layers` / `_open` (passthrough_tags.js), `SnowLayers.collision` / `SnowLayerPassMixin`
-@reviewed 2026-11-30
+@reviewed 2026-12-12
 # written 2026-11-17 for plan_post_scratch_1115.md G7.4 (replaces the r1116 D2 version); superflat group A, stand at -60
 # BF-FIX judge-3 r1124fx: the section's server is peaceful (prep_srv default), which discards the summoned zombies (probe: none found); difficulty normal for the row (gotchas: Difficulty, spawning and mobs; PTH.qb preps it)
 > difficulty normal
 # r1126q (2026-11-26): r1124fxr judge-6: the speed-0 zombies burned to death in daylight during the paced summons (every mod line 'none found'): night, fire resistance on each zombie
 > time set night
 > gamerule doDaylightCycle false
+# rewrite 2026-12-12 (r1212w2 judge): Frostbitten Backport's powder snow conversion (7 s + 15 s on a zombie with
+# isInPowderSnow) took the snow-layer zombies during the paced summons (about 4 minutes before the first read): every
+# z10snow read said 'none found', 45 of 53 zombies were left to kill, a Frostbitten burned at noon, and z10bamboo2 was
+# pushed into the next cell. This row tests pass-through, not the conversion: switch it off
+# for the row ([conversions] powderSnow, read every tick; Frostbitten Backport is an own jar, so Common's watcher
+# reloads its toml about 1 s after the save) and back on at the end; a Frostbitten in the area FAILs the row.
+shell python3 $INST/tools/scratch_query/qrun.py toml config/frostbittenbackport-common.toml conversions powderSnow false
+waitlog \[creativecommon\] frostbittenbackport-common\.toml (reloaded|unchanged) 15
 > forceload add 1095 1095 1135 1125
 > setblock 1103 -60 1100 minecraft:snow[layers=1]
 > summon minecraft:zombie 1103.5 -58.5 1100.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10snow1","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
@@ -645,6 +655,8 @@ sleep 3
 > zpth mod z10sawdust7
 > zpth mod z10sawdust8
 > zpth mod z10sawdust9
+> execute if entity @e[type=frostbittenbackport:frostbitten,x=1095,y=-64,z=1095,dx=40,dy=12,dz=30] run say ps15b10 frostbitten present
+reject ps15b10 frostbitten present
 expect \[zpth\] mod z10snow1 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10snow2 minecraft:zombie mod=-0\.086
 expect \[zpth\] mod z10snow3 minecraft:zombie mod=-0\.171
@@ -714,6 +726,8 @@ expect ps15b10 snow8 stays a full layer
 > time set noon
 > fill 1100 -60 1100 1131 -60 1124 minecraft:air
 > forceload remove 1095 1095 1135 1125
+shell python3 $INST/tools/scratch_query/qrun.py toml config/frostbittenbackport-common.toml conversions powderSnow true
+waitlog \[creativecommon\] frostbittenbackport-common\.toml (reloaded|unchanged) 15
 reject \[cdevtest\] .*done=0
 look z10snow5 Pos[1] is -60.0 (stands on the ground inside the snow, not on the 4-layer collision at -59.5)
 
@@ -781,20 +795,23 @@ look attrs: bare feet only a1386f64 at -0.343 (no 23237052 Block speed boost) an
 ## SQ-PS15B-12
 @family server/entities/pack
 @group A
-@commands Reload test per switch (needs `/cdevreload compat`): save each with `sed -i` (rename, missed by the watcher), then run the command: `[debug.passthrough] timing` true / false, cobweb `denseWalk` 0.2, `breakStallTicks` 0, cobweb `surroundedAt` 3, layers `snowMaxSlow` 0.3, layers `minLayers` 4; also one save written in place (single write) without the command
+@commands Reload test per switch in `creativeelements-common.toml` (needs `/cdevreload elements`): save each with `sed -i` (rename, missed by the watcher), then run the command: `[debug.passthrough] timing` true / false, cobweb `denseWalk` 0.2, `breakStallTicks` 0, cobweb `surroundedAt` 3, layers `snowMaxSlow` 0.3, layers `minLayers` 4; also one save written in place (single write) without the command
 @pass each value applies after the command (timing lines start / stop, speeds change, the client gets the re-sent table: no rubber band); the in-place save applies within a few seconds without the command
-@fails `CompatConfigReload.reload`, `PassValues.onConfig` re-send; night-config watcher (ENTRY_MODIFY, count 1 only)
-@reviewed 2026-11-17
-@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfigReload.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassValues.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassSync.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassTiming.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassThrough.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassRule.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/CompatReloadCommand.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Passthrough,Tier,timing,Debug,denseWalk,breakStallTicks,surroundedAt,snowMaxSlow,minLayers
-@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+@fails `ElementsConfigReload.reload` (`/cdevreload elements`, `ElementsReloadCommand`), `PassValues.onConfig` re-send; night-config watcher (ENTRY_MODIFY, count 1 only)
+@reviewed 2026-12-12
+@jars creativeelements creativedevtools
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfigReload.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassValues.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassSync.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassTiming.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassThrough.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassRule.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/ElementsReloadCommand.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java#Passthrough,Tier,timing,Debug,denseWalk,breakStallTicks,surroundedAt,snowMaxSlow,minLayers
+@owns development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java
 # With the Creative Common build of 2026-11-17 (G11 own config watcher) each save here is also reloaded by Common about
-# 1 s later (one `[creativecommon] creativecompat-common.toml reloaded` line per save), so the in-place step at the end
+# 1 s later (one `[creativecommon] creativeelements-common.toml reloaded` line per save), so the in-place step at the end
 # passes on Common alone; the save-without-command checks live in SQ-PS15B-26.
-# every switch is saved by a whole-file rewrite (qrun.py toml), which the watcher misses, then /cdevreload compat;
+# rewrite 2026-12-12 (r1212 batch faults): every key here moved to creativeelements-common.toml in the 2026-12-06 split
+# (agent_notes/creative-elements-split.md), so the saves, the reload and the count name that file and /cdevreload elements.
+# every switch is saved by a whole-file rewrite (qrun.py toml), which the watcher misses, then /cdevreload elements;
 # the server copy is restored at the end. Cross web at 1000 -60 1200 (3 faces: dense), zombie z12x in it
 # BF-FIX judge-3 r1124fx: the section's server is peaceful (prep_srv default), which discards the summoned zombies (probe: none found); difficulty normal for the row (gotchas: Difficulty, spawning and mobs; PTH.qb preps it)
 > difficulty normal
-shell cp config/creativecompat-common.toml .ps15b12_compat.toml
+shell cp config/creativeelements-common.toml .ps15b12_elements.toml
 > forceload add 990 1190 1110 1210
 > setblock 1000 -60 1200 minecraft:cobweb
 > setblock 999 -60 1200 minecraft:cobweb
@@ -804,51 +821,51 @@ shell cp config/creativecompat-common.toml .ps15b12_compat.toml
 > cdevtest tickwarp 20
 waitlog verb=tickwarp end=done ticks=20 60
 > zpth mod z12x
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml debug.passthrough timing true
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml debug.passthrough timing true
+> cdevreload elements
 waitlog \[passthrough-timing\] side=server 60
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.cobweb denseWalk 0.2
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.cobweb denseWalk 0.2
+> cdevreload elements
 > cdevtest tickwarp 21
 waitlog verb=tickwarp end=done ticks=21 60
 > zpth mod z12x
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.cobweb surroundedAt 3
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.cobweb surroundedAt 3
+> cdevreload elements
 > summon minecraft:zombie 1000.5 -59.6 1200.5 {Tags:["z12s","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
 > zpth watch z12s 40 10
 > cdevtest tickwarp 42
 waitlog verb=tickwarp end=done ticks=42 60
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough breakStallTicks 0
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough breakStallTicks 0
+> cdevreload elements
 > pbot spawn P12 1100.5 -59 1200.5 minecraft:overworld creative
 > setblock 1100 -60 1200 minecraft:snow[layers=3]
 > zpth attrs P12
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers snowMaxSlow 0.3
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers snowMaxSlow 0.3
+> cdevreload elements
 > cdevtest tickwarp 22
 waitlog verb=tickwarp end=done ticks=22 60
 > zpth attrs P12
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers minLayers 4
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers minLayers 4
+> cdevreload elements
 > cdevtest tickwarp 23
 waitlog verb=tickwarp end=done ticks=23 60
 > zpth attrs P12
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml debug.passthrough timing false
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml debug.passthrough timing false
+> cdevreload elements
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done ticks=400 120
 # in-place save (one write, no rename), no command: the watcher should pick it up
-shell python3 -c "p='config/creativecompat-common.toml';s=open(p).read().replace('timing = false','timing = true',1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
+shell python3 -c "p='config/creativeelements-common.toml';s=open(p).read().replace('timing = false','timing = true',1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
 sleep 8
 > cdevtest tickwarp 401
 waitlog verb=tickwarp end=done ticks=401 120
-shell cp .ps15b12_compat.toml config/creativecompat-common.toml
-> cdevreload compat
+shell cp .ps15b12_elements.toml config/creativeelements-common.toml
+> cdevreload elements
 > pbot remove P12
 > kill @e[tag=z12x]
 > kill @e[tag=z12s]
 > forceload remove 990 1190 1110 1210
-count \[creativecompat\] creativecompat-common.toml reloaded >= 8
+count \[creativeelements\] creativeelements-common.toml reloaded >= 8
 reject reload failed|value\(s\) corrected
 reject verb=pbot\.\S+ .*error=
 reject \[cdevtest\] .*done=0
@@ -1001,10 +1018,13 @@ expect ps15b13 water drop 3 snowballs
 @fails `FallingLayers.enabled`, `SuppFodderFallMixin`, live reload. Piston pushes and unsupported layers in loaded chunks are not covered
 @modset nosrm
 @client false
-@reviewed 2026-12-04
+@reviewed 2026-12-12
+@jars creativeelements creativedevtools
+# rewrite 2026-12-12 (r1212 batch faults): [surface.passthrough.layers] moved to creativeelements-common.toml in the
+# 2026-12-06 split (agent_notes/creative-elements-split.md): toml and reload name that file
 > forceload add 1340 1290 1370 1310
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers layersFall false
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers layersFall false
+> cdevreload elements
 sleep 3
 > setblock 1350 -57 1300 minecraft:stone
 > setblock 1350 -56 1300 minecraft:snow[layers=3]
@@ -1014,8 +1034,8 @@ sleep 3
 sleep 4
 > execute if block 1350 -60 1300 minecraft:air if block 1350 -56 1300 minecraft:air run say PS14 off_snow_gone
 > execute if block 1354 -56 1300 supplementaries:fodder run say PS14 off_fodder_floats
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers layersFall true
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers layersFall true
+> cdevreload elements
 sleep 3
 > setblock 1360 -57 1300 minecraft:stone
 > setblock 1360 -56 1300 minecraft:snow[layers=3]
@@ -1039,7 +1059,11 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass full pile of 8, 8 bamboo leaves dropped; leaves on the 3 open sides, 4 layers high, none on the glass side
 @fails `TwigsBambooLeavesMixin` canBeReplaced / getStateForPlacement, `FullBambooLeavesBlock.getDrops`, `BambooLeafDropMixin` (isRandomlyTicking needs the chunk loaded after the change: forceload the area after the reload), `BambooLeafDrops.land`
 @client false
-@reviewed 2026-12-04
+@reviewed 2026-12-12
+@jars creativeelements creativedevtools
+# rewrite 2026-12-12 (r1212 batch faults): bambooLeafChance is a key of [surface.passthrough.layers] (ElementsConfig Tier,
+# layered tier; it was there in CompatConfig too, the old [surface.passthrough] line added a stray key) and moved to
+# creativeelements-common.toml in the 2026-12-06 split: toml and reload name that file and section
 > forceload add 1380 1290 1410 1310
 > execute unless entity bl15 run pbot spawn bl15 1385.5 -60 1303.5 minecraft:overworld survival
 sleep 3
@@ -1053,8 +1077,8 @@ end
 > cdevtest break 1385 -60 1300
 expect \] BL15 full\s*$
 expect verb=break drops=twigs:bamboo_leaves:8\b
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough bambooLeafChance 1.0
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers bambooLeafChance 1.0
+> cdevreload elements
 sleep 3
 > fill 1394 -60 1294 1406 -50 1306 minecraft:air
 > fill 1400 -60 1300 1400 -57 1300 minecraft:bamboo[age=1,stage=1]
@@ -1067,8 +1091,8 @@ sleep 10
 > execute if block 1399 -60 1300 twigs:bamboo_leaves[layers=4] if block 1401 -60 1300 minecraft:glass run say BL15 capped
 expect verb=count block=twigs:bamboo_leaves n=3\b
 expect \] BL15 capped\s*$
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough bambooLeafChance 0.0005
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers bambooLeafChance 0.0005
+> cdevreload elements
 > fill 1394 -60 1294 1406 -50 1306 minecraft:air
 > pbot remove bl15
 reject (\[cdevtest\] .*error=|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
@@ -1080,7 +1104,10 @@ reject (\[cdevtest\] .*error=|Unknown (item|block|block type|entity)|Incorrect a
 @pass jump: plain and snow 5 about 1.25 blocks, snow 6 about 0.63, leaf pile 5 about 1.05, snow 7 with the key at 8 about 1.25; falling inside at most 0.12 (snow) and 0.24 (leaves) per tick
 @fails `LayerJumpMixin` (getJumpPower), `PassResult.addLayer`, `PassThrough.apply` capFall; exempt mobs and players in leather boots on top have no cell
 @client false
-@reviewed 2026-12-04
+@reviewed 2026-12-12
+@jars creativeelements creativedevtools
+# rewrite 2026-12-12 (r1212 batch faults): [surface.passthrough.layers] moved to creativeelements-common.toml in the
+# 2026-12-06 split (agent_notes/creative-elements-split.md): toml and reload name that file
 > gamerule doMobSpawning false
 > forceload add 1420 1392 1470 1408
 > execute unless entity jf16 run pbot spawn jf16 1420.5 -60 1400.5 minecraft:overworld survival
@@ -1131,8 +1158,8 @@ sleep 5
 > zpth watch jf16 80 1
 > tp jf16 1449.5 -57 1400.5
 sleep 5
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers snowJumpLayers 8
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers snowJumpLayers 8
+> cdevreload elements
 sleep 3
 > tp jf16 1443.5 -60 1400.5
 sleep 2
@@ -1142,8 +1169,8 @@ sleep 2
 sleep 0.2
 > zpth input jf16 none
 sleep 2
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers snowJumpLayers 6
-> cdevreload compat
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers snowJumpLayers 6
+> cdevreload elements
 shell awk '$(NF-1)=="JF16"{k=$NF; q=99} /w jf16 t=/{match($0,/pos=[^ ]+ [^ ]+/); split(substr($0,RSTART,RLENGTH),p," "); y=p[2]+60; if(!(k in m)||y>m[k])m[k]=y; if(q<top[k]&&q>0.05&&q-y>f[k])f[k]=q-y; q=y} BEGIN{top["fsnow"]=0.87;top["fleaf"]=0.99} END{for(k in m)print k,"highest",m[k],"fastest fall inside",f[k]; ok=m["plain"]>1.1&&m["plain"]<1.35&&m["snow5"]>1.1&&m["snow5"]<1.35&&m["snow6"]>0.5&&m["snow6"]<0.8&&m["leaf5"]>0.95&&m["leaf5"]<1.15&&m["snow7off"]>1.1&&m["snow7off"]<1.35&&f["fsnow"]>0&&f["fsnow"]<=0.13&&f["fleaf"]>0&&f["fleaf"]<=0.26; exit !ok}' logs/latest.log
 > fill 1420 -60 1399 1452 -60 1401 minecraft:air
 > pbot remove jf16
@@ -1228,24 +1255,31 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SQ-PS15B-20 | Devtools boots without Compat (second boot of SQ-TX-18)
 @group A
-@reviewed 2026-11-26
-@commands A boot with Creative Compat and every jar that requires it removed (`@modset cc_only alone`: Common, Devtools, perfBot and KubeJS libraries only): `cdevreload compat`, `cdevbench passthrough`, `dumpsurface`, `cdevtest help`
-@pass the server starts; no ERROR or NoClassDefFoundError naming `creativecompat`; the three Compat commands are `Unknown or incomplete command`; `cdevtest help` works
-@fails Devtools mods.toml `creativecompat mandatory=false`, the `ModList.isLoaded("creativecompat")` guards in CreativeDevtools, SurfaceAudit, WthitIconDump
+@reviewed 2026-12-12
+@commands A boot with Creative Compat and every jar that requires it removed, Creative Elements included (`@modset cc_only alone`: Common, Devtools, perfBot and KubeJS libraries only): `cdevreload compat`, `cdevreload elements`, `cdevbench passthrough`, `dumpsurface`, `cdevtest help`
+@pass the server starts; no ERROR or NoClassDefFoundError naming `creativecompat` or `creativeelements`; the Compat command and the three Elements commands are `Unknown or incomplete command`; `cdevtest help` works
+@fails Devtools mods.toml `creativecompat` / `creativeelements mandatory=false`, the `ModList.isLoaded("creativecompat")` guards in CreativeDevtools and WthitIconDump, the `ModList.isLoaded("creativeelements")` guards in CreativeDevtools (PassBenchCommand, ElementsReloadCommand) and SurfaceAudit
 @modset cc_only alone
-@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/resources/META-INF/mods.toml development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/CompatReloadCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/CompatReloadClient.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PassBenchCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/SurfaceAudit.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/WthitIconDump.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/TestCommand.java
+@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/resources/META-INF/mods.toml development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/CompatReloadCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/CompatReloadClient.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/ElementsReloadCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/ElementsReloadClient.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PassBenchCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/SurfaceAudit.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/WthitIconDump.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/TestCommand.java
 @owns development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/resources/META-INF/mods.toml
 # r1126q (2026-11-26): the cc_only manifest's `alone` variant keeps Common + Devtools + perfBot and forbids every Creative jar (Compat included): the cut-down set this row needs
 bootexpect Done \(
 bootreject (NoClassDefFoundError|ClassNotFoundException).*creativecompat
 bootreject (ERROR|FATAL).*creativecompat
+# rewrite 2026-12-12 (r1212 batch faults): since the 2026-12-06 split `cdevbench passthrough`, `dumpsurface` and the new
+# `cdevreload elements` are guarded by creativeelements (CreativeDevtools, SurfaceAudit), which requires Compat and is
+# absent from this set too: check that guard as well
+bootreject (NoClassDefFoundError|ClassNotFoundException).*creativeelements
+bootreject (ERROR|FATAL).*creativeelements
 shell test "$(ls mods | grep -ci '^creativecompat')" = 0
+shell test "$(ls mods | grep -ci '^creativeelements')" = 0
 > cdevreload compat
+> cdevreload elements
 > cdevbench passthrough
 > dumpsurface
 > cdevtest help
 sleep 2
-count Unknown or incomplete command >= 3
+count Unknown or incomplete command >= 4
 expect \[cdevtest\] verb=help
 reject \[cdevtest\] verb=help .*done=0
 
@@ -1271,9 +1305,10 @@ look tick_field and tick_web_cube medians under 1000; the two _recount rows pres
 
 ## SQ-PS15B-22 | cdevreload compat picks up the new layer keys
 @group A
-@commands Rename-save `[surface.passthrough.layers] snowJumpLayers 8`, `thornChance 0`, `layersFall false`, then `/cdevreload compat`; restore
+@commands Rename-save `[surface.passthrough.layers] snowJumpLayers 8`, `thornChance 0`, `layersFall false` in `creativeelements-common.toml` (moved there from Compat's toml in the 2026-12-06 split), then `/cdevreload compat` (reloads Compat's and Elements' files) or `/cdevreload elements`; restore
 @pass each applies after the command (jump in snow 7 normal; no pricks; a snow layer over a removed stone breaks as vanilla); the client gets the re-sent table (sync format 4)
-@fails `CompatConfigReload.reload`, `PassValues.FORMAT` 4, `LayerMotion` read from the config
+@fails `ElementsConfigReload.reload` (called by both commands), `PassValues.FORMAT` 4, `LayerMotion` read from the config
+@reviewed 2026-12-12
 @superseded covered by SQ-PS15B-14 (layersFall) and SQ-PS15B-16 (snowJumpLayers), both by live reload
 
 ## CQ-PS15B-03 | leaf overlay inside a leaf pile; switch off
@@ -1422,19 +1457,22 @@ restart
 @@table
 ## SQ-PS15B-26 | in-place and rename saves of an own toml apply about 1 s later without a command, one reload each
 @group A
-@commands Boot line `config watcher on`; Compat `[debug.passthrough] timing` true by an in-place save (truncate + write, count 2: Forge missed it), then false by `sed -i` (rename); one appended blank line to Common's toml (a single write: Forge's own watcher would also have fired)
+@commands Boot line `config watcher on`; Elements `[debug.passthrough] timing` (`creativeelements-common.toml`; Compat's until the 2026-12-06 split) true by an in-place save (truncate + write, count 2: Forge missed it), then false by `sed -i` (rename); one appended blank line to Common's toml (a single write: Forge's own watcher would also have fired)
 @pass boot: `[creativecommon] config watcher on: N own config file(s)`; each save gives exactly one `[creativecommon] <file> reloaded` line within 3 s; `[passthrough-timing]` lines start after the first save and stop after the second; one line (not two) for Common's append
 @fails `OwnConfigWatcher.start` (FileWatcher.removeWatch, register MODIFY + CREATE), `OwnConfigLogic.Debounce`, `ConfigReload.reload` dispatch to the owning mod
-@reviewed 2026-11-24
+@reviewed 2026-12-12
+@jars creativecommon creativeelements
+# rewrite 2026-12-12 (r1212 batch faults): [debug.passthrough] moved to creativeelements-common.toml in the 2026-12-06
+# split (agent_notes/creative-elements-split.md); the own toml under test is now Elements' (an own jar: Common watches it)
 bootexpect \[creativecommon\] config watcher on: [0-9]+ own config file
-shell cp config/creativecompat-common.toml .ps15b26_compat.toml
+shell cp config/creativeelements-common.toml .ps15b26_elements.toml
 shell cp config/creativecommon-common.toml .ps15b26_common.toml
-shell python3 -c "p='config/creativecompat-common.toml';s=open(p).read().replace('timing = false','timing = true',1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
-waitlog \[creativecommon\] creativecompat-common.toml reloaded 10
+shell python3 -c "p='config/creativeelements-common.toml';s=open(p).read().replace('timing = false','timing = true',1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
+waitlog \[creativecommon\] creativeelements-common.toml reloaded 10
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done ticks=400 120
 waitlog \[passthrough-timing\] side=server 30
-shell sed -i 's/timing = true/timing = false/' config/creativecompat-common.toml
+shell sed -i 's/timing = true/timing = false/' config/creativeelements-common.toml
 sleep 4
 > say ps15b26 after rename save
 > cdevtest tickwarp 401
@@ -1442,8 +1480,8 @@ waitlog verb=tickwarp end=done ticks=401 120
 shell printf '\n' >> config/creativecommon-common.toml
 sleep 4
 # counts read before the restore: the row-log count also took the restore's own reload of the Common toml (judge-7, r1120nv, 2026-11-21)
-shell n=$(grep -c '\[creativecommon\] creativecompat-common.toml reloaded' logs/latest.log); m=$(grep -c '\[creativecommon\] creativecommon-common.toml reloaded' logs/latest.log); echo "compat $n common $m"; [ "$n" = 2 ] && [ "$m" = 1 ]
-shell cp .ps15b26_compat.toml config/creativecompat-common.toml
+shell n=$(grep -c '\[creativecommon\] creativeelements-common.toml reloaded' logs/latest.log); m=$(grep -c '\[creativecommon\] creativecommon-common.toml reloaded' logs/latest.log); echo "elements $n common $m"; [ "$n" = 2 ] && [ "$m" = 1 ]
+shell cp .ps15b26_elements.toml config/creativeelements-common.toml
 shell cp .ps15b26_common.toml config/creativecommon-common.toml
 sleep 4
 reject reload failed
@@ -1452,28 +1490,31 @@ look `[passthrough-timing]` lines appear during the 400-tick warp and none after
 ## SQ-PS15B-27 | loop guard: a touch reloads nothing, a corrected value reloads once (no loop); third-party tomls not touched by Common
 @family server/load/pack
 @group A
-@commands `touch` Compat's toml; then a wrong value `timing = "maybe"` saved in place (Forge-style correction: backup, fix to the default, save); then one appended blank line to a third-party toml (JEI's or Quark's, whichever exists in config/)
-@pass touch: no reload line within 4 s; bad value: exactly one `[creativecommon] creativecompat-common.toml reloaded (1 value(s) corrected)` line and no second line within 5 s (the correction save is not reloaded again), the file reads `timing = false` and a `.bak` copy exists; third-party save: no `[creativecommon]` line for that file
+@commands `touch` Elements' toml (`creativeelements-common.toml`, where `[debug.passthrough] timing` lives since the 2026-12-06 split); then a wrong value `timing = "maybe"` saved in place (Forge-style correction: backup, fix to the default, save); then one appended blank line to a third-party toml (JEI's or Quark's, whichever exists in config/)
+@pass touch: no reload line within 4 s; bad value: exactly one `[creativecommon] creativeelements-common.toml reloaded (1 value(s) corrected)` line and no second line within 5 s (the correction save is not reloaded again), the file reads `timing = false` and a `.bak` copy exists; third-party save: no `[creativecommon]` line for that file
 @fails `OwnConfigLogic.ContentGuard` (`OwnConfigWatcher.noteApplied` after the save), `OwnConfigLogic.isOwn`
-@reviewed 2026-11-24
-@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/OwnConfigLogic.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/OwnConfigWatcher.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/ConfigReload.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfigReload.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#timing,Debug
-@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
-shell cp config/creativecompat-common.toml .ps15b27_compat.toml
-shell touch config/creativecompat-common.toml
+@reviewed 2026-12-12
+@jars creativecommon creativeelements
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/OwnConfigLogic.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/OwnConfigWatcher.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/ConfigReload.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java#timing,Debug
+@owns development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java
+# rewrite 2026-12-12 (r1212 batch faults): [debug.passthrough] moved to creativeelements-common.toml in the 2026-12-06
+# split (agent_notes/creative-elements-split.md); the own toml under test is now Elements'
+shell cp config/creativeelements-common.toml .ps15b27_elements.toml
+shell touch config/creativeelements-common.toml
 sleep 4
 > say ps15b27 touch done
-shell sed -i 's/timing = false/timing = "maybe"/' config/creativecompat-common.toml
-waitlog \[creativecommon\] creativecompat-common.toml reloaded \(1 value\(s\) corrected\) 10
+shell sed -i 's/timing = false/timing = "maybe"/' config/creativeelements-common.toml
+waitlog \[creativecommon\] creativeelements-common.toml reloaded \(1 value\(s\) corrected\) 10
 sleep 5
-shell grep -c 'timing = false' config/creativecompat-common.toml; true
+shell grep -c 'timing = false' config/creativeelements-common.toml; true
 shell sh -c 'f=$(ls config/jei-client.toml config/quark-common.toml 2>/dev/null | head -1); cp "$f" .ps15b27_third.toml; printf "\n" >> "$f"; echo "ps15b27 third=$f"'
 sleep 4
-count \[creativecommon\] creativecompat-common.toml reloaded == 1
+count \[creativecommon\] creativeelements-common.toml reloaded == 1
 reject \[creativecommon\] (jei-client|quark-common)\.toml
 shell sh -c 'f=$(ls config/jei-client.toml config/quark-common.toml 2>/dev/null | head -1); cp .ps15b27_third.toml "$f"'
-shell cp .ps15b27_compat.toml config/creativecompat-common.toml
+shell cp .ps15b27_elements.toml config/creativeelements-common.toml
 sleep 4
-look no reload line between the touch and `ps15b27 touch done`; the grep printed 1; a `creativecompat-common-*.bak` file was written by the correction (delete it after the run)
+look no reload line between the touch and `ps15b27 touch done`; the grep printed 1; a `creativeelements-common-*.bak` file was written by the correction (delete it after the run)
 
 ## CQ-PS15B-04 | client: an own toml saved by rename while the client runs applies without a command
 @family client/tooltips/pack

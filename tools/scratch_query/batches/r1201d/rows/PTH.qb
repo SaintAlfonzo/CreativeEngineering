@@ -37,7 +37,7 @@ look shell: 11 tier tables; enabled, arrowLifeTicks, arrowLongLifeCap under [sur
 
 ## SQ-PTH-02 | cobweb tier: lone web -0.5, cube center -0.65, keeps moving, barbed wire hurts (razor wire added)
 @group A
-@reviewed 2026-11-30
+@reviewed 2026-12-12
 @commands Datapack: cobweb tier = `minecraft:cobweb`, `createaddition:barbed_wire`. Zombie in a lone web, then in a 3x3x3 web cube; `/attribute @e[type=zombie,limit=1,sort=nearest] minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574`; bot Q walks through a lone web and a barbed wire lane; a zombie rocked in barbed wire
 @pass value -0.5 in the lone web, -0.65 in the cube center; a walker keeps moving through the lone web and the barbed wire at about half speed (vanilla stuck canceled); barbed wire still hurts
 @fails `PassThrough.cancelsStuck`, the tag; `PassRule.cell`
@@ -61,8 +61,14 @@ sleep 3
 > setblock 1014 -60 1070 createaddition:barbed_wire
 > summon minecraft:zombie 1000.5 -60 1070.5 {Tags:["z02a","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:zombie 1005.5 -59 1070.5 {Tags:["z02c","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-# BF-FIX r1130pubr2 2026-11-30: the razor wire knockback lifted z02r out of its cell during the sleep (mod=none, ground=false); knockback_resistance 1
-> summon minecraft:zombie 1010.5 -60 1070.5 {Tags:["z02r","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Health:1000f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:1000d},{Name:"minecraft:generic.knockback_resistance",Base:1d}]}
+# REWRITE r1212 (2026-12-12, second fault after BF-FIX r1130pubr2's knockback_resistance 1): no knockback moves z02r. Its
+# r1212 read (pos y -58.999, mot y 0.165, ground=false) is tick 3 of a vanilla 0.42 jump. IE razor wire only divides
+# horizontal motion by 5 and hurts 1.5 (RazorWireBlockEntity.onEntityCollision), but IEBaseBlock.isPathfindable is
+# always false, so the zombie's path planner reads its own cell as blocked and its move control jumps it out. NoAI
+# would stop the jump and also the read (NoAI mobs skip travel, so checkInsideBlocks never applies the modifier).
+# A stone ceiling two blocks over the wire caps the jump at 0.05: the zombie stays in the wire cell, AI and physics on
+> setblock 1010 -58 1070 minecraft:stone
+> summon minecraft:zombie 1010.5 -60 1070.5 {Tags:["z02r","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Health:1000f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:1000d}]}
 > summon minecraft:zombie 1014.5 -60 1070.5 {Tags:["z02b","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 sleep 3
 > zpth mod z02a

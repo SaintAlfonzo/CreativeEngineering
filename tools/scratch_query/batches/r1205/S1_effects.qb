@@ -92,12 +92,13 @@ waitlog \[zph\] player ef7a bane=false rest=\d{1,2} 30
 reject \[zph\] error|\[s5\] error|Unknown or incomplete command|Incorrect argument for command
 
 ## SQ-EF-14 | Shocked: a shocked bot cannot walk
+@superseded by CQ-EF-06 (r1205/C3_movement.qb): Shocked stops walking through the client's own input (ShockedClient.onMove) and a move-packet check (ServerGamePacketListenerShockedMixin); a perfBot bot moves server side and sends no move packet, so neither half can act on it (r1212 BATCH-FAULT, 2026-12-12)
 @group A
 @commands a bot with `creativecommon:shocked` tries a 10 block walk; the same walk after `effect clear`
 @pass EF-08: while Shocked the walk ends `stuck` or `timeout` with under 1 block moved; without it the walk ends `reached`; LOOK: the Tesla coil source and the levels are ELB-01 to ELB-06
 @fails effect/Shocked movement lock (Creative Common)
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
-@reviewed 2026-12-04
+@reviewed 2026-12-12
 @from EF-08
 @absent creativecommon:shocked (registered in Java 2026-12-04, after the last effect dump)
 pace 0.5

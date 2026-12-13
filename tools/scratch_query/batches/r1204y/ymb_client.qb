@@ -3,8 +3,9 @@
 # scale, pos x y z, rot x y z, brightness.
 @@section 1
 @@title Yuushya Modelling backport, client rows
-@@family server/blocks/food
+@@family client/screens/food
 @@feature vinery
+@@phase client
 @@date 2026-12-04
 @@table
 
@@ -35,7 +36,7 @@ expect ShowPos: \[2\.05
 expect ShowRotation: \[90\.5f
 
 ## YMB-12 | Reload command answers and the client survives
-@family server/load/food
+@family client/load/food
 @group client
 @commands /yuushya_reload_model reload all
 @pass Success message
@@ -183,7 +184,7 @@ do {"screen": "close"}
 reject \[.*ERROR\].*yuushya
 
 ## YMB-07 | Item model cache stays bounded (B2)
-@family server/data/food
+@family client/load/food
 @group client
 @commands Nine configured Entity Block items; inventory opened and closed 40 times; live count of the baked item wrappers before and after a GC
 @pass The live count after the reopenings is no higher than before plus 9
@@ -211,12 +212,18 @@ shell P=$(cat cdev_channel/pid); jcmd $P GC.run >/dev/null; jcmd $P GC.class_his
 look compare hist1.txt and hist2.txt
 
 ## YMB-09 | Primitives: JEI lists them
-@family server/load/food
+@family client/jei/food
 @group client
+@reviewed 2026-12-12
+# r1212L (2026-12-12): r1212 ran this row in a server drive. Cause: the section had no @@phase, its id has no
+# CQ- prefix, so qrows.effective gave phase server and qbacklog planned it as a server row. The section now says
+# @@phase client (and client families), so every planner sends these rows to a client step.
 @commands JEI search @yuushya primitive names
 @pass 32 primitive items listed
 @fails GroupRegistry, lang
 do {"screen": "inventory"}
-do {"jei_search": "@yuushya"}
+do {"jei_search": "@yuushya", "expect": "n [1-9]"}
+do {"wait": 10}
+shot jei_yuushya
 do {"screen": "close"}
-look item count of the search
+look the shot of JEI's @yuushya list shows the primitives (cube, cylinder, circle, triangle, chibi, anatomy; 32 in all, yuushya_modelling.md 2.4); the READ jei_search n counts every Yuushya item, not only primitives

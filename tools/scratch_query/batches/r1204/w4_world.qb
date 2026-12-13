@@ -171,7 +171,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @family server/worldgen/weather
 @group B
 @commands Chunky radius 200 in the scratch dimensions, offline block counts, `/cdevtest natspawn`
-@pass the crops and flowers of the writeup are there, the excluded ones are not; snowy plains cows stay cows
+@pass the crops and flowers of the writeup are there, the excluded ones are not; cows in a few-flower cold biome stay cows (MB-40: at least 30 cows and mooblooms counted, mooblooms 8 % or less)
 @fails wild_crops.json, wild_flowers.json, Snow! Real Magic config or moobloom_rules.json
 @jars creativedelight creativeworldgen moremooblooms
 @reviewed 2026-12-04
@@ -229,37 +229,44 @@ shell python3 -I -c "import json,re,sys; c=json.load(open('w4_snowy_plains.json'
 bootreject (?i)(error|exception).*snowrealmagic
 shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_marsh"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(fruitsdelight:cranberry_bush)$' --box 1500 1300 1900 1700 --json w4_ice_marsh.json | sed -n 1,2p
 shell python3 -I -c "import json,re,sys; c=json.load(open('w4_ice_marsh.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:cranberry_bush')>0); print('CR-51 ice_marsh: cranberries:', r); sys.exit(0 if r else 1)"
-# MB-40 cows, with only the rare roll
-> execute in zztest:snowy_plains run forceload add 1632 1432 1767 1567
-> pbot spawn w4d 1700 130 1500 zztest:snowy_plains creative
+# MB-40 cows, with only the rare roll. 2026-12-12 (r1212 BATCH-FAULT, same as 2026-12-04): snowy_plains has no cow spawner in the pack
+# (kubejs/exported/spawns.json: rabbit, polar bear, moose, raccoon, snow leopard, tusklin, bison, duck, goose), so #all was 0 and the share had
+# no denominator. Sampled in snowy_taiga instead: cold and snowy, cow weight 8 of 142 creature weight, and no rule in
+# kubejs/data/moremooblooms/moobloom_spawns/creativeengineering.json (fewer than 0.25 pool-flower patches a chunk), so only rareChance
+# 0.002 applies. calls 20000 per chunk (about 100 mobs per 8000 calls on 2026-12-12) gives about 50 cows over four chunks. #all at
+# least 30: a wrong 25 % tier rule would still show 8 % or less (2 or fewer of 30) only about 1 % of the time
+> execute in zztest:snowy_taiga run forceload add 1632 1432 1767 1567
+> pbot spawn w4d 1700 130 1500 zztest:snowy_taiga creative
 sleep 20
-> cdevtest natspawn 1656 1500 creature calls=8000 keep dim=zztest:snowy_plains
-waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*snowy_plains 300
-> execute in zztest:snowy_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
-> cdevtest natspawn 1744 1500 creature calls=8000 keep dim=zztest:snowy_plains
-waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*snowy_plains 300
-> execute in zztest:snowy_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
-> cdevtest natspawn 1700 1456 creature calls=8000 keep dim=zztest:snowy_plains
-waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*snowy_plains 300
-> execute in zztest:snowy_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
-> cdevtest natspawn 1700 1544 creature calls=8000 keep dim=zztest:snowy_plains
-waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*snowy_plains 300
-> execute in zztest:snowy_plains positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
-> execute in zztest:snowy_plains positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
-> execute in zztest:snowy_plains positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
+> cdevtest natspawn 1656 1500 creature calls=20000 keep dim=zztest:snowy_taiga
+waitlog verb=natspawn calls=.*chunk=103,93 .*biome=\S*snowy_taiga 300
+> execute in zztest:snowy_taiga positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1744 1500 creature calls=20000 keep dim=zztest:snowy_taiga
+waitlog verb=natspawn calls=.*chunk=109,93 .*biome=\S*snowy_taiga 300
+> execute in zztest:snowy_taiga positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1456 creature calls=20000 keep dim=zztest:snowy_taiga
+waitlog verb=natspawn calls=.*chunk=106,91 .*biome=\S*snowy_taiga 300
+> execute in zztest:snowy_taiga positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> cdevtest natspawn 1700 1544 creature calls=20000 keep dim=zztest:snowy_taiga
+waitlog verb=natspawn calls=.*chunk=106,96 .*biome=\S*snowy_taiga 300
+> execute in zztest:snowy_taiga positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:cow,type=!moremooblooms:moobloom,distance=..220]
+> execute in zztest:snowy_taiga positioned 1700 80 1500 store result score #cow w4 if entity @e[distance=..220,type=minecraft:cow]
+> execute in zztest:snowy_taiga positioned 1700 80 1500 store result score #moo w4 if entity @e[distance=..220,type=moremooblooms:moobloom]
 > scoreboard players operation #all w4 = #cow w4
 > scoreboard players operation #all w4 += #moo w4
 > scoreboard players operation #pct w4 = #moo w4
 > scoreboard players set #hundred w4 100
 > scoreboard players operation #pct w4 *= #hundred w4
 > scoreboard players operation #pct w4 /= #all w4
+> scoreboard players get #cow w4
+> scoreboard players get #moo w4
 > scoreboard players get #all w4
 > scoreboard players get #pct w4
-> execute if score #all w4 matches 5.. if score #pct w4 matches 0..8 run say W4W MB40snowyplains
-expect \] W4W MB40snowyplains\s*$
+> execute if score #all w4 matches 30.. if score #pct w4 matches 0..8 run say W4W MB40snowytaiga
+expect \] W4W MB40snowytaiga\s*$
 > pbot remove w4d
-> execute in zztest:snowy_plains run kill @e[type=!minecraft:player]
-> execute in zztest:snowy_plains run forceload remove all
+> execute in zztest:snowy_taiga run kill @e[type=!minecraft:player]
+> execute in zztest:snowy_taiga run forceload remove all
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-W4W-03 | Jungle, swamp, highlands: melons, vanilla, rice, bananas, tea, mint, orchids, no sugar cane, swamp ducks

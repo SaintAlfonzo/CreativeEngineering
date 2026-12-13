@@ -315,6 +315,7 @@ sleep 2
 expect creativecommon:magic_resistance|Id: \d+
 
 ## SQ-SPF-100 | Labels: fixture note and label kept, new note places
+@superseded labels are neither block entities nor entities, so no server command reads them: CQ-SPF-02 judges (r1212 fix pass, 2026-12-12)
 @family server/player/pack
 @feature creative_split
 > data get block -20 -60 -19

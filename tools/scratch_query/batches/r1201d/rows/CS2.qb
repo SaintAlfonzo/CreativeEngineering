@@ -56,12 +56,13 @@ waitlog Saved the game 120
 look save written; a village located
 
 ## SQ-CS2-02 | swap lists and registry remap
-@superseded 1.1.06 migration row; the swap lists changed since (owner superseded the migration 2026-11-18)
+@superseded 1.1.06 migration row (old-save swap remap); the swap lists changed since: SQ-SWP-01 (swap lists, merges live in the world) and SQ-SMK-01 (swaps load report, every listed id resolved) check them now (owner superseded the migration 2026-11-18; replacements named r1212 fix pass, 2026-12-12)
 @group A
 @commands Boot 2 (new jars): `grep -E "\[swaps\]" logs/latest.log`
 @pass `[swaps] 2 list file(s): 2 namespace move(s), 0 single id(s)`; `[swaps] minecraft:block: N id(s) remapped`, the same for `minecraft:item`; no `left missing` WARN; no `Missing Registry Entries` / "missing blocks" world-load screen or log block
 @fails `SwapRemapper` not registered, lists not in the jars (`data/creativedelight/swaps/`), or a survivor id not registered
 @from batches/r1101/cs2_boot2.qb
+@reviewed 2026-12-12
 bootexpect \[swaps\] 2 list file\(s\): 2 namespace move\(s\), 0 single id\(s\)
 bootexpect \[swaps\] minecraft:block: \d+ id\(s\) remapped
 bootreject left missing

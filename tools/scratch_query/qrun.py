@@ -66,6 +66,12 @@ Batch format (one directive per line, '#' comments, blank lines ignored):
     do JSON                       client on the capture driver only: one driver step object or a list of them
                                   (feature_writeup/client_capture.md 2.2: readback, walk, click_widget, type_into ...);
                                   a failed step (its expect / reject included) FAILs the row; READ lines land in latest.log
+                                  Client commands (RegisterClientCommandsEvent, e.g. /cdevdumpicons, /cdevdumpnames): '>'
+                                  on the capture driver runs on the integrated server, which does not know them; type
+                                  them in chat as a player does (Forge runs them from LocalPlayer.commandSigned):
+                                  do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"},
+                                      {"type_into": {"class": "EditBox", "n": 0}, "text": "/CMD", "enter": true}]
+                                  and waitlog the command's [CHAT] reply (r1212 CQ-IDS-06)
 
 Client transport: when GAME/cdev_channel/state.json is a fresh SERVE heartbeat (client started by
 tools/client_capture/run_captures.py serve), client mode drives the in-process capture driver over that file channel

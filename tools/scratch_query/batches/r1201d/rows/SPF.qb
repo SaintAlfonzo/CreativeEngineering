@@ -437,42 +437,68 @@ reject \[cdevtest\] verb=\S+ .*error=
 ## SQ-SPF-51 | Equipment moved in: wooden water bucket place and pick up, fletching recipes
 @family server/player/food
 @group A
-@commands Equipment, moved in 2026-11-06: the fixture wooden water bucket placed and picked up (bot); `/zq recipes` arrow fletching; `/zq makes creativedelight:wooden_bucket`
-@pass bucket places and refills, keeps its id; fletching and bucket recipes present
-@fails bucket registry now in Equipment but its model or item class still in Engineering
+@commands Equipment, moved in 2026-11-06: the bot stands on a 1-block pillar (out of the flowing water) and right clicks the ground, then the source, with `pbot use` (block use, then on PASS it looks at the clicked face and runs the item's own use: the bucket's fluid raytrace from its eye, the real client path); vanilla bucket place and pick up first as the control, then the fixture wooden water bucket; `/zq recipes` arrow fletching; `/zq makes creativedelight:wooden_bucket`
+@pass vanilla control: water placed and picked up (water_bucket); then the wooden bucket places and refills (wooden_water_bucket), keeps its id; fletching and bucket recipes present
+@fails bucket registry now in Equipment but its model or item class still in Engineering; control FAIL = the aim or the harness, not the wooden bucket
 @from batches/r1106spf/b1.qb
-@reviewed 2026-11-16
-# BF-FIX r1128q judge: no bot qa in this step (SQ-SPF-14 spawns and removes its own), so every pbot line read "no such bot: qa": spawn it here
+@reviewed 2026-12-12
+# r1212 rewrite (BATCH-FAULT x3): the old row used `cdevtest useair` after a fixed tp aim; the placed water flowed into
+# the bot's block and pushed it, so the second raytrace started elsewhere and hit the ground (the vanilla bucket failed
+# the same way). Now: the bot stands on a pillar at y -59 (the water at y -60 cannot reach or push it), is teleported
+# back before every use, and `pbot use` aims the raytrace at the clicked face itself
 > forceload add -16 -48 -4 -36
 sleep 2
-> pbot spawn qa -10 -60 -40 minecraft:overworld survival
+> fill -14 -60 -46 -6 -60 -36 minecraft:air replace minecraft:water
+> setblock -10 -60 -42 minecraft:air
+> setblock -10 -60 -40 minecraft:stone
+> pbot spawn qa -10 -59 -40 minecraft:overworld survival
 sleep 3
-> pbot hold qa creativedelight:wooden_water_bucket
-# 2026-12-02 fix session: buckets place through the air use with the player's aim, which `pbot use` never does (F2-D1 a): aim at the ground 2 blocks north, then useair
-> tp qa -9.5 -60 -39.5 180 39
+# control 1/2: vanilla water bucket places on the ground block's top face
+> tp qa -9.5 -59 -39.5 180 45
+> pbot hold qa minecraft:water_bucket
+> pbot use qa -10 -61 -42 up
 sleep 1
-> cdevtest useair as=qa
-sleep 1
-> execute if block -10 -60 -42 minecraft:water run say SPF51 water placed
-expect SPF51 water placed
-> data get entity qa SelectedItem
-> pbot hold qa creativedelight:wooden_bucket
-> cdevtest useair as=qa
-sleep 1
-> data get entity qa SelectedItem
-# r1212 control (third FAIL, aim never proven): the same aim with the VANILLA bucket, read below; a vanilla refill with a wooden FAIL = product
-> execute if block -10 -60 -42 minecraft:water[level=0] run say SPF51 source still there
+> execute if block -10 -60 -42 minecraft:water[level=0] run say SPF51 control placed
+expect SPF51 control placed
+# control 2/2: vanilla empty bucket picks the source up (this must pass before the wooden checks count)
+> tp qa -9.5 -59 -39.5 180 45
 > pbot hold qa minecraft:bucket
-> cdevtest useair as=qa
+> pbot use qa -10 -60 -42 up
+sleep 1
+> execute if entity @a[name=qa,nbt={SelectedItem:{id:"minecraft:water_bucket"}}] run say SPF51 control refilled
+> execute unless block -10 -60 -42 minecraft:water[level=0] run say SPF51 control source gone
+expect SPF51 control refilled
+expect SPF51 control source gone
+# flowing water left from the control dries before the wooden bucket places
+sleep 4
+# wooden 1/2: the fixture wooden water bucket places and empties
+> tp qa -9.5 -59 -39.5 180 45
+> pbot hold qa creativedelight:wooden_water_bucket
+> pbot use qa -10 -61 -42 up
+sleep 1
+> execute if block -10 -60 -42 minecraft:water[level=0] run say SPF51 water placed
+> execute if entity @a[name=qa,nbt={SelectedItem:{id:"creativedelight:wooden_bucket"}}] run say SPF51 wooden emptied
+expect SPF51 water placed
+expect SPF51 wooden emptied
+# wooden 2/2: the empty wooden bucket refills from the same source
+> tp qa -9.5 -59 -39.5 180 45
+> pbot hold qa creativedelight:wooden_bucket
+> pbot use qa -10 -60 -42 up
 sleep 1
 > data get entity qa SelectedItem
+> execute if entity @a[name=qa,nbt={SelectedItem:{id:"creativedelight:wooden_water_bucket"}}] run say SPF51 wooden refilled
+> execute unless block -10 -60 -42 minecraft:water[level=0] run say SPF51 wooden source gone
+expect SPF51 wooden refilled
+expect SPF51 wooden source gone
 > cdevtest makes creativedelight:wooden_bucket
 > cdevtest recipes fletching
 > pbot remove qa
-look water placed, empty wooden bucket after; bucket refilled with water (wooden_water_bucket) on the second use; bucket and fletching recipes present
+> setblock -10 -60 -40 minecraft:air
+> fill -14 -60 -46 -6 -60 -36 minecraft:air replace minecraft:water
 expect verb=makes item=creativedelight:wooden_bucket n=[1-9]
 expect verb=recipes text=fletching n=[1-9]
 reject \[cdevtest\] verb=\S+ .*error=
+reject no such bot
 
 ## SQ-SPF-52 | Equipment stepstools (SQ-STL-01, -02 reruns are in this boot)
 @family server/player/food
@@ -850,12 +876,13 @@ reject \[cdevtest\] verb=\S+ .*error=
 @superseded rerun list; the SQ-CBP rows, SQ-DEP-06 and the potion bucket rows of CBA.qb stand alone
 
 ## SQ-SPF-100 | Labels: fixture note and label kept, new note places
-@superseded labels are neither block entities nor entities, so no server command reads them: CQ-SPF-02 judges
+@superseded labels are neither block entities nor entities, so no server command reads them: CQ-SPF-02 judges (r1212 fix pass, 2026-12-12)
 @group A
 @commands Labels: fixture sticky note and label after boot 1 (labels are neither block entities nor `creative_labels:label` entities: `/data` cannot read them, judge in CQ-SPF-02); bot places a new note on a chest face and a floor (`/zq useitem bot`)
 @pass old note and label keep text and color; new ones place on the surface rules of SQ-LBS
 @fails Labels built 2026-11-04 against the pre-swap Common (only matters if it imports Common)
 @from batches/r1106spf/b1.qb
+@reviewed 2026-12-12
 # 2026-12-02 fix session: boot 0 fixture not part of a drive: the row places the chests, a note and a label itself
 > forceload add -24 -24 -16 -16
 sleep 2

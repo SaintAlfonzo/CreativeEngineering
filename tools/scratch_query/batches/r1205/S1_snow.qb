@@ -143,10 +143,11 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @family server/blocks/gameplay
 @group A
 @commands `grassOffPenalty` set to 1.0 (live reload) so a winter tick never spreads; a 9x9 dirt pad with a grass center in MID_WINTER, randomTickSpeed 1000 for 60 s; the same on a fresh pad in MID_SPRING; penalty restored
-@pass SRM-18: winter pad holds only its center grass (Calendar's GrassSpreadSeasonMixin runs before Compat's whole-tick replacement); spring pad 3 or more grass; LOOK Neapolitan and Vinery grass are unchanged (Vinery slab spread is SQ-SRM-05)
-@fails mixin order on SpreadingSnowyDirtBlock.randomTick (Calendar priority 800, Compat 900, Snow! Real Magic 1000)
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/GrassSpreadSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/CropSeasons.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmGrassSpreadMixin.java
-@reviewed 2026-12-04
+@pass SRM-18: winter pad holds only its center grass (Calendar's GrassSpreadSeasonMixin runs before Creative Elements' whole-tick replacement); spring pad 3 or more grass; LOOK Neapolitan and Vinery grass are unchanged (Vinery slab spread is SQ-SRM-05)
+@fails mixin order on SpreadingSnowyDirtBlock.randomTick (Calendar priority 800, Elements `SrmGrassSpreadMixin` 900, Snow! Real Magic 1000)
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/GrassSpreadSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/CropSeasons.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmGrassSpreadMixin.java
+@reviewed 2026-12-12
+@jars creativeelements creativecompat creativecalendar
 @from SRM-18
 pace 0.5
 > forceload add 11064 11232 11127 11263

@@ -133,6 +133,7 @@ expect id: "creativeequipment:red_stepstool"
 look stepstool in qa's Curios feet slot (checked); step-up packet needs the client (CQ-SPF-02)
 
 ## SQ-SPF-100 | Labels: fixture note and label kept, new note places
+@superseded labels are neither block entities nor entities, so no server command reads them: CQ-SPF-02 judges (r1212 fix pass, 2026-12-12)
 @family server/player/pack
 @group A
 @commands Labels: fixture sticky note and label after boot 1 (labels are neither block entities nor `creative_labels:label` entities: `/data` cannot read them, judge in CQ-SPF-02); bot places a new note on a chest face and a floor (`/zq useitem bot`)
@@ -142,6 +143,7 @@ look stepstool in qa's Curios feet slot (checked); step-up packet needs the clie
 @sources feature_writeup/creative_split.md
 @tier T2
 @from batches/r1106spf/b1.qb
+@reviewed 2026-12-12
 > data get block -20 -60 -19
 > data get block -17 -61 -22
 > execute as @e[type=creative_labels:label] run data get entity @s

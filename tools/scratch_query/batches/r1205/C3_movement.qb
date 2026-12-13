@@ -234,3 +234,41 @@ do {"fly": true}
 > fill 70576 100 0 70591 112 15 minecraft:air
 > forceload remove 70576 0 70591 15
 do {"macro": "clean_shot_end"}
+
+## CQ-EF-06 | Shocked I: the player cannot walk while Shocked and walks again once it ends (EF-08)
+@group client
+@reviewed 2026-12-12
+@commands survival on the floor facing east: walk forward 20 ticks (baseline); back to the start, `/effect give @s creativecommon:shocked 30 0`, `effects` read, walk forward 20 ticks, client and server positions read; `/effect clear @s`, walk forward 20 ticks
+@pass EF-08: the baseline walk covers 3 blocks or more; while Shocked I the same keys leave the player at the start (client player_pos and the server's Pos both x 70610.x); after the clear the walk covers 3 blocks or more again
+@fails moves while Shocked on both sides: `ShockedClient.onMove` (client input) not zeroing the keys; client still but server Pos moved, or a snap back: `ServerGamePacketListenerShockedMixin` / `ShockedMoves`; no walk after the clear: the client keeps the lock after the effect ends
+@from EF-08 (was SQ-EF-14, superseded 2026-12-12: a perfBot bot sends no movement input or packets)
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/ShockedClient.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerGamePacketListenerShockedMixin.java
+> forceload add 70608 0 70623 15
+sleep 2
+> effect clear @s
+> clear @s
+> fill 70608 100 0 70623 100 15 minecraft:stone
+> fill 70608 101 0 70623 106 15 minecraft:air
+> tp @s 70610.5 101 8.5 -90 0
+do [{"fly": false}, {"wait": 20}]
+> gamemode survival
+do {"walk": 20, "keys": "forward", "after": 10}
+do {"player_pos": true, "expect": "player_pos 7061[3-9](\\.\\d+)? "}
+> tp @s 70610.5 101 8.5 -90 0
+do {"wait": 10}
+> effect give @s creativecommon:shocked 30 0
+do {"wait": 10}
+do {"effects": true, "expect": "effects creativecommon:shocked amp 0"}
+do {"walk": 20, "keys": "forward", "after": 10}
+do {"player_pos": true, "expect": "player_pos 70610(\\.\\d+)? "}
+> data get entity @s Pos
+expect has the following entity data: \[70610\.\d+d, 101\.0d, 8\.5d\]
+> effect clear @s
+do {"wait": 10}
+do {"walk": 20, "keys": "forward", "after": 10}
+do {"player_pos": true, "expect": "player_pos 7061[3-9](\\.\\d+)? "}
+> gamemode creative
+do {"fly": true}
+> fill 70608 100 0 70623 106 15 minecraft:air
+> forceload remove 70608 0 70623 15
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect

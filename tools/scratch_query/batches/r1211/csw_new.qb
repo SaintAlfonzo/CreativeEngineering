@@ -1779,6 +1779,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @fails frostbittenbackport forge/biome_modifier/parched_desert.json, FBRegistry spawn placement (Monster rules)
 @absent frostbittenbackport:parched (registered after the last /dumpall)
 @from FBB-15
+@reviewed 2026-12-12
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
@@ -1795,7 +1796,7 @@ pace 0.5
 waitlog Task finished for zztest:desert 900
 > execute in zztest:desert run forceload add 1600 1600 1615 1615
 sleep 5
-> pbot spawn f15b 1608.5 130 1608.5 zztest:desert creative
+> execute in zztest:desert run pbot spawn f15b 1608.5 130 1608.5 zztest:desert creative
 waitlog bot f15b at 60
 sleep 20
 > cdevtest natspawn 1608 1608 monster calls=20000 dim=zztest:desert

@@ -11,6 +11,7 @@
 @@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/compat/CBMixinPlugin.java development/creativeBrewing/src/main/resources/META-INF/mods.toml development/creativeBrewing/src/main/resources/creativebrewing.mixins.json development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java development/creativeCalendar/src/main/resources/META-INF/mods.toml development/creativeCalendar/src/main/resources/creativecalendar.mixins.json
 @@prep spawn-animals=true
 @@prep B: toml creativeworldgen-common.toml named_mobs chance 1.0
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:dark_forest minecraft:swamp minecraft:mangrove_swamp terralith:orchid_swamp terralith:ice_marsh minecraft:mushroom_fields minecraft:taiga minecraft:birch_forest minecraft:forest terralith:yosemite_lowlands; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
 @@text
 @@text ### Round 0: Fungi Delight port (added 2026-10-23, run first)
 @@text
@@ -254,152 +255,158 @@ look farmer L3 also buys the brown and red mushroom colonies (4 colonies in all)
 @phase worldgen
 @group B (new world)
 @reviewed 2026-11-28
-@commands Chunky radius 600 around a dark forest, a swamp, mushroom fields, a taiga and a birch forest; count offline
-@pass inky cap only in dark forest and mushroom fields (plus underground); morel also in all 4 swamps; none at the surface in taiga or birch; dark-forest Fungi singles clearly rarer than brown / red; mushroom fields near upstream (huge inky about 1 in 3 chunks, huge morel 1 in 4); colonies of inky / morel on dirt or podzol (FGD-03, FGD-28 surface)
+@commands Chunky around 1700 1500 in scratch dimensions with one biome each (section @@prep): dark forest radius 300; swamp, mangrove swamp, orchid swamp, ice marsh, mushroom fields, taiga, birch forest radius 150; count the y 63 and up layer offline
+@pass inky cap only in dark forest and mushroom fields (plus underground); morel also in all 4 swamps; none at the surface in taiga or birch; at least 100 land chunks per biome; dark-forest Fungi singles clearly rarer than brown / red; mushroom fields near upstream (huge inky about 1 in 3 land chunks, huge morel 1 in 4); colonies of inky / morel on dirt or podzol (FGD-03, FGD-28 surface)
 @fails `[mushroom-spawns]` log lines (skipped, not in tag); CEConfig `mushroomSpawns` read; feature ids; placeable tags
 @jars creativecommon creativedelight
 @from batches/r1102/b5_groupB.qb
 @code development/creativeDelight/members/fungi/src/main development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mooshroom development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/resources/packs/farmersdelight development/creativeWorldgen/src/main/resources/packs/fungidelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/worldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/data/minecraft/worldgen kubejs/generation_scripts/worldgen kubejs/startup_scripts/changes
-# self-contained since r1118 R2 (2026-11-18): the five squares from r1102 b5_groupB.qb SQ-FGD-12a to -12e (setup rows,
-# not migrated); locate runs from the console (world spawn); on a world already pregenerated the chunky tasks end at once
-> locate biome minecraft:dark_forest
-waitlog (nearest minecraft:dark_forest|Could not find) 600
-capture DF nearest minecraft:dark_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {DF1} {DF3}
+# 2026-12-12 (r1212 BATCH-FAULT, judge r1212w3): the squares were centered on /locate biome answers. In 1.19.2 that is the first point of a
+# 32-block spiral where the biome shows at any sampled height, not the middle of a patch: the r1212 MF square (-4272 -4430) held 3
+# mushroom_fields chunks of 1444 (deep ocean), SW 181 swamp chunks of 1444, BI was ocean and beach with birch_taiga, and the TA square sat
+# inside the dark forest. So the per-biome rule could not be read from a square. Fixed by sampling where the biome is certain: one scratch
+# dimension per biome (section @@prep: overworld terrain, one biome everywhere, the W4W and SQ-FGD-12m pattern; 1700 1500 is land on seed
+# 8675309, and the land-chunk count guards against a seed where it is not). Seed- and biome-mod-proof: no coordinate comes from a locate.
+# The surface is read as y 63 and up: the cave rule places only below sea level and 13+ under the surface (mushroom_spawns.json), and depth
+# from the WORLD_SURFACE heightmap is no surface test under a canopy (r1212: dark-forest singles at depth 13+ at y 144 to 151). Rates
+# (mushroom_spawns.json): dark forest and swamps patch 1 in 1365, colony 1 in 60, huge 1 in 7 chunks; so the presence test counts every
+# form, and the dark forest gets radius 300 (about 1 Fungi patch per form against 5.6 brown and 2.8 red patches)
+> chunky cancel
+> chunky shape square
+> chunky world zztest:dark_forest
+> chunky center 1700 1500
 > chunky radius 300
 > chunky start
-waitlog Task finished 5400
-> locate biome minecraft:swamp
-waitlog (nearest minecraft:swamp|Could not find) 600
-capture SW nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {SW1} {SW3}
-> chunky radius 300
+waitlog Task finished for zztest:dark_forest 3600
+> chunky world zztest:swamp
+> chunky center 1700 1500
+> chunky radius 150
 > chunky start
-waitlog Task finished 5400
-> locate biome minecraft:mushroom_fields
-waitlog (nearest minecraft:mushroom_fields|Could not find) 900
-capture MF nearest minecraft:mushroom_fields is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {MF1} {MF3}
-> chunky radius 300
+waitlog Task finished for zztest:swamp 3600
+> chunky world zztest:mangrove_swamp
+> chunky center 1700 1500
+> chunky radius 150
 > chunky start
-waitlog Task finished 5400
-> locate biome minecraft:taiga
-waitlog (nearest minecraft:taiga|Could not find) 600
-capture TA nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {TA1} {TA3}
-> chunky radius 300
+waitlog Task finished for zztest:mangrove_swamp 3600
+> chunky world zztest:orchid_swamp
+> chunky center 1700 1500
+> chunky radius 150
 > chunky start
-waitlog Task finished 5400
-> locate biome minecraft:birch_forest
-waitlog (nearest minecraft:birch_forest|Could not find) 600
-capture BI nearest minecraft:birch_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {BI1} {BI3}
-> chunky radius 300
+waitlog Task finished for zztest:orchid_swamp 3600
+> chunky world zztest:ice_marsh
+> chunky center 1700 1500
+> chunky radius 150
 > chunky start
-waitlog Task finished 5400
+waitlog Task finished for zztest:ice_marsh 3600
+> chunky world zztest:mushroom_fields
+> chunky center 1700 1500
+> chunky radius 150
+> chunky start
+waitlog Task finished for zztest:mushroom_fields 3600
+> chunky world zztest:taiga
+> chunky center 1700 1500
+> chunky radius 150
+> chunky start
+waitlog Task finished for zztest:taiga 3600
+> chunky world zztest:birch_forest
+> chunky center 1700 1500
+> chunky radius 150
+> chunky start
+waitlog Task finished for zztest:birch_forest 3600
+# Chunky keeps its world: back to the overworld for the rows after this one
+> chunky world minecraft:overworld
 > save-all flush
 waitlog Saved the game 300
-shell for b in "DF {DF1} {DF3}" "SW {SW1} {SW3}" "MF {MF1} {MF3}" "TA {TA1} {TA3}" "BI {BI1} {BI3}"; do set -- $b; echo "== $1 square"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '(fungidelight:(inky_cap|morel)_mushroom|minecraft:(brown|red)_mushroom)$' --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)) --json ../fgd12_$1_singles.json; python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'fungidelight:(inky_cap|morel)_mushroom_block$' --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)); python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'fungidelight:[a-z_]+_colony$' --near 'minecraft:(dirt|coarse_dirt|podzol|rooted_dirt|grass_block|mycelium|moss_block)$' --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)); done
-# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 verdict read the five outputs without the per-biome comparison; judge each square against its own line of the pass cell: DF square inky above 0 at depth 0 and fewer than brown plus red; SW morel above 0; MF huge inky about 1 chunk in 3 and huge morel 1 in 4 (the "chunks with a match by surface biome" lines); TA and BI none at depth 0 or 1
-look rows/SQ-FGD-12.shell.txt (depth 0..1 = surface): inky cap only in dark forest and mushroom fields at the surface, morel also in the swamp; none at the surface in taiga or birch; dark-forest Fungi singles clearly rarer than brown / red; mushroom fields: huge inky in about 1 of 3 chunks, huge morel 1 of 4 ("chunks with a match by surface biome"); colonies next to dirt / podzol
+shell L="$(sed -n 's/^level-name=//p' server.properties)"; PY='import sys; sys.path.insert(0, sys.argv[1]); import region_blocks as rb; lo, hi = int(sys.argv[2]), int(sys.argv[3]); o = rb.section_blocks; f = lambda pal, idx, b: (pal, idx) if idx is None or (lo <= b and b + 15 <= hi) else (pal + ["minecraft:air"], [len(pal)] * 4096 if (b > hi or b + 15 < lo) else [v if lo <= b + (k >> 8) <= hi else len(pal) for k, v in enumerate(idx)]); rb.section_blocks = lambda s: f(*o(s), s.get("Y", 0) * 16); sys.argv = ["region_blocks.py"] + sys.argv[4:]; rb.main()'; rbl() { python3 -I -c "$PY" "$INST/tools/scratch_query" "$@"; }; for d in dark_forest swamp mangrove_swamp orchid_swamp ice_marsh mushroom_fields taiga birch_forest; do W="$L/dimensions/zztest/$d"; if [ $d = dark_forest ]; then B="1400 1200 2000 1800"; else B="1550 1350 1850 1650"; fi; echo "== $d (y 63 and up)"; rbl 63 319 blocks "$W" '(fungidelight:(inky_cap|morel)_mushroom(_block|_colony)?|minecraft:(brown|red)_mushroom)$' --box $B --json fgd12_$d.all.json; rbl 63 319 blocks "$W" 'fungidelight:(inky_cap|morel)_mushroom_block$' --box $B | grep 'surface biome' | sed 's/^ */  huge forms, /'; rbl 63 319 blocks "$W" 'fungidelight:[a-z_]+_colony$' --near 'minecraft:(dirt|coarse_dirt|podzol|rooted_dirt|grass_block|mycelium|moss_block|mud)$' --box $B | tail -1; rbl 63 319 blocks "$W" 'minecraft:(grass_block|podzol|mycelium|mud)$' --box $B --json fgd12_$d.land.json | grep 'surface biome' | sed 's/^ */  land, /'; done
+shell python3 -I -c "import json,sys; J=lambda d,k: json.load(open('fgd12_%s.%s.json' % (d,k))); n=lambda d,p: sum(v for k,v in J(d,'all')['by_id'].items() if k.startswith(p)); land=lambda d: sum(int(v.split('/')[0]) for v in J(d,'land')['chunks_with_match_by_surface_biome'].values()); want=dict(dark_forest=(1,1),mushroom_fields=(1,1),swamp=(0,1),mangrove_swamp=(0,1),orchid_swamp=(0,1),ice_marsh=(0,1),taiga=(0,0),birch_forest=(0,0)); rows=[(d,i,m,n(d,'fungidelight:inky_cap'),n(d,'fungidelight:morel'),land(d)) for d,(i,m) in want.items()]; [print('FGD-12 %s: inky cap %d (want %s), morel %d (want %s), land chunks %d' % (d,a,'some' if i else 'none',b,'some' if m else 'none',l)) for d,i,m,a,b,l in rows]; bad=[d for d,i,m,a,b,l in rows if bool(a) != bool(i) or bool(b) != bool(m)]; thin=[d for d,i,m,a,b,l in rows if l < 100]; print('FGD-12 wrong biomes:',bad,'thin land samples (inconclusive):',thin); sys.exit(1 if bad or thin else 0)"
+look rows/SQ-FGD-12.shell.txt (each dimension is one biome; y 63 and up): the FGD-12 lines say which biomes have inky cap and morel in any form (the shell fails on a wrong biome or a dimension with under 100 land chunks); dark forest: inky cap and morel singles clearly fewer than brown plus red (by_id); mushroom fields: huge inky in about 1 of 3 land chunks and huge morel 1 of 4 ("huge forms" chunks against the "land" mycelium chunks, as SQ-FGD-12m); Fungi colonies with a dirt-like neighbour (the colony line)
 
 ## SQ-FGD-13 | underground Fungi mushrooms (offline, same squares)
 @family server/worldgen/features
 @feature fungi_delight
 @phase worldgen
-@group B (new world; same squares as SQ-FGD-12)
-@commands count below y 50 and 13+ under the surface
-@pass inky and morel singles on stone, sculk or dirt floors, rare; colonies of all four only over dirt / moss / mycelium-type blocks, never bare stone; none under open sky (FGD-28 caves). Too few: raise the count or scan length (`mushroom_spawns.json`)
+@group B (same world as SQ-FGD-12)
+@commands Chunky radius 500 around 1700 1500 in the overworld; count at y 49 and lower in that square and in every scratch dimension the world has
+@pass inky and morel singles on stone, sculk or dirt floors, rare; colonies of all four only over dirt / moss / mycelium-type blocks (every colony has a dirt-like neighbour), never bare stone; none under open sky (depth 13 or more) (FGD-28 caves). Too few: raise the count or scan length (`mushroom_spawns.json`)
 @fails a load error naming `environment_scan` or `surface_relative_threshold_filter`: 1.19.2 codec field names
 @jars creativecommon creativedelight
 @from batches/r1102/b5_groupB.qb
 @code development/creativeDelight/members/fungi/src/main development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mooshroom development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/resources/packs/farmersdelight development/creativeWorldgen/src/main/resources/packs/fungidelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/worldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/data/minecraft/worldgen kubejs/generation_scripts/worldgen kubejs/startup_scripts/changes
-# self-contained since r1118 R2 (2026-11-18): the five squares from r1102 b5_groupB.qb SQ-FGD-12a to -12e (setup rows,
-# not migrated); locate runs from the console (world spawn); on a world already pregenerated the chunky tasks end at once
-> locate biome minecraft:dark_forest
-waitlog (nearest minecraft:dark_forest|Could not find) 600
-capture DF nearest minecraft:dark_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {DF1} {DF3}
-> chunky radius 300
+# 2026-12-12 (r1212 BATCH-FAULT, judge r1212w3): the row read the SQ-FGD-12 squares (wrong biomes, see there) over every height, so the deep
+# rule was mixed with surface colonies (swamp colonies at y 64 to 87) and with singles under huge mushrooms (depth 13+ at y 144 to 151);
+# and its stone-neighbour count also counted a colony on dirt beside a stone wall. The deep rule is every overworld biome (mushroom_spawns.json
+# cave_patches, cave_colonies), so no biome squares: one overworld square plus whatever scratch dimensions the world has, read at y 49 and
+# lower only (region_blocks.py has no y range; the inline wrapper blanks other heights). Colonies are tested the other way round: every one
+# must have a dirt-like neighbour. Sample: radius 500 = 3969 chunks, about 3.9 rolled chunks per single form (1 in 1024) and 33 per colony
+# form (1 in 120), each trying 8 floor spots; the shell prints the expected numbers for the chunks actually read
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 500
 > chunky start
-waitlog Task finished 5400
-> locate biome minecraft:swamp
-waitlog (nearest minecraft:swamp|Could not find) 600
-capture SW nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {SW1} {SW3}
-> chunky radius 300
-> chunky start
-waitlog Task finished 5400
-> locate biome minecraft:mushroom_fields
-waitlog (nearest minecraft:mushroom_fields|Could not find) 900
-capture MF nearest minecraft:mushroom_fields is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {MF1} {MF3}
-> chunky radius 300
-> chunky start
-waitlog Task finished 5400
-> locate biome minecraft:taiga
-waitlog (nearest minecraft:taiga|Could not find) 600
-capture TA nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {TA1} {TA3}
-> chunky radius 300
-> chunky start
-waitlog Task finished 5400
-> locate biome minecraft:birch_forest
-waitlog (nearest minecraft:birch_forest|Could not find) 600
-capture BI nearest minecraft:birch_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {BI1} {BI3}
-> chunky radius 300
-> chunky start
-waitlog Task finished 5400
+waitlog Task finished for minecraft:overworld 7200
 > save-all flush
 waitlog Saved the game 300
-shell for b in "DF {DF1} {DF3}" "SW {SW1} {SW3}" "MF {MF1} {MF3}" "TA {TA1} {TA3}" "BI {BI1} {BI3}"; do set -- $b; echo "== $1 square"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'fungidelight:(inky_cap|morel)_mushroom$' --near 'minecraft:(stone|deepslate|tuff|sculk|dirt|rooted_dirt|moss_block)$' --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)); python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '(fungidelight:[a-z_]+_colony|farmersdelight:(brown|red)_mushroom_colony)$' --near 'minecraft:(stone|deepslate|tuff|andesite|diorite|granite)$' --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)); done
-look below Y 50 and depth 13+: inky and morel singles rare, on stone / sculk / dirt floors; colonies of all four only over dirt-type blocks (a stone neighbour count near the colony total = colonies on bare stone: FAIL); none under open sky. A load error naming environment_scan or surface_relative_threshold_filter: grep latest.log
+shell L="$(sed -n 's/^level-name=//p' server.properties)"; PY='import sys; sys.path.insert(0, sys.argv[1]); import region_blocks as rb; lo, hi = int(sys.argv[2]), int(sys.argv[3]); o = rb.section_blocks; f = lambda pal, idx, b: (pal, idx) if idx is None or (lo <= b and b + 15 <= hi) else (pal + ["minecraft:air"], [len(pal)] * 4096 if (b > hi or b + 15 < lo) else [v if lo <= b + (k >> 8) <= hi else len(pal) for k, v in enumerate(idx)]); rb.section_blocks = lambda s: f(*o(s), s.get("Y", 0) * 16); sys.argv = ["region_blocks.py"] + sys.argv[4:]; rb.main()'; rbl() { python3 -I -c "$PY" "$INST/tools/scratch_query" "$@"; }; rc=0; for W in "$L" "$L"/dimensions/zztest/*; do [ -d "$W/region" ] || continue; B=""; [ "$W" = "$L" ] && B="--box 1200 1000 2200 2000"; w=$(basename "$W"); echo "== $w (y 49 and lower)"; rbl -64 49 blocks "$W" 'fungidelight:(inky_cap|morel)_mushroom$' $B --fail-depth-below 13 --json fgd13_$w.singles.json || rc=1; rbl -64 49 blocks "$W" '(fungidelight:[a-z_]+_colony|farmersdelight:(brown|red)_mushroom_colony)$' --near 'minecraft:(dirt|coarse_dirt|podzol|rooted_dirt|grass_block|mycelium|moss_block|mud|muddy_mangrove_roots)$' $B --fail-depth-below 13 --json fgd13_$w.colonies.json || rc=1; done; exit $rc
+shell python3 -I -c "import json,glob,sys; S=[json.load(open(p)) for p in sorted(glob.glob('fgd13_*.singles.json'))]; C=[json.load(open(p)) for p in sorted(glob.glob('fgd13_*.colonies.json'))]; N=sum(j['chunks_read'] for j in S); s=sum(j['total'] for j in S); c=sum(j['total'] for j in C); k=sum(v for j in C for key,v in j.items() if key.startswith('near_')); ids=dict(); [ids.__setitem__(i, ids.get(i,0)+v) for j in S+C for i,v in j['by_id'].items()]; print('FGD-13: %d chunks read at y 49 and lower; expected rolled chunks %.1f per single form (1 in 1024), %.1f per colony form (1 in 120)' % (N,N/1024,N/120)); print('FGD-13 singles %d, colonies %d (%d with a dirt-like neighbour), by id %s' % (s,c,k,ids)); ok=(k == c); few=(c == 0 and N/120 >= 30); print('FGD-13 colonies all over dirt-like blocks:',ok); print('FGD-13 no colony with 30+ expected rolled chunks per colony form (too few):',few); sys.exit(0 if ok and not few else 1)"
+look rows/SQ-FGD-13.shell.txt, y 49 and lower: inky and morel singles rare (a few, against the expected rolled chunks); colonies of all four present and every one with a dirt-like neighbour (the shell fails otherwise), none with depth under 13 (the region_blocks FAIL line). No colonies at all with 30+ expected rolled chunks per form (the shell fails on it) is the "too few" outcome of the pass cell: FAIL, finding "raise the count or scan length (mushroom_spawns.json)". A load error naming environment_scan or surface_relative_threshold_filter: grep latest.log
 
 ## SQ-FGD-14 | rooted dirt and truffle dirt (offline)
 @family server/worldgen/features
 @feature fungi_delight
 @group B, same world
-@commands Chunky over a dark forest, a cold forest (taiga, grove) and a conifer biome that is neither; count `minecraft:rooted_dirt` near the surface and `fungidelight:truffle_dirt`
-@pass both in the first two, none in the third; truffle dirt sits inside rooted dirt (FGD-32, FGD-07 placement half). Rooted dirt but no truffle dirt: modifiers ran truffle before blob, merge the two rules into one with the features in order
+@commands Chunky radius 150 around 1700 1500 in scratch dimensions with one biome each (section @@prep): dark forest, taiga (cold forest), birch forest, yosemite lowlands (the one coniferous biome outside the rule), forest; count `minecraft:rooted_dirt` and `fungidelight:truffle_dirt`
+@pass both in dark forest, taiga and birch forest (rule dark_oak, cold forest or birch since 2026-11-02); none in yosemite lowlands or forest; at least 100 land chunks each; truffle dirt sits inside rooted dirt (FGD-32, FGD-07 placement half). Rooted dirt but no truffle dirt: the blob and truffle features ran in the wrong order (one rule, blob first)
 @fails `wild_crops.json` `step`; modifier order
 @jars creativecommon creativedelight
 @from batches/r1102/b5_groupB.qb
 @code development/creativeDelight/members/fungi/src/main development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fungidelight development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mooshroom development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/resources/packs/farmersdelight development/creativeWorldgen/src/main/resources/packs/fungidelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fungidelight kubejs/data/creativedelight/worldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/data/minecraft/worldgen kubejs/generation_scripts/worldgen kubejs/startup_scripts/changes
 bootreject (?i)\b(error|exception)\b.*(truffle_dirt|rooted_dirt|wild_crops)
-# squares located and pregenerated here (r1124fx runner-1, 2026-11-24), as in SQ-FGD-12: it is not in the selection
-> locate biome minecraft:dark_forest
-waitlog (nearest minecraft:dark_forest|Could not find) 600
-capture DF nearest minecraft:dark_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {DF1} {DF3}
-> chunky radius 300
+# 2026-12-12 (r1212 BATCH-FAULT, judge r1212w3): the squares were centered on /locate biome answers. In 1.19.2 that is the first point of a
+# 32-block spiral where the biome shows at any sampled height, not the middle of a patch: the r1212 MF square (-4272 -4430) held 3
+# mushroom_fields chunks of 1444 (deep ocean), SW 181 swamp chunks of 1444, BI was ocean and beach with birch_taiga, and the TA square sat
+# inside the dark forest. So the per-biome rule could not be read from a square. Fixed by sampling where the biome is certain: one scratch
+# dimension per biome (section @@prep: overworld terrain, one biome everywhere, the W4W and SQ-FGD-12m pattern; 1700 1500 is land on seed
+# 8675309, and the land-chunk count guards against a seed where it is not). Seed- and biome-mod-proof: no coordinate comes from a locate.
+# Also the biome premise: since 2026-11-02 the rule is dark_oak, cold forest or birch (wild_crops.json rooted_dirt, fungi_delight.md 5.1.3),
+# 27 biomes (crops_by_biome.md 3), birch_taiga and haze_mountain among them, so the r1212 "neither" squares were inside the rule. The only
+# coniferous biome outside it is terralith:yosemite_lowlands (biome_traits.json: temperate grassy forest oak coniferous); minecraft:forest is
+# a second negative. Rooted dirt blobs come 1 in 3 chunks: 100 land chunks with none while the rule applied = (2/3)^100, nil
+> chunky cancel
+> chunky shape square
+> chunky world zztest:dark_forest
+> chunky center 1700 1500
+> chunky radius 150
 > chunky start
-waitlog Task finished 5400
-> locate biome minecraft:swamp
-waitlog (nearest minecraft:swamp|Could not find) 600
-capture SW nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {SW1} {SW3}
-> chunky radius 300
+waitlog Task finished for zztest:dark_forest 3600
+> chunky world zztest:taiga
+> chunky center 1700 1500
+> chunky radius 150
 > chunky start
-waitlog Task finished 5400
-> locate biome minecraft:taiga
-waitlog (nearest minecraft:taiga|Could not find) 600
-capture TA nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {TA1} {TA3}
-> chunky radius 300
+waitlog Task finished for zztest:taiga 3600
+> chunky world zztest:birch_forest
+> chunky center 1700 1500
+> chunky radius 150
 > chunky start
-waitlog Task finished 5400
-> locate biome minecraft:birch_forest
-waitlog (nearest minecraft:birch_forest|Could not find) 600
-capture BI nearest minecraft:birch_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> chunky center {BI1} {BI3}
-> chunky radius 300
+waitlog Task finished for zztest:birch_forest 3600
+> chunky world zztest:yosemite_lowlands
+> chunky center 1700 1500
+> chunky radius 150
 > chunky start
-waitlog Task finished 5400
+waitlog Task finished for zztest:yosemite_lowlands 3600
+> chunky world zztest:forest
+> chunky center 1700 1500
+> chunky radius 150
+> chunky start
+waitlog Task finished for zztest:forest 3600
+# Chunky keeps its world: back to the overworld for the rows after this one
+> chunky world minecraft:overworld
 > save-all flush
 waitlog Saved the game 300
-shell for b in "DF {DF1} {DF3}" "TA {TA1} {TA3}" "BI {BI1} {BI3}" "SW {SW1} {SW3}"; do set -- $b; echo "== $1 square"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:rooted_dirt$' --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)); python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'fungidelight:truffle_dirt$' --near 'minecraft:rooted_dirt$' --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)); done
-look both near the surface in dark forest and cold forest (taiga, grove) biomes, none in a conifer biome that is neither (read the by_biome lines; the four squares hold several biomes each, e.g. old growth or windswept forests); truffle dirt mostly with a rooted dirt neighbour. Rooted dirt but no truffle dirt: the two rules ran in the wrong order (merge them, row text)
+shell L="$(sed -n 's/^level-name=//p' server.properties)"; for d in dark_forest taiga birch_forest yosemite_lowlands forest; do W="$L/dimensions/zztest/$d"; echo "== $d"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W" 'minecraft:rooted_dirt$' --box 1550 1350 1850 1650 --json fgd14_$d.rooted.json; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W" 'fungidelight:truffle_dirt$' --near 'minecraft:rooted_dirt$' --box 1550 1350 1850 1650 --json fgd14_$d.truffle.json; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W" 'minecraft:(grass_block|podzol)$' --box 1550 1350 1850 1650 --json fgd14_$d.land.json | grep 'surface biome' | sed 's/^ */  land, /'; done
+shell python3 -I -c "import json,sys; J=lambda d,k: json.load(open('fgd14_%s.%s.json' % (d,k))); land=lambda d: sum(int(v.split('/')[0]) for v in J(d,'land')['chunks_with_match_by_surface_biome'].values()); near=lambda d: sum(v for k,v in J(d,'truffle').items() if k.startswith('near_')); rows=[(d,w,land(d),J(d,'rooted')['total'],J(d,'truffle')['total'],near(d)) for d,w in (('dark_forest',1),('taiga',1),('birch_forest',1),('yosemite_lowlands',0),('forest',0))]; [print('FGD-14 %s: land chunks %d, rooted dirt %d, truffle dirt %d (%d next to rooted dirt), want %s' % (d,l,r,t,n,'both' if w else 'none')) for d,w,l,r,t,n in rows]; bad=[d for d,w,l,r,t,n in rows if (w and (r == 0 or t == 0)) or (not w and (r or t))]; thin=[d for d,w,l,r,t,n in rows if l < 100]; print('FGD-14 wrong biomes:',bad,'thin land samples (inconclusive):',thin); sys.exit(1 if bad or thin else 0)"
+look rows/SQ-FGD-14.shell.txt: the FGD-14 lines (the shell fails on a wrong biome or under 100 land chunks); rooted dirt near the surface (depth under 13 in by_depth); truffle dirt mostly next to rooted dirt. Rooted dirt but no truffle dirt: the two features ran in the wrong order (one rule, blob first: wild_crops.json rooted_dirt)
 
 ## SQ-FGD-15 | mooshroom colors and Fungi cows by biome; summoned and egg mooshrooms red
 @family server/worldgen/biomes

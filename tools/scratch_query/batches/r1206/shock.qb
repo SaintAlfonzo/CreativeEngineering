@@ -355,7 +355,7 @@ reject verb=(makes|rdetail|tag|uses|tagsof) .*error=
 @pass ELB-17 (full set): `creativecommon:faraday_armor` holds the four Faraday pieces (plus the Dragon Loot armor, R110); the effect on f17 is refused once ("Unable to apply this effect"), on p17 it applies; after lightning p17 has Shocked III and f17 none; touching the zombie gives f17 nothing
 @fails Shocked.onApplicable / fullFaraday / touch, shocked_tags.js (#creativecommon:faraday_armor); the IE ids of the armor
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect kubejs/data/creativecommon/kubejs/tags/shocked_tags.js
-@reviewed 2026-12-06
+@reviewed 2026-12-12
 @from ELB-17
 pace 0.5
 > gamerule doMobSpawning false
@@ -419,7 +419,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown effe
 @pass ELB-16 (data): the glove is in `curios:hands` and `creativecommon:faraday_gloves`, the chestplate in `creativecommon:faraday_chestplate`. ELB-17: each piece has one pack shaped recipe (aluminum plate, rubber, the leather piece; the chestplate takes a glove; the helmet ersatz leather) and no Immersive Engineering one; armor 2, 6, 5, 2. ELB-18: glove and pieces smelt and blast to 1 aluminum ingot, IE's nugget recycling gone
 @fails equipment/faraday.js (recipes, removes), tags/curiostags.js, tags/shocked_tags.js, func/tune_armor.js (armor values)
 @code kubejs/data/creativeequipment/kubejs/equipment/faraday.js kubejs/data/creativeequipment/kubejs/tags/curiostags.js kubejs/data/creativecommon/kubejs/tags/shocked_tags.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_armor.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/faraday
-@reviewed 2026-12-06
+@reviewed 2026-12-12
 @from ELB-16 ELB-17 ELB-18
 pace 0.5
 > cdevtest tagsof creativeequipment:faraday_glove

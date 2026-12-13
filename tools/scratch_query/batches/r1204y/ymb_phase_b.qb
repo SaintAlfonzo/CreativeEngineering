@@ -5,11 +5,12 @@
 @@title Yuushya Text Block screens and phase A leftovers
 @@family client/screens/food
 @@feature vinery
+@@phase client
 @@date 2026-12-04
 @@table
 
 ## YMB-14 | Text Block screen: two lines, bold, color, mirror reach the block
-@family server/blocks/food
+@family client/screens/food
 @group client
 @commands Open the screen with the GUI Terminal, Text Input mode, type two lines, select the second, bold, a preset color, mirror; read the block
 @pass TextLines hold both lines and a bold run; isMirror set; LOOK: two rows on the block, the second bold and colored
@@ -152,9 +153,13 @@ shot inventory
 do {"screen": "close"}
 do {"macro": "clean_shot_end"}
 
-## YMB-02 | Entity Block screen: the shape button sets the collision shape
-@family server/blocks/food
+## CQ-YMB-10 | Entity Block screen: the shape button sets the collision shape
+# r1212L (2026-12-12): renamed from YMB-02, which ymb_server.qb also defines (one id in two files; r1212 resolved
+# YMB-02 to this client row and ran it in a server drive). Covers the screen half of writeup test YMB-02.
+@family client/screens/food
 @group client
+@reviewed 2026-12-12
+@from YMB-02 (ymb_phase_b.qb)
 @commands Entity Block with shape none; press the shape button once; read the state
 @pass The block is fence after one press
 @fails ShowBlockScreen shapeButton, TransformType.SHAPE
@@ -173,7 +178,7 @@ do {"wait": 10}
 expect ymb shape fence
 
 ## YMB-09 | A primitive goes into an Item Block as a layer
-@family server/blocks/food
+@family client/screens/food
 @group client
 @commands Item Block with a diamond layer, cube_0 in the offhand, add layer in the screen; read and shot
 @pass The block holds a yuushya:cube_0 layer; LOOK: the cube renders

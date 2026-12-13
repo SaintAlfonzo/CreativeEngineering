@@ -64,7 +64,7 @@ reject verb=\S+ .*done=0
 @pass millstone and crushing wheels: one recipe each, 75 % amethyst dust; IE crusher: amethyst dust + 25 % amethyst dust; no glowstone from shards
 @fails Depends on: `recipes/engineering #2`, `dust.js`
 @from batches/r1101/p1_server.qb
-@reviewed 2026-12-11
+@reviewed 2026-12-12
 # H 2026-12-11 rewrite (r1211w3cs BATCH-FAULT): the row only listed recipe ids (no chances) and the IE crusher recipe is not in `uses` (its input is a field, not getIngredients). Now rdetail reads the rolled results with chances (Create) and the IE crusher's secondaryOutputs (rdetail part=results, creativeDevtools since fix agent H); the crusher id is from the recipe export: creativeengineering:iecrushing/amethyst_shard_to_1_amethyst_dust_by_iecrushing (dust.js)
 > cdevtest uses minecraft:amethyst_shard
 expect verb=uses id=creativeengineering:createmilling/amethyst_shard_to_amethyst_dust_by_createmilling .*serializer=create:milling
