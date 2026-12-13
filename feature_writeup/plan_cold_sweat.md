@@ -1352,10 +1352,15 @@ The owner left every item at its default in the decisions prompt, so each is a r
   stays pinned. Every other open rework row is built.
 - **`temperature #74` dripping overlay:** `textureswapper/palette_swap.py` on the existing wet-droplet overlay, palette
   taken from each sticky fluid's own still texture; one overlay per fluid, each with its own `sources.csv` row.
-- **CS-185, CS-186 review flow:** the agent lists first, the owner rules, then the changes are built. Lists:
-  [bug_mob_list.csv](cold_sweat/bug_mob_list.csv) (`temperature #103`; the bug mobs, plus the current fire, heat and
-  flesh members for completeness) and [heat_hats_list.csv](cold_sweat/heat_hats_list.csv) (`temperature #79`; heat
-  hats and hoods, mostly Simple Hats). Entries marked UNCERTAIN in the reason column need an owner answer.
+- **CS-185 ruling (`temperature #103`, owner, 2026-12-13):** warm bugs are `cockroach`, `fly`, `minecraft:spider`,
+  `plantain_spider`, `leafcutter_ant`, `minecraft:bee`, `minecraft:cave_spider`, `minecraft:silverfish` and
+  `supplementaries:firefly`; `tarantula_hawk` stays warm; the cave centipede (head, body, tail) is exempt. The firefly is
+  pinned for investigation (row `temperature #116`). List with rulings:
+  [bug_mob_list.csv](cold_sweat/bug_mob_list.csv). Build owed.
+- **CS-186 ruling (`temperature #79`, owner, 2026-12-13):** `simplehats:explorerhat`, `fez`, `fishing_hat`, `bandana`,
+  `bandanargb` act like leather. The sun hat family (cool clothing, heat only) gains `wardrobe:farmers_hat_helmet`,
+  `simplehats:farmerbrim`, `hearthandharvest:farmers_hat`, `simplehats:sombrero`, `cowboy`, `cowboyrgb` and `palmtree`.
+  Every other row of [heat_hats_list.csv](cold_sweat/heat_hats_list.csv) is unchanged. Build owed.
 - **`creative-split #5`** (creativecompat -> creativeelements rename): go ahead; the CS-34 hold is cleared. Runs last in
   its lane.
 
