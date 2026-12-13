@@ -28,14 +28,17 @@
     "ImmersiveArmorMaterialAccessor",
     "ImmersiveArmorMaterialMixin",
     "WardrobeApronSlotMixin",
-    "CuriosQuiverQuickMoveMixin"
+    "CuriosQuiverQuickMoveMixin",
+    "CuriosContainerColumnsMixin"
   ],
   "client": [
     "BackpackSkinItemRendererMixin",
     "BackpackSkinBakedModelMixin",
     "BackpackSkinWornMixin",
     "ArmorBarRendererAccessor",
-    "ArmorBarRendererOverflowTickMixin"
+    "ArmorBarRendererOverflowTickMixin",
+    "CuriosScreenColumnsMixin",
+    "CuriosJeiAreaMixin"
   ],
   "server": []
 }

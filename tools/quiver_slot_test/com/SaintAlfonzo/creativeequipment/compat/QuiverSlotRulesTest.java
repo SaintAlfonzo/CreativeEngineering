@@ -48,7 +48,7 @@ public class QuiverSlotRulesTest {
 		check(pick(menu, Set.of(quiver, belt, back)) == -1, "all three taken: left to Curios");
 		List<String> closed = List.of("head", "back", "belt", "feet");
 		check(pick(closed, Set.of()) == 2, "no belt worn (quiver slot closed, not in the menu): belt");
-		check(pick(List.of("head", "back", "charm"), Set.of()) == 1, "belt slot scrolled out of view: back");
+		check(pick(List.of("head", "back", "charm"), Set.of()) == 1, "no belt slot in the menu: back");
 		List<String> twoBacks = List.of("back", "back", "belt");
 		check(pick(twoBacks, Set.of(2)) == 0, "belt taken, two back slots: the first free back");
 		check(pick(twoBacks, Set.of(0, 2)) == 1, "first back taken: the second");

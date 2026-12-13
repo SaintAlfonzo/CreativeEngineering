@@ -41,7 +41,15 @@ public class EquipmentMixinPlugin extends GatedMixinPlugin {
 			// Wardrobe aprons in the chest armor slot (wardrobe/; temperature #101)
 			Map.entry("WardrobeApronSlotMixin", List.of("wardrobe")),
 			// Quiver shift-click order quiver, belt, back in the Curios screen (compat/QuiverSlot; temperature #101)
-			Map.entry("CuriosQuiverQuickMoveMixin", List.of("curios")));
+			Map.entry("CuriosQuiverQuickMoveMixin", List.of("curios")),
+			// Curios screen without a scroll bar, every slot in columns of 8 (compat/CuriosColumns; interface #35)
+			Map.entry("CuriosContainerColumnsMixin", List.of("curios")),
+			Map.entry("CuriosScreenColumnsMixin", List.of("curios")));
+
+	/** Mixins that need every one of these mods (the table above needs any one). */
+	private static final Map<String, List<String>> NEEDS_ALL = Map.of(
+			// Curios' JEI handler: its JEI area widened to the columns (interface #35)
+			"CuriosJeiAreaMixin", List.of("curios", "jei"));
 
 	/** Tested version ranges. */
 	private static final Map<String, String> MOD_RANGE = Map.ofEntries(
@@ -49,5 +57,12 @@ public class EquipmentMixinPlugin extends GatedMixinPlugin {
 
 	public EquipmentMixinPlugin() {
 		super("[creativeequipment]", NEEDS_MOD, MOD_RANGE);
+	}
+
+	@Override
+	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+		List<String> all = NEEDS_ALL.get(mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1));
+		if (all != null) return all.stream().allMatch(GatedMixinPlugin::isLoaded);
+		return super.shouldApplyMixin(targetClassName, mixinClassName);
 	}
 }

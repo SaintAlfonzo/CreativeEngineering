@@ -83,8 +83,9 @@ public final class QuiverSlot {
 
 	/**
 	 * Shift-click of a #curios:quiver item in the Curios screen: into the first free, accepting quiver, belt or back slot
-	 * shown, in that order. Returns what CuriosContainer.quickMoveStack returns on a move, or null to leave the click to
-	 * Curios (not a quiver, not from the inventory, or no such slot free).
+	 * in that order; every curio slot is in the menu, as the Curios screen has no paging (CuriosContainerColumnsMixin).
+	 * Returns what CuriosContainer.quickMoveStack returns on a move, or null to leave the click to Curios (not a quiver,
+	 * not from the inventory, or no such slot free).
 	 */
 	public static ItemStack quickMove(AbstractContainerMenu menu, int index) {
 		if (!QuiverSlotRules.quickMoveSource(index) || index >= menu.slots.size()) return null;

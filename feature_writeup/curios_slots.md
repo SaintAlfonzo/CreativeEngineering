@@ -1,6 +1,6 @@
 # Curios slots
 
-Test prefix **CS-** · Last updated **2026-12-12** (quiver slot, section 2) · Overall status **BUILT (IMC fix 2026-11-01; slot line 2026-11-02; mouth tag dropped and Face render 2026-11-02), in Creative Common 1.1.07 installed 2026-11-02, Creative Compat / Creative Delight changes not built into mods/, untested in game**
+Test prefix **CS-** · Last updated **2026-12-12** (quiver slot, section 2; screen layout, section 3) · Overall status **BUILT (IMC fix 2026-11-01; slot line 2026-11-02; mouth tag dropped and Face render 2026-11-02), in Creative Common 1.1.07 installed 2026-11-02, Creative Compat / Creative Delight changes not built into mods/, untested in game**
 
 ## 0. At a glance
 
@@ -17,6 +17,7 @@ Nothing registered **hands**, and no mod offers a mouth or face slot. The pack n
 | Face slot (1, priority 50 between head and necklace, vanilla empty helmet icon, lang "Face"; own `empty_face_slot.png` dropped 2026-11-04, it rendered as the missing texture) | `CuriosSlots` (`minecraft:item/empty_armor_slot_helmet`), `curios.identifier.face` in `lang/en_us.json` |
 | Feet slot (1, priority 190 between belt and charm, vanilla empty boots icon, lang "Feet"), 2026-10-29 | `CuriosSlots`, `curios.identifier.feet` in `lang/en_us.json` |
 | Quiver slot (0 slots until a belt opens 1, priority 181 under belt, Supplementaries' quiver slot icon, lang "Quiver"), 2026-12-12 | `CuriosSlots`, `compat/QuiverSlot.java`, `compat/QuiverSlotRules.java`, section 2 |
+| Curios screen: no scroll bar, every slot shown in columns of 8 growing left of the inventory, 2026-12-12 | `compat/CuriosColumns.java`, `mixin/CuriosContainerColumnsMixin`, `mixin/CuriosScreenColumnsMixin`, section 3 |
 | Feet items: the 16 stepstools ([stepstool.md](stepstool.md)) | tag `curios:feet` = `#creativeequipment:stepstools`, [curiostags.js](../kubejs/server_scripts/tags/curiostags.js) |
 | Player gets all three slots | IMC slots go to every player by default (no entities file in 5.1.x) |
 | Hands items: Falconry Glove (the only glove in the pack) | tag `curios:hands`, [curiostags.js](../kubejs/server_scripts/tags/curiostags.js) |
@@ -75,12 +76,33 @@ Arrows quiver is removed from the pack.
 | Login and respawn | Curios copies slot modifiers to the respawned player even when the belt dropped at death; `QuiverSlot` removes the modifier on login and respawn when belt slot 0 holds no belt |
 | Belts | `#creativeequipment:belts` = Botania's Sojourner's Sash, Globetrotter's Sash, Tectonic Girdle, Planestrider's Sash ([curiostags.js](../kubejs/data/creativeequipment/kubejs/tags/curiostags.js), item_dict `i.t_belts`) |
 | Quiver items | `#curios:quiver` (and `#curios:belt`) = Supplementaries' quiver, same script (`i.t_curios_quiver`) |
-| Shift-click order | quiver -> belt -> back. Curios fills slots in slot-type priority order, where back (80) is before belt (180), and reordering the presets would move every other item. Creative Equipment `mixin/CuriosQuiverQuickMoveMixin` (on `CuriosContainer.quickMoveStack`, gated on Curios) sends a `#curios:quiver` item shift-clicked from the inventory, hotbar or offhand to the first free accepting quiver, belt or back slot shown, in that order (`QuiverSlotRules.pick`); otherwise Curios' own rule runs. Only slots on the Curios screen's current scroll page count, as for Curios' own shift-click |
+| Shift-click order | quiver -> belt -> back. Curios fills slots in slot-type priority order, where back (80) is before belt (180), and reordering the presets would move every other item. Creative Equipment `mixin/CuriosQuiverQuickMoveMixin` (on `CuriosContainer.quickMoveStack`, gated on Curios) sends a `#curios:quiver` item shift-clicked from the inventory, hotbar or offhand to the first free accepting quiver, belt or back slot shown, in that order (`QuiverSlotRules.pick`); otherwise Curios' own rule runs. Every curio slot counts: the Curios screen has no paging (section 3) |
 | Right-click equip | Not applicable: Curios' right-click equip works only for items with a curio capability, and Supplementaries' quiver has none (right click keeps Supplementaries' own use) |
 
 The item tags come from Creative Common's item_dict keys, so the slot opens only once a Creative Common jar with those
 keys is installed; until then the tags are empty and the slot stays closed. Rules and constants are in
 `QuiverSlotRules` (plain Java), checked headless by `tools/test_quiver_slot.sh`. Live check: CSW-108 in
+[user_checks.md](testing/user_checks.md).
+
+## 3. Curios screen layout
+
+**BUILT 2026-12-12, installed, untested in game** (row `interface #35`; owner ruling 2026-12-12). Curios 5.1.6.4 shows
+8 curio slots and a scroll bar; its client config has no layout option. Creative Equipment replaces the paging: every
+visible curio slot is shown at once, in columns of up to 8 slots (the inventory panel's height) that grow to the LEFT
+of the inventory. Slot order is Curios' menu order (slot-type priority): top to bottom, then the next column further
+left. Layout math is plain Java in `compat/CuriosColumns`, checked headless by `tools/test_curios_columns.sh`.
+
+| Part | How |
+|---|---|
+| Menu | `mixin/CuriosContainerColumnsMixin` on `CuriosContainer.scrollToIndex` (Curios' slot builder, run on open and by `resetSlots` whenever a slot count changes): the page size 8 becomes unlimited and each new `CurioSlot` / `CosmeticCurioSlot` is placed by `CuriosColumns` (slot k: column k / 8, row k % 8). `canScroll` is false and `scrollTo` does nothing. Every curio slot is in the menu, so Curios' own shift-click (to slots 46 and up) and the quiver order (section 2) see all of them |
+| Columns | Column 0 is Curios' own column (slot x -18, cosmetic x -37). Each further column is 20 px left (39 with cosmetic slots: when any slot type has cosmetics every column is cosmetic-wide, as Curios' own flag works). Two pixels part the slot frames of neighboring columns, and a slot's render toggle button (top right, 8x8) stays clear of the next column |
+| Panel art | Curios' own strip (`curios:textures/gui/inventory.png`, u 0 width 27, or u 92 width 46 with cosmetics) drawn once per column, right to left, so each strip covers the left border of the one to its right and the columns join into one panel; a shorter last column gets its own bottom border. Cosmetic slot frames as Curios draws them. No new texture |
+| Screen | `mixin/CuriosScreenColumnsMixin` (client): no scroll bar, scroll bar click area or its 30 px; the recipe book's room (`widthTooNarrow`, needed width 379 + 2 x panel extent, at least Curios' 431) and the screen position count every column. With the book open beside the inventory the panel starts right of the book; otherwise the screen is centered and moved right when the panel would leave the left edge (the inventory never leaves the right edge). Render toggle buttons follow their slots (Curios' `updateRenderButtons`) |
+| Slots opening at runtime | When the client menu rebuilds (Curios' slot-modifier sync, e.g. the quiver slot opening with a belt), `compat/CuriosScreenColumnsClient` lays the open Curios screen out again as on a window resize: position, panel, buttons and recipe book follow at once |
+| JEI | `mixin/CuriosJeiAreaMixin` (client, needs Curios and JEI) widens the area Curios' JEI handler keeps free of JEI's item list to every column; the recipe book areas stay |
+| Other mods | No other jar in the pack references Curios' screen or menu classes (checked 2026-12-12: corpsecurioscompat and Creative Compat's corpse code use only the Curios API). The creative inventory has only Curios' button (no tab in 5.1.6.4), which opens this screen |
+
+Mixins are gated on Curios in `EquipmentMixinPlugin` (the JEI one on both mods). Live check: CSW-109 in
 [user_checks.md](testing/user_checks.md).
 
 ## 7. Tests
@@ -105,3 +127,4 @@ keys is installed; until then the tags are empty and the slot stays closed. Rule
 
 - 2026-11-17: Tests renumbered 7 (was 2) to match the writeup layout; History added (plan_rules_fixes.md V-53).
 - 2026-12-12: Section 2, quiver slot (temperature #101, CS-180).
+- 2026-12-12: Section 3, Curios screen layout without a scroll bar (interface #35).
