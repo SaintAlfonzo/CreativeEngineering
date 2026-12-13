@@ -17,10 +17,15 @@
 @@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java
 
 ## BR-107 | Long falls into deep snow: 10 blocks into 8 blocks stops 3 under the top, 70 blocks stops 4 under, a 2-block pile stops 1 above its base; no damage; no sideways move under the walk layer
+@reviewed 2026-12-13
 @group A
-@commands two 8-block piles (64 layers, top y -52) and a 2-block pile (top y -58); vulnerable bare bots dropped 10 blocks (b107a), 70 blocks (b107b) into the 8-block piles and 10 blocks (b107c) into the 2-block pile; y and health 3 s after landing; b107b then walks sideways for 8 ticks
-@pass b107a y -55.0 and health 20; b107b y -56.0 (one more block for the full 64 blocks of drop); b107c y -59.0 (1 above the base, not 3 under its top) and health 20; b107b's 8-tick moveto moves under 0.1 blocks sideways (it climbs first; 1 block takes about 17 ticks)
-@fails a and b both at -55.0: the drop term of SnowPileMath.floorLayers(pile, drop) / Pile.floor(drop) not applied; c at -61 or on top: the base clamp; health below 20: SnowFallDamageMixin depth scaling; sideways move: SnowPileMotion lock under the 3-block walk layer
+@commands two 8-block piles (64 layers, top y -52) and a 2-block pile (top y -58); cows (LivingEntity, server-side fall physics) summoned 10 blocks (column a), 70 blocks (column b) above the 8-block piles and 10 blocks above the 2-block pile (column c); y and health 4 s after landing; then a bot placed at column b's floor walks sideways for 8 ticks
+@pass cow a y -55.0 and health within 0.5 of max; cow b y -56.0 (one more block for the full 64 blocks of drop) and health within 0.5 of max; cow c y -59.0 (1 above the base, not 3 under its top) and health within 0.5 of max; the bot's 8-tick moveto under the walk layer moves under 0.1 blocks sideways
+@fails a and b both at -55.0: the drop term of SnowPileMath.floorLayers(pile, drop) / Pile.floor(drop) not applied; c at -61 or on top: the base clamp; health a whole heart or more below max: SnowFallDamageMixin depth scaling (winter freeze ticks cost under 0.1 in 4 s, hence the 0.5 margin); sideways move: SnowPileMotion lock under the 3-block walk layer; no cow found: it walked out of its 5x5 column (widen the read radius)
+# 2026-12-13 rewrite (r1212Lreh judge): a perfBot sends no move packets, so a player's fallDistance never builds
+# from a tp drop (b107b stopped at -55, not -56), and health==20 tripped on winter freeze damage (19.93). The fall
+# code is LivingEntity's (SnowFallDamageMixin targets LivingEntity, SnowPileMotion reads e.fallDistance), so cows
+# fall under server physics instead; the health check allows the freeze ticks.
 pace 0.5
 > forceload add 17000 15000 17047 15031
 sleep 2
@@ -32,33 +37,26 @@ sleep 2
 > fill 17002 -60 15004 17006 -53 15008 minecraft:snow[layers=8]
 > fill 17012 -60 15004 17016 -53 15008 minecraft:snow[layers=8]
 > fill 17022 -60 15004 17026 -59 15008 minecraft:snow[layers=8]
-> pbot spawn b107a 17004.5 -51 15010.5 minecraft:overworld survival
+> kill @e[type=minecraft:cow,x=17000,y=-61,z=15000,dx=47,dy=90,dz=31]
+> summon minecraft:cow 17004.5 -42 15006.5
+> summon minecraft:cow 17014.5 18 15006.5
+> summon minecraft:cow 17024.5 -48 15006.5
+sleep 9
+> cdevtest entities 17004.5 -55 15006.5 3 type=minecraft:cow
+> cdevtest entities 17014.5 -56 15006.5 3 type=minecraft:cow
+> cdevtest entities 17024.5 -59 15006.5 3 type=minecraft:cow
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'verb=entities type=minecraft:cow uuid=\\S+ x=(17[0-9.]+) y=(-?[0-9.]+) z=\\S+ health=([0-9.]+) max=([0-9.]+)', L)[-3:]; c={('a' if float(x)<17010 else 'b' if float(x)<17020 else 'c'): (float(y), float(h), float(m)) for x,y,h,m in R}; print('BR-107 cows', c); want={'a': -55.0, 'b': -56.0, 'c': -59.0}; ok=len(c)==3 and all(abs(c[k][0]-want[k])<0.06 and c[k][1]>=c[k][2]-0.5 for k in want); sys.exit(0 if ok else 1)"
 > pbot spawn b107b 17014.5 -51 15010.5 minecraft:overworld survival
-> pbot spawn b107c 17024.5 -57 15010.5 minecraft:overworld survival
 sleep 5
-> clear b107a
 > clear b107b
-> clear b107c
-> effect clear b107a
 > effect clear b107b
-> effect clear b107c
-> pbot vulnerable b107a on
-> pbot vulnerable b107b on
-> pbot vulnerable b107c on
-> tp b107a 17004.5 -42 15006.5
-> tp b107b 17014.5 18 15006.5
-> tp b107c 17024.5 -48 15006.5
-sleep 8
-> cdevtest player b107a
-> cdevtest player b107b
-> cdevtest player b107c
-shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); g=lambda b,k: float(re.findall(r'verb=player name='+b+r' .*? '+k+r'=(-?[0-9.]+)', L)[-1]); y={b: g(b,'y') for b in ('b107a','b107b','b107c')}; h={b: g(b,'health') for b in ('b107a','b107c')}; print('BR-107 y', y, 'health', h, 'b107b health', g('b107b','health')); ok=abs(y['b107a']+55)<0.06 and abs(y['b107b']+56)<0.06 and abs(y['b107c']+59)<0.06 and h['b107a']==20 and h['b107c']==20; sys.exit(0 if ok else 1)"
+> tp b107b 17014.5 -56 15006.5
+sleep 2
 > pbot moveto b107b 17018.5 15006.5 walk 8
 waitlog verb=pbot\.moveto bot=b107b end=\w+ 10
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); d=float(re.findall(r'verb=pbot\.moveto bot=b107b end=\w+ .*?dist=([0-9.]+)', L)[-1]); print('BR-107 sideways distance in 8 ticks under the walk layer', d); sys.exit(0 if d < 0.1 else 1)"
-> pbot remove b107a
 > pbot remove b107b
-> pbot remove b107c
+> kill @e[type=minecraft:cow,x=17000,y=-61,z=15000,dx=47,dy=90,dz=31]
 > fill 17000 -61 15000 17047 25 15031 minecraft:air
 > fill 17000 -61 15000 17047 -61 15031 minecraft:grass_block
 > season set MID_SPRING
@@ -75,6 +73,7 @@ sleep 2
 > season set MID_WINTER
 > weather clear 1000000
 > gamerule doMobSpawning false
+> difficulty easy
 > time set midnight
 > fill 17000 -60 15000 17047 -50 15031 minecraft:air
 > fill 17000 -61 15000 17047 -58 15031 minecraft:stone
@@ -113,6 +112,7 @@ shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').r
 > pbot remove b108w
 > kill @e[tag=z108]
 > kill @e[tag=s108]
+> difficulty peaceful
 > fill 17000 -61 15000 17047 -50 15031 minecraft:air
 > fill 17000 -61 15000 17047 -61 15031 minecraft:grass_block
 > season set MID_SPRING

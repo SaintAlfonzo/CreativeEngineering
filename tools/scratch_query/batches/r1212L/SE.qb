@@ -107,7 +107,7 @@ count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv
 expect \be47a has the following entity data: (?!20\.0f)\d
 expect \be47b has the following entity data: (?!20\.0f)\d
 expect \be47c has the following entity data: (?!20\.0f)\d
-expect \be47d has the following entity data: .*Amplifier:1b
+expect \be47d has the following entity data: .*Amplifier: ?1b
 expect Named entity .* died: e47a (was shocked off a ledge|death\.creativecommon\.shocked\.fall)
 expect Named entity .* died: e47d (was shocked off a ledge|death\.creativecommon\.shocked\.fall)
 expect Named entity .* died: e47b (?!was shocked off|death\.creativecommon)\S
@@ -120,6 +120,9 @@ reject verb=(use|break|state|items|energy|place|makes|tagsof) .*error=
 
 ## SQ-ELB-48 | SE-36 default: a feather-on-a-stick line death draws the plain pool, never "went fishing for volts"
 @group A
+@modset nonumarevive
+@reviewed 2026-12-13
+# 2026-12-13: NumaRevive downed the bots instead of killing them (r1212Lreh, gotchas r1129g): run without it
 @commands a 5-copper LV row one block up (y -59), both ends wired, hammered; a 2-high stone landing shelf behind it (as SQ-ELB-31); three vulnerable bots, max health 1 (instant health clamps the health to it), 3.5 blocks north facing south 15 degrees up, each cast a Domestication Innovation feather on a stick (`pbot useitem`) across the row; `/elbq line` reads
 @pass SE-36 default (ELB-31 feather half, ELB-43): SETUP: each cast reads a line (`kind=rod`, FeatherEntity is a fishing hook); each bot that dies reads one of the five pool lines; none reads "went fishing for volts" (with the alternative about 1 in 6 per death would). At least one bot dies, else the row is open (the line shock may be slight from creative energy: no damage)
 @fails LineShocks (feather line as RodLine), ShockDeaths fishing check (only minecraft:fishing_rod adds the fishing line; the default); no death: line damage scaled to near 0 from the creative-energy source (r1211 note on electrified-blocks #15), not a product fault for this row; AIM: see r1210/elb_lines.qb header

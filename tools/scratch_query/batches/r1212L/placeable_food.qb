@@ -53,8 +53,9 @@ expect verb=state pos=27006,-60,27006 state="?creativedelight:placed_corn_popsic
 > clear pl12
 > item replace entity pl12 inventory.0 with creativedelight:corn_popsicle
 > pbot inv pl12 select 0
-> pbot use pl12 27004 -60 27006 up
+# popsicle first: the stew goes into the empty main hand (DisplayDelight setItemInHand), which would make the next click not an empty-hand one (r1212Lreh, PL-12)
 > pbot use pl12 27006 -60 27006 up
+> pbot use pl12 27004 -60 27006 up
 sleep 1
 > execute if block 27004 -60 27006 minecraft:air run say PL12 stew cell air
 > execute if block 27006 -60 27006 minecraft:air run say PL12 popsicle cell air
@@ -82,10 +83,10 @@ expect Found 1 matching items? on player pl12
 > forceload remove 27000 27000 27015 27015
 reject \[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
 
-## PL-13 | Crouch-click dish: holding stone, a sneak click takes a Beef Stew and a plate of three Hamburgers (plate stays, nothing placed); full inventory drops at the feet
+## PL-13 | Crouch-click dish: holding stone, a sneak click takes a Beef Stew and a plate of three Cabbage Rolls (plate stays, nothing placed); full inventory drops at the feet
 @group A
-@commands bot pl13 (survival); a stew sneak-placed; a displaydelight:food_plate set, three farmersdelight:hamburger put on it by plain `pbot use`; `pbot hold pl13 minecraft:stone 1`, sneak, `pbot use` on the stew and on the plate; then a set displaydelight:beef_stew, the inventory filled with stone (`give` 2304), sneak click again
-@pass the stew cell air and the stew in the inventory; the plate block entity lists hamburgers before, the plate cell is still `displaydelight:food_plate` after and three hamburgers are in the inventory; no stone above either cell and the bot still holds its 1 stone; with the full inventory the stew cell is air and a farmersdelight:beef_stew item entity lies by the bot. LOOK: the plate's block entity line before the click shows three hamburgers
+@commands bot pl13 (survival); a stew sneak-placed; a displaydelight:food_plate set, three farmersdelight:cabbage_rolls put on it by plain `pbot use`; `pbot hold pl13 minecraft:stone 1`, sneak, `pbot use` on the stew and on the plate; then a set displaydelight:beef_stew, the inventory filled with stone (`give` 2304), sneak click again
+@pass the stew cell air and the stew in the inventory; the plate block entity lists cabbage rolls before, the plate cell is still `displaydelight:food_plate` after and three cabbage rolls are in the inventory; no stone above either cell and the bot still holds its 1 stone; with the full inventory the stew cell is air and a farmersdelight:beef_stew item entity lies by the bot. LOOK: the plate's block entity line before the click shows three cabbage rolls
 @fails PlacedFoodPickup (Kind DISPLAY with an item in hand, giveItemToPlayer drops when full), DisplayDelightPickup (Food Plate: every item, plate stays); stone placed = the event not canceled (client and server both cancel)
 @from PL-13
 pace 0.5
@@ -105,18 +106,18 @@ sleep 4
 > pbot use pl13 27036 -61 27006 up
 > pbot sneak pl13 off
 > setblock 27040 -60 27006 displaydelight:food_plate
-> pbot hold pl13 farmersdelight:hamburger 1
+> pbot hold pl13 farmersdelight:cabbage_rolls 1
 > pbot use pl13 27040 -60 27006 up
-> pbot hold pl13 farmersdelight:hamburger 1
+> pbot hold pl13 farmersdelight:cabbage_rolls 1
 > pbot use pl13 27040 -60 27006 up
-> pbot hold pl13 farmersdelight:hamburger 1
+> pbot hold pl13 farmersdelight:cabbage_rolls 1
 > pbot use pl13 27040 -60 27006 up
 sleep 1
 > cdevtest state 27036 -60 27006
 expect verb=state pos=27036,-60,27006 state="?displaydelight:beef_stew\b
 > say PL13 plate before
-> data get block 27040 -60 27006
-expect 27040, -60, 27006 has the following block data: .*farmersdelight:hamburger
+> cdevtest state 27040 -60 27006
+expect verb=state pos=27040,-60,27006 state="?displaydelight:plated_cabbage_rolls\[.*stacks=3
 > clear pl13
 > pbot hold pl13 minecraft:stone 1
 > pbot sneak pl13 on
@@ -129,16 +130,16 @@ sleep 1
 > execute if block 27040 -60 27006 displaydelight:food_plate run say PL13 plate stays
 > execute if block 27040 -59 27006 minecraft:air run say PL13 nothing placed on the plate
 > execute if data entity pl13 Inventory[{id:"farmersdelight:beef_stew"}] run say PL13 stew taken
-> execute if data entity pl13 Inventory[{id:"farmersdelight:hamburger",Count:3b}] run say PL13 three hamburgers taken
+> execute if data entity pl13 Inventory[{id:"farmersdelight:cabbage_rolls",Count:3b}] run say PL13 three rolls taken
 > execute if data entity pl13 SelectedItem{id:"minecraft:stone",Count:1b} run say PL13 still holds its stone
 expect PL13 stew cell air
 expect PL13 nothing placed on the stew
 expect PL13 plate stays
 expect PL13 nothing placed on the plate
 expect PL13 stew taken
-expect PL13 three hamburgers taken
+expect PL13 three rolls taken
 expect PL13 still holds its stone
-look PL-13: the `PL13 plate before` block data holds three hamburgers (a single hamburger item of count 3 or three entries)
+# r1212Lreh: hamburgers plate one at a time only (SimplePlatedFoodBlock max 1); the three-stack dish is plated_cabbage_rolls (stacks=3)
 # full inventory: the taken stew drops at the bot
 > setblock 27044 -60 27006 displaydelight:beef_stew
 > tp pl13 27044.5 -60 27004.5
