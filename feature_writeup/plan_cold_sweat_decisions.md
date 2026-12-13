@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-12 (later): CS-182 (body cue defaults, row `temperature #96`) is an agent default, built, unconfirmed. Status 2026-12-12: CS-163, CS-164 answered (plan 11.4). CS-176 (villager clothing pool rates) answered, a ruling in plan 11.4; CS-177 to CS-179, CS-181 answered 2026-12-12 (plan 11.4); CS-180 answered 2026-12-12 (fletcher's belt dropped, plan 11.4). No question open. Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update, CS-161 to CS-162 of `mod-integration #163` (plan section 12), CS-163 to CS-170 of the r1211w2b fix pass (owner questions from scratch results, and three fix defaults). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-12 (later): CS-182 (body cue defaults, row `temperature #96`) answered: accepted until the in-game checks (plan 11.4). Status 2026-12-12: CS-176 (villager clothing pool rates) answered, a ruling in plan 11.4; CS-177 to CS-179, CS-181 answered 2026-12-12 (plan 11.4); CS-180 answered 2026-12-12 (fletcher's belt dropped, plan 11.4). Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update, CS-161 to CS-162 of `mod-integration #163` (plan section 12), CS-163 to CS-170 of the r1211w2b fix pass (owner questions from scratch results, and three fix defaults). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -522,23 +522,4 @@ default, CS-48) plains snow from y48 up in mid winter (as CSW-81); the row now e
 keeps the spring half (snow at y300, none at y260). Readouts in rain read lower than the dry value snow follows.
 - a: as changed (rec)
 - b: make plains winter snow start higher (a product change to the region numbers)
-- Answer:
-
-CS-182. **Body cue numbers and particles (agent default 2026-12-12, built, unconfirmed; CSW-110, CSW-H39, CSW-H40, row
-`temperature #96`).** Other players (and you in third person) see temperature on players and mobs. Drops: falling water
-drips from knees to shoulders while wet, one every 24 / 10 / 4 ticks at a little wet (wetness 0.05 to 0.35) / wet (to
-0.7) / soaked, size 0.6 / 0.8 / 1.0; mobs have no wetness, so a mob drips for 15 s after leaving water and a little
-while in rain. Sweat: at warm / hot / burning (not when spicy food cancels sweating) a falling water drip tinted white
-on the upper body, falling slowly for 8 to 14 ticks, every 30 / 12 / 6 ticks, size 0.5 / 0.7 / 0.9 (drips draw opaque
-in 1.19.2, so size stands in for opacity). Breath: at chilly / cold / freezing 2 / 3 / 4 white cloud puffs (the smoke
-sprites, translucent) from the mouth in the facing direction, drifting forward and up, fading in about 1 s, every 80 /
-50 / 30 ticks at opacity 0.3 / 0.5 / 0.75. Who: players in survival or adventure; mobs of kind animal, villager,
-generic and heat, never undead or golems (skeletons, zombies, fire, slimes, frozen, bugs, flesh, creepers and water
-mobs show neither). Skipped: invisible entities, spectators, you in first person (your existing face puff and head
-drips stay), past `bodyCueRange` 24 blocks; client `bodyCues` turns all off, Particles Decreased halves the rates,
-Minimal turns them off. Sync: one byte per entity on change (level and wet bucket), to it and its trackers.
-- a: as built (rec)
-- b: other numbers (say which: rates, sizes, opacity, range)
-- c: breath with gray smoke (the smoke particle itself, opaque, no opacity scaling) instead of white cloud puffs
-- d: also breath and sweat on undead, golems or other kinds (say which)
 - Answer:

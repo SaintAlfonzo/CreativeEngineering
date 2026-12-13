@@ -1110,7 +1110,9 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   on melee and projectiles; Divine deflects every 30 s; enchantability robe = gold (highest vanilla armor), Divine
   double; durability robe = leather, Divine = iron. New villager clothes (goat fur, Wardrobe hats, vest, job hats,
   aprons in the chest slot, fletcher's belt in the legs slot, sun hats, roadrunner, emu, winemaker, flower crowns);
-  scarves, aprons, belts stay Curios too.
+  scarves, aprons, belts stay Curios too. The Divine texture stays as is; the new Divine recipe stays pinned as
+  Creative Equipment work (owner, 2026-12-12; candidates in
+  [divine_ingredients.png](cold_sweat/cs121/divine_ingredients.png)).
 - Ruling CS-176 (owner, 2026-12-12): the agent's villager clothing rates and places as built (cold pool: set 60%,
   goat fur 20%, slot extras 30%; sun hats 5% each; roadrunner, emu 10%; flower crowns 3%; first-job gear per
   `MobRules.JOB_GEAR`), plus: the Wardrobe chiton is warm-weather clothing (tagged warm; hot-side villagers wear it in
@@ -1124,8 +1126,10 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
 - Ruling CS-180 (owner, 2026-12-12): the fletcher's belt is dropped (a quiver duplicate; Wardrobe registers no item);
   fletchers keep only their hat. The Nock Enough Arrows quiver stays removed; Supplementaries' quiver goes in a quiver
   slot that opens while a belt is worn, the belt slot or the back slot, and shift-click tries them in that order
-  ([belts.png](cold_sweat/cs121/belts.png)). Divine recipe shapes wait for the ingredient pick
-  ([divine_ingredients.png](cold_sweat/cs121/divine_ingredients.png)).
+  ([belts.png](cold_sweat/cs121/belts.png)).
+- Ruling CS-182 (owner, 2026-12-12): the body cue numbers and particles as built are accepted until the in-game checks
+  (CSW-110): wet drips, white sweat drops, translucent breath puffs, rates and sizes by level, mobs of the animal,
+  villager, generic and heat kinds only, client `bodyCues` and `bodyCueRange` 24 (row `temperature #96`).
 - Ruling CS-163 (owner, 2026-12-12): the heated water ruling above stands: water touching a magma block is burning, one
   block on is hot, then warm, and a mob or player in heated water feels that step value, not a blend with the
   surroundings. Code change in HeatRules (heatedWater, inFluid), then retest CSW-86 (`temperature #77`).
