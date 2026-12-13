@@ -91,3 +91,10 @@ scope. They come after this queue.
 
 - 2026-12-12 21:55 list built (qlatest.py r1212L), prescreen run, fixer queue sent to the "Batch test fault fixes"
   session. No boot.
+- 2026-12-12 22:10 fixer reply: SQ-CS2-02, SQ-EF-14 retired (EF-14 replaced by client row CQ-EF-06, r1205/C3_movement.qb);
+  SQ-IP-35, SQ-SPF-51, SQ-OM-01, SQ-PTH-02 fixed (@reviewed 2026-12-12); 18 more r1206/ip2.qb rows had IP-35's floor
+  fill fixed (y -65 -> -64); CSW-54, -55 in progress. The fixer does not take the other ids (outside its request). They
+  go to the runner's preflight (B1 prescreen, run default 11): the 12 likely rows (dead @@code is metadata only,
+  unloaded coordinates need a forceload); SQ-ELB-17, -18, FBB-04, SQ-SRM-06 were fixed in r1212 (3.1) and only need
+  the rerun; SQ-RE-16, FBB-09 need a fix or deferral; YMB-09 runs in the client block. List rebuilt with `--fixed`:
+  9 bf_open, 12 likely, 10 bf_fixed.
