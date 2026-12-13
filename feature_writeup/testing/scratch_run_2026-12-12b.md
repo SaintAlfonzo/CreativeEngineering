@@ -104,3 +104,85 @@ scope. They come after this queue.
   (writes ten fixed-biome `zztest` dimension files): it does reach r1212L, whose group-B step of that section runs
   SQ-FGD-12, SQ-LE-06, SQ-WCD-01 and SQ-DW-03 (long). The extra dimensions only add boot time for the other three;
   check the boot log of that step for dimension load errors.
+- 2026-12-12 22:40 (batch-fault fixer, generators-and-tests #69): row-level `@modset` change on SQ-CMP-43 (CMP.qb
+  section 10): now `cpp_chain compat +creativeelements-* +geckolib-forge-*`, because the BlockRunner tiers and
+  `creativecompat:sinking` are filled by Creative Elements' `surface_tags.js` since the 2026-12-06 split (empty
+  without it). Section `@@code` lines re-pointed to Creative Elements in CEN.qb section 1 and CMP.qb sections 4, 5
+  and 10 (paths only). `qlint.py` now reads `pbot spawn ... DIM` and `dim=` as the line's dimension and skips
+  `locate` origins in the unloaded check (false "likely unloaded" on SQ-EDL-07, SQ-EF-06, SQ-FBB-15b).
+- 2026-12-12 21:57 runner session started (unattended, skill `scratch-test` part B); session role `test`; RUNNER.md
+  claimed 22:05.
+- 2026-12-12 22:02 B1 preflight: `check_all.py --fast` 72 run, 1 FAIL `comment_dates` (2 dated comment sentences in
+  `feature_writeup/renders/dragon_brew/build_dragon_brew.py:18` and `tools/test_frostbitten_assets.sh:4`, other
+  sessions' files; not run tooling, finding for the hand-over); `game_jvms.sh` empty; `jarstamp.py pending` 0 built,
+  not installed. Disk 24 GB free; `qclean.py --old --apply --need 40` freed 1.9 GB (26 GB free). Drive steps here are
+  about 0.1 GB each and the timer trims finished steps, so 26 GB covers the run; `--all` not run.
+- 2026-12-12 22:04 jar snapshot: a throwaway prep (no boot) pinned 23 own jars (creativecalendar build 21:22 swapped
+  in, the rest the installed ones); copied to `perf/runs/r1212L/jars/` (sha1 list `SHA1.txt`); every drive of this run
+  starts with `OVERRIDEJARS` = those 23 paths (`perf/runs/r1212L/override_jars.txt`). No perf session (targeted
+  latest-changes run, as r1212).
+- 2026-12-12 22:04 list rebuilt (`qlatest.py r1212L --likely ... --fixed ...`): **488 ids**, 401 server in 133 groups
+  (about 17.2 h), 87 client; never 98, notpass 109, stale 281; bf_open 5, likely 0, bf_fixed 35. Fixer had 31 ids in
+  `bf_fixed.txt` and 1 in `bf_blocked.txt` (SQ-SRM-06: ice half has 1-in-3 odds, needs 16 ice blocks in a chunk).
+  `qprescreen.py --plan-json`: 122 steps, 0 likely, 87 risk, 228 stale (prescreen.txt).
+- 2026-12-12 22:05 skip and come back: `drive/skip.txt` 11 ids: groups 104 (MELT.qb section 3: SQ-MELT-12), 106
+  (PS15B.qb section 1: SQ-PS15B-09 to -11), 126 (csw.qb section 5: CSW-36, -43, -61, -62, -07, -22), plus SQ-SRM-06
+  (blocked, skips only itself); `latest/comeback.txt` the 10 group ids. Same skip.txt copied to the rehearsal drive.
+- 2026-12-12 22:05 rehearsal drive **r1212Lreh** started (`qrehearse.py`: 74 of 401 rows in 46 sections, never-PASS
+  rows under 5 min), user unit `r1212Lreh-drive`, timer `scratch-check-r1212Lreh`.
+- 2026-12-12 22:05 first start of r1212Lreh refused by its own claim check (`Run:` must name the drive id); claim's
+  `Run:` set to r1212Lreh. Fixer message 22:05: SQ-SRM-06, SQ-CMP-24, -05, CQ-YMB-11 fixed; planner fix d51666fa8
+  (22:05, after the 22:04 list). List rebuilt 22:06: **498 ids**, 406 server in 135 groups (about 17.4 h), 92 client;
+  bf_open 4. Added BR-107, BR-108, SQ-CMP-03, SRM-16, YMB-08; of the 37 moved-row ids in `moved_rows_check.txt` only
+  SQ-SRM-06 is in qlatest's scope. Prescreen 124 steps, 0 likely. Skip 10 ids: groups 107 (MELT.qb 3), 108 (PS15B.qb
+  1), 128 (csw.qb 5); comeback.txt the same 10.
+- 2026-12-12 22:07 rehearsal drive **r1212Lreh** started: 76 of 406 rows in 47 sections, ETA about 02:21; step 1's
+  23 own jars checked against the snapshot sha1s (all match).
+- 2026-12-12 22:10 fixer: SQ-MELT-12, SQ-PS15B-09, -10, CSW-07, -22 fixed (3f9bdcc1a, in bf_fixed.txt). Every skipped
+  group is fixed: skip.txt emptied (r1212L and r1212Lreh), comeback.txt empty. The timer's first event (DRIVER-DEAD
+  pid 638720) was the refused 22:05 start, not the running driver.
+- 2026-12-12 22:12 list session (b347767aa) wrote 31 never-run rows in `tools/scratch_query/batches/r1212L/`. Taken as
+  suggested: drive r1212Lreh2 (`new_rows.plan.rehearse.json`, 16 rows, 6 sections, about 50 min) right after
+  r1212Lreh; the 8 rows of `new_rows.main.plan.json` go after the last row of their own phase in the r1212L plan
+  (merged before that drive starts); the 7 ids of `new_rows.client.txt` after client_ids.txt in the client block.
+- 2026-12-13 00:03 r1212Lreh finished 47/47 (about 2 h, ETA was 02:21). Raw: PASS 32, LOOK 18, FAIL 17, HARNESS 4
+  (71 rows; PS15B.qb section 1 ran 0 rows). Disk 22 GB.
+- 2026-12-13 00:04 drive **r1212Lreh2** started (new rows, 6 steps, 16 rows). 10 of its 16 ids already ran in
+  r1212Lreh (the 22:06 rebuild took them in): BR-107, -108, SQ-ELB-46 to -48, PL-12, -13, -16, -17, -18 went to its
+  skip.txt (step 1 had already started and runs as planned). New only: SQ-CSW-211, -212, MS-27, -29, -31, -34.
+- 2026-12-13 00:06 three scratch-judge agents judge r1212Lreh (slices s00-s15, s16-s26, s28-s45).
+- 2026-12-13 00:10 RD.qb section 1 group B prep check (r1212Lreh s05, SQ-WCD-01): ten `zztest` dimension files
+  written, each initialized at boot (`Global portal storage initialized zztest:...`), no dimension load error; the
+  only ERROR is Immersive Portals' usual duplicate codec line (third party, every boot).
+- 2026-12-13 00:14 judge slice 2 (s16-s26): PASS 9, FAIL product 2 (SQ-ELB-32 known electrified-blocks #15;
+  SQ-AL-20 new: keg 2 blocks from a running air compressor stays FermentTime 0, coke oven and heater kegs ferment),
+  HARNESS 2 (BR-99, BR-100, known blockrunner #33), OWNER 2 (BR-103, BR-104 need a client jump / fall check),
+  BATCH-FAULT 1 (PF-124: `@needs PF-43` not pulled in by qrehearse, states files missing; PF-43 + PF-124 on
+  `perf/runs/r1212L/rerun.txt`). Tooling gap: qrehearse.py drops a row's `@needs` setup row.
+- 2026-12-13 00:14 judge slice 1 (s00-s15): PASS 3 (SQ-RW-23, SQ-FO-21, CSW-45), FAIL product 6: SQ-W3D-13 and
+  SQ-WCD-01 (removed feature `minecraft:rubber_tree_placement` still in 23 biomes; W3D-13 also reads 29 drop pools
+  where row and MND-42 say 27), SQ-NE-08 (known incubation-nests #1), SQ-RPI-110 (Lava Walker bot stands on the pool
+  floor y -59, effect applied; new), CSW-04 (known temperature #41), SQ-HTD-05 (ghast tentacles still drop, 60 from
+  10 kills; related hostile-delight #9). BATCH-FAULT 2, fixed:
+  BF-FIX SQ-FO-26: `cdevtest food` shows no flavor effects (applied at the eat event) -> garlic popcorn eat step and a
+  `player effects` check (r1205/S3_b_play.qb); rerun queued.
+  BF-FIX CMP-54: risen stray walked off its corpse spot before the radius-1 read -> radius-24 entities read
+  (r1206cs/drift.qb); rerun queued.
+- 2026-12-13 00:14 judge slice 3 (s28-s45): PASS 10, BATCH-FAULT 11, product FAIL 0. Fixed (rerun queued):
+  BF-FIX BR-108: section difficulty peaceful despawned the summoned mobs -> `difficulty easy` around the kills (r1212L/BR.qb).
+  BF-FIX SQ-ELB-47: regex `Amplifier:1b` vs log `Amplifier: 1b` -> `Amplifier: ?1b` (r1212L/SE.qb).
+  BF-FIX PL-12: stew take-back filled the empty hand -> popsicle clicked first (r1212L/placeable_food.qb).
+  BF-FIX PL-13: hamburgers plate one per plate (SimplePlatedFoodBlock max 1) -> three cabbage rolls, `stacks=3`
+  (r1212L/placeable_food.qb; the writeup says hamburgers: owner question).
+  BF-FIX SQ-NP-02: stale 1 x 1 expectation -> no portal, per the 2026-12-10 ruling NP-06 (r1205/S1_portal.qb).
+  BF-FIX SQ-SRM-06: baselines read 246/247 of 256 just after the fill -> `n=2[0-5]\d` (r1203/w1_gameplay.qb).
+  Not simple, deferred (r1212L skip.txt): SQ-NP-01 (fake player cannot cross a portal), BR-107 (perfBot fall
+  distance), SQ-ELB-48 (NumaRevive downs instead of killing; needs a row `@modset` dropping numarevive, asked of the
+  list session). PF-124 skipped in the main drive, runs with PF-43 from rerun.txt.
+- 2026-12-13 00:14 rehearsal 1 totals (71 rows): PASS 32 + 22 judged = 54 incl. owner/known, product FAIL 8
+  (CSW-04, SQ-AL-20, SQ-ELB-32, SQ-HTD-05, SQ-NE-08, SQ-RPI-110, SQ-W3D-13, SQ-WCD-01), HARNESS 2 (BR-99, -100,
+  blockrunner #33), OWNER 2 (BR-103, -104), BATCH-FAULT 14 (9 fixed in-run, 4 deferred, PF-124 needs PF-43).
+  `qrehearse.py --rest r1212Lreh`: 349 of 406 rows in 110 sections; the 8 rows of `new_rows.main.plan.json` placed
+  after the last row of their phase (all 8 were already in the rest plan from the 22:06 rebuild) ->
+  `latest/plan.main.json`, 356 rows (server 280, worldgen 59, long 17). The 9 fixed batch-fault rows run inside it.
+- 2026-12-13 00:14 list session changed and committed SQ-ELB-48 (row `@modset nonumarevive`, own step) and BR-107 (cows drop, health within 0.5); skips lifted. It also committed the judge fixes in r1212L/BR.qb, SE.qb, placeable_food.qb.

@@ -1,12 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-12 21:18
-State: idle
-Runner: none
-ETA: -
-Phase: done
-Run: -
+Updated: 2026-12-13 00:15
+State: running
+Runner: r1212L runner session (unattended), plan [scratch_run_2026-12-12b.md](scratch_run_2026-12-12b.md)
+ETA: 19:30 (about 2595 min left)
+Phase: step 1/140 CDV.qb section 1 group A (1 rows)
+Run: r1212L (qrun.py drive, state perf/runs/r1212L/drive/state.json)
 Previous: r1212 finished 2026-12-12 21:18 (owner wrap-up): wave 1 (1.3.0 / 1.3.1 out-of-date tests, drives r1212s, r1212sr, 8 client rows) and wave 2 slices 1 to 5 plus 5 steps of slice 6 (drives r1212w2 to r1212w7, oldest out-of-date ids): about 360 ids, PASS about 290; batch faults to fix listed in [scratch_run_2026-12-12.md](scratch_run_2026-12-12.md) 3
 Previous: 2026-12-11 18:10 CS-121 capture abandoned by owner (wants a built render, not captures)
 Previous: r1211w3d finished 2026-12-11 17:30: wave 3d (fix F and G retests, then backlog), drives r1211w3ds (10 steps) + r1211w3db (stopped 3/11 for the owner wrap-up): PASS 8, FAIL product 4 (CSW-04, -40, -67 Hearth lit=false; CSW-88), INCONCLUSIVE 1 (CR-119 0 cane), FAIL unjudged 2 (SQ-NP-01, SQ-MS-01), HARNESS 1 (SQ-MS-02), 21 backlog ids not run; [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 14

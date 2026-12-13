@@ -55,12 +55,12 @@ waitlog verb=player name=np5 dim=minecraft:overworld 20
 > pbot remove np5
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
-## SQ-NP-02 | Nether portal: the smallest frame Smaller Nether Portals allows lights by Dark Fire and ruins by flint and steel
+## SQ-NP-02 | Nether portal: a 1 x 1 interior makes no portal, with Dark Fire or flint and steel (owner ruling 2026-12-10, NP-06; the 1 x 2 half is SQ-NP-06)
 @group A
 @commands two 3 x 3 frames (1 x 1 inside); Flint and Terrasteel on one, flint and steel on the other
-@pass NP-06: the first holds 1 portal block; the second none, its 4 side blocks crying obsidian
+@pass NP-06 (minimum interior 1 x 2, owner 2026-12-10): neither 1 x 1 frame holds a portal block, and flint and steel leaves no crying obsidian on the second (not a portal shape); r1212Lreh: the earlier 1 x 1 expectation was stale
 @fails PortalFailureHandler's flood fill (1-cell interior) or Smaller Nether Portals' minimum (if 1 x 1 is refused, the next run tries 1 x 2 and notes the minimum)
-@reviewed 2026-12-04
+@reviewed 2026-12-13
 @from NP-06
 pace 0.5
 > gamerule doMobSpawning false
@@ -80,9 +80,9 @@ sleep 5
 > cdevtest use 11421 -60 11040 as=np6 held=minecraft:flint_and_steel face=up
 sleep 25
 > cdevtest count 11410 -60 11040 11412 -58 11040 imm_ptl_core:nether_portal_block
-expect verb=count block=imm_ptl_core:nether_portal_block n=1\b
+expect verb=count block=imm_ptl_core:nether_portal_block n=0\b
 > cdevtest count 11420 -60 11040 11422 -58 11040 minecraft:crying_obsidian
-expect verb=count block=minecraft:crying_obsidian n=4\b
+expect verb=count block=minecraft:crying_obsidian n=0\b
 > cdevtest count 11420 -60 11040 11422 -58 11040 imm_ptl_core:nether_portal_block
 expect verb=count block=imm_ptl_core:nether_portal_block n=0\b
 > pbot remove np6

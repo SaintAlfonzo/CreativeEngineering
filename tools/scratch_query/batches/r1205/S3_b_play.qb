@@ -161,7 +161,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-FO-26 | Popcorn flavor bonuses: onion, cheese, garlic and void pepper each +2 saturation (placeholder), garlic Speed; plain none
 @group A
 @commands `/cdevtest food` on plain popcorn and popcorn with `Flavors` onion, cheese, garlic, garlic + onion, void pepper; then a bot at hunger 10 eats a plain, an onion, a cheese and a void pepper popcorn, the end values read
-@pass FO-47 / FO-57 server half: `food` lines: every flavored nutrition = plain (no hunger bonus), garlic and garlic + onion list a speed effect, plain lists `effects=-`; LOOK the eaten values: onion, cheese and void pepper each the plain hunger and 2 more saturation (not above the hunger). +2 saturation is the placeholder bonus of most flavors until the full flavor integration (owner, 2026-12-10, food-tuning #74)
+@pass FO-47 / FO-57 server half: `food` lines: every flavored nutrition = plain (no hunger bonus), plain lists `effects=-`; LOOK the eaten values: onion, cheese and void pepper each the plain hunger and 2 more saturation (not above the hunger). +2 saturation is the placeholder bonus of most flavors until the full flavor integration (owner, 2026-12-10, food-tuning #74)
 # 2026-12-10: ruled (food-tuning #74): +2 saturation for every flavor is the placeholder; food.md says so.
 @fails `Flavors` / `FlavorRecipe` food hook (stack-sensitive food properties), `flavors` definitions
 @jars creativedelight creativecommon
@@ -181,7 +181,6 @@ capture PCN verb=food item=corn_delight:popcorn\*1 food=true nutrition=(\d+)
 > cdevtest food corn_delight:popcorn{Flavors:['creativedelight:garlic','creativedelight:onion']}
 > cdevtest food corn_delight:popcorn{Flavors:['creativedelight:void_pepper']}
 expect verb=food item=corn_delight:popcorn\*1 food=true .*effects=-
-expect verb=food .*effects=\S*speed
 > say SQ-FO-26 plain nutrition {PCN}
 look the onion, cheese and void pepper `food` lines read nutrition = the plain value (`SQ-FO-26 plain nutrition N`) and saturation above plain; if every flavored line equals plain, the bonus is paid at the eat event instead: judge from the eaten values below
 > forceload add 16096 16000 16127 16031
@@ -213,6 +212,14 @@ sleep 4
 sleep 4
 > cdevtest player fo26
 > say SQ-FO-26 above void pepper
+# garlic's Speed is paid at the eat event like the saturation (the food verb lines list no flavor effect)
+> effect clear fo26
+> pbot hunger fo26 10 0
+> item replace entity fo26 weapon.mainhand with corn_delight:popcorn{Flavors:["creativedelight:garlic"]}
+> pbot eat fo26 main
+sleep 4
+> cdevtest player fo26
+expect verb=player name=fo26 effects=\S*speed
 look each `verb=player name=fo26` line's food and sat against the plain one before `above plain`: onion, cheese and void pepper each the same food and +2 sat (sat never above food)
 > pbot remove fo26
 > forceload remove 16096 16000 16127 16031

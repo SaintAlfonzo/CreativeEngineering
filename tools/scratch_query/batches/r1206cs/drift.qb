@@ -233,13 +233,14 @@ waitlog verb=entities n=4 by_type=corpse:corpse:4 20
 > cdevtest tickwarp 1300
 waitlog verb=tickwarp end=done 120
 > cdevtest entities 17004 -60 16008 1
-> cdevtest entities 17012 -60 16008 1 nbt
+# the risen stray walks off its spot within the 100 ticks after the rise: read it area-wide by type (r1212Lreh: the radius-1 read found nothing, /kill later removed 4 entities)
+> cdevtest entities 17016 -60 16008 24 type=minecraft:stray nbt
 > cdevtest entities 17020 -60 16008 1
 > cdevtest entities 17028 -60 16008 1
 waitlog verb=entities .*by_type= 20
 expect verb=entities type=frostbittenbackport:frostbitten uuid=\S+ x=17004\.5
-expect verb=entities type=minecraft:stray uuid=\S+ x=17012\.5 .*HandItems:\[\{\},\{\}\]
-expect verb=entities type=minecraft:stray uuid=\S+ x=17012\.5 .*ArmorItems:\[\{\},\{\},\{\},\{\}\]
+expect verb=entities type=minecraft:stray uuid=\S+ .*HandItems:\[\{\},\{\}\]
+expect verb=entities type=minecraft:stray uuid=\S+ .*ArmorItems:\[\{\},\{\},\{\},\{\}\]
 expect verb=entities type=corpse:corpse uuid=\S+ x=17020\.5
 expect verb=entities type=corpse:corpse uuid=\S+ x=17028\.5
 look CMP-54: the risen stray stays bare after a restart or rejoin (owner, not driven here)

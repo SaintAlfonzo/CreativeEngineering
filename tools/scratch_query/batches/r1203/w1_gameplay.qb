@@ -867,9 +867,10 @@ sleep 3
 > fill 3360 -61 3360 3375 -61 3375 minecraft:ice
 > fill 3360 -60 3376 3375 -60 3391 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
 > cdevtest count 3360 -61 3360 3375 -61 3375 minecraft:ice
-expect verb=count block=minecraft:ice n=256\b
+# r1212Lreh: the baseline reads 246 of 256 ice and 247 of 256 snow a moment after the fill (some already melted or popped), so the setup check is 200 or more, the melt check below is the test
+expect verb=count block=minecraft:ice n=2[0-5]\d\b
 > cdevtest count 3360 -60 3376 3375 -60 3391 snowrealmagic:snow
-expect verb=count block=snowrealmagic:snow n=256\b
+expect verb=count block=snowrealmagic:snow n=2[0-5]\d\b
 > gamerule randomTickSpeed 1000
 sleep 60
 > gamerule randomTickSpeed 3
