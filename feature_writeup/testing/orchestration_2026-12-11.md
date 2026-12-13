@@ -47,6 +47,9 @@ Row status is in `todo.csv`; this is the owner's checklist. Scratch results: [sc
 
 ### Owner decisions waiting (defaults are built unless marked question)
 
+Owner answers of 2026-12-11/12 (CS-121 to CS-153, CS-157 to CS-174), the new work they ask for and the items not yet
+asked: [orchestration_2026-12-11_answers.md](orchestration_2026-12-11_answers.md).
+
 - [plan_cold_sweat_decisions.md](../plan_cold_sweat_decisions.md): CS-122 to CS-148 (earlier), CS-149 to CS-162 (built
   readings; CS-157 freeze recipe differs from the CS-44 wording, CS-160 structure difficulty, CS-161 layers per shape),
   CS-163 to CS-167 (questions: heated water blend, honey heat, plastic 50.0 vs 41.25, iron floor 0, 30 untagged armor

@@ -1126,6 +1126,19 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   slot that opens while a belt is worn, the belt slot or the back slot, and shift-click tries them in that order
   ([belts.png](cold_sweat/cs121/belts.png)). Divine recipe shapes wait for the ingredient pick
   ([divine_ingredients.png](cold_sweat/cs121/divine_ingredients.png)).
+- Ruling CS-163 (owner, 2026-12-12): the heated water ruling above stands: water touching a magma block is burning, one
+  block on is hot, then warm, and a mob or player in heated water feels that step value, not a blend with the
+  surroundings. Code change in HeatRules (heatedWater, inFluid), then retest CSW-86 (`temperature #77`).
+- Ruling CS-164 (owner, 2026-12-12, two answers merged; the second wins for fluids, the first for blocks): swimming in
+  a fluid applies that fluid's own heat. Honey blocks are not a fluid: they give the sticky clothing effect only, like
+  slime blocks and other sticky surfaces. Mobs feel sticky too, except sticky mobs (slimes) and bosses. Sticky cuts
+  jumping so a full-block jump is impossible (honey's magnitude) and gives 0.6x movement speed on blocks that are not
+  sticky; the sticky effect and a sticky block's own slowdown do not stack (the largest slowdown wins). Sticky fluids
+  (usually warm) override the sticky clothing state while the wearer is in them; movement through them slows close to
+  vanilla lava, sprint swimming allowed; they are murky like lava; Sugar Rush lets the player see (tinted like water)
+  and swim through them as through water. Sticky is one effect, colored per fluid; full sticky = 2 slime pieces, half
+  sticky = 1, stacking with worn slime armor up to the 4-piece effect. Code change, then rewrite and retest CSW-87
+  (`temperature #74`).
 
 ### 11.5 Freezing water (CS-79 to CS-82)
 

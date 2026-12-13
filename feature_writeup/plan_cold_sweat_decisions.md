@@ -7,7 +7,7 @@ Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommend
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-12 (later): CS-182 (body cue defaults, row `temperature #96`) is an agent default, built, unconfirmed. Status 2026-12-12: CS-176 (villager clothing pool rates) answered, a ruling in plan 11.4; CS-177 to CS-179, CS-181 answered 2026-12-12 (plan 11.4); CS-180 answered 2026-12-12 (fletcher's belt dropped, plan 11.4). No question open. Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update, CS-161 to CS-162 of `mod-integration #163` (plan section 12), CS-163 to CS-170 of the r1211w2b fix pass (owner questions from scratch results, and three fix defaults). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
+Status 2026-12-12 (later): CS-182 (body cue defaults, row `temperature #96`) is an agent default, built, unconfirmed. Status 2026-12-12: CS-163, CS-164 answered (plan 11.4). CS-176 (villager clothing pool rates) answered, a ruling in plan 11.4; CS-177 to CS-179, CS-181 answered 2026-12-12 (plan 11.4); CS-180 answered 2026-12-12 (fletcher's belt dropped, plan 11.4). No question open. Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update, CS-161 to CS-162 of `mod-integration #163` (plan section 12), CS-163 to CS-170 of the r1211w2b fix pass (owner questions from scratch results, and three fix defaults). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
 plan section 11. Open: CS-121 (waits on a render the owner asked for). CS-120 answered 2026-12-11 (plan 11.4).
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
@@ -437,22 +437,6 @@ hand scoop takes 1 layer. Melting takes 1 layer per melting tick. Class `SrmHeld
 - a: as built (rec)
 - b: breaking the snow takes one layer per break, like a plain snow layer
 - c: breaking the snow at 5 to 8 layers takes the time of breaking snow, not the block
-- Answer:
-
-CS-163. **Heated water values (scratch r1211w2b CSW-86, row `temperature #77`, owner question 2026-12-11).** A cod in
-water touching a magma block read 87.0 (the row expected burning, 90 or more); one in a pool 1 block over lava read
-91.25 (expected hot, 75 to 90). HeatRules.heatedWater gives burning, hot and warm the middle of their level, then
-HeatRules.inFluid blends it with the surroundings by how deep the mob is in. Code and run: `perf/runs/r1211w2bs/s06_res/rows/CSW-86.log`.
-- a: as built: the step value blended with the surroundings (rec; the readings are a test expectation to widen)
-- b: a mob in heated water feels the step value itself, no blend
-- c: another rule (say which)
-- Answer:
-
-CS-164. **Honey on top of the slime effect (CSW-87, row `temperature #74`, owner question 2026-12-11).** Touching or
-swimming in a sticky fluid gives the slime clothing effect; honey also adds its own fluid heat, so the readings were a
-67.75, b 57.5, c 89.99, d 65.0, e 76.75 where the row expected a = b, c = d, e = d.
-- a: the slime effect only; a sticky fluid's own temperature is ignored (rec, matches the row)
-- b: as built: fluid heat plus the slime effect
 - Answer:
 
 CS-165. **Plastic insulation at the middle (CSW-73, row `temperature #55`, owner question 2026-12-11).** Plastic cools
