@@ -14,6 +14,7 @@
 
 ## SQ-DDP-08 | Axe hides the plate and drops it; a Food Plate puts it back and is used up
 @group A
+@reviewed 2026-12-13
 @commands Bot with a stone axe uses a plated hamburger; state and dropped items; then the bot holds 2 Food Plates and uses the same block; state and inventory
 @pass DDP-04: after the axe `plate_hidden=true` and one `displaydelight:food_plate` dropped; after the Food Plate use `plate_hidden=false` and the bot holds 1 Food Plate (one used). The lower food without the plate is visual (CQ-DDP-03 shot)
 @fails nothing happens: `[display]` `DISABLE_HIDE_PLATE_INTERACTION` / `DISABLE_PUT_PLATE_INTERACTION` set, or the RightClickBlock handler in `DisplayEvents` not reached for this block; no plate drop: `BlockAssociations.getPlatedItemFor` has no link for the hamburger (`isCompatLoaded`)
@@ -32,9 +33,10 @@ sleep 3
 > pbot use ddp8 22326 -60 22038 up
 sleep 1
 > cdevtest state 22326 -60 22038
-> cdevtest items 22326 -60 22038 3 keep
+# r1212L BF-FIX (2026-12-13): the dropped plate (1.5 blocks from the bot, pickup delay 10 ticks) is picked up inside the 1 s wait, so `cdevtest items` read items=- (the later clear reported 2 items removed: axe + plate); the drop is read from the bot's inventory
+> pbot inv ddp8 get
 expect verb=state pos=22326,-60,22038 state="displaydelight:plated_hamburger\[[^"]*plate_hidden=true
-expect verb=items items=\S*displaydelight:food_plate[*:]1\b
+expect verb=pbot.inv bot=ddp8 slot=[1-9]\d* item=displaydelight:food_plate\*1$
 > kill @e[type=minecraft:item,x=22320,y=-64,z=22032,dx=16,dy=10,dz=16]
 > clear ddp8
 > pbot inv ddp8 set 0 displaydelight:food_plate 2

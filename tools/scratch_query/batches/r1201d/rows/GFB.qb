@@ -103,10 +103,10 @@ look record the unkeyed value classes (up to 20 lines) in perf.md 13.3; lines=0 
 
 ## SQ-STC-01
 @group A
-@commands `/cdevtest season minecraft:ocean,minecraft:desert,minecraft:snowy_plains,minecraft:plains` (tagged temperate, arid, frozen; plains untagged), `/reload` twice, the same again (the HUD and grass tint read the same cache)
-@pass Season types unchanged after the reloads: `type=TEMPERATE` (ocean), `ARID` (desert), `FROZEN` (snowy plains), `null` (plains) in both reads, `enabled=true`
+@commands `/cdevtest season minecraft:ocean,minecraft:desert,minecraft:snowy_plains,minecraft:plains` (tagged temperate, arid, frozen; plains tagged temperate since CS-104/CS-122, 2026-12-11), `/reload` twice, the same again (the HUD and grass tint read the same cache)
+@pass Season types unchanged after the reloads: `type=TEMPERATE` (ocean), `ARID` (desert), `FROZEN` (snowy plains), `TEMPERATE` (plains) in both reads, `enabled=true`
 @fails A stale type after reload: the cache was not swapped
-@reviewed 2026-11-16
+@reviewed 2026-12-13
 > cdevtest season minecraft:ocean,minecraft:desert,minecraft:snowy_plains,minecraft:plains
 > reload
 sleep 20
@@ -116,15 +116,16 @@ sleep 20
 count \[cdevtest\] verb=season biome=minecraft:ocean type=TEMPERATE enabled=true == 2
 count \[cdevtest\] verb=season biome=minecraft:desert type=ARID enabled=true == 2
 count \[cdevtest\] verb=season biome=minecraft:snowy_plains type=FROZEN enabled=true == 2
-count \[cdevtest\] verb=season biome=minecraft:plains type=null == 2
+# r1212L BF-FIX (2026-12-13): untagged land biomes became temperate on 2026-12-11 (CS-122, commit 8894f4661, season_types.json); the row expected null
+count \[cdevtest\] verb=season biome=minecraft:plains type=TEMPERATE == 2
 count \[cdevtest\] verb=season done=1 == 2
 reject \[cdevtest\] verb=season .*done=0
 ## SQ-STC-02
 @group A
-@commands Datapack edit: a scratch datapack adds `minecraft:plains` (untagged, Serene Seasons temperate) to `#creativecalendar:seasons/arid`, `/reload`, `/cdevtest season minecraft:plains`; remove the pack, `/reload`, read again
-@pass Reads `type=ARID` at once after the first `/reload` (`null` before), `null` again after the pack is removed
+@commands Datapack edit: a scratch datapack adds `minecraft:plains` (temperate since CS-122) to `#creativecalendar:seasons/arid`, `/reload`, `/cdevtest season minecraft:plains`; remove the pack, `/reload`, read again
+@pass Reads `type=ARID` at once after the first `/reload` (`TEMPERATE` before), `TEMPERATE` again after the pack is removed
 @fails Cache not cleared on TagsUpdatedEvent
-@reviewed 2026-11-16
+@reviewed 2026-12-13
 > cdevtest season minecraft:plains
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); d="$L/datapacks/stc02"; mkdir -p "$d/data/creativecalendar/tags/worldgen/biome/seasons"; printf '{"pack":{"pack_format":10,"description":"SQ-STC-02"}}' > "$d/pack.mcmeta"; printf '{"replace":false,"values":["minecraft:plains"]}' > "$d/data/creativecalendar/tags/worldgen/biome/seasons/arid.json"; ls -R "$d" | head
 > reload
@@ -136,7 +137,8 @@ shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); rm -rf "$L/d
 sleep 20
 > cdevtest season minecraft:plains
 expect \[cdevtest\] verb=season biome=minecraft:plains type=ARID enabled=true
-count \[cdevtest\] verb=season biome=minecraft:plains type=null == 2
+# r1212L BF-FIX (2026-12-13): untagged land biomes became temperate on 2026-12-11 (CS-122, commit 8894f4661, season_types.json); the row expected null
+count \[cdevtest\] verb=season biome=minecraft:plains type=TEMPERATE == 2
 count \[cdevtest\] verb=season biome=minecraft:plains type=ARID == 1
 reject \[cdevtest\] verb=season .*done=0
 ## SQ-GFB-04

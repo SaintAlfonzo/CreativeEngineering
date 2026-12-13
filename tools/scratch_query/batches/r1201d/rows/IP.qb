@@ -157,11 +157,12 @@ expect IP18 leaves at the surface
 expect IP18 cobblestone on the floor
 look leaves and string about -54.16, planks about -54.26, the two reads of each equal to 2 decimals
 
-## SQ-IP-19 | lava: diamond sword and crimson planks skim and survive, diamond block sinks and survives, oak planks burn to ash
+## SQ-IP-19 | lava: diamond sword and crimson planks skim and survive, diamond block dips then rises and rests, oak planks burn to ash
 @group A
+@reviewed 2026-12-13
 @commands build the lava basin; summon `diamond_sword`, `crimson_planks`, `diamond_block`, `netherite_ingot` and 16 `oak_planks` 2 blocks above the lava; read Pos after 6 s
-@pass sword, ingot and crimson planks rest at about -54.19 (surface -54.11 less 0.08) and are alive; diamond block lower than -56 and alive; the oak planks gone, some `supplementaries:ash` items near the basin
-@fails sword sinks: `physics/lavaproof` missing it or it is in `physics/lava_sinks` (generator: HEAVY_FAMILIES, block items only); block skims: `lava_sinks` missing it
+@pass sword, ingot and crimson planks rest at about -54.19 (surface -54.11 less 0.08) and are alive; diamond block (lava_sinks, P8: dips about 0.67, then rises) at rest about 0.1 below the surface (about -54.21) and alive; the oak planks gone, some `supplementaries:ash` items near the basin
+@fails sword sinks: `physics/lavaproof` missing it or it is in `physics/lava_sinks` (generator: HEAVY_FAMILIES, block items only); block stays on the floor: `lavaRise` motion missing (P8); block skims like the sword: `lava_sinks` missing it
 # r1126q BF-FIX (2026-11-26): the basin was loaded only by SQ-IP-18's forceload; the row loads it itself
 > forceload add 288 288 352 320
 sleep 2
@@ -180,14 +181,15 @@ sleep 6
 > data get entity @e[tag=ip19i,limit=1] Pos[1]
 > execute as @e[tag=ip19w] at @s if entity @s[y=-54.5,dy=0.4] run say IP19 sword on the lava
 > execute as @e[tag=ip19n] at @s if entity @s[y=-54.5,dy=0.4] run say IP19 crimson on the lava
-> execute as @e[tag=ip19b] at @s if entity @s[y=-64,dy=7.8] run say IP19 diamond block below the surface
+# r1212L BF-FIX (2026-12-13): P8 (plan_item_physics_2.md, item_physics.md): heavy lava survivors dip, then rise and rest 0.1 below the surface; r1126q expected a sink to the floor
+> execute as @e[tag=ip19b] at @s if entity @s[y=-54.5,dy=0.4] run say IP19 diamond block rose to the surface
 > execute unless entity @e[tag=ip19o] run say IP19 oak planks burned
 > execute if entity @e[type=item,nbt={Item:{id:"supplementaries:ash"}},x=318,y=-60,z=298,dx=12,dy=12,dz=12] run say IP19 ash left
 expect IP19 sword on the lava
 expect IP19 crimson on the lava
-expect IP19 diamond block below the surface
+expect IP19 diamond block rose to the surface
 expect IP19 oak planks burned
-look about 4 ash from 16 planks (25% each, ash may itself burn later); the block still alive at the bottom
+look about 4 ash from 16 planks (25% each, ash may itself burn later); the block alive at the surface (about -54.21)
 
 ## SQ-IP-20 | skimmers rest on top of snow layers, planks sink into them as before
 @group A

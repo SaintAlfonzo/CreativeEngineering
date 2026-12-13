@@ -186,3 +186,38 @@ scope. They come after this queue.
   after the last row of their phase (all 8 were already in the rest plan from the 22:06 rebuild) ->
   `latest/plan.main.json`, 356 rows (server 280, worldgen 59, long 17). The 9 fixed batch-fault rows run inside it.
 - 2026-12-13 00:14 list session changed and committed SQ-ELB-48 (row `@modset nonumarevive`, own step) and BR-107 (cows drop, health within 0.5); skips lifted. It also committed the judge fixes in r1212L/BR.qb, SE.qb, placeable_food.qb.
+- 2026-12-13 00:15 long drive **r1212L** started: `latest/plan.main.json`, 140 steps, 360 rows (sections bring
+  their lower-boot rows along), drive ETA 19:30; disk 24.6 GB after `qclean --old` (2.8 GB). r1212Lreh2 finished
+  00:12 (6/6): MS-27, -29, -34 PASS; BR-107, -108 ran there on their old versions (skip came after step 1 started;
+  the fixed rows run in r1212L).
+- 2026-12-13 00:16 r1212Lreh2 judged: MS-31 PASS (8 of 10 outposts hold allays, above the 4 to 5 the @pass text
+  expects; weight 3 applied). BF-FIX SQ-CSW-211: cave-entry shell counted the `_readme` key -> skip `_` keys; BF-FIX
+  SQ-CSW-212: reject regex matched the expected ice_hot 17.5 -> reject removed, the relation shell asserts values
+  (both r1212L/CS.qb). `rerun.txt` trimmed to the rows the main drive does not run: PF-43, PF-124, SQ-CSW-211, -212
+  (the other 9 fixed rows are in plan.main.json).
+- 2026-12-13 03:48 check-in (owner asked status): r1212L 68/140 steps done, step 69 crops.qb section 1 group B
+  running; no timer event; disk 17 GB. Raw on steps 1 to 68: PASS 113, LOOK 68, FAIL 11, HARNESS 5. Three
+  scratch-judge agents judge s00-s30, s31-s49, s50-s67.
+- 2026-12-13 03:51 judge slice B (r1212L s31-s49): PASS 47, product FAIL 4: SQ-AL-16 (keg with full slot 8 no
+  longer overflows to slot 7 and a stalled keg does not resume; passed r1209ff; suspect e364c6f30 keg heat
+  checkpoints, KegBlockEntity.java; new), CMP-54 (risen stray wears a Wardrobe fletchers_hat_helmet; r1212w6 read it
+  bare, random spawn equipment; new), CSW-40 and CSW-67 (known Hearth lit=false, mod-integration #127). SQ-FO-26
+  PASS after the in-run fix. Owner questions: SQ-CP-05 salmon/cod half moot (CP-31 removed the items); SQ-OXD-08 has
+  no self-ticking oxidizing target.
+- 2026-12-13 03:55 judge slice C (r1212L s50-s67): PASS 46, product FAIL 0, HARNESS 3 known (BR-99, -100
+  blockrunner #33; SRM-05 walk ratios 0.80/0.76/0.72), LOOK 1 owner (SQ-MG-20 JEI search). BATCH-FAULT 9, fixed
+  (rerun.txt): BF-FIX SQ-IP-19 stale sink-to-floor -> P8 surface rest (r1201d/rows/IP.qb); BF-FIX SQ-OXD-13 reject
+  regex hit Quark glass splashing -> narrowed (OXD.qb); BF-FIX SQ-OXD-06 retired key keepStageOnBreak -> breakDrops
+  (OXD.qb); BF-FIX SQ-STC-01, -02 plains now TEMPERATE since 8894f4661 (GFB.qb); BF-FIX SQ-DDP-08 bot picked the
+  dropped plate up -> read the bot inventory (r1205/C2_display.qb). **Deferred**: blockcut group PF-43, PF-44,
+  PF-123, PF-124: boot 1 needs the pruned Workspace copy (level ws) on the installed old Creative Common (NOSWAP),
+  which a drive step does not prepare (hand run as r1211w2, perf/runs/r1211w2/bc_run2.txt, or a drive prep: tooling
+  question for the hand-over). PF-43, PF-124 dropped from rerun.txt.
+- 2026-12-13 03:56 judge slice A (r1212L s00-s30): 41 open rows -> PASS 37, product FAIL 1 (SQ-INV-02:
+  startup prints `[stack_sizes] no item_dict key for: hanging_sign_rose` since the 2026-12-11 rose-wood cut; new),
+  BATCH-FAULT 2 fixed: BF-FIX SQ-RFX-28 stale config path -> creativeelements-common.toml (r1201d/rows/RFX.qb); BF-FIX
+  SQ-VP-02 look asked for an rdetail the row never ran -> rdetail step added (RD.qb); SQ-LE-00 PASS, its grep updated
+  to the reworded `[jeiRemove] N removed items registered` line (RD.qb). Owner questions: SQ-FO-01 canned sources
+  352 (358 in r1208fr); stale @pass bounds in SQ-CMG-01 and SQ-LE-00.
+- Steps 1 to 68 judged in full: about 245 rows; product FAILs SQ-AL-16, CMP-54, SQ-INV-02 new, CSW-40, -67 known;
+  17 batch faults fixed in-run (rerun.txt 10 ids at the server-phase end), blockcut group deferred.

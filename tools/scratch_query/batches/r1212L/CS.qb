@@ -32,7 +32,7 @@
 pace 0.5
 > cdevtest season minecraft:dripstone_caves,minecraft:lush_caves,minecraft:deep_dark,terralith:cave/andesite_caves,terralith:cave/deep_caves,terralith:cave/ice_caves,terralith:cave/underground_jungle
 > cdevtest season minecraft:plains,minecraft:forest
-shell python3 -I -c "import json; d=json.load(open('kubejs/generation_scripts/worldgen/season_types.json')); bad=[(k,b) for k,v in d.items() if isinstance(v,list) for b in v if isinstance(b,str) and ('cave' in b or 'deep_dark' in b)]; print('CS-122 cave entries', len(bad), bad[:5]); raise SystemExit(1 if bad else 0)"
+shell python3 -I -c "import json; d=json.load(open('kubejs/generation_scripts/worldgen/season_types.json')); bad=[(k,b) for k,v in d.items() if not k.startswith('_') and isinstance(v,list) for b in v if isinstance(b,str) and ('cave' in b or 'deep_dark' in b)]; print('CS-122 cave entries', len(bad), bad[:5]); raise SystemExit(1 if bad else 0)"
 count verb=season biome=(minecraft:(dripstone_caves|lush_caves|deep_dark)|terralith:cave/\S+) type=null\b == 7
 expect verb=season biome=minecraft:plains type=TEMPERATE
 expect verb=season biome=minecraft:forest type=TEMPERATE
@@ -92,7 +92,6 @@ expect World 8\.0 freezing \| .* at 16390 64 18407:
 expect World 80\.0 \S+ \| .* at 16390 64 18407:
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); g=lambda k: float(re.search(r's212 has the following entity data: (-?[0-9.]+)[df]', L[L.rfind('] CSQ212 '+k):]).group(1)); a,b,c,d,e=[g(k) for k in ('bare_cold','ice_cold','powder_cold','bare_hot','ice_hot')]; print('CS-125 bare_cold %.2f ice_cold %.2f powder_cold %.2f bare_hot %.2f ice_hot %.2f' % (a,b,c,d,e)); sys.exit(0 if a <= 9.5 and b <= a + 0.5 and c <= a + 0.5 and e <= d - 1 else 1)"
 count s212 has the following entity data: -?\d+(\.\d+)?[df]$ == 5
-reject s212 has the following entity data: 17\.5[df]$
 > pbot remove s212
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
 > cdevreload elements
