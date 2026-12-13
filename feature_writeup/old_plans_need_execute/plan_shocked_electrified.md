@@ -169,6 +169,9 @@ Push direction: ruled in R37.
 | R119 (SE-34, completes R107, R108, R112) | Witty death messages | One message picked at random per death from a pool, each with its "while fighting" form. Every electric cause: "%1$s was electrocuted" (default, kept), "%1$s discovered the dangers of electricity" (R108, kept), "%1$s completed the circuit", "%1$s acted as a conductor", "%1$s measured their electrical resistance". Fishing-rod line deaths also: "%1$s went fishing for volts". Shock-blamed falls: "%1$s was shocked off a ledge". The other drafted lines are dropped (owner, 2026-12-10) |
 | R120 (amends R23, R68) | HV pylons | HV pylons cannot be insulated (no rubber on any face), and their tooltip says so; LV and MV keep R23 (owner, 2026-12-10) |
 | R121 (amends R107) | Shock-blamed deaths | Only a real shock (row, wire or line) blames a later death on the shock; Shocked from a potion or command alone gives the generic death message (owner, 2026-12-11, relayed by the scratch fixes 1210 session; `electrified-blocks #14`) |
+| R122 (SE-35 to SE-38, completes R119, R121) | Build defaults of `#11`, `#14` | SE-35 kept: lightning keeps vanilla "was struck by lightning". SE-38 kept: a death counts as shock-blamed while Shocked up to the end of the real shock's Shocked plus 5 s; Shocked passed on by touching a shocked entity counts as a real shock (owner, 2026-12-13) |
+| R123 (SE-36, amends R119) | Feather on a stick | The feather's line also adds "%1$s went fishing for volts" to the death pool, like the fishing rod (owner, 2026-12-13; `electrified-blocks #11`, rebuild) |
+| R124 (SE-37, amends R120) | Rubber on an HV pylon | Rubber on an HV pylon also shows an action-bar line, "HV cannot be insulated" (the owner's wording); nothing else happens and the rubber stays in hand (owner, 2026-12-13; `electrified-blocks #16`, rebuild) |
 
 ## 3. Development plan
 
@@ -240,4 +243,6 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-12-10: build check against the code: R85 to R118 all built (R114 to R117 in Creative Common `LineShocks`, `LineRules`, `WireHold`); jars current; S1, S3, S6 rows to Testing. `electrified-blocks #11` needs its message set ruled: SE-34.
 - 2026-12-10: SE-34 answered (R119, witty death message pool); decisions file empty again.
 - 2026-12-10: R28 closed with the 2026-11-29 picks (owner); R120 ruled (HV pylons cannot be insulated, tooltip), build row `electrified-blocks #16`.
+- 2026-12-13: SE-35 to SE-38 answered (R122 to R124); decisions file empty again.
+- 2026-12-13: R124 built (`electrified-blocks #16`, Creative Engineering `PylonBlock`, action-bar line); R122 needs no change (SE-35, SE-38 kept as built); R123 (`#11`) is a Creative Common `LineShocks` change, held for the orchestrator.
 - 2026-12-11: R121 ruled (owner, relayed by the scratch fixes 1210 session). Built unattended: R119 (`electrified-blocks #11`), R120 (`#16`), R121 (`#14`) in Creative Common `ShockDeaths`, `ShockRules`, `LineShocks` and Creative Engineering `PylonBlock`; build defaults SE-35 to SE-38.

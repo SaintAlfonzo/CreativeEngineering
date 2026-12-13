@@ -191,9 +191,14 @@ public final class PylonBlock extends Block {
 
 	@Override
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		ItemStack held = player.getItemInHand(hand);
+		// rubber on an HV pylon: only an action-bar line, the rubber stays in hand (R124)
+		if (!insulatable() && !held.isEmpty() && held.is(rubberItem())) {
+			if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.creativeengineering.pylon.hv_no_rubber"), true);
+			return InteractionResult.CONSUME;
+		}
 		BooleanProperty face = property(state, hit.getDirection());
 		if (face == null) return InteractionResult.PASS;
-		ItemStack held = player.getItemInHand(hand);
 		boolean covered = state.getValue(face);
 		// HV pylons cannot be insulated (R120); an axe still scrapes rubber off any face that has it
 		if (!covered && insulatable() && held.is(rubberItem())) {
