@@ -52,7 +52,8 @@ public final class PlayerFrost {
 		Player player = event.player;
 		St st = STATE.computeIfAbsent(player.getUUID(), k -> new St());
 		int before = st.stage;
-		boolean on = ElementsConfig.TEMPERATURE.effects.effects.get() && WorldTemperature.enabled() && !player.isSpectator();
+		boolean on = ElementsConfig.TEMPERATURE.effects.effects.get() && WorldTemperature.enabled() && !player.isSpectator()
+				&& !TestImmunity.immune(player); // test players (row temperature #112)
 		if (!on || EffectRules.frostMelts(BodyTemperature.level(player))) {
 			st.stage = 0;
 		} else {

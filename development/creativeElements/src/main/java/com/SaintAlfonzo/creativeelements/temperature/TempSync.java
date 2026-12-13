@@ -23,13 +23,14 @@ import net.minecraftforge.network.simple.SimpleChannel;
  * one player's frost overlay stage, to that player and everyone tracking them. Body temperature itself stays server
  * side. Message 3: the server's tooltip style, on join (row temperature #57). Message 4: one player's or mob's visible
  * body cue byte ({@link CueRules#pack}, {@link TempCues}; row temperature #96), on change, to it and everyone tracking it.
+ * Message 5, client to server: a capture client claims test immunity on login ({@link TestImmunity}; row temperature #112).
  * A side without the channel is accepted (no HUD, no frost overlay, no body cues).
  */
 public final class TempSync {
 
 	private TempSync() {}
 
-	private static final String PROTOCOL = "4";
+	private static final String PROTOCOL = "5";
 
 	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
 			new ResourceLocation(CreativeElements.MOD_ID, "temperature"),
@@ -44,6 +45,8 @@ public final class TempSync {
 				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 		CHANNEL.registerMessage(4, Cue.class, Cue::encode, Cue::decode, Cue::handle,
 				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+		CHANNEL.registerMessage(5, TestImmunity.Claim.class, TestImmunity.Claim::encode, TestImmunity.Claim::decode,
+				TestImmunity.Claim::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
 	}
 
 	/** Message 3: the server's tooltip style (row temperature #57), sent on join. */

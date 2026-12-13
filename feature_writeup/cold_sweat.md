@@ -354,8 +354,13 @@ its own body temperature is held at 0, its damage, grace and HUD are off (`confi
 `client.toml`). HUD icon and inventory hover: `client/TempHud`; breath and sweat: `client/TempClientFx`; frost on
 players: `PlayerFrost` (server) and `client/FrostLayer` (26.4 frost layer). Sync: channel `creativeelements:temperature`
 (`TempSync`). Power Grid's Thermometer is "Wire Thermometer" (`kubejs/assets/creativeelements/kubejs/names.js`).
-Readings: CS-56 to CS-60. Art still to come (EX-3, `temperature #26`): the effect and HUD icons are interim copies of
-Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no burning hearts yet.
+Readings: CS-56 to CS-60. HUD art (`temperature #26`, plan 11.10): the owner-confirmed seven-level set of
+[final_preview.png](cold_sweat/final_preview.png), copied from `cold_sweat/final/` to the jar's
+`textures/gui/temperature/` (`level_<level>.png` at 112 px with the freezing and burning heart badges, `mark_globe.png`);
+the head mark is drawn from the player's skin. The mob effect icons stay interim copies (rarely seen: the level effect
+shows only in the pack's widget). Test players (`TestImmunity`, `temperature #112`): Creative Devtools' perf bots, Forge
+fake players and a capture client (system property `cdevcapture.plan`, claim accepted only while Creative Devtools is on
+the server) get no level effects, no temperature damage, no frost and no body cues.
 
 ## 8. In-game test suite (drafted)
 
@@ -408,7 +413,7 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   CS-48, as CSW-81); mid spring -> snow only from about y277; desert never below y320; in a frozen biome
   snow as before; `snowLineY` in creativecalendar's config has no effect.
 - [ ] **CSW-22 Underground:** in lush caves -> 67.5 (source cave); dripstone caves -> 32.5; an ordinary cave under
-  plains in spring at y32 -> 32.5, at y-16 -> 40, at y-60 -> about 86 (source depth); set `[temperature.underground]
+  plains in spring at y32 -> 32.5, at y-16 -> 40, at y-60 -> about 86 (source depth; read on a column whose biome at that y is not a Terralith cave, e.g. the world origin column is deep_caves and mantle_caves: check `cdevtest state` first); set `[temperature.underground]
   fromSurface = false`, `/cdevreload elements` -> the line reads y48.
 - [ ] **CSW-23 Surface heights:** in a newly generated chunk `/elementstemp` shows a surface y near the ground (not
   the tree tops); restart -> the same value; in a chunk generated before this jar -> a value on first read, kept after a
@@ -435,6 +440,17 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
 - [ ] **CSW-31 HUD icon:** comfortable everywhere -> no icon; cold body in a cold place -> one cold icon left of the
   hotbar; walk into a warm room while still cold -> two icons, cold with your skin's face, comfortable or warm with a
   globe; freezing shows the frozen heart badge.
+- [ ] **CSW-213 HUD art (client, owner's eyes):** cold body in a cold place -> one blank icon matching the cold icon
+  of [final_preview.png](cold_sweat/final_preview.png); freezing and burning carry the heart badge at the top left;
+  body and surroundings differing -> the body icon with your skin's face at the bottom right, the surroundings icon
+  above it with the globe. (`temperature #26`, `#7`)
+- [ ] **CSW-214 Perf bot immunity (server):** `/pbot spawn NAME` a perf bot in a freezing place (powder snow, ice spikes at
+  night) for 60 s -> `/effect` list of the bot has no `creativeelements:` level effect, its health stays full, no frost
+  stage and no breath or frost particles on it; a real player beside it gets the cold level and damage.
+  (`temperature #112`)
+- [ ] **CSW-215 Capture player immunity (client pair):** a capture client (run_captures.py) on a scratch server with
+  Creative Devtools, standing in a freezing place -> no level effect, no damage, no particles on it; the same server
+  without Creative Devtools -> the capture player is cold as usual. (`temperature #112`)
 - [ ] **CSW-32 Inventory hover:** open the inventory, hover the icon -> body and surroundings levels and the Thermometer
   hint; put Cold Sweat's Thermometer in the inventory or the charm slot -> numbers in the client unit and the
   acclimation (drift speed) line.
@@ -471,7 +487,7 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   desert eat ice cream -> Chilled; eat blazing chili -> Spicy: 2 levels warmer, hot penalties (slowness, mining fatigue,
   sway, sweat, hunger) gone, speed bonus kept; at burning heat damage every second, on fire too. Tooltips "Warming
   food", "Cooling food", "Spicy food"; JEI pages. (`temperature #19`)
-- [ ] **CSW-43 Acclimation:** spend 3 in-game days in a desert with a Thermometer -> "Acclimation: +10, used to heat",
+- [ ] **CSW-43 Acclimation:** spend 3 in-game days in a desert with a Thermometer -> "Acclimation: +6, used to heat" (about 6: the target is share 0.5 x the distance from the comfort center, capped at 10; `ClothingRules.acclimationTarget`),
   the hot level reads warm; die -> kept; go to a snowy biome -> it moves back. (CS-59, CS-65)
 - [ ] **CSW-44 Warm and Cool clothing tooltips:** hover leather boots -> "Warm clothing" and "Works in a cosmetic armor
   slot"; iron, netherite, echo, Felsic and dragon pieces -> "Cool clothing" and the cosmetic line; a straw hat ->
@@ -514,7 +530,7 @@ Cold Sweat's Ice Resistance snowflake and vanilla's Fire Resistance flame; no bu
   never takes damage. A cow that spawned in the snowy plains (not summoned elsewhere) stays fine (spawn acclimation).
   (`temperature #9`)
 - [ ] **CSW-55 Water mobs:** a cod in a frozen ocean and a tropical fish moved into it with a bucket -> the tropical
-  fish is slowed, never damaged; out of the water they read the air. (`temperature #9`)
+  fish carries Chilly (not vanilla slowness; owner ruling 2026-12-12), the cod no level effect, never damaged; out of the water they read the air. (`temperature #9`)
 - [ ] **CSW-56 Villagers:** a new snowy village -> most villagers wear leather boots, some a leather chestplate or
   leggings, no helmets (drawn only with MCA); none take frost damage on a blizzard night. A desert villager moved by
   boat into a snowy biome at night is slowed and stops breeding; a pillager or witch spawned in a desert (acclimated to

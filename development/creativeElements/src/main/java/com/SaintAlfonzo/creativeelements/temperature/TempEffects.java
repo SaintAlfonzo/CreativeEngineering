@@ -142,7 +142,7 @@ public final class TempEffects {
 	static void second(ServerPlayer player) {
 		EffectParams e = params();
 		Level level = BodyTemperature.level(player);
-		boolean on = on() && !player.isCreative() && !player.isSpectator();
+		boolean on = on() && !player.isCreative() && !player.isSpectator() && !TestImmunity.immune(player);
 		evaluate(player, on ? level : Level.COMFORTABLE, false);
 		int grace = TempGrace.tick(player, 20, e);
 		boolean spicy = FoodTemp.spicy(player);
@@ -152,7 +152,9 @@ public final class TempEffects {
 			if (player.tickCount % every < 20) hurt(player, level, grace, spicy, e);
 		}
 		sendState(player, level, grace);
-		TempCues.player(player, level, on, spicy); // visible body cues for other players (row temperature #96)
+		// visible body cues for other players (row temperature #96); none on test players (row temperature #112)
+		if (TestImmunity.immune(player)) TempCues.set(player, 0);
+		else TempCues.player(player, level, on, spicy);
 	}
 
 	// ── level effect swaps, event-driven (CS-106, row temperature #52) ──
@@ -191,7 +193,7 @@ public final class TempEffects {
 
 	/** Re-evaluate now (join, respawn, gamemode switch, reload). */
 	static void reevaluate(ServerPlayer player) {
-		boolean on = on() && !player.isCreative() && !player.isSpectator();
+		boolean on = on() && !player.isCreative() && !player.isSpectator() && !TestImmunity.immune(player);
 		evaluate(player, on ? BodyTemperature.level(player) : Level.COMFORTABLE, true);
 	}
 

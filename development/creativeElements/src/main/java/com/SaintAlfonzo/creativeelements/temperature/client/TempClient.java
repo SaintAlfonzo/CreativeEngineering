@@ -22,6 +22,14 @@ public final class TempClient {
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onClientTick);
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onLoggingOut);
 		MinecraftForge.EVENT_BUS.addListener(BodyCues::onClientTick); // body cues others see (row temperature #96)
+		// a capture client claims test immunity on login (row temperature #112)
+		MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingIn e) -> {
+			if (com.SaintAlfonzo.creativeelements.temperature.TestImmunity.captureClient()
+					&& com.SaintAlfonzo.creativeelements.temperature.TempSync.CHANNEL.isRemotePresent(e.getConnection())) {
+				com.SaintAlfonzo.creativeelements.temperature.TempSync.CHANNEL.sendToServer(
+						new com.SaintAlfonzo.creativeelements.temperature.TestImmunity.Claim());
+			}
+		});
 		// the sewing table (row temperature #56)
 		modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() ->
 				net.minecraft.client.gui.screens.MenuScreens.register(

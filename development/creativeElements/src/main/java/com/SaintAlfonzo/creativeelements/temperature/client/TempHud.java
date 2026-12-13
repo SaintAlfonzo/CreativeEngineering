@@ -4,10 +4,8 @@ package com.SaintAlfonzo.creativeelements.temperature.client;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.SaintAlfonzo.creativeelements.temperature.LevelEffect;
 import com.SaintAlfonzo.creativeelements.temperature.TempClientConfig;
 import com.SaintAlfonzo.creativeelements.temperature.TempClientState;
-import com.SaintAlfonzo.creativeelements.temperature.TempEffects;
 import com.SaintAlfonzo.creativeelements.temperature.TempParams;
 import com.SaintAlfonzo.creativeelements.temperature.TempScale;
 import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
@@ -20,13 +18,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
@@ -44,19 +39,25 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Thermometer carried or worn, the exact numbers (in the player's display unit), what clothing and heat sources move
  * the surroundings to, the acclimation shift (CS-59) and the body's drift speed.
  *
- * Art (EX-3, row temperature #26 skipped): interim icons from existing textures, drawn by code: the vanilla HUD
- * effect frame, the level effect's own icon (Cold Sweat's Ice Resistance snowflake or vanilla's Fire Resistance
- * flame, copied) sized by how far from comfortable the level is, vanilla's frozen heart as the freezing badge, and
- * vanilla's sun for comfortable. The globe is Supplementaries' globe item (a compass without it).
+ * Art (row temperature #26, plan 2.6 and 11.10): the owner-confirmed seven-level set of
+ * feature_writeup/cold_sweat/final_preview.png, copied into {@code textures/gui/temperature/}: one 112 px icon per
+ * level ({@code level_<id>.png}, the freezing and burning heart badges baked in), the globe mark (50 px) and the
+ * player head (40 px, drawn from the loaded skin, Steve's until it loads), both at the bottom right pushed 8 px past
+ * the icon corner, all on the 112 px grid and scaled to {@link #ICON} on screen.
  */
 public final class TempHud {
 
 	private TempHud() {}
 
-	private static final ResourceLocation FRAME = new ResourceLocation("textures/gui/container/inventory.png");
-	private static final ResourceLocation SUN = new ResourceLocation("textures/environment/sun.png");
-	/** The art is drawn at 24 px (the vanilla effect frame) and scaled to ICON on screen. */
-	private static final int SIZE = 24, ICON = 16, GAP = 1;
+	private static final ResourceLocation[] LEVEL_ICONS = new ResourceLocation[Level.values().length];
+	static {
+		for (Level l : Level.values()) {
+			LEVEL_ICONS[l.ordinal()] = new ResourceLocation("creativeelements", "textures/gui/temperature/level_" + l.id() + ".png");
+		}
+	}
+	private static final ResourceLocation GLOBE = new ResourceLocation("creativeelements", "textures/gui/temperature/mark_globe.png");
+	/** The art is 112 px (the 28 px round frame at 4x) and scaled to ICON on screen; marks are 50 (globe) and 40 (head). */
+	private static final int SIZE = 112, ICON = 16, GAP = 1, GLOBE_PX = 50, HEAD_PX = 40, MARK_PUSH = 8;
 
 	enum Mark { NONE, HEAD, GLOBE }
 
@@ -227,31 +228,17 @@ public final class TempHud {
 
 	static void draw(PoseStack pose, int x, int y, Icon icon) {
 		RenderSystem.enableBlend();
+		RenderSystem.defaultBlendFunc();
 		RenderSystem.setShaderColor(1, 1, 1, 1);
-		RenderSystem.setShaderTexture(0, FRAME);
-		GuiComponent.blit(pose, x, y, 141, 166, SIZE, SIZE, 256, 256);
-		Level level = icon.level();
-		if (level == Level.COMFORTABLE) {
-			RenderSystem.setShaderTexture(0, SUN);
-			// the sun's disc is the middle 16 px of its 32 px texture
-			GuiComponent.blit(pose, x + 4, y + 4, 16, 16, 8, 8, 16, 16, 32, 32);
-		} else {
-			LevelEffect effect = TempEffects.effect(level);
-			if (effect != null) {
-				TextureAtlasSprite sprite = Minecraft.getInstance().getMobEffectTextures().get(effect);
-				int s = 6 + 4 * Math.abs(level.steps()); // 10, 14, 18 px: further from comfortable, bigger
-				RenderSystem.setShaderTexture(0, sprite.atlas().location());
-				GuiComponent.blit(pose, x + (SIZE - s) / 2, y + (SIZE - s) / 2, 0, s, s, sprite);
-			}
-			if (level == Level.FREEZING) {
-				// vanilla frozen heart (gui/icons.png, Gui.HeartType FROZEN full) as the badge, top left
-				RenderSystem.setShaderTexture(0, GuiComponent.GUI_ICONS_LOCATION);
-				GuiComponent.blit(pose, x + 1, y + 1, 178, 0, 9, 9, 256, 256);
-			}
-		}
+		RenderSystem.setShaderTexture(0, LEVEL_ICONS[icon.level().ordinal()]);
+		GuiComponent.blit(pose, x, y, 0, 0, SIZE, SIZE, SIZE, SIZE);
 		switch (icon.mark()) {
-			case HEAD -> drawHead(pose, x + SIZE - 8, y + SIZE - 8, 10);
-			case GLOBE -> drawGlobe(pose, x + SIZE - 9, y + SIZE - 9);
+			case HEAD -> drawHead(pose, x + SIZE - HEAD_PX + MARK_PUSH, y + SIZE - HEAD_PX + MARK_PUSH, HEAD_PX);
+			case GLOBE -> {
+				RenderSystem.setShaderTexture(0, GLOBE);
+				int g = SIZE - GLOBE_PX + MARK_PUSH;
+				GuiComponent.blit(pose, x + g, y + g, 0, 0, GLOBE_PX, GLOBE_PX, GLOBE_PX, GLOBE_PX);
+			}
 			default -> {}
 		}
 	}
@@ -264,23 +251,5 @@ public final class TempHud {
 		RenderSystem.setShaderTexture(0, player.getSkinTextureLocation());
 		GuiComponent.blit(pose, x, y, size, size, 8, 8, 8, 8, 64, 64);
 		GuiComponent.blit(pose, x, y, size, size, 40, 8, 8, 8, 64, 64);
-	}
-
-	private static ItemStack globe;
-
-	private static void drawGlobe(PoseStack pose, int x, int y) {
-		if (globe == null) {
-			Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("supplementaries", "globe"));
-			globe = new ItemStack(item == null || item == Items.AIR ? Items.COMPASS : item);
-		}
-		PoseStack mv = RenderSystem.getModelViewStack();
-		mv.pushPose();
-		mv.mulPoseMatrix(pose.last().pose()); // the icon's scale and place
-		mv.translate(x, y, 0);
-		mv.scale(0.75f, 0.75f, 1f);
-		RenderSystem.applyModelViewMatrix();
-		Minecraft.getInstance().getItemRenderer().renderGuiItem(globe, 0, 0);
-		mv.popPose();
-		RenderSystem.applyModelViewMatrix();
 	}
 }
