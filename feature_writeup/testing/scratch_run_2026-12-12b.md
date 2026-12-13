@@ -249,7 +249,7 @@ scope. They come after this queue.
 
 ## 6. Hand-over (B6)
 
-Written 2026-12-13 at the owner's wrap-up call. Drives: rehearsals r1212Lreh (47 steps) and r1212Lreh2 (6), main drive r1212L (140 steps, 2026-12-13 00:15 to 12:55), rerun r1212Lr (21 steps, done 14:19). Rerun r1212Lr2 (17 rows, deadlock fix check on the fixed Creative Elements jar) was still running at hand-over: its results are in 6.7 when it ends. Client block dropped by the owner (2026-12-13); no client or shot rows ran.
+Written 2026-12-13 at the owner's wrap-up call. Drives: rehearsals r1212Lreh (47 steps) and r1212Lreh2 (6), main drive r1212L (140 steps, 2026-12-13 00:15 to 12:55), rerun r1212Lr (21 steps, done 14:19). Rerun r1212Lr2 (17 rows, deadlock fix check on the fixed Creative Elements jar) was stopped at the owner's finish-up call during its first step: 6.7. Client block dropped by the owner (2026-12-13); no client or shot rows ran.
 
 ### 6.1 Counts (latest verdict per row, 410 rows)
 
@@ -323,5 +323,10 @@ Written 2026-12-13 at the owner's wrap-up call. Drives: rehearsals r1212Lreh (47
 
 ### 6.7 r1212Lr2 (deadlock fix check)
 
-Pending at hand-over.
+Stopped by the runner at the owner's "finish up" (2026-12-13 14:46), during step 1 of 7. On the fixed Creative Elements jar (sha1 b8db6457, perf/runs/r1212L/jars_fix):
+- CSW-36, the row that froze the old jar at its 6286-block snowy_plains locate and far forceload, passed that point (14:28:38) and finished its row at 14:35.
+- CSW-43 was mid-way through its 72000-tick warp (started 14:29) when stopped; two thread dumps 3 s apart show the server thread RUNNABLE in normal ticking (goal selector, chunk map), no UndeadClothes frame (perf/runs/r1212Lr2/s00_res/server_thread_dump_fixcheck.txt). The old jar was frozen 10 minutes into the same row.
+- Not run (stay open): CSW-43 (unfinished), CSW-61, CSW-62, MS-30, MS-35, SQ-EF-06, SQ-EFB-03, -04, -08, -21, SQ-WGE-01b, -04b, -05b, -11, -14, ST-240. Their plan is perf/runs/r1212L/rerun2.plan.json (drive it with OVERRIDEJARS from perf/runs/r1212L/override_jars_fix.txt, or on the installed pack once the fixed jar is in mods/).
+- Reading: about 17 minutes of fresh-world play past the old trigger with no hang. That is good evidence, not proof; the in-game test IDs in 6.4 confirm it.
 - 2026-12-13 14:36 r1212Lr2 step 1 on the fixed jar: CSW-36 passed the 6286-block snowy_plains locate and far forceload (14:28:38) where the old jar froze, finished at 14:35, server still logging; CSW-43 running. Hand-over section 6 written (owner wrap-up call); TODO write-back delegated to a doc-pass agent.
+- 2026-12-13 14:46 owner: finish up. r1212Lr2 stopped (own unit r1212Lr2-drive3 and own server pid 2195259) after a thread dump showed normal ticking in CSW-43; results in 6.7. Check-in timers stopped. game_jvms.sh empty. RUNNER.md released.

@@ -1,12 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-13 14:05
-State: running
+Updated: 2026-12-13 14:45
+State: idle
 Runner: r1212L runner session (unattended), plan [scratch_run_2026-12-12b.md](scratch_run_2026-12-12b.md)
-ETA: 15:51 (about 105 min left)
-Phase: step 19/21 csw.qb section 6 group B (1 rows)
-Run: r1212Lr (qrun.py drive, state perf/runs/r1212Lr/drive/state.json)
+ETA: -
+Phase: done
+Run: r1212Lr2 stopped 2026-12-13 14:45: 0/7 steps done (stopped, resumable); qrun.py drive status r1212Lr2
 Previous: r1212 finished 2026-12-12 21:18 (owner wrap-up): wave 1 (1.3.0 / 1.3.1 out-of-date tests, drives r1212s, r1212sr, 8 client rows) and wave 2 slices 1 to 5 plus 5 steps of slice 6 (drives r1212w2 to r1212w7, oldest out-of-date ids): about 360 ids, PASS about 290; batch faults to fix listed in [scratch_run_2026-12-12.md](scratch_run_2026-12-12.md) 3
 Previous: 2026-12-11 18:10 CS-121 capture abandoned by owner (wants a built render, not captures)
 Previous: r1211w3d finished 2026-12-11 17:30: wave 3d (fix F and G retests, then backlog), drives r1211w3ds (10 steps) + r1211w3db (stopped 3/11 for the owner wrap-up): PASS 8, FAIL product 4 (CSW-04, -40, -67 Hearth lit=false; CSW-88), INCONCLUSIVE 1 (CR-119 0 cane), FAIL unjudged 2 (SQ-NP-01, SQ-MS-01), HARNESS 1 (SQ-MS-02), 21 backlog ids not run; [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 14
@@ -47,7 +47,7 @@ Previous: r1129g finished 2026-11-29 03:55: wave 1 gate finish, 8 server rows PA
 Previous: r1126gp finished 2026-11-26 01:07: SQ-CMP-39, -40, SQ-IP-15, CQ-RPS-14, CQ-CMP-37, -41 PASS (scratch_run_2026-11-24.md 10)
 ```
 
-Last run: 2026-12-10 r1210pb DONE (scratch runner subagent of the plan-build orchestrator, 02:24 to 04:35: four plans' rows; PASS 35, FAIL 13, LOOK 8, BATCH-FAULT 1; findings electrified-blocks #12 to #14, item-physics #25, creative-brewing #4); [scratch_run_2026-12-10.md](scratch_run_2026-12-10.md) 8.
+Last run: 2026-12-13 r1212L DONE (unattended runner session, 2026-12-12 22:05 to 2026-12-13 14:46: rehearsals, main drive 137/140 steps, reruns r1212Lr and r1212Lr2 (stopped at the owner's finish-up); 410 rows: PASS 341, product FAIL 27, OWNER 7, BATCH-FAULT 27; UndeadClothes deadlock found and fixed, temperature #113); [scratch_run_2026-12-12b.md](scratch_run_2026-12-12b.md) 6.
 Run before that: 2026-12-09 r1209ff DONE (main session, 02:04 to 09:10: plan_scratch_food_farming.md, never-run food and farming rows; server 169 rows + reruns, client 228 rows in 7 launches); [scratch_run_2026-12-09b.md](scratch_run_2026-12-09b.md) 8.
 Run before that: 2026-12-06 r1206cs DONE (main session, 17:12 to 22:06: Cold Sweat plan rows, 6 drives + client block; findings temperature #37 to #48, corpses #10, #11, biomes #23, blockrunner #33, mod-integration #127, #128); [scratch_run_2026-12-06c.md](scratch_run_2026-12-06c.md) 8.
 Run before that: 2026-12-06 r1206ps DONE (session creativeengineering2-68, 06:35 to 14:50, performance stress, plan_performance.md): worldgen and per-mod ramps; findings performance-and-server #33, #34, #35; [scratch_run_2026-12-06b.md](scratch_run_2026-12-06b.md) 8.
