@@ -116,6 +116,7 @@
   "solraspberrypie.cmd.diversity_set": "Set the food diversity of %s players to %s",
   "solraspberrypie.cmd.diversity_gate": "%s: diversity %s stored; bonuses wait for %s more unique foods",
   "solraspberrypie.cmd.diversity_get": "%s: food diversity %s, highest %s",
+  "solraspberrypie.cmd.player_dead": "%s is dead; respawn first. Nothing was changed for this player",
   "solraspberrypie.cmd.ladder_reset": "Diet ladder replaced from %s (old copy saved as %s); %s rungs, %s slots, %s pool effects",
   "solraspberrypie.cmd.ladder_reset_failed": "Could not replace the diet ladder: %s",
   "solraspberrypie.msg.diversity_set": "Your food diversity was set to %s",

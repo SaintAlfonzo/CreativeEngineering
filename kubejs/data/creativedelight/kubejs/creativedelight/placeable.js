@@ -4,7 +4,13 @@
 // Placeable food tags, creativedelight part. Readers merge every part with global.CD.genMerge('placeable') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('placeable', 'creativedelight', {
  "placeable": [
-  "corn_popsicle"
+  "cheese_popcorn_box",
+  "corn_popsicle",
+  "garlic_popcorn_box",
+  "ghost_pepper_popcorn_box",
+  "onion_popcorn_box",
+  "plain_popcorn_box",
+  "void_pepper_popcorn_box"
  ],
  "placeable/sneak": [
   "corn_popsicle"

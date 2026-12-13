@@ -140,12 +140,12 @@ do {"tooltip_text": "creativeequipment:arrow_fletching", "expect": "Arrow Fletch
 @family client/tooltips/farming
 @group client
 @commands Hover each item; screenshot; compare with the before shots (section text)
-@pass Copper Ingot Material Information lines dark gray; Precision Sawblade "Unprogrammed" line dark gray; Canned Food "REMOVED ITEM: DO NOT USE" bold red; Dragon Helmet "When worn:" header and "(infinite)" gray, effect names green or red; Echo Pickaxe "On hit, inflicts to target:" gray; Rich Farmland Botany Pots lines gray
+@pass Copper Ingot Material Information lines dark gray; Precision Sawblade "Unprogrammed" line dark gray; Canned Food "REMOVED ITEM: DO NOT USE" bold red; Dragon Helmet "With full set on:" header (a set item, armor_effects.js; tooltips #24) and "(infinite)" gray, effect names green or red; Echo Pickaxe "On hit, inflicts to target:" gray; Rich Farmland Botany Pots lines gray
 @fails A white line: a role key missing from `global.tooltips.col` (Common's `assets/creativecommon/kubejs/_lib/tooltips.js`); a `§` shown literally: `global.tooltips` not defined when the effect lines were built (`armor_effects.js` `textCode`)
 do {"tooltip_text": "minecraft:copper_ingot", "expect": "Density"}
 do {"tooltip_text": "creativeengineering:precision_sawblade", "expect": "Unprogrammed"}
 do {"tooltip_text": "canned_goods:canned_food", "expect": "REMOVED ITEM"}
-do {"tooltip_text": "dragonloot:dragon_helmet", "expect": "When worn"}
+do {"tooltip_text": "dragonloot:dragon_helmet", "expect": "With full set on"}
 do {"tooltip_text": "creativeequipment:echo_pickaxe", "expect": "On hit"}
 do {"tooltip": "minecraft:copper_ingot"}
 shot copper_ingot_material

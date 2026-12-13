@@ -5,6 +5,8 @@ import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import com.mojang.logging.LogUtils;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,6 +20,7 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.MobEffectEvent;
+import org.slf4j.Logger;
 
 /**
  * Pungent (mobs flee the holder) and Tempting (animals walk to it). Fix B10: upstream gives every mob two goals that each
@@ -29,6 +32,7 @@ public final class EffectAuras {
     private static final Map<Mob, AuraGoal> PUNGENT_GOALS = new WeakHashMap<>();
     private static final Map<Mob, AuraGoal> TEMPTING_GOALS = new WeakHashMap<>();
     private static final double BASE_RADIUS = 8.0D;
+    private static final Logger LOG = LogUtils.getLogger();
     private static int ticks;
 
     private EffectAuras() {
@@ -51,7 +55,17 @@ public final class EffectAuras {
     }
 
     public static void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || HOLDERS.isEmpty() || ++ticks % 20 != 0) return;
+        if (event.phase != TickEvent.Phase.END || ++ticks % 20 != 0) return;
+        // hearth-and-harvest #17: a perfBot holder had Tempting but no mob ever got a goal (SQ-HH-1300, r1210s1), so the
+        // Added event may not reach this class for every player. Players are few: each pulse also picks them up here.
+        if (event.getServer() != null) {
+            for (ServerPlayer player : event.getServer().getPlayerList().getPlayers()) {
+                if ((player.hasEffect(HHEffects.PUNGENT.get()) || player.hasEffect(HHEffects.TEMPTING.get())) && HOLDERS.add(player)) {
+                    LOG.info("[auras] {} holds an aura but was not registered by the effect event; picked up by the player scan", player.getGameProfile().getName());
+                }
+            }
+        }
+        if (HOLDERS.isEmpty()) return;
         HOLDERS.removeIf(holder -> holder.isRemoved() || !holder.isAlive()
                 || !(holder.hasEffect(HHEffects.PUNGENT.get()) || holder.hasEffect(HHEffects.TEMPTING.get())));
         for (LivingEntity holder : HOLDERS) {
@@ -73,6 +87,18 @@ public final class EffectAuras {
             });
             goal.offer(holder, radius);
         }
+    }
+
+    /** One line for the scratch probe (`/zhh1 auras`): holders by name with their aura effects, and goal counts. */
+    public static String debugState() {
+        StringBuilder b = new StringBuilder("holders ").append(HOLDERS.size());
+        for (LivingEntity holder : HOLDERS) {
+            b.append(' ').append(holder.getName().getString())
+                    .append(holder.hasEffect(HHEffects.TEMPTING.get()) ? "+tempting" : "")
+                    .append(holder.hasEffect(HHEffects.PUNGENT.get()) ? "+pungent" : "");
+        }
+        return b.append("; tempting goals ").append(TEMPTING_GOALS.size()).append("; pungent goals ").append(PUNGENT_GOALS.size())
+                .append("; pulses ").append(ticks / 20).toString();
     }
 
     static boolean isResting(Mob mob) {

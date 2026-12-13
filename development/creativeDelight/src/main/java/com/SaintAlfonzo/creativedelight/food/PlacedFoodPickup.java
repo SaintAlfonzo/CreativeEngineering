@@ -49,8 +49,9 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * cheese wheels, pizzas, serving plates) or the Fiery Fondue Pot; only when full, as its block item.</li>
  * <li>{@link Kind#CAKE}: a block with an int {@code bites} property (vanilla and modded cakes, Farmer's Delight pies,
  * puddings); only with no bite taken, as its block item (a Supplementaries double cake gives two).</li>
- * <li>{@link Kind#STACK}: placed piles of food items (pancake stacks, wine and juice bottles, jam jars, mason jars,
- * Hearth and Harvest food stacks), any state, as what breaking it by hand would drop.</li>
+ * <li>{@link Kind#STACK}: placed piles of food items (pancake stacks, wine and juice bottles, jam jars, mason jars),
+ * any state, as what breaking it by hand would drop. The Hearth and Harvest waffle stack is not a pile here: its own
+ * use gives one waffle per click, crouching or not (owner ruling, hearth-and-harvest #20).</li>
  * <li>{@link Kind#COASTER}: a Brewin' coaster with something on it: every item on it comes back and
  * the coaster stays (an invisible coaster goes with its last item, as Brewin's own take-back does).</li>
  * <li>{@link Kind#AGING}: unripe cheese wheels (Brewin', Hearth and Harvest), any age, as their block
@@ -70,7 +71,6 @@ public final class PlacedFoodPickup {
 	private static final Set<String> STACK_CLASSES = Set.of(
 		"com.SaintAlfonzo.creativedelight.rustic.content.PancakeStackBlock",
 		"net.mehvahdjukaar.supplementaries.common.block.blocks.PancakeBlock",
-		"com.SaintAlfonzo.creativedelight.hearth.block.FoodStackBlock",
 		"net.ribs.vintagedelight.block.custom.MasonJarBlock",
 		"dev.xkmc.fruitsdelight.content.block.JellyBottleBlock",
 		"net.satisfy.vinery.core.block.WineBottleBlock");

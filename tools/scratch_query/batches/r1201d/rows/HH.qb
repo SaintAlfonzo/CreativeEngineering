@@ -3949,9 +3949,16 @@ sleep 3
 > summon minecraft:cow 3432 -60 3342 {PersistenceRequired:1b,Tags:["etp1"]}
 sleep 1
 > effect give bot1 hearthandharvest:tempting 30 0
-sleep 8
+# 2026-12-13 diagnostic (hearth-and-harvest #17): r1210s1 had goals 0 after 8 s. Read the holder list, the bot's effects and the goals at 2 s; an "[auras] ... picked up by the player scan" line means the effect event never reached EffectAuras (the scan is the fix)
+sleep 2
+> zhh1 auras
+> zhh1 fx bot1
+> zhh1 goals etp1
+sleep 6
 > zhh1 goals etp1
 > zhh1 dist etp1 bot1
+> zhh1 auras
+expect auras: holders [1-9]\d* bot1\+tempting
 expect goals etp1: 1
 expect dist etp1 bot1: [0-3]\.\d\d
 
@@ -4514,10 +4521,11 @@ look log matches `ids sound hearthandharvest:entities\.fart true`; shell output 
 ## CQ-HH-101
 @family client/screens/farming
 @group client
-@commands in a client on the instance mods: `/give @s hearthandharvest:waffle 4`; place one, sneak off and on it; `/give @s rusticdelight:syrup`; use syrup on each stack size 1 to 4; crouch-click the full stack (takes all 4)
+@commands in a client on the instance mods: `/give @s hearthandharvest:waffle 4`; place one, sneak off and on it; `/give @s rusticdelight:syrup`; use syrup on each stack size 1 to 4; crouch-click the full stack with an empty hand (takes one waffle)
 @pass LOOK: stack shows 1 to 4 waffles, syrup model on every size; log has no `Unable to load model.*waffle` and no `neoforge:composite`
 @fails Waffle models in `assets/hearthandharvest/models/block/waffle_stack*` (the composite fix of 4.4)
 @reviewed 2026-12-11
+# 2026-12-13 rewrite (owner ruling D1, hearth-and-harvest #20): one waffle per crouch-click; the waffle stack left PlacedFoodPickup's pile list (Creative Delight), so FoodStackBlock.use runs: expect count=3 and 1 waffle back
 # H 2026-12-11 rewrite (r1211w3c FAIL, hearth-and-harvest #20): a crouch-click takes the whole waffle stack, by design: the placed-pile pickup of placeable-food #7 (PlacedFoodPickup lists FoodStackBlock) runs before FoodStackBlock.use; expect air and 4 waffles (plan_scratch_fixes_1210_decisions.md D1)
 # E 2026-12-11 rewrite (r1211w3a): a 1-tick sneak-use pressed use in the sneak's own tick, so the server saw a plain use and the survival player ate the waffle; walk 3 lets the driver send sneak first (the driver now stretches such holds itself)
 # G6b 2026-12-11 rewrite (r1209ff second BATCH-FAULT): `at` y 101.1 / 101.2 plus the driver's +0.5 aimed over the waffle (shape top 0.125) from two blocks back, so every use after the first missed. Now the eye stands in the next cell (z 7, eye 102.62 on the y 101 floor top) and `at` is the target block itself: the floor block 1 100 6 to place, the waffle 1 101 6 after; the steep ray hits the low shape whether the driver aims at the block center (fixed driver, generators-and-tests #61) or its corner
@@ -4552,9 +4560,9 @@ shot hand_stack_syrup
 do {"slot": 0}
 do {"walk": 3, "keys": "sneak use", "after": 4}
 > cdevtest state 1 101 6
-expect verb=state .*state=minecraft:air
+expect verb=state .*state="hearthandharvest:waffle\[count=3,facing=\w+,syrup=true\]"
 > clear @s hearthandharvest:waffle 0
-expect Found 4 matching items
+expect Found 1 matching item
 > clear @s
 > gamemode creative
 > gamerule fallDamage true

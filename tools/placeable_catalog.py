@@ -94,6 +94,7 @@ HOW_BY_ITEM_CLASS = {
 INCLUDE = {
 	'corn_delight:popcorn_box': 'feast-style box, serves caramel popcorn',
 	'corn_delight:nachos_block': 'feast, serves nachos bowls',
+	'vintagedelight:cheese_mold': 'placed to fill with curds and ripen a wheel (VTD-25, tooltips #24)',
 }
 # Never tagged (id or 'ns:prefix*' -> reason).
 EXCLUDE = {

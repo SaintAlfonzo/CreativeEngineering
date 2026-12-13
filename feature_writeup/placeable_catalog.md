@@ -8,13 +8,13 @@ Source: **/dumpplaceable (live)**
 
 | Tag | Tooltip line | Items |
 |---|---|---|
-| `#creativedelight:placeable` | "Placeable" | 286 |
+| `#creativedelight:placeable` | "Placeable" | 293 |
 | `#creativedelight:placeable/sneak` | "(while sneaking)" | 198 |
 | `#creativedelight:placeable_on_plate` | "Placeable on plate" | 55 |
 | `#creativedelight:placeable_on_small_plate` | "Placeable on small plate" | 25 |
 | `#creativedelight:placeable_on_coaster` | "Placeable on a coaster" | 365 |
 
-469 items in total across 35 mods.
+476 items in total across 35 mods.
 
 ## Catalog by mod
 
@@ -122,11 +122,17 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Chocolate Cake | `createaddition:chocolate_cake` | P |  |  |  |  | own block (CACakeBlock): right click |
 | Honey Cake | `createaddition:honey_cake` | P |  |  |  |  | own block (CACakeBlock): right click |
 
-### creativedelight (1)
+### creativedelight (7)
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
+| Cheese Popcorn Box | `creativedelight:cheese_popcorn_box` | P |  |  |  |  | own block (PopcornBoxBlock): right click |
 | Corn Popsicle | `creativedelight:corn_popsicle` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Garlic Popcorn Box | `creativedelight:garlic_popcorn_box` | P |  |  |  |  | own block (PopcornBoxBlock): right click |
+| Ghost Pepper Popcorn Box | `creativedelight:ghost_pepper_popcorn_box` | P |  |  |  |  | own block (PopcornBoxBlock): right click |
+| Onion Popcorn Box | `creativedelight:onion_popcorn_box` | P |  |  |  |  | own block (PopcornBoxBlock): right click |
+| Plain Popcorn Box | `creativedelight:plain_popcorn_box` | P |  |  |  |  | own block (PopcornBoxBlock): right click |
+| Void Pepper Popcorn Box | `creativedelight:void_pepper_popcorn_box` | P |  |  |  |  | own block (PopcornBoxBlock): right click |
 
 ### delightful (25)
 
@@ -639,13 +645,14 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Strad Wine | `vinery:strad_wine` | P | S |  |  | C | own block (WineBottleBlock): sneak + right click; drink in the air; coaster: right click a coaster (pack coaster model) |
 | Sun-Kissed Wine | `vinery:glowing_wine` | P | S |  |  | C | own block (WineBottleBlock): sneak + right click; drink in the air; coaster: right click a coaster (pack coaster model) |
 
-### vintagedelight (20)
+### vintagedelight (21)
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
 | Ancient Fruit Jam Jar | `vintagedelight:ancient_fruit_jam_jar` | P |  |  |  | C | own block (MasonJarBlock): right click; coaster: right click a coaster (pack coaster model) |
 | Apple Sauce Jar | `vintagedelight:apple_sauce_jar` | P |  |  |  | C | own block (MasonJarBlock): right click; coaster: right click a coaster (pack coaster model) |
 | Banana Jam Jar | `vintagedelight:banana_jam_jar` | P |  |  |  | C | own block (MasonJarBlock): right click; coaster: right click a coaster (pack coaster model) |
+| Cheese Mold | `vintagedelight:cheese_mold` | P |  |  |  |  | own block (CheeseMoldBlock): right click |
 | Cheese Pizza | `vintagedelight:cheese_pizza` | P |  |  |  |  | own block (PizzaBlock): right click |
 | Cheese Wheel | `vintagedelight:cheese_wheel` | P |  |  |  |  | own block (PieBlock): right click |
 | Cherry Jam Jar | `vintagedelight:cherry_jam_jar` | P |  |  |  | C | own block (MasonJarBlock): right click; coaster: right click a coaster (pack coaster model) |
@@ -899,7 +906,6 @@ Matched the wide block-class net but not the food rules. Add real foods to `INCL
 | `vintagedelight:banana_jam_block` | JamStorageBlock |
 | `vintagedelight:banana_jam_cauldron` | JamCauldrons$LevelCauldron |
 | `vintagedelight:banana_jello_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:cheese_mold` | CheeseMoldBlock |
 | `vintagedelight:cherry_cauldron` | JamCauldrons$FruitCauldron |
 | `vintagedelight:cherry_jam_block` | JamStorageBlock |
 | `vintagedelight:cherry_jam_cauldron` | JamCauldrons$LevelCauldron |

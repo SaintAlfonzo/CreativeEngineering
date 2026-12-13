@@ -7,6 +7,7 @@
 //   /zhh1 fx SEL                  active effects of SEL ("id amp ticks")
 //   /zhh1 dist SEL1 SEL2          distance between two entities
 //   /zhh1 goals TAG               how many EffectAuras goals the tagged mob holds
+//   /zhh1 auras                   EffectAuras.debugState(): holders, their aura effects, goal counts, pulses (hearth-and-harvest #17)
 //   /zhh1 drops X Y Z R           item entities within R of X Y Z, summed by id, then discarded
 //   /zhh1 skip N                  advance the overworld game time by N ticks (scheduled ticks and game-time timers come due)
 //   /zhh1 throw NAME TICKS        releases the bot's main-hand throwable after TICKS of charge
@@ -181,6 +182,8 @@
 					new $HArrayList(e.goalSelector.getAvailableGoals()).forEach(w => { if (String(w.getGoal()).indexOf('AuraGoal') >= 0) n++ })
 					out('goals ' + a[1] + ': ' + n)
 				}
+			} else if (what == 'auras') {
+				out('auras: ' + Java.loadClass('com.SaintAlfonzo.creativedelight.hearth.effect.EffectAuras').debugState())
 			} else if (what == 'drops') {
 				let x = parseInt(a[1]), y = parseInt(a[2]), z = parseInt(a[3]), r = parseInt(a[4])
 				let box = new $HAABB(x - r, y - r, z - r, x + r + 1, y + r + 1, z + r + 1), sum = {}

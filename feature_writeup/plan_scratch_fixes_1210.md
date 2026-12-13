@@ -78,6 +78,11 @@ Jars below are rows of `jar_archive/installed.csv` (2026-12-10 and 2026-12-11).
   r1211w1 retest. Installed creativedelight 1.1.0 (2026-12-11 02:48).
 - **Summer hat** (e1611b6f4): hearth-and-harvest #18; script data in creativecommon, not installed (see below).
 - **G6a, capture driver and harness** (cf911a887): installed creativedevtools 1.0.0 (2026-12-11 04:03).
+- **Lane C, 2026-12-13** ([orchestration_2026-12-13.md](testing/orchestration_2026-12-13.md)): the open rows below
+  built or retested: `raspberry-pie-publish #57` (dead-player guard in /solrp), `tooltips #24` (cheese mold placeable,
+  two stale test texts), `blockrunner #34` (test fault, CQ-SINK-07 rewritten), `hearth-and-harvest #17` (player scan
+  and probe), `#18` (verified in the installed Common), `#20` (D1: one waffle per click). Jars: solRaspberryPie,
+  creativedelight (see `jar_archive/installed.csv`).
 
 ### Open after the build
 
