@@ -36,7 +36,53 @@ yellow 2x2 swatch and red and green indicators unrecolored, pipe ends and connec
 
 ## 7. Run notes
 
+- 2026-12-09 01:14 claim (runner agent from the Creative Oxidation art-fix session); preflight: game_jvms empty; 27 GB
+  free; batch lint with the 9 rows 0 E 0 W; `jarstamp.py pending` 4 built jars not installed (Backported Power Grid,
+  Creative Calendar, Creative Common, Creative Compat), none needed by these rows. `check_all.py --fast` exit 1, one
+  FAIL not from tooling: `test_lines`, 5 off-form test lines in `feature_writeup/plan_cold_sweat.md` (around lines 901
+  to 912; uncommitted edits from another session). Logged for the hand-over; run goes on.
+- 2026-12-09 01:16 stray launch (runner error): `run_captures.py serve --help` is not a help flag; it started a client
+  on the default world `flat_creative` at the 4 GB heap (pid 516786). Killed (own pid) during spawn preparation,
+  01:21; no rows ran on it.
+- 2026-12-09 01:22 client launch: `run_captures.py serve --world oxdcap --xmx 6G` (as r1208oxd launch 2, Distant
+  Horizons kept; log `perf/runs/r1209oxd/serve.out`); joined and served, no OOM.
+- 2026-12-09 01:25 to 01:35 `qrun.py client ... --rows` the 9 ids -> `perf/runs/r1209oxd/cap_res/` (log
+  `perf/runs/r1209oxd/qrun.out`): 9 LOOK, 0 crash, 76 shots (11: 10, 12: 10, 13: 10, 14: 5, 15: 11, 16: 10, 20: 5,
+  23: 11, 44: 4). Every `cdevtest place` placed=true (none false). Client stopped 01:35 through the driver; game_jvms
+  empty; client log `perf/runs/r1209oxd/client.log`.
+- 2026-12-09 01:36 checks: `capture_drift.py` 0 of 76 new shots over 0.2 blocks; no missing-texture line naming
+  `creativeoxidation` in the client log. Pixel count (read-only script in the session scratchpad; magenta = R and
+  B > 200, G < 60; near-black = R, G, B all < 16, counted per quarter of the shot, which is one stage column):
+  **0 magenta, 0 near-black pixels in all 76 shots.** Detector check on older shots with the same script:
+  r1208oxd first pass 50 of 72 shots near-black, only in the weathered and oxidized columns; fix2 16 of 51 (pump and
+  valve). So the black pump and valve pixels left after fix2 are gone.
+- Shots: the judgement folder `test_captures/judgement/qrun_cap_res/` is shared with r1208oxd (same RES name), so
+  this run's 76 shots were picked by time (written after 01:22) and copied to
+  `test_captures/oxidation_2026-12-09/shots/`; one sheet per row (`tools/scratch_query/shot_sheet.py`) in
+  `test_captures/oxidation_2026-12-09/sheets/`. Next run: use a new RES name, so shots do not mix.
+- Runner's look, not a verdict: in the valve sheet the yellow swatch and the red and green indicators keep their
+  colors; in CQ-OXD-44 `items_4_front`, columns 1 and 7 look nearly the same at all four stages (owner to judge
+  whether those items are meant to tint).
+- 2026-12-09 01:40 release.
+
 ## 8. Final verdicts
+
+Shots go to the owner (rows with shots get PASS or FAIL only from the owner). Text checks below hold for every row:
+placed=true for every block, drift 0, 0 magenta, 0 near-black pixels, no missing-texture log line. Sheets in
+`test_captures/oxidation_2026-12-09/sheets/<ID>.png`; reference `test_captures/oxidation_2026-12-08/fix5_sheets/`.
 
 | ID | Result | Evidence |
 |---|---|---|
+| CQ-OXD-11 | PASS (owner) | fluid pipe, 10 shots; sheet CQ-OXD-11.png; 0 black, 0 magenta |
+| CQ-OXD-12 | PASS (owner) | encased fluid pipe, 10 shots; sheet CQ-OXD-12.png; 0 black, 0 magenta |
+| CQ-OXD-13 | PASS (owner) | glass fluid pipe, 10 shots; sheet CQ-OXD-13.png; 0 black, 0 magenta |
+| CQ-OXD-14 | PASS (owner) | mechanical pump, 5 shots; sheet CQ-OXD-14.png; 0 black (fix2: 545 to 1228 px per shot in the aged columns), 0 magenta |
+| CQ-OXD-15 | PASS (owner) | smart fluid pipe, 11 shots; sheet CQ-OXD-15.png; 0 black, 0 magenta |
+| CQ-OXD-16 | PASS (owner) | fluid valve, 10 shots; sheet CQ-OXD-16.png; 0 black (fix2 had some), 0 magenta; swatch and indicators keep their colors |
+| CQ-OXD-20 | FAIL (owner) | item drain, 5 shots; sheet CQ-OXD-20.png; 0 black, 0 magenta; owner: the aged stages' sides do not match the unexposed sides (no framed panel; staged `item_drain_side.png` is not Create 0.5.1's layout), mod-integration #142 |
+| CQ-OXD-23 | PASS (owner) | steam engine, 11 shots; sheet CQ-OXD-23.png; 0 black, 0 magenta |
+| CQ-OXD-44 | PASS (owner) | 32 items in item frames, 4 shots; sheet CQ-OXD-44.png; 0 black, 0 magenta; items_4 columns 1 and 7 look the same at every stage |
+
+Counts: 9 rows, PASS 8, FAIL 1 (CQ-OXD-20), deferred 0. Owner judged the shots 2026-12-09 ("drain sides dont match
+unexposed sides, otherwise good"); recorded with `qrun.py judge ... --by owner`. The item-frame columns noted in 7
+are accepted.

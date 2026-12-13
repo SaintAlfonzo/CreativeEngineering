@@ -12,9 +12,9 @@ All earlier questions were answered 2026-12-05; the rulings are in the plan's se
 ## Needed from the owner during the build
 
 - **B-1** (`creative-compat-publish #44`): answered (owner, 2026-12-05): previews approved; Cosmetic Armor and Curios built from copied Engineer's pieces, Curios multi-column design approved (brief E26). Open: Attributes screen route, audit rows (see below).
-- **B-2** (`mod-integration #107`): Dragon Brew bottle or tankard texture: source and palette. Answer:
-- **B-3** (`gameplay/misc #18`): Dreamcatcher block model and texture: the agent reports what it found in jars not
-  installed; you pick one. Answer:
+- **B-2** (`mod-integration #107`): answered (owner, 2026-12-10): Brewin' and Chewin' beer tankard, drink only, palette = vanilla dragon's breath minus every empty glass bottle color, palette_swap default; candidates and pick in [dragon_brew](renders/dragon_brew/dragon_brew_candidates.png) (`out/dragon_brew_beer_rank.png`).
+- **B-3** (`gameplay/misc #18`): pinned by the owner 2026-12-11, no pick yet; investigation notes and options in
+  [renders/dreamcatcher/README.md](renders/dreamcatcher/README.md).
 - **B-4** (`creative-compat-publish #50`, `#47`): you review the Curios slot audit result and the attribute
   descriptions. Answer:
 - **B-5** (`mod-integration #106`): you look at the "Old <name>" display names in game. Answer:

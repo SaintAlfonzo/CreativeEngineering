@@ -691,8 +691,8 @@ Revert every temporary edit and `/reload` afterwards.
 - [x] **LT-01 Pre-roll runs:** launch or `/reload` -> `logs/kubejs/server.log` has
   `[loot-tuning] 3 rules -> rewrote 7 tables (36 entries removed, 7 pools reweighted, 0 via conditions)`.
   PASSED 2026-09-27 (12:00:42 log).
-- [ ] **LT-02 Status command:** `/loottuning` -> "active, slack=redistribute, 4 rules (2 bans)", a pre-roll line
-  with 204 tables rewritten and 58 boosted, "packed: 16 pairs, rate 0.1, 1 boosts -> 99 loose entries split into 146
+- [ ] **LT-02 Status command:** `/loottuning` -> "active, slack=redistribute, 6 rules", a pre-roll line
+  with 202 tables rewritten and 68 boosted, "packed: 16 pairs, rate 0.1, 1 boosts -> 99 loose entries split into 146
   crate entries, 6 skipped", "added: 0 companions, 0 items, 0 pools, 8 restored injections, 16 tables reverted to
   vanilla, 12 aliases", a post-roll line ending "0 tuned items are post-roll only", a bans line, the two tag rules
   (chalk 17, golden food 25), and no ALARM lines.
@@ -708,7 +708,7 @@ Revert every temporary edit and `/reload` afterwards.
   70 -> 175 with chalk weights kept (33% -> 17%), `dungeon_chalk_loot` chalk weights halved with empty 60 -> 75,
   `desert_pyramid_chalk_loot` empty 70 -> 181; the 4 PNC tables are a single `minecraft:empty` entry. The only
   untuned entry in these pools is their own `empty`, so `redistribute` fed it.
-- [ ] **LT-07 Item remove:** add `"remove": true` to `minecraft:bread`, `/reload` -> log shows 5 rules and more
+- [ ] **LT-07 Item remove:** add `"remove": true` to `minecraft:bread`, `/reload` -> log shows 6 rules and more
   tables; `/loot give @s loot minecraft:chests/village/village_plains_house` 20x -> never bread, chests not emptier.
 - [ ] **LT-08 Pattern with except on injected items:** add `"@quark": {"remove": true, "except": ["quark:ancient_tome"]}`,
   `/reload` -> 30 rolls of `minecraft:chests/simple_dungeon` show ancient tomes but never blank runes.
@@ -729,9 +729,9 @@ Revert every temporary edit and `/reload` afterwards.
   `/dumploot` shows no coal coke entry in that table (it's in scope since finding 2's fix).
 
 - [ ] **LT-14 Framework loads:** launch or `/reload` -> `logs/kubejs/server.log` has
-  `[loot-tuning] 4 rules -> rewrote 204 tables (36 entries removed, 59 pools reweighted, 0 via conditions, 58 boosted
-  entries; packed 99 loose entries into 146 crate entries; 0 companions, 0 items + 0 pools added, 8 injections
-  restored, 16 reverted to vanilla, 11 aliases)` (2026-10-03 sim: 128 tables, 94 entries into 137 crate entries; what `node tools/loot_tuning_sim.js` prints), no `!!!` banner, no
+  `[loot-tuning] 6 rules -> rewrote 202 tables (42 entries removed, 111 pools reweighted, 0 via conditions, 68 boosted
+  entries; packed 358 loose entries into 410 crate entries; 0 companions, 54 items + 38 pools added, 0 injections
+  restored, 0 reverted to vanilla, 11 aliases)` (2026-12-09 scratch server; 187 tables on 2026-12-02 to 2026-12-04; the table count follows the installed mods) (2026-10-03 sim: 128 tables, 94 entries into 137 crate entries; what `node tools/loot_tuning_sim.js` prints), no `!!!` banner, no
   "tag rules resolved from the registry" warning, and `kubejs/exported/loot_runtime_additions.json` is fresh.
 - [ ] **LT-15 Chalk tag:** `/kubejs hand` on a chalk box and on red chalk -> both list `creativeloot:loot/chalk`.
   `/dumploot`, then `chalk.json` -> `village_chalk_loot` etc. show the halved chalk weights, same as LT-06. *2026-12-04 scratch server (r1204, SQ-W3G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
@@ -751,7 +751,7 @@ Revert every temporary edit and `/reload` afterwards.
   `[loot] BANNED item lightmanscurrency:coin_copper rolled in chest loot lightmanscurrency:loot_addons/chest/tier1`
   (that table is the coin source, so here the alarm is expected; it proves the post-roll path).
 - [ ] **LT-20 Tuning a packed item:** add `"farmersdelight:potato_crate": {"remove": true}` to `loot_config.json`
-  items, `/reload` -> LT-14's line shows 5 rules; `/dumploot` -> no potato crates anywhere, and the village plains
+  items, `/reload` -> LT-14's line shows 6 rules; `/dumploot` -> no potato crates anywhere, and the village plains
   house potato entry is back to its full weight (a removed packed item switches its split off). Revert.
 - [ ] **LT-21 goldenfood reverted, injections back:** `/dumploot`, then in `minecraft.json` -> none of the 16
   `chests/village/*` tables has goldenfood's `{Enchantments:[{id:"goldenfood:gf_enchantment"...` book (no `gf_enchantment` anywhere);

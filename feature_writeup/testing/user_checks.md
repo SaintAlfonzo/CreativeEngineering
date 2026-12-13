@@ -1599,8 +1599,8 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 ## Seasons (worldgen)
 
 - **WE-12** HUD arid: SeasonHUD in a desert -> Dry icon, "Arid", with day N / year length counting up | [weather.md](../weather.md)
-- **WE-13** HUD frozen: SeasonHUD in snowy plains -> Winter icon, "Frozen", day N / year length | [weather.md](../weather.md)
 - **WE-38** fungal HUD: SeasonHUD in Mushroom Fields -> red mushroom icon, "Fungal" in Autumn's color, day N / year length; calendar tooltip "Fungal"; sky muted purple-blue (WE-37) | `seasons #4`
+- **WE-13** HUD frozen: SeasonHUD in snowy plains -> Winter icon, "Frozen", day N / year length | [weather.md](../weather.md)
 - **WE-14** HUD river: stand in a river in a desert -> "Arid"; in a jungle river -> Wet/Dry | [weather.md](../weather.md)
 - **WE-18** dry grasslands: arid highlands and hot shrubland (declares rain), rain: `LATE_WINTER` -> rain; `MID_SPRING` -> none. HUD shows Wet/Dry | [weather.md](../weather.md)
 - **WE-19** painted mountains: rain, any sub-season -> nothing falls; HUD "Arid" | [weather.md](../weather.md)

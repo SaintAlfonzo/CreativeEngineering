@@ -4,7 +4,7 @@
 // qrun copies it into a scratch server's kubejs/server_scripts as zz_elbq_probe.js; never into the pack.
 //   /elbq WHO     WHO = an online player or bot name, else an entity tag (every entity carrying it, all levels)
 //   "[elbq] who=WHO held=true|false immune=true|false shocked=N health=H x=X y=Y z=Z" per match, then "[elbq] who=WHO n=N"
-//   /elbq line WHO   WHO = an online player or bot name (r1210 fix round, 2026-12-10, rows elb_lines.qb): the player's
+//   /elbq line WHO   WHO = an online player or bot name: the player's
 //   lines as LineShocks sees them (electrified_blocks.md section 2 "Lines"): one line per rod hook (player.fishing) and
 //   per mob leashed to WHO (all levels), then a count:
 //   "[elbq] line who=WHO kind=rod|lead end=NAME ex=X ey=Y ez=Z ground=true|false nograv=true|false from=X,Y,Z to=X,Y,Z

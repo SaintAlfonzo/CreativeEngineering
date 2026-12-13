@@ -13,6 +13,7 @@ the note. A new note gets a link on its subsystem's line here (add a line for a 
 - **Deploy and release** — deploy, build_deploy, payload, snapshot, release, version, publish, donor jar, rename, missing mappings: [deploy-pipeline](deploy-pipeline.md), [release-plans-1-0-3-to-1-0-6](release-plans-1-0-3-to-1-0-6.md), [upstream-jar-distribution-policy](upstream-jar-distribution-policy.md), [forge-missing-mappings-staging](forge-missing-mappings-staging.md)
 - **TODO rows and status docs** — todo.py, rows, status, layout, status pass: [todo-layout](todo-layout.md), [status_pass_2026-11-16](status_pass_2026-11-16.md)
 - **Pack rules with history** — advancements, unlocks, rewards: [no-advancements](no-advancements.md)
+- **Showing the owner images (ALWAYS link them)** — image, picture, texture, render, preview, mock-up, icon, palette, screenshot, visual decision: [image-links-for-owner](image-links-for-owner.md)
 
 ## Tooling, servers, testing
 - **Dev commands and generators** — /cdevgen, generator, /dumpall, dumps, /dumptags, exported/: [cdevgen-generator-runner](cdevgen-generator-runner.md), [dumpall-refresh-workflow](dumpall-refresh-workflow.md), [dump-tags-script](dump-tags-script.md)

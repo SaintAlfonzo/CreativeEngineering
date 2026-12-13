@@ -34,6 +34,7 @@ import java.util.Set;
 final class ChangelogPanel extends ScrollPanel {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	private static final Set<ResourceLocation> WARNED = new HashSet<>();
+	private static final Set<Item> BROKEN = new HashSet<>();
 	private static final int PAD = 6;
 	private static final int BAR = 6;
 	private static final int ICON = 18;
@@ -159,7 +160,16 @@ final class ChangelogPanel extends ScrollPanel {
 				continue;
 			}
 			if (line.icon() != null) {
-				Minecraft.getInstance().getItemRenderer().renderGuiItem(line.icon(), x0, y - (16 - font.lineHeight) / 2 - 1);
+				ItemStack icon = line.icon();
+				if (!BROKEN.contains(icon.getItem())) {
+					try {
+						Minecraft.getInstance().getItemRenderer().renderGuiItem(icon, x0, y - (16 - font.lineHeight) / 2 - 1);
+					} catch (RuntimeException e) {
+						// e.g. GeckoLib item renderers need a loaded world, and this screen opens from the title screen
+						BROKEN.add(icon.getItem());
+						LOGGER.warn("Changelog: icon item {} failed to render; heading drawn without it", icon.getItem(), e);
+					}
+				}
 			}
 			if (line.scale() != 1) {
 				pose.pushPose();

@@ -15,7 +15,6 @@
   {"id": "brewinandchewin:ice_crate", "required": false},
   {"id": "compressedcreativity:mesh_splashing_frozen", "required": false},
   {"id": "fantasyfurniture:decorations/snowballs", "required": false},
-  {"id": "frostbittenbackport:brittle_ice", "required": false},
   {"id": "frostbittenbackport:chiseled_packed_ice", "required": false},
   {"id": "frostbittenbackport:ice_ball", "required": false},
   {"id": "frostbittenbackport:ice_crystal", "required": false},

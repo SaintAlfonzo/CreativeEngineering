@@ -6,14 +6,12 @@ conductivity = ["silver=1.0", "copper=1.0", "gold=1.0", "aluminum=1.0", "electru
 maxLength = 32
 #Damage of a touch at low, medium and high voltage when the sources hold at least the wire's transfer rate.
 #Less energy deals less, and a shock takes the energy the sources hold, as Immersive Engineering's live wires do
-#(their damage is 16, 40 and 120).
+#(their damage is 16, 40 and 120). The push of a live side is a tenth of the damage, up to 12, as theirs.
 damage = [16.0, 40.0, 120.0]
-#Push of a live side.
-#Range: 0.0 ~ 4.0
-push = 0.4
 #Seconds of Shocked after standing on a live top.
 #Range: 1 ~ 600
 shockSeconds = 2
 #Blocks of one pylon; a longer pillar starts a new pylon.
 #Range: 1 ~ 64
 pylonLength = 8
+

@@ -17,7 +17,7 @@ Rows: `python3 tools/todo.py find --plan plan_item_physics_2.md --open`. Open de
 | C | Lava movement in Creative Common: Lava Swimmer, base lava speed, lava mobs (P10) | `items/item-physics #7` | agent (Java) | 2026-12-04 | not run | none |
 | D | Remove the D&D gilded rose tools and excavation drill (P6) | `item-physics #19` | agent (KubeJS) | 2026-12-04 | not run | none |
 | E | Compat and Common rebuild, install, checks, commit | all | agent | 2026-12-04 | not run | A to D |
-| F | Owner edits the long-tail CSV; overrides and a rerun | `item-physics #15` (left the plan 2026-12-09) | owner, then agent | proposals 2026-12-04 | not run | moved out (owner, 2026-12-09) |
+| F | Owner edits the long-tail CSV; overrides and a rerun | `item-physics #15` (left the plan 2026-12-09) | owner, then agent | proposals 2026-12-04 | not run | moved out (owner, 2026-12-09) to [plan_item_physics_3.md](plan_item_physics_3.md) |
 | G | Writeup, tests, changelog bullet | all | agent | 2026-12-09 | not run | none |
 | H | P11, P13, P16 to P24: `gem` family, lava walkers, item damage sources, glass recipes (furnace, smoker, kiln, washing), fan blasting count | `item-physics #13`, `#14`, `#17`, `items/item-physics #7` | agent (tools, Java, KubeJS) | 2026-12-09 | not run | none |
 

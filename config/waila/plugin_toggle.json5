@@ -39,5 +39,9 @@
   "creativecompat:snowy_name": true,
   "creativedelight:shipping_bin": true,
   "creativeoxidation:stage": true,
-  "creativeengineering:electrified": true
+  "creativeengineering:electrified": true,
+  "creativecompat:icicles": true,
+  "creativeelements:run_speed": true,
+  "creativeelements:snowy_name": true,
+  "creativeelements:block_heat": true
 }

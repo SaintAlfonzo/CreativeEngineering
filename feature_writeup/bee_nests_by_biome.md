@@ -30,7 +30,7 @@ overworld surface (biome_config.json). Rules: chance/scale rules in fold order, 
 | terralith:blooming_plateau | 0.27 | m (389 ch, 3 nests) | 0.11 | 1 in 130 | 1 in 9 | grassland, flower_boost, bloom_bee_trees | minecraft:trees_meadow (1 in 100) |
 | minecraft:sunflower_plains | 0.11 |  | 0.15 | 1 in 400 | 1 in 10 | grassland, flower_boost, bloom_bee_trees | minecraft:plain_vegetation (1 in 400) |
 | terralith:blooming_valley | 0.22 | m (159 ch, 1 nests) | 5.04 | 1 in 159 | 1 in 10 | temperate_woods, flower_boost, bloom_woods | terralith:forest/flower/small/trees_small (1 in 82), terralith:forest/flower/cloud_trees (1 in 83), terralith:forest/flower/mid/trees_mid (1 in 126) |
-| terralith:skylands_spring | 0.01 |  | 3.73 | 1 in 100 | 1 in 11 | temperate_woods, flower_boost, bloom_woods | terralith:cherry/birch_sparse (1 in 100) |
+| terralith:skylands_spring | 0.01 |  | 3.74 | 1 in 100 | 1 in 11 | temperate_woods, flower_boost, bloom_woods | terralith:cherry/birch_sparse (1 in 100) |
 | terralith:mirage_isles | 0.12 |  | 28.17 | - | 1 in 12 | temperate_woods |  |
 | minecraft:meadow | 0.79 | m (236 ch, 0 nests) | 0.37 | - | 1 in 15 | grassland, flower_boost, meadow_bee_trees | minecraft:trees_meadow (1 in 100) |
 | minecraft:old_growth_birch_forest | 0.45 | m (600 ch, 35 nests) | 4.18 | 1 in 17 | 1 in 16 | temperate_woods | terralith:birch/birch_tall (1 in 6) |
@@ -125,7 +125,7 @@ overworld surface (biome_config.json). Rules: chance/scale rules in fold order, 
 | terralith:shield_clearing | 0.15 |  | 0.83 | - | - |  |  |
 | terralith:siberian_grove | 0.06 |  | 20.26 | - | - |  |  |
 | terralith:siberian_taiga | 0.51 |  | 21.08 | - | - |  |  |
-| terralith:skylands_summer | 0.02 |  | 13.23 | - | - |  |  |
+| terralith:skylands_summer | 0.02 |  | 12.98 | - | - |  |  |
 | terralith:skylands_winter | 0.01 |  | 4.10 | - | - |  |  |
 | terralith:snowy_badlands | 0.52 |  | 0.00 | - | - |  |  |
 | terralith:snowy_maple_forest | 0.15 |  | 8.07 | - | - |  |  |
@@ -192,7 +192,7 @@ Dump 2026-10-10T19:01:47.090339612Z, counting since 2026-10-10T18:55:41.26694964
 - **temperate_woods** (chance 0.003): 19 biomes: minecraft:birch_forest, minecraft:dark_forest, minecraft:flower_forest, minecraft:forest, minecraft:old_growth_birch_forest, terralith:alpha_islands, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:mirage_isles, terralith:moonlight_grove, terralith:moonlight_valley, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands, terralith:skylands_autumn, terralith:skylands_spring, terralith:temperate_highlands, terralith:yosemite_lowlands
 - **warm_woods** (chance 0.003): 12 biomes: minecraft:savanna, minecraft:savanna_plateau, minecraft:windswept_savanna, terralith:arid_highlands, terralith:ashen_savanna, terralith:brushland, terralith:fractured_savanna, terralith:hot_shrubland, terralith:orchid_swamp, terralith:savanna_badlands, terralith:savanna_slopes, terralith:shrubland
 - **cold_woods** (chance 0.001): 10 biomes: minecraft:old_growth_pine_taiga, minecraft:old_growth_spruce_taiga, minecraft:taiga, minecraft:windswept_forest, terralith:cloud_forest, terralith:forested_highlands, terralith:haze_mountain, terralith:lush_valley, terralith:shield, terralith:yellowstone
-- **grassland** (chance 0.02): 4 biomes: minecraft:meadow, minecraft:plains, minecraft:sunflower_plains, terralith:blooming_plateau
+- **grassland** (chance 0.02): 5 biomes: minecraft:meadow, minecraft:plains, minecraft:sunflower_plains, terralith:blooming_plateau, terralith:mountain_steppe
 - **flower_boost** (scale 2): 13 biomes: minecraft:flower_forest, minecraft:meadow, minecraft:sunflower_plains, terralith:blooming_plateau, terralith:blooming_valley, terralith:lavender_forest, terralith:lavender_valley, terralith:moonlight_grove, terralith:moonlight_valley, terralith:orchid_swamp, terralith:sakura_grove, terralith:sakura_valley, terralith:skylands_spring
 - **bloom_woods** (chance 0.02): 2 biomes: terralith:blooming_valley, terralith:skylands_spring
 - **meadow_bee_trees** (trees minecraft:fancy_oak_bees at 1 in 16 chunks): 1 biomes: minecraft:meadow

@@ -202,8 +202,8 @@ queue section SQ-CDJ5.
 - [ ] **DDP-10 Pistons:** push a plated food with a piston. -> It breaks and drops.
 - [ ] **DDP-11 Names and icons:** JEI and WTHIT on 5 new blocks. -> "Placed ..." / "Plated ..." names, 3D icons (no
   purple cube).
-- [ ] **DDP-12 Catalog:** `/dumpplaceable`, then `python3 tools/placeable_catalog.py`. -> About 95 more Display Delight
-  links than the 2026-10-24 dump; nothing unexpected under "Display Delight gaps".
+- [ ] **DDP-12 Catalog:** `/dumpplaceable`, then `python3 tools/placeable_catalog.py`. -> 229 Display Delight links
+  (217 on 2026-10-30; the 2026-10-24 dump had about 95 fewer); nothing unexpected under "Display Delight gaps".
 
 ## 7. History
 

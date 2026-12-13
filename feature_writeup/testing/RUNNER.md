@@ -1,11 +1,11 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-12 20:52
+Updated: 2026-12-12 21:12
 State: running
 Runner: session r1212 (owner away, unattended): out-of-date tests of plan_1.3.0 and plan_1.3.1 rows, server then client, then oldest backlog
-ETA: 03:27 (about 394 min left)
-Phase: step 2/35 drift.qb section 2 group B (2 rows)
+ETA: 02:04 (about 292 min left)
+Phase: step 5/35 csw.qb section 6 group B (2 rows)
 Run: r1212w7 (qrun.py drive, state perf/runs/r1212w7/drive/state.json)
 Previous: 2026-12-11 18:10 CS-121 capture abandoned by owner (wants a built render, not captures)
 Previous: r1211w3d finished 2026-12-11 17:30: wave 3d (fix F and G retests, then backlog), drives r1211w3ds (10 steps) + r1211w3db (stopped 3/11 for the owner wrap-up): PASS 8, FAIL product 4 (CSW-04, -40, -67 Hearth lit=false; CSW-88), INCONCLUSIVE 1 (CR-119 0 cane), FAIL unjudged 2 (SQ-NP-01, SQ-MS-01), HARNESS 1 (SQ-MS-02), 21 backlog ids not run; [scratch_run_2026-12-11b.md](scratch_run_2026-12-11b.md) 14

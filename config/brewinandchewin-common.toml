@@ -44,6 +44,10 @@
 	#False ferments anyway and throws what doesn't fit.
 	#Default: true
 	stallWhenFull = true
+	#Port setting (not in 4.5.0): with Creative Elements' heat scale, how often a fermenting Keg reads the heat around it
+	#and sets its step and speed: 1 = at the start only, 2 = start and half, 4 = each quarter, 8 = each 8th, 16 = each 16th.
+	#Between reads the brew keeps the last reading. Default: 4
+	kegHeatReads = 4
 
 [recipe_book]
 	#Should the Keg have a Recipe Book available on its interface?

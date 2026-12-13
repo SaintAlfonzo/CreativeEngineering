@@ -110,7 +110,6 @@
   {"id": "citadel:icon_item", "required": false},
   {"id": "cloudstorage:spawn_egg_badloon", "required": false},
   {"id": "cloudstorage:spawn_egg_bloviator", "required": false},
-  {"id": "cold_sweat:chameleon_spawn_egg", "required": false},
   {"id": "create:creative_blaze_cake", "required": false},
   {"id": "create_central_kitchen:creative_tab_icon", "required": false},
   {"id": "create_confectionery:create_confectionery_icon", "required": false},

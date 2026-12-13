@@ -29,7 +29,7 @@ This file has three parts:
 
 | Part | Where | Status |
 |---|---|---|
-| Mod inventory (2 mushrooms, 2 colonies, truffle and truffle dirt, 2 huge mushrooms, inky goo veil, 32 items, 17 blocks, 2 cow entities, 2 effects, 3 potions, 34 recipe files, pig / wolf / hoglin / sniffer hooks) | §2 | reference, from `FungiDelight-1.20.1-1.3.jar` |
+| Mod inventory (2 mushrooms, 2 colonies, truffle and truffle dirt, 2 huge mushrooms, inky goo veil, 32 items, 16 blocks, 2 cow entities, 2 effects, 3 potions, 34 recipe files, pig / wolf / hoglin / sniffer hooks) | §2 | reference, from `FungiDelight-1.20.1-1.3.jar` |
 | Overlap list | §3 | analysis; small (no other truffle, morel or inky cap in the pack) |
 | Integration list in build order | §4, build record §4.0 | built 2026-10-23, deployed with 1.1.02; dump-driven steps open (TODO `ports/fungiport #2`). Deep scan 2026-11-02: port `-02` is a nested Creative Delight member (`members/fungi`), in the installed CD jar (2026-11-02 14:01); `server_mods/` still `-01` |
 | Decisions for the owner | §5, answered in §5.1 | D1 to D12, each with a recommendation; owner plan 2026-10-23 |
@@ -122,7 +122,7 @@ tag that includes sculk, is never used.
 | Compost | 14 items put into `ComposterBlock.COMPOSTABLES` in common setup (0.5 to 1.0) | The pack's compost engine clears that table (§4 step 13) |
 | Sounds | 6 events: pig happy (own ogg), pig dig, pig drop, 3 wolf sounds (vanilla sounds re-used) | |
 
-### 2.4 Items and blocks (32 items, 17 blocks)
+### 2.4 Items and blocks (32 items, 16 blocks)
 
 | Group | Items |
 |---|---|
@@ -459,7 +459,7 @@ using the existing info-page route (step 18).
 
 ### 5.1.6 Items, tags, food, recipes
 
-- **Everything ships:** all 32 items, 17 blocks, 10 dishes, 5 crates, 34 recipe files (Create milling gated as
+- **Everything ships:** all 32 items, 16 blocks, 10 dishes, 5 crates, 34 recipe files (Create milling gated as
   shipped, Botany Pots left out, the three suspicious stews as in §5.1.5). Cooking by the pack rules through
   `global.NCH` ([recipes_cooking.md](recipes_cooking.md)).
 - **Mushroom tag on each item:** every mushroom-type item (inky cap, morel, cleaned cap, cooked cap, truffle,
@@ -530,7 +530,7 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 
 ## 8. In-game test suite (drafted)
 
-- [ ] **FGD-01:** Game loads with the port; `/dumpall` lists 32 items, 17 blocks, 2 entities -> no errors in `latest.log`
+- [ ] **FGD-01:** Game loads with the port; `/dumpall` lists 32 items, 16 blocks, 2 entities -> no errors in `latest.log`
 - [ ] ~~**FGD-02:**~~ moved to FGD-28 (biomes replaced by §5.1.1)
 - [ ] **FGD-03:** Mushroom fields: both colonies, both huge mushrooms, both cows -> present
 - [ ] **FGD-04:** Bone meal on a placed inky cap and morel in low light -> huge form grows; veil hangs under the inky cap

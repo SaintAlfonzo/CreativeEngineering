@@ -1,17 +1,29 @@
-# Pack values (plan_cold_sweat.md 11.5, CS-82, CS-89, row temperature #85); Forge adds every other key with its default.
 
 [frostbitten]
 	#Chance a Frostbitten spawns holding an ice ball (it throws only while it holds one). 26.4: 0.25.
 	#Range: 0.0 ~ 1.0
 	iceBallChance = 0.25
 	#Chance a Frostbitten without an ice ball spawns holding a sharp icicle (pack addition).
-	#Pack: 0.5333, so 40% of all Frostbitten hold the pack icicle (0.75 x 0.5333).
 	#Range: 0.0 ~ 1.0
 	icicleChance = 0.5333
 	#Item id of the icicle a Frostbitten holds; an unknown id falls back to the sharp icicle.
 	icicleItem = "immersive_weathering:icicle"
 
 [iceCaves]
-	#26.4's ice caves biome in the overworld (Frostbitten Backport's own placement, no TerraBlender).
-	#Pack: off (CS-93); Terralith has its own ice caves.
+	#26.4's ice caves biome in the overworld: cold, dry places under ocean-like continentalness with packed ice and calcite bands, large icicles and their own ores. Added to the overworld's multi-noise biome source when a world loads (no TerraBlender); the saved world does not depend on it. 26.4: on. Pack: off (CS-93).
 	generate = false
+
+[conversions]
+	#26.4 powder snow conversions: after 7 s in powder snow and 15 s more, a zombie turns Frostbitten, a husk or drowned turns into a zombie. Any freeze-immune armor piece (#minecraft:freeze_immune_wearables, leather) stops it; leaving the snow cancels it.
+	powderSnow = true
+	#26.4 rule for skeletons turning into strays in powder snow (vanilla since 1.17): freeze-immune armor stops it and leaving the snow cancels it.
+	skeletonLeather = true
+
+[icicles]
+	#An icicle column shows the attached base (the frosty collar at its support) only at this length and longer. 26.4: 1 (every column). Pack: 4 (FB-6).
+	#Range: 1 ~ 16
+	baseMinLength = 4
+	#Share of long enough icicle columns that show the base, picked by the column's first segment. 26.4: 1.0. Pack: 2/3 (FB-7; Immersive Weathering's thick icicles have no base state).
+	#Range: 0.0 ~ 1.0
+	baseShare = 0.6667
+
