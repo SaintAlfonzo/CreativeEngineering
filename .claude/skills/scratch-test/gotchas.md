@@ -898,3 +898,15 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   `shot NAME hide=hud` keeps the hand and crosshair out (qrun passes the list to the driver's capture).
 - (r1210pb) `qrun.py pair` clients now launch with `--xmx 6G` (`CE_PAIR_XMX` overrides). A pair client that sits at "Connecting to 127.0.0.1" with a silent log has usually been dropped by the server: read the server's `lost connection: Internal Exception` line first (r1210pb: a custom Ingredient without a serializer broke the recipe sync, creative-brewing #4) and stop your own pids; qpair keeps waiting.
 - (r1210pb) NBT of an effect prints `"forge:id": "<effect>"` before `Amplifier`, and `cdevtest break` / `state` replies are unquoted for plain blocks (`before=minecraft:x`, `state=minecraft:air`): write `\"?` and order-free lookaheads.
+
+## Long runs beside code sessions (r1212)
+
+- (r1212) `prep_srv.sh` swaps in any build jar newer than `mods/`, so a code session rebuilding jars mid-run can hand a
+  later step a half-changed jar (slice 4: Creative Common `NoSuchFieldError: ITEM_REGISTRY` at boot). For a run longer
+  than a few hours, copy a known-good step's pinned jars to `perf/runs/RUN/jars/`, `drive stop`, and resume every later
+  drive with `OVERRIDEJARS` pointing there.
+- (r1212) `qbacklog.py` marks a row as client only by the `CQ-` prefix; client rows with other ids (YMB-*, CSW-*) land
+  in the server drive and fail with no capture driver. Check the plan's server block for files with a client
+  `@@phase` before starting the drive.
+- (r1212) A `qrun.py drive` started with `setsid` keeps running when a foreground `timeout N` probe of `drive resume`
+  is killed; check `drive status` before restarting, so you do not start a second driver.

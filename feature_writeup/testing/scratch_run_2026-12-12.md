@@ -490,7 +490,7 @@ SQ-PS15B-02, -05); the section's `golems cooldown` prep stays on the Compat toml
 | SQ-HH-1563 | FAIL | both Test failed with MID_SUMMER, noon, bot beside stem, 15 s at tick speed 3000; known product bug (hearth-and-harvest #7, same as 2026-12-04) |
 | SQ-HH-262 | PASS | 2 checks passed |
 | SQ-FCB-01 | PASS | rdetail inputs: taco onion/roasted bell pepper, stuffing baked or sweet potato, vinegar 3 apple mash + mushroom, Caesar cabbage/tomato/cheese/bread/bowl; kelp cod recipes list only its own output |
-| SQ-CS2-02 | BATCH-FAULT | reclassified from FAIL: judge r1212w5, 2026-12-12: stale 1.1.06 migration row, already @superseded (owner 2026-11-18); expects '2 list file(s): 2 namespace move(s)' and 'minecraft:block: N id(s) remapped', log has 44 lists, 5 moves, 1973 aliases; needs a re... |
+| SQ-CS2-02 | BATCH-FAULT | reclassified from FAIL: judge r1212w5, 2026-12-12: stale 1.1.06 migration row, already @superseded (owner, 2026-11-18); expects '2 list file(s): 2 namespace move(s)' and 'minecraft:block: N id(s) remapped', log has 44 lists, 5 moves, 1973 aliases; needs a re... |
 | SQ-PS15-14 | PASS | circuit_board x1 (components=3, design same) at end depot at t=1593, assembly seen 2/3 then done; depots wire_connector 8->6, resistor 8->7 (3 parts used); items=- stacks=0 loose; held-item NBT not printed by the probe |
 | SQ-HH-307 | PASS | mum counts: white 2, yellow 4, orange 1, red 1, pink 4, blue 3 = 15 >= 8 |
 | SQ-GFB-02 | PASS | falling blocks: 0 (no minecraft:falling_block line), gravel item count 3 (< 21); rows/SQ-GFB-02.shell.txt |
@@ -506,7 +506,7 @@ SQ-PS15B-02, -05); the section's `golems cooldown` prep stays on the Compat toml
 | SQ-PS15B-17 | PASS | 35 checks passed |
 | SQ-PS15B-24 | FAIL | /CL off_out/ matched: [12Dec2026 15:07:29.005] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] CL off_out; off cow (snowMobClimb=false, reloaded 15:06:58) Pos x 3245.74 y -59 = on the stone step like the on cows (3245.58,... |
 | SQ-RPI-103 | PASS | first Pos y -56.009 (lava top, pool lava y -59..-57), after sneak y -59.0 (pool floor) |
-| SQ-SRM-06 | BATCH-FAULT | rerun queued (16 poppies, `perf/runs/r1212w5/rerun.txt`); batch fault: the 12-03 pass used 1 poppy |
+| SQ-SRM-06 | BATCH-FAULT | rerun queued (16 poppies, `perf/runs/r1212w5/rerun.txt`); batch fault: the 2026-12-03 pass used 1 poppy |
 | SQ-SRM-14 | PASS | hist=5:16,6:65,7:120,8:55 -> melted n=201: 7 59.7%, 6 32.3%, 5 8.0%, none lower |
 | SQ-TN-11 | PASS | 5 checks passed |
 | SQ-TN-12 | PASS | 3 checks passed |
@@ -530,7 +530,7 @@ SQ-PS15B-02, -05); the section's `golems cooldown` prep stays on the Compat toml
 | SQ-W3D-12 | PASS | 19 checks passed |
 | SQ-PF-13 | PASS | 3 checks passed |
 | SQ-FDB-07 | PASS | 5 checks passed |
-| SQ-RFX-02 | PASS | recipes 224 ONLY_BASE/385 ONLY_NEW vs baseline 2026-12-04, tags 197 block tag diffs, food 35 CHANGED: all trace to commits since 12-04 (Compat block cut 613 blocks and D&D rose cut -> everycomp botania/myrtrees/quark + create_dd rose lines; D&D gilded rose... |
+| SQ-RFX-02 | PASS | recipes 224 ONLY_BASE/385 ONLY_NEW vs baseline 2026-12-04, tags 197 block tag diffs, food 35 CHANGED: all trace to commits since 2026-12-04 (Compat block cut 613 blocks and D&D rose cut -> everycomp botania/myrtrees/quark + create_dd rose lines; D&D gilded rose... |
 | SQ-META31-02 | PASS | cloud_cluster at [-227,-57]: 2 clouds (sky_temple x2); balloon_fleet [-84,97]: 5 balloons; cloud_balloons [-212,-85]: 2 clouds + 2 balloons (1-2 each); sky_village_islands [5,-60]: village y213, 5 sky_island at y 210-225, 25-60 blocks off, none inside; clie... |
 | SQ-META31-03 | BATCH-FAULT | witch_cart_caravan [-19,217]: 2 wagons, hut 0/1 (optional 0-1, no short line; only one witch caravan in 300 s), so 'witch caravan has a hut' not shown by this sample; pillager_caravan carriages 3/3 and trader_caravan [-136,50] camps 2/2 + supplementaries:wa... |
 | SQ-META31-06 | PASS | meteor_shower [-364,-118]: 2 ae2:meteorite craters in desert (desert_pyramid meta 140 blocks away at -5958 87 -1910); struck_monument [-269,235]: minecraft:monument at -4304 6 3759 with ae2:meteorite 8 blocks off at -4312 6 3751 |
@@ -660,3 +660,83 @@ wave 2 client ids and CQ-TT-07.
   driver: BATCH-FAULT, moved to the client block (`perf/runs/r1212s/client_rerun.txt`). YMB-02 also exists in
   ymb_server.qb (same id in two files). Slice 6 and the remaining plan checked: no client-phase files. Tooling gap for
   a later fix: qbacklog's client test should read the section's `@@phase` / file, not only the id prefix.
+- 21:17 owner asked to wrap up: drive r1212w7 stopped at a row boundary after 5 of 35 steps (9 rows run); resumable
+  with `qrun.py drive resume r1212w7` and `OVERRIDEJARS` set to the `perf/runs/r1212w5/jars/` snapshot. Check-in
+  timers stopped; no game JVM left. Latest BATCH-FAULT and HARNESS verdict per id across r1212:
+  `perf/runs/r1212w7/batch_faults_r1212.csv` (32 entries). RUNNER.md released 21:18.
+
+#### Slice 6 verdicts (partial: steps s00-s04)
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-CDJ-05 (SQ-DDP-01 rerun) | PASS | fresh world, swap lists parsed (44 files, 49 removed ids, 1973 aliases), no unidentified mapping |
+| SQ-CDJ-12 | PASS | 21 members, 5 nested builds, all loaded; 371 ERROR lines, all third-party or worldgen (see 3.5) |
+| CWG-15 | PASS | 1366 snow layers in the snowy_taiga box, no log or leaf supports |
+| CWG-16 | PASS | 47 corpses in snowy_slopes, Frozen tag set, one warm piece; corpse caps still under Creative Compat |
+| CSW-29 | PASS | grace 71920 -> 67080 -> 67000 after rejoin (not reset) |
+| CSW-02 | PASS | 11 checks |
+| CSW-07 | BATCH-FAULT | temperate plains mid_winter base prints 28.0, regex expects 32.5 (season blend, 34e008a67); docs disagree (3.5) |
+| CSW-28 | PASS | 8 checks |
+| CSW-54 | BATCH-FAULT | row expects slowness; plan_cold_sweat.md ruling gives mobs the player level effects (chilly / cold modifier) |
+
+## 3. Hand-over (2026-12-12 21:20)
+
+Results per part are in the verdict tables above; slice 6 is partial. Product findings are logged on their TODO rows
+(marker `r1212`); this section lists what still needs a batch, tool or owner action.
+
+### 3.1 Batch faults: row fixed in-run, rerun still pending
+
+Not rerun because of the wrap-up. Queues: `perf/runs/r1212w6/rerun.txt` (SQ-IP-50, CSW-10, SQ-ELB-17, SQ-ELB-18,
+FBB-04), `perf/runs/r1212w7` slice 6 (SQ-SRM-06, 16 poppies; not reached), `perf/runs/r1212s/client_rerun.txt`
+(CQ-TT-07, indices +1).
+
+### 3.2 Batch faults that need a rewrite (not simple, or a second fault)
+
+| Id | Batch | What the rewrite needs |
+|---|---|---|
+| SQ-SPF-51 | SPF.qb | `useair` aim never reaches the source block; aim at the block face or use a fake-player `use` on the block |
+| SQ-MELT-12 | MELT.qb | `randomtick` the lava cell (25 129 4), not the blue ice |
+| SQ-OM-01 | r1203/w1_gameplay.qb | warp about 6500 ticks, or poll FermentTime instead of a fixed wait |
+| SQ-PS15B-10 | PS15B.qb | Frostbitten conversion happens first: set `powderSnow=false` or probe before 22 s |
+| SQ-PTH-02 | PTH.qb | razor wire lifts the z02r fixture; second fault, needs another layout |
+| SQ-FGD-12, -13, -14 | r1201d/rows/FGD.qb | test squares are in the wrong biomes; use `/locate biome` coordinates |
+| SQ-IP-35 | r1206/ip2.qb | bot drifts after `tp`; second fault; freeze or re-teleport before the read |
+| SQ-EF-14 | r1205/S1_effects.qb | perf bot sends no move packets, and the Shocked lock is a packet mixin; needs a real client row |
+| CSW-22 | r1206cs/csw.qb | column lands in Terralith cave biomes; pick a fixed surface biome |
+| CSW-54, CSW-55 | r1206cs/csw.qb | rewrite checks per the CS-106 levels and EffectConfig (mobs get player level effects, not slowness); hurt level to confirm (3.5) |
+| CSW-07 | r1206cs/csw.qb | mid_winter temperate base regex: 28.0 printed vs 32.5 expected; rewrite after the owner rules (3.5) |
+| SQ-META31-03 | r1201d/rows/META31.qb | one witch caravan sample is too thin; a second sample or a changed pass rule |
+| SQ-W4W-02 | r1204/w4_world.qb | snowy world spawns no cows; needs another world or a summoned control |
+| SQ-CS2-02 | r1201d/rows/CS2.qb | superseded 1.1.06 row: retire |
+| SQ-SPF-100 | bundles/c2/bundle_A1.qb | superseded by CQ-SPF-02: retire |
+| CQ-IDS-06 | r1201d/rows/IDS.qb | `cdevdumpicons` is a client command: needs a capture-tool client-command step or `dumpIconsAtTitle` |
+| SQ-PS15B-12, -14, -15, -16, -20, -22, -26, -27 | PS15B.qb | still name the Compat toml for keys moved to `creativeelements-common.toml` |
+| SQ-MELT-24 | MELT.qb | `vanillaLightMelting` lines (MELT.qb:481, :498) still on the Compat toml |
+
+### 3.3 Plan and tooling faults
+
+- YMB-02, -05, -09, -14 are client rows (r1204y/ymb_client.qb, ymb_phase_b.qb) that ran in the server drive; YMB-02
+  also exists in ymb_server.qb (one id in two files: rename one).
+- `qbacklog.py` decides client vs server from the `CQ-` prefix only; it should read the section's `@@phase` and file
+  (logged on generators-and-tests #37).
+- Parallel code sessions rebuilding jars break `prep_srv.sh` mid-run (slice 4 boot crash): a long run should snapshot
+  its jars and resume with `OVERRIDEJARS` (gotcha to add).
+
+### 3.4 HARNESS verdicts on product zeros (feature looks wrong, not the batch)
+
+SQ-W4W-03 (no wild rice), SQ-W4W-06 (wild-crops #19), BR-99, BR-100, SQ-SRM-05 (blockrunner #33), SQ-IP-49
+(item-physics #20), SQ-EFB-09 (sample too thin).
+
+### 3.5 Owner questions
+
+SQ-PS15B-23, SQ-PS15B-24, SQ-PS15B-05, SQ-HCS-03, SQ-FGD-12m, SQ-BRA-03, SQ-WGE-05b, CSW-22, CSW-43, CSW-55, SQ-IP-33
+(docs vs data in each; details in their verdict rows). From slice 6: CSW-07 temperate mid_winter base (28.0 in the
+log, 32.5 in the TempParams table, 25 in CSW-81); CSW-54 whether chilly alone should slow mobs; 23 boot ERRORs
+`[wild-crops] removed feature minecraft:rubber_tree_placement is still in minecraft:swamp/grove` (known?). Owner shots under `test_captures/judgement/`: CQ-CMP-14,
+CQ-RB-01, CQ-IDS-02, CQ-IDS-03, CQ-IDS-04.
+
+### 3.6 Not run
+
+52 slice 6 rows (rest of r1212w7), slice 7's 40 out-of-date ids, the 193 wave 2 client ids, and the reruns in 3.1.
+Side effect, not committed: a judge's `gen_structure_groups.py --check` rewrote
+`kubejs/generation_scripts/worldgen/structure_group_estimates.md`, which was already modified in the tree.
