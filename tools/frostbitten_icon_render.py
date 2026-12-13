@@ -4,7 +4,7 @@
 looking right, from its own entity texture, framed by vanilla's powder snow frost overlay, on ice and snow block
 backgrounds (Minecraft 26.4's new blocks first, then vanilla 1.19.2 ice and snow).
 
-    python3 tools/frostbitten_icon_render.py [-o DIR] [--size 512] [--overlays | --matched]
+    python3 tools/frostbitten_icon_render.py [-o DIR] [--size 512] [--overlays | --matched | --depth | --pick [--head 22] [--frost STEM] [--blocks 2]]
 
 --matched needs the frost scaled down first (owner's tool, whole factors, no stretching):
     python3 textureswapper/scale_tex.py --down N <overlay_src>/powder_snow_outline.png <overlay_src>/powder_snow_outline_downN.png
@@ -137,6 +137,73 @@ def matched_sheet(outdir, size):
 	print(f'wrote {outdir.relative_to(ROOT)}/frostbitten_icon_matched_sheet.png and {len(ovs) * cols} icons at {size}px')
 
 
+# --depth: how far the frost reaches in. The frost frame stays 512 px (no rescale); the icon canvas around it changes,
+# in steps of one block texel: a smaller canvas cuts the frame's outer edge off, a larger one leaves a band of
+# background outside the frost. (label, canvas px)
+DEPTHS = [('frost cut 4 texels', 384), ('frost cut 2 texels', 448), ('full frost frame', 512), ('2 texel border', 576)]
+DEPTH_BGS = [('Snow Bricks (26.4)', 'fb', 'block/snow_bricks'), ('Packed Ice Bricks (26.4)', 'fb', 'block/packed_ice_bricks')]
+DEPTH_HEADS = [20, 24]  # head texel px (blocks stay 16)
+DEPTH_FROST = [('frost 32', 'powder_snow_outline_down8'), ('frost 64', 'powder_snow_outline_down4')]
+
+
+def depth_icon(bg, head_img, overlay, canvas):
+	tile = bg.resize((bg.width * GRID_TEXEL, bg.height * GRID_TEXEL), Image.NEAREST)
+	out = Image.new('RGBA', (canvas, canvas))
+	off = (canvas // 2) % tile.width  # tiles stay centered, like the frame
+	for y in range(-tile.height + off, canvas, tile.height):
+		for x in range(-tile.width + off, canvas, tile.width):
+			out.alpha_composite(tile, (x, y)) if x >= 0 and y >= 0 else out.paste(tile, (x, y), tile)
+	out.alpha_composite(head_img, ((canvas - head_img.width) // 2, (canvas - head_img.height) // 2))
+	frame = overlay.resize((512, 512), Image.NEAREST)
+	d = (canvas - 512) // 2
+	out.paste(frame, (d, d), frame) if d < 0 else out.alpha_composite(frame, (d, d))
+	return out
+
+
+def depth_sheet(outdir):
+	"""Bigger heads, frost at four depths, frost 32 and 64, on the two 26.4 brick blocks."""
+	frosts = [(n, stem, Image.open(SRC / (stem + '.png')).convert('RGBA')) for n, stem in DEPTH_FROST]
+	heads = {t: head(True, t) for t in DEPTH_HEADS}
+	cols = [(bg, t, fr) for bg in DEPTH_BGS for fr in frosts for t in DEPTH_HEADS]
+	cell, pad, label_h, left = 200, 12, 26, 150
+	sheet = Image.new('RGBA', (left + pad + len(cols) * (cell + pad), 36 + len(DEPTHS) * (cell + label_h + pad)), (28, 30, 36, 255))
+	sheet.alpha_composite(M.text('Bigger head, frost at four depths (blocks 16 px per texel, frame never rescaled)', scale=2), (pad, 6))
+	for r, (dname, canvas) in enumerate(DEPTHS):
+		y = 36 + r * (cell + label_h + pad)
+		sheet.alpha_composite(M.text(f'{dname} ({canvas} px)', scale=1), (pad, y + cell // 2))
+		for c, ((label, src, path), t, (fname, stem, ov)) in enumerate(cols):
+			im = depth_icon(tex(src, path), heads[t], ov, canvas)
+			im.save(outdir / f'depth_{path.split("/")[-1]}_{stem.replace("powder_snow_outline", "frost")}_head{t}_{canvas}.png')
+			x = left + pad + c * (cell + pad)
+			sheet.alpha_composite(im.resize((cell, cell), Image.LANCZOS), (x, y))
+			lab = M.text(f'{r + 1}{"abcdefgh"[c]} {label.split(" (")[0]}, {fname}, head {t}', scale=1)
+			sheet.alpha_composite(lab.crop((0, 0, min(lab.width, cell), lab.height)), (x, y + cell + 4))
+	sheet.save(outdir / 'frostbitten_icon_depth_sheet.png')
+	print(f'wrote {outdir.relative_to(ROOT)}/frostbitten_icon_depth_sheet.png and {len(DEPTHS) * len(cols)} icons')
+
+
+def pick_sheet(outdir, head_texel, frost_stem, blocks):
+	"""One chosen setup on every background: canvas = blocks x 16 texels x GRID_TEXEL px, frost frame 512 px."""
+	canvas = blocks * 16 * GRID_TEXEL
+	ov = Image.open(SRC / (frost_stem + '.png')).convert('RGBA')
+	h = head(True, head_texel)
+	cell, pad, label_h = 256, 12, 20
+	cols = 5
+	rows = (len(BACKGROUNDS) + cols - 1) // cols
+	sheet = Image.new('RGBA', (pad + cols * (cell + pad), 36 + rows * (cell + label_h + pad)), (28, 30, 36, 255))
+	tag = f'frost{ov.width}'
+	sheet.alpha_composite(M.text(f'Powder Snow {tag}, head {head_texel} px per texel, {blocks}x{blocks} blocks ({canvas} px)', scale=2), (pad, 6))
+	for i, (label, src, path) in enumerate(BACKGROUNDS):
+		im = depth_icon(tex(src, path), h, ov, canvas)
+		im.save(outdir / f'pick_{path.split("/")[-1]}_{tag}_head{head_texel}.png')
+		x, y = pad + (i % cols) * (cell + pad), 36 + (i // cols) * (cell + label_h + pad)
+		sheet.alpha_composite(im.resize((cell, cell), Image.LANCZOS), (x, y))
+		sheet.alpha_composite(M.text(f'{i + 1} {label}', scale=1), (x, y + cell + 4))
+	name = f'frostbitten_icon_pick_{tag}_head{head_texel}.png'
+	sheet.save(outdir / name)
+	print(f'wrote {outdir.relative_to(ROOT)}/{name} and {len(BACKGROUNDS)} icons at {canvas}px')
+
+
 def tex(src, path):
 	if src == 'fb':
 		f = CACHE / (path + '.png')
@@ -180,11 +247,20 @@ def main():
 	ap.add_argument('--size', type=int, default=512)
 	ap.add_argument('--overlays', action='store_true', help='compare the border overlays installed in the pack instead')
 	ap.add_argument('--matched', action='store_true', help='Powder Snow frost at 32/64/128/256 on one texel grid')
+	ap.add_argument('--depth', action='store_true', help='bigger head, frost at four depths (needs the --matched frost files)')
+	ap.add_argument('--pick', action='store_true', help='one setup (--head, --frost, --blocks) on every background')
+	ap.add_argument('--head', type=int, default=22, help='--pick: head px per texel')
+	ap.add_argument('--frost', default='powder_snow_outline_down4', help='--pick: frost file stem in overlay_src/')
+	ap.add_argument('--blocks', type=int, default=2, help='--pick: background blocks per side')
 	a = ap.parse_args()
 	outdir = Path(a.o)
 	outdir.mkdir(parents=True, exist_ok=True)
 	if a.overlays:
 		return overlay_sheet(outdir, a.size)
+	if a.pick:
+		return pick_sheet(outdir, a.head, a.frost, a.blocks)
+	if a.depth:
+		return depth_sheet(outdir)
 	if a.matched:
 		return matched_sheet(outdir, a.size)
 	outline = tex('mc', 'misc/powder_snow_outline')

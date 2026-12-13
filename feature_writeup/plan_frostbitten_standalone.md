@@ -23,6 +23,7 @@ Rows: `python3 tools/todo.py find "" --plan plan_frostbitten_standalone.md --ope
 | R9 | "drop any pack comments in the jar" | Every file under development/frostbittenBackport | 2026-12-12 | chat |
 | R10 | Ice caves default | Stays on (26.4) in the jar, tested in the standalone flow; pack config keeps it off | 2026-12-12 | AskUserQuestion |
 | R12 | "use 26.4 defaults for the collar" | Jar icicle base defaults are 26.4's (every column); the pack config keeps 4 and 2/3 | 2026-12-12 | chat |
+| R13 | Listing icon: "use 2" | Isometric Frostbitten head (22 px per texel) on 2x2 Packed Ice Bricks (26.4), Powder Snow frost scaled to 64x64 with scale_tex.py; listing only, untracked | 2026-12-12 | chat |
 | R11 | "build a scratch testing flow, client and server, that tests the features of this jar" | Standalone jar set only (Forge + Frostbitten Backport), run unattended once built | 2026-12-12 | AskUserQuestion |
 
 ## Order
