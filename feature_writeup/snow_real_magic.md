@@ -524,8 +524,9 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
 - [ ] **SRM-36 Storm piling (SN-H10, SN-H11):** `/weather thunder` in a snowy plains -> snow piles to about 32 layers, paths and farmland included; after the storm it melts down to the natural height (1 to 3 layers in temperate biomes that snow only in winter, 6 to 10 in Creative Calendar's permanent-winter and frozen-season biomes, 12 to 18 at frozen heights: `SnowHeights.range`, CS-110; starts 5 real minutes after the storm; every column, however deep, is back at its natural height within one in-game day, about 20 real minutes, deeper columns melting in bigger steps, CS-42). Replaces the old SRM-11 cap check. (`mod-integration #63`, `#164`)
 - [ ] **SRM-37 Snow recipes (SN-15, SN-17):** 1 snow layer and 1 snowball craft into each other; the other layer and block recipes work. (`mod-integration #64`)
 - [ ] **SRM-38 Snow drops (SN-18, SN-H14):** 8 layers mined with Silk Touch drop 8 snow layers; a layer broken by hand drops nothing and one broken with a shovel drops 1 snowball (vanilla; crouch-collecting still gives one by hand, CS-110). (`mod-integration #64`)
-- [ ] **SRM-39 Freezing fan snow (CS-44, CS-157):** a Create: Dreams & Desires freezing fan on 64 snow layers -> about 8 snow
-  blocks, the rest used up (1 in 8 per layer); 16 snowballs -> 16 layers; JEI shows the layer recipe at 12.5%. (`mod-integration #165`)
+- [ ] **SRM-39 Freezing fan snow (CS-44, CS-157):** a Create: Dreams & Desires freezing fan on 64 snowballs -> about 8 snow
+  blocks, the rest used up (1 in 8 per snowball); 16 snow layers pass through unchanged; JEI shows the snowball recipe
+  at 12.5% and no snowball -> layer or layer -> block freezing recipe. (`mod-integration #165`)
 
 **Snowlogged partial blocks built 2026-12-11 (CS-39, CS-161, CS-162; Creative Elements `SrmHeldSnow`)**
 - [ ] **SRM-40 Layers in fences (CS-39, CS-161):** snowy plains, an oak fence line, a cobblestone wall and an oak fence

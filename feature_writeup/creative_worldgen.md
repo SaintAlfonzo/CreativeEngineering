@@ -130,13 +130,17 @@ Deep snow layer patches in snowy biomes (rules: [plan_cold_sweat.md](plan_cold_s
 
 Tests (live, `tests` tier S C P; headless `tools/test_snow_drifts.sh` checks DriftMath):
 
+- [ ] **CWG-H01 Ice cave layout rules (headless):** `bash tools/test_ice_cave_lining.sh` -> IceCaveMathTest all OK
+  (packed ice 1 to 2 blocks from the air, permafrost to 4, cover 1 to 3, cryosol on raised floors, distance
+  transform; CS-172, `temperature #105`; in game FBB-39).
+
 - [ ] **CWG-12 Drift shapes:** with `debugGlass` on, fly over snowy plains, a snowy taiga or grove, snowy slopes or
   jagged peaks and the ice marsh -> glass shapes as 6.6.1 (wide fields; small patches and buried balls; balls and
   mounds), none inside a village or other non-ruin structure, no ball or mound within 128 blocks of spawn. Read the
   rate from shapes that hold glass (`drift_judge.py --glass`): about 1 in 8 chunks in open snow and for mountain
   balls; 3 to 7 layer piles without glass are mostly accumulated natural snow. Two drifts may merge (CS-156).
-- [ ] **CWG-13 Snowfield:** without debug, walk across one -> the rim is 1 or 2 layers, deeper parts sink (depth table
-  6.1), no snow wall taller than a block, no snow surface more than a block over its own ground (CS-112), tops
+- [ ] **CWG-13 Snowfield:** without debug, walk across one -> the rim is 1 or 2 layers, the field inside 8 to 16 layers
+  deep (1 to 2 blocks; CS-128), deeper parts sink (depth table 6.1), no snow wall taller than a block, no snow surface more than a block over its own ground (CS-112), tops
   uneven by a layer or two (CS-98), cryosol under shallow and permafrost under deep columns (F3 look).
 - [ ] **CWG-14 Buried ball:** dig a cross-section -> flush with the ground, the depth dug out of dirt, a 1 to 2 layer
   rim, no snow beside water or a cave opening; on ice ground the ice is dug out too, never over water (CS-97).
@@ -149,9 +153,11 @@ Tests (live, `tests` tier S C P; headless `tools/test_snow_drifts.sh` checks Dri
 - [ ] **CWG-17 Frozen corpse kit:** over several corpses (`corpseOneIn = 1`), before opening -> each holds 1 to 3
   poor food (mostly bread), 2 to 6 torches, 1 to 5 worn wood, stone or copper tools (mostly 1), logs and saplings of its
   biome (spruce in snowy plains and taiga; birch in a birch-named biome), one supercooled waterskin (its tooltip says
-  Supercooled), and in the offhand a worn copper shield (an iron shield about 1 in 7) or the torches or food; about
-  half hold a tool in the main hand, shown in the hand. Taking only some items -> it does not rise; emptying it (the
-  cold equipment roll too) -> it rises after the wait (CS-101, CS-158, `corpses #13`).
+  Supercooled), and in the offhand a worn copper shield (about 1 in 5 corpses; an iron shield about 1 in 7 of those)
+  or else the torches or food; about half hold a tool in the main hand, shown in the hand. Opening one rolls the cold
+  equipment and, in about 2 of 3 corpses, an igloo chest's items (apples, coal, wheat, a stone axe and the like, and a
+  golden apple). Taking only some items -> it does not rise; emptying it (both rolls too) -> it rises after the wait
+  (CS-101, CS-158, `corpses #13`).
 
 ## 5. Tests
 

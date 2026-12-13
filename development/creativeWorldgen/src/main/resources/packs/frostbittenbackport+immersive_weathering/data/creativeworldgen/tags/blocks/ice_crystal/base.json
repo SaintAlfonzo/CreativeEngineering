@@ -1,0 +1,26 @@
+{
+  "__comment": "Natural blocks an ice crystal may stand on (CS-172, temperature #105): the Terralith ice cave crystals and the extreme ice biome crystals.",
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:ice",
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#forge:ores",
+    "minecraft:gravel",
+    "minecraft:calcite",
+    "minecraft:clay",
+    "minecraft:snow_block",
+    "minecraft:dripstone_block",
+    "minecraft:smooth_basalt",
+    "minecraft:terracotta",
+    {
+      "id": "immersive_weathering:permafrost",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:cryosol",
+      "required": false
+    }
+  ]
+}

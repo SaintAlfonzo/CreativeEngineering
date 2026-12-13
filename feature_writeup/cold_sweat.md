@@ -451,6 +451,28 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-215 Capture player immunity (client pair):** a capture client (run_captures.py) on a scratch server with
   Creative Devtools, standing in a freezing place -> no level effect, no damage, no particles on it; the same server
   without Creative Devtools -> the capture player is cold as usual. (`temperature #112`)
+- [ ] **CSW-216 Sleep at hot and cold (server):** body hot (`/effect give @s creativeelements:hot`) -> a bed at night
+  lets you sleep; cold the same; freezing and burning -> refused. (`temperature #42`, CS-123)
+- [ ] **CSW-217 Level swap cooldown (server):** cold body, `/gamemode creative` then back to survival within 5 s -> the
+  cold effect comes back at most 9 s after the last swap, not at once; the body value moves once every 3 s (watch
+  `/elementstemp` body: steps of 3x the per-second step). (`temperature #52`, CS-136)
+- [ ] **CSW-218 Dragon pieces (server):** in a burning place (95) with 1, 2, 3, 4 dragon pieces (or dragon-scale sewn
+  pieces) -> `/elementstemp` target about 83.75, 72.5, 61.25, 50. (`temperature #54`, `#70`, CS-129, CS-131, CS-132)
+- [ ] **CSW-219 Metal floor and curios (server):** full iron set at 8 -> target 8 (metal never below 10 by itself, and not at all below it),
+  at 20 -> 10, at 32.5 -> 17.5; a Cold Sweat insulating curio (charm slot) -> target unchanged. (`temperature #8`, `#54`, CS-166, CS-167)
+- [ ] **CSW-220 Prismarine and rain (server):** in rain, full prismarine set -> the world value keeps its rain line (same
+  as bare); wetness after 60 s is lower than bare. (`temperature #54`, CS-169)
+- [ ] **CSW-221 Clothing families of CS-167 (server):** server start -> the untagged-armor warning no longer lists chef's
+  hats, earmuffs, goggles, the tiny potato, durian helmet, glider, backpacks, powerpack, farmer's hat or Wardrobe
+  aprons (only the Power Grid portable battery). (`temperature #50`, CS-167, CS-188)
+- [ ] **CSW-222 Smokestack placed later (server):** place a fueled Hearth, wait 10 s, then place its smokestack -> the
+  Hearth lights (`lit=true`) and warms players in range; break the smokestack -> it stops. Same for an Icebox.
+  (`temperature #41`, `#58`, CS-173)
+- [ ] **CSW-223 Affected by wetness and sticky (client):** wet from water, hover the HUD icon in the inventory ->
+  "Affected by: ... wetness"; standing in a sticky fluid -> "... sticky fluid". (`temperature #53`, CS-137)
+- [ ] **CSW-224 Visor helmet gone:** JEI search "visor" -> no Create: Dreams & Desires visor helmet and no recipe
+  making one; `/give @s create_dd:visor_helmet` still works (the item stays registered, hidden). (`mod-integration
+  #168`, CS-131)
 - [ ] **CSW-32 Inventory hover:** open the inventory, hover the icon -> body and surroundings levels and the Thermometer
   hint; put Cold Sweat's Thermometer in the inventory or the charm slot -> numbers in the client unit and the
   acclimation (drift speed) line.

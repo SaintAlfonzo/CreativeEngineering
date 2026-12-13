@@ -1,0 +1,7 @@
+{
+  "__comment": "Biomes whose cave rock is relined as an ice cave (IceCaveLiningFeature, CS-172).",
+  "replace": false,
+  "values": [
+    "terralith:cave/ice_caves"
+  ]
+}

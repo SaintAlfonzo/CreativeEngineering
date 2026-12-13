@@ -70,7 +70,7 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 
 	/** The shapes of 6.6.2: width in blocks, center pile in layers, spots (snowfields), mound height in blocks. */
 	enum Shape {
-		SNOWFIELD(Kind.FLAT, 16, 32, 4, 16, 24, 0, 0),
+		SNOWFIELD(Kind.FLAT, 16, 32, 8, 16, 24, 0, 0), // centers 8 to 16 layers (CS-128, was 4 to 16)
 		FOREST_PATCH(Kind.FLAT, 4, 8, 4, 16, 0, 0, 0),
 		FOREST_BALL(Kind.TRAP, 6, 9, 32, 48, 0, 0, 0),
 		MOUNTAIN_BALL(Kind.TRAP, 6, 10, 40, 64, 0, 0, 0),
@@ -114,7 +114,7 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 			if (shape.kind == Kind.TRAP) return DriftMath.layers(centerLayers, DriftMath.bowl(d));
 			double base = centerLayers;
 			if (shape == Shape.SNOWFIELD) {
-				// 4 to 16 across the field (two slow waves), deep spots up to spotLayers
+				// 8 to 16 across the field (two slow waves, CS-128), deep spots up to spotLayers
 				double w = 0.5 + 0.25 * Math.sin(dx * noise[0] + noise[1]) + 0.25 * Math.sin(dz * noise[2] + noise[3]);
 				base = shape.minLayers + (shape.maxLayers - shape.minLayers) * w;
 				for (double[] s : spots) {

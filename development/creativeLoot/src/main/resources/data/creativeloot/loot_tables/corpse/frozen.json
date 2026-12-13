@@ -1,5 +1,5 @@
 {
- "__comment": "Frozen corpse at the bottom of a snow drift trap (biomes #21): the cold equipment table, rolled on first open (Creative Loot corpse/CorpseHooks).",
+ "__comment": "Frozen corpse at the bottom of a snow drift trap (biomes #21): the cold equipment table, and at 65% the vanilla igloo chest table (2 to 8 items and its golden apple; CS-158, corpses #13, until the Creative Loot overhaul), rolled on first open (Creative Loot corpse/CorpseHooks).",
  "type": "minecraft:chest",
  "pools": [
   {
@@ -8,6 +8,21 @@
     {
      "type": "minecraft:loot_table",
      "name": "creativeloot:chests/cold_equipment"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.65
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "minecraft:chests/igloo_chest"
     }
    ]
   }

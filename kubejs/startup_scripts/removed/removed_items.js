@@ -406,6 +406,9 @@ global.removedItems.push(
 	i.gilded_rose_shovel,
 	i.gilded_rose_hoe,
 	i.excavation_drill,
+	// Create: Dreams & Desires' visor helmet leaves the pack (CS-131, TODO mod-integration #168). Recipe removed in
+	// server_scripts/other/dead_recipe_removal.js.
+	i.visor_helmet,
 	// 26.4 brittle ice is ported by Frostbitten Backport but disabled in the pack (plan_cold_sweat.md CS-92,
 	// TODO temperature #46).
 	i.brittle_ice,

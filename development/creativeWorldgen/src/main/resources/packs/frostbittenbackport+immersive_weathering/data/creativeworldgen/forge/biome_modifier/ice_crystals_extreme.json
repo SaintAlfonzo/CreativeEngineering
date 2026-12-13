@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#creativeworldgen:ice_crystal/extreme",
+  "features": "creativeworldgen:ice_crystals/surface",
+  "step": "top_layer_modification"
+}

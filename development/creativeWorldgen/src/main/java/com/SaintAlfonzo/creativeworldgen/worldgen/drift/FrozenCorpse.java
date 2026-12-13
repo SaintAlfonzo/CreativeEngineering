@@ -42,7 +42,8 @@ import java.util.UUID;
  * copper or rarely iron shield (or the torches or food); a tool may be in the main hand. It rises only once all of
  * it is taken (Compat's CorpseDecayMixin waits for an empty corpse).</li>
  * <li>Forge persistent data {@code creativeloot:corpse_loot} = {@code creativeloot:corpse/frozen}: Creative Loot rolls
- * the cold equipment loot into the corpse's free slots when it is first opened.</li>
+ * the cold equipment loot, and at 65% the vanilla igloo chest table (CS-158), into the corpse's free slots when it is
+ * first opened.</li>
  * </ul>
  */
 final class FrozenCorpse {
@@ -115,8 +116,9 @@ final class FrozenCorpse {
 	static final int[] TOOL_COUNT_WEIGHTS = {16, 8, 4, 2, 1};
 	/** Woods read from the biome id (CS-158); none found -> spruce. Longer names first (dark_oak before oak). */
 	static final String[] WOODS = {"dark_oak", "mangrove", "jungle", "acacia", "birch", "cherry", "spruce", "oak"};
-	/** Offhand: shield, torches, food (weights); an iron shield (minecraft:shield) at {@link #IRON_SHIELD}. */
-	static final int SHIELD_W = 70, TORCH_W = 15, FOOD_W = 15;
+	/** Offhand: shield, torches, food (weights; shield 20%, CS-158, was 70%); an iron shield (minecraft:shield) at
+	 * {@link #IRON_SHIELD}. */
+	static final int SHIELD_W = 20, TORCH_W = 40, FOOD_W = 40;
 	static final double IRON_SHIELD = 0.15, TOOL_IN_HAND = 0.5;
 	/** A supercooled skin: Creative Elements' water mark and Cold Sweat's temperature for about -6 C (the fridge's
 	 * water, Supercooled#FRIDGE_WATER 17.5 -> 17.5 - 50). */

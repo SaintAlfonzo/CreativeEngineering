@@ -198,11 +198,16 @@ in Common; what the pools hold is still `kubejs/server_scripts/economy/wandering
   file ([wandering_trader.md](wandering_trader.md) WT-18). Queue SQ-WT-03, SQ-WT-04.
 - [ ] **LOOT-14 Cold equipment:** `/loot give @s loot creativeloot:chests/cold_equipment` a few times and open a frozen
   corpse (CWG-16) -> one warm piece (often leather boots) and 1 to 3 cold supplies; the corpse holds them after the
-  first open, a second open rolls nothing more.
-- [ ] **LOOT-15 Clothing by temperature:** `/loot give @s loot minecraft:chests/igloo_chest` 20 times -> about 6 rolls
-  carry a warm piece and cold supplies; `minecraft:chests/village/village_snowy_house` 20 times -> about 3;
-  `minecraft:chests/desert_pyramid` 20 times -> about 6 worn warm-weather pieces or sun hats (sombrero, straw hat,
-  summer hat); `minecraft:chests/village/village_plains_house` 20 times -> none (CS-160, `loot-tables #6`).
+  first open, a second open rolls nothing more. Over a few rolls: the warm pieces are only
+  leather, goat fur, Wardrobe snowy and taiga pieces, Immersive Armors robes and the frontier cap (the item tag
+  `#creativeloot:loot/cold_warm_wear`, CS-124, `corpses #11`); never Pneumatic armor, horse armor or the ice pendant.
+- [ ] **LOOT-15 Clothing by temperature:** `/difficulty easy`, `/loot give @s loot minecraft:chests/igloo_chest` 20
+  times -> about 6 rolls carry a warm piece and cold supplies; `minecraft:chests/village/village_snowy_house` 20 times
+  -> about 3; `minecraft:chests/desert_pyramid` 20 times -> about 6 worn warm-weather pieces or sun hats (sombrero,
+  straw hat, summer hat); `minecraft:chests/village/village_plains_house` 20 times -> none (CS-160, `loot-tables #6`).
+- [ ] **LOOT-16 Clothing by difficulty:** `minecraft:chests/igloo_chest` 40 times on each difficulty -> about 18 rolls
+  with clothing on peaceful (x1.5), 12 on easy (x1), 9 on normal (x0.75), 6 on hard (x0.5); the multiplier is fixed,
+  no config key (CS-160, CS-187, `loot-tables #6`).
 - [ ] **LOOT-09 Remains:** remains in the Visceral Heap -> a hit breaks them and drops bones; they never despawn. Queue
   SQ-LOOT-09.
 

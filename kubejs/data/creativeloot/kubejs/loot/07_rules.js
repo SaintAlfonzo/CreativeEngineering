@@ -156,14 +156,15 @@
 
 	// ── clothing by biome temperature (plan_cold_sweat.md CS-101, CS-111, CS-160; row loot-tables #6) ──
 	// One extra pool per chest of a cold or hot structure. Cold: one roll of the cold equipment table (a warm piece and
-	// cold supplies, the frozen corpse's table). Hot: one warm-weather clothing piece or sun hat, worn. "Scaled by
-	// difficulty" is read as the structure's difficulty (CS-160): village and inn chests least, ruins, camps and igloos
-	// more, temples and pyramids most.
+	// cold supplies, the frozen corpse's table). Hot: one warm-weather clothing piece or sun hat, worn. Base chance by
+	// structure: village and inn chests least, ruins, camps and igloos more, temples and pyramids most. Scaled by world
+	// difficulty at roll time with a multiplier fixed in code (CS-160, CS-187: peaceful x1.5, easy x1, normal x0.75,
+	// hard x0.5; condition creativeloot:difficulty_chance, DifficultyChanceCondition in this jar).
 	var tagName = function (t) { return t.charAt(0) === '#' ? t.substring(1) : t }
 	var coldPool = function (chance) {
 		return {
 			rolls: 1,
-			conditions: [{ condition: 'minecraft:random_chance', chance: chance }],
+			conditions: [{ condition: 'creativeloot:difficulty_chance', chance: chance }],
 			entries: [{ type: 'minecraft:loot_table', name: 'creativeloot:chests/cold_equipment' }],
 		}
 	}
@@ -171,7 +172,7 @@
 	var hotPool = function (chance) {
 		return {
 			rolls: 1,
-			conditions: [{ condition: 'minecraft:random_chance', chance: chance }],
+			conditions: [{ condition: 'creativeloot:difficulty_chance', chance: chance }],
 			entries: [
 				{ type: 'minecraft:tag', name: tagName(i.t_clothing_clothing_warm), expand: true, weight: 3, functions: worn },
 				{ type: 'minecraft:tag', name: tagName(i.t_clothing_sun_hat), expand: true, weight: 2, functions: worn },

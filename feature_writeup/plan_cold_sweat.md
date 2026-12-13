@@ -1448,3 +1448,25 @@ entity options beside the R19 look flag; SRM's own `layers()` answers it, so its
 snow layer model of that height) follow with no new model or art; piles, storm snow, snowfall and the storm melt
 count it; breaking and scooping by CS-162. Tests SRM-40 to SRM-44. R7 done; left: `creative-split #5` held (CS-34),
 then the plan finish.
+
+Progress 2026-12-13 (orchestration_2026-12-13 lane A, first agent): `jei-coverage #39` rebuilt for R51 Q6 (creative
+players anywhere, admins and cheats players). HUD art: the confirmed seven-level set copied into the Creative Elements
+jar (`#26`) and drawn by TempHud (`#7`); test bots and the capture player temperature immune (`#112`; TestImmunity).
+Armor and level effects: sleep refused only at freezing or burning (`#42`), the 9 s swap cooldown also holds the event
+evaluations and the body drifts every 3 s at 3x (`#52`), dragon pieces 25% immunity each (`#54`, `#70`), metal floor
+10 and no curio insulation (`#8`), prismarine cuts rain wetness only (CS-169), CS-167 families (`#50`; Wardrobe aprons
+default CS-188), smokestack recheck on neighbor change (`#41`, `#58`), "Affected by" names wetness and sticky fluids
+(`#53`). Left for the next agent: `#55`, `#56` (insulation kinds as item tags: needs Creative Common tag dict keys,
+asked of the orchestrator), `#106` (family rename: tag ids are Creative Common dict keys), `#57` (tooltip wording),
+`#102` (Warmth and Frigidness into Warmed and Chilled, soul sprout), then `#49` closes. New items CS-188, CS-189.
+
+
+Progress 2026-12-13 (orchestration lane E: snow, ice, worldgen and loot outside Creative Elements): built the ice cave
+layout and crystals (`temperature #105`, `#43`; Creative Worldgen `worldgen/icecave`, readings CS-190, CS-191),
+snowfields 8 to 16 layers (`biomes #23`, CS-128), the curated warm wear tag (`corpses #11`, CS-124; one Creative Common
+dict key, announced), the corpse shield at 20% and igloo roll at 65% (`corpses #13`, CS-158, reading CS-192), the
+clothing loot difficulty multiplier as a loot condition (`loot-tables #6`, CS-160, CS-187, reading CS-193), the D&D fan
+snowball -> block recipe (`mod-integration #165`, CS-157) and the visor helmet removal (`#168`, CS-131). Creative
+Common, Creative Loot and Creative Worldgen built and installed (restart). Handed back to lane A: `biomes #26`
+(Creative Compat thin ice break rule, CS-153) and `mod-integration #128` (Creative Elements snow on farmland and the
+first-layer render, CS-170), both In Progress.

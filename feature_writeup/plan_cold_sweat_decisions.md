@@ -12,77 +12,36 @@ plan section 11. CS-121 answered 2026-12-11 (plan 11.4). CS-120 answered 2026-12
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
 
-CS-154. **Ice cave bands as a feature (agent default 2026-12-11, built, unconfirmed).** 26.4's band rule (calcite and
-packed ice by a 3D gradient noise) is a surface rule there; 1.19.2's surface rules have no 3D noise condition and their
-context is not public, so Frostbitten Backport places the same bands with a first-step feature of the ice caves biome
-(`frostbittenbackport:ice_cave_bands`): stone and deepslate in ice caves cells turn calcite or packed ice by 26.4's
-thresholds and noise (`ice_cave_gradient`, first octave -4, amplitudes 1, 0, 1, which equals 26.4's base amplitude
-1.18). It runs after carving, so cave walls are banded the same; ore veins of the noise step keep their blocks. Row
-`creative-split #8`.
-- a: as built (rec)
-- b: a surface rule through an access transformer and a mixin into the overworld's noise settings
-- Answer:
+No open items before CS-188 (2026-12-13): CS-154 to CS-156 and CS-183 to CS-187 were answered by default and are rulings in plan section 11.11. This file stays for
+questions from testing and fixes.
 
-CS-155. **Ice caves placed by extending the overworld's multi-noise source (agent default 2026-12-11, built,
-unconfirmed).** "Own biome source" (CS-93) is built as a runtime extension, not a new saved biome source type: before
-the levels load, with `[iceCaves] generate` on, the overworld's multi-noise source answers from its own biome points
-plus 26.4's ice caves point (nearest point wins, as in 26.4), and the biome joins its possible biomes. The world's
-saved settings keep the plain source, so a world made with it on still loads without the jar (chunks already made keep
-the biome id). A non-multi-noise overworld (flat, single biome, another mod's source) gets no ice caves; a source that
-already lists `frostbittenbackport:ice_caves` is left alone. Jar default on (26.4), pack config off. Row
-`creative-split #8`.
-- a: as built (rec)
-- b: a saved biome source type (`frostbittenbackport:ice_caves` wrapping the overworld's) through a world preset
-- Answer:
+## Open (orchestration 2026-12-13, lane A; built with the safe default)
 
-CS-156. **Drift fixes read from CS-112, CS-97 to CS-99 (agent reading 2026-12-11, built, unconfirmed).** Each shape
-of a biome group rolls on its own (forests: patch 1 in 12 and ball 1 in 20; mountains: ball 1 in 8 and mound 1 in 20),
-so a chunk may get two drifts and they merge (a later drift never lowers snow an earlier one wrote). "At most a
-1-block rise" caps every column's snow surface at 1 block over its own ground, buried balls' filled hollows included;
-the mound keeps its planned 1 or 2 block rise. "Layer counts vary like generated snow" is read as a random change of
-the top by up to 1 layer (rim) or 2 layers (columns of 8 layers or more), then the wall cap again. Ice that can be
-carved: `minecraft:ice`, `packed_ice`, `blue_ice` (not frosted ice), only when no fluid is under it. A plant column
-(Snow! Real Magic snowy plant) keeps at most 3 layers and nothing above. The CWG-12 rate in run r1206cs counted 3+
-layer piles that were mostly natural accumulated snow, so no rate constant changed. Rows `biomes #25`, `#27`.
-- a: as built (rec)
-- b: other jitter amplitude, or the mound also capped at 1 block
-- Answer:
+- **CS-188 Wardrobe aprons** (`temperature #50`): the untagged-armor warning of logs/latest.log lists
+  `wardrobe:leather_apron`, `wardrobe:brewing_apron`, `wardrobe:fishing_apron`, which CS-167 did not name. Built
+  default: chilly-weather clothing like the Vinery apron (`kubejs/data/creativeelements/kubejs/tags/temperature_tags.js`).
+  Options: a) as built; b) no effect (hats family); c) cool clothing.
+- **CS-189 Shipped HUD art with open license rows** (`temperature #26`): the owner's 2026-12-13 ruling put the confirmed
+  set in the jar, but `feature_writeup/texture_sources/sources.csv` still marks four sources `confirm`: the chilly frame
+  palette (Quark permafrost, CC BY-NC-SA), the comfortable and warm sun (Buzzier Bees) and the globe mark
+  (Supplementaries, All Rights Reserved). Built default: shipped as ruled, rows kept at `confirm`. Options: a) as
+  built; b) the agent asks the authors; c) swap the globe for a vanilla-sourced mark before any public release.
 
-CS-183. **Soul fire overlay palette (CS-140, row `temperature #73`, owner ruling 2026-12-11).** The owner wants to see the
-vanilla fire overlay, the lowered fire overlay, the vanilla soul fire overlay as drawn now and a lowered soul fire
-overlay made by `textureswapper/palette_swap.py` from the lowered fire. The palette is the owner's pick (textures only
-through the owner's tools, CLAUDE.md); the agent renders the four overlays side by side with the candidate palettes
-once the owner names one or asks for options.
-- a: the palette of the vanilla soul fire sprite (rec, the same colors as the soul fire in the world)
-- b: another palette (name it)
-- Answer:
 
-CS-184. **Power Grid portable battery note (CS-167, row `temperature #50`, owner 2026-12-11).** The owner marked the
-battery "mark for integration in basic/advanced mode". Read as: the battery is metal armor and fits the Curios back slot
-now, and it is flagged for the later Power Grid basic and advanced modes (row `mod-integration #46`, advanced mode runs
-on Create: Power Grid energy) where it would hold or drain energy.
-- a: record the flag on `mod-integration #46`; no change to the battery now (rec)
-- b: something else (describe: what should basic mode and advanced mode do with the battery)
-- Answer:
+## Open (orchestration 2026-12-13, lane E; built with the safe default)
 
-CS-185. **Which mobs count as bugs (CS-144, row `temperature #103`, owner 2026-12-11).** Bugs get comfortable at warm and
-harsher cold penalties; the cave centipede is exempt. The agent lists the current bug mobs (from the mob kind tables
-and the 28 mob audit [no_spawn_mob_audit.csv](cold_sweat/no_spawn_mob_audit.csv)) for the owner's review before the
-change is built.
-- a: the audit list as presented, reviewed by the owner (rec)
-- b: the owner names the bugs
-- Answer:
-
-CS-186. **Which hats and hoods count as desert or heat wear (CS-145, row `temperature #79`, owner 2026-12-11).** Besides
-the hats already given to arid and dry villagers, the owner wants other desert or heat hats and hoods identified. The
-agent lists the candidates (from the sun, summer and hood items in the pack) for review.
-- a: the agent's list as presented, reviewed by the owner (rec)
-- b: the owner names them
-- Answer:
-
-CS-187. **Is the clothing loot difficulty multiplier config (CS-160, row `loot-tables #6`, owner 2026-12-11).** The owner
-fixed the multiplier at peaceful x1.5, easy x1, normal x0.75, hard x0.5 on the clothing loot tables.
-- a: fixed values in code (rec, as the owner stated them)
-- b: a config list of four numbers
-- Answer:
-
+- **CS-190 Ice cave layout numbers** (`temperature #105`, CS-172): built reading: packed ice 1 to 2 blocks from the
+  cave air, permafrost shell from 3 to 4 blocks, then stone; permafrost shows on about one wall in five (exposure
+  noise); about 6 floors in 10 carry 1 to 3 blocks of ice or snow block (broad patches of each); cryosol on about half
+  of the raised permafrost floor blocks (2 or more sides open); ores stay. Creative Worldgen `worldgen/icecave/IceCaveMath`.
+  Options: a) as built; b) thicker ice (3 to 4 blocks) and shell; c) other numbers (say which).
+- **CS-191 Extreme ice biome crystals** (`temperature #105`, CS-172): built list: frozen peaks, ice spikes, frozen and
+  deep frozen ocean (icebergs), Terralith's frozen cliffs and glacial chasm; 2 to 4 groups of up to 3 crystals a chunk
+  on the surface (no cave crystals there). Options: a) as built; b) add jagged peaks and snowy slopes; c) rarer (about
+  1 group a chunk).
+- **CS-192 Golden apple in frozen corpses** (`corpses #13`, CS-158): the corpse's 65% roll uses the vanilla igloo chest
+  table as named, which always adds a golden apple to its 2 to 8 items. Options: a) as built; b) only the 2 to 8 item
+  pool, no golden apple.
+- **CS-193 Difficulty multiplier scope** (`loot-tables #6`, CS-160, CS-187): built on the clothing pools added to cold
+  and hot structure chests only; the frozen corpse's cold equipment roll stays unscaled (always one warm piece).
+  Options: a) as built; b) scale the corpse's warm piece too.

@@ -92,13 +92,20 @@ built 2026-12-06.
 - **Worldgen icicles**: in Immersive Weathering's icy biomes half the icicle clusters are 26.4 ones (Creative Worldgen
   `packs/frostbittenbackport+immersive_weathering/`; the pack's `kubejs/data/immersive_weathering/` halves Immersive
   Weathering's own, CS-95).
-- **Terralith's ice caves** (Creative Worldgen `packs/frostbittenbackport+immersive_weathering+terralith/`): 26.4's
-  ice crystals (on packed ice, ice, blue ice, snow block, and since 2026-12-11 cave stone and calcite, which is all
-  Terralith's ice caves have: CS-172) and crevasses with Immersive Weathering's thin ice for a lid
+- **Terralith's ice caves** (Creative Worldgen `packs/frostbittenbackport+immersive_weathering+terralith/`): the cave
+  rock is relined first (CS-172, `temperature #105`; Creative Worldgen `worldgen/icecave/IceCaveLiningFeature`, biome
+  tag `#creativeworldgen:ice_cave/lined`, rock tag `#creativeworldgen:ice_cave/liner`): packed ice 1 to 2 blocks from
+  the air, a permafrost shell to 4 blocks, about one wall in five showing the permafrost, floors under 1 to 3 blocks
+  of ice or snow block, cryosol patches on raised permafrost floors; ores stay. Then 26.4's ice crystals on any natural
+  block (`#creativeworldgen:ice_crystal/base`, CS-172) and crevasses with Immersive Weathering's thin ice for a lid
   (FB-2, FB-3): one flat water level 0 to 3 blocks under the lids (`air_gap`, CS-92), and at the edges of large
   crevasses 1 or 2 more lid layers already cracked twice (FB-4). Thin ice holds its water over air (Creative Compat
   `IwThinIceNoSpillMixin`: water never spreads out of a thin ice block). 26.4's brittle ice stays removed in the pack. Strays at 26.4's weight 10 (`mob_spawns.json` rule `stray_ice_caves`); the Frostbitten rule is part
   A's. No snow patches (EX-14).
+- **Ice crystals in extreme ice biomes** (CS-172; Creative Worldgen `packs/frostbittenbackport+immersive_weathering/`,
+  placed feature `ice_crystals/surface`, biome tag `#creativeworldgen:ice_crystal/extreme`: frozen peaks, ice spikes,
+  frozen oceans' icebergs, Terralith's frozen cliffs and glacial chasm): 2 to 4 groups of up to 3 a chunk on the
+  surface.
 - **Ice ball recipes** (`creative-split #10`): 2 snowballs + 2 ice in an X (CS-110); hammered on the cutting board (or
   with the hammer in the grid) it gives 2 ice cubes (CS-83) (`kubejs/server_scripts/other/frostbitten_backport.js`).
 - **Pack config**: icicle chance 0.5333 with Immersive Weathering's icicle, icicle base on columns of 4 and longer on 2/3
@@ -207,6 +214,16 @@ In game, part B (`temperature #31`, `#32`; UI checks also in [user_checks.md](te
   layers from 26.4; `logs/latest.log` has no worldgen errors. Thin ice set over air (`/setblock` a thin ice block on a
   2-high pillar) -> no water falls out; break it fully -> it turns to water as before. (`temperature #32`,
   `biomes #26`, CS-92)
+- [ ] **FBB-39 Ice cave layout:** a new world, `/locate biome terralith:cave/ice_caves`, walk a cave and dig into a
+  wall -> walls mostly packed ice 2 blocks thick over a permafrost shell 2 blocks thick, then stone; about one wall in
+  five shows the permafrost; floors commonly under 1 to 3 blocks of ice or snow block; raised permafrost bumps carry
+  cryosol patches; ores stay in place; outside the biome the caves are stone. `logs/latest.log` has no worldgen
+  errors. (CS-172, `temperature #105`; headless CWG-H01)
+- [ ] **FBB-40 Ice crystals everywhere icy:** in the Terralith ice caves crystals stand on packed ice, ice, snow,
+  permafrost and stone floors alike (`temperature #43`); a new world at `/locate biome minecraft:frozen_peaks`,
+  `minecraft:ice_spikes`, a frozen ocean's icebergs and `terralith:frozen_cliffs` -> small groups of ice crystals on
+  the surface (about 2 to 4 groups a chunk), none on leaves, logs or water; snowy plains has none. (CS-172,
+  `temperature #105`)
 - [ ] **FBB-14 Icy biome icicles:** a new world in Immersive Weathering's icy biomes (snowy slopes, frozen peaks) ->
   icicle clusters under overhangs of both types; `/locate biome frostbittenbackport:ice_caves` finds none (not
   generated).
