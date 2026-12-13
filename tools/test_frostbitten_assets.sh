@@ -3,7 +3,8 @@
 # FBB-H04: Frostbitten Backport's 26.4 asset cache built offline (AssetCacheTest). Usage:
 #   tools/test_frostbitten_assets.sh [CLIENT_JAR [OBJECTS_DIR]]
 # Defaults: the launcher's newest 26.4 client jar and its assets/objects (ATLauncher layout, two folders above the
-# instance). The reference is the assets the jar shipped before the cache (commit 6d710f11b). Needs
+# instance). The reference is the assets the jar shipped before the cache, removed from git history on 2026-12-12
+# (creative-split #17) and kept untracked in frostbittenbackport_assets/reference/shipped_assets_6d710f11b/. Needs
 # development/frostbittenBackport/build/classes (./gradlew :frostbittenBackport:compileJava --offline first).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,9 +16,8 @@ OBJ="${2:-$LAUNCHER/assets/objects}"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 CP="$ROOT/development/frostbittenBackport/build/classes/java/main:$ROOT/development/frostbittenBackport/build/resources/main"
 GSON="$(find "$HOME/.gradle/caches" -name 'gson-2.*.jar' ! -name '*sources*' 2>/dev/null | sort | tail -1)"
-mkdir -p "$T/ref"
-git -C "$ROOT" archive 6d710f11b development/frostbittenBackport/src/main/resources/assets/frostbittenbackport | tar -x -C "$T/ref"
-REF="$T/ref/development/frostbittenBackport/src/main/resources/assets/frostbittenbackport"
+REF="$ROOT/frostbittenbackport_assets/reference/shipped_assets_6d710f11b/development/frostbittenBackport/src/main/resources/assets/frostbittenbackport"
+[ -d "$REF" ] || { echo "SKIP: no reference assets (frostbittenbackport_assets/reference/, untracked)"; exit 0; }
 D="$ROOT"/tools/frostbitten_test/com/SaintAlfonzo/frostbittenbackport
 javac -proc:none -nowarn -cp "$CP:$GSON" -d "$T/cls" "$D"/AssetCacheTest.java
 echo "jar: $(basename "$JAR")"

@@ -44,3 +44,11 @@ Rows: `python3 tools/todo.py find "" --plan plan_frostbitten_standalone.md --ope
   lint clean. The icicle base defaults of the jar became 26.4's (confirmed, R12; pack values kept in config).
 - 2026-12-12 17:20: test run pinned by the owner before it started (`creative-split #15` Pinned); the wait for the
   r1212w5 runner claim stopped. Rows #9 to #12 stay Testing until the run.
+- 2026-12-12: history rewrite (`creative-split #17`, owner go-ahead in chat): the 274 Minecraft 26.4 files (the jar's
+  former assets and `cold_sweat/mc264_rc1/`) removed from every agent_staging commit since 2026-12-05 with
+  `git filter-repo --invert-paths --refs <parent of 63eca42f6>..agent_staging`; 289 commits got new ids, tip tree
+  unchanged, main and tags untouched, force-pushed with a lease (old tip a31c1ccc7, new 91c76ed78). Old ids cited in
+  docs resolve through [history_rewrite_2026-12-12.csv](history_rewrite_2026-12-12.csv). FBB-H04 now reads its
+  reference from an untracked copy (`frostbittenbackport_assets/reference/`). Not removable by us: GitHub's read-only
+  `refs/pull/*` still reach the old objects (a full purge needs GitHub support), and the local reflog keeps them until
+  it expires.
