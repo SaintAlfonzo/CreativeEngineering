@@ -28,6 +28,9 @@ public final class TempClientState {
 	/** Player entity id -> frost overlay stage (1 feet, 2 hands, 3 shoulders; {@link PlayerFrost}). */
 	public static final Map<Integer, Integer> FROST = new ConcurrentHashMap<>();
 
+	/** Entity id -> visible body cue byte ({@link CueRules#pack}; row temperature #96), players and mobs in view. */
+	public static final Map<Integer, Integer> CUES = new ConcurrentHashMap<>();
+
 	public static TempScale.Level bodyLevel() {
 		return TempScale.Level.values()[bodyLevel];
 	}
@@ -47,5 +50,6 @@ public final class TempClientState {
 		target = 50;
 		tooltipStyle = null;
 		FROST.clear();
+		CUES.clear();
 	}
 }

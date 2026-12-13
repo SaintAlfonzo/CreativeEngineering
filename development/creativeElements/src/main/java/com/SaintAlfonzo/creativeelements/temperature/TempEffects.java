@@ -152,6 +152,7 @@ public final class TempEffects {
 			if (player.tickCount % every < 20) hurt(player, level, grace, spicy, e);
 		}
 		sendState(player, level, grace);
+		TempCues.player(player, level, on, spicy); // visible body cues for other players (row temperature #96)
 	}
 
 	// ── level effect swaps, event-driven (CS-106, row temperature #52) ──

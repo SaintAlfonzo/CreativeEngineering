@@ -16,9 +16,9 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
 
 /**
- * The small visible signs of a body temperature level (plan_cold_sweat.md 2.6), local player only (other players'
- * effects are not sent to this client, CS-59): visible breath at chilly and colder (a puff in front of the face every
- * 2 s), minor sweating at warm (a water drip from the head every 2 s) and sweating at hot and burning (every half
+ * The small visible signs of a body temperature level (plan_cold_sweat.md 2.6), local player in first person only (in
+ * third person, and on other players and mobs, {@link BodyCues} shows them, row temperature #96): visible breath at
+ * chilly and colder (a puff in front of the face every 2 s), minor sweating at warm (a water drip from the head every 2 s) and sweating at hot and burning (every half
  * second). Vanilla particles, no textures. Shivering, the ice overlay, view sway and heat blur are Cold Sweat's own
  * (ColdSweatVisuals).
  */
@@ -31,6 +31,8 @@ public final class TempClientFx {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
 		if (player == null || mc.level == null || mc.isPaused() || player.isSpectator() || player.isInvisible()) return;
+		// first person only; in third person the player's own cues are BodyCues' (row temperature #96)
+		if (!mc.options.getCameraType().isFirstPerson() || mc.getCameraEntity() != player) return;
 		Level level = TempEffects.activeLevel(player);
 		if (level == Level.COMFORTABLE) return;
 		RandomSource r = player.getRandom();
@@ -58,5 +60,6 @@ public final class TempClientFx {
 
 	public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
 		TempClientState.clear();
+		BodyCues.clear();
 	}
 }

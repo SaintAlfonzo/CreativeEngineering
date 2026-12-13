@@ -448,7 +448,11 @@ public final class MobRules {
 		return APRONS[(int) Math.min(APRONS.length - 1, r2 * APRONS.length)];
 	}
 
-	/** Zombie-type and skeleton-type mobs that get clothes (not the Nether ones). */
+	/** Zombie-type and skeleton-type mobs that get clothes (not the Nether ones), with the Frostbitten and the Parched. */
+	public static boolean undeadDresses(String entityId, String frostbittenId, String parchedId) {
+		return entityId.equals(frostbittenId) || entityId.equals(parchedId) || undeadDresses(entityId);
+	}
+
 	public static boolean undeadDresses(String entityId) {
 		return switch (entityId) {
 			case "minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:zombie_villager",

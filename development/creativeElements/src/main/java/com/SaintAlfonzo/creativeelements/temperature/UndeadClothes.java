@@ -16,7 +16,7 @@ import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Clothes on fresh zombies and skeletons (row temperature #97; rates in MobRules): a cosmetic hat and chest piece by
+ * Clothes on fresh zombies and skeletons, the Frostbitten and the Parched included (row temperature #97; rates in MobRules): a cosmetic hat and chest piece by
  * climate, which drop often, and now and then a clothing armor piece in an empty slot, which drops at the vanilla rate.
  * Runs when a new mob joins the world (after vanilla's own armor), never for mobs loaded from a save.
  */
@@ -26,7 +26,9 @@ public final class UndeadClothes {
 	public static void onJoin(EntityJoinLevelEvent event) {
 		if (event.loadedFromDisk() || event.getLevel().isClientSide() || !(event.getEntity() instanceof Mob mob)) return;
 		var key = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-		if (key == null || !MobRules.undeadDresses(key.toString())) return;
+		if (key == null) return;
+		MobParams mp = MobTemperature.params();
+		if (!MobRules.undeadDresses(key.toString(), mp.frostbittenId, mp.parchedId)) return;
 		Level level = event.getLevel();
 		if (level.dimension() != Level.OVERWORLD) return;
 		BlockPos pos = mob.blockPosition();

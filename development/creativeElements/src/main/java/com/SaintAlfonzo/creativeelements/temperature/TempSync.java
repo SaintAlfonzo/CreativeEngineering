@@ -21,13 +21,15 @@ import net.minecraftforge.network.simple.SimpleChannel;
  * {@code creativeelements:temperature}. Message 1: the player's own felt body value and surroundings, their levels,
  * drift speed, grace left, Thermometer flag, acclimation shift and the drift target (clothing and heat sources in), once a second while it changes (the HUD icon and the inventory hover). Message 2:
  * one player's frost overlay stage, to that player and everyone tracking them. Body temperature itself stays server
- * side. Message 3: the server's tooltip style, on join (row temperature #57). A side without the channel is accepted (no HUD, no frost overlay).
+ * side. Message 3: the server's tooltip style, on join (row temperature #57). Message 4: one player's or mob's visible
+ * body cue byte ({@link CueRules#pack}, {@link TempCues}; row temperature #96), on change, to it and everyone tracking it.
+ * A side without the channel is accepted (no HUD, no frost overlay, no body cues).
  */
 public final class TempSync {
 
 	private TempSync() {}
 
-	private static final String PROTOCOL = "3";
+	private static final String PROTOCOL = "4";
 
 	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
 			new ResourceLocation(CreativeElements.MOD_ID, "temperature"),
@@ -39,6 +41,8 @@ public final class TempSync {
 		CHANNEL.registerMessage(2, Frost.class, Frost::encode, Frost::decode, Frost::handle,
 				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 		CHANNEL.registerMessage(3, Style.class, Style::encode, Style::decode, Style::handle,
+				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+		CHANNEL.registerMessage(4, Cue.class, Cue::encode, Cue::decode, Cue::handle,
 				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 	}
 
@@ -131,6 +135,35 @@ public final class TempSync {
 			});
 			c.setPacketHandled(true);
 		}
+	}
+
+	/** Message 4: an entity's body cue byte (row temperature #96); 0 clears it. */
+	public record Cue(int entityId, byte cue) {
+		void encode(FriendlyByteBuf buf) {
+			buf.writeVarInt(entityId);
+			buf.writeByte(cue);
+		}
+
+		static Cue decode(FriendlyByteBuf buf) {
+			return new Cue(buf.readVarInt(), buf.readByte());
+		}
+
+		void handle(Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> {
+				if (cue == 0) TempClientState.CUES.remove(entityId);
+				else TempClientState.CUES.put(entityId, cue & 0xFF);
+			});
+			c.setPacketHandled(true);
+		}
+	}
+
+	static void sendCue(Entity entity, int cue) {
+		CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new Cue(entity.getId(), (byte) cue));
+	}
+
+	static void sendCueTo(ServerPlayer to, Entity entity, int cue) {
+		CHANNEL.send(PacketDistributor.PLAYER.with(() -> to), new Cue(entity.getId(), (byte) cue));
 	}
 
 	static void sendState(ServerPlayer player, State state) {

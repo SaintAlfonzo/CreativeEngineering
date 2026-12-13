@@ -352,6 +352,10 @@ public final class MobRulesTest {
 		eq("undead chest: cold vest", "wardrobe:wool_vest_chestplate", MobRules.undeadChest(true, false, 0.2, 0));
 		eq("undead: stray dresses", true, MobRules.undeadDresses("minecraft:stray"));
 		eq("undead: wither skeleton does not", false, MobRules.undeadDresses("minecraft:wither_skeleton"));
+		eq("undead: frostbitten dresses", true, MobRules.undeadDresses("frostbittenbackport:frostbitten",
+				"frostbittenbackport:frostbitten", "frostbittenbackport:parched"));
+		eq("undead: parched dresses", true, MobRules.undeadDresses("frostbittenbackport:parched",
+				"frostbittenbackport:frostbitten", "frostbittenbackport:parched"));
 		eq("job gear: unknown job none", 0, MobRules.jobGear("mca:guard").size());
 		near("boots first roll: always cold 75%", 0.75, MobRules.COLD_LEATHER_BOOTS);
 		near("boots first roll: prismarine 25%", 0.25, MobRules.PRISMARINE_BOOTS);

@@ -209,6 +209,7 @@ public final class MobTemperature {
 		}
 		if (!on()) {
 			STATES.remove(mob);
+			TempCues.set(mob, 0);
 			return;
 		}
 		Profile pr = profile(mob);
@@ -532,6 +533,7 @@ public final class MobTemperature {
 		s.next = now + next;
 
 		s.level = lv;
+		TempCues.mob(mob, pr.kind(), lv); // visible breath and sweat (row temperature #96)
 		s.jump = o.jump;
 		s.knockback = o.knockback;
 		s.worseAim = o.worseAim;

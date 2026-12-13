@@ -153,6 +153,8 @@ public class CreativeElements {
 		com.SaintAlfonzo.creativeelements.temperature.TempEffects.register(modEventBus);
 		com.SaintAlfonzo.creativeelements.temperature.TempSync.register();
 		com.SaintAlfonzo.creativeelements.temperature.PlayerFrost.register();
+		// Visible body cues: breath, sweat and water drops other players see (row temperature #96)
+		com.SaintAlfonzo.creativeelements.temperature.TempCues.register();
 		// Deep snow frost (blockrunner #29): pets never hurt by freezing; the freezing itself is mixin DeepSnowFrostMixin.
 		com.SaintAlfonzo.creativeelements.surface.SnowFrost.register();
 		// Phase 5 (plan_cold_sweat.md 2.9 to 2.11; rows temperature #10 to #16, #36, blockrunner #32): water and fluid

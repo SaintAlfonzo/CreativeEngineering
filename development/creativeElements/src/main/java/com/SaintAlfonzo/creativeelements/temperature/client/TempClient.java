@@ -6,7 +6,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 
 /**
  * Client side of temperature phase 3 (plan_cold_sweat.md 2.6; rows temperature #6, #7, #33): the HUD icon and its
- * inventory hover ({@link TempHud}), breath and sweat ({@link TempClientFx}), frost on players ({@link FrostLayer}).
+ * inventory hover ({@link TempHud}), breath and sweat ({@link TempClientFx}), body cues on everyone in view ({@link BodyCues}), frost on players ({@link FrostLayer}).
  * Called from CreativeElements on the client only.
  */
 public final class TempClient {
@@ -21,6 +21,7 @@ public final class TempClient {
 		MinecraftForge.EVENT_BUS.addListener(TempHud::onScreenRender);
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onClientTick);
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onLoggingOut);
+		MinecraftForge.EVENT_BUS.addListener(BodyCues::onClientTick); // body cues others see (row temperature #96)
 		// the sewing table (row temperature #56)
 		modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() ->
 				net.minecraft.client.gui.screens.MenuScreens.register(
