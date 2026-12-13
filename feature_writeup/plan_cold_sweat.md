@@ -1078,8 +1078,8 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   aging: the keg stores standard rate, temperature rate, time remaining and last check, and catches up on load. Kegs
   and wine check temperature 8 times a day (config, the shared 8-a-day system), then update speed, GUI and text
   ('slowly matches its environment's temperature'). In the Nether alcohol reads hot; in the End only radiant lava,
-  magma or fire, a bottle on a temperature block, or temperature blocks touching the keg count. Row `creative-brewing
-  #5`.
+  magma or fire, a bottle on a temperature block, or temperature blocks touching the keg count. The keg work is a TODO
+  row outside this plan (11.12).
 
 ### 11.4 Mobs (CS-74 to CS-78)
 
@@ -1306,12 +1306,58 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   effect; IE powerpack and Power Grid portable battery metal, fitting the Curios back slot (battery note: CS-184).
   Curios items never affect temperature. Rename the families: 'warm clothing' = clothing that warms, 'cool clothing' =
   clothing that cools (`temperature #106`). Curios back slot, backpack and elytra behavior, open order and render
-  layers: rows `creative-compat-publish #59`, `#60`; Sophisticated Backpacks switching arrows: `storage-and-item-loss
-  #19`. Row `temperature #50`.
+  layers, and Sophisticated Backpacks switching arrows, are TODO rows outside this plan (11.12). Row `temperature #50`.
 - Ruling CS-169 (owner, 2026-12-11): prismarine cuts rain wetness only, not the rain part of the world value
   (`temperature #54`).
 - Ruling CS-173 (owner, 2026-12-11): a pack hook rechecks the smokestack when a neighbor changes, then debug the
   remaining `lit=false` (CSW-04, -40, -67; rows `temperature #41`, `#58`).
+
+### 11.10 Wrong HUD icons and cold particles in test shots (owner, 2026-12-13)
+
+Found judging the r1212s shots ([armor_after](../test_captures/judgement/qrun_rows_CMP_res/CQ-CMP-14_armor_after.png)).
+
+- **Ruling (owner, 2026-12-13): the temperature icons drawn in game are wrong.** They must be the confirmed
+  seven-level set of 11.1 and 2.6, shown in [final_preview.png](cold_sweat/final_preview.png): per level the textures in
+  `cold_sweat/final/` (`level_*.png`), the freezing and burning heart badges, and the globe and head marks. The jar
+  still draws the interim art (vanilla effect frame plus Cold Sweat snowflake). Rows `temperature #26` (art into the
+  jar) and `temperature #7` (HUD draws it); live check by the owner from the HUD shot.
+- **Ruling (owner, 2026-12-13): the big blue-grey blocks in CQ-CMP-14 shots are the cold particles on the test bot,
+  not a render fault.** Test bots and the capture player do not need temperature effects, so they get temperature
+  immunity: no level effects, no damage, no particles (row `temperature #96` particles
+  keep working for real players). Row `temperature #112`.
+
+### 11.11 Defaults confirmed: CS-154 to CS-156, CS-183 to CS-187 (owner, 2026-12-13)
+
+The owner left every item at its default in the decisions prompt, so each is a ruling as proposed or built:
+
+- **CS-154** ice cave bands stay a first-step feature of the ice caves biome (`frostbittenbackport:ice_cave_bands`).
+- **CS-155** ice caves stay a runtime extension of the overworld's multi-noise source (jar default on, pack config off).
+- **CS-156** drift fixes stay as built (each shape rolls on its own, +1 block cap, layer jitter 1 or 2).
+- **CS-183** the lowered soul fire overlay is made with `textureswapper/palette_swap.py` from the lowered fire, with the
+  palette of the vanilla soul fire sprite.
+- **CS-184** the Power Grid portable battery is only flagged on `mod-integration #46`; no change to it now.
+- **CS-185, CS-186** the agent lists the bug mobs (mob kind tables and the
+  [28-mob audit](cold_sweat/no_spawn_mob_audit.csv)) and the desert or heat hats and hoods for the owner's review
+  before the changes are built.
+- **CS-187** the clothing loot difficulty multiplier is fixed in code (peaceful x1.5, easy x1, normal x0.75, hard x0.5).
+
+### 11.12 Scope rulings (owner, 2026-12-13)
+
+- **Out of this plan:** `creative-compat-publish #59` and `#60` (Curios back slot, backpack and elytra behavior, render
+  layers), `storage-and-item-loss #19` (Sophisticated Backpacks switching arrows) and `creative-brewing #5` (keg and wine
+  aging on time) are not cold sweat work. They stay TODO rows with the plan field cleared; none is built in the cold
+  sweat run. Their rulings (CS-142, CS-167) are recorded in the
+  [answers doc](testing/orchestration_2026-12-11_answers.md) section 2 and the rows.
+- **Stay in the plan, later:** `temperature #109` and `mod-integration #169` (their rows say later); `temperature #99`
+  stays pinned. Every other open rework row is built.
+- **`temperature #74` dripping overlay:** `textureswapper/palette_swap.py` on the existing wet-droplet overlay, palette
+  taken from each sticky fluid's own still texture; one overlay per fluid, each with its own `sources.csv` row.
+- **CS-185, CS-186 review flow:** the agent lists first, the owner rules, then the changes are built. Lists:
+  [bug_mob_list.csv](cold_sweat/bug_mob_list.csv) (`temperature #103`; the bug mobs, plus the current fire, heat and
+  flesh members for completeness) and [heat_hats_list.csv](cold_sweat/heat_hats_list.csv) (`temperature #79`; heat
+  hats and hoods, mostly Simple Hats). Entries marked UNCERTAIN in the reason column need an owner answer.
+- **`creative-split #5`** (creativecompat -> creativeelements rename): go ahead; the CS-34 hold is cleared. Runs last in
+  its lane.
 
 ## 12. Build order for sections 9 to 11 (agent, 2026-12-11)
 

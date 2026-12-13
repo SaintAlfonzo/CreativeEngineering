@@ -1,0 +1,55 @@
+entity_id,mod,proposed_kind,comfortable_level,reason
+alexsmobs:cockroach,alexsmobs,bug,warm,current kind bug at temperate (mob_temperature.csv); ruling CS-144 moves it to warm
+alexsmobs:fly,alexsmobs,bug,warm,current kind bug at temperate (mob_temperature.csv); ruling CS-144 moves it to warm
+minecraft:spider,minecraft,bug,warm,current kind bug at temperate (mob_temperature.csv); ruling CS-144 moves it to warm
+alexsmobs:tarantula_hawk,alexsmobs,bug,warm,already warm; no change
+neapolitan:plantain_spider,neapolitan,bug,warm,audit suggests warm: jungle spider; current kind bug at temperate (mob_temperature.csv); ruling CS-144 moves it to warm
+alexsmobs:leafcutter_ant,alexsmobs,bug,warm,audit suggests warm: jungle anthills; current kind bug at temperate (mob_temperature.csv); ruling CS-144 moves it to warm
+minecraft:bee,minecraft,bug,warm,"UNCERTAIN: current bug at temperate, also a small animal in 2.8; audit says temperate (flower and plains nests); ruling says all bugs warm, owner to confirm"
+minecraft:cave_spider,minecraft,bug,warm,"UNCERTAIN: current bug at temperate, spawns only in mineshafts (depth reading); keep warm or exempt like the cave centipede"
+minecraft:silverfish,minecraft,bug,warm,"UNCERTAIN: current bug at temperate, strongholds and infested stone (underground); keep warm or exempt like the cave centipede"
+alexsmobs:centipede_head,alexsmobs,bug,exempt (acclimated to its depth),owner ruling CS-144: cave centipede exempt; stays bug with spawn acclimation; body and tail parts follow the head
+alexsmobs:centipede_body,alexsmobs,bug,exempt (acclimated to its depth),part of the cave centipede; not in the table now; follows the head (UNCERTAIN: confirm parts need no row)
+alexsmobs:centipede_tail,alexsmobs,bug,exempt (acclimated to its depth),part of the cave centipede; not in the table now; follows the head (UNCERTAIN: confirm parts need no row)
+supplementaries:firefly,supplementaries,bug,warm,"UNCERTAIN: candidate, not in the mob table; ambient insect; owner decides whether it feels temperature at all"
+minecraft:endermite,minecraft,immune,none,stays immune (End mob); listed only because it is an arthropod; no change
+quark:crab,quark,animal,temperate,"stays animal (crustacean, small animal rules); no change"
+alexsmobs:bone_serpent,alexsmobs,fire,burning and hot,current kind fire; ruling CS-144 range burning and hot
+alexsmobs:crimson_mosquito,alexsmobs,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm
+alexsmobs:dropbear,alexsmobs,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm
+alexsmobs:laviathan,alexsmobs,fire,burning and hot,current kind fire; ruling CS-144 range burning and hot
+alexsmobs:soul_vulture,alexsmobs,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm; Nether mob (reading)
+alexsmobs:straddler,alexsmobs,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm
+alexsmobs:stradpole,alexsmobs,fire,burning and hot,current kind fire; ruling CS-144 range burning and hot; young strider (reading)
+alexsmobs:warped_mosco,alexsmobs,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm; mosquito kin (reading)
+alexsmobs:warped_toad,alexsmobs,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm
+biomancy:flesh_blob,biomancy,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+biomancy:hungry_flesh_blob,biomancy,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+biomancy:legacy_flesh_blob,biomancy,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+biomancy:primordial_flesh_blob,biomancy,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+biomancy:primordial_hungry_flesh_blob,biomancy,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+create_dd:inert_blazeling,create_dd,fire,burning and hot,current kind fire; ruling CS-144 range burning and hot; blaze kin (reading)
+create_dd:seething_ablaze,create_dd,fire,burning and hot,current kind fire; ruling CS-144 range burning and hot; blaze kin (reading)
+flesh_that_hates:big_scp_6106,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:infected_pillager,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:scp_6101,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:scp_61010,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:scp_61011,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:scp_6102,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:scp_6103,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:scp_6105,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:scp_6107,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:scp_6108,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:scp_6109,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+flesh_that_hates:small_scp_6106,flesh_that_hates,flesh,warm,current kind flesh; ruling CS-144 range warm; flesh mob
+minecraft:blaze,minecraft,fire,burning and hot,current kind fire; ruling CS-144 range burning and hot
+minecraft:ghast,minecraft,fire,burning and hot,current kind fire; ruling CS-144 range burning and hot
+minecraft:hoglin,minecraft,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm
+minecraft:piglin,minecraft,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm
+minecraft:piglin_brute,minecraft,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm
+minecraft:strider,minecraft,fire,burning and hot,current kind fire; ruling CS-144 range burning and hot
+minecraft:wither_skeleton,minecraft,fire,burning and hot,current kind fire; ruling CS-144 range burning and hot
+minecraft:zoglin,minecraft,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm; hoglin (reading)
+minecraft:zombified_piglin,minecraft,heat,hot and warm,current kind heat; ruling CS-144 range hot and warm; piglin (reading)
+quark:foxhound,quark,fire,burning and hot,current kind fire; ruling CS-144 range burning and hot
+quark:wraith,quark,generic,hot,"UNCERTAIN: Nether ghost, generic hot now; not fire or heat unless owner says so; no change proposed"

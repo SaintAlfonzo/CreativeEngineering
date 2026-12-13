@@ -72,7 +72,7 @@ sticky = 1; sticky and slime armor stack up to the 4-piece effect. One sticky ef
 
 ### 2.2 Curios back slot, backpacks, render layers (from CS-167)
 
-Rows: `creative-compat-publish #59`, `#60`, `storage-and-item-loss #19`, `temperature #106`, `creative-compat-publish #38` (log).
+Rows: `creative-compat-publish #59`, `#60`, `storage-and-item-loss #19` (TODO rows, out of plan_cold_sweat (owner, 2026-12-13)), `temperature #106`, `creative-compat-publish #38` (log).
 
 - Backpacks: tooltip "Fits in Curios back slot"; render in the Curios slot; keys and behaviors as on the back. Open
   order: Curios, then Sophisticated Backpacks inventory checks, then the cosmetic slot last.
@@ -88,7 +88,7 @@ Rows: `creative-compat-publish #59`, `#60`, `storage-and-item-loss #19`, `temper
 
 ### 2.3 Kegs and wine aging on time (from CS-142)
 
-Rows: `creative-brewing #5`.
+Rows: `creative-brewing #5` (TODO row, out of plan_cold_sweat (owner, 2026-12-13)).
 
 Keg fermenting takes a long in-game time and progresses while unloaded, like wine aging: the keg stores standard rate,
 temperature rate, time remaining and last check, and catches up on load. Kegs and wine check temperature 8 times a day

@@ -1,0 +1,26 @@
+item_id,mod,current_family_or_tag,proposed,reason
+alexsmobs:sombrero,alexsmobs,clothing/sun_hat,keep sun hat,already heat protection (CS-43)
+vinery:straw_hat,vinery,clothing/sun_hat,keep sun hat,already heat protection (CS-43)
+simplehats:summerhat,simplehats,clothing/sun_hat,keep sun hat,already heat protection (CS-43)
+wardrobe:desert_helmet,wardrobe,clothing/clothing_warm,keep warm-weather clothes,"the desert hood; part of the desert set; lang text calls it Taiga Helmet, a Wardrobe lang slip"
+wardrobe:farmers_hat_helmet,wardrobe,clothing/hats (no effect),"sun hat (cool clothing, heat only)","CS-167: farmer's hat is a sun hat; the tag script still lists it under no-effect hats, so this is a fix to ruling, not new"
+hearthandharvest:farmers_hat,hearthandharvest,none (only #hearthandharvest:farmers_hats),"sun hat (cool clothing, heat only)",CS-167 farmer's hat; UNCERTAIN: confirm it is wearable in the head slot
+simplehats:farmerbrim,simplehats,none (only #hearthandharvest:farmers_hats),"sun hat (cool clothing, heat only)",wide straw brim; same family as the farmer's hat
+simplehats:sombrero,simplehats,none (the tag lists alexsmobs:sombrero only),"sun hat (cool clothing, heat only)","same name and use as Alex's Mobs sombrero; UNCERTAIN: duplicate item, confirm it is a head-slot hat"
+simplehats:explorerhat,simplehats,none,"sun hat (cool clothing, heat only)",safari or pith-style brim hat; UNCERTAIN: judged by name only
+simplehats:cowboy,simplehats,none,"sun hat (cool clothing, heat only)",wide-brim desert hat; UNCERTAIN: judged by name only
+simplehats:cowboyrgb,simplehats,none,"sun hat (cool clothing, heat only)",dyeable variant of cowboy; same decision as cowboy
+simplehats:fez,simplehats,none,"sun hat (cool clothing, heat only)","UNCERTAIN: warm-climate cap, thin brimless; owner may prefer no effect"
+simplehats:palmtree,simplehats,none,"sun hat (cool clothing, heat only)",UNCERTAIN: tropical shade novelty hat
+simplehats:fishing_hat,simplehats,none,"sun hat (cool clothing, heat only)",UNCERTAIN: brimmed sun-shade hat; borderline
+simplehats:bandana,simplehats,none,"sun hat (cool clothing, heat only)",UNCERTAIN: head cover for dust and sun; borderline
+simplehats:bandanargb,simplehats,none,"sun hat (cool clothing, heat only)",dyeable bandana; same decision as bandana
+simplehats:supersandhat,simplehats,none,no change,UNCERTAIN: sand-themed novelty; not a sun hat by name
+simplehats:sandcastle,simplehats,none,no change,"novelty hat, no heat purpose"
+alexsmobs:falconry_hood,alexsmobs,none,no change,"hood for falcons, not a heat garment (named only because the owner asked for hoods)"
+wardrobe:snowy_hood_covered_helmet,wardrobe,clothing/clothing_cold,no change,cold hood; opposite family
+wardrobe:taiga_helmet,wardrobe,clothing/clothing_cold,no change,cold hood; opposite family
+wardrobe:snowy_helmet,wardrobe,clothing/clothing_cold,no change,cold hood; opposite family
+wardrobe:jungle_helmet / savanna_helmet,wardrobe,no such item,no change,Wardrobe has no jungle or savanna headwear; sets there start at the chestplate
+simplehats:ushanka,simplehats,none,no change,cold fur hat (also rgbushanka); not heat
+alexsmobs:frontier_cap,alexsmobs,clothing/clothing_cold,no change,cold-weather cap
