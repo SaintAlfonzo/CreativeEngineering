@@ -678,6 +678,7 @@ i.t_animal_fat = '#forge:animal_fat';
 i.t_chalks = '#chalk:chalks';
 i.t_loot_chalk = '#creativeloot:loot/chalk';
 i.t_loot_golden_food = '#creativeloot:loot/golden_food';
+i.t_loot_cold_warm_wear = '#creativeloot:loot/cold_warm_wear';
 i.t_trades_golden_food = '#creativecommon:trades/golden_food';
 i.t_trades_canned_golden = '#creativecommon:trades/canned_golden';
 i.t_cooking_oil_ingredients = '#rusticdelight:cooking_oil_ingredients';
