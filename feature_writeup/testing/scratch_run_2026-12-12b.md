@@ -221,3 +221,14 @@ scope. They come after this queue.
   352 (358 in r1208fr); stale @pass bounds in SQ-CMG-01 and SQ-LE-00.
 - Steps 1 to 68 judged in full: about 245 rows; product FAILs SQ-AL-16, CMP-54, SQ-INV-02 new, CSW-40, -67 known;
   17 batch faults fixed in-run (rerun.txt 10 ids at the server-phase end), blockcut group deferred.
+- RD.qb fixes (SQ-VP-02, SQ-LE-00) left uncommitted: the file also holds another session's uncommitted edits.
+- 2026-12-13 08:02 check-in (owner asked status): r1212L 118/140 steps done, step 121 running; disk 13 GB. Steps 110
+  (EFB.qb 1/2) and 120 (WGE.qb 0/8) incomplete: qrun ran nothing for 9 rows. Cause (environment, run default 1):
+  headers in the form `## SQ-WGE-00 (all)` (no `|`) parse as id `SQ-WGE-00 (all)`, so `--rows SQ-WGE-00` matches
+  nothing; qlatest's bare-id aliases (b347767aa) planned them anyway. Bare `## ID` headers parse fine. Also hits
+  pending steps 136 (EFB.qb, 4 rows) and 137 (WGE.qb, 5 rows).
+- 2026-12-13 08:05 BF-FIX header form: EFB.qb 21 headers `## ID (note)` -> `## ID | (note)` (lint 0 E, dry selects
+  all 5 planned rows); SQ-EFB-14 to rerun.txt. WGE.qb (25 headers, holds another session's uncommitted 2026-12-12
+  waystone-threshold edit, untouched) waits until step 121, a WGE.qb step, ends.
+- 2026-12-13 08:15 step 121 ended; BF-FIX header form in WGE.qb: 25 headers -> `## ID | (note)` (only header lines changed; lint 0 E; dry selects all 13 planned rows incl. pending step 137). The 8 rows of step 120 added to rerun.txt (19 ids). Tooling follow-up for the hand-over: qrun should accept `## ID (note)` or qrowlint should flag it, since qlatest aliases bare ids.
+- 2026-12-13 10:08 disk 9.5 GB free (step 129 running); qclean --old freed 0 (live runs protected); by-hand step 3: deleted srv/ data except logs and crash-reports of r1212Lreh, r1212Lreh2 and r1212L s00-s67 (all judged), list perf/runs/r1212L/cleanup_2026-12-13.txt; 9.5 -> 15 GB.

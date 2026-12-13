@@ -22,7 +22,7 @@
 @@text Order: 00 (offline, no boot), then one group B boot for 01 to 05 and 08, one group A boot for 06, one client session for 07.
 @@text
 @@table
-## SQ-WGE-00 (all)
+## SQ-WGE-00 | (all)
 @group none, offline
 @commands `bash tools/test_pool_merge/run.sh`; `python3 tools/gen_structure_groups.py --check`; `python3 tools/changelog_lint.py`; `python3 -c "import json;[json.load(open(f)) for f in ('kubejs/generation_scripts/worldgen/pool_config.json','kubejs/generation_scripts/worldgen/structure_groups.json','kubejs/generation_scripts/worldgen/structure_tags.json','kubejs/generation_scripts/worldgen/biome_config.json')]"`; `diff config/waystones-common.toml configs_edited/root_config/waystones-common.toml`; same diff for `creativeengineering-common.toml`
 @pass merge harness prints `ALL PASS` (6 ok lines); groups check passes and lists no new warning; lint 0 errors and no `unreleased.md` warning; JSON loads; both diffs empty
@@ -34,7 +34,7 @@ shell cd $INST && python3 tools/changelog_lint.py 2>&1 | tail -6
 shell cd $INST && python3 -c "import json;[json.load(open(f)) for f in ('kubejs/generation_scripts/worldgen/pool_config.json','kubejs/generation_scripts/worldgen/structure_groups.json','kubejs/generation_scripts/worldgen/structure_tags.json','kubejs/generation_scripts/worldgen/biome_config.json')]" && echo JSON_OK
 shell cd $INST && diff config/waystones-common.toml configs_edited/root_config/waystones-common.toml && diff config/creativeworldgen-common.toml configs_edited/root_config/creativeworldgen-common.toml && echo DIFFS_EMPTY
 look rows/<ID>.shell.txt: merge harness ALL PASS (6 ok lines); groups check lists no new warning; changelog lint 0 errors and no unreleased.md warning; JSON_OK; DIFFS_EMPTY (the worldgen keys moved to creativeworldgen-common.toml with the wave 5 carve)
-## SQ-WGE-01a (A1)
+## SQ-WGE-01a | (A1)
 @group B, fresh world
 @commands before boot: `grep -n -A2 'nullscape:shadowlands' kubejs/generation_scripts/worldgen/biome_config.json` (multiplier 0.75); boot; `grep -i 'BiomeLayoutTuner\|biome solver' OUT/srv/logs/latest.log`
 @pass the solver summary names `nullscape:shadowlands` with a modeled End share near 14 % (aim about 16 % of the surface); no solver note for it, `crystal_peaks` still 3 and `void_barrens` 2 (3.95 % / 5.41 % in the old samples); no ERROR from the tuner
@@ -45,7 +45,7 @@ shell cd $INST && python3 -c "import json,re; s=open('kubejs/generation_scripts/
 shell grep -aiE 'BiomeLayoutTuner' logs/latest.log | cut -c1-300 | head -5; true
 bootreject (?i)(BiomeLayoutTuner|biome solver).*ERROR
 look rows/<ID>.shell.txt: the stats the tuner wrote back to biome_config.json: nullscape:shadowlands multiplier 0.75 and result_pct near 14 (aim about 16 % of the surface), crystal_peaks multiplier 3 and void_barrens 2 (the tuner logs nothing)
-## SQ-WGE-01b (A1)
+## SQ-WGE-01b | (A1)
 @phase long
 @group B
 @commands `execute in minecraft:the_end run locate biome nullscape:shadowlands` from 0 0 and after `tp` to 3000 0, 0 3000 and -3000 -3000 (outer islands start near 1000); then the 20,000-point End sample used in SQ-WG30-E03 (`tools/scratch_query/zq_probe.js` End climate dump)
@@ -80,7 +80,7 @@ count The nearest nullscape:shadowlands is at .*\((\d{1,3}|1\d\d\d|2[0-4]\d\d) b
 count The nearest nullscape:(crystal_peaks|void_barrens) is at == 2
 reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
 look the 20,000-point End share sample (shadowlands 12 to 20 %, old 10.7 %) has no /cdevtest verb (zq_probe.js End climate dump retired): judge it from SQ-WG30-E03's sampler when that row runs, or leave it to the owner
-## SQ-WGE-02a (A2)
+## SQ-WGE-02a | (A2)
 @group B
 @commands `qrun.py toml` read of `[worldgen.locate] searchTimeoutSeconds`; delete that toml line and reboot once (or read the spec default via `/zcfg`)
 @pass toml shows 120; with the line removed Forge writes 120 back (CEConfig default)
@@ -89,7 +89,7 @@ look the 20,000-point End share sample (shadowlands 12 to 20 %, old 10.7 %) has 
 shell grep -nE '^\s*searchTimeoutSeconds' config/creativeworldgen-common.toml; grep -qE '^\s*searchTimeoutSeconds = 120' config/creativeworldgen-common.toml
 shell grep -n 'searchTimeoutSeconds' $INST/development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/*Config*.java $INST/development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/*/*Config*.java 2>/dev/null | head -4; true
 look the spec default in the source line is 120 (the delete-and-reboot half needs its own boot: optional)
-## SQ-WGE-02b (A2)
+## SQ-WGE-02b | (A2)
 @group B
 @commands SQ-WG30-C05 at 120: `/locate structure creativeworldgen:meta/fortified_camps` from 0 0 and from 2448 -624, `meta/fortified_ruins` from 0 0
 @pass each answers, or ends with exactly one `[locate] ... timed out after 120 s` line; previous answers were 1 to 5 s (1823 / 3019 / 2608 blocks), so none should time out; server keeps ticking
@@ -108,7 +108,7 @@ reject timed out after 300 s
 count \[locate\].*timed out after 120 s <= 1
 reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
 look any timeout line names 120 s (300 = toml not updated); previous answers were 1 to 5 s
-## SQ-WGE-02c (A2)
+## SQ-WGE-02c | (A2)
 @group B
 @commands set `searchTimeoutSeconds = 5` in the scratch toml, reboot, `/locate structure minecraft:mansion` from 0 0 (rare, long), then `/locate structure creativeworldgen:meta/fortified_ruins`; restore 120
 @pass the mansion search ends as not found with a `[locate] ... timed out after 5 s` line and its counters; the tick time stays under 100 ms during it; fortified ruins either answers or times out the same way; thread free for the next search
@@ -128,7 +128,7 @@ edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-co
 restart
 look the mansion search ended as not found with the [locate] timed out after 5 s line and its counters; fortified ruins either answered or timed out the same way (a timeout line again is fine); no lag line during the search
 
-## SQ-WGE-03a (A3)
+## SQ-WGE-03a | (A3)
 @group B
 @commands `python3 -c` over `structure_tags.json`: `eugene:undead_castle` in `land/plains` and `land/taiga`, not in `land/highlands`; boot; `grep -i 'earth.fill.*override\|undead_castle' OUT/srv/logs/latest.log`
 @pass tag lists as stated; the override line reads `eugene:undead_castle` water 24, air 800, mound 400
@@ -137,14 +137,14 @@ look the mansion search ended as not found with the [locate] timed out after 5 s
 shell cd $INST && python3 -c "import json; t=json.load(open('kubejs/generation_scripts/worldgen/structure_tags.json')); s=json.dumps(t); import re; [print(k, 'eugene:undead_castle' in json.dumps(v)) for k,v in t['tags'].items() if re.search(r'land/(plains|taiga|highlands)', k)]"
 shell grep -n 'undead_castle' config/creativeworldgen-common.toml
 look rows/<ID>.shell.txt: undead_castle True for land/plains and land/taiga, False for land/highlands; the toml overrides line reads eugene:undead_castle=24,800,400 (water 24, air 800, mound 400; the mod logs no override line at boot)
-## SQ-WGE-03b (A3)
+## SQ-WGE-03b | (A3)
 @group B
 @commands SQ-EF-06 again, two r 400 squares (plains/taiga and highlands, `/locate biome terralith:alpine_highlands`); `/cwglocate census 96 <x> <z>` for `eugene:undead_castle` over 4 centres; `grep 'eugene:undead_castle'` earth-fill log lines (`log = ALL`)
 @pass no castle starts in a highlands biome (`getNoiseBiome` probe per start); every plains/taiga castle that the old limit canceled with 562 to 708 over air is now kept (log shows kept, air value, limit 800); castle count in the census about the same as before per area (fits no longer include highlands, so a drop in highland-adjacent area is expected, not a fail); `tp` to one kept castle on a slope: no earth over more than 6 blocks of air (ST-240)
 @fails cancels still logged with air over 800: the beard sees terrain far below, raise the limit and note the measured value; castles in highlands: groups not regenerated, `structure_group_estimates.md` castle row should read spacing 100
 @superseded covered by SQ-EFB-14 (castle biome, air gaps) and SQ-EF-06 (slopes)
 
-## SQ-WGE-04a (A4)
+## SQ-WGE-04a | (A4)
 @group B
 @commands `python3 tools/gen_structure_groups.py --check`; in `structure_groups.json` the 8 weights are acacia 30, birch 24, cherry 51, desert 3, end 3, jungle 30, mangrove 15, oak 15 and `frequency` unchanged
 @pass all 8 `tuned` strings end `weight x3 by hand (user, 2026-11-01)`; no value reverted; the estimates table lists acacia 115, birch 169, cherry 137, desert 355, jungle 91, mangrove 765, oak 190, end 232 chunks per start
@@ -154,7 +154,7 @@ shell cd $INST && python3 tools/gen_structure_groups.py --check 2>&1 | tail -8
 shell cd $INST && python3 -c "import json; g=json.dumps(json.load(open('kubejs/generation_scripts/worldgen/structure_groups.json'))); print(g.count('weight x3 by hand (user, 2026-11-01)'))"
 shell cd $INST && grep -nE '(acacia|birch|cherry|desert|end|jungle|mangrove|oak_wood)_pillager_tower' kubejs/generation_scripts/worldgen/structure_group_estimates.md | head -10
 look rows/<ID>.shell.txt: 8 `weight x3 by hand` strings; weights acacia 30, birch 24, cherry 51, desert 3, end 3, jungle 30, mangrove 15, oak 15; estimates acacia 115, birch 169, cherry 137, desert 355, jungle 91, mangrove 765, oak 190, end 232 chunks per start
-## SQ-WGE-04b (A4)
+## SQ-WGE-04b | (A4)
 @phase long
 @group B, seed 8675309
 @commands `/cwglocate census 128 0 0` and `... 4000 4000` with `mysticrift_pillagers_towers_aris:*_pillager_tower` rows; compare with the pre-change census in `structure_group_estimates.md` (192 / 288 / 230 / 599 / 151 / 1304 / 242 chunks per start)
@@ -170,7 +170,7 @@ shell cp kubejs/exported/worldgen/locate_census.json ../wge04b_census_4000.json;
 reject census done \(stopped\)
 reject \d+ false negatives \(prediction bug
 look tower rows in both census files against structure_group_estimates.md (192 / 288 / 230 / 599 / 151 / 1304 / 242 chunks per start): acacia, birch, cherry, jungle, oak, desert 1.3 to 2.2 times as common; end and mangrove within 15 %; camps, vehicles, statues not down more than 15 %
-## SQ-WGE-05a (A5)
+## SQ-WGE-05a | (A5)
 @group B, fresh world
 @commands `grep -n 'frequency\|forceSpawnInVillages' OUT/srv/config/waystones-common.toml`; `/locate structure` has no waystone entry, so use `/cwglocate census 128 0 0` or a block probe over 40,000 chunks counting `waystones:*waystone*` blocks outside villages (`zq_probe.js`)
 @pass toml frequency 60 and forceSpawnInVillages true; lone waystones about 1 per 60 chunks of free land (was 25: about 5.8 times fewer in count), deserts no longer the densest area
@@ -260,7 +260,7 @@ shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').re
 > forceload remove -128 -128 127 127
 reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
 look toml frequency 60 and forceSpawnInVillages true; the shell's summed count over 256 chunks (village ones included: the `on` list shows what each stands on) is about 4 or fewer lone waystones (1 per 60 chunks; was 1 per 25); deserts no longer densest
-## SQ-WGE-05b (A5)
+## SQ-WGE-05b | (A5)
 @phase long
 @group B
 @commands find 10 villages (`/locate structure minecraft:village_plains` and the other four kinds), `tp` to each, look for a waystone within 20 blocks of the village centre (probe: nearest `waystones:` block entity)
@@ -376,7 +376,7 @@ look few or no waystone blocks have lava beside them
 reject waystones.*(Exception|error)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-WGE-06a (B1)
+## SQ-WGE-06a | (B1)
 @group A
 @commands boot with the new `pool_config.json`; `grep -i 'piece order changed\|changed this edited piece\|PoolTuner' OUT/srv/logs/latest.log`; read `pool_tag_report.md` "Retuned pools"
 @pass no `piece order changed` warning in the report (no duplicate is edited); the retuned pools equal the instance report's (13 on 2026-12-02: the pillager outpost features, the village houses and streets, two PneumaticCraft pools)
@@ -389,14 +389,14 @@ shell grep -aiE 'piece order changed|changed this edited piece|PoolTuner' logs/l
 shell awk '/Retuned pools/,0' kubejs/generation_scripts/worldgen/pool_tag_report.md | head -30; test -s kubejs/generation_scripts/worldgen/pool_tag_report.md
 shell if grep -i "piece order changed" kubejs/generation_scripts/worldgen/pool_tag_report.md; then exit 1; fi; echo "no order warning"
 shell f=kubejs/generation_scripts/worldgen/pool_tag_report.md; r() { awk '/^## /{p=0} /^## Retuned/{p=1} p&&/^### /' "$1" | sort; }; diff <(r "$f") <(r "$INST/$f") && test "$(r "$f" | wc -l)" -gt 0 && echo "retuned pools: $(r "$f" | wc -l), same as the instance"
-## SQ-WGE-06b (B1)
+## SQ-WGE-06b | (B1)
 @group A
 @commands compare effective weights in `pool_tag_report.md` / `pool_config.json` for `subterrestrial:cabin/deepslate/base`, `betterfortresses:bridge` (pillars 10 / 15 / 20 in that order), `nullscape:dragon_skeleton`, `unwrecked_ships:ship/sails`, `villagesandpillages:village_witch/road_and_house` against `original`
 @pass every `#2` / `#3` duplicate has `current == original` and plays that weight; sample 300 generations of the bridge pool with a probe: proportions match 10 : 15 : 20 within sampling error
 @fails pieces still permuted: pool_config.json not reset, or `canonicalOrder` reordered after the merge
 @superseded the stored weights are checked by SQ-WGE-06a and -06c; picking by weight is vanilla
 
-## SQ-WGE-06c (B1)
+## SQ-WGE-06c | (B1)
 @group A
 @commands edit one duplicate by hand (`current` of a `#2` piece, say 7), reboot; then change nothing and reboot again
 @pass first reboot keeps 7 with no warning (original unchanged); to force reorder, set its stored `original` to a different number and reboot: a `piece order changed under an edited duplicate` warning appears in `pool_tag_report.md` (the log has only a count), value kept at 7
@@ -416,7 +416,7 @@ edit cp -f "$INST/kubejs/generation_scripts/worldgen/pool_config.json" kubejs/ge
 restart
 shell if grep "piece order changed under an edited duplicate" kubejs/generation_scripts/worldgen/pool_tag_report.md; then exit 1; fi; echo "no order warning"
 
-## SQ-WGE-06d (B1)
+## SQ-WGE-06d | (B1)
 @group B
 @commands ST-191: boot a normal world, `/locate structure minecraft:village_plains` and note 3 village coordinates plus a pillager outpost; stop, boot again with the same world and seed, repeat; then generate a fresh area (`/cdevplace` or `forceload`) and compare the first 5 village layouts (piece list) across two restarts
 @pass same coordinates and same layouts across restarts (canonical order is on); no `Element ... is not valid` errors on save
@@ -442,13 +442,13 @@ shell test "{VA1} {VA3}" = "{VB1} {VB3}" && test "{OA1} {OA3}" = "{OB1} {OB3}" &
 reject Element .* is not valid
 look the first five village layouts (piece lists) of a fresh area match across two restarts of the same seed (canonicalOrder on); not automated
 
-## CQ-WGE-07a (B5)
+## CQ-WGE-07a | (B5)
 @group client
 @commands WE-25: Cool Rain 1.0.2 and Serene Seasons loaded; `grep -i 'CoolRainSeasonMixin\|coolrain' logs/latest.log` after the title screen
 @pass no mixin error or `InvalidInjectionException`; the INFO line `[creativecalendar] Cool Rain's rain sounds follow the season (handler$...$tickRain)`, no `[creativecalendar]` Cool Rain WARN
 @fails WARN "handler not found": handler name format or priority 1500 (postApply ran before Cool Rain merged); WARN "changed": Cool Rain's calls differ, `javap` its `RainMixin`
 @superseded hand check in feature_writeup/testing/user_checks.md
-## CQ-WGE-07b (B5)
+## CQ-WGE-07b | (B5)
 @group client
 @commands `/weather rain`; stand in a desert for 60 s, in a plains biome in winter (`/time` forward to Winter Day 1 with the Calendar commands), in a plains biome in spring, and in a warm river in a desert
 @pass no rain splash sounds in the desert or in winter snow (snow is quiet), splash sounds in spring plains; the warm river in a desert is dry (arid rule); each result agrees with the Season HUD word
@@ -467,14 +467,14 @@ bootreject Mixin apply failed|CoolRain.*(Error|Exception)
 do {"assert_screen": "none"}
 do {"player_pos": true, "expect": "dim minecraft:overworld"}
 
-## SQ-WGE-08 (all)
+## SQ-WGE-08 | (all)
 @group B
 @commands full-boot regression: `grep -c 'ERROR' latest.log`, `grep -i 'mixin\|Exception' latest.log | head`, tick time of the first 5 min with the perf session
 @pass no new ERROR lines against the last clean boot; boot time within 10 % of SQ-WG30; the changelog World Generation bullets (9) each match a row above
 @fails an unrelated error: check `git stash` against the last clean jars before blaming this plan
 @superseded run-level comparison with the last clean boot, not a row
 
-## SQ-WGE-00b (step 3 to 5, all)
+## SQ-WGE-00b | (step 3 to 5, all)
 @group none, offline
 @commands `python3 tools/gen_nether_swaps.py`; `python3 tools/check_worldgen_json.py`; `python3 tools/gen_structure_groups.py --check`; `python3 tools/check_moobloom_data.py`; `node --check` on `end_divers.js`
 @pass 1514 swaps in 117 templates (1407 before C3); 0 worldgen problems; groups check lists `creativeworldgen:meta/waystone_ruins` in `ruins` at weight 1 and no new warning; moobloom check OK with 38 spawn rules; script parses
@@ -488,7 +488,7 @@ shell cd $INST && python3 -I -c "import json;e=json.load(open('kubejs/generation
 shell cd $INST && python3 tools/check_moobloom_data.py 2>&1 | tail -6
 shell cd $INST && node --check kubejs/data/creativeworldgen/kubejs/mobs/end_divers.js && echo END_DIVERS_PARSES
 look rows/<ID>.shell.txt: 1514 swaps in 117 templates (more is fine when later rules were added; fewer = a rule's `to` id or KEEP property); 0 worldgen problems; `creativeworldgen:meta/waystone_ruins` in `ruins` at weight 1, no new warning; moobloom check OK with 38 spawn rules; END_DIVERS_PARSES
-## SQ-WGE-09 (A7)
+## SQ-WGE-09 | (A7)
 @family server/nether/worldgen
 @phase long
 @group B, plus the Nether
@@ -522,7 +522,7 @@ count Could not find a structure of type "?philipsruins: >= 4
 expect The nearest creativeworldgen:meta/ruin_cluster is at
 reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
 look the Overworld locates come first: their 4 lines must be the not-found ones (order in rows/<ID>.log); Nether biomes and y and the soul fire inside are SQ-PSW-02's checks (same steps there with biome readback)
-## SQ-WGE-10 (C3)
+## SQ-WGE-10 | (C3)
 @group A
 @commands The 7 templates of nether_swaps.md rules 26 to 32 placed in the air, their wood parts counted offline
 @pass no crimson or warped part; mangrove trapdoors, buttons and slabs and dark oak plates, trapdoors, stairs and stripped wood in their place
@@ -545,7 +545,7 @@ shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^minecraft
 shell python3 -I -c "import json,sys; c=json.load(open('wge10.json'))['by_id']; print('WGE-10', c); sys.exit(0 if not any('crimson' in k or 'warped' in k for k in c) and all(c.get('minecraft:'+k,0)>0 for k in 'mangrove_trapdoor mangrove_button mangrove_slab dark_oak_pressure_plate dark_oak_trapdoor dark_oak_stairs stripped_dark_oak_wood'.split()) else 1)"
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-WGE-11 (C4, C5)
+## SQ-WGE-11 | (C4, C5)
 @phase long
 @group B, seed 8675309
 @commands `[worldgen.meta_structures] log = true`; `/cwglocate census 128 0 0` and `... 4000 4000` counting `meta/pillager_camp_ruin`, `pillager_camp_ruins`, `pillager_great_tower_siege`, `meteor_shower`; compare with the SQ-META31 census
@@ -565,7 +565,7 @@ reject census done \(stopped\)
 waitlog Saved the game 300
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/meta_shares.py "$L" --id 'pillager_camp_ruin|great_tower|meteor_shower' --share pillager_camp_ruin=0.25 --share pillager_camp_ruins=0.25 --share pillager_great_tower_siege=0.3 --share meteor_shower=0.33 --was pillager_camp_ruin=0.15 --was pillager_camp_ruins=0.15 --was pillager_great_tower_siege=0.5 --was meteor_shower=0.5
 look the "decides" lines (row shell output): which of the three shares the sample proves; a share with no such line is proven by the table value and the 0 wrong starts only. Plain camp, great tower and meteorite counts within 15 % of the SQ-META31 census (needs a census from before the share change)
-## SQ-WGE-12 (B2)
+## SQ-WGE-12 | (B2)
 @group B
 @commands Meta log on; a meteorite desert pyramid placed on dry desert by the YUNG desert temple nearest -864 -1376 (three spots)
 @pass the log line has `punch r ... column ...`; no rebuild error. The look is in user_checks.md
@@ -740,7 +740,7 @@ reject \[meteorites\] could not move
 look about 40 % surface, 30 % underground, 30 % in the air (16 to 96 blocks up)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-WGE-14 (A6)
+## SQ-WGE-14 | (A6)
 @phase long
 @group B
 @commands `/locate structure creativeworldgen:meta/waystone_ruins` 4 times (log on); tp to each; right-click the waystone
@@ -795,7 +795,7 @@ waitlog (The nearest creativeworldgen:meta/ruin_scatter is at|Could not find|tim
 expect The nearest creativeworldgen:meta/ruin_scatter is at
 reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
 look the `on` value of each count line (the waystone stands on ground blocks, not in a wall); 4 to 12 blocks from the ruin centre and the name screen need a client look
-## SQ-WGE-15 (B3, B4)
+## SQ-WGE-15 | (B3, B4)
 @group B
 @commands run SQ-PSM-02 and SQ-PSM-03 as written; for the tower siege also `kill @e[type=!player,distance=..128]` at the anchor first (the T&T tower places about 11 grunt pillagers and vindicators when it generates)
 @pass as in those rows: the lone birch tower resolves to box `large_towers`; each siege part prints the meta's box; evokers, illusioners or witches only on floors with block light 0
@@ -944,7 +944,7 @@ look End drop chances 0 for the three pieces; Overworld pillager ArmorItems all 
 > execute in minecraft:the_end run forceload remove 1488 -16 1519 15
 > forceload remove -8 -8 8 8
 
-## SQ-WGE-16 (N9)
+## SQ-WGE-16 | (N9)
 @group B
 @commands MB-97 and MB-99: `/locate biome terralith:skylands_spring`, `_summer`, `_autumn`, `_winter`; `/dumpspawns`, read each biome's cow entry and its moobloom rule
 @pass spring: no plain cows, the 7 spring variants in roughly equal numbers; summer: sunbloom / moobloom / oxeyebloom about even; autumn: moobloom / sunbloom / rosebloom about even; winter: plain cows (new) with goats and sheep
@@ -954,14 +954,14 @@ look End drop chances 0 for the three pieces; Overworld pillager ArmorItems all 
 > dumpspawns
 sleep 15
 shell python3 -I "$INST/tools/scratch_query/skylands_spawns.py" kubejs/exported/spawns.json kubejs/data/moremooblooms/moobloom_spawns/creativeengineering.json
-## CQ-WGE-17 (N11)
+## CQ-WGE-17 | (N11)
 @group client
 @commands `structures/testing #1`: in the owner's client world, the structure_tuning.md 8.0.11 items ST-27, ST-29, ST-43, ST-45, ST-62, ST-63, ST-64, ST-66, ST-68, ST-68 b, ST-70, ST-71, ST-73, ST-88, ST-89, ST-90, ST-10, ST-110, ST-111, ST-116, ST-122, ST-123, ST-126, ST-137, ST-138, ST-139, ST-146, ST-147, ST-151, ST-152, ST-155, ST-156, LO-09, LO-11 (each item's steps are in that writeup); `structures/testing #3`: create a Superflat world in single player (cheats on), fly 2 min, then hold Serene Seasons' season clock and SeasonHUD in view: `/time add 6000` four times, then `/ccaltime date set 1 early_summer 1 6:00 pm` (a sub-season change) and wait 1 min
 @pass each listed ST / LO item passes as written there; the Superflat world loads, generates and plays without errors in latest.log; the clock and SeasonHUD day move once per step and never run ahead then snap back; at the sub-season change the world re-tints once; no `SereneSeasonsClientClockMixin` apply error in latest.log
 @fails Superflat crash: worldgen classes reading the overworld noise settings; clock wrong: mixin target moved
 @superseded rerun list; each ST and LO item keeps its own step in structure_tuning.md section 8 and locate.md
 
-## CQ-WGE-18 (N7)
+## CQ-WGE-18 | (N7)
 @group client
 @commands `mobs/spawns #6`: swamp at night with Firefly Bush blocks nearby, F3 tick time and `/cdevperf` for 2 min; catch fireflies with a jar; leave a jar near a bush through a night
 @pass fireflies show around bushes at night; tick time not more than 1 ms above a swamp without bushes; a jar catches them; the jar near a bush fills at night
