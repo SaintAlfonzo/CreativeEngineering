@@ -243,3 +243,85 @@ scope. They come after this queue.
 - 2026-12-13 12:58 TODO row temperature #113 added (high): the UndeadClothes deadlock.
 - 2026-12-13 13:05 judge slice F (s128-s139, steps 129-140; 27 rows): PASS 11 (CSW-07, SQ-FBB-211, SQ-GFB-01/-02/-04, SQ-STC-01/-02, SQ-HRU-01, SQ-DW-03, SQ-SCAT-08, SQ-LOOT-09), product FAIL 0, BATCH-FAULT 12, not-run 4 (deadlock: CSW-36, CSW-43, SQ-EF-06, ST-240). CSW-36 is the step-129 deadlock trigger: server silent from 09:51:55, right after its 6286-block snowy_plains locate and far forceload; its rerun may hang again. Second header-form effect: the old `## ID (note)` header also made the drive read those rows' `@group B` as group A, so SQ-EFB-03/-04/-08/-21 and SQ-WGE-01b/-04b/-05b/-11/-14 ran on a flat world (s135, s136, planned before bd3b3e620): rerun only. BF-FIX: MS-30 (barrier roof passes skylight -> time set midnight before the covered read), MS-35 (@group A -> B; End locate needs the normal world, as ST-80), r1212L/MS.qb. Unfixed: CSW-22 (located lush_caves point stores terralith:cave/deep_caves; sampling needs a redesign). rerun2.txt 12 ids -> perf/runs/r1212L/rerun2.plan.json (5 steps), driven as r1212Lr2 after r1212Lr.
 - 2026-12-13 14:15 owner ruling: fix the deadlock by dressing after the chunks are generated. Done in UndeadClothes.java (join only marks and queues; level tick END dresses the queued mobs whose chunk is loaded; mark survives a save) plus the listener in CreativeElements.java; temperature #113 -> Testing. Built creativeelements-1.0.0.jar, not installed in mods/ (run rule). Test route: perf/runs/r1212L/jars_fix = the run's snapshot with only that jar swapped (SHA1.txt), OVERRIDEJARS list perf/runs/r1212L/override_jars_fix.txt. r1212Lr keeps the old snapshot and skips CSW-43, -61, -62, SQ-EF-06, ST-240 (its drive/skip.txt); those plus CSW-36 (trigger) run in r1212Lr2 on jars_fix. rerun2.txt 17 ids -> rerun2.plan.json 17 rows / 7 steps. check_all --fast --changed: my dated comment fixed; remaining FAILs are other sessions' (comment_dates in build_dragon_brew.py and test_frostbitten_assets.sh, iso_dates_docs and test_lines in todo.csv owner lines, test_perf_gen).
+- 2026-12-13 14:19 r1212Lr done 14:19 (21/21; CSW-43, -61, -62, SQ-EF-06, ST-240 skipped to r1212Lr2). RUNNER.md Run: r1212Lr2. r1212Lr2 started (unit r1212Lr2-drive, OVERRIDEJARS = override_jars_fix.txt), timer scratch-check-r1212Lr2.
+- 2026-12-13 14:22 r1212Lr2 start refused twice (14:19, 14:20): 'a game JVM is up'. The JVMs were another session's single-file perf parses (java PerfParse.java ..., seconds each, cwd instance root), not games. Tool fix: tools/scratch_query/game_jvms.sh skips single-file source launches (java X.java). Third start: unit r1212Lr2-drive3.
+- 2026-12-13 14:28 judge r1212Lr (21 steps, 23 rows): PASS 15 (SQ-STC-01/-02, SQ-OXD-06/-13, FBB-07, SQ-CSW-211/-212, SQ-ELB-48, SQ-WGE-10, SQ-IP-19, SQ-PS15-27, SQ-VP-02, SQ-RFX-28, SQ-IP-16, SQ-WGE-13), FAIL 1 (SQ-WGE-00: configs_edited/root_config/creativeworldgen-common.toml lacks the 58-line [worldgen.snow_drifts] section the jar now writes; stale backup, conventions #40, biomes #18/#19), OWNER 1 (SQ-WGE-06d piece lists), BATCH-FAULT 6 deferred after one in-run fix each: SQ-PS15B-11 (probe works now; bare-feet pass-through -0.094 and y -59.75 vs LOOK -0.343 / -60.0: stale numbers after the snow-walk commits or a regression), SQ-DDP-08 (plate not picked up yet at the inventory read; product looks fine), BR-107 (fill over the 32768 limit; 0 cows at radius 3), SQ-EFB-14 (no lines after the capture; commands not delivered?), SQ-WGE-12 (capture D unset though the locate line is in the log; qrun capture after restart+waitlog), CSW-54 (elementstemp reply printed before the waitlog started).
+
+## 6. Hand-over (B6)
+
+Written 2026-12-13 at the owner's wrap-up call. Drives: rehearsals r1212Lreh (47 steps) and r1212Lreh2 (6), main drive r1212L (140 steps, 2026-12-13 00:15 to 12:55), rerun r1212Lr (21 steps, done 14:19). Rerun r1212Lr2 (17 rows, deadlock fix check on the fixed Creative Elements jar) was still running at hand-over: its results are in 6.7 when it ends. Client block dropped by the owner (2026-12-13); no client or shot rows ran.
+
+### 6.1 Counts (latest verdict per row, 410 rows)
+
+| Verdict | Rows |
+|---|---|
+| PASS | 341 |
+| Product FAIL | 27 (24 FAIL, plus BR-108, CR-119, CWG-13 whose verdict file reads HARNESS because the shell exits 1 but whose LOOK is FAIL) |
+| HARNESS (tooling) | 3: BR-99, BR-100, SRM-05 (blockrunner #33) |
+| OWNER | 7: BR-103, BR-104 (need a client), CWG-12, SQ-FGD-12, SQ-NSM-08, SQ-WGE-06d, SRM-26 |
+| LOOK left | 1: SQ-MG-20 (owner JEI check) |
+| BATCH-FAULT, in r1212Lr2 | 11: MS-30, MS-35, SQ-EFB-03, -04, -08, -21, SQ-WGE-01b, -04b, -05b, -11, -14 |
+| BATCH-FAULT, deferred | 16 (6.3) |
+| Not run (deadlock), in r1212Lr2 | 4 + 2: CSW-36, CSW-43, SQ-EF-06, ST-240, CSW-61, CSW-62 |
+
+### 6.2 Product FAILs (one line each; rows in todo.csv after the write-back)
+
+- Server deadlock, UndeadClothes.onJoin reads the biome during chunk promotion (three hangs: steps 129, 138, 140). Fixed this session by owner ruling (dressing moved to the level tick), temperature #113, commit 41f7027a0; jar built, not installed; check in r1212Lr2.
+- CMP-54, CMP-55: risen strays spawn dressed (mob-clothes commits 2f6e03373 / 5ced90550).
+- FBB-05: husk and drowned no longer convert in powder snow (passed 2026-12-11; suspect the same clothing as freeze-immune armor).
+- SQ-MELT-06: a sconce no longer melts snow 4 blocks away (passed 2026-12-02).
+- SQ-MELT-12: blue ice next to Nether lava never melts (randomtick changed=0).
+- SQ-AL-16: keg overflow and resume regression (suspect KegBlockEntity.java, e364c6f30). SQ-AL-20: compressor keg (rerun with a longer wait suggested).
+- PL-13: stew taken from a placed food with a full inventory is lost, no item drops (PlacedFoodPickup.java giveItemToPlayer).
+- CSW-56: villagers wear helmets; the pass says none.
+- SQ-FGD-13: only morel mushroom colonies generate, 3 in 8640 chunks.
+- SQ-WCD-01, SQ-W3D-13: rubber_tree_placement in 23 biomes; W3D-13 also 29 vs 27 drop pools.
+- SQ-RPI-110: Lava Walker bot stands on the pool floor.
+- SQ-HTD-05: ghast tentacles (close to hostile-delight #9).
+- SQ-INV-02: `[stack_sizes] no item_dict key for: hanging_sign_rose` after the rose-wood cut.
+- BR-108: zombie stays at the bottom of a powder-snow hole (blockrunner #36).
+- SQ-WGE-00: configs_edited/root_config/creativeworldgen-common.toml lacks the [worldgen.snow_drifts] section the jar writes (stale backup).
+- Known, already in open rows: CSW-04, CSW-40, CSW-67 (Hearth lit=false, mod-integration #127), CSW-55 (temperature #110), MS-28 (mob-spawns #1), SQ-NE-01, SQ-NE-08 (incubation-nests #1), SQ-ELB-32 (electrified-blocks #15), CR-119 (wild-crops #19), CWG-13 (biomes #23).
+
+### 6.3 Deferred, and why
+
+- Blockcut group PF-43, PF-44, PF-123, PF-124: needs the pruned Workspace copy on the old installed Creative Common (NOSWAP), a hand run as in perf/runs/r1211w2/bc_run2.txt.
+- SQ-NP-01: a fake player cannot cross a portal.
+- Second fault after one in-run fix (run default 11), cause in the run notes: BR-107, CSW-54, SQ-DDP-08, SQ-EFB-14, SQ-PS15B-11, SQ-WGE-12.
+- Not simple: CSW-15 (chameleon not found after summon), CSW-22 (located lush_caves point stores a terralith cave biome; sampling redesign), FBB-06 (stale: the icicle is now Immersive Weathering's, +2.5 damage, 8 uses), SQ-PS15B-10 (Frostbitten present with powderSnow off; possible product bug), SQ-TER-04 (ruin cluster has no room for satellites at that spot).
+
+### 6.4 Steps left for the owner
+
+- Client and shot rows: none ran (owner ruling). client_ids.txt (92) plus new_rows.client.txt stay open for a later run; BR-103, BR-104 need a client.
+- Jar not in mods/: creativeelements-1.0.0.jar with the deadlock fix (built from 41f7027a0, copy in perf/runs/r1212L/jars_fix/). `python3 tools/jarstamp.py pending` lists it. Install with `./gradlew :creativeElements:installToMods`.
+- In-game test IDs for the fix: CSW-43, SQ-EF-06, ST-240 (any new-chunk exploration with undead; the server must not freeze).
+
+### 6.5 Questions held back (behavior and feature decisions)
+
+1. FBB-06: rewrite the row on the pack icicle values (+2.5 attack damage, 8 uses)?
+2. BR-108: is the 100-tick bound right given the 0.25x powder-snow walk (blockrunner #27)? The stuck zombie is a product signal either way.
+3. BR-107, BR-108 pass text (freeze damage, 100-tick guess) and PL-13 (writeup says hamburgers, row now uses cabbage rolls): confirm.
+4. SQ-PS15B-11: are bare-feet pass-through -0.094 and y -59.75 for 5 layers correct now (expected -0.343 / -60.0)?
+5. SQ-NSM-08: level.dat holds 657 `creativeengineering:` refs (573 ids), the pass says 0. Saved registry ids Forge keeps: should the pass be 0?
+6. CWG-12: drift shares 0.64 to 0.69 against 1 in 8 to 1 in 12; SQ-FGD-12: mushroom_fields huge forms on 22 percent of land chunks; SQ-WGE-13: meteorite split 20/53/27 against about 40/30/30: acceptable?
+7. MS-31: 8 of 10 outposts have allays against an expected 4 to 5.
+8. SQ-NP-03: Flint and Terrasteel on an End frame makes no portal: intended?
+9. SQ-FO-01: 352 canned sources against 358.
+10. SQ-CP-05: salmon and cod half moot after CP-31; SQ-OXD-08: no self-ticking target exists; SQ-BBQ-16: Strength amplifier not proven; SQ-BREED-03: control hive bees recorded the carrot, passed loosely.
+11. Stale @pass bounds in SQ-CMG-01 and SQ-LE-00; SRM-26 and SQ-SCAT-06 do not read what their pass names.
+12. SQ-WGE-00: refresh configs_edited/root_config/creativeworldgen-common.toml from the current config?
+13. CSW-36 locate stays at 6286 blocks (it found the deadlock), and CSW-22: drop the lush and dripstone reads, or sample differently?
+14. SQ-MG-20 (JEI "chimpanzee") and SQ-WGE-06d (piece lists after restart): owner looks.
+
+### 6.6 Refused commands, tooling notes
+
+- No command was refused by the permission mode.
+- Tool fixes this run: qrerun.py (a superseded copy no longer hides the live row), zpth_probe.js (class package creativecompat -> creativeelements), game_jvms.sh (single-file `java X.java` launches are no games).
+- Tooling follow-ups (TODO rows in the write-back): qrun should accept `## ID (note)` headers or qrowlint flag them (the form skipped 9 rows and put 9 on the wrong world group); qrehearse drops a row's `@needs` setup row; qlatest planned superseded rows; check_all comment_dates FAIL in two other sessions' files.
+- Creative Compat's SquidsAndWhales.java also reads the world from EntityJoinLevelEvent: check it for the same deadlock.
+- Disk: by-hand cleanup at 10:07 (9.5 -> 15 GB, perf/runs/r1212L/cleanup_2026-12-13.txt).
+
+### 6.7 r1212Lr2 (deadlock fix check)
+
+Pending at hand-over.
+- 2026-12-13 14:36 r1212Lr2 step 1 on the fixed jar: CSW-36 passed the 6286-block snowy_plains locate and far forceload (14:28:38) where the old jar froze, finished at 14:35, server still logging; CSW-43 running. Hand-over section 6 written (owner wrap-up call); TODO write-back delegated to a doc-pass agent.

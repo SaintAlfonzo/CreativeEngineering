@@ -1352,6 +1352,9 @@ sleep 2
 # BF-FIX r1130pub 2026-11-30: the consumer was Supplementaries placeable sticks ([tweaks.placeable_sticks] sticks =
 # true): the r1130pub world holds supplementaries:stick on top of each used ice block. Probe item is now flint (not
 # placeable); the fake-player diagnostic is dropped
+# BF-FIX r1212L 2026-12-13: the ice read state water[level=0] (melted before its use, Immersive Weathering's ice growth
+# on random ticks, melting.md 6), so random ticks are frozen for the probe and restored after it (as SQ-PS15-27b)
+> gamerule randomTickSpeed 0
 > pbot inv ps27 clear
 > setblock 402 -61 892 minecraft:ice
 > setblock 404 -61 892 minecraft:stone
@@ -1360,6 +1363,7 @@ sleep 2
 > cdevtest use 402 -61 892 as=ps27 face=up
 > pbot inv ps27 set 0 minecraft:flint 1
 > cdevtest use 404 -61 892 as=ps27 face=up
+> gamerule randomTickSpeed 3
 > pbot remove ps27
 expect Value of attribute Armor for entity ps27 is 9\.0$
 expect Value of attribute Armor for entity ps27 is 21\.0$

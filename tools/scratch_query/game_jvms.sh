@@ -7,6 +7,8 @@
 for p in $(pgrep -x java); do
   [ -r /proc/$p/cmdline ] || continue
   tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | grep -qiE 'gradle|kotlin-daemon|ATLauncher\.jar|(-cp|-classpath) ([^ ]*:)?/tmp/tmp' && continue
+  # a single-file source launch (`java PerfParse.java ...`, another session's perf parse) is no game either (r1212L)
+  tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | grep -qE '^[^ ]*java( -[^ ]+)* [^ -][^ ]*\.java( |$)' && continue
   [ -d /proc/$p ] || continue
   echo "$p $(readlink /proc/$p/cwd)"
 done

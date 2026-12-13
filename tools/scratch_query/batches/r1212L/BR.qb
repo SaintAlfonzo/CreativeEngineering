@@ -42,9 +42,9 @@ sleep 2
 > summon minecraft:cow 17014.5 18 15006.5
 > summon minecraft:cow 17024.5 -48 15006.5
 sleep 9
-> cdevtest entities 17004.5 -55 15006.5 3 type=minecraft:cow
-> cdevtest entities 17014.5 -56 15006.5 3 type=minecraft:cow
-> cdevtest entities 17024.5 -59 15006.5 3 type=minecraft:cow
+> cdevtest entities 17004 -55 15006 3 type=minecraft:cow
+> cdevtest entities 17014 -56 15006 3 type=minecraft:cow
+> cdevtest entities 17024 -59 15006 3 type=minecraft:cow
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'verb=entities type=minecraft:cow uuid=\\S+ x=(17[0-9.]+) y=(-?[0-9.]+) z=\\S+ health=([0-9.]+) max=([0-9.]+)', L)[-3:]; c={('a' if float(x)<17010 else 'b' if float(x)<17020 else 'c'): (float(y), float(h), float(m)) for x,y,h,m in R}; print('BR-107 cows', c); want={'a': -55.0, 'b': -56.0, 'c': -59.0}; ok=len(c)==3 and all(abs(c[k][0]-want[k])<0.06 and c[k][1]>=c[k][2]-0.5 for k in want); sys.exit(0 if ok else 1)"
 > pbot spawn b107b 17014.5 -51 15010.5 minecraft:overworld survival
 sleep 5

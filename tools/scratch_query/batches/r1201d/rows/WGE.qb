@@ -734,7 +734,7 @@ waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incor
 > forceload remove 6224 6224 6416 6416
 > save-all flush
 waitlog Saved the game 300
-shell python3 -I $INST/tools/scratch_query/meteor_heights.py "$(sed -n 's/^level-name=//p' server.properties)" --box 5500 5500 6500 6500 | tee wge13.txt | tail -30; awk '/^meteorite /{n++; k[$NF]++} END{exit !(n>=6&&k["surface"]&&k["underground"]&&k["air"])}' wge13.txt
+shell python3 -I $INST/tools/scratch_query/meteor_heights.py "$(sed -n 's/^level-name=//p' server.properties)" --box 5500 5500 6500 6500 | tee wge13.txt | tail -30; awk '/^meteorite /{n++; k[$(NF-2)]++} END{exit !(n>=6&&k["surface"]&&k["underground"]&&k["air"])}' wge13.txt
 expect Generated structure
 reject \[meteorites\] could not move
 look about 40 % surface, 30 % underground, 30 % in the air (16 to 96 blocks up)

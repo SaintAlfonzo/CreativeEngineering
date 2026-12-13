@@ -343,10 +343,10 @@ expect verb=makes id=\S+ result=frostbittenbackport:snow_brick_stairs\*4 seriali
 expect verb=makes id=\S+ result=frostbittenbackport:snow_brick_wall\*6 serializer=minecraft:crafting_shaped
 expect verb=makes id=\S+ result=frostbittenbackport:packed_ice_bricks\*4 serializer=minecraft:crafting_shaped
 expect verb=makes id=\S+ result=frostbittenbackport:packed_ice_bricks\*1 serializer=minecraft:stonecutting
-expect verb=makes id=\S+_from_packed_ice result=frostbittenbackport:packed_ice_brick_slab\*2 serializer=minecraft:stonecutting
-expect verb=makes id=\S+_from_packed_ice result=frostbittenbackport:packed_ice_brick_stairs\*1 serializer=minecraft:stonecutting
-expect verb=makes id=\S+_from_packed_ice result=frostbittenbackport:packed_ice_brick_wall\*1 serializer=minecraft:stonecutting
-expect verb=makes id=\S+_from_packed_ice result=frostbittenbackport:chiseled_packed_ice\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+_from_packed_ice(_stonecutting)? result=frostbittenbackport:packed_ice_brick_slab\*2 serializer=minecraft:stonecutting
+expect verb=makes id=\S+_from_packed_ice(_stonecutting)? result=frostbittenbackport:packed_ice_brick_stairs\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+_from_packed_ice(_stonecutting)? result=frostbittenbackport:packed_ice_brick_wall\*1 serializer=minecraft:stonecutting
+expect verb=makes id=\S+_from_packed_ice(_stonecutting)? result=frostbittenbackport:chiseled_packed_ice\*1 serializer=minecraft:stonecutting
 > cdevtest tagsof frostbittenbackport:snow_bricks
 > cdevtest tagsof frostbittenbackport:packed_ice_bricks
 expect verb=tagsof id=frostbittenbackport:snow_bricks block_tags=\S*minecraft:mineable/shovel

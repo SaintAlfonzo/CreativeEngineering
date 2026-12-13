@@ -2307,6 +2307,8 @@ capture FP The nearest minecraft:frozen_peaks is at \[(-?\d+), (~|-?\d+), (-?\d+
 > forceload add {FP1-8} {FP3-8} {FP1+8} {FP3+8}
 sleep 3
 > elementstemp {FP1} 200 {FP3}
+# r1212L judge (BF-FIX): the capture ran before the async elementstemp reply reached the log (FS unset, every FS fill skipped): wait for the line
+waitlog surface y-?\d+, underground below 30
 capture FS surface y(-?\d+), underground below
 > fill {TX-6} 120 {TZ-6} {TX+6} 120 {TZ+6} minecraft:stone
 > fill {TX-6} 121 {TZ-6} {TX+6} 124 {TZ+6} minecraft:air

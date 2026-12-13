@@ -186,7 +186,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 ## MS-35 | End tower garrison: the End tower's spawn box answers with its pool, and the illagers it spawns all wear the diving gear
 @family server/end/entities
 @phase long
-@group A
+@group B fresh normal world (seed 8675309: ST-80 found the tower there at 1232 -368; a flat world has a random seed and r1212L s138 found none in 100 chunks)
 @commands `/locate structure mysticrift_pillagers_towers_aris:end_pillager_tower` in the End; forceload around it; a bot on an obsidian pad 40 blocks east; `cwgspawnbox` at the tower at y 50 to 90; `cdevtest natspawn` monster 5000 calls with keep on the tower chunk; `cdevtest entities` of the illagers with NBT
 @pass the locate answers in the End; at least one `[spawn-boxes] monster at ...: box end_tower of mysticrift_pillagers_towers_aris:end_pillager_tower -> [...]` line naming minecraft:pillager; natspawn spawns illagers; every pillager, vindicator, evoker, illusioner and witch line carries copper_backtank in its NBT. LOOK: the box pool (large_tower mix)
 @fails locate fails: the tower's structure set or biome tag (ST-80); no box: spawn_boxes.json id end_tower (StructureSpawnBoxes); gear missing on box spawns: end_divers.js not firing for natural spawns (EntityEvents.spawned)
@@ -238,7 +238,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 ## MS-30 | Allays in play: a moonlight grove chunk in daylight spawns allays; a dark covered chunk none
 @group B fresh normal world with zztest:moonlight_flat
 @commands in zztest:moonlight_flat: noon, mob spawning off; an open chunk and a closed stone box chunk (dark inside, barrier roof); bot m30 between; `cdevtest natspawn` creature 30000 calls on each
-@pass the open chunk lists `type=minecraft:allay` n 1 or more; the covered chunk lists no allay (condition allay_daylight); the natspawn summary names `biome=terralith:moonlight_grove`
+@pass the open chunk lists `type=minecraft:allay` n 1 or more; the covered chunk, read at midnight, lists no allay (condition allay_daylight); the natspawn summary names `biome=terralith:moonlight_grove`
 @fails dimension missing (prep line, KubeJS data not read at world creation: BATCH-FAULT); no allay: rule allay_mystical or the MISC-type mixin whitelist; allay in the dark: allay_daylight (light_only) not applied
 pace 0.5
 > gamerule doMobSpawning false
@@ -253,6 +253,8 @@ sleep 5
 sleep 5
 > execute in zztest:moonlight_flat run cdevtest natspawn 1608 1608 creature calls=30000
 waitlog verb=natspawn calls=30000 mobs=\d+ chunk=100,100 300
+# r1212L s129: the barrier roof does not stop skylight (box lit, top positions daylit), so the covered read ran in light and listed allays (235 of 1925); the covered chunk is now read at midnight (allay_daylight light_only)
+> time set midnight
 > execute in zztest:moonlight_flat run cdevtest natspawn 1640 1608 creature calls=30000
 waitlog verb=natspawn calls=30000 mobs=\d+ chunk=102,100 300
 expect verb=natspawn calls=30000 mobs=\d+ chunk=100,100 category=creature biome=terralith:moonlight_grove

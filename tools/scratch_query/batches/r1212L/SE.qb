@@ -179,11 +179,13 @@ sleep 5
 > pbot look b48c 0 -15
 sleep 1
 > cdevtest player b48a
+# BF-FIX r1212L 2026-12-13: the three bots died of the line shock (pool lines logged) before the three `elbq line` reads
+# that came after all casts (lines=0, bots gone); each bot's line is now read right after its own cast
 > pbot useitem b48a main
-> pbot useitem b48b main
-> pbot useitem b48c main
 > elbq line b48a
+> pbot useitem b48b main
 > elbq line b48b
+> pbot useitem b48c main
 > elbq line b48c
 sleep 6
 count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 2

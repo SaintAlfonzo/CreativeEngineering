@@ -567,6 +567,7 @@ look the `[mortar]`, `[itemMerges]` and `[wild-crops]` lines list the Veggies an
 > cdevtest recipes canned_broccoli max=50
 > cdevtest recipes canned_zucchini max=50
 > cdevtest recipes canned_sweet_potato max=50
+> cdevtest rdetail creativedelight:shapeless/canned_turnip_vinegar
 expect verb=recipes text=_vinegar n=(6[6-9]|[7-9]\d|\d{3,})\b
 expect verb=recipes text=_manual_only n=[1-9]\d*
 expect verb=recipes id=\S*canned_broccoli
@@ -574,6 +575,7 @@ expect verb=recipes id=\S*canned_zucchini
 expect verb=recipes id=\S*canned_sweet_potato
 reject verb=recipes id=\S*canned_(hamimelon|mhadjeb)
 reject \[cdevtest\] verb=\S+ .*error=
+reject verb=rdetail .*vinegar_bottle
 look one `_vinegar` line via `/cdevtest rdetail <id>`: it names vintagedelight:vinegar_jar; no vinegar_bottle anywhere; the can recipe ids carry the `_manual_only` suffix where the pot route is blocked
 
 ## SQ-VP-03 | cooking recipes: burgers, burrito, pasta, pad thai, pickle soup, oatmeal cookie routes
@@ -2258,7 +2260,7 @@ reject (?i)\[wthit-silk-touch\].*error
 bootexpect Done \(
 bootreject Error occurred while handling event.*(potions|potion_area|pnc_tooltips|bark|misc_mods|cooking|potion_bottling|tipped_arrows)\.js
 kjsreject \[NCH\].*(log_driftwood|orange_jam|bedroll)
-shell grep -h "\[jeiRemove\] Registered" logs/latest.log logs/kubejs/server.log | tail -2; true
+shell grep -h "\[jeiRemove\] [0-9]* removed items registered" logs/latest.log logs/kubejs/startup.log | tail -2; true
 look the [jeiRemove] Registered count is 22 above the previous run's
 ## SQ-LE-01 | potion mixes, bottling and tipping counts
 @family server/load/effects

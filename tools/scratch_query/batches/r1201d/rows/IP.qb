@@ -89,7 +89,8 @@ sleep 40
 waitlog (Dumped \d+ items|\[dumpphysics\] failed) 300
 expect Dumped \d+ items \(\d+ survive lava\)
 reject \[dumpphysics\] skipped
-shell test -s kubejs/exported/physics/item_physics.json && mkdir -p tools feature_writeup kubejs/generation_scripts/physics && cp $INST/tools/item_physics_audit.py tools/ && python3 -I tools/item_physics_audit.py > ../ip16.txt 2>&1; r=$?; head -30 ../ip16.txt; grep -n 'dump\|unclassified\|netherite_scrap' feature_writeup/item_physics_audit.md | head -12; exit $r
+# r1212L judge (BF-FIX): the audit imports tools/pack_paths.py, which reads item_dict.js and removed_items.js at instance-relative paths (ModuleNotFoundError pack_paths): copy all three into srv
+shell test -s kubejs/exported/physics/item_physics.json && mkdir -p tools feature_writeup kubejs/generation_scripts/physics && mkdir -p development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib kubejs/startup_scripts/removed && cp $INST/tools/item_physics_audit.py $INST/tools/pack_paths.py tools/ && cp $INST/development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/ && cp $INST/kubejs/startup_scripts/removed/removed_items.js kubejs/startup_scripts/removed/ && python3 -I tools/item_physics_audit.py > ../ip16.txt 2>&1; r=$?; head -30 ../ip16.txt; grep -n 'dump\|unclassified\|netherite_scrap' feature_writeup/item_physics_audit.md | head -12; exit $r
 # the audit runs on a copy inside srv/ so it reads the scratch dump and writes srv/feature_writeup, not the instance
 look audit header "dump yes", unclassified below 650, minecraft:netherite_scrap under fire_resistant_item (IP-21); block-item rows carry material / sound
 
