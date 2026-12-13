@@ -42,7 +42,7 @@ public final class EffectParams {
 
 	// ── level effect swaps (CS-106, row temperature #52) ───────────────
 	/** Ticks between two level effect swaps; a change inside it is applied once it ends (5 s). */
-	public int swapCooldown = 100;
+	public int swapCooldown = 180;
 	/** Ticks between safety checks that put a missing or wrong level effect back (1 minute). */
 	public int safetyCheck = 1200;
 

@@ -55,7 +55,7 @@ public final class EffectConfig {
 				"(EX-9); never on peaceful; on easy it stops at half a heart.").defineInRange("damageHearts", d.damageHearts, 0, 20);
 		damageInterval = b.comment("Ticks between temperature damage hits.").defineInRange("damageInterval", d.damageInterval, 20, 12000);
 		swapCooldown = b.comment("Level effects (CS-106): ticks between two swaps of the level effect; a change inside it is applied",
-				"once it ends. Join, respawn, gamemode switch, death and /reload re-evaluate at once.").defineInRange("swapCooldown", d.swapCooldown, 0, 12000);
+				"once it ends; join, respawn, gamemode switch and /reload evaluations wait for it too (CS-136, 9 s).").defineInRange("swapCooldown", d.swapCooldown, 0, 12000);
 		safetyCheck = b.comment("Ticks between safety checks that put a missing or wrong level effect back (1200 = 1 minute).")
 				.defineInRange("safetyCheck", d.safetyCheck, 20, 72000);
 		thermometerItem = b.comment("The item that shows exact numbers and acclimation when hovering the temperature icon in the",

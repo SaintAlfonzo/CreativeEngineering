@@ -145,6 +145,8 @@ public final class TempParams {
 	public double warmClothesLevels = 1.5, warmClothesBelowShare = 0.5;
 	/** Metal: the warming of heat source blocks is scaled by this for a full set (radiant heat reflected). */
 	public double metalRadiant = 0.35;
+	/** Metal in the cold never takes the surroundings below this by itself (CS-166). */
+	public double metalColdFloor = 10;
 	/** Prismarine: share of the water and rain effect a full set takes away (25% per piece). */
 	public double prismarineWater = 1.0;
 	/** Cold Sweat insulation (sewn insulators, curios, its own insulating armor list): levels per point, and the most. */

@@ -62,6 +62,9 @@ public final class BodyTemperature {
 		player.getPersistentData().putDouble(BODY, TempScale.clamp(value));
 	}
 
+	/** Seconds between two body drift steps (CS-136). */
+	static final int DRIFT_SECONDS = 3;
+
 	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		if (event.phase != TickEvent.Phase.END || event.player.level.isClientSide || event.player.tickCount % 20 != 0) return;
 		Player player = event.player;
@@ -85,7 +88,11 @@ public final class BodyTemperature {
 		if (!player.isCreative() && !player.isSpectator()) Acclimation.tick(player, world, 1.0);
 		double factor = factor(player, eyes, p);
 		// a full Felsic set: the body never falls past chilly (row temperature #90)
-		set(player, ClothingRules.felsicFloor(TempCurves.drift(get(player), target, 1.0, factor, p), Clothing.fullFelsic(player), p));
+		// the body drifts once every DRIFT_SECONDS at that many steps (CS-136: every 3 s at 3x the step)
+		if (player.tickCount % (20 * DRIFT_SECONDS) < 20) {
+			set(player, ClothingRules.felsicFloor(TempCurves.drift(get(player), target, DRIFT_SECONDS, factor, p),
+					Clothing.fullFelsic(player), p));
+		}
 		// phase 3: the level effect, damage, grace and the HUD state follow the new value (TempEffects)
 		if (player instanceof net.minecraft.server.level.ServerPlayer sp) TempEffects.second(sp);
 	}

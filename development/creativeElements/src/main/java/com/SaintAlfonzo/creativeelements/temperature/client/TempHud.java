@@ -189,6 +189,13 @@ public final class TempHud {
 		}
 		if (armor) parts.add(Component.translatable("creativeelements.temperature.cause.armor"));
 		if (insulated) parts.add(Component.translatable("creativeelements.temperature.cause.insulation"));
+		// wetness and sticky fluids when they act (CS-137, row temperature #53); detail stays in the Thermometer
+		if (com.SaintAlfonzo.creativeelements.temperature.CueRules.wet(TempClientState.CUES.getOrDefault(mc.player.getId(), 0)) > 0) {
+			parts.add(Component.translatable("creativeelements.temperature.cause.wet"));
+		}
+		if (com.SaintAlfonzo.creativeelements.temperature.Wetness.stickyContact(mc.player) > 0) {
+			parts.add(Component.translatable("creativeelements.temperature.cause.sticky"));
+		}
 		for (ResourceLocation id : CAUSE_EFFECTS) {
 			net.minecraft.world.effect.MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(id);
 			if (effect != null && mc.player.hasEffect(effect)) parts.add(effect.getDisplayName());

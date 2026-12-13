@@ -137,7 +137,7 @@ public final class Clothing {
 
 	/**
 	 * [cold levels, heat levels, immune share] of the sewn insulation kinds on the worn pieces (row temperature #55; a
-	 * filled cosmetic slot's piece counts, as for the families), plus Cold Sweat curio points (ColdSweatBridge).
+	 * filled cosmetic slot's piece counts, as for the families). Curios never count (CS-167).
 	 */
 	public static double[] insulation(LivingEntity entity, TempParams p) {
 		IItemHandler cosmetic = entity instanceof Player pl ? cosmetic(pl) : null;
@@ -146,13 +146,8 @@ public final class Clothing {
 			ItemStack c = cosmetic != null ? cosmeticStack(cosmetic, SLOTS[i]) : ItemStack.EMPTY;
 			kinds[i] = com.SaintAlfonzo.creativeelements.temperature.sewing.Sewing.insulation(c.isEmpty() ? entity.getItemBySlot(SLOTS[i]) : c);
 		}
-		double[] out = InsulationKinds.levels(kinds, p.slotShares);
-		double[] curios = INSULATION.get(entity.getUUID());
-		if (curios != null) {
-			out[0] += ClothingRules.pointsToLevels(curios[0], p);
-			out[1] += ClothingRules.pointsToLevels(curios[1], p);
-		}
-		return out;
+		// Curios items never affect temperature (CS-167): Cold Sweat's curio insulation points are not added
+		return InsulationKinds.levels(kinds, p.slotShares);
 	}
 
 	private static boolean has(LivingEntity entity, ResourceLocation id) {

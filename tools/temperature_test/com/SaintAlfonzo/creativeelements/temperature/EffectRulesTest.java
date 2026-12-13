@@ -54,8 +54,8 @@ public final class EffectRulesTest {
 		// 2.13: no sleeping at hot, burning, cold, freezing
 		eq("sleep chilly", false, EffectRules.noSleep(Level.CHILLY));
 		eq("sleep warm", false, EffectRules.noSleep(Level.WARM));
-		eq("no sleep cold", true, EffectRules.noSleep(Level.COLD));
-		eq("no sleep hot", true, EffectRules.noSleep(Level.HOT));
+		eq("cold may sleep (CS-123)", false, EffectRules.noSleep(Level.COLD));
+		eq("hot may sleep (CS-123)", false, EffectRules.noSleep(Level.HOT));
 		eq("no sleep freezing", true, EffectRules.noSleep(Level.FREEZING));
 		eq("no sleep burning", true, EffectRules.noSleep(Level.BURNING));
 	}
@@ -120,11 +120,13 @@ public final class EffectRulesTest {
 	static void swaps() {
 		EffectRules.Swap A = EffectRules.Swap.APPLY, N = EffectRules.Swap.NONE, W = EffectRules.Swap.WAIT;
 		eq("same level: nothing", N, EffectRules.swap(Level.COLD, Level.COLD, 1000, 0, false, E));
-		eq("change after the 5 s cooldown: swap", A, EffectRules.swap(Level.CHILLY, Level.COLD, 1000, 900, false, E));
+		eq("change after the 9 s cooldown: swap", A, EffectRules.swap(Level.CHILLY, Level.COLD, 1000, 800, false, E));
 		eq("change inside the cooldown: waits", W, EffectRules.swap(Level.CHILLY, Level.COLD, 1000, 950, false, E));
-		eq("queued change applies on the first evaluation after it", A, EffectRules.swap(Level.CHILLY, Level.COLD, 1050, 950, false, E));
+		eq("queued change applies on the first evaluation after it", A, EffectRules.swap(Level.CHILLY, Level.COLD, 1150, 950, false, E));
 		eq("back to the applied level inside the cooldown: nothing", N, EffectRules.swap(Level.CHILLY, Level.CHILLY, 1000, 950, false, E));
-		eq("forced (join, respawn, gamemode, reload): at once", A, EffectRules.swap(Level.CHILLY, Level.COLD, 1000, 999, true, E));
+		eq("forced (safety check): at once", A, EffectRules.swap(Level.CHILLY, Level.COLD, 1000, 999, true, E));
+		eq("missing effect inside the cooldown: waits (CS-136)", W, EffectRules.swap(Level.COLD, Level.COLD, 1000, 950, false, true, E));
+		eq("missing effect after the cooldown: re-applied", A, EffectRules.swap(Level.COLD, Level.COLD, 1000, 800, false, true, E));
 		check("safety check due after a minute", EffectRules.safetyDue(1200, 0, E) && !EffectRules.safetyDue(1199, 0, E));
 		near("/effect give cold: body to cold's middle", 17.5, EffectRules.bodyForLevel(Level.COLD, 40, 40, P));
 		near("with a +5 food offset the body sits 5 under", 12.5, EffectRules.bodyForLevel(Level.COLD, 40, 45, P));

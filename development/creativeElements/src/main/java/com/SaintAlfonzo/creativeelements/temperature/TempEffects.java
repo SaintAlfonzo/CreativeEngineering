@@ -181,20 +181,22 @@ public final class TempEffects {
 			st.applied = activeLevel(player);
 			st.lastCheck = now;
 		}
+		boolean missing = activeLevel(player) != st.applied
+				|| (st.applied != Level.COMFORTABLE && !player.hasEffect(effect(st.applied)));
 		if (EffectRules.safetyDue(now, st.lastCheck, e)) {
 			st.lastCheck = now;
-			if (activeLevel(player) != st.applied || (st.applied != Level.COMFORTABLE && !player.hasEffect(effect(st.applied)))) force = true;
+			if (missing) force = true;
 		}
-		if (EffectRules.swap(st.applied, wanted, now, st.lastSwap, force, e) != EffectRules.Swap.APPLY) return;
-		if (st.applied != wanted) st.lastSwap = now;
+		if (EffectRules.swap(st.applied, wanted, now, st.lastSwap, force, missing, e) != EffectRules.Swap.APPLY) return;
+		if (st.applied != wanted || missing) st.lastSwap = now;
 		st.applied = wanted;
 		setLevel(player, wanted);
 	}
 
-	/** Re-evaluate now (join, respawn, gamemode switch, reload). */
+	/** Re-evaluate now (join, respawn, gamemode switch, reload); the swap cooldown holds these too (CS-136). */
 	static void reevaluate(ServerPlayer player) {
 		boolean on = on() && !player.isCreative() && !player.isSpectator() && !TestImmunity.immune(player);
-		evaluate(player, on ? BodyTemperature.level(player) : Level.COMFORTABLE, true);
+		evaluate(player, on ? BodyTemperature.level(player) : Level.COMFORTABLE, false);
 	}
 
 	static void onJoin(PlayerEvent.PlayerLoggedInEvent event) {

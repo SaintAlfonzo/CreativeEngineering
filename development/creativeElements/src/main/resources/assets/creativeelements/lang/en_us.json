@@ -141,6 +141,8 @@
   "creativeelements.temperature.causes": "Affected by: %s",
   "creativeelements.temperature.cause.armor": "armor",
   "creativeelements.temperature.cause.insulation": "insulation",
+  "creativeelements.temperature.cause.wet": "wetness",
+  "creativeelements.temperature.cause.sticky": "sticky fluid",
   "creativeelements.temperature.cause.sources": "heat or cold nearby",
   "creativeelements.temperature.cause.acclimation": "acclimation",
   "effect.creativeelements.heat_immunity": "Heat Immunity",

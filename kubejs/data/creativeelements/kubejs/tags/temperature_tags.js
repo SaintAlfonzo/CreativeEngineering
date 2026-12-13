@@ -29,6 +29,7 @@ ServerEvents.tags('item', e => {
 		i.visor_helmet, i.jetpack, i.beam_reactor_helmet, i.horsemans_pot_helm,
 		i.goggle_iron_helmet, i.goggle_chainmail_helmet, i.goggle_golden_helmet,
 		i.iron_backtank, i.chainmail_backtank, i.golden_backtank,
+		i.powerpack, // CS-167: the IE powerpack is metal (the Power Grid portable battery waits, CS-184)
 	])
 	// Netherite: 2 levels toward comfortable from both sides, never past its middle.
 	t.add(e, i.t_clothing_netherite, [
@@ -65,7 +66,7 @@ ServerEvents.tags('item', e => {
 		i.ia_prismarine_boots])
 	// Wooden: half a level toward comfortable below chilly and above warm.
 	t.add(e, i.t_clothing_wooden, [i.ia_wooden_helmet, i.ia_wooden_chestplate, i.ia_wooden_leggings, i.ia_wooden_boots,
-		i.broken_barrel_chestplate])
+		i.broken_barrel_chestplate, i.durian_helmet]) // durian helmet wooden (CS-167)
 	// Slime: warmer from mid-cold, more the warmer it is, never into burning.
 	t.add(e, i.t_clothing_slime, [i.ia_slime_helmet, i.ia_slime_chestplate, i.ia_slime_leggings, i.ia_slime_boots,
 		i.sticky_boots_boots])
@@ -74,7 +75,13 @@ ServerEvents.tags('item', e => {
 		i.goggle_leather_helmet, i.leather_backtank, i.leather_top_hat_helmet,
 		i.ia_robe_helmet, i.ia_robe_chestplate, i.ia_robe_leggings, i.ia_robe_boots,
 		i.ia_divine_helmet, i.ia_divine_chestplate, i.ia_divine_leggings, i.ia_divine_boots,
-		i.vinemaker_apron, i.vinemaker_leggings, i.vinemaker_boots])
+		i.vinemaker_apron, i.vinemaker_leggings, i.vinemaker_boots,
+		// CS-167: chef's hats like a leather helmet, IE earmuffs chilly-weather clothing; Wardrobe aprons like the Vinery
+		// apron (CS-188 default)
+		i.black_chefs_hat, i.blue_chefs_hat, i.brown_chefs_hat, i.cyan_chefs_hat, i.gray_chefs_hat, i.green_chefs_hat,
+		i.light_blue_chefs_hat, i.light_gray_chefs_hat, i.lime_chefs_hat, i.magenta_chefs_hat, i.orange_chefs_hat,
+		i.pink_chefs_hat, i.purple_chefs_hat, i.red_chefs_hat, i.white_chefs_hat, i.yellow_chefs_hat,
+		i.earmuffs, i.leather_apron, i.brewing_apron, i.fishing_apron])
 	// Cold-weather clothes: 2.5 levels warmer, never into burning.
 	t.add(e, i.t_clothing_clothing_cold, [i.snowy_helmet, i.snowy_chestplate, i.snowy_leggings, i.snowy_boots,
 		i.snowy_hood_covered_helmet, i.taiga_helmet, i.taiga_chestplate, i.taiga_leggings, i.taiga_boots,
@@ -86,7 +93,7 @@ ServerEvents.tags('item', e => {
 		i.unsettling_kimono, i.chiton, i.roadrunner_boots, i.flying_fish_boots, i.emu_leggings,
 		i.cs_hoglin_helmet, i.cs_hoglin_chestplate, i.cs_hoglin_leggings, i.cs_hoglin_boots])
 	// Sun hats (CS-43): heat protection only, as warm-weather clothes above comfortable's middle.
-	t.add(e, i.t_clothing_sun_hat, [i.sombrero, i.straw_hat, i.summerhat])
+	t.add(e, i.t_clothing_sun_hat, [i.sombrero, i.straw_hat, i.summerhat, i.farmers_hat]) // farmer's hat (CS-167)
 	// No temperature effect (the tooltip says so): cardboard, hats with no cold or warm theme, elytra.
 	t.add(e, i.t_clothing_cardboard, [i.cardboard_helmet, i.cardboard_chestplate, i.cardboard_leggings, i.cardboard_boots])
 	t.add(e, i.t_clothing_hats, [i.cake_hat_helmet, i.farmers_hat_helmet, i.fletchers_hat_helmet, i.hat_helmet,
@@ -96,8 +103,11 @@ ServerEvents.tags('item', e => {
 		i.black_conductor_cap, i.blue_conductor_cap, i.brown_conductor_cap, i.cyan_conductor_cap, i.gray_conductor_cap,
 		i.green_conductor_cap, i.light_blue_conductor_cap, i.light_gray_conductor_cap, i.lime_conductor_cap,
 		i.magenta_conductor_cap, i.orange_conductor_cap, i.pink_conductor_cap, i.purple_conductor_cap, i.red_conductor_cap,
-		i.white_conductor_cap, i.yellow_conductor_cap])
-	t.add(e, i.t_clothing_elytra, [i.elytra, i.tarantula_hawk_elytra, i.custom_elytra])
+		i.white_conductor_cap, i.yellow_conductor_cap,
+		// CS-167: goggles, the tiny potato and backpacks have no effect
+		i.goggles, i.botania_tiny_potato, i.sophisticatedbackpacks_backpack, i.copper_backpack, i.iron_backpack,
+		i.gold_backpack, i.diamond_backpack, i.netherite_backpack])
+	t.add(e, i.t_clothing_elytra, [i.elytra, i.tarantula_hawk_elytra, i.custom_elytra, i.glider]) // IE glider (CS-167)
 	// Cool clothing (tooltip and JEI page): every family that cools in heat.
 	t.add(e, i.t_cool_clothing, [i.t_clothing_metal, i.t_clothing_netherite, i.t_clothing_epic, i.t_clothing_dragon,
 		i.t_clothing_diamond, i.t_clothing_bone, i.t_clothing_shell, i.t_clothing_wooden, i.t_clothing_clothing_warm,

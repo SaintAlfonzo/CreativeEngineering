@@ -118,9 +118,9 @@ public final class EffectRules {
 		return has(l, Feature.NO_SPRINT_COLD) || has(l, Feature.NO_SPRINT_HOT);
 	}
 
-	/** No sleeping while hot, burning, cold or freezing (2.13). */
+	/** No sleeping at freezing or burning only; hot and cold may sleep (CS-123, row temperature #42). */
 	public static boolean noSleep(Level l) {
-		return Math.abs(l.steps()) >= 2;
+		return Math.abs(l.steps()) >= 3;
 	}
 
 	/** Trade-off speed bonus (CS-33): warm, hot, burning; the most extreme level's value only. */
@@ -220,13 +220,19 @@ public final class EffectRules {
 	/**
 	 * Whether the level effect swaps (CS-106): a change of level swaps once {@code swapCooldown} ticks passed since the
 	 * last swap; inside it the change waits for the first evaluation after it (one queued evaluation, the level wanted
-	 * then). {@code force} (join, respawn, gamemode switch, death, reload, the safety check, an effect found missing)
-	 * applies at once.
+	 * then). The cooldown also holds the event evaluations (join, respawn, gamemode switch, reload; CS-136).
+	 * {@code missing} (the applied level's effect is gone, e.g. after a respawn) re-applies it under the same cooldown;
+	 * {@code force} (the once-a-minute safety check) applies at once.
 	 */
-	public static Swap swap(Level applied, Level wanted, long now, long lastSwap, boolean force, EffectParams e) {
+	public static Swap swap(Level applied, Level wanted, long now, long lastSwap, boolean force, boolean missing, EffectParams e) {
 		if (force) return Swap.APPLY;
-		if (applied == wanted) return Swap.NONE;
+		if (applied == wanted && !missing) return Swap.NONE;
 		return now - lastSwap >= e.swapCooldown ? Swap.APPLY : Swap.WAIT;
+	}
+
+	/** As {@link #swap(Level, Level, long, long, boolean, boolean, EffectParams)} with nothing missing. */
+	public static Swap swap(Level applied, Level wanted, long now, long lastSwap, boolean force, EffectParams e) {
+		return swap(applied, wanted, now, lastSwap, force, false, e);
 	}
 
 	/** A safety check is due: {@code safetyCheck} ticks since the last one. */

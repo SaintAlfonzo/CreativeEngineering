@@ -1560,9 +1560,9 @@
 		#Range: 20 ~ 12000
 		damageInterval = 60
 		#Level effects (CS-106): ticks between two swaps of the level effect; a change inside it is applied
-		#once it ends. Join, respawn, gamemode switch, death and /reload re-evaluate at once.
+		#once it ends; join, respawn, gamemode switch and /reload evaluations wait for it too (CS-136, 9 s).
 		#Range: 0 ~ 12000
-		swapCooldown = 100
+		swapCooldown = 180
 		#Ticks between safety checks that put a missing or wrong level effect back (1200 = 1 minute).
 		#Range: 20 ~ 72000
 		safetyCheck = 1200

@@ -109,17 +109,18 @@ public final class ClothingRules {
 		if (fullSet(slots, Family.DRAGON)) return c;
 		double hotMid = TempScale.center(TempScale.Level.HOT, p);
 		double t = x, s;
-		// metal: -1 from mid-hot down to almost freezing (the freezing edge), not past it
-		if ((s = share(slots, p, Family.METAL)) > 0 && x >= e[0] && x <= hotMid) t = down(t, s * p.metalLevels * lv, e[0]);
+		// metal: -1 from mid-hot down to almost freezing (the freezing edge), not past it; never below metalColdFloor
+		// (10) by itself (CS-166)
+		double metalFloor = Math.max(e[0], p.metalColdFloor);
+		if ((s = share(slots, p, Family.METAL)) > 0 && x >= metalFloor && x <= hotMid) t = down(t, s * p.metalLevels * lv, metalFloor);
 		// diamond: -2 from mid-hot down to the edge of freezing, not past it
 		if ((s = share(slots, p, Family.DIAMOND)) > 0 && x >= e[0] && x <= hotMid) t = down(t, s * p.diamondLevels * lv, e[0]);
 		// bone and shell: slightly cool everywhere
 		if ((s = share(slots, p, Family.BONE)) > 0) t -= s * p.boneLevels * lv;
 		if ((s = share(slots, p, Family.SHELL)) > 0) t -= s * p.shellLevels * lv;
-		// netherite and epic (partial dragon sets as epic, CS-129): toward comfortable's middle from both sides
+		// netherite and epic: toward comfortable's middle from both sides (dragon pieces: dragonImmunity, CS-129)
 		if ((s = share(slots, p, Family.NETHERITE)) > 0) t = pull(t, s * p.netheriteLevels * lv, c);
-		s = share(slots, p, Family.EPIC) + share(slots, p, Family.DRAGON);
-		if (s > 0) t = pull(t, s * p.epicLevels * lv, c);
+		if ((s = share(slots, p, Family.EPIC)) > 0) t = pull(t, s * p.epicLevels * lv, c);
 		// wooden: from chilly's cold edge down and warm's hot edge up, toward the middle
 		if ((s = share(slots, p, Family.WOODEN)) > 0 && (x <= e[1] || x >= e[4])) t = pull(t, s * p.woodenLevels * lv, c);
 		// slime: warms from mid-cold, more the warmer it is; never into burning
@@ -168,9 +169,9 @@ public final class ClothingRules {
 
 	/**
 	 * The whole drift target from the surroundings {@code world}: armor, insulation, effects; then a full Felsic set
-	 * keeps it from falling past chilly (cold immunity, row temperature #90). A full dragon set stays at the middle; a
-	 * piece insulated with dragon scales counts as a dragon piece (CS-132): {@code immune} is the share of such pieces,
-	 * a full set of dragon pieces stays at the middle and a partial share pulls like a partial dragon set (epic levels).
+	 * keeps it from falling past chilly (cold immunity, row temperature #90). Last, dragon pieces scale the distance
+	 * from comfortable's middle ({@link #dragonImmunity}); a piece insulated with dragon scales counts as a dragon piece
+	 * (CS-132): {@code immune} is the share of such pieces.
 	 */
 	public static double target(double world, Family[] slots, boolean fullFelsic, double coldLv, double heatLv,
 			double immune, boolean warmth, boolean frigidness, TempParams p) {
@@ -200,14 +201,25 @@ public final class ClothingRules {
 	/** As {@link #target}, with the slime share of a sticky fluid touched or swum in ({@link #stickyShare}). */
 	public static double target(double world, Family[] slots, boolean fullFelsic, double coldLv, double heatLv,
 			double immune, boolean warmth, boolean frigidness, double stickyShare, TempParams p) {
-		if (share(slots, p, Family.DRAGON) + immune >= 0.999) return TempScale.comfortableCenter(p);
+		double dragon = share(slots, p, Family.DRAGON) + immune;
+		if (dragon >= 0.999) return TempScale.comfortableCenter(p);
 		double t = armor(world, slots, p);
-		if (!fullSet(slots, Family.DRAGON)) t = sticky(t, world, slots, stickyShare, p);
-		if (immune > 0) t = pull(t, immune * p.epicLevels * p.levelPoints, TempScale.comfortableCenter(p));
+		t = sticky(t, world, slots, stickyShare, p);
 		t = insulate(t, coldLv, heatLv, p);
 		t = thermal(t, warmth, frigidness, p);
 		if (fullFelsic) t = Math.max(t, p.edges[1]);
-		return TempScale.clamp(t);
+		return TempScale.clamp(dragonImmunity(t, dragon, p));
+	}
+
+	/**
+	 * Dragon pieces (CS-129, CS-131, CS-132): each dragon piece, or piece sewn with dragon scales, is 25% temperature
+	 * immunity: the distance of the target from comfortable's middle x 0.75, 0.5, 0.25, 0 for 1 to 4 pieces
+	 * ({@code share} = their share of a full set).
+	 */
+	public static double dragonImmunity(double t, double share, TempParams p) {
+		if (share <= 0) return t;
+		double c = TempScale.comfortableCenter(p);
+		return c + (t - c) * Math.max(0, 1 - share);
 	}
 
 	/** The body after a drift step, for a full Felsic set: never below chilly's cold edge (row temperature #90). */

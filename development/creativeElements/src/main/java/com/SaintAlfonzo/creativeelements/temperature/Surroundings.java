@@ -47,8 +47,9 @@ public final class Surroundings {
 		Level level = player.level;
 		// armor families that change these steps: prismarine (water and rain), metal (radiant heat); CS-107
 		ClothingRules.Family[] worn = Clothing.worn(player);
-		// 3: the rain line of the world value, which prismarine cuts like the water steps below
-		double s = rain == 0 ? world : ClothingRules.prismarine(world - rain, world, worn, p);
+		// 3: the rain line of the world value stays: prismarine cuts rain wetness only, not the rain in the world value
+		// (CS-169); the wetness step below takes its share
+		double s = world;
 		// 4: the fluid the player is in
 		boolean water = false;
 		if (player.isInLava()) {

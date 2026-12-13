@@ -85,7 +85,9 @@ public final class ClothingRulesTest {
 		near("half a netherite set: 1 level (per piece, CS-61)", 67.5, t(82.5, some(Family.NETHERITE, 2)));
 		near("epic in burning: 3 levels to the middle", 50, t(95, all(Family.EPIC)));
 		near("epic in freezing: 3 levels to the middle", 50, t(5, all(Family.EPIC)));
-		near("three dragon pieces: as epic (CS-129)", 61.25, t(95, some(Family.DRAGON, 3)));
+		near("three dragon pieces: distance x0.25 (CS-129)", 61.25, t(95, some(Family.DRAGON, 3)));
+		near("one dragon piece: distance x0.75 (CS-131)", 83.75, t(95, some(Family.DRAGON, 1)));
+		near("two dragon pieces in the cold: distance x0.5", 27.5, t(5, some(Family.DRAGON, 2)));
 		near("dragon set: immune (hot)", 50, t(95, all(Family.DRAGON)));
 		near("dragon set: immune (cold)", 50, t(5, all(Family.DRAGON)));
 		near("wooden in cold: half a level warmer", 25, t(17.5, all(Family.WOODEN)));

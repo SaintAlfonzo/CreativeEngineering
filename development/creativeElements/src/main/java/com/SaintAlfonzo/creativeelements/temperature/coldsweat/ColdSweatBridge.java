@@ -46,6 +46,8 @@ public final class ColdSweatBridge {
 		MinecraftForge.EVENT_BUS.addListener(ColdSweatBridge::onInsulationTick);
 		MinecraftForge.EVENT_BUS.addListener(HearthFuelTooltip::onTooltip);
 		MinecraftForge.EVENT_BUS.addListener(Supercooled::onTooltip);
+		// smokestacks placed or broken after the first tick (CS-173, rows temperature #41, #58)
+		MinecraftForge.EVENT_BUS.addListener(SmokestackRecheck::onNeighborNotify);
 		MinecraftForge.EVENT_BUS.addListener(NoChameleon::onJoin);
 		WaterskinBridge.register();
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, ColdSweatBridge::onModifierAdd);
