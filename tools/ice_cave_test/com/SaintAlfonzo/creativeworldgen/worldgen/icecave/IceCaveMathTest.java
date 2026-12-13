@@ -13,16 +13,20 @@ public final class IceCaveMathTest {
 	}
 
 	public static void main(String[] args) {
-		// lining by distance: packed ice 1..2, permafrost 3..4, keep beyond and in the air
-		check(IceCaveMath.lining(0, 0) == IceCaveMath.KEEP, "air stays");
-		check(IceCaveMath.lining(1, 0) == IceCaveMath.PACKED_ICE, "d1 packed ice");
-		check(IceCaveMath.lining(2, 0) == IceCaveMath.PACKED_ICE, "d2 packed ice");
-		check(IceCaveMath.lining(3, 0) == IceCaveMath.PERMAFROST, "d3 permafrost shell");
-		check(IceCaveMath.lining(4, 0) == IceCaveMath.PERMAFROST, "d4 permafrost shell");
-		check(IceCaveMath.lining(5, 0) == IceCaveMath.KEEP, "d5 stone");
+		// lining by distance (CS-190): packed ice 1..4 (1..3 where the noise is over 0), permafrost to 6 (5), keep beyond
+		check(IceCaveMath.lining(0, -0.5) == IceCaveMath.KEEP, "air stays");
+		for (int d = 1; d <= 4; d++) check(IceCaveMath.lining(d, -0.5) == IceCaveMath.PACKED_ICE, "thick d" + d + " packed ice");
+		check(IceCaveMath.lining(5, -0.5) == IceCaveMath.PERMAFROST, "thick d5 permafrost shell");
+		check(IceCaveMath.lining(6, -0.5) == IceCaveMath.PERMAFROST, "thick d6 permafrost shell");
+		check(IceCaveMath.lining(7, -0.5) == IceCaveMath.KEEP, "thick d7 stone");
+		for (int d = 1; d <= 3; d++) check(IceCaveMath.lining(d, 0.1) == IceCaveMath.PACKED_ICE, "thin d" + d + " packed ice");
+		check(IceCaveMath.lining(4, 0.1) == IceCaveMath.PERMAFROST, "thin d4 permafrost");
+		check(IceCaveMath.lining(5, 0.1) == IceCaveMath.PERMAFROST, "thin d5 permafrost");
+		check(IceCaveMath.lining(6, 0.1) == IceCaveMath.KEEP, "thin d6 stone");
+		check(IceCaveMath.SHELL_DEPTH == 6, "max shell depth 6");
 		// exposed: permafrost reaches the air
 		check(IceCaveMath.lining(1, 0.9) == IceCaveMath.PERMAFROST, "exposed d1 permafrost");
-		check(IceCaveMath.lining(5, 0.9) == IceCaveMath.KEEP, "exposed d5 stone");
+		check(IceCaveMath.lining(6, 0.9) == IceCaveMath.KEEP, "exposed d6 stone");
 
 		// cover depth 1..3 or none
 		boolean[] seen = new boolean[4];
@@ -44,7 +48,7 @@ public final class IceCaveMathTest {
 		int s = 9;
 		boolean[] air = new boolean[s * s * s];
 		air[(4 * s + 4) * s + 4] = true;
-		byte[] d = IceCaveMath.distances(air, s, s, s, 4);
+		byte[] d = IceCaveMath.distances(air, s, s, s, 4); // distance cap 4 here
 		check(d[(4 * s + 4) * s + 4] == 0, "air 0");
 		check(d[(4 * s + 4) * s + 5] == 1, "side 1");
 		check(d[(5 * s + 5) * s + 5] == 3, "corner diagonal 3");

@@ -8,8 +8,9 @@ import java.util.Arrays;
  * classes so {@code tools/test_ice_cave_lining.sh} checks them headless. Distances are block steps (6 sides) from the
  * nearest cave air.
  * <ul>
- * <li>Rock 1 to {@link #ICE_DEPTH} steps from the air is packed ice (the inside), rock up to {@link #SHELL_DEPTH} steps
- * is permafrost (the outer shell); where the exposure noise is over {@link #EXPOSE} the packed ice is missing and the
+ * <li>Rock 1 to 3 or 4 steps from the air is packed ice (the inside; 3 where the exposure noise is over 0, else
+ * {@link #ICE_DEPTH}), the next {@link #SHELL_THICKNESS} steps (to 5 or 6, at most {@link #SHELL_DEPTH}) are
+ * permafrost (the outer shell; CS-190); where the exposure noise is over {@link #EXPOSE} the packed ice is missing and the
  * permafrost shows (about one wall in five: the inside is mostly packed ice).</li>
  * <li>A packed ice floor (air above) under cover noise over {@link #COVER} (common) carries 1 to 3 blocks of ice or snow
  * block in place of its top lining blocks (packed ice, then the permafrost under it).</li>
@@ -21,7 +22,7 @@ public final class IceCaveMath {
 	private IceCaveMath() {}
 
 	public static final int KEEP = 0, PACKED_ICE = 1, PERMAFROST = 2, ICE = 3, SNOW = 4, CRYOSOL = 5;
-	public static final int ICE_DEPTH = 2, SHELL_DEPTH = 4;
+	public static final int ICE_DEPTH = 4, ICE_DEPTH_THIN = 3, SHELL_THICKNESS = 2, SHELL_DEPTH = ICE_DEPTH + SHELL_THICKNESS;
 	/** Noise thresholds; noise values are simplex noise in -1..1. */
 	public static final double EXPOSE = 0.35, COVER = -0.25, CRYOSOL_PATCH = 0.0;
 	/** Noise scales (per block). */
@@ -29,8 +30,9 @@ public final class IceCaveMath {
 
 	/** Packed ice, permafrost or keep, for rock {@code dist} steps from cave air. */
 	public static int lining(int dist, double exposeNoise) {
-		if (dist < 1 || dist > SHELL_DEPTH) return KEEP;
-		int ice = exposeNoise > EXPOSE ? 0 : ICE_DEPTH;
+		int ice = exposeNoise > 0.0 ? ICE_DEPTH_THIN : ICE_DEPTH;
+		if (dist < 1 || dist > ice + SHELL_THICKNESS) return KEEP;
+		if (exposeNoise > EXPOSE) return PERMAFROST;
 		return dist <= ice ? PACKED_ICE : PERMAFROST;
 	}
 

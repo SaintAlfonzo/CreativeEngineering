@@ -42,8 +42,8 @@ import java.util.UUID;
  * copper or rarely iron shield (or the torches or food); a tool may be in the main hand. It rises only once all of
  * it is taken (Compat's CorpseDecayMixin waits for an empty corpse).</li>
  * <li>Forge persistent data {@code creativeloot:corpse_loot} = {@code creativeloot:corpse/frozen}: Creative Loot rolls
- * the cold equipment loot, and at 65% the vanilla igloo chest table (CS-158), into the corpse's free slots when it is
- * first opened.</li>
+ * the cold equipment loot, and at 65% 2 to 8 items of the igloo chest's main pool (CS-158, CS-192), into the
+ * corpse's free slots when it is first opened.</li>
  * </ul>
  */
 final class FrozenCorpse {
@@ -65,10 +65,10 @@ final class FrozenCorpse {
 		return roll < a ? STRAY : roll < a + b ? FROSTBITTEN : FROSTBITTEN_FROST;
 	}
 
-	/** Warming clothing (Creative Elements' clothing families that warm, CS-52) joins the armor pool (CS-100). */
+	/** Warm clothing (Creative Elements' clothing families that warm, CS-52; renamed in temperature #106) joins the armor pool (CS-100). */
 	static final List<TagKey<Item>> WARMING = List.of(
-			ItemTags.create(new ResourceLocation("creativeelements", "clothing/clothing_cold")),
-			ItemTags.create(new ResourceLocation("creativeelements", "clothing/clothes_chilly")));
+			ItemTags.create(new ResourceLocation("creativeelements", "clothing/warm_cold")),
+			ItemTags.create(new ResourceLocation("creativeelements", "clothing/warm_chilly")));
 
 	/**
 	 * A worn piece for the slot: iron at the {@code iron} share, otherwise one of leather, chain, copper (Everything

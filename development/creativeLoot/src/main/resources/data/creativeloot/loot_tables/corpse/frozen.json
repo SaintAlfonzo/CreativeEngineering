@@ -1,5 +1,5 @@
 {
- "__comment": "Frozen corpse at the bottom of a snow drift trap (biomes #21): the cold equipment table, and at 65% the vanilla igloo chest table (2 to 8 items and its golden apple; CS-158, corpses #13, until the Creative Loot overhaul), rolled on first open (Creative Loot corpse/CorpseHooks).",
+ "__comment": "Frozen corpse at the bottom of a snow drift trap (biomes #21): the cold equipment table, and at 65% 2 to 8 items of the igloo chest's main pool (a copy of vanilla Minecraft 1.19.2's minecraft:chests/igloo_chest first pool, Mojang; no golden apple, CS-158, CS-192, corpses #13; until the Creative Loot overhaul), rolled on first open (Creative Loot corpse/CorpseHooks).",
  "type": "minecraft:chest",
  "pools": [
   {
@@ -12,7 +12,11 @@
    ]
   },
   {
-   "rolls": 1,
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 2,
+    "max": 8
+   },
    "conditions": [
     {
      "condition": "minecraft:random_chance",
@@ -21,8 +25,79 @@
    ],
    "entries": [
     {
-     "type": "minecraft:loot_table",
-     "name": "minecraft:chests/igloo_chest"
+     "type": "minecraft:item",
+     "name": "minecraft:apple",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:coal",
+     "weight": 15,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:gold_nugget",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:stone_axe",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:rotten_flesh",
+     "weight": 10
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:emerald",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:wheat",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+       }
+      }
+     ]
     }
    ]
   }

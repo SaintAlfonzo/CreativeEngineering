@@ -131,7 +131,7 @@ Deep snow layer patches in snowy biomes (rules: [plan_cold_sweat.md](plan_cold_s
 Tests (live, `tests` tier S C P; headless `tools/test_snow_drifts.sh` checks DriftMath):
 
 - [ ] **CWG-H01 Ice cave layout rules (headless):** `bash tools/test_ice_cave_lining.sh` -> IceCaveMathTest all OK
-  (packed ice 1 to 2 blocks from the air, permafrost to 4, cover 1 to 3, cryosol on raised floors, distance
+  (packed ice 1 to 3 or 4 blocks from the air, permafrost out to 5 or 6 (CS-190), cover 1 to 3, cryosol on raised floors, distance
   transform; CS-172, `temperature #105`; in game FBB-39).
 
 - [ ] **CWG-12 Drift shapes:** with `debugGlass` on, fly over snowy plains, a snowy taiga or grove, snowy slopes or
@@ -155,8 +155,8 @@ Tests (live, `tests` tier S C P; headless `tools/test_snow_drifts.sh` checks Dri
   biome (spruce in snowy plains and taiga; birch in a birch-named biome), one supercooled waterskin (its tooltip says
   Supercooled), and in the offhand a worn copper shield (about 1 in 5 corpses; an iron shield about 1 in 7 of those)
   or else the torches or food; about half hold a tool in the main hand, shown in the hand. Opening one rolls the cold
-  equipment and, in about 2 of 3 corpses, an igloo chest's items (apples, coal, wheat, a stone axe and the like, and a
-  golden apple). Taking only some items -> it does not rise; emptying it (both rolls too) -> it rises after the wait
+  equipment and, in about 2 of 3 corpses, 2 to 8 igloo chest items (apples, coal, gold nuggets, wheat, rotten flesh,
+  a stone axe, rarely an emerald; never a golden apple, CS-192). Taking only some items -> it does not rise; emptying it (both rolls too) -> it rises after the wait
   (CS-101, CS-158, `corpses #13`).
 
 ## 5. Tests

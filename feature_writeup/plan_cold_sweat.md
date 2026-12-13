@@ -1364,6 +1364,18 @@ The owner left every item at its default in the decisions prompt, so each is a r
 - **`creative-split #5`** (creativecompat -> creativeelements rename): go ahead; the CS-34 hold is cleared. Runs last in
   its lane.
 
+### 11.13 Lane E defaults: CS-190 to CS-193 (owner, 2026-12-13)
+
+- Ruling CS-190 (`temperature #105`): thicker ice cave lining: packed ice 3 to 4 blocks deep from the cave air, the
+  permafrost shell moved out to match (to 5 or 6 blocks); the rest as built (permafrost shows on about one wall in five,
+  floors under 1 to 3 blocks of ice or snow block, cryosol on raised permafrost floors, ores stay).
+- Ruling CS-191 (`temperature #105`): jagged peaks and snowy slopes join the surface crystal biomes (frozen peaks, ice
+  spikes, frozen oceans, Terralith's frozen cliffs and glacial chasm); 2 to 4 groups a chunk as built.
+- Ruling CS-192 (`corpses #13`): no golden apple: the frozen corpse's 65% roll is a copy of the igloo chest's 2 to 8 item
+  pool only (vanilla's first pool), not the whole table.
+- Ruling CS-193 (`loot-tables #6`): as built: the difficulty multiplier applies to the clothing pools of cold and hot
+  structure chests; the frozen corpse's cold equipment roll stays unscaled.
+
 ## 12. Build order for sections 9 to 11 (agent, 2026-12-11)
 
 Rows for the section 10 and 11 rulings written 2026-12-11 (orchestration lane A, unattended, EX-1 to EX-5 apply).

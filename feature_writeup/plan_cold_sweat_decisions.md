@@ -27,21 +27,4 @@ questions from testing and fixes.
   (Supplementaries, All Rights Reserved). Built default: shipped as ruled, rows kept at `confirm`. Options: a) as
   built; b) the agent asks the authors; c) swap the globe for a vanilla-sourced mark before any public release.
 
-
-## Open (orchestration 2026-12-13, lane E; built with the safe default)
-
-- **CS-190 Ice cave layout numbers** (`temperature #105`, CS-172): built reading: packed ice 1 to 2 blocks from the
-  cave air, permafrost shell from 3 to 4 blocks, then stone; permafrost shows on about one wall in five (exposure
-  noise); about 6 floors in 10 carry 1 to 3 blocks of ice or snow block (broad patches of each); cryosol on about half
-  of the raised permafrost floor blocks (2 or more sides open); ores stay. Creative Worldgen `worldgen/icecave/IceCaveMath`.
-  Options: a) as built; b) thicker ice (3 to 4 blocks) and shell; c) other numbers (say which).
-- **CS-191 Extreme ice biome crystals** (`temperature #105`, CS-172): built list: frozen peaks, ice spikes, frozen and
-  deep frozen ocean (icebergs), Terralith's frozen cliffs and glacial chasm; 2 to 4 groups of up to 3 crystals a chunk
-  on the surface (no cave crystals there). Options: a) as built; b) add jagged peaks and snowy slopes; c) rarer (about
-  1 group a chunk).
-- **CS-192 Golden apple in frozen corpses** (`corpses #13`, CS-158): the corpse's 65% roll uses the vanilla igloo chest
-  table as named, which always adds a golden apple to its 2 to 8 items. Options: a) as built; b) only the 2 to 8 item
-  pool, no golden apple.
-- **CS-193 Difficulty multiplier scope** (`loot-tables #6`, CS-160, CS-187): built on the clothing pools added to cold
-  and hot structure chests only; the frozen corpse's cold equipment roll stays unscaled (always one warm piece).
-  Options: a) as built; b) scale the corpse's warm piece too.
+CS-190 to CS-193 (lane E defaults) answered 2026-12-13: rulings in plan section 11.13.
