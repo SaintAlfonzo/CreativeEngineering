@@ -98,3 +98,9 @@ scope. They come after this queue.
   unloaded coordinates need a forceload); SQ-ELB-17, -18, FBB-04, SQ-SRM-06 were fixed in r1212 (3.1) and only need
   the rerun; SQ-RE-16, FBB-09 need a fix or deferral; YMB-09 runs in the client block. List rebuilt with `--fixed`:
   9 bf_open, 12 likely, 10 bf_fixed.
+- 2026-12-12 22:30 owner widened the fixer's scope to the whole r1212L queue; the fixer accepted (three agents). Fixed
+  since: CSW-54, -55, SQ-FGD-12 to -14, SQ-META31-03, SQ-W4W-02. List rebuilt: 463 ids (378 server in 128 groups,
+  about 16.3 h; 85 client), 11 bf_open, 12 likely, 16 bf_fixed. RD.qb section 1 has a new group-B `@@prep B: run`
+  (writes ten fixed-biome `zztest` dimension files): it does reach r1212L, whose group-B step of that section runs
+  SQ-FGD-12, SQ-LE-06, SQ-WCD-01 and SQ-DW-03 (long). The extra dimensions only add boot time for the other three;
+  check the boot log of that step for dimension load errors.
