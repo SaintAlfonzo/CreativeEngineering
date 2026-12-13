@@ -63,8 +63,10 @@ def index():
 					# a draft run-log entry with the same id (SALT.qb "Run log" rows) never hides the real row
 					# (r1130pub: SQ-SV-01 was left out as a draft)
 					# a later file's copy wins (newest batch), unless it is a draft and the earlier one is not
-					new_ok = not hit[3].get('draft') and qrows.runnable(r)
-					old_ok = old is not None and not old[3].get('draft') and qrows.runnable(old[2])
+					# same for a superseded run-log copy (r1212L: SALT.qb's SQ-EF-06 copy hid EF.qb's row)
+					new_ok = not hit[3].get('draft') and not hit[3].get('superseded') and qrows.runnable(r)
+					old_ok = (old is not None and not old[3].get('draft') and not old[3].get('superseded')
+							  and qrows.runnable(old[2]))
 					if old is None or new_ok or not old_ok:
 						idx[r['id']] = hit
 	return idx

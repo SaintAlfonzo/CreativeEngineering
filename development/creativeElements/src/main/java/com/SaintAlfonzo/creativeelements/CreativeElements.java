@@ -181,6 +181,8 @@ public class CreativeElements {
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onLivingTick);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onBaby);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.UndeadClothes::onJoin);
+		// dressing waits for the level tick: a join during chunk promotion must not read the world (temperature #113)
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.UndeadClothes::onLevelTick);
 		// 5% of natural strays hold the pack icicle instead of a bow (CS-82, temperature #85)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.StrayIcicles::onCheckSpawn);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.StrayIcicles::onJoin);
