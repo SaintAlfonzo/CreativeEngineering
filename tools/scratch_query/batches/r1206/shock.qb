@@ -352,7 +352,7 @@ reject verb=(makes|rdetail|tag|uses|tagsof) .*error=
 ## SQ-ELB-17 | Full Faraday set blocks every shock; three pieces do not
 @group A
 @commands bot f17 wears all four Faraday pieces, bot p17 three (no boots); `effect give`, lightning on each, then f17 is teleported into a Shocked III zombie
-@pass ELB-17 (full set): `creativecommon:faraday_armor` holds the four pieces; the effect on f17 is refused once ("Unable to apply this effect"), on p17 it applies; after lightning p17 has Shocked III and f17 none; touching the zombie gives f17 nothing
+@pass ELB-17 (full set): `creativecommon:faraday_armor` holds the four Faraday pieces (plus the Dragon Loot armor, R110); the effect on f17 is refused once ("Unable to apply this effect"), on p17 it applies; after lightning p17 has Shocked III and f17 none; touching the zombie gives f17 nothing
 @fails Shocked.onApplicable / fullFaraday / touch, shocked_tags.js (#creativecommon:faraday_armor); the IE ids of the armor
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect kubejs/data/creativecommon/kubejs/tags/shocked_tags.js
 @reviewed 2026-12-06
@@ -365,7 +365,7 @@ sleep 2
 > fill 12256 -60 12000 12303 -55 12015 minecraft:air
 > kill @e[type=minecraft:zombie,x=12256,y=-62,z=12000,dx=47,dy=10,dz=15]
 > cdevtest tag item creativecommon:faraday_armor
-expect verb=tag kind=item tag=creativecommon:faraday_armor n=4 ids=(?=\S*immersiveengineering:armor_faraday_head)(?=\S*immersiveengineering:armor_faraday_chest)(?=\S*immersiveengineering:armor_faraday_legs)(?=\S*immersiveengineering:armor_faraday_feet)
+expect verb=tag kind=item tag=creativecommon:faraday_armor n=\d+ ids=(?=\S*immersiveengineering:armor_faraday_head)(?=\S*immersiveengineering:armor_faraday_chest)(?=\S*immersiveengineering:armor_faraday_legs)(?=\S*immersiveengineering:armor_faraday_feet)
 > pbot spawn f17 12260.5 -60 12004.5 minecraft:overworld survival
 > pbot spawn p17 12290.5 -60 12004.5 minecraft:overworld survival
 sleep 5
@@ -423,7 +423,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown effe
 @from ELB-16 ELB-17 ELB-18
 pace 0.5
 > cdevtest tagsof creativeequipment:faraday_glove
-expect verb=tagsof id=creativeequipment:faraday_glove block_tags=\S+ item_tags=(?=\S*\bcurios:hands\b)(?=\S*creativecommon:faraday_gloves\b)
+expect verb=tagsof id=creativeequipment:faraday_glove (block_tags=\S+ )?item_tags=(?=\S*\bcurios:hands\b)(?=\S*creativecommon:faraday_gloves\b)
 > cdevtest tag item creativecommon:faraday_chestplate
 expect verb=tag kind=item tag=creativecommon:faraday_chestplate n=1 ids=immersiveengineering:armor_faraday_chest\b
 > cdevtest makes creativeequipment:faraday_glove

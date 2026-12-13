@@ -551,3 +551,112 @@ re-pointed in IP.qb (5) and ip2.qb (3); fbb.qb `@@code` drops `kubejs/data/frost
 Frostbitten went standalone, 9c9417f95). Moved-key check: no row edits the Compat toml.
 
 - 18:05 drive r1212w6 started while slice 4 is judged.
+- 19:43 timer STALL 13 min, slice 5 step 22 (csw.qb section 5, CSW-22): row log quiet since 19:27, server log since
+  19:30 ("Can't keep up", 750 ticks behind; forceloads at chunk -102, 54). One jstack (`perf/runs/r1212w6/s21_jstack_
+  1944.txt`): Server thread RUNNABLE in ChunkMap tick, JVM at 199 % CPU: generating far chunks, not hung. Waiting on.
+- 20:49 drive r1212w6 finished 28/28 (raw: PASS 21, FAIL 18, HARNESS 4, LOOK 20); three scratch-judge agents (s00-s09,
+  s10-s18, s19-s27). qclean --old 22.8 -> 26.5 GB.
+
+- 21:20 slice 5 judged (63 rows). Product FAILs: SQ-IP-33 (tankard does not burn to ash: item_physics.md 162 says ash
+  after 1 s, `item_physics_families.json` marks it fireproof: docs and data disagree; no row), SQ-IP-49 (lava with Fire
+  Resistance not slowed, item-physics #20), CSW-24 (bare drift factor x1.59, code gives 1.5625), CSW-25 (chilly husk
+  has a -0.15 slow modifier EffectRules does not give; FAST / attack modifiers missing on warm, hot, burning), CSW-45
+  (leather boots + leggings bot in a 16-layer pile freezes, TicksFrozen 140; plan_cold_sweat 6.1 says protected),
+  SQ-PF-43 (chest minecart not found by its tag before `/ccswap items`; same vanishing as 2026-12-06). HARNESS, known
+  blockrunner #33: BR-99, BR-100 (golems in 4-layer snow take no damage), SRM-05. BATCH-FAULT not simple: YMB-02, -05,
+  -09, -14 (client rows; moved to the client block), SQ-EF-14 (perf bot sends no move packets, the Shocked lock is a
+  packet mixin), SQ-IP-35 (second fault), CSW-22 (target column in Terralith cave biomes), CSW-55 (chilly fish not
+  slowed; docs and EffectConfig disagree: owner question). BF-FIX, rerun queued (`perf/runs/r1212w6/rerun.txt`):
+  SQ-IP-50 (lava pool over the void -> stone floor at -64), CSW-10 (goat fur is `cold_sweat:goat_fur` since CS-47),
+  SQ-ELB-17 (`#creativecommon:faraday_armor` also holds the 5 Dragon Loot pieces), SQ-ELB-18 (no `block_tags=` when
+  none), FBB-04 (recipe is 2 snowballs + 2 ice). OWNER: SQ-IP-34 (hiss sound), BR-103, BR-104, CMP-54, SQ-PF-43 look.
+  Slice 3 reruns SQ-FGD-15c, SQ-PF16-02, SQ-WGE-00b PASS. Owner questions: CSW-55 (should chilly water mobs be
+  slowed? cod in the frozen-ocean tank read `creativeelements:hot` in mid winter), CSW-22 (depth curve meant for
+  cave-free columns?), CSW-43 (target about 6, row says about +10: "up to 10"?).
+
+#### Slice 5 verdicts
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-CDJ-05 / SQ-DDP-01 rerun (I1) | PASS | fresh world: shell grep shows no 'removed id(s) dropped' line (expected); 49 removed ids listed at boot, no Unidentified mapping. Boot 0 half belongs to SQ-CDJ-11 |
+| YMB-01 | PASS | 16 checks passed |
+| YMB-05 | BATCH-FAULT | r1212 plan: client row (ymb_client.qb, do steps need capture driver) put in a server drive; rerun on a client; do needs the capture driver (qrun client on run_captures.py serve); do needs the capture driver (qrun client on run_captures.py serve); do needs t... |
+| YMB-09 | BATCH-FAULT | r1212 plan: client row (ymb_client.qb, do steps need capture driver) put in a server drive; rerun on a client; do needs the capture driver (qrun client on run_captures.py serve); do needs the capture driver (qrun client on run_captures.py serve); do needs t... |
+| YMB-02 | BATCH-FAULT | r1212 plan: id YMB-02 resolved to the client row in ymb_phase_b.qb (do steps need capture driver); the server row of the same id is in ymb_server.qb; rerun on a client, and plan needs per-file ids; do needs the capture driver (qrun client on run_captures.py... |
+| YMB-14 | BATCH-FAULT | r1212 plan: client row (ymb_phase_b.qb, do steps need capture driver) put in a server drive; rerun on a client; do needs the capture driver (qrun client on run_captures.py serve); do needs the capture driver (qrun client on run_captures.py serve); do needs... |
+| SQ-RSP-08 | PASS | 4 checks passed |
+| SQ-W2FP-06 | PASS | 12 checks passed |
+| SQ-W2G-09 | PASS | 7 checks passed |
+| SQ-EF-14 | BATCH-FAULT | Shocked lock is a ServerGamePacketListener handleMovePlayer mixin (ServerGamePacketListenerShockedMixin); perf bot (BotPlayer) sends no move packets, so the bot walk is not blocked (reached dist 9.74). Needs a real client or a new probe: not simple (default... |
+| SQ-IP-28 | PASS | read items=supplementaries:ash:16 (25 % of 64), timer checks passed |
+| SQ-IP-29 | PASS | a0-a4 clear_shard 30-41, a5 dirty_glass:16; red pit dirty_glass:16 (allowed by @pass); after 14 s all dirty_shard 30-41: both paths |
+| SQ-IP-30 | PASS | a2 dirty_glass_pane:32, other five clear_shard 29-49; b reads all dirty_shard 29-49: both paths |
+| SQ-IP-31 | PASS | 4 checks passed |
+| SQ-IP-32 | PASS | 3 checks passed |
+| SQ-IP-33 | FAIL | count /\[cdevtest\] verb=items items=supplementaries:ash:\d+ stacks=/ = 1, wanted >= 2; no line matches /\] IPR D33 water bottle sank/; tankard read 2 s and 6 s after it formed is still brewinandchewin:tankard:1, no ash (item_physics.md: tankard leaves ash... |
+| SQ-IP-34 | LOOK | open look 1: IP-34: a hiss each (sound, owner) |
+| SQ-IP-35 | BATCH-FAULT | r1212 judge: second fault after the r1206 tp fix: bot pb35 read at 13268 112.2 12987.6 (not at the fire, 172 blocks up) 6 s after the tp; cause of the drift not proven in the log (Chilly only effect); not refixed (default 11, second fault); no line matches... |
+| SQ-IP-49 | HARNESS | shell exit 1: IP49 water 0.0704 fire_res lava 0.0902 lava_vision lava 0.0705; FAIL: water 0.0704, fire resistance in lava 0.0902 (wanted < 0.6 x water), Lava Swimmer 0.0705; lava not slower than water, same as r1206 (0.0777); known, item-physics #20 |
+| SQ-IP-50 | BATCH-FAULT | r1212 judge: arena had no floor (stone fill at y -65 is out of the world), cube Size 0 fell out (outOfWorld damage) before the Pos read; floor added at -64, rerun; no line matches /\] IPR M50 small on the surface/; mc0 died of outOfWorld (void under the lav... |
+| SQ-PF-43 | FAIL | count /has the following entity data: "minecraft:chests/abandoned_mineshaft"/ = 0, wanted == 2; OWNER: profile part not driven here; row is a FAIL on the cart read (cart selector finds no entity even before /ccswap; scan counted 1 entity) |
+| SQ-ELB-01 | PASS | 8 checks passed |
+| SQ-ELB-04 | PASS | 8 checks passed |
+| SQ-ELB-17 | BATCH-FAULT | r1212 judge s10-s18, 2026-12-12: stale expectation (BF-FIX in the row; rerun queued perf/runs/r1212w6/rerun.txt); no line matches /verb=tag kind=item tag=creativecommon:faraday_armor n=4 ids=(?=\S*immersiveengineering:armor_faraday_head)(?=\S*immersiveengin... |
+| SQ-ELB-18 | BATCH-FAULT | r1212 judge s10-s18, 2026-12-12: stale expectation (BF-FIX in the row; rerun queued perf/runs/r1212w6/rerun.txt); no line matches /verb=tagsof id=creativeequipment:faraday_glove block_tags=\S+ item_tags=(?=\S*\bcurios:hands\b)(?=\S*creativecommon:faraday_gl... |
+| SQ-EFB-10 (earth, the beard band) | PASS | desert slab: sandstone 64771, stone 9426 (sandstone/granite beside), dirt 751, sand 184, grass 0: native; plains/taiga slabs stone-dominant under mountain villages (natural rock), dirt 844 / grass 9; no shot, below-sea-level edge look not checkable |
+| SQ-SALT-04 | PASS | raw_rock_salt_block count 441 before and 441 after 300 random-tick rounds (none dissolved); 5 patch_salt place lines |
+| SQ-STRS-02 | PASS | nether pregen 4199/4225 chunks at 26-29 cps, overworld mean tick 4.1 ms, overall 5.4 ms, TPS 20.0; JFR saved 72 MB |
+| SQ-STRS-03 | PASS | end pregen to 99.95% at 40-45 cps, overworld mean tick 3.9 ms, overall 6.3 ms, TPS 20.0; JFR saved 101 MB |
+| FBB-04 | BATCH-FAULT | r1212 judge s10-s18, 2026-12-12: stale expectation (BF-FIX in the row; rerun queued perf/runs/r1212w6/rerun.txt); no line matches /verb=rdetail id=\S+ serializer=minecraft:crafting_shaped result=frostbittenbackport:ice_ball\*1 ingredients=minecraft:snow,min... |
+| FBB-12 | PASS | 10 checks passed |
+| CMP-54 | OWNER | restart or rejoin not driven here; owner check |
+| BR-100 | HARNESS | shell exit 1: BR-100 bot y after the fall, 3 s later [-58.0, -58.0]; shell exit 1: BR-100 pig health 32 layers, stone, 4 layers [39.0, 40.0, 40.0] pig y in the pile -58.000400000000035; FAIL: moveto b100 reached ticks=369 dist=8.70 (0.0236 a tick, 0.47 bloc... |
+| BR-102 | PASS | 6 checks passed |
+| BR-103 | OWNER | fall speed in a pile is not timed server-side; owner or client check |
+| BR-104 | OWNER | jump in a pile has no bot verb; owner or client check |
+| BR-99 | HARNESS | shell exit 1: BR-99 walk ratios ['0.821', '0.431', '0.336'] want [0.953, 0.406, 0.3125] |
+| SRM-01 | PASS | 7 checks passed |
+| SRM-05 | HARNESS | shell exit 1: SRM-05 walk ratios ['0.792', '0.753', '0.721'] want [0.953, 0.906, 0.859]; shell exit 1: SRM-05 sprint ratios ['0.823', '0.785', '0.745'] stone bps 5.30 want [0.953, 0.906, 0.859] |
+| SRM-38 | PASS | 5 checks passed |
+| CSW-01 | PASS | csw01_cmp: main/item/world/client toml missing=0, no differs key; failed_to_parse_total=51 are other mods |
+| CSW-06 | PASS | 6 checks passed |
+| CSW-09 | PASS | 6 checks passed |
+| CSW-25 | FAIL | no line matches /Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5103 on attribute .* for entity c25fr is -0\.2/; no line matches /Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5103 on attribute .* for entity c25co is -0\.2/; /Value of modifier 6f0b6a... |
+| CSW-41 | PASS | 10 checks passed |
+| CSW-45 | FAIL | /c45[cef] has the following entity data: [1-9]\d*$/ matched: [12Dec2026 19:12:54.102] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: c45c has the following entity data: 140; count /Found no elements matching TicksFrozen/ = 2, wanted >= 3; PAS... |
+| CSW-10 | BATCH-FAULT | judge r1212w6, 2026-12-12: row still expected wardrobe:goat_fur; CS-47/CS-105 make cold_sweat:goat_fur the only goat fur; .qb rewritten; /cold_sweat:goat_fur:/ matched: [12Dec2026 19:15:09.781] [Server thread/INFO] [com.SaintAlfonzo.creativedevtools.test.Te... |
+| CSW-12 | PASS | 6 checks passed |
+| CSW-03 | PASS | 5 checks passed |
+| CSW-16 | PASS | stalk bud age0 -> age1 -> age2 -> base+top section after 3 glowstone uses; locate found soul_sand_valley at 260 70 256; Chilled on c16 after soul sprout; natural stalks count left to owner |
+| CSW-18 | PASS | 5 checks passed |
+| CSW-23 | PASS | 6 checks passed |
+| CSW-38 | PASS | c38 82.5 (tickwarp 200), c38b 60.0 in hoglin set: below |
+| CSW-08 | PASS | winter: temperate ocean ice 0 -> 0 (cold/plain oceans do not freeze, weather.md 3.x); frozen ocean 138 -> 144; summer 144 -> 155, no melt: weather.md says frozen ocean patches freeze over and never melt, so consistent |
+| CSW-22 | BATCH-FAULT | judge r1212w6 2026-12-12: column TX 0 TZ 0 at -416 32 416 sits in terralith cave biomes (deep_caves y32 and -16 read 32.5 cave, mantle_caves y-60 read 95.0 burning cave) so the plains depth curve is not read (row @fails names this); located lush caves at -2... |
+| CSW-24 | FAIL | no line matches /drift x1\.56$/; PASS: Body 50.0 -> 42.0 in 100 ticks (8, about 7.8 = 5 s x 1.56); iron indoors x0.60 matches doc, leather x0.40; death reset is a client row |
+| CSW-43 | PASS | values 5.983 (3 d desert) -> 5.969 after death (kept) -> 2.631 after 1 d snow: toward 0; magnitude 6 not 10 because target = share 0.5 x (surroundings - comfort center) capped at max 10 (ClothingRules.acclimationTarget); row text 'about +10' is the cap |
+| CSW-55 | BATCH-FAULT | judge r1212w6 2026-12-12: row expects vanilla minecraft:slowness on the tropical fish; since the level-effect rework the fish carries creativeelements:chilly (Health 3.0, never damaged, cod no slowness). Whether chilly counts as 'slowed' is unclear (EffectC... |
+| FBB-14 | PASS | 8 checks passed |
+| CWG-14 | PASS | drift columns 31888 (1 in 1.5 chunks has a drift), wet 0, deep supports permafrost 497 / stone 508 / snow_block 146, no cryosol; 21 wall columns of 103041 (heights 14 to 31 layers, 2 to 4 blocks), cross-section dig stays CQ-CWG-12 |
+| SQ-PF16-02 | PASS | 11 checks passed |
+| SQ-FGD-15c | PASS | MF natural inky 26 morel 26 (common, with 38 mooshrooms), DF inky 8 morel 4 (rare vs 29 mooshrooms), MG morel 23; all three shell checks exit 0 |
+| SQ-WGE-00b (step 3 to 5, all) | PASS | 1514 swaps in 117 templates, 0 worldgen problems in 270 files, waystone_ruins in ruins weight 1, no warn lines, moobloom check OK (38 spawn rules), END_DIVERS_PARSES |
+
+Counts: PASS 37, BATCH-FAULT 13, FAIL 5, HARNESS 4, OWNER 3, LOOK 1 (63 rows).
+
+Rerun-queued ids (`perf/runs/r1212w6/rerun.txt`): SQ-IP-50, CSW-10, SQ-ELB-17, SQ-ELB-18, FBB-04. Client-block ids: YMB-02, -05, -09, -14.
+
+### Slice 6
+
+Next 60 oldest (`perf/runs/r1212w7/plan.json`, 1 never run, last verdicts up to 2026-12-09 04:55; 50 server, 11
+worldgen) plus slice 4's SQ-SRM-06 rerun; 35 steps on the snapshot jars. Prescreen 1 likely (CWG-16: its forceload is in
+`zztest:snowy_slopes`, the prescreen checks only the overworld: false positive). Moved-key check: only SQ-SRM-06's
+`golems cooldown` prep, correct on the Compat toml. Remaining after this slice: 54 out-of-date server ids, then the 193
+wave 2 client ids and CQ-TT-07.
+
+- 20:52 drive r1212w7 started while slice 5 is judged.
+- 21:05 slice 5 judge s00-s09: `qbacklog.py` listed YMB-02, -05, -09, -14 (r1204y/ymb_client.qb, ymb_phase_b.qb) as
+  server rows (ids without `CQ-`, same gap as r1210u's CSW client ids); they ran in the server drive without a capture
+  driver: BATCH-FAULT, moved to the client block (`perf/runs/r1212s/client_rerun.txt`). YMB-02 also exists in
+  ymb_server.qb (same id in two files). Slice 6 and the remaining plan checked: no client-phase files. Tooling gap for
+  a later fix: qbacklog's client test should read the section's `@@phase` / file, not only the id prefix.

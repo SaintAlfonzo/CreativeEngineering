@@ -919,7 +919,9 @@ sleep 2
 > gamerule doFireTick false
 > fill 13719 -64 12999 13753 -55 13013 minecraft:air
 > fill 13719 -65 12999 13753 -61 13013 minecraft:stone
-> fill 13722 -64 13001 13732 -61 13005 minecraft:lava
+# r1212 BF-FIX: the -65 stone floor is out of the world, so the pool had void below it (the size 0 cube fell out of the world, outOfWorld); stone floor at -64, lava from -63
+> fill 13722 -64 13001 13732 -64 13005 minecraft:stone
+> fill 13722 -63 13001 13732 -61 13005 minecraft:lava
 > summon minecraft:magma_cube 13724.5 -60 13003.5 {Size:0,Tags:["mc0"],NoAI:0b,PersistenceRequired:1b}
 > summon minecraft:magma_cube 13730.5 -60 13003.5 {Size:1,Tags:["mc1"],PersistenceRequired:1b}
 sleep 8

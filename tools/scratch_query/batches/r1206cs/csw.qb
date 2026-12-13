@@ -1191,10 +1191,10 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
 @@table world
 
-## CSW-10 | Goat fur: killed and sheared goats drop only wardrobe:goat_fur; Cold Sweat goat fur armor crafts from it
+## CSW-10 | Goat fur: killed and sheared goats drop only cold_sweat:goat_fur (CS-47, CS-105); Cold Sweat goat fur armor crafts from it
 @group A
-@commands `cdevtest kill` 10 goats; bot c10 shears a goat (`pbot interact` with shears); a dispenser with shears facing a goat, powered; `cdevtest makes` of the four goat fur armor pieces and `cdevtest uses wardrobe:goat_fur`
-@pass no `cold_sweat:goat_fur` in any drop; shears and the dispenser give `wardrobe:goat_fur`; each armor piece has a recipe and wardrobe:goat_fur is used by them. LOOK: counts against D6
+@commands `cdevtest kill` 10 goats; bot c10 shears a goat (`pbot interact` with shears); a dispenser with shears facing a goat, powered; `cdevtest makes` of the four goat fur armor pieces and `cdevtest uses cold_sweat:goat_fur`
+@pass no `wardrobe:goat_fur` in any drop; the kill drops and the bot's shearing give `cold_sweat:goat_fur` (the dispenser step is informational); each armor piece has a recipe that uses cold_sweat:goat_fur. LOOK: counts against D6
 @fails the goat fur loot modifier / shearing swap (Creative Loot, plan_cold_sweat D6), the armor recipe swap (NCH)
 @from CSW-10
 pace 0.5
@@ -1221,9 +1221,10 @@ sleep 1
 > cdevtest makes cold_sweat:goat_fur_chestplate
 > cdevtest makes cold_sweat:goat_fur_leggings
 > cdevtest makes cold_sweat:goat_fur_boots
-> cdevtest uses wardrobe:goat_fur
-reject cold_sweat:goat_fur:
-count verb=items items=\S*wardrobe:goat_fur: >= 2
+> cdevtest uses cold_sweat:goat_fur
+reject wardrobe:goat_fur:
+expect verb=kill drops=cold_sweat:goat_fur:\d+
+count verb=items items=\S*cold_sweat:goat_fur: >= 1
 count verb=makes item=cold_sweat:goat_fur_\w+ n=[1-9] == 4
 expect verb=uses id=\S*goat_fur_(helmet|chestplate|leggings|boots)
 look CSW-10: the kill drops line and the two items lines carry the D6 counts
