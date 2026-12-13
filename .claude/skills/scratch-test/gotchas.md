@@ -910,3 +910,21 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   `@@phase` before starting the drive.
 - (r1212) A `qrun.py drive` started with `setsid` keeps running when a foreground `timeout N` probe of `drive resume`
   is killed; check `drive status` before restarting, so you do not start a second driver.
+
+## Silent servers, headers and JVM checks (r1212L)
+
+- (r1212L) A server that goes silent mid-row is either a long `cdevtest tickwarp` (a 72000-tick warp took 17 min) or a
+  real hang. Two `jcmd PID Thread.print` dumps a few seconds apart tell them apart: a warp shows the "Server thread"
+  RUNNABLE in different tick code; a hang shows the same parked stack. Save the dump in the step's `_res/` dir before
+  killing your own server. The r1212L hangs were a product deadlock (agent note
+  feature_writeup/agent_notes/entity-join-world-read-deadlock.md), found this way.
+- (r1212L) The row whose waits time out is not always the row that hung the server: the previous row's last command
+  may be the trigger (CSW-36's far forceload froze the server; CSW-43 only showed the stall).
+- (r1212L) Row headers must be `## ID | title`. `## ID (note)` (no `|`) parses as the id "ID (note)": `--rows ID`
+  selects nothing, and the row's `@group B` is read as group A, so it runs on the wrong world (9 rows skipped, 9 on a
+  flat world). Fix the header (`sed -E 's/^## ((SQ|CQ)-[A-Za-z0-9]+-[0-9A-Za-z]+) (\([^|]*)$/## \1 | \3/'`).
+- (r1212L) Drive step N runs in folder s(N-1) (step 129 in `s128`): give judges folder ranges, not step ranges.
+- (r1212L) `game_jvms.sh` used to count another session's single-file `java PerfParse.java ...` runs (seconds each,
+  cwd the instance root) as game JVMs, and `drive start` refused. It skips `java X.java` launches now.
+- (r1212L) `scratch_timer.py start RUN` right after a refused `drive start` arms a timer for a drive that never ran;
+  it reports TIMER-DEAD later. Start the timer after `drive status` shows the driver alive.

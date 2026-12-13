@@ -27,6 +27,7 @@ the note. A new note gets a link on its subsystem's line here (add a line for a 
 
 ## Crashes and item loss
 - **Crash triage and packet bugs** — crash, watchdog, kick, DecoderException, recipe book, ghost blocks, section packet, wind vane, Breezy, D&D drill, saw, exit hang, NVIDIA: [server-crash-triage-0929](server-crash-triage-0929.md), [server-crash-triage-1019](server-crash-triage-1019.md), [supplementaries-breezy-wind-vane-crash](supplementaries-breezy-wind-vane-crash.md), [dnd-drill-saw-server-crash](dnd-drill-saw-server-crash.md), [recipe-book-type-desync](recipe-book-type-desync.md), [ghost-blocks-null-state-packets](ghost-blocks-null-state-packets.md), [client-exit-hang-nvidia-gldebug](client-exit-hang-nvidia-gldebug.md)
+- **Server freeze, entity join** — deadlock, freeze, hang, silent server, EntityJoinLevelEvent, join handler, getBiome, chunk promotion, thread dump: [entity-join-world-read-deadlock](entity-join-world-read-deadlock.md)
 - **Inventory and item loss** — item loss, deleted items, Quark sort, backpack, pick block, creative middle-click, TrashSlot, trash slot: [item-loss-repro](item-loss-repro.md), [quark-sort-item-loss](quark-sort-item-loss.md), [creative-pick-block-desync](creative-pick-block-desync.md), [trashslot-pack-defaults](trashslot-pack-defaults.md)
 
 ## Structures and worldgen

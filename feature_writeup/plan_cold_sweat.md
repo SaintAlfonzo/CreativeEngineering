@@ -1147,6 +1147,11 @@ Owner notes: "center icon centered between hearts and food, 2nd icon centered be
   and armor, and fresh ones get their own clothing pool: fewer armor pieces, more cosmetics, cosmetics drop often
   (row `temperature #97`; agent rates: hat 25%, chest cosmetic 12%, armor piece 5% a slot, cosmetic drop 25%; overworld
   zombie, husk, drowned, zombie villager, skeleton, stray).
+- Ruling (owner, 2026-12-13): fresh undead are dressed after their chunk is generated, not in the join event. Reading
+  the biome and season there froze the server for good when worldgen undead joined during chunk promotion (scratch run
+  r1212L, three hangs; row `temperature #113`, cause in agent note
+  [entity-join-world-read-deadlock](agent_notes/entity-join-world-read-deadlock.md)). The join only marks and queues
+  the mob; the next server level tick with its chunk loaded dresses it (clothes appear one tick after spawn).
 - Ruling CS-180 (owner, 2026-12-12): the fletcher's belt is dropped (a quiver duplicate; Wardrobe registers no item);
   fletchers keep only their hat. The Nock Enough Arrows quiver stays removed; Supplementaries' quiver goes in a quiver
   slot that opens while a belt is worn, the belt slot or the back slot, and shift-click tries them in that order

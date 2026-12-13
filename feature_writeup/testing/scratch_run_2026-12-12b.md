@@ -318,7 +318,7 @@ Written 2026-12-13 at the owner's wrap-up call. Drives: rehearsals r1212Lreh (47
 - No command was refused by the permission mode.
 - Tool fixes this run: qrerun.py (a superseded copy no longer hides the live row), zpth_probe.js (class package creativecompat -> creativeelements), game_jvms.sh (single-file `java X.java` launches are no games).
 - Tooling follow-ups (TODO rows in the write-back): qrun should accept `## ID (note)` headers or qrowlint flag them (the form skipped 9 rows and put 9 on the wrong world group); qrehearse drops a row's `@needs` setup row; qlatest planned superseded rows; check_all comment_dates FAIL in two other sessions' files.
-- Creative Compat's SquidsAndWhales.java also reads the world from EntityJoinLevelEvent: check it for the same deadlock.
+- Join-handler audit (2026-12-13): only UndeadClothes read the world from EntityJoinLevelEvent; Creative Compat's SquidsAndWhales only adds AI goals (safe). Cause and rule: feature_writeup/agent_notes/entity-join-world-read-deadlock.md.
 - Disk: by-hand cleanup at 10:07 (9.5 -> 15 GB, perf/runs/r1212L/cleanup_2026-12-13.txt).
 
 ### 6.7 r1212Lr2 (deadlock fix check)
@@ -330,3 +330,4 @@ Stopped by the runner at the owner's "finish up" (2026-12-13 14:46), during step
 - Reading: about 17 minutes of fresh-world play past the old trigger with no hang. That is good evidence, not proof; the in-game test IDs in 6.4 confirm it.
 - 2026-12-13 14:36 r1212Lr2 step 1 on the fixed jar: CSW-36 passed the 6286-block snowy_plains locate and far forceload (14:28:38) where the old jar froze, finished at 14:35, server still logging; CSW-43 running. Hand-over section 6 written (owner wrap-up call); TODO write-back delegated to a doc-pass agent.
 - 2026-12-13 14:46 owner: finish up. r1212Lr2 stopped (own unit r1212Lr2-drive3 and own server pid 2195259) after a thread dump showed normal ticking in CSW-43; results in 6.7. Check-in timers stopped. game_jvms.sh empty. RUNNER.md released.
+- 2026-12-13 14:50 docs wrap-up (owner: wrap up = documentation): agent note feature_writeup/agent_notes/entity-join-world-read-deadlock.md (indexed in agent_notes/README.md), ruling line in plan_cold_sweat.md (CS-177 block), scratch-test gotchas section 'Silent servers, headers and JVM checks (r1212L)', SquidsAndWhales audit (safe). Changelog: no bullet; the mob-clothes feature is unreleased and not yet in unreleased.md, so its plan-finish bullet covers the fix. Cold sweat writeup and test list update stays at plan finish (CLAUDE.md).
