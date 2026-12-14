@@ -54,9 +54,9 @@ i.t_clothing_prismarine = '#creativeelements:clothing/prismarine';
 i.t_clothing_wooden = '#creativeelements:clothing/wooden';
 i.t_clothing_cardboard = '#creativeelements:clothing/cardboard';
 i.t_clothing_slime = '#creativeelements:clothing/slime';
-// clothing families renamed (temperature #106, CS-167): warm clothing warms, cool clothing cools; leather is its own
-// neutral pull family (CS-188)
-i.t_clothing_leather = '#creativeelements:clothing/leather';
+// clothing families renamed (temperature #106, CS-167): warm clothing warms, cool clothing cools; comfortable
+// equipment pulls toward comfortable's middle from either side (CS-194)
+i.t_clothing_comfortable = '#creativeelements:clothing/comfortable';
 i.t_clothing_warm_chilly = '#creativeelements:clothing/warm_chilly';
 i.t_clothing_warm_cold = '#creativeelements:clothing/warm_cold';
 i.t_clothing_cool = '#creativeelements:clothing/cool';
@@ -225,6 +225,11 @@ i.blueberry_pips = 'hearthandharvest:blueberry_pips';
 i.t_farmers_hats = '#hearthandharvest:farmers_hats';
 i.farmerbrim = 'simplehats:farmerbrim';
 i.summerhat = 'simplehats:summerhat';
+i.explorerhat = 'simplehats:explorerhat';
+i.fez = 'simplehats:fez';
+i.fishing_hat = 'simplehats:fishing_hat';
+i.bandana = 'simplehats:bandana';
+i.bandanargb = 'simplehats:bandanargb';
 i.t_seeds_blueberry = '#forge:seeds/blueberry';
 // Hearth and Harvest kept content (hearth_and_harvest.md 2.1, 3.1), Creative Delight member hearthandharvest
 i.hops = 'hearthandharvest:hops';
