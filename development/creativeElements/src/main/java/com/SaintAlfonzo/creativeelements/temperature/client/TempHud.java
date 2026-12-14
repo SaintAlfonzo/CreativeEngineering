@@ -192,7 +192,9 @@ public final class TempHud {
 		if (com.SaintAlfonzo.creativeelements.temperature.CueRules.wet(TempClientState.CUES.getOrDefault(mc.player.getId(), 0)) > 0) {
 			parts.add(Component.translatable("creativeelements.temperature.cause.wet"));
 		}
-		if (com.SaintAlfonzo.creativeelements.temperature.Wetness.stickyContact(mc.player) > 0) {
+		// sticky (CS-164): the Sticky effect outside the fluid (its slime warming); in the fluid its heat counts
+		if (com.SaintAlfonzo.creativeelements.temperature.Sticky.level(mc.player) > 0
+				&& !com.SaintAlfonzo.creativeelements.temperature.Sticky.inFluid(mc.player)) {
 			parts.add(Component.translatable("creativeelements.temperature.cause.sticky"));
 		}
 		for (ResourceLocation id : CAUSE_EFFECTS) {

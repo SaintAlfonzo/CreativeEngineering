@@ -1379,7 +1379,7 @@
 		#Share slower per worn armor piece (4 pieces = 40%).
 		#Range: 0.0 ~ 1.0
 		armorPiece = 0.1
-		#Share slower per warming clothing piece (leather, warm_chilly, warm_cold), in place of armorPiece.
+		#Share slower per warming clothing piece (warm_chilly, warm_cold), in place of armorPiece.
 		#Range: 0.0 ~ 1.0
 		warmPiece = 0.15
 		#Never slower than this share.
@@ -1392,7 +1392,7 @@
 	#armor, insulation, Warmth and Frigidness, foods. A Cosmetic Armor Reworked slot overrides the real slot (CS-61).
 	[temperature.clothing]
 		#Item tag prefix of the families: metal, netherite, epic, dragon, bone, diamond, prismarine,
-		#wooden, cardboard, slime, leather, warm_chilly, warm_cold, cool, sun_hat, shell, hats, elytra.
+		#wooden, cardboard, slime, comfortable, warm_chilly, warm_cold, cool, sun_hat, shell, hats, elytra.
 		familyTagPrefix = "creativeelements:clothing/"
 		#Felsic: a full set keeps the body from falling past chilly (row temperature #90).
 		felsicTag = "creativeelements:clothing/felsic"
@@ -1428,9 +1428,9 @@
 		#Slime: levels warmer from warm's hot edge up (never into burning).
 		#Range: 0.0 ~ 10.0
 		slimeHigh = 2.0
-		#Leather (CS-188): levels toward comfortable's middle from either side, never past it.
+		#Comfortable equipment (CS-194): levels toward comfortable's middle from either side, never past it.
 		#Range: 0.0 ~ 10.0
-		leather = 1.0
+		comfortable = 1.0
 		#Warm clothing for chilly weather: levels warmer, up to warm's hot edge.
 		#Range: 0.0 ~ 10.0
 		clothesChilly = 1.5
@@ -1509,6 +1509,9 @@
 		#Cold Sweat body units (-100 to 100) to points, for its waterskins and foods.
 		#Range: 0.0 ~ 10.0
 		coldSweatBodyPoints = 0.5
+		#Soul sprout (CS-195): its pull toward warm's middle runs over this many seconds (0 = at once).
+		#Range: 0 ~ 600
+		soulSproutSeconds = 15
 
 	#What the player feels (2.6): one effect per level away from comfortable, set from the body temperature
 	#once a second. A level also has every effect of the milder levels on its side. Shares are 0 to 1.
@@ -1710,9 +1713,17 @@
 		#Sticky lasts this many ticks, or until water touches the player.
 		#Range: 1 ~ 72000
 		stickyTicks = 600
-		#Jump speed kept while sticky.
+		#Jump speed kept while sticky (CS-164: 0.5 = honey's, no full-block jump).
 		#Range: 0.0 ~ 1.0
-		stickyJump = 0.7
+		stickyJump = 0.5
+		#Movement speed while sticky and on the ground outside a sticky fluid (CS-164); a block that slows more wins, never both.
+		#Range: 0.05 ~ 1.0
+		stickySpeed = 0.6
+		#Share of each tick's motion kept in a sticky fluid (CS-164, close to lava); Sugar Rush moves as in water.
+		#Range: 0.05 ~ 1.0
+		stickyFluidDrag = 0.5
+		#Blocks (ids or #tags) that leave mobs and players touching them half sticky (CS-164).
+		stickyBlocks = ["minecraft:honey_block", "minecraft:slime_block"]
 
 	#Kegs (2.11): Brewin' and Chewin' kegs read the block heat at the keg; five steps kept.
 	[temperature.kegs]

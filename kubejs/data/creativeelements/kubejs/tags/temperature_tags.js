@@ -70,19 +70,21 @@ ServerEvents.tags('item', e => {
 	// Slime: warmer from mid-cold, more the warmer it is, never into burning.
 	t.add(e, i.t_clothing_slime, [i.ia_slime_helmet, i.ia_slime_chestplate, i.ia_slime_leggings, i.ia_slime_boots,
 		i.sticky_boots_boots])
-	// Leather (CS-188): toward comfortable's middle by 1 level from either side, never past it (warm and cool clothing
-	// do 1.5 times that on their own side). Leather (vanilla, goggles, backtank, top hat), the Vinery apron, leggings
-	// and boots (CS-129), chef's hats like a leather helmet (CS-167), Wardrobe's leather, brewing and fishing aprons.
-	t.add(e, i.t_clothing_leather, [i.leather_helmet, i.leather_chestplate, i.leather_leggings, i.leather_boots,
+	// Comfortable equipment (CS-194): toward comfortable's middle by 1 level from either side, never past it (warm and
+	// cool clothing do 1.5 times that on their own side). Wardrobe's leather, brewing and fishing aprons (CS-188), Simple
+	// Hats explorer hat, fez, fishing hat and bandanas (CS-186).
+	t.add(e, i.t_clothing_comfortable, [i.leather_apron, i.brewing_apron, i.fishing_apron,
+		i.explorerhat, i.fez, i.fishing_hat, i.bandana, i.bandanargb])
+	// Warm clothing for chilly weather (temperature #106): 1.5 levels warmer, up to warm's hot edge. Leather (vanilla,
+	// goggles, backtank, top hat; leather is chilly-weather clothing again, CS-194), the Vinery apron, leggings and boots
+	// (CS-129), chef's hats like a leather helmet (CS-167), IA robe and divine, IE earmuffs (CS-167).
+	t.add(e, i.t_clothing_warm_chilly, [i.leather_helmet, i.leather_chestplate, i.leather_leggings, i.leather_boots,
 		i.goggle_leather_helmet, i.leather_backtank, i.leather_top_hat_helmet,
 		i.vinemaker_apron, i.vinemaker_leggings, i.vinemaker_boots,
 		i.black_chefs_hat, i.blue_chefs_hat, i.brown_chefs_hat, i.cyan_chefs_hat, i.gray_chefs_hat, i.green_chefs_hat,
 		i.light_blue_chefs_hat, i.light_gray_chefs_hat, i.lime_chefs_hat, i.magenta_chefs_hat, i.orange_chefs_hat,
 		i.pink_chefs_hat, i.purple_chefs_hat, i.red_chefs_hat, i.white_chefs_hat, i.yellow_chefs_hat,
-		i.leather_apron, i.brewing_apron, i.fishing_apron])
-	// Warm clothing for chilly weather (temperature #106): 1.5 levels warmer, up to warm's hot edge. IA robe and divine,
-	// IE earmuffs (CS-167).
-	t.add(e, i.t_clothing_warm_chilly, [i.ia_robe_helmet, i.ia_robe_chestplate, i.ia_robe_leggings, i.ia_robe_boots,
+		i.ia_robe_helmet, i.ia_robe_chestplate, i.ia_robe_leggings, i.ia_robe_boots,
 		i.ia_divine_helmet, i.ia_divine_chestplate, i.ia_divine_leggings, i.ia_divine_boots, i.earmuffs])
 	// Warm clothing for cold weather (temperature #106): 2.5 levels warmer, never into burning.
 	t.add(e, i.t_clothing_warm_cold, [i.snowy_helmet, i.snowy_chestplate, i.snowy_leggings, i.snowy_boots,
@@ -113,7 +115,7 @@ ServerEvents.tags('item', e => {
 	// Cool clothing (tooltip and JEI page): every family that cools in heat.
 	t.add(e, i.t_cool_clothing, [i.t_clothing_metal, i.t_clothing_netherite, i.t_clothing_epic, i.t_clothing_dragon,
 		i.t_clothing_diamond, i.t_clothing_bone, i.t_clothing_shell, i.t_clothing_wooden, i.t_clothing_cool,
-		i.t_clothing_sun_hat, i.t_clothing_leather])
+		i.t_clothing_sun_hat, i.t_clothing_comfortable])
 
 	// Insulation kinds (temperature #55, #56; CS-133; families doc 3d): the items in creativeelements:insulation/<kind>
 	// sew as that kind at the sewing table; side, set bonus, own-material armor and return item stay in

@@ -99,7 +99,7 @@ public final class TempTooltips {
 			case SHELL -> out.add(lowers(s * p.shellLevels, Double.NaN, style, unit, p));
 			case COOL -> out.add(lowers(s * p.warmClothesLevels, e[1], style, unit, p));
 			case SUN_HAT -> out.add(lowers(s * p.warmClothesLevels, TempScale.comfortableCenter(p), style, unit, p));
-			case LEATHER -> out.add(toward(s * p.leatherLevels, style, unit, p));
+			case COMFORTABLE -> out.add(toward(s * p.comfortableLevels, style, unit, p));
 			case WARM_CHILLY -> out.add(raises(s * p.chillyClothesLevels, e[4], style, unit, p));
 			case WARM_COLD -> out.add(raises(s * p.coldClothesLevels, e[5], style, unit, p));
 			case SLIME -> out.add(style == Style.SIMPLE ? Line.of("raises")

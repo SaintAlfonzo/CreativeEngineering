@@ -15,7 +15,7 @@ public final class HeatConfig {
 
 	private final ForgeConfigSpec.IntValue waterLevelsBelow, lavaBurningTicks, reach, maxSources, cacheTicks, stickyTicks;
 	private final ForgeConfigSpec.DoubleValue waterMax, neutralSkin, pipeShare, share, wall, belowWater, soulTarget,
-			wetShare, rainMax, rainPerSecond, drySecondsCold, drySecondsMid, drySecondsHot, netherDry, stickyJump,
+			wetShare, rainMax, rainPerSecond, drySecondsCold, drySecondsMid, drySecondsHot, netherDry, stickyJump, stickySpeed, stickyFluidDrag,
 			drinkPoints, heldShare, heldMax, kegSlow, kegFast, soulCoolPerSecond, fridgeWater, fridgeCoolPerUpdate;
 	private final ForgeConfigSpec.IntValue fridgeUpdatesPerDay;
 	private final ForgeConfigSpec.ConfigValue<List<? extends String>> warmWaterBiomes;
@@ -25,6 +25,8 @@ public final class HeatConfig {
 	public final ForgeConfigSpec.ConfigValue<List<? extends String>> fluids;
 	/** Drying items: "item=result". */
 	public final ForgeConfigSpec.ConfigValue<List<? extends String>> dryingItems;
+	/** Blocks that leave whoever touches them half sticky (CS-164). */
+	public final ForgeConfigSpec.ConfigValue<List<? extends String>> stickyBlocks;
 	public final ForgeConfigSpec.ConfigValue<String> stickyFluidTag, divingHelmetTag, divingChestTag, divingBootsTag;
 	public final ForgeConfigSpec.BooleanValue sources, entities, machines, wetness, soulFire;
 	/** Machines whose running state lives in the block entity (CS-68 machines, row temperature #91). */
@@ -121,7 +123,14 @@ public final class HeatConfig {
 				.define("stickyFluidTag", "creativeelements:sticky");
 		stickyTicks = b.comment("Sticky lasts this many ticks, or until water touches the player.")
 				.defineInRange("stickyTicks", d.stickyTicks, 1, 72000);
-		stickyJump = dbl(b, "stickyJump", "Jump speed kept while sticky.", d.stickyJump, 0, 1);
+		stickyJump = dbl(b, "stickyJump", "Jump speed kept while sticky (CS-164: 0.5 = honey's, no full-block jump).", d.stickyJump, 0, 1);
+		stickySpeed = dbl(b, "stickySpeed", "Movement speed while sticky and on the ground outside a sticky fluid (CS-164); a block that slows more wins, never both.",
+				d.stickySpeed, 0.05, 1);
+		stickyFluidDrag = dbl(b, "stickyFluidDrag", "Share of each tick's motion kept in a sticky fluid (CS-164, close to lava); Sugar Rush moves as in water.",
+				d.stickyFluidDrag, 0.05, 1);
+		stickyBlocks = b.comment("Blocks (ids or #tags) that leave mobs and players touching them half sticky (CS-164).")
+				.defineListAllowEmpty(List.of("stickyBlocks"), () -> List.of("minecraft:honey_block", "minecraft:slime_block"),
+						o -> o instanceof String);
 		b.pop();
 
 		b.comment("Kegs (2.11): Brewin' and Chewin' kegs read the block heat at the keg; five steps kept.").push("kegs");
@@ -215,6 +224,8 @@ public final class HeatConfig {
 		p.netherDry = netherDry.get();
 		p.stickyTicks = stickyTicks.get();
 		p.stickyJump = stickyJump.get();
+		p.stickySpeed = stickySpeed.get();
+		p.stickyFluidDrag = stickyFluidDrag.get();
 		p.drinkPoints = drinkPoints.get();
 		p.heldShare = heldShare.get();
 		p.heldMax = heldMax.get();

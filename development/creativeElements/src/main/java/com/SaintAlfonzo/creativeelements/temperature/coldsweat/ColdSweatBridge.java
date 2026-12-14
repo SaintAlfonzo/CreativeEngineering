@@ -88,10 +88,9 @@ public final class ColdSweatBridge {
 			if (units == 0) return;
 			if ("cold_sweat:soul_sprout".equals(item)) {
 				// row temperature #102 (CS-137): no Chilled; the body moves toward warm's middle by the sprout's size,
-				// from either side, never past it
+				// from either side, never past it, spread over soulSproutSeconds (CS-195)
 				TempParams p = WorldTemperature.params();
-				BodyTemperature.set(player, ClothingRules.soulSprout(BodyTemperature.get(player),
-						Math.abs(ClothingRules.fromColdSweatBody(units, p)), p));
+				BodyTemperature.addSoulSprout(player, Math.abs(ClothingRules.fromColdSweatBody(units, p)), p);
 				return;
 			}
 			if (duration > 0) {

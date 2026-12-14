@@ -60,10 +60,12 @@ public final class HeatParams {
 
 	// ── sticky (blockrunner #32) ────────────────────────────────────────
 	public int stickyTicks = 600;
-	/** Jump speed kept while sticky. */
-	public double stickyJump = 0.7;
-	/** Movement speed share lost while sticky (Slowness I). */
-	public double stickySlow = 0.15;
+	/** Jump speed kept while sticky (CS-164: honey's 0.5, so no full-block jump). */
+	public double stickyJump = 0.5;
+	/** Movement speed while sticky and grounded outside a sticky fluid (CS-164), never stacking with a block's slowdown. */
+	public double stickySpeed = 0.6;
+	/** Share of each tick's motion kept in a sticky fluid (CS-164: close to lava); Sugar Rush moves as in water. */
+	public double stickyFluidDrag = 0.5;
 
 	// ── waterskins (2.9) ────────────────────────────────────────────────
 	/** One drink moves the body at most this far toward the water's temperature; a pour wets at it. */

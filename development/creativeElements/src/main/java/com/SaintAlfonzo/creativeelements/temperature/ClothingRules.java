@@ -20,7 +20,7 @@ public final class ClothingRules {
 	 */
 	public enum Family {
 		NONE, PLAIN, METAL, NETHERITE, EPIC, DRAGON, BONE, DIAMOND, PRISMARINE, WOODEN, CARDBOARD, SLIME,
-		LEATHER, WARM_CHILLY, WARM_COLD, COOL, SUN_HAT, SHELL, HATS, ELYTRA;
+		COMFORTABLE, WARM_CHILLY, WARM_COLD, COOL, SUN_HAT, SHELL, HATS, ELYTRA;
 
 		/** The item tag path under the family tag prefix ({@code creativeelements:clothing/<path>}). */
 		public String path() {
@@ -33,11 +33,11 @@ public final class ClothingRules {
 		}
 
 		/**
-		 * Warming clothing: slows the drift more (EX-11, CS-52 "warm clothing piece 15%"). Leather keeps the slower drift
-		 * it had as chilly-weather clothing before CS-188.
+		 * Warming clothing: slows the drift more (EX-11, CS-52 "warm clothing piece 15%"). Leather is warm clothing for
+		 * chilly weather again (CS-194); comfortable equipment is not warming.
 		 */
 		public boolean warming() {
-			return this == LEATHER || this == WARM_CHILLY || this == WARM_COLD;
+			return this == WARM_CHILLY || this == WARM_COLD;
 		}
 
 		/** No temperature effect at all; the tooltip says so (cardboard, hats, elytra). */
@@ -47,7 +47,7 @@ public final class ClothingRules {
 
 		/** Families with a tag (everything but NONE and PLAIN), in lookup order: specific families first. */
 		public static final Family[] TAGGED = {DRAGON, EPIC, NETHERITE, DIAMOND, METAL, PRISMARINE, BONE, SHELL, WOODEN,
-				SLIME, WARM_COLD, WARM_CHILLY, LEATHER, COOL, SUN_HAT, CARDBOARD, ELYTRA, HATS};
+				SLIME, WARM_COLD, WARM_CHILLY, COMFORTABLE, COOL, SUN_HAT, CARDBOARD, ELYTRA, HATS};
 	}
 
 	/** Slots in {@link TempParams#slotShares} order. */
@@ -128,8 +128,8 @@ public final class ClothingRules {
 		if ((s = share(slots, p, Family.WOODEN)) > 0 && (x <= e[1] || x >= e[4])) t = pull(t, s * p.woodenLevels * lv, c);
 		// slime: warms from mid-cold, more the warmer it is; never into burning
 		if ((s = share(slots, p, Family.SLIME)) > 0) t = up(t, s * slimeLevels(x, p) * lv, below(e[5]));
-		// leather (CS-188): toward comfortable's middle from either side, never past it
-		if ((s = share(slots, p, Family.LEATHER)) > 0) t = pull(t, s * p.leatherLevels * lv, c);
+		// comfortable equipment (CS-194): toward comfortable's middle from either side, never past it
+		if ((s = share(slots, p, Family.COMFORTABLE)) > 0) t = pull(t, s * p.comfortableLevels * lv, c);
 		// warm clothing (temperature #106): up to warm's hot edge (chilly weather) or hot's burning edge (cold weather)
 		if ((s = share(slots, p, Family.WARM_CHILLY)) > 0) t = up(t, s * p.chillyClothesLevels * lv, below(e[4]));
 		if ((s = share(slots, p, Family.WARM_COLD)) > 0) t = up(t, s * p.coldClothesLevels * lv, below(e[5]));
@@ -185,13 +185,13 @@ public final class ClothingRules {
 	}
 
 	/**
-	 * Sticky fluids (CS-71, row temperature #74): the slime share a sticky fluid gives, 0 none, 1 touching or walking on
-	 * one (slime leggings and boots), 2 swimming in one (the full slime set).
+	 * Sticky (CS-164, row temperature #74): the slime share of the Sticky effect, full sticky = 2 slime pieces
+	 * (leggings and boots), half sticky = 1 (boots), none while in a sticky fluid (the fluid's own heat applies there).
 	 */
-	public static double stickyShare(int contact, TempParams p) {
-		if (contact <= 0) return 0;
-		if (contact >= 2) return 1;
-		return p.slotShares.length < 4 ? 0.5 : p.slotShares[2] + p.slotShares[3];
+	public static double stickyShare(int level, boolean inStickyFluid, TempParams p) {
+		if (level <= StickyRules.NONE || inStickyFluid) return 0;
+		if (p.slotShares.length < 4) return level >= StickyRules.FULL ? 0.5 : 0.25;
+		return level >= StickyRules.FULL ? p.slotShares[2] + p.slotShares[3] : p.slotShares[3];
 	}
 
 	/**
@@ -312,6 +312,15 @@ public final class ClothingRules {
 	/** The soul sprout (row temperature #102, CS-137): the body {@code points} toward warm's middle, never past it. */
 	public static double soulSprout(double body, double points, TempParams p) {
 		return pull(body, Math.max(0, points), TempScale.center(TempScale.Level.WARM, p));
+	}
+
+	/**
+	 * One second of a timed soul sprout pull (CS-195): {@code remaining} points left over {@code secondsLeft} seconds
+	 * (1 or less: all of it now), never negative.
+	 */
+	public static double soulSproutStep(double remaining, int secondsLeft) {
+		double r = Math.max(0, remaining);
+		return secondsLeft <= 1 ? r : r / secondsLeft;
 	}
 
 	/** Cold Sweat body units (its -100 to 100 core) to points. */

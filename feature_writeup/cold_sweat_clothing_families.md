@@ -65,8 +65,8 @@ Rates are TBD unless a number is given. Members are last.
 | wooden | yes | pull | +0.5 level starting at the cold edge of chilly, -0.5 starting at the hot edge of warm (full set) | stops at comfortable |  | IA wooden, wardrobe broken barrel |
 | cardboard | yes | none | none | none | tooltip says it has no temperature effect | dustrial cardboard |
 | slime | yes | flat | +1 level from mid-cold; +1 at mid-comfortable easing in 5 steps to +2 at the hot edge of warm, +2 beyond (full set) | up to the edge of hot, never burning |  | IA slime, create sticky boots |
-| leather (CS-188) | yes | pull | 1 level toward comfortable from below and above (full set) | stops at comfortable |  | leather (vanilla, creategoggles, top hat, backtank), Vinery apron, leggings and boots (CS-129), chef's hats (CS-167), Wardrobe leather, brewing and fishing aprons |
-| warm_chilly (was clothes_chilly, `temperature #106`) | yes | flat | +1.5 levels (full set) | up to the hot edge of warm |  | IA robe, IA divine, IE earmuffs, other temperate clothing |
+| comfortable (CS-194) | yes | pull | 1 level toward comfortable from below and above (full set) | stops at comfortable's middle | no slower drift (not warming clothing) | Wardrobe leather, brewing and fishing aprons (CS-188), Simple Hats explorer hat, fez, fishing hat, bandana, dyeable bandana (CS-186) |
+| warm_chilly (was clothes_chilly, `temperature #106`) | yes | flat | +1.5 levels (full set) | up to the hot edge of warm |  | leather (vanilla, creategoggles, top hat, backtank; again since CS-194), Vinery apron, leggings and boots (CS-129), chef's hats (CS-167), IA robe, IA divine, IE earmuffs, other temperate clothing |
 | warm_cold (was clothing_cold) | yes | flat | +2.5 levels (full set) | up to the burning edge of hot (never burning from clothes alone) |  | wardrobe snowy, snowy hood, taiga, wool vest, Cold Sweat goat fur set, AM froststalker, moose, snow fox hat, AM frontier cap (raccoon) |
 | cool (was clothing_warm) | yes | flat | cools 1.5 levels (full set) | down to the cold edge of chilly | cools in any place, more the hotter it is | wardrobe desert, jungle, savanna, AM sombrero, kimono, roadrunner, flying fish, AM emu leggings, Cold Sweat hoglin set |
 | shell | yes | flat | -0.5 level (full set) | none | slightly cool | vanilla turtle, creategoggles turtle, shulker shell, AM centipede, crocodile, rocky roller, spiked turtle shell |
@@ -107,8 +107,8 @@ Rates are TBD unless a number is given. Members are last.
   menu on its own background. Since 2026-12-13 (CS-133) the items of each kind are the item tag `creativeelements:insulation/<kind>`
   (`temperature_tags.js`, dict keys `i.t_insulation_<kind>`); the config line keeps side, set bonus, own-material armor
   and the return item.
-- Ratio rule (CS-188, plan 11.14): warm and cool clothing are at least 1.5 times leather's pull from one side: leather
-  1.0, warm_chilly 1.5, warm_cold 2.5, cool 1.5 levels for a full set.
+- Ratio rule (CS-188, CS-194, plan 11.15): warm and cool clothing are at least 1.5 times comfortable equipment's pull
+  from one side: comfortable 1.0, warm_chilly 1.5 (leather among them), warm_cold 2.5, cool 1.5 levels for a full set.
 
 ### 3d. Insulation kinds, current and proposed
 
@@ -191,8 +191,8 @@ Every armor, insulation item and food with an effect gets a line. Exact form (de
 `[lowers body temp]`, `[raises body temp]`, `[keeps body temp comfortable]`. A server option picks the form
 (`tooltipStyle` = `exact` or `simple`, name TBD). Cardboard, elytra and hats with no theme show a line saying they have no temperature effect.
 Since 2026-12-13 (CS-135, `temperature #57`): a Felsic piece reads `[25% less cold below <chilly's cold edge>]` (per
-piece); an insulated piece reads "Insulated with X" with its effect on an indented line under it; leather reads its
-pull `[x toward <comfortable's middle>]`.
+piece); an insulated piece reads "Insulated with X" with its effect on an indented line under it; comfortable equipment
+(CS-194) reads its pull `[x toward <comfortable's middle>]`.
 
 ## 6. Open
 

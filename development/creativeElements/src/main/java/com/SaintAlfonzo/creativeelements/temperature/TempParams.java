@@ -145,8 +145,11 @@ public final class TempParams {
 	public double woodenLevels = 0.5;
 	/** Slime: +slimeLow from mid-cold, easing in 5 steps from mid-comfortable to +slimeHigh at warm's hot edge. */
 	public double slimeLow = 1.0, slimeHigh = 2.0;
-	/** Leather (CS-188): toward comfortable's middle from either side, never past it; warm and cool clothing do 1.5x. */
-	public double leatherLevels = 1.0;
+	/**
+	 * Comfortable equipment (CS-194: Wardrobe aprons, desert-style Simple Hats): toward comfortable's middle from either
+	 * side, never past it; warm and cool clothing do 1.5x on their own side.
+	 */
+	public double comfortableLevels = 1.0;
 	/** Warm clothing for chilly weather (robes, earmuffs; up to warm's hot edge) and for cold weather (up to hot's burning edge). */
 	public double chillyClothesLevels = 1.5, coldClothesLevels = 2.5;
 	/** Cool clothing: cools by this much (sun hats too, in heat only), this share of it below comfortable's middle. */
@@ -184,6 +187,8 @@ public final class TempParams {
 	public double spicyBurnFactor = 2.0;
 	/** Cold Sweat body units (-100 to 100) to points, for its waterskins and foods. */
 	public double coldSweatBodyPoints = 0.5;
+	/** The soul sprout's pull toward warm's middle runs over this many seconds (CS-195; 0 = at once). */
+	public int soulSproutSeconds = 15;
 
 	static Map<String, Double> defaultCaves() {
 		Map<String, Double> m = new LinkedHashMap<>();

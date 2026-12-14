@@ -4,7 +4,7 @@
 // 6.2; rulings SN-H16; rows blockrunner #30, temperature #8, #19, #28).
 // - "Warm clothing" on every item in #minecraft:freeze_immune_wearables (snow_tags.js fills it).
 // - "Cool clothing" on every item in #creativeelements:cool_clothing (temperature_tags.js): metal, netherite, echo,
-//   Felsic, dragon, cool clothing, sun hats, leather (temperature #106, CS-188).
+//   Felsic, dragon, cool clothing, sun hats, comfortable equipment (temperature #106, CS-194).
 // - Either kind also gets "Works in a cosmetic armor slot" (Cosmetic Armor Reworked slots count for temperature).
 // - "Warming food", "Cooling food", "Spicy food" on the food/warm, food/cold and food/spicy tags.
 // Tags sync from the server on join, so each tooltip checks the tags (addAdvancedToAll), as Creative Delight's
@@ -40,13 +40,13 @@ JEIEvents.information(e => {
 		Text.of('Warm clothing: wearing any piece keeps you from freezing in powder snow; deep snow and powder snow need more pieces the deeper you are, from the boots up.'),
 		Text.of('Warm boots stand on top of deep snow and powder snow. Crouch to sink, jump to climb back up; letting go of crouch stops at the next half block.'),
 		Text.of('Without them you sink into deep snow up to half its height and wade slowly.'),
-		Text.of('Warm clothing: robes and earmuffs warm you by 1.5 levels for a full set, cold-weather fur and wool by 2.5. Leather pulls you 1 level toward comfortable from cold and heat alike. Your body temperature also changes more slowly. Works in a cosmetic armor slot.'),
+		Text.of('Warm clothing: leather, robes and earmuffs warm you by 1.5 levels for a full set, cold-weather fur and wool by 2.5. Your body temperature also changes more slowly. Works in a cosmetic armor slot.'),
 	])
 	e.addItem(i.t_cool_clothing, [
 		Text.of('Cool clothing: cools you in the heat; your body temperature changes a little more slowly.'),
 		Text.of('Metal: 1 level cooler, from hot down to just above freezing, and it reflects much of the heat of fires and other hot blocks. Diamond: 2 levels cooler in the same range.'),
 		Text.of('Netherite: 2 levels toward comfortable, from heat and cold alike, never past it. Botania, echo, felsic, pneumatic and Thermoweave armor: 3 levels. Each felsic piece keeps out a quarter of the cold below chilly; a full set keeps you from getting colder than chilly. A full dragon set keeps you comfortable.'),
-		Text.of('Bone and shell: half a level cooler. Wooden: half a level toward comfortable when cold or hot. Cool clothing: 1.5 levels cooler (half of that when not warm). Sun hats: cooler in the heat only. Leather: 1 level toward comfortable.'),
+		Text.of('Bone and shell: half a level cooler. Wooden: half a level toward comfortable when cold or hot. Cool clothing: 1.5 levels cooler (half of that when not warm). Sun hats: cooler in the heat only. Comfortable equipment (Wardrobe aprons, explorer and fishing hats, fez, bandanas): 1 level toward comfortable from cold and heat alike, never past it.'),
 		Text.of('Values are for a full set; each piece does its share. A cosmetic armor slot replaces the real one for temperature.'),
 	])
 	e.addItem(i.t_food_warm, [Text.of('Warming food: body temperature 1 level warmer for 3 minutes, never past comfortable.')])

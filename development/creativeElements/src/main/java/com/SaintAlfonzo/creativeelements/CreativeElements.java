@@ -164,6 +164,8 @@ public class CreativeElements {
 		// Surroundings step of the body drift); mixins SoulFireColdMixin, CreateWashingWetMixin.
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.Wetness::onTick);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.Wetness::onJump);
+		// Sticky (CS-164, row temperature #74): fluid drag, the grounded speed, mobs' contact
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.Sticky::onLivingTick);
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, com.SaintAlfonzo.creativeelements.temperature.Wetness::onRightClickItem);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.WaterTemp::onRightClickBlock);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.SoulFire::onTooltip);

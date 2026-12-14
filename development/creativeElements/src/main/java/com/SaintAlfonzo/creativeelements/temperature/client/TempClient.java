@@ -18,6 +18,11 @@ public final class TempClient {
 		modBus.addListener(TempGauge::registerOverlay); // the Thermometer widget (row temperature #69)
 		modBus.addListener(SoulFireOverlay::onStitch); // the lowered soul fire overlay sprite (row temperature #73, CS-183)
 		modBus.addListener(FrostLayer::registerLayers);
+		// Sticky drips and sticky fluid fog (CS-164, row temperature #74)
+		modBus.addListener(StickyClient::registerOverlay);
+		MinecraftForge.EVENT_BUS.addListener(StickyClient::onClientTick);
+		MinecraftForge.EVENT_BUS.addListener(StickyClient::onFog);
+		MinecraftForge.EVENT_BUS.addListener(StickyClient::onFogColor);
 		modBus.addListener(FrostLayer::addLayers);
 		MinecraftForge.EVENT_BUS.addListener(TempHud::onScreenRender);
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onClientTick);

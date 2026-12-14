@@ -62,6 +62,40 @@ public final class BodyTemperature {
 		player.getPersistentData().putDouble(BODY, TempScale.clamp(value));
 	}
 
+	/** A soul sprout pull still running (CS-195): points left and seconds left. */
+	public static final String SPROUT_POINTS = "creativeelements:soul_sprout_points";
+	public static final String SPROUT_SECONDS = "creativeelements:soul_sprout_seconds";
+
+	/**
+	 * A soul sprout was eaten (row temperature #102, CS-195): {@code points} toward warm's middle over
+	 * soulSproutSeconds; another sprout adds its points and starts the seconds again. 0 seconds = at once.
+	 */
+	public static void addSoulSprout(Player player, double points, TempParams p) {
+		if (p.soulSproutSeconds <= 0) {
+			set(player, ClothingRules.soulSprout(get(player), points, p));
+			return;
+		}
+		CompoundTag data = player.getPersistentData();
+		data.putDouble(SPROUT_POINTS, data.getDouble(SPROUT_POINTS) + Math.max(0, points));
+		data.putInt(SPROUT_SECONDS, p.soulSproutSeconds);
+	}
+
+	/** One second of a running soul sprout pull (CS-195). */
+	static void soulSproutSecond(Player player, TempParams p) {
+		CompoundTag data = player.getPersistentData();
+		if (!data.contains(SPROUT_POINTS)) return;
+		int left = data.getInt(SPROUT_SECONDS);
+		double remaining = data.getDouble(SPROUT_POINTS), step = ClothingRules.soulSproutStep(remaining, left);
+		set(player, ClothingRules.soulSprout(get(player), step, p));
+		if (left <= 1 || remaining - step <= 1e-9) {
+			data.remove(SPROUT_POINTS);
+			data.remove(SPROUT_SECONDS);
+		} else {
+			data.putDouble(SPROUT_POINTS, remaining - step);
+			data.putInt(SPROUT_SECONDS, left - 1);
+		}
+	}
+
 	/** Seconds between two body drift steps (CS-136). */
 	static final int DRIFT_SECONDS = 3;
 
@@ -87,6 +121,7 @@ public final class BodyTemperature {
 		player.getPersistentData().putDouble(TARGET, target);
 		if (!player.isCreative() && !player.isSpectator()) Acclimation.tick(player, world, 1.0);
 		double factor = factor(player, eyes, p);
+		soulSproutSecond(player, p);
 		// a full Felsic set: the body never falls past chilly (row temperature #90)
 		// the body drifts once every DRIFT_SECONDS at that many steps (CS-136: every 3 s at 3x the step)
 		if (player.tickCount % (20 * DRIFT_SECONDS) < 20) {

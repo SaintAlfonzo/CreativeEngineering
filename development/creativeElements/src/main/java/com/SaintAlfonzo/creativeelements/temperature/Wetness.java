@@ -43,7 +43,7 @@ import net.minecraftforge.registries.RegistryObject;
  * to {@code rainMax}; a pour or Create's fan washing soaks at the water's temperature. Drying starts once there is no
  * water or rain and then follows only the temperature (faster in the Nether, never in the End). Burning or a drying item
  * (sponge) removes it; a full diving set ignores it. A wet player's surroundings move toward the water's temperature
- * ({@link HeatRules#wet}). Chocolate, honey and milk leave the player Sticky instead (Slowness I and lower jumps) until
+ * ({@link HeatRules#wet}). Chocolate, honey and milk leave the player Sticky instead ({@link Sticky}, CS-164) until
  * water or rain touches them or {@code stickyTicks} pass.
  *
  * Lava (2.10): the body is at least hot at once and at least burning after {@code lavaBurningTicks} ({@link #onTick}).
@@ -70,6 +70,7 @@ public final class Wetness {
 		helmet = chest = boots = null;
 		drying = null;
 		WaterTemp.onConfig();
+		Sticky.onConfig();
 	}
 
 	// ── state ───────────────────────────────────────────────────────────
@@ -147,39 +148,9 @@ public final class Wetness {
 		}
 		if (diving(player)) wet = 0;
 		set(player, wet, temp);
-		if (stickyFluid(player)) {
-			MobEffect e = sticky.get();
-			player.addEffect(new MobEffectInstance(e, h.stickyTicks, 0, false, true, true));
-		}
+		// sticky fluids and blocks (CS-164): full or half sticky (Sticky; water above cleared it)
+		Sticky.second(player, h);
 		return HeatRules.wet(surroundings, wet, temp, h);
-	}
-
-	private static boolean stickyFluid(Player player) {
-		Level level = player.level;
-		FluidState feet = level.getFluidState(player.blockPosition());
-		if (!feet.isEmpty() && FluidHeat.sticky(feet.getType())) return true;
-		FluidState eyes = level.getFluidState(new BlockPos(player.getEyePosition()));
-		return !eyes.isEmpty() && FluidHeat.sticky(eyes.getType());
-	}
-
-	/**
-	 * Sticky fluid contact (CS-71, row temperature #74): 2 with the eyes in one (swimming), 1 with the feet in one or
-	 * standing on one (the block under the feet), 0 none.
-	 */
-	public static int stickyContact(LivingEntity entity) {
-		try {
-			Level level = entity.level;
-			FluidState eyes = level.getFluidState(new BlockPos(entity.getEyePosition()));
-			if (!eyes.isEmpty() && FluidHeat.sticky(eyes.getType())) return 2;
-			BlockPos feet = entity.blockPosition();
-			FluidState f = level.getFluidState(feet);
-			if (!f.isEmpty() && FluidHeat.sticky(f.getType())) return 1;
-			FluidState under = level.getFluidState(feet.below());
-			if (!under.isEmpty() && FluidHeat.sticky(under.getType()) && entity.isOnGround()) return 1;
-		} catch (RuntimeException notReady) {
-			return 0;
-		}
-		return 0;
 	}
 
 	private static void clearSticky(LivingEntity entity) {
@@ -274,20 +245,22 @@ public final class Wetness {
 		if (next != body) BodyTemperature.set(player, next);
 	}
 
-	/** Sticky: lower jumps (both sides; the effect is synced). */
+	/** Sticky: lower jumps, no full-block jump (CS-164; both sides, the effect is synced to its player). */
 	public static void onJump(LivingEvent.LivingJumpEvent event) {
 		LivingEntity e = event.getEntity();
-		if (sticky == null || !sticky.isPresent() || !e.hasEffect(sticky.get())) return;
+		if (sticky == null || !sticky.isPresent() || !e.hasEffect(sticky.get()) || Sticky.exempt(e)) return;
 		Vec3 v = e.getDeltaMovement();
 		e.setDeltaMovement(v.x, v.y * BlockHeat.heat().stickyJump, v.z);
 	}
 
-	/** Sticky (blockrunner #32): Slowness I's speed loss; the jump part is {@link #onJump}. */
+	/**
+	 * Sticky (blockrunner #32, CS-164): level I half sticky, II full sticky. No fixed modifier: {@link Sticky#onLivingTick}
+	 * sets the speed (grounded, outside sticky fluids, never stacking with a block's slowdown); the jump part is
+	 * {@link #onJump}.
+	 */
 	static final class StickyEffect extends MobEffect {
 		StickyEffect() {
 			super(MobEffectCategory.HARMFUL, 0xC08A3E);
-			addAttributeModifier(Attributes.MOVEMENT_SPEED, "1f0e8f7a-5c3b-4d7e-9a61-2b4c6d8e0f15",
-					-HeatParams.DEFAULTS.stickySlow, AttributeModifier.Operation.MULTIPLY_TOTAL);
 		}
 	}
 }

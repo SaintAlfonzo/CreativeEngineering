@@ -7,14 +7,14 @@ wardrobe:farmers_hat_helmet,wardrobe,clothing/hats (no effect),"sun hat (cool cl
 hearthandharvest:farmers_hat,hearthandharvest,none (only #hearthandharvest:farmers_hats),"sun hat (cool clothing, heat only)",CS-167 farmer's hat; UNCERTAIN: confirm it is wearable in the head slot,"ruled: sun hat, cools, heat only (owner, 2026-12-13)"
 simplehats:farmerbrim,simplehats,none (only #hearthandharvest:farmers_hats),"sun hat (cool clothing, heat only)",wide straw brim; same family as the farmer's hat,"ruled: sun hat, cools, heat only (owner, 2026-12-13)"
 simplehats:sombrero,simplehats,none (the tag lists alexsmobs:sombrero only),"sun hat (cool clothing, heat only)","same name and use as Alex's Mobs sombrero; UNCERTAIN: duplicate item, confirm it is a head-slot hat","ruled: sun hat, cools, heat only (owner, 2026-12-13)"
-simplehats:explorerhat,simplehats,none,"sun hat (cool clothing, heat only)",safari or pith-style brim hat; UNCERTAIN: judged by name only,"ruled: acts like leather (clothes_chilly) (owner, 2026-12-13)"
+simplehats:explorerhat,simplehats,none,"sun hat (cool clothing, heat only)",safari or pith-style brim hat; UNCERTAIN: judged by name only,"ruled: acts like leather (owner, 2026-12-13); read as comfortable equipment, CS-194 (owner, 2026-12-13)"
 simplehats:cowboy,simplehats,none,"sun hat (cool clothing, heat only)",wide-brim desert hat; UNCERTAIN: judged by name only,"ruled: sun hat, cools, heat only (owner, 2026-12-13)"
 simplehats:cowboyrgb,simplehats,none,"sun hat (cool clothing, heat only)",dyeable variant of cowboy; same decision as cowboy,"ruled: sun hat, cools, heat only (owner, 2026-12-13)"
-simplehats:fez,simplehats,none,"sun hat (cool clothing, heat only)","UNCERTAIN: warm-climate cap, thin brimless; owner may prefer no effect","ruled: acts like leather (clothes_chilly) (owner, 2026-12-13)"
+simplehats:fez,simplehats,none,"sun hat (cool clothing, heat only)","UNCERTAIN: warm-climate cap, thin brimless; owner may prefer no effect","ruled: acts like leather (owner, 2026-12-13); read as comfortable equipment, CS-194 (owner, 2026-12-13)"
 simplehats:palmtree,simplehats,none,"sun hat (cool clothing, heat only)",UNCERTAIN: tropical shade novelty hat,"ruled: sun hat, cools, heat only (owner, 2026-12-13)"
-simplehats:fishing_hat,simplehats,none,"sun hat (cool clothing, heat only)",UNCERTAIN: brimmed sun-shade hat; borderline,"ruled: acts like leather (clothes_chilly) (owner, 2026-12-13)"
-simplehats:bandana,simplehats,none,"sun hat (cool clothing, heat only)",UNCERTAIN: head cover for dust and sun; borderline,"ruled: acts like leather (clothes_chilly) (owner, 2026-12-13)"
-simplehats:bandanargb,simplehats,none,"sun hat (cool clothing, heat only)",dyeable bandana; same decision as bandana,"ruled: acts like leather (clothes_chilly) (owner, 2026-12-13)"
+simplehats:fishing_hat,simplehats,none,"sun hat (cool clothing, heat only)",UNCERTAIN: brimmed sun-shade hat; borderline,"ruled: acts like leather (owner, 2026-12-13); read as comfortable equipment, CS-194 (owner, 2026-12-13)"
+simplehats:bandana,simplehats,none,"sun hat (cool clothing, heat only)",UNCERTAIN: head cover for dust and sun; borderline,"ruled: acts like leather (owner, 2026-12-13); read as comfortable equipment, CS-194 (owner, 2026-12-13)"
+simplehats:bandanargb,simplehats,none,"sun hat (cool clothing, heat only)",dyeable bandana; same decision as bandana,"ruled: acts like leather (owner, 2026-12-13); read as comfortable equipment, CS-194 (owner, 2026-12-13)"
 simplehats:supersandhat,simplehats,none,no change,UNCERTAIN: sand-themed novelty; not a sun hat by name,ruled: unchanged
 simplehats:sandcastle,simplehats,none,no change,"novelty hat, no heat purpose",ruled: unchanged
 alexsmobs:falconry_hood,alexsmobs,none,no change,"hood for falcons, not a heat garment (named only because the owner asked for hoods)",ruled: unchanged

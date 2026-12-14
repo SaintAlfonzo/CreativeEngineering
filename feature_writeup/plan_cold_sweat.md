@@ -234,6 +234,7 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
 | Metal | about 1 level cooler, except in fire or lava | about 1.5 levels colder, not past the edge of freezing |
 | Netherite, echo | about 2 levels cooler, not past comfortable | about 2 levels warmer, not past comfortable |
 | Leather, cloth, fabric | | 1 level warmer |
+| Comfortable equipment (aprons, desert-style hats; CS-194) | 1 level toward comfortable | 1 level toward comfortable |
 | Felsic | immune (*reading* of "warm immune") | as netherite |
 | Dragon, full set | immune | immune |
 
@@ -1392,6 +1393,20 @@ The owner left every item at its default in the decisions prompt, so each is a r
   pre-checks (`.claude/skills/release/SKILL.md`): the All Rights Reserved Supplementaries globe is swapped or its
   permission checked, and the Quark palette and Buzzier Bees sun rows cleared, before any distribution.
 
+### 11.15 Readings CS-194, CS-195 (owner, 2026-12-13)
+
+- Ruling CS-194 (`temperature #106`, `#50`): leather goes back to warm clothing for chilly weather (+1.5 levels, one
+  side, up to warm's hot edge), with the Vinery apron set (CS-129) and chef's hats (CS-167). The "neutral pull" of
+  CS-188 is a separate comfortable equipment family (`creativeelements:clothing/comfortable`,
+  `[temperature.clothing] comfortable`): 1.0 level toward comfortable's middle from either side, never past it, no
+  slower drift. Members: Wardrobe's leather, brewing and fishing aprons (CS-188) and the CS-186 hats
+  `simplehats:explorerhat`, `fez`, `fishing_hat`, `bandana`, `bandanargb`. Warm and cool clothing 1.5 against
+  comfortable's 1.0 is the 1.5x. Built (lane A4): the `leather` family and key are gone; tooltips and JEI pages
+  updated ([cold_sweat_clothing_families.md](cold_sweat_clothing_families.md)); CSW-H49 replaces CSW-H41.
+- Ruling CS-195 (`temperature #102`): Warmed and Chilled levels stay as built; the soul sprout's 10-point move toward
+  warm's middle runs over 15 seconds (`[temperature.food] soulSproutSeconds`, 0 = at once); a second sprout adds its
+  points and restarts the 15 seconds. Built (lane A4), CSW-H50.
+
 ## 12. Build order for sections 9 to 11 (agent, 2026-12-11)
 
 Rows for the section 10 and 11 rulings written 2026-12-11 (orchestration lane A, unattended, EX-1 to EX-5 apply).
@@ -1520,3 +1535,13 @@ the lowered overlay from palette_swap (CS-183, art note CS-199), reversed animat
 `temperature #74` (CS-164 sticky code delta and the three dripping overlays: chocolate, honey, milk from Cold Sweat's
 droplet.png and droplet_trail.png, which need a pack drip renderer since Cold Sweat's WetnessRenderer follows its own
 wetness).
+
+Progress 2026-12-13 (orchestration_2026-12-13 lane A, fourth agent): CS-194 and CS-195 answered and built (11.15):
+leather is chilly-weather clothing again and the aprons and five Simple Hats form the comfortable equipment family
+(`temperature #106`, dict key in Creative Common 0b345f3d8); the soul sprout pull runs over 15 seconds (`#102`). Sticky
+(`temperature #74`, CS-164): full and half Sticky, slime share outside the fluid only, 0.6x grounded speed without
+stacking, honey's jump, lava-like drag and fog with Sugar Rush as water, mobs except slimes and bosses, honey and slime
+blocks; the pack's own drip overlay from 6 palette swaps (preview
+[sticky_droplets_preview.png](cold_sweat/cs164/sticky_droplets_preview.png)); reading CS-200. Headless CSW-H49 to H51;
+live CSW-87, CSW-226, CSW-228, CSW-233. CS-199 is item 3 of the release license checklist. Creative Common and
+Creative Elements installed (restart).

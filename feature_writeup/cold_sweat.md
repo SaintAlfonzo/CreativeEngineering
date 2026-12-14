@@ -477,16 +477,22 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   `creativeelements:insulation/wool`; hold leather -> `creativeelements:insulation/leather`; `insulationKinds` in
   `creativeelements-common.toml` names no insulator items (blank fourth field). The sewing table still sews 2 wool into
   leather boots (CSW-71) and the JEI sewing tab still shows every kind (CSW-74). (`temperature #55`, `#56`, CS-133)
-- [ ] **CSW-226 Leather family and aprons (server):** full leather in a snowy plains at night -> `/elementstemp` target 15
-  above the bare one, never past 50; in a desert at noon -> 15 below the bare one, never below 50. Wardrobe's leather,
-  brewing and fishing aprons and a chef's hat act the same per piece; IE earmuffs stay warm clothing (+1.5 levels for
-  a full set). JEI on leather boots -> the "Warm clothing" page names leather's pull. (`temperature #106`, CS-188)
+- [ ] **CSW-226 Comfortable equipment and leather (server):** a Wardrobe leather apron, brewing apron or fishing apron
+  plus a Simple Hats explorer hat (or fez, fishing hat, bandana, dyeable bandana) in a snowy plains at night ->
+  `/elementstemp` target 7.5 above the bare one (two pieces of a 15-point full set), never past 50; in a desert at noon
+  -> 7.5 below the bare one, never below 50. Full leather in the snowy plains -> 22.5 above the bare one, never past 67.5
+  (warm's hot edge), and in the desert no cooling (leather is warm clothing for chilly weather again, CS-194); a chef's
+  hat and the Vinery apron act like leather. JEI on leather boots -> the "Warm clothing" page lists leather with the
+  robes and earmuffs; JEI on a Wardrobe apron -> the "Cool clothing" page names comfortable equipment's pull.
+  (`temperature #106`, CS-188, CS-194)
 - [ ] **CSW-227 Warmed and Chilled II from the Hearth (server):** by a fueled Hearth in the cold -> effect Warmed II,
   no Cold Sweat Warmth; eat a warm soup there -> Warmed II stays; walk out of range -> Warmed I (the meal) runs out its
   3 minutes. An Icebox in a desert -> Chilled II. (`temperature #102`, CS-137, CS-195)
-- [ ] **CSW-228 Soul sprout (server):** in the Nether with the body at 95 (`/elementstemp`), eat a soul sprout -> body
-  85 at once and no Chilled; in a snowy plains with the body at 20 -> 30; at 62 -> 67.5 (warm's middle, not past it).
-  (`temperature #102`, CS-137, CS-195)
+- [ ] **CSW-228 Soul sprout (server):** in the Nether with the body at 95 (`/elementstemp`), eat a soul sprout -> no Chilled;
+  the body falls about two thirds of a point a second for 15 seconds (CS-195), 10 points in all on top of its drift,
+  never at once; in a snowy plains with the body at 20 -> about 30
+  after 15 s; at 62 -> stops at 67.5 (warm's middle, not past it); a second sprout within the 15 s adds its 10 points
+  and the 15 s start again. (`temperature #102`, CS-137, CS-195)
 - [ ] **CSW-229 Felsic per piece (server):** in a freezing place (5) with one Felsic helmet -> `/elementstemp` target a
   quarter closer to chilly's cold edge (25) than with a manasteel helmet; two pieces -> half; four -> 25 and the body
   never below 25. (`temperature #57`, `#90`, CS-135)
@@ -512,7 +518,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   no armor, full iron, diamond, netherite, Botania manasteel, leather, Wardrobe snowy, Wardrobe desert, Immersive
   Armors slime and wooden, a sombrero, full dragon; hover the HUD icon -> the target line: iron about -15 in heat and
   in cold not below the freezing edge, diamond -30; netherite pulls 30 and manasteel 45 toward comfortable and stop
-  there; leather pulls 15 toward comfortable from both sides and stops there (CS-188), snowy +37.5 never into burning; desert -22.5 in heat; sombrero
+  there; leather +22.5 in cold, up to warm's hot edge, nothing in heat (CS-194), snowy +37.5 never into burning; desert -22.5 in heat; sombrero
   cools in the desert only; dragon keeps comfortable. Next to a lit furnace or lava in full iron the source adds about a
   third of the heat it adds without armor. (`temperature #54`, `#64`)
 - [ ] **CSW-37 Cosmetic slots and partial sets:** iron worn with leather in the Cosmetic Armor slots -> leather counts
@@ -657,7 +663,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   armor is not on the leather pages and no dragon armor is on any page. Cold Sweat's own sewing tab shows no recipes.
   (`temperature #51`)
 - [ ] **CSW-75 Temperature tooltips:** pack config `tooltipStyle = "exact"`, client unit F. Hover an iron helmet ->
-  "[-5.4°F body temp while warmer than 10.4°F]"; leather boots -> "[5.4°F toward 68°F]" (CS-188); Wardrobe snowy boots -> "[+13.5°F body temp while colder than 194°F]"; a netherite
+  "[-5.4°F body temp while warmer than 10.4°F]"; leather boots -> "[+10.1°F body temp while colder than 104°F]" (CS-194); a Wardrobe leather apron -> "[6.8°F toward 68°F]" (comfortable equipment, CS-194); Wardrobe snowy boots -> "[+13.5°F body temp while colder than 194°F]"; a netherite
   chestplate -> "[10.8°F toward 68°F]"; an elytra, a cardboard piece and a wardrobe hat -> "[no temperature effect]"; a
   dragon piece -> "[immune to temperature]"; a Felsic piece also says "[25% less cold below 32°F]" (per piece, CS-135);
   white wool -> "Sewn into armor, per piece: [+4°F body temp while colder than 68°F]"; a wool-sewn piece shows "Insulated with White Wool" and the
@@ -702,9 +708,15 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-86 Heated water:** swim beside a magma block -> `/elementstemp` water burning; one block further hot, 2 to 3
   further warm; water with 1 stone block over lava hot, 2 to 3 blocks warm, 4 not heated; a cod in the burning water
   gets hot or burning effects. (`temperature #77`, CS-74)
-- [ ] **CSW-87 Sticky fluids:** stand with the feet in a sticky fluid (honey) at comfortable -> `/elementstemp` target as
-  with slime leggings and boots worn; swim in it (eyes under) -> as a full slime set; with a full slime set worn it
-  adds nothing; step out -> back to normal. No recolored dripping overlay yet (owner art). (`temperature #74`, CS-71)
+- [ ] **CSW-87 Sticky fluids and blocks (CS-164):** swim in Create honey at comfortable -> `/elementstemp` target
+  reads the fluid's heat (67.5 by default) with no slime warming on top; movement through it about lava's speed,
+  sprint swimming works, the view murky like lava; drink a Sugar Rush food -> it moves as water and the view clears,
+  tinted honey. Climb out -> effect Sticky II (full sticky) for 30 s: target as with slime leggings and boots worn,
+  walking on stone 0.6x, no full-block jump, normal speed in the air; on a honey block (slower by itself) no extra
+  slowdown; stand in it with the head out, or touch a honey or slime block -> Sticky I (half, as slime boots); a
+  full slime set plus Sticky adds nothing; water or rain clears it. A cow and a zombie walking through honey get
+  Sticky and slow down; a slime and the Wither never get it. (`temperature #74`, CS-71, CS-164)
+- [ ] **CSW-233 Sticky drips (client, user check):** see testing/user_checks.md (`temperature #74`, CS-164).
 - [ ] **CSW-88 Supercooled water:** a waterskin filled with water below 0 C (frozen biome) -> tooltip "Supercooled: ...";
   put a normal waterskin in a Cooking for Blockheads fridge, open it, wait 5 minutes, open it again -> the skin reads
   supercooled; drink it below warm -> Freezing 10 s and soaked with freezing water; drink one at warm body -> soaked,
@@ -820,3 +832,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   Felsic per piece, indented insulation line (`#57`, CS-135); Hearth, Boiler and Icebox give Warmed or Chilled II in
   place of Cold Sweat's Warmth and Frigidness, the soul sprout pulls the body toward warm (`#102`, CS-137, CS-195).
   CSW-36, -67, -75 updated; CSW-225 to CSW-229 added; headless CSW-H41 to H43.
+- 2026-12-13: orchestration lane A fourth agent (plan 11.15): leather back to warm clothing for chilly weather, the
+  aprons and five Simple Hats as comfortable equipment (`#106`, CS-194); the soul sprout pull over 15 s (`#102`,
+  CS-195); Sticky II and I with fluid drag, fog, Sugar Rush, mobs, honey and slime blocks and the pack's drip overlay
+  (`#74`, CS-164, CS-200). CSW-36, -75, -87, -226, -228 updated; CSW-233 added; headless CSW-H49 to H51.

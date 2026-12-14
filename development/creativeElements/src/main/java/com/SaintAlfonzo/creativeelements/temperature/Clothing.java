@@ -131,7 +131,7 @@ public final class Clothing {
 		// Warmth and Frigidness are the Hearth's Warmed and Chilled II since row temperature #102
 		return ClothingRules.target(world, worn(entity), felsicShare(entity, p), ins[0], ins[1], ins[2],
 				FoodTemp.hearthWarmed(entity), FoodTemp.hearthChilled(entity),
-				ClothingRules.stickyShare(Wetness.stickyContact(entity), p), p);
+				ClothingRules.stickyShare(Sticky.level(entity), Sticky.inFluid(entity), p), p);
 	}
 
 	/**

@@ -45,14 +45,14 @@ public final class TempConfig {
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> slotShares;
 	/** [temperature.clothing] family values (rows temperature #54, #58), levels for a full set. */
 	private final ForgeConfigSpec.DoubleValue metalLevels, diamondLevels, boneLevels, shellLevels, netheriteLevels,
-			epicLevels, woodenLevels, slimeLow, slimeHigh, leatherLevels, chillyClothesLevels, coldClothesLevels, warmClothesLevels,
+			epicLevels, woodenLevels, slimeLow, slimeHigh, comfortableLevels, chillyClothesLevels, coldClothesLevels, warmClothesLevels,
 			warmClothesBelowShare, metalRadiant, prismarineWater, insulationPerPoint, insulationMax, thermalLevels;
 	/** [temperature.acclimation] (CS-59). */
 	private final ForgeConfigSpec.BooleanValue acclimation;
 	private final ForgeConfigSpec.DoubleValue acclimationMax, acclimationShare, acclimationDays;
 	/** [temperature.food] (row temperature #19). */
 	private final ForgeConfigSpec.DoubleValue foodWarm, foodCold, foodSpicy, coldSweatBodyPoints;
-	private final ForgeConfigSpec.IntValue foodTicks, spicyTicks, heatImmunityTicks;
+	private final ForgeConfigSpec.IntValue foodTicks, spicyTicks, heatImmunityTicks, soulSproutSeconds;
 	private final ForgeConfigSpec.DoubleValue spicyBurnFactor;
 	public final ForgeConfigSpec.BooleanValue enabled, coldSweatWorld;
 	/** [temperature.effects], [temperature.grace], [temperature.frost] (phase 3). */
@@ -176,7 +176,7 @@ public final class TempConfig {
 		skyFactor = dbl(b, "skyFactor", "Sky access.", d.skyFactor, 0, 10);
 		bareFactor = dbl(b, "bareFactor", "No armor at all.", d.bareFactor, 0, 10);
 		armorPiece = dbl(b, "armorPiece", "Share slower per worn armor piece (4 pieces = 40%).", d.armorPiece, 0, 1);
-		warmPiece = dbl(b, "warmPiece", "Share slower per warming clothing piece (leather, warm_chilly, warm_cold), in place of armorPiece.", d.warmPiece, 0, 1);
+		warmPiece = dbl(b, "warmPiece", "Share slower per warming clothing piece (warm_chilly, warm_cold), in place of armorPiece.", d.warmPiece, 0, 1);
 		minFactor = dbl(b, "minFactor", "Never slower than this share.", d.minFactor, 0, 1);
 		b.pop();
 
@@ -185,7 +185,7 @@ public final class TempConfig {
 				"acts only while the surroundings are in its range and is clamped by its cap. Order: environment and blocks,",
 				"armor, insulation, Warmth and Frigidness, foods. A Cosmetic Armor Reworked slot overrides the real slot (CS-61).").push("clothing");
 		familyTagPrefix = b.comment("Item tag prefix of the families: metal, netherite, epic, dragon, bone, diamond, prismarine,",
-				"wooden, cardboard, slime, leather, warm_chilly, warm_cold, cool, sun_hat, shell, hats, elytra.")
+				"wooden, cardboard, slime, comfortable, warm_chilly, warm_cold, cool, sun_hat, shell, hats, elytra.")
 				.define("familyTagPrefix", "creativeelements:clothing/");
 		felsicTag = b.comment("Felsic: a full set keeps the body from falling past chilly (row temperature #90).")
 				.define("felsicTag", "creativeelements:clothing/felsic");
@@ -200,7 +200,7 @@ public final class TempConfig {
 		woodenLevels = dbl(b, "wooden", "Wooden: levels toward the middle, below chilly's cold edge and above warm's hot edge.", d.woodenLevels, 0, 10);
 		slimeLow = dbl(b, "slimeLow", "Slime: levels warmer from mid-cold to mid-comfortable.", d.slimeLow, 0, 10);
 		slimeHigh = dbl(b, "slimeHigh", "Slime: levels warmer from warm's hot edge up (never into burning).", d.slimeHigh, 0, 10);
-		leatherLevels = dbl(b, "leather", "Leather (CS-188): levels toward comfortable's middle from either side, never past it.", d.leatherLevels, 0, 10);
+		comfortableLevels = dbl(b, "comfortable", "Comfortable equipment (CS-194): levels toward comfortable's middle from either side, never past it.", d.comfortableLevels, 0, 10);
 		chillyClothesLevels = dbl(b, "clothesChilly", "Warm clothing for chilly weather: levels warmer, up to warm's hot edge.", d.chillyClothesLevels, 0, 10);
 		coldClothesLevels = dbl(b, "clothingCold", "Warm clothing for cold weather: levels warmer, up to hot's burning edge.", d.coldClothesLevels, 0, 10);
 		warmClothesLevels = dbl(b, "clothingWarm", "Cool clothing: levels cooler, down to chilly's cold edge (sun hats: in heat only, down to the middle).", d.warmClothesLevels, 0, 10);
@@ -244,6 +244,8 @@ public final class TempConfig {
 				"other heat damage, not Spicy's burning.").defineInRange("heatImmunityTicks", d.heatImmunityTicks, 0, 1_000_000);
 		coldSweatBodyPoints = dbl(b, "coldSweatBodyPoints", "Cold Sweat body units (-100 to 100) to points, for its waterskins and foods.",
 				d.coldSweatBodyPoints, 0, 10);
+		soulSproutSeconds = b.comment("Soul sprout (CS-195): its pull toward warm's middle runs over this many seconds (0 = at once).")
+				.defineInRange("soulSproutSeconds", d.soulSproutSeconds, 0, 600);
 		b.pop();
 
 		effects = new EffectConfig(b);
@@ -367,7 +369,7 @@ public final class TempConfig {
 		p.woodenLevels = woodenLevels.get();
 		p.slimeLow = slimeLow.get();
 		p.slimeHigh = slimeHigh.get();
-		p.leatherLevels = leatherLevels.get();
+		p.comfortableLevels = comfortableLevels.get();
 		p.chillyClothesLevels = chillyClothesLevels.get();
 		p.coldClothesLevels = coldClothesLevels.get();
 		p.warmClothesLevels = warmClothesLevels.get();
@@ -388,6 +390,7 @@ public final class TempConfig {
 		p.heatImmunityTicks = heatImmunityTicks.get();
 		p.spicyBurnFactor = spicyBurnFactor.get();
 		p.coldSweatBodyPoints = coldSweatBodyPoints.get();
+		p.soulSproutSeconds = soulSproutSeconds.get();
 		return p;
 	}
 

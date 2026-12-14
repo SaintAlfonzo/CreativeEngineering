@@ -32,6 +32,9 @@ release); **Distant Horizons settings are player config**, never pushed after 1.
        (Quark permafrost, CC BY-NC-SA), the comfortable and warm sun (Buzzier Bees) and the globe mark (Supplementaries,
        All Rights Reserved). The globe is swapped for a vanilla-sourced mark or its permission checked before any
        distribution.
+     - Lowered soul fire overlay in Creative Elements (`textures/block/soul_fire_overlay.png`; plan_cold_sweat.md 11.12
+       CS-183, open item CS-199, `temperature #73`): a palette swap of the LowOnFire 1.2 resource pack's lowered
+       `fire_1` (Haikis), whose zip states no license. Permission obtained or the art replaced before any distribution.
    - No open TODO row says "Blocks the next release" (`python3 tools/todo.py find "Blocks the next release" --open`);
      report any to the owner before staging.
 2b. **Clean-up pass** (plan_process_overhaul.md P3.6, D10), before staging. Run the fixers, then the report:
