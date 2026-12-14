@@ -21,7 +21,7 @@ Open decisions: [plan_scratch_fixes_1213_decisions.md](plan_scratch_fixes_1213_d
 | R4 | Huge Fungi mushrooms: "Keep the current density" | No worldgen change; writeup and `SQ-FGD-12m` take the measured rate (about 1 chunk in 11). | 2026-12-13 | AskUserQuestion |
 | R5 | "insulated is all same runspeed as rubber, insulated/uninsulated pylon meals rubber/metal, lv button follows other buttons" | Insulated bars, block, door, fence, gate: `soft` 0.88 (rubber). Pylons: `soft` when the face stood on has rubber, else `metal` 1.25 (an upright pylon and every HV pylon are metal). LV button: 1.00 like other small blocks. | 2026-12-13 | AskUserQuestion |
 
-Agent defaults, unconfirmed (R3 detail): a risen mob drops its corpse gear 100% of the time and does not despawn; Curios,
+R3 detail, confirmed by the owner 2026-12-13 (AskUserQuestion, [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md) O2): a risen mob drops its corpse gear 100% of the time and does not despawn; Curios,
 elytra-slot and inventory items still block rising; loot not yet rolled still blocks it; the risen stray keeps the
 clothless texture.
 
@@ -82,3 +82,4 @@ field holds its ids.
 ## Running changes
 
 - 2026-12-13: plan written from the bug breakdown; rulings R1 to R5 taken. Nothing built or run.
+- 2026-12-13: R3 defaults confirmed; BR-108 bound 400 ticks (O4); build and test run under [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md).
