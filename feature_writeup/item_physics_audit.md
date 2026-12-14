@@ -15,17 +15,17 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 
 | Items | In a physics tag now | Differs from family | Mod default only | Unclassified |
 |---|---|---|---|---|
-| 20625 | 18764 | 1170 | 0 | 0 |
+| 20624 | 18763 | 1171 | 0 | 0 |
 
 | Rung | Items |
 |---|---|
 | material | 9473 |
 | tag | 3321 |
-| name | 2345 |
+| name | 2344 |
 | material+name | 1242 |
-| override | 1171 |
+| override | 1172 |
 | fire_resistant | 824 |
-| mod_ruling | 811 |
+| mod_ruling | 810 |
 | ruling | 342 |
 | R35 | 191 |
 | material+P7 | 186 |
@@ -49,21 +49,21 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 | lavaproof | sink | lavaproof | 1064 | obsidian, nether and end stone, quartz, diamond, netherite, code fire-resistant blocks (R29), specials (R31, R34); was refractory (R33); stony blocks narrowed by P7 |
 | lavaproof_float | float | lavaproof | 456 | code fire-resistant non-block items (R29), purpur (R31), manaweave (R35), floating specials (R34) |
 | stone | sink | fireproof | 1895 | overworld stone, cobblestone, deepslate, overworld ores, stone tools, dead coral (P7, R31) |
-| metal | sink | fireproof | 4228 | ingots, plates, metal blocks, metal parts and tools, Create components (R12), compasses (R31) |
+| metal | sink | fireproof | 4227 | ingots, plates, metal blocks, metal parts and tools, Create components (R12), compasses (R31) |
 | machine | sink | fireproof | 825 | composite devices: circuits, storage, computers, electronics, redstone components (R3) |
 | masonry | sink | fireproof | 1322 | fired clay, bricks, terracotta, concrete, tiles, plaster, sandstone, smooth stone (R6) |
 | earth | sink | fireproof | 406 | sand, gravel, dirt, mud, clay, ash, soot, soul sand, loose mineral |
 | gem | sink | lavaproof | 84 | gems, their shards, clusters, buds, storage and budding blocks: items skim on lava, blocks dip then rise (P11, P20) |
 | crystal | sink | fireproof | 193 | other crystals, gem tools and decor, nether geode crystals, prismarine (R6, P20) |
 | glass | sink | burn | 611 | burn transform: dirty glass |
-| container | sink | fireproof | 792 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
+| container | sink | fireproof | 791 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
 | powder | sink | fireproof | 57 | dense powders: redstone, glowstone, metal dusts (D4) |
 | fuel | sink | burn | 61 | coal, charcoal, torches, campfires, redstone lamps (R10) |
 | heavy_wood | sink | burn | 37 | treated wood (R11, no ash D2), crossbow, wooden shield, armor stand (R7) |
 | coral | sink | burn | 141 | living coral blocks, fans and plants: burn into their dead form (R31) |
 | ice | float | burn | 43 | ice and snow (R2) |
 | sculk | float | fireproof | 9 | sculk blocks (R31) |
-| wood | float | burn | 4205 | burn transform: ash (R18); wooden and leather-free tools (R14) |
+| wood | float | burn | 4206 | burn transform: ash (R18); wooden and leather-free tools (R14) |
 | nether_wood | float | lavaproof | 155 | crimson and warped wood (R1); skims on lava (R17) |
 | produce | float | burn | 242 | crops, fruit, vegetables, mushrooms, kelp, gourds |
 | food | float | burn | 1374 | prepared food not in a container: jello, ice cream, feasts, pies (R15) |
@@ -86,7 +86,7 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | creativedelight | 501 | 482 | 0 | 0 | 72 | container 348, wood 65, food 26 |
 | biomancy | 116 | 67 | 0 | 0 | 48 | organic 47, container 23, machine 11 |
 | delightful | 136 | 132 | 0 | 0 | 46 | food 42, metal 33, lavaproof 14 |
-| create_dd | 460 | 417 | 0 | 0 | 45 | stone 175, wood 63, lavaproof 54 |
+| create_dd | 459 | 416 | 0 | 0 | 45 | stone 175, wood 63, lavaproof 54 |
 | fruitsdelight | 274 | 270 | 0 | 0 | 41 | food 124, metal 67, produce 32 |
 | vinery | 151 | 147 | 0 | 0 | 35 | wood 63, container 35, foliage 14 |
 | minecraft | 1151 | 1003 | 0 | 0 | 33 | wood 148, metal 122, stone 116 |
@@ -97,8 +97,8 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | securitycraft | 562 | 559 | 0 | 0 | 31 | lavaproof 422, machine 35, metal 34 |
 | cold_sweat | 29 | 0 | 0 | 0 | 29 | organic 15, stone 4, container 3 |
 | hearthandharvest | 132 | 129 | 0 | 0 | 24 | food 34, container 23, wood 15 |
+| brewinandchewin | 44 | 41 | 0 | 0 | 20 | food 22, container 16, wood 3 |
 | hostiledelight | 70 | 67 | 0 | 0 | 20 | food 62, container 6, lavaproof_float 1 |
-| brewinandchewin | 44 | 41 | 0 | 0 | 19 | food 22, container 17, wood 2 |
 | goldenfood | 37 | 37 | 0 | 0 | 19 | food 35, fiber 2 |
 | supplementaries | 241 | 212 | 0 | 0 | 19 | wood 72, metal 57, fiber 37 |
 | botania | 846 | 788 | 0 | 0 | 18 | foliage 141, stone 118, lavaproof 103 |
@@ -939,6 +939,31 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `sweet_berry_juice` | container (tag) | sink/burn | sink/fireproof |
 | `sweet_berry_wine` | container (tag) | sink/burn | sink/fireproof |
 
+### brewinandchewin (20)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `beer` | container (tag) | sink/burn | sink/fireproof |
+| `bloody_mary` | container (tag) | sink/burn | sink/fireproof |
+| `dread_nog` | container (tag) | sink/burn | sink/fireproof |
+| `egg_grog` | container (tag) | sink/burn | sink/fireproof |
+| `glittering_grenadine` | container (tag) | sink/burn | sink/fireproof |
+| `kimchi` | food (edible) | sink/burn | float/burn |
+| `kippers` | food (edible) | sink/burn | float/burn |
+| `kombucha` | container (tag) | sink/burn | sink/fireproof |
+| `mead` | container (tag) | sink/burn | sink/fireproof |
+| `pale_jane` | container (tag) | sink/burn | sink/fireproof |
+| `pickled_pickles` | food (edible) | sink/burn | float/burn |
+| `red_rum` | container (tag) | sink/burn | sink/fireproof |
+| `rice_wine` | container (tag) | sink/burn | sink/fireproof |
+| `saccharine_rum` | container (tag) | sink/burn | sink/fireproof |
+| `salty_folly` | container (tag) | sink/burn | sink/fireproof |
+| `steel_toe_stout` | container (tag) | sink/burn | sink/fireproof |
+| `strongroot_ale` | container (tag) | sink/burn | sink/fireproof |
+| `tankard` | wood (override) | sink/fireproof | float/burn |
+| `vodka` | container (tag) | sink/burn | sink/fireproof |
+| `withering_dross` | container (tag) | sink/burn | sink/fireproof |
+
 ### hostiledelight (20)
 
 | Item | Family (rung) | Now | Family says |
@@ -963,30 +988,6 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `slimestew` | food (tag) | sink/burn | float/burn |
 | `soda` | container (tag) | sink/burn | sink/fireproof |
 | `sunsetade` | container (tag) | sink/burn | sink/fireproof |
-
-### brewinandchewin (19)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `beer` | container (tag) | sink/burn | sink/fireproof |
-| `bloody_mary` | container (tag) | sink/burn | sink/fireproof |
-| `dread_nog` | container (tag) | sink/burn | sink/fireproof |
-| `egg_grog` | container (tag) | sink/burn | sink/fireproof |
-| `glittering_grenadine` | container (tag) | sink/burn | sink/fireproof |
-| `kimchi` | food (edible) | sink/burn | float/burn |
-| `kippers` | food (edible) | sink/burn | float/burn |
-| `kombucha` | container (tag) | sink/burn | sink/fireproof |
-| `mead` | container (tag) | sink/burn | sink/fireproof |
-| `pale_jane` | container (tag) | sink/burn | sink/fireproof |
-| `pickled_pickles` | food (edible) | sink/burn | float/burn |
-| `red_rum` | container (tag) | sink/burn | sink/fireproof |
-| `rice_wine` | container (tag) | sink/burn | sink/fireproof |
-| `saccharine_rum` | container (tag) | sink/burn | sink/fireproof |
-| `salty_folly` | container (tag) | sink/burn | sink/fireproof |
-| `steel_toe_stout` | container (tag) | sink/burn | sink/fireproof |
-| `strongroot_ale` | container (tag) | sink/burn | sink/fireproof |
-| `vodka` | container (tag) | sink/burn | sink/fireproof |
-| `withering_dross` | container (tag) | sink/burn | sink/fireproof |
 
 ### goldenfood (19)
 

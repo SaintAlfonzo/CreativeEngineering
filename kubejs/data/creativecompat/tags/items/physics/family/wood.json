@@ -346,6 +346,7 @@
   {"id": "botania:water_bowl", "required": false},
   {"id": "brewinandchewin:heating_cask", "required": false},
   {"id": "brewinandchewin:keg", "required": false},
+  {"id": "brewinandchewin:tankard", "required": false},
   {"id": "chimes:bamboo_chimes", "required": false},
   {"id": "chimes:carved_bamboo_chimes", "required": false},
   {"id": "cloudstorage:balloon_arrow", "required": false},

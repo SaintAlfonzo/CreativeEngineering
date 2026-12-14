@@ -69,7 +69,6 @@
   {"id": "brewinandchewin:salty_folly", "required": false},
   {"id": "brewinandchewin:steel_toe_stout", "required": false},
   {"id": "brewinandchewin:strongroot_ale", "required": false},
-  {"id": "brewinandchewin:tankard", "required": false},
   {"id": "brewinandchewin:vodka", "required": false},
   {"id": "brewinandchewin:withering_dross", "required": false},
   {"id": "buzzier_bees:bee_bottle", "required": false},

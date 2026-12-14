@@ -37,6 +37,7 @@
   {"id": "create_dd:gilded_rose_pickaxe", "required": false},
   {"id": "create_dd:gilded_rose_shovel", "required": false},
   {"id": "create_dd:gilded_rose_sword", "required": false},
+  {"id": "create_dd:visor_helmet", "required": false},
   {"id": "create_things_and_misc:brass_knife", "required": false},
   {"id": "create_things_and_misc:brass_speaker", "required": false},
   {"id": "create_things_and_misc:powdered_obsidian_block", "required": false},

@@ -759,7 +759,6 @@
   {"id": "create_dd:overburden_casing", "required": false},
   {"id": "create_dd:sealed_mechanism", "required": false},
   {"id": "create_dd:seething_ablaze_rod", "required": false},
-  {"id": "create_dd:visor_helmet", "required": false},
   {"id": "create_dd:worm_gear", "required": false},
   {"id": "create_enchantment_industry:disenchanter", "required": false},
   {"id": "create_enchantment_industry:printer", "required": false},
