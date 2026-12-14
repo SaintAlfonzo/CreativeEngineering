@@ -28,6 +28,12 @@ setup)
   cp "$SRVBASE/run.sh" .
   # ports that read a donor jar refuse to load without their *_upstream folder (Vinery, Miner's)
   for u in "$INST"/*_upstream; do ln -sfn "$u" "$(basename "$u")"; done
+  # since the *_upstream folders merged into one upstream/ folder: hard-linked copies, so a port that fetches a
+  # missing donor jar from Downloads writes into the scratch folder, not the instance
+  if [ -d "$INST/upstream" ]; then
+    mkdir -p upstream
+    for j in "$INST"/upstream/*.jar; do [ -e "$j" ] && { ln -f "$j" upstream/ 2>/dev/null || cp -p "$j" upstream/; }; done
+  fi
   echo "-Xmx6G" > user_jvm_args.txt
   if [ "${CE_PERF:-1}" != 0 ]; then
     # no maxage: the exit dump in perf/exit holds the whole boot, up to JFR_MAX

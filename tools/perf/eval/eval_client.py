@@ -42,14 +42,16 @@ def setup(game, world=None):
 		shutil.rmtree(os.path.join(game, d), ignore_errors=True)
 		shutil.copytree(os.path.join(INST, d), os.path.join(game, d), symlinks=True)
 	for d in os.listdir(INST):
-		if d.endswith("_upstream"):
+		if d.endswith("_upstream") or d == "upstream":
 			dst = os.path.join(game, d)
 			if not os.path.exists(dst):
 				os.symlink(os.path.join(INST, d), dst)
 	opts = []
 	for line in open(os.path.join(INST, "options.txt")):
 		k = line.split(":", 1)[0]
-		line = {"fullscreen": "fullscreen:false\n", "maxFps": "maxFps:260\n",
+		# fullscreen so the mouse is captured (owner ruling O1); CE_CLIENT_FULLSCREEN=0 for a window
+		fs = "false" if os.environ.get("CE_CLIENT_FULLSCREEN", "1") == "0" else "true"
+		line = {"fullscreen": "fullscreen:%s\n" % fs, "maxFps": "maxFps:260\n",
 				"pauseOnLostFocus": "pauseOnLostFocus:false\n"}.get(k, line)
 		opts.append(line)
 	open(os.path.join(game, "options.txt"), "w").writelines(opts)

@@ -76,8 +76,10 @@ STEP_KEYS = {
 	# TX-05 widgets
 	"click_slot", "click_widget", "type_into", "scroll", "click", "press",
 }
+# Clients run fullscreen so the mouse is captured (owner ruling O1); CE_CLIENT_FULLSCREEN=0 for a window.
+FULLSCREEN = "false" if os.environ.get("CE_CLIENT_FULLSCREEN", "1") == "0" else "true"
 OPTIONS = {"guiScale": "2", "renderDistance": "6", "simulationDistance": "6", "pauseOnLostFocus": "false",
-		   "fullscreen": "false", "narrator": "0", "tutorialStep": "none", "joinedFirstServer": "true",
+		   "fullscreen": FULLSCREEN, "narrator": "0", "tutorialStep": "none", "joinedFirstServer": "true",
 		   "skipMultiplayerWarnings": "true", "soundCategory_master": "0.0", "gamma": "0.5", "fov": "0.0",
 		   "overrideWidth": "1280", "overrideHeight": "720", "lang": "en_us", "entityShadows": "true",
 		   "maxFps": "120"}

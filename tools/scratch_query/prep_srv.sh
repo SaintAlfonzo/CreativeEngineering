@@ -56,7 +56,7 @@ SWAPS=(
   "repackedStorage-*.jar|$INST/development/repackedStorage/build/libs/repackedStorage-25.12.09-1.19-forge-ce-19.2-01.jar"
   "creativeloot-*.jar|$(newest creativeLoot creativeloot)"
   "creativeworldgen-*.jar|$INST/development/creativeWorldgen/build/libs/creativeworldgen-1.0.0.jar"
-  "creativeLabels-*.jar|$(ls -t "$INST"/development/creativeLabels/build/libs/creativeLabels-*.jar | grep -v -- -sources | head -1)"
+  "creativeLabels-*.jar|$(ls -t "$INST"/development/creativeLabels/build/libs/creativeLabels-*.jar 2>/dev/null | grep -v -- -sources | head -1 || echo "$INST/development/creativeLabels/build/libs/none")"
 )
 rm -f mods/creative_delight-*.jar mods/creative_brewing-*.jar
 [ "${NOSWAP:-0}" = 1 ] && { SWAPS=(); echo "swap: off (NOSWAP=1)"; }
