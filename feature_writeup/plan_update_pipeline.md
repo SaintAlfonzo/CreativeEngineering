@@ -225,8 +225,8 @@ instance's `instance.json`).
 |---|---|---|---|---|---|
 | 1 | `releases #5` | agent | 2026-12-13 | offline only | none (single `upstream/` folder, donors.csv, build_deploy) |
 | 2 | `releases #5` | agent | 2026-12-13 | offline harness 16/16; Creative Delight, Creative Brewing, Creative Worldgen, Tempad installed; not run in game | none |
-| 3 | `releases #5` | agent | 2026-12-13 | compare harness 10/10; not run in game | Creative Common install (with step 4); first payload with `kubejs/pack_version.txt` |
-| 4 | `releases #5` | agent | 2026-12-13 | apply harness 11/11; build_deploy dry run 2026-12-13; not run in game | mixin-plugin readers apply one start late (above) |
+| 3 | `releases #5` | agent | 2026-12-13 | compare harness 10/10; Creative Common installed (1.3.0+4019bca3b); not run in game | the first payload with `kubejs/pack_version.txt` |
+| 4 | `releases #5` | agent | 2026-12-13 | apply harness 11/11; build_deploy dry run 2026-12-13; Creative Common installed; not run in game | mixin-plugin readers apply one start late (above) |
 | 5 | `releases #5` | agent / owner | no | not run | CurseForge export: own mods as projects, pack built in the CurseForge App, resource packs in, no shaders (R3) |
 
 ## Running changes
