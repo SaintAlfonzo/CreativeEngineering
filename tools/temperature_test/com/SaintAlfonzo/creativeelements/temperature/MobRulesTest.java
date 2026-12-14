@@ -16,7 +16,9 @@ import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
  * against the shipped defaults. Run by tools/test_temperature.sh (argument: the mob table CSV). Test ids: CSW-H15
  * ranges, readings and the animal pull, H16 animals, water mobs, villagers, pets, H17 undead, H18 Nether families and
  * flesh, H19 slimes, magma cubes, creepers, bugs, H20 spawn acclimation and leather, H21 the mob table, H36 frozen kind,
- * creepers, level effects, cooling clothing, H37 the reading interval (rows temperature #76, #78, #79, #82, #83).
+ * creepers, level effects, cooling clothing, H37 the reading interval (rows temperature #76, #78, #79, #82, #83), H52
+ * comfortable spans and body cue levels (CS-144), H53 warm bugs and the depth-acclimated cave centipede (CS-185,
+ * row temperature #103), H54 magic humanoid Divine robes and the sun hat pool (CS-150, CS-186; rows #80, #79).
  */
 public final class MobRulesTest {
 
@@ -36,6 +38,9 @@ public final class MobRulesTest {
 		tickBlocking();
 		frozenAndCreepers();
 		interval();
+		comfortSpans();
+		warmBugs();
+		robesAndHats();
 		if (args.length > 0) table(Path.of(args[0]));
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
@@ -416,6 +421,88 @@ public final class MobRulesTest {
 			if (line.startsWith("minecraft:stray,") || line.startsWith("minecraft:snow_golem,") || line.startsWith("frostbittenbackport:frostbitten,")) {
 				eq("frozen kind (CS-74): " + line.split(",")[0], "frozen", line.split(",")[1]);
 			}
+			String[] f = line.split(",", -1);
+			if (f[0].startsWith("alexsmobs:centipede_")) eq("centipede (CS-144): bug, temperate, depth: " + f[0], "bug,temperate,depth",
+					f[1] + "," + f[2] + "," + f[3]);
+			else if (f.length > 2 && f[1].equals("bug")) eq("warm bug (CS-185): " + f[0], "warm", f[2]);
+		}
+	}
+
+	// CSW-H52 comfortable spans (CS-144): fire burning and hot, heat hot and warm, flesh warm; cues follow the span
+	static void comfortSpans() {
+		Profile fire = pr(Kind.FIRE, Range.HOT, false), heat = pr(Kind.HEAT, Range.HOT, false), flesh = pr(Kind.FLESH, Range.WARM, false);
+		eq("fire at burning: in span", 0, MobRules.comfortOff(fire, Level.BURNING, M));
+		eq("fire at hot: in span", 0, MobRules.comfortOff(fire, Level.HOT, M));
+		eq("fire at warm: 1 colder", -1, MobRules.comfortOff(fire, Level.WARM, M));
+		eq("heat at warm: in span", 0, MobRules.comfortOff(heat, Level.WARM, M));
+		eq("heat at hot: in span", 0, MobRules.comfortOff(heat, Level.HOT, M));
+		eq("heat at burning: 1 hotter", 1, MobRules.comfortOff(heat, Level.BURNING, M));
+		eq("heat at comfortable: 1 colder", -1, MobRules.comfortOff(heat, Level.COMFORTABLE, M));
+		eq("flesh at warm: in span", 0, MobRules.comfortOff(flesh, Level.WARM, M));
+		eq("flesh at chilly: 2 colder", -2, MobRules.comfortOff(flesh, Level.CHILLY, M));
+		eq("fire at hot: no outcome", false, out(Kind.FIRE, Range.HOT, false, Level.HOT).any());
+		eq("fire at burning: no outcome", false, out(Kind.FIRE, Range.HOT, false, Level.BURNING).any());
+		eq("heat at warm and hot: no outcome", false, out(Kind.HEAT, Range.HOT, false, Level.WARM).any()
+				|| out(Kind.HEAT, Range.HOT, false, Level.HOT).any());
+		eq("flesh at warm: no outcome", false, out(Kind.FLESH, Range.WARM, false, Level.WARM).any());
+		eq("heat cue at hot: comfortable (no sweat)", Level.COMFORTABLE, MobRules.cueLevel(heat, Level.HOT, M));
+		eq("heat cue at burning: warm", Level.WARM, MobRules.cueLevel(heat, Level.BURNING, M));
+		eq("fire cue at warm: chilly", Level.CHILLY, MobRules.cueLevel(fire, Level.WARM, M));
+		eq("villager cue: its effective level", Level.HOT, MobRules.cueLevel(pr(Kind.VILLAGER, Range.TEMPERATE, false), Level.HOT, M));
+		eq("fire at comfortable: off -2 reads every 3 s", M.intervalNear,
+				MobRules.nextInterval(out(Kind.FIRE, Range.HOT, false, Level.COMFORTABLE), false, M));
+		eq("fire at hot: calm interval", M.intervalCalm, MobRules.nextInterval(out(Kind.FIRE, Range.HOT, false, Level.HOT), false, M));
+	}
+
+	// CSW-H53 warm bugs (CS-185): each cold step one level sooner, frost damage at freezing; the centipede keeps the 2.8 table
+	static void warmBugs() {
+		Outcome o = out(Kind.BUG, Range.WARM, false, Level.WARM);
+		eq("warm bug at warm: nothing", false, o.any());
+		eq("warm bug at hot: nothing", false, out(Kind.BUG, Range.WARM, false, Level.HOT).any());
+		o = out(Kind.BUG, Range.WARM, false, Level.BURNING);
+		eq("warm bug at burning: Slowness I", true, o.slow == 0 && o.weak == -1 && o.damageEvery == 0);
+		o = out(Kind.BUG, Range.WARM, false, Level.COMFORTABLE);
+		eq("warm bug at comfortable: Slowness I, Weakness I", true, o.slow == 0 && o.weak == 0);
+		o = out(Kind.BUG, Range.WARM, false, Level.CHILLY);
+		eq("warm bug at chilly: Slowness III, Weakness II", true, o.slow == 2 && o.weak == 1);
+		o = out(Kind.BUG, Range.WARM, false, Level.COLD);
+		eq("warm bug at cold: barely move or bite, no damage", true, o.slow >= 4 && o.weak >= 3 && o.damageEvery == 0);
+		o = out(Kind.BUG, Range.WARM, false, Level.FREEZING);
+		eq("warm bug at freezing: barely move, frost damage", true, o.slow >= 4 && o.damageEvery > 0 && o.cold);
+		o = out(Kind.BUG, Range.TEMPERATE, false, Level.FREEZING);
+		eq("temperate bug (centipede) at freezing: no damage", 0, o.damageEvery);
+		Profile centipede = Profile.parse("bug", "temperate", "depth");
+		eq("size depth parses as depth-acclimated", true, centipede.depthAcclimated() && !centipede.small());
+		near("centipede reads the depth value", 20, MobRules.reading(centipede, 20, 0, 0, 50, true));
+		near("warm bug reads the surface base", 50, MobRules.reading(pr(Kind.BUG, Range.WARM, false), 20, 0, 0, 50, true));
+		double c = TempScale.comfortableCenter(P);
+		near("depth shift: first reading made comfortable", 20 - c, MobRules.depthShift(20, 100, P));
+		near("depth shift capped", -M.depthAcclimation, MobRules.depthShift(c - 200, M.depthAcclimation, P));
+		eq("centipede at its spawn reading: comfortable", Level.COMFORTABLE,
+				TempScale.levelOf(MobRules.felt(20, MobRules.depthShift(20, M.depthAcclimation, P), 0, M, P), P));
+	}
+
+	// CSW-H54 Divine robes on magic humanoids (CS-150) and the sun hat pool (CS-186)
+	static void robesAndHats() {
+		eq("evoker robe chest: Divine on a low roll", "immersive_armors:divine_chestplate",
+				MobRules.upgradedRobe("minecraft:evoker", "immersive_armors:robe_chestplate", 0.001));
+		eq("evoker robe chest: robe on 0.01 (chest 0.5%)", "immersive_armors:robe_chestplate",
+				MobRules.upgradedRobe("minecraft:evoker", "immersive_armors:robe_chestplate", 0.01));
+		eq("witch robe boots: Divine under 5%", "immersive_armors:divine_boots",
+				MobRules.upgradedRobe("minecraft:witch", "immersive_armors:robe_boots", 0.04));
+		eq("illusioner robe legs: robe at 5%", "immersive_armors:robe_leggings",
+				MobRules.upgradedRobe("minecraft:illusioner", "immersive_armors:robe_leggings", 0.05));
+		eq("wandering trader never upgraded", "immersive_armors:robe_boots",
+				MobRules.upgradedRobe("minecraft:wandering_trader", "immersive_armors:robe_boots", 0.0));
+		eq("witch hat never upgraded", "creativeelements:apprentice_witch_hat",
+				MobRules.upgradedRobe("minecraft:witch", "creativeelements:apprentice_witch_hat", 0.0));
+		List<String> hats = List.of(MobRules.SUN_HATS);
+		for (String h : new String[] {"wardrobe:farmers_hat_helmet", "simplehats:farmerbrim", "hearthandharvest:farmers_hat",
+				"simplehats:sombrero", "simplehats:cowboy", "simplehats:cowboyrgb", "simplehats:palmtree", "alexsmobs:sombrero"}) {
+			eq("sun hat pool has " + h, true, hats.contains(h));
+		}
+		for (String h : new String[] {"simplehats:explorerhat", "simplehats:fez", "simplehats:fishing_hat", "simplehats:bandana"}) {
+			eq("comfortable hat not in the sun hat pool: " + h, false, hats.contains(h));
 		}
 	}
 

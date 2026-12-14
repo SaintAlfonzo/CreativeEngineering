@@ -50,3 +50,28 @@ CS-190 to CS-193 (lane E defaults) answered 2026-12-13: rulings in plan section 
   built; b) any contact with a sticky fluid gives full sticky; c) mobs warm with the slime share too; d) a slime-green
   drip for slime blocks (one more palette swap).
 
+
+## Open (orchestration 2026-12-13, lane A fifth agent; built with the safe default)
+
+- Open item CS-201, comfortable spans and cues (`temperature #76`, `#78`, CS-144): the fire, heat and flesh tables of
+  plan 2.8 already left those mobs untouched at their ruled spans (fire burning and hot, heat hot and warm, flesh
+  warm), so the spans now set only the reading interval and the body cues: a mob's breath and sweat show its level
+  outside its own span (a piglin at hot no longer sweats; animals, villagers and the other level-effect kinds show
+  their effective level). Flesh mobs still take no harm from heat (2.8: burn in fire, not from burning heat).
+  Options: a) as built; b) flesh mobs slowed at hot or burning (outside their warm span); c) cues by the raw felt
+  level as before.
+- Open item CS-202, warm bugs (`temperature #103`, CS-185): "warm with harsher cold penalties" built as the 2.8 bug
+  table counted from warm: comfortable Slowness I and Weakness I, chilly Slowness III and Weakness II, cold barely
+  move or bite, freezing the same plus frost damage (1 heart every 10 s); burning Slowness I, warm and hot nothing.
+  The cave centipede (head, body, tail) keeps the temperate table and spawns acclimated to its depth reading (cap 45
+  points, `[temperature.mobs] depthAcclimation`; table size "depth"). The firefly has no entity in Supplementaries
+  2.4.20, so its row waits for one (`temperature #116`). Options: a) as built; b) no frost damage; c) other steps.
+- Open item CS-203, upgraded robes (`temperature #80`, CS-150): "some magic humanoids may spawn with the upgraded
+  robes" built as evokers, illusioners and witches rolling each robe piece as clerics do: Divine 5% a piece, the
+  chestplate 0.5%, dyed the robe's color, worn defense still offset to vanilla. Options: a) as built; b) other mobs
+  or chances.
+- Open item CS-204, sharp icicle off in the pack (`temperature #85`, CS-168): "disable when loaded" built as the sharp
+  icicle being registered only when Immersive Weathering is not loaded (Forge registers items before configs load,
+  so a config key cannot gate it); the inventory conversion is removed; a saved stack is remapped to the Immersive
+  Weathering icicle by Creative Compat's swap list (merges remap ids that are no longer registered). Options: a) as
+  built; b) a startup config file read before registration instead of the mod check.

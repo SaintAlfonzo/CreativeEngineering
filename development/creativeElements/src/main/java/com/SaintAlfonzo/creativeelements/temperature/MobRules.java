@@ -11,8 +11,10 @@ import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
  *
  * Each mob has a {@link Kind} and a {@link Range} (feature_writeup/cold_sweat/mob_temperature.csv). "+n" is how many
  * levels the mob is outside its comfortable range: its felt level minus the range shift. Animals feel 1 level less
- * (the pull toward the middle). The fire, heat, flesh, slime, magma cube, creeper and bug tables are by level as
- * written in 2.8 and ignore the range.
+ * (the pull toward the middle). The fire, heat, flesh, slime, magma cube and creeper tables are by level as written in
+ * 2.8 and ignore the range; their comfortable spans (CS-144) are fire burning and hot, heat hot and warm, flesh warm,
+ * slime comfortable, magma cube hot ({@link #comfortOff}). Bugs (CS-144, CS-185) follow their range: warm for every
+ * bug but the cave centipede, which stays temperate and spawns acclimated to its depth ({@link Profile#depthAcclimated}).
  */
 public final class MobRules {
 
@@ -57,9 +59,16 @@ public final class MobRules {
 		}
 	}
 
-	/** One mob type's row. */
-	public record Profile(Kind kind, Range range, boolean small) {
+	/**
+	 * One mob type's row. {@code depthAcclimated} (size column "depth", CS-144: the cave centipede): reads the depth
+	 * curves, not the surface biome, and spawns acclimated to that reading.
+	 */
+	public record Profile(Kind kind, Range range, boolean small, boolean depthAcclimated) {
 		public static final Profile NONE = new Profile(Kind.IMMUNE, Range.NONE, false);
+
+		public Profile(Kind kind, Range range, boolean small) {
+			this(kind, range, small, false);
+		}
 
 		public boolean immune() {
 			return kind == Kind.IMMUNE || range == Range.NONE;
@@ -70,12 +79,13 @@ public final class MobRules {
 			return kind == Kind.ANIMAL || kind == Kind.BUG;
 		}
 
-		/** "kind,range[,small|large]" (the config override form). */
+		/** "kind,range[,small|large|depth]" (the config override form). */
 		public static Profile parse(String kind, String range, String size) {
 			Kind k = Kind.parse(kind);
 			Range r = range == null || range.isBlank() ? Range.TEMPERATE : Range.parse(range);
 			if (k == null || r == null) return null;
-			return new Profile(k, r, "small".equalsIgnoreCase(size == null ? "" : size.trim()));
+			String z = size == null ? "" : size.trim();
+			return new Profile(k, r, "small".equalsIgnoreCase(z), "depth".equalsIgnoreCase(z));
 		}
 	}
 
@@ -84,10 +94,10 @@ public final class MobRules {
 	/**
 	 * The world temperature a mob reads from the factors of {@link TempCurves.Breakdown}: {@code total} with every factor,
 	 * {@code time} and {@code height} the shares to drop for animals and bugs, {@code depth} true when the value came
-	 * from the depth curves (bugs then read the surface biome's {@code base}).
+	 * from the depth curves (bugs then read the surface biome's {@code base}, but depth-acclimated ones the depth value).
 	 */
 	public static double reading(Profile pr, double total, double time, double height, double base, boolean depth) {
-		if (pr.kind == Kind.BUG && depth) return TempScale.clamp(base);
+		if (pr.kind == Kind.BUG && depth && !pr.depthAcclimated) return TempScale.clamp(base);
 		if (pr.noTimeOrHeight()) return TempScale.clamp(total - time - height);
 		return total;
 	}
@@ -141,6 +151,38 @@ public final class MobRules {
 		return off;
 	}
 
+	/**
+	 * Signed levels outside the kind's comfortable span (CS-144): fire burning and hot, heat hot and warm, flesh warm,
+	 * slime comfortable, magma cube hot; every other kind its range ({@link #outside}). Drives the reading interval and
+	 * the body cues.
+	 */
+	public static int comfortOff(Profile pr, Level felt, MobParams mp) {
+		int s = felt.steps();
+		return switch (pr.kind) {
+			case FIRE -> Math.min(0, s - 2);
+			case HEAT -> s < 1 ? s - 1 : Math.max(0, s - 2);
+			case FLESH -> s - 1;
+			case SLIME -> s;
+			case MAGMA_CUBE -> s - 2;
+			default -> outside(pr, felt, mp);
+		};
+	}
+
+	/**
+	 * The level a mob's body cues show (breath, sweat; row temperature #96): its effective level for level-effect kinds,
+	 * else the levels outside its comfortable span (CS-144), so a heat mob at hot neither sweats nor breathes.
+	 */
+	public static Level cueLevel(Profile pr, Level felt, MobParams mp) {
+		if (pr.immune()) return Level.COMFORTABLE;
+		return pr.kind.levelEffects() ? effective(pr, felt, mp) : ofSteps(comfortOff(pr, felt, mp));
+	}
+
+	/** Spawn acclimation of a depth-acclimated mob (CS-144): its first reading becomes comfortable's middle, within {@code cap}. */
+	public static double depthShift(double reading, double cap, TempParams p) {
+		double want = reading - TempScale.comfortableCenter(p);
+		return Math.max(-cap, Math.min(cap, want));
+	}
+
 	// ── what happens ────────────────────────────────────────────────────
 
 	/** What one reading leads to. Amplifiers are -1 for none. */
@@ -187,7 +229,7 @@ public final class MobRules {
 		Outcome o = new Outcome();
 		if (pr.immune()) return o;
 		int off = outside(pr, felt, mp);
-		o.off = off;
+		o.off = comfortOff(pr, felt, mp);
 		int n = Math.abs(off);
 		boolean cold = off < 0;
 		double d = mp.damage;
@@ -226,7 +268,10 @@ public final class MobRules {
 			case FIRE -> fire(o, felt, mp);
 			case HEAT -> heat(o, felt, mp);
 			case FLESH -> flesh(o, felt, mp);
-			case BUG -> bug(o, felt);
+			case BUG -> {
+				bug(o, off, felt);
+				if (off <= -4 && !pet) o.hurt(d, every, true);
+			}
 			case SLIME -> {
 				o.jump = mp.slimeJump[felt.ordinal()];
 				if (felt == Level.HOT) o.split = mp.splitHot;
@@ -302,24 +347,24 @@ public final class MobRules {
 		if (l == Level.FREEZING) o.hurt(mp.damage * m, (int) Math.round(mp.damageTicks / m), true);
 	}
 
-	/** Bugs (#25): chilly Slowness I and Weakness I; cold Slowness III and Weakness II; freezing barely move or bite;
-	 *  burning Slowness I; other heat nothing. */
-	private static void bug(Outcome o, Level l) {
-		switch (l) {
-			case CHILLY -> {
-				o.slow(0);
-				o.weak(0);
-			}
-			case COLD -> {
-				o.slow(2);
-				o.weak(1);
-			}
-			case FREEZING -> {
-				o.slow(4);
-				o.weak(3);
-			}
-			case BURNING -> o.slow(0);
-			default -> {}
+	/**
+	 * Bugs (#25, CS-144, CS-185), by levels outside their range: 1 colder Slowness I and Weakness I, 2 colder Slowness III
+	 * and Weakness II, 3 or more barely move or bite (4, a warm bug at freezing, adds frost damage in {@link #outcome});
+	 * burning Slowness I; other heat nothing. Warm bugs meet each cold step one level sooner than the temperate table of
+	 * 2.8 (the harsher cold penalties); the temperate cave centipede keeps that table.
+	 */
+	private static void bug(Outcome o, int off, Level l) {
+		if (off == -1) {
+			o.slow(0);
+			o.weak(0);
+		} else if (off == -2) {
+			o.slow(2);
+			o.weak(1);
+		} else if (off <= -3) {
+			o.slow(4);
+			o.weak(3);
+		} else if (l == Level.BURNING) {
+			o.slow(0);
 		}
 	}
 
@@ -379,9 +424,15 @@ public final class MobRules {
 
 	/** Share of cold-side pieces that are the biome's Wardrobe piece (else the cold pool, see {@link #coldPick}). */
 	public static final double BIOME_SET_SHARE = 0.6;
-	/** Desert and dry villagers: chance of each sun hat (sombrero, straw hat, summer hat), one at most. */
+	/**
+	 * Desert and dry villagers: chance of each sun hat, one at most (CS-176). The sun hat family
+	 * (creativeelements:clothing/sun_hat) with the CS-186 members: farmer's hats, farmer brim, Simple Hats sombrero,
+	 * cowboy hats, palm tree (row temperature #79).
+	 */
 	public static final double SOMBRERO_CHANCE = 0.05;
-	public static final String[] SUN_HATS = {"alexsmobs:sombrero", "vinery:straw_hat", "simplehats:summerhat"};
+	public static final String[] SUN_HATS = {"alexsmobs:sombrero", "vinery:straw_hat", "simplehats:summerhat",
+			"wardrobe:farmers_hat_helmet", "hearthandharvest:farmers_hat", "simplehats:farmerbrim", "simplehats:sombrero",
+			"simplehats:cowboy", "simplehats:cowboyrgb", "simplehats:palmtree"};
 	/** Villagers with ocean or beach within {@link #OCEAN_RADIUS} blocks: prismarine boots, prismarine in other slots. */
 	public static final double PRISMARINE_BOOTS = 0.25, PRISMARINE_OTHER = 0.05;
 	/** Always-cold biomes: first boot roll, leather boots (powder snow walking); the other boot rolls only on a miss. */
@@ -718,6 +769,21 @@ public final class MobRules {
 					new GearPiece("feet", "immersive_armors:robe_boots", 0x784A37),
 					new GearPiece("chest", "immersive_armors:robe_chestplate", 0x435482),
 					new GearPiece("legs", "immersive_armors:robe_leggings", 0x435482)));
+
+	/** Magic humanoids whose robe pieces may spawn upgraded to Divine (CS-150, row temperature #80); clerics roll in robeCleric. */
+	public static final java.util.Set<String> MAGIC_HUMANOIDS = java.util.Set.of("minecraft:evoker", "minecraft:illusioner",
+			"minecraft:witch");
+
+	/**
+	 * A magic humanoid's robe piece (CS-150): the Divine piece instead at the cleric chance ({@link #divineChance}), kept
+	 * in the same color; any other item or mob unchanged.
+	 */
+	public static String upgradedRobe(String entityId, String item, double roll) {
+		String pre = "immersive_armors:robe_";
+		if (!MAGIC_HUMANOIDS.contains(entityId) || !item.startsWith(pre)) return item;
+		String piece = item.substring(pre.length());
+		return roll < divineChance(piece) ? "immersive_armors:divine_" + piece : item;
+	}
 
 	/** Worn witch hats drop with this chance (the vanilla default is 8.5%); the loot table drops none (row temperature #94). */
 	public static final float WITCH_HAT_DROP_CHANCE = 0.05F;

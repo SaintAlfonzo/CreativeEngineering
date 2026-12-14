@@ -766,7 +766,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   icicle -> "When in Main Hand: 3.5 Attack Damage, 2 Attack Speed" and a durability bar after the first hit; 8 hits on a
   mob break one icicle off a stack of 4 (3 left, bar full again); right-click under ice still places an icicle. A
   Frostbitten holding one hits you 20 times and its icicle never breaks. `/give @s frostbittenbackport:sharp_icicle`
-  -> the stack becomes the Icicle. Spawn 50 Frostbitten in a snowy plains -> about 20 hold an icicle, about 12 an ice
+  -> "Unknown item" (not registered with Immersive Weathering loaded, CS-168). Spawn 50 Frostbitten in a snowy plains -> about 20 hold an icicle, about 12 an ice
   ball. Strays naturally spawned in a frozen biome over a night -> about 1 in 20 holds an icicle instead of a bow.
   (`temperature #85`, CS-82, CS-89, CS-149)
 - [ ] **CSW-98 Pillager and witch cold gear:** in a snowy taiga, `/summon` each of pillager, vindicator, evoker,
@@ -776,6 +776,20 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   leggings dyed 3151693, head empty (or its hat). None of them draw the armor. Kill 30 pillagers -> a dyed piece now
   and then (8.5% a slot). In a plains biome they get nothing. Headless CSW-H38. Client check: each mob beside its dyed
   drops (CS-121, user_checks.md CSW-98). (`temperature #80`, CS-75, CS-150)
+- [ ] **CSW-234 Nether and flesh comfortable spans:** `/summon` a piglin and a blaze in a basalt deltas biome (hot) ->
+  wait 15 s: neither has Slowness or Weakness and the piglin shows no sweat drops; a piglin in a plains at noon
+  (comfortable) -> Slowness I; a blaze there -> Slowness I and Weakness I. Headless CSW-H52. (`temperature #76`, `#78`,
+  CS-144)
+- [ ] **CSW-235 Warm bugs and the cave centipede:** `/summon spider` in a plains at noon (comfortable) -> after 15 s
+  Slowness I and Weakness I; in a snowy plains at night (cold) -> Slowness V, Weakness IV, no damage; at freezing
+  (`/elementstemp` reads freezing) it also takes frost damage. A cave centipede (`/summon alexsmobs:centipede_head`)
+  deep underground -> no Slowness; `/data get entity @e[type=alexsmobs:centipede_head,limit=1] ForgeData` shows a
+  `creativeelements:acclimation` value. Headless CSW-H53. (`temperature #103`, CS-144, CS-185)
+- [ ] **CSW-236 Sun hats and magic robes:** hover Simple Hats' sombrero, cowboy hat, palm tree hat, farmer brim, Hearth
+  and Harvest's and Wardrobe's farmer's hat -> the sun hat clothing line (cools in heat only); a new desert village ->
+  now and then a villager wears one of them. Summon 60 evokers in a snowy taiga -> `/data get` on a few: robe pieces,
+  and over the 60 about 3 wear a Divine piece dyed like the robe. Headless CSW-H54. (`temperature #79`, `#80`, CS-150,
+  CS-186)
 - [ ] **CSW-99 Frost name:** `/effect give @s frostbittenbackport:freezing 10` -> the effect list says "Frost"; JEI
   search `frost` lists Potion of Frost, Splash and Lingering Potion of Frost and Arrow of Frost; at Freezing body
   temperature the pack's widget and tooltips still say "Freezing". (`temperature #86`, CS-85)

@@ -8,7 +8,7 @@ plus the vanilla mobs the rulings name. Columns:
   kind     how it reacts (Creative Elements temperature/MobRules.Kind): animal, water, villager, skeleton, zombie, fire,
            heat, flesh, slime, magma_cube, creeper, bug, generic, immune
   range    where it is comfortable, as a level shift: cold (-1), temperate (0), warm (+1), hot (+2), none (immune)
-  size     small or large (animals only)
+  size     small or large (animals only); depth: spawns acclimated to its depth reading (CS-144)
   basis    "ruling" (plan 2.8 names it) or "spawn" (EX-14: range from where it spawns)
   spawns   share of its spawn weight by climate (cold / temperate / warm / nether / end)
   note
@@ -110,16 +110,21 @@ RULED = {
 	'minecraft:magma_cube': ('magma_cube', 'hot', ''),
 	'minecraft:creeper': ('creeper', 'temperate', 'knockback 0.25x to 3x'),
 	# bugs (#25)
-	'minecraft:spider': ('bug', '', ''),
-	'minecraft:cave_spider': ('bug', '', ''),
-	'minecraft:silverfish': ('bug', '', ''),
-	'minecraft:bee': ('bug', '', 'also a small animal in 2.8; bug rules apply (CS-74)'),
-	'alexsmobs:centipede_head': ('bug', '', ''),
-	'alexsmobs:cockroach': ('bug', '', ''),
-	'alexsmobs:fly': ('bug', '', ''),
-	'alexsmobs:tarantula_hawk': ('bug', '', 'wasp (reading)'),
-	'alexsmobs:leafcutter_ant': ('bug', '', 'ant (reading)'),
-	'neapolitan:plantain_spider': ('bug', '', 'spider'),
+	# warm bugs (CS-144, CS-185; feature_writeup/cold_sweat/bug_mob_list.csv); the firefly is pinned (temperature #116)
+	'minecraft:spider': ('bug', 'warm', 'warm bug (CS-185)'),
+	'minecraft:cave_spider': ('bug', 'warm', 'warm bug (CS-185)'),
+	'minecraft:silverfish': ('bug', 'warm', 'warm bug (CS-185)'),
+	'minecraft:bee': ('bug', 'warm', 'also a small animal in 2.8; bug rules apply (CS-74); warm bug (CS-185)'),
+	'alexsmobs:cockroach': ('bug', 'warm', 'warm bug (CS-185)'),
+	'alexsmobs:fly': ('bug', 'warm', 'warm bug (CS-185)'),
+	'alexsmobs:tarantula_hawk': ('bug', 'warm', 'wasp (reading); warm bug (CS-185)'),
+	'alexsmobs:leafcutter_ant': ('bug', 'warm', 'ant (reading); warm bug (CS-185)'),
+	'neapolitan:plantain_spider': ('bug', 'warm', 'spider; warm bug (CS-185)'),
+	'supplementaries:firefly': ('bug', 'warm', 'warm bug for now (CS-185); no such entity in Supplementaries 2.4.20; row temperature #116'),
+	# cave centipede (CS-144, CS-185): exempt, temperate, spawns acclimated to its depth (size "depth")
+	'alexsmobs:centipede_head': ('bug', 'temperate', 'cave centipede: acclimated to its depth (CS-144)'),
+	'alexsmobs:centipede_body': ('bug', 'temperate', 'cave centipede part: acclimated to its depth (CS-144)'),
+	'alexsmobs:centipede_tail': ('bug', 'temperate', 'cave centipede part: acclimated to its depth (CS-144)'),
 	# water mobs that are not WaterAnimal
 	'minecraft:axolotl': ('water', '', ''),
 	'minecraft:turtle': ('water', '', ''),
@@ -142,6 +147,9 @@ for e in ('biomancy:flesh_blob', 'biomancy:hungry_flesh_blob', 'biomancy:legacy_
 	RULED[e] = ('flesh', 'warm', 'flesh mob')
 
 # small animals (2.8: chicken, rabbit, fox, bees; pets follow their size). Others are large.
+# spawn acclimated to their depth reading (size column "depth", MobRules.Profile#depthAcclimated)
+DEPTH = {'alexsmobs:centipede_head', 'alexsmobs:centipede_body', 'alexsmobs:centipede_tail'}
+
 SMALL = {
 	'minecraft:chicken', 'minecraft:rabbit', 'minecraft:fox', 'minecraft:cat', 'minecraft:ocelot', 'minecraft:parrot',
 	'minecraft:frog', 'minecraft:tadpole', 'minecraft:bat', 'minecraft:wolf',
@@ -233,6 +241,8 @@ def main():
 		size = ''
 		if kind == 'animal':
 			size = 'small' if e in SMALL else 'large'
+		elif e in DEPTH:
+			size = 'depth'
 		rows.append([e, kind, rng, size, basis, shares, note])
 	os.makedirs(os.path.dirname(OUT), exist_ok=True)
 	with open(OUT, 'w', newline='', encoding='utf-8') as f:

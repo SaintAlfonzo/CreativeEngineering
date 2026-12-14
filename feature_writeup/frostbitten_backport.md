@@ -20,7 +20,7 @@ built 2026-12-06.
   speed. 25% spawn holding an ice ball (`[frostbitten] iceBallChance`) and throw ice balls from up to 16 blocks (every
   3 s on easy, 1 to 2 s on normal, 0.75 to 1.5 s on hard; it keeps its own ball). Without one, 53.33% hold an icicle
   (`icicleChance` 0.5333, Forge default 0.15; item `icicleItem`, pack value Immersive Weathering's icicle, an unknown
-  id falls back to the sharp icicle; pack addition), so 40% of all Frostbitten hold one (CS-149). Melee hits come every 1.5 s and give 3 s of Freezing. It walks on powder snow and
+  id falls back to the sharp icicle; pack addition; the sharp icicle is registered only without Immersive Weathering, CS-168, so in the pack the fallback is Immersive Weathering's icicle), so 40% of all Frostbitten hold one (CS-149). Melee hits come every 1.5 s and give 3 s of Freezing. It walks on powder snow and
   through it without slowing, never freezes, is immune to Freezing, burns in daylight, and drowned it turns into a plain
   zombie. Drops 0 to 2 rotten flesh and 0 to 3 ice balls (+1 each per Looting level). Spawn egg; baby Frostbitten are
   drawn by the jar (`creative-split #12`): 26.4's baby zombie mesh and baby texture, no frost layer, 26.4 baby armor
@@ -268,8 +268,8 @@ only; launch order in the file header). Jar defaults apply (empty config: `[iceC
   spawn egg places one, and used on an adult makes a baby.
 - [ ] **FBB-20 Throwing and melee:** a Frostbitten holding an ice ball hits a golem 10 blocks off for 3 a hit and keeps
   its ball; one without a ball hits in melee and gives Freezing (frozen ticks).
-- [ ] **FBB-21 Drops and sharp icicle:** killed by a player it drops rotten flesh and ice balls; `/give` a sharp icicle
-  works; it hits for +1.5 (a golem 100 -> 97.5) and breaks after 4 hits.
+- [ ] **FBB-21 Drops and sharp icicle:** killed by a player it drops rotten flesh and ice balls; without Immersive Weathering
+  (standalone jar), `/give` a sharp icicle works; it hits for +1.5 (a golem 100 -> 97.5) and breaks after 4 hits.
 - [ ] **FBB-22 Parched:** 16 health; its arrows give Weakness (30 s); killed by a player it drops arrows, bones and
   sometimes a Tipped Arrow of Weakness.
 - [ ] **FBB-23 Ice ball:** a thrown one does 2 to a cow; a dispenser shoots them; no recipe makes one (26.4 has none).

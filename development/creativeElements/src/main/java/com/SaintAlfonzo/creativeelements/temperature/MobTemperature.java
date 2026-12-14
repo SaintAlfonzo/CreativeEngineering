@@ -226,6 +226,13 @@ public final class MobTemperature {
 		mob.getPersistentData().putBoolean(INIT_KEY, true);
 		boolean trader = mob instanceof net.minecraft.world.entity.npc.WanderingTrader;
 		boolean villager = mob instanceof AbstractVillager && !trader;
+		if (pr.depthAcclimated()) {
+			// the cave centipede (CS-144): acclimated to the depth it spawns at, never drifting after
+			Acclimation.setMax(mob, mp.depthAcclimation);
+			Acclimation.set(mob, MobRules.depthShift(reading(mob, pr, mp, mob.level, STATES.computeIfAbsent(mob, m -> new State())),
+					mp.depthAcclimation, WorldTemperature.params()));
+			return;
+		}
 		double cap = MobRules.acclimationCap(pr, villager, trader, mp);
 		if (cap <= 0 && pr.kind() != Kind.VILLAGER) return;
 		Level level = mob.level;
@@ -256,7 +263,10 @@ public final class MobTemperature {
 			String id = String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()));
 			for (MobRules.GearPiece g : MobRules.humanoidGear(id)) {
 				EquipmentSlot slot = EquipmentSlot.byName(g.slot());
-				int worn = wear(mob, slot, gearStack(g));
+				String upgraded = MobRules.upgradedRobe(id, g.item(), mob.getRandom().nextDouble());
+				ItemStack stack = gearStack(upgraded.equals(g.item()) ? g : new MobRules.GearPiece(g.slot(), upgraded, g.color()));
+				if (stack.isEmpty()) stack = gearStack(g);
+				int worn = wear(mob, slot, stack);
 				if (worn > 0 && g.item().endsWith("witch_hat")) mob.setDropChance(slot, MobRules.WITCH_HAT_DROP_CHANCE);
 				if (Clothing.familyOf(mob.getItemBySlot(slot)).warming()) pieces += worn;
 			}
@@ -533,7 +543,7 @@ public final class MobTemperature {
 		s.next = now + next;
 
 		s.level = lv;
-		TempCues.mob(mob, pr.kind(), lv); // visible breath and sweat (row temperature #96)
+		TempCues.mob(mob, pr.kind(), MobRules.cueLevel(pr, lv, mp)); // breath and sweat (row temperature #96), comfort span (CS-144)
 		s.jump = o.jump;
 		s.knockback = o.knockback;
 		s.worseAim = o.worseAim;

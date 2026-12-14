@@ -1545,3 +1545,12 @@ blocks; the pack's own drip overlay from 6 palette swaps (preview
 [sticky_droplets_preview.png](cold_sweat/cs164/sticky_droplets_preview.png)); reading CS-200. Headless CSW-H49 to H51;
 live CSW-87, CSW-226, CSW-228, CSW-233. CS-199 is item 3 of the release license checklist. Creative Common and
 Creative Elements installed (restart).
+
+Progress 2026-12-13 (orchestration_2026-12-13 lane A, fifth agent: mob rows): comfortable spans by kind (`temperature
+#76`, `#78`, CS-144): the 2.8 fire, heat and flesh tables already matched, so the spans now drive the reading interval
+and the body cues (reading CS-201). Warm bugs (`#103`, CS-185): the bug table counts from the range, frost damage at
+freezing, the cave centipede temperate and acclimated to its depth (reading CS-202; the firefly has no entity yet,
+`#116` stays pinned). Sun hats (`#79`, CS-186): the seven new members tagged and in the dry villager hat pool (four
+Creative Common dict keys). Magic humanoid Divine robes (`#80`, CS-150, reading CS-203). The sharp icicle is not
+registered beside Immersive Weathering (`#85`, CS-168, reading CS-204). Headless CSW-H52 to H54; live CSW-234 to
+CSW-236, CSW-97 updated. Creative Common, Creative Elements and Frostbitten Backport installed (restart).

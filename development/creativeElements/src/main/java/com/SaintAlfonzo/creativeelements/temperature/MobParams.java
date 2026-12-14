@@ -28,6 +28,8 @@ public final class MobParams {
 	/** Wandering traders: cap, and points per reading the acclimation moves toward comfortable (row temperature #94). */
 	public double traderAcclimation = 90;
 	public double traderPullStep = 7.5;
+	/** Depth-acclimated mobs (CS-144, the cave centipede): cap of the shift that makes their first reading comfortable. */
+	public double depthAcclimation = 45;
 	/** Points per worn clothing piece: warm clothing on the cold side, cooling clothing on the hot side (CS-75). */
 	public double gearPoints = 7.5;
 	/** Villagers in cold biomes: boots chance, then of those: chestplate only, leggings only, both (2.8). */

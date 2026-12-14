@@ -96,11 +96,13 @@ ServerEvents.tags('item', e => {
 		i.jungle_chestplate, i.jungle_leggings, i.jungle_boots, i.savanna_chestplate, i.savanna_leggings, i.savanna_boots,
 		i.unsettling_kimono, i.chiton, i.roadrunner_boots, i.flying_fish_boots, i.emu_leggings,
 		i.cs_hoglin_helmet, i.cs_hoglin_chestplate, i.cs_hoglin_leggings, i.cs_hoglin_boots])
-	// Sun hats (CS-43): heat protection only, as cool clothing above comfortable's middle.
-	t.add(e, i.t_clothing_sun_hat, [i.sombrero, i.straw_hat, i.summerhat, i.farmers_hat]) // farmer's hat (CS-167)
+	// Sun hats (CS-43): heat protection only, as cool clothing above comfortable's middle. Farmer's hats (CS-167) and
+	// the CS-186 hats (temperature #79): Wardrobe farmer's hat, Simple Hats farmer brim, sombrero, cowboy hats, palm tree.
+	t.add(e, i.t_clothing_sun_hat, [i.sombrero, i.straw_hat, i.summerhat, i.farmers_hat, i.farmers_hat_helmet,
+		i.farmerbrim, i.simplehats_sombrero, i.cowboy, i.cowboyrgb, i.palmtree])
 	// No temperature effect (the tooltip says so): cardboard, hats with no cold or warm theme, elytra.
 	t.add(e, i.t_clothing_cardboard, [i.cardboard_helmet, i.cardboard_chestplate, i.cardboard_leggings, i.cardboard_boots])
-	t.add(e, i.t_clothing_hats, [i.cake_hat_helmet, i.farmers_hat_helmet, i.fletchers_hat_helmet, i.hat_helmet,
+	t.add(e, i.t_clothing_hats, [i.cake_hat_helmet, i.fletchers_hat_helmet, i.hat_helmet,
 		i.newsboy_cap_helmet, i.fedora, i.novelty_hat, i.propeller_hat, i.mysterious_beanie_helmet, i.musketeer_hat,
 		i.forgotten_hat, i.backpack, i.diamond_witch_hat, i.gold_witch_hat, i.amethyst_witch_hat, i.apprentice_witch_hat,
 		i.flower_crown, i.black_crown, i.blue_crown, i.pink_crown, i.red_crown, i.tulips_crown, i.white_crown, i.yellow_crown,

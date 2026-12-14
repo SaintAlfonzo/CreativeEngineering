@@ -34,7 +34,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Sticky on screen (CS-164, row temperature #74), client only. Drips: while the local player is Sticky outside the
  * fluid, drops of the fluid's color run slowly down the screen with a trail, like Cold Sweat's wet droplets (whose
  * renderer follows Cold Sweat's own wetness, so the pack draws its own). Textures: palette swaps of Cold Sweat's
- * droplet.png and droplet_trail.png to each fluid's still texture (owner ruling 2026-12-13,
+ * droplet.png and droplet_trail.png to each fluid's still texture (plan_cold_sweat.md 11.12,
  * {@code textures/gui/overlay/sticky_droplet[_trail]_<fluid>.png}). The color is the last sticky fluid touched (eyes,
  * then feet); a honey block counts as honey, a slime block keeps the last color (none at first). Fog: the camera in a
  * sticky fluid sees as in lava (murky); with Sugar Rush as in water, tinted by the fluid.

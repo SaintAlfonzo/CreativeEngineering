@@ -17,7 +17,7 @@ public final class MobConfig {
 	public final ForgeConfigSpec.BooleanValue enabled;
 	private final ForgeConfigSpec.BooleanValue shareCells, sources;
 	private final ForgeConfigSpec.IntValue intervalCalm, intervalNear, animalPull, damageTicks, convertTicks, convertExtremeTicks;
-	private final ForgeConfigSpec.DoubleValue animalAcclimation, villagerAcclimation, raiderAcclimation, traderAcclimation, traderPullStep, gearPoints, bootsChance,
+	private final ForgeConfigSpec.DoubleValue animalAcclimation, villagerAcclimation, raiderAcclimation, traderAcclimation, traderPullStep, depthAcclimation, gearPoints, bootsChance,
 			chestOnly, legsOnly, chestAndLegs, damage, netherMultiplier, fireMultiplier, aimMultiplier, aimAdd,
 			splitHot, splitBurning;
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> slimeJump, magmaJump, creeperKnockback;
@@ -54,6 +54,8 @@ public final class MobConfig {
 				d.traderAcclimation, 0, 150);
 		traderPullStep = dbl(b, "traderPullStep", "Points per reading a wandering trader's acclimation moves toward comfortable.",
 				d.traderPullStep, 0, 50);
+		depthAcclimation = dbl(b, "depthAcclimation", "Depth-acclimated mobs (table size \"depth\", the cave centipede, CS-144): cap of the "
+				+ "spawn shift that makes their first reading comfortable, in points.", d.depthAcclimation, 0, 100);
 		gearPoints = dbl(b, "gearPoints", "Warmth per worn warm-clothing piece on a mob, cold side only (points).", d.gearPoints, 0, 50);
 		bootsChance = dbl(b, "bootsChance", "Villagers in cold biomes: chance of leather boots.", d.bootsChance, 0, 1);
 		chestOnly = dbl(b, "chestOnly", "With boots: share that also get a chestplate only.", d.chestOnly, 0, 1);
@@ -82,7 +84,7 @@ public final class MobConfig {
 		splitHot = dbl(b, "splitHot", "Hot slimes: chance a minute to split.", d.splitHot, 0, 1);
 		splitBurning = dbl(b, "splitBurning", "Burning slimes: chance a minute to split.", d.splitBurning, 0, 1);
 		creeperKnockback = nums(b, "creeperKnockback", "Creeper explosion knockback multipliers, freezing to burning.", d.creeperKnockback);
-		overrides = b.comment("Rows that replace the shipped table: \"entity id=kind,range[,small]\". Kinds: animal, water, villager,",
+		overrides = b.comment("Rows that replace the shipped table: \"entity id=kind,range[,small|depth]\". Kinds: animal, water, villager,",
 				"skeleton, zombie, fire, heat, flesh, slime, magma_cube, creeper, bug, generic, frozen, immune. Ranges: cold, temperate, warm,",
 				"hot, none.").defineListAllowEmpty(List.of("overrides"), List::of, o -> o instanceof String);
 		b.pop();
@@ -134,6 +136,7 @@ public final class MobConfig {
 		p.raiderAcclimation = raiderAcclimation.get();
 		p.traderAcclimation = traderAcclimation.get();
 		p.traderPullStep = traderPullStep.get();
+		p.depthAcclimation = depthAcclimation.get();
 		p.gearPoints = gearPoints.get();
 		p.bootsChance = bootsChance.get();
 		p.chestOnly = chestOnly.get();
