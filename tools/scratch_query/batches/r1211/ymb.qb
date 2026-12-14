@@ -15,9 +15,10 @@
 @@table
 ## YMB-15 | Text Block recipe (paper + ink sac + kelp -> 8), self drop by hand, explosion drop
 @group A
+@reviewed 2026-12-14
 @commands `cdevtest makes` / `rdetail` on yuushya:textblock; `cdevtest break` one placed Text Block by a fake player; five Text Blocks blown up by primed TNT, five by an ignited creeper, `cdevtest items` around each
-@pass the shapeless recipe makes 8 from paper, ink sac and kelp; the hand break drops 1 yuushya:textblock; the writeup says an exploded Text Block drops nothing (TNT and creeper: 0 yuushya:textblock items)
-@fails recipe: data/yuushya/recipes/textblock.json; drop: data/yuushya/loot_tables/blocks/textblock.json. Note: the table's only condition is minecraft:survives_explosion, which in 1.19.2 always passes for TNT (no explosion radius in the loot context) and passes 1 in radius for a creeper; drops after an explosion then mean the writeup's "drops nothing" and the table disagree (owner question), not a broken table
+@pass the shapeless recipe makes 8 from paper, ink sac and kelp; the hand break drops 1 yuushya:textblock; TNT drops all 5 yuushya:textblock (owner ruling 2026-12-13 keeps the drop, mod-integration #166: survives_explosion always passes for TNT in 1.19.2); the creeper drops 0 to 5 (1-in-radius chance per block)
+@fails recipe: data/yuushya/recipes/textblock.json; drop: data/yuushya/loot_tables/blocks/textblock.json. Note: the table's only condition is minecraft:survives_explosion, which in 1.19.2 always passes for TNT (no explosion radius in the loot context) and passes 1 in radius for a creeper; the owner kept that drop (2026-12-13), so TNT under 5 or a creeper over 5 is the table or the explosion code
 pace 0.5
 > forceload add 24000 24000 24063 24063
 sleep 3
@@ -38,12 +39,12 @@ expect verb=break drops=yuushya:textblock:1( |$)
 > summon minecraft:tnt 24022 -59 24021 {Fuse:0}
 sleep 3
 > cdevtest items 24022 -60 24020 8
-expect verb=items items=
+expect verb=items items=\S*yuushya:textblock:5( |,|$)
 capture TNTITEMS verb=items items=(\S+)
 > fill 24040 -60 24040 24044 -60 24040 yuushya:textblock
 > summon minecraft:creeper 24042 -59 24041 {Fuse:0,ignited:1b}
 sleep 3
 > cdevtest items 24042 -60 24040 8
 capture CRPITEMS verb=items items=(\S+)
-reject verb=items items=\S*yuushya:textblock
-look TNTITEMS and CRPITEMS item lists: the writeup expects no yuushya:textblock after an explosion (see @fails on survives_explosion)
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'verb=items items=(\S+)', L)[-2:]; n=[int((re.findall(r'yuushya:textblock:(\d+)', x) or ['0'])[0]) for x in R]; print('YMB-15 textblock drops tnt, creeper', n); sys.exit(0 if len(n)==2 and n[0]==5 and 0<=n[1]<=5 else 1)"
+look TNTITEMS and CRPITEMS item lists: TNT 5 yuushya:textblock, creeper 0 to 5 (owner ruling 2026-12-13, mod-integration #166)

@@ -39,7 +39,7 @@ look server-stability #5: time from the dumpall line to the TL13 say line (the c
 @pass both LootTable tags still there after the scan; the plain chest keeps its stone (scan ran: `[swaps] /ccswap items:` line)
 @fails ItemMerges.blockEntity / entity LootTableHolder skip (performance-and-server #19); a missing LootTable = unpacked by getItem
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ItemMerges.java
-@reviewed 2026-12-06
+@reviewed 2026-12-14
 @from PF-43
 > forceload add 13800 13000 13815 13015
 sleep 2
@@ -47,6 +47,14 @@ sleep 2
 > setblock 13802 -60 13002 minecraft:chest{LootTable:"minecraft:chests/simple_dungeon",LootTableSeed:7L}
 > setblock 13804 -60 13002 minecraft:chest{Items:[{Slot:0b,id:"minecraft:stone",Count:5b}]}
 > summon minecraft:chest_minecart 13806.5 -60 13002.5 {Tags:["pf43m"],LootTable:"minecraft:chests/abandoned_mineshaft",LootTableSeed:7L}
+# 2026-12-14 probe (diagnostic only, verdict unchanged): every entity at the cart right after the summon, then its Tags every 0.2 s for 2 s (the cart went missing before the scan in r1213b2)
+pace 0
+> cdevtest entities 13806 -60 13002 4
+repeat 10
+> data get entity @e[type=minecraft:chest_minecart,limit=1,sort=nearest] Tags
+sleep 0.2
+end
+pace 2
 sleep 1
 # r1206: read the cart before the scan too (r1206n: gone after the scan, cause unknown)
 > data get entity @e[tag=pf43m,limit=1] LootTable

@@ -166,11 +166,11 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SRM-05 | Wading barefoot: walk and sprint through 2, 5 and 7 layers at the BR-99 table speeds
 @group A
-@commands four lanes walked at once by bare bots (stone, 2, 5, 7 layers), then the same sprinting
-@pass walk and sprint ratios to stone: 2 layers 0.95, 5 layers 0.91, 7 layers 0.86 (1 - 0.75 x depth / 16, depth = half the pile), each within 0.06
+@commands four lanes walked at once by bare bots (glass reference at 1.00, 2, 5, 7 layers on stone), then the same sprinting
+@pass walk and sprint ratios to the glass lane (BlockRunner 1.00 tier): 2 layers 0.95, 5 layers 0.91, 7 layers 0.86 (1 - 0.75 x depth / 16, depth = half the pile), each within 0.06
 @fails all near 1.0: SnowPiles / SnowPileMotion walk value not applied; lower: BlockRunner's Snow tier or Snow! Real Magic drag stacked on the depth value (blockrunner #26)
 @code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPiles.java
-@reviewed 2026-12-06
+@reviewed 2026-12-14
 @from SRM-05 (rewritten 2026-12-06 for blockrunner #26)
 pace 0.5
 > forceload add 15256 15000 15303 15031
@@ -179,6 +179,8 @@ sleep 2
 > weather clear 1000000
 > fill 15256 -60 15000 15303 -55 15031 minecraft:air
 > fill 15256 -61 15000 15303 -61 15031 minecraft:stone
+# 2026-12-14 r1213b2: stone is BlockRunner natural_smooth (1.05), so the ratios came out 0.953/1.05; the reference lane walks on glass (1.00 tier)
+> fill 15256 -61 15003 15303 -61 15005 minecraft:glass
 > fill 15257 -60 15008 15290 -60 15008 minecraft:snow[layers=2]
 > fill 15257 -60 15012 15290 -60 15012 minecraft:snow[layers=5]
 > fill 15257 -60 15016 15290 -60 15016 minecraft:snow[layers=7]

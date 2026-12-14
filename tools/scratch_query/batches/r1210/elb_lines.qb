@@ -98,6 +98,7 @@ reject \[elbq\] .*error
 @pass ELB-32: both cast reads show a rod line (SETUP); no landed hook whose line misses its row (AIM); neither bot held, both Shocked II (an MV shock), both lines gone at 1.5 s (lines=0), both rods Damage 12 or 13. A landed hook whose line crosses the row and no shock is a product fault. An AIM or SETUP failure is a BATCH-FAULT
 @fails LineRules.effect / holderLevel / breaksAtOnce, LineShocks.breakLine and wear
 @family server/player/effects
+@reviewed 2026-12-14
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified
 pace 0.3
 > gamerule doMobSpawning false
@@ -148,21 +149,30 @@ sleep 5
 > pbot inv b32h select 0
 > pbot look b32h 0 -15
 sleep 1
+# 2026-12-14 probe (diagnostic only, same checks): r1213b2 read the HV bot at 1.2 s with shocked=0, health 20 and its
+# line gone (cross on the copper row). The HV bot casts alone first, `elbq` and its ActiveEffects every 0.2 s from the
+# cast to 2 s; then the MV bot casts and is read at about 1.2 s as before. LineShocks.shock returns early only for
+# level 0, a dead entity, Shocked.immune or Abilities.invulnerable; perfBot invulnerability is Entity.setInvulnerable
+# (and `pbot vulnerable on` above), so it is not the cause.
 pace 0
+> pbot useitem b32h main
+> elbq line b32h
+repeat 10
+> elbq b32h
+> data get entity b32h ActiveEffects
+sleep 0.2
+end
+> elbq line b32h
 > pbot useitem b32m main
 > elbq line b32m
 pace 0.3
-> pbot useitem b32h main
-> elbq line b32h
-# Shocked from a line lasts wireSeconds (2 s): both status reads in one tick about 1.2 s after the casts (the HV read
-# at 2.4 s in r1210pb4 came after the effect ended)
+# Shocked from a line lasts wireSeconds (2 s): the status read about 1.2 s after the cast (the HV read at 2.4 s in
+# r1210pb4 came after the effect ended)
 sleep 0.9
 pace 0
-> elbq b32h
 > elbq b32m
 pace 0.3
 > elbq line b32m
-> elbq line b32h
 > pbot inv b32m get
 > pbot inv b32h get
 count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 4

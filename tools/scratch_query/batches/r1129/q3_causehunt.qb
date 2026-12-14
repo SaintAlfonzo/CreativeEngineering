@@ -11,31 +11,37 @@
 @@sources feature_writeup/plan_scratch_fixes_r1126q.md
 @@phase worldgen
 @@table
-## PRB-ENDCEN-01 | End census from 1200 0: the end_house row names its reject point
+## PRB-ENDCEN-01 | End census around chunk -126 56: end_city and end_house built, the end_house row names any reject point
 @group B
 @reviewed 2026-12-14
-@commands `execute in minecraft:the_end run cwglocate census 48 -1200 0` (structures-on world), then the endersdelight:end_house row of kubejs/exported/worldgen/locate_census.json
-@pass census done; the end_house row is printed (built, misses, missReasons, takenBy)
+@commands `execute in minecraft:the_end run cwglocate census 48 -2016 896` (structures-on world; chunk -126 56, beside the end_city and end_house r1213b3 located), then the endersdelight:end_house row of kubejs/exported/worldgen/locate_census.json
+@pass census done; minecraft:end_city and endersdelight:end_house each built at least 1; the end_house row is printed (built, misses, missReasons, takenBy)
 @fails no census file: cwglocate census writes elsewhere (CWG LocateCensus)
 # 2026-12-14 (orchestrator 2026-12-13b): moved from group A (superflat, generate-structures=false: no End structure can exist) to group B; r1213b3 end_probe.qb on group B found end_city at -2032 864 and end_house at -2000 944 from -1200 64 0
-> execute in minecraft:the_end run cwglocate census 48 -1200 0
+# 2026-12-14 r1213b3: the census from -1200 0 (radius 48 chunks) reached only biome-rejected end_house slots (built 0, predictedNo biome 14); centered on chunk -126 56 now
+> execute in minecraft:the_end run cwglocate census 48 -2016 896
 waitlog \[cwglocate\] census done 2400
 shell python3 -c "import json,sys; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); r=[x for x in (d if isinstance(d,list) else d.get('rows',d.get('structures',[]) if isinstance(d,dict) else [])) if 'end_house' in json.dumps(x)] if not (isinstance(d,dict) and 'endersdelight:end_house' in d) else [d['endersdelight:end_house']]; print('ENDHOUSE', json.dumps(r)[:3000])"
 expect \[cwglocate\] census done
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); b={x['structure']: x.get('built',0) for x in d.get('structures',[]) if x.get('structure') in ('minecraft:end_city','endersdelight:end_house')}; print('ENDCEN built', b); sys.exit(0 if b.get('minecraft:end_city',0)>=1 and b.get('endersdelight:end_house',0)>=1 else 1)"
 look the ENDHOUSE line: missReasons names the reject point inside tryGenerateStructure (TODO locate #7)
 
 ## PRB-ENDCEN-02 | End: does any structure generate? vanilla end_city locate plus the census set table
 @group B
 @reviewed 2026-12-14
 @commands after PRB-ENDCEN-01 showed every End structure (end_city too) 0 built, all misses not_tried: `locate structure minecraft:end_city` and `mes:ender_spire` in the End from -1200 0 (structures-on world), then the census `sets` rows for the End sets
-@pass reads only: found or not; the census sets block for minecraft:end_cities
+@pass both locates found; the census (PRB-ENDCEN-01, chunk -126 56) has minecraft:end_city and endersdelight:end_house each built at least 1; the census sets block for minecraft:end_cities printed
 @fails -
 # 2026-12-14 (orchestrator 2026-12-13b): moved from group A (superflat, generate-structures=false: no End structure can exist) to group B; r1213b3 end_probe.qb on group B found end_city at -2032 864 and end_house at -2000 944 from -1200 64 0
 > execute in minecraft:the_end positioned -1200 64 0 run locate structure minecraft:end_city
 waitlog (nearest minecraft:end_city|Could not find|end_city.*timed out) 600
+expect The nearest minecraft.end_city is at
 > execute in minecraft:the_end positioned -1200 64 0 run locate structure endersdelight:end_house
 waitlog (nearest endersdelight:end_house|Could not find|end_house.*timed out) 600
+expect The nearest endersdelight.end_house is at
 > cwglocate stats
+# reads PRB-ENDCEN-01's census file (run 01 first)
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); b={x['structure']: x.get('built',0) for x in d.get('structures',[]) if x.get('structure') in ('minecraft:end_city','endersdelight:end_house')}; print('ENDCEN built', b); sys.exit(0 if b.get('minecraft:end_city',0)>=1 and b.get('endersdelight:end_house',0)>=1 else 1)"
 shell python3 -c "import json; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); s=d.get('sets'); print('SETS', json.dumps({k:v for k,v in (s.items() if isinstance(s,dict) else []) if 'end' in k})[:2500] if isinstance(s,dict) else json.dumps([x for x in s if 'end' in json.dumps(x)])[:2500]); print('SKIPPED', json.dumps(d.get('skippedPlacements'))[:800], 'ERRORS', json.dumps(d.get('errors'))[:800])"
 look end_city found = the End makes structures and the census reads are wrong in the End; not found = no End structure generates (TODO locate #7)
 

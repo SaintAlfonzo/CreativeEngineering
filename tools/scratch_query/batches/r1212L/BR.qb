@@ -15,9 +15,11 @@
 @@jars creativeelements creativecompat creativecalendar creativedevtools
 @@sources feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
 @@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java
+# r1213b2: summoned cows went missing with spawn-animals off; BR-108 summons tagged mobs only, so it fits
+@@prep spawn-animals=true spawn-npcs=true
 
 ## BR-107 | Long falls into deep snow: 10 blocks into 8 blocks stops 3 under the top, 70 blocks stops 4 under, a 2-block pile stops 1 above its base; no damage; no sideways move under the walk layer
-@reviewed 2026-12-13
+@reviewed 2026-12-14
 @group A
 @commands two 8-block piles (64 layers, top y -52) and a 2-block pile (top y -58); cows (LivingEntity, server-side fall physics) summoned 10 blocks (column a), 70 blocks (column b) above the 8-block piles and 10 blocks above the 2-block pile (column c); y and health 4 s after landing; then a bot placed at column b's floor walks sideways for 8 ticks
 @pass cow a y -55.0 and health within 0.5 of max; cow b y -56.0 (one more block for the full 64 blocks of drop) and health within 0.5 of max; cow c y -59.0 (1 above the base, not 3 under its top) and health within 0.5 of max; the bot's 8-tick moveto under the walk layer moves under 0.1 blocks sideways

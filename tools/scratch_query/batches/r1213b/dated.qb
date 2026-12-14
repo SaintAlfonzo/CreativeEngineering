@@ -97,30 +97,55 @@ sleep 3
 end
 pace 0.5
 sleep 3
-> cdevtest items 26600 -58 26600 1
+# 2026-12-14 r1213b2: net drops spawn at the plant bottom (y -60) and float to about -55.1; read each cell at y -56 and y -59, radius 1
+> cdevtest items 26600 -56 26600 1
 waitlog verb=items items= 20
 capture DKO verb=items items=(\S*)
-> cdevtest items 26604 -58 26600 1
+> cdevtest items 26600 -59 26600 1
+waitlog verb=items items= 20
+capture DKOL verb=items items=(\S*)
+> cdevtest items 26604 -56 26600 1
 waitlog verb=items items= 20
 capture DKP verb=items items=(\S*)
-> cdevtest items 26608 -58 26600 1
+> cdevtest items 26604 -59 26600 1
+waitlog verb=items items= 20
+capture DKPL verb=items items=(\S*)
+> cdevtest items 26608 -56 26600 1
 waitlog verb=items items= 20
 capture DKH verb=items items=(\S*)
-> cdevtest items 26612 -58 26600 1
+> cdevtest items 26608 -59 26600 1
+waitlog verb=items items= 20
+capture DKHL verb=items items=(\S*)
+> cdevtest items 26612 -56 26600 1
 waitlog verb=items items= 20
 capture DKT verb=items items=(\S*)
-> cdevtest items 26616 -58 26600 1
+> cdevtest items 26612 -59 26600 1
+waitlog verb=items items= 20
+capture DKTL verb=items items=(\S*)
+> cdevtest items 26616 -56 26600 1
 waitlog verb=items items= 20
 capture DSS verb=items items=(\S*)
-> cdevtest items 26620 -58 26600 1
+> cdevtest items 26616 -59 26600 1
+waitlog verb=items items= 20
+capture DSSL verb=items items=(\S*)
+> cdevtest items 26620 -56 26600 1
 waitlog verb=items items= 20
 capture DSG verb=items items=(\S*)
-> cdevtest items 26624 -58 26600 1
+> cdevtest items 26620 -59 26600 1
+waitlog verb=items items= 20
+capture DSGL verb=items items=(\S*)
+> cdevtest items 26624 -56 26600 1
 waitlog verb=items items= 20
 capture DSB verb=items items=(\S*)
-> cdevtest items 26628 -58 26600 1
+> cdevtest items 26624 -59 26600 1
+waitlog verb=items items= 20
+capture DSBL verb=items items=(\S*)
+> cdevtest items 26628 -56 26600 1
 waitlog verb=items items= 20
 capture DSP verb=items items=(\S*)
+> cdevtest items 26628 -59 26600 1
+waitlog verb=items items= 20
+capture DSPL verb=items items=(\S*)
 count verb=use who=da9a hand=main action=block result=SUCCESS >= 25
 count verb=use who=da9b hand=main action=block result=SUCCESS >= 25
 count verb=use who=da9c hand=main action=block result=SUCCESS >= 25
@@ -138,7 +163,7 @@ count verb=use main=.* state="?minecraft:tall_seagrass\b >= 15
 count verb=use main=.* state="?oceanic_delight:wild_sea_grape\b >= 15
 count verb=use main=.* state="?upgrade_aquatic:blue_pickerelweed\b >= 15
 count verb=use main=.* state="?upgrade_aquatic:tall_purple_pickerelweed\b >= 15
-shell python3 -I -c "import re,sys; k={'ochre': '{DKO}','polar': '{DKP}','thorny': '{DKH}','tongue': '{DKT}'}; s={'tallsea': '{DSS}','grape': '{DSG}','bluepw': '{DSB}','tallpw': '{DSP}'}; has=lambda v,i: re.search(r'(^|,)'+re.escape(i)+r':[0-9]', v) is not None; bad=[c for c,v in k.items() if not has(v,'minecraft:kelp')]+[c for c,v in s.items() if has(v,'minecraft:kelp') or not has(v,'minecraft:clay_ball')]; [print('DA-09', c, v) for c,v in list(k.items())+list(s.items())]; print('DA-09 cells off their table:', bad); sys.exit(1 if bad else 0)"
+shell python3 -I -c "import re,sys; k={'ochre': '{DKO},{DKOL}','polar': '{DKP},{DKPL}','thorny': '{DKH},{DKHL}','tongue': '{DKT},{DKTL}'}; s={'tallsea': '{DSS},{DSSL}','grape': '{DSG},{DSGL}','bluepw': '{DSB},{DSBL}','tallpw': '{DSP},{DSPL}'}; has=lambda v,i: re.search(r'(^|,)'+re.escape(i)+r':[0-9]', v) is not None; bad=[c for c,v in k.items() if not has(v,'minecraft:kelp')]+[c for c,v in s.items() if has(v,'minecraft:kelp') or not has(v,'minecraft:clay_ball')]; [print('DA-09', c, v) for c,v in list(k.items())+list(s.items())]; print('DA-09 cells off their table:', bad); sys.exit(1 if bad else 0)"
 > pbot remove da9a
 > pbot remove da9b
 > pbot remove da9c
@@ -217,9 +242,9 @@ look ST-303: the world-load line counts against 109 tagged, {NONE=6, SOFT=96}, 9
 ## CR-48 | Coast: beach has cabbages, sea beets, pineapples and sugar cane, no cantaloupes; white and granite cliffs have cabbages and sea beets, no Sandy Shrub off sand
 @group B
 @commands Chunky radius 240 at 1700 1500 in zztest:beach, zztest:white_cliffs, zztest:granite_cliffs (about 900 chunks each); save; `region_blocks.py` block counts per dimension, Sandy Shrubs with `--near` sand
-@pass beach: farmersdelight:wild_cabbages, farmersdelight:wild_beetroots, fruitsdelight:wild_pineapple or pineapple, minecraft:sugar_cane each above 0; delightful:cantaloupe and fruitsdelight:hamimelon 0. white_cliffs and granite_cliffs: wild_cabbages and wild_beetroots each above 0; every farmersdelight:sandy_shrub has a sand neighbor (shrubs minus shrubs next to sand = 0). Rules at 1 in 30 chunks: about 30 attempts per dimension
+@pass beach: farmersdelight:wild_cabbages, farmersdelight:wild_beetroots, fruitsdelight:wild_pineapple or pineapple, minecraft:sugar_cane each above 0; delightful:cantaloupe and fruitsdelight:hamimelon 0. white_cliffs: wild_cabbages and wild_beetroots each above 0; every farmersdelight:sandy_shrub has a sand neighbor (shrubs minus shrubs next to sand = 0). granite_cliffs is info only: its terrain has no sand or dirt at depth 0 or 1 anywhere (r1213b2 by_depth), so no wild crop can place there. Rules at 1 in 30 chunks: about 30 attempts per dimension
 @fails wild_crops.json rules (beach and cliff traits in biome_traits.json), creativedelight:wild/cabbages and wild/beetroots (ground sand or #minecraft:dirt, Sandy Shrub companions only on sand); cantaloupes on the beach: the hamimelon / mini_cantaloupe rules still match beach; 0 on a cliff: check the fixed-biome terrain has grassy tops (rows/CR-48.shell.txt by_depth) before calling it a product fault
-@reviewed 2026-12-13
+@reviewed 2026-12-14
 @from batches/r1204/w4_world.qb SQ-W4W-06
 pace 0.5
 > chunky cancel
@@ -249,8 +274,8 @@ waitlog Task finished for zztest:granite_cliffs 2400
 waitlog CR-48 saved 300
 shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; rc=0; for d in beach white_cliffs granite_cliffs; do python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/$d" '^(farmersdelight:(wild_cabbages|wild_beetroots|sandy_shrub)|fruitsdelight:(wild_)?pineapple|minecraft:sugar_cane|delightful:cantaloupe|fruitsdelight:hamimelon)$' --box 1460 1260 1940 1740 --json cr48_$d.json | sed -n 1,2p || rc=1; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/$d" '^farmersdelight:sandy_shrub$' --near '^minecraft:(red_)?sand$' --box 1460 1260 1940 1740 --json cr48_shrub_$d.json | sed -n 1,3p || rc=1; done; exit $rc
 shell python3 -I -c "import json,re,sys; c=json.load(open('cr48_beach.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r={'cabbages': n('farmersdelight:wild_cabbages')>0, 'sea beets': n('farmersdelight:wild_beetroots')>0, 'pineapples': n('fruitsdelight:(wild_)?pineapple')>0, 'sugar cane': n('minecraft:sugar_cane')>0, 'no cantaloupes': n('delightful:cantaloupe|fruitsdelight:hamimelon')==0}; print('CR-48 beach', c, r); sys.exit(0 if all(r.values()) else 1)"
-shell python3 -I -c "import json,re,sys; bad=[]; exec('for d in (\'white_cliffs\',\'granite_cliffs\'):\n c=json.load(open(\'cr48_\'+d+\'.json\'))[\'by_id\']; s=json.load(open(\'cr48_shrub_\'+d+\'.json\')); near=[v for k,v in s.items() if k.startswith(\'near_\')]; off=s[\'total\']-(near[0] if near else 0); r={\'cabbages\': c.get(\'farmersdelight:wild_cabbages\',0)>0, \'sea beets\': c.get(\'farmersdelight:wild_beetroots\',0)>0, \'no shrub off sand\': off==0}; print(\'CR-48\', d, c, \'shrubs off sand\', off, r); bad+=[d+\' \'+k for k,v in r.items() if not v]'); print('CR-48 cliffs failing:', bad); sys.exit(1 if bad else 0)"
-look CR-48: rows/CR-48.shell.txt counts per dimension (pineapples on granite cliffs are allowed: crops_by_biome.md 5 lists them; not part of CR-48)
+shell python3 -I -c "import json,re,sys; bad=[]; exec('for d in (\'white_cliffs\',\'granite_cliffs\'):\n c=json.load(open(\'cr48_\'+d+\'.json\'))[\'by_id\']; s=json.load(open(\'cr48_shrub_\'+d+\'.json\')); near=[v for k,v in s.items() if k.startswith(\'near_\')]; off=s[\'total\']-(near[0] if near else 0); r={\'cabbages\': c.get(\'farmersdelight:wild_cabbages\',0)>0, \'sea beets\': c.get(\'farmersdelight:wild_beetroots\',0)>0, \'no shrub off sand\': off==0}; print(\'CR-48\', d, c, \'shrubs off sand\', off, r); bad+=[d+\' \'+k for k,v in r.items() if not v and d==\'white_cliffs\']'); print('CR-48 cliffs failing:', bad); sys.exit(1 if bad else 0)"
+look CR-48: rows/CR-48.shell.txt counts per dimension (granite_cliffs printed for information, never failing) (pineapples on granite cliffs are allowed: crops_by_biome.md 5 lists them; not part of CR-48)
 
 ## CR-52 | Warm wet: jungle has melons, mini melons, vanilla, wild rice, bananas, lemon bushes and five fruit trees; mangrove swamp has jungle trees with cocoa, bayberry and mangosteen; orchid swamp has wild rice; durian trees in the swamps
 @group B
