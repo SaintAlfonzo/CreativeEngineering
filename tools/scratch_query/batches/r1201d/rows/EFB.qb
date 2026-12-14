@@ -133,9 +133,9 @@ shell python3 -I $INST/tools/scratch_query/efb_judge.py log logs/latest.log --bo
 @phase long
 @group B
 @commands hills square (`/locate biome minecraft:windswept_hills` or `terralith:highlands`), Chunky r 300; `grep 'mound columns'`
-@pass every start whose line shows mound columns within its limit is kept and the probe shows `air-below 0` under it (the beard built the mound); every start over the mound limit is CANCELED and has no probe line; LOOK at two mound starts from the side: an earth slope, no overhang, no stone pillar
+@pass every start whose line shows mound columns within its limit is kept and the probe shows `air-below 0` under it (the beard built the mound); every start over the mound limit is CANCELED and has no probe line; a (large, none) start is judged by vslog against its own line's air limit (no `air worse` flag); LOOK at two mound starts from the side: an earth slope, no overhang, no stone pillar
 @fails air under a kept mound start: the beard reach is shorter than the mound counted (`maxMoundHeight` 8 vs the size limit); note gap and size
-@reviewed 2026-12-03
+@reviewed 2026-12-14
 shell grep -cE "nearest minecraft:windswept_hills is at|Could not find" logs/latest.log > ../efb_loc_hl.n || true
 > execute positioned 0 70 0 run locate biome minecraft:windswept_hills
 shell n=$(cat ../efb_loc_hl.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:windswept_hills is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:windswept_hills is at|Could not find/ in 600 s"; exit 1
@@ -189,7 +189,11 @@ reject \[cdevtest\] verb=under .*done=0
 sleep 10
 shell grep -E "\[earth-fill\].*mound columns" logs/latest.log | grep -v predicted | tail -5 | cut -c1-300
 # r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
-shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box {HL1-304} {HL3-304} {HL1+304} {HL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
+# r1213b6: a large start with no terrain adaptation (large, none) may keep up to its line's own air limit (160), so
+# `--fail over6` failed farmers_structures:aquacultures_cod (34 over air, kept); those ids leave the over6 judge and are
+# judged by vslog against each line's own air limit instead
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); LN=$(grep -oE "\[earth-fill\] [^ ]+ at chunk \[[^]]*\] (\(predicted\) )?\(large, none\)" logs/latest.log | awk '{print $2}' | sort -u | paste -sd'|' -); echo "large/none ids: ${LN:-none}"; python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box {HL1-304} {HL3-304} {HL1+304} {HL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial'"${LN:+|$LN}" --fail over6
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); LN=$(grep -oE "\[earth-fill\] [^ ]+ at chunk \[[^]]*\] (\(predicted\) )?\(large, none\)" logs/latest.log | awk '{print $2}' | sort -u | paste -sd'|' -); [ -n "$LN" ] || { echo 'no large/none start in the square'; exit 0; }; python3 -I $INST/tools/scratch_query/efb_judge.py vslog logs/latest.log --level "$L" --box {HL1-304} {HL3-304} {HL1+304} {HL3+304} --id "$LN" --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial'
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --box {HL1-304} {HL3-304} {HL1+304} {HL3+304}
 look two kept mound starts (mound columns > 0 in their [earth-fill] line) from the side, client block or a spectator bot: an earth slope, no overhang, no stone pillar
 ## SQ-EFB-04 | (air, earthless pieces)
@@ -665,10 +669,10 @@ shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --
 ## SQ-EFB-09 | (earth, other grounds)
 @phase long
 @group B
-@commands one square each in snow (`minecraft:snowy_plains`), badlands (`minecraft:badlands`), volcanic peaks (`terralith:volcanic_peaks`); `/cdevtest under` tiles
+@commands one square each in snow (`minecraft:snowy_plains`), badlands (`minecraft:badlands` located; starts judged across the #minecraft:is_badlands family), volcanic peaks (`terralith:volcanic_peaks`); `/cdevtest under` tiles
 @pass `foreign: none` outside the exempt list; badlands bases are terracotta or red sand, volcanic bases stone or basalt-family (the ring's ids), snowy bases snow or dirt under snow per ring; the exempt structures (ids in `ground_match.js`) keep their own earth and are listed as foreign on purpose
 @fails foreign earth on a non-exempt start: GroundMatch `rewrite()` mode for that family (TERRAIN / PALETTE / REMOVE), check `ground_match/*` block tags
-@reviewed 2026-11-20
+@reviewed 2026-12-14
 shell grep -cE "nearest minecraft:snowy_plains is at|Could not find" logs/latest.log > ../efb_loc_sn.n || true
 > execute positioned 0 70 0 run locate biome minecraft:snowy_plains
 shell n=$(cat ../efb_loc_sn.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:snowy_plains is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:snowy_plains is at|Could not find/ in 600 s"; exit 1
@@ -816,13 +820,19 @@ sleep 15
 > forceload remove {VP1+104} {VP3+104} {VP1+296} {VP3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
+# r1213b6: the badlands square held 0 minecraft:badlands starts (bryce_canyon 12, wooded_badlands 11): the badlands
+# judge takes the whole #minecraft:is_badlands family (Terralith's tag: badlands, eroded, wooded, painted_mountains,
+# bryce_canyon, savanna_badlands)
 # r1204e: the squares hold other biomes too, so only starts in the target biome count; "no start to judge" = no sample
 > save-all flush
 sleep 10
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --biome minecraft:snowy_plains --box {SN1-304} {SN3-304} {SN1+304} {SN3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|sunken_ruin_cluster|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
-shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --biome minecraft:badlands --box {BD1-304} {BD3-304} {BD1+304} {BD3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|sunken_ruin_cluster|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --biome 'minecraft:(eroded_|wooded_)?badlands|terralith:(painted_mountains|bryce_canyon|savanna_badlands)' --box {BD1-304} {BD3-304} {BD1+304} {BD3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|sunken_ruin_cluster|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --biome terralith:volcanic_peaks --box {VP1-304} {VP3-304} {VP1+304} {VP3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|sunken_ruin_cluster|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
-look the judge lists: badlands bases terracotta or red sand, volcanic bases stone or basalt family, snowy bases snow or dirt (base_earth against ring per start)
+# r1213b6: owner look: the volcanic ruin_cluster at chunk 3 -110 had gravel base earth (foreign to its basalt ring);
+# print its ring and base blocks (and any other ruin_cluster in the square)
+shell grep -oE "verb=under id=creativeworldgen:meta/ruin_cluster chunk=[-0-9]+,[-0-9]+ .*" logs/latest.log | sort -u | while read -r l; do echo "$l" | grep -oE "chunk=[^ ]+|box=[^ ]+|pieces=[^ ]+|base_earth=[^ ]+|ring=[^ ]+|foreign=[^ ]+" | paste -sd' ' -; done; grep -q "verb=under id=creativeworldgen:meta/ruin_cluster chunk=3,-110 " logs/latest.log || echo 'ruin_cluster chunk 3 -110: no probe line'; true
+look the judge lists: badlands bases terracotta or red sand, volcanic bases stone or basalt family, snowy bases snow or dirt (base_earth against ring per start); the printed ruin_cluster chunk=3,-110 line: is gravel base earth on a basalt and blackstone ring wanted (owner; r1213b6 base_earth gravel 21, ring basalt 75, blackstone 46, smooth_basalt 43)
 ## SQ-EFB-10 | (earth, the beard band)
 @group B
 @commands on 3 kept villages (a plains, a taiga and a desert village, each located by id): `/cdevtest count <x1> <y-8> <z1> <x2> <y-1> <z2>` for `minecraft:stone`, `minecraft:dirt`, `minecraft:sand`, the box being the start box 8 layers down from its bottom

@@ -1289,8 +1289,8 @@ look tick_field and tick_web_cube medians under 1000; the two _recount rows pres
 @@table
 ## SQ-PS15B-23 | light mobs stand on snow layers 5, heavy mobs sink: rabbit, fox, chicken, cat, baby cow on top; cow, zombie, wolf, Alex's Mobs tiger in
 @group A
-@reviewed 2026-12-12
-@commands A walled row of ten 2 x 3 cells of snow layers 5 (x 1100 to 1131, z 1160 to 1162, one mob per cell, the tiger two cells from the wolf), one each of rabbit, fox, chicken, cat (Cozy's Improved Cats converts it to `cozys-improved-cats:improved_cat`), baby cow (`{Age:-24000}`), cow, zombie (iron helmet), wolf, `alexsmobs:tiger`, a zombie in leather boots, all `{PersistenceRequired:1b}` with movement speed base 0 and Jump Boost -9 (they cannot walk or jump, only fall); after 10 s read each mob's Y with `/cdevtest entities`
+@reviewed 2026-12-14
+@commands A walled row of ten 2 x 3 cells of snow layers 5 (x 1100 to 1131, z 1160 to 1162, ceiling at y -55, one mob per cell, the tiger two cells from the wolf), one each of rabbit, fox, chicken, cat (Cozy's Improved Cats converts it to `cozys-improved-cats:improved_cat`), baby cow (`{Age:-24000}`), cow, zombie (iron helmet), wolf, `alexsmobs:tiger`, a zombie in leather boots, all `{PersistenceRequired:1b}`; reads at 10 s and 30 s with movement speed base 0 and Jump Boost -9 (they cannot walk or jump, only fall); after 10 s read each mob's Y with `/cdevtest entities`
 @pass rabbit, fox, chicken, cat, baby cow, wolf (cold-adapted): Y -59.375 (on top of 5 layers); cow, zombie, tiger: Y -59.75 (held at stand height 2 layers, plan_cold_sweat.md 6.1); a zombie in leather boots stands on top
 @fails `PassThrough` light-mob collision (`creativecompat:passthrough_exempt/layers` and the layer collision for living entities, plan_passthrough.md); a mob not found: it was discarded (the row restarts with spawn-animals=true) or walked more than 1 block from its spawn x
 # r1126q (2026-11-26): prep servers run spawn-animals=false and discard every Animal (gotchas, Difficulty, spawning and mobs), so the row restarts once with spawn-animals=true and spawn-npcs=true and puts them back at the end; night + difficulty normal so the zombies live
@@ -1304,17 +1304,20 @@ sleep 3
 > time set night
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
-> fill 1099 -60 1159 1132 -57 1163 minecraft:stone hollow
-> fill 1102 -59 1160 1102 -58 1162 minecraft:stone
-> fill 1105 -59 1160 1105 -58 1162 minecraft:stone
-> fill 1108 -59 1160 1108 -58 1162 minecraft:stone
-> fill 1111 -59 1160 1111 -58 1162 minecraft:stone
-> fill 1114 -59 1160 1114 -58 1162 minecraft:stone
-> fill 1117 -59 1160 1117 -58 1162 minecraft:stone
-> fill 1120 -59 1160 1120 -58 1162 minecraft:stone
-> fill 1123 -59 1160 1123 -58 1162 minecraft:stone
-> fill 1126 -59 1160 1126 -58 1162 minecraft:stone
-> fill 1129 -59 1160 1129 -58 1162 minecraft:stone
+# PROBE r1213b6 2026-12-14: FAIL lead: summoned at y -58, the mobs' heads went into the stone ceiling at -57 (cells
+# 2 high above the snow); the ceiling is raised to y -55 (walls -59 to -56) and the cells are read at 10 s and 30 s, so a
+# mob still settling or pushed down by the ceiling shows as a changed y
+> fill 1099 -60 1159 1132 -55 1163 minecraft:stone hollow
+> fill 1102 -59 1160 1102 -56 1162 minecraft:stone
+> fill 1105 -59 1160 1105 -56 1162 minecraft:stone
+> fill 1108 -59 1160 1108 -56 1162 minecraft:stone
+> fill 1111 -59 1160 1111 -56 1162 minecraft:stone
+> fill 1114 -59 1160 1114 -56 1162 minecraft:stone
+> fill 1117 -59 1160 1117 -56 1162 minecraft:stone
+> fill 1120 -59 1160 1120 -56 1162 minecraft:stone
+> fill 1123 -59 1160 1123 -56 1162 minecraft:stone
+> fill 1126 -59 1160 1126 -56 1162 minecraft:stone
+> fill 1129 -59 1160 1129 -56 1162 minecraft:stone
 > fill 1100 -60 1160 1131 -60 1162 minecraft:snow[layers=5]
 # BF-FIX r1130pub 2026-11-30: summoned 2 s apart with AI on, the mobs were read about 25 s after the first summon:
 # the cat left its cell (n=0) and the wolf hopped onto the 5-layer top (y -59.357). Each mob is summoned with
@@ -1354,7 +1357,21 @@ sleep 10
 > cdevtest entities 1130 -60 1161 1 type=alexsmobs:tiger
 > cdevtest entities 1124 -60 1161 1 type=minecraft:zombie
 > cdevtest entities 1116 -60 1161 17
-> execute as @e[type=cozys-improved-cats:improved_cat,x=1099,y=-61,z=1159,dx=33,dy=4,dz=4] run data get entity @s Pos
+> execute as @e[type=cozys-improved-cats:improved_cat,x=1099,y=-61,z=1159,dx=33,dy=6,dz=4] run data get entity @s Pos
+# second read 30 s after the last summon
+sleep 20
+> cdevtest entities 1100 -60 1161 1 type=minecraft:rabbit
+> cdevtest entities 1103 -60 1161 1 type=minecraft:fox
+> cdevtest entities 1106 -60 1161 1 type=minecraft:chicken
+> cdevtest entities 1109 -60 1161 1 type=cozys-improved-cats:improved_cat
+> cdevtest entities 1112 -60 1161 1 type=minecraft:cow
+> cdevtest entities 1115 -60 1161 1 type=minecraft:cow
+> cdevtest entities 1118 -60 1161 1 type=minecraft:zombie
+> cdevtest entities 1121 -60 1161 1 type=minecraft:wolf
+> cdevtest entities 1130 -60 1161 1 type=alexsmobs:tiger
+> cdevtest entities 1124 -60 1161 1 type=minecraft:zombie
+> cdevtest entities 1116 -60 1161 17
+> execute as @e[type=cozys-improved-cats:improved_cat,x=1099,y=-61,z=1159,dx=33,dy=6,dz=4] run data get entity @s Pos
 expect verb=entities type=minecraft:rabbit uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=minecraft:fox uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=minecraft:chicken uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
@@ -1366,11 +1383,11 @@ expect verb=entities type=minecraft:wolf uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=alexsmobs:tiger uuid=\S+ x=1\d+(\.\d+)? y=-59\.75 z=
 expect verb=entities type=minecraft:zombie uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 reject \[cdevtest\] verb=entities .*done=0
-count verb=entities done=1 == 11
-look each of the ten lines names its mob type and a y of -59.375 (light and cold-adapted mobs incl. the wolf, the leather-booted zombie) or -59.75 (cow, zombie, tiger: held at stand height 2 layers of the 5); a missing line = the mob moved off its spawn or was discarded
+count verb=entities done=1 == 22
+look (10 s and 30 s reads: a y that changes between them = still settling) each of the ten lines names its mob type and a y of -59.375 (light and cold-adapted mobs incl. the wolf, the leather-booted zombie) or -59.75 (cow, zombie, tiger: held at stand height 2 layers of the 5); a missing line = the mob moved off its spawn or was discarded
 > kill @e[tag=ps23]
-> kill @e[type=cozys-improved-cats:improved_cat,x=1099,y=-61,z=1159,dx=33,dy=4,dz=4]
-> fill 1099 -60 1159 1132 -57 1163 minecraft:air
+> kill @e[type=cozys-improved-cats:improved_cat,x=1099,y=-61,z=1159,dx=33,dy=6,dz=4]
+> fill 1099 -60 1159 1132 -55 1163 minecraft:air
 > gamerule doDaylightCycle true
 > gamerule doMobSpawning true
 > time set noon

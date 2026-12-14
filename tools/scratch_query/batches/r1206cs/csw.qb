@@ -1596,11 +1596,12 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-02 | Cold damage: bare bot on frozen peaks at night goes chilly, cold, freezing, then 1 heart every 3 s until it freezes to death
 @group B fresh normal world (frozen peaks)
-@commands frozen peaks target, winter midnight, clear; vulnerable bare bot c02 on a stone pad on the surface (spreadplayers), regeneration off; effects at 10, 20, 30 s; health; tickwarp until death
+@commands frozen peaks target, winter midnight, clear; vulnerable bare bot c02 on a stone pad on the surface (spreadplayers), regeneration off; effects about 10 and 12 s of game time after `tag ce_temp_on` (chilly), then at 20, 30, 45 s; health; tickwarp until death
 @pass effects in order `creativeelements:chilly`, `cold`, `freezing`; health below 20 after freezing; `c02 froze to death` (or the raw key) in the log. LOOK: Cold Sweat's own gauges hidden, frozen hearts (client, CQ-CSW-30)
 @fails BodyTemperature drift, TempEffects.hurt (damageInterval 60, damageHearts 1), grace still on (section prep), Ice Resistance on the bot
 @target minecraft:frozen_peaks biome
 @from CSW-02
+@reviewed 2026-12-14
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -1619,8 +1620,14 @@ sleep 6
 > execute at c02 run fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 minecraft:stone
 > execute at c02 run fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:air
 > pbot vulnerable c02 on
-> cdevtest tickwarp 200
-waitlog verb=tickwarp end=done ticks=200 120
+# r1213b6: the first read (about 20 s of game time in) already showed cold; the body passes chilly (about 37 to 28)
+# in the first 10 to 15 s at x1.56, so read it about 10 s after the tag and again 2 s later
+> cdevtest player c02
+> cdevtest tickwarp 40
+waitlog verb=tickwarp end=done ticks=40 60
+> cdevtest player c02
+> cdevtest tickwarp 160
+waitlog verb=tickwarp end=done ticks=160 120
 > cdevtest player c02
 > cdevtest tickwarp 200
 waitlog verb=tickwarp end=done ticks=200 120
@@ -1649,10 +1656,11 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-24 | Body drift: bare under sky x1.56; in snow faster; full iron indoors, full leather indoors slower; death resets the body to 50
 @group B fresh normal world (frozen peaks)
 @commands frozen peaks target, winter midnight; bot c24 on a stone pad (spreadplayers); readout drift factor bare; a snow layer at its feet; a stone roof 3 above with full iron, then full leather; `kill c24`, read right after the relog
-@pass `drift x1.56` bare under sky; `drift x2.34` bare in snow under sky (x1.5); iron indoors `drift x0.60` (doc); leather indoors `drift x0.40`; Body falls about 1.6 a second bare (LOOK on two reads 5 s apart). LOOK: Cold Sweat's thermometer shows the world value in Celsius (client)
+@pass `drift x1.56` bare under sky; `drift x2.34` bare in snow under sky (x1.5); iron indoors `drift x0.60` (doc); leather indoors `drift x0.40`; Body falls about 1.56 per 20 game ticks bare (LOOK: first two Body values, divided by the `The time is` difference of the two gametime reads around them, over 20). LOOK: Cold Sweat's thermometer shows the world value in Celsius (client)
 @fails TempCurves.driftFactor, Clothing.pieceCounts; iron at x0.80 = iron counted as cool clothing (coolPiece 0.05): the doc's x0.60 predates the cool clothing tag (doc vs code, product question)
 @target minecraft:frozen_peaks biome
 @from CSW-24
+@reviewed 2026-12-14
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -1668,10 +1676,14 @@ sleep 4
 > execute at c24 run fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 minecraft:stone
 > execute at c24 run fill ~-2 ~ ~-2 ~2 ~4 ~2 minecraft:air
 sleep 2
+# r1213b6: the rate is per game tick (tickwarp 100 ran between the reads: 37.4 -> 28.1 over about 6 drift steps);
+# the game time is read beside each Body read so the look divides by game ticks, not wall clock
+> time query gametime
 > execute as c24 run elementstemp
 > cdevtest tickwarp 100
 waitlog verb=tickwarp end=done ticks=100 120
 > execute as c24 run elementstemp
+> time query gametime
 > execute at c24 run setblock ~ ~ ~ minecraft:snow[layers=1]
 sleep 2
 > execute as c24 run elementstemp
@@ -1696,7 +1708,7 @@ expect drift x1\.56$
 expect drift x2\.34$
 expect drift x0\.60$
 expect drift x0\.40$
-look CSW-24: (death reset not checkable with a bot: perfBot relogs it without PlayerEvent.Clone, body keeps its value; client row) the first two Body values (5 s apart, bare under sky) differ by about 7.8; the iron line's factor (doc 0.60, code 0.80?)
+look CSW-24: (death reset not checkable with a bot: perfBot relogs it without PlayerEvent.Clone, body keeps its value; client row) the first two Body values (bare under sky) differ by about 1.56 x (gametime difference / 20), e.g. about 9.4 over 120 ticks (r1213b6: 37.4 -> 28.1); the iron line's factor (doc 0.60, code 0.80?)
 > pbot remove c24
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
