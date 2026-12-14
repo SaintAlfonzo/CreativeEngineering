@@ -1211,6 +1211,7 @@ sleep 15
 > say FBB40 caves
 > cdevtest count 1668 -60 1468 1731 3 1531 frostbittenbackport:ice_crystal dim=zztest:ice_caves
 > cdevtest count 1668 4 1468 1731 50 1531 frostbittenbackport:ice_crystal dim=zztest:ice_caves
+sleep 1
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); S=L[L.rfind('FBB40 caves'):]; on={}; [on.__setitem__(k, on.get(k,0)+int(v)) for m in re.findall(r'verb=count block=frostbittenbackport:ice_crystal n=\d+ on=(\S+)', S) for k,v in (p.rsplit(':',1) for p in m.split(',') if ':' in p)]; kinds={'packed_ice': on.get('minecraft:packed_ice',0), 'ice': on.get('minecraft:ice',0), 'snow_block': on.get('minecraft:snow_block',0), 'permafrost': on.get('immersive_weathering:permafrost',0), 'stone': sum(v for k,v in on.items() if k in ('minecraft:stone','minecraft:deepslate','minecraft:andesite','minecraft:diorite','minecraft:granite','minecraft:tuff'))}; have=[k for k,v in kinds.items() if v > 0]; print('FBB-40 ice cave crystal supports', kinds, 'all', on); sys.exit(0 if kinds['packed_ice'] > 0 and len(have) >= 3 else 1)"
 > say FBB40 ocean
 > execute in minecraft:overworld positioned 0 70 0 run locate biome minecraft:frozen_ocean

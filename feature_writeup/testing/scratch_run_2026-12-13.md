@@ -99,6 +99,39 @@ reinstalled.
   Magic's falling snow), so off-season it rains at y 140. Likely a row fault (the row pins no winter season), to
   confirm in fix plan step 2.
 - 2026-12-14 01:26 Q0 done; no game JVM.
+- 2026-12-14 01:41 orchestrator installed creativeelements (fix plan step 3, TestImmunity opt-out tag `ce_temp_on`),
+  creativeworldgen (step 4), creativedelight, creativebrewing. `jarstamp.py pending` lists Power Grid, Calendar, Common,
+  Compat, Loot: stamp only (no `development/` diff since the installed stamps, clean trees); not installed.
+- 2026-12-14 01:44 wave 1 drive **r1213b1**: Q1, Q3, Q4 ids plus the Q0 rewrites SQ-SRM-13, CSW-56 (5ef014388); list
+  `perf/runs/r1213b/w1_ids.txt`, plan `w1.plan.json` (`qrerun.py`): 40 rows in 31 steps (server 21, worldgen 14, long
+  4). SQ-BRA-02 added (it writes the fresh `surface_audit.json` that SQ-BRA-03 audits, same section). BF-FIX
+  SQ-VTD8-03: header `## SQ-VTD8-03 (Vintage ...)` had no `|`, so qrerun could not select it; `|` added (CDJ.qb line
+  535), lint clean. Prescreen 0 likely, 11 risk, 10 stale.
+- 2026-12-14 02:40 r1213b1 steps 1 to 19 done (server block finished, worldgen started); judged as they finished
+  (section 8 at the end of the drive). BR-100 BATCH-FAULT: its fall half summons iron golems, which take no fall
+  damage. MS-28: the stone box chunk spawned 8712 creatures (7 villagers) with no grass and no light, so every animal
+  ignores the box; cause (natspawn verb or spawn rules) open. PRB-ENDCEN-02 has no census file (PRB-ENDCEN-01 writes
+  it, not in this drive).
+- 2026-12-14 02:46 r1213b1 paused for the orchestrator's build window at step 21 of 31 (`drive stop`; the stop ends the
+  row in flight, so SQ-FGD-13 reruns with step 21). 02:53 creativeelements and creativecompat 1.x+799d564b5 installed
+  (2f828ff49); drive resumed 02:53 (one driver). Rows from step 21 on run on those jars.
+- 2026-12-14 02:50 next drive planned: **r1213b2** = Q2 (13 ids) + wave 3 server ids of `orch_1213b_ids.csv` (36; CR-52
+  left out, r1213b1 runs it): `perf/runs/r1213b/w2_ids.txt`, `w2.plan.json`, 49 rows in 32 steps (server 40, worldgen
+  9); prescreen 0 likely, 14 risk, 20 stale.
+- 2026-12-14 04:49 r1213b1 done (31/31 steps; the last three ran the long worldgen rows). Judged by the runner, table in 8.
+  qrun's HARNESS on MS-28, PRB-ENDCEN-02, SQ-FGD-13, CWG-13, CR-119 and CR-52 means only that a shell check exited
+  1; those shell checks are the rows' pass, so they are judged FAIL in 8 (reclassify cannot set FAIL). 04:49 drive
+  **r1213b2** started (Q2 and wave 3). Pending jars at that time are stamp only (Power Grid, Calendar, Common, Loot).
+- 2026-12-14 05:50 r1213b2 paused for the second build window at step 17 of 32 (16 done; step 17 cut at boot, reruns).
+- 2026-12-14 05:55 **finding on locate #7 reads**: PRB-ENDCEN-01, -02 and SQ-DNR-E-02 are `@group A` rows, and group A
+  is a superflat level with `generate-structures=false` (r1213b1 s17, s18 `server.properties`). With structures off no
+  structure starts anywhere, so their End "not found" in r1213b1 is a test fault, not evidence. The locate #7 probe
+  (`tools/scratch_query/batches/r1213b/end_probe.qb`, PRB-END7-01, -02, group B, seed 8675309) runs after r1213b2,
+  with the three group A rows after it for comparison: plan `perf/runs/r1213b/end7.plan.json`. end_city slot chunk
+  84 3 (block 1352 56) computed offline from the end_cities structure set (spacing 20, separation 11, salt 10387313,
+  triangular).
+- 2026-12-14 06:05 second build window done (creativeelements and creativecompat 1.x+b23aaa9a0, step 2 and the
+  TestImmunity build); r1213b2 resumed 06:05 at step 17. Steps 1 to 16 ran on the 02:53 jars.
 
 ## 8. Final verdicts
 
@@ -123,3 +156,107 @@ Wave 0, Q0 (drive r1213b0 and rerun r1213b0r, installed pack 2026-12-14 00:19, r
 | SQ-SALT-06 | PASS | 9 checks; rain cases isRainingAt true in plains |
 
 Counts: PASS 5, FAIL 8 (product unless the fix plan proves a row fault; SQ-SRM-13 likely a row fault).
+
+Wave 1, drive r1213b1 (Q1, Q3, Q4 and the Q0 rewrites; results `perf/runs/r1213b1/sNN_res`; from step 21 on the
+creativeelements and creativecompat jars of 02:53). Counts: PASS 25, FAIL 14 (product 12, unclear 2), BATCH-FAULT 1.
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-BRA-02 | PASS | fresh surface dump, 14959 blocks, 0 errors; asphalt, soul sand, carpet values right |
+| SQ-BRA-03 | FAIL | `--audit` exit 3: 185 plant-like blocks without collision have no pass-through tier (upgrade_aquatic 81, minecraft 43, botania 19, floralench 17 ...) |
+| SQ-VTD8-03 | PASS | jars (a) 5 pickles, (b) unchanged, (c) 15 pickles (header fixed, see 7) |
+| SQ-LGM-07 | PASS | 4 omurice bowls; full drops the feast block, servings=2 a bowl (plate leftover not read by the row) |
+| SQ-WCD-01 | PASS | 69 / 51 / 12; 917 pairs in 70 tags; 0 rule features missing |
+| SQ-SRM-05 | PASS | grass: snowed pad 1, open pad 81 |
+| SQ-PS15B-24 | PASS | on cows past x 3244 at y -59, off cow stays |
+| SQ-W3D-13, SQ-W3G-06, SQ-HTD-05, SQ-AL-12, -13, -16, -20, BR-108, BR-109, PL-13, SQ-W4W-03, SQ-W4W-06 | PASS | all checks |
+| SQ-IP-33 | FAIL | beer in fire leaves `supplementaries:ash`, never `brewinandchewin:tankard` (at the read and 2 s later); water, milk, stew right; bottle sinks |
+| BR-99 | PASS | 8 checks; speed b99b 0.10008 vs b99a 0.105 |
+| BR-100 | BATCH-FAULT | fall half summons iron golems (no fall damage), stone golem stays 40; also the bot lands at y -58.0, not -59.0 (both reads) |
+| SQ-RPI-110 | FAIL | Lava Walker + Fire Resistance bot standing on lava sinks to y -59.0 (want -56.x or -55.x) |
+| MS-28 | FAIL | covered stone box chunk: natspawn 8712 creatures incl. 7 villagers with no grass and no light (every animal, so villager rule not isolated; natspawn verb or spawn rules); open chunk 137 villagers |
+| PRB-ENDCEN-02 | FAIL | End from 1200 0: `minecraft:end_city` not found (async locate 120 s, 933 misses); census file absent (written by PRB-ENDCEN-01, not run) |
+| SQ-DNR-E-02 | FAIL | `endersdelight:end_house` not found by locate (120 s, 4178 misses); chorus flame drops right |
+| SQ-FGD-12m | PASS | huge inky or morel in 40 of 400 mushroom_fields chunks (R4) |
+| SQ-FGD-13 | FAIL | y 49 and lower over 4032 chunks: 1 single, 11 colonies (brown 5, morel 6; no red, no inky), 0 of 11 by a dirt-like block |
+| SQ-SB-08 | FAIL | swamp_hut at -2013 1140 but no `witch_huts_full` part box at the probe grid; same as r1212, cause unproven (grid or box) |
+| SQ-TER-04 | PASS | region scan: 0 grass slabs around 2613 ruin blocks; cluster `Failed to place` (slope), unjudged half |
+| SQ-LOOT-08 | PASS | 3 cave corpses (y -52, -33, -31), 36 ocean corpses on the sea floor |
+| SQ-SRM-13 | FAIL | rewrite (mid winter): rain 0 falling snow (right), thunder 48 (right), but rain left 0 snow layers on the platform (`count n=0`) |
+| CSW-56 | PASS | 7 villagers 20/20; heads snowy_helmet, snowy_hood_covered_helmet, snow_fox_hat_helmet (hats, hoods) |
+| CWG-13 | FAIL | walls 23 (max 0); permafrost under 24 shallow-drift columns (was 1050); share 0.730 above the O6 range |
+| CR-119 | FAIL | 4 sugar cane: 2 beach (in tag), 2 windswept_hills outside the rule tag |
+| CR-52 | FAIL | jungle has no orange; mangrove_swamp no wild rice, no durian |
+| SQ-HCS-03 | PASS | forest 21 of 150 chunks with a nest (0.14), all by leaves, 25 of 26 at depth 0 |
+| SQ-WGE-04b | FAIL | census: 4 and 7 false negatives (prediction bug lines); tower look not judged |
+| SQ-WGE-05b | PASS | 7 of 10 villages with a waystone (ruling 7 of 10) |
+| SQ-WGE-14 | FAIL | 3 of 4 waystone ruins have a waystone; the one at 2576 -512 has none |
+
+Q2 and wave 3, drive r1213b2 (results `perf/runs/r1213b2/sNN_res`; steps 1 to 16 on the 02:53 jars, 17 on on the
+06:03 jars). PASS 24, FAIL 18, BATCH-FAULT 4, open LOOK 3 (owner or client). HARNESS rows whose shell check is the
+real check are listed with the verdict the runner read from the log (SRM-05, BR-107, CR-48 FAIL; FBB-40 PASS).
+
+| id | verdict | evidence |
+|---|---|---|
+| SQ-MELT-06 | PASS | torch ice cases as written (rerun of the Q0 CRASH and FAIL) |
+| SQ-MELT-12 | PASS | automatic checks |
+| SQ-SRM-08 | PASS | automatic checks |
+| SQ-SRM-06 | PASS | automatic checks |
+| YMB-02 | PASS | automatic checks |
+| SQ-CR-41 | PASS | look read from the log |
+| SQ-TN-13 | FAIL | 20 shrapnel, want 24 |
+| SQ-PF-43 | FAIL | chest minecart gone from its tag right after the summon, LootTable count 0; cause unclear |
+| CSW-04 | PASS | warmed, HotFuel 948 |
+| CSW-11 | FAIL | a cold bot (Body 16.5) sleeps, refused=no |
+| CSW-214 | BATCH-FAULT | exact world value regex; spot read 4.6 for 5.0 |
+| CSW-25 | FAIL | freezing and cold husks lack the attack-speed -0.2 modifier; chilly has slowness -0.15 |
+| CSW-27 | PASS | automatic checks |
+| CSW-40 | FAIL | c40 target 54.14, past the 50 cap |
+| CSW-10 | PASS | automatic checks |
+| CSW-03 | PASS | automatic checks |
+| CSW-38 | PASS | automatic checks |
+| CSW-37 | BATCH-FAULT | exact world value regex; 79.9 for 80.0 |
+| CSW-219 | BATCH-FAULT | exact world value regexes; 7.89, 19.91, 31.96 for 8, 20, 32.5 |
+| CMP-54 | FAIL | no Frostbitten from the first corpse; strays one bare, one sword and shield (iron armor regex also misses: ForgeCaps before id) |
+| LOOT-14 | PASS | automatic checks |
+| FBB-05 | FAIL | regression from Q0: the moved zombie at x 16206.5 is not Frostbitten within 20 s |
+| BR-103 | LOOK | owner look |
+| BR-104 | LOOK | owner look |
+| SRM-05 | FAIL | sprint ratios 0.884, 0.842, 0.799 for 0.953, 0.906, 0.859 (beyond 0.06) |
+| SRM-42 | PASS | automatic checks |
+| SRM-43 | PASS | automatic checks |
+| SQ-NE-17 | PASS | golden egg placed as a block in all three reads, no item fallback |
+| SQ-ELB-43 | PASS | 15 checks |
+| SQ-ELB-32 | FAIL | HV line crossed the HV copper cell 20330 -59 20070 (wires=0, hook in flight), line gone at 1.5 s, no shock; MV bot Shocked II with a 0.54-block line; product or aim unclear |
+| CSW-65 | BATCH-FAULT | first sleep refused TOO_FAR_AWAY (bot too far from its bed), so the cold refusal is never reached; second sleeps as wanted |
+| CSW-67 | PASS | c67 world 17.05 -> target 54.55; c67b world 82.05 -> target 44.55 (Q0 FAIL fixed) |
+| CSW-69 | FAIL | prismarine: bare in water and rain 18.10, full set 19.91, two pieces 18.86, dry reference 34.91 |
+| YMB-15 | FAIL | TNT drops 5 yuushya:textblock (writeup: none after an explosion) |
+| BR-107 | FAIL | the three cows are not within 3 blocks of any expected stop 9 s after the summon (n=0); cause unclear, like SQ-PF-43 |
+| CMP-55 | LOOK | client half, user_checks.md CMP-55 |
+| FBB-41 | FAIL | iced pond middle: mined block 32026 -61 is a water source, want air; fall test thin ice still cracked=0 |
+| DA-09 | FAIL | 240 net uses all SUCCESS, plants stood, no item in any of the 8 cells (no kelp, no clay); the state count regexes also miss unquoted kelp plant states (row fault) |
+| DA-11 | PASS | 10 checks |
+| ST-303 | PASS | world load: 109 tagged, {NONE=6, SOFT=96}, 99 trimmed, 1 air-trimmed, 7 sunk starts; no ignored warning |
+| SQ-SRM-13 | PASS | 7 checks (Q0 FAIL fixed) |
+| CSW-36 | FAIL | heat block fine; cold block i piece 0 (want at least 10), l 22.5 (want about 15) |
+| CSW-234 | PASS | 17 checks |
+| CSW-55 | PASS | no creativeelements:hot on fish (Q0 FAIL fixed) |
+| CSW-56 | PASS | 7 villagers: Snowy Hood 3, Snow Fox Hat 3, leather helmet 1; health 20/20; no frost damage |
+| SRM-40 | FAIL | 12000 ticks of thunder in MID_WINTER: 0 snow on all posts, none after restart; the -30 offset platform also drifted into terralith:cold_shrubland |
+| SRM-41 | FAIL | snowy_plains: slab and stairs 0 snow after the storm; with SRM-40, storm snow does not build |
+| FBB-40 | PASS | per chunk 8.05 to 8.35, snowy_plains 0, ice cave supports packed ice, snow block, permafrost, ice; frozen ocean 21 of 55 on plain ice. Shell HARNESS was a log-flush race: row fixed (sleep 1 before the shell) |
+| CR-48 | FAIL | granite_cliffs: no wild cabbage, no wild beetroot (no listed crop in 961 chunks); beach and white_cliffs pass |
+
+No row failed only for bot immunity (TestImmunity) in r1213b2.
+
+locate #7 End probe, drive r1213b3 (results `perf/runs/r1213b3/sNN_res`; step 1 group B, seed 8675309, structures
+on; the probe census moved to -1200 0, clear of the chunks the place test generates around 1352 56).
+
+| id | verdict | evidence |
+|---|---|---|
+| PRB-END7-01 | read | `place structure minecraft:end_city` at 1352 70 56 (slot chunk 84 3): Failed to place structure |
+| PRB-END7-02 | read | census 16 at -1200 0: 2949 slot chunks, 0 starts, 0 misses (end_city 1 slot, predicted no: point). Census 48: 25401 slots, 0 starts; end_city 10 slots, 9 predicted no (point), known 1, built 0; end_house 15 slots, 13 predicted no (biome), known 2, built 0. Vanilla locate: end_city at -2032 864 (1199 away), end_house at -2000 944 (1237 away). earth-fill cancelled one end_house at chunk -124 -41 (9 mound columns, limit 8) |
+| PRB-ENDCEN-01 | BATCH-FAULT | group A (superflat, generate-structures=false): end_house 14 slots all predicted no (biome) |
+| PRB-ENDCEN-02 | BATCH-FAULT | group A: locate end_city not found (timed out, 960 misses) |
+| SQ-DNR-E-02 | BATCH-FAULT | group A: no end_house locate reply; the row needs group B |
