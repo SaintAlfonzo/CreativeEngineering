@@ -330,11 +330,11 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## BR-100 | Falling into a 4-block pile: sinks to 3 blocks under the top, no damage from 1 block sunk, climbs out slowly
 @group A
-@commands a bare bot dropped 10 blocks into a 32-layer pile, y read; then it walks (into the side, climbs); pigs (40 health, movement 0) dropped 10 blocks into a 32-layer pile, onto stone, and into a 4-layer pile
+@commands a bare bot dropped 10 blocks into a 32-layer pile, y read; then it walks (into the side, climbs); pigs (40 health, movement 0, with AI since NoAI mobs do not fall; iron golems take no fall damage) dropped 10 blocks into a 32-layer pile, onto stone, and into a 4-layer pile; health read 4 s after the summons, before the pile's freeze damage starts (140 ticks), the 32-layer pig's y 3 s later
 @pass bot: lands at y -59.0 (3 blocks under the top -56.0) and stays there without input; after the walk it is at the stand height -58.0 or above; pigs: 32-layer pig 40 health (no damage, it climbed to about -58.0), stone pig hurt (about 33), 4-layer pig between the two (sunk half a block: about half the damage)
 @fails bot on top or at -58.0 at once: the fall-in rule (SnowPileMotion.fallingIn); damage on the 32-layer pig: SnowFallDamageMixin; full damage on the 4-layer pig: the fall factor not scaled by the depth sunk
 @code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowFallDamageMixin.java
-@reviewed 2026-12-06
+@reviewed 2026-12-14
 @from BR-100
 pace 0.5
 > forceload add 15448 15000 15495 15031
@@ -362,20 +362,21 @@ waitlog verb=pbot\.moveto bot=b100 end=\w+ 60
 > cdevtest player b100
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); y=float(re.findall(r'verb=player name=b100 .*? y=(-?[0-9.]+) ', L)[-1]); print('BR-100 bot y after walking into the side', y); sys.exit(0 if y >= -58.06 else 1)"
 look BR-100: the moveto line (ticks, distance): the bot first climbed (about 17 ticks at 0.059 a tick) before it moved sideways
-> summon minecraft:iron_golem 15469.5 -46 15005.5 {Tags:["b100a"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> summon minecraft:iron_golem 15475.5 -50 15005.5 {Tags:["b100b"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> summon minecraft:iron_golem 15481.5 -49.5 15005.5 {Tags:["b100c"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
-sleep 8
+> summon minecraft:pig 15469.5 -46 15005.5 {Tags:["b100a"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 15475.5 -50 15005.5 {Tags:["b100b"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 15481.5 -49.5 15005.5 {Tags:["b100c"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 4
 > data get entity @e[tag=b100a,limit=1] Health
 > data get entity @e[tag=b100b,limit=1] Health
 > data get entity @e[tag=b100c,limit=1] Health
+sleep 3
 > data get entity @e[tag=b100a,limit=1] Pos[1]
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=[float(x) for x in re.findall(r'has the following entity data: (-?[0-9.]+)f', L)[-3:]]; p=float(re.findall(r'has the following entity data: (-?[0-9.]+)d', L)[-1]); print('BR-100 pig health 32 layers, stone, 4 layers', h, 'pig y in the pile', p); sys.exit(0 if h[0] == 40 and h[1] < 40 and h[1] < h[2] < 40 and p >= -58.1 else 1)"
 > kill @e[tag=b100a]
 > kill @e[tag=b100b]
 > kill @e[tag=b100c]
 > pbot remove b100
-> fill 15448 -61 15000 15495 -40 15031 minecraft:air
+> fill 15448 -61 15000 15495 -41 15031 minecraft:air
 > fill 15448 -61 15000 15495 -61 15031 minecraft:grass_block
 > season set MID_SPRING
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Found no elements matching)
