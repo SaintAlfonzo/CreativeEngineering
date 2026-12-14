@@ -15,6 +15,16 @@ the build reference for the line collisions; the file stays for questions from t
 No open questions (2026-12-13): SE-35 to SE-38 were answered and are R122 to R124 in the plan. The SE-31 breakdown below stays as
 the build reference.
 
+### SE-39 HV line shock is lethal at full charge (2026-12-14, `electrified-blocks #15`)
+
+Finding (SQ-ELB-32, r1213b5): a rod line across a live HV row deals the HV source's own damage (R114), 29.9 at full
+charge, to an unarmored 20-health holder. The holder dies; NumaRevive cancels the death, sets health to max and clears
+every effect, so the row read Shocked 0 and health 20. The MV half deals 9.1 and reads Shocked II. Code runs as R98 and
+R114 say; no change made.
+
+**rec (safe default, in effect):** keep R114: an HV line touch deals HV damage and can kill. **alt:** cap a line shock
+at MV damage (the "MV shock" of R98 then also means MV damage). Answer:
+
 ### SE-31 line collisions: breakdown
 
 What counts as a line, and its two ends (server side; the client only draws the sag):
