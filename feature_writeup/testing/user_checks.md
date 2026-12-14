@@ -303,8 +303,6 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 
 ## Publish Readiness (creative_mods)
 
-- **CQ-LOGO-02** Title screen, Mods: select Creative Delight, Creative Brewing and Exposure -> glazed ham, dragon brew tankard and camera, each on the blue blueprint background. | `publish-readiness #5`
-- **LGM-25** Large Meals without its donor jar: Mods list loads, JEI `@largemeals` -> every item textured and named. | `creative-delight-members #8`
 - **CQ-CMP-21** (owner) Survival client, same kit as CQ-CMP-18 plus an elytra in the Elytra Slot back slot and one curio with its render toggled off (the eye button on its Curios slot); die; look at the corpse from the front and the back, take a screenshot (F2); then take the elytra and one visible curio out of the corpse and look again after a second; done together with the CQ-CMP-18 screenshot look-check -> LOOK (screenshot to the owner with CQ-CMP-18): the corpse's player model shows the curios that draw on the player (belt, necklace, back items) and the elytra on its back over the chestplate, as the player looked before death; the render-toggled curio does not show; after the items are taken (within a second) they no longer show; the living player's own curios are unaffected | `publish-readiness #9`
 
 ## Raspberry Pie Publish (creative_mods)

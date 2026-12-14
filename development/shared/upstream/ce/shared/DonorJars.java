@@ -53,6 +53,10 @@ public final class DonorJars {
 
 	/** {@code source} is the human description (project, version, loader) for messages and the donor list. */
 	public record Jar(String file, String sha1, Fetch fetch, String url, String source) {
+		/** A jar that ships with the pack (never fetched); tools/donor_jars_md.py does not list this form. */
+		public Jar(String file, String sha1, String source) {
+			this(file, sha1, Fetch.PACK, "", source);
+		}
 	}
 
 	private static final Logger LOG = LogManager.getLogger("DonorJars");

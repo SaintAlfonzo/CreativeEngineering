@@ -381,10 +381,10 @@ Read-only check of the findings the row covers. Nothing but this section was cha
 | Finding | Now | Left to do |
 |---|---|---|
 | PR-RE-10 upload records | Closed: [release_ledger.csv](release_ledger.csv) | Whether Common 1.1.0 was uploaded is still recorded as unknown |
-| PR-RE-11 mod metadata | All 50 `mods.toml` files have `displayURL` and `issueTrackerURL`; Compat's "every other Creative mod requires it" is gone. Common, Compat, Delight, Brewing, Exposure Backport and Raspberry Pie set `logoFile` with credits in the jar ([pack_art.md](project_pages/pack_art.md) 1.2). All six are installed | The full MIT text added to Common's notice file reaches its jar at the next Common build |
-| PR-RE-12 pages and READMEs | [Project pages](project_pages/) exist for Common, Compat and Raspberry Pie, each with a first changelog. The five mod folders have a README | Delight and Brewing have no project page |
-| PR-RE-13 stale rows | `creativecommon/publish #1` and `#4` are Complete; `licence/compat #1` to `#3` and `creativecompat/publish #1` carry a 2026-12-13 log entry saying the jars are installed | Those rows stay in Testing until their tests run. Delight has no publish family; `publish-readiness #7` (pinned) holds its wave |
+| PR-RE-11 mod metadata | All 50 `mods.toml` files have `displayURL` and `issueTrackerURL`; Compat's "every other Creative mod requires it" is gone. Common, Compat and Raspberry Pie set `logoFile`; Delight's and Brewing's descriptions open with their own content | No logo art exists for Delight or Brewing |
+| PR-RE-12 pages and READMEs | [Project pages](project_pages/) exist for Common, Compat and Raspberry Pie, each with a first changelog | No README in the five mod folders above |
+| PR-RE-13 stale rows | `creativecommon/publish #1` and `#4` are Complete | Old install wording in the details of `licence/compat #1` to `#3` and `creativecompat/publish #1` (Compat 1.0.0 was published 2026-12-01). Delight has no publish family; `publish-readiness #7` (pinned) holds its wave |
 | PR-RE-14 uploaded jar identity | Closed: the three staged wave 1 jars and the archived Common 1.2.0 match the ledger sha1 | none |
-| PR-RE-15 `creativeCommon/working/` | Closed: the 3 files and the folder are removed (recoverable from history) | none |
+| PR-RE-15 `creativeCommon/working/` | Open: 3 files still tracked (2 `.java`, `xpfluidbridge.zip`) | Delete or move out |
 | PR-RE-16 generated lists | `pack/MODLIST.md` names Common 1.3.0; no tracked `features.csv` remains | none |
 

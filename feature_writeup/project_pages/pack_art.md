@@ -40,21 +40,6 @@ Result for the calendar item: there is no usable calendar texture in these three
 Calendar is the pack's own mod, so the art is the owner's GPLv3), or ask Glitchfiend for written permission to reuse
 Serene Seasons' calendar sprites.
 
-### 1.2 Mod logo sources, rechecked from upstream (2026-12-13)
-
-Checked against license files, repositories and listing pages on 2026-12-13, not against the tables in this doc.
-
-| Source (used in) | Found | Verdict |
-|---|---|---|
-| Create 0.5.1.i `blueprint_large.png`, `clipboard.png` (all five new logos) | MIT in the jar and on branch `mc1.19/0.5.1`, no asset carve-out. Current `mc1.21.1/dev` reserves all rights on assets | OK; copy from 0.5.1.x only |
-| Scholar 1.0.0 `logo.png` (Common) | GPL-3.0 in the jar, `gradle.properties`, Modrinth (GPL-3.0-only) and CurseForge; the repository has no license file | OK; it is another mod's own logo |
-| Exposure 1.9.19 `icon.png` (Exposure Backport) | `LICENSE.md` MIT on 1.21.1, no asset carve-out; Modrinth MIT | OK |
-| Farmer's Delight 1.2.4 feast items (Delight and variants) | MIT in the jar and on branches 1.19 and 1.21; Modrinth MIT | OK |
-| Brewin' And Chewin' `beer.png`, `tankard.png` (Brewing, Dragon Brew) | Identical in releases 1.19-2.0 (2023-04) and 4.5.0; both jars declare MIT (4.5.0 also ships the license file). The CurseForge and Modrinth project pages say All Rights Reserved. The GitHub repository (no commits since 2022-11) holds an earlier beer drawing and is not what was released | MIT in the release files, which we rely on; listings differ, not asked (owner, 2026-12-13) |
-| Minecraft 1.19.2 `dragon_breath.png` (Brewing) | Mojang's; only its colors are used | Colors only |
-| Spice of Life: Apple Pie logo (Raspberry Pie) | LGPL-2.1 in `LICENSE.txt` (anthxnymc repository), Modrinth and the jar | OK; notice already in the jar |
-| Hearth and Harvest 1.4.1 `raspberry_pie.png` (Raspberry Pie) | MIT in the jar, `gradle.properties`, Modrinth and CurseForge; no license file in the repository | OK; notice already in the jar |
-
 ## 2. Delight mods (top-level jars and Creative Delight members)
 
 Creative Delight's own code is GPLv3 (own work, free to use), but the members are repacks and ports of other authors'
@@ -84,7 +69,7 @@ author's license on the art. The upstream column is what governs textures.
 |---|---|---|
 | Barbeque's Delight 1.3.0 | LGPL-2.1 | credit and keep license notice; derivative art inherits LGPL conditions in the strict reading |
 | Display Delight 1.7.0 | LGPLv3 | its tray textures are Farmer's Delight's (MIT) |
-| Ports with no upstream license recorded here: Oceanic Delight, Veggies Delight, Vintage Delight, Fungi Delight (Large Meals: MIT, owner 2026-12-13) | jar says GPL-3.0-only (the pack's own) | **verify** the upstream license before use |
+| Ports with no upstream license recorded here: Oceanic Delight, Veggies Delight, Vintage Delight, Fungi Delight, Large Meals | jar says GPL-3.0-only (the pack's own) | **verify** the upstream license before use |
 
 ### 2.3 Do not use without permission (All Rights Reserved or unconfirmed)
 

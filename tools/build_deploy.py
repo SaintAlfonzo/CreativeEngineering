@@ -249,6 +249,9 @@ CATEGORIES = {
 	# every unmodified donor jar a port reads its art and data from (one folder since 2026-12-13, plan_update_pipeline.md;
 	# the per-donor <name>_upstream/ folders are RETIRED_CATEGORIES). Never in mods/.
 	'upstream': (('server', 'client'), 'upstream'),
+	# the pack's configs at their config/ paths, applied by Creative Common at start (plan_update_pipeline.md R4):
+	# missing -> copied, changed since last applied -> replaced, else the player's file stays (stage_pack_config)
+	'pack_config': (('server', 'client'), 'pack_config'),
 	'server': (('server',), ''),
 }
 TREES = ('kubejs', 'config', 'defaultconfigs', 'server')
@@ -261,6 +264,7 @@ EXCLUDE = [
 	'*/__pycache__/*',
 	'*.pyc',
 	'server/perf/reports/*',   # lag/crash bundles that came FROM the server (perf/report.sh); never sent back
+	'config/creativecommon/pack_config_applied.csv',  # each machine's own record of applied pack configs (R4)
 ]
 # Every file under kubejs/ (path inside kubejs/, fnmatch, first match wins) is one of:
 #   runtime  read by the game on server and client (scripts, datapack, inputs the tuners read)
@@ -636,6 +640,8 @@ UPSTREAM_DONORS = {
 						 ('creativeWorldgen', 'com', 'SaintAlfonzo', 'creativeworldgen', 'worldgen', 'donor')),
 	'roll': ('creativedelight', 'Roll Delight (Creative Delight)',
 					  ('creativeDelight/members/roll', 'com', 'SaintAlfonzo', 'creativedelight', 'roll', 'upstream')),
+	'largemeals': ('creativedelight', 'Large Meals (Creative Delight)',
+							('creativeDelight/members/largemeals', 'com', 'SaintAlfonzo', 'creativedelight', 'largemeals', 'upstream')),
 	'oceanic': ('creativedelight', 'Oceanic Delight (Creative Delight)',
 						 ('creativeDelight/members/oceanic', 'com', 'SaintAlfonzo', 'creativedelight', 'oceanic', 'upstream')),
 	'enders': ('creativedelight', "Ender's Delight Additions (Creative Delight)",
@@ -926,6 +932,28 @@ def stage_pack_version(files, version, stage_dir):
 		f.write(version + '\n')
 	files['kubejs'][PACK_VERSION_FILE] = out
 	print(f'pack version: kubejs/{PACK_VERSION_FILE} = {version}')
+
+
+# pack_config/ (plan_update_pipeline.md R4): every shipped config/ file (player-class ones too) at the same path, plus
+# PACK_CONFIG_PLAYER_LIST naming the player-class ones, which Creative Common copies only when missing
+# (config/PackConfigApply). config/ itself still ships as before (CONFIG_CLASSES, --config).
+PACK_CONFIG_PLAYER_LIST = '_player_files.txt'
+
+
+def stage_pack_config(files, stage_dir, root=ROOT):
+	pack = {}
+	for rel in not_ignored(walk('config', root)):
+		if excluded(rel):
+			continue
+		pack[rel[len('config/'):]] = os.path.join(root, rel)
+	player = sorted(p for p in pack if config_rule(p)[0] == 'player')
+	out = os.path.join(stage_dir, PACK_CONFIG_PLAYER_LIST)
+	with open(out, 'w', encoding='utf8') as f:
+		f.write('# config/ paths Creative Common copies only when missing (player settings; build_deploy CONFIG_CLASSES)\n')
+		f.writelines(p + '\n' for p in player)
+	pack[PACK_CONFIG_PLAYER_LIST] = out
+	files['pack_config'] = pack
+	print(f'pack_config: {len(pack) - 1} config files ({len(player)} player settings, copied only when missing)')
 
 
 def freeze_changelog(version):
@@ -1768,8 +1796,8 @@ def render_readme(cur, prev, d, dpay, base, payload):
 		rm('server'),
 		("Copy `mods/` into the server's `mods/`" + only_changed + '. Do not copy `client_mods/`.') if has('mods') else
 		'No server jars changed.',
-		f"Copy {folders(('kubejs', 'config', 'defaultconfigs', 'upstream'))} over the server's folders{only_changed}."
-		if folders(('kubejs', 'config', 'defaultconfigs', 'upstream')) else None,
+		f"Copy {folders(('kubejs', 'config', 'defaultconfigs', 'upstream', 'pack_config'))} over the server's folders{only_changed}."
+		if folders(('kubejs', 'config', 'defaultconfigs', 'upstream', 'pack_config')) else None,
 		('`upstream/` goes next to `mods/`, never inside it: the ported mods read their art and data from those '
 		 'unmodified jars and stop the game with a message if one is missing.') if has('upstream') else None,
 		('Copy the *contents* of `server/` into the server folder itself (`LaunchServer.sh`/`.bat`, `perf/`); if you '
@@ -1778,7 +1806,7 @@ def render_readme(cur, prev, d, dpay, base, payload):
 	])
 	rp_order = [p[len('file/'):] for p in cur['resourcePackOrder'] if p.startswith('file/')]
 	show_order = rp_order and (not update or (base or {}).get('resourcePackOrder') != cur['resourcePackOrder'])
-	client_trees = folders(('kubejs', 'config', 'defaultconfigs', 'resourcepacks', 'shaderpacks', 'upstream'))
+	client_trees = folders(('kubejs', 'config', 'defaultconfigs', 'resourcepacks', 'shaderpacks', 'upstream', 'pack_config'))
 	lines += ['', '## Client', ''] + numbered([
 		'Close the game.',
 		rm('client'),
@@ -1879,6 +1907,7 @@ def main():
 	atexit.register(shutil.rmtree, stage_dir, True)
 	check_changelog(pre, files, version, deployed, stage_dir)
 	stage_pack_version(files, version, stage_dir)
+	stage_pack_config(files, stage_dir)
 	check_all_gate(pre, args)
 	if version in deployed_versions(deployed):
 		pre.error(f'{version} is already deployed (DEPLOYED.json): rebuilding it would change the snapshot the '

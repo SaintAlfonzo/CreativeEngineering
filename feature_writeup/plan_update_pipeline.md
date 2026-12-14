@@ -180,6 +180,40 @@ instance's `instance.json`).
     pre-launch command, not the CurseForge pack, and get no ATLauncher update prompt (the installer runs silently on
     every launch instead). Installer last changed 2024-04-21.
 
+## Steps 2 to 4 as built (2026-12-13)
+
+- **Donor fetch in the game (step 2, R10):** the shared
+  [DonorJars](../development/shared/upstream/ce/shared/DonorJars.java) `verifyOrFail` / `fetchMissing` handle every
+  missing or wrong jar before the game stops. `DIRECT`: download (10 s connect, 60 s request), sha1 check, then an
+  atomic move; one failed connection skips the other ports' downloads for that start. `BROWSER` (Miner's Delight
+  1.19.2): taken from `~/Downloads` when a jar there has the right sha1, otherwise its page opens (client only, once) and
+  the message lists it. `PACK`: never fetched, and the message says to reinstall or update the pack. Every download is
+  logged with the side (client or dedicated server); `-Dcreativeengineering.donorjars.nofetch=true` turns fetching off.
+  Creative Worldgen's Farmer's Structures donor uses the same code and still only warns.
+- **One source for donor URLs:** each `UpstreamJars.java` line is `new Jar(file, sha1, Fetch.X, url, source)`.
+  [donors.csv](../tools/donor_fetch/donors.csv) is generated from those lines (`tools/donor_jars_md.py --write-csv`),
+  and check_all `donors_csv` fails when the two differ. The `old_folder` column is gone and `needed_by` replaces it.
+- **Pack version file (step 3, R9):** `kubejs/pack_version.txt` holds one line, the staged version. `build_deploy.py`
+  writes it into every payload, never into the tree, so the dev instance has none and never compares. It sits under
+  `kubejs/` because that ships to both sides and a CurseForge `overrides/` install puts it in place.
+  [PackVersion](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/packversion/PackVersion.java)
+  sends the server's version on join (channel `creativecommon:pack_version`, missing allowed). Versions compare as
+  dotted numbers, and anything else is ignored. An older client leaves the server and gets `PackOutdatedScreen` (Close
+  game, Back to title screen); a newer client gets one yellow chat line.
+- **Config rule (step 4, R4):** `build_deploy.py` stages `pack_config/` (both sides): every shipped `config/` file at
+  the same path, plus `_player_files.txt` listing the CONFIG_CLASSES `player` ones. `config/` still ships as before.
+  [PackConfigApply](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/PackConfigApply.java)
+  runs from Creative Common's mixin plugin constructor, before any mod is constructed and before Forge loads client
+  and common configs (that happens right after all constructors). The mod constructor is the fallback. Rules: a
+  missing file is copied; a file whose pack sha1 differs from the one last applied is copied over the player's; a
+  player file is copied only when missing. The record is `config/creativecommon/pack_config_applied.csv`, never
+  shipped.
+- **Risks:** mods that read their file from their own mixin plugin may read it before this runs, and then see a change
+  one start later: FerriteCore (`ferritecore-mixin.toml`), ModernFix (`modernfix-mixins.properties`), Rubidium
+  (`rubidium-mixins.properties`), probably ImmediatelyFast (`immediatelyfast.json`) and Packet Fixer. The first update
+  that brings `pack_config/` to an existing install has no record yet, so it replaces every functional config that
+  differs, player edits included (agent default, unconfirmed).
+
 ## Owner rulings
 
 | # | Item (owner's words) | Ruling | Date | Source |
@@ -190,9 +224,9 @@ instance's `instance.json`).
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 | `releases #5` | agent | 2026-12-13 | offline only | none (single `upstream/` folder, donors.csv, build_deploy) |
-| 2 | `releases #5` | agent | no | not run | needs the code session free: donor fetch inside the shared `DonorJars.verifyOrFail` (every port fetches its own missing jars before failing; browser jars open their page, then the game stops with the list), R10 |
-| 3 | `releases #5` | agent | no | not run | pack version handshake and disconnect screen in Creative Common, R9; pack version source to pick (build_deploy writes it) |
-| 4 | `releases #5` | agent | no | not run | config rule R4 (early apply of changed pack configs) |
+| 2 | `releases #5` | agent | 2026-12-13 | offline harness 16/16; Brewing, Worldgen, Tempad installed | Creative Delight not built or installed (the Large Meals session stopped its build): the CD ports do not fetch until the next CD install |
+| 3 | `releases #5` | agent | 2026-12-13 | compare harness 10/10; not run in game | Creative Common install (with step 4); first payload with `kubejs/pack_version.txt` |
+| 4 | `releases #5` | agent | 2026-12-13 | apply harness 11/11; build_deploy dry run 2026-12-13; not run in game | mixin-plugin readers apply one start late (above) |
 | 5 | `releases #5` | agent / owner | no | not run | CurseForge export: own mods as projects, pack built in the CurseForge App, resource packs in, no shaders (R3) |
 
 ## Running changes
@@ -204,6 +238,4 @@ instance's `instance.json`).
 - 2026-12-13: Vinery 1.3.10 source found (direct); client flow proposed (D9, D10); packwiz defined.
 - 2026-12-13: D9, D10 answered (R9, R10); build order written.
 - 2026-12-13: R11 Large Meals ships in the pack; steps 2 to 4 started.
-- 2026-12-13: R11 is replaced: Large Meals is bundled into its Creative Delight member (`creative-delight-members #8`) and is no
-  longer a donor jar, so it is out of `donors.csv` and `UPSTREAM_DONORS`, and the earlier counts that name it are one
-  fewer.
+- 2026-12-13 23:00: steps 2 to 4 built (step 2 f02fb3340, step 3 fe890e0d7, step 4 the commit after); Creative Delight not installed.
