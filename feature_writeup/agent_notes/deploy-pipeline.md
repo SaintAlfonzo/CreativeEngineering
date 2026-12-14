@@ -32,3 +32,22 @@ Note: the gradle build itself copies a new jar version into jar_archive/ (not on
 Staging a stale mods/ jar is the risk: compare md5 of mods/ vs development/*/build/libs before building.
 CONFIG_CLASSES has `DistantHorizons.toml` player through 1.0.4 (one-off push, same pattern as trashslot-common.toml).
 Per-version staging and deploy record (status pass 2026-11-16 removed the 1.0.2 to 1.0.8 entries that were here): `deploy/DEPLOY_LOG.md` (one section per version, "- Deployed:" lines), `deploy/DEPLOYED.json`, [deploy.md](../deploy.md) section 8 and the `plan_1.0.x.md` headers.
+
+## Player updates (2026-12-13)
+
+How it works: [deploy.md](../deploy.md#player-updates-curseforge). Gotchas:
+
+- An ATLauncher CurseForge update deletes and rewrites every path the previous version shipped in `overrides/`. A
+  `config/` file in overrides is therefore force-replaced on each update; only unshipped files and `options.txt` /
+  `servers.dat` stay. Player-editable files go through `pack_config/`.
+- Mods whose mixin config plugin reads its file early (FerriteCore, ModernFix, Rubidium, likely ImmediatelyFast and
+  Packet Fixer) run before `PackConfigApply`, so a changed value applies one start late.
+- The first apply on an existing install has no record (`config/creativecommon/pack_config_applied.csv`) and replaces
+  every differing non-player config once.
+- [donors.csv](../../tools/donor_fetch/donors.csv) is generated from the `UpstreamJars.java` lines: change the Java,
+  then `python3 tools/donor_jars_md.py --write-csv` (check_all `donors_csv` fails when they differ).
+- The in-memory pack ids (`<name>_upstream_assets`) kept their names after the move to `upstream/`: saved pack orders
+  use them.
+- The dev instance has no `kubejs/pack_version.txt`; to test the handshake, write the file on a throwaway server and
+  client.
+

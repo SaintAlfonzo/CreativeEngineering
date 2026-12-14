@@ -1564,6 +1564,10 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-PROC-01** Throwaway client with the payload's `mods/` + `client_mods/`, join the SQ-PROC-14 server, open JEI, place a block of each own jar's main item -> joined without a mismatch screen; JEI opens; no client error naming an own mod in the client latest.log | `tooling/process #5`
 - **CQ-OLD-08** Follow the release README's `world_serverconfig` steps on a single-player save and join it -> the world uses the pack's server configs (DP-08). | [deploy.md](../deploy.md)
 
+## Releases (tooling)
+
+- **PLU-03** Outdated pack screen, first look check (screenshot for the owner): join a server whose pack version is newer -> dirt-background screen with "Pack update needed" above two centered paragraphs (server and client versions; close, press Play in ATLauncher, accept the update), buttons "Close game" and "Back to title screen" stacked under them; nothing overlaps at the default and largest GUI scale; Esc does nothing. | [deploy.md](../deploy.md) `releases #5`
+
 ## Time (worldgen)
 
 - **CQ-PST-04** `/gamerule doDaylightCycle false`; `/ccaltime date set 3 mid_autumn 5 7:30 pm`; shot at 5 s and at 20 s; `/ccaltime date add 1 day`; shot; `/ccaltime date reset`; shot; `/gamerule doDaylightCycle true`; `/ccaltime date next month`; watch 5 s -> SeasonHUD "Autumn, Day 13/24 7:30 pm" at 5 s and 20 s (not Summer); then "Autumn, Day 14/24"; then "Spring, Day 1/24 7:42 am"; the world re-tints once per sub-season change, no second re-tint; after next month the HUD steps once to Mid Spring day 1 | `gameplay/time #7`

@@ -40,7 +40,7 @@ prefix, its owner doc and the renamed ones are in
 | Baby mobs | [baby_mobs.md](baby_mobs.md) | `BM-` |
 | Trash slot | [trashslot.md](trashslot.md) | `TS-` |
 | Fridge sort item loss | [plan.md](testing/fridge_sort/plan.md) | `FS-` |
-| Deploy pipeline | [deploy.md](deploy.md) | `DP-` |
+| Deploy pipeline | [deploy.md](deploy.md) | `DP-`, `PLU-` |
 | Vinery JEI pages | [vinery_jei.md](vinery_jei.md) | `VJ-` |
 | Vinery | [vinery.md](vinery.md) | `VN-` |
 | Food catalog | [food_catalog.md](food_catalog.md) | none |
