@@ -500,10 +500,13 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Slowness given in summon NBT (`ActiveEffects`) never adds its movement modifier in 1.19.2: the mob still walks
   (r1130pub SQ-PS15B-23: a cow and a wolf walked into the pen walls and climbed). To pin a mob that must still fall,
   set `Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]` in the summon NBT (NoAI mobs do not fall).
-- A perfBot sends no client move packet, so `doCheckFallDamage` never runs (`ServerPlayer.checkFallDamage` is empty):
-  after a fall or a tp onto a full-height block nothing re-reads the block under it, and BlockRunner reports "no
-  modifier" there (partial blocks and fences still read). Spawn the bot on top of the block (`pbot spawn ... X -60 Z`
-  standing on it) instead of dropping it; real players are not affected (r1130pub, SQ-BRA-05 to -07, 64684b6c9).
+- A perfBot sends no client move packet, so with a Creative Devtools jar older than 2026-12-14 `doCheckFallDamage` never
+  ran (`ServerPlayer.checkFallDamage` is empty): no fall distance, and after a fall or a tp onto a full-height block
+  nothing re-read the block under it, so BlockRunner reported "no modifier" there (r1130pub, SQ-BRA-05 to -07,
+  64684b6c9). Since the 2026-12-14 BotPlayer (`checkFallDamage` -> `doCheckFallDamage`) a bot builds fall distance like
+  a client: a dropped bot follows fall rules (snow fall-in, BR-100 sinks to -59) and may trample farmland; it stays
+  invulnerable, so fall damage is still read on mobs (pigs with movement 0). Spawning the bot on top of the block
+  (`pbot spawn ... X -60 Z`) stays the safe way for modifier reads.
 - `pbot eat` needs food below 20 (`pbot hunger NAME 10`) unless the food is always edible; its result line comes when the
   use finishes (`verb=pbot.useitem ... end=finish`, 32 ticks for bread), not with the command reply.
 - `pbot attack ... weak` reads the bot's real charge: 2 s of pace recharges it to `strength=1`. Under `pace 0` the weak

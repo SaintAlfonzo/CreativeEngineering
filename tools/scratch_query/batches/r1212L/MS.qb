@@ -33,31 +33,33 @@ kjsreject \[mob-spawns\] lone_villagers(_daylight)?:
 ## MS-28 | Lone villager in play: a plains chunk in daylight spawns a lone villager, a dark covered chunk none; it joins as an MCA villager
 @family server/entities/mobs
 @group A
-@commands noon, mob spawning off; an open grass chunk and a closed stone box chunk (inside dark, barrier roof so nothing spawns on top); bot m28 between them; `cdevtest natspawn` creature 50000 calls on each; then 10000 calls with keep on the open chunk and `cdevtest entities` of #zq:villagers and of minecraft:villager there
+@commands noon, mob spawning off; an open grass chunk and a closed stone box chunk 3 chunks east (inside dark, stone floor, barrier roof so nothing spawns on top; the box reaches 24 blocks past the counted chunk on every side, since NaturalSpawner walks a pack up to 4 steps of 5 blocks from its start and 2026-12-13 r1213b1 counted villagers that walked out of a smaller box onto the open grass); bot m28 between them; `cdevtest natspawn` creature 50000 calls on each; then 10000 calls with keep on the open chunk and `cdevtest entities` of #zq:villagers and of minecraft:villager there
 @pass the open chunk's natspawn lists `type=minecraft:villager` with n 1 or more; the covered chunk lists no villager; after the keep run #zq:villagers holds at least one `mca:male_villager` or `mca:female_villager` and no plain `minecraft:villager` remains. LOOK: villager share of the open chunk's creature mobs is small (weight 1: a few % of creature picks)
 @fails no villager: rule lone_villagers or SpawnerDataMiscMixin (villager kept as MISC), condition lone_villagers_daylight too strict; a villager in the dark box: lone_villagers_daylight (light_only) not applied; plain minecraft:villager left after keep: MCA's overwriteOriginalVillagers not catching natural spawns
 @absent minecraft:villager (the row checks that no vanilla villager is left once Minecraft Comes Alive swaps it; natspawn tallies the vanilla type it creates)
 @odds 0.0005 10000
+@reviewed 2026-12-14
 pace 0.5
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
 > time set noon
-> forceload add 12400 12400 12447 12447
+> forceload add 12400 12376 12503 12447
 sleep 3
 > fill 12400 -60 12400 12447 -50 12447 minecraft:air
 > fill 12400 -61 12400 12447 -61 12447 minecraft:grass_block
-> fill 12432 -61 12400 12447 -54 12415 minecraft:stone hollow
-> fill 12432 -53 12400 12447 -53 12415 minecraft:barrier
-> cdevtest state 12440 -58 12408
+# box chunk 779,775 (x 12464-12479, z 12400-12415); cover x 12440-12503, z 12376-12439 (24 past it each way, 24 blocks clear of the open chunk's east edge 12415); 64x64x8 = 32768, the fill limit
+> fill 12440 -61 12376 12503 -54 12439 minecraft:stone hollow
+> fill 12440 -53 12376 12503 -53 12439 minecraft:barrier
+> cdevtest state 12472 -58 12408
 > pbot spawn m28 12424.5 -60 12440.5 minecraft:overworld creative
 sleep 5
 > cdevtest natspawn 12408 12408 creature calls=50000
 waitlog verb=natspawn calls=50000 mobs=\d+ chunk=775,775 300
-> cdevtest natspawn 12440 12408 creature calls=50000
-waitlog verb=natspawn calls=50000 mobs=\d+ chunk=777,775 300
-expect verb=state pos=12440,-58,12408 state=minecraft:air .*light_block=0 light_sky=0\b
+> cdevtest natspawn 12472 12408 creature calls=50000
+waitlog verb=natspawn calls=50000 mobs=\d+ chunk=779,775 300
+expect verb=state pos=12472,-58,12408 state=minecraft:air .*light_block=0 light_sky=0\b
 expect verb=natspawn type=minecraft:villager n=[1-9]
-shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); m=re.findall(r'((?:.*verb=natspawn type=.*\n)*).*verb=natspawn calls=\d+ mobs=(\d+) chunk=(-?\d+,-?\d+)', T); o=[t for t,n,c in m if c=='775,775']; k=[t for t,n,c in m if c=='777,775']; print('MS-28 open villager', bool(o and 'type=minecraft:villager' in o[-1]), 'cave villager', bool(k and 'type=minecraft:villager' in k[-1])); sys.exit(0 if o and k and 'type=minecraft:villager' in o[-1] and 'type=minecraft:villager' not in k[-1] else 1)"
+shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); m=re.findall(r'((?:.*verb=natspawn type=.*\n)*).*verb=natspawn calls=\d+ mobs=(\d+) chunk=(-?\d+,-?\d+)', T); o=[t for t,n,c in m if c=='775,775']; k=[t for t,n,c in m if c=='779,775']; print('MS-28 open villager', bool(o and 'type=minecraft:villager' in o[-1]), 'cave villager', bool(k and 'type=minecraft:villager' in k[-1])); sys.exit(0 if o and k and 'type=minecraft:villager' in o[-1] and 'type=minecraft:villager' not in k[-1] else 1)"
 > cdevtest natspawn 12408 12408 creature calls=10000 keep
 waitlog verb=natspawn calls=10000 mobs=\d+ chunk=775,775 300
 sleep 3
@@ -66,11 +68,11 @@ sleep 3
 expect verb=entities n=[1-9]\d* by_type=\S*mca:(male|female)_villager
 expect verb=entities n=0 by_type=-
 look MS-28: villager n against the open chunk's mobs total (a few % at weight 1)
-> kill @e[x=12384,y=-64,z=12384,dx=80,dy=30,dz=80,type=!minecraft:player]
+> kill @e[x=12384,y=-64,z=12370,dx=130,dy=30,dz=90,type=!minecraft:player]
 > pbot remove m28
-> fill 12432 -61 12400 12447 -53 12415 minecraft:air
-> fill 12432 -61 12400 12447 -61 12415 minecraft:grass_block
-> forceload remove 12400 12400 12447 12447
+> fill 12440 -60 12376 12503 -53 12439 minecraft:air
+> fill 12440 -61 12376 12503 -61 12439 minecraft:grass_block
+> forceload remove 12400 12376 12503 12447
 > gamerule doMobSpawning true
 > gamerule doDaylightCycle true
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)

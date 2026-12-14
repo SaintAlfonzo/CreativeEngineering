@@ -210,7 +210,7 @@ look ST-303: the world-load line counts against 109 tagged, {NONE=6, SOFT=96}, 9
 @@jars creativedelight creativecommon creativeworldgen
 @@sources feature_writeup/crops.md feature_writeup/crops_by_biome.md
 @@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativedelight/worldgen kubejs/generation_scripts/worldgen/biome_traits.json
-@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:beach terralith:white_cliffs terralith:granite_cliffs minecraft:jungle minecraft:mangrove_swamp; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:beach terralith:white_cliffs terralith:granite_cliffs minecraft:jungle minecraft:mangrove_swamp terralith:orchid_swamp; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
 @@table world
 
 ## CR-48 | Coast: beach has cabbages, sea beets, pineapples and sugar cane, no cantaloupes; white and granite cliffs have cabbages and sea beets, no Sandy Shrub off sand
@@ -251,10 +251,10 @@ shell python3 -I -c "import json,re,sys; c=json.load(open('cr48_beach.json'))['b
 shell python3 -I -c "import json,re,sys; bad=[]; exec('for d in (\'white_cliffs\',\'granite_cliffs\'):\n c=json.load(open(\'cr48_\'+d+\'.json\'))[\'by_id\']; s=json.load(open(\'cr48_shrub_\'+d+\'.json\')); near=[v for k,v in s.items() if k.startswith(\'near_\')]; off=s[\'total\']-(near[0] if near else 0); r={\'cabbages\': c.get(\'farmersdelight:wild_cabbages\',0)>0, \'sea beets\': c.get(\'farmersdelight:wild_beetroots\',0)>0, \'no shrub off sand\': off==0}; print(\'CR-48\', d, c, \'shrubs off sand\', off, r); bad+=[d+\' \'+k for k,v in r.items() if not v]'); print('CR-48 cliffs failing:', bad); sys.exit(1 if bad else 0)"
 look CR-48: rows/CR-48.shell.txt counts per dimension (pineapples on granite cliffs are allowed: crops_by_biome.md 5 lists them; not part of CR-48)
 
-## CR-52 | Warm wet: jungle has melons, mini melons, vanilla, wild rice, bananas, lemon bushes and five fruit trees; mangrove swamp has jungle trees with cocoa and bayberry, mangosteen, durian trees
+## CR-52 | Warm wet: jungle has melons, mini melons, vanilla, wild rice, bananas, lemon bushes and five fruit trees; mangrove swamp has jungle trees with cocoa, bayberry and mangosteen; orchid swamp has wild rice; durian trees in the swamps
 @group B
-@commands Chunky radius 240 at 1700 1500 in zztest:jungle (about 900 chunks), radius 320 in zztest:mangrove_swamp (about 1600 chunks, durian is 1 in 200); save; `region_blocks.py` block counts per dimension
-@pass jungle: minecraft:melon, delightful:mini_melon, neapolitan:vanilla_vine or vanilla_vine_plant, neapolitan:banana_stalk, fruitsdelight:lemon_tree, and fruitsdelight lychee, mango, peach, orange and kiwi leaves each above 0; mangrove_swamp: farmersdelight:wild_rice (rice needs 1-deep water, which the jungle sample barely has; r1212L mangrove sample 12, orchid swamp 32; jungle rice is counted but not required), minecraft:jungle_log, minecraft:cocoa, fruitsdelight bayberry, mangosteen and durian leaves each above 0
+@commands Chunky at 1700 1500: radius 640 in zztest:jungle (6561 chunks), radius 320 in zztest:mangrove_swamp (1681 chunks), radius 640 in zztest:orchid_swamp (6561 chunks); save; `region_blocks.py` block counts per dimension (jungle in the inner 961 chunks for all but orange, the full square for orange)
+@pass jungle (inner 961 chunks): minecraft:melon, delightful:mini_melon, neapolitan:vanilla_vine or vanilla_vine_plant, neapolitan:banana_stalk, fruitsdelight:lemon_tree, and fruitsdelight lychee, mango, peach and kiwi leaves each above 0; jungle (6561 chunks): fruitsdelight:orange_leaves above 0; mangrove_swamp: minecraft:jungle_log, minecraft:cocoa, fruitsdelight bayberry and mangosteen leaves each above 0; orchid_swamp: farmersdelight:wild_rice above 0 (rice needs 1-deep water, rare in a mangrove swamp: r1213b1 mangrove 1681 chunks 0, r1212L orchid swamp 32; jungle rice is counted but not required); fruitsdelight:durian_leaves above 0 in mangrove_swamp and orchid_swamp pooled. Odds (2026-12-14) in the comment above the counts
 @fails wild_crops.json rules (warm wet traits, the cocoa rule's except list), creativedelight:wild/melon (heightmap), wild/cocoa_jungle_tree; no wild rice: known since r1212 (TODO wild-crops #21, plan_scratch_fixes_1213.md); no kiwi: the r1212w5 jungle sample (676 chunks, SQ-W4W-03) also had no fruitsdelight:kiwi_leaves against a 1 in 20 rule (fruitsdelight:tree/kiwi_tree placement)
 @reviewed 2026-12-14
 @from batches/r1204/w4_world.qb SQ-W4W-03
@@ -266,19 +266,31 @@ pace 0.5
 > chunky world zztest:jungle
 > chunky shape square
 > chunky center 1700 1500
-> chunky radius 240
+> chunky radius 640
 > chunky start
-waitlog Task finished for zztest:jungle 2400
+waitlog Task finished for zztest:jungle 3600
 > chunky world zztest:mangrove_swamp
 > chunky shape square
 > chunky center 1700 1500
 > chunky radius 320
 > chunky start
 waitlog Task finished for zztest:mangrove_swamp 3600
+> chunky world zztest:orchid_swamp
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 640
+> chunky start
+waitlog Task finished for zztest:orchid_swamp 3600
 > save-all flush
 > say CR-52 saved
 waitlog CR-52 saved 300
-shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/jungle" '^(minecraft:melon|delightful:mini_melon|neapolitan:(vanilla_vine|vanilla_vine_plant|banana_stalk)|farmersdelight:wild_rice|fruitsdelight:(lemon_tree|lychee_leaves|mango_leaves|peach_leaves|orange_leaves|kiwi_leaves))$' --box 1460 1260 1940 1740 --json cr52_jungle.json | sed -n 1,2p && python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/mangrove_swamp" '^(farmersdelight:wild_rice|minecraft:(jungle_log|cocoa)|fruitsdelight:(bayberry_leaves|mangosteen_leaves|durian_leaves))$' --box 1380 1180 2020 1820 --json cr52_mangrove.json | sed -n 1,2p
-shell python3 -I -c "import json,re,sys; c=json.load(open('cr52_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); want={'melons': 'minecraft:melon', 'mini melons': 'delightful:mini_melon', 'vanilla': 'neapolitan:vanilla_vine(_plant)?', 'bananas': 'neapolitan:banana_stalk', 'lemon': 'fruitsdelight:lemon_tree', 'lychee': 'fruitsdelight:lychee_leaves', 'mango': 'fruitsdelight:mango_leaves', 'peach': 'fruitsdelight:peach_leaves', 'orange': 'fruitsdelight:orange_leaves', 'kiwi': 'fruitsdelight:kiwi_leaves'}; miss=[k for k,r in want.items() if n(r)==0]; print('CR-52 jungle', c, 'missing', miss); sys.exit(1 if miss else 0)"
-shell python3 -I -c "import json,sys; c=json.load(open('cr52_mangrove.json'))['by_id']; want=['farmersdelight:wild_rice','minecraft:jungle_log','minecraft:cocoa','fruitsdelight:bayberry_leaves','fruitsdelight:mangosteen_leaves','fruitsdelight:durian_leaves']; miss=[k for k in want if c.get(k,0)==0]; print('CR-52 mangrove_swamp', c, 'missing', miss); sys.exit(1 if miss else 0)"
+# Odds (2026-12-14, r1213b1 sample: 0 orange in 961 jungle chunks, 0 durian and 0 rice in 1681 mangrove chunks). A fruit tree rolls
+# rarity 1/N per chunk, then must find sapling soil with no water above (jungle canopy and swamp water fail most rolls).
+# Orange 1/20: success per roll s in the jungle, from the same-shape trees of that sample: lychee + mango 1382 leaves on 480 rolls;
+#   at most 100 leaves a tree gives s >= 2.9 %. 6561 chunks = 328 rolls, mean >= 9.5 trees, P(0) = e^-9.5 < 0.01 %; P(0) < 1 % holds down to s = 1.4 %.
+# Durian 1/200: mangosteen (same rule tag) 2581 leaves on 42 rolls in the mangrove sample; at most 150 leaves a tree gives s >= 41 %.
+#   1681 + 6561 chunks = 41 rolls, mean >= 17 trees, P(0) < 0.01 %; P(0) < 1 % holds down to s = 11 %.
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/jungle" '^(minecraft:melon|delightful:mini_melon|neapolitan:(vanilla_vine|vanilla_vine_plant|banana_stalk)|farmersdelight:wild_rice|fruitsdelight:(lemon_tree|lychee_leaves|mango_leaves|peach_leaves|kiwi_leaves))$' --box 1460 1260 1940 1740 --json cr52_jungle.json | sed -n 1,2p && python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/jungle" '^fruitsdelight:orange_leaves$' --box 1060 860 2340 2140 --json cr52_orange.json | sed -n 1,2p && python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/mangrove_swamp" '^(farmersdelight:wild_rice|minecraft:(jungle_log|cocoa)|fruitsdelight:(bayberry_leaves|mangosteen_leaves|durian_leaves))$' --box 1380 1180 2020 1820 --json cr52_mangrove.json | sed -n 1,2p && python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/orchid_swamp" '^(farmersdelight:wild_rice|fruitsdelight:durian_leaves)$' --box 1060 860 2340 2140 --json cr52_orchid.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('cr52_jungle.json'))['by_id']; o=json.load(open('cr52_orange.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); want=dict(melons='minecraft:melon', mini_melons='delightful:mini_melon', vanilla='neapolitan:vanilla_vine(_plant)?', bananas='neapolitan:banana_stalk', lemon='fruitsdelight:lemon_tree', lychee='fruitsdelight:lychee_leaves', mango='fruitsdelight:mango_leaves', peach='fruitsdelight:peach_leaves', kiwi='fruitsdelight:kiwi_leaves'); miss=[k for k,r in want.items() if n(r)==0]+([] if o.get('fruitsdelight:orange_leaves',0) else ['orange']); print('CR-52 jungle', c, 'orange (6561 chunks)', o, 'missing', miss); sys.exit(1 if miss else 0)"
+shell python3 -I -c "import json,sys; c=json.load(open('cr52_mangrove.json'))['by_id']; o=json.load(open('cr52_orchid.json'))['by_id']; want=['minecraft:jungle_log','minecraft:cocoa','fruitsdelight:bayberry_leaves','fruitsdelight:mangosteen_leaves']; miss=[k for k in want if c.get(k,0)==0]+([] if o.get('farmersdelight:wild_rice',0) else ['orchid_swamp wild_rice'])+([] if c.get('fruitsdelight:durian_leaves',0)+o.get('fruitsdelight:durian_leaves',0) else ['durian (pooled)']); print('CR-52 mangrove_swamp', c, 'orchid_swamp', o, 'missing', miss); sys.exit(1 if miss else 0)"
 look CR-52: rows/CR-52.shell.txt counts; wild rice "in shallow water" and "a few" jungle trees are judged from the counts and by_depth

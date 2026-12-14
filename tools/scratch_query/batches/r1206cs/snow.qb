@@ -5,7 +5,8 @@
 # Section 2: group B normal world, rows build a 25 x 25 platform at y 140 by the nearest snowy plains (SQ-SRM-20 model,
 # r1205/S1_snow.qb) with Snow! Real Magic's weatherTickSlowness 1 (16 times the snowfall rolls, test speed only).
 # Speeds: perfBot `moveto` speed_bps ratios against a stone or grass lane walked at the same time. Fall damage is read
-# on pigs (perfBot bots take none: ServerPlayer.checkFallDamage is empty, gotchas.md "Bots and fake players").
+# on pigs: perfBot bots are invulnerable. Since the Creative Devtools BotPlayer of 2026-12-14 a bot builds fall distance
+# like a client (gotchas.md "Bots and fake players"), so a dropped bot follows the snow fall-in rule (BR-100: sinks to -59).
 # Snow on the superflat: MID_WINTER while a row runs (Serene Seasons melts open-sky snow outside winter).
 
 @@section 1
@@ -332,7 +333,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @group A
 @commands a bare bot dropped 10 blocks into a 32-layer pile, y read; then it walks (into the side, climbs); pigs (40 health, movement 0, with AI since NoAI mobs do not fall; iron golems take no fall damage) dropped 10 blocks into a 32-layer pile, onto stone, and into a 4-layer pile; health read 4 s after the summons, before the pile's freeze damage starts (140 ticks), the 32-layer pig's y 3 s later
 @pass bot: lands at y -59.0 (3 blocks under the top -56.0) and stays there without input; after the walk it is at the stand height -58.0 or above; pigs: 32-layer pig 40 health (no damage, it climbed to about -58.0), stone pig hurt (about 33), 4-layer pig between the two (sunk half a block: about half the damage)
-@fails bot on top or at -58.0 at once: the fall-in rule (SnowPileMotion.fallingIn); damage on the 32-layer pig: SnowFallDamageMixin; full damage on the 4-layer pig: the fall factor not scaled by the depth sunk
+@fails bot on top or at -58.0 at once: the fall-in rule (SnowPileMotion.fallingIn), or a Creative Devtools jar older than the 2026-12-14 BotPlayer (bots built no fall distance, so fallingIn never saw a fall); damage on the 32-layer pig: SnowFallDamageMixin; full damage on the 4-layer pig: the fall factor not scaled by the depth sunk
 @code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowFallDamageMixin.java
 @reviewed 2026-12-14
 @from BR-100
@@ -351,6 +352,7 @@ sleep 2
 sleep 5
 > clear b100
 > effect clear b100
+# 2026-12-14: the bot builds fall distance like a client (BotPlayer.checkFallDamage -> doCheckFallDamage); it stays invulnerable, so only the y is read
 > tp b100 15451.5 -46 15006.5
 sleep 5
 > cdevtest player b100

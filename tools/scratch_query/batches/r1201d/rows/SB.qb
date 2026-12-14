@@ -651,11 +651,14 @@ capture SH nearest minecraft:swamp_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > tp qa {SH1+50} 110 {SH3}
 sleep 40
 > kill @e[type=minecraft:marker,tag=bx]
-# r1213b: spreadplayers stood the grid on the mangrove canopy (15 blocks above the hut in r1212w5); a swamp hut stands on stilts at sea level, and /locate gives no y (`~`), so the grid starts at y 60 (heights 60 to 74)
+# r1213b: spreadplayers stood the grid on the mangrove canopy (15 blocks above the hut in r1212w5); a swamp hut stands on stilts at sea level, and /locate gives no y (`~`), so the grid starts at y 60
+# 2026-12-14 (r1213b1 FAIL): the hut at -2013 1140 stood on raised ground, piece box y 79 to 85, above the old grid (60 to 74); a +16 layer takes the grid to y 90,
+# and a direct read at the located x z (inside the 7 x 9 piece box from the chunk corner in every rotation) covers y 64 to 90 in steps of 2
 > summon minecraft:marker {SH1-16} 60 {SH3-16} {Tags:["bx"]}
 > execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~2 ~ {Tags:["bx"]}
 > execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~4 ~ {Tags:["bx"]}
 > execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~8 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~16 ~ {Tags:["bx"]}
 > execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~4 ~ ~ {Tags:["bx"]}
 > execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~8 ~ ~ {Tags:["bx"]}
 > execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~16 ~ ~ {Tags:["bx"]}
@@ -664,9 +667,29 @@ sleep 40
 > execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~16 {Tags:["bx"]}
 > execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
 sleep 3
+> cwgspawnbox {SH1} 64 {SH3}
+> cwgspawnbox {SH1} 66 {SH3}
+> cwgspawnbox {SH1} 68 {SH3}
+> cwgspawnbox {SH1} 70 {SH3}
+> cwgspawnbox {SH1} 72 {SH3}
+> cwgspawnbox {SH1} 74 {SH3}
+> cwgspawnbox {SH1} 76 {SH3}
+> cwgspawnbox {SH1} 78 {SH3}
+> cwgspawnbox {SH1} 80 {SH3}
+> cwgspawnbox {SH1} 82 {SH3}
+> cwgspawnbox {SH1} 84 {SH3}
+> cwgspawnbox {SH1} 86 {SH3}
+> cwgspawnbox {SH1} 88 {SH3}
+> cwgspawnbox {SH1} 90 {SH3}
+sleep 2
 > cdevtest natspawn {SH1+0} {SH3+0} monster calls=20000
 waitlog \[cdevtest\] verb=natspawn done= 600
 > execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~ creature
+> cwgspawnbox {SH1} 66 {SH3} creature
+> cwgspawnbox {SH1} 72 {SH3} creature
+> cwgspawnbox {SH1} 78 {SH3} creature
+> cwgspawnbox {SH1} 82 {SH3} creature
+> cwgspawnbox {SH1} 86 {SH3} creature
 sleep 3
 > forceload remove {SH1-32} {SH3-32} {SH1+40} {SH3+40}
 > locate structure terralith:underground/witch_hut
