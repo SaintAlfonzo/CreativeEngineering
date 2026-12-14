@@ -76,7 +76,9 @@ field holds its ids.
 3. Writeups and test lists: insulated and pylon tiers (blockrunner.md), villager helmets and corpse rise (cold sweat
    writeups), huge mushroom rate (R4).
 4. `SQ-INV-02` still prints the `hanging_sign_rose` line (R1 drops the row, not the entry); rewrite or retire the check.
+   Open 2026-12-14: not a doc-only change (the check itself must change); fixer item, rewrite or retire `SQ-INV-02`.
 5. Triage the other stored FAIL verdicts (89 ids had FAIL as newest on 2026-12-13): rerun, retire or row them.
+   Still open 2026-12-14 (not done by the doc pass).
 6. Changelog: one bullet for the plan (`changelog_lint.py`).
 
 ## Running changes
@@ -87,3 +89,5 @@ field holds its ids.
 - 2026-12-14: step 3 code written (R5 tiers, mob climb toggle, Lava Walker floor; new test BR-109); `blockrunner #36` waits on D2, `#33` cause open.
 - 2026-12-14: step 4 code written (`wild-crops #20`, `mob-spawns #1`, `biomes #23`, `hearth-and-harvest #21`); test faults to the fixer; D3, D4 added; `locate #7` needs a live End probe.
 - 2026-12-14: steps 3 and 4 installed (3b4b9b07b, cb650c421). Step 2 code written (R2 `temperature #118`, R3 `#114` with CMP-54/55 rewritten, water-mob acclimation `#110`, D5); `#41` cause is Cold Sweat's redstone-switched Hearth (D6, test fault); CSW-36 a starter-kit race (row fault); `#115`, `creative-compat-publish #61`, `mod-integration #127`, `#23` need no code (Q0 PASS or row fixed); `creative-compat-publish #62` cause open (torch ice at 4, state read added).
+- 2026-12-14: step 2 installed (2f828ff49). Wave 1 rerun judged (r1213b1, PASS 25, FAIL 14). Round 2a: SQ-BRA-03 tiers for 16 Frostbitten Backport and Cold Sweat blocks (`surface_tags.js`); test faults SQ-IP-33 read timing, SQ-RPI-110 starter kit strips effects, BR-100 perfBot fall distance; SQ-SRM-13 premise wrong (snowy taiga is frozen), row moves to a seasonal cold biome. Round 2b (worldgen, perfBot fall distance) started.
+- 2026-12-14: step 5 cleanup (doc pass, run state r1213b0 to b5; wave 4 r1213b6 and the client wave still pending): rows set from the newest verdicts (S+ and Complete: steps 1 and 3 rows, `temperature #115`, `#110`, `#41`, `mod-integration #127`, `#194`, `creative-compat-publish #61`, `#62`, `wild-crops #20`, `#21`, `hearth-and-harvest #21`; Testing with S+ and a client or play tier open: `temperature #118`, `#114`, `mod-integration #23`, `corpses #5`, `locate #7`, `item-physics #27`, `blockrunner #38`; Bug: `blockrunner #33` (BR-100), `wild-crops #19` (D3), `fungi-delight-port #3` (D4, D7), `worldgen/biomes #9` (SQ-WGE-04b), `biomes #23` (CWG-13), `mod-integration #163` (SRM-40); `biomes #26` waits for the FBB-41 rerun). `potion-buckets #6` closed, `stack-sizes #3` stays dropped (R1). Writeups: blockrunner.md 3.12, cold_sweat.md CSW-04, -40, -55, -56, -67, creative_compat.md CMP-54, fungi_delight.md, creative_worldgen.md, frostbitten_backport.md, ocean_delight.md DA-11, creative_magic.md and creative_equipment.md mixin counts. Changelog family Test Fixes. Item 4 (`SQ-INV-02`) and item 5 (triage of the 89 stored FAIL ids) stay open.
