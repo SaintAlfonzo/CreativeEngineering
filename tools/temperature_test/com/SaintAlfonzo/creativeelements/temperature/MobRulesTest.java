@@ -16,9 +16,10 @@ import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
  * against the shipped defaults. Run by tools/test_temperature.sh (argument: the mob table CSV). Test ids: CSW-H15
  * ranges, readings and the animal pull, H16 animals, water mobs, villagers, pets, H17 undead, H18 Nether families and
  * flesh, H19 slimes, magma cubes, creepers, bugs, H20 spawn acclimation and leather, H21 the mob table, H36 frozen kind,
- * creepers, level effects, cooling clothing, H37 the reading interval (rows temperature #76, #78, #79, #82, #83), H52
- * comfortable spans and body cue levels (CS-144), H53 warm bugs and the depth-acclimated cave centipede (CS-185,
- * row temperature #103), H54 magic humanoid Divine robes and the sun hat pool (CS-150, CS-186; rows #80, #79).
+ * creepers, level effects, cooling clothing, H37 the reading interval (rows temperature #76, #78, #79, #82, #83), H54
+ * magic humanoid Divine robes and the sun hat pool (CS-150, CS-186; rows #80, #79), H56 the flesh and heat scales and
+ * their cues (CS-201; rows #76, #78; replaces H52), H57 the warm bug scale and the depth-acclimated cave centipede
+ * (CS-202, CS-144; row #103; replaces H53).
  */
 public final class MobRulesTest {
 
@@ -197,23 +198,26 @@ public final class MobRulesTest {
 		eq("fire: cold 1 heart / 10 s at 2x each -> 4 every 100", true, o.damage == 4 && o.damageEvery == 100 && o.cold);
 		o = out(Kind.FIRE, Range.HOT, false, Level.FREEZING);
 		eq("fire: freezing 1 heart / 5 s at 2x each -> 4 every 50", true, o.damage == 4 && o.damageEvery == 50);
-		o = out(Kind.HEAT, Range.HOT, false, Level.BURNING);
-		eq("heat: burning 1.5x -> 3 every 133, heat", true, o.damage == 3 && o.damageEvery == 133 && !o.cold);
+		// heat and flesh since CS-201: the 2.8 steps at the scale level (H56)
+		eq("heat: burning fine (CS-201)", false, out(Kind.HEAT, Range.HOT, false, Level.BURNING).any());
 		eq("heat: hot fine", false, out(Kind.HEAT, Range.HOT, false, Level.HOT).any());
-		eq("heat: warm fine", false, out(Kind.HEAT, Range.HOT, false, Level.WARM).any());
+		o = out(Kind.HEAT, Range.HOT, false, Level.WARM);
+		eq("heat: warm (chilly) slowed", true, o.slow == 0 && o.weak == -1);
 		o = out(Kind.HEAT, Range.HOT, false, Level.COMFORTABLE);
-		eq("heat: comfortable slowed", true, o.slow == 0 && o.weak == -1);
-		o = out(Kind.HEAT, Range.HOT, false, Level.CHILLY);
-		eq("heat: chilly slowed and weak", true, o.slow == 0 && o.weak == 0);
-		o = out(Kind.HEAT, Range.HOT, false, Level.COLD);
-		eq("heat: cold very slow and weak, no damage", true, o.slow == 2 && o.weak == 0 && o.damageEvery == 0);
-		o = out(Kind.HEAT, Range.HOT, false, Level.FREEZING);
-		eq("heat: freezing 3 every 133, frost", true, o.damage == 3 && o.damageEvery == 133 && o.cold);
+		eq("heat: comfortable (cold) slowed and weak", true, o.slow == 0 && o.weak == 0 && o.damageEvery == 0);
+		for (Level l : new Level[] {Level.CHILLY, Level.COLD, Level.FREEZING}) {
+			o = out(Kind.HEAT, Range.HOT, false, l);
+			eq("heat: " + l.id() + " (freezing) very slow, weak, 3 every 133 frost", true,
+					o.slow == 2 && o.weak == 0 && o.damage == 3 && o.damageEvery == 133 && o.cold);
+		}
 		eq("flesh: burning heat does nothing", false, out(Kind.FLESH, Range.WARM, false, Level.BURNING).any());
+		eq("flesh: hot does nothing", false, out(Kind.FLESH, Range.WARM, false, Level.HOT).any());
 		o = out(Kind.FLESH, Range.WARM, false, Level.COMFORTABLE);
-		eq("flesh: comfortable slow and weak", true, o.slow == 0 && o.weak == 0);
+		eq("flesh: comfortable (chilly) slow and weak", true, o.slow == 0 && o.weak == 0);
+		o = out(Kind.FLESH, Range.WARM, false, Level.CHILLY);
+		eq("flesh: chilly (cold) Slowness II, Weakness I", true, o.slow == 1 && o.weak == 0 && o.damageEvery == 0);
 		o = out(Kind.FLESH, Range.WARM, false, Level.COLD);
-		eq("flesh: growing (cold Slowness III, Weakness II)", true, o.slow == 2 && o.weak == 1 && o.damageEvery == 0);
+		eq("flesh: cold (freezing) Slowness III, Weakness II, frost", true, o.slow == 2 && o.weak == 1 && o.damageEvery == 133 && o.cold);
 		o = out(Kind.FLESH, Range.WARM, false, Level.FREEZING);
 		eq("flesh: freezing frost damage", true, o.damageEvery == 133 && o.cold);
 	}
@@ -235,15 +239,17 @@ public final class MobRulesTest {
 		eq("freezing magma cube (size 2) hurt", true, o.damageEvery > 0 && o.cold);
 		o = MobRules.outcome(pr(Kind.MAGMA_CUBE, Range.HOT, false), Level.FREEZING, false, 1, M);
 		eq("the smallest is not", 0, o.damageEvery);
-		o = out(Kind.BUG, Range.TEMPERATE, false, Level.CHILLY);
-		eq("bug chilly: Slowness I, Weakness I", true, o.slow == 0 && o.weak == 0);
-		o = out(Kind.BUG, Range.TEMPERATE, false, Level.COLD);
-		eq("bug cold: Slowness III, Weakness II", true, o.slow == 2 && o.weak == 1);
-		o = out(Kind.BUG, Range.TEMPERATE, false, Level.FREEZING);
-		eq("bug freezing: barely move or bite", true, o.slow >= 4 && o.weak >= 3);
-		o = out(Kind.BUG, Range.TEMPERATE, false, Level.BURNING);
-		eq("bug burning: Slowness I", true, o.slow == 0 && o.weak == -1);
-		eq("bug hot: nothing", false, out(Kind.BUG, Range.TEMPERATE, false, Level.HOT).any());
+		// the 2.8 bug table: the depth-acclimated cave centipede only since CS-202 (warm bugs: H57)
+		Profile centipede = Profile.parse("bug", "temperate", "depth");
+		o = MobRules.outcome(centipede, Level.CHILLY, false, 0, M);
+		eq("centipede chilly: Slowness I, Weakness I", true, o.slow == 0 && o.weak == 0);
+		o = MobRules.outcome(centipede, Level.COLD, false, 0, M);
+		eq("centipede cold: Slowness III, Weakness II", true, o.slow == 2 && o.weak == 1);
+		o = MobRules.outcome(centipede, Level.FREEZING, false, 0, M);
+		eq("centipede freezing: barely move or bite, no damage", true, o.slow >= 4 && o.weak >= 3 && o.damageEvery == 0);
+		o = MobRules.outcome(centipede, Level.BURNING, false, 0, M);
+		eq("centipede burning: Slowness I", true, o.slow == 0 && o.weak == -1);
+		eq("centipede hot: nothing", false, MobRules.outcome(centipede, Level.HOT, false, 0, M).any());
 	}
 
 	// CSW-H20
@@ -428,56 +434,67 @@ public final class MobRulesTest {
 		}
 	}
 
-	// CSW-H52 comfortable spans (CS-144): fire burning and hot, heat hot and warm, flesh warm; cues follow the span
+	// CSW-H56 flesh and heat scales (CS-201): flesh one level warmer, heat comfortable at hot and burning; cues follow
 	static void comfortSpans() {
 		Profile fire = pr(Kind.FIRE, Range.HOT, false), heat = pr(Kind.HEAT, Range.HOT, false), flesh = pr(Kind.FLESH, Range.WARM, false);
-		eq("fire at burning: in span", 0, MobRules.comfortOff(fire, Level.BURNING, M));
-		eq("fire at hot: in span", 0, MobRules.comfortOff(fire, Level.HOT, M));
-		eq("fire at warm: 1 colder", -1, MobRules.comfortOff(fire, Level.WARM, M));
-		eq("heat at warm: in span", 0, MobRules.comfortOff(heat, Level.WARM, M));
-		eq("heat at hot: in span", 0, MobRules.comfortOff(heat, Level.HOT, M));
-		eq("heat at burning: 1 hotter", 1, MobRules.comfortOff(heat, Level.BURNING, M));
-		eq("heat at comfortable: 1 colder", -1, MobRules.comfortOff(heat, Level.COMFORTABLE, M));
-		eq("flesh at warm: in span", 0, MobRules.comfortOff(flesh, Level.WARM, M));
-		eq("flesh at chilly: 2 colder", -2, MobRules.comfortOff(flesh, Level.CHILLY, M));
-		eq("fire at hot: no outcome", false, out(Kind.FIRE, Range.HOT, false, Level.HOT).any());
-		eq("fire at burning: no outcome", false, out(Kind.FIRE, Range.HOT, false, Level.BURNING).any());
-		eq("heat at warm and hot: no outcome", false, out(Kind.HEAT, Range.HOT, false, Level.WARM).any()
-				|| out(Kind.HEAT, Range.HOT, false, Level.HOT).any());
+		Level[] world = Level.values();
+		Level[] fleshWant = {Level.FREEZING, Level.FREEZING, Level.COLD, Level.CHILLY, Level.COMFORTABLE, Level.WARM, Level.HOT};
+		Level[] heatWant = {Level.FREEZING, Level.FREEZING, Level.FREEZING, Level.COLD, Level.CHILLY, Level.COMFORTABLE, Level.COMFORTABLE};
+		for (Level l : world) {
+			eq("flesh scale at " + l.id(), fleshWant[l.ordinal()], MobRules.familyLevel(flesh, l));
+			eq("heat scale at " + l.id(), heatWant[l.ordinal()], MobRules.familyLevel(heat, l));
+			eq("heat cue at " + l.id() + " follows the scale", heatWant[l.ordinal()], MobRules.cueLevel(heat, l, M));
+			eq("flesh interval off at " + l.id(), fleshWant[l.ordinal()].steps(), out(Kind.FLESH, Range.WARM, false, l).off);
+		}
 		eq("flesh at warm: no outcome", false, out(Kind.FLESH, Range.WARM, false, Level.WARM).any());
-		eq("heat cue at hot: comfortable (no sweat)", Level.COMFORTABLE, MobRules.cueLevel(heat, Level.HOT, M));
-		eq("heat cue at burning: warm", Level.WARM, MobRules.cueLevel(heat, Level.BURNING, M));
-		eq("fire cue at warm: chilly", Level.CHILLY, MobRules.cueLevel(fire, Level.WARM, M));
-		eq("villager cue: its effective level", Level.HOT, MobRules.cueLevel(pr(Kind.VILLAGER, Range.TEMPERATE, false), Level.HOT, M));
+		eq("heat at hot and burning: no outcome", false, out(Kind.HEAT, Range.HOT, false, Level.HOT).any()
+				|| out(Kind.HEAT, Range.HOT, false, Level.BURNING).any());
+		eq("heat at hot: calm interval", M.intervalCalm, MobRules.nextInterval(out(Kind.HEAT, Range.HOT, false, Level.HOT), false, M));
+		eq("heat at chilly: near interval", M.intervalNear, MobRules.nextInterval(out(Kind.HEAT, Range.HOT, false, Level.CHILLY), false, M));
+		// fire, slimes, magma cubes keep their CS-144 spans for the interval
+		eq("fire at hot: calm interval", M.intervalCalm, MobRules.nextInterval(out(Kind.FIRE, Range.HOT, false, Level.HOT), false, M));
 		eq("fire at comfortable: off -2 reads every 3 s", M.intervalNear,
 				MobRules.nextInterval(out(Kind.FIRE, Range.HOT, false, Level.COMFORTABLE), false, M));
-		eq("fire at hot: calm interval", M.intervalCalm, MobRules.nextInterval(out(Kind.FIRE, Range.HOT, false, Level.HOT), false, M));
+		eq("villager cue: its effective level", Level.HOT, MobRules.cueLevel(pr(Kind.VILLAGER, Range.TEMPERATE, false), Level.HOT, M));
 	}
 
-	// CSW-H53 warm bugs (CS-185): each cold step one level sooner, frost damage at freezing; the centipede keeps the 2.8 table
+	// CSW-H57 warm bugs (CS-202): own point scale, Slowness I chilly, Slowness II and Weakness I cold and below, no heat
+	// effects, no frost damage, no cues, no spawns below chilly; the cave centipede exempt (CS-144)
 	static void warmBugs() {
-		Outcome o = out(Kind.BUG, Range.WARM, false, Level.WARM);
-		eq("warm bug at warm: nothing", false, o.any());
-		eq("warm bug at hot: nothing", false, out(Kind.BUG, Range.WARM, false, Level.HOT).any());
-		o = out(Kind.BUG, Range.WARM, false, Level.BURNING);
-		eq("warm bug at burning: Slowness I", true, o.slow == 0 && o.weak == -1 && o.damageEvery == 0);
-		o = out(Kind.BUG, Range.WARM, false, Level.COMFORTABLE);
-		eq("warm bug at comfortable: Slowness I, Weakness I", true, o.slow == 0 && o.weak == 0);
-		o = out(Kind.BUG, Range.WARM, false, Level.CHILLY);
-		eq("warm bug at chilly: Slowness III, Weakness II", true, o.slow == 2 && o.weak == 1);
-		o = out(Kind.BUG, Range.WARM, false, Level.COLD);
-		eq("warm bug at cold: barely move or bite, no damage", true, o.slow >= 4 && o.weak >= 3 && o.damageEvery == 0);
-		o = out(Kind.BUG, Range.WARM, false, Level.FREEZING);
-		eq("warm bug at freezing: barely move, frost damage", true, o.slow >= 4 && o.damageEvery > 0 && o.cold);
-		o = out(Kind.BUG, Range.TEMPERATE, false, Level.FREEZING);
-		eq("temperate bug (centipede) at freezing: no damage", 0, o.damageEvery);
+		Profile bug = pr(Kind.BUG, Range.WARM, false);
+		double cC = TempScale.comfortableCenter(P), hC = TempScale.center(Level.HOT, P), chC = TempScale.center(Level.CHILLY, P);
+		double coldLow = TempScale.lowEdge(Level.COLD, P);
+		eq("bug: comfortable's middle is comfortable", Level.COMFORTABLE, MobRules.bugLevel(bug, cC, P));
+		eq("bug: just under hot's middle comfortable", Level.COMFORTABLE, MobRules.bugLevel(bug, hC - 0.01, P));
+		eq("bug: hot's middle starts warm", Level.WARM, MobRules.bugLevel(bug, hC, P));
+		eq("bug: top of burning is burning", Level.BURNING, MobRules.bugLevel(bug, TempParams.MAX, P));
+		eq("bug: low burning (92) still hot", Level.HOT, MobRules.bugLevel(bug, 92, P));
+		eq("bug: just under comfortable's middle chilly", Level.CHILLY, MobRules.bugLevel(bug, cC - 0.01, P));
+		eq("bug: chilly's middle chilly", Level.CHILLY, MobRules.bugLevel(bug, chC, P));
+		eq("bug: under chilly's middle cold", Level.COLD, MobRules.bugLevel(bug, chC - 0.01, P));
+		eq("bug: cold's low edge cold", Level.COLD, MobRules.bugLevel(bug, coldLow, P));
+		eq("bug: under cold freezing", Level.FREEZING, MobRules.bugLevel(bug, coldLow - 0.01, P));
+		Outcome o = MobRules.outcome(bug, Level.CHILLY, false, 0, M);
+		eq("warm bug chilly: Slowness I only", true, o.slow == 0 && o.weak == -1);
+		for (Level l : new Level[] {Level.COLD, Level.FREEZING}) {
+			o = MobRules.outcome(bug, l, false, 0, M);
+			eq("warm bug " + l.id() + ": Slowness II, Weakness I, no damage", true, o.slow == 1 && o.weak == 0 && o.damageEvery == 0);
+		}
+		for (Level l : new Level[] {Level.COMFORTABLE, Level.WARM, Level.HOT, Level.BURNING}) {
+			eq("warm bug " + l.id() + ": nothing", false, MobRules.outcome(bug, l, false, 0, M).any());
+			eq("warm bug " + l.id() + ": no cue", Level.COMFORTABLE, MobRules.cueLevel(bug, l, M));
+		}
+		eq("warm bug freezing: no cue", Level.COMFORTABLE, MobRules.cueLevel(bug, Level.FREEZING, M));
+		eq("warm bug spawns at chilly", true, MobRules.bugSpawns(bug, Level.CHILLY));
+		eq("warm bug does not spawn at cold", false, MobRules.bugSpawns(bug, Level.COLD));
 		Profile centipede = Profile.parse("bug", "temperate", "depth");
+		eq("centipede spawns at freezing (exempt)", true, MobRules.bugSpawns(centipede, Level.FREEZING));
+		eq("not a bug: spawns", true, MobRules.bugSpawns(pr(Kind.ANIMAL, Range.TEMPERATE, false), Level.FREEZING));
 		eq("size depth parses as depth-acclimated", true, centipede.depthAcclimated() && !centipede.small());
 		near("centipede reads the depth value", 20, MobRules.reading(centipede, 20, 0, 0, 50, true));
-		near("warm bug reads the surface base", 50, MobRules.reading(pr(Kind.BUG, Range.WARM, false), 20, 0, 0, 50, true));
-		double c = TempScale.comfortableCenter(P);
-		near("depth shift: first reading made comfortable", 20 - c, MobRules.depthShift(20, 100, P));
-		near("depth shift capped", -M.depthAcclimation, MobRules.depthShift(c - 200, M.depthAcclimation, P));
+		near("warm bug reads the surface base", 50, MobRules.reading(bug, 20, 0, 0, 50, true));
+		near("depth shift: first reading made comfortable", 20 - cC, MobRules.depthShift(20, 100, P));
+		near("depth shift capped", -M.depthAcclimation, MobRules.depthShift(cC - 200, M.depthAcclimation, P));
 		eq("centipede at its spawn reading: comfortable", Level.COMFORTABLE,
 				TempScale.levelOf(MobRules.felt(20, MobRules.depthShift(20, M.depthAcclimation, P), 0, M, P), P));
 	}

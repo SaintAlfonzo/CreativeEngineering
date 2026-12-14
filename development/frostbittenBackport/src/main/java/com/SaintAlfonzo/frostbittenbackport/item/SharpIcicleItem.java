@@ -16,8 +16,8 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The sharp icicle a Frostbitten sometimes holds (not in 26.4):
  * hits like a stone or copper knife (+1.5 attack damage, -2.0 attack speed), 4 uses. A hit by a Frostbitten never
- * wears it; one dropped and used by a player breaks after 4 hits. Registered only without Immersive Weathering
- * (FBRegistry.SHARP_ICICLE_ON, CS-168), so no inventory conversion is needed.
+ * wears it; one dropped and used by a player breaks after 4 hits. Always registered: Frostbitten Backport has no
+ * icicle selection of its own (CS-204); a pack that uses another icicle hides and swaps this one itself.
  */
 public class SharpIcicleItem extends Item {
 	private final Multimap<Attribute, AttributeModifier> modifiers;

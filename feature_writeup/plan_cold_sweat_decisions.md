@@ -23,38 +23,7 @@ CS-190 to CS-193 (lane E defaults) answered 2026-12-13: rulings in plan section 
 
 CS-196 to CS-200 answered 2026-12-13: rulings in plan section 11.16.
 
-## Open (orchestration 2026-12-13, lane A fifth agent; built with the safe default)
-
-- Open item CS-201, comfortable spans and cues (`temperature #76`, `#78`, CS-144): the fire, heat and flesh tables of
-  plan 2.8 already left those mobs untouched at their ruled spans (fire burning and hot, heat hot and warm, flesh
-  warm), so the spans now set only the reading interval and the body cues: a mob's breath and sweat show its level
-  outside its own span (a piglin at hot no longer sweats; animals, villagers and the other level-effect kinds show
-  their effective level). Flesh mobs still take no harm from heat (2.8: burn in fire, not from burning heat).
-  Options: a) as built; b) flesh mobs slowed at hot or burning (outside their warm span); c) cues by the raw felt
-  level as before.
-- Open item CS-202, warm bugs (`temperature #103`, CS-185): "warm with harsher cold penalties" built as the 2.8 bug
-  table counted from warm: comfortable Slowness I and Weakness I, chilly Slowness III and Weakness II, cold barely
-  move or bite, freezing the same plus frost damage (1 heart every 10 s); burning Slowness I, warm and hot nothing.
-  The cave centipede (head, body, tail) keeps the temperate table and spawns acclimated to its depth reading (cap 45
-  points, `[temperature.mobs] depthAcclimation`; table size "depth"). The firefly has no entity in Supplementaries
-  2.4.20, so its row waits for one (`temperature #116`). Options: a) as built; b) no frost damage; c) other steps.
-- Open item CS-203, upgraded robes (`temperature #80`, CS-150): "some magic humanoids may spawn with the upgraded
-  robes" built as evokers, illusioners and witches rolling each robe piece as clerics do: Divine 5% a piece, the
-  chestplate 0.5%, dyed the robe's color, worn defense still offset to vanilla. Options: a) as built; b) other mobs
-  or chances.
-- Open item CS-204, sharp icicle off in the pack (`temperature #85`, CS-168): "disable when loaded" built as the sharp
-  icicle being registered only when Immersive Weathering is not loaded (Forge registers items before configs load,
-  so a config key cannot gate it); the inventory conversion is removed; a saved stack is remapped to the Immersive
-  Weathering icicle by Creative Compat's swap list (merges remap ids that are no longer registered). Options: a) as
-  built; b) a startup config file read before registration instead of the mod check.
-- Open item CS-205, broken thin ice (`biomes #26`, CS-153): "at least 2 water source neighbors on its sides" built
-  as Creative Compat's IwThinIceBreakMixin: when Immersive Weathering's thin ice would become a water source (mined,
-  cracked through by a fall or by walking, melted by light), it stays water only with 2 or more of its 4 side
-  neighbors being water sources that are not thin ice (open water or waterlogged blocks); otherwise it becomes air.
-  Thin ice neighbors do not count, though they report water, so a broken crevasse lid or the middle of an iced-over
-  pond leaves a hole (open water beside it still flows in). Options: a) as built; b) thin ice neighbors count too
-  (an iced-over pond refills, a broken lid beside other lid blocks drops water into the crevasse); c) melting by
-  light always leaves water, only breaking follows the rule.
+CS-201 to CS-205 answered 2026-12-13: rulings in plan section 11.17.
 
 ## Open (orchestration 2026-12-13, lane A sixth agent: precipitation; built with the safe default)
 
@@ -77,3 +46,22 @@ CS-196 to CS-200 answered 2026-12-13: rulings in plan section 11.16.
   temperature for its snow and snow-line columns (a note at the top says so); whether anything falls and the season
   types are current. Options: a) leave it (the in-game rule is tested by CSW-H55); b) rewrite tools/gen_weather_table.py
   to the CS-197 rule.
+
+## Open (orchestration 2026-12-13, lane A seventh agent; built with the safe default)
+
+- Open item CS-211, flesh and heat effects (`temperature #76`, `#78`, CS-201): "follow these scales fully" built as the
+  2.8 Slowness, Weakness and frost damage steps applied at the scale level (heat: chilly Slowness I, cold Slowness I
+  and Weakness I, freezing Slowness III, Weakness I and frost damage 1.5x; flesh: chilly Slowness I and Weakness I,
+  cold Slowness II and Weakness I, freezing Slowness III, Weakness II and frost damage 1.5x); the player level effect
+  (speed, attack speed and damage modifiers) is not added on top, and a flesh mob at warm or hot gets nothing (2.8:
+  heat never hurts it). Options: a) as built; b) the player level effect at the scale level instead of the 2.8 steps;
+  c) both.
+- Open item CS-212, warm bug heat and spawns (`temperature #103`, CS-202): the felt heat above hot's middle rises in a
+  straight line from comfortable's top edge (60) at hot's middle (82.5) to 100 at 100, so a bug feels warm from 82.5,
+  hot from about 90.9 and burning from about 99.4; that level gives no effect (burning no slowness, no heat damage).
+  "No spawns below chilly" built as natural spawns denied when the bug would feel cold or freezing (felt under chilly's
+  middle, 32.5), read at the spawn spot; chunk generation, spawners and eggs not checked. Options: a) as built; b) the
+  hot side gives the player level effect (warm, hot, burning); c) spawns denied only below chilly's low edge (25).
+- Open item CS-213, snow gap filler (`mod-integration #128`, CS-170): "the first layer renders as 2" built for every
+  layer count: any snow on a dirt path or farmland (or a modded subclass) draws one extra layer below it reaching into
+  the path's missing pixel, so 4 layers also sit flush. Options: a) as built; b) only a single layer gets the filler.

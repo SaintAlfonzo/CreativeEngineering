@@ -186,6 +186,7 @@ public class CreativeElements {
 		// families, slimes, creepers, bugs; mixins MobJumpMixin, CreeperKnockbackMixin, SkeletonAimMixin.
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onLivingTick);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onBaby);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.MobTemperature::onCheckSpawn);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.UndeadClothes::onJoin);
 		// dressing waits for the level tick: a join during chunk promotion must not read the world (temperature #113)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.UndeadClothes::onLevelTick);

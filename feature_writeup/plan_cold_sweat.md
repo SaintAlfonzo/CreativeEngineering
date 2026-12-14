@@ -1433,6 +1433,34 @@ The owner left every item at its default in the decisions prompt, so each is a r
 - Ruling CS-200 (`temperature #74`): a slime-green drip for slime blocks, one more palette swap with the vanilla slime
   block texture as palette; the rest as built.
 
+### 11.17 Readings CS-201 to CS-205 (owner, 2026-12-13)
+
+- Ruling CS-201 (`temperature #76`, `#78`): the older notes for flesh and heat mobs stand (2.8, 11.4) and the lane A5
+  reading (spans driving only cues and the interval) is dropped. Flesh mobs (Biomancy flesh blobs, Flesh That Hates)
+  sit one level warmer than a player: comfortable in warm, warm in hot, hot in burning, burn in lava or fire, chilly in
+  comfortable, freezing in cold. Piglins and the other Nether heat mobs: comfortable at burning and hot, chilly at warm,
+  cold at comfortable, freezing below. World: the flesh-heap biome (`biomesoplenty:visceral_heap`, Creative Elements
+  `netherWarmBiomes`, 67.5) reads warm, the rest of the Nether hot (82.5); already so. Built (lane A7): both kinds act
+  at that scale level in effects and cues (`MobRules.familyLevel`), the 2.8 steps moved onto it: heat chilly slowed,
+  cold slowed and weak, freezing very slow, weak and frost damage (1.5x), no heat damage at burning; flesh chilly
+  Slowness I and Weakness I, cold Slowness II and Weakness I, freezing Slowness III, Weakness II and frost damage,
+  nothing from heat (reading CS-211).
+- Ruling CS-202 (`temperature #103`): warm bugs are comfortable from comfortable's middle to hot's middle; from hot's
+  middle their felt heat rises to the top of burning at the top of burning; chilly from comfortable's middle down to
+  chilly's middle, cold from there to the end of cold, freezing beyond. No natural spawns below chilly; no sweat or
+  shiver cues; Slowness I at chilly, Slowness II and Weakness I at cold and below; burning gives no slowness; no frost
+  damage (lane A5's table and its frost damage replaced). The cave centipede stays exempt (temperate, the 2.8 bug table,
+  acclimated to its depth at spawn). Built (lane A7): `MobRules.bugLevel`, `bugSpawns`, the spawn check
+  `MobTemperature.onCheckSpawn` (reading CS-212).
+- Ruling CS-203 (`temperature #80`): as built (evokers, illusioners and witches roll Divine robe pieces at the cleric
+  chances, dyed the robe's color).
+- Ruling CS-204 (`temperature #85`): no icicle logic in Frostbitten Backport: it always registers its sharp icicle;
+  icicle selection is pack behavior. Built (lane A7): the Immersive Weathering check, the IW fallback in `heldIcicle` and
+  the inventory conversion are gone from the mod (its `icicleItem` key stays: the pack config names the IW icicle); the
+  pack hides the sharp icicle in JEI again (removed_items.js), Creative Common's swap list merge rewrites stacks in the
+  world and Creative Compat's `SharpIcicleSwap` turns one reaching a player's inventory into the pack icicle.
+- Ruling CS-205 (`biomes #26`): as built (broken thin ice stays water only beside 2 water sources that are not thin ice).
+
 ## 12. Build order for sections 9 to 11 (agent, 2026-12-11)
 
 Rows for the section 10 and 11 rulings written 2026-12-11 (orchestration lane A, unattended, EX-1 to EX-5 apply).
@@ -1591,3 +1619,13 @@ Slime drips (`#74`, CS-200); the soul fire overlay is off the license checklist 
 CSW-H55; live CSW-21, -81, -230, -231 updated, CSW-237 to CSW-239 added, CSW-233 user check updated. Creative Calendar
 and Creative Elements installed (restart). Left: weather_by_biome.md still models the Serene Seasons temperature for its
 snow columns (CS-210); the Serene Seasons melt mixins stay in Calendar.
+
+Progress 2026-12-13 (orchestration_2026-12-13 lane A, seventh agent): CS-201 to CS-205 answered (11.17). Flesh and
+heat mobs act at their scale level in effects and cues (`temperature #76`, `#78`, CS-201; reading CS-211); warm bugs
+on their own point scale with no spawns below chilly, no cues and no frost damage (`#103`, CS-202; reading CS-212);
+Frostbitten Backport always registers the sharp icicle and the pack hides and swaps it (`#85`, CS-204). Snow survives
+on farmland and the snow on a path or farmland is drawn with a filler layer down into the 1/16 gap
+(`mod-integration #128`, CS-170; reading CS-213). Headless CSW-H56, CSW-H57 (replace H52, H53); live CSW-234, CSW-235,
+CSW-97, FBB-21 rewritten, SRM-45 added (user check). Creative Elements, Frostbitten Backport and Creative Compat
+installed (restart). Left: `mod-integration #162` (CS-159, rare ice in the pack's ice features) and `#163` (CS-161,
+CS-162 deltas: stairs to 4 layers, slab walk-through, top slabs, salt 2 layers, drops) are code still owed.

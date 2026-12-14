@@ -421,7 +421,8 @@ global.removedItems.push(
 // Placed ones keep working. Recipe removed in server_scripts/other/flowers.js.
 Object.keys(i).filter(k => k.indexOf('floral_large_') === 0).forEach(k => global.removedItems.push(i[k]))
 
-// Frostbitten Backport's sharp icicle is not registered beside Immersive Weathering (CS-168, row temperature #85);
-// saved stacks are remapped to the pack icicle by Creative Compat swaps/sharp_icicle.json.
+// Frostbitten Backport's sharp icicle: always registered (CS-204); the pack hides it and swaps it into the pack icicle,
+// Immersive Weathering's (CS-82, CS-89, row temperature #85; Creative Compat swaps/sharp_icicle.json and SharpIcicleSwap).
+global.removedItems.push(i.sharp_icicle)
 
 console.log(`[jeiRemove] ${global.removedItems.length} removed items registered (pack list added)`)

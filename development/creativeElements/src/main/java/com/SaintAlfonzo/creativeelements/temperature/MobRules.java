@@ -11,10 +11,11 @@ import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
  *
  * Each mob has a {@link Kind} and a {@link Range} (feature_writeup/cold_sweat/mob_temperature.csv). "+n" is how many
  * levels the mob is outside its comfortable range: its felt level minus the range shift. Animals feel 1 level less
- * (the pull toward the middle). The fire, heat, flesh, slime, magma cube and creeper tables are by level as written in
- * 2.8 and ignore the range; their comfortable spans (CS-144) are fire burning and hot, heat hot and warm, flesh warm,
- * slime comfortable, magma cube hot ({@link #comfortOff}). Bugs (CS-144, CS-185) follow their range: warm for every
- * bug but the cave centipede, which stays temperate and spawns acclimated to its depth ({@link Profile#depthAcclimated}).
+ * (the pull toward the middle). The fire, slime, magma cube and creeper tables are by level as written in 2.8 and
+ * ignore the range. Flesh and heat mobs act at their scale level (CS-201, {@link #familyLevel}): flesh one level
+ * warmer (comfortable in a warm world), heat comfortable at hot and burning and two levels colder below. Warm bugs read
+ * their own point scale (CS-202, {@link #bugLevel}); the cave centipede stays temperate on the 2.8 bug table and spawns
+ * acclimated to its depth ({@link Profile#depthAcclimated}).
  */
 public final class MobRules {
 
@@ -152,16 +153,27 @@ public final class MobRules {
 	}
 
 	/**
-	 * Signed levels outside the kind's comfortable span (CS-144): fire burning and hot, heat hot and warm, flesh warm,
-	 * slime comfortable, magma cube hot; every other kind its range ({@link #outside}). Drives the reading interval and
-	 * the body cues.
+	 * The level a flesh or heat mob acts at (CS-201), from its felt level and range (flesh warm, heat
+	 * hot). Flesh: one level warmer than a player (comfortable in a warm world, warm in hot, hot in burning, chilly in
+	 * comfortable, cold in chilly, freezing in cold); fire and lava burn them, heat never does. Heat: comfortable at hot
+	 * and burning, chilly at warm, cold at comfortable, freezing below. Other kinds: the levels outside their range.
+	 */
+	public static Level familyLevel(Profile pr, Level felt) {
+		int off = felt.steps() - pr.range.shift;
+		return ofSteps(pr.kind == Kind.HEAT ? Math.min(0, off) : off);
+	}
+
+	/**
+	 * Signed levels a mob is outside its comfort, for the reading interval (row temperature #83): fire burning and hot,
+	 * slime comfortable, magma cube hot (CS-144); flesh and heat their scale level (CS-201); warm bugs their bug-scale
+	 * level ({@code felt} is already that level, CS-202); every other kind its range ({@link #outside}).
 	 */
 	public static int comfortOff(Profile pr, Level felt, MobParams mp) {
 		int s = felt.steps();
 		return switch (pr.kind) {
 			case FIRE -> Math.min(0, s - 2);
-			case HEAT -> s < 1 ? s - 1 : Math.max(0, s - 2);
-			case FLESH -> s - 1;
+			case HEAT, FLESH -> familyLevel(pr, felt).steps();
+			case BUG -> pr.depthAcclimated ? outside(pr, felt, mp) : s;
 			case SLIME -> s;
 			case MAGMA_CUBE -> s - 2;
 			default -> outside(pr, felt, mp);
@@ -170,11 +182,38 @@ public final class MobRules {
 
 	/**
 	 * The level a mob's body cues show (breath, sweat; row temperature #96): its effective level for level-effect kinds,
-	 * else the levels outside its comfortable span (CS-144), so a heat mob at hot neither sweats nor breathes.
+	 * the scale level for flesh and heat mobs (CS-201: a piglin at hot or burning neither sweats nor breathes, at warm it
+	 * breathes as chilly), none for bugs (CS-202), else the levels outside its comfort ({@link #comfortOff}).
 	 */
 	public static Level cueLevel(Profile pr, Level felt, MobParams mp) {
-		if (pr.immune()) return Level.COMFORTABLE;
+		if (pr.immune() || pr.kind == Kind.BUG) return Level.COMFORTABLE;
+		if (pr.kind == Kind.HEAT || pr.kind == Kind.FLESH) return familyLevel(pr, felt);
 		return pr.kind.levelEffects() ? effective(pr, felt, mp) : ofSteps(comfortOff(pr, felt, mp));
+	}
+
+	/**
+	 * A warm bug's level from its felt value (CS-202; row temperature #103): comfortable from
+	 * comfortable's middle to hot's middle; above that its felt heat rises in a straight line from comfortable's top edge
+	 * at hot's middle to the top of burning at the top of burning; chilly from comfortable's middle down to chilly's middle,
+	 * cold from there to cold's low edge, freezing below. A bug of another range is shifted by whole levels. The cave
+	 * centipede (depth-acclimated) does not use it: its level is the plain one.
+	 */
+	public static Level bugLevel(Profile pr, double felt, TempParams p) {
+		double t = felt - (pr.range.shift - Range.WARM.shift) * p.levelPoints;
+		double midHot = TempScale.center(Level.HOT, p);
+		if (t >= midHot) {
+			double top = TempScale.highEdge(Level.COMFORTABLE, p);
+			return TempScale.levelOf(top + (t - midHot) * (TempParams.MAX - top) / (TempParams.MAX - midHot), p);
+		}
+		if (t >= TempScale.comfortableCenter(p)) return Level.COMFORTABLE;
+		if (t >= TempScale.center(Level.CHILLY, p)) return Level.CHILLY;
+		if (t >= TempScale.lowEdge(Level.COLD, p)) return Level.COLD;
+		return Level.FREEZING;
+	}
+
+	/** Warm bugs do not spawn naturally below chilly on their scale (CS-202); the cave centipede is exempt (CS-144). */
+	public static boolean bugSpawns(Profile pr, Level bugLevel) {
+		return pr.kind != Kind.BUG || pr.depthAcclimated || bugLevel.steps() >= -1;
 	}
 
 	/** Spawn acclimation of a depth-acclimated mob (CS-144): its first reading becomes comfortable's middle, within {@code cap}. */
@@ -266,12 +305,9 @@ public final class MobRules {
 			}
 			case CREEPER -> o.knockback = mp.creeperKnockback[felt.ordinal()];
 			case FIRE -> fire(o, felt, mp);
-			case HEAT -> heat(o, felt, mp);
-			case FLESH -> flesh(o, felt, mp);
-			case BUG -> {
-				bug(o, off, felt);
-				if (off <= -4 && !pet) o.hurt(d, every, true);
-			}
+			case HEAT -> heat(o, familyLevel(pr, felt), mp);
+			case FLESH -> flesh(o, familyLevel(pr, felt), mp);
+			case BUG -> bug(o, pr, felt);
 			case SLIME -> {
 				o.jump = mp.slimeJump[felt.ordinal()];
 				if (felt == Level.HOT) o.split = mp.splitHot;
@@ -306,65 +342,83 @@ public final class MobRules {
 		if (l == Level.FREEZING) o.hurt(mp.damage * m, (int) Math.round(mp.damageTicks / 2.0 / m), true);
 	}
 
-	/** Heat family: hurt burning; fine hot and warm; slowed comfortable; slowed and weak chilly; very slow and weak cold
-	 *  and freezing, hurt freezing; 1.5x as hard and as often (EX-10). */
+	/**
+	 * Heat family at its scale level (CS-201, {@link #familyLevel}; the 2.8 steps kept, the scale moves them): comfortable
+	 * (hot and burning) fine; chilly (warm) slowed; cold (comfortable) slowed and weak; freezing (chilly and colder) very
+	 * slow, weak and frost damage, 1.5x as hard and as often (EX-10). Burning heat no longer hurts them.
+	 */
 	private static void heat(Outcome o, Level l, MobParams mp) {
 		double m = mp.netherMultiplier;
 		switch (l) {
-			case COMFORTABLE -> o.slow(0);
-			case CHILLY -> {
+			case CHILLY -> o.slow(0);
+			case COLD -> {
 				o.slow(0);
 				o.weak(0);
 			}
-			case COLD, FREEZING -> {
+			case FREEZING -> {
 				o.slow(2);
 				o.weak(0);
+				o.hurt(mp.damage * m, (int) Math.round(mp.damageTicks / m), true);
 			}
 			default -> {}
 		}
-		if (l == Level.BURNING) o.hurt(mp.damage * m, (int) Math.round(mp.damageTicks / m), false);
-		if (l == Level.FREEZING) o.hurt(mp.damage * m, (int) Math.round(mp.damageTicks / m), true);
-	}
-
-	/** Flesh mobs: no harm from heat; growing Slowness and Weakness from comfortable down; frost damage freezing. */
-	private static void flesh(Outcome o, Level l, MobParams mp) {
-		double m = mp.netherMultiplier;
-		switch (l) {
-			case COMFORTABLE -> {
-				o.slow(0);
-				o.weak(0);
-			}
-			case CHILLY -> {
-				o.slow(1);
-				o.weak(0);
-			}
-			case COLD, FREEZING -> {
-				o.slow(2);
-				o.weak(1);
-			}
-			default -> {}
-		}
-		if (l == Level.FREEZING) o.hurt(mp.damage * m, (int) Math.round(mp.damageTicks / m), true);
 	}
 
 	/**
-	 * Bugs (#25, CS-144, CS-185), by levels outside their range: 1 colder Slowness I and Weakness I, 2 colder Slowness III
-	 * and Weakness II, 3 or more barely move or bite (4, a warm bug at freezing, adds frost damage in {@link #outcome});
-	 * burning Slowness I; other heat nothing. Warm bugs meet each cold step one level sooner than the temperate table of
-	 * 2.8 (the harsher cold penalties); the temperate cave centipede keeps that table.
+	 * Flesh mobs at their scale level (CS-201, {@link #familyLevel}; 2.8 kept): no harm from heat (fire and lava burn them
+	 * as usual); growing Slowness and Weakness from chilly (a comfortable world) down: chilly Slowness I and Weakness I,
+	 * cold Slowness II and Weakness I, freezing (a cold or freezing world) Slowness III, Weakness II and frost damage.
 	 */
-	private static void bug(Outcome o, int off, Level l) {
-		if (off == -1) {
-			o.slow(0);
-			o.weak(0);
-		} else if (off == -2) {
-			o.slow(2);
-			o.weak(1);
-		} else if (off <= -3) {
-			o.slow(4);
-			o.weak(3);
-		} else if (l == Level.BURNING) {
-			o.slow(0);
+	private static void flesh(Outcome o, Level l, MobParams mp) {
+		double m = mp.netherMultiplier;
+		switch (l) {
+			case CHILLY -> {
+				o.slow(0);
+				o.weak(0);
+			}
+			case COLD -> {
+				o.slow(1);
+				o.weak(0);
+			}
+			case FREEZING -> {
+				o.slow(2);
+				o.weak(1);
+				o.hurt(mp.damage * m, (int) Math.round(mp.damageTicks / m), true);
+			}
+			default -> {}
+		}
+	}
+
+	/**
+	 * Bugs. Warm bugs at their bug-scale level ({@link #bugLevel}, CS-202): chilly Slowness I; cold and freezing Slowness
+	 * II and Weakness I; heat nothing, burning included; no frost damage. The cave centipede (depth-acclimated, CS-144)
+	 * keeps the 2.8 table at its plain level: chilly Slowness I and Weakness I, cold Slowness III and Weakness II,
+	 * freezing barely move or bite, burning Slowness I.
+	 */
+	private static void bug(Outcome o, Profile pr, Level l) {
+		if (!pr.depthAcclimated) {
+			if (l == Level.CHILLY) o.slow(0);
+			if (l == Level.COLD || l == Level.FREEZING) {
+				o.slow(1);
+				o.weak(0);
+			}
+			return;
+		}
+		switch (l) {
+			case CHILLY -> {
+				o.slow(0);
+				o.weak(0);
+			}
+			case COLD -> {
+				o.slow(2);
+				o.weak(1);
+			}
+			case FREEZING -> {
+				o.slow(4);
+				o.weak(3);
+			}
+			case BURNING -> o.slow(0);
+			default -> {}
 		}
 	}
 

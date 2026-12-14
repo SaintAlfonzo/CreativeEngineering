@@ -31,7 +31,7 @@ snow tweak integrate with Immersive Weathering, melting and the other mods that 
 | Upstream and interplay bugs B1 to B7 | 3.3 | 1 blocker, 6 others |
 | Fold-in steps | 4, 4b | part A built 2026-11-25 (steps 1 to 9, 13; config step 10 written as a plan until the first boot); part B (scoops, overlay, WTHIT name, blizzards, salt, look toggle) open |
 | Decisions D1 to D14 | 5, 5b | answered 2026-11-24 (R1 to R19) |
-| Tests SRM-01 to SRM-44 | 8 | drafted; SRM-33 to SRM-38 for the snow rules (plan_cold_sweat.md section 6); SRM-40 to SRM-44 for snowlogged partial blocks (`mod-integration #163`) |
+| Tests SRM-01 to SRM-45 | 8 | drafted; SRM-33 to SRM-38 for the snow rules (plan_cold_sweat.md section 6); SRM-40 to SRM-44 for snowlogged partial blocks (`mod-integration #163`); SRM-45 snow on paths and farmland (`mod-integration #128`) |
 
 - Dependencies: Kiwi 8 (already in `mods/` for Per-Dimension Game Rules), Forge 43.2+. Optional: Jade (not in the pack;
   WTHIT is), Rubidium (in the pack: SRM's two Rubidium renderer mixins apply), Serene Seasons (in the pack: SRM's
@@ -545,6 +545,11 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
 - [ ] **SRM-44 Look (client, CS-161):** fences, a wall and a gate holding 1, 4 and 8 layers and a slab holding 2 and 4
   -> each draws a plain snow layer of that height (vanilla snow texture) around the post or on the slab, no gaps or
   z-fighting; a second client joining sees the same heights. Screenshot each. (`mod-integration #163`)
+- [ ] **SRM-45 Snow on paths and farmland (client, CS-170):** place one snow layer on a dirt path and one on farmland
+  (wet and dry) beside one on grass -> the path and farmland layers sit flush on the block with no 1/16 gap and their
+  top is level with the grass layer's; the same with 4 layers; breaking the snow leaves the path and the farmland
+  (farmland is not trampled to dirt by the snow). A storm (`/weather thunder`, snowy plains) piles snow on farmland too.
+  Screenshot each. (`mod-integration #128`)
 
 ## 9. History
 

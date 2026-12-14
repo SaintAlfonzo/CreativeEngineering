@@ -497,6 +497,23 @@ public final class MobTemperature {
 		return 1;
 	}
 
+	/**
+	 * Forge bus: warm bugs do not spawn naturally below chilly on their scale (CS-202; row temperature #103). Natural
+	 * spawns only (loaded chunks, never chunk generation, which must not read the world); spawners, eggs and the cave
+	 * centipede are exempt.
+	 */
+	public static void onCheckSpawn(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn event) {
+		if (event.getSpawnReason() != net.minecraft.world.entity.MobSpawnType.NATURAL || !on()) return;
+		Mob mob = event.getEntity();
+		if (mob.level.isClientSide) return;
+		Profile pr = profile(mob);
+		if (pr.kind() != Kind.BUG || pr.depthAcclimated() || pr.immune()) return;
+		MobParams mp = params();
+		TempParams p = WorldTemperature.params();
+		double felt = MobRules.felt(reading(mob, pr, mp, mob.level, new State()), 0, 0, mp, p);
+		if (!MobRules.bugSpawns(pr, MobRules.bugLevel(pr, felt, p))) event.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
+	}
+
 	/** Forge bus: no young from a parent that is too cold or hot to breed (backs up the age hold in {@link #update}). */
 	public static void onBaby(BabyEntitySpawnEvent event) {
 		if (!on()) return;
@@ -534,7 +551,8 @@ public final class MobTemperature {
 			Acclimation.set(mob, MobRules.traderPull(Acclimation.get(mob), reading, mp.traderAcclimation, mp.traderPullStep, p));
 		}
 		double felt = MobRules.felt(reading, Acclimation.get(mob), warm, cool, mp, p);
-		TempScale.Level lv = TempScale.levelOf(felt, p);
+		// warm bugs read their own point scale (CS-202); every other mob the plain level
+		TempScale.Level lv = pr.kind() == Kind.BUG && !pr.depthAcclimated() ? MobRules.bugLevel(pr, felt, p) : TempScale.levelOf(felt, p);
 		int size = mob instanceof Slime slime ? slime.getSize() : 0;
 		boolean pet = pet(mob);
 		Outcome o = MobRules.outcome(pr, lv, pet, size, mp);

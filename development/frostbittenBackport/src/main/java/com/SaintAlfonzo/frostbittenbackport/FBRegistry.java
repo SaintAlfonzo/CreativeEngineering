@@ -62,16 +62,8 @@ public final class FBRegistry {
 
 	public static final RegistryObject<Item> ICE_BALL = ITEMS.register("ice_ball",
 			() -> new IceBallItem(new Item.Properties().stacksTo(FrostbittenRules.ICE_BALL_STACK).tab(CreativeModeTab.TAB_MISC)));
-	/**
-	 * The sharp icicle is registered only when Immersive Weathering is not loaded (CS-168, row temperature #85): with it,
-	 * its icicle is the one icicle and the Frostbitten holds that ({@code icicleItem}); a saved sharp icicle stack is
-	 * remapped by the pack's swap list. Null when not registered.
-	 */
-	public static final boolean SHARP_ICICLE_ON = !net.minecraftforge.fml.ModList.get().isLoaded("immersive_weathering");
-	@org.jetbrains.annotations.Nullable
-	public static final RegistryObject<Item> SHARP_ICICLE = SHARP_ICICLE_ON ? ITEMS.register("sharp_icicle",
-			() -> new SharpIcicleItem(new Item.Properties().durability(FrostbittenRules.ICICLE_DURABILITY).tab(CreativeModeTab.TAB_COMBAT)))
-			: null;
+	public static final RegistryObject<Item> SHARP_ICICLE = ITEMS.register("sharp_icicle",
+			() -> new SharpIcicleItem(new Item.Properties().durability(FrostbittenRules.ICICLE_DURABILITY).tab(CreativeModeTab.TAB_COMBAT)));
 	/** White on white: the 26.4 egg texture is drawn untinted. */
 	public static final RegistryObject<Item> FROSTBITTEN_SPAWN_EGG = ITEMS.register("frostbitten_spawn_egg",
 			() -> new ForgeSpawnEggItem(FROSTBITTEN, 0xFFFFFF, 0xFFFFFF, new Item.Properties().tab(CreativeModeTab.TAB_MISC)));

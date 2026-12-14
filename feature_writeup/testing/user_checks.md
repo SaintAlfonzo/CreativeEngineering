@@ -1234,6 +1234,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **SRM-33** 8 layers (SN-1): place 8 snow layers in one cell, look at it with WTHIT -> reads "Snow Block", looks like a snow block, stays `minecraft:snow[layers=8]` (F3), drops 8 snowballs (8 snow layers with Silk Touch). | `mod-integration #59`
 - **SRM-34** Drip sides (SNOW-D2): 1 snow layer on a snow block and on powder snow at a ledge -> no drip sides on them; on stone at a ledge -> drip sides as before. | `mod-integration #60`
 - **SRM-44** Look (client, CS-161): fences, a wall and a gate holding 1, 4 and 8 snow layers and a slab holding 2 and 4 -> each draws a plain snow layer of that height (vanilla snow texture) around the post or on the slab, no gaps or z-fighting; a second client joining sees the same heights. Screenshot each. | `mod-integration #163`
+- **SRM-45** Snow on paths and farmland (client, CS-170): one and four snow layers on a dirt path, wet and dry farmland and grass side by side -> path and farmland snow sits flush (no 1/16 gap, no floating edge, no z-fighting at the path's top) and its top is level with the grass snow; breaking it leaves the path and farmland. Screenshot. (`mod-integration #128`)
 
 ## Hostile Delight (mods_and_ports)
 

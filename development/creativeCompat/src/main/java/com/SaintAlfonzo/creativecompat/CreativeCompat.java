@@ -88,6 +88,10 @@ public class CreativeCompat {
 		}
 		// Power Grid wires as live power for player lines (electrified-blocks #8, R100; Common effect/LineShocks)
 		if (ModList.get().isLoaded("powergrid")) com.SaintAlfonzo.creativecompat.compat.PowerGridLines.register();
+		// the pack's one icicle: Frostbitten Backport's sharp icicle in a player's inventory becomes Immersive Weathering's (CS-204)
+		if (ModList.get().isLoaded("frostbittenbackport") && ModList.get().isLoaded("immersive_weathering")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.compat.SharpIcicleSwap::onPlayerTick);
+		}
 		// golem farm cooldown (plan_small_fixes_1116.md R2)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.GolemCooldown::onDeath);
 

@@ -99,28 +99,15 @@ public class Frostbitten extends Zombie implements RangedAttackMob {
 		if (random.nextFloat() < FBConfig.ICE_BALL_CHANCE.get()) {
 			setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(FBRegistry.ICE_BALL.get()));
 		} else if (random.nextFloat() < FBConfig.ICICLE_CHANCE.get()) {
-			ItemStack icicle = new ItemStack(heldIcicle());
-			if (!icicle.isEmpty()) setItemSlot(EquipmentSlot.MAINHAND, icicle);
+			setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(heldIcicle()));
 		}
 	}
 
-	/**
-	 * {@code icicleItem} of the config (another mod's icicle may be named); the sharp icicle when unknown, Immersive
-	 * Weathering's icicle when the sharp icicle is not registered (CS-168); air when neither exists.
-	 */
+	/** {@code icicleItem} of the config (another mod's icicle may be named); the sharp icicle when unknown. */
 	public static net.minecraft.world.item.Item heldIcicle() {
-		var item = item(FBConfig.ICICLE_ITEM.get());
-		if (item != null) return item;
-		if (FBRegistry.SHARP_ICICLE != null) return FBRegistry.SHARP_ICICLE.get();
-		item = item("immersive_weathering:icicle");
-		return item == null ? net.minecraft.world.item.Items.AIR : item;
-	}
-
-	@org.jetbrains.annotations.Nullable
-	private static net.minecraft.world.item.Item item(String s) {
-		var id = net.minecraft.resources.ResourceLocation.tryParse(s);
+		var id = net.minecraft.resources.ResourceLocation.tryParse(FBConfig.ICICLE_ITEM.get());
 		var item = id == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(id);
-		return item == null || item == net.minecraft.world.item.Items.AIR ? null : item;
+		return item == null || item == net.minecraft.world.item.Items.AIR ? FBRegistry.SHARP_ICICLE.get() : item;
 	}
 
 	/** Ice balls are its preferred weapon (26.4 tag frostbite_preferred_weapons): it takes one over anything else. */
