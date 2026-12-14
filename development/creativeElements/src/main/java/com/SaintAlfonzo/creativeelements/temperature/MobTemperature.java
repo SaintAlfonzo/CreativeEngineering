@@ -615,8 +615,10 @@ public final class MobTemperature {
 			// water mobs ignore their water's own (biome) temperature but feel heated water (CS-74, row temperature #76)
 			if (pr.kind() == Kind.WATER) {
 				double home = TempScale.comfortableCenter(WorldTemperature.params()) + pr.range().shift * WorldTemperature.params().levelPoints;
-				return Double.isNaN(hw) ? home : Math.max(home, hw);
+				return HeatRules.heatedOverride(home, hw);
 			}
+			// heated water (CS-163): the step value, not a blend with the surroundings
+			if (!Double.isNaN(hw)) return hw;
 		}
 		double t = MobRules.reading(pr, c.total, c.time, c.height, c.base, c.depth);
 		if (inWater) t = HeatRules.inFluid(t, water, mob.isUnderWater() ? 1 : 0.5);

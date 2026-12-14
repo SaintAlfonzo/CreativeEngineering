@@ -21,22 +21,30 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.client.event.TextureStitchEvent;
 
 /**
  * Soul fire overlay (CS-70, row temperature #73): soul fire never keeps a player burning, so vanilla's fire overlay never
- * shows in it; while the player stands in soul fire (and is not burning) this draws vanilla's fire overlay with
- * vanilla's soul_fire_1 sprite instead, lowered by {@link #DROP} of the screen as the pack's LowOnFire resource pack
- * lowers the fire overlay (a draw offset; the sprite is vanilla's, unchanged). Called from SoulFireOverlayMixin at the
- * end of ScreenEffectRenderer#renderScreenEffect (first person only, as vanilla's overlays).
+ * shows in it; while the player stands in soul fire (and is not burning) this draws vanilla's fire overlay with the
+ * pack's lowered soul fire sprite instead (CS-140, CS-183: {@code creativeelements:block/soul_fire_overlay}, the
+ * LowOnFire resource pack's lowered fire_1 palette-swapped to vanilla's soul_fire_1 colors; its animation runs
+ * backwards, as soul fire burns backwards). The art is already lowered, so it draws at vanilla's position. Called from
+ * SoulFireOverlayMixin at the end of ScreenEffectRenderer#renderScreenEffect (first person only, as vanilla's overlays).
  */
 public final class SoulFireOverlay {
 
 	private SoulFireOverlay() {}
 
-	/** How far below vanilla's fire overlay position the soul overlay sits (screen units, 1 = full height). */
-	static final float DROP = 0.3F;
+	/** How far below vanilla's fire overlay position the soul overlay sits (screen units); 0: the sprite is lowered. */
+	static final float DROP = 0.0F;
 
-	private static final Material SOUL_FIRE_1 = new Material(TextureAtlas.LOCATION_BLOCKS, new ResourceLocation("block/soul_fire_1"));
+	private static final ResourceLocation SPRITE = new ResourceLocation("creativeelements", "block/soul_fire_overlay");
+	private static final Material SOUL_FIRE_1 = new Material(TextureAtlas.LOCATION_BLOCKS, SPRITE);
+
+	/** Mod bus: no model uses the overlay sprite, so it is added to the block atlas here. */
+	public static void onStitch(TextureStitchEvent.Pre event) {
+		if (TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) event.addSprite(SPRITE);
+	}
 
 	public static void render(Minecraft mc, PoseStack pose) {
 		Player player = mc.player;

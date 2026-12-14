@@ -80,22 +80,28 @@ public final class TempParams {
 	public double timeMinY = 48;
 
 	/**
-	 * Snow line region (CS-48, row temperature #65): temperate and cold biomes treat regionY up to their first height
-	 * snow line (the lowest y where their coldest season plus height is cold) as one region at the average height
-	 * offset; in their snow season (the sub-seasons at their coldest value) the region is lowered to regionSnowValue,
-	 * so it snows from about regionY up. Off: the height table alone, as before.
+	 * Snow line region (CS-48, CS-138, CS-174; row temperature #65): temperate and cold biomes treat regionY up to their
+	 * first height snow line (the lowest y where their coldest season plus height is cold, at most regionTopY) as one
+	 * region at the average height offset. In their snow season (the sub-seasons at their coldest value) the season
+	 * value from regionY up is lowered to regionSnowValue, so winter snows from regionY up; height cooling stays static
+	 * and adds on top. Off: the height table alone, as before.
 	 */
 	public boolean snowRegion = true;
-	public double regionY = 48, regionSnowValue = 25;
+	public double regionY = 48, regionTopY = 64, regionSnowValue = 25;
 	/**
-	 * Season blend (CS-49, row temperature #66): temperate and cold season values move to the next sub-season's over
-	 * blendDays around each change (half before, half after); nights run nightLeadDays ahead, so they reach the next
-	 * value earlier. 0 days: one step, as before.
+	 * Season gradient (CS-49, CS-138; rows temperature #66, #108): temperate, cold, tropical (wet) and dry season values
+	 * move to the next season's over gradientDays before and gradientDays after each change, applied once a day (the
+	 * day's value is read at its middle); nights run nightLeadDays ahead, so they reach the next value earlier. 0 days:
+	 * one step.
 	 */
-	public double blendDays = 3, nightLeadDays = 1;
-	/** Optional sine-wave fluctuation of the season value (CS-48, default off): plus or minus amplitude over periodDays. */
-	public boolean fluctuation = false;
-	public double fluctuationAmplitude = 2, fluctuationDays = 5;
+	public double gradientDays = 3, nightLeadDays = 1;
+	/**
+	 * Day fluctuation (CS-138, row temperature #107): a value picked at the start of each day and each night, at most
+	 * fluctuationShare of the way to the nearest neighboring season value or temperature level middle (less than halfway).
+	 * In a snow season it never lifts the value past regionSnowValue (winter keeps snowing from regionY).
+	 */
+	public boolean dayFluctuation = true;
+	public double fluctuationShare = 0.45;
 
 	/** Per climate (ordinal): the snow line y and the region's average height offset; worked out once per snapshot. */
 	transient double[] regionLines, regionOffsets;

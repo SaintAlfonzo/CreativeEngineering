@@ -297,6 +297,14 @@ public final class HeatRules {
 		return gap == 2 || gap == 3 ? 1 : 0;
 	}
 
+	/**
+	 * In heated water (CS-163, row temperature #77): a player or mob feels the step value ({@code heated}), not a blend
+	 * with the surroundings, sources or worn armor; {@code t} when the water is not heated (NaN).
+	 */
+	public static double heatedOverride(double t, double heated) {
+		return Double.isNaN(heated) ? t : heated;
+	}
+
 	/** The temperature of a heated water step (the middle of warm, hot, burning), or NaN for 0. */
 	public static double heatedWaterTemp(int step, TempParams p) {
 		return switch (step) {
@@ -305,6 +313,34 @@ public final class HeatRules {
 			case 1 -> TempScale.center(TempScale.Level.WARM, p);
 			default -> Double.NaN;
 		};
+	}
+
+	/**
+	 * A projectile hit (CS-171, row temperature #104): the body moves at most {@code points} toward {@code target} (the
+	 * middle of cold for stray arrows, ice and snowballs, of warm for Parched arrows), never past it. A target below
+	 * {@code mid} (comfortable's middle) only cools, one above it only warms.
+	 */
+	public static double projectile(double body, double target, double points, double mid) {
+		if (Double.isNaN(target)) return body;
+		double step = Math.max(0, points);
+		if (target < mid) return body > target ? Math.max(target, body - step) : body;
+		return body < target ? Math.min(target, body + step) : body;
+	}
+
+	/** Fixed fridge update times passed after {@code from} up to {@code to} (day times in ticks; 8 a day from dawn). */
+	public static long fridgeUpdates(long from, long to, int perDay) {
+		if (perDay <= 0 || to <= from) return 0;
+		long step = Math.max(1, 24000L / perDay);
+		return Math.floorDiv(to, step) - Math.floorDiv(from, step);
+	}
+
+	/**
+	 * A skin's water in a fridge (CS-141): {@code entry} water when it went in, cooled {@code perUpdate} points at each
+	 * fixed update since, never below {@code target}; water already at or below the target is unchanged.
+	 */
+	public static double fridgeWater(double entry, long updates, double perUpdate, double target) {
+		if (entry <= target) return entry;
+		return Math.max(target, entry - Math.max(0, updates) * perUpdate);
 	}
 
 	/** Supercooled water (11.7, row temperature #88): a skin's water below 0 C on the pack scale. */

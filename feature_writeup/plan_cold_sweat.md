@@ -1507,3 +1507,16 @@ CS-195); umbrella `#49` at Testing. Creative Common slot: the dict keys above an
 slime frameable). CS-189 ruled (11.14): the HUD art rows are item 2 of the release license checklist. Common, Elements,
 Worldgen and Loot built and installed (restart). Left for later lane A agents: world temperature and water rows, mob
 rows, `mod-integration #128`, `#162`, `#163`, `biomes #26`, `creative-split #5`.
+
+Progress 2026-12-13 (orchestration_2026-12-13 lane A, third agent: world temperature, heat and water): one season model
+for `temperature #65`, `#66`, `#107`, `#108` (CS-138, CS-174): the temperate snow line region is y48 to y64 and the
+snow season lowering applies from y48 up, a 3-day-each-side gradient once a day for temperate, cold, tropical and dry
+with nights a day ahead, and a day and night fluctuation under halfway to the nearest neighbor (`[temperature.season]`
+regionTopY, gradientDays, dayFluctuation, fluctuationShare replace blendDays and the sine keys; readings CS-196,
+CS-197). Heated water is a step value (`#77`, CS-163). Supercooled Frost reads the body before the drink, and the
+fridge cools to 30 at 8 fixed times a day (`#88`, CS-141). Projectile temperature (`#104`, reading CS-198). Soul fire:
+the lowered overlay from palette_swap (CS-183, art note CS-199), reversed animation, fire's damage at half its rate
+(`#73`). Headless CSW-H44 to H48; live CSW-230 to CSW-232. Creative Elements installed (restart). Left:
+`temperature #74` (CS-164 sticky code delta and the three dripping overlays: chocolate, honey, milk from Cold Sweat's
+droplet.png and droplet_trail.png, which need a pack drip renderer since Cold Sweat's WetnessRenderer follows its own
+wetness).

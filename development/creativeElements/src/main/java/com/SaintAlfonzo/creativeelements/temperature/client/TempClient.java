@@ -16,6 +16,7 @@ public final class TempClient {
 	public static void init(IEventBus modBus) {
 		modBus.addListener(TempHud::registerOverlay);
 		modBus.addListener(TempGauge::registerOverlay); // the Thermometer widget (row temperature #69)
+		modBus.addListener(SoulFireOverlay::onStitch); // the lowered soul fire overlay sprite (row temperature #73, CS-183)
 		modBus.addListener(FrostLayer::registerLayers);
 		modBus.addListener(FrostLayer::addLayers);
 		MinecraftForge.EVENT_BUS.addListener(TempHud::onScreenRender);

@@ -33,3 +33,21 @@ CS-188 and CS-189 answered 2026-12-13: rulings in plan section 11.14.
   b) one strength for every source; c) the soul sprout as a timed pull (a minute) in place of the instant one.
 
 CS-190 to CS-193 (lane E defaults) answered 2026-12-13: rulings in plan section 11.13.
+
+## Open (orchestration 2026-12-13, lane A third agent; built with the safe default)
+
+- Open item CS-196, day fluctuation in a snow season (`temperature #107`, CS-138): the pick may reach 0.45 of the
+  distance to the nearest neighboring season value or level middle; a temperate winter sits on cold's top edge (25),
+  so an upward pick would turn mid-winter snow to rain. Built: in a snow season the pick never lifts the value past 25
+  (downward picks stay). Options: a) as built; b) no cap (winter days may rain); c) no fluctuation in snow seasons.
+- Open item CS-197, gradient for season effects (`temperature #108`, CS-138): built where the pack's temperature
+  decides (rain or snow through the height snow hook, the temperature value). The seasonal rain chance (dry rains in
+  Mid Wet only, arid never) is Creative Calendar's and still steps at each change. Options: a) as built; b) give the
+  rain chance the same 3-day gradient in Creative Calendar (lane C).
+- Open item CS-198, projectile strength (`temperature #104`, CS-171): "cool the player to mid cold" read as one level
+  (15 points) toward the middle of cold per hit, never past it, never warming a colder body (Parched arrows the
+  mirror toward warm); `alexsmobs:ice_shard` and `frostbittenbackport:ice_ball` are the ice projectiles. Options:
+  a) as built; b) a hit sets the body straight to the middle of cold or warm; c) other points or projectiles.
+- Open item CS-199, LowOnFire art (`temperature #73`, CS-183): the lowered soul fire overlay is a palette swap of the
+  LowOnFire resource pack's lowered fire_1 (Haikis); the zip states no license. Options: a) add it to the release
+  license checklist (permission or replace before any distribution); b) other source.

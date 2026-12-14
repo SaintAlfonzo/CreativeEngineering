@@ -199,27 +199,26 @@ public final class WorldTemperature {
 		TempParams p = params();
 		if (pos.getY() < p.regionY && pos.getY() <= p.heightStartY) return false;
 		Climate c = climate(biome);
-		if (TempCurves.inRegion(c, pos.getY(), p)) {
-			// snow line region (CS-48): one value from regionY to the snow line, nights earlier in the blend (CS-49)
-			ISeasonState season = SeasonHelper.getSeasonState(level);
-			TempCurves.Inputs in = new TempCurves.Inputs();
-			in.climate = c;
-			in.y = pos.getY();
-			in.sub = season.getSubSeason().ordinal();
-			in.tropical = season.getTropicalSeason().ordinal();
-			in.sky = true;
-			in.dayTime = level.getDayTime();
-			seasonPosition(season, in);
-			return TempCurves.regionSnows(in, p);
+		if (!TempCurves.lowered(c, pos.getY(), p)) {
+			if (pos.getY() <= p.heightStartY) return false;
+			// even the coldest season less the largest day fluctuation (under half a level) would not snow here
+			double off = TempCurves.heightOffset(c.row(), pos.getY(), p);
+			if (TempCurves.minBase(c, p) + off - 10 > p.edges[1]) return false;
 		}
-		if (pos.getY() <= p.heightStartY) return false;
-		double off = TempCurves.heightOffset(c.row(), pos.getY(), p);
-		if (TempCurves.minBase(c, p) + off > p.edges[1]) return false;
+		// one rule (CS-48, CS-138, CS-174): local temperature with the gradient, day fluctuation and height decides
 		ISeasonState season = SeasonHelper.getSeasonState(level);
-		return TempCurves.heightSnows(c, season.getSubSeason().ordinal(), season.getTropicalSeason().ordinal(), pos.getY(), p);
+		TempCurves.Inputs in = new TempCurves.Inputs();
+		in.climate = c;
+		in.y = pos.getY();
+		in.sub = season.getSubSeason().ordinal();
+		in.tropical = season.getTropicalSeason().ordinal();
+		in.sky = true;
+		in.dayTime = level.getDayTime();
+		seasonPosition(season, in);
+		return TempCurves.snows(in, p);
 	}
 
-	/** The season position for the blend (CS-49): sub-seasons into the year and days per sub-season. */
+	/** The season position for the gradient (CS-49, CS-138): sub-seasons into the year and days per sub-season. */
 	private static void seasonPosition(ISeasonState season, TempCurves.Inputs in) {
 		int sub = season.getSubSeasonDuration(), day = season.getDayDuration();
 		if (sub <= 0 || day <= 0) return;

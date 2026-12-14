@@ -84,16 +84,36 @@ public final class TempCurves {
 		return values.length == 0 ? 50 : m;
 	}
 
-	// ── season blend and snow line region (CS-48, CS-49) ────────────────
+	// ── season gradient, day fluctuation, snow line region (CS-48, CS-49, CS-138, CS-174) ──
 
-	/** Temperate and cold: the 12 sub-season values the blend and the region apply to; null for other climates. */
+	/** Temperate and cold: the 12 sub-season values the region applies to; null for other climates. */
 	static double[] seasonal(Climate c, TempParams p) {
 		return c == Climate.TEMPERATE ? p.temperate : c == Climate.COLD ? p.cold : null;
 	}
 
+	/** The values the gradient runs over: temperate and cold per sub-season, tropical and dry per tropical season. */
+	static double[] gradientValues(Climate c, TempParams p) {
+		return switch (c) {
+			case TEMPERATE -> p.temperate;
+			case COLD -> p.cold;
+			case TROPICAL -> p.tropical;
+			case DRY -> p.dry;
+			default -> null;
+		};
+	}
+
+	static boolean tropicalSeasons(Climate c) {
+		return c == Climate.TROPICAL || c == Climate.DRY;
+	}
+
+	/** Serene Seasons' tropical season position for a sub-season position (SeasonTime: ((sub + 11) / 2 + 5) mod 6). */
+	public static double tropicalPos(double subPos) {
+		return ((subPos + 11) / 2 + 5) % 6;
+	}
+
 	/**
-	 * A season value at {@code pos}, the position in the year in sub-seasons (0 = start of Early Spring, 12 = a full
-	 * year), blended linearly over {@code width} sub-seasons centered on each change (CS-49). Width 0 is one step.
+	 * A season value at {@code pos}, the position in the year in seasons (0 = start of the first, values.length = a full
+	 * year), blended linearly over {@code width} seasons centered on each change (CS-49). Width 0 is one step.
 	 */
 	public static double blended(double[] values, double pos, double width) {
 		int n = values.length;
@@ -111,10 +131,10 @@ public final class TempCurves {
 		return a + (b - a) * t;
 	}
 
-	/** The season position nights read (CS-49): {@code nightShare} (0 at noon, 1 at midnight) of nightLeadDays ahead. */
-	public static double nightPos(double pos, double subDays, double nightShare, TempParams p) {
-		if (subDays <= 0) return pos;
-		return pos + p.nightLeadDays / subDays * Math.max(0, Math.min(1, nightShare));
+	/** Once a day (CS-138): the sub-season position of the middle of the day {@code subPos} falls in. */
+	public static double dayPos(double subPos, double subDays) {
+		if (subDays <= 0) return subPos;
+		return (Math.floor(subPos * subDays + 1e-9) + 0.5) / subDays;
 	}
 
 	/** The share of night at {@code dayTime}: the time offset over its midnight value (0 when night is 0). */
@@ -122,15 +142,10 @@ public final class TempCurves {
 		return p.night == 0 ? 0 : timeOffset(dayTime, p) / p.night;
 	}
 
-	/** The optional sine-wave fluctuation (CS-48, default off), from the day time in ticks. */
-	public static double fluctuation(long dayTime, TempParams p) {
-		if (!p.fluctuation || p.fluctuationDays <= 0) return 0;
-		return p.fluctuationAmplitude * Math.sin(2 * Math.PI * dayTime / (24000.0 * p.fluctuationDays));
-	}
-
 	/**
-	 * First height snow line of a temperate or cold climate (CS-48): the lowest y where its coldest season plus the
-	 * height offset is cold or colder; heightStartY when its coldest season already is. NaN for other climates.
+	 * First height snow line of a temperate or cold climate (CS-48, CS-138): the lowest y where its coldest season plus
+	 * the height offset is cold or colder, at most regionTopY; heightStartY when its coldest season already is. NaN for
+	 * other climates.
 	 */
 	public static double snowLine(Climate c, TempParams p) {
 		double[] v = seasonal(c, p);
@@ -172,6 +187,7 @@ public final class TempCurves {
 					line = Math.round(hi * 1e6) / 1e6;
 				}
 			}
+			line = Math.min(line, p.regionTopY);
 			lines[c.ordinal()] = line;
 			double from = p.regionY;
 			if (line <= from) {
@@ -193,34 +209,99 @@ public final class TempCurves {
 		return y >= p.regionY && y < snowLine(c, p);
 	}
 
+	/** True when the snow season lowering applies at {@code y} (CS-138, CS-174: from regionY up, not only in the region). */
+	public static boolean lowered(Climate c, double y, TempParams p) {
+		return p.snowRegion && seasonal(c, p) != null && y >= p.regionY;
+	}
+
+	/** The coldest value a snow season reads from regionY up: at most regionSnowValue less the region's offset. */
+	static double snowCap(Climate c, TempParams p) {
+		return p.regionSnowValue - regionOffset(c, p);
+	}
+
 	/**
-	 * The season values the region reads (CS-48): in the climate's snow season (its sub-seasons at the coldest value)
-	 * lowered so value plus the region offset is at most regionSnowValue.
+	 * The season values the snow season lowering reads (CS-48, CS-138): in the climate's snow season (its sub-seasons at
+	 * the coldest value) lowered so value plus the region offset is at most regionSnowValue.
 	 */
 	static double[] regionValues(Climate c, TempParams p) {
 		double[] v = seasonal(c, p);
-		double coldest = min(v), cap = p.regionSnowValue - regionOffset(c, p);
+		double coldest = min(v), cap = snowCap(c, p);
 		double[] out = v.clone();
 		for (int i = 0; i < out.length; i++) if (v[i] == coldest) out[i] = Math.min(v[i], cap);
 		return out;
 	}
 
+	/** True when sub-season {@code i} is in the climate's snow season (its coldest value). */
+	static boolean snowSeason(Climate c, int i, TempParams p) {
+		double[] v = seasonal(c, p);
+		return v != null && v.length > 0 && v[Math.floorMod(i, v.length)] == min(v);
+	}
+
 	/**
-	 * The biome-and-season value (blend and fluctuation included) at {@code in}: base of 2.2 for every climate, the
-	 * blended one for temperate and cold when the season position is known, the region's when {@code region}.
+	 * Most a day fluctuation may move {@code value} (CS-138): fluctuationShare of the distance to the nearest neighboring
+	 * season value ({@code prev}, {@code next}, ignored when equal) or the nearest other level middle.
 	 */
-	public static double seasonBase(Inputs in, boolean region, TempParams p) {
-		double[] v = seasonal(in.climate, p);
-		double b;
-		if (v == null || Double.isNaN(in.subPos)) {
-			b = region && v != null ? regionValues(in.climate, p)[Math.floorMod(in.sub, v.length)] : base(in.climate, in.sub, in.tropical, p);
-		} else {
-			double[] vals = region ? regionValues(in.climate, p) : v;
-			double width = in.subDays > 0 ? p.blendDays / in.subDays : 0;
-			double pos = in.sky && in.y >= p.timeMinY ? nightPos(in.subPos, in.subDays, nightShare(in.dayTime, p), p) : in.subPos;
-			b = blended(vals, pos, width);
+	public static double fluctuationLimit(double value, double prev, double next, TempParams p) {
+		double d = Double.MAX_VALUE;
+		if (Math.abs(prev - value) > 1e-9) d = Math.abs(prev - value);
+		if (Math.abs(next - value) > 1e-9) d = Math.min(d, Math.abs(next - value));
+		for (TempScale.Level l : TempScale.Level.values()) {
+			double m = TempScale.center(l, p);
+			if (Math.abs(m - value) > 1e-9) d = Math.min(d, Math.abs(m - value));
 		}
-		return b + fluctuation(in.dayTime, p);
+		return d == Double.MAX_VALUE ? 0 : p.fluctuationShare * d;
+	}
+
+	/** The pick for a half day (day from dayTime 0, night from 12000), -1 to 1; the same on server and client. */
+	public static double fluctuationPick(long dayTime) {
+		long half = Math.floorDiv(dayTime, 12000L);
+		long z = half * 0x9E3779B97F4A7C15L + 0x632BE59BD9B4E019L;
+		z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+		z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+		z ^= z >>> 31;
+		return ((z >>> 11) * 0x1.0p-53) * 2 - 1;
+	}
+
+	/**
+	 * The biome-and-season value (gradient and day fluctuation included) at {@code in}: base of 2.2 for every climate,
+	 * the gradient for temperate, cold, tropical and dry when the season position is known, temperate and cold lowered
+	 * in their snow season when {@code lowered}.
+	 */
+	public static double seasonBase(Inputs in, boolean lowered, TempParams p) {
+		double[] g = gradientValues(in.climate, p);
+		boolean low = lowered && seasonal(in.climate, p) != null;
+		double[] vals = g == null ? null : low ? regionValues(in.climate, p) : g;
+		double b;
+		int idx;
+		if (vals == null) {
+			b = base(in.climate, in.sub, in.tropical, p);
+			idx = -1;
+		} else if (Double.isNaN(in.subPos)) {
+			idx = tropicalSeasons(in.climate) ? in.tropical : in.sub;
+			b = pick(vals, idx);
+		} else {
+			boolean trop = tropicalSeasons(in.climate);
+			double day = dayPos(in.subPos, in.subDays);
+			double unitDays = in.subDays * (trop ? 2 : 1);
+			double width = unitDays > 0 ? 2 * p.gradientDays / unitDays : 0;
+			double pos = trop ? tropicalPos(day) : day;
+			b = blended(vals, pos, width);
+			idx = (int) Math.floor(pos);
+			if (in.sky && in.y >= p.timeMinY && in.subDays > 0 && p.nightLeadDays > 0) {
+				double ahead = day + p.nightLeadDays / in.subDays;
+				double next = blended(vals, trop ? tropicalPos(ahead) : ahead, width);
+				b += (next - b) * Math.max(0, Math.min(1, nightShare(in.dayTime, p)));
+			}
+		}
+		if (!p.dayFluctuation || p.fluctuationShare <= 0) return b;
+		double prev = b, next = b;
+		if (vals != null) {
+			prev = pick(vals, idx - 1);
+			next = pick(vals, idx + 1);
+		}
+		double f = fluctuationPick(in.dayTime) * fluctuationLimit(b, prev, next, p);
+		if (low && snowSeason(in.climate, in.sub, p)) f = Math.min(f, Math.max(0, snowCap(in.climate, p) - b));
+		return b + f;
 	}
 
 	/** Height offset at {@code y}: the region's average inside the region (CS-48), the height table elsewhere. */
@@ -229,14 +310,24 @@ public final class TempCurves {
 	}
 
 	/**
-	 * Region snow (CS-48), for the height snow hook: inside a temperate or cold region, true when the region value with
-	 * the time of day is cold or colder (nights reach the next value earlier, CS-49, so edge sub-seasons snow at night).
+	 * Precipitation is snow where the local temperature is cold or colder (CS-48, CS-138, CS-174), for the height snow
+	 * hook. Temperate and cold from regionY up: the lowered season value with gradient, fluctuation, height and time of
+	 * day (nights reach the next value earlier, so edge sub-seasons snow at night). Elsewhere: above heightStartY, the
+	 * season value with gradient and fluctuation plus the height offset (2.4).
 	 */
+	public static boolean snows(Inputs in, TempParams p) {
+		if (lowered(in.climate, in.y, p)) {
+			double t = seasonBase(in, true, p) + heightAt(in.climate, in.y, p);
+			if (in.y >= p.timeMinY) t += timeOffset(in.dayTime, p);
+			return t <= p.edges[1];
+		}
+		if (in.y <= p.heightStartY) return false;
+		return seasonBase(in, false, p) + heightOffset(in.climate.row(), in.y, p) <= p.edges[1];
+	}
+
+	/** Region snow (CS-48): {@link #snows} inside the region, false outside it. */
 	public static boolean regionSnows(Inputs in, TempParams p) {
-		if (!inRegion(in.climate, in.y, p)) return false;
-		double t = seasonBase(in, true, p) + regionOffset(in.climate, p);
-		if (in.y >= p.timeMinY) t += timeOffset(in.dayTime, p);
-		return t <= p.edges[1];
+		return inRegion(in.climate, in.y, p) && snows(in, p);
 	}
 
 	// ── height (2.4) ────────────────────────────────────────────────────
@@ -365,7 +456,7 @@ public final class TempCurves {
 		public double cave = Double.NaN;
 		/** Position in the year in sub-seasons (0 = start of Early Spring), NaN when unknown (no blend, CS-49). */
 		public double subPos = Double.NaN;
-		/** Days in one sub-season (for the blend width and the night lead). */
+		/** Days in one sub-season (for the gradient width, the once-a-day step and the night lead). */
 		public double subDays = 0;
 	}
 
@@ -387,8 +478,7 @@ public final class TempCurves {
 	/** The overworld temperature (2.2 factors 2 and 3). */
 	public static Breakdown overworld(Inputs in, TempParams p) {
 		Breakdown b = new Breakdown();
-		boolean region = inRegion(in.climate, in.y, p);
-		b.base = seasonBase(in, region, p);
+		b.base = seasonBase(in, lowered(in.climate, in.y, p), p);
 		b.line = undergroundLine(in.surfaceY, p);
 		if (in.y < b.line) {
 			b.underground = true;

@@ -52,11 +52,13 @@ public final class Surroundings {
 		double s = world;
 		// 4: the fluid the player is in
 		boolean water = false;
+		double heated = Double.NaN;
 		if (player.isInLava()) {
 			s = TempParams.MAX; // lava: burning (2.10)
 		} else if (player.isInWater()) {
 			water = true;
 			double sub = player.isEyeInFluid(FluidTags.WATER) ? 1 : 0.5;
+			heated = WaterTemp.heatedWater(level, player.blockPosition());
 			s = ClothingRules.prismarine(s, HeatRules.inFluid(s, WaterTemp.at(level, player.blockPosition()), sub), worn, p);
 		} else {
 			FluidState feet = level.getFluidState(player.blockPosition());
@@ -80,6 +82,8 @@ public final class Surroundings {
 			int n = hook.waters(player, waters);
 			s = HeatRules.held(s, waters, n, h);
 		}
+		// heated water (CS-163): the step value itself, not a blend with the surroundings (wetness above still runs)
+		s = HeatRules.heatedOverride(s, heated);
 		return TempScale.clamp(s);
 	}
 }

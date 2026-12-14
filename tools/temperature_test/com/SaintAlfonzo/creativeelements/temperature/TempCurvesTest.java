@@ -25,6 +25,8 @@ public final class TempCurvesTest {
 		depth();
 		overworld();
 		region();
+		gradient();
+		fluctuation();
 		body();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
@@ -127,6 +129,15 @@ public final class TempCurvesTest {
 	}
 
 	static void overworld() {
+		P.dayFluctuation = false;
+		try {
+			overworldSteady();
+		} finally {
+			P.dayFluctuation = true;
+		}
+	}
+
+	private static void overworldSteady() {
 		TempCurves.Inputs in = new TempCurves.Inputs();
 		in.climate = Climate.TEMPERATE;
 		in.sub = 1;
@@ -135,11 +146,11 @@ public final class TempCurvesTest {
 		in.sky = true;
 		in.dayTime = 18000;
 		TempCurves.Breakdown b = TempCurves.overworld(in, P);
-		near("plains spring midnight (region, CS-48)", 50 - 15 + TempCurves.regionOffset(Climate.TEMPERATE, P), b.total);
+		near("plains spring midnight (height at y70)", 50 - 15 + TempCurves.heightAt(Climate.TEMPERATE, 70, P), b.total);
 		in.dayTime = 6000;
 		in.rain = 1;
 		in.precip = Precip.RAIN;
-		near("plains spring noon rain (region)", 35 + TempCurves.regionOffset(Climate.TEMPERATE, P), TempCurves.overworld(in, P).total);
+		near("plains spring noon rain (height at y70)", 35 + TempCurves.heightAt(Climate.TEMPERATE, 70, P), TempCurves.overworld(in, P).total);
 		in.rain = 0;
 		in.sky = false;
 		in.y = 49;
@@ -167,7 +178,7 @@ public final class TempCurvesTest {
 		in.y = 120;
 		b = TempCurves.overworld(in, P);
 		eq("inside a mountain: underground", true, b.underground);
-		near("inside a mountain: biome and region height", 50 + TempCurves.regionOffset(Climate.TEMPERATE, P), b.total);
+		near("inside a mountain: biome and height (above the y64 region top)", 50 + TempCurves.heightAt(Climate.TEMPERATE, 120, P), b.total);
 		in.y = 47;
 		in.sky = true;
 		in.surfaceY = 40;
@@ -201,55 +212,134 @@ public final class TempCurvesTest {
 		return TempScale.levelOf(t, P);
 	}
 
-	/** CSW-H28: CS-48, CS-49 (rows temperature #65, #66): snow line region, season blend, night lead, fluctuation. */
+	/** CSW-H28: CS-48, CS-138, CS-174 (row temperature #65): snow line region and the snow season lowering. */
 	static void region() {
-		near("snow line temperate y128", 128, TempCurves.snowLine(Climate.TEMPERATE, P));
-		near("snow line cold = heightStartY", 64, TempCurves.snowLine(Climate.COLD, P));
-		near("region offset temperate -3", -3.0, Math.round(TempCurves.regionOffset(Climate.TEMPERATE, P) * 100) / 100.0);
-		eq("in region y48", true, TempCurves.inRegion(Climate.TEMPERATE, 48, P));
-		eq("not in region y128", false, TempCurves.inRegion(Climate.TEMPERATE, 128, P));
-		eq("arid no region", false, TempCurves.inRegion(Climate.ARID, 70, P));
-		// blend: a step at each change by default 0; 3 days over 8-day sub-seasons
-		double[] v = {0, 10, 20};
-		near("blend mid sub", 10, TempCurves.blended(v, 1.5, 3.0 / 8));
-		near("blend on the change", 15, TempCurves.blended(v, 2.0, 3.0 / 8));
-		near("blend just before", 12.5, TempCurves.blended(v, 2.0 - 3.0 / 32, 3.0 / 8));
-		near("blend width 0 steps", 10, TempCurves.blended(v, 1.99, 0));
-		near("blend wraps", 10, TempCurves.blended(v, 3.0, 3.0 / 8));
-		// temperate winter in the region, noon, mid sub-season: lowered to regionSnowValue (25) with the offset
+		TempParams q = new TempParams();
+		q.dayFluctuation = false;
+		near("snow line temperate y64 (CS-138)", 64, TempCurves.snowLine(Climate.TEMPERATE, q));
+		near("snow line cold = heightStartY", 64, TempCurves.snowLine(Climate.COLD, q));
+		near("region offset temperate 0", 0, TempCurves.regionOffset(Climate.TEMPERATE, q));
+		eq("in region y48", true, TempCurves.inRegion(Climate.TEMPERATE, 48, q));
+		eq("not in region y64", false, TempCurves.inRegion(Climate.TEMPERATE, 64, q));
+		eq("arid no region", false, TempCurves.inRegion(Climate.ARID, 70, q));
 		TempCurves.Inputs in = new TempCurves.Inputs();
 		in.climate = Climate.TEMPERATE;
-		in.y = 70;
+		in.y = 56;
 		in.surfaceY = 70;
 		in.sky = true;
 		in.dayTime = 6000;
 		in.sub = 10;
 		in.subPos = 10.5;
 		in.subDays = 8;
-		near("region winter noon = 25", 25, TempCurves.overworld(in, P).total);
-		eq("region winter snows by day", true, TempCurves.regionSnows(in, P));
+		near("region winter noon = 25", 25, TempCurves.overworld(in, q).total);
+		eq("region winter snows by day", true, TempCurves.regionSnows(in, q));
+		// CS-174: winter snows from y48 all the way up; height cooling adds on top
+		in.y = 100;
+		near("winter y100 = 25 + height", 25 + TempCurves.heightOffset(HeightRow.TEMPERATE, 100, q), TempCurves.overworld(in, q).total);
+		eq("winter y100 snows", true, TempCurves.snows(in, q));
+		in.y = 40;
+		eq("winter y40 below the line: height never decides", false, TempCurves.snows(in, q));
+		in.y = 56;
 		// mid autumn: no snow even at night
 		in.sub = 7;
 		in.subPos = 7.5;
 		in.dayTime = 18000;
-		eq("mid autumn night rain", false, TempCurves.regionSnows(in, P));
-		// late autumn, a day before winter: night snows, noon rains (CS-48 edge sub-seasons)
+		eq("mid autumn night rain", false, TempCurves.snows(in, q));
+		// late autumn, the last day before winter: inside the gradient; night snows, noon rains (CS-48 edge sub-seasons)
 		in.sub = 8;
-		in.subPos = 9 - 1.0 / 8;
+		in.subPos = 9 - 0.5 / 8;
 		in.dayTime = 18000;
-		eq("late autumn last night snows", true, TempCurves.regionSnows(in, P));
+		eq("late autumn last night snows", true, TempCurves.snows(in, q));
 		in.dayTime = 6000;
-		eq("late autumn last noon rains", false, TempCurves.regionSnows(in, P));
-		// above the line the height table applies as built
+		eq("late autumn last noon rains", false, TempCurves.snows(in, q));
+		// above the region in summer the height table applies as built
 		in.y = 200;
 		in.sub = 4;
 		in.subPos = 4.5;
-		near("above line summer", 67.5 + TempCurves.heightOffset(HeightRow.TEMPERATE, 200, P), TempCurves.overworld(in, P).total);
-		// fluctuation off by default
-		near("fluctuation off", 0, TempCurves.fluctuation(12345, P));
-		TempParams f = new TempParams();
-		f.fluctuation = true;
-		near("fluctuation quarter wave", 2, TempCurves.fluctuation(30000, f));
+		near("above line summer", 67.5 + TempCurves.heightOffset(HeightRow.TEMPERATE, 200, q), TempCurves.overworld(in, q).total);
+	}
+
+	/** CSW-H44: CS-49, CS-138 (rows temperature #66, #108): season gradient 3 days each side, once a day, nights ahead. */
+	static void gradient() {
+		TempParams q = new TempParams();
+		q.dayFluctuation = false;
+		double[] v = {0, 10, 20};
+		near("blend mid sub", 10, TempCurves.blended(v, 1.5, 6.0 / 8));
+		near("blend on the change", 15, TempCurves.blended(v, 2.0, 6.0 / 8));
+		near("blend width 0 steps", 10, TempCurves.blended(v, 1.99, 0));
+		near("blend wraps", 10, TempCurves.blended(v, 3.0, 6.0 / 8));
+		near("day pos middle of day", 2.5 / 8, TempCurves.dayPos(2.01 / 8, 8));
+		near("day pos same all day", TempCurves.dayPos(2.01 / 8, 8), TempCurves.dayPos(2.99 / 8, 8));
+		// temperate Late Spring -> Early Summer (50 -> 67.5) on sub 3, 8-day sub-seasons: days -3..-1 and 0..2
+		TempCurves.Inputs in = new TempCurves.Inputs();
+		in.climate = Climate.TEMPERATE;
+		in.y = 40;
+		in.sky = false;
+		in.subDays = 8;
+		in.sub = 2;
+		in.subPos = 3 - 4.0 / 8 + 0.1 / 8;
+		near("4 days before: step value", 50, TempCurves.seasonBase(in, false, q));
+		in.subPos = 3 - 3.0 / 8 + 0.9 / 8;
+		near("3rd day before: 1/12 of the way", 50 + 17.5 / 12, TempCurves.seasonBase(in, false, q));
+		in.sub = 3;
+		in.subPos = 3 + 2.0 / 8 + 0.3 / 8;
+		near("3rd day after: 11/12 of the way", 50 + 17.5 * 11 / 12, TempCurves.seasonBase(in, false, q));
+		in.subPos = 3 + 3.0 / 8 + 0.3 / 8;
+		near("4th day after: step value", 67.5, TempCurves.seasonBase(in, false, q));
+		// tropical: Late Dry (67.5) -> Early Wet (82.5) is tropical pos 3 = sub-season pos 6 + ... (SeasonTime mapping)
+		near("tropical pos of sub 0 = Mid Wet", 4.5, TempCurves.tropicalPos(0));
+		near("tropical pos of sub 1 = Late Wet", 5, TempCurves.tropicalPos(1));
+		in.climate = Climate.TROPICAL;
+		in.subPos = 9 - 0.9 / 8;
+		in.tropical = 2;
+		near("tropical last day before the wet season: 5/12", 67.5 + 15 * 5.0 / 12, TempCurves.seasonBase(in, false, q));
+		in.climate = Climate.ARID;
+		near("arid has no gradient", 82.5, TempCurves.seasonBase(in, false, q));
+		// nights run one day ahead: the last day before summer at midnight reads tomorrow's value
+		in.climate = Climate.TEMPERATE;
+		in.sky = true;
+		in.y = 70;
+		in.sub = 2;
+		in.subPos = 3 - 4.0 / 8 + 0.1 / 8;
+		in.dayTime = 18000;
+		near("midnight reads the next day", 50 + 17.5 / 12, TempCurves.seasonBase(in, false, q));
+		in.dayTime = 6000;
+		near("noon reads today", 50, TempCurves.seasonBase(in, false, q));
+	}
+
+	/** CSW-H45: CS-138 (row temperature #107): day fluctuation picked per half day, under halfway to the nearest neighbor. */
+	static void fluctuation() {
+		eq("fluctuation on by default", true, P.dayFluctuation);
+		near("limit: band middles 17.5 away", 0.45 * 17.5, TempCurves.fluctuationLimit(50, 50, 50, P));
+		near("limit: neighbor season nearer", 0.45 * 5, TempCurves.fluctuationLimit(50, 45, 50, P));
+		near("limit: on an edge, middles 7.5 away", 0.45 * 7.5, TempCurves.fluctuationLimit(25, 25, 25, P));
+		eq("same pick all day", TempCurves.fluctuationPick(100), TempCurves.fluctuationPick(11999));
+		eq("night picks anew", false, TempCurves.fluctuationPick(100) == TempCurves.fluctuationPick(12000));
+		double lo = 1, hi = -1;
+		for (long d = 0; d < 2000; d++) {
+			double f = TempCurves.fluctuationPick(d * 12000);
+			lo = Math.min(lo, f);
+			hi = Math.max(hi, f);
+		}
+		eq("picks inside -1..1 and spread", true, lo >= -1 && hi <= 1 && lo < -0.9 && hi > 0.9);
+		// a temperate winter keeps snowing: the pick never lifts it past 25 from y48 up
+		TempCurves.Inputs in = new TempCurves.Inputs();
+		in.climate = Climate.TEMPERATE;
+		in.y = 56;
+		in.sky = true;
+		in.sub = 10;
+		in.subPos = 10.5;
+		in.subDays = 8;
+		boolean allSnow = true, anyBelow = false;
+		for (long d = 0; d < 200; d++) {
+			in.dayTime = d * 12000 + 6000;
+			double t = TempCurves.seasonBase(in, true, P);
+			allSnow &= TempCurves.snows(in, P);
+			anyBelow |= t < 25 - 1e-9;
+			if (t > 25 + 1e-9) allSnow = false;
+		}
+		eq("winter never lifted past 25", true, allSnow);
+		eq("winter fluctuates downward", true, anyBelow);
 	}
 
 	private static void near(String what, double want, double got) {

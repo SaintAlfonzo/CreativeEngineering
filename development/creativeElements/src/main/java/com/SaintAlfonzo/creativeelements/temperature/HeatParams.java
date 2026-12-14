@@ -70,6 +70,12 @@ public final class HeatParams {
 	public double drinkPoints = 20;
 	/** Each filled waterskin in the hotbar or offhand pulls the surroundings this share toward its water, at most heldMax. */
 	public double heldShare = 0.1, heldMax = 0.2;
+	/**
+	 * Cooking for Blockheads fridge (CS-141, row temperature #88): skins inside cool fridgeCoolPerUpdate points at each
+	 * of fridgeUpdatesPerDay fixed times of day, down to fridgeWater (chilly, not freezing); hotter water takes longer.
+	 */
+	public double fridgeWater = 30, fridgeCoolPerUpdate = 10;
+	public int fridgeUpdatesPerDay = 8;
 
 	// ── kegs (2.11) ─────────────────────────────────────────────────────
 	/** Fermenting speed at the cold and warm edge of the keg's step. */

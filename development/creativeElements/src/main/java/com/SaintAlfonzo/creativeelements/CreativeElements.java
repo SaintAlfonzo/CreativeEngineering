@@ -167,6 +167,8 @@ public class CreativeElements {
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, com.SaintAlfonzo.creativeelements.temperature.Wetness::onRightClickItem);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.WaterTemp::onRightClickBlock);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.SoulFire::onTooltip);
+		// Projectile temperature (row temperature #104, CS-171): stray arrows, ice and snowballs cool, Parched arrows warm
+		com.SaintAlfonzo.creativeelements.temperature.ProjectileTemp.register();
 		// Temperature tooltips (row temperature #57): armor, insulators, food; the server's style is sent on join
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.TempTooltip::onTooltip);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.TempSync::onLogin);

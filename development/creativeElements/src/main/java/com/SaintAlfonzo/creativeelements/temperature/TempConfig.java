@@ -31,9 +31,8 @@ public final class TempConfig {
 			blizzardFloor, thunderWarm;
 	private final ForgeConfigSpec.DoubleValue night, flatTicks, timeMinY;
 	/** [temperature.season] (CS-48, CS-49; rows temperature #65, #66). */
-	private final ForgeConfigSpec.BooleanValue snowRegion, fluctuation;
-	private final ForgeConfigSpec.DoubleValue regionY, regionSnowValue, blendDays, nightLeadDays, fluctuationAmplitude,
-			fluctuationDays;
+	private final ForgeConfigSpec.BooleanValue snowRegion, dayFluctuation;
+	private final ForgeConfigSpec.DoubleValue regionY, regionTopY, regionSnowValue, gradientDays, nightLeadDays, fluctuationShare;
 	private final ForgeConfigSpec.BooleanValue fromSurface;
 	private final ForgeConfigSpec.DoubleValue surfaceDepth, lineY, depthTopY, dipY, dipValue, joinY, warmJoin, coolJoin;
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> depthShared;
@@ -137,18 +136,19 @@ public final class TempConfig {
 		timeMinY = dbl(b, "minY", "", d.timeMinY, -64, 2000);
 		b.pop();
 
-		b.comment("Season blend and the snow line region (CS-48, CS-49): temperate and cold biomes only.").push("season");
-		snowRegion = b.comment("Temperate and cold biomes treat regionY up to their first height snow line (the lowest y where",
-				"their coldest season plus height is cold) as one region at its average height offset; in their snow season",
-				"the region is lowered to regionSnowValue, so it snows from about regionY up. false: the height table alone.")
+		b.comment("Season gradient, day fluctuation and the snow line region (CS-48, CS-49, CS-138, CS-174).").push("season");
+		snowRegion = b.comment("Temperate and cold biomes treat regionY up to their first height snow line (at most regionTopY)",
+				"as one region at its average height offset; in their snow season the season value from regionY up is lowered",
+				"to regionSnowValue, so winter snows from regionY up. false: the height table alone.")
 				.define("snowRegion", d.snowRegion);
 		regionY = dbl(b, "regionY", "Bottom of the region.", d.regionY, -64, 320);
-		regionSnowValue = dbl(b, "regionSnowValue", "Most the region reads in its snow season (cold's top edge snows).", d.regionSnowValue, 0, 100);
-		blendDays = dbl(b, "blendDays", "Days over which a season value moves to the next sub-season's (centered on the change); 0 = one step.", d.blendDays, 0, 100);
-		nightLeadDays = dbl(b, "nightLeadDays", "Nights run this many days ahead in the blend, so they reach the next value earlier.", d.nightLeadDays, 0, 100);
-		fluctuation = b.comment("A regular sine-wave fluctuation of the season value.").define("fluctuation", d.fluctuation);
-		fluctuationAmplitude = dbl(b, "fluctuationAmplitude", "Plus or minus, in points.", d.fluctuationAmplitude, 0, 50);
-		fluctuationDays = dbl(b, "fluctuationDays", "One full wave, in days.", d.fluctuationDays, 0.1, 1000);
+		regionTopY = dbl(b, "regionTopY", "Highest the region's top (the first height snow line) may be.", d.regionTopY, -64, 4096);
+		regionSnowValue = dbl(b, "regionSnowValue", "Most the season value reads in a snow season from regionY up (cold's top edge snows).", d.regionSnowValue, 0, 100);
+		gradientDays = dbl(b, "gradientDays", "Days before and days after each season change over which temperate, cold, tropical and dry values move to the next season's, applied once a day; 0 = one step.", d.gradientDays, 0, 100);
+		nightLeadDays = dbl(b, "nightLeadDays", "Nights run this many days ahead in the gradient, so they reach the next value earlier.", d.nightLeadDays, 0, 100);
+		dayFluctuation = b.comment("A fluctuation picked at the start of each day and each night, less than halfway to the nearest",
+				"neighboring season value or level middle.").define("dayFluctuation", d.dayFluctuation);
+		fluctuationShare = dbl(b, "fluctuationShare", "Most share of that distance a pick may reach (below 0.5).", d.fluctuationShare, 0, 0.5);
 		b.pop();
 
 		b.comment("Underground (2.5).").push("underground");
@@ -325,12 +325,12 @@ public final class TempConfig {
 		p.timeMinY = timeMinY.get();
 		p.snowRegion = snowRegion.get();
 		p.regionY = regionY.get();
+		p.regionTopY = regionTopY.get();
 		p.regionSnowValue = regionSnowValue.get();
-		p.blendDays = blendDays.get();
+		p.gradientDays = gradientDays.get();
 		p.nightLeadDays = nightLeadDays.get();
-		p.fluctuation = fluctuation.get();
-		p.fluctuationAmplitude = fluctuationAmplitude.get();
-		p.fluctuationDays = fluctuationDays.get();
+		p.dayFluctuation = dayFluctuation.get();
+		p.fluctuationShare = fluctuationShare.get();
 		p.fromSurface = fromSurface.get();
 		p.surfaceDepth = surfaceDepth.get();
 		p.lineY = lineY.get();

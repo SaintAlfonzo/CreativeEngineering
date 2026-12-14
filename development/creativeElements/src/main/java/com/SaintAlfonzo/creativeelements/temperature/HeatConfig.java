@@ -16,7 +16,8 @@ public final class HeatConfig {
 	private final ForgeConfigSpec.IntValue waterLevelsBelow, lavaBurningTicks, reach, maxSources, cacheTicks, stickyTicks;
 	private final ForgeConfigSpec.DoubleValue waterMax, neutralSkin, pipeShare, share, wall, belowWater, soulTarget,
 			wetShare, rainMax, rainPerSecond, drySecondsCold, drySecondsMid, drySecondsHot, netherDry, stickyJump,
-			drinkPoints, heldShare, heldMax, kegSlow, kegFast, soulCoolPerSecond;
+			drinkPoints, heldShare, heldMax, kegSlow, kegFast, soulCoolPerSecond, fridgeWater, fridgeCoolPerUpdate;
+	private final ForgeConfigSpec.IntValue fridgeUpdatesPerDay;
 	private final ForgeConfigSpec.ConfigValue<List<? extends String>> warmWaterBiomes;
 	/** Block sources: "id=temperature", "#tag=temperature", "id=soul" (pulls toward soulTarget), "id=blaze" (Create's burner). */
 	public final ForgeConfigSpec.ConfigValue<List<? extends String>> blocks;
@@ -29,6 +30,9 @@ public final class HeatConfig {
 	/** Machines whose running state lives in the block entity (CS-68 machines, row temperature #91). */
 	public final ForgeConfigSpec.ConfigValue<List<? extends String>> machineHeat;
 	private final ForgeConfigSpec.DoubleValue pneumaticMinDelta;
+	/** Projectile temperature (CS-171, row temperature #104): "entity id=points" or "owner entity id>points". */
+	public final ForgeConfigSpec.ConfigValue<List<? extends String>> projectiles;
+	public final ForgeConfigSpec.DoubleValue projectilePoints;
 
 	private volatile HeatParams snapshot;
 
@@ -46,6 +50,12 @@ public final class HeatConfig {
 		heldShare = dbl(b, "heldShare", "Each filled waterskin in the hotbar or offhand pulls the surroundings this share toward its water.",
 				d.heldShare, 0, 1);
 		heldMax = dbl(b, "heldMax", "At most this share for all held waterskins.", d.heldMax, 0, 1);
+		fridgeWater = dbl(b, "fridgeWater", "A Cooking for Blockheads fridge cools waterskins down to this (points; 30 is chilly, not freezing).",
+				d.fridgeWater, 0, 100);
+		fridgeCoolPerUpdate = dbl(b, "fridgeCoolPerUpdate", "Points a fridge cools a waterskin at each update (hotter water takes longer).",
+				d.fridgeCoolPerUpdate, 0, 100);
+		fridgeUpdatesPerDay = b.comment("Fixed times a day the fridge cooling updates (evenly from dawn).")
+				.defineInRange("fridgeUpdatesPerDay", d.fridgeUpdatesPerDay, 1, 96);
 		lavaBurningTicks = b.comment("Lava: the body is at least hot at once and at least burning after this many ticks.")
 				.defineInRange("lavaBurningTicks", d.lavaBurningTicks, 0, 1200);
 		fluids = b.comment("Fluid temperatures for someone in the fluid and for tanks and pipes: \"fluid id=points\" or",
@@ -84,6 +94,12 @@ public final class HeatConfig {
 				.defineListAllowEmpty(List.of("machineHeat"), HeatConfig::defaultMachines, o -> o instanceof String);
 		pneumaticMinDelta = dbl(b, "pneumaticMinDelta", "PneumaticCraft heat blocks count by their own temperature (hot or cold)"
 				+ " once this many kelvin off their ambient. Needs machines = true.", d.pneumaticMinDelta, 0, 2000);
+		projectiles = b.comment("Projectile temperature (CS-171): a player hit moves the body toward these points, never past",
+				"them and never the other way. \"projectile id=points\", or \"shooter id>points\" for arrows a mob shot.")
+				.defineListAllowEmpty(List.of("projectiles"), () -> List.of("minecraft:snowball=17.5", "frostbittenbackport:ice_ball=17.5",
+						"alexsmobs:ice_shard=17.5", "minecraft:stray>17.5", "frostbittenbackport:parched>67.5"), o -> o instanceof String);
+		projectilePoints = b.comment("Most one projectile hit moves the body (points; 15 = one level).")
+				.defineInRange("projectilePoints", 15.0, 0, 100);
 		b.pop();
 
 		b.comment("Wetness and drying (2.9).").push("wetness");
@@ -202,6 +218,9 @@ public final class HeatConfig {
 		p.drinkPoints = drinkPoints.get();
 		p.heldShare = heldShare.get();
 		p.heldMax = heldMax.get();
+		p.fridgeWater = fridgeWater.get();
+		p.fridgeCoolPerUpdate = fridgeCoolPerUpdate.get();
+		p.fridgeUpdatesPerDay = fridgeUpdatesPerDay.get();
 		p.kegSlow = kegSlow.get();
 		p.kegFast = kegFast.get();
 		return p;

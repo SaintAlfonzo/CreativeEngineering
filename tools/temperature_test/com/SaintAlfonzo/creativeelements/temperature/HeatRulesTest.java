@@ -25,6 +25,7 @@ public final class HeatRulesTest {
 		machines();
 		heatedWater();
 		supercooled();
+		projectiles();
 		gauge();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
@@ -185,6 +186,10 @@ public final class HeatRulesTest {
 		eq("4 blocks over lava is not heated", 0, HeatRules.heatedWater(g, 60, 0, 0));
 		near("burning step", 95, HeatRules.heatedWaterTemp(3, P));
 		near("warm step", 67.5, HeatRules.heatedWaterTemp(1, P));
+		// CSW-H46 (CS-163): in heated water the step value itself, no blend with the surroundings
+		near("heated: hot step over a cold world", 82.5, HeatRules.heatedOverride(20, HeatRules.heatedWaterTemp(2, P)));
+		near("heated: burning step, sources ignored", 95, HeatRules.heatedOverride(99, HeatRules.heatedWaterTemp(3, P)));
+		near("not heated: surroundings kept", 40, HeatRules.heatedOverride(40, HeatRules.heatedWaterTemp(0, P)));
 	}
 
 	// CSW-H33: supercooled water is below 0 C (11.7, row temperature #88)
@@ -193,6 +198,28 @@ public final class HeatRulesTest {
 		eq("25 (0 C) not", false, HeatRules.supercooled(25, P));
 		eq("fridge water 17.5 supercooled", true, HeatRules.supercooled(17.5, P));
 		near("fridge water round trip", 17.5, HeatRules.skinWater(HeatRules.skinColdSweat(17.5), true, H));
+		// CSW-H47 (CS-141): the fridge cools to 30 (chilly, not supercooled) at 8 fixed times a day, hotter takes longer
+		near("fridge target 30", 30, H.fridgeWater);
+		eq("fridge water not supercooled", false, HeatRules.supercooled(H.fridgeWater, P));
+		eq("no update inside one slot", 0L, HeatRules.fridgeUpdates(100, 2900, 8));
+		eq("one update crossing 3000", 1L, HeatRules.fridgeUpdates(2900, 3100, 8));
+		eq("8 updates a day", 8L, HeatRules.fridgeUpdates(500, 24500, 8));
+		near("50 after 1 update", 40, HeatRules.fridgeWater(50, 1, 10, 30));
+		near("50 after 2 updates reaches 30", 30, HeatRules.fridgeWater(50, 2, 10, 30));
+		near("never below 30", 30, HeatRules.fridgeWater(50, 9, 10, 30));
+		near("hot water after 2 updates still warm", 62.5, HeatRules.fridgeWater(82.5, 2, 10, 30));
+		near("colder water unchanged", 17.5, HeatRules.fridgeWater(17.5, 5, 10, 30));
+	}
+
+	// CSW-H48: projectile temperature (CS-171, row temperature #104): one level toward the target, never past, never away
+	static void projectiles() {
+		near("snowball cools 50 by one level", 35, HeatRules.projectile(50, 17.5, 15, 50));
+		near("stray arrow stops at mid cold", 17.5, HeatRules.projectile(25, 17.5, 15, 50));
+		near("cold projectile never warms a freezing body", 5, HeatRules.projectile(5, 17.5, 15, 50));
+		near("warm projectile never cools a hot body", 82.5, HeatRules.projectile(82.5, 67.5, 15, 50));
+		near("Parched arrow warms 40 by one level", 55, HeatRules.projectile(40, 67.5, 15, 50));
+		near("Parched arrow stops at mid warm", 67.5, HeatRules.projectile(60, 67.5, 15, 50));
+		near("no target", 50, HeatRules.projectile(50, Double.NaN, 15, 50));
 	}
 
 	// CSW-H35: the Thermometer gauge's frames and number (11.1, row temperature #69)

@@ -490,6 +490,14 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-229 Felsic per piece (server):** in a freezing place (5) with one Felsic helmet -> `/elementstemp` target a
   quarter closer to chilly's cold edge (25) than with a manasteel helmet; two pieces -> half; four -> 25 and the body
   never below 25. (`temperature #57`, `#90`, CS-135)
+- [ ] **CSW-230 Season gradient and day fluctuation (server):** temperate plains at y70, `/time set` to the day
+  before Early Summer (Serene Seasons `/season set`), `/elementstemp` at noon -> base about 1.5 above 50 plus the day
+  fluctuation; at midnight the base reads the next day's value; step 4 days on -> 67.5 plus fluctuation; the
+  fluctuation changes at dawn and at dusk and stays under 7.9 points at 50; in Mid Winter the base never reads above
+  25 and it snows from y48 up (`temperature #65`, `#66`, `#107`, `#108`).
+- [ ] **CSW-231 Projectile temperature (server):** body at 50 (`/elementstemp`), hit by a snowball -> 35; by a stray's
+  arrow at 25 -> 17.5; body 5, a snowball -> stays 5; body 40, a Parched's arrow -> 55 (`temperature #104`).
+- [ ] **CSW-232 Soul fire overlay (client, user check):** see testing/user_checks.md (`temperature #73`, CS-183).
 - [ ] **CSW-32 Inventory hover:** open the inventory, hover the icon -> body and surroundings levels and the Thermometer
   hint; put Cold Sweat's Thermometer in the inventory or the charm slot -> numbers in the client unit and the
   acclimation (drift speed) line.
