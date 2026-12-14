@@ -375,12 +375,19 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown effe
 @family server/entities/gameplay
 @group A
 @commands six NoAI husks (named c25fr, c25co, c25ch, c25wa, c25ho, c25bu) get `creativeelements:<level>` for 600 s; `attribute ... modifier value get` of the LevelEffect UUIDs 5101 slow, 5102 fast, 5104 attack damage on the husks; 5103 attack speed on survival bots (husks have no attack_speed attribute: r1213b2) c25 (cold) and c25f (freezing); `data get` ActiveEffects; a survival bot gets `creativeelements:cold`, read 3 s later; gamemode creative, read 3 s later
-@pass freezing and cold: slow -0.15, attack speed -0.2; chilly: no slow; warm: fast 0.05; hot: slow -0.15, fast 0.1, attack damage -0.15; burning: fast 0.6, attack damage -0.15; no milk bucket in the level effects' CurativeItems; the survival bot still has `creativeelements:cold` after 3 s (doc), the creative bot has none. LOOK: JEED hover text, jump, mining, bow, sprint (CQ-CSW-25)
+@pass freezing and cold: slow -0.15, attack speed -0.2; chilly: no slow; warm: fast 0.05; hot: no slow (CS-217), fast 0.1, attack damage -0.15; burning: fast 0.6, attack damage -0.15; no milk bucket in the level effects' CurativeItems; the survival bot still has `creativeelements:cold` after 3 s (doc), the creative bot has none. LOOK: JEED hover text, jump, mining, bow, sprint (CQ-CSW-25)
 @fails LevelEffect.addAttributeModifiers / EffectRules features; the survival bot losing the effect = TempEffects.second setLevel (code takes a given level effect off when the body is comfortable; doc vs code, product question)
 @from CSW-25
 @reviewed 2026-12-14
 @absent creativeelements:burning creativeelements:chilly creativeelements:cold creativeelements:freezing creativeelements:hot creativeelements:warm (registered after the last /dumpall: Cold Sweat and Creative Elements content is new on 2026-12-06)
 pace 0.5
+# BF-FIX r1213b5 2026-12-14: every husk read cold's -0.15 slowness and nothing else: mob temperature (MobTemperature,
+# kind zombie) replaced the given level effect with the husk's own level in the cold world. Husks are made immune by a
+# [temperature.mobs] overrides row for this test (restored at the end), so only the given effect acts. Hot: no slow
+# since CS-217 (2026-12-13)
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs overrides '["minecraft:husk=immune,none"]'
+restart
+bootexpect Done \(
 > forceload add 16800 16000 16815 16015
 > gamerule doMobSpawning false
 > time set midnight
@@ -414,7 +421,7 @@ expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101 on attribute .* fo
 expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101 on attribute .* for entity c25co is -0\.15
 reject Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101 on attribute .* for entity c25ch
 expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102 on attribute .* for entity c25wa is 0\.05
-expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101 on attribute .* for entity c25ho is -0\.15
+reject Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101 on attribute .* for entity c25ho
 expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102 on attribute .* for entity c25ho is 0\.1
 expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5104 on attribute .* for entity c25ho is -0\.15
 expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102 on attribute .* for entity c25bu is 0\.6
@@ -447,6 +454,9 @@ sleep 3
 > cdevtest player c25
 count name=c25 effects=\S*creativeelements:cold:0: == 1
 > kill @e[tag=c25]
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs overrides '[]'
+restart
+bootexpect Done \(
 > pbot remove c25
 > pbot remove c25f
 > fill 16801 -61 16001 16814 -56 16014 minecraft:air

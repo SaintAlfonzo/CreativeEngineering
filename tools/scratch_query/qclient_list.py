@@ -9,6 +9,9 @@
         (tools/client_capture/run_captures.py serve); the run stops when GAME/cdev_channel is gone, when the client
         PID (--pid) is dead, or when qrun reports the driver not serving (the channel dir outlives a crashed client:
         r1209ff ran 35 lines into a dead client before this check).
+        Own-launch rows: a row whose @group says "own launch" (IP-64: a world without cheats, served with --world-src)
+        cannot run on the shared capture world, so its id is dropped from the line and logged `skipped (own launch)`;
+        run it alone on its own serve (2026-12-14, r1213b8 judged IP-64 FAIL on the cheats-on capture world).
 """
 import os
 import subprocess
@@ -17,6 +20,22 @@ import time
 from pathlib import Path
 
 INST = Path(__file__).resolve().parents[2]
+
+
+def own_launch_ids(batch):
+	"""Ids of the batch's rows whose @group says "own launch" (they need their own client serve)."""
+	sys.path.insert(0, str(INST / 'tools/scratch_query'))
+	import qrows
+	out = set()
+	try:
+		qb = qrows.load(INST / batch, errors=[])
+	except Exception:
+		return out
+	for sec in qb['sections']:
+		for kind, r in sec['items']:
+			if kind == 'row' and 'own launch' in r['meta'].get('group', '').lower():
+				out.add(r['id'])
+	return out
 
 
 def main(argv):
@@ -35,6 +54,15 @@ def main(argv):
 			log.write('%s line %d %s skipped (pair)\n' % (time.strftime('%H:%M:%S'), n, batch))
 			log.flush()
 			continue
+		own = own_launch_ids(batch)
+		if own and own & set(ids.split(',')):
+			kept = [i for i in ids.split(',') if i not in own]
+			log.write('%s line %d %s skipped (own launch): %s\n' % (time.strftime('%H:%M:%S'), n, batch,
+				','.join(i for i in ids.split(',') if i in own)))
+			log.flush()
+			if not kept:
+				continue
+			ids = ','.join(kept)
 		pid = int(argv[argv.index('--pid') + 1]) if '--pid' in argv else 0
 		alive = True
 		if pid:

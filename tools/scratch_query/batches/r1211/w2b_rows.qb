@@ -92,12 +92,16 @@ expect verb=tag kind=item tag=forge:nuggets/copper n=1 ids=create:copper_nugget(
 @@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/jei/OperatorOnlyJEI.java kubejs/data/creativecompat/tags/items/physics/jei_operator_only.json
 @@table
 ## IP-64 | Single player without cheats: survival hides the operator-only items, creative shows them, survival hides them again; Open to LAN with cheats -> shown in survival
-@group client
+@group client (own launch, world without cheats: file header)
+@reviewed 2026-12-14
 @client true
 @commands OWN LAUNCH on a no-cheats world (see the file header): survival, JEI searches; driver `gamemode creative`, searches; survival, searches; pause menu -> Open to LAN, Allow Cheats on, Start LAN World; searches
 @pass survival without cheats: `command block`, `barrier`, `creative motor`, `debug` list none of minecraft:command_block, minecraft:barrier, create:creative_motor, minecraft:debug_stick; `spawn egg` n >= 1, `loot crate` lists ftbquests:lootcrate; creative: all four back within 20 ticks; survival: gone again; after Open to LAN with cheats (operator, survival): back
 @fails OperatorOnlyJEI.allowed (hasPermissions(2) or creative on the integrated server), its 10-tick check, the tag creativecompat:physics/jei_operator_only (tools/item_physics_audit.py); a row fault when the world had cheats on (every search shows the items)
 @from IP-64
+# 2026-12-14 (r1213b8 FAIL, setup): run on the shared capture world (cheats on, the owner is level 4), so every search
+# listed the operator items. The pass cannot change (the row tests the no-cheats world), so @group says own launch and
+# qclient_list.py drops the row from a shared pass; run it alone on a `serve --world-src` copy without cheats.
 do {"macro": "clean_shot"}
 do {"cmd": "gamemode survival", "allow_fail": true}
 do {"wait": "jei"}

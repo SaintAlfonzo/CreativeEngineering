@@ -51,7 +51,9 @@ Batch format (one directive per line, '#' comments, blank lines ignored):
     > command                     console command (server) or chat command typed into the window (client)
     sleep N                       wait N seconds
     waitlog REGEX [SECS]          wait until the row's log segment matches (default 120 s); FAIL on timeout. A repeat
-                                  of an earlier waitlog pattern in the same row waits for a new matching line
+                                  of an earlier waitlog pattern in the same row waits for a new matching line;
+                                  Forge's boot-time `EventSubclassTransformer ... Could not find parent` lines never
+                                  match (WAITLOG_NOISE), so `(is at|Could not find)` waits for the command's reply
     expect REGEX                  the row's log segment must match
     reject REGEX                  the row's log segment must not match
     count REGEX OP N              lines of the segment matching REGEX, OP one of == >= <= > <
@@ -554,6 +556,13 @@ BENIGN_BOOT = [
 ]
 
 
+# Lines a waitlog never matches (SQ-WGE-12): Forge's EventSubclassTransformer logs `Could not find
+# parent net/minecraft/client/...` ERRORs on every dedicated-server boot (GeckoLib and other client classes), so the
+# 340 waitlogs written `(... is at|Could not find) SECS` ended at once when their segment held a restart boot, and the
+# capture after them ran before the locate answered. A waitlog wants a command reply, never this transformer line.
+WAITLOG_NOISE = re.compile(r"EventSubclassTransformer/EVENTBUS\]: Could not find parent ")
+
+
 def benign(line):
 	"""True for a known benign boot line (BENIGN_BOOT); reject-type checks skip it."""
 	return ("Error parsing recipe " in line or "custom advancement " in line) and any(r.search(line) for r in BENIGN_BOOT)
@@ -727,7 +736,7 @@ def run_row(t, row, res, checks=None):
 			pat, secs = (parts[0], float(parts[1])) if len(parts) == 2 and parts[1].isdigit() else (arg, 120.0)
 			rx, end, ok = re.compile(pat), time.time() + secs, True
 			need = wl_seen.get((side, pat), 0)
-			while (got := sum(1 for l in since(off, side) if rx.search(l))) <= need:
+			while (got := sum(1 for l in since(off, side) if rx.search(l) and not WAITLOG_NOISE.search(l))) <= need:
 				if time.time() > end:
 					ok = False
 					break

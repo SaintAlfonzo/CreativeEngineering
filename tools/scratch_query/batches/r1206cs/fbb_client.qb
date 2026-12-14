@@ -25,20 +25,23 @@
 @pass FBB-01b: the target reads entity frostbittenbackport:frostbitten; JEI finds "Frostbitten" (n 1 or more); tooltips read "Frostbitten Spawn Egg", "Ice Ball", "Sharp Icicle"; LOOK: 26.4 frost texture with the outer layer on arms and legs, the baby with the 26.4 baby texture and no frost layer, WTHIT "Frostbitten", the egg untinted (owner)
 @fails client/FrostbittenRenderer, FrostbittenOuterLayer, Baby Mobs kit (Creative Worldgen); assets/frostbittenbackport/lang/en_us.json
 @absent frostbittenbackport:frostbitten frostbittenbackport:frostbitten_spawn_egg frostbittenbackport:ice_ball frostbittenbackport:sharp_icicle (registered after the last /dumpall)
+@reviewed 2026-12-14
 @from FBB-01
+# 2026-12-14 (r1213b8 FAIL, row fault): look.from y is the eye; "45 100 0" put the feet at 98.38 inside the y 99 floor
+# (suffocation, READ target miss). Eye now 101.62 over the y 100 floor top (gotchas: Clients, look.from).
 do {"macro": "clean_shot"}
 do {"cmd": "gamemode survival", "allow_fail": true}
 do {"cmd": "time set 18000", "allow_fail": true}
 do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
 do {"cmd": "fill 40 100 -3 50 104 10 minecraft:air", "allow_fail": true}
-do {"look": {"from": "45 100 0", "yaw": 0, "pitch": 10}}
+do {"look": {"from": "45.5 101.62 0.5", "yaw": 0, "pitch": 10}}
 do {"fly": false}
 do {"cmd": "summon frostbittenbackport:frostbitten 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"cfb01\"]}"}
 do {"cmd": "summon frostbittenbackport:frostbitten 47.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,IsBaby:1b,Rotation:[180f,0f],Tags:[\"cfb01\"]}"}
 do {"wait": 20}
 do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
 shot frostbitten_front
-do {"look": {"from": "46 100 6", "yaw": 180, "pitch": 10}}
+do {"look": {"from": "46.5 101.62 6.5", "yaw": 180, "pitch": 10}}
 do {"wait": 10}
 shot frostbitten_back
 do {"wait": "jei"}
@@ -55,11 +58,15 @@ look FBB-01b owner: frostbitten_front and frostbitten_back show the 26.4 frost t
 ## FBB-03b | Freezing in the UI: icon, overlay, JEED text, JEI potions and arrows
 @group client
 @client true
-@commands survival; `effect give @s frostbittenbackport:freezing 30`; shots after 8 s (overlay) and of the inventory; JEI searches "Freezing" and "Arrow of Freezing"
-@pass FBB-03b: the effect read shows frostbittenbackport:freezing; JEI "Freezing" n 4 or more (potion, splash, lingering, arrow; plus the temperature level name); "Arrow of Freezing" n 1 or more; LOOK: the frost overlay full after about 7 s, the 26.4 snowflake icon in HUD and inventory, JEED text, the name clash with the temperature level (CS-85) (owner)
+@commands survival; `effect give @s frostbittenbackport:freezing 30`; shots after 8 s (overlay) and of the inventory; JEI searches "Potion of Frost" and "Arrow of Frost" (the pack names the effect and potions Frost)
+@pass FBB-03b: the effect read shows frostbittenbackport:freezing; JEI "Potion of Frost" n 3 or more (potion, splash, lingering, each also long); "Arrow of Frost" n 1 or more; LOOK: the frost overlay full after about 7 s, the 26.4 snowflake icon in HUD and inventory, JEED text, the name clash with the temperature level (CS-85) (owner)
 @fails effect/FreezingEffect, client particles and icon; Creative Brewing potion pipeline (FB_POTION_MIXES); JEED description lang
 @absent frostbittenbackport:freezing (registered after the last /dumpall)
+@reviewed 2026-12-14
 @from FBB-03
+# 2026-12-14 (r1213b8 FAIL, row fault): the pack renames this effect and its potions to Frost (frostbitten_backport.md
+# "Frost", kubejs/client_scripts/namechanges.js), so "Freezing" found 2 other items and "Arrow of Freezing" 0. CQ-CSW-99
+# in the same pass read "frost" n 46 with potion, splash, lingering and tipped arrow twice each. Searches renamed.
 do {"macro": "clean_shot"}
 do {"cmd": "gamemode survival", "allow_fail": true}
 do {"cmd": "time set noon", "allow_fail": true}
@@ -77,12 +84,12 @@ shot freezing_inventory
 do {"screen": "close"}
 do {"cmd": "effect clear @s", "allow_fail": true}
 do {"wait": "jei"}
-do {"jei_search": "Freezing", "expect": "n ([4-9]|\\d\\d)"}
+do {"jei_search": "Potion of Frost", "expect": "n ([3-9]|\\d\\d)"}
 shot jei_freezing
-do {"jei_search": "Arrow of Freezing", "expect": "n [1-9]"}
+do {"jei_search": "Arrow of Frost", "expect": "n [1-9]"}
 do {"jei_search": ""}
 do {"macro": "clean_shot_end"}
-look FBB-03b owner: freezing_overlay shows the full frost overlay; freezing_inventory the 26.4 snowflake icon; jei_freezing the four potion forms (45 s and 1:30); the JEED text by hand
+look FBB-03b owner: freezing_overlay shows the full frost overlay; freezing_inventory the 26.4 snowflake icon; jei_freezing the Potion of Frost forms (45 s and 1:30); the JEED text by hand
 
 ## FBB-07b | 26.4 ice and snow blocks in the UI: JEI and creative tab names, WTHIT names; no 26.4 icicle item and no brittle ice in JEI
 @group client
@@ -147,7 +154,11 @@ look FBB-07b owner: blocks_row shows the 26.4 textures; the WTHIT shots name Sno
 @pass FBB-10b: the icicle item tooltip reads "Icicle"; targets read the right block ids; LOOK: WTHIT "Icicle", "Icicle", then "Thin Icicle" or "Thick Icicle"; a collared thin column of 4 or more still "Thin Icicle"; the item icon in the 26.4 palette (owner)
 @fails Creative Compat WthitIcicles ([icicles] wthitNames), IwIciclePlaceMixin; kubejs/assets/immersive_weathering textures (FB-8)
 @absent frostbittenbackport:icicle (registered after the last /dumpall)
+@reviewed 2026-12-14
 @from FBB-10
+# 2026-12-14 (r1213b8 FAIL, row fault): eye at y 100 (feet in the floor) and a fixed pitch -45 aimed below the icicles
+# (READ target block minecraft:stone at 78 99 -2). Eye now 101.62 and `at` the bottom block of each column; every
+# column gets its target read.
 do {"macro": "clean_shot"}
 do {"cmd": "gamemode creative", "allow_fail": true}
 do {"cmd": "time set noon", "allow_fail": true}
@@ -166,19 +177,22 @@ do {"cmd": "setblock 84 105 2 frostbittenbackport:icicle[vertical_direction=down
 do {"cmd": "setblock 84 104 2 frostbittenbackport:icicle[vertical_direction=down,thickness=middle]"}
 do {"cmd": "setblock 84 103 2 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]"}
 do {"cmd": "setblock 84 102 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
-do {"look": {"from": "78.5 100 -1.5", "yaw": 0, "pitch": -45}}
+do {"look": {"from": "78.5 101.62 -1.5", "at": "78 106 2"}}
 do {"fly": true}
 do {"wait": 10}
 do {"target": true, "expect": "block frostbittenbackport:icicle"}
 shot wthit_thin_1
-do {"look": {"from": "80.5 100 -1.5", "yaw": 0, "pitch": -45}}
+do {"look": {"from": "80.5 101.62 -1.5", "at": "80 105 2"}}
 do {"wait": 10}
+do {"target": true, "expect": "block frostbittenbackport:icicle"}
 shot wthit_thin_2
-do {"look": {"from": "82.5 100 -1.5", "yaw": 0, "pitch": -40}}
+do {"look": {"from": "82.5 101.62 -1.5", "at": "82 104 2"}}
 do {"wait": 10}
+do {"target": true, "expect": "block frostbittenbackport:icicle"}
 shot wthit_thin_3
-do {"look": {"from": "84.5 100 -1.5", "yaw": 0, "pitch": -30}}
+do {"look": {"from": "84.5 101.62 -1.5", "at": "84 102 2"}}
 do {"wait": 10}
+do {"target": true, "expect": "block frostbittenbackport:icicle"}
 shot wthit_thin_5
 do {"cmd": "fill 76 100 -3 92 106 6 minecraft:air", "allow_fail": true}
 do {"macro": "clean_shot_end"}

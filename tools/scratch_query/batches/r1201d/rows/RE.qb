@@ -424,7 +424,7 @@ look the recipes summary line (n=) is above 0 or says why S&D builds its mixer c
 @commands platform at 0 100 0; five wooden cauldrons filled with water, milk, goat milk, nut milk, honey (bucket clicks) and one empty; hotbar with the wooden bucket and its six filled buckets; shots of the cauldrons and the hotbar
 @pass LOOK: the cauldron shows spruce wood (painted onto the vanilla cauldron shape), the feet gap as vanilla's; each fluid's surface at full height with its own color (water biome-tinted); each bucket shows its own fill (milk from vanilla's milk bucket, sap from Hearth and Harvest's, honey from Create's, goat milk from Hearth and Harvest's goat milk bucket, nut milk the bottle's color), none the water bucket; no missing-texture log line
 @fails CD `assets/creativedelight/textures/block/wooden_cauldron_*`, `textures/item/wooden_*_bucket`; the block entity renderer in `farm/bucket/client/` (fluid still sprite and tint)
-@reviewed 2026-11-21
+@reviewed 2026-12-14
 @absent creativedelight:wooden_cauldron creativedelight:wooden_goat_milk_bucket creativedelight:wooden_nut_milk_bucket (registered by the Creative Delight jar of 2026-11-21, after the last /dumpall)
 > fill 0 100 0 10 100 10 minecraft:stone
 > fill 0 101 0 10 104 10 minecraft:air
@@ -442,20 +442,31 @@ look the recipes summary line (n=) is above 0 or says why S&D builds its mixer c
 > item replace entity @s hotbar.5 with creativedelight:wooden_sap_bucket
 > item replace entity @s hotbar.6 with creativedelight:wooden_bucket
 > item replace entity @s hotbar.7 with creativedelight:wooden_cauldron
+# 2026-12-14 (r1213b8 FAIL, row fault): the first two `use` steps ran right after the first tp onto the platform and
+# read "no block targeted"; cauldrons 3 to 5 took the bucket. Arrive first and wait for the chunks, and give each
+# look a few ticks before its use (the crosshair target updates on the next frame).
+do {"look": {"from": "5.5 104 0.5", "at": "5.5 101 5.5"}}
+do {"wait": "chunks"}
+do {"wait": 10}
 do {"slot": 0}
 do {"look": {"from": "1.5 103 2.5", "at": "1.5 101 4.5"}}
+do {"wait": 5}
 do {"use": "block"}
 do {"slot": 1}
 do {"look": {"from": "3.5 103 2.5", "at": "3.5 101 4.5"}}
+do {"wait": 5}
 do {"use": "block"}
 do {"slot": 2}
 do {"look": {"from": "5.5 103 2.5", "at": "5.5 101 4.5"}}
+do {"wait": 5}
 do {"use": "block"}
 do {"slot": 3}
 do {"look": {"from": "7.5 103 2.5", "at": "7.5 101 4.5"}}
+do {"wait": 5}
 do {"use": "block"}
 do {"slot": 4}
 do {"look": {"from": "9.5 103 2.5", "at": "9.5 101 4.5"}}
+do {"wait": 5}
 do {"use": "block"}
 > item replace entity @s hotbar.0 with creativedelight:wooden_water_bucket
 > item replace entity @s hotbar.1 with creativedelight:wooden_milk_bucket

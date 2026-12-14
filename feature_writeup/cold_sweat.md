@@ -576,8 +576,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-43 Acclimation:** spend 3 in-game days in a desert with a Thermometer -> "Acclimation: +6, used to heat" (about 6: the target is share 0.5 x the distance from the comfort center, capped at 10; `ClothingRules.acclimationTarget`),
   the hot level reads warm; die -> kept; go to a snowy biome -> it moves back. (CS-59, CS-65)
 - [ ] **CSW-44 Warm and Cool clothing tooltips:** hover leather boots -> "Warm clothing" and "Works in a cosmetic armor
-  slot"; iron, netherite, echo, Felsic and dragon pieces -> "Cool clothing" and the cosmetic line; a straw hat ->
-  none; JEI (U) on iron boots -> the Cool clothing page. (`temperature #28`)
+  slot"; iron, netherite, diamond, echo, Felsic and dragon pieces -> "Cool clothing" and the cosmetic line; a straw
+  hat (sun hat) -> "Cool clothing"; JEI (U) on iron boots -> the Cool clothing page. (`temperature #28`)
 - [ ] **CSW-45 Deep snow frost:** spawn on top of a 2-block (16-layer) pile and let the player settle before reading.
   No armor -> sinks to depth 8, the powder snow frost overlay grows, then freeze damage; leather boots only -> stands
   on top, no frost (boots stand on a pile); boots, crouching under the surface at depth 8 -> freezes until leggings

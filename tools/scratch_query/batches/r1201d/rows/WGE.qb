@@ -157,10 +157,14 @@ look rows/<ID>.shell.txt: 8 `weight x3 by hand` strings; weights acacia 30, birc
 ## SQ-WGE-04b | (A4)
 @phase long
 @group B, seed 8675309
-@commands `/cwglocate census 128 0 0` and `... 4000 4000` with `mysticrift_pillagers_towers_aris:*_pillager_tower` rows; compare with the pre-change census in `structure_group_estimates.md` (192 / 288 / 230 / 599 / 151 / 1304 / 242 chunks per start)
-@pass each tower type is 1.3 to 2.2 times as common as before where it is not biome-limited (acacia, birch, cherry, jungle, oak, desert); end (232) and mangrove (limited by its own 0.038 frequency) within 15 % of before; total pillager_settlements group not displacing camps, vehicles or statues by more than 15 % (they share the grid)
+@commands `/cwglocate census 128 0 0` and `... 4000 4000`; a shell pools the 8 `mysticrift_pillagers_towers_aris:*_pillager_tower` rows of both files (slots, predictedMaybe, built, misses by reason, takenBy)
+@pass both census files finished (cancelled false) with 0 false negatives; all 8 tower types listed in both (they stay members of the pillager_settlements grid); the shell exits 0. The pooled table (eligible slots, built, misses by reason, which members took the slots) is information for the owner: the weight change itself (x3, 1 per N estimates) is SQ-WGE-04a's offline check, and a census on the fixed test seed gives the same tower numbers every run (r1203d to r1213b4: 128 slots, 38 eligible, 1 built), so it holds no rate to compare with the old estimates
 @fails camps / statues fell: the group's other members lost slots, give the shortfall in the TODO row
-@reviewed 2026-11-16
+@reviewed 2026-12-14
+# 2026-12-14 (r1213b4 INCONCLUSIVE, row fault): the census JSON holds per-slot predictions, built and known starts and miss
+# reasons, not a start rate, and on seed 8675309 it is the same every run, so the 1.3 to 2.2 times look against the old
+# estimates could never be read. The row now checks what the census holds (finished, no false negatives, every tower
+# still in the grid) and prints the pooled tower table; the rate claim stays with SQ-WGE-04a (weights and estimates).
 > cwglocate census 128 0 0
 waitlog \[cwglocate\] census done 1800
 shell cp $INST/kubejs/exported/worldgen/locate_census.json ../wge04b_census_0_0.json 2>/dev/null || cp kubejs/exported/worldgen/locate_census.json ../wge04b_census_0_0.json; grep -o '"[a-z_]*:[a-z_]*_pillager_tower"[^}]*' ../wge04b_census_0_0.json | head -10
@@ -169,7 +173,8 @@ waitlog \[cwglocate\] census done 1800
 shell cp kubejs/exported/worldgen/locate_census.json ../wge04b_census_4000.json; grep -o '"[a-z_]*:[a-z_]*_pillager_tower"[^}]*' ../wge04b_census_4000.json | head -10
 reject census done \(stopped\)
 reject \d+ false negatives \(prediction bug
-look tower rows in both census files against structure_group_estimates.md (192 / 288 / 230 / 599 / 151 / 1304 / 242 chunks per start): acacia, birch, cherry, jungle, oak, desert 1.3 to 2.2 times as common; end and mangrove within 15 %; camps, vehicles, statues not down more than 15 %
+shell python3 -I -c "exec('import json,sys\nT=[\"acacia\",\"birch\",\"cherry\",\"desert\",\"end\",\"jungle\",\"mangrove\",\"oak_wood\"]\nok=True; P=dict()\nfor f in (\"../wge04b_census_0_0.json\",\"../wge04b_census_4000.json\"):\n d=json.load(open(f)); S=dict((s[\"structure\"],s) for s in d[\"structures\"])\n print(\"SQ-WGE-04b\",f,\"slotChunks\",d[\"slotChunks\"],\"cancelled\",d[\"cancelled\"],\"falseNegatives\",d[\"falseNegatives\"])\n ok=ok and not d[\"cancelled\"] and d[\"falseNegatives\"]==0\n for t in T:\n  s=S.get(\"mysticrift_pillagers_towers_aris:\"+t+\"_pillager_tower\")\n  if s is None: print(\"SQ-WGE-04b missing tower\",t,\"in\",f); ok=False; continue\n  q=P.setdefault(t,dict(slots=0,maybe=0,built=0,misses=0,why=dict(),taken=dict()))\n  q[\"slots\"]+=s[\"slots\"]; q[\"maybe\"]+=s[\"predictedMaybe\"]; q[\"built\"]+=s.get(\"built\",0); q[\"misses\"]+=s.get(\"misses\",0)\n  [q[\"why\"].__setitem__(k,q[\"why\"].get(k,0)+v) for k,v in s.get(\"missReasons\",dict()).items()]\n  [q[\"taken\"].__setitem__(k,q[\"taken\"].get(k,0)+v) for k,v in s.get(\"takenBy\",dict()).items()]\nfor t,q in P.items(): print(\"SQ-WGE-04b tower\",t,\"slots\",q[\"slots\"],\"eligible\",q[\"maybe\"],\"built\",q[\"built\"],\"misses\",q[\"misses\"],q[\"why\"],\"takenBy\",q[\"taken\"])\nprint(\"SQ-WGE-04b towers built\",sum(q[\"built\"] for q in P.values()),\"of\",sum(q[\"maybe\"] for q in P.values()),\"eligible slots (information)\")\nprint(\"SQ-WGE-04b census ok\" if ok else \"SQ-WGE-04b census BAD\")\nsys.exit(0 if ok else 1)')"
+
 ## SQ-WGE-05a | (A5)
 @group B, fresh world
 @commands `grep -n 'frequency\|forceSpawnInVillages' OUT/srv/config/waystones-common.toml`; `/locate structure` has no waystone entry, so use `/cwglocate census 128 0 0` or a block probe over 40,000 chunks counting `waystones:*waystone*` blocks outside villages (`zq_probe.js`)
@@ -264,9 +269,9 @@ look toml frequency 60 and forceSpawnInVillages true; the shell's summed count o
 @phase long
 @group B
 @commands find 10 villages (`/locate structure minecraft:village_plains` and the other four kinds), `tp` to each, look for a waystone within 20 blocks of the village centre (probe: nearest `waystones:` block entity)
-@pass at least 8 of 10 villages have one, near the center (accepted 2026-11-03: r1103w found 8 of 10, none at -240 1120 and 2496 -1488); each waystone is registered (right-click shows a name)
-@fails fewer than 8 (list the villages without one): `forceSpawnInVillages` not read, or a village mod (Towns and Towers, Villages and Pillages) without the waystone piece, list which
-@reviewed 2026-11-16
+@pass at least 7 of 10 villages have one, near the center (owner ruling 2026-12-12: threshold lowered from 8; r1103w found 8, r1212 found 7); each waystone is registered (right-click shows a name)
+@fails fewer than 7 (list the villages without one): `forceSpawnInVillages` not read, or a village mod (Towns and Towers, Villages and Pillages) without the waystone piece, list which
+@reviewed 2026-12-12
 @absent minecraft:village_plains minecraft:village_desert minecraft:village_savanna minecraft:village_snowy minecraft:village_taiga (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
 > execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_plains
 waitlog (The nearest minecraft:village_plains is at|Could not find|timed out after) 600
@@ -350,9 +355,9 @@ sleep 10
 > cdevtest count {VJ1-20} 6 {VJ3-20} {VJ1+20} 160 {VJ3+20} #waystones:waystones
 waitlog \[cdevtest\] verb=count done= 120
 > forceload remove {VJ1-24} {VJ3-24} {VJ1+24} {VJ3+24}
-count \[cdevtest\] verb=count block=#waystones:waystones n=[1-9] >= 8
+count \[cdevtest\] verb=count block=#waystones:waystones n=[1-9] >= 7
 reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
-look the villages with n=0 (accepted 2026-11-03: 8 of 10); right-click one waystone in a client session for the name screen (registered)
+look the villages with n=0 (ruling 2026-12-12: 7 of 10 pass); right-click one waystone in a client session for the name screen (registered)
 ## SQ-WGE-05c | Waystones generate in the Nether at the 60-chunk spacing
 @family server/nether/worldgen
 @group B-nether
@@ -604,10 +609,11 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-WGE-13 | Meteorites: some on the surface, some underground, some in the air
 @group B
 @commands 25 free-standing AE2 meteorites tried with /place on a 5 x 5 grid 160 blocks apart around 6000 6000 (AE2 keeps about half); every sky stone sphere measured against the ground offline
-@pass 6 or more meteorites, each of the three kinds present
+@pass 6 or more meteorites, each of the three kinds present; split within 20 points of the measured 20/53/27 (surface 1 to 40 %, underground 33 to 73 %, air 7 to 47 %; owner 2026-12-13 O6 accepted the r1212Lr split, no worldgen change)
 @fails all at the surface: mixin not applied (`AeMeteoriteHeightMixin` in the Creative Worldgen mixin config); fewer than 6: AE2 coin flip no longer half (count the `Failed to place structure` lines)
 @client false
-@reviewed 2026-12-11
+@reviewed 2026-12-13
+@absent ae2:meteorite (structure id: not in the registry dump)
 # r1210u: a 2000 x 2000 chunky square held 2 meteorites. That is the pack rate, not a fault: ae2:meteorite is one of the sky
 # group (spacing 64 chunks, weight 100 of about 505) and AE2 keeps half its starts, so about 0.4 free-standing ones per
 # 2000 x 2000 (the 2 found were surface, likely meta meteorites). /place runs the same AE2 start and height move.
@@ -741,59 +747,81 @@ waitlog Saved the game 300
 shell python3 -I $INST/tools/scratch_query/meteor_heights.py "$(sed -n 's/^level-name=//p' server.properties)" --box 5500 5500 6500 6500 | tee wge13.txt | tail -30; awk '/^meteorite /{n++; k[$(NF-2)]++} END{exit !(n>=6&&k["surface"]&&k["underground"]&&k["air"])}' wge13.txt
 expect Generated structure
 reject \[meteorites\] could not move
-look about 40 % surface, 30 % underground, 30 % in the air (16 to 96 blocks up)
+shell python3 -I -c "import re,sys; m=re.search(r'meteorites (\d+): surface (\d+) \((\d+) %\), underground (\d+) \((\d+) %\), air (\d+) \((\d+) %\)', open('wge13.txt').read()); s,u,a=int(m[3]),int(m[5]),int(m[7]); ok=1<=s<=40 and 33<=u<=73 and 7<=a<=47; print('SQ-WGE-13 split surface/underground/air', s, u, a, 'in band' if ok else 'OUT of band (20/53/27 +-20)'); sys.exit(0 if ok else 1)"
+look air bottoms 16 to 96 blocks over the ground (the `air bottoms over ground` line)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-WGE-14 | (A6)
 @phase long
 @group B
 @commands `/locate structure creativeworldgen:meta/waystone_ruins` 4 times (log on); tp to each; right-click the waystone
-@pass a small ruin with one waystone 4 to 12 blocks from its center, standing on the ground (beard), not inside a wall; the waystone is registered (name screen); `/locate structure creativeworldgen:waystone_ruin_part` alone finds only the ones inside metas (no structure set); ruin_scatter still found; plain stone waystone in every biome (Waystones' BIOME style only covers its lone waystones)
+@pass a small ruin with one waystone 4 to 12 blocks from its center (or, per D8 of plan_scratch_fixes_1213_decisions.md, no waystone when another waystone, a village's, stands under 100 blocks from the ruin's waystone piece: Waystones drops a `/waystone` pool element within 100 blocks of one it placed; the row accepts a waystone within 121 blocks of the locate point, the piece sitting up to 21 from it), standing on the ground (beard), not inside a wall; the waystone is registered (name screen); `/locate structure creativeworldgen:waystone_ruin_part` alone finds only the ones inside metas (no structure set); ruin_scatter still found; plain stone waystone in every biome (Waystones' BIOME style only covers its lone waystones)
 @fails `no satellite fitted` for most: margin 1 too tight, raise distance; waystone not registered: template block entity, compare with a village waystone
-@reviewed 2026-11-16
+@reviewed 2026-12-14
 # r1204e3 BF-FIX: the waystone piece sits 16 to 21 blocks from the locate point (piece boxes in the saved world: -466 -210, 2557 -512, -237 3166, -3234 -3232), so the 16 block box found none; box now 32 blocks around the point, in slices of 61 layers (a count box is at most 262144 blocks)
+# r1213b: a waystone fell outside the 32-block box (r1212L count B 0); box widened to 48 around the point, slices of 27 layers (97 x 97 x 27 = 254043 blocks)
 > execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/waystone_ruins
 waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
 capture WRA The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {WRA1-32} {WRA3-32} {WRA1+32} {WRA3+32}
-sleep 20
-> cdevtest count {WRA1-32} -20 {WRA3-32} {WRA1+32} 40 {WRA3+32} #waystones:waystones
-> cdevtest count {WRA1-32} 41 {WRA3-32} {WRA1+32} 101 {WRA3+32} #waystones:waystones
-> cdevtest count {WRA1-32} 102 {WRA3-32} {WRA1+32} 162 {WRA3+32} #waystones:waystones
+> forceload add {WRA1-112} {WRA3-112} {WRA1+112} {WRA3+112}
+sleep 45
+> cdevtest count {WRA1-48} -20 {WRA3-48} {WRA1+48} 6 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 7 {WRA3-48} {WRA1+48} 33 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 34 {WRA3-48} {WRA1+48} 60 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 61 {WRA3-48} {WRA1+48} 87 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 88 {WRA3-48} {WRA1+48} 114 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 115 {WRA3-48} {WRA1+48} 141 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 142 {WRA3-48} {WRA1+48} 168 {WRA3+48} #waystones:waystones
 waitlog \[cdevtest\] verb=count done= 120
-> forceload remove {WRA1-32} {WRA3-32} {WRA1+32} {WRA3+32}
+> forceload remove {WRA1-112} {WRA3-112} {WRA1+112} {WRA3+112}
 > execute in minecraft:overworld positioned 3000 70 0 run locate structure creativeworldgen:meta/waystone_ruins
 waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
 capture WRB The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {WRB1-32} {WRB3-32} {WRB1+32} {WRB3+32}
-sleep 20
-> cdevtest count {WRB1-32} -20 {WRB3-32} {WRB1+32} 40 {WRB3+32} #waystones:waystones
-> cdevtest count {WRB1-32} 41 {WRB3-32} {WRB1+32} 101 {WRB3+32} #waystones:waystones
-> cdevtest count {WRB1-32} 102 {WRB3-32} {WRB1+32} 162 {WRB3+32} #waystones:waystones
+> forceload add {WRB1-112} {WRB3-112} {WRB1+112} {WRB3+112}
+sleep 45
+> cdevtest count {WRB1-48} -20 {WRB3-48} {WRB1+48} 6 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 7 {WRB3-48} {WRB1+48} 33 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 34 {WRB3-48} {WRB1+48} 60 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 61 {WRB3-48} {WRB1+48} 87 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 88 {WRB3-48} {WRB1+48} 114 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 115 {WRB3-48} {WRB1+48} 141 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 142 {WRB3-48} {WRB1+48} 168 {WRB3+48} #waystones:waystones
 waitlog \[cdevtest\] verb=count done= 120
-> forceload remove {WRB1-32} {WRB3-32} {WRB1+32} {WRB3+32}
+> forceload remove {WRB1-112} {WRB3-112} {WRB1+112} {WRB3+112}
 > execute in minecraft:overworld positioned 0 70 3000 run locate structure creativeworldgen:meta/waystone_ruins
 waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
 capture WRC The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {WRC1-32} {WRC3-32} {WRC1+32} {WRC3+32}
-sleep 20
-> cdevtest count {WRC1-32} -20 {WRC3-32} {WRC1+32} 40 {WRC3+32} #waystones:waystones
-> cdevtest count {WRC1-32} 41 {WRC3-32} {WRC1+32} 101 {WRC3+32} #waystones:waystones
-> cdevtest count {WRC1-32} 102 {WRC3-32} {WRC1+32} 162 {WRC3+32} #waystones:waystones
+> forceload add {WRC1-112} {WRC3-112} {WRC1+112} {WRC3+112}
+sleep 45
+> cdevtest count {WRC1-48} -20 {WRC3-48} {WRC1+48} 6 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 7 {WRC3-48} {WRC1+48} 33 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 34 {WRC3-48} {WRC1+48} 60 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 61 {WRC3-48} {WRC1+48} 87 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 88 {WRC3-48} {WRC1+48} 114 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 115 {WRC3-48} {WRC1+48} 141 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 142 {WRC3-48} {WRC1+48} 168 {WRC3+48} #waystones:waystones
 waitlog \[cdevtest\] verb=count done= 120
-> forceload remove {WRC1-32} {WRC3-32} {WRC1+32} {WRC3+32}
+> forceload remove {WRC1-112} {WRC3-112} {WRC1+112} {WRC3+112}
 > execute in minecraft:overworld positioned -3000 70 -3000 run locate structure creativeworldgen:meta/waystone_ruins
 waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
 capture WRD The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {WRD1-32} {WRD3-32} {WRD1+32} {WRD3+32}
-sleep 20
-> cdevtest count {WRD1-32} -20 {WRD3-32} {WRD1+32} 40 {WRD3+32} #waystones:waystones
-> cdevtest count {WRD1-32} 41 {WRD3-32} {WRD1+32} 101 {WRD3+32} #waystones:waystones
-> cdevtest count {WRD1-32} 102 {WRD3-32} {WRD1+32} 162 {WRD3+32} #waystones:waystones
+> forceload add {WRD1-112} {WRD3-112} {WRD1+112} {WRD3+112}
+sleep 45
+> cdevtest count {WRD1-48} -20 {WRD3-48} {WRD1+48} 6 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 7 {WRD3-48} {WRD1+48} 33 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 34 {WRD3-48} {WRD1+48} 60 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 61 {WRD3-48} {WRD1+48} 87 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 88 {WRD3-48} {WRD1+48} 114 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 115 {WRD3-48} {WRD1+48} 141 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 142 {WRD3-48} {WRD1+48} 168 {WRD3+48} #waystones:waystones
 waitlog \[cdevtest\] verb=count done= 120
-> forceload remove {WRD1-32} {WRD3-32} {WRD1+32} {WRD3+32}
-# a waystone is two blocks tall, and a slice border can split it: count the lower halves, which stand on a ground block
-count \[cdevtest\] verb=count block=#waystones:waystones n=[12] on=(?!-|waystones:)\S+ == 4
+> forceload remove {WRD1-112} {WRD3-112} {WRD1+112} {WRD3+112}
+# 2026-12-14 (r1213b1 FAIL, D8): the ruin at 2576 -512 had no waystone piece, a snowy village's waystone stood about 94 blocks from it.
+# Each ruin is forceloaded 112 around the locate point; the slice counts above are information; after a save the region files give every
+# waystone block: a ruin passes with a waystone within 48 of its point (own) or any waystone within 121 (village spacing, D8)
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I -c "exec('import os,sys,glob,re\nsys.path.insert(0,os.environ[\"INST\"]+\"/tools/scratch_query\")\nimport region_blocks as R\nlv=[l.split(\"=\",1)[1].strip() for l in open(\"server.properties\") if l.startswith(\"level-name=\")][0]\nP=[(\"A\",\"{WRA1}\",\"{WRA3}\"),(\"B\",\"{WRB1}\",\"{WRB3}\"),(\"C\",\"{WRC1}\",\"{WRC3}\"),(\"D\",\"{WRD1}\",\"{WRD3}\")]\nP=[(n,int(x),int(z)) for n,x,z in P if re.fullmatch(\"-?[0-9]+\",x) and re.fullmatch(\"-?[0-9]+\",z)]\nrx=re.compile(\"waystones:([a-z_]+_)?waystone\")\nW=[]\nfor f in glob.glob(lv+\"/region/*.mca\"):\n for d in R.chunks(f,(min(p[1] for p in P)-130,min(p[2] for p in P)-130,max(p[1] for p in P)+130,max(p[2] for p in P)+130) if P else None):\n  if not R.full(d): continue\n  cx=d.get(\"xPos\",0); cz=d.get(\"zPos\",0)\n  for s in d.get(\"sections\") or []:\n   if not any(rx.fullmatch(str(e.get(\"Name\"))) for e in (s.get(\"block_states\") or dict()).get(\"palette\") or []): continue\n   pal,idx=R.section_blocks(s)\n   W+=[(cx*16+(k&15),s.get(\"Y\")*16+(k>>8),cz*16+((k>>4)&15)) for k,v in enumerate(idx) if rx.fullmatch(pal[v])]\nok=len(P)==4\nfor n,x,z in P:\n own=[w for w in W if abs(w[0]-x)<=48 and abs(w[2]-z)<=48]\n dist=sorted((round(((w[0]-x)**2+(w[2]-z)**2)**0.5),w) for w in W)\n near=[t for t in dist if t[0]<=121]\n r=\"own waystone\" if own else (\"spaced out by the waystone %d blocks away at %s (D8)\" % near[0] if near else \"NO waystone within 121 blocks\")\n ok=ok and bool(own or near)\n print(\"SQ-WGE-14 ruin\",n,x,z,r,\"own\",own[:2],\"nearest\",dist[:2])\nprint(\"SQ-WGE-14 ruins located\",len(P),\"of 4\",\"ok\" if ok else \"BAD\")\nsys.exit(0 if ok else 1)')"
 > execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/ruin_scatter
 waitlog (The nearest creativeworldgen:meta/ruin_scatter is at|Could not find|timed out after) 900
 expect The nearest creativeworldgen:meta/ruin_scatter is at

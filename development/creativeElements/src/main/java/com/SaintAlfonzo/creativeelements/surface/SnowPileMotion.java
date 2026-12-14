@@ -143,7 +143,9 @@ public final class SnowPileMotion {
 		if (feet < p.stand() - SUNK_EPS) {
 			// under the stand height: no sideways movement until back up (SN-H4); climbing (SN-H3). Mobs climb only with
 			// [surface.passthrough.layers] snowMobClimb on (row blockrunner #38, SQ-PS15B-24): off, a sunk mob stays sunk
-			boolean climb = e instanceof Player ? jumping || e.horizontalCollision : mobClimbs();
+			// a sunk player walking counts as walking into a side: the sideways lock below zeroes the move, so
+			// horizontalCollision never sets and only jump climbed (BR-100, row blockrunner #33)
+			boolean climb = e instanceof Player ? jumping || e.horizontalCollision || walking(e) : mobClimbs();
 			double rate = boots ? SnowPileMath.POWDER_RATE : SnowPileMath.BARE_CLIMB;
 			e.resetFallDistance();
 			return new Vec3(0.0, climb ? rate : Math.min(motion.y, 0.0), 0.0);
@@ -154,6 +156,11 @@ public final class SnowPileMotion {
 			return new Vec3(motion.x, SnowPileMath.POWDER_RATE, motion.z);
 		}
 		return null;
+	}
+
+	/** Walking input (forward or strafe) this tick: the client's keys, or a bot's set input. */
+	private static boolean walking(LivingEntity e) {
+		return e.zza != 0.0F || e.xxa != 0.0F;
 	}
 
 	/** {@code snowMobClimb}: a sunk mob climbs back up to the stand height (on by default). */

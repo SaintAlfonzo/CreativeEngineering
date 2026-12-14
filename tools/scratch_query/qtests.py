@@ -120,6 +120,20 @@ def t21b():
 	assert d.get('SQ-ZW-02', {}).get('result') == 'FAIL', d
 
 
+@case('PROC-21c qrun: a waitlog never matches the boot-time EventSubclassTransformer "Could not find parent" line')
+def t21c():
+	noise = '> say [net.minecraftforge.eventbus.EventSubclassTransformer/EVENTBUS]: Could not find parent net/x/Y\n'
+	p = write_rows('ZN.qb', SECTION % ('zjar', 'T2') + row('SQ-ZN-01', noise + 'waitlog (nearest zz is at|Could not find) 3')
+				   + row('SQ-ZN-02', noise + '> say Could not find a structure of type zz\n'
+								  'waitlog (nearest zz is at|Could not find) 3'))
+	out = fake_out('o21c')
+	res = TMP / 'r21c'
+	subprocess.run(QRUN + ['run', str(out), str(p), str(res), '--no-watch'], capture_output=True, text=True)
+	d = json.loads((res / 'results.json').read_text())
+	assert d.get('SQ-ZN-01', {}).get('result') == 'FAIL', d
+	assert d.get('SQ-ZN-02', {}).get('result') == 'PASS', d
+
+
 @case('PROC-22 plan: a one-jar stamp change plans T1 of that jar plus its T2 rows, not the others; under 1 h')
 def t22():
 	for f in ROWS.glob('*.qb'):

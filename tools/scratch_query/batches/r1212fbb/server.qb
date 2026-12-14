@@ -1067,8 +1067,15 @@ expect verb=count block=minecraft:water n=0\b
 > say FBB41 pond1
 > fill 32014 -63 32002 32018 -62 32006 minecraft:water
 > fill 32014 -61 32002 32018 -61 32006 immersive_weathering:thin_ice
+# BF-FIX r1213b7 2026-12-14: `setblock ... minecraft:water` over thin ice is itself a water source set over thin ice,
+# so IwThinIceBreakMixin (2-source rule) turned both into air (each had only thin ice beside it) and the mined block had
+# no source beside it. Each cell goes to air first, so the water is set over air and stays a source.
+> setblock 32015 -61 32004 minecraft:air
+> setblock 32016 -61 32005 minecraft:air
 > setblock 32015 -61 32004 minecraft:water
 > setblock 32016 -61 32005 minecraft:water
+> cdevtest state 32015 -61 32004
+expect verb=state pos=32015,-61,32004 state="?minecraft:water(\[level=0\])?"? fluid=minecraft:water:8
 > cdevtest break 32016 -61 32004
 sleep 3
 > cdevtest state 32016 -61 32004
