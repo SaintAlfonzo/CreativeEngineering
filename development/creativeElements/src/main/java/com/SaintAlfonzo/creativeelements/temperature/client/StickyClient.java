@@ -36,7 +36,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * renderer follows Cold Sweat's own wetness, so the pack draws its own). Textures: palette swaps of Cold Sweat's
  * droplet.png and droplet_trail.png to each fluid's still texture (plan_cold_sweat.md 11.12,
  * {@code textures/gui/overlay/sticky_droplet[_trail]_<fluid>.png}). The color is the last sticky fluid touched (eyes,
- * then feet); a honey block counts as honey, a slime block keeps the last color (none at first). Fog: the camera in a
+ * then feet); a honey block counts as honey, a slime block drips slime green (CS-200: Cold Sweat's droplets palette
+ * swapped to the vanilla slime block texture). Fog: the camera in a
  * sticky fluid sees as in lava (murky); with Sugar Rush as in water, tinted by the fluid.
  */
 public final class StickyClient {
@@ -44,7 +45,7 @@ public final class StickyClient {
 	private StickyClient() {}
 
 	enum Kind {
-		CHOCOLATE, HONEY, MILK;
+		CHOCOLATE, HONEY, MILK, SLIME;
 
 		final ResourceLocation drop = new ResourceLocation("creativeelements",
 				"textures/gui/overlay/sticky_droplet_" + name().toLowerCase(java.util.Locale.ROOT) + ".png");
@@ -74,6 +75,7 @@ public final class StickyClient {
 		String path = id.getPath();
 		if (path.contains("chocolate")) return Kind.CHOCOLATE;
 		if (path.contains("milk")) return Kind.MILK;
+		if (path.contains("slime")) return Kind.SLIME;
 		return Kind.HONEY;
 	}
 
@@ -96,6 +98,7 @@ public final class StickyClient {
 		} else if (level > StickyRules.NONE) {
 			BlockState touched = Sticky.touchedBlock(player);
 			if (touched != null && touched.is(Blocks.HONEY_BLOCK)) kind = Kind.HONEY;
+			else if (touched != null && touched.is(Blocks.SLIME_BLOCK)) kind = Kind.SLIME;
 		}
 		if (level == StickyRules.NONE && DROPS.isEmpty()) kind = null;
 		// new drips while sticky outside the fluid: full sticky drips more
