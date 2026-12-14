@@ -83,3 +83,7 @@ field holds its ids.
 
 - 2026-12-13: plan written from the bug breakdown; rulings R1 to R5 taken. Nothing built or run.
 - 2026-12-13: R3 defaults confirmed; BR-108 bound 400 ticks (O4); build and test run under [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md).
+- 2026-12-14: step 1 built and installed with the Creative Worldgen pack.mcmeta fix (`mod-integration #194`); five Q1 failures were test faults; D1 added.
+- 2026-12-14: step 3 code written (R5 tiers, mob climb toggle, Lava Walker floor; new test BR-109); `blockrunner #36` waits on D2, `#33` cause open.
+- 2026-12-14: step 4 code written (`wild-crops #20`, `mob-spawns #1`, `biomes #23`, `hearth-and-harvest #21`); test faults to the fixer; D3, D4 added; `locate #7` needs a live End probe.
+- 2026-12-14: steps 3 and 4 installed (3b4b9b07b, cb650c421). Step 2 code written (R2 `temperature #118`, R3 `#114` with CMP-54/55 rewritten, water-mob acclimation `#110`, D5); `#41` cause is Cold Sweat's redstone-switched Hearth (D6, test fault); CSW-36 a starter-kit race (row fault); `#115`, `creative-compat-publish #61`, `mod-integration #127`, `#23` need no code (Q0 PASS or row fixed); `creative-compat-publish #62` cause open (torch ice at 4, state read added).
