@@ -1721,3 +1721,21 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CSW-243** Level effect icons (plan 11.19; preview `feature_writeup/cold_sweat/effect_icons_preview.png`): JEI search `@creativeelements` or `freezing` -> Just Enough Effect Descriptions lists Freezing, Cold, Chilly, Warm, Hot and Burning with the new round icons (blue frames with a snowflake, gold and red frames with a sun or flame), and each effect's JEI page shows the same icon; the inventory and HUD effect lists still show none of them. | `temperature #26`
 - **CSW-244** Hot and burning descriptions (plan 11.20): JEI search `burning`, open the Burning effect page (Just Enough Effect Descriptions) -> no Slowness listed, "sprinting allowed at the normal hunger cost", no "No sprinting"; the Hot page lists no Slowness and no "No sleeping". | `temperature #103`, CS-217
 - **CSW-245** Effect icon badge toggle (CS-218; sheet `feature_writeup/cold_sweat/effect_icons_badge_sizes.png`, column B): JEI search `freezing`, open the Freezing effect page (Just Enough Effect Descriptions) -> the round blue icon with a small frozen heart in its top left corner; same for Burning (a small lava-colored heart). Set `effectIconBadges = false` under `[temperature]` in `config/creativeelements-client.toml`, reopen the pages -> the same icons without the heart, no restart needed; back to `true` -> the heart returns. Cold, chilly, warm and hot icons never change. | `temperature #26`
+
+## Wave 5 client looks (r1213b8, 2026-12-14)
+
+The run captured 34 owner looks; 21 of their ids are listed in the sections above. The 13 not yet listed follow; each shot is in the linked `test_captures/judgement/` folder, the run record is [orchestration_2026-12-13b.md](orchestration_2026-12-13b.md).
+
+- **CQ-CSW-50** Glass in the dark (shots `test_captures/judgement/qrun_csw_res2/`) -> judge the glass shots.
+- **CQ-CSW-99** Frost effect in the inventory (shot `test_captures/judgement/qrun_r1211_csw_client_res/CQ-CSW-99_inventory_frost_effect.png`) -> judge the effect icon and text.
+- **CQ-ELB-01** Shocked levels one to three (shots `test_captures/judgement/qrun_r1210_elb_client_res/`) -> judge the three overlays.
+- **CQ-ELB-07** WTHIT on steel and iron rows (shots `test_captures/judgement/qrun_r1210_elb_client_res/`) -> judge the electrified readout.
+- **CQ-ELB-16** Faraday chestplate and glove first person (shots `test_captures/judgement/qrun_r1206_client_res/`) -> judge the models.
+- **CQ-ELB-24** Sideways pylon with gap and with rubber (shots `test_captures/judgement/qrun_r1210_elb_client_res/`) -> judge the placement.
+- **CQ-ELB-45** HV JEI info and tooltip (shots `test_captures/judgement/qrun_r1211_w2b_rows_res/`) -> judge the texts.
+- **CQ-IP-62** JEI page for Yuushya items (shot `test_captures/judgement/qrun_r1210_ip3_client_res/CQ-IP-62_jei_yuushya.png`) -> judge the page.
+- **CQ-JW-02** JEI wild-crop pages (shots `test_captures/judgement/qrun_r1205_C3_jei_res/`) -> judge the pages.
+- **CQ-OXD-01** Oxidation stages (shots `test_captures/judgement/qrun_rows_OXD_res/`) -> judge the stages.
+- **CQ-OXD-10** Facing floor and wall (shots `test_captures/judgement/qrun_r1209oxdb_cap_res/`) -> judge the facing.
+- **CQ-OXD-36** Props floor and wall (shots `test_captures/judgement/qrun_cap_res/`) -> judge the props.
+- **CQ-YMB-09** Stonecutter with a primitive in hand (shot `test_captures/judgement/qrun_ymb_client2_res/CQ-YMB-09b_stonecutter_hand.png`) -> judge the cut menu.
