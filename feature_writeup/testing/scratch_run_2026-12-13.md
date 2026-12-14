@@ -364,3 +364,42 @@ Wave 4, drive r1213b6 (46 rows, 20 steps; build window 5 paused it at step 2, 11
 | SQ-WGE-11 | PASS | 10 meta starts, 0 wrong; decides lines for the siege camp and plain meteorite |
 | MS-35 | PASS | end_tower box pool pillager, vindicator, evoker, illusioner, witch |
 | ST-240 | BATCH-FAULT | the undead_castle locate timed out after 120 s, placeholders unset |
+
+Rerun drive r1213b7 (build window 5 Compat fix; rows fixed in 672678f4b; 15:33 to 15:43). PASS 3, FAIL 1 (deferred).
+
+| id | verdict | evidence |
+|---|---|---|
+| FBB-41 | FAIL, deferred | pond 1 (beside 2 open water sources) still air after mining the thin ice, want a water source; the build window 5 fix did not change it |
+| SQ-ELB-32 | PASS | all checks (rewritten row) |
+| CSW-65 | PASS | all checks (rewritten row) |
+| SQ-PF-43 | PASS | the Lootr minecart reads LootTable minecraft:chests/abandoned_mineshaft twice; profile part not driven |
+- 2026-12-14 15:50 wave 5: client booted to serving (r1213b8cap) and was stopped before batch 1 for build window 6 (Elements CSW-54 fix, Worldgen FBB-13 stray condition); every wave 5 batch runs on the build window 6 jars.
+
+Wave 5, client block r1213b8 (run_captures.py serve, fullscreen, world r1213b8cap, build window 6 jars; qclient_list
+over 18 of 20 batches, 16:00 to 16:25; results `perf/runs/r1213b8/client/<batch>_res`; 131 owner shots under
+`test_captures/judgement/qrun_*_res/`). PASS 2, FAIL 6, HARNESS 1, owner LOOK 33, not run 4.
+
+- PASS: CQ-YMB-03, CSW-35.
+- FAIL, likely test or setup: FBB-01b (look target is not the Frostbitten), FBB-10b (target is not the icicle), CQ-RE-01
+  (`use`: no block targeted, twice), FBB-03b (the JEI search returns nothing, n 0), IP-64 (JEI shows the command blocks
+  and minecraft:barrier: the capture world is creative with op, which lists operator items; the row wants them hidden).
+- FAIL, product: CSW-44 (minecraft:diamond_boots tooltip reads "Cool clothing" (6)).
+- HARNESS: CQ-IP-64 (srv> lines: needs a pair run).
+- Owner LOOK (shots): CMP-53, CQ-CSW-50, CQ-CSW-99, CQ-ELB-01, -07, -16, -24, -45, CQ-IP-62, CQ-JC-02, -03, CQ-JW-02,
+  CQ-OXD-01, -05, -10, -27, -36, -44, -46, -47, -48, -49, -50, -51, CQ-YMB-09, CSW-30, -31, -32, -33, -51, -53b,
+  FBB-07b, YMB-05, YMB-14.
+- Not run: the two pair batches (r1211/client_pair.qb 2 rows, r1205/C3_pair.qb 1 row; they need `qrun.py pair` with
+  their own server) and CQ-JT-01 (no row in any batch).
+
+Server rerun drive r1213b9 (build window 6 jars; rows fixed in 3d99de635 and after; 16:55 to the owner's wrap-up).
+Stopped at the step 3 boundary on the owner's wrap-up request; step 4 had begun its boot, so it shows `failed` and
+reruns on resume. Resume point: `qrun.py drive resume r1213b9`, steps 4 to 9 left (CSW-02, CSW-24, CSW-54, FBB-13,
+MS-30, SQ-EFB-03, SQ-EFB-09, ST-240).
+
+| id | verdict | evidence |
+|---|---|---|
+| SQ-PS15B-10 | PASS | all checks (rewritten row) |
+| SQ-PS15B-23 | FAIL | adult cow and tiger now sink to -59.75 (right); the bare zombie turned Frostbitten and stands on top at -59.375, want -59.75 |
+| SQ-WGE-12 | PASS | all checks (rewritten row) |
+
+- 2026-12-14 run end: no game JVM up (game_jvms.sh empty); RUNNER.md released.
