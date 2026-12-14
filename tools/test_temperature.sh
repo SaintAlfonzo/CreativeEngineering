@@ -7,18 +7,29 @@
 # cauldrons, soul fire, kegs) and MobRulesTest the phase 6 ones (MobRules: mob ranges, kinds, spawn acclimation, the
 # mob table feature_writeup/cold_sweat/mob_temperature.csv) and FreezeRulesTest the phase 7 ones (FreezeRules: water freezing
 # and thawing edges, climates, frozen ocean patches, cost) and CueRulesTest the visible body cues (CueRules, row
-# temperature #96) with the shipped defaults. Needs development/creativeElements/build/classes (./gradlew :creativeElements:compileJava --offline first).
+# temperature #96) with the shipped defaults. PrecipTable (the rain-or-snow sweep tools/gen_weather_table.py runs for
+# feature_writeup/weather_by_biome.md, CS-210) must compile and give frozen snow all year, tropical never, the fixed
+# snowlines (temperate 320, cold 192, frozen -64, warm 448) and temperate snow in Mid Winter. Needs development/creativeElements/build/classes (./gradlew :creativeElements:compileJava --offline first).
 # No game, no Minecraft classes.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 CP="$ROOT/development/creativeElements/build/classes/java/main"
 D="$ROOT"/tools/temperature_test/com/SaintAlfonzo/creativeelements/temperature
-javac -proc:none -nowarn -cp "$CP" -d "$T" "$D"/TempCurvesTest.java "$D"/EffectRulesTest.java "$D"/ClothingRulesTest.java "$D"/HeatRulesTest.java "$D"/MobRulesTest.java "$D"/FreezeRulesTest.java "$D"/CueRulesTest.java
+javac -proc:none -nowarn -cp "$CP" -d "$T" "$D"/TempCurvesTest.java "$D"/EffectRulesTest.java "$D"/ClothingRulesTest.java "$D"/HeatRulesTest.java "$D"/MobRulesTest.java "$D"/FreezeRulesTest.java "$D"/CueRulesTest.java "$D"/PrecipTable.java
 ok=0
 for t in TempCurvesTest EffectRulesTest ClothingRulesTest HeatRulesTest MobRulesTest FreezeRulesTest CueRulesTest; do
 	java -cp "$T:$CP" com.SaintAlfonzo.creativeelements.temperature.$t "$ROOT/feature_writeup/cold_sweat/mob_temperature.csv" > "$T/$t.txt" 2>&1 || true
 	echo "$t:"; grep -E '^(FAIL|ALL|[0-9]+ FAILED)|Exception|Error' "$T/$t.txt" || true
 	grep -q '^ALL [0-9]* OK' "$T/$t.txt" || ok=1
 done
+: > "$T/precip_overrides.txt"
+java -cp "$T:$CP" com.SaintAlfonzo.creativeelements.temperature.PrecipTable "$T/precip_overrides.txt" 8 24000 1 600 > "$T/precip.csv" 2>&1 || true
+echo "PrecipTable:"
+if awk -F, '
+	$1=="FROZEN" && $4!=$3 {bad=1} $1=="TROPICAL" && $4!=0 {bad=1} $1=="TEMPERATE" && $2==10 && $4!=$3 {bad=1}
+	$1=="TEMPERATE" && $2==4 && $4!=0 {bad=1}
+	$1=="line" {L[$2]=$3}
+	END {if (bad || L["TEMPERATE"]!="320.0" || L["COLD"]!="192.0" || L["FROZEN"]!="-64.0" || L["TROPICAL"]!="448.0") exit 1}
+' "$T/precip.csv"; then echo "ALL OK"; else echo "FAIL PrecipTable (rain or snow sweep)"; head -5 "$T/precip.csv"; ok=1; fi
 exit $ok

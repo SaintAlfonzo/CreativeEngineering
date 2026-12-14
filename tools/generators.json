@@ -235,7 +235,7 @@
 			"groups": ["reports", "worldgen"],
 			"dumps": ["dumpbiomes"],
 			"outputs": ["feature_writeup/weather_by_biome.md"],
-			"apply": "nothing to apply: it is a report (precipitation per biome per Serene Seasons sub-season)"
+			"apply": "nothing to apply: it is a report (precipitation per biome per Serene Seasons sub-season; rain or snow from Creative Elements' TempCurves through tools/temperature_test PrecipTable, needs :creativeElements:compileJava)"
 		},
 		{
 			"id": "structure_live_check",

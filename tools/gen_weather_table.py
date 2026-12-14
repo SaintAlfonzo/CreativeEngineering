@@ -5,14 +5,23 @@
 
 Writes feature_writeup/weather_by_biome.md (generated reference; the hand-written side is
 feature_writeup/weather.md). Rerun after `/dumpbiomes`, after adding or updating biome mods, after
-`/dumpclimate`, or after editing season_types.json or the Serene Seasons configs. Exit code 1 when
-season_types.json has problems (unknown ids, a biome in two lists, unknown snow_seasons names).
+`/dumpclimate`, or after editing season_types.json, the Serene Seasons configs or creativeelements-common.toml
+[temperature]. Exit code 1 when season_types.json has problems (unknown ids, a biome in two lists) or the Creative
+Elements harness cannot run.
+
+Rain or snow (CS-197, CS-210, row temperature #117): Creative Elements' temperature/Precipitation decides it for
+every biome with a season type, the extreme cold tag or a listed cave biome. This script does not restate that rule:
+it compiles tools/temperature_test/.../PrecipTable.java against development/creativeElements/build/classes (run
+`./gradlew :creativeElements:compileJava --offline` first) and runs TempCurves.precipSnows over whole years with the
+numbers of config/creativeelements-common.toml. Whether anything falls at all (the season rain rule, Creative Calendar
+SeasonHooksTypesMixin.typedRain and SeasonTypes.precipitationAt) and untagged biomes (Serene Seasons' own answer) are
+restated here.
 
 Inputs:
 - kubejs/exported/biome_data.json (/dumpbiomes): every biome's live base temperature, downfall and declared
   precipitation, and the dimensions whose biome source can place it.
 - kubejs/generation_scripts/worldgen/season_types.json: the pack's season types (arid, frozen, dry, tropical,
-  temperate, adaptive) and snow_seasons (the sub-seasons a biome may snow in), applied in game as biome tags by
+  temperate, cold, adaptive, permanent, fungal), applied in game as biome tags by
   kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js and Creative Calendar seasons/SeasonTypes.
 - Biome jsons (vanilla, Forge, mod jars, kubejs/data, via gen_crop_worldgen_table): temperature_modifier, and
   the is_ocean / is_river / is_beach tags.
@@ -23,13 +32,19 @@ Inputs:
 - configs_edited/server_config/sereneseasons-server.toml (the pack's server copy) and Serene Seasons' built-in
   defaults (what single-player worlds get: the pack ships no defaultconfigs/ copy), config/sereneseasons/
   seasons.toml, config/betterdays-common.toml, saves/*/serverconfig and saves/*/data/seasons.dat.
+- config/creativeelements-common.toml [temperature] (rule numbers, height snowlines, pits, cave biome values) and
+  kubejs/data/creativeelements/kubejs/tags/snow_tags.js (the extreme cold tag creativecompat:snow_height/frozen,
+  block_dict.js ids).
 
 The rules restate vanilla 1.19.2 (Biome, LevelRenderer.renderSnowAndRain, ServerLevel.tickChunk), Serene
 Seasons 8.1.0.24 (SeasonHooks, BiomeConfig, SeasonTime, MixinLevelRenderer, transformers/temperature.js) read
-from the decompiled jars, and the Creative Common season mixins (seasons/SeasonTypes.java). The writeup's
-section 1 cites each one.
+from the decompiled jars, and the Creative Calendar season mixins (seasons/SeasonTypes.java,
+mixin/SeasonHooksTypesMixin.java). The writeup's section 1 cites each one.
 """
 import gzip
+import os
+import subprocess
+import tempfile
 import json
 import re
 import struct
@@ -50,12 +65,19 @@ SS_SEASONS = INSTANCE / 'config/sereneseasons/seasons.toml'
 CE_CONFIG = INSTANCE / 'config/creativecalendar-common.toml'  # Creative Calendar's [seasons] (creative_calendar.md 4.3)
 BETTER_DAYS = INSTANCE / 'config/betterdays-common.toml'
 SAVES = INSTANCE / 'saves'
+ELEMENTS_CONFIG = INSTANCE / 'config/creativeelements-common.toml'
+ELEMENTS_SRC = INSTANCE / 'development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature'
+ELEMENTS_CLASSES = INSTANCE / 'development/creativeElements/build/classes/java/main'
+PRECIP_TABLE = INSTANCE / 'tools/temperature_test/com/SaintAlfonzo/creativeelements/temperature/PrecipTable.java'
+SNOW_TAGS = INSTANCE / 'kubejs/data/creativeelements/kubejs/tags/snow_tags.js'
+BLOCK_DICT = INSTANCE / 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js'
+SIM_YEARS = 4        # years from a new world the harness runs (the day fluctuation differs each half day)
+SIM_STEP = 100       # ticks between samples
 OUT_MD = INSTANCE / 'feature_writeup/weather_by_biome.md'
 
 MAX_Y = 320          # overworld build height (Tectonic increased_height = false)
 SNOW_BELOW = 0.15    # Biome.warmEnoughToRain: temperature >= 0.15F
 FROZEN_MAX = 0.1     # SeasonTypes.FROZEN_MAX_TEMPERATURE
-SNOW_LINE_DEFAULT = 320  # Calendar config [seasons] snowLineY (build height)
 
 # Serene Seasons ServerConfig defaults (single-player worlds get these)
 SS_DEFAULT = {
@@ -82,10 +104,8 @@ SEASON_WORDS = ['spring', 'summer', 'autumn', 'winter']
 SUB_IDS = [f'{part}_{season}' for season in SEASON_WORDS for part in ('early', 'mid', 'late')]
 WINTER = {9, 10, 11}
 
-# filled by main(): season_types.json snow_seasons as {biome: set of sub-season indexes it may snow in}, and
-# Calendar config [seasons] snowLineY
-SNOW_ALLOWED = {}
-SNOW_LINE_MIN = SNOW_LINE_DEFAULT
+# filled by main() from the Creative Elements harness (load_elements): see Elements
+ELEMENTS = None
 WET = {3, 4, 5}
 
 # vanilla OverworldBiomeBuilder temperature parameter bands, in the climate dump's x10000 units
@@ -98,17 +118,27 @@ TYPE_KEYS = ['arid', 'frozen', 'dry', 'tropical', 'temperate', 'cold', 'adaptive
 TAGGED = ['arid', 'frozen', 'permanent_winter', 'permanent_spring', 'permanent_summer', 'permanent_autumn',
 		  'dry', 'tropical', 'cold', 'temperate']
 FROZEN_LIKE = ('frozen', 'permanent_winter')
-# SeasonTypes.COLD_SNOW: Late Autumn to Early Spring
+# SeasonTypes.COLD_SNOW: Late Autumn to Early Spring (Serene Seasons temperature only; rain or snow is Elements')
 COLD_SNOW = {8, 9, 10, 11, 0}
+# season type -> Creative Elements climate (WorldTemperature.climate(SeasonTypes.Type)); untagged: SEASONLESS (None)
+CLIMATE_OF = {'temperate': 'TEMPERATE', 'cold': 'COLD', 'tropical': 'TROPICAL', 'dry': 'DRY', 'arid': 'ARID',
+			  'frozen': 'FROZEN', 'permanent_spring': 'PERMANENT_SPRING', 'permanent_summer': 'PERMANENT_SUMMER',
+			  'permanent_autumn': 'PERMANENT_AUTUMN', 'permanent_winter': 'PERMANENT_WINTER'}
+CLIMATE_TITLES = [('TEMPERATE', 'temperate'), ('COLD', 'cold'),
+				  ('TROPICAL', 'tropical'), ('DRY', 'dry'), ('ARID', 'arid'), ('FROZEN', 'frozen'),
+				  ('EXTREME_COLD', 'extreme cold (tag)'), ('PERMANENT_SPRING', 'permanent spring'),
+				  ('PERMANENT_SUMMER', 'permanent summer'), ('PERMANENT_AUTUMN', 'permanent autumn'),
+				  ('PERMANENT_WINTER', 'permanent winter')]
 # classes: off (vanilla), arid, frozen, dry, tropical and temperate (tagged), ss-tropical and ss-temperate
 # (untagged, Serene Seasons' rule), adaptive (rivers/beaches: the nearest land's class)
 CLASS_TITLES = [('arid', 'Arid'), ('fungal', 'Fungal (mushroom biomes: one season, no rain or snow)'), ('frozen', 'Frozen'), ('dry', 'Dry (Mid Wet rain only)'),
 				('tropical', 'Tropical (tagged)'),
 				('ss-tropical', 'Tropical by Serene Seasons\' rule (untagged, warmer than 0.8 or on its list)'),
-				('temperate', 'Temperate (tagged)'), ('cold', 'Cold (snow Late Autumn to Early Spring)'),
+				('temperate', 'Temperate (tagged)'), ('cold', 'Cold'),
 				('ss-temperate', 'Temperate by Serene Seasons\' rule (untagged)'),
 				('permanent_spring', 'Permanent spring'), ('permanent_summer', 'Permanent summer'),
 				('permanent_autumn', 'Permanent autumn'), ('permanent_winter', 'Permanent winter (frozen, shown as Winter)'),
+				('cave', 'Cave biomes (Creative Elements cave value decides rain or snow)'),
 				('adaptive', 'Adaptive (rivers and beaches)'), ('off', 'Seasons off (blacklisted)')]
 SEASONAL = ('temperate', 'cold', 'ss-temperate')
 WET_DRY = ('dry', 'tropical', 'ss-tropical')
@@ -175,23 +205,6 @@ def seasons_enabled():
 	return seasons_config('enabled', True) is not False
 
 
-def load_snow_seasons():
-	"""season_types.json snow_seasons -> ({biome: allowed sub-season indexes}, [(biome, bad name)]), as seasontags.js."""
-	raw = json.loads(SEASON_TYPES.read_text()).get('snow_seasons', {})
-	allowed, bad = {}, []
-	for bid, names in raw.items():
-		subs = set()
-		for name in names:
-			if name in SUB_IDS:
-				subs.add(SUB_IDS.index(name))
-			elif name in SEASON_WORDS:
-				subs.update(i for i, sid in enumerate(SUB_IDS) if sid.endswith('_' + name))
-			else:
-				bad.append((bid, name))
-		allowed[bid] = subs
-	return allowed, bad
-
-
 # ── the rules ────────────────────────────────────────────────────────────
 
 class Biome:
@@ -246,56 +259,199 @@ def sea_level_temp(b, cls, sub):
 	return min(t, f32(FROZEN_MAX)) if snow else max(t, f32(SNOW_BELOW))
 
 
-def snow_blocked(b, cls, sub):
-	"""season_types.json snow_seasons leaves this sub-season out (SeasonTypes.applySnowRules; frozen and
-    permanent seasons ignore it)."""
-	return cls not in FROZEN_LIKE and cls not in PERMANENT and b.id in SNOW_ALLOWED and sub not in SNOW_ALLOWED[b.id]
+class Elements:
+	"""Creative Elements' rain-or-snow answer (CS-197), from the PrecipTable harness: per climate and sub-season the
+    share of the time it snows on the ground below the height snowline (time of day, season gradient and day
+    fluctuation included), the climate's height snowline, the cave biome values and the extreme cold tag."""
+
+	def __init__(self, params, share, line, caves, extreme, enabled):
+		self.params, self.share, self.line, self.caves, self.extreme, self.enabled = params, share, line, caves, extreme, enabled
+
+	def climate(self, bid, cls):
+		"""Precipitation.snows: a listed cave biome ('cave'), else the extreme cold tag, else the season type's climate;
+        None where Elements does not decide (untagged biomes, adaptive ones before they resolve, seasons off)."""
+		if not self.enabled or cls == 'off-dim':
+			return None
+		if bid in self.caves:
+			return 'cave'
+		if bid in self.extreme:
+			return 'EXTREME_COLD'
+		return CLIMATE_OF.get(cls)
+
+	def snow_share(self, bid, cls, sub):
+		"""Share of the time it snows (0 to 1) at y48 and below the snowline, or None where Elements does not decide."""
+		c = self.climate(bid, cls)
+		if c is None:
+			return None
+		if c == 'cave':  # TempCurves.precipSnows: a listed cave biome snows when its value is under cold's top edge
+			return 1.0 if self.caves[bid] < self.params['edges'][1] else 0.0
+		return self.share[c][sub]
 
 
-def cell(b, cls, sub, snow_rules=True):
-	"""What the client draws at y <= 80 (no height adjustment), in one sub-season.
+def toml_section(text, name):
+	"""The body of a [name] table of a TOML file (to the next table header)."""
+	m = re.search(r'^\s*\[' + re.escape(name) + r'\]\s*$(.*?)(?=^\s*\[|\Z)', text, re.M | re.S)
+	return m.group(1) if m else ''
 
-    R rain, S snow, - nothing, R! rain in a biome that declares no precipitation (Serene Seasons' own tropical
-    Mid Wet, outside the dry type), -* nothing falls but snow layers still settle during storms
-    (shouldSnow ignores precipitation), ~ adaptive (takes the land's cell). snow_rules=False: without the
-    snow_seasons lists (Serene Seasons alone).
+
+def toml_raw(body, key):
+	m = re.search(r'^\s*' + key + r'\s*=\s*(\[.*?\]|\S+)', body, re.M | re.S)
+	return m.group(1) if m else None
+
+
+# creativeelements-common.toml [temperature.*] key -> TempParams field (TempConfig.build)
+ELEMENTS_KEYS = {
+	'scale': {'edges': 'edges'},
+	'climate': {k: k for k in ('temperate', 'cold', 'tropical', 'dry', 'arid', 'frozen', 'extremeCold', 'seasonless',
+							   'permanentSpring', 'permanentSummer', 'permanentAutumn', 'permanentWinter')},
+	'height': {'startY': 'heightStartY', 'temperate': 'heightTemperate', 'cold': 'heightCold', 'frozen': 'heightFrozen',
+			   'warm': 'heightWarm'},
+	'time': {'night': 'night', 'flatTicks': 'flatTicks', 'minY': 'timeMinY'},
+	'season': {k: k for k in ('snowRegion', 'regionY', 'regionTopY', 'regionSnowValue', 'gradientDays', 'nightLeadDays',
+							  'dayFluctuation', 'fluctuationShare')},
+	'precipitation': {'snowLineTemperate': 'snowLineTemperate', 'snowLineCold': 'snowLineCold',
+					  'snowLineFrozen': 'snowLineFrozen', 'snowLineWarm': 'snowLineWarm',
+					  'decisionY': 'precipDecisionY', 'floorY': 'precipFloorY', 'snowLayerFloorY': 'snowLayerFloorY'},
+}
+# TempParams defaults the generator reads itself (the harness keeps its own copy of every default)
+ELEMENTS_DEFAULTS = {'edges': [10, 25, 40, 60, 75, 90], 'precipDecisionY': 48, 'precipFloorY': 16, 'snowLayerFloorY': 32,
+					 'timeMinY': 48, 'night': -15, 'fluctuationShare': 0.25, 'gradientDays': 3, 'dayFluctuation': True}
+
+
+def extreme_cold_biomes():
+	"""Biome ids in creativecompat:snow_height/frozen (snow_tags.js through block_dict.js); the tag id is checked
+    against the config's extremeColdTag by the caller."""
+	ids = dict(re.findall(r"^b\.(\w+)\s*=\s*'([^']+)'", BLOCK_DICT.read_text(), re.M))
+	m = re.search(r't_snow_height_frozen,\s*\[(.*?)\]', SNOW_TAGS.read_text(), re.S)
+	return {ids[k] for k in re.findall(r'b\.(\w+)', m.group(1)) if k in ids} if m else set()
+
+
+def load_elements(ss_cfg):
+	"""Runs the PrecipTable harness with the live config; returns (Elements, [problems])."""
+	text = ELEMENTS_CONFIG.read_text() if ELEMENTS_CONFIG.exists() else ''
+	enabled = toml_value(toml_section(text, 'temperature'), 'enabled') is not False
+	overrides, params = [], dict(ELEMENTS_DEFAULTS)
+	for sec, keys in ELEMENTS_KEYS.items():
+		body = toml_section(text, f'temperature.{sec}')
+		for key, field in keys.items():
+			raw = toml_raw(body, key)
+			if raw is None:
+				continue
+			if raw.startswith('['):
+				nums = [float(x) for x in re.findall(r'-?\d+(?:\.\d+)?', raw)]
+				overrides.append(f'{field}={",".join(repr(x) for x in nums)}')
+				params[field] = nums
+			else:
+				overrides.append(f'{field}={raw}')
+				params[field] = raw == 'true' if raw in ('true', 'false') else float(raw)
+	caves = {}
+	for line in re.findall(r'"([^"]+)"', toml_raw(toml_section(text, 'temperature.underground'), 'caves') or ''):
+		bid, _, v = line.partition('=')
+		try:
+			caves[bid.strip()] = float(v)
+		except ValueError:
+			pass
+	problems = []
+	tag = toml_value(toml_section(text, 'temperature.climate'), 'extremeColdTag')
+	extreme = extreme_cold_biomes() if tag in (None, 'creativecompat:snow_height/frozen') else set()
+	if tag not in (None, 'creativecompat:snow_height/frozen'):
+		problems.append(f'extremeColdTag `{tag}` is not read by this script (it knows creativecompat:snow_height/frozen)')
+	if not (ELEMENTS_CLASSES / 'com/SaintAlfonzo/creativeelements/temperature/TempCurves.class').exists():
+		raise SystemExit(f'gen_weather_table: no Creative Elements classes; run ./gradlew :creativeElements:compileJava --offline')
+	cls_time = (ELEMENTS_CLASSES / 'com/SaintAlfonzo/creativeelements/temperature/TempCurves.class').stat().st_mtime
+	stale = sorted(f.name for f in ELEMENTS_SRC.glob('Temp*.java') if f.stat().st_mtime > cls_time)
+	if stale:
+		problems.append(f'Creative Elements classes older than {", ".join(stale)}: rerun `./gradlew :creativeElements:compileJava --offline`')
+	with tempfile.TemporaryDirectory() as tmp:
+		ov = os.path.join(tmp, 'overrides.txt')
+		with open(ov, 'w') as f:
+			f.write('\n'.join(overrides) + '\n')
+		subprocess.run(['javac', '-proc:none', '-nowarn', '-cp', str(ELEMENTS_CLASSES), '-d', tmp, str(PRECIP_TABLE)],
+					   check=True)
+		out = subprocess.run(['java', '-cp', f'{tmp}{os.pathsep}{ELEMENTS_CLASSES}',
+							  'com.SaintAlfonzo.creativeelements.temperature.PrecipTable', ov,
+							  str(ss_cfg['sub_season_duration']), str(ss_cfg['day_duration']), str(SIM_YEARS), str(SIM_STEP)],
+							 check=True, capture_output=True, text=True).stdout
+	share, line = defaultdict(lambda: [0.0] * 12), {}
+	for row in out.splitlines()[1:]:
+		a, b, *rest = row.split(',')
+		if a == 'line':
+			line[b] = float(rest[0])
+		else:
+			share[a][int(b)] = int(rest[1]) / int(rest[0])
+	return Elements(params, dict(share), line, caves, extreme, enabled), problems
+
+
+def cell(b, cls, sub, raw=False):
+	"""What falls during a storm on the ground below the height snowline (y48 to the line; pits to y16 take the y48
+    answer), in one sub-season.
+
+    R rain, S snow, sNN snow NN% of the time and rain otherwise (time of day, the season gradient or the day
+    fluctuation cross the snow edge), - nothing, R! rain in a biome that declares no precipitation (Serene Seasons'
+    own tropical Mid Wet, outside the dry type), -* nothing falls but snow layers still settle during storms
+    (shouldSnow ignores the declaration), ~ adaptive (takes the land's cell). raw=True: Serene Seasons alone (no
+    season types, no Creative Elements).
     """
 	if cls == 'adaptive':
 		return '~'
 	if cls in ('arid', 'fungal'):
 		return '-'
-	t = sea_level_temp(b, cls, sub)
-	cold = t < f32(SNOW_BELOW) and not (snow_rules and snow_blocked(b, cls, sub))
+	share = None if raw else ELEMENTS.snow_share(b.id, cls, sub)
+	if share is None:
+		share = 1.0 if sea_level_temp(b, cls, sub) < f32(SNOW_BELOW) else 0.0
+	snow = 'S' if share >= 0.995 else 'R' if share <= 0.005 else f's{round(100 * share)}'
 	if cls == 'dry':
-		return ('S' if cold else 'R') if TROP[sub] == MID_WET else '-'
+		return snow if TROP[sub] == MID_WET else '-'
 	if cls in ('tropical', 'ss-tropical') and b.precip in ('RAIN', 'NONE'):
 		if TROP[sub] == MID_DRY:
 			return '-'
 		if TROP[sub] == MID_WET:
-			return 'R!' if b.precip == 'NONE' else ('S' if cold else 'R')
+			return 'R!' if b.precip == 'NONE' else snow
 	if b.precip == 'NONE':
-		return '-*' if cold else '-'
-	return 'S' if cold else 'R'
+		return '-*' if share > 0.005 else '-'
+	return snow
 
 
-def snow_line_y(t, blocked=False, gauge=False):
-	"""Lowest y where it snows (None: at every height). Biome.getHeightAdjustedTemperature cools 0.05 per 40 blocks
-    above y80 (+-8 blocks noise); SeasonTypes.applySnowRules keeps rain below the Calendar config's snowLineY when it rains at
-    y80, and when snow_seasons leaves the sub-season out; gauge (temperate and cold): always snows from snowLineY up."""
+def snows(c):
+	"""A cell that snows at least half the time (for the neighbor check)."""
+	return c == 'S' or (c.startswith('s') and int(c[1:]) >= 50)
+
+
+def has_snow(c):
+	return c in ('S', '-*') or c.startswith('s')
+
+
+def snow_line_y(t):
+	"""Serene Seasons alone: lowest y where it snows (None: at every height). Biome.getHeightAdjustedTemperature cools
+    0.05 per 40 blocks above y80 (+-8 blocks noise)."""
 	if t < SNOW_BELOW:
-		return SNOW_LINE_MIN if blocked else None
-	line = max(80 + (t - SNOW_BELOW) / 0.00125, SNOW_LINE_MIN)
-	return min(line, SNOW_LINE_MIN) if gauge else line
+		return None
+	return 80 + (t - SNOW_BELOW) / 0.00125
 
 
 def snow_line_text(y):
-	if y is None:
+	if y is None or y <= -64:
 		return 'all'
-	return 'never' if y > MAX_Y else f'y{round(y)}'
+	return f'y{round(y)}' + (' (above build height)' if y > MAX_Y else '')
 
 
 def snow_line(t):
 	return snow_line_text(snow_line_y(t))
+
+
+def biome_snow_line(b, cls):
+	"""The snow line column: the climate's fixed height snowline where Creative Elements decides (a cave biome has
+    none: its value decides at every height), else Serene Seasons' height line from the warmest to the coldest
+    sub-season."""
+	c = ELEMENTS.climate(b.id, cls)
+	if c == 'cave':
+		return 'cave value'
+	if c is not None:
+		return snow_line_text(ELEMENTS.line[c])
+	lines = [snow_line_y(sea_level_temp(b, cls, s)) for s in range(12)]
+	key = lambda y: -1 if y is None else y
+	hi, lo = snow_line_text(max(lines, key=key)), snow_line_text(min(lines, key=key))
+	return hi if hi == lo else f'{hi} / {lo}'
 
 
 # ── data ─────────────────────────────────────────────────────────────────
@@ -362,7 +518,7 @@ def neighbour_check(biomes, cls_of, samples):
 	snow_frac = {}
 	for band, ctr in land.items():
 		n = sum(ctr.values())
-		snow_frac[band] = [sum(c for bid, c in ctr.items() if cell(biomes[bid], cls_of[bid], s) == 'S') / n
+		snow_frac[band] = [sum(c for bid, c in ctr.items() if snows(cell(biomes[bid], cls_of[bid], s))) / n
 						   for s in range(12)]
 	found = []
 	for bid, bands in own.items():
@@ -377,9 +533,9 @@ def neighbour_check(biomes, cls_of, samples):
 			rows = []
 			for s in range(12):
 				exp, c = snow_frac[bd][s], cell(b, cls_of[bid], s)
-				if c == 'S' and exp < 0.25:
+				if snows(c) and exp < 0.25:
 					rows.append((s, 'snows', 1 - exp))
-				elif c in ('R', 'R!') and exp > 0.75:
+				elif not snows(c) and c not in ('-', '-*') and exp > 0.75:
 					rows.append((s, 'rains', exp))
 			if rows:
 				per_band[bd] = rows
@@ -417,19 +573,15 @@ def main():
 	biomes = load_biomes()
 	area = load_area()
 	samples = load_samples()
-	global SNOW_ALLOWED, SNOW_LINE_MIN
+	global ELEMENTS
 	pack = load_ss(SS_PACK)
 	types = load_types() if seasons_enabled() else None
-	snow_allowed, bad_snow = load_snow_seasons()
-	if types:
-		SNOW_ALLOWED = snow_allowed
-		SNOW_LINE_MIN = seasons_config('snowLineY', SNOW_LINE_DEFAULT)
-	else:
-		SNOW_LINE_MIN = -64
+	ELEMENTS, el_problems = load_elements(pack)
 	seasons_txt = SS_SEASONS.read_text() if SS_SEASONS.exists() else ''
 	cls_of = {bid: ss_class(b, pack, types) for bid, b in biomes.items()}
 	cls_sp = {bid: ss_class(b, SS_DEFAULT, types) for bid, b in biomes.items()}
 	cls_raw = {bid: ss_class(b, pack, None) for bid, b in biomes.items()}
+	group_of = {bid: 'cave' if bid in ELEMENTS.caves and cls_of[bid] != 'adaptive' else c for bid, c in cls_of.items()}
 	bands_of = defaultdict(Counter)
 	for band, bid in samples:
 		bands_of[bid][band] += 1
@@ -446,13 +598,10 @@ def main():
 	w = L.append
 	w('# Weather by biome (generated)\n')
 	w('Generated by `python3 tools/gen_weather_table.py`. Do not edit by hand. Rerun after `/dumpbiomes`, '
-	  '`/dumpclimate`, adding or updating biome mods, or editing `season_types.json` or the Serene Seasons configs. '
+	  '`/dumpclimate`, adding or updating biome mods, or editing `season_types.json`, the Serene Seasons configs or '
+	  '`creativeelements-common.toml` `[temperature]`; after a Creative Elements rule change, compile it first '
+	  '(`./gradlew :creativeElements:compileJava --offline`): the rain-or-snow cells come from its own rule classes. '
 	  'The hand-written side (design, decisions, tests) is [weather.md](weather.md).\n')
-	w('**Out of date for rain or snow (2026-12-13):** since CS-197 (`temperature #117`) Creative Elements decides rain or '
-	  'snow from the season type, time of day, season gradient and day fluctuation, with fixed height snowlines '
-	  '(`creativeelements-common.toml` `[temperature.precipitation]`; [plan_cold_sweat.md](plan_cold_sweat.md) 11.16). '
-	  'The snow and snow-line columns below still model the Serene Seasons temperature; whether anything falls (the '
-	  'season rain rule) and the season types are current.\n')
 	w('What falls from the sky in every biome, in every Serene Seasons sub-season, as the pack is configured now. '
 	  'Section 1 is the rules, section 2 the problems the generator finds, section 3 the overworld table, '
 	  'section 4 the other dimensions, section 5 the calendar and the local worlds.\n')
@@ -467,8 +616,8 @@ def main():
 	  '`none`, and for `rain` or `snow` draws snow when the temperature at that block is below 0.15 and rain '
 	  'otherwise. So a `snow` biome at 0.2 shows rain, and a `rain` biome at 0.0 shows snow.')
 	w('- **Height**: above y80 the temperature drops 0.05 per 40 blocks (plus or minus 8 blocks of noise), '
-	  '`Biome.getHeightAdjustedTemperature`. The "snow line" columns below are where that crosses 0.15, '
-	  'but never below the pack\'s minimum snow line (1.3).')
+	  '`Biome.getHeightAdjustedTemperature`. In the pack this only matters where Creative Elements does not decide '
+	  '(1.4): untagged biomes and the other dimensions, whose "snow line" column is where that crosses 0.15.')
 	w('- **Temperature modifier** `frozen` (frozen oceans): patches of the biome read 0.2 instead of the base.')
 	w('- **Gameplay rain** (`Level.isRainingAt`: fire put out, cauldrons, enderman damage, riptide, lightning '
 	  'targets) needs declared `rain` and temperature >= 0.15.')
@@ -495,7 +644,8 @@ def main():
 	w('- Other tropical seasons: the declared precipitation, as vanilla.')
 	w('- `isRainingAtHook` returns true for any tropical biome without checking the temperature.\n')
 	w('The renderer, the gameplay rain check, snow layers, freezing, melting and snow golem burning all use the '
-	  'seasonal temperature (coremod `transformers/temperature.js` plus the mixins). `generate_snow_ice` = '
+	  'seasonal temperature (coremod `transformers/temperature.js` plus the mixins); in the pack Creative Elements '
+	  'rewrites that temperature where it decides rain or snow (1.4). `generate_snow_ice` = '
 	  f'`{str(toml_value(seasons_txt, "generate_snow_ice")).lower()}`, `change_weather_frequency` = '
 	  f'`{str(toml_value(seasons_txt, "change_weather_frequency")).lower()}` (`RandomUpdateHandler.adjustWeatherFrequency`: '
 	  'in winter thunder is cleared and a dry spell longer than 1.5 days is cut to 0.5-1.5; in spring a dry spell '
@@ -509,69 +659,98 @@ def main():
 	w('|---|---|---|---|---|')
 	if types:
 		w(f'| arid | {len(types["arid"])} (sand, terracotta) | none, all year | base, never shifts | "Arid", day N of the year |')
-		w(f'| frozen | {len(types["frozen"])} | snow all year | at most {FROZEN_MAX}, never shifts | "Frozen", day N of the year |')
-		w(f'| dry | {len(types["dry"])} (savannas, shrublands) | wet/dry cycle, rain in Mid Wet only, whatever '
+		w(f'| frozen | {len(types["frozen"])} | whenever it storms; rain or snow by 1.4 | base, never shifts | "Frozen", day N of the year |')
+		w(f'| dry | {len(types["dry"])} (savannas, shrublands) | wet/dry cycle, Mid Wet only, whatever '
 		  'the biome declares | base, never shifts | Dry / Wet seasons |')
-		w(f'| tropical | {len(types["tropical"])} | wet/dry cycle, rain except in Mid Dry | base, never shifts '
-		  '| Dry / Wet seasons |')
-		w(f'| temperate | {len(types["temperate"])} | Serene Seasons\' temperate rain/snow | seasonal offset, '
+		w(f'| tropical | {len(types["tropical"])} | wet/dry cycle, all but Mid Dry (Mid Wet even where none is '
+		  'declared) | base, never shifts | Dry / Wet seasons |')
+		w(f'| temperate | {len(types["temperate"])} | the declared precipitation | seasonal offset, '
 		  'also above 0.8 | four seasons |')
-		w(f'| cold | {len(types["cold"])} (taiga, windswept, highlands, cold oceans) | snow Late Autumn to Early Spring, '
-		  'rain the rest of the year | seasonal offset, then held at 0.1 or colder in the snow window, 0.15 or warmer '
-		  'outside it | four seasons |')
+		w(f'| cold | {len(types["cold"])} (taiga, windswept, highlands, cold oceans) | the declared precipitation | '
+		  'seasonal offset | four seasons |')
 		for k, name in (('permanent_spring', 'Spring'), ('permanent_autumn', 'Autumn')):
-			snowy = 'Early Spring' if name == 'Spring' else 'Late Autumn'
-			w(f'| {k} | {", ".join(x.split(":")[1] for x in types[k]) or "-"} | snow in its {snowy} (the world\'s '
-			  f'winter, 1/4 of the year), rain otherwise | base, no offset | "{name}": Early 1/4, Mid 1/2, Late 1/4 of '
-			  'the year, day within the part |')
-		w(f'| permanent_summer | {", ".join(x.split(":")[1] for x in types["permanent_summer"]) or "-"} | rain, never '
-		  'snow | base, no offset | "Summer", day of the year |')
-		w(f'| permanent_winter | {", ".join(x.split(":")[1] for x in types["permanent_winter"]) or "-"} | as frozen: '
-		  f'snow all year | at most {FROZEN_MAX} | "Winter", day of the year |')
+			w(f'| {k} | {", ".join(x.split(":")[1] for x in types[k]) or "-"} | the declared precipitation | base, no '
+			  f'offset | "{name}": Early 1/4, Mid 1/2, Late 1/4 of the year, day within the part |')
+		w(f'| permanent_summer | {", ".join(x.split(":")[1] for x in types["permanent_summer"]) or "-"} | the declared '
+		  'precipitation | base, no offset | "Summer", day of the year |')
+		w(f'| permanent_winter | {", ".join(x.split(":")[1] for x in types["permanent_winter"]) or "-"} | the declared '
+		  f'precipitation | base | "Winter", day of the year |')
+		w(f'| fungal | {len(types["fungal"])} (mushroom biomes) | none, all year | | one season |')
 		w(f'| adaptive | {len(types["adaptive"])} (rivers, beaches) | the nearest land biome\'s, per column | the land\'s '
 		  '| the land\'s |')
 		w('| (untagged) | rest | Serene Seasons\' own rule (1.2) | | |\n')
-		w(f'**Snow line** (`creativecalendar-common.toml` `[seasons] snowLineY` = {SNOW_LINE_MIN}, the build height is {MAX_Y}): below it, '
-		  'height alone never turns rain into snow. A column snows there only if its biome snows at y80 in the '
-		  'current sub-season (every dimension). At and above it, temperate and cold biomes always snow (overworld): '
-		  'no block can sit that high, so snow only tells a flyer they are above build height; their snow-line '
-		  f'column reads "y{SNOW_LINE_MIN}". Frozen and permanent-season biomes keep their own rules. World generation '
-		  'keeps vanilla snow caps, which melt in seasons warm enough to rain.\n')
-		w('**Snow seasons** (`season_types.json` `snow_seasons`, tags `creativecalendar:snow/no_<sub_season>`): '
-		  'the sub-seasons a biome may snow in. In any other sub-season it rains instead, however cold the season '
-		  'makes it (below the snow line). Frozen biomes ignore it.\n')
-		if SNOW_ALLOWED:
-			w('| Biome | May snow in |')
-			w('|---|---|')
-			for bid in sorted(SNOW_ALLOWED):
-				subs = sorted(SNOW_ALLOWED[bid])
-				w(f'| `{bid}` | {" ".join(SUBS[x] for x in subs) or "never"} |')
-			w('')
+		w('"Weather" is whether anything falls (Creative Calendar `SeasonHooksTypesMixin.typedRain` and '
+		  '`SeasonTypes.precipitationAt`); rain or snow is 1.4.\n')
+
+	# ── 1.4 Creative Elements
+	el = ELEMENTS
+	ep = el.params
+	edge = ep['edges'][1]
+	w('### 1.4 Rain or snow (Creative Elements `temperature/Precipitation`, CS-197)\n')
+	if not el.enabled:
+		w('**`creativeelements-common.toml` `[temperature] enabled = false`: Creative Elements decides nothing; '
+		  'Serene Seasons\' temperature decides rain or snow everywhere (1.2).**\n')
+	w('Rows `temperature #117` (built) and `temperature #107`; rulings [plan_cold_sweat.md](plan_cold_sweat.md) 11.16. '
+	  'Creative Elements sits at RETURN of Serene Seasons\' `getBiomeTemperature(Level, ...)` '
+	  '(`SereneSeasonsPrecipitationMixin`, after Creative Calendar has swapped a river or beach for its land) and holds '
+	  'the temperature at 0.1 where it snows and 0.15 or warmer where it rains, so the renderer, Pretty Rain, snow '
+	  'layers, ice and melting all follow one answer. In Serene Seasons\' seasonal dimensions only, and only for a '
+	  'biome with a season type, in the extreme cold tag (`creativecompat:snow_height/frozen`: '
+	  f'{len(el.extreme)} biomes) or on the cave list; every other biome keeps Serene Seasons\' answer.\n')
+	w(f'- **Cave biomes** (`[temperature.underground] caves`, {len(el.caves)} listed): the cave value decides at every '
+	  f'height: snow under {edge:g} (cold\'s top edge), rain otherwise (section 3, cave group).')
+	w(f'- **Height snowline** (`[temperature.precipitation]`): from this y up it always snows, whatever the season: '
+	  f'temperate and permanent spring and autumn y{ep.get("snowLineTemperate", 320):g}, cold '
+	  f'y{ep.get("snowLineCold", 192):g}, frozen, extreme cold and permanent winter '
+	  f'{snow_line_text(ep.get("snowLineFrozen", -64))}, arid, dry, tropical and permanent summer '
+	  f'y{ep.get("snowLineWarm", 448):g}. The build height is y{MAX_Y}, so the warm line only shows in the air.')
+	w(f'- **Below the snowline** (from y{ep["precipDecisionY"]:g} up): the season value (season gradient over '
+	  f'{ep["gradientDays"]:g} days, the snow-season lowering of temperate and cold, a day fluctuation of '
+	  f'{ep["fluctuationShare"]:g} of the gap to the next value, picked per half day) plus the time of day (night '
+	  f'{ep["night"]:g}) snows under {edge:g}. Height temperature never decides (it still cools players and mobs). A '
+	  'permanent spring or autumn island snows in the world\'s winter.')
+	w(f'- **Pits**: below y{ep["precipDecisionY"]:g} the column\'s y{ep["precipDecisionY"]:g} answer falls, down to '
+	  f'y{ep["precipFloorY"]:g} (nothing below it); snowfall places layers down to y{ep["snowLayerFloorY"]:g}.\n')
+	w(f'Share of storm time it snows on the ground below the snowline, per climate (`TempCurves.precipSnows` through '
+	  f'`tools/temperature_test/.../PrecipTable.java`, {SIM_YEARS} years from a new world sampled every {SIM_STEP} '
+	  f'ticks, the season clock and the day clock running together, server sub-season length '
+	  f'{pack["sub_season_duration"]} days). Whether anything falls is 1.3; tropical and dry run on their tropical '
+	  'seasons.\n')
+	w('| Climate | Snowline | ' + ' | '.join(SUBS) + ' |')
+	w('|---|---|' + '---|' * 12)
+	for c, title in CLIMATE_TITLES:
+		if c not in el.share:
+			continue
+		w(f'| {title} | {snow_line_text(el.line[c])} | ' + ' | '.join(f'{round(100 * x)}%' for x in el.share[c]) + ' |')
+	w('')
+	for msg in el_problems:
+		w(f'**Harness:** {msg}.\n')
 
 	# ── 2. problems
 	w('## 2. Problems found\n')
 	w('Computed from the tables below, for the pack server config (`configs_edited/server_config/'
 	  'sereneseasons-server.toml`) and the season types.\n')
 
-	w('### 2.1 season_types.json\n')
+	w('### 2.1 season_types.json, the cave list and the tags\n')
 	if not unknown and not twice:
 		w('No unknown ids, no biome in two lists.\n')
 	for k, b in unknown:
 		w(f'- **unknown id** `{b}` in `{k}` (not in biome_data.json)')
 	for b, ks in sorted(twice.items()):
 		w(f'- **in two lists** `{b}`: {", ".join(ks)} (code takes arid, then frozen, then tropical)')
-	snow_unknown = [bid for bid in snow_allowed if bid not in biomes]
-	snow_idle = [bid for bid in snow_allowed if bid in biomes and (cls_of[bid] in ('arid', 'fungal', 'adaptive') + FROZEN_LIKE
-																  or cls_of[bid] in PERMANENT)]
-	for bid in snow_unknown:
-		w(f'- **unknown id** `{bid}` in `snow_seasons` (not in biome_data.json)')
-	for bid, name in bad_snow:
-		w(f'- **unknown season** `{name}` for `{bid}` in `snow_seasons` (early_spring ... late_winter, or spring, '
-		  'summer, autumn, winter)')
-	if snow_idle:
-		w(f'- In `snow_seasons` but no effect (frozen and permanent seasons keep their own rule, arid has none, '
-		  'adaptive follows its land): '
-		  f'{", ".join(f"`{b}`" for b in snow_idle)}.')
+	if 'snow_seasons' in json.loads(SEASON_TYPES.read_text()):
+		w('- `snow_seasons` is still in the file: nothing reads it since CS-197 (the winter-only snow tags were dropped).')
+	cave_unknown = sorted(b for b in ELEMENTS.caves if b not in biomes)
+	cave_missing = sorted(b.id for b in biomes.values() if 'minecraft:overworld' in b.dims
+						  and re.search(r'cave|deep_dark', b.id) and b.id not in ELEMENTS.caves)
+	w(f'- Cave biomes (by name) not on `[temperature.underground] caves` (they keep Serene Seasons\' answer, CS-208): '
+	  f'{", ".join(f"`{b}`" for b in cave_missing) or "none"}.')
+	if cave_unknown:
+		w(f'- **unknown id** on `[temperature.underground] caves`: {", ".join(f"`{b}`" for b in cave_unknown)}.')
+	extreme_untyped = sorted(b for b in ELEMENTS.extreme if b in biomes and cls_of[b] not in FROZEN_LIKE)
+	if extreme_untyped:
+		w(f'- In the extreme cold tag but not frozen-typed (snow all year from the tag): '
+		  f'{", ".join(f"`{b}` ({cls_of[b]})" for b in extreme_untyped)}.')
 	land_ow = [b for b in ow if not b.ocean and cls_of[b.id] not in ('off', 'adaptive')]
 	cold_untagged = [b for b in land_ow if cls_of[b.id] in ('ss-temperate', 'ss-tropical')
 					 and (b.base < SNOW_BELOW or b.precip == 'SNOW')]
@@ -602,8 +781,9 @@ def main():
 	w('Sub-seasons in which the biome snows while at least 75% of the land in the same temperature band does '
 	  'not (or rains while 75% snows). "Land" is every sampled surface biome that is not ocean, river or beach, '
 	  'dry ones counted as not snowing; the band is the climate parameter where the biome was actually sampled '
-	  '(`/dumpclimate`), judged band by band. Adaptive and arid biomes are left out. Peaks and slopes are cold by '
-	  'height as well, so snow there among rainy land is expected.\n')
+	  '(`/dumpclimate`), judged band by band; a cell that snows half the time or more counts as snowing. Adaptive '
+	  'and arid biomes are left out. Peaks and slopes are frozen or extreme cold by design, so snow there among rainy '
+	  'land is expected.\n')
 	w('| Biome | Base | Class | Bands sampled | Out of step |')
 	w('|---|---|---|---|---|')
 	for bid, n, bands, per_band in sorted(neighbours, key=lambda r: (-r[1])):
@@ -620,10 +800,11 @@ def main():
 		w(f'| `{bid}` | {b.base:g} | {cls_of[bid]} | {band_text(bands)} | {"; ".join(parts)} |')
 	w('')
 
-	snow_decl = [b for b in ow if b.precip == 'SNOW' and b.base >= SNOW_BELOW and cls_of[b.id] not in FROZEN_LIKE + ('adaptive',)]
+	snow_decl = [b for b in ow if b.precip == 'SNOW' and b.base >= SNOW_BELOW and cls_of[b.id] != 'adaptive'
+				 and ELEMENTS.climate(b.id, cls_of[b.id]) is None]
 	w(f'### 2.4 Declared snow, warm enough to rain ({len(snow_decl)})\n')
 	w('Data quirk (the biome json): these draw rain at sea level whenever the temperature is 0.15 or more. '
-	  'Frozen-tagged biomes are held below 0.15, so they are not listed.\n')
+	  'Only biomes where Creative Elements does not decide (1.4) are listed.\n')
 	for b in snow_decl:
 		cells = ' '.join(f'{SUBS[s]}:{cell(b, cls_of[b.id], s)}' for s in range(12))
 		w(f'- `{b.id}` base {b.base:g}, {cls_of[b.id]}: {cells}')
@@ -650,43 +831,47 @@ def main():
 		w(f'| `{b.id}` | {b.base:g} | {cls_of[b.id]} | {cls_sp[b.id]} |')
 	w('')
 
-	changed = [b for b in ow if any(cell(b, cls_raw[b.id], s, False) != cell(b, cls_of[b.id], s) for s in range(12))]
-	w(f'### 2.7 What the season types change ({len(changed)} biomes)\n')
-	w('Cells with Serene Seasons alone (server config) against cells with the season types and snow seasons. '
-	  'Adaptive biomes show `~` (they take the land\'s row).\n')
+	changed = [b for b in ow if any(cell(b, cls_raw[b.id], s, True) != cell(b, cls_of[b.id], s) for s in range(12))]
+	w(f'### 2.7 What the season types and Creative Elements change ({len(changed)} biomes)\n')
+	w('Cells with Serene Seasons alone (server config) against cells with the season types and Creative Elements\' '
+	  'rain or snow. Adaptive biomes show `~` (they take the land\'s row).\n')
 	w('| Biome | Before | After |')
 	w('|---|---|---|')
 	for b in sorted(changed, key=lambda b: (cls_of[b.id], b.id)):
-		before = ''.join(cell(b, cls_raw[b.id], s, False).replace('*', '\\*').ljust(2) for s in range(12)).replace(' ', '.')
-		after = ''.join(cell(b, cls_of[b.id], s).replace('*', '\\*').ljust(2) for s in range(12)).replace(' ', '.')
+		before = ' '.join(cell(b, cls_raw[b.id], s, True).replace('*', '\\*') for s in range(12))
+		after = ' '.join(cell(b, cls_of[b.id], s).replace('*', '\\*') for s in range(12))
 		w(f'| `{b.id}` ({cls_raw[b.id]} -> {cls_of[b.id]}) | `{before}` | `{after}` |')
-	w('\nColumns run ESp to LWi, two characters each.\n')
+	w('\nCells run ESp to LWi, one per sub-season.\n')
 
 	shoulder = [b for b in ow if cls_of[b.id] not in FROZEN_LIKE + ('adaptive',)
-				and any(cell(b, cls_of[b.id], x) in ('S', '-*') for x in range(12) if x not in WINTER)]
+				and ELEMENTS.climate(b.id, cls_of[b.id]) not in ('EXTREME_COLD', 'cave')
+				and any(has_snow(cell(b, cls_of[b.id], x)) for x in range(12) if x not in WINTER)]
 	w(f'### 2.8 Snow outside winter ({len(shoulder)} biomes)\n')
-	w('Biomes (not frozen) that snow at sea level in any sub-season outside Early, Mid and Late Winter, with the '
-	  'snow seasons applied. To shorten a biome\'s snow, list it in `season_types.json` `snow_seasons` (for example '
-	  '`["winter"]`, or `["late_autumn", "winter"]`). Sorted by base temperature, warmest first.\n')
+	w('Biomes (not frozen, not extreme cold, not cave) where some snow falls on the ground below the snowline in any sub-season '
+	  'outside Early, Mid and Late Winter (cells as section 3: `sNN` is snow part of the time, mostly at night). '
+	  'Sorted by base temperature, warmest first.\n')
 	w('| Biome | Class | Base | Share | Snows outside winter |')
 	w('|---|---|---|---|---|')
 	for b in sorted(shoulder, key=lambda b: (-b.base, b.id)):
-		subs = [SUBS[x] for x in range(12) if x not in WINTER and cell(b, cls_of[b.id], x) in ('S', '-*')]
-		w(f'| `{b.id}` | {cls_of[b.id]} | {b.base:g} | {pct(share(b))} | {" ".join(subs)} |')
+		subs = [f'{SUBS[x]} {cell(b, cls_of[b.id], x)}' for x in range(12) if x not in WINTER and has_snow(cell(b, cls_of[b.id], x))]
+		w(f'| `{b.id}` | {cls_of[b.id]} | {b.base:g} | {pct(share(b))} | {", ".join(subs).replace("*", chr(92) + "*")} |')
 	w('')
 
 	# ── 3. overworld table
 	w('## 3. Overworld, per biome (server config)\n')
-	w('Cells: what falls during a storm (the world is raining), at sea level (y80 or below). **R** rain, **S** snow, '
-	  '**-** nothing, **R!** Serene Seasons\' Mid Wet rain in a biome that declares none, **-\\*** nothing falls but '
-	  'snow layers settle, **~** adaptive. Above y80 it gets colder: see the snow line columns (lowest y where it '
-	  'snows; first the warmest sub-season, then the coldest). Share: post-tuning surface share of the overworld. '
+	w('Cells: what falls during a storm (the world is raining) on the ground below the snowline (pits take the y48 '
+	  'answer, 1.4). **R** rain, **S** snow, **sNN** snow NN% of the storm time and rain the rest (night, the season '
+	  'gradient or the day fluctuation cross the snow edge; 1.4 has the share per climate), **-** nothing, **R!** '
+	  'Serene Seasons\' Mid Wet rain in a biome that declares none, **-\\*** nothing falls but snow layers settle, '
+	  '**~** adaptive. Snow line: from there up it always snows (the climate\'s fixed height snowline, 1.4); for '
+	  'biomes Creative Elements does not decide, Serene Seasons\' height line in the warmest, then the coldest '
+	  'sub-season. Share: post-tuning surface share of the overworld. '
 	  'Bands: the climate temperature band the biome was sampled in, percent of its samples '
 	  '(frozen/cold/temperate/warm/hot are vanilla\'s five).\n')
 	land = band_land(biomes, samples)
 	n = 0
 	for cls_name, title in CLASS_TITLES:
-		group = sorted((b for b in ow if cls_of[b.id] == cls_name), key=lambda b: (-b.base, b.id))
+		group = sorted((b for b in ow if group_of[b.id] == cls_name), key=lambda b: (-b.base, b.id))
 		if not group:
 			continue
 		n += 1
@@ -708,17 +893,21 @@ def main():
 				w(f'| `{b.id}` | {b.base:g} | {band_text(bands_of.get(b.id, Counter()))} | {pct(share(b))} | {mix or "-"} |')
 			w('')
 			continue
+		if cls_name == 'cave':
+			w('Listed on `[temperature.underground] caves`: the value decides rain or snow at every height (1.4). '
+			  'Value and season type in the Mod column.\n')
 		w('| Biome | Base | Mod | Declared | Bands | Share | Snow line | ' + ' | '.join(SUBS) + ' |')
 		w('|---|---|---|---|---|---|---|' + '---|' * 12)
 		for b in group:
-			cells = [cell(b, cls_name, s) for s in range(12)]
-			gauge = cls_name in SEASONAL
-			lines = [snow_line_text(snow_line_y(sea_level_temp(b, cls_name, s), snow_blocked(b, cls_name, s), gauge))
-					 for s in range(12)]
-			hi = max(lines, key=lambda x: {'all': -1, 'never': 1e9}.get(x, int(x[1:]) if x[1:].isdigit() else 0))
-			lo = min(lines, key=lambda x: {'all': -1, 'never': 1e9}.get(x, int(x[1:]) if x[1:].isdigit() else 0))
-			sl = (f'{hi} / {lo}' if hi != lo else hi) if b.precip != 'NONE' and cls_name not in ('arid', 'fungal') else '-'
-			w(f'| `{b.id}` | {b.base:g} | {b.modifier if b.modifier != "none" else ""} | {b.precip.lower()} | '
+			cls = cls_of[b.id]
+			cells = [cell(b, cls, s) for s in range(12)]
+			sl = biome_snow_line(b, cls) if b.precip != 'NONE' and cls not in ('arid', 'fungal') else '-'
+			mod = b.modifier if b.modifier != 'none' else ''
+			if cls_name == 'cave':
+				mod = f'{ELEMENTS.caves[b.id]:g}, {cls}' + (f', {mod}' if mod else '')
+			elif ELEMENTS.climate(b.id, cls) == 'EXTREME_COLD':
+				mod = 'extreme cold' + (f', {mod}' if mod else '')
+			w(f'| `{b.id}` | {b.base:g} | {mod} | {b.precip.lower()} | '
 			  f'{band_text(bands_of.get(b.id, Counter()))} | {pct(share(b))} | {sl} | '
 			  + ' | '.join(c.replace('*', '\\*') for c in cells) + ' |')
 		w('')
@@ -732,7 +921,7 @@ def main():
 	w('| Biome | Dimensions | Base | Declared | At sea level | Snow line |')
 	w('|---|---|---|---|---|---|')
 	for b in others:
-		c = cell(b, 'off', 0)
+		c = cell(b, 'off', 0, True)
 		what = {'R': 'rain', 'S': 'snow', '-': 'nothing', '-*': 'nothing (snow layers settle)'}[c]
 		w(f'| `{b.id}` | {", ".join(b.dims)} | {b.base:g} | {b.precip.lower()} | {what} | '
 		  f'{snow_line(b.base) if b.precip != "NONE" else "-"} |')
@@ -813,11 +1002,9 @@ def main():
 		print(f'  ! unknown id {b} in {k}')
 	for b, ks in twice.items():
 		print(f'  ! {b} in two lists: {", ".join(ks)}')
-	for bid in snow_unknown:
-		print(f'  ! unknown id {bid} in snow_seasons')
-	for bid, name in bad_snow:
-		print(f'  ! unknown season {name} for {bid} in snow_seasons')
-	return 1 if unknown or twice or snow_unknown or bad_snow else 0
+	for msg in el_problems:
+		print(f'  ! {msg}')
+	return 1 if unknown or twice else 0
 
 
 if __name__ == '__main__':

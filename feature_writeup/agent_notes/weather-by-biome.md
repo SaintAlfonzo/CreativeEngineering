@@ -40,3 +40,15 @@ floor is a HEAD inject on `isRainingAtHook` and on Calendar's `SeasonTypes.preci
 Pretty Rain passes the particle position, so the snowline shows in the air above the ground. The client uses the
 server's numbers from TempSync message 6 (cleared on logout). An Elements jar older than this Calendar crashes at load
 (`setHeightSnow` gone): install both together.
+
+## The weather table runs the Elements rule (2026-12-13, CS-210)
+
+`tools/gen_weather_table.py` no longer models rain or snow from Serene Seasons temperatures where Creative Elements
+decides (season-typed biomes, the extreme cold tag, listed cave biomes). It compiles
+`tools/temperature_test/.../PrecipTable.java` against `development/creativeElements/build/classes` and runs
+`TempCurves.precipSnows` (the method `Precipitation.snows` calls) over 4 years from a new world with the numbers of
+`config/creativeelements-common.toml`, so a rule change shows only after `:creativeElements:compileJava` (the
+generator warns when `Temp*.java` is newer than the classes). Cells `sNN` = snow NN% of storm time (mostly night: cold
+shoulder seasons and temperate Early/Late Winter cross 25 with the night offset). Whether anything falls (season rain
+rule, declared none) and untagged biomes are still restated in Python. `tools/test_temperature.sh` checks the harness
+(frozen always snow, tropical never, fixed snowlines).
