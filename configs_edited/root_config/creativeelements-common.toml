@@ -1245,8 +1245,8 @@
 		#Range: 0.0 ~ 100.0
 		end = 17.5
 
-	#Height (2.4): replaces the snow line; precipitation is snow where the season's temperature plus this
-	#offset is cold or colder. Rows are pairs of [y, offset], y rising, linear from (startY, 0), held above the last.
+	#Height (2.4): cools players and mobs only (CS-197: height never decides rain or snow; see [temperature.precipitation]).
+	#Rows are pairs of [y, offset], y rising, linear from (startY, 0), held above the last.
 	[temperature.height]
 		#Height starts to cool above this y.
 		#Range: -64.0 ~ 2000.0
@@ -1297,32 +1297,60 @@
 		#Range: -64.0 ~ 2000.0
 		minY = 48.0
 
-	#Season blend and the snow line region (CS-48, CS-49): temperate and cold biomes only.
+	#Season gradient, day fluctuation and the snow line region (CS-48, CS-49, CS-138, CS-174).
 	[temperature.season]
-		#Temperate and cold biomes treat regionY up to their first height snow line (the lowest y where
-		#their coldest season plus height is cold) as one region at its average height offset; in their snow season
-		#the region is lowered to regionSnowValue, so it snows from about regionY up. false: the height table alone.
+		#Temperate and cold biomes treat regionY up to their first height snow line (at most regionTopY)
+		#as one region at its average height offset; in their snow season the season value from regionY up is lowered
+		#to regionSnowValue, so winter snows from regionY up. false: the height table alone.
 		snowRegion = true
 		#Bottom of the region.
 		#Range: -64.0 ~ 320.0
 		regionY = 48.0
-		#Most the region reads in its snow season (cold's top edge snows).
+		#Highest the region's top (the first height snow line) may be.
+		#Range: -64.0 ~ 4096.0
+		regionTopY = 64.0
+		#Most the season value reads in a snow season from regionY up (cold's top edge snows).
 		#Range: 0.0 ~ 100.0
-		regionSnowValue = 25.0
-		#Days over which a season value moves to the next sub-season's (centered on the change); 0 = one step.
+		regionSnowValue = 24.9
+		#Days before and days after each season change over which temperate, cold, tropical and dry values move to the next season's, applied once a day; 0 = one step.
 		#Range: 0.0 ~ 100.0
-		blendDays = 3.0
-		#Nights run this many days ahead in the blend, so they reach the next value earlier.
+		gradientDays = 3.0
+		#Nights run this many days ahead in the gradient, so they reach the next value earlier.
 		#Range: 0.0 ~ 100.0
 		nightLeadDays = 1.0
-		#A regular sine-wave fluctuation of the season value.
-		fluctuation = false
-		#Plus or minus, in points.
-		#Range: 0.0 ~ 50.0
-		fluctuationAmplitude = 2.0
-		#One full wave, in days.
-		#Range: 0.1 ~ 1000.0
-		fluctuationDays = 5.0
+		#A fluctuation picked at the start of each day and each night, less than halfway to the nearest
+		#neighboring season value or level middle.
+		dayFluctuation = true
+		#Most share of that distance a pick may reach (below 0.5).
+		#Range: 0.0 ~ 0.5
+		fluctuationShare = 0.25
+
+	#Precipitation (CS-197): rain or snow is one answer from the biome's season type: its season value (gradient,
+	#day fluctuation, snow-season lowering) plus the time of day; snow below cold's top edge. Height never decides,
+	#except that from the climate's snowline up it always snows. Cave biomes listed in [temperature.underground] caves
+	#snow when their value is cold. Biomes that declare no precipitation stay dry (dry and tropical still rain in Mid Wet).
+	[temperature.precipitation]
+		#Always snow from this y up: temperate and permanent spring and autumn.
+		#Range: -64.0 ~ 4096.0
+		snowLineTemperate = 320.0
+		#Always snow from this y up: cold season type.
+		#Range: -64.0 ~ 4096.0
+		snowLineCold = 192.0
+		#Always snow from this y up: frozen, extreme cold and permanent winter.
+		#Range: -64.0 ~ 4096.0
+		snowLineFrozen = -64.0
+		#Always snow from this y up: arid, dry, tropical, permanent summer and seasonless.
+		#Range: -64.0 ~ 4096.0
+		snowLineWarm = 448.0
+		#Below this y (open pits) rain or snow is what falls at this y in the column.
+		#Range: -64.0 ~ 320.0
+		decisionY = 48.0
+		#Nothing falls below this y.
+		#Range: -64.0 ~ 320.0
+		floorY = 16.0
+		#Snowfall places no snow layers below this y.
+		#Range: -64.0 ~ 320.0
+		snowLayerFloorY = 32.0
 
 	#Underground (2.5).
 	[temperature.underground]

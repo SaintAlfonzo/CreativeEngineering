@@ -120,7 +120,7 @@ Frigidness and Ice Resistance effects, and a tamable Chameleon whose molt makes 
   Sweat uses its own biome table first. There is no double counting. However, tropical, arid, frozen and
   permanent-season biomes still get the full flat season swing, which disagrees with what the pack shows (D3).
 - **Rain and wetness.** Cold Sweat wets the player when `Biome.getPrecipitation() == RAIN` and Serene Seasons' "cold
-  enough to snow" hook says no. Our snow line therefore reaches it. Our arid, dry and adaptive rain rules are not read
+  enough to snow" hook says no. The pack's rain-or-snow bool (CS-197) therefore reaches it. Our arid, dry and adaptive rain rules are not read
   by its precipitation check; whether they still keep players dry depends on whether it is raining at that spot
   (unverified). Check in CSW-06.
 - **Water freezing and ice melting: conflict.** `MixinFreezingWater` replaces `Biome.shouldFreeze` and ice melting with
@@ -335,7 +335,7 @@ temperature rules are in [plan_cold_sweat.md](plan_cold_sweat.md) section 2 and 
 **Temperature as built (phase 2, Creative Elements `temperature/`, rows `temperature #1` to `#5`).** The pack's own
 0 to 100 scale (`TempScale`: levels, units, Cold Sweat conversion); every number in `TempParams`, read from
 `[temperature]` in creativeelements-common.toml (`TempConfig`); the rules as pure functions (`TempCurves`); the
-Minecraft side `WorldTemperature` (`at`, `level`, `explain`, `climate`, `heightSnows`), `BodyTemperature` (`get`,
+Minecraft side `WorldTemperature` (`at`, `level`, `explain`, `climate`), `Precipitation` (rain or snow, CS-197), `BodyTemperature` (`get`,
 `level`, `lastWorld`; drift once a second), `SurfaceHeights` (chunk NBT `creativeelements_surface_y`) and
 `coldsweat/PackWorldModifier` (Cold Sweat modifier `creativeelements:world`, first on players' WORLD trait). Display
 unit: `config/creativeelements-client.toml`. Readout: `/elementstemp [pos]` (operators). Readings: CS-48 to CS-55.
@@ -378,7 +378,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-05 Sewing Table:** sew goat fur onto an iron chestplate -> insulation tooltip; survives a netherite smithing
   upgrade.
 - [ ] **CSW-06 Wetness:** stand in rain in a plains biome, then in winter at y140 or higher over a plains or forest
-  (height snow, CSW-21) -> wet in rain, not wet where it snows.
+  (CSW-21) -> wet in rain, not wet where it snows.
 - [ ] **CSW-07 Seasons:** `/season set` to mid winter and mid summer in a temperate, a cold and a tropical biome; read
   `/elementstemp` -> temperate chilly then warm, cold biome cold then comfortable, tropical warm in the dry season and
   hot in the wet one (plan 2.3).
@@ -409,9 +409,10 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   under a roof -> 0; desert, `/weather thunder` -> -15; snowy plains in a thunderstorm -> down to 0 at most.
 - [ ] **CSW-20 Time of day:** plains, clear, `/time set noon` -> time 0; `/time set midnight` -> -15; `/time set 12000`
   -> about -7.5; under a roof or below y48 -> 0.
-- [ ] **CSW-21 Height snow:** plains in mid winter, rain: snow at every height from y48 up (the snow line region,
-  CS-48, as CSW-81); mid spring -> snow only from about y277; desert never below y320; in a frozen biome
-  snow as before; `snowLineY` in creativecalendar's config has no effect.
+- [ ] **CSW-21 Rain or snow (CS-197):** plains in mid winter, rain: snow at every height from y48 up, day and night;
+  mid spring at noon -> rain at every height below y320 (height never decides) and snow from y320 up; a taiga in mid
+  summer -> rain below y192, snow from y192 up; desert never anything; a frozen biome snow everywhere. (`temperature
+  #117`)
 - [ ] **CSW-22 Underground:** in lush caves -> 67.5 (source cave); dripstone caves -> 32.5; an ordinary cave under
   plains in spring at y32 -> 32.5, at y-16 -> 40, at y-60 -> about 86 (source depth; read on a column whose biome at that y is not a Terralith cave, e.g. the world origin column is deep_caves and mantle_caves: check `cdevtest state` first); set `[temperature.underground]
   fromSurface = false`, `/cdevreload elements` -> the line reads y48.
@@ -499,10 +500,12 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-230 Season gradient and day fluctuation (server):** temperate plains at y70, `/time set` to the day
   before Early Summer (Serene Seasons `/season set`), `/elementstemp` at noon -> base about 1.5 above 50 plus the day
   fluctuation; at midnight the base reads the next day's value; step 4 days on -> 67.5 plus fluctuation; the
-  fluctuation changes at dawn and at dusk and stays under 7.9 points at 50; in Mid Winter the base never reads above
-  25 and it snows from y48 up (`temperature #65`, `#66`, `#107`, `#108`).
-- [ ] **CSW-231 Projectile temperature (server):** body at 50 (`/elementstemp`), hit by a snowball -> 35; by a stray's
-  arrow at 25 -> 17.5; body 5, a snowball -> stays 5; body 40, a Parched's arrow -> 55 (`temperature #104`).
+  fluctuation changes at dawn and at dusk and stays under 4.4 points at 50 (share 0.25, CS-196); in Mid Winter the
+  base never reads above 24.9 and it snows from y48 up (`temperature #65`, `#66`, `#107`, `#108`).
+- [ ] **CSW-231 Projectile temperature (server):** body at 50 (`/elementstemp`), hit by a snowball -> 47; by an ice ball
+  or an ice shard -> 44; by a stray's arrow at 20 -> 17.5; body 5, a snowball -> stays 5; body 40, a Parched's arrow
+  -> 46; an Immersive Weathering icicle falling on the head at 50 -> 44. Throwing snowballs as fast as possible -> one
+  every 5 ticks (the hotbar slot shows the cooldown sweep); ice balls one every 10 ticks (`temperature #104`, CS-198).
 - [ ] **CSW-232 Soul fire overlay (client, user check):** see testing/user_checks.md (`temperature #73`, CS-183).
 - [ ] **CSW-32 Inventory hover:** open the inventory, hover the icon -> body and surroundings levels and the Thermometer
   hint; put Cold Sweat's Thermometer in the inventory or the charm slot -> numbers in the client unit and the
@@ -689,7 +692,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-81 Snow line region and season blend:** in a plains at y70, `/elementstemp` in Mid Spring -> height
   about -3 (the region's average), the same at y50 and y120, the height table again above y128; `/time set` to the
   last day of Late Autumn at night -> snow falls at y64 to y128 while it rains there at noon; in Mid Winter at noon the
-  value is 25 (cold's edge) and it snows from y48 up; over the 3 days around a sub-season change the base moves in
+  value is 24.9 (cold, just under cold's edge) and it snows from y48 up; over the 3 days around a sub-season change the base moves in
   steps, not in one jump; `[temperature.season] fluctuation = true` -> the value swings 2 points over 5 days.
   (`temperature #65`, `#66`, CS-48, CS-49)
 - [ ] **CSW-82 Ice marsh:** Terralith ice marsh -> the Serene Seasons HUD shows the season (not "Frozen"), it rains in
@@ -790,6 +793,20 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   now and then a villager wears one of them. Summon 60 evokers in a snowy taiga -> `/data get` on a few: robe pieces,
   and over the 60 about 3 wear a Divine piece dyed like the robe. Headless CSW-H54. (`temperature #79`, `#80`, CS-150,
   CS-186)
+- [ ] **CSW-237 Rain or snow, one bool (server, CS-197):** `/weather rain`, plains at y70: Mid Winter noon and midnight
+  -> snow; Mid Spring midnight -> rain; a taiga (cold) at Mid Spring midnight -> snow, at noon -> rain; `/elementstemp`
+  in a plains at Mid Winter noon reads cold (24.9, not chilly) while it snows; flying up over a plains in Mid Summer ->
+  rain to y319, snow from y320; over a taiga snow from y192; a desert and a badlands -> nothing in any season; a savanna
+  -> rain only in Mid Wet. `terralith:mountain_steppe` snows like a taiga, `terralith:skylands` like a plains.
+  Headless CSW-H55. (`temperature #117`)
+- [ ] **CSW-238 Pits and caves (server, CS-197):** dig a 3x3 shaft from y64 to y0 in a plains in Mid Winter rain ->
+  snow falls down to y16 and nothing below; snow layers form on ledges down to y32, none on the y20 ledge; in Mid
+  Summer the same shaft gets rain down to y16. An open lush cave under the sky -> rain in winter; an open Terralith ice
+  cave -> snow in summer. (`temperature #117`)
+- [ ] **CSW-239 Client draws what the server decides (client and dedicated server, CS-197):** on the dedicated server set
+  `[temperature.precipitation] snowLineTemperate = 100` (client file unchanged), restart the server, join, fly over a
+  plains in Mid Summer rain -> snow drawn from y100 up and rain below, matching where snow layers form; `/reload`-free:
+  edit the value again on the server -> the client follows after the config reload. (`temperature #117`)
 - [ ] **CSW-99 Frost name:** `/effect give @s frostbittenbackport:freezing 10` -> the effect list says "Frost"; JEI
   search `frost` lists Potion of Frost, Splash and Lingering Potion of Frost and Arrow of Frost; at Freezing body
   temperature the pack's widget and tooltips still say "Freezing". (`temperature #86`, CS-85)
@@ -850,3 +867,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   aprons and five Simple Hats as comfortable equipment (`#106`, CS-194); the soul sprout pull over 15 s (`#102`,
   CS-195); Sticky II and I with fluid drag, fog, Sugar Rush, mobs, honey and slime blocks and the pack's drip overlay
   (`#74`, CS-164, CS-200). CSW-36, -75, -87, -226, -228 updated; CSW-233 added; headless CSW-H49 to H51.
+- 2026-12-13: orchestration lane A sixth agent (plan 11.16): rain or snow is one bool from the season type, time of
+  day, gradient and day fluctuation with fixed height snowlines, pits, cave values, client sync and the 25 edge
+  (`#117`, CS-197; Creative Calendar's snow line, y80 rule, snow seasons and height snow hook removed); day fluctuation
+  share 0.25 (`#107`, CS-196); projectile points 3 and 6 and throw cooldowns (`#104`, CS-198); slime drips (`#74`,
+  CS-200). CSW-21, -81, -230, -231 updated; CSW-237 to CSW-239 added; headless CSW-H48 extended, CSW-H55 added.

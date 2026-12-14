@@ -21,35 +21,7 @@ CS-188 and CS-189 answered 2026-12-13: rulings in plan section 11.14. CS-194 and
 
 CS-190 to CS-193 (lane E defaults) answered 2026-12-13: rulings in plan section 11.13.
 
-## Open (orchestration 2026-12-13, lane A third agent; built with the safe default)
-
-- Open item CS-196, day fluctuation in a snow season (`temperature #107`, CS-138): the pick may reach 0.45 of the
-  distance to the nearest neighboring season value or level middle; a temperate winter sits on cold's top edge (25),
-  so an upward pick would turn mid-winter snow to rain. Built: in a snow season the pick never lifts the value past 25
-  (downward picks stay). Options: a) as built; b) no cap (winter days may rain); c) no fluctuation in snow seasons.
-- Open item CS-197, gradient for season effects (`temperature #108`, CS-138): built where the pack's temperature
-  decides (rain or snow through the height snow hook, the temperature value). The seasonal rain chance (dry rains in
-  Mid Wet only, arid never) is Creative Calendar's and still steps at each change. Options: a) as built; b) give the
-  rain chance the same 3-day gradient in Creative Calendar (lane C).
-- Open item CS-198, projectile strength (`temperature #104`, CS-171): "cool the player to mid cold" read as one level
-  (15 points) toward the middle of cold per hit, never past it, never warming a colder body (Parched arrows the
-  mirror toward warm); `alexsmobs:ice_shard` and `frostbittenbackport:ice_ball` are the ice projectiles. Options:
-  a) as built; b) a hit sets the body straight to the middle of cold or warm; c) other points or projectiles.
-- Open item CS-199, LowOnFire art (`temperature #73`, CS-183): the lowered soul fire overlay is a palette swap of the
-  LowOnFire resource pack's lowered fire_1 (Haikis); the zip states no license. Options: a) add it to the release
-  license checklist (permission or replace before any distribution); b) other source.
-
-## Open (orchestration 2026-12-13, lane A fourth agent; built with the safe default)
-
-- Open item CS-200, sticky levels and sources (`temperature #74`, CS-164): built reading: under a sticky fluid (eyes
-  in) leaves Sticky II (full, as 2 slime pieces); feet only in one, or touching a honey or slime block
-  (`[temperature.heat] stickyBlocks`), Sticky I (half, as 1 piece); in the fluid its own heat applies and the slime
-  share is 0. Mobs get the movement part (drag, 0.6x grounded, low jumps) but not the slime warming (mob temperature
-  has its own ranges). One effect color: the effect's particles are hidden and the color per fluid is the drip overlay
-  (chocolate, honey, milk; a honey block drips honey, a slime block has no drip color of its own). Options: a) as
-  built; b) any contact with a sticky fluid gives full sticky; c) mobs warm with the slime share too; d) a slime-green
-  drip for slime blocks (one more palette swap).
-
+CS-196 to CS-200 answered 2026-12-13: rulings in plan section 11.16.
 
 ## Open (orchestration 2026-12-13, lane A fifth agent; built with the safe default)
 
@@ -83,3 +55,25 @@ CS-190 to CS-193 (lane E defaults) answered 2026-12-13: rulings in plan section 
   pond leaves a hole (open water beside it still flows in). Options: a) as built; b) thin ice neighbors count too
   (an iced-over pond refills, a broken lid beside other lid blocks drops water into the crevasse); c) melting by
   light always leaves water, only breaking follows the rule.
+
+## Open (orchestration 2026-12-13, lane A sixth agent: precipitation; built with the safe default)
+
+- Open item CS-206, height snowlines (`temperature #117`, CS-197): "the warmest season's line, using the owner's fixed
+  snowlines for each climate's warm seasons" built as the plan 2.4 "Cold at" column: temperate (and permanent spring,
+  autumn) y320, cold y192, frozen everywhere, warm (arid, dry, tropical, permanent summer, seasonless) y448
+  (`[temperature.precipitation] snowLine*`). Options: a) as built; b) worked out from each climate's warmest season
+  plus the height table (temperate about y362, cold y320, warm about y427; only above the build limit); c) other
+  fixed values.
+- Open item CS-207, missing season types (`temperature #117`): `terralith:mountain_steppe` (base 0.40, like steppe)
+  tagged cold, `terralith:skylands` (0.5) temperate in season_types.json. Options: a) as built; b) other types.
+- Open item CS-208, cave biomes (`temperature #117`): a cave biome listed in `[temperature.underground] caves` snows
+  when its value is cold (Terralith ice and frostfire caves) and rains otherwise; an unlisted cave biome
+  (`frostbittenbackport:ice_caves`, the vanilla ones not listed) keeps Serene Seasons' answer (its own temperature).
+  Options: a) as built; b) add `frostbittenbackport:ice_caves=17.5` to the caves list (also cools it underground).
+- Open item CS-209, icicles (`temperature #104`, CS-198): no icicle in the pack is a projectile; Immersive
+  Weathering's falling icicle (a falling block) counts when it hurts a player (6 points toward mid cold). The stray's
+  icicle melee hit has no temperature effect. Options: a) as built; b) the stray's icicle hit cools too.
+- Open item CS-210, generated weather table (`temperature #117`): weather_by_biome.md still models the Serene Seasons
+  temperature for its snow and snow-line columns (a note at the top says so); whether anything falls and the season
+  types are current. Options: a) leave it (the in-game rule is tested by CSW-H55); b) rewrite tools/gen_weather_table.py
+  to the CS-197 rule.

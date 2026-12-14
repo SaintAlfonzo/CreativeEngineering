@@ -27,6 +27,7 @@ public final class TempCurvesTest {
 		region();
 		gradient();
 		fluctuation();
+		precipitation();
 		body();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
@@ -82,12 +83,7 @@ public final class TempCurvesTest {
 		eq("frozen at y192 freezing", Level.FREEZING, lvl(17.5 + TempCurves.heightOffset(HeightRow.FROZEN, 192, P)));
 		eq("temperate spring at y192 chilly", Level.CHILLY, lvl(50 + TempCurves.heightOffset(HeightRow.TEMPERATE, 192, P)));
 		eq("arid at build limit chilly", Level.CHILLY, lvl(82.5 + TempCurves.heightOffset(HeightRow.WARM, 320, P)));
-		eq("snow: temperate winter y128", true, TempCurves.heightSnows(Climate.TEMPERATE, 10, 0, 128, P));
-		eq("snow: temperate winter y100", false, TempCurves.heightSnows(Climate.TEMPERATE, 10, 0, 100, P));
-		eq("snow: temperate spring y270", false, TempCurves.heightSnows(Climate.TEMPERATE, 1, 0, 270, P));
-		eq("snow: temperate spring y280", true, TempCurves.heightSnows(Climate.TEMPERATE, 1, 0, 280, P));
-		eq("snow: arid y320", false, TempCurves.heightSnows(Climate.ARID, 4, 4, 320, P));
-		eq("snow: never at y64", false, TempCurves.heightSnows(Climate.FROZEN, 10, 0, 64, P));
+		// height no longer decides rain or snow (CS-197): CSW-H55
 	}
 
 	static void weather() {
@@ -231,27 +227,27 @@ public final class TempCurvesTest {
 		in.sub = 10;
 		in.subPos = 10.5;
 		in.subDays = 8;
-		near("region winter noon = 25", 25, TempCurves.overworld(in, q).total);
-		eq("region winter snows by day", true, TempCurves.regionSnows(in, q));
+		near("region winter noon = 24.9 (cold, CS-197 edge)", 24.9, TempCurves.overworld(in, q).total);
+		eq("region winter snows by day", true, TempCurves.precipSnows(in, q));
 		// CS-174: winter snows from y48 all the way up; height cooling adds on top
 		in.y = 100;
-		near("winter y100 = 25 + height", 25 + TempCurves.heightOffset(HeightRow.TEMPERATE, 100, q), TempCurves.overworld(in, q).total);
-		eq("winter y100 snows", true, TempCurves.snows(in, q));
+		near("winter y100 = 24.9 + height", 24.9 + TempCurves.heightOffset(HeightRow.TEMPERATE, 100, q), TempCurves.overworld(in, q).total);
+		eq("winter y100 snows", true, TempCurves.precipSnows(in, q));
 		in.y = 40;
-		eq("winter y40 below the line: height never decides", false, TempCurves.snows(in, q));
+		eq("winter y40 pit takes the y48 answer (CS-197)", true, TempCurves.precipSnows(in, q));
 		in.y = 56;
 		// mid autumn: no snow even at night
 		in.sub = 7;
 		in.subPos = 7.5;
 		in.dayTime = 18000;
-		eq("mid autumn night rain", false, TempCurves.snows(in, q));
+		eq("mid autumn night rain", false, TempCurves.precipSnows(in, q));
 		// late autumn, the last day before winter: inside the gradient; night snows, noon rains (CS-48 edge sub-seasons)
 		in.sub = 8;
 		in.subPos = 9 - 0.5 / 8;
 		in.dayTime = 18000;
-		eq("late autumn last night snows", true, TempCurves.snows(in, q));
+		eq("late autumn last night snows", true, TempCurves.precipSnows(in, q));
 		in.dayTime = 6000;
-		eq("late autumn last noon rains", false, TempCurves.snows(in, q));
+		eq("late autumn last noon rains", false, TempCurves.precipSnows(in, q));
 		// above the region in summer the height table applies as built
 		in.y = 200;
 		in.sub = 4;
@@ -310,9 +306,9 @@ public final class TempCurvesTest {
 	/** CSW-H45: CS-138 (row temperature #107): day fluctuation picked per half day, under halfway to the nearest neighbor. */
 	static void fluctuation() {
 		eq("fluctuation on by default", true, P.dayFluctuation);
-		near("limit: band middles 17.5 away", 0.45 * 17.5, TempCurves.fluctuationLimit(50, 50, 50, P));
-		near("limit: neighbor season nearer", 0.45 * 5, TempCurves.fluctuationLimit(50, 45, 50, P));
-		near("limit: on an edge, middles 7.5 away", 0.45 * 7.5, TempCurves.fluctuationLimit(25, 25, 25, P));
+		near("limit: band middles 17.5 away", 0.25 * 17.5, TempCurves.fluctuationLimit(50, 50, 50, P));
+		near("limit: neighbor season nearer", 0.25 * 5, TempCurves.fluctuationLimit(50, 45, 50, P));
+		near("limit: on an edge, middles 7.5 away", 0.25 * 7.5, TempCurves.fluctuationLimit(25, 25, 25, P));
 		eq("same pick all day", TempCurves.fluctuationPick(100), TempCurves.fluctuationPick(11999));
 		eq("night picks anew", false, TempCurves.fluctuationPick(100) == TempCurves.fluctuationPick(12000));
 		double lo = 1, hi = -1;
@@ -322,7 +318,7 @@ public final class TempCurvesTest {
 			hi = Math.max(hi, f);
 		}
 		eq("picks inside -1..1 and spread", true, lo >= -1 && hi <= 1 && lo < -0.9 && hi > 0.9);
-		// a temperate winter keeps snowing: the pick never lifts it past 25 from y48 up
+		// a temperate winter keeps snowing: the pick never lifts it past 24.9 from y48 up
 		TempCurves.Inputs in = new TempCurves.Inputs();
 		in.climate = Climate.TEMPERATE;
 		in.y = 56;
@@ -334,12 +330,121 @@ public final class TempCurvesTest {
 		for (long d = 0; d < 200; d++) {
 			in.dayTime = d * 12000 + 6000;
 			double t = TempCurves.seasonBase(in, true, P);
-			allSnow &= TempCurves.snows(in, P);
-			anyBelow |= t < 25 - 1e-9;
-			if (t > 25 + 1e-9) allSnow = false;
+			allSnow &= TempCurves.precipSnows(in, P);
+			anyBelow |= t < 24.9 - 1e-9;
+			if (t > 24.9 + 1e-9) allSnow = false;
 		}
-		eq("winter never lifted past 25", true, allSnow);
+		eq("winter never lifted past 24.9", true, allSnow);
 		eq("winter fluctuates downward", true, anyBelow);
+	}
+
+	/**
+	 * CSW-H55: CS-197 precipitation (row temperature #117): one bool from season type, time of day, gradient and day
+	 * fluctuation; fixed height snowlines; pits; cave values; the 25 edge matches the levels. A grid over every climate x
+	 * 12 sub-seasons x days 1 and 5 x noon and midnight x 64 fluctuation picks.
+	 */
+	static void precipitation() {
+		eq("fluctuation share 0.25 (CS-196)", true, Math.abs(P.fluctuationShare - 0.25) < 1e-9);
+		long[] times = {6000, 18000};
+		int[] days = {0, 4};
+		int bad = 0, levelMismatch = 0, cells = 0;
+		int[] snowCount = new int[Climate.values().length];
+		for (Climate c : Climate.values()) {
+			for (int sub = 0; sub < 12; sub++) {
+				for (int day : days) {
+					for (long tod : times) {
+						for (int k = 0; k < 64; k++) {
+							TempCurves.Inputs in = inputs(c, sub, day, tod + 24000L * k, 64);
+							boolean snow = TempCurves.precipSnows(in, P);
+							cells++;
+							if (snow) snowCount[c.ordinal()]++;
+							switch (c) {
+								case FROZEN, EXTREME_COLD, PERMANENT_WINTER -> bad += snow ? 0 : 1;
+								case TROPICAL, DRY, ARID, PERMANENT_SUMMER, SEASONLESS -> bad += snow ? 1 : 0;
+								default -> { }
+							}
+							// HUD agreement at y64 (no height offset, no weather): snow exactly when the level is cold or colder
+							if (c != Climate.PERMANENT_SPRING && c != Climate.PERMANENT_AUTUMN) {
+								double t = TempCurves.seasonBase(in, TempCurves.lowered(c, 64, P), P) + TempCurves.timeOffset(in.dayTime, P);
+								boolean cold = TempScale.levelOf(t, P).ordinal() <= Level.COLD.ordinal();
+								if (cold != snow) levelMismatch++;
+							}
+						}
+					}
+				}
+			}
+		}
+		eq("grid: always-snow and never-snow climates hold (" + cells + " cells)", 0, bad);
+		eq("grid: snow iff the level reads cold or colder", 0, levelMismatch);
+		System.out.println("CSW-H55 snow cells per climate of " + (cells / Climate.values().length) + ":");
+		for (Climate c : Climate.values()) System.out.println("  " + c + " " + snowCount[c.ordinal()]);
+		// temperate: winter snows day and night at every pick; summer and spring nights rain
+		eq("temperate mid winter noon snows", true, snows(Climate.TEMPERATE, 10, 4, 6000, 64));
+		eq("temperate mid winter midnight snows", true, snows(Climate.TEMPERATE, 10, 4, 18000, 64));
+		eq("temperate mid summer midnight rains", false, snows(Climate.TEMPERATE, 4, 4, 18000, 64));
+		eq("temperate mid spring midnight rains (35)", false, snows(Climate.TEMPERATE, 1, 4, 18000, 64));
+		// cold: winter snows, summer rains, a cold spring night snows from the ground up
+		eq("cold mid winter noon snows", true, snows(Climate.COLD, 10, 4, 6000, 64));
+		eq("cold mid summer noon rains", false, snows(Climate.COLD, 4, 4, 6000, 64));
+		eq("cold mid spring midnight snows (17.5)", true, snows(Climate.COLD, 1, 4, 18000, 64));
+		eq("cold mid spring noon rains (32.5)", false, snows(Climate.COLD, 1, 4, 6000, 64));
+		// fixed height snowlines: always snow from the line up, whatever the season; a warm winter keeps them
+		eq("temperate summer y320 snows", true, snows(Climate.TEMPERATE, 4, 4, 6000, 320));
+		eq("temperate summer y319 rains", false, snows(Climate.TEMPERATE, 4, 4, 6000, 319));
+		eq("cold summer y192 snows", true, snows(Climate.COLD, 4, 4, 6000, 192));
+		eq("cold summer y191 rains", false, snows(Climate.COLD, 4, 4, 6000, 191));
+		eq("tropical y448 snows", true, snows(Climate.TROPICAL, 4, 4, 6000, 448));
+		eq("tropical y447 rains", false, snows(Climate.TROPICAL, 4, 4, 6000, 447));
+		eq("frozen y48 snows", true, snows(Climate.FROZEN, 4, 4, 6000, 48));
+		// height never decides below the line (the old height rule snowed temperate spring from y280)
+		eq("temperate spring noon y300 rains", false, snows(Climate.TEMPERATE, 1, 4, 6000, 300));
+		eq("temperate spring noon y64 rains", false, snows(Climate.TEMPERATE, 1, 4, 6000, 64));
+		// pits: below y48 the y48 answer; nothing below y16; snow layers from y32
+		for (int sub = 0; sub < 12; sub++) {
+			for (long tod : times) {
+				eq("pit y20 = y48 (temperate sub " + sub + " t" + tod + ")", snows(Climate.TEMPERATE, sub, 4, tod, 48),
+						snows(Climate.TEMPERATE, sub, 4, tod, 20));
+			}
+		}
+		eq("nothing falls at y15", false, TempCurves.precipReaches(15, P));
+		eq("falls at y16", true, TempCurves.precipReaches(16, P));
+		eq("no snow layer at y31", false, TempCurves.snowLayerReaches(31, P));
+		eq("snow layer at y32", true, TempCurves.snowLayerReaches(32, P));
+		// cave biomes: their own value decides
+		TempCurves.Inputs cave = inputs(Climate.SEASONLESS, 4, 4, 6000, 30);
+		cave.cave = 17.5;
+		eq("ice cave snows", true, TempCurves.precipSnows(cave, P));
+		cave.cave = 67.5;
+		eq("lush cave rains", false, TempCurves.precipSnows(cave, P));
+		// permanent islands: spring and autumn snow in the world's winter, summer never
+		eq("permanent spring in world winter snows", true, snows(Climate.PERMANENT_SPRING, 10, 4, 6000, 100));
+		eq("permanent spring in world summer rains", false, snows(Climate.PERMANENT_SPRING, 4, 4, 18000, 100));
+		eq("permanent summer in world winter rains", false, snows(Climate.PERMANENT_SUMMER, 10, 4, 18000, 100));
+		// the 25 edge: a value of exactly 25 reads chilly and rains
+		TempParams q = new TempParams();
+		q.dayFluctuation = false;
+		q.night = 0;
+		q.cold = new double[]{25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25};
+		q.snowRegion = false;
+		eq("25 reads chilly", Level.CHILLY, TempScale.levelOf(25, q));
+		eq("25 rains", false, TempCurves.precipSnows(inputs(Climate.COLD, 4, 4, 6000, 64), q));
+	}
+
+	private static TempCurves.Inputs inputs(Climate c, int sub, int day, long dayTime, double y) {
+		TempCurves.Inputs in = new TempCurves.Inputs();
+		in.climate = c;
+		in.sub = sub;
+		in.subDays = 8;
+		in.subPos = sub + (day + 0.5) / 8;
+		in.tropical = (int) Math.floor(TempCurves.tropicalPos(in.subPos));
+		in.dayTime = dayTime + 24000L * (sub * 8 + day);
+		in.y = y;
+		in.sky = true;
+		return in;
+	}
+
+	private static boolean snows(Climate c, int sub, int day, long dayTime, double y) {
+		return TempCurves.precipSnows(inputs(c, sub, day, dayTime, y), P);
 	}
 
 	private static void near(String what, double want, double got) {

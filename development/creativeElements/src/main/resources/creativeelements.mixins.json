@@ -47,6 +47,8 @@
     "SnowLayerReplaceMixin",
     "SrmWorldTickMixin",
     "SereneSeasonsWinterThunderMixin",
+    "SereneSeasonsPrecipitationMixin",
+    "CalendarPrecipitationMixin",
     "SrmSnowCollisionMixin",
     "SrmGrassSpreadMixin",
     "SrmUseMixin",

@@ -24,13 +24,15 @@ import net.minecraftforge.network.simple.SimpleChannel;
  * side. Message 3: the server's tooltip style, on join (row temperature #57). Message 4: one player's or mob's visible
  * body cue byte ({@link CueRules#pack}, {@link TempCues}; row temperature #96), on change, to it and everyone tracking it.
  * Message 5, client to server: a capture client claims test immunity on login ({@link TestImmunity}; row temperature #112).
+ * Message 6: the server's precipitation settings, on join and after a config reload ({@link Precipitation}; CS-197, row
+ * temperature #117), so the client draws rain or snow by the server's numbers.
  * A side without the channel is accepted (no HUD, no frost overlay, no body cues).
  */
 public final class TempSync {
 
 	private TempSync() {}
 
-	private static final String PROTOCOL = "5";
+	private static final String PROTOCOL = "6";
 
 	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
 			new ResourceLocation(CreativeElements.MOD_ID, "temperature"),
@@ -47,6 +49,101 @@ public final class TempSync {
 				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 		CHANNEL.registerMessage(5, TestImmunity.Claim.class, TestImmunity.Claim::encode, TestImmunity.Claim::decode,
 				TestImmunity.Claim::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+		CHANNEL.registerMessage(6, Weather.class, Weather::encode, Weather::decode, Weather::handle,
+				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+	}
+
+	/**
+	 * Message 6: what {@link TempCurves#precipSnows} reads (season values, scale edges, time of day, gradient, day
+	 * fluctuation, snow-season lowering and its height rows, snowlines, pit floors, cave values) and the extreme cold
+	 * tag. The client keeps its own config for everything else.
+	 */
+	public record Weather(boolean enabled, TempParams params, String extremeColdTag) {
+		void encode(FriendlyByteBuf buf) {
+			TempParams p = params;
+			buf.writeBoolean(enabled);
+			buf.writeUtf(extremeColdTag);
+			for (double[] a : new double[][]{p.edges, p.temperate, p.cold, p.tropical, p.dry, p.heightTemperate, p.heightCold,
+					p.heightFrozen, p.heightWarm}) {
+				buf.writeVarInt(a.length);
+				for (double v : a) buf.writeDouble(v);
+			}
+			for (double v : new double[]{p.arid, p.frozen, p.extremeCold, p.seasonless, p.permanentSpring, p.permanentSummer,
+					p.permanentAutumn, p.permanentWinter, p.heightStartY, p.night, p.flatTicks, p.timeMinY, p.regionY, p.regionTopY,
+					p.regionSnowValue, p.gradientDays, p.nightLeadDays, p.fluctuationShare, p.snowLineTemperate, p.snowLineCold,
+					p.snowLineFrozen, p.snowLineWarm, p.precipDecisionY, p.precipFloorY, p.snowLayerFloorY}) {
+				buf.writeDouble(v);
+			}
+			buf.writeBoolean(p.snowRegion);
+			buf.writeBoolean(p.dayFluctuation);
+			buf.writeVarInt(p.caves.size());
+			p.caves.forEach((k, v) -> {
+				buf.writeUtf(k);
+				buf.writeDouble(v);
+			});
+		}
+
+		static Weather decode(FriendlyByteBuf buf) {
+			boolean enabled = buf.readBoolean();
+			String tag = buf.readUtf();
+			double[][] arrays = new double[9][];
+			for (int i = 0; i < arrays.length; i++) {
+				int n = Math.min(buf.readVarInt(), 64);
+				arrays[i] = new double[n];
+				for (int k = 0; k < n; k++) arrays[i][k] = buf.readDouble();
+			}
+			double[] v = new double[25];
+			for (int i = 0; i < v.length; i++) v[i] = buf.readDouble();
+			TempParams p = new TempParams();
+			p.edges = arrays[0];
+			p.temperate = arrays[1];
+			p.cold = arrays[2];
+			p.tropical = arrays[3];
+			p.dry = arrays[4];
+			p.heightTemperate = arrays[5];
+			p.heightCold = arrays[6];
+			p.heightFrozen = arrays[7];
+			p.heightWarm = arrays[8];
+			int i = 0;
+			p.arid = v[i++];
+			p.frozen = v[i++];
+			p.extremeCold = v[i++];
+			p.seasonless = v[i++];
+			p.permanentSpring = v[i++];
+			p.permanentSummer = v[i++];
+			p.permanentAutumn = v[i++];
+			p.permanentWinter = v[i++];
+			p.heightStartY = v[i++];
+			p.night = v[i++];
+			p.flatTicks = v[i++];
+			p.timeMinY = v[i++];
+			p.regionY = v[i++];
+			p.regionTopY = v[i++];
+			p.regionSnowValue = v[i++];
+			p.gradientDays = v[i++];
+			p.nightLeadDays = v[i++];
+			p.fluctuationShare = v[i++];
+			p.snowLineTemperate = v[i++];
+			p.snowLineCold = v[i++];
+			p.snowLineFrozen = v[i++];
+			p.snowLineWarm = v[i++];
+			p.precipDecisionY = v[i++];
+			p.precipFloorY = v[i++];
+			p.snowLayerFloorY = v[i];
+			p.snowRegion = buf.readBoolean();
+			p.dayFluctuation = buf.readBoolean();
+			int caves = Math.min(buf.readVarInt(), 4096);
+			p.caves = new java.util.LinkedHashMap<>();
+			for (int k = 0; k < caves; k++) p.caves.put(buf.readUtf(), buf.readDouble());
+			if (p.edges.length != 6) p.edges = TempParams.DEFAULTS.edges;
+			return new Weather(enabled, p, tag);
+		}
+
+		void handle(Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> Precipitation.setSynced(new Precipitation.Synced(enabled, params, extremeColdTag)));
+			c.setPacketHandled(true);
+		}
 	}
 
 	/** Message 3: the server's tooltip style (row temperature #57), sent on join. */

@@ -19,17 +19,18 @@ the decisions and the tests.
 | Permanent seasons (3.4) | BUILT 2026-10-11, same jar. The four Terralith skylands: one season all year. Winter = frozen shown as "Winter"; summer never snows; spring/autumn split the year Early 1/4, Mid 1/2, Late 1/4 on the HUD and snow only in their Early Spring / Late Autumn (the world's winter) |
 | Adaptive | 7 rivers/beaches: each column takes the nearest land biome's type and temperature |
 | Untagged | Serene Seasons' own rules (tropical when on its list or warmer than 0.8, temperate otherwise; blacklisted = vanilla). Tagged biomes ignore the blacklist |
-| Snow line (3.4) | BUILT 2026-10-11, Creative Common 1.0.6 in `mods/`, not run in game. `snowLineY` 320 (build height): below it height alone never turns rain into snow; at and above it temperate and cold biomes always snow (a height gauge for flyers). Frozen and permanent seasons unaffected 2026-12-06: replaced by the height rule while Creative Elements is loaded ([plan_cold_sweat.md](plan_cold_sweat.md) 2.4, `temperature #3`; `snowLineY` unused) |
-| Snow seasons (3.4) | BUILT 2026-10-11, same jar. `season_types.json` `snow_seasons`: ocean, deep_ocean, meadow, basalt_cliffs, blooming_plateau, granite_cliffs, lush_valley, valley_clearing, white_cliffs snow in winter only |
+| Snow line (3.4) | REMOVED 2026-12-13 (CS-197, `temperature #117`): rain or snow is Creative Elements' one bool with fixed height snowlines ([plan_cold_sweat.md](plan_cold_sweat.md) 11.16, `[temperature.precipitation]`); Creative Calendar's `snowLineY`, the y80 rule and the height snow hook are gone. Was: BUILT 2026-10-11, `snowLineY` 320 as a height gauge |
+| Snow seasons (3.4) | REMOVED 2026-12-13 (owner, CS-197): `snow_seasons` and the `creativecalendar:snow/no_<sub_season>` tags dropped; temperate values already snow only in winter. Was: ocean, deep_ocean, meadow and six Terralith biomes snowed in winter only |
 | Rain and cloud height (3.4) | 2026-10-11: Pretty Rain `cloudHeight` 191 -> 350 (`config/prettyrain.json5`); Rubidium Extra `cloud_height` 192 -> 350 (`config/sodium-extra-options.json`, vanilla clouds, which are off; Distant Horizons' clouds follow the same value via `DhCloudHeightMixin`). Both client, backed up in `configs_edited/root_config/` |
 
 **Files to open first:** `development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/SeasonTypes.java`
 (everything shared, with the design comment), then the mixins `Season*Mixin.java` in `mixin/` (Creative Calendar since
 2026-11-01, [creative_calendar.md](creative_calendar.md); before that Creative Common).
 
-**Knobs:** `season_types.json` (which biome is which, and `snow_seasons`, `/reload`); `config/creativecalendar-common.toml`
-`[seasons]`: `enabled` (false = Serene Seasons alone), `adaptiveRadius` (how far rivers/beaches look for land, default 64),
-`snowLineY` (default 320, the build height; -64 = vanilla height snow); `config/prettyrain.json5` `cloudHeight` (highest y
+**Knobs:** `season_types.json` (which biome is which, `/reload`); `config/creativecalendar-common.toml`
+`[seasons]`: `enabled` (false = Serene Seasons alone), `adaptiveRadius` (how far rivers/beaches look for land, default 64);
+rain or snow: `config/creativeelements-common.toml` `[temperature.precipitation]` (snowlines, pit floors; CS-197);
+`config/prettyrain.json5` `cloudHeight` (highest y
 rain particles spawn at, 350); `config/sodium-extra-options.json` `cloud_height` (vanilla cloud layer, 350).
 
 **How to measure:** stand in the biome during rain (`/weather rain`), set the season with `/season set <season>`
@@ -225,7 +226,7 @@ the call just before (`MutableBlockPos.set` in renderSnowAndRain, `getHeightmapP
 | Mixin | Side | Target | Does |
 |---|---|---|---|
 | `SeasonBiomeConfigMixin` | both | `BiomeConfig.usesTropicalSeasons`, `enablesSeasonalEffects` | tagged types answer first (dry/tropical yes); any tagged biome has seasons despite the blacklist |
-| `SeasonHooksTypesMixin` | both | `SeasonHooks` | snow line and snow seasons (`SeasonTypes.applySnowRules` at RETURN of `getBiomeTemperature(Level, ...)`, 3.4); oceans freeze only when frozen-tagged (`shouldFreezeWarmEnoughToRainHook`); adaptive temperature and gameplay rain; arid never rains; dry rains in Mid Wet only; arid/frozen no offset; frozen cap; temperate offset above 0.8 (redirect of `getBaseTemperature`, SRG `m_47554_`) |
+| `SeasonHooksTypesMixin` | both | `SeasonHooks` | (snow line and snow seasons removed 2026-12-13: Creative Elements' `SereneSeasonsPrecipitationMixin` decides rain or snow at RETURN of `getBiomeTemperature(Level, ...)`, CS-197); oceans freeze only when frozen-tagged (`shouldFreezeWarmEnoughToRainHook`); adaptive temperature and gameplay rain; arid never rains; dry rains in Mid Wet only; arid/frozen no offset; frozen cap; temperate offset above 0.8 (redirect of `getBaseTemperature`, SRG `m_47554_`) |
 | `SeasonFertilityMixin` | both | `ModFertility.isCropFertile` | adaptive biome; arid tropical rule; frozen and permanent winter winter-only; permanent seasons count as their season (`ISeasonState.getSeason` redirect) |
 | `SeasonHooksClientMixin` | client | `SeasonHooks.getLevelRendererPrecipitation` | adaptive column for the renderer |
 | `SeasonRainColumnMixin` | client | `LevelRenderer` renderSnowAndRain / tickRain | records the column (SRG names, no refmap) |
@@ -236,6 +237,10 @@ the call just before (`MutableBlockPos.set` in renderSnowAndRain, `getHeightmapP
 | `PrettyRainSeasonMixin` | client | Pretty Rain `WeatherParticleSpawner` spawnParticle / getBiomeSound (@Pseudo) | both `getPrecipitation` reads answer from `SeasonTypes.precipitationAt`: adaptive column, season rule, rain or snow by seasonal temperature |
 
 ### 3.4 Snow line, cold, permanent seasons, snow seasons, rain and cloud height (2026-10-11)
+
+*Superseded for rain or snow on 2026-12-13 (CS-197, `temperature #117`, [plan_cold_sweat.md](plan_cold_sweat.md)
+11.16): the snow line, the y80 rule and the snow seasons below are removed; Creative Elements decides rain or snow.
+The cold type, permanent seasons and cloud height still stand.*
 
 Two requests the same day. First: rain drawn up to y500, snow lines at least 500 blocks (skylands_summer was
 snowing), temperate oceans snowing in winter only, and a list of the biomes snowing in Early Spring or Late Autumn.

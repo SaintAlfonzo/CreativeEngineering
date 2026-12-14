@@ -220,6 +220,11 @@ public final class HeatRulesTest {
 		near("Parched arrow warms 40 by one level", 55, HeatRules.projectile(40, 67.5, 15, 50));
 		near("Parched arrow stops at mid warm", 67.5, HeatRules.projectile(60, 67.5, 15, 50));
 		near("no target", 50, HeatRules.projectile(50, Double.NaN, 15, 50));
+		// CS-198: snowball 3 points, ice ball, ice shard, falling icicle and stray arrow 6, Parched 6
+		near("CS-198 snowball 3 points", 47, HeatRules.projectile(50, 17.5, 3, 50));
+		near("CS-198 ice ball 6 points", 44, HeatRules.projectile(50, 17.5, 6, 50));
+		near("CS-198 stray arrow 6 points stops at mid cold", 17.5, HeatRules.projectile(20, 17.5, 6, 50));
+		near("CS-198 Parched arrow 6 points", 46, HeatRules.projectile(40, 67.5, 6, 50));
 	}
 
 	// CSW-H35: the Thermometer gauge's frames and number (11.1, row temperature #69)

@@ -56,7 +56,6 @@ public final class CalendarConfig {
 	public static final class Seasons {
 		public final ForgeConfigSpec.BooleanValue enabled;
 		public final ForgeConfigSpec.IntValue adaptiveRadius;
-		public final ForgeConfigSpec.IntValue snowLineY;
 		public final ForgeConfigSpec.IntValue fungalSkyColor;
 		public final ForgeConfigSpec.DoubleValue fungalSkyTint;
 
@@ -66,7 +65,8 @@ public final class CalendarConfig {
 					"arid, frozen, tropical and adaptive (kubejs/generation_scripts/worldgen/season_types.json).",
 					"Arid: no rain all year. Frozen: snow all year. Tropical: wet and dry seasons, savannas included.",
 					"Adaptive (rivers, beaches): each column behaves like the nearest land biome. SeasonHUD shows",
-					"'Arid' / 'Frozen' with the day of the year. Read live on both sides."
+					"'Arid' / 'Frozen' with the day of the year. Read live on both sides. Rain or snow (the snow line,",
+					"height) is Creative Elements' [temperature.precipitation] (CS-197)."
 			).push("seasons");
 
 			enabled = b.comment("false: Serene Seasons' own rules everywhere, the tags are ignored.")
@@ -77,15 +77,6 @@ public final class CalendarConfig {
 					"at 8, 16, 24, 32, 48, 64, ... blocks. The first ring that reaches land decides by majority.",
 					"Nothing found: the river or beach keeps its own biome."
 			).defineInRange("adaptiveRadius", 64, 8, 256);
-
-			snowLineY = b.comment(
-					"The snow line (default 320, the overworld build height). Below it height alone never turns rain",
-					"into snow (vanilla cools 0.05 per 40 blocks above y80): a column snows only if its biome snows at",
-					"y80 in the current sub-season. At and above it temperate and cold biomes always snow, so falling",
-					"snow tells a flyer they are above build height. Frozen and permanent-season biomes keep their own",
-					"rules. Also the ceiling for the snow_seasons lists in season_types.json. Not used while Creative",
-					"Elements is loaded: its [temperature.height] rule decides where height turns rain into snow."
-			).defineInRange("snowLineY", 320, -64, 4096);
 
 			fungalSkyColor = b.comment(
 					"Fungal season (tag creativecalendar:seasons/fungal, mushroom biomes): the color the sky is tinted",

@@ -105,7 +105,7 @@ stays in the pack folder; the dependency is load order and the crop-season growt
 
 | Section | Keys | From |
 |---|---|---|
-| `[seasons]` | `enabled`, `adaptiveRadius`, `snowLineY` | `CEConfig.Seasons` |
+| `[seasons]` | `enabled`, `adaptiveRadius` (`snowLineY` removed 2026-12-13: rain or snow is Creative Elements', CS-197) | `CEConfig.Seasons` |
 | `[crop_seasons]` | `enabled`, `fertileBonus`, `offPenalty`, `grassOffPenalty` (new 2026-11-03, 0.5: grass spread in winter), `greenhouse`, `caveFertileBelowY`, `caveOffAboveY` | `CEConfig.CropSeasons` |
 | `[time]`, `.day`, `.seasons`, `.wine`, `.wine.boosts` | the 16 `[time]` keys | `CEConfig.Time` |
 | `[perf]` | `seasonsMeltIntervalTicks` (read by `SereneSeasonsMeltThrottleMixin`) | `CEConfig.Perf` |

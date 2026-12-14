@@ -61,5 +61,6 @@ public final class TempClientFx {
 	public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
 		TempClientState.clear();
 		BodyCues.clear();
+		com.SaintAlfonzo.creativeelements.temperature.Precipitation.clearSynced();
 	}
 }

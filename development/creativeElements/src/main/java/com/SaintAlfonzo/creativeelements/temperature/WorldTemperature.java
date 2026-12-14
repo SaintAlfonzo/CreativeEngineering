@@ -31,8 +31,8 @@ import sereneseasons.api.season.SeasonHelper;
  * The pack's world temperature at a position (plan_cold_sweat.md 2.2 to 2.5, rows temperature #2 to #4), 0 to 100.
  * Gathers the inputs and hands them to {@link TempCurves}; fluids (2.10) and heat sources (2.11) are later phases.
  *
- * API for later phases: {@link #at} (the value), {@link #level} (its level), {@link #explain} (each factor), and
- * {@link #heightSnows} (Creative Calendar's snow rules call it through SeasonTypes.setHeightSnow).
+ * API for later phases: {@link #at} (the value), {@link #level} (its level), {@link #explain} (each factor). Rain or
+ * snow is {@link Precipitation}'s (CS-197): height never decides it.
  *
  * Climate: Creative Calendar's season type of the biome (rivers and beaches resolved to their land), extreme cold for
  * the biomes in [temperature.climate] extremeColdTag, seasonless otherwise. Season: Serene Seasons' sub-season and
@@ -174,7 +174,11 @@ public final class WorldTemperature {
 		TagKey<Biome> extreme = cache().extremeCold;
 		if (extreme != null && biome.is(extreme)) return Climate.EXTREME_COLD;
 		SeasonTypes.Type type = SeasonTypes.tagged(biome);
-		if (type == null) return Climate.SEASONLESS;
+		return type == null ? Climate.SEASONLESS : climate(type);
+	}
+
+	/** The pack's climate for a Creative Calendar season type. */
+	static Climate climate(SeasonTypes.Type type) {
 		return switch (type) {
 			case TEMPERATE -> Climate.TEMPERATE;
 			case COLD -> Climate.COLD;
@@ -189,37 +193,8 @@ public final class WorldTemperature {
 		};
 	}
 
-	/**
-	 * Height snow (2.4, row temperature #3), for Creative Calendar's snow rules: true when the season's temperature plus
-	 * the height offset at {@code pos} is cold or colder. Called on every biome temperature read in a seasonal
-	 * dimension, so it returns early below the start height and when even the coldest season would not snow there.
-	 */
-	public static boolean heightSnows(Level level, Holder<Biome> biome, BlockPos pos) {
-		if (!enabled()) return false;
-		TempParams p = params();
-		if (pos.getY() < p.regionY && pos.getY() <= p.heightStartY) return false;
-		Climate c = climate(biome);
-		if (!TempCurves.lowered(c, pos.getY(), p)) {
-			if (pos.getY() <= p.heightStartY) return false;
-			// even the coldest season less the largest day fluctuation (under half a level) would not snow here
-			double off = TempCurves.heightOffset(c.row(), pos.getY(), p);
-			if (TempCurves.minBase(c, p) + off - 10 > p.edges[1]) return false;
-		}
-		// one rule (CS-48, CS-138, CS-174): local temperature with the gradient, day fluctuation and height decides
-		ISeasonState season = SeasonHelper.getSeasonState(level);
-		TempCurves.Inputs in = new TempCurves.Inputs();
-		in.climate = c;
-		in.y = pos.getY();
-		in.sub = season.getSubSeason().ordinal();
-		in.tropical = season.getTropicalSeason().ordinal();
-		in.sky = true;
-		in.dayTime = level.getDayTime();
-		seasonPosition(season, in);
-		return TempCurves.snows(in, p);
-	}
-
 	/** The season position for the gradient (CS-49, CS-138): sub-seasons into the year and days per sub-season. */
-	private static void seasonPosition(ISeasonState season, TempCurves.Inputs in) {
+	static void seasonPosition(ISeasonState season, TempCurves.Inputs in) {
 		int sub = season.getSubSeasonDuration(), day = season.getDayDuration();
 		if (sub <= 0 || day <= 0) return;
 		in.subPos = (double) season.getSeasonCycleTicks() / sub;

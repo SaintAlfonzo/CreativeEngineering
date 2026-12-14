@@ -126,8 +126,7 @@ public class CreativeElements {
 		}
 
 		// Temperature (temperature/; [temperature]; plan_cold_sweat.md 2.1 to 2.5, rows temperature #1 to #4): the 0 to 100
-		// scale and display units, the world temperature, height snow (Creative Calendar's snow rules call
-		// WorldTemperature.heightSnows instead of the old snow line), per-chunk surface heights (saved in chunk NBT; the
+		// scale and display units, the world temperature, rain or snow (Precipitation, CS-197), per-chunk surface heights (saved in chunk NBT; the
 		// Chunk*Surface mixins), body drift, /elementstemp, and the pack's world temperature as Cold Sweat's.
 		ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, com.SaintAlfonzo.creativeelements.temperature.TempClientConfig.SPEC,
 				MOD_ID + "-client.toml");
@@ -140,8 +139,9 @@ public class CreativeElements {
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.BodyTemperature::onPlayerTick);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.BodyTemperature::onClone);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.TempCommand::register);
-		com.SaintAlfonzo.creativecalendar.seasons.SeasonTypes.setHeightSnow(
-				com.SaintAlfonzo.creativeelements.temperature.WorldTemperature::heightSnows);
+		// Precipitation (CS-197, row temperature #117): mixins SereneSeasonsPrecipitationMixin, CalendarPrecipitationMixin;
+		// the server's precipitation settings reach clients on join (TempSync message 6)
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeelements.temperature.Precipitation::onLogin);
 		if (ModList.get().isLoaded("cold_sweat")) {
 			com.SaintAlfonzo.creativeelements.temperature.coldsweat.ColdSweatBridge.register();
 		}

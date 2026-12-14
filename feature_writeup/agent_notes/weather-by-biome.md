@@ -29,3 +29,14 @@ Serene Seasons' `underground_fertility_level` (32 in this pack) makes a position
 `level.canSeeSky(pos)` is false. A solid block (grass block, any full-cube spreader) never sees the sky at its own
 position, so a season check on the block itself is neutral below y 32, including every superflat scratch pad (y -61).
 Read seasons for spreading blocks one block up (`CropSeasons.refuseSpread` does since plan_scratch_findings_1121 F2).
+
+## Rain or snow moved to Creative Elements (2026-12-13, CS-197, `temperature #117`)
+
+The snow line, the y80 rule, `snow_seasons` and the `HeightSnow` hook are gone from Creative Calendar. Creative
+Elements' `temperature/Precipitation` sits at RETURN of Serene Seasons' `getBiomeTemperature(Level, ...)`
+(`SereneSeasonsPrecipitationMixin`; Calendar's HEAD inject still resolves rivers and beaches first) and clamps to 0.1
+(snow) or 0.15 (rain), so the renderer, Pretty Rain, Cool Rain, snow layers, ice and melting all follow it. The pit
+floor is a HEAD inject on `isRainingAtHook` and on Calendar's `SeasonTypes.precipitationAt` (`CalendarPrecipitationMixin`).
+Pretty Rain passes the particle position, so the snowline shows in the air above the ground. The client uses the
+server's numbers from TempSync message 6 (cleared on logout). An Elements jar older than this Calendar crashes at load
+(`setHeightSnow` gone): install both together.

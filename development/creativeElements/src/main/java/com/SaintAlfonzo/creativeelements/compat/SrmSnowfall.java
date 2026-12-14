@@ -25,6 +25,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * on (snow_real_magic.md 4 step 3, rulings R6, R13; plan_cold_sweat.md 6.5 and 6.2).
  * <ul>
  *   <li>Water freezes as before ({@code Biome.shouldFreeze}); SRM's own ice melt stays off (R6).</li>
+ *   <li>What falls is Creative Calendar's {@code precipitationAt} (CS-197: the season rain rule, then the pack's
+ *       rain-or-snow bool from {@code temperature/Precipitation}; nothing below the pit floor, no snow layers below
+ *       snowLayerFloorY).</li>
  *   <li>Rain on a cold column: one snow layer per roll, up to the column's natural height
  *       ({@link SnowHeights#natural}); SRM placed one layer on bare ground and never more.</li>
  *   <li>Thunder on a cold column: the same, up to the storm peak ({@link SnowHeights#stormPeak}), plus SRM's falling
@@ -53,16 +56,17 @@ public final class SrmSnowfall {
 		Biome biome = holder.value();
 		if (biome.shouldFreeze(level, ground)) level.setBlockAndUpdate(ground, Blocks.ICE.defaultBlockState());
 		if (!level.isRaining()) return;
-		boolean cold = snownee.snow.ModUtil.coldEnoughToSnow(level, ground, holder);
+		// what falls here (CS-197): the season rain rule (a biome that declares none stays dry), the pack's rain-or-snow
+		// bool, nothing below the pit floor; no snow layers below the layer floor
+		Biome.Precipitation precipitation = com.SaintAlfonzo.creativecalendar.seasons.SeasonTypes.precipitationAt(level, holder, ground.above());
+		boolean cold = precipitation == Biome.Precipitation.SNOW;
 		BlockState top = level.getBlockState(ground);
-		Biome.Precipitation precipitation = biome.getPrecipitation();
-		if (precipitation == Biome.Precipitation.RAIN && cold) precipitation = Biome.Precipitation.SNOW;
 		top.getBlock().handlePrecipitation(top, level, ground, precipitation);
-		if (precipitation == Biome.Precipitation.SNOW) {
+		if (cold) {
 			SnowRealMagic.lookOn(level, ground);
 			SnowRealMagic.lookOn(level, ground.above());
 		}
-		if (!cold) return;
+		if (!cold || !com.SaintAlfonzo.creativeelements.temperature.Precipitation.layerReaches(level, ground.above())) return;
 		// a snow-holding fence, gate, wall, slab or stairs blocks motion, so the heightmap stands on it: its column
 		// rests on the block under it (CS-39)
 		BlockPos above = column.above();

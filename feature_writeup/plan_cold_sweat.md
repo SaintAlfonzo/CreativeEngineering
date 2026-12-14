@@ -123,8 +123,8 @@ below y48, not without sky access.
 
 ### 2.4 Height
 
-Replaces the current snow line ([weather.md](weather.md) 3.4): where height makes it cold or colder, precipitation is
-snow. The build limit is y320.
+Height cools players and mobs. Since CS-197 (11.16) it never decides rain or snow: the table's "Cold at" column is
+the climate's fixed height snowline, from which precipitation is always snow. The build limit is y320.
 
 | Biome | Chilly at | Cold at | Freezing at |
 |---|---|---|---|
@@ -1407,6 +1407,32 @@ The owner left every item at its default in the decisions prompt, so each is a r
   warm's middle runs over 15 seconds (`[temperature.food] soulSproutSeconds`, 0 = at once); a second sprout adds its
   points and restarts the 15 seconds. Built (lane A4), CSW-H50.
 
+### 11.16 Readings CS-196 to CS-200 and the precipitation redesign (owner, 2026-12-13)
+
+- Ruling CS-196 (`temperature #107`): day fluctuation share 0.25 (was 0.45); the snow-season cap stays. Cases:
+  [design_creative_environment.md](design_creative_environment.md) section 3.
+- Ruling CS-197 (`temperature #117`): rain or snow is one bool from the biome's season type, time of day, season
+  gradient and day fluctuation (the season value with the snow-season lowering, plus the time of day, under cold's top
+  edge), for all ground from y48 up to the first height snowline; from the snowline up it always snows. The snowline is
+  each climate's fixed line, the "Cold at" column of 2.4 (reading: temperate y320, cold y192, frozen everywhere, warm
+  y448; CS-206). A warm winter does not remove a snowline, a cold spring fills snow from the ground up to it; height
+  temperature never decides snow (it still cools players and mobs). Gaps (design section 2.2): biomes that declare no
+  precipitation stay dry, dry and tropical still rain in Mid Wet; `terralith:mountain_steppe` and `skylands` get a
+  season type (cold and temperate, CS-207); cave biomes take their cave value from `[temperature.underground] caves`
+  (unlisted ones keep Serene Seasons' answer, CS-208); rain or snow at y48 keeps falling in open pits down to y16 and
+  places snow layers down to y32; the per-biome winter-only snow tags are dropped; the server's precipitation settings
+  reach clients on join; snow and the HUD share the 25 edge (a snow season reads 24.9, cold). The Nether and the End
+  stay vanilla; thunder as built (CS-127). Boundary redraw (merge at the next release, `creative-split #20`): Calendar
+  keeps time, season types, crop seasons, grass hooks and the season rain rule; the season -> weather rule moves to
+  Elements, Calendar's snow line, y80 rule and height snow hook are removed.
+- Ruling CS-198 (`temperature #104`): snowball 3 points toward mid cold per hit; ice ball, ice shard, stray arrows (and
+  Immersive Weathering's falling icicle, the only icicle that hits, CS-209) 6; Parched arrows 6 toward mid warm.
+  Cooldowns like ender pearls: snowball 5 ticks, ice ball 10 ticks.
+- Ruling CS-199 (`temperature #73`): the LowOnFire fire is vanilla fire_1 lowered 5 px (design section 4), so the soul
+  fire overlay is vanilla-derived and off the release license checklist.
+- Ruling CS-200 (`temperature #74`): a slime-green drip for slime blocks, one more palette swap with the vanilla slime
+  block texture as palette; the rest as built.
+
 ## 12. Build order for sections 9 to 11 (agent, 2026-12-11)
 
 Rows for the section 10 and 11 rulings written 2026-12-11 (orchestration lane A, unattended, EX-1 to EX-5 apply).
@@ -1554,3 +1580,14 @@ freezing, the cave centipede temperate and acclimated to its depth (reading CS-2
 Creative Common dict keys). Magic humanoid Divine robes (`#80`, CS-150, reading CS-203). The sharp icicle is not
 registered beside Immersive Weathering (`#85`, CS-168, reading CS-204). Headless CSW-H52 to H54; live CSW-234 to
 CSW-236, CSW-97 updated. Creative Common, Creative Elements and Frostbitten Backport installed (restart).
+
+Progress 2026-12-13 (orchestration_2026-12-13 lane A, sixth agent: precipitation): CS-196 to CS-200 answered (11.16).
+Rain or snow (`temperature #117`, CS-197) is Creative Elements' `Precipitation` at the end of Serene Seasons'
+temperature read: one bool from the season value and the time of day, fixed height snowlines, pits (y48 answer down to
+y16, layers from y32), cave values, the 25 edge, settings synced to clients; Creative Calendar's snow line, y80 rule,
+per-biome snow seasons and height snow hook are removed, `mountain_steppe` and `skylands` tagged; readings CS-206 to
+CS-209. Day fluctuation share 0.25 (`#107`, CS-196). Projectiles 3 and 6 points and throw cooldowns (`#104`, CS-198).
+Slime drips (`#74`, CS-200); the soul fire overlay is off the license checklist (CS-199). Headless CSW-H48 extended,
+CSW-H55; live CSW-21, -81, -230, -231 updated, CSW-237 to CSW-239 added, CSW-233 user check updated. Creative Calendar
+and Creative Elements installed (restart). Left: weather_by_biome.md still models the Serene Seasons temperature for its
+snow columns (CS-210); the Serene Seasons melt mixins stay in Calendar.

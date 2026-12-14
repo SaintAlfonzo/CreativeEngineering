@@ -309,25 +309,48 @@ public final class TempCurves {
 		return inRegion(c, y, p) ? regionOffset(c, p) : heightOffset(c.row(), y, p);
 	}
 
-	/**
-	 * Precipitation is snow where the local temperature is cold or colder (CS-48, CS-138, CS-174), for the height snow
-	 * hook. Temperate and cold from regionY up: the lowered season value with gradient, fluctuation, height and time of
-	 * day (nights reach the next value earlier, so edge sub-seasons snow at night). Elsewhere: above heightStartY, the
-	 * season value with gradient and fluctuation plus the height offset (2.4).
-	 */
-	public static boolean snows(Inputs in, TempParams p) {
-		if (lowered(in.climate, in.y, p)) {
-			double t = seasonBase(in, true, p) + heightAt(in.climate, in.y, p);
-			if (in.y >= p.timeMinY) t += timeOffset(in.dayTime, p);
-			return t <= p.edges[1];
-		}
-		if (in.y <= p.heightStartY) return false;
-		return seasonBase(in, false, p) + heightOffset(in.climate.row(), in.y, p) <= p.edges[1];
+	// ── precipitation (CS-197, row temperature #117) ─────────────────────
+
+	/** The climate's fixed height snowline: from here up precipitation is always snow. */
+	public static double heightSnowLine(Climate c, TempParams p) {
+		return switch (c.row()) {
+			case TEMPERATE -> p.snowLineTemperate;
+			case COLD -> p.snowLineCold;
+			case FROZEN -> p.snowLineFrozen;
+			case WARM -> p.snowLineWarm;
+		};
 	}
 
-	/** Region snow (CS-48): {@link #snows} inside the region, false outside it. */
-	public static boolean regionSnows(Inputs in, TempParams p) {
-		return inRegion(in.climate, in.y, p) && snows(in, p);
+	/**
+	 * Rain (false) or snow (true) at {@code in} (CS-197): one bool from the biome's season type. A
+	 * listed cave biome ({@code in.cave}) snows when its value is cold. Otherwise, below precipDecisionY the column's
+	 * answer at precipDecisionY counts (pits); from the climate's height snowline up it always snows (a warm winter never
+	 * removes it); below it the season value (gradient, day fluctuation, snow-season lowering) plus the time of day
+	 * decides, snow under cold's top edge, the same boundary as the levels (25 reads chilly, so 25 rains). Height
+	 * temperature never decides. A permanent spring or autumn island snows in the world's winter (its snowy quarter).
+	 * Whether anything falls at all (the biome's declared precipitation, the season rain rule) is decided elsewhere.
+	 */
+	public static boolean precipSnows(Inputs in, TempParams p) {
+		if (!Double.isNaN(in.cave)) return in.cave < p.edges[1];
+		double y = Math.max(in.y, p.precipDecisionY);
+		if (y >= heightSnowLine(in.climate, p)) return true;
+		if ((in.climate == Climate.PERMANENT_SPRING || in.climate == Climate.PERMANENT_AUTUMN) && in.sub >= 9) return true;
+		Inputs at = in.copy();
+		at.y = y;
+		at.sky = true;
+		double t = seasonBase(at, lowered(in.climate, y, p), p);
+		if (y >= p.timeMinY) t += timeOffset(in.dayTime, p);
+		return t < p.edges[1];
+	}
+
+	/** True when rain or snow reaches {@code y} at all (pits: nothing below precipFloorY). */
+	public static boolean precipReaches(double y, TempParams p) {
+		return y >= p.precipFloorY;
+	}
+
+	/** True when snowfall may place a snow layer at {@code y} (not below snowLayerFloorY). */
+	public static boolean snowLayerReaches(double y, TempParams p) {
+		return y >= p.snowLayerFloorY;
 	}
 
 	// ── height (2.4) ────────────────────────────────────────────────────
@@ -353,18 +376,6 @@ public final class TempCurves {
 			v0 = v1;
 		}
 		return v0;
-	}
-
-	/**
-	 * Height snow (2.4, replaces the snow line): true when the biome's season temperature plus the height offset is cold
-	 * or colder at {@code y}. Below heightStartY height never decides (the season's own snow rules do).
-	 */
-	public static boolean heightSnows(Climate c, int sub, int tropical, double y, TempParams p) {
-		if (y <= p.heightStartY) return false;
-		double off = heightOffset(c.row(), y, p);
-		double coldTop = p.edges[1];
-		if (minBase(c, p) + off > coldTop) return false;
-		return base(c, sub, tropical, p) + off <= coldTop;
 	}
 
 	// ── weather (2.3) ───────────────────────────────────────────────────
@@ -458,6 +469,24 @@ public final class TempCurves {
 		public double subPos = Double.NaN;
 		/** Days in one sub-season (for the gradient width, the once-a-day step and the night lead). */
 		public double subDays = 0;
+
+		public Inputs copy() {
+			Inputs c = new Inputs();
+			c.climate = climate;
+			c.sub = sub;
+			c.tropical = tropical;
+			c.y = y;
+			c.surfaceY = surfaceY;
+			c.sky = sky;
+			c.rain = rain;
+			c.thunder = thunder;
+			c.precip = precip;
+			c.dayTime = dayTime;
+			c.cave = cave;
+			c.subPos = subPos;
+			c.subDays = subDays;
+			return c;
+		}
 	}
 
 	/** Each factor's share, for the /elementstemp readout and the harness. */

@@ -3,7 +3,8 @@
 #arid, frozen, tropical and adaptive (kubejs/generation_scripts/worldgen/season_types.json).
 #Arid: no rain all year. Frozen: snow all year. Tropical: wet and dry seasons, savannas included.
 #Adaptive (rivers, beaches): each column behaves like the nearest land biome. SeasonHUD shows
-#'Arid' / 'Frozen' with the day of the year. Read live on both sides.
+#'Arid' / 'Frozen' with the day of the year. Read live on both sides. Rain or snow (the snow line,
+#height) is Creative Elements' [temperature.precipitation] (CS-197).
 [seasons]
 	#false: Serene Seasons' own rules everywhere, the tags are ignored.
 	enabled = true
@@ -12,13 +13,6 @@
 	#Nothing found: the river or beach keeps its own biome.
 	#Range: 8 ~ 256
 	adaptiveRadius = 64
-	#The snow line (default 320, the overworld build height). Below it height alone never turns rain
-	#into snow (vanilla cools 0.05 per 40 blocks above y80): a column snows only if its biome snows at
-	#y80 in the current sub-season. At and above it temperate and cold biomes always snow, so falling
-	#snow tells a flyer they are above build height. Frozen and permanent-season biomes keep their own
-	#rules. Also the ceiling for the snow_seasons lists in season_types.json.
-	#Range: -64 ~ 4096
-	snowLineY = 320
 	#Fungal season (tag creativecalendar:seasons/fungal, mushroom biomes): the color the sky is tinted
 	#toward, as 0xRRGGBB (default 0x6F6265, the average of vanilla's mycelium top texture). Client only.
 	#Range: 0 ~ 16777215

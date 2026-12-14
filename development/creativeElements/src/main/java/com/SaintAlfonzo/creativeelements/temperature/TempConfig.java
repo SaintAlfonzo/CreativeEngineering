@@ -33,6 +33,9 @@ public final class TempConfig {
 	/** [temperature.season] (CS-48, CS-49; rows temperature #65, #66). */
 	private final ForgeConfigSpec.BooleanValue snowRegion, dayFluctuation;
 	private final ForgeConfigSpec.DoubleValue regionY, regionTopY, regionSnowValue, gradientDays, nightLeadDays, fluctuationShare;
+	/** [temperature.precipitation] (CS-197, row temperature #117). */
+	private final ForgeConfigSpec.DoubleValue snowLineTemperate, snowLineCold, snowLineFrozen, snowLineWarm, precipDecisionY,
+			precipFloorY, snowLayerFloorY;
 	private final ForgeConfigSpec.BooleanValue fromSurface;
 	private final ForgeConfigSpec.DoubleValue surfaceDepth, lineY, depthTopY, dipY, dipValue, joinY, warmJoin, coolJoin;
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> depthShared;
@@ -109,8 +112,8 @@ public final class TempConfig {
 		end = dbl(b, "end", "The End.", d.end, 0, 100);
 		b.pop();
 
-		b.comment("Height (2.4): replaces the snow line; precipitation is snow where the season's temperature plus this",
-				"offset is cold or colder. Rows are pairs of [y, offset], y rising, linear from (startY, 0), held above the last.").push("height");
+		b.comment("Height (2.4): cools players and mobs only (CS-197: height never decides rain or snow; see [temperature.precipitation]).",
+				"Rows are pairs of [y, offset], y rising, linear from (startY, 0), held above the last.").push("height");
 		heightStartY = dbl(b, "startY", "Height starts to cool above this y.", d.heightStartY, -64, 2000);
 		heightTemperate = nums(b, "temperate", "Temperate and permanent spring and autumn.", d.heightTemperate);
 		heightCold = nums(b, "cold", "Cold season type.", d.heightCold);
@@ -149,6 +152,20 @@ public final class TempConfig {
 		dayFluctuation = b.comment("A fluctuation picked at the start of each day and each night, less than halfway to the nearest",
 				"neighboring season value or level middle.").define("dayFluctuation", d.dayFluctuation);
 		fluctuationShare = dbl(b, "fluctuationShare", "Most share of that distance a pick may reach (below 0.5).", d.fluctuationShare, 0, 0.5);
+		b.pop();
+
+		b.comment("Precipitation (CS-197): rain or snow is one answer from the biome's season type: its season value (gradient,",
+				"day fluctuation, snow-season lowering) plus the time of day; snow below cold's top edge. Height never decides,",
+				"except that from the climate's snowline up it always snows. Cave biomes listed in [temperature.underground] caves",
+				"snow when their value is cold. Biomes that declare no precipitation stay dry (dry and tropical still rain in Mid Wet).")
+				.push("precipitation");
+		snowLineTemperate = dbl(b, "snowLineTemperate", "Always snow from this y up: temperate and permanent spring and autumn.", d.snowLineTemperate, -64, 4096);
+		snowLineCold = dbl(b, "snowLineCold", "Always snow from this y up: cold season type.", d.snowLineCold, -64, 4096);
+		snowLineFrozen = dbl(b, "snowLineFrozen", "Always snow from this y up: frozen, extreme cold and permanent winter.", d.snowLineFrozen, -64, 4096);
+		snowLineWarm = dbl(b, "snowLineWarm", "Always snow from this y up: arid, dry, tropical, permanent summer and seasonless.", d.snowLineWarm, -64, 4096);
+		precipDecisionY = dbl(b, "decisionY", "Below this y (open pits) rain or snow is what falls at this y in the column.", d.precipDecisionY, -64, 320);
+		precipFloorY = dbl(b, "floorY", "Nothing falls below this y.", d.precipFloorY, -64, 320);
+		snowLayerFloorY = dbl(b, "snowLayerFloorY", "Snowfall places no snow layers below this y.", d.snowLayerFloorY, -64, 320);
 		b.pop();
 
 		b.comment("Underground (2.5).").push("underground");
@@ -333,6 +350,13 @@ public final class TempConfig {
 		p.nightLeadDays = nightLeadDays.get();
 		p.dayFluctuation = dayFluctuation.get();
 		p.fluctuationShare = fluctuationShare.get();
+		p.snowLineTemperate = snowLineTemperate.get();
+		p.snowLineCold = snowLineCold.get();
+		p.snowLineFrozen = snowLineFrozen.get();
+		p.snowLineWarm = snowLineWarm.get();
+		p.precipDecisionY = precipDecisionY.get();
+		p.precipFloorY = precipFloorY.get();
+		p.snowLayerFloorY = snowLayerFloorY.get();
 		p.fromSurface = fromSurface.get();
 		p.surfaceDepth = surfaceDepth.get();
 		p.lineY = lineY.get();
@@ -403,6 +427,7 @@ public final class TempConfig {
 			mobs.drop();
 			freezing.drop();
 			WorldTemperature.onConfig();
+			Precipitation.onConfig();
 		}
 	}
 }

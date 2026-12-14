@@ -72,6 +72,9 @@ public class ElementsMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SrmWorldTickMixin", SRM),
 			// Serene Seasons ends thunder in winter; storm snow needs it (mod-integration #128)
 			Map.entry("SereneSeasonsWinterThunderMixin", List.of("sereneseasons")),
+			// rain or snow (temperature/Precipitation, CS-197): Serene Seasons' temperature and Creative Calendar's precipitationAt
+			Map.entry("SereneSeasonsPrecipitationMixin", List.of("sereneseasons")),
+			Map.entry("CalendarPrecipitationMixin", List.of("creativecalendar")),
 			Map.entry("SrmSnowCollisionMixin", SRM),
 			Map.entry("SrmGrassSpreadMixin", SRM),
 			// part B (snow_real_magic.md 4c, R10 to R13, R18, R19): scoops, look off, salt guards, blizzards, ice chance,

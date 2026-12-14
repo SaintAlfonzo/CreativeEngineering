@@ -87,7 +87,8 @@ public final class TempParams {
 	 * and adds on top. Off: the height table alone, as before.
 	 */
 	public boolean snowRegion = true;
-	public double regionY = 48, regionTopY = 64, regionSnowValue = 25;
+	/** regionSnowValue sits just under cold's top edge (25), so a snow season reads cold on the HUD as it snows (CS-197). */
+	public double regionY = 48, regionTopY = 64, regionSnowValue = 24.9;
 	/**
 	 * Season gradient (CS-49, CS-138; rows temperature #66, #108): temperate, cold, tropical (wet) and dry season values
 	 * move to the next season's over gradientDays before and gradientDays after each change, applied once a day (the
@@ -101,7 +102,21 @@ public final class TempParams {
 	 * In a snow season it never lifts the value past regionSnowValue (winter keeps snowing from regionY).
 	 */
 	public boolean dayFluctuation = true;
-	public double fluctuationShare = 0.45;
+	public double fluctuationShare = 0.25;
+
+	// ── precipitation (CS-197, row temperature #117) ────────────────────
+	/**
+	 * Fixed height snowlines per height row (plan_cold_sweat.md 2.4, the "Cold at" column): from this y up precipitation
+	 * is always snow, whatever the season. Temperate y320 (the build limit), cold y192, frozen everywhere, warm (arid, dry,
+	 * tropical, seasonless) y448. Below it the one bool decides: the season value (gradient, day fluctuation, snow-season
+	 * lowering) plus the time of day, snow under cold's top edge; height never decides.
+	 */
+	public double snowLineTemperate = 320, snowLineCold = 192, snowLineFrozen = -64, snowLineWarm = 448;
+	/**
+	 * Pits (CS-197): rain or snow below precipDecisionY is what falls at precipDecisionY in the column; it keeps
+	 * falling down to precipFloorY (nothing falls below) and places snow layers down to snowLayerFloorY.
+	 */
+	public double precipDecisionY = 48, precipFloorY = 16, snowLayerFloorY = 32;
 
 	/** Per climate (ordinal): the snow line y and the region's average height offset; worked out once per snapshot. */
 	transient double[] regionLines, regionOffsets;

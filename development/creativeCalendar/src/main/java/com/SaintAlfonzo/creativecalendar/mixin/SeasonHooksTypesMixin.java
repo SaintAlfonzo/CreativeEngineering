@@ -20,8 +20,8 @@ import sereneseasons.season.SeasonHooks;
  * The season types in Serene Seasons' weather and temperature code (both sides). See {@link SeasonTypes}.
  *
  * - getBiomeTemperature(Level, ...): every seasonal temperature read goes through it (client rain/snow per
- *   column, snow layers, ice, melting, snow golems), so a river or beach is swapped for its land here, and
- *   the result passes through {@link SeasonTypes#applySnowRules} (snow line, per-biome snow seasons).
+ *   column, snow layers, ice, melting, snow golems), so a river or beach is swapped for its land here. Rain or snow
+ *   is decided by Creative Elements at RETURN (CS-197, its SereneSeasonsPrecipitationMixin).
  * - isRainingAtHook (Level.isRainingAt: fire, cauldrons, endermen, riptide, lightning): same swap.
  * - shouldRainInBiomeInSeason: arid and fungal (seasons #4) never; dry (savannas) in Mid Wet only, whatever the biome declares
  *   (Serene Seasons' own result for a savanna, now also for dry biomes that declare rain). Tropical and
@@ -44,15 +44,6 @@ public class SeasonHooksTypesMixin {
 																CallbackInfoReturnable<Float> cir) {
 		Holder<Biome> land = SeasonTypes.resolve(level, biome, pos);
 		if (land != biome) cir.setReturnValue(SeasonHooks.getBiomeTemperature(level, land, pos));
-	}
-
-	@Inject(method = "getBiomeTemperature(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/Holder;Lnet/minecraft/core/BlockPos;)F",
-			at = @At("RETURN"), cancellable = true, remap = false)
-	private static void creativeengineering$snowRules(Level level, Holder<Biome> biome, BlockPos pos,
-													  CallbackInfoReturnable<Float> cir) {
-		float t = cir.getReturnValueF();
-		float ruled = SeasonTypes.applySnowRules(level, biome, pos, t);
-		if (ruled != t) cir.setReturnValue(ruled);
 	}
 
 	@Redirect(method = "isRainingAtHook", remap = false,

@@ -32,9 +32,14 @@ public final class HeatConfig {
 	/** Machines whose running state lives in the block entity (CS-68 machines, row temperature #91). */
 	public final ForgeConfigSpec.ConfigValue<List<? extends String>> machineHeat;
 	private final ForgeConfigSpec.DoubleValue pneumaticMinDelta;
-	/** Projectile temperature (CS-171, row temperature #104): "entity id=points" or "owner entity id>points". */
+	/**
+	 * Projectile temperature (CS-171, CS-198, row temperature #104): "entity id=target" or "owner entity id>target", each
+	 * optionally ",points" (the most one hit moves the body; else projectilePoints).
+	 */
 	public final ForgeConfigSpec.ConfigValue<List<? extends String>> projectiles;
 	public final ForgeConfigSpec.DoubleValue projectilePoints;
+	/** Item cooldowns on throw (CS-198): "item id=ticks". */
+	public final ForgeConfigSpec.ConfigValue<List<? extends String>> throwCooldowns;
 
 	private volatile HeatParams snapshot;
 
@@ -96,12 +101,18 @@ public final class HeatConfig {
 				.defineListAllowEmpty(List.of("machineHeat"), HeatConfig::defaultMachines, o -> o instanceof String);
 		pneumaticMinDelta = dbl(b, "pneumaticMinDelta", "PneumaticCraft heat blocks count by their own temperature (hot or cold)"
 				+ " once this many kelvin off their ambient. Needs machines = true.", d.pneumaticMinDelta, 0, 2000);
-		projectiles = b.comment("Projectile temperature (CS-171): a player hit moves the body toward these points, never past",
-				"them and never the other way. \"projectile id=points\", or \"shooter id>points\" for arrows a mob shot.")
-				.defineListAllowEmpty(List.of("projectiles"), () -> List.of("minecraft:snowball=17.5", "frostbittenbackport:ice_ball=17.5",
-						"alexsmobs:ice_shard=17.5", "minecraft:stray>17.5", "frostbittenbackport:parched>67.5"), o -> o instanceof String);
-		projectilePoints = b.comment("Most one projectile hit moves the body (points; 15 = one level).")
-				.defineInRange("projectilePoints", 15.0, 0, 100);
+		projectiles = b.comment("Projectile temperature (CS-171, CS-198): a player hit moves the body toward a target value, never",
+				"past it and never the other way. \"projectile id=target\", or \"shooter id>target\" for arrows a mob shot, each",
+				"optionally \",points\" (the most one hit moves the body; without it projectilePoints). Also falling blocks that hurt",
+				"(Immersive Weathering's falling icicle).")
+				.defineListAllowEmpty(List.of("projectiles"), () -> List.of("minecraft:snowball=17.5,3", "frostbittenbackport:ice_ball=17.5,6",
+						"alexsmobs:ice_shard=17.5,6", "immersive_weathering:falling_icicle=17.5,6", "minecraft:stray>17.5,6",
+						"frostbittenbackport:parched>67.5,6"), o -> o instanceof String);
+		projectilePoints = b.comment("Most one projectile hit moves the body when its line names no points (points; 15 = one level).")
+				.defineInRange("projectilePoints", 6.0, 0, 100);
+		throwCooldowns = b.comment("Item cooldown in ticks after throwing (CS-198, like ender pearls): \"item id=ticks\".")
+				.defineListAllowEmpty(List.of("throwCooldowns"), () -> List.of("minecraft:snowball=5", "frostbittenbackport:ice_ball=10"),
+						o -> o instanceof String);
 		b.pop();
 
 		b.comment("Wetness and drying (2.9).").push("wetness");

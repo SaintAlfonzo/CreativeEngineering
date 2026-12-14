@@ -4,6 +4,8 @@ package com.SaintAlfonzo.creativeelements.temperature;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.annotation.Nullable;
+
 import com.SaintAlfonzo.creativeelements.ElementsConfig;
 
 import net.minecraft.resources.ResourceLocation;
@@ -11,75 +13,132 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Projectile temperature (CS-171, row temperature #104; plan_cold_sweat.md 11.6): a player hit by a stray's arrow, an
- * ice projectile or a snowball is cooled toward the middle of cold, by a Parched's arrow warmed toward the middle of
- * warm: at most [temperature.sources] projectilePoints a hit, never past the target ({@link HeatRules#projectile}).
- * Projectiles by entity id ("id=points"), arrows by the mob that shot them ("shooter id>points").
+ * Projectile temperature (CS-171, CS-198, row temperature #104; plan_cold_sweat.md 11.6, 11.16): a player hit by a
+ * stray's arrow, an ice projectile, a snowball or a falling icicle is cooled toward the middle of cold, by a Parched's
+ * arrow warmed toward the middle of warm: each line's points a hit (snowball 3, the rest 6; [temperature.sources]
+ * projectilePoints when a line names none), never past the target ({@link HeatRules#projectile}). Projectiles and
+ * falling blocks by entity id ("id=target[,points]"), arrows by the mob that shot them ("shooter id>target[,points]").
+ * Throwing a snowball or an ice ball puts the item on a cooldown like an ender pearl ([temperature.sources]
+ * throwCooldowns: snowball 5 ticks, ice ball 10).
  */
 public final class ProjectileTemp {
 
 	private ProjectileTemp() {}
 
-	private record Table(Map<ResourceLocation, Double> byType, Map<ResourceLocation, Double> byShooter) {}
+	/** A target value and the most one hit moves the body (NaN: projectilePoints). */
+	record Pull(double target, double points) {}
+
+	private record Table(Map<ResourceLocation, Pull> byType, Map<ResourceLocation, Pull> byShooter,
+						 Map<ResourceLocation, Integer> cooldowns) {}
 
 	private static volatile Table table;
-	private static volatile Object source;
+	private static volatile Object source, cooldownSource;
 
 	public static void register() {
 		MinecraftForge.EVENT_BUS.addListener(ProjectileTemp::onImpact);
+		MinecraftForge.EVENT_BUS.addListener(ProjectileTemp::onHurt);
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, ProjectileTemp::onThrow);
 	}
 
 	private static Table table() {
 		Object src = ElementsConfig.TEMPERATURE.heat.projectiles.get();
+		Object cds = ElementsConfig.TEMPERATURE.heat.throwCooldowns.get();
 		Table t = table;
-		if (t != null && src == source) return t;
-		Map<ResourceLocation, Double> type = new HashMap<>(), shooter = new HashMap<>();
+		if (t != null && src == source && cds == cooldownSource) return t;
+		Map<ResourceLocation, Pull> type = new HashMap<>(), shooter = new HashMap<>();
 		for (String s : ElementsConfig.TEMPERATURE.heat.projectiles.get()) {
 			int gt = s.indexOf('>'), eq = s.indexOf('=');
 			int at = gt >= 0 ? gt : eq;
 			if (at <= 0) continue;
 			ResourceLocation id = ResourceLocation.tryParse(s.substring(0, at).trim());
-			double v;
-			try {
-				v = Double.parseDouble(s.substring(at + 1).trim());
-			} catch (NumberFormatException bad) {
-				continue;
-			}
-			if (id != null) (gt >= 0 ? shooter : type).put(id, v);
+			Pull pull = parsePull(s.substring(at + 1));
+			if (id != null && pull != null) (gt >= 0 ? shooter : type).put(id, pull);
 		}
-		t = new Table(type, shooter);
+		Map<ResourceLocation, Integer> cooldowns = new HashMap<>();
+		for (String s : ElementsConfig.TEMPERATURE.heat.throwCooldowns.get()) {
+			int eq = s.indexOf('=');
+			if (eq <= 0) continue;
+			ResourceLocation id = ResourceLocation.tryParse(s.substring(0, eq).trim());
+			try {
+				int ticks = Integer.parseInt(s.substring(eq + 1).trim());
+				if (id != null && ticks > 0) cooldowns.put(id, ticks);
+			} catch (NumberFormatException bad) {
+				// skipped
+			}
+		}
+		t = new Table(type, shooter, cooldowns);
 		table = t;
 		source = src;
+		cooldownSource = cds;
 		return t;
 	}
 
-	/** The target a projectile pulls a hit player toward, NaN for none. */
-	static double target(Projectile p) {
-		Table t = table();
-		Double v = t.byType.get(ForgeRegistries.ENTITY_TYPES.getKey(p.getType()));
-		if (v != null) return v;
-		Entity owner = p.getOwner();
-		if (p instanceof AbstractArrow && owner != null) {
-			v = t.byShooter.get(ForgeRegistries.ENTITY_TYPES.getKey(owner.getType()));
-			if (v != null) return v;
+	/** "target" or "target,points"; null when unreadable. */
+	@Nullable
+	static Pull parsePull(String text) {
+		String[] parts = text.split(",");
+		try {
+			double target = Double.parseDouble(parts[0].trim());
+			double points = parts.length > 1 ? Double.parseDouble(parts[1].trim()) : Double.NaN;
+			return new Pull(target, points);
+		} catch (NumberFormatException bad) {
+			return null;
 		}
-		return Double.NaN;
+	}
+
+	/** What a projectile pulls a hit player toward, null for none. */
+	@Nullable
+	static Pull pull(Entity p) {
+		Table t = table();
+		Pull v = t.byType.get(ForgeRegistries.ENTITY_TYPES.getKey(p.getType()));
+		if (v != null) return v;
+		Entity owner = p instanceof Projectile pr ? pr.getOwner() : null;
+		if (p instanceof AbstractArrow && owner != null) return t.byShooter.get(ForgeRegistries.ENTITY_TYPES.getKey(owner.getType()));
+		return null;
 	}
 
 	private static void onImpact(ProjectileImpactEvent event) {
 		if (!(event.getRayTraceResult() instanceof EntityHitResult hit) || !(hit.getEntity() instanceof ServerPlayer player)) return;
-		if (!WorldTemperature.enabled() || event.isCanceled() || TestImmunity.immune(player)) return;
-		if (player.isCreative() || player.isSpectator() || player.isBlocking()) return;
-		double target = target(event.getProjectile());
-		if (Double.isNaN(target)) return;
+		if (event.isCanceled() || player.isBlocking()) return;
+		apply(player, event.getProjectile());
+	}
+
+	/** Falling blocks (Immersive Weathering's falling icicle) are no projectiles: they count when they hurt. */
+	private static void onHurt(LivingHurtEvent event) {
+		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+		Entity direct = event.getSource().getDirectEntity();
+		if (direct == null || direct instanceof Projectile) return;
+		apply(player, direct);
+	}
+
+	private static void apply(ServerPlayer player, Entity projectile) {
+		if (!WorldTemperature.enabled() || TestImmunity.immune(player)) return;
+		if (player.isCreative() || player.isSpectator()) return;
+		Pull pull = pull(projectile);
+		if (pull == null) return;
+		double points = Double.isNaN(pull.points) ? ElementsConfig.TEMPERATURE.heat.projectilePoints.get() : pull.points;
 		double body = BodyTemperature.get(player);
-		BodyTemperature.set(player, HeatRules.projectile(body, target, ElementsConfig.TEMPERATURE.heat.projectilePoints.get(),
+		BodyTemperature.set(player, HeatRules.projectile(body, pull.target, points,
 				TempScale.comfortableCenter(WorldTemperature.params())));
+	}
+
+	/** Cooldown on throw (CS-198): applied before the throw, so this throw goes and the next waits. */
+	private static void onThrow(PlayerInteractEvent.RightClickItem event) {
+		if (event.isCanceled() || event.getLevel().isClientSide) return;
+		ItemStack stack = event.getItemStack();
+		if (stack.isEmpty()) return;
+		Integer ticks = table().cooldowns.get(ForgeRegistries.ITEMS.getKey(stack.getItem()));
+		if (ticks == null || event.getEntity().getCooldowns().isOnCooldown(stack.getItem())) return;
+		event.getEntity().getCooldowns().addCooldown(stack.getItem(), ticks);
 	}
 }

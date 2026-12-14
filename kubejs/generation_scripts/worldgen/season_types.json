@@ -36,12 +36,9 @@
     "Only one list per biome; the order of precedence in code is arid, frozen, permanent_winter, permanent_spring,",
     "permanent_summer, permanent_autumn, dry, tropical, cold, temperate.",
     "",
-    "snow_seasons: biome -> the sub-seasons it may snow in; any other sub-season it rains instead, however cold",
-    "Serene Seasons makes it. Names: early_spring ... late_winter, or a whole season (spring, summer, autumn,",
-    "winter). [] = never snows. Biomes not listed snow whenever they are cold enough. Frozen and permanent",
-    "biomes ignore it (their type decides). Applies below the snow line, CEConfig [seasons] snowLineY (320, build",
-    "height): below it height alone never turns rain into snow; at and above it temperate and cold biomes always",
-    "snow. Filled into the tags creativeworldgen:snow/no_<sub_season> by seasontags.js."
+    "Rain or snow is Creative Elements' (CS-197, [temperature.precipitation]): one answer from the season type, time of",
+    "day, season gradient and day fluctuation, always snow from the climate's fixed snowline up. The per-biome snow_seasons",
+    "list and its creativecalendar:snow/no_<sub_season> tags were dropped 2026-12-13 (owner)."
   ],
   "arid": [
     "minecraft:badlands",
@@ -121,31 +118,32 @@
     "terralith:volcanic_peaks"
   ],
   "temperate": [
-    "minecraft:ocean",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
     "minecraft:deep_ocean",
-    "terralith:temperate_highlands",
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:meadow",
+    "minecraft:ocean",
+    "minecraft:old_growth_birch_forest",
     "minecraft:plains",
     "minecraft:sunflower_plains",
-    "minecraft:forest",
-    "minecraft:flower_forest",
-    "minecraft:dark_forest",
-    "minecraft:birch_forest",
-    "minecraft:old_growth_birch_forest",
-    "minecraft:meadow",
-    "terralith:lavender_forest",
-    "terralith:basalt_cliffs",
-    "terralith:granite_cliffs",
-    "terralith:valley_clearing",
-    "terralith:stony_spires",
     "terralith:alpha_islands",
+    "terralith:basalt_cliffs",
+    "terralith:blooming_plateau",
     "terralith:blooming_valley",
+    "terralith:granite_cliffs",
+    "terralith:lavender_forest",
     "terralith:lavender_valley",
+    "terralith:lush_valley",
     "terralith:moonlight_grove",
     "terralith:moonlight_valley",
     "terralith:sakura_grove",
     "terralith:sakura_valley",
-    "terralith:blooming_plateau",
-    "terralith:lush_valley",
+    "terralith:skylands",
+    "terralith:stony_spires",
+    "terralith:temperate_highlands",
+    "terralith:valley_clearing",
     "terralith:white_cliffs"
   ],
   "cold": [
@@ -165,6 +163,7 @@
     "terralith:haze_mountain",
     "terralith:highlands",
     "terralith:ice_marsh",
+    "terralith:mountain_steppe",
     "terralith:shield",
     "terralith:shield_clearing",
     "terralith:steppe",
@@ -197,34 +196,5 @@
   "fungal": [
     "minecraft:mushroom_fields",
     "terralith:mirage_isles"
-  ],
-  "snow_seasons": {
-    "minecraft:ocean": [
-      "winter"
-    ],
-    "minecraft:deep_ocean": [
-      "winter"
-    ],
-    "minecraft:meadow": [
-      "winter"
-    ],
-    "terralith:basalt_cliffs": [
-      "winter"
-    ],
-    "terralith:blooming_plateau": [
-      "winter"
-    ],
-    "terralith:granite_cliffs": [
-      "winter"
-    ],
-    "terralith:lush_valley": [
-      "winter"
-    ],
-    "terralith:valley_clearing": [
-      "winter"
-    ],
-    "terralith:white_cliffs": [
-      "winter"
-    ]
-  }
+  ]
 }
