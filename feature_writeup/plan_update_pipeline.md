@@ -264,3 +264,4 @@ instance's `instance.json`).
 - 2026-12-13: R12, R13 recorded; `releases #6` added (player settings store, scratchpad line "mod to store some players keybinds..."); Order 4b, 4c.
 - 2026-12-13: D11, D12 answered (R14, R15).
 - 2026-12-13: R16 keep the pack_config split; milestone writeup pass.
+- 2026-12-13: donor count is 11 since Large Meals was bundled (R11 replaced); `tooling/generators-and-tests #12` set Testing (built as R6). Milestone writeup: deploy.md "Player updates (CurseForge)", tests PLU-01 to PLU-04.
