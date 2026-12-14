@@ -250,7 +250,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect arg
 @commands summoned items into fire or lava, `cdevtest items` reads
 @pass stew pit 1 to 2 ash and no bowl at 2.5 s; glass bottle, bucket and tankard at 4 s; water bottle below the water surface
 @fails drink kinds in ItemFireBurn, ItemBurnTransform containers; drinks family sinks
-@reviewed 2026-12-06
+@reviewed 2026-12-14
 @from IP-33
 pace 0.3
 > forceload add 13198 12998 13234 13014
@@ -295,9 +295,11 @@ reject \[cdevtest\] verb=items items=\S*minecraft:bowl
 > fill 13226 -61 13001 13228 -61 13003 minecraft:water
 > summon minecraft:item 13227.5 -59 13002.5 {Tags:["ws"],PickupDelay:32767,Item:{id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:water"}}}
 sleep 4
+# r1213b diagnostic (cause of the sink miss not confirmed): where the water bottle and any other item sit at the pool
+> cdevtest entities 13227 -61 13002 4 type=minecraft:item
 > execute as @e[tag=ws] at @s if entity @s[y=-61.05,dy=0.3] run say IPR D33 water bottle sank
 expect \] IPR D33 water bottle sank
-look IP-33: the tankard read 2 s after the tankard line shows ash (D33tankash read), order of reads in the log
+look IP-33: the pool `verb=entities` line gives the water bottle's y (sank = about -61.0); the tankard read 2 s after the tankard line shows ash (D33tankash read), order of reads in the log
 > kill @e[type=minecraft:item,x=13198,y=-66,z=12998,dx=36,dy=12,dz=16]
 > gamerule doFireTick true
 > forceload remove 13198 12998 13234 13014

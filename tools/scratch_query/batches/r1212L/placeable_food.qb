@@ -89,6 +89,7 @@ reject \[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect ar
 @pass the stew cell air and the stew in the inventory; the plate block entity lists cabbage rolls before, the plate cell is still `displaydelight:food_plate` after and three cabbage rolls are in the inventory; no stone above either cell and the bot still holds its 1 stone; with the full inventory the stew cell is air and a farmersdelight:beef_stew item entity lies by the bot. LOOK: the plate's block entity line before the click shows three cabbage rolls
 @fails PlacedFoodPickup (Kind DISPLAY with an item in hand, giveItemToPlayer drops when full), DisplayDelightPickup (Food Plate: every item, plate stays); stone placed = the event not canceled (client and server both cancel)
 @from PL-13
+@reviewed 2026-12-14
 pace 0.5
 > forceload add 27032 27000 27047 27015
 sleep 2
@@ -143,6 +144,7 @@ expect PL13 still holds its stone
 # full inventory: the taken stew drops at the bot
 > setblock 27044 -60 27006 displaydelight:beef_stew
 > tp pl13 27044.5 -60 27004.5
+> clear pl13
 > give pl13 minecraft:stone 2304
 > kill @e[type=minecraft:item,x=27032,y=-62,z=27000,dx=16,dy=8,dz=16]
 > pbot sneak pl13 on

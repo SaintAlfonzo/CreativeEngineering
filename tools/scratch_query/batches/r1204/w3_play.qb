@@ -439,15 +439,15 @@ expect 7027, -60, 7278 has the following block data: 0$
 > fill 7000 -60 7256 7031 -60 7287 minecraft:air
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-W3G-06 | Drinks and effects: Intoxication, Sweet Heart, Ghast Brew, Heal Aura, Collapsing, helmet repair
+## SQ-W3G-06 | Drinks and effects: Intoxication, Sweet Heart, Heal Aura, Collapsing, helmet repair
 @family server/player/food
 @group A
 @commands bots eat, drink or get an effect
 @pass health, food and effects as documented
 @fails the effects of Creative Brewing or the food of Hostile Delight
 @jars creativebrewing creativedelight creativeequipment
-@reviewed 2026-12-04
-@from AL-28 AL-31 HTD-31 HTD-12 EF-14 GR-18
+@reviewed 2026-12-14
+@from AL-28 AL-31 HTD-12 EF-14 GR-18
 pace 0.3
 > gamerule naturalRegeneration false
 > gamerule doMobSpawning false
@@ -496,30 +496,20 @@ sleep 5
 > pbot eat efb main
 sleep 3
 > cdevtest player efb
-expect name=efb .*food=1[1-9] sat=0 
+expect name=efb .*food=1[1-9] sat=0\b
 # AL-31
 > effect give efc minecraft:instant_damage 1 0
 > effect give efc brewinandchewin:sweet_heart 60 0
 sleep 4
 > cdevtest player efc
 expect name=efc .*health=(1[5-9]|20)
-# HTD-31 4 health, heals 8 once
-> attribute efd minecraft:generic.max_health base set 40
-> effect give efd minecraft:instant_damage 1 1
-sleep 1
-> cdevtest player efd
-> pbot inv efd set 0 hostiledelight:ghastbrew 1
-> pbot inv efd select 0
-> pbot eat efd main
-sleep 3
-> cdevtest player efd
-expect name=efd .*health=16 
+# HTD-31 (Ghast Brew) dropped 2026-12-14: the item is removed (hostile-delight #9 ruling); bot efd stays idle
 # HTD-12 the hit takes its own 6, no extra 3
 > effect give efe hostiledelight:collapsing 60 0
 > effect give efe minecraft:instant_damage 1 0
 sleep 2
 > cdevtest player efe
-expect name=efe .*health=14 
+expect name=efe .*health=14\b
 # EF-14 through the effect of the jam
 > tp eff 7023.5 -60 7340.5
 > summon minecraft:husk 7025.5 -60 7340.5 {NoAI:1b,PersistenceRequired:1b,Tags:["w3ef"]}

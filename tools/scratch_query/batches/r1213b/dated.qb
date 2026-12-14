@@ -1,0 +1,284 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1213b (2026-12-13): dated-fixes test ids written by the test-row fixer of orchestration 2026-12-13b.
+# Section 1: group A superflat, the fishing net used by perfBot bots on hand-placed plants (DA-09, ocean_delight.md 6).
+# Section 2: group A boot and /reload log checks (DA-11, ST-303). Section 3: group B, fresh worldgen in fixed-biome
+# scratch dimensions zztest:<biome> (pattern of r1206cs/drift.qb; 1700 1500 is land on seed 8675309), CR-48 and CR-52
+# (crops.md 2.8, crops_by_biome.md 5). Not here: the client half of DA-11 (upstream assets pack in the client pack list).
+
+@@section 1
+@@title r1213b fishing net on Upgrade Aquatic kelp, tall seagrass, wild sea grape and pickerelweed (DA-09)
+@@family server/player/loot
+@@feature ocean_delight
+@@date 2026-12-13
+@@reviewed 2026-12-13
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/ocean_delight.md
+@@code development/creativeDelight/members/oceanic/src/main/java/com/SaintAlfonzo/creativedelight/oceanic/content/FishingNetItem.java kubejs/data/creativedelight/kubejs/oceanic_delight/fishing_net_tags.js kubejs/data/creativedelight/loot_tables/gameplay/fishing_net
+@@table
+
+## DA-09 | Fishing net: every Upgrade Aquatic kelp rolls the kelp table, tall seagrass, wild sea grape and pickerelweed the sea grass table
+@group A
+@commands 8 one-block water cells in glass at 26600..26628 26600 (y -60 to -56, dirt floor): ochre, polar, thorny and tongue kelp stalks with their kelp top above, tall seagrass, wild sea grape, blue pickerelweed, tall purple pickerelweed; one creative perfBot bot per cell (pickup off) runs `cdevtest use X -60 Z as=BOT held=oceanic_delight:fishing_net` 30 times, 3 s apart (net cooldown 2.5 s), the plants set again before each round; `cdevtest items` per cell
+@pass each bot has at least 25 SUCCESS uses; the plant stood after at least 15 of its 30 uses (state line); every kelp cell holds minecraft:kelp (kelp table, 6 of 21 per search); no sea grass cell holds minecraft:kelp and each holds minecraft:clay_ball (sea grass table: nothing 2, clay 5, scute 1 in 10 rolls); LOOK: scute in a sea grass cell is possible, not required; colored kelp items in kelp cells come from a broken stalk dropping its top (block loot), not from the table
+@fails a kelp cell without minecraft:kelp: the Upgrade Aquatic kelp is not in #creativedelight:fishing_net/kelp (oceanic_delight/fishing_net_tags.js, block dict keys) or the top is not read as kelp above (FishingNetItem.isKelp); minecraft:kelp in a sea grass cell: that block reads as kelp; nothing at all: net cooldown (bot not ticking) or the tables missing from the CD jar (data/creativedelight/loot_tables/gameplay/fishing_net)
+@odds 0.28 30
+@reviewed 2026-12-13
+# Written 2026-12-13 (r1213b fixer) from FishingNetItem.useOn: the net rolls the table only on a kelp with kelp (or minecraft:kelp) above, or on a sea grass block; a search sets a 50-tick cooldown, so each cell has its own ticking bot (a Forge fake player never ticks its cooldowns). The superflat biome is plains: no shrimp, caviar or coral entries pass, which keeps the two tables apart by kelp and clay.
+pace 0.5
+> forceload add 26598 26598 26630 26602
+sleep 5
+> kill @e[type=minecraft:item,x=26598,y=-62,z=26598,dx=32,dy=10,dz=4]
+> fill 26599 -61 26599 26601 -55 26601 minecraft:glass hollow
+> setblock 26600 -61 26600 minecraft:dirt
+> fill 26600 -60 26600 26600 -56 26600 minecraft:water
+> fill 26603 -61 26599 26605 -55 26601 minecraft:glass hollow
+> setblock 26604 -61 26600 minecraft:dirt
+> fill 26604 -60 26600 26604 -56 26600 minecraft:water
+> fill 26607 -61 26599 26609 -55 26601 minecraft:glass hollow
+> setblock 26608 -61 26600 minecraft:dirt
+> fill 26608 -60 26600 26608 -56 26600 minecraft:water
+> fill 26611 -61 26599 26613 -55 26601 minecraft:glass hollow
+> setblock 26612 -61 26600 minecraft:dirt
+> fill 26612 -60 26600 26612 -56 26600 minecraft:water
+> fill 26615 -61 26599 26617 -55 26601 minecraft:glass hollow
+> setblock 26616 -61 26600 minecraft:dirt
+> fill 26616 -60 26600 26616 -56 26600 minecraft:water
+> fill 26619 -61 26599 26621 -55 26601 minecraft:glass hollow
+> setblock 26620 -61 26600 minecraft:dirt
+> fill 26620 -60 26600 26620 -56 26600 minecraft:water
+> fill 26623 -61 26599 26625 -55 26601 minecraft:glass hollow
+> setblock 26624 -61 26600 minecraft:dirt
+> fill 26624 -60 26600 26624 -56 26600 minecraft:water
+> fill 26627 -61 26599 26629 -55 26601 minecraft:glass hollow
+> setblock 26628 -61 26600 minecraft:dirt
+> fill 26628 -60 26600 26628 -56 26600 minecraft:water
+> pbot spawn da9a 26600 -54 26600 minecraft:overworld creative
+> pbot spawn da9b 26604 -54 26600 minecraft:overworld creative
+> pbot spawn da9c 26608 -54 26600 minecraft:overworld creative
+> pbot spawn da9d 26612 -54 26600 minecraft:overworld creative
+> pbot spawn da9e 26616 -54 26600 minecraft:overworld creative
+> pbot spawn da9f 26620 -54 26600 minecraft:overworld creative
+> pbot spawn da9g 26624 -54 26600 minecraft:overworld creative
+> pbot spawn da9h 26628 -54 26600 minecraft:overworld creative
+sleep 5
+> pbot pickup da9a off
+> pbot pickup da9b off
+> pbot pickup da9c off
+> pbot pickup da9d off
+> pbot pickup da9e off
+> pbot pickup da9f off
+> pbot pickup da9g off
+> pbot pickup da9h off
+pace 0.05
+repeat 30
+> setblock 26600 -60 26600 upgrade_aquatic:ochre_kelp_plant
+> setblock 26600 -59 26600 upgrade_aquatic:ochre_kelp
+> setblock 26604 -60 26600 upgrade_aquatic:polar_kelp_plant
+> setblock 26604 -59 26600 upgrade_aquatic:polar_kelp
+> setblock 26608 -60 26600 upgrade_aquatic:thorny_kelp_plant
+> setblock 26608 -59 26600 upgrade_aquatic:thorny_kelp
+> setblock 26612 -60 26600 upgrade_aquatic:tongue_kelp_plant
+> setblock 26612 -59 26600 upgrade_aquatic:tongue_kelp
+> setblock 26616 -60 26600 minecraft:tall_seagrass[half=lower]
+> setblock 26616 -59 26600 minecraft:tall_seagrass[half=upper]
+> setblock 26620 -60 26600 oceanic_delight:wild_sea_grape
+> setblock 26624 -60 26600 upgrade_aquatic:blue_pickerelweed[waterlogged=true]
+> setblock 26628 -60 26600 upgrade_aquatic:tall_purple_pickerelweed[half=lower,fake_waterlogged=true]
+> setblock 26628 -59 26600 upgrade_aquatic:tall_purple_pickerelweed[half=upper,fake_waterlogged=true]
+> cdevtest use 26600 -60 26600 as=da9a held=oceanic_delight:fishing_net
+> cdevtest use 26604 -60 26600 as=da9b held=oceanic_delight:fishing_net
+> cdevtest use 26608 -60 26600 as=da9c held=oceanic_delight:fishing_net
+> cdevtest use 26612 -60 26600 as=da9d held=oceanic_delight:fishing_net
+> cdevtest use 26616 -60 26600 as=da9e held=oceanic_delight:fishing_net
+> cdevtest use 26620 -60 26600 as=da9f held=oceanic_delight:fishing_net
+> cdevtest use 26624 -60 26600 as=da9g held=oceanic_delight:fishing_net
+> cdevtest use 26628 -60 26600 as=da9h held=oceanic_delight:fishing_net
+sleep 3
+end
+pace 0.5
+sleep 3
+> cdevtest items 26600 -58 26600 1
+waitlog verb=items items= 20
+capture DKO verb=items items=(\S*)
+> cdevtest items 26604 -58 26600 1
+waitlog verb=items items= 20
+capture DKP verb=items items=(\S*)
+> cdevtest items 26608 -58 26600 1
+waitlog verb=items items= 20
+capture DKH verb=items items=(\S*)
+> cdevtest items 26612 -58 26600 1
+waitlog verb=items items= 20
+capture DKT verb=items items=(\S*)
+> cdevtest items 26616 -58 26600 1
+waitlog verb=items items= 20
+capture DSS verb=items items=(\S*)
+> cdevtest items 26620 -58 26600 1
+waitlog verb=items items= 20
+capture DSG verb=items items=(\S*)
+> cdevtest items 26624 -58 26600 1
+waitlog verb=items items= 20
+capture DSB verb=items items=(\S*)
+> cdevtest items 26628 -58 26600 1
+waitlog verb=items items= 20
+capture DSP verb=items items=(\S*)
+count verb=use who=da9a hand=main action=block result=SUCCESS >= 25
+count verb=use who=da9b hand=main action=block result=SUCCESS >= 25
+count verb=use who=da9c hand=main action=block result=SUCCESS >= 25
+count verb=use who=da9d hand=main action=block result=SUCCESS >= 25
+count verb=use who=da9e hand=main action=block result=SUCCESS >= 25
+count verb=use who=da9f hand=main action=block result=SUCCESS >= 25
+count verb=use who=da9g hand=main action=block result=SUCCESS >= 25
+count verb=use who=da9h hand=main action=block result=SUCCESS >= 25
+count verb=use main=.* state="upgrade_aquatic:ochre_kelp_plant\b >= 15
+count verb=use main=.* state="upgrade_aquatic:polar_kelp_plant\b >= 15
+count verb=use main=.* state="upgrade_aquatic:thorny_kelp_plant\b >= 15
+count verb=use main=.* state="upgrade_aquatic:tongue_kelp_plant\b >= 15
+count verb=use main=.* state="minecraft:tall_seagrass\b >= 15
+count verb=use main=.* state="oceanic_delight:wild_sea_grape\b >= 15
+count verb=use main=.* state="upgrade_aquatic:blue_pickerelweed\b >= 15
+count verb=use main=.* state="upgrade_aquatic:tall_purple_pickerelweed\b >= 15
+shell python3 -I -c "import re,sys; k={'ochre': '{DKO}','polar': '{DKP}','thorny': '{DKH}','tongue': '{DKT}'}; s={'tallsea': '{DSS}','grape': '{DSG}','bluepw': '{DSB}','tallpw': '{DSP}'}; has=lambda v,i: re.search(r'(^|,)'+re.escape(i)+r':[0-9]', v) is not None; bad=[c for c,v in k.items() if not has(v,'minecraft:kelp')]+[c for c,v in s.items() if has(v,'minecraft:kelp') or not has(v,'minecraft:clay_ball')]; [print('DA-09', c, v) for c,v in list(k.items())+list(s.items())]; print('DA-09 cells off their table:', bad); sys.exit(1 if bad else 0)"
+> pbot remove da9a
+> pbot remove da9b
+> pbot remove da9c
+> pbot remove da9d
+> pbot remove da9e
+> pbot remove da9f
+> pbot remove da9g
+> pbot remove da9h
+> kill @e[type=minecraft:pufferfish,x=26598,y=-62,z=26598,dx=32,dy=10,dz=4]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+look DA-09: rows/DA-09.shell.txt per-cell item lists (kelp cells: kelp and clay; sea grass cells: clay, maybe scute or junk, no kelp item)
+
+@@section 2
+@@title r1213b boot and /reload log lines: fishing net tables and the Oceanic upstream pack (DA-11), terrain adaptation load line (ST-303)
+@@family server/load/loot
+@@feature ocean_delight
+@@date 2026-12-13
+@@reviewed 2026-12-13
+@@jars creativedelight creativecommon
+@@sources feature_writeup/ocean_delight.md
+@@code development/creativeDelight/members/oceanic/src/main/java/com/SaintAlfonzo/creativedelight/oceanic/upstream kubejs/data/creativedelight/loot_tables/gameplay/fishing_net kubejs/data/creativedelight/kubejs/oceanic_delight/fishing_net_tags.js
+@@table
+
+## DA-11 | Start and /reload: no fishing net loot table parse error, the Oceanic upstream data pack listed, no net mixin
+@group A
+@commands boot; `datapack list enabled`; `reload`; `datapack list enabled` again; log greps for `fishing_net`, `biome_tag`, `oceanic_upstream`
+@pass boot log has no loot table parse error naming fishing_net, biome_tag or a creativedelight / oceanic_delight table and no `OceanicDelightFishingNetMixin` (the mixin is gone since ocean_delight.md 5.6); `oceanic_upstream_data` is in both enabled data pack lists; the same parse errors are absent after `/reload`. Server half only: `oceanic_upstream_assets` is a resource pack, listed in a client's pack list (client half, not here)
+@fails parse error: the table JSON under kubejs/data/creativedelight/loot_tables/gameplay/fishing_net (or its CD jar copy, dataTrees) or the biome_tag condition not registered; pack missing: upstream/OceanicTranslator or the donor jar in oceanic_upstream/ (sha1 pin in upstream/UpstreamJars stops the boot with a message)
+@reviewed 2026-12-13
+# Written 2026-12-13 (r1213b fixer). On a dedicated server only the data pack exists; the 2026-12-13 latest.log lists `[oceanic_upstream_data (built-in)]` in the enabled list.
+bootexpect Done \(
+bootreject (?i)couldn.t parse .*(fishing_net|biome_tag|creativedelight:gameplay|oceanic_delight)
+bootreject (?i)(Failed to (load|parse)|Invalid|Unknown).*(fishing_net|biome_tag)
+bootreject OceanicDelightFishingNetMixin
+> datapack list enabled
+waitlog data packs? enabled 20
+> reload
+sleep 20
+> datapack list enabled
+waitlog data packs? enabled 20
+count data packs? enabled.*oceanic_upstream_data >= 2
+reject (?i)couldn.t parse .*(fishing_net|biome_tag|creativedelight:gameplay|oceanic_delight)
+reject (?i)(Failed to (load|parse)|Invalid|Unknown).*(fishing_net|biome_tag)
+reject (Unknown or incomplete command|Incorrect argument for command)
+
+## ST-303 | Terrain adaptation world-load line: counts, one air-trimmed structure, no `ignored` warning
+@family server/load/worldgen
+@feature structure_tuning
+@jars creativeworldgen
+@sources feature_writeup/structure_tuning.md
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/TerrainAdaptation.java kubejs/data/creativeworldgen/kubejs/worldgen/terrain_adaptation.js
+@group A
+@commands boot; `grep '\[terrain-adaptation\] world load' logs/latest.log`
+@pass the line `[terrain-adaptation] world load: N structures tagged, modes {...}, N trimmed, 1 air-trimmed, N sunk starts` is in the boot log, without the "(modes off ...)" suffix; no `[terrain-adaptation] ... ignored` warning (ST-238: no crypt in sunk_start); LOOK: the counts against terrain_adaptation.js as of 2026-12-13 (evaluated offline: 109 tagged, modes {NONE=6, SOFT=96}, 99 trimmed, 1 air-trimmed, 7 sunk starts; the 2026-12-13 latest.log shows the same)
+@fails no line: TerrainAdaptation.rebuild did not run on world load (Creative Worldgen not loaded); `ignored`: a sunk_start member has a terrain_matching start pool or no constant start height below 0 (terrain_adaptation.js sunk_start list); other counts: a structure id in terrain_adaptation.js missing from the registry (a mod removed) or the tag lists changed after 2026-12-13
+@reviewed 2026-12-13
+# Written 2026-12-13 (r1213b fixer) from TerrainAdaptation.rebuild (line format) and terrain_adaptation.js (tag lists); the writeup gives only deltas against 2026-10-30 (trimmed +4, 1 air-trimmed, sunk starts +1), so the exact counts are a LOOK.
+bootexpect \[terrain-adaptation\] world load: \d+ structures tagged, modes \{[A-Z_=0-9, ]+\}, \d+ trimmed, 1 air-trimmed, \d+ sunk starts$
+bootreject \[terrain-adaptation\].*ignored
+bootreject \[terrain-adaptation\] world load:.*modes off
+look ST-303: the world-load line counts against 109 tagged, {NONE=6, SOFT=96}, 99 trimmed, 1 air-trimmed, 7 sunk starts (terrain_adaptation.js, 2026-12-13)
+
+@@section 3
+@@title r1213b wild crops on the coast and in warm wet biomes, fixed-biome scratch dimensions (CR-48, CR-52)
+@@family server/worldgen/biomes
+@@feature crops
+@@phase worldgen
+@@date 2026-12-13
+@@reviewed 2026-12-13
+@@jars creativedelight creativecommon creativeworldgen
+@@sources feature_writeup/crops.md feature_writeup/crops_by_biome.md
+@@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.js kubejs/data/creativedelight/worldgen kubejs/generation_scripts/worldgen/biome_traits.json
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:beach terralith:white_cliffs terralith:granite_cliffs minecraft:jungle minecraft:mangrove_swamp; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
+@@table world
+
+## CR-48 | Coast: beach has cabbages, sea beets, pineapples and sugar cane, no cantaloupes; white and granite cliffs have cabbages and sea beets, no Sandy Shrub off sand
+@group B
+@commands Chunky radius 240 at 1700 1500 in zztest:beach, zztest:white_cliffs, zztest:granite_cliffs (about 900 chunks each); save; `region_blocks.py` block counts per dimension, Sandy Shrubs with `--near` sand
+@pass beach: farmersdelight:wild_cabbages, farmersdelight:wild_beetroots, fruitsdelight:wild_pineapple or pineapple, minecraft:sugar_cane each above 0; delightful:cantaloupe and fruitsdelight:hamimelon 0. white_cliffs and granite_cliffs: wild_cabbages and wild_beetroots each above 0; every farmersdelight:sandy_shrub has a sand neighbor (shrubs minus shrubs next to sand = 0). Rules at 1 in 30 chunks: about 30 attempts per dimension
+@fails wild_crops.json rules (beach and cliff traits in biome_traits.json), creativedelight:wild/cabbages and wild/beetroots (ground sand or #minecraft:dirt, Sandy Shrub companions only on sand); cantaloupes on the beach: the hamimelon / mini_cantaloupe rules still match beach; 0 on a cliff: check the fixed-biome terrain has grassy tops (rows/CR-48.shell.txt by_depth) before calling it a product fault
+@reviewed 2026-12-13
+@from batches/r1204/w4_world.qb SQ-W4W-06
+pace 0.5
+> chunky cancel
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> chunky world zztest:beach
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 240
+> chunky start
+waitlog Task finished for zztest:beach 2400
+> chunky world zztest:white_cliffs
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 240
+> chunky start
+waitlog Task finished for zztest:white_cliffs 2400
+> chunky world zztest:granite_cliffs
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 240
+> chunky start
+waitlog Task finished for zztest:granite_cliffs 2400
+> save-all flush
+> say CR-48 saved
+waitlog CR-48 saved 300
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; rc=0; for d in beach white_cliffs granite_cliffs; do python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/$d" '^(farmersdelight:(wild_cabbages|wild_beetroots|sandy_shrub)|fruitsdelight:(wild_)?pineapple|minecraft:sugar_cane|delightful:cantaloupe|fruitsdelight:hamimelon)$' --box 1460 1260 1940 1740 --json cr48_$d.json | sed -n 1,2p || rc=1; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/$d" '^farmersdelight:sandy_shrub$' --near '^minecraft:(red_)?sand$' --box 1460 1260 1940 1740 --json cr48_shrub_$d.json | sed -n 1,3p || rc=1; done; exit $rc
+shell python3 -I -c "import json,re,sys; c=json.load(open('cr48_beach.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r={'cabbages': n('farmersdelight:wild_cabbages')>0, 'sea beets': n('farmersdelight:wild_beetroots')>0, 'pineapples': n('fruitsdelight:(wild_)?pineapple')>0, 'sugar cane': n('minecraft:sugar_cane')>0, 'no cantaloupes': n('delightful:cantaloupe|fruitsdelight:hamimelon')==0}; print('CR-48 beach', c, r); sys.exit(0 if all(r.values()) else 1)"
+shell python3 -I -c "import json,re,sys; bad=[]; exec('for d in (\'white_cliffs\',\'granite_cliffs\'):\n c=json.load(open(\'cr48_\'+d+\'.json\'))[\'by_id\']; s=json.load(open(\'cr48_shrub_\'+d+\'.json\')); near=[v for k,v in s.items() if k.startswith(\'near_\')]; off=s[\'total\']-(near[0] if near else 0); r={\'cabbages\': c.get(\'farmersdelight:wild_cabbages\',0)>0, \'sea beets\': c.get(\'farmersdelight:wild_beetroots\',0)>0, \'no shrub off sand\': off==0}; print(\'CR-48\', d, c, \'shrubs off sand\', off, r); bad+=[d+\' \'+k for k,v in r.items() if not v]'); print('CR-48 cliffs failing:', bad); sys.exit(1 if bad else 0)"
+look CR-48: rows/CR-48.shell.txt counts per dimension (pineapples on granite cliffs are allowed: crops_by_biome.md 5 lists them; not part of CR-48)
+
+## CR-52 | Warm wet: jungle has melons, mini melons, vanilla, wild rice, bananas, lemon bushes and five fruit trees; mangrove swamp has jungle trees with cocoa and bayberry, mangosteen, durian trees
+@group B
+@commands Chunky radius 240 at 1700 1500 in zztest:jungle (about 900 chunks), radius 320 in zztest:mangrove_swamp (about 1600 chunks, durian is 1 in 200); save; `region_blocks.py` block counts per dimension
+@pass jungle: minecraft:melon, delightful:mini_melon, neapolitan:vanilla_vine or vanilla_vine_plant, farmersdelight:wild_rice, neapolitan:banana_stalk, fruitsdelight:lemon_tree, and fruitsdelight lychee, mango, peach, orange and kiwi leaves each above 0; mangrove_swamp: minecraft:jungle_log, minecraft:cocoa, fruitsdelight bayberry, mangosteen and durian leaves each above 0
+@fails wild_crops.json rules (warm wet traits, the cocoa rule's except list), creativedelight:wild/melon (heightmap), wild/cocoa_jungle_tree; no wild rice: known since r1212 (TODO wild-crops #21, plan_scratch_fixes_1213.md); no kiwi: the r1212w5 jungle sample (676 chunks, SQ-W4W-03) also had no fruitsdelight:kiwi_leaves against a 1 in 20 rule (fruitsdelight:tree/kiwi_tree placement)
+@reviewed 2026-12-13
+@from batches/r1204/w4_world.qb SQ-W4W-03
+pace 0.5
+> chunky cancel
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> chunky world zztest:jungle
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 240
+> chunky start
+waitlog Task finished for zztest:jungle 2400
+> chunky world zztest:mangrove_swamp
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:mangrove_swamp 3600
+> save-all flush
+> say CR-52 saved
+waitlog CR-52 saved 300
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/jungle" '^(minecraft:melon|delightful:mini_melon|neapolitan:(vanilla_vine|vanilla_vine_plant|banana_stalk)|farmersdelight:wild_rice|fruitsdelight:(lemon_tree|lychee_leaves|mango_leaves|peach_leaves|orange_leaves|kiwi_leaves))$' --box 1460 1260 1940 1740 --json cr52_jungle.json | sed -n 1,2p && python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/mangrove_swamp" '^(minecraft:(jungle_log|cocoa)|fruitsdelight:(bayberry_leaves|mangosteen_leaves|durian_leaves))$' --box 1380 1180 2020 1820 --json cr52_mangrove.json | sed -n 1,2p
+shell python3 -I -c "import json,re,sys; c=json.load(open('cr52_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); want={'melons': 'minecraft:melon', 'mini melons': 'delightful:mini_melon', 'vanilla': 'neapolitan:vanilla_vine(_plant)?', 'wild rice': 'farmersdelight:wild_rice', 'bananas': 'neapolitan:banana_stalk', 'lemon': 'fruitsdelight:lemon_tree', 'lychee': 'fruitsdelight:lychee_leaves', 'mango': 'fruitsdelight:mango_leaves', 'peach': 'fruitsdelight:peach_leaves', 'orange': 'fruitsdelight:orange_leaves', 'kiwi': 'fruitsdelight:kiwi_leaves'}; miss=[k for k,r in want.items() if n(r)==0]; print('CR-52 jungle', c, 'missing', miss); sys.exit(1 if miss else 0)"
+shell python3 -I -c "import json,sys; c=json.load(open('cr52_mangrove.json'))['by_id']; want=['minecraft:jungle_log','minecraft:cocoa','fruitsdelight:bayberry_leaves','fruitsdelight:mangosteen_leaves','fruitsdelight:durian_leaves']; miss=[k for k in want if c.get(k,0)==0]; print('CR-52 mangrove_swamp', c, 'missing', miss); sys.exit(1 if miss else 0)"
+look CR-52: rows/CR-52.shell.txt counts; wild rice "in shallow water" and "a few" jungle trees are judged from the counts and by_depth

@@ -584,11 +584,12 @@ look jar A FluidHolder empty (count 0 or no fluid); tank B empty; tank A empty a
 @family server/data/food
 @group A
 @commands `/cdevtest rdetail` of each can recipe, `/cdevtest reg item` of the Vintage cans
-@pass CP-03: cactus flesh 4 (plain), 3 + salt or bone broth, 3 + vinegar; CP-27: broccoli, sweet potato, turnip 5 / 3 + additive, cauliflower 2 / 1 + additive, zucchini 3 / 2 + additive; CP-31: 19 Vintage cans registered (the writeup says 16: the can list grew), kimchi fills Canned Kimchi (6, 5 + salt), pickle fills Canned Pickled Pickles
+@pass CP-03: cactus flesh 4 (plain), 3 + salt or bone broth, 3 + vinegar; CP-27: broccoli, sweet potato, turnip 5 / 3 + additive, cauliflower 2 / 1 + additive, zucchini 3 / 2 + additive; CP-31: 19 Vintage cans registered (the writeup says 16: the can list grew), kimchi fills Canned Kimchi (6, 5 + salt), pickle fills Canned Pickled Pickles (the salted cod and salmon half was dropped: both items are removed, owner 2026-12-13 O12)
 @fails `tools/gen_can_types.py` output (`kubejs_startup/<mod>/can_types.js` in the Creative Delight jar) not rebuilt; the dict keys of the inputs
 @code development/creativeDelight/src/main/resources/kubejs_startup/delightful/can_types.js development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight/can_types.js development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight/can_types.js kubejs/generation_scripts/food/can_types.json
 @jars creativedelight
-@reviewed 2026-12-04
+@reviewed 2026-12-13
+@absent creativedelight:canned_ (the prefix of the CP-31 reg regex, not an id)
 @from CP-03 CP-27 CP-31
 pace 0.4
 > cdevtest rdetail creativedelight:shapeless/canned_cactus_flesh
@@ -641,7 +642,6 @@ expect verb=makes id=\S+ result=creativedelight:canned_pickled_pickles\*1
 > cdevtest rdetail creativedelight:shapeless/canned_pickled_pickles
 expect verb=rdetail id=creativedelight:shapeless/canned_pickled_pickles .*ingredients=\S*vintagedelight:pickle
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
-look CP-31 salted cod and salmon: both are removed items now (`vintage_items.js` removedItems), so the Canned Fish / Canned Cooked Salmon half is moot (owner question in the S2 report)
 
 ## SQ-CP-06 | Hazard cans: a Canned Pufferfishs serving gives hunger, poison and nausea once; a Canned Tough Jerky serving hunger
 @group A

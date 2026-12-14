@@ -89,11 +89,12 @@ kjsreject \[mob-spawns\] allay_(mystical|daylight):
 @family server/worldgen/structures
 @group A
 @commands 10 `/place structure minecraft:pillager_outpost` on the superflat, 160 blocks apart, each forceloaded first; `cdevtest entities` of minecraft:allay within 48 of each; PoolTuner's report in the scratch copy read for the cage weight
-@pass at least one outpost holds an allay (feature_cage_with_allays: 3 in 16 per feature roll, about 3 rolls an outpost); the pool report (kubejs/generation_scripts/worldgen/pool_tag_report.md in the server copy, written at boot) or pool_config.json shows `feature_cage_with_allays` current 3. LOOK: how many of the 10 have allays (about 4 to 5 expected)
+@pass at least 5 of the 10 outposts hold an allay (measured about 8 of 10 in r1212Lreh2, accepted by the owner 2026-12-13 O6, no spawn change; 5 is the binomial floor at 0.8, under 1 % misses); the pool report (kubejs/generation_scripts/worldgen/pool_tag_report.md in the server copy, written at boot) or pool_config.json shows `feature_cage_with_allays` current 3.
 @fails no allay in 10: pool_config.json `minecraft:pillager_outpost/features` weight not applied (PoolTuner at world load) or template entities not placed; allays despawn (PersistenceRequired 0 in the template: they are creature category and should stay)
 @absent minecraft:pillager_outpost (a structure id: kubejs/exported/worldgen/structuregen.json lists it; the registry dump holds no structures)
 @code kubejs/generation_scripts/worldgen/pool_config.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/PoolTuner.java
 @odds 0.18 30
+@reviewed 2026-12-13
 pace 0.5
 > forceload add 12752 12752 12848 12848
 > place structure minecraft:pillager_outpost 12800 -60 12800
@@ -147,9 +148,9 @@ sleep 3
 > forceload remove 13392 12912 13488 13008
 shell grep -h "feature_cage_with_allays" kubejs/generation_scripts/worldgen/pool_tag_report.md kubejs/generation_scripts/worldgen/pool_config.json 2>/dev/null | head -4 | cut -c1-200; true
 count verb=entities n=\d+ by_type= == 10
-count verb=entities n=[1-9]\d* by_type=minecraft:allay: >= 1
+count verb=entities n=[1-9]\d* by_type=\S*minecraft:allay: >= 5
 reject Could not place structure|Failed to place
-look MS-31: how many of the 10 entity lines have allays (3 in 16 per feature roll; vanilla weight 1 gave about 1 in 5 outposts)
+look MS-31: the pool line shows feature_cage_with_allays current 3; about 8 of the 10 entity lines list allays
 
 ## MS-34 | End divers: a pillager summoned in the End wears the copper diving helmet, backtank and boots (drop chance 0); one in the Overworld does not; killed End pillagers drop no gear
 @family server/end/entities

@@ -88,13 +88,15 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|do
 @jars creativebrewing creativecommon
 @code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/utility/BnCHeatSources.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/HeatingCaskBlock.java development/creativeBrewing/members/brewin/src/main/resources/data/farmersdelight/tags/blocks/heat_sources.json development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/tags/blocks/freeze_sources.json
 @sources feature_writeup/alcohol.md
-@reviewed 2026-12-04
+@reviewed 2026-12-14
 @from AL-11 AL-74 AL-75
 pace 0.3
 > gamerule naturalRegeneration false
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
 > time set noon
+# D1 (plan_scratch_fixes_1213_decisions.md, safe default no product change): a fresh world starts in Early Spring (base 42.4), where one source reads only comfortable; Mid Spring puts one source at warm (campfire 63.2, compressor 60.4) while a keg with no source stays comfortable (temperate summer is warm by itself, which would void the idle controls)
+> season set MID_SPRING
 > weather clear 1000000
 > forceload add 50032 52000 50063 52031
 sleep 1
@@ -346,13 +348,15 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|do
 @jars creativebrewing creativecommon
 @code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/KegBlockEntity.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/BnCConfiguration.java
 @sources feature_writeup/alcohol.md
-@reviewed 2026-12-04
+@reviewed 2026-12-14
 @from AL-80
 pace 0.3
 > gamerule naturalRegeneration false
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
 > time set noon
+# D1 (plan_scratch_fixes_1213_decisions.md, safe default no product change): a fresh world starts in Early Spring (base 42.4), where one campfire reads only comfortable; the leftover checks need a warm brew, so Mid Summer
+> season set MID_SUMMER
 > weather clear 1000000
 > forceload add 50160 52000 50191 52031
 sleep 1
@@ -559,7 +563,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|do
 @jars creativebrewing creativecommon
 @code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/utility/BnCHeatSources.java
 @sources feature_writeup/alcohol.md
-@reviewed 2026-12-04
+@reviewed 2026-12-14
 @from AL-74
 # Real running machines, nothing placed as active. Coke oven: 27 cokebrick (IE 9.2.4 coke_oven.nbt, 3 x 3 x 3), master
 # (1,1,1), trigger (1,1,2) hammered on its south face; coal from a hopper on top. Furnace heater: energy only on its
@@ -571,6 +575,8 @@ pace 0.3
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
 > time set noon
+# D1 (plan_scratch_fixes_1213_decisions.md, safe default no product change): a fresh world starts in Early Spring (base 42.4), where one source reads only comfortable; Mid Spring puts one source at warm (campfire 63.2, compressor 60.4) while a keg with no source stays comfortable (temperate summer is warm by itself, which would void the idle controls)
+> season set MID_SPRING
 > weather clear 1000000
 > forceload add 50352 52000 50383 52031
 sleep 1

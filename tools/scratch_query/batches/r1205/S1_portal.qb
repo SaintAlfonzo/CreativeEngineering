@@ -92,10 +92,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @family server/end/player
 @group A
 @commands an obsidian frame on a platform in the End, lit with Flint and Terrasteel by a bot standing there
-@pass NP-11 is an observation for the owner: LOOK whether portal blocks form (count) and, if they do, where a walk through leads (the bot's dimension after it)
-@fails DarkFireBlock's dimension check (F2: the Overworld and the Nether only, or any dimension)
-@owner true
-@reviewed 2026-12-12
+@pass no portal in the End (intended, owner 2026-12-13 O9): 0 imm_ptl_core:nether_portal_block in the frame and the bot still in minecraft:the_end after the walk
+@fails portal blocks formed or the bot left the End: DarkFireBlock's dimension check no longer limits lighting to the Overworld and the Nether (F2)
+@reviewed 2026-12-13
 @from NP-11
 pace 0.5
 > execute in minecraft:the_end run forceload add 300 300 331 331
@@ -111,12 +110,13 @@ sleep 5
 > execute in minecraft:the_end run cdevtest use 311 75 310 as=np11 held=creativemagic:flint_and_terrasteel face=up dim=minecraft:the_end
 sleep 25
 > execute in minecraft:the_end run cdevtest count 310 75 310 313 79 310 imm_ptl_core:nether_portal_block dim=minecraft:the_end
+expect verb=count block=imm_ptl_core:nether_portal_block n=0\b
 > execute in minecraft:the_end run cdevtest count 310 75 310 313 79 310 creativemagic:dark_fire dim=minecraft:the_end
 > execute in minecraft:the_end run tp np11 311.5 76 312.5 180 0
 > pbot moveto np11 311.5 307 walk 200
 sleep 10
 > cdevtest player np11
-look NP-11: portal blocks counted above (0 or 6), and the bot's dimension after the walk (the_end = no portal or no link; the_nether = it leads there)
+expect verb=player name=np11 dim=minecraft:the_end x=
 > pbot remove np11
 > execute in minecraft:the_end run forceload remove 300 300 331 331
 

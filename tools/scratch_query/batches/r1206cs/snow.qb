@@ -267,7 +267,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass stand y: 2 layers -59.875, 8 layers -59.5, 16 layers -59.0 (half the pile); walk ratios to stone 0.95, 0.41, 0.31 each within 0.06 (8 and 16 layers: the pile's 0.81 and 0.63 times vanilla's full frozen slowdown 0.5, which SN-7 stacks on it; blockrunner #33); WTHIT `Walk Through: 0.95x (2 layers)` etc. is the client half (snow_client.qb BR-99c)
 @fails stand on top: the pile collision (SnowPileMotion.collision) not used for players; 16 layers about 0.15: BlockRunner's Snow tier of the lower pile cell stacked (SurfaceLayers.sunkInSnow); ratios: SnowPileMath.walk / depth, or the pile not read across cells (SnowPiles.at)
 @code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPiles.java
-@reviewed 2026-12-06
+@reviewed 2026-12-14
 @from BR-99
 pace 0.5
 > forceload add 15384 15000 15431 15031
@@ -296,11 +296,22 @@ sleep 2
 > cdevtest player b99b
 > cdevtest player b99h
 > cdevtest player b99p
+# r1213b diagnostic (blockrunner #33: 2-layer ratio 0.817 against 0.953): movement-speed modifiers standing in the 2-layer pile and on stone
+> data get entity b99b Attributes[{Name:"minecraft:generic.movement_speed"}]
+> attribute b99b minecraft:generic.movement_speed get
+> data get entity b99a Attributes[{Name:"minecraft:generic.movement_speed"}]
+> attribute b99a minecraft:generic.movement_speed get
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); y=lambda n: float(re.findall(r'verb=player name='+n+r' .*? y=(-?[0-9.]+) ', L)[-1]); v=[y('b99b'),y('b99h'),y('b99p')]; e=[-59.875,-59.5,-59.0]; print('BR-99 stand y', v, 'want', e); sys.exit(0 if all(abs(a-b) < 0.03 for a,b in zip(v,e)) else 1)"
 > pbot moveto b99a 15416.5 15004.5 walk 1200
 > pbot moveto b99b 15416.5 15008.5 walk 1200
 > pbot moveto b99h 15416.5 15012.5 walk 1200
 > pbot moveto b99p 15416.5 15016.5 walk 1200
+sleep 3
+# same read mid-walk (modifiers that only apply while moving)
+> data get entity b99b Attributes[{Name:"minecraft:generic.movement_speed"}]
+> attribute b99b minecraft:generic.movement_speed get
+> data get entity b99a Attributes[{Name:"minecraft:generic.movement_speed"}]
+> attribute b99a minecraft:generic.movement_speed get
 waitlog verb=pbot\.moveto bot=b99a end=\w+ 90
 waitlog verb=pbot\.moveto bot=b99b end=\w+ 90
 waitlog verb=pbot\.moveto bot=b99h end=\w+ 90
@@ -314,6 +325,7 @@ shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').r
 > fill 15384 -60 15000 15431 -55 15031 minecraft:air
 > fill 15384 -61 15000 15431 -61 15031 minecraft:grass_block
 > season set MID_SPRING
+look BR-99 diagnostic: the four movement_speed reads (standing and mid-walk, b99b in 2 layers against b99a on stone) list every modifier (UUID, name, amount, operation); a modifier only on b99b explains the 2-layer ratio
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## BR-100 | Falling into a 4-block pile: sinks to 3 blocks under the top, no damage from 1 block sunk, climbs out slowly
@@ -954,6 +966,205 @@ expect verb=state pos=16320,-60,15040 state="?minecraft:snow\[layers=4\]
 > season set MID_SPRING
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
+## SRM-42 | Breaking snowlogged fences: an axe at 3 layers breaks the fence and leaves the snow, at 6 it mines the snow; a shovel mines the snow; creative the same without drops
+@group A
+@commands Snow! Real Magic fences set holding 3, 6 and 3 layers (`snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:N}`, the saved form); survival breaks (`/cdevtest break`) with an iron axe on 3 and 6, an iron shovel on 3; a plain 3-layer snow layer's shovel loot as the reference; the same three by a creative bot
+@pass survival: axe on 3 -> a 3-layer snow layer stays, drops 1 oak fence; axe on 6 -> bare minecraft:oak_fence stays, no drops (the axe is not a snow tool); shovel on 3 -> bare oak fence stays, drops the snowballs a plain 3-layer snow layer drops to the shovel (captured reference); creative: the same three end states, every drop list `-`. Not covered: the break particles and sounds (client)
+@fails snow mined at 3 by the axe, or the fence gone at 6: SrmHeldSnow.onBreak (BURIED 5, hasCorrectToolForDrops on snow); no snowballs from the shovel: dropAndWear; creative drops: the isCreative return in dropAndWear; count not 3 or 6 after setblock: SrmLookSaveMixin load (CreativeElementsLayers not read)
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmHeldSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookSaveMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookOptionsMixin.java
+@reviewed 2026-12-14
+pace 0.5
+> forceload add 16344 15000 16391 15031
+sleep 2
+> season set MID_WINTER
+> gamerule randomTickSpeed 0
+> weather clear 1000000
+> fill 16344 -60 15000 16391 -55 15031 minecraft:air
+> fill 16344 -61 15000 16391 -61 15031 minecraft:grass_block
+> pbot spawn c42 16350.5 -60 15024.5 minecraft:overworld creative
+sleep 4
+> clear c42
+> setblock 16348 -60 15004 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:3}
+> setblock 16354 -60 15004 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:6}
+> setblock 16360 -60 15004 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:3}
+> setblock 16366 -60 15004 minecraft:snow[layers=3]
+> cdevtest be 16348 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:3\b.*x:16348,y:-60,z:15004
+> cdevtest be 16354 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:6\b.*x:16354,y:-60,z:15004
+> cdevtest loot 16366 -60 15004 tool=minecraft:iron_shovel
+capture N42 verb=loot state="?minecraft:snow\[layers=3\]"?.* drops=minecraft:snowball:(\d+)
+> say SRM42 survival
+> cdevtest break 16348 -60 15004 held=minecraft:iron_axe
+expect verb=break who=fake .*before="?snowrealmagic:fence.* after="?(minecraft|snowrealmagic):snow\[layers=3\]
+expect verb=break drops=minecraft:oak_fence:1 stacks
+> cdevtest break 16354 -60 15004 held=minecraft:iron_axe
+expect verb=break who=fake .*before="?snowrealmagic:fence.* after="?minecraft:oak_fence
+expect verb=break drops=- stacks=0
+> cdevtest break 16360 -60 15004 held=minecraft:iron_shovel
+waitlog verb=break drops=minecraft:snowball:{N42} stacks 10
+> cdevtest state 16360 -60 15004
+expect verb=state pos=16360,-60,15004 state="?minecraft:oak_fence
+> say SRM42 creative
+> setblock 16348 -60 15016 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:3}
+> setblock 16354 -60 15016 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:6}
+> setblock 16360 -60 15016 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:3}
+> tp c42 16354.5 -60 15020.5
+sleep 2
+> cdevtest break 16348 -60 15016 as=c42 held=minecraft:iron_axe
+> cdevtest state 16348 -60 15016
+expect verb=state pos=16348,-60,15016 state="?(minecraft|snowrealmagic):snow\[layers=3\]
+> cdevtest break 16354 -60 15016 as=c42 held=minecraft:iron_axe
+> cdevtest state 16354 -60 15016
+expect verb=state pos=16354,-60,15016 state="?minecraft:oak_fence
+> cdevtest break 16360 -60 15016 as=c42 held=minecraft:iron_shovel
+> cdevtest state 16360 -60 15016
+expect verb=state pos=16360,-60,15016 state="?minecraft:oak_fence
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rfind('SRM42 creative'):]; D=re.findall(r'verb=break drops=(\S+) stacks', L); print('SRM-42 creative drops', D); sys.exit(0 if len(D) == 3 and all(d == '-' for d in D) else 1)"
+> pbot remove c42
+> kill @e[type=minecraft:item,x=16344,y=-62,z=15000,dx=47,dy=10,dz=31]
+> fill 16344 -60 15000 16391 -55 15031 minecraft:air
+> gamerule randomTickSpeed 3
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-43 | Scoops and melts on snowlogged blocks: shovel 2 layers, sneak hand 1, salt 2 a melt, a torch 1 at a time (fences, stairs, top slab)
+@group A
+@commands Snow! Real Magic holders set from their saved form: fence 5 layers (shovel, then sneak-hand clicks until bare), fence 5 (Salt Melt x3), oak stairs 4 (shovel; a second one Salt Melt x2), top oak slab with 3 under it (shovel; a second one Salt Melt x2); a bottom slab holding 4 beside a torch and a control slab holding 4 without one, randomTickSpeed 100, 6000 ticks warped with a watch on the torch slab's block entity
+@pass fence: shovel 5 -> 3 and 2 snowballs dropped; sneak hand 3 -> 2 with a snowball in the bot's inventory, then 1 (still a holder, no CreativeElementsLayers), then bare minecraft:oak_fence; Salt Melt fence 5 -> 3 -> 1 -> bare; stairs: shovel 4 -> 2 and 2 snowballs, Salt Melt 4 -> 2 -> bare minecraft:oak_stairs; top slab: shovel 3 -> 1 and 2 snowballs, Salt Melt 3 -> 1 -> bare minecraft:oak_slab[type=top]; torch slab: the watch shows 3 and 2 on the way down, then bare minecraft:oak_slab[type=bottom]; control slab still 4. Not covered: a salt block within range (the spec's alternative, a random roll), the scoop sounds (client)
+@fails 4 left after the shovel: the 2-layer scoop (SrmUseMixin) not reaching SrmHeldLayersMixin.onShovel; all snow gone at once: SrmHeldSnow.shovel / takeOne; salt took 1 or all: Melting.heldMelt (SALT_LAYERS 2); torch melted all at once or nothing: Melting heat path heldMelt(1) or the holder not a melt target (MeltTags); control melted: winter season not set (Serene Seasons melt) or SrmHeldSnow.meltTick
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmHeldSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagic.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHeldLayersMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmStairsMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting/Melting.java
+@reviewed 2026-12-14
+pace 0.5
+> forceload add 16408 15000 16455 15031
+sleep 2
+> season set MID_WINTER
+> gamerule randomTickSpeed 0
+> weather clear 1000000
+> fill 16408 -60 15000 16455 -55 15031 minecraft:air
+> fill 16408 -61 15000 16455 -61 15031 minecraft:grass_block
+> pbot spawn s43 16412.5 -60 15008.5 minecraft:overworld survival
+sleep 4
+> clear s43
+> pbot pickup s43 off
+> setblock 16412 -60 15004 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:5}
+> setblock 16418 -60 15004 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:5}
+> setblock 16424 -60 15004 snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
+> setblock 16430 -60 15004 snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
+> setblock 16436 -60 15004 snowrealmagic:slab{State:{Name:"minecraft:oak_slab",Properties:{type:"top",waterlogged:"false"}},CreativeElementsLayers:3}
+> setblock 16442 -60 15004 snowrealmagic:slab{State:{Name:"minecraft:oak_slab",Properties:{type:"top",waterlogged:"false"}},CreativeElementsLayers:3}
+> kill @e[type=minecraft:item,x=16408,y=-62,z=15000,dx=47,dy=10,dz=31]
+> say SRM43 fence shovel
+> pbot hold s43 minecraft:iron_shovel 1
+> pbot use s43 16412 -60 15004 up
+sleep 1
+> cdevtest be 16412 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:3\b.*x:16412,y:-60,z:15004
+> cdevtest items 16412 -60 15004 2
+expect verb=items items=minecraft:snowball:2\b
+> say SRM43 fence sneak
+> clear s43
+> pbot pickup s43 on
+> pbot sneak s43 on
+> pbot use s43 16412 -60 15004 up
+sleep 2
+> cdevtest be 16412 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:2\b.*x:16412,y:-60,z:15004
+> execute if entity @a[name=s43,nbt={Inventory:[{id:"minecraft:snowball"}]}] run say SRM43_IN_HAND
+expect \] SRM43_IN_HAND\s*$
+> pbot use s43 16412 -60 15004 up
+sleep 2
+> cdevtest be 16412 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt="(?!.*CreativeElementsLayers).*x:16412,y:-60,z:15004
+> pbot use s43 16412 -60 15004 up
+sleep 2
+> pbot sneak s43 off
+> cdevtest state 16412 -60 15004
+expect verb=state pos=16412,-60,15004 state="?minecraft:oak_fence
+> say SRM43 fence salt
+> cdevtest use 16418 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest be 16418 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:3\b.*x:16418,y:-60,z:15004
+> cdevtest use 16418 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest be 16418 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt="(?!.*CreativeElementsLayers).*x:16418,y:-60,z:15004
+> cdevtest use 16418 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest state 16418 -60 15004
+expect verb=state pos=16418,-60,15004 state="?minecraft:oak_fence
+> say SRM43 stairs
+> clear s43
+> pbot pickup s43 off
+> tp s43 16424.5 -60 15008.5
+sleep 2
+> kill @e[type=minecraft:item,x=16408,y=-62,z=15000,dx=47,dy=10,dz=31]
+> pbot hold s43 minecraft:iron_shovel 1
+> pbot use s43 16424 -60 15004 up
+sleep 1
+> cdevtest be 16424 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:2\b.*x:16424,y:-60,z:15004
+> cdevtest items 16424 -60 15004 2
+expect verb=items items=minecraft:snowball:2\b
+> cdevtest use 16430 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest be 16430 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:2\b.*x:16430,y:-60,z:15004
+> cdevtest use 16430 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest state 16430 -60 15004
+expect verb=state pos=16430,-60,15004 state="?minecraft:oak_stairs\[facing=north,half=bottom
+> say SRM43 top slab
+> tp s43 16436.5 -60 15008.5
+sleep 2
+> kill @e[type=minecraft:item,x=16408,y=-62,z=15000,dx=47,dy=10,dz=31]
+> pbot hold s43 minecraft:iron_shovel 1
+> pbot use s43 16436 -60 15004 down
+sleep 1
+> cdevtest be 16436 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt="(?!.*CreativeElementsLayers).*x:16436,y:-60,z:15004
+> cdevtest state 16436 -60 15004
+expect verb=state pos=16436,-60,15004 state="?snowrealmagic:slab
+> cdevtest items 16436 -60 15004 2
+expect verb=items items=minecraft:snowball:2\b
+> cdevtest use 16442 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest be 16442 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt="(?!.*CreativeElementsLayers).*x:16442,y:-60,z:15004
+> cdevtest state 16442 -60 15004
+expect verb=state pos=16442,-60,15004 state="?snowrealmagic:slab
+> cdevtest use 16442 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest state 16442 -60 15004
+expect verb=state pos=16442,-60,15004 state="?minecraft:oak_slab\[type=top
+> say SRM43 torch
+> setblock 16412 -60 15020 snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:4}
+> setblock 16413 -60 15020 minecraft:torch
+> setblock 16424 -60 15020 snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:4}
+> tp s43 16418.5 -60 15024.5
+sleep 2
+> cdevtest be 16412 -60 15020
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:4\b.*x:16412,y:-60,z:15020
+> gamerule randomTickSpeed 100
+> cdevtest watch 16412 -60 15020 6000 20 what=be
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=\d+ asked=6000 900
+waitlog verb=watch end=done 120
+> gamerule randomTickSpeed 0
+expect verb=watch t=\d+ nbt=.*CreativeElementsLayers:3\b.*x:16412,y:-60,z:15020
+expect verb=watch t=\d+ nbt=.*CreativeElementsLayers:2\b.*x:16412,y:-60,z:15020
+> cdevtest state 16412 -60 15020
+expect verb=state pos=16412,-60,15020 state="?minecraft:oak_slab\[type=bottom
+> cdevtest be 16424 -60 15020
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:4\b.*x:16424,y:-60,z:15020
+> pbot remove s43
+> kill @e[type=minecraft:item,x=16408,y=-62,z=15000,dx=47,dy=10,dz=31]
+> fill 16408 -60 15000 16455 -55 15031 minecraft:air
+> gamerule randomTickSpeed 3
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
 @@section 2
 @@title r1206cs snow server rows, snowy plains in a normal world (storms, rain, magma, ice, spawning)
 @@family server/worldgen/weather
@@ -1010,12 +1221,12 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SRM-26 | Rain piles snow to the natural height with no falling snow; thunder brings falling snow; blizzard gamerules 2 and 3500
 @group B
-@commands blizzard gamerules read; a 25 x 25 platform by the snowy plains, MID_WINTER; `/weather rain` 6100 ticks warped while `waitcount` watches for `snowrealmagic:snow` entities; layers read; `/weather thunder` 2000 ticks with the same watch
-@pass gamerules 2 and 3500; rain: waitcount ends `timeout` (no falling snow) and the mean pile is inside the biome's natural range for its Calendar season type (FROZEN or WINTER 6 to 10, COLD 3 to 6, else 1 to 3); thunder: waitcount ends `ok` (falling snow)
+@commands blizzard gamerules read; a 25 x 25 platform by the snowy plains, MID_WINTER; `/weather rain` 6100 ticks warped while `waitcount` watches for `snowrealmagic:snow` entities; layers read; `/weather thunder` 2000 ticks with the same watch, then 15 reads of the falling-snow entities' NBT (`Layers`) 2 s apart
+@pass gamerules 2 and 3500; rain: waitcount ends `timeout` (no falling snow) and the mean pile is inside the biome's natural range for its Calendar season type (FROZEN or WINTER 6 to 10, COLD 3 to 6, else 1 to 3); thunder: waitcount ends `ok` (falling snow) and every falling-snow entity read in thunder carries Layers 1 or 2 (writeup SRM-26: chunks of 1 to 2 layers; FallingSnowEntity NBT `Layers`)
 @fails rain makes no snow (r1204 SQ-SRM-13): SrmSnowfall not called (SrmWorldTickMixin, `[snow] ownSnowfall`) or ModUtil.coldEnoughToSnow false (plan_cold_sweat_decisions.md CS-38); falling snow in rain: the storm branch; no falling snow in thunder: blizzard() skipped (snowGravity, gamerules)
 @code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmSnowfall.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowHeights.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmWorldTickMixin.java
 @absent snowrealmagic:blizzardStrength snowrealmagic:snow (Snow! Real Magic gamerule and entity ids)
-@reviewed 2026-12-06
+@reviewed 2026-12-14
 @from SQ-SRM-13 (r1203/w1_world.qb), SQ-SRM-08 (r1201d/rows/SRM.qb)
 pace 0.5
 > gamerule snowrealmagic:blizzardStrength
@@ -1054,7 +1265,12 @@ shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').r
 waitlog verb=tickwarp end=done ticks=\d+ asked=2000 600
 waitlog verb=waitcount end=\w+ 60
 expect verb=waitcount end=ok
-look SRM-26: falling snow chunks land as 1 to 2 layers (not read here)
+> say SRM26 chunks
+repeat 15
+> cdevtest entities {SP1+30} 150 {SP3} 64 type=snowrealmagic:snow nbt
+sleep 2
+end
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rindex('SRM26 chunks'):]; v=[int(x) for x in re.findall(r'verb=entities type=snowrealmagic:snow .*?Layers:(\d+)', L)]; print('SRM-26 falling snow chunks read', len(v), 'Layers', sorted(set(v))); sys.exit(0 if v and all(1 <= x <= 2 for x in v) else 1)"
 > weather clear
 > fill {SP1+18} 140 {SP3-12} {SP1+45} 150 {SP3+12} minecraft:air
 > pbot remove s26
@@ -1204,4 +1420,189 @@ look BR-101: the deep pass listed at least one mob (else the pass is empty, not 
 > pbot remove s101
 > time set 6000
 > gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-40 | Layers in fences: a storm fills an oak fence line, a cobblestone wall and an oak fence gate to 8 layers one at a time, then snow lies on top; the counts survive a restart; after the storm the column melts back to the natural height
+@group B
+@commands nearest snowy plains, a 13 x 13 grass platform at y 140 (offset 0 -30), 3 oak fences in a line, a cobblestone wall, an oak fence gate; MID_WINTER, `/weather thunder`, 12000 ticks warped with a 20-tick watch on the middle fence's block entity; block entities and the snow above each post read; save, `restart`, block entities read again; `/weather clear`, 240 s real, 24000 ticks warped with a watch, read again
+@pass storm: all 5 posts are snowrealmagic:fence / fence2 / wall / fence_gate holding CreativeElementsLayers:8 with snow layers above each (snow piles on the buried post); the watch count never falls during the storm, reaches 8 and passes at least 3 values below 8 (layer by layer); after the restart the 5 counts are unchanged; after the melt each column (held count + layers above) is at or under the natural top (10 FROZEN or WINTER, 6 COLD, 3 else) plus 1, and no watch step drops more than 2 layers at once (never all at once). Not covered: F3 and the snow pile count on the column (no verb; client), walking height on the buried post (client or owner), the look (SRM-44)
+@fails a post stays at 1: SrmHeldSnow.place not reached from SrmHooksMixin (placeLayersOn HEAD) or the convert branch; 8 but nothing above: the spill to the cell above, or Hooks.canSnowSurvive / SrmHeldSnow.fullBelow; counts lost on restart: SrmLookSaveMixin save/load (CreativeElementsLayers); melts all at once: SrmHeldSnow.meltTick not cancelling SRM's random tick (SrmHeldLayersMixin)
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmHeldSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/StormSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHooksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHeldLayersMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookSaveMixin.java
+@reviewed 2026-12-14
+@from SRM-36 (storm, melt delay and natural top)
+pace 0.5
+> gamerule doMobSpawning false
+> execute unless entity s40 run pbot spawn s40 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1} 70 {SP3-30} run forceload add ~-16 ~-16 ~16 ~16
+sleep 10
+> season set MID_WINTER
+> weather clear
+> fill {SP1-6} 140 {SP3-36} {SP1+6} 140 {SP3-24} minecraft:grass_block
+> fill {SP1-6} 141 {SP3-36} {SP1+6} 150 {SP3-24} minecraft:air
+> setblock {SP1+9} 140 {SP3-30} minecraft:stone
+> tp s40 {SP1+9} 141 {SP3-30}
+> setblock {SP1-4} 141 {SP3-30} minecraft:oak_fence
+> setblock {SP1-3} 141 {SP3-30} minecraft:oak_fence
+> setblock {SP1-2} 141 {SP3-30} minecraft:oak_fence
+> setblock {SP1+1} 141 {SP3-30} minecraft:cobblestone_wall
+> setblock {SP1+4} 141 {SP3-30} minecraft:oak_fence_gate
+> cdevtest state {SP1} 141 {SP3-30}
+expect verb=state .*biome=minecraft:snowy_plains
+> cdevtest season minecraft:snowy_plains
+> say SRM40 stormwatch
+> cdevtest watch {SP1-3} 141 {SP3-30} 12000 20 what=be
+> weather thunder 100000
+> cdevtest tickwarp 12000
+waitlog verb=tickwarp end=done ticks=\d+ asked=12000 2400
+waitlog verb=watch end=done 300
+> weather clear
+> say SRM40 storm
+> cdevtest state {SP1-4} 141 {SP3-30}
+expect verb=state pos=\S+ state="?snowrealmagic:fence2?\[
+> cdevtest state {SP1+1} 141 {SP3-30}
+expect verb=state pos=\S+ state="?snowrealmagic:wall\b
+> cdevtest state {SP1+4} 141 {SP3-30}
+expect verb=state pos=\S+ state="?snowrealmagic:fence_gate\b
+> cdevtest be {SP1-4} 141 {SP3-30}
+> cdevtest be {SP1-3} 141 {SP3-30}
+> cdevtest be {SP1-2} 141 {SP3-30}
+> cdevtest be {SP1+1} 141 {SP3-30}
+> cdevtest be {SP1+4} 141 {SP3-30}
+> cdevtest ages {SP1-4} 142 {SP3-30} {SP1-4} 146 {SP3-30} minecraft:snow prop=layers
+> cdevtest ages {SP1-3} 142 {SP3-30} {SP1-3} 146 {SP3-30} minecraft:snow prop=layers
+> cdevtest ages {SP1-2} 142 {SP3-30} {SP1-2} 146 {SP3-30} minecraft:snow prop=layers
+> cdevtest ages {SP1+1} 142 {SP3-30} {SP1+1} 146 {SP3-30} minecraft:snow prop=layers
+> cdevtest ages {SP1+4} 142 {SP3-30} {SP1+4} 146 {SP3-30} minecraft:snow prop=layers
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); W=L[L.rfind('SRM40 stormwatch'):L.rfind('SRM40 storm\n') if L.rfind('SRM40 storm\n') > 0 else None]; S=L[L.rfind('SRM40 storm'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'nbt=none' in l or 'be=none' in l else 1); w=[n(l) for l in W.splitlines() if 'verb=watch t=' in l]; be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; tot=lambda h: sum(int(k)*int(v) for k,v in (p.split(':') for p in h.split(',') if ':' in p)); up=[tot(h) for h in re.findall(r'verb=ages block=minecraft:snow prop=layers n=\d+ mean=\S+ hist=(\S+)', S)[:5]]; mono=all(b >= a for a,b in zip(w, w[1:])); vals=sorted(set(v for v in w if 0 < v < 8)); print('SRM-40 storm counts', be, 'layers above', up, 'watch values', vals, 'monotone', mono, 'last', w[-1:] ); sys.exit(0 if be == [8]*5 and len(up) == 5 and all(u > 0 for u in up) and mono and w and w[-1] == 8 and len(vals) >= 3 else 1)"
+> save-all flush
+waitlog Saved the game 300
+restart
+> execute unless entity s40 run pbot spawn s40 {SP1+9} 141 {SP3-30} minecraft:overworld creative
+sleep 5
+> say SRM40 reloaded
+> cdevtest be {SP1-4} 141 {SP3-30}
+> cdevtest be {SP1-3} 141 {SP3-30}
+> cdevtest be {SP1-2} 141 {SP3-30}
+> cdevtest be {SP1+1} 141 {SP3-30}
+> cdevtest be {SP1+4} 141 {SP3-30}
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); S=L[L.rfind('SRM40 reloaded'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'be=none' in l else 1); be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; print('SRM-40 counts after restart', be); sys.exit(0 if be == [8]*5 else 1)"
+> season set MID_WINTER
+> weather clear
+# the melt delay is 5 real minutes after the storm (SRM-36, r1211w2bs); the restart used part of it
+sleep 240
+> say SRM40 meltwatch
+> cdevtest watch {SP1-3} 141 {SP3-30} 24000 20 what=be
+> cdevtest tickwarp 24000
+waitlog verb=tickwarp end=done ticks=\d+ asked=24000 2400
+waitlog verb=watch end=done 300
+> cdevtest season minecraft:snowy_plains
+> say SRM40 melted
+> cdevtest be {SP1-4} 141 {SP3-30}
+> cdevtest be {SP1-3} 141 {SP3-30}
+> cdevtest be {SP1-2} 141 {SP3-30}
+> cdevtest be {SP1+1} 141 {SP3-30}
+> cdevtest be {SP1+4} 141 {SP3-30}
+> cdevtest ages {SP1-4} 142 {SP3-30} {SP1-4} 146 {SP3-30} minecraft:snow prop=layers
+> cdevtest ages {SP1-3} 142 {SP3-30} {SP1-3} 146 {SP3-30} minecraft:snow prop=layers
+> cdevtest ages {SP1-2} 142 {SP3-30} {SP1-2} 146 {SP3-30} minecraft:snow prop=layers
+> cdevtest ages {SP1+1} 142 {SP3-30} {SP1+1} 146 {SP3-30} minecraft:snow prop=layers
+> cdevtest ages {SP1+4} 142 {SP3-30} {SP1+4} 146 {SP3-30} minecraft:snow prop=layers
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); t=re.findall(r'verb=season biome=minecraft:snowy_plains type=(\S+)', L)[-1].upper(); hi=10 if t in ('FROZEN','WINTER') else 6 if t == 'COLD' else 3; W=L[L.rfind('SRM40 meltwatch'):L.rfind('SRM40 melted')]; S=L[L.rfind('SRM40 melted'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'nbt=none' in l or 'be=none' in l else 1); w=[n(l) for l in W.splitlines() if 'verb=watch t=' in l]; be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; tot=lambda h: sum(int(k)*int(v) for k,v in (p.split(':') for p in h.split(',') if ':' in p)); up=[tot(h) for h in re.findall(r'verb=ages block=minecraft:snow prop=layers n=\d+ mean=\S+ hist=(\S+)', S)[:5]]; col=[a+b for a,b in zip(be, up)]; big=max([a-b for a,b in zip(w, w[1:])] or [0]); print('SRM-40 type', t, 'natural top', hi, 'held', be, 'above', up, 'columns', col, 'largest watch drop', big, 'watch first/last', w[:1], w[-1:]); sys.exit(0 if len(col) == 5 and all(c <= hi + 1 for c in col) and big <= 2 else 1)"
+> fill {SP1-6} 140 {SP3-36} {SP1+9} 150 {SP3-24} minecraft:air
+> pbot remove s40
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-41 | Slab and stairs: storm snow rises to 4 on a bottom slab's top half and a stair's lower step, then lies on them; walk-through at 1 to 3, stand on the snow at 4; a top slab takes 1 to 4 layers under it by hand
+@group B
+@commands nearest snowy plains, a 13 x 13 grass platform at y 140 (offset +30 -30). Clear weather first: holders set from their saved form (bottom slab 2 and 4, oak stairs 2 and 4) with a survival bot dropped on each (stand y read); a top oak slab on the grass clicked 5 times with a snow layer on its underside (`/cdevtest use held=minecraft:snow face=down`). Then those cleared, a bottom oak slab and oak stairs on the grass, MID_WINTER, `/weather thunder` 11000 ticks warped with a watch on the slab; counts and the cell above read
+@pass stand y over the grass at y 140: slab 2 -> 141.5 (on the wood), slab 4 -> 141.875 (on the snow, 14 px), stairs lower step 2 -> 141.5, stairs 4 -> 141.875 (each within 0.03); top slab: after clicks 1 to 4 the count is 1, 2, 3, 4 (CreativeElementsLayers from 2), the cell above stays air, the fifth click leaves 4 and nothing above; storm: the slab and stairs hold CreativeElementsLayers:4 with snow above each; the slab's watch never falls and passes 2 or 3 on the way. Not covered: "the space under the top slab is solid at 4" (collision of a cell no bot can enter; client or owner), the clipped stairs look (SRM-44)
+@fails stand on the snow below 4: SrmHeldSnow.slabCollision / stairsCollision (walk-through until SLAB_MAX); 4 by hand on the top slab not reached or a fifth taken: SrmHeldSnow.handPlace / convertTopSlab (SnowRealMagic.onUse hook); storm slab stuck at 1: SrmHeldSnow.place (slab and stairs max 4) or the spill above (fullBelow)
+@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmHeldSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagic.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmSlabShapeMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmStairsMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHooksMixin.java
+@reviewed 2026-12-14
+@from SRM-36 (storm), BR-99 (stand y)
+pace 0.5
+> gamerule doMobSpawning false
+> execute unless entity s41 run pbot spawn s41 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1+30} 70 {SP3-30} run forceload add ~-16 ~-16 ~16 ~16
+sleep 10
+> season set MID_WINTER
+> weather clear
+> fill {SP1+24} 140 {SP3-36} {SP1+36} 140 {SP3-24} minecraft:grass_block
+> fill {SP1+24} 141 {SP3-36} {SP1+36} 150 {SP3-24} minecraft:air
+> setblock {SP1+39} 140 {SP3-30} minecraft:stone
+> tp s41 {SP1+39} 141 {SP3-30}
+> cdevtest state {SP1+30} 141 {SP3-30}
+expect verb=state .*biome=minecraft:snowy_plains
+> setblock {SP1+25} 141 {SP3-35} snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:2}
+> setblock {SP1+28} 141 {SP3-35} snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:4}
+> setblock {SP1+31} 141 {SP3-35} snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:2}
+> setblock {SP1+34} 141 {SP3-35} snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
+> pbot spawn b41a {SP1+25}.5 142.2 {SP3-35}.5 minecraft:overworld survival
+> pbot spawn b41b {SP1+28}.5 142.2 {SP3-35}.5 minecraft:overworld survival
+> pbot spawn b41c {SP1+31}.5 142.2 {SP3-35}.82 minecraft:overworld survival
+> pbot spawn b41d {SP1+34}.5 142.2 {SP3-35}.82 minecraft:overworld survival
+sleep 5
+> effect clear b41a
+> effect clear b41b
+> effect clear b41c
+> effect clear b41d
+sleep 2
+> cdevtest player b41a
+> cdevtest player b41b
+> cdevtest player b41c
+> cdevtest player b41d
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); y=lambda n: float(re.findall(r'verb=player name='+n+r' .*? y=(-?[0-9.]+) ', L)[-1]); v=[y('b41a'),y('b41b'),y('b41c'),y('b41d')]; e=[141.5,141.875,141.5,141.875]; print('SRM-41 stand y slab 2, slab 4, stairs 2, stairs 4', v, 'want', e); sys.exit(0 if all(abs(a-b) < 0.03 for a,b in zip(v,e)) else 1)"
+> pbot remove b41a
+> pbot remove b41b
+> pbot remove b41c
+> pbot remove b41d
+> say SRM41 top slab
+> setblock {SP1+30} 141 {SP3-27} minecraft:oak_slab[type=top]
+> cdevtest use {SP1+30} 141 {SP3-27} held=minecraft:snow face=down
+> cdevtest state {SP1+30} 141 {SP3-27}
+expect verb=state pos=\S+ state="?snowrealmagic:slab\b
+> cdevtest be {SP1+30} 141 {SP3-27}
+> cdevtest use {SP1+30} 141 {SP3-27} held=minecraft:snow face=down
+> cdevtest be {SP1+30} 141 {SP3-27}
+> cdevtest use {SP1+30} 141 {SP3-27} held=minecraft:snow face=down
+> cdevtest be {SP1+30} 141 {SP3-27}
+> cdevtest use {SP1+30} 141 {SP3-27} held=minecraft:snow face=down
+> cdevtest be {SP1+30} 141 {SP3-27}
+> cdevtest use {SP1+30} 141 {SP3-27} held=minecraft:snow face=down
+> cdevtest be {SP1+30} 141 {SP3-27}
+> cdevtest state {SP1+30} 142 {SP3-27}
+expect verb=state pos=\S+ state="?minecraft:air
+> cdevtest state {SP1+30} 140 {SP3-27}
+expect verb=state pos=\S+ state="?minecraft:grass_block
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); S=L[L.rfind('SRM41 top slab'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'be=none' in l else 1); be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; print('SRM-41 top slab counts after clicks 1 to 5', be); sys.exit(0 if be == [1,2,3,4,4] else 1)"
+> fill {SP1+24} 141 {SP3-36} {SP1+36} 150 {SP3-24} minecraft:air
+> setblock {SP1+28} 141 {SP3-30} minecraft:oak_slab[type=bottom]
+> setblock {SP1+32} 141 {SP3-30} minecraft:oak_stairs[facing=north,half=bottom]
+> say SRM41 stormwatch
+> cdevtest watch {SP1+28} 141 {SP3-30} 11000 20 what=be
+> weather thunder 100000
+> cdevtest tickwarp 11000
+waitlog verb=tickwarp end=done ticks=\d+ asked=11000 2400
+waitlog verb=watch end=done t=11000 300
+> weather clear
+> say SRM41 storm
+> cdevtest state {SP1+28} 141 {SP3-30}
+expect verb=state pos=\S+ state="?snowrealmagic:slab\b
+> cdevtest state {SP1+32} 141 {SP3-30}
+expect verb=state pos=\S+ state="?snowrealmagic:stairs\b
+> cdevtest be {SP1+28} 141 {SP3-30}
+> cdevtest be {SP1+32} 141 {SP3-30}
+> cdevtest state {SP1+28} 142 {SP3-30}
+> cdevtest state {SP1+32} 142 {SP3-30}
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); W=L[L.rfind('SRM41 stormwatch'):L.rfind('SRM41 storm\n') if L.rfind('SRM41 storm\n') > 0 else None]; S=L[L.rfind('SRM41 storm'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'nbt=none' in l or 'be=none' in l else 1); w=[n(l) for l in W.splitlines() if 'verb=watch t=' in l]; be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:2]; above=re.findall(r'verb=state pos=\S+,142,\S+ state=\"?(\S+?)\"? ', S)[:2]; mono=all(b >= a for a,b in zip(w, w[1:])); vals=sorted(set(v for v in w if 1 < v < 4)); print('SRM-41 storm slab, stairs', be, 'above', above, 'slab watch values', vals, 'monotone', mono); sys.exit(0 if be == [4,4] and len(above) == 2 and all('snow' in a for a in above) and mono and vals else 1)"
+> fill {SP1+24} 140 {SP3-36} {SP1+39} 150 {SP3-24} minecraft:air
+> pbot remove s41
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

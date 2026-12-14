@@ -269,13 +269,14 @@ waitlog verb=entities type=frostbittenbackport:frostbitten uuid=\S+ x=16206\.5 2
 > forceload remove 16180 16000 16211 16015
 reject Unknown or incomplete command|Incorrect argument|Unable to summon entity
 
-## FBB-06 | Frostbitten drops rotten flesh and ice balls; the sharp icicle: +1.5 damage, -2.0 speed, breaks after 4 hits
+## FBB-06 | Frostbitten drops rotten flesh and ice balls; the pack icicle: +2.5 damage, -2.0 speed, breaks after 8 hits
 @group A
-@commands `/cdevtest kill` 40 Frostbitten; `item` and `attrs` of the sharp icicle; a bot hits a NoAI iron golem 4 times with one
-@pass FBB-06 server part: kill drops hold minecraft:rotten_flesh and frostbittenbackport:ice_ball; the icicle `max_damage=4`, attack_damage 1.5 and attack_speed -2; the first hit takes the golem from 100 to 97.5; after the 4th hit the bot's main hand is empty
-@fails loot_tables/entities/frostbitten.json; item/SharpIcicleItem (hurtAndBreak), FBRegistry durability
-@absent frostbittenbackport:frostbitten frostbittenbackport:ice_ball frostbittenbackport:sharp_icicle (registered after the last /dumpall)
+@commands `/cdevtest kill` 40 Frostbitten; `attrs` of Immersive Weathering's icicle; a bot hits a NoAI iron golem 8 times with one
+@pass FBB-06 server part: kill drops hold minecraft:rotten_flesh and frostbittenbackport:ice_ball; the icicle (immersive_weathering:icicle, the pack icicle, CS-204) has attack_damage 2.5 and attack_speed -2; the first hit takes the golem from 100 to 96.5; the 8th hit lands from 75.5 with the main hand then empty (8 uses)
+@fails loot_tables/entities/frostbitten.json; Creative Compat IwIcicleWeaponMixin (getAttributeModifiers, getMaxDamage, hurtEnemy), compat toml [icicles] weaponDamage / weaponUses
+@absent frostbittenbackport:frostbitten frostbittenbackport:ice_ball (registered after the last /dumpall)
 @from FBB-06
+@reviewed 2026-12-13
 pace 1
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
@@ -289,26 +290,26 @@ waitlog verb=kill drops= 120
 expect verb=kill type=frostbittenbackport:frostbitten n=40 killed=40
 expect verb=kill drops=\S*minecraft:rotten_flesh:\d+
 expect verb=kill drops=\S*frostbittenbackport:ice_ball:\d+
-> cdevtest item frostbittenbackport:sharp_icicle
-> cdevtest attrs frostbittenbackport:sharp_icicle
-expect verb=item item=frostbittenbackport:sharp_icicle .*max_damage=4 max_stack=1\b
-expect verb=attrs slot=mainhand attribute=minecraft:generic.attack_damage op=ADDITION amount=1\.5\b
+> kill @e[type=minecraft:item,x=16220,y=-62,z=16000,dx=16,dy=10,dz=16]
+> cdevtest attrs immersive_weathering:icicle
+expect verb=attrs slot=mainhand attribute=minecraft:generic.attack_damage op=ADDITION amount=2\.5\b
 expect verb=attrs slot=mainhand attribute=minecraft:generic.attack_speed op=ADDITION amount=-2(\.0)?\b
-> summon minecraft:iron_golem 16230.5 -60 16008.5 {Tags:["fb6g"],NoAI:1b,PersistenceRequired:1b}
 > pbot spawn fb6a 16228.5 -60 16008.5 minecraft:overworld survival
 sleep 5
 > clear fb6a
-> pbot inv fb6a set 0 frostbittenbackport:sharp_icicle 1
+> pbot inv fb6a set 0 immersive_weathering:icicle 1
 > pbot inv fb6a select 0
+> summon minecraft:iron_golem 16230.5 -60 16008.5 {Tags:["fb6g"],NoAI:1b,PersistenceRequired:1b}
+sleep 2
+> cdevtest entities 16230 -60 16008 3 type=minecraft:iron_golem
+expect verb=entities n=1 by_type=minecraft:iron_golem:1
+repeat 8
 > pbot attack fb6a @e[tag=fb6g,limit=1]
-> pbot attack fb6a @e[tag=fb6g,limit=1]
-> pbot attack fb6a @e[tag=fb6g,limit=1]
-> pbot attack fb6a @e[tag=fb6g,limit=1]
-waitlog verb=pbot\.attack bot=fb6a .*health_before=9\d 20
-expect verb=pbot\.attack bot=fb6a target=minecraft:iron_golem strength=1 main=frostbittenbackport:sharp_icicle\*1\S* health_before=100 health_after=97\.5
-> pbot inv fb6a get
-waitlog verb=pbot\.inv bot=fb6a 20
-look FBB-06: the 4th attack line, or the inv read after it, shows the main hand empty (the icicle broke); kill drop counts near 1 rotten flesh and 1.5 ice balls a kill
+end
+waitlog verb=pbot\.attack bot=fb6a .*health_before=75\.5 30
+expect verb=pbot\.attack bot=fb6a target=minecraft:iron_golem strength=1 main=immersive_weathering:icicle\*1\S* health_before=100 health_after=96\.5
+expect verb=pbot\.attack bot=fb6a target=minecraft:iron_golem strength=1 main=empty health_before=75\.5 health_after=72
+look FBB-06: eight attack lines step the golem down 3.5 each (2.5 + 1 base); the 7th still holds the icicle, the 8th shows main=empty (broke after 8 uses); kill drop counts near 1 rotten flesh and 1.5 ice balls a kill
 > kill @e[tag=fb6g]
 > pbot remove fb6a
 > kill @e[type=minecraft:item,x=16220,y=-62,z=16000,dx=16,dy=10,dz=16]

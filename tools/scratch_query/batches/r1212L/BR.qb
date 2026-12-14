@@ -62,11 +62,12 @@ shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').r
 > season set MID_SPRING
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## BR-108 | Powder snow climb: a bare bot and a zombie climb out of a 3-deep hole quickly; a stray and a bot in leather boots stand on top
+## BR-108 | Powder snow climb: a bare bot climbs out of a 3-deep hole; a zombie with no path stays trapped; a stray and a bot in leather boots stand on top
 @group A
 @commands stone up to y -58 (top -57) with 3x3 holes of powder snow 3 deep (y -60 to -58); bare bot b108a at the bottom walks out east (`pbot moveto`, 200 ticks); a zombie (follow range 32) at the bottom of a second hole with target bot b108t on the rim; a stray and bot b108w (leather boots) on top of a third hole
-@pass b108a reaches the target (end=reached) within 100 ticks and stands at y -57 or above (3 blocks at 0.2 a tick is 15 ticks plus the walk); the zombie at y -57.3 or above after 8 s; the stray and b108w at y -57.05 or above after 3 s (on top, not sunk)
-@fails b108a end=stuck or timeout: SnowPileMotion.motion climb (0.2 per tick when jumping or walking into a side, no warm boots) not applied to players; zombie still at the bottom: not applied to mobs (or it never walked: check the zombie targeted b108t); stray sunk: the cold-adapted tag (SnowLayers.warmFeet / cold-adapted mobs)
+@pass b108a reaches the target (end=reached) within 400 ticks and stands at y -57 or above (bound 400 ticks, owner 2026-12-13 O4: the walk is slowed in powder snow, blockrunner #27); the zombie stays at the bottom (y below -59) after about 20 s: powder snow has pathfinding malus -1, so a mob with no path never walks into the side and stays in (decision D2 2026-12-14, safe default no change: powder snow traps keep working); the stray and b108w at y -57.05 or above after 3 s (on top, not sunk)
+@fails b108a end=stuck or timeout: SnowPileMotion.motion climb (0.2 per tick when jumping or walking into a side, no warm boots) not applied to players; zombie out of the hole: mobs now path through powder snow or climb without walking into a side (D2 changed?); stray sunk: the cold-adapted tag (SnowLayers.warmFeet / cold-adapted mobs)
+@reviewed 2026-12-14
 pace 0.5
 > forceload add 17000 15000 17047 15031
 sleep 2
@@ -99,14 +100,14 @@ sleep 3
 > cdevtest player b108a
 expect verb=player name=b108a .* y=-60(\.0+)?
 > summon minecraft:zombie 17039.5 -60 15005.5 {PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Silent:1b,Tags:["z108"],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}],Attributes:[{Name:"minecraft:generic.follow_range",Base:32.0d}]}
-> pbot moveto b108a 17038.5 15009.5 walk 200
-waitlog verb=pbot\.moveto bot=b108a end=\w+ 15
-sleep 6
+> pbot moveto b108a 17038.5 15009.5 walk 450
+waitlog verb=pbot\.moveto bot=b108a end=\w+ 30
+sleep 20
 > data get entity @e[tag=z108,limit=1] Pos[1]
 > data get entity @e[tag=s108,limit=1] Pos[1]
 > cdevtest player b108a
 > cdevtest player b108w
-shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); m=re.findall(r'verb=pbot\.moveto bot=b108a end=(\w+) ticks=(\d+)', L)[-1]; p=[float(x) for x in re.findall(r'has the following entity data: (-?[0-9.]+)d', L)[-2:]]; g=lambda b: float(re.findall(r'verb=player name='+b+r' .*? y=(-?[0-9.]+)', L)[-1]); print('BR-108 moveto', m, 'zombie y, stray y', p, 'b108a y', g('b108a'), 'b108w y', g('b108w')); ok=m[0]=='reached' and int(m[1])<=100 and g('b108a')>=-57.06 and p[0]>=-57.3 and p[1]>=-57.05 and g('b108w')>=-57.05; sys.exit(0 if ok else 1)"
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); m=re.findall(r'verb=pbot\.moveto bot=b108a end=(\w+) ticks=(\d+)', L)[-1]; p=[float(x) for x in re.findall(r'has the following entity data: (-?[0-9.]+)d', L)[-2:]]; g=lambda b: float(re.findall(r'verb=player name='+b+r' .*? y=(-?[0-9.]+)', L)[-1]); print('BR-108 moveto', m, 'zombie y (stays under -59, D2), stray y', p, 'b108a y', g('b108a'), 'b108w y', g('b108w')); ok=m[0]=='reached' and int(m[1])<=400 and g('b108a')>=-57.06 and p[0]<-59 and p[1]>=-57.05 and g('b108w')>=-57.05; sys.exit(0 if ok else 1)"
 > pbot remove b108a
 > pbot remove b108t
 > pbot remove b108w

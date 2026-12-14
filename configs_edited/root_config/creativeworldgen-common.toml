@@ -638,6 +638,64 @@
 		#Range: 0 ~ 72000
 		windowTicks = 600
 
+	#Snow drifts: deep patches of snow layers in snowy biomes (wide snowfields in open snow, small patches and
+	#shallow buried balls in snowy forests, buried balls and mounds with a pocket in mountains and the ice
+	#marsh). Biome groups are the biome tags creativeworldgen:snow_drifts/open, forest, mountain, marsh.
+	#Rates are one in N chunks of that group. Only chunks generated afterwards change.
+	[worldgen.snow_drifts]
+		#Generate snow drifts.
+		enabled = true
+		#Debug only: every full 8-layer snow cell of a drift generates as glass instead, so shapes
+		#can be seen from outside (size and rarity evaluation). Leave off for play.
+		debugGlass = false
+		#Open snow: one snowfield (16-32 wide, 4-16 layers, spots up to 24) per N chunks.
+		#Range: 1 ~ 4096
+		snowfieldChunks = 8
+		#Snowy forests: one small patch (4-8 wide, 4-16 layers) per N chunks.
+		#Range: 1 ~ 4096
+		forestPatchChunks = 12
+		#Snowy forests: one shallow buried ball (6-9 wide, 32-48 layers, a deep trap) per N chunks.
+		#Range: 1 ~ 4096
+		forestBallChunks = 20
+		#Mountains and the ice marsh: one buried ball (6-10 wide, 40-64 layers, a deep trap) per N chunks.
+		#Range: 1 ~ 4096
+		mountainBallChunks = 8
+		#Mountains: one small mound with a pocket (5-8 wide, 32-56 layers, 1-2 blocks above the
+		#ground, a deep trap) per N chunks.
+		#Range: 1 ~ 4096
+		moundChunks = 20
+		#Spots tried per drift; the one the shape fits best wins.
+		#Range: 1 ~ 32
+		attempts = 6
+		#Lowest fit score (0 to 1) a spot needs: the share of the shape's columns at a usable height,
+		#for traps mixed with how enclosed the rim is.
+		#Range: 0.0 ~ 1.0
+		minFit = 0.6
+		#No deep traps within this many blocks of the world spawn.
+		#Range: 0 ~ 100000
+		spawnSafeRadius = 128
+		#A frozen corpse lies at the bottom of one in N deep traps (needs the Corpse mod). 0: none.
+		#Range: 0 ~ 100000
+		corpseOneIn = 10
+		#Corpse looks, relative weights: a disrobed stray...
+		#Range: 0 ~ 1000
+		corpseStrayWeight = 1
+		#...a Frostbitten without its frost layer (needs Frostbitten Backport)...
+		#Range: 0 ~ 1000
+		corpseFrostbittenWeight = 1
+		#...a Frostbitten with its frost layer (needs Frostbitten Backport).
+		#Range: 0 ~ 1000
+		corpseFrostbittenFrostWeight = 1
+		#A stray corpse wears boots this often (frost on its legs while they are on).
+		#Range: 0.0 ~ 1.0
+		corpseBootsChance = 0.5
+		#A stray corpse wears a chestplate this often (frost on its upper arms while it is on).
+		#Range: 0.0 ~ 1.0
+		corpseChestplateChance = 0.5
+		#Share of a stray corpse's armor that is iron; the rest is leather.
+		#Range: 0.0 ~ 1.0
+		corpseIronShare = 0.25
+
 #A listed mob that spawns for one of the listed reasons has a small chance to get a random name
 #(Minecraft Comes Alive's citizen names, else fallbackNames). Its death is announced in chat.
 #Mobs already named are left alone; bred, egg, spawner and command mobs never roll.

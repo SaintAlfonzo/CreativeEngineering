@@ -25,9 +25,10 @@
 ## CWG-12 | Drift shapes with debugGlass: glass cells in open, forest, mountain and marsh biomes, none in plains; rates per chunk
 @group B
 @commands Chunky radius 160 at 1700 1500 in zztest:plains, snowy_plains, snowy_taiga, grove, snowy_slopes, jagged_peaks, ice_marsh; save; `drift_judge.py --glass` per snowy dimension, `region_blocks.py` glass count in plains
-@pass CWG-12 server part: every snowy dimension has drift columns with glass (drift_judge exit 0); plains has no minecraft:glass; LOOK: the share of chunks with a drift near 1 in 8 (open snow), 1 in 12 plus 1 in 20 (forests), 1 in 8 plus 1 in 20 (mountains), 1 in 8 (ice marsh), from the `chunks with a drift` lines
+@pass CWG-12 server part: every snowy dimension has drift columns with glass (drift_judge exit 0); plains has no minecraft:glass near the surface; the share of chunks with a drift is 0.55 to 0.80 in snowy_plains, grove, snowy_slopes and jagged_peaks and 0.03 to 0.15 in snowy_taiga and ice_marsh (measured shares accepted, owner 2026-12-13 O6: 0.64 to 0.70 and 0.06 to 0.08 in r1212L; no worldgen change)
 @fails SnowDriftFeature, SnowDrifts (rates, biome tags snow_drifts/open, forest, mountain, marsh), biome_modifier snow_drifts.json; CWGConfig [worldgen.snow_drifts] debugGlass
 @from CWG-12
+@reviewed 2026-12-13
 pace 0.5
 > chunky cancel
 > gamerule doDaylightCycle false
@@ -79,7 +80,8 @@ waitlog Task finished for zztest:ice_marsh 1800
 waitlog Saved the game 300
 shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; rc=0; for d in snowy_plains snowy_taiga grove snowy_slopes jagged_peaks ice_marsh; do python3 -I $INST/tools/scratch_query/drift_judge.py "$W/$d" --glass --box 1540 1340 1860 1660 --min-drift 20 --json cwg12_$d.json || rc=1; done; exit $rc
 shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/plains" '^minecraft:glass$' --box 1540 1340 1860 1660 --json cwg12_plains.json | sed -n 1,3p; python3 -I -c "import json,sys; d=json.load(open('cwg12_plains.json')); n=sum(v for k, v in d['by_depth'].items() if k != '13+'); print('CWG-12 plains glass near the surface (depth under 13; deeper glass is not drift, r1206cs5: 30 at depth 113+)', n, 'of', d['total']); sys.exit(0 if n == 0 else 1)"
-look CWG-12: in rows/CWG-12.shell.txt, each snowy dimension's `chunks with a drift` share against the rates in @pass; pile histograms (snowfields up to 16 layers, balls deeper); the owner judges the shapes in CQ-CWG-12
+shell python3 -I -c "import json,sys; hi=('snowy_plains','grove','snowy_slopes','jagged_peaks'); lo=('snowy_taiga','ice_marsh'); bad=[]; s={d: json.load(open('cwg12_'+d+'.json'))['share'] for d in hi+lo}; [bad.append(d) for d in hi if not 0.55<=s[d]<=0.80]; [bad.append(d) for d in lo if not 0.03<=s[d]<=0.15]; print('CWG-12 drift shares', {d: round(v,3) for d,v in s.items()}, 'out of band', bad); sys.exit(1 if bad else 0)"
+look CWG-12: in rows/CWG-12.shell.txt, the share check passed; pile histograms (snowfields up to 16 layers, balls deeper); the owner judges the shapes in CQ-CWG-12
 
 @@section 2
 @@title r1206cs snow drifts in play form: snowfields, buried balls, plants, frozen corpses (CWG-13 to CWG-16, LOOT-14)

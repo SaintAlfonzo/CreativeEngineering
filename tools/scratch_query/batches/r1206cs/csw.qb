@@ -1119,6 +1119,54 @@ waitlog \[cdevreload\] elements: 30
 > forceload remove 17280 16000 17295 16015
 reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
 
+## CSW-214 | Perf bot immunity (server): a perf bot at World 5.0 freezing for 60 s gets no level effect and no damage while its body drifts cold
+@family server/player/gameplay
+@group A
+@commands temperate list X=5 (mid summer noon, clear: World 5.0 freezing at y64); bot b214 survival, `pbot vulnerable b214 on`, bare on a stone platform at x 22848; tickwarp 1200 (60 s); `cdevtest player b214` (health, effects) and `/elementstemp` as the bot (body); climate list restored
+@pass World 5.0 freezing; bot vulnerable (invulnerable=false); after 60 s health=20 and no creativeelements: effect on the bot while its body reads below 40 (chilly or colder: a real player there would carry the level effect). Not driven: frost stage, breath and frost particles (client-side only: TempSync frost and cue packets, see CSW-215), and the "real player beside it gets cold" half (no headless real player; perf bots and Forge fake players are all immune)
+@fails TestImmunity.immune (class name prefix com.SaintAlfonzo.cdevperfbot.), TempEffects.second / tick (the immune bypass), PlayerFrost.onTick; a body still at 40 or above is a guard failure (drift too slow for 60 s: lengthen the tickwarp), not an immunity fault
+@reviewed 2026-12-13
+# 2026-12-13 written from cold_sweat.md CSW-214; climate list edit as SQ-CSW-212 (r1212L/CS.qb); player line fields from
+# real cdevtest player replies (health=20 max=20, effects=- or effects=creativeelements:cold:0:N)
+pace 0.5
+> forceload add 22848 16000 22863 16015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 5.0, 5.0, 5.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 22848 62 16000 22863 62 16015 minecraft:stone
+> fill 22848 63 16000 22863 70 16015 minecraft:air
+> elementstemp 22855 64 16007
+> pbot spawn b214 22855.5 63 16007.5 minecraft:overworld survival
+sleep 4
+> clear b214
+> effect clear b214
+> pbot vulnerable b214 on
+> cdevtest player b214
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> say CSW214 after
+> cdevtest player b214
+> execute as b214 run elementstemp
+capture B214 Body (-?[0-9.]+) \w+ \|
+expect World 5\.0 freezing \| .* at 22855 64 16007:
+expect verb=pbot\.vulnerable bot=b214 invulnerable=false
+count verb=player name=b214 .*health=20(\.0+)? max=20 == 2
+reject verb=player name=b214 effects=\S*creativeelements:
+shell python3 -I -c "import sys; b=float('{B214}'); print('CSW214 body', b); sys.exit(0 if b < 40 else 1)"
+> pbot remove b214
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 22848 62 16000 22863 70 16015 minecraft:air
+> forceload remove 22848 16000 22863 16015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found
+reject \[cdevtest\] .*(done=0|error=)
+
 @@section 2
 @@title csw B with grace on: new-player grace on frozen peaks (r1206cs)
 @@family server/worldgen/features
@@ -1821,12 +1869,12 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-22 | Underground: lush caves 67.5, dripstone caves 32.5 (cave); under plains in spring y32 32.5, y-16 40, y-60 about 86 (depth); fromSurface false puts the line at y48
 @group B fresh normal world (plains, lush caves, dripstone caves)
-@commands plains target plus 4 more plains columns located about 1500 blocks N, S, E and W of it, mid spring: `/elementstemp` and `cdevtest state` at y 32, -16, -60 in each; lush caves (located from y -32) and dripstone caves (from y 0) read at their located positions; `qrun.py toml` [temperature.underground] fromSurface false, `/cdevreload elements`, read at y 60; back to true
-@pass plan 2.5: a listed cave biome sets the value, every other position under a temperate surface goes by depth. At least one plains column reads `32.5 ...: depth` at y32, `40.0 ...: depth` at y-16 and 84 to 88 `: depth` at y-60 (shared part, -48 75 to -64 90); the lush caves position `67.5 warm ...: cave` and the dripstone caves position `32.5 chilly ...: cave`, each matched at its own located coordinates; after the reload `underground below y48`
-@fails [temperature.underground] caves / depth curve (dipY, joinY, depthShared), WorldTemperature cave lookup. A depth count of 0 with every `cdevtest state` biome a listed cave (terralith:cave/deep_caves, mantle_caves, ...) is not the depth curve failing: no column of the sample is cave-free at that y (LOOK)
+@commands plains target plus 4 more plains columns located about 1500 blocks N, S, E and W of it, mid spring: `/elementstemp` and `cdevtest state` at y 32, -16, -60 in each; lush caves (located from y -32) and dripstone caves (from y 0): a 5 x 5 grid 16 apart at three cave depths around each located point, `cdevtest state` (stored 3D biome) and `/elementstemp` at each cell (75 cells each; O11 redesign); `qrun.py toml` [temperature.underground] fromSurface false, `/cdevreload elements`, read at y 60; back to true
+@pass plan 2.5: a listed cave biome sets the value, every other position under a temperate surface goes by depth. At least one plains column reads `32.5 ...: depth` at y32, `40.0 ...: depth` at y-16 and 84 to 88 `: depth` at y-60 (shared part, -48 75 to -64 90); in each grid at least one cell's stored biome is minecraft:lush_caves (resp. minecraft:dripstone_caves) and every such cell reads `67.5 warm ...: cave` (resp. `32.5 chilly ...: cave`; the located point itself may store a Terralith cave biome, r1212L, owner 2026-12-13 O11); after the reload `underground below y48`
+@fails [temperature.underground] caves / depth curve (dipY, joinY, depthShared), WorldTemperature cave lookup. A depth count of 0 with every `cdevtest state` biome a listed cave (terralith:cave/deep_caves, mantle_caves, ...) is not the depth curve failing: no column of the sample is cave-free at that y (LOOK). A grid line `cells in sample 0` means no cell around the located point stores that biome (Terralith's 3D cave biomes win there): a sampling fault, not the cave lookup; a cell of that biome reading another value or `: depth` is the product FAIL
 @target minecraft:plains biome
 @from CSW-22
-@reviewed 2026-12-12
+@reviewed 2026-12-13
 pace 0.5
 # r1212 rewrite: the target column alone (-416 416 on seed 8675309) is terralith:cave/deep_caves at y32 and -16 and
 # mantle_caves at y-60 (r1212w6 s21 state lines), so the depth curve was never read there; 1.19.2 has no /fillbiome,
@@ -1887,14 +1935,313 @@ capture LC The nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\
 > execute positioned {TX} 0 {TZ} run locate biome minecraft:dripstone_caves
 waitlog (The nearest minecraft:dripstone_caves is at|Could not find a biome of type "minecraft:dripstone_caves") 600
 capture DC The nearest minecraft:dripstone_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {LC1} {LC3} {LC1} {LC3}
-> forceload add {DC1} {DC3} {DC1} {DC3}
+> forceload add {LC1-32} {LC3-32} {LC1+32} {LC3+32}
 sleep 5
-> elementstemp {LC1} {LC2} {LC3}
-waitlog World 67\.5 warm \| .* at {LC1} {LC2} {LC3}: cave$ 30
-> cdevtest state {LC1} {LC2} {LC3}
-> elementstemp {DC1} {DC2} {DC3}
-waitlog World 32\.5 chilly \| .* at {DC1} {DC2} {DC3}: cave$ 30
+> cdevtest state {LC1-32} -48 {LC3-32}
+> elementstemp {LC1-32} -48 {LC3-32}
+> cdevtest state {LC1-32} -48 {LC3-16}
+> elementstemp {LC1-32} -48 {LC3-16}
+> cdevtest state {LC1-32} -48 {LC3}
+> elementstemp {LC1-32} -48 {LC3}
+> cdevtest state {LC1-32} -48 {LC3+16}
+> elementstemp {LC1-32} -48 {LC3+16}
+> cdevtest state {LC1-32} -48 {LC3+32}
+> elementstemp {LC1-32} -48 {LC3+32}
+> cdevtest state {LC1-16} -48 {LC3-32}
+> elementstemp {LC1-16} -48 {LC3-32}
+> cdevtest state {LC1-16} -48 {LC3-16}
+> elementstemp {LC1-16} -48 {LC3-16}
+> cdevtest state {LC1-16} -48 {LC3}
+> elementstemp {LC1-16} -48 {LC3}
+> cdevtest state {LC1-16} -48 {LC3+16}
+> elementstemp {LC1-16} -48 {LC3+16}
+> cdevtest state {LC1-16} -48 {LC3+32}
+> elementstemp {LC1-16} -48 {LC3+32}
+> cdevtest state {LC1} -48 {LC3-32}
+> elementstemp {LC1} -48 {LC3-32}
+> cdevtest state {LC1} -48 {LC3-16}
+> elementstemp {LC1} -48 {LC3-16}
+> cdevtest state {LC1} -48 {LC3}
+> elementstemp {LC1} -48 {LC3}
+> cdevtest state {LC1} -48 {LC3+16}
+> elementstemp {LC1} -48 {LC3+16}
+> cdevtest state {LC1} -48 {LC3+32}
+> elementstemp {LC1} -48 {LC3+32}
+> cdevtest state {LC1+16} -48 {LC3-32}
+> elementstemp {LC1+16} -48 {LC3-32}
+> cdevtest state {LC1+16} -48 {LC3-16}
+> elementstemp {LC1+16} -48 {LC3-16}
+> cdevtest state {LC1+16} -48 {LC3}
+> elementstemp {LC1+16} -48 {LC3}
+> cdevtest state {LC1+16} -48 {LC3+16}
+> elementstemp {LC1+16} -48 {LC3+16}
+> cdevtest state {LC1+16} -48 {LC3+32}
+> elementstemp {LC1+16} -48 {LC3+32}
+> cdevtest state {LC1+32} -48 {LC3-32}
+> elementstemp {LC1+32} -48 {LC3-32}
+> cdevtest state {LC1+32} -48 {LC3-16}
+> elementstemp {LC1+32} -48 {LC3-16}
+> cdevtest state {LC1+32} -48 {LC3}
+> elementstemp {LC1+32} -48 {LC3}
+> cdevtest state {LC1+32} -48 {LC3+16}
+> elementstemp {LC1+32} -48 {LC3+16}
+> cdevtest state {LC1+32} -48 {LC3+32}
+> elementstemp {LC1+32} -48 {LC3+32}
+> cdevtest state {LC1-32} -32 {LC3-32}
+> elementstemp {LC1-32} -32 {LC3-32}
+> cdevtest state {LC1-32} -32 {LC3-16}
+> elementstemp {LC1-32} -32 {LC3-16}
+> cdevtest state {LC1-32} -32 {LC3}
+> elementstemp {LC1-32} -32 {LC3}
+> cdevtest state {LC1-32} -32 {LC3+16}
+> elementstemp {LC1-32} -32 {LC3+16}
+> cdevtest state {LC1-32} -32 {LC3+32}
+> elementstemp {LC1-32} -32 {LC3+32}
+> cdevtest state {LC1-16} -32 {LC3-32}
+> elementstemp {LC1-16} -32 {LC3-32}
+> cdevtest state {LC1-16} -32 {LC3-16}
+> elementstemp {LC1-16} -32 {LC3-16}
+> cdevtest state {LC1-16} -32 {LC3}
+> elementstemp {LC1-16} -32 {LC3}
+> cdevtest state {LC1-16} -32 {LC3+16}
+> elementstemp {LC1-16} -32 {LC3+16}
+> cdevtest state {LC1-16} -32 {LC3+32}
+> elementstemp {LC1-16} -32 {LC3+32}
+> cdevtest state {LC1} -32 {LC3-32}
+> elementstemp {LC1} -32 {LC3-32}
+> cdevtest state {LC1} -32 {LC3-16}
+> elementstemp {LC1} -32 {LC3-16}
+> cdevtest state {LC1} -32 {LC3}
+> elementstemp {LC1} -32 {LC3}
+> cdevtest state {LC1} -32 {LC3+16}
+> elementstemp {LC1} -32 {LC3+16}
+> cdevtest state {LC1} -32 {LC3+32}
+> elementstemp {LC1} -32 {LC3+32}
+> cdevtest state {LC1+16} -32 {LC3-32}
+> elementstemp {LC1+16} -32 {LC3-32}
+> cdevtest state {LC1+16} -32 {LC3-16}
+> elementstemp {LC1+16} -32 {LC3-16}
+> cdevtest state {LC1+16} -32 {LC3}
+> elementstemp {LC1+16} -32 {LC3}
+> cdevtest state {LC1+16} -32 {LC3+16}
+> elementstemp {LC1+16} -32 {LC3+16}
+> cdevtest state {LC1+16} -32 {LC3+32}
+> elementstemp {LC1+16} -32 {LC3+32}
+> cdevtest state {LC1+32} -32 {LC3-32}
+> elementstemp {LC1+32} -32 {LC3-32}
+> cdevtest state {LC1+32} -32 {LC3-16}
+> elementstemp {LC1+32} -32 {LC3-16}
+> cdevtest state {LC1+32} -32 {LC3}
+> elementstemp {LC1+32} -32 {LC3}
+> cdevtest state {LC1+32} -32 {LC3+16}
+> elementstemp {LC1+32} -32 {LC3+16}
+> cdevtest state {LC1+32} -32 {LC3+32}
+> elementstemp {LC1+32} -32 {LC3+32}
+> cdevtest state {LC1-32} -16 {LC3-32}
+> elementstemp {LC1-32} -16 {LC3-32}
+> cdevtest state {LC1-32} -16 {LC3-16}
+> elementstemp {LC1-32} -16 {LC3-16}
+> cdevtest state {LC1-32} -16 {LC3}
+> elementstemp {LC1-32} -16 {LC3}
+> cdevtest state {LC1-32} -16 {LC3+16}
+> elementstemp {LC1-32} -16 {LC3+16}
+> cdevtest state {LC1-32} -16 {LC3+32}
+> elementstemp {LC1-32} -16 {LC3+32}
+> cdevtest state {LC1-16} -16 {LC3-32}
+> elementstemp {LC1-16} -16 {LC3-32}
+> cdevtest state {LC1-16} -16 {LC3-16}
+> elementstemp {LC1-16} -16 {LC3-16}
+> cdevtest state {LC1-16} -16 {LC3}
+> elementstemp {LC1-16} -16 {LC3}
+> cdevtest state {LC1-16} -16 {LC3+16}
+> elementstemp {LC1-16} -16 {LC3+16}
+> cdevtest state {LC1-16} -16 {LC3+32}
+> elementstemp {LC1-16} -16 {LC3+32}
+> cdevtest state {LC1} -16 {LC3-32}
+> elementstemp {LC1} -16 {LC3-32}
+> cdevtest state {LC1} -16 {LC3-16}
+> elementstemp {LC1} -16 {LC3-16}
+> cdevtest state {LC1} -16 {LC3}
+> elementstemp {LC1} -16 {LC3}
+> cdevtest state {LC1} -16 {LC3+16}
+> elementstemp {LC1} -16 {LC3+16}
+> cdevtest state {LC1} -16 {LC3+32}
+> elementstemp {LC1} -16 {LC3+32}
+> cdevtest state {LC1+16} -16 {LC3-32}
+> elementstemp {LC1+16} -16 {LC3-32}
+> cdevtest state {LC1+16} -16 {LC3-16}
+> elementstemp {LC1+16} -16 {LC3-16}
+> cdevtest state {LC1+16} -16 {LC3}
+> elementstemp {LC1+16} -16 {LC3}
+> cdevtest state {LC1+16} -16 {LC3+16}
+> elementstemp {LC1+16} -16 {LC3+16}
+> cdevtest state {LC1+16} -16 {LC3+32}
+> elementstemp {LC1+16} -16 {LC3+32}
+> cdevtest state {LC1+32} -16 {LC3-32}
+> elementstemp {LC1+32} -16 {LC3-32}
+> cdevtest state {LC1+32} -16 {LC3-16}
+> elementstemp {LC1+32} -16 {LC3-16}
+> cdevtest state {LC1+32} -16 {LC3}
+> elementstemp {LC1+32} -16 {LC3}
+> cdevtest state {LC1+32} -16 {LC3+16}
+> elementstemp {LC1+32} -16 {LC3+16}
+> cdevtest state {LC1+32} -16 {LC3+32}
+> elementstemp {LC1+32} -16 {LC3+32}
+waitlog World [0-9.]+ \w+ \| .* at {LC1+32} -16 {LC3+32}: \w+$ 60
+> forceload add {DC1-32} {DC3-32} {DC1+32} {DC3+32}
+sleep 5
+> cdevtest state {DC1-32} -32 {DC3-32}
+> elementstemp {DC1-32} -32 {DC3-32}
+> cdevtest state {DC1-32} -32 {DC3-16}
+> elementstemp {DC1-32} -32 {DC3-16}
+> cdevtest state {DC1-32} -32 {DC3}
+> elementstemp {DC1-32} -32 {DC3}
+> cdevtest state {DC1-32} -32 {DC3+16}
+> elementstemp {DC1-32} -32 {DC3+16}
+> cdevtest state {DC1-32} -32 {DC3+32}
+> elementstemp {DC1-32} -32 {DC3+32}
+> cdevtest state {DC1-16} -32 {DC3-32}
+> elementstemp {DC1-16} -32 {DC3-32}
+> cdevtest state {DC1-16} -32 {DC3-16}
+> elementstemp {DC1-16} -32 {DC3-16}
+> cdevtest state {DC1-16} -32 {DC3}
+> elementstemp {DC1-16} -32 {DC3}
+> cdevtest state {DC1-16} -32 {DC3+16}
+> elementstemp {DC1-16} -32 {DC3+16}
+> cdevtest state {DC1-16} -32 {DC3+32}
+> elementstemp {DC1-16} -32 {DC3+32}
+> cdevtest state {DC1} -32 {DC3-32}
+> elementstemp {DC1} -32 {DC3-32}
+> cdevtest state {DC1} -32 {DC3-16}
+> elementstemp {DC1} -32 {DC3-16}
+> cdevtest state {DC1} -32 {DC3}
+> elementstemp {DC1} -32 {DC3}
+> cdevtest state {DC1} -32 {DC3+16}
+> elementstemp {DC1} -32 {DC3+16}
+> cdevtest state {DC1} -32 {DC3+32}
+> elementstemp {DC1} -32 {DC3+32}
+> cdevtest state {DC1+16} -32 {DC3-32}
+> elementstemp {DC1+16} -32 {DC3-32}
+> cdevtest state {DC1+16} -32 {DC3-16}
+> elementstemp {DC1+16} -32 {DC3-16}
+> cdevtest state {DC1+16} -32 {DC3}
+> elementstemp {DC1+16} -32 {DC3}
+> cdevtest state {DC1+16} -32 {DC3+16}
+> elementstemp {DC1+16} -32 {DC3+16}
+> cdevtest state {DC1+16} -32 {DC3+32}
+> elementstemp {DC1+16} -32 {DC3+32}
+> cdevtest state {DC1+32} -32 {DC3-32}
+> elementstemp {DC1+32} -32 {DC3-32}
+> cdevtest state {DC1+32} -32 {DC3-16}
+> elementstemp {DC1+32} -32 {DC3-16}
+> cdevtest state {DC1+32} -32 {DC3}
+> elementstemp {DC1+32} -32 {DC3}
+> cdevtest state {DC1+32} -32 {DC3+16}
+> elementstemp {DC1+32} -32 {DC3+16}
+> cdevtest state {DC1+32} -32 {DC3+32}
+> elementstemp {DC1+32} -32 {DC3+32}
+> cdevtest state {DC1-32} -16 {DC3-32}
+> elementstemp {DC1-32} -16 {DC3-32}
+> cdevtest state {DC1-32} -16 {DC3-16}
+> elementstemp {DC1-32} -16 {DC3-16}
+> cdevtest state {DC1-32} -16 {DC3}
+> elementstemp {DC1-32} -16 {DC3}
+> cdevtest state {DC1-32} -16 {DC3+16}
+> elementstemp {DC1-32} -16 {DC3+16}
+> cdevtest state {DC1-32} -16 {DC3+32}
+> elementstemp {DC1-32} -16 {DC3+32}
+> cdevtest state {DC1-16} -16 {DC3-32}
+> elementstemp {DC1-16} -16 {DC3-32}
+> cdevtest state {DC1-16} -16 {DC3-16}
+> elementstemp {DC1-16} -16 {DC3-16}
+> cdevtest state {DC1-16} -16 {DC3}
+> elementstemp {DC1-16} -16 {DC3}
+> cdevtest state {DC1-16} -16 {DC3+16}
+> elementstemp {DC1-16} -16 {DC3+16}
+> cdevtest state {DC1-16} -16 {DC3+32}
+> elementstemp {DC1-16} -16 {DC3+32}
+> cdevtest state {DC1} -16 {DC3-32}
+> elementstemp {DC1} -16 {DC3-32}
+> cdevtest state {DC1} -16 {DC3-16}
+> elementstemp {DC1} -16 {DC3-16}
+> cdevtest state {DC1} -16 {DC3}
+> elementstemp {DC1} -16 {DC3}
+> cdevtest state {DC1} -16 {DC3+16}
+> elementstemp {DC1} -16 {DC3+16}
+> cdevtest state {DC1} -16 {DC3+32}
+> elementstemp {DC1} -16 {DC3+32}
+> cdevtest state {DC1+16} -16 {DC3-32}
+> elementstemp {DC1+16} -16 {DC3-32}
+> cdevtest state {DC1+16} -16 {DC3-16}
+> elementstemp {DC1+16} -16 {DC3-16}
+> cdevtest state {DC1+16} -16 {DC3}
+> elementstemp {DC1+16} -16 {DC3}
+> cdevtest state {DC1+16} -16 {DC3+16}
+> elementstemp {DC1+16} -16 {DC3+16}
+> cdevtest state {DC1+16} -16 {DC3+32}
+> elementstemp {DC1+16} -16 {DC3+32}
+> cdevtest state {DC1+32} -16 {DC3-32}
+> elementstemp {DC1+32} -16 {DC3-32}
+> cdevtest state {DC1+32} -16 {DC3-16}
+> elementstemp {DC1+32} -16 {DC3-16}
+> cdevtest state {DC1+32} -16 {DC3}
+> elementstemp {DC1+32} -16 {DC3}
+> cdevtest state {DC1+32} -16 {DC3+16}
+> elementstemp {DC1+32} -16 {DC3+16}
+> cdevtest state {DC1+32} -16 {DC3+32}
+> elementstemp {DC1+32} -16 {DC3+32}
+> cdevtest state {DC1-32} 0 {DC3-32}
+> elementstemp {DC1-32} 0 {DC3-32}
+> cdevtest state {DC1-32} 0 {DC3-16}
+> elementstemp {DC1-32} 0 {DC3-16}
+> cdevtest state {DC1-32} 0 {DC3}
+> elementstemp {DC1-32} 0 {DC3}
+> cdevtest state {DC1-32} 0 {DC3+16}
+> elementstemp {DC1-32} 0 {DC3+16}
+> cdevtest state {DC1-32} 0 {DC3+32}
+> elementstemp {DC1-32} 0 {DC3+32}
+> cdevtest state {DC1-16} 0 {DC3-32}
+> elementstemp {DC1-16} 0 {DC3-32}
+> cdevtest state {DC1-16} 0 {DC3-16}
+> elementstemp {DC1-16} 0 {DC3-16}
+> cdevtest state {DC1-16} 0 {DC3}
+> elementstemp {DC1-16} 0 {DC3}
+> cdevtest state {DC1-16} 0 {DC3+16}
+> elementstemp {DC1-16} 0 {DC3+16}
+> cdevtest state {DC1-16} 0 {DC3+32}
+> elementstemp {DC1-16} 0 {DC3+32}
+> cdevtest state {DC1} 0 {DC3-32}
+> elementstemp {DC1} 0 {DC3-32}
+> cdevtest state {DC1} 0 {DC3-16}
+> elementstemp {DC1} 0 {DC3-16}
+> cdevtest state {DC1} 0 {DC3}
+> elementstemp {DC1} 0 {DC3}
+> cdevtest state {DC1} 0 {DC3+16}
+> elementstemp {DC1} 0 {DC3+16}
+> cdevtest state {DC1} 0 {DC3+32}
+> elementstemp {DC1} 0 {DC3+32}
+> cdevtest state {DC1+16} 0 {DC3-32}
+> elementstemp {DC1+16} 0 {DC3-32}
+> cdevtest state {DC1+16} 0 {DC3-16}
+> elementstemp {DC1+16} 0 {DC3-16}
+> cdevtest state {DC1+16} 0 {DC3}
+> elementstemp {DC1+16} 0 {DC3}
+> cdevtest state {DC1+16} 0 {DC3+16}
+> elementstemp {DC1+16} 0 {DC3+16}
+> cdevtest state {DC1+16} 0 {DC3+32}
+> elementstemp {DC1+16} 0 {DC3+32}
+> cdevtest state {DC1+32} 0 {DC3-32}
+> elementstemp {DC1+32} 0 {DC3-32}
+> cdevtest state {DC1+32} 0 {DC3-16}
+> elementstemp {DC1+32} 0 {DC3-16}
+> cdevtest state {DC1+32} 0 {DC3}
+> elementstemp {DC1+32} 0 {DC3}
+> cdevtest state {DC1+32} 0 {DC3+16}
+> elementstemp {DC1+32} 0 {DC3+16}
+> cdevtest state {DC1+32} 0 {DC3+32}
+> elementstemp {DC1+32} 0 {DC3+32}
+waitlog World [0-9.]+ \w+ \| .* at {DC1+32} 0 {DC3+32}: \w+$ 60
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read().split(chr(10)); B={}; T={}; [B.__setitem__(m.group(1,2,3), m.group(4)) for m in (re.search(r'verb=state pos=(-?\d+),(-?\d+),(-?\d+) .* biome=(\S+)', l) for l in L) if m]; [T.__setitem__(m.group(3,4,5), (m.group(1), m.group(2), m.group(6))) for m in (re.search(r'World ([0-9.]+) (\w+) \|.* at (-?\d+) (-?\d+) (-?\d+): (\w+)$', l) for l in L) if m]; bad=0; exec('for b,want in ((\'minecraft:lush_caves\',(\'67.5\',\'warm\',\'cave\')),(\'minecraft:dripstone_caves\',(\'32.5\',\'chilly\',\'cave\'))):\n P=[p for p in B if B[p]==b and p in T]\n ok=[p for p in P if T[p]==want]\n print(\'CSW-22\', b, \'cells in sample\', len(P), \'reading\', want, len(ok), \'others\', sorted(set(T[p] for p in P if T[p]!=want))[:5])\n bad+= (not P) or len(ok)!=len(P)'); sys.exit(1 if bad else 0)"
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.underground fromSurface false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
@@ -1910,8 +2257,8 @@ look CSW-22: the cdevtest state biome at each depth read; a column whose biome t
 > forceload remove {CWB1} {CWB3} {CWB1} {CWB3}
 > forceload remove {CWC1} {CWC3} {CWC1} {CWC3}
 > forceload remove {CWD1} {CWD3} {CWD1} {CWD3}
-> forceload remove {LC1} {LC3} {LC1} {LC3}
-> forceload remove {DC1} {DC3} {DC1} {DC3}
+> forceload remove {LC1-32} {LC3-32} {LC1+32} {LC3+32}
+> forceload remove {DC1-32} {DC3-32} {DC1+32} {DC3+32}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-36 | Clothing table: drift target with no armor, iron, netherite, leather, Felsic in desert noon heat and snowy night cold
@@ -2762,6 +3109,119 @@ look CSW-15: the chameleon NBT shows it tamed (owner set) and a molt appeared (i
 > forceload remove {TX-6} {TZ-6} {TX+6} {TZ+6}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
+## CSW-234 | Flesh and heat scales: piglin and flesh blob level effects in basalt deltas, a Visceral Heap, plains noon and snowy plains; frost damage at the plain rate
+@family server/entities/gameplay
+@group B fresh normal world (plains, snowy plains, basalt deltas, visceral heap)
+@commands target snowy plains; locate plains from it and basalt deltas and the Visceral Heap in the Nether from 0 0; in each place a closed stone box (Nether y 100) or a pad (y 100) with a zombification-immune piglin and a biomancy:flesh_blob (40 health, movement speed 0); tickwarp 320 (one calm reading, 300 ticks) then ActiveEffects of both; plains mid spring noon clear, snowy plains mid winter midnight; in the snow Health of both, tickwarp 400, Health again
+@pass deltas: piglin no creativeelements: effect, blob creativeelements:warm; Heap: piglin creativeelements:chilly, blob none; plains (comfortable): piglin creativeelements:cold, blob creativeelements:chilly, neither minecraft:slowness nor minecraft:weakness; snowy plains: both creativeelements:freezing and both lose health in steps of 2 (damage 2.0 a hit, not the old 1.5x 3.0). Not driven: sweat and breath cues (client particles; MobRules.cueLevel is CSW-H56's headless half) and the lava lake (lava's own damage cannot be told apart from heat damage on the server; headless CSW-H56)
+@fails MobRules.familyLevel / family (HEAT kind: comfortable at hot and burning, two levels colder below; FLESH one level warmer; CS-201, CS-211), MobTemperature reading interval (intervalCalm 300), mob_temperature.csv rows (biomancy:flesh_blob flesh; piglin heat), [temperature.mobs] damage 2.0 / damageTicks 200
+@target minecraft:snowy_plains biome
+@from CSW-58
+@reviewed 2026-12-13
+# 2026-12-13 written from cold_sweat.md CSW-234; summon and ActiveEffects reads as CSW-58 (reply "<Name> has the
+# following entity data: [{"forge:id": ...}]" or "Found no elements matching ActiveEffects"); each read follows a
+# say marker so the judge line pairs them. /summon with NBT runs no finalizeSpawn: the piglin has no armor or weapon
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> execute positioned {TX} 100 {TZ} run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 600
+capture PL The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether positioned 0 100 0 run locate biome minecraft:basalt_deltas
+waitlog (The nearest minecraft:basalt_deltas is at|Could not find a biome of type "minecraft:basalt_deltas") 600
+capture BD The nearest minecraft:basalt_deltas is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether positioned 0 100 0 run locate biome biomesoplenty:visceral_heap
+waitlog (The nearest biomesoplenty:visceral_heap is at|Could not find a biome of type "biomesoplenty:visceral_heap") 600
+capture VH The nearest biomesoplenty:visceral_heap is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# plains, mid spring noon: comfortable
+> season set MID_SPRING
+> time set noon
+> forceload add {PL1-6} {PL3-6} {PL1+6} {PL3+6}
+sleep 3
+> fill {PL1-5} 99 {PL3-5} {PL1+5} 99 {PL3+5} minecraft:stone
+> fill {PL1-5} 100 {PL3-5} {PL1+5} 104 {PL3+5} minecraft:air
+> summon minecraft:piglin {PL1-2}.5 100 {PL3}.5 {Tags:["c234","c234pp"],PersistenceRequired:1b,IsImmuneToZombification:1b,Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon biomancy:flesh_blob {PL1+2}.5 100 {PL3}.5 {Tags:["c234","c234pb"],PersistenceRequired:1b,Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> elementstemp {PL1} 101 {PL3}
+> cdevtest tickwarp 320
+waitlog verb=tickwarp end=done ticks=320 300
+> say CSW234 pl_p
+> data get entity @e[tag=c234pp,limit=1] ActiveEffects
+> say CSW234 pl_b
+> data get entity @e[tag=c234pb,limit=1] ActiveEffects
+> kill @e[tag=c234pp]
+> kill @e[tag=c234pb]
+> forceload remove {PL1-6} {PL3-6} {PL1+6} {PL3+6}
+# basalt deltas (hot) and the Visceral Heap (warm): closed stone boxes keep lava out
+> execute in minecraft:the_nether run forceload add {BD1-6} {BD3-6} {BD1+6} {BD3+6}
+> execute in minecraft:the_nether run forceload add {VH1-6} {VH3-6} {VH1+6} {VH3+6}
+sleep 3
+> execute in minecraft:the_nether run fill {BD1-5} 99 {BD3-5} {BD1+5} 105 {BD3+5} minecraft:stone hollow
+> execute in minecraft:the_nether run fill {VH1-5} 99 {VH3-5} {VH1+5} 105 {VH3+5} minecraft:stone hollow
+> execute in minecraft:the_nether run summon minecraft:piglin {BD1-2}.5 100 {BD3}.5 {Tags:["c234","c234dp"],PersistenceRequired:1b,IsImmuneToZombification:1b,Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> execute in minecraft:the_nether run summon biomancy:flesh_blob {BD1+2}.5 100 {BD3}.5 {Tags:["c234","c234db"],PersistenceRequired:1b,Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> execute in minecraft:the_nether run summon minecraft:piglin {VH1-2}.5 100 {VH3}.5 {Tags:["c234","c234hp"],PersistenceRequired:1b,IsImmuneToZombification:1b,Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> execute in minecraft:the_nether run summon biomancy:flesh_blob {VH1+2}.5 100 {VH3}.5 {Tags:["c234","c234hb"],PersistenceRequired:1b,Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> execute in minecraft:the_nether run elementstemp {BD1} 101 {BD3}
+> execute in minecraft:the_nether run elementstemp {VH1} 101 {VH3}
+> cdevtest tickwarp 320
+waitlog verb=tickwarp end=done ticks=320 300
+> say CSW234 nd_p
+> data get entity @e[tag=c234dp,limit=1] ActiveEffects
+> say CSW234 nd_b
+> data get entity @e[tag=c234db,limit=1] ActiveEffects
+> say CSW234 nh_p
+> data get entity @e[tag=c234hp,limit=1] ActiveEffects
+> say CSW234 nh_b
+> data get entity @e[tag=c234hb,limit=1] ActiveEffects
+> kill @e[tag=c234dp]
+> kill @e[tag=c234db]
+> kill @e[tag=c234hp]
+> kill @e[tag=c234hb]
+> execute in minecraft:the_nether run fill {BD1-5} 99 {BD3-5} {BD1+5} 105 {BD3+5} minecraft:air
+> execute in minecraft:the_nether run fill {VH1-5} 99 {VH3-5} {VH1+5} 105 {VH3+5} minecraft:air
+> execute in minecraft:the_nether run forceload remove {BD1-6} {BD3-6} {BD1+6} {BD3+6}
+> execute in minecraft:the_nether run forceload remove {VH1-6} {VH3-6} {VH1+6} {VH3+6}
+# snowy plains, mid winter midnight: cold or colder; frost damage
+> season set MID_WINTER
+> time set midnight
+> forceload add {TX-6} {TZ-6} {TX+6} {TZ+6}
+sleep 3
+> fill {TX-5} 99 {TZ-5} {TX+5} 99 {TZ+5} minecraft:stone
+> fill {TX-5} 100 {TZ-5} {TX+5} 104 {TZ+5} minecraft:air
+> summon minecraft:piglin {TX-2}.5 100 {TZ}.5 {Tags:["c234","c234sp"],PersistenceRequired:1b,IsImmuneToZombification:1b,Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon biomancy:flesh_blob {TX+2}.5 100 {TZ}.5 {Tags:["c234","c234sb"],PersistenceRequired:1b,Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> elementstemp {TX} 101 {TZ}
+> cdevtest tickwarp 320
+waitlog verb=tickwarp end=done ticks=320 300
+> say CSW234 sn_p
+> data get entity @e[tag=c234sp,limit=1] ActiveEffects
+> say CSW234 sn_b
+> data get entity @e[tag=c234sb,limit=1] ActiveEffects
+> say CSW234 h0_p
+> data get entity @e[tag=c234sp,limit=1] Health
+> say CSW234 h0_b
+> data get entity @e[tag=c234sb,limit=1] Health
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW234 h1_p
+> data get entity @e[tag=c234sp,limit=1] Health
+> say CSW234 h1_b
+> data get entity @e[tag=c234sb,limit=1] Health
+> say CSW234 end
+expect World \S+ comfortable \|
+expect World 82\.5 hot \| .*: nether$
+expect World 67\.5 warm \| .*: nether \(warm biome\)$
+expect World \S+ (cold|freezing) \|
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); seg=lambda k: L[L.rfind('] CSW234 '+k):]; line=lambda k: re.search(r'(has the following entity data: .*|Found no elements matching \w+)', seg(k)).group(1); fx=lambda k: set(re.findall(r'\"forge:id\": \"([^\"]+)\"', line(k))); ce=lambda k: {e for e in fx(k) if e.startswith('creativeelements:')}; hp=lambda k: float(re.search(r'data: (-?[0-9.]+)f', line(k)).group(1)); C={'deltas piglin none': ce('nd_p')==set(), 'deltas blob warm': 'creativeelements:warm' in ce('nd_b'), 'heap piglin chilly': 'creativeelements:chilly' in ce('nh_p'), 'heap blob none': ce('nh_b')==set(), 'plains piglin cold': 'creativeelements:cold' in ce('pl_p'), 'plains blob chilly': 'creativeelements:chilly' in ce('pl_b'), 'plains no slowness or weakness': not ({'minecraft:slowness','minecraft:weakness'} & (fx('pl_p') | fx('pl_b'))), 'snow piglin freezing': 'creativeelements:freezing' in ce('sn_p'), 'snow blob freezing': 'creativeelements:freezing' in ce('sn_b')}; D={k: hp('h0_'+k)-hp('h1_'+k) for k in 'pb'}; C['snow loss in steps of 2']=all(d > 0 and abs(d/2-round(d/2)) < 0.01 for d in D.values()); print('CSW234', {k: sorted(fx(k)) for k in ('pl_p','pl_b','nd_p','nd_b','nh_p','nh_b','sn_p','sn_b')}, 'loss', D); print('CSW234 failed', [k for k,v in C.items() if not v]); sys.exit(0 if all(C.values()) else 1)"
+> kill @e[tag=c234]
+> fill {TX-5} 99 {TZ-5} {TX+5} 104 {TZ+5} minecraft:air
+> forceload remove {TX-6} {TZ-6} {TX+6} {TZ+6}
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No entity was found
+reject \[cdevtest\] .*(done=0|error=)
+
 @@section 7
 @@title csw rows not scripted (r1206cs)
 @@family server/blocks/gameplay
@@ -2857,13 +3317,66 @@ shell python3 -I -c "import sys; w=(float('{B0}'),float('{B1}')); c=(float('{C0}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 reject \[cdevtest\] .*(done=0|error=)
 
-## CSW-37 | Cosmetic slots: leather in the Cosmetic Armor slots counts as worn leather; iron worn with leather cosmetic -> iron counts
+## CSW-37 | Cosmetic slots and partial sets: 2 netherite pieces at World 80 pull half as far as the full set; the cosmetic half needs a verb
 @family server/player/gear
 @group A
-@commands leather in the Cosmetic Armor Reworked slots, empty armor slots; drift target in the cold
-@pass the same +15 in the cold as worn leather; iron worn plus leather cosmetic -> iron
-@fails Clothing.worn cosmetic slots
-@draft needs verb: one that fills a Cosmetic Armor Reworked slot (its inventory is player capability data; /data cannot write a player and /item has no cosmetic slot)
+@commands temperate list X=80 (mid summer noon, clear: World 80.0 hot at y64); bots c37n bare, c37f full netherite, c37h netherite helmet and chestplate only (slotShares 0.25 each); target_temperature after 3 s; climate list restored. Cosmetic half (iron worn, leather in the Cosmetic Armor Reworked slots -> leather counts): not driven, no verb fills a cosmetic slot
+@pass World 80.0 hot; bare target 80 (within 0.5); full set pulls about 30 toward 50 (target about 50); the 2-piece pull (bare - c37h) is half the full pull (bare - c37f) within 0.5 (target about 65). Cosmetic half: needs a server verb (CosArmorAPI.getCAStacks(uuid).setStackInSlot, e.g. a `pbot cosmetic NAME SLOT ITEM`) or a client row that fills the slots in the Cosmetic Armor screen
+@fails ClothingRules.armor netherite branch (pull by share x netheriteLevels x 15 toward comfortable's middle), ClothingRules.share and [temperature.clothing] slotShares; cosmetic half: Clothing.worn / Clothing.cosmetic (CS-61)
+@reviewed 2026-12-13
+# 2026-12-13 steps written for the partial-set half (cold_sweat.md CSW-37: the cosmetic slot overrides the real slot,
+# so iron worn plus leather cosmetic -> leather counts; the old draft title said iron). World set by the climate list
+# as SQ-CSW-212 (r1212L/CS.qb) in place of a desert, so the row stays group A
+pace 0.5
+> forceload add 17184 16000 17199 16015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 80.0, 80.0, 80.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 17184 62 16000 17199 62 16015 minecraft:stone
+> fill 17184 63 16000 17199 70 16015 minecraft:air
+> pbot spawn c37n 17187.5 63 16007.5 minecraft:overworld survival
+> pbot spawn c37f 17191.5 63 16007.5 minecraft:overworld survival
+> pbot spawn c37h 17195.5 63 16007.5 minecraft:overworld survival
+sleep 4
+> clear c37n
+> clear c37f
+> clear c37h
+> effect clear c37n
+> effect clear c37f
+> effect clear c37h
+> item replace entity c37f armor.head with minecraft:netherite_helmet
+> item replace entity c37f armor.chest with minecraft:netherite_chestplate
+> item replace entity c37f armor.legs with minecraft:netherite_leggings
+> item replace entity c37f armor.feet with minecraft:netherite_boots
+> item replace entity c37h armor.head with minecraft:netherite_helmet
+> item replace entity c37h armor.chest with minecraft:netherite_chestplate
+> elementstemp 17191 64 16007
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done ticks=60 120
+> say CSW37 heat
+> data get entity c37n ForgeData."creativeelements:target_temperature"
+> data get entity c37f ForgeData."creativeelements:target_temperature"
+> data get entity c37h ForgeData."creativeelements:target_temperature"
+capture N37 c37n has the following entity data: (-?[0-9.]+)[df]
+capture F37 c37f has the following entity data: (-?[0-9.]+)[df]
+capture H37 c37h has the following entity data: (-?[0-9.]+)[df]
+expect World 80\.0 hot \| .* at 17191 64 16007:
+shell python3 -I -c "import sys; n,f,h=float('{N37}'),float('{F37}'),float('{H37}'); full,half=n-f,n-h; print('CSW37 bare',n,'full',f,'two',h,'pulls',full,half); sys.exit(0 if abs(n-80)<=0.5 and abs(f-50)<=1 and abs(half-full/2)<=0.5 else 1)"
+> pbot remove c37n
+> pbot remove c37f
+> pbot remove c37h
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 17184 62 16000 17199 70 16015 minecraft:air
+> forceload remove 17184 16000 17199 16015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found
+reject \[cdevtest\] .*(done=0|error=)
 
 ## CSW-53 | Keg on the new scale: comfortable, beside a lit campfire, in a snowy biome; keg speed 75% to 125%; a cold beer ferments only in the cold
 @family server/blocks/food
@@ -2872,3 +3385,106 @@ reject \[cdevtest\] .*(done=0|error=)
 @pass WTHIT temperature and keg speed (CQ-CSW-53b); a beer needing cold ferments only in the cold
 @fails Brewin' keg temperature hook (temperature #15)
 @draft needs verb: a server reader of the keg's temperature and speed (KegBlockEntity saves Temperature and PackHeat only in the client update tag; `cdevtest be` prints the saved NBT, which has neither); the WTHIT half is CQ-CSW-53b
+
+@@section 8
+@@title csw A with a Cold Sweat insulating curio configured: metal floor and curios (2026-12-13)
+@@family server/player/gear
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-13
+@@reviewed 2026-12-13
+@@jars creativeelements creativedevtools
+@@sources feature_writeup/cold_sweat.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/ClothingRules.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/Clothing.java
+@@prep difficulty=normal spawn-monsters=false
+@@prep toml creativeelements-common.toml temperature.grace enabled false
+@@prep toml config/coldsweat/item.toml Insulation '"Insulating Curios"' [["cold_sweat:thermometer", 8, 8]]
+@@text
+@@text The pack ships Cold Sweat's `Insulating Curios` empty, so this section lists the Thermometer (a charm) as an insulating curio
+@@text with 8 cold and 8 heat points: worn in the charm slot it would insulate under Cold Sweat's own rules; Creative Elements
+@@text must ignore it (CS-167).
+@@table world
+
+## CSW-219 | Metal floor and curios: full iron at World 8 -> target 8, at 20 -> 10, at 32.5 -> 17.5; an insulating curio in the charm slot changes nothing
+@group A
+@commands temperate list X = 8, 20, 32.5 in turn (mid summer noon, clear: World X at y64; `cdevreload elements` after each); bots c219n bare, c219i full iron, c219c full iron plus the Thermometer in the Curios charm slot (`curios replace charm 0 c219c with cold_sweat:thermometer`, listed as an insulating curio by this section's prep); target_temperature of each after 3 s; climate list restored
+@pass World 8.0 freezing, 20.0 cold, 32.5 chilly; bare target = World (8, 20, 32.5); iron 8, 10, 17.5; iron plus curio = iron at each value (all within 0.5)
+@fails ClothingRules.armor metal branch (metalFloor = max(edges[0], metalColdFloor) = 10, metalLevels 1 = 15 points; CS-166), Clothing.insulation (curio points never added, CS-167), config [temperature.clothing] metalColdFloor
+@reviewed 2026-12-13
+# 2026-12-13 written from cold_sweat.md CSW-219; climate list edit as SQ-CSW-212 (r1212L/CS.qb); Curios reply
+# "Replaced slot <slot> for <player> with [Item]" from CQ-CMP-18 capture logs
+pace 0.5
+> forceload add 23008 16000 23023 16015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+> fill 23008 62 16000 23023 62 16015 minecraft:stone
+> fill 23008 63 16000 23023 70 16015 minecraft:air
+> pbot spawn c219n 23011.5 63 16007.5 minecraft:overworld survival
+> pbot spawn c219i 23015.5 63 16007.5 minecraft:overworld survival
+> pbot spawn c219c 23019.5 63 16007.5 minecraft:overworld survival
+sleep 4
+> clear c219n
+> clear c219i
+> clear c219c
+> effect clear c219n
+> effect clear c219i
+> effect clear c219c
+> item replace entity c219i armor.head with minecraft:iron_helmet
+> item replace entity c219i armor.chest with minecraft:iron_chestplate
+> item replace entity c219i armor.legs with minecraft:iron_leggings
+> item replace entity c219i armor.feet with minecraft:iron_boots
+> item replace entity c219c armor.head with minecraft:iron_helmet
+> item replace entity c219c armor.chest with minecraft:iron_chestplate
+> item replace entity c219c armor.legs with minecraft:iron_leggings
+> item replace entity c219c armor.feet with minecraft:iron_boots
+> curios replace charm 0 c219c with cold_sweat:thermometer
+expect Replaced slot charm for c219c with
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 8.0, 8.0, 8.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> elementstemp 23015 64 16007
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done ticks=60 120
+> say CSW219 w8.0
+> data get entity c219n ForgeData."creativeelements:target_temperature"
+> data get entity c219i ForgeData."creativeelements:target_temperature"
+> data get entity c219c ForgeData."creativeelements:target_temperature"
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 20.0, 20.0, 20.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> elementstemp 23015 64 16007
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done ticks=60 120
+> say CSW219 w20.0
+> data get entity c219n ForgeData."creativeelements:target_temperature"
+> data get entity c219i ForgeData."creativeelements:target_temperature"
+> data get entity c219c ForgeData."creativeelements:target_temperature"
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 32.5, 32.5, 32.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> elementstemp 23015 64 16007
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done ticks=60 120
+> say CSW219 w32.5
+> data get entity c219n ForgeData."creativeelements:target_temperature"
+> data get entity c219i ForgeData."creativeelements:target_temperature"
+> data get entity c219c ForgeData."creativeelements:target_temperature"
+> say CSW219 end
+expect World 8\.0 freezing \| .* at 23015 64 16007:
+expect World 20\.0 cold \| .* at 23015 64 16007:
+expect World 32\.5 chilly \| .* at 23015 64 16007:
+count c219[nic] has the following entity data: -?\d+(\.\d+)?[df]$ == 9
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); seg=lambda w: L[L.rfind('] CSW219 w'+w):]; part=lambda w: seg(w)[:seg(w).find('] CSW219 ',10)]; g=lambda w: {k: float(x) for k, x in re.findall(r'(c219[nic]) has the following entity data: (-?[0-9.]+)[df]', part(w))}; R=[(w,b,i,g(w)) for w,b,i in (('8.0',8,8),('20.0',20,10),('32.5',32.5,17.5))]; print('CSW219 (world, bare, iron, read)', R); sys.exit(0 if all(len(v)==3 and abs(v['c219n']-b)<=0.5 and abs(v['c219i']-i)<=0.5 and abs(v['c219c']-v['c219i'])<=0.5 for w,b,i,v in R) else 1)"
+> pbot remove c219n
+> pbot remove c219i
+> pbot remove c219c
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 23008 62 16000 23023 70 16015 minecraft:air
+> forceload remove 23008 16000 23023 16015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found
+reject \[cdevtest\] .*(done=0|error=)

@@ -1016,3 +1016,218 @@ bootreject /(ERROR|FATAL)\].*frostbittenbackport
 reject Detected setBlock in a far chunk.*frostbittenbackport|That position is not loaded|Could not find a biome
 look FBB-32: the located y is underground (below sea level); the counts are plausible for an ice cave (crystals and icicles in the tens, packed ice in the thousands); ores and the look of crevasses are a client walk (not in this flow)
 > forceload remove {P1-48} {P3-48} {P1+47} {P3+47}
+
+# Sections 3 and 4 (added 2026-12-14): full pack, not the standalone set (thin ice is Immersive Weathering's with
+# Creative Compat's break rule; the surface crystals are Creative Worldgen's pack data). Section 3: group A superflat,
+# own area x 32000-32063, z 32000-32031. Section 4: group B, fresh worldgen in fixed-biome scratch dimensions
+# zztest:<biome> (model r1206cs/drift.qb; 1700 1500 is land on seed 8675309) plus a frozen ocean found in the overworld.
+
+@@section 3
+@@title r1212fbb Frostbitten Backport in the full pack, superflat: broken thin ice (FBB-41)
+@@family server/blocks/gameplay
+@@feature frostbitten_backport creative_compat
+@@phase server
+@@date 2026-12-14
+@@reviewed 2026-12-14
+@@jars creativecompat creativeelements creativedevtools
+@@sources feature_writeup/frostbitten_backport.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwThinIceBreakMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwThinIceNoSpillMixin.java
+@@table world
+
+## FBB-41 | Broken thin ice: air over a pillar or air, water beside 2 open water sources, air in the middle of an iced pond (still water below), air when cracked through by falls, air when a torch melts it
+@group A
+@commands Immersive Weathering thin ice: one on a 2-high stone pillar and one over air, each mined (`/cdevtest break`, survival, bare hand); pond 1 (5 x 5, thin ice over 2 deep water) with 2 water sources set beside one ice block, that block mined; pond 2 (all thin ice) its middle block mined; a thin ice block over a 3-block drop with pigs dropped on it from 4 blocks up until it breaks; pond 3 with a torch in it, the box random-ticked (`/cdevtest randomtick ... nofluids`); randomTickSpeed 0 otherwise, MID_WINTER
+@pass pillar and over-air: after=minecraft:air, no water within the area 3 s later; pond 1: the mined block is a water source; pond 2: the mined block is air 3 s later, the water under pond 2 all still (level 0 only), no water at the ice level; fall test: the thin ice ends as air (no water) within 20 pig drops; torch: the thin ice beside the torch is air, pond 3's water all still and none at the ice level
+@fails water left over the pillar or in a pond middle: IwThinIceBreakMixin (Level.setBlock m_6933_ ModifyVariable, 2-source count) not applied; pond 1 air: the source count skips open water or counts thin ice; flowing water under or around: IwThinIceNoSpillMixin; thin ice never breaks under pigs: Immersive Weathering ThinIceBlock.fallOn (mobGriefing, 50% crack); torch leaves water: the melt path (IceBlock.melt or Creative Elements Melting heat) bypasses the mixin
+@odds 0.5 20
+@reviewed 2026-12-14
+pace 0.5
+> forceload add 32000 32000 32063 32031
+sleep 2
+> season set MID_WINTER
+> gamerule randomTickSpeed 0
+> weather clear 1000000
+> fill 32000 -63 32000 32063 -62 32031 minecraft:dirt
+> fill 32000 -61 32000 32063 -61 32031 minecraft:grass_block
+> fill 32000 -60 32000 32063 -50 32031 minecraft:air
+> pbot spawn f41 32030.5 -60 32028.5 minecraft:overworld creative
+sleep 4
+> say FBB41 pillar
+> fill 32004 -60 32004 32004 -59 32004 minecraft:stone
+> setblock 32004 -58 32004 immersive_weathering:thin_ice
+> setblock 32008 -58 32004 immersive_weathering:thin_ice
+> cdevtest break 32004 -58 32004
+expect verb=break who=fake .*before="?immersive_weathering:thin_ice.* after="?minecraft:air
+> cdevtest break 32008 -58 32004
+sleep 3
+> cdevtest state 32008 -58 32004
+expect verb=state pos=32008,-58,32004 state="?minecraft:air
+> cdevtest count 32002 -61 32002 32010 -57 32006 minecraft:water
+expect verb=count block=minecraft:water n=0\b
+> say FBB41 pond1
+> fill 32014 -63 32002 32018 -62 32006 minecraft:water
+> fill 32014 -61 32002 32018 -61 32006 immersive_weathering:thin_ice
+> setblock 32015 -61 32004 minecraft:water
+> setblock 32016 -61 32005 minecraft:water
+> cdevtest break 32016 -61 32004
+sleep 3
+> cdevtest state 32016 -61 32004
+expect verb=state pos=32016,-61,32004 state="?minecraft:water(\[level=0\])?"? fluid=minecraft:water:8
+> say FBB41 pond2
+> fill 32024 -63 32002 32028 -62 32006 minecraft:water
+> fill 32024 -61 32002 32028 -61 32006 immersive_weathering:thin_ice
+> cdevtest break 32026 -61 32004
+expect verb=break who=fake .*before="?immersive_weathering:thin_ice.* after="?minecraft:air
+sleep 3
+> cdevtest state 32026 -61 32004
+expect verb=state pos=32026,-61,32004 state="?minecraft:air
+> cdevtest count 32024 -61 32002 32028 -61 32006 minecraft:water
+expect verb=count block=minecraft:water n=0\b
+> cdevtest ages 32024 -63 32002 32028 -62 32006 minecraft:water prop=level
+expect verb=ages block=minecraft:water prop=level n=50 mean=\S+ hist=0:50 skipped_columns
+> say FBB41 falls
+> setblock 32034 -57 32004 immersive_weathering:thin_ice
+repeat 20
+> execute if block 32034 -57 32004 immersive_weathering:thin_ice run summon minecraft:pig 32034.5 -52 32004.5
+sleep 2
+> kill @e[type=minecraft:pig,x=32030,y=-62,z=32000,dx=8,dy=12,dz=8]
+end
+> cdevtest state 32034 -57 32004
+expect verb=state pos=32034,-57,32004 state="?minecraft:air
+> cdevtest count 32032 -61 32002 32036 -56 32006 minecraft:water
+expect verb=count block=minecraft:water n=0\b
+> say FBB41 torch
+> fill 32044 -63 32002 32048 -62 32006 minecraft:water
+> fill 32044 -61 32002 32048 -61 32006 immersive_weathering:thin_ice
+> setblock 32046 -62 32004 minecraft:stone
+> setblock 32046 -61 32004 minecraft:torch
+> cdevtest randomtick 32044 -61 32002 32048 -61 32006 60 nofluids
+sleep 5
+> cdevtest state 32045 -61 32004
+expect verb=state pos=32045,-61,32004 state="?minecraft:air
+> cdevtest state 32047 -61 32004
+expect verb=state pos=32047,-61,32004 state="?minecraft:air
+> cdevtest count 32044 -61 32002 32048 -61 32006 minecraft:water
+expect verb=count block=minecraft:water n=0\b
+> cdevtest ages 32044 -63 32002 32048 -62 32006 minecraft:water prop=level
+expect verb=ages block=minecraft:water prop=level n=49 mean=\S+ hist=0:49 skipped_columns
+> pbot remove f41
+> kill @e[type=minecraft:pig,x=32000,y=-64,z=32000,dx=63,dy=20,dz=31]
+> kill @e[type=minecraft:item,x=32000,y=-64,z=32000,dx=63,dy=20,dz=31]
+> fill 32000 -63 32000 32063 -62 32031 minecraft:dirt
+> fill 32000 -61 32000 32063 -61 32031 minecraft:grass_block
+> fill 32000 -60 32000 32063 -50 32031 minecraft:air
+> gamerule randomTickSpeed 3
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 4
+@@title r1212fbb Frostbitten Backport in the full pack, fresh worldgen: ice crystals on icy surfaces and ice cave floors (FBB-40)
+@@family server/worldgen/biomes
+@@feature frostbitten_backport creative_worldgen
+@@phase worldgen
+@@date 2026-12-14
+@@reviewed 2026-12-14
+@@jars creativeworldgen frostbittenbackport creativedevtools
+@@sources feature_writeup/frostbitten_backport.md feature_writeup/creative_worldgen.md
+@@code development/creativeWorldgen/src/main/resources/packs/frostbittenbackport+immersive_weathering development/creativeWorldgen/src/main/resources/packs/frostbittenbackport+immersive_weathering+terralith
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:frozen_peaks minecraft:jagged_peaks minecraft:snowy_slopes minecraft:ice_spikes terralith:frozen_cliffs minecraft:snowy_plains terralith:cave/ice_caves; do n="${b#*:}"; n="${n#cave/}"; printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${n}.json"; done
+@@table world
+
+## FBB-40 | Ice crystals everywhere icy: 2 to 4 groups a chunk on the extreme ice biome surfaces, none on leaves, logs or water, none in snowy plains; ice cave crystals on packed ice, ice, snow, permafrost and stone
+@group B
+@commands Chunky radius 96 at 1700 1500 in zztest:frozen_peaks, jagged_peaks, snowy_slopes, ice_spikes, frozen_cliffs, snowy_plains, ice_caves; save; `region_blocks.py` crystal census per dimension (near-surface crystals per chunk, chunks with crystals); a 64 x 64 forceloaded square at 1668 1468 in each surface dimension and the ice caves scanned with `/cdevtest count frostbittenbackport:ice_crystal` (the block under each crystal); `/locate biome minecraft:frozen_ocean` in the overworld and the same scan around it (y 40 to 103)
+@pass surface dimensions (frozen_peaks, jagged_peaks, snowy_slopes, ice_spikes, frozen_cliffs): near-surface (depth under 13) crystals per chunk 1 to 12 and at least half the chunks with a crystal; no crystal stands on a log, wood, leaves or water (count `on=` lists); snowy_plains: 0 crystals; ice caves (y -60 to 50): crystals over 0 standing on packed ice and on at least 3 of packed ice, ice, snow block, permafrost, stone; frozen ocean (64 x 64 around the located spot): crystals over 0; LOOK: per-chunk means near "2 to 4 groups of up to 3" (about 3 to 8 crystals), the ice cave `on=` histogram (all five kinds expected), and the frozen ocean share on plain minecraft:ice (sea ice; the spec names icebergs only)
+@fails none or few on the surface: placed feature ice_crystals/surface (count 2 to 4, heightmap MOTION_BLOCKING_NO_LEAVES, block_predicate_filter) or biome_modifier ice_crystals_extreme.json / biome tag ice_crystal/extreme; crystals in snowy plains: the biome tag; on logs or leaves: the predicate offset or the base tag ice_crystal/base; ice cave crystals only on packed ice: placed feature ice_caves/ice_crystals base tag, or the lining covering every floor
+@absent frostbittenbackport:ice_crystal (registered after the last /dumpall)
+@reviewed 2026-12-14
+@from CWG-12 (r1206cs/drift.qb, fixed-biome dimensions), FBB-13 (r1206cs/fbb.qb, census)
+pace 0.5
+> chunky cancel
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> chunky world zztest:frozen_peaks
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 96
+> chunky start
+waitlog Task finished for zztest:frozen_peaks 1800
+> chunky world zztest:jagged_peaks
+> chunky start
+waitlog Task finished for zztest:jagged_peaks 1800
+> chunky world zztest:snowy_slopes
+> chunky start
+waitlog Task finished for zztest:snowy_slopes 1800
+> chunky world zztest:ice_spikes
+> chunky start
+waitlog Task finished for zztest:ice_spikes 1800
+> chunky world zztest:frozen_cliffs
+> chunky start
+waitlog Task finished for zztest:frozen_cliffs 1800
+> chunky world zztest:snowy_plains
+> chunky start
+waitlog Task finished for zztest:snowy_plains 1800
+> chunky world zztest:ice_caves
+> chunky start
+waitlog Task finished for zztest:ice_caves 1800
+> save-all flush
+waitlog Saved the game 300
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; for d in frozen_peaks jagged_peaks snowy_slopes ice_spikes frozen_cliffs snowy_plains ice_caves; do python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$W/$d" '^frostbittenbackport:ice_crystal$' --box 1610 1410 1790 1590 --json fbb40_$d.json | sed -n 1,2p; done
+shell python3 -I -c "import json,sys; S=('frozen_peaks','jagged_peaks','snowy_slopes','ice_spikes','frozen_cliffs'); ld=lambda d: json.load(open('fbb40_'+d+'.json')); st=lambda j: (sum(v for k,v in j['by_depth'].items() if k != '13+')/max(j['chunks_read'],1), sum(int(v.split('/')[0]) for v in j['chunks_with_match_by_surface_biome'].values())/max(j['chunks_read'],1)); out={d: tuple(round(x,2) for x in st(ld(d))) for d in S}; bad=[d for d,(a,b) in out.items() if not (1 <= a <= 12 and b >= 0.5)]; sp=ld('snowy_plains')['total']; ic=ld('ice_caves')['total']; print('FBB-40 near-surface crystals per chunk and share of chunks with one', out, 'snowy_plains', sp, 'ice_caves', ic, 'out of band', bad); sys.exit(0 if not bad and sp == 0 and ic > 0 else 1)"
+> say FBB40 surface
+> execute in zztest:frozen_peaks run forceload add 1668 1468 1731 1531
+> execute in zztest:jagged_peaks run forceload add 1668 1468 1731 1531
+> execute in zztest:snowy_slopes run forceload add 1668 1468 1731 1531
+> execute in zztest:ice_spikes run forceload add 1668 1468 1731 1531
+> execute in zztest:frozen_cliffs run forceload add 1668 1468 1731 1531
+> execute in zztest:ice_caves run forceload add 1668 1468 1731 1531
+sleep 15
+> cdevtest count 1668 0 1468 1731 63 1531 frostbittenbackport:ice_crystal dim=zztest:frozen_peaks
+> cdevtest count 1668 64 1468 1731 127 1531 frostbittenbackport:ice_crystal dim=zztest:frozen_peaks
+> cdevtest count 1668 128 1468 1731 191 1531 frostbittenbackport:ice_crystal dim=zztest:frozen_peaks
+> cdevtest count 1668 192 1468 1731 255 1531 frostbittenbackport:ice_crystal dim=zztest:frozen_peaks
+> cdevtest count 1668 256 1468 1731 319 1531 frostbittenbackport:ice_crystal dim=zztest:frozen_peaks
+> cdevtest count 1668 0 1468 1731 63 1531 frostbittenbackport:ice_crystal dim=zztest:jagged_peaks
+> cdevtest count 1668 64 1468 1731 127 1531 frostbittenbackport:ice_crystal dim=zztest:jagged_peaks
+> cdevtest count 1668 128 1468 1731 191 1531 frostbittenbackport:ice_crystal dim=zztest:jagged_peaks
+> cdevtest count 1668 192 1468 1731 255 1531 frostbittenbackport:ice_crystal dim=zztest:jagged_peaks
+> cdevtest count 1668 256 1468 1731 319 1531 frostbittenbackport:ice_crystal dim=zztest:jagged_peaks
+> cdevtest count 1668 0 1468 1731 63 1531 frostbittenbackport:ice_crystal dim=zztest:snowy_slopes
+> cdevtest count 1668 64 1468 1731 127 1531 frostbittenbackport:ice_crystal dim=zztest:snowy_slopes
+> cdevtest count 1668 128 1468 1731 191 1531 frostbittenbackport:ice_crystal dim=zztest:snowy_slopes
+> cdevtest count 1668 192 1468 1731 255 1531 frostbittenbackport:ice_crystal dim=zztest:snowy_slopes
+> cdevtest count 1668 256 1468 1731 319 1531 frostbittenbackport:ice_crystal dim=zztest:snowy_slopes
+> cdevtest count 1668 0 1468 1731 63 1531 frostbittenbackport:ice_crystal dim=zztest:ice_spikes
+> cdevtest count 1668 64 1468 1731 127 1531 frostbittenbackport:ice_crystal dim=zztest:ice_spikes
+> cdevtest count 1668 128 1468 1731 191 1531 frostbittenbackport:ice_crystal dim=zztest:ice_spikes
+> cdevtest count 1668 192 1468 1731 255 1531 frostbittenbackport:ice_crystal dim=zztest:ice_spikes
+> cdevtest count 1668 256 1468 1731 319 1531 frostbittenbackport:ice_crystal dim=zztest:ice_spikes
+> cdevtest count 1668 0 1468 1731 63 1531 frostbittenbackport:ice_crystal dim=zztest:frozen_cliffs
+> cdevtest count 1668 64 1468 1731 127 1531 frostbittenbackport:ice_crystal dim=zztest:frozen_cliffs
+> cdevtest count 1668 128 1468 1731 191 1531 frostbittenbackport:ice_crystal dim=zztest:frozen_cliffs
+> cdevtest count 1668 192 1468 1731 255 1531 frostbittenbackport:ice_crystal dim=zztest:frozen_cliffs
+> cdevtest count 1668 256 1468 1731 319 1531 frostbittenbackport:ice_crystal dim=zztest:frozen_cliffs
+> say FBB40 caves
+> cdevtest count 1668 -60 1468 1731 3 1531 frostbittenbackport:ice_crystal dim=zztest:ice_caves
+> cdevtest count 1668 4 1468 1731 50 1531 frostbittenbackport:ice_crystal dim=zztest:ice_caves
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); S=L[L.rfind('FBB40 caves'):]; on={}; [on.__setitem__(k, on.get(k,0)+int(v)) for m in re.findall(r'verb=count block=frostbittenbackport:ice_crystal n=\d+ on=(\S+)', S) for k,v in (p.rsplit(':',1) for p in m.split(',') if ':' in p)]; kinds={'packed_ice': on.get('minecraft:packed_ice',0), 'ice': on.get('minecraft:ice',0), 'snow_block': on.get('minecraft:snow_block',0), 'permafrost': on.get('immersive_weathering:permafrost',0), 'stone': sum(v for k,v in on.items() if k in ('minecraft:stone','minecraft:deepslate','minecraft:andesite','minecraft:diorite','minecraft:granite','minecraft:tuff'))}; have=[k for k,v in kinds.items() if v > 0]; print('FBB-40 ice cave crystal supports', kinds, 'all', on); sys.exit(0 if kinds['packed_ice'] > 0 and len(have) >= 3 else 1)"
+> say FBB40 ocean
+> execute in minecraft:overworld positioned 0 70 0 run locate biome minecraft:frozen_ocean
+waitlog nearest minecraft:frozen_ocean is at 600
+capture FO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {FO1-32} {FO3-32} {FO1+31} {FO3+31}
+sleep 30
+> cdevtest count {FO1-32} 40 {FO3-32} {FO1+31} 103 {FO3+31} frostbittenbackport:ice_crystal
+expect verb=count block=frostbittenbackport:ice_crystal n=[1-9]\d* on=
+look FBB-40: rows/FBB-40.shell.txt per-chunk means (about 3 to 8 crystals for 2 to 4 groups of up to 3) and the ice cave support histogram (packed ice, ice, snow block, permafrost and stone all expected); the frozen ocean `on=` list: crystals on iceberg blocks (packed ice, blue ice, snow block) against plain minecraft:ice (sea ice, which the base tag also allows)
+reject verb=count block=frostbittenbackport:ice_crystal .*on=\S*(_log|_wood|_leaves|minecraft:water)\b
+reject Detected setBlock in a far chunk.*(frostbittenbackport|creativeworldgen)|That position is not loaded|Could not find a biome
+> forceload remove {FO1-32} {FO3-32} {FO1+31} {FO3+31}
+> execute in zztest:frozen_peaks run forceload remove all
+> execute in zztest:jagged_peaks run forceload remove all
+> execute in zztest:snowy_slopes run forceload remove all
+> execute in zztest:ice_spikes run forceload remove all
+> execute in zztest:frozen_cliffs run forceload remove all
+> execute in zztest:ice_caves run forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)

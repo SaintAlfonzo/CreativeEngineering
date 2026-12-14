@@ -120,12 +120,14 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-BBQ-16 | Flavored skewers eaten: chili and buffalo burn 2, pepper eats fast, cumin adds saturation, a stick comes back
 @group A
 @commands a vulnerable bot (food 10, saturation 0, no regeneration) eats a Beef Skewer with each of the chili, buffalo, cumin and pepper flavors (`Flavors` tag), one at a time; chili once more at full food
-@pass chili: health 20 -> 18; buffalo: 20 -> 18; pepper: eat start `use_ticks=16`; cumin: saturation 2 above the plain skewer's; chili eaten at food 20 (always edible); a stick in the inventory after each eat
+@pass chili: health 20 -> 18; buffalo: 20 -> 18; 8 buffalo skewers give Strength at least once and every Strength read is amplifier 1 (Strength II) with at most 900 ticks (0:45); pepper: eat start `use_ticks=16`; cumin: saturation 2 above the plain skewer's; chili eaten at food 20 (always edible); a stick in the inventory after each eat
 @fails `Flavors.java` bonus kinds (damage, fast, alwaysEdible, saturation), `flavors.js` BBQ keys; the stick: the skewer's remainder
 @jars creativedelight
 @sources feature_writeup/barbeques_delight.md
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js
 @from BBQ-10 BBQ-12
+@reviewed 2026-12-13
+@odds 0.5 8
 > gamerule doMobSpawning false
 > gamerule naturalRegeneration false
 > forceload add 50096 50000 50127 50031
@@ -167,6 +169,18 @@ sleep 3
 > say S4BBQ buffalo
 > cdevtest player bq10
 count name=bq10 .*health=18\b >= 2
+# buffalo x8: Strength II proof (50 % effect chance a skewer; 8 tries miss under 0.4 %)
+> say S4BBQ buffaloloop
+repeat 8
+> effect clear bq10
+> effect give bq10 minecraft:instant_health 1 4
+> pbot hunger bq10 10 0
+> item replace entity bq10 weapon.mainhand with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:buffalo"]} 1
+> pbot eat bq10 main
+sleep 3
+> cdevtest player bq10
+end
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rindex('S4BBQ buffaloloop'):]; s=[(int(a),int(d)) for a,d in re.findall(r'verb=player name=bq10 effects=\S*?minecraft:strength:(\d+):(\d+)', L)]; print('SQ-BBQ-16 buffalo Strength reads (amplifier, ticks left)', s); sys.exit(0 if s and all(a==1 and d<=900 for a,d in s) else 1)"
 # cumin
 > clear bq10
 > effect clear bq10
@@ -191,7 +205,7 @@ sleep 3
 expect verb=pbot\.eat bot=bq10 item=barbequesdelight:grilled_beef_skewer\S* result=CONSUME
 sleep 3
 > pbot inv bq10 get
-look the player line after `S4BBQ cumin` shows sat 2 above the one after `S4BBQ plain` (cumin's heal became +2 saturation, flavors.js R3; the +2 is the placeholder bonus, owner 2026-12-10, seasoning #34); buffalo: any Strength on the bot has amplifier 1 (`strength:1:`), the plain skewer's own effect chance permitting
+look the player line after `S4BBQ cumin` shows sat 2 above the one after `S4BBQ plain` (cumin's heal became +2 saturation, flavors.js R3; the +2 is the placeholder bonus, owner 2026-12-10, seasoning #34); the buffalo loop's shell line lists Strength reads with amplifier 1 only
 > pbot remove bq10
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
