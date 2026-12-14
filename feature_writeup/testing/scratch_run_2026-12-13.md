@@ -280,3 +280,35 @@ INCONCLUSIVE 1 (deferred).
 | CR-52 | PASS | jungle, mangrove and orchid swamp counts all above 0 (orange 901, wild rice 381 in orchid swamp) |
 | SQ-WGE-04b | INCONCLUSIVE, deferred | the census files hold built and known starts, not a start rate, so the tower ratio look cannot be read |
 | SQ-WGE-14 | PASS | 4 of 4 ruins with their own waystone 19 to 22 blocks from the locate point, on ground |
+
+Round 3 reruns, drive r1213b5 (after build window 4, 6520ab3b9: Compat IwThinIceDestroyMixin, Elements SrmSnowfall;
+rows fixed in b3862c5d3, 00a670814, f18537b37, dc72dfd16; results `perf/runs/r1213b5/sNN_res`). PASS 17, FAIL 6
+(deferred), BATCH-FAULT 2 (deferred).
+
+| id | verdict | evidence |
+|---|---|---|
+| SQ-TN-13 | FAIL, deferred | 19 shrapnel (want 24) with obsidian under the TNT; full-circle spread, late read 0 |
+| SQ-PF-43 | BATCH-FAULT, deferred | Lootr turns the summoned chest minecart into lootr:lootr_minecart, which drops the row's tag; the row must select that type |
+| CSW-11 | PASS | freezing refused, cold sleeps; night skip not driven (the row wakes the bot) |
+| CSW-214 | PASS | 13 checks |
+| CSW-25 | FAIL, deferred | chilly still slow -0.15 (want none); warm, hot, burning lack fast and attack-damage modifiers; survival bot cold check fails |
+| CSW-40 | PASS | c40 16.64 -> 54.14 (+37.5); c40b 66.96 -> 29.46 (-37.5) |
+| CSW-37 | PASS | 12 checks |
+| CSW-219 | PASS | 19 checks |
+| CMP-54 | PASS | 15 checks; restart part owner |
+| FBB-05 | PASS | 16 checks |
+| SRM-05 | PASS | 12 checks (glass reference lane) |
+| SQ-ELB-32 | BATCH-FAULT, deferred | HV bot alone: line 0.54 long, never crosses the row, no shock (aim); r1213b2's crossing without shock leaves a product fault possible |
+| CSW-65 | FAIL, deferred | Body 19.8 cold sleeps; CSW-11 expects cold to sleep and passes: the rows disagree, the product refuses freezing only |
+| CSW-69 | PASS | R 19.91; c69b 19.91, c69a 18.10, c69c 18.86 |
+| YMB-15 | PASS | TNT 5 textblock, creeper 0 |
+| BR-107 | FAIL, deferred | cows stay now; a -55.0 health 8.1/10, b -55.0 (want -56.0) 9.05, c -58.72 (want -59.0) 8.1: falls hurt past the 0.5 allowance, 70-block cow a block high |
+| FBB-41 | FAIL, deferred | pond 2, fall and torch now air; pond 1 beside 2 sources is air too (want a water source) |
+| DA-09 | PASS | kelp cells kelp and clay, sea grass cells clay, no kelp item |
+| PRB-ENDCEN-01 | PASS | group B census: 15 starts; end_house built 2, 1 miss with missReasons earth_fill 1 |
+| PRB-ENDCEN-02 | PASS | end_city found at -2032 864; built checks pass |
+| SQ-DNR-E-02 | PASS | group B: end_house located, chorus flame read |
+| CSW-36 | PASS | heat and cold reads match the rewritten rules |
+| SRM-40 | FAIL, deferred | fences and gate 7 layers, kept after restart; the wall is Immersive Weathering's snowy_cobblestone_wall, which Snow! Real Magic does not convert (0) |
+| SRM-41 | PASS | 14 checks |
+| CR-48 | PASS | beach and white_cliffs counts above 0; granite_cliffs info only (still no crops) |
