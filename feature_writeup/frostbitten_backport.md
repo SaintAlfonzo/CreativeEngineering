@@ -213,8 +213,12 @@ In game, part B (`temperature #31`, `#32`; UI checks also in [user_checks.md](te
   floors, crevasses lidded with thin ice over 0 to 3 blocks of air and then flat water (no flowing water under the
   lids), some edges 2 or 3 layers deep that take several cracks to break through; strays among the spawns; no snow
   layers from 26.4; `logs/latest.log` has no worldgen errors. Thin ice set over air (`/setblock` a thin ice block on a
-  2-high pillar) -> no water falls out; break it fully -> it turns to water as before. (`temperature #32`,
-  `biomes #26`, CS-92)
+  2-high pillar) -> no water falls out; breaking it follows FBB-41. (`temperature #32`, `biomes #26`, CS-92)
+- [ ] **FBB-41 Broken thin ice:** (`biomes #26`, CS-153, CS-205) mine a thin ice block set over air on a pillar ->
+  air, no water; on a pond, mine a thin ice block with 2 open water source blocks beside it (dig the ice off two
+  sides) -> it turns to water; mine one in the middle of an iced-over pond (only thin ice on its sides) -> air, the
+  water below stays still; jump onto thin ice over air until it cracks through -> air; a torch beside thin ice with
+  only thin ice around it -> it melts to air.
 - [ ] **FBB-39 Ice cave layout:** a new world, `/locate biome terralith:cave/ice_caves`, walk a cave and dig into a
   wall -> walls mostly packed ice 3 to 4 blocks thick over a permafrost shell 2 blocks thick (out to 5 or 6 blocks
   from the air), then stone; about one wall in five shows the permafrost; floors commonly under 1 to 3 blocks of ice or snow block; raised permafrost bumps carry

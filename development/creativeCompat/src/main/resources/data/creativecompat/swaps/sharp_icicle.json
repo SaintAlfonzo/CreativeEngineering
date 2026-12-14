@@ -1,5 +1,5 @@
 {
-  "_comment": "Item merge (swap lists 'merges', SwapLists.java): the pack icicle (Immersive Weathering's) is the only icicle in inventories; Frostbitten Backport's sharp icicle stays registered but every stack of it becomes the pack icicle (CS-82, CS-89, row temperature #85, plan_cold_sweat.md 11.5). Hidden in JEI by kubejs/startup_scripts/removed/removed_items.js. Never prune.",
+  "_comment": "Item merge (swap lists 'merges', SwapLists.java): the pack icicle (Immersive Weathering's) is the only icicle in inventories; Frostbitten Backport registers its sharp icicle only when Immersive Weathering is not loaded (CS-204), so in the pack a saved sharp icicle id is no longer registered and this merge remaps it to the pack icicle (CS-82, CS-89, CS-168, row temperature #85, plan_cold_sweat.md 11.5). Hidden in JEI by kubejs/startup_scripts/removed/removed_items.js. Never prune.",
   "requires": [
     "immersive_weathering",
     "frostbittenbackport"

@@ -75,3 +75,11 @@ CS-190 to CS-193 (lane E defaults) answered 2026-12-13: rulings in plan section 
   so a config key cannot gate it); the inventory conversion is removed; a saved stack is remapped to the Immersive
   Weathering icicle by Creative Compat's swap list (merges remap ids that are no longer registered). Options: a) as
   built; b) a startup config file read before registration instead of the mod check.
+- Open item CS-205, broken thin ice (`biomes #26`, CS-153): "at least 2 water source neighbors on its sides" built
+  as Creative Compat's IwThinIceBreakMixin: when Immersive Weathering's thin ice would become a water source (mined,
+  cracked through by a fall or by walking, melted by light), it stays water only with 2 or more of its 4 side
+  neighbors being water sources that are not thin ice (open water or waterlogged blocks); otherwise it becomes air.
+  Thin ice neighbors do not count, though they report water, so a broken crevasse lid or the middle of an iced-over
+  pond leaves a hole (open water beside it still flows in). Options: a) as built; b) thin ice neighbors count too
+  (an iced-over pond refills, a broken lid beside other lid blocks drops water into the crevasse); c) melting by
+  light always leaves water, only breaking follows the rule.
