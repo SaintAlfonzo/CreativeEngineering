@@ -25,9 +25,9 @@ public final class EffectRules {
 		FROST_DAMAGE(Level.FREEZING),
 		// hot side
 		HUNGER_WARM(Level.WARM), COSTLY_SPRINT(Level.WARM), SWEAT_MINOR(Level.WARM), SPEED(Level.WARM),
-		MINING_FATIGUE_HOT(Level.HOT), SLOWNESS_HOT(Level.HOT), SWEAT(Level.HOT), VIEW_SWAY(Level.HOT),
-		WEAK_ATTACK(Level.HOT),
-		NO_SPRINT_HOT(Level.BURNING), HEAT_BLUR(Level.BURNING), BURNING_HEARTS(Level.BURNING), HEAT_DAMAGE(Level.BURNING);
+		// no Slowness on the hot side and burning may sprint (CS-217, row temperature #103)
+		MINING_FATIGUE_HOT(Level.HOT), SWEAT(Level.HOT), VIEW_SWAY(Level.HOT), WEAK_ATTACK(Level.HOT),
+		HEAT_BLUR(Level.BURNING), BURNING_HEARTS(Level.BURNING), HEAT_DAMAGE(Level.BURNING);
 
 		public final Level from;
 
@@ -63,12 +63,22 @@ public final class EffectRules {
 		return active(l, Feature.MINING_FATIGUE_COLD, spicy) || active(l, Feature.MINING_FATIGUE_HOT, spicy);
 	}
 
+	/** Slowness at cold and freezing only: the heat levels never slow (CS-217). */
 	public static boolean slowness(Level l, boolean spicy) {
-		return active(l, Feature.SLOWNESS_COLD, spicy) || active(l, Feature.SLOWNESS_HOT, spicy);
+		return active(l, Feature.SLOWNESS_COLD, spicy);
 	}
 
+	/** No sprinting at freezing only: burning may sprint (CS-217). */
 	public static boolean noSprint(Level l, boolean spicy) {
-		return active(l, Feature.NO_SPRINT_COLD, spicy) || active(l, Feature.NO_SPRINT_HOT, spicy);
+		return active(l, Feature.NO_SPRINT_COLD, spicy);
+	}
+
+	/**
+	 * Sprinting costs sprintJumpExtra more hunger at warm and hot; burning sprints at the normal cost (CS-217). The
+	 * jump cost of {@link Feature#COSTLY_SPRINT} stays at burning.
+	 */
+	public static boolean costlySprint(Level l, boolean spicy) {
+		return l != Level.BURNING && active(l, Feature.COSTLY_SPRINT, spicy);
 	}
 
 	/** Ticks between temperature damage hits (Spicy no longer speeds them up: CS-63 replaced that with burning, row temperature #71). */
@@ -111,11 +121,11 @@ public final class EffectRules {
 	}
 
 	public static boolean slowness(Level l) {
-		return has(l, Feature.SLOWNESS_COLD) || has(l, Feature.SLOWNESS_HOT);
+		return has(l, Feature.SLOWNESS_COLD);
 	}
 
 	public static boolean noSprint(Level l) {
-		return has(l, Feature.NO_SPRINT_COLD) || has(l, Feature.NO_SPRINT_HOT);
+		return has(l, Feature.NO_SPRINT_COLD);
 	}
 
 	/** No sleeping at freezing or burning only; hot and cold may sleep (CS-123, row temperature #42). */

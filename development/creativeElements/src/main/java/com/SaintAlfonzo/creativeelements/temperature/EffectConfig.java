@@ -33,7 +33,7 @@ public final class EffectConfig {
 				.define("enabled", true);
 		coldSweatVisuals = b.comment("true: Cold Sweat's shivering, ice overlay, view sway and heat blur follow the pack's body",
 				"temperature (its own body temperature is held at 0). Restart to apply.").define("coldSweatVisuals", true);
-		slowness = dbl(b, "slowness", "Slowness at cold and hot: movement speed share lost.", d.slowness);
+		slowness = dbl(b, "slowness", "Slowness at cold and freezing (the heat levels never slow): movement speed share lost.", d.slowness);
 		miningPenalty = dbl(b, "miningPenalty", "Mining Fatigue at cold and hot: mining speed share lost.", d.miningPenalty);
 		coldAttackSpeed = dbl(b, "coldAttackSpeed", "Cold: attack speed share lost.", d.coldAttackSpeed);
 		hotAttackDamage = dbl(b, "hotAttackDamage", "Hot: attack damage share lost.", d.hotAttackDamage);

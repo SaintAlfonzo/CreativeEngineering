@@ -274,9 +274,10 @@ public final class ClothingRulesTest {
 
 	// CSW-H06
 	static void spicy() {
-		eq("spicy cancels hot slowness", false, EffectRules.slowness(Level.HOT, true));
-		eq("hot slowness without spicy", true, EffectRules.slowness(Level.HOT, false));
-		eq("spicy cancels burning no-sprint", false, EffectRules.noSprint(Level.BURNING, true));
+		eq("spicy cancels hot weak attack", false, EffectRules.active(Level.HOT, EffectRules.Feature.WEAK_ATTACK, true));
+		eq("hot weak attack without spicy", true, EffectRules.active(Level.HOT, EffectRules.Feature.WEAK_ATTACK, false));
+		eq("no hot slowness to cancel (CS-217)", false, EffectRules.slowness(Level.HOT, false));
+		eq("burning may sprint without spicy (CS-217)", false, EffectRules.noSprint(Level.BURNING, false));
 		eq("spicy keeps freezing no-sprint (cold side)", true, EffectRules.noSprint(Level.FREEZING, true));
 		eq("spicy cancels warm hunger", false, EffectRules.hungry(Level.WARM, true));
 		eq("spicy keeps chilly hunger", true, EffectRules.hungry(Level.CHILLY, true));

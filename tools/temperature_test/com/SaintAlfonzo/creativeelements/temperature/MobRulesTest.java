@@ -250,7 +250,7 @@ public final class MobRulesTest {
 		o = MobRules.outcome(centipede, Level.FREEZING, false, 0, M);
 		eq("centipede freezing: barely move or bite, no damage", true, o.slow >= 4 && o.weak >= 3 && o.damageEvery == 0);
 		o = MobRules.outcome(centipede, Level.BURNING, false, 0, M);
-		eq("centipede burning: Slowness I", true, o.slow == 0 && o.weak == -1);
+		eq("centipede burning: no slowness (CS-217)", true, o.slow == -1 && o.weak == -1);
 		eq("centipede hot: nothing", false, MobRules.outcome(centipede, Level.HOT, false, 0, M).any());
 	}
 
@@ -501,7 +501,7 @@ public final class MobRulesTest {
 			eq("warm bug " + l.id() + ": level effect, no damage (CS-212)", true, o.effect == l && o.damageEvery == 0 && o.slow == -1);
 		}
 		o = MobRules.outcome(bug, Level.BURNING, false, 0, M);
-		eq("warm bug burning: level effect and heat damage", true, o.effect == Level.BURNING && o.damageEvery == M.damageTicks && !o.cold);
+		eq("warm bug burning: level effect and heat damage, no Slowness (CS-217)", true, o.effect == Level.BURNING && o.damageEvery == M.damageTicks && !o.cold && o.slow == -1);
 		eq("warm bug pet burning: not hurt", 0, MobRules.outcome(bug, Level.BURNING, true, 0, M).damageEvery);
 		eq("warm bug freezing: no cue", Level.COMFORTABLE, MobRules.cueLevel(bug, Level.FREEZING, M));
 		eq("warm bug spawns at chilly", true, MobRules.bugSpawns(bug, Level.CHILLY));

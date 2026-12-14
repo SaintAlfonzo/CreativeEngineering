@@ -177,8 +177,11 @@ extreme level also has all the effects of the milder ones on its side.
 | Chilly | hungry faster, slower bow draw (20%), visible breath |
 | Comfortable | nothing |
 | Warm | hungry faster, costly sprinting and jumping (50% more hunger), minor sweating (white drips like water) |
-| Hot | Mining Fatigue, Slowness, sweating, view sway, weaker attacks (15%) |
-| Burning | no sprinting, heat blur, burning hearts, 1 heart of fire damage every 3 seconds that does not stack with fire or lava damage |
+| Hot | Mining Fatigue, sweating, view sway, weaker attacks (15%) |
+| Burning | sprinting at the normal hunger cost (jumping still costly), heat blur, burning hearts, 1 heart of fire damage every 3 seconds that does not stack with fire or lava damage |
+
+No heat level slows; the heat side's movement change is the speed trade-off (warm 5%, hot 10%, burning Speed III);
+burning may sprint (CS-217, 11.20, replacing the hot Slowness and burning no-sprint of this table).
 
 - HUD (owner, 2026-12-05): the icon is on whenever the temperature is not comfortable and shows body and
   surroundings when they differ. The temperate icon shows only when the two temperatures differ and one of them is
@@ -1502,7 +1505,7 @@ The owner left every item at its default in the decisions prompt, so each is a r
 - Ruling CS-216 (`mod-integration #162`): rare ice only in worldgen: the freezing-water rare ice
   (`compat/RareIceFreeze`) is removed, water freezes to plain ice; the ice cave vein pass stays.
 - Ruling CS-217 (`temperature #103`): find out whether the burning level effect slows. Finding (lane A9, nothing
-  changed): yes; still open in [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md).
+  changed): yes; answered in 11.20.
 - Ruling, blizzards (`temperature #117`): night snow and day rain at season borders are intended. Snow with thunder
   (storm peak piling, Snow! Real Magic's falling snow and storm piling, the blizzard temperature) is a blizzard only in
   winter where the snow is seasonal (temperate, cold, permanent spring and autumn; a cave takes the surface biome
@@ -1520,6 +1523,21 @@ The owner left every item at its default in the decisions prompt, so each is a r
   18 --anchor center`; preview [effect_icons_preview.png](cold_sweat/effect_icons_preview.png). Visible only in JEI
   through Just Enough Effect Descriptions (the inventory and HUD lists hide them, `LevelEffect.initializeClient`, and
   the instances carry no icon flag); user check CSW-243.
+
+### 11.20 Heat levels without slowness, effect icon variants (owner, 2026-12-13)
+
+- Ruling CS-217 (`temperature #103`; the 2.6 table): burning allows sprinting; no heat level slows (the 15% "temperature
+  slowness" of hot and burning goes; the cold side keeps its Slowness at cold and freezing); the heat side's positive
+  movement effect is the speed trade-off, Speed III at burning (warm 5% and hot 10% unchanged: the owner named only
+  the slowness). Bugs follow the same. Built (lane A10): `EffectRules` features `SLOWNESS_HOT` and `NO_SPRINT_HOT`
+  removed, `costlySprint` (warm and hot only: burning sprints at the normal hunger cost, jumping at burning still costs
+  50% more); `LevelEffect` adds the movement slowness only on the cold side; `MobRules` drops the cave centipede's
+  burning Slowness I (warm bugs and every mob on the level effects follow `LevelEffect`). The hot description no
+  longer says "No sleeping" (hot may sleep since CS-123). Headless CSW-H60; live CSW-25, -26, -27, -235, user check CSW-244.
+- Effect icon variants (`temperature #26`): the owner asked to see the freezing and burning 18 px icons without their
+  heart badge and with the badge scaled on its own then combined. Not made: the owner's art holds no badge-free
+  freezing or burning icon and no separate badge file (the final set was built 2026-12-05 in a scratchpad that was not
+  kept; only the finished 112 px icons and preview sheets are in the repo). Open item CS-218.
 
 ## 12. Build order for sections 9 to 11 (agent, 2026-12-11)
 
@@ -1709,3 +1727,9 @@ gen_weather_table.py reads `depth` cave lines and the precipitation modifier, we
 stays open with the burning effect list. Headless CSW-H58 updated, CSW-H59 added; live CSW-238, CSW-240 updated,
 CSW-241 to CSW-243 added (CSW-243 user check). Creative Elements and Creative Worldgen installed (restart; CSW-242
 needs a new world).
+
+Progress 2026-12-13 (orchestration_2026-12-13 lane A, tenth agent): CS-217 answered (11.20): no heat level slows (the
+hot-side 15% slowness and the cave centipede's burning Slowness I removed), burning sprints at the normal hunger cost;
+the 2.6 table, the hot and burning effect descriptions and `[temperature.effects] slowness` comment follow. Headless
+CSW-H60 added, CSW-H57 and the centipede check updated; live CSW-25, -26, -27, -235 updated, CSW-244 added (user check). Effect icon variants not
+made: no badge-free base or separate badge in the owner's art (CS-218 open). Creative Elements installed (restart).

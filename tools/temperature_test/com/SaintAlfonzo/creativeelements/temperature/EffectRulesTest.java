@@ -6,7 +6,7 @@ import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
 
 /**
  * Headless checks of the phase 3 rules (plan_cold_sweat.md 2.6, 2.13, EX-9, EX-16, CS-33; rows temperature #6, #27,
- * #33, #52; CSW-H26 level effect swaps, CS-106) against the shipped defaults (EffectParams.DEFAULTS = the config defaults). Run by tools/test_temperature.sh.
+ * #33, #52; CSW-H26 level effect swaps, CS-106; CSW-H60 no heat slowness, burning sprints, CS-217) against the shipped defaults (EffectParams.DEFAULTS = the config defaults). Run by tools/test_temperature.sh.
  */
 public final class EffectRulesTest {
 
@@ -44,7 +44,18 @@ public final class EffectRulesTest {
 		eq("warm no sway", false, EffectRules.has(Level.WARM, Feature.VIEW_SWAY));
 		eq("hot no cold feature", false, EffectRules.has(Level.HOT, Feature.SLOW_ATTACK));
 		eq("no sprint freezing", true, EffectRules.noSprint(Level.FREEZING));
-		eq("no sprint burning", true, EffectRules.noSprint(Level.BURNING));
+		// CSW-H60 (CS-217, row temperature #103): burning may sprint at the normal cost; no heat level slows
+		eq("burning may sprint (CS-217)", false, EffectRules.noSprint(Level.BURNING));
+		eq("no slowness warm (CS-217)", false, EffectRules.slowness(Level.WARM));
+		eq("no slowness hot (CS-217)", false, EffectRules.slowness(Level.HOT));
+		eq("no slowness burning (CS-217)", false, EffectRules.slowness(Level.BURNING));
+		eq("slowness cold", true, EffectRules.slowness(Level.COLD));
+		eq("slowness freezing", true, EffectRules.slowness(Level.FREEZING));
+		eq("costly sprint warm", true, EffectRules.costlySprint(Level.WARM, false));
+		eq("costly sprint hot", true, EffectRules.costlySprint(Level.HOT, false));
+		eq("burning sprints at the normal cost (CS-217)", false, EffectRules.costlySprint(Level.BURNING, false));
+		eq("burning keeps the jump cost", true, EffectRules.has(Level.BURNING, Feature.COSTLY_SPRINT));
+		eq("no costly sprint comfortable", false, EffectRules.costlySprint(Level.COMFORTABLE, false));
 		eq("sprint cold", false, EffectRules.noSprint(Level.COLD));
 		eq("mining fatigue cold", true, EffectRules.miningFatigue(Level.COLD));
 		eq("mining fatigue hot", true, EffectRules.miningFatigue(Level.HOT));

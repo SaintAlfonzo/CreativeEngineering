@@ -366,7 +366,8 @@ public final class MobRules {
 	 * II and Weakness I; no frost damage; warm, hot and burning the player level effect, heat damage at burning (CS-212,
 	 * a short band near the top of their scale). The cave centipede (depth-acclimated, CS-144)
 	 * keeps the 2.8 table at its plain level: chilly Slowness I and Weakness I, cold Slowness III and Weakness II,
-	 * freezing barely move or bite, burning Slowness I.
+	 * freezing barely move or bite; no slowness on the hot side (CS-217: its burning Slowness I is dropped). The level
+	 * effect brings no slowness at any heat level either (CS-217).
 	 */
 	private static void bug(Outcome o, Profile pr, Level l, boolean pet, MobParams mp) {
 		if (!pr.depthAcclimated) {
@@ -395,7 +396,6 @@ public final class MobRules {
 				o.slow(4);
 				o.weak(3);
 			}
-			case BURNING -> o.slow(0);
 			default -> {}
 		}
 	}

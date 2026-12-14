@@ -48,6 +48,7 @@ public final class LevelEffect extends MobEffect {
 		EffectParams e = ElementsConfig.TEMPERATURE.effects.params();
 		// spicy food cancels the heat penalties (2.13, row temperature #19); FoodTemp's Spicy calls refresh when it changes
 		boolean spicy = FoodTemp.spicy(entity);
+		// cold and freezing only: the heat levels never slow (CS-217)
 		if (EffectRules.slowness(level, spicy) && e.slowness > 0) {
 			add(map, Attributes.MOVEMENT_SPEED, SLOW, "temperature slowness", -e.slowness);
 		}

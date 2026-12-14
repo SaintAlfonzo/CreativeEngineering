@@ -29,7 +29,21 @@ CS-206 to CS-213 answered 2026-12-13: rulings in plan section 11.18.
 
 ## Open (orchestration 2026-12-13, lane A eighth agent; built with the safe default)
 
-CS-214 to CS-216 answered 2026-12-13: rulings in plan section 11.19.
+CS-214 to CS-216 answered 2026-12-13: rulings in plan section 11.19. CS-217 answered 2026-12-13: ruling in plan
+section 11.20.
+
+## Open (orchestration 2026-12-13, lane A tenth agent; nothing changed)
+
+- Open item CS-218, effect icon variants (`temperature #26`, plan 11.20): the variants asked (freezing and burning at 18
+  px without the heart badge, and with the badge scaled on its own then combined) need a badge-free icon and a
+  separate badge. The repo holds neither: `cold_sweat/final/level_freezing.png` and `level_burning.png` have the badge
+  drawn in (built 2026-12-05 in a scratchpad that was not kept), and the preview sheets (`extreme_overlays.png`
+  "current", `levels_picked.png`) are scaled previews, not sources. Options: a) rebuild both pieces from the 2026-12-05
+  recipe in the `sources.csv` rows (vanilla round frame `scale_tex.py --crop 52,128,26,26`, `palette_swap.py` with the
+  lapis lazuli and red nether bricks palettes, the snowflake or flame by `combine_tex.py`, outline as recorded; the
+  badge from vanilla `gui/icons.png`'s frozen heart, for burning palette swapped with the lava still frame), check the
+  rebuilt badged icon matches `final/` pixel for pixel, then make the variants; b) the owner supplies the badge-free
+  icons and badges; c) keep the shipped icons, no variants. Safe default: c) (nothing changed).
 
 - Open item CS-217, burning slows (`temperature #103`, CS-212; plan 11.19): the burning level effect does slow, through
   the hot side's attribute, not the vanilla Slowness effect. Burning (`EffectRules` features from warm, hot and

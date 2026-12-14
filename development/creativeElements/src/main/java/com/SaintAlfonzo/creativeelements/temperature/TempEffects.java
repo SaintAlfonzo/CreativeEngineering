@@ -126,7 +126,7 @@ public final class TempEffects {
 		return ElementsConfig.TEMPERATURE.effects.effects.get() && WorldTemperature.enabled();
 	}
 
-	/** No sprinting at freezing and burning (mixin NoSprintMixin on LivingEntity.setSprinting, both sides). */
+	/** No sprinting at freezing (burning may sprint, CS-217; mixin NoSprintMixin on LivingEntity.setSprinting, both sides). */
 	public static boolean noSprint(LivingEntity entity) {
 		Level level = activeLevel(entity);
 		return level != Level.COMFORTABLE && EffectRules.noSprint(level, FoodTemp.spicy(entity));
@@ -366,7 +366,9 @@ public final class TempEffects {
 			entity.setDeltaMovement(v.x, v.y * e.jumpFactor, v.z);
 		}
 		if (feature(entity, Feature.COSTLY_SPRINT) && entity instanceof Player player && !player.level.isClientSide) {
-			player.causeFoodExhaustion((float) ((player.isSprinting() ? 0.2 : 0.05) * e.sprintJumpExtra));
+			// a sprint jump's own cost only where sprinting is costly (warm, hot; CS-217)
+			boolean sprintCost = player.isSprinting() && EffectRules.costlySprint(level, FoodTemp.spicy(entity));
+			player.causeFoodExhaustion((float) ((sprintCost ? 0.2 : 0.05) * e.sprintJumpExtra));
 		}
 	}
 
@@ -379,12 +381,12 @@ public final class TempEffects {
 		if (every > 0 && entity.tickCount % every == 0) event.setDuration(event.getDuration() + 1);
 	}
 
-	/** Costly sprinting at warm: the sprint's food exhaustion (0.1 a block) plus sprintJumpExtra of it. */
+	/** Costly sprinting at warm and hot (not burning, CS-217): the sprint's food exhaustion (0.1 a block) plus sprintJumpExtra of it. */
 	private static void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		if (event.phase != TickEvent.Phase.END || event.player.level.isClientSide) return;
 		Player player = event.player;
 		if (!player.isSprinting() || player.isPassenger()) return;
-		if (!feature(player, Feature.COSTLY_SPRINT)) return;
+		if (!EffectRules.costlySprint(activeLevel(player), FoodTemp.spicy(player))) return;
 		double dx = player.getX() - player.xo, dz = player.getZ() - player.zo;
 		double dist = Math.sqrt(dx * dx + dz * dz);
 		if (dist > 0 && dist < 2) player.causeFoodExhaustion((float) (0.1 * dist * params().sprintJumpExtra));

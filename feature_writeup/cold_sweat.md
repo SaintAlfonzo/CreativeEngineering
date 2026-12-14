@@ -424,12 +424,14 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   snow speeds it x1.5; die -> body back to 50. Cold Sweat's thermometer shows the pack's world value in Celsius.
 - [ ] **CSW-25 Level effects:** `/effect give @s creativeelements:<level>` for each of the six (survival) -> the effect's
   inventory hover lists what it does (JEED); cold: slower attacks (attack cooldown), lower jumps (still clears a
-  block), slower mining; hot: weaker hits; chilly: bow draws slower; freezing and burning: sprint key does nothing;
+  block), slower mining; hot: weaker hits; chilly: bow draws slower; freezing: sprint key does nothing; burning:
+  sprinting works (CS-217); warm, hot and burning: no slowdown (F3 or a speed readout never below comfortable's speed);
   milk does not clear it; in creative the body effect is removed within a second.
-- [ ] **CSW-26 Trade-off:** F3 or a speed readout at warm, hot, burning -> faster (burning about Speed III); take a fixed
+- [ ] **CSW-26 Trade-off:** F3 or a speed readout at warm, hot, burning -> faster (5%, 10%, burning about Speed III with
+  no 15% slowness under it, CS-217); take a fixed
   hit (a zombie) at chilly, cold, freezing -> 5%, 10%, 60% less; frost damage itself not reduced.
 - [ ] **CSW-27 Hunger:** chilly or warm for 2 minutes -> hunger falls faster than comfortable; warm sprint-jumping costs
-  more than at comfortable.
+  more than at comfortable; burning sprinting costs the comfortable sprint hunger (jumping still 50% more, CS-217).
 - [ ] **CSW-28 Peaceful and easy:** freezing on peaceful -> no damage; on easy -> damage stops at half a heart; hard ->
   can die.
 - [ ] **CSW-29 Grace:** a new player in a fresh world -> one chat message about the grace hour; freezing does no damage
@@ -794,9 +796,10 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   (comfortable, below comfortable's middle on `/elementstemp`) -> after 15 s Slowness I only; in a snowy plains at
   night (cold) -> Slowness II and Weakness I, no damage, no breath puffs; in a desert at noon (hot, about 82) -> the
   warm level effect at most, no damage, no sweat; beside lava or a campfire where `/elementstemp` reads 95 to 97 -> the
-  hot level effect, from 98 -> the burning level effect and heat damage. With `/gamerule doMobSpawning true` in a
+  hot level effect, from 98 -> the burning level effect and heat damage, never slower than at comfortable (CS-217). With `/gamerule doMobSpawning true` in a
   snowy taiga at night, no spider or other warm bug spawns naturally where the bug would read under chilly's middle
-  (32.5; spawn eggs still work). A cave centipede (`/summon alexsmobs:centipede_head`) deep underground -> no Slowness;
+  (32.5; spawn eggs still work). A cave centipede (`/summon alexsmobs:centipede_head`) deep underground -> no Slowness,
+  and none beside lava either (CS-217);
   `/data get entity @e[type=alexsmobs:centipede_head,limit=1] ForgeData` shows a `creativeelements:acclimation` value.
   Headless CSW-H57. (`temperature #103`, CS-144, CS-185, CS-202, CS-212)
 - [ ] **CSW-236 Sun hats and magic robes:** hover Simple Hats' sombrero, cowboy hat, palm tree hat, farmer brim, Hearth
@@ -831,6 +834,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   Enough Effect Descriptions with the 18 px icons scaled from the final level icons (preview
   [effect_icons_preview.png](cold_sweat/effect_icons_preview.png)); the inventory and HUD effect lists show none of
   them. (`temperature #26`)
+- [ ] **CSW-244 Hot and burning descriptions (client, plan 11.20; user check):** JEI pages of Hot and Burning (Just
+  Enough Effect Descriptions) mention no Slowness; Burning says sprinting is allowed at the normal hunger cost and no
+  longer says "No sprinting"; Hot no longer says "No sleeping". (`temperature #103`, CS-217)
 - [ ] **CSW-239 Client draws what the server decides (client and dedicated server, CS-197):** on the dedicated server set
   `[temperature.precipitation] snowLineTemperate = 100` (client file unchanged), restart the server, join, fly over a
   plains in Mid Summer rain -> snow drawn from y100 up and rain below, matching where snow layers form; `/reload`-free:
@@ -916,3 +922,6 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   `terralith:rocky_mountains` declares snow through a Creative Worldgen biome modifier; rare ice in worldgen only
   (`mod-integration #162`, CS-216); the six 18 px level effect icons scaled from the final level icons. CSW-238, -240
   updated; CSW-241, CSW-242 added; headless CSW-H58 updated, CSW-H59 added; user check CSW-243.
+- 2026-12-13: orchestration lane A tenth agent (plan 11.20): no heat level slows (the 15% hot-side slowness is gone, the
+  cave centipede's burning Slowness I too) and burning may sprint at the normal hunger cost (`#103`, CS-217). CSW-25,
+  -26, -27, -235 updated; CSW-244 added (user check); headless CSW-H60 added, CSW-H57 and the centipede check updated.
