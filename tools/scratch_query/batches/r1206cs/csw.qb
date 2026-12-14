@@ -298,6 +298,7 @@ waitlog \[cdevreload\] elements: 30
 > setblock 16360 63 16007 minecraft:red_bed[facing=north,part=foot]
 > setblock 16360 63 16006 minecraft:red_bed[facing=north,part=head]
 > pbot spawn c11 16358.5 63 16007.5 minecraft:overworld survival
+> tag c11 add ce_temp_on
 sleep 4
 > clear c11
 > cdevtest tickwarp 800
@@ -341,7 +342,9 @@ capture IR ingredient=cold_sweat:soul_sprout output="minecraft:potion ([^"\s]+)"
 > fill 16420 -60 16004 16420 -59 16004 minecraft:powder_snow
 > fill 16424 -60 16004 16424 -59 16004 minecraft:powder_snow
 > pbot spawn c13 16420.5 -60 16004.5 minecraft:overworld survival
+> tag c13 add ce_temp_on
 > pbot spawn c13b 16424.5 -60 16004.5 minecraft:overworld survival
+> tag c13b add ce_temp_on
 sleep 4
 > clear c13
 > clear c13b
@@ -420,6 +423,7 @@ expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5104 on attribute .* fo
 expect "forge:id": "creativeelements:cold"
 reject "forge:id": "creativeelements:cold"[^}]*milk_bucket
 > pbot spawn c25 16806.5 -60 16010.5 minecraft:overworld survival
+> tag c25 add ce_temp_on
 sleep 4
 > clear c25
 > effect clear c25
@@ -472,6 +476,7 @@ expect for entity c26bu is 0\.6
 > effect give @e[tag=c26o,limit=1] creativeelements:cold 600 0
 > effect give @e[tag=c26f,limit=1] creativeelements:freezing 600 0
 > pbot spawn c26 16836.5 -60 16012.5 minecraft:overworld survival
+> tag c26 add ce_temp_on
 sleep 4
 > clear c26
 > effect clear c26
@@ -518,6 +523,7 @@ waitlog \[cdevreload\] elements: 30
 > fill 16866 62 16002 16876 62 16012 minecraft:stone
 > fill 16866 63 16002 16876 70 16012 minecraft:air
 > pbot spawn c27 16871.5 63 16007.5 minecraft:overworld survival
+> tag c27 add ce_temp_on
 sleep 4
 > clear c27
 > effect clear c27
@@ -555,12 +561,19 @@ pace 0.5
 > setblock 17449 -60 16003 minecraft:powder_snow
 > fill 17452 -60 16003 17452 -59 16003 minecraft:powder_snow
 > pbot spawn c45a 17442.5 -60 16003.5 minecraft:overworld survival
+> tag c45a add ce_temp_on
 > pbot spawn c45b 17444.5 -60 16003.5 minecraft:overworld survival
+> tag c45b add ce_temp_on
 > pbot spawn c45c 17446.5 -60 16003.5 minecraft:overworld survival
+> tag c45c add ce_temp_on
 > pbot spawn c45d 17443.5 -60 16008.5 minecraft:overworld survival
+> tag c45d add ce_temp_on
 > pbot spawn c45e 17445.5 -60 16008.5 minecraft:overworld survival
+> tag c45e add ce_temp_on
 > pbot spawn c45f 17449.5 -60 16003.5 minecraft:overworld survival
+> tag c45f add ce_temp_on
 > pbot spawn c45g 17452.5 -60 16003.5 minecraft:overworld survival
+> tag c45g add ce_temp_on
 sleep 5
 > clear @a[name=c45a]
 > clear @a[name=c45b]
@@ -707,8 +720,11 @@ pace 0.5
 > fill 17568 63 16000 17583 70 16015 minecraft:air
 > setblock 17570 62 16002 minecraft:lava
 > pbot spawn c49 17570.5 63 16005.5 minecraft:overworld survival
+> tag c49 add ce_temp_on
 > pbot spawn c49b 17575.5 63 16005.5 minecraft:overworld survival
+> tag c49b add ce_temp_on
 > pbot spawn c49c 17580.5 63 16005.5 minecraft:overworld survival
+> tag c49c add ce_temp_on
 sleep 4
 > clear c49
 > clear c49b
@@ -849,8 +865,11 @@ pace 0.5
 > fill 17312 62 16000 17327 62 16015 minecraft:stone
 > fill 17312 63 16000 17327 70 16015 minecraft:air
 > pbot spawn c41 17314.5 63 16004.5 minecraft:overworld survival
+> tag c41 add ce_temp_on
 > pbot spawn c41b 17318.5 63 16004.5 minecraft:overworld survival
+> tag c41b add ce_temp_on
 > pbot spawn c41c 17322.5 63 16004.5 minecraft:overworld survival
+> tag c41c add ce_temp_on
 sleep 4
 > clear c41
 > clear c41b
@@ -913,6 +932,7 @@ capture FC verb=tag kind=item tag=creativeelements:food/cold n=[1-9]\d* ids=([^,
 > cdevtest tag item creativeelements:food/spicy
 capture FS verb=tag kind=item tag=creativeelements:food/spicy n=[1-9]\d* ids=([^,\s]+)
 > pbot spawn c42 17346.5 63 16004.5 minecraft:overworld survival
+> tag c42 add ce_temp_on
 sleep 4
 > clear c42
 > effect clear c42
@@ -931,7 +951,9 @@ sleep 2
 > season set MID_SUMMER
 > time set noon
 > pbot spawn c42b 17350.5 63 16004.5 minecraft:overworld survival
+> tag c42b add ce_temp_on
 > pbot spawn c42c 17354.5 63 16004.5 minecraft:overworld survival
+> tag c42c add ce_temp_on
 sleep 4
 > clear c42b
 > clear c42c
@@ -1027,7 +1049,9 @@ waitlog \[cdevreload\] elements: 30
 > setblock 16135 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
 > fill 16130 62 16012 16138 62 16014 minecraft:stone
 > pbot spawn c04 16132.5 63 16004.5 minecraft:overworld survival
+> tag c04 add ce_temp_on
 > pbot spawn c04b 16134.5 63 16013.5 minecraft:overworld survival
+> tag c04b add ce_temp_on
 sleep 4
 > clear c04
 > clear c04b
@@ -1078,6 +1102,7 @@ waitlog \[cdevreload\] elements: 30
 > setblock 17286 63 16006 cold_sweat:hearth_bottom[facing=north]
 > setblock 17287 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
 > pbot spawn c40 17284.5 63 16004.5 minecraft:overworld survival
+> tag c40 add ce_temp_on
 sleep 4
 > clear c40
 > effect clear c40
@@ -1101,6 +1126,7 @@ waitlog \[cdevreload\] elements: 30
 > setblock 17286 63 16006 cold_sweat:icebox[facing=north]
 > setblock 17287 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
 > pbot spawn c40b 17284.5 63 16004.5 minecraft:overworld survival
+> tag c40b add ce_temp_on
 sleep 4
 > clear c40b
 > cdevtest tickwarp 1500
@@ -1195,6 +1221,7 @@ pace 0.5
 > season set MID_WINTER
 > time set midnight
 > pbot spawn c29 {TX}.5 200 {TZ}.5 minecraft:overworld survival
+> tag c29 add ce_temp_on
 sleep 4
 > clear c29
 > effect clear c29
@@ -1214,6 +1241,7 @@ waitlog verb=tickwarp end=done ticks=4800 900
 > pbot remove c29
 sleep 2
 > pbot spawn c29 {TX}.5 200 {TZ}.5 minecraft:overworld survival
+> tag c29 add ce_temp_on
 sleep 4
 > data get entity c29 ForgeData.PlayerPersisted."creativeelements:temp_grace_left"
 expect c29 has the following entity data: 1b$
@@ -1360,6 +1388,7 @@ sleep 3
 > execute in minecraft:the_nether run fill 2 99 2 12 99 12 minecraft:stone
 > execute in minecraft:the_nether run fill 2 100 2 12 104 12 minecraft:air
 > pbot spawn c03 7.5 100 7.5 minecraft:the_nether survival
+> tag c03 add ce_temp_on
 sleep 4
 > clear c03
 > effect clear c03
@@ -1395,6 +1424,7 @@ sleep 3
 > cdevtest tag item creativeelements:food/spicy
 capture FS verb=tag kind=item tag=creativeelements:food/spicy n=[1-9]\d* ids=(?:\S*,)?(farmersrespite:blazing_chili)
 > pbot spawn c39 39.5 100 7.5 minecraft:the_nether survival
+> tag c39 add ce_temp_on
 sleep 4
 > clear c39
 > effect clear c39
@@ -1439,7 +1469,9 @@ sleep 3
 > execute in minecraft:the_nether run fill 66 99 2 76 99 12 minecraft:stone
 > execute in minecraft:the_nether run fill 66 100 2 76 104 12 minecraft:air
 > pbot spawn c38 68.5 100 7.5 minecraft:the_nether survival
+> tag c38 add ce_temp_on
 > pbot spawn c38b 74.5 100 7.5 minecraft:the_nether survival
+> tag c38b add ce_temp_on
 sleep 4
 > clear c38
 > clear c38b
@@ -1482,6 +1514,7 @@ sleep 3
 > cdevtest state 100 100 4 dim=minecraft:the_nether
 > cdevtest state 100 101 4 dim=minecraft:the_nether
 > pbot spawn c16 104.5 100 7.5 minecraft:the_nether survival
+> tag c16 add ce_temp_on
 sleep 4
 > clear c16
 > effect clear c16
@@ -1556,6 +1589,7 @@ pace 0.5
 > season set MID_WINTER
 > time set midnight
 > pbot spawn c02 {TX}.5 200 {TZ}.5 minecraft:overworld survival
+> tag c02 add ce_temp_on
 sleep 4
 > clear c02
 > effect clear c02
@@ -1606,6 +1640,7 @@ pace 0.5
 > season set MID_WINTER
 > time set midnight
 > pbot spawn c24 {TX}.5 200 {TZ}.5 minecraft:overworld survival
+> tag c24 add ce_temp_on
 sleep 4
 > clear c24
 > effect clear c24
@@ -1661,6 +1696,7 @@ pace 0.5
 > time set midnight
 > difficulty peaceful
 > pbot spawn c28 {TX}.5 200 {TZ}.5 minecraft:overworld survival
+> tag c28 add ce_temp_on
 sleep 4
 > clear c28
 > effect clear c28
@@ -1719,6 +1755,7 @@ sleep 5
 > fill {MC1-1} {MC2} {MC3-1} {MC1+1} {MC2+2} {MC3+1} minecraft:air
 > elementstemp {MC1} {MC2+1} {MC3}
 > pbot spawn c03b {MC1}.5 {MC2} {MC3}.5 minecraft:overworld survival
+> tag c03b add ce_temp_on
 sleep 4
 > clear c03b
 > effect clear c03b
@@ -2285,10 +2322,15 @@ sleep 3
 > fill {SP1-6} 120 {SP3-6} {SP1+6} 120 {SP3+6} minecraft:stone
 > fill {SP1-6} 121 {SP3-6} {SP1+6} 125 {SP3+6} minecraft:air
 > pbot spawn c36n {TX-4}.5 121 {TZ}.5 minecraft:overworld survival
+> tag c36n add ce_temp_on
 > pbot spawn c36i {TX-2}.5 121 {TZ}.5 minecraft:overworld survival
+> tag c36i add ce_temp_on
 > pbot spawn c36h {TX}.5 121 {TZ}.5 minecraft:overworld survival
+> tag c36h add ce_temp_on
 > pbot spawn c36l {TX+2}.5 121 {TZ}.5 minecraft:overworld survival
+> tag c36l add ce_temp_on
 > pbot spawn c36f {TX+4}.5 121 {TZ}.5 minecraft:overworld survival
+> tag c36f add ce_temp_on
 sleep 4
 > clear c36n
 > clear c36i
@@ -2370,6 +2412,7 @@ sleep 3
 > fill {SP1-3} 120 {SP3-3} {SP1+3} 120 {SP3+3} minecraft:stone
 > fill {SP1-3} 121 {SP3-3} {SP1+3} 124 {SP3+3} minecraft:air
 > pbot spawn c43 {TX}.5 121 {TZ}.5 minecraft:overworld survival
+> tag c43 add ce_temp_on
 sleep 4
 > clear c43
 > pbot inv c43 set 9 cold_sweat:thermometer 1
@@ -2891,14 +2934,15 @@ look CSW-57: first entities line set: a stray and a Frostbitten (the zombie conv
 > forceload remove {DE1-6} {DE3-6} {DE1+6} {DE3+6}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-58 | Nether mobs in the cold: blaze very slow and weak and hurt; piglin very slow and weak; both fine in the Nether
+## CSW-58 | Nether mobs in the cold: blaze and piglin carry the player level effect (freezing) and the blaze is hurt; no Slowness or Weakness; no cold effect in the Nether
 @family server/nether/worldgen
 @group B fresh normal world (snowy plains)
 @commands snowy plains target, mid winter midnight; a blaze and a zombification-immune piglin on a pad at y 140 (movement speed 0, NoGravity blaze); tickwarp 60 ActiveEffects; tickwarp 60 blaze Health (a freezing blaze takes 4 every 50 ticks, EX-10 fire family 2x hard and 2x often, so it is dead by about 250 ticks: temperature #45); the same two in a Nether room at 0 100 0, ActiveEffects. Flesh mob (Creative Flesh): not driven
-@pass snow: blaze and piglin have `minecraft:slowness` and `minecraft:weakness`; blaze Health below 20; Nether: no slowness on either
-@fails MobRules nether kinds (fire and heat families), mob_temperature.csv
+@pass CS-211 (plan_cold_sweat.md 11.18; MobRules.family): flesh and heat mobs get the player level effects at their scale level. Snow: blaze and piglin each carry `creativeelements:cold` or `creativeelements:freezing` and neither has `minecraft:slowness` or `minecraft:weakness` (the older plain effects); blaze Health below 20 (frost damage at freezing); Nether room: neither carries a cold-side level effect (chilly, cold, freezing)
+@fails MobRules.family (heat family scale, the player level effect for mobs, temperature #76, #78), mob_temperature.csv; Slowness or Weakness back: the pre-CS-211 mob effects
 @target minecraft:snowy_plains biome
 @from CSW-58
+@reviewed 2026-12-14
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -2919,18 +2963,20 @@ sleep 3
 > pbot spawn c58 {TX}.5 141 {TZ+4}.5 minecraft:overworld creative
 > cdevtest tickwarp 60
 waitlog verb=tickwarp end=done ticks=60 120
+> say C58 snow
 > data get entity @e[tag=c58b,limit=1] ActiveEffects
 > data get entity @e[tag=c58p,limit=1] ActiveEffects
+> say C58 nether
 > data get entity @e[tag=c58nb,limit=1] ActiveEffects
 > data get entity @e[tag=c58np,limit=1] ActiveEffects
+> say C58 end
 > cdevtest tickwarp 60
 waitlog verb=tickwarp end=done ticks=60 120
 > data get entity @e[tag=c58b,limit=1] Health
-count (Blaze|Piglin) has the following entity data: \[.*"forge:id": "minecraft:slowness" >= 2
-count (Blaze|Piglin) has the following entity data: \[.*"forge:id": "minecraft:weakness" >= 2
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rindex('C58 snow'):]; s,n=L.split('C58 nether')[0], L.split('C58 nether')[1].split('C58 end')[0]; ls=[l for l in s.split(chr(10)) if re.search(r'(Blaze|Piglin) has the following entity data|Found no elements', l)]; cold=sum(1 for l in ls if re.search(r'creativeelements:(cold|freezing)', l)); old=re.findall(r'minecraft:(slowness|weakness)', s+n); ncold=re.findall(r'creativeelements:(chilly|cold|freezing)', n); print('CSW-58 snow reads', len(ls), 'with cold/freezing', cold, '| slowness/weakness', old, '| Nether cold-side effects', ncold); sys.exit(0 if cold >= 2 and not old and not ncold else 1)"
 expect Blaze has the following entity data: (1?\d\.\d+|1?\d)f$
 reject Blaze has the following entity data: 20\.0f$
-look CSW-58: the two Nether reads (3rd and 4th ActiveEffects) have no slowness or weakness (or "Found no elements")
+look CSW-58: the shell line; the snow level is freezing for both if the body reached it in 60 ticks (cold is accepted on the way)
 > kill @e[tag=c58]
 > pbot remove c58
 > forceload remove {TX-6} {TZ-6} {TX+6} {TZ+6}
@@ -3239,7 +3285,7 @@ reject \[cdevtest\] .*(done=0|error=)
 @commands fill a waterskin, heat on a campfire and in a Boiler, cool in an Icebox, drink
 @pass body temperature moves the matching way; empty waterskin returned
 @fails Cold Sweat waterskin heating, WaterskinBridge
-@reviewed 2026-12-08
+@reviewed 2026-12-14
 @absent cold_sweat:boiler cold_sweat:icebox (registered after the last /dumpall: Cold Sweat came later; both are in the jar's blockstates)
 # 2026-12-08 steps written: a filled skin's heat is its Temperature tag (CSW-41); Boiler and Icebox menus are slot 0
 # fuel, 1 to 9 skins (BoilerContainer); the campfire heats through Cold Sweat's campfire_cooking recipe (1200 ticks);
@@ -3255,7 +3301,9 @@ pace 0.5
 > fill 17760 63 16000 17775 70 16015 minecraft:air
 > setblock 17762 62 16002 minecraft:water
 > pbot spawn c14 17762.5 63 16004.5 minecraft:overworld survival
+> tag c14 add ce_temp_on
 > pbot spawn c14b 17772.5 63 16012.5 minecraft:overworld survival
+> tag c14b add ce_temp_on
 sleep 4
 > clear c14
 > clear c14b
@@ -3323,7 +3371,7 @@ reject \[cdevtest\] .*(done=0|error=)
 @commands temperate list X=80 (mid summer noon, clear: World 80.0 hot at y64); bots c37n bare, c37f full netherite, c37h netherite helmet and chestplate only (slotShares 0.25 each); target_temperature after 3 s; climate list restored. Cosmetic half (iron worn, leather in the Cosmetic Armor Reworked slots -> leather counts): not driven, no verb fills a cosmetic slot
 @pass World 80.0 hot; bare target 80 (within 0.5); full set pulls about 30 toward 50 (target about 50); the 2-piece pull (bare - c37h) is half the full pull (bare - c37f) within 0.5 (target about 65). Cosmetic half: needs a server verb (CosArmorAPI.getCAStacks(uuid).setStackInSlot, e.g. a `pbot cosmetic NAME SLOT ITEM`) or a client row that fills the slots in the Cosmetic Armor screen
 @fails ClothingRules.armor netherite branch (pull by share x netheriteLevels x 15 toward comfortable's middle), ClothingRules.share and [temperature.clothing] slotShares; cosmetic half: Clothing.worn / Clothing.cosmetic (CS-61)
-@reviewed 2026-12-13
+@reviewed 2026-12-14
 # 2026-12-13 steps written for the partial-set half (cold_sweat.md CSW-37: the cosmetic slot overrides the real slot,
 # so iron worn plus leather cosmetic -> leather counts; the old draft title said iron). World set by the climate list
 # as SQ-CSW-212 (r1212L/CS.qb) in place of a desert, so the row stays group A
@@ -3340,8 +3388,11 @@ waitlog \[cdevreload\] elements: 30
 > fill 17184 62 16000 17199 62 16015 minecraft:stone
 > fill 17184 63 16000 17199 70 16015 minecraft:air
 > pbot spawn c37n 17187.5 63 16007.5 minecraft:overworld survival
+> tag c37n add ce_temp_on
 > pbot spawn c37f 17191.5 63 16007.5 minecraft:overworld survival
+> tag c37f add ce_temp_on
 > pbot spawn c37h 17195.5 63 16007.5 minecraft:overworld survival
+> tag c37h add ce_temp_on
 sleep 4
 > clear c37n
 > clear c37f
@@ -3410,7 +3461,7 @@ reject \[cdevtest\] .*(done=0|error=)
 @commands temperate list X = 8, 20, 32.5 in turn (mid summer noon, clear: World X at y64; `cdevreload elements` after each); bots c219n bare, c219i full iron, c219c full iron plus the Thermometer in the Curios charm slot (`curios replace charm 0 c219c with cold_sweat:thermometer`, listed as an insulating curio by this section's prep); target_temperature of each after 3 s; climate list restored
 @pass World 8.0 freezing, 20.0 cold, 32.5 chilly; bare target = World (8, 20, 32.5); iron 8, 10, 17.5; iron plus curio = iron at each value (all within 0.5)
 @fails ClothingRules.armor metal branch (metalFloor = max(edges[0], metalColdFloor) = 10, metalLevels 1 = 15 points; CS-166), Clothing.insulation (curio points never added, CS-167), config [temperature.clothing] metalColdFloor
-@reviewed 2026-12-13
+@reviewed 2026-12-14
 # 2026-12-13 written from cold_sweat.md CSW-219; climate list edit as SQ-CSW-212 (r1212L/CS.qb); Curios reply
 # "Replaced slot <slot> for <player> with [Item]" from CQ-CMP-18 capture logs
 pace 0.5
@@ -3423,8 +3474,11 @@ pace 0.5
 > fill 23008 62 16000 23023 62 16015 minecraft:stone
 > fill 23008 63 16000 23023 70 16015 minecraft:air
 > pbot spawn c219n 23011.5 63 16007.5 minecraft:overworld survival
+> tag c219n add ce_temp_on
 > pbot spawn c219i 23015.5 63 16007.5 minecraft:overworld survival
+> tag c219i add ce_temp_on
 > pbot spawn c219c 23019.5 63 16007.5 minecraft:overworld survival
+> tag c219c add ce_temp_on
 sleep 4
 > clear c219n
 > clear c219i
