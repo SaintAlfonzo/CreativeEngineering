@@ -193,6 +193,7 @@ waitlog \[cdevreload\] elements: 30
 > setblock 18088 63 17007 minecraft:red_bed[facing=north,part=foot]
 > setblock 18088 63 17006 minecraft:red_bed[facing=north,part=head]
 > pbot spawn c65 18084.5 63 17007.5 minecraft:overworld survival
+> tag c65 add ce_temp_on
 sleep 4
 > clear c65
 > effect clear c65
@@ -247,6 +248,7 @@ waitlog \[cdevreload\] elements: 30
 > setblock 18150 63 17006 cold_sweat:hearth_bottom[facing=north]
 > setblock 18151 63 17006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
 > pbot spawn c67 18148.5 63 17004.5 minecraft:overworld survival
+> tag c67 add ce_temp_on
 sleep 4
 > clear c67
 > effect clear c67
@@ -269,6 +271,7 @@ waitlog \[cdevreload\] elements: 30
 > setblock 18150 63 17006 cold_sweat:icebox[facing=north]
 > setblock 18151 63 17006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
 > pbot spawn c67b 18148.5 63 17004.5 minecraft:overworld survival
+> tag c67b add ce_temp_on
 sleep 4
 > clear c67b
 > effect clear c67b
@@ -311,6 +314,7 @@ waitlog \[cdevreload\] elements: 30
 > fill 18176 62 17000 18191 62 17015 minecraft:stone
 > fill 18176 63 17000 18191 70 17015 minecraft:air
 > pbot spawn c68 18178.5 63 17002.5 minecraft:overworld survival
+> tag c68 add ce_temp_on
 sleep 4
 > clear c68
 > effect clear c68
@@ -450,10 +454,15 @@ waitlog \[cdevreload\] elements: 30
 > fill 18336 62 17000 18351 62 17015 minecraft:stone
 > fill 18336 63 17000 18351 70 17015 minecraft:air
 > pbot spawn c73a 18338.5 63 17002.5 minecraft:overworld survival
+> tag c73a add ce_temp_on
 > pbot spawn c73b 18341.5 63 17002.5 minecraft:overworld survival
+> tag c73b add ce_temp_on
 > pbot spawn c73c 18344.5 63 17002.5 minecraft:overworld survival
+> tag c73c add ce_temp_on
 > pbot spawn c73d 18338.5 63 17008.5 minecraft:overworld survival
+> tag c73d add ce_temp_on
 > pbot spawn c73e 18341.5 63 17008.5 minecraft:overworld survival
+> tag c73e add ce_temp_on
 sleep 4
 > clear c73a
 > clear c73b
@@ -529,6 +538,7 @@ waitlog \[cdevreload\] elements: 30
 > fill 18496 62 17000 18511 62 17015 minecraft:stone
 > fill 18496 63 17000 18511 70 17015 minecraft:air
 > pbot spawn c78 18498.5 63 17002.5 minecraft:overworld survival
+> tag c78 add ce_temp_on
 sleep 4
 > clear c78
 > effect clear c78
@@ -930,7 +940,9 @@ waitlog \[cdevreload\] elements: 30
 > setblock 18820 63 17004 cookingforblockheads:fridge[facing=south]
 > setblock 18820 64 17004 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"cold_sweat:filled_waterskin",Count:1b,tag:{Temperature:50.0d}}]}
 > pbot spawn c88 18820.5 63 17006.5 minecraft:overworld survival
+> tag c88 add ce_temp_on
 > pbot spawn c88b 18824.5 63 17006.5 minecraft:overworld survival
+> tag c88b add ce_temp_on
 sleep 4
 > clear c88
 > clear c88b

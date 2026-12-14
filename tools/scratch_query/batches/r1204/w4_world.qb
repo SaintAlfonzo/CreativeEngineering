@@ -272,10 +272,10 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-W4W-03 | Jungle, swamp, highlands: melons, vanilla, rice, bananas, tea, mint, orchids, no sugar cane, swamp ducks
 @group B
 @commands Chunky radius 200 in the scratch dimensions, offline block counts, `/cdevtest natspawn`
-@pass the crops and flowers of the writeup are there, the excluded ones are not; ducks or geese spawn in the swamp
+@pass the crops and flowers of the writeup are there (wild rice: CR-52 reads it in a mangrove swamp), the excluded ones are not; ducks or geese spawn in the swamp
 @fails wild_crops.json, wild_flowers.json or mob_spawns.json
 @jars creativedelight creativeworldgen
-@reviewed 2026-12-04
+@reviewed 2026-12-14
 @from CR-52 CR-55 FL-07 MS-21
 pace 0.5
 > chunky cancel
@@ -308,7 +308,7 @@ waitlog Saved the game 300
 shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/jungle"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:(melon|blue_orchid)|delightful:mini_melon|neapolitan:(vanilla_vine[a-z_]*|banana_stalk)|farmersdelight:wild_rice|fruitsdelight:(lemon|lychee|mango|peach|orange|kiwi)[a-z_]*|farmersrespite:wild_tea_bush|fruitsdelight:cranberry_bush)$' --box 1500 1300 1900 1700 --json w4_jungle.json | sed -n 1,2p
 shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('minecraft:melon')+n('delightful:mini_melon')>0); print('CR-52 jungle: melons or mini melons:', r); sys.exit(0 if r else 1)"
 shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('neapolitan:vanilla_vine.*')>0); print('CR-52 jungle: vanilla vines:', r); sys.exit(0 if r else 1)"
-shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersdelight:wild_rice')>0); print('CR-52 jungle: wild rice:', r); sys.exit(0 if r else 1)"
+# wild rice dropped 2026-12-14: rice needs 1-deep water, rare in the jungle sample; read in a mangrove swamp by CR-52 (r1213b/dated.qb); the swamp here is vanilla swamp (no rice rule)
 shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('neapolitan:banana_stalk')>0); print('CR-52 jungle: bananas:', r); sys.exit(0 if r else 1)"
 shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('fruitsdelight:(lychee|mango|peach|orange|kiwi).*')>0); print('CR-52 jungle: fruit trees:', r); sys.exit(0 if r else 1)"
 shell python3 -I -c "import json,re,sys; c=json.load(open('w4_jungle.json'))['by_id']; n=lambda r: sum(v for k,v in c.items() if re.fullmatch(r,k)); r=(n('farmersrespite:wild_tea_bush')>0); print('CR-55 jungle: tea:', r); sys.exit(0 if r else 1)"

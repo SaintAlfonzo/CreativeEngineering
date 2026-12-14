@@ -123,6 +123,7 @@ sleep 3
 > fill 16120 -61 16000 16135 -61 16015 minecraft:stone
 > fill 16120 -60 16000 16135 -54 16015 minecraft:air
 > pbot spawn fb3a 16124.5 -60 16008.5 minecraft:overworld survival
+> tag fb3a add ce_temp_on
 sleep 5
 > pbot vulnerable fb3a on
 > clear fb3a

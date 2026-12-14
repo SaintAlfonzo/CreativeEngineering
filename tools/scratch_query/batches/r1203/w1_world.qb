@@ -87,10 +87,10 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @feature creative_loot
 @group B
 @commands 1024 fresh chunks (4 forceload boxes); corpse entities counted, positions listed (corpses #2)
-@pass some corpses, at most about 1 per 32 chunks in caves (32); cave ones at y 48 or below, most below 16; no feature error
+@pass some corpses; counted apart by loot table: cave corpses (creativeloot:corpse/cave) at most about 1 per 32 chunks (32, bound 48) and every one at y 48 or below, most below 16; ocean corpses (corpse/ocean) on the sea floor are listed, not bounded; no feature error
 @fails none: the biome modifier did not apply; far fewer than 32: the 3x3 floor check (`attempts`, `search`)
 @jars creativeloot
-@reviewed 2026-12-03
+@reviewed 2026-12-14
 @from SQ-LOOT-08 in r1201d/rows/LOOT.qb (draft)
 > forceload add 3072 3072 3327 3327
 sleep 150
@@ -100,11 +100,17 @@ sleep 150
 sleep 150
 > forceload add 3328 3328 3583 3583
 sleep 150
+# r1213b: the box is mostly deep ocean; ocean corpses (y -7 to 11 in r1212s) are counted apart by their loot table (ForgeData creativeloot:corpse_loot)
 > execute if entity @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512]
-> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512] run data get entity @s Pos
 expect Test passed, count: [1-9]
+> say LOOT08 cave
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512,nbt={ForgeData:{"creativeloot:corpse_loot":"creativeloot:corpse/cave"}}] run data get entity @s Pos
+> say LOOT08 ocean
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512,nbt={ForgeData:{"creativeloot:corpse_loot":"creativeloot:corpse/ocean"}}] run data get entity @s Pos
+> say LOOT08 end
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rindex('LOOT08 cave'):]; c,o=L.split('LOOT08 ocean')[0], L.split('LOOT08 ocean')[1].split('LOOT08 end')[0]; P=lambda s: [float(y) for y in re.findall(r'has the following entity data: \[-?[0-9.]+d, (-?[0-9.]+)d, -?[0-9.]+d\]', s)]; cy=P(c); oy=P(o); print('SQ-LOOT-08 cave corpses', len(cy), 'y', sorted(cy), '| ocean corpses', len(oy), 'y', sorted(oy)); sys.exit(0 if len(cy) <= 48 and all(y <= 48 for y in cy) else 1)"
 bootreject (ERROR|Exception).*AncientCorpseFeature
-look the count (about 32 x the share of chunks with a cave floor, plus ocean ones) and the y values
+look the shell line: cave count against about 32 x the share of chunks with a cave floor, most cave y below 16; ocean ones on the sea floor
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## SQ-LOOT-11 | Every ancient corpse holds an item; no ocean corpse floats
