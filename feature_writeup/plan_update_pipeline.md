@@ -218,6 +218,17 @@ instance's `instance.json`).
 
 | # | Item (owner's words) | Ruling | Date | Source |
 |---|---|---|---|---|
+| R1 | "the pack will be published on curseforge" | Distribution to players is a CurseForge pack | 2026-12-13 | chat 2026-12-13 |
+| R2 | "a script to pull the donor mods that 1.19.2 cant pack after the pack is installed" | Donors are fetched by script (later moved into the mods, R10) | 2026-12-13 | chat 2026-12-13 |
+| R3 | "resource packs to be included as well, no shaders" | Resource packs ship (the enabled ones: agent default, unconfirmed); no shader packs | 2026-12-13 | chat 2026-12-13 |
+| R4 | "only updated configs should be passed if the player is updating, all should be set on first install" | First install gets every config; an update copies only pack configs changed since the last applied version (whole file) | 2026-12-13 | chat 2026-12-13 |
+| R5 | "all donor jars should go through this download script, including the 1.19.2 jars ... only download the exact version used currently" | Every pinned donor jar goes through the fetch, exact sha1 only | 2026-12-13 | chat 2026-12-13 |
+| R6 | "put all donor jars into a single upstream folder at the instance root" | One `upstream/` folder (built 2026-12-13) | 2026-12-13 | chat 2026-12-13 |
+| R7 | "if they are identical im fine with them from modrinth" | Modrinth copies used where the sha1 matches | 2026-12-13 | chat 2026-12-13 |
+| R8 | "im most concerned about clients getting the updates they need, not so much about keeping the server up to date" | Client flow first; the server stays on `apply.sh` payloads | 2026-12-13 | chat 2026-12-13 |
+| R9 | D9 "rec" | The server sends its pack version on join; an older client is disconnected with a "close and update" screen | 2026-12-13 | chat 2026-12-13 |
+| R10 | D10 "rec" | Our mods fetch missing donor jars at game start; no player script | 2026-12-13 | chat 2026-12-13 |
+| R11 | "do ship large meals under the pack" | Large Meals ships with the pack; replaced the same day by bundling its art and data into the Creative Delight member (other session, commit 0d642f2ab) | 2026-12-13 | chat 2026-12-13 |
 
 ## Order
 
@@ -242,3 +253,4 @@ instance's `instance.json`).
 - 2026-12-13: R11 is replaced: Large Meals is bundled into its Creative Delight member (`creative-delight-members #8`) and is no
   longer a donor jar, so it is out of `donors.csv` and `UPSTREAM_DONORS`, and the earlier counts that name it are one
   fewer.
+- 2026-12-13: Owner rulings table filled (R1 to R11 were cited but never written: a table-format slip).
