@@ -189,6 +189,11 @@ instance's `instance.json`).
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
+| 1 | `releases #5` | agent | 2026-12-13 | offline only | none (single `upstream/` folder, donors.csv, build_deploy) |
+| 2 | `releases #5` | agent | no | not run | needs the code session free: donor fetch inside the shared `DonorJars.verifyOrFail` (every port fetches its own missing jars before failing; browser jars open their page, then the game stops with the list), R10 |
+| 3 | `releases #5` | agent | no | not run | pack version handshake and disconnect screen in Creative Common, R9; pack version source to pick (build_deploy writes it) |
+| 4 | `releases #5` | agent | no | not run | config rule R4 (early apply of changed pack configs) |
+| 5 | `releases #5` | agent / owner | no | not run | CurseForge export: own mods as projects, pack built in the CurseForge App, resource packs in, no shaders (R3) |
 
 ## Running changes
 
@@ -197,3 +202,4 @@ instance's `instance.json`).
 - 2026-12-13: donor fetch script built and tested headless (R2); R3, R4 recorded.
 - 2026-12-13 21:03: single `upstream/` folder built and installed (4 jars), build_deploy merged, old dev folders removed (R5, R6).
 - 2026-12-13: Vinery 1.3.10 source found (direct); client flow proposed (D9, D10); packwiz defined.
+- 2026-12-13: D9, D10 answered (R9, R10); build order written.
