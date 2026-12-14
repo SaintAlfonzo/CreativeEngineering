@@ -2,6 +2,7 @@ package com.sammy.minersdelight.upstream;
 
 import com.sammy.minersdelight.MinersDelightMod;
 import com.sammy.minersdelight.shared.DonorJars;
+import com.sammy.minersdelight.shared.DonorJars.Fetch;
 import com.sammy.minersdelight.shared.DonorJars.Jar;
 
 import java.util.Map;
@@ -15,11 +16,13 @@ import java.util.Map;
 public final class UpstreamJars {
 	public static final String FOLDER = "upstream";
 
-	public static final Jar MINERS_145 = new Jar("miners_delight-1.20.1-1.4.5-backport.jar", "638438679800711939e7a8029ae3d5340f8c17bd",
-			"https://cdn.modrinth.com/data/qMxbM4BQ/versions/p0INUam7/miners_delight-1.20.1-1.4.5-backport.jar (Modrinth, Miner's Delight 1.20.1-1.4.5-backport for Forge 1.20.1)");
+	public static final Jar MINERS_145 = new Jar("miners_delight-1.20.1-1.4.5-backport.jar", "638438679800711939e7a8029ae3d5340f8c17bd", Fetch.DIRECT,
+			"https://cdn.modrinth.com/data/qMxbM4BQ/versions/p0INUam7/miners_delight-1.20.1-1.4.5-backport.jar",
+			"Modrinth, Miner's Delight 1.20.1-1.4.5-backport for Forge 1.20.1");
 
-	public static final Jar MINERS_112 = new Jar("miners_delight-1.19.2-1.1.2.jar", "23701e0772676ff74c0290387c90fd9365987673",
-			"https://mediafilez.forgecdn.net/files/4738/272/miners_delight-1.19.2-1.1.2.jar (CurseForge, Miner's Delight 1.19.2-1.1.2 for Forge 1.19.2, project 689630 file 4738272)");
+	public static final Jar MINERS_112 = new Jar("miners_delight-1.19.2-1.1.2.jar", "23701e0772676ff74c0290387c90fd9365987673", Fetch.BROWSER,
+			"https://www.curseforge.com/minecraft/mc-mods/miners-delight/files/4738272",
+			"CurseForge, Miner's Delight 1.19.2-1.1.2 for Forge 1.19.2, project 689630 file 4738272");
 
 	private static Map<String, byte[]> miners145;
 

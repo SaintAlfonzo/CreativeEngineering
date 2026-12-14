@@ -3,6 +3,7 @@ package earth.terrarium.tempad.forge;
 
 import earth.terrarium.tempad.Tempad;
 import earth.terrarium.tempad.shared.DonorJars;
+import earth.terrarium.tempad.shared.DonorJars.Fetch;
 import earth.terrarium.tempad.shared.DonorJars.Jar;
 
 import java.util.Map;
@@ -16,7 +17,7 @@ import java.util.Map;
 public final class UpstreamJars {
     public static final String FOLDER = "upstream";
 
-    public static final Jar TEMPAD_304 = new Jar("tempad-1.21.1-3.0.4-all.jar", "7a4d6837c6f7a4c9a8f4e7054952df25c148033e", "https://cdn.modrinth.com/data/gKNwt7xu/versions/T26aJH7E/tempad-1.21.1-3.0.4-all.jar (Modrinth, Tempad 3.0.4 for NeoForge 1.21.1)");
+    public static final Jar TEMPAD_304 = new Jar("tempad-1.21.1-3.0.4-all.jar", "7a4d6837c6f7a4c9a8f4e7054952df25c148033e", Fetch.DIRECT, "https://cdn.modrinth.com/data/gKNwt7xu/versions/T26aJH7E/tempad-1.21.1-3.0.4-all.jar", "Modrinth, Tempad 3.0.4 for NeoForge 1.21.1");
 
     /** Olympus (MIT, Terrarium), the UI library upstream nests in its jar; its GUI art and lang are used by the screens. */
     public static final String OLYMPUS_NESTED = "META-INF/jarjar/olympus-neoforge-1.21-1.0.18.jar";

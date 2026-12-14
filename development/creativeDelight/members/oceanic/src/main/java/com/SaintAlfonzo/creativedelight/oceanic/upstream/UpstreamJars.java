@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativedelight.oceanic.upstream;
 
 import com.SaintAlfonzo.creativedelight.oceanic.OceanicDelightMod;
 import com.SaintAlfonzo.creativedelight.oceanic.shared.DonorJars;
+import com.SaintAlfonzo.creativedelight.oceanic.shared.DonorJars.Fetch;
 import com.SaintAlfonzo.creativedelight.oceanic.shared.DonorJars.Jar;
 
 import java.util.Map;
@@ -14,8 +15,9 @@ import java.util.Map;
 public final class UpstreamJars {
 	public static final String FOLDER = "upstream";
 
-	public static final Jar OCEANIC_101 = new Jar("oceanic_delight-1.0.1-forge-1.19.2.jar", "91fd8842a5bf9b55c2d9fb39f721129bc6cae1b5",
-			"https://cdn.modrinth.com/data/O1qboAbB/versions/9JkMCuAa/oceanic_delight-1.0.1-forge-1.19.2.jar (Modrinth, Oceanic Delight 1.0.1 for Forge 1.19.2)");
+	public static final Jar OCEANIC_101 = new Jar("oceanic_delight-1.0.1-forge-1.19.2.jar", "91fd8842a5bf9b55c2d9fb39f721129bc6cae1b5", Fetch.DIRECT,
+			"https://cdn.modrinth.com/data/O1qboAbB/versions/9JkMCuAa/oceanic_delight-1.0.1-forge-1.19.2.jar",
+			"Modrinth, Oceanic Delight 1.0.1 for Forge 1.19.2");
 
 	private static Map<String, byte[]> oceanic101;
 

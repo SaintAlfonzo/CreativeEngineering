@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativedelight.roll.upstream;
 
 import com.SaintAlfonzo.creativedelight.roll.RollDelightMod;
 import com.SaintAlfonzo.creativedelight.roll.shared.DonorJars;
+import com.SaintAlfonzo.creativedelight.roll.shared.DonorJars.Fetch;
 import com.SaintAlfonzo.creativedelight.roll.shared.DonorJars.Jar;
 
 import java.util.Map;
@@ -13,7 +14,8 @@ import java.util.Map;
 public final class UpstreamJars {
 	public static final String FOLDER = "upstream";
 
-	public static final Jar ROLL_131 = new Jar("roll_delight-1.3.1-forge-1.20.1.jar", "e23d48373f2a62c51533d15cd99eb24397f8d8d8",
+	public static final Jar ROLL_131 = new Jar("roll_delight-1.3.1-forge-1.20.1.jar", "e23d48373f2a62c51533d15cd99eb24397f8d8d8", Fetch.DIRECT,
+			"https://cdn.modrinth.com/data/LBa22RMa/versions/bnqSK2YY/%5B1.20.1%5D%20Roll%20Delight-1.3.1-forge-.jar",
 			"CurseForge, Roll Delight 1.3.1 for Forge 1.20.1 (file \"[1.20.1] Roll Delight-1.3.1-forge-.jar\", renamed)");
 
 	private static Map<String, byte[]> roll131;

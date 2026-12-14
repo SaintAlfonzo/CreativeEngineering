@@ -2,6 +2,7 @@
 // Fetches the donor jars listed in donors.csv into the game folder's upstream/ folder (one folder for all).
 // Run with Java 17, no build step:
 //   java DonorFetch.java [game folder] [--downloads DIR] [--no-browser]
+// donors.csv is generated from the UpstreamJars.java lines: tools/donor_jars_md.py --write-csv (never edit it by hand).
 // "direct" rows download by themselves. "browser" rows open the download page and wait for the file
 // to appear in the downloads folder. Every file is checked against its sha1 before it is used.
 
@@ -83,7 +84,7 @@ public class DonorFetch {
 		for (String line : lines.subList(1, lines.size())) {
 			if (line.isBlank()) continue;
 			String[] f = line.split(",", -1);
-			donors.add(new Donor(f[0], f[1], f[2], f[3]));  // f[4] old_folder: the per-donor folder before the merge
+			donors.add(new Donor(f[0], f[1], f[2], f[3]));  // f[4] needed_by: the jar a player installs that reads it
 		}
 		return donors;
 	}

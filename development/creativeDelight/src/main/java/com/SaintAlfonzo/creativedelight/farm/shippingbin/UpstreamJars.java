@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativedelight.farm.shippingbin;
 
 import com.SaintAlfonzo.creativedelight.CreativeDelight;
 import com.SaintAlfonzo.creativedelight.shared.DonorJars;
+import com.SaintAlfonzo.creativedelight.shared.DonorJars.Fetch;
 import com.SaintAlfonzo.creativedelight.shared.DonorJars.Jar;
 
 import java.util.HashMap;
@@ -17,7 +18,8 @@ import java.util.Map;
 public final class UpstreamJars {
 	public static final String FOLDER = "upstream";
 
-	public static final Jar FFB_26302 = new Jar("farmingforblockheads-neoforge-26.3-26.3.0.2.jar", "cb9f011d91847eb328752e36655ebfaf9af2fdc4",
+	public static final Jar FFB_26302 = new Jar("farmingforblockheads-neoforge-26.3-26.3.0.2.jar", "cb9f011d91847eb328752e36655ebfaf9af2fdc4", Fetch.DIRECT,
+			"https://cdn.modrinth.com/data/4WJZr8JU/versions/qiSkwHHx/farmingforblockheads-neoforge-26.3-26.3.0.2.jar",
 			"CurseForge or Modrinth, Farming for Blockheads 26.3.0.2 for NeoForge 26.3 (file farmingforblockheads-neoforge-26.3-26.3.0.2.jar)");
 
 	/** Donor paths the resource pack exposes (prefix match). Everything else in the jar stays unread. */

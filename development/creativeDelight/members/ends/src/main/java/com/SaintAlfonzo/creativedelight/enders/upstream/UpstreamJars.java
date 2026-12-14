@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativedelight.enders.upstream;
 
 import com.SaintAlfonzo.creativedelight.enders.EndersAdditionsMod;
 import com.SaintAlfonzo.creativedelight.enders.shared.DonorJars;
+import com.SaintAlfonzo.creativedelight.enders.shared.DonorJars.Fetch;
 import com.SaintAlfonzo.creativedelight.enders.shared.DonorJars.Jar;
 
 import java.util.Map;
@@ -15,8 +16,9 @@ import java.util.Map;
 public final class UpstreamJars {
     public static final String FOLDER = "upstream";
 
-    public static final Jar ENDERS_114 = new Jar("endersdelight-1.1.4.jar", "d1541d70c7dbae71c2a7e1693f512f2166908802",
-            "https://cdn.modrinth.com/data/2uEhdGKt/versions/Jaf9wxnO/endersdelight-1.1.4.jar (Modrinth, Ender's Delight 1.1.4 for Forge 1.20.1)");
+    public static final Jar ENDERS_114 = new Jar("endersdelight-1.1.4.jar", "d1541d70c7dbae71c2a7e1693f512f2166908802", Fetch.DIRECT,
+            "https://cdn.modrinth.com/data/2uEhdGKt/versions/Jaf9wxnO/endersdelight-1.1.4.jar",
+            "Modrinth, Ender's Delight 1.1.4 for Forge 1.20.1");
 
     private UpstreamJars() {
     }

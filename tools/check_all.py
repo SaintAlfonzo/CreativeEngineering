@@ -81,6 +81,8 @@ LINTS = {
 	'cf_flesh_loot': (['python3', 'tools/gen_cf_flesh_loot.py', '--check'],
 					  ['tools/gen_cf_flesh_loot.py', 'feature_writeup/flesh_that_hates/flesh_loot.csv',
 					   'development/creativeFlesh/src/main/resources/cfoverlay/flesh_that_hates/data/'], 1, False),
+	# donors.csv (the standalone fetch script's list) is generated from the UpstreamJars.java lines (plan_update_pipeline.md R10)
+	'donors_csv': (['python3', 'tools/donor_jars_md.py', '--check-csv'], ['development/', 'tools/donor_fetch/donors.csv'], 1, False),
 	'changelog_lint': (['python3', 'tools/changelog_lint.py'], ['kubejs/assets/creativecommon/changelog/',
 															   'tools/changelog_lint.py'], 1, False),
 	'texture_provenance': (['python3', 'tools/texture_provenance.py'], ['feature_writeup/texture_sources/',

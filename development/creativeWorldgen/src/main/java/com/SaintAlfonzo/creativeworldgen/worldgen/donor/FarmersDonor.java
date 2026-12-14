@@ -1,6 +1,7 @@
 package com.SaintAlfonzo.creativeworldgen.worldgen.donor;
 
 import com.SaintAlfonzo.creativeworldgen.shared.BuiltInPacks;
+import com.SaintAlfonzo.creativeworldgen.shared.DonorJars;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraftforge.event.AddPackFindersEvent;
@@ -12,10 +13,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
-import java.util.HexFormat;
 import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -27,7 +25,8 @@ import java.util.zip.ZipInputStream;
  * its worldgen data in memory into what 1.19.2 reads. The installed 1.0.0 jar stays the mod; this built-in data pack
  * sits above it and overrides the files both ship (the pools, structures, sets and templates) and adds the new ones.
  *
- * A missing or different jar adds nothing (one warning), so the pack still runs on the 1.0.0 data alone.
+ * A missing or different jar is downloaded first (DonorJars.fetchMissing); one that is still missing adds nothing (one
+ * warning), so the pack still runs on the 1.0.0 data alone.
  */
 public final class FarmersDonor {
 	private static final Logger LOG = LogManager.getLogger("creativeworldgen/farmers-donor");
@@ -59,16 +58,13 @@ public final class FarmersDonor {
 
 	private static Map<String, byte[]> build() {
 		Path jar = FMLPaths.GAMEDIR.get().resolve(FOLDER).resolve(FILE);
-		if (!Files.isRegularFile(jar)) {
-			LOG.warn("{} is missing: Farmer's Structures runs on its installed 1.0.0 data. Get {} and put it in '{}'.", jar, SOURCE, FOLDER);
+		// fetches a missing or wrong jar first (plan_update_pipeline.md R10); what is left is a warning, not a stop
+		String problems = DonorJars.fetchMissing(FOLDER, UpstreamJars.FARMERS_STRUCTURES);
+		if (!problems.isEmpty()) {
+			LOG.warn("Farmer's Structures runs on its installed 1.0.0 data, the donor jar is not usable:{}", problems);
 			return Map.of();
 		}
 		try {
-			String sha1 = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-1").digest(Files.readAllBytes(jar)));
-			if (!SHA1.equals(sha1)) {
-				LOG.warn("{} has sha1 {}, expected {}: not read. Get the exact file from {}.", jar, sha1, SHA1, SOURCE);
-				return Map.of();
-			}
 			Map<String, byte[]> source = new HashMap<>();
 			try (InputStream in = Files.newInputStream(jar); ZipInputStream zip = new ZipInputStream(in)) {
 				for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) {
@@ -78,7 +74,7 @@ public final class FarmersDonor {
 				}
 			}
 			return FarmersTranslator.translate(source);
-		} catch (IOException | NoSuchAlgorithmException | RuntimeException e) {
+		} catch (IOException | RuntimeException e) {
 			LOG.error("Could not translate {}: Farmer's Structures runs on its installed 1.0.0 data", jar, e);
 			return Map.of();
 		}
