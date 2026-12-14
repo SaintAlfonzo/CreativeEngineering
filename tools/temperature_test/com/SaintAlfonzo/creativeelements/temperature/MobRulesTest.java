@@ -70,6 +70,10 @@ public final class MobRulesTest {
 		eq("zombie at freezing -> -3 (no pull)", -3, MobRules.outside(zombie, Level.FREEZING, M));
 		near("animals drop time and height", 40, MobRules.reading(cow, 30, -15, 5, 50, false));
 		near("zombies feel every factor", 30, MobRules.reading(zombie, 30, -15, 5, 50, false));
+		// CSW-54: frozen peaks at night clamps the world to 0 (raw -25.9); animals drop time and height from the raw sum
+		near("animals at the clamped end: raw less time and height", 4.1, MobRules.reading(cow, 0, -25.9, -15, -15, 4.1, false));
+		eq("chicken there feels freezing", Level.FREEZING, TempScale.levelOf(MobRules.reading(cow, 0, -25.9, -15, -15, 4.1, false), P));
+		near("zombies keep the clamped total", 0, MobRules.reading(zombie, 0, -25.9, -15, -15, 4.1, false));
 		near("bugs ignore depth: surface base", 50, MobRules.reading(spider, 20, 0, 0, 50, true));
 		near("warm clothing helps on the cold side", 20 + 2 * M.gearPoints, MobRules.felt(30, 10, 2, M, P));
 		near("warm clothing never past comfortable's middle", 50, MobRules.felt(60, 15, 4, M, P));

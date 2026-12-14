@@ -12,7 +12,7 @@
 //     Creative Common's type creativeworldgen:tune_spawns (worldgen/SpawnTuning), which runs the rules in file order
 //     after every mod's modifiers (Forge phase AFTER_EVERYTHING). One modifier keeps the order deterministic;
 //   - disable_modifiers: the mods' own biome modifiers, each replaced by creativeworldgen:off.
-// Per spawn condition (conditions list: light_only, water_only; Creative Worldgen worldgen/SpawnConditions):
+// Per spawn condition (conditions list: light_only, water_only, no_sky_check; Creative Worldgen worldgen/SpawnConditions):
 //   - biome tag creativeworldgen:spawn_conditions/<id> when it names biomes (where/add/except, or 'rules': the
 //     biomes those rules match); none = everywhere;
 //   - written into the same modifier, which hands them to the spawn checks.
@@ -38,7 +38,7 @@
 	var TRAITS_PATH = 'kubejs/generation_scripts/worldgen/biome_traits.json'
 	var TAG_PREFIX = 'creativeworldgen:mob_spawns/'
 	var COND_PREFIX = 'creativeworldgen:spawn_conditions/'
-	var CONDITIONS = { light_only: true, water_only: true }
+	var CONDITIONS = { light_only: true, water_only: true, no_sky_check: true }
 	var MODIFIER_PATH = 'creativeworldgen:forge/biome_modifier/mob_spawns.json'
 	var TUNING_CLASS = 'com.SaintAlfonzo.creativeworldgen.worldgen.SpawnTuning'
 	var ACTIONS = { set: true, scale: true, remove: true }
@@ -193,7 +193,7 @@
 	function invalidCondition(c, seen, ruleIds) {
 		if (!c.id || !/^[a-z0-9_]+$/.test(String(c.id))) return 'id must be lowercase a-z 0-9 _'
 		if (seen[c.id]) return 'duplicate id'
-		if (!CONDITIONS[c.condition]) return 'condition must be light_only or water_only'
+		if (!CONDITIONS[c.condition]) return 'condition must be light_only, water_only or no_sky_check'
 		if (!Array.isArray(c.mobs) || !c.mobs.length) return 'mobs must be a list of entity ids'
 		for (var k = 0; k < c.mobs.length; k++) {
 			if (String(c.mobs[k]).indexOf(':') < 0) return 'mob ' + c.mobs[k] + ' is not an entity id'

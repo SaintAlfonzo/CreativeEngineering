@@ -35,6 +35,8 @@
     "  condition  light_only  the mob's spawn rule becomes 'light above 8' on any block its placement allows (no ground",
     "                         block requirement). Its own check (Alex's Mobs' 1-in-N roll) still runs.",
     "             water_only  only on the water surface (top block of the column is water). Its own rule still runs.",
+    "             no_sky_check  monsters only: the plain monster rule (dark enough, hostile difficulty) replaces the mob's",
+    "                         own rule, which drops its open-sky test (vanilla strays need open sky, so none spawn in caves).",
     "  mobs       entity ids. Ids of a mod that isn't loaded are left out.",
     "  where / add / except / rules   where it applies, as for rules; 'rules' = the biomes those rule ids match.",
     "             None of them = everywhere.",
@@ -372,6 +374,18 @@
     }
   ],
   "conditions": [
+    {
+      "id": "stray_caves",
+      "condition": "no_sky_check",
+      "mobs": [
+        "minecraft:stray"
+      ],
+      "rules": [
+        "stray_ice_caves"
+      ],
+      "label": "temperature #32",
+      "notes": "Vanilla strays spawn only under open sky, so the stray_ice_caves rule gave none in Terralith's ice caves (FBB-13: 0 of 109 cave spawns). Here the stray uses the plain monster rule."
+    },
     {
       "id": "flying_birds",
       "condition": "light_only",

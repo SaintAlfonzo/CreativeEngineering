@@ -47,7 +47,7 @@ OUT_MD = INSTANCE / 'feature_writeup/spawns_by_biome.md'
 TAG_PREFIX = 'creativeworldgen:mob_spawns/'
 ACTIONS = ('set', 'scale', 'remove')
 COND_PREFIX = 'creativeworldgen:spawn_conditions/'
-CONDITIONS = ('light_only', 'water_only')
+CONDITIONS = ('light_only', 'water_only', 'no_sky_check')
 CATEGORIES = ['monster', 'creature', 'ambient', 'axolotls', 'underground_water_creature', 'water_creature',
 			  'water_ambient', 'misc']
 CAT_LABEL = {'monster': 'Monsters', 'creature': 'Creatures', 'ambient': 'Ambient', 'axolotls': 'Axolotls',
@@ -423,7 +423,7 @@ def build_conditions(dump, cfg, traits, rows):
 		elif cid in seen:
 			err = 'duplicate id'
 		elif c.get('condition') not in CONDITIONS:
-			err = 'condition must be light_only or water_only'
+			err = 'condition must be light_only, water_only or no_sky_check'
 		elif not isinstance(mobs, list) or not mobs or any(':' not in str(m) for m in mobs):
 			err = 'mobs must be a list of entity ids'
 		else:

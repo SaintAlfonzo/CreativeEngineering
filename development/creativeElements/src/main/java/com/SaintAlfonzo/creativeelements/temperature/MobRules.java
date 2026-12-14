@@ -99,8 +99,16 @@ public final class MobRules {
 	 * from the depth curves (bugs then read the surface biome's {@code base}, but depth-acclimated ones the depth value).
 	 */
 	public static double reading(Profile pr, double total, double time, double height, double base, boolean depth) {
+		return reading(pr, total, total, time, height, base, depth);
+	}
+
+	/**
+	 * As above with the unclamped total: animals drop time and height from the raw sum, so a world clamped at the scale
+	 * end (frozen peaks at night: raw -26, total 0) does not read 30 points warmer for them (CSW-54).
+	 */
+	public static double reading(Profile pr, double total, double raw, double time, double height, double base, boolean depth) {
 		if (pr.kind == Kind.BUG && depth && !pr.depthAcclimated) return TempScale.clamp(base);
-		if (pr.noTimeOrHeight()) return TempScale.clamp(total - time - height);
+		if (pr.noTimeOrHeight()) return TempScale.clamp(raw - time - height);
 		return total;
 	}
 

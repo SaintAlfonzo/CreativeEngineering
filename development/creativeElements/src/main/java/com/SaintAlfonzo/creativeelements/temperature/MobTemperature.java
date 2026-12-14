@@ -99,7 +99,7 @@ public final class MobTemperature {
 
 	private static final class Cell {
 		long tick;
-		double total, time, height, base, water = Double.NaN;
+		double total, raw, time, height, base, water = Double.NaN;
 		boolean depth, sourced;
 	}
 
@@ -657,7 +657,7 @@ public final class MobTemperature {
 			// heated water (CS-163): the step value, not a blend with the surroundings
 			if (!Double.isNaN(hw)) return hw;
 		}
-		double t = MobRules.reading(pr, c.total, c.time, c.height, c.base, c.depth);
+		double t = MobRules.reading(pr, c.total, c.raw, c.time, c.height, c.base, c.depth);
 		if (inWater) t = HeatRules.inFluid(t, water, mob.isUnderWater() ? 1 : 0.5);
 		return t;
 	}
@@ -682,6 +682,8 @@ public final class MobTemperature {
 		TempCurves.Breakdown b = WorldTemperature.explain(level, pos).breakdown;
 		c.total = mp.sources ? BlockHeat.withSources(level, pos, b.total, false) : b.total;
 		c.sourced = Math.abs(c.total - b.total) >= 1;
+		// unclamped total plus the same source shift (CSW-54: animals in extreme cold read the clamped 0 plus time and height back)
+		c.raw = Double.isNaN(b.raw) ? c.total : b.raw + (c.total - b.total);
 		c.time = b.time;
 		c.height = b.height;
 		c.base = b.base;

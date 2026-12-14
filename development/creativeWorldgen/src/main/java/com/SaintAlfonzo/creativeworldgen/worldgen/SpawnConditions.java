@@ -11,8 +11,10 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -39,6 +41,9 @@ import java.util.Set;
  *       {@code checkSpawnRules} (Alex's Mobs' 1-in-N roll) still runs afterwards.</li>
  *   <li>{@code water_only}: the spawn position must be on the water surface: the top motion-blocking block of the
  *       column is water and the position is at or above it. The mob's own rule still runs too.</li>
+ *   <li>{@code no_sky_check}: the mob's spawn rule becomes the plain monster rule (dark enough, hostile difficulty;
+ *       {@code Monster.checkMonsterSpawnRules}) without its own open-sky test, so vanilla strays can spawn in cave
+ *       biomes (Terralith's ice caves, rule stray_ice_caves: FBB-13 found 0 strays in 109 cave spawns).</li>
  * </ul>
  * A condition without {@code biomes} applies everywhere; with them, only in those biomes.
  */
@@ -49,13 +54,13 @@ public final class SpawnConditions {
 	private SpawnConditions() {}
 
 	public enum Kind {
-		LIGHT_ONLY, WATER_ONLY;
+		LIGHT_ONLY, WATER_ONLY, NO_SKY_CHECK;
 
 		static final Codec<Kind> CODEC = Codec.STRING.comapFlatMap(s -> {
 			try {
 				return DataResult.success(Kind.valueOf(s.toUpperCase(Locale.ROOT)));
 			} catch (IllegalArgumentException e) {
-				return DataResult.error("tune_spawns: unknown condition '" + s + "' (light_only, water_only)");
+				return DataResult.error("tune_spawns: unknown condition '" + s + "' (light_only, water_only, no_sky_check)");
 			}
 		}, k -> k.name().toLowerCase(Locale.ROOT));
 	}
@@ -105,9 +110,11 @@ public final class SpawnConditions {
 
 	/**
 	 * The conditions' verdict for one spawn check: {@code null} = no condition applies, run the mob's own rule;
-	 * {@code FALSE} = refuse; {@code TRUE} = allow without the mob's own rule (light_only passed).
+	 * {@code FALSE} = refuse; {@code TRUE} = allow without the mob's own rule (light_only or no_sky_check passed).
 	 */
-	public static Boolean check(EntityType<?> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos) {
+	@SuppressWarnings("unchecked")
+	public static Boolean check(EntityType<?> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos,
+			RandomSource random) {
 		List<Active> list = active;
 		if (list.isEmpty() || (reason != MobSpawnType.NATURAL && reason != MobSpawnType.CHUNK_GENERATION)) return null;
 		Boolean verdict = null;
@@ -121,6 +128,13 @@ public final class SpawnConditions {
 				}
 				case LIGHT_ONLY -> {
 					if (level.getRawBrightness(pos, 0) <= 8) return Boolean.FALSE;
+					verdict = Boolean.TRUE;
+				}
+				case NO_SKY_CHECK -> {
+					if (type.getCategory() != net.minecraft.world.entity.MobCategory.MONSTER) continue; // monsters only
+					if (!Monster.checkMonsterSpawnRules((EntityType<? extends Monster>) type, level, reason, pos, random)) {
+						return Boolean.FALSE;
+					}
 					verdict = Boolean.TRUE;
 				}
 			}

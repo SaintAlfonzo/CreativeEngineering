@@ -518,6 +518,8 @@ public final class TempCurves {
 	/** Each factor's share, for the /elementstemp readout and the harness. */
 	public static final class Breakdown {
 		public double base, height, weather, time, total;
+		/** The total before the scale clamp (NaN where none was computed: Nether, End); animals subtract time and height from it (CSW-54). */
+		public double raw = Double.NaN;
 		public boolean underground;
 		public double line;
 		/** "surface", "cave" or "depth". */
@@ -539,17 +541,20 @@ public final class TempCurves {
 			b.underground = true;
 			if (!Double.isNaN(in.cave)) {
 				b.source = "cave";
+				b.raw = in.cave;
 				b.total = TempScale.clamp(in.cave);
 				return b;
 			}
 			if (in.y >= p.depthTopY) {
 				// inside high ground above the depth curves: the biome and its height, no weather or time
 				b.height = heightAt(in.climate, in.y, p);
-				b.total = TempScale.clamp(b.base + b.height);
+				b.raw = b.base + b.height;
+				b.total = TempScale.clamp(b.raw);
 				return b;
 			}
 			b.source = "depth";
-			b.total = TempScale.clamp(depth(in.y, b.base, p));
+			b.raw = depth(in.y, b.base, p);
+			b.total = TempScale.clamp(b.raw);
 			return b;
 		}
 		b.height = heightAt(in.climate, in.y, p);
@@ -563,6 +568,7 @@ public final class TempCurves {
 				t += b.time;
 			}
 		}
+		b.raw = t;
 		b.total = TempScale.clamp(t);
 		return b;
 	}
