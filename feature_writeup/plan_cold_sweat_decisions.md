@@ -36,14 +36,3 @@ section 11.20.
 
 CS-218 answered 2026-12-13: ruling in plan section 11.20.
 
-- Open item CS-217, burning slows (`temperature #103`, CS-212; plan 11.19): the burning level effect does slow, through
-  the hot side's attribute, not the vanilla Slowness effect. Burning (`EffectRules` features from warm, hot and
-  burning; `LevelEffect.addAttributeModifiers`, numbers from `[temperature.effects]`): movement speed -15%
-  ("temperature slowness", `slowness` 0.15, from hot) and +60% (`speedBurning` 0.6), both multiply-total, so x1.36
-  walking; no sprinting; sprinting costs extra hunger and jumps (`sprintJumpExtra` 0.5); hunger 0.05 a second; mining
-  fatigue (`miningPenalty` 0.3); attack damage -15% (`hotAttackDamage`); heat damage (heatstroke) with the burning
-  hearts; sweat, view sway and heat blur; no sleeping. A warm bug at burning gets the same attribute pair (x1.36, no
-  Slowness effect), plus heat damage; a depth-acclimated bug (cave centipede) also gets vanilla Slowness I. Options:
-  a) as built (burning slows 15% but the speed bonus outweighs it); b) bugs skip the hot-side slowness at burning
-  (CS-202's "burning gives no slowness"); c) burning drops the slowness for players too. Safe default: a) (nothing
-  changed).

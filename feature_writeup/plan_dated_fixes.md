@@ -794,3 +794,10 @@ questions, failures and looks moved here.
   `b.t_framedblocks_frameable`, tag in `blocktags.js`; BR-15 tests framed honey -0.055). Not built: DF42 to DF48
   (wood cut redesign: an intake first). DF37, DF39, DF51 need no change. No changelog bullet (plan
   not finished).
+- 2026-12-13: test-row ruling: PL-13 text and SQ-PS15B-11 values deferred (owner unsure), hand-over. (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
+- 2026-12-13: test-row ruling: SQ-WGE-13 meteorite split 20/53/27 and MS-31 allays about 8 of 10 outposts accepted as measured; passes rewritten, no worldgen or spawn change. (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
+- 2026-12-13: test-row ruling: SQ-FO-01 deferred (canned sources still in flux). (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
+- 2026-12-13: test-row ruling: SQ-NSM-08 pass allows Forge's kept registry ids (counted apart from real content refs). (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
+- 2026-12-13: test-row ruling: SQ-NP-03 expects no End portal from Flint and Terrasteel (intended). (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
+- 2026-12-13: test-row ruling: SQ-WGE-00 refreshes configs_edited/root_config/creativeworldgen-common.toml from the live config. (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
+- 2026-12-13: test-row ruling: SQ-CP-05 drops its salmon and cod half; SQ-BBQ-16 and SQ-BREED-03 tightened (prove the amplifier, clean control) and rerun; SQ-CMG-01, SQ-LE-00 and SQ-SCAT-06 fixed as test faults (run default 11). (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))

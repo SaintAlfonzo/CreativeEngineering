@@ -842,6 +842,11 @@ To check at build: Serene Seasons melt on deep drifts, Snow! Real Magic snow gra
   decisions doc.
 - 2026-12-10: temperature GUI notes and CS-67 to CS-103, CS-118, CS-119 answered (section 11); the decisions doc
   keeps only CS-121 (a render owed to the owner); CS-120 answered 2026-12-11. Rows for sections 10 and 11 still to be written.
+- 2026-12-13: test-row ruling: FBB-06 rewritten to the pack icicle values (+2.5 attack damage, 8 uses) and rerun. (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
+- 2026-12-13: test-row ruling: BR-108 bound raised to 400 ticks; a zombie still stuck is a product FAIL (fix plan step 3). BR-107 and BR-108 pass text deferred (owner unsure), listed in the hand-over. (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
+- 2026-12-13: test-row ruling: CWG-12 measured drift share 0.64 to 0.69 accepted; pass rewritten, no worldgen change. (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
+- 2026-12-13: test-row ruling: CSW-36 keeps its far locate (regression guard); CSW-22 resamples 3D biomes at cave depth around the located point (test redesign, no product change). (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
+- 2026-12-13: test-row ruling: SRM-26 fixed as a test fault (run default 11). (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
 
 ## 8. Scratch run r1206cs (2026-12-06): findings and next steps
 

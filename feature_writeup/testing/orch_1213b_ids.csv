@@ -1,0 +1,392 @@
+id,plans,rows,tier,wave,state,verdict,note
+AR-18,dated_fixes,tooling/conventions #7,server,3,norow,,runner fixer writes the row
+BR-103,cold_sweat,blockrunner #27,server,3,todo,OWNER 2026-12-12,row file tools/scratch_query/batches/r1206cs/snow.qb
+BR-104,cold_sweat,blockrunner #28,server,3,todo,OWNER 2026-12-12,row file tools/scratch_query/batches/r1206cs/snow.qb
+BR-107,cold_sweat,blockrunner #35,server,3,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1212L/BR.qb
+CR-48,dated_fixes,server-stability #3,server,3,norow,,runner fixer writes the row
+CR-52,dated_fixes,server-stability #3,server,3,norow,,runner fixer writes the row
+CSW-03,cold_sweat,largecontent/mod-additions #77;temperature #2;temperature #6,server,3,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-10,cold_sweat,largecontent/mod-additions #77,server,3,todo,BATCH-FAULT 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-11,cold_sweat,largecontent/mod-additions #77;temperature #1;temperature #42;temperature #6,server,3,todo,PASS 2026-12-11,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-214,cold_sweat,temperature #112,server,3,norow,,runner fixer writes the row
+CSW-215,cold_sweat,temperature #112,server,3,norow,,runner fixer writes the row
+CSW-219,cold_sweat,temperature #8,server,3,norow,,runner fixer writes the row
+CSW-234,cold_sweat,temperature #23,server,3,norow,,runner fixer writes the row
+CSW-244,cold_sweat,temperature #6,server,3,norow,,runner fixer writes the row
+CSW-25,cold_sweat,temperature #6,server,3,todo,FAIL 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-27,cold_sweat,temperature #6,server,3,todo,PASS 2026-12-11,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-37,cold_sweat,temperature #70,server,3,norow,,row file tools/scratch_query/batches/r1206cs/csw.qb; runner fixer writes the row
+CSW-38,cold_sweat,temperature #8,server,3,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-65,cold_sweat,temperature #42,server,3,todo,PASS 2026-12-11,row file tools/scratch_query/batches/r1211/csw_new.qb
+CSW-69,cold_sweat,temperature #54,server,3,todo,PASS 2026-12-11,row file tools/scratch_query/batches/r1211/csw_new.qb
+DA-09,dated_fixes,dishes/ocean #1,server,3,norow,,runner fixer writes the row
+DA-11,dated_fixes,dishes/ocean #1,server,3,norow,,runner fixer writes the row
+FBB-39,cold_sweat,temperature #105,server,3,norow,,runner fixer writes the row
+FBB-40,cold_sweat,temperature #105;temperature #43,server,3,norow,,runner fixer writes the row
+FBB-41,cold_sweat,biomes #26;temperature #32,server,3,norow,,runner fixer writes the row
+LOOT-14,cold_sweat,biomes #21;corpses #11,server,3,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/drift.qb
+MB-53,dated_fixes,seasoning #31,server,3,norow,,runner fixer writes the row
+SQ-CR-41,dated_fixes,crops #61,server,3,todo,FAIL 2026-12-09,row file tools/scratch_query/batches/r1205/C1_crops.qb
+SQ-ELB-06,shocked,effects #31,server,3,norow,,row file tools/scratch_query/batches/r1206/shock.qb; runner fixer writes the row
+SQ-ELB-32,shocked,electrified-blocks #15,server,3,todo,FAIL 2026-12-12,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-39,shocked,electrified-blocks #8,server,3,norow,,row file tools/scratch_query/batches/r1210/elb.qb; runner fixer writes the row
+SQ-ELB-43,shocked,electrified-blocks #10;electrified-blocks #11;electrified-blocks #14,server,3,todo,PASS 2026-12-11,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-NE-17,dated_fixes,generators-and-tests #54,server,3,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1210/dated.qb
+SQ-PF-43,dated_fixes,performance-and-server #19,server,3,todo,FAIL 2026-12-12,row file tools/scratch_query/batches/r1206/misc.qb
+SQ-SRM-08,cold_sweat,blockrunner #35;mod-integration #23,server,3,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/SRM.qb
+SQ-TN-13,dated_fixes,gameplay/tnt-and-portal #3,server,3,todo,BATCH-FAULT 2026-12-10,row file tools/scratch_query/batches/r1205/S4_tnt.qb
+SRM-05,cold_sweat,blockrunner #26;blockrunner #33,server,3,todo,HARNESS 2026-12-13,row file tools/scratch_query/batches/r1206cs/snow.qb
+SRM-40,cold_sweat,mod-integration #163,server,3,norow,,runner fixer writes the row
+SRM-41,cold_sweat,mod-integration #163,server,3,norow,,runner fixer writes the row
+SRM-42,cold_sweat,mod-integration #163,server,3,norow,,runner fixer writes the row
+SRM-43,cold_sweat,mod-integration #163,server,3,norow,,runner fixer writes the row
+SRM-44,cold_sweat,mod-integration #163,server,3,norow,,runner fixer writes the row
+ST-300,dated_fixes,structures/terrain #1,server,3,norow,,runner fixer writes the row
+ST-303,dated_fixes,structures/terrain #1,server,3,norow,,runner fixer writes the row
+ST-328,dated_fixes,structures/earthfill #18,server,3,norow,,runner fixer writes the row
+YMB-02,dated_fixes,mod-integration #29,server,3,todo,BATCH-FAULT 2026-12-12,row file tools/scratch_query/batches/r1204y/ymb_server.qb
+YMB-15,dated_fixes,mod-integration #111;mod-integration #166,server,3,todo,FAIL 2026-12-11,row file tools/scratch_query/batches/r1211/ymb.qb
+CSW-02,cold_sweat,largecontent/mod-additions #77;temperature #1;temperature #2;temperature #47;temperature #6,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-15,cold_sweat,biomes #25;largecontent/mod-additions #77,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-22,cold_sweat,temperature #4;temperature #9,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-24,cold_sweat,temperature #1,server,4,todo,FAIL 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-28,cold_sweat,temperature #47;temperature #6,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-29,cold_sweat,temperature #47;temperature #6,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-43,cold_sweat,temperature #113;temperature #8;temperature #9,server,4,todo,INCONCLUSIVE 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-54,cold_sweat,temperature #9,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-61,cold_sweat,temperature #113;temperature #84,server,4,todo,PASS 2026-12-11,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-62,cold_sweat,temperature #113;temperature #84,server,4,todo,PASS 2026-12-11,row file tools/scratch_query/batches/r1206cs/csw.qb
+CWG-12,cold_sweat,biomes #18;biomes #20;biomes #23;biomes #25,server,4,todo,OWNER 2026-12-13,row file tools/scratch_query/batches/r1206cs/drift.qb
+FBB-13,cold_sweat,biomes #26;temperature #32;temperature #43,server,4,todo,PASS 2026-12-11,row file tools/scratch_query/batches/r1206cs/fbb.qb
+MS-30,dated_fixes,worldgen/biomes #9,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1212L/MS.qb
+MS-35,dated_fixes,worldgen/biomes #9,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1212L/MS.qb
+PF-43,dated_fixes,performance-and-server #19;performance-and-server #42,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1211/blockcut.qb
+SQ-CWG-06,dated_fixes,meta-structures #2;structures/metas #12;structures/terrain #1,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/CWG.qb
+SQ-EF-06,cold_sweat;dated_fixes,temperature #113;worldgen/biomes #9,server,4,todo,INCONCLUSIVE 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/EF.qb
+SQ-EFB-03,dated_fixes,structures/earthfill #18;structures/terrain #2,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-04,dated_fixes,server-stability #3;structures/earthfill #18;structures/terrain #2,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-08,dated_fixes,earth-fill #1;structures/earthfill #18;structures/terrain #2,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-09,dated_fixes,earth-fill #1;server-stability #2;structures/terrain #2,server,4,todo,HARNESS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-21,dated_fixes,earth-fill #2;structures/earthfill #18;structures/terrain #2,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-PS15B-10,dated_fixes,tooling/scratch-1115-follow-ups #23;tooling/scratch-1115-follow-ups-2 #5;tooling/scratch-1115-follow-ups-2 #6;tooling/scratch-1115-follow-ups-2 #9,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/PS15B.qb
+SQ-PS15B-23,dated_fixes,tooling/scratch-1115-follow-ups #23,server,4,todo,FAIL 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/PS15B.qb
+SQ-PSM-02,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/PSU.qb
+SQ-PSM-03,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/PSU.qb
+SQ-TER-01,dated_fixes,structures/terrain #1,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/TER.qb
+SQ-WGE-00,dated_fixes,worldgen/biomes #9,server,4,todo,FAIL 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-00b,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-01a,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-01b,dated_fixes,worldgen/biomes #9,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-02a,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-02b,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-02c,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-03a,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-04a,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-05a,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-06a,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-06c,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-06d,dated_fixes,worldgen/biomes #9,server,4,todo,OWNER 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-09,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-11,dated_fixes,worldgen/biomes #9,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-12,dated_fixes,meta-structures #2;structures/metas #12;worldgen/biomes #9,server,4,todo,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-16,dated_fixes,worldgen/biomes #9,server,4,todo,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SRM-26,cold_sweat,mod-integration #128;mod-integration #23,server,4,todo,OWNER 2026-12-13,row file tools/scratch_query/batches/r1206cs/snow.qb
+ST-240,cold_sweat;dated_fixes,temperature #113;worldgen/biomes #9,server,4,todo,INCONCLUSIVE 2026-12-13,row file tools/scratch_query/batches/r1212L/ST.qb
+CMP-53,cold_sweat,biomes #21,client,5,todo,,row file tools/scratch_query/batches/r1206cs/fbb_client.qb
+CQ-CR-112,dated_fixes,crops #65;crops #66;crops #69,client,5,todo,FAIL 2026-12-11,row file tools/scratch_query/batches/r1211/client_pair.qb
+CQ-CSW-50,cold_sweat,temperature #35,client,5,todo,,row file tools/scratch_query/batches/r1206cs/csw_client.qb
+CQ-CSW-99,cold_sweat,temperature #86,client,5,todo,,row file tools/scratch_query/batches/r1211/csw_client.qb
+CQ-ELB-01,shocked,effects #29,client,5,todo,,row file tools/scratch_query/batches/r1206/client.qb
+CQ-ELB-07,shocked,electrified-blocks #1,client,5,todo,,row file tools/scratch_query/batches/r1210/elb_client.qb
+CQ-ELB-16,shocked,electrified-blocks #2,client,5,todo,,row file tools/scratch_query/batches/r1206/client.qb
+CQ-ELB-24,shocked,electrified-blocks #4,client,5,todo,,row file tools/scratch_query/batches/r1210/elb_client.qb
+CQ-ELB-45,shocked,electrified-blocks #16,client,5,todo,,row file tools/scratch_query/batches/r1211/w2b_rows.qb
+CQ-IP-62,item_physics_3,jei-coverage #38,client,5,todo,,row file tools/scratch_query/batches/r1210/ip3_client.qb
+CQ-IP-64,item_physics_3,jei-coverage #39,client,5,todo,,row file tools/scratch_query/batches/r1211/w2b_rows.qb
+CQ-JC-02,dated_fixes,jei/jei-coverage #29,client,5,todo,,row file tools/scratch_query/batches/r1201d/rows/OR1120.qb
+CQ-JC-03,dated_fixes,items/jars #6,client,5,todo,,row file tools/scratch_query/batches/r1201d/rows/OR1120.qb
+CQ-JT-01,dated_fixes,jei/jei-coverage #8,client,5,todo,,row file tools/scratch_query/batches/r1201d/rows/JT.qb
+CQ-JW-02,dated_fixes,jei/jei-coverage #8,client,5,todo,,row file tools/scratch_query/batches/r1205/C3_jei.qb
+CQ-OXD-01,oxidation,mod-integration #33,client,5,todo,,row file tools/scratch_query/batches/r1201d/rows/OXD.qb
+CQ-OXD-05,oxidation,mod-integration #105,client,5,todo,LOOK 2026-12-09,row file tools/scratch_query/batches/r1205/C1_compat.qb
+CQ-OXD-10,oxidation,mod-integration #33,client,5,todo,LOOK 2026-12-09,row file tools/scratch_query/batches/r1208oxd/CQ-OXD-CAP.qb
+CQ-OXD-27,oxidation,mod-integration #152,client,5,todo,LOOK 2026-12-09,row file tools/scratch_query/batches/r1208oxd/CQ-OXD-CAP.qb
+CQ-OXD-36,oxidation,mod-integration #157,client,5,todo,LOOK 2026-12-08,row file tools/scratch_query/batches/r1208oxd/CQ-OXD-CAP.qb
+CQ-OXD-44,oxidation,mod-integration #140;mod-integration #157,client,5,todo,LOOK 2026-12-09,row file tools/scratch_query/batches/r1208oxd/CQ-OXD-CAP.qb
+CQ-OXD-46,oxidation,mod-integration #159,client,5,todo,,row file tools/scratch_query/batches/r1211/oxd_new.qb
+CQ-OXD-47,oxidation,metal-and-materials #2,client,5,todo,,row file tools/scratch_query/batches/r1211/oxd_new.qb
+CQ-OXD-48,oxidation,mod-integration #147,client,5,todo,,row file tools/scratch_query/batches/r1212L/OXD.qb
+CQ-OXD-49,oxidation,mod-integration #147,client,5,todo,,row file tools/scratch_query/batches/r1212L/OXD.qb
+CQ-OXD-50,oxidation,mod-integration #147,client,5,todo,,row file tools/scratch_query/batches/r1212L/OXD.qb
+CQ-OXD-51,oxidation,mod-integration #147,client,5,todo,,row file tools/scratch_query/batches/r1211/oxd_new.qb
+CQ-RE-01,dated_fixes,textures/art #9,client,5,todo,,row file tools/scratch_query/batches/r1201d/rows/RE.qb
+CQ-SRM-04,cold_sweat,mod-integration #16,client,5,todo,,row file tools/scratch_query/batches/r1205/C3_pair.qb
+CQ-WE-38,dated_fixes,seasons #4,client,5,todo,LOOK 2026-12-11,row file tools/scratch_query/batches/r1211/client_pair.qb
+CQ-YMB-03,dated_fixes,mod-integration #36,client,5,todo,PASS 2026-12-04,row file tools/scratch_query/batches/r1204y/ymb_phase_b.qb
+CQ-YMB-09,dated_fixes,decor-and-framed-blocks #7,client,5,todo,,row file tools/scratch_query/batches/r1205/C2_vintage_client.qb
+CSW-30,cold_sweat,temperature #6,client,5,todo,,row file tools/scratch_query/batches/r1206cs/csw_client.qb
+CSW-31,cold_sweat,temperature #7,client,5,todo,,row file tools/scratch_query/batches/r1206cs/csw_client.qb
+CSW-32,cold_sweat,temperature #7,client,5,todo,,row file tools/scratch_query/batches/r1206cs/csw_client.qb
+CSW-33,cold_sweat,temperature #6,client,5,todo,,row file tools/scratch_query/batches/r1206cs/csw_client.qb
+CSW-35,cold_sweat,temperature #7,client,5,todo,,row file tools/scratch_query/batches/r1206cs/csw_client.qb
+CSW-44,cold_sweat,temperature #28,client,5,todo,,row file tools/scratch_query/batches/r1206cs/csw_client.qb
+CSW-51,cold_sweat,temperature #36,client,5,todo,,row file tools/scratch_query/batches/r1206cs/csw_client.qb
+CSW-53b,cold_sweat,temperature #15,client,5,todo,,row file tools/scratch_query/batches/r1206cs/csw_client.qb
+FBB-01b,cold_sweat,temperature #20,client,5,todo,,row file tools/scratch_query/batches/r1206cs/fbb_client.qb
+FBB-03b,cold_sweat,temperature #29,client,5,todo,,row file tools/scratch_query/batches/r1206cs/fbb_client.qb
+FBB-07b,cold_sweat,temperature #31;temperature #46,client,5,todo,,row file tools/scratch_query/batches/r1206cs/fbb_client.qb
+FBB-10b,cold_sweat,temperature #31,client,5,todo,,row file tools/scratch_query/batches/r1206cs/fbb_client.qb
+IP-64,item_physics_3,jei-coverage #39,client,5,todo,,row file tools/scratch_query/batches/r1211/w2b_rows.qb
+YMB-05,dated_fixes,mod-integration #29,client,5,todo,BATCH-FAULT 2026-12-12,row file tools/scratch_query/batches/r1204y/ymb_client.qb
+YMB-09,dated_fixes,decor-and-framed-blocks #7;mod-integration #29,client,5,todo,BATCH-FAULT 2026-12-12,row file tools/scratch_query/batches/r1204y/ymb_client.qb
+YMB-14,dated_fixes,mod-integration #111;mod-integration #112;mod-integration #113;mod-integration #114;mod-integration #115;mod-integration #116;mod-integration #29;mod-integration #36,client,5,todo,BATCH-FAULT 2026-12-12,row file tools/scratch_query/batches/r1204y/ymb_phase_b.qb
+SQ-OXD-15,oxidation,mod-integration #28,client,,done,PASS 2026-12-10,row file tools/scratch_query/batches/r1201d/rows/OXD.qb
+CQ-CBP-01,dated_fixes,creativebrewing/publish #18,owner,,owner,,row file tools/scratch_query/batches/r1201d/rows/CBP.qb
+CQ-CMP-14,cold_sweat,temperature #112;temperature #96,owner,,owner,LOOK 2026-11-25,row file tools/scratch_query/batches/r1201d/rows/CMP.qb; shot test_captures/judgement/qrun_rows_CMP_res/CQ-CMP-14_wither_corpse.json
+CQ-POT-03,dated_fixes,blocks/flower-pots #9,owner,,owner,,row file tools/scratch_query/batches/r1201d/rows/POT.qb; shot test_captures/judgement/qrun_rows_POT_res/CQ-POT-03_wall_column_rows_20.json
+CQ-POT-04,dated_fixes,blocks/flower-pots #1,owner,,owner,,row file tools/scratch_query/batches/r1201d/rows/POT.qb; shot test_captures/judgement/qrun_rows_POT_res/CQ-POT-04_north_night.json
+CQ-PS15B-01,dated_fixes,tooling/scratch-1115-follow-ups-2 #3,owner,,owner,,row file tools/scratch_query/batches/r1201d/rows/PS15B.qb; shot test_captures/judgement/qrun_ps15b/CQ-PS15B-01_wthit_snow_6.png
+CQ-WGE-07c,dated_fixes,worldgen/biomes #9,owner,,owner,,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+CSW-233,cold_sweat,blockrunner #32,owner,,owner,,
+CSW-32b,cold_sweat,temperature #8,owner,,owner,,row file tools/scratch_query/batches/r1206cs/csw_client.qb; shot test_captures/judgement/qrun_r1206cs_csw_client_res/CSW-32b_thermometer_inventory.json
+CSW-34,cold_sweat,temperature #33,owner,,owner,,row file tools/scratch_query/batches/r1206cs/csw_client.qb; shot test_captures/judgement/qrun_csw_res2/CSW-34_frost_out_20s.png
+CSW-42,cold_sweat,temperature #19,owner,,done,PASS 2026-12-11,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-42b,cold_sweat,temperature #19,owner,,owner,,row file tools/scratch_query/batches/r1206cs/csw_client.qb
+CSW-46,cold_sweat,blockrunner #32;temperature #11;temperature #12;temperature #44,owner,,done,PASS 2026-12-11,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-49,cold_sweat,blockrunner #32,owner,,done,PASS 2026-12-06,row file tools/scratch_query/batches/r1206cs/csw.qb; shot test_captures/judgement/qrun_csw_res/CSW-49b_sticky_inventory.json
+CSW-49b,cold_sweat,blockrunner #32,owner,,owner,,row file tools/scratch_query/batches/r1206cs/csw_client.qb; shot test_captures/judgement/qrun_csw_res/CSW-49b_sticky_inventory.json
+CSW-53,cold_sweat,blockrunner #32;temperature #15,owner,,owner,,row file tools/scratch_query/batches/r1206cs/csw.qb; shot test_captures/judgement/qrun_r1206cs_csw_client_res/CSW-53b_wthit_keg.png
+MC-2025,dated_fixes,largecontent/mod-additions #81,owner,,owner,,
+MJ-20,dated_fixes,items/jars #4,owner,,owner,,
+PF-120,dated_fixes,performance-and-server #44,owner,,owner,,
+PF-121,dated_fixes,performance-and-server #44,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/blockcut.qb
+PF-122,dated_fixes,performance-and-server #44,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/blockcut.qb
+PF-123,dated_fixes,performance-and-server #42;performance-and-server #44,owner,,owner,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1211/blockcut.qb
+PF-124,dated_fixes,performance-and-server #44,owner,,owner,BATCH-FAULT 2026-12-12,row file tools/scratch_query/batches/r1211/blockcut.qb
+PF-41,dated_fixes,performance-and-server #42,owner,,owner,,
+PF-42,dated_fixes,performance-and-server #42,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/blockcut.qb
+PF-44,dated_fixes,performance-and-server #42,owner,,owner,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1211/blockcut.qb
+PF-45,dated_fixes,performance-and-server #42;performance-and-server #44,owner,,owner,FAIL 2026-12-11,row file tools/scratch_query/batches/r1211/blockcut_client.qb; shot test_captures/judgement/qrun_pf45_res4/PF-45_jei_rose_all.png
+POT-18,dated_fixes,blocks/flower-pots #9,owner,,owner,,
+POT-19,dated_fixes,blocks/flower-pots #9,owner,,owner,,
+POT-20,dated_fixes,blocks/flower-pots #1,owner,,owner,,
+RE-12,dated_fixes,recipes/engineering #3,owner,,owner,,
+SHB-19,dated_fixes,mod-integration #7,owner,,owner,,
+SQ-BLC-01,dated_fixes,pack/server #19,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/BLC.qb
+SQ-BLC-02,dated_fixes,pack/server #19,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/BLC.qb
+SQ-CDJ4-08b,dated_fixes,mobs/tweaks #21,owner,,done,PASS 2026-11-30,row file tools/scratch_query/batches/r1201d/rows/CDJ4.qb
+SQ-EF-05,dated_fixes,potions/potions #5,owner,,owner,LOOK 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/EF.qb
+SQ-EFB-07,dated_fixes,structures/terrain #2,owner,,done,PASS 2026-12-04,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-10,dated_fixes,server-stability #2;structures/terrain #2,owner,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-12,dated_fixes,structures/terrain #2,owner,,done,PASS 2026-12-04,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-13,dated_fixes,structures/terrain #2,owner,,owner,BATCH-FAULT 2026-12-04,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-14,dated_fixes,server-stability #2;structures/terrain #2;worldgen/biomes #9,owner,,owner,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-15,dated_fixes,structures/terrain #2,owner,,done,PASS 2026-12-04,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-16,dated_fixes,structures/terrain #2;terrain-adaptation #2,owner,,owner,BATCH-FAULT 2026-12-04,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-18,dated_fixes,structures/terrain #2,owner,,done,PASS 2026-12-04,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-20,dated_fixes,structures/terrain #2,owner,,done,PASS 2026-12-04,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-ENC-03,dated_fixes,potions/enchanting #1,owner,,done,PASS 2026-11-30,row file tools/scratch_query/batches/r1201d/rows/ENC.qb
+SQ-ENC-04,dated_fixes,potions/enchanting #1,owner,,done,PASS 2026-11-30,row file tools/scratch_query/batches/r1201d/rows/ENC.qb
+SQ-GSH-02,dated_fixes,gameplay/misc #22,owner,,done,PASS 2026-11-30,row file tools/scratch_query/batches/r1201d/rows/GSH.qb
+SQ-GSH-06,dated_fixes,gameplay/misc #22,owner,,done,PASS 2026-11-30,row file tools/scratch_query/batches/r1201d/rows/GSH.qb
+SQ-GSH-07,dated_fixes,gameplay/misc #22,owner,,done,PASS 2026-11-30,row file tools/scratch_query/batches/r1201d/rows/GSH.qb
+SQ-HOP-12,dated_fixes,vintage-delight-port #2,owner,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/HOP.qb
+SQ-INV-03,dated_fixes,potions/potions #5,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-IPO-01,dated_fixes,pack/server #21,owner,,done,PASS 2026-11-26,row file tools/scratch_query/batches/r1201d/rows/IPO.qb
+SQ-IPO-02,dated_fixes,pack/server #21,owner,,done,PASS 2026-12-03,row file tools/scratch_query/batches/r1201d/rows/IPO.qb
+SQ-KT-21,dated_fixes,brewin-port #1,owner,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/CM.qb
+SQ-LE-01,dated_fixes,potions/potions #5,owner,,owner,PASS 2026-11-29,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-LE-04,dated_fixes,potions/potions #5,owner,,owner,PASS 2026-11-29,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-LOOT-13,dated_fixes,loot/tables #18,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/LOOT.qb
+SQ-OXD-01,oxidation,mod-integration #28,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/OXD.qb
+SQ-OXD-07,oxidation,mod-integration #28,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/OXD.qb
+SQ-OXD-08,oxidation,mod-integration #28,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/OXD.qb
+SQ-OXD-12,oxidation,mod-integration #28;mod-integration #34,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/OXD.qb
+SQ-OXD-14,oxidation,mod-integration #34,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/OXD.qb
+SQ-OXD-18,oxidation,mod-integration #28,owner,,owner,,row file tools/scratch_query/batches/r1210/oxd.qb
+SQ-POT-09,dated_fixes,blocks/flower-pots #9,owner,,done,PASS 2026-12-01,row file tools/scratch_query/batches/r1201d/rows/POT.qb
+SQ-POT-10,dated_fixes,blocks/flower-pots #1,owner,,done,PASS 2026-12-01,row file tools/scratch_query/batches/r1201d/rows/POT.qb
+SQ-PS15B-03,dated_fixes,tooling/scratch-1115-follow-ups-2 #3,owner,,done,PASS 2026-11-30,row file tools/scratch_query/batches/r1201d/rows/PS15B.qb
+SQ-PSM-09,dated_fixes,mobs/tweaks #21,owner,,done,PASS 2026-11-30,row file tools/scratch_query/batches/r1201d/rows/PSU.qb
+SQ-RC-02,dated_fixes,items/jars #12,owner,,done,PASS 2026-12-01,row file tools/scratch_query/batches/r1201d/rows/RC.qb
+SQ-RE-31,dated_fixes,recipes/engineering #3,owner,,done,PASS 2026-12-01,row file tools/scratch_query/batches/r1201d/rows/RE.qb
+SQ-RE-32,dated_fixes,recipes/engineering #3,owner,,done,PASS 2026-12-01,row file tools/scratch_query/batches/r1201d/rows/RE.qb
+SQ-RE-33,dated_fixes,recipes/engineering #3,owner,,done,PASS 2026-12-01,row file tools/scratch_query/batches/r1201d/rows/RE.qb
+SQ-RE-40,dated_fixes,blocks/new #15;engineering-recipes #1;recipes/engineering #10,owner,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RE.qb
+SQ-RE-41,dated_fixes,blocks/new #15,owner,,done,PASS 2026-12-01,row file tools/scratch_query/batches/r1201d/rows/RE.qb
+SQ-RE-46,dated_fixes,engineering-recipes #1,owner,,done,PASS 2026-12-02,row file tools/scratch_query/batches/r1201d/rows/RE.qb
+SQ-RM-15,dated_fixes,recipes/metal #5,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/OR1120.qb
+SQ-RW-32,dated_fixes,recipes/wood #1,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/OR1120.qb
+SQ-SHB-01,dated_fixes,mod-integration #7,owner,,owner,PASS 2026-12-01,row file tools/scratch_query/batches/r1201d/rows/SHB.qb
+SQ-SHB-07,dated_fixes,mod-integration #10,owner,,owner,PASS 2026-12-01,row file tools/scratch_query/batches/r1201d/rows/SHB.qb
+SQ-ST-02,dated_fixes,structures/contents #9,owner,,done,PASS 2026-11-26,row file tools/scratch_query/batches/r1201d/rows/ST.qb
+SQ-TER-05,dated_fixes,structures/terrain #2,owner,,owner,LOOK 2026-12-10,row file tools/scratch_query/batches/r1201d/rows/TER.qb
+SQ-TP-42,dated_fixes,gameplay/tnt-and-portal #29,owner,,done,PASS 2026-11-27,row file tools/scratch_query/batches/r1201d/rows/TP.qb
+SQ-TPF-00,dated_fixes,largecontent/mod-additions #81,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/TPF.qb
+SQ-TPF-01,dated_fixes,largecontent/mod-additions #81,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/TPF.qb
+SQ-TPF-11,dated_fixes,largecontent/mod-additions #81,owner,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/TPF.qb
+SQ-W3D-08,dated_fixes,potions/potions #5,owner,,done,PASS 2026-12-06,row file tools/scratch_query/batches/r1204/w3_data.qb
+SQ-WT-02,dated_fixes,loot/trader #2,owner,,done,PASS 2026-11-30,row file tools/scratch_query/batches/r1201d/rows/WT.qb
+ST-304,dated_fixes,structures/terrain #2,owner,,owner,,
+AR-19,dated_fixes,tooling/conventions #7,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1203/w1_gameplay.qb
+BR-100,cold_sweat,blockrunner #26;blockrunner #33;blockrunner #35,server,,fixplan,HARNESS 2026-12-13,row file tools/scratch_query/batches/r1206cs/snow.qb
+BR-101,cold_sweat,blockrunner #26,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/snow.qb
+BR-102,cold_sweat,blockrunner #26,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/snow.qb
+BR-108,cold_sweat,blockrunner #36,server,,fixplan,HARNESS 2026-12-13,row file tools/scratch_query/batches/r1212L/BR.qb
+BR-99,cold_sweat,blockrunner #26;blockrunner #33,server,,fixplan,HARNESS 2026-12-13,row file tools/scratch_query/batches/r1206cs/snow.qb
+CMP-54,cold_sweat,biomes #21;corpses #10;temperature #113,server,,fixplan,FAIL 2026-12-13,row file tools/scratch_query/batches/r1206cs/drift.qb
+CMP-55,cold_sweat,corpses #10;temperature #113,server,,fixplan,FAIL 2026-12-13,row file tools/scratch_query/batches/r1212L/creative_compat.qb
+CR-112,dated_fixes,crops #65;crops #69;seasons #4;wild-crops #18,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/crops.qb
+CR-117,dated_fixes,crops #65;seasons #4,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/crops.qb
+CR-118,dated_fixes,crops #65,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/crops.qb
+CR-119,dated_fixes,crops #65;seasons #4;wild-crops #18,server,,fixplan,HARNESS 2026-12-13,row file tools/scratch_query/batches/r1211/crops.qb
+CSW-01,cold_sweat,largecontent/mod-additions #77,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-04,cold_sweat,largecontent/mod-additions #77;mod-integration #127;temperature #41,server,,fixplan,FAIL 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-06,cold_sweat,largecontent/mod-additions #77,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-07,cold_sweat,largecontent/mod-additions #77;temperature #2,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-08,cold_sweat,largecontent/mod-additions #77,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-09,cold_sweat,largecontent/mod-additions #77,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-100,cold_sweat,temperature #84,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/csw_new.qb
+CSW-101,cold_sweat,creative-split #6,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1212L/CS.qb
+CSW-12,cold_sweat,largecontent/mod-additions #77,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-13,cold_sweat,largecontent/mod-additions #77;temperature #38,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-16,cold_sweat,largecontent/mod-additions #77,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-17,cold_sweat,biomes #25;temperature #1,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-18,cold_sweat,temperature #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-19,cold_sweat,temperature #2,server,,done,PASS 2026-12-11,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-20,cold_sweat,temperature #2,server,,done,PASS 2026-12-11,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-23,cold_sweat,temperature #4,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-36,cold_sweat,blockrunner #29;temperature #113;temperature #54;temperature #64;temperature #8,server,,fixplan,FAIL 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-39,cold_sweat,temperature #8;temperature #90,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-40,cold_sweat,mod-integration #127;temperature #18;temperature #41,server,,fixplan,FAIL 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-41,cold_sweat,temperature #18;temperature #19,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-45,cold_sweat,biomes #25;blockrunner #29,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-55,cold_sweat,temperature #9,server,,fixplan,FAIL 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-56,cold_sweat,temperature #22,server,,fixplan,FAIL 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-58,cold_sweat,temperature #23;temperature #45,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-59,cold_sweat,temperature #24,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-64,cold_sweat,temperature #60,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/csw_new.qb
+CSW-67,cold_sweat,mod-integration #127;temperature #41,server,,fixplan,FAIL 2026-12-13,row file tools/scratch_query/batches/r1211/csw_new.qb
+CSW-68,cold_sweat,temperature #67,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/csw_new.qb
+CSW-81,cold_sweat,temperature #2,server,,done,PASS 2026-12-11,row file tools/scratch_query/batches/r1211/csw_new.qb
+CWG-13,cold_sweat,biomes #18;biomes #19;biomes #23;biomes #25;biomes #27,server,,fixplan,HARNESS 2026-12-13,row file tools/scratch_query/batches/r1206cs/drift.qb
+CWG-14,cold_sweat,biomes #18;biomes #19;biomes #27,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/drift.qb
+CWG-15,cold_sweat,biomes #18;biomes #27,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/drift.qb
+CWG-16,cold_sweat,biomes #21;corpses #12,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/drift.qb
+FBB-04,cold_sweat,mod-integration #161,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/fbb.qb
+FBB-05,cold_sweat,temperature #113;temperature #30,server,,fixplan,FAIL 2026-12-13,row file tools/scratch_query/batches/r1206cs/fbb.qb
+FBB-12,cold_sweat,temperature #32,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/fbb.qb
+FBB-14,cold_sweat,temperature #32,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/fbb.qb
+FBB-16,cold_sweat,temperature #87,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/csw_new.qb
+FBB-17,cold_sweat,creative-split #8,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/csw_new.qb
+IP-65,item_physics_3,item-physics #26,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/w2_server.qb
+MS-27,dated_fixes,worldgen/biomes #9,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1212L/MS.qb
+MS-28,dated_fixes,worldgen/biomes #9,server,,fixplan,FAIL 2026-12-13,row file tools/scratch_query/batches/r1212L/MS.qb
+MS-29,dated_fixes,worldgen/biomes #9,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1212L/MS.qb
+MS-31,dated_fixes,worldgen/biomes #9,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1212L/MS.qb
+MS-34,dated_fixes,worldgen/biomes #9,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1212L/MS.qb
+SQ-AR-01,dated_fixes,tooling/conventions #7,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/AR.qb
+SQ-CIC-03,dated_fixes,server-stability #8,server,,done,PASS 2026-12-10,row file tools/scratch_query/batches/r1205/S4_drafts.qb
+SQ-CORN-09,dated_fixes,generators-and-tests #54,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1205/S1_food.qb
+SQ-DA-01,dated_fixes,dishes/ocean #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/OR1120.qb
+SQ-DA-03,dated_fixes,dishes/ocean #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/OR1120.qb
+SQ-EF-43,shocked,effects #29,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-EFB-00,dated_fixes,structures/earthfill #18,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-01,dated_fixes,structures/earthfill #18,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-02,dated_fixes,structures/earthfill #18;structures/terrain #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-05,dated_fixes,structures/earthfill #18;structures/terrain #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-06,dated_fixes,structures/earthfill #18;structures/terrain #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-EFB-11,dated_fixes,structures/earthfill #18;structures/terrain #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
+SQ-ELB-01,shocked,effects #29,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206/shock.qb
+SQ-ELB-04,shocked,effects #29,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206/shock.qb
+SQ-ELB-07,shocked,electrified-blocks #1,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-11,shocked,electrified-blocks #1,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-12,shocked,electrified-blocks #4,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206/shock.qb
+SQ-ELB-13,shocked,electrified-blocks #2;electrified-blocks #4,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-14,shocked,electrified-blocks #4,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-17,shocked,electrified-blocks #7,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206/shock.qb
+SQ-ELB-18,shocked,electrified-blocks #2;electrified-blocks #7,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206/shock.qb
+SQ-ELB-19,shocked,effects #29;electrified-blocks #4;electrified-blocks #8,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-21,shocked,electrified-blocks #8,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-23,shocked,electrified-blocks #1,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-30,shocked,electrified-blocks #1;electrified-blocks #8,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-31,shocked,electrified-blocks #15;electrified-blocks #8,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-40,shocked,electrified-blocks #1,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-41,shocked,electrified-blocks #8,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-ELB-44,shocked,electrified-blocks #1;electrified-blocks #4,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/elb.qb
+SQ-FN-01,dated_fixes,dishes/ocean #1,server,,done,PASS 2026-12-10,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-FN-02,dated_fixes,dishes/ocean #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-FN-03,dated_fixes,dishes/ocean #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-FN-04,dated_fixes,dishes/ocean #1,server,,done,PASS 2026-12-10,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-GFB-01,dated_fixes,pack/server #25,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/GFB.qb
+SQ-GFB-02,dated_fixes,pack/server #25,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/GFB.qb
+SQ-GFB-03,dated_fixes,pack/server #25,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/GFB.qb
+SQ-HH-1232,dated_fixes,hearth-and-harvest #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/HH.qb
+SQ-HH-1273,dated_fixes,hearth-and-harvest #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/HH.qb
+SQ-HH-1292,dated_fixes,hearth-and-harvest #2,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/HH.qb
+SQ-HH-1300,dated_fixes,hearth-and-harvest #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/HH.qb
+SQ-HH-1563,dated_fixes,hearth-and-harvest #2;hearth-and-harvest #7,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/HH.qb
+SQ-HH-227,dated_fixes,hearth-and-harvest #2,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/HH.qb
+SQ-HH-228,dated_fixes,hearth-and-harvest #2,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/HH.qb
+SQ-HH-262,dated_fixes,hearth-and-harvest #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/HH.qb
+SQ-HH-307,dated_fixes,hearth-and-harvest #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/HH.qb
+SQ-HH-448,dated_fixes,hearth-and-harvest #2,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/HH.qb
+SQ-IP-59,item_physics_3,item-physics #23,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/ip3.qb
+SQ-IP-60,item_physics_3,item-physics #23,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/ip3.qb
+SQ-IP-61,item_physics_3,item-physics #15,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/ip3.qb
+SQ-IP-63,item_physics_3,mod-integration #144,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/ip3.qb
+SQ-META31-04b,dated_fixes,meta-structures #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/SSP.qb
+SQ-META31-06,dated_fixes,meta-structures #2,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/META31.qb
+SQ-NP-06,dated_fixes,generators-and-tests #54,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/dated.qb
+SQ-PG-01a,dated_fixes,gameplay/tnt-and-portal #15,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/PG.qb
+SQ-PG-01b,dated_fixes,gameplay/tnt-and-portal #15,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/PG.qb
+SQ-PS15B-05,dated_fixes,tooling/scratch-1115-follow-ups-2 #4,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/PS15B.qb
+SQ-PS15B-13,dated_fixes,tooling/scratch-1115-follow-ups #23,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/PS15B.qb
+SQ-PS15B-17,dated_fixes,tooling/scratch-1115-follow-ups #23,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1203/w1_gameplay.qb
+SQ-PS15B-24,dated_fixes,tooling/scratch-1115-follow-ups #23,server,,fixplan,FAIL 2026-12-12,row file tools/scratch_query/batches/r1203/w1_gameplay.qb
+SQ-PTH-25c,dated_fixes,tooling/scratch-1115-follow-ups-2 #4,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/PS15B.qb
+SQ-RD-26,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-SALT-04,dated_fixes,seasoning #31,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/SALT.qb
+SQ-SPF-51,dated_fixes,recipes/engineering #10,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/SPF.qb
+SQ-SRM-01,cold_sweat,mod-integration #19,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/SRM.qb
+SQ-SRM-06,cold_sweat,mod-integration #127;mod-integration #19,server,,fixplan,PASS 2026-12-13,row file tools/scratch_query/batches/r1203/w1_gameplay.qb
+SQ-SRM-11,cold_sweat,mod-integration #63,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/SRM.qb
+SQ-SRM-13,cold_sweat,mod-integration #23,server,,fixplan,FAIL 2026-12-12,row file tools/scratch_query/batches/r1203/w1_world.qb
+SQ-TER-04,dated_fixes,structures/metas #12;structures/terrain #1,server,,fixplan,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/TER.qb
+SQ-TN-11,dated_fixes,gameplay/tnt-and-portal #3,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1203/w1_gameplay.qb
+SQ-TN-12,dated_fixes,gameplay/tnt-and-portal #3,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1203/w1_gameplay.qb
+SQ-VB-12,dated_fixes,generators-and-tests #54,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/dated.qb
+SQ-VN-18,dated_fixes,generators-and-tests #54;vinery-port #6,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/dated.qb
+SQ-VP-04,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-VP-06,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/BBQF.qb
+SQ-VTD4-03,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-VTD4-04,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-VTD6-01,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-VTD6-02,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-VTD8-02,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/CDJ.qb
+SQ-VTD9-01,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-10,row file tools/scratch_query/batches/r1201d/rows/FO.qb
+SQ-VTDA-10,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/BBQF.qb
+SQ-W2G-15,dated_fixes,tooling/scratch-1115-follow-ups #23,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1204/w2_gameplay.qb
+SQ-W3D-12,dated_fixes,seasoning #31,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1204/w3_data.qb
+SQ-W3D-13,dated_fixes,wild-crops #15,server,,fixplan,FAIL 2026-12-12,row file tools/scratch_query/batches/r1204/w3_data.qb
+SQ-W3G-03,dated_fixes,seasoning #31,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1204/w3_play.qb
+SQ-W3G-08,dated_fixes,seasoning #31,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1204/w3_play.qb
+SQ-W3G-09,dated_fixes,seasoning #31,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1204/w3_play.qb
+SQ-W4W-02,dated_fixes,server-stability #3,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1204/w4_world.qb
+SQ-W4W-03,dated_fixes,server-stability #3,server,,fixplan,HARNESS 2026-12-12,row file tools/scratch_query/batches/r1204/w4_world.qb
+SQ-W4W-06,dated_fixes,server-stability #3,server,,fixplan,PASS 2026-12-13,row file tools/scratch_query/batches/r1204/w4_world.qb
+SQ-WCD-01,dated_fixes,ports/vintageport #1,server,,fixplan,FAIL 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-WCD-02,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
+SQ-WGE-04b,dated_fixes,worldgen/biomes #9,server,,fixplan,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-05b,dated_fixes,server-stability #4;server-stability #8;worldgen/biomes #9,server,,fixplan,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-05c,dated_fixes,worldgen/biomes #9,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-10,dated_fixes,worldgen/biomes #9,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-13,dated_fixes,worldgen/biomes #9,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-14,dated_fixes,worldgen/biomes #9,server,,fixplan,BATCH-FAULT 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-YMB-09,dated_fixes,decor-and-framed-blocks #7,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1210/dated.qb
+SRM-12,cold_sweat,mod-integration #127,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/snow.qb
+SRM-36,cold_sweat,mod-integration #128;mod-integration #161;mod-integration #164;mod-integration #63,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/snow.qb
+SRM-38,cold_sweat,mod-integration #161,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/snow.qb
+WE-37,dated_fixes,seasons #4,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/crops.qb
+YMB-01,dated_fixes,mod-integration #29;mod-integration #36,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1204y/ymb_server.qb
+YMB-13,dated_fixes,mod-integration #29,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1204y/ymb_server.qb
