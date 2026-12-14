@@ -1,0 +1,84 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+# Scratch fixes 2026-12-13 plan (2026-12-13)
+
+**Type:** plan ([layout.md](todo/layout.md) type b). The running record of this batch of changes; any agent working on it
+adds to it. Row status and row text stay in `todo.csv`: link row ids.
+
+Scope: open product failures from [scratch_run_2026-12-12b.md](testing/scratch_run_2026-12-12b.md) and
+[scratch_run_2026-12-12.md](testing/scratch_run_2026-12-12.md) in four groups (items and cooking; temperature and
+weather; mobs and movement; worldgen), then row cleanup. Out of scope: crashes and hangs, nests and power lines,
+`SQ-HH-1563`, `CSW-24`, `-25`, `-45`.
+
+Open decisions: [plan_scratch_fixes_1213_decisions.md](plan_scratch_fixes_1213_decisions.md).
+
+## Owner rulings
+
+| # | Item (owner's words) | Ruling | Date | Source |
+|---|---|---|---|---|
+| R1 | "rose wood is dropped, drop that bug" | `stack-sizes #3` is dropped. | 2026-12-13 | chat |
+| R2 | "villagers can wear helmets, but it should be a small chance in the head/hat pool" | A dressed head is an armor helmet (leather or goat fur) 20% of the time, else a hat or hood. | 2026-12-13 | chat, AskUserQuestion |
+| R3 | "risen strays (from corpses) can rise if everything but armor and items in hands is cleared from inventory, and will only rise with those items (no spawned items)" | A frozen corpse rises once only worn armor and held items are left; the mob wears and holds exactly those, nothing generated. | 2026-12-13 | AskUserQuestion |
+| R4 | Huge Fungi mushrooms: "Keep the current density" | No worldgen change; writeup and `SQ-FGD-12m` take the measured rate (about 1 chunk in 11). | 2026-12-13 | AskUserQuestion |
+| R5 | "insulated is all same runspeed as rubber, insulated/uninsulated pylon meals rubber/metal, lv button follows other buttons" | Insulated bars, block, door, fence, gate: `soft` 0.88 (rubber). Pylons: `soft` when the face stood on has rubber, else `metal` 1.25 (an upright pylon and every HV pylon are metal). LV button: 1.00 like other small blocks. | 2026-12-13 | AskUserQuestion |
+
+Agent defaults, unconfirmed (R3 detail): a risen mob drops its corpse gear 100% of the time and does not despawn; Curios,
+elytra-slot and inventory items still block rising; loot not yet rolled still blocks it; the risen stray keeps the
+clothless texture.
+
+## Order
+
+Steps 1 to 4 are independent; one code session at a time. Test ids per step are in the test queue below.
+
+| Step | Rows | Who | Built | Run state | Blocker |
+|---|---|---|---|---|---|
+| 0 | Rebaseline: install pending jars (`python3 tools/jarstamp.py pending`), then run queue Q0 | agent / owner starts the run | no | not run | owner asks for the run |
+| 1 Items and cooking | `placeable-food #8`, `brewin-port #3`, `brewin-port #2`, `creative-delight-members #9`, `mod-updates #1`, `hostile-delight #9`, `hostile-delight #5`, `item-physics #27` | agent | no | FAIL (r1212, r1212L) | none |
+| 2 Temperature and weather | `temperature #118`, `temperature #114` (R3), `temperature #115`, `temperature #110`, `mod-integration #127`, `creative-compat-publish #61`, `#62`, `mod-integration #23` | agent | no | FAIL (r1212L), some predate later changes (Q0) | Q0 |
+| 3 Mobs and movement | `blockrunner #36`, `#33`, `#38`, `#39` (R5), `food-tuning #75` | agent | no | FAIL (r1212, r1212L) | none |
+| 4 Worldgen | `wild-crops #20`, `#19`, `wild-crops #21`, `fungi-delight-port #3`, `ports/fungiport #2` (R4, docs only), `hearth-and-harvest #21`, `corpses #5`, `locate #7`, `structures/terrain #1`, `mobs/pillagers #6`, `worldgen/biomes #9`, `biomes #23`, `mob-spawns #1` | agent | no | FAIL (r1212, r1212L) | none |
+| 5 Cleanup | rows of steps 1 to 4, `potion-buckets #6`, `stack-sizes #3` | agent | no | not run | steps 1 to 4 rerun |
+
+## Fix notes
+
+Leads only; each step confirms the cause before changing anything.
+
+- **Test or product first.** `creative-compat-publish #61`: the earlier run says `SQ-MELT-12` ticks the blue ice instead
+  of the lava cell. `mod-integration #23` (`SQ-SRM-13`) and `#127`: precipitation and cold sweat were rebuilt after
+  r1212L, so read Q0 before touching code. `blockrunner #36`: the 100-tick bound may ignore the 0.25x powder-snow walk.
+- **R2.** `MobTemperature` villager dressing and `MobRules.coldPick`: roll the 20% for the head slot only; other slots
+  keep CS-176 rates. `CSW-56` currently wants no helmet: rewrite its pass, and check the headless rate tests.
+- **R3.** `CorpseDecayMixin` (rise condition, today `corpse.isEmpty()`), `FrozenCorpses.rise` (equip the corpse's armor
+  and hands), and `UndeadClothes` must skip risen mobs. Rewrite `CMP-54`, `CMP-55`.
+- **R5.** `insulated_*` and the LV button go in `blocktags.js`; pylons need a per-face tier by block state, as the
+  facing-aware `sticky` tier does (blockrunner.md 3.2). Any other `insulated_*` block found at build follows the same rule.
+- **`wild rice`.** `rice` is in `wild_crops.json` (`warm wet !cliff`), so the earlier note "not in the file" is wrong;
+  find why the jungle sample has none.
+- **`SQ-SALT-06`** is not in this batch: it may share the rain cause of `SQ-SRM-13`; note it if Q0 shows that.
+
+## Test queue
+
+Server scratch unless marked. Scratch runs start only when the owner asks (skill `scratch-test`). Each row's `queue`
+field holds its ids.
+
+| Queue | After | Ids |
+|---|---|---|
+| Q0 rebaseline | pending jars installed | `SQ-SRM-13` `SQ-SRM-06` `CSW-04` `CSW-40` `CSW-67` `CSW-55` `CSW-56` `CSW-36` `FBB-05` `SQ-MELT-06` `SQ-MELT-12` `CWG-13` `SQ-SALT-06` |
+| Q1 items | step 1 | `PL-13` `SQ-AL-16` `SQ-AL-20` `SQ-AL-12` `SQ-AL-13` `SQ-VTD8-03` `SQ-LGM-07` `SQ-HTD-05` `SQ-W3G-06` `SQ-IP-33` |
+| Q2 temperature | step 2 | `CSW-56` `CMP-54` `CMP-55` (rewritten) `FBB-05` `CSW-55` `CSW-04` `CSW-40` `CSW-67` `SQ-SRM-06` `SQ-SRM-13` `SQ-MELT-06` `SQ-MELT-12` |
+| Q3 movement | step 3 | `BR-99` `BR-100` `SQ-SRM-05` `BR-108` `SQ-PS15B-24` `SQ-BRA-03` `SQ-RPI-110`, plus a new BR test for the insulated and pylon speeds |
+| Q4 worldgen | step 4 | `SQ-WCD-01` `SQ-W3D-13` `CR-119` `SQ-W4W-06` `SQ-W4W-03` `SQ-FGD-13` `SQ-FGD-12m` `SQ-HCS-03` `SQ-LOOT-08` `SQ-DNR-E-02` `SQ-TER-04` `SQ-SB-08` `SQ-WGE-04b` `SQ-WGE-05b` `SQ-WGE-14` `CWG-13` `MS-28` |
+| Client, hand | steps 2, 3 | `CMP-55` (look), `CSW-56` (look), the new BR speed test (feel) |
+
+## Cleanup (step 5)
+
+1. Set each row from its rerun verdict (`todo.py set` / `log`); a row whose test still fails becomes `Bug`.
+2. `potion-buckets #6`: close it (no code change, owner 2026-12-13).
+3. Writeups and test lists: insulated and pylon tiers (blockrunner.md), villager helmets and corpse rise (cold sweat
+   writeups), huge mushroom rate (R4).
+4. `SQ-INV-02` still prints the `hanging_sign_rose` line (R1 drops the row, not the entry); rewrite or retire the check.
+5. Triage the other stored FAIL verdicts (89 ids had FAIL as newest on 2026-12-13): rerun, retire or row them.
+6. Changelog: one bullet for the plan (`changelog_lint.py`).
+
+## Running changes
+
+- 2026-12-13: plan written from the bug breakdown; rulings R1 to R5 taken. Nothing built or run.

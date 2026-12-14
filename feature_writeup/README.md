@@ -250,6 +250,7 @@ Status is in each doc's header and in the TODO rows, not here.
 | Batch plan: after scratch run r1115 | [plan_post_scratch_1115.md](old_plans_need_execute/plan_post_scratch_1115.md) | several |
 | Batch plan: small fixes (2026-11-16) | [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) | several |
 | Scratch testing expansion (inventory, hurdles, proposals) | [plan_scratch_testing_expansion.md](old_plans_need_execute/plan_scratch_testing_expansion.md) | [client_capture.md](client_capture.md) |
+| Batch plan: fixes from the 2026-12-12 and 2026-12-13 scratch runs | [plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md) | several |
 | BlockRunner audit | [plan_blockrunner_audit.md](old_plans_need_execute/plan_blockrunner_audit.md) | [blockrunner.md](blockrunner.md) |
 | Pass-through blocks | [plan_passthrough.md](plans_archive/plan_passthrough.md) | [blockrunner.md](blockrunner.md) |
 | Pass-through rework after r1115 | [plan_post_scratch_1115b.md](old_plans_need_execute/plan_post_scratch_1115b.md) | [blockrunner.md](blockrunner.md) |
