@@ -73,7 +73,7 @@ resources byte-identical to the in-tree jar (section 5).
 
 - `settings.gradle:10-27` (plugin repositories, foojay): generic. Line 11 `includeBuild 'build-logic'` and everything
   from line 29 (project list) are pack.
-- `gradle.properties`: lines 6-7 and 10-17 generic; line 8 machine-specific.
+- `gradle.properties`: lines 6 to 7 and 10 to 17 generic; line 8 machine-specific.
 - Frostbitten Backport itself: `development/frostbittenBackport/build.gradle:4-6` only applies
   `ce.forge-mod-refmap`; `gradle.properties:10-21` holds the mod keys. No compile deps, no `shared_sources`, mods.toml
   depends on Forge and Minecraft only.
@@ -109,6 +109,11 @@ Jar check (variants B, C, D against `development/frostbittenBackport/build/libs/
 `META-INF/ce-build.json` (absent in B and C), `MANIFEST.MF` `Implementation-Version` (no stamp), and `mods.toml`
 `description` (shortened on purpose in the prototype). On a machine with an empty cache the first build needs network
 (Forge, Minecraft and the decompile), as for any Forge MDK.
+
+**Rechecked 2026-12-13** after `creative-split #9` to `#14` changed the mod: a variant C build (appendix A
+`build.gradle`, root and mod `gradle.properties` merged without `java.home`) succeeded offline against the warm Gradle
+cache. 238 entries against 239 in the in-tree jar: the only differences are the missing `META-INF/ce-build.json` and the
+manifest's build stamp.
 
 ## 6. Options for one source of truth
 
@@ -164,14 +169,7 @@ outside the pack (D2); tier-2 coordinates cannot be tested offline.
 
 ## 9. Decisions to make
 
-| # | Question | Who decides | Needed before |
-|---|---|---|---|
-| D1 | Option: (b)+(a) as recommended, (a) alone, or stop at this study | owner | step 1 |
-| D2 | Standalone jars: drop the build stamp, or keep it computed from the export repo's own git | owner | step 2 |
-| D3 | Where exports live: generated on demand into an untracked folder, or pushed to a public repo per mod (and who pushes) | owner | step 2 |
-| D4 | Export history: fresh commits per export (recommended) or subtree split | owner | step 2 |
-| D5 | Tier 2 dependency source: Modrinth maven or CurseMaven | owner | step 4 |
-| D6 | Export extras: README, issue link (R8 repo link), `.gitignore` | owner | step 2 |
+D1 to D6 are waiting in [plan_frostbitten_standalone_decisions.md](plan_frostbitten_standalone_decisions.md).
 
 ## 10. Decision log
 

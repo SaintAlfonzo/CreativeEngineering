@@ -26,9 +26,17 @@ screenshot here. Replies are saved as screenshots in `communications/` (repo roo
 
 ## Large Meals (`licence/cd #6`)
 
+**Ruled MIT (owner, 2026-12-13).** The message below does not need sending; the notes are kept as the record.
+
 - **Author:** FoundWiz (CurseForge and GitHub; the CurseForge files show the uploader as LostWiz08, probably the same person). The jar also credits "jamb".
 - **Send to:** a comment on the [CurseForge page](https://www.curseforge.com/minecraft/mc-mods/large-meals-an-add-on-for-farmers-delight), where the author says they read all comments.
 - **Fallback:** an issue on [FoundWiz/Large-Meals](https://github.com/FoundWiz/Large-Meals/issues). The repo has had no pushes since 2024-11-03. No Discord or email is published.
+- **Checked 2026-12-13:** not answered by anything found. CurseForge still lists MIT (owner FoundWiz, contributor
+  oneandzer0s; 75 comments, which could not be fetched, so read them before posting). The repo has no license file,
+  its `gradle.properties` says All Rights Reserved, and it has had no push since 2024-11-03; one item opened 2026-08-07
+  is still open, so the issue fallback may go unread. `CREDITS.txt` names jamb as artist. KreloX publishes a NeoForge
+  1.21.1 port on [Modrinth](https://modrinth.com/mod/large-meals) as MIT, "Port of LostWiz08's LargeMeals"; it shows no
+  permission from the author, so it does not settle 1.20.1-1.3.0.
 - **Why ask:** the CurseForge listing says MIT with no named copyright holder. The 1.3.0 jar and the repo's `gradle.properties` say All Rights Reserved, and the repo has no license file.
 
 > Hi FoundWiz, I have a quick license question about Large Meals.
@@ -36,7 +44,7 @@ screenshot here. Replies are saved as screenshots in `communications/` (repo roo
 > CurseForge lists it as MIT, but the 1.20.1-1.3.0 jar says All Rights Reserved and the GitHub repo has no license file.
 >
 > 1. Does the MIT license cover 1.20.1-1.3.0, including its textures and models?
-> 2. If jamb or anyone else made some of the art, does it cover their work too?
+> 2. The credits list jamb as an artist. Does it cover their work too?
 > 3. What name should I use on the copyright notice?
 >
 > I'm porting it to Forge 1.19.2 for my modpack, and the port's code is GPLv3. It currently loads the art from your official jar, and if MIT applies I'd like to include it with your notice.

@@ -373,3 +373,18 @@ packages reached only through a loaded check) would have caught all three.
   the 97 jars of Common, Compat and Raspberry Pie all came from the official urls and the three built offline (content
   equal to the main tree's builds apart from the build stamp); with the rest copied in, `./gradlew build --offline`
   built every in-tree mod.
+
+## 13. Recheck of records and docs (2026-12-13, `publish-readiness #5`)
+
+Read-only check of the findings the row covers. Nothing but this section was changed.
+
+| Finding | Now | Left to do |
+|---|---|---|
+| PR-RE-10 upload records | Closed: [release_ledger.csv](release_ledger.csv) | Whether Common 1.1.0 was uploaded is still recorded as unknown |
+| PR-RE-11 mod metadata | All 50 `mods.toml` files have `displayURL` and `issueTrackerURL`; Compat's "every other Creative mod requires it" is gone. Common, Compat and Raspberry Pie set `logoFile`; Delight's and Brewing's descriptions open with their own content | No logo art exists for Delight or Brewing |
+| PR-RE-12 pages and READMEs | [Project pages](project_pages/) exist for Common, Compat and Raspberry Pie, each with a first changelog | No README in the five mod folders above |
+| PR-RE-13 stale rows | `creativecommon/publish #1` and `#4` are Complete | Old install wording in the details of `licence/compat #1` to `#3` and `creativecompat/publish #1` (Compat 1.0.0 was published 2026-12-01). Delight has no publish family; `publish-readiness #7` (pinned) holds its wave |
+| PR-RE-14 uploaded jar identity | Closed: the three staged wave 1 jars and the archived Common 1.2.0 match the ledger sha1 | none |
+| PR-RE-15 `creativeCommon/working/` | Open: 3 files still tracked (2 `.java`, `xpfluidbridge.zip`) | Delete or move out |
+| PR-RE-16 generated lists | `pack/MODLIST.md` names Common 1.3.0; no tracked `features.csv` remains | none |
+

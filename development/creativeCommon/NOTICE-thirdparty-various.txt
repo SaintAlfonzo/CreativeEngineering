@@ -4,6 +4,10 @@ Creative Common's own code is licensed under the GNU General Public License v3 (
 below are adapted from other projects and stay under their own licences as well. The bundled commonmark-java library
 has its own notice (creativecommon-NOTICE-commonmark-BSD.txt).
 
+Logo (creative_common_logo.png), a composite of:
+  Create by simibubi and The Creators of Create, MIT: the blueprint background (entity/blueprint_large.png, cropped)
+  Scholar by mortuusars, GNU GPL v3: the open book, from the mod's logo with its background removed
+
 Immersive Weathering 1.2.10 by Ordana, MehVahdJukaar, Keybounce (GNU LGPL v3)
   com/SaintAlfonzo/creativecommon/mixin/IwBlockGrowthHandlerMixin: the fallback branch reproduces the upstream method
   body. The LGPL v3 adds permissions to the GNU GPL v3 (creativecommon-LICENSE.txt); its text follows.

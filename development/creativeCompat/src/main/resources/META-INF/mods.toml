@@ -11,6 +11,9 @@ displayName="${mod_name}"
 displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 authors="${mod_authors}"
 description='''${mod_description}'''
+# Pixel art made from other mods' textures: credits in NOTICE-thirdparty-various.txt (in the jar).
+logoFile="creative_compat_logo.png"
+logoBlur=false
 
 [[dependencies.creativecompat]]
 modId="forge"

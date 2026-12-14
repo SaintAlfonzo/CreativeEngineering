@@ -14,6 +14,9 @@ jars. The banner pattern textures built that way come from the banner pattern ar
 and are placed following the layout of the bundled pattern art of Bedspreads (Illusive Soulworks) and Customizable
 Elytra (Hidoni), measured, not copied.
 
+Logo (creative_compat_logo.png), a composite of two textures of Create by simibubi and The Creators of Create, MIT:
+the blueprint background (entity/blueprint_large.png, cropped) and the clipboard item.
+
 Moss block tint texture: greyscale of the Minecraft moss block texture (Mojang Studios).
 
 
