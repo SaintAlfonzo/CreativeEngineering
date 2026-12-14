@@ -30,16 +30,33 @@ look preview counts line (pieces, whole, unmapped, skipped biome markers, entity
 ## SQ-SCAT-06 | first boot: plan logged, gamerules, spawn
 @group Catalog preset, fresh level
 @commands Boot and let it build; log `[catalogue] new Structure Catalogue world`; `/stop`; boot the same level again
-@pass First boot logs `[catalogue] plan:` and `Structure Catalogue built`; `/gamerule doMobSpawning`, `doFireTick`, `doWeatherCycle` read false; world spawn (0, 65, 0). Second boot logs no `[catalogue] plan:`
+@pass First boot logs `[catalogue] new Structure Catalogue world` and `[catalogue] plan:`; `/gamerule doMobSpawning`, `doFireTick`, `doWeatherCycle` read false; world spawn in level.dat (0, 65, 0). `Structure Catalogue built` is read by SQ-SCAT-08 and the second boot (no `[catalogue] plan:`) by SQ-SCAT-06b
 @fails `StructureCatalogue.onServerStarted`, `isPreset` (layer stack), `Marker` saved data
 @from batches/r1111/scat.qb
+@reviewed 2026-12-13
 bootexpect \[catalogue\] new Structure Catalogue world
 bootexpect \[catalogue\] plan:
 > gamerule doMobSpawning
 > gamerule doFireTick
 > gamerule doWeatherCycle
-shell grep -E "^(level-type|level-name)" server.properties
-look gamerules false; build started; spawn checked from level.dat after the stop (0 65 0)
+expect Gamerule doMobSpawning is currently set to: false
+expect Gamerule doFireTick is currently set to: false
+expect Gamerule doWeatherCycle is currently set to: false
+> save-all flush
+waitlog Saved the game 300
+shell grep -E "^(level-type|level-name)" server.properties; python3 -I -c "import sys,os,gzip,struct; sys.path.insert(0, os.environ['INST']+'/tools/scratch_query'); import region_blocks as R; b=gzip.open(sys.argv[1]+'/level.dat').read(); root,_=R.nbt(b, 3+struct.unpack_from('>H',b,1)[0], 10); d=root.get('Data', root); s=(d.get('SpawnX'), d.get('SpawnY'), d.get('SpawnZ')); print('SQ-SCAT-06 world spawn', s); sys.exit(0 if s == (0, 65, 0) else 1)" "$(sed -n 's/^level-name=//p' server.properties)"
+
+## SQ-SCAT-06b | second boot of the catalog level: no new plan
+@group Catalog preset, fresh level
+@commands Boot 2 of the SQ-SCAT-06 level (same folder and world)
+@pass Second boot logs no `[catalogue] new Structure Catalogue world` and no `[catalogue] plan:` (the Marker saved data holds the plan); `Done (`
+@fails `StructureCatalogue.onServerStarted` ignores its `Marker` saved data (the plan reruns on every boot)
+@reviewed 2026-12-13
+@boot 2
+bootexpect Done \(
+bootreject \[catalogue\] (new Structure Catalogue world|plan:)
+> gamerule doMobSpawning
+expect Gamerule doMobSpawning is currently set to: false
 
 ## SQ-SCAT-08 | build finishes; record time, refusals, heap
 @family server/load/worldgen

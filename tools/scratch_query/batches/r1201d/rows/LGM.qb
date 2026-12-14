@@ -122,7 +122,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass 4 Bowl of Omurice, then the plate leftover; full drops the feast item, part-eaten a bowl (LGM-09, 10)
 @fails FeastBlock property names
 @from batches/r1102b/s3_A.qb
-@reviewed 2026-12-08
+@reviewed 2026-12-14
 # r1120lr batch fault: x 180-210 z 500 was not loaded ('That position is not loaded' / verb=kill error=unloaded); the row loads its own chunks
 > forceload add 175 495 215 510
 sleep 3
@@ -135,8 +135,11 @@ end
 > clear lg7 largemeals:omurice 0
 > data get block 200 -60 500
 expect Found 4 matching item
+# r1213b: the 5th use drops a bowl item by the block; the break reads count it unless it is gone
+> kill @e[type=minecraft:item,x=190,y=-62,z=490,dx=20,dy=8,dz=20]
 > setblock 200 -60 500 largemeals:omurice_block
 > cdevtest break 200 -60 500
+> kill @e[type=minecraft:item,x=190,y=-62,z=490,dx=20,dy=8,dz=20]
 > setblock 200 -60 500 largemeals:omurice_block[servings=2]
 > cdevtest break 200 -60 500
 expect verb=break drops=largemeals:omurice_block:1 stacks=1\b

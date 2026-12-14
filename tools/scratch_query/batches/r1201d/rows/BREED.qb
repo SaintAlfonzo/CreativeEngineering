@@ -58,48 +58,53 @@ reject \[cdevtest\] .*done=0
 @family server/entities/mobs
 @group A
 @commands `/reload`; feed a pig carrot, a cat and an ocelot cod, a bee a wild carrot item and a poppy; place a wild carrot and a wild rice near a hive
-@pass pig, cat, ocelot breed; the bee refuses the wild carrot and accepts the poppy; bees pollinate the wild carrot and ignore the wild rice
+@pass pig, cat, ocelot breed; the bee refuses the wild carrot and accepts the poppy; bees pollinate the wild carrot and ignore the wild rice. Run part: a carrot-hive bee records the wild carrot (zc4 read or the hive's Bees FlowerPos); the control hive 77 blocks away (out of the bees' range, owner 2026-12-13 O12 clean control) never records the carrot
 @fails tags above
-@reviewed 2026-11-26
+@reviewed 2026-12-13
 @from batches/r1113/c4_ar2.qb
 # group A since r1118 (judge-2, 2026-11-18): the fixture sits at y -60, the flat surface of the c4_a boot A world; in the
 # group B normal world that is deep underground (the air fill opened into caves) and no bee was found in either reading.
 > forceload add 40705 39985 40750 40015
+> forceload add 40785 39985 40815 40015
 > time set 1000
 > weather clear 100000
 sleep 3
 > fill 40710 -60 39990 40745 -50 40010 minecraft:air
-> kill @e[type=minecraft:bee,x=40705,y=-64,z=39985,dx=45,dy=20,dz=30]
+> fill 40790 -60 39990 40810 -50 40010 minecraft:air
+> kill @e[type=minecraft:bee,x=40705,y=-64,z=39985,dx=115,dy=20,dz=30]
 > setblock 40720 -60 40000 minecraft:beehive[facing=south]
 > setblock 40723 -60 40000 farmersdelight:wild_carrots
-> setblock 40736 -60 40000 minecraft:beehive[facing=south]
-> setblock 40739 -60 40000 minecraft:poppy
+> setblock 40800 -60 40000 minecraft:beehive[facing=south]
+> setblock 40803 -60 40000 minecraft:poppy
 > execute if block 40723 -60 40000 farmersdelight:wild_carrots run say BREED3 carrot placed
-> execute if block 40739 -60 40000 minecraft:poppy run say BREED3 poppy placed
+> execute if block 40803 -60 40000 minecraft:poppy run say BREED3 poppy placed
 > pbot spawn b3 40728.5 -60 40006.5 minecraft:overworld survival
 > summon minecraft:bee 40720.5 -58 40002.5 {HivePos:{X:40720,Y:-60,Z:40000},PersistenceRequired:1b}
 > summon minecraft:bee 40721.5 -58 40002.5 {HivePos:{X:40720,Y:-60,Z:40000},PersistenceRequired:1b}
 > summon minecraft:bee 40719.5 -58 40002.5 {HivePos:{X:40720,Y:-60,Z:40000},PersistenceRequired:1b}
-> summon minecraft:bee 40736.5 -58 40002.5 {HivePos:{X:40736,Y:-60,Z:40000},PersistenceRequired:1b}
-> summon minecraft:bee 40737.5 -58 40002.5 {HivePos:{X:40736,Y:-60,Z:40000},PersistenceRequired:1b}
-> summon minecraft:bee 40735.5 -58 40002.5 {HivePos:{X:40736,Y:-60,Z:40000},PersistenceRequired:1b}
+> summon minecraft:bee 40800.5 -58 40002.5 {HivePos:{X:40800,Y:-60,Z:40000},PersistenceRequired:1b}
+> summon minecraft:bee 40801.5 -58 40002.5 {HivePos:{X:40800,Y:-60,Z:40000},PersistenceRequired:1b}
+> summon minecraft:bee 40799.5 -58 40002.5 {HivePos:{X:40800,Y:-60,Z:40000},PersistenceRequired:1b}
 sleep 30
 > zc4 bees 40721 -58 40000 6
 waitlog \[zc4\] done 20
-> zc4 bees 40737 -58 40000 6
+> zc4 bees 40801 -58 40000 6
 waitlog \[zc4\] done 20
 sleep 150
 > zc4 bees 40721 -58 40000 12
 waitlog \[zc4\] done 20
-> zc4 bees 40737 -58 40000 12
+> zc4 bees 40801 -58 40000 12
 waitlog \[zc4\] done 20
 > data get block 40720 -60 40000 Bees
-> data get block 40736 -60 40000 Bees
+> data get block 40800 -60 40000 Bees
 > pbot remove b3
+> forceload remove 40785 39985 40815 40015
 expect BREED3 carrot placed
 expect BREED3 poppy placed
-count \[zc4\] bee .* flower=40723,-60,40000 >= 1
-look bee positions change between the readings (the bees move); a carrot-hive bee records flower=40723,-60,40000 (or FlowerPos 40723 -60 40000 in the first hive's Bees); the control hive's bees record the poppy 40739 -60 40000. Poppy found and carrot never = real (wild carrot not pollinable); neither found and the bees still frozen = environment (INCONCLUSIVE)
+reject \[zc4\] bee .* flower=40723,-60,40000 hive=40800,-60,40000
+reject 40800, -60, 40000 has the following block data: .*FlowerPos: \{X: 40723,
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rindex('BREED3 carrot placed'):]; z=len(re.findall(r'\[zc4\] bee .* flower=40723,-60,40000 hive=40720,-60,40000', L)); h=len(re.findall(r'40720, -60, 40000 has the following block data: .*FlowerPos: \{X: 40723, Y: -60, Z: 40000\}', L)); c=len(re.findall(r'(?:flower=40803,-60,40000|40800, -60, 40000 has the following block data: .*FlowerPos: \{X: 40803,)', L)); print('SQ-BREED-03 carrot hive: zc4 carrot reads', z, 'hive FlowerPos carrot', h, '| control hive poppy reads', c); sys.exit(0 if (z or h) else 1)"
+look bee positions change between the readings (the bees move); the control hive's bees (77 blocks from the carrot, out of bee range) record the poppy 40803 -60 40000 (the shell's control count above 0) and never the carrot (the rejects). Poppy found and carrot never = real (wild carrot not pollinable); neither found and the bees still frozen = environment (INCONCLUSIVE)
 
 
 @@section 2

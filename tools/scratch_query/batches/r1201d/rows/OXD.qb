@@ -58,7 +58,8 @@ expect oxd01-pipe-oxidized
 > gamerule randomTickSpeed 3
 ## SQ-OXD-08 | random ticks: waxed and non-targets unchanged, a ticking door still ticks (B2)
 @group A
-@reviewed 2026-11-28
+@reviewed 2026-12-13
+@superseded retired by the owner 2026-12-13 (O12, orchestration_2026-12-13b.md): no oxidizing block random ticks on its own, so the self-ticking half has no target; the waxed half is covered by SQ-OXD-02 (waxed block does not age), the aging half by SQ-OXD-01
 @commands As SQ-OXD-01 with a waxed Fluid Pipe and a plain Mechanical Pump next to an aging pipe; a mod door or pane that random ticks on its own
 @pass waxed pipe stays `unaffected,waxed=true`; the aging pipe moves on; a block that random ticks by itself keeps doing so
 @fails waxed pipe aged: `OxidationRules.isAging` ignores wax; the self-ticking block stopped: isRandomlyTicking forced false (B2 not fixed)

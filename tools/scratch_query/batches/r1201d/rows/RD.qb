@@ -2252,16 +2252,15 @@ reject (?i)\[wthit-silk-touch\].*error
 @feature potions
 @group A
 @commands boot
-@pass `Done (`; no `Error occurred while handling event` from `potions.js`, `potion_area.js`, `pnc_tooltips.js`, `bark.js`, `misc_mods.js`, `cooking.js`, `potion_bottling.js`, `tipped_arrows.js`; no `[NCH]` missing item / fluid for `i.log_driftwood`, `f.orange_jam`, the bedroll keys; `[jeiRemove] Registered` count up by 22
+@pass `Done (`; no `Error occurred while handling event` from `potions.js`, `potion_area.js`, `pnc_tooltips.js`, `bark.js`, `misc_mods.js`, `cooking.js`, `potion_bottling.js`, `tipped_arrows.js`; no `[NCH]` missing item / fluid for `i.log_driftwood`, `f.orange_jam`, the bedroll keys; the startup `[jeiRemove] N removed items registered (pack list added)` line is present with N above 0 (removed_items.js; the old "up by 22" was a one-time delta of 2026-11-16, the count moves with every removal)
 @fails the named file
 @jars creativecommon
-@reviewed 2026-11-16
+@reviewed 2026-12-13
 @code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/potions.js development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potion_area.js kubejs/startup_scripts/changes/pnc_tooltips.js kubejs/data/creativeengineering/kubejs/wood/bark.js kubejs/server_scripts/other/misc_mods.js kubejs/server_scripts/cooking/cooking.js kubejs/data/creativebrewing/kubejs/creativebrewing/potion_bottling.js kubejs/data/creativebrewing/kubejs/creativebrewing/tipped_arrows.js kubejs/startup_scripts/removed/removed_items.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js#log_driftwood,bedroll development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/fluid_dict.js#orange_jam
 bootexpect Done \(
 bootreject Error occurred while handling event.*(potions|potion_area|pnc_tooltips|bark|misc_mods|cooking|potion_bottling|tipped_arrows)\.js
 kjsreject \[NCH\].*(log_driftwood|orange_jam|bedroll)
-shell grep -h "\[jeiRemove\] [0-9]* removed items registered" logs/latest.log logs/kubejs/startup.log | tail -2; true
-look the [jeiRemove] Registered count is 22 above the previous run's
+shell grep -h "\[jeiRemove\] [0-9]* removed items registered" logs/latest.log logs/kubejs/startup.log | tail -2; grep -q "\[jeiRemove\] [1-9][0-9]* removed items registered" logs/latest.log logs/kubejs/startup.log
 ## SQ-LE-01 | potion mixes, bottling and tipping counts
 @family server/load/effects
 @feature potions

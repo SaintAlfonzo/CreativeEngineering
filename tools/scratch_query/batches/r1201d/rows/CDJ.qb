@@ -539,7 +539,7 @@ restart
 @pass (a) 5 pickles in slot 7, slots 0-5 empty; (b) no batch, progress 0, slots unchanged; (c) three batches, each slot loses exactly 1 per batch (3, 2, 1, 0), 15 pickles
 @fails (b) starts or (c) takes 2+ from a slot: `FermentingRecipe.assignSlots` (shared-slot fallback still in the installed jar? check the nested `backportedVintage-...-18`)
 @jars creativedelight
-@reviewed 2026-11-16
+@reviewed 2026-12-14
 > forceload add 1240 1200 1255 1215
 > cdevtest rdetail pickle
 > setblock 1245 -60 1205 vintagedelight:fermenting_jar
@@ -548,14 +548,14 @@ restart
 > data merge block 1248 -60 1205 {inventory:{Size:10,Items:[{Slot:0b,id:"vintagedelight:cucumber",Count:2b},{Slot:1b,id:"vintagedelight:cucumber",Count:2b},{Slot:2b,id:"vintagedelight:cucumber",Count:2b},{Slot:3b,id:"vintagedelight:salt_dust",Count:1b}]}}
 > setblock 1251 -60 1205 vintagedelight:fermenting_jar
 > data merge block 1251 -60 1205 {inventory:{Size:10,Items:[{Slot:0b,id:"vintagedelight:cucumber",Count:3b},{Slot:1b,id:"vintagedelight:cucumber",Count:3b},{Slot:2b,id:"vintagedelight:cucumber",Count:3b},{Slot:3b,id:"vintagedelight:cucumber",Count:3b},{Slot:4b,id:"vintagedelight:cucumber",Count:3b},{Slot:5b,id:"vintagedelight:salt_dust",Count:3b}]}}
-> cdevtest tickwarp 3600
-waitlog verb=tickwarp end=done ticks=3600 asked=3600 300
+> cdevtest tickwarp 7300
+waitlog verb=tickwarp end=done ticks=7300 asked=7300 600
 > cdevtest inv 1245 -60 1205
 > cdevtest inv 1248 -60 1205
 > cdevtest inv 1251 -60 1205
 expect verb=inv slot=7 item=vintagedelight:pickle\*5\b
 expect verb=inv slot=7 item=vintagedelight:pickle\*15\b
-look inv lines per jar: (a) 1245: 5 pickles in slot 7, slots 0-5 empty; (b) 1248 unchanged (2, 2, 2 cucumbers, 1 salt), nothing in slot 7; (c) 1251: 15 pickles, slots 0-5 empty. Salt and pickle ids are from the rdetail line: if it names other ids, fix the merges and rerun; 3600 ticks covers three recipe times up to 1200 each
+look inv lines per jar: (a) 1245: 5 pickles in slot 7, slots 0-5 empty; (b) 1248 unchanged (2, 2, 2 cucumbers, 1 salt), nothing in slot 7; (c) 1251: 15 pickles, slots 0-5 empty. Salt and pickle ids are from the rdetail line: if it names other ids, fix the merges and rerun; 7300 ticks covers three batches of the 2400-tick pickle recipe plus 20
 > forceload remove 1240 1200 1255 1215
 reject \[cdevtest\] verb=\S+ .*error=
 

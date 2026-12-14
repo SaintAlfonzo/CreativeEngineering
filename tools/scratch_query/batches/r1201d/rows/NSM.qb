@@ -178,7 +178,7 @@ look 11 dimension-move lines; ls shows only creativeworldgen; nsmY's respawn (lo
 @pass All 11 dimensions open with their biome and noise; `ls world/dimensions` shows only `creativeworldgen/`; sky islands, meta structures and groups locate and generate with terrain adaptation, earth fill and ground match; `[mob-spawns]` and `[bee-nests]` summaries with no rule idle; season and crop season tags (`creativecalendar:`) filled and the season tooltip shows; the Flower Test preset is listed and loads
 @fails Missing dimension: `data/creativeworldgen/dimension` not in the jar. Empty group or meta tag: a script still writing `creativeengineering:` (grep `kubejs/data/creativeworldgen`). No seasons: `kubejs/data/creativecalendar` scripts
 @from batches/r1113/c4_b.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-13
 @absent creativeworldgen:sky_island (a structure id in the jar's worldgen data, not in the registry dump)
 > pbot spawn n8 0 160 0 creativeworldgen:hub creative
 sleep 8
@@ -228,9 +228,9 @@ waitlog \[cwglocate\] census done 900
 waitlog \[dumptags\] wrote 600
 > save-all flush
 waitlog Saved the game 120
-shell W="$(sed -n 's/^level-name=//p' server.properties)"; ls "$W/dimensions"; echo "level.dat is gzip: $(python3 -c "import gzip,sys;d=gzip.open('$W/level.dat').read();print(d.count(b'creativeengineering:'), 'creativeengineering refs;', d.count(b'creativeworldgen:'), 'creativeworldgen refs')")"
+shell W="$(sed -n 's/^level-name=//p' server.properties)"; ls "$W/dimensions"; python3 -I -c "import sys,os,gzip,struct; sys.path.insert(0, os.environ['INST']+'/tools/scratch_query'); import region_blocks as R; b=gzip.open(sys.argv[1]+'/level.dat').read(); root,_=R.nbt(b, 3+struct.unpack_from('>H',b,1)[0], 10); c=lambda v,p: ([p] if isinstance(v,str) and 'creativeengineering:' in v else []) + (sum((c(x,p+'/'+k) for k,x in v.items()),[]) if isinstance(v,dict) else sum((c(x,p) for x in v),[]) if isinstance(v,list) else []); h=c(root,''); reg=[p for p in h if '/fml/' in p+'/']; other=[p for p in h if p not in reg]; print('SQ-NSM-08 level.dat creativeengineering refs: Forge kept registry ids', len(reg), '(allowed, owner 2026-12-13 O8); content refs', len(other), sorted(set(other))[:10]); sys.exit(1 if other else 0)" "$W"
 shell python3 -c "import json,glob,re;s=set();[s.update(re.findall(r'creativeengineering:[a-z_/]+', open(f).read())) for f in glob.glob('kubejs/exported/tags/*_tags.json')];w=[x for x in s if re.search(r'season|crop_season|worldgen|biome|structure|meta/|group/|spawn|bee_nest|wild_flower', x)];print(len(s),'creativeengineering tag ids;', len(w),'worldgen/calendar-like:', sorted(w)[:30])"
-look every chunk line shows a loaded full chunk (11 dimensions; debug= names the status); ls dimensions shows only creativeworldgen; 0 creativeengineering refs in level.dat; the three locates found a target; census lists the groups; no worldgen or calendar tag left under creativeengineering. The Flower Test world preset needs a client (CQ)
+look every chunk line shows a loaded full chunk (11 dimensions; debug= names the status); ls dimensions shows only creativeworldgen; level.dat: creativeengineering refs only in Forge's kept registry ids (fml), 0 content refs (the shell exits 1 otherwise); the three locates found a target; census lists the groups; no worldgen or calendar tag left under creativeengineering. The Flower Test world preset needs a client (CQ)
 
 ## SQ-NSM-09
 @group Old save (NSM fixture)
