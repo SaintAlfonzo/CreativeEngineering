@@ -16,7 +16,7 @@ V = zipfile.ZipFile('../../libraries/net/minecraft/client/1.19.2/client-1.19.2.j
 pal = os.path.join(TMP, 'dragon_breath.png')
 open(pal, 'wb').write(V.read('assets/minecraft/textures/item/dragon_breath.png'))
 # palette: the dragon's breath bottle without every color of the empty glass bottle (glass, outline and stopper), so
-# only the potion's pinks feed the swap (owner, 2026-12-10)
+# only the potion's pinks feed the swap, as the owner picked
 gb = Image.open(io.BytesIO(V.read('assets/minecraft/textures/item/glass_bottle.png'))).convert('RGBA')
 BOTTLE = sorted({'#%02x%02x%02x' % q[:3] for q in gb.getdata() if q[3] == 255})
 EX = ['--palette-exclude', ','.join(BOTTLE), '--palette-tol', '0']

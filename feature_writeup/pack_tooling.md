@@ -624,3 +624,7 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
 Lines moved out of code comments (2026-12-05, plan_rules_fixes.md section 17):
 
 - 2026-12-01: the row library since 2026-12-01 (tools/scratch_query/qrows.py)
+
+Lines moved out of code comments (2026-12-13, plan_rules_fixes.md section 17):
+
+- 2026-12-12: The reference is the assets the jar shipped before the cache, removed from git history on 2026-12-12 (creative-split #17) and kept untracked in frostbittenbackport_assets/reference/shipped_assets_6d710f11b/ (tools/test_frostbitten_assets.sh)

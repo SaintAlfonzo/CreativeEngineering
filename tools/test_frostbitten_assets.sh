@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-only
 # FBB-H04: Frostbitten Backport's 26.4 asset cache built offline (AssetCacheTest). Usage:
-#   tools/test_frostbitten_assets.sh [CLIENT_JAR [OBJECTS_DIR]]
-# Defaults: the launcher's newest 26.4 client jar and its assets/objects (ATLauncher layout, two folders above the
-# instance). The reference is the assets the jar shipped before the cache, removed from git history on 2026-12-12
-# (creative-split #17) and kept untracked in frostbittenbackport_assets/reference/shipped_assets_6d710f11b/. Needs
-# development/frostbittenBackport/build/classes (./gradlew :frostbittenBackport:compileJava --offline first).
+# tools/test_frostbitten_assets.sh [CLIENT_JAR [OBJECTS_DIR]] Defaults: the launcher's newest 26.4 client jar and
+# its assets/objects (ATLauncher layout, two folders above the instance). The reference is the assets the jar
+# shipped before the cache. Needs development/frostbittenBackport/build/classes (./gradlew
+# :frostbittenBackport:compileJava --offline first).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LAUNCHER="$(cd "$ROOT/../.." && pwd)"
