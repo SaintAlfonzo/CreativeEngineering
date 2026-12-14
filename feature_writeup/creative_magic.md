@@ -21,9 +21,11 @@ effects are Creative Brewing's ([creative_brewing.md](creative_brewing.md) 4.2).
   own `DeferredRegister`s for blocks and items under namespace `creativeengineering`, registering `dark_fire` and
   `flint_and_terrasteel`; Creative Common's `CreativeEngineering.BLOCKS` holder and `block/CreativeEngineeringBlocks` are
   gone), `CMGConfig`, `MagicMixinPlugin`.
-- **Mixins:** `creativemagic.mixins.json`, 7 common: `CycleEnchantmentMixin`, `StockpileEnchantmentMixin`,
+- **Mixins:** `creativemagic.mixins.json`, 14 common, none client: `CycleEnchantmentMixin`, `StockpileEnchantmentMixin`,
   `RecoveryEnchantmentMixin` (gated on `nock_enough_arrows`), `TrinketCaseInventoryMixin`, `TrinketCaseSlotMixin`,
-  `TrinketCaseMenuMixin`, `ItemBackedInventoryAccessor` (gated on `botania`).
+  `TrinketCaseMenuMixin`, `ItemBackedInventoryAccessor` (gated on `botania`), the liquid XP bridge (`MemoryStickItemMixin`,
+  `PneumaticCraftUtilsMixin`, `XpHelperMixin`, `XpPumpUpgradeWrapperMixin`, `XPFluidManagerMixin`) and the portal gates
+  `IPFireGateMixin`, `IWLightningPortalFrameMixin` (count as of 2026-12-14).
 - **Config:** `[botania]` (`trinketCaseAnyItem`) in `config/creativemagic-common.toml`, carried from the CE file on the
   first boot (`ConfigRename.carrySections`); `configs_edited/root_config/creativemagic-common.toml`.
 - **Resources:** Dark Fire blockstate, models and animated textures, Flint and Terrasteel model and texture. The pack

@@ -38,7 +38,8 @@ built 2026-12-06.
   (`temperature #82`).
 - **Ice ball** (stacks to 16): thrown like a snowball (by hand, dispenser, Frostbitten); deals its speed x 1.3 rounded
   up (2 from a player, 3 from a Frostbitten). No recipe in the jar (26.4 has none); the pack's are in section 1.1.
-- **Sharp icicle**: a weapon, +1.5 attack damage and -2.0 attack speed (a stone knife), 4 uses (CS-82).
+- **Sharp icicle**: the pack's icicle is Immersive Weathering's (+2.5 attack damage, 8 uses; owner ruling O3, 2026-12-13); the jar's own
+  (+1.5 damage, 4 uses, CS-82) is not what a player holds (CS-204: always registered, hidden in JEI).
 - **Freezing** (`frostbittenbackport:freezing`, color 0x9EEEEE): freezes the holder as powder snow does (+1 frozen tick
   a tick) and stops thawing; fully frozen, freeze damage is 1.5 every 2 s instead of 1; snowflake particles; a sound when
   it starts. Potions (the jar's own potion mixes, `creative-split #11`): awkward + ice ball -> Freezing (45 s),
@@ -188,8 +189,8 @@ In game (`temperature #20`, `#29`, `#30`):
   they shake and turn (Frostbitten, zombie, zombie, stray) with a conversion sound; the same mobs wearing leather boots
   never turn; one pulled out mid-shake stops shaking and starts over.
 - [ ] **FBB-06 Spawns and drops:** a snowy plains or ice spikes at night -> Frostbitten among the zombies, some with ice
-  balls, a few with sharp icicles; killed, they drop rotten flesh and ice balls; a sharp icicle picked up hits for knife
-  damage and breaks after 4 hits. A baby Frostbitten (spawn egg on an adult) has the 26.4 baby texture.
+  balls, a few with sharp icicles; killed, they drop rotten flesh and ice balls; a sharp icicle picked up hits for +2.5
+  attack damage and breaks after 8 hits. A baby Frostbitten (spawn egg on an adult) has the 26.4 baby texture.
 
 In game, part B (`temperature #31`, `#32`; UI checks also in [user_checks.md](testing/user_checks.md)):
 
@@ -221,7 +222,8 @@ In game, part B (`temperature #31`, `#32`; UI checks also in [user_checks.md](te
   2-high pillar) -> no water falls out; breaking it follows FBB-41. (`temperature #32`, `biomes #26`, CS-92)
 - [ ] **FBB-41 Broken thin ice:** (`biomes #26`, CS-153, CS-205) mine a thin ice block set over air on a pillar ->
   air, no water; on a pond, mine a thin ice block with 2 open water source blocks beside it (dig the ice off two
-  sides) -> it turns to water; mine one in the middle of an iced-over pond (only thin ice on its sides) -> air, the
+  sides) -> it turns to water (rule as built: `ThinIceRule`, at least 2 of the 4 side neighbors are water sources that are
+  not thin ice, open or waterlogged; otherwise air; FBB-41 rerun after the 2026-12-14 15:10 build is pending); mine one in the middle of an iced-over pond (only thin ice on its sides) -> air, the
   water below stays still; jump onto thin ice over air until it cracks through -> air; a torch beside thin ice with
   only thin ice around it -> it melts to air.
 - [ ] **FBB-39 Ice cave layout:** a new world, `/locate biome terralith:cave/ice_caves`, walk a cave and dig into a

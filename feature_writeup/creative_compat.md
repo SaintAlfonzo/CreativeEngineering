@@ -268,7 +268,7 @@ corpse: nothing; no bow, no spawn clothes), every piece dropping on death (drop 
 or loot not yet rolled keeps it a corpse; putting an item back first stops it; a frozen corpse never opened never
 despawns. **CMP-55** risen stray with Supplementaries and Survivality loaded (both mix Stray): rising never crashes the
 server (`corpses #10`), the stray is bare on a client, and after a server restart it is still there (never despawns)
-and still bare.
+and still bare. CMP-54 PASS in r1213b5 (2026-12-14); the restart part and CMP-55 stay owner and client checks.
 
 Box move and squid (2026-11-24, `creative-compat-publish #8`, `#9`): SQ-CMP-09s and CQ-CMP-09 superseded by SQ-CEN-09 and
 CQ-CEN-02 (the box is Creative Engineering's, [creative_engineering.md](creative_engineering.md) 4.2); squid and whales

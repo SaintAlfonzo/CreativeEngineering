@@ -396,7 +396,10 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   or in lava; Fire Resistance stops the damage. A desert at noon in the wet season reads hot too.
 - [ ] **CSW-04 Hearth:** build a closed room with a Hearth (no Smokestack through the roof: in Cold Sweat 2.4.5 a
   Smokestack chain is a pipe that lets the warm air out at its far end), fuel with coal, stand inside in a snowy biome ->
-  Warmth effect inside only; a potion in the Hearth spreads its effect; a blocklisted effect is refused.
+  Warmed II inside only (since `temperature #102`; Cold Sweat's own Warmth is gone); a potion in the Hearth spreads its
+  effect; a blocklisted effect is refused. The pack keeps Cold Sweat's `Automatic Hearth = false`, so the Hearth heats only
+  while a redstone signal reaches its east or south side (north-facing; turns with it): put a redstone block there. A
+  fueled Hearth without a signal does nothing (`temperature #41`, plan_scratch_fixes_1213_decisions.md D6).
 - [ ] **CSW-05 Sewing Table:** sew goat fur onto an iron chestplate -> insulation tooltip; survives a netherite smithing
   upgrade.
 - [ ] **CSW-06 Wetness:** stand in rain in a plains biome, then in Mid Winter over a plains or forest where it
@@ -558,7 +561,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-39 Felsic:** full Felsic set -> no Fire Resistance; in a frozen peaks night the body never falls below
   chilly (`/elementstemp`); in the Nether it acts as epic armor (3 levels toward comfortable) and heat damage still
   hurts at burning. (`temperature #90`, `#59`)
-- [ ] **CSW-40 Hearth, Boiler, Icebox:** stand by a fueled Hearth in the cold -> the clothing line moves toward
+- [ ] **CSW-40 Hearth, Boiler, Icebox (each with a redstone block on a heating side, below the Icebox; D6):** stand by a fueled Hearth in the cold -> the clothing line moves toward
   comfortable and the body follows; Icebox with one Smokestack on top in a desert -> cools (without one it only chills
   its slots); no potion goes into the Hearth; clay and clay balls
   are no fuel; hover coal, blaze rod, snowball, blue ice -> "Fuel: Hearth 55 heat, Boiler 55" style line. (`temperature
@@ -613,9 +616,10 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   never takes damage. A cow that spawned in the snowy plains (not summoned elsewhere) stays fine (spawn acclimation).
   (`temperature #9`)
 - [ ] **CSW-55 Water mobs:** a cod in a frozen ocean and a tropical fish moved into it with a bucket -> the tropical
-  fish carries Chilly (not vanilla slowness; owner ruling 2026-12-12), the cod no level effect, never damaged; out of the water they read the air. (`temperature #9`)
+  fish carry no `creativeelements:` level effect (water mobs read their range's home value, with no spawn acclimation since 2026-12-14, `temperature #110`, plan_scratch_fixes_1213_decisions.md D5; the earlier Chilly fish came from acclimation), never damaged; heated water still acts (CSW-86); out of the water they read the air. PASS in r1213b2. (`temperature #9`)
 - [ ] **CSW-56 Villagers:** a new snowy village -> most villagers wear leather boots, some a leather chestplate or
-  leggings, no helmets (drawn only with MCA); none take frost damage on a blizzard night. A desert villager moved by
+  leggings; a dressed head is an armor helmet (leather or goat fur) 20% of the time (owner ruling R2, 2026-12-13,
+  `temperature #118`), else a hat or hood (Snowy Hood, Snow Fox Hat); other slots keep the CS-176 rates (drawn only with MCA); none take frost damage on a blizzard night. A desert villager moved by
   boat into a snowy biome at night is slowed and stops breeding; a pillager or witch spawned in a desert (acclimated to
   it, 30 points) and moved to the same spot at night loses a heart every 10 s once it reads freezing (a witch drinks
   a Healing potion when hurt, so it shows the freezing level effect but keeps its hearts); one spawned in
@@ -667,7 +671,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   cut 1 -> 4). (`temperature #40`)
 - [ ] **CSW-67 Warmth and Frigidness:** stand by a fueled Hearth in a cold biome with no armor -> Warmed II is on (no
   Cold Sweat Warmth since row temperature #102) and the target is 2.5 levels (37.5) warmer, never past warm; an Icebox in
-  a desert -> Chilled II, 37.5 cooler, never past chilly. (`temperature #58`, `#41`, `#102`)
+  a desert -> Chilled II, 37.5 cooler, never past chilly; both with a redstone block on a heating side (D6). (`temperature #58`, `#41`, `#102`)
 - [ ] **CSW-68 Drift speed:** with `/elementstemp` once a second, no armor in a cold river -> the body moves about 1.5x
   the dry speed; set on fire in a warm biome -> it reaches burning within seconds, in lava faster still; in powder snow it
   falls fast but slower than on fire; a full set of any armor slows it 40%, of leather or fur 60%. (`temperature #67`,

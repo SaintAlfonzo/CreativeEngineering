@@ -23,7 +23,7 @@ earlier ([creative_magic.md](creative_magic.md)).
     serializers, shield items, backpack skins, stepstool channel and Curios listeners, air brake, Bottled Air, shield
     listeners, copper tier; client: shield item properties, stepstool key and client tick), `CEQConfig`,
     `EquipmentMixinPlugin` (a `GatedMixinPlugin`).
-- **Mixins:** `creativeequipment.mixins.json`, 20 common, none client, SRG with `remap = false`, member prefixes still
+- **Mixins:** `creativeequipment.mixins.json`, 25 common and 7 client as of 2026-12-14 (the 20 below plus the copper poisoning, echo armor (2), Immersive armor material (2), Wardrobe apron and Curios quiver and column mixins; client: 3 backpack skin, the armor bar renderer pair, 2 Curios screen mixins), SRG with `remap = false`, member prefixes still
   `creativeengineering$`: the 20 sweep B Equipment rows (stepstool 2, shields 6, backpack skins 6, Easy Elytra Takeoff 2,
   copper pickaxe, armor enchantability, armor cap, bone meal charm). Gated on their mod: Sophisticated Backpacks,
   Easy Elytra Takeoff, Everything Copper. The rest target vanilla. The three backpack skin mixins that target client

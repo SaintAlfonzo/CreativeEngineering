@@ -701,6 +701,22 @@ counts as open ground for path planning, and mobs walk across it (under their 9.
 it counts as blocked: mobs treat it like a low solid block, jumping onto it or going around it, and won't plan a path
 into it. At full height it is a full block. The 2026-11-18 audit wrongly listed this as different per mod.
 
+### 3.12 Electrified blocks, pylons and the cold blocks (Creative Elements, 2026-12-14)
+
+Owner ruling R5 ([plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md), `blockrunner #39`), tiers in
+`kubejs/data/creativeelements/kubejs/tags/surface_tags.js`:
+
+- **Insulated blocks** (block, bars, door, trapdoor, fence, fence gate) walk like rubber: `soft`, 0.88x.
+- **Pylons** are `metal` (1.25x). An LV or MV pylon walks `soft` instead while the face on top carries rubber:
+  `surface/RubberTop` reads the pylon's `axis` and `insulated_<side>` state (an upright pylon's top is an axis end and
+  never has rubber; sideways, the east face on top along X, the north face along Z), so the client predicts the same
+  speed. HV pylons take no rubber and stay metal. WTHIT shows the same tier (`RunSpeed`).
+- **Power Grid LV button:** `decorative`, 1.00x, like the other small blocks.
+- **Frostbitten Backport and Cold Sweat blocks** (`SQ-BRA-03`): packed ice brick shapes walk like packed ice bricks,
+  snow bricks like Immersive Weathering's, and the Cold Sweat machines (hearth, boiler, icebox, sewing table,
+  smokestack, thermolith, minecart insulation) are `machinery`. Plant-like blocks without collision need no tier here.
+  Rerun `SQ-BRA-03` PASS 2026-12-14 (0 walkable blocks without a tier); BR-109 PASS.
+
 ## 4. Limits and decisions
 
 **Limits**
@@ -977,11 +993,13 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
   damage, stops 3 blocks under the top; from 70 blocks -> stops 4 blocks under the top; into a 2-block pile from 10
   blocks -> stops 1 block above the bottom snow block; under the stand height no sideways movement. (`blockrunner #35`)
 - [ ] **BR-108 Powder snow climb (CS-40):** bare feet and a zombie in a 3-deep powder snow hole -> jumping or walking into
-  the side climbs up quickly (leather boot rate); a stray and warm boots stand on top. (`blockrunner #36`)
+  the side climbs up quickly (leather boot rate); a stray and warm boots stand on top. A zombie with no path to a
+  target never walks into the side (vanilla path malus), so the zombie half takes a 1-deep step; powder snow traps
+  keep working (plan decision D2). PASS in r1213b1 (2026-12-14). (`blockrunner #36`)
 - [ ] **BR-109 Insulated and pylon speeds (R5, 2026-12-13):** stand on an insulated block and an insulated fence ->
   soft (0.88x, WTHIT `Soft`); an upright LV pylon and any HV pylon -> metal (1.25x); a sideways LV or MV pylon with
   rubber on its top face -> soft, with rubber only on a side face -> metal; the Power Grid LV button -> 1.00x.
-  Queue: r1212L/BR_speed.qb. (`blockrunner #39`)
+  Queue: r1212L/BR_speed.qb. PASS in r1213b1 (2026-12-14). (`blockrunner #39`)
 
 **Server side (only when the dedicated server is back)**
 - [ ] **BR-27 Server parity:** with the new Creative Common jar on the server, repeat BR-11, BR-15 and BR-17 while connected. -> Same values, and no rubber-banding when walking across camo'd frames.

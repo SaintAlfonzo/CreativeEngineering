@@ -115,6 +115,20 @@
   - Temperature effect icons use the new seven-level art.
   - From Minecraft 26.4: Frostbitten, the Frost effect, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
 
+## Test Fixes <!-- icon: minecraft:iron_boots -->
+
+- **Fixed:** Corrections from the 2026-12 test rounds:
+  - Insulated blocks, bars, doors, trapdoors, fences and fence gates walk at rubber speed (0.88x). Pylons walk at metal speed (1.25x); a sideways low or medium voltage pylon with rubber on its top face walks at rubber speed. The Power Grid low voltage button walks at 1.00x.
+  - Villagers in cold biomes wear an armor helmet (leather or goat fur) in 20 % of dressed heads, otherwise a hat or hood [no helmets].
+  - A frozen corpse rises once only its worn armor and held items are left; the risen mob wears and holds exactly those, drops them on death and never despawns.
+  - Cod, salmon and tropical fish show no temperature effect in unheated water anywhere [a cod from a frozen ocean read hot everywhere].
+  - Mining Immersive Weathering thin ice leaves water only beside 2 open water sources, otherwise air [a second water source stayed].
+  - Snowfall covers fences, fence gates, slabs and stairs.
+  - Mobs sunk in snow stop climbing out when mob climbing is off.
+  - Ghasts no longer drop tentacles. Instant Damage plus Collapsing takes 6 health [9].
+  - Lone villagers spawn naturally [never]. Tree-top crow nests generate in about 1 in 8 forest chunks [1 in 16]. Myrtrees rubber trees no longer generate in the 23 biomes that still had them.
+  - Snow drifts no longer form walls taller than a block or sit on permafrost in shallow piles.
+
 ## Food and Farming Fixes <!-- icon: minecraft:cooked_beef -->
 
 - **Fixed:** Food, farming and cooking corrections:
