@@ -230,6 +230,10 @@ i.fez = 'simplehats:fez';
 i.fishing_hat = 'simplehats:fishing_hat';
 i.bandana = 'simplehats:bandana';
 i.bandanargb = 'simplehats:bandanargb';
+i.simplehats_sombrero = 'simplehats:sombrero';
+i.cowboy = 'simplehats:cowboy';
+i.cowboyrgb = 'simplehats:cowboyrgb';
+i.palmtree = 'simplehats:palmtree';
 i.t_seeds_blueberry = '#forge:seeds/blueberry';
 // Hearth and Harvest kept content (hearth_and_harvest.md 2.1, 3.1), Creative Delight member hearthandharvest
 i.hops = 'hearthandharvest:hops';
