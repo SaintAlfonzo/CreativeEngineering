@@ -579,3 +579,4 @@ creativeelements:gold_witch_hat,fiber,"R40 (hats fiber): cloth master witch hat,
 creativeelements:amethyst_witch_hat,fiber,"R40 (hats fiber): cloth master witch hat, amethyst trim; newer than the 2026-12-10 dump (IP-65, plan_item_physics_3_decisions.md)"
 creativeelements:diamond_witch_hat,fiber,"R40 (hats fiber): cloth master witch hat, diamond trim; newer than the 2026-12-10 dump (IP-65, plan_item_physics_3_decisions.md)"
 frostbittenbackport:parched_spawn_egg,technical,"spawn eggs technical (rung 5 spawn_egg), JEI visible (R46); newer than the 2026-12-10 dump (IP-65)"
+brewinandchewin:tankard,wood,item-physics #27: wooden container like the bowl (woodenContainers): floats and burns to ash

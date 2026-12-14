@@ -7,6 +7,7 @@
   "mixins": [
     "fruitsdelight.FruitsDelightFoodDataAnchorMixin",
     "hostiledelight.DioxideDrownMixin",
+    "hostiledelight.CollapsingHurtMixin",
     "mysteriousmountainlib.MmlibFoodPropertiesMixin",
     "upgradeaquatic.MulberryJamMasonJarMixin",
     "fruitsdelight.FruitsDelightLeafCheckMixin",
