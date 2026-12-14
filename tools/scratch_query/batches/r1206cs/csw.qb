@@ -2811,12 +2811,13 @@ look CSW-55: the entities nbt lines carry each fish's creativeelements acclimati
 > forceload remove {WO1-6} {WO3-6} {WO1+6} {WO3+6}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-56 | Villagers: snowy village villagers wear leather (no helmets) and take no frost damage; a desert villager moved to the snow is slowed; pillager and witch hurt past +3
+## CSW-56 | Villagers: snowy village villagers wear leather (helmets only leather or goat fur) and take no frost damage; a desert villager moved to the snow is slowed; pillager and witch hurt past +3
 @group B fresh normal world (snowy village, desert)
 @commands (summoned mobs are acclimated to the spawn biome at once, so the pen mobs' acclimation is reset to 0 after the summons: the doc's 'summoned elsewhere') snowy village target, mid winter midnight, `weather thunder`; forceload, a bot in the village, tickwarp 400; `cdevtest entities` of `#zq:villagers` with NBT; an MCA villager summoned in the located desert, first reading, teleported onto a pad in the village; a pillager and a witch summoned on the pad; tickwarp 1200; ActiveEffects, Health
-@pass at least one village villager with `minecraft:leather_boots`, none with a helmet item; village villagers at full health; the moved villager has a `creativeelements:` level effect (freezing; temperature #78 replaced slowness); pillager Health below max; the witch carries the `creativeelements:freezing` level effect (a witch drinks a Healing potion whenever it is hurt, so its Health stays at max: r1211w3b 26/26 while the pillager fell to 10/24). LOOK: armor drawn only with MCA (client), breeding stop
+@pass at least one village villager with `minecraft:leather_boots`; a head-slot armor helmet only `minecraft:leather_helmet` or `cold_sweat:goat_fur_helmet` (ruling R2, plan_scratch_fixes_1213.md: a dressed head is that helmet 20% of the time, else a hat or hood; with 7 villagers no helmet count is demanded; Wardrobe hats and the cleric's Immersive Armors robe or divine hood are hats); village villagers at full health; the moved villager has a `creativeelements:` level effect (freezing; temperature #78 replaced slowness); pillager Health below max; the witch carries the `creativeelements:freezing` level effect (a witch drinks a Healing potion whenever it is hurt, so its Health stays at max: r1211w3b 26/26 while the pillager fell to 10/24). LOOK: armor drawn only with MCA (client), breeding stop
 @fails MobTemperature.init villager leather (EX-10), MobRules villager and illager kinds
 @target minecraft:village_snowy structure
+@reviewed 2026-12-14
 @from CSW-56
 pace 0.5
 > gamerule doDaylightCycle false
@@ -2868,7 +2869,9 @@ expect has the following entity data: \[.*"forge:id": "creativeelements:(freezin
 expect Pillager has the following entity data: (1?\d\.\d+|\d+)f$
 expect Witch has the following entity data: \[.*"forge:id": "creativeelements:freezing"
 reject Pillager has the following entity data: 24\.0f$
-look CSW-56: no village villager wears a helmet (ArmorItems head slot); village villagers' health in the entities lines at max; blizzard night frost damage none
+# ruling R2: any armor helmet other than leather or goat fur fails (Wardrobe `*_helmet` ids are hats, the cleric hood is immersive_armors robe or divine)
+reject verb=entities type=mca:\S+ .*ArmorItems:\[.*id:\\"(?!minecraft:leather_helmet\\"|cold_sweat:goat_fur_helmet\\"|wardrobe:|immersive_armors:(robe|divine)_helmet\\")[a-z0-9_.-]+:[a-z0-9_./-]*helmet\\"
+look CSW-56: head slot (last ArmorItems entry) is a hat, hood, leather or goat fur helmet, never another armor helmet (also one not named `*helmet`); village villagers' health in the entities lines at max; blizzard night frost damage none
 > weather clear
 > kill @e[tag=c56]
 > pbot remove c56
