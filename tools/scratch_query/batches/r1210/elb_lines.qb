@@ -95,7 +95,7 @@ reject \[elbq\] .*error
 ## SQ-ELB-32 | Rod line across live MV and HV rows: breaks at once with an MV shock, no hold, 20 % durability
 @group A
 @commands MV and HV 5-copper rows one block up, both ends wired (electrum, steel), each with a stone landing shelf behind it as in SQ-ELB-31 (the HV row moved to z 20070 so its shelf fits); a bot casts across each; `/elbq line` at cast, `/elbq` and `/elbq line` at 1.5 s; rod Damage
-@pass ELB-32: both cast reads show a rod line (SETUP); no landed hook whose line misses its row (AIM); neither bot held, both Shocked II (an MV shock), both lines gone at 1.5 s (lines=0), both rods Damage 12 or 13. A landed hook whose line crosses the row and no shock is a product fault. An AIM or SETUP failure is a BATCH-FAULT
+@pass ELB-32: both cast reads show a rod line (SETUP); no landed hook whose line misses its row (AIM); neither bot held, both Shocked II (an MV shock), both lines gone at 1.5 s (lines=0), both rods Damage 12 or 13. The HV bot starts at 60 max health (read health=60 before the cast, SETUP) and ends Shocked II with health under 60: an HV line shock deals the HV source's full damage, about 29.9 (R114), which killed a 20-health bot that NumaRevive then reset to health 20 and Shocked 0 (r1213b5; plan_shocked_electrified_decisions.md SE-39). A landed hook whose line crosses the row and no shock is a product fault. An AIM or SETUP failure is a BATCH-FAULT
 @fails LineRules.effect / holderLevel / breaksAtOnce, LineShocks.breakLine and wear
 @family server/player/effects
 @reviewed 2026-12-14
@@ -148,12 +148,13 @@ sleep 5
 > pbot inv b32h set 0 minecraft:fishing_rod 1
 > pbot inv b32h select 0
 > pbot look b32h 0 -15
+# SE-39: the HV shock (about 29.9) would kill a 20-health bot and NumaRevive would reset it; 60 max health survives it
+> attribute b32h minecraft:generic.max_health base set 60
+> effect give b32h minecraft:instant_health 1 4 true
 sleep 1
-# 2026-12-14 probe (diagnostic only, same checks): r1213b2 read the HV bot at 1.2 s with shocked=0, health 20 and its
-# line gone (cross on the copper row). The HV bot casts alone first, `elbq` and its ActiveEffects every 0.2 s from the
-# cast to 2 s; then the MV bot casts and is read at about 1.2 s as before. LineShocks.shock returns early only for
-# level 0, a dead entity, Shocked.immune or Abilities.invulnerable; perfBot invulnerability is Entity.setInvulnerable
-# (and `pbot vulnerable on` above), so it is not the cause.
+> elbq b32h
+# The HV bot casts alone first, `elbq` and its ActiveEffects every 0.2 s from the cast to 2 s (Shocked lasts 2 s);
+# then the MV bot casts and is read at about 1.2 s.
 pace 0
 > pbot useitem b32h main
 > elbq line b32h
@@ -181,7 +182,8 @@ expect (?P<SETUP_cast_rod_line_read_hv>\[elbq\] line who=b32h kind=rod end=hook 
 count (?P<AIM_landed_hook_line_misses_mv_row>\[elbq\] line who=b32m kind=rod (?=.*ground=true)(?!.*cross=\S*(?:2032[89]|2033[012]),-59,20038=)) == 0
 count (?P<AIM_landed_hook_line_misses_hv_row>\[elbq\] line who=b32h kind=rod (?=.*ground=true)(?!.*cross=\S*(?:2032[89]|2033[012]),-59,20070=)) == 0
 expect \[elbq\] who=b32m held=false immune=false shocked=2
-expect \[elbq\] who=b32h held=false immune=false shocked=2
+expect (?P<SETUP_hv_bot_max_health_60>\[elbq\] who=b32h held=false immune=false shocked=0 health=60 x=)
+expect \[elbq\] who=b32h held=false immune=false shocked=2 health=(?:[1-9]|[1-5][0-9])(?:\.\d)? x=
 count \[elbq\] line who=b32m lines=0$ >= 1
 count \[elbq\] line who=b32h lines=0$ >= 1
 expect verb=pbot\.inv bot=b32m slot=0 item=minecraft:fishing_rod\*1\{Damage:1[23]\}
