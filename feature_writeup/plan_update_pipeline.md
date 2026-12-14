@@ -204,3 +204,6 @@ instance's `instance.json`).
 - 2026-12-13: Vinery 1.3.10 source found (direct); client flow proposed (D9, D10); packwiz defined.
 - 2026-12-13: D9, D10 answered (R9, R10); build order written.
 - 2026-12-13: R11 Large Meals ships in the pack; steps 2 to 4 started.
+- 2026-12-13: R11 is replaced: Large Meals is bundled into its Creative Delight member (`creative-delight-members #8`) and is no
+  longer a donor jar, so it is out of `donors.csv` and `UPSTREAM_DONORS`, and the earlier counts that name it are one
+  fewer.

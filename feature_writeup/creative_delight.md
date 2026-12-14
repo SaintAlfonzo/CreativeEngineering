@@ -2262,7 +2262,8 @@ code plus built-in packs `packs/cookingforblockheads/`, `packs/incubation/`.
 | display | Display Delight LGPLv3, 5 Farmers 3D models (MIT); tray textures are FD's (MIT) | LICENSE + NOTICE (LGPL text, MIT) | OK; NOTICE names FD's tray textures (2026-11-05) |
 | fungi, veggies | MIT | LICENSE + MIT NOTICE | OK |
 | vintage | MIT 0.1.6 + GPL-3.0 KOTS fixes | LICENSE + NOTICE naming KOTS | OK |
-| golden, largemeals, roll, miners | ARR; donor route | classes only, 0 donor hits | OK |
+| golden, roll, miners | ARR; donor route | classes only, 0 donor hits | OK |
+| largemeals | MIT (owner, 2026-12-13); jar says ARR | art and data bundled, NOTICE with MIT text | OK |
 | oceanic | jar MIT, Modrinth ARR; donor route since 33.1 | classes only, 0 hits | OK (conflict moot) |
 | rustic | ARR in mods.toml (owner says MIT, unconfirmed) | classes + `glowing_calamari_crate` (2 PNGs derived from Rustic's `calamari_crate`) | fix |
 | cannedgoods (repack) | CannedGoods 1.19.2-3, AFL-3.0 | NOTICE with AFL text and change list | OK |

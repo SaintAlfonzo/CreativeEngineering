@@ -51,3 +51,8 @@ screenshot here. Replies are saved as screenshots in `communications/` (repo roo
 >
 > Thanks,
 > SaintAlfonzo
+
+## Brewin' And Chewin' (`creative-brewing #6`)
+
+**Not sent (owner, 2026-12-13).** Releases 1.19-2.0 and 4.5.0 both declare MIT in the jar. The CurseForge and Modrinth
+project pages say All Rights Reserved. Our port and the Creative Brewing logo rest on the jar license.

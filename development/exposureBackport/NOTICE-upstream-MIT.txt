@@ -10,11 +10,15 @@ all copies or substantial portions of their code:
   Exposure: Expanded by Sparkwave (with JohnRamRu)
                                     https://www.curseforge.com/minecraft/mc-mods/exposure-expanded
 
+Logo (exposure_backport_logo.png): the Exposure icon by mortuusars (MIT) on the blueprint background of Create by simibubi and The
+Creators of Create (MIT, entity/blueprint_large.png, cropped).
+
 -------------------------------------------------------------------------------------------------------
 MIT License
 
 Copyright (c) mortuusars (Exposure, Exposure Polaroid, Exposure Catalog)
 Copyright (c) Sparkwave, JohnRamRu (Exposure: Expanded)
+Copyright (c) 2019 simibubi (Create: the logo background)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

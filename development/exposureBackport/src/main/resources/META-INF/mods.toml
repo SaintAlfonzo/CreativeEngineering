@@ -13,7 +13,9 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="mortuusars; 1.19.2 backport: SaintAlfonzo"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/exposure"
-logoFile="exposure_icon.png"
+# Credits in NOTICE-upstream-MIT.txt (in the jar).
+logoFile="exposure_backport_logo.png"
+logoBlur=false
 description='''${mod_description}'''
 
 [[dependencies.exposure]]

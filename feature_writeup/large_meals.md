@@ -4,7 +4,8 @@ Investigation written 2026-10-30 for TODO `largecontent/mod-additions #12` (the 
 section 4.2): member `backportedLargeMeals 1.3.0-ce-19.2-01` nested in the Creative Delight jar; installed in `mods/` (CD jar 2026-11-02 14:01), scratch run r1102b (8), not played (deep scan 2026-11-02).
 **Owner decisions D1-D9 answered 2026-11-01** (section 5); the sections below are updated to match.
 **License ruling (owner, 2026-12-13): Large Meals is MIT.** It replaces the All Rights Reserved reading below; the
-member still loads its art from the donor jar.
+member no longer uses the donor route: its textures, models, lang and loot files are in its own resources, with
+`NOTICE-upstream-MIT.txt` (`creative-delight-members #8`). The donor description below is the 2026-11-01 build.
 
 Jar: `devmods/toBackport/largemeals-1.20.1-1.3.0.jar`, unpacked to `DecompiledMods/largemeals-1.3.0/`, code in
 `DecompiledMods/largemeals-1.3.0-src/` (7 classes). Forge 1.20.1 only, so a **port is needed**. License **All Rights
@@ -339,8 +340,14 @@ crafts; Large Meals Chicken Curry has no recipe at all: `creativedelight:farmers
 - [ ] **LGM-22:** Eat Pufferfish Broth -> Comfort 1 min and Nausea about 5 s; no poison
 - [ ] **LGM-23:** Can Omurice, Mushroom Pot Pie and Roasted Rack of Mutton (placed block + cans), then open each can -> can crafts; uncanning gives servings
 - [x] **LGM-24:** JEI uses of the raw and cooked mutton rack -> no can recipe *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*
+- [ ] **LGM-25:** With no `largemeals-1.20.1-1.3.0.jar` in `upstream/`, start the game -> it starts; every Large Meals
+  item and feast block has its texture and name; a sheep killed with a knife still drops the rack
 
 ## 9. History
+
+- 2026-12-13: art and data bundled into the member (`creative-delight-members #8`), donor loading and the `build_deploy.py` donor
+  entry removed. 70 files match the donor jar except `en_us.json` (rewritten as the translator served it). Source only:
+  not built or installed.
 
 - 2026-11-04 (plan_meals_rolls_bbq.md A): Pufferfish Broth Nausea 5 s; feast cans for the three feasts; pot pie and plate-meal family overrides; LGM-21..24 added. Built into the CD jar; generator output waits for `/dumpall`.
 - 2026-11-02 (deep scan): CD jar with the member in `mods/` since 2026-11-02 14:01; scratch r1102b: SQ-LGM-01 to -09 PASS, SQ-LGM-10 FAIL (curry recipe id clash with Ender's).
