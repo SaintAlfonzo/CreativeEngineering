@@ -612,7 +612,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass witches only inside each; swamp hut cats still spawn (ST-327)
 @fails no witches: wrong box type for the piece layout
 @from batches/r1101/w2_worldgen.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-14
 # 2026-12-02 r1203 bf2: spawn-monsters=false (scratch default): no monster ever spawned during the tick warps. The box lookup the spawner uses is
 # read with /cwgspawnbox from a grid of markers (8 x 8 columns, 8 blocks apart, 8 heights), /cdevtest natspawn runs the real spawner
 # 2026-12-03 r1203b: the located wagon and hut are parts of creativeworldgen:meta/witch_coven: a part hit prints "of <meta>, part <member>" (StructureSpawnBoxes line 383), so the expects take both forms; the grid of the wagon and hut is 4 blocks apart (an 8 spacing can skip a 7-wide piece box)
@@ -651,9 +651,8 @@ capture SH nearest minecraft:swamp_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > tp qa {SH1+50} 110 {SH3}
 sleep 40
 > kill @e[type=minecraft:marker,tag=bx]
-> summon minecraft:marker {SH1} 100 {SH3} {Tags:["bx"]}
-> spreadplayers {SH1} {SH3} 0 6 false @e[type=minecraft:marker,tag=bx]
-> execute as @e[type=minecraft:marker,tag=bx] at @s run tp @s {SH1-16} ~-6 {SH3-16}
+# r1213b: spreadplayers stood the grid on the mangrove canopy (15 blocks above the hut in r1212w5); a swamp hut stands on stilts at sea level, and /locate gives no y (`~`), so the grid starts at y 60 (heights 60 to 74)
+> summon minecraft:marker {SH1-16} 60 {SH3-16} {Tags:["bx"]}
 > execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~2 ~ {Tags:["bx"]}
 > execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~4 ~ {Tags:["bx"]}
 > execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~8 ~ {Tags:["bx"]}

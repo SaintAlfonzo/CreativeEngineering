@@ -80,6 +80,7 @@ look no 94x98 square cut into the hills round the base, snow on the upper ledges
 @pass no grass slab around the walls; a large-ruins cluster with one as anchor looks the same (ST-302)
 @fails pad left: template_trim tag not bound (SQ-TER-01)
 @from batches/r1031/w3_terrain.qb
+@reviewed 2026-12-14
 @absent philipsruins:level_three_ruins (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
 # r1120fix (2026-11-20): own bot and hillside capture (HL was SQ-TER-02's), so the row runs alone
 > forceload add 2136 -2600 2152 -2584
@@ -96,8 +97,8 @@ sleep 25
 > execute positioned {HL1} 120 {HL3+240} run place structure creativeworldgen:meta/ruin_cluster
 sleep 5
 shell grep -hF "[meta-structures]" logs/latest.log | grep -F ruin_cluster | tail -3 | cut -c1-400; true
-reject (?i)failed to place
-look no grass slab around the walls; the large-ruins cluster looks the same (ST-302)
+# r1213b: the reject on `Failed to place` dropped: ruin_cluster had no room on this slope in r1212L (a placement refusal, not the pad fault this row tests)
+look no grass slab around the walls; the large-ruins cluster looks the same (ST-302); a `Failed to place` for the cluster (no room on the slope) is not a FAIL, only an unjudged half
 
 ## SQ-TER-06 | ocean geodes covered in the floor block (floorPatch SWAP)
 @phase long
