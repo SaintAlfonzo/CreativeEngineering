@@ -81,6 +81,8 @@ ServerEvents.tags('block', e => {
 	t.addMatching(e, runner.slippery, [
 		b.t_ice, item.soap_block, 'architects_palette:*packed_ice*',
 		item.thin_ice,
+		// Frostbitten's packed ice brick shapes walk like its packed ice bricks (#minecraft:ice) (SQ-BRA-03)
+		item.packed_ice_brick_slab, item.packed_ice_brick_stairs, item.packed_ice_brick_wall,
 	])
 
 	t.addMatching(e, runner.constructed_smooth, [
@@ -178,6 +180,8 @@ ServerEvents.tags('block', e => {
 		// vanilla: every *brick* family, deepslate tiles, prismarine, purpur
 		'minecraft:*brick*', 'minecraft:*deepslate_tile*', item.chiseled_deepslate,
 		'/^minecraft:prismarine(_slab|_stairs|_wall)?$/', 'minecraft:purpur_*',
+		// Frostbitten's snow bricks like Immersive Weathering's (SQ-BRA-03)
+		item.fb_snow_bricks, item.fb_snow_brick_slab, item.fb_snow_brick_stairs, item.fb_snow_brick_wall,
 		// quark: bricks (incl. raw ore/dirt/cobblestone bricks), roof shingles, vertical slabs
 		'quark:*brick*', 'quark:*shingles*', 'quark:*deepslate_tile*', item.prismarine_vertical_slab,
 		item.purpur_vertical_slab,
@@ -531,6 +535,7 @@ ServerEvents.tags('block', e => {
 		'@dramaticdoors', 'minecraft:*_door', '/^everythingcopper:[a-z_]*copper_door$/', '/^biomancy:[a-z_]*door$/',
 		item.campfire, item.soul_campfire, item.shipping_bin, item.rabbit_trap, item.courier_spawn, item.cat_food_bowl,
 		'/^immersive_portals:portal_helper$/',
+		'@cold_sweat',   // hearth, boiler, icebox, sewing table, smokestack, thermolith, minecart insulation (SQ-BRA-03)
 	], auditLeft(runner.functional))
 	t.addMatching(e, runner.furniture, [
 		'@handcrafted', '@fantasyfurniture', '@redeco', '@another_furniture', '@storagedelight', '@storagedrawers',
@@ -557,7 +562,7 @@ ServerEvents.tags('block', e => {
 		// bars, chains, ladders, lanterns, candles and other small blocks (TODO blockrunner #20)
 		item.glass_pane, item.iron_bars, item.chain, item.ladder_oak, b.lantern, b.soul_lantern, 'minecraft:*candle',
 		item.lightning_rod, '/^everythingcopper:[a-z_]*copper_(bars|chain|ladder|lantern|soul_lantern)$/',
-		item.wayward_lantern, item.chimpanzee_head,
+		item.wayward_lantern, item.chimpanzee_head, item.ice_crystal, item.fb_icicle,
 		// Biomancy's flesh blocks, membranes, lanterns, ladder and chain (no ruling on a flesh material yet: 1.00)
 		'@biomancy',
 	], auditLeft(runner.decorative))
