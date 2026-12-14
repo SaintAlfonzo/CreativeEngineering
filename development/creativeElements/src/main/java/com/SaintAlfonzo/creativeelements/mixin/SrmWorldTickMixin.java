@@ -88,7 +88,8 @@ public abstract class SrmWorldTickMixin {
 	private static void creativecompat$blizzardCap(ServerLevel level, BlockPos pos, int strength, CallbackInfo ci) {
 		try {
 			if (SnowRealMagic.fullSnowAbove(level, pos)
-					|| !snownee.snow.ModUtil.coldEnoughToSnow(level, pos, level.getBiome(pos))) ci.cancel();
+					|| !snownee.snow.ModUtil.coldEnoughToSnow(level, pos, level.getBiome(pos))
+					|| !com.SaintAlfonzo.creativeelements.temperature.Precipitation.blizzard(level, pos)) ci.cancel();
 		} catch (Throwable t) {
 			HookFaults.once("SrmWorldTickMixin#doBlizzard", t);
 		}

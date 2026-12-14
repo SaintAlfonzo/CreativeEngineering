@@ -219,16 +219,18 @@ public final class TempParams {
 		m.put("terralith:cave/mantle_caves", 95.0);
 		// 26.4's ice caves (Frostbitten Backport) like Terralith's (CS-208)
 		m.put("frostbittenbackport:ice_caves", 17.5);
+		// Terralith's fungal caves are temperate (CS-214)
+		m.put("terralith:cave/fungal_caves", 50.0);
 		// plan 2.5: by depth; listed so rain or snow follows the cave rule, never Serene Seasons (CS-208)
-		for (String id : new String[] {"andesite_caves", "diorite_caves", "granite_caves", "tuff_caves", "fungal_caves",
+		for (String id : new String[] {"andesite_caves", "diorite_caves", "granite_caves", "tuff_caves",
 				"infested_caves", "crystal_caves"})
 			m.put("terralith:cave/" + id, DEPTH);
 		return m;
 	}
 
 	/**
-	 * A cave biome whose temperature goes by depth (plan 2.5) but which is still a cave for rain or snow (CS-208): it
-	 * rains there. Written {@code id=depth} in the config list.
+	 * A cave biome whose temperature goes by depth (plan 2.5) but which is still a cave for rain or snow (CS-208): open
+	 * to the sky at precipDecisionY it takes the surface season's answer, covered it rains (CS-214). Written {@code id=depth} in the config list.
 	 */
 	public static final double DEPTH = Double.NaN;
 

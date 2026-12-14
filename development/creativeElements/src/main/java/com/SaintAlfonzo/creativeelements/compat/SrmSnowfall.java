@@ -32,7 +32,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  *       ({@link SnowHeights#natural}); SRM placed one layer on bare ground and never more.</li>
  *   <li>Thunder on a cold column: the same, up to the storm peak ({@link SnowHeights#stormPeak}), plus SRM's falling
  *       snow (blizzards, R13: thunder only, and now only where it is cold enough to snow). Snow a storm adds is
- *       recorded for the melt after the storm ({@link StormSnow}).</li>
+ *       recorded for the melt after the storm ({@link StormSnow}). Only a blizzard counts as thunder here: winter in a
+ *       climate whose snow is seasonal ({@code Precipitation#blizzard}); other thunder snow is plain snowfall.</li>
  *   <li>Magma within {@code [melting] fireRange} stops all of it; the falling snow is stopped where it lands
  *       ({@code mixin/SrmHooksMixin}).</li>
  *   <li>Snowfall on a block whose snowy look is off turns the look back on (R19).</li>
@@ -71,7 +72,8 @@ public final class SrmSnowfall {
 		// rests on the block under it (CS-39)
 		BlockPos above = column.above();
 		if (Melting.magmaBlocksFreezing(level, above)) return;
-		boolean storm = level.isThundering();
+		// a blizzard only in winter where the snow is seasonal; other thunder snows as plain snowfall (plan_cold_sweat.md 11.19)
+		boolean storm = com.SaintAlfonzo.creativeelements.temperature.Precipitation.blizzard(level, above);
 		int pile = SnowPiles.layersOn(level, column);
 		int cap = storm ? SnowHeights.stormPeak(level, above) : SnowHeights.natural(level, holder, above);
 		if (pile >= cap) return;

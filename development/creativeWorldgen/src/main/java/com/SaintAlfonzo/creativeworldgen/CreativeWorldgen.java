@@ -120,6 +120,7 @@ public class CreativeWorldgen {
 		SpawnTuning.register(modEventBus);
 		// Biome modifier type creativeworldgen:off: switches a mod's own modifier off (forge:none logs a duplicate ERROR per file).
 		OffModifier.register(modEventBus);
+		com.SaintAlfonzo.creativeworldgen.worldgen.PrecipitationModifier.register(modEventBus);
 		MinecraftForge.EVENT_BUS.register(SpawnTuning.class);
 		// Brown mooshrooms on natural spawns (mob_spawns.json brown_chance); the family's breeding is in mixins.
 		MinecraftForge.EVENT_BUS.register(MooshroomFamily.class);

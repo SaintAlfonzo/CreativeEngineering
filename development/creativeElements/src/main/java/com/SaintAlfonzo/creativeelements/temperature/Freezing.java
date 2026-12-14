@@ -70,12 +70,8 @@ public final class Freezing {
 		boolean open = pos.getY() >= top;
 		if (!open && level.getBlockState(new BlockPos(pos.getX(), top, pos.getZ())).getBlock() instanceof LiquidBlock) return;
 		if (level.getBiome(pos).is(BiomeTags.IS_OCEAN) || !couldFreeze(level, pos, f)) return;
-		if (freezable(level, pos, open, f)) {
-			// rare ice at Rare Ice's chance while it is loaded (CS-159)
-			BlockState ice = com.SaintAlfonzo.creativeelements.compat.RareIceFreeze.frozen(random);
-			level.setBlockAndUpdate(pos, ice);
-			com.SaintAlfonzo.creativeelements.compat.RareIceFreeze.placed(level, pos, ice);
-		}
+		// plain ice: rare ice comes from worldgen only (CS-216)
+		if (freezable(level, pos, open, f)) level.setBlockAndUpdate(pos, Blocks.ICE.defaultBlockState());
 	}
 
 	// ── ice random tick ─────────────────────────────────────────────────

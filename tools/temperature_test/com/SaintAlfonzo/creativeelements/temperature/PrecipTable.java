@@ -64,13 +64,19 @@ public final class PrecipTable {
 		System.out.print(out);
 	}
 
-	/** Sets TempParams fields from "field=value" lines (reflection: double, boolean, double[]). */
+	/** Sets TempParams fields from "field=value" lines (reflection: double, boolean, double[]; caves as id=value;...). */
 	static void apply(TempParams p, Path file) throws IOException, ReflectiveOperationException {
 		for (String line : Files.readAllLines(file)) {
 			line = line.strip();
 			if (line.isEmpty() || line.startsWith("#")) continue;
 			int eq = line.indexOf('=');
 			String name = line.substring(0, eq).strip(), value = line.substring(eq + 1).strip();
+			if (name.equals("caves")) { // "id=value;id=depth" (TempParams.parseCaves: depth is NaN, by depth)
+				java.util.List<String> bad = new java.util.ArrayList<>();
+				p.caves = TempParams.parseCaves(value.isEmpty() ? java.util.List.of() : java.util.List.of(value.split(";")), bad);
+				if (!bad.isEmpty()) throw new IllegalArgumentException("bad cave lines " + bad);
+				continue;
+			}
 			Field f = TempParams.class.getField(name);
 			Class<?> type = f.getType();
 			if (type == double.class) f.setDouble(p, Double.parseDouble(value));

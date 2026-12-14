@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import sereneseasons.api.season.ISeasonState;
@@ -33,7 +34,9 @@ import sereneseasons.config.ServerConfig;
  *       Rain and Cool Rain through {@code SeasonTypes.precipitationAt}, snow layers, ice, melting), so the one bool lands
  *       everywhere: 0.1 or colder where it snows, 0.15 or warmer where it rains. Seasonal dimensions only (the Nether and
  *       the End stay vanilla); biomes with a season type, the extreme cold tag, or a listed cave biome ([temperature.
- *       underground] caves: its value decides); any other biome keeps Serene Seasons' answer.</li>
+ *       underground] caves: with sky access at precipDecisionY the surface season's answer, CS-214; covered, its value
+ *       decides, depth rains); any other biome keeps Serene Seasons' answer.</li>
+ *   <li>{@link #blizzard}: snow with thunder only in winter where the snow is seasonal (plan_cold_sweat.md 11.19).</li>
  *   <li>The rule itself is {@link TempCurves#precipSnows}: the climate's fixed height snowline, else season value plus
  *       time of day under cold's top edge; below precipDecisionY the answer at precipDecisionY.</li>
  *   <li>{@link #reaches}: nothing falls below precipFloorY (Level.isRainingAt and precipitationAt answer no), and
@@ -132,13 +135,25 @@ public final class Precipitation {
 	@Nullable
 	public static Boolean snows(Level level, Holder<Biome> biome, BlockPos pos) {
 		TempParams p = params(level);
-		TempCurves.Inputs in = new TempCurves.Inputs();
 		Double cave = caveValue(biome, p);
+		if (cave != null) {
+			// CS-214: a cave column with sky access at precipDecisionY takes the surface season's answer (the pit rule),
+			// whether the cave goes by depth or has a value; without it the cave's value decides (depth: rain)
+			Holder<Biome> surface = openSurface(level, pos, p);
+			if (surface != null) {
+				Climate climate = climate(level, surface);
+				if (climate != Climate.SEASONLESS) return seasonSnows(level, climate, pos, p);
+			}
+			return !Double.isNaN(cave) && cave < p.edges[1];
+		}
 		Climate climate = climate(level, biome);
-		// a cave biome by depth (plan 2.5) rains: no cave climate of its own (CS-208)
-		if (cave != null && Double.isNaN(cave)) return false;
-		if (cave != null) in.cave = cave;
-		else if (climate == Climate.SEASONLESS) return null;
+		if (climate == Climate.SEASONLESS) return null;
+		return seasonSnows(level, climate, pos, p);
+	}
+
+	/** The season rule (CS-197) for {@code climate} at {@code pos}. */
+	private static boolean seasonSnows(Level level, Climate climate, BlockPos pos, TempParams p) {
+		TempCurves.Inputs in = new TempCurves.Inputs();
 		in.climate = climate;
 		in.y = pos.getY();
 		ISeasonState season = SeasonHelper.getSeasonState(level);
@@ -148,6 +163,43 @@ public final class Precipitation {
 		in.dayTime = level.getDayTime();
 		WorldTemperature.seasonPosition(season, in);
 		return TempCurves.precipSnows(in, p);
+	}
+
+	/**
+	 * The surface biome over a cave position whose column is open to the sky at precipDecisionY (or at the position,
+	 * when higher): the column's top block is at or below that height. Null when the column is covered, its chunk is not
+	 * loaded, or the top is a cave biome too. Rivers and beaches resolve to their land (Creative Calendar).
+	 */
+	@Nullable
+	private static Holder<Biome> openSurface(Level level, BlockPos pos, TempParams p) {
+		int x = pos.getX(), z = pos.getZ();
+		if (!level.hasChunk(x >> 4, z >> 4)) return null;
+		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+		if (!TempCurves.caveOpen(top, pos.getY(), p)) return null;
+		BlockPos at = new BlockPos(x, top, z);
+		Holder<Biome> surface = level.getBiome(at);
+		if (caveValue(surface, p) != null) return null;
+		return SeasonTypes.resolve(level, surface, at);
+	}
+
+	/**
+	 * A blizzard (snow with thunder: storm peak, SRM's falling snow and storm piling, the blizzard temperature) at
+	 * {@code pos} (plan_cold_sweat.md 11.19): only while thundering, in winter, where the column's climate gets its snow from
+	 * the season ({@link Climate#seasonalSnow}; a cave takes the surface biome above it). Elsewhere a thunderstorm that snows
+	 * snows as plain snowfall. Levels the pack does not decide (the Nether, the End) keep thunder as is.
+	 */
+	public static boolean blizzard(Level level, BlockPos pos) {
+		if (!level.isThundering()) return false;
+		if (!applies(level)) return true;
+		Holder<Biome> biome = level.getBiome(pos);
+		if (caveValue(biome, params(level)) != null) {
+			int x = pos.getX(), z = pos.getZ();
+			if (!level.hasChunk(x >> 4, z >> 4)) return false;
+			int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+			biome = level.getBiome(new BlockPos(x, Math.max(top, pos.getY()), z));
+		}
+		biome = SeasonTypes.resolve(level, biome, pos);
+		return TempCurves.blizzardClimate(climate(level, biome), SeasonHelper.getSeasonState(level).getSubSeason().ordinal());
 	}
 
 	/** The climate for the rule: extreme cold by tag, else Creative Calendar's season type (seasonless when untagged). */

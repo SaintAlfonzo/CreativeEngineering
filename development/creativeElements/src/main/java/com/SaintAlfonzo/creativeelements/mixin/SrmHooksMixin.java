@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -114,6 +115,22 @@ public abstract class SrmHooksMixin {
 			StormSnow.beforeTick(level, pos);
 		} catch (Throwable t) {
 			HookFaults.once("SrmHooksMixin#randomTick", t);
+		}
+	}
+
+	/**
+	 * SRM's storm piling in its snow random tick asks {@code isThundering}: only a blizzard counts (winter, a climate
+	 * whose snow is seasonal; plan_cold_sweat.md 11.19, {@code Precipitation#blizzard}).
+	 */
+	@Redirect(method = "randomTick", remap = false, require = 0, at = @At(value = "INVOKE", remap = false,
+			target = "Lnet/minecraft/server/level/ServerLevel;m_46470_()Z"))
+	private static boolean creativeelements$blizzardPiling(ServerLevel level, BlockState state, ServerLevel same,
+			BlockPos pos, RandomSource random) {
+		try {
+			return com.SaintAlfonzo.creativeelements.temperature.Precipitation.blizzard(level, pos);
+		} catch (Throwable t) {
+			HookFaults.once("SrmHooksMixin#blizzardPiling", t);
+			return level.isThundering();
 		}
 	}
 

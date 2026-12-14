@@ -156,8 +156,10 @@ public final class TempConfig {
 
 		b.comment("Precipitation (CS-197): rain or snow is one answer from the biome's season type: its season value (gradient,",
 				"day fluctuation, snow-season lowering) plus the time of day; snow below cold's top edge. Height never decides,",
-				"except that from the climate's snowline up it always snows. Cave biomes listed in [temperature.underground] caves",
-				"snow when their value is cold. Biomes that declare no precipitation stay dry (dry and tropical still rain in Mid Wet).")
+				"except that from the climate's snowline up it always snows. A cave biome listed in [temperature.underground] caves",
+				"takes the surface season's answer where its column is open to the sky at precipDecisionY, else snows when its value",
+				"is cold. Biomes that declare no precipitation stay dry (dry and tropical still rain in Mid Wet). Snow with thunder",
+				"is a blizzard only in winter where the snow is seasonal (temperate, cold).")
 				.push("precipitation");
 		snowLineTemperate = dbl(b, "snowLineTemperate", "Always snow from this y up: temperate and permanent spring and autumn.", d.snowLineTemperate, -64, 4096);
 		snowLineCold = dbl(b, "snowLineCold", "Always snow from this y up: cold season type.", d.snowLineCold, -64, 4096);
@@ -181,7 +183,8 @@ public final class TempConfig {
 		coolJoin = dbl(b, "coolJoin", "", d.coolJoin, 0, 100);
 		depthShared = nums(b, "shared", "Below joinY: pairs of [y, value], y falling; held below the last.", d.depthShared);
 		caves = b.comment("Cave biomes that set the temperature, \"biome_id=value\"; \"biome_id=depth\" goes by depth. Rain or",
-				"snow in a listed cave follows its value (snow when cold, rain at depth); every cave biome should be listed,",
+				"snow in a listed cave open to the sky at precipDecisionY follows the surface season, else its value (snow when",
+				"cold, rain at depth); every cave biome should be listed,",
 				"an unlisted one keeps Serene Seasons' answer (CS-208). Unlisted biomes go by depth.")
 				.defineList("caves", TempParams.caveLines(d.caves), o -> o instanceof String s && s.indexOf('=') > 0);
 		b.pop();

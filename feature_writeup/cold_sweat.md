@@ -812,10 +812,25 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   Headless CSW-H55. (`temperature #117`)
 - [ ] **CSW-238 Pits and caves (server, CS-197):** dig a 3x3 shaft from y64 to y0 in a plains in Mid Winter rain ->
   snow falls down to y16 and nothing below; snow layers form on ledges down to y32, none on the y20 ledge; in Mid
-  Summer the same shaft gets rain down to y16. An open lush cave under the sky -> rain in winter; an open Terralith ice
-  cave -> snow in summer; an open Terralith andesite, granite or fungal cave (listed by depth, CS-208) -> rain in Mid
-  Winter, and `/elementstemp` in it underground reads the depth value, not a cave value. `config/creativeelements-
-  common.toml` `[temperature.underground] caves` lists every cave biome (18, headless CSW-H58). (`temperature #117`)
+  Summer the same shaft gets rain down to y16. A cave open to the sky at y48 or above (a ravine down into a lush,
+  Terralith ice, andesite or fungal cave) -> what falls is the surface biome's answer (snow in a plains column in Mid
+  Winter, rain in Mid Summer), whatever the cave's value (CS-214); `/elementstemp` underground in a covered andesite
+  cave reads the depth value, in a fungal cave 50 (comfortable, CS-214). `config/creativeelements-common.toml`
+  `[temperature.underground] caves` lists every cave biome (18, `terralith:cave/fungal_caves=50.0`; headless CSW-H58,
+  CSW-H59). (`temperature #117`)
+- [ ] **CSW-241 Blizzards only in winter where snow is seasonal (server, plan 11.19):** `/weather thunder`, a plains
+  (temperate) at y70 in Mid Winter -> snow piles past the natural height toward the storm peak and Snow! Real Magic's
+  falling snow drops; the same plains in Late Autumn at y330 (above the snowline, so it snows) -> plain snowfall only,
+  no pile past the natural height, no falling snow; a snowy tundra or ice spikes (frozen) in Mid Winter -> plain
+  snowfall; `/elementstemp` in the Late Autumn snow reads the snow line, not a blizzard line, and in the Mid Winter
+  plains the blizzard line. Thunder in winter still happens (CS-127). Headless CSW-H59. (`temperature #117`)
+- [ ] **CSW-242 Rocky mountains snow (server and client, plan 11.19):** a new world (biome modifiers apply on world
+  load), `/locate biome terralith:rocky_mountains`, `/weather rain` -> snow is drawn there and snow layers settle in
+  every season; `latest.log` has no biome modifier error naming `creativeworldgen:precipitation`. (`temperature #117`)
+- [ ] **CSW-243 Level effect icons (client, plan 11.19; user check):** JEI lists the six level effects through Just
+  Enough Effect Descriptions with the 18 px icons scaled from the final level icons (preview
+  [effect_icons_preview.png](cold_sweat/effect_icons_preview.png)); the inventory and HUD effect lists show none of
+  them. (`temperature #26`)
 - [ ] **CSW-239 Client draws what the server decides (client and dedicated server, CS-197):** on the dedicated server set
   `[temperature.precipitation] snowLineTemperate = 100` (client file unchanged), restart the server, join, fly over a
   plains in Mid Summer rain -> snow drawn from y100 up and rain below, matching where snow layers form; `/reload`-free:
@@ -831,13 +846,13 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   error naming Rare Ice in `latest.log` (Compat's `RareIceNoInsertMixin`, Elements' `RareIceLightMeltMixin` skipped;
   the melting tags drop it); with it back, a torch beside rare ice melts it like ice and its item drops (CS-36, CS-159,
   `mod-integration #162`).
-- [ ] **CSW-240 Rare ice in ice caves and freezing water (server, CS-159):** a new world, `/locate biome
+- [ ] **CSW-240 Rare ice in ice caves, not freezing water (server, CS-159, CS-216):** a new world, `/locate biome
   terralith:cave/ice_caves`, explore several ice cave chunks -> now and then a rare ice block (items frozen inside) in
   the packed ice lining or a crevasse's ice, as often as in other ice; `latest.log` lists the pack
   `frostbittenbackport+immersive_weathering+rare_ice+terralith` as on. Freezing water: set `probabilityOfRareIce=300`
-  in `config/rare-ice.properties` (100x), restart, let a 16x16 pond in a snowy plains freeze (`/gamerule
-  randomTickSpeed 300`) -> about 1 in 8 of the frozen blocks is rare ice with items inside; with the value back at 3,
-  about 1 in 830. (`mod-integration #162`)
+  in `config/rare-ice.properties`, restart, let a 16x16 pond in a snowy plains freeze (`/gamerule randomTickSpeed
+  300`) -> every frozen block is plain ice (rare ice comes from worldgen only, CS-216); set the value back to 3.
+  (`mod-integration #162`)
 
 ## 9. History
 
@@ -896,3 +911,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   stray's icicle melee hit (`#104`, CS-209), flesh and heat mobs on the player level effects (`#76`, `#78`, CS-211), the
   warm bug hot band (`#103`, CS-212), rare ice in the ice caves and freezing water (`mod-integration #162`, CS-159).
   CSW-231, -234, -235, -238 updated; CSW-240 added; headless CSW-H56, H57 updated, CSW-H58 added.
+- 2026-12-13: orchestration lane A ninth agent (plan 11.19): cave columns open at y48 take the surface season's rain or
+  snow and fungal caves read comfortable (`#117`, CS-214); blizzards only in winter where snow is seasonal; frozen
+  `terralith:rocky_mountains` declares snow through a Creative Worldgen biome modifier; rare ice in worldgen only
+  (`mod-integration #162`, CS-216); the six 18 px level effect icons scaled from the final level icons. CSW-238, -240
+  updated; CSW-241, CSW-242 added; headless CSW-H58 updated, CSW-H59 added; user check CSW-243.

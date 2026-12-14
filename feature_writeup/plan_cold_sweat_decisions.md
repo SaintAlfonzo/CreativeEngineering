@@ -29,22 +29,16 @@ CS-206 to CS-213 answered 2026-12-13: rulings in plan section 11.18.
 
 ## Open (orchestration 2026-12-13, lane A eighth agent; built with the safe default)
 
-- Open item CS-214, by-depth caves and rain (`temperature #117`, CS-208): the Terralith andesite, diorite, granite,
-  tuff, fungal, infested and crystal caves (plan 2.5: temperature by depth) are listed as `depth`; rain or snow there is
-  always rain (they have no cave value of their own). Options: a) as built; b) they take the surface column's season
-  answer; c) give each a cave value (also fixes their temperature).
-- Open item CS-215, snowlogged partial block readings (`mod-integration #163`, CS-161, CS-162): stairs follow the slab
-  rule (walk-through until 4 layers, then solid at 14 px, a full snow layer's collision); snow gets under a top slab only
-  by hand (a snow layer used on the slab) or by snow placed in that cell, never by snowfall; salt takes 2 layers from
-  every snow-holding block (fences and walls too) whatever `saltMeltSnowLayers` (4) and the salt block odds say for
-  plain snow. Options: a) as built; b) stairs collide like vanilla snow (one layer lower than drawn) from 2 layers;
-  c) salt on holders follows the plain snow numbers.
-- Open item CS-216, rare ice chance (`mod-integration #162`, CS-159): "Rare Ice's chance" read as its worldgen density:
-  in the ice caves its own vein and placement run again after the lining and crevasses (count fixed at 3 in the data
-  pack, the pack's `probabilityOfRareIce`); freezing water becomes rare ice at about 1 in 830 per frozen block
-  (`probabilityOfRareIce` x 32.9 vein blocks / 81920, read live from Rare Ice's setting). Options: a) as built; b) a
-  higher freezing chance (a config key); c) rare ice only in worldgen, not freezing water.
-- Open item CS-217, warm bug hot band (`temperature #103`, CS-212): hot from 95 and burning from 98 on the bug's scale
-  (warm from hot's middle, 82.5); warm, hot and burning give the player level effect and burning heat damage at the
-  player rate (CS-202's "burning gives no slowness" no longer holds if the burning level effect slows). Options: a) as
-  built; b) other band edges; c) no heat damage at burning.
+CS-214 to CS-216 answered 2026-12-13: rulings in plan section 11.19.
+
+- Open item CS-217, burning slows (`temperature #103`, CS-212; plan 11.19): the burning level effect does slow, through
+  the hot side's attribute, not the vanilla Slowness effect. Burning (`EffectRules` features from warm, hot and
+  burning; `LevelEffect.addAttributeModifiers`, numbers from `[temperature.effects]`): movement speed -15%
+  ("temperature slowness", `slowness` 0.15, from hot) and +60% (`speedBurning` 0.6), both multiply-total, so x1.36
+  walking; no sprinting; sprinting costs extra hunger and jumps (`sprintJumpExtra` 0.5); hunger 0.05 a second; mining
+  fatigue (`miningPenalty` 0.3); attack damage -15% (`hotAttackDamage`); heat damage (heatstroke) with the burning
+  hearts; sweat, view sway and heat blur; no sleeping. A warm bug at burning gets the same attribute pair (x1.36, no
+  Slowness effect), plus heat damage; a depth-acclimated bug (cave centipede) also gets vanilla Slowness I. Options:
+  a) as built (burning slows 15% but the speed bonus outweighs it); b) bugs skip the hot-side slowness at burning
+  (CS-202's "burning gives no slowness"); c) burning drops the slowness for players too. Safe default: a) (nothing
+  changed).

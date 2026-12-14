@@ -1492,6 +1492,35 @@ The owner left every item at its default in the decisions prompt, so each is a r
   (Creative Worldgen pack `frostbittenbackport+immersive_weathering+rare_ice+terralith`); water the pack freezes becomes
   rare ice at Rare Ice's density (reading CS-216).
 
+### 11.19 Readings CS-214 to CS-217, blizzards, frozen snow, effect icons (owner, 2026-12-13)
+
+- Ruling CS-214 (`temperature #117`): Terralith's fungal caves are temperate (cave value 50, not `depth`); in every
+  listed cave biome (by depth or not) a column open to the sky at precipDecisionY (y48; the top block at or below it,
+  or below the position when higher) takes the surface biome's season answer, the pit rule; a covered column keeps the
+  cave value (cold snows, `depth` rains). Built (lane A9): `Precipitation.snows` with `TempCurves.caveOpen`.
+- Ruling CS-215 (`mod-integration #163`): as built.
+- Ruling CS-216 (`mod-integration #162`): rare ice only in worldgen: the freezing-water rare ice
+  (`compat/RareIceFreeze`) is removed, water freezes to plain ice; the ice cave vein pass stays.
+- Ruling CS-217 (`temperature #103`): find out whether the burning level effect slows. Finding (lane A9, nothing
+  changed): yes; still open in [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md).
+- Ruling, blizzards (`temperature #117`): night snow and day rain at season borders are intended. Snow with thunder
+  (storm peak piling, Snow! Real Magic's falling snow and storm piling, the blizzard temperature) is a blizzard only in
+  winter where the snow is seasonal (temperate, cold, permanent spring and autumn; a cave takes the surface biome
+  above it); elsewhere a thunderstorm that snows is plain snowfall. CS-127 (winter thunder kept) stays: it is what lets
+  winter storms reach thunder. Built (lane A9): `Precipitation.blizzard`, `TempCurves.blizzardClimate`, used by
+  `SrmSnowfall`, `StormSnow`, SRM's random tick and blizzard (`SrmHooksMixin`, `SrmWorldTickMixin`) and the world
+  temperature's thunder line.
+- Ruling, frozen snow (`temperature #117`): frozen-typed biomes snow even where the biome declares no precipitation.
+  Owner change the same day: no code override; the biome data declares snow. Built (lane A9): Creative Worldgen biome
+  modifier type `creativeworldgen:precipitation` and `forge/biome_modifier/frozen_snowfall.json` over the tag
+  `#creativeworldgen:frozen_snowfall`; the only frozen-typed biome declaring none in the pack's jars is
+  `terralith:rocky_mountains` ([weather_by_biome.md](weather_by_biome.md) 2.5, now empty).
+- Ruling, effect icons (`temperature #26`): the six 18 px `mob_effect` level icons (freezing, cold, chilly, warm, hot,
+  burning; no comfortable effect is registered) are the final level icons scaled with `scale_tex.py --down 7 --canvas
+  18 --anchor center`; preview [effect_icons_preview.png](cold_sweat/effect_icons_preview.png). Visible only in JEI
+  through Just Enough Effect Descriptions (the inventory and HUD lists hide them, `LevelEffect.initializeClient`, and
+  the instances carry no icon flag); user check CSW-243.
+
 ## 12. Build order for sections 9 to 11 (agent, 2026-12-11)
 
 Rows for the section 10 and 11 rulings written 2026-12-11 (orchestration lane A, unattended, EX-1 to EX-5 apply).
@@ -1670,3 +1699,13 @@ the player level effects (`#76`, `#78`, CS-211), the warm bug hot band 95 and 98
 gap filler under one layer only (`mod-integration #128`, CS-213). Readings CS-214 to CS-217. Headless CSW-H56, CSW-H57
 updated, CSW-H58 added; live CSW-231, -234, -235, -238, SRM-41, -43, -44, -45 updated, CSW-240 added. Creative
 Elements and Creative Worldgen installed (restart).
+
+Progress 2026-12-13 (orchestration_2026-12-13 lane A, ninth agent): CS-214 to CS-217 and the blizzard, frozen snow and
+effect icon rulings (11.19). Cave columns open at y48 take the surface season's rain or snow and fungal caves read
+comfortable (`temperature #117`, CS-214); blizzards only in winter where snow is seasonal; `terralith:rocky_mountains`
+declares snow through a Creative Worldgen biome modifier (owner: data, not code); rare ice in worldgen only
+(`mod-integration #162`, CS-216); the six level effect icons scaled from the final set (`temperature #26`);
+gen_weather_table.py reads `depth` cave lines and the precipitation modifier, weather_by_biome.md regenerated. CS-217
+stays open with the burning effect list. Headless CSW-H58 updated, CSW-H59 added; live CSW-238, CSW-240 updated,
+CSW-241 to CSW-243 added (CSW-243 user check). Creative Elements and Creative Worldgen installed (restart; CSW-242
+needs a new world).

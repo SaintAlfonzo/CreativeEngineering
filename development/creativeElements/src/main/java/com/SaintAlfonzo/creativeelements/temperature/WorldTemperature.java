@@ -162,6 +162,8 @@ public final class WorldTemperature {
 				Biome.Precipitation pr = SeasonTypes.precipitationAt(level, here, pos);
 				in.precip = pr == Biome.Precipitation.RAIN ? Precip.RAIN : pr == Biome.Precipitation.SNOW ? Precip.SNOW : Precip.NONE;
 			}
+			// thunder snow outside a blizzard is plain snow (plan_cold_sweat.md 11.19)
+			if (in.thunder > 0 && in.precip == Precip.SNOW && !Precipitation.blizzard(level, pos)) in.thunder = 0;
 		}
 		in.dayTime = level.getDayTime();
 		r.inputs = in;

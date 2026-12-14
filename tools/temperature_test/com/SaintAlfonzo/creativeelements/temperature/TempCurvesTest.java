@@ -29,6 +29,7 @@ public final class TempCurvesTest {
 		fluctuation();
 		precipitation();
 		caveList();
+		caveSkyAndBlizzard();
 		body();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
@@ -470,8 +471,42 @@ public final class TempCurvesTest {
 		java.util.Map<String, Double> back = TempParams.parseCaves(lines, bad);
 		eq("round trip: no bad lines", 0, bad.size());
 		eq("round trip: same size", c.size(), back.size());
-		eq("round trip: depth back to NaN", true, Double.isNaN(back.get("terralith:cave/fungal_caves")));
+		eq("round trip: depth back to NaN", true, Double.isNaN(back.get("terralith:cave/tuff_caves")));
 		near("round trip: lush value", 67.5, back.get("minecraft:lush_caves"));
+	}
+
+	/**
+	 * CSW-H59 (CS-214, the blizzard and frozen-snow rulings, row temperature #117): Terralith's fungal caves read
+	 * temperate (50, not depth); a cave column open to the sky at precipDecisionY (y48) takes the surface season's
+	 * answer, a covered one does not; blizzards only in winter in climates whose snow is seasonal; the frozen climate
+	 * snows in summer (its biomes declare snow in data).
+	 */
+	static void caveSkyAndBlizzard() {
+		TempParams q = new TempParams();
+		java.util.Map<String, Double> c = TempParams.defaultCaves();
+		near("fungal caves temperate (CS-214)", 50.0, c.get("terralith:cave/fungal_caves"));
+		eq("tuff caves still by depth", true, Double.isNaN(c.get("terralith:cave/tuff_caves")));
+		eq("pit open at y48: y20 position", true, TempCurves.caveOpen(48, 20, q));
+		eq("ravine floor y30: open", true, TempCurves.caveOpen(30, 20, q));
+		eq("covered at y49: not open", false, TempCurves.caveOpen(49, 20, q));
+		eq("cave mouth y70 open at its own height", true, TempCurves.caveOpen(70, 70, q));
+		eq("cave under a y90 roof at y70: not open", false, TempCurves.caveOpen(90, 70, q));
+		for (int sub = 0; sub < 12; sub++) {
+			boolean winter = sub >= 9;
+			eq("temperate blizzard sub " + sub, winter, TempCurves.blizzardClimate(TempCurves.Climate.TEMPERATE, sub));
+			eq("cold blizzard sub " + sub, winter, TempCurves.blizzardClimate(TempCurves.Climate.COLD, sub));
+			eq("permanent autumn blizzard sub " + sub, winter, TempCurves.blizzardClimate(TempCurves.Climate.PERMANENT_AUTUMN, sub));
+			eq("frozen never a blizzard sub " + sub, false, TempCurves.blizzardClimate(TempCurves.Climate.FROZEN, sub));
+			eq("extreme cold never a blizzard sub " + sub, false, TempCurves.blizzardClimate(TempCurves.Climate.EXTREME_COLD, sub));
+			eq("permanent winter never a blizzard sub " + sub, false, TempCurves.blizzardClimate(TempCurves.Climate.PERMANENT_WINTER, sub));
+			eq("tropical never a blizzard sub " + sub, false, TempCurves.blizzardClimate(TempCurves.Climate.TROPICAL, sub));
+		}
+		TempCurves.Inputs in = new TempCurves.Inputs();
+		in.climate = TempCurves.Climate.FROZEN;
+		in.y = 100;
+		in.sub = 4;
+		in.dayTime = 6000;
+		eq("frozen snows in Mid Summer at noon", true, TempCurves.precipSnows(in, q));
 	}
 
 	private static void near(String what, double want, double got) {

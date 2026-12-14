@@ -46,6 +46,7 @@ import os
 import subprocess
 import tempfile
 import json
+import math
 import re
 import struct
 import sys
@@ -283,8 +284,9 @@ class Elements:
 		c = self.climate(bid, cls)
 		if c is None:
 			return None
-		if c == 'cave':  # TempCurves.precipSnows: a listed cave biome snows when its value is under cold's top edge
-			return 1.0 if self.caves[bid] < self.params['edges'][1] else 0.0
+		if c == 'cave':  # Precipitation.snows, covered column: the value snows under cold's top edge, depth rains (CS-214)
+			v = self.caves[bid]
+			return 1.0 if not math.isnan(v) and v < self.params['edges'][1] else 0.0
 		return self.share[c][sub]
 
 
@@ -344,14 +346,18 @@ def load_elements(ss_cfg):
 			else:
 				overrides.append(f'{field}={raw}')
 				params[field] = raw == 'true' if raw in ('true', 'false') else float(raw)
+	problems = []
 	caves = {}
 	for line in re.findall(r'"([^"]+)"', toml_raw(toml_section(text, 'temperature.underground'), 'caves') or ''):
 		bid, _, v = line.partition('=')
+		v = v.strip()
+		if v.lower() == 'depth':  # TempParams.DEPTH: temperature by depth (plan 2.5), still a cave for rain or snow
+			caves[bid.strip()] = math.nan
+			continue
 		try:
 			caves[bid.strip()] = float(v)
 		except ValueError:
-			pass
-	problems = []
+			problems.append(f'cave line not understood: {line}')
 	tag = toml_value(toml_section(text, 'temperature.climate'), 'extremeColdTag')
 	extreme = extreme_cold_biomes() if tag in (None, 'creativecompat:snow_height/frozen') else set()
 	if tag not in (None, 'creativecompat:snow_height/frozen'):
@@ -469,6 +475,31 @@ def load_biomes():
 		if bid in biome_files:
 			mod = biome_files[bid][1].get('temperature_modifier', 'none')
 		out[bid] = Biome(bid, d, mod, tagsets)
+	for bid, precip in precipitation_modifiers().items():
+		if bid in out:
+			out[bid].precip = precip
+	return out
+
+
+WORLDGEN_DATA = INSTANCE / 'development/creativeWorldgen/src/main/resources/data/creativeworldgen'
+
+
+def precipitation_modifiers():
+	"""Creative Worldgen's {@code creativeworldgen:precipitation} biome modifiers (frozen_snowfall.json, owner
+    2026-12-13): biome id -> declared precipitation they set (the biome dump may predate the modifier)."""
+	out = {}
+	for f in sorted((WORLDGEN_DATA / 'forge/biome_modifier').glob('*.json')):
+		d = json.loads(f.read_text())
+		if d.get('type') != 'creativeworldgen:precipitation':
+			continue
+		ref = d['biomes']
+		ids = [ref] if isinstance(ref, str) and not ref.startswith('#') else ref if isinstance(ref, list) else []
+		if isinstance(ref, str) and ref.startswith('#'):
+			ns, _, path = ref[1:].partition(':')
+			tag = INSTANCE / f'development/creativeWorldgen/src/main/resources/data/{ns}/tags/worldgen/biome/{path}.json'
+			ids = [v['id'] if isinstance(v, dict) else v for v in json.loads(tag.read_text())['values']]
+		for bid in ids:
+			out[bid] = d['precipitation'].upper()
 	return out
 
 
@@ -697,8 +728,13 @@ def main():
 	  'layers, ice and melting all follow one answer. In Serene Seasons\' seasonal dimensions only, and only for a '
 	  'biome with a season type, in the extreme cold tag (`creativecompat:snow_height/frozen`: '
 	  f'{len(el.extreme)} biomes) or on the cave list; every other biome keeps Serene Seasons\' answer.\n')
-	w(f'- **Cave biomes** (`[temperature.underground] caves`, {len(el.caves)} listed): the cave value decides at every '
-	  f'height: snow under {edge:g} (cold\'s top edge), rain otherwise (section 3, cave group).')
+	w(f'- **Cave biomes** (`[temperature.underground] caves`, {len(el.caves)} listed): a column open to the sky at '
+	  f'y{ep.get("precipDecisionY", 48):g} takes the surface biome\'s season answer (the pit rule, CS-214); in a covered '
+	  f'column the cave value decides: snow under {edge:g} (cold\'s top edge), rain otherwise, `depth` (temperature by '
+	  f'depth) rain (section 3, cave group).')
+	w('- **Blizzards** (snow with thunder: storm snow piling, Snow! Real Magic\'s falling snow, the blizzard '
+	  'temperature) only in winter where the snow is seasonal (temperate, cold, permanent spring and autumn); elsewhere '
+	  'a thunderstorm that snows is plain snowfall (owner, 2026-12-13). Thunder in winter stays on (CS-127).')
 	w(f'- **Height snowline** (`[temperature.precipitation]`): from this y up it always snows, whatever the season: '
 	  f'temperate and permanent spring and autumn y{ep.get("snowLineTemperate", 320):g}, cold '
 	  f'y{ep.get("snowLineCold", 192):g}, frozen, extreme cold and permanent winter '
@@ -894,8 +930,9 @@ def main():
 			w('')
 			continue
 		if cls_name == 'cave':
-			w('Listed on `[temperature.underground] caves`: the value decides rain or snow at every height (1.4). '
-			  'Value and season type in the Mod column.\n')
+			w('Listed on `[temperature.underground] caves`: where the column is open to the sky at y48 the surface '
+			  'biome\'s season answer falls (the pit rule, CS-214); the cells show a covered column, where the value '
+			  'decides (snow when cold; `depth` rains) (1.4). Value and season type in the Mod column.\n')
 		w('| Biome | Base | Mod | Declared | Bands | Share | Snow line | ' + ' | '.join(SUBS) + ' |')
 		w('|---|---|---|---|---|---|---|' + '---|' * 12)
 		for b in group:
@@ -904,7 +941,8 @@ def main():
 			sl = biome_snow_line(b, cls) if b.precip != 'NONE' and cls not in ('arid', 'fungal') else '-'
 			mod = b.modifier if b.modifier != 'none' else ''
 			if cls_name == 'cave':
-				mod = f'{ELEMENTS.caves[b.id]:g}, {cls}' + (f', {mod}' if mod else '')
+				v = ELEMENTS.caves[b.id]
+				mod = ('depth' if math.isnan(v) else f'{v:g}') + f', {cls}' + (f', {mod}' if mod else '')
 			elif ELEMENTS.climate(b.id, cls) == 'EXTREME_COLD':
 				mod = 'extreme cold' + (f', {mod}' if mod else '')
 			w(f'| `{b.id}` | {b.base:g} | {mod} | {b.precip.lower()} | '

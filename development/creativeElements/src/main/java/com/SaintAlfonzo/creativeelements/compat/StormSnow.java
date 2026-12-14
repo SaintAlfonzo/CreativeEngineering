@@ -86,7 +86,8 @@ public final class StormSnow extends SavedData {
 	public static boolean beforePlace(Level level, BlockPos pos, boolean falling) {
 		long[] p = PLACING.get();
 		p[0]++;
-		if (p[0] > 1 || !(level instanceof ServerLevel sl) || !(sl.isThundering() || falling)) return true;
+		if (p[0] > 1 || !(level instanceof ServerLevel sl)
+				|| !(falling || com.SaintAlfonzo.creativeelements.temperature.Precipitation.blizzard(sl, pos))) return true;
 		BlockPos ground = ground(sl, pos);
 		int before = SnowPiles.layersOn(sl, ground);
 		if (before >= SnowHeights.stormPeak(sl, ground.above())) return false;
@@ -125,7 +126,7 @@ public final class StormSnow extends SavedData {
 	public static void beforeTick(Level level, BlockPos pos) {
 		long[] t = TICK.get();
 		t[0] = 0;
-		if (!(level instanceof ServerLevel sl) || !sl.isThundering()) return;
+		if (!(level instanceof ServerLevel sl) || !com.SaintAlfonzo.creativeelements.temperature.Precipitation.blizzard(sl, pos)) return;
 		BlockPos ground = ground(sl, pos.above());
 		for (int k = 0; k < 5; k++) {
 			BlockPos g = k == 0 ? ground : columnGround(sl, ground.relative(net.minecraft.core.Direction.from2DDataValue(k - 1)));

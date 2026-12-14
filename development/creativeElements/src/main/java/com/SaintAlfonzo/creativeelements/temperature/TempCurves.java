@@ -31,6 +31,14 @@ public final class TempCurves {
 			};
 		}
 
+		/**
+		 * Snow that comes from the season (blizzard rule, plan_cold_sweat.md 11.19): temperate, cold, and the permanent spring
+		 * and autumn islands that snow in the world's winter.
+		 */
+		public boolean seasonalSnow() {
+			return this == TEMPERATE || this == COLD || this == PERMANENT_SPRING || this == PERMANENT_AUTUMN;
+		}
+
 		/** Warm, arid, dry and tropical biomes: thunder cools them 1 level, even without rain (2.3). */
 		public boolean warmWeather() {
 			return this == TROPICAL || this == DRY || this == ARID || this == PERMANENT_SUMMER;
@@ -341,6 +349,24 @@ public final class TempCurves {
 		double t = seasonBase(at, lowered(in.climate, y, p), p);
 		if (y >= p.timeMinY) t += timeOffset(in.dayTime, p);
 		return t < p.edges[1];
+	}
+
+	/**
+	 * A blizzard (snow with thunder) may happen in climate {@code c} in sub-season {@code sub} (0 = Early Spring .. 11
+	 * = Late Winter): winter only, and only where the snow is seasonal (plan_cold_sweat.md 11.19). Elsewhere thunder snow is
+	 * plain snowfall.
+	 */
+	public static boolean blizzardClimate(Climate c, int sub) {
+		return c.seasonalSnow() && sub >= 9;
+	}
+
+	/**
+	 * A cave column takes the surface season's rain-or-snow answer (CS-214) when it is open to the sky at
+	 * precipDecisionY: its top block {@code top} (motion-blocking heightmap) is at or below that height, or below the
+	 * position itself when higher.
+	 */
+	public static boolean caveOpen(int top, double y, TempParams p) {
+		return top <= Math.max(y, Math.ceil(p.precipDecisionY));
 	}
 
 	/** True when rain or snow reaches {@code y} at all (pits: nothing below precipFloorY). */
