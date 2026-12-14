@@ -312,3 +312,55 @@ rows fixed in b3862c5d3, 00a670814, f18537b37, dc72dfd16; results `perf/runs/r12
 | SRM-40 | FAIL, deferred | fences and gate 7 layers, kept after restart; the wall is Immersive Weathering's snowy_cobblestone_wall, which Snow! Real Magic does not convert (0) |
 | SRM-41 | PASS | 14 checks |
 | CR-48 | PASS | beach and white_cliffs counts above 0; granite_cliffs info only (still no crops) |
+
+Wave 4, drive r1213b6 (46 rows, 20 steps; build window 5 paused it at step 2, 11:07 to 11:13; results
+`perf/runs/r1213b6/sNN_res`). PASS 28, FAIL 9, BATCH-FAULT 6, open LOOK 3 (owner or client).
+
+| id | verdict | evidence |
+|---|---|---|
+| SQ-PS15B-10 | BATCH-FAULT | stale r1116 row: 6 of 8 snow zombies turned Frostbitten; the two left read -0.047 and -0.094 against the old -0.171 and -0.257 (speed tiers rewritten 2026-12-14) |
+| SQ-PS15B-23 | FAIL | adult cow and bare zombie stand on top of 5 snow layers (y -59.375), want sunk to -59.75; tiger sinks, light mobs on top |
+| PF-43 | BATCH-FAULT | group ws row (old jars, census world, jar swap): no fixtures on a fresh superflat |
+| SQ-CWG-06 | PASS | camp ruin meta located; meteorite pyramid Generated with its punch line; earth-fill lines |
+| SQ-PSM-02 | PASS | tower_siege probe lines: part box towers 2, vehicles 4 (trebuchet) |
+| SQ-PSM-03 | PASS | only illagers inside the tower; mobcap reply not logged |
+| SQ-TER-01 | PASS | world load 109 tagged, 99 trimmed (95 before), 1 air-trimmed, 7 sunk |
+| SQ-WGE-00 | FAIL | harness ALL PASS, JSON_OK, DIFFS_EMPTY; changelog lint warns on unreleased.md (bullets over 300 characters, lines 47, 57, 97, 120, 134): a doc fix |
+| SQ-WGE-00b | PASS | 1514 swaps in 117 templates; 0 worldgen problems; waystone_ruins weight 1; 38 moobloom spawn rules |
+| SQ-WGE-06a | PASS | 4 checks |
+| SQ-WGE-06c | PASS | 11 checks |
+| SQ-WGE-01a | PASS | shadowlands 0.75, result 14.16 %; crystal_peaks 3, void_barrens 2 |
+| SQ-WGE-02a | PASS | searchTimeoutSeconds default 120 |
+| SQ-WGE-02b | PASS | no timeout line; fortified camps/ruins answered |
+| SQ-WGE-02c | PASS | mansion timed out after 5 s; no lag line |
+| SQ-WGE-03a | PASS | undead_castle plains/taiga True, highlands False; override 24,800,400 |
+| SQ-WGE-04a | PASS | 8 hand weights; weights and estimates as listed |
+| SQ-WGE-05a | PASS | frequency 60, forceSpawnInVillages; 0 lone waystones over 256 chunks |
+| SQ-WGE-06d | LOOK | village layouts across two restarts (owner) |
+| SQ-WGE-12 | BATCH-FAULT | stale r1103w row: capture from another row, place commands in the old creativeengineering:meta namespace |
+| SQ-WGE-16 | PASS | 1 check |
+| CSW-29 | PASS | grace 71880, 67020, 66960 after the rejoin |
+| CSW-02 | FAIL | effects cold then freezing, no chilly read (the body falls fast, see CSW-24) |
+| CSW-22 | BATCH-FAULT | sampling: plains columns are cave biomes at y -60 and the lush grid held no lush_caves cell; dripstone 31 of 31 and the y32/y-16 depth reads right |
+| CSW-24 | FAIL | drift factors right; bare Body falls about 4.6 a second (37.4 -> 28.1 in 2.0 s), want about 1.6 |
+| CSW-28 | PASS | 8 checks |
+| CSW-43 | PASS | acclimation 6.18, 6.16 after death, 2.82 after a snow day |
+| CSW-61 | PASS | ice under the top 25 vs 4 by the campfire |
+| CSW-62 | PASS | 7 checks |
+| CSW-15 | BATCH-FAULT | stale: the chameleon is removed by design (NoChameleon, CS-116) |
+| CSW-54 | FAIL | world freezing: chicken no level effect (want cold), wolves only chilly (want freezing), wild wolf not hurt |
+| CWG-12 | PASS | share ok (0.723); pile histogram to 24 layers; shapes owner |
+| FBB-13 | FAIL | natspawn lists no minecraft:stray (frostbitten 14, skeleton 29) |
+| SRM-26 | PASS | 14 checks |
+| MS-30 | FAIL | covered chunk at midnight also spawns allay (74), want none (allay_daylight); open chunk 255 |
+| SQ-EF-06 | PASS | 2 of 2 undead castle lines kept |
+| SQ-EFB-03 | FAIL, unclear | recount differs from logged earth-fill lines (aquacultures_cod base water 18 -> 0, witch_hut over6 5 -> 0); deepslate_cabin over6 21 kept |
+| SQ-EFB-04 | LOOK | client side view (owner) |
+| SQ-EFB-08 | PASS | 11 checks |
+| SQ-EFB-09 | FAIL, likely sampling | badlands square 0 of 87 badlands starts; volcanic_peaks 9 of 100 |
+| SQ-EFB-21 | PASS | 19 checks |
+| SQ-WGE-01b | LOOK | End share sample has no verb (owner or SQ-WG30-E03) |
+| SQ-WGE-09 | PASS | 4 Overworld not-found lines first, then the Nether locates answer |
+| SQ-WGE-11 | PASS | 10 meta starts, 0 wrong; decides lines for the siege camp and plain meteorite |
+| MS-35 | PASS | end_tower box pool pillager, vindicator, evoker, illusioner, witch |
+| ST-240 | BATCH-FAULT | the undead_castle locate timed out after 120 s, placeholders unset |

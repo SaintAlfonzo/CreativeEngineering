@@ -1,12 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-14 10:57
+Updated: 2026-12-14 15:33
 State: running
 Runner: r1213b runner (subagent of orchestrator 2026-12-13b, unattended), plan [scratch_run_2026-12-13.md](scratch_run_2026-12-13.md)
-ETA: 01:21 (about 863 min left)
-Phase: step 1/20 PS15B.qb section 1 group A (1 rows)
-Run: r1213b6 (qrun.py drive, state perf/runs/r1213b6/drive/state.json)
+ETA: 16:02 (about 29 min left)
+Phase: step 1/4 misc.qb section 1 group A (1 rows)
+Run: r1213b7 (qrun.py drive, state perf/runs/r1213b7/drive/state.json)
 Previous: r1212Lr2 superseded 2026-12-13 23:50 by the orchestrator (its jars predate the 2026-12-13 Creative Elements rebuilds; its 16 open ids run on the installed pack in r1213b; [orchestration_2026-12-13b.md](orchestration_2026-12-13b.md))
 Previous: r1212Lr2 stopped 2026-12-13 14:45: 0/7 steps done (stopped, resumable); qrun.py drive status r1212Lr2
 Previous: r1212 finished 2026-12-12 21:18 (owner wrap-up): wave 1 (1.3.0 / 1.3.1 out-of-date tests, drives r1212s, r1212sr, 8 client rows) and wave 2 slices 1 to 5 plus 5 steps of slice 6 (drives r1212w2 to r1212w7, oldest out-of-date ids): about 360 ids, PASS about 290; batch faults to fix listed in [scratch_run_2026-12-12.md](scratch_run_2026-12-12.md) 3
