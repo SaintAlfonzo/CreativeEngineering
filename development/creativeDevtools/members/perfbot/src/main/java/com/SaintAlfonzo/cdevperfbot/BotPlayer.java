@@ -1,11 +1,13 @@
 package com.SaintAlfonzo.cdevperfbot;
 
 import com.mojang.authlib.GameProfile;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A player with no client. A real client's packets drive {@code doTick()} (movement, base tick) and the chunk
@@ -28,6 +30,16 @@ final class BotPlayer extends ServerPlayer {
 		connection.resetPosition();
 		super.tick();
 		doTick();
+	}
+
+	/**
+	 * Falls as a packet-driven player does. ServerPlayer's override is empty: a real player's fall distance is counted
+	 * from its move packets ({@code doCheckFallDamage}), which a bot never sends, so a bot never took fall damage
+	 * (BR-100's fall half). Its own movement in {@code doTick()} lands here instead.
+	 */
+	@Override
+	protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
+		doCheckFallDamage(y, onGround);
 	}
 
 	/** A fully charged swing, as after a player waits out the attack cooldown (the ticker is LivingEntity's). */

@@ -361,7 +361,7 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 
 	boolean build(WorldGenLevel level, RandomSource r, SnowDrifts.Cfg cfg, Plan plan, int cx, int cz, int hc, int reach, Column[] cols) {
 		int w = 2 * reach + 1;
-		int[] floor = new int[w * w], surface = new int[w * w], capTop = new int[w * w], jitter = new int[w * w];
+		int[] floor = new int[w * w], surface = new int[w * w], capTop = new int[w * w], jitter = new int[w * w], base = new int[w * w];
 		boolean[] inside = new boolean[w * w];
 		boolean srm = ModList.get().isLoaded("snowrealmagic");
 		int targetTop = (hc + 1) * DriftMath.LPB;
@@ -372,7 +372,7 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 				int i = (dz + reach) * w + dx + reach;
 				Column c = cols[i];
 				int groundTop = c.ground == Integer.MIN_VALUE ? Integer.MIN_VALUE / 2 : (c.ground + 1) * DriftMath.LPB;
-				floor[i] = surface[i] = groundTop;
+				floor[i] = surface[i] = base[i] = groundTop;
 				int layers = plan.layers(dx, dz);
 				if (layers <= 0 || !c.usable) continue;
 				int target = targetTop;
@@ -420,7 +420,9 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 			}
 		}
 		// until no column changes (a cap can pass back along a row; 4 passes left walls, run r1206cs5 CWG-13)
-		DriftMath.settle(surface, snow, inside, w, w * w);
+		DriftMath.settle(surface, snow, base, inside, w, w * w);
+		// a dug column above a natural step would show its dug cells as a snow wall (biomes #23, r1213b1 CWG-13)
+		DriftMath.keepFaces(floor, surface, base, inside, w);
 
 		BlockState glass = Blocks.GLASS.defaultBlockState();
 		BlockState full = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 8);

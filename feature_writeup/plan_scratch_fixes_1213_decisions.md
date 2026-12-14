@@ -108,3 +108,34 @@ Question: should a fueled Hearth, Boiler and Icebox work by themselves?
 - Alternative: `"Automatic Hearth"`, `"Automatic Boiler"` and `"Automatic Icebox"` = true (config, `configs_edited`
   copy). Consequence: they turn on by themselves when a player inside is too cold or hot and burn fuel only then;
   redstone no longer switches them.
+
+## D7 Cave mushroom colonies stand on gravel (fix round 2b, 2026-12-14)
+
+Finding (`fungi-delight-port #3`, `SQ-FGD-13`, r1213b1 s20 world): all 12 colony blocks under y 50 stand on
+`minecraft:gravel` (morel at 1843 -13 1725, inky cap at 1195 -27 1657, brown at 1971 41 1453), none on dirt or moss.
+The cave placements and the colony features accept a floor in `#minecraft:dirt` or `#minecraft:mushroom_grow_block`,
+and Terralith adds `minecraft:gravel` and `minecraft:moss_block` to `#minecraft:mushroom_grow_block` (so vanilla
+mushrooms also grow on gravel in this pack). D4 read the floor as dirt-like only.
+
+Question: may cave colonies stand on gravel?
+
+- **Safe default (applied): yes, no change.** Gravel counts as a mushroom floor as the tag says; `SQ-FGD-13` adds
+  gravel to its floor list. Consequence: colonies show on gravel cave floors (most of the few found).
+- Alternative: the six cave placed features and the colony features take `#minecraft:dirt` plus mycelium, podzol and
+  moss only (a Creative Worldgen data change). Consequence: cave colonies get rarer still (none of r1213b1's 12 would
+  have placed).
+
+## D8 A ruin waystone near a village waystone (fix round 2b, 2026-12-14)
+
+Finding (`structures/rates-and-groups #11`, `SQ-WGE-14`, r1213b1 s30 world): the waystone ruin at 2576 -512 has its
+ruin piece but no waystone piece. Waystones' `SinglePoolElementMixin.place` (waystones-forge 11.4.2, javap) cancels
+any pool element whose name holds `/waystone` within 100 blocks of a waystone piece it placed before; the snowy
+village at chunk 163 -27 had one about 94 blocks away. Our ruin's part pool
+(`creativeworldgen:waystone_ruin_part`) uses `waystones:village/common/waystone`, so the same rule drops it.
+
+Question: may a ruin waystone stand within 100 blocks of a village waystone?
+
+- **Safe default (applied): no change.** Waystones' 100-block spacing also covers the ruins; `SQ-WGE-14` counts a ruin
+  with a village waystone under 100 blocks away as passing. Consequence: some ruins near villages have no waystone.
+- Alternative: the part pool uses a copy of the template under a `creativeworldgen:` id without `/waystone` (template
+  copy plus pool edit, no code). Consequence: every ruin keeps its waystone, sometimes next to a village's.

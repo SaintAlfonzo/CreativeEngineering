@@ -108,16 +108,21 @@ public final class DriftMath {
 	 * inside columns (a staircase down from snow it may not lower); each column is raised to its floor. Then the smooth:
 	 * each inside column at most one block over its lowest neighbor, never under its floor. A step down to bare ground
 	 * outside the shape that the floor keeps stays (the snow there was not this drift's). Returns the columns changed.
+	 * <p>
+	 * Only snow standing more than a block over its own ground ({@code base}, the ground top in absolute layers) shows a
+	 * face, so only such snow sets or passes on a floor (biomes #23, r1213b1 CWG-13: the 1-layer snow of higher ground
+	 * outside the shape raised a staircase up to 6 blocks over the ground below it, 169 columns, and its foot at the
+	 * shape's edge was a wall).
 	 */
-	public static int settle(int[] surface, int[] snow, boolean[] inside, int w, int passes) {
+	public static int settle(int[] surface, int[] snow, int[] base, boolean[] inside, int w, int passes) {
 		int n = surface.length;
 		int[] floor = new int[n];
 		for (int i = 0; i < n; i++) floor[i] = inside[i] ? snow[i] : Integer.MIN_VALUE;
-		// outside snow next to an inside column
+		// outside snow next to an inside column, where it stands more than a block over its own ground
 		for (int z = 0; z < w; z++) {
 			for (int x = 0; x < w; x++) {
 				int i = z * w + x;
-				if (inside[i] || snow[i] == Integer.MIN_VALUE) continue;
+				if (inside[i] || snow[i] == Integer.MIN_VALUE || snow[i] - base[i] <= LPB) continue;
 				for (int j : neighbors(x, z, w)) {
 					if (j >= 0 && inside[j]) floor[j] = Math.max(floor[j], snow[i] - LPB);
 				}
@@ -129,7 +134,7 @@ public final class DriftMath {
 			for (int z = 0; z < w; z++) {
 				for (int x = 0; x < w; x++) {
 					int i = z * w + x;
-					if (!inside[i] || floor[i] == Integer.MIN_VALUE) continue;
+					if (!inside[i] || floor[i] == Integer.MIN_VALUE || floor[i] - base[i] <= LPB) continue;
 					for (int j : neighbors(x, z, w)) {
 						if (j >= 0 && inside[j] && floor[j] < floor[i] - LPB) {
 							floor[j] = floor[i] - LPB;
@@ -165,6 +170,31 @@ public final class DriftMath {
 				}
 			}
 			if (!any) break;
+		}
+		return changed;
+	}
+
+	/**
+	 * Digs no snow face taller than a block (biomes #23, r1213b0/r1213b1 CWG-13): a dug column replaces its ground blocks
+	 * with snow, so where a neighbor's surface is more than a block under its own (a natural step) the dug cells show as
+	 * a snow wall. Such a column keeps its floor at most a block under its surface, never above its own ground top
+	 * ({@code base}). Run after {@link #settle}; returns the columns whose dig shrank.
+	 */
+	public static int keepFaces(int[] floor, int[] surface, int[] base, boolean[] inside, int w) {
+		int changed = 0;
+		for (int z = 0; z < w; z++) {
+			for (int x = 0; x < w; x++) {
+				int i = z * w + x;
+				if (!inside[i] || floor[i] >= base[i]) continue;
+				int low = Integer.MAX_VALUE;
+				for (int j : neighbors(x, z, w)) if (j >= 0) low = Math.min(low, surface[j]);
+				if (low == Integer.MAX_VALUE || surface[i] - low <= LPB) continue;
+				int need = Math.min(base[i], Math.floorDiv(surface[i] - LPB + LPB - 1, LPB) * LPB);
+				if (need > floor[i]) {
+					floor[i] = need;
+					changed++;
+				}
+			}
 		}
 		return changed;
 	}

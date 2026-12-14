@@ -103,13 +103,14 @@ public final class DriftMathTest {
 		// sets a floor. A 1x5 inside row between bare ground (x 0) and an outside column of old snow 3 blocks up (x 6)
 		{
 			int sw = 7, sn = sw * sw;
-			int[] st = new int[sn], snow = new int[sn];
+			int[] st = new int[sn], snow = new int[sn], base = new int[sn];
+			java.util.Arrays.fill(base, gt);
 			boolean[] sin = new boolean[sn];
 			java.util.Arrays.fill(snow, Integer.MIN_VALUE);
 			for (int i = 0; i < sn; i++) st[i] = gt;
 			for (int x = 1; x <= 5; x++) { sin[sw + x] = true; st[sw + x] = gt + 4; }
 			st[sw + 6] = snow[sw + 6] = gt + 24;            // old snow outside, 3 blocks over the ground
-			DriftMath.settle(st, snow, sin, sw, sn);
+			DriftMath.settle(st, snow, base, sin, sw, sn);
 			eq("settle: next to the old snow, one block under it", gt + 16, st[sw + 5]);
 			eq("settle: staircase", gt + 8, st[sw + 4]);
 			eq("settle: plan kept where no snow holds it", gt + 4, st[sw + 3]);
@@ -120,7 +121,7 @@ public final class DriftMathTest {
 			for (int x = 1; x <= 5; x++) { s2[sw + x] = gt + 8; }
 			s2[sw + 3] = gt + 8;
 			snow2[sw + 3] = gt + 17;                          // 2 blocks and a layer of old snow
-			DriftMath.settle(s2, snow2, sin, sw, sn);
+			DriftMath.settle(s2, snow2, base, sin, sw, sn);
 			eq("settle: inside old snow kept", gt + 17, s2[sw + 3]);
 			ok("settle: neighbors of the old snow within a block", s2[sw + 2] >= gt + 9 && s2[sw + 4] >= gt + 9);
 			boolean w2 = false;
@@ -130,9 +131,47 @@ public final class DriftMathTest {
 			int[] s3 = new int[sn], s4 = new int[sn], none = new int[sn];
 			java.util.Arrays.fill(none, Integer.MIN_VALUE);
 			for (int i = 0; i < sn; i++) s3[i] = s4[i] = (sin[i] ? gt + 40 : gt);
-			DriftMath.settle(s3, none, sin, sw, sn);
+			DriftMath.settle(s3, none, base, sin, sw, sn);
 			DriftMath.smooth(s4, sin, sw, sn);
 			ok("settle without old snow = smooth", java.util.Arrays.equals(s3, s4));
+			// r1213b1 CWG-13: the 1-layer snow of higher ground outside (3 blocks up) is no face: it raises nothing
+			int[] s5 = new int[sn], snow5 = new int[sn], base5 = new int[sn];
+			java.util.Arrays.fill(snow5, Integer.MIN_VALUE);
+			java.util.Arrays.fill(base5, gt);
+			for (int i = 0; i < sn; i++) s5[i] = gt;
+			for (int x = 1; x <= 5; x++) s5[sw + x] = gt + 4;
+			base5[sw + 6] = gt + 24;
+			s5[sw + 6] = snow5[sw + 6] = gt + 25;
+			DriftMath.settle(s5, snow5, base5, sin, sw, sn);
+			eq("settle: snow cover of higher ground raises nothing", gt + 4, s5[sw + 5]);
+			eq("settle: snow cover of higher ground, row kept", gt + 4, s5[sw + 1]);
+			// an inside column raised by a real face passes the floor on only while its snow is over a block deep
+			int[] s6 = new int[sn], snow6 = new int[sn], base6 = new int[sn];
+			java.util.Arrays.fill(snow6, Integer.MIN_VALUE);
+			for (int i = 0; i < sn; i++) { base6[i] = gt + 8 * Math.max(0, 6 - (i % sw)); s6[i] = base6[i]; }
+			for (int x = 1; x <= 5; x++) s6[sw + x] = base6[sw + x] + 4;
+			s6[sw + 6] = snow6[sw + 6] = base6[sw + 6] + 24; // 3 blocks of snow on the last column
+			DriftMath.settle(s6, snow6, base6, sin, sw, sn);
+			ok("settle: staircase stops where the ground meets it", s6[sw + 4] - base6[sw + 4] <= 8 && s6[sw + 3] - base6[sw + 3] <= 8);
+		}
+
+		// keepFaces (r1213b0/r1213b1 CWG-13): a dug column above a natural 2-block step keeps its ground
+		{
+			int kw = 3, kn = 9;
+			int[] fl = new int[kn], su = new int[kn], ba = new int[kn];
+			boolean[] kin = new boolean[kn];
+			for (int i = 0; i < kn; i++) { ba[i] = su[i] = fl[i] = gt; }
+			kin[4] = true; fl[4] = gt - 16; su[4] = gt + 4;       // dug 2 blocks, 4 layers on top
+			su[3] = ba[3] = fl[3] = gt - 16;                      // the west neighbor 2 blocks lower
+			eq("keepFaces: one column", 1, DriftMath.keepFaces(fl, su, ba, kin, kw));
+			eq("keepFaces: no dig above the step", gt, fl[4]);
+			su[3] = ba[3] = fl[3] = gt - 8;                       // a 1-block step: face of 1.5 blocks if dug 2
+			fl[4] = gt - 16;
+			DriftMath.keepFaces(fl, su, ba, kin, kw);
+			ok("keepFaces: face at most a block", su[4] - Math.max(fl[4], su[3]) <= 8);
+			su[3] = ba[3] = fl[3] = gt;                           // level ground: the dig stays
+			fl[4] = gt - 16;
+			eq("keepFaces: level ground keeps the dig", 0, DriftMath.keepFaces(fl, su, ba, kin, kw));
 		}
 
 		// cryosol up to 16 layers, permafrost over 16 (WD-H6)
