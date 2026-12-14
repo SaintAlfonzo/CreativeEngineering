@@ -180,7 +180,9 @@ public final class TempConfig {
 		warmJoin = dbl(b, "warmJoin", "", d.warmJoin, 0, 100);
 		coolJoin = dbl(b, "coolJoin", "", d.coolJoin, 0, 100);
 		depthShared = nums(b, "shared", "Below joinY: pairs of [y, value], y falling; held below the last.", d.depthShared);
-		caves = b.comment("Cave biomes that set the temperature, \"biome_id=value\". Others go by depth.")
+		caves = b.comment("Cave biomes that set the temperature, \"biome_id=value\"; \"biome_id=depth\" goes by depth. Rain or",
+				"snow in a listed cave follows its value (snow when cold, rain at depth); every cave biome should be listed,",
+				"an unlisted one keeps Serene Seasons' answer (CS-208). Unlisted biomes go by depth.")
 				.defineList("caves", TempParams.caveLines(d.caves), o -> o instanceof String s && s.indexOf('=') > 0);
 		b.pop();
 

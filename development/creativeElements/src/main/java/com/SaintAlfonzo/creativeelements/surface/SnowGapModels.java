@@ -35,8 +35,8 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Snow on a dirt path or farmland (CS-170, row mod-integration #128; plan_cold_sweat.md 11.7), client, at model bake:
- * those blocks are 15/16 high, so a snow layer above them would float 1/16 over the ground. Every snow layer model
- * gets a second layer drawn 1 layer (2/16) lower, filling the gap: the first layer renders as 2, one at normal height
+ * those blocks are 15/16 high, so a snow layer above them would float 1/16 over the ground. The single snow layer model
+ * (only 1 layer, CS-213) gets a second layer drawn 1 layer (2/16) lower, filling the gap: it renders as 2, one at normal height
  * and one reaching down into the path's missing pixel. The snow's own bottom face is dropped there (the filler's bottom
  * stands in). The block, its shape and what breaking it leaves are unchanged; no new art.
  */
@@ -60,6 +60,7 @@ public final class SnowGapModels {
 		for (Direction d : Direction.values()) add(filler, one.getQuads(first, d, rand, ModelData.EMPTY, null));
 		add(filler, one.getQuads(first, null, rand, ModelData.EMPTY, null));
 		for (BlockState state : Blocks.SNOW.getStateDefinition().getPossibleStates()) {
+			if (state.getValue(SnowLayerBlock.LAYERS) != 1) continue; // the filler goes under a single layer only (CS-213)
 			ResourceLocation location = BlockModelShaper.stateToModelLocation(state);
 			BakedModel base = models.get(location);
 			if (base == null || base instanceof Gap) continue;

@@ -18,8 +18,9 @@ import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
  * flesh, H19 slimes, magma cubes, creepers, bugs, H20 spawn acclimation and leather, H21 the mob table, H36 frozen kind,
  * creepers, level effects, cooling clothing, H37 the reading interval (rows temperature #76, #78, #79, #82, #83), H54
  * magic humanoid Divine robes and the sun hat pool (CS-150, CS-186; rows #80, #79), H56 the flesh and heat scales and
- * their cues (CS-201; rows #76, #78; replaces H52), H57 the warm bug scale and the depth-acclimated cave centipede
- * (CS-202, CS-144; row #103; replaces H53).
+ * their cues, with the player level effect at that level (CS-201, CS-211; rows #76, #78; replaces H52), H57 the warm
+ * bug scale with its short hot band and the depth-acclimated cave centipede (CS-202, CS-212, CS-144; row #103;
+ * replaces H53).
  */
 public final class MobRulesTest {
 
@@ -198,28 +199,29 @@ public final class MobRulesTest {
 		eq("fire: cold 1 heart / 10 s at 2x each -> 4 every 100", true, o.damage == 4 && o.damageEvery == 100 && o.cold);
 		o = out(Kind.FIRE, Range.HOT, false, Level.FREEZING);
 		eq("fire: freezing 1 heart / 5 s at 2x each -> 4 every 50", true, o.damage == 4 && o.damageEvery == 50);
-		// heat and flesh since CS-201: the 2.8 steps at the scale level (H56)
+		// heat and flesh since CS-211: the player level effect at the scale level (H56)
 		eq("heat: burning fine (CS-201)", false, out(Kind.HEAT, Range.HOT, false, Level.BURNING).any());
 		eq("heat: hot fine", false, out(Kind.HEAT, Range.HOT, false, Level.HOT).any());
 		o = out(Kind.HEAT, Range.HOT, false, Level.WARM);
-		eq("heat: warm (chilly) slowed", true, o.slow == 0 && o.weak == -1);
+		eq("heat: warm -> chilly level effect, no 2.8 steps (CS-211)", true, o.effect == Level.CHILLY && o.slow == -1 && o.weak == -1);
 		o = out(Kind.HEAT, Range.HOT, false, Level.COMFORTABLE);
-		eq("heat: comfortable (cold) slowed and weak", true, o.slow == 0 && o.weak == 0 && o.damageEvery == 0);
+		eq("heat: comfortable -> cold level effect, no damage", true, o.effect == Level.COLD && o.damageEvery == 0);
 		for (Level l : new Level[] {Level.CHILLY, Level.COLD, Level.FREEZING}) {
 			o = out(Kind.HEAT, Range.HOT, false, l);
-			eq("heat: " + l.id() + " (freezing) very slow, weak, 3 every 133 frost", true,
-					o.slow == 2 && o.weak == 0 && o.damage == 3 && o.damageEvery == 133 && o.cold);
+			eq("heat: " + l.id() + " -> freezing level effect, frost damage as players", true,
+					o.effect == Level.FREEZING && o.slow == -1 && o.damage == M.damage && o.damageEvery == M.damageTicks && o.cold);
 		}
-		eq("flesh: burning heat does nothing", false, out(Kind.FLESH, Range.WARM, false, Level.BURNING).any());
-		eq("flesh: hot does nothing", false, out(Kind.FLESH, Range.WARM, false, Level.HOT).any());
+		eq("heat: pet at freezing not hurt", 0, MobRules.outcome(pr(Kind.HEAT, Range.HOT, false), Level.FREEZING, true, 0, M).damageEvery);
+		o = out(Kind.FLESH, Range.WARM, false, Level.BURNING);
+		eq("flesh: burning -> hot level effect, no damage (CS-211)", true, o.effect == Level.HOT && o.damageEvery == 0);
+		eq("flesh: hot -> warm level effect", Level.WARM, out(Kind.FLESH, Range.WARM, false, Level.HOT).effect);
 		o = out(Kind.FLESH, Range.WARM, false, Level.COMFORTABLE);
-		eq("flesh: comfortable (chilly) slow and weak", true, o.slow == 0 && o.weak == 0);
-		o = out(Kind.FLESH, Range.WARM, false, Level.CHILLY);
-		eq("flesh: chilly (cold) Slowness II, Weakness I", true, o.slow == 1 && o.weak == 0 && o.damageEvery == 0);
+		eq("flesh: comfortable -> chilly level effect", true, o.effect == Level.CHILLY && o.slow == -1 && o.weak == -1);
+		eq("flesh: chilly -> cold level effect", Level.COLD, out(Kind.FLESH, Range.WARM, false, Level.CHILLY).effect);
 		o = out(Kind.FLESH, Range.WARM, false, Level.COLD);
-		eq("flesh: cold (freezing) Slowness III, Weakness II, frost", true, o.slow == 2 && o.weak == 1 && o.damageEvery == 133 && o.cold);
+		eq("flesh: cold -> freezing level effect and frost", true, o.effect == Level.FREEZING && o.damageEvery == M.damageTicks && o.cold);
 		o = out(Kind.FLESH, Range.WARM, false, Level.FREEZING);
-		eq("flesh: freezing frost damage", true, o.damageEvery == 133 && o.cold);
+		eq("flesh: freezing frost damage", true, o.damageEvery == M.damageTicks && o.cold);
 	}
 
 	// CSW-H19
@@ -434,7 +436,8 @@ public final class MobRulesTest {
 		}
 	}
 
-	// CSW-H56 flesh and heat scales (CS-201): flesh one level warmer, heat comfortable at hot and burning; cues follow
+	// CSW-H56 flesh and heat scales (CS-201): flesh one level warmer, heat comfortable at hot and burning; cues follow;
+	// the player level effect at the scale level (CS-211)
 	static void comfortSpans() {
 		Profile fire = pr(Kind.FIRE, Range.HOT, false), heat = pr(Kind.HEAT, Range.HOT, false), flesh = pr(Kind.FLESH, Range.WARM, false);
 		Level[] world = Level.values();
@@ -445,6 +448,10 @@ public final class MobRulesTest {
 			eq("heat scale at " + l.id(), heatWant[l.ordinal()], MobRules.familyLevel(heat, l));
 			eq("heat cue at " + l.id() + " follows the scale", heatWant[l.ordinal()], MobRules.cueLevel(heat, l, M));
 			eq("flesh interval off at " + l.id(), fleshWant[l.ordinal()].steps(), out(Kind.FLESH, Range.WARM, false, l).off);
+			Level fe = out(Kind.FLESH, Range.WARM, false, l).effect, he = out(Kind.HEAT, Range.HOT, false, l).effect;
+			eq("flesh level effect at " + l.id() + " (CS-211)", fleshWant[l.ordinal()],
+					fe == null ? Level.COMFORTABLE : fe);
+			eq("heat level effect at " + l.id() + " (CS-211)", heatWant[l.ordinal()], he == null ? Level.COMFORTABLE : he);
 		}
 		eq("flesh at warm: no outcome", false, out(Kind.FLESH, Range.WARM, false, Level.WARM).any());
 		eq("heat at hot and burning: no outcome", false, out(Kind.HEAT, Range.HOT, false, Level.HOT).any()
@@ -458,8 +465,9 @@ public final class MobRulesTest {
 		eq("villager cue: its effective level", Level.HOT, MobRules.cueLevel(pr(Kind.VILLAGER, Range.TEMPERATE, false), Level.HOT, M));
 	}
 
-	// CSW-H57 warm bugs (CS-202): own point scale, Slowness I chilly, Slowness II and Weakness I cold and below, no heat
-	// effects, no frost damage, no cues, no spawns below chilly; the cave centipede exempt (CS-144)
+	// CSW-H57 warm bugs (CS-202, CS-212): own point scale, Slowness I chilly, Slowness II and Weakness I cold and below,
+	// warm from hot's middle, hot from 95 and burning from 98 with the player level effect (heat damage at burning), no
+	// frost damage, no cues, no spawns below chilly's middle; the cave centipede exempt (CS-144)
 	static void warmBugs() {
 		Profile bug = pr(Kind.BUG, Range.WARM, false);
 		double cC = TempScale.comfortableCenter(P), hC = TempScale.center(Level.HOT, P), chC = TempScale.center(Level.CHILLY, P);
@@ -468,7 +476,11 @@ public final class MobRulesTest {
 		eq("bug: just under hot's middle comfortable", Level.COMFORTABLE, MobRules.bugLevel(bug, hC - 0.01, P));
 		eq("bug: hot's middle starts warm", Level.WARM, MobRules.bugLevel(bug, hC, P));
 		eq("bug: top of burning is burning", Level.BURNING, MobRules.bugLevel(bug, TempParams.MAX, P));
-		eq("bug: low burning (92) still hot", Level.HOT, MobRules.bugLevel(bug, 92, P));
+		eq("bug: 92 still warm (CS-212)", Level.WARM, MobRules.bugLevel(bug, 92, P));
+		eq("bug: just under 95 warm", Level.WARM, MobRules.bugLevel(bug, 94.99, P));
+		eq("bug: 95 hot", Level.HOT, MobRules.bugLevel(bug, 95, P));
+		eq("bug: just under 98 hot", Level.HOT, MobRules.bugLevel(bug, 97.99, P));
+		eq("bug: 98 burning", Level.BURNING, MobRules.bugLevel(bug, 98, P));
 		eq("bug: just under comfortable's middle chilly", Level.CHILLY, MobRules.bugLevel(bug, cC - 0.01, P));
 		eq("bug: chilly's middle chilly", Level.CHILLY, MobRules.bugLevel(bug, chC, P));
 		eq("bug: under chilly's middle cold", Level.COLD, MobRules.bugLevel(bug, chC - 0.01, P));
@@ -480,10 +492,17 @@ public final class MobRulesTest {
 			o = MobRules.outcome(bug, l, false, 0, M);
 			eq("warm bug " + l.id() + ": Slowness II, Weakness I, no damage", true, o.slow == 1 && o.weak == 0 && o.damageEvery == 0);
 		}
+		eq("warm bug comfortable: nothing", false, MobRules.outcome(bug, Level.COMFORTABLE, false, 0, M).any());
 		for (Level l : new Level[] {Level.COMFORTABLE, Level.WARM, Level.HOT, Level.BURNING}) {
-			eq("warm bug " + l.id() + ": nothing", false, MobRules.outcome(bug, l, false, 0, M).any());
 			eq("warm bug " + l.id() + ": no cue", Level.COMFORTABLE, MobRules.cueLevel(bug, l, M));
 		}
+		for (Level l : new Level[] {Level.WARM, Level.HOT}) {
+			o = MobRules.outcome(bug, l, false, 0, M);
+			eq("warm bug " + l.id() + ": level effect, no damage (CS-212)", true, o.effect == l && o.damageEvery == 0 && o.slow == -1);
+		}
+		o = MobRules.outcome(bug, Level.BURNING, false, 0, M);
+		eq("warm bug burning: level effect and heat damage", true, o.effect == Level.BURNING && o.damageEvery == M.damageTicks && !o.cold);
+		eq("warm bug pet burning: not hurt", 0, MobRules.outcome(bug, Level.BURNING, true, 0, M).damageEvery);
 		eq("warm bug freezing: no cue", Level.COMFORTABLE, MobRules.cueLevel(bug, Level.FREEZING, M));
 		eq("warm bug spawns at chilly", true, MobRules.bugSpawns(bug, Level.CHILLY));
 		eq("warm bug does not spawn at cold", false, MobRules.bugSpawns(bug, Level.COLD));

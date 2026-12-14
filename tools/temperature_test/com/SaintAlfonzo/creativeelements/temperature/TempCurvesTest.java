@@ -28,6 +28,7 @@ public final class TempCurvesTest {
 		gradient();
 		fluctuation();
 		precipitation();
+		caveList();
 		body();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
@@ -445,6 +446,32 @@ public final class TempCurvesTest {
 
 	private static boolean snows(Climate c, int sub, int day, long dayTime, double y) {
 		return TempCurves.precipSnows(inputs(c, sub, day, dayTime, y), P);
+	}
+
+	/**
+	 * CSW-H58 (CS-208, row temperature #117): every cave biome of the pack's jars is in the default cave list, so none
+	 * falls back to Serene Seasons for rain or snow; the by-depth Terralith caves are written "depth" and read back as
+	 * NaN (temperature by depth), 26.4's ice caves read cold like Terralith's.
+	 */
+	static void caveList() {
+		java.util.Map<String, Double> c = TempParams.defaultCaves();
+		String[] all = {"minecraft:lush_caves", "minecraft:dripstone_caves", "minecraft:deep_dark", "frostbittenbackport:ice_caves",
+				"terralith:cave/andesite_caves", "terralith:cave/crystal_caves", "terralith:cave/deep_caves",
+				"terralith:cave/desert_caves", "terralith:cave/diorite_caves", "terralith:cave/frostfire_caves",
+				"terralith:cave/fungal_caves", "terralith:cave/granite_caves", "terralith:cave/ice_caves",
+				"terralith:cave/infested_caves", "terralith:cave/mantle_caves", "terralith:cave/thermal_caves",
+				"terralith:cave/tuff_caves", "terralith:cave/underground_jungle"};
+		for (String id : all) eq("cave list has " + id, true, c.containsKey(id));
+		near("26.4 ice caves cold", 17.5, c.get("frostbittenbackport:ice_caves"));
+		eq("andesite caves by depth", true, Double.isNaN(c.get("terralith:cave/andesite_caves")));
+		java.util.List<String> lines = TempParams.caveLines(c);
+		eq("depth written as depth", true, lines.contains("terralith:cave/tuff_caves=depth"));
+		java.util.List<String> bad = new java.util.ArrayList<>();
+		java.util.Map<String, Double> back = TempParams.parseCaves(lines, bad);
+		eq("round trip: no bad lines", 0, bad.size());
+		eq("round trip: same size", c.size(), back.size());
+		eq("round trip: depth back to NaN", true, Double.isNaN(back.get("terralith:cave/fungal_caves")));
+		near("round trip: lush value", 67.5, back.get("minecraft:lush_caves"));
 	}
 
 	private static void near(String what, double want, double got) {

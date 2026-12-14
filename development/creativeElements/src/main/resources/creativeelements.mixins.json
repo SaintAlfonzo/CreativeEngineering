@@ -60,6 +60,7 @@
     "SrmLookSaveMixin",
     "SrmHeldLayersMixin",
     "SrmSlabShapeMixin",
+    "SrmStairsMixin",
     "IwSnowMeltSrmMixin",
     "BambooLeafDropMixin",
     "LeafPilePathMixin",

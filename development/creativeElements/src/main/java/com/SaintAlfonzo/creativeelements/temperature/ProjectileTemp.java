@@ -28,6 +28,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * arrow warmed toward the middle of warm: each line's points a hit (snowball 3, the rest 6; [temperature.sources]
  * projectilePoints when a line names none), never past the target ({@link HeatRules#projectile}). Projectiles and
  * falling blocks by entity id ("id=target[,points]"), arrows by the mob that shot them ("shooter id>target[,points]").
+ * Melee hits by a mob holding an item ("mob id@item id=target[,points]"): a stray's icicle cools 6 like the ice
+ * projectiles (CS-209).
  * Throwing a snowball or an ice ball puts the item on a cooldown like an ender pearl ([temperature.sources]
  * throwCooldowns: snowball 5 ticks, ice ball 10).
  */
@@ -39,7 +41,7 @@ public final class ProjectileTemp {
 	record Pull(double target, double points) {}
 
 	private record Table(Map<ResourceLocation, Pull> byType, Map<ResourceLocation, Pull> byShooter,
-						 Map<ResourceLocation, Integer> cooldowns) {}
+						 Map<String, Pull> byHeld, Map<ResourceLocation, Integer> cooldowns) {}
 
 	private static volatile Table table;
 	private static volatile Object source, cooldownSource;
@@ -56,8 +58,17 @@ public final class ProjectileTemp {
 		Table t = table;
 		if (t != null && src == source && cds == cooldownSource) return t;
 		Map<ResourceLocation, Pull> type = new HashMap<>(), shooter = new HashMap<>();
+		Map<String, Pull> held = new HashMap<>();
 		for (String s : ElementsConfig.TEMPERATURE.heat.projectiles.get()) {
-			int gt = s.indexOf('>'), eq = s.indexOf('=');
+			int gt = s.indexOf('>'), eq = s.indexOf('='), atSign = s.indexOf('@');
+			if (atSign > 0 && eq > atSign) {
+				// melee: "mob id@held item id=target[,points]" (CS-209)
+				ResourceLocation mob = ResourceLocation.tryParse(s.substring(0, atSign).trim());
+				ResourceLocation item = ResourceLocation.tryParse(s.substring(atSign + 1, eq).trim());
+				Pull pull = parsePull(s.substring(eq + 1));
+				if (mob != null && item != null && pull != null) held.put(mob + "@" + item, pull);
+				continue;
+			}
 			int at = gt >= 0 ? gt : eq;
 			if (at <= 0) continue;
 			ResourceLocation id = ResourceLocation.tryParse(s.substring(0, at).trim());
@@ -76,7 +87,7 @@ public final class ProjectileTemp {
 				// skipped
 			}
 		}
-		t = new Table(type, shooter, cooldowns);
+		t = new Table(type, shooter, held, cooldowns);
 		table = t;
 		source = src;
 		cooldownSource = cds;
@@ -113,19 +124,40 @@ public final class ProjectileTemp {
 		apply(player, event.getProjectile());
 	}
 
-	/** Falling blocks (Immersive Weathering's falling icicle) are no projectiles: they count when they hurt. */
+	/**
+	 * Falling blocks (Immersive Weathering's falling icicle) are no projectiles: they count when they hurt. A mob's
+	 * melee hit counts by the item in its main hand (a stray's icicle, CS-209).
+	 */
 	private static void onHurt(LivingHurtEvent event) {
 		if (!(event.getEntity() instanceof ServerPlayer player)) return;
 		Entity direct = event.getSource().getDirectEntity();
 		if (direct == null || direct instanceof Projectile) return;
-		apply(player, direct);
+		if (direct instanceof net.minecraft.world.entity.LivingEntity mob) {
+			if (event.getSource().isProjectile() || player.isBlocking()) return;
+			apply(player, held(mob));
+			return;
+		}
+		apply(player, pull(direct));
+	}
+
+	/** What a mob's melee hit pulls toward, by the item it holds; null for none. */
+	@Nullable
+	static Pull held(net.minecraft.world.entity.LivingEntity mob) {
+		Table t = table();
+		if (t.byHeld.isEmpty()) return null;
+		ResourceLocation item = ForgeRegistries.ITEMS.getKey(mob.getMainHandItem().getItem());
+		ResourceLocation type = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+		return item == null || type == null ? null : t.byHeld.get(type + "@" + item);
 	}
 
 	private static void apply(ServerPlayer player, Entity projectile) {
+		apply(player, pull(projectile));
+	}
+
+	private static void apply(ServerPlayer player, @Nullable Pull pull) {
+		if (pull == null) return;
 		if (!WorldTemperature.enabled() || TestImmunity.immune(player)) return;
 		if (player.isCreative() || player.isSpectator()) return;
-		Pull pull = pull(projectile);
-		if (pull == null) return;
 		double points = Double.isNaN(pull.points) ? ElementsConfig.TEMPERATURE.heat.projectilePoints.get() : pull.points;
 		double body = BodyTemperature.get(player);
 		BodyTemperature.set(player, HeatRules.projectile(body, pull.target, points,

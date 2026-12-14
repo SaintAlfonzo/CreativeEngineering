@@ -135,6 +135,8 @@ public final class Precipitation {
 		TempCurves.Inputs in = new TempCurves.Inputs();
 		Double cave = caveValue(biome, p);
 		Climate climate = climate(level, biome);
+		// a cave biome by depth (plan 2.5) rains: no cave climate of its own (CS-208)
+		if (cave != null && Double.isNaN(cave)) return false;
 		if (cave != null) in.cave = cave;
 		else if (climate == Climate.SEASONLESS) return null;
 		in.climate = climate;

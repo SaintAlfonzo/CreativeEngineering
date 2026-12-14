@@ -1379,7 +1379,7 @@
 		#Below joinY: pairs of [y, value], y falling; held below the last.
 		shared = [-32.0, 60.0, -48.0, 75.0, -64.0, 90.0]
 		#Cave biomes that set the temperature, "biome_id=value". Others go by depth.
-		caves = ["minecraft:lush_caves=67.5", "terralith:cave/underground_jungle=67.5", "minecraft:dripstone_caves=32.5", "terralith:cave/deep_caves=32.5", "minecraft:deep_dark=32.5", "terralith:cave/ice_caves=17.5", "terralith:cave/frostfire_caves=17.5", "terralith:cave/desert_caves=82.5", "terralith:cave/thermal_caves=82.5", "terralith:cave/mantle_caves=95.0"]
+		caves = ["minecraft:lush_caves=67.5", "terralith:cave/underground_jungle=67.5", "minecraft:dripstone_caves=32.5", "terralith:cave/deep_caves=32.5", "minecraft:deep_dark=32.5", "terralith:cave/ice_caves=17.5", "terralith:cave/frostfire_caves=17.5", "terralith:cave/desert_caves=82.5", "terralith:cave/thermal_caves=82.5", "terralith:cave/mantle_caves=95.0", "frostbittenbackport:ice_caves=17.5", "terralith:cave/andesite_caves=depth", "terralith:cave/diorite_caves=depth", "terralith:cave/granite_caves=depth", "terralith:cave/tuff_caves=depth", "terralith:cave/fungal_caves=depth", "terralith:cave/infested_caves=depth", "terralith:cave/crystal_caves=depth"]
 
 	#Body temperature drift (EX-11): toward the surroundings at perSecond points a second, times the factors.
 	[temperature.body]

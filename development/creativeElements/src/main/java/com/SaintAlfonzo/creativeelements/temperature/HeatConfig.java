@@ -104,10 +104,12 @@ public final class HeatConfig {
 		projectiles = b.comment("Projectile temperature (CS-171, CS-198): a player hit moves the body toward a target value, never",
 				"past it and never the other way. \"projectile id=target\", or \"shooter id>target\" for arrows a mob shot, each",
 				"optionally \",points\" (the most one hit moves the body; without it projectilePoints). Also falling blocks that hurt",
-				"(Immersive Weathering's falling icicle).")
+				"(Immersive Weathering's falling icicle). \"mob id@held item id=target\" for a mob's melee hit with that item in hand",
+				"(a stray's icicle, CS-209).")
 				.defineListAllowEmpty(List.of("projectiles"), () -> List.of("minecraft:snowball=17.5,3", "frostbittenbackport:ice_ball=17.5,6",
 						"alexsmobs:ice_shard=17.5,6", "immersive_weathering:falling_icicle=17.5,6", "minecraft:stray>17.5,6",
-						"frostbittenbackport:parched>67.5,6"), o -> o instanceof String);
+						"frostbittenbackport:parched>67.5,6", "minecraft:stray@immersive_weathering:icicle=17.5,6",
+						"minecraft:stray@frostbittenbackport:sharp_icicle=17.5,6"), o -> o instanceof String);
 		projectilePoints = b.comment("Most one projectile hit moves the body when its line names no points (points; 15 = one level).")
 				.defineInRange("projectilePoints", 6.0, 0, 100);
 		throwCooldowns = b.comment("Item cooldown in ticks after throwing (CS-198, like ender pearls): \"item id=ticks\".")

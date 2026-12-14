@@ -53,8 +53,15 @@ public final class SnowRealMagicClient {
 								 snownee.snow.block.entity.SnowBlockEntity.Options options, @Nullable RenderType layer,
 								 Supplier<RandomSource> random, boolean cullSides, snownee.snow.client.RenderAPI api) {
 		if (state.getBlock() == Blocks.SNOW) return plainSnow(world, pos, state, layer, random, cullSides, api);
+		if (HELD_DRAW.get()) return null;
+		if (snownee.snow.CoreModule.SLAB.is(state) && SrmHeldSnow.isTopSlab(world, pos, state)) {
+			return topSlab(world, pos, state, camo, layer, random, cullSides, api);
+		}
 		if (options instanceof SrmLookFlag flag && flag.creativecompat$lookOff()) {
 			return lookOff(world, pos, state, camo, options, layer, random, cullSides, api);
+		}
+		if (snownee.snow.CoreModule.STAIRS.is(state) && SrmHeldSnow.layers(world, pos, state) > 1) {
+			return stairs(world, pos, state, camo, options, layer, random, cullSides, api);
 		}
 		if (snownee.snow.CoreModule.TILE_BLOCK.is(state)) {
 			boolean drip = dripUnder(world, pos);
@@ -66,6 +73,79 @@ public final class SnowRealMagicClient {
 			}
 		}
 		return null;
+	}
+
+	/** Set while {@link #stairs} lets SRM draw its own part, so the hook leaves that call to SRM. */
+	private static final ThreadLocal<Boolean> HELD_DRAW = ThreadLocal.withInitial(() -> false);
+	/** Clipped snow models per held stairs state and layer count; rebuilt when the snow model changes (reload). */
+	private static final java.util.Map<BlockState, ClippedModel[]> STAIRS_SNOW = new java.util.concurrent.ConcurrentHashMap<>();
+
+	/**
+	 * A top slab holding snow under it (CS-161): the top slab and a vanilla snow layer of that height on the floor; no
+	 * drip sides or snow cap (the slab's top is bare).
+	 */
+	private static boolean topSlab(BlockAndTintGetter world, BlockPos pos, BlockState state, BlockState camo,
+								   @Nullable RenderType layer, Supplier<RandomSource> random, boolean cullSides,
+								   snownee.snow.client.RenderAPI api) {
+		boolean drawn = false;
+		if (!camo.isAir() && camo.getRenderShape() == RenderShape.MODEL) {
+			drawn = api.translateYAndRender(world, camo, pos, layer, random, cullSides, model(camo), 0.0);
+		}
+		if (layer == null || layer == RenderType.solid()) {
+			BlockState snow = snowState(SrmHeldSnow.layers(world, pos, state));
+			if (snow != null) drawn |= api.translateYAndRender(world, snow, pos, layer, random, false, model(snow), 0.0);
+		}
+		return drawn;
+	}
+
+	/**
+	 * Stairs holding 2 to 4 layers (CS-161): SRM draws the stairs and its snow cap (the drip look kept), then a vanilla
+	 * snow layer of that height is drawn on the lower step, cut to the space the upper step leaves free.
+	 */
+	private static boolean stairs(BlockAndTintGetter world, BlockPos pos, BlockState state, BlockState camo,
+								  snownee.snow.block.entity.SnowBlockEntity.Options options, @Nullable RenderType layer,
+								  Supplier<RandomSource> random, boolean cullSides, snownee.snow.client.RenderAPI api) {
+		boolean drawn;
+		HELD_DRAW.set(true);
+		try {
+			drawn = snownee.snow.client.SnowClient.renderHook(world, pos, state, camo, options, layer, random, cullSides, api);
+		} finally {
+			HELD_DRAW.set(false);
+		}
+		if (layer == null || layer == RenderType.solid()) {
+			int n = Math.min(SrmHeldSnow.layers(world, pos, state), SrmHeldSnow.STAIRS_MAX);
+			BlockState snow = snowState(n);
+			if (snow != null && !camo.isAir()) {
+				BakedModel snowModel = model(snow);
+				ClippedModel[] cached = STAIRS_SNOW.computeIfAbsent(camo, c -> new ClippedModel[SrmHeldSnow.STAIRS_MAX + 1]);
+				ClippedModel clipped = cached[n];
+				if (clipped == null || clipped.delegate != snowModel) {
+					clipped = new ClippedModel(snowModel, freeAboveStep(camo));
+					cached[n] = clipped;
+				}
+				drawn |= api.translateYAndRender(world, snow, pos, layer, random, false, clipped, 0.5);
+			}
+		}
+		return drawn;
+	}
+
+	/** The top half the stairs leave free, moved down half a block (the snow model is drawn half a block up). */
+	private static java.util.List<net.minecraft.world.phys.AABB> freeAboveStep(BlockState stairs) {
+		net.minecraft.world.phys.shapes.VoxelShape shape = stairs.getShape(
+				net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+		net.minecraft.world.phys.shapes.VoxelShape free = net.minecraft.world.phys.shapes.Shapes.join(
+				net.minecraft.world.phys.shapes.Shapes.box(0, 0.5, 0, 1, 1, 1), shape,
+				net.minecraft.world.phys.shapes.BooleanOp.ONLY_FIRST);
+		java.util.List<net.minecraft.world.phys.AABB> out = new java.util.ArrayList<>();
+		for (net.minecraft.world.phys.AABB box : free.toAabbs()) out.add(box.move(0, -0.5, 0));
+		return out;
+	}
+
+	@Nullable
+	private static BlockState snowState(int layers) {
+		if (layers <= 0) return null;
+		return Blocks.SNOW.defaultBlockState().setValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS,
+				Math.min(layers, net.minecraft.world.level.block.SnowLayerBlock.MAX_HEIGHT));
 	}
 
 	/**

@@ -1,0 +1,7 @@
+{
+  "__comment": "CS-159: after underground_decoration (lining, crevasses), so Rare Ice's vein reaches their ice.",
+  "type": "forge:add_features",
+  "biomes": "#creativeworldgen:ice_cave/lined",
+  "features": "creativeworldgen:ice_caves/rare_ice",
+  "step": "fluid_springs"
+}

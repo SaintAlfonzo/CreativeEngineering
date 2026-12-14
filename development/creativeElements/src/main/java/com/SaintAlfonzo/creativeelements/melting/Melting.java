@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativeelements.melting;
 
 import com.SaintAlfonzo.creativeelements.ElementsConfig;
 import com.SaintAlfonzo.creativeelements.compat.SnowRealMagic;
+import com.SaintAlfonzo.creativeelements.compat.SrmHeldSnow;
 import com.mojang.logging.LogUtils;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import net.minecraft.core.BlockPos;
@@ -436,6 +437,7 @@ public final class Melting {
 	public static boolean saltMelt(ServerLevel level, BlockPos pos, int snowLayers) {
 		BlockState state = level.getBlockState(pos);
 		if (!isSaltable(state)) return false;
+		if (heldMelt(level, pos, state, SrmHeldSnow.SALT_LAYERS)) return true;
 		meltTo(level, pos, state, saltedState(state, level.dimensionType().ultraWarm(), Math.max(1, snowLayers)));
 		return true;
 	}
@@ -631,6 +633,7 @@ public final class Melting {
 					// the listener first: it may drop a salt layer resting on the target, which must not lose its
 					// support (and pop as an item) before the vanish roll
 					if (!heatOk) afterMelt(level, pos, state, random);
+					if (heldMelt(level, at, s, heatOk ? 1 : SrmHeldSnow.SALT_LAYERS)) continue;
 					meltTo(level, at, s, heatOk ? meltedState(s, level, slowT)
 							: saltedState(s, level, c.saltSourceLayers(random)));
 				}
@@ -734,10 +737,12 @@ public final class Melting {
 	private static void meltBy(ServerLevel level, BlockPos pos, BlockState state, int f, Hit hit, RandomSource random) {
 		if (hit.kind == BY_SALT) {
 			afterMelt(level, hit.pos, hit.state, random); // before the melt, see sourceTick
+			if (heldMelt(level, pos, state, SrmHeldSnow.SALT_LAYERS)) return;
 			meltTo(level, pos, state, saltedState(state, level, cfg.saltSourceLayers(random)));
 		} else if (hit.kind == BY_MAGMA_INSTANT) {
 			meltTo(level, pos, state, Blocks.AIR.defaultBlockState());
 		} else {
+			if (heldMelt(level, pos, state, 1)) return;
 			meltTo(level, pos, state, meltedState(state, level, (f & MELTABLE) == 0));
 		}
 	}
@@ -828,6 +833,17 @@ public final class Melting {
 			if (level.getBrightness(LightLayer.BLOCK, m) > 0) return true;
 		}
 		return false;
+	}
+
+	/**
+	 * Snow! Real Magic's snow-holding fence, wall, gate, slab or stairs: heat takes 1 layer, salt
+	 * {@link SrmHeldSnow#SALT_LAYERS} (CS-162), the last ones leave the bare block. False when the block holds no snow.
+	 */
+	private static boolean heldMelt(ServerLevel level, BlockPos pos, BlockState state, int layers) {
+		if (!SrmHeldSnow.isHolder(state)) return false;
+		if (!SrmHeldSnow.melt(level, pos, state, layers)) return false;
+		level.levelEvent(2001, pos, Block.getId(Blocks.SNOW.defaultBlockState()));
+		return true;
 	}
 
 	private static void meltTo(ServerLevel level, BlockPos pos, BlockState state, BlockState to) {

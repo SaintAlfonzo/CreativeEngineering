@@ -13,7 +13,8 @@ import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
  * levels the mob is outside its comfortable range: its felt level minus the range shift. Animals feel 1 level less
  * (the pull toward the middle). The fire, slime, magma cube and creeper tables are by level as written in 2.8 and
  * ignore the range. Flesh and heat mobs act at their scale level (CS-201, {@link #familyLevel}): flesh one level
- * warmer (comfortable in a warm world), heat comfortable at hot and burning and two levels colder below. Warm bugs read
+ * warmer (comfortable in a warm world), heat comfortable at hot and burning and two levels colder below; both get
+ * the player level effect of that level (CS-211). Warm bugs read
  * their own point scale (CS-202, {@link #bugLevel}); the cave centipede stays temperate on the 2.8 bug table and spawns
  * acclimated to its depth ({@link Profile#depthAcclimated}).
  */
@@ -155,7 +156,7 @@ public final class MobRules {
 	/**
 	 * The level a flesh or heat mob acts at (CS-201), from its felt level and range (flesh warm, heat
 	 * hot). Flesh: one level warmer than a player (comfortable in a warm world, warm in hot, hot in burning, chilly in
-	 * comfortable, cold in chilly, freezing in cold); fire and lava burn them, heat never does. Heat: comfortable at hot
+	 * comfortable, cold in chilly, freezing in cold); fire and lava burn them. Heat: comfortable at hot
 	 * and burning, chilly at warm, cold at comfortable, freezing below. Other kinds: the levels outside their range.
 	 */
 	public static Level familyLevel(Profile pr, Level felt) {
@@ -191,10 +192,13 @@ public final class MobRules {
 		return pr.kind.levelEffects() ? effective(pr, felt, mp) : ofSteps(comfortOff(pr, felt, mp));
 	}
 
+	/** A warm bug's felt value (bug scale) from which it is hot, and burning: a short band near the top (CS-212). */
+	public static final double BUG_HOT_FROM = TempParams.MAX - 5, BUG_BURNING_FROM = TempParams.MAX - 2;
+
 	/**
-	 * A warm bug's level from its felt value (CS-202; row temperature #103): comfortable from
-	 * comfortable's middle to hot's middle; above that its felt heat rises in a straight line from comfortable's top edge
-	 * at hot's middle to the top of burning at the top of burning; chilly from comfortable's middle down to chilly's middle,
+	 * A warm bug's level from its felt value (CS-202, CS-212; row temperature #103): comfortable from comfortable's middle
+	 * to hot's middle; above that warm, hot from {@link #BUG_HOT_FROM} (95) and burning from {@link #BUG_BURNING_FROM}
+	 * (98), so the heat bites only in a short band near the top; chilly from comfortable's middle down to chilly's middle,
 	 * cold from there to cold's low edge, freezing below. A bug of another range is shifted by whole levels. The cave
 	 * centipede (depth-acclimated) does not use it: its level is the plain one.
 	 */
@@ -202,8 +206,9 @@ public final class MobRules {
 		double t = felt - (pr.range.shift - Range.WARM.shift) * p.levelPoints;
 		double midHot = TempScale.center(Level.HOT, p);
 		if (t >= midHot) {
-			double top = TempScale.highEdge(Level.COMFORTABLE, p);
-			return TempScale.levelOf(top + (t - midHot) * (TempParams.MAX - top) / (TempParams.MAX - midHot), p);
+			if (t >= BUG_BURNING_FROM) return Level.BURNING;
+			if (t >= BUG_HOT_FROM) return Level.HOT;
+			return Level.WARM;
 		}
 		if (t >= TempScale.comfortableCenter(p)) return Level.COMFORTABLE;
 		if (t >= TempScale.center(Level.CHILLY, p)) return Level.CHILLY;
@@ -211,7 +216,10 @@ public final class MobRules {
 		return Level.FREEZING;
 	}
 
-	/** Warm bugs do not spawn naturally below chilly on their scale (CS-202); the cave centipede is exempt (CS-144). */
+	/**
+	 * Warm bugs never spawn naturally below chilly's middle (felt under 32.5 on their scale: cold or freezing there;
+	 * CS-202, CS-212); the cave centipede is exempt (CS-144).
+	 */
 	public static boolean bugSpawns(Profile pr, Level bugLevel) {
 		return pr.kind != Kind.BUG || pr.depthAcclimated || bugLevel.steps() >= -1;
 	}
@@ -305,9 +313,8 @@ public final class MobRules {
 			}
 			case CREEPER -> o.knockback = mp.creeperKnockback[felt.ordinal()];
 			case FIRE -> fire(o, felt, mp);
-			case HEAT -> heat(o, familyLevel(pr, felt), mp);
-			case FLESH -> flesh(o, familyLevel(pr, felt), mp);
-			case BUG -> bug(o, pr, felt);
+			case HEAT, FLESH -> family(o, familyLevel(pr, felt), pet, mp);
+			case BUG -> bug(o, pr, felt, pet, mp);
 			case SLIME -> {
 				o.jump = mp.slimeJump[felt.ordinal()];
 				if (felt == Level.HOT) o.split = mp.splitHot;
@@ -343,64 +350,35 @@ public final class MobRules {
 	}
 
 	/**
-	 * Heat family at its scale level (CS-201, {@link #familyLevel}; the 2.8 steps kept, the scale moves them): comfortable
-	 * (hot and burning) fine; chilly (warm) slowed; cold (comfortable) slowed and weak; freezing (chilly and colder) very
-	 * slow, weak and frost damage, 1.5x as hard and as often (EX-10). Burning heat no longer hurts them.
+	 * Flesh and heat mobs at their scale level ({@link #familyLevel}, CS-201): the player level effect of that level, as
+	 * the generic mobs get it (row temperature #78), with frost damage at freezing as for players (heat damage at
+	 * burning, which neither family reaches); never on pets. The older 2.8 steps (Slowness, Weakness, 1.5x frost damage)
+	 * are replaced (CS-211).
 	 */
-	private static void heat(Outcome o, Level l, MobParams mp) {
-		double m = mp.netherMultiplier;
-		switch (l) {
-			case CHILLY -> o.slow(0);
-			case COLD -> {
-				o.slow(0);
-				o.weak(0);
-			}
-			case FREEZING -> {
-				o.slow(2);
-				o.weak(0);
-				o.hurt(mp.damage * m, (int) Math.round(mp.damageTicks / m), true);
-			}
-			default -> {}
-		}
-	}
-
-	/**
-	 * Flesh mobs at their scale level (CS-201, {@link #familyLevel}; 2.8 kept): no harm from heat (fire and lava burn them
-	 * as usual); growing Slowness and Weakness from chilly (a comfortable world) down: chilly Slowness I and Weakness I,
-	 * cold Slowness II and Weakness I, freezing (a cold or freezing world) Slowness III, Weakness II and frost damage.
-	 */
-	private static void flesh(Outcome o, Level l, MobParams mp) {
-		double m = mp.netherMultiplier;
-		switch (l) {
-			case CHILLY -> {
-				o.slow(0);
-				o.weak(0);
-			}
-			case COLD -> {
-				o.slow(1);
-				o.weak(0);
-			}
-			case FREEZING -> {
-				o.slow(2);
-				o.weak(1);
-				o.hurt(mp.damage * m, (int) Math.round(mp.damageTicks / m), true);
-			}
-			default -> {}
-		}
+	private static void family(Outcome o, Level l, boolean pet, MobParams mp) {
+		if (l == Level.COMFORTABLE) return;
+		o.effect = l;
+		if (Math.abs(l.steps()) >= 3 && !pet) o.hurt(mp.damage, mp.damageTicks, l.steps() < 0);
 	}
 
 	/**
 	 * Bugs. Warm bugs at their bug-scale level ({@link #bugLevel}, CS-202): chilly Slowness I; cold and freezing Slowness
-	 * II and Weakness I; heat nothing, burning included; no frost damage. The cave centipede (depth-acclimated, CS-144)
+	 * II and Weakness I; no frost damage; warm, hot and burning the player level effect, heat damage at burning (CS-212,
+	 * a short band near the top of their scale). The cave centipede (depth-acclimated, CS-144)
 	 * keeps the 2.8 table at its plain level: chilly Slowness I and Weakness I, cold Slowness III and Weakness II,
 	 * freezing barely move or bite, burning Slowness I.
 	 */
-	private static void bug(Outcome o, Profile pr, Level l) {
+	private static void bug(Outcome o, Profile pr, Level l, boolean pet, MobParams mp) {
 		if (!pr.depthAcclimated) {
 			if (l == Level.CHILLY) o.slow(0);
 			if (l == Level.COLD || l == Level.FREEZING) {
 				o.slow(1);
 				o.weak(0);
+			}
+			// the hot side: the player level effect, heat damage at burning (CS-212)
+			if (l.steps() > 0) {
+				o.effect = l;
+				if (l == Level.BURNING && !pet) o.hurt(mp.damage, mp.damageTicks, false);
 			}
 			return;
 		}

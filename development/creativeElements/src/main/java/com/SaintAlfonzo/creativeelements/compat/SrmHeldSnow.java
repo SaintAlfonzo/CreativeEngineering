@@ -30,14 +30,17 @@ import org.jetbrains.annotations.Nullable;
  * <ul>
  *   <li>Count: kept on SRM's render options in the block entity ({@link SrmHeldLayers}), saved and sent to clients
  *       with SRM's own data. 0 is SRM's own amount: one layer where snow can lie under the block.</li>
- *   <li>Most layers: fences, gates and walls 8 (snow around the base); a slab 4 (SRM draws its snow on the slab's top
- *       half, 4 layers reach the block top); stairs 1 (SRM's snow cap on the steps, the only snow its stairs model
- *       draws). CS-161.</li>
+ *   <li>Most layers (CS-161): fences, gates and walls 8 (snow around the base); a bottom slab 4 (its snow lies on the
+ *       slab's top half, 4 layers reach the block top); stairs 4 (on the lower step, clipped by the upper step; 1 is
+ *       SRM's own snow cap); a top slab 4 under the slab (a top slab turns into SRM's slab holder holding the top slab
+ *       when snow is put into it by hand, {@link #handPlace}).</li>
+ *   <li>Collision (CS-161): snow on a bottom slab or stairs is walk-through until 4 layers, then solid at the height a
+ *       full snow layer has (14 px); snow under a top slab the same (solid at 6 px from 4 layers).</li>
  *   <li>SRM's {@code layers()} answers the count ({@code mixin.SrmHeldLayersMixin}), so its collision, outline and
  *       render (a vanilla snow layer model of that height, {@code SnowClient.renderHook}) follow. The slab's shapes
  *       ignore {@code layers()} and are answered here ({@link #slabCollision}, {@link #slabOutline}).</li>
  *   <li>Storm snow, natural snowfall and falling snow add layers ({@link #place}); melting, the shovel and the sneak
- *       hand scoop take one layer at a time ({@link #takeOne}).</li>
+ *       hand scoop take one layer at a time ({@link #takeOne}); salt takes 2 ({@link #melt}, CS-162).</li>
  *   <li>Breaking ({@link #onBreak}): a shovel mines the snow and leaves the block; any other tool or the hand breaks
  *       the block at 1 to 4 layers (the snow stays as a plain snow layer where it can) and the snow at 5 to 8.</li>
  * </ul>
@@ -49,20 +52,33 @@ public final class SrmHeldSnow {
 	private SrmHeldSnow() {}
 
 	/** Most layers per kind (CS-161). */
-	public static final int MAX = 8, SLAB_MAX = 4, STAIRS_MAX = 1;
+	public static final int MAX = 8, SLAB_MAX = 4, STAIRS_MAX = 4;
+	/** Layers one salt melt takes from a snow-holding block (CS-162). */
+	public static final int SALT_LAYERS = 2;
 	/** At this many layers or more the snow buries the block: other tools mine the snow, not the block (CS-39). */
 	public static final int BURIED = 5;
 	/** Save and packet key of the count. */
 	private static final String KEY = "CreativeElementsLayers";
 
-	private static final VoxelShape[] SLAB_COLLISION = new VoxelShape[SLAB_MAX + 1];
+	/** Snow on a bottom slab or stairs at 4 layers: solid at a full snow layer's collision height (CS-161). */
+	private static final VoxelShape FULL_COLLISION = Block.box(0, 0, 0, 16, 14, 16);
 	private static final VoxelShape[] SLAB_OUTLINE = new VoxelShape[SLAB_MAX + 1];
+	private static final VoxelShape[] SNOW_OUTLINE = new VoxelShape[SLAB_MAX + 1];
+	private static final VoxelShape TOP_SLAB = Block.box(0, 8, 0, 16, 16, 16);
+	private static final VoxelShape[] TOP_COLLISION = new VoxelShape[SLAB_MAX + 1];
+	private static final VoxelShape[] TOP_OUTLINE = new VoxelShape[SLAB_MAX + 1];
+	/** Stairs shapes per held stairs state: outline at 0 to 4 layers, then the 4-layer collision. */
+	private static final java.util.Map<BlockState, VoxelShape[]> STAIRS_SHAPES = new java.util.concurrent.ConcurrentHashMap<>();
 
 	static {
 		for (int n = 0; n <= SLAB_MAX; n++) {
-			// a vanilla snow layer collides one layer lower than it draws
-			SLAB_COLLISION[n] = Block.box(0, 0, 0, 16, 8 + 2 * Math.max(0, n - 1), 16);
 			SLAB_OUTLINE[n] = Block.box(0, 0, 0, 16, 8 + 2 * Math.max(1, n), 16);
+			SNOW_OUTLINE[n] = Block.box(0, 0, 0, 16, 8 + 2 * n, 16);
+			// under a top slab: walk-through until 4 layers, then the snow collides one layer lower than it draws
+			TOP_COLLISION[n] = n >= SLAB_MAX ? net.minecraft.world.phys.shapes.Shapes.or(TOP_SLAB,
+					Block.box(0, 0, 0, 16, 2 * (n - 1), 16)) : TOP_SLAB;
+			TOP_OUTLINE[n] = n <= 0 ? TOP_SLAB : net.minecraft.world.phys.shapes.Shapes.or(TOP_SLAB,
+					Block.box(0, 0, 0, 16, 2 * n, 16));
 		}
 	}
 
@@ -89,7 +105,30 @@ public final class SrmHeldSnow {
 	public static int pileLayers(BlockGetter level, BlockPos pos, BlockState state) {
 		int n = layers(level, pos, state);
 		if (n <= 0) return 0;
-		return Impl.isSlab(state) ? 4 + n : n;
+		if (Impl.isSlab(state)) return Impl.isTopSlab(state, level, pos) ? n : 4 + n;
+		return Impl.isStairs(state) ? 4 + n : n;
+	}
+
+	/** True when {@code state} at {@code pos} is SRM's slab holder holding a top slab (snow under the slab). */
+	public static boolean isTopSlab(BlockGetter level, BlockPos pos, BlockState state) {
+		return isHolder(state) && Impl.isSlab(state) && Impl.isTopSlab(state, level, pos);
+	}
+
+	/** True when {@code state} is SRM's snow-holding stairs. */
+	public static boolean isStairs(BlockState state) {
+		return isHolder(state) && Impl.isStairs(state);
+	}
+
+	/**
+	 * Melt {@code count} layers off a snow-holding block (heat 1, salt {@link #SALT_LAYERS}, CS-162); the last ones
+	 * leave the bare block. False when the block holds no snow (the caller melts it its own way).
+	 */
+	public static boolean melt(Level level, BlockPos pos, BlockState state, int count) {
+		int n = layers(level, pos, state);
+		if (n <= 0) return false;
+		if (n > count) set(level, pos, n - count);
+		else level.setBlockAndUpdate(pos, Impl.raw(state, level, pos));
+		return true;
 	}
 
 	/** SRM's {@code layers()} of a fence, gate, wall or slab ({@code mixin.SrmHeldLayersMixin}). */
@@ -128,7 +167,7 @@ public final class SrmHeldSnow {
 		BlockState state = level.getBlockState(pos);
 		int n = layers(level, pos, state);
 		if (n <= 0) return false;
-		if (n > 1 && !Impl.isStairs(state)) set(level, pos, n - 1);
+		if (n > 1) set(level, pos, n - 1);
 		else level.setBlockAndUpdate(pos, Impl.raw(state, level, pos));
 		return true;
 	}
@@ -162,7 +201,8 @@ public final class SrmHeldSnow {
 			int add = Math.min(Math.max(1, layers), max - have);
 			if (add > 0) set(level, pos, have + add);
 			int rest = Math.max(1, layers) - add;
-			if (rest > 0) {
+			// snow under a top slab never spills over the slab
+			if (rest > 0 && !(Impl.isSlab(state) && Impl.isTopSlab(state, level, pos))) {
 				BlockPos up = pos.above();
 				BlockState above = level.getBlockState(up);
 				if (above.isAir() || above.getBlock() instanceof SnowLayerBlock) {
@@ -171,6 +211,9 @@ public final class SrmHeldSnow {
 				}
 			}
 			return add > 0;
+		}
+		if (canConvert && Impl.isPlainTopSlab(state)) {
+			return Impl.convertTopSlab(level, pos, state, Math.max(1, layers)) ? Boolean.TRUE : null;
 		}
 		if (layers > 1 && canConvert && Impl.convertsToHolder(state) && state.canSurvive(level, pos)) {
 			if (!Impl.convert(level, pos, state)) return null;
@@ -188,8 +231,35 @@ public final class SrmHeldSnow {
 	public static boolean fullBelow(BlockGetter level, BlockPos pos) {
 		BlockPos below = pos.below();
 		BlockState state = level.getBlockState(below);
-		if (!isHolder(state) || Impl.isStairs(state)) return false;
+		if (!isHolder(state)) return false;
+		// a top slab's top face is whole whatever lies under it
+		if (Impl.isSlab(state) && Impl.isTopSlab(state, level, below)) return true;
 		return Impl.layers(level, below, state) >= Impl.max(state);
+	}
+
+	/**
+	 * Snow put by hand (a snow layer item, SRM's right-click hook, {@code SnowRealMagic.onUse}): into a plain top slab
+	 * (it becomes SRM's slab holder with 1 layer under the slab) or one more layer into a slab or stairs holder below
+	 * its most (CS-161). Null leaves the click to SRM.
+	 */
+	@Nullable
+	public static net.minecraft.world.InteractionResult handPlace(Player player, Level level, BlockPos pos, BlockState state,
+																  ItemStack stack) {
+		if (!SnowRealMagic.LOADED || !stack.is(net.minecraft.world.item.Items.SNOW)) return null;
+		boolean plainTop = Impl.isPlainTopSlab(state);
+		boolean holder = Impl.isHolder(state) && (Impl.isSlab(state) || Impl.isStairs(state))
+				&& Impl.layers(level, pos, state) > 0 && Impl.layers(level, pos, state) < Impl.max(state);
+		if (!plainTop && !holder) return null;
+		if (!level.isClientSide) {
+			boolean done = plainTop ? Impl.convertTopSlab(level, pos, state, 1)
+					: place(level, pos, 1, false) == Boolean.TRUE;
+			if (!done) return null;
+			net.minecraft.world.level.block.SoundType sound = Blocks.SNOW.defaultBlockState().getSoundType();
+			level.playSound(null, pos, sound.getPlaceSound(), net.minecraft.sounds.SoundSource.BLOCKS,
+					(sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+			if (!player.isCreative()) stack.shrink(1);
+		}
+		return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
 	}
 
 	// ---- shapes of SRM's slab (its collision and outline do not read layers()) ----
@@ -198,14 +268,46 @@ public final class SrmHeldSnow {
 	@Nullable
 	public static VoxelShape slabCollision(BlockGetter level, BlockPos pos, BlockState state) {
 		int n = layers(level, pos, state);
-		return n > 1 ? SLAB_COLLISION[Math.min(n, SLAB_MAX)] : null;
+		if (n > 0 && Impl.isTopSlab(state, level, pos)) return TOP_COLLISION[Math.min(n, SLAB_MAX)];
+		// walk-through until 4 layers (SRM's own: the slab), then solid (CS-161)
+		return n >= SLAB_MAX ? FULL_COLLISION : null;
 	}
 
 	/** {@code SnowSlabBlock.getShape}: the slab joined with its snow, or null for SRM's own. */
 	@Nullable
 	public static VoxelShape slabOutline(BlockGetter level, BlockPos pos, BlockState state) {
 		int n = layers(level, pos, state);
+		if (n > 0 && Impl.isTopSlab(state, level, pos)) return TOP_OUTLINE[Math.min(n, SLAB_MAX)];
 		return n > 1 ? SLAB_OUTLINE[Math.min(n, SLAB_MAX)] : null;
+	}
+
+	// ---- shapes of SRM's stairs (mixin.SrmStairsMixin) ----
+
+	/** {@code SnowStairsBlock.getCollisionShape}: walk-through until 4 layers, then solid (CS-161); null for SRM's. */
+	@Nullable
+	public static VoxelShape stairsCollision(BlockGetter level, BlockPos pos, BlockState state) {
+		int n = layers(level, pos, state);
+		return n >= STAIRS_MAX ? stairsShapes(level, pos, state)[STAIRS_MAX + 1] : null;
+	}
+
+	/** {@code SnowStairsBlock.getShape}: the stairs joined with the snow on the lower step; null for SRM's. */
+	@Nullable
+	public static VoxelShape stairsOutline(BlockGetter level, BlockPos pos, BlockState state) {
+		int n = layers(level, pos, state);
+		return n > 1 ? stairsShapes(level, pos, state)[Math.min(n, STAIRS_MAX)] : null;
+	}
+
+	private static VoxelShape[] stairsShapes(BlockGetter level, BlockPos pos, BlockState state) {
+		return STAIRS_SHAPES.computeIfAbsent(state, s -> {
+			BlockState raw = Impl.raw(s, level, pos);
+			VoxelShape stairs = raw.isAir() ? net.minecraft.world.phys.shapes.Shapes.block()
+					: raw.getShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+			VoxelShape[] out = new VoxelShape[STAIRS_MAX + 2];
+			for (int n = 0; n <= STAIRS_MAX; n++)
+				out[n] = net.minecraft.world.phys.shapes.Shapes.or(stairs, SNOW_OUTLINE[n]);
+			out[STAIRS_MAX + 1] = net.minecraft.world.phys.shapes.Shapes.or(stairs, FULL_COLLISION);
+			return out;
+		});
 	}
 
 	// ---- save and sync (mixin.SrmLookSaveMixin) ----
@@ -290,6 +392,40 @@ public final class SrmHeldSnow {
 			return state.getBlock() instanceof snownee.snow.block.SnowStairsBlock;
 		}
 
+		/** SRM's slab holder holding a top slab. */
+		static boolean isTopSlab(BlockState state, BlockGetter level, BlockPos pos) {
+			if (!isSlab(state)) return false;
+			BlockState raw = raw(state, level, pos);
+			return raw.getBlock() instanceof net.minecraft.world.level.block.SlabBlock
+					&& raw.getValue(net.minecraft.world.level.block.SlabBlock.TYPE)
+					== net.minecraft.world.level.block.state.properties.SlabType.TOP;
+		}
+
+		/** A plain top slab of {@code #minecraft:slabs}, dry, while SRM puts snow into blocks. */
+		static boolean isPlainTopSlab(BlockState state) {
+			return state.getBlock() instanceof net.minecraft.world.level.block.SlabBlock
+					&& !state.hasBlockEntity() && state.getFluidState().isEmpty()
+					&& state.getValue(net.minecraft.world.level.block.SlabBlock.TYPE)
+					== net.minecraft.world.level.block.state.properties.SlabType.TOP
+					&& state.is(net.minecraft.tags.BlockTags.SLABS)
+					&& snownee.snow.SnowCommonConfig.canPlaceSnowInBlock();
+		}
+
+		/** A plain top slab becomes SRM's slab holder holding it, with {@code layers} under the slab. */
+		static boolean convertTopSlab(Level level, BlockPos pos, BlockState state, int layers) {
+			level.setBlock(pos, snownee.snow.CoreModule.SLAB.defaultBlockState(), Block.UPDATE_ALL);
+			if (!(level.getBlockEntity(pos) instanceof snownee.snow.block.entity.SnowBlockEntity be)) {
+				level.setBlock(pos, state, Block.UPDATE_ALL);
+				return false;
+			}
+			be.setState(state);
+			be.options.update(false, true);
+			set(level, pos, Math.min(layers, SLAB_MAX));
+			be.setChanged();
+			level.sendBlockUpdated(pos, state, level.getBlockState(pos), Block.UPDATE_ALL);
+			return true;
+		}
+
 		static int max(BlockState state) {
 			if (!isHolder(state)) return 0;
 			return isStairs(state) ? STAIRS_MAX : isSlab(state) ? SLAB_MAX : MAX;
@@ -302,9 +438,10 @@ public final class SrmHeldSnow {
 
 		static int layers(BlockGetter level, BlockPos pos, BlockState state) {
 			if (!(level.getBlockEntity(pos) instanceof snownee.snow.block.entity.SnowBlockEntity be)) return 0;
-			if (isStairs(state)) return STAIRS_MAX;
-			if (!be.options.renderBottom) return 0;
 			int n = be.options instanceof SrmHeldLayers held ? held.creativeelements$heldLayers() : 0;
+			// stairs: SRM's snow cap is the first layer whatever its options say
+			if (isStairs(state)) return n <= 0 ? 1 : Math.min(n, STAIRS_MAX);
+			if (!be.options.renderBottom) return 0;
 			return n <= 0 ? 1 : Math.min(n, max(state));
 		}
 

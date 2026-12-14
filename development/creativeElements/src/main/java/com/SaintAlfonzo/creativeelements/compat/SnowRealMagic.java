@@ -115,6 +115,9 @@ public final class SnowRealMagic {
 		BlockPos pos = hit.getBlockPos();
 		BlockState state = level.getBlockState(pos);
 		boolean emptyHands = player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty();
+		// snow by hand into a top slab, or one more layer into a slab or stairs holder (CS-161)
+		InteractionResult placed = SrmHeldSnow.handPlace(player, level, pos, state, player.getMainHandItem());
+		if (placed != null) return placed;
 		if (!Impl.isSnowVariant(state)) {
 			if (!emptyHands || player.isShiftKeyDown()) return null;
 			BlockState plain = IwSnowy.plain(state);

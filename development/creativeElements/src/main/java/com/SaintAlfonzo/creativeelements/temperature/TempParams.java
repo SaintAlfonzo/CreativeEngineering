@@ -217,12 +217,25 @@ public final class TempParams {
 		m.put("terralith:cave/desert_caves", 82.5);
 		m.put("terralith:cave/thermal_caves", 82.5);
 		m.put("terralith:cave/mantle_caves", 95.0);
+		// 26.4's ice caves (Frostbitten Backport) like Terralith's (CS-208)
+		m.put("frostbittenbackport:ice_caves", 17.5);
+		// plan 2.5: by depth; listed so rain or snow follows the cave rule, never Serene Seasons (CS-208)
+		for (String id : new String[] {"andesite_caves", "diorite_caves", "granite_caves", "tuff_caves", "fungal_caves",
+				"infested_caves", "crystal_caves"})
+			m.put("terralith:cave/" + id, DEPTH);
 		return m;
 	}
 
-	/** "id=value" lines for the config list. */
+	/**
+	 * A cave biome whose temperature goes by depth (plan 2.5) but which is still a cave for rain or snow (CS-208): it
+	 * rains there. Written {@code id=depth} in the config list.
+	 */
+	public static final double DEPTH = Double.NaN;
+
+	/** "id=value" lines for the config list ("id=depth" for {@link #DEPTH}). */
 	public static List<String> caveLines(Map<String, Double> caves) {
-		return caves.entrySet().stream().map(e -> e.getKey() + "=" + e.getValue()).toList();
+		return caves.entrySet().stream()
+				.map(e -> e.getKey() + "=" + (Double.isNaN(e.getValue()) ? "depth" : e.getValue().toString())).toList();
 	}
 
 	/** Parses "id=value" lines; bad lines are skipped and returned in {@code bad}. */
@@ -232,7 +245,8 @@ public final class TempParams {
 			int eq = line.indexOf('=');
 			try {
 				if (eq <= 0) throw new NumberFormatException();
-				m.put(line.substring(0, eq).trim(), Double.parseDouble(line.substring(eq + 1).trim()));
+				String v = line.substring(eq + 1).trim();
+				m.put(line.substring(0, eq).trim(), v.equalsIgnoreCase("depth") ? DEPTH : Double.parseDouble(v));
 			} catch (NumberFormatException e) {
 				bad.add(line);
 			}
