@@ -408,8 +408,19 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 			}
 		}
 		DriftMath.vary(surface, floor, capTop, inside, jitter);
+		// the snow already on each column (a neighbor chunk's drift, or the snow layer of a neighbor chunk decorated
+		// first): the scan read the ground under it and the writer never lowers it, so the smoothing has to see it
+		// (biomes #23: r1212L CWG-13 walls of 9 and 10 layers)
+		int[] snow = new int[w * w];
+		for (int dz = -reach; dz <= reach; dz++) {
+			for (int dx = -reach; dx <= reach; dx++) {
+				int i = (dz + reach) * w + dx + reach;
+				snow[i] = snowTop(level, cap, cx + dx, cols[i].ground, cz + dz);
+				if (!inside[i] && snow[i] != Integer.MIN_VALUE) surface[i] = Math.max(surface[i], snow[i]);
+			}
+		}
 		// until no column changes (a cap can pass back along a row; 4 passes left walls, run r1206cs5 CWG-13)
-		DriftMath.smooth(surface, inside, w, w * w);
+		DriftMath.settle(surface, snow, inside, w, w * w);
 
 		BlockState glass = Blocks.GLASS.defaultBlockState();
 		BlockState full = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 8);
@@ -460,7 +471,12 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 				m.set(x, fy - 1, z);
 				BlockState support = level.getBlockState(m);
 				BlockState frozen = DriftMath.permafrost(pile) ? permafrost : cryosol;
-				if (frozen != null && support.is(SnowDrifts.SOIL)) level.setBlock(m, frozen, 2);
+				// Immersive Weathering's own frozen soil counts as soil too (biomes #23, CWG-13): its natural permafrost lies
+				// a block or two under cold ground, so a dug pile ended on it whatever its depth (r1212L: 319 shallow piles)
+				if (frozen != null && !support.is(frozen.getBlock()) && (support.is(SnowDrifts.SOIL)
+						|| (cryosol != null && support.is(cryosol.getBlock())) || (permafrost != null && support.is(permafrost.getBlock())))) {
+					level.setBlock(m, frozen, 2);
+				}
 				if (plan.dn(dx, dz) < 0.4 && pile > deepestPile) {
 					deepestPile = pile;
 					deepest = i;
@@ -474,6 +490,20 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 			FrozenCorpse.spawn(level, r, cfg, new BlockPos(cx + dx, Math.floorDiv(floor[deepest], DriftMath.LPB), cz + dz));
 		}
 		return true;
+	}
+
+	/** The top (absolute layers) of the snow layers standing on the ground block at {@code ground}, or MIN_VALUE. */
+	static int snowTop(WorldGenLevel level, BlockPos.MutableBlockPos m, int x, int ground, int z) {
+		if (ground == Integer.MIN_VALUE) return Integer.MIN_VALUE;
+		int top = Integer.MIN_VALUE;
+		for (int y = ground + 1; y < level.getMaxBuildHeight(); y++) {
+			BlockState s = level.getBlockState(m.set(x, y, z));
+			if (!s.is(Blocks.SNOW)) break;
+			int layers = s.getValue(SnowLayerBlock.LAYERS);
+			top = y * DriftMath.LPB + layers;
+			if (layers < DriftMath.LPB) break;
+		}
+		return top;
 	}
 
 	/** Removes the other half of a tall plant that a drift cell replaces. */

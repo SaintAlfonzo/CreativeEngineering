@@ -98,6 +98,83 @@ public final class DriftMath {
 		return changed;
 	}
 
+	/**
+	 * {@link #smooth} against the snow already standing in the grid (biomes #23, CWG-13: walls of 9 and 10 layers in
+	 * r1212L). The writer never lowers existing snow (another drift's, or the 1-layer snow of a neighbor chunk decorated
+	 * first), and the column scan reads the ground under it, so the plain smooth capped columns against heights lower
+	 * than the real ones. {@code snow[i]} is the top of the snow already on column {@code i} (absolute layers), or
+	 * {@code Integer.MIN_VALUE}; the caller sets an outside column's {@code surface} to its real top (snow included).
+	 * First every inside column gets a floor: its own snow, and one block under any snow next to it, passed on along the
+	 * inside columns (a staircase down from snow it may not lower); each column is raised to its floor. Then the smooth:
+	 * each inside column at most one block over its lowest neighbor, never under its floor. A step down to bare ground
+	 * outside the shape that the floor keeps stays (the snow there was not this drift's). Returns the columns changed.
+	 */
+	public static int settle(int[] surface, int[] snow, boolean[] inside, int w, int passes) {
+		int n = surface.length;
+		int[] floor = new int[n];
+		for (int i = 0; i < n; i++) floor[i] = inside[i] ? snow[i] : Integer.MIN_VALUE;
+		// outside snow next to an inside column
+		for (int z = 0; z < w; z++) {
+			for (int x = 0; x < w; x++) {
+				int i = z * w + x;
+				if (inside[i] || snow[i] == Integer.MIN_VALUE) continue;
+				for (int j : neighbors(x, z, w)) {
+					if (j >= 0 && inside[j]) floor[j] = Math.max(floor[j], snow[i] - LPB);
+				}
+			}
+		}
+		// pass the floors on along the inside columns
+		for (int p = 0; p < passes; p++) {
+			boolean any = false;
+			for (int z = 0; z < w; z++) {
+				for (int x = 0; x < w; x++) {
+					int i = z * w + x;
+					if (!inside[i] || floor[i] == Integer.MIN_VALUE) continue;
+					for (int j : neighbors(x, z, w)) {
+						if (j >= 0 && inside[j] && floor[j] < floor[i] - LPB) {
+							floor[j] = floor[i] - LPB;
+							any = true;
+						}
+					}
+				}
+			}
+			if (!any) break;
+		}
+		int changed = 0;
+		for (int i = 0; i < n; i++) {
+			if (inside[i] && surface[i] < floor[i]) {
+				surface[i] = floor[i];
+				changed++;
+			}
+		}
+		for (int p = 0; p < passes; p++) {
+			boolean any = false;
+			for (int z = 0; z < w; z++) {
+				for (int x = 0; x < w; x++) {
+					int i = z * w + x;
+					if (!inside[i]) continue;
+					int low = Integer.MAX_VALUE;
+					for (int j : neighbors(x, z, w)) if (j >= 0) low = Math.min(low, surface[j]);
+					if (low == Integer.MAX_VALUE || surface[i] <= low + LPB) continue;
+					int to = Math.max(low + LPB, floor[i]);
+					if (to < surface[i]) {
+						surface[i] = to;
+						changed++;
+						any = true;
+					}
+				}
+			}
+			if (!any) break;
+		}
+		return changed;
+	}
+
+	/** The 4 neighbors of a grid cell, -1 off the grid. */
+	static int[] neighbors(int x, int z, int w) {
+		int i = z * w + x;
+		return new int[] {x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, z > 0 ? i - w : -1, z < w - 1 ? i + w : -1};
+	}
+
 	/** Most layers a column holding a small plant keeps (CS-99: fewer than 4). */
 	public static final int PLANT_MAX = 3;
 

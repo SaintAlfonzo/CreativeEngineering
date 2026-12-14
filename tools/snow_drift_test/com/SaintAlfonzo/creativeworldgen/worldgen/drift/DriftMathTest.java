@@ -99,6 +99,42 @@ public final class DriftMathTest {
 		for (int x = 1; x < rw; x++) walls |= Math.abs(row[rw + x] - row[rw + x - 1]) > 8;
 		ok("smooth to the end: no wall along the row", !walls);
 
+		// settle (biomes #23, r1212L CWG-13 walls of 9 and 10 layers): snow already standing, which the writer keeps,
+		// sets a floor. A 1x5 inside row between bare ground (x 0) and an outside column of old snow 3 blocks up (x 6)
+		{
+			int sw = 7, sn = sw * sw;
+			int[] st = new int[sn], snow = new int[sn];
+			boolean[] sin = new boolean[sn];
+			java.util.Arrays.fill(snow, Integer.MIN_VALUE);
+			for (int i = 0; i < sn; i++) st[i] = gt;
+			for (int x = 1; x <= 5; x++) { sin[sw + x] = true; st[sw + x] = gt + 4; }
+			st[sw + 6] = snow[sw + 6] = gt + 24;            // old snow outside, 3 blocks over the ground
+			DriftMath.settle(st, snow, sin, sw, sn);
+			eq("settle: next to the old snow, one block under it", gt + 16, st[sw + 5]);
+			eq("settle: staircase", gt + 8, st[sw + 4]);
+			eq("settle: plan kept where no snow holds it", gt + 4, st[sw + 3]);
+			// old snow on an inside column (a neighbor chunk's layer): its neighbors come within a block of it
+			int[] s2 = new int[sn], snow2 = new int[sn];
+			java.util.Arrays.fill(snow2, Integer.MIN_VALUE);
+			for (int i = 0; i < sn; i++) s2[i] = gt;
+			for (int x = 1; x <= 5; x++) { s2[sw + x] = gt + 8; }
+			s2[sw + 3] = gt + 8;
+			snow2[sw + 3] = gt + 17;                          // 2 blocks and a layer of old snow
+			DriftMath.settle(s2, snow2, sin, sw, sn);
+			eq("settle: inside old snow kept", gt + 17, s2[sw + 3]);
+			ok("settle: neighbors of the old snow within a block", s2[sw + 2] >= gt + 9 && s2[sw + 4] >= gt + 9);
+			boolean w2 = false;
+			for (int x = 2; x <= 5; x++) w2 |= s2[sw + x] - s2[sw + x - 1] > 8 || s2[sw + x - 1] - s2[sw + x] > 8;
+			ok("settle: no snow wall inside the row", !w2);
+			// without old snow it is the plain smooth
+			int[] s3 = new int[sn], s4 = new int[sn], none = new int[sn];
+			java.util.Arrays.fill(none, Integer.MIN_VALUE);
+			for (int i = 0; i < sn; i++) s3[i] = s4[i] = (sin[i] ? gt + 40 : gt);
+			DriftMath.settle(s3, none, sin, sw, sn);
+			DriftMath.smooth(s4, sin, sw, sn);
+			ok("settle without old snow = smooth", java.util.Arrays.equals(s3, s4));
+		}
+
 		// cryosol up to 16 layers, permafrost over 16 (WD-H6)
 		ok("16 layers: cryosol", !DriftMath.permafrost(16));
 		ok("17 layers: permafrost", DriftMath.permafrost(17));

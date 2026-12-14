@@ -37,3 +37,39 @@ Question: should a mob trapped in powder snow get out on its own?
   rewrites the zombie half of `BR-108` (a zombie that can path, e.g. a 1-deep step, or drop the zombie half).
 - Alternative: a mob with an attack target in powder snow climbs out toward it. Consequence: hostile mobs escape
   powder snow traps whenever a player is near.
+
+## D3 Wild sugar cane is very rare (step 4, 2026-12-14)
+
+Finding (`wild-crops #19`, `CR-119`, `SQ-W4W-06`): the placed feature `creativedelight:wild/sugar_cane` runs (boot
+check: 0 rule features missing) and is vanilla's patch (1 chunk in 6, 20 tries within 4 blocks, at the water surface).
+Cane needs a sand or dirt block at water level beside water. Read offline from the r1212L s117 world (seed 8675309):
+river chunks 29, with such a shore 1; beach chunks 44, with one 20 (Terralith rivers have no shore at water level). A
+simulation of the patch on those chunks expects 0.6 patches in that sample (0 found); the one-biome beach dimension
+found 5 cane blocks in 676 chunks once and 0 once. The feature works; the rule (rivers and beaches only, wild-crops
+#18) plus vanilla's rate leaves about 1 patch in 80 beach chunks and almost none on rivers.
+
+Question: should wild sugar cane be easier to find?
+
+- **Safe default (applied): no change.** Cane stays rare and beach-only in practice; `CR-119` and `SQ-W4W-06` take a
+  bigger sample or accept 0 in a small one. Consequence: a player may search a long time for the first cane.
+- Alternative A: every beach and river chunk rolls (rarity 6 -> 1) with 64 tries within 7 blocks: about 1 patch in 8
+  beach chunks (simulated 5.6 per 44); rivers stay near 0.
+- Alternative B: Alternative A, and give back vanilla's lake and swamp-edge cane in temperate and warm biomes
+  (remove `minecraft:patch_sugar_cane` and `_swamp` from the rule's remove list). Consequence: cane at most lakes again.
+
+## D4 Cave mushroom colonies are much rarer than written (step 4, 2026-12-14)
+
+Finding (`fungi-delight-port #3`, `SQ-FGD-13`; the row text says mushroom fields, the test is the cave rule): in 8640
+chunks read at y 49 and lower (r1212L s127) there were 2 morel singles and 3 morel colony blocks, all in lush caves;
+the shell expected 8.4 rolled chunks per single form and 72 per colony form. The cave placed features
+(`creativeworldgen:wild/mushrooms/*_cave`) start each of their 8 tries at a random height and need cave air there,
+then a dirt-like floor within 16 blocks (colonies never on stone): almost only lush caves (moss) qualify, so the real
+rate is far under "1 in 120 chunks". fungi_delight.md already calls the count 8 and the 16-block scan guesses.
+
+Question: should cave colonies of all four mushrooms be findable outside lush caves?
+
+- **Safe default (applied): no change.** Colonies stay a lush-cave find; `SQ-FGD-13` drops "colonies of all four" for
+  "colonies only over dirt-like blocks, none on stone". Consequence: brown, red and inky cap colonies are almost never
+  seen underground.
+- Alternative: colonies may also stand on stone and deepslate floors next to a dirt-like block, and the try count goes
+  from 8 to 24. Consequence: cave colonies in most cave systems (rate to be measured).
