@@ -1036,9 +1036,9 @@ look FBB-32: the located y is underground (below sea level); the counts are plau
 
 ## FBB-41 | Broken thin ice: air over a pillar or air, water beside 2 open water sources, air in the middle of an iced pond (still water below), air when cracked through by falls, air when a torch melts it
 @group A
-@commands Immersive Weathering thin ice: one on a 2-high stone pillar and one over air, each mined (`/cdevtest break`, survival, bare hand); pond 1 (5 x 5, thin ice over 2 deep water) with 2 water sources set beside one ice block, that block mined; pond 2 (all thin ice) its middle block mined; a thin ice block over a 3-block drop with pigs dropped on it from 4 blocks up until it breaks; pond 3 with a torch in it, the box random-ticked (`/cdevtest randomtick ... nofluids`); randomTickSpeed 0 otherwise, MID_WINTER
-@pass pillar and over-air: after=minecraft:air, no water within the area 3 s later; pond 1: the mined block is a water source; pond 2: the mined block is air 3 s later, the water under pond 2 all still (level 0 only), no water at the ice level; fall test: the thin ice ends as air (no water) within 20 pig drops; torch: the thin ice beside the torch is air, pond 3's water all still and none at the ice level
-@fails water left over the pillar or in a pond middle: IwThinIceBreakMixin (Level.setBlock m_6933_ ModifyVariable, 2-source count) not applied; pond 1 air: the source count skips open water or counts thin ice; flowing water under or around: IwThinIceNoSpillMixin; thin ice never breaks under pigs: Immersive Weathering ThinIceBlock.fallOn (mobGriefing, 50% crack); torch leaves water: the melt path (IceBlock.melt or Creative Elements Melting heat) bypasses the mixin
+@commands Immersive Weathering thin ice: one on a 2-high stone pillar and one over air, each mined (`/cdevtest break`, survival, bare hand); pond 1 (5 x 5, thin ice over 2 deep water) with 2 water sources set beside one ice block, that block mined; pond 2 (all thin ice) its middle block mined; a thin ice block over a 3-block drop with MCA villagers (mca:male_villager) dropped on it from 4 blocks up until it breaks (2026-12-14: pigs are discarded on scratch servers, spawn-animals=false; a villager is not an Animal and passes Immersive Weathering's 0.512 crack size); pond 3 with a torch in it, the box random-ticked (`/cdevtest randomtick ... nofluids`); randomTickSpeed 0 otherwise, MID_WINTER
+@pass pillar and over-air: after=minecraft:air, no water within the area 3 s later; pond 1: the mined block is a water source; pond 2: the mined block is air 3 s later, the water under pond 2 all still (level 0 only), no water at the ice level; fall test: the thin ice ends as air (no water) within 20 villager drops; torch: the thin ice beside the torch is air, pond 3's water all still and none at the ice level
+@fails water left over the pillar or in a pond middle: IwThinIceBreakMixin (Level.setBlock m_6933_ ModifyVariable, 2-source count) not applied; pond 1 air: the source count skips open water or counts thin ice; flowing water under or around: IwThinIceNoSpillMixin; thin ice never breaks under villagers: Immersive Weathering ThinIceBlock.fallOn (mobGriefing, 50% crack); torch leaves water: the melt path (IceBlock.melt or Creative Elements Melting heat) bypasses the mixin
 @odds 0.5 20
 @reviewed 2026-12-14
 pace 0.5
@@ -1088,9 +1088,9 @@ expect verb=ages block=minecraft:water prop=level n=50 mean=\S+ hist=0:50 skippe
 > say FBB41 falls
 > setblock 32034 -57 32004 immersive_weathering:thin_ice
 repeat 20
-> execute if block 32034 -57 32004 immersive_weathering:thin_ice run summon minecraft:pig 32034.5 -52 32004.5
+> execute if block 32034 -57 32004 immersive_weathering:thin_ice run summon mca:male_villager 32034.5 -52 32004.5
 sleep 2
-> kill @e[type=minecraft:pig,x=32030,y=-62,z=32000,dx=8,dy=12,dz=8]
+> kill @e[type=mca:male_villager,x=32030,y=-62,z=32000,dx=8,dy=12,dz=8]
 end
 > cdevtest state 32034 -57 32004
 expect verb=state pos=32034,-57,32004 state="?minecraft:air
@@ -1112,7 +1112,7 @@ expect verb=count block=minecraft:water n=0\b
 > cdevtest ages 32044 -63 32002 32048 -62 32006 minecraft:water prop=level
 expect verb=ages block=minecraft:water prop=level n=49 mean=\S+ hist=0:49 skipped_columns
 > pbot remove f41
-> kill @e[type=minecraft:pig,x=32000,y=-64,z=32000,dx=63,dy=20,dz=31]
+> kill @e[type=mca:male_villager,x=32000,y=-64,z=32000,dx=63,dy=20,dz=31]
 > kill @e[type=minecraft:item,x=32000,y=-64,z=32000,dx=63,dy=20,dz=31]
 > fill 32000 -63 32000 32063 -62 32031 minecraft:dirt
 > fill 32000 -61 32000 32063 -61 32031 minecraft:grass_block

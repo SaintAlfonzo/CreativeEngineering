@@ -214,7 +214,7 @@ look CWG-16 and LOOT-14: the last corpse NBT line has no creativeloot:corpse_loo
 ## CMP-54 | Frozen corpses rise: an empty Frostbitten corpse turns Frostbitten, an empty stray corpse a bare stray, a stray corpse left with armor and held items a stray wearing and holding them; one with an inventory or additional item or unrolled loot stays
 @group A
 @commands night; six summoned frozen corpses on stone: Frostbitten look empty, stray look empty, stray look with a stone in its main inventory (not held), Frostbitten look with the unrolled loot key, stray look with iron boots and chestplate worn, a held stone sword and an offhand shield, stray look with iron boots and one additional item; tickwarp 1300; entity reads
-@pass CMP-54 (rewritten 2026-12-14, ruling R3, row temperature #114): a Frostbitten stands at the first corpse's spot and a bare stray from the second (no hand items, no armor in its NBT); a stray from the fifth holds the stone sword and the shield and wears the iron boots and chestplate, with drop chance 2.0 on those slots, PersistenceRequired 1b and the `creativecompat:risen_corpse` mark; the third, fourth and sixth corpses are still corpses
+@pass CMP-54 (rewritten 2026-12-14, ruling R3, row temperature #114): a Frostbitten rises from the first corpse (read area-wide: it walks off) and a bare stray from the second (no hand items, no armor in its NBT); a stray from the fifth holds the stone sword and the shield and wears the iron boots and chestplate, with drop chance 2.0 on those slots, PersistenceRequired 1b and the `creativecompat:risen_corpse` mark; the third, fourth and sixth corpses are still corpses
 @fails CorpseDecayMixin frozen rise tick (FrozenCorpses.riseReady: loot rolled, no additional items, main inventory empty but the held stack; [corpses] frozenRiseTime 1200), FrozenCorpses.rise (equip), StrayBareMixin; spawn clothes on the fifth = UndeadClothes did not skip the RISEN mark
 @absent frostbittenbackport:frostbitten (registered after the last /dumpall)
 @absent creativecompat:corpse (an NBT key, not a registry id)
@@ -240,14 +240,15 @@ sleep 2
 waitlog verb=entities n=6 by_type=corpse:corpse:6 20
 > cdevtest tickwarp 1300
 waitlog verb=tickwarp end=done 120
-> cdevtest entities 17004 -60 16008 1
+# the risen Frostbitten and stray walk off their spots within the 100 ticks after the rise: read them area-wide by type (r1213b2: the radius-1 read at the first corpse found nothing; corpse 1 is the only Frostbitten look that may rise, doMobSpawning is off)
+> cdevtest entities 17016 -60 16008 24 type=frostbittenbackport:frostbitten
 # the risen stray walks off its spot within the 100 ticks after the rise: read it area-wide by type (r1212Lreh: the radius-1 read found nothing, /kill later removed 4 entities)
 > cdevtest entities 17016 -60 16008 24 type=minecraft:stray nbt
 > cdevtest entities 17020 -60 16008 1
 > cdevtest entities 17028 -60 16008 1
 > cdevtest entities 17020 -60 16002 1 type=corpse:corpse
 waitlog verb=entities .*by_type= 20
-expect verb=entities type=frostbittenbackport:frostbitten uuid=\S+ x=17004\.5
+expect verb=entities type=frostbittenbackport:frostbitten uuid=\S+
 expect verb=entities type=minecraft:stray uuid=\S+ .*HandItems:\[\{\},\{\}\]
 expect verb=entities type=minecraft:stray uuid=\S+ .*ArmorItems:\[\{\},\{\},\{\},\{\}\]
 expect verb=entities type=corpse:corpse uuid=\S+ x=17020\.5

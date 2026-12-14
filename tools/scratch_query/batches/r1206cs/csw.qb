@@ -274,12 +274,13 @@ reject \[cdevtest\] verb=loot .*done=0
 > forceload remove 16288 16000 16303 16015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-11 | Sleep: refused while cold ("too cold to sleep"), allowed once back to chilly
+## CSW-11 | Sleep: refused while freezing, allowed once back to cold (CS-123: only freezing and burning refuse sleep)
 @group A
-@commands winter, midnight, bot c11 on the platform under the sky (17.5, cold) until the body is cold; bed 2 blocks off under a stone roof; `cdevtest sleep c11 BED`; then the bot under the roof (32.5, chilly), body back to chilly; sleep again
-@pass first `refused=OTHER_PROBLEM sleeping=false` with Body cold; second `sleeping=true refused=no` with Body chilly; LOOK: the time skip follows creative_calendar.md (the hot side, "too hot", is not driven)
+@commands winter (temperate winter set to 17.5), midnight, bot c11 on the platform under the sky (about 2.5, freezing) until the body is freezing; bed 2 blocks off under a stone roof; `cdevtest sleep c11 BED`; then the bot under the roof (about 17.5, cold), body back to cold; sleep again
+@pass (2026-12-14 rewrite for CS-123: r1213b2 slept at Body 16.5 cold, now allowed) first `refused=OTHER_PROBLEM sleeping=false` with Body freezing (below 10); second `sleeping=true refused=no` with Body cold; LOOK: the time skip follows creative_calendar.md (the hot side, "too hot", is not driven)
 @fails TempEffects.onSleep / EffectRules.noSleep; refused=NOT_POSSIBLE_NOW = not night; OBSTRUCTED / TOO_FAR_AWAY = bed placement (batch)
 @from CSW-11
+@reviewed 2026-12-14
 pace 0.5
 > forceload add 16352 16000 16367 16015
 > gamerule doDaylightCycle false
@@ -289,7 +290,8 @@ pace 0.5
 > season set MID_WINTER
 > time set midnight
 # r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false
+# 2026-12-14: temperate winter 17.5 (night -15 under the sky -> about 2.5, freezing; under the roof about 17.5, cold); reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 17.5, 17.5, 17.5]"
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 16354 62 16002 16364 62 16012 minecraft:stone
@@ -301,8 +303,8 @@ waitlog \[cdevreload\] elements: 30
 > tag c11 add ce_temp_on
 sleep 4
 > clear c11
-> cdevtest tickwarp 800
-waitlog verb=tickwarp end=done ticks=800 300
+> cdevtest tickwarp 1400
+waitlog verb=tickwarp end=done ticks=1400 400
 > execute as c11 run elementstemp
 waitlog Body \S+ \w+ \| 30
 > cdevtest sleep c11 16360 63 16007
@@ -311,14 +313,14 @@ waitlog Body \S+ \w+ \| 30
 waitlog verb=tickwarp end=done ticks=800 300
 > execute as c11 run elementstemp
 > cdevtest sleep c11 16360 63 16007
-expect Body (1\d|2[0-4])\.\d cold \|
+expect Body -?\d\.\d freezing \|
 expect verb=sleep type=minecraft:player \S+ sleeping=false refused=OTHER_PROBLEM
-expect Body (2[5-9]|3\d)\.\d chilly \|
+expect Body (1\d|2[0-4])\.\d cold \|
 expect verb=sleep type=minecraft:player \S+ sleeping=true refused=no
 look CSW-11: after the second sleep the night skips the creative_calendar.md way (single sleeper); the bot gets up by itself
 > cdevtest wake c11
 > pbot remove c11
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > forceload remove 16352 16000 16367 16015
@@ -372,10 +374,11 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown effe
 ## CSW-25 | Level effects: attribute changes of the six levels; milk-proof; on a survival player a given effect sticks, in creative it goes
 @family server/entities/gameplay
 @group A
-@commands six NoAI husks (named c25fr, c25co, c25ch, c25wa, c25ho, c25bu) get `creativeelements:<level>` for 600 s; `attribute ... modifier value get` of the four LevelEffect UUIDs (5101 slow, 5102 fast, 5103 attack speed, 5104 attack damage); `data get` ActiveEffects; a survival bot gets `creativeelements:cold`, read 3 s later; gamemode creative, read 3 s later
+@commands six NoAI husks (named c25fr, c25co, c25ch, c25wa, c25ho, c25bu) get `creativeelements:<level>` for 600 s; `attribute ... modifier value get` of the LevelEffect UUIDs 5101 slow, 5102 fast, 5104 attack damage on the husks; 5103 attack speed on survival bots (husks have no attack_speed attribute: r1213b2) c25 (cold) and c25f (freezing); `data get` ActiveEffects; a survival bot gets `creativeelements:cold`, read 3 s later; gamemode creative, read 3 s later
 @pass freezing and cold: slow -0.15, attack speed -0.2; chilly: no slow; warm: fast 0.05; hot: slow -0.15, fast 0.1, attack damage -0.15; burning: fast 0.6, attack damage -0.15; no milk bucket in the level effects' CurativeItems; the survival bot still has `creativeelements:cold` after 3 s (doc), the creative bot has none. LOOK: JEED hover text, jump, mining, bow, sprint (CQ-CSW-25)
 @fails LevelEffect.addAttributeModifiers / EffectRules features; the survival bot losing the effect = TempEffects.second setLevel (code takes a given level effect off when the body is comfortable; doc vs code, product question)
 @from CSW-25
+@reviewed 2026-12-14
 @absent creativeelements:burning creativeelements:chilly creativeelements:cold creativeelements:freezing creativeelements:hot creativeelements:warm (registered after the last /dumpall: Cold Sweat and Creative Elements content is new on 2026-12-06)
 pace 0.5
 > forceload add 16800 16000 16815 16015
@@ -398,9 +401,7 @@ sleep 1
 > effect give @e[type=minecraft:husk,name=c25bu,limit=1] creativeelements:burning 600 0
 sleep 1
 > execute as @e[type=minecraft:husk,name=c25fr,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101
-> execute as @e[type=minecraft:husk,name=c25fr,limit=1] run attribute @s minecraft:generic.attack_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5103
 > execute as @e[type=minecraft:husk,name=c25co,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101
-> execute as @e[type=minecraft:husk,name=c25co,limit=1] run attribute @s minecraft:generic.attack_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5103
 > execute as @e[type=minecraft:husk,name=c25ch,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101
 > execute as @e[type=minecraft:husk,name=c25wa,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102
 > execute as @e[type=minecraft:husk,name=c25ho,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101
@@ -410,9 +411,7 @@ sleep 1
 > execute as @e[type=minecraft:husk,name=c25bu,limit=1] run attribute @s minecraft:generic.attack_damage modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5104
 > data get entity @e[type=minecraft:husk,name=c25co,limit=1] ActiveEffects
 expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101 on attribute .* for entity c25fr is -0\.15
-expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5103 on attribute .* for entity c25fr is -0\.2
 expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101 on attribute .* for entity c25co is -0\.15
-expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5103 on attribute .* for entity c25co is -0\.2
 reject Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101 on attribute .* for entity c25ch
 expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102 on attribute .* for entity c25wa is 0\.05
 expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5101 on attribute .* for entity c25ho is -0\.15
@@ -424,11 +423,22 @@ expect "forge:id": "creativeelements:cold"
 reject "forge:id": "creativeelements:cold"[^}]*milk_bucket
 > pbot spawn c25 16806.5 -60 16010.5 minecraft:overworld survival
 > tag c25 add ce_temp_on
+> pbot spawn c25f 16810.5 -60 16010.5 minecraft:overworld survival
+> tag c25f add ce_temp_on
 sleep 4
 > clear c25
 > effect clear c25
+> clear c25f
+> effect clear c25f
 > effect give c25 creativeelements:cold 600 0
-sleep 3
+> effect give c25f creativeelements:freezing 600 0
+sleep 1
+# 2026-12-14: attack speed (5103) is read on players: husks have no generic.attack_speed attribute (r1213b2)
+> attribute c25 minecraft:generic.attack_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5103
+> attribute c25f minecraft:generic.attack_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5103
+expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5103 on attribute .* for entity c25 is -0\.2
+expect Value of modifier 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5103 on attribute .* for entity c25f is -0\.2
+sleep 2
 > cdevtest player c25
 expect name=c25 effects=\S*creativeelements:cold:0:
 > gamemode creative c25
@@ -438,6 +448,7 @@ sleep 3
 count name=c25 effects=\S*creativeelements:cold:0: == 1
 > kill @e[tag=c25]
 > pbot remove c25
+> pbot remove c25f
 > fill 16801 -61 16001 16814 -56 16014 minecraft:air
 > forceload remove 16800 16000 16815 16015
 reject Unknown or incomplete command|Incorrect argument for command|Unknown effect|That position is not loaded
@@ -1082,7 +1093,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown bloc
 @family server/player/gameplay
 @group A
 @commands winter midnight (17.5 cold): fueled Hearth room with a redstone block south of the Hearth (as CSW-04), bot c40 inside, target_temperature after 30 s against the bare world value; `cdevtest use` of the Hearth with a water potion and with clay balls as the bot, BE after; summer noon (67.5 warm): a `cold_sweat:icebox` under one `cold_sweat:smokestack` (placed first; without one an Icebox only chills its slots) with snowballs and a redstone block under it in a closed room ("Automatic Icebox" = false), bot c40b inside, target_temperature
-@pass c40 target above 17.5 toward 50 and never past it; potion and clay ball stay in the bot's hand (no fuel added, no potion in the BE); c40b target below 67.5. Tooltip "Fuel: Hearth 55 heat, Boiler 55": CQ-CSW-40b
+@pass (CS-108: Warmth / Frigidness flat 2.5 levels = 37.5, capped at warm's hot edge 75 and chilly's cold edge 25; r1213b2 read 16.64 -> 54.14 and 66.96 -> 29.46) c40 target = its world value + 37.5 (about 55) and at most 75; potion and clay ball stay in the bot's hand (no fuel added, no potion in the BE); c40b target = its world value - 37.5 (about 29.5) and not below 25. Tooltip "Fuel: Hearth 55 heat, Boiler 55": CQ-CSW-40b
 @fails Clothing.target Hearth share (row temperature #18), HearthFuel audit (clay removed from cold fuel), Cold Sweat potion insertion still on
 @from CSW-40
 @reviewed 2026-12-14
@@ -1144,7 +1155,7 @@ waitlog verb=tickwarp end=done ticks=1500 300
 > data get entity c40b ForgeData."creativeelements:target_temperature"
 expect verb=use main="minecraft:potion\*1
 expect verb=use main=minecraft:clay_ball\*1
-look CSW-40: c40 target (2nd value) above its world value (1st) and at most 50; the two be lines have the same fuel and no potion; c40b target below its world value (about 67.5)
+look CSW-40: c40 target (2nd value) = its world value (1st) + 37.5 within 1.0, and at most 75 (CS-108 cap at warm's hot edge); the two be lines have the same fuel and no potion; c40b target = its world value (about 67.5) - 37.5 within 1.0, not below 25
 > pbot remove c40
 > pbot remove c40b
 > fill 17280 61 16000 17295 70 16015 minecraft:air
@@ -2310,7 +2321,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-36 | Clothing table: drift target with no armor, iron, netherite, leather, Felsic in desert noon heat and snowy night cold
 @group B fresh normal world (desert, snowy plains)
 @commands desert target at noon, mid summer: bots c36n (bare), c36i (iron), c36h (netherite), c36l (leather), c36f (Felsic) on a pad; target_temperature after 3 s; then all moved to the located snowy plains at midnight, mid winter, read again; one bot in lava with iron (Fire Resistance) for the lava rule
-@pass heat: iron about 15 below bare, netherite and Felsic toward 50 and not past it, leather same as bare; cold: iron about 22 below bare but not below 10, netherite toward 50 not past it, leather about 15 above bare (LOOK on the ten values); in lava iron does not cool (LOOK). Dragon set and the Thermometer hover (CQ-CSW-32b): not driven here
+@pass (2026-12-14 rewrite: metal acts in the cold only from 10 up, CS-166, CSW-219; leather is warm clothing, 1.5 levels = +22.5, CS-194, CSW-226; r1213b2 read heat 71.86 / 56.86 / 50 / 74.99 / 50, cold 0 / 0 / 30 / 22.5 / 45) heat: iron 15 below bare, netherite and Felsic toward 50 and not past it, leather bare + 22.5 capped just under warm's hot edge 75; cold: iron = bare when bare is below 10 (else max(10, bare - 15)), netherite and Felsic toward 50 not past it, leather bare + 22.5 (LOOK on the ten values); in lava iron does not cool (LOOK). Dragon set and the Thermometer hover (CQ-CSW-32b): not driven here
 @fails ClothingRules (metalHeat / metalCold, hardHeat / hardCold, warmCold), clothing tags creativeelements:clothing/*
 @target minecraft:desert biome
 @from CSW-36
@@ -2397,7 +2408,7 @@ sleep 3
 > data get entity c36l ForgeData."creativeelements:target_temperature"
 > data get entity c36f ForgeData."creativeelements:target_temperature"
 count c36[nihlf] has the following entity data: \d+(\.\d+)?d$ >= 10
-look CSW-36: heat block (after CSW36 heat): n bare (about 82.5 or the reading), i about bare-15, h and f at or above 50 and below bare, l about bare; cold block: i about bare-22 but at least 10, h and f at or below 50 and above bare, l about bare+15; lava rule not driven
+look CSW-36: heat block (after CSW36 heat): n bare (the reading), i = bare - 15 within 1.0, h and f at or above 50 and below bare, l = min(bare + 22.5, 75) within 0.1 (warm's hot edge cap, read 74.99); cold block: i = n when n < 10 (CS-166 metal acts only from 10 up; else max(10, n - 15)), h and f at or below 50 and above bare, l = n + 22.5 within 1.0 (CS-194); lava rule not driven
 > pbot remove c36n
 > pbot remove c36i
 > pbot remove c36h

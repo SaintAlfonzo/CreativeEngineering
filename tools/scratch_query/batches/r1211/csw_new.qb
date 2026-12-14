@@ -386,12 +386,13 @@ waitlog \[cdevreload\] elements: 30
 > forceload remove 18176 17000 18191 17015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-69 | Prismarine: a full Immersive Armors prismarine set cancels the water and rain lines of the surroundings; two pieces half
+## CSW-69 | Prismarine: a full Immersive Armors prismarine set cancels the water line of the surroundings, the rain line stays (CS-169); two pieces half
 @group A
-@commands X=35 (chilly), noon, `weather rain`: bots c69a bare, c69b full prismarine, c69c prismarine leggings and boots, all standing in water (feet) under the rain; c69d bare dry under a stone roof (the reference); surroundings (world_temperature) after 5 s each
-@pass LOOK: c69b equals c69d (water and rain change nothing); c69a below c69d; c69c halfway between c69a and c69d
+@commands X=35 (chilly), noon, `weather rain`: bots c69a bare, c69b full prismarine, c69c prismarine leggings and boots, all standing in water (feet) under the rain; c69d bare dry under a stone roof (its value minus the 15 rain line is the reference); surroundings (world_temperature) after 5 s each
+@pass (2026-12-14 rewrite, CS-169: prismarine cuts rain wetness only, the rain line stays in the world value; r1213b2 read a 18.10, b 19.91, c 18.86, d 34.91) LOOK: reference R = c69d - 15 (the in-rain world value); c69b equals R within 0.5 (the water line cancelled, the rain line kept); c69a below R; c69c halfway between c69a and c69b
 @fails ClothingRules.Family prismarine (cuts water and rain, temperature #54), Clothing tag creativeelements:clothing/prismarine; c69b = c69a = prismarine not tagged
 @from CSW-69
+@reviewed 2026-12-14
 pace 0.5
 > forceload add 18208 17000 18223 17015
 > gamerule doDaylightCycle false
@@ -430,7 +431,7 @@ waitlog verb=tickwarp end=done ticks=200 120
 > data get entity c69c ForgeData."creativeelements:world_temperature"
 > data get entity c69d ForgeData."creativeelements:world_temperature"
 count (c69a|c69b|c69c|c69d) has the following entity data: -?\d+(\.\d+)?d$ == 4
-look CSW-69: c69b about c69d; c69a lower; c69c halfway
+look CSW-69: R = c69d - 15 (rain line, CS-169); c69b = R within 0.5; c69a below R; c69c halfway between c69a and c69b within 0.5
 > pbot remove c69a
 > pbot remove c69b
 > pbot remove c69c
