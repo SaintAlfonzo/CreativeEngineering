@@ -111,7 +111,7 @@
   - Rain and snow follow one rule: the biome's season and the time of day decide, with a 3-day blend at season borders (night snow, day rain) and a day-to-night swing; fixed height snowlines (temperate 320, cold 192, frozen everywhere) [a snow line near y80]; height never decides snow; falling snow reaches down pits to y16; blizzards only in winter where snow is seasonal; frozen biomes snow even without declared precipitation.
   - Heat levels no longer slow you; Burning lets you sprint. Sticky fluids (honey, slime, chocolate, milk) slow you on the ground and drip their own color.
   - Leather is chilly-weather clothing; aprons and simple hats are comfortable equipment. Sun hats suit hot places; Warmed and Chilled replace Warmth and Frigidness.
-  - Snowballs, ice balls, icicles and stray arrows cool what they hit; ice caves have an ice lining and crystals; thicker rare ice grows in ice caves only [also in freezing water].
+  - Snowballs, ice balls, icicles and stray arrows cool what they hit; ice caves have a thick packed ice lining and crystals; rare ice forms only in ice caves [also in freezing water].
   - Temperature effect icons use the new seven-level art.
   - From Minecraft 26.4: Frostbitten, the Frost effect, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
 
