@@ -37,6 +37,7 @@ b.copper_pot = 'miners_delight:copper_pot';
 b.kettle = 'farmersrespite:kettle';
 b.t_cookware_pickup = '#creativedelight:cookware_pickup';   // CD CookwareHandling: sneak right-click picks up, sneak left-click toggles the handle
 b.t_sneak_pickup = '#creativecompat:sneak_pickup';   // Compat storage/SneakPickup: sneak right-click, empty hand, picks up with contents
+b.t_framedblocks_frameable = '#framedblocks:frameable'; // FramedBlocks camo for non-solid blocks; honey and slime added (blockrunner #37, DF50)
 b.sack = 'supplementaries:sack';
 b.suppsquared_sacks = 'suppsquared:sack_*';          // Supplementaries Squared's 16 dyed sacks
 b.stone_cutting_boards = ['farmersdelight:granite_cutting_board', 'farmersdelight:andesite_cutting_board', 'farmersdelight:diorite_cutting_board'];  // cooking/kitchen #25
