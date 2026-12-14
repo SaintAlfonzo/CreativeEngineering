@@ -40,11 +40,11 @@ look the first count (within 3) is 0, the second (whole platform) above 0
 > fill {SN1-12} 140 {SN3-12} {SN1+12} 142 {SN3+12} minecraft:air
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
-## SQ-SRM-13 | Blizzards only in thunder
+## SQ-SRM-13 | Blizzards only in thunder, in a seasonal cold biome in winter
 @group B
-@commands Mid Winter (snowy taiga is a cold seasonal biome since the precipitation redesign, temperature #117: off-season it rains under snowLineCold 192, and blizzards need winter, plan_cold_sweat.md 11.16, 11.19); snowy taiga platform at y 140: rain 2 minutes, then thunder 5 minutes, `snowrealmagic:snow` entities counted every few seconds (mod-integration #23, SRM-26)
-@pass rain: no falling snow entity, layers still form; thunder: one or more
-@fails `SrmWorldTickMixin` gamerule redirect; none in thunder: too few samples, blizzardFrequency 3500 (lower it and rerun). The 8-layer column half is not covered here
+@commands Mid Winter in minecraft:taiga (season type cold in season_types.json: snows Late Autumn to Early Spring, blizzards apply; snowy taiga is frozen-typed, snows at every height and never blizzards, plan_cold_sweat.md 11.19); taiga platform at y 140: rain 1 minute, then thunder 2 minutes, `snowrealmagic:snow` entities over the platform box every 2 s, `cdevtest rain` and `cdevtest count` on y 141 every 20 s in rain and once in thunder (mod-integration #23, SRM-26)
+@pass rain: no falling snow entity over the platform, `verb=rain` reads biome=minecraft:taiga, snow layers form (count n >= 1 on y 141); thunder (winter blizzard): one or more falling snow entities over the platform
+@fails `Precipitation.blizzard` / `TempCurves.blizzardClimate` (cold type in winter), `SrmWorldTickMixin` gamerule redirect; no layers in rain: the cold-type winter snow answer (`Precipitation.snows`); none in thunder: too few samples, blizzardFrequency (lower it and rerun). The 8-layer column half is not covered here
 @jars creativecompat
 @reviewed 2026-12-14
 @from SQ-SRM-13 in r1201d/rows/SRM.qb (draft)
@@ -52,35 +52,57 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 > season set MID_WINTER
 > execute unless entity snb run pbot spawn snb 0 150 0 minecraft:overworld creative
 sleep 3
-> execute positioned 0 70 0 run locate biome minecraft:snowy_taiga
-waitlog nearest minecraft:snowy_taiga is at 300
-capture ST is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute positioned {ST1} 70 {ST3} run forceload add ~-16 ~-16 ~16 ~16
-> tp snb {ST1} 150 {ST3}
+> execute positioned 0 70 0 run locate biome minecraft:taiga
+waitlog nearest minecraft:taiga is at 300
+capture TG nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {TG1} 70 {TG3} run forceload add ~-16 ~-16 ~16 ~16
+> tp snb {TG1} 150 {TG3}
 sleep 20
-> fill {ST1-12} 140 {ST3-12} {ST1+12} 140 {ST3+12} minecraft:grass_block
+> fill {TG1-12} 140 {TG3-12} {TG1+12} 140 {TG3+12} minecraft:grass_block
+> fill {TG1-12} 141 {TG3-12} {TG1+12} 160 {TG3+12} minecraft:air
 > gamerule randomTickSpeed 100
 > gamerule snowrealmagic:blizzardFrequency 100
 > weather rain 100000
 sleep 5
-repeat 30
-> execute as @e[type=snowrealmagic:snow,limit=1] run say SRM13 rain_falling
+repeat 10
+> execute as @e[type=snowrealmagic:snow,x={TG1-12},y=140,z={TG3-12},dx=24,dy=60,dz=24,limit=1] run say SRM13 rain_falling
 sleep 2
 end
-> cdevtest count {ST1-12} 141 {ST3-12} {ST1+12} 141 {ST3+12} minecraft:snow
+> cdevtest rain {TG1} 140 {TG3}
+> cdevtest count {TG1-12} 141 {TG3-12} {TG1+12} 141 {TG3+12} minecraft:snow
+> say SRM13 rain1 read
+repeat 10
+> execute as @e[type=snowrealmagic:snow,x={TG1-12},y=140,z={TG3-12},dx=24,dy=60,dz=24,limit=1] run say SRM13 rain_falling
+sleep 2
+end
+> cdevtest rain {TG1} 140 {TG3}
+> cdevtest count {TG1-12} 141 {TG3-12} {TG1+12} 141 {TG3+12} minecraft:snow
+> say SRM13 rain2 read
+repeat 10
+> execute as @e[type=snowrealmagic:snow,x={TG1-12},y=140,z={TG3-12},dx=24,dy=60,dz=24,limit=1] run say SRM13 rain_falling
+sleep 2
+end
+> cdevtest rain {TG1} 140 {TG3}
+> cdevtest count {TG1-12} 141 {TG3-12} {TG1+12} 141 {TG3+12} minecraft:snow
+> say SRM13 rain3 read
+expect verb=rain pos=.* biome=minecraft:taiga( |$)
 expect verb=count .*n=[1-9]
 reject SRM13 rain_falling
 > weather thunder 100000
 sleep 5
 repeat 60
-> execute as @e[type=snowrealmagic:snow,limit=1] run say SRM13 thunder_falling
+> execute as @e[type=snowrealmagic:snow,x={TG1-12},y=140,z={TG3-12},dx=24,dy=60,dz=24,limit=1] run say SRM13 thunder_falling
 sleep 2
 end
+> cdevtest rain {TG1} 140 {TG3}
+> cdevtest count {TG1-12} 141 {TG3-12} {TG1+12} 141 {TG3+12} minecraft:snow
+> say SRM13 thunder read
 expect SRM13 thunder_falling
 > gamerule randomTickSpeed 3
 > gamerule snowrealmagic:blizzardFrequency 3500
 > weather clear
-> fill {ST1-12} 140 {ST3-12} {ST1+12} 142 {ST3+12} minecraft:air
+> fill {TG1-12} 140 {TG3-12} {TG1+12} 142 {TG3+12} minecraft:air
+> execute positioned {TG1} 70 {TG3} run forceload remove ~-16 ~-16 ~16 ~16
 > pbot remove snb
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 

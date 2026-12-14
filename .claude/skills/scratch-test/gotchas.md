@@ -490,6 +490,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - A bot within about 2 blocks picks up item entities and XP orbs, creative mode included: stand it 6+ blocks off when a
   row counts items on the ground or orbs, and read the bot's `Inventory` as well as `drops` (r1108hh, r1112, SQ-HH-461,
   -1529). Bots also get the starter kit a few seconds after spawn, off-hand item included: `clear` after a wait (r1108hh).
+- The starter kit (`starter_kit.js`) removes all effects, empties the inventory and sets the kit armor about 10 ticks
+  after a bot joins: a row that gives effects or equips armor waits for it first, `waitlog \[starter-kit\] .* kit given to
+  NAME 30` right after `pbot spawn` (CSW-36, SQ-RPI-110; r1213b).
 - `cdevtest uses` and `makes` take no options (`max=3000` is refused as an unknown option). `use ... as=BOT` ignores `stand=`
   (it moves only the fake player: `tp` the bot) and `sneak` (use `pbot sneak NAME on`). `result=PASS` of a use means that nothing
   handled the click: an item's right-click event needs `hand=client`, and the starter kit's off-hand shield catches bot uses

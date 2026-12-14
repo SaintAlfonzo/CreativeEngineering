@@ -258,6 +258,7 @@ restart
 @commands a bot with Lava Walker and Fire Resistance over a 3-deep lava pool (lava top y -56), standing, then sneaking
 @pass standing: the bot's y is at the lava surface (-56.x or -55.x); sneaking: it sinks to the pool floor (-59.x or -58.x); release and the magma burn are the client row CQ-RPI-80
 @fails Creative Brewing Vinery member `LavaWalkerEffect.applyEffectTick` (crouch skips the lift and surface)
+@reviewed 2026-12-14
 @jars creativebrewing
 @from tools/scratch_query/batches/r1203/w1_gameplay.qb SQ-RPI-103
 > forceload add 24128 24000 24143 24015
@@ -265,7 +266,9 @@ sleep 2
 > fill 24130 -60 24002 24136 -57 24008 minecraft:stone
 > fill 24131 -59 24003 24135 -57 24007 minecraft:lava
 > fill 24128 -56 24000 24143 -52 24015 minecraft:air
-> pbot spawn lw10 24133.5 -55 24005.5 minecraft:overworld survival
+# spawn on the stone rim, out of the lava, until the starter kit (removes all effects about 10 ticks after join) is given
+> pbot spawn lw10 24130.5 -56 24002.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to lw10 30
 > effect give lw10 minecraft:fire_resistance 120 0
 > effect give lw10 vinery:lava_walker 120 0
 > tp lw10 24133.5 -55 24005.5
