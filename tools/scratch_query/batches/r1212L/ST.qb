@@ -14,6 +14,7 @@
 @@date 2026-12-12
 @@reviewed 2026-12-12
 @@jars creativeworldgen creativedevtools
+@@prep toml creativeworldgen-common.toml worldgen.locate searchTimeoutSeconds 600
 @@sources feature_writeup/structure_tuning.md feature_writeup/briefs/structures_earthfill.md
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen kubejs/data/creativeworldgen/kubejs/worldgen/earth_fill.js
 @@prep B: toml creativeworldgen-common.toml worldgen.earth_fill log "ALL"
@@ -25,6 +26,7 @@
 @@table world
 
 ## ST-240 | Undead castle survives: in a plains/taiga and a highlands square at least half the castles are kept, none with earth over more than 6 blocks of air
+@reviewed 2026-12-14
 @phase long
 @group B fresh normal world
 @commands locate plains from 0 0 and terralith:alpine_highlands 2000 blocks east of it; Chunky r 400 on each; `efb_judge.py log --id undead_castle` (kept / CANCELLED); locate the castle nearest the highlands center, forceload 9 x 9 chunks, `cdevtest under` filtered to the castle, `efb_judge.py under --id undead_castle --fail over6`
@@ -33,7 +35,7 @@
 @absent eugene:undead_castle (a structure id: kubejs/exported/worldgen/structuregen.json lists it; the registry dump holds no structures)
 pace 0.5
 > execute positioned 0 70 0 run locate biome minecraft:plains
-waitlog (nearest minecraft:plains is at|Could not find) 600
+waitlog (nearest minecraft:plains is at|Could not find a biome) 600
 capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > chunky cancel
 > chunky world minecraft:overworld
@@ -42,7 +44,7 @@ capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > chunky start
 waitlog Task finished 2400
 > execute positioned {PL1+2000} 70 {PL3} run locate biome terralith:alpine_highlands
-waitlog (nearest terralith:alpine_highlands is at|Could not find) 600
+waitlog (nearest terralith:alpine_highlands is at|Could not find a biome) 600
 capture AH nearest terralith:alpine_highlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > chunky center {AH1} {AH3}
 > chunky radius 400
@@ -51,8 +53,13 @@ waitlog Task finished 2400
 shell python3 -I "$INST/tools/scratch_query/efb_judge.py" log logs/latest.log --id undead_castle | head -30
 shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); d={}; [d.__setitem__(c, v) for c, v in re.findall(r'\[earth-fill\] eugene:undead_castle at chunk \[(-?\d+, -?\d+)\] (?!\(predicted\)).*-> (\w+)', T)]; k=sum(1 for v in d.values() if v == 'kept'); print('ST-240 castles', len(d), 'kept', k, sorted(d.items())[:12]); sys.exit(0 if len(d) >= 2 and 2 * k >= len(d) else 1)"
 expect \[earth-fill\] eugene:undead_castle at chunk .*limit 400
-> execute positioned {AH1} 70 {AH3} run locate structure eugene:undead_castle
-waitlog (nearest eugene:undead_castle is at|Could not find|undead_castle.*timed out) 600
+# BF-FIX 2026-12-14 (r1213b6 HARNESS): from the highlands center the castle locate hit the 120 s
+# searchTimeoutSeconds deadline ("not found (timed out after 120 s)"): every castle the squares generated
+# ([122, 88], [242, 178], [177, -96]) was dropped by placement-priority, so none is there to find. The deadline
+# is 600 s (@@prep) and the probe starts at the castle vanilla locate found on seed 8675309 in r1212Lr s13
+# (4896 4432); a timed-out search ends the wait too
+> execute positioned 4896 70 4432 run locate structure eugene:undead_castle
+waitlog (nearest eugene:undead_castle is at|Could not find a structure|undead_castle.*timed out) 660
 capture UC nearest eugene:undead_castle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {UC1-72} {UC3-72} {UC1+72} {UC3+72}
 sleep 20

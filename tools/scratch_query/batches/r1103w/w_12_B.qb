@@ -125,6 +125,7 @@ shell for f in $INST/perf/runs/r1103w/w/w1_census_0_0.json $INST/perf/runs/r1103
 look known/slots of meta/pillager_camp_ruin(s) about 1.7x the r1031 / r1101 share; great_tower_siege about 0.6x; meteor_shower about 0.66x; eugene:pillager_camp, the great tower and ae2:meteorite counts within 15 % (same centre file)
 
 ## SQ-WGE-12 | B2: meteorite desert pyramid with a punch shaft (SQ-CWG-06 FAIL says the meta is dropped)
+@superseded replaced by tools/scratch_query/batches/r1201d/rows/WGE.qb SQ-WGE-12 (ids moved to creativeworldgen:meta/..., placed beside a located YUNG desert temple); this copy names the old creativeengineering:meta ids and r1103 {DE*} captures (2026-12-14)
 @family server/worldgen/structures
 @feature creative_worldgen
 > forceload add {DE1-246} {DE3-96} {DE1-55} {DE3+95}

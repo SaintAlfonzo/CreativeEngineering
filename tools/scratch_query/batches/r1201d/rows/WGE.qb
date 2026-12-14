@@ -571,14 +571,18 @@ look the "decides" lines (row shell output): which of the three shares the sampl
 @pass the log line has `punch r ... column ...`; no rebuild error. The look is in user_checks.md
 @fails crater still there: crater type not rewritten (AE2 tag keys changed: read `MeteoriteStructurePiece` save keys); no shaft: `topOver` found no box (meteorite missed the pyramid)
 @client false
-@reviewed 2026-12-04
+@reviewed 2026-12-14
+@absent betterdeserttemples:desert_temple (a structure id the registry dump does not list; r1213b6 located it at -3536 -448)
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
 restart 900
 # r1210u/r1210ur: the desert at -864 -1376 is a lake (ocean floor 51 under sea level 63), and the desert pyramid's own
 # rule (lowest corner over sea level) refuses it, as a plain /place minecraft:desert_pyramid would; so place on dry desert
 # next to a YUNG desert temple, trying three spots (a spot over water fails alone, the expect needs one placed)
 > execute positioned -864 70 -1376 run locate structure betterdeserttemples:desert_temple
-waitlog (The nearest betterdeserttemples:desert_temple is at|Could not find) 900
+# BF-FIX 2026-12-14 (r1213b6 HARNESS): after the restart the segment holds the new boot's log, and its EVENTBUS
+# "Could not find parent ..." errors ended the old waitlog at once, so the capture ran 11 s before the locate answered;
+# the failure branch is now the vanilla "Could not find a structure" reply only
+waitlog (The nearest betterdeserttemples:desert_temple is at|Could not find a structure) 900
 capture D The nearest betterdeserttemples:desert_temple is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {D1-128} {D3-128} {D1-1} {D3+128}
 > forceload add {D1} {D3-128} {D1+128} {D3+128}

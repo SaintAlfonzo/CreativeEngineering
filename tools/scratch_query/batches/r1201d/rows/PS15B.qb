@@ -453,13 +453,18 @@ bootexpect pass-through tables moved to the 2026-11-15 model
 shell grep -c 'neighbours = "SIDES"' config/creativeelements-common.toml; grep -c 'neighbours = "FACES"' config/creativeelements-common.toml; grep -c 'neighbours = "RING"\|neighbours = "CUBE"' config/creativeelements-common.toml; grep -c 'denseFrom = 3' config/creativeelements-common.toml; grep -c 'surroundedAt = 6' config/creativeelements-common.toml; grep -c 'passthrough.layers\]' config/creativeelements-common.toml; grep -c 'passthrough.leaf_pile\]' config/creativeelements-common.toml; true
 look shell: SIDES >= 1, FACES >= 1, RING/CUBE 0, denseFrom 3 in every table, surroundedAt 6 in every table, layers 1, leaf_pile 0 (second boot: SQ-PS15B-09b)
 
-## SQ-PS15B-10 | layer tier (G7.4, 2.1a): snow 1-7 walk-through 1.0 to 0.514 (0.40 at 8, entered from deep snow only: SQ-PS15B-28), 8 stays a layer; leaf pile to 0.6 at 8; bamboo leaves and full bamboo leaves on one 8-layer scale to 0.6 at 8; sand, ashes, fodder, sawdust never
+## SQ-PS15B-10 | layer tier (G7.4): leaf pile to 0.6 at 8; bamboo leaves and full bamboo leaves on one 8-layer scale to 0.6 at 8; sand, ashes, fodder, sawdust never; a lone 8-layer snow stays a layer (snow walk speeds: BR-99)
 @family server/entities/pack
 @group A
-@commands Layered blocks with a zombie (speed 0) in each height (setblock with `layers=`): snow 1 to 8, IW oak leaf pile 1 to 8, Twigs bamboo leaves 1 to 4, `creativecompat:bamboo_leaves_full` 5 to 8, IW sand layer, Supplementaries ash and fodder 1 to 8, IE sawdust 1 to 9; zombie y; then a random-tick burst on a lone 8-layer snow
-@pass snow modifier none, -0.086, -0.171, -0.257, -0.343, -0.429, -0.514 for 1 to 7 (2026-11-30 respread to 0.40 at 8, plan_passthrough.md 2.1a), the zombie stands at y -60 (inside, no collision), 8 none (dropped from above it lands on top: solid from above); leaf pile none at 1, -0.057 ... -0.4 at 8; bamboo (Twigs 1 to 4, then full 5 to 8) as the leaf pile: none at 1, -0.057, -0.114, -0.171, then -0.229, -0.286, -0.343, -0.4 (one rising scale, no step back at 5); sand, ash, fodder, sawdust: none at every height (not walk-through); the 8-layer snow stays a layer (R5)
-@fails `PassRule.layerWalk` (H = max for leaf layers, max - 1 for snow), tags `creativecompat:passthrough_layers` / `_open` (passthrough_tags.js), `SnowLayers.collision` / `SnowLayerPassMixin`
-@reviewed 2026-12-12
+@commands Layered blocks with a zombie (speed 0) in each height (setblock with `layers=`): IW oak leaf pile 1 to 8, Twigs bamboo leaves 1 to 4, `creativecompat:bamboo_leaves_full` 5 to 8, IW sand layer, Supplementaries ash and fodder 1 to 8, IE sawdust 1 to 9; then a random-tick burst on a lone 8-layer snow
+@pass leaf pile none at 1, -0.057 ... -0.4 at 8; bamboo (Twigs 1 to 4, then full 5 to 8) as the leaf pile: none at 1, -0.057, -0.114, -0.171, then -0.229, -0.286, -0.343, -0.4 (one rising scale, no step back at 5); sand, ash, fodder, sawdust: none at every height (not walk-through); the 8-layer snow stays a layer (R5); no Frostbitten in the area
+@fails `PassRule.layerWalk` (H = max for leaf layers), tags `creativecompat:passthrough_layers` / `_open` (passthrough_tags.js); a zombie read "none found" or out of its cell: a mob wandered in and pushed it (check the reject line)
+@reviewed 2026-12-14
+# rewrite 2026-12-14 (r1213b6 batch fault): snow layers left the 3.10 layer tier for the deep snow pile model
+# (plan_cold_sweat.md 6.1: 1 - 0.75 x depth / 16, depth = layers / 2; r1213b6 read -0.047 at 3 and -0.094 at 4),
+# and deep snow sets isInPowderSnow, so the snow zombies froze and turned Frostbitten even with [conversions]
+# powderSnow off (they also pushed the leaf zombies out of their cells). Snow cells dropped: BR-99 (r1206cs/snow.qb)
+# tests the snow walk table; the powderSnow switch stays as a guard
 # written 2026-11-17 for plan_post_scratch_1115.md G7.4 (replaces the r1116 D2 version); superflat group A, stand at -60
 # BF-FIX judge-3 r1124fx: the section's server is peaceful (prep_srv default), which discards the summoned zombies (probe: none found); difficulty normal for the row (gotchas: Difficulty, spawning and mobs; PTH.qb preps it)
 > difficulty normal
@@ -468,29 +473,12 @@ look shell: SIDES >= 1, FACES >= 1, RING/CUBE 0, denseFrom 3 in every table, sur
 > gamerule doDaylightCycle false
 # rewrite 2026-12-12 (r1212w2 judge): Frostbitten Backport's powder snow conversion (7 s + 15 s on a zombie with
 # isInPowderSnow) took the snow-layer zombies during the paced summons (about 4 minutes before the first read): every
-# z10snow read said 'none found', 45 of 53 zombies were left to kill, a Frostbitten burned at noon, and z10bamboo2 was
 # pushed into the next cell. This row tests pass-through, not the conversion: switch it off
 # for the row ([conversions] powderSnow, read every tick; Frostbitten Backport is an own jar, so Common's watcher
 # reloads its toml about 1 s after the save) and back on at the end; a Frostbitten in the area FAILs the row.
 shell python3 $INST/tools/scratch_query/qrun.py toml config/frostbittenbackport-common.toml conversions powderSnow false
 waitlog \[creativecommon\] frostbittenbackport-common\.toml (reloaded|unchanged) 15
 > forceload add 1095 1095 1135 1125
-> setblock 1103 -60 1100 minecraft:snow[layers=1]
-> summon minecraft:zombie 1103.5 -58.5 1100.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10snow1","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
-> setblock 1106 -60 1100 minecraft:snow[layers=2]
-> summon minecraft:zombie 1106.5 -58.5 1100.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10snow2","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
-> setblock 1109 -60 1100 minecraft:snow[layers=3]
-> summon minecraft:zombie 1109.5 -58.5 1100.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10snow3","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
-> setblock 1112 -60 1100 minecraft:snow[layers=4]
-> summon minecraft:zombie 1112.5 -58.5 1100.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10snow4","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
-> setblock 1115 -60 1100 minecraft:snow[layers=5]
-> summon minecraft:zombie 1115.5 -58.5 1100.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10snow5","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
-> setblock 1118 -60 1100 minecraft:snow[layers=6]
-> summon minecraft:zombie 1118.5 -58.5 1100.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10snow6","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
-> setblock 1121 -60 1100 minecraft:snow[layers=7]
-> summon minecraft:zombie 1121.5 -58.5 1100.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10snow7","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
-> setblock 1124 -60 1100 minecraft:snow[layers=8]
-> summon minecraft:zombie 1124.5 -58.5 1100.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10snow8","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
 > setblock 1103 -60 1103 immersive_weathering:oak_leaf_pile[layers=1]
 > summon minecraft:zombie 1103.5 -58.5 1103.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10leaf1","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
 > setblock 1106 -60 1103 immersive_weathering:oak_leaf_pile[layers=2]
@@ -582,34 +570,10 @@ waitlog \[creativecommon\] frostbittenbackport-common\.toml (reloaded|unchanged)
 > setblock 1127 -60 1118 immersiveengineering:sawdust[layers=9]
 > summon minecraft:zombie 1127.5 -58.5 1118.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10sawdust9","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
 sleep 10
-> zpth mod z10snow1
-> zpth mod z10snow2
-> zpth mod z10snow3
-> zpth mod z10snow4
-> zpth mod z10snow5
-> zpth mod z10snow6
-> zpth mod z10snow7
-> zpth mod z10snow8
 # BF-FIX r1129cmr2 2026-11-30 (r1128q, r1129cmr2): sunk zombies bob up and down (snowMobClimb), one sample can catch
 # one in mid-air with no cell counted; two more samples, an expect matches any of them
 sleep 2
-> zpth mod z10snow1
-> zpth mod z10snow2
-> zpth mod z10snow3
-> zpth mod z10snow4
-> zpth mod z10snow5
-> zpth mod z10snow6
-> zpth mod z10snow7
-> zpth mod z10snow8
 sleep 3
-> zpth mod z10snow1
-> zpth mod z10snow2
-> zpth mod z10snow3
-> zpth mod z10snow4
-> zpth mod z10snow5
-> zpth mod z10snow6
-> zpth mod z10snow7
-> zpth mod z10snow8
 > zpth mod z10leaf1
 > zpth mod z10leaf2
 > zpth mod z10leaf3
@@ -657,14 +621,6 @@ sleep 3
 > zpth mod z10sawdust9
 > execute if entity @e[type=frostbittenbackport:frostbitten,x=1095,y=-64,z=1095,dx=40,dy=12,dz=30] run say ps15b10 frostbitten present
 reject ps15b10 frostbitten present
-expect \[zpth\] mod z10snow1 minecraft:zombie mod=(none|-?0\.000)
-expect \[zpth\] mod z10snow2 minecraft:zombie mod=-0\.086
-expect \[zpth\] mod z10snow3 minecraft:zombie mod=-0\.171
-expect \[zpth\] mod z10snow4 minecraft:zombie mod=-0\.257
-expect \[zpth\] mod z10snow5 minecraft:zombie mod=-0\.343
-expect \[zpth\] mod z10snow6 minecraft:zombie mod=-0\.429
-expect \[zpth\] mod z10snow7 minecraft:zombie mod=-0\.514
-expect \[zpth\] mod z10snow8 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10leaf1 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10leaf2 minecraft:zombie mod=-0\.057
 expect \[zpth\] mod z10leaf3 minecraft:zombie mod=-0\.114
@@ -710,8 +666,6 @@ expect \[zpth\] mod z10sawdust6 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10sawdust7 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10sawdust8 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10sawdust9 minecraft:zombie mod=(none|-?0\.000)
-> execute as @e[tag=z10snow5] run say z10snow5 y
-> data get entity @e[tag=z10snow5,limit=1] Pos[1]
 # a lone full snow layer: random ticks leave it a full layer (R5, snowFullBecomesBlock = false; owner kept 2026-11-29)
 > setblock 1130 -60 1124 minecraft:snow[layers=8]
 > gamerule randomTickSpeed 4096
@@ -729,7 +683,6 @@ expect ps15b10 snow8 stays a full layer
 shell python3 $INST/tools/scratch_query/qrun.py toml config/frostbittenbackport-common.toml conversions powderSnow true
 waitlog \[creativecommon\] frostbittenbackport-common\.toml (reloaded|unchanged) 15
 reject \[cdevtest\] .*done=0
-look z10snow5 Pos[1] is -60.0 (stands on the ground inside the snow, not on the 4-layer collision at -59.5)
 
 ## SQ-PS15B-11 | snow layers on top vs through: leather boots stand on 5 layers (snow surface speed), sneak sinks; bare feet walk through (no BlockRunner modifier); an 8th layer placed by hand stays a layer (R5); sand layer only BlockRunner dust
 @group A
