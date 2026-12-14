@@ -1,5 +1,5 @@
 # Golden Food 2.0.0 rebuilt for Creative Delight (feature_writeup/golden_food.md). Keeps the upstream mod id so every
-# resource location and old world matches; art and data are read from goldenfood_upstream/ at runtime.
+# resource location and old world matches; art and data are read from upstream/ at runtime.
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"

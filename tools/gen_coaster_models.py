@@ -45,9 +45,9 @@ MAX_HEIGHT_PX = 16.0
 KIND_ORDER = ('placed', 'small_plate', 'plate')
 
 # Block class (simple name) of an edible block item -> the jars its art is read from, first hit wins. Vinery's art
-# lives in the donor jars the port reads at runtime (vinery_upstream/, mod_sides.md), under the same model ids.
+# lives in the donor jars the port reads at runtime (upstream/, mod_sides.md), under the same model ids.
 OWN_BLOCKS = {
-	'WineBottleBlock': ('vinery_upstream/letsdo-vinery-fabric-1.5.5.jar', 'vinery_upstream/letsdo-vinery-forge-1.3.10.jar'),
+	'WineBottleBlock': ('upstream/letsdo-vinery-fabric-1.5.5.jar', 'upstream/letsdo-vinery-forge-1.3.10.jar'),
 	'MasonJarBlock': ('mods/backportedVintage-*.jar',),
 }
 

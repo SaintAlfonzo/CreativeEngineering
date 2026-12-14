@@ -1,5 +1,5 @@
 # Tempad 3.0.4 ported to Forge 1.19.2 (feature_writeup/immersive_portals.md 2.1.1). Keeps the upstream mod id; art and
-# data are read from tempad_upstream/ at runtime.
+# data are read from upstream/ at runtime.
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"

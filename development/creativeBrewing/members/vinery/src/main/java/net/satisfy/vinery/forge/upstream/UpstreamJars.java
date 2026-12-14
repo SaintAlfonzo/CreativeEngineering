@@ -13,11 +13,11 @@ import java.util.Map;
 
 /**
  * The unmodified upstream jars the port reads its art and data from (feature_writeup/alcohol.md B4.8, D13 B). They sit
- * in {@code <game dir>/vinery_upstream/}, never in {@code mods/}: FML would reject the Fabric jar, and the 1.3.10 jar
+ * in {@code <game dir>/upstream/}, never in {@code mods/}: FML would reject the Fabric jar, and the 1.3.10 jar
  * has this mod's id. Both are pinned by sha1, so the translation only ever sees one known input.
  */
 public final class UpstreamJars {
-    public static final String FOLDER = "vinery_upstream";
+    public static final String FOLDER = "upstream";
 
     public static final Jar VINERY_155 = new Jar("letsdo-vinery-fabric-1.5.5.jar", "9d4c7646b91219a75a432b6dea1d7a7c41faaaec",
             "https://cdn.modrinth.com/data/1DWmBJVA/versions/PDi0T5xs/letsdo-vinery-fabric-1.5.5.jar (Modrinth, Let's Do Vinery 1.5.5 for Fabric 1.21.1)");

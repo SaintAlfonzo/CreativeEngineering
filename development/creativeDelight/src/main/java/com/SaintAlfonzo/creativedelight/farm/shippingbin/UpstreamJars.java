@@ -10,12 +10,12 @@ import java.util.Map;
 
 /**
  * The unmodified Farming for Blockheads jar the Shipping Bin port reads its art from (feature_writeup/farming_for_blockheads.md
- * 4 step 0). It sits in {@code <game dir>/blockheads_upstream/}, never in {@code mods/} (a NeoForge 26.3 jar). Pinned by
+ * 4 step 0). It sits in {@code <game dir>/upstream/}, never in {@code mods/} (a NeoForge 26.3 jar). Pinned by
  * sha1. Only the bin's and the rabbit trap's art is exposed ({@link #assets()}); the donor's data (market recipes, advancements, loot) is never
  * loaded, our jar ships its own.
  */
 public final class UpstreamJars {
-	public static final String FOLDER = "blockheads_upstream";
+	public static final String FOLDER = "upstream";
 
 	public static final Jar FFB_26302 = new Jar("farmingforblockheads-neoforge-26.3-26.3.0.2.jar", "cb9f011d91847eb328752e36655ebfaf9af2fdc4",
 			"CurseForge or Modrinth, Farming for Blockheads 26.3.0.2 for NeoForge 26.3 (file farmingforblockheads-neoforge-26.3-26.3.0.2.jar)");

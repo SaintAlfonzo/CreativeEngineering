@@ -23,7 +23,7 @@ import java.util.zip.ZipInputStream;
 /**
  * Farmer's Structures 1.0.6 as a resource donor (feature_writeup/farmers_structures.md 5). The jar is All Rights
  * Reserved and a NeoForge 1.21.1 build, so nothing of it is copied into the pack: it sits unmodified in
- * {@code <game dir>/farmers_upstream/}, never in {@code mods/}, pinned by sha1, and {@link FarmersTranslator} rewrites
+ * {@code <game dir>/upstream/}, never in {@code mods/}, pinned by sha1, and {@link FarmersTranslator} rewrites
  * its worldgen data in memory into what 1.19.2 reads. The installed 1.0.0 jar stays the mod; this built-in data pack
  * sits above it and overrides the files both ship (the pools, structures, sets and templates) and adds the new ones.
  *
@@ -32,7 +32,7 @@ import java.util.zip.ZipInputStream;
 public final class FarmersDonor {
 	private static final Logger LOG = LogManager.getLogger("creativeworldgen/farmers-donor");
 
-	public static final String FOLDER = "farmers_upstream";
+	public static final String FOLDER = "upstream";
 	public static final String FILE = UpstreamJars.FARMERS_STRUCTURES.file();
 	public static final String SHA1 = UpstreamJars.FARMERS_STRUCTURES.sha1();
 	public static final String SOURCE = UpstreamJars.FARMERS_STRUCTURES.source();

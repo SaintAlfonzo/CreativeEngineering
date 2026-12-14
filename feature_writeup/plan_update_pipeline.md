@@ -106,6 +106,46 @@ instance's `instance.json`).
 - **Shipping the script:** a mod calling the same code would need no player action; CurseForge's rule on mods that
   download at runtime was not found, and whether a `.java` file in `overrides/` passes review is unchecked (D6).
 
+## Single upstream folder, browser downloads, other servers (2026-12-13, owner rulings R5, R6)
+
+- **One folder (built, installed 2026-12-13 21:03):** all donor jars in `upstream/` at the game root. Creative Delight,
+  Creative Brewing, Creative Worldgen and the Tempad port read it; `build_deploy.py` ships one `upstream` category with
+  only the 12 pinned jars and lists the old `<name>_upstream/` paths as removals (dry run 2026-12-13). Pack ids
+  (`<name>_upstream_assets`) unchanged. Other instances (the client instance, the server, CEPortTesting for
+  `port_chain.sh`) still have the old folders until their next payload or a manual move.
+- **Exact versions:** donors.csv = the 12 jars the ports pin by sha1 (both Miner's Delight and both Vinery jars are read).
+  Direct: 10 (9 Modrinth, Farmer's Structures from the CurseForge CDN; its author allows third-party downloads).
+  Browser: Miner's Delight 1.19.2 and Large Meals (CDN hashes match, but the authors' third-party setting is unknown, so
+  the file page opens). No source page: Vinery `letsdo-vinery-forge-1.3.10.jar` (D8).
+- **ATLauncher's browser download, step by step** (`InstanceInstaller.java`, master 2026-11-26):
+  1. The pack's `manifest.json` lists CurseForge project and file ids only; there is no URL field.
+  2. For each, ATLauncher asks the CurseForge API. A file whose author turned off third-party downloads comes back
+     without a download URL.
+  3. It then looks the file's sha1 up on Modrinth and downloads from there if found.
+  4. Otherwise it opens the CurseForge file page in the browser and watches the downloads folder for that file name,
+     checks the hash, and moves it in. The folder comes from the project's CurseForge class: mods -> `mods/`,
+     resource packs -> `resourcepacks/`, shaders -> `shaderpacks/`.
+- **Hijack: only partly possible.** Any CurseForge file listed in the manifest is fetched (directly, or by browser), and
+  ATLauncher does not check its loader or Minecraft version. But:
+  - CurseForge moderation allows only files of the pack's loader ("matching Mod Loader only") and no manifest edits, so
+    the 1.20.1, NeoForge and Fabric donors (8 of 12) cannot be listed. The four 1.19.2 Forge donors (Miner's Delight
+    1.1.2, Oceanic Delight, Golden Food, Vinery 1.3.10) could be.
+  - They land in `mods/`, where they share mod ids with our ports. A mod moving them out runs too late (FML has scanned
+    `mods/`); it would need an early FML service (`IModLocator` / transformation service) that runs before the scan.
+    Not verified for 1.19.2.
+  - Each update deletes and re-fetches them (with the browser step again for blocked files).
+  So the script is still needed for 8 jars; moving the other 4 to the manifest saves little and adds an early loader.
+- **How other packs update servers:**
+  - Large CurseForge packs (All the Mods, Craftoria): a server pack zip as the pack file's Additional File; many use
+    ServerStarter (`server-setup-config.yaml`), which downloads the manifest's mods at start with a CurseForge API key.
+    Admins replace the files per release.
+  - Hosting panels and the itzg Docker image (`AUTO_CURSEFORGE`): point at the pack page or a file id; it downloads the
+    pack, puts mods whose authors block downloads in a `/downloads` folder by hand, and resyncs on change.
+  - Small friend servers: packwiz on GitHub Pages, clients update in a pre-launch command, the server runs
+    `packwiz-installer -s server` before start.
+  - None of them update a server from ATLauncher. Ultimate Create 7 on this machine is a client instance; its update
+    prompt is the CurseForge client update described above.
+
 ## Owner rulings
 
 | # | Item (owner's words) | Ruling | Date | Source |
@@ -121,3 +161,4 @@ instance's `instance.json`).
 - 2026-12-13: investigation above written; no code.
 - 2026-12-13: CurseForge route checked (R1); donor jars are the blocker (decision D5).
 - 2026-12-13: donor fetch script built and tested headless (R2); R3, R4 recorded.
+- 2026-12-13 21:03: single `upstream/` folder built and installed (4 jars), build_deploy merged, old dev folders removed (R5, R6).

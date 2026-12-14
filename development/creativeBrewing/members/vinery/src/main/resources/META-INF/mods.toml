@@ -1,6 +1,6 @@
 # Let's Do Vinery 1.5.5 ported to Forge 1.19.2. Keeps the upstream mod id so every resource location, recipe, tag and
 # old-world block keeps working; replaces letsdo-vinery-forge-1.3.10.jar and doapi-1.1.0b.jar. Its art and data come
-# from the unmodified upstream jars in vinery_upstream/ (net.satisfy.vinery.forge.upstream).
+# from the unmodified upstream jars in upstream/ (net.satisfy.vinery.forge.upstream).
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"

@@ -6,7 +6,7 @@
     python3 development/creativeDelight/members/rustic/tools/bake_upstream.py --selftest
 
 Rustic Delight is MIT (PhantomWing, confirmed 2026-11-10, feature_writeup/plan_rustic_fold_in.md). The pinned donor jar
-sits in <instance>/rustic_upstream/ on the dev machine only; it is never deployed. The rules below were the runtime
+sits in <instance>/upstream/ on the dev machine only; it is never deployed. The rules below were the runtime
 translator RusticTranslator.java until the fold-in; each is one function with a case in selftest().
 
 Every baked file is listed in tools/bake_manifest.json (path, sha1 of the upstream file, rules applied). Files under
@@ -30,7 +30,7 @@ MANIFEST = os.path.join(HERE, 'bake_manifest.json')
 OWN_OVERRIDES = os.path.join(HERE, 'own_overrides.json')
 
 DONOR_NAME = 'rusticdelight-forge-1.20.1-1.7.0.jar'
-DONOR = os.path.join(INSTANCE, 'rustic_upstream', DONOR_NAME)
+DONOR = os.path.join(INSTANCE, 'upstream', DONOR_NAME)
 DONOR_SHA1 = 'bca9adf60b59951ae5049149185da64a6f7b6f8a'
 DONOR_URL = 'https://cdn.modrinth.com/data/foa4fGIH/versions/z29Gd3ec/' + DONOR_NAME
 EXPORTED = os.path.join(INSTANCE, 'kubejs', 'exported')

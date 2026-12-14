@@ -156,7 +156,7 @@ IN_TREE_MODS = [
 	# creative-split #2). Elements turns cold zombies into its Frostbitten.
 	('frostbittenBackport', 'frostbittenbackport', True),
 	# Tempad 3.0.4 port (feature_writeup/immersive_portals.md 2.1.1): its own jar (so
-	# Compat ships without a donor jar); planned to fold into Creative Computing. Reads tempad_upstream/.
+	# Compat ships without a donor jar); planned to fold into Creative Computing. Reads upstream/.
 	('backportedTempad', 'backportedTempad', True),
 	# Create: Power Grid 0.6.2 port (feature_writeup/old_plans_need_execute/plan_power_grid.md): in mods/ for development testing, never staged
 	# until energy_advanced.md stage 5 (the basic/advanced energy switch). Not required: collect() skips it.
@@ -226,6 +226,16 @@ PINNED_MODS = [
 # Categories old deploy/history snapshots still carry; installed() reads them so a diff from such a snapshot works.
 RETIRED_CATEGORIES = {
 	'rustic_upstream': (('server', 'client'), 'rustic_upstream'),
+	'vinery_upstream': (('server', 'client'), 'vinery_upstream'),
+	'miners_upstream': (('server', 'client'), 'miners_upstream'),
+	'roll_upstream': (('server', 'client'), 'roll_upstream'),
+	'largemeals_upstream': (('server', 'client'), 'largemeals_upstream'),
+	'farmers_upstream': (('server', 'client'), 'farmers_upstream'),
+	'oceanic_upstream': (('server', 'client'), 'oceanic_upstream'),
+	'enders_upstream': (('server', 'client'), 'enders_upstream'),
+	'goldenfood_upstream': (('server', 'client'), 'goldenfood_upstream'),
+	'tempad_upstream': (('server', 'client'), 'tempad_upstream'),
+	'blockheads_upstream': (('server', 'client'), 'blockheads_upstream'),
 }
 
 CATEGORIES = {
@@ -236,33 +246,9 @@ CATEGORIES = {
 	'defaultconfigs': (('server', 'client'), 'defaultconfigs'),
 	'resourcepacks': (('client',), 'resourcepacks'),
 	'shaderpacks': (('client',), 'shaderpacks'),
-	# the unmodified Vinery jars the backport reads its art and data from (alcohol.md B4.8, D14: shipped in the
-	# payload for now; a published pack downloads them from their source instead). Never in mods/.
-	'vinery_upstream': (('server', 'client'), 'vinery_upstream'),
-	# the unmodified Miner's Delight jar the merged backport reads its art and data from (miners_delight.md D12), as
-	# for Vinery. Never in mods/: it has the port's mod id.
-	'miners_upstream': (('server', 'client'), 'miners_upstream'),
-	# the unmodified Roll Delight 1.3.1 jar the Creative Delight port reads its art from (roll_delight.md 4), as for
-	# Miner's Delight. Never in mods/.
-	'roll_upstream': (('server', 'client'), 'roll_upstream'),
-	# the unmodified Large Meals 1.3.0 jar the Creative Delight port reads its art from (large_meals.md 4), as for
-	# Roll Delight. Never in mods/.
-	'largemeals_upstream': (('server', 'client'), 'largemeals_upstream'),
-	# the unmodified Farmer's Structures 1.0.6 jar the Creative Common worldgen donor reads (farmers_structures.md 5).
-	# Never in mods/: it is a NeoForge jar.
-	'farmers_upstream': (('server', 'client'), 'farmers_upstream'),
-	# the unmodified donor jars of the Creative Delight members Oceanic Delight (creative_delight.md 36), Ender's
-	# additions in the End's member (ends_delight.md 5.9) and Golden Food (golden_food.md), as for Miner's Delight.
-	# Never in mods/. (Oceanic and Ender's were missing here, so files[folder] raised KeyError; fixed 2026-11-02.)
-	'oceanic_upstream': (('server', 'client'), 'oceanic_upstream'),
-	'enders_upstream': (('server', 'client'), 'enders_upstream'),
-	'goldenfood_upstream': (('server', 'client'), 'goldenfood_upstream'),
-	# the unmodified Tempad 3.0.4 jar the Tempad port (a bundle member, now in Creative Compat) reads its art and data from (immersive_portals.md
-	# 2.1.1). Never in mods/: it is a NeoForge jar with the port's mod id.
-	'tempad_upstream': (('server', 'client'), 'tempad_upstream'),
-	# the unmodified Farming for Blockheads 26.3.0.2 jar the Creative Delight Shipping Bin port reads its art from
-	# (farming_for_blockheads.md 4 step 0). Never in mods/: it is a NeoForge jar.
-	'blockheads_upstream': (('server', 'client'), 'blockheads_upstream'),
+	# every unmodified donor jar a port reads its art and data from (one folder since 2026-12-13, plan_update_pipeline.md;
+	# the per-donor <name>_upstream/ folders are RETIRED_CATEGORIES). Never in mods/.
+	'upstream': (('server', 'client'), 'upstream'),
 	'server': (('server',), ''),
 }
 TREES = ('kubejs', 'config', 'defaultconfigs', 'server')
@@ -619,53 +605,56 @@ def collect(pre, root=ROOT, unknown_side=None, config_mode='full', pack_version=
 	if os.path.isdir(os.path.join(root, 'shaderpacks')):
 		for rel in walk('shaderpacks', root):
 			files['shaderpacks'][rel[len('shaderpacks/'):]] = os.path.join(root, rel)
-	for folder, (port, label, _src) in UPSTREAM_DONORS.items():
-		upstream = os.path.join(root, folder)
-		for name in sorted(os.listdir(upstream)) if os.path.isdir(upstream) else []:
-			if name.endswith('.jar') and os.path.isfile(os.path.join(upstream, name)):
-				files[folder][name] = os.path.join(upstream, name)
+	# Only jars a port pins ship: the folder also holds dev-only inputs (the Rustic Delight bake donor).
+	pinned = {name for donor in UPSTREAM_DONORS for name in upstream_jars(donor)}
+	upstream = os.path.join(root, UPSTREAM_FOLDER)
+	for name in sorted(os.listdir(upstream)) if os.path.isdir(upstream) else []:
+		if name in pinned and os.path.isfile(os.path.join(upstream, name)):
+			files[UPSTREAM_FOLDER][name] = os.path.join(upstream, name)
+	have = {n: sha1(p) for n, p in files[UPSTREAM_FOLDER].items()}
+	for donor, (port, label, _src) in UPSTREAM_DONORS.items():
 		if root == ROOT and any(j.startswith(port) for j in mods):
-			have = {n: sha1(p) for n, p in files[folder].items()}
-			for name, want in upstream_jars(folder).items():
+			for name, want in upstream_jars(donor).items():
 				if name not in have:
-					pre.error(f'{folder}/{name} missing: the {label} backport refuses to start without it')
+					pre.error(f'{UPSTREAM_FOLDER}/{name} missing: the {label} backport refuses to start without it')
 				elif have[name] != want:
-					pre.error(f'{folder}/{name} has sha1 {have[name]}, the backport pins {want}')
+					pre.error(f'{UPSTREAM_FOLDER}/{name} has sha1 {have[name]}, the backport pins {want}')
 	return files, mods
 
 
-# Donor folders: {folder: (port jar prefix, name in messages, UpstreamJars.java that pins the jars)}.
+# Donors, all in UPSTREAM_FOLDER: {donor: (port jar prefix, name in messages, UpstreamJars.java that pins the jars)}.
+UPSTREAM_FOLDER = 'upstream'
 UPSTREAM_DONORS = {
 	# nested in the Creative Brewing jar, so the CB jar in mods/ is what needs the donor
-	'vinery_upstream': ('creativebrewing', 'Vinery (Creative Brewing)',
+	'vinery': ('creativebrewing', 'Vinery (Creative Brewing)',
 						('creativeBrewing/members/vinery', 'net', 'satisfy', 'vinery', 'forge', 'upstream')),
 	# nested in the Creative Delight jar, so the CD jar in mods/ is what needs the donor
-	'miners_upstream': ('creativedelight', "Miner's Delight (Creative Delight)",
+	'miners': ('creativedelight', "Miner's Delight (Creative Delight)",
 						('creativeDelight/members/miners', 'com', 'sammy', 'minersdelight', 'upstream')),
 	# in the Creative Worldgen jar
-	'farmers_upstream': ('creativeworldgen', "Farmer's Structures donor (Creative Worldgen)",
+	'farmers': ('creativeworldgen', "Farmer's Structures donor (Creative Worldgen)",
 						 ('creativeWorldgen', 'com', 'SaintAlfonzo', 'creativeworldgen', 'worldgen', 'donor')),
-	'roll_upstream': ('creativedelight', 'Roll Delight (Creative Delight)',
+	'roll': ('creativedelight', 'Roll Delight (Creative Delight)',
 					  ('creativeDelight/members/roll', 'com', 'SaintAlfonzo', 'creativedelight', 'roll', 'upstream')),
-	'largemeals_upstream': ('creativedelight', 'Large Meals (Creative Delight)',
+	'largemeals': ('creativedelight', 'Large Meals (Creative Delight)',
 							('creativeDelight/members/largemeals', 'com', 'SaintAlfonzo', 'creativedelight', 'largemeals', 'upstream')),
-	'oceanic_upstream': ('creativedelight', 'Oceanic Delight (Creative Delight)',
+	'oceanic': ('creativedelight', 'Oceanic Delight (Creative Delight)',
 						 ('creativeDelight/members/oceanic', 'com', 'SaintAlfonzo', 'creativedelight', 'oceanic', 'upstream')),
-	'enders_upstream': ('creativedelight', "Ender's Delight Additions (Creative Delight)",
+	'enders': ('creativedelight', "Ender's Delight Additions (Creative Delight)",
 						('creativeDelight/members/ends', 'com', 'SaintAlfonzo', 'creativedelight', 'enders', 'upstream')),
-	'goldenfood_upstream': ('creativedelight', 'Golden Food (Creative Delight)',
+	'goldenfood': ('creativedelight', 'Golden Food (Creative Delight)',
 							('creativeDelight/members/golden', 'com', 'SaintAlfonzo', 'creativedelight', 'golden', 'upstream')),
-	'blockheads_upstream': ('creativedelight', 'Shipping Bin (Creative Delight)',
+	'blockheads': ('creativedelight', 'Shipping Bin (Creative Delight)',
 							('creativeDelight', 'com', 'SaintAlfonzo', 'creativedelight', 'farm', 'shippingbin')),
 	# its own jar
-	'tempad_upstream': ('backportedTempad', 'Tempad',
+	'tempad': ('backportedTempad', 'Tempad',
 						('backportedTempad', 'earth', 'terrarium', 'tempad', 'forge')),
 }
 
 
-def upstream_jars(folder):
+def upstream_jars(donor):
 	"""{jar: sha1} a backport pins (its UpstreamJars.java), so the build checks the same files the game will."""
-	mod, *package = UPSTREAM_DONORS[folder][2]
+	mod, *package = UPSTREAM_DONORS[donor][2]
 	src = os.path.join(DEVELOPMENT, mod, 'src', 'main', 'java', *package, 'UpstreamJars.java')
 	text = open(src, encoding='utf8').read()
 	return dict(re.findall(r'new Jar\("([^"]+)", "([0-9a-f]{40})"', text))
@@ -1767,33 +1756,17 @@ def render_readme(cur, prev, d, dpay, base, payload):
 		rm('server'),
 		("Copy `mods/` into the server's `mods/`" + only_changed + '. Do not copy `client_mods/`.') if has('mods') else
 		'No server jars changed.',
-		f"Copy {folders(('kubejs', 'config', 'defaultconfigs', 'vinery_upstream', 'miners_upstream', 'roll_upstream', 'largemeals_upstream', 'farmers_upstream', 'oceanic_upstream', 'enders_upstream', 'goldenfood_upstream', 'tempad_upstream', 'blockheads_upstream'))} over the server's folders{only_changed}."
-		if folders(('kubejs', 'config', 'defaultconfigs', 'vinery_upstream', 'miners_upstream', 'roll_upstream', 'largemeals_upstream', 'farmers_upstream', 'oceanic_upstream', 'enders_upstream', 'goldenfood_upstream', 'tempad_upstream', 'blockheads_upstream')) else None,
-		('`vinery_upstream/` goes next to `mods/`, never inside it: the Vinery backport reads those two jars and '
-		 'stops the game with a message if they are missing.') if has('vinery_upstream') else None,
-		("`miners_upstream/` goes next to `mods/`, never inside it: the Miner's Delight backport reads that jar and "
-		 'stops the game with a message if it is missing.') if has('miners_upstream') else None,
-		("`roll_upstream/` goes next to `mods/`, never inside it: Creative Delight's Roll Delight port reads that jar "
-		 'and stops the game with a message if it is missing.') if has('roll_upstream') else None,
-		("`largemeals_upstream/` goes next to `mods/`, never inside it: Creative Delight's Large Meals port reads that jar "
-		 'and stops the game with a message if it is missing.') if has('largemeals_upstream') else None,
-		("`farmers_upstream/` goes next to `mods/`, never inside it: Creative Common reads Farmer's Structures 1.0.6 from it for the "
-		 'new farm structures and house pieces. Without it the old 1.0.0 structures run alone.') if has('farmers_upstream') else None,
-		*[(f"`{d}/` goes next to `mods/`, never inside it: Creative Delight's {n} member reads that jar "
-		   'and stops the game with a message if it is missing.') if has(d) else None
-		  for d, n in (('oceanic_upstream', 'Oceanic Delight'), ('enders_upstream', "End's Delight (Ender's additions)"),
-					   ('goldenfood_upstream', 'Golden Food'))],
-		("`blockheads_upstream/` goes next to `mods/`, never inside it: Creative Delight's Shipping Bin reads its art from that "
-		 'jar and stops the game with a message if it is missing.') if has('blockheads_upstream') else None,
-		("`tempad_upstream/` goes next to `mods/`, never inside it: the Tempad port reads that jar "
-		 'and stops the game with a message if it is missing.') if has('tempad_upstream') else None,
+		f"Copy {folders(('kubejs', 'config', 'defaultconfigs', 'upstream'))} over the server's folders{only_changed}."
+		if folders(('kubejs', 'config', 'defaultconfigs', 'upstream')) else None,
+		('`upstream/` goes next to `mods/`, never inside it: the ported mods read their art and data from those '
+		 'unmodified jars and stop the game with a message if one is missing.') if has('upstream') else None,
 		('Copy the *contents* of `server/` into the server folder itself (`LaunchServer.sh`/`.bat`, `perf/`); if you '
 		 "changed MEMORY or JAVAPATH in the server's LaunchServer script, set them again.") if has('server') else None,
 		world_step('the server world (`world/`, or the `level-name` folder)'),
 	])
 	rp_order = [p[len('file/'):] for p in cur['resourcePackOrder'] if p.startswith('file/')]
 	show_order = rp_order and (not update or (base or {}).get('resourcePackOrder') != cur['resourcePackOrder'])
-	client_trees = folders(('kubejs', 'config', 'defaultconfigs', 'resourcepacks', 'shaderpacks', 'vinery_upstream', 'miners_upstream', 'roll_upstream', 'largemeals_upstream', 'farmers_upstream', 'oceanic_upstream', 'enders_upstream', 'goldenfood_upstream', 'tempad_upstream', 'blockheads_upstream'))
+	client_trees = folders(('kubejs', 'config', 'defaultconfigs', 'resourcepacks', 'shaderpacks', 'upstream'))
 	lines += ['', '## Client', ''] + numbered([
 		'Close the game.',
 		rm('client'),

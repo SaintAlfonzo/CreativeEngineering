@@ -19,7 +19,7 @@ def rows():
 			continue
 		s = open(f, encoding='utf-8').read()
 		m = re.search(r'FOLDER\s*=\s*"([^"]+)"', s)
-		folder = m.group(1) if m else 'farmers_upstream'  # Worldgen's donor names its folder elsewhere
+		folder = m.group(1) if m else 'upstream'  # Worldgen's donor names its folder elsewhere
 		owner = OWNER.get(rel.split(os.sep)[1], rel.split(os.sep)[1])
 		for j in JAR.finditer(s):
 			out.append((owner, folder, j.group(1), j.group(2), (j.group(3) or '').strip()))

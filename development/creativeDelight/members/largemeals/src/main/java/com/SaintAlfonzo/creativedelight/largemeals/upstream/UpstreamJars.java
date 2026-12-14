@@ -8,10 +8,10 @@ import java.util.Map;
 
 /**
  * The unmodified upstream jar the port reads its art and loot from (feature_writeup/large_meals.md 4). It sits in
- * {@code <game dir>/largemeals_upstream/}, never in {@code mods/}: it has this mod's id. Pinned by sha1.
+ * {@code <game dir>/upstream/}, never in {@code mods/}: it has this mod's id. Pinned by sha1.
  */
 public final class UpstreamJars {
-	public static final String FOLDER = "largemeals_upstream";
+	public static final String FOLDER = "upstream";
 
 	public static final Jar LARGEMEALS_130 = new Jar("largemeals-1.20.1-1.3.0.jar", "7662138788a75832a0c6bad6b13b006cac383496",
 			"CurseForge, Large Meals 1.3.0 for Forge 1.20.1 (largemeals-1.20.1-1.3.0.jar)");

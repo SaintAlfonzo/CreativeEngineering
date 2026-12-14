@@ -8,7 +8,7 @@ It is a port of Let's Do Vinery 1.5.5 (Fabric, Minecraft 1.21.1) by satisfy and 
 
 This jar contains only code, plus small files written for the port. It does not contain any of upstream's
 textures, models, sounds, lang, recipes, tags, loot tables or other resources. Those are read at runtime from the
-unmodified upstream jars, which must be present in <game dir>/vinery_upstream/:
+unmodified upstream jars, which must be present in <game dir>/upstream/:
   letsdo-vinery-fabric-1.5.5.jar  (https://modrinth.com/mod/lets-do-vinery, version 1.5.5 for Fabric 1.21.1)
   letsdo-vinery-forge-1.3.10.jar  (https://www.curseforge.com/minecraft/mc-mods/lets-do-vinery, 1.3.10 for Forge 1.19.2)
 

@@ -8,12 +8,12 @@ import java.util.Map;
 
 /**
  * The unmodified upstream jars the port reads its art and data from (feature_writeup/miners_delight.md D2, D12). They sit
- * in {@code <game dir>/miners_upstream/}, never in {@code mods/}: they have this mod's id. Pinned by sha1, so the
+ * in {@code <game dir>/upstream/}, never in {@code mods/}: they have this mod's id. Pinned by sha1, so the
  * translation only ever sees known inputs. 1.4.5 gives everything; 1.1.2 gives only the four textures the pack keeps in
  * their old look (TODO creativedelight/members #31, miners_delight.md 5).
  */
 public final class UpstreamJars {
-	public static final String FOLDER = "miners_upstream";
+	public static final String FOLDER = "upstream";
 
 	public static final Jar MINERS_145 = new Jar("miners_delight-1.20.1-1.4.5-backport.jar", "638438679800711939e7a8029ae3d5340f8c17bd",
 			"https://cdn.modrinth.com/data/qMxbM4BQ/versions/p0INUam7/miners_delight-1.20.1-1.4.5-backport.jar (Modrinth, Miner's Delight 1.20.1-1.4.5-backport for Forge 1.20.1)");

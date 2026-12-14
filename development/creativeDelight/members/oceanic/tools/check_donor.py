@@ -22,7 +22,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
 INSTANCE = os.path.abspath(os.path.join(MOD, '..', '..', '..', '..'))
-DONOR = os.path.join(INSTANCE, 'oceanic_upstream', 'oceanic_delight-1.0.1-forge-1.19.2.jar')
+DONOR = os.path.join(INSTANCE, 'upstream', 'oceanic_delight-1.0.1-forge-1.19.2.jar')
 JAVA = os.path.join(MOD, 'src', 'main', 'java', 'com', 'SaintAlfonzo', 'creativedelight', 'oceanic', 'registry')
 DUMP = os.path.join(INSTANCE, 'kubejs', 'exported', 'items_by_mod', 'oceanic_delight.json')
 CD_LIBS = os.path.join(INSTANCE, 'development', 'creativeDelight', 'build', 'libs')

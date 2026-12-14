@@ -275,9 +275,9 @@ COCOA = 'Cocoa'
 def iter_sources():
 	"""(label, {path: bytes-reader}) in load order: vanilla, forge, mods, kubejs/data."""
 	# the Vinery port ships code only and reads its data from the upstream jars at runtime (1.5.5 wins over 1.3.10)
-	upstream = [INSTANCE / 'vinery_upstream' / n for n in ('letsdo-vinery-forge-1.3.10.jar', 'letsdo-vinery-fabric-1.5.5.jar')]
+	upstream = [INSTANCE / 'upstream' / n for n in ('letsdo-vinery-forge-1.3.10.jar', 'letsdo-vinery-fabric-1.5.5.jar')]
 	# so does the Oceanic Delight rebuild (Creative Delight member, ocean_delight.md 5.6): its worldgen data and modifier
-	upstream.append(INSTANCE / 'oceanic_upstream' / 'oceanic_delight-1.0.1-forge-1.19.2.jar')
+	upstream.append(INSTANCE / 'upstream' / 'oceanic_delight-1.0.1-forge-1.19.2.jar')
 	fungi = False
 	for jar in BASE_JARS + sorted(MODS.glob('*.jar')) + upstream:
 		try:

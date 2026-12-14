@@ -70,7 +70,7 @@ INDEX_PATH = OUT_DIR / 'loot_index.json'
 VANILLA_JAR = pack_paths.vanilla_jar()
 # (port jar name prefix, donor jar it serves its data from); the port's translator drops nothing from the chest tables.
 DONOR_DATA_JARS = [
-	('backportedMiners-', INSTANCE / 'miners_upstream/miners_delight-1.20.1-1.4.5-backport.jar'),
+	('backportedMiners-', INSTANCE / 'upstream/miners_delight-1.20.1-1.4.5-backport.jar'),
 ]
 
 CHEST_TYPE = 'minecraft:chest'
@@ -161,7 +161,7 @@ def iter_data_sources():
 				nested_names.append(n.rsplit('/', 1)[-1])
 				yield f'{jar.name}!{n.rsplit("/", 1)[-1]}', nz.read, nz.namelist()
 	# Donor jars a port serves its data from at runtime (no data/ of its own in the port jar): Miner's Delight reads
-	# the 1.4.5 jar in miners_upstream/ (MinersTranslator; creativedelight members #40). Tables only, as served: the
+	# the 1.4.5 jar in upstream/ (MinersTranslator; creativedelight members #40). Tables only, as served: the
 	# translator leaves the donor's loot modifiers out (members #51), the pack's loot rules give those drops.
 	for port_prefix, donor in DONOR_DATA_JARS:
 		if not any(name.startswith(port_prefix) for name in nested_names) and not list(MODS_DIR.glob(port_prefix + '*.jar')):

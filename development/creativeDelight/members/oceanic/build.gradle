@@ -1,5 +1,5 @@
 // portedOceanic: Oceanic Delight 1.0.1 rebuilt for Creative Delight (mod id oceanic_delight), our own code only; art and
-// data come from the unmodified upstream jar in <game dir>/oceanic_upstream/ (feature_writeup/ocean_delight.md 5.6).
+// data come from the unmodified upstream jar in <game dir>/upstream/ (feature_writeup/ocean_delight.md 5.6).
 // Shared Forge setup comes from build-logic/src/main/groovy/ce.forge-mod.gradle.
 // Build from the instance root (`./gradlew :creativeDelight:build`); it ships only nested in the Creative Delight jar.
 plugins {

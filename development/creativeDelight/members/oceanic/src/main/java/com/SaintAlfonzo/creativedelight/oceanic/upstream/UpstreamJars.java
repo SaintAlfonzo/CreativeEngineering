@@ -8,11 +8,11 @@ import java.util.Map;
 
 /**
  * The unmodified upstream jar the rebuild reads its art and data from (feature_writeup/ocean_delight.md 5.6). It sits in
- * {@code <game dir>/oceanic_upstream/}, never in {@code mods/}: it has this mod's id. Pinned by sha1, so the translation
+ * {@code <game dir>/upstream/}, never in {@code mods/}: it has this mod's id. Pinned by sha1, so the translation
  * only ever sees one known input.
  */
 public final class UpstreamJars {
-	public static final String FOLDER = "oceanic_upstream";
+	public static final String FOLDER = "upstream";
 
 	public static final Jar OCEANIC_101 = new Jar("oceanic_delight-1.0.1-forge-1.19.2.jar", "91fd8842a5bf9b55c2d9fb39f721129bc6cae1b5",
 			"https://cdn.modrinth.com/data/O1qboAbB/versions/9JkMCuAa/oceanic_delight-1.0.1-forge-1.19.2.jar (Modrinth, Oceanic Delight 1.0.1 for Forge 1.19.2)");

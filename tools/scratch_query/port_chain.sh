@@ -10,7 +10,7 @@
 #       folder is taken from the pack's mods/ (read only, hard link or copy into OUT). A glob found nowhere stops the run.
 #       kubejs/ = CEPortTesting's (examples only, no pack scripts) plus the /zq and /cbo probes; config/ starts EMPTY (the jars
 #       write their defaults) unless KEEPCFG=1 (copy CEPortTesting's). Donor folders are CEPortTesting's *_upstream;
-#       NOUPSTREAM="vinery_upstream ..." leaves those out. DROP="glob glob" removes jars after the pick (missing-dependency
+#       NOUPSTREAM="upstream ..." leaves those out. DROP="glob glob" removes jars after the pick (missing-dependency
 #       rows).
 #   port_chain.sh bare [cooking|optional]   CEPortTesting client: move every jar outside CHAIN (or CHAIN + COOKING,
 #                           CHAIN + OPTIONAL) to disabledmods/cba_parked/ (game closed); "optional" also copies the
@@ -50,7 +50,7 @@ check() {
     p="$INST/mods/$(basename "$j")"
     [ -f "$p" ] && [ "$p" -nt "$j" ] && echo "STALE: $(basename "$j") (pack mods/ copy is newer: copy it over)"
   done
-  [ -d "$PORT/vinery_upstream" ] || echo "MISSING: CEPortTesting/vinery_upstream"
+  [ -d "$PORT/upstream" ] || echo "MISSING: CEPortTesting/upstream"
   return $ok
 }
 what=${1:?usage: port_chain.sh server|bare|restore|check ...}

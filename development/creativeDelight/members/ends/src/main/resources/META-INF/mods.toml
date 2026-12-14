@@ -44,7 +44,7 @@ displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="Ender's Delight Additions (Creative Delight)"
 authors="Axedgaming (Ender's Delight 1.1.4, MIT); 1.19.2 rebuild: SaintAlfonzo"
 credits="Ender's Delight by Axedgaming (1.1.4 art and data, MIT)"
-description='''Amberveils, Ethereal Saffron, Chorusflame, Void Pepper and five End dishes from the MIT Ender's Delight 1.1.4 release, rebuilt for Forge 1.19.2; reads its art and data from the 1.1.4 jar in enders_upstream/. Part of End's Delight (Creative Delight).'''
+description='''Amberveils, Ethereal Saffron, Chorusflame, Void Pepper and five End dishes from the MIT Ender's Delight 1.1.4 release, rebuilt for Forge 1.19.2; reads its art and data from the 1.1.4 jar in upstream/. Part of End's Delight (Creative Delight).'''
 [[dependencies.endersadditions]]
     modId="forge"
     mandatory=true

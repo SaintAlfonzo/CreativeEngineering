@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lang_index  # noqa: E402
 
 ROOT = str(lang_index.INSTANCE)
-# The Vinery backport reads its lang from vinery_upstream/ at runtime (feature_writeup/alcohol.md B4.8); lang_index
+# The Vinery backport reads its lang from upstream/ at runtime (feature_writeup/alcohol.md B4.8); lang_index
 # reads both jars there. Names of effects the port dropped (1.3.10 only) get nothing: main() keeps registered ones.
 KUBEJS_ASSETS = os.path.join(ROOT, "kubejs", "assets")
 OUT_FILE = os.path.join(KUBEJS_ASSETS, "creativeengineering", "lang", "en_us.json")

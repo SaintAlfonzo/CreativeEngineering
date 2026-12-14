@@ -379,8 +379,8 @@ def attach_facing(d, pal, attach_states, stats, loc, extra_of):
 
 
 def donor_jars():
-	"""Resource donors read at runtime (vinery_upstream/: the Vinery port's art), with their nested jars."""
-	for j in glob.glob(os.path.join(ROOT, 'vinery_upstream/*.jar')):
+	"""Resource donors read at runtime (upstream/: the Vinery port's art), with their nested jars."""
+	for j in glob.glob(os.path.join(ROOT, 'upstream/*.jar')):
 		z = zipfile.ZipFile(j)
 		yield z
 		for n in z.namelist():

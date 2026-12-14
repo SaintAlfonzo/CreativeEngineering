@@ -85,7 +85,7 @@ public class CreativeWorldgen {
 
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modEventBus.addListener(CreativeWorldgen::commonSetup);
-		// Farmer's Structures 1.0.6 data, translated in memory from the donor jar in farmers_upstream/ (worldgen/donor).
+		// Farmer's Structures 1.0.6 data, translated in memory from the donor jar in upstream/ (worldgen/donor).
 		modEventBus.addListener(FarmersDonor::onAddPackFinders);
 		// packs/<modid>/: worldgen data naming a mod this jar does not require, added only while that mod is loaded.
 		modEventBus.addListener(com.SaintAlfonzo.creativeworldgen.compat.ModDataPacks::add);

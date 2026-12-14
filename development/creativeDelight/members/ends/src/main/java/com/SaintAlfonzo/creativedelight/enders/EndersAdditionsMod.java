@@ -20,7 +20,7 @@ import org.slf4j.LoggerFactory;
 /**
  * Ender's Delight 1.1.4's End plants, items and dishes rebuilt for Forge 1.19.2, in the End's Delight member. The code
  * is our own (GNU GPL3), written from the 1.1.4 behaviour. The art and data are read at runtime from the unmodified
- * MIT 1.1.4 jar in {@code enders_upstream/} (donor route, owner 2026-11-01; {@link UpstreamJars}, {@link EndersTranslator}),
+ * MIT 1.1.4 jar in {@code upstream/} (donor route, owner 2026-11-01; {@link UpstreamJars}, {@link EndersTranslator}),
  * so no upstream file ships in this jar. Everything registers under Ender's Delight's namespace ({@link #NAMESPACE}), so the ids match
  * upstream 1.1.4; Ender's Delight itself stays its own jar.
  */

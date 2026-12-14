@@ -1,5 +1,5 @@
 # Oceanic Delight 1.0.1 rebuilt for Creative Delight (feature_writeup/ocean_delight.md 5.6). Keeps the upstream mod id so
-# every resource location, loot table and old world matches; art and data are read from oceanic_upstream/ at runtime.
+# every resource location, loot table and old world matches; art and data are read from upstream/ at runtime.
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
