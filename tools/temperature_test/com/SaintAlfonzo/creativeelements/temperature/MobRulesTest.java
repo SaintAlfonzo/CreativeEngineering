@@ -261,6 +261,7 @@ public final class MobRulesTest {
 		near("villager cap (row temperature #95, above raiders)", 60, cap);
 		near("raider cap", 30, MobRules.acclimationCap(villager, false, M));
 		near("animal cap (CS-75)", 45, MobRules.acclimationCap(pr(Kind.ANIMAL, Range.TEMPERATE, false), false, M));
+		near("no cap for water mobs (row temperature #110: they read their home value)", 0, MobRules.acclimationCap(pr(Kind.WATER, Range.WARM, false), false, M));
 		near("no cap for frozen mobs", 0, MobRules.acclimationCap(pr(Kind.FROZEN, Range.TEMPERATE, false), false, M));
 		near("no cap for zombies", 0, MobRules.acclimationCap(pr(Kind.ZOMBIE, Range.TEMPERATE, false), false, M));
 		// snowy village (frozen 17.5 all year): shift -32.5 without gear
@@ -354,6 +355,21 @@ public final class MobRulesTest {
 		eq("cold pool: chest extra wool vest", "wardrobe:wool_vest_chestplate", MobRules.coldPick(null, "chest", 0.4, 0));
 		eq("cold pool: legs have no extra", "leather", MobRules.coldPick(null, "legs", 0.4, 0));
 		eq("cold pool: high roll leather", "leather", MobRules.coldPick("snowy", "head", 0.9, 0));
+		// ruling R2 (row temperature #118): cold heads are an armor helmet 20% of the time, else a hat or hood
+		eq("cold head: low roll goat fur helmet", "cold_sweat:goat_fur_helmet", MobRules.coldHead("snowy", true, 0.1, 0.2, 0));
+		eq("cold head: low roll leather helmet", "leather", MobRules.coldHead("snowy", true, 0.1, 0.7, 0));
+		eq("cold head: set hood", "set", MobRules.coldHead("snowy", true, 0.5, 0.3, 0));
+		eq("cold head: snowy hat", "wardrobe:snow_fox_hat_helmet", MobRules.coldHead("snowy", true, 0.5, 0.9, 0.8));
+		eq("cold head: no set head, taiga hat", "wardrobe:fox_hat_helmet", MobRules.coldHead("taiga", false, 0.5, 0.3, 0.2));
+		{
+			java.util.Random hr = new java.util.Random(11);
+			int helmets = 0, n = 20000;
+			for (int k = 0; k < n; k++) {
+				String h = MobRules.coldHead("snowy", true, hr.nextDouble(), hr.nextDouble(), hr.nextDouble());
+				if (h.equals("leather") || h.endsWith("goat_fur_helmet")) helmets++;
+			}
+			near("cold head: armor helmet rate 20% (R2)", 0.2, Math.round(helmets * 100.0 / n) / 100.0);
+		}
 		near("divine: chest 0.5%", 0.005, MobRules.divineChance("chestplate"));
 		near("divine: boots 5%", 0.05, MobRules.divineChance("boots"));
 		eq("job gear: fletcher hat only (no belt, CS-180)", 1, MobRules.jobGear("fletcher").size());

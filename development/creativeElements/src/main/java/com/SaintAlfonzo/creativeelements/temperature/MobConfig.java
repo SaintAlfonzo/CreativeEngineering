@@ -44,7 +44,7 @@ public final class MobConfig {
 				.define("shareCells", d.shareCells);
 		sources = b.comment("Heat and cold sources (2.11) count for mobs.").define("sources", d.sources);
 		animalPull = b.comment("Animals feel this many levels less outside their range.").defineInRange("animalPull", d.animalPull, 0, 3);
-		animalAcclimation = dbl(b, "animalAcclimation", "Spawn acclimation cap of animals and water mobs (points, EX-10).",
+		animalAcclimation = dbl(b, "animalAcclimation", "Spawn acclimation cap of animals (points, EX-10); water mobs get none (they read their home value, CS-74).",
 				d.animalAcclimation, 0, 100);
 		villagerAcclimation = dbl(b, "villagerAcclimation", "Spawn acclimation cap of villagers (points, EX-10); above the raiders' so villagers outlast their biome's extremes.",
 				d.villagerAcclimation, 0, 100);

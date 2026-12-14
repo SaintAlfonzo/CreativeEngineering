@@ -35,6 +35,11 @@ public final class UndeadClothes {
 
 	/** Persistent-data mark: joined new, not dressed yet. */
 	static final String PENDING = "creativeelements:dress_pending";
+	/**
+	 * Persistent-data mark of a mob risen from a frozen corpse (Creative Compat FrozenCorpses.RISEN): it wears only the
+	 * corpse's gear, never dressed here (ruling R3 of plan_scratch_fixes_1213.md, row temperature #114).
+	 */
+	static final String RISEN = "creativecompat:risen_corpse";
 	private static final Map<ServerLevel, List<Mob>> QUEUE = new WeakHashMap<>();
 
 	public static void onJoin(EntityJoinLevelEvent event) {
@@ -43,6 +48,7 @@ public final class UndeadClothes {
 			if (mob.getPersistentData().getBoolean(PENDING)) queue(level, mob);
 			return;
 		}
+		if (mob.getPersistentData().getBoolean(RISEN)) return;
 		var key = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
 		if (key == null) return;
 		MobParams mp = MobTemperature.params();

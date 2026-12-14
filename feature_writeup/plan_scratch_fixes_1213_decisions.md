@@ -73,3 +73,38 @@ Question: should cave colonies of all four mushrooms be findable outside lush ca
   seen underground.
 - Alternative: colonies may also stand on stone and deepslate floors next to a dirt-like block, and the try count goes
   from 8 to 24. Consequence: cave colonies in most cave systems (rate to be measured).
+
+## D5 Water mobs and spawn acclimation (step 2, 2026-12-14)
+
+Finding (`temperature #110`, `CSW-55`): water mobs read their range's home value, never the water's biome (CS-74), but
+spawn acclimation (up to 45 points from the spawn biome's year middle) was still subtracted from that home. So the
+level followed only the spawn biome: a cod from a frozen ocean read hot everywhere, and a tropical fish from a warm
+ocean read chilly everywhere, in its home ocean too. The 2026-12-12 ruling (fish chilly is right, chilly is not
+slowness) was read from that state. Headless: `MobRulesTest` (water cap 0).
+
+Question: should a water mob feel anything from the water it lives in?
+
+- **Safe default (applied): no acclimation for water mobs.** Cod, salmon and tropical fish read their range middle and
+  carry no level effect in unheated water anywhere; heated water still acts (CSW-86). Saved water mobs drop their old
+  shift too. The fixer rewrites `CSW-55` to want no `creativeelements:` effect on either fish.
+- Alternative: water mobs feel the move between waters: the level from the difference between the current water's
+  biome and their spawn water's biome. Consequence: a warm-ocean fish carried into a frozen-ocean tank reads cold or
+  freezing (not chilly), and every fish in its own water reads comfortable; a new rule to build and test.
+
+## D6 The Hearth, Boiler and Icebox need redstone (step 2, 2026-12-14)
+
+Finding (`temperature #41`, `CSW-04`, `CSW-40`, `CSW-67`, eight runs since r1206): the pack keeps Cold Sweat's default
+`"Automatic Hearth" = false` (also Boiler and Icebox, `config/coldsweat/world.toml`). Then Cold Sweat 2.4.5 heats only
+while a redstone signal reaches a heating side (Hearth: east or south of a north-facing one, turning with it;
+Icebox cooling: any side or below; HearthBlockEntity.checkInputSignal). The rows have no signal, so the Hearth reads `heating=false lit=false` with
+HotFuel 990 and gives nothing. No pack code is involved. Since `temperature #102` a player gets
+`creativeelements:warmed` II, not `cold_sweat:warmth`, so `CSW-04` also looks for the wrong effect.
+
+Question: should a fueled Hearth, Boiler and Icebox work by themselves?
+
+- **Safe default (applied): no change.** They stay switched by redstone as in Cold Sweat; the fixer adds a redstone
+  block on a heating side in `CSW-04`, `-40`, `-67` (and below the Icebox) and has `CSW-04` want Warmed II. The
+  writeup's test text gets the redstone step. Consequence: a player who fuels a Hearth without a lever gets no warmth.
+- Alternative: `"Automatic Hearth"`, `"Automatic Boiler"` and `"Automatic Icebox"` = true (config, `configs_edited`
+  copy). Consequence: they turn on by themselves when a player inside is too cold or hot and burn fuel only then;
+  redstone no longer switches them.

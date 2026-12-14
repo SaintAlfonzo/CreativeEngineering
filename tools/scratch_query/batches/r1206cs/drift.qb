@@ -209,14 +209,15 @@ look CWG-16 and LOOT-14: the last corpse NBT line has no creativeloot:corpse_loo
 @@prep difficulty=normal spawn-monsters=true
 @@table world
 
-## CMP-54 | Frozen corpses rise: an empty Frostbitten corpse turns Frostbitten, an empty stray corpse a bare stray; one with an item or unrolled loot stays
+## CMP-54 | Frozen corpses rise: an empty Frostbitten corpse turns Frostbitten, an empty stray corpse a bare stray, a stray corpse left with armor and held items a stray wearing and holding them; one with an inventory or additional item or unrolled loot stays
 @group A
-@commands night; four summoned frozen corpses on stone: Frostbitten look empty, stray look empty, stray look with a stone, Frostbitten look with the unrolled loot key; tickwarp 1300; entity reads
-@pass CMP-54: a Frostbitten stands at the first corpse's spot and a stray at the second (no hand items, no armor in its NBT); the third and fourth corpses are still corpses
-@fails CorpseDecayMixin frozen rise tick (empty and no pending loot, [corpses] frozenRiseTime 1200), FrozenCorpses.rise, StrayBareMixin
+@commands night; six summoned frozen corpses on stone: Frostbitten look empty, stray look empty, stray look with a stone in its main inventory (not held), Frostbitten look with the unrolled loot key, stray look with iron boots and chestplate worn, a held stone sword and an offhand shield, stray look with iron boots and one additional item; tickwarp 1300; entity reads
+@pass CMP-54 (rewritten 2026-12-14, ruling R3, row temperature #114): a Frostbitten stands at the first corpse's spot and a bare stray from the second (no hand items, no armor in its NBT); a stray from the fifth holds the stone sword and the shield and wears the iron boots and chestplate, with drop chance 2.0 on those slots, PersistenceRequired 1b and the `creativecompat:risen_corpse` mark; the third, fourth and sixth corpses are still corpses
+@fails CorpseDecayMixin frozen rise tick (FrozenCorpses.riseReady: loot rolled, no additional items, main inventory empty but the held stack; [corpses] frozenRiseTime 1200), FrozenCorpses.rise (equip), StrayBareMixin; spawn clothes on the fifth = UndeadClothes did not skip the RISEN mark
 @absent frostbittenbackport:frostbitten (registered after the last /dumpall)
 @absent creativecompat:corpse (an NBT key, not a registry id)
 @from CMP-54
+@reviewed 2026-12-14
 pace 1
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
@@ -229,9 +230,12 @@ sleep 3
 > summon corpse:corpse 17012.5 -60 16008.5 {Death:{PlayerName:"",MainInventory:[],ArmorInventory:[],OffHandInventory:[]},"creativecompat:corpse":{Frozen:1b,Stage:1b}}
 > summon corpse:corpse 17020.5 -60 16008.5 {Death:{PlayerName:"",MainInventory:[{Slot:0b,id:"minecraft:stone",Count:1b}],ArmorInventory:[],OffHandInventory:[]},"creativecompat:corpse":{Frozen:1b,Stage:1b}}
 > summon corpse:corpse 17028.5 -60 16008.5 {Death:{PlayerName:"",MainInventory:[],ArmorInventory:[],OffHandInventory:[]},"creativecompat:corpse":{Frozen:3b,Stage:1b},ForgeData:{"creativeloot:corpse_loot":"creativeloot:corpse/frozen"}}
+# R3 (2026-12-14): worn armor (ArmorInventory slots 0 feet, 2 chest), the held stack (Equipment index 0 = main hand, matched in MainInventory) and the offhand stay; the sixth keeps an additional item (Items: Curios, elytra slot, loose)
+> summon corpse:corpse 17008.5 -60 16002.5 {Death:{PlayerName:"",MainInventory:[{Slot:0b,id:"minecraft:stone_sword",Count:1b}],ArmorInventory:[{Slot:0b,id:"minecraft:iron_boots",Count:1b},{Slot:2b,id:"minecraft:iron_chestplate",Count:1b}],OffHandInventory:[{Slot:0b,id:"minecraft:shield",Count:1b}],Equipment:[{id:"minecraft:stone_sword",Count:1b},{id:"minecraft:shield",Count:1b},{},{},{},{}]},"creativecompat:corpse":{Frozen:1b,Stage:1b}}
+> summon corpse:corpse 17020.5 -60 16002.5 {Death:{PlayerName:"",MainInventory:[],ArmorInventory:[{Slot:0b,id:"minecraft:iron_boots",Count:1b}],OffHandInventory:[],Items:[{id:"minecraft:stone",Count:1b}]},"creativecompat:corpse":{Frozen:1b,Stage:1b}}
 sleep 2
 > cdevtest entities 17016 -60 16008 16 type=corpse:corpse
-waitlog verb=entities n=4 by_type=corpse:corpse:4 20
+waitlog verb=entities n=6 by_type=corpse:corpse:6 20
 > cdevtest tickwarp 1300
 waitlog verb=tickwarp end=done 120
 > cdevtest entities 17004 -60 16008 1
@@ -239,12 +243,19 @@ waitlog verb=tickwarp end=done 120
 > cdevtest entities 17016 -60 16008 24 type=minecraft:stray nbt
 > cdevtest entities 17020 -60 16008 1
 > cdevtest entities 17028 -60 16008 1
+> cdevtest entities 17020 -60 16002 1 type=corpse:corpse
 waitlog verb=entities .*by_type= 20
 expect verb=entities type=frostbittenbackport:frostbitten uuid=\S+ x=17004\.5
 expect verb=entities type=minecraft:stray uuid=\S+ .*HandItems:\[\{\},\{\}\]
 expect verb=entities type=minecraft:stray uuid=\S+ .*ArmorItems:\[\{\},\{\},\{\},\{\}\]
 expect verb=entities type=corpse:corpse uuid=\S+ x=17020\.5
 expect verb=entities type=corpse:corpse uuid=\S+ x=17028\.5
+expect verb=entities type=corpse:corpse uuid=\S+ x=17020\.5 y=\S+ z=16002\.5
+expect verb=entities type=minecraft:stray uuid=\S+ .*HandItems:\[\{Count:1b,id:\W*minecraft:stone_sword.*\},\{Count:1b,id:\W*minecraft:shield
+expect verb=entities type=minecraft:stray uuid=\S+ .*ArmorItems:\[\{Count:1b,id:\W*minecraft:iron_boots.*id:\W*minecraft:iron_chestplate
+expect verb=entities type=minecraft:stray uuid=\S+ .*HandDropChances:\[2\.0f,2\.0f\]
+expect verb=entities type=minecraft:stray uuid=\S+ .*PersistenceRequired:1b
+expect verb=entities type=minecraft:stray uuid=\S+ .*creativecompat:risen_corpse\W*:1b
 look CMP-54: the risen stray stays bare after a restart or rejoin (owner, not driven here)
 > kill @e[x=17000,y=-62,z=16000,dx=32,dy=10,dz=16,type=!minecraft:player]
 > forceload remove 17000 16000 17031 16015

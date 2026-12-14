@@ -23,9 +23,10 @@
 ## CMP-55 | Risen stray with Supplementaries and Survivality: rising does not crash, the stray is bare, CreativeCompatBare saved and still set after a server restart
 @group A
 @commands Supplementaries and Survivality jars present (shell check); night; an empty stray-look frozen corpse summoned on stone (CMP-54's NBT); tickwarp 1300; entity read with NBT; `save-all flush`, `restart`; entity read with NBT again; grep both boot logs for a NullPointerException or SynchedEntityData.set (every boot logs an unrelated "Id called for" SynchedEntityData line)
-@pass a minecraft:stray stands at the corpse spot with empty hand and armor lists and `CreativeCompatBare:1b`; after the restart the stray is still there with `CreativeCompatBare:1b` and empty armor; no NullPointerException or `SynchedEntityData.set` / `.get` trace in either boot's log, no crash. LOOK (hand, user_checks.md CMP-55): on a client the stray is drawn without clothes, also after a rejoin
+@pass a minecraft:stray stands at the corpse spot with empty hand and armor lists, `CreativeCompatBare:1b` and (ruling R3, rewritten 2026-12-14, row temperature #114) `PersistenceRequired:1b`; after the restart the stray is still there (it never despawns) with `CreativeCompatBare:1b` and empty armor (no spawn clothes); no NullPointerException or `SynchedEntityData.set` / `.get` trace in either boot's log, no crash. LOOK (hand, user_checks.md CMP-55): on a client the stray is drawn without clothes, also after a rejoin
 @fails StrayBareMixin (key defined at the end of Stray's constructor), StrayBareSaveMixin (Mob addAdditionalSaveData / readAdditionalSaveData, tag CreativeCompatBare); a crash in SynchedEntityData.set = the key is not registered (Supplementaries' or Survivality's Stray mixin dropped the define); flag missing after the restart = the save mixin did not run
 @from CMP-55
+@reviewed 2026-12-14
 pace 1
 shell ls mods | grep -qi supplementaries && ls mods | grep -qi survivality
 > gamerule doDaylightCycle false
@@ -60,6 +61,7 @@ sleep 5
 waitlog verb=entities .*by_type= 20
 count verb=entities type=minecraft:stray uuid=\S+ .*CreativeCompatBare:1b >= 2
 count verb=entities type=minecraft:stray uuid=\S+ .*ArmorItems:\[\{\},\{\},\{\},\{\}\] >= 2
+count verb=entities type=minecraft:stray uuid=\S+ .*PersistenceRequired:1b >= 2
 shell ! grep -qE "SynchedEntityData\.(set|get)" logs/latest.log
 shell ! grep -qsE "SynchedEntityData\.(set|get)" logs/qrun_boot1.log
 look CMP-55: the client half (stray drawn without clothes on a client, also after a rejoin) is the hand check in user_checks.md CMP-55

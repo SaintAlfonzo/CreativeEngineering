@@ -39,8 +39,9 @@ import java.util.UUID;
  * the frost goes when the piece is taken. Frostbitten corpses wear nothing.</li>
  * <li>Every corpse carries a kit ({@link #kit}, CS-101, row {@code corpses #13}): poor vanilla food, torches, 1 to 5
  * wood, stone or copper tools (worn), logs and saplings of its biome, supercooled waterskins, and in the offhand a
- * copper or rarely iron shield (or the torches or food); a tool may be in the main hand. It rises only once all of
- * it is taken (Compat's CorpseDecayMixin waits for an empty corpse).</li>
+ * copper or rarely iron shield (or the torches or food); a tool may be in the main hand. It rises once only its worn
+ * armor and held items are left, wearing and holding those (Compat's FrozenCorpses.riseReady; ruling R3, row
+ * temperature #114).</li>
  * <li>Forge persistent data {@code creativeloot:corpse_loot} = {@code creativeloot:corpse/frozen}: Creative Loot rolls
  * the cold equipment loot, and at 65% 2 to 8 items of the igloo chest's main pool (CS-158, CS-192), into the
  * corpse's free slots when it is first opened.</li>

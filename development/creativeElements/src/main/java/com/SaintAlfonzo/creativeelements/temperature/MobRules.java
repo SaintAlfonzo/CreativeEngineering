@@ -426,7 +426,10 @@ public final class MobRules {
 	public static double acclimationCap(Profile pr, boolean villager, MobParams mp) {
 		if (pr.immune()) return 0;
 		return switch (pr.kind) {
-			case ANIMAL, WATER -> mp.animalAcclimation;
+			case ANIMAL -> mp.animalAcclimation;
+			// water mobs read their range's home value, not the biome (CS-74), so a spawn shift would only offset
+			// that home: a frozen-ocean cod read hot (row temperature #110)
+			case WATER -> 0;
 			case VILLAGER -> villager ? mp.villagerAcclimation : mp.raiderAcclimation;
 			default -> 0;
 		};
@@ -502,6 +505,23 @@ public final class MobRules {
 			}
 		}
 		return "leather";
+	}
+
+	/** Cold-side heads (ruling R2, row temperature #118): share of dressed heads that are an armor helmet. */
+	public static final double HEAD_HELMET_SHARE = 0.2;
+
+	/**
+	 * A cold-side head piece (ruling R2 of plan_scratch_fixes_1213.md, row temperature #118): an armor helmet, Cold
+	 * Sweat goat fur or "leather" (palette-dyed) half each, {@link #HEAD_HELMET_SHARE} of the time; else a hat or hood:
+	 * "set" (the biome set's head piece, {@link #BIOME_SET_SHARE} of the rest when the set has one) or a cold-pool hat
+	 * (covered snowy hood or snow fox hat when snowy, else fox hat or frontier cap). The other slots keep
+	 * {@link #coldPick}.
+	 */
+	public static String coldHead(String set, boolean setHead, double r1, double r2, double r3) {
+		if (r1 < HEAD_HELMET_SHARE) return r2 < 0.5 ? "cold_sweat:goat_fur_helmet" : "leather";
+		if (setHead && r2 < BIOME_SET_SHARE) return "set";
+		if ("snowy".equals(set)) return r3 < 0.5 ? "wardrobe:snowy_hood_covered_helmet" : "wardrobe:snow_fox_hat_helmet";
+		return r3 < 0.5 ? "wardrobe:fox_hat_helmet" : "alexsmobs:frontier_cap";
 	}
 
 	// ── zombie and skeleton clothes (row temperature #97) ──

@@ -260,9 +260,15 @@ Scratch run r1123cx (2026-11-23, [scratch_run_2026-11-23.md](testing/scratch_run
 Frozen corpses (2026-12-06, `biomes #21`): **CMP-53** look: summon or find frozen corpses of each look (CWG-16) ->
 a stray without clothes, frost on the legs only while boots are in it and on the upper arms only while a chestplate is
 (taking a piece out takes its frost), a Frostbitten with and without the frost layer, all lying; WTHIT and the name say
-"Frozen Corpse" (user_checks.md). **CMP-54** rising: take every item from a frozen corpse -> about 1 minute later a
-stray with no bow and no clothes (it stays bare after a rejoin) or a Frostbitten stands in its place; putting an item
-back first stops it; a frozen corpse never opened never despawns. **CMP-55** risen stray with Supplementaries and Survivality loaded (both mix Stray): rising never crashes the server (`corpses #10`), the stray is bare on a client, and stays bare after a server restart.
+"Frozen Corpse" (user_checks.md). **CMP-54** rising (rewritten 2026-12-14 for ruling R3, `temperature #114`): take
+every item from a frozen corpse but its worn armor and held items -> about 1 minute later a clothless stray (it stays
+bare after a rejoin) or a Frostbitten stands in its place, wearing and holding exactly what was left (an emptied
+corpse: nothing; no bow, no spawn clothes), every piece dropping on death (drop chance over 1) and never despawning
+(PersistenceRequired); an item left in the main inventory (not the held one), an additional item (Curios, elytra slot)
+or loot not yet rolled keeps it a corpse; putting an item back first stops it; a frozen corpse never opened never
+despawns. **CMP-55** risen stray with Supplementaries and Survivality loaded (both mix Stray): rising never crashes the
+server (`corpses #10`), the stray is bare on a client, and after a server restart it is still there (never despawns)
+and still bare.
 
 Box move and squid (2026-11-24, `creative-compat-publish #8`, `#9`): SQ-CMP-09s and CQ-CMP-09 superseded by SQ-CEN-09 and
 CQ-CEN-02 (the box is Creative Engineering's, [creative_engineering.md](creative_engineering.md) 4.2); squid and whales

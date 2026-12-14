@@ -411,6 +411,13 @@ public final class MobTemperature {
 			ItemStack st = ItemStack.EMPTY;
 			if (!cold && slot.equals("chest") && r.nextDouble() < MobRules.CHITON_CHANCE) {
 				st = wardrobe("chiton");
+			} else if (cold && slot.equals("head")) {
+				// ruling R2 (row temperature #118): an armor helmet on 20% of dressed heads, else a hat or hood
+				String pick = MobRules.coldHead(coldSetName, set != null && MobRules.setHas(set, slot),
+						r.nextDouble(), r.nextDouble(), r.nextDouble());
+				if (pick.equals("set")) st = wardrobe(set + "_" + MobRules.piece(slot));
+				else if (!pick.equals("leather")) st = item(pick);
+				if (st.isEmpty() && !pick.equals("set")) st = villagerDyed(mob, item("minecraft:leather_helmet"), slot);
 			} else if (set != null && MobRules.setHas(set, slot) && (!cold || r.nextDouble() < MobRules.BIOME_SET_SHARE)) {
 				st = wardrobe(set + "_" + MobRules.piece(slot));
 			} else if (cold) {
@@ -550,7 +557,9 @@ public final class MobTemperature {
 			// the wandering trader's acclimation keeps pulling toward comfortable (row temperature #94)
 			Acclimation.set(mob, MobRules.traderPull(Acclimation.get(mob), reading, mp.traderAcclimation, mp.traderPullStep, p));
 		}
-		double felt = MobRules.felt(reading, Acclimation.get(mob), warm, cool, mp, p);
+		// water mobs: no acclimation (row temperature #110), also for ones saved with a spawn shift before the fix
+		double shift = pr.kind() == Kind.WATER ? 0 : Acclimation.get(mob);
+		double felt = MobRules.felt(reading, shift, warm, cool, mp, p);
 		// warm bugs read their own point scale (CS-202); every other mob the plain level
 		TempScale.Level lv = pr.kind() == Kind.BUG && !pr.depthAcclimated() ? MobRules.bugLevel(pr, felt, p) : TempScale.levelOf(felt, p);
 		int size = mob instanceof Slime slime ? slime.getSize() : 0;

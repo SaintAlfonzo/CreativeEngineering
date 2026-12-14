@@ -56,7 +56,7 @@ public abstract class CorpseDecayMixin implements CorpseState {
 	private int creativecompat$stage = CorpseDecay.PLAYER;
 	@Unique
 	private boolean creativecompat$checked;
-	/** Frozen corpses: game time it was found empty (its loot already rolled), -1 while it holds items. */
+	/** Frozen corpses: game time it was found ready to rise (FrozenCorpses.riseReady), -1 while it is not. */
 	@Unique
 	private long creativecompat$frozenEmptiedAt = -1L;
 
@@ -157,8 +157,9 @@ public abstract class CorpseDecayMixin implements CorpseState {
 	}
 
 	/**
-	 * Frozen corpses (snow drifts, biomes #21; plan_cold_sweat.md 2.8, FC-1): once a second, a corpse found empty with
-	 * its loot already rolled rises as a stray or a Frostbitten after {@code [corpses] frozenRiseTime} ticks
+	 * Frozen corpses (snow drifts, biomes #21; plan_cold_sweat.md 2.8, FC-1): once a second, a corpse looted down to its
+	 * worn armor and held items with its loot already rolled ({@link FrozenCorpses#riseReady}; ruling R3, row
+	 * temperature #114) rises as a stray or a Frostbitten wearing them after {@code [corpses] frozenRiseTime} ticks
 	 * ({@link FrozenCorpses#rise}); putting an item back resets the wait. Independent of {@code [corpses] enabled}.
 	 */
 	@Inject(method = "m_8119_", at = @At("TAIL"), remap = false)
@@ -166,7 +167,7 @@ public abstract class CorpseDecayMixin implements CorpseState {
 		CorpseEntity corpse = creativecompat$self();
 		if (corpse.level.isClientSide || corpse.isRemoved() || !creativecompat$frozen()) return;
 		if ((corpse.tickCount + corpse.getId()) % 20 != 0) return;
-		if (!corpse.isEmpty() || FrozenCorpses.pendingLoot(corpse)) {
+		if (!FrozenCorpses.riseReady(corpse)) {
 			creativecompat$frozenEmptiedAt = -1L;
 			return;
 		}
