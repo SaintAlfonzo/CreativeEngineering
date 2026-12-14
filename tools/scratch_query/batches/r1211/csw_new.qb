@@ -170,10 +170,10 @@ waitlog \[cdevreload\] elements: 30
 > forceload remove 18592 17000 18607 17015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-65 | Sleep when chilly: a chilly body sleeps; a cold body is refused
+## CSW-65 | Sleep by body band (CS-123): freezing is refused; cold and chilly sleep
 @group A
-@commands temperate list X=35, mid summer midnight: bot c65 under the sky (35 - 15 time = 20.0 cold) until the body is cold; `cdevtest sleep` in a bed under a stone roof; then the bot under the roof (35.0 chilly), body back to chilly; sleep again
-@pass first `sleeping=false refused=OTHER_PROBLEM` with Body cold; second `sleeping=true refused=no` with Body chilly (Cold Sweat's own check is off in world.toml, so chilly no longer refuses). LOOK: the refusal text is the pack's ("too cold to sleep"), not Cold Sweat's: client chat, not in the server log
+@commands temperate summer X=17.5, mid summer midnight: bot c65 under the sky (17.5 - 15 time = about 2.5, freezing) until the body is freezing; `cdevtest sleep` in a bed under a stone roof; the bot under the roof (17.5, cold), sleep again; wake; summer X=35 (roof 35.0 chilly), body to chilly, sleep a third time
+@pass (2026-12-14 rewrite for CS-123: r1213b5 slept at Body 19.8 cold, the documented result) first `sleeping=false refused=OTHER_PROBLEM` with Body freezing (below 10); second `sleeping=true refused=no` with Body cold; third `sleeping=true refused=no` with Body chilly. LOOK: the refusal text is the pack's ("too cold to sleep"), not Cold Sweat's: client chat, not in the server log
 @fails config/coldsweat/world.toml [Misc] sleep check (CS-123, configs_edited copy), TempEffects.onSleep / EffectRules.noSleep; refused=NOT_POSSIBLE_NOW = not night; OBSTRUCTED / TOO_FAR_AWAY = bed placement (batch)
 @from CSW-65
 @reviewed 2026-12-14
@@ -185,7 +185,8 @@ pace 0.5
 > weather clear
 > season set MID_SUMMER
 > time set midnight
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 35.0, 35.0, 35.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+# 2026-12-14 CS-123: summer 17.5 first (freezing under the sky, cold under the roof, as CSW-11), then 35 (chilly under the roof)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 17.5, 17.5, 17.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 18082 62 17002 18092 62 17012 minecraft:stone
@@ -198,21 +199,34 @@ waitlog \[cdevreload\] elements: 30
 sleep 4
 > clear c65
 > effect clear c65
-> cdevtest tickwarp 800
-waitlog verb=tickwarp end=done ticks=800 300
+> cdevtest tickwarp 1400
+waitlog verb=tickwarp end=done ticks=1400 400
 > execute as c65 run elementstemp
 waitlog Body \S+ \w+ \| 30
 # 2026-12-14 r1213b2 refused TOO_FAR_AWAY from x 18084.5 (3.5 from the bed foot): step to 18086.5, 2 blocks west of the
-# foot at feet level, only after the cold read (the body does not move in the half second before the sleep)
+# foot at feet level, only after the freezing read (the body does not move in the half second before the sleep)
 > tp c65 18086.5 63 17007.5
 > cdevtest sleep c65 18088 63 17007
 > tp c65 18087.5 63 17008.5
-> cdevtest tickwarp 600
-waitlog verb=tickwarp end=done ticks=600 300
+> cdevtest tickwarp 800
+waitlog verb=tickwarp end=done ticks=800 300
 > execute as c65 run elementstemp
 > cdevtest sleep c65 18088 63 17007
-expect Body (1\d|2[0-4])\.\d cold \|
+sleep 1
+> cdevtest wake c65
+> time set midnight
+> tp c65 18087.5 63 17008.5
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 35.0, 35.0, 35.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tickwarp 800
+waitlog verb=tickwarp end=done ticks=800 300
+> execute as c65 run elementstemp
+> cdevtest sleep c65 18088 63 17007
+expect Body -?\d\.\d freezing \|
 expect verb=sleep type=minecraft:player \S+ sleeping=false refused=OTHER_PROBLEM
+expect Body (1\d|2[0-4])\.\d cold \|
+expect verb=sleep type=minecraft:player \S+ sleeping=true refused=no
 expect Body (2[5-9]|3\d)\.\d chilly \|
 expect verb=sleep type=minecraft:player \S+ sleeping=true refused=no
 > cdevtest wake c65

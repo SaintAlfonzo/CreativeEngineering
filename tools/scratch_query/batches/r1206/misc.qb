@@ -35,7 +35,7 @@ look server-stability #5: time from the dumpall line to the TL13 say line (the c
 ## SQ-PF-43 | Swap scan leaves unrolled loot alone: /ccswap items keeps a chest's and a chest minecart's LootTable
 @family server/perf
 @group A
-@commands a chest and a chest minecart with a LootTable and no items, plus a plain chest with a stone stack; `/ccswap items`; read LootTable after
+@commands a chest and a chest minecart (Lootr turns it into lootr:lootr_minecart) with a LootTable and no items, plus a plain chest with a stone stack; `/ccswap items`; read LootTable after
 @pass both LootTable tags still there after the scan; the plain chest keeps its stone (scan ran: `[swaps] /ccswap items:` line)
 @fails ItemMerges.blockEntity / entity LootTableHolder skip (performance-and-server #19); a missing LootTable = unpacked by getItem
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ItemMerges.java
@@ -47,26 +47,20 @@ sleep 2
 > setblock 13802 -60 13002 minecraft:chest{LootTable:"minecraft:chests/simple_dungeon",LootTableSeed:7L}
 > setblock 13804 -60 13002 minecraft:chest{Items:[{Slot:0b,id:"minecraft:stone",Count:5b}]}
 > summon minecraft:chest_minecart 13806.5 -60 13002.5 {Tags:["pf43m"],LootTable:"minecraft:chests/abandoned_mineshaft",LootTableSeed:7L}
-# 2026-12-14 probe (diagnostic only, verdict unchanged): every entity at the cart right after the summon, then its Tags every 0.2 s for 2 s (the cart went missing before the scan in r1213b2)
-pace 0
-> cdevtest entities 13806 -60 13002 4
-repeat 10
-> data get entity @e[type=minecraft:chest_minecart,limit=1,sort=nearest] Tags
-sleep 0.2
-end
-pace 2
+# 2026-12-14 r1213b5 probe: Lootr replaces the summoned cart with lootr:lootr_minecart at once and the Tags are not
+# carried over, so the reads select the Lootr cart by type at the summon spot (the cart players meet in this pack)
 sleep 1
 # r1206: read the cart before the scan too (r1206n: gone after the scan, cause unknown)
-> data get entity @e[tag=pf43m,limit=1] LootTable
+> data get entity @e[type=lootr:lootr_minecart,x=13806.5,y=-60,z=13002.5,distance=..3,limit=1] LootTable
 > ccswap items
 waitlog \[swaps\] /ccswap items: 60
 > data get block 13802 -60 13002 LootTable
-> data get entity @e[tag=pf43m,limit=1] LootTable
+> data get entity @e[type=lootr:lootr_minecart,x=13806.5,y=-60,z=13002.5,distance=..3,limit=1] LootTable
 > data get block 13804 -60 13002 Items
 expect has the following block data: "minecraft:chests/simple_dungeon"
 count has the following entity data: "minecraft:chests/abandoned_mineshaft" == 2
 expect has the following block data: \[\{Slot: 0b, id: "minecraft:stone", Count: 5b\}\]
-> kill @e[tag=pf43m]
+> kill @e[type=lootr:lootr_minecart,x=13806.5,y=-60,z=13002.5,distance=..3]
 > fill 13801 -60 13001 13810 -58 13010 minecraft:air
 > forceload remove 13800 13000 13815 13015
 reject (Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Found no elements matching)
