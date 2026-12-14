@@ -120,6 +120,10 @@ public class CreativeCommon
 		// feature_writeup/trade_sync.md).
 		com.SaintAlfonzo.creativecommon.trader.TradeSync.register();
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.trader.TradeSync.class);
+		// Pack version handshake: an older client is disconnected with an update screen (packversion/;
+		// plan_update_pipeline.md R9)
+		com.SaintAlfonzo.creativecommon.packversion.PackVersion.register();
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.packversion.PackVersion.class);
 		// Gear-held effects marked for the client (armor and tool scripts -> effect/GearEffectMarks), so the inventory
 		// effect list puts them in its permanent column (plan_diet_books_r2.md B2, mixin.EffectColumnsMixin).
 		com.SaintAlfonzo.creativecommon.effect.GearEffectMarks.register();

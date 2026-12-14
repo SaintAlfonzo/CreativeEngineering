@@ -916,6 +916,20 @@ def check_changelog(pre, files, version, deployed, stage_dir):
 	print(f'changelog: kubejs/{target} from unreleased.md ({n} bullets)')
 
 
+# Pack version file (plan_update_pipeline.md R9): the version being staged, read by Creative Common on both sides
+# (packversion/PackVersion.FILE) for the join handshake. Under kubejs/ so it ships to the server and the clients and
+# a CurseForge override install places it; never in the tree (the dev instance has none, so it never compares).
+PACK_VERSION_FILE = 'pack_version.txt'
+
+
+def stage_pack_version(files, version, stage_dir):
+	out = os.path.join(stage_dir, PACK_VERSION_FILE)
+	with open(out, 'w', encoding='utf8') as f:
+		f.write(version + '\n')
+	files['kubejs'][PACK_VERSION_FILE] = out
+	print(f'pack version: kubejs/{PACK_VERSION_FILE} = {version}')
+
+
 def freeze_changelog(version):
 	"""--snapshot: the changelog text that shipped with `version` becomes the tree's <version>.md, and
     unreleased.md starts over (title line only) when it still holds exactly what shipped."""
@@ -1866,6 +1880,7 @@ def main():
 	stage_dir = tempfile.mkdtemp(prefix='ce-changelog-')
 	atexit.register(shutil.rmtree, stage_dir, True)
 	check_changelog(pre, files, version, deployed, stage_dir)
+	stage_pack_version(files, version, stage_dir)
 	check_all_gate(pre, args)
 	if version in deployed_versions(deployed):
 		pre.error(f'{version} is already deployed (DEPLOYED.json): rebuilding it would change the snapshot the '
