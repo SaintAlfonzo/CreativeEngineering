@@ -20,6 +20,8 @@ public final class TempClientConfig {
 	/** Visible body cues on players and mobs (row temperature #96, CS-182). */
 	public static final ForgeConfigSpec.BooleanValue BODY_CUES;
 	public static final ForgeConfigSpec.IntValue BODY_CUE_RANGE;
+	/** The heart badge on the freezing and burning effect icons (CS-218, row temperature #26); read live. */
+	public static final ForgeConfigSpec.BooleanValue EFFECT_ICON_BADGES;
 
 	/** The widget's units: Celsius, Fahrenheit, Kelvin or the pack's own 0 to 100 value. */
 	public enum GaugeUnit {
@@ -57,6 +59,8 @@ public final class TempClientConfig {
 				"at warm and hotter, breath puffs at chilly and colder (row temperature #96). Also follows the Particles video setting.")
 				.define("bodyCues", true);
 		BODY_CUE_RANGE = b.comment("How far away, in blocks, those signs show.").defineInRange("bodyCueRange", 24, 4, 64);
+		EFFECT_ICON_BADGES = b.comment("Show the freezing and burning heart badge on effect icons (JEI effect pages).")
+				.define("effectIconBadges", true);
 		b.pop();
 		SPEC = b.build();
 	}

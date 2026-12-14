@@ -104,6 +104,7 @@
     "PassFovMixin",
     "BlockRunnerFovMixin",
     "FrozenHeartsMixin",
+    "MobEffectBadgeMixin",
     "SoulFireOverlayMixin"
   ],
   "server": []

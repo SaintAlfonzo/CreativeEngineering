@@ -34,25 +34,7 @@ section 11.20.
 
 ## Open (orchestration 2026-12-13, lane A tenth agent; nothing changed)
 
-- Open item CS-218, effect icon variants (`temperature #26`, plan 11.20): the variants asked (freezing and burning at 18
-  px without the heart badge, and with the badge scaled on its own then combined) need a badge-free icon and a
-  separate badge. The repo holds neither: `cold_sweat/final/level_freezing.png` and `level_burning.png` have the badge
-  drawn in (built 2026-12-05 in a scratchpad that was not kept), and the preview sheets (`extreme_overlays.png`
-  "current", `levels_picked.png`) are scaled previews, not sources. Options: a) rebuild both pieces from the 2026-12-05
-  recipe in the `sources.csv` rows (vanilla round frame `scale_tex.py --crop 52,128,26,26`, `palette_swap.py` with the
-  lapis lazuli and red nether bricks palettes, the snowflake or flame by `combine_tex.py`, outline as recorded; the
-  badge from vanilla `gui/icons.png`'s frozen heart, for burning palette swapped with the lava still frame), check the
-  rebuilt badged icon matches `final/` pixel for pixel, then make the variants; b) the owner supplies the badge-free
-  icons and badges; c) keep the shipped icons, no variants. Safe default: c) (nothing changed).
-  Update 2026-12-13 (owner: "rebuild the base from the recorded recipe"): option a) done. Both badged icons rebuilt
-  with `palette_swap.py`, `scale_tex.py` and `combine_tex.py` only are pixel-identical to `final/` (0 pixels differ,
-  raw RGBA). The full chains (the elided arguments, the 1 px outlines made from four shifted silhouettes) are in the
-  `sources.csv` rows of `cold_sweat/effect_icon_variants/` and the notes of the two `final/` rows. Variants for the
-  pick, sheet [effect_icons_variants.png](cold_sweat/effect_icons_variants.png) (shipped 18 px, a, b per icon):
-  a) badge-free base `--down 7 --canvas 18 --anchor center` (the shipped icons' command); b) the same base with the
-  heart badge at its native vanilla 9 px, top left (`--canvas 18 --anchor topleft`, then `combine_tex.py`). No jar asset
-  changed. Still open: the owner picks shipped, a or b for freezing and burning; a pick of a or b copies the 18 px file
-  over `creativeelements/textures/mob_effect/<level>.png` with a copy row.
+CS-218 answered 2026-12-13: ruling in plan section 11.20.
 
 - Open item CS-217, burning slows (`temperature #103`, CS-212; plan 11.19): the burning level effect does slow, through
   the hot side's attribute, not the vanilla Slowness effect. Burning (`EffectRules` features from warm, hot and
