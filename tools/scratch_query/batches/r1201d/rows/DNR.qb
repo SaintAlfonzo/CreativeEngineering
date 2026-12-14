@@ -170,30 +170,34 @@ look the chest items line may hold salmon or ancient fish eggs over the 20 rolls
 
 ## SQ-DNR-E-02
 @phase worldgen
-@group A
+@group B
 @commands `/loot spawn ~ ~ ~ loot endersdelight:blocks/chorus_crate`; break `chorus_flame_block` age 2 and a fruiting `voidpepper_block`; `/locate structure endersdelight:end_house` in the End
 @pass Crate drops itself; plants drop as in EDL-01 / EDL-02; the End House is located and placed
 @fails Compare `EndersTranslator.DATA` with `/datapack list` (`enders_upstream_data`)
-@reviewed 2026-11-26
+@reviewed 2026-12-14
 @absent endersdelight:end_house (structure id: in the Ender's 1.1.4 donor jar data/endersdelight/worldgen/structure/end_house.json and kubejs/exported/worldgen/structuregen.json, not in the registry dump)
+# 2026-12-14 (orchestrator 2026-12-13b): moved from group A (superflat, generate-structures=false: no End structure can exist) to group B; r1213b3 end_probe.qb on group B found end_city at -2032 864 and end_house at -2000 944 from -1200 64 0
+# the loot and plant half runs at y 200 (group B is a normal world: y -60 is underground)
 > forceload add 2592 2592 2616 2616
-> loot spawn 2600 -58 2600 loot endersdelight:blocks/chorus_crate
-> cdevtest place 2602 -60 2600 endersdelight:chorus_flame_block[age=2] flags=18
-> cdevtest loot 2602 -60 2600 rolls=1
+> loot spawn 2600 200 2600 loot endersdelight:blocks/chorus_crate
+> cdevtest place 2602 200 2600 endersdelight:chorus_flame_block[age=2] flags=18
+> cdevtest loot 2602 200 2600 rolls=1
 # judge-9 (2026-11-21): from (0, 0) the search hit searchTimeoutSeconds 120 (2712 of 7301 candidates); the End House stands only in
 # end_highlands / end_midlands, so the search starts out there
-> execute in minecraft:the_end run forceload add 1200 0 1263 63
-> execute in minecraft:the_end positioned 1200 64 0 run locate structure endersdelight:end_house
-waitlog (nearest endersdelight:end_house|Could not find) 300
+> execute in minecraft:the_end positioned -1200 64 0 run locate structure endersdelight:end_house
+waitlog (nearest endersdelight:end_house|Could not find|end_house.*timed out) 600
+capture EH nearest endersdelight:end_house is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 expect Dropped [1-9]
 expect verb=loot state="?endersdelight:chorus_flame_block\[age=2\]"? .*drops=\S+
 expect nearest endersdelight:end_house
-# 2026-11-26 (r1126q writer-5): placed half, so the row does not rest on the locate alone (r1120nv: not found after 120 s timeout from the old start point)
+# 2026-11-26 (r1126q writer-5): placed half, so the row does not rest on the locate alone; 2026-12-14: placed at the located house (island ground)
+> execute in minecraft:the_end run forceload add {EH1-16} {EH3-16} {EH1+16} {EH3+16}
 sleep 5
-> execute in minecraft:the_end run place structure endersdelight:end_house 1216 70 16
+> execute in minecraft:the_end run place structure endersdelight:end_house {EH1} 70 {EH3}
 waitlog (Generated structure|Failed to place structure) 60
 expect Generated structure .*end_house
-> execute in minecraft:the_end run forceload remove 1200 0 1263 63
+> execute in minecraft:the_end run forceload remove {EH1-16} {EH3-16} {EH1+16} {EH3+16}
+> forceload remove 2592 2592 2616 2616
 reject (\[cdevtest\] .*done=0|verb=pbot\.\S+ .*error=|Unknown item|No player was found)
 look the chorus flame drops as in EDL-01; the fruiting voidpepper_block half (its fruiting state name) is EDL-02's
 
