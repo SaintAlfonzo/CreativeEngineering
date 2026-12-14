@@ -65,16 +65,17 @@ Rates are TBD unless a number is given. Members are last.
 | wooden | yes | pull | +0.5 level starting at the cold edge of chilly, -0.5 starting at the hot edge of warm (full set) | stops at comfortable |  | IA wooden, wardrobe broken barrel |
 | cardboard | yes | none | none | none | tooltip says it has no temperature effect | dustrial cardboard |
 | slime | yes | flat | +1 level from mid-cold; +1 at mid-comfortable easing in 5 steps to +2 at the hot edge of warm, +2 beyond (full set) | up to the edge of hot, never burning |  | IA slime, create sticky boots |
-| clothes_chilly | yes | flat | +1.5 levels (full set) | up to the hot edge of warm |  | leather (vanilla, creategoggles, top hat), IA robe, IA divine, other temperate clothing |
-| clothing_cold | yes | flat | +2.5 levels (full set) | up to the burning edge of hot (never burning from clothes alone) |  | wardrobe snowy, snowy hood, taiga, wool vest, Cold Sweat goat fur set, AM froststalker, moose, snow fox hat, AM frontier cap (raccoon) |
-| clothing_warm | yes | flat | cools 1.5 levels (full set) | down to the cold edge of chilly | cools in any place, more the hotter it is | wardrobe desert, jungle, savanna, AM sombrero, kimono, roadrunner, flying fish, AM emu leggings, Cold Sweat hoglin set |
+| leather (CS-188) | yes | pull | 1 level toward comfortable from below and above (full set) | stops at comfortable |  | leather (vanilla, creategoggles, top hat, backtank), Vinery apron, leggings and boots (CS-129), chef's hats (CS-167), Wardrobe leather, brewing and fishing aprons |
+| warm_chilly (was clothes_chilly, `temperature #106`) | yes | flat | +1.5 levels (full set) | up to the hot edge of warm |  | IA robe, IA divine, IE earmuffs, other temperate clothing |
+| warm_cold (was clothing_cold) | yes | flat | +2.5 levels (full set) | up to the burning edge of hot (never burning from clothes alone) |  | wardrobe snowy, snowy hood, taiga, wool vest, Cold Sweat goat fur set, AM froststalker, moose, snow fox hat, AM frontier cap (raccoon) |
+| cool (was clothing_warm) | yes | flat | cools 1.5 levels (full set) | down to the cold edge of chilly | cools in any place, more the hotter it is | wardrobe desert, jungle, savanna, AM sombrero, kimono, roadrunner, flying fish, AM emu leggings, Cold Sweat hoglin set |
 | shell | yes | flat | -0.5 level (full set) | none | slightly cool | vanilla turtle, creategoggles turtle, shulker shell, AM centipede, crocodile, rocky roller, spiked turtle shell |
 | hats | yes | none | none | none | tooltip says it has no temperature effect (like cardboard), unless the hat has a cold or warm theme (then clothing_cold or clothing_warm) | wardrobe hats, AM fedora, novelty hat, conductor caps, propeller hat, canned beanie, floralench flowers |
 | elytra | yes | none | none | none | tooltip says it has no temperature effect, like cardboard | vanilla elytra, AM tarantula hawk elytra, custom elytra |
 | insulation: sewn | no | flat per point | per point by ingredient (cold or heat); item values are TBD | sum capped by slots; 2.0 levels | Cold Sweat sewing table; slots head 4, chest 6, legs 5, feet 4; points per ingredient below; second armor layer, applied after the outer armor | leather 1 cold and 1 heat, chameleon molt 2 adaptive, hoglin hide 2 heat, goat fur 2 cold, any wool 1.5 cold, rabbit hide 1.5 heat |
 | insulation: sets | yes | flat per point | 0.04 levels per point | 2.0 levels | second armor layer, applied after the outer armor (see section 2b) | hoglin set (heat, 10/14/12/10), chameleon set (adaptive), goat fur set (cold, 10/14/12/10) |
 | insulation: carried | no | TBD | TBD | TBD | Cold Sweat curio list is empty by default; Create backtanks and diving gear are armor-side | curios (Botania ice pendant today only freezes less), insulated minecart |
-| Warmth and Frigidness | no | flat, capped | 2.5 levels | warm for Warmth, chilly for Frigidness | applied after armor and insulation, with other effects and foods | effects from foods, Hearth and Icebox (TBD) |
+| Warmth and Frigidness (Warmed and Chilled II since `temperature #102`) | no | flat, capped | 2.5 levels | warm for Warmth, chilly for Frigidness | applied after armor and insulation, with other effects and foods | effects from foods, Hearth and Icebox (TBD) |
 
 ## 3b. Sewing as it works now
 
@@ -103,7 +104,11 @@ Rates are TBD unless a number is given. Members are last.
   leaves both components, no losses. No new slot, so no new texture (owner, 2026-12-08).
 - Built 2026-12-11 (rows `temperature #55`, `#56`; defaults CS-132 to CS-134): the kinds below are the config list
   `[temperature.clothing] insulationKinds` in creativeelements-common.toml; Cold Sweat's table block opens the pack's
-  menu on its own background.
+  menu on its own background. Since 2026-12-13 (CS-133) the items of each kind are the item tag `creativeelements:insulation/<kind>`
+  (`temperature_tags.js`, dict keys `i.t_insulation_<kind>`); the config line keeps side, set bonus, own-material armor
+  and the return item.
+- Ratio rule (CS-188, plan 11.14): warm and cool clothing are at least 1.5 times leather's pull from one side: leather
+  1.0, warm_chilly 1.5, warm_cold 2.5, cool 1.5 levels for a full set.
 
 ### 3d. Insulation kinds, current and proposed
 
@@ -185,6 +190,9 @@ Every armor, insulation item and food with an effect gets a line. Exact form (de
 `[+x deg]`, `[-x deg]`, `[-x deg while warmer than y deg]`, `[x deg toward y deg]`. Simple form:
 `[lowers body temp]`, `[raises body temp]`, `[keeps body temp comfortable]`. A server option picks the form
 (`tooltipStyle` = `exact` or `simple`, name TBD). Cardboard, elytra and hats with no theme show a line saying they have no temperature effect.
+Since 2026-12-13 (CS-135, `temperature #57`): a Felsic piece reads `[25% less cold below <chilly's cold edge>]` (per
+piece); an insulated piece reads "Insulated with X" with its effect on an indented line under it; leather reads its
+pull `[x toward <comfortable's middle>]`.
 
 ## 6. Open
 

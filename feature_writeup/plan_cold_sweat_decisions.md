@@ -12,19 +12,24 @@ plan section 11. CS-121 answered 2026-12-11 (plan 11.4). CS-120 answered 2026-12
 
 Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
 
-No open items before CS-188 (2026-12-13): CS-154 to CS-156 and CS-183 to CS-187 were answered by default and are rulings in plan section 11.11. This file stays for
+No open items before CS-194 (2026-12-13): CS-154 to CS-156 and CS-183 to CS-187 were answered by default and are rulings in plan section 11.11. This file stays for
 questions from testing and fixes.
 
-## Open (orchestration 2026-12-13, lane A; built with the safe default)
+## Open (orchestration 2026-12-13, lane A second agent; built with the safe default)
 
-- **CS-188 Wardrobe aprons** (`temperature #50`): the untagged-armor warning of logs/latest.log lists
-  `wardrobe:leather_apron`, `wardrobe:brewing_apron`, `wardrobe:fishing_apron`, which CS-167 did not name. Built
-  default: chilly-weather clothing like the Vinery apron (`kubejs/data/creativeelements/kubejs/tags/temperature_tags.js`).
-  Options: a) as built; b) no effect (hats family); c) cool clothing.
-- **CS-189 Shipped HUD art with open license rows** (`temperature #26`): the owner's 2026-12-13 ruling put the confirmed
-  set in the jar, but `feature_writeup/texture_sources/sources.csv` still marks four sources `confirm`: the chilly frame
-  palette (Quark permafrost, CC BY-NC-SA), the comfortable and warm sun (Buzzier Bees) and the globe mark
-  (Supplementaries, All Rights Reserved). Built default: shipped as ruled, rows kept at `confirm`. Options: a) as
-  built; b) the agent asks the authors; c) swap the globe for a vanilla-sourced mark before any public release.
+CS-188 and CS-189 answered 2026-12-13: rulings in plan section 11.14.
+
+- Open item CS-194, leather as its own family (`temperature #106`, CS-188): the ruling calls leather a neutral pull, but leather
+  armor was chilly-weather clothing (+1.5 warmer, up to warm's hot edge). Built reading: leather (armor, Vinery
+  apron set, chef's hats, Wardrobe aprons) pulls 1.0 level toward comfortable's middle from either side, so it now
+  also cools in heat; IA robes, IA divine and IE earmuffs stay warm clothing for chilly weather (1.5). Options:
+  a) as built; b) leather stays chilly-weather clothing (+1.5) with the aprons in it, and cool clothing goes 1.5 ->
+  2.25 to reach 1.5x; c) other numbers.
+- Open item CS-195, Warmed and Chilled merge and soul sprout (`temperature #102`, CS-137): built reading: the Hearth, Boiler and
+  Icebox give Warmed or Chilled II (Cold Sweat's Warmth and Frigidness are refused on players) with Warmth's old
+  effect (2.5 levels on the target, never past warm or chilly); a meal gives level I (1 level, never past
+  comfortable), which waits under a Hearth's II. The soul sprout gives no Chilled: eating one moves the body at once
+  20 Cold Sweat units (its old size) toward warm's middle from either side, never past it. Options: a) as built;
+  b) one strength for every source; c) the soul sprout as a timed pull (a minute) in place of the instant one.
 
 CS-190 to CS-193 (lane E defaults) answered 2026-12-13: rulings in plan section 11.13.

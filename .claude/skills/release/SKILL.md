@@ -27,6 +27,11 @@ release); **Distant Horizons settings are player config**, never pushed after 1.
      distribution (each item names its ruling; its sources.csv row stays at status confirm):
      - Design n' Decor 2.2b art and models in `kubejs/assets/design_decor/` (art ARR; kept, owner 2026-12-13,
        plan_creative_oxidation.md D7 ruling, `mod-integration #172`).
+     - Temperature HUD art in Creative Elements (`textures/gui/temperature/`: `level_chilly`, `level_comfortable`,
+       `level_warm`, `mark_globe`; plan_cold_sweat.md 11.14 CS-189 ruling, `temperature #26`): the chilly frame palette
+       (Quark permafrost, CC BY-NC-SA), the comfortable and warm sun (Buzzier Bees) and the globe mark (Supplementaries,
+       All Rights Reserved). The globe is swapped for a vanilla-sourced mark or its permission checked before any
+       distribution.
    - No open TODO row says "Blocks the next release" (`python3 tools/todo.py find "Blocks the next release" --open`);
      report any to the owner before staging.
 2b. **Clean-up pass** (plan_process_overhaul.md P3.6, D10), before staging. Run the fixers, then the report:

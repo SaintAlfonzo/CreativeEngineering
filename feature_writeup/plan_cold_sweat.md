@@ -1330,16 +1330,16 @@ Found judging the r1212s shots ([armor_after](../test_captures/judgement/qrun_ro
 
 The owner left every item at its default in the decisions prompt, so each is a ruling as proposed or built:
 
-- **CS-154** ice cave bands stay a first-step feature of the ice caves biome (`frostbittenbackport:ice_cave_bands`).
-- **CS-155** ice caves stay a runtime extension of the overworld's multi-noise source (jar default on, pack config off).
-- **CS-156** drift fixes stay as built (each shape rolls on its own, +1 block cap, layer jitter 1 or 2).
-- **CS-183** the lowered soul fire overlay is made with `textureswapper/palette_swap.py` from the lowered fire, with the
+- Ruling CS-154: ice cave bands stay a first-step feature of the ice caves biome (`frostbittenbackport:ice_cave_bands`).
+- Ruling CS-155: ice caves stay a runtime extension of the overworld's multi-noise source (jar default on, pack config off).
+- Ruling CS-156: drift fixes stay as built (each shape rolls on its own, +1 block cap, layer jitter 1 or 2).
+- Ruling CS-183: the lowered soul fire overlay is made with `textureswapper/palette_swap.py` from the lowered fire, with the
   palette of the vanilla soul fire sprite.
-- **CS-184** the Power Grid portable battery is only flagged on `mod-integration #46`; no change to it now.
-- **CS-185, CS-186** the agent lists the bug mobs (mob kind tables and the
+- Ruling CS-184: the Power Grid portable battery is only flagged on `mod-integration #46`; no change to it now.
+- Ruling CS-185, CS-186: the agent lists the bug mobs (mob kind tables and the
   [28-mob audit](cold_sweat/no_spawn_mob_audit.csv)) and the desert or heat hats and hoods for the owner's review
   before the changes are built.
-- **CS-187** the clothing loot difficulty multiplier is fixed in code (peaceful x1.5, easy x1, normal x0.75, hard x0.5).
+- Ruling CS-187: the clothing loot difficulty multiplier is fixed in code (peaceful x1.5, easy x1, normal x0.75, hard x0.5).
 
 ### 11.12 Scope rulings (owner, 2026-12-13)
 
@@ -1352,12 +1352,12 @@ The owner left every item at its default in the decisions prompt, so each is a r
   stays pinned. Every other open rework row is built.
 - **`temperature #74` dripping overlay:** `textureswapper/palette_swap.py` on the existing wet-droplet overlay, palette
   taken from each sticky fluid's own still texture; one overlay per fluid, each with its own `sources.csv` row.
-- **CS-185 ruling (`temperature #103`, owner, 2026-12-13):** warm bugs are `cockroach`, `fly`, `minecraft:spider`,
+- Ruling CS-185 (`temperature #103`, owner, 2026-12-13): warm bugs are `cockroach`, `fly`, `minecraft:spider`,
   `plantain_spider`, `leafcutter_ant`, `minecraft:bee`, `minecraft:cave_spider`, `minecraft:silverfish` and
   `supplementaries:firefly`; `tarantula_hawk` stays warm; the cave centipede (head, body, tail) is exempt. The firefly is
   pinned for investigation (row `temperature #116`). List with rulings:
   [bug_mob_list.csv](cold_sweat/bug_mob_list.csv). Build owed.
-- **CS-186 ruling (`temperature #79`, owner, 2026-12-13):** `simplehats:explorerhat`, `fez`, `fishing_hat`, `bandana`,
+- Ruling CS-186 (`temperature #79`, owner, 2026-12-13): `simplehats:explorerhat`, `fez`, `fishing_hat`, `bandana`,
   `bandanargb` act like leather. The sun hat family (cool clothing, heat only) gains `wardrobe:farmers_hat_helmet`,
   `simplehats:farmerbrim`, `hearthandharvest:farmers_hat`, `simplehats:sombrero`, `cowboy`, `cowboyrgb` and `palmtree`.
   Every other row of [heat_hats_list.csv](cold_sweat/heat_hats_list.csv) is unchanged. Build owed.
@@ -1375,6 +1375,22 @@ The owner left every item at its default in the decisions prompt, so each is a r
   pool only (vanilla's first pool), not the whole table.
 - Ruling CS-193 (`loot-tables #6`): as built: the difficulty multiplier applies to the clothing pools of cold and hot
   structure chests; the frozen corpse's cold equipment roll stays unscaled.
+
+### 11.14 Lane A defaults: CS-188, CS-189 (owner, 2026-12-13)
+
+- Ruling CS-188 (`temperature #50`, `#106`): Wardrobe's leather, brewing and fishing aprons act like leather (a neutral
+  pull), not as chilly-weather clothing. Warm and cool clothing must be about 1.5 times as strong at their own side as
+  leather's pull from one side (equal would make them pointless, as leather pulls both ways); reached by raising them
+  or slightly lowering leather, whichever has the least knock-on. Built: leather is its own family
+  (`creativeelements:clothing/leather`, `[temperature.clothing] leather`), 1.5 -> 1.0 levels toward comfortable's
+  middle from either side (it was +1.5 warmer, up to warm's hot edge, as chilly-weather clothing); warm clothing stays
+  1.5 (chilly weather) and 2.5 (cold weather), cool clothing 1.5, so the ratios are 1.5, 2.5 and 1.5 (were 1.0, 1.67
+  and 1.0 against leather's 1.5). Members: leather armor, the Vinery apron, leggings and boots (CS-129), chef's hats
+  (CS-167), the three Wardrobe aprons. Reading: CS-194.
+- Ruling CS-189 (`temperature #26`): the HUD art stays as shipped; the four `confirm` rows of
+  `texture_sources/sources.csv` stay `confirm` and are item 2 of the license checklist in the release skill's
+  pre-checks (`.claude/skills/release/SKILL.md`): the All Rights Reserved Supplementaries globe is swapped or its
+  permission checked, and the Quark palette and Buzzier Bees sun rows cleared, before any distribution.
 
 ## 12. Build order for sections 9 to 11 (agent, 2026-12-11)
 
@@ -1482,3 +1498,12 @@ snowball -> block recipe (`mod-integration #165`, CS-157) and the visor helmet r
 Common, Creative Loot and Creative Worldgen built and installed (restart). Handed back to lane A: `biomes #26`
 (Creative Compat thin ice break rule, CS-153) and `mod-integration #128` (Creative Elements snow on farmland and the
 first-layer render, CS-170), both In Progress.
+
+Progress 2026-12-13 (orchestration_2026-12-13 lane A, second agent): insulation kinds as item tags (`temperature #55`,
+`#56`, CS-133), clothing families renamed warm_chilly, warm_cold, cool with leather split off as a 1-level pull both
+ways (`#106`, CS-188 ruling 11.14, reading CS-194), Felsic per piece and the indented insulation line (`#57`, CS-135),
+Warmth and Frigidness merged into Warmed and Chilled II and the soul sprout pull toward warm (`#102`, CS-137, reading
+CS-195); umbrella `#49` at Testing. Creative Common slot: the dict keys above and DF50 (`blockrunner #37`, honey and
+slime frameable). CS-189 ruled (11.14): the HUD art rows are item 2 of the release license checklist. Common, Elements,
+Worldgen and Loot built and installed (restart). Left for later lane A agents: world temperature and water rows, mob
+rows, `mod-integration #128`, `#162`, `#163`, `biomes #26`, `creative-split #5`.

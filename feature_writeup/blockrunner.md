@@ -860,7 +860,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
 
 **Camouflage speed (3.3)**
 - [x] **BR-14 Empty frame:** `M` on an empty framed cube -> "no modifier".
-- [ ] **BR-15 Copies camo:** right-click the frame with concrete -> step off/on -> **+0.04**. Re-camo with clay -> **−0.04**, with wool -> **−0.012**. (Honey before 2026-12-11: FramedBlocks refuses it as camo, `blockrunner #37`.)
+- [ ] **BR-15 Copies camo:** right-click the frame with concrete -> step off/on -> **+0.04**. Re-camo with honey -> **−0.055**, with clay -> **−0.04**, with wool -> **−0.012**. (Honey and slime are in `#framedblocks:frameable` since 2026-12-13, `blockrunner #37`, DF50.)
 - [x] **BR-16 Create copycat:** a copycat step with concrete as its material -> **+0.04**.
 - [x] **BR-17 Newest wins (FramedBlocks):** PASSED 2026-09-27.
   - Place a framed slab on a framed slab (makes a framed double slab).

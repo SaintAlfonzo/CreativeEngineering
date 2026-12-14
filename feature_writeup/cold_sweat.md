@@ -473,6 +473,23 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-224 Visor helmet gone:** JEI search "visor" -> no Create: Dreams & Desires visor helmet and no recipe
   making one; `/give @s create_dd:visor_helmet` still works (the item stays registered, hidden). (`mod-integration
   #168`, CS-131)
+- [ ] **CSW-225 Insulation kinds are item tags (server):** hold white wool, `/kubejs hand` -> its tags list
+  `creativeelements:insulation/wool`; hold leather -> `creativeelements:insulation/leather`; `insulationKinds` in
+  `creativeelements-common.toml` names no insulator items (blank fourth field). The sewing table still sews 2 wool into
+  leather boots (CSW-71) and the JEI sewing tab still shows every kind (CSW-74). (`temperature #55`, `#56`, CS-133)
+- [ ] **CSW-226 Leather family and aprons (server):** full leather in a snowy plains at night -> `/elementstemp` target 15
+  above the bare one, never past 50; in a desert at noon -> 15 below the bare one, never below 50. Wardrobe's leather,
+  brewing and fishing aprons and a chef's hat act the same per piece; IE earmuffs stay warm clothing (+1.5 levels for
+  a full set). JEI on leather boots -> the "Warm clothing" page names leather's pull. (`temperature #106`, CS-188)
+- [ ] **CSW-227 Warmed and Chilled II from the Hearth (server):** by a fueled Hearth in the cold -> effect Warmed II,
+  no Cold Sweat Warmth; eat a warm soup there -> Warmed II stays; walk out of range -> Warmed I (the meal) runs out its
+  3 minutes. An Icebox in a desert -> Chilled II. (`temperature #102`, CS-137, CS-195)
+- [ ] **CSW-228 Soul sprout (server):** in the Nether with the body at 95 (`/elementstemp`), eat a soul sprout -> body
+  85 at once and no Chilled; in a snowy plains with the body at 20 -> 30; at 62 -> 67.5 (warm's middle, not past it).
+  (`temperature #102`, CS-137, CS-195)
+- [ ] **CSW-229 Felsic per piece (server):** in a freezing place (5) with one Felsic helmet -> `/elementstemp` target a
+  quarter closer to chilly's cold edge (25) than with a manasteel helmet; two pieces -> half; four -> 25 and the body
+  never below 25. (`temperature #57`, `#90`, CS-135)
 - [ ] **CSW-32 Inventory hover:** open the inventory, hover the icon -> body and surroundings levels and the Thermometer
   hint; put Cold Sweat's Thermometer in the inventory or the charm slot -> numbers in the client unit and the
   acclimation (drift speed) line.
@@ -487,7 +504,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   no armor, full iron, diamond, netherite, Botania manasteel, leather, Wardrobe snowy, Wardrobe desert, Immersive
   Armors slime and wooden, a sombrero, full dragon; hover the HUD icon -> the target line: iron about -15 in heat and
   in cold not below the freezing edge, diamond -30; netherite pulls 30 and manasteel 45 toward comfortable and stop
-  there; leather +22.5 in cold but never past warm, snowy +37.5 never into burning; desert -22.5 in heat; sombrero
+  there; leather pulls 15 toward comfortable from both sides and stops there (CS-188), snowy +37.5 never into burning; desert -22.5 in heat; sombrero
   cools in the desert only; dragon keeps comfortable. Next to a lit furnace or lava in full iron the source adds about a
   third of the heat it adds without armor. (`temperature #54`, `#64`)
 - [ ] **CSW-37 Cosmetic slots and partial sets:** iron worn with leather in the Cosmetic Armor slots -> leather counts
@@ -502,7 +519,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   its slots); no potion goes into the Hearth; clay and clay balls
   are no fuel; hover coal, blaze rod, snowball, blue ice -> "Fuel: Hearth 55 heat, Boiler 55" style line. (`temperature
   #18`)
-- [ ] **CSW-41 Waterskin and soul sprout:** drink a hot and a cold waterskin, pour one over the head, eat a soul sprout ->
+- [ ] **CSW-41 Waterskin and soul sprout:** drink a hot and a cold waterskin, pour one over the head, eat a soul sprout (since row temperature #102: CSW-228) ->
   the pack's body value (`/elementstemp`) jumps or Chilled starts (soul sprout, 1 minute); Cold Sweat's own body
   readout stays 0. (`temperature #18`, `#19`)
 - [ ] **CSW-42 Food:** in the cold eat a stew -> Warmed (3:00), the body level 1 warmer but not past comfortable; in a
@@ -602,9 +619,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   fur (also when killed by a mob or in a hopper trap); kill 20 adult hoglins with a sword -> 1 hoglin hide each and no
   leather (baby hoglins drop nothing); 20 adults with a knife -> about 1.5 hides each; JEI lists both hoglin hide -> leather ways (crafting 1 -> 2, knife
   cut 1 -> 4). (`temperature #40`)
-- [ ] **CSW-67 Warmth and Frigidness:** stand by a fueled Hearth in a cold biome with no armor -> Cold Sweat's Warmth is on
-  and the target is 2.5 levels (37.5) warmer, never past warm; an Icebox in a desert -> Frigidness, 37.5 cooler, never
-  past chilly. (`temperature #58`, `#41`)
+- [ ] **CSW-67 Warmth and Frigidness:** stand by a fueled Hearth in a cold biome with no armor -> Warmed II is on (no
+  Cold Sweat Warmth since row temperature #102) and the target is 2.5 levels (37.5) warmer, never past warm; an Icebox in
+  a desert -> Chilled II, 37.5 cooler, never past chilly. (`temperature #58`, `#41`, `#102`)
 - [ ] **CSW-68 Drift speed:** with `/elementstemp` once a second, no armor in a cold river -> the body moves about 1.5x
   the dry speed; set on fire in a warm biome -> it reaches burning within seconds, in lava faster still; in powder snow it
   falls fast but slower than on fire; a full set of any armor slows it 40%, of leather or fur 60%. (`temperature #67`,
@@ -632,11 +649,11 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   armor is not on the leather pages and no dragon armor is on any page. Cold Sweat's own sewing tab shows no recipes.
   (`temperature #51`)
 - [ ] **CSW-75 Temperature tooltips:** pack config `tooltipStyle = "exact"`, client unit F. Hover an iron helmet ->
-  "[-5.4°F body temp while warmer than 10.4°F]"; leather boots -> "[+8.1°F body temp while colder than 104°F]"; a netherite
+  "[-5.4°F body temp while warmer than 10.4°F]"; leather boots -> "[5.4°F toward 68°F]" (CS-188); Wardrobe snowy boots -> "[+13.5°F body temp while colder than 194°F]"; a netherite
   chestplate -> "[10.8°F toward 68°F]"; an elytra, a cardboard piece and a wardrobe hat -> "[no temperature effect]"; a
-  dragon piece -> "[immune to temperature]"; a Felsic piece also says "full set: body never colder than 32°F";
+  dragon piece -> "[immune to temperature]"; a Felsic piece also says "[25% less cold below 32°F]" (per piece, CS-135);
   white wool -> "Sewn into armor, per piece: [+4°F body temp while colder than 68°F]"; a wool-sewn piece shows "Insulated with White Wool" and the
-  same share under it; a warm food -> "When eaten: [...]". Set `simple` on the server and rejoin -> the same items read
+  same share on an indented line under it; a warm food -> "When eaten: [...]". Set `simple` on the server and rejoin -> the same items read
   raises, lowers, keeps comfortable. (`temperature #57`, CS-117, CS-135)
 - [ ] **CSW-76 Thermoweave and no chameleon:** JEI search `thermoweave` -> Thermoweave Fiber, Helmet, Chestplate,
   Leggings, Boots (old chameleon art until the owner's texture); no chameleon spawn egg; `/summon cold_sweat:chameleon`
@@ -789,3 +806,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   hold 1 to 8 snow layers, its slab 1 to 4 and its stairs their 1-layer cap (Creative Elements `compat/SrmHeldSnow`,
   `mod-integration #163`, CS-161, CS-162; SRM-40 to SRM-44). Changelog: family Temperature and Snow. Held:
   `creative-split #5` (CS-34).
+- 2026-12-13: orchestration lane A second agent (plan 11.14): insulation kinds are item tags
+  `creativeelements:insulation/<kind>` (`temperature #55`, `#56`, CS-133); clothing families renamed warm_chilly,
+  warm_cold, cool and leather split off as a 1-level pull both ways with the Wardrobe aprons (`#106`, CS-188, CS-194);
+  Felsic per piece, indented insulation line (`#57`, CS-135); Hearth, Boiler and Icebox give Warmed or Chilled II in
+  place of Cold Sweat's Warmth and Frigidness, the soul sprout pulls the body toward warm (`#102`, CS-137, CS-195).
+  CSW-36, -67, -75 updated; CSW-225 to CSW-229 added; headless CSW-H41 to H43.
