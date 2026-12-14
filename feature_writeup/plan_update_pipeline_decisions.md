@@ -8,7 +8,8 @@ plan and leaves this file. When it is empty it stays, with a note saying so, for
 - **D6** (`releases #5`): what runs the donor fetch for players. Rec: our own mod runs it at first launch, after checking
   CurseForge's rules on runtime downloads. Alt: players run the script once by hand; players add it as an ATLauncher
   pre-launch command. Answer:
-- **D7** (`releases #5`): server updates. No launcher route exists. Rec: keep `apply.sh` payloads for our server, and ship
-  a CurseForge server pack (Additional File) for other hosts. Alt: a ServerStarter config in the server pack. Answer:
-- **D8** (`releases #5`): the CurseForge page of Vinery `letsdo-vinery-forge-1.3.10.jar` (sha1
-  fbbd4ae7c10a9d0aa13819e09b70167f3b4ff81c); the agent checks the hash. Answer:
+- **D9** (`releases #5`): how a client learns it is out of date. Rec: the server sends its pack version on join; an older
+  client is disconnected with a "close and update" screen. Alt: the client asks CurseForge on the title screen (needs a
+  CurseForge API key inside the mod); rely on ATLauncher's own Play prompt only. Answer:
+- **D10** (`releases #5`): who fetches donor jars. Rec: our mod at game start (no script, no restart). Alt: the
+  standalone script, run by hand after each install or update. Answer:

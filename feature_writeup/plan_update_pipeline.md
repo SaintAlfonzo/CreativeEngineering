@@ -146,6 +146,40 @@ instance's `instance.json`).
   - None of them update a server from ATLauncher. Ultimate Create 7 on this machine is a client instance; its update
     prompt is the CurseForge client update described above.
 
+## Client update flow and packwiz (2026-12-13)
+
+- **Donors:** 12 runtime donor jars, all now with a source (Vinery 1.3.10 = CurseForge file 4793221, sha1 matches,
+  direct). Since the owner's files came from CurseForge and every download is checked against the pinned sha1, a
+  Modrinth copy is byte-identical. Not donors: the Rustic Delight bake input (built into the jar); Frostbitten
+  Backport already downloads the Minecraft 26.4 client assets from Mojang at first launch (`AssetCache`), a precedent
+  for a mod that fetches files itself; painting `extraSources` is empty.
+- **What ATLauncher already does for a CurseForge instance:** checks for a newer pack file at launcher start and again
+  after the game closes (when the launcher stays open); pressing Play on an outdated instance shows "Update Available ...
+  Do you want to update now?" (Yes / No / Ignore This Update / Don't Remind Me Again). Yes reinstalls the pack. It has
+  no command-line option to update an instance (`--launch` only starts one), so a script cannot press Update.
+- **Proposed flow (D9, D10):**
+  1. Owner: mod jars -> their CurseForge projects; pack file -> CurseForge; wait for approval; then update the server.
+     CurseForge review takes hours to days: a server updated first locks clients out until the pack is approved.
+  2. Join: the server sends its pack version (Creative Common network handshake, no internet call). An older client
+     gets a disconnect screen: "Server runs pack 1.3.1, you have 1.3.0" with a Close game button.
+  3. ATLauncher re-checks on game exit; the player presses Play -> Update Available -> Yes.
+  4. Game start: our mod fetches any missing donor jar (10 silent downloads; Miner's Delight 1.19.2 and Large Meals
+     open their page) and applies the config rule (R4), before the ports read the jars. No separate script, no restart
+     when the direct downloads succeed.
+- **packwiz:** an open-source modpack format and two tools.
+  - `packwiz` (author side, command line): the pack is a folder of small text files kept in git: `pack.toml` (name,
+    Minecraft and Forge version), `index.toml` (every file with its hash), one `.pw.toml` per mod (download URL or
+    CurseForge / Modrinth ids, hash, side: client / server / both). `packwiz curseforge add <mod>` / `packwiz update
+    --all` / `packwiz refresh`; configs and scripts are plain files in the folder. Publish = push the folder to any
+    static host (GitHub Pages).
+  - `packwiz-installer` (player side): a small Java program run before each launch with the pack URL. It compares
+    `index.toml` with what it installed last time, downloads only changed files, deletes removed ones, keeps files
+    marked `preserve` once written, then lets the game start. The server runs the same with `-s server`.
+  - CurseForge mods whose authors block third-party downloads need a manual download (the installer shows the list).
+  - It replaces the CurseForge route rather than joining it: players would install a plain ATLauncher instance with a
+    pre-launch command, not the CurseForge pack, and get no ATLauncher update prompt (the installer runs silently on
+    every launch instead). Installer last changed 2024-04-21.
+
 ## Owner rulings
 
 | # | Item (owner's words) | Ruling | Date | Source |
@@ -162,3 +196,4 @@ instance's `instance.json`).
 - 2026-12-13: CurseForge route checked (R1); donor jars are the blocker (decision D5).
 - 2026-12-13: donor fetch script built and tested headless (R2); R3, R4 recorded.
 - 2026-12-13 21:03: single `upstream/` folder built and installed (4 jars), build_deploy merged, old dev folders removed (R5, R6).
+- 2026-12-13: Vinery 1.3.10 source found (direct); client flow proposed (D9, D10); packwiz defined.
