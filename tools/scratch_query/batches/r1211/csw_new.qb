@@ -176,6 +176,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @pass first `sleeping=false refused=OTHER_PROBLEM` with Body cold; second `sleeping=true refused=no` with Body chilly (Cold Sweat's own check is off in world.toml, so chilly no longer refuses). LOOK: the refusal text is the pack's ("too cold to sleep"), not Cold Sweat's: client chat, not in the server log
 @fails config/coldsweat/world.toml [Misc] sleep check (CS-123, configs_edited copy), TempEffects.onSleep / EffectRules.noSleep; refused=NOT_POSSIBLE_NOW = not night; OBSTRUCTED / TOO_FAR_AWAY = bed placement (batch)
 @from CSW-65
+@reviewed 2026-12-14
 pace 0.5
 > forceload add 18080 17000 18095 17015
 > gamerule doDaylightCycle false
@@ -201,6 +202,9 @@ sleep 4
 waitlog verb=tickwarp end=done ticks=800 300
 > execute as c65 run elementstemp
 waitlog Body \S+ \w+ \| 30
+# 2026-12-14 r1213b2 refused TOO_FAR_AWAY from x 18084.5 (3.5 from the bed foot): step to 18086.5, 2 blocks west of the
+# foot at feet level, only after the cold read (the body does not move in the half second before the sleep)
+> tp c65 18086.5 63 17007.5
 > cdevtest sleep c65 18088 63 17007
 > tp c65 18087.5 63 17008.5
 > cdevtest tickwarp 600

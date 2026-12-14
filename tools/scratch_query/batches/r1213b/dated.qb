@@ -22,7 +22,7 @@
 @pass each bot has at least 25 SUCCESS uses; the plant stood after at least 15 of its 30 uses (state line); every kelp cell holds minecraft:kelp (kelp table, 6 of 21 per search); no sea grass cell holds minecraft:kelp and each holds minecraft:clay_ball (sea grass table: nothing 2, clay 5, scute 1 in 10 rolls); LOOK: scute in a sea grass cell is possible, not required; colored kelp items in kelp cells come from a broken stalk dropping its top (block loot), not from the table
 @fails a kelp cell without minecraft:kelp: the Upgrade Aquatic kelp is not in #creativedelight:fishing_net/kelp (oceanic_delight/fishing_net_tags.js, block dict keys) or the top is not read as kelp above (FishingNetItem.isKelp); minecraft:kelp in a sea grass cell: that block reads as kelp; nothing at all: net cooldown (bot not ticking) or the tables missing from the CD jar (data/creativedelight/loot_tables/gameplay/fishing_net)
 @odds 0.28 30
-@reviewed 2026-12-13
+@reviewed 2026-12-14
 # Written 2026-12-13 (r1213b fixer) from FishingNetItem.useOn: the net rolls the table only on a kelp with kelp (or minecraft:kelp) above, or on a sea grass block; a search sets a 50-tick cooldown, so each cell has its own ticking bot (a Forge fake player never ticks its cooldowns). The superflat biome is plains: no shrimp, caviar or coral entries pass, which keeps the two tables apart by kelp and clay.
 pace 0.5
 > forceload add 26598 26598 26630 26602
@@ -129,14 +129,15 @@ count verb=use who=da9e hand=main action=block result=SUCCESS >= 25
 count verb=use who=da9f hand=main action=block result=SUCCESS >= 25
 count verb=use who=da9g hand=main action=block result=SUCCESS >= 25
 count verb=use who=da9h hand=main action=block result=SUCCESS >= 25
-count verb=use main=.* state="upgrade_aquatic:ochre_kelp_plant\b >= 15
-count verb=use main=.* state="upgrade_aquatic:polar_kelp_plant\b >= 15
-count verb=use main=.* state="upgrade_aquatic:thorny_kelp_plant\b >= 15
-count verb=use main=.* state="upgrade_aquatic:tongue_kelp_plant\b >= 15
-count verb=use main=.* state="minecraft:tall_seagrass\b >= 15
-count verb=use main=.* state="oceanic_delight:wild_sea_grape\b >= 15
-count verb=use main=.* state="upgrade_aquatic:blue_pickerelweed\b >= 15
-count verb=use main=.* state="upgrade_aquatic:tall_purple_pickerelweed\b >= 15
+# 2026-12-14 r1213b2: cdevtest quotes only states with properties; plain kelp plant states print unquoted
+count verb=use main=.* state="?upgrade_aquatic:ochre_kelp_plant\b >= 15
+count verb=use main=.* state="?upgrade_aquatic:polar_kelp_plant\b >= 15
+count verb=use main=.* state="?upgrade_aquatic:thorny_kelp_plant\b >= 15
+count verb=use main=.* state="?upgrade_aquatic:tongue_kelp_plant\b >= 15
+count verb=use main=.* state="?minecraft:tall_seagrass\b >= 15
+count verb=use main=.* state="?oceanic_delight:wild_sea_grape\b >= 15
+count verb=use main=.* state="?upgrade_aquatic:blue_pickerelweed\b >= 15
+count verb=use main=.* state="?upgrade_aquatic:tall_purple_pickerelweed\b >= 15
 shell python3 -I -c "import re,sys; k={'ochre': '{DKO}','polar': '{DKP}','thorny': '{DKH}','tongue': '{DKT}'}; s={'tallsea': '{DSS}','grape': '{DSG}','bluepw': '{DSB}','tallpw': '{DSP}'}; has=lambda v,i: re.search(r'(^|,)'+re.escape(i)+r':[0-9]', v) is not None; bad=[c for c,v in k.items() if not has(v,'minecraft:kelp')]+[c for c,v in s.items() if has(v,'minecraft:kelp') or not has(v,'minecraft:clay_ball')]; [print('DA-09', c, v) for c,v in list(k.items())+list(s.items())]; print('DA-09 cells off their table:', bad); sys.exit(1 if bad else 0)"
 > pbot remove da9a
 > pbot remove da9b

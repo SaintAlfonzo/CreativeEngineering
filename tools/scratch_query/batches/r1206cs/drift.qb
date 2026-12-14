@@ -254,7 +254,8 @@ expect verb=entities type=corpse:corpse uuid=\S+ x=17020\.5
 expect verb=entities type=corpse:corpse uuid=\S+ x=17028\.5
 expect verb=entities type=corpse:corpse uuid=\S+ x=17020\.5 y=\S+ z=16002\.5
 expect verb=entities type=minecraft:stray uuid=\S+ .*HandItems:\[\{Count:1b,id:\W*minecraft:stone_sword.*\},\{Count:1b,id:\W*minecraft:shield
-expect verb=entities type=minecraft:stray uuid=\S+ .*ArmorItems:\[\{Count:1b,id:\W*minecraft:iron_boots.*id:\W*minecraft:iron_chestplate
+# 2026-12-14 r1213b2: worn armor carries ForgeCaps (Cold Sweat insulation) before id in the NBT
+expect verb=entities type=minecraft:stray uuid=\S+ .*ArmorItems:\[\{Count:1b,(ForgeCaps:\{.*?\},)?id:\W*minecraft:iron_boots.*?id:\W*minecraft:iron_chestplate
 expect verb=entities type=minecraft:stray uuid=\S+ .*HandDropChances:\[2\.0f,2\.0f\]
 expect verb=entities type=minecraft:stray uuid=\S+ .*PersistenceRequired:1b
 expect verb=entities type=minecraft:stray uuid=\S+ .*creativecompat:risen_corpse\W*:1b
