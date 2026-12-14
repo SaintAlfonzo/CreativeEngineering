@@ -1021,12 +1021,13 @@ look CSW-48: c48 value above c48b's (about 17.5) by a few points
 > forceload remove 17536 16000 17551 16015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-04 | Hearth: fueled Hearth in a closed room in the cold gives Warmth inside only
+## CSW-04 | Hearth: fueled, redstone-powered Hearth in a closed room in the cold gives Warmed II inside only
 @group A
-@commands winter midnight, temperate winter value 17.5 with `snowRegion false` (plains is temperate; both toml values are reset at the end) (cold); a closed 7x7x4 stone room with `cold_sweat:hearth_top` then `hearth_bottom` (top first: the Hearth reads its smokestack piece on its first tick; no smokestack chain through the roof, which pipes the air outside), a hopper of coal feeding the Hearth; bot c04 inside, bot c04b outside; tickwarp 1500; effects; `cdevtest be` of the Hearth
-@pass Hearth BE shows fuel; c04 has `cold_sweat:warmth`, c04b has none. Potion in the Hearth: refused since temperature #18 (CSW-40); LOOK: be NBT
+@commands winter midnight, temperate winter value 17.5 with `snowRegion false` (plains is temperate; both toml values are reset at the end) (cold); a closed 7x7x4 stone room with `cold_sweat:hearth_top` then `hearth_bottom` (top first: the Hearth reads its smokestack piece on its first tick; no smokestack chain through the roof, which pipes the air outside), a hopper of coal feeding the Hearth (east), a redstone block on its south side (Cold Sweat "Automatic Hearth" = false: it heats only with a signal); bot c04 inside, bot c04b outside; tickwarp 1500; effects; `cdevtest be` of the Hearth
+@pass Hearth BE shows fuel; c04 has `creativeelements:warmed` II (amplifier 1; players get Warmed, not `cold_sweat:warmth`, since temperature #102), c04b has no Warmed. Potion in the Hearth: refused since temperature #18 (CSW-40); LOOK: be NBT
 @fails Cold Sweat Hearth (spread needs a sealed room; HearthBlockEntity.init reads hasSmokestack once, on the first tick, and smokestack pipes move the air to their end), the pack's HearthFuel audit; no fuel = hopper insertion not taken (try a right click with coal: `cdevtest use ... as=c04 held=minecraft:coal`)
 @from CSW-04
+@reviewed 2026-12-14
 @absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:smokestack (registered after the last /dumpall: Cold Sweat and Creative Elements content is new on 2026-12-06)
 pace 0.5
 > forceload add 16128 16000 16143 16015
@@ -1047,6 +1048,9 @@ waitlog \[cdevreload\] elements: 30
 > setblock 16134 64 16006 cold_sweat:hearth_top[facing=north]
 > setblock 16134 63 16006 cold_sweat:hearth_bottom[facing=north]
 > setblock 16135 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+# 2026-12-14 (D6 safe default): "Automatic Hearth" stays false, so the Hearth heats only with a redstone signal on a
+# heating side (east or south of a north-facing one; east is the hopper)
+> setblock 16134 63 16007 minecraft:redstone_block
 > fill 16130 62 16012 16138 62 16014 minecraft:stone
 > pbot spawn c04 16132.5 63 16004.5 minecraft:overworld survival
 > tag c04 add ce_temp_on
@@ -1062,8 +1066,8 @@ waitlog verb=tickwarp end=done ticks=1500 300
 > cdevtest be 16134 63 16006
 > cdevtest player c04
 > cdevtest player c04b
-expect name=c04 effects=\S*cold_sweat:warmth:
-reject name=c04b effects=\S*cold_sweat:warmth:
+expect name=c04 effects=\S*creativeelements:warmed:1:
+reject name=c04b effects=\S*creativeelements:warmed:
 look CSW-04: the be line shows fuel above 0
 > pbot remove c04
 > pbot remove c04b
@@ -1077,10 +1081,11 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown bloc
 ## CSW-40 | Hearth in the pack: fueled Hearth moves the drift target toward comfortable; no potion goes in; clay and clay balls are no fuel; Icebox in heat cools
 @family server/player/gameplay
 @group A
-@commands winter midnight (17.5 cold): fueled Hearth room (as CSW-04), bot c40 inside, target_temperature after 30 s against the bare world value; `cdevtest use` of the Hearth with a water potion and with clay balls as the bot, BE after; summer noon (67.5 warm): a `cold_sweat:icebox` under one `cold_sweat:smokestack` (placed first; without one an Icebox only chills its slots) with snowballs in a closed room, bot c40b inside, target_temperature
+@commands winter midnight (17.5 cold): fueled Hearth room with a redstone block south of the Hearth (as CSW-04), bot c40 inside, target_temperature after 30 s against the bare world value; `cdevtest use` of the Hearth with a water potion and with clay balls as the bot, BE after; summer noon (67.5 warm): a `cold_sweat:icebox` under one `cold_sweat:smokestack` (placed first; without one an Icebox only chills its slots) with snowballs and a redstone block under it in a closed room ("Automatic Icebox" = false), bot c40b inside, target_temperature
 @pass c40 target above 17.5 toward 50 and never past it; potion and clay ball stay in the bot's hand (no fuel added, no potion in the BE); c40b target below 67.5. Tooltip "Fuel: Hearth 55 heat, Boiler 55": CQ-CSW-40b
 @fails Clothing.target Hearth share (row temperature #18), HearthFuel audit (clay removed from cold fuel), Cold Sweat potion insertion still on
 @from CSW-40
+@reviewed 2026-12-14
 @absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:icebox cold_sweat:smokestack (registered after the last /dumpall: Cold Sweat and Creative Elements content is new on 2026-12-06)
 pace 0.5
 > forceload add 17280 16000 17295 16015
@@ -1101,6 +1106,9 @@ waitlog \[cdevreload\] elements: 30
 > setblock 17286 64 16006 cold_sweat:hearth_top[facing=north]
 > setblock 17286 63 16006 cold_sweat:hearth_bottom[facing=north]
 > setblock 17287 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+# 2026-12-14 (D6 safe default): "Automatic Hearth" / "Automatic Icebox" stay false: heating and cooling need a
+# redstone signal (Hearth: east or south of a north-facing one, east is the hopper; Icebox: any side or below)
+> setblock 17286 63 16007 minecraft:redstone_block
 > pbot spawn c40 17284.5 63 16004.5 minecraft:overworld survival
 > tag c40 add ce_temp_on
 sleep 4
@@ -1125,6 +1133,7 @@ waitlog \[cdevreload\] elements: 30
 > setblock 17286 64 16006 cold_sweat:smokestack
 > setblock 17286 63 16006 cold_sweat:icebox[facing=north]
 > setblock 17287 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
+> setblock 17286 62 16006 minecraft:redstone_block
 > pbot spawn c40b 17284.5 63 16004.5 minecraft:overworld survival
 > tag c40b add ce_temp_on
 sleep 4
@@ -2305,6 +2314,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @fails ClothingRules (metalHeat / metalCold, hardHeat / hardCold, warmCold), clothing tags creativeelements:clothing/*
 @target minecraft:desert biome
 @from CSW-36
+@reviewed 2026-12-14
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -2331,7 +2341,14 @@ sleep 3
 > tag c36l add ce_temp_on
 > pbot spawn c36f {TX+4}.5 121 {TZ}.5 minecraft:overworld survival
 > tag c36f add ce_temp_on
-sleep 4
+# 2026-12-14: the starter kit landed after the item replace on c36i, c36h, c36l and moved their armor to the
+# inventory; wait for each bot's kit line before the clear and equip
+waitlog \[starter-kit\] .* kit given to c36n 30
+waitlog \[starter-kit\] .* kit given to c36i 30
+waitlog \[starter-kit\] .* kit given to c36h 30
+waitlog \[starter-kit\] .* kit given to c36l 30
+waitlog \[starter-kit\] .* kit given to c36f 30
+sleep 1
 > clear c36n
 > clear c36i
 > clear c36h
@@ -2761,19 +2778,20 @@ look CSW-54: the entities nbt lines carry each mob's creativeelements acclimatio
 > forceload remove {FP1-8} {FP3-8} {FP1+8} {FP3+8}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-55 | Water mobs: a tropical fish brought from a warm ocean into a frozen ocean tank, and a cod there, carries creativeelements:chilly (the cold level, not vanilla slowness), the cod none; never damaged
+## CSW-55 | Water mobs: a tropical fish brought from a warm ocean into a frozen ocean tank, and a cod there, carry no creativeelements: level effect and no slowness (no spawn acclimation for water mobs); never damaged
 @group B fresh normal world (frozen ocean)
 @commands frozen ocean target, mid winter; a stone tank of water at y 120 above it; a cod summoned there; a tropical fish summoned at the ocean target (warm ocean) for its first reading, then teleported into the tank; tickwarp 600; ActiveEffects, Health
-@pass CS-74 (plan 11.4, rows temperature #76, #78): water mobs ignore their water's own (biome) temperature and feel only heated water (none here), owner ruling 2026-12-12: chilly is not slowness, so the tropical fish carries `creativeelements:chilly` (its warm-ocean spawn acclimation against the cold) and no `minecraft:slowness`, the cod carries no `creativeelements:` effect and no slowness; tropical fish Health 3.0 (max). Heated water is CSW-86. LOOK: out of the water they read the air (not driven)
+@pass CS-74 (plan 11.4, rows temperature #76, #78): water mobs ignore their water's own (biome) temperature and feel only heated water (none here), owner ruling 2026-12-12: chilly is not slowness; decision D5 (plan_scratch_fixes_1213, 2026-12-14): water mobs get no spawn acclimation, so neither the tropical fish nor the cod carries a `creativeelements:` effect or `minecraft:slowness`; tropical fish Health 3.0 (max). Heated water is CSW-86. LOOK: out of the water they read the air (not driven)
 @fails MobRules water kinds, MobTemperature.reading water home value, MobTemperature.init spawn acclimation of water mobs (MobRules.felt subtracts it from the home value)
 @target minecraft:frozen_ocean biome
 @from CSW-55
-@reviewed 2026-12-12
+@reviewed 2026-12-14
 pace 0.5
 # r1212 rewrite: the row expected minecraft:slowness from the frozen water; CS-74 has water mobs ignore the biome water
 # (MobTemperature.reading returns the range's home value), and #78 gives level effects, not vanilla slowness. r1212w6
 # read the fish chilly and the cod hot: both fit the spawn acclimation (warm ocean, frozen ocean) still being
-# subtracted from the home value (MobTemperature.init, MobRules.felt), a product finding; this row FAILs until that is fixed
+# subtracted from the home value (MobTemperature.init, MobRules.felt), a product finding.
+# 2026-12-14 (D5 safe default): water mobs carry no acclimation, so neither fish gets a creativeelements: effect
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
 > season set MID_WINTER
@@ -2801,8 +2819,7 @@ waitlog verb=tickwarp end=done ticks=600 300
 > data get entity @e[tag=c55t,limit=1] Health
 > cdevtest entities {TX} 120 {TZ} 6 nbt
 reject (Tropical Fish|Cod) has the following entity data: \[.*"forge:id": "minecraft:slowness"
-reject Cod has the following entity data: \[.*"forge:id": "creativeelements:\w+"
-expect Tropical Fish has the following entity data: \[.*"forge:id": "creativeelements:chilly"
+reject (Tropical Fish|Cod) has the following entity data: \[.*"forge:id": "creativeelements:\w+"
 expect Tropical Fish has the following entity data: 3\.0f$
 look CSW-55: the entities nbt lines carry each fish's creativeelements acclimation (ForgeData) for the record
 > kill @e[tag=c55]

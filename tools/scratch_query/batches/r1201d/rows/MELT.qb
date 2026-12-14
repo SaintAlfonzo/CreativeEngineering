@@ -338,7 +338,7 @@ reject \[cdevtest\] .*done=0
 @pass distance 3 melted, 4 not, for all six; sea lantern, redstone torch, jelly torch and unlit brazier ice unchanged; with the switch on the sea-lantern ice melts
 @fails a modded id missing from the tag: `melting_tags.js` globs / `has()`; sea lantern melting with the switch off: `VanillaLightMeltMixin` not applied (grep `latest.log` for the mixin)
 @from batches/r1115/p3_a1.qb
-@reviewed 2026-11-23
+@reviewed 2026-12-14
 # self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
 # bot m3 keeps the area random-ticking (no player near = no random ticks); the retired zmelt probe is not used
 > forceload add 1984 1984 2143 2143
@@ -422,6 +422,20 @@ reject ^(?!.*Error parsing recipe).*(Unknown (item|block|block type|entity)|Inco
 > gamerule randomTickSpeed 1000
 sleep 120
 > gamerule randomTickSpeed 3
+# 2026-12-14 diagnostic (cause open, creative-compat-publish #62): state, light and random ticking of every
+# distance-4 cell (ice at x 2086, snow at z-4) after the wait
+> cdevtest state 2086 -61 2000
+> cdevtest state 2090 -61 1996
+> cdevtest state 2086 -61 2012
+> cdevtest state 2090 -61 2008
+> cdevtest state 2086 -61 2024
+> cdevtest state 2090 -61 2020
+> cdevtest state 2086 -61 2036
+> cdevtest state 2090 -61 2032
+> cdevtest state 2086 -61 2048
+> cdevtest state 2090 -61 2044
+> cdevtest state 2086 -61 2060
+> cdevtest state 2090 -61 2056
 > execute if block 2093 -61 2000 minecraft:water run say SQ-MELT-06-torch_ice3_water
 > execute if block 2086 -61 2000 minecraft:ice run say SQ-MELT-06-torch_ice4_ice
 > execute if block 2090 -61 2003 minecraft:air run say SQ-MELT-06-torch_snow3_air

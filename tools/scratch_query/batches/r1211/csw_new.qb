@@ -221,13 +221,14 @@ waitlog \[cdevreload\] elements: 30
 > forceload remove 18080 17000 18095 17015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-67 | Warmth and Frigidness: a fueled Hearth gives Warmth, target 37.5 warmer; an Icebox in the heat gives Frigidness, 37.5 cooler
+## CSW-67 | Warmed II and Chilled II: a fueled, powered Hearth gives Warmed II, target 37.5 warmer; a powered Icebox in the heat gives Chilled II, 37.5 cooler
 @group A
-@commands X=17.5 (cold), noon: fueled Hearth room (as CSW-40: top placed before the bottom, no smokestack through the roof), bare bot c67 inside 75 s; effects and target_temperature; X=82.5 (hot): Icebox room fed snowballs, one smokestack on the Icebox (placed first), bare bot c67b inside 75 s
-@pass c67 effects carry `cold_sweat:warmth`, target about 55.0 (17.5 + 37.5, never past warm); c67b effects carry `cold_sweat:frigidness`, target about 45.0 (82.5 - 37.5, never past chilly). LOOK: the two target values
+@commands X=17.5 (cold), noon: fueled Hearth room (as CSW-40: top placed before the bottom, no smokestack through the roof, a redstone block south of the Hearth: "Automatic Hearth" = false), bare bot c67 inside 75 s; effects and target_temperature; X=82.5 (hot): Icebox room fed snowballs, one smokestack on the Icebox (placed first), a redstone block under it, bare bot c67b inside 75 s
+@pass c67 effects carry `creativeelements:warmed` II (Cold Sweat's Warmth becomes Warmed II on players since temperature #102), target about 55.0 (17.5 + 37.5, never past warm); c67b effects carry `creativeelements:chilled` II (from Frigidness), target about 45.0 (82.5 - 37.5, never past chilly). LOOK: the two target values
 @fails ClothingRules.thermal (flat 2.5 levels, temperature #58), Cold Sweat 2.4.5 smart Hearth: Warmth only while the player's WORLD trait is under its FREEZING_POINT trait (HearthBlockEntity.getInsulationFor; the 2026-12-11 log lead of temperature #41): no Warmth = check those traits (read from ForgeCaps."cold_sweat:temperature" since the r1211w2b fix pass) and the Hearth block entity (fuel, insulation level); r1211w3b: traits right, HotFuel 990 never drained and lit=false = no air paths (hasSmokestack false from a bottom placed before its top, or the air piped out through a roof smokestack)
 @absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:icebox cold_sweat:smokestack
 @from CSW-67
+@reviewed 2026-12-14
 pace 0.5
 > forceload add 18144 17000 18159 17015
 > gamerule doDaylightCycle false
@@ -247,6 +248,9 @@ waitlog \[cdevreload\] elements: 30
 > setblock 18150 64 17006 cold_sweat:hearth_top[facing=north]
 > setblock 18150 63 17006 cold_sweat:hearth_bottom[facing=north]
 > setblock 18151 63 17006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+# 2026-12-14 (D6 safe default): "Automatic Hearth" / "Automatic Icebox" stay false: heating and cooling need a
+# redstone signal (Hearth: east or south of a north-facing one, east is the hopper; Icebox: any side or below)
+> setblock 18150 63 17007 minecraft:redstone_block
 > pbot spawn c67 18148.5 63 17004.5 minecraft:overworld survival
 > tag c67 add ce_temp_on
 sleep 4
@@ -270,6 +274,7 @@ waitlog \[cdevreload\] elements: 30
 > setblock 18150 64 17006 cold_sweat:smokestack
 > setblock 18150 63 17006 cold_sweat:icebox[facing=north]
 > setblock 18151 63 17006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
+> setblock 18150 62 17006 minecraft:redstone_block
 > pbot spawn c67b 18148.5 63 17004.5 minecraft:overworld survival
 > tag c67b add ce_temp_on
 sleep 4
@@ -281,8 +286,8 @@ waitlog verb=tickwarp end=done ticks=1500 300
 > data get entity c67b ForgeData."creativeelements:world_temperature"
 > data get entity c67b ForgeData."creativeelements:target_temperature"
 > data get entity c67b ForgeCaps."cold_sweat:temperature"
-expect name=c67 effects=\S*cold_sweat:warmth:
-expect name=c67b effects=\S*cold_sweat:frigidness:
+expect name=c67 effects=\S*creativeelements:warmed:1:
+expect name=c67b effects=\S*creativeelements:chilled:1:
 count (c67|c67b) has the following entity data: \d+(\.\d+)?d$ >= 4
 look CSW-67: c67 target about 55 (world about 17.5, never above 60); c67b target about 45 (world about 82.5, never below 25)
 > pbot remove c67b
