@@ -203,8 +203,10 @@ public final class Sewing {
 		// its share of the kind's set bonus (row temperature #57)
 		if (kind != null && kind.side() != InsulationKinds.Side.IMMUNE && WorldTemperature.enabled()) {
 			try {
-				event.getToolTip().add(at + 1, TempTooltip.component(TempTooltips.insulation(kind, slotIndex(stack),
-						TempTooltip.style(), TempTooltip.unit(), WorldTemperature.params())).withStyle(ChatFormatting.GRAY));
+				// the effect on its own indented line under "Insulated with X" (CS-135)
+				event.getToolTip().add(at + 1, Component.translatable(TempTooltips.PREFIX + "indent",
+						TempTooltip.component(TempTooltips.insulation(kind, slotIndex(stack), TempTooltip.style(),
+								TempTooltip.unit(), WorldTemperature.params()))).withStyle(ChatFormatting.GRAY));
 			} catch (IllegalStateException notLoaded) {
 				// config not loaded yet
 			}

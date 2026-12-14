@@ -139,9 +139,11 @@ public final class TempParams {
 	public double woodenLevels = 0.5;
 	/** Slime: +slimeLow from mid-cold, easing in 5 steps from mid-comfortable to +slimeHigh at warm's hot edge. */
 	public double slimeLow = 1.0, slimeHigh = 2.0;
-	/** Clothes for chilly weather (leather, robes; up to warm's hot edge) and for cold weather (up to hot's burning edge). */
+	/** Leather (CS-188): toward comfortable's middle from either side, never past it; warm and cool clothing do 1.5x. */
+	public double leatherLevels = 1.0;
+	/** Warm clothing for chilly weather (robes, earmuffs; up to warm's hot edge) and for cold weather (up to hot's burning edge). */
 	public double chillyClothesLevels = 1.5, coldClothesLevels = 2.5;
-	/** Warm-weather clothes: cool by this much (sun hats too, in heat only), this share of it below comfortable's middle. */
+	/** Cool clothing: cools by this much (sun hats too, in heat only), this share of it below comfortable's middle. */
 	public double warmClothesLevels = 1.5, warmClothesBelowShare = 0.5;
 	/** Metal: the warming of heat source blocks is scaled by this for a full set (radiant heat reflected). */
 	public double metalRadiant = 0.35;

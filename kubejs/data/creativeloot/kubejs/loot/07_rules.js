@@ -174,7 +174,7 @@
 			rolls: 1,
 			conditions: [{ condition: 'creativeloot:difficulty_chance', chance: chance }],
 			entries: [
-				{ type: 'minecraft:tag', name: tagName(i.t_clothing_clothing_warm), expand: true, weight: 3, functions: worn },
+				{ type: 'minecraft:tag', name: tagName(i.t_clothing_cool), expand: true, weight: 3, functions: worn },
 				{ type: 'minecraft:tag', name: tagName(i.t_clothing_sun_hat), expand: true, weight: 2, functions: worn },
 			],
 		}

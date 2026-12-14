@@ -91,7 +91,7 @@ public final class BodyTemperature {
 		// the body drifts once every DRIFT_SECONDS at that many steps (CS-136: every 3 s at 3x the step)
 		if (player.tickCount % (20 * DRIFT_SECONDS) < 20) {
 			set(player, ClothingRules.felsicFloor(TempCurves.drift(get(player), target, DRIFT_SECONDS, factor, p),
-					Clothing.fullFelsic(player), p));
+					Clothing.felsicShare(player, p), p));
 		}
 		// phase 3: the level effect, damage, grace and the HUD state follow the new value (TempEffects)
 		if (player instanceof net.minecraft.server.level.ServerPlayer sp) TempEffects.second(sp);

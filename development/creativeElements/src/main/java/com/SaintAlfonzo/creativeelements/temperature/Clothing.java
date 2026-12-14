@@ -36,7 +36,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * cold_sweat_clothing_families.md; rows temperature #54, #58, #70, #90, #50): what each armor slot holds as a
  * {@link Family} from the item tags {@code <familyTagPrefix><family>} of {@code [temperature.clothing]}, a Cosmetic
  * Armor Reworked slot overriding the real one; Cold Sweat insulation (fed by its insulation tick through the bridge);
- * Cold Sweat's Warmth and Frigidness effects (Hearth, Boiler, Icebox); the full Felsic set's cold immunity. The rules
+ * the Hearth's Warmed and Chilled II (Hearth, Boiler, Icebox; Cold Sweat's Warmth and Frigidness until row temperature #102); the Felsic pieces' cold immunity. The rules
  * are {@link ClothingRules}.
  */
 public final class Clothing {
@@ -48,9 +48,6 @@ public final class Clothing {
 	private static volatile String tagSource;
 	private static volatile Map<Family, TagKey<Item>> familyTags = Map.of();
 	@Nullable private static volatile TagKey<Item> felsic;
-
-	private static final ResourceLocation WARMTH = new ResourceLocation("cold_sweat", "warmth");
-	private static final ResourceLocation FRIGIDNESS = new ResourceLocation("cold_sweat", "frigidness");
 
 	/** Cold Sweat curio insulation per player: [cold, heat] points (ColdSweatBridge, once a second). */
 	private static final Map<UUID, double[]> INSULATION = new ConcurrentHashMap<>();
@@ -131,8 +128,10 @@ public final class Clothing {
 	public static double target(LivingEntity entity, double world) {
 		TempParams p = WorldTemperature.params();
 		double[] ins = insulation(entity, p);
-		return ClothingRules.target(world, worn(entity), fullFelsic(entity), ins[0], ins[1], ins[2], has(entity, WARMTH),
-				has(entity, FRIGIDNESS), ClothingRules.stickyShare(Wetness.stickyContact(entity), p), p);
+		// Warmth and Frigidness are the Hearth's Warmed and Chilled II since row temperature #102
+		return ClothingRules.target(world, worn(entity), felsicShare(entity, p), ins[0], ins[1], ins[2],
+				FoodTemp.hearthWarmed(entity), FoodTemp.hearthChilled(entity),
+				ClothingRules.stickyShare(Wetness.stickyContact(entity), p), p);
 	}
 
 	/**
@@ -162,12 +161,16 @@ public final class Clothing {
 		return f != null && !stack.isEmpty() && stack.is(f);
 	}
 
-	/** A full Felsic set in the real armor slots: the body never falls past chilly (row temperature #90). */
-	public static boolean fullFelsic(LivingEntity entity) {
+	/**
+	 * The share of a full set the Felsic pieces in the real armor slots make up (CS-135: per piece, row temperature
+	 * #57; a full set never falls past chilly, row temperature #90).
+	 */
+	public static double felsicShare(LivingEntity entity, TempParams p) {
 		refreshTags();
-		if (felsic == null) return false;
-		for (EquipmentSlot s : SLOTS) if (!entity.getItemBySlot(s).is(felsic)) return false;
-		return true;
+		if (felsic == null) return 0;
+		double s = 0;
+		for (int i = 0; i < SLOTS.length && i < p.slotShares.length; i++) if (entity.getItemBySlot(SLOTS[i]).is(felsic)) s += p.slotShares[i];
+		return s;
 	}
 
 	/**

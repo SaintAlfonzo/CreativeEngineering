@@ -16,6 +16,8 @@ import java.util.Map;
  * {@link com.SaintAlfonzo.creativeelements.temperature.sewing.Sewing}.
  *
  * <p>Config line, {@code [temperature.clothing] insulationKinds}: {@code kind|side|setBonus|insulators|madeOf|returns}.
+ * The items of a kind are the item tag {@code creativeelements:insulation/<kind>} (CS-133, rows temperature #55, #56;
+ * filled by the pack's tag helper), always matched first; insulators may add more and is blank in the shipped lines.
  * insulators and madeOf are space-separated item ids, {@code #tags} or {@code namespace:prefix*}; madeOf lists the
  * armor made of the kind, which cannot take it (CS-114); returns is the item unsewing gives back instead of the sewn
  * one (feathers: feather fluff, CS-113), blank for the sewn item itself.
@@ -43,39 +45,42 @@ public final class InsulationKinds {
 		return slot == 1 ? 4 : 2;
 	}
 
-	/** The shipped kinds (families doc 3d). */
+	/** Every kind's own item tag: {@code #creativeelements:insulation/<kind>} (CS-133). */
+	public static final String TAG_PREFIX = "#creativeelements:insulation/";
+
+	/** The shipped kinds (families doc 3d); their items are in the kind tags (temperature_tags.js). */
 	public static final List<String> DEFAULT_LINES = List.of(
 			// special: both sides or every side
-			"leather|both|0.5|minecraft:leather|minecraft:leather_helmet minecraft:leather_chestplate minecraft:leather_leggings minecraft:leather_boots|",
-			"thermoweave|both|2.0|cold_sweat:chameleon_molt|cold_sweat:chameleon_*|",
-			"manaweave|both|2.0|botania:manaweave_cloth|botania:manaweave_*|",
-			"canvas|both|0.5|farmersdelight:canvas||",
-			"hemp_fiber|both|0.5|immersiveengineering:hemp_fiber||",
-			"dragon_scales|immune|0|dragonloot:dragon_scale|dragonloot:dragon_*|",
+			"leather|both|0.5||minecraft:leather_helmet minecraft:leather_chestplate minecraft:leather_leggings minecraft:leather_boots|",
+			"thermoweave|both|2.0||cold_sweat:chameleon_*|",
+			"manaweave|both|2.0||botania:manaweave_*|",
+			"canvas|both|0.5|||",
+			"hemp_fiber|both|0.5|||",
+			"dragon_scales|immune|0||dragonloot:dragon_*|",
 			// heat insulation, strongest first (CS-115)
-			"plastic|heat|1.75|pneumaticcraft:plastic||",
-			"hoglin_hide|heat|1.5|nethersdelight:hoglin_hide|cold_sweat:hoglin_*|",
-			"silk|heat|1.5|wardrobe:silk||",
-			"kangaroo_hide|heat|1.25|alexsmobs:kangaroo_hide||",
-			"shed_snake_skin|heat|1.25|alexsmobs:shed_snake_skin||",
-			"ocelot_skin|heat|1.0|wardrobe:ocelot_skin||",
-			"phantom_membrane|heat|1.0|minecraft:phantom_membrane||",
-			"cotton_boll|heat|1.0|rusticdelight:cotton_boll||",
-			"rabbit_hide|heat|0.75|minecraft:rabbit_hide||",
-			"clouds|heat|0.5|cloudstorage:cloud||",
-			"dead_bush|heat|0.25|minecraft:dead_bush||",
+			"plastic|heat|1.75|||",
+			"hoglin_hide|heat|1.5||cold_sweat:hoglin_*|",
+			"silk|heat|1.5|||",
+			"kangaroo_hide|heat|1.25|||",
+			"shed_snake_skin|heat|1.25|||",
+			"ocelot_skin|heat|1.0|||",
+			"phantom_membrane|heat|1.0|||",
+			"cotton_boll|heat|1.0|||",
+			"rabbit_hide|heat|0.75|||",
+			"clouds|heat|0.5|||",
+			"dead_bush|heat|0.25|||",
 			// cold insulation, weakest first
-			"bark|cold|0.25|#immersive_weathering:bark creativecommon:bark farmersdelight:tree_bark||",
-			"paper|cold|0.25|minecraft:paper||",
-			"wool|cold|0.75|#minecraft:wool|wardrobe:wool_vest_chestplate|",
-			"feathers|cold|0.75|#forge:feathers create_crush_everything:feather_fluff||create_crush_everything:feather_fluff",
-			"fox_hide|cold|1.0|wardrobe:fox_hide|wardrobe:fox_hat_helmet|",
-			"goat_fur|cold|1.25|cold_sweat:goat_fur|cold_sweat:goat_fur_*|",
-			"snow_fox_hide|cold|1.25|wardrobe:snow_fox_hide|wardrobe:snow_fox_hat_helmet|",
-			"bison_fur|cold|1.5|alexsmobs:bison_fur||",
-			"bear_fur|cold|1.5|alexsmobs:bear_fur||",
-			"ravager_hide|cold|1.75|quark:ravager_hide||",
-			"rubber|cold|1.75|create_dd:rubber||");
+			"bark|cold|0.25|||",
+			"paper|cold|0.25|||",
+			"wool|cold|0.75||wardrobe:wool_vest_chestplate|",
+			"feathers|cold|0.75|||create_crush_everything:feather_fluff",
+			"fox_hide|cold|1.0||wardrobe:fox_hat_helmet|",
+			"goat_fur|cold|1.25||cold_sweat:goat_fur_*|",
+			"snow_fox_hide|cold|1.25||wardrobe:snow_fox_hat_helmet|",
+			"bison_fur|cold|1.5|||",
+			"bear_fur|cold|1.5|||",
+			"ravager_hide|cold|1.75|||",
+			"rubber|cold|1.75|||");
 
 	/** True for a line {@link #parse} accepts. */
 	public static boolean valid(Object o) {
@@ -104,9 +109,11 @@ public final class InsulationKinds {
 		} catch (IllegalArgumentException e) {
 			return null;
 		}
-		List<String> ins = words(f[3]);
-		if (ins.isEmpty() || levels < 0) return null;
-		return new Kind(f[0].trim(), side, levels, ins, f.length > 4 ? words(f[4]) : List.of(),
+		if (levels < 0 || !f[0].trim().matches("[a-z0-9_]+")) return null;
+		List<String> ins = new ArrayList<>();
+		ins.add(TAG_PREFIX + f[0].trim());
+		ins.addAll(words(f[3]));
+		return new Kind(f[0].trim(), side, levels, Collections.unmodifiableList(ins), f.length > 4 ? words(f[4]) : List.of(),
 				f.length > 5 ? f[5].trim() : "");
 	}
 

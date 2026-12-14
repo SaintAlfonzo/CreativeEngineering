@@ -63,9 +63,50 @@ public final class FoodTemp {
 		return has(e, spicy);
 	}
 
-	/** The offset food adds to this body value now. */
+	/**
+	 * Row temperature #102 (CS-137): Cold Sweat's Warmth and Frigidness (Hearth, Boiler, Icebox) are merged into Warmed
+	 * and Chilled. The Hearth's kind is level II (amplifier 1) and acts as Warmth did ({@link ClothingRules#thermal}:
+	 * a flat 2.5 levels on the target, capped at warm or chilly); a meal's is level I (amplifier 0), the food offset.
+	 * While both run the Hearth's shows and the meal's waits under it (vanilla's hidden effect).
+	 */
+	public static final int HEARTH_AMPLIFIER = 1;
+
+	private static final ResourceLocation CS_WARMTH = new ResourceLocation("cold_sweat", "warmth");
+	private static final ResourceLocation CS_FRIGIDNESS = new ResourceLocation("cold_sweat", "frigidness");
+
+	private static int amplifier(LivingEntity e, @Nullable RegistryObject<MobEffect> r) {
+		if (r == null || !r.isPresent()) return -1;
+		MobEffectInstance i = e.getEffect(r.get());
+		return i == null ? -1 : i.getAmplifier();
+	}
+
+	/** Warmed from a Hearth or Boiler (was Cold Sweat's Warmth). */
+	public static boolean hearthWarmed(LivingEntity e) {
+		return amplifier(e, warmed) >= HEARTH_AMPLIFIER;
+	}
+
+	/** Chilled from an Icebox or Hearth (was Cold Sweat's Frigidness). */
+	public static boolean hearthChilled(LivingEntity e) {
+		return amplifier(e, chilled) >= HEARTH_AMPLIFIER;
+	}
+
+	/** Cold Sweat's Warmth or Frigidness on a player becomes Warmed or Chilled II for the same time (row temperature #102). */
+	static void onApplicable(net.minecraftforge.event.entity.living.MobEffectEvent.Applicable event) {
+		LivingEntity e = event.getEntity();
+		if (e.level.isClientSide || !(e instanceof Player)) return;
+		MobEffectInstance inst = event.getEffectInstance();
+		ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.MOB_EFFECTS.getKey(inst.getEffect());
+		boolean warm = CS_WARMTH.equals(id);
+		if (!warm && !CS_FRIGIDNESS.equals(id)) return;
+		event.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
+		RegistryObject<MobEffect> r = warm ? warmed : chilled;
+		if (r == null || !r.isPresent()) return;
+		e.addEffect(new MobEffectInstance(r.get(), Math.max(1, inst.getDuration()), HEARTH_AMPLIFIER, false, false, true));
+	}
+
+	/** The offset food adds to this body value now (the meal's level I Warmed or Chilled; row temperature #102). */
 	public static double offset(LivingEntity e, double body) {
-		boolean w = has(e, warmed), c = has(e, chilled), s = has(e, spicy);
+		boolean w = amplifier(e, warmed) == 0, c = amplifier(e, chilled) == 0, s = has(e, spicy);
 		if (!w && !c && !s) return 0;
 		return ClothingRules.foodOffset(body, w, c, s, WorldTemperature.params());
 	}
@@ -113,7 +154,8 @@ public final class FoodTemp {
 	public static void apply(LivingEntity e, boolean warm, int ticks) {
 		if (ticks <= 0) return;
 		RegistryObject<MobEffect> off = warm ? chilled : warmed;
-		if (off != null && off.isPresent() && e.hasEffect(off.get())) e.removeEffect(off.get());
+		// a meal ends the other meal effect, not a Hearth's (level II, row temperature #102)
+		if (amplifier(e, off) == 0) e.removeEffect(off.get());
 		give(e, warm ? warmed : chilled, ticks);
 	}
 

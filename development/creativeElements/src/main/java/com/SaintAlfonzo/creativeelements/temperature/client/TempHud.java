@@ -171,8 +171,7 @@ public final class TempHud {
 
 	private static final ResourceLocation[] CAUSE_EFFECTS = {
 			new ResourceLocation("creativeelements", "warmed"), new ResourceLocation("creativeelements", "chilled"),
-			new ResourceLocation("creativeelements", "spicy"), new ResourceLocation("cold_sweat", "warmth"),
-			new ResourceLocation("cold_sweat", "frigidness")};
+			new ResourceLocation("creativeelements", "spicy")}; // Warmth and Frigidness are Warmed and Chilled II (row temperature #102)
 
 	/** The things moving the local player's temperature: armor, insulation, food and Hearth effects, acclimation. */
 	@javax.annotation.Nullable

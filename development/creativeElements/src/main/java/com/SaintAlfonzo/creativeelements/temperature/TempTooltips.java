@@ -86,7 +86,7 @@ public final class TempTooltips {
 
 	/**
 	 * The lines of one armor piece in {@code family} worn in {@code slot} (0 head to 3 feet); {@code felsic}: the piece
-	 * is in the Felsic tag (a full set keeps the body from falling past chilly). PLAIN and NONE give nothing.
+	 * is in the Felsic tag (each piece keeps out its share of the cold below chilly, CS-135). PLAIN and NONE give nothing.
 	 */
 	public static List<Line> armor(Family family, int slot, boolean felsic, Style style, Unit unit, TempParams p) {
 		List<Line> out = new ArrayList<>();
@@ -97,10 +97,11 @@ public final class TempTooltips {
 			case DIAMOND -> out.add(lowers(s * p.diamondLevels, e[0], style, unit, p));
 			case BONE -> out.add(lowers(s * p.boneLevels, Double.NaN, style, unit, p));
 			case SHELL -> out.add(lowers(s * p.shellLevels, Double.NaN, style, unit, p));
-			case CLOTHING_WARM -> out.add(lowers(s * p.warmClothesLevels, e[1], style, unit, p));
+			case COOL -> out.add(lowers(s * p.warmClothesLevels, e[1], style, unit, p));
 			case SUN_HAT -> out.add(lowers(s * p.warmClothesLevels, TempScale.comfortableCenter(p), style, unit, p));
-			case CLOTHES_CHILLY -> out.add(raises(s * p.chillyClothesLevels, e[4], style, unit, p));
-			case CLOTHING_COLD -> out.add(raises(s * p.coldClothesLevels, e[5], style, unit, p));
+			case LEATHER -> out.add(toward(s * p.leatherLevels, style, unit, p));
+			case WARM_CHILLY -> out.add(raises(s * p.chillyClothesLevels, e[4], style, unit, p));
+			case WARM_COLD -> out.add(raises(s * p.coldClothesLevels, e[5], style, unit, p));
 			case SLIME -> out.add(style == Style.SIMPLE ? Line.of("raises")
 					: Line.of("range", delta(s * p.slimeLow, unit, p), delta(s * p.slimeHigh, unit, p), at(e[5], unit, p)));
 			case NETHERITE -> out.add(toward(s * p.netheriteLevels, style, unit, p));
@@ -114,7 +115,9 @@ public final class TempTooltips {
 			case CARDBOARD, HATS, ELYTRA -> out.add(Line.of("none"));
 			default -> {}
 		}
-		if (felsic) out.add(style == Style.SIMPLE ? Line.of("felsic_simple") : Line.of("felsic", at(e[1], unit, p)));
+		// Felsic per piece (CS-135): its share of the cold below chilly kept out, worded like the other families
+		if (felsic) out.add(style == Style.SIMPLE ? Line.of("felsic_simple")
+				: Line.of("felsic", TempScale.trim(Math.min(1, s) * 100), at(e[1], unit, p)));
 		return out;
 	}
 

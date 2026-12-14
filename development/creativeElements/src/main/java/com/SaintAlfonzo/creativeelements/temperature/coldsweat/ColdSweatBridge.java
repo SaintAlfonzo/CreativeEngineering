@@ -81,10 +81,19 @@ public final class ColdSweatBridge {
 			event.setCanceled(true);
 		} else if (mod instanceof FoodTempModifier && (trait == Temperature.Trait.CORE || trait == Temperature.Trait.BASE)) {
 			event.setCanceled(true);
-			if ("cold_sweat:filled_waterskin".equals(mod.getNBT().getString("item"))) return;
+			String item = mod.getNBT().getString("item");
+			if ("cold_sweat:filled_waterskin".equals(item)) return;
 			double units = mod.getNBT().getDouble("temperature");
 			int duration = mod.getNBT().getInt("duration");
 			if (units == 0) return;
+			if ("cold_sweat:soul_sprout".equals(item)) {
+				// row temperature #102 (CS-137): no Chilled; the body moves toward warm's middle by the sprout's size,
+				// from either side, never past it
+				TempParams p = WorldTemperature.params();
+				BodyTemperature.set(player, ClothingRules.soulSprout(BodyTemperature.get(player),
+						Math.abs(ClothingRules.fromColdSweatBody(units, p)), p));
+				return;
+			}
 			if (duration > 0) {
 				FoodTemp.apply(player, units > 0, duration);
 			} else {

@@ -46,7 +46,7 @@ public final class TempConfig {
 	private final ForgeConfigSpec.ConfigValue<List<? extends Number>> slotShares;
 	/** [temperature.clothing] family values (rows temperature #54, #58), levels for a full set. */
 	private final ForgeConfigSpec.DoubleValue metalLevels, diamondLevels, boneLevels, shellLevels, netheriteLevels,
-			epicLevels, woodenLevels, slimeLow, slimeHigh, chillyClothesLevels, coldClothesLevels, warmClothesLevels,
+			epicLevels, woodenLevels, slimeLow, slimeHigh, leatherLevels, chillyClothesLevels, coldClothesLevels, warmClothesLevels,
 			warmClothesBelowShare, metalRadiant, prismarineWater, insulationPerPoint, insulationMax, thermalLevels;
 	/** [temperature.acclimation] (CS-59). */
 	private final ForgeConfigSpec.BooleanValue acclimation;
@@ -176,7 +176,7 @@ public final class TempConfig {
 		skyFactor = dbl(b, "skyFactor", "Sky access.", d.skyFactor, 0, 10);
 		bareFactor = dbl(b, "bareFactor", "No armor at all.", d.bareFactor, 0, 10);
 		armorPiece = dbl(b, "armorPiece", "Share slower per worn armor piece (4 pieces = 40%).", d.armorPiece, 0, 1);
-		warmPiece = dbl(b, "warmPiece", "Share slower per warming clothing piece (clothes_chilly, clothing_cold), in place of armorPiece.", d.warmPiece, 0, 1);
+		warmPiece = dbl(b, "warmPiece", "Share slower per warming clothing piece (leather, warm_chilly, warm_cold), in place of armorPiece.", d.warmPiece, 0, 1);
 		minFactor = dbl(b, "minFactor", "Never slower than this share.", d.minFactor, 0, 1);
 		b.pop();
 
@@ -185,7 +185,7 @@ public final class TempConfig {
 				"acts only while the surroundings are in its range and is clamped by its cap. Order: environment and blocks,",
 				"armor, insulation, Warmth and Frigidness, foods. A Cosmetic Armor Reworked slot overrides the real slot (CS-61).").push("clothing");
 		familyTagPrefix = b.comment("Item tag prefix of the families: metal, netherite, epic, dragon, bone, diamond, prismarine,",
-				"wooden, cardboard, slime, clothes_chilly, clothing_cold, clothing_warm, sun_hat, shell, hats, elytra.")
+				"wooden, cardboard, slime, leather, warm_chilly, warm_cold, cool, sun_hat, shell, hats, elytra.")
 				.define("familyTagPrefix", "creativeelements:clothing/");
 		felsicTag = b.comment("Felsic: a full set keeps the body from falling past chilly (row temperature #90).")
 				.define("felsicTag", "creativeelements:clothing/felsic");
@@ -200,18 +200,20 @@ public final class TempConfig {
 		woodenLevels = dbl(b, "wooden", "Wooden: levels toward the middle, below chilly's cold edge and above warm's hot edge.", d.woodenLevels, 0, 10);
 		slimeLow = dbl(b, "slimeLow", "Slime: levels warmer from mid-cold to mid-comfortable.", d.slimeLow, 0, 10);
 		slimeHigh = dbl(b, "slimeHigh", "Slime: levels warmer from warm's hot edge up (never into burning).", d.slimeHigh, 0, 10);
-		chillyClothesLevels = dbl(b, "clothesChilly", "Chilly-weather clothes: levels warmer, up to warm's hot edge.", d.chillyClothesLevels, 0, 10);
-		coldClothesLevels = dbl(b, "clothingCold", "Cold-weather clothes: levels warmer, up to hot's burning edge.", d.coldClothesLevels, 0, 10);
-		warmClothesLevels = dbl(b, "clothingWarm", "Warm-weather clothes: levels cooler, down to chilly's cold edge (sun hats: in heat only, down to the middle).", d.warmClothesLevels, 0, 10);
-		warmClothesBelowShare = dbl(b, "clothingWarmBelow", "Warm-weather clothes below comfortable's middle: this share of it.", d.warmClothesBelowShare, 0, 1);
+		leatherLevels = dbl(b, "leather", "Leather (CS-188): levels toward comfortable's middle from either side, never past it.", d.leatherLevels, 0, 10);
+		chillyClothesLevels = dbl(b, "clothesChilly", "Warm clothing for chilly weather: levels warmer, up to warm's hot edge.", d.chillyClothesLevels, 0, 10);
+		coldClothesLevels = dbl(b, "clothingCold", "Warm clothing for cold weather: levels warmer, up to hot's burning edge.", d.coldClothesLevels, 0, 10);
+		warmClothesLevels = dbl(b, "clothingWarm", "Cool clothing: levels cooler, down to chilly's cold edge (sun hats: in heat only, down to the middle).", d.warmClothesLevels, 0, 10);
+		warmClothesBelowShare = dbl(b, "clothingWarmBelow", "Cool clothing below comfortable's middle: this share of it.", d.warmClothesBelowShare, 0, 1);
 		prismarineWater = dbl(b, "prismarineWater", "Prismarine: share of the water and rain effect a full set takes away.", d.prismarineWater, 0, 1);
 		insulationPerPoint = dbl(b, "insulationPerPoint", "Cold Sweat curio insulation: levels per point (sewn insulation is by kind since row temperature #55).",
 				d.insulationPerPoint, 0, 10);
 		insulationMax = dbl(b, "insulationMax", "Insulation: most levels per side, toward comfortable's middle.", d.insulationMax, 0, 10);
 		insulationKinds = b.comment("Insulation kinds sewn at the sewing table (row temperature #55, families doc 3d): kind|side|setBonus|insulators|madeOf|returns.",
 				"side: heat, cold, both or immune (dragon scales: the piece counts as dragon armor). setBonus: levels for four",
-				"insulated pieces, each piece its slotShares share. insulators and madeOf: item ids, #tags or namespace:prefix*,",
-				"space separated; madeOf armor cannot take its own kind. returns: the item unsewing gives back (blank: the sewn item).",
+				"insulated pieces, each piece its slotShares share. A kind's items are the item tag creativeelements:insulation/<kind>",
+				"(CS-133); insulators adds more (blank in the shipped lines). insulators and madeOf: item ids, #tags or",
+				"namespace:prefix*, space separated; madeOf armor cannot take its own kind. returns: the item unsewing gives back (blank: the sewn item).",
 				"Cost: 2 items, 4 for a chestplate. Dragon armor cannot be insulated.")
 				.defineList("insulationKinds", InsulationKinds.DEFAULT_LINES, InsulationKinds::valid);
 		thermalLevels = dbl(b, "thermal", "Warmth and Frigidness (Hearth, Boiler, Icebox): flat levels, capped at warm and chilly.",
@@ -365,6 +367,7 @@ public final class TempConfig {
 		p.woodenLevels = woodenLevels.get();
 		p.slimeLow = slimeLow.get();
 		p.slimeHigh = slimeHigh.get();
+		p.leatherLevels = leatherLevels.get();
 		p.chillyClothesLevels = chillyClothesLevels.get();
 		p.coldClothesLevels = coldClothesLevels.get();
 		p.warmClothesLevels = warmClothesLevels.get();

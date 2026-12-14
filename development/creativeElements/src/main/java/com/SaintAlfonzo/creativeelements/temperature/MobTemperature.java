@@ -516,7 +516,7 @@ public final class MobTemperature {
 		for (ItemStack st : mob.getArmorSlots()) {
 			ClothingRules.Family f = Clothing.familyOf(st);
 			if (f.warming()) warm++;
-			if (f == ClothingRules.Family.CLOTHING_WARM || f == ClothingRules.Family.SUN_HAT) cool++;
+			if (f == ClothingRules.Family.COOL || f == ClothingRules.Family.SUN_HAT || f == ClothingRules.Family.LEATHER) cool++;
 		}
 		firstJob(mob);
 		if (mob instanceof net.minecraft.world.entity.npc.WanderingTrader && Acclimation.max(mob) > 0) {

@@ -20,7 +20,7 @@ public final class ClothingRules {
 	 */
 	public enum Family {
 		NONE, PLAIN, METAL, NETHERITE, EPIC, DRAGON, BONE, DIAMOND, PRISMARINE, WOODEN, CARDBOARD, SLIME,
-		CLOTHES_CHILLY, CLOTHING_COLD, CLOTHING_WARM, SUN_HAT, SHELL, HATS, ELYTRA;
+		LEATHER, WARM_CHILLY, WARM_COLD, COOL, SUN_HAT, SHELL, HATS, ELYTRA;
 
 		/** The item tag path under the family tag prefix ({@code creativeelements:clothing/<path>}). */
 		public String path() {
@@ -32,9 +32,12 @@ public final class ClothingRules {
 			return this != NONE;
 		}
 
-		/** Warming clothing: slows the drift more (EX-11, CS-52 "warm clothing piece 15%"). */
+		/**
+		 * Warming clothing: slows the drift more (EX-11, CS-52 "warm clothing piece 15%"). Leather keeps the slower drift
+		 * it had as chilly-weather clothing before CS-188.
+		 */
 		public boolean warming() {
-			return this == CLOTHES_CHILLY || this == CLOTHING_COLD;
+			return this == LEATHER || this == WARM_CHILLY || this == WARM_COLD;
 		}
 
 		/** No temperature effect at all; the tooltip says so (cardboard, hats, elytra). */
@@ -44,7 +47,7 @@ public final class ClothingRules {
 
 		/** Families with a tag (everything but NONE and PLAIN), in lookup order: specific families first. */
 		public static final Family[] TAGGED = {DRAGON, EPIC, NETHERITE, DIAMOND, METAL, PRISMARINE, BONE, SHELL, WOODEN,
-				SLIME, CLOTHING_COLD, CLOTHES_CHILLY, CLOTHING_WARM, SUN_HAT, CARDBOARD, ELYTRA, HATS};
+				SLIME, WARM_COLD, WARM_CHILLY, LEATHER, COOL, SUN_HAT, CARDBOARD, ELYTRA, HATS};
 	}
 
 	/** Slots in {@link TempParams#slotShares} order. */
@@ -125,11 +128,13 @@ public final class ClothingRules {
 		if ((s = share(slots, p, Family.WOODEN)) > 0 && (x <= e[1] || x >= e[4])) t = pull(t, s * p.woodenLevels * lv, c);
 		// slime: warms from mid-cold, more the warmer it is; never into burning
 		if ((s = share(slots, p, Family.SLIME)) > 0) t = up(t, s * slimeLevels(x, p) * lv, below(e[5]));
-		// warming clothes: up to warm's hot edge (chilly-weather clothes) or hot's burning edge (cold-weather clothes)
-		if ((s = share(slots, p, Family.CLOTHES_CHILLY)) > 0) t = up(t, s * p.chillyClothesLevels * lv, below(e[4]));
-		if ((s = share(slots, p, Family.CLOTHING_COLD)) > 0) t = up(t, s * p.coldClothesLevels * lv, below(e[5]));
-		// warm-weather clothes: cool anywhere, more the hotter (CS-129), down to chilly's cold edge
-		if ((s = share(slots, p, Family.CLOTHING_WARM)) > 0) {
+		// leather (CS-188): toward comfortable's middle from either side, never past it
+		if ((s = share(slots, p, Family.LEATHER)) > 0) t = pull(t, s * p.leatherLevels * lv, c);
+		// warm clothing (temperature #106): up to warm's hot edge (chilly weather) or hot's burning edge (cold weather)
+		if ((s = share(slots, p, Family.WARM_CHILLY)) > 0) t = up(t, s * p.chillyClothesLevels * lv, below(e[4]));
+		if ((s = share(slots, p, Family.WARM_COLD)) > 0) t = up(t, s * p.coldClothesLevels * lv, below(e[5]));
+		// cool clothing: cools anywhere, more the hotter (CS-129), down to chilly's cold edge
+		if ((s = share(slots, p, Family.COOL)) > 0) {
 			double f = x >= c ? 1 : p.warmClothesBelowShare;
 			t = down(t, s * p.warmClothesLevels * f * lv, e[1]);
 		}
@@ -168,14 +173,15 @@ public final class ClothingRules {
 	}
 
 	/**
-	 * The whole drift target from the surroundings {@code world}: armor, insulation, effects; then a full Felsic set
-	 * keeps it from falling past chilly (cold immunity, row temperature #90). Last, dragon pieces scale the distance
+	 * The whole drift target from the surroundings {@code world}: armor, insulation, effects; then Felsic pieces keep
+	 * out the cold below chilly's cold edge, 25% each (CS-135: per piece; a full set never falls past chilly, row
+	 * temperature #90; {@code felsic} = the Felsic pieces' share of a full set). Last, dragon pieces scale the distance
 	 * from comfortable's middle ({@link #dragonImmunity}); a piece insulated with dragon scales counts as a dragon piece
 	 * (CS-132): {@code immune} is the share of such pieces.
 	 */
-	public static double target(double world, Family[] slots, boolean fullFelsic, double coldLv, double heatLv,
+	public static double target(double world, Family[] slots, double felsic, double coldLv, double heatLv,
 			double immune, boolean warmth, boolean frigidness, TempParams p) {
-		return target(world, slots, fullFelsic, coldLv, heatLv, immune, warmth, frigidness, 0, p);
+		return target(world, slots, felsic, coldLv, heatLv, immune, warmth, frigidness, 0, p);
 	}
 
 	/**
@@ -199,7 +205,7 @@ public final class ClothingRules {
 	}
 
 	/** As {@link #target}, with the slime share of a sticky fluid touched or swum in ({@link #stickyShare}). */
-	public static double target(double world, Family[] slots, boolean fullFelsic, double coldLv, double heatLv,
+	public static double target(double world, Family[] slots, double felsic, double coldLv, double heatLv,
 			double immune, boolean warmth, boolean frigidness, double stickyShare, TempParams p) {
 		double dragon = share(slots, p, Family.DRAGON) + immune;
 		if (dragon >= 0.999) return TempScale.comfortableCenter(p);
@@ -207,7 +213,7 @@ public final class ClothingRules {
 		t = sticky(t, world, slots, stickyShare, p);
 		t = insulate(t, coldLv, heatLv, p);
 		t = thermal(t, warmth, frigidness, p);
-		if (fullFelsic) t = Math.max(t, p.edges[1]);
+		t = felsic(t, felsic, p);
 		return TempScale.clamp(dragonImmunity(t, dragon, p));
 	}
 
@@ -222,9 +228,20 @@ public final class ClothingRules {
 		return c + (t - c) * Math.max(0, 1 - share);
 	}
 
-	/** The body after a drift step, for a full Felsic set: never below chilly's cold edge (row temperature #90). */
-	public static double felsicFloor(double body, boolean fullFelsic, TempParams p) {
-		return fullFelsic ? Math.max(body, p.edges[1]) : body;
+	/**
+	 * Felsic pieces (CS-135, row temperature #57): below chilly's cold edge the distance under it is cut by the Felsic
+	 * share, x0.75, 0.5, 0.25, 0 for 1 to 4 pieces (the cold mirror of the dragon pieces); a full set never falls past
+	 * chilly (row temperature #90).
+	 */
+	public static double felsic(double t, double share, TempParams p) {
+		double edge = p.edges[1];
+		if (share <= 0 || t >= edge) return t;
+		return edge - (edge - t) * Math.max(0, 1 - share);
+	}
+
+	/** The body after a drift step: a full Felsic set never lets it below chilly's cold edge (row temperature #90). */
+	public static double felsicFloor(double body, double felsicShare, TempParams p) {
+		return felsicShare >= 0.999 ? Math.max(body, p.edges[1]) : body;
 	}
 
 	/**
@@ -290,6 +307,11 @@ public final class ClothingRules {
 		}
 		if (spicy) t += p.foodSpicy;
 		return TempScale.clamp(t) - body;
+	}
+
+	/** The soul sprout (row temperature #102, CS-137): the body {@code points} toward warm's middle, never past it. */
+	public static double soulSprout(double body, double points, TempParams p) {
+		return pull(body, Math.max(0, points), TempScale.center(TempScale.Level.WARM, p));
 	}
 
 	/** Cold Sweat body units (its -100 to 100 core) to points. */

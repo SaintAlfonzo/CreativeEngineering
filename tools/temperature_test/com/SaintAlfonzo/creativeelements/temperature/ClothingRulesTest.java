@@ -10,7 +10,8 @@ import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
  * Headless checks of the phase 4 rules (plan_cold_sweat.md 2.7, 2.13, EX-11, EX-13, CS-59, SN-7 to SN-9; rows
  * temperature #8, #18, #19, blockrunner #29) against the shipped defaults. Run by tools/test_temperature.sh.
  * Test ids: CSW-H01 armor families, H02 insulation, H03 Warmth and Frigidness, H04 acclimation, H05 food, H06 spicy (H27 Spicy and Heat Immunity), H07 deep
- * snow frost pieces, H25 tooltip lines (row temperature #57, CS-117).
+ * snow frost pieces, H25 tooltip lines (row temperature #57, CS-117), H41 leather (CS-188), H42 Felsic per piece (CS-135),
+ * H43 soul sprout (row temperature #102).
  */
 public final class ClothingRulesTest {
 
@@ -28,6 +29,7 @@ public final class ClothingRulesTest {
 		snowFrost();
 		tooltips();
 		sticky();
+		soulSprout();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
 	}
@@ -41,15 +43,15 @@ public final class ClothingRulesTest {
 		Family[] legsFeet = {Family.NONE, Family.NONE, Family.SLIME, Family.SLIME};
 		double x = 50;
 		near("touching = wearing slime leggings and boots",
-				ClothingRules.target(x, legsFeet, false, 0, 0, 0, false, false, P),
-				ClothingRules.target(x, bare, false, 0, 0, 0, false, false, 0.5, P));
+				ClothingRules.target(x, legsFeet, 0, 0, 0, 0, false, false, P),
+				ClothingRules.target(x, bare, 0, 0, 0, 0, false, false, 0.5, P));
 		near("swimming = a full slime set",
-				ClothingRules.target(x, all(Family.SLIME), false, 0, 0, 0, false, false, P),
-				ClothingRules.target(x, bare, false, 0, 0, 0, false, false, 1, P));
+				ClothingRules.target(x, all(Family.SLIME), 0, 0, 0, 0, false, false, P),
+				ClothingRules.target(x, bare, 0, 0, 0, 0, false, false, 1, P));
 		near("never past a full set",
-				ClothingRules.target(x, all(Family.SLIME), false, 0, 0, 0, false, false, P),
-				ClothingRules.target(x, all(Family.SLIME), false, 0, 0, 0, false, false, 1, P));
-		eq("sticky warms at comfortable", true, ClothingRules.target(x, bare, false, 0, 0, 0, false, false, 1, P) > x);
+				ClothingRules.target(x, all(Family.SLIME), 0, 0, 0, 0, false, false, P),
+				ClothingRules.target(x, all(Family.SLIME), 0, 0, 0, 0, false, false, 1, P));
+		eq("sticky warms at comfortable", true, ClothingRules.target(x, bare, 0, 0, 0, 0, false, false, 1, P) > x);
 	}
 
 	static Family[] all(Family f) {
@@ -63,7 +65,7 @@ public final class ClothingRulesTest {
 	}
 
 	static double t(double world, Family[] slots) {
-		return ClothingRules.target(world, slots, false, 0, 0, 0, false, false, P);
+		return ClothingRules.target(world, slots, 0, 0, 0, 0, false, false, P);
 	}
 
 	// CSW-H01: armor families (rows temperature #54, #70, #64, #90; CS-107, CS-61)
@@ -97,15 +99,23 @@ public final class ClothingRulesTest {
 		near("slime in chilly: 1 level warmer", 47.5, t(32.5, all(Family.SLIME)));
 		near("slime at 60: 1.4 levels (step 2 of 5)", 81, t(60, all(Family.SLIME)));
 		near("slime in hot: never burning", 89.99, t(80, all(Family.SLIME)));
-		near("chilly clothes in cold: 1.5 levels", 40, t(17.5, all(Family.CLOTHES_CHILLY)));
-		near("chilly clothes: up to warm's hot edge", 74.99, t(70, all(Family.CLOTHES_CHILLY)));
-		near("chilly clothes in hot: nothing", 80, t(80, all(Family.CLOTHES_CHILLY)));
-		near("cold clothes in cold: 2.5 levels", 55, t(17.5, all(Family.CLOTHING_COLD)));
-		near("cold clothes: never burning", 89.99, t(80, all(Family.CLOTHING_COLD)));
-		near("half a leather set: 0.75 level", 28.75, t(17.5, some(Family.CLOTHES_CHILLY, 2)));
-		near("warm clothes in heat: 1.5 levels cooler", 60, t(82.5, all(Family.CLOTHING_WARM)));
-		near("warm clothes below the middle: half of it (CS-129)", 28.75, t(40, all(Family.CLOTHING_WARM)));
-		near("warm clothes: not past chilly's cold edge", 25, t(26, all(Family.CLOTHING_WARM)));
+		near("warm chilly clothing in cold: 1.5 levels", 40, t(17.5, all(Family.WARM_CHILLY)));
+		near("warm chilly clothing: up to warm's hot edge", 74.99, t(70, all(Family.WARM_CHILLY)));
+		near("warm chilly clothing in hot: nothing", 80, t(80, all(Family.WARM_CHILLY)));
+		near("warm cold clothing in cold: 2.5 levels", 55, t(17.5, all(Family.WARM_COLD)));
+		near("warm cold clothing: never burning", 89.99, t(80, all(Family.WARM_COLD)));
+		near("half a warm chilly set: 0.75 level", 28.75, t(17.5, some(Family.WARM_CHILLY, 2)));
+		near("cool clothing in heat: 1.5 levels cooler", 60, t(82.5, all(Family.COOL)));
+		near("cool clothing below the middle: half of it (CS-129)", 28.75, t(40, all(Family.COOL)));
+		near("cool clothing: not past chilly's cold edge", 25, t(26, all(Family.COOL)));
+		// CSW-H41 leather (CS-188): 1 level toward the middle from either side; warm and cool clothing 1.5x that
+		near("leather in cold: 1 level warmer", 32.5, t(17.5, all(Family.LEATHER)));
+		near("leather in heat: 1 level cooler", 67.5, t(82.5, all(Family.LEATHER)));
+		near("leather: never past the middle (cold side)", 50, t(45, all(Family.LEATHER)));
+		near("leather: never past the middle (hot side)", 50, t(55, all(Family.LEATHER)));
+		near("half a leather set: half a level", 25, t(17.5, some(Family.LEATHER, 2)));
+		check("warm and cool clothing at least 1.5x leather (CS-188)", P.chillyClothesLevels >= 1.5 * P.leatherLevels
+				&& P.coldClothesLevels >= 1.5 * P.leatherLevels && P.warmClothesLevels >= 1.5 * P.leatherLevels);
 		near("sun hats in heat: 1.5 levels cooler", 60, t(82.5, all(Family.SUN_HAT)));
 		near("sun hats: not past the middle", 50, t(55, all(Family.SUN_HAT)));
 		near("sun hats below the middle: nothing", 40, t(40, all(Family.SUN_HAT)));
@@ -113,13 +123,20 @@ public final class ClothingRulesTest {
 		near("hats: nothing", 17.5, t(17.5, all(Family.HATS)));
 		near("elytra: nothing", 82.5, t(82.5, some(Family.ELYTRA, 2)));
 		near("comfortable middle: metal still cools", 35, t(50, all(Family.METAL)));
-		near("full felsic set: target never past chilly", 25, ClothingRules.target(5, all(Family.NONE), true, 0, 0, 0, false, false, P));
-		near("full felsic set: body floor", 25, ClothingRules.felsicFloor(10, true, P));
-		near("no felsic set: no floor", 10, ClothingRules.felsicFloor(10, false, P));
-		eq("warming families", true, Family.CLOTHES_CHILLY.warming() && Family.CLOTHING_COLD.warming() && !Family.METAL.warming());
+		near("full felsic set: target never past chilly", 25, ClothingRules.target(5, all(Family.NONE), 1.0, 0, 0, 0, false, false, P));
+		// CSW-H42 Felsic per piece (CS-135): the cold below chilly's edge cut 25% a piece
+		near("one felsic piece: x0.75 below chilly", 10, ClothingRules.target(5, all(Family.NONE), 0.25, 0, 0, 0, false, false, P));
+		near("two felsic pieces: x0.5 below chilly", 15, ClothingRules.target(5, all(Family.NONE), 0.5, 0, 0, 0, false, false, P));
+		near("felsic pieces: nothing above chilly's edge", 40, ClothingRules.target(40, all(Family.NONE), 0.5, 0, 0, 0, false, false, P));
+		near("full felsic set: body floor", 25, ClothingRules.felsicFloor(10, 1.0, P));
+		near("half a felsic set: no body floor", 10, ClothingRules.felsicFloor(10, 0.5, P));
+		near("no felsic set: no floor", 10, ClothingRules.felsicFloor(10, 0, P));
+		eq("warming families", true, Family.LEATHER.warming() && Family.WARM_CHILLY.warming() && Family.WARM_COLD.warming()
+				&& !Family.COOL.warming() && !Family.METAL.warming());
 		eq("no-effect families", true, Family.HATS.noEffect() && Family.CARDBOARD.noEffect() && Family.ELYTRA.noEffect()
 				&& !Family.PLAIN.noEffect());
-		eq("tag paths", "clothes_chilly", Family.CLOTHES_CHILLY.path());
+		eq("tag paths (temperature #106)", "warm_chilly warm_cold cool leather", Family.WARM_CHILLY.path() + " "
+				+ Family.WARM_COLD.path() + " " + Family.COOL.path() + " " + Family.LEATHER.path());
 		near("prismarine set: no water effect", 50, ClothingRules.prismarine(50, 30, all(Family.PRISMARINE), P));
 		near("two prismarine pieces: half", 40, ClothingRules.prismarine(50, 30, some(Family.PRISMARINE, 2), P));
 		near("no prismarine: full water effect", 30, ClothingRules.prismarine(50, 30, all(Family.NONE), P));
@@ -135,7 +152,11 @@ public final class ClothingRulesTest {
 		check("ravager hide is cold 1.75 (CS-115)", k.get("ravager_hide").side() == InsulationKinds.Side.COLD && k.get("ravager_hide").levels() == 1.75);
 		check("cotton boll is heat 1.0 (CS-115)", k.get("cotton_boll").side() == InsulationKinds.Side.HEAT && k.get("cotton_boll").levels() == 1.0);
 		check("feathers return fluff (CS-113)", k.get("feathers").returns().equals("create_crush_everything:feather_fluff"));
-		check("bad line skipped", InsulationKinds.parse(java.util.List.of("x|warm|1|a:b", "y|cold|1|")).isEmpty());
+		check("bad side or id skipped", InsulationKinds.parse(java.util.List.of("x|warm|1|a:b", "Y Z|cold|1|")).isEmpty());
+		// CS-133 (rows temperature #55, #56): a kind's items are its item tag, extra matchers after it
+		eq("shipped kind: only its tag", java.util.List.of("#creativeelements:insulation/wool"), k.get("wool").insulators());
+		eq("extra insulators kept after the tag", java.util.List.of("#creativeelements:insulation/y", "a:b"),
+				InsulationKinds.parse(java.util.List.of("y|cold|1|a:b")).get("y").insulators());
 		check("cost: chestplate 4, others 2", InsulationKinds.cost(1) == 4 && InsulationKinds.cost(0) == 2 && InsulationKinds.cost(3) == 2);
 		check("prefix matcher", InsulationKinds.idMatches("cold_sweat:goat_fur_boots", "cold_sweat:goat_fur_*")
 				&& !InsulationKinds.idMatches("cold_sweat:goat_fur", "cold_sweat:goat_fur_*"));
@@ -154,12 +175,12 @@ public final class ClothingRulesTest {
 		near("insulation capped at insulationMax", 17.5 + 2 * 15, ClothingRules.insulate(17.5, 5, 0, P));
 		near("heat insulation in heat", 82.5 - 1.5 * 15, ClothingRules.insulate(82.5, 0, 1.5, P));
 		near("cold insulation does nothing in heat", 82.5, ClothingRules.insulate(82.5, 2, 0, P));
-		near("after the armor: chilly clothes then 0.4 levels", 40 + 0.4 * 15,
-				ClothingRules.target(17.5, all(Family.CLOTHES_CHILLY), false, 0.4, 0, 0, false, false, P));
-		near("four dragon-scale pieces: the middle", 50, ClothingRules.target(-20, all(Family.NONE), false, 0, 0, 1, false, false, P));
+		near("after the armor: warm chilly clothing then 0.4 levels", 40 + 0.4 * 15,
+				ClothingRules.target(17.5, all(Family.WARM_CHILLY), 0, 0.4, 0, 0, false, false, P));
+		near("four dragon-scale pieces: the middle", 50, ClothingRules.target(-20, all(Family.NONE), 0, 0, 0, 1, false, false, P));
 		near("dragon armor + dragon scales make a full set", 50,
-				ClothingRules.target(120, some(Family.DRAGON, 2), false, 0, 0, 0.5, false, false, P));
-		check("half dragon scales: pulls toward the middle", ClothingRules.target(-20, all(Family.NONE), false, 0, 0, 0.5, false, false, P) > -20);
+				ClothingRules.target(120, some(Family.DRAGON, 2), 0, 0, 0, 0.5, false, false, P));
+		check("half dragon scales: pulls toward the middle", ClothingRules.target(-20, all(Family.NONE), 0, 0, 0, 0.5, false, false, P) > -20);
 		near("curio points: 0.04 levels a point", 0.4, ClothingRules.pointsToLevels(10, P));
 	}
 
@@ -172,7 +193,14 @@ public final class ClothingRulesTest {
 		near("frigidness: 2.5 levels cooler", 45, ClothingRules.thermal(82.5, false, true, P));
 		near("frigidness: capped at chilly", 25, ClothingRules.thermal(30, false, true, P));
 		near("frigidness does nothing in cold", 20, ClothingRules.thermal(20, false, true, P));
-		near("after armor and insulation", 74.99, ClothingRules.target(17.5, all(Family.CLOTHES_CHILLY), false, 0, 0, 0, true, false, P));
+		near("after armor and insulation", 74.99, ClothingRules.target(17.5, all(Family.WARM_CHILLY), 0, 0, 0, 0, true, false, P));
+	}
+
+	// CSW-H43 soul sprout (row temperature #102, CS-137): toward warm's middle from either side, never past it
+	static void soulSprout() {
+		near("soul sprout in burning: down toward warm", 85, ClothingRules.soulSprout(95, 10, P));
+		near("soul sprout near warm: stops at warm's middle", 67.5, ClothingRules.soulSprout(60, 20, P));
+		near("soul sprout in cold: up toward warm", 30, ClothingRules.soulSprout(20, 10, P));
 	}
 
 	// CSW-H04 (CS-59)
@@ -267,8 +295,8 @@ public final class ClothingRulesTest {
 		eq("metal key", k + "while_warmer", metal.get(0).key());
 		// 1 level = 15 points = 12 C = 21.6 F; a quarter of 2 levels (diamond) = 7.5 points = 10.8 F
 		eq("diamond in F", "-10.8°F", TempTooltips.armor(Family.DIAMOND, 1, false, X, F, P).get(0).args().get(0));
-		eq("clothing_cold: raises while colder than hot's burning edge",
-				java.util.List.of("+9.4", "+40"), TempTooltips.armor(Family.CLOTHING_COLD, 3, false, X, PM, P).get(0).args());
+		eq("warm_cold: raises while colder than hot's burning edge",
+				java.util.List.of("+9.4", "+40"), TempTooltips.armor(Family.WARM_COLD, 3, false, X, PM, P).get(0).args());
 		var epic = TempTooltips.armor(Family.EPIC, 2, false, X, PM, P).get(0);
 		eq("epic: toward the middle, unsigned", java.util.List.of("11.3", "0"), epic.args());
 		eq("epic simple", k + "comfortable", TempTooltips.armor(Family.EPIC, 2, false, S, PM, P).get(0).key());
@@ -279,8 +307,12 @@ public final class ClothingRulesTest {
 		check("plain armor: no line", TempTooltips.armor(Family.PLAIN, 0, false, X, PM, P).isEmpty());
 		eq("prismarine piece: 25%", "25", TempTooltips.armor(Family.PRISMARINE, 0, false, X, PM, P).get(0).args().get(0));
 		var felsic = TempTooltips.armor(Family.EPIC, 0, true, X, PM, P);
-		eq("felsic: second line, chilly's cold edge", java.util.List.of(k + "felsic", "-25"),
-				java.util.List.of(felsic.get(1).key(), felsic.get(1).args().get(0)));
+		eq("felsic per piece (CS-135): second line, 25% below chilly's cold edge", java.util.List.of(k + "felsic", "25", "-25"),
+				java.util.List.of(felsic.get(1).key(), felsic.get(1).args().get(0), felsic.get(1).args().get(1)));
+		eq("leather piece (CS-188): toward the middle", java.util.List.of(k + "toward", "3.8", "0"),
+				java.util.List.of(TempTooltips.armor(Family.LEATHER, 0, false, X, PM, P).get(0).key(),
+						TempTooltips.armor(Family.LEATHER, 0, false, X, PM, P).get(0).args().get(0),
+						TempTooltips.armor(Family.LEATHER, 0, false, X, PM, P).get(0).args().get(1)));
 		var kinds = InsulationKinds.parse(InsulationKinds.DEFAULT_LINES);
 		var wool = TempTooltips.insulation(kinds.get("wool"), 0, X, PM, P);
 		eq("wool piece: +2.8 while colder than the middle", java.util.List.of(k + "while_colder", "+2.8", "0"),

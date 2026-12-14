@@ -1379,7 +1379,7 @@
 		#Share slower per worn armor piece (4 pieces = 40%).
 		#Range: 0.0 ~ 1.0
 		armorPiece = 0.1
-		#Share slower per warming clothing piece (clothes_chilly, clothing_cold), in place of armorPiece.
+		#Share slower per warming clothing piece (leather, warm_chilly, warm_cold), in place of armorPiece.
 		#Range: 0.0 ~ 1.0
 		warmPiece = 0.15
 		#Never slower than this share.
@@ -1392,7 +1392,7 @@
 	#armor, insulation, Warmth and Frigidness, foods. A Cosmetic Armor Reworked slot overrides the real slot (CS-61).
 	[temperature.clothing]
 		#Item tag prefix of the families: metal, netherite, epic, dragon, bone, diamond, prismarine,
-		#wooden, cardboard, slime, clothes_chilly, clothing_cold, clothing_warm, sun_hat, shell, hats, elytra.
+		#wooden, cardboard, slime, leather, warm_chilly, warm_cold, cool, sun_hat, shell, hats, elytra.
 		familyTagPrefix = "creativeelements:clothing/"
 		#Felsic: a full set keeps the body from falling past chilly (row temperature #90).
 		felsicTag = "creativeelements:clothing/felsic"
@@ -1428,16 +1428,19 @@
 		#Slime: levels warmer from warm's hot edge up (never into burning).
 		#Range: 0.0 ~ 10.0
 		slimeHigh = 2.0
-		#Chilly-weather clothes: levels warmer, up to warm's hot edge.
+		#Leather (CS-188): levels toward comfortable's middle from either side, never past it.
+		#Range: 0.0 ~ 10.0
+		leather = 1.0
+		#Warm clothing for chilly weather: levels warmer, up to warm's hot edge.
 		#Range: 0.0 ~ 10.0
 		clothesChilly = 1.5
-		#Cold-weather clothes: levels warmer, up to hot's burning edge.
+		#Warm clothing for cold weather: levels warmer, up to hot's burning edge.
 		#Range: 0.0 ~ 10.0
 		clothingCold = 2.5
-		#Warm-weather clothes: levels cooler, down to chilly's cold edge (sun hats: in heat only, down to the middle).
+		#Cool clothing: levels cooler, down to chilly's cold edge (sun hats: in heat only, down to the middle).
 		#Range: 0.0 ~ 10.0
 		clothingWarm = 1.5
-		#Warm-weather clothes below comfortable's middle: this share of it.
+		#Cool clothing below comfortable's middle: this share of it.
 		#Range: 0.0 ~ 1.0
 		clothingWarmBelow = 0.5
 		#Prismarine: share of the water and rain effect a full set takes away.
@@ -1451,10 +1454,11 @@
 		insulationMax = 2.0
 		#Insulation kinds sewn at the sewing table (row temperature #55, families doc 3d): kind|side|setBonus|insulators|madeOf|returns.
 		#side: heat, cold, both or immune (dragon scales: the piece counts as dragon armor). setBonus: levels for four
-		#insulated pieces, each piece its slotShares share. insulators and madeOf: item ids, #tags or namespace:prefix*,
-		#space separated; madeOf armor cannot take its own kind. returns: the item unsewing gives back (blank: the sewn item).
+		#insulated pieces, each piece its slotShares share. A kind's items are the item tag creativeelements:insulation/<kind>
+		#(CS-133); insulators adds more (blank in the shipped lines). insulators and madeOf: item ids, #tags or
+		#namespace:prefix*, space separated; madeOf armor cannot take its own kind. returns: the item unsewing gives back (blank: the sewn item).
 		#Cost: 2 items, 4 for a chestplate. Dragon armor cannot be insulated.
-		insulationKinds = ["leather|both|0.5|minecraft:leather|minecraft:leather_helmet minecraft:leather_chestplate minecraft:leather_leggings minecraft:leather_boots|", "thermoweave|both|2.0|cold_sweat:chameleon_molt|cold_sweat:chameleon_*|", "manaweave|both|2.0|botania:manaweave_cloth|botania:manaweave_*|", "canvas|both|0.5|farmersdelight:canvas||", "hemp_fiber|both|0.5|immersiveengineering:hemp_fiber||", "dragon_scales|immune|0|dragonloot:dragon_scale|dragonloot:dragon_*|", "plastic|heat|1.75|pneumaticcraft:plastic||", "hoglin_hide|heat|1.5|nethersdelight:hoglin_hide|cold_sweat:hoglin_*|", "silk|heat|1.5|wardrobe:silk||", "kangaroo_hide|heat|1.25|alexsmobs:kangaroo_hide||", "shed_snake_skin|heat|1.25|alexsmobs:shed_snake_skin||", "ocelot_skin|heat|1.0|wardrobe:ocelot_skin||", "phantom_membrane|heat|1.0|minecraft:phantom_membrane||", "cotton_boll|heat|1.0|rusticdelight:cotton_boll||", "rabbit_hide|heat|0.75|minecraft:rabbit_hide||", "clouds|heat|0.5|cloudstorage:cloud||", "dead_bush|heat|0.25|minecraft:dead_bush||", "bark|cold|0.25|#immersive_weathering:bark creativecommon:bark farmersdelight:tree_bark||", "paper|cold|0.25|minecraft:paper||", "wool|cold|0.75|#minecraft:wool|wardrobe:wool_vest_chestplate|", "feathers|cold|0.75|#forge:feathers create_crush_everything:feather_fluff||create_crush_everything:feather_fluff", "fox_hide|cold|1.0|wardrobe:fox_hide|wardrobe:fox_hat_helmet|", "goat_fur|cold|1.25|cold_sweat:goat_fur|cold_sweat:goat_fur_*|", "snow_fox_hide|cold|1.25|wardrobe:snow_fox_hide|wardrobe:snow_fox_hat_helmet|", "bison_fur|cold|1.5|alexsmobs:bison_fur||", "bear_fur|cold|1.5|alexsmobs:bear_fur||", "ravager_hide|cold|1.75|quark:ravager_hide||", "rubber|cold|1.75|create_dd:rubber||"]
+		insulationKinds = ["leather|both|0.5||minecraft:leather_helmet minecraft:leather_chestplate minecraft:leather_leggings minecraft:leather_boots|", "thermoweave|both|2.0||cold_sweat:chameleon_*|", "manaweave|both|2.0||botania:manaweave_*|", "canvas|both|0.5|||", "hemp_fiber|both|0.5|||", "dragon_scales|immune|0||dragonloot:dragon_*|", "plastic|heat|1.75|||", "hoglin_hide|heat|1.5||cold_sweat:hoglin_*|", "silk|heat|1.5|||", "kangaroo_hide|heat|1.25|||", "shed_snake_skin|heat|1.25|||", "ocelot_skin|heat|1.0|||", "phantom_membrane|heat|1.0|||", "cotton_boll|heat|1.0|||", "rabbit_hide|heat|0.75|||", "clouds|heat|0.5|||", "dead_bush|heat|0.25|||", "bark|cold|0.25|||", "paper|cold|0.25|||", "wool|cold|0.75||wardrobe:wool_vest_chestplate|", "feathers|cold|0.75|||create_crush_everything:feather_fluff", "fox_hide|cold|1.0||wardrobe:fox_hat_helmet|", "goat_fur|cold|1.25||cold_sweat:goat_fur_*|", "snow_fox_hide|cold|1.25||wardrobe:snow_fox_hat_helmet|", "bison_fur|cold|1.5|||", "bear_fur|cold|1.5|||", "ravager_hide|cold|1.75|||", "rubber|cold|1.75|||"]
 		#Warmth and Frigidness (Hearth, Boiler, Icebox): flat levels, capped at warm and chilly.
 		#Range: 0.0 ~ 10.0
 		thermal = 2.5

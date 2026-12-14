@@ -99,7 +99,7 @@ public final class MobRules {
 
 	/**
 	 * Felt value with worn cooling clothing too (row temperature #79, CS-75): warm pieces pull it up to comfortable's
-	 * middle on the cold side, cooling pieces (the clothing_warm family: Wardrobe desert and savanna clothes) down to it on
+	 * middle on the cold side, cooling pieces (cool clothing: Wardrobe desert and savanna clothes; sun hats; leather, which pulls both ways, CS-188) down to it on
 	 * the hot side.
 	 */
 	public static double felt(double reading, double shift, int warmPieces, int coolPieces, MobParams mp, TempParams p) {

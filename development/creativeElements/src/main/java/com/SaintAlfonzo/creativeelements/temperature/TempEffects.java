@@ -100,6 +100,7 @@ public final class TempEffects {
 		MinecraftForge.EVENT_BUS.addListener(TempEffects::onEffectAdded);
 		MinecraftForge.EVENT_BUS.addListener(FoodTemp::onFinish);
 		MinecraftForge.EVENT_BUS.addListener(FoodTemp::onAttack);
+		MinecraftForge.EVENT_BUS.addListener(FoodTemp::onApplicable);
 	}
 
 	@Nullable

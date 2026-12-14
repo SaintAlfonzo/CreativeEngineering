@@ -70,29 +70,31 @@ ServerEvents.tags('item', e => {
 	// Slime: warmer from mid-cold, more the warmer it is, never into burning.
 	t.add(e, i.t_clothing_slime, [i.ia_slime_helmet, i.ia_slime_chestplate, i.ia_slime_leggings, i.ia_slime_boots,
 		i.sticky_boots_boots])
-	// Chilly-weather clothes: 1.5 levels warmer, up to warm's hot edge.
-	t.add(e, i.t_clothing_clothes_chilly, [i.leather_helmet, i.leather_chestplate, i.leather_leggings, i.leather_boots,
+	// Leather (CS-188): toward comfortable's middle by 1 level from either side, never past it (warm and cool clothing
+	// do 1.5 times that on their own side). Leather (vanilla, goggles, backtank, top hat), the Vinery apron, leggings
+	// and boots (CS-129), chef's hats like a leather helmet (CS-167), Wardrobe's leather, brewing and fishing aprons.
+	t.add(e, i.t_clothing_leather, [i.leather_helmet, i.leather_chestplate, i.leather_leggings, i.leather_boots,
 		i.goggle_leather_helmet, i.leather_backtank, i.leather_top_hat_helmet,
-		i.ia_robe_helmet, i.ia_robe_chestplate, i.ia_robe_leggings, i.ia_robe_boots,
-		i.ia_divine_helmet, i.ia_divine_chestplate, i.ia_divine_leggings, i.ia_divine_boots,
 		i.vinemaker_apron, i.vinemaker_leggings, i.vinemaker_boots,
-		// CS-167: chef's hats like a leather helmet, IE earmuffs chilly-weather clothing; Wardrobe aprons like the Vinery
-		// apron (CS-188 default)
 		i.black_chefs_hat, i.blue_chefs_hat, i.brown_chefs_hat, i.cyan_chefs_hat, i.gray_chefs_hat, i.green_chefs_hat,
 		i.light_blue_chefs_hat, i.light_gray_chefs_hat, i.lime_chefs_hat, i.magenta_chefs_hat, i.orange_chefs_hat,
 		i.pink_chefs_hat, i.purple_chefs_hat, i.red_chefs_hat, i.white_chefs_hat, i.yellow_chefs_hat,
-		i.earmuffs, i.leather_apron, i.brewing_apron, i.fishing_apron])
-	// Cold-weather clothes: 2.5 levels warmer, never into burning.
-	t.add(e, i.t_clothing_clothing_cold, [i.snowy_helmet, i.snowy_chestplate, i.snowy_leggings, i.snowy_boots,
+		i.leather_apron, i.brewing_apron, i.fishing_apron])
+	// Warm clothing for chilly weather (temperature #106): 1.5 levels warmer, up to warm's hot edge. IA robe and divine,
+	// IE earmuffs (CS-167).
+	t.add(e, i.t_clothing_warm_chilly, [i.ia_robe_helmet, i.ia_robe_chestplate, i.ia_robe_leggings, i.ia_robe_boots,
+		i.ia_divine_helmet, i.ia_divine_chestplate, i.ia_divine_leggings, i.ia_divine_boots, i.earmuffs])
+	// Warm clothing for cold weather (temperature #106): 2.5 levels warmer, never into burning.
+	t.add(e, i.t_clothing_warm_cold, [i.snowy_helmet, i.snowy_chestplate, i.snowy_leggings, i.snowy_boots,
 		i.snowy_hood_covered_helmet, i.taiga_helmet, i.taiga_chestplate, i.taiga_leggings, i.taiga_boots,
 		i.wool_vest_chestplate, i.cs_goat_fur_helmet, i.cs_goat_fur_chestplate, i.cs_goat_fur_leggings, i.cs_goat_fur_boots,
 		i.froststalker_helmet, i.moose_headgear, i.snow_fox_hat_helmet, i.fox_hat_helmet, i.frontier_cap])
-	// Warm-weather clothes: 1.5 levels cooler (half below comfortable's middle), down to chilly's cold edge.
-	t.add(e, i.t_clothing_clothing_warm, [i.desert_helmet, i.desert_chestplate, i.desert_leggings, i.desert_boots,
+	// Cool clothing (temperature #106): 1.5 levels cooler (half below comfortable's middle), down to chilly's cold edge.
+	t.add(e, i.t_clothing_cool, [i.desert_helmet, i.desert_chestplate, i.desert_leggings, i.desert_boots,
 		i.jungle_chestplate, i.jungle_leggings, i.jungle_boots, i.savanna_chestplate, i.savanna_leggings, i.savanna_boots,
 		i.unsettling_kimono, i.chiton, i.roadrunner_boots, i.flying_fish_boots, i.emu_leggings,
 		i.cs_hoglin_helmet, i.cs_hoglin_chestplate, i.cs_hoglin_leggings, i.cs_hoglin_boots])
-	// Sun hats (CS-43): heat protection only, as warm-weather clothes above comfortable's middle.
+	// Sun hats (CS-43): heat protection only, as cool clothing above comfortable's middle.
 	t.add(e, i.t_clothing_sun_hat, [i.sombrero, i.straw_hat, i.summerhat, i.farmers_hat]) // farmer's hat (CS-167)
 	// No temperature effect (the tooltip says so): cardboard, hats with no cold or warm theme, elytra.
 	t.add(e, i.t_clothing_cardboard, [i.cardboard_helmet, i.cardboard_chestplate, i.cardboard_leggings, i.cardboard_boots])
@@ -110,8 +112,29 @@ ServerEvents.tags('item', e => {
 	t.add(e, i.t_clothing_elytra, [i.elytra, i.tarantula_hawk_elytra, i.custom_elytra, i.glider]) // IE glider (CS-167)
 	// Cool clothing (tooltip and JEI page): every family that cools in heat.
 	t.add(e, i.t_cool_clothing, [i.t_clothing_metal, i.t_clothing_netherite, i.t_clothing_epic, i.t_clothing_dragon,
-		i.t_clothing_diamond, i.t_clothing_bone, i.t_clothing_shell, i.t_clothing_wooden, i.t_clothing_clothing_warm,
-		i.t_clothing_sun_hat])
+		i.t_clothing_diamond, i.t_clothing_bone, i.t_clothing_shell, i.t_clothing_wooden, i.t_clothing_cool,
+		i.t_clothing_sun_hat, i.t_clothing_leather])
+
+	// Insulation kinds (temperature #55, #56; CS-133; families doc 3d): the items in creativeelements:insulation/<kind>
+	// sew as that kind at the sewing table; side, set bonus, own-material armor and return item stay in
+	// [temperature.clothing] insulationKinds.
+	// G5 begin: each list is handed to t.add below, which skips ids of absent mods
+	var kinds = {
+		leather: [i.leather], thermoweave: [i.cs_chameleon_molt], manaweave: [i.manaweave_cloth], canvas: [i.canvas],
+		hemp_fiber: [i.hemp_fiber], dragon_scales: [i.dragon_scale],
+		plastic: [i.plastic], hoglin_hide: [i.nethersdelight_hoglin_hide], silk: [i.wardrobe_silk],
+		kangaroo_hide: [i.kangaroo_hide], shed_snake_skin: [i.shed_snake_skin], ocelot_skin: [i.wardrobe_ocelot_skin],
+		phantom_membrane: [i.phantom_membrane], cotton_boll: [i.cotton_boll], rabbit_hide: [i.rabbit_hide],
+		clouds: [i.cloudstorage_cloud], dead_bush: [i.dead_bush],
+		bark: [i.any_bark, i.tree_bark], paper: [i.paper], wool: [i.any_wool], feathers: [i.any_feather, i.feather_fluff],
+		fox_hide: [i.wardrobe_fox_hide], goat_fur: [i.cs_goat_fur], snow_fox_hide: [i.wardrobe_snow_fox_hide],
+		bison_fur: [i.bison_fur], bear_fur: [i.bear_fur], ravager_hide: [i.ravager_hide], rubber: [i.rubber],
+	}
+	// G5 end
+	Object.keys(kinds).forEach(k => {
+		if (!i['t_insulation_' + k]) { console.error('[creativeelements] no dict key t_insulation_' + k); return }
+		t.add(e, i['t_insulation_' + k], kinds[k])
+	})
 
 	// Food (2.13): warm foods 1 level warmer, cold foods 1 level cooler (never past comfortable), spicy 2 levels warmer
 	// with no cap, each for 3 minutes. Canned food is eaten cold from the can, so cans are neither (chili stays spicy).
