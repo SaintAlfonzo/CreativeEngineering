@@ -102,6 +102,11 @@ built 2026-12-06.
   crevasses 1 or 2 more lid layers already cracked twice (FB-4). Thin ice holds its water over air (Creative Compat
   `IwThinIceNoSpillMixin`: water never spreads out of a thin ice block). 26.4's brittle ice stays removed in the pack. Strays at 26.4's weight 10 (`mob_spawns.json` rule `stray_ice_caves`); the Frostbitten rule is part
   A's. No snow patches (EX-14).
+- **Rare ice in the ice caves** (CS-159, CS-216, `mod-integration #162`; Creative Worldgen pack
+  `packs/frostbittenbackport+immersive_weathering+rare_ice+terralith/`, loaded only with Rare Ice): Rare Ice's own vein
+  (`rare-ice:rare_ice`, 3 a chunk, y bottom+32 to top-32, biome tag `#creativeworldgen:ice_cave/lined`) runs again
+  after the lining and the crevasses so their ice is reached at Rare Ice's density. Rare ice is worldgen only: water
+  the pack freezes becomes plain ice (CS-216).
 - **Ice crystals in extreme ice biomes** (CS-172; Creative Worldgen `packs/frostbittenbackport+immersive_weathering/`,
   placed feature `ice_crystals/surface`, biome tag `#creativeworldgen:ice_crystal/extreme`: frozen peaks, jagged peaks
   and snowy slopes (CS-191), ice spikes,
@@ -222,8 +227,8 @@ In game, part B (`temperature #31`, `#32`; UI checks also in [user_checks.md](te
 - [ ] **FBB-39 Ice cave layout:** a new world, `/locate biome terralith:cave/ice_caves`, walk a cave and dig into a
   wall -> walls mostly packed ice 3 to 4 blocks thick over a permafrost shell 2 blocks thick (out to 5 or 6 blocks
   from the air), then stone; about one wall in five shows the permafrost; floors commonly under 1 to 3 blocks of ice or snow block; raised permafrost bumps carry
-  cryosol patches; ores stay in place; outside the biome the caves are stone. `logs/latest.log` has no worldgen
-  errors. (CS-172, CS-190, `temperature #105`; headless CWG-H01)
+  cryosol patches; ores stay in place; with Rare Ice, rare ice sits in the ice and packed ice at Rare Ice's density; outside the biome the caves are stone. `logs/latest.log` has no worldgen
+  errors. (CS-172, CS-190, CS-159, `temperature #105`, `mod-integration #162`; headless CWG-H01)
 - [ ] **FBB-40 Ice crystals everywhere icy:** in the Terralith ice caves crystals stand on packed ice, ice, snow,
   permafrost and stone floors alike (`temperature #43`); a new world at `/locate biome minecraft:frozen_peaks`,
   `minecraft:jagged_peaks`, `minecraft:snowy_slopes`, `minecraft:ice_spikes`, a frozen ocean's icebergs and

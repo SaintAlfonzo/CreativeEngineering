@@ -5,6 +5,8 @@
 replacing its temperature rules with the pack's own) and for snow (deep snow, the Snow! Real Magic integration, snow
 drifts in worldgen). Row status and row text stay in `todo.csv`.
 
+**Plan finished (2026-12-13, owner):** every rework row is built and at Testing or later. Stays open: `creative-split #5` (id rename, Pinned, waits for the Creative Atmosphere merge `creative-split #20`), `temperature #109` and `mod-integration #169` (later), `temperature #99`, `#116` (pinned), `temperature #100` (Planned), and CS-218 (effect icon variants, not blocking; [decisions](plan_cold_sweat_decisions.md)). Writeups and test lists were brought up to date (cold_sweat.md, creative_elements.md, weather.md and the others in section 12); the changelog bullet is in the Temperature and Snow family.
+
 Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
 [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-67 to CS-103 built defaults still to review, CS-118 and CS-119 open; CS-34 to CS-66 and CS-109 to CS-112 answered 2026-12-10, section 10; CS-104 to CS-108 answered, section 9; raised by phases 0 to 7, snow steps S1 to S4 and S6 and the 26.4 backports). What the mod contains, its overlaps with the pack and the
 steps to add the jar: [cold_sweat.md](cold_sweat.md).
@@ -1733,3 +1735,5 @@ hot-side 15% slowness and the cave centipede's burning Slowness I removed), burn
 the 2.6 table, the hot and burning effect descriptions and `[temperature.effects] slowness` comment follow. Headless
 CSW-H60 added, CSW-H57 and the centipede check updated; live CSW-25, -26, -27, -235 updated, CSW-244 added (user check). Effect icon variants not
 made: no badge-free base or separate badge in the owner's art (CS-218 open). Creative Elements installed (restart).
+
+Plan finished (2026-12-13): writeups, test lists, user checks, agent notes (precipitation rule and PrecipTable harness, Calendar and Elements boundary, ice cave lining, comfortable family, per-fluid sticky overlay, test-bot immunity) and the changelog bullet are done. Open: `creative-split #5` (Pinned until the Creative Atmosphere merge, `creative-split #20`), `temperature #109`, `mod-integration #169` (later), `temperature #99`, `#116` (pinned), `temperature #100` (Planned), CS-218 (icon variants).

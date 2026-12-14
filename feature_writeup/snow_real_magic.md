@@ -31,7 +31,7 @@ snow tweak integrate with Immersive Weathering, melting and the other mods that 
 | Upstream and interplay bugs B1 to B7 | 3.3 | 1 blocker, 6 others |
 | Fold-in steps | 4, 4b | part A built 2026-11-25 (steps 1 to 9, 13; config step 10 written as a plan until the first boot); part B (scoops, overlay, WTHIT name, blizzards, salt, look toggle) open |
 | Decisions D1 to D14 | 5, 5b | answered 2026-11-24 (R1 to R19) |
-| Tests SRM-01 to SRM-45 | 8 | drafted; SRM-33 to SRM-38 for the snow rules (plan_cold_sweat.md section 6); SRM-40 to SRM-44 for snowlogged partial blocks (`mod-integration #163`; stairs to 4 layers, top slabs, salt 2 layers 2026-12-13); SRM-45 snow on paths and farmland (`mod-integration #128`) |
+| Tests SRM-01 to SRM-45 | 8 | SRM-33 to SRM-38 snow rules (plan_cold_sweat.md section 6); SRM-39 freezing fan snow (`mod-integration #165`); SRM-40 to SRM-44 snowlogged partial blocks (`mod-integration #163`, 4d); SRM-45 snow on paths and farmland (`mod-integration #128`, 4e) |
 
 - Dependencies: Kiwi 8 (already in `mods/` for Per-Dimension Game Rules), Forge 43.2+. Optional: Jade (not in the pack;
   WTHIT is), Rubidium (in the pack: SRM's two Rubidium renderer mixins apply), Serene Seasons (in the pack: SRM's
@@ -371,23 +371,36 @@ Ruling CS-39 with the readings CS-161 and CS-162 (plan_cold_sweat_decisions.md).
 `compat/SrmHeldSnow` holds the rules; every SRM type stays in its `Impl`.
 
 - **Count.** SRM's snow-holding `fence`, `fence2`, `fence_gate`, `wall` hold 1 to 8 layers around the base, `slab` 1 to
-  4 on the slab's top half, `stairs` their 1-layer cap. The count is an int on `SnowBlockEntity.Options`
+  4 on the slab's top half, `stairs` 1 to 4 on the lower step. The count is an int on `SnowBlockEntity.Options`
   (`mixin/SrmLookOptionsMixin`, beside the R19 look flag), saved and sent to clients under `CreativeElementsLayers`
   by `mixin/SrmLookSaveMixin`; 0 means SRM's own one layer where snow can lie (`options.renderBottom`).
 - **Shapes and look.** `mixin/SrmHeldLayersMixin` adds `layers()` and `onShovel()` to the four classes (fence covers
   `fence2`); SRM's collision, outline, occlusion and chunk render read `layers()` through `getSnowState`, so they draw
   and collide as a vanilla snow layer of that height. No new model or texture. The slab's fixed shapes are answered by
-  `mixin/SrmSlabShapeMixin`.
+  `mixin/SrmSlabShapeMixin`. Stairs beyond 1 layer draw a vanilla snow layer model clipped to the space the upper step
+  leaves (`compat/ClippedModel`, CS-161 deltas).
+- **Walking.** Bottom slab and stairs snow is walk-through (the player stands on the block) until 4 layers; at 4 it is
+  solid at 14 px. A **top slab** takes 1 to 4 layers under it (by hand, a snow layer item on its underside; SRM's slab
+  holder holds the top slab); at 4 the space is solid.
 - **Snow in and out.** `Hooks.placeLayersOn` (storm piling, snowfall, falling snow) adds to the count and spills the
   rest onto the cell above; `Hooks.canSnowSurvive` lets snow lie on a full one; a fence SRM converts takes all the
   layers at once. Random-tick melting, the storm melt, the 2-layer shovel scoop and the sneak hand scoop take one layer
-  at a time. `surface/SnowPiles` counts these blocks as pile cells (a slab's snow from the block floor, 4 more);
+  at a time. **Salt** melts 2 layers a melt from any snow-holding block, **heat** (torch, fire) 1.
+  `surface/SnowPiles` counts these blocks as pile cells (a slab's snow from the block floor, 4 more);
   `SrmSnowfall` rests a column under a fence on the block below it.
 - **Breaking** (`BlockEvent.BreakEvent`): a shovel, or any tool or the hand at 5 to 8 layers, mines the snow (the bare
   block stays, the snow drops as a snow layer of that height to that tool); otherwise the block breaks with its drops
-  and the snow stays as a plain snow layer where one can lie.
-- **Not covered.** Walk-through and sinking apply to plain snow layers only; deeper stairs snow needs a stairs-shaped
-  snow model (CS-161 option b).
+  and the snow stays as a plain snow layer where one can lie. Drops are what a plain layer of that height drops.
+- **Not covered.** Snow on copycat, framed and other vanilla shapes is `mod-integration #169` (later).
+
+## 4e. Snow on paths and farmland (`mod-integration #128`, CS-170, CS-213)
+
+- Snow lies on dirt paths and farmland and survives there (farmland is not trampled to dirt by it); breaking it leaves
+  the short block as before. Storm piling counts them like any ground.
+- Both blocks are 15/16 high, so a layer would float 1/16 above them. `surface/SnowGapModels` (client, at model bake)
+  gives the single-layer model a second layer drawn one layer lower, filling the gap: one layer reads as 2 (one at normal
+  height, one reaching down). **Only for a single layer** (CS-213); 2 layers and more sit at their normal height and the
+  gap shows. Shape and drops unchanged, no new art.
 
 ## 5. Decisions for the owner
 

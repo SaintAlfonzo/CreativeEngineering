@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Scratch fixes plan (2026-12-10)
 
+**Plan finished (2026-12-13):** every row of this plan is at Testing or later (`python3 tools/todo.py find --plan plan_scratch_fixes_1210.md --open` lists Testing rows only); the writeups and tests the rows link are current; the changelog bullets go in the "Food and Farming Fixes" family of `unreleased.md`. What is left is the owner's retest list in the hand-over.
+
 **Type:** plan ([layout.md](todo/layout.md) type b). The running record for fixing every FAIL of the scratch runs of
 2026-12-08 to 2026-12-10 (r1208fr, r1209ff, r1209oxdb, r1210pb, r1210u, r1210c, r1210s1; run docs
 [scratch_run_2026-12-09b.md](testing/scratch_run_2026-12-09b.md), [scratch_run_2026-12-09c.md](testing/scratch_run_2026-12-09c.md),
@@ -86,12 +88,11 @@ Jars below are rows of `jar_archive/installed.csv` (2026-12-10 and 2026-12-11).
 
 ### Open after the build
 
-Rows of this plan not at Testing or Complete (`tools/todo.py find "" --plan plan_scratch_fixes_1210.md --open`):
-- hearth-and-harvest #18: built; the block-cut retest passed (2026-12-11), so the hold is lifted and the other session
-  installs creativecommon after its wave 2 run ([orchestration_2026-12-11.md](testing/orchestration_2026-12-11.md)).
-- raspberry-pie-publish #57, tooltips #24: Bug, open.
-- blockrunner #34 (Bug), hearth-and-harvest #17 (Planned): cause not found; the next run logs each cow's death cause and the
-  aura reads (CQ-SINK-07, SQ-HH-1300).
-- Testing but waiting on a diagnostic rerun: food-tuning #54 (Lava Walker sinks; plan_raspberry_pie.md owns it), drinks #22 (kettle: campfire state and
-  NBT now logged). electrified-blocks #14 is built by the other session's Creative Engineering lane.
-- Six seasoning overlays wait on owner art (food/seasoning #9); they use the salt overlay until then.
+Rows of this plan not at Testing or Complete: none (2026-12-13). Rows that wait on a rerun or on the owner:
+- `raspberry-pie-publish #57`, `tooltips #24`, `hearth-and-harvest #17`, `#18`, `#20`, `blockrunner #34`: built or
+  decided in lane C of 2026-12-13 (see the entry above); retest CQ-RPI-85, CQ-RPI-07, CQ-HH-102, SQ-HH-1300, CQ-HH-101,
+  CQ-SINK-07.
+- `food-tuning #54` (Lava Walker sinks; [plan_raspberry_pie.md](plan_raspberry_pie.md) owns it), `drinks #22` (kettle:
+  campfire state and NBT logged): Testing, waiting on a diagnostic rerun.
+- `electrified-blocks #14`: built by the shocked and electrified plan's Creative Engineering lane.
+- Six seasoning overlays wait on owner art (`food/seasoning #9`); they use the salt overlay until then.

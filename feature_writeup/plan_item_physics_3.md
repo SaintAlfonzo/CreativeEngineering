@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Item physics 3 plan (2026-12-09)
 
+**Plan finished (2026-12-13):** every row is at Testing (`python3 tools/todo.py find --plan plan_item_physics_3.md --open` lists Testing rows only); decisions Q6 to Q8 are answered (R51: operator-only JEI items for creative, admin and cheats players, `jei-coverage #39` rebuilt 2026-12-13); [item_physics.md](item_physics.md) 9.6.2, section 8 and tests IP-58 to IP-65 are current. Changelog: the "Item Physics" family's JEI line was reworded for R51.
+
 **Type:** plan ([layout.md](todo/layout.md) type b). The running record for applying the owner's long-tail review of
 2026-12-09 (rulings R39 to R44, [item_physics.md](item_physics.md) 9.6.2). Follows
 [plan_item_physics_2.md](plan_item_physics_2.md) (finished 2026-12-09). Row status and text stay in `todo.csv`; how

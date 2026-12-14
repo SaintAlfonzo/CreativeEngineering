@@ -790,6 +790,7 @@ questions, failures and looks moved here.
 - 2026-12-13: section 4.24 deltas built (orchestration 2026-12-13, lane C): DF36 grass off in arid, DF40 tooltip words
   (`crops #66`), DF38 Mirage Isles fungal (`seasons #4`), DF41 mini melon typed warm_wet (`crops #65`) in Creative
   Calendar and its runtime data; DF49 small Dark Fire frames get vanilla portal blocks (`generators-and-tests #54`,
-  Creative Magic). Not built: DF50 (`blockrunner #37`, needs a Creative Common block_dict key, asked), DF42 to DF48
-  (wood cut redesign: Creative Common and an intake first). DF37, DF39, DF51 need no change. No changelog bullet (plan
+  Creative Magic); DF50 honey and slime in `#framedblocks:frameable` (`blockrunner #37`, Creative Common key
+  `b.t_framedblocks_frameable`, tag in `blocktags.js`; BR-15 tests framed honey -0.055). Not built: DF42 to DF48
+  (wood cut redesign: an intake first). DF37, DF39, DF51 need no change. No changelog bullet (plan
   not finished).

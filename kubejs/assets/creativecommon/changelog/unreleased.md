@@ -25,7 +25,7 @@
   - Clouds rest on water and burn; bottled clouds act like water bottles.
   - About 350 more modded items have a material: paper, cloth and hats rest on water, metal parts and tools sink and survive fire, bottled fluids act like bottles [sank and burned, or followed their mod].
   - Placeholder, icon and dummy items and the Yuushya modelling templates are hidden from JEI.
-  - Command blocks, barriers, debug items and creative-only items show in JEI only to operators and to creative players in single player [shown to everyone].
+  - Command blocks, barriers, debug items and creative-only items show in JEI only to creative-mode players, operators and players with cheats [shown to everyone].
   - Cold Sweat hide armor, waterskins and the thermometer and the Frostbitten sharp icicle have a material [sank and burned].
 - **Fixed:** Dedicated servers failed to start with the pack's world physics mod.
 - **Removed:** Dimensional Paintings and Witch Mobility; their items and brooms are gone from worlds.
@@ -108,11 +108,19 @@
   - Icicles are weapons: 3.5 attack damage, 2 attack speed, with durability; Sharp Icicle is merged into them.
   - Cold structure chests hold cold-weather clothing; hot ones hold warm-weather clothing and sun hats.
   - Snow drifts and frozen corpses with cold equipment generate in snowy biomes.
+  - Rain and snow follow one rule: the biome's season and the time of day decide, with a 3-day blend at season borders (night snow, day rain) and a day-to-night swing; fixed height snowlines (temperate 320, cold 192, frozen everywhere) [a snow line near y80]; height never decides snow; falling snow reaches down pits to y16; blizzards only in winter where snow is seasonal; frozen biomes snow even without declared precipitation.
+  - Heat levels no longer slow you; Burning lets you sprint. Sticky fluids (honey, slime, chocolate, milk) slow you on the ground and drip their own color.
+  - Leather is chilly-weather clothing; aprons and simple hats are comfortable equipment. Sun hats suit hot places; Warmed and Chilled replace Warmth and Frigidness.
+  - Snowballs, ice balls, icicles and stray arrows cool what they hit; ice caves have an ice lining and crystals; thicker rare ice grows in ice caves only [also in freezing water].
+  - Temperature effect icons use the new seven-level art.
   - From Minecraft 26.4: Frostbitten, the Frost effect, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
 
 ## Food and Farming Fixes <!-- icon: minecraft:cooked_beef -->
 
 - **Fixed:** Food, farming and cooking corrections:
+  - A stack of waffles gives one waffle per click [took the whole stack].
+  - Cheese molds show the Placeable tooltip line.
+  - Tempting and Pungent auras draw mobs to players holding the effect [missed some].
   - Campfires no longer burn their own cooked output.
   - Canned sushi (rice rolls) is removed; sushi cannot be canned.
   - Ghast tentacles and their recipes are removed from Hostile Delight; Hostile Delight items have new names.

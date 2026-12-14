@@ -118,7 +118,7 @@ same pass as the renames.
 | `EP-` | [enchant_power.md](../enchant_power.md) |  |  |  |
 | `EX-` | [exposure.md](../exposure.md) |  |  |  |
 | `EXD-` | [extra_delight.md](../extra_delight.md) |  |  |  |
-| `FBB-` | [frostbitten_backport.md](../frostbitten_backport.md) |  |  | new 2026-12-06, Frostbitten Backport (26.4 backports, plan_cold_sweat.md 2.8) |
+| `FBB-` | [frostbitten_backport.md](../frostbitten_backport.md) |  |  | new 2026-12-06, Frostbitten Backport (26.4 backports, plan_cold_sweat.md 2.8); FBB-39 to FBB-41 added 2026-12-13 (ice cave layout, ice crystals, broken thin ice) |
 | `FDI-` | [food_dictionary.md](../food_dictionary.md) | SQ-FDI (7) |  | not in the README index yet |
 | `FF-` | [food_families.md](../food_families.md) | CQ-FF (1), SQ-FF (3) |  |  |
 | `FFH-` | [food_families.md](../food_families.md) | SQ-FFH (3) |  | not in the README index yet |
@@ -215,7 +215,7 @@ same pass as the renames.
 | `SMO-` | [smoothies.md](../smoothies.md) | CQ-SMO (2), SQ-SMO (6) | plan_smoothies.md | new 2026-11-23 (`sweets #8`, `#9`) |
 | `SN-` | [sticky_notes.md](../sticky_notes.md) | SQ-SN (4) |  |  |
 | `SP-` | [plan_1.0.3.md](../plans_archive/plan_1.0.3.md) |  |  | not in the README index yet |
-| `SRM-` | [snow_real_magic.md](../snow_real_magic.md) |  | plan_cold_sweat.md | integration report 2026-11-24; SRM-33 to SRM-38 added 2026-12-06 for the snow rules; SRM-40 to SRM-44 added 2026-12-11 for snowlogged partial blocks; SRM-45 added 2026-12-13 for snow on paths and farmland |
+| `SRM-` | [snow_real_magic.md](../snow_real_magic.md) |  | plan_cold_sweat.md | integration report 2026-11-24; SRM-33 to SRM-38 added 2026-12-06 for the snow rules; SRM-39 added 2026-12-13 for the freezing fan snow; SRM-40 to SRM-44 added 2026-12-11 for snowlogged partial blocks; SRM-45 added 2026-12-13 for snow on paths and farmland |
 | `ST-` | [structure_tuning.md](../structure_tuning.md) |  | meat_blocks.md (ST-149), nether_swaps.md (ST-150 to ST-152), briefs/mobs_pillagers.md, briefs/structures_contents.md | ranges handed to other docs stay ST- (one series) |
 | `STD-` | [storage_delight.md](../storage_delight.md) | CQ-STD (1), SQ-STD (3) |  | not in the README index yet |
 | `STL-` | [stepstool.md](../stepstool.md) | SQ-STL (2) |  |  |

@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
-# Temperature: armor and insulation families (draft)
+# Temperature: armor and insulation families
 
-**Type:** design table for the temperature rework in [plan_cold_sweat.md](plan_cold_sweat.md); owner rulings of
-2026-12-08 (CS-104 to CS-108). Values marked TBD are not decided. What is built: the rows of plan section 12 (phase
-R2); readings where this table left a gap: CS-129 to CS-131.
+**Type:** reference table for the temperature families, from the rework in [plan_cold_sweat.md](plan_cold_sweat.md);
+owner rulings of 2026-12-08 (CS-104 to CS-108), readings CS-129 to CS-131, CS-188 and CS-194. Config:
+`[temperature.clothing]` in creativeelements-common.toml; the code is in
+[creative_elements.md](creative_elements.md). Values marked TBD are not decided.
 
 ## 1. Rulings it rests on (owner, 2026-12-08)
 
@@ -12,8 +13,10 @@ R2); readings where this table left a gap: CS-129 to CS-131.
   inside it queue one evaluation after it. Any reload, join, respawn, gamemode switch and death re-evaluate; a safety
   check runs once a minute. The body value is saved across sessions.
 - `/effect give` of a level effect also sets the body temperature to the middle of that level.
-- Warmth and Frigidness: a flat 2.5 levels shift, capped at warm and chilly respectively (they never push past it).
-  Some foods should apply them.
+- Warmed and Chilled (CS-137, CS-195; they replace Cold Sweat's Warmth and Frigidness): level I from a meal shifts
+  the body target 1 level, level II from a Hearth, Boiler or Icebox 2.5 levels, capped at warm and chilly
+  respectively (they never push past it). The soul sprout is not an effect: it moves the body 10 points toward warm's
+  middle over 15 seconds (`[temperature.food] soulSproutSeconds`).
 - (Replaced: drift is constant, see section 2b.)
 
 ## 2. Temperature types
@@ -40,7 +43,7 @@ R2); readings where this table left a gap: CS-129 to CS-131.
 - Untagged armor (not in a family) has no effect; hats with no theme never do, but their tooltip says so (owner, 2026-12-08). An audit of the 77 sets in
   `kubejs/exported/gear/armor_sets.csv` leaves no set untagged under the families below (vanilla, Cold Sweat and
   Create diving pieces are placed by hand; a live check against all armor items is still to do).
-- Calculation order, outside in: environment, blocks, armor, insulation, effects (Warmth, Frigidness), foods. Insulation
+- Calculation order, outside in: environment, blocks, armor, insulation, effects (Warmed, Chilled), foods. Insulation
   is a second armor layer after the outer armor; the layers do not commute, so hoglin armor with chameleon-class
   insulation differs from the reverse. Fire immunity (echo and felsic armor) keeps the body from rising past warm.
 - Dragon is its own family (temperature immune). The chameleon items are dropped from the families and need a new
@@ -68,26 +71,23 @@ Rates are TBD unless a number is given. Members are last.
 | comfortable (CS-194) | yes | pull | 1 level toward comfortable from below and above (full set) | stops at comfortable's middle | no slower drift (not warming clothing) | Wardrobe leather, brewing and fishing aprons (CS-188), Simple Hats explorer hat, fez, fishing hat, bandana, dyeable bandana (CS-186) |
 | warm_chilly (was clothes_chilly, `temperature #106`) | yes | flat | +1.5 levels (full set) | up to the hot edge of warm |  | leather (vanilla, creategoggles, top hat, backtank; again since CS-194), Vinery apron, leggings and boots (CS-129), chef's hats (CS-167), IA robe, IA divine, IE earmuffs, other temperate clothing |
 | warm_cold (was clothing_cold) | yes | flat | +2.5 levels (full set) | up to the burning edge of hot (never burning from clothes alone) |  | wardrobe snowy, snowy hood, taiga, wool vest, Cold Sweat goat fur set, AM froststalker, moose, snow fox hat, AM frontier cap (raccoon) |
-| cool (was clothing_warm) | yes | flat | cools 1.5 levels (full set) | down to the cold edge of chilly | cools in any place, more the hotter it is | wardrobe desert, jungle, savanna, AM sombrero, kimono, roadrunner, flying fish, AM emu leggings, Cold Sweat hoglin set |
+| cool (was clothing_warm) | yes | flat | cools 1.5 levels (full set) | down to the cold edge of chilly | cools in any place, more the hotter it is; below comfortable's middle half as much (`clothingWarmBelow`); Wardrobe aprons are comfortable equipment, not cool | wardrobe desert, jungle, savanna, AM sombrero, kimono, roadrunner, flying fish, AM emu leggings, Cold Sweat hoglin set |
+| sun_hat (CS-186) | yes | flat | cools 1.5 levels (full set) | down to comfortable's middle | cools in heat only, never below comfortable's middle | Simple Hats sombrero, cowboy hat, dyeable cowboy hat, palm tree hat, farmer brim; Hearth and Harvest's and Wardrobe's farmer's hat (also in the desert villager hat pool) |
 | shell | yes | flat | -0.5 level (full set) | none | slightly cool | vanilla turtle, creategoggles turtle, shulker shell, AM centipede, crocodile, rocky roller, spiked turtle shell |
-| hats | yes | none | none | none | tooltip says it has no temperature effect (like cardboard), unless the hat has a cold or warm theme (then clothing_cold or clothing_warm) | wardrobe hats, AM fedora, novelty hat, conductor caps, propeller hat, canned beanie, floralench flowers |
+| hats | yes | none | none | none | tooltip says it has no temperature effect (like cardboard), unless the hat has a cold or warm theme (then warm_cold or cool) or is a sun hat or comfortable hat (above) | wardrobe hats, AM fedora, novelty hat, conductor caps, propeller hat, canned beanie, floralench flowers |
 | elytra | yes | none | none | none | tooltip says it has no temperature effect, like cardboard | vanilla elytra, AM tarantula hawk elytra, custom elytra |
-| insulation: sewn | no | flat per point | per point by ingredient (cold or heat); item values are TBD | sum capped by slots; 2.0 levels | Cold Sweat sewing table; slots head 4, chest 6, legs 5, feet 4; points per ingredient below; second armor layer, applied after the outer armor | leather 1 cold and 1 heat, chameleon molt 2 adaptive, hoglin hide 2 heat, goat fur 2 cold, any wool 1.5 cold, rabbit hide 1.5 heat |
-| insulation: sets | yes | flat per point | 0.04 levels per point | 2.0 levels | second armor layer, applied after the outer armor (see section 2b) | hoglin set (heat, 10/14/12/10), chameleon set (adaptive), goat fur set (cold, 10/14/12/10) |
+| insulation: sewn | no | pull | one kind per piece, set bonus by kind in section 3d, split 25% per piece | toward comfortable's middle, never past it | Cold Sweat sewing table opens the pack's menu (section 3c); second armor layer, applied after the outer armor; the items of a kind are the tag `creativeelements:insulation/<kind>` | section 3d |
 | insulation: carried | no | TBD | TBD | TBD | Cold Sweat curio list is empty by default; Create backtanks and diving gear are armor-side | curios (Botania ice pendant today only freezes less), insulated minecart |
-| Warmth and Frigidness (Warmed and Chilled II since `temperature #102`) | no | flat, capped | 2.5 levels | warm for Warmth, chilly for Frigidness | applied after armor and insulation, with other effects and foods | effects from foods, Hearth and Icebox (TBD) |
+| Warmed and Chilled (`temperature #102`, CS-137) | no | flat, capped | I 1 level (meal), II 2.5 levels (Hearth, Boiler, Icebox) | warm for Warmed, chilly for Chilled | applied after armor and insulation, with other effects and foods | meals, Hearth, Boiler, Icebox; Cold Sweat's Warmth and Frigidness are not used |
 
-## 3b. Sewing as it works now
+## 3b. Sewing
 
-- No sewing recipes: the sewing table (2 wool over 2 planks, twice) is a menu. Each worn-armor slot has insulation
-  slots (head 4, chest 6, legs 5, feet 4); one insulator item per slot, each worth points (cold or heat): leather 1/1,
-  hoglin hide 0/2, goat fur 2/0, wool 1.5/0, rabbit hide 0/1.5, chameleon molt 2 adaptive. Built-in points of a set can
-  fill slots (`fill_slots`, default on).
-- Output: points on the worn pieces are summed per direction and become levels at 0.04 per point, at most 2.0 levels
-  (50 points). Full slots of hoglin hide or goat fur: 38 points, 1.52 levels; wool 28.5, 1.14; a full goat fur set's own
-  46 points, 1.84. Leather's built-in points are not used (the pack table covers it).
-- Chameleon items to rename and retexture: molt, helmet, chestplate, leggings, boots (spawn egg uses a generated model).
-  Preview: [sheet.png](feature_writeup/todo/chameleon/sheet.png), left to right molt, helmet, chestplate, leggings, boots.
+- No sewing recipes: the sewing table (2 wool over 2 planks, twice) is a menu, section 3c. Each worn-armor piece takes
+  one insulation kind in its insulation slot (head, chest, legs, feet). The built-in points of Cold Sweat's sets are not
+  used (CS-114): the goat fur and hoglin sets are warm_cold and cool armor, the Thermoweave set is epic.
+- Chameleon items are renamed Thermoweave (fiber, helmet, chestplate, leggings, boots), ids stay `cold_sweat:chameleon_*`;
+  no chameleon spawns (`temperature #61`, `#62`). Preview: [sheet.png](todo/chameleon/sheet.png), left to right molt,
+  helmet, chestplate, leggings, boots.
 
 ## 3c. Insulation rework (owner, 2026-12-08, draft)
 
@@ -164,8 +164,8 @@ Dropped: Project Red woven cloth, IE hemp fabric, and the magic and fantasy prop
 Not proposed (poor insulators): string, mana string, spell cloth, flax, fiberboard.
 
 Dropped (CS-114): built-in points of the sets. Formerly: existing insulating armor (built-in points, not sewn): goat fur set cold 10/14/12/10 (1.84 levels), hoglin set heat
-10/14/12/10 (1.84), chameleon set adaptive 10/14/12/10; under the rework these are armor of the clothing_cold,
-clothing_warm and epic families, plus the second-layer insulation above.
+10/14/12/10 (1.84), chameleon set adaptive 10/14/12/10; under the rework these are armor of the warm_cold,
+cool and epic families, plus the second-layer insulation above.
 
 ### 3e. JEI sewing table tab (note, owner, 2026-12-09)
 
@@ -180,21 +180,18 @@ unsewn, and that dragon armor cannot be insulated. Built 2026-12-11 (row `temper
   canned beanie. Powergrid zinc is metal.
 - Foods and Hearth, Boiler and Icebox fuels stay as in the plan (section 2.13).
 
-- Chameleon items (owner, 2026-12-08): keep the adaptive insulation, give them a sci-fi engineering, mid-to-late-game
-  name and a new texture (texture later, from the owner's source and palette). Name candidates are in the hand-over
-  of that date; the item ids stay `cold_sweat:chameleon_*`, only the display names change.
+- Thermoweave items keep the old chameleon art until the owner supplies a texture from their source and palette.
 
 ## 5. Tooltips
 
 Every armor, insulation item and food with an effect gets a line. Exact form (default):
 `[+x deg]`, `[-x deg]`, `[-x deg while warmer than y deg]`, `[x deg toward y deg]`. Simple form:
 `[lowers body temp]`, `[raises body temp]`, `[keeps body temp comfortable]`. A server option picks the form
-(`tooltipStyle` = `exact` or `simple`, name TBD). Cardboard, elytra and hats with no theme show a line saying they have no temperature effect.
+(`[temperature.clothing] tooltipStyle` = `exact` or `simple`). Cardboard, elytra and hats with no theme show a line saying they have no temperature effect.
 Since 2026-12-13 (CS-135, `temperature #57`): a Felsic piece reads `[25% less cold below <chilly's cold edge>]` (per
 piece); an insulated piece reads "Insulated with X" with its effect on an indented line under it; comfortable equipment
 (CS-194) reads its pull `[x toward <comfortable's middle>]`.
 
 ## 6. Open
 
-CS-107 values (every TBD above), the unassigned items in section 4, where the iron-family tag split lands, and the
-config key name.
+Carried insulation values (section 3 table, TBD) and the Thermoweave texture (section 4).

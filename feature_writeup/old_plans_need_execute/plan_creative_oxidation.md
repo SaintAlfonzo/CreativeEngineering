@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Creative Oxidation: copper machine aging and iron rusting (plan)
 
+**Plan finished (2026-12-13):** every row is at Testing (`python3 tools/todo.py find --plan old_plans_need_execute/plan_creative_oxidation.md --open` lists Testing rows only). Finished 2026-12-11; since then D6 (inedible merged nugget) and D7 (R48: Design n' Decor 2.2b art kept, `mod-integration #172` Complete) were answered, and `performance-and-server #24` (property check cached per block state) was built. [creative_oxidation.md](../creative_oxidation.md) and tests OXD-01 to OXD-20 are current; no new changelog bullet (the cache changes no player-visible behavior).
+
 Written 2026-11-25 from the owner's notes on [create_oxidized.md](create_oxidized.md) (the integration report of
 Create: Oxidized `createoxidized` 1.0.0 for 1.20.1, MIT). Nothing built. The mod is ported as **Creative Oxidation**
 (`creativeoxidation`), a member of the Creative Engineering bundle, and every oxidizing and rusting recipe and

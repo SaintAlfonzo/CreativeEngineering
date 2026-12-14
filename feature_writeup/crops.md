@@ -1861,15 +1861,16 @@ potato no longer off in a jungle, grapes on the family chain).
   season; in plains it follows temperate (green spring, red winter).
 - [ ] **CR-96 Wet/dry calendar [game]:** pineapple in a jungle green in the wet (`/season set mid_winter`), nothing in
   the dry; tobacco in a desert (arid) green in the dry season, nothing in the wet; potato in a jungle red all year.
-- [ ] **CR-112 Retyped tooltips [game]:** (crops #65, #68) pumpkin seeds "Fertile: Autumn" / "Offseason: Winter, Arid";
-  tomato seeds and the tomato on a treated stick "Fertile: Summer, Dry" / "Offseason: Winter"; cabbage seeds
-  "Fertile: Winter" / "Offseason: Summer, Wet, Dry, Arid"; bamboo "Fertile: Spring" / "Offseason: Winter, Arid";
+- [ ] **CR-112 Retyped tooltips [game]:** (crops #65, #68) pumpkin seeds "Fertile: Autumn" / "Offseason: Winter, Frozen, Arid";
+  tomato seeds and the tomato on a treated stick "Fertile: Summer, Dry" / "Offseason: Winter, Frozen"; cabbage seeds
+  "Fertile: Winter, Frozen" / "Offseason: Summer, Wet, Dry, Arid"; bamboo "Fertile: Spring" / "Offseason: Winter, Frozen, Arid";
   potato "Fertile: Autumn"; a Floral Enchantment poppy bush and sunflower bush show no season lines; Hearth and
-  Harvest sunflower seeds still "Fertile: Summer, Dry".
+  Harvest sunflower seeds still "Fertile: Summer, Dry"; the mini melon "Fertile: Summer, Wet" (DF41); wheat
+  "Offseason: Winter, Frozen, Arid".
 - [ ] **CR-113 All-year climates [game]:** (crops #66) wheat in a desert (arid) red "Offseason here" in every season;
   tobacco in a desert nothing; wheat in a jungle nothing in both wet and dry; cabbage in a jungle red; cabbage in snowy
   plains green in `mid_summer`; tomato in snowy plains red.
-- [ ] **CR-114 Desert type [game]:** cactus tooltip "Fertile: Arid" / "Offseason: Spring, Autumn, Winter, Wet"; cactus
+- [ ] **CR-114 Desert type [game]:** cactus tooltip "Fertile: Arid" / "Offseason: Spring, Autumn, Winter, Frozen, Wet"; cactus
   in a desert green in any season; in a savanna nothing in the dry season (`mid_summer`), red in the wet
   (`mid_winter`); in a jungle red in both; in plains nothing in `mid_summer`, red in `mid_spring`.
 - [ ] **CR-115 Cave heights [game]:** glow berries "Offseason: y>64"; under a ceiling at y -10 green, y 40 nothing,
@@ -1878,11 +1879,11 @@ potato no longer off in a jungle, grapes on the family chain).
   biomes"; a red grape bush in snowy plains red, in a taiga nothing, in a desert red; a taiga grape bush in snowy
   plains nothing, in a savanna red, in a desert red; a savanna grape bush in a desert nothing, in a jungle nothing, in
   a taiga red; any grape bush in Mushroom Fields nothing.
-- [ ] **CR-117 Mushroom and fungal [game]:** red mushroom colony tooltip "Fertile: Fungal" / "Offseason: Winter, Arid";
+- [ ] **CR-117 Mushroom and fungal [game]:** red mushroom colony tooltip "Fertile: Fungal" / "Offseason: Winter, Frozen, Arid";
   in Mushroom Fields green in every season; in plains nothing in `mid_summer`, red in `mid_winter`; in a desert red;
   wheat in Mushroom Fields nothing in every season.
 - [ ] **CR-118 Banana and rubber [game]:** a banana frond and a rubberwood sapling in plains: WTHIT "Fertile: Summer,
-  Wet" / "Offseason: Winter, Arid"; `mid_summer` green, `mid_winter` red; an oak sapling shows no season lines.
+  Wet" / "Offseason: Winter, Frozen, Arid"; `mid_summer` green, `mid_winter` red; an oak sapling shows no season lines.
   Speed (scratch, optional): 20 rubberwood saplings, `randomTickSpeed` 100, `mid_winter` vs `mid_summer`: winter grows
   fewer trees in the same time.
 - [ ] **CR-119 Sugar cane wild [game]:** new chunks around a frozen river, a snowy beach, a river and a beach -> every

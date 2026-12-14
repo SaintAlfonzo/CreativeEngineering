@@ -118,6 +118,13 @@ Deep snow layer patches in snowy biomes (rules: [plan_cold_sweat.md](plan_cold_s
   each, leather or 1 in 4 iron, worn) or a Frostbitten with or without its frost layer, a third each. Look, name, rising
   and the bare stray are Creative Compat's (`corpse/FrozenCorpses`, [creative_compat.md](creative_compat.md)); the loot
   (`creativeloot:corpse/frozen`, the cold equipment table) is rolled by Creative Loot on first open.
+- **Snowfield depth** (CS-128, `biomes #23`): a snowfield's middle is 8 to 16 layers deep (1 to 2 blocks), the rim 1 or 2.
+- **Kit** (CS-101, CS-158, CS-192, `corpses #13`): every frozen corpse carries 1 to 3 poor food, torches, worn wood,
+  stone or copper tools, logs and saplings of its biome, one supercooled waterskin; the offhand holds a copper shield
+  (20% of corpses; iron about 1 in 7 of those), else torches or food. The loot rolled on first open is Creative Loot's:
+  the cold equipment table (a warm piece from the curated tag `#creativeloot:loot/cold_warm_wear`, CS-124) and, at 65%,
+  2 to 8 items copied from the igloo chest's main pool with vanilla's weights, no golden apple
+  ([creative_loot.md](creative_loot.md) 2c).
 - **With Creative Elements**: drift snow is worldgen snow, so the storm melt never takes it back and ordinary snowfall
   adds nothing above a biome's natural height; heat and light melting apply as to any snow. Mobs: deep piles spawn only
   cold-adapted mobs, on the surface (`SnowPileSpawns`, chunk generation included), so no passive mob starts inside a
@@ -158,6 +165,32 @@ Tests (live, `tests` tier S C P; headless `tools/test_snow_drifts.sh` checks Dri
   equipment and, in about 2 of 3 corpses, 2 to 8 igloo chest items (apples, coal, gold nuggets, wheat, rotten flesh,
   a stone axe, rarely an emerald; never a golden apple, CS-192). Taking only some items -> it does not rise; emptying it (both rolls too) -> it rises after the wait
   (CS-101, CS-158, `corpses #13`).
+
+## 4d. Ice caves, rare ice and frozen snowfall (2026-12-13)
+
+Rows `temperature #105`, `#43`, `mod-integration #162`, `temperature #117`; rulings CS-172, CS-190, CS-191, CS-216 in
+[plan_cold_sweat.md](plan_cold_sweat.md) 11.13, 11.19. The content of Frostbitten Backport's ice caves, crystals and
+crevasses is in [frostbitten_backport.md](frostbitten_backport.md); this jar holds the layout and the data packs.
+
+- **Ice cave lining** (`worldgen/icecave/IceCaveLiningFeature`, `IceCaveMath`; feature `creativeworldgen:ice_cave_lining`,
+  once per chunk, first in underground_decoration, pack `frostbittenbackport+immersive_weathering+terralith`): in the
+  biomes of `#creativeworldgen:ice_cave/lined` (Terralith's ice caves, whose rock is bare stone) the rock around the cave
+  air (blocks of `#creativeworldgen:ice_cave/liner`, never ores) becomes packed ice 3 to 4 blocks deep, a permafrost
+  shell out to 5 or 6 blocks (about one wall in five shows it), floors of ice or snow block 1 to 3 blocks deep and
+  cryosol on raised permafrost floors. Without Immersive Weathering the permafrost and cryosol are packed ice.
+- **Ice crystals on the surface** (placed feature `ice_crystals/surface`, biome tag `#creativeworldgen:ice_crystal/extreme`):
+  frozen peaks, jagged peaks and snowy slopes (CS-191), ice spikes, frozen oceans, Terralith's frozen cliffs and glacial
+  chasm; 2 to 4 groups a chunk.
+- **Rare ice in the ice caves** (pack `frostbittenbackport+immersive_weathering+rare_ice+terralith`, loaded only with Rare
+  Ice): Rare Ice's own vein runs again after the lining and crevasses so their ice is reached at Rare Ice's density.
+  Rare ice is worldgen only; water the pack freezes becomes plain ice.
+- **Frozen snowfall** (`worldgen/PrecipitationModifier`, biome modifier type `creativeworldgen:precipitation`,
+  `forge/biome_modifier/frozen_snowfall.json` on the biome tag `#creativeworldgen:frozen_snowfall`): frozen-typed
+  biomes that declare no precipitation declare snow in their biome data, so storms draw snow and layers settle
+  (`terralith:rocky_mountains`, optional). Why: [weather.md](weather.md) 3.4.
+
+Tests: CWG-H01 (headless), the frozen_snowfall check is CSW-242 in [cold_sweat.md](cold_sweat.md), the rest FBB-39 and
+the ice cave tests in [frostbitten_backport.md](frostbitten_backport.md).
 
 ## 5. Tests
 

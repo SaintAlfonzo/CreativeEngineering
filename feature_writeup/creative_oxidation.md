@@ -30,7 +30,9 @@ generated block below.
 No new ids. Two blockstate properties, `creativeoxidation_stage` (unaffected, exposed, weathered, oxidized) and
 `creativeoxidation_waxed`, exist only on the exact target block ids (upstream put them on 48 classes including vanilla
 iron bars and doors; that is fixed, B1). A block that is not a target carries no property and keeps its own random
-ticking (B2). Item variants are NBT on the existing items (`CreativeOxidationStage`, `CreativeOxidationWaxed`); a plain
+ticking (B2). The check "does this state carry the properties" that gates random ticking, aging and the lamp light is
+cached per block state in a mixin field on `BlockStateBase` instead of being computed on every random tick
+(`performance-and-server #24`). Item variants are NBT on the existing items (`CreativeOxidationStage`, `CreativeOxidationWaxed`); a plain
 item has neither tag.
 
 **Targets: 38 blocks, 37 items** (list and order: `OxidationTargets.ORDERED_BLOCK_IDS`). Create (18): copper casing,
@@ -111,9 +113,15 @@ and crushed raw copper (fluid machine renames and extras R42; ingot placement R3
 Deco family and the coins (R40, R43); Design n' Decor 2.2b art and models on the pack's Design n' Decor 0.4 blocks
 (R44). Aged coin and pile items: `palette_swap.py`, outline -0.08 (R30). Open aged Create copper doors draw staged fold
 partials (`SlidingDoorRendererMixin`, `mod-integration #152`). One copper nugget (R32, R38, `metal-and-materials #2`):
-Create's; Immersive Engineering's and Everything Copper's are unified away. Renders:
+Create's; Immersive Engineering's and Everything Copper's are unified away. The merged nugget stays inedible
+(D6, owner, 2026-12-13; SQ-OXD-19). Renders:
 `renders/oxidation_compare/`. Offline checks: `tools/test_creative_oxidation.sh` (93 checks at P9),
 `tools/test_nch_blueprint.sh` (17, Rhino run of `aging.js` on the real NCH).
+
+Licenses: Create 6 art is a donor source, never shipped from the jar (R46). The Design n' Decor 2.2b art and models
+under `kubejs/assets/design_decor/` (6 textures, 20 models, 1 blockstate) are all rights reserved upstream (code MIT);
+the art stays (R48, owner, 2026-12-13) and is on the release skill's license checklist, status `confirm` in
+`texture_sources/sources.csv` (`mod-integration #172`).
 
 ## 6. Tests
 
@@ -121,7 +129,8 @@ UI checks (CQ-OXD) are also in [user_checks.md](testing/user_checks.md). Fresh w
 tests.
 
 - [ ] **OXD-01 Aging:** place a Fluid Pipe and Copper Casing in the open, wait ~2 minutes -> both step through
-  exposed, weathered, oxidized; textures change each stage. (SQ-OXD-01)
+  exposed, weathered, oxidized; textures change each stage, same pace as before the per-state property cache
+  (`performance-and-server #24`). (SQ-OXD-01)
 - [ ] **OXD-02 Waxing:** right-click an exposed Fluid Tank with a honeycomb -> one honeycomb used, wax particles; it
   stays exposed. (SQ-OXD-02)
 - [ ] **OXD-03 Scraping:** right-click a waxed weathered Spout with an axe -> wax off, again -> exposed; the axe loses

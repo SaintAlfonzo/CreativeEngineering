@@ -12,12 +12,11 @@ for it by name. Upstream bugs are fixed. Cold Sweat is mostly a mechanic (body t
 Filling those tables for pack content (armor insulation, food temperatures, heat-source blocks) is configuration of the
 mod's own mechanic, but it is still a choice, so each table is a decision in section 5 and not a default.
 
-**Status (2026-12-11):** the integration is built (plan phases 0 to 7, [plan_cold_sweat.md](plan_cold_sweat.md) section 1),
-and so is the rework of plan sections 9 to 11 (phases R1 to R8 and the loot update, plan section 12), except
-`creative-split #5` (held, CS-34) and owner art (plan section 12 lists it). The sections below are the original report
-and its test list; the code that replaces Cold Sweat's temperature rules is described in
-[creative_elements.md](creative_elements.md), the snow rules in [snow_real_magic.md](snow_real_magic.md), and the
-history is in section 9.
+**Scope:** the integration is built (plan phases 0 to 7, [plan_cold_sweat.md](plan_cold_sweat.md) section 1), and so is
+the rework of plan sections 9 to 11 (plan section 12 lists the phases and the rows; status is in the rows, owner art
+items in the plan). Sections 1 to 6 are the original report; section 7 describes what is built, the code that replaces
+Cold Sweat's temperature rules is in [creative_elements.md](creative_elements.md), the snow rules in
+[snow_real_magic.md](snow_real_magic.md) and rain or snow in [weather.md](weather.md); the history is section 9.
 
 ## 0. At a glance
 
@@ -28,7 +27,7 @@ history is in section 9.
 | Overlap: 2 duplicate items (goat fur, hoglin hide), 1 parallel armor line (Wardrobe), seasons, water freezing, ice melting, ice drops, sleep, mob drops and spawns | section 2 | read |
 | Fold-in, 18 steps | section 4 | planned |
 | Decisions D1-D14 | section 5 | moved to the plan |
-| Tests CSW-01 to CSW-102 | section 8 | drafted; phases 0 to 7 built 2026-12-06, rework R1 to R8 built 2026-12-11, rows at Testing; snow tests SRM-33 to SRM-44 in snow_real_magic.md |
+| Tests CSW-01 to CSW-244 (and headless CSW-H01 to CSW-H60, defined in `tools/temperature_test`) | section 8 | snow tests SRM-33 to SRM-45 in snow_real_magic.md |
 
 - **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `disabledmods/` since 2026-11-13. Never loaded in this instance: no
   `config/coldsweat/`, no log lines.
@@ -106,7 +105,7 @@ Frigidness and Ice Resistance effects, and a tamable Chameleon whose molt makes 
 
 | Cold Sweat | Pack | Relation |
 |---|---|---|
-| Warmth, Frigidness (from the Hearth, Boiler, Icebox) | Farmer's Delight Comfort | different (Comfort is regen and cures slowness); no merge |
+| Warmth, Frigidness (from the Hearth, Boiler, Icebox) | Farmer's Delight Comfort | different (Comfort is regen and cures slowness); no merge; the pack uses its own Warmed and Chilled instead (section 7) |
 | Ice Resistance (powder snow and freeze immunity) | vanilla freeze-immune wearables (leather), Vinery Frosty Armor (an armor buff) | different; new effect, so it gets a JEED line and goes through the potion pipeline (step 6) |
 | Grace (no temperature damage after spawn, 5 min) | none | internal; JEED line only |
 | Hearth potion spreading (any effect not blocklisted reaches everyone inside) | beacons, Botania | new mechanic of the mod; the blocklist covers only 6 harmful vanilla effects, so pack effects need review (D10) |
@@ -185,7 +184,7 @@ No other mod is being integrated with this one.
 
 ### 3.3 Effects, potions, mechanics
 
-- Warmth and Frigidness (from Hearth, Boiler, Icebox; level scales strength), Ice Resistance (potion; also 5 min on
+- Warmth and Frigidness (from Hearth, Boiler, Icebox; level scales strength; replaced in the pack by Warmed and Chilled II, section 7), Ice Resistance (potion; also 5 min on
   eating an enchanted golden apple), Grace (on first join, 5 min).
 - Body temperature: damage 2 every 40 ticks past +-100; cold side slows movement, mining, knockback and healing (0.5
   each) and caps hearts; hot side gives heat blur, fog and sway. Off in Peaceful. Fire Resistance and Ice Resistance
@@ -346,8 +345,9 @@ temperature by `TempEffects` (ambient, no top-right icon, milk-proof, none in cr
 changes (slowness, attack speed, attack damage, the speed trade-off) and every other penalty follow the active effect,
 so `/effect give` works too. The 2.6 table and the trade-off are `EffectRules` (pure, `tools/test_temperature.sh`),
 numbers in `EffectParams` / `[temperature.effects]`. Frost and heat damage every 3 s (`creativeelements.hypothermia`,
-`.heatstroke`), grace for new players (`TempGrace`, `[temperature.grace]`), no sleeping at hot, burning, cold or
-freezing. No sprinting: mixin `NoSprintMixin`; frozen hearts: `FrozenHeartsMixin` (vanilla's). Cold Sweat's shivering,
+`.heatstroke`), grace for new players (`TempGrace`, `[temperature.grace]`), no sleeping at freezing or burning only
+(CS-123). No sprinting at freezing only (mixin `NoSprintMixin`); no heat level slows, and burning sprints at the normal
+hunger cost (CS-217); frozen hearts: `FrozenHeartsMixin` (vanilla's). Cold Sweat's shivering,
 ice overlay, view sway and heat blur read the pack's body value (`coldsweat/ColdSweatVisuals`,
 `ColdSweatTempEffectMixin`, pack override `kubejs/data/cold_sweat/cold_sweat/entity/temp_effects/default_player.json`);
 its own body temperature is held at 0, its damage, grace and HUD are off (`config/coldsweat/main.toml`,
@@ -357,12 +357,34 @@ players: `PlayerFrost` (server) and `client/FrostLayer` (26.4 frost layer). Sync
 Readings: CS-56 to CS-60. HUD art (`temperature #26`, plan 11.10): the owner-confirmed seven-level set of
 [final_preview.png](cold_sweat/final_preview.png), copied from `cold_sweat/final/` to the jar's
 `textures/gui/temperature/` (`level_<level>.png` at 112 px with the freezing and burning heart badges, `mark_globe.png`);
-the head mark is drawn from the player's skin. The mob effect icons stay interim copies (rarely seen: the level effect
-shows only in the pack's widget). Test players (`TestImmunity`, `temperature #112`): Creative Devtools' perf bots, Forge
+the head mark is drawn from the player's skin. The six mob effect icons are the final level icons scaled to 18 px (`scale_tex.py`; seen only in JEI
+through Just Enough Effect Descriptions, the effect lists hide them). Test players (`TestImmunity`, `temperature #112`): Creative Devtools' perf bots, Forge
 fake players and a capture client (system property `cdevcapture.plan`, claim accepted only while Creative Devtools is on
 the server) get no level effects, no temperature damage, no frost and no body cues.
 
-## 8. In-game test suite (drafted)
+**Rulings built later (2026-12-13, plan section 12 progress paragraphs; details per row in the plan).**
+- *Clothing families* ([cold_sweat_clothing_families.md](cold_sweat_clothing_families.md)): warm_chilly (leather and
+  other temperate clothing, +1.5 levels, CS-194), warm_cold (+2.5), cool (-1.5), sun hats (cool in heat only, CS-186) and
+  the comfortable family (Wardrobe aprons and five Simple Hats, 1 level toward comfortable's middle from either side, no
+  slower drift, CS-188, CS-194); insulation kinds are item tags (CS-133); Felsic acts per piece (CS-135); dragon pieces give
+  25% immunity each; metal floor 10 and no curio insulation (CS-166, CS-167).
+- *Effects:* Warmed and Chilled (I from a meal, II from a Hearth, Boiler or Icebox, 2.5 levels) replace Cold Sweat's
+  Warmth and Frigidness (CS-137); the soul sprout moves the body 10 points toward warm over 15 s (CS-195); no heat level
+  slows (CS-217); sticky fluids (Create honey, chocolate, milk, slime) give Sticky I and II with fluid drag, fog and a
+  per-fluid drip overlay, slime green included (CS-164, CS-200); soul fire damages at half fire's rate under a lowered
+  soul flame overlay (CS-183).
+- *Season and weather:* a 3-day gradient and a day and night fluctuation (share 0.25) in `[temperature.season]`
+  (CS-138, CS-174, CS-196); rain or snow is `Precipitation`, one bool per column with fixed height snowlines, pits and cave
+  values (CS-197, CS-214; [weather.md](weather.md), [creative_elements.md](creative_elements.md)); blizzards only in winter
+  where snow is seasonal; `terralith:rocky_mountains` snows through a Creative Worldgen biome modifier.
+- *Sources:* heated water is a step value by distance (CS-163); the Cooking for Blockheads fridge cools waterskins to 30 at
+  8 fixed times a day (CS-141); projectiles move the body 3 points (snowball) or 6 (ice ball, ice shard, stray arrow, falling
+  icicle, a stray's icicle hit; Parched arrows warm) with throw cooldowns of 5 and 10 ticks (CS-198, CS-209).
+- *Mobs:* flesh and heat mobs act at their scale level with the player's level effects (CS-201, CS-211); warm bugs have
+  their own scale, no spawns below chilly and no frost damage, the cave centipede stays temperate (CS-202, CS-212); the
+  sharp icicle is hidden and swapped for Immersive Weathering's icicle (CS-204).
+
+## 8. In-game test suite
 
 - [ ] **CSW-01 Load:** start the pack with the jar and configs -> no `cold_sweat` errors or `Failed to parse` in
   `logs/latest.log`; `config/coldsweat/` matches `configs_edited/`.
@@ -377,8 +399,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   Warmth effect inside only; a potion in the Hearth spreads its effect; a blocklisted effect is refused.
 - [ ] **CSW-05 Sewing Table:** sew goat fur onto an iron chestplate -> insulation tooltip; survives a netherite smithing
   upgrade.
-- [ ] **CSW-06 Wetness:** stand in rain in a plains biome, then in winter at y140 or higher over a plains or forest
-  (CSW-21) -> wet in rain, not wet where it snows.
+- [ ] **CSW-06 Wetness:** stand in rain in a plains biome, then in Mid Winter over a plains or forest where it
+  snows (CSW-21) -> wet in rain, not wet where it snows.
 - [ ] **CSW-07 Seasons:** `/season set` to mid winter and mid summer in a temperate, a cold and a tropical biome; read
   `/elementstemp` -> temperate chilly then warm, cold biome cold then comfortable, tropical warm in the dry season and
   hot in the wet one (plan 2.3).
@@ -388,8 +410,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   (D5 off).
 - [ ] **CSW-10 Goat fur:** kill a goat; shear a goat; dispenser-shear a goat -> only `wardrobe:goat_fur` drops, at the
   counts D6 sets; Cold Sweat goat fur armor crafts from it.
-- [ ] **CSW-11 Sleep:** sleep with the body cold (or hot), then once it is back to chilly (or warm) -> refused with "You
-  are too cold to sleep" ("too hot"), then allowed; time skip as in [creative_calendar.md](creative_calendar.md).
+- [ ] **CSW-11 Sleep:** sleep with the body freezing (or burning), then once it is back to cold (or hot) -> refused with
+  "You are too cold to sleep" ("too hot"), then allowed (CSW-216, CSW-65); time skip as in
+  [creative_calendar.md](creative_calendar.md).
 - [ ] **CSW-12 Hoglin hide:** kill hoglins, barter with piglins -> only `nethersdelight:hoglin_hide`; hoglin armor crafts
   from it; no leather from hoglins.
 - [ ] **CSW-13 Ice Resistance:** brew awkward + soul sprout, then + redstone -> 3:00 and 6:00 potions; splash, lingering,
@@ -440,9 +463,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-30 Cold Sweat visuals:** cold -> shivering; freezing -> ice overlay at the screen edge; hot -> view sway;
   burning -> heat blur; comfortable -> none; Cold Sweat's body icon, readout and world gauge never show; the hotbar
   layout is vanilla.
-- [ ] **CSW-31 HUD icon:** comfortable everywhere -> no icon; cold body in a cold place -> one cold icon left of the
-  hotbar; walk into a warm room while still cold -> two icons, cold with your skin's face, comfortable or warm with a
-  globe; freezing shows the frozen heart badge.
+- [ ] **CSW-31 HUD icon:** comfortable everywhere -> no icon; cold body in a cold place -> one cold icon between the
+  hearts and the food bar (CSW-90); walk into a warm room while still cold -> two icons, cold with your skin's face,
+  comfortable or warm with a globe; freezing and burning show the heart badge (CSW-213).
 - [ ] **CSW-213 HUD art (client, owner's eyes):** cold body in a cold place -> one blank icon matching the cold icon
   of [final_preview.png](cold_sweat/final_preview.png); freezing and burning carry the heart badge at the top left;
   body and surroundings differing -> the body icon with your skin's face at the bottom right, the surroundings icon
@@ -472,7 +495,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   Hearth lights (`lit=true`) and warms players in range; break the smokestack -> it stops. Same for an Icebox.
   (`temperature #41`, `#58`, CS-173)
 - [ ] **CSW-223 Affected by wetness and sticky (client):** wet from water, hover the HUD icon in the inventory ->
-  "Affected by: ... wetness"; standing in a sticky fluid -> "... sticky fluid". (`temperature #53`, CS-137)
+  "Affected by: ... wetness"; standing in a sticky fluid -> "... sticky". (`temperature #53`, CS-137)
 - [ ] **CSW-224 Visor helmet gone:** JEI search "visor" -> no Create: Dreams & Desires visor helmet and no recipe
   making one; `/give @s create_dd:visor_helmet` still works (the item stays registered, hidden). (`mod-integration
   #168`, CS-131)
@@ -540,9 +563,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   its slots); no potion goes into the Hearth; clay and clay balls
   are no fuel; hover coal, blaze rod, snowball, blue ice -> "Fuel: Hearth 55 heat, Boiler 55" style line. (`temperature
   #18`)
-- [ ] **CSW-41 Waterskin and soul sprout:** drink a hot and a cold waterskin, pour one over the head, eat a soul sprout (since row temperature #102: CSW-228) ->
-  the pack's body value (`/elementstemp`) jumps or Chilled starts (soul sprout, 1 minute); Cold Sweat's own body
-  readout stays 0. (`temperature #18`, `#19`)
+- [ ] **CSW-41 Waterskin and soul sprout:** drink a hot and a cold waterskin, pour one over the head -> the pack's body
+  value (`/elementstemp`) jumps; eat a soul sprout -> no effect icon, the body moves toward warm over 15 s (CSW-228);
+  Cold Sweat's own body readout stays 0. (`temperature #18`, `#19`, `#102`)
 - [ ] **CSW-42 Food:** in the cold eat a stew -> Warmed (3:00), the body level 1 warmer but not past comfortable; in a
   desert eat ice cream -> Chilled; eat blazing chili -> Spicy: 2 levels warmer, hot penalties (slowness, mining fatigue,
   sway, sweat, hunger) gone, speed bonus kept; at burning heat damage every second, on fire too. Tooltips "Warming
@@ -572,9 +595,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   is in between; in the Nether a cold skin brings burning back to hot, no lower; a hot skin in the hotbar in the cold
   warms the surroundings a little; pour one over the head -> wet at its temperature. (`temperature #10`)
 - [ ] **CSW-49 Lava, soul fire, sticky, washing:** step into lava with Fire Resistance -> hot at once, burning after a
-  second; stand in soul fire -> never set on fire, cold damage, cools to warm and no further; hover a soul torch ->
-  "Endothermic"; near a soul campfire in a desert or the snow -> pulled toward warm. Swim in honey or chocolate and
-  leave -> Sticky (slower, low jumps) for 30 s or until water; a Create fan washing stream wets you. (`temperature #16`,
+  second; stand in soul fire -> never set on fire, heat damage at half fire's rate (CSW-85), pulled toward warm and no
+  further; hover a soul torch -> "Endothermic"; near a soul campfire in a desert or the snow -> pulled toward warm. Swim
+  in honey or chocolate and leave -> Sticky for 30 s or until water (CSW-87); a Create fan washing stream wets you. (`temperature #16`,
   `#36`, `blockrunner #32`, `temperature #13`)
 - [ ] **CSW-50 Heat-treated glass:** see user_checks CSW-50 (sparkle, recipe 8 glass + 1 diamond grit, drops itself).
   (`temperature #35`)
@@ -603,9 +626,10 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   for 10 s) turns into a Parched (Frostbitten Backport, `creative-split #7`). A zombie in a desert at
   noon -> hot level effect; hot for 1 minute or burning for 10 s (lava nearby or a hot source) -> turns into a husk and
   is no longer on fire; cold for 1 minute or freezing for 10 s -> Frostbitten. (`temperature #21`, `#82`, CS-76)
-- [ ] **CSW-58 Nether mobs:** bring a blaze and a piglin to a snowy plains (spawn eggs): the blaze is very slow and
-  weak and loses 2 hearts every 5 s at cold, 2 hearts every 2.5 s at freezing (a snowy plains winter night: dead in about 12 s); the piglin is very slow and weak; in the Nether both are fine. A flesh mob
-  (Creative Flesh) in the cold is slowed and weak, frozen it takes frost damage. (`temperature #23`, `#45`)
+- [ ] **CSW-58 Nether mobs:** bring a blaze to a snowy plains (spawn egg): it is very slow and weak and loses 2 hearts
+  every 5 s at cold, 2 hearts every 2.5 s at freezing (a snowy plains winter night: dead in about 12 s); in the Nether it
+  is fine. Piglins and flesh mobs act at their scale level with the player's level effects: CSW-234. (`temperature #23`,
+  `#45`)
 - [ ] **CSW-59 Slimes and magma cubes:** a slime in a cold biome jumps half as high, at freezing not at all; beside a
   lava pool (burning, 30% a minute; watch 5 big slimes for 2 minutes, or set `splitBurning = 1.0`) it jumps higher and
   splits into two smaller slimes with no death puff (`temperature #48`: 2400 ticks of one hot slime was a 19% chance). A magma cube in
@@ -613,8 +637,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   #24`)
 - [ ] **CSW-60 Creepers and bugs:** let a creeper explode beside you in a snowy biome at night and in a desert at noon
   -> the same damage, knockback clearly weaker in the cold and much stronger in the heat. A spider in a snowy biome is
-  slowed and weak, frozen it barely moves; the same spider deep underground below a desert reads the desert, not the
-  depth. (`temperature #25`)
+  slowed and weak and takes no frost damage (CSW-235); the same spider deep underground below a desert reads the desert,
+  not the depth. (`temperature #25`)
 - [ ] **CSW-61 Water below ice:** in a snowy plains or frozen river at freezing (`/elementstemp` reads 10 or less at
   the water), a pond with surface ice -> the water below freezes downward (`/gamerule randomTickSpeed 300` to watch
   it; at 3 each block takes about 4.6 min once allowed); at cold (11 to 25) the surface ice stays but the water below
@@ -634,8 +658,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   climate reads temperate (not seasonless): chilly in mid winter, comfortable in spring and autumn, warm in summer; no
   spring snow over plains below the height snow line; a river or beach column next to them reads the same type.
   (`temperature #39`, `#60`)
-- [ ] **CSW-65 Sleep when chilly:** body temperature chilly (snowy taiga at night, no armor, `/elementstemp` to check)
-  -> a bed lets you sleep; at cold or freezing it refuses with the pack's cold message (not Cold Sweat's). (`temperature #42`)
+- [ ] **CSW-65 Sleep when chilly or cold:** body temperature chilly or cold (snowy taiga at night, no armor, `/elementstemp` to check)
+  -> a bed lets you sleep; at freezing it refuses with the pack's cold message (not Cold Sweat's). (`temperature #42`,
+  CS-123)
 - [ ] **CSW-66 Goat and hoglin drops:** kill 20 goats -> each drops 1 to 3 Cold Sweat goat fur and no Wardrobe goat
   fur (also when killed by a mob or in a hopper trap); kill 20 adult hoglins with a sword -> 1 hoglin hide each and no
   leather (baby hoglins drop nothing); 20 adults with a knife -> about 1.5 hides each; JEI lists both hoglin hide -> leather ways (crafting 1 -> 2, knife
@@ -687,18 +712,17 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   (body saved); `/effect give @s creativeelements:freezing 30` -> `/elementstemp` body in freezing's middle and the
   effect stays past 30 s. (`temperature #52`, CS-106, CS-136)
 - [ ] **CSW-79 Level effect display:** at Cold, open the inventory -> no Cold entry in the vanilla effect list and no
-  top-right effect icon, only the pack's temperature widget; hovering it adds "Affected by: armor, insulation, Warmth,
-  acclimation" with those worn or active. (`temperature #53`, CS-137)
+  top-right effect icon, only the pack's temperature widget; hovering it adds "Affected by: armor, insulation,
+  wetness, sticky, heat or cold nearby, acclimation" with those that apply. (`temperature #53`, CS-137)
 - [ ] **CSW-80 Spicy and Heat Immunity:** eat a spicy food -> Spicy (30 s) and Heat Immunity (3 min) in the effect list;
   step into fire during Spicy -> burning damage ("burned up from the inside" on death) about twice a normal fire hit;
   after Spicy ends, fire and lava do no damage until Heat Immunity ends; hovering the food reads "[Spicy 30 s: +... body
   temp, heat burns twice as hard; then Heat Immunity 3 min]". (`temperature #71`, CS-118)
-- [ ] **CSW-81 Snow line region and season blend:** in a plains at y70, `/elementstemp` in Mid Spring -> height
-  about -3 (the region's average), the same at y50 and y120, the height table again above y128; `/time set` to the
-  last day of Late Autumn at night -> snow falls at y64 to y128 while it rains there at noon; in Mid Winter at noon the
-  value is 24.9 (cold, just under cold's edge) and it snows from y48 up; over the 3 days around a sub-season change the base moves in
-  steps, not in one jump; `[temperature.season] fluctuation = true` -> the value swings 2 points over 5 days.
-  (`temperature #65`, `#66`, CS-48, CS-49)
+- [ ] **CSW-81 Snow line region and season blend:** in a plains, `/elementstemp` in Mid Spring at y50 and y64 -> the same
+  height value (the region y48 to y64 reads its average), the height table again above y64; in Mid Winter at noon the
+  value is 24.9 (cold, just under cold's edge) and it snows from y48 up (CSW-237); over the 3 days around a sub-season
+  change the base moves in steps once a day, not in one jump (CSW-230); `[temperature.season] dayFluctuation = false`
+  -> no day or night fluctuation on the value. (`temperature #65`, `#66`, CS-48, CS-49)
 - [ ] **CSW-82 Ice marsh:** Terralith ice marsh -> the Serene Seasons HUD shows the season (not "Frozen"), it rains in
   summer, and snow builds to 3 to 6 layers in winter (not 12 to 18). (`temperature #63`, CS-119)
 - [ ] **CSW-83 Walls stop drying:** soaked, stand 2 blocks from a lit furnace with a stone wall between -> `/elementstemp`
@@ -898,6 +922,11 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   hold 1 to 8 snow layers, its slab 1 to 4 and its stairs their 1-layer cap (Creative Elements `compat/SrmHeldSnow`,
   `mod-integration #163`, CS-161, CS-162; SRM-40 to SRM-44). Changelog: family Temperature and Snow. Held:
   `creative-split #5` (CS-34).
+- 2026-12-13: orchestration lane A first agent: HUD art (the seven-level set, `#26`, `#7`), test bot and capture player
+  immunity (`TestImmunity`, `#112`), sleep refused only at freezing or burning (`#42`), swap cooldown holding the event
+  evaluations (`#52`), dragon pieces 25% each (`#54`, `#70`), metal floor 10 and no curio insulation (`#8`), prismarine
+  (CS-169), CS-167 families (`#50`), smokestack recheck (`#41`, `#58`), "Affected by" wetness and sticky (`#53`).
+  CSW-213 to CSW-224 added.
 - 2026-12-13: orchestration lane A second agent (plan 11.14): insulation kinds are item tags
   `creativeelements:insulation/<kind>` (`temperature #55`, `#56`, CS-133); clothing families renamed warm_chilly,
   warm_cold, cool and leather split off as a 1-level pull both ways with the Wardrobe aprons (`#106`, CS-188, CS-194);
@@ -908,6 +937,18 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   aprons and five Simple Hats as comfortable equipment (`#106`, CS-194); the soul sprout pull over 15 s (`#102`,
   CS-195); Sticky II and I with fluid drag, fog, Sugar Rush, mobs, honey and slime blocks and the pack's drip overlay
   (`#74`, CS-164, CS-200). CSW-36, -75, -87, -226, -228 updated; CSW-233 added; headless CSW-H49 to H51.
+- 2026-12-13: orchestration lane A third agent: one season model (gradient, day fluctuation, region y48 to y64;
+  `#65`, `#66`, `#107`, `#108`, CS-138, CS-174), heated water as a step value (`#77`, CS-163), supercooled Frost and the
+  fridge (`#88`, CS-141), projectile temperature (`#104`, CS-198), soul fire overlay and half damage (`#73`, CS-183).
+  CSW-230 to CSW-232 added; headless CSW-H44 to H48.
+- 2026-12-13: orchestration lane A fifth agent: comfortable spans by kind (`#76`, `#78`, CS-144), warm bugs
+  (`#103`, CS-185), sun hats (`#79`, CS-186), Divine robes on magic humanoids (`#80`, CS-150), sharp icicle not
+  registered beside Immersive Weathering (`#85`, CS-168). CSW-234 to CSW-236 added; headless CSW-H52 to H54 (H52 and H53
+  replaced by H56 and H57 by the seventh agent).
+- 2026-12-13: orchestration lane A seventh agent (plan 11.17): flesh and heat mobs at their scale level (`#76`, `#78`,
+  CS-201), warm bugs on their own scale (`#103`, CS-202), the sharp icicle always registered by Frostbitten Backport
+  (`#85`, CS-204), snow on farmland and the gap filler (`mod-integration #128`, CS-170). CSW-97, -234, -235 rewritten;
+  headless CSW-H56, H57.
 - 2026-12-13: orchestration lane A sixth agent (plan 11.16): rain or snow is one bool from the season type, time of
   day, gradient and day fluctuation with fixed height snowlines, pits, cave values, client sync and the 25 edge
   (`#117`, CS-197; Creative Calendar's snow line, y80 rule, snow seasons and height snow hook removed); day fluctuation

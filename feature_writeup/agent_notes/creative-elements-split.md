@@ -30,7 +30,7 @@ Written 2026-12-06 at the split. Row status lives in `todo.csv`; this note keeps
 - Ids keep the `creativecompat` namespace (`CreativeElements.NS`): entities `falling_layer`, `shrapnel`, block
   `bamboo_leaves_full` (its blockstate and models moved into the Elements jar at `assets/creativecompat/`), capability
   `pass_counts`, every tag (`creativecompat:passthrough/*`, `melting/*`, `physics/*`, ...), lang and NBT keys. So no
-  swap list was needed; renaming them is open question CS-34. `CreativeElements.MOD_ID` (`creativeelements`) is used
+  swap list was needed; renaming them waits for the Creative Atmosphere merge (`creative-split #20`; the ids rename once, to the merged namespace; `creative-split #5` Pinned). Calendar and Elements install as a pair ([temperature-notes](temperature-notes.md)). `CreativeElements.MOD_ID` (`creativeelements`) is used
   for `@Mod.EventBusSubscriber`, the network channel `creativeelements:surface` and the WTHIT plugin and option ids
   (`creativeelements:run_speed`, `snowy_name`, `pass_*`: players' WTHIT toggles for these reset to default once).
 - An `@Mod.EventBusSubscriber(modid = ...)` must name the jar's own mod id, or Forge never registers it.

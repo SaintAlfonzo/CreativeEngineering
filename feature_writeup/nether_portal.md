@@ -88,6 +88,9 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
   `PortalFailureHandler` is still the only place that creates vanilla portal blocks. The gate also posts the
   `PortalSpawnEvent` vanilla would have posted (IP's redirect returns an empty shape in `normal` mode), so the frame
   fails when the fire lands.
+- **Small frames (DF49, `generators-and-tests #54`):** a walkable Dark Fire frame smaller than 2 x 3 (down to 1 x 2)
+  that Immersive Portals declines, or without Immersive Portals, is filled with vanilla portal blocks by
+  `PortalFailureHandler.lightSmallFrame` (vanilla has no frame under 2 x 3).
 - **Smaller Nether Portals:** a flint-and-steel click near obsidian queues a task that fills a fire-holding frame
   with vanilla portal blocks and then posts `PortalSpawnEvent` (through Collective, which ignores a cancel). The
   failure handler counts `minecraft:nether_portal` as frame interior, so those frames turn to crying obsidian and the
@@ -155,7 +158,7 @@ Survival, Overworld, a fresh obsidian frame (4 × 5, corners optional) each time
 - [ ] **NP-05 Travel and return:** go through the NP-03 portal -> a portal forms in the Nether; walk back through it ->
   back in the Overworld.
 - [ ] **NP-06 Smaller frame:** the minimum interior is 1 x 2 (walkable; owner, 2026-12-10, generators-and-tests #54): a
-  1 x 1 interior makes no portal; a 1 x 2 one -> Dark Fire lights it; flint and steel ruins it.
+  1 x 1 interior makes no portal; a 1 x 2 one -> Dark Fire lights it; flint and steel ruins it. Without Immersive Portals (or with its mode `vanilla`), the 1 x 2 frame lights vanilla portal blocks (DF49).
 - [x] **NP-07 Big frame:** a 23 × 23 frame (vanilla's largest) -> Dark Fire lights it; flint and steel turns it all to
   crying obsidian. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
 - [x] **NP-08 Open frame:** a frame with one block missing -> flint and steel just lights fire (no portal shape, so
