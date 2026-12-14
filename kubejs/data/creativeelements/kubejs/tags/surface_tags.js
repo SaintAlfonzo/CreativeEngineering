@@ -590,6 +590,13 @@ ServerEvents.tags('block', e => {
 	t.remove(e, runnerTags, '/_(button|pressure_plate)$/')
 	// Everything is Copper's buttons stand tall enough to walk on: 1.00 like other small blocks (TODO blockrunner #20)
 	t.addMatching(e, runner.decorative, ['/^everythingcopper:[a-z_]*copper_button$/'])
+	// Electrified blocks (owner ruling R5, plan_scratch_fixes_1213.md; TODO blockrunner #39): insulated blocks walk like
+	// rubber (soft); pylons are metal, and an LV or MV pylon whose top face has rubber walks soft instead
+	// (creativecompat:blockrunner_rubber_top below, surface/RubberTop); the Power Grid LV button 1.00 like other buttons.
+	t.add(e, runner.soft, [i.insulated_block, i.insulated_bars, i.insulated_door, i.insulated_trapdoor, i.insulated_fence,
+		i.insulated_fence_gate])
+	t.add(e, runner.metal, [i.pylon_lv, i.pylon_mv, i.pylon_hv])
+	if (global.has('powergrid')) t.add(e, runner.decorative, ['powergrid:lv_button'])
 
 	t.overlaps(e, runnerTags.concat(basicTiers), 'BlockRunner tier')
 
@@ -598,6 +605,8 @@ ServerEvents.tags('block', e => {
 	var tier = name => '#blockrunner:surface/' + name
 	t.add(e, 'creativecompat:blockrunner_face_up', tier('sticky'))
 	t.add(e, 'creativecompat:camo_speed', tier('camouflage'))
+	// sideways LV and MV pylons: soft while the face on top carries rubber (HV pylons take no rubber, R120)
+	t.add(e, 'creativecompat:blockrunner_rubber_top', [i.pylon_lv, i.pylon_mv])
 	t.add(e, 'creativecompat:sinking', ['soft', 'dust', 'spongy', 'very_sticky'].map(tier))
 	// Dropped items lie on top of sinking blocks at their real height; blocks listed here swallow them
 	// (the item sinks like any other entity). Empty for now: every sinking block shows its items.

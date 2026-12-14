@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1212L addition (2026-12-13), step 3 of plan_scratch_fixes_1213.md: BR-109, the walk speed of the
+# insulated blocks and pylons (owner ruling R5; TODO blockrunner #39). Group A superflat (ground y -61), own area
+# x 17060-17110, z 15000-15007 (clear of BR.qb's 17000-17047). Reader as r1111/a1.qb SQ-BRA-05: the BlockRunner
+# modifier on a bot spawned on the block's surface (a bot has no client, so it must not fall onto the block; see
+# feature_writeup/agent_notes/blockrunner-speed-tiers.md). Modifier = 0.1 x (tier - 1): soft 0.88 -> -0.012,
+# metal 1.25 -> +0.025. The Power Grid LV button (1.00, no modifier) is covered by the SQ-BRA-03 audit.
+
+@@section 1
+@@title BR insulated and pylon walk speeds (r1212L, 2026-12-13; [blockrunner.md](../../../../feature_writeup/blockrunner.md) BR-109)
+@@family server/blocks/gameplay
+@@feature blockrunner
+@@phase server
+@@date 2026-12-13
+@@reviewed 2026-12-14
+@@jars creativeelements creativeengineering creativecompat creativedevtools
+@@sources feature_writeup/blockrunner.md feature_writeup/plan_scratch_fixes_1213.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/RubberTop.java kubejs/data/creativeelements/kubejs/tags/surface_tags.js
+
+## BR-109 | Insulated blocks walk soft (0.88); a pylon walks soft only with rubber on its top face, else metal (1.25); upright and HV pylons metal
+@group A
+@commands seven blocks set flush with the floor (fence on the floor), a bot spawned on each top, `attribute ... modifier value get` of the BlockRunner modifier: insulated block, insulated fence, upright LV pylon, sideways LV pylon with rubber on top (axis x, insulated_east), sideways LV pylon with rubber on a side only (axis x, insulated_north), sideways MV pylon with rubber on top (axis z, insulated_north), sideways HV pylon
+@pass soft (-0.012) on the insulated block, the fence and both pylons with rubber on top; metal (+0.025) on the upright LV, the side-rubber LV and the HV pylon
+@fails all metal on the rubber-top pylons: surface/RubberTop not applied (tag creativecompat:blockrunner_rubber_top or the face mapping, PylonBlock.face); no modifier: the block is untiered (surface_tags.js)
+@reviewed 2026-12-14
+pace 0.3
+> forceload add 17056 15000 17111 15007
+sleep 2
+> fill 17058 -61 15000 17110 -61 15007 minecraft:grass_block
+> fill 17058 -60 15000 17110 -55 15007 minecraft:air
+> setblock 17060 -61 15003 creativeengineering:insulated_block
+> pbot spawn b109a 17060.5 -60 15003.5 minecraft:overworld survival
+> setblock 17067 -61 15003 creativeengineering:insulated_fence
+> pbot spawn b109b 17067.5 -59.5 15003.5 minecraft:overworld survival
+> setblock 17074 -61 15003 creativeengineering:pylon_lv[axis=y]
+> pbot spawn b109c 17074.5 -60 15003.5 minecraft:overworld survival
+> setblock 17081 -61 15003 creativeengineering:pylon_lv[axis=x,insulated_east=true]
+> pbot spawn b109d 17081.5 -60 15003.5 minecraft:overworld survival
+> setblock 17088 -61 15003 creativeengineering:pylon_lv[axis=x,insulated_north=true]
+> pbot spawn b109e 17088.5 -60 15003.5 minecraft:overworld survival
+> setblock 17095 -61 15003 creativeengineering:pylon_mv[axis=z,insulated_north=true]
+> pbot spawn b109f 17095.5 -60 15003.5 minecraft:overworld survival
+> setblock 17102 -61 15003 creativeengineering:pylon_hv[axis=x]
+> pbot spawn b109g 17102.5 -60 15003.5 minecraft:overworld survival
+sleep 4
+> attribute b109a minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> attribute b109b minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> attribute b109c minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> attribute b109d minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> attribute b109e minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> attribute b109f minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> attribute b109g minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect on attribute Speed for entity b109a is -0\.01(20|19)
+expect on attribute Speed for entity b109b is -0\.01(20|19)
+expect on attribute Speed for entity b109c is 0\.02(50|49)
+expect on attribute Speed for entity b109d is -0\.01(20|19)
+expect on attribute Speed for entity b109e is 0\.02(50|49)
+expect on attribute Speed for entity b109f is -0\.01(20|19)
+expect on attribute Speed for entity b109g is 0\.02(50|49)
+> pbot remove b109a
+> pbot remove b109b
+> pbot remove b109c
+> pbot remove b109d
+> pbot remove b109e
+> pbot remove b109f
+> pbot remove b109g
+> fill 17058 -60 15000 17110 -55 15007 minecraft:air
+> fill 17058 -61 15000 17110 -61 15007 minecraft:grass_block
+> forceload remove 17056 15000 17111 15007
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|has no modifier)

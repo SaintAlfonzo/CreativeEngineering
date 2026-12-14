@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeelements.surface;
 
+import com.SaintAlfonzo.creativeelements.ElementsConfig;
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -140,8 +141,9 @@ public final class SnowPileMotion {
 		double feet = e.getY();
 		if (fallingIn(e)) return null;
 		if (feet < p.stand() - SUNK_EPS) {
-			// under the stand height: no sideways movement until back up (SN-H4); climbing (SN-H3)
-			boolean climb = jumping || e.horizontalCollision || !(e instanceof Player);
+			// under the stand height: no sideways movement until back up (SN-H4); climbing (SN-H3). Mobs climb only with
+			// [surface.passthrough.layers] snowMobClimb on (row blockrunner #38, SQ-PS15B-24): off, a sunk mob stays sunk
+			boolean climb = e instanceof Player ? jumping || e.horizontalCollision : mobClimbs();
 			double rate = boots ? SnowPileMath.POWDER_RATE : SnowPileMath.BARE_CLIMB;
 			e.resetFallDistance();
 			return new Vec3(0.0, climb ? rate : Math.min(motion.y, 0.0), 0.0);
@@ -152,6 +154,11 @@ public final class SnowPileMotion {
 			return new Vec3(motion.x, SnowPileMath.POWDER_RATE, motion.z);
 		}
 		return null;
+	}
+
+	/** {@code snowMobClimb}: a sunk mob climbs back up to the stand height (on by default). */
+	private static boolean mobClimbs() {
+		return !ElementsConfig.SPEC.isLoaded() || ElementsConfig.SURFACE.passthrough.snowMobClimb.get();
 	}
 
 	/** Feet or the block under them is snow or powder snow; anything else skips the pile work. */

@@ -165,6 +165,9 @@ public final class RunSpeed {
 		if (StickyFacing.cancels(state)) {
 			return new Info(1.0, Source.TIER, tierOf(state.getBlock()), Set.of(Note.STICKY_FACE_NOT_UP));
 		}
+		if (RubberTop.soft(state)) {
+			return new Info(RubberTop.softFactor(), Source.TIER, SurfaceTier.SOFT);
+		}
 		Block block = state.getBlock();
 		if (BlockSpeedManager.INSTANCE.hasBlockSpeed(block)) {
 			SurfaceTier tier = tierOf(block);

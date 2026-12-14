@@ -612,8 +612,9 @@ public final class ElementsConfig {
 								"of any size. Players stand on top only in leather boots. 0 = by tag only (server side).")
 								.defineInRange("snowLightVolume", 0.3, 0.0, 8.0);
 						parent.snowMobClimb = b.comment(
-								"A mob sunk into snow layers climbs out when it walks into a block, like a ladder (server",
-								"side).")
+								"A mob sunk into snow layers climbs out when it walks into a block, like a ladder, and a mob",
+								"sunk under the stand height of a deep pile climbs back up to it. Off: a sunk mob stays",
+								"sunk (server side).")
 								.define("snowMobClimb", true);
 						parent.snowSunkPathing = b.comment(
 								"Mobs path over the top of snow layers; a mob already sunk in paths through them at the",

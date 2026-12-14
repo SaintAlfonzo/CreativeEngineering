@@ -1,6 +1,7 @@
 package com.SaintAlfonzo.creativeelements.mixin;
 
 import com.SaintAlfonzo.creativeelements.surface.CamoSpeed;
+import com.SaintAlfonzo.creativeelements.surface.RubberTop;
 import com.SaintAlfonzo.creativeelements.surface.StickyFacing;
 import com.SaintAlfonzo.creativeelements.surface.SurfaceLayers;
 
@@ -13,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Makes BlockRunner's per-block speeds blockstate / block-entity aware. Every time BlockRunner
  * (re)applies its speed modifier this runs {@link StickyFacing} (sticky pistons only count face
- * up), {@link CamoSpeed} (framed / copycat blocks walk like their camo) and {@link SurfaceLayers} (a thin surface
+ * up), {@link CamoSpeed} (framed / copycat blocks walk like their camo), {@link RubberTop} (a pylon with rubber on
+ * top walks soft) and {@link SurfaceLayers} (a thin surface
  * layer under the feet counts, not the block beneath).
  *
  * <p>The target, {@code blockrunner$tryAddBlockSpeed}, is not vanilla: BlockRunner's own
@@ -40,6 +42,12 @@ public abstract class BlockRunnerBlockStateMixin {
 			CamoSpeed.afterBlockRunner(self);
 		} catch (Throwable t) {
 			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("BlockRunnerBlockStateMixin#2", t);
+			// leave BlockRunner's modifier as it is
+		}
+		try {
+			RubberTop.afterBlockRunner(self);
+		} catch (Throwable t) {
+			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("BlockRunnerBlockStateMixin#4", t);
 			// leave BlockRunner's modifier as it is
 		}
 		try {

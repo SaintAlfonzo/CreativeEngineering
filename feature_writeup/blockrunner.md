@@ -978,6 +978,10 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
   blocks -> stops 1 block above the bottom snow block; under the stand height no sideways movement. (`blockrunner #35`)
 - [ ] **BR-108 Powder snow climb (CS-40):** bare feet and a zombie in a 3-deep powder snow hole -> jumping or walking into
   the side climbs up quickly (leather boot rate); a stray and warm boots stand on top. (`blockrunner #36`)
+- [ ] **BR-109 Insulated and pylon speeds (R5, 2026-12-13):** stand on an insulated block and an insulated fence ->
+  soft (0.88x, WTHIT `Soft`); an upright LV pylon and any HV pylon -> metal (1.25x); a sideways LV or MV pylon with
+  rubber on its top face -> soft, with rubber only on a side face -> metal; the Power Grid LV button -> 1.00x.
+  Queue: r1212L/BR_speed.qb. (`blockrunner #39`)
 
 **Server side (only when the dedicated server is back)**
 - [ ] **BR-27 Server parity:** with the new Creative Common jar on the server, repeat BR-11, BR-15 and BR-17 while connected. -> Same values, and no rubber-banding when walking across camo'd frames.

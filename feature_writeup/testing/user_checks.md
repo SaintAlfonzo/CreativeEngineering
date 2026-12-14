@@ -990,6 +990,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **BR-102** Head covered (SN-H2): stand in a 4-block pile without warm boots, look around -> the powder snow view (white fog) while the eyes are under the snow, no suffocation damage. | `blockrunner #26`
 - **BR-105** Snow block sink (SN-14): first person, walk from grass onto snow blocks -> the view and feet sink 2 px (like wool), the block stays solid, an item dropped on it lies on top. | `blockrunner #31`
 - **BR-106** Warm clothing (SN-H16): hover leather boots, a Wardrobe fox hat and an Immersive Armors robe -> a gold `Warm clothing` line; an iron helmet and a straw hat -> none. JEI (U on the leather boots) -> a Warm clothing information page listing the tagged items. | `blockrunner #30`
+- **BR-109** Insulated and pylon speeds (R5): look at an insulated block, a sideways LV pylon with rubber on top and one with rubber on a side with WTHIT -> `0.88x (Soft)`, `0.88x (Soft)`, `1.25x (Metal)`; walking on each feels the same. | `blockrunner #39`
 
 ## Misc Gameplay (mechanics)
 

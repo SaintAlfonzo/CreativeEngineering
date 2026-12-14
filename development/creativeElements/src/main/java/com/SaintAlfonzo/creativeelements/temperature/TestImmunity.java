@@ -27,12 +27,16 @@ import net.minecraftforge.network.NetworkEvent;
  * {@code cdevcapture.plan}; on login it sends {@link Claim}, and the server takes it only while Creative Devtools (a
  * dev-only jar, never in the pack) is loaded on the server. Cleared on logout.</li>
  * </ul>
+ * Opt-out: a player carrying the scoreboard tag {@value #OPT_OUT_TAG} ({@code /tag <name> add ce_temp_on}) is never
+ * immune, bot or capture player alike, so scratch rows can test bot temperature.
  */
 public final class TestImmunity {
 
 	private TestImmunity() {}
 
 	private static final String BOT_PACKAGE = "com.SaintAlfonzo.cdevperfbot.";
+	/** Scoreboard tag that switches immunity off for one player (scratch rows testing bot temperature). */
+	public static final String OPT_OUT_TAG = "ce_temp_on";
 	private static final Set<UUID> CAPTURE = ConcurrentHashMap.newKeySet();
 
 	public static void register() {
@@ -40,6 +44,7 @@ public final class TestImmunity {
 	}
 
 	public static boolean immune(Player player) {
+		if (player.getTags().contains(OPT_OUT_TAG)) return false;
 		if (player instanceof FakePlayer) return true;
 		if (player.getClass().getName().startsWith(BOT_PACKAGE)) return true;
 		return !CAPTURE.isEmpty() && CAPTURE.contains(player.getUUID());
