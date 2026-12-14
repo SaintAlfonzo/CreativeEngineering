@@ -43,6 +43,7 @@
     "IwIcicleBaseMixin",
     "IwThinIceNoSpillMixin",
     "IwThinIceBreakMixin",
+    "IwThinIceDestroyMixin",
     "MonsterBoxBlockEntityMixin",
     "CreateBreakerMonsterBoxMixin",
     "DiFeatherEntityMixin",

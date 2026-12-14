@@ -87,6 +87,14 @@ public final class SrmHeldSnow {
 		return SnowRealMagic.LOADED && Impl.isHolder(state);
 	}
 
+	/**
+	 * A plain fence, gate, wall, bottom slab or bottom stairs SRM can turn into a snow holder: it blocks motion, so
+	 * snowfall's heightmap stands on it and the snow goes into the block itself, not the cell above (SRM-40, SRM-41).
+	 */
+	public static boolean convertible(BlockState state) {
+		return SnowRealMagic.LOADED && Impl.convertible(state);
+	}
+
 	/** Snow layers the block at {@code pos} holds; 0 when it holds none or is no snow-holding block. */
 	public static int layers(BlockGetter level, BlockPos pos, BlockState state) {
 		if (!isHolder(state)) return 0;
@@ -382,6 +390,11 @@ public final class SrmHeldSnow {
 		static boolean isHolder(BlockState state) {
 			return state.getBlock() instanceof snownee.snow.block.SnowVariant && state.hasBlockEntity()
 					&& !(state.getBlock() instanceof SnowLayerBlock);
+		}
+
+		static boolean convertible(BlockState state) {
+			return !isHolder(state) && !(state.getBlock() instanceof SnowLayerBlock) && state.getMaterial().blocksMotion()
+					&& snownee.snow.Hooks.canContainState(state);
 		}
 
 		static boolean isSlab(BlockState state) {

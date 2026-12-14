@@ -52,7 +52,6 @@ public final class SrmSnowfall {
 		if (!level.isAreaLoaded(pos, 1)) return;
 		pos.move(Direction.DOWN);
 		BlockPos ground = pos.immutable();
-		BlockPos column = SrmHeldSnow.isHolder(level.getBlockState(ground)) ? ground.below() : ground;
 		Holder<Biome> holder = level.getBiome(ground);
 		Biome biome = holder.value();
 		if (biome.shouldFreeze(level, ground)) level.setBlockAndUpdate(ground, Blocks.ICE.defaultBlockState());
@@ -68,8 +67,12 @@ public final class SrmSnowfall {
 			SnowRealMagic.lookOn(level, ground.above());
 		}
 		if (!cold || !com.SaintAlfonzo.creativeelements.temperature.Precipitation.layerReaches(level, ground.above())) return;
-		// a snow-holding fence, gate, wall, slab or stairs blocks motion, so the heightmap stands on it: its column
-		// rests on the block under it (CS-39)
+		// a snow-holding fence, gate, wall, slab or stairs blocks motion, so the heightmap stands on it: its column rests
+		// on the block under it (CS-39); a plain one SRM can convert too, so the first layer goes into the block itself
+		// and converts it (SRM's own tick converted it directly; SRM-40, SRM-41)
+		BlockState groundState = level.getBlockState(ground); // after handlePrecipitation (a snowy wall look)
+		BlockPos column = SrmHeldSnow.isHolder(groundState) || snownee.snow.SnowCommonConfig.placeSnowInBlockNaturally
+				&& SrmHeldSnow.convertible(groundState) ? ground.below() : ground;
 		BlockPos above = column.above();
 		if (Melting.magmaBlocksFreezing(level, above)) return;
 		// a blizzard only in winter where the snow is seasonal; other thunder snows as plain snowfall (plan_cold_sweat.md 11.19)
