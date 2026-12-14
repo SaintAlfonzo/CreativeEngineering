@@ -229,6 +229,8 @@ instance's `instance.json`).
 | R9 | D9 "rec" | The server sends its pack version on join; an older client is disconnected with a "close and update" screen | 2026-12-13 | chat 2026-12-13 |
 | R10 | D10 "rec" | Our mods fetch missing donor jars at game start; no player script | 2026-12-13 | chat 2026-12-13 |
 | R11 | "do ship large meals under the pack" | Large Meals ships with the pack; replaced the same day by bundling its art and data into the Creative Delight member (other session, commit 0d642f2ab) | 2026-12-13 | chat 2026-12-13 |
+| R12 | "this push and update will rely on the play option saving on a server i briefly mention in the scratchpad" | The first update that brings `pack_config/` (which replaces differing player config edits once) ships only together with the player settings store (`releases #6`), which restores them | 2026-12-13 | chat 2026-12-13 |
+| R13 | "pack config can go to the sever, works as a fallback to default. risk of late perf conf, as long as they are shipped on first install and applied on the first game run" | `pack_config/` ships to the server too. Configs a mod reads before Creative Common runs are acceptable if a first install already has them and the first game run uses them | 2026-12-13 | chat 2026-12-13 |
 
 ## Order
 
@@ -238,6 +240,8 @@ instance's `instance.json`).
 | 2 | `releases #5` | agent | 2026-12-13 | offline harness 16/16; Creative Delight, Creative Brewing, Creative Worldgen, Tempad installed; not run in game | none |
 | 3 | `releases #5` | agent | 2026-12-13 | compare harness 10/10; Creative Common installed (1.3.0+4019bca3b); not run in game | the first payload with `kubejs/pack_version.txt` |
 | 4 | `releases #5` | agent | 2026-12-13 | apply harness 11/11; build_deploy dry run 2026-12-13; Creative Common installed; not run in game | mixin-plugin readers apply one start late (above) |
+| 4b | `releases #5` | agent | no | not run | R13 first-run rule: early-read configs (FerriteCore, ModernFix, Rubidium, ImmediatelyFast, Packet Fixer; check each mod) ship directly in the pack's `config/` as CurseForge overrides, so a first install has them before any code runs (ATLauncher replaces override files on each update, which suits these technical files); everything else stays in `pack_config/` |
+| 4c | `releases #6` | agent | no | not run | player settings store on the server (R12); blocks the first public update that carries `pack_config/` |
 | 5 | `releases #5` | agent / owner | no | not run | CurseForge export: own mods as projects, pack built in the CurseForge App, resource packs in, no shaders (R3) |
 
 ## Running changes
@@ -254,3 +258,4 @@ instance's `instance.json`).
   longer a donor jar, so it is out of `donors.csv` and `UPSTREAM_DONORS`, and the earlier counts that name it are one
   fewer.
 - 2026-12-13: Owner rulings table filled (R1 to R11 were cited but never written: a table-format slip).
+- 2026-12-13: R12, R13 recorded; `releases #6` added (player settings store, scratchpad line "mod to store some players keybinds..."); Order 4b, 4c.
