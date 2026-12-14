@@ -12,6 +12,9 @@ displayName="${mod_name}"
 displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 authors="${mod_authors}"
 description='''${mod_description}'''
+# Credits in NOTICE-logo.txt (in the jar).
+logoFile="creative_brewing_logo.png"
+logoBlur=false
 
 [[dependencies.creativebrewing]]
 modId="forge"

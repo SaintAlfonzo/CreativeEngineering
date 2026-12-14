@@ -224,7 +224,7 @@ instance's `instance.json`).
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 | `releases #5` | agent | 2026-12-13 | offline only | none (single `upstream/` folder, donors.csv, build_deploy) |
-| 2 | `releases #5` | agent | 2026-12-13 | offline harness 16/16; Brewing, Worldgen, Tempad installed | Creative Delight not built or installed (the Large Meals session stopped its build): the CD ports do not fetch until the next CD install |
+| 2 | `releases #5` | agent | 2026-12-13 | offline harness 16/16; Creative Delight, Creative Brewing, Creative Worldgen, Tempad installed; not run in game | none |
 | 3 | `releases #5` | agent | 2026-12-13 | compare harness 10/10; not run in game | Creative Common install (with step 4); first payload with `kubejs/pack_version.txt` |
 | 4 | `releases #5` | agent | 2026-12-13 | apply harness 11/11; build_deploy dry run 2026-12-13; not run in game | mixin-plugin readers apply one start late (above) |
 | 5 | `releases #5` | agent / owner | no | not run | CurseForge export: own mods as projects, pack built in the CurseForge App, resource packs in, no shaders (R3) |
@@ -238,4 +238,7 @@ instance's `instance.json`).
 - 2026-12-13: Vinery 1.3.10 source found (direct); client flow proposed (D9, D10); packwiz defined.
 - 2026-12-13: D9, D10 answered (R9, R10); build order written.
 - 2026-12-13: R11 Large Meals ships in the pack; steps 2 to 4 started.
-- 2026-12-13 23:00: steps 2 to 4 built (step 2 f02fb3340, step 3 fe890e0d7, step 4 the commit after); Creative Delight not installed.
+- 2026-12-13 23:00: steps 2 to 4 built (step 2 f02fb3340, step 3 fe890e0d7, step 4 505c14105 and its fix); step 2 installed in Creative Delight (1.1.0+fe890e0d7), Creative Brewing, Creative Worldgen and Tempad.
+- 2026-12-13: R11 is replaced: Large Meals is bundled into its Creative Delight member (`creative-delight-members #8`) and is no
+  longer a donor jar, so it is out of `donors.csv` and `UPSTREAM_DONORS`, and the earlier counts that name it are one
+  fewer.

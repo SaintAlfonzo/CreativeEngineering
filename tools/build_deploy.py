@@ -640,8 +640,6 @@ UPSTREAM_DONORS = {
 						 ('creativeWorldgen', 'com', 'SaintAlfonzo', 'creativeworldgen', 'worldgen', 'donor')),
 	'roll': ('creativedelight', 'Roll Delight (Creative Delight)',
 					  ('creativeDelight/members/roll', 'com', 'SaintAlfonzo', 'creativedelight', 'roll', 'upstream')),
-	'largemeals': ('creativedelight', 'Large Meals (Creative Delight)',
-							('creativeDelight/members/largemeals', 'com', 'SaintAlfonzo', 'creativedelight', 'largemeals', 'upstream')),
 	'oceanic': ('creativedelight', 'Oceanic Delight (Creative Delight)',
 						 ('creativeDelight/members/oceanic', 'com', 'SaintAlfonzo', 'creativedelight', 'oceanic', 'upstream')),
 	'enders': ('creativedelight', "Ender's Delight Additions (Creative Delight)",
