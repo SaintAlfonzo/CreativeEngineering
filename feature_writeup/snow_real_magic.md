@@ -31,7 +31,7 @@ snow tweak integrate with Immersive Weathering, melting and the other mods that 
 | Upstream and interplay bugs B1 to B7 | 3.3 | 1 blocker, 6 others |
 | Fold-in steps | 4, 4b | part A built 2026-11-25 (steps 1 to 9, 13; config step 10 written as a plan until the first boot); part B (scoops, overlay, WTHIT name, blizzards, salt, look toggle) open |
 | Decisions D1 to D14 | 5, 5b | answered 2026-11-24 (R1 to R19) |
-| Tests SRM-01 to SRM-45 | 8 | drafted; SRM-33 to SRM-38 for the snow rules (plan_cold_sweat.md section 6); SRM-40 to SRM-44 for snowlogged partial blocks (`mod-integration #163`); SRM-45 snow on paths and farmland (`mod-integration #128`) |
+| Tests SRM-01 to SRM-45 | 8 | drafted; SRM-33 to SRM-38 for the snow rules (plan_cold_sweat.md section 6); SRM-40 to SRM-44 for snowlogged partial blocks (`mod-integration #163`; stairs to 4 layers, top slabs, salt 2 layers 2026-12-13); SRM-45 snow on paths and farmland (`mod-integration #128`) |
 
 - Dependencies: Kiwi 8 (already in `mods/` for Per-Dimension Game Rules), Forge 43.2+. Optional: Jade (not in the pack;
   WTHIT is), Rubidium (in the pack: SRM's two Rubidium renderer mixins apply), Serene Seasons (in the pack: SRM's
@@ -535,19 +535,30 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
   fence); walking on it stands at the snow height. After the storm it melts back to the natural height one layer at a
   time; a save and reload keeps every count. (`mod-integration #163`)
 - [ ] **SRM-41 Slab and stairs (CS-161):** the same storm on a bottom oak slab and oak stairs -> the slab's snow rises on
-  its top half to 4 layers (the block top), then snow lies on it; the stairs keep their one-layer snow cap. (`mod-integration #163`)
+  its top half to 4 layers (the block top), then snow lies on it; the stairs' snow rises on the lower step to 4 layers
+  (the step's top), then snow lies on them. Walking: on the slab and the stairs the player stands on the wood (walks
+  through the snow) at 1 to 3 layers and on the snow at 4. A top oak slab one block above grass: right-click it with a
+  snow layer 4 times -> 1 to 4 layers lie under the slab, the slab's top stays bare; at 4 the space under it is solid;
+  a fifth click places nothing there. (`mod-integration #163`)
 - [ ] **SRM-42 Breaking (CS-39, CS-162):** a fence holding 3 layers: an axe breaks the fence (a fence drops), a 3-layer
   snow layer stays; a fence holding 6 layers: the axe mines the snow, the bare fence stays; a shovel on a 3-layer fence
   mines the snow (snowballs as for a 3-layer snow layer), the fence stays. Creative mode: the same, no drops. (`mod-integration #163`)
 - [ ] **SRM-43 Scoop and crouch-collect (CS-162):** a fence holding 5 layers: right-click with a shovel -> 3 layers
   left, 2 snowballs; sneak and right-click with an empty hand -> 2 layers left, a snowball in the hand; repeat until the
-  fence is bare. (`mod-integration #163`)
+  fence is bare. Salt: Salt Melt (or a salt block within range) on a fence holding 5 layers -> 3 layers, then 1, then
+  the bare fence (2 layers a melt); a torch beside a slab holding 4 layers melts it one layer at a time (CS-162). The
+  same shovel and salt rules on stairs holding 4 layers and on a top slab with 3 layers under it.
+  (`mod-integration #163`)
 - [ ] **SRM-44 Look (client, CS-161):** fences, a wall and a gate holding 1, 4 and 8 layers and a slab holding 2 and 4
   -> each draws a plain snow layer of that height (vanilla snow texture) around the post or on the slab, no gaps or
-  z-fighting; a second client joining sees the same heights. Screenshot each. (`mod-integration #163`)
+  z-fighting; straight, inner and outer corner oak stairs holding 2, 3 and 4 layers -> the snow fills the lower step
+  only, cut cleanly at the upper step (no snow inside or over the upper step), the stairs' snow cap still drawn; a top
+  slab with 1 to 4 layers under it -> a plain snow layer on the floor under the slab, no drip sides; a second client
+  joining sees the same heights. Screenshot each. (`mod-integration #163`)
 - [ ] **SRM-45 Snow on paths and farmland (client, CS-170):** place one snow layer on a dirt path and one on farmland
   (wet and dry) beside one on grass -> the path and farmland layers sit flush on the block with no 1/16 gap and their
-  top is level with the grass layer's; the same with 4 layers; breaking the snow leaves the path and the farmland
+  top is level with the grass layer's; with 2 and 4 layers no filler is drawn (CS-213: the layer sits at its normal
+  height, the 1/16 gap under it shows); breaking the snow leaves the path and the farmland
   (farmland is not trampled to dirt by the snow). A storm (`/weather thunder`, snowy plains) piles snow on farmland too.
   Screenshot each. (`mod-integration #128`)
 
@@ -571,3 +582,7 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
   sides under every snow layer, snowy look off by an empty-hand click, WTHIT "Snowy" names, thunder-only blizzards
   with 2 / 3500 defaults, 20% ice from snow in water, salt odds 55/35/10 and Salt Melt 4 layers, salt layers keep
   vanilla rules under SRM, IW snowy stone growth 0.5. Queue rows SQ-SRM-08 to -14, CQ-SRM-02.
+- 2026-12-13: snowlogged partial block deltas (`mod-integration #163`, CS-161, CS-162, plan_cold_sweat.md 11.18): stairs
+  to 4 layers drawn clipped on the lower step, slab and stairs walk-through until 4, top slabs hold snow under them,
+  salt 2 layers and heat 1 from every holder; the path and farmland filler under one layer only (CS-213). SRM-41, -43,
+  -44, -45 updated.

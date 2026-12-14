@@ -25,43 +25,26 @@ CS-196 to CS-200 answered 2026-12-13: rulings in plan section 11.16.
 
 CS-201 to CS-205 answered 2026-12-13: rulings in plan section 11.17.
 
-## Open (orchestration 2026-12-13, lane A sixth agent: precipitation; built with the safe default)
+CS-206 to CS-213 answered 2026-12-13: rulings in plan section 11.18.
 
-- Open item CS-206, height snowlines (`temperature #117`, CS-197): "the warmest season's line, using the owner's fixed
-  snowlines for each climate's warm seasons" built as the plan 2.4 "Cold at" column: temperate (and permanent spring,
-  autumn) y320, cold y192, frozen everywhere, warm (arid, dry, tropical, permanent summer, seasonless) y448
-  (`[temperature.precipitation] snowLine*`). Options: a) as built; b) worked out from each climate's warmest season
-  plus the height table (temperate about y362, cold y320, warm about y427; only above the build limit); c) other
-  fixed values.
-- Open item CS-207, missing season types (`temperature #117`): `terralith:mountain_steppe` (base 0.40, like steppe)
-  tagged cold, `terralith:skylands` (0.5) temperate in season_types.json. Options: a) as built; b) other types.
-- Open item CS-208, cave biomes (`temperature #117`): a cave biome listed in `[temperature.underground] caves` snows
-  when its value is cold (Terralith ice and frostfire caves) and rains otherwise; an unlisted cave biome
-  (`frostbittenbackport:ice_caves`, the vanilla ones not listed) keeps Serene Seasons' answer (its own temperature).
-  Options: a) as built; b) add `frostbittenbackport:ice_caves=17.5` to the caves list (also cools it underground).
-- Open item CS-209, icicles (`temperature #104`, CS-198): no icicle in the pack is a projectile; Immersive
-  Weathering's falling icicle (a falling block) counts when it hurts a player (6 points toward mid cold). The stray's
-  icicle melee hit has no temperature effect. Options: a) as built; b) the stray's icicle hit cools too.
-- Open item CS-210, generated weather table (`temperature #117`): weather_by_biome.md still models the Serene Seasons
-  temperature for its snow and snow-line columns (a note at the top says so); whether anything falls and the season
-  types are current. Options: a) leave it (the in-game rule is tested by CSW-H55); b) rewrite tools/gen_weather_table.py
-  to the CS-197 rule.
+## Open (orchestration 2026-12-13, lane A eighth agent; built with the safe default)
 
-## Open (orchestration 2026-12-13, lane A seventh agent; built with the safe default)
-
-- Open item CS-211, flesh and heat effects (`temperature #76`, `#78`, CS-201): "follow these scales fully" built as the
-  2.8 Slowness, Weakness and frost damage steps applied at the scale level (heat: chilly Slowness I, cold Slowness I
-  and Weakness I, freezing Slowness III, Weakness I and frost damage 1.5x; flesh: chilly Slowness I and Weakness I,
-  cold Slowness II and Weakness I, freezing Slowness III, Weakness II and frost damage 1.5x); the player level effect
-  (speed, attack speed and damage modifiers) is not added on top, and a flesh mob at warm or hot gets nothing (2.8:
-  heat never hurts it). Options: a) as built; b) the player level effect at the scale level instead of the 2.8 steps;
-  c) both.
-- Open item CS-212, warm bug heat and spawns (`temperature #103`, CS-202): the felt heat above hot's middle rises in a
-  straight line from comfortable's top edge (60) at hot's middle (82.5) to 100 at 100, so a bug feels warm from 82.5,
-  hot from about 90.9 and burning from about 99.4; that level gives no effect (burning no slowness, no heat damage).
-  "No spawns below chilly" built as natural spawns denied when the bug would feel cold or freezing (felt under chilly's
-  middle, 32.5), read at the spawn spot; chunk generation, spawners and eggs not checked. Options: a) as built; b) the
-  hot side gives the player level effect (warm, hot, burning); c) spawns denied only below chilly's low edge (25).
-- Open item CS-213, snow gap filler (`mod-integration #128`, CS-170): "the first layer renders as 2" built for every
-  layer count: any snow on a dirt path or farmland (or a modded subclass) draws one extra layer below it reaching into
-  the path's missing pixel, so 4 layers also sit flush. Options: a) as built; b) only a single layer gets the filler.
+- Open item CS-214, by-depth caves and rain (`temperature #117`, CS-208): the Terralith andesite, diorite, granite,
+  tuff, fungal, infested and crystal caves (plan 2.5: temperature by depth) are listed as `depth`; rain or snow there is
+  always rain (they have no cave value of their own). Options: a) as built; b) they take the surface column's season
+  answer; c) give each a cave value (also fixes their temperature).
+- Open item CS-215, snowlogged partial block readings (`mod-integration #163`, CS-161, CS-162): stairs follow the slab
+  rule (walk-through until 4 layers, then solid at 14 px, a full snow layer's collision); snow gets under a top slab only
+  by hand (a snow layer used on the slab) or by snow placed in that cell, never by snowfall; salt takes 2 layers from
+  every snow-holding block (fences and walls too) whatever `saltMeltSnowLayers` (4) and the salt block odds say for
+  plain snow. Options: a) as built; b) stairs collide like vanilla snow (one layer lower than drawn) from 2 layers;
+  c) salt on holders follows the plain snow numbers.
+- Open item CS-216, rare ice chance (`mod-integration #162`, CS-159): "Rare Ice's chance" read as its worldgen density:
+  in the ice caves its own vein and placement run again after the lining and crevasses (count fixed at 3 in the data
+  pack, the pack's `probabilityOfRareIce`); freezing water becomes rare ice at about 1 in 830 per frozen block
+  (`probabilityOfRareIce` x 32.9 vein blocks / 81920, read live from Rare Ice's setting). Options: a) as built; b) a
+  higher freezing chance (a config key); c) rare ice only in worldgen, not freezing water.
+- Open item CS-217, warm bug hot band (`temperature #103`, CS-212): hot from 95 and burning from 98 on the bug's scale
+  (warm from hot's middle, 82.5); warm, hot and burning give the player level effect and burning heat damage at the
+  player rate (CS-202's "burning gives no slowness" no longer holds if the burning level effect slows). Options: a) as
+  built; b) other band edges; c) no heat damage at burning.

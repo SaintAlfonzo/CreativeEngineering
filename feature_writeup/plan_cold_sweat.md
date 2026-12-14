@@ -1461,6 +1461,37 @@ The owner left every item at its default in the decisions prompt, so each is a r
   world and Creative Compat's `SharpIcicleSwap` turns one reaching a player's inventory into the pack icicle.
 - Ruling CS-205 (`biomes #26`): as built (broken thin ice stays water only beside 2 water sources that are not thin ice).
 
+### 11.18 Readings CS-206 to CS-213 (owner, 2026-12-13)
+
+- Ruling CS-206 (`temperature #117`): the fixed plan 2.4 snowlines (temperate y320, cold y192, frozen everywhere, warm
+  y448) are the owner's "fixed snowlines"; as built.
+- Ruling CS-207 (`temperature #117`): as built (`terralith:mountain_steppe` cold, `terralith:skylands` temperate).
+- Ruling CS-208 (`temperature #117`): every cave biome in the pack's jars joins the cave list
+  (`[temperature.underground] caves`), `frostbittenbackport:ice_caves` included, so none falls back to Serene Seasons.
+  Built (lane A8): 26.4's ice caves 17.5 like Terralith's; the Terralith andesite, diorite, granite, tuff, fungal,
+  infested and crystal caves listed as `depth` (plan 2.5: temperature by depth) and rain (reading CS-214); 18 entries.
+- Ruling CS-209 (`temperature #104`): a stray's icicle melee hit cools 6 points toward mid cold like the ice
+  projectiles. Built (lane A8): `[temperature.sources] projectiles` lines `mob id@held item id=target,points`
+  (`minecraft:stray@immersive_weathering:icicle`, `@frostbittenbackport:sharp_icicle`); a shield block stops it.
+- Ruling CS-210 (`temperature #117`): tools/gen_weather_table.py is rewritten to the CS-197 rule now (lane G).
+- Ruling CS-211 (`temperature #76`, `#78`): flesh and heat mobs get the player level effects at their scale level (the
+  generic mob effect of `#78`), not the 2.8 steps. Built (lane A8): `MobRules.family`, frost damage at freezing at the
+  player rate.
+- Ruling CS-212 (`temperature #103`): warm bugs never spawn below chilly's middle (as built: felt under 32.5 on their
+  scale); the hot side is compressed so hot and burning sit in a short band near the top and bugs then get the burning
+  effects. Built (lane A8): warm from hot's middle, hot from 95, burning from 98, the player level effect on the hot
+  side and heat damage at burning (reading CS-217).
+- Ruling CS-213 (`mod-integration #128`): the path and farmland gap filler goes under a single snow layer only. Built
+  (lane A8).
+- `mod-integration #163` (CS-161, CS-162) built (lane A8): stairs hold 1 to 4 layers (1 is SRM's cap, more lie on the
+  lower step drawn as a vanilla snow layer cut to the space the upper step leaves); bottom slab and stairs snow
+  walk-through until 4 layers, then solid at 14 px; a top slab takes 1 to 4 layers under it (SRM's slab holder holding
+  the top slab); salt takes 2 layers a melt from any snow-holding block, heat 1; drops as before (a plain layer of that
+  height). Readings CS-215.
+- `mod-integration #162` (CS-159) built (lane A8): Rare Ice's vein runs again after the ice cave lining and crevasses
+  (Creative Worldgen pack `frostbittenbackport+immersive_weathering+rare_ice+terralith`); water the pack freezes becomes
+  rare ice at Rare Ice's density (reading CS-216).
+
 ## 12. Build order for sections 9 to 11 (agent, 2026-12-11)
 
 Rows for the section 10 and 11 rulings written 2026-12-11 (orchestration lane A, unattended, EX-1 to EX-5 apply).
@@ -1629,3 +1660,13 @@ on farmland and the snow on a path or farmland is drawn with a filler layer down
 CSW-97, FBB-21 rewritten, SRM-45 added (user check). Creative Elements, Frostbitten Backport and Creative Compat
 installed (restart). Left: `mod-integration #162` (CS-159, rare ice in the pack's ice features) and `#163` (CS-161,
 CS-162 deltas: stairs to 4 layers, slab walk-through, top slabs, salt 2 layers, drops) are code still owed.
+
+Progress 2026-12-13 (orchestration_2026-12-13 lane A, eighth agent): CS-206 to CS-213 answered (11.18). Snowlogged
+partial blocks deltas (`mod-integration #163`, CS-161, CS-162): stairs to 4 layers with a clipped client draw, slab and
+stairs walk-through until 4, top slabs hold snow under them (by hand), salt 2 layers and heat 1 from every holder.
+Rare ice (`#162`, CS-159) in the ice caves through a Worldgen pack and in freezing water at Rare Ice's density. Every
+cave biome in the cave list (CS-208), the stray's icicle melee hit (`temperature #104`, CS-209), flesh and heat mobs on
+the player level effects (`#76`, `#78`, CS-211), the warm bug hot band 95 and 98 with level effects (`#103`, CS-212), the
+gap filler under one layer only (`mod-integration #128`, CS-213). Readings CS-214 to CS-217. Headless CSW-H56, CSW-H57
+updated, CSW-H58 added; live CSW-231, -234, -235, -238, SRM-41, -43, -44, -45 updated, CSW-240 added. Creative
+Elements and Creative Worldgen installed (restart).

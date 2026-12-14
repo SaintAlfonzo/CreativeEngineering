@@ -504,7 +504,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   base never reads above 24.9 and it snows from y48 up (`temperature #65`, `#66`, `#107`, `#108`).
 - [ ] **CSW-231 Projectile temperature (server):** body at 50 (`/elementstemp`), hit by a snowball -> 47; by an ice ball
   or an ice shard -> 44; by a stray's arrow at 20 -> 17.5; body 5, a snowball -> stays 5; body 40, a Parched's arrow
-  -> 46; an Immersive Weathering icicle falling on the head at 50 -> 44. Throwing snowballs as fast as possible -> one
+  -> 46; an Immersive Weathering icicle falling on the head at 50 -> 44; a stray holding an icicle (Immersive
+  Weathering's) hitting in melee at 50 -> 44, the same stray's hit while the player blocks with a shield -> no change
+  (CS-209). Throwing snowballs as fast as possible -> one
   every 5 ticks (the hotbar slot shows the cooldown sweep); ice balls one every 10 ticks (`temperature #104`, CS-198).
 - [ ] **CSW-232 Soul fire overlay (client, user check):** see testing/user_checks.md (`temperature #73`, CS-183).
 - [ ] **CSW-32 Inventory hover:** open the inventory, hover the icon -> body and surroundings levels and the Thermometer
@@ -780,20 +782,23 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   leggings dyed 3151693, head empty (or its hat). None of them draw the armor. Kill 30 pillagers -> a dyed piece now
   and then (8.5% a slot). In a plains biome they get nothing. Headless CSW-H38. Client check: each mob beside its dyed
   drops (CS-121, user_checks.md CSW-98). (`temperature #80`, CS-75, CS-150)
-- [ ] **CSW-234 Flesh and heat scales (CS-201):** `/summon` a piglin and a Biomancy flesh blob in a basalt deltas
-  biome (hot) and in a Visceral Heap (warm), wait 15 s each: in the deltas the piglin has no Slowness or Weakness and
-  shows neither sweat nor breath, the blob none either; in the Heap the piglin has Slowness I and puffs breath (chilly),
-  the blob nothing. In a plains at noon (comfortable): piglin Slowness I and Weakness I (cold), blob Slowness I and
-  Weakness I (chilly). In a snowy plains (cold): piglin Slowness III and Weakness I with frost damage, blob Slowness III,
-  Weakness II and frost damage (both freezing). A piglin in a lava lake (burning) takes no heat damage. Headless
-  CSW-H56. (`temperature #76`, `#78`, CS-144, CS-201)
-- [ ] **CSW-235 Warm bugs and the cave centipede (CS-202):** `/summon spider` in a plains at noon (comfortable, below
-  comfortable's middle on `/elementstemp`) -> after 15 s Slowness I only; in a snowy plains at night (cold) -> Slowness
-  II and Weakness I, no damage, no breath puffs; in a desert at noon (hot) and beside lava (burning) -> no effect, no
-  sweat. With `/gamerule doMobSpawning true` in a snowy taiga at night, no spider or other warm bug spawns naturally
-  (spawn eggs still work). A cave centipede (`/summon alexsmobs:centipede_head`) deep underground -> no Slowness;
+- [ ] **CSW-234 Flesh and heat scales (CS-201, CS-211):** `/summon` a piglin and a Biomancy flesh blob in a basalt
+  deltas biome (hot) and in a Visceral Heap (warm), wait 15 s each (`/effect` list via `/data get entity`): in the
+  deltas the piglin has no level effect and shows neither sweat nor breath, the blob the warm level effect
+  (`creativeelements:warm`); in the Heap the piglin has the chilly level effect and puffs breath, the blob none. In a
+  plains at noon (comfortable): piglin the cold level effect, blob the chilly one; neither has the older plain Slowness
+  or Weakness effects. In a snowy plains (cold): both the freezing level effect and frost damage at the player rate
+  (not 1.5x). A piglin in a lava lake (burning) takes no heat damage beyond lava's own. Headless CSW-H56.
+  (`temperature #76`, `#78`, CS-144, CS-201, CS-211)
+- [ ] **CSW-235 Warm bugs and the cave centipede (CS-202, CS-212):** `/summon spider` in a plains at noon
+  (comfortable, below comfortable's middle on `/elementstemp`) -> after 15 s Slowness I only; in a snowy plains at
+  night (cold) -> Slowness II and Weakness I, no damage, no breath puffs; in a desert at noon (hot, about 82) -> the
+  warm level effect at most, no damage, no sweat; beside lava or a campfire where `/elementstemp` reads 95 to 97 -> the
+  hot level effect, from 98 -> the burning level effect and heat damage. With `/gamerule doMobSpawning true` in a
+  snowy taiga at night, no spider or other warm bug spawns naturally where the bug would read under chilly's middle
+  (32.5; spawn eggs still work). A cave centipede (`/summon alexsmobs:centipede_head`) deep underground -> no Slowness;
   `/data get entity @e[type=alexsmobs:centipede_head,limit=1] ForgeData` shows a `creativeelements:acclimation` value.
-  Headless CSW-H57. (`temperature #103`, CS-144, CS-185, CS-202)
+  Headless CSW-H57. (`temperature #103`, CS-144, CS-185, CS-202, CS-212)
 - [ ] **CSW-236 Sun hats and magic robes:** hover Simple Hats' sombrero, cowboy hat, palm tree hat, farmer brim, Hearth
   and Harvest's and Wardrobe's farmer's hat -> the sun hat clothing line (cools in heat only); a new desert village ->
   now and then a villager wears one of them. Summon 60 evokers in a snowy taiga -> `/data get` on a few: robe pieces,
@@ -808,7 +813,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-238 Pits and caves (server, CS-197):** dig a 3x3 shaft from y64 to y0 in a plains in Mid Winter rain ->
   snow falls down to y16 and nothing below; snow layers form on ledges down to y32, none on the y20 ledge; in Mid
   Summer the same shaft gets rain down to y16. An open lush cave under the sky -> rain in winter; an open Terralith ice
-  cave -> snow in summer. (`temperature #117`)
+  cave -> snow in summer; an open Terralith andesite, granite or fungal cave (listed by depth, CS-208) -> rain in Mid
+  Winter, and `/elementstemp` in it underground reads the depth value, not a cave value. `config/creativeelements-
+  common.toml` `[temperature.underground] caves` lists every cave biome (18, headless CSW-H58). (`temperature #117`)
 - [ ] **CSW-239 Client draws what the server decides (client and dedicated server, CS-197):** on the dedicated server set
   `[temperature.precipitation] snowLineTemperate = 100` (client file unchanged), restart the server, join, fly over a
   plains in Mid Summer rain -> snow drawn from y100 up and rain below, matching where snow layers form; `/reload`-free:
@@ -824,6 +831,13 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   error naming Rare Ice in `latest.log` (Compat's `RareIceNoInsertMixin`, Elements' `RareIceLightMeltMixin` skipped;
   the melting tags drop it); with it back, a torch beside rare ice melts it like ice and its item drops (CS-36, CS-159,
   `mod-integration #162`).
+- [ ] **CSW-240 Rare ice in ice caves and freezing water (server, CS-159):** a new world, `/locate biome
+  terralith:cave/ice_caves`, explore several ice cave chunks -> now and then a rare ice block (items frozen inside) in
+  the packed ice lining or a crevasse's ice, as often as in other ice; `latest.log` lists the pack
+  `frostbittenbackport+immersive_weathering+rare_ice+terralith` as on. Freezing water: set `probabilityOfRareIce=300`
+  in `config/rare-ice.properties` (100x), restart, let a 16x16 pond in a snowy plains freeze (`/gamerule
+  randomTickSpeed 300`) -> about 1 in 8 of the frozen blocks is rare ice with items inside; with the value back at 3,
+  about 1 in 830. (`mod-integration #162`)
 
 ## 9. History
 
@@ -878,3 +892,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   (`#117`, CS-197; Creative Calendar's snow line, y80 rule, snow seasons and height snow hook removed); day fluctuation
   share 0.25 (`#107`, CS-196); projectile points 3 and 6 and throw cooldowns (`#104`, CS-198); slime drips (`#74`,
   CS-200). CSW-21, -81, -230, -231 updated; CSW-237 to CSW-239 added; headless CSW-H48 extended, CSW-H55 added.
+- 2026-12-13: orchestration lane A eighth agent (plan 11.18): every cave biome in the cave list (`#117`, CS-208), the
+  stray's icicle melee hit (`#104`, CS-209), flesh and heat mobs on the player level effects (`#76`, `#78`, CS-211), the
+  warm bug hot band (`#103`, CS-212), rare ice in the ice caves and freezing water (`mod-integration #162`, CS-159).
+  CSW-231, -234, -235, -238 updated; CSW-240 added; headless CSW-H56, H57 updated, CSW-H58 added.
