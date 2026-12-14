@@ -260,3 +260,23 @@ on; the probe census moved to -1200 0, clear of the chunks the place test genera
 | PRB-ENDCEN-01 | BATCH-FAULT | group A (superflat, generate-structures=false): end_house 14 slots all predicted no (biome) |
 | PRB-ENDCEN-02 | BATCH-FAULT | group A: locate end_city not found (timed out, 960 misses) |
 | SQ-DNR-E-02 | BATCH-FAULT | group A: no end_house locate reply; the row needs group B |
+
+Round 2 reruns, drive r1213b4 (second tries; results `perf/runs/r1213b4/sNN_res`). PASS 9, FAIL 4 (deferred),
+INCONCLUSIVE 1 (deferred).
+
+| id | verdict | evidence |
+|---|---|---|
+| SQ-BRA-02 | PASS | fresh dump (14959 blocks, errors 0): asphalt tier asphalt, soul_sand no tier 0.4, white_carpet top 0.0625 |
+| SQ-BRA-03 | PASS | walkable without a tier: 0 blocks |
+| SQ-IP-33 | PASS | tankard read, ash 2.3 s later; water bottle sank to y -61 |
+| BR-100 | FAIL, deferred | fall now right (-59.0); the walk ends stuck at -59.0 (dist 0, want -58.0 or above); the three pigs are gone at once (No entity was found), the vanish seen in BR-107 and SQ-PF-43 |
+| SQ-RPI-110 | PASS | 4 checks |
+| MS-28 | PASS | villager 126 of 39233 creature picks (0.32 %); covered chunk none; 128 MCA villagers after keep |
+| SQ-FGD-13 | FAIL, deferred | y 49 and lower, 4032 chunks: 0 inky cap and 0 morel singles (about 3.9 rolled chunks per form); 1 morel colony |
+| SQ-SB-08 | PASS | 15 checks |
+| SQ-SRM-13 | PASS | 7 checks |
+| CWG-13 | FAIL, deferred | walls 0 (was 23), permafrost and cryosol rules pass; one drift column beside water at 1706 62 1448 (wet 1, max 0) |
+| CR-119 | FAIL, deferred | no sugar cane at all in 997 chunks (frozen_river, snowy_beach, river and beach boxes) |
+| CR-52 | PASS | jungle, mangrove and orchid swamp counts all above 0 (orange 901, wild rice 381 in orchid swamp) |
+| SQ-WGE-04b | INCONCLUSIVE, deferred | the census files hold built and known starts, not a start rate, so the tower ratio look cannot be read |
+| SQ-WGE-14 | PASS | 4 of 4 ruins with their own waystone 19 to 22 blocks from the locate point, on ground |
