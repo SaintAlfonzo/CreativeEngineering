@@ -233,6 +233,7 @@ instance's `instance.json`).
 | R13 | "pack config can go to the sever, works as a fallback to default. risk of late perf conf, as long as they are shipped on first install and applied on the first game run" | `pack_config/` ships to the server too. Configs a mod reads before Creative Common runs are acceptable if a first install already has them and the first game run uses them | 2026-12-13 | chat 2026-12-13 |
 | R14 | D11 "look good" | The server stores `options.txt` (keybinds, video, resolution, sounds) plus the client configs `CONFIG_CLASSES` marks as player settings | 2026-12-13 | chat 2026-12-13 |
 | R15 | D12 "look good" | The client asks once on join ("Save your settings on this server?"), saves again on later joins; after an update or fresh install one confirmation screen restores them, then asks to restart | 2026-12-13 | chat 2026-12-13 |
+| R16 | "keep pack config" | Configs ship in `pack_config/` (ATLauncher-owned, replaced each update) and Creative Common copies them into `config/` (the player's copy) per R4; only the early-read perf configs ship directly in `config/` (step 4b) | 2026-12-13 | chat 2026-12-13 |
 
 ## Order
 
@@ -262,3 +263,4 @@ instance's `instance.json`).
 - 2026-12-13: Owner rulings table filled (R1 to R11 were cited but never written: a table-format slip).
 - 2026-12-13: R12, R13 recorded; `releases #6` added (player settings store, scratchpad line "mod to store some players keybinds..."); Order 4b, 4c.
 - 2026-12-13: D11, D12 answered (R14, R15).
+- 2026-12-13: R16 keep the pack_config split; milestone writeup pass.
