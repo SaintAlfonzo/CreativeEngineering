@@ -53,6 +53,11 @@ public class DonorFetch {
 				continue;
 			}
 			Files.createDirectories(target.getParent());
+			if (d.method().equals("pack")) {
+				System.out.println("MISSING  " + d.file() + " (ships with the pack: reinstall or update the pack)");
+				missing.add(d.file() + "  " + d.url());
+				continue;
+			}
 			try {
 				boolean done = d.method().equals("direct")
 						? download(d, target) : fromBrowser(d, target, downloads, browser);
