@@ -75,5 +75,51 @@ reinstalled.
   sibling `frostbittenbackport+immersive_weathering+terralith/pack.mcmeta` zipped in: `Done (12.8 s)`, no other boot
   blocker. Stopped; `game_jvms.sh` empty. Q0 waits for a fixed creativeworldgen jar (builder), then `drive resume`.
 
+- 2026-12-14 00:19 orchestrator installed creativeworldgen 1.0.0+236904638.dirty-8b5db9 (pack.mcmeta added,
+  mod-integration #194), creativedelight 1.1.0 and creativeelements 1.0.0 (fix plan step 1). Q0 files lint clean with
+  `--rows` at 00:20.
+- 2026-12-14 00:21 resume. Runner fault: `drive status` right after the `setsid` resume said "driver not running", and
+  a second `drive resume` (foreground, `timeout 60`) started a second driver; the two fought over the JVM. Both
+  stopped by 00:26 (own pids), orphan s00 server stopped. The s00 boot reached `Done (`: **mod-integration #194
+  verified** (no datapack error). SQ-MELT-06 got CRASH because its server was stopped under it: added to
+  `perf/runs/r1213b0/rerun.txt`. Single driver resumed 00:26 (step 2). Gotcha added.
+- 2026-12-14 00:27 timer wait and resource Monitor re-armed. Orchestrator note: since temperature #112 every bot is
+  temperature-immune (TestImmunity); a row failing only because a bot does not get cold or hot is BATCH-FAULT "bot
+  immunity".
+
+- 2026-12-14 01:11 drive r1213b0 finished 11/11 steps; no stall, no resource alert. 01:14 to 01:26 rerun drive
+  r1213b0r (SQ-MELT-06, rerun.txt). Judged by the runner (`qrun.py judge`, text evidence). No row failed only for bot
+  temperature immunity: TestImmunity gates Elements level effects, damage, frost and cues only (TempEffects,
+  PlayerFrost, TempCues); the failing temperature rows read `target_temperature`, Cold Sweat's own `warmth`, armor
+  clothing rules and fish effects, which it does not touch.
+- SQ-SRM-13 vs SQ-SALT-06: not the same cause. SALT-06 PASS with "NOTE rain cases: biome minecraft:plains, isRainingAt
+  true". SRM-13 is about snow, not rain: at the located snowy taiga (y 140, season not set by the row) rain gave 0 snow
+  layers and thunder 0 falling snow entities. Since the precipitation redesign, snowy taiga is a cold season type
+  (snow line 192, `[temperature.precipitation] snowLineCold`, and "only where it is cold enough to snow" for Snow! Real
+  Magic's falling snow), so off-season it rains at y 140. Likely a row fault (the row pins no winter season), to
+  confirm in fix plan step 2.
+- 2026-12-14 01:26 Q0 done; no game JVM.
+
 ## 8. Final verdicts
 
+
+Wave 0, Q0 (drive r1213b0 and rerun r1213b0r, installed pack 2026-12-14 00:19, results `perf/runs/r1213b0/sNN_res`,
+`perf/runs/r1213b0r/s00_res`).
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-SRM-13 | FAIL | rain: 0 snow layers on the platform (`count ... n=0`), 1 falling snow entity; thunder: 0 falling snow entities. Likely row fault after the precipitation redesign (no winter season, y 140 under the cold snow line 192) |
+| SQ-SRM-06 | PASS | 6 checks |
+| CSW-04 | FAIL | Hearth fueled (HotFuel 990, 14 coal) but c04 has no `cold_sweat:warmth` (effects=-) after 1500 ticks |
+| CSW-40 | FAIL | Hearth HotFuel 990, potion and clay refused (fine), but c40 target 16.64 = world 16.64 and c40b 66.96 = world 66.96 |
+| CSW-67 | FAIL | c67 target 17.05 = world, c67b 82.05 = world; no warmth or frigidness: the Hearth changes neither bot |
+| CSW-55 | FAIL | tropical fish chilly, health 3.0 (fine); the cod in the frozen-ocean tank gets `creativeelements:hot` (want no creativeelements effect) |
+| CSW-56 | PASS | 7 village villagers at 20/20; heads: 6 `wardrobe:snowy_helmet`, 1 `minecraft:leather_helmet` (allowed by ruling R2; the row's "no helmet" pass is to be rewritten); moved villager freezing |
+| CSW-36 | FAIL | heat: bare, iron, netherite, leather all 74.99, Felsic 50.0; cold: all 5.625, Felsic 45.0: armor clothing rules change nothing, Felsic works. Far locate ran, no hang |
+| FBB-05 | PASS | 15 checks |
+| SQ-MELT-06 | FAIL | rerun r1213b0r: the ice at distance 4 from the torch is no longer ice (`SQ-MELT-06-torch_ice4_ice` missing); the other five lights keep their distance-4 ice. First try CRASH (runner stopped its server, see 7) |
+| SQ-MELT-12 | PASS | 10 checks |
+| CWG-13 | FAIL | qrun HARNESS (shell exit), but the shell checks are the pass: drift_judge walls 23 (max 0), permafrost under 1050 shallow-drift columns and cryosol under 23 deep ones (want 0); drift share 0.651 (O6 range) |
+| SQ-SALT-06 | PASS | 9 checks; rain cases isRainingAt true in plains |
+
+Counts: PASS 5, FAIL 8 (product unless the fix plan proves a row fault; SQ-SRM-13 likely a row fault).

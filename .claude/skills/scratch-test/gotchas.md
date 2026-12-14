@@ -483,6 +483,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   vulnerable NAME on` (kept across a respawn). Since 2026-11-15 the jar has test verbs (attack, interact, punch, break,
   useitem / eat with a real ticked use, hunger, sneak, look / lookat, moveto with physics, inv get / set / select, pickup
   on / off): prefer them over a KubeJS player probe (creative_devtools.md). Details: memory `perf-suite-bot-players`.
+- Bots, FakePlayers and the capture player are temperature-immune (temperature #112): rows that test bot temperature
+  must `tag <bot> add ce_temp_on` first (2026-12-14).
 - perfBot bots are real ticking ServerPlayers: they pick up XP orbs, Mending repairs on them, and
   `tryToStartFallFlying` makes them glide (SQ-QN runs on a bot via `zqn_probe.js`) (r1115).
 - A bot within about 2 blocks picks up item entities and XP orbs, creative mode included: stand it 6+ blocks off when a
@@ -911,6 +913,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - (r1212) `qbacklog.py` marks a row as client only by the `CQ-` prefix; client rows with other ids (YMB-*, CSW-*) land
   in the server drive and fail with no capture driver. Check the plan's server block for files with a client
   `@@phase` before starting the drive.
+- (r1213b) `drive status` can say "driver not running" for a few seconds after a `setsid` `drive resume` (before the
+  driver writes its pid). Never answer that with a second `drive resume`: read `drive/drive.log` for a fresh `resume`
+  line first. Two drivers fight over one JVM ("a game JVM is still up") and the row in flight ends CRASH.
 - (r1212) A `qrun.py drive` started with `setsid` keeps running when a foreground `timeout N` probe of `drive resume`
   is killed; check `drive status` before restarting, so you do not start a second driver.
 
