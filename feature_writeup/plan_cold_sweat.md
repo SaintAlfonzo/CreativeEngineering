@@ -251,7 +251,7 @@ top. Clothing and armor also work in cosmetic slots, with a tooltip saying so.
   middle of their range. **Superseded 2026-12-14 (owner, R8 in [plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md)):**
   "animals do feel height temps and spawn acclimation builds that in. animals are not prevented from reaching
   freezing, but frost damage only occurs in extreme cold biomes like iceburgs, ice spikes, frozen mountain biomes,
-  etc." Not built yet; biome set and pull in that plan's decisions D10. Small animals (chicken, rabbit, fox, bees): +1 no breeding, +2 slowed, +3 1 heart every 10 s.
+  etc." Not built yet; R11 (same plan, 2026-12-14): frost damage in a frozen-biome tag and from real frost sources (powder snow, permafrost) anywhere; the 1 level pull stays but no longer caps; animal heat unchanged. Small animals (chicken, rabbit, fox, bees): +1 no breeding, +2 slowed, +3 1 heart every 10 s.
   Large animals (cow, pig, sheep, horse): +1 nothing, +2 no breeding and slowed, +3 slowed. Pets follow their size and
   never take damage. Neutral animals (wolves, bears, llamas) follow the animal rules.
 - **Water mobs**: feel only the water they are in; +2 and +3 slowed, no breeding; never damaged.

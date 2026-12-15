@@ -48,7 +48,7 @@ step 7 and queue Q7:
 
 - R7: add the creativeelements SWAPS line to `prep_srv.sh` (`generators-and-tests #75`), then rerun `BR-100`.
 - R8: `CSW-54` peaks pen: animals feel height and may freeze; frost damage only in extreme-cold biomes
-  (`temperature #132`, decisions D10). The row is rewritten to the new rule after it is built.
+  (`temperature #132`, R11). The row is rewritten to the new rule after it is built.
 - R9: `SQ-PS15B-23` and `SRM-40` rerun on the current Elements build before any fix.
 - R10: row fixes `CSW-25` (sleep 11), `FBB-13` (summed natspawn runs); `SQ-TN-13` investigation; finish r1214a
   (`drive resume r1214a` after the swap line: `SQ-EFB-03`, `SQ-EFB-09`, `SQ-WGE-04b`, `ST-240`) and the client block.
