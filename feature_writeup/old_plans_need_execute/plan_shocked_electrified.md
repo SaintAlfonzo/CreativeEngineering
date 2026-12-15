@@ -172,6 +172,7 @@ Push direction: ruled in R37.
 | R122 (SE-35 to SE-38, completes R119, R121) | Build defaults of `#11`, `#14` | SE-35 kept: lightning keeps vanilla "was struck by lightning". SE-38 kept: a death counts as shock-blamed while Shocked up to the end of the real shock's Shocked plus 5 s; Shocked passed on by touching a shocked entity counts as a real shock (owner, 2026-12-13) |
 | R123 (SE-36, amends R119) | Feather on a stick | The feather's line also adds "%1$s went fishing for volts" to the death pool, like the fishing rod (owner, 2026-12-13; `electrified-blocks #11`, rebuild) |
 | R124 (SE-37, amends R120) | Rubber on an HV pylon | Rubber on an HV pylon also shows an action-bar line, "HV cannot be insulated" (the owner's wording); nothing else happens and the rubber stays in hand (owner, 2026-12-13; `electrified-blocks #16`, rebuild) |
+| R125 (SE-39, amends R114 for lines) | Line shock damage | A line across a live HV row or wire deals at most MV damage. The feather on a stick counts as a line, like the rod and the lead (owner, 2026-12-14; `electrified-blocks #15`) |
 
 ## 3. Development plan
 

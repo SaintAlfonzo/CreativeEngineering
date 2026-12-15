@@ -977,7 +977,7 @@ Rows: section 12 (written 2026-12-11).
   is snowlogged: it stays ordinary snow layers, only adds its own hitbox and a snowy texture, and counts as layers for
   every purpose, like waterlogging. Crouch-collecting works on it. A shovel mines the snow; any other tool breaks the
   block at 1 to 4 layers and the snow at 5 to 8.
-- Ruling CS-40: cold-adapted mobs walk on top (as built); every walker climbs up powder snow quickly.
+- Ruling CS-40: cold-adapted mobs walk on top (as built); every walker climbs up powder snow quickly. Amended 2026-12-14: [plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md) R13.
 - Ruling CS-41: as built, except Terralith's ice marsh drops to the cold group with a natural height of 1 to 3 layers.
 - Ruling CS-42: every storm column melts back to its natural height in one in-game day whatever its excess (deeper excess,
   faster steps), from 5 minutes after the storm.
