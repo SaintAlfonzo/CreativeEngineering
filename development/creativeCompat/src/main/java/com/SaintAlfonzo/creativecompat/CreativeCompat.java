@@ -128,6 +128,10 @@ public class CreativeCompat {
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			com.SaintAlfonzo.creativecompat.client.InventoryButtons.register(modEventBus);
 		}
+		// Cosmetic Curios items worn in cosmetic armor slots or on an armor stand (compat/CosmeticFit)
+		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("curios")) {
+			com.SaintAlfonzo.creativecompat.client.CosmeticFitLayer.register(modEventBus);
+		}
 		// Arrows on an open backpack step through the carried ones (compat/BackpackSteps, client/BackpackArrows).
 		if (ModList.get().isLoaded("sophisticatedbackpacks")) {
 			com.SaintAlfonzo.creativecompat.compat.BackpackSteps.register();

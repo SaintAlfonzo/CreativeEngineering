@@ -88,6 +88,7 @@ TEST_EST = {
 	'test_qprecheck': 1,
 	'test_queue_rows': 47,
 	'test_pack_slots': 1,
+	'test_cosmetic_fit': 1,
 	'test_remainder_buffer': 4,
 	'test_robe_armor': 1,
 	'test_room_for_two': 1,

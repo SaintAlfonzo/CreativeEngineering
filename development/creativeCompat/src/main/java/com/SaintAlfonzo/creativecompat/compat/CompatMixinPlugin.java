@@ -272,6 +272,10 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CorpseTransferMessageMixin", List.of("corpse", "curios")),
 			Map.entry("BackpackHeldSlotMixin", List.of("sophisticatedbackpacks", "sophisticatedcore")),
 			Map.entry("CosArmorQuickMoveMixin", List.of("cosmeticarmorreworked")),
+			// cosmetic Curios items in cosmetic armor slots and on armor stands (compat/CosmeticFit)
+			Map.entry("CosArmorSlotFitMixin", List.of("cosmeticarmorreworked", "curios")),
+			Map.entry("ArmorStandCosmeticMixin", List.of("curios")),
+			Map.entry("CustomHeadCosmeticMixin", List.of("curios")),
 			Map.entry("CorpseCuriosCompatLayoutMixin", List.of("corpse", "corpsecurioscompat", "curios")),
 			// Worn elytra stay in their Curios slot and follow its eye button (compat/ElytraOwnSlot)
 			Map.entry("ElytraSlotCanEquipMixin", List.of("elytraslot", "curios")),

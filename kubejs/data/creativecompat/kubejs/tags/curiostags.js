@@ -25,4 +25,17 @@ ServerEvents.tags('item', e => {
 	t.add(e, i.t_curios_ring, [
 		i.engagement_ring, i.engagement_ring_rg, i.wedding_ring, i.wedding_ring_rg, i.matchmaker_ring,
 	])
+
+	// Cosmetic armor slots and armor stands (compat/CosmeticFit; creative-compat-publish #55, gameplay/misc #14): items worn
+	// only for their look, no rings, charms, backpacks or the breathing reed. The Curios slot tag picks the armor place.
+	t.addMatching(e, i.t_cosmetic_curios, 'botania:cosmetic_*')
+	t.addMatching(e, i.t_cosmetic_curios, 'simplehats:*', {
+		except: ['simplehats:hatbag_*', 'simplehats:hatscraps_*', 'simplehats:haticon', 'simplehats:hatdisplay'],
+	})
+	t.add(e, i.t_cosmetic_curios, [
+		i.book_hat, i.book_hat_2, i.book_hat_3, i.lantern_on_a_stick, i.soul_lantern_on_a_stick,
+		i.chiton, i.leather_apron, i.hardened_leather_apron, i.brewing_apron, i.fishing_apron,
+	])
+	t.add(e, i.t_cosmetic_curios, ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray',
+		'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black'].map(c => i[c + '_scarf']))
 })
