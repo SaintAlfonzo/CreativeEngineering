@@ -87,6 +87,17 @@ def build():
 
 
 PATS = build()
+# Prefilter (process #18): every PATS hit contains one of these stems or words, matched with re.I. Masking only blanks
+# characters, so a hit in the masked text is a hit in the raw text: no stem in the raw text means nothing to change.
+# A substring test on lowered text is exact once the four non-ASCII characters re.I equates with ASCII letters are
+# folded first (found by testing every code point: dotted and dotless i, long s, Kelvin sign).
+STEM_KEYS = sorted(set(STEMS) | set(ISE) | set(DOUBLE_L))
+RE_I_FOLD = str.maketrans({'\u0130': 'i', '\u0131': 'i', '\u017f': 's', '\u212a': 'k'})
+
+
+def has_stem(text):
+	low = text.lower() if text.isascii() else text.translate(RE_I_FOLD).lower()
+	return any(k in low for k in STEM_KEYS)
 
 
 def case_like(src, dst):
@@ -115,6 +126,8 @@ def blank_spans(line):
 
 def convert(text, arrows=True, keep=()):
 	"""(new_text, [(old, new)]) for one line or one lang value; words in `keep` stay."""
+	if not has_stem(text) and not (arrows and '→' in text):
+		return text, []
 	masked = blank_spans(text)
 	for w in keep:
 		masked = re.sub(r'\b' + w + r'\w*', lambda m: ' ' * len(m.group(0)), masked, flags=re.I)
@@ -233,6 +246,10 @@ def code_scope():
 			and (not f.endswith('.java') or '/com/SaintAlfonzo/' in f)]
 
 
+SPAN_START = re.compile(r'[/#"\'`]')
+STR_STOP = {'"': re.compile(r'["\n\\]'), "'": re.compile(r"['\n\\]"), '`': re.compile(r'[`\\]')}
+
+
 def code_spans(path, text):
 	"""(start, end, kind) offsets of comments and string literals; kind is 'comment' or 'string'."""
 	spans = []
@@ -254,6 +271,11 @@ def code_spans(path, text):
 	c_like = path.suffix in ('.java', '.js', '.gradle', '.kts')
 	i, n = 0, len(text)
 	while i < n:
+		# every other character falls to `i += 1` below: jump to the next one a branch can take (process #18)
+		m = SPAN_START.search(text, i)
+		if not m:
+			break
+		i = m.start()
 		ch = text[i]
 		if c_like and text.startswith('//', i) and text[i - 1:i] != ':':
 			j = text.find('\n', i)
@@ -272,8 +294,16 @@ def code_spans(path, text):
 			i = j
 		elif ch in '"\'' or (ch == '`' and path.suffix == '.js'):
 			j = i + 1
-			while j < n and text[j] != ch and (text[j] != '\n' or ch == '`'):
-				j += 2 if text[j] == '\\' else 1
+			stop = STR_STOP[ch]
+			while j < n:   # ordinary characters step by 1: jump to the next quote, newline or backslash
+				k = stop.search(text, j)
+				if not k:
+					j = n
+					break
+				j = k.start()
+				if text[j] != '\\':
+					break
+				j += 2
 			spans.append((i, min(j + 1, n), 'string'))
 			i = j + 1
 		else:
@@ -286,11 +316,13 @@ def process_code(path, apply):
 	if not path.exists():
 		return []  # tracked but deleted in the working tree (a generator removed it)
 	text = path.read_text(encoding='utf-8')
+	if not has_stem(text) and '→' not in text:
+		return []   # convert() finds nothing in any span of this file (process #18)
 	edits, changes = [], []
 	keep_lines = {i for i, l in enumerate(text.split('\n'), 1) if 'spelling: keep' in l}
 	for a, b, kind in code_spans(path, text):
 		span = text[a:b]
-		if text.count('\n', 0, a) + 1 in keep_lines:
+		if keep_lines and text.count('\n', 0, a) + 1 in keep_lines:
 			continue
 		if kind == 'string':
 			body = span.strip('"\'`rbfRBF')

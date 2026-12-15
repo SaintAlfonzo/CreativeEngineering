@@ -27,6 +27,19 @@ javac -proc:none -nowarn -cp "$T/stub:$CP" -d "$T/test" tools/worldgen_test/com/
 DT="$ROOT/development/creativeDevtools/build/classes/java/main"
 javac -proc:none -nowarn -cp "$T/stub:$DT:$CP" -d "$T/test" tools/worldgen_test/com/SaintAlfonzo/creativedevtools/cdevplace/*.java 2>&1 | grep -v 'warning\|unchecked\|deprecat' || true
 status=0
+# Step 11 (five full biome solves, about 55 s, single-threaded) runs in the background while steps 1-10 and 12 run;
+# its output and status print in its place below (process #18). Each step reads the repo and writes only its own temp.
+# BiomeLayoutTuner asks ModList which optional biome mods are loaded; without FML that is null, so a stub goes first
+mkdir -p "$T/modlist"
+javac -proc:none -nowarn -d "$T/modlist" tools/worldgen_test/modlist_stub/net/minecraftforge/fml/ModList.java
+(
+	if java -cp "$T/modlist:$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.BiomeLayoutCacheTest "$ROOT" 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error'; then
+		echo 0 > "$T/step11.rc"
+	else
+		echo 1 > "$T/step11.rc"
+	fi
+) > "$T/step11.out" &
+step11=$!
 echo "== 1. ground matching"
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.GroundMatchTest 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
 echo "== 2. /cdevplace + WorldgenConfig"
@@ -51,10 +64,9 @@ python3 tools/check_worldgen_json.py || status=1
 echo "== 10. pool order + processor rebind"
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.PoolTunerTest 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
 echo "== 11. biome tuner disk cache"
-# BiomeLayoutTuner asks ModList which optional biome mods are loaded; without FML that is null, so a stub goes first
-mkdir -p "$T/modlist"
-javac -proc:none -nowarn -d "$T/modlist" tools/worldgen_test/modlist_stub/net/minecraftforge/fml/ModList.java
-java -cp "$T/modlist:$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.BiomeLayoutCacheTest "$ROOT" 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
+wait "$step11" || true
+cat "$T/step11.out"
+[ "$(cat "$T/step11.rc" 2>/dev/null)" = 0 ] || status=1
 echo "== 12. ocean geode floor patch"
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.OceanGeodesTest 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
 exit $status

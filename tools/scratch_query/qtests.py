@@ -313,7 +313,8 @@ def t24():
 		probs = qpin.verify(out)
 		assert any('changed since prep' in p for p in probs), probs
 	else:  # stamped jar: the stamp is in ce-build.json; rewrite it
-		data = {n: zipfile.ZipFile(m).read(n) for n in zipfile.ZipFile(m).namelist()}
+		with zipfile.ZipFile(m) as z:   # one open: a ZipFile per entry re-read the whole directory (quadratic)
+			data = {n: z.read(n) for n in z.namelist()}
 		data['META-INF/ce-build.json'] = json.dumps({'mod_id': qpin.own_info(m)[0], 'stamp': 'zz-new'}).encode()
 		with zipfile.ZipFile(m, 'w') as z:
 			for n, b in data.items():

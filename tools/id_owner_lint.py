@@ -89,11 +89,12 @@ def declared_ids(root):
 
 
 def root_of(path, roots):
-	best = None
-	for r in roots:
-		if r in path.parents and (best is None or len(r.parts) > len(best.parts)):
-			best = r
-	return best
+	"""The deepest mod root above path: the first of its parents, walking up, that is a root (process #18; a scan of
+	every root per file with Path comparisons was most of the lint's time)."""
+	for a in path.parents:
+		if a in roots:
+			return a
+	return None
 
 
 class Consts:
