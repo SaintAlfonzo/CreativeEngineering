@@ -139,3 +139,25 @@ Question: may a ruin waystone stand within 100 blocks of a village waystone?
   with a village waystone under 100 blocks away as passing. Consequence: some ruins near villages have no waystone.
 - Alternative: the part pool uses a copy of the template under a `creativeworldgen:` id without `/waystone` (template
   copy plus pool edit, no code). Consequence: every ruin keeps its waystone, sometimes next to a village's.
+
+## D10 Which biomes hurt animals, and the animal pull (R8, 2026-12-14)
+
+Finding: R8 (owner, 2026-12-14) says animals feel height, spawn acclimation covers it, they may reach freezing, and
+frost damage only happens "in extreme cold biomes like iceburgs, ice spikes, frozen mountain biomes, etc.". Today
+([plan_cold_sweat.md](plan_cold_sweat.md) 2.8, `temperature #9`) animals feel no height or time of day, get a flat 1
+level pull toward the middle of their range, and small animals take 1 heart every 10 s at +3 anywhere. In r1214a
+(`CSW-54`) all three animals in the coldest peaks pen read only cold.
+
+Questions:
+
+1. Which biomes count as extreme cold for animal frost damage?
+   - **Safe default (to apply at build): a new biome tag** holding vanilla `frozen_ocean`, `deep_frozen_ocean`,
+     `ice_spikes`, `frozen_peaks`, `jagged_peaks`, `snowy_slopes`, `frozen_river`, and Terralith's frozen and glacial
+     biomes, filled from the biome dump at build. Consequence: no animal frost damage in snowy plains or snowy taiga.
+   - Alternative: any biome whose base temperature is at or below the freezing band. Consequence: snowy plains count.
+2. Does the flat 1 level pull stay?
+   - **Safe default: it stays, but no longer stops freezing** (height and the biome can push past it). Consequence:
+     animals in mild cold stay comfortable as today; peaks reach freezing.
+   - Alternative: drop the pull; spawn acclimation alone keeps animals alive in their spawn biome.
+3. Heat damage for animals (deserts, badlands, the Nether) is not part of R8: **safe default no change**.
+

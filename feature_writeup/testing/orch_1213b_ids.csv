@@ -13,7 +13,7 @@ CSW-215,cold_sweat,temperature #112,client,3,client,,client pair (capture client
 CSW-219,cold_sweat,temperature #8,server,3,done,PASS 2026-12-14 r1213b5,row written tools/scratch_query/batches/r1206cs/csw.qb new section 8 (prep lists the Thermometer as an insulating curio; the shipped list is empty)
 CSW-234,cold_sweat,temperature #23,server,3,done,PASS 2026-12-14 r1213b2,row written tools/scratch_query/batches/r1206cs/csw.qb section 6 (group B); sweat/breath particles and the lava lake not covered
 CSW-244,cold_sweat,temperature #6,client,3,client,,JEI/JEED description pages: client or user check; no server row
-CSW-25,cold_sweat,temperature #6,server,3,deferred,FAIL 2026-12-14 r1213b5,row file tools/scratch_query/batches/r1206cs/csw.qb
+CSW-25,cold_sweat,temperature #6,server,3,fixplan,BATCH-FAULT 2026-12-14 r1214a,row file tools/scratch_query/batches/r1206cs/csw.qb; r1214a; next: plan_scratch_fixes_1213 step 7 / Q7
 CSW-27,cold_sweat,temperature #6,server,3,done,PASS 2026-12-14 r1213b2,row file tools/scratch_query/batches/r1206cs/csw.qb
 CSW-37,cold_sweat,temperature #70,server,3,done,PASS 2026-12-14 r1213b5,row written tools/scratch_query/batches/r1206cs/csw.qb (partial-set half only); cosmetic-slot half needs a new verb or a client row (no command fills a Cosmetic Armor slot)
 CSW-38,cold_sweat,temperature #8,server,3,done,PASS 2026-12-14 r1213b2,row file tools/scratch_query/batches/r1206cs/csw.qb
@@ -23,7 +23,7 @@ DA-09,dated_fixes,dishes/ocean #1,server,3,done,PASS 2026-12-14 r1213b5,row writ
 DA-11,dated_fixes,dishes/ocean #1,server,3,done,PASS 2026-12-14 r1213b2,"row written tools/scratch_query/batches/r1213b/dated.qb section 2; the assets pack listing is client-only (resource pack), not in the row"
 FBB-39,cold_sweat,temperature #105,owner,3,owner,,ice cave layout look (user_checks.md FBB-39); no server row
 FBB-40,cold_sweat,temperature #105;temperature #43,server,3,done,PASS 2026-12-14 r1213b2,"row written tools/scratch_query/batches/r1212fbb/server.qb new section 4 (full pack, worldgen); iceberg vs sea ice share is a LOOK"
-FBB-41,cold_sweat,biomes #26;temperature #32,server,3,deferred,FAIL 2026-12-14 r1213b7,"row written tools/scratch_query/batches/r1212fbb/server.qb new section 3 (full pack, group A)"
+FBB-41,cold_sweat,biomes #26;temperature #32,server,3,done,PASS 2026-12-14 r1214a,"row written tools/scratch_query/batches/r1212fbb/server.qb new section 3 (full pack, group A); r1214a; next: plan_scratch_fixes_1213 step 7 / Q7"
 LOOT-14,cold_sweat,biomes #21;corpses #11,server,3,done,PASS 2026-12-14 r1213b2,row file tools/scratch_query/batches/r1206cs/drift.qb
 MB-53,dated_fixes,seasoning #31,client,3,client,,JEI and JEED search: client check; server half passed r1204 SQ-W3D-12
 SQ-CR-41,dated_fixes,crops #61,server,3,done,PASS 2026-12-14 r1213b2,row file tools/scratch_query/batches/r1205/C1_crops.qb
@@ -34,9 +34,9 @@ SQ-ELB-43,shocked,electrified-blocks #10;electrified-blocks #11;electrified-bloc
 SQ-NE-17,dated_fixes,generators-and-tests #54,server,3,done,PASS 2026-12-14 r1213b2,row file tools/scratch_query/batches/r1210/dated.qb
 SQ-PF-43,dated_fixes,performance-and-server #19,server,3,done,PASS 2026-12-14 r1213b7,row file tools/scratch_query/batches/r1206/misc.qb
 SQ-SRM-08,cold_sweat,blockrunner #35;mod-integration #23,server,3,done,PASS 2026-12-14 r1213b2,row file tools/scratch_query/batches/r1201d/rows/SRM.qb
-SQ-TN-13,dated_fixes,gameplay/tnt-and-portal #3,server,3,deferred,FAIL 2026-12-14 r1213b5,row file tools/scratch_query/batches/r1205/S4_tnt.qb
+SQ-TN-13,dated_fixes,gameplay/tnt-and-portal #3,server,3,fixplan,FAIL 2026-12-14 r1214a,row file tools/scratch_query/batches/r1205/S4_tnt.qb; r1214a; next: plan_scratch_fixes_1213 step 7 / Q7
 SRM-05,cold_sweat,blockrunner #26;blockrunner #33,server,3,done,PASS 2026-12-14 r1213b5,row file tools/scratch_query/batches/r1206cs/snow.qb
-SRM-40,cold_sweat,mod-integration #163,server,3,deferred,FAIL 2026-12-14 r1213b5,"row written tools/scratch_query/batches/r1206cs/snow.qb section 2 (group B); F3, walking height and look not covered"
+SRM-40,cold_sweat,mod-integration #163,server,3,fixplan,FAIL 2026-12-14 r1214a (old Elements jar),"row written tools/scratch_query/batches/r1206cs/snow.qb section 2 (group B); F3, walking height and look not covered; r1214a; next: plan_scratch_fixes_1213 step 7 / Q7"
 SRM-41,cold_sweat,mod-integration #163,server,3,done,PASS 2026-12-14 r1213b5,row written tools/scratch_query/batches/r1206cs/snow.qb section 2 (group B)
 SRM-42,cold_sweat,mod-integration #163,server,3,done,PASS 2026-12-14 r1213b2,row written tools/scratch_query/batches/r1206cs/snow.qb section 1 (group A)
 SRM-43,cold_sweat,mod-integration #163,server,3,done,PASS 2026-12-14 r1213b2,row written tools/scratch_query/batches/r1206cs/snow.qb section 1 (group A); salt block in range not covered
@@ -46,30 +46,30 @@ ST-303,dated_fixes,structures/terrain #1,server,3,done,PASS 2026-12-14 r1213b2,r
 ST-328,dated_fixes,structures/earthfill #18,server,3,covered,,no own row: runs as the SQ-EFB rows (tools/scratch_query/batches/r1201d/rows/EFB.qb) already listed in this file
 YMB-02,dated_fixes,mod-integration #29,server,3,done,PASS 2026-12-14 r1213b2,row file tools/scratch_query/batches/r1204y/ymb_server.qb
 YMB-15,dated_fixes,mod-integration #111;mod-integration #166,server,3,done,PASS 2026-12-14 r1213b5,row file tools/scratch_query/batches/r1211/ymb.qb
-CSW-02,cold_sweat,largecontent/mod-additions #77;temperature #1;temperature #2;temperature #47;temperature #6,server,4,fixplan,FAIL 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/csw.qb; not run; resume qrun.py drive resume r1213b9 (row fault fixed in fix round 4)
+CSW-02,cold_sweat,largecontent/mod-additions #77;temperature #1;temperature #2;temperature #47;temperature #6,server,4,done,PASS 2026-12-14 r1214a,row file tools/scratch_query/batches/r1206cs/csw.qb; not run; resume qrun.py drive resume r1213b9 (row fault fixed in fix round 4); r1214a; next: plan_scratch_fixes_1213 step 7 / Q7
 CSW-15,cold_sweat,biomes #25;largecontent/mod-additions #77,server,4,covered,BATCH-FAULT 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/csw.qb; row @superseded 2026-12-14: chameleon removed by design (NoChameleon); runs as CSW-76 (tools/scratch_query/batches/r1211/csw_new.qb) and CQ-CSW-76
 CSW-22,cold_sweat,temperature #4;temperature #9,server,4,deferred,BATCH-FAULT 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/csw.qb; row rewritten 2026-12-14 (O11: 5x5x3 grid of stored 3D biomes around each located cave point); deferred 2026-12-14 after the second try: 0 grid cells store minecraft:lush_caves (cells hit other caves and y -60 cave cells); owner picks a method. Note: -416 -60 416 terralith:cave/mantle_caves read 95.0 burning as a cave
-CSW-24,cold_sweat,temperature #1,server,4,fixplan,FAIL 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/csw.qb; not run; resume r1213b9 (test fault fixed)
+CSW-24,cold_sweat,temperature #1,server,4,done,PASS 2026-12-14 r1214a,row file tools/scratch_query/batches/r1206cs/csw.qb; not run; resume r1213b9 (test fault fixed); r1214a; next: plan_scratch_fixes_1213 step 7 / Q7
 CSW-28,cold_sweat,temperature #47;temperature #6,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/csw.qb
 CSW-29,cold_sweat,temperature #47;temperature #6,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/csw.qb
 CSW-43,cold_sweat,temperature #113;temperature #8;temperature #9,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/csw.qb
-CSW-54,cold_sweat,temperature #9,server,4,fixplan,FAIL 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/csw.qb; not run; resume r1213b9 (build window 6 fix)
+CSW-54,cold_sweat,temperature #9,server,4,fixplan,BATCH-FAULT 2026-12-14 r1214a,row file tools/scratch_query/batches/r1206cs/csw.qb; not run; resume r1213b9 (build window 6 fix); r1214a; next: plan_scratch_fixes_1213 step 7 / Q7
 CSW-61,cold_sweat,temperature #113;temperature #84,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/csw.qb
 CSW-62,cold_sweat,temperature #113;temperature #84,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/csw.qb
 CWG-12,cold_sweat,biomes #18;biomes #20;biomes #23;biomes #25,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/drift.qb; row rewritten 2026-12-14 (O6: share bands checked by shell)
-FBB-13,cold_sweat,biomes #26;temperature #32;temperature #43,server,4,fixplan,FAIL 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/fbb.qb; not run; resume r1213b9 (build window 6 fix)
-MS-30,dated_fixes,worldgen/biomes #9,server,4,fixplan,FAIL 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1212L/MS.qb; not run; resume r1213b9
+FBB-13,cold_sweat,biomes #26;temperature #32;temperature #43,server,4,fixplan,FAIL 2026-12-14 r1214a (stray check),row file tools/scratch_query/batches/r1206cs/fbb.qb; not run; resume r1213b9 (build window 6 fix); r1214a; next: plan_scratch_fixes_1213 step 7 / Q7
+MS-30,dated_fixes,worldgen/biomes #9,server,4,done,PASS 2026-12-14 r1214a,row file tools/scratch_query/batches/r1212L/MS.qb; not run; resume r1213b9; r1214a; next: plan_scratch_fixes_1213 step 7 / Q7
 MS-35,dated_fixes,worldgen/biomes #9,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1212L/MS.qb
 PF-43,dated_fixes,performance-and-server #19;performance-and-server #42,server,4,owner,BATCH-FAULT 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1211/blockcut.qb; owner/hand 2026-12-14: world-save plus old Creative Common jar procedure a drive cannot run (row not edited)
 SQ-CWG-06,dated_fixes,meta-structures #2;structures/metas #12;structures/terrain #1,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/CWG.qb
 SQ-EF-06,cold_sweat;dated_fixes,temperature #113;worldgen/biomes #9,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/EF.qb
-SQ-EFB-03,dated_fixes,structures/earthfill #18;structures/terrain #2,server,4,fixplan,FAIL 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/EFB.qb; not run; resume r1213b9
+SQ-EFB-03,dated_fixes,structures/earthfill #18;structures/terrain #2,server,4,fixplan,FAIL 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/EFB.qb; not run; resume r1213b9; r1214a not run; Q7
 SQ-EFB-04,dated_fixes,server-stability #3;structures/earthfill #18;structures/terrain #2,server,4,owner,OWNER 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
 SQ-EFB-08,dated_fixes,earth-fill #1;structures/earthfill #18;structures/terrain #2,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
-SQ-EFB-09,dated_fixes,earth-fill #1;server-stability #2;structures/terrain #2,server,4,fixplan,FAIL 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/EFB.qb; not run; resume r1213b9
+SQ-EFB-09,dated_fixes,earth-fill #1;server-stability #2;structures/terrain #2,server,4,fixplan,FAIL 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/EFB.qb; not run; resume r1213b9; r1214a not run; Q7
 SQ-EFB-21,dated_fixes,earth-fill #2;structures/earthfill #18;structures/terrain #2,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/EFB.qb
 SQ-PS15B-10,dated_fixes,tooling/scratch-1115-follow-ups #23;tooling/scratch-1115-follow-ups-2 #5;tooling/scratch-1115-follow-ups-2 #6;tooling/scratch-1115-follow-ups-2 #9,server,4,done,PASS 2026-12-14 r1213b9,"row file tools/scratch_query/batches/r1201d/rows/PS15B.qb; row rewritten 2026-12-14 (fixer: snow cells dropped, snow is the deep snow pile model, BR-99 runs it; leaf, bamboo and not-walk-through layers kept)"
-SQ-PS15B-23,dated_fixes,tooling/scratch-1115-follow-ups #23,server,4,fixplan,FAIL 2026-12-14 r1213b9,row file tools/scratch_query/batches/r1201d/rows/PS15B.qb; product FAIL: bare zombie turns Frostbitten and stays on powder snow at y -59.375 (r1213b9)
+SQ-PS15B-23,dated_fixes,tooling/scratch-1115-follow-ups #23,server,4,fixplan,FAIL 2026-12-14 r1214a (old Elements jar),row file tools/scratch_query/batches/r1201d/rows/PS15B.qb; product FAIL: bare zombie turns Frostbitten and stays on powder snow at y -59.375 (r1213b9); r1214a; next: plan_scratch_fixes_1213 step 7 / Q7
 SQ-PSM-02,dated_fixes,worldgen/biomes #9,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/PSU.qb
 SQ-PSM-03,dated_fixes,worldgen/biomes #9,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/PSU.qb
 SQ-TER-01,dated_fixes,structures/terrain #1,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/TER.qb
@@ -91,7 +91,7 @@ SQ-WGE-11,dated_fixes,worldgen/biomes #9,server,4,done,PASS 2026-12-14 r1213b6,r
 SQ-WGE-12,dated_fixes,meta-structures #2;structures/metas #12;worldgen/biomes #9,server,4,done,PASS 2026-12-14 r1213b9,"row file tools/scratch_query/batches/r1201d/rows/WGE.qb; row fixed 2026-12-14 (fixer: waitlog no longer ends on the restart boot's ""Could not find parent"" lines; ids were already creativeworldgen:meta; old r1103w copy @superseded)"
 SQ-WGE-16,dated_fixes,worldgen/biomes #9,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
 SRM-26,cold_sweat,mod-integration #128;mod-integration #23,server,4,done,PASS 2026-12-14 r1213b6,row file tools/scratch_query/batches/r1206cs/snow.qb; row rewritten 2026-12-14 (O12: reads falling-snow Layers 1 to 2)
-ST-240,cold_sweat;dated_fixes,temperature #113;worldgen/biomes #9,server,4,todo,BATCH-FAULT 2026-12-14 r1213b6,"row file tools/scratch_query/batches/r1212L/ST.qb; row fixed 2026-12-14 (fixer: searchTimeoutSeconds 600 by @@prep, probe locate from the seed 8675309 castle at 4896 4432; every castle in both squares was dropped by placement-priority, and the castle count 1 of 2 needed is a separate FAIL); not run; resume r1213b9"
+ST-240,cold_sweat;dated_fixes,temperature #113;worldgen/biomes #9,server,4,todo,BATCH-FAULT 2026-12-14 r1213b6,"row file tools/scratch_query/batches/r1212L/ST.qb; row fixed 2026-12-14 (fixer: searchTimeoutSeconds 600 by @@prep, probe locate from the seed 8675309 castle at 4896 4432; every castle in both squares was dropped by placement-priority, and the castle count 1 of 2 needed is a separate FAIL); not run; resume r1213b9; r1214a not run; Q7"
 CMP-53,cold_sweat,biomes #21,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/fbb_client.qb
 CQ-CR-112,dated_fixes,crops #65;crops #66;crops #69,client,5,todo,FAIL 2026-12-11,row file tools/scratch_query/batches/r1211/client_pair.qb; not run 2026-12-14 r1213b8 (pair batch or no row)
 CQ-CSW-50,cold_sweat,temperature #35,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/csw_client.qb
@@ -119,7 +119,7 @@ CQ-OXD-48,oxidation,mod-integration #147,client,5,owner,OWNER (shots) 2026-12-14
 CQ-OXD-49,oxidation,mod-integration #147,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1212L/OXD.qb
 CQ-OXD-50,oxidation,mod-integration #147,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1212L/OXD.qb
 CQ-OXD-51,oxidation,mod-integration #147,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1211/oxd_new.qb
-CQ-RE-01,dated_fixes,textures/art #9,client,5,fixplan,FAIL 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1201d/rows/RE.qb; likely test fault (r1213b8 client)
+CQ-RE-01,dated_fixes,textures/art #9,client,5,fixplan,FAIL 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1201d/rows/RE.qb; likely test fault (r1213b8 client); r1214a not run; Q7
 CQ-SRM-04,cold_sweat,mod-integration #16,client,5,todo,,row file tools/scratch_query/batches/r1205/C3_pair.qb; not run 2026-12-14 r1213b8 (pair batch or no row)
 CQ-WE-38,dated_fixes,seasons #4,client,5,todo,LOOK 2026-12-11,row file tools/scratch_query/batches/r1211/client_pair.qb; not run 2026-12-14 r1213b8 (pair batch or no row)
 CQ-YMB-03,dated_fixes,mod-integration #36,client,5,done,PASS 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1204y/ymb_phase_b.qb
@@ -129,14 +129,14 @@ CSW-31,cold_sweat,temperature #7,client,5,owner,OWNER (shots) 2026-12-14 r1213b8
 CSW-32,cold_sweat,temperature #7,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/csw_client.qb
 CSW-33,cold_sweat,temperature #6,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/csw_client.qb
 CSW-35,cold_sweat,temperature #7,client,5,done,PASS 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/csw_client.qb
-CSW-44,cold_sweat,temperature #28,client,5,fixplan,FAIL 2026-12-14 r1213b8,"row file tools/scratch_query/batches/r1206cs/csw_client.qb; product FAIL: diamond_boots tooltip says ""Cool clothing"" (6) (r1213b8 client)"
+CSW-44,cold_sweat,temperature #28,client,5,fixplan,FAIL 2026-12-14 r1213b8,"row file tools/scratch_query/batches/r1206cs/csw_client.qb; product FAIL: diamond_boots tooltip says ""Cool clothing"" (6) (r1213b8 client); r1214a not run; Q7"
 CSW-51,cold_sweat,temperature #36,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/csw_client.qb
 CSW-53b,cold_sweat,temperature #15,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/csw_client.qb
-FBB-01b,cold_sweat,temperature #20,client,5,fixplan,FAIL 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/fbb_client.qb; likely test fault (r1213b8 client)
-FBB-03b,cold_sweat,temperature #29,client,5,fixplan,FAIL 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/fbb_client.qb; likely test fault (r1213b8 client)
+FBB-01b,cold_sweat,temperature #20,client,5,fixplan,FAIL 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/fbb_client.qb; likely test fault (r1213b8 client); r1214a not run; Q7
+FBB-03b,cold_sweat,temperature #29,client,5,fixplan,FAIL 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/fbb_client.qb; likely test fault (r1213b8 client); r1214a not run; Q7
 FBB-07b,cold_sweat,temperature #31;temperature #46,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/fbb_client.qb
-FBB-10b,cold_sweat,temperature #31,client,5,fixplan,FAIL 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/fbb_client.qb; likely test fault (r1213b8 client)
-IP-64,item_physics_3,jei-coverage #39,client,5,fixplan,FAIL 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1211/w2b_rows.qb; likely test fault (r1213b8 client)
+FBB-10b,cold_sweat,temperature #31,client,5,fixplan,FAIL 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1206cs/fbb_client.qb; likely test fault (r1213b8 client); r1214a not run; Q7
+IP-64,item_physics_3,jei-coverage #39,client,5,fixplan,FAIL 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1211/w2b_rows.qb; likely test fault (r1213b8 client); r1214a not run; Q7
 YMB-05,dated_fixes,mod-integration #29,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1204y/ymb_client.qb
 YMB-09,dated_fixes,decor-and-framed-blocks #7;mod-integration #29,client,5,todo,BATCH-FAULT 2026-12-12,row file tools/scratch_query/batches/r1204y/ymb_client.qb; not run 2026-12-14 r1213b8 (pair batch or no row)
 YMB-14,dated_fixes,mod-integration #111;mod-integration #112;mod-integration #113;mod-integration #114;mod-integration #115;mod-integration #116;mod-integration #29;mod-integration #36,client,5,owner,OWNER (shots) 2026-12-14 r1213b8,row file tools/scratch_query/batches/r1204y/ymb_phase_b.qb
@@ -229,7 +229,7 @@ SQ-W3D-08,dated_fixes,potions/potions #5,owner,,done,PASS 2026-12-06,row file to
 SQ-WT-02,dated_fixes,loot/trader #2,owner,,done,PASS 2026-11-30,row file tools/scratch_query/batches/r1201d/rows/WT.qb
 ST-304,dated_fixes,structures/terrain #2,owner,,owner,,
 AR-19,dated_fixes,tooling/conventions #7,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1203/w1_gameplay.qb
-BR-100,cold_sweat,blockrunner #26;blockrunner #33;blockrunner #35,server,,deferred,FAIL 2026-12-14 r1213b4 (second try),row file tools/scratch_query/batches/r1206cs/snow.qb
+BR-100,cold_sweat,blockrunner #26;blockrunner #33;blockrunner #35,server,,fixplan,BATCH-FAULT 2026-12-14 r1214a (old Elements jar),row file tools/scratch_query/batches/r1206cs/snow.qb; r1214a; next: plan_scratch_fixes_1213 step 7 / Q7
 BR-101,cold_sweat,blockrunner #26,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1206cs/snow.qb
 BR-102,cold_sweat,blockrunner #26,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/snow.qb
 BR-108,cold_sweat,blockrunner #36,server,,done,PASS 2026-12-14 r1213b1,row file tools/scratch_query/batches/r1212L/BR.qb; row rewritten 2026-12-14 (O4: bound 400 ticks)
@@ -239,7 +239,7 @@ CMP-55,cold_sweat,corpses #10;temperature #113,server,,client,CLIENT 2026-12-14 
 CR-112,dated_fixes,crops #65;crops #69;seasons #4;wild-crops #18,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/crops.qb
 CR-117,dated_fixes,crops #65;seasons #4,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/crops.qb
 CR-118,dated_fixes,crops #65,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1211/crops.qb
-CR-119,dated_fixes,crops #65;seasons #4;wild-crops #18,server,,deferred,FAIL 2026-12-14 r1213b4 (second try),row file tools/scratch_query/batches/r1211/crops.qb
+CR-119,dated_fixes,crops #65;seasons #4;wild-crops #18,server,,done,PASS 2026-12-14 r1214a,row file tools/scratch_query/batches/r1211/crops.qb; r1214a; next: plan_scratch_fixes_1213 step 7 / Q7
 CSW-01,cold_sweat,largecontent/mod-additions #77,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
 CSW-04,cold_sweat,largecontent/mod-additions #77;mod-integration #127;temperature #41,server,,done,PASS 2026-12-14 r1213b2,row file tools/scratch_query/batches/r1206cs/csw.qb
 CSW-06,cold_sweat,largecontent/mod-additions #77,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1206cs/csw.qb
@@ -377,7 +377,7 @@ SQ-W4W-03,dated_fixes,server-stability #3,server,,done,PASS 2026-12-14 r1213b1,r
 SQ-W4W-06,dated_fixes,server-stability #3,server,,done,PASS 2026-12-14 r1213b1,row file tools/scratch_query/batches/r1204/w4_world.qb
 SQ-WCD-01,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-14 r1213b1,row file tools/scratch_query/batches/r1201d/rows/RD.qb
 SQ-WCD-02,dated_fixes,ports/vintageport #1,server,,done,PASS 2026-12-12,row file tools/scratch_query/batches/r1201d/rows/RD.qb
-SQ-WGE-04b,dated_fixes,worldgen/biomes #9,server,,deferred,INCONCLUSIVE 2026-12-14 r1213b4 (second try),row file tools/scratch_query/batches/r1201d/rows/WGE.qb
+SQ-WGE-04b,dated_fixes,worldgen/biomes #9,server,,deferred,INCONCLUSIVE 2026-12-14 r1213b4 (second try),row file tools/scratch_query/batches/r1201d/rows/WGE.qb; r1214a not run; Q7
 SQ-WGE-05b,dated_fixes,server-stability #4;server-stability #8;worldgen/biomes #9,server,,done,PASS 2026-12-14 r1213b1,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
 SQ-WGE-05c,dated_fixes,worldgen/biomes #9,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb
 SQ-WGE-10,dated_fixes,worldgen/biomes #9,server,,done,PASS 2026-12-13,row file tools/scratch_query/batches/r1201d/rows/WGE.qb

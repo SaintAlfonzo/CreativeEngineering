@@ -41,6 +41,18 @@ has no Elements entry; the servers ran the installed 2612141536 jar.
   plan, runs in the client block). FBB-13 and MS-30 "unloaded" are false positives (bots spawn inside their own
   dimension's forceload).
 
+## 6. After the run
+
+Owner rulings 2026-12-14 (R7 to R10 in [plan_scratch_fixes_1213.md](../plan_scratch_fixes_1213.md)), next steps in its
+step 7 and queue Q7:
+
+- R7: add the creativeelements SWAPS line to `prep_srv.sh` (`generators-and-tests #75`), then rerun `BR-100`.
+- R8: `CSW-54` peaks pen: animals feel height and may freeze; frost damage only in extreme-cold biomes
+  (`temperature #132`, decisions D10). The row is rewritten to the new rule after it is built.
+- R9: `SQ-PS15B-23` and `SRM-40` rerun on the current Elements build before any fix.
+- R10: row fixes `CSW-25` (sleep 11), `FBB-13` (summed natspawn runs); `SQ-TN-13` investigation; finish r1214a
+  (`drive resume r1214a` after the swap line: `SQ-EFB-03`, `SQ-EFB-09`, `SQ-WGE-04b`, `ST-240`) and the client block.
+
 ## 7. Run notes
 
 - 2026-12-14 19:05: RUNNER.md claimed, preflight done, plan written.
