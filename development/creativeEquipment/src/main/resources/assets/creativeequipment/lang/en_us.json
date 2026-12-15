@@ -12,5 +12,16 @@
   "creativeequipment.armor_effect.undead_resistance": "%d%% less damage from undead",
   "creativeequipment.armor_effect.set_smite": "Full set: %s on melee and projectile hits",
   "creativeequipment.armor_effect.divine_deflect": "Full set: deflects a hit once every %d seconds",
-  "curios.identifier.quiver": "Quiver"
+  "curios.identifier.eyes": "Eyes",
+  "curios.identifier.mouth": "Mouth",
+  "curios.identifier.feet": "Feet",
+  "curios.identifier.quiver": "Quiver",
+  "curios.identifier.spyglass": "Spyglass",
+  "curios.identifier.compass": "Compass",
+  "curios.modifiers.eyes": "When over eyes:",
+  "curios.modifiers.mouth": "When in mouth:",
+  "curios.modifiers.feet": "When on feet:",
+  "curios.modifiers.quiver": "When in quiver slot:",
+  "curios.modifiers.spyglass": "When in spyglass slot:",
+  "curios.modifiers.compass": "When in compass slot:"
 }

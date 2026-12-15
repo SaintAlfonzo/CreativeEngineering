@@ -559,3 +559,4 @@ Open decisions: [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). Settled ones
 - 2026-12-05: every open decision answered by the owner (section 0.1); only the owner looks T-BF2 and T-BF6 remain in the decisions doc.
 - 2026-12-05: rows added from the answers: `mod-integration #106` to `#109` (rusty sets, Dragon Brew, golden food audit, flesh Looting), `hearth-and-harvest #10` to `#12` (BUG-D7 split), `creative-compat-publish #50`, `#51` (Curios audit, LC buttons), `jei-coverage #35` (armor trims), `dairy-fats-and-batter #4` (cauldron helper). Dreamcatcher stays on `gameplay/misc #18`.
 - 2026-12-05: all decisions answered (section 0.1); the decisions doc is kept for the build-time items B-1 to B-8 (owner).
+- 2026-12-14: Creative Compat step 3 rows `creative-compat-publish #36` to `#47`, `#50`, `#51` (the Curios and inventory screen work) moved to [plan_curios_inventory.md](plan_curios_inventory.md); `#48` (corpse attacks) and `#49` (Nether fog) stay here.

@@ -40,8 +40,10 @@ public class EquipmentMixinPlugin extends GatedMixinPlugin {
 			Map.entry("ImmersiveArmorMaterialMixin", List.of("immersive_armors")),
 			// Wardrobe aprons in the chest armor slot (wardrobe/; temperature #101)
 			Map.entry("WardrobeApronSlotMixin", List.of("wardrobe")),
-			// Quiver shift-click order quiver, belt, back in the Curios screen (compat/QuiverSlot; temperature #101)
-			Map.entry("CuriosQuiverQuickMoveMixin", List.of("curios")),
+			// Pack slots in Curios: shift-click order, saved Face and cosmetic head items, slot types taken away (compat/PackSlots)
+			Map.entry("CuriosPackQuickMoveMixin", List.of("curios")),
+			Map.entry("CuriosLoadMixin", List.of("curios")),
+			Map.entry("CuriosSlotTypesMixin", List.of("curios")),
 			// Curios screen without a scroll bar, every slot in columns of 8 (compat/CuriosColumns; interface #35)
 			Map.entry("CuriosContainerColumnsMixin", List.of("curios")),
 			Map.entry("CuriosScreenColumnsMixin", List.of("curios")));

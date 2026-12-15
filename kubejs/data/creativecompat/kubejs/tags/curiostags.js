@@ -10,11 +10,19 @@ ServerEvents.tags('item', e => {
 	// Hands: the Falconry Glove (no mod registered a hands slot, so it had nowhere to go).
 	t.add(e, i.t_curios_hands, i.falconry_glove)
 
-	// Face: Simple Hats' masks, chalk stick and smoking pipe. Simple Hats adds every hat to curios:head through a mixin, so these stay
-	// valid in a head slot too.
-	t.add(e, i.t_curios_face, [
-		i.simplehats_chalk_stick, i.simplehats_smokingpipe,
+	// Eyes: Simple Hats' masks, glasses and eyepatch. Mouth: its chalk stick, smoking pipe and lollipop (creative-compat-publish
+	// #58, #50). Simple Hats adds every hat to curios:head through a mixin, so these stay valid in a head slot too.
+	t.add(e, i.t_curios_eyes, [
 		i.simplehats_angrymask, i.simplehats_cucumbereyemask, i.simplehats_ghostmask,
 		i.simplehats_hockeymask, i.simplehats_horsemask, i.simplehats_sleepeyemask,
+		i.simplehats_circular_glasses, i.simplehats_dorkglassesandteeth, i.simplehats_eyepatch, i.simplehats_goggles,
+		i.simplehats_monocle, i.simplehats_rgbsunglasses, i.simplehats_sport_sunglasses, i.simplehats_sunglasses,
+		i.simplehats_sunglassesbig, i.simplehats_triangleshades,
+	])
+	t.add(e, i.t_curios_mouth, [i.simplehats_chalk_stick, i.simplehats_smokingpipe, i.simplehats_stuck_lollipop])
+
+	// Rings: MCA's five rings (creative-compat-publish #41).
+	t.add(e, i.t_curios_ring, [
+		i.engagement_ring, i.engagement_ring_rg, i.wedding_ring, i.wedding_ring_rg, i.matchmaker_ring,
 	])
 })

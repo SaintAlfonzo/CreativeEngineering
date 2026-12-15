@@ -28,7 +28,9 @@
     "ImmersiveArmorMaterialAccessor",
     "ImmersiveArmorMaterialMixin",
     "WardrobeApronSlotMixin",
-    "CuriosQuiverQuickMoveMixin",
+    "CuriosPackQuickMoveMixin",
+    "CuriosLoadMixin",
+    "CuriosSlotTypesMixin",
     "CuriosContainerColumnsMixin"
   ],
   "client": [

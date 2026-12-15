@@ -95,11 +95,11 @@ public class CreativeEquipment {
 		// channel is creativeequipment:stepstool.
 		Stepstool.register();
 		if (curios) MinecraftForge.EVENT_BUS.register(Stepstool.class);
-		// Hands, face, feet Curios slots by IMC (compat/CuriosSlots; feature_writeup/curios_slots.md).
+		// The pack's Curios slots by IMC (compat/CuriosSlots; feature_writeup/curios_slots.md).
 		if (curios) modEventBus.addListener(com.SaintAlfonzo.creativeequipment.compat.CuriosSlots::enqueue);
-		// Quiver slot opened by a belt, shift-click order quiver, belt, back (compat/QuiverSlot,
-		// mixin/CuriosQuiverQuickMoveMixin; temperature #101).
-		if (curios) MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeequipment.compat.QuiverSlot.class);
+		// What a belt opens, shift-click order, worlds from before a slot change (compat/PackSlots,
+		// mixin/CuriosPackQuickMoveMixin, mixin/CuriosLoadMixin).
+		if (curios) MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeequipment.compat.PackSlots.class);
 
 		// Elytra air brake velocity effect (the item itself is registered by this jar's startup script
 		// kubejs_startup/creativeequipment/items/air_brake.js) - see CEQConfig.AirBrake for the tuning knobs.
@@ -148,23 +148,27 @@ public class CreativeEquipment {
 				MinecraftForge.EVENT_BUS.register(FaradayGloveClient.class);
 				// "Slot:" line on every Curios item, also where the item's mod hides it (ui/tooltips #8).
 				MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeequipment.compat.CuriosSlotTooltip.class);
+				event.enqueueWork(com.SaintAlfonzo.creativeequipment.compat.client.SpyglassRenderer::register);
 			}
 		}
 
 		@SubscribeEvent
 		public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
-			if (ModList.get().isLoaded("curios")) FaradayGloveClient.addLayers(event);
+			if (ModList.get().isLoaded("curios")) {
+				FaradayGloveClient.addLayers(event);
+				com.SaintAlfonzo.creativeequipment.compat.client.FalconryGloveLayer.addLayers(event);
+			}
 			// Wardrobe aprons worn in the chest armor slot, drawn with Wardrobe's Curios renderers (temperature #101).
 			if (ModList.get().isLoaded("curios") && ModList.get().isLoaded("wardrobe"))
 				com.SaintAlfonzo.creativeequipment.wardrobe.client.WardrobeArmorLayer.addLayers(event);
 		}
 
-		/** The quiver slot's icon is Supplementaries' slot art, which nothing else puts in the block atlas (temperature #101). */
+		/** Slot icons that are another mod's art which nothing else puts in the block atlas (compat/CuriosSlots). */
 		@SubscribeEvent
 		public static void onTextureStitch(net.minecraftforge.client.event.TextureStitchEvent.Pre event) {
 			if (event.getAtlas().location().equals(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS)
-					&& ModList.get().isLoaded("curios") && ModList.get().isLoaded("supplementaries"))
-				event.addSprite(new net.minecraft.resources.ResourceLocation(com.SaintAlfonzo.creativeequipment.compat.QuiverSlotRules.ICON));
+					&& ModList.get().isLoaded("curios"))
+				com.SaintAlfonzo.creativeequipment.compat.CuriosSlots.icons().forEach(event::addSprite);
 		}
 
 		@SubscribeEvent

@@ -157,7 +157,7 @@ i.green_stepstool = 'creativeequipment:green_stepstool';
 i.red_stepstool = 'creativeequipment:red_stepstool';
 i.black_stepstool = 'creativeequipment:black_stepstool';
 i.t_stepstools = '#creativeequipment:stepstools';
-i.t_belts = '#creativeequipment:belts';  // belts that open the quiver slot (Creative Equipment quiver/QuiverSlot)
+i.t_belts = '#creativeequipment:belts';  // belts that open the quiver and spyglass slots and add charm slots (Creative Equipment compat/PackSlots)
 // Tier shields — copper..dragon (iron = minecraft:shield), vanilla's shield model with a texture
 // per tier (kubejs/assets/creativeengineering/textures/entity/shield/). Java items:
 // Creative Common shield/ package | every tunable (reduction per damage type, wear, effects,
@@ -1234,6 +1234,7 @@ i.brown_mushroom_colony = 'farmersdelight:brown_mushroom_colony';
 i.fertilizer = 'immersiveengineering:fertilizer';
 i.explorers_compass = 'explorerscompass:explorerscompass';
 i.natures_compass = 'naturescompass:naturescompass';
+i.soul_compass = 'quark:soul_compass';               // Quark's Totem Of Holding module, off in this pack
 i.rich_soil = 'farmersdelight:rich_soil';
 i.rich_farmland = 'farmersdelight:rich_soil_farmland';
 i.fertile_soil = 'immersive_weathering:mulch_block';
@@ -2420,12 +2421,17 @@ i.t_squid_tentacles = '#forge:squid_tentacles';     // Oceanic Delight's dish sl
 i.t_pickled_veg = '#creativedelight:pickled_veg';  // pickle soup's pickle slot (TODO dishes/pickles-and-ferments #3)
 i.t_mixed_seeds_plants = '#vintagedelight:mixed_seeds_plants';  // what Mixed Seeds plant, one picked per use (vintage_delight.md 2.3a)
 i.t_curios_head = '#curios:head';
-i.t_curios_face = '#curios:face';                     // pack slot: Creative Common compat/CuriosSlots (IMC)
-i.t_curios_hands = '#curios:hands';                   // pack slot: Creative Common compat/CuriosSlots (IMC)
-i.t_curios_feet = '#curios:feet';                     // pack slot: Creative Common compat/CuriosSlots (IMC)
+i.t_curios_eyes = '#curios:eyes';                     // pack slots: Creative Equipment compat/CuriosSlots (IMC)
+i.t_curios_mouth = '#curios:mouth';
+i.t_curios_compass = '#curios:compass';
+i.t_curios_spyglass = '#curios:spyglass';             // opens while a belt is worn (compat/PackSlots)
+i.t_curios_ring = '#curios:ring';
+i.t_curios_necklace = '#curios:necklace';
+i.t_curios_hands = '#curios:hands';                   // pack slot: Creative Equipment compat/CuriosSlots (IMC)
+i.t_curios_feet = '#curios:feet';                     // pack slot: Creative Equipment compat/CuriosSlots (IMC)
 i.t_curios_back = '#curios:back';
 i.t_curios_belt = '#curios:belt';
-i.t_curios_quiver = '#curios:quiver';                 // pack slot: Creative Equipment quiver/QuiverSlot (IMC; opens while a belt is worn)
+i.t_curios_quiver = '#curios:quiver';                 // pack slot: Creative Equipment compat/PackSlots (IMC; opens while a belt is worn)
 i.t_trimmable_armor = '#creativecommon:trimmable_armor';  // Armor Trims allowlist, Creative Common compat/ArmorTrimsItemCache (gear/tuning #14)
 i.frosting = 'creativedelight:frosting';          // CD creativedelight/baking_ingredients.js
 i.cookie_dough = 'creativedelight:cookie_dough';  // CD creativedelight/baking_ingredients.js
@@ -14982,6 +14988,17 @@ i.simplehats_ghostmask           = 'simplehats:ghostmask';
 i.simplehats_hockeymask          = 'simplehats:hockeymask';
 i.simplehats_horsemask           = 'simplehats:horsemask';
 i.simplehats_sleepeyemask        = 'simplehats:sleepeyemask';
+i.simplehats_circular_glasses  = 'simplehats:circular_glasses';
+i.simplehats_dorkglassesandteeth = 'simplehats:dorkglassesandteeth';
+i.simplehats_eyepatch          = 'simplehats:eyepatch';
+i.simplehats_goggles           = 'simplehats:goggles';
+i.simplehats_monocle           = 'simplehats:monocle';
+i.simplehats_rgbsunglasses     = 'simplehats:rgbsunglasses';
+i.simplehats_sport_sunglasses  = 'simplehats:sport_sunglasses';
+i.simplehats_sunglasses        = 'simplehats:sunglasses';
+i.simplehats_sunglassesbig     = 'simplehats:sunglassesbig';
+i.simplehats_triangleshades    = 'simplehats:triangleshades';
+i.simplehats_stuck_lollipop    = 'simplehats:stuck_lollipop';
 
 // ===== vintagedelight (134) - development/creativeDelight/members/vintage, feature_writeup/vintage_delight.md =====
 // Prefixed where the bare key was taken: kimchi, salt

@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.creativeequipment.mixin;
 
 import com.SaintAlfonzo.creativeequipment.compat.CuriosColumns;
+import com.SaintAlfonzo.creativeequipment.compat.ShadedCurioSlot;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Final;
@@ -23,7 +24,7 @@ import top.theillusivec4.curios.common.inventory.container.CuriosContainer;
  * Curios menu without paging (interface #35; layout in compat/CuriosColumns): scrollToIndex, which builds the curio
  * slots on open and whenever a slot count changes (resetSlots), adds every visible slot instead of a page of 8, placed
  * in columns of 8 growing left; scrolling is off. Every curio slot is then in the menu, so Curios' shift-click and
- * the quiver order (CuriosQuiverQuickMoveMixin) see all of them. On the client a rebuild lays the open Curios screen
+ * the quiver order (CuriosPackQuickMoveMixin) see all of them. On the client a rebuild lays the open Curios screen
  * out again (CuriosScreenColumnsClient), so a slot opening or closing at runtime (the quiver slot) shows at once.
  */
 @Mixin(value = CuriosContainer.class, remap = false)
@@ -48,7 +49,7 @@ public abstract class CuriosContainerColumnsMixin {
 	private CurioSlot creativeequipment$curioSlot(Player player, IDynamicStackHandler handler, int index, String identifier,
 			int x, int y, NonNullList<Boolean> renders) {
 		int k = CuriosColumns.indexFromCuriosY(y);
-		return new CurioSlot(player, handler, index, identifier, CuriosColumns.slotX(k, cosmetic()), CuriosColumns.slotY(k), renders);
+		return ShadedCurioSlot.of(player, handler, index, identifier, CuriosColumns.slotX(k, cosmetic()), CuriosColumns.slotY(k), renders);
 	}
 
 	@Redirect(method = "lambda$scrollToIndex$2", at = @At(value = "NEW",

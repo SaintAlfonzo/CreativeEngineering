@@ -64,7 +64,7 @@ public final class FaradayGloveClient extends RenderLayer<AbstractClientPlayer, 
 	public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float limbSwing,
 			float limbSwingAmount, float partialTick, float ageInTicks, float headYaw, float headPitch) {
 		if (player.isInvisible() || !FaradayGlove.drawn(player)) return;
-		for (HumanoidArm arm : HumanoidArm.values()) draw(getParentModel(), arm, player, pose, buffers, light);
+		for (HumanoidArm arm : HumanoidArm.values()) draw(getParentModel(), arm, player, pose, buffers, light, TEXTURE);
 	}
 
 	/** First person: the glove on the bare arm, posed as PlayerRenderer.renderHand poses it. */
@@ -79,17 +79,19 @@ public final class FaradayGloveClient extends RenderLayer<AbstractClientPlayer, 
 		model.swimAmount = 0;
 		model.setupAnim(player, 0, 0, 0, 0, 0);
 		(event.getArm() == HumanoidArm.RIGHT ? model.rightArm : model.leftArm).xRot = 0;
-		draw(model, event.getArm(), player, event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight());
+		draw(model, event.getArm(), player, event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(),
+				TEXTURE);
 	}
 
-	private static void draw(PlayerModel<AbstractClientPlayer> model, HumanoidArm arm, AbstractClientPlayer player,
-			PoseStack pose, MultiBufferSource buffers, int light) {
+	/** One glove on an arm; {@code texture} has this class's 4x4x5 box layout (also compat/client/FalconryGloveLayer). */
+	public static void draw(PlayerModel<AbstractClientPlayer> model, HumanoidArm arm, AbstractClientPlayer player,
+			PoseStack pose, MultiBufferSource buffers, int light, ResourceLocation texture) {
 		boolean right = arm == HumanoidArm.RIGHT;
 		float center = player.getModelName().equals("slim") ? 0.5F : 1; // x of the arm's middle, in pixels
 		pose.pushPose();
 		(right ? model.rightArm : model.leftArm).translateAndRotate(pose);
 		pose.translate((right ? -center : center) / 16, 7.5 / 16, 0);
-		GLOVE.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), light, OverlayTexture.NO_OVERLAY);
+		GLOVE.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), light, OverlayTexture.NO_OVERLAY);
 		pose.popPose();
 	}
 }

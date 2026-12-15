@@ -39,6 +39,7 @@ public final class CEQConfig {
 	public static final CopperPoisoning COPPER_POISONING;
 	public static final ArmorOverflow ARMOR_OVERFLOW;
 	public static final FaradayGlove FARADAY_GLOVE;
+	public static final Curios CURIOS;
 
 	/** Sections carried over from Creative Common's creativecommon-common.toml. */
 	public static final List<String> COMMON_SECTIONS = List.of("armor_overflow");
@@ -67,6 +68,7 @@ public final class CEQConfig {
 		// from creativecommon-common.toml
 		ARMOR_OVERFLOW = new ArmorOverflow(builder);
 		FARADAY_GLOVE = new FaradayGlove(builder);
+		CURIOS = new Curios(builder);
 		SPEC = builder.build();
 	}
 
@@ -80,6 +82,25 @@ public final class CEQConfig {
 					"Every item that fits a Curios slot shows Curios' \"Slot:\" line, also when the item's own mod",
 					"hides or replaces it. Off: only the lines Curios and the item's mod add."
 			).define("curiosSlotLine", true);
+			b.pop();
+		}
+	}
+
+	/** The pack's Curios slots ({@code compat.CuriosSlots}, {@code compat.PackSlots}). */
+	public static final class Curios {
+		public final ForgeConfigSpec.BooleanValue compass;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> disabledSlots;
+
+		private Curios(ForgeConfigSpec.Builder b) {
+			b.comment("Curios slots. A change needs a restart.").push("curios");
+			compass = b.comment(
+					"The compass slot, and the worn compass with its distance beside the hotbar. Off: neither; a",
+					"worn compass goes back to the inventory."
+			).define("compass", true);
+			disabledSlots = b.comment(
+					"Curios slot types removed for every player, by id (\"feet\", \"bracelet\", ...). Items worn in",
+					"one go back to the inventory."
+			).defineListAllowEmpty(List.of("disabledSlots"), List::of, o -> o instanceof String);
 			b.pop();
 		}
 	}

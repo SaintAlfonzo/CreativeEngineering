@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.creativeequipment.mixin;
 
 import com.SaintAlfonzo.creativeequipment.compat.CuriosColumns;
+import com.SaintAlfonzo.creativeequipment.compat.client.SlotShades;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -121,5 +122,6 @@ public abstract class CuriosScreenColumnsMixin extends AbstractContainerScreen<C
 				this.blit(pose, i + slot.x - 1, j + slot.y - 1, 138, 0, 18, 18);
 			}
 		}
+		SlotShades.draw(pose, menu.slots, i, j);
 	}
 }
