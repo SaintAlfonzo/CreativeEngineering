@@ -80,6 +80,9 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("XaeroAtlasColourMixin", List.of("xaeroworldmap")),
 			// Hats worn in the pack's Curios Face slot drawn like the head slot (curios_slots.md)
 			Map.entry("SimpleHatsFaceSlotMixin", List.of("simplehats")),
+			// Attributes tab (nested in Fruits Delight) on the Engineer's wood panel (client/WoodPanel)
+			Map.entry("L2TextScreenPanelMixin", List.of("l2library")),
+			Map.entry("L2AttributeScreenMixin", List.of("l2library")),
 			// Feather on a Stick as a cat command (cats.CatFeather); the FishingHook ones check FeatherEntity
 			Map.entry("DiFeatherEntityMixin", DOMESTICATION),
 			Map.entry("FishingHookFeatherPullMixin", DOMESTICATION),
@@ -194,6 +197,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("another_furniture", "[1.19.2-2.1.4,1.19.2-2.2)"),
 			Map.entry("bedspreads", "[6.0.0+1.19.2,6.1)"),
 			Map.entry("customizableelytra", "[1.19.0-1.7.4,1.19.0-1.8)"),
+			Map.entry("l2library", "[1.9.7,1.10)"),
 			Map.entry("trashslot", "[12.1.0,12.2)"),
 			Map.entry("trashcans", "[1.0.18,1.1)"),
 			Map.entry("distanthorizons", "[3.0.2-b,3.1)"),

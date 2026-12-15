@@ -2,45 +2,32 @@
 package com.SaintAlfonzo.creativeequipment.compat;
 
 /**
- * Curios screen layout without a scroll bar (interface #35; feature_writeup/curios_slots.md section 3): every visible
- * curio slot is shown at once, in columns of up to {@link #ROWS} slots (the inventory panel's height) that grow to the
- * left of the inventory. Slot k (Curios' menu order, which is slot-type priority) sits in column k / 8, row k % 8;
- * column 0 is Curios' own column right next to the inventory. With any cosmetic slot type every column is as wide as
- * Curios' cosmetic panel and a cosmetic slot sits left of its slot. Positions are relative to the screen's leftPos and
- * topPos. Plain Java (no Minecraft or Curios classes), checked headless by tools/test_curios_columns.sh; the mixins
- * CuriosContainerColumnsMixin, CuriosScreenColumnsMixin and CuriosJeiAreaMixin use it.
+ * Curios screen layout (interface #35, #39, #40; feature_writeup/curios_slots.md section 3): every visible curio slot is
+ * shown at once, in columns of up to {@link #ROWS} slots that grow to the left of the inventory, on one wood panel. Slot
+ * k (Curios' menu order, which is slot-type priority) sits in column k / 8, row k % 8; column 0 is the one next to the
+ * inventory, always full first. Slots are 18 px apart both ways, so their frames share a 2 px divider, and 4 px of panel
+ * (1 px outline, 3 px wood) stay left and right of the frames. With any cosmetic slot type (only a world's own Curios
+ * settings add one) every column is two slots wide, the cosmetic slot left of its slot. Positions are relative to the
+ * screen's leftPos and topPos, and are those of the 16 px item, not the frame. Plain Java (no Minecraft or Curios
+ * classes), checked headless by tools/test_curios_columns.sh; the mixins CuriosContainerColumnsMixin,
+ * CuriosScreenColumnsMixin and CuriosJeiAreaMixin use it.
  */
 public final class CuriosColumns {
 
 	private CuriosColumns() {
 	}
 
-	/** Slots per column: the inventory panel's height, as Curios' own column. */
+	/** Slots per column: the inventory panel's height. */
 	public static final int ROWS = 8;
-	/** Slot pitch and the first slot's y, as Curios draws them. */
 	public static final int PITCH = 18;
-	public static final int FIRST_Y = 12;
-	/** Curios' x of the slot and of its cosmetic slot in column 0. */
-	public static final int SLOT_X = -18;
-	public static final int COSMETIC_OFFSET = -19;
-	/**
-	 * Column step: Curios' panel strip (textures/gui/inventory.png, 27 wide, or 46 with the cosmetic column) less its
-	 * 7 px left border, so the next strip covers that border and two pixels part the slot frames of neighboring columns.
-	 */
-	public static final int STEP = 20;
-	public static final int STEP_COSMETIC = 39;
-	/** Curios' panel strip: width and x relative to leftPos, plus its texture u. */
-	public static final int PANEL_WIDTH = 27;
-	public static final int PANEL_WIDTH_COSMETIC = 46;
-	public static final int PANEL_X = -26;
-	public static final int PANEL_X_COSMETIC = -45;
-	public static final int PANEL_U = 0;
-	public static final int PANEL_U_COSMETIC = 92;
-	/** Panel strip: top border plus rows (from texture v 0), then the 7 px bottom border at texture v 151, drawn at topPos + 4. */
-	public static final int PANEL_Y = 4;
-	public static final int PANEL_TOP = 7;
-	public static final int PANEL_BOTTOM = 7;
-	public static final int PANEL_BOTTOM_V = 151;
+	/** Curios' own y of its first slot, to read a slot's position back from the y it is built with. */
+	public static final int CURIOS_FIRST_Y = 12;
+	/** Panel: 1 px left of the inventory, level with its top. */
+	public static final int GAP = 1;
+	public static final int PANEL_Y = 0;
+	/** From the panel's edge to the first item: 4 (6 at the top) px to the frame, then the 2 px frame. */
+	public static final int INSET_X = 6;
+	public static final int INSET_Y = 8;
 	/** Vanilla inventory screen width and the recipe book's share of the needed width (InventoryScreen: 379). */
 	public static final int IMAGE_WIDTH = 176;
 	public static final int BASE_NEEDED_WIDTH = 379;
@@ -49,8 +36,9 @@ public final class CuriosColumns {
 	/** Left margin kept when the panel would leave the screen. */
 	public static final int MARGIN = 2;
 
+	/** Column step: one slot, or two with cosmetic slots. */
 	public static int step(boolean cosmetic) {
-		return cosmetic ? STEP_COSMETIC : STEP;
+		return cosmetic ? 2 * PITCH : PITCH;
 	}
 
 	public static int columns(int slots) {
@@ -71,39 +59,44 @@ public final class CuriosColumns {
 	}
 
 	public static int slotX(int k, boolean cosmetic) {
-		return SLOT_X - column(k) * step(cosmetic);
+		return -GAP - INSET_X - (PITCH - 2) - column(k) * step(cosmetic);
 	}
 
 	public static int cosmeticX(int k, boolean cosmetic) {
-		return slotX(k, cosmetic) + COSMETIC_OFFSET;
+		return slotX(k, cosmetic) - PITCH;
 	}
 
 	public static int slotY(int k) {
-		return FIRST_Y + row(k) * PITCH;
+		return PANEL_Y + INSET_Y + row(k) * PITCH;
 	}
 
 	/** Position k of a slot Curios placed at {@code y} (Curios steps y by 18 per slot from 12, for both slot kinds). */
 	public static int indexFromCuriosY(int y) {
-		return (y - FIRST_Y) / PITCH;
+		return (y - CURIOS_FIRST_Y) / PITCH;
 	}
 
-	public static int panelX(int c, boolean cosmetic) {
-		return (cosmetic ? PANEL_X_COSMETIC : PANEL_X) - c * step(cosmetic);
+	/** Panel width: 10 px (4 px each side, the outer frame's 2 px) and the columns; 0 without slots. */
+	public static int panelWidth(int slots, boolean cosmetic) {
+		return slots <= 0 ? 0 : 2 * INSET_X - 2 + columns(slots) * step(cosmetic);
 	}
 
-	public static int panelHeight(int rows) {
-		return PANEL_TOP + rows * PITCH;
+	public static int panelX(int slots, boolean cosmetic) {
+		return -GAP - panelWidth(slots, cosmetic);
+	}
+
+	/** Panel height for the tallest column; 158 at 8 rows, 0 without slots. */
+	public static int panelHeight(int slots) {
+		return slots <= 0 ? 0 : 2 * INSET_Y - 2 + rowsIn(slots, 0) * PITCH;
 	}
 
 	/** How far the panel reaches left of leftPos; 0 without slots. */
 	public static int extent(int slots, boolean cosmetic) {
-		if (slots <= 0) return 0;
-		return -panelX(columns(slots) - 1, cosmetic);
+		return slots <= 0 ? 0 : -panelX(slots, cosmetic);
 	}
 
-	/** Panel height in all, borders included (the tallest column). */
-	public static int panelFullHeight(int slots) {
-		return slots <= 0 ? 0 : panelHeight(rowsIn(slots, 0)) + PANEL_BOTTOM;
+	/** Whether a point relative to leftPos and topPos is on the panel. */
+	public static boolean onPanel(double x, double y, int slots, boolean cosmetic) {
+		return slots > 0 && x >= panelX(slots, cosmetic) && x < -GAP && y >= PANEL_Y && y < PANEL_Y + panelHeight(slots);
 	}
 
 	/** Screen width below which the recipe book covers the inventory (Curios' widthTooNarrow). */

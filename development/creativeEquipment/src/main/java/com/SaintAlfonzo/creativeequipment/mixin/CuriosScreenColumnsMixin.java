@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeequipment.mixin;
 
+import com.SaintAlfonzo.creativecompat.client.WoodPanel;
 import com.SaintAlfonzo.creativeequipment.compat.CuriosColumns;
 import com.SaintAlfonzo.creativeequipment.compat.client.SlotShades;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -8,8 +9,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
@@ -28,15 +29,14 @@ import top.theillusivec4.curios.common.inventory.CurioSlot;
 import top.theillusivec4.curios.common.inventory.container.CuriosContainer;
 
 /**
- * Curios screen without a scroll bar (interface #35; layout in compat/CuriosColumns): the curio panel is Curios' own
- * strip art drawn once per column of 8 slots, growing left; the scroll bar, its click area and its width are gone; the
- * screen's position and the recipe book's room (widthTooNarrow) count every column. The render toggle buttons follow
- * their slots through Curios' updateRenderButtons. SRG: m_7856_ = init, m_7286_ = renderBg.
+ * Curios screen without a scroll bar (interface #35, #40; layout in compat/CuriosColumns): the curio slots sit on one
+ * Engineer's wood panel (Creative Compat client/WoodPanel) left of the inventory, a gold frame per slot; the scroll bar,
+ * its click area and its width are gone; the screen's position and the recipe book's room (widthTooNarrow) count every
+ * column. The render toggle buttons follow their slots through Curios' updateRenderButtons. SRG: m_7856_ = init,
+ * m_7286_ = renderBg, m_7467_ = hasClickedOutside.
  */
 @Mixin(value = CuriosScreen.class, remap = false)
 public abstract class CuriosScreenColumnsMixin extends AbstractContainerScreen<CuriosContainer> {
-
-	private static final ResourceLocation CREATIVEEQUIPMENT$CURIO_INVENTORY = new ResourceLocation("curios", "textures/gui/inventory.png");
 
 	@Shadow
 	public boolean hasScrollBar;
@@ -89,11 +89,20 @@ public abstract class CuriosScreenColumnsMixin extends AbstractContainerScreen<C
 		cir.setReturnValue(false);
 	}
 
-	/** Curios' renderBg with the panel drawn per column and no scroll bar. */
+	/** A held item clicked onto the panel between slots stays held; Curios counts it as outside the screen and drops it. */
+	@Inject(method = "m_7467_", at = @At("HEAD"), cancellable = true, remap = false, require = 1)
+	private void creativeequipment$panelIsInside(double mouseX, double mouseY, int left, int top, int button,
+			CallbackInfoReturnable<Boolean> cir) {
+		if (CuriosColumns.onPanel(mouseX - left, mouseY - top, creativeequipment$slotCount(), this.menu.hasCosmeticColumn()))
+			cir.setReturnValue(false);
+	}
+
+	/** Curios' renderBg with one wood panel behind every column, a frame per slot and no scroll bar. */
 	@Inject(method = "m_7286_", at = @At("HEAD"), cancellable = true, remap = false, require = 1)
 	private void creativeequipment$background(PoseStack pose, float partialTicks, int mouseX, int mouseY, CallbackInfo ci) {
 		ci.cancel();
 		if (this.minecraft == null || this.minecraft.player == null) return;
+		RenderSystem.setShader(GameRenderer::getPositionTexShader);
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 		RenderSystem.setShaderTexture(0, AbstractContainerScreen.INVENTORY_LOCATION);
 		int i = this.leftPos;
@@ -104,23 +113,11 @@ public abstract class CuriosScreenColumnsMixin extends AbstractContainerScreen<C
 		int slots = creativeequipment$slotCount();
 		if (slots <= 0) return;
 		boolean cosmetic = this.menu.hasCosmeticColumn();
-		int u = cosmetic ? CuriosColumns.PANEL_U_COSMETIC : CuriosColumns.PANEL_U;
-		int w = cosmetic ? CuriosColumns.PANEL_WIDTH_COSMETIC : CuriosColumns.PANEL_WIDTH;
-		RenderSystem.setShaderTexture(0, CREATIVEEQUIPMENT$CURIO_INVENTORY);
-		// Right to left: each strip covers the left border of the one to its right, so the columns join into one panel.
-		for (int c = 0; c < CuriosColumns.columns(slots); c++) {
-			int rows = CuriosColumns.rowsIn(slots, c);
-			int x = i + CuriosColumns.panelX(c, cosmetic);
-			int y = j + CuriosColumns.PANEL_Y;
-			int h = CuriosColumns.panelHeight(rows);
-			this.blit(pose, x, y, u, 0, w, h);
-			this.blit(pose, x, y + h, u, CuriosColumns.PANEL_BOTTOM_V, w, CuriosColumns.PANEL_BOTTOM);
-		}
+		WoodPanel.draw(pose, i + CuriosColumns.panelX(slots, cosmetic), j + CuriosColumns.PANEL_Y,
+				CuriosColumns.panelWidth(slots, cosmetic), CuriosColumns.panelHeight(slots));
 		AbstractContainerMenu menu = this.menu;
 		for (Slot slot : menu.slots) {
-			if (slot instanceof CosmeticCurioSlot) {
-				this.blit(pose, i + slot.x - 1, j + slot.y - 1, 138, 0, 18, 18);
-			}
+			if (slot instanceof CurioSlot) WoodPanel.slot(pose, i + slot.x, j + slot.y);
 		}
 		SlotShades.draw(pose, menu.slots, i, j);
 	}

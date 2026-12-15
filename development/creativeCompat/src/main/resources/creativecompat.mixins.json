@@ -92,6 +92,8 @@
     "TrashCansItemCanUseMixin",
     "DhCloudHeightMixin",
     "SimpleHatsFaceSlotMixin",
+    "L2TextScreenPanelMixin",
+    "L2AttributeScreenMixin",
     "JetpackItemTooltipMixin",
     "XaeroAtlasColourMixin",
     "ScreenTooltipTopMixin",

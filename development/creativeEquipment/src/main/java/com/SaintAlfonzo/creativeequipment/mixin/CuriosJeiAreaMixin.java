@@ -40,7 +40,7 @@ public abstract class CuriosJeiAreaMixin {
 		int ext = CuriosColumns.extent(slots, cosmetic);
 		try {
 			areas.set(0, new Rect2i(containerScreen.getGuiLeft() - ext, containerScreen.getGuiTop() + CuriosColumns.PANEL_Y, ext,
-					CuriosColumns.panelFullHeight(slots)));
+					CuriosColumns.panelHeight(slots)));
 		} catch (UnsupportedOperationException ignored) {
 			// Curios returns an immutable list only when empty; nothing to widen then.
 		}
