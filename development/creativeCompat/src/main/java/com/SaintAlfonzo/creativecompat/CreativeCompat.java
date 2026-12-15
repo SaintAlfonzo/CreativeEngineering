@@ -128,6 +128,13 @@ public class CreativeCompat {
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			com.SaintAlfonzo.creativecompat.client.InventoryButtons.register(modEventBus);
 		}
+		// Arrows on an open backpack step through the carried ones (compat/BackpackSteps, client/BackpackArrows).
+		if (ModList.get().isLoaded("sophisticatedbackpacks")) {
+			com.SaintAlfonzo.creativecompat.compat.BackpackSteps.register();
+			if (FMLEnvironment.dist == Dist.CLIENT) {
+				MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.client.BackpackArrows.class);
+			}
+		}
 		// Flower box plant models: glow berries / lichen (Supplementaries, Another Furniture, the botanist pot).
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			modEventBus.addListener(PlantBoxModelsClient::onRegisterAdditional);

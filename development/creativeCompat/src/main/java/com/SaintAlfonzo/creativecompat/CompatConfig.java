@@ -526,6 +526,7 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.BooleanValue dimWorldBehindScreens;
 		public final ForgeConfigSpec.BooleanValue hideLightmansButtons;
 		public final ForgeConfigSpec.BooleanValue curiosCosmeticButtons;
+		public final ForgeConfigSpec.BooleanValue backpackArrows;
 
 		private Screens(ForgeConfigSpec.Builder b) {
 			b.comment("Screen look (client side).").push("screens");
@@ -542,6 +543,9 @@ public final class CompatConfig {
 			curiosCosmeticButtons = b.comment(
 					"The Curios screen has a Cosmetic Armor button and the Cosmetic Armor screen a Curios button."
 			).define("curiosCosmeticButtons", true);
+			backpackArrows = b.comment(
+					"Arrows beside the hotbar of an open Sophisticated Backpacks backpack step through the carried ones."
+			).define("backpackArrows", true);
 
 			b.pop(); // screens
 		}

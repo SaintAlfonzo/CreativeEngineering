@@ -76,6 +76,7 @@
     "CorpseNameMixin",
     "CorpseTransferMessageMixin",
     "CorpseCuriosCompatLayoutMixin",
+    "BackpackHeldSlotMixin",
     "CosArmorQuickMoveMixin",
     "ElytraSlotCanEquipMixin",
     "CustomizableElytraCanEquipMixin",

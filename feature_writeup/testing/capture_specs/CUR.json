@@ -106,7 +106,7 @@
         },
         {
           "name": "panel",
-          "crop": "rect:120,60,320,240",
+          "crop": "rect:315,150,265,215",
           "hide": [
             "chat",
             "hand",
@@ -229,7 +229,7 @@
       "capture": [
         {
           "name": "",
-          "crop": "rect:150,290,340,70",
+          "crop": "rect:320,480,300,60",
           "hide": [
             "chat",
             "hand",
@@ -238,7 +238,7 @@
           "pad": 0
         },
         {
-          "name": "full",
+          "name": "screen",
           "crop": "full",
           "hide": [
             "chat",
@@ -307,7 +307,7 @@
       "capture": [
         {
           "name": "",
-          "crop": "rect:150,290,340,70",
+          "crop": "rect:320,480,300,60",
           "hide": [
             "chat",
             "hand",

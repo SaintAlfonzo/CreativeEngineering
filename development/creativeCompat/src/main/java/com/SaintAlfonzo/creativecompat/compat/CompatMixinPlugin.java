@@ -220,6 +220,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("curios", "[1.19.2-5.1.6.4,1.19.2-5.2)"),
 			Map.entry("breezy", "[1.0.8,1.1)"),
 			Map.entry("polymorph", "[0.46.6+1.19.2,0.47)"),
+			Map.entry("sophisticatedbackpacks", "[1.19.2-3.20.2.1035,1.19.2-3.21)"),
 			Map.entry("sophisticatedcore", "[1.19.2-0.6.4.730,1.19.2-0.7)"),
 			Map.entry("geckolib3", "[3.1.40,3.2)"),
 			Map.entry("immediatelyfast", "[1.4.0+1.19.2,1.5)"),
@@ -269,6 +270,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IwThinIceDestroyMixin", List.of("immersive_weathering")),
 			// Transfer Items returns curios to their recorded slots (corpse/CorpseCurios, plan_corpses.md 3.6 item 4)
 			Map.entry("CorpseTransferMessageMixin", List.of("corpse", "curios")),
+			Map.entry("BackpackHeldSlotMixin", List.of("sophisticatedbackpacks", "sophisticatedcore")),
 			Map.entry("CosArmorQuickMoveMixin", List.of("cosmeticarmorreworked")),
 			Map.entry("CorpseCuriosCompatLayoutMixin", List.of("corpse", "corpsecurioscompat", "curios")),
 			// Worn elytra stay in their Curios slot and follow its eye button (compat/ElytraOwnSlot)
