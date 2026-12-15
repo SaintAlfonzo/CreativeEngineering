@@ -61,9 +61,17 @@ def main(argv):
 					return
 				time.sleep(1)
 
+	def settle():
+		"""Wait until the one-JVM guard lists nothing: a client that is exiting stays listed for some seconds."""
+		for _ in range(60):
+			if not subprocess.run(['bash', 'tools/scratch_query/game_jvms.sh'], cwd=INST, capture_output=True, text=True).stdout.strip():
+				return
+			time.sleep(1)
+
 	i, launch, tries = start, 0, {}
 	while i < len(lines):
 		launch += 1
+		settle()
 		beat('client launch %d, batch %d of %d' % (launch, i + 1, len(lines)))
 		with open(res / ('serve_c%d.log' % launch), 'w') as f:
 			rc = subprocess.run([sys.executable, 'tools/client_capture/run_captures.py', 'serve', *serve], cwd=INST,

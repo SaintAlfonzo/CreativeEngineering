@@ -75,3 +75,46 @@ Distant Horizons dropped, client heap 6 GB.
 - 11:46 server drive r1215s started; prep swapped in the Elements, Calendar and Loot builds (`generators-and-tests #75`).
 - 12:27 server steps 1 to 4 on the current Elements build: CSW-25 PASS. SQ-PS15B-23 FAIL (adult cow bobs, nine other mobs right), SRM-40 FAIL (held snow stops at 7 of 8),
   BR-100 FAIL (4-layer pile takes no fall damage off a pig); the first two go to a builder by R9. Structure rows CQ-ST-01 to -13 chained after the drive on a normal world.
+- 13:14 server steps 5 and 6: SQ-WGE-04b PASS; SQ-EFB-03 text checks pass, side look open; SQ-EFB-09 FAIL: snow passes, two badlands starts on foreign ground (watchtower on dirt,
+  jungle outpost on dirt and gravel), and the known gravel ruin cluster in volcanic peaks (owner question from r1213b6).
+- 13:37 server drive done. ST-240 not decided (one castle generated, kept; the row needs two). Structure client started on the drive's last world.
+- 13:40 structure rows: CQ-ST-01 checks hold except a stale one (`[worldgen.mass_place]` moved to the Devtools config on 2026-11-17; row corrected, structure_tuning.md ST-33 still lists it).
+- 14:30 structures client stopped by the runner: `/locate` runs on the server thread (31 to 120 s, the world stands still meanwhile), longer than the driver's 30 s command limit, and each miss then cost a 900 s wait. Rows read the `[locate]` log line now; CQ-ST-03 to -13 restarted on a clean copy of the world.
+- 14:32 to 15:05 structure rows on the normal world. CQ-ST-09's only failed check is the driver's 30 s command limit on one locate. CQ-ST-03, -07, -08, -12 partly unanswered: a
+  structure was not found within the pack's 120 s search, or no ground-match line came; not fixed a second time.
+
+## 5. Results
+
+Newest verdict per row; CQ-CS-08 counts by its curios run.
+
+| Where | Rows | PASS | Text passes, owner look open | FAIL | Not answered |
+|---|---|---|---|---|---|
+| Client | 223 | 29 | 151 | 24 | 19 |
+| Server (r1215s) | 8 | 2 | 1 | 4 | 1 |
+
+- FAIL, client, pack fault likely or proven (9): CQ-AL-01, CQ-EF-01, CQ-FO-76, CQ-JC-04, CQ-JC-08, CQ-SH-03, CQ-WL-03, FBB-35, CQ-FBB-35b.
+- FAIL, client, cause not proven (15): CQ-PA-03, CQ-FX-03, CQ-LB-02, CQ-MT-02, CQ-MT-03, CQ-MB-10, CQ-GR-50, CQ-CB-02, CSW-05, FBB-01b, CQ-JO-04, CQ-WL-04, CQ-WL-14,
+  CQ-YMB-11, FBB-37.
+- Not answered, client (19): second row fault CQ-SHB-04, CQ-VS-10, CQ-BR-05, CQ-STL-03, CQ-STL-04, CQ-CB-04, CQ-SB-07, CQ-EF-03, CQ-EX-02, FBB-10b; this client cannot run
+  CQ-BM-16, CQ-BM-17, CQ-CL-15, CQ-TT-04, CQ-WL-12; structure not found CQ-ST-03, CQ-ST-07, CQ-ST-08, CQ-ST-12.
+- FAIL, server: SQ-PS15B-23, SRM-40, BR-100, SQ-EFB-09. Not answered: ST-240.
+- Owner looks: [scratch_run_2026-12-15_looks.md](scratch_run_2026-12-15_looks.md), one sheet per row.
+
+## 6. Findings
+
+New TODO rows: `performance-and-server #48` (heap per `/reload`), `creative-split #21` (offline setting ignored), `jei-coverage #40` to `#42`, `seasoning #38`, `alcohol #1`,
+`wthit #20`, `generators-and-tests #78`. Logged on existing rows: `mod-integration #163` (SRM-40), `tooling/scratch-1115-follow-ups #23` (SQ-PS15B-23), `blockrunner #26` (BR-100),
+`earth-fill #1` (SQ-EFB-09), `storage-and-item-loss #19` (arrow visibility).
+
+Also: a Gear Tuning row for CQ-GR-48 (glide climbs with the air brake on); `locate #1` for `/locate` holding the server thread 20 to 120 s (known, locate.md LO-05). Old values, not corrected: in
+gear_tuning.md (dragon set 36, now 40) and structure_tuning.md ST-33 (`[worldgen.mass_place]`).
+
+## 7. Not run
+
+Rows without driver steps (147), drafts (10), server and client pairs (9), CQ-ST-14 (owner flies), FBB-36 (needs a 26.4 client jar), CQ-RPI-94 (needs an old config), the rest of
+the pinned flow `creative-split #15`.
+
+## 8. Resources
+
+No alert from the watch in seven hours. Lowest available memory about 1.8 GB, swap steady at 3.4 GB, disk 47 GB free at the start and 36 GB at the end. Four capture clients ran out
+of heap (section 4).

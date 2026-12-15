@@ -1,12 +1,14 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-14 20:45
+Updated: 2026-12-15 15:07
 State: idle
 Runner: -
 ETA: -
 Phase: -
-Run: r1214a stopped 2026-12-14 20:31 at the owner's wrap-up, 13/16 steps (resumable `qrun.py drive resume r1214a`): PASS 7, FAIL 4, BATCH-FAULT 3; client block not run; the Elements build was never swapped in (generators-and-tests #75); [scratch_run_2026-12-14.md](scratch_run_2026-12-14.md) 8
+Run: -
+Previous: r1215 finished 2026-12-15 15:07: never-run and stalest client rows, the curios rows, server drive r1215s, structure rows: client 223 rows PASS 29, owner looks 151, FAIL 24, not answered 19; server 8 rows PASS 2, look 1, FAIL 4, undecided 1; [scratch_run_2026-12-15.md](scratch_run_2026-12-15.md)
+Previous: r1214a stopped 2026-12-14 20:31 at the owner's wrap-up, 13/16 steps (resumable `qrun.py drive resume r1214a`): PASS 7, FAIL 4, BATCH-FAULT 3; client block not run; the Elements build was never swapped in (generators-and-tests #75); [scratch_run_2026-12-14.md](scratch_run_2026-12-14.md) 8
 Previous: r1213b9 stopped 2026-12-14 at step 3 of 9; its 8 unrun ids are taken into r1214a
 Previous: r1212Lr2 superseded 2026-12-13 23:50 by the orchestrator (its jars predate the 2026-12-13 Creative Elements rebuilds; its 16 open ids run on the installed pack in r1213b; [orchestration_2026-12-13b.md](orchestration_2026-12-13b.md))
 Previous: r1212Lr2 stopped 2026-12-13 14:45: 0/7 steps done (stopped, resumable); qrun.py drive status r1212Lr2

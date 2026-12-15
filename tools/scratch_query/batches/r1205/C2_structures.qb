@@ -27,9 +27,9 @@
 bootexpect \[structure-tuning\] \d+ groups, \d+ structure_sets written \(\d+ emptied into groups\), \d+ original sets; \d+ structure frequencies below 1
 bootexpect \[structure-frequency\] \d+ structure\(s\) in \d+ set\(s\) roll a frequency below 1
 bootreject \[structure-tuning\].*(ERROR|rror|DEBUG|GROUPS OFF)
-shell grep -nE '^\s*\[worldgen(\.(systems|debug|pools|biome_solver|ground_match|ground_match\.sampling|mass_place))?\]' config/creativeworldgen-common.toml
-shell test "$(grep -cE '^\s*\[worldgen\.(systems|debug|pools|biome_solver|ground_match|mass_place)\]' config/creativeworldgen-common.toml)" -ge 6
-look the shell read lists [worldgen], [worldgen.systems], [worldgen.debug], [worldgen.pools], [worldgen.biome_solver], [worldgen.ground_match], its sampling table and [worldgen.mass_place]
+shell grep -nE '^\s*\[worldgen(\.(systems|debug|pools|biome_solver|ground_match|ground_match\.sampling))?\]' config/creativeworldgen-common.toml
+shell test "$(grep -cE '^\s*\[worldgen\.(systems|debug|pools|biome_solver|ground_match)\]' config/creativeworldgen-common.toml)" -ge 5
+look the shell read lists [worldgen], [worldgen.systems], [worldgen.debug], [worldgen.pools], [worldgen.biome_solver], [worldgen.ground_match] and its sampling table
 
 ## CQ-ST-02 | A village with towers: the towers trimmed like lone towers, villagers inside; a ruin cluster's small ruins on the ground, apart, in their biomes (ST-71, ST-88)
 @group client
@@ -38,9 +38,9 @@ look the shell read lists [worldgen], [worldgen.systems], [worldgen.debug], [wor
 @fails pads on towers: the towers not in the terrain adaptation tag (structure_overrides.js) or the meta places them without the part's own trim
 @from ST-71 ST-88
 > gamemode spectator
-> execute positioned 3000 70 3000 run locate structure creativeworldgen:meta/village_towers
-waitlog (The nearest creativeworldgen:meta/village_towers is at|Could not find) 900
-capture VT The nearest creativeworldgen:meta/village_towers is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 3000 70 3000 run locate structure creativeworldgen:meta/village_towers", "allow_fail": true}
+waitlog (The nearest creativeworldgen:meta/village_towers is at|Could not find|\[locate\] creativeworldgen:meta/village_towers from .*: (hit|not found)) 200
+capture VT (?:The nearest creativeworldgen:meta/village_towers is at \[|\[locate\] creativeworldgen:meta/village_towers from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {VT1} 140 {VT3+60} facing {VT1} 70 {VT3}
 do {"wait": "chunks"}
 do {"wait": 40}
@@ -48,9 +48,9 @@ shot village_towers_side
 > tp @s {VT1} 200 {VT3} 0 90
 do {"wait": "chunks"}
 shot village_towers_top
-> execute positioned -3000 70 3000 run locate structure creativeworldgen:meta/ruin_cluster
-waitlog (The nearest creativeworldgen:meta/ruin_cluster is at|Could not find) 900
-capture RC The nearest creativeworldgen:meta/ruin_cluster is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -3000 70 3000 run locate structure creativeworldgen:meta/ruin_cluster", "allow_fail": true}
+waitlog (The nearest creativeworldgen:meta/ruin_cluster is at|Could not find|\[locate\] creativeworldgen:meta/ruin_cluster from .*: (hit|not found)) 200
+capture RC (?:The nearest creativeworldgen:meta/ruin_cluster is at \[|\[locate\] creativeworldgen:meta/ruin_cluster from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {RC1} 140 {RC3+60} facing {RC1} 70 {RC3}
 do {"wait": "chunks"}
 do {"wait": 40}
@@ -71,44 +71,44 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @from ST-79
 @absent mysticrift_pillagers_towers_aris:acacia_pillager_tower mysticrift_pillagers_towers_aris:birch_pillager_tower mysticrift_pillagers_towers_aris:cherry_pillager_tower mysticrift_pillagers_towers_aris:jungle_pillager_tower mysticrift_pillagers_towers_aris:mangrove_pillager_tower mysticrift_pillagers_towers_aris:oak_wood_pillager_tower (structure ids: the registry dump has no structure registry)
 > gamemode spectator
-> execute positioned 4000 70 0 run locate structure mysticrift_pillagers_towers_aris:oak_wood_pillager_tower
-waitlog (The nearest mysticrift_pillagers_towers_aris:oak_wood_pillager_tower is at|Could not find) 900
-capture TO The nearest mysticrift_pillagers_towers_aris:oak_wood_pillager_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 4000 70 0 run locate structure mysticrift_pillagers_towers_aris:oak_wood_pillager_tower", "allow_fail": true}
+waitlog (The nearest mysticrift_pillagers_towers_aris:oak_wood_pillager_tower is at|Could not find|\[locate\] mysticrift_pillagers_towers_aris:oak_wood_pillager_tower from .*: (hit|not found)) 200
+capture TO (?:The nearest mysticrift_pillagers_towers_aris:oak_wood_pillager_tower is at \[|\[locate\] mysticrift_pillagers_towers_aris:oak_wood_pillager_tower from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {TO1} 150 {TO3+40} facing {TO1} 70 {TO3}
 do {"wait": "chunks"}
 > cdevtest state {TO1} 70 {TO3}
 shot oak
-> execute positioned -4000 70 0 run locate structure mysticrift_pillagers_towers_aris:birch_pillager_tower
-waitlog (The nearest mysticrift_pillagers_towers_aris:birch_pillager_tower is at|Could not find) 900
-capture TB The nearest mysticrift_pillagers_towers_aris:birch_pillager_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -4000 70 0 run locate structure mysticrift_pillagers_towers_aris:birch_pillager_tower", "allow_fail": true}
+waitlog (The nearest mysticrift_pillagers_towers_aris:birch_pillager_tower is at|Could not find|\[locate\] mysticrift_pillagers_towers_aris:birch_pillager_tower from .*: (hit|not found)) 200
+capture TB (?:The nearest mysticrift_pillagers_towers_aris:birch_pillager_tower is at \[|\[locate\] mysticrift_pillagers_towers_aris:birch_pillager_tower from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {TB1} 150 {TB3+40} facing {TB1} 70 {TB3}
 do {"wait": "chunks"}
 > cdevtest state {TB1} 70 {TB3}
 shot birch
-> execute positioned 0 70 4000 run locate structure mysticrift_pillagers_towers_aris:acacia_pillager_tower
-waitlog (The nearest mysticrift_pillagers_towers_aris:acacia_pillager_tower is at|Could not find) 900
-capture TA The nearest mysticrift_pillagers_towers_aris:acacia_pillager_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 0 70 4000 run locate structure mysticrift_pillagers_towers_aris:acacia_pillager_tower", "allow_fail": true}
+waitlog (The nearest mysticrift_pillagers_towers_aris:acacia_pillager_tower is at|Could not find|\[locate\] mysticrift_pillagers_towers_aris:acacia_pillager_tower from .*: (hit|not found)) 200
+capture TA (?:The nearest mysticrift_pillagers_towers_aris:acacia_pillager_tower is at \[|\[locate\] mysticrift_pillagers_towers_aris:acacia_pillager_tower from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {TA1} 150 {TA3+40} facing {TA1} 70 {TA3}
 do {"wait": "chunks"}
 > cdevtest state {TA1} 70 {TA3}
 shot acacia
-> execute positioned 0 70 -4000 run locate structure mysticrift_pillagers_towers_aris:jungle_pillager_tower
-waitlog (The nearest mysticrift_pillagers_towers_aris:jungle_pillager_tower is at|Could not find) 900
-capture TJ The nearest mysticrift_pillagers_towers_aris:jungle_pillager_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 0 70 -4000 run locate structure mysticrift_pillagers_towers_aris:jungle_pillager_tower", "allow_fail": true}
+waitlog (The nearest mysticrift_pillagers_towers_aris:jungle_pillager_tower is at|Could not find|\[locate\] mysticrift_pillagers_towers_aris:jungle_pillager_tower from .*: (hit|not found)) 200
+capture TJ (?:The nearest mysticrift_pillagers_towers_aris:jungle_pillager_tower is at \[|\[locate\] mysticrift_pillagers_towers_aris:jungle_pillager_tower from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {TJ1} 150 {TJ3+40} facing {TJ1} 70 {TJ3}
 do {"wait": "chunks"}
 > cdevtest state {TJ1} 70 {TJ3}
 shot jungle
-> execute positioned 6000 70 6000 run locate structure mysticrift_pillagers_towers_aris:mangrove_pillager_tower
-waitlog (The nearest mysticrift_pillagers_towers_aris:mangrove_pillager_tower is at|Could not find) 900
-capture TM The nearest mysticrift_pillagers_towers_aris:mangrove_pillager_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 6000 70 6000 run locate structure mysticrift_pillagers_towers_aris:mangrove_pillager_tower", "allow_fail": true}
+waitlog (The nearest mysticrift_pillagers_towers_aris:mangrove_pillager_tower is at|Could not find|\[locate\] mysticrift_pillagers_towers_aris:mangrove_pillager_tower from .*: (hit|not found)) 200
+capture TM (?:The nearest mysticrift_pillagers_towers_aris:mangrove_pillager_tower is at \[|\[locate\] mysticrift_pillagers_towers_aris:mangrove_pillager_tower from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {TM1} 150 {TM3+40} facing {TM1} 70 {TM3}
 do {"wait": "chunks"}
 > cdevtest state {TM1} 70 {TM3}
 shot mangrove
-> execute positioned -6000 70 -6000 run locate structure mysticrift_pillagers_towers_aris:cherry_pillager_tower
-waitlog (The nearest mysticrift_pillagers_towers_aris:cherry_pillager_tower is at|Could not find) 900
-capture TC The nearest mysticrift_pillagers_towers_aris:cherry_pillager_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -6000 70 -6000 run locate structure mysticrift_pillagers_towers_aris:cherry_pillager_tower", "allow_fail": true}
+waitlog (The nearest mysticrift_pillagers_towers_aris:cherry_pillager_tower is at|Could not find|\[locate\] mysticrift_pillagers_towers_aris:cherry_pillager_tower from .*: (hit|not found)) 200
+capture TC (?:The nearest mysticrift_pillagers_towers_aris:cherry_pillager_tower is at \[|\[locate\] mysticrift_pillagers_towers_aris:cherry_pillager_tower from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {TC1} 150 {TC3+40} facing {TC1} 70 {TC3}
 do {"wait": "chunks"}
 > cdevtest state {TC1} 70 {TC3}
@@ -125,26 +125,26 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @from ST-110 ST-111
 @absent betterwitchhuts:witch_hut minecraft:swamp_hut terralith:spire (structure ids: the registry dump has no structure registry)
 > gamemode spectator
-> execute positioned 2000 70 -2000 run locate structure minecraft:swamp_hut
-waitlog (The nearest minecraft:swamp_hut is at|Could not find) 900
-capture SH The nearest minecraft:swamp_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 2000 70 -2000 run locate structure minecraft:swamp_hut", "allow_fail": true}
+waitlog (The nearest minecraft:swamp_hut is at|Could not find|\[locate\] minecraft:swamp_hut from .*: (hit|not found)) 200
+capture SH (?:The nearest minecraft:swamp_hut is at \[|\[locate\] minecraft:swamp_hut from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {SH1} 90 {SH3+20} facing {SH1} 66 {SH3}
 do {"wait": "chunks"}
 do {"wait": 60}
 > cdevtest entities {SH1} 70 {SH3} 16
 shot swamp_hut
-> execute positioned {SH1} 70 {SH3} run locate structure betterwitchhuts:witch_hut
-waitlog (The nearest betterwitchhuts:witch_hut is at|Could not find) 900
-capture YH The nearest betterwitchhuts:witch_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned {SH1} 70 {SH3} run locate structure betterwitchhuts:witch_hut", "allow_fail": true}
+waitlog (The nearest betterwitchhuts:witch_hut is at|Could not find|\[locate\] betterwitchhuts:witch_hut from .*: (hit|not found)) 200
+capture YH (?:The nearest betterwitchhuts:witch_hut is at \[|\[locate\] betterwitchhuts:witch_hut from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {YH1} 90 {YH3+20} facing {YH1} 66 {YH3}
 do {"wait": "chunks"}
 shot yung_hut
 > execute positioned -2000 70 -2000 run locate biome terralith:ice_marsh
-waitlog (The nearest terralith:ice_marsh is at|Could not find) 900
-capture IM The nearest terralith:ice_marsh is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute positioned {IM1} 70 {IM3} run locate structure terralith:spire
-waitlog (The nearest terralith:spire is at|Could not find) 900
-capture SP The nearest terralith:spire is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+waitlog (The nearest terralith:ice_marsh is at|Could not find|\[locate\] terralith:ice_marsh from .*: (hit|not found)) 200
+capture IM (?:The nearest terralith:ice_marsh is at \[|\[locate\] terralith:ice_marsh from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
+do {"cmd": "execute positioned {IM1} 70 {IM3} run locate structure terralith:spire", "allow_fail": true}
+waitlog (The nearest terralith:spire is at|Could not find|\[locate\] terralith:spire from .*: (hit|not found)) 200
+capture SP (?:The nearest terralith:spire is at \[|\[locate\] terralith:spire from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {SP1} 160 {SP3+50} facing {SP1} 90 {SP3}
 do {"wait": "chunks"}
 > cdevtest state {SP1} 70 {SP3}
@@ -161,36 +161,36 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @from ST-116 ST-126
 @absent betterdungeons:spider_dungeon betterdungeons:zombie_dungeon minecraft:desert_pyramid minecraft:jungle_pyramid (structure ids: the registry dump has no structure registry)
 > gamemode spectator
-> execute positioned 5000 70 -5000 run locate structure betterdungeons:zombie_dungeon
-waitlog (The nearest betterdungeons:zombie_dungeon is at|Could not find) 900
-capture ZD The nearest betterdungeons:zombie_dungeon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 5000 70 -5000 run locate structure betterdungeons:zombie_dungeon", "allow_fail": true}
+waitlog (The nearest betterdungeons:zombie_dungeon is at|Could not find|\[locate\] betterdungeons:zombie_dungeon from .*: (hit|not found)) 200
+capture ZD (?:The nearest betterdungeons:zombie_dungeon is at \[|\[locate\] betterdungeons:zombie_dungeon from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {ZD1} 110 {ZD3+30} facing {ZD1} 70 {ZD3}
 do {"wait": "chunks"}
 > cdevtest under {ZD1} {ZD3} 2 betterdungeons:zombie_dungeon
 shot crypt_1
-> execute positioned -5000 70 5000 run locate structure betterdungeons:zombie_dungeon
-waitlog (The nearest betterdungeons:zombie_dungeon is at|Could not find) 900
-capture ZE The nearest betterdungeons:zombie_dungeon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -5000 70 5000 run locate structure betterdungeons:zombie_dungeon", "allow_fail": true}
+waitlog (The nearest betterdungeons:zombie_dungeon is at|Could not find|\[locate\] betterdungeons:zombie_dungeon from .*: (hit|not found)) 200
+capture ZE (?:The nearest betterdungeons:zombie_dungeon is at \[|\[locate\] betterdungeons:zombie_dungeon from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {ZE1} 110 {ZE3+30} facing {ZE1} 70 {ZE3}
 do {"wait": "chunks"}
 shot crypt_2
-> execute positioned 5000 70 5000 run locate structure betterdungeons:spider_dungeon
-waitlog (The nearest betterdungeons:spider_dungeon is at|Could not find) 900
-capture SD The nearest betterdungeons:spider_dungeon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 5000 70 5000 run locate structure betterdungeons:spider_dungeon", "allow_fail": true}
+waitlog (The nearest betterdungeons:spider_dungeon is at|Could not find|\[locate\] betterdungeons:spider_dungeon from .*: (hit|not found)) 200
+capture SD (?:The nearest betterdungeons:spider_dungeon is at \[|\[locate\] betterdungeons:spider_dungeon from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {SD1} 110 {SD3+30} facing {SD1} 70 {SD3}
 do {"wait": "chunks"}
 shot spider_cave
-> execute positioned 7000 70 0 run locate structure minecraft:desert_pyramid
-waitlog (The nearest minecraft:desert_pyramid is at|Could not find) 900
-capture DP The nearest minecraft:desert_pyramid is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 7000 70 0 run locate structure minecraft:desert_pyramid", "allow_fail": true}
+waitlog (The nearest minecraft:desert_pyramid is at|Could not find|\[locate\] minecraft:desert_pyramid from .*: (hit|not found)) 200
+capture DP (?:The nearest minecraft:desert_pyramid is at \[|\[locate\] minecraft:desert_pyramid from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {DP1} 110 {DP3+30} facing {DP1} 70 {DP3}
 do {"wait": "chunks"}
 > cdevtest count {DP1-16} 40 {DP3-16} {DP1+16} 90 {DP3+16} minecraft:tnt
 > cdevtest count {DP1-16} 40 {DP3-16} {DP1+16} 90 {DP3+16} minecraft:chest
 shot desert_pyramid
-> execute positioned -7000 70 0 run locate structure minecraft:jungle_pyramid
-waitlog (The nearest minecraft:jungle_pyramid is at|Could not find) 900
-capture JP The nearest minecraft:jungle_pyramid is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -7000 70 0 run locate structure minecraft:jungle_pyramid", "allow_fail": true}
+waitlog (The nearest minecraft:jungle_pyramid is at|Could not find|\[locate\] minecraft:jungle_pyramid from .*: (hit|not found)) 200
+capture JP (?:The nearest minecraft:jungle_pyramid is at \[|\[locate\] minecraft:jungle_pyramid from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {JP1} 110 {JP3+30} facing {JP1} 70 {JP3}
 do {"wait": "chunks"}
 > cdevtest count {JP1-16} 40 {JP3-16} {JP1+16} 100 {JP3+16} minecraft:chest
@@ -208,21 +208,21 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @fails counts off: the meta's part counts or radius in meta_structures.json (3.16 tweaks)
 @from ST-138
 > gamemode spectator
-> execute positioned 0 70 -8000 run locate structure creativeworldgen:meta/driftwood_flotilla
-waitlog (The nearest creativeworldgen:meta/driftwood_flotilla is at|Could not find) 900
-capture DF The nearest creativeworldgen:meta/driftwood_flotilla is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 0 70 -8000 run locate structure creativeworldgen:meta/driftwood_flotilla", "allow_fail": true}
+waitlog (The nearest creativeworldgen:meta/driftwood_flotilla is at|Could not find|\[locate\] creativeworldgen:meta/driftwood_flotilla from .*: (hit|not found)) 200
+capture DF (?:The nearest creativeworldgen:meta/driftwood_flotilla is at \[|\[locate\] creativeworldgen:meta/driftwood_flotilla from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {DF1} 150 {DF3} 0 90
 do {"wait": "chunks"}
 shot flotilla
-> execute positioned 0 70 8000 run locate structure creativeworldgen:meta/raft_convoy
-waitlog (The nearest creativeworldgen:meta/raft_convoy is at|Could not find) 900
-capture RV The nearest creativeworldgen:meta/raft_convoy is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 0 70 8000 run locate structure creativeworldgen:meta/raft_convoy", "allow_fail": true}
+waitlog (The nearest creativeworldgen:meta/raft_convoy is at|Could not find|\[locate\] creativeworldgen:meta/raft_convoy from .*: (hit|not found)) 200
+capture RV (?:The nearest creativeworldgen:meta/raft_convoy is at \[|\[locate\] creativeworldgen:meta/raft_convoy from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {RV1} 170 {RV3} 0 90
 do {"wait": "chunks"}
 shot raft_convoy
-> execute positioned 8000 70 -8000 run locate structure creativeworldgen:meta/shipwreck_debris
-waitlog (The nearest creativeworldgen:meta/shipwreck_debris is at|Could not find) 900
-capture SW The nearest creativeworldgen:meta/shipwreck_debris is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 8000 70 -8000 run locate structure creativeworldgen:meta/shipwreck_debris", "allow_fail": true}
+waitlog (The nearest creativeworldgen:meta/shipwreck_debris is at|Could not find|\[locate\] creativeworldgen:meta/shipwreck_debris from .*: (hit|not found)) 200
+capture SW (?:The nearest creativeworldgen:meta/shipwreck_debris is at \[|\[locate\] creativeworldgen:meta/shipwreck_debris from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {SW1} 150 {SW3} 0 90
 do {"wait": "chunks"}
 shot shipwreck_debris
@@ -238,35 +238,35 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @from ST-151
 @absent betterdungeons:zombie_dungeon betterjungletemples:jungle_temple betterstrongholds:stronghold philipsruins:ancient_crypt skyvillages:skyvillage terralith:fortified_village terralith:underground/frosted_dungeon (structure ids: the registry dump has no structure registry)
 > gamemode spectator
-> execute positioned 9000 70 0 run locate structure betterjungletemples:jungle_temple
-waitlog (The nearest betterjungletemples:jungle_temple is at|Could not find) 900
-capture JT The nearest betterjungletemples:jungle_temple is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 9000 70 0 run locate structure betterjungletemples:jungle_temple", "allow_fail": true}
+waitlog (The nearest betterjungletemples:jungle_temple is at|Could not find|\[locate\] betterjungletemples:jungle_temple from .*: (hit|not found)) 200
+capture JT (?:The nearest betterjungletemples:jungle_temple is at \[|\[locate\] betterjungletemples:jungle_temple from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {JT1} 120 {JT3+30} facing {JT1} 70 {JT3}
 do {"wait": "chunks"}
 > cdevtest under {JT1} {JT3} 2 betterjungletemples:jungle_temple
 capture JB id=betterjungletemples:jungle_temple chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
 > cdevtest count {JB1} {JB2} {JB3} {JB4} {JB5} {JB6} minecraft:netherrack
 > cdevtest count {JB1} {JB2} {JB3} {JB4} {JB5} {JB6} minecraft:magma_block
-> execute positioned -9000 70 0 run locate structure betterdungeons:zombie_dungeon
-waitlog (The nearest betterdungeons:zombie_dungeon is at|Could not find) 900
-capture ZC The nearest betterdungeons:zombie_dungeon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -9000 70 0 run locate structure betterdungeons:zombie_dungeon", "allow_fail": true}
+waitlog (The nearest betterdungeons:zombie_dungeon is at|Could not find|\[locate\] betterdungeons:zombie_dungeon from .*: (hit|not found)) 200
+capture ZC (?:The nearest betterdungeons:zombie_dungeon is at \[|\[locate\] betterdungeons:zombie_dungeon from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {ZC1} 100 {ZC3} 0 90
 do {"wait": "chunks"}
 > cdevtest under {ZC1} {ZC3} 2 betterdungeons:zombie_dungeon
 capture ZB id=betterdungeons:zombie_dungeon chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
 > cdevtest count {ZB1} {ZB2} {ZB3} {ZB4} {ZB5} {ZB6} minecraft:soul_sand
 > cdevtest count {ZB1} {ZB2} {ZB3} {ZB4} {ZB5} {ZB6} minecraft:coarse_dirt
-> execute positioned 0 70 9000 run locate structure betterstrongholds:stronghold
-waitlog (The nearest betterstrongholds:stronghold is at|Could not find) 900
-capture BS The nearest betterstrongholds:stronghold is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 0 70 9000 run locate structure betterstrongholds:stronghold", "allow_fail": true}
+waitlog (The nearest betterstrongholds:stronghold is at|Could not find|\[locate\] betterstrongholds:stronghold from .*: (hit|not found)) 200
+capture BS (?:The nearest betterstrongholds:stronghold is at \[|\[locate\] betterstrongholds:stronghold from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {BS1} 30 {BS3} 0 90
 do {"wait": "chunks"}
 > cdevtest count {BS1-32} -20 {BS3-32} {BS1+31} 43 {BS3+31} minecraft:nether_gold_ore
 > cdevtest count {BS1-32} -20 {BS3-32} {BS1+31} 43 {BS3+31} minecraft:gold_ore
 shot stronghold
-> execute positioned 0 70 -9000 run locate structure terralith:underground/frosted_dungeon
-waitlog (The nearest terralith:underground/frosted_dungeon is at|Could not find) 900
-capture FD The nearest terralith:underground/frosted_dungeon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 0 70 -9000 run locate structure terralith:underground/frosted_dungeon", "allow_fail": true}
+waitlog (The nearest terralith:underground/frosted_dungeon is at|Could not find|\[locate\] terralith:underground/frosted_dungeon from .*: (hit|not found)) 200
+capture FD (?:The nearest terralith:underground/frosted_dungeon is at \[|\[locate\] terralith:underground/frosted_dungeon from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {FD1} 40 {FD3} 0 90
 do {"wait": "chunks"}
 > cdevtest under {FD1} {FD3} 2 terralith:underground/frosted_dungeon
@@ -274,25 +274,25 @@ capture FB id=terralith:underground/frosted_dungeon chunk=\S+ box=(-?\d+),(-?\d+
 > cdevtest count {FB1} {FB2} {FB3} {FB4} {FB5} {FB6} minecraft:soul_soil
 > cdevtest count {FB1} {FB2} {FB3} {FB4} {FB5} {FB6} minecraft:soul_fire
 > cdevtest count {FB1} {FB2} {FB3} {FB4} {FB5} {FB6} immersive_weathering:permafrost
-> execute positioned 9000 70 9000 run locate structure terralith:fortified_village
-waitlog (The nearest terralith:fortified_village is at|Could not find) 900
-capture FV The nearest terralith:fortified_village is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 9000 70 9000 run locate structure terralith:fortified_village", "allow_fail": true}
+waitlog (The nearest terralith:fortified_village is at|Could not find|\[locate\] terralith:fortified_village from .*: (hit|not found)) 200
+capture FV (?:The nearest terralith:fortified_village is at \[|\[locate\] terralith:fortified_village from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {FV1} 140 {FV3} 0 90
 do {"wait": "chunks"}
 > cdevtest count {FV1-32} 50 {FV3-32} {FV1+31} 113 {FV3+31} minecraft:soul_campfire
 > cdevtest count {FV1-32} 50 {FV3-32} {FV1+31} 113 {FV3+31} minecraft:campfire
-> execute positioned -9000 70 9000 run locate structure philipsruins:ancient_crypt
-waitlog (The nearest philipsruins:ancient_crypt is at|Could not find) 900
-capture AC The nearest philipsruins:ancient_crypt is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -9000 70 9000 run locate structure philipsruins:ancient_crypt", "allow_fail": true}
+waitlog (The nearest philipsruins:ancient_crypt is at|Could not find|\[locate\] philipsruins:ancient_crypt from .*: (hit|not found)) 200
+capture AC (?:The nearest philipsruins:ancient_crypt is at \[|\[locate\] philipsruins:ancient_crypt from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {AC1} 100 {AC3} 0 90
 do {"wait": "chunks"}
 > cdevtest under {AC1} {AC3} 2 philipsruins:ancient_crypt
 capture AB id=philipsruins:ancient_crypt chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
 > cdevtest count {AB1} {AB2} {AB3} {AB4} {AB5} {AB6} minecraft:soul_sand
 > cdevtest count {AB1} {AB2} {AB3} {AB4} {AB5} {AB6} minecraft:basalt
-> execute positioned 9000 70 -9000 run locate structure skyvillages:skyvillage
-waitlog (The nearest skyvillages:skyvillage is at|Could not find) 900
-capture SV The nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 9000 70 -9000 run locate structure skyvillages:skyvillage", "allow_fail": true}
+waitlog (The nearest skyvillages:skyvillage is at|Could not find|\[locate\] skyvillages:skyvillage from .*: (hit|not found)) 200
+capture SV (?:The nearest skyvillages:skyvillage is at \[|\[locate\] skyvillages:skyvillage from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {SV1} 250 {SV3+40} facing {SV1} 210 {SV3}
 do {"wait": "chunks"}
 > cdevtest count {SV1-32} 190 {SV3-32} {SV1+31} 253 {SV3+31} minecraft:glowstone
@@ -310,42 +310,42 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @from ST-152
 @absent minecraft:ancient_city minecraft:bastion_remnant minecraft:fortress philipsruins:lost_soul_dungeon philipsruins:nether_lava_ruins philipsruins:rare_ruin (structure ids: the registry dump has no structure registry)
 > gamemode spectator
-> execute positioned 11000 70 0 run locate structure minecraft:ancient_city
-waitlog (The nearest minecraft:ancient_city is at|Could not find) 900
-capture AN The nearest minecraft:ancient_city is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 11000 70 0 run locate structure minecraft:ancient_city", "allow_fail": true}
+waitlog (The nearest minecraft:ancient_city is at|Could not find|\[locate\] minecraft:ancient_city from .*: (hit|not found)) 200
+capture AN (?:The nearest minecraft:ancient_city is at \[|\[locate\] minecraft:ancient_city from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {AN1} -20 {AN3} 0 90
 do {"wait": "chunks"}
 > cdevtest count {AN1-32} -52 {AN3-32} {AN1+31} 11 {AN3+31} minecraft:soul_sand
 > cdevtest count {AN1-32} -52 {AN3-32} {AN1+31} 11 {AN3+31} minecraft:soul_fire
-> execute positioned -11000 70 0 run locate structure philipsruins:lost_soul_dungeon
-waitlog (The nearest philipsruins:lost_soul_dungeon is at|Could not find) 900
-capture LS The nearest philipsruins:lost_soul_dungeon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -11000 70 0 run locate structure philipsruins:lost_soul_dungeon", "allow_fail": true}
+waitlog (The nearest philipsruins:lost_soul_dungeon is at|Could not find|\[locate\] philipsruins:lost_soul_dungeon from .*: (hit|not found)) 200
+capture LS (?:The nearest philipsruins:lost_soul_dungeon is at \[|\[locate\] philipsruins:lost_soul_dungeon from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {LS1} 100 {LS3} 0 90
 do {"wait": "chunks"}
 > cdevtest under {LS1} {LS3} 2 philipsruins:lost_soul_dungeon
 capture LB id=philipsruins:lost_soul_dungeon chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
 > cdevtest count {LB1} {LB2} {LB3} {LB4} {LB5} {LB6} minecraft:soul_sand
-> execute positioned 0 70 11000 run locate structure philipsruins:rare_ruin
-waitlog (The nearest philipsruins:rare_ruin is at|Could not find) 900
-capture RR The nearest philipsruins:rare_ruin is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 0 70 11000 run locate structure philipsruins:rare_ruin", "allow_fail": true}
+waitlog (The nearest philipsruins:rare_ruin is at|Could not find|\[locate\] philipsruins:rare_ruin from .*: (hit|not found)) 200
+capture RR (?:The nearest philipsruins:rare_ruin is at \[|\[locate\] philipsruins:rare_ruin from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {RR1} 120 {RR3+30} facing {RR1} 70 {RR3}
 do {"wait": "chunks"}
 shot rare_ruin
-> execute in minecraft:the_nether positioned 0 70 0 run locate structure philipsruins:nether_lava_ruins
-waitlog (The nearest philipsruins:nether_lava_ruins is at|Could not find) 900
-capture NL The nearest philipsruins:nether_lava_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute in minecraft:the_nether positioned 0 70 0 run locate structure philipsruins:nether_lava_ruins", "allow_fail": true}
+waitlog (The nearest philipsruins:nether_lava_ruins is at|Could not find|\[locate\] philipsruins:nether_lava_ruins from .*: (hit|not found)) 200
+capture NL (?:The nearest philipsruins:nether_lava_ruins is at \[|\[locate\] philipsruins:nether_lava_ruins from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > execute in minecraft:the_nether run tp @s {NL1} 110 {NL3+20} facing {NL1} 60 {NL3}
 do {"wait": "chunks"}
 shot nether_lava_ruin
-> execute in minecraft:the_nether positioned 0 70 0 run locate structure minecraft:fortress
-waitlog (The nearest minecraft:fortress is at|Could not find) 900
-capture NF The nearest minecraft:fortress is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute in minecraft:the_nether positioned 0 70 0 run locate structure minecraft:fortress", "allow_fail": true}
+waitlog (The nearest minecraft:fortress is at|Could not find|\[locate\] minecraft:fortress from .*: (hit|not found)) 200
+capture NF (?:The nearest minecraft:fortress is at \[|\[locate\] minecraft:fortress from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > execute in minecraft:the_nether run tp @s {NF1} 110 {NF3+30} facing {NF1} 70 {NF3}
 do {"wait": "chunks"}
 shot fortress
-> execute in minecraft:the_nether positioned 0 70 0 run locate structure minecraft:bastion_remnant
-waitlog (The nearest minecraft:bastion_remnant is at|Could not find) 900
-capture NB The nearest minecraft:bastion_remnant is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute in minecraft:the_nether positioned 0 70 0 run locate structure minecraft:bastion_remnant", "allow_fail": true}
+waitlog (The nearest minecraft:bastion_remnant is at|Could not find|\[locate\] minecraft:bastion_remnant from .*: (hit|not found)) 200
+capture NB (?:The nearest minecraft:bastion_remnant is at \[|\[locate\] minecraft:bastion_remnant from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > execute in minecraft:the_nether run tp @s {NB1} 120 {NB3+40} facing {NB1} 70 {NB3}
 do {"wait": "chunks"}
 shot bastion
@@ -362,27 +362,27 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @from ST-155 ST-156
 @absent minecraft:village_plains terralith:fortified_village (structure ids: the registry dump has no structure registry)
 > gamemode spectator
-> execute positioned 13000 70 0 run locate structure creativeworldgen:meta/farmers_camp
-waitlog (The nearest creativeworldgen:meta/farmers_camp is at|Could not find) 900
-capture FC The nearest creativeworldgen:meta/farmers_camp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 13000 70 0 run locate structure creativeworldgen:meta/farmers_camp", "allow_fail": true}
+waitlog (The nearest creativeworldgen:meta/farmers_camp is at|Could not find|\[locate\] creativeworldgen:meta/farmers_camp from .*: (hit|not found)) 200
+capture FC (?:The nearest creativeworldgen:meta/farmers_camp is at \[|\[locate\] creativeworldgen:meta/farmers_camp from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {FC1} 150 {FC3} 0 90
 do {"wait": "chunks"}
 > cdevtest under {FC1} {FC3} 5
-> execute positioned -13000 70 0 run locate structure creativeworldgen:meta/house_camp
-waitlog (The nearest creativeworldgen:meta/house_camp is at|Could not find) 900
-capture HC The nearest creativeworldgen:meta/house_camp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -13000 70 0 run locate structure creativeworldgen:meta/house_camp", "allow_fail": true}
+waitlog (The nearest creativeworldgen:meta/house_camp is at|Could not find|\[locate\] creativeworldgen:meta/house_camp from .*: (hit|not found)) 200
+capture HC (?:The nearest creativeworldgen:meta/house_camp is at \[|\[locate\] creativeworldgen:meta/house_camp from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {HC1} 150 {HC3} 0 90
 do {"wait": "chunks"}
 > cdevtest under {HC1} {HC3} 5
-> execute positioned 0 70 13000 run locate structure minecraft:village_plains
-waitlog (The nearest minecraft:village_plains is at|Could not find) 900
-capture VA The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 0 70 13000 run locate structure minecraft:village_plains", "allow_fail": true}
+waitlog (The nearest minecraft:village_plains is at|Could not find|\[locate\] minecraft:village_plains from .*: (hit|not found)) 200
+capture VA (?:The nearest minecraft:village_plains is at \[|\[locate\] minecraft:village_plains from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {VA1} 150 {VA3} 0 90
 do {"wait": "chunks"}
 > cdevtest under {VA1} {VA3} 8
-> execute positioned 13000 70 13000 run locate structure terralith:fortified_village
-waitlog (The nearest terralith:fortified_village is at|Could not find) 900
-capture FW The nearest terralith:fortified_village is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 13000 70 13000 run locate structure terralith:fortified_village", "allow_fail": true}
+waitlog (The nearest terralith:fortified_village is at|Could not find|\[locate\] terralith:fortified_village from .*: (hit|not found)) 200
+capture FW (?:The nearest terralith:fortified_village is at \[|\[locate\] terralith:fortified_village from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {FW1} 150 {FW3} 0 90
 do {"wait": "chunks"}
 > cdevtest under {FW1} {FW3} 10
@@ -399,39 +399,39 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @from ST-49
 @absent minecraft:village_plains (structure ids: the registry dump has no structure registry)
 > gamemode spectator
-> execute positioned 15000 70 0 run locate structure minecraft:village_plains
-waitlog (The nearest minecraft:village_plains is at|Could not find) 900
-capture BA The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 15000 70 0 run locate structure minecraft:village_plains", "allow_fail": true}
+waitlog (The nearest minecraft:village_plains is at|Could not find|\[locate\] minecraft:village_plains from .*: (hit|not found)) 200
+capture BA (?:The nearest minecraft:village_plains is at \[|\[locate\] minecraft:village_plains from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {BA1} 150 {BA3} 0 90
 do {"wait": "chunks"}
 > cdevtest count {BA1-32} 50 {BA3-32} {BA1+31} 113 {BA3+31} monobank:monobank
-> execute positioned -15000 70 0 run locate structure minecraft:village_plains
-waitlog (The nearest minecraft:village_plains is at|Could not find) 900
-capture BB The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -15000 70 0 run locate structure minecraft:village_plains", "allow_fail": true}
+waitlog (The nearest minecraft:village_plains is at|Could not find|\[locate\] minecraft:village_plains from .*: (hit|not found)) 200
+capture BB (?:The nearest minecraft:village_plains is at \[|\[locate\] minecraft:village_plains from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {BB1} 150 {BB3} 0 90
 do {"wait": "chunks"}
 > cdevtest count {BB1-32} 50 {BB3-32} {BB1+31} 113 {BB3+31} monobank:monobank
-> execute positioned 0 70 15000 run locate structure minecraft:village_plains
-waitlog (The nearest minecraft:village_plains is at|Could not find) 900
-capture BC The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 0 70 15000 run locate structure minecraft:village_plains", "allow_fail": true}
+waitlog (The nearest minecraft:village_plains is at|Could not find|\[locate\] minecraft:village_plains from .*: (hit|not found)) 200
+capture BC (?:The nearest minecraft:village_plains is at \[|\[locate\] minecraft:village_plains from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {BC1} 150 {BC3} 0 90
 do {"wait": "chunks"}
 > cdevtest count {BC1-32} 50 {BC3-32} {BC1+31} 113 {BC3+31} monobank:monobank
-> execute positioned 0 70 -15000 run locate structure minecraft:village_plains
-waitlog (The nearest minecraft:village_plains is at|Could not find) 900
-capture BD The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 0 70 -15000 run locate structure minecraft:village_plains", "allow_fail": true}
+waitlog (The nearest minecraft:village_plains is at|Could not find|\[locate\] minecraft:village_plains from .*: (hit|not found)) 200
+capture BD (?:The nearest minecraft:village_plains is at \[|\[locate\] minecraft:village_plains from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {BD1} 150 {BD3} 0 90
 do {"wait": "chunks"}
 > cdevtest count {BD1-32} 50 {BD3-32} {BD1+31} 113 {BD3+31} monobank:monobank
-> execute positioned 15000 70 15000 run locate structure minecraft:village_plains
-waitlog (The nearest minecraft:village_plains is at|Could not find) 900
-capture BE The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 15000 70 15000 run locate structure minecraft:village_plains", "allow_fail": true}
+waitlog (The nearest minecraft:village_plains is at|Could not find|\[locate\] minecraft:village_plains from .*: (hit|not found)) 200
+capture BE (?:The nearest minecraft:village_plains is at \[|\[locate\] minecraft:village_plains from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {BE1} 150 {BE3} 0 90
 do {"wait": "chunks"}
 > cdevtest count {BE1-32} 50 {BE3-32} {BE1+31} 113 {BE3+31} monobank:monobank
-> execute positioned -15000 70 -15000 run locate structure minecraft:village_plains
-waitlog (The nearest minecraft:village_plains is at|Could not find) 900
-capture BF The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -15000 70 -15000 run locate structure minecraft:village_plains", "allow_fail": true}
+waitlog (The nearest minecraft:village_plains is at|Could not find|\[locate\] minecraft:village_plains from .*: (hit|not found)) 200
+capture BF (?:The nearest minecraft:village_plains is at \[|\[locate\] minecraft:village_plains from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {BF1} 150 {BF3} 0 90
 do {"wait": "chunks"}
 > cdevtest count {BF1-32} 50 {BF3-32} {BF1+31} 113 {BF3+31} monobank:monobank
@@ -447,15 +447,15 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @from ST-68
 @absent betterdeserttemples:desert_temple minecraft:village_plains (structure ids: the registry dump has no structure registry)
 > gamemode spectator
-> execute positioned 17000 70 0 run locate structure minecraft:village_plains
-waitlog (The nearest minecraft:village_plains is at|Could not find) 900
-capture UV The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 17000 70 0 run locate structure minecraft:village_plains", "allow_fail": true}
+waitlog (The nearest minecraft:village_plains is at|Could not find|\[locate\] minecraft:village_plains from .*: (hit|not found)) 200
+capture UV (?:The nearest minecraft:village_plains is at \[|\[locate\] minecraft:village_plains from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {UV1} 130 {UV3+50} facing {UV1} 70 {UV3}
 do {"wait": "chunks"}
 shot village
-> execute positioned -17000 70 0 run locate structure betterdeserttemples:desert_temple
-waitlog (The nearest betterdeserttemples:desert_temple is at|Could not find) 900
-capture UT The nearest betterdeserttemples:desert_temple is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned -17000 70 0 run locate structure betterdeserttemples:desert_temple", "allow_fail": true}
+waitlog (The nearest betterdeserttemples:desert_temple is at|Could not find|\[locate\] betterdeserttemples:desert_temple from .*: (hit|not found)) 200
+capture UT (?:The nearest betterdeserttemples:desert_temple is at \[|\[locate\] betterdeserttemples:desert_temple from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {UT1} 130 {UT3+50} facing {UT1} 70 {UT3}
 do {"wait": "chunks"}
 shot yung_desert_temple
@@ -471,8 +471,8 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @from ST-29
 > gamemode spectator
 > execute positioned 20000 70 20000 run locate biome minecraft:desert
-waitlog (The nearest minecraft:desert is at|Could not find) 900
-capture GD The nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+waitlog (The nearest minecraft:desert is at|Could not find|\[locate\] minecraft:desert from .*: (hit|not found)) 200
+capture GD (?:The nearest minecraft:desert is at \[|\[locate\] minecraft:desert from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {GD1} 150 {GD3} 0 60
 do {"wait": "chunks"}
 waitlog \[ground-match\] chunk 300
@@ -492,12 +492,12 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @from ST-315
 @absent ae2:meteorite (structure ids: the registry dump has no structure registry)
 > gamemode creative
-> execute positioned 19000 70 0 run locate structure creativeworldgen:meta/meteorite_village
-waitlog (The nearest creativeworldgen:meta/meteorite_village is at|Could not find) 900
-capture MV The nearest creativeworldgen:meta/meteorite_village is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute positioned {MV1} 70 {MV3} run locate structure ae2:meteorite
-waitlog (The nearest ae2:meteorite is at|Could not find) 900
-capture ME The nearest ae2:meteorite is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+do {"cmd": "execute positioned 19000 70 0 run locate structure creativeworldgen:meta/meteorite_village", "allow_fail": true}
+waitlog (The nearest creativeworldgen:meta/meteorite_village is at|Could not find|\[locate\] creativeworldgen:meta/meteorite_village from .*: (hit|not found)) 200
+capture MV (?:The nearest creativeworldgen:meta/meteorite_village is at \[|\[locate\] creativeworldgen:meta/meteorite_village from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
+do {"cmd": "execute positioned {MV1} 70 {MV3} run locate structure ae2:meteorite", "allow_fail": true}
+waitlog (The nearest ae2:meteorite is at|Could not find|\[locate\] ae2:meteorite from .*: (hit|not found)) 200
+capture ME (?:The nearest ae2:meteorite is at \[|\[locate\] ae2:meteorite from .*: hit at \()(-?\d+), (?:(~|-?\d+), )?(-?\d+)[\])]
 > tp @s {ME1} 120 {ME3+40} 180 20
 do [{"fly": true}, {"wait": "chunks"}]
 > item replace entity @s weapon.mainhand with ae2:meteorite_compass
