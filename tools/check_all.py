@@ -6,8 +6,10 @@ each with a timeout. One line per check:
 
 Exit status 0 only when nothing FAILed (KNOWN and SKIP do not fail the run).
 
-Usage: python3 tools/check_all.py [--fast] [--changed] [--full] [--only name,...] [-j N] [-v]
+Usage: python3 tools/check_all.py [--fast] [--changed] [--full] [--code|--docs] [--only name,...] [-j N] [-v]
   --fast     skip checks that take over 15 s on their own (SLOW below)
+  --code     skip the doc checks (DOC_CHECKS: prose, plans, test lists, TODO rows); the install gate and Stop hook use it
+  --docs     run only the doc checks; run at plan or feature finish (CLAUDE.md "Checks")
   --changed  run only checks whose inputs changed since the last commit (git diff HEAD plus untracked files)
   --changed-file F  with --changed: the changed paths come from file F, one per line (Stop hook: own files only)
   --full     also run the slow report checks (texture_provenance, design_rules_audit); the release gate uses it
@@ -28,8 +30,9 @@ project's stale classes cause a SKIP. --fast with --changed still runs a slow ch
 KNOWN failures: tools/check_known.csv (columns check, regex, reason, date yyyy-mm-dd). A FAILed check whose output
 matches the regex counts as KNOWN. Entries older than 30 days print a warning, so accepted failures get revisited.
 
-Gates that call this: installToMods (--fast --changed, build-logic), build_deploy.py stage (--full), the Claude Code
-Stop hook (--fast --changed, report only).
+Gates that call this: installToMods (--fast --changed --code, build-logic), build_deploy.py stage (--full, every check
+doc ones included), the Claude Code Stop hook (--fast --changed --code, report only). Doc checks run at plan or feature
+finish (--docs) and in --full (plan_scratchpad_1214.md R2: the privacy lint stays in the gate).
 """
 import argparse
 import concurrent.futures as cf
@@ -96,6 +99,10 @@ LINTS = {
 	'iso_dates_code': (['python3', 'tools/iso_dates.py', '--lint', '--scope', 'code'], SCRIPT_TREES + ['tools/'], 3, False),
 	'spelling_docs': (['python3', 'tools/us_spelling.py', '--lint'], ['feature_writeup/', '.claude/', 'CLAUDE.md',
 																	'kubejs/assets/'], 5, False),
+	# own en_us.json files (shipped player text); spelling_docs covers them too
+	'spelling_lang': (['python3', 'tools/us_spelling.py', '--lint', '--scope', 'lang'],
+					  ['kubejs/assets/'] + sorted({str(p.relative_to(ROOT)) for p in
+												  ROOT.glob('development/*/src/main/resources/assets/*/lang')}), 1, False),
 	'spelling_code': (['python3', 'tools/us_spelling.py', '--lint', '--scope', 'code'], SCRIPT_TREES + ['tools/'], 14, False),
 	'comment_dates': (['python3', 'tools/history_extract.py', '--lint'], SCRIPT_TREES + ['tools/', 'build-logic/'], 6, False),
 	'tab_indent': (['python3', 'tools/tab_indent.py', '--lint'], SCRIPT_TREES + ['tools/', 'build-logic/', 'settings.gradle'],
@@ -137,6 +144,10 @@ LINTS = {
 	'todo_rows': (['python3', 'tools/todo.py', 'lint', '--changed'], ['feature_writeup/todo/todo.csv', 'feature_writeup/briefs/',
 																	 'tools/todo.py', 'tools/todo_rows.py'], 2, False),
 }
+# Checks of docs only (feature_writeup/, .claude/, CLAUDE.md, TODO rows, memory): out of the install gate and Stop hook
+# (--code), run at plan or feature finish (--docs) and in every run without --code (plan_scratchpad_1214.md R2).
+# privacy_lint reads docs too but stays in the gate (R2).
+DOC_CHECKS = {'iso_dates_docs', 'spelling_docs', 'test_prefix_lint', 'plan_lint', 'test_lines', 'cleanup', 'todo_rows'}
 PATH_RE = re.compile(r'\b((?:development|kubejs|tools|data|config|configs_edited|generation_scripts|texturetools|textureswapper)/[A-Za-z0-9_.\-/]+)')
 
 
@@ -272,6 +283,9 @@ def main():
 	ap.add_argument('--changed-file', help='with --changed: take the changed paths from this file (one per line) '
 					'instead of the git diff (the Stop hook passes a session\'s own files)')
 	ap.add_argument('--full', action='store_true')
+	scope = ap.add_mutually_exclusive_group()
+	scope.add_argument('--code', action='store_true', help='skip the doc checks (install gate, Stop hook)')
+	scope.add_argument('--docs', action='store_true', help='run only the doc checks (plan or feature finish)')
 	ap.add_argument('--only')
 	ap.add_argument('--list', action='store_true')
 	ap.add_argument('-j', type=int, default=max(2, min(6, (os.cpu_count() or 4) // 2)))
@@ -300,6 +314,8 @@ def main():
 		if only is not None and n not in only:
 			continue
 		if c['full'] and not a.full and only is None:
+			continue
+		if only is None and (a.code and n in DOC_CHECKS or a.docs and n not in DOC_CHECKS):
 			continue
 		# --fast skips slow checks, except under --changed when the check's own inputs changed (P3.4 c): a worldgen
 		# tool change still runs test_worldgen_tools at install. A change to the global inputs alone does not.

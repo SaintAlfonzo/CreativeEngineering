@@ -3,8 +3,8 @@
 
 Behavior follows the role the session declared with tools/session_role.py (undeclared = impl, plus a hint):
   plan  nothing.
-  impl  runs tools/check_all.py --fast --changed on this session's own uncommitted code files and shows its FAIL/WARN
-        lines, plus a count of those files. Docs (*.md, feature_writeup/, todo/, .claude/) never count, and nor do
+  impl  runs tools/check_all.py --fast --changed --code (no doc checks) on this session's own uncommitted code files and
+        shows its FAIL/WARN lines, plus a count of those files. Docs (*.md, feature_writeup/, todo/, .claude/) never count, and nor do
         other sessions' files, so plan files from a parallel planning session are not pushed along with a build.
   test  no checks; a count of this session's own uncommitted run docs and queue rows (feature_writeup/testing/).
 
@@ -107,7 +107,7 @@ def run_checks(files):
 	with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as tf:
 		tf.write('\n'.join(files) + '\n')
 	try:
-		r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'check_all.py'), '--fast', '--changed',
+		r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'check_all.py'), '--fast', '--changed', '--code',
 							'--changed-file', tf.name], cwd=ROOT, capture_output=True, text=True, timeout=170)
 	finally:
 		Path(tf.name).unlink(missing_ok=True)

@@ -7,6 +7,7 @@ path. `--apply` rewrites.
 	python3 tools/us_spelling.py                  # dry run, doc and lang scope
 	python3 tools/us_spelling.py --apply
 	python3 tools/us_spelling.py --scope code     # comments and strings in code (plan phase P5), same word list
+	python3 tools/us_spelling.py --scope lang     # own en_us.json files only (the install gate's spelling_lang)
 	python3 tools/us_spelling.py --lint           # remaining hits only (for design_rules_audit.py)
 	python3 tools/us_spelling.py FILE ...         # only these files
 
@@ -155,13 +156,18 @@ def git(*a):
 	return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.split('\n')
 
 
+def lang_scope():
+	"""Own en_us.json files only: shipped player text, linted at install (check_all spelling_lang)."""
+	return [ROOT / f for f in git('ls-files', '*en_us.json') if f and OWN_LANG.match(f)]
+
+
 def doc_scope():
 	files = [f for f in git('ls-files', 'feature_writeup/*.md', '.claude/*.md', 'CLAUDE.md', 'mod_sides.md',
 							'feature_writeup/todo/todo.csv',
 							'kubejs/assets/creativecommon/changelog/unreleased.md')
 			 if f and not SKIP.search(f) and f not in GENERATED]
 	out = [ROOT / f for f in files if not generated_doc(ROOT / f)]
-	out += [ROOT / f for f in git('ls-files', '*en_us.json') if f and OWN_LANG.match(f)]
+	out += lang_scope()
 	if MEMORY.is_dir():
 		out += sorted(MEMORY.glob('*.md'))
 	return out
@@ -317,10 +323,10 @@ def main():
 	ap.add_argument('--apply', action='store_true')
 	ap.add_argument('--lint', action='store_true')
 	ap.add_argument('--report', default=str(Path(tempfile.gettempdir()) / 'us_spelling_report.txt'))
-	ap.add_argument('--scope', choices=['docs', 'code'], default='docs')
+	ap.add_argument('--scope', choices=['docs', 'code', 'lang'], default='docs')
 	ap.add_argument('files', nargs='*')
 	a = ap.parse_args()
-	paths = [Path(f).resolve() for f in a.files] or (doc_scope() if a.scope == 'docs' else code_scope())
+	paths = [Path(f).resolve() for f in a.files] or {'docs': doc_scope, 'code': code_scope, 'lang': lang_scope}[a.scope]()
 	rep, total, words = [], 0, {}
 	for p in paths:
 		c = (process_code if a.scope == 'code' else process)(p, a.apply and not a.lint)

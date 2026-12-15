@@ -335,12 +335,13 @@ def archiveJar = tasks.register('archiveJar', Copy) {
 }
 tasks.named('build').configure { finalizedBy archiveJar }
 
-// Install gate (plan_process_overhaul.md P1.1, owner ruling D2): tools/check_all.py --fast --changed runs after this
+// Install gate (plan_process_overhaul.md P1.1, owner ruling D2): tools/check_all.py --fast --changed --code (code checks
+// only, plan_scratchpad_1214.md R2) runs after this
 // project's classes compile, before the jar is installed; a FAIL stops the install and names the check. -PskipChecks overrides it (logged in the install ledger, P1.2).
 // Runs once per Gradle invocation, however many projects install.
 def preInstallChecks = tasks.register('preInstallChecks') {
 	group = 'ce'
-	description = 'Runs tools/check_all.py --fast --changed (skipped with -PskipChecks)'
+	description = 'Runs tools/check_all.py --fast --changed --code (skipped with -PskipChecks)'
 	onlyIf { !project.hasProperty('skipChecks') }
 	dependsOn 'classes'   // this project's class-based tests read fresh classes; other stale mods SKIP (check_all.py)
 	doLast {
@@ -349,7 +350,7 @@ def preInstallChecks = tasks.register('preInstallChecks') {
 		def out = new ByteArrayOutputStream()
 		def r = project.exec {
 			workingDir rootProject.projectDir
-			commandLine 'python3', 'tools/check_all.py', '--fast', '--changed'
+			commandLine 'python3', 'tools/check_all.py', '--fast', '--changed', '--code'   // doc checks: --docs at plan finish, --full
 			environment 'CE_IN_GRADLE', '1'
 			environment 'CE_INSTALL_PROJECT', project.name
 			standardOutput = out

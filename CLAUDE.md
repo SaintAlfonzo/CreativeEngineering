@@ -86,8 +86,10 @@ user asks for one, follow its skill.
   never a member's own task. An edit to Creative Common's shared helpers or dicts (generator output included) needs a
   `:creativeCommon:` rebuild, install and restart ([pack-layout](feature_writeup/agent_notes/pack-layout.md)).
 - **Checks.** `python3 tools/check_all.py` runs every headless test and lint (`--fast` under a minute, `--changed`
-  only what the diff touches, `-v` output tails). `installToMods` runs `--fast --changed` first and refuses on a FAIL
-  (`-PskipChecks` overrides, logged); `build_deploy.py` runs `--full`; the Stop hook reports. Accepted failures go in
+  only what the diff touches, `-v` output tails). `installToMods` runs `--fast --changed --code` (code checks and the
+  privacy lint, no doc checks) first and refuses on a FAIL (`-PskipChecks` overrides, logged); `build_deploy.py` runs
+  `--full`; the Stop hook reports (`--code` too). **At plan or feature finish** run `python3 tools/check_all.py --docs`
+  (doc lints: spelling, ISO dates, plans, test lists, TODO rows) and fix its FAILs. Accepted failures go in
   `tools/check_known.csv` with a reason and date.
 - **Session role.** At the start of a session, and whenever the work changes, run
   `python3 tools/session_role.py plan|impl|test`. The Stop hook follows it: `plan` silent; `impl` checks and counts

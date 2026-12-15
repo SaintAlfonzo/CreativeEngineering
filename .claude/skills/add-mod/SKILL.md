@@ -21,6 +21,6 @@ description: Add (or remove/replace) a third-party mod jar in the pack - sides r
 9. **Docs**: TODO row (same session); writeup row or section and the player changelog bullet in
    `kubejs/assets/creativecommon/changelog/unreleased.md` (if players notice it; new mod = yes) when the addition
    finishes, or at plan finish when it is part of a plan (CLAUDE.md "Done means"), then
-   `python3 tools/changelog_lint.py`.
+   `python3 tools/changelog_lint.py` and, at that finish, `python3 tools/check_all.py --docs`.
 10. Removing a mod: same steps in reverse; drop its `mod_sides.md` row, grep the namespace in `kubejs/` and
     `development/` for dead references, note the removal in the changelog.
