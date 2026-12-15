@@ -22,7 +22,7 @@ do {"macro": "clean_shot"}
 > cdevtest makes creativeengineering:precision_sawblade
 > cdevtest recipes oak_stairs max=40
 waitlog \[cdevtest\] verb=recipes done= 30
-expect verb=makes .*result=creativeengineering:precision_sawblade
+expect verb=makes .*result="?creativeengineering:precision_sawblade
 look the makes lines include an immersiveengineering:blueprint recipe with a wooden-stairs ingredient (precision_sawblade_stairs); the recipes lines list a creativeengineering:sawmill/ recipe from oak planks to oak stairs
 do {"tooltip_text": "creativeengineering:precision_sawblade", "nbt": "{Profile:\"stairs\"}", "expect": "Sawmill profile: Stairs"}
 do {"tooltip_text": "creativeengineering:precision_sawblade", "expect": "Unprogrammed"}

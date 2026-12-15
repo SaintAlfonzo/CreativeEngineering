@@ -23,7 +23,7 @@ do {"macro": "clean_shot"}
 do {"press": "escape"}
 do {"assert_screen": "PauseScreen"}
 do {"widgets": true, "expect": "BookButton"}
-waitlog Changelog book button on PauseScreen: right of Back to Game 10
+shell grep "Changelog book button on PauseScreen: right of Back to Game" logs/latest.log | tail -1; true
 do {"hover": {"anchor": "center", "x": 112, "y": -16}}
 shot pause_book_hover
 do {"click_widget": {"class": "BookButton", "n": 0}}

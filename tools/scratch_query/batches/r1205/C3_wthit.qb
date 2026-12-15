@@ -178,9 +178,9 @@ sleep 2
 > setblock 70107 101 4 incubation:hay_nest[eggs=3]
 > setblock 70109 101 4 minecraft:turtle_egg[eggs=3,hatch=1]
 > setblock 70097 101 10 minecraft:respawn_anchor[charges=2]
-> setblock 70100 100 10 minecraft:water
 > setblock 70100 101 10 minecraft:water
-> setblock 70100 100 10 minecraft:sea_pickle[pickles=3,waterlogged=true]
+> setblock 70100 102 10 minecraft:water
+> setblock 70100 101 10 minecraft:sea_pickle[pickles=3,waterlogged=true]
 > cdevtest state 70107 101 4
 expect verb=state .*hay_nest\[.*eggs=3
 > cdevtest state 70099 101 4
@@ -210,13 +210,13 @@ shot turtle_eggs
 do {"look": {"from": "70097 103 13", "at": "70097 101 10"}}
 do {"wait": 20}
 shot anchor
-do {"look": {"from": "70100 103 13", "at": "70100 100 10"}}
+do {"look": {"from": "70100 103 13", "at": "70100 101.2 10"}}
 do {"wait": 20}
 do {"target": true, "expect": "minecraft:sea_pickle"}
 shot pickles
 shell mkdir -p kubejs/assets/creativecompat && unzip -p "$(ls mods/creativecompat-*.jar | head -1)" assets/creativecompat/state_lines.json | python3 -c "import json,sys;d=json.load(sys.stdin);d['rules']=[r for r in d['rules'] if r.get('label')!='pickles'];json.dump(d,open('kubejs/assets/creativecompat/state_lines.json','w'),indent=1);print('rules',len(d['rules']))"
 do {"reload": true}
-do {"look": {"from": "70100 103 13", "at": "70100 100 10"}}
+do {"look": {"from": "70100 103 13", "at": "70100 101.2 10"}}
 do {"wait": 20}
 shot pickles_override
 shell rm -f kubejs/assets/creativecompat/state_lines.json; echo removed
@@ -351,9 +351,9 @@ do {"click_slot": 2}
 do {"click_slot": 38}
 do {"click_slot": 6}
 do {"wait": 20}
-do {"slot_item": 0, "expect": "slot_item 0 minecraft:wheat x1"}
-do {"slot_item": 1, "expect": "slot_item 1 minecraft:dandelion x1"}
-do {"slot_item": 2, "expect": "slot_item 2 minecraft:brown_mushroom x1"}
+do {"slot_item": 0, "expect": "minecraft:wheat x1"}
+do {"slot_item": 1, "expect": "minecraft:dandelion x1"}
+do {"slot_item": 2, "expect": "minecraft:brown_mushroom x1"}
 do [{"slot_item": 6}, {"slot_item": 7}]
 do {"screen": "close"}
 > cdevtest tank 70196 101 4
@@ -398,7 +398,7 @@ sleep 2
 > fill 70227 102 5 70227 104 5 minecraft:air
 > cdevtest use 70227 102 6 held=immersiveengineering:hammer face=south stand=70227,101,8
 > cdevtest state 70227 102 6
-expect verb=state pos=70227,102,6 state="immersiveengineering:sheetmetal_tank
+expect verb=state pos=70227,102,6 state="immersiveengineering:tank
 > cdevtest use 70227 103 6 held=minecraft:water_bucket face=south stand=70227,101,8
 > cdevtest use 70227 103 6 held=minecraft:water_bucket face=south stand=70227,101,8
 > cdevtest use 70227 103 6 held=minecraft:water_bucket face=south stand=70227,101,8
@@ -407,7 +407,7 @@ expect verb=tank .*minecraft:water\*[1-9]
 do {"look": {"from": "70227 103.5 9", "at": "70227 103 6"}}
 do {"wait": "chunks"}
 do {"wait": 20}
-do {"target": true, "expect": "immersiveengineering:sheetmetal_tank"}
+do {"target": true, "expect": "immersiveengineering:tank"}
 shot wall
 do {"look": {"from": "70227 108 8", "at": "70227 105 5"}}
 do {"wait": 20}
@@ -417,7 +417,7 @@ do {"wait": 20}
 shot top_corner
 do {"look": {"from": "70227 101.5 9", "at": "70227 101 5"}}
 do {"wait": 20}
-do {"target": true, "expect": "immersiveengineering:sheetmetal_tank at 70227 101 5"}
+do {"target": true, "expect": "immersiveengineering:tank at 70227 101 5"}
 shot bottom_port
 look WL-27: wall, top_port, top_corner and bottom_port show the same water bar (same amount); each port shows it once, no second bar
 > fill 70224 100 0 70239 108 15 minecraft:air

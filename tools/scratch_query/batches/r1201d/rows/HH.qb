@@ -10827,11 +10827,11 @@ do {"tooltip_text": "vinery:straw_hat", "expect": "Grants XP when harvesting cro
 do {"tooltip_text": "simplehats:farmerbrim", "expect": "Grants XP when harvesting crops"}
 do {"tooltip_text": "simplehats:summerhat", "expect": "Grants XP when harvesting crops"}
 > item replace entity @s armor.head with hearthandharvest:farmers_hat
-do {"press": "key.togglePerspective"}
-do {"press": "key.togglePerspective"}
+do {"press": "v", "shift": true}
+do {"press": "v", "shift": true}
 do {"wait": 10}
 shot worn
-do {"press": "key.togglePerspective"}
+do {"press": "v", "shift": true}
 do {"screen": "inventory"}
 shot gui
 do {"screen": "close"}

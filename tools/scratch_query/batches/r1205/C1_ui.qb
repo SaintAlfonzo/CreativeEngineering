@@ -27,7 +27,7 @@ do {"wait": "chunks"}
 > fill 12000 101 12320 12015 106 12335 minecraft:air
 > fill 12002 101 12330 12010 104 12330 minecraft:stone
 > setblock 12012 101 12328 minecraft:chest[facing=north]
-> item replace entity @s hotbar.0 with sticky_it:sticky_note 16
+> item replace entity @s hotbar.0 with creativelabels:sticky_note 16
 do {"slot": 0}
 do {"look": {"from": "12004 102.6 12327", "at": "12003.2 102.8 12330"}}
 do {"use": "block"}
@@ -43,7 +43,7 @@ do {"held": true}
 do {"use": "block"}
 do {"held": true}
 shot five_notes
-> cdevtest be 12003 102 12330
+> cdevtest be 12003 102 12329
 do {"look": {"from": "12012 102.6 12326", "at": "12012.5 101.5 12328"}}
 > item replace entity @s hotbar.1 with minecraft:air
 do {"slot": 1}
@@ -73,14 +73,14 @@ look five notes, none overlapping; the sixth use left the held count at 11 (READ
 @code development/creativeLabels/src/main
 @from SN-23 SN-24 SN-28 SN-29 SN-30 SN-32 SN-34 SN-35 SN-54 SN-55
 do {"wait": "jei"}
-do {"tooltip_text": "sticky_it:sticky_note", "reject": "\\[Shift\\]"}
-do {"tooltip_text": "sticky_it:eraser", "reject": "\\[Shift\\]"}
+do {"tooltip_text": "creativelabels:sticky_note", "reject": "\\[Shift\\]"}
+do {"tooltip_text": "creativelabels:eraser", "reject": "\\[Shift\\]"}
 do {"tooltip_text": "creativelabels:label", "reject": "\\[Shift\\]"}
-do {"screen": "jei_uses:sticky_it:sticky_note"}
+do {"screen": "jei_uses:creativelabels:sticky_note"}
 shot note_uses
 do {"screen": "close"}
 > clear @s
-> item replace entity @s hotbar.0 with sticky_it:sticky_note 4
+> item replace entity @s hotbar.0 with creativelabels:sticky_note 4
 do {"slot": 0}
 do {"look": {"yaw": 0, "pitch": -80}}
 do {"use": "item"}
@@ -317,9 +317,9 @@ look CC-15 by the READ lines (paper in slot 0, result named "Capture"); glycerol
 @code development/creativeCommon/src/main
 @from TL-03 TL-04 TL-05 TL-06 TL-13 FX-11
 do {"wait": "jei"}
-do {"tooltip_text": "projectred_integration:nand_gate", "expect": "REMOVED ITEM"}
-do {"tooltip_text": "projectred_integration:nand_gate", "advanced": true}
-do {"jei_search": "nand gate", "expect": "n 0"}
+do {"tooltip_text": "gates:nand_gate", "expect": "REMOVED ITEM"}
+do {"tooltip_text": "gates:nand_gate", "advanced": true}
+do {"jei_search": "@gates nand", "expect": "n 0"}
 look the REMOVED ITEM line; the advanced READ lines list no `#` tag lines; the recipe id hover (TL-03) and the Create config screen edits (TL-05, TL-06) by hand: the config screen's text field is a nested widget (READ widgets once, then a type_into step can follow); TL-13 needs a client restart with the toml edit
 
 ## CQ-CDV-01 | Creative Devtools commands and scripts

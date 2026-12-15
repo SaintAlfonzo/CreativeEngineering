@@ -100,8 +100,8 @@ do {"tooltip_text": "minecraft:iron_chestplate", "expect": "With full set on"}
 count READ tooltip_text minecraft:iron_chestplate \d+: .*With full set on == 1
 do {"tooltip_text": "dragonloot:upgraded_dragon_chestplate", "expect": "With full set on"}
 count READ tooltip_text dragonloot:upgraded_dragon_chestplate \d+: .*With full set on == 1
-do {"tooltip_text": "create_deep_dark:echo_armor_chestplate", "expect": "Night Vision \\(infinite\\)", "reject": "Resistance|Strength"}
-do {"tooltip_text": "create_deep_dark:echo_armor_helmet", "expect": "Phantom Bane \\(infinite\\)"}
+do {"tooltip_text": "create_deep_dark:echo_armor_chestplate", "expect": "Night Vision.*\\(infinite\\)", "reject": "Resistance|Strength"}
+do {"tooltip_text": "create_deep_dark:echo_armor_helmet", "expect": "Phantom Bane.*\\(infinite\\)"}
 count READ tooltip_text create_deep_dark:echo_armor_chestplate \d+: .*With full set on == 1
 do {"tooltip_text": "creativeequipment:echo_pickaxe", "expect": "On hit, inflicts to target"}
 do {"tooltip_text": "creativeequipment:echo_pickaxe", "expect": "Weakness.*\\(5 sec\\.\\)"}
@@ -137,7 +137,7 @@ do {"press": "1"}
 do {"wait": 2}
 do {"slot_item": 32, "expect": "exposureextras:leather_camera_bag"}
 do {"hover": {"slot": 32}}
-do {"press": "key.swapOffhand"}
+do {"press": "f"}
 do {"wait": 2}
 do {"slot_item": 32, "expect": "exposureextras:leather_camera_bag"}
 do {"click_slot": 5, "shift": true}
@@ -159,7 +159,7 @@ do {"screen": "close"}
 do {"use": "item"}
 do {"wait": 10}
 do {"screen_info": true}
-do {"press": "key.swapOffhand"}
+do {"press": "f"}
 do {"press": "1"}
 do {"wait": 2}
 do {"screen": "close"}

@@ -151,14 +151,13 @@ do {"macro": "clean_shot_end"}
 ## CQ-NM-04 | lang fixes and mod names: broom, Lily of the Valley Bush, Acan Coral Fan, Ender Sconce; mod lines and the Mods screen (NM-12, NM-13)
 @group client
 @commands tooltips of `witchmobility:goldenwood_broom_item`, `floralench:lily_of_the_valley_bush`, a Create Deco item, `prettypipes:pipe`; an Acan coral fan and an Ender sconce placed on a stone wall (fan under water), a Farmer's Delight stove; WTHIT shots; the Mods screen from the pause menu
-@pass NM-12: tooltips "Goldenwood Broom" (no `item.witchmobility.` key) and "Lily of the Valley Bush"; NM-13: Create Deco tooltip has the mod line "Create: Deco", the pipe "Pretty Pipes"; LOOK WTHIT "Acan Coral Fan", "Ender Sconce", stove mod line "Farmer's Delight"; the Mods screen lists "Death Knell", "Target Dummy" and "Creative Engineering" (no "(Alfonzo)")
+@pass NM-12: tooltip "Lily of the Valley Bush" (Witch Mobility left the pack 2026-12-10, the broom check is dropped); NM-13: Create Deco tooltip has the mod line "Create: Deco", the pipe "Pretty Pipes"; LOOK WTHIT "Acan Coral Fan", "Ender Sconce", stove mod line "Farmer's Delight"; the Mods screen lists "Death Knell", "Target Dummy" and "Creative Engineering" (no "(Alfonzo)")
 @fails a raw key or old name: the lang override for that mod (kubejs/assets/<mod>/lang) missing; mod line wrong: the mods.toml display names of the pack's renamed jars or Mod Name Tooltip config
 @jars creativecommon
 @sources feature_writeup/names.md
 @from feature_writeup/names.md NM-12 NM-13
 @reviewed 2026-12-04
 do {"macro": "clean_shot"}
-do {"tooltip_text": "witchmobility:goldenwood_broom_item", "expect": "Goldenwood Broom", "reject": "item\\.witchmobility\\."}
 do {"tooltip_text": "floralench:lily_of_the_valley_bush", "expect": "Lily of the Valley Bush"}
 do {"tooltip_text": "createdeco:cast_iron_block", "expect": "Create: Deco"}
 do {"tooltip_text": "prettypipes:pipe", "expect": "Pretty Pipes"}

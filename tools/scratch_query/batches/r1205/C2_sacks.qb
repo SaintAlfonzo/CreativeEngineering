@@ -39,7 +39,7 @@ do {"click_slot": 10, "button": 1}
 do {"click_slot": 9, "button": 0}
 do {"wait": 5}
 do {"slot_item": 10, "expect": "minecraft:cobblestone x1\\b"}
-do {"slot_item": 9, "expect": "Count:63b,id:\"minecraft:cobblestone\"|id:\"minecraft:cobblestone\",Count:63b|cobblestone.{0,20}63"}
+do {"slot_item": 9, "expect": "Count:63b,[^}]*id:\"minecraft:cobblestone\""}
 do {"click_slot": 11, "button": 0}
 do {"click_slot": 9, "button": 1}
 do {"wait": 5}
@@ -48,7 +48,7 @@ do {"slot_item": 9, "expect": "minecraft:sand"}
 do {"click_slot": 13, "button": 0}
 do {"click_slot": 12, "button": 1}
 do {"wait": 5}
-do {"slot_item": 12, "expect": "supplementaries:sack", "reject": "gravel"}
+do {"slot_item": 13, "expect": "supplementaries:sack", "reject": "gravel"}
 do {"click_slot": 13, "button": 0}
 do {"slot_item": 13}
 shot inventory_after
@@ -68,7 +68,7 @@ look inventory_after: slot 10 one cobblestone; the wool sack unchanged (16 kinds
 > clear @s
 > gamemode creative
 > item replace entity @s inventory.0 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:cobblestone",Count:64b},{Slot:1b,id:"minecraft:dirt",Count:64b}]}} 1
-do {"screen": "inventory"}
+do {"press": "e"}
 do {"wait": 5}
 do {"assert_screen": "InventoryScreen"}
 do {"click_slot": 9, "button": 1}

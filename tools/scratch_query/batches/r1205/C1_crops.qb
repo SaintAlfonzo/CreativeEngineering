@@ -508,12 +508,12 @@ do {"macro": "clean_shot"}
 > item replace entity @s inventory.0 with minecraft:wheat 5
 > item replace entity @s inventory.1 with minecraft:carrot 3
 do {"slot": 0}
-do {"look": {"from": "12197.5 101 12200.5", "at": "12194.5 100.9 12200.5"}}
+do {"look": {"from": "12197.5 102.62 12200.5", "at": "12194.5 100.9 12200.5"}}
 do {"use": "block"}
 do {"wait": 10}
 > cdevtest state 12194 101 12200
 expect verb=state pos=12194,101,12200 state="farmingforblockheads:shipping_bin\[(?=.*facing=east)
-do {"look": {"from": "12197.5 101 12200.5", "at": "12194.5 101.5 12200.5"}}
+do {"look": {"from": "12197.5 102.62 12200.5", "at": "12194.5 101.5 12200.5"}}
 do {"use": "block"}
 do {"wait": 10}
 do {"assert_screen": "ShippingBinScreen"}
@@ -657,9 +657,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @code development/creativeCommon/src/main
 @from VS-01 VS-03 VS-04 VS-05 VS-10
 do {"macro": "clean_shot"}
+> forceload add 12064 12192 12079 12207
 do {"look": {"from": "12068 104 12196", "at": "12068 103 12200"}}
 do {"wait": "chunks"}
-> forceload add 12064 12192 12079 12207
 > fill 12064 100 12192 12079 100 12207 minecraft:stone
 > fill 12064 101 12192 12079 110 12207 minecraft:air
 > fill 12066 101 12201 12072 108 12201 minecraft:stone
@@ -668,10 +668,10 @@ do {"wait": "chunks"}
 > setblock 12068 108 12200 minecraft:netherrack
 > item replace entity @s hotbar.0 with minecraft:shears
 do {"slot": 0}
-do {"look": {"from": "12068 104 12197", "at": "12068 106.5 12200"}}
+do {"look": {"from": "12068 104 12197", "at": "12068 106.9 12200"}}
 do {"use": "block"}
 > cdevtest state 12068 106 12200
-do {"look": {"from": "12068 104 12197", "at": "12068 106.5 12200"}}
+do {"look": {"from": "12068 104 12197", "at": "12068 106.9 12200"}}
 shot weeping_tip_sheared
 > cdevtest randomtick 12068 104 12200 12068 108 12200 200
 > cdevtest state 12068 106 12200

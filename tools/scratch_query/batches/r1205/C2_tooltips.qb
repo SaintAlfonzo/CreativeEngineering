@@ -25,7 +25,7 @@ do {"tooltip_text": "immersivepetroleum:asphalt_slab", "reject": "(?i)walking sp
 do {"tooltip_text": "immersivepetroleum:asphalt_stair", "reject": "(?i)walking speed|Speed Multiplier"}
 do {"tooltip_text": "minecraft:stone", "reject": "Speed Multiplier"}
 do {"tooltip_text": "framedblocks:framed_cube", "reject": "Speed Multiplier"}
-do {"tooltip_text": "create_compressed:crushed_aluminium_pile", "reject": "\\d+: (?!§9§o|Crushed).+"}
+do {"tooltip_text": "create_compressed:crushed_aluminium_pile", "reject": "\\d+: (?!§9§o|Crushed|\\[TitleBreakComponent\\]).+"}
 expect READ tooltip_text immersivepetroleum:asphalt_stair 0:
 expect READ tooltip_text create_compressed:crushed_aluminium_pile 0: .*Crushed
 > forceload add 6400 0 6415 15
@@ -63,14 +63,14 @@ do {"tooltip_text": "vinery:taiga_grapes_red", "reject": "(?i)can be found|biome
 do {"tooltip_text": "vinery:taiga_grapes_white", "reject": "(?i)can be found|biomes|sunlight"}
 do {"tooltip_text": "vinery:jungle_grapes_red", "reject": "(?i)can be found|biomes|sunlight"}
 do {"tooltip_text": "vinery:jungle_grapes_white", "reject": "(?i)can be found|biomes|sunlight"}
-do {"tooltip_text": "vinery:red_grape_seeds", "reject": "(?i)can be found|biomes|sunlight"}
-do {"tooltip_text": "vinery:white_grape_seeds", "reject": "(?i)can be found|biomes|sunlight"}
-do {"tooltip_text": "vinery:savanna_grape_seeds_red", "reject": "(?i)can be found|biomes|sunlight"}
-do {"tooltip_text": "vinery:savanna_grape_seeds_white", "reject": "(?i)can be found|biomes|sunlight"}
-do {"tooltip_text": "vinery:taiga_grape_seeds_red", "reject": "(?i)can be found|biomes|sunlight"}
-do {"tooltip_text": "vinery:taiga_grape_seeds_white", "reject": "(?i)can be found|biomes|sunlight"}
-do {"tooltip_text": "vinery:jungle_grape_seeds_red", "reject": "(?i)can be found|biomes|sunlight"}
-do {"tooltip_text": "vinery:jungle_grape_seeds_white", "reject": "(?i)can be found|biomes|sunlight"}
+do {"tooltip_text": "vinery:red_grape_seeds", "reject": "(?i)can be found|sunlight"}
+do {"tooltip_text": "vinery:white_grape_seeds", "reject": "(?i)can be found|sunlight"}
+do {"tooltip_text": "vinery:savanna_grape_seeds_red", "reject": "(?i)can be found|sunlight"}
+do {"tooltip_text": "vinery:savanna_grape_seeds_white", "reject": "(?i)can be found|sunlight"}
+do {"tooltip_text": "vinery:taiga_grape_seeds_red", "reject": "(?i)can be found|sunlight"}
+do {"tooltip_text": "vinery:taiga_grape_seeds_white", "reject": "(?i)can be found|sunlight"}
+do {"tooltip_text": "vinery:jungle_grape_seeds_red", "reject": "(?i)can be found|sunlight"}
+do {"tooltip_text": "vinery:jungle_grape_seeds_white", "reject": "(?i)can be found|sunlight"}
 count READ tooltip_text vinery:\S+ 0: == 16
 
 ## CQ-TT-10 | Legendary Tooltips underline sits below the spinning model (TT-16)

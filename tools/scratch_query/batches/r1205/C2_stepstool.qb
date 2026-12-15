@@ -64,18 +64,18 @@ do {"macro": "clean_shot_end"}
 do [{"fly": false}, {"wait": 20}]
 > gamemode survival
 > curios replace feet 0 @s with creativeequipment:red_stepstool
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 do {"walk": 12, "keys": "sprint jump", "after": 20}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 reject READ move \d+ pos \S+ 102\.[1-9]
 do {"wait": 20}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 shot first_person
-do {"press": "key.togglePerspective"}
+do {"press": "v", "shift": true}
 do {"wait": 5}
 shot third_person
-do {"press": "key.togglePerspective"}
-do {"press": "key.togglePerspective"}
+do {"press": "v", "shift": true}
+do {"press": "v", "shift": true}
 > execute in minecraft:the_nether run forceload add 0 0 15 15
 > execute in minecraft:the_nether run fill 2 119 2 10 119 10 minecraft:stone
 > execute in minecraft:the_nether run fill 2 120 2 10 123 10 minecraft:air
@@ -85,12 +85,12 @@ do {"player_pos": true, "expect": "ground true dim minecraft:the_nether"}
 > execute in minecraft:overworld run tp @s 5100 101 5040 0 0
 do {"wait": "chunks"}
 do {"wait": 20}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? .*ground true dim minecraft:overworld"}
-do {"press": "key.togglePerspective"}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? .*ground true dim minecraft:overworld"}
+do {"press": "v", "shift": true}
 do {"wait": 5}
 shot after_dimension
-do {"press": "key.togglePerspective"}
-do {"press": "key.togglePerspective"}
+do {"press": "v", "shift": true}
+do {"press": "v", "shift": true}
 look first_person and third_person: the red stool drawn under the feet; after_dimension: standing on the floor, no stool drawn
 > gamemode creative
 > curios replace feet 0 @s with minecraft:air

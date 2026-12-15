@@ -942,3 +942,20 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   cwd the instance root) as game JVMs, and `drive start` refused. It skips `java X.java` launches now.
 - (r1212L) `scratch_timer.py start RUN` right after a refused `drive start` arms a timer for a drive that never ran;
   it reports TIMER-DEAD later. Start the timer after `drive status` shows the driver alive.
+
+## Long client lists (r1215)
+
+- Each `/reload` in a single-player client keeps about 430 MB of heap (performance-and-server #48), so a 6 GB capture client dies after three to
+  five, mostly with full GCs back to back and no crash report. Run long lists with `tools/scratch_query/client_chunks.py LIST RESDIR --chunk N -- SERVE
+  ARGS`: a fresh client every N batches, one retry of a batch after a client death.
+- Driver READ values carry no name in front (`player_pos`, `held`, `effects`, `slot_item N`, `target`): an `expect` that starts with the
+  verb name never matches.
+- `press` lowercases names, so mixed-case mappings (`key.togglePerspective`) never match. The pack's camera key is Shift+V
+  (`{"press": "v", "shift": true}`), offhand swap `f`, Curios `g`.
+- `look.from` y is the eye: floor top + 1.62. A survival player killed by `/kill` is downed for 30 s by NumaRevive: go creative first. Close any
+  screen at the start of a row. `hover anchor gui` needs a container screen. One `wait` or `reload` ends at about 600 ticks.
+- Read the launch notes in a batch's header and its TODO row before adding it to the shared client list: own-launch rows gave void
+  verdicts, and a pinned row was run without the owner's word.
+- `--drop` aborts a launch when its glob matches nothing, also when an earlier `--drop` already took the jar.
+- `qrun.py judge` writes to the folder it is given: with reruns in their own folder, judge the rerun's folder, or the newest verdict stays LOOK.
+- `shot_sheet.py --since "YYYY-MM-DD HH:MM"` keeps shots of earlier runs of the same row out of the sheets.

@@ -20,10 +20,10 @@
 @fails effect/Shocked client input mixins (Creative Common)
 @from ELB-01
 do {"cmd": "gamemode survival"}
-do {"cmd": "effect clear @s"}
+> effect clear @s
 do {"cmd": "time set noon"}
 do {"cmd": "fill -3 99 -3 3 99 60 minecraft:stone"}
-do {"cmd": "fill -3 100 -3 3 103 60 minecraft:air"}
+> fill -3 100 -3 3 103 60 minecraft:air
 do {"look": {"from": [0, 101.62, 0], "yaw": 0, "pitch": 0}}
 do {"fly": false}
 do {"wait": 20}

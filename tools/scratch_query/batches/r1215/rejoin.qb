@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1215 (2026-12-15): Curios state across a world reload. CQ-CMP-56a dresses the player; stop the client, copy
+# GAME/saves/<world> and serve the copy (`serve --world-src COPY --world NAME --config
+# config/creativeequipment-common.toml:curios:compass=false`), then run CQ-CMP-56b and CQ-CS-19 on it.
+# Curios menu indices: see curios.qb; without the compass slot and with a sash the last slot is 66 (charm).
+
+@@section 1
+@@title r1215 curios across a world reload ([plan_curios_inventory.md](../../../../feature_writeup/plan_curios_inventory.md))
+@@family client/load/gear
+@@feature curios_slots creative_compat
+@@phase client
+@@date 2026-12-15
+@@reviewed 2026-12-15
+@@jars creativeequipment creativecompat
+@@sources feature_writeup/curios_slots.md feature_writeup/creative_compat.md
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat
+
+## CQ-CMP-56a | Dress the player before the world reload (setup)
+@group client, own launch
+@client true
+@commands Customizable Elytra in the back slot, sash, quiver, spyglass, five charms, compass
+@pass the slots hold them
+@fails setup only
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> curios clear @s
+> curios replace belt 0 @s with botania:travel_belt
+do {"wait": 20}
+> curios replace back 0 @s with customizableelytra:customizable_elytra
+> curios replace quiver 0 @s with supplementaries:quiver
+> curios replace spyglass 0 @s with minecraft:spyglass
+> curios replace compass 0 @s with minecraft:compass
+> curios replace charm 3 @s with botania:goddess_charm
+> curios replace charm 4 @s with botania:monocle
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}]
+do [{"slot_item": 50, "expect": "customizable_elytra"}, {"slot_item": 59, "expect": "quiver"}, {"slot_item": 60, "expect": "spyglass"}, {"slot_item": 65, "expect": "goddess_charm"}, {"slot_item": 66, "expect": "monocle"}, {"slot_item": 67, "expect": "minecraft:compass"}]
+do {"screen": "close"}
+
+## CQ-CMP-56b | Elytra, sash, quiver, spyglass and extra charms are still worn after the reload
+@group client, own launch
+@client true
+@commands the served copy of the world of CQ-CMP-56a
+@pass slots 50, 58, 59, 60, 65, 66 hold the same items; none of them in the inventory
+@fails mixin/CustomizableElytraCanEquipMixin, compat/PackSlots login check
+do [{"screen": "close"}, {"wait": 5}, {"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}]
+do [{"slot_item": 50, "expect": "customizable_elytra"}, {"slot_item": 58, "expect": "travel_belt"}, {"slot_item": 59, "expect": "quiver"}, {"slot_item": 60, "expect": "spyglass"}, {"slot_item": 65, "expect": "goddess_charm"}, {"slot_item": 66, "expect": "monocle"}]
+shot after_reload
+do {"cmd": "execute unless entity @s[nbt={Inventory:[{id:\"customizableelytra:customizable_elytra\"}]}] unless entity @s[nbt={Inventory:[{id:\"supplementaries:quiver\"}]}] unless entity @s[nbt={Inventory:[{id:\"minecraft:spyglass\"}]}]"}
+do {"screen": "close"}
+
+## CQ-CS-19 | compass = false: no Compass slot, no HUD, the compass is back in the inventory
+@group client, own launch
+@client true
+@commands the served copy of the world of CQ-CMP-56a with `[curios] compass = false`
+@pass no slot 67; a compass in the inventory; LOOK: no compass beside the hotbar
+@fails mixin/CuriosSlotTypesMixin, mixin/CuriosLoadMixin, CEQConfig
+do {"cmd": "execute if entity @s[nbt={Inventory:[{id:\"minecraft:compass\"}]}]"}
+shot no_hud
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"slot_item": 66}]
+shot no_slot
+do {"screen": "close"}

@@ -30,7 +30,7 @@ do {"macro": "clean_shot"}
 > item replace entity @s inventory.3 with exposure:photograph
 > item replace entity @s inventory.4 with minecraft:stick
 > item replace entity @s inventory.5 with exposureextras:iron_camera_bag
-do {"look": {"from": "13604 101 13604", "yaw": 0, "pitch": 30}}
+do {"look": {"from": "13604 102.62 13604", "yaw": 0, "pitch": 30}}
 do {"slot": 0}
 do {"use": "item"}
 do {"wait": 10}

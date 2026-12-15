@@ -92,7 +92,7 @@ shot jei_hicap_color
 do {"screen": "jei_recipes:exposure_expanded:sobel_filter"}
 shot jei_sobel_filter
 do {"screen": "close"}
-do {"jei_search": "@exposure_expanded", "expect": "n [1-9]"}
+do {"jei_search": "hicap", "expect": "n [1-9]"}
 look EX-23: jei_lightroom_uses shows Photograph Printing with the Lightroom catalyst; jei_stacked shows Photograph Stacking; jei_dev_color and jei_dev_bw list the developing recipes with Create pages (count the Create ones: 8 in all with the Expanded films, EX-48); jei_hicap_color and jei_sobel_filter have crafting recipes
 do {"macro": "clean_shot_end"}
 
@@ -105,12 +105,12 @@ do {"macro": "clean_shot_end"}
 do {"macro": "clean_shot"}
 do {"tooltip_text": "exposure_expanded:hicap_color_film"}
 do {"tooltip_text": "exposure_expanded:hicap_black_and_white_film"}
-do {"tooltip_text": "exposure_expanded:sobel_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
-do {"tooltip_text": "exposure_expanded:pencil_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
-do {"tooltip_text": "exposure_expanded:bits_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
-do {"tooltip_text": "exposure_expanded:blur_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
-do {"tooltip_text": "exposure_expanded:flip_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
-do {"tooltip_text": "exposure_expanded:ntsc_filter", "shift": true, "expect": "^tooltip_text \\S+ 1: "}
+do {"tooltip_text": "exposure_expanded:sobel_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:pencil_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:bits_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:blur_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:flip_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:ntsc_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
 do {"tooltip_text": "exposure_expanded:art_filter", "shift": true}
 do {"tooltip_text": "exposure_expanded:wobble_filter", "shift": true}
 do {"tooltip": "exposure_expanded:sobel_filter", "shift": true}
@@ -155,14 +155,14 @@ do {"macro": "clean_shot"}
 do {"slot": 0}
 do {"look": {"from": "22420 103.5 22006", "at": "22420 103 22010"}}
 do {"wait": "chunks"}
-do {"target": true, "expect": "target block minecraft:stone at 22420 103 22010"}
+do {"target": true, "expect": "block minecraft:stone at 22420 103 22010"}
 do {"use": "block"}
 do {"wait": 10}
 > execute if entity @e[type=exposure:glass_photograph_frame,x=22420.5,y=103.5,z=22009.5,distance=..2,nbt={Size:2b}] run say EX15 open wall frame is 3x3
 expect EX15 open wall frame is 3x3
 # a loot-table aged photograph (exposure:chests/shipwreck_map entry 1): a real image without taking a shot
 > item replace entity @s weapon.mainhand with exposure:aged_photograph{"exposure:photograph_frame":{identifier:{texture:"exposure:textures/exposure/shipwreck/ship_dock_1.png"}}}
-do {"target": true, "expect": "target entity exposure:glass_photograph_frame"}
+do {"target": true, "expect": "entity exposure:glass_photograph_frame"}
 do {"walk": 1, "keys": "use", "after": 5}
 > execute if entity @e[type=exposure:glass_photograph_frame,x=22420.5,y=103.5,z=22009.5,distance=..2,nbt={Item:{id:"exposure:aged_photograph"}}] run say EX15 photo in glass frame
 expect EX15 photo in glass frame
@@ -179,7 +179,7 @@ shot glass_frame_glow_night
 # 1x1 in the niche
 > item replace entity @s weapon.mainhand with exposure:glass_photograph_frame
 do {"look": {"from": "22427 103.5 22006", "at": "22427 103 22010"}}
-do {"target": true, "expect": "target block minecraft:stone at 22427 103 22010"}
+do {"target": true, "expect": "block minecraft:stone at 22427 103 22010"}
 do {"use": "block"}
 do {"wait": 10}
 > execute if entity @e[type=exposure:glass_photograph_frame,x=22427.5,y=103.5,z=22009.5,distance=..1,nbt={Size:0b}] run say EX15 niche frame is 1x1
@@ -223,7 +223,7 @@ do {"click_slot": 37}
 do {"click_slot": 36, "button": 1}
 do {"wait": 5}
 do {"slot_item": 36}
-do {"slot_item": 37, "expect": "slot_item 37 empty"}
+do {"slot_item": 37, "expect": "empty"}
 do {"screen": "close"}
 > gamemode creative
 do {"slot": 2}
@@ -234,8 +234,8 @@ do {"wait": 10}
 > execute if entity @e[type=exposure:camera_stand,x=22455.5,y=101,z=22008.5,distance=..1.5] run say EX18 stand placed
 expect EX18 stand placed
 do {"slot": 0}
-do {"look": {"from": "22455 102.5 22006", "at": "22455 101 22008"}}
-do {"target": true, "expect": "target entity exposure:camera_stand"}
+do {"look": {"from": "22455 102.62 22006", "at": "22455 101 22008"}}
+do {"target": true, "expect": "entity exposure:camera_stand"}
 do {"walk": 1, "keys": "use", "after": 5}
 > execute if entity @e[type=exposure:camera_stand,x=22455.5,y=101,z=22008.5,distance=..1.5,nbt={Camera:{id:"exposure:camera"}}] run say EX18 camera on stand
 expect EX18 camera on stand
@@ -317,28 +317,30 @@ do {"tooltip_text": "held"}
 # case 1: death and respawn with the viewfinder up
 do {"use": "item"}
 do {"wait": 10}
+> gamemode creative
 > kill @s
 do {"wait": 40}
 do {"click_widget": "Respawn"}
 do {"wait": 40}
+> gamemode survival
 > tp @s 22487 101 22005 0 0
 do {"wait": 10}
-do {"held": true, "expect": "held main exposure:camera"}
+do {"held": true, "expect": "main exposure:camera"}
 do {"screen": "inventory"}
 do {"wait": 5}
 do {"click_slot": 38}
 do {"click_slot": 9}
-do {"slot_item": 9, "expect": "slot_item 9 minecraft:cobblestone x16"}
+do {"slot_item": 9, "expect": "minecraft:cobblestone x16"}
 do {"click_slot": 9}
 do {"click_slot": 38}
 do {"screen": "close"}
 do {"look": {"from": "22487 102.62 22005", "at": "22487 101 22008"}}
-do {"target": true, "expect": "target block minecraft:chest"}
+do {"target": true, "expect": "block minecraft:chest"}
 do {"use": "block"}
 do {"wait": 5}
 do {"click_slot": 0}
 do {"click_slot": 1}
-do {"slot_item": 1, "expect": "slot_item 1 minecraft:apple x8"}
+do {"slot_item": 1, "expect": "minecraft:apple x8"}
 do {"click_slot": 1}
 do {"click_slot": 0}
 do {"screen": "close"}
@@ -355,18 +357,18 @@ do {"screen": "inventory"}
 do {"wait": 5}
 do {"click_slot": 38}
 do {"click_slot": 10}
-do {"slot_item": 10, "expect": "slot_item 10 minecraft:cobblestone x16"}
+do {"slot_item": 10, "expect": "minecraft:cobblestone x16"}
 do {"click_slot": 10}
 do {"click_slot": 38}
 do {"screen": "close"}
 > execute in minecraft:the_nether run setblock 22487 131 22009 minecraft:chest{Items:[{Slot:0b,id:"minecraft:apple",Count:8b}]}
 do {"look": {"from": "22487 132.62 22007", "at": "22487 131 22009"}}
-do {"target": true, "expect": "target block minecraft:chest"}
+do {"target": true, "expect": "block minecraft:chest"}
 do {"use": "block"}
 do {"wait": 5}
 do {"click_slot": 0}
 do {"click_slot": 1}
-do {"slot_item": 1, "expect": "slot_item 1 minecraft:apple x8"}
+do {"slot_item": 1, "expect": "minecraft:apple x8"}
 do {"screen": "close"}
 > execute in minecraft:the_nether run fill 22484 130 22004 22490 132 22010 minecraft:air
 > execute in minecraft:the_nether run forceload remove 22480 22000 22495 22015
@@ -381,7 +383,7 @@ do {"wait": 10}
 do {"screen_info": true}
 do {"click_slot": 38}
 do {"click_slot": 11}
-do {"slot_item": 11, "expect": "slot_item 11 minecraft:cobblestone x16"}
+do {"slot_item": 11, "expect": "minecraft:cobblestone x16"}
 do {"screen": "close"}
 do {"tooltip_text": "held"}
 look EX-25: every click moved its items (the slot_item expects held); the four camera tooltip_text READ blocks are the same (no frame exposed, no shot taken); relog is a hand check
@@ -419,7 +421,7 @@ do {"wait": 5}
 do {"click_slot": 37}
 do {"click_slot": 36, "button": 1}
 do {"wait": 5}
-do {"slot_item": 37, "expect": "slot_item 37 empty"}
+do {"slot_item": 37, "expect": "empty"}
 do {"screen": "close"}
 do {"slot": 0}
 do {"tooltip_text": "held", "expect": "Slides: \\S*12/12"}
@@ -428,7 +430,7 @@ do {"use": "item"}
 do {"wait": 10}
 do {"use": "item"}
 do {"wait": 80}
-do {"slot_item": 1, "expect": "slot_item 1 exposure:photograph x1"}
+do {"slot_item": 1, "expect": "exposure:photograph x1"}
 do {"tooltip_text": "held", "expect": "Slides: \\S*11/12"}
 shot first_print
 # EX-31: a photo in slot 1 -> the next print makes a stack there
@@ -436,14 +438,14 @@ do {"use": "item"}
 do {"wait": 10}
 do {"use": "item"}
 do {"wait": 80}
-do {"slot_item": 1, "expect": "slot_item 1 exposure:stacked_photographs"}
+do {"slot_item": 1, "expect": "exposure:stacked_photographs"}
 # a stack in slot 1 -> the next print goes on top of it
 do {"use": "item"}
 do {"wait": 10}
 do {"use": "item"}
 do {"wait": 80}
-do {"slot_item": 1, "expect": "slot_item 1 exposure:stacked_photographs"}
-do {"slot_item": 2, "expect": "slot_item 2 empty"}
+do {"slot_item": 1, "expect": "exposure:stacked_photographs"}
+do {"slot_item": 2, "expect": "empty"}
 do {"tooltip_text": {"slot": 1}}
 # full inventory -> the print drops
 > clear @s exposure:stacked_photographs

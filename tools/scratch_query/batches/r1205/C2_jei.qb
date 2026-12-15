@@ -21,15 +21,15 @@
 @reviewed 2026-12-04
 @from JC-06 JC-20 JC-21
 do {"wait": "jei"}
-expect \[jei cycle\] \d+ crafting pages, \d+ variants
-expect \[jei cycle\] hid \d+ AE2 facades
-expect \[jei cycle\] built in \d{1,3}\d? ms
-reject \[jei cycle\] no candidate grid matched, so no page for: (?!immersiveengineering:revolver_cycle$).*
-expect \[jei\] Tipped Arrows: \d+ page\(s\); Potion Buckets: \d+ page\(s\); moved \d+ recipe\(s\)
-expect \[jei\] Canning: \d+ recipe\(s\); Using Cans: \d+ recipe\(s\)
-expect \[jei\] hid \d+ tipped arrow / potion bucket recipe\(s\)
-expect \[jei\] hid \d+ can craft\(s\)
-reject couldn't build|\[jei cycle\] .* failed
+bootexpect \[jei cycle\] \d+ crafting pages, \d+ variants
+bootexpect \[jei cycle\] hid \d+ AE2 facades
+bootexpect \[jei cycle\] built in \d{1,3}\d? ms
+bootreject \[jei cycle\] no candidate grid matched, so no page for: (?!immersiveengineering:revolver_cycle$).*
+bootexpect \[jei\] Tipped Arrows: \d+ page\(s\); Potion Buckets: \d+ page\(s\); moved \d+ recipe\(s\)
+bootexpect \[jei\] Canning: \d+ recipe\(s\); Using Cans: \d+ recipe\(s\)
+bootexpect \[jei\] hid \d+ tipped arrow / potion bucket recipe\(s\)
+bootexpect \[jei\] hid \d+ can craft\(s\)
+bootreject couldn't build|\[jei cycle\] .* failed
 shell grep -E "\[jei cycle\] built in|\[jei\] Tipped Arrows" logs/latest.log | tail -2 | cut -c1-200
 look build time under 2000 ms; tipped arrow pages about 119, potion bucket pages about 357
 

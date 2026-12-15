@@ -166,7 +166,7 @@ do {"macro": "clean_shot"}
 > clear @s
 > item replace entity @s hotbar.0 with minecraft:spruce_slab 7
 > item replace entity @s hotbar.1 with minecraft:oak_planks 2
-do {"look": {"from": "12100.5 101 12390.5", "at": "12100.5 101.5 12392.5"}}
+do {"look": {"from": "12100.5 102.62 12390.5", "at": "12100.5 101.5 12392.5"}}
 do {"fly": false}
 do {"wait": 5}
 do {"use": "block"}
@@ -499,7 +499,7 @@ do {"macro": "clean_shot"}
 do {"wait": 20}
 do {"slot_item": 0}
 > setblock 12132 101 12392 minecraft:chest{Items:[{Slot:0b,id:"cozys-improved-cats:ancient_cod",Count:5b}]}
-do {"look": {"from": "12132.5 101 12390.5", "at": "12132.5 101.5 12392.5"}}
+do {"look": {"from": "12132.5 102.62 12390.5", "at": "12132.5 101.5 12392.5"}}
 do {"use": "block"}
 do {"wait": 10}
 do {"slot_item": 0, "expect": "minecraft:cod x5"}

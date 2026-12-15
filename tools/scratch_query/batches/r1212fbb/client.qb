@@ -62,7 +62,7 @@ do {"cmd": "setblock 50 100 3 frostbittenbackport:snow_bricks"}
 do {"cmd": "setblock 51 100 3 frostbittenbackport:packed_ice_bricks"}
 do {"cmd": "setblock 52 100 3 frostbittenbackport:chiseled_packed_ice"}
 do {"cmd": "setblock 53 100 3 frostbittenbackport:ice_crystal[facing=up]"}
-do {"look": {"from": "48.5 100 -1.5", "yaw": 0, "pitch": 10}}
+do {"look": {"from": "48.5 101.62 -1.5", "yaw": 0, "pitch": 10}}
 do {"fly": true}
 do {"wait": 40}
 do {"target": true}
@@ -101,7 +101,7 @@ do {"macro": "clean_shot"}
 do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
 do {"cmd": "fill 40 100 -3 50 104 10 minecraft:air", "allow_fail": true}
 do {"cmd": "summon frostbittenbackport:frostbitten 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c34\"]}"}
-do {"look": {"from": "45.5 100 0", "yaw": 0, "pitch": 10}}
+do {"look": {"from": "45.5 101.62 0", "yaw": 0, "pitch": 10}}
 do {"fly": true}
 do {"wait": 40}
 shot assets_cache_reuse
@@ -123,7 +123,7 @@ do {"wait": 100}
 do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
 do {"cmd": "fill 40 100 -3 50 104 10 minecraft:air", "allow_fail": true}
 do {"cmd": "summon frostbittenbackport:frostbitten 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c35\"]}"}
-do {"look": {"from": "45.5 100 0", "yaw": 0, "pitch": 10}}
+do {"look": {"from": "45.5 101.62 0", "yaw": 0, "pitch": 10}}
 do {"fly": true}
 do {"wait": 40}
 do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
@@ -159,7 +159,7 @@ bootreject \[CHAT\].*frostbittenbackport_assets
 do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
 do {"cmd": "fill 40 100 -3 50 104 10 minecraft:air", "allow_fail": true}
 do {"cmd": "summon frostbittenbackport:parched 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c36\"]}"}
-do {"look": {"from": "45.5 100 0", "yaw": 0, "pitch": 10}}
+do {"look": {"from": "45.5 101.62 0", "yaw": 0, "pitch": 10}}
 do {"fly": true}
 do {"wait": 40}
 shot assets_local_jar
@@ -179,7 +179,7 @@ do {"cmd": "gamemode survival", "allow_fail": true}
 do {"cmd": "time set 18000", "allow_fail": true}
 do {"cmd": "fill 40 99 -3 52 99 10 minecraft:stone", "allow_fail": true}
 do {"cmd": "fill 40 100 -3 52 104 10 minecraft:air", "allow_fail": true}
-do {"look": {"from": "46.5 100 0", "yaw": 0, "pitch": 10}}
+do {"look": {"from": "46.5 101.62 0", "yaw": 0, "pitch": 10}}
 do {"fly": false}
 do {"cmd": "summon frostbittenbackport:frostbitten 44.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c37\"]}"}
 do {"cmd": "summon frostbittenbackport:frostbitten 46.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,IsBaby:1b,Rotation:[180f,0f],Tags:[\"c37\"]}"}
@@ -187,10 +187,10 @@ do {"cmd": "summon frostbittenbackport:parched 48.5 100 3.5 {NoAI:1b,Persistence
 do {"wait": 20}
 do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
 shot mobs_front
-do {"look": {"from": "46.5 100 6.5", "yaw": 180, "pitch": 10}}
+do {"look": {"from": "46.5 101.62 6.5", "yaw": 180, "pitch": 10}}
 do {"wait": 10}
 shot mobs_back
-do {"look": {"from": "46.5 100 2", "yaw": 0, "pitch": 35}}
+do {"look": {"from": "46.5 101.62 2", "yaw": 0, "pitch": 35}}
 do {"wait": 10}
 shot baby_close
 do {"tooltip_text": "frostbittenbackport:frostbitten_spawn_egg", "expect": "Frostbitten Spawn Egg"}
@@ -244,17 +244,17 @@ do {"cmd": "setblock 77 103 2 frostbittenbackport:icicle[vertical_direction=down
 do {"cmd": "setblock 77 102 2 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]"}
 do {"cmd": "setblock 77 101 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
 do {"cmd": "setblock 79 100 2 frostbittenbackport:icicle[vertical_direction=up,thickness=tip]"}
-do {"look": {"from": "65.5 100 -1.5", "yaw": 0, "pitch": 15}}
+do {"look": {"from": "65.5 101.62 -1.5", "yaw": 0, "pitch": 15}}
 do {"fly": true}
 do {"wait": 10}
 shot blocks_row
-do {"look": {"from": "75.5 101 -2", "yaw": 0, "pitch": 20}}
+do {"look": {"from": "75.5 101.62 -2", "yaw": 0, "pitch": 20}}
 do {"wait": 10}
 shot ice_row
 do {"cmd": "fill 60 100 -3 80 106 3 minecraft:air", "allow_fail": true}
 do {"cmd": "fill 60 99 -3 80 99 3 minecraft:stone", "allow_fail": true}
 do {"cmd": "gamemode survival", "allow_fail": true}
-do {"look": {"from": "65.5 100 0", "yaw": 0, "pitch": 0}}
+do {"look": {"from": "65.5 101.62 0", "yaw": 0, "pitch": 0}}
 do {"fly": false}
 do {"cmd": "effect give @s frostbittenbackport:freezing 30 0", "allow_fail": true}
 do {"wait": 10}

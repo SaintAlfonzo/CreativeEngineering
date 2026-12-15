@@ -450,7 +450,7 @@ sleep 2
 expect name=c25 effects=\S*creativeelements:cold:0:
 > gamemode creative c25
 > effect give c25 creativeelements:cold 600 0
-sleep 3
+sleep 11
 > cdevtest player c25
 count name=c25 effects=\S*creativeelements:cold:0: == 1
 > kill @e[tag=c25]

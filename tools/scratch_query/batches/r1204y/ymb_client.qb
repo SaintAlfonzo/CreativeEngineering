@@ -128,6 +128,7 @@ do {"use": "block"}
 do {"click_widget": "Mode:Incremental"}
 do {"click_widget": "Mode:Fine Tune"}
 do {"click_widget": "Mode:Input"}
+do {"widgets": true}
 do {"type_into": {"class": "EditBox", "n": 11}, "text": "#FF0000", "clear": true}
 do {"click": {"x": 630, "y": 200}}
 do {"wait": 10}

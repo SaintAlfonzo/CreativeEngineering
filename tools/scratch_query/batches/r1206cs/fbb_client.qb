@@ -177,20 +177,20 @@ do {"cmd": "setblock 84 105 2 frostbittenbackport:icicle[vertical_direction=down
 do {"cmd": "setblock 84 104 2 frostbittenbackport:icicle[vertical_direction=down,thickness=middle]"}
 do {"cmd": "setblock 84 103 2 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]"}
 do {"cmd": "setblock 84 102 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
-do {"look": {"from": "78.5 101.62 -1.5", "at": "78 106 2"}}
+do {"look": {"from": "78.5 101.62 -1.5", "at": "78 106.5 2"}}
 do {"fly": true}
 do {"wait": 10}
 do {"target": true, "expect": "block frostbittenbackport:icicle"}
 shot wthit_thin_1
-do {"look": {"from": "80.5 101.62 -1.5", "at": "80 105 2"}}
+do {"look": {"from": "80.5 101.62 -1.5", "at": "80 105.5 2"}}
 do {"wait": 10}
 do {"target": true, "expect": "block frostbittenbackport:icicle"}
 shot wthit_thin_2
-do {"look": {"from": "82.5 101.62 -1.5", "at": "82 104 2"}}
+do {"look": {"from": "82.5 101.62 -1.5", "at": "82 104.5 2"}}
 do {"wait": 10}
 do {"target": true, "expect": "block frostbittenbackport:icicle"}
 shot wthit_thin_3
-do {"look": {"from": "84.5 101.62 -1.5", "at": "84 102 2"}}
+do {"look": {"from": "84.5 101.62 -1.5", "at": "84 102.5 2"}}
 do {"wait": 10}
 do {"target": true, "expect": "block frostbittenbackport:icicle"}
 shot wthit_thin_5

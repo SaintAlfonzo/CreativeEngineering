@@ -69,16 +69,16 @@ look the three "Potion of ..." searches each list a create:potion stack (first= 
 @sources feature_writeup/effects.md
 @code development/creativeCommon/src/main
 @from EF-18 EF-24 EF-26 EF-29 EF-33
-do {"tooltip_text": "farmersrespite:coffee", "expect": "Phantom Bane"}
+do {"tooltip_text": "rusticdelight:coffee", "expect": "Phantom Bane"}
 do {"tooltip_text": "vinery:clark_wine", "expect": "Jump Boost"}
 do {"tooltip_text": "vinery:clark_wine", "expect": "One Mid-Air Jump"}
-do {"tooltip_text": "alexsmobs:banana", "expect": "Climbing"}
-do {"tooltip_text": "alexsmobs:banana", "reject": "Agility"}
+do {"tooltip_text": "neapolitan:banana", "expect": "Climbing"}
+do {"tooltip_text": "neapolitan:banana", "reject": "Agility"}
 do {"tooltip_text": "fruitsdelight:chorus_jelly", "expect": "Teleport"}
 do {"tooltip_text": "immersive_weathering:pond_water", "expect": "Blindness"}
 do {"tooltip_text": "immersive_weathering:pond_water", "reject": "Blindness I"}
 do {"tooltip_text": "immersive_weathering:ice_sickle", "reject": "Fire Resistance I"}
-do {"tooltip_text": "minecraft:potion{Potion:\"minecraft:strong_swiftness\"}", "expect": "Speed II"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"minecraft:strong_swiftness\"}", "expect": "Speed II"}
 do {"tooltip_text": "vinery:jellie_wine", "expect": "Regeneration"}
 do {"tooltip_text": "vinery:jellie_wine", "expect": "Absorption"}
 do {"tooltip_text": "vinery:jellie_wine", "expect": "Resistance"}
@@ -290,20 +290,20 @@ look the calendar tooltip READ against the first `/ccaltime` reply; the wine too
 shell grep -E '^\s*(preset|monthsPerLevel|daysPerSubSeason|dayMinutes)\s*=' config/creativecalendar-common.toml
 # TI-28: fresh config is SINGLEPLAYER, monthsPerLevel 1; SERVER -> 3; 10 days -> CUSTOM; 8 -> SERVER
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time preset '"SERVER"'
-waitlog \[time\] monthsPerLevel 1 -> 3 40
+waitlog \[time\] wine\.monthsPerLevel 1 -> 3 40
 > wine time
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.seasons daysPerSubSeason 10
 waitlog \[time\] preset SERVER -> CUSTOM 40
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.seasons daysPerSubSeason 8
 waitlog \[time\] preset CUSTOM -> SERVER 40
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time preset '"SINGLEPLAYER"'
-waitlog \[time\] monthsPerLevel 3 -> 1 40
+waitlog \[time\] wine\.monthsPerLevel 3 -> 1 40
 # TI-03: dayMinutes 22.5 doubles the day speed at once
 > ccaltime
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 22.5
 waitlog \[time\] .*dayMinutes|\[time\] preset SINGLEPLAYER -> CUSTOM 40
 > ccaltime
-expect daySpeed.*0\.544
+expect speeds 0\.544 by day
 do {"look": {"yaw": 0, "pitch": -60}}
 shot ti03_sky_a
 do {"wait": 200}

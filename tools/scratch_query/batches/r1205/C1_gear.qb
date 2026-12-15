@@ -26,7 +26,7 @@ do {"tooltip_text": "nock_enough_arrows:split_arrow"}
 do {"tooltip_text": "nock_enough_arrows:drill_arrow"}
 do {"screen": "jei_recipes:nock_enough_arrows:explosive_arrow"}
 shot explosive_arrow_recipes
-do {"hover": {"anchor": "gui", "x": 30, "y": 36}}
+do {"hover": {"anchor": "center", "x": -58, "y": -30}}
 shot explosive_arrow_shaft_hover
 do {"screen": "close"}
 look split and drill each print one behavior line under the name; the explosive arrow page shows TNT, the shaft slot as a tag (hover names `forge:arrow_shaft/blazing`), fletching, output 4 on both the fletching table and blueprint pages
@@ -70,23 +70,22 @@ do {"screen": "close"}
 do {"macro": "clean_shot_end"}
 look the basket in the held, dropped, framed and placed shots (no backpack model, no upgrade or tank drawing); the be line keeps CESkin; with allowEquip false (default) the shift-click leaves the chest slot (slot_item 6) empty. Hand half: pick the placed one up (skin kept), the Curios back slot, and allowEquip = true (Equipment toml) then worn in third person
 
-## CQ-CS-08 | Curios slots: Hands, Face, Feet with icons and names; one slot line per item; Cob Pipe goes to Face; masks drawn
+## CQ-CS-08 | Curios slots: Hands, Eyes, Mouth, Feet with icons and names; one slot line per item; Cob Pipe goes to Mouth; masks drawn
 @family client/tooltips/gear
 @feature curios_slots
 @group client
 @commands open the Curios screen; tooltips of a stepstool, a hockey mask, the Falconry Glove and the Cob Pipe; `/curios list`; right-click the Cob Pipe with an empty Face slot; wear the hockey mask in Face, third person
-@pass CS-01 / CS-05 / CS-07: Hands, Face (helmet icon) and Feet (boots icon) slots named "Hands", "Face", "Feet", no raw `curios.identifier` key; only stepstools go in Feet; `/curios list` shows feet from the pack; CS-08: one gold "Slot: ..." line each (Feet; Face, Head; Hands; the pipe's slots), never two; CS-09: the Cob Pipe line reads Face, Head (no Mouth), right-click puts it in Face; CS-10: the hockey mask in Face drawn on the head in third person, hidden with the render button off; a Botania cosmetic mask and the Cob Pipe in Face drawn too
+@pass CS-01 / CS-05 / CS-07: Hands, Eyes and Mouth and Feet (boots icon) slots named "Hands", "Eyes", "Mouth", "Feet", no raw `curios.identifier` key; only stepstools go in Feet; `/curios list` shows feet from the pack; CS-08: one gold "Slot: ..." line each (Feet; Head, Eyes; Hands; the pipe's slots), never two; CS-09: the Cob Pipe line reads Head, Mouth, right-click puts it in Face; CS-10: the hockey mask in Face drawn on the head in third person, hidden with the render button off; a Botania cosmetic mask and the Cob Pipe in Face drawn too
 @fails CuriosSlots (slot registration, icons), `curios.identifier.*` lang; curiostags.js; the slot-line dedupe (TT-40)
 @sources feature_writeup/curios_slots.md
 @code development/creativeCommon/src/main kubejs/server_scripts/tags/curiostags.js
 @from CS-01 CS-05 CS-07 CS-08 CS-09 CS-10
 do {"macro": "clean_shot"}
 do {"tooltip_text": "creativeequipment:red_stepstool", "expect": "Feet"}
-do {"tooltip_text": "simplehats:hockeymask", "expect": "Face"}
+do {"tooltip_text": "simplehats:hockeymask", "expect": "Eyes"}
 do {"tooltip_text": "alexsmobs:falconry_glove", "expect": "Hands"}
-do {"tooltip_text": "creativedelight:cob_pipe", "expect": "Face, Head"}
-do {"tooltip_text": "creativedelight:cob_pipe", "reject": "Mouth"}
-do {"tooltip_text": "simplehats:hockeymask", "reject": "curios\\.identifier"}
+do {"tooltip_text": "creativedelight:cob_pipe", "expect": "Slot: .*Mouth"}
+do do {"tooltip_text": "simplehats:hockeymask", "reject": "curios\\.identifier"}
 > curios list @s
 > item replace entity @s hotbar.0 with creativedelight:cob_pipe
 do {"slot": 0}
@@ -297,7 +296,11 @@ do {"wait": "chunks"}
 > summon alexsmobs:seagull 12040 103 12066
 > gamemode survival
 do {"slot": 4}
-do {"wait": 2400}
+do {"wait": 480}
+do {"wait": 480}
+do {"wait": 480}
+do {"wait": 480}
+do {"wait": 480}
 > gamemode creative
 > clear @s solapplepie:lunchbox 0
 expect Found 2 matching item

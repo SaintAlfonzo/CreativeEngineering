@@ -30,42 +30,42 @@ sleep 2
 do [{"fly": false}, {"wait": 20}]
 > gamemode survival
 > curios replace feet 0 @s with creativeequipment:red_stepstool
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 do {"walk": 2, "keys": "sprint jump", "after": 30}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? .*ground true"}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? .*ground true"}
 do {"walk": 12, "keys": "sprint jump", "after": 10}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 do {"walk": 6, "keys": "forward", "after": 20}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 > tp @s 70455 101 8 0 0
 do {"wait": 10}
 do {"walk": 12, "keys": "sprint jump", "after": 10}
 do {"walk": 6, "keys": "left", "after": 20}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 > tp @s 70455 101 8 0 0
 do {"wait": 10}
 do {"walk": 12, "keys": "sprint jump", "after": 10}
 do {"walk": 6, "keys": "back", "after": 20}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 > tp @s 70455 101 8 0 0
 do {"wait": 10}
 do {"walk": 12, "keys": "sprint jump", "after": 10}
 do {"walk": 6, "keys": "right", "after": 20}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 > tp @s 70455 101 8 0 0
 do {"wait": 10}
 do {"walk": 12, "keys": "sprint jump", "after": 10}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 do {"sneak": 6}
 do {"wait": 20}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 do {"walk": 12, "keys": "sprint jump", "after": 10}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 do {"jump": 20}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 do {"walk": 12, "keys": "sprint jump", "after": 0}
 do {"walk": 40, "keys": "jump", "after": 0}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 look the READ move lines: after the fresh Jump no pos above 102.0 (a step off, not a jump arc); during the 40 held-Jump ticks y stays 102
 do {"wait": 20}
 > gamemode creative
@@ -91,25 +91,25 @@ do [{"fly": false}, {"wait": 20}]
 > gamemode survival
 > curios replace feet 0 @s with creativeequipment:red_stepstool
 do {"walk": 12, "keys": "forward sprint jump", "after": 30}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 > tp @s 70483 101 4 -90 0
 do {"wait": 10}
 do {"jump": 3}
 do {"walk": 12, "keys": "sprint jump", "after": 30}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 > tp @s 70483 101 12 -90 0
 do {"wait": 10}
 do {"walk": 12, "keys": "sneak sprint jump", "after": 30}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 > tp @s 70492 101 8 -90 0
 do {"wait": 10}
 do {"walk": 12, "keys": "sprint jump", "after": 30}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 > curios clear @s feet
 > tp @s 70486 101 8 -90 0
 do {"wait": 10}
 do {"walk": 12, "keys": "sprint jump", "after": 30}
-do {"player_pos": true, "expect": "player_pos \\S+ 101(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? "}
 look the READ move lines show jumps landing at 101 and no 20-tick rest at 102.0 in any case
 > gamemode creative
 > fill 70480 100 0 70495 106 15 minecraft:air
@@ -134,12 +134,12 @@ do [{"fly": false}, {"wait": 20}]
 > curios replace feet 0 @s with creativeequipment:red_stepstool
 do {"look": {"yaw": 0, "pitch": -90}}
 do {"wait": 5}
-do {"target": true, "expect": "target miss"}
+do {"target": true, "expect": "miss"}
 do {"walk": 12, "keys": "sprint jump", "after": 10}
-do {"player_pos": true, "expect": "player_pos \\S+ 102(\\.0+)? "}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? "}
 do {"look": {"yaw": 0, "pitch": -90}}
 do {"wait": 5}
-do {"target": true, "expect": "target block minecraft:stone at \\S+ 108 "}
+do {"target": true, "expect": "block minecraft:stone at \\S+ 108 "}
 > gamemode creative
 > curios clear @s feet
 > fill 70512 100 0 70527 110 15 minecraft:air
@@ -177,7 +177,7 @@ do {"jump": 20}
 > item replace entity @s weapon.mainhand with vinery:clark_wine 1
 do {"look": {"yaw": 0, "pitch": -90}}
 do {"eat": true}
-do {"effects": true, "expect": "effects vinery:double_jump"}
+do {"effects": true, "expect": "vinery:double_jump"}
 do {"wait": 10}
 do {"jump": 20}
 do {"wait": 10}
@@ -253,20 +253,20 @@ sleep 2
 do [{"fly": false}, {"wait": 20}]
 > gamemode survival
 do {"walk": 20, "keys": "forward", "after": 10}
-do {"player_pos": true, "expect": "player_pos 7061[3-9](\\.\\d+)? "}
+do {"player_pos": true, "expect": "7061[3-9](\\.\\d+)? "}
 > tp @s 70610.5 101 8.5 -90 0
 do {"wait": 10}
 > effect give @s creativecommon:shocked 30 0
 do {"wait": 10}
-do {"effects": true, "expect": "effects creativecommon:shocked amp 0"}
+do {"effects": true, "expect": "creativecommon:shocked amp 0"}
 do {"walk": 20, "keys": "forward", "after": 10}
-do {"player_pos": true, "expect": "player_pos 70610(\\.\\d+)? "}
+do {"player_pos": true, "expect": "70610(\\.\\d+)? "}
 > data get entity @s Pos
 expect has the following entity data: \[70610\.\d+d, 101\.0d, 8\.5d\]
 > effect clear @s
 do {"wait": 10}
 do {"walk": 20, "keys": "forward", "after": 10}
-do {"player_pos": true, "expect": "player_pos 7061[3-9](\\.\\d+)? "}
+do {"player_pos": true, "expect": "7061[3-9](\\.\\d+)? "}
 > gamemode creative
 do {"fly": true}
 > fill 70608 100 0 70623 106 15 minecraft:air

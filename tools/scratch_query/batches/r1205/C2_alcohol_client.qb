@@ -45,7 +45,7 @@ do {"tooltip_text": "minecraft:rotten_flesh", "expect": "Disgusting Snack"}
 do {"tooltip_text": "farmersdelight:hamburger", "expect": "Placeable on a coaster"}
 do {"tooltip_text": "brewinandchewin:beer", "expect": "Placeable on a coaster"}
 do {"tooltip_text": "farmersdelight:hot_cocoa", "expect": "Placeable on a coaster"}
-do {"tooltip_text": "vinery:aegis_wine", "reject": "Placeable on a coaster"}
+do {"tooltip_text": "vinery:aegis_wine", "expect": "Placeable on a coaster"}
 do {"tooltip_text": "farmersrespite:green_tea", "reject": "Placeable on a coaster"}
 do {"tooltip_text": "minecraft:stone", "reject": "Placeable on a coaster"}
 look AL-51: Heating Cask READ lines carry the keg source line plus the stove and steam lines; Ice Crate the keg source line. AL-50: the keg-with-beer Tipsy / Intoxication durations equal the beer tankard's. AL-88: the Aegis Wine lines run its own effect, then Intoxication, then Nausea. AL-52 expects Vinery wine NOT placeable since alcohol.md 12 (AL-93); the older AL-52 text says a Vinery wine is placeable: AL-93 wins

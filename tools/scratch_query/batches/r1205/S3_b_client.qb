@@ -295,14 +295,14 @@ do {"macro": "clean_shot"}
 > fill 17096 101 17000 17111 106 17015 minecraft:air
 > place template immersiveengineering:multiblocks/sawmill 17098 101 17004
 > cdevtest state 17100 101 17006
-expect verb=state pos=17100,101,17006 state="immersiveengineering:sheetmetal_iron
+expect verb=state pos=17100,101,17006 state="?immersiveengineering:sheetmetal_iron
 > cdevtest use 17100 101 17006 held=immersiveengineering:hammer face=south stand=17100,101,17008
 > cdevtest state 17100 102 17005
 expect verb=state pos=17100,102,17005 state="immersiveengineering:sawmill
 > setblock 17100 103 17004 createaddition:creative_energy
 > cdevtest use 17100 102 17005 held=creativeengineering:precision_sawblade{Profile:'door'} face=up stand=17100,101,17008
 > cdevtest be 17100 102 17005
-expect verb=be be=immersiveengineering:sawmill .*precision_sawblade
+expect verb=be be=immersiveengineering:sawmill\S* .*precision_sawblade
 do {"look": {"from": "17100 105 17009", "at": "17100 102 17005"}}
 do {"wait": "chunks"}
 do {"wait": 20}

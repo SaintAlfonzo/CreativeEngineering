@@ -87,7 +87,7 @@ do {"look": {"from": "6603 103 7", "at": "6603 101 4"}}
 do {"wait": 20}
 do {"target": true, "expect": "displaydelight:plated_hamburger"}
 shot hamburger
-do {"look": {"from": "6605 103 7", "at": "6605 101 4"}}
+do {"look": {"from": "6605 103 7", "at": "6605 101.2 4"}}
 do {"wait": 20}
 do {"target": true, "expect": "farmersdelight:apple_pie"}
 shot fd_pie
@@ -103,7 +103,7 @@ do {"look": {"from": "6611 103 7", "at": "6611 101 4"}}
 do {"wait": 20}
 do {"target": true, "expect": "immersiveposts:concretepost"}
 shot post
-do {"look": {"from": "6613 103 7", "at": "6613 101 4"}}
+do {"look": {"from": "6613 103 7", "at": "6613 101.2 4"}}
 do {"wait": 20}
 do {"target": true, "expect": "delightful:salmonberry_pie"}
 shot delightful_pie
@@ -155,11 +155,11 @@ do {"wait": "chunks"}
 do {"wait": 20}
 do {"target": true, "expect": "create_dd:powered_flywheel"}
 shot powered_flywheel
-do {"look": {"from": "6702 102 7", "at": "6702 100.75 4"}}
+do {"look": {"from": "6702 102.62 7", "at": "6702 101.1 4"}}
 do {"wait": 20}
 do {"target": true, "expect": "supplementaries:skull_pile"}
 shot skull_pile_lower
-do {"look": {"from": "6702 102 7", "at": "6702 101.25 4"}}
+do {"look": {"from": "6702 102.62 7", "at": "6702 101.25 4"}}
 do {"wait": 20}
 do {"target": true, "expect": "supplementaries:skull_pile"}
 shot skull_pile_upper

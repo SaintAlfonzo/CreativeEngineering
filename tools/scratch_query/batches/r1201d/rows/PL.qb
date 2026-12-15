@@ -51,14 +51,14 @@ look both tags list all three items; the [placeable] counts line has placeable_o
 ## CQ-PL-03 | Apple Pie, Chocolate Pie and Pumpkin Pie show "Placeable" once
 @group client
 @commands Served client (`qrun.py client`); read the Apple Pie, Chocolate Pie, Sweet Berry Pie and Pumpkin Pie tooltips; `latest.log` has no mixin error for PieTooltipPlaceableMixin
-@pass each has exactly one "Placeable" line, line 1 (no other line above it); Pumpkin Pie also has "Placeable on plate" and "Placeable on a coaster" once each
+@pass each has exactly one "Placeable" line, line 2 (line 1 is the title break; no other line above it); Pumpkin Pie also has "Placeable on plate" and "Placeable on a coaster" once each
 @fails Creative Delight jar older than the mixin, or Delightful renamed `PieEvents.onPieTooltip` (mixin not applied: two "Placeable" lines again)
-do {"tooltip_text": "farmersdelight:apple_pie", "reject": "apple_pie [2-9]: Placeable$"}
-expect READ tooltip_text farmersdelight:apple_pie 1: Placeable$
-do {"tooltip_text": "farmersdelight:chocolate_pie", "reject": "chocolate_pie [2-9]: Placeable$"}
-expect READ tooltip_text farmersdelight:chocolate_pie 1: Placeable$
-do {"tooltip_text": "farmersdelight:sweet_berry_cheesecake", "reject": "sweet_berry_cheesecake [2-9]: Placeable$"}
-expect READ tooltip_text farmersdelight:sweet_berry_cheesecake 1: Placeable$
-do {"tooltip_text": "minecraft:pumpkin_pie", "reject": "pumpkin_pie [2-9]: Placeable$"}
-expect READ tooltip_text minecraft:pumpkin_pie 1: Placeable$
+do {"tooltip_text": "farmersdelight:apple_pie", "reject": "apple_pie [3-9]: Placeable$"}
+expect READ tooltip_text farmersdelight:apple_pie 2: Placeable$
+do {"tooltip_text": "farmersdelight:chocolate_pie", "reject": "chocolate_pie [3-9]: Placeable$"}
+expect READ tooltip_text farmersdelight:chocolate_pie 2: Placeable$
+do {"tooltip_text": "farmersdelight:sweet_berry_cheesecake", "reject": "sweet_berry_cheesecake [3-9]: Placeable$"}
+expect READ tooltip_text farmersdelight:sweet_berry_cheesecake 2: Placeable$
+do {"tooltip_text": "minecraft:pumpkin_pie", "reject": "pumpkin_pie [3-9]: Placeable$"}
+expect READ tooltip_text minecraft:pumpkin_pie 2: Placeable$
 bootreject PieTooltipPlaceableMixin.*(InvalidInjectionException|could not find|failed)
