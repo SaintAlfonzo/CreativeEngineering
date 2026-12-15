@@ -139,19 +139,3 @@ Question: may a ruin waystone stand within 100 blocks of a village waystone?
   with a village waystone under 100 blocks away as passing. Consequence: some ruins near villages have no waystone.
 - Alternative: the part pool uses a copy of the template under a `creativeworldgen:` id without `/waystone` (template
   copy plus pool edit, no code). Consequence: every ruin keeps its waystone, sometimes next to a village's.
-
-## D9 Cobblestone walls in a snowstorm never hold snow layers (step 6, 2026-12-14)
-
-Finding (`mod-integration #163`, `SRM-40`, r1213b5): the storm filled the fences and gate to 8 layers, but the
-cobblestone wall had become `immersive_weathering:snowy_cobblestone_wall` (Immersive Weathering's `snowy_stones`
-growth, `kubejs/data/immersive_weathering/block_growths/block_snowcover.json`, chance 0.5 per snow tick), and Snow!
-Real Magic never wraps Immersive Weathering's snowy blocks (snow_real_magic.md D9, R8). So any stone, cobblestone or
-stone brick wall, slab or stairs in snow turns snowy-textured and holds no layers; brick, andesite, wood and the rest
-fill to 8.
-
-Question: should stone and cobblestone walls (and slabs, stairs) hold snow layers like other walls?
-
-- **Safe default (applied): no change.** Immersive Weathering's snowy stone look wins for those blocks; `SRM-40` uses a
-  brick wall. Consequence: stone-family walls in snow show a snowy texture but no snow pile in them.
-- Alternative: the snowy_stones growth skips walls, slabs and stairs (or the pack wraps IW's snowy shapes too, a code
-  change), so they fill with layers like the rest. Consequence: those shapes lose the snowy stone texture in snow.
