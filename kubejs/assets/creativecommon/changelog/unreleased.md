@@ -109,6 +109,18 @@
 - **New:** Temperature effect icons use the new seven-level art.
 - **New:** From Minecraft 26.4: Frostbitten, the Frost effect, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
 
+## Curios and Inventory <!-- icon: minecraft:spyglass -->
+
+- **Changed:** Curios and inventory screens:
+  - Eyes and Mouth slots [Face]; Compass slot, the worn compass and its distance show beside the hotbar; MCA rings fit ring slots.
+  - Botania sashes open Quiver and Spyglass slots and add 2 charm slots; the cosmetic head slot is gone.
+  - Curios and Attributes screens use a wood panel; attributes have descriptions.
+  - Cosmetic curios fit cosmetic armor slots and armor stands; shift-click fills cosmetic armor slots first; the Curios and Cosmetic Armor screens have buttons to each other.
+  - Lightman's Currency's Team Manager opens with Alt+T [inventory button]; its notification button is gone.
+  - Arrows on an open backpack step through the carried backpacks.
+  - Fixed: worn elytra came off on rejoin, the eye button did not hide Customizable Elytra, and corpses returned curios to the wrong slots.
+  - Simple Hats hats go to the corpse on death [kept].
+
 ## Test Fixes <!-- icon: minecraft:iron_boots -->
 
 - **Fixed:** Insulated blocks, bars, doors, trapdoors, fences and fence gates walk at rubber speed (0.88x). Pylons walk at metal speed (1.25x); a sideways low or medium voltage pylon with rubber on its top face walks at rubber speed. The Power Grid low voltage button walks at 1.00x.

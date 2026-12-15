@@ -57,9 +57,8 @@ tuning pass ([food.md](food.md)). Not a one-off.
 `creativeengineering:cob_pipe`, shapeless: wooden rod + Corncob. Cosmetic, no stats. Wearable in the vanilla head armor slot
 (`LivingEntity.getEquipmentSlotForItem` returns HEAD for it: CD `MobCobPipeSlotMixin`; until 2026-11-01 it targeted
 `Mob`, never applied, so the head slot took it only by right click) and in a Curios head slot (item tag `curios:head`, with the 1.20 renderer ported).
-The pack's Curios Face slot ([curios_slots.md](curios_slots.md)) takes the pipe first: the item is in the `curios:face` tag,
-and a right click tries Face, then the empty head slot, then a Curios head slot. The old `curios:mouth` tag was dropped
-2026-11-02 (no mod registers a mouth slot, and Curios listed it in the pipe's slot tooltip; `gameplay/misc #19`).
+The pack's Curios Mouth slot ([curios_slots.md](curios_slots.md); Face until 2026-12-14) takes the pipe first: the item is in the
+`curios:mouth` tag, and a right click tries Mouth, then the empty head slot, then a Curios head slot.
 The hidden "General of the Maize"
 advancement is skipped (the pack drops advancements).
 
@@ -114,9 +113,9 @@ breaking the corn with a knife: SQ-CORN-04b). Client half: CQ-CORN-01 (CORN-01, 
   knife none. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-10).*
 - [ ] **CORN-05 Corn Popsicle:** the recipe takes Ice Cubes; eating it gives the stick back (not in Creative); 4 nutrition. Sneak +
   right click it on a block top places "Placed Corn Popsicle" on Display Delight's tray, an empty hand takes it back.
-- [ ] **CORN-06:** Cob Pipe crafts (Corncob + stick). Right click with no helmet: it goes in the Face slot (the pack's slot), the
-  Face slot full: on the head; with a helmet and Face full: a Curios Head slot if one exists. It fits the armor head slot by
-  hand and shift click. Drawn on the head from the head slot and from Face / Head curios (3D pipe, flat in the GUI).
+- [ ] **CORN-06:** Cob Pipe crafts (Corncob + stick). Right click with no helmet: it goes in the Mouth slot (the pack's slot), the
+  Mouth slot full: on the head; with a helmet and Mouth full: a Curios Head slot if one exists. It fits the armor head slot by
+  hand and shift click. Drawn on the head from the head slot and from Mouth / Head curios (3D pipe, flat in the GUI).
 - [x] **CORN-07:** Corn Dog + Tomato Sauce in the grid gives a Classic Corn Dog (bowl back). *2026-12-04 scratch server PASSED (r1204, SQ-W4D-01).*
 - [ ] **CORN-08:** Farmer trades (buy 24 corn; sell 8 cornbread / 8 tortillas for 8 emeralds); wandering trader corn (common) and
   Popcorn Box (rare).
@@ -134,7 +133,7 @@ breaking the corn with a knife: SQ-CORN-04b). Client half: CQ-CORN-01 (CORN-01, 
 | Art | `kubejs/assets/creativeengineering/textures/item/` (`corncob`, `corn_popsicle`, `cob_pipe`, `cob_pipe_uv`), MIT notice `corn_delight_art_notice.txt` there | The pipe model is `models/item/cob_pipe.json`: Forge `separate_transforms`, 3D (`cob_pipe_3d.json`, 1.2.11's model) in hand and on the head, flat sprite in the GUI, on the ground and in frames. 1.2.11 did this with MML's `MultiModelBakedModel`, which MML 1.2.3 lacks |
 | Compost | CD startup `corn_delight/compost.js` | 0.3 |
 | Recipes | `kubejs/data/creativedelight/kubejs/corn_delight/recipes.js` (cob cutting, popsicle, pipe, Classic Corn Dog grid); cob secondary in `creativedelight/recipes.js` (corn and wild corn `foodGrinding`) and `immersiveengineering/recipes.js` (corn crusher) | `foodGrinding` keeps byproducts machine-only, so the mortar gives no cob. Wild corn in the IE crusher is a kernel recipe, not a cornmeal route, so it gets no cob |
-| Tags | `corn_delight/tags.js`: `curios:face`, `curios:head` (mouth dropped 2026-11-02) | The pack's Face slot ([curios_slots.md](curios_slots.md)) is the "mouth or face" slot of 2.3 |
+| Tags | `corn_delight/tags.js`: `curios:mouth`, `curios:head` | The pack's Mouth slot ([curios_slots.md](curios_slots.md)) is the "mouth or face" slot of 2.3 |
 | Knife loot | `corn_delight/loot.js` (LootJS, `CD/corn_knife_corncob`) | `corn_crop` at age 7, as 1.2.11's straw modifier (either half) |
 | Trades | `corn_delight/trades.js` (MoreJS) | Fixed prices: 24 corn -> 1 emerald (Novice, 16 uses); 8 emeralds -> 8 Cornbread / 8 Tortillas (Apprentice); wanderer corn 1 emerald COMMON, Popcorn Box 2 emeralds RARE |
 | Head slot | Creative Common `mixin/MobCobPipeSlotMixin` (`Mob.getEquipmentSlotForItem`, SRG `m_147233_`) | Armor slot, shift click, dispensers. Mobs that pick up gear may wear it too, as with 1.2.11's `Equipable` |

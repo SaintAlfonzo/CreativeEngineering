@@ -185,6 +185,30 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   - Fleet-Footed ([raspberry_pie.md](raspberry_pie.md) 12.2; from Raspberry Pie): `FleetFootedMixin` (alexsmobs [1.21.1,1.22) plus the member check, in `CompatMixinPlugin`) and `mobs/FleetFootedFov`; client `[fleet_footed] fov` (0.25, 0 to 1). Raspberry Pie alone has no Fleet-Footed fix (W2-3).
   - Carry-over (`MovedKeys`, runs before the config registers): `[melting]` from `creativecommon-common.toml` (whole section copied when Compat's file is new, merged when it lacks `[melting]`; one WARN when nothing was copied and Common's file still has it); `fleetFootedFov` from `solraspberrypie-client.toml` `[effects]` into `[fleet_footed] fov`. Log lines `[swaps] config sections [melting] carried over|merged`, `[swaps] config [effects] fleetFootedFov = X carried over`. No registered ids moved, so no swap entries. Optional mods.toml rows added: create_gravity, alexsmobs, rare_ice.
 
+- **Inventory screens and worn items (2026-12-15, [plan_curios_inventory.md](plan_curios_inventory.md)):**
+  - `client/WoodPanel`: the Engineer's wood panel of the Curios screen ([curios_slots.md](curios_slots.md) 3) and L2 Library's
+    Attributes screen (`L2TextScreenPanelMixin`, `L2AttributeScreenMixin`, which also adds the hover descriptions, lang
+    `creativecompat.attribute.desc.<namespace>.<path>`).
+  - `client/InventoryButtons` (`[screens] hideLightmansButtons`, `curiosCosmeticButtons`): Lightman's Currency's Team Manager and
+    notification buttons are off both inventories. Its button was the only way into the Team Manager, so a key opens it (Alt+T);
+    the ejected-items button stays. The Curios screen has a Cosmetic Armor button and the reverse.
+  - `CosArmorQuickMoveMixin`: shift-click on the Cosmetic Armor screen fills the cosmetic slot first.
+  - **Cosmetic fit** (`compat/CosmeticFit`, `CosmeticFitRules`, `client/CosmeticFitLayer`): items in `#creativecompat:cosmetic_curios` (Simple
+    Hats, Botania's cosmetics, Wardrobe's scarves, book hats, lanterns on a stick and aprons) fit Cosmetic Armor's slots and armor
+    stands, never the real armor slots. The place follows the Curios slot tag: head, eyes, mouth -> head; body, back,
+    necklace, hands -> chest; belt -> legs; feet -> feet; curio -> head or chest. An armor stand takes the topmost free place that
+    fits. The item's own Curios renderer draws it; Simple Hats have none and are drawn by vanilla's head layer
+    (`CustomHeadCosmeticMixin` keeps that layer off the others). `tools/test_cosmetic_fit.sh`.
+  - **Worn elytra** (`compat/ElytraOwnSlot`, `ElytraSlotCanEquipMixin`, `CustomizableElytraCanEquipMixin`): an elytra in the back slot no longer counts
+    itself as a second one, which threw it out on every load. `CustomizableElytraRenderToggleMixin` makes the slot's eye button
+    hide Customizable Elytra; it hooks `tryFindElytra`, because flight also uses `getCurioElytra`.
+  - **Corpse** (`corpse/CorpseCurios`, `CorpseContainerBaseMixin`, `CorpseCuriosCompatLayoutMixin`): Transfer Items puts each curio back in its own slot,
+    then in a free slot of its type, opening the belt's slots in the same click; shift-click puts one curio back on; carried
+    curios stay in the inventory. `[corpses] debugCurios` logs each move.
+  - **Backpack arrows** (`compat/BackpackSteps`, `client/BackpackArrows`, `[screens] backpackArrows`): arrows left and right of the hotbar on an open
+    Sophisticated Backpacks backpack step through the carried ones (inventory, offhand, armor, Curios); a held item first goes
+    back to the slot it came from, moved by the server only. Vanilla's recipe book arrows; nothing copied from the mod.
+
 ## 2. Edges to Common and hooks for the jars above (Common never imports Compat)
 
 Compat requires Common; Common names no Compat class. Since 2026-11-23 (PR-CP-12, owner ruling on
@@ -284,8 +308,16 @@ Delight; draft).
 
 Wave 2 carve (2026-11-24, queue): SQ-MELT-21 and -22 (carry-over, merge and new file), -23 (new tag namespace), -24 (End no fire), CQ-MELT-02 (tooltip); SQ-GSH-10 to -12; SQ-SNP-06; SQ-CGE-17, -18; CQ-RPI-94 (fov carry-over), CQ-RPI-95 (Fleet-Footed fix and fov; superseded 2026-11-30 by SQ-RPI-97, the fix with two perf bots, and CQ-RPI-94), SQ-RPI-96 (Raspberry Pie alone). Headless: `tools/test_melting.sh` 34/34.
 
+Inventory screens and worn items (2026-12-15, [plan_curios_inventory.md](plan_curios_inventory.md); all in
+[user_checks.md](testing/user_checks.md)): **CMP-56** elytra stay in the back slot after a rejoin. **CMP-57** the eye button hides
+them. **CMP-58** corpse keeps the curios layout. **CMP-59** no Lightman's Currency buttons, Alt+T opens the Team Manager. **CMP-60**
+Curios and Cosmetic Armor screens open each other. **CMP-61** shift-click armor to the cosmetic slots. **CMP-62** attribute
+descriptions. **CMP-63** cosmetic curios in cosmetic armor slots. **CMP-64** cosmetic curios on armor stands. **CMP-65** backpack
+arrows. **CMP-66** backpack arrows with a held item.
+
 ## 5. History
 
+- 2026-12-15: inventory screens and worn items (section 1, last entry; plan_curios_inventory.md steps 3 and 5 to 8).
 - 2026-11-28: the one-color Nether fog removed (`NetherFogColour`, `[nether_fog]`; `#26`, N1); the surface tier and vein
   undo deny tags filled by the jar, the Cozy guide and trade changes gated on Creative Delight (`#27`, N3); the nightstand
   item handler removed (`decor-and-framed-blocks #3`, N5). Plan: [plan_wave1_rebuild.md](old_plans_need_execute/plan_wave1_rebuild.md).

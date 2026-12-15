@@ -46,13 +46,13 @@ One code session at a time (Equipment and Compat share Curios hooks). Jar and te
 |---|---|---|---|---|---|---|
 | 1 Config and tags | `creative-compat-publish #37` (Simple Hats `keepHatOnDeath` false, with the `configs_edited` copy), `#41` (five MCA rings in `curios:ring`) | pack config, Creative Compat tags, Creative Common item keys | agent | yes, installed 2026-12-14 | not run | none |
 | 2 Slots | `#58` (Eyes, Mouth), `#52` (compass slot), `#53` (spyglass slot), `#54` (sash +2 charm), `#40` (slot names, glove drawn), `#50` (slot dump command and audit), `interface #39` | `:creativeEquipment:`, dump command in `:creativeDevtools:` | agent | yes, installed 2026-12-14 | not run | none |
-| 3 Panel | `interface #40`, `creative-compat-publish #44` (Curios sheet and the Attributes panel); `#42` closes with `interface #35` | `:creativeEquipment:`, pack art | agent, owner look-check | no | not run | step 2 (slot count fixes the columns) |
-| 4 Compass HUD | `#52` (HUD part) | `:creativeEquipment:` client | agent, owner look-check | no | not run | step 2 |
-| 5 Item loss | `#38`, `#39` (elytra), `#36` (corpse layout) | `:creativeCompat:` | agent | no | not run | none |
-| 6 Screen buttons | `#45` with `#51`, `#46`, `#43`, `#47` (descriptions drafted for the owner to review) | `:creativeCompat:` | agent | no | not run | none |
-| 7 Cosmetic fit | `#55`, `gameplay/misc #14` | `:creativeCompat:` | agent | no | not run | steps 2 and 6 |
-| 8 Backpack arrows | `storage-and-item-loss #19` | `:creativeCompat:` | agent | no | not run | jar check |
-| 9 Docs | writeups ([curios_slots.md](curios_slots.md), [creative_compat.md](creative_compat.md)), test lists, [user_checks.md](testing/user_checks.md), changelog bullet, `check_all.py --docs` | docs | doc-pass | no | not run | steps 1 to 8 |
+| 3 Panel | `interface #40`, `creative-compat-publish #44` (Curios sheet and the Attributes panel); `#42` closes with `interface #35` | `:creativeEquipment:`, pack art | agent, owner look-check | yes, installed 2026-12-14 | look-check shots 2026-12-15 | none |
+| 4 Compass HUD | `#52` (HUD part) | `:creativeEquipment:` client | agent, owner look-check | yes, installed 2026-12-14 | look-check shots 2026-12-15 | none |
+| 5 Item loss | `#38`, `#39` (elytra), `#36` (corpse layout) | `:creativeCompat:` | agent | yes, installed 2026-12-15 | not run | none |
+| 6 Screen buttons | `#45` with `#51`, `#46`, `#43`, `#47` (descriptions drafted for the owner to review) | `:creativeCompat:` | agent | yes, installed 2026-12-15 | not run | none |
+| 7 Cosmetic fit | `#55`, `gameplay/misc #14` | `:creativeCompat:` | agent | yes, installed 2026-12-15 | not run | none |
+| 8 Backpack arrows | `storage-and-item-loss #19` | `:creativeCompat:` | agent | yes, installed 2026-12-15 | not run | none |
+| 9 Docs | writeups ([curios_slots.md](curios_slots.md), [creative_compat.md](creative_compat.md)), test lists, [user_checks.md](testing/user_checks.md), changelog bullet, `check_all.py --docs` | docs | doc-pass | yes, 2026-12-15 | - | none |
 | - | In-game checks only: `interface #35` (CSW-109), `interface #24`, `temperature #101` quiver (CSW-108), `raspberry-pie-publish #52` | game | owner asks | - | - | - |
 | - | Search for a basic belt in other mods | `creative-compat-publish #63` | agent | no | not run | none |
 
@@ -67,3 +67,10 @@ Steps 5 and 6 may run before 2 to 4 if the Equipment code is busy; 1 first eithe
   dump command is in Creative Devtools, where the other dump commands are; Mouth, spyglass and compass show a darkened
   item icon when empty (no mod has slot art for them), Eyes shows Advanced Peripherals' glasses slot icon; Quark's soul
   compass fits the slot but its module is off in the pack.
+- 2026-12-15: steps 3 to 9 built, installed and documented; the rows are on Testing. Tests: CS-01 to CS-22
+  ([curios_slots.md](curios_slots.md) 7), CMP-56 to CMP-66 ([creative_compat.md](creative_compat.md) 4). Look-check captures CS-11 to CS-14:
+  `testing/capture_specs/CUR.json` (run with `--xmx 6G`; the default heap runs out of memory while the world loads).
+- 2026-12-15: agent defaults. Alt+T opens Lightman's Currency's Team Manager, since the removed button was the only way in. The
+  brief's E21 named `getCurioElytra` as render-only; flight uses it too, so the mixin hooks `tryFindElytra`. Cosmetic fit leaves out
+  backpacks, rings, charms and the breathing reed (they do something when worn). The backpack arrows use vanilla's recipe
+  book arrows.

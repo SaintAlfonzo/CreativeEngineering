@@ -248,6 +248,17 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-CMP-36** Client, survival; place `trashcans:item_trash_can`; right-click it with an empty hand and again holding a stack; shift-click a stack and drag a second one in; close; reopen -> a three-row chest screen titled "Trash Can" opens both times (holding an item does not place it); shift-click moves the stack in; after closing and reopening the 27 slots are empty and the items are gone from the inventory and the ground; a held cursor stack at close goes back to the inventory, not deleted | `creative-compat-publish #23`
 - **CQ-CMP-37** Client; sneak right-click the Item Trash Can with an empty hand; right-click the Ultimate, Liquid and Energy Trash Cans -> sneak opens the mod's own filter screen (one item filter slot, whitelist button); the other three cans open their usual screens with and without sneak | `creative-compat-publish #16`
 - **CQ-PA-02** (owner) with the test zip of SQ-PA-03 in the client's own config (single player), open the painting screen's Datapacks page and search `afternoon` -> Afternoon is solid magenta | [immersive_paintings.md](../immersive_paintings.md)
+- **CMP-56** Elytra, then a Customizable Elytra, in the Curios back slot; save and quit, rejoin -> still worn, none in the inventory. | `creative-compat-publish #38`
+- **CMP-57** The same two, the slot's eye button off, third person -> no wings on either, gliding still works; on -> wings. | `creative-compat-publish #39`
+- **CMP-58** Die wearing a sash, a quiver, two rings and a mask, with a third ring carried; on the corpse shift-click one ring -> it goes on; then Transfer Items -> every worn curio is back in its own slot, the carried ring is in the inventory. | `creative-compat-publish #36`
+- **CMP-59** Survival and creative inventory -> no Lightman's Currency team or notification button, the ejected-items button still shows when it has items; Alt+T -> the Team Manager. | `creative-compat-publish #45`, `#51`
+- **CMP-60** Curios screen -> Cosmetic Armor button opens that screen, and its Curios button goes back; with an item held, it is not lost. | `creative-compat-publish #46`
+- **CMP-61** Cosmetic Armor screen, shift-click a helmet to boots set twice -> the first set fills the cosmetic slots, the second the armor slots. | `creative-compat-publish #43`
+- **CMP-62** (owner) Attributes screen, hover each line -> a one or two sentence description; review the wording. | `creative-compat-publish #47`
+- **CMP-63** Cosmetic Armor screen: put a Simple Hats hat, a Botania mask and a Wardrobe scarf in the cosmetic helmet slot, a scarf in the chest slot -> each fits and is drawn once, as when worn in Curios; none fits the real armor slots. | `creative-compat-publish #55`
+- **CMP-64** Use a hat, then a scarf, on an armor stand -> the hat goes on the head, the scarf on the chest, both drawn; an empty hand takes each off again. | `gameplay/misc #14`
+- **CMP-65** Carry three backpacks (one in the offhand), open one -> arrows left and right of the hotbar; hover shows the next one's name; clicks go round all three; one backpack or a placed one shows no arrows. | `storage-and-item-loss #19`
+- **CMP-66** Pick up a stack in an open backpack, click an arrow, go back -> the stack is in the slot it came from, once; repeat with that slot filled meanwhile -> it is in the inventory, once. | `storage-and-item-loss #19`
 
 ## Creative Brewing (creative_mods)
 
@@ -765,10 +776,14 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-TTP-02** (also TT-40) TT-40: hover a Stepstool, a Simple Hats mask, the Falconry Glove, a Sophisticated Backpack, a Lightman's wallet, stone -> Each curio item shows one gold "Slot:..." line under the name; stepstool has no "Worn in the Feet slot"; stone none | `ui/tooltips #8`
 - **CQ-TTP-03** (also TT-41) TT-41: hover Air Canister, Pressure Gauge Module, Glycerol without Shift, then with Shift -> Without Shift: the description in plain gray, wrapped, no "Hold Shift" line, no blue/aqua; Glycerol has no "Tastes sweet!" line; with Shift: PNC's aqua text | `ui/tooltips #9`
 - **CQ-UI-03** ghost pepper tooltip -> "Requires a soul soil and the heat of the nether to grow" | `ui/tooltips #11`
-- **CS-01** The Curios screen shows a Hands and a Face slot (Face has the helmet icon, not the missing texture) on a player in an existing world. | [curios_slots.md](../curios_slots.md)
+- **CS-01** Open the Curios screen on a player in an existing world -> Hands, Eyes, Mouth, Feet and Compass slots; no Face slot and no cosmetic head slot. | [curios_slots.md](../curios_slots.md)
 - **CS-07** The Curios screen shows a Feet slot (boots icon, "Feet"); only stepstools go in it; `/curios list` shows `feet` from `creativeengineering`. | [curios_slots.md](../curios_slots.md)
-- **CS-08** Hover a stepstool, a Simple Hats mask, the Falconry Glove and the Cob Pipe: one gold "Slot:..." line each (Feet; Face, Head; Hands; the Cob Pipe's registered slots), never two (same check as TT-40). | [curios_slots.md](../curios_slots.md)
-- **CS-09** Hover the Cob Pipe: the slot line reads Face, Head (no Mouth). Right click it with an empty Face slot: it goes in Face. | [curios_slots.md](../curios_slots.md)
+- **CS-08** Hover a stepstool, a Simple Hats mask, the Falconry Glove and the Cob Pipe -> one gold "Slot:" line each (Feet; Eyes, Head; Hands; Mouth, Head), never two (same check as TT-40). | [curios_slots.md](../curios_slots.md)
+- **CS-09** Hover the Cob Pipe -> the slot line reads Mouth, Head. Right click it with an empty Mouth slot -> it goes in Mouth. | [curios_slots.md](../curios_slots.md)
+- **CS-15** Join a world saved before 2026-12-14 with a mask in Face and a hat in the cosmetic head slot -> the mask is in Eyes, the hat in the inventory. | [curios_slots.md](../curios_slots.md)
+- **CS-16** Put on a Botania sash -> Quiver, Spyglass and two more Charm slots open and its tooltip lists them; fill them and take the sash off -> the items come back. | [curios_slots.md](../curios_slots.md)
+- **CS-17** Shift-click a spyglass with a sash on -> Spyglass slot, and it shows at the hip; a second one -> belt slot when free. | [curios_slots.md](../curios_slots.md)
+- **CS-18** Wear a compass and walk -> the compass and its distance beside the hotbar follow spawn; a lodestone compass follows its lodestone; one with no target shows no distance. | [curios_slots.md](../curios_slots.md)
 - **CS-10** Wear a Simple Hats mask (hockey mask) in Face: drawn on the head in third person; toggle the slot's render button off: hidden. A Botania cosmetic mask and the Cob Pipe in Face are drawn too. | [curios_slots.md](../curios_slots.md)
 - **TT-01** IP asphalt: hover Asphalt Concrete, its slab and its stairs. -> No "Increases walking speed" line on any; no Speed Multiplier line either (2026-11-02). | [tooltips.md](../tooltips.md)
 - **TT-02** Crushed piles: hover a Create Compressed crushed aluminium pile. -> Name only. | [tooltips.md](../tooltips.md)

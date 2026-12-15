@@ -1,48 +1,46 @@
 # Curios slots
 
-Test prefix **CS-** · Last updated **2026-12-12** (quiver slot, section 2; screen layout, section 3) · Overall status **BUILT (IMC fix 2026-11-01; slot line 2026-11-02; mouth tag dropped and Face render 2026-11-02), in Creative Common 1.1.07 installed 2026-11-02, Creative Compat / Creative Delight changes not built into mods/, untested in game**
+Test prefix **CS-** · Last updated **2026-12-15** (plan [plan_curios_inventory.md](plan_curios_inventory.md): sections 0, 2, 3, 4) · Overall status **BUILT and installed 2026-12-14, untested in game** (screen and HUD look-check shots taken 2026-12-15)
 
 ## 0. At a glance
 
 Curios 5.1.6.4 adds no slots itself; every slot comes from a mod by IMC. This version has **no datapack slot loader**: the 1.20
-format (`data/<ns>/curios/slots/*.json`, `curios/entities/*.json`) is silently ignored. The pack first shipped the slots that way
-(1.1.03, 1.1.05), so none of the three ever appeared; 2026-11-01 they moved to IMC and the JSON files were deleted. Survey of the pack on 2026-10-25: head, back,
-body, necklace, ring, belt, charm, bracelet, curio, wallet (Lightman's), calendarslot (Season HUD) and a Create Goggles slot.
-Nothing registered **hands**, and no mod offers a mouth or face slot. The pack now adds both.
+format (`data/<ns>/curios/slots/*.json`, `curios/entities/*.json`) is silently ignored. IMC slots go to every player, need the
+jar on both sides and a full restart; an existing save picks them up on its next join. A world's
+`serverconfig/curios-server.toml` `curiosSettings` can also define slots; the pack leaves it empty.
 
-| Part | Where |
-|---|---|
-| Registration of all three (IMC `register_type`, only when Curios is loaded) | Creative Equipment `compat/CuriosSlots.java` (from Creative Common 2026-11-04), hooked in `CreativeEquipment` next to `BackpackSkinCurios` |
-| Hands slot (1, Curios `HANDS` preset: priority 140, Curios hands icon) | `CuriosSlots` |
-| Face slot (1, priority 50 between head and necklace, vanilla empty helmet icon, lang "Face"; own `empty_face_slot.png` dropped 2026-11-04, it rendered as the missing texture) | `CuriosSlots` (`minecraft:item/empty_armor_slot_helmet`), `curios.identifier.face` in `lang/en_us.json` |
-| Feet slot (1, priority 190 between belt and charm, vanilla empty boots icon, lang "Feet"), 2026-10-29 | `CuriosSlots`, `curios.identifier.feet` in `lang/en_us.json` |
-| Quiver slot (0 slots until a belt opens 1, priority 181 under belt, Supplementaries' quiver slot icon, lang "Quiver"), 2026-12-12 | `CuriosSlots`, `compat/QuiverSlot.java`, `compat/QuiverSlotRules.java`, section 2 |
-| Curios screen: no scroll bar, every slot shown in columns of 8 growing left of the inventory, 2026-12-12 | `compat/CuriosColumns.java`, `mixin/CuriosContainerColumnsMixin`, `mixin/CuriosScreenColumnsMixin`, section 3 |
-| Feet items: the 16 stepstools ([stepstool.md](stepstool.md)) | tag `curios:feet` = `#creativeequipment:stepstools`, [curiostags.js](../kubejs/server_scripts/tags/curiostags.js) |
-| Player gets all three slots | IMC slots go to every player by default (no entities file in 5.1.x) |
-| Hands items: Falconry Glove (the only glove in the pack) | tag `curios:hands`, [curiostags.js](../kubejs/server_scripts/tags/curiostags.js) |
-| Face items: Simple Hats chalk stick, smoking pipe (2026-11-04) and six masks (tribal, cucumber eye, ghost, hockey, horse, sleep eye), Botania cosmetic masks (ancient, eerie, tiny potato) | tag `curios:face`, same script (Simple Hats rows in Creative Compat's `tags/curiostags.js`) |
-| Cob Pipe in Face | tag `curios:face` in Creative Delight's `corn_delight/tags.js` (the pipe's owner), 2026-11-02 |
-| Hats worn in Face drawn on the player | Creative Compat `mixin/SimpleHatsFaceSlotMixin` (client, gated on Simple Hats), 2026-11-02 |
+Creative Equipment registers the pack's slots (`compat/CuriosSlots`). Their ids, priorities (the order on the screen),
+belt and shift-click rules are plain Java in `compat/PackSlotRules`, checked by `tools/test_pack_slots.sh`; `compat/PackSlots`
+is the Curios half.
 
-Notes:
+| Slot | Count, priority | Icon | Items (tag `curios:<slot>`) |
+|---|---|---|---|
+| Hands | 1, 140 | Curios' hands | Falconry Glove, Faraday Gloves; the Falconry Glove is drawn on the hand (`compat/client/FalconryGloveLayer`) |
+| Eyes | 1, 45 | Advanced Peripherals' glasses slot | Simple Hats' and Botania's masks, glasses and eyepatches, Create's goggles |
+| Mouth | 1, 50 | the Cob Pipe, darkened | Cob Pipe, Simple Hats' smoking pipe, chalk stick and lollipop |
+| Feet | 1, 190 | vanilla's empty boots | the 16 stepstools ([stepstool.md](stepstool.md)) |
+| Quiver | 0, a belt opens 1; 181 | Supplementaries' quiver slot | Supplementaries' quiver (section 2) |
+| Spyglass | 0, a belt opens 1; 182 | a spyglass, darkened | the spyglass; drawn at the hip (`compat/client/SpyglassRenderer`) |
+| Compass | 1, 210 | a compass, darkened | compass, recovery compass, Explorer's and Nature's Compass, Quark's soul compass (section 4) |
 
-- Simple Hats adds every hat to `curios:head` through a mixin, so its face items also stay valid in a head slot. Removing them from
-  head would need a Creative Common mixin; not done.
-- The Cob Pipe (`creativeengineering:cob_pipe`, [corn_delight.md](corn_delight.md) 2.3, built 2026-10-25) is in `curios:face`
-  and `curios:head`. A right click puts it in Face first, then the head slot, then a Curios head slot. Its old
-  `curios:mouth` tag was dropped 2026-11-02 (`gameplay/misc #19`): Curios builds the "Slot:" tooltip line from every
-  `curios:*` item tag, registered or not, so the pipe listed a Mouth slot that does not exist.
-- Rendering (`gameplay/misc #20`, 2026-11-02): Curios draws an item in any slot only through a renderer registered for
-  the item. Botania's masks and the Cob Pipe have one and draw from Face. Simple Hats instead draws hats from its own
-  layer and only for the slot named `head`, so a mask in Face was invisible; Creative Compat's
-  `SimpleHatsFaceSlotMixin` makes that check accept `face` too (cosmetic stack and the slot's render toggle as for head).
-- Feet slot not showing (scratchpad 2026-11-02, `gameplay/misc #19`): the last played session (`logs/latest.log`, 2026-10-31)
-  predates the IMC registration (2026-11-01, Creative Common 1.1.07 installed 2026-11-02 00:18), so the old datapack files
-  were in use and no pack slot existed. No code change: CS-07 on the 1.1.07 jar is the check.
-- Wardrobe and Portable Wardrobe tag only `minecraft:air` under hands, so no other item landed there.
-- IMC slots need the Creative Common jar on both sides and a full restart; an existing save picks them up on next join (CS-01).
-  A world's `serverconfig/curios-server.toml` `curiosSettings` can also define slots; the pack leaves it empty.
+- Slots from other mods stay: head, necklace, back, body, bracelet, ring, belt, charm, curio. MCA's five rings are in
+  `curios:ring`, Wardrobe's scarves in `curios:necklace` as well as head. Tags:
+  [Compat](../kubejs/data/creativecompat/kubejs/tags/curiostags.js), [Equipment](../kubejs/data/creativeequipment/kubejs/tags/curiostags.js),
+  [pack](../kubejs/server_scripts/tags/curiostags.js), Creative Delight's `corn_delight/tags.js` (Cob Pipe).
+- **Darkened icons:** no mod has slot art for Mouth, Spyglass and Compass, so `compat/client/SlotShades` and
+  `ShadedCurioSlot` draw the item itself, darkened, in the empty slot. No pack texture.
+- **Older worlds** (`mixin/CuriosLoadMixin`, `PackSlots.prepareLoad`): the Face slot (until 2026-12-14) is gone; its item moves to
+  Mouth when it is a mouth item, else to Eyes. Simple Hats' cosmetic head slot is gone too (`interface #39`); a hat in it goes
+  to the inventory, or drops when that is full.
+- **Config** (`creativeequipment-common.toml` `[curios]`, restart): `compass` (slot and HUD, default on), `disabledSlots`
+  (slot types removed for every player; their items go back to the inventory). `mixin/CuriosSlotTypesMixin` removes types, which
+  Curios itself cannot.
+- **Slot dump:** `/dumpcurios` (Creative Devtools `dump/CuriosDump`) writes every slot type and the items that fit it.
+- **Hats on death:** Simple Hats' `keepHatOnDeath` is false, so a worn hat goes to the corpse like every other curio.
+- Simple Hats adds every hat to `curios:head` by a mixin, so its masks and pipes also stay valid in a head slot. It draws hats
+  from its own layer, only for `head`; Creative Compat's `SimpleHatsFaceSlotMixin` makes that check accept `eyes` and `mouth`.
+  Everything else draws through a Curios renderer registered for the item.
+- Curios builds the "Slot:" tooltip line from every `curios:*` item tag, registered or not.
 
 ## 1. Rule: every Curios item shows its slots in the tooltip
 
@@ -59,72 +57,81 @@ current line to all items (wording is Curios'). The stepstools' own "Worn in the
 Owner idea (scratchpad 2026-10-29, TODO `largecontent/mod-additions #32`): Terraria-like accessories for these slots
 (defense, abilities, effects). Which accessories and their design are open; nothing built.
 
-## 2. Quiver slot
+## 2. Slots a belt opens
 
-**BUILT 2026-12-12, not installed, untested in game** (row `temperature #101`, decision CS-180 in
-[plan_cold_sweat.md](plan_cold_sweat.md) 11.4; owner ruling 2026-12-12). Supplementaries' quiver (`supplementaries:quiver`)
-goes in three Curios slots: a **quiver** slot that exists only while a belt is worn, the **belt** slot and the **back**
-slot (back comes from Supplementaries' own `curios:back` tag). Supplementaries finds a worn quiver in any Curios slot
-(`CuriosCompatImpl.getEquippedQuiver`, `findCurios` over all slots), so all three work for its arrows. The Nock Enough
-Arrows quiver is removed from the pack.
+Rows `temperature #101` (quiver, CS-180), `creative-compat-publish #53`, `#54`. An item in `#creativeequipment:belts` worn in
+the first belt slot adds one Quiver slot, one Spyglass slot and two Charm slots. The belts are Botania's Sojourner's Sash,
+Globetrotter's Sash, Tectonic Girdle and Planestrider's Sash; a basic belt from another mod is the search row
+`creative-compat-publish #63`.
 
 | Part | How |
 |---|---|
-| Slot type `quiver` | IMC from Creative Equipment `compat/CuriosSlots`: size 0, priority 181 (drawn right under belt 180, above feet 190), icon `supplementaries:gui/slots/quiver` (Supplementaries' own empty-slot art, stitched into the block atlas by `CreativeEquipment.ClientModEvents#onTextureStitch`; Curios' `empty_curio_slot` without Supplementaries). No pack texture |
-| Opening | Curios 5.1.x item slot modifiers: `compat/QuiverSlot` adds a `+1 quiver` slot modifier (fixed UUID) to any item in `#creativeequipment:belts` worn in the first belt slot (index 0, not cosmetic) through `CurioAttributeModifierEvent`. Curios applies it when the belt goes in, removes it when the belt comes out, saves it with the player and syncs it to the client. The belt's tooltip shows it as "+1 Quiver Slots" |
-| Belt comes off | The slot shrinks to 0; Curios gives its quiver to the player (`ItemHandlerHelper.giveItemToPlayer`: inventory, or dropped when full). Nothing is deleted |
-| Login and respawn | Curios copies slot modifiers to the respawned player even when the belt dropped at death; `QuiverSlot` removes the modifier on login and respawn when belt slot 0 holds no belt |
-| Belts | `#creativeequipment:belts` = Botania's Sojourner's Sash, Globetrotter's Sash, Tectonic Girdle, Planestrider's Sash ([curiostags.js](../kubejs/data/creativeequipment/kubejs/tags/curiostags.js), item_dict `i.t_belts`) |
-| Quiver items | `#curios:quiver` (and `#curios:belt`) = Supplementaries' quiver, same script (`i.t_curios_quiver`) |
-| Shift-click order | quiver -> belt -> back. Curios fills slots in slot-type priority order, where back (80) is before belt (180), and reordering the presets would move every other item. Creative Equipment `mixin/CuriosQuiverQuickMoveMixin` (on `CuriosContainer.quickMoveStack`, gated on Curios) sends a `#curios:quiver` item shift-clicked from the inventory, hotbar or offhand to the first free accepting quiver, belt or back slot shown, in that order (`QuiverSlotRules.pick`); otherwise Curios' own rule runs. Every curio slot counts: the Curios screen has no paging (section 3) |
-| Right-click equip | Not applicable: Curios' right-click equip works only for items with a curio capability, and Supplementaries' quiver has none (right click keeps Supplementaries' own use) |
-
-The item tags come from Creative Common's item_dict keys, so the slot opens only once a Creative Common jar with those
-keys is installed; until then the tags are empty and the slot stays closed. Rules and constants are in
-`QuiverSlotRules` (plain Java), checked headless by `tools/test_quiver_slot.sh`. Live check: CSW-108 in
-[user_checks.md](testing/user_checks.md).
+| Opening | Curios 5.1.x item slot modifiers with fixed ids (`PackSlotRules.BELT_OPENS`), added through `CurioAttributeModifierEvent` (`PackSlots.onCurioModifiers`). Curios applies them when the belt goes in, on the player's next tick, saves and syncs them, and lists them in the belt's tooltip |
+| Belt comes off | The slots shrink and Curios gives their items to the player (inventory, or dropped when full) |
+| Login and respawn | Curios copies slot modifiers to the respawned player even when the belt dropped at death; `PackSlots` removes them when the first belt slot holds no belt |
+| Shift-click order | quiver -> belt -> back; spyglass -> belt; Eyes items -> eyes -> head; Mouth items -> mouth -> head; compasses -> compass (`PackSlotRules.ORDERS`, `mixin/CuriosPackQuickMoveMixin`). With none of them free, Curios' own order (slot-type priority) runs |
+| Worn quiver | Supplementaries finds a quiver in any Curios slot, so all three places work for its arrows |
 
 ## 3. Curios screen layout
 
-**BUILT 2026-12-12, installed, untested in game** (row `interface #35`; owner ruling 2026-12-12). Curios 5.1.6.4 shows
-8 curio slots and a scroll bar; its client config has no layout option. Creative Equipment replaces the paging: every
-visible curio slot is shown at once, in columns of up to 8 slots (the inventory panel's height) that grow to the LEFT
-of the inventory. Slot order is Curios' menu order (slot-type priority): top to bottom, then the next column further
-left. Layout math is plain Java in `compat/CuriosColumns`, checked headless by `tools/test_curios_columns.sh`.
+Rows `interface #35`, `#40`, `creative-compat-publish #44`; design approved 2026-12-05
+([preview](creative_compat_gui/curios_columns_preview.png)). Every visible curio slot shows at once, in columns of up to 8
+that grow to the left of the inventory, in Curios' menu order. Layout math is plain Java in `compat/CuriosColumns`, checked by
+`tools/test_curios_columns.sh`.
 
 | Part | How |
 |---|---|
-| Menu | `mixin/CuriosContainerColumnsMixin` on `CuriosContainer.scrollToIndex` (Curios' slot builder, run on open and by `resetSlots` whenever a slot count changes): the page size 8 becomes unlimited and each new `CurioSlot` / `CosmeticCurioSlot` is placed by `CuriosColumns` (slot k: column k / 8, row k % 8). `canScroll` is false and `scrollTo` does nothing. Every curio slot is in the menu, so Curios' own shift-click (to slots 46 and up) and the quiver order (section 2) see all of them |
-| Columns | Column 0 is Curios' own column (slot x -18, cosmetic x -37). Each further column is 20 px left (39 with cosmetic slots: when any slot type has cosmetics every column is cosmetic-wide, as Curios' own flag works). Two pixels part the slot frames of neighboring columns, and a slot's render toggle button (top right, 8x8) stays clear of the next column |
-| Panel art | Curios' own strip (`curios:textures/gui/inventory.png`, u 0 width 27, or u 92 width 46 with cosmetics) drawn once per column, right to left, so each strip covers the left border of the one to its right and the columns join into one panel; a shorter last column gets its own bottom border. Cosmetic slot frames as Curios draws them. No new texture |
-| Screen | `mixin/CuriosScreenColumnsMixin` (client): no scroll bar, scroll bar click area or its 30 px; the recipe book's room (`widthTooNarrow`, needed width 379 + 2 x panel extent, at least Curios' 431) and the screen position count every column. With the book open beside the inventory the panel starts right of the book; otherwise the screen is centered and moved right when the panel would leave the left edge (the inventory never leaves the right edge). Render toggle buttons follow their slots (Curios' `updateRenderButtons`) |
-| Slots opening at runtime | When the client menu rebuilds (Curios' slot-modifier sync, e.g. the quiver slot opening with a belt), `compat/CuriosScreenColumnsClient` lays the open Curios screen out again as on a window resize: position, panel, buttons and recipe book follow at once |
-| JEI | `mixin/CuriosJeiAreaMixin` (client, needs Curios and JEI) widens the area Curios' JEI handler keeps free of JEI's item list to every column; the recipe book areas stay |
-| Other mods | No other jar in the pack references Curios' screen or menu classes (checked 2026-12-12: corpsecurioscompat and Creative Compat's corpse code use only the Curios API). The creative inventory has only Curios' button (no tab in 5.1.6.4), which opens this screen |
+| Menu | `mixin/CuriosContainerColumnsMixin` on `CuriosContainer.scrollToIndex`: the page size 8 becomes unlimited and each slot is placed by `CuriosColumns` (slot k: column k / 8, row k % 8). `canScroll` is false. Curios' own shift-click sees every slot |
+| Columns | Slots are 18 px apart both ways: x -23 - 18 x column, y 8 + 18 x row. The panel is 10 + 18 x columns wide |
+| Panel | Drawn in code: one Engineer's wood panel with a 3 px margin and 2 px gold dividers (`mixin/CuriosScreenColumnsMixin`, Creative Compat's `client/WoodPanel`). The wood is `kubejs/assets/creativecompat/textures/gui/wood_panel.png`, cut from the pack's own inventory art ([sources.csv](texture_sources/sources.csv)) |
+| Screen | No scroll bar or its click area; the recipe book's room and the screen position count every column; a click on the panel with a held item does not drop it. Render toggle buttons follow their slots |
+| Slots opening at runtime | When the client menu rebuilds (a belt put on), `compat/CuriosScreenColumnsClient` lays the open screen out again as on a window resize |
+| JEI | `mixin/CuriosJeiAreaMixin` keeps JEI's item list off every column |
+| Attributes screen | The L2 Library tab's screen uses the same panel with light text ([creative_compat.md](creative_compat.md) section 1, inventory screens) |
 
-Mixins are gated on Curios in `EquipmentMixinPlugin` (the JEI one on both mods). Live check: CSW-109 in
-[user_checks.md](testing/user_checks.md).
+Mixins are gated on Curios in `EquipmentMixinPlugin` (the JEI one on both mods).
+
+## 4. Worn compass on the HUD
+
+Row `creative-compat-publish #52` (ruling R5). A compass in the Compass slot is drawn as the whole item, needle included, one slot
+left of the hotbar, with the distance to its target above it ("85 m", "12.3 km"; no text when it points at nothing). It moves one
+more slot left while the offhand box shows or the player is left-handed. `compat/client/CompassHud` (Forge overlay above the
+hotbar), rules in `compat/CompassHudRules`.
 
 ## 7. Tests
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): rerun pending (batch fault) SQ-CSI-01.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-CSI-01.
 
-- [ ] **CS-01:** The Curios screen shows a Hands and a Face slot (Face has the helmet icon, not the missing texture) on a player in an existing world.
-- [ ] **CS-02:** Falconry Glove goes in Hands and nowhere else; nothing else is accepted in Hands. *2026-12-04 scratch server (r1204, SQ-W4D-05): the recipe, tag, data or server half only passed; the rest needs the game.*
-- [ ] **CS-03:** Chalk stick, smoking pipe, the six Simple Hats masks and the three Botania cosmetic masks go in Face; a Simple Hats mask also still goes in Head.
+- [ ] **CS-01:** The Curios screen shows Hands, Eyes, Mouth, Feet and Compass slots on a player in an existing world, no Face slot and no cosmetic head slot.
+- [ ] **CS-02:** The Falconry Glove and the Faraday Gloves go in Hands and nowhere else; nothing else is accepted in Hands. The Falconry Glove is drawn on the hand in third person. *2026-12-04 scratch server (r1204, SQ-W4D-05): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **CS-03:** Shift-click a Simple Hats mask, a pair of glasses, a Botania mask and Create goggles: each goes to Eyes; a chalk stick, smoking pipe and lollipop go to Mouth; a second mask goes to Head.
 - [x] **CS-04:** `/curios list` shows `hands`, `face` and `feet`. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-05).*
-- [ ] **CS-05:** Slot names read "Hands" and "Face" (no raw `curios.identifier` key).
-- [ ] **CS-06 Once the Cob Pipe exists:** it goes in Face. *2026-12-04 scratch server (r1204, SQ-W4D-05): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **CS-05:** Every slot name on the Curios screen is text (no raw `curios.identifier` key), also in item tooltips ("When over eyes:").
+- [ ] **CS-06:** The Cob Pipe goes in Mouth, worn together with a mask in Eyes. *2026-12-04 scratch server (r1204, SQ-W4D-05): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **CS-07:** The Curios screen shows a Feet slot (boots icon, "Feet"); only stepstools go in it; `/curios list` shows `feet` from `creativeengineering`.
 - [ ] **CS-08:** Hover a stepstool, a Simple Hats mask, the Falconry Glove and the Cob Pipe: one gold "Slot: ..." line each
-  (Feet; Face, Head; Hands; the Cob Pipe's registered slots), never two (same check as TT-40).
-- [ ] **CS-09 Hover the Cob Pipe:** the slot line reads Face, Head (no Mouth). Right click it with an empty Face slot: it goes in Face.
-- [ ] **CS-10:** Wear a Simple Hats mask (hockey mask) in Face: drawn on the head in third person; toggle the slot's render
-  button off: hidden. A Botania cosmetic mask and the Cob Pipe in Face are drawn too.
+  (Feet; Eyes, Head; Hands; Mouth, Head), never two (same check as TT-40).
+- [ ] **CS-09 Hover the Cob Pipe:** the slot line reads Mouth, Head. Right click it with an empty Mouth slot: it goes in Mouth.
+- [ ] **CS-10:** Wear a Simple Hats mask (hockey mask) in Eyes: drawn on the head in third person; toggle the slot's render
+  button off: hidden. A Botania cosmetic mask in Eyes and the Cob Pipe in Mouth are drawn too.
+- [ ] **CS-11 (capture):** Curios screen with a sash, spyglass and compass worn: one wood panel left of the inventory, slots 18 px apart, no gap between columns, darkened icons in the empty Mouth, Spyglass and Compass slots.
+- [ ] **CS-12 (capture):** Attributes screen: the same wood panel, light text that reads well.
+- [ ] **CS-13 (capture):** Worn compass, offhand empty: the whole compass one slot left of the hotbar, the distance above it.
+- [ ] **CS-14 (capture):** The same with a shield in the offhand: one more slot left, clear of the offhand box.
+- [ ] **CS-15:** A world saved before 2026-12-14 with a mask in Face and a hat in the cosmetic head slot: after joining, the mask is in Eyes (a pipe: in Mouth) and the hat is in the inventory.
+- [ ] **CS-16:** Put on a Botania sash: a Quiver, a Spyglass and two more Charm slots open, and its tooltip lists them. Fill them, take the sash off: the items come back to the inventory. Rejoin and die once with the sash on: slot counts stay right.
+- [ ] **CS-17:** Shift-click a spyglass with a sash on: Spyglass slot; a second one with the belt slot free: belt slot. The worn spyglass shows at the hip.
+- [ ] **CS-18:** Only compasses go in the Compass slot. Walk: the needle and the distance follow spawn. A lodestone compass and, after a death, a recovery compass point at their own target; one with no target shows no distance.
+- [ ] **CS-19:** `[curios] compass = false`, restart: no Compass slot and no HUD; the worn compass is in the inventory.
+- [ ] **CS-20:** MCA's five rings (engagement, wedding, matchmaker) go in the ring slots.
+- [ ] **CS-21:** Die with a Simple Hats hat worn: it is in the corpse, not on the respawned player.
+- [ ] **CS-22:** `/dumpcurios` writes its file and says where; it lists every slot type of `/curios list`.
 
 ## 8. History
 
 - 2026-11-17: Tests renumbered 7 (was 2) to match the writeup layout; History added (plan_rules_fixes.md V-53).
 - 2026-12-12: Section 2, quiver slot (temperature #101, CS-180).
 - 2026-12-12: Section 3, Curios screen layout without a scroll bar (interface #35).
+- 2026-12-14: plan [plan_curios_inventory.md](plan_curios_inventory.md): Face split into Eyes and Mouth, Spyglass and Compass slots, sashes add
+  charm slots, cosmetic head slot removed, wood panel drawn in code at an 18 px pitch, compass HUD. `QuiverSlot` became `PackSlots`.
