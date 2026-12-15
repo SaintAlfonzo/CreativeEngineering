@@ -524,6 +524,8 @@ public final class CompatConfig {
 	/** Screen look (client side): {@code mixin/ScreenBackgroundDimMixin}. */
 	public static final class Screens {
 		public final ForgeConfigSpec.BooleanValue dimWorldBehindScreens;
+		public final ForgeConfigSpec.BooleanValue hideLightmansButtons;
+		public final ForgeConfigSpec.BooleanValue curiosCosmeticButtons;
 
 		private Screens(ForgeConfigSpec.Builder b) {
 			b.comment("Screen look (client side).").push("screens");
@@ -533,6 +535,13 @@ public final class CompatConfig {
 					"Off: the world stays undimmed. Menus outside a world (title screen) are unchanged.",
 					"Takes effect the next time a screen draws."
 			).define("dimWorldBehindScreens", true);
+			hideLightmansButtons = b.comment(
+					"Take Lightman's Currency's Team Manager and notification buttons off the survival and creative",
+					"inventory. The Team Manager opens with its key (Alt+T); notifications are still written to the chat."
+			).define("hideLightmansButtons", true);
+			curiosCosmeticButtons = b.comment(
+					"The Curios screen has a Cosmetic Armor button and the Cosmetic Armor screen a Curios button."
+			).define("curiosCosmeticButtons", true);
 
 			b.pop(); // screens
 		}
@@ -874,6 +883,7 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.BooleanValue sectionedScreen;
 		public final ForgeConfigSpec.IntValue curioCap;
 		public final ForgeConfigSpec.IntValue frozenRiseTime;
+		public final ForgeConfigSpec.BooleanValue debugCurios;
 
 		private Corpses(ForgeConfigSpec.Builder b) {
 			b.comment("Corpse mod decay on world time (server side). Times are in ticks (20 = 1 second, 24000 = 1 in-game day)",
@@ -911,6 +921,8 @@ public final class CompatConfig {
 			frozenRiseTime = b.comment("Frozen corpses (snow drifts): ticks after one is fully looted before it rises as a stray or a",
 					"Frostbitten (1200 = 1 minute). Putting an item back resets it. Applies whether or not enabled is on.")
 					.defineInRange("frozenRiseTime", 1200, 0, Integer.MAX_VALUE);
+			debugCurios = b.comment("Log every curio at death, in the corpse and when it is put back on, to trace a lost or doubled item.")
+					.define("debugCurios", false);
 
 			b.pop(); // corpses
 		}

@@ -1,0 +1,321 @@
+{
+  "group": "CUR",
+  "world": "flat_curios",
+  "biome": "minecraft:plains",
+  "client_config": {},
+  "tests": [
+    {
+      "id": "CS-11",
+      "covers": [
+        "curios plan"
+      ],
+      "title": "Curios panel on Engineer's wood",
+      "expect": "One wood panel left of the inventory, level with its top: slots 18 px apart with 2 px gold dividers and a wood margin, no gap between columns; sash, spyglass and compass worn; Mouth, spyglass and compass slots shaded when empty; tabs, effects and JEI do not cover it.",
+      "steps": [
+        {
+          "macro": "clean_shot"
+        },
+        {
+          "cmd": "gamemode survival @s"
+        },
+        {
+          "cmd": "spawnpoint @s $X $Y $Z",
+          "allow_fail": true
+        },
+        {
+          "cmd": "tp @s $X+0.5 $Y $Z+0.5 -90 5"
+        },
+        {
+          "wait": 10
+        },
+        {
+          "cmd": "item replace entity @s hotbar.0 with item_dict:travel_belt"
+        },
+        {
+          "cmd": "item replace entity @s hotbar.1 with minecraft:spyglass"
+        },
+        {
+          "cmd": "item replace entity @s hotbar.2 with minecraft:compass"
+        },
+        {
+          "cmd": "item replace entity @s hotbar.3 with minecraft:elytra"
+        },
+        {
+          "wait": 5
+        },
+        {
+          "press": "g"
+        },
+        {
+          "wait": "screen:CuriosScreen"
+        },
+        {
+          "wait": 10
+        },
+        {
+          "click_slot": 36,
+          "shift": true
+        },
+        {
+          "wait": 5
+        },
+        {
+          "click_slot": 37,
+          "shift": true
+        },
+        {
+          "wait": 5
+        },
+        {
+          "click_slot": 38,
+          "shift": true
+        },
+        {
+          "wait": 5
+        },
+        {
+          "click_slot": 39,
+          "shift": true
+        },
+        {
+          "wait": 5
+        },
+        {
+          "wait": 10
+        },
+        {
+          "hover": {
+            "anchor": "gui",
+            "x": 90,
+            "y": -30
+          }
+        },
+        {
+          "wait": 5
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "full",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair"
+          ]
+        },
+        {
+          "name": "panel",
+          "crop": "rect:120,60,320,240",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair"
+          ],
+          "pad": 0
+        }
+      ]
+    },
+    {
+      "id": "CS-12",
+      "covers": [
+        "curios plan"
+      ],
+      "title": "Attributes panel on Engineer's wood",
+      "expect": "The Attributes screen is the same wood panel with light text that reads well.",
+      "steps": [
+        {
+          "macro": "clean_shot"
+        },
+        {
+          "cmd": "gamemode survival @s"
+        },
+        {
+          "cmd": "spawnpoint @s $X $Y $Z",
+          "allow_fail": true
+        },
+        {
+          "cmd": "tp @s $X+0.5 $Y $Z+0.5 -90 5"
+        },
+        {
+          "wait": 10
+        },
+        {
+          "press": "e"
+        },
+        {
+          "wait": 15
+        },
+        {
+          "widgets": true
+        },
+        {
+          "click_widget": {
+            "class": "TabAttributes"
+          }
+        },
+        {
+          "wait": 15
+        },
+        {
+          "screen_info": true
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "full",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-13",
+      "covers": [
+        "curios plan"
+      ],
+      "title": "Compass beside the hotbar, offhand empty",
+      "expect": "The whole compass, its needle pointing at spawn, one slot left of the hotbar, level with the hotbar items; the distance in m above it.",
+      "steps": [
+        {
+          "macro": "clean_shot"
+        },
+        {
+          "cmd": "gamemode survival @s"
+        },
+        {
+          "cmd": "spawnpoint @s $X $Y $Z",
+          "allow_fail": true
+        },
+        {
+          "cmd": "tp @s $X+0.5 $Y $Z+0.5 -90 5"
+        },
+        {
+          "wait": 10
+        },
+        {
+          "cmd": "item replace entity @s hotbar.0 with minecraft:compass"
+        },
+        {
+          "wait": 5
+        },
+        {
+          "press": "g"
+        },
+        {
+          "wait": "screen:CuriosScreen"
+        },
+        {
+          "wait": 10
+        },
+        {
+          "click_slot": 36,
+          "shift": true
+        },
+        {
+          "wait": 5
+        },
+        {
+          "screen": "close"
+        },
+        {
+          "wait": 20
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "rect:150,290,340,70",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair"
+          ],
+          "pad": 0
+        },
+        {
+          "name": "full",
+          "crop": "full",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-14",
+      "covers": [
+        "curios plan"
+      ],
+      "title": "Compass beside the hotbar, offhand box shown",
+      "expect": "The compass and its distance one more slot left, clear of the offhand box.",
+      "steps": [
+        {
+          "macro": "clean_shot"
+        },
+        {
+          "cmd": "gamemode survival @s"
+        },
+        {
+          "cmd": "spawnpoint @s $X $Y $Z",
+          "allow_fail": true
+        },
+        {
+          "cmd": "tp @s $X+0.5 $Y $Z+0.5 -90 5"
+        },
+        {
+          "wait": 10
+        },
+        {
+          "cmd": "item replace entity @s hotbar.0 with minecraft:compass"
+        },
+        {
+          "wait": 5
+        },
+        {
+          "press": "g"
+        },
+        {
+          "wait": "screen:CuriosScreen"
+        },
+        {
+          "wait": 10
+        },
+        {
+          "click_slot": 36,
+          "shift": true
+        },
+        {
+          "wait": 5
+        },
+        {
+          "screen": "close"
+        },
+        {
+          "cmd": "item replace entity @s weapon.offhand with minecraft:shield"
+        },
+        {
+          "wait": 20
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "rect:150,290,340,70",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair"
+          ],
+          "pad": 0
+        }
+      ]
+    }
+  ]
+}

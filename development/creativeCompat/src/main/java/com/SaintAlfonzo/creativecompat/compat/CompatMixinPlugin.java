@@ -213,6 +213,9 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("copycats", "[2.2.2+mc.1.19.2-forge,2.3)"),
 			Map.entry("portalgun", "[5.0.0,5.1)"),
 			Map.entry("imm_ptl_core", "[2.3.7,2.4)"),
+			Map.entry("corpsecurioscompat", "[2.2.2,2.3)"),
+			Map.entry("cosmeticarmorreworked", "[1.19.2-v1a,1.19.2-v2)"),
+			Map.entry("elytraslot", "[6.1.2,6.2)"),
 			Map.entry("corpse", "[1.19.2-1.0.17,1.19.2-1.1)"),
 			Map.entry("curios", "[1.19.2-5.1.6.4,1.19.2-5.2)"),
 			Map.entry("breezy", "[1.0.8,1.1)"),
@@ -266,6 +269,12 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IwThinIceDestroyMixin", List.of("immersive_weathering")),
 			// Transfer Items returns curios to their recorded slots (corpse/CorpseCurios, plan_corpses.md 3.6 item 4)
 			Map.entry("CorpseTransferMessageMixin", List.of("corpse", "curios")),
+			Map.entry("CosArmorQuickMoveMixin", List.of("cosmeticarmorreworked")),
+			Map.entry("CorpseCuriosCompatLayoutMixin", List.of("corpse", "corpsecurioscompat", "curios")),
+			// Worn elytra stay in their Curios slot and follow its eye button (compat/ElytraOwnSlot)
+			Map.entry("ElytraSlotCanEquipMixin", List.of("elytraslot", "curios")),
+			Map.entry("CustomizableElytraCanEquipMixin", List.of("customizableelytra", "curios")),
+			Map.entry("CustomizableElytraRenderToggleMixin", List.of("customizableelytra", "curios")),
 			// GeckoLib item in the hotbar flushing ImmediatelyFast's HUD item batch (plan_portal_gun.md 2)
 			Map.entry("GeckoItemHudBatchMixin", List.of("geckolib3", "immediatelyfast")));
 

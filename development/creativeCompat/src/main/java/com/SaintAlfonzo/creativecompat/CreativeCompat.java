@@ -123,6 +123,11 @@ public class CreativeCompat {
 		if (ModList.get().isLoaded("beautify")) {
 			BotanistPot.register(modEventBus);
 		}
+		// Inventory screens ([screens]): no Lightman's Currency team and notification buttons (Alt+T opens the Team
+		// Manager), Curios and Cosmetic Armor open from each other (client/InventoryButtons).
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			com.SaintAlfonzo.creativecompat.client.InventoryButtons.register(modEventBus);
+		}
 		// Flower box plant models: glow berries / lichen (Supplementaries, Another Furniture, the botanist pot).
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			modEventBus.addListener(PlantBoxModelsClient::onRegisterAdditional);

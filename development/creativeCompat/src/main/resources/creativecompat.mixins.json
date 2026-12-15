@@ -75,6 +75,10 @@
     "CorpseGuisMixin",
     "CorpseNameMixin",
     "CorpseTransferMessageMixin",
+    "CorpseCuriosCompatLayoutMixin",
+    "CosArmorQuickMoveMixin",
+    "ElytraSlotCanEquipMixin",
+    "CustomizableElytraCanEquipMixin",
     "StrayBareMixin",
     "StrayBareSaveMixin"
   ],
@@ -139,6 +143,7 @@
     "PortalGunRendererOpaqueMixin",
     "SignTextDistanceMixin",
     "CorpseRendererMixin",
+    "CustomizableElytraRenderToggleMixin",
     "CorpseScreenMixin",
     "CorpseInventoryScreenMixin",
     "StrayClothingBareMixin"
