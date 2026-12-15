@@ -152,6 +152,13 @@ public class CreativeEquipment {
 			}
 		}
 
+		/** The worn compass beside the hotbar (creative-compat-publish #52). */
+		@SubscribeEvent
+		public static void onRegisterOverlays(net.minecraftforge.client.event.RegisterGuiOverlaysEvent event) {
+			if (ModList.get().isLoaded("curios"))
+				com.SaintAlfonzo.creativeequipment.compat.client.CompassHud.registerOverlay(event);
+		}
+
 		@SubscribeEvent
 		public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
 			if (ModList.get().isLoaded("curios")) {

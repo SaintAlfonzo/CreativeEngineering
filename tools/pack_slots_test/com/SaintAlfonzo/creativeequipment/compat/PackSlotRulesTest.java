@@ -87,6 +87,17 @@ public class PackSlotRulesTest {
 		check(PackSlotRules.faceTarget(true).equals("mouth") && PackSlotRules.faceTarget(false).equals("eyes"),
 				"a pipe worn in Face moves to Mouth, anything else to Eyes");
 
+		// the compass beside the hotbar
+		int box = 480 / 2 - 91 - 29; // vanilla's offhand box, 29 px wide
+		int near = CompassHudRules.itemX(480, false, true);
+		int far = CompassHudRules.itemX(480, false, false);
+		check(near == 480 / 2 - 91 - 26 && near + 16 <= 480 / 2 - 91, "offhand empty: where the offhand item would be");
+		check(far == near - 20 && far + 16 <= box, "offhand box shown: one more slot left, clear of the box");
+		check(CompassHudRules.itemX(480, true, true) == far && CompassHudRules.itemX(480, true, false) == far,
+				"left-handed: clear of the Thermometer gauge on that side");
+		check(CompassHudRules.distance(3, -4).equals("5 m") && CompassHudRules.distance(0, 9999).equals("9999 m")
+				&& CompassHudRules.distance(12345, 0).equals("12.3 km") && CompassHudRules.distance(0.2, 0).equals("0 m"), "distance text");
+
 		if (fails == 0) System.out.println("ALL " + checks + " OK");
 		else System.out.println(fails + " FAILED of " + checks);
 	}
