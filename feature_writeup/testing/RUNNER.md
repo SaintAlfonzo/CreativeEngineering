@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-14 17:20
-State: released
-Runner: r1213b runner (subagent of orchestrator 2026-12-13b, unattended), plan [scratch_run_2026-12-13.md](scratch_run_2026-12-13.md)
+Updated: 2026-12-14 20:45
+State: idle
+Runner: -
 ETA: -
-Phase: released 2026-12-14 at the owner's wrap-up; resume point `qrun.py drive resume r1213b9` (steps 4 to 9 left: CSW-02, CSW-24, CSW-54, FBB-13, MS-30, SQ-EFB-03, SQ-EFB-09, ST-240); wave 5 pair batches and CQ-JT-01 not run
-Run: r1213b9 stopped 2026-12-14 at step 3 of 9 (resumable); no JVM up
+Phase: -
+Run: r1214a stopped 2026-12-14 20:31 at the owner's wrap-up, 13/16 steps (resumable `qrun.py drive resume r1214a`): PASS 7, FAIL 4, BATCH-FAULT 3; client block not run; the Elements build was never swapped in (generators-and-tests #75); [scratch_run_2026-12-14.md](scratch_run_2026-12-14.md) 8
+Previous: r1213b9 stopped 2026-12-14 at step 3 of 9; its 8 unrun ids are taken into r1214a
 Previous: r1212Lr2 superseded 2026-12-13 23:50 by the orchestrator (its jars predate the 2026-12-13 Creative Elements rebuilds; its 16 open ids run on the installed pack in r1213b; [orchestration_2026-12-13b.md](orchestration_2026-12-13b.md))
 Previous: r1212Lr2 stopped 2026-12-13 14:45: 0/7 steps done (stopped, resumable); qrun.py drive status r1212Lr2
 Previous: r1212 finished 2026-12-12 21:18 (owner wrap-up): wave 1 (1.3.0 / 1.3.1 out-of-date tests, drives r1212s, r1212sr, 8 client rows) and wave 2 slices 1 to 5 plus 5 steps of slice 6 (drives r1212w2 to r1212w7, oldest out-of-date ids): about 360 ids, PASS about 290; batch faults to fix listed in [scratch_run_2026-12-12.md](scratch_run_2026-12-12.md) 3
