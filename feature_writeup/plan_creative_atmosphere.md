@@ -1977,3 +1977,14 @@ Merge risks:
 
 Merge regression found by the logs of the first merged boot: the code read the item physics and melting tags under
 `creativecompat`, the scripts wrote them under `creativeatmosphere`; fixed the same day (both `creativeatmosphere`).
+
+### 17.2 State after the build (2026-12-16)
+
+All rows that were not pinned are built, installed and tested. Verdicts:
+[scratch_run_2026-12-16.md](testing/scratch_run_2026-12-16.md); looks for the owner: [user_checks.md](testing/user_checks.md).
+
+- Open questions: CA-Q4 to CA-Q7. CA-Q7 comes from the run: falls in the End cost almost nothing (`misc-gameplay #14`), because Create:
+  Gravity already shrinks them.
+- Not chased: `biomes #23`.
+- Without a live row: `temperature #111`, `#143`, `#147`, `#154`, `#155`, `seasons #3`.
+- Next: the owner's looks and answers, then ATM-01 to ATM-03 in game.

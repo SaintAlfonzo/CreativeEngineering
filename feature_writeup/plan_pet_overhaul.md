@@ -188,3 +188,5 @@ used while the same cat is in the DI queue.
 - 2026-12-16: step 8 built (Compat `cats/CatWhiskers`, Common `effect/CatsGrace`, brew in Creative Brewing). Scratch run
   r1216p, batch `tools/scratch_query/batches/r1216p/whiskers.qb`: SQ-PET-50 to -53 PASS. Two batch faults on the way: a
   summoned owned cat sits (Cozy's swap), and Cozy refuses Wander for a cat without a home.
+- 2026-12-16: every row that PET-53 does not rule out is built, installed and tested, `largecontent/mod-additions #34` stays In
+  Progress. Left for the owner: looks CQ-PET-01 to -03 ([user_checks.md](testing/user_checks.md)) and PETS-01 to PETS-13 in game.

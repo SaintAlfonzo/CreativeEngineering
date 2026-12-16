@@ -30,6 +30,13 @@ One code session at a time; each phase ends as section 4 says.
 
 O2 replaces what `mod-integration #156` tests, and O1 removes what `mod-integration #157`, `mod-integration #160` test for coins: skip those checks.
 
+### State after the build (2026-12-16)
+
+O1 to O3 and O5 are built, installed and tested; O4 is pinned. Verdicts:
+[scratch_run_2026-12-16.md](../testing/scratch_run_2026-12-16.md); looks for the owner: [user_checks.md](../testing/user_checks.md).
+Pick block needed a second fix: `ForgeHooks.onPickBlock` is never called on Forge 1.19.2, so the mixin sits in `Minecraft.pickBlock`
+(`mod-integration #203`). SQ-OXD-15 needs a server and a client at once and did not run.
+
 ### Build notes (2026-12-16, code read, nothing run)
 
 `OXM` = the `creativeoxidation` member of Creative Engineering; EC = Everything Copper.
