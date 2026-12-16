@@ -1498,10 +1498,10 @@
           "note": "Meta structure with an anchor: never picked by this weight; it takes \"share\" (meta_structures.json) of the slots its anchors win here, so no member's rate changes. Keep the weight at 1."
         },
         "creativeworldgen:sky_island": {
-          "weight": 100,
+          "weight": 33,
           "frequency": 0.985,
           "fit_keep": false,
-          "note": "Sky Structures' floating island (one template, 135 to 165 blocks up), standalone since 2026-11-06; also a part of meta/sky_village_islands."
+          "note": "Sky Structures' floating island (one template by the biome below, 135 to 165 blocks up), a third as often since 2026-12-16 (weight 100 -> 33, sky-structures #1), standalone since 2026-11-06; also a part of meta/sky_village_islands."
         }
       }
     },

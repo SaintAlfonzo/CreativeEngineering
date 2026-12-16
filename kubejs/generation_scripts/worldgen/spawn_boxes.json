@@ -24,6 +24,9 @@
     "gear from kubejs/server_scripts/mobs/end_divers.js (mobs/pillagers #2).",
     "Allay boxes (category creature, pool allay) sit on unboxed mystical structures (mobs/spawns #5). One box per",
     "structure: a structure that already has a monster box can not take an allay box too.",
+    "Philip's Ruins (ruins_*, structure-contents #4): a mob mix by ruin class, in place of its 99 spawners, which the",
+    "template filter removes ([worldgen.systems] removeSpawnersIn). No wither skeletons outside the Nether; the sculk",
+    "dungeon and the End ruins had no spawners and get no box.",
     "The T&T mushroom fields outpost has no box on purpose: no mobs spawn in mushroom fields (owner, 2026-10-30)."
   ],
   "pools": {
@@ -73,6 +76,41 @@
     ],
     "allay": [
       {"type": "minecraft:allay", "weight": 1, "minCount": 1, "maxCount": 2}
+    ],
+    "ruin": [
+      {"type": "minecraft:zombie", "weight": 6, "maxCount": 2},
+      {"type": "minecraft:skeleton", "weight": 5},
+      {"type": "minecraft:spider", "weight": 2},
+      {"type": "minecraft:creeper", "weight": 1}
+    ],
+    "ruin_desert": [
+      {"type": "minecraft:husk", "weight": 6, "maxCount": 2},
+      {"type": "minecraft:skeleton", "weight": 3},
+      {"type": "minecraft:spider", "weight": 2}
+    ],
+    "ruin_crypt": [
+      {"type": "minecraft:skeleton", "weight": 5, "maxCount": 2},
+      {"type": "minecraft:zombie", "weight": 5, "maxCount": 2},
+      {"type": "minecraft:cave_spider", "weight": 2},
+      {"type": "minecraft:witch", "weight": 1}
+    ],
+    "ruin_bones": [
+      {"type": "minecraft:skeleton", "weight": 5, "maxCount": 2},
+      {"type": "minecraft:stray", "weight": 3},
+      {"type": "minecraft:cave_spider", "weight": 2}
+    ],
+    "ruin_ocean": [
+      {"type": "minecraft:drowned", "weight": 5, "maxCount": 2},
+      {"type": "minecraft:guardian", "weight": 2}
+    ],
+    "ruin_nether": [
+      {"type": "minecraft:wither_skeleton", "weight": 5, "maxCount": 2},
+      {"type": "minecraft:magma_cube", "weight": 3},
+      {"type": "minecraft:blaze", "weight": 2}
+    ],
+    "ruin_end": [
+      {"type": "minecraft:enderman", "weight": 3},
+      {"type": "minecraft:endermite", "weight": 2, "maxCount": 2}
     ]
   },
   "boxes": [
@@ -103,7 +141,25 @@
     {"id": "witch_huts", "pool": "witch", "structures": [
       "betterwitchhuts:witch_hut", "betterwitchhuts:witch_circle", "villagesandpillages:village_witch", "terralith:underground/witch_hut"]},
     {"id": "allay_temples", "pool": "allay", "category": "creature", "structures": [
-      "ancient_enchantment_temple:temple", "cloudstorage:sky_temple"]}
+      "ancient_enchantment_temple:temple", "cloudstorage:sky_temple"]},
+    {"id": "ruins_surface", "pool": "ruin", "structures": [
+      "philipsruins:ancient_ruins", "philipsruins:ancient_towers", "philipsruins:field_stone_ruins",
+      "philipsruins:level_one_ruins", "philipsruins:level_two_ruins", "philipsruins:level_two_ruins_pool",
+      "philipsruins:level_three_ruins", "philipsruins:rare_ruin", "philipsruins:pumpkin_ruins"]},
+    {"id": "ruins_desert", "pool": "ruin_desert", "structures": [
+      "philipsruins:desert_structures", "philipsruins:badlands_structures", "philipsruins:badlands_start_dungeon"]},
+    {"id": "ruins_crypts", "pool": "ruin_crypt", "structures": [
+      "philipsruins:ancient_crypt", "philipsruins:antiquus_crypta", "philipsruins:ancient_dungeon",
+      "philipsruins:underground_structures"]},
+    {"id": "ruins_bones", "pool": "ruin_bones", "structures": [
+      "philipsruins:bone_dungeon"]},
+    {"id": "ruins_ocean", "pool": "ruin_ocean", "structures": [
+      "philipsruins:ocean_ruins", "philipsruins:ocean_fortress"]},
+    {"id": "ruins_nether", "pool": "ruin_nether", "structures": [
+      "philipsruins:start_nether_dungeon", "philipsruins:start_nether_ruin", "philipsruins:nether_lava_ruins",
+      "philipsruins:sealedruinedghaststatue1", "philipsruins:lost_soul_city", "philipsruins:lost_soul_dungeon"]},
+    {"id": "ruins_end", "pool": "ruin_end", "structures": [
+      "philipsruins:end_gate_fortress"]}
   ],
   "no_drops": {
     "minecraft:evoker": ["minecraft:totem_of_undying"]

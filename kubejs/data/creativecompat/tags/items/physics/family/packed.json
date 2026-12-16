@@ -52,6 +52,7 @@
   {"id": "create_dd:red_velvet_block", "required": false},
   {"id": "create_dd:white_velvet_block", "required": false},
   {"id": "create_dd:yellow_velvet_block", "required": false},
+  {"id": "creativecompat:hay_bed", "required": false},
   {"id": "delightful:crimson_berry_sack", "required": false},
   {"id": "delightful:nightshade_berry_sack", "required": false},
   {"id": "delightful:salmonberry_sack", "required": false},

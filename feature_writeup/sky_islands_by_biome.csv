@@ -1,0 +1,192 @@
+biome,island,trees_per_chunk,why_plain,could_take
+biomesoplenty:auroral_garden,grass,,"trees registered in code, not read",spruce
+biomesoplenty:bamboo_grove,grass,,"trees registered in code, not read",
+biomesoplenty:bayou,grass,,"trees registered in code, not read",oak
+biomesoplenty:bog,grass,,"trees registered in code, not read",spruce
+biomesoplenty:cherry_blossom_grove,grass,,"trees registered in code, not read",birch
+biomesoplenty:clover_patch,grass,,"trees registered in code, not read",oak
+biomesoplenty:cold_desert,grass,,"trees registered in code, not read",
+biomesoplenty:coniferous_forest,grass,,"trees registered in code, not read",spruce
+biomesoplenty:crag,grass,,"trees registered in code, not read",
+biomesoplenty:dead_forest,grass,,"trees registered in code, not read",
+biomesoplenty:dryland,grass,,"trees registered in code, not read",
+biomesoplenty:dune_beach,grass,,"trees registered in code, not read",
+biomesoplenty:field,grass,,"trees registered in code, not read",spruce
+biomesoplenty:fir_clearing,grass,,"trees registered in code, not read",spruce
+biomesoplenty:floodplain,grass,,"trees registered in code, not read",jungle
+biomesoplenty:forested_field,grass,,"trees registered in code, not read",spruce
+biomesoplenty:fungal_jungle,grass,,"trees registered in code, not read",jungle
+biomesoplenty:grassland,grass,,"trees registered in code, not read",
+biomesoplenty:highland,grass,,"trees registered in code, not read",
+biomesoplenty:highland_moor,grass,,"trees registered in code, not read",oak
+biomesoplenty:jade_cliffs,grass,,"trees registered in code, not read",spruce
+biomesoplenty:lavender_field,grass,,"trees registered in code, not read",
+biomesoplenty:lavender_forest,grass,,"trees registered in code, not read",oak
+biomesoplenty:lush_desert,grass,,"trees registered in code, not read",acacia
+biomesoplenty:lush_savanna,grass,,"trees registered in code, not read",acacia
+biomesoplenty:maple_woods,grass,,"trees registered in code, not read",spruce
+biomesoplenty:marsh,grass,,"trees registered in code, not read",oak
+biomesoplenty:mediterranean_forest,grass,,"trees registered in code, not read",spruce
+biomesoplenty:muskeg,grass,,"trees registered in code, not read",spruce
+biomesoplenty:mystic_grove,grass,,"trees registered in code, not read",oak
+biomesoplenty:old_growth_dead_forest,grass,,"trees registered in code, not read",
+biomesoplenty:old_growth_woodland,grass,,"trees registered in code, not read",dark_oak
+biomesoplenty:ominous_woods,grass,,"trees registered in code, not read",dark_oak
+biomesoplenty:orchard,grass,,"trees registered in code, not read",oak
+biomesoplenty:origin_valley,grass,,"trees registered in code, not read",oak
+biomesoplenty:pasture,grass,,"trees registered in code, not read",oak
+biomesoplenty:prairie,grass,,"trees registered in code, not read",oak
+biomesoplenty:pumpkin_patch,grass,,"trees registered in code, not read",dark_oak
+biomesoplenty:rainforest,grass,,"trees registered in code, not read",jungle
+biomesoplenty:redwood_forest,grass,,"trees registered in code, not read",spruce
+biomesoplenty:rocky_rainforest,grass,,"trees registered in code, not read",jungle
+biomesoplenty:rocky_shrubland,grass,,"trees registered in code, not read",oak
+biomesoplenty:scrubland,grass,,"trees registered in code, not read",acacia
+biomesoplenty:seasonal_forest,grass,,"trees registered in code, not read",oak
+biomesoplenty:seasonal_orchard,grass,,"trees registered in code, not read",oak
+biomesoplenty:shrubland,grass,,"trees registered in code, not read",oak
+biomesoplenty:snowy_coniferous_forest,grass,,"trees registered in code, not read",spruce
+biomesoplenty:snowy_fir_clearing,grass,,"trees registered in code, not read",spruce
+biomesoplenty:snowy_maple_woods,grass,,"trees registered in code, not read",spruce
+biomesoplenty:tropics,grass,,"trees registered in code, not read",jungle
+biomesoplenty:tundra,grass,,"trees registered in code, not read",
+biomesoplenty:volcanic_plains,grass,,"trees registered in code, not read",
+biomesoplenty:volcano,grass,,"trees registered in code, not read",
+biomesoplenty:wasteland,grass,,"trees registered in code, not read",
+biomesoplenty:wetland,grass,,"trees registered in code, not read",spruce
+biomesoplenty:wooded_scrubland,grass,,"trees registered in code, not read",acacia
+biomesoplenty:wooded_wasteland,grass,,"trees registered in code, not read",
+biomesoplenty:woodland,grass,,"trees registered in code, not read",oak
+minecraft:badlands,grass,,no trees,
+minecraft:bamboo_jungle,jungle,jungle:17.35 oak:1.51 rubberwood:0.25,,
+minecraft:beach,grass,,no trees,
+minecraft:birch_forest,birch,birch:30.83,,
+minecraft:cold_ocean,grass,,no trees,
+minecraft:dark_forest,dark_oak,dark_oak:135.32 oak:54.30 birch:17.17,,
+minecraft:deep_cold_ocean,grass,,no trees,
+minecraft:deep_frozen_ocean,grass,,no trees,
+minecraft:deep_lukewarm_ocean,grass,,no trees,
+minecraft:deep_ocean,grass,,no trees,
+minecraft:desert,grass,,no trees,
+minecraft:eroded_badlands,grass,,no trees,
+minecraft:flower_forest,oak,oak:5.71 birch:2.05,,
+minecraft:forest,oak,oak:8.91 birch:2.85,,
+minecraft:frozen_ocean,grass,,no trees,
+minecraft:frozen_peaks,grass,,no trees,
+minecraft:frozen_river,grass,oak with other leaves:8.00,no island with oak with other leaves,oak
+minecraft:grove,spruce,spruce:16.76 holly:0.42,,
+minecraft:ice_spikes,grass,,no trees,
+minecraft:jagged_peaks,grass,,no trees,
+minecraft:jungle,jungle,jungle:41.31 oak:8.08 rubberwood:0.25,,
+minecraft:lukewarm_ocean,grass,,no trees,
+minecraft:mangrove_swamp,jungle,jungle:0.33,,
+minecraft:meadow,oak,,set by hand,
+minecraft:mushroom_fields,grass,,no trees,
+minecraft:ocean,grass,,no trees,
+minecraft:old_growth_birch_forest,birch,birch:10.93,,
+minecraft:old_growth_pine_taiga,spruce,spruce:6.39,,
+minecraft:old_growth_spruce_taiga,spruce,spruce:6.44,,
+minecraft:plains,oak,,set by hand,
+minecraft:river,grass,oak with other leaves:8.00,no island with oak with other leaves,oak
+minecraft:savanna,acacia,acacia:1.71 oak:0.22,,
+minecraft:savanna_plateau,acacia,acacia:1.71 oak:0.22,,
+minecraft:snowy_beach,grass,,no trees,
+minecraft:snowy_plains,spruce,spruce:0.93,,
+minecraft:snowy_slopes,grass,,no trees,
+minecraft:snowy_taiga,spruce,spruce:12.26,,
+minecraft:sparse_jungle,jungle,jungle:1.78 rubberwood:0.25 oak:0.21,,
+minecraft:stony_peaks,grass,,no trees,
+minecraft:stony_shore,grass,,no trees,
+minecraft:sunflower_plains,oak,,set by hand,
+minecraft:swamp,oak,oak:16.61,,
+minecraft:taiga,spruce,spruce:12.26,,
+minecraft:warm_ocean,grass,,no trees,
+minecraft:windswept_forest,oak,oak:1.87 spruce:0.83,,
+minecraft:windswept_gravelly_hills,grass,,no trees,
+minecraft:windswept_hills,spruce,spruce:0.83,,
+minecraft:windswept_savanna,acacia,acacia:2.51 oak:0.42,,
+minecraft:wooded_badlands,oak,oak:5.93,,
+terralith:alpha_islands,oak,oak:4.93,,
+terralith:alpha_islands_winter,oak,oak:4.93,,
+terralith:alpine_grove,spruce,spruce:2.38,,
+terralith:alpine_highlands,birch,birch:1.12 spruce:0.81,,
+terralith:amethyst_canyon,grass,acacia with other leaves:21.66 acacia:6.37 rubberwood:0.25,no island with acacia with other leaves,acacia
+terralith:amethyst_rainforest,grass,acacia with other leaves:21.66 acacia:6.37 rubberwood:0.25,no island with acacia with other leaves,acacia
+terralith:ancient_sands,grass,,no trees,
+terralith:arid_highlands,acacia,acacia:0.21,,
+terralith:ashen_savanna,acacia,acacia:3.80,,
+terralith:basalt_cliffs,grass,,no trees,
+terralith:birch_taiga,birch,birch:7.96 oak:0.87,,
+terralith:blooming_plateau,grass,,no trees,
+terralith:blooming_valley,grass,oak with other leaves:13.07 birch:3.93,no island with oak with other leaves,oak
+terralith:brushland,grass,,no trees,
+terralith:bryce_canyon,spruce,spruce:5.61,,
+terralith:caldera,grass,,no trees,
+terralith:cloud_forest,spruce,spruce:13.90 birch:1.90,,
+terralith:cold_shrubland,spruce,spruce:2.60,,
+terralith:desert_canyon,grass,,no trees,
+terralith:desert_oasis,grass,jungle with other leaves:48.27,no island with jungle with other leaves,jungle
+terralith:desert_spires,grass,jungle with other leaves:48.27,no island with jungle with other leaves,jungle
+terralith:emerald_peaks,grass,,no trees,
+terralith:forested_highlands,spruce,spruce:8.11 dark_oak:0.80,,
+terralith:fractured_savanna,acacia,acacia:8.36 oak:1.05,,
+terralith:frozen_cliffs,grass,,no trees,
+terralith:glacial_chasm,grass,,no trees,
+terralith:granite_cliffs,birch,birch:2.00,,
+terralith:gravel_beach,grass,,no trees,
+terralith:gravel_desert,grass,,no trees,
+terralith:haze_mountain,oak,oak:102.83 birch:14.00,,
+terralith:highlands,grass,,no trees,
+terralith:hot_shrubland,acacia,acacia:3.80,,
+terralith:ice_marsh,oak,oak:8.84,,
+terralith:jungle_mountains,jungle,jungle:22.55 oak:5.01 rubberwood:0.25,,
+terralith:lavender_forest,dark_oak,dark_oak:9.42 birch:4.54,,
+terralith:lavender_valley,dark_oak,dark_oak:9.42 birch:4.54,,
+terralith:lush_desert,grass,,no trees,
+terralith:lush_valley,spruce,spruce:4.10 birch:3.15 oak:0.83,,
+terralith:mirage_isles,dark_oak,dark_oak:23.00 acacia with other leaves:5.01,,
+terralith:moonlight_grove,acacia,acacia:6.48 spruce:1.62,,
+terralith:moonlight_valley,acacia,acacia:6.48 spruce:1.62,,
+terralith:mountain_steppe,grass,,no trees,
+terralith:orchid_swamp,birch,birch:1.05 jungle:0.33,,
+terralith:painted_mountains,grass,,no trees,
+terralith:red_oasis,grass,jungle with other leaves:48.27,no island with jungle with other leaves,jungle
+terralith:rocky_jungle,jungle,jungle:22.55 oak:5.01 rubberwood:0.25,,
+terralith:rocky_mountains,grass,,no trees,
+terralith:rocky_shrubland,spruce,spruce:2.60,,
+terralith:sakura_grove,dark_oak,dark_oak:8.56 cherry:0.83 birch:0.55,,
+terralith:sakura_valley,dark_oak,dark_oak:8.56 cherry:0.83 birch:0.55,,
+terralith:sandstone_valley,grass,jungle with other leaves:48.27,no island with jungle with other leaves,jungle
+terralith:savanna_badlands,acacia,acacia:0.88 oak:0.22,,
+terralith:savanna_slopes,acacia,acacia:0.88 oak:0.22,,
+terralith:scarlet_mountains,grass,,no trees,
+terralith:shield,spruce,spruce:4.93 birch:3.15 oak:0.83,,
+terralith:shield_clearing,spruce,spruce:0.83,,
+terralith:shrubland,oak,oak:1.35,,
+terralith:siberian_grove,dark_oak,dark_oak:11.81 spruce:8.44,,
+terralith:siberian_taiga,dark_oak,dark_oak:11.81 spruce:9.27,,
+terralith:skylands,oak,oak:8.95 birch:2.67 dark_oak:1.65,,
+terralith:skylands_autumn,oak,oak:8.95 birch:2.67 dark_oak:1.65,,
+terralith:skylands_spring,dark_oak,dark_oak:2.40 birch:0.33,,
+terralith:skylands_summer,acacia,acacia:6.19 jungle:5.13 acacia with other leaves:1.66,,
+terralith:skylands_winter,dark_oak,dark_oak:2.74 spruce:1.36,,
+terralith:snowy_badlands,grass,,no trees,
+terralith:snowy_maple_forest,spruce,spruce:7.27 dark_oak:0.80,,
+terralith:snowy_shield,spruce,spruce:4.10 birch:3.15 oak:0.83,,
+terralith:steppe,grass,,no trees,
+terralith:stony_spires,grass,,no trees,
+terralith:temperate_highlands,birch,birch:11.30 dark_oak:0.55 oak:0.40,,
+terralith:tropical_jungle,jungle,jungle:6.81 acacia:3.53 rubberwood:0.25,,
+terralith:valley_clearing,grass,,no trees,
+terralith:volcanic_crater,grass,,no trees,
+terralith:volcanic_peaks,grass,,no trees,
+terralith:warm_river,grass,,no trees,
+terralith:warped_mesa,grass,,no trees,
+terralith:white_cliffs,birch,birch:2.00,,
+terralith:white_mesa,grass,,no trees,
+terralith:windswept_spires,grass,,no trees,
+terralith:wintry_forest,spruce,spruce:24.15,,
+terralith:wintry_lowlands,spruce,spruce:24.15,,
+terralith:yellowstone,birch,birch:350.00 spruce:200.00,,
+terralith:yosemite_cliffs,grass,,no trees,
+terralith:yosemite_lowlands,oak,oak:6.09 spruce:0.76 birch:0.65,,

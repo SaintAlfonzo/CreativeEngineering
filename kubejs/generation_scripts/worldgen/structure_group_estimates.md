@@ -377,20 +377,20 @@ Sky structures: Cloud Storage's hot air balloons and sky temples, AE2 meteorites
 
 Grid: spacing 64, separation 16 (members never start closer than 17 chunks = 272 blocks apart). At most 1 structure per 64 x 64 chunks anywhere.
 
-Capped (old combined density above the group grid): 145 biome(s), 100% of the group's area. Largest: `terralith:cave/deep_caves` 1 per 19 -> 59, `minecraft:lush_caves` 1 per 19 -> 59, `minecraft:deep_ocean` 1 per 18 -> 57, `minecraft:deep_cold_ocean` 1 per 18 -> 57, `minecraft:deep_lukewarm_ocean` 1 per 18 -> 57, `minecraft:ocean` 1 per 18 -> 57.
+Capped (old combined density above the group grid): 145 biome(s), 100% of the group's area. Largest: `terralith:cave/deep_caves` 1 per 19 -> 58, `minecraft:lush_caves` 1 per 19 -> 58, `minecraft:deep_ocean` 1 per 18 -> 56, `minecraft:deep_cold_ocean` 1 per 18 -> 56, `minecraft:deep_lukewarm_ocean` 1 per 18 -> 56, `minecraft:ocean` 1 per 18 -> 56.
 
 | Structure | Weight | Frequency | Mod default 1 per | New 1 per | Ratio | Note |
 |---|---|---|---|---|---|---|
-| `ae2:meteorite` | 100 | 0.985 | 32 | 136 | 0.06 |  |
-| `cloudstorage:big_balloon` | 100 | 0.985 | 32 | 136 | 0.06 |  |
-| `cloudstorage:sky_temple` | 100 | 0.985 | 40 | 136 | 0.09 |  |
-| `skyvillages:skyvillage` | 100 | 1.0 | 70 | 143 | 0.24 |  |
-| `creativeworldgen:meta/balloon_fleet` | 1 | 1.0 | - | 249 | new |  |
-| `creativeworldgen:meta/cloud_balloons` | 1 | 1.0 | - | 304 | new |  |
-| `creativeworldgen:meta/cloud_cluster` | 1 | 1.0 | - | 249 | new |  |
-| `creativeworldgen:meta/sky_village_islands` | 1 | 1.0 | - | 202 | new |  |
+| `ae2:meteorite` | 100 | 0.985 | 32 | 125 | 0.07 |  |
+| `cloudstorage:big_balloon` | 100 | 0.985 | 32 | 125 | 0.07 |  |
+| `cloudstorage:sky_temple` | 100 | 0.985 | 40 | 125 | 0.10 |  |
+| `skyvillages:skyvillage` | 100 | 1.0 | 70 | 133 | 0.28 |  |
+| `creativeworldgen:meta/balloon_fleet` | 1 | 1.0 | - | 229 | new |  |
+| `creativeworldgen:meta/cloud_balloons` | 1 | 1.0 | - | 280 | new |  |
+| `creativeworldgen:meta/cloud_cluster` | 1 | 1.0 | - | 229 | new |  |
+| `creativeworldgen:meta/sky_village_islands` | 1 | 1.0 | - | 188 | new |  |
 | `creativeworldgen:meta/meteor_shower` | 1 | 1.0 | - | - | - | empty biome tag: never spawns unless a mod fills it at runtime |
-| `creativeworldgen:sky_island` | 100 | 0.985 | 64 | 136 | 0.22 |  |
+| `creativeworldgen:sky_island` | 33 | 0.985 | 64 | 218 | 0.09 |  |
 
 ### `nether_ruins` -> `creativeworldgen:group/nether_ruins`
 
