@@ -113,7 +113,7 @@ properties; blocks keep their other properties.
 | Scraping | right-click with any `AxeItem` | wax off first, then one stage back; 1 durability; vanilla sounds |
 | Lightning | strike on a rod or copper | anchor reset to unaffected; 3 to 5 walks of 1 to 8 steps, one stage each |
 | Item stage | break -> drop NBT; place -> restore | custom name from lang; `clutterReducer3000` disables |
-| Waxed Up sprays | right-click, or place with the spray in off hand | soft compat; Waxed Up is not in the pack |
+| Waxed Up sprays | right-click, or place with the spray in off hand | soft compat; Waxed Up is not in the pack, report [create_waxed_up.md](create_waxed_up.md) |
 
 ### 3.3 Client
 

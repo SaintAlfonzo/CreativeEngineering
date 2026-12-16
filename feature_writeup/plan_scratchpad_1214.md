@@ -15,7 +15,7 @@ Rows: `python3 tools/todo.py find --plan plan_scratchpad_1214.md --open`. Open d
 | R3 | "thunder in desert" / "disable sand winds on rain" | Sand winds during thunder only, taller and wider | 2026-12-14 | AskUserQuestion 2026-12-14 |
 | R4 | "backport 2.0 features" (Via Romana) | 2.0 features before desire paths; both as an addon on 1.1.3 with the 2.0 jar as optional donor; no backport jar | 2026-12-14 | chat 2026-12-14 |
 | R5 | "snowy conversion ... sooner than layers" | Layer-by-layer melting applies to snowy-turning blocks; removing snowy is one more step after all layers are gone; mining the snow skips it (replaces the D9 default in plan_scratch_fixes_1213) | 2026-12-14 | AskUserQuestion 2026-12-14 |
-| R6 | "all copper building grouped in jei" | Every oxidized block has washing or acid etching recipes; all listed except waxed; new oxidized group (reverses plan_creative_oxidation.md R16, R17) | 2026-12-14 | AskUserQuestion 2026-12-14 |
+| R6 | moved | Oxidation: R56 of [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) | | |
 | R7 | "more uses for rose gold" | Own shaped recipes for gear; golden recipes stop accepting rose gold (reverses recipes/metal #7) | 2026-12-14 | AskUserQuestion 2026-12-14 |
 | R8 | "witch hats ... new tier" | Two tiers for now: novice (default) and master (all others); new hats pinned for later; hats move to Creative Magic then | 2026-12-14 | AskUserQuestion 2026-12-14 |
 | R9 | "freezing immunity" | A new Cold Immunity effect and potion; dragon armor unchanged | 2026-12-14 | AskUserQuestion 2026-12-14 |
@@ -23,16 +23,73 @@ Rows: `python3 tools/todo.py find --plan plan_scratchpad_1214.md --open`. Open d
 | R11 | "cannon ball into existing" | Backport the Supplementaries cannon first; investigate Old Guns cannonballs and merge or cut; widen the brazier search | 2026-12-14 | AskUserQuestion 2026-12-14 |
 | R12 | "temperate clothes" / "fix terrible naming" | Names used everywhere: Warm clothing, Very warm clothing, Cool clothing, Temperate clothing | 2026-12-14 | AskUserQuestion 2026-12-14 |
 | R13 | "range around cradle" | Awareness is held by the main mob claiming the colony chunks: only the large one if a large exists, the last small one if the rest are destroyed | 2026-12-14 | AskUserQuestion 2026-12-14 |
+| R14 | moved | Oxidation: R61 of [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) | | |
+| R15 | moved | Oxidation: R57 of [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) | | |
+| R16 | moved | Oxidation: R58 of [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) | | |
+| R17 | moved | Oxidation: R59 of [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) | | |
+| R18 | moved | Oxidation: R60 of [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) | | |
+| R19 | D1 (`process #17`) | Install gate budget 30 s, measured times replace estimates | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R20 | D2, D3 (`misc-gameplay #11`) | Test after 10 minutes without input (configurable). Ignored: marked AFK (out of sleep counts and AFK gains, invisible to mobs). Failed: repeats until passed; after 5 fails the player is let through | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R21 | D4 (`performance-and-server #46`) | Extend perf_suite: loop mode, feature selector, zipped report | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R22 | D8 (`mob-and-block-tweaks #11`) | Inventory open to family, friends, the village-player owner and creative players; armor, job and bed button commands limited to the same | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R23 | D9 (`interface #36`) | Buttons removed from pause and main menu; Cold Sweat also from Options | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R24 | D10 (`interface #37`) | New button left of the book; both icon buttons move down to the Options row | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R25 | D11 (`tooltips #27`) | Temperature text matches the temperature icon backgrounds; clothing families mirror it for warm, hot and cool; only the text naming the temperature or family is colored, not the header | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R26 | D15 (`biomes #28`) | Pinned for later | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R27 | D17 (`new-blocks #2`) | Surface mat block in mountain biomes, smelted; insulation now, fireproofing later | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R28 | D19 (`gear-tuning #7`) | Novice is today's copper hat (defense 2); gold, amethyst and diamond are master, defense slightly under the matching helmet | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R29 | D20 (`structure-contents #3`) | Agent lists each Philips block with its closest twin; the owner ticks | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R30 | D21 (`structure-contents #4`) | New mob mixes by ruin class | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R31 | D22 (`sky-structures #1`) | A third as often; unmatched biomes get the plain grass island; list every missing biome and which islands could go there | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R32 | D24 (`new-blocks #3`) | Crows rest on LV to HV wires, insulated or not, and on hemp, steel cable and the like, the same in basic and advanced mode, and take no electric damage in either. No perching on cables past a certain vertical angle; they attach to the local position of the cable. Joke option, enabled: a rare crow (5% by default) shows a fake FE buffer in WTHIT that fills the longer it sits (no wire is drained) | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R33 | D25 (`metal-and-materials #3`) | Ingots are vanilla iron recolors; red electrum is the Updated Engineering electrum shape with the red ingot palette; IE silver takes the Caverns and Chasms silver palette and IE nickel its tin palette, both with `--drop-darkest 2` (previews in caves_and_chasms/, local only) | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R34 | D26 (`interface #38`) | One third of the velocity and half the particles | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R35 | D28 (`dyeing #10`) | A fan or bellows blowing through a wet sponge beside a soap block; no new fluid | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R36 | D29 (`crops #70`) | The land bush stays; water gives double yield | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R37 | D31 (`tnt-and-portal #42`) | Investigate a client low-end preset without the cross-portal view first | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R38 | D32 (`biomes #29`) | No water; first investigate existing biome mods that have a dead End biome | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R39 | D33 (`mod-integration #195`) | Tooth pillars are bone blocks only | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R40 | D34 (`mod-integration #197`) | Reuse Flesh That Hates infected_pillager | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R41 | D35 (`mod-integration #199`) | Includes small whole wrecks | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R42 | D36 (`new-blocks #4`) | Pinned for later | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R43 | D37 (`mod-integration #200`) | Incubator range (70 small, 210 big); 10 flesh blocks broken or 1 attack, flesh stepped on also counts; forget after 3 days | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R44 | D38 (`interface #39`) | A hat in the removed slot returns to the inventory | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R45 | D39 (`mod-integration #201`) | Agent searches mod sites and local jars | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R46 | D40 (`feature-porting #2`) | The cannon goes into Creative Compat | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R47 | D41 (`pillagers #9`) | Part of the unified pillager spawn audit (`pillagers #10`) | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R48 | D42 (`decor-and-framed-blocks #8`) | Pinned until the train hull and boiler merge | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R49 | D43 (`decor-and-framed-blocks #9`) | Pinned until the train hull and boiler merge | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R50 | D44 (`decor-and-framed-blocks #10`) | Pinned until the train hull and boiler merge | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R51 | D50 (`interface #41`) | By priority: death, lost, revival or return, gain, info; other mods' lines are never overwritten | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R52 | D51 (`tnt-and-portal #43`) | Crying obsidian ruin kept at the burst; effects for any ignition; 16 of 64 durability | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R53 | D52 (`tnt-and-portal #44`) | Permanent enchantability, shown on the Attributes screen | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R54 | D53 (`kitchen #45`) | Pinned for later | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R55 | D54 (`mod-integration #210`) | Both whole human-made skins and part layers combined at selection | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R56 | D56 (`mob-and-block-tweaks #12`) | Feathers pop out in separate directions at the same time; drops set to 2 to 4 | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R57 | D57 (`metal-and-materials #4`) | Create Deco gold shapes in rose gold | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R58 | D58 (`gear-tuning #9`) | Rose gold takes the better of copper and gold in every stat; art is the gold gear recolored with the rose gold palette, renders first | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R59 | D59 (`mod-integration #213`) | Boots plus a craftable tome that toggles it, also a keybind | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R60 | D60 (`mod-integration #213`) | Per-chunk footsteps plus leave and rejoin points; points and trampling first, then widening, then branching | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R61 | "pin for now, mark an in game review of all cannonballs" | `feature-porting #2` and `mod-integration #202` Pinned (the Supplementaries license forbids ports and AI rewrites, replaces R11 and R46 for now); owner review in [user_checks.md](testing/user_checks.md) | 2026-12-16 | AskUserQuestion 2026-12-16 |
+| R62 | "rose gold ingot palette looks good" (`gear-tuning #9`, `metal-and-materials #4`) | Gear in the rose gold ingot palette ([preview](renders/opening_1216/rose_gold.png), row B); decor keeps the block palette ([preview](renders/rose_gold_decor.png)). *Reading:* approved for building, wooden handles kept | 2026-12-16 | chat 2026-12-16 |
+| R63 | Rose gold in golden recipes: "pin for later" | *Reading:* R7 applies to golden tools and armor for now; the golden apple and golden food are unchanged | 2026-12-16 | AskUserQuestion 2026-12-16 |
+| R64 | Flesh structures: "pin for later" | `mod-integration #197`, `#198`, `#199` Pinned | 2026-12-16 | AskUserQuestion 2026-12-16 |
+| R65 | "use kelp and cranberry bushes on top for cranberry crops currently" (`crops #70`) | Kelp stem in the `cranberry_bush_0` palette, existing bush stages above the water ([sheet](renders/opening_1216/asbestos_cranberry.png), row B) | 2026-12-16 | chat 2026-12-16 |
+| R66 | "keep asbestos pinned" | `new-blocks #2` Pinned | 2026-12-16 | chat 2026-12-16 |
+| R67 | Ingots, Philips Ruins blocks: "pin for later" | `metal-and-materials #3`, `structure-contents #3` Pinned | 2026-12-16 | AskUserQuestion 2026-12-16 |
+| R68 | Agent defaults for plan M: "pin for later" | `tnt-and-portal #44`, `misc-gameplay #11`, `gear-tuning #7`, `biomes #29` Pinned | 2026-12-16 | AskUserQuestion 2026-12-16 |
+| R69 | Design docs: "Early, alongside" | The five design docs are written while plans O and A are built | 2026-12-16 | AskUserQuestion 2026-12-16 |
 
 ## Order
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | `releases #7`, `process #17`, `temperature #124` | agent | no | not run | none |
+| 1 | `releases #7` (`process #17` is Complete) | agent | no | not run | none |
 | 2 | `mod-integration #211` | agent | no | not run | none |
 | 3 | `mod-integration #212` | agent | no | not run | design doc |
 | 4 | `mod-integration #213`, `mod-integration #214` | agent | no | not run | after step 3 |
-| 5 | `feature-porting #2`, `mod-integration #202` | agent | no | not run | none |
+| 5 | `feature-porting #2`, `mod-integration #202` | agent | no | not run | Pinned (R61) |
+| 6 | `mod-integration #217` (Portable Wardrobe key crashes the client outside a world) | agent | no | not run | none |
 
 The other rows have no order between them.
 
@@ -40,6 +97,11 @@ The other rows have no order between them.
 
 - Design doc first: MCA villager inventory, cooking minigames, the Via Romana addon (its comparison row comes first),
   flesh colony awareness (in [plan_flesh_2.md](plan_flesh_2.md)).
+- Written 2026-12-16, waiting for approval (D72 to D89 in
+  [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_decisions.md)):
+  [Via Romana addon](design_via_romana_addon.md) with the 2.x comparison, [desire paths](design_desire_paths.md),
+  [flesh colony awareness](plan_flesh_2.md#7-flesh-colony-awareness-design-2026-12-16),
+  [MCA villager inventory](design_mca_villager_inventory.md), [MCA clothes](design_mca_clothes.md).
 - Via Romana license: the installed 1.1.3 jar says All Rights Reserved; the author's current
   [Responsive Source License](https://github.com/RasaNovum/responsive-source-license/blob/main/LICENSE.md) allows
   addons that do not bundle its code or assets, and needs permission to distribute a backport (read through a
@@ -48,9 +110,37 @@ The other rows have no order between them.
   (Potion of Frost), trial chambers as their own backport (plan_caves_and_chasms.md R20), client settings store
   (`releases #6`).
 
+## Build notes (2026-12-16, code and jars read, nothing run)
+
+| Row | Finding |
+|---|---|
+| `mod-integration #208` | `frontlight.json` and `frontlight_off.json` have 1 element, `frontlight_item.json` has 3 (`kubejs/assets/design_decor/models/block/copper_floodlight/`) |
+| `locate #8` | `DistantClip.fillBand` adds water only where y 48 is already water in an ocean biome; cause not proven, retest with the clip off |
+| `interface #41` | the sender exists (`HotbarMessages`), pet lines have their own 3 s queue (`PetLines`); the handler is missing |
+| `interface #38` | Effective's "splash abundance" to 50 plus a velocity mixin |
+| `names #17` | the item is `create_dd:item_stockpile`, named in `namechanges.js` |
+| `sky-structures #1` | two systems place islands: the mod's `SkyIslands.java` (150 in a million) and our `sky_island` structure (spacing 64). Both change; overlaps `structures/sky #4` |
+| `structure-contents #4` | the mob mixes (R30) are still to be drafted; `spawn_boxes.json` |
+| `mod-integration #201` | three Modrinth searches found no shipping-container mod; CurseForge unchecked |
+| `mod-integration #196` | the Bile fluid (`mod-integration #77`) is not built |
+| `mod-updates #6` | any ported Supplementaries feature meets the same license as the cannon |
+| `biomes #29` (pinned) | no jar in `mods/` has a dead coral End biome; two Modrinth searches found none |
+| `gear-tuning #9` | rose gold recipes: `kubejs/data/creativeengineering/kubejs/metal/rose_gold_interchange.js` covers gear and food in one script |
+
+Build groups: bugs (`mod-integration #208`, `#217`, `locate #8`); `releases #7`; interface (`interface #36`, `#37`, `#38`,
+`#41`, `tooltips #27`, `names #17`); portal (`tnt-and-portal #43`); metals (`gear-tuning #9`, `metal-and-materials #4`);
+world (`sky-structures #1`, `structure-contents #4`); blocks and mobs (`new-blocks #3`, `crops #70`, `dyeing #10`,
+`mob-and-block-tweaks #12`); flesh (`mod-integration #195`); tooling (`generators-and-tests #76`, `#77`,
+`performance-and-server #46`); reports (`mod-integration #201`, `#209`, `#211`, `mod-updates #6`,
+`performance-and-server #47`, `tnt-and-portal #42`).
+
 ## Running changes
 
+- 2026-12-16: five design docs written (D72 to D89); their rows wait for approval.
 - 2026-12-14: intake of the human scratchpad; rows added, nothing built.
+- 2026-12-15: `mod-integration #217` added: a scratch client crashed when a key press reached Portable Wardrobe while loading (null connection in its key mapping); fix is a connection check in a mixin or a patched send, not built.
+- 2026-12-15: temperature, sandstorm and physics rows and their questions moved to
+  [plan_creative_atmosphere.md](plan_creative_atmosphere.md); R3, R9 and R12 are repeated in its section 13.4.
 
 ## Owner notes (verbatim, 2026-12-14)
 

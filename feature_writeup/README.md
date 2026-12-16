@@ -117,6 +117,9 @@ prefix, its owner doc and the renamed ones are in
 | Hostile Delight integration plan | [hostile_delight.md](hostile_delight.md) | `HTD-` |
 | Unusual Delight overlap survey | [unusual_delight.md](unusual_delight.md) | `UD-` |
 | Create: Oxidized (createoxidized) integration report | [creative_oxidation.md](creative_oxidation.md) | `OXD-` |
+| Create 6 backport survey (nothing built) | [create_6.md](create_6.md) | `CSIX-` |
+| Create: Waxed Up overlap and integration report (nothing built) | [create_waxed_up.md](create_waxed_up.md) | `WXU-` |
+| Cuisine Delight and other cooking minigame mods: overlap and integration report (nothing built) | [cuisine_delight.md](cuisine_delight.md) | `CUD-` |
 | Yuushya Modelling 2.4.1 backport report | [yuushya_modelling.md](yuushya_modelling.md) | `YMB-` |
 | Flesh That Hates (flesh_that_hates) integration report | [flesh_that_hates.md](flesh_that_hates.md) | `FTH-` |
 | Hearth and Harvest plan | [hearth_and_harvest.md](hearth_and_harvest.md), [plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md) | `HNH-` |

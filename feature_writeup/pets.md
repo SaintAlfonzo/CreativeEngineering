@@ -75,6 +75,13 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
   (`CozyWitchlingGiftMixin`).
 - Biomancy swaps some gifts for a Sharp Claw or Sharp Fang, never Flesh Slice or Biotic Matter (Creative Flesh
   `BiomancyCatGiftMixin`).
+- **Whiskers** (`CatWhiskers`, item `creativecompat:cat_whisker`): a tamed cat in wander mode drops one after about 3 days
+  of wandering (`[cats] whiskerWanderDays`: a day of cooldown, the rest by chance). A cat that reaches its owner's
+  Feather on a Stick, or hits the mob it holds, drops one at 20% (`whiskerFeatherChance`), one roll per cast. A drop
+  starts a 1 day cooldown for that cat. Sitting, following and wild cats drop none on their own. Wander is Cozy's mode,
+  which needs a home; on a cat without Cozy it is Domestication Innovation's wander command.
+- **Cat's Grace** (Creative Common `effect/CatsGrace`, [effects.md](effects.md) 2.7): Potion of Swiftness II + Cat Whisker,
+  90 s; redstone makes it 4 min; no level II.
 
 ## 6. Known limits
 
@@ -85,7 +92,8 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
 
 ## 7. Tests
 
-Server rows: `tools/scratch_query/batches/r1215p/` `pets1.qb` to `pets4.qb` (superflat, bots as owners). In game:
+Server rows: `tools/scratch_query/batches/r1215p/` `pets1.qb` to `pets4.qb` and `r1216p/whiskers.qb` (superflat, bots as
+owners). In game:
 
 - [ ] **PETS-01:** Right-click a Pet Bed with an own cat within 8 blocks -> the cat home menu opens
 - [ ] **PETS-02:** Wayward Lantern in a Curios charm slot -> it hangs at the right hip just below the hand, also while sneaking and in armor
@@ -97,3 +105,6 @@ Server rows: `tools/scratch_query/batches/r1215p/` `pets1.qb` to `pets4.qb` (sup
 - [ ] **PETS-08:** Sleep beside a cat that slept in a Pet Bed -> the gift fits the bed's biome
 - [ ] **PETS-09:** A parrot on the shoulder at death or logout -> the parrot is not lost
 - [ ] **PETS-10:** Blow up a Pet Bed while its pet waits -> the bed-lost line, then the pet at a lantern
+- [ ] **PETS-11:** Drink a Potion of Cat's Grace and stand still for 3 s -> you turn invisible; look around: still invisible; walk, swing or open a chest -> visible again. Inventory and HUD show one icon, a calico cat face (placeholder)
+- [ ] **PETS-12:** Hover the potion and look the effect up in JEI -> Speed II, Jump Boost II, Fleet-Footed, Feather Feet and Invisibility while Still are listed
+- [ ] **PETS-13:** Cat Whisker in the inventory and on the ground -> your whisker art; the item floats and burns

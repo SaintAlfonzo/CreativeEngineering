@@ -227,6 +227,24 @@ means Armor Trims' full list. Trim materials were already cut to 8 (`gear/tuning
 Limits: a piece trimmed before the change keeps its `trim` NBT; whether it still draws the trim or the decorator is
 unknown until checked (GR-44). Appearance of the kept sets was not checked in a client (GR-43).
 
+### 2.11 Rose gold gear (`gear-tuning #9`, built 2026-12-16)
+
+`gear/RoseGoldGear` in Creative Equipment: sword, pickaxe, axe, shovel, hoe and four armor pieces with copper's strength
+and gold's handling. Crafted from rose gold ingots in the vanilla shapes; golden tools, armor and the golden knife need
+gold itself (`rose_gold_interchange.js`), so both sets stay craftable.
+
+| | Value | Taken from |
+|---|---|---|
+| Attack damage, mining level, uses | as copper, level 2, 180 | copper |
+| Mining speed, tool / armor enchantability | 12, 22 / 25 | gold |
+| Armor (H / C / L / B) | 2 / 5 / 4 / 2 | copper |
+| Knockback resistance | 0.1 a piece | pack |
+| Effects | Luck and Conductive | pack (`gear_effects.js`) |
+
+Piglins stay neutral and pick the pieces up. The armor takes trims (2.10). Art: the vanilla golden gear
+run through `palette_swap.py` with MCA Reborn's rose gold ingot palette (owner, 2026-12-16), sticks kept; rows in `sources.csv`,
+[sheet](renders/rose_gold_gear/sheet.png). No horse armor and no shears.
+
 ## 3. What the pack changes
 
 - **Stats at startup:** `tune_tools.js` / `tune_armor.js` (`func/`, `// priority: -100` so `global.item` exists)
@@ -449,6 +467,10 @@ Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to
   `DRAGON_`, `FELSIC_INGOT` or `AIR_BRAKE` warning and no `overridden` line for them. Set `[crafting.dragon_helmet]
   loops = 3` and `[crafting.echo_sword] lavaMb = 500`, `/reload` -> two `overridden` lines; JEI shows 3 loops and
   500 mB lava. Put them back (SQ-GR-45).
+
+- [ ] **GT-09 Rose gold gear (`gear-tuning #9`):** craft each of the 9 pieces from rose gold ingots -> made; a golden sword from
+  rose gold ingots is not. Wear the set near piglins -> neutral, Luck shown, 13 armor points. Look at the worn set and the
+  tools in hand: rose gold color, wooden sticks (SQ-GT-09, CQ-GT-10).
 
 ## 8. History
 

@@ -1,12 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-15 23:20
-State: idle
-Runner: -
-ETA: -
-Phase: -
-Run: -
+Updated: 2026-12-16 02:10
+State: running
+Runner: four-plan build session
+ETA: 2026-12-16 03:30
+Phase: plan O server pass, bug rows, plan M small rows
+Run: r1216o (batches/r1216o, r1216a, r1216m)
 Previous: r1215p to r1215p5 finished 2026-12-15: pet overhaul safety net, gifts, sleep, mount beds (pets2.qb to pets4.qb, PASS) and client looks CQ-PET-01 to -03 (owner looks, `test_captures/judgement/qrun_pets_look3`); [pets.md](../pets.md)
 Previous: r1215p finished 2026-12-15 19:24: pet bed revival rows SQ-PET-01 to -06, PASS 6; [plan_pet_overhaul.md](../plan_pet_overhaul.md)
 Previous: r1215 finished 2026-12-15 15:07: never-run and stalest client rows, the curios rows, server drive r1215s, structure rows: client 223 rows PASS 29, owner looks 151, FAIL 24, not answered 19; server 8 rows PASS 2, look 1, FAIL 4, undecided 1; [scratch_run_2026-12-15.md](scratch_run_2026-12-15.md)

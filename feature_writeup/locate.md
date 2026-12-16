@@ -334,6 +334,12 @@ the current Tectonic setup, Workspace the largest save; coastal chunks add some 
 So deep-ocean seabeds lie around y 0 to 12 (down to -25), 40 to 60 blocks under a y 48 clip, and about half of
 the shallow-ocean floor is below 48 too. Sea level is 63.
 
+**Empty oceans (`locate #8`, 2026-12-16):** where the ground lies below the clip, vanilla's preliminary surface search
+finds nothing in the clipped range and answers the largest integer; the aquifer adds 8 to it, the sum turns negative,
+and the sea of that column and its neighbors came out as air. `DistantClip` now gives DH's chunks a sampler that answers
+the clip height there (`ClippedSampler`, `mixin/NoiseChunkDistantSurfaceMixin`). Chunks players use never come through it.
+LODs saved before the fix stay empty until DH builds them again.
+
 **Does it show?** The pack's DH config has `transparency = "DISABLED"`: water LODs are opaque and the seabed is
 never drawn, so a flat floor at 48 is invisible. But the DH toml is a player config: a player who picks `FAKE`
 (opaque, shaded by what is underneath) sees shallower-shaded deep oceans; `COMPLETE` (transparent) shows the floor itself.
@@ -444,7 +450,8 @@ fresh level-name.
 - [x] **LO-10 deep-terrain measurement [scratch]:** JFR recording of a Chunky pregen (radius 64) -> per-status
   chunk generation times written into 3.7. *2026-10-19 scratch phase 10 (Creative Common 1.0.7 jar = 1.0.8 worldgen, instance toml, Chunky r 64 chunks at 2144 -2592, 16,641 chunks in 24.5 min; log testing/structures/10_phase_10.md): PASSED: per-status times written into 3.7 (noise 38.8%, features 24.4%, light 18.8%, structure starts 6.4%).*
 - [ ] **LO-11 DH clip [game]:** fly over a fresh area with DH generating -> distant land looks unchanged from
-  above (no holes, no walls at cave openings above y 48); with DH `transparency = "COMPLETE"` (test only), deep
+  above (no holes, no walls at cave openings above y 48) and distant oceans are full of water, not empty
+  (`locate #8`, fixed 2026-12-16); with DH `transparency = "COMPLETE"` (test only), deep
   oceans show a rolling floor around y 8 (4 to 12) and other oceans one just under 48 (44 to 47), or their real
   floor where it is higher; a DH pregen JFR recording shows lower DH worldgen CPU
   than before the clip.

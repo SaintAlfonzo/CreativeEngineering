@@ -150,6 +150,59 @@ BUILT and installed 2026-11-07 16:44 (Magic, Compat, Common), scratch rows SQ-PR
 - The trial must check that the failure mechanic still applies (ordinary fire fails, Dark Fire lights), because
   Immersive Portals replaces how Nether portals are created and linked.
 
+### 2.5 Nether portals without the view, for low-end machines (investigated 2026-12-16, nothing built)
+
+Row `tnt-and-portal #42` (R37); question D96 in [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_decisions.md). Read
+from Immersive Portals 2.3.7 and Creative Compat's code; nothing was run.
+
+**Answer:** a client can stop drawing the far side and still walk through without a loading screen. Immersive Portals has no
+switch for Nether portals alone, but Creative Compat already filters portals by type (`portals/PortalLimits`), so it
+takes one new client option. Vanilla portals for the whole server are also possible, with the loading screen back.
+
+What the cost is: in the 2026-11-07 singleplayer recording, 29 % of the render thread was spent drawing through portals
+(mirrors and gun portals included), and Immersive Portals took 13 % of the server thread
+([perf.md](perf.md) 19).
+
+**What its settings can do** (`config/immersive_portals_forge.json`; one file, read by client and server separately):
+
+| Setting | Side | Effect | Limit |
+|---|---|---|---|
+| `portalRenderLimit` 0 | client | no portal is drawn through | also turns off mirrors and gun portals |
+| `maxPortalLayer` 1 | client | no portals inside portals | 0 is not usable: it still clears the portal area |
+| `reducedPortalRendering` | client | portals drawn only within 16 blocks, with a third of the view distance | still draws the far side when near |
+| `enableClientPerformanceAdjustment` (on) | client | a client under 30 FPS or 300 MB free memory reports itself as slow; the server then loads portals only within 1 chunk of that player instead of 8 | automatic, no way to choose it |
+| `enableCrossPortalView` off | client | no view through the portal from the third-person camera | |
+| `netherPortalOverlay` (on) | client | purple sheet over the portal | half transparent, not drawn with shaders |
+| `indirectLoadingRadiusCap` 2 | server | far side loaded 2 chunks around (25 chunks for each portal) | 1 gives 9 chunks |
+| `netherPortalMode` `vanilla` | server | Dark Fire makes vanilla portals (our code already falls back) | only new portals; old ones stay as they are until broken |
+
+Its mod API (`PortalAPI`) only creates portals, loads chunks and teleports. It has nothing for drawing.
+
+**Low-end preset (client):**
+
+1. New Creative Compat option, for example `netherPortalView = false`: `PortalLimits.skip` also skips Nether portals.
+   Mirrors and gun portals keep their own options (`mirrorRenderDistance`, `opaquePortals`).
+2. The purple sheet drawn fully closed in that mode. Without this the player sees the blocks behind the frame through it.
+3. `enableCrossPortalView` off, `maxPortalLayer` 1.
+4. The client reports itself as slow, so the server sends less of the far side (a small mixin on the performance level).
+5. Clicks through the closed sheet blocked; otherwise a player hits blocks they cannot see.
+
+**What changes or breaks:**
+
+- Crossing stays seamless, but the far side was not drawn before, so it may appear in pieces for a moment. Not measured.
+- Mobs and items still come through; they appear out of the sheet.
+- The far side is still sent and ticked near the portal. The preset saves mostly drawing time, less memory.
+- With a shader mod the sheet is not drawn at all, and the portal would look empty. The pack ships none.
+- Server in vanilla mode: the loading screen is back, the frame on the other side follows vanilla rules again, and old
+  portals stay as they are. It does not help with mirrors or gun portals.
+- Removing Immersive Portals is no option: the Portal Gun, mirrors and Tempad need it.
+
+Whether the preset also avoids the AMD driver crash (`tooling/scratch-1115-follow-ups #2`) is unknown. That crash
+happens while drawing a portal's area, which the preset skips for Nether portals, so it is worth one test.
+
+Tests to add when built: the frame looks closed from both sides; walking, riding and throwing items through; mirrors and
+gun portals unchanged; FPS next to an open portal with the option on and off; one client with it and one without on a server.
+
 ## 3. Work
 
 1. Tempad backport (section 2.1): feature gap list, license route, then the port. The 1.4.5 jar stays in `mods/`
@@ -204,3 +257,4 @@ TODO `gameplay/tnt-and-portal #27` to `#37`.
 
 - 2026-11-17: Owner notes renumbered 5 (was 6; plan_rules_fixes.md V-53).
 - 2026-11-18: Tempad fixes (plan_bugfix_1117 A4 to A6, TODO `gameplay/tnt-and-portal #29`, `#31`): two chronometers no longer stop each other (the first charges, extras are ignored); the Timeline app shows the in-world day and clock; the Timedoor Marker screen shows its name and color without a click and its color box follows the picker. Details: `development/backportedTempad/PORT_NOTES.md` 11; SQ-TP-42, CQ-TP-17, CQ-TP-18.
+- 2026-12-16: 2.5 written: closing the view through Nether portals for low-end machines (investigation, `tnt-and-portal #42`, D96).

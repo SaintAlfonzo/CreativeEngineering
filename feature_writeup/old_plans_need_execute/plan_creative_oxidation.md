@@ -1,13 +1,61 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Creative Oxidation: copper machine aging and iron rusting (plan)
 
-**Plan finished (2026-12-13):** every row is at Testing (`python3 tools/todo.py find --plan old_plans_need_execute/plan_creative_oxidation.md --open` lists Testing rows only). Finished 2026-12-11; since then D6 (inedible merged nugget) and D7 (R48: Design n' Decor 2.2b art kept, `mod-integration #172` Complete) were answered, and `performance-and-server #24` (property check cached per block state) was built. [creative_oxidation.md](../creative_oxidation.md) and tests OXD-01 to OXD-20 are current; no new changelog bullet (the cache changes no player-visible behavior).
+**Reopened 2026-12-15:** the first build (P0 to P10) is finished and in testing; section 0 holds the open work, gathered
+here from every plan and unplanned row. Open questions: [plan_creative_oxidation_decisions.md](plan_creative_oxidation_decisions.md).
+[creative_oxidation.md](../creative_oxidation.md) and tests OXD-01 to OXD-20 describe the first build.
 
 Written 2026-11-25 from the owner's notes on [create_oxidized.md](create_oxidized.md) (the integration report of
 Create: Oxidized `createoxidized` 1.0.0 for 1.20.1, MIT). Nothing built. The mod is ported as **Creative Oxidation**
 (`creativeoxidation`), a member of the Creative Engineering bundle, and every oxidizing and rusting recipe and
 mechanic moves into it. The old `create_oxidized` 0.1.1 jar is dropped. Test prefix `OXD-` (owner doc
 create_oxidized.md until the member's writeup exists; the tests move there when it is built).
+
+## 0. Open work
+
+Row text and status live in `todo.csv`: `python3 tools/todo.py find --plan old_plans_need_execute/plan_creative_oxidation.md --open`.
+One code session at a time; each phase ends as section 4 says.
+
+| Phase | Rows | Rulings | Needs |
+|---|---|---|---|
+| O1 Fixes | `mod-integration #204`, `mod-integration #205`, `mod-integration #207` | R50, R58 to R60 | nothing |
+| O2 Config, items, license | `mod-integration #216`, `mod-integration #203`, `mod-integration #170` | R49, R51, R67 | after O1 (coin removal) |
+| O3 Display | `wthit #19`, `tooltips #28`, `ui/tooltips #14` (built with `potions/effects #21`) | R57, R70, R71 | nothing |
+| O4 JEI (pinned, R74) | `jei-ordering #12` | R56 | after O1; reverses R16, R17 and replaces what `jei-ordering #9` tests |
+| O5 More copper | `potions/effects #21` | R61, R65, R66, R68 to R71 | nothing |
+| O6 Iron and rust | `mod-integration #62`, `mod-integration #106`, `generators-and-tests #79` | R55, R62 to R64 | nothing |
+| O7 Investigations | `mod-integration #171`, `mod-integration #188` | R9, R46 | reports only |
+| Pinned | `shields #7`, `interface #31`, `blocks/new #16`, `jei-ordering #12`, `mod-integration #206` (R72 to R75); `mod-integration #96` (redstone acid deoxidizes; [plan_flesh_2.md](../plan_flesh_2.md)); boilers and train boilers merge (R53) | | owner unpins |
+| Testing | `mod-integration #28`, `mod-integration #31`, `mod-integration #32`, `mod-integration #33`, `mod-integration #34`, `mod-integration #35`, `mod-integration #105`, `mod-integration #140`, `mod-integration #147`, `mod-integration #152`, `mod-integration #153`, `mod-integration #156`, `mod-integration #157`, `mod-integration #158`, `mod-integration #159`, `mod-integration #160`, `metal-and-materials #2`, `jei-ordering #9`, `generators-and-tests #66`, `performance-and-server #24` | R55 | owner's looks in a new Oxidized Test world, after O1 and O2 |
+
+O2 replaces what `mod-integration #156` tests, and O1 removes what `mod-integration #157`, `mod-integration #160` test for coins: skip those checks.
+
+### Build notes (2026-12-16, code read, nothing run)
+
+`OXM` = the `creativeoxidation` member of Creative Engineering; EC = Everything Copper.
+
+| Row | Finding and approach |
+|---|---|
+| `mod-integration #205` | Create 6 draws the fluid valve with a cutout layer and Create 0.5.1 draws it solid, which hides the window. Add `"render_type": "minecraft:cutout_mipped"` to the four models in `kubejs/assets/create/models/block/fluid_valve/`; check `hose_pulley/block.json` too |
+| `mod-integration #204` | the `--val-shift -0.15` sprites (R60); drain, spout and steam engine are not in the render, same shift; split their `sources.csv` rows |
+| `mod-integration #206` (pinned) | `SlidingDoorBlock.getShape` gives the small folded shape when `open` or not `visible`; the test world places closed doors with `visible=false` and lone halves. By code a hand-placed closed door is normal |
+| `mod-integration #207` | coins leave `OxidationTargets`, the block tag, `oxidizable_textures.txt`, the aged PNGs, `aging.js` and the tests; clean coin art stays |
+| `mod-integration #216` | `OxidationConfig`, `OxidationRules.dropKeepsStage`, `aging.js`, `OxidationJEI`, `OxidationCreativeTab`, both config copies. JEI probably gets the aged items from the creative tab |
+| `mod-integration #203` | set the stage on the result of Forge's pick-block call; Create blocks override `getCloneItemStack` |
+| `mod-integration #170` | only the aged coin art is altered Create Deco art, gone with `#207`. The row's "door rows 410 to 412" are stale line numbers: do not delete by number. Add Create Deco 2.1.3 to the license list in the release skill |
+| `wthit #19` | the stage line exists (`OXM/compat/wthit/OxidationWthit.java`); only the icon is missing. Priority below 1000, before Creative Compat's `WthitBlockModelIcon` |
+| `tooltips #28` | one client handler; no line on fully oxidized or rusted items |
+| `potions/effects #21` | EC already waxes all 10 pieces and waxed gear stops aging. Missing: `CopperPoisoningHandler.isOxidized` ignores wax, and the roll on hits |
+| `mod-integration #62` | left: the trapdoor washing recipe (`misc_metal_crafts.js:62`) and hand-crafts from weathered and rusted door and trapdoor |
+| `mod-integration #106` | the four Quark ids are still in `item_dict.js` and not on the removed list |
+| `generators-and-tests #79` | Immersive Weathering uses one block id per stage, so the generator needs the 11 id chains of `aging.js`. 38 - 1 + 11 = 48 lines; `oxd20_check.py` hardcodes 38 |
+| `mod-integration #171`, `#188` | `DecompiledMods/create-1.21.1-6.0.10` beside `create-1.19.2-0.5.1.i`; `DecompiledMods/create-waxed-up-1.21.1-neoforge-1.0.0.jar` |
+| `blocks/new #16` (pinned) | no copper cauldron exists in the pack; EC ships only unused clean art, All Rights Reserved |
+| `interface #31` (pinned) | the spice icon has no position setting, so per-item corners are new work |
+
+Batch rows to reuse (newest files `tools/scratch_query/batches/r1212L/OXD.qb`, `r1211/oxd_new.qb`, `r1210/oxd_client.qb`):
+`SQ-OXD-06` and `-12` (rewrite for R51, R67), `-14` (add the trapdoor), `-20` (line count); `CQ-OXD-49` (`#204`, `#205`),
+`-27` (door), `-05` (WTHIT icon). Retire `CQ-OXD-36` and the coin part of `-44`.
 
 ## 1. Intake
 
@@ -123,6 +171,33 @@ Listed so nothing is assumed covered. No art means no oxidation (texture rule: n
 | R46 (answers the license flags of R25, R30, R40) | Create 6 is a donor jar; Create Deco coin art dropped | Create 6.0.10 (assets All Rights Reserved) is a donor jar: a source the art and models are read from, never shipped or bundled as a jar; each copied sprite keeps its row. The altered Create Deco 2.1.3 textures (coin and coinstack sprites, the palettes and the door rows of R40) are dropped from the pack (owner, 2026-12-13, "donor jar reading is correct"; `mod-integration #170`) |
 | R47 (answers the Design n' Decor part of the license flags) | Design n' Decor uses | Design n' Decor 0.4 (the pack's jar) is used for exactly these things, nothing else: (1) six copper blocks are oxidation targets: copper light and large chain (R18; aged stages from Create: Oxidized 1.0.0, MIT) and copper boiler, bolt, catwalk, floodlight (R27, R44); (2) the clean art of those four (boiler, bolt, catwalk top and connected sheet, catwalk bottom, inner and side, floodlight front) is copied from Design n' Decor 2.2b (jar license field MIT and ARR) into `kubejs/assets/design_decor/textures/block/`, with the 2.2b models beside it at 0.4's model paths (6 textures, about 20 models: boiler, bolt, catwalk, floodlight); (3) the copper light's clean light levels follow R22 and R34. The other Design n' Decor copper blocks, including the large boiler, stay plain and get no art from it (4) Design n' Decor 2.2b is a donor jar like Create 6 (R46): a source copied from, never shipped as a jar; the pack's own Design n' Decor 0.4 jar is unaffected; each copied file keeps its sources.csv row and its license (MIT or ARR) is checked per file (`mod-integration #172`) (owner, 2026-12-13, "define the design and decor uses", "yes" to donor; the agent wrote uses 1 to 3 from the built state, owner to correct) |
 | R48 (D7) | Design n' Decor 2.2b art is ARR: keep it? | clear | Kept: the 2.2b art and models in `kubejs/assets/design_decor/` stay as built (repository LICENSE: code MIT, art ARR); their sources.csv row stays at status confirm and the art is on the release skill's license checklist, as the Create 6 art (`mod-integration #172`) | 2026-12-13 | orchestrator relay 2026-12-13 |
+| R49 | License cleanup scope (`mod-integration #170`; narrows R46) | clear | Only altered Create Deco art is dropped. Exact Create Deco 2.1.3 copies stay and go on the release license checklist | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R50 | "meant drop oxidized versions" (coins; reverses R28, moots R39) | clear | Decorative Copper Coin and Coinstack lose their oxidized versions and never age (`mod-integration #207`) | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R51 | "breaking always drops oxidized stage (configurable, default on), silk touch drops waxed as well"; "unified settings ... should override existing" (replaces R24, R33, R35) | clear | One config section replaces `breakDrops`: break without Silk Touch and Silk Touch behavior each defined, spouting, JEI and creative tab each separate. Pack defaults: breaking keeps the stage, Silk Touch keeps stage and wax, spouting on, JEI as jei-ordering #12 (all listed except waxed), creative tab hidden | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R52 | R34 aged lamp light rounding | clear | Nearest level kept | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R53 | R44 large copper boiler | clear | Stays plain for now; boilers and train boilers are a pinned merge item | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R54 | "check license, implement those blocks if ok"; "drop aging on those blocks, unless oxidized textures come from a different jar" (R47) | clear | The six Design n' Decor targets keep aging: their aged sprites are exact Create: Oxidized 1.0.0 (MIT) copies, not Design n' Decor art (sources.csv) | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R55 | R45 Oxidized Test layout | clear | Kept, apart from the waterlogged states (scratchpad 2026-12-14); iron rusting lines are added to the world | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R56 | "all copper building grouped in jei" (reverses R16, R17) | clear | Every oxidized block has washing or acid etching recipes; all are listed in JEI except waxed, in a new oxidized group with families in clean-copper order | 2026-12-14 | AskUserQuestion 2026-12-14 |
+| R57 | Oxidation tooltip | clear | "Rusts" on iron, "Oxidizes" on copper, no line on waxed | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R58 | "new fluid valve gauge isnt rendering" | clear | The fluid valve window | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R59 | Copper door hitbox | clear | Seen on newly placed doors in the Oxidized Test world | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R60 | Green pipe interiors | clear | The pipe-mouth interior color of the aged sprites is darkened with `palette_swap.py --val-shift -0.15`, every other color kept ([render](../renders/oxidation_compare/pipe_interior.png)) | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R61 | Copper shield | clear | It oxidizes and can be waxed | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R62 | Iron door on a fan lane | clear | Oxidation owns it: no pack splashing recipe; Immersive Weathering exposed iron stages hand-craft into the Dustrial Decor rusty block; no cut or plate iron hand-craft; rusty ingot, nugget and sheet metal to the removed list | 2026-12-05 | owner, [plan_1.3.1.md](../plan_1.3.1.md) |
+| R63 | Duplicate rusty sets | clear | Quark rusty iron plate (block, slab, stairs, vertical slab) dropped; Immersive Weathering rusted stages keep their name | 2026-12-05 | owner, plan_1.3.1.md |
+| R64 | Rusty names | clear | Dustrial Decor rusty blocks and the Dramatic Doors rusty doors built from them read Old <base name>; ids unchanged; wording confirmed 2026-12-10 | 2026-12-05 | owner, plan_1.3.1.md |
+| R65 | D8 wax on copper gear; "attacks with oxidized tools can inflict copper poisoning, relative to state" | clear | Waxed gear stops oxidizing and never poisons. Hits with unwaxed tools give Poison I: exposed 10% for 2 s, weathered 20% for 3 s, oxidized 30% for 4 s; clean none | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R66 | Passive roll from worn or carried gear | clear | Unchanged: fully oxidized pieces only (`potions/effects #11`) | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R67 | D9 spouting setting | clear | One setting switches both spout and fan aging | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R68 | Copper shield art | clear | `palette_swap.py --copper` on the current copper shield with each Create: Oxidized stage palette; renders shown before anything ships | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R69 | "mild, waxed treats like normal cauldron" | clear | Copper cauldron: clean and exposed hold 3 levels, weathered 2, oxidized 1; weathered loses a level about every 5 minutes, oxidized every 2; waxed behaves as a normal cauldron | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R70 | Waxed icon | clear | Small honeycomb icon on the item in every slot, position configurable per item like the spice icon; downscaled from the vanilla honeycomb with `scale_tex.py` | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R71 | "short warning, while held/ while worn/attacks can inflict language tooltips" | clear | Short copper poisoning warning worded by how it applies: while held, while worn, or attacks can inflict; nothing on waxed or clean gear; config can turn it off | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| R72 | Copper shield, copper cauldron, wax icon art | clear | "pin for later": `shields #7`, `interface #31` and `blocks/new #16` are Pinned ([renders](../renders/opening_1216/copper.png)) | 2026-12-16 | AskUserQuestion 2026-12-16 |
+| R73 | Copper cauldron | clear | "mark a review for the copper cauldrons": owner review in [user_checks.md](../testing/user_checks.md) | 2026-12-16 | chat 2026-12-16 |
+| R74 | JEI copper group and washing recipes | clear | "pin for later": `jei-ordering #12` is Pinned | 2026-12-16 | AskUserQuestion 2026-12-16 |
+| R75 | Copper door hitbox | clear | "pin for later": `mod-integration #206` is Pinned; the ruled test world fixes (R55) go on | 2026-12-16 | AskUserQuestion 2026-12-16 |
 - 2026-12-13: test-row ruling: SQ-OXD-08 retired. (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
 
 ## 4. Phases (build order)
@@ -375,4 +450,6 @@ P7 (P7c needs P1's ingredient type, P7a with the jar removal in one install) -> 
 - 2026-12-11: `mod-integration #147` Design n' Decor family built: Design n' Decor 2.2b art (8 textures) and models on the 0.4 copper boiler, bolt, catwalk and floodlight, which become targets (38 targets, manifest 78; R27, R44); large boiler stays plain; render `renders/oxidation_compare/dndecor_family.png`.
 - 2026-12-11: `generators-and-tests #66` built (Oxidized Test world type in Creative Devtools, R45; test OXD-20, SQ-OXD-20). Every row of the plan built: plan finished; writeup [creative_oxidation.md](../creative_oxidation.md) and its tests updated, changelog family Copper and Iron Aging rewritten.
 
+- 2026-12-15: owner prompted on the open items: R49 to R55, and rulings R56 to R61. The in-game looks are the owner's, in a new Oxidized Test world, not run yet.
 - 2026-12-13: `mod-integration #172` license split checked (code MIT, art ARR); D7 answered (R48, art kept, on the release license checklist); `performance-and-server #24` built (property check cached per block state), installed in the Creative Engineering jar.
+- 2026-12-15: owner: all oxidation plans and rows gathered into this plan and its decisions file (section 0); rulings R56 to R64 moved here from plan_scratchpad_1214.md and plan_1.3.1.md.

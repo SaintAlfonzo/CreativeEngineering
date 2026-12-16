@@ -11,6 +11,11 @@ duplicates and checks of removed or superseded features dropped. A new UI or too
 writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, old queue rows `CQ-`/`SQ-`
 ([test_prefix_index.md](test_prefix_index.md)). Owner-judged (design feel) rows are marked "(owner)".
 
+## Reviews the owner asked for (2026-12-16)
+
+- **Copper cauldron art** (owner) look at the four stages in [copper.png](../renders/opening_1216/copper.png), rows "Cauldron side" and "Cauldron inner" -> pick or name other art; nothing is built yet | `blocks/new #16`
+- **All cannonballs** (owner) creative mode, get and place or fire each: `blocky_siege:cannon_ball_0` to `cannon_ball_7`, `blocky_siege:giant_cannon_ball`, `oldguns:medium_iron_cannonball`, `oldguns:medium_metal_cannonball` -> which stay, merge or go | `feature-porting #2`, `mod-integration #202`
+
 ## Alcohol (alcohol)
 
 - **AL-97** (proposed) JEI: the six brews sit in the chosen category with their new effects; each jar craft uses one glass bottle; names are spaced correctly. | [alcohol_pack.md](../briefs/alcohol_pack.md)
@@ -1071,6 +1076,9 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-PS15-01** Gun portal: walk out of a floor portal and a wall portal at a run -> no hitch or camera jump at the exit | [immersive_portals.md](../immersive_portals.md)
 
 ## Mob and Block Tweaks (mobs)
+
+- **PETS-11, PETS-12** Cat's Grace: drink it, stand still 3 s -> invisible until you move or act; one calico cat face icon (placeholder, [candidates](../todo/cat_whisker/cats_grace_icon_candidates.png)); tooltip and JEI list its five parts. | `mobs/tweaks #16`
+- **PETS-13** Cat Whisker item art ([source](../todo/cat_whisker/cat_whisker_2.png)). | `mobs/tweaks #16`
 
 - **MT-30** One monkey: after the change, `/dumpspawns` + `python3 tools/gen_spawn_table.py` -> the loser has no biome spawn. Fly through a fresh jungle -> only the survivor appears. The hidden items are gone from JEI. | [mobs_tweaks.md](../briefs/mobs_tweaks.md)
 - **CQ-CNG-01** summon a canned golem; right-click it in survival with blue dye, then a modded green dye; in creative with red dye -> blue texture, then green, with the dye sound; survival uses one dye each, creative keeps it; red returns to the mod's own texture | [cans.md](../cans.md)

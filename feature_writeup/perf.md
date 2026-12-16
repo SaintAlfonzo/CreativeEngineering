@@ -2057,3 +2057,40 @@ Tests (queue PF.qb section 2):
   sleeping, waking and Room For Two's share-a-bed look as before on the client (CQ-PF-02). partial r1129pf 2026-11-29: SQ-PF-13 batch fault (vanilla NBT-summoned villagers wake within 2 s with or without the mixin), MCA part as designed; Room For Two gone from the sampled mods; CQ-PF-02 not run.
 - [ ] **PF-25 JEI cheap fixes:** tooltips, `#sapling` / `#placeable` / `^red` results and the hidden donor items the
   same on the release and the held jars, filter and JEI start times noted (CQ-PF-04, queue section 4). partial r1129pf 2026-11-29: tooltip lines of 1,549 items identical; filter and JEI start times in plan_load_tick_perf.md 4.1 (no gain); JEI search results and donor items not compared (needs typing into the JEI field).
+
+## 21. Turbo for Distant Horizons (investigated 2026-12-16, nothing built)
+
+Row `performance-and-server #47`; question D95 in [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_decisions.md).
+
+**Answer: skip the port for now, update Distant Horizons first.** Distant Horizons 3.4.1 exists for 1.19.2 (2026-12-09), and
+since 3.3.0 it has its own fast surface generator for 1.19.2 and newer. The pack has 3.0.2-b.
+
+| | Turbo 1.6.6 (2026-12-15) |
+|---|---|
+| License | MIT ([source](https://github.com/Pocky-l/dhturbo)); a port is allowed with the notice |
+| Versions | 1.20.1 to 26.3; needs Distant Horizons 3.3.3 to 3.4 |
+| Method | Distant Horizons asks it for far terrain. It computes the ground height from the world's noise without generating chunks, then adds the surface rules, trees and structures with the game's own seeds. 16 mixins into Distant Horizons also change loading order and drawing |
+| Its own numbers | whole view 3 s instead of 44 s in a new world; about 7 times faster than Distant Horizons' generator with under a fifth of the CPU time; 94 to 98 % of land heights exact. Not measured by us; the Distant Horizons version it was compared with is not stated |
+| Terralith and Tectonic | supported; Tectonic takes it about twice as long |
+| Port size | about 12,000 lines without its test tools; all Distant Horizons classes it names exist in 3.4.1 for 1.19.2 |
+
+What it would not do here:
+
+- **Dedicated server:** it helps a new singleplayer world. A server that has Distant Horizons installed keeps its seed, so
+  players there do not generate distant terrain with Turbo, and ours has server generation off (PFR-9,
+  [plan_performance.md](plan_performance.md)).
+- **Pack worldgen:** terrain changes made by Creative Worldgen mixins during chunk generation would be missing in the
+  distance unless each is added. Creative Worldgen also has its own shortcut for distant chunks (`DistantClip`), which
+  Turbo would go around.
+- **Memory:** the heap cost of Distant Horizons (`performance-and-server #33`) is in storing and building its terrain,
+  which Turbo keeps.
+
+What the Distant Horizons update brings (from its changelogs): the fast surface generator, generation pausing while the
+server is busy or the player moves fast, about half the disk load, fixes for memory leaks, and a fix for drawing with
+Immersive Portals present. That last one and the rendering rewrite make it a candidate for the Nether teleport crash
+(`performance-and-server #8`), whose notes already name a newer Distant Horizons as the next test.
+
+To check with the update: 3.3.3 resets the Distant Horizons config, so the pack's values have to be set again;
+OpenGL 3.3 becomes the minimum (3.2.0); whether distant terrain already saved in a world carries over.
+Creative Compat's two mixins still find their targets in the 3.4.1 jar (`AbstractDhServerLevel.shouldDoWorldGen`, the height
+call in `CloudRenderHandler`); read from the classes only, not run. If distant terrain is still slow after that, Turbo can be ported onto 3.4.1.

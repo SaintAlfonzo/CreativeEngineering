@@ -390,8 +390,43 @@ A1 to A4, A9 to A11 and A13 to A15 were confirmed by R58 to R62.
 | `#97` | Until the Biomancy play review | Which bone blocks |
 | `#50`, `#57` | R8, R61 | Design, with Biomancy crafting |
 
-## 7. Running changes
+## 7. Flesh colony awareness design (2026-12-16)
 
+Row: `mod-integration #200`. Waits for the owner's approval; no code before it. Rulings R13 and R43 of
+[plan_scratchpad_1214.md](plan_scratchpad_1214.md). Read in the Creative Flesh source; nothing was run.
+
+**Goal.** A player who damages a colony is noticed. The colony remembers where, sends its mobs there and spawns there.
+
+**What exists.** A main incubator claims chunks around it (small 3 x 3, big 5 x 5), holds the lifeforce tank and pays for
+spawns ([creative_flesh.md](creative_flesh.md) section 12). Its position stays known while its chunk is unloaded. Every
+200 ticks each loaded incubator tries one spawn on a random flesh face within 16 blocks and inside the claim, if a player
+is within 64 blocks. Nothing reacts to broken flesh.
+
+| Part | How it works |
+|---|---|
+| Who notices | The main claiming the chunk. Outside every claim, the nearest main in range. With a big main in range the small ones do not react; when it dies, the last small main does (R13) |
+| Range | 70 blocks from a small main, 210 from a big one (R43). The claims are far smaller (about 24 and 40 blocks), so a spot can lie outside the claim |
+| Trigger | 10 different flesh blocks broken or stepped on by one player, or 1 attack on a flesh mob (R43). Counts `#creativeflesh:conversion_ground`. Creative and spectator players do not count |
+| Spot | The 32 x 32 x 32 cube of the last trigger. A new message and update only from a different cube (owner notes); more damage in the same cube only renews it |
+| Forgetting | 3 days after the last trigger (R43) |
+| Mobs | Loaded flesh mobs in range without a target walk to the spot, look around, then return to normal. Floating Big Incubators and avoiding fire, lava and danger are unaffected |
+| Spawns | Of the valid flesh faces in the claim, the one nearest the spot. While the spot is fresh and a player is near, spawn tries come twice as often, until the spending limit (D81). The mob cap does not change |
+| Saving | With the incubator data: spot, time, player counters. Config section `[awareness]`; `/cflesh incubators` also prints the spot |
+
+Flesh with no incubator in range, such as most natural flesh of the Heap, does nothing. `mod-integration #200` comes after
+step 2, because the unload fault of `#41` also affects which mobs belong to a colony.
+
+**Owner questions** (full options: [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_decisions.md)):
+
+| # | Question | Recommended |
+|---|---|---|
+| D80 | Do living mobs walk to the spot, or do only new spawns favor it? | Both |
+| D81 | How much lifeforce may go into extra spawns near a spot? | At most half the tank |
+| D82 | Hotbar wording? | "The flesh has noticed you." |
+
+## 8. Running changes
+
+- 2026-12-16: section 7 written for `mod-integration #200`; nothing built.
 - 2026-12-05: scratchpad intake: rows `mod-integration #118` to `#120` (bone structures, fleshy villager houses, flesh pillager conversion), unordered.
 - 2026-12-04: all flesh plans merged here. Their rows now name this plan. Holes H1 to H9 found by checking the rulings
   against each other and the Biomancy jar. Nothing built.

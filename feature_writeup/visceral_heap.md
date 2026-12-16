@@ -90,6 +90,7 @@ hit the solver's penalty range (offset 0.6) and note as unreachable; SQ-VH-05 re
 | VH-19 | Pus bubble 25 % slimeball, hair 50 % string | SQ-FLR-04 |
 | VH-20 | Blood mixes and both cultivation recipes, all three oils | SQ-FLR-05 |
 | VH-21 | Eyebulb drop places | CQ-FLR-03 |
+| VH-22 | Bone teeth on flesh floors and ceilings | SQ-VH-22 |
 
 ## 6. Still to do
 
@@ -137,5 +138,11 @@ Heap only, with every spread path off; Heap features, spawns and the BOP flesh o
 ## 7. Owner notes (scratchpad 2026-11-13)
 
 Executed (section 6, TODO `worldgen/biomes #11`): crush pools, cultivation, blood rendering, spongy and very sticky walk tiers. Plan changes: oil cultivation gives 2 porous + 3 flesh; pus bubble and hair give slimeball and string, no organic waste.
+
+Bone teeth (2026-12-16, `mod-integration #195`): Creative Worldgen's feature `creativeworldgen:heap_teeth`
+(`visceralheap/HeapTeethFeature.java`, data in `packs/biomesoplenty+creativeflesh/data/creativeworldgen/`) puts pillars of
+bone blocks on the Heap's floors and ceilings: 60 % sharp (tapered, leaning a little), 40 % round (even width, rounded
+end), 4 to 12 blocks long, up to 5 tries a chunk. They start on flesh or porous flesh, fill only air and leave 3 blocks
+open in front of the tip. New chunks only.
 
 Open: eyebulb animation slower, held at the still frame, offset per placement (`#13`); do porous flesh and tendons grow tendons (`#14`); broken bone and bone chunk pressing, milling and crushing (`#15`); Slice & Dice heated mixing for meat cultures (`food/types-and-tuning #28`).

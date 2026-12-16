@@ -82,6 +82,11 @@ creative_split.md 7.8): CQ-CEQ-01 shields, stepstool, backpack skin and air brak
 
 ## 5. History
 
+- 2026-12-16 (`potions/effects #21`, `ui/tooltips #14`, [creative_oxidation.md](creative_oxidation.md) section 2): hits with
+  unwaxed exposed, weathered and oxidized Everything Copper tools give Poison I (10, 20, 30% for 2, 3, 4 s; `[copper_poisoning]
+  hits`, `<stage>HitChance`, `<stage>HitSeconds`), waxed gear never poisons its holder, and gear that can poison says so in
+  dark red (`effect/CopperPoisoningTooltip`, `tooltip`). Tests OXD-23, OXD-24.
+
 - 2026-11-06 (plan_cb_polish.md 1, built, not installed): every armor and tool effect row (`kubejs_startup/creativeequipment/gear_effects.js`),
   their JEED providers (`equipment/gear_jeed.js`), copper poisoning (`effect/CopperPoisoningHandler`,
   `CopperPoisoningEffectMixin`, `[copper_poisoning]` carried over from Creative Brewing's config) and the Create: Deep

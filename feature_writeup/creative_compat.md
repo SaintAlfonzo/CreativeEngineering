@@ -209,6 +209,18 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
     Sophisticated Backpacks backpack step through the carried ones (inventory, offhand, armor, Curios); a held item first goes
     back to the slot it came from, moved by the server only. Vanilla's recipe book arrows; nothing copied from the mod.
 
+- **Small mob and wash additions (2026-12-16, [plan_scratchpad_1214.md](plan_scratchpad_1214.md)):**
+  - `mobs/ChickenFeathers` (`mob-and-block-tweaks #12`, `[chickens]`): a killed grown chicken pops 2 to 4 feathers, each in its
+    own direction, with a soft poof; they replace the loot table's 0 to 2. Looting adds up to its level. Chicks drop none.
+  - `mobs/CrowWires`, `mobs/CrowShocks`, `compat/WthitCrow` (`new-blocks #3`, `[crows]`): Alex's Mobs crows fly to Immersive
+    Engineering wires, ropes and cables and sit on them where the sag is no steeper than `maxSlope`, about once per
+    `wireInterval` ticks. They leave when a player comes near or the wire goes. Wires never shock or push a crow
+    (`IeWirePushMixin`). One crow in 20 (`chargedChance`, fixed by its UUID) shows a made-up energy buffer in WTHIT.
+  - `compat/SoapyAir`, `SoapyWashingType` (`dyeing #10`): a Create fan blowing through soapy water, and a Supplementaries
+    bellows behind it, wash the dye off blocks, items and sheep in the stream ([dyeing.md](dyeing.md)).
+  - `client/HotbarLines`, `client/FlowingSplash`: message placement above the hotbar, and Effective's splashes where water
+    flows into water (client only).
+
 ## 2. Edges to Common and hooks for the jars above (Common never imports Compat)
 
 Compat requires Common; Common names no Compat class. Since 2026-11-23 (PR-CP-12, owner ruling on
@@ -315,8 +327,12 @@ Curios and Cosmetic Armor screens open each other. **CMP-61** shift-click armor 
 descriptions. **CMP-63** cosmetic curios in cosmetic armor slots. **CMP-64** cosmetic curios on armor stands. **CMP-65** backpack
 arrows. **CMP-66** backpack arrows with a held item.
 
+Small mob additions (2026-12-16): SQ-MOB-FEATHER-01 (feathers by count and direction), SQ-NB-03 (a crow lands on a live wire
+and takes no shock), client looks CQ-MOB-FEATHER-02 and CQ-NB-04 ([user_checks.md](testing/user_checks.md)).
+
 ## 5. History
 
+- 2026-12-16: chicken feathers, crows on wires, soapy air, hotbar lines, flowing splashes (section 1, last entry).
 - 2026-12-15: inventory screens and worn items (section 1, last entry; plan_curios_inventory.md steps 3 and 5 to 8).
 - 2026-11-28: the one-color Nether fog removed (`NetherFogColour`, `[nether_fog]`; `#26`, N1); the surface tier and vein
   undo deny tags filled by the jar, the Cozy guide and trade changes gated on Creative Delight (`#27`, N3); the nightstand

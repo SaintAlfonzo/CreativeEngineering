@@ -526,6 +526,7 @@ JEED page text ("Compound of: ...", `mixin/JeedEffectInfoMixin`). Text only, exc
 | Double Jump (Vinery) | Jump Boost (same level), One Mid-Air Jump (text) | With Jump Boost on too, the higher jump power counts (fixed 2026-10-31, backportedVinery -06; upstream replaced Jump Boost's) |
 | Flashed (Immersive Engineering) | Slowness, Screen Flash (text) | -15% speed is exactly Slowness I |
 | Sunbird's Blessing (Alex's Mobs) | Slow Falling, Elytra Lift (text) | |
+| Cat's Grace (`creativecommon:cats_grace`) | Speed II, Jump Boost II, Fleet-Footed, Feather Feet, Invisibility while Still (text) | Brewed from Swiftness II + Cat Whisker (90 s, 4 min). `HeldEffectParts` applies the four, hidden. `effect/CatsGrace`: after 3 s without moving a hidden Invisibility is added; movement, an attack, an item or block use or an opened container removes it, looking around does not. An Invisibility from a potion or beacon is visible in the HUD and left alone (PET-41, PET-55, PET-57) |
 
 Not compounds: Sugar Rush (Speed then Slowness, in sequence), the auras (Heal Aura, Alienating, Vibing, Repellence give
 effects to others), Frosty Armor, Armor, Berserking, Brightening (no existing parts).
@@ -564,6 +565,10 @@ leaves the slowness, weakness and warp on too; the description says so. Magic Re
 it stops Poison's (a tick deals nothing while Toxin's level is at most Magic Resistance's, above it the per-level cut):
 `MagicResistanceEffect` counts Toxin as listed in `[magic_resistance].negatedEffectTicks` whatever the config says.
 Icon: a placeholder copy of vanilla Poison's (DF22 asks for palette swaps for the owner to pick).
+
+Hidden parts leave at the end of the tick in which their holder was removed (`HeldEffectParts.dropLater`), never inside the
+removal event: milk and `/effect clear` post it while they walk the effect map, and a second removal there stops the server
+(`effects #33`).
 
 Food (rulings OC1, DF22): eating an item in `#creativecommon:toxin/raw` gives Toxin I for 30 s at 25%, one in
 `#creativecommon:toxin/cooked` at 0.5%; the food's own effects stay. Creative Delight fills the tags

@@ -1,38 +1,48 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
-# Cold Sweat and snow: open decisions
+# Creative Atmosphere: open decisions
 
-**Type:** decisions doc for [plan_cold_sweat.md](plan_cold_sweat.md). Only questions still waiting on the owner.
+**Type:** decisions doc for [plan_creative_atmosphere.md](plan_creative_atmosphere.md). Only questions still waiting on
+the owner.
 
-Answer by id in chat ("CS-34 rec") or after `Answer:`; "rec" takes the recommended option. An answered item becomes a
+Answer by id in chat ("CA-1 rec") or after `Answer:`; "rec" takes the recommended option. An answered item becomes a
 ruling in the plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and
 fixes. Every recommendation is an agent proposal.
 
-Status 2026-12-12 (orchestration pass): the owner's 2026-12-11 answers to CS-121 to CS-153, CS-157 to CS-162 and CS-165 to CS-174 (CS-139, CS-140 included) are rulings in plan sections 11.1 to 11.9 and left this file; CS-163 and CS-164 are in 11.4. Nothing is open (2026-12-13, plan 11.11). Status 2026-12-12 (later): CS-182 (body cue defaults, row `temperature #96`) answered: accepted until the in-game checks (plan 11.4). Status 2026-12-12: CS-176 (villager clothing pool rates) answered, a ruling in plan 11.4; CS-177 to CS-179, CS-181 answered 2026-12-12 (plan 11.4); CS-180 answered 2026-12-12 (fletcher's belt dropped, plan 11.4). Status 2026-12-11: CS-122 to CS-128 are build defaults of phase R1 and CS-129 to CS-137 of phase R2, CS-138 to CS-142 of phase R3, CS-143 of R4, CS-144 to CS-146, CS-147 to CS-148 and CS-149 to CS-150 of R5, CS-151 to CS-155 of R6, CS-156 to CS-158 of R7, CS-159 of R8, CS-160 of the loot update, CS-161 to CS-162 of `mod-integration #163` (plan section 12), CS-163 to CS-170 of the r1211w2b fix pass (owner questions from scratch results, and three fix defaults). Status 2026-12-10 (second round): the GUI notes, CS-67 to CS-103 and CS-118, CS-119 were answered and are rulings in
-plan section 11. CS-121 answered 2026-12-11 (plan 11.4). CS-120 answered 2026-12-11 (plan 11.4).
+Former Cold Sweat and snow questions (CS-n) are all answered and are rulings in plan sections 9 to 11.
 
-Earlier: CS-34 to CS-66, CS-83, CS-104 to CS-117 are rulings in plan sections 9 and 10.
+## Open
 
-No open items before CS-194 (2026-12-13): CS-154 to CS-156 and CS-183 to CS-187 were answered by default and are rulings in plan section 11.11. This file stays for
-questions from testing and fixes.
+CA-1 to CA-27 are rulings in plan section 16.
 
-## Open (orchestration 2026-12-13, lane A second agent; built with the safe default)
+**CA-Q4. Falling snow piles in always-frozen biomes** (`temperature #153`). Piles fall only in blizzards, and by the
+ruling of 2026-12-13 (plan 11.19) a snowy thunderstorm is a blizzard only in winter in a biome with seasonal snow (taiga
+for example), not in always-frozen ones such as snowy plains or snowy taiga.
+- a) Keep the rule. **built**
+- b) Falling piles in every snowy thunderstorm; only winter in seasonal biomes keeps the higher storm snow.
+- Answer:
 
-CS-188 and CS-189 answered 2026-12-13: rulings in plan section 11.14. CS-194 and CS-195 answered 2026-12-13: rulings in plan section 11.15.
+## Pinned by the owner (2026-12-16, "pin for later")
 
-CS-190 to CS-193 (lane E defaults) answered 2026-12-13: rulings in plan section 11.13.
+The rows are Pinned and nothing is built for them. Pictures: [temperature.png](renders/opening_1216/temperature.png).
 
-CS-196 to CS-200 answered 2026-12-13: rulings in plan section 11.16.
+**CA-Q1. Frost Immunity and Ice Resistance** (`temperature #130`). Cold Sweat's Ice Resistance (awkward potion + soul
+sprout) already blocks frost damage, so Frost Immunity would nearly duplicate it.
+- a) Merge: old potions become Frost Immunity, the soul sprout recipe goes; Cold Sweat's icon (A). **rec**
+- b) Merge, with the Fire Resistance icon in the blue ice palette (B) or packed ice palette (C).
+- c) Keep both effects.
+- Answer:
 
-CS-201 to CS-205 answered 2026-12-13: rulings in plan section 11.17.
+**CA-Q2. Snow shoes art** (`temperature #99`). No jar has a snowshoe texture.
+- a) Cold Sweat goat fur boots. **rec**
+- b) Alex's Mobs roadrunner boots.
+- c) Immersive Armors wooden boots.
+- d) The owner supplies a file.
+- Answer:
 
-CS-206 to CS-213 answered 2026-12-13: rulings in plan section 11.18.
-
-## Open (orchestration 2026-12-13, lane A eighth agent; built with the safe default)
-
-CS-214 to CS-216 answered 2026-12-13: rulings in plan section 11.19. CS-217 answered 2026-12-13: ruling in plan
-section 11.20.
-
-## Open (orchestration 2026-12-13, lane A tenth agent; nothing changed)
-
-CS-218 answered 2026-12-13: ruling in plan section 11.20.
-
+**CA-Q3. Thermometer art** (`temperature #160` item, `temperature #150` wall block;
+[states](cold_sweat/thermometer_levels.png)).
+- a) Cold Sweat's thermometer for both, warm = its state 1. **rec**
+- b) Item as in a, wall block with Power Grid's thermometer texture.
+- c) Item as in a, wall block with Create's boiler gauge (All Rights Reserved art).
+- d) Item only.
+- Answer:

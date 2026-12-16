@@ -10,8 +10,8 @@
 
 - **Pending:** nothing built and unshipped. NP-01 to NP-12 have never been run (the TODO list says stability isn't
   confirmed). Findings F1 to F6 (section 4) are open; F1 and F2 need your call.
-- **Files to open:** [dimension/PortalFailureHandler.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/dimension/PortalFailureHandler.java),
-  [block/DarkFireBlock.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/DarkFireBlock.java),
+- **Files to open:** [dimension/PortalFailureHandler.java](../development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension/PortalFailureHandler.java),
+  [block/DarkFireBlock.java](../development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/block/DarkFireBlock.java),
   [item/FlintAndTerraSteelItem.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/item/FlintAndTerraSteelItem.java).
 - **Knobs:** none. The feature has no config switch; turning it off means a jar rebuild.
 
@@ -38,6 +38,11 @@ When a valid frame would light with anything but Dark Fire:
    touching the interior becomes **crying obsidian**. Corners aren't touched (they're never adjacent to the interior).
    If no closed frame is found on either axis, the obsidian is left alone.
 3. The fire becomes **soul fire**, with the fire-extinguish sound.
+4. What it looks like (`PortalFailureEffects`, `tnt-and-portal #43`, plan_scratchpad_1214 R52): a soul cry and purple dust
+   in the shape the portal would have had. Half a second later a burst without damage comes from the lighting point: only
+   then does the frame turn to crying obsidian, and the dust turns white, flies apart and is gone within a second. Portal
+   blocks that Smaller Nether Portals had already placed are removed at once.
+5. The flint and steel that lit it loses 16 durability in all (a quarter). Other ways of lighting cost nothing extra.
 
 Crying obsidian isn't obsidian, so the frame can't be lit again; it has to be rebuilt.
 
@@ -137,7 +142,7 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
 
 ## 5. File map
 
-- patcherMod: [dimension/PortalFailureHandler.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/dimension/PortalFailureHandler.java), [block/DarkFireBlock.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/DarkFireBlock.java), [block/CreativeEngineeringBlocks.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/CreativeEngineeringBlocks.java) (registration), [item/FlintAndTerraSteelItem.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/item/FlintAndTerraSteelItem.java), `item/CreativeEngineeringItems.java` (registration).
+- patcherMod: [dimension/PortalFailureHandler.java](../development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension/PortalFailureHandler.java), [block/DarkFireBlock.java](../development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/block/DarkFireBlock.java), [block/CreativeEngineeringBlocks.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/CreativeEngineeringBlocks.java) (registration), [item/FlintAndTerraSteelItem.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/item/FlintAndTerraSteelItem.java), `item/CreativeEngineeringItems.java` (registration).
 - Assets: Creative Common `assets/creativeengineering/{blockstates/dark_fire.json, models/block/dark_fire_0/1.json, models/item/flint_and_terrasteel.json, textures/block/dark_fire_*.png, textures/item/flint_and_terrasteel.png}`. `kubejs/assets/creativeengineering/textures/block/dark_fire_*.png` are different images with the same names; the KubeJS copy is the one the game shows.
 - KubeJS: [blocktags.js](../kubejs/server_scripts/tags/blocktags.js) (fire tag), [progression.js](../kubejs/server_scripts/magic/progression.js) (recipe), [namechanges.js](../kubejs/client_scripts/namechanges.js), `item_dict.js` (`i.flint_and_terrasteel`), `block_dict.js` (`b.dark_fire`).
 
@@ -170,6 +175,9 @@ Survival, Overworld, a fresh obsidian frame (4 × 5, corners optional) each time
 - [ ] **NP-11 Other dimension (F2):** in the End, build a frame and use Flint and Terrasteel -> note whether a portal
   forms and where it leads.
 - [ ] **NP-12 Old portal:** a portal lit before the feature (or one in an old world) still works.
+- [ ] **NP-13 Failure looks:** light a frame with a new flint and steel -> a soul cry and purple dust in the portal's
+  shape; half a second later a bang, the frame is crying obsidian, the dust turns white and is gone within a second. You
+  take no damage; the flint and steel has 48 of 64 uses left.
 
 ## 8. History
 

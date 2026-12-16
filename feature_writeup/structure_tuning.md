@@ -1719,6 +1719,14 @@ footprint, never below sea level. The band above it (16 + 0..63) is still the mo
 there (`MIN_GAP`, `GAP_SPREAD`), not in structure data. `/place feature sky_structures:<island>` skips the roll.
 Server stop logs `[sky-islands] placed N: {<template> over water|land=n}`.
 
+**Island by biome, a third as often (`sky-structures #1`, plan_scratchpad_1214 R31, 2026-12-16).** The island takes the tree
+of the biome on the ground below it: biome tags `creativeworldgen:sky_island/<wood>`, written by
+`tools/gen_sky_island_biomes.py` from each biome's own tree features (its most common tree, with its own leaves). Every
+other biome gets the plain grass island; [the table](sky_islands_by_biome.csv) names each with the reason and the island
+that comes closest. Bees only over oaks; the blacksmith's island anywhere. The mod's features do this in `SkyIslands`
+(rolls divided by `RARER` = 3), the grouped structure in `SkyIslandStructure` (type `creativeworldgen:sky_island`, one
+template pool per wood; weight in group `sky` 100 -> 33). `/place feature` still places the island it names.
+
 **Underground structures opening the seabed (`structures/terrain #7`).** Terralith's cave structures pick an absolute
 start height y -40..40, Subterrestrial's land cabins y 6..48 (jungle cabin 6..44, base / top / bottom pieces 5 high).
 `water_ok` lets everything underground start under water biomes on the assumption that it is under the seabed, but
@@ -2197,7 +2205,25 @@ structure wins (a second one logs a warning). `requires_piece` boxes a start onl
 listed template. Old chunks get boxes at once. Metas: see 3.31 "Spawn overrides inside a meta"; a meta's box gives its
 pool to the parts that have a box of their own, each on its own pieces.
 
-All pools use group size 1-1, so the weights are the per-mob shares:
+**Philip's Ruins (`structure-contents #4`, plan_scratchpad_1214 R30, 2026-12-16).** Its 99 spawners (48 templates) are
+removed by `removeSpawnersIn` (a list of mods whose templates lose every spawner; default `["philipsruins"]`). In their
+place, a mix by ruin class; the first mob of each (in the end fortress the endermite) comes in groups of 1 to 2, every
+other mob alone. The boxes replace the mod's own spawn lists too, which had groups of up to 20.
+
+| Box | Structures (`philipsruins:`) | Mix |
+|---|---|---|
+| `ruins_surface` | ancient ruins and towers, field stone, level one to three, rare ruin, pumpkin ruins | zombie 6, skeleton 5, spider 2, creeper 1 |
+| `ruins_desert` | desert and badlands structures, badlands dungeon | husk 6, skeleton 3, spider 2 |
+| `ruins_crypts` | ancient crypt, antiquus crypta, ancient dungeon, underground structures | skeleton 5, zombie 5, cave spider 2, witch 1 |
+| `ruins_bones` | bone dungeon | skeleton 5, stray 3, cave spider 2 |
+| `ruins_ocean` | ocean ruins, ocean fortress | drowned 5, guardian 2 |
+| `ruins_nether` | Nether dungeon and ruin, lava ruins, sealed ghast statue, lost soul city and dungeon | wither skeleton 5, magma cube 3, blaze 2 |
+| `ruins_end` | End gate fortress | enderman 3, endermite 2 |
+
+No wither skeletons outside the Nether (a few spawners had them in Overworld ruins). The sculk dungeon and the End ruins had no
+spawners and have no box.
+
+The pillager and witch pools use group size 1-1, so the weights are the per-mob shares:
 
 | Box | Structures | Pool | Type |
 |---|---|---|---|

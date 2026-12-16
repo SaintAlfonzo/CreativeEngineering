@@ -6,63 +6,271 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-- **D1** (`process #17`): Time budget for the install gate. Rec: 30 s with measured times replacing estimates. Alt: 60 s; no budget. Answer:
-- **D2** (`misc-gameplay #11`): What happens on a failed or unanswered test, and which gains are excluded. Rec: marked AFK: excluded from sleep counts and AFK gains, invisible to mobs; no test if damaged in the last 30 s. Alt: invisible only; repeat until passed. Answer:
-- **D3** (`misc-gameplay #11`): When it triggers, and which existing mod you saw. Rec: after 10 minutes without input (configurable). Alt: at random; admin command. Answer:
-- **D4** (`performance-and-server #46`): "Server usually idles": an idle second machine, or an under-loaded test server. Rec: extend perf_suite with a loop mode, feature selector and zipped report. Alt: new standalone tool. Answer:
-- **D5** (`temperature #119`): Are MCA children dressed when grown, and vanilla armor on babies. Rec: no pack clothing on any baby, vanilla armor untouched, dressed when grown. Alt: never dressed; also strip vanilla armor. Answer:
-- **D6** (`temperature #120`): What "burning on contact" sets. Rec: surroundings jump to burning while touching; fire-immune mobs exempt; sneaking or Frost Walker exempts. Alt: body jumps to burning at once, like lava. Answer:
-- **D7** (`temperature #123`): What the MCA screen shows. Rec: the level icon with its name on hover, comfortable included. Alt: only when uncomfortable; degrees with a thermometer. Answer:
-- **D8** (`mob-and-block-tweaks #11`): Who may open a villager inventory. Rec: spouse, family, or hearts above a friend threshold. Alt: anyone. Answer:
-- **D9** (`interface #36`): Which menus lose the buttons. Rec: pause and main menu, plus Cold Sweat on Options. Alt: pause and Options only. Answer:
-- **D10** (`interface #37`): Where the new button sits. Rec: left of Back to Game, mirroring the book. Alt: beside the book. Answer:
-- **D11** (`tooltips #27`): Color scheme. Rec: one block per item: warming gold, cooling aqua, temperate green, immune light purple. Alt: gray with colored headers. Answer:
-- **D12** (`temperature #125`): Creative with a thermometer. Rec: icons and gauge both show. Alt: gauge only. Answer:
-- **D13** (`temperature #127`): Rain 25% timing, shallow water below slab depth, waist-deep water. Rec: rain 25% after the 1 s grace then linear to 50% at 180 s; below slab depth 0%; waist deep 50% until eyes are under. Answer:
-- **D14** (`temperature #128`): What one use affects. Rec: one source to obsidian, flowing to cobblestone. Alt: sources only; splash covers neighbors. Answer:
-- **D15** (`biomes #28`): Do existing single springs count as lava waterfalls. Rec: check in game first. Alt: more frequent springs; new tall wide falls. Answer:
-- **D16** (`temperature #130`): What brews or grants Cold Immunity. Rec: mirror the Heat Immunity source with a cold-side food or brew; you name the ingredient. Answer:
-- **D17** (`new-blocks #2`): Source form and other uses. Rec: surface mat block in mountain biomes, smelted; insulation now, fireproofing later. Alt: underground ore vein. Answer:
-- **D18** (`temperature #131`): "Rain overlay" means the screen droplets or world rain. Rec: screen droplets, built with the wetness change. Alt: world rain. Answer:
-- **D19** (`gear-tuning #7`): Which existing hat textures and defense values the two tiers use. Rec: novice is today's copper hat (defense 2); gold, amethyst and diamond are master, defense slightly under their helmet. Alt: defense stays 2 for all. Answer:
-- **D20** (`structure-contents #3`): Which Philips blocks count as duplicates. Rec: agent lists each with its closest twin, you tick. Alt: only sandstone and obsidian bricks. Answer:
-- **D21** (`structure-contents #4`): Mob mix per spawn box. Rec: same mob as each spawner, through box pools. Alt: new mixes by ruin class. Answer:
-- **D22** (`sky-structures #1`): How much less often, and biomes with no matching island. Rec: half; skip those biomes. Alt: a third; plain grass island. Answer:
-- **D23** (`misc-gameplay #13`): Where sand piles and how deep. Rec: sand-surface arid biomes, 4 layers max, slowly eroding. Alt: uncapped like snow; also desert edges. Answer:
-- **D24** (`new-blocks #3`): Meaning of advanced mode; do bare wires shock crows. Rec: the pack energy advanced mode; no harm. Alt: a crow config switch; shocks the crow. Answer:
-- **D25** (`metal-and-materials #3`): Donor shape for the new ingots, and whether it replaces the R74 nickel and silver art. Rec: recolor of the newer vanilla ingot, you tick keepers on a sheet; keep R74 art if on shape. Alt: another donor. Answer:
-- **D26** (`interface #38`): How much less lift. Rec: half the vertical velocity. Alt: also lower abundance. Answer:
-- **D27** (`shields #7`): Add oxidation and waxing to the copper shield. Rec: yes, like other copper gear. Alt: no. Answer:
-- **D28** (`dyeing #10`): What makes airflow soapy. Rec: Create fan through soapy water, bellows with soapy water. Alt: Supplementaries bubbles. Answer:
-- **D29** (`crops #70`): Keep the land bush. Rec: keep it; water gives double yield. Alt: replace the land bush. Answer:
-- **D30** (`misc-gameplay #14`): Height, damage and who. Rec: 3 more safe blocks, half damage, all living things. Alt: players only; also lower End gravity. Answer:
-- **D31** (`tnt-and-portal #42`): Which option to investigate first. Rec: client low-end preset without cross-portal view. Alt: vanilla portals server-wide. Answer:
-- **D32** (`biomes #29`): Water in the biome. Rec: dry dead reef. Alt: with pools. Answer:
-- **D33** (`mod-integration #195`): Tooth material. Rec: bone blocks plus Upgrade Aquatic tooth blocks. Alt: bone only. Answer:
-- **D34** (`mod-integration #197`): Flesh pillager. Rec: reuse Flesh That Hates infected_pillager. Alt: reskinned pillager. Answer:
-- **D35** (`mod-integration #199`): What "small pieces" means. Rec: broken sections only. Alt: whole small wrecks. Answer:
-- **D36** (`new-blocks #4`): Bed hug, spawn point, villagers. Rec: closing-flap animation, sets spawn, villagers do not use it. Answer:
-- **D37** (`mod-integration #200`): Range, threshold and forgetting. Rec: the incubator range (70 small, 210 big); 10 flesh blocks broken or 1 attack; forget after 3 days. Alt: 5 chunks. Answer:
-- **D38** (`interface #39`): A hat already in the removed cosmetic slot. Rec: return it to the inventory. Alt: move to the Curios head slot. Answer:
-- **D39** (`mod-integration #201`): Where you saw the shipping container look. Rec: send a link or name. Alt: agent searches. Answer:
-- **D40** (`feature-porting #2`): Own backport mod, and overlap with Old Guns. Rec: own mod holding cannon and cannonballs with pack spawns. Answer:
-- **D41** (`pillagers #9`): More crew, better gear, or both; which ships. Rec: raise the ship mob cap on every boat-box ship. Alt: gear and guns via mobs/pillagers #8; both plus a captain. Answer:
-- **D42** (`decor-and-framed-blocks #8`): Sloped collision or stepped approximation. Rec: stepped voxel octagon for collision and outline. Alt: true slopes. Answer:
-- **D43** (`decor-and-framed-blocks #9`): Yields. Rec: one crafting recipe gives the hull, stonecutter converts 1:1. Alt: keep yields, add conversions. Answer:
-- **D44** (`decor-and-framed-blocks #10`): Review output. Rec: a comparison sheet you pick keep, hide or merge from. Alt: agent dedupes by metal. Answer:
-- **D45** (`tooltips #28`): Wording for iron and waxed items. Rec: "Rusts" on iron, "Oxidizes" on copper, no line on waxed. Alt: "Oxidizes" on both. Answer:
-- **D46** (`mod-integration #204`): Which palette file for the pipe interior (none named pipe_inside_palette in the repo). Rec: you point to the palette, then palette_swap.py. Alt: swatch from the plain exposed pipe for your approval. Answer:
-- **D47** (`mod-integration #205`): Which gauge: the fluid valve window or the steam engine gauge. Rec: send a screenshot. Answer:
-- **D48** (`mod-integration #206`): Which door and state shows it. Rec: check an open Create copper door in a normal world first. Alt: only in the test world. Answer:
-- **D49** (`mod-integration #207`): "need to be drops still": stacks must drop staged coins, coins leave oxidation, or a drip visual. Rec: breaking a stack drops coins that keep their stage. Alt: remove coins from oxidation; a visual. Answer:
-- **D50** (`interface #41`): Priority order, and other mods' lines. Rec: death, lost, revival or return, gain, info; other lines never overwritten. Alt: plain first in first out. Answer:
-- **D51** (`tnt-and-portal #43`): Is the frame still ruined; which ignitions; how much damage. Rec: keep the crying obsidian ruin at the burst; effects for any ignition; 16 of 64 durability. Alt: frame survives. Answer:
-- **D52** (`tnt-and-portal #44`): Which bonus. Rec: permanent enchantability shown on the Attributes screen. Alt: another effect; statistics entry only. Answer:
-- **D53** (`kitchen #45`): Base mod, stacking with Grilled, buff size, batches. Rec: Cuisine Delight first; slots add with a cap; Comfort and Nourishment x1.5; per-station batch, one game per batch. Alt: own framework only; higher bonus wins. Answer:
-- **D54** (`mod-integration #210`): Clothing source, mix and match, removals. Rec: human-made packs with a usable license, whole skins, you mark removals on a sheet. Alt: part layers composed at selection. Answer:
-- **D55** (`item-physics #28`): Weight source and the meaning of non-standard. Rec: default per item family with a CSV override and a sticky flag; every item gets a class. Alt: hand-assigned. Answer:
-- **D56** (`mob-and-block-tweaks #12`): What "drop chance" changes. Rec: keep 0 to 2 feathers, add only the pop and sound. Alt: give a new number; per-feather chance of the effect. Answer:
-- **D57** (`metal-and-materials #4`): Which decor set. Rec: mirror an existing copper or gold family. Answer:
-- **D58** (`gear-tuning #9`): Stats and art source. Rec: iron durability and tier with gold speed and enchantability; you pick the source art or palette. Answer:
-- **D59** (`mod-integration #213`): Activation and what may convert. Rec: boots plus a keybind toggle; natural ground only, never player-placed. Alt: upgrade item; a block tag for others. Answer:
-- **D60** (`mod-integration #213`): Tracking model and order of work. Rec: per-chunk footsteps plus leave and rejoin points; points and trampling first, then widening, then branching. Alt: full trace similarity; all at once. Answer:
+D5 to D7, D12 to D14, D16, D18, D23, D30 and D55 moved 2026-12-15 to
+[plan_creative_atmosphere_decisions.md](plan_creative_atmosphere_decisions.md) as CA-1 to CA-9, CA-12 and CA-13.
+
+D1 to D60 are answered (rulings in the plan).
+
+## Pinned by the owner (2026-12-16, "pin for later")
+
+The rows are Pinned and nothing is built for them.
+
+**D61. Supplementaries cannon** (`feature-porting #2`). Its license v1.6 (sections 2.3 and 2.7) forbids ports and AI
+rewrites without written permission; private use is allowed. Waits for the owner's cannonball review.
+- a) No port: only the beach, shipwreck and island spawns, with Blocky Siege cannonball piles. **rec**
+- b) Ask the Supplementaries team for permission.
+- Answer:
+
+**D62. Cannonballs and braziers** (`mod-integration #202`).
+- a) Blocky Siege brazier becomes the Decorative Blocks brazier; single cannonballs merge into Old Guns' medium iron
+  cannonball; the piles stay. **rec**
+- b) Braziers only.
+- Answer:
+
+**D63. Rose gold in golden recipes** (R7). One script covers gear, the golden apple and golden food.
+- a) Golden tools, armor and the golden apple need gold; other golden food and machine parts take either. **rec**
+- b) All golden food needs gold too.
+- c) Gear only (what is built until this is answered).
+- Answer:
+
+**D64. Flesh structures** (`mod-integration #197` houses, `#198` greenhouse, `#199` bone shipwrecks). No greenhouse
+template exists to copy; the bile lakes need the unbuilt Bile fluid.
+- a) The agent scripts the bone shipwrecks and the placement upside down and sideways; the owner builds houses and
+  greenhouse. **rec**
+- b) The agent also scripts block-swapped stand-in houses.
+- Answer:
+
+**D65. Asbestos art** (`new-blocks #2`; [sheet](renders/opening_1216/asbestos_cranberry.png)).
+- a) Glow lichen mat, leather and Immersive Engineering hemp fiber in the calcite palette. **rec**
+- b) Twigs petrified lichen for the mat, items as in a.
+- Answer:
+
+**D66. Ingots redrawn as vanilla iron recolors** (`metal-and-materials #3`; [all ingots](caves_and_chasms/all_metals.png)).
+Pixels off the vanilla outline: zinc, Create Additions electrum, nether brass, mithril, vanadium 27 to 45; Create brass,
+Create Deco cast iron, echo 12 to 14; most others 0 to 3.
+- a) The first five, with red electrum, silver and nickel (R33). **rec**
+- b) All eight and the three of R33.
+- c) Only the three of R33.
+- Answer:
+
+**D67. Philips Ruins swaps** (`structure-contents #3`). Twins matched by name and average color. Tick any:
+- Sandstone, red sandstone and soul sand bricks -> Quark's. **rec**
+- Sandstone and red sandstone tiles -> vanilla cut sandstone, cut red sandstone. **rec**
+- Bone chunk block, cracked bone -> vanilla bone block. **rec**
+- Dark brick -> Create cut scorchia bricks. **rec**
+- Kept, nothing close: mossy dark brick, obsidian brick set, bone bricks set, sculk bone set, frozen prismarine set,
+  frozen sea lantern.
+- Answer:
+
+**D68. Failed portal bonus** (`tnt-and-portal #44`): a) +5 enchantability, once, kept through death **rec**; b) +10; c) +2.
+- Answer:
+
+**D69. While marked AFK** (`misc-gameplay #11`): a) no XP pickup, no fishing loot; machines, crops and items go on **rec**;
+b) also no drops from mobs dying nearby; c) only the sleep count and mob invisibility.
+- Answer:
+
+**D70. Master hats** (`gear-tuning #7`): gold and iron helmets have 2, novice has 2.
+- a) Gold 1.5, amethyst 1.5, diamond 2.5. **rec**
+- b) Gold 2, amethyst 2, diamond 2.5 (no master below novice).
+- Answer:
+
+**D71. Dead coral End biome** (`biomes #29`): no mod with one found (CurseForge unchecked).
+- a) Built by us from vanilla dead coral on end stone. **rec**
+- b) Report only.
+- Answer:
+
+## Design docs waiting for approval (2026-12-16)
+
+Nothing of these is built before you approve the doc. "Approve <doc>, rec" approves it with every recommended option.
+
+### Via Romana addon ([design](design_via_romana_addon.md), `mod-integration #211`, `#212`)
+
+**D72. Features first.** 2.x adds a path network, charting, named signs, a travel map, 40 % path speed and drawn terrain.
+- a) All of them except the drawn terrain, which follows later. **rec**
+- b) Everything at once, terrain included (the largest part).
+- c) Only the network, charting and named signs.
+- Answer:
+
+**D73. The 1.1.3 sign travel.** Old links store two signs and no route.
+- a) Replaced: old links are read once and keep working, drawn as a dashed line until charted again. **rec**
+- b) Both run side by side; a sign belongs to one or the other.
+- Answer:
+
+**D74. Screens.** We may not ship 2.x art. A player could add the 2.x jar themselves as an art donor.
+- a) Plain vanilla-style screens for everyone; the donor jar only changes the look. **rec**
+- b) Plain screens only, no donor support.
+- c) No map screen without the donor jar.
+- Answer:
+
+**D75. Where the code lives.**
+- a) Its own mod, "Creative Paths", shared with desire paths; can be published alone. **rec**
+- b) Part of Creative Compat.
+- Answer:
+
+### Desire paths ([design](design_desire_paths.md), `mod-integration #213`, `#214`)
+
+**D76. Ground that may change.**
+- a) Natural ground only (grass, dirt, sand, snow), never a block a player placed. Needs a record of placed blocks near
+  paths. **rec**
+- b) Any block in the ground list, placed or not.
+- Answer:
+
+**D77. Longest trip off the path before tracking stops.**
+- a) 8 chunks and 5 minutes. **rec**
+- b) 16 chunks and 10 minutes: longer shortcuts, more saved data.
+- Answer:
+
+**D78. Art for the tome and the delete tool.** No art is drawn for them.
+- a) You name two existing item textures. **rec**
+- b) No items: keybind and command only.
+- Answer:
+
+**D79. Snow on paths.** Width, built blocks and traffic lower the chance of each new layer.
+- a) Up to 80 % fewer layers on the best paths, about 20 % on a plain footpath. **rec**
+- b) The best paths stay clear.
+- Answer:
+
+### Flesh colony awareness ([design](plan_flesh_2.md#7-flesh-colony-awareness-design-2026-12-16), `mod-integration #200`)
+
+**D80. Reaction to a remembered spot.**
+- a) Living mobs walk there and new spawns favor it. **rec**
+- b) Only new spawns favor it.
+- Answer:
+
+**D81. Lifeforce for extra spawns near a spot.** A small colony's tank holds 200, a big one's 1000; spawn tries come twice
+as often while a spot is fresh.
+- a) Until the tank is half empty. **rec**
+- b) Until it is empty.
+- c) No extra spawns, only their place changes.
+- Answer:
+
+**D82. Hotbar message.**
+- a) "The flesh has noticed you." **rec**
+- b) "The colony knows where you are."
+- c) Your own wording.
+- Answer:
+
+### MCA villager inventory and armor ([design](design_mca_villager_inventory.md), `mob-and-block-tweaks #11`)
+
+**D83. What allowed players may do.**
+- a) Take and put in anything, except guards' free armor. **rec**
+- b) Put in and swap, not take.
+- Answer:
+
+**D84. Clothing slots.**
+- a) Four, like cosmetic armor: head, chest, legs, feet. Armor hides the clothing in the same slot. **rec**
+- b) One outfit slot.
+- Answer:
+
+**D85. Where villagers get weather clothing.**
+- a) Only from their own inventory. **rec**
+- b) Also from chests in their home.
+- Answer:
+
+**D86. "Friends" and "village owner" (R22).** MCA calls a player a friend from 40 hearts. It has no owner; its highest
+village rank is Monarch.
+- a) 40 hearts; Monarch. **rec**
+- b) 40 hearts; Mayor and Monarch.
+- c) Other numbers: name them.
+- Answer:
+
+### MCA clothes ([design](design_mca_clothes.md), `mod-integration #210`)
+
+**D87. New skins.** The one addon found on Modrinth is All Rights Reserved and for 1.20 and up.
+- a) The agent searches for skins with an open license; you pick from a sheet. **rec**
+- b) You name skins or packs; the agent checks the license.
+- c) No new skins, only parts and removals.
+- Answer:
+
+**D88. MCA outfits to remove.** Sheets: [no profession](renders/mca_clothes/no_job.png),
+[archer to fisherman](renders/mca_clothes/jobs_1.png), [fletcher to weaponsmith](renders/mca_clothes/jobs_2.png),
+[children](renders/mca_clothes/children.png). Name them by label, such as "none female 7".
+- a) The 9 exact copies, plus the ones you name. **rec**
+- b) Only the ones you name.
+- Answer:
+
+**D89. Parts a player can mix.**
+- a) Top, bottom, shoes and hat. **rec**
+- b) Top, bottom and hat (the model already has these as separate pieces; shoes need an extra one).
+- Answer:
+
+### Config buttons of other mods (`interface #36`)
+
+**D90. Existing players.** The five buttons are switched off in client files that a pack update leaves alone, so only new
+installs lose them. The update can now replace chosen client files once (`releases #7`, `tools/player_config_versions.csv`),
+but that also resets the player's other settings in the same file (Cold Sweat's gauge positions, Quark's client toggles).
+- a) Leave existing players' files alone. **rec, built**
+- b) Replace the five files once at the next release; the old ones are kept in `config/creativecommon/replaced_player_files/`.
+- Answer:
+
+### Investigations of 2026-12-16 (plan M; nothing built)
+
+**D91. Shipping containers** (`mod-integration #201`, [report](briefs/item_vault_containers.md)). Two Create addons have a
+shipping container that works like the item vault; neither has it for 1.19.2. The textures fit the vault without editing.
+- a) New blocks: an undyed container and 16 colors, made from a vault. The item vault keeps its look. **rec**
+- b) Only new textures: every item vault, also placed ones, looks like a container.
+- c) Skip.
+- Answer:
+
+**D92. Which container look** (only with D91 a or b). Pictures: [all looks](renders/item_vault_containers/looks.png).
+- a) Vibrant Vaults "Shipping Container", with door bars (row A). MIT. **rec**
+- b) Vibrant Vaults "Basic Shipping Container", plain doors (row B). MIT.
+- c) Create Deco 2 (row C). Its license differs by place: CC0, MIT and All Rights Reserved; the author would be asked first.
+- Answer:
+
+**D93. Start of the cooking minigames** (`mod-integration #209`, [report](cuisine_delight.md); the feature is `kitchen #45`, pinned).
+Cuisine Delight has a skillet game of timing and stirring in 1.19.2 code (about 3,000 lines). Hands-On Delight turns the
+stations we have into hands-on ones, but needs about 117,000 lines ported, with its library.
+- a) Install nothing. When you unpin `kitchen #45`, its design starts from Cuisine Delight's skillet rules, cooking the
+  pack's own dishes. **rec**
+- b) Port Hands-On Delight and its library.
+- c) Install Cuisine Delight as it is: 18 generic dishes that cans, flavors and food values do not know until bridged.
+- Answer:
+
+**D94. Newer Supplementaries features** (`mod-updates #6`, [list](briefs/supplementaries_newer_features.md)). The pack lacks
+awnings, the confetti popper, the pinata, lumisene, sliding blocks, plunderer ships and others. Its license forbids
+ports and AI rewrites, also from a description.
+- a) Leave them out; another mod can fill a gap when you name one. **rec**
+- b) Ask the Supplementaries team for permission, together with the cannon (D61 b). Name the features you want.
+- Answer:
+
+**D95. Distant terrain speed** (`performance-and-server #47`, [perf.md](perf.md) section 21). Turbo is MIT but needs Distant
+Horizons 3.3.3 or newer; the pack has 3.0.2. Distant Horizons 3.4.1 for 1.19.2 has its own fast generator.
+- a) Update Distant Horizons to 3.4.1 and measure it; no Turbo. The pack's settings for it have to be set again. **rec**
+- b) Update it and also port Turbo (about 12,000 lines). Helps new singleplayer worlds only.
+- c) Change nothing.
+- Answer:
+
+**D96. Nether portals on low-end machines** (`tnt-and-portal #42`, [immersive_portals.md](immersive_portals.md) 2.5). A client can stop
+drawing the far side; walking through stays without a loading screen.
+- a) A client option that closes only the view through Nether portals (solid purple sheet), as part of a low-end
+  preset. Mirrors and gun portals keep their own options. **rec**
+- b) Only the existing setting: no view through any portal, so mirrors and gun portals go blank too. Nothing to build.
+- c) Vanilla Nether portals for the whole server: the loading screen is back, also for strong machines.
+- d) Nothing.
+- Answer:
+
+### Floating islands (`sky-structures #1`)
+
+**D97. Biomes without an island of their own.** Built: 74 of 191 surface biomes get the island with their own tree, the
+other 117 the plain grass one, as you asked. [The table](sky_islands_by_biome.csv) lists each with the reason and, in the
+column `could_take`, the island that comes closest: all of Biomes O' Plenty (its trees are registered in code and could not
+be read; the suggestions come from knowledge of the mod), and biomes whose trees have other leaves (oases, amethyst
+rainforest).
+- a) Use the `could_take` column for all of them. **rec**
+- b) Keep them plain.
+- c) Only the ones you name.
+- Answer:
+
+### Rose gold decor (`metal-and-materials #4`)
+
+**D98. Recolored Create Deco shapes and its license.** You asked for Create Deco's gold shapes in rose gold (R57, R62;
+[preview](renders/rose_gold_decor.png)). Create Deco 1.3.3 and 2.1.3 are All Rights Reserved, and on 2026-12-15 you ruled
+that altered Create Deco art is dropped (`mod-integration #170`). Rose gold versions would be new altered copies in our jar.
+Nothing is built.
+- a) The game makes the rose gold sprites itself at load, from the Create Deco jar the player has and the rose gold block.
+  Same look as the preview, no Create Deco art in our jars; needs a small client part. **rec**
+- b) Ship recolored files anyway, on the license checklist (`#172`).
+- c) Ask the Create Deco authors first; the row waits.
+- d) Use shapes with a free license instead (vanilla bars, Create ladder); fewer shapes.
+- Answer:

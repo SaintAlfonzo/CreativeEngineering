@@ -42,6 +42,10 @@ How it works: [deploy.md](../deploy.md#player-updates-curseforge). Gotchas:
   `servers.dat` stay. Player-editable files go through `pack_config/`.
 - Mods whose mixin config plugin reads its file early (FerriteCore, ModernFix, Rubidium, likely ImmediatelyFast and
   Packet Fixer) run before `PackConfigApply`, so a changed value applies one start late.
+- A player file is copied only when missing, so a changed default never reaches existing players. To push one, add or
+  raise its row in `tools/player_config_versions.csv` (`path` below `config/`, `version`, date, reason): the next start
+  replaces that file once and keeps the player's copy in `config/creativecommon/replaced_player_files/`
+  (`releases #7`; test `tools/test_pack_config.sh`).
 - The first apply on an existing install has no record (`config/creativecommon/pack_config_applied.csv`) and replaces
   every differing non-player config once.
 - [donors.csv](../../tools/donor_fetch/donors.csv) is generated from the `UpstreamJars.java` lines: change the Java,

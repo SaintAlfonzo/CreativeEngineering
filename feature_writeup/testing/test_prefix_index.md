@@ -80,6 +80,7 @@ same pass as the renames.
 | `BOT-` | [botany_pots.md](../botany_pots.md) | SQ-BOT (4) |  | new 2026-11-16, was BP- (collided with backpack_skins.md); matches SQ-BOT |
 | `BP-` | [backpack_skins.md](../backpack_skins.md) |  |  |  |
 | `BR-` | [blockrunner.md](../blockrunner.md) |  | briefs/gameplay_blockrunner.md |  |
+| `CA-` | [plan_creative_atmosphere.md](../plan_creative_atmosphere.md) |  |  | atmosphere plan rulings (not tests) |
 | `CAL-` | [creative_calendar.md](../creative_calendar.md) | CQ-CAL (1), SQ-CAL (7) |  |  |
 | `CB-` | [camera_bags.md](../camera_bags.md) |  |  |  |
 | `CBR-` | [creative_brewing.md](../creative_brewing.md) |  |  |  |
@@ -99,8 +100,10 @@ same pass as the renames.
 | `CR-` | [crops.md](../crops.md) |  | briefs/farming_crops.md, briefs/farming_wild-crops.md |  |
 | `CRN-` | [archive/carnivore.md](../archive/carnivore.md) |  |  |  |
 | `CS-` | [curios_slots.md](../curios_slots.md) | CQ-CS (1), SQ-CS (8) |  |  |
+| `CSIX-` | [create_6.md](../create_6.md) |  |  | new 2026-12-16, drafted tests |
 | `CSW-` | [cold_sweat.md](../cold_sweat.md) |  | plan_cold_sweat.md | tests CSW-01 to CSW-70 and headless `CSW-H` ids (history of cold_sweat.md); the Creative Elements temperature code is described in [creative_elements.md](../creative_elements.md) |
 | `CT-` | [plan_creative_tips.md](../old_plans_need_execute/plan_creative_tips.md) |  |  | not in the README index yet |
+| `CUD-` | [cuisine_delight.md](../cuisine_delight.md) |  |  | new 2026-12-16, drafted tests |
 | `CWG-` | [creative_worldgen.md](../creative_worldgen.md) | CQ-CWG (1), SQ-CWG (10) |  |  |
 | `DA-` | [ocean_delight.md](../ocean_delight.md) |  | briefs/farming_crops.md |  |
 | `DC-` | [plan_1.3.1.md](../plan_1.3.1.md) |  |  | doc-local ruling id (owner, 2026-12-05), not a test |
@@ -207,7 +210,7 @@ same pass as the renames.
 | `CSD-` | [plan_cold_sweat.md](../plan_cold_sweat.md) section 3.9 |  |  | glass and soul fire rulings (not tests) |
 | `PFR-` | [plan_performance.md](../plan_performance.md) |  |  | performance plan rulings (not tests) |
 | `PET-` | [plan_pet_overhaul.md](../plan_pet_overhaul.md) |  |  | pet overhaul plan rulings (not tests) |
-| `PETS-` | [pets.md](../pets.md) | SQ-PET (29) |  | new 2026-12-15 |
+| `PETS-` | [pets.md](../pets.md) | SQ-PET (33) |  | new 2026-12-15 |
 | `TF-` | [plan_test_families.md](../plan_test_families.md) |  |  | test family plan rulings (not tests) |
 | `STRS-` | [perf_stress.md](../perf_stress.md) | SQ-STRS |  | new 2026-12-06, performance stress (plan_performance.md) |
 | `RFT-` | [room_for_two.md](../room_for_two.md) | SQ-RFT |  | new 2026-12-06, Room for Two fork (plan_performance.md) |
@@ -248,6 +251,7 @@ same pass as the renames.
 | `WL-` | [wthit_lines.md](../wthit_lines.md) |  |  |  |
 | `WO-` | [wise_oak.md](../wise_oak.md) | CQ-WO (7), SQ-WO (37) |  |  |
 | `WT-` | [wandering_trader.md](../wandering_trader.md) | CQ-WT (4), SQ-WT (1) | briefs/loot_trader.md |  |
+| `WXU-` | [create_waxed_up.md](../create_waxed_up.md) |  | move to creative_oxidation.md if built | new 2026-12-16, drafted tests |
 | `YMB-` | [yuushya_modelling.md](../yuushya_modelling.md) |  |  |  |
 ## 4. Queue prefixes with no writeup prefix of their own
 

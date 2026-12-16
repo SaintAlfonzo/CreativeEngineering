@@ -49,6 +49,24 @@ The one-game-JVM rule holds: before every boot the runner waits (up to 60 min) w
 (`tools/scratch_query/game_jvms.sh`), then aborts resumably. Scratch tests still need the owner's go-ahead (memory
 `scratch-test-now-or-batch`).
 
+### 2.1 Soak: unattended rounds (2026-12-16, `performance-and-server #46`)
+
+```
+python3 tools/perf/suite/perf_suite.py features general               # what there is to choose
+setsid nohup python3 tools/perf/suite/perf_suite.py soak general night1 --feature hopper,mobs --hours 8 > /dev/null 2>&1 &
+```
+
+`soak` runs the chosen scenarios round after round, each round on a fresh server, until `--hours` or `--rounds` is over
+(no new round starts after that; the one under way finishes). `--feature` takes words and picks every scenario that has one
+of them in its id, title or `features=[...]` list; it works for `run` too. A server that dies is triaged, restarted and the
+scenario retried as in `run`; three rounds in a row without one good scenario end the soak. Started again with the same
+name, it goes on where it stopped.
+
+Output in `perf/suite/<run>/`: `r01`, `r02` ... (ordinary runs; `resume night1/r03` works), `soak.md` (each scenario first
+round against last, the worst values, every server that ended unasked) and `perf/suite/<run>.zip` with all reports, results
+and logs; `bundle RUN [--jfr]` makes the zip again, with the recordings. The zip never holds the server folder or the RCON
+password, and the home folder's path is written as `~`. Selftest: `selftest/soak_selftest.py`.
+
 ## 3. Design
 
 ### 3.1 The bot mod (`development/creativeDevtools/members/perfbot`, nested in Creative Devtools since 2026-11-01)

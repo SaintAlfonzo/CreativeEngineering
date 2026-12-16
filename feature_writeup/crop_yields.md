@@ -249,6 +249,15 @@ crop holds only on `#vintagedelight:ghost_pepper_soil`. What it lacked was the s
 | Propelplant | netherrack, `#nylium` | +33% | refused (needs code, not a tag) |
 | Fungus colonies | none: they age only on Rich Soul Soil | +33% (their only growth soil) | not placeable |
 
+### Cranberries under water (built 2026-12-16)
+
+A cranberry used on dirt, sand, clay, gravel or farmland under still water plants a Cranberry Stem
+(`creativedelight:cranberry_stem`, Creative Delight `crops/CranberryStem.java`). It grows one block at a time, by random
+ticks or bone meal, to the surface and then puts Fruits Delight's cranberry bush on top, above the water. The water may
+be at most 4 blocks deep and open above; deeper, nothing is planted and the hotbar says so. The bush ripens as on land;
+picking it over water gives the land amount, soil extra included, times `[crop_drops] cranberryWaterYield` (2.0).
+Breaking the bush gives its normal drop. The bush on land is unchanged. A cut stem takes everything above it down.
+
 ## 5. Limits and findings
 
 - **Own picks** get the soil extra through the pick mixins since wave 2 (section 4). A pick of another mod not in

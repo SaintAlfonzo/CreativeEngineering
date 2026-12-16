@@ -82,6 +82,8 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | PET-53 | Scope: "Part A, then cats" | Steps 1 to 3c, then morning gifts and cat sleep, then mount beds and the hover card. Whiskers wait for the icon pick (D6); the whisker art is delivered (`todo/cat_whisker/cat_whisker_2.png`, owner, 2026-12-15). Not in this run: `mod-integration #133`, `#136`, `mob-and-block-tweaks #9`, `#10`, the rest of `mod-integration #6` | 2026-12-15 | AskUserQuestion 2026-12-15 |
 | PET-54 | Live tests: "After each step" | Scratch servers and clients are allowed for this plan; each step's safety cases run and pass before the next step | 2026-12-15 | AskUserQuestion 2026-12-15 |
 | PET-55 | "cats grace - add invisibility when not moving" | Cat's Grace also gives Invisibility while its holder is not moving (adds to PET-41). Build default, not ruled: starts after 1 s without moving, ends on the first movement; looking around does not count | 2026-12-15 | chat 2026-12-15 |
+| PET-56 | D6: "use the calico cat face for the icon"; "whisker texture should be given" | Cat's Grace effect icon is the calico cat face, a placeholder for now: a copy of FTB Chunks' 8x8 cat face (`ftbchunks:textures/faces/minecraft/cat.png`, human art, no edit); the whisker item uses `todo/cat_whisker/cat_whisker_2.png` as delivered | 2026-12-15 | chat 2026-12-15 |
+| PET-57 | D8: "3 seconds, end on attack or use"; install now; wardrobe fix after whiskers | Cat's Grace Invisibility starts after 3 s without moving and ends on the first movement, an attack, an item use or opening a container (replaces the PET-55 default of 1 s); looking around does not count. Jars installed now; the Portable Wardrobe fix (`mod-integration #217`) follows whiskers | 2026-12-15 | AskUserQuestion 2026-12-15 |
 
 ## Cozy effects on the DI path (C1, PET-47)
 
@@ -148,7 +150,7 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | 5 Mount beds | `mod-integration #138` | agent | yes | SQ-PET-29; look: CQ-PET-01 | look in game (PETS-05) |
 | 6 Morning gifts | `mob-and-block-tweaks #7` | agent | yes | SQ-PET-40 to -43 PASS | a real night (PETS-08) |
 | 7 Cat sleep | `mobs/tweaks #10` | agent | yes | SQ-PET-44, -45 | look in game (PETS-07) |
-| 8 Whiskers and Cat's Grace | `mobs/tweaks #16` | agent | no | not run | D6, the effect icon |
+| 8 Whiskers and Cat's Grace | `mobs/tweaks #16` | agent | yes | SQ-PET-50 to -53 PASS | look in game (PETS-11 to -13) |
 
 ## Respawn safety cases the tests must cover
 
@@ -183,3 +185,6 @@ used while the same cat is in the DI queue.
 - 2026-12-15: found in the runs and fixed: DI links horses to small beds itself, now only the 2x2 beds take them
   (PET-36); cats of an absent owner never napped, since vanilla's sit goal holds them.
 - 2026-12-15: the gift tables live in `kubejs/data`, not in the Compat jar, since they name many other mods' items.
+- 2026-12-16: step 8 built (Compat `cats/CatWhiskers`, Common `effect/CatsGrace`, brew in Creative Brewing). Scratch run
+  r1216p, batch `tools/scratch_query/batches/r1216p/whiskers.qb`: SQ-PET-50 to -53 PASS. Two batch faults on the way: a
+  summoned owned cat sits (Cozy's swap), and Cozy refuses Wander for a cat without a home.

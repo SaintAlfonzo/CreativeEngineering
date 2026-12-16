@@ -32,6 +32,11 @@ release); **Distant Horizons settings are player config**, never pushed after 1.
        (Quark permafrost, CC BY-NC-SA), the comfortable and warm sun (Buzzier Bees) and the globe mark (Supplementaries,
        All Rights Reserved). The globe is swapped for a vanilla-sourced mark or its permission checked before any
        distribution.
+     - Create Deco 2.1.3 art in `kubejs/assets/createdeco/textures/` (exact copies only: clean coin and coinstack, the
+       copper palettes, the copper door items; jar license field All Rights Reserved; plan_creative_oxidation.md R46,
+       R49, `mod-integration #170`).
+     - Create 6.0.10 art (assets All Rights Reserved, code MIT): exact copies in `kubejs/assets/create/textures/` and
+       Creative Engineering's `textures/item/transmitter.png` (plan_creative_oxidation.md R46; `create_6.md`).
    - No open TODO row says "Blocks the next release" (`python3 tools/todo.py find "Blocks the next release" --open`);
      report any to the owner before staging.
 2b. **Clean-up pass** (plan_process_overhaul.md P3.6, D10), before staging. Run the fixers, then the report:

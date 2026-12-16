@@ -81,7 +81,7 @@ own Java plus two nested members. Same behavior as before the carve; every regis
 - `compat/ModDataPacks`: a `packs/<modA>+<modB>/` folder is added only while every listed mod is loaded (same change in
   Equipment).
 - `creativeengineering:sky_island` has a structure set (`structure_set/sky_island.json`, baseline 64 / 16) and is a member
-  of group `sky` (weight 100, frequency 0.985; structure_tuning.md "Floating islands"), so lone islands generate as well as
+  of group `sky` (weight 100, since 2026-12-16 33, frequency 0.985; structure_tuning.md "Floating islands"), so lone islands generate as well as
   the sky village's. `structure_config.json` regenerated with the new jar (only that set added).
 - Every Worldgen script already had `// requires: creativeworldgen`; Devtools' `dump_bee_nests.js` and
   `dump_structuregen.js` now also require Worldgen.

@@ -1,15 +1,18 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
-# Cold Sweat and snow plan (2026-12-04)
+# Creative Atmosphere plan (2026-12-04)
 
-**Type:** plan ([layout.md](todo/layout.md) type b). The one running record for temperature (adding Cold Sweat and
-replacing its temperature rules with the pack's own) and for snow (deep snow, the Snow! Real Magic integration, snow
-drifts in worldgen). Row status and row text stay in `todo.csv`.
+**Type:** plan ([layout.md](todo/layout.md) type b). The one running record for Creative Atmosphere (`creativeatmosphere`,
+the planned merge of Creative Calendar and Creative Elements): temperature and Cold Sweat, snow, seasons and weather,
+and the physics and immersion work those two jars own. Row status and row text stay in `todo.csv`.
 
-**Plan finished (2026-12-13, owner):** every rework row is built and at Testing or later. Stays open: `creative-split #5` (id rename, Pinned, waits for the Creative Atmosphere merge `creative-split #20`), `temperature #109` and `mod-integration #169` (later), `temperature #99`, `#116` (pinned), `temperature #100` (Planned); CS-218 answered 2026-12-13 (11.20). Writeups and test lists were brought up to date (cold_sweat.md, creative_elements.md, weather.md and the others in section 12); the changelog bullet is in the Temperature and Snow family.
+Rows: `python3 tools/todo.py find --plan plan_creative_atmosphere.md --open`. Open decisions:
+[plan_creative_atmosphere_decisions.md](plan_creative_atmosphere_decisions.md). Merge analysis:
+[design_creative_environment.md](design_creative_environment.md). What Cold Sweat contains and how it overlaps the pack:
+[cold_sweat.md](cold_sweat.md).
 
-Rows: `python3 tools/todo.py find --plan plan_cold_sweat.md --open`. Open decisions:
-[plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md) (CS-67 to CS-103 built defaults still to review, CS-118 and CS-119 open; CS-34 to CS-66 and CS-109 to CS-112 answered 2026-12-10, section 10; CS-104 to CS-108 answered, section 9; raised by phases 0 to 7, snow steps S1 to S4 and S6 and the 26.4 backports). What the mod contains, its overlaps with the pack and the
-steps to add the jar: [cold_sweat.md](cold_sweat.md).
+**Where to look:** open work is section 13, the merge is section 14. Sections 1 to 12 are the former Cold Sweat and snow
+plan (`plan_cold_sweat.md`, moved here 2026-12-15); their section and ruling numbers are unchanged, so older references
+still resolve. That work was finished on 2026-12-13 (owner): every rework row was built and at Testing or later.
 
 **Merged on 2026-12-05** (owner: "snow and cold sweat should be merged into 1 plan"): the snow plan (itself merged on
 2026-12-04 from the snow drift plan and design doc, the Snow! Real Magic rows of
@@ -1617,7 +1620,7 @@ recipe is one item in, so "8 snowballs -> 1 block" becomes a 1/8 chance per item
 `corpses #12`, `#13`, `#165`. R7 part 2 (fourteenth agent): drift fixes `biomes #25`, `#27` (1-block rise cap,
 shapes roll on their own and merge, varied tops, ice carved, plant columns under 4 layers; reading CS-156; the r1206cs
 rate counted natural snow), long falls into deep snow and powder snow climbing `blockrunner #35`, `#36`,
-`global.NCH.ddFreezing` with layer -> block at 1 in 8 `mod-integration #165` (CS-157, owner to confirm), storm snow
+`global.NCH.ddFreezing` with layer -> block at 1 in 8 `mod-integration #165` (CS-157, ruled by the owner 2026-12-11: snowball -> snow block), storm snow
 back within a day `#164`, corpse armor pool `corpses #12` built (Creative Worldgen, Elements, Common built, not
 installed). Next: `corpses #13` (FrozenCorpse inventory, the cold equipment table in cold villages, ruins and loot
 structures through Creative Loot, rising once the inventory is cleared in Compat's FrozenCorpses), then
@@ -1748,3 +1751,213 @@ CSW-H60 added, CSW-H57 and the centipede check updated; live CSW-25, -26, -27, -
 made: no badge-free base or separate badge in the owner's art (CS-218 open). Creative Elements installed (restart).
 
 Plan finished (2026-12-13): writeups, test lists, user checks, agent notes (precipitation rule and PrecipTable harness, Calendar and Elements boundary, ice cave lining, comfortable family, per-fluid sticky overlay, test-bot immunity) and the changelog bullet are done. Open: `creative-split #5` (Pinned until the Creative Atmosphere merge, `creative-split #20`), `temperature #109`, `mod-integration #169` (later), `temperature #99`, `#116` (pinned), `temperature #100` (Planned); CS-218 answered (11.20).
+
+## 13. Open work (gathered 2026-12-15)
+
+Row ids only; `python3 tools/todo.py show ID` gives the text. Rulings on them are in section 16.
+
+### 13.1 Rows in this plan, not yet built
+
+| Area | Rows |
+|---|---|
+| Merge and id rename (section 14) | `creative-split #20`, `#5` (Pinned until the merge) |
+| Bugs | `temperature #124`, `#140`, `#141`, `#153`, `#156`; `biomes #23`; `mod-integration #163` |
+| Levels, sources and effects | `temperature #41`, `#111`, `#120`, `#130`, `#134`, `#143`, `#146`, `#155`, `#158`, `#159`; `temperature #109` (later) |
+| Water, wetness and waterskins | `temperature #127`, `#128`, `#129`, `#142` |
+| Mobs, villagers and clothing | `temperature #99` (Planned), `#100`, `#110`, `#116` (Pinned), `#119`, `#121`, `#122`, `#132`, `#151`, `#152` |
+| HUD, text, particles and overlays | `temperature #123`, `#125`, `#126`, `#131`, `#133`, `#135`, `#144`, `#145`, `#147`, `#149`, `#150`, `#160`, `#161`; `wthit #21`, `#22` |
+| Indoor rooms and test tools | `temperature #136`, `#162` |
+| Snow, ice and frost | `temperature #137`, `#138`, `#139`, `#148`, `#157`; `blockrunner #36`; `mod-integration #169` (later) |
+| Weather and seasons | `temperature #154`; `seasons #3`; `misc-gameplay #12`, `#13` |
+| Physics | `blockrunner #21`; `item-physics #28`, `#29`; `misc-gameplay #14` |
+
+`temperature #110` and `#132` are also listed in [plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md).
+
+### 13.2 Built rows that move with the merge (at Testing)
+
+- Temperature and snow: the Testing rows of this plan (the `find` command above).
+- Calendar, seasons and time: `creativecalendar/reserve #1`, `seasons #1`, `#2`, `#4`, `gameplay/time #1`, `#5` to `#7`,
+  `pack/server #24`.
+
+### 13.3 Related work that stays in its own plan
+
+| Rows | Plan | Why it stays |
+|---|---|---|
+| `gameplay/time #4`, `performance-and-server #23`, `#26` | [plan_1.3.1.md](plan_1.3.1.md) | release plan |
+| `mob-and-block-tweaks #11`, `mod-integration #213`, `#214`, `tooltips #27` | [plan_scratchpad_1214.md](plan_scratchpad_1214.md) | villager inventory, desire paths and tooltip colors reach past temperature |
+| crop season rows (`crops #65` to `#69`) | [plan_dated_fixes.md](plan_dated_fixes.md) | built, open tests only |
+| item physics rows already built | [plan_item_physics_3.md](plan_item_physics_3.md) | that plan is being built |
+| electricity | [plan_shocked_electrified_decisions.md](plan_shocked_electrified_decisions.md) | own effect plan |
+
+### 13.4 Owner rulings moved from the 2026-12-14 scratchpad plan
+
+| # | Item (owner's words) | Ruling | Date | Source |
+|---|---|---|---|---|
+| R3 | "thunder in desert" / "disable sand winds on rain" | Sand winds during thunder only, taller and wider (`misc-gameplay #12`) | 2026-12-14 | AskUserQuestion 2026-12-14 |
+| R9 | "freezing immunity" | A new Cold Immunity effect and potion; dragon armor unchanged (`temperature #130`) | 2026-12-14 | AskUserQuestion 2026-12-14 |
+| R12 | "temperate clothes" / "fix terrible naming" | Names used everywhere: Warm clothing, Very warm clothing, Cool clothing, Temperate clothing (`temperature #121`) | 2026-12-14 | AskUserQuestion 2026-12-14 |
+
+`temperature #124` is filed and built as a bug ahead of the villager armor rework (R10 there).
+
+## 14. The merge into Creative Atmosphere
+
+| # | Ruling | Date | Source |
+|---|---|---|---|
+| CA-R1 | Merge Creative Calendar and Creative Elements at the next release; the design doc's "do not merge" recommendation is overruled | 2026-12-13 | `creative-split #20` |
+| CA-R2 | Name Creative Atmosphere, mod id `creativeatmosphere`; scope: reactive world systems, realism and physics, immersion | 2026-12-13 | `creative-split #20` |
+| CA-R3 | The `creative-split #5` id rename is done inside this merge, so ids change once | 2026-12-13 | `creative-split #5` |
+
+Steps (from [design_creative_environment.md](design_creative_environment.md) 1.6, updated for CA-R2; nothing built). The
+season-to-weather boundary redraw and the CS-197 precipitation rule it waited on are built (`temperature #117`).
+
+1. Take the single code slot: no other agent editing Creative Calendar or Creative Elements.
+2. Move both source trees to `com.SaintAlfonzo.creativeatmosphere`; keep the season clock level data name.
+3. Merge the mixin configs and plugins; carry both old config files into `creativeatmosphere-common.toml` and
+   `creativeatmosphere-client.toml` with `MovedKeys`.
+4. Change the Creative Delight and Creative Brewing `mods.toml` and gradle dependencies; follow the package move in the
+   Vinery and Vintage Delight imports.
+5. Swap lists for every registry id (including the leftover `creativecompat:` ids), a one-time read of each old saved
+   data key, network channel and WTHIT option id renames, script folder move, Creative Worldgen tag ids,
+   `id_owner_lint`.
+6. Retire the Creative Calendar jar in `build_deploy.py`, publish readiness and license rows; changelog bullet.
+7. Full headless checks, then, when the owner asks for a run, a scratch server with an old save (season clock, wetness
+   and crops carry over).
+
+## 15. Changes since the move
+
+- 2026-12-15: former Cold Sweat and snow plan renamed to this file; open rows and temperature, sandstorm and physics
+  questions gathered into it and its decisions doc. Docs only, nothing built.
+- 2026-12-15: CA-1 to CA-13 and the open design items answered (section 16). Rooms design:
+  [design_temperature_rooms.md](design_temperature_rooms.md). Nothing built.
+
+## 16. Decision rulings (owner, 2026-12-15)
+
+Answers to CA-1 to CA-17 and to the open design items. "Mid warm" and "mid chilly" are the middle of those levels
+(*agent reading:* 67.5 and 32.5).
+
+| # | Row | Ruling |
+|---|---|---|
+| CA-1 | `temperature #119` | baby villagers spawn with clothing that is not drawn until they are adults (else investigate scaling clothing to baby size); baby hostiles get none |
+| CA-2 | `temperature #120` | touching magma makes the surroundings burning; sneaking on it makes them hot |
+| CA-3 | `temperature #123` | MCA screen always shows the level icon; degrees and influences with a Thermometer held or worn |
+| CA-4 | `temperature #125` | creative with a Thermometer shows icons and gauge |
+| CA-5 | `temperature #127` | any water gives 25% after the grace (ankle deep too); rain 25% then linear to 50% at 180 s; one block or waist 50% until eyes are under |
+| CA-6 | `temperature #128` | one use turns one block: source to obsidian, flowing to cobblestone |
+| CA-7 | `temperature #130` | effect named Frost Immunity; in the pack: mundane potion + mint; without mint: Fire Resistance potion + fermented spider eye. Keeps body temperature from dropping below mid chilly and raises it rapidly when below. Fire Resistance mirrors: not above mid warm, lowered rapidly when above |
+| CA-14 | `temperature #130` | Heat Immunity is merged into Fire Resistance: the Heat Immunity effect is removed |
+| CA-15 | `temperature #130` | Spicy food inflicts Spicy instead of giving Fire Resistance: current Spicy damage as internal acid damage that shields cannot block; body temperature rises to mid hot over the duration and no higher, never lowered; holds fire immunity as a sub-effect, Spicy damage still lands (replaces CS-118 and the spicy bullet of 2.13 where they differ). *Readings:* mid hot is 82.5; the fire immunity sub-effect blocks damage only, so Fire Resistance's mid warm cap does not apply during Spicy |
+| CA-16 | `temperature #130` | Spicy damage (replaces "current Spicy damage" in CA-15): "steady small burn (halfheart/3s) with fire heart icons from burning, inflicting acid damage internally on player (doesnt need to bypass fire immunity this way)". *Reading:* 5 hearts over 30 s; heat hits are no longer doubled, fire immunity blocks them as usual |
+| CA-17 | `temperature #130` | Frost Immunity and Fire Resistance move body temperature 1 level per 2 s when past their limit |
+| CA-8 | `temperature #131` | screen droplets |
+| CA-9 | `misc-gameplay #13` | arid sand-surface biomes, 4 layers max, slowly eroding |
+| CA-10 | `creative-split #20` | bugs first, then the merge, then features |
+| CA-11 | `creative-split #20` | creativecalendar: and creativeelements: tags are renamed to creativeatmosphere: too |
+| CA-12 | `misc-gameplay #14` | 5 more safe blocks, half damage, all living things; every mob jumps higher in the End to match its gravity, crouching players jump at normal height |
+| CA-13 | `item-physics #28` | default weight per item family, CSV override, sticky flag; every item gets a class |
+| | `blockrunner #21` | Damage taken: soft 50%, dust 65%, spongy 75%, leaf piles 50% per 8 layers |
+| | `seasons #3` | Build it; current jars count as up to date, breaks on a later Serene Seasons update are fixed then |
+| | `temperature #100` | Recipe (r robe piece, t totem, e ender eye, a amethyst shard, g gold plate, p phantom membrane, o obsidian): helmet 'aea','grg'; chestplate 'ata','grg','gpg'; leggings 'gpg','grg','p p'; boots 'grg','o o' |
+| | `temperature #99` | New item with a texture found in another jar (owner picks); goes in the Curios feet slot, and is wearable as armor if a worn model exists |
+| | `temperature #116` | Close |
+| | `temperature #136` | Design doc drafted after recording the 2026-12-15 answers |
+| | `wthit #22` | WTHIT shows a mob temperature when it is not temperate |
+
+*Reading:* standing players also jump higher in the End (`misc-gameplay #14`). The leggings' third row was typed
+`p  p`; taken as `p p` in the 3-wide grid.
+
+### 16.1 Rulings of 2026-12-16 (AskUserQuestion and chat, before the build)
+
+| # | Row | Ruling |
+|---|---|---|
+| CA-18 | `temperature #136` | [Rooms design](design_temperature_rooms.md) approved; the agent fills its open points |
+| CA-19 | `creative-split #20` | The merge carries over everything in section 14: every id, plus one-time readers for entity, item and world data |
+| CA-20 | defaults | "use all glass blocks and panes, approve all others": the list below, with all glass instead of plain glass in `temperature #148` |
+| CA-21 | `temperature #130` | "pin for later" (the whole row, Frost Immunity and its icon) |
+| CA-22 | `temperature #141` | "lower 60 to 45, attempt to make up difference with clothing": the acclimation cap of villagers |
+| CA-23 | `temperature #152` | "hosltile undead mobs only, lower by 8 times" (replaces divided by 3) |
+| CA-24 | `biomes #30` | Low wide dunes: vanilla and Terralith sand deserts, red sand in badlands, 4 to 16 layers, new chunks only |
+| CA-25 | `temperature #99` | "pin for later" (snow shoes art) |
+| CA-26 | `temperature #150`, `#160` | "pin for later" (thermometer wall block and item art) |
+| CA-27 | level icons | "'tempurature icons' are the 7 levels from final preview png" (chat 2026-12-16): [final_preview.png](cold_sweat/final_preview.png) |
+
+*Agent readings:* CA-27 holds wherever a level icon is drawn (HUD, Minecraft Comes Alive screen, WTHIT); the thermometer
+rows stay pinned. CA-22: a villager spawned where 45 is not enough gets warmer (or cooler) clothing for the rest.
+
+Defaults approved with CA-20 (all numbers are config values):
+
+| Row | Default |
+|---|---|
+| `temperature #109`, `mod-integration #169` | not in this build (pinned) |
+| `blockrunner #21` | snow stays as built; the dust tier includes sand |
+| `temperature #158` | magma only, not lava |
+| `temperature #122` | fix only values that contradict [the clothing families](cold_sweat_clothing_families.md), list the rest |
+| `temperature #148` | every glass block and pane frosts and gets dirty; wax remembered per position, lost when broken |
+| `temperature #149`, `#161` | tinted in code: blue ice color when cold, lapis when freezing |
+| `misc-gameplay #17` | all 16 Creative Engineering dust piles; right-click with the dust adds a layer, the ninth makes the block |
+| `temperature #131` | 0.3 opacity, scale 24 to 32, double drops in thunder |
+| `temperature #155` | jump 0.92 at cold as built, 0.9 more at freezing; one block stays climbable |
+| `temperature #153`, `#147` | blizzard snow at twice the speed and particles; HUD state every 2 s |
+| `misc-gameplay #12` | sand winds 1.5x height, 1.5 to 2x radius |
+
+## 17. Build notes (2026-12-16, code read, nothing run)
+
+Causes and premises:
+
+| Row | Finding |
+|---|---|
+| `temperature #124` | Minecraft Comes Alive's `EquipmentTask.equipBestArmor` overwrites each armor slot from the inventory or with an empty item; no pack mixin covers it |
+| `temperature #141` | the check works; `MobRules.java` 441 to 463 shifts by up to 60 points, in water too |
+| `temperature #156` | not proven; likely `FrostLayer`'s bare mesh growing 0.27 on skins without a sleeve layer |
+| `mod-integration #163` | only SRM-40 fails (7 of 8 layers); suspects `SrmHeldSnow`, `SrmSnowfall`, `StormSnow` |
+| `biomes #23` | one wet drift column at a frozen lake shore (CWG-13); needs a probe at generation |
+| `temperature #133` | first-person sweat uses plain `FALLING_WATER` (`TempClientFx.java:57`) |
+| `temperature #41` | Cold Sweat's Automatic Hearth, Boiler and Icebox are false (`config/coldsweat/world.toml`); left: redstone turns them off, tooltip |
+| `temperature #100` | dyeing already comes from Immersive Armors; only the recipe is left |
+| `temperature #111` | mobs already get the level effects at chilly; left: skeleton aim |
+| `temperature #140` | level immunity is built; left: BlockRunner and powder snow slowdown, ice friction, the Frost effect |
+| `temperature #125` | effects already skip creative; left: icons and gauge |
+| `temperature #149` | world drops are untinted `FALLING_WATER`; only sweat is tinted (`BodyCues.java:98`) |
+| `temperature #110` | `MobRules.acclimationCap` already returns 0 for water mobs; check against R18 first |
+| `seasons #3` | no `lambda$` target needed: wrap the BiomeColors resolver field ([note](agent_notes/serene-seasons-tint-internals.md)) |
+| `blockrunner #36` | the built quick climb (`POWDER_CLIMB` 0.2) is replaced by R13, which is not built |
+| `misc-gameplay #12` | Pretty Rain blows sand in any rain over sand where the biome has no precipitation |
+
+Readings taken while group 1 was written (2026-12-16, agent; say so if one is wrong):
+
+| Row | Reading |
+|---|---|
+| `temperature #140` | frozen mobs are the `frozen` kind of `mob_temperature.csv`; Slowness from other sources still works on them |
+| `temperature #141` | in cold water neither acclimation nor warm clothes protect a villager; villagers already in a save are cut to 45 too |
+| `temperature #157` | the bug is the sideways lock when the pile grows around the player; only a fall of more than 2 blocks into snow still locks sideways |
+| `temperature #153` | piles fall only where the rule of 11.19 gives blizzards (winter, seasonal climate), and stop on a column at storm height; built is only the faster, thicker snow (`blizzardSnow` 2.0 in the client config). CA-Q4 asks about frozen biomes |
+
+Build groups, in order (groups 3 on follow the merge):
+
+| # | Group | Rows |
+|---|---|---|
+| 1 | Bugs | `temperature #124`, `#140`, `#141`, `#153`, `#156`, `#157`, `#133`; `biomes #23`; `mod-integration #163` |
+| 2 | Merge | `creative-split #20`, `#5` |
+| 3 | Wetness, waterskin | `temperature #127`, `#142`, `#128`, `#129`, `#159` |
+| 4 | Magma, floors, effects | `temperature #120` with `#134` and `#146`; `#158`, `#143`, `#155`, `#41` |
+| 5 | Mobs, clothing | `temperature #111`, `#119`, `#151`, `#152`, `#121`, `#122`, `#100`, `#123`; `wthit #22` |
+| 6 | HUD, particles | `temperature #125`, `#126` with `#135`; `#147`, `#131` with `#149` and `#161`; `#144`, `#145`; `wthit #21` |
+| 7 | Snow, ice | `temperature #137`, `#138`, `#139`, `#148`; `blockrunner #36` |
+| 8 | Physics | `blockrunner #21`; `misc-gameplay #14`; `item-physics #28`, `#29` |
+| 9 | Weather, worldgen | `misc-gameplay #12`, `#13`, `#17`; `temperature #154`; `seasons #3`; `biomes #30` |
+| 10 | Rooms, then the test world | `temperature #136`, then `#162` |
+
+Merge risks:
+
+- The registry swap covers Forge registry ids only. One-time readers are needed for the saved data
+  `creativeelements_storm_snow` and `creativeelements_cauldrons`, the capability `creativecompat:pass_counts`, about 25
+  `creativeelements:` data keys and `creativecompat:burnStart`, `burnLast`, `risen_corpse`. Without `mob_temp_init` every
+  existing mob is dressed again. Keep `CreativeCompatPass`, `CreativeElementsLayers` and
+  `creativeengineering_season_clock` as they are.
+- `data/creativeelements/swaps/witch_hats.json` points at ids that move.
+- Players update straight from 1.3.0: `MovedKeys` must also read `creativecompat-common.toml`.
+- Creative Delight and Creative Brewing need Calendar, so they would pull in GeckoLib: make it optional.
+- Old Calendar and Elements jars left in `mods/` apply every mixin twice: declare them incompatible and have
+  `build_deploy.py` remove them.
+- Class names read by reflection: Brewing `BnCPackHeat` -> `BlockHeat`, Salt -> `Melting`, Devtools `TestJudges` ->
+  `SeasonTypes`.
+- About 109 scratch batch files, KubeJS tags and generators name old ids; WTHIT option ids and network channels change.

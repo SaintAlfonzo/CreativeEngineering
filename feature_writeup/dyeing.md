@@ -331,3 +331,22 @@ glow chalk marks wash off with soap like plain marks (assumed yes, to nothing).
   the 3.6 states.
 
 - 2026-10-28: planned from the scratchpad: water in a cauldron for decor washing recipes, e.g. old and weathered cardboard boxes (TODO `blocks/dyeing #5`). No code changed.
+
+## 5. Soapy air (`dyeing #10`, plan_scratchpad_1214 R35, 2026-12-16)
+
+A Create fan or Supplementaries bellows blowing through a **wet sponge that touches a soap block** washes what is behind the
+sponge (Creative Compat `compat/SoapyAir`). Supplementaries already made bubbles with that setup; there is no new fluid.
+
+| What | Result |
+|---|---|
+| Dirty glass and panes, as blocks or items | clean glass, panes |
+| Dyed blocks in the airflow, up to the block that stops it | their undyed look, by the same rules as soap in the hand (2.1, 3.3; `no_world_dye` blocks stay) |
+| Dyed items: thrown, and for a fan also on belts and depots | what the crafting grid gives for the item and one soap, whole stack |
+
+Blocks are washed within half a second; a fan's items take Create's normal processing time, the bellows wash them at
+once. Copper keeps its patina: only soap in the hand takes that off. Fans blow through wet sponges for this
+(`#create:fan_transparent`); a fan that pulls washes nothing.
+
+- [ ] **DY-40 Soapy fan:** fan, wet sponge in front of it, soap block on the sponge, red wool three blocks on -> bubbles in
+  the airflow, the wool turns white. Throw dyed terracotta in between -> it comes out undyed. Take the soap away -> nothing.
+- [ ] **DY-41 Soapy bellows:** the same with powered bellows; also dirty glass.
