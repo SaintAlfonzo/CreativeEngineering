@@ -137,6 +137,22 @@
 
 - **New:** Pet Beds bring back every pet whole the morning after its death [cats lost their data]; bedless and lost pets return at a Wayward Lantern, placed, worn or held. Large Pet Beds and the Hay Bed do the same for horses. Pet Beds replace Cat Beds and Cat Collars. Pet news shows above the hotbar, and hovering a pet's name in chat shows its stats. Tamed cats nap half the time, bring gifts by biome and shed Cat Whiskers, which brew Cat's Grace.
 
+## Gear, Mobs and World <!-- icon: mca:rose_gold_ingot -->
+
+- **Changed:** Gear, mobs, world and menus:
+  - New: rose gold tools and armor (copper damage and protection, gold mining speed and enchantability). Golden tools, armor and the golden machete take gold ingots only [rose gold too].
+  - New: Cranberries grow under water on a stem up to 4 blocks deep, with the bush floating on top, and give twice the fruit.
+  - New: crows land on wires without getting shocked; 5 % of them show a charge.
+  - A killed grown chicken throws 2 to 4 feathers in separate directions [0 to 2 in one spot]; Looting adds 1 per level.
+  - New: air from a fan or bellows through a wet sponge beside a Soap Block cleans dirty glass and dyed blocks and items.
+  - A failing Nether portal shows souls and purple dust, costs 16 flint and steel durability and bursts without damage.
+  - Floating islands carry the tree of the biome below them and generate a third as often.
+  - Philip's Ruins have spawn boxes instead of spawners. Flesh Heaps grow sharp and round teeth.
+  - The pause menu has a wrench button for Create's mod config list. The config buttons of Cold Sweat, Create, Create Tweaked Controllers, Quark and Vintage Improvements are gone from the menus.
+  - Lines above the hotbar queue by importance [overwrote each other]. Splashes on flowing water stay low.
+  - Dreams & Desires' Item Stockpile is named Item Silo.
+  - Fixed: the Copper Floodlight had no hood, the Portable Wardrobe key crashed the game outside a world, and Distant Horizons drew ungenerated oceans empty.
+
 ## Test Fixes <!-- icon: minecraft:iron_boots -->
 
 - **Fixed:** Insulated blocks, bars, doors, trapdoors, fences and fence gates walk at rubber speed (0.88x). Pylons walk at metal speed (1.25x); a sideways low or medium voltage pylon with rubber on its top face walks at rubber speed. The Power Grid low voltage button walks at 1.00x.
