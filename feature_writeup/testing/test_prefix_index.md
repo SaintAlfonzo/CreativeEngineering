@@ -102,7 +102,7 @@ same pass as the renames.
 | `CRN-` | [archive/carnivore.md](../archive/carnivore.md) |  |  |  |
 | `CS-` | [curios_slots.md](../curios_slots.md) | CQ-CS (1), SQ-CS (8) |  |  |
 | `CSIX-` | [create_6.md](../create_6.md) |  |  | new 2026-12-16, drafted tests |
-| `CSW-` | [cold_sweat.md](../cold_sweat.md) |  | plan_cold_sweat.md | tests CSW-01 to CSW-70 and headless `CSW-H` ids (history of cold_sweat.md); the Creative Elements temperature code is described in [creative_elements.md](../creative_elements.md) |
+| `CSW-` | [cold_sweat.md](../cold_sweat.md) |  | plan_cold_sweat.md | tests CSW-01 to CSW-70 and headless `CSW-H` ids (history of cold_sweat.md); the temperature code (Creative Atmosphere) is described in [creative_atmosphere.md](../creative_atmosphere.md) |
 | `CT-` | [plan_creative_tips.md](../old_plans_need_execute/plan_creative_tips.md) |  |  | not in the README index yet |
 | `CUD-` | [cuisine_delight.md](../cuisine_delight.md) |  |  | new 2026-12-16, drafted tests |
 | `CWG-` | [creative_worldgen.md](../creative_worldgen.md) | CQ-CWG (1), SQ-CWG (10) |  |  |

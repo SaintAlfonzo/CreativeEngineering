@@ -1042,13 +1042,13 @@ look CSW-48: c48 value above c48b's (about 17.5) by a few points
 > forceload remove 17536 16000 17551 16015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-04 | Hearth: fueled, redstone-powered Hearth in a closed room in the cold gives Warmed II inside only
+## CSW-04 | Hearth: a fueled Hearth heats its closed room without a signal and gives no Warmed there; nothing outside
 @group A
 @commands winter midnight, temperate winter value 17.5 with `snowRegion false` (plains is temperate; both toml values are reset at the end) (cold); a closed 7x7x4 stone room with `cold_sweat:hearth_top` then `hearth_bottom` (top first: the Hearth reads its smokestack piece on its first tick; no smokestack chain through the roof, which pipes the air outside), a hopper of coal feeding the Hearth (east), a redstone block on its south side (Cold Sweat "Automatic Hearth" = false: it heats only with a signal); bot c04 inside, bot c04b outside; tickwarp 1500; effects; `cdevtest be` of the Hearth
-@pass Hearth BE shows fuel; c04 has `creativeatmosphere:warmed` II (amplifier 1; players get Warmed, not `cold_sweat:warmth`, since temperature #102), c04b has no Warmed. Potion in the Hearth: refused since temperature #18 (CSW-40); LOOK: be NBT
+@pass the Hearth BE shows fuel; c04 has no Warmed and a world value 37.5 above the one of c04b, at most 75 (rooms, temperature #136; automatic since temperature #41); c04b has no Warmed
 @fails Cold Sweat Hearth (spread needs a sealed room; HearthBlockEntity.init reads hasSmokestack once, on the first tick, and smokestack pipes move the air to their end), the pack's HearthFuel audit; no fuel = hopper insertion not taken (try a right click with coal: `cdevtest use ... as=c04 held=minecraft:coal`)
 @from CSW-04
-@reviewed 2026-12-14
+@reviewed 2026-12-16
 @absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:smokestack (registered after the last /dumpall: Cold Sweat and Creative Atmosphere content is new on 2026-12-06)
 pace 0.5
 > forceload add 16128 16000 16143 16015
@@ -1069,9 +1069,6 @@ waitlog \[cdevreload\] elements: 30
 > setblock 16134 64 16006 cold_sweat:hearth_top[facing=north]
 > setblock 16134 63 16006 cold_sweat:hearth_bottom[facing=north]
 > setblock 16135 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
-# 2026-12-14 (D6 safe default): "Automatic Hearth" stays false, so the Hearth heats only with a redstone signal on a
-# heating side (east or south of a north-facing one; east is the hopper)
-> setblock 16134 63 16007 minecraft:redstone_block
 > fill 16130 62 16012 16138 62 16014 minecraft:stone
 > pbot spawn c04 16132.5 63 16004.5 minecraft:overworld survival
 > tag c04 add ce_temp_on
@@ -1087,9 +1084,11 @@ waitlog verb=tickwarp end=done ticks=1500 300
 > cdevtest be 16134 63 16006
 > cdevtest player c04
 > cdevtest player c04b
-expect name=c04 effects=\S*creativeatmosphere:warmed:1:
+> data get entity c04 ForgeData."creativeatmosphere:world_temperature"
+> data get entity c04b ForgeData."creativeatmosphere:world_temperature"
+reject name=c04 effects=\S*creativeatmosphere:warmed:
 reject name=c04b effects=\S*creativeatmosphere:warmed:
-look CSW-04: the be line shows fuel above 0
+look CSW-04: the be line shows fuel above 0; c04 (1st world value) is about 37.5 above c04b (2nd), at most 75
 > pbot remove c04
 > pbot remove c04b
 > fill 16128 61 16000 16143 70 16015 minecraft:air
@@ -1099,14 +1098,14 @@ waitlog \[cdevreload\] elements: 30
 > forceload remove 16128 16000 16143 16015
 reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
 
-## CSW-40 | Hearth in the pack: fueled Hearth moves the drift target toward comfortable; no potion goes in; clay and clay balls are no fuel; Icebox in heat cools
+## CSW-40 | Hearth in the pack: fueled Hearth heats its room; no potion goes in; clay and clay balls are no fuel; Icebox in heat cools
 @family server/player/gameplay
 @group A
-@commands winter midnight (17.5 cold): fueled Hearth room with a redstone block south of the Hearth (as CSW-04), bot c40 inside, target_temperature after 30 s against the bare world value; `cdevtest use` of the Hearth with a water potion and with clay balls as the bot, BE after; summer noon (67.5 warm): a `cold_sweat:icebox` under one `cold_sweat:smokestack` (placed first; without one an Icebox only chills its slots) with snowballs and a redstone block under it in a closed room ("Automatic Icebox" = false), bot c40b inside, target_temperature
-@pass (CS-108: Warmth / Frigidness flat 2.5 levels = 37.5, capped at warm's hot edge 75 and chilly's cold edge 25; r1213b2 read 16.64 -> 54.14 and 66.96 -> 29.46) c40 target = its world value + 37.5 (about 55) and at most 75; potion and clay ball stay in the bot's hand (no fuel added, no potion in the BE); c40b target = its world value - 37.5 (about 29.5) and not below 25. Tooltip "Fuel: Hearth 55 heat, Boiler 55": CQ-CSW-40b
+@commands winter midnight (17.5 cold): fueled Hearth room (as CSW-04), bot c40 inside, target_temperature after 30 s against the bare world value; `cdevtest use` of the Hearth with a water potion and with clay balls as the bot, BE after; summer noon (67.5 warm): a `cold_sweat:icebox` under one `cold_sweat:smokestack` (placed first; without one an Icebox only chills its slots) with snowballs and a redstone block under it in a closed room ("Automatic Icebox" = false), bot c40b inside, target_temperature
+@pass (rooms, temperature #136: a Hearth or Icebox moves its room by 2.5 levels = 37.5, to 75 and 25 at most) c40 world value about 55 with the target the same; c40b about 30; potion and clay ball stay in the hand, the fuel does not change
 @fails Clothing.target Hearth share (row temperature #18), HearthFuel audit (clay removed from cold fuel), Cold Sweat potion insertion still on
 @from CSW-40
-@reviewed 2026-12-14
+@reviewed 2026-12-16
 @absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:icebox cold_sweat:smokestack (registered after the last /dumpall: Cold Sweat and Creative Atmosphere content is new on 2026-12-06)
 pace 0.5
 > forceload add 17280 16000 17295 16015
@@ -1127,9 +1126,6 @@ waitlog \[cdevreload\] elements: 30
 > setblock 17286 64 16006 cold_sweat:hearth_top[facing=north]
 > setblock 17286 63 16006 cold_sweat:hearth_bottom[facing=north]
 > setblock 17287 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
-# 2026-12-14 (D6 safe default): "Automatic Hearth" / "Automatic Icebox" stay false: heating and cooling need a
-# redstone signal (Hearth: east or south of a north-facing one, east is the hopper; Icebox: any side or below)
-> setblock 17286 63 16007 minecraft:redstone_block
 > pbot spawn c40 17284.5 63 16004.5 minecraft:overworld survival
 > tag c40 add ce_temp_on
 sleep 4
@@ -1154,7 +1150,6 @@ waitlog \[cdevreload\] elements: 30
 > setblock 17286 64 16006 cold_sweat:smokestack
 > setblock 17286 63 16006 cold_sweat:icebox[facing=north]
 > setblock 17287 63 16006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
-> setblock 17286 62 16006 minecraft:redstone_block
 > pbot spawn c40b 17284.5 63 16004.5 minecraft:overworld survival
 > tag c40b add ce_temp_on
 sleep 4
@@ -1165,7 +1160,7 @@ waitlog verb=tickwarp end=done ticks=1500 300
 > data get entity c40b ForgeData."creativeatmosphere:target_temperature"
 expect verb=use main="minecraft:potion\*1
 expect verb=use main=minecraft:clay_ball\*1
-look CSW-40: c40 target (2nd value) = its world value (1st) + 37.5 within 1.0, and at most 75 (CS-108 cap at warm's hot edge); the two be lines have the same fuel and no potion; c40b target = its world value (about 67.5) - 37.5 within 1.0, not below 25
+look CSW-40: c40 world value (1st) = the season value 17.5 + 37.5 within 2 and the target (2nd) the same; the two be lines have the same fuel and no potion; c40b world value = about 67.5 - 37.5 within 2, target the same
 > pbot remove c40
 > pbot remove c40b
 > fill 17280 61 16000 17295 70 16015 minecraft:air

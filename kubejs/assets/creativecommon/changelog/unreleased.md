@@ -109,6 +109,17 @@
 - **New:** Snowballs, ice balls, icicles and stray arrows cool what they hit; ice caves have a thick packed ice lining and crystals; rare ice forms only in ice caves [also in freezing water].
 - **New:** Temperature effect icons use the new seven-level art.
 - **New:** From Minecraft 26.4: Frostbitten, the Frost effect, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
+- **New:** Rooms, water, frost and weather:
+  - Closed rooms hold their own temperature: heat and cold blocks, a Hearth, Boiler or Icebox warm or cool the whole room up to 2.5 levels, and a roof halves the night's chill and the noon heat. Hearths, Boilers and Iceboxes run by themselves; a redstone signal turns them off.
+  - Water wets the body 25 % at the feet, 50 % one block deep and fully with the head under; rain wets it 25 % to 50 % over 3 minutes. Magma, fire and hot floors dry it at once.
+  - Magma warms by distance; floors over magma are hot, warm or comfortable with 0, 1 or 2 blocks between. Snow does not lie on them.
+  - A filled waterskin gives 4 drinks or cauldron levels, or turns 4 lava blocks into obsidian or cobblestone, in the Nether too.
+  - Glass frosts over in the cold and thaws again; Honeycomb prevents it. Frost patches grow on stone in frozen biomes.
+  - Falls into deep snow sink from 7 blocks [2]. Falls on soft blocks, dust, sponge and leaf piles hurt less; in The End falls hurt half as much.
+  - Undead wear clothing 8 times less often, do not burn in frozen biomes or snowfall, and cold skeletons aim worse.
+  - Temperature icons share one hover text; creative mode shows them only with a Thermometer. The villager screen shows the villager's temperature.
+  - Very light items drift down. Sixteen dusts lie in layers; the ninth makes the block.
+  - Sand blows only in thunderstorms and leaves up to 4 layers of sand that wear off; deserts and badlands have sand dunes. Balloons fly twice as fast in rain, three times in thunder.
 
 ## Curios and Inventory <!-- icon: minecraft:spyglass -->
 

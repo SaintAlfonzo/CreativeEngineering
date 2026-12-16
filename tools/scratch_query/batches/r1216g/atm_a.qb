@@ -90,7 +90,7 @@ pace 0.5
 > setblock 60080 62 30004 minecraft:lava
 > fill 60081 62 30004 60085 62 30004 minecraft:air
 > setblock 60074 63 30010 minecraft:cauldron
-> pbot spawn ws1 60068.5 63 30004.5 minecraft:overworld survival
+> pbot spawn ws1 60069.5 63 30004.5 minecraft:overworld survival
 sleep 8
 > pbot inv ws1 clear
 > pbot inv ws1 set 0 cold_sweat:filled_waterskin
@@ -101,8 +101,8 @@ sleep 1
 > say SKIN lava_source
 > cdevtest state 60070 62 30004
 > data get entity ws1 Inventory
-> tp ws1 60082.5 63 30006.5
-> pbot lookat ws1 60082.5 62.4 30004.5
+> tp ws1 60082.5 63 30005.5
+> pbot lookat ws1 60082.5 62.3 30004.5
 > cdevtest state 60082 62 30004
 > cdevtest useair as=ws1
 sleep 1
@@ -124,7 +124,7 @@ sleep 6
 > execute in minecraft:the_nether run fill 60064 100 30000 60079 102 30015 minecraft:stone
 > execute in minecraft:the_nether run fill 60064 103 30000 60079 108 30015 minecraft:air
 > execute in minecraft:the_nether run setblock 60070 102 30004 minecraft:lava
-> pbot spawn ws2 60068.5 103 30004.5 minecraft:the_nether survival
+> pbot spawn ws2 60069.5 103 30004.5 minecraft:the_nether survival
 sleep 3
 > pbot inv ws2 set 0 cold_sweat:filled_waterskin
 > pbot inv ws2 select 0
@@ -311,6 +311,7 @@ look effects hold creativeatmosphere:warmed under HEARTH running and not under H
 @pass winter: Fire of the stray 0 or less, of the zombie above 0; spring: both above 0
 @fails MobSunBurnFrozenMixin, MobTemperature.noSunburn
 pace 0.5
+> difficulty normal
 > forceload add 60320 30000 60351 30031
 > fill 60320 61 30000 60351 62 30031 minecraft:stone
 > fill 60320 63 30000 60351 63 30031 minecraft:air
@@ -344,6 +345,7 @@ look winter: stray at most 0, zombie above 0; spring: stray above 0
 @pass grown: about 3% heads and 1 to 2% chests (4 to 25 of 400 wear anything); babies: 0
 @fails UndeadClothes.dress, MobRules.UNDEAD_HAT / UNDEAD_CHEST / UNDEAD_ARMOR
 pace 0
+> difficulty normal
 > forceload add 60384 30000 60399 30015
 > fill 60384 62 30000 60399 62 30015 minecraft:stone
 > fill 60384 63 30000 60399 66 30015 minecraft:air
@@ -402,6 +404,7 @@ look four shaped recipes; name their ids
 @pass the first stands near the stand height (3 blocks under the top at most), the second lower than the first or at the 3 block floor; no damage in either
 @fails SnowPileMotion.FALL_IN, SnowFallDamageMixin
 pace 0.5
+> difficulty normal
 > forceload add 60448 30000 60479 30031
 > fill 60448 56 30000 60479 62 30015 minecraft:stone
 > fill 60448 63 30000 60479 90 30015 minecraft:air
@@ -437,7 +440,7 @@ sleep 4
 > say POWDER in
 > cdevtest player ps1
 > pbot moveto ps1 60526 30006 walk 600
-waitlog verb=pbot.moveto end= 60
+waitlog verb=pbot.moveto .*end= 60
 > say POWDER out
 > cdevtest player ps1
 look the bot sinks in (y near 61), then reaches x 60526 or at least stands past x 60519
@@ -450,6 +453,7 @@ look the bot sinks in (y near 61), then reaches x 60526 or at least stands past 
 @fails IceLandings, IcicleLandMixin, IceCrystalLandMixin
 @absent frostbittenbackport:ice_crystal
 pace 0.5
+> difficulty normal
 > forceload add 60576 30000 60607 30031
 > fill 60576 58 30000 60607 62 30015 minecraft:stone
 > fill 60576 63 30000 60607 92 30015 minecraft:air
@@ -545,6 +549,7 @@ look winter: frosty_glass, frosty_glass_pane, minecraft:glass; spring: red_stain
 @pass health 10 on stone, 15 on moss, about 13 on sand, about 12 on mud, 15 on the leaf pile (20 minus the damage, rounded up)
 @fails SoftLanding, [surface.falls]
 pace 0.5
+> difficulty normal
 > forceload add 60704 30000 60735 30031
 > fill 60704 58 30000 60735 62 30015 minecraft:stone
 > fill 60704 63 30000 60735 90 30015 minecraft:air
@@ -574,6 +579,7 @@ look stone 10, moss 15, sand 13 to 14, mud 12 to 13, leaf pile 15 or more
 @pass 20 health after 7 blocks, 17 after 14 ((14 - 8) / 2 = 3)
 @fails SoftLanding.end, [surface.falls] endSafeBlocks / endFactor
 pace 0.5
+> difficulty normal
 > execute in minecraft:the_end run forceload add 4000 4000 4015 4015
 sleep 8
 > execute in minecraft:the_end run fill 4000 99 4000 4015 100 4015 minecraft:end_stone

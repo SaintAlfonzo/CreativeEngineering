@@ -48,14 +48,49 @@ Kept under their old names on purpose: the level data `creativeengineering_seaso
 `mods.toml` accepts no version of `creativecalendar` or `creativeelements`: with a leftover jar Forge stops at the mod list
 instead of running everything twice. `installToMods` moves both out (`replaces_jars`). None of this is ever pruned.
 
-## 3. Tests
+## 3. Rooms and roofs
+
+Built 2026-12-16 from the [rooms design](design_temperature_rooms.md) (`temperature #136`); code `temperature/Rooms`
+(finding, cache, sources), `temperature/RoomRules` (numbers), config `[temperature.rooms]`. Overworld only; players, mobs
+and kegs.
+
+- **Finding.** A fill of the air from the creature's eyes, at most `maxAir` (2000) blocks. Solid faces close a room
+  (slabs and stairs with the face they fill), doors and trapdoors open or shut, glass blocks and panes; leaves, bars and
+  fences do not. A cell above the topmost solid block, an unloaded chunk or too much air means no room. Rooms and open
+  spaces are remembered per world (nothing is saved); a block change in or around one drops it at once
+  (`LevelChunkPassMixin`), an open space is looked at again after 10 s.
+- **Value.** Outside = season, biome and height at the surface, without weather, time of day, daily fluctuation and
+  depth. The room pulls it 1.25 levels toward comfortable, adds its heaters and coolers, and lets 10% of the difference
+  back in. A roof that is no room pulls 0.5 level (above the underground line only).
+- **Heaters and coolers.** Every source block or machine of `[temperature.sources]` in or around the room adds its distance
+  from comfortable (campfire 32.5, furnace 25), whole in up to 200 blocks of air, less in more; together never past the
+  hottest one's own temperature. A Hearth, Boiler or Icebox adds its 2.5 levels, whole up to 1000 blocks, never past warm
+  or chilly, and gives no Warmed or Chilled in that room.
+- **Reading it.** `/elementstemp room` (operators) prints size, sources and value and draws the walls in particles; the
+  hover text of the temperature icons names "a roof overhead" or "a closed room".
+
+**Test world** (`temperature #162`): `/cdevplots temperature [x y z]` (Creative Devtools) builds plots with signs for snow,
+water, magma, heated floors, glass, icicles, clothing and rooms at any place; `bash
+tools/test_world/build_temperature_world.sh WORKDIR` saves them as a superflat world,
+`tools/test_world/temperature_test_world.zip` (unpack into `saves/`). The plots are written by
+[gen_temperature_plots.py](../tools/test_world/gen_temperature_plots.py).
+
+## 4. Tests
 
 - **SQ-ATM-01** Old save: a world made with the two old jars, then loaded with the merged one: season and day count the same;
   a warm player, a villager's acclimation, falling layers, full bamboo leaves, a Cold potion effect and a waterskin carry over;
   no missing-registry warning; both config files carried.
 - **SQ-ATM-02** A leftover `creativeelements` jar beside the merged one is refused at the mod list.
+- [ ] **ATM-01 Rooms:** on a winter night stand outside, under a roof, in a closed hut, then light a campfire in it -> each
+  step is milder; open the door -> no change; take out a wall block -> cold at once. (`temperature #136`)
+- [ ] **ATM-02 Hearth room:** a fueled Hearth in a closed room -> the room warms, no Warmed icon; a lever on it -> it stops
+  and its fuel stays. (`temperature #136`, `#41`)
+- [ ] **ATM-03 Test plots:** `/cdevplots temperature` on flat ground -> signs and plots for each mechanic; click "Mid
+  winter" and "Midnight" -> season and time change. (`temperature #162`)
+- **SQ-ATM-10 to -14, -20 to -30, -40 to -42, -50 to -52, CQ-ATM-01 to -07** scratch rows of plan groups 3 to 10
+  (`tools/scratch_query/batches/r1216g`).
 - The parts keep their own lists: `CAL-`, `CSW-`, `BR-`, `SRM-`, `MELT-`, `IPH-`.
 
-## 4. History
+## 5. History
 
 - 2026-12-16: Creative Calendar (carved 2026-11-01) and Creative Elements (split 2026-12-06) merged.

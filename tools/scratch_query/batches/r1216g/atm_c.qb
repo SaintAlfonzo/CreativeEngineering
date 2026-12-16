@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216g: rooms and roofs (feature_writeup/design_temperature_rooms.md, temperature #136) on the superflat.
+# `/elementstemp room X Y Z` prints "Room of N blocks of air, M heaters and coolers[, a Hearth, Boiler or Icebox]: value"
+# and "outside A, room and walls +B, heaters and coolers +C", or "No room at ...[, a roof (+D)]: value".
+# Areas x 61600 + 64 * n, z 30000, floors at y 62.
+
+@@section 1
+@@title r1216g rooms (temperature #136)
+@@family server/blocks/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-16
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/design_temperature_rooms.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/Rooms.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/RoomRules.java
+@@prep difficulty=normal spawn-monsters=false
+@@table world
+
+## SQ-ATM-50 | What closes a room: stone, doors open or shut, trapdoors, glass, panes, slabs; a hole, leaves and iron bars do not
+@group A
+@commands a 5 x 3 x 5 stone hut at winter midnight; the room read with a closed and an open door, an open trapdoor, glass and a pane in the wall, a slab roof, then with one block missing, iron bars, a leaves roof
+@pass Room of 75 blocks for the first seven readings (air cells of open partial blocks may add a few), No room for the last three, at once after each change
+@fails temperature/Rooms (fill, faces, blockChanged), RoomRules
+pace 0.3
+> forceload add 61600 30000 61631 30031
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_WINTER
+> time set midnight
+> fill 61600 58 30000 61631 62 30031 minecraft:stone
+> fill 61600 63 30000 61631 75 30031 minecraft:air
+> fill 61602 62 30002 61608 66 30008 minecraft:stone hollow
+> say ROOM plain
+> elementstemp room 61605 64 30005
+> setblock 61605 63 30002 minecraft:oak_door[half=lower,facing=south]
+> setblock 61605 64 30002 minecraft:oak_door[half=upper,facing=south]
+> say ROOM door
+> elementstemp room 61605 64 30005
+> setblock 61605 63 30002 minecraft:oak_door[half=lower,facing=south,open=true]
+> setblock 61605 64 30002 minecraft:oak_door[half=upper,facing=south,open=true]
+> say ROOM door_open
+> elementstemp room 61605 64 30005
+> setblock 61605 66 30005 minecraft:oak_trapdoor[open=true]
+> say ROOM trapdoor_open
+> elementstemp room 61605 64 30005
+> setblock 61605 66 30005 minecraft:stone
+> setblock 61602 64 30005 minecraft:glass
+> setblock 61608 64 30005 minecraft:glass_pane
+> say ROOM glass
+> elementstemp room 61605 64 30005
+> fill 61603 66 30003 61607 66 30007 minecraft:oak_slab[type=bottom]
+> say ROOM slabs
+> elementstemp room 61605 64 30005
+> fill 61603 66 30003 61607 66 30007 minecraft:glass
+> say ROOM glass_roof
+> elementstemp room 61605 64 30005
+> setblock 61602 64 30006 minecraft:air
+> say ROOM hole
+> elementstemp room 61605 64 30005
+> setblock 61602 64 30006 minecraft:iron_bars
+> say ROOM bars
+> elementstemp room 61605 64 30005
+> setblock 61602 64 30006 minecraft:stone
+> say ROOM closed_again
+> elementstemp room 61605 64 30005
+> fill 61603 66 30003 61607 66 30007 minecraft:oak_leaves[persistent=true]
+> say ROOM leaves
+> elementstemp room 61605 64 30005
+count Room of \d+ blocks of air == 8
+count No room at 61605 == 3
+look plain, door, door_open, trapdoor_open, glass, slabs, glass_roof and closed_again are rooms; hole, bars and leaves are not
+
+## SQ-ATM-51 | Room values: warmer than the winter night without a heater, warm with a campfire, less in a hall; a roof alone helps a little
+@group A
+@commands winter midnight: the open air, a stone roof on posts, the closed hut, the hut with one lit campfire; a hall of 1500 blocks with one campfire; a hall over 2000 blocks; a 5 x 5 x 3 room 20 blocks underground; a survival bot in the heated hut
+@pass open 17.5 or less; roof +7.5; hut about 34; hut with a campfire about 64; hall with a campfire lower than that; over 2000 blocks: no room; underground the same outside value as the surface hut; the bot's surroundings equal the room value
+@fails RoomRules, Rooms.sources / apply, BodyTemperature, Surroundings
+pace 0.3
+> forceload add 61664 30000 61727 30063
+> weather clear
+> season set MID_WINTER
+> time set midnight
+> fill 61664 40 30000 61695 62 30031 minecraft:stone
+> fill 61696 40 30000 61727 62 30031 minecraft:stone
+> fill 61664 63 30000 61727 75 30031 minecraft:air
+> say VAL open
+> elementstemp room 61690 64 30028
+> fill 61684 66 30020 61692 66 30030 minecraft:stone
+> say VAL roof
+> elementstemp room 61688 64 30025
+> fill 61666 62 30002 61672 66 30008 minecraft:stone hollow
+> say VAL hut
+> elementstemp room 61669 64 30005
+> setblock 61667 63 30003 minecraft:campfire[lit=true]
+> say VAL campfire
+> elementstemp room 61669 64 30005
+> setblock 61667 63 30003 minecraft:campfire[lit=false]
+> say VAL campfire_out
+> elementstemp room 61669 64 30005
+> setblock 61667 63 30003 minecraft:campfire[lit=true]
+> pbot spawn rm1 61669.5 63 30005.5 minecraft:overworld survival
+> tag rm1 add ce_temp_on
+sleep 5
+> say VAL bot
+> data get entity rm1 ForgeData."creativeatmosphere:world_temperature"
+> pbot remove rm1
+> fill 61700 62 30002 61722 68 30018 minecraft:stone hollow
+> say VAL hall
+> elementstemp room 61705 64 30005
+> setblock 61703 63 30004 minecraft:campfire[lit=true]
+> say VAL hall_campfire
+> elementstemp room 61705 64 30005
+> fill 61700 62 30002 61722 71 30018 minecraft:stone hollow
+> say VAL too_big
+> elementstemp room 61705 64 30005
+> fill 61676 43 30002 61680 45 30006 minecraft:air
+> say VAL cellar
+> elementstemp room 61678 44 30004
+look order of the values: open < roof < hut < hall_campfire < campfire; campfire_out = hut; bot = campfire; too_big no room; cellar outside = hut outside
+
+## SQ-ATM-52 | The Hearth heats its room in place of its own effect, a redstone signal stops it; an Icebox cools
+@group A
+@commands a closed 7 x 4 x 7 stone room in winter with a fueled Hearth; a survival bot inside for 1200 ticks; the room read; then a redstone block at the Hearth; the same room in summer at noon with a fueled Icebox
+@pass "a Hearth, Boiler or Icebox" in the line, heaters about +37; the bot has no Warmed effect and a world temperature of about 66 to 69; with the signal heaters +0; the Icebox gives a negative share where outside is warm
+@fails ColdSweatBridge.roomHeat, FoodTemp.onApplicable, Rooms.sources
+@absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:icebox
+pace 0.5
+> forceload add 61792 30000 61823 30031
+> fill 61792 58 30000 61823 62 30031 minecraft:stone
+> fill 61792 63 30000 61823 75 30031 minecraft:air
+> season set MID_WINTER
+> time set midnight
+> weather clear
+> fill 61794 62 30002 61802 67 30010 minecraft:stone hollow
+> setblock 61798 64 30006 cold_sweat:hearth_top[facing=north]
+> setblock 61798 63 30006 cold_sweat:hearth_bottom[facing=north]
+> setblock 61799 63 30006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+> pbot spawn rh1 61796.5 63 30004.5 minecraft:overworld survival
+> tag rh1 add ce_temp_on
+sleep 4
+> clear rh1
+> effect clear rh1
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 200
+> say HEAT on
+> elementstemp room 61796 64 30004
+> cdevtest player rh1
+> data get entity rh1 ForgeData."creativeatmosphere:world_temperature"
+> cdevtest be 61798 63 30006
+> setblock 61798 63 30007 minecraft:redstone_block
+sleep 3
+> say HEAT off
+> elementstemp room 61796 64 30004
+> setblock 61798 63 30007 minecraft:air
+> setblock 61799 63 30006 minecraft:air
+> setblock 61798 63 30006 minecraft:air
+> setblock 61798 64 30006 minecraft:air
+> season set MID_SUMMER
+> time set noon
+> setblock 61798 63 30006 cold_sweat:icebox[facing=north]
+> setblock 61799 63 30006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snow_block",Count:32b}]}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 200
+> say HEAT icebox
+> elementstemp room 61796 64 30004
+> cdevtest be 61798 63 30006
+look HEAT on: heaters near +37, no creativeatmosphere:warmed on rh1, world temperature as the room value; off: +0; icebox: a negative share when the outside value is above 60, else +0
+> pbot remove rh1
+> season set MID_SPRING
+> fill 61794 62 30002 61802 67 30010 minecraft:air
+
+## SQ-GT-10 | a golden machete takes gold only
+@group A
+@family server/data/gear
+@commands recipes that use the rose gold ingot and the recipe of the machete
+@pass no golden machete among the uses of the rose gold ingot; the gold ingot still makes it
+@fails metal/rose_gold_interchange.js
+> cdevtest uses mca:rose_gold_ingot
+reject uses id=nethersdelight:golden_machete
+> cdevtest uses minecraft:gold_ingot
+expect uses id=nethersdelight:golden_machete

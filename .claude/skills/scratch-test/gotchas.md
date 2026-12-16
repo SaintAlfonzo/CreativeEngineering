@@ -959,3 +959,4 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `--drop` aborts a launch when its glob matches nothing, also when an earlier `--drop` already took the jar.
 - `qrun.py judge` writes to the folder it is given: with reruns in their own folder, judge the rerun's folder, or the newest verdict stays LOOK.
 - `shot_sheet.py --since "YYYY-MM-DD HH:MM"` keeps shots of earlier runs of the same row out of the sheets.
+- Server boots too can hit the construction-time race (`ConcurrentModificationException`, 2026-12-16 in Create: Dreams & Desires): boot once more before looking for a cause.

@@ -21,6 +21,22 @@ for example), not in always-frozen ones such as snowy plains or snowy taiga.
 - b) Falling piles in every snowy thunderstorm; only winter in seasonal biomes keeps the higher storm snow.
 - Answer:
 
+**CA-Q5. Icicle landings** (`temperature #139`). The row says both "always inflicts fall damage after 1 to 4 icicles
+break by fall speed" and "breaks limited to the top icicle".
+- a) A landing breaks 1 segment from the tip (under 3 blocks of fall), 2 (under 8), 3 (under 15) or 4, and every
+  landing from half a block up hurts. **built**
+- b) Only the top segment ever breaks; the fall speed changes the damage alone.
+- Answer:
+
+**CA-Q6. Numbers of the rooms** (`temperature #136`, agent's numbers, D7 of the
+[rooms design](design_temperature_rooms.md)). On a winter night (17.5, cold) a closed hut is 34 (chilly), with one campfire 64 (warm).
+A heater adds its distance from comfortable (campfire 32, furnace 25, Hearth 37), whole up to 200 blocks of air (Hearth
+1000) and less in bigger rooms.
+- a) Keep them. **built**
+- b) Weaker heaters: whole worth only up to 100 blocks of air.
+- c) Other numbers (all in `[temperature.rooms]`).
+- Answer:
+
 ## Pinned by the owner (2026-12-16, "pin for later")
 
 The rows are Pinned and nothing is built for them. Pictures: [temperature.png](renders/opening_1216/temperature.png).

@@ -1961,3 +1961,19 @@ Merge risks:
 - Class names read by reflection: Brewing `BnCPackHeat` -> `BlockHeat`, Salt -> `Melting`, Devtools `TestJudges` ->
   `SeasonTypes`.
 - About 109 scratch batch files, KubeJS tags and generators name old ids; WTHIT option ids and network channels change.
+
+### 17.1 Readings taken while groups 3 to 10 were written (2026-12-16, agent; say so if one is wrong)
+
+| Group | Reading |
+|---|---|
+| 3 wetness, waterskin | in water the deeper of depth and wetness counts, never both; only water leaves wetness; one waterskin fill gives 4 uses, also from a single cauldron level |
+| 4 magma, floors, effects | grass dies on hot and warm floors only; magma and floors do not heat mobs in the Nether; freezing jumps are 0.9 of normal; the Hearth kind runs in Cold Sweat's automatic mode and any redstone signal turns it off |
+| 5 mobs | chilly skeletons aim half as badly as cold ones; frozen mobs do not burn in always cold biomes, while it snows, and in winter except in tropical, dry, arid and permanent summer biomes |
+| 6 HUD | one tooltip with both parts, world above body; exact numbers of the influences only with a Thermometer; the breath follows the surroundings |
+| 7 snow, ice, glass | only standing icicles and crystals hold snow layers; glass frosts only beside open sky, block light 8 keeps it off, and it thaws back to its own kind; wax shows only its particles; a smoking or blasting fan dirties a glass block about once in 8 s; heat treated and tinted glass are exempt |
+| 8 physics | item weights by family, single items in [item_weights.csv](item_weights.csv); blocks with their own fall rule (hay, beds) are not softened again; the End rule goes by dimension |
+| 9 weather, worldgen | storm sand only within 96 blocks of a player; about a fifth of a dune field is bare hollows; chunks within a few blocks of a structure get no dunes; dust layers are dug by hand and drop one dust a layer; balloon wind follows the overworld's weather |
+| 10 rooms | the roof pull counts above the underground line only, so caves keep their depth value, and leaves are no roof; any passable cell counts as air; a Hearth, Boiler or Icebox in the room gives no effect there but still burns fuel only while somebody is inside; glass freezing, snow and water keep the outside value |
+
+Merge regression found by the logs of the first merged boot: the code read the item physics and melting tags under
+`creativecompat`, the scripts wrote them under `creativeatmosphere`; fixed the same day (both `creativeatmosphere`).

@@ -1,0 +1,331 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216g client: looks of plan_creative_atmosphere.md groups 3 to 10. Capture-driver client, GUI 640 x 360
+# (the temperature icons stand at screen center, 145 under the middle). Platforms at y 120, x 7200 + 40 * n.
+
+@@section 1
+@@title r1216g client looks: HUD, wetness drops, breath, frost on glass, dust, items, sand wind, dunes, tint, rooms
+@@family client/screens/interface
+@@feature cold_sweat
+@@phase client
+@@date 2026-12-16
+@@jars creativeatmosphere creativeengineering creativeworldgen creativedevtools
+@@sources feature_writeup/plan_creative_atmosphere.md feature_writeup/design_temperature_rooms.md feature_writeup/testing/user_checks.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/client
+
+## CQ-ATM-01 | temperature icons and hover text: surroundings on top, body below, what moves them; creative only with a Thermometer
+@group client
+@client true
+@commands winter midnight on a platform: survival inventory, the icons hovered, without and with a Thermometer; creative without and with one
+@pass two icons, the surroundings one on top; the text lists influences under each, numbers only with the Thermometer; creative shows icons only with it
+@fails temperature/client/TempHud, Influences
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> difficulty normal
+> season set MID_WINTER
+> time set midnight
+> weather clear
+> forceload add 7200 0 7231 31
+> fill 7200 119 0 7220 130 20 minecraft:air
+> fill 7200 119 0 7220 119 20 minecraft:smooth_stone
+do {"look": {"from": "7210.5 120 4.5", "yaw": 0, "pitch": 5}}
+> gamemode survival
+> item replace entity @s armor.chest with minecraft:leather_chestplate
+do {"wait": 200}
+shot hud_plain
+do {"screen": "inventory"}
+do {"wait": 5}
+do {"hover": {"anchor": "center", "x": 0, "y": 145}}
+do {"wait": 3}
+shot hover_plain
+do {"screen": "close"}
+> give @s cold_sweat:thermometer
+do {"wait": 60}
+do {"screen": "inventory"}
+do {"hover": {"anchor": "center", "x": 0, "y": 145}}
+do {"wait": 3}
+shot hover_thermometer
+do {"screen": "close"}
+> gamemode creative
+do {"wait": 10}
+shot creative_thermometer
+> clear @s cold_sweat:thermometer
+do {"wait": 60}
+shot creative_plain
+look hover_plain: surroundings above body, influences named without numbers; hover_thermometer: with numbers, warm and cold in the icons' colors; creative_plain: no icons
+
+## CQ-ATM-02 | screen droplets: fewer when little wet, blue where it is cold, darker where it freezes; kept in the spyglass
+@group client
+@client true
+@commands the player leaves one block of water in spring, then in winter; a spyglass held while wet
+@pass small clear drops in spring; light blue ones in the cold; drops still seen in the spyglass
+@fails ColdSweatDropletsMixin, client/ScreenDrops
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> forceload add 7232 0 7263 31
+> fill 7240 119 0 7260 130 20 minecraft:air
+> fill 7240 117 0 7260 119 20 minecraft:smooth_stone
+> fill 7250 118 4 7250 119 4 minecraft:water
+> gamemode survival
+> tp @s 7250.5 118 4.5 0 5
+do {"wait": 80}
+> tp @s 7252.5 120 8.5 0 5
+do {"wait": 10}
+shot drops_spring hide=hud
+> season set MID_WINTER
+> time set midnight
+> tp @s 7250.5 118 4.5 0 5
+do {"wait": 80}
+> tp @s 7252.5 120 8.5 0 5
+do {"wait": 40}
+shot drops_winter hide=hud
+> weather rain
+do {"wait": 100}
+> weather clear
+> gamemode creative
+look drops_spring: small clear drops; drops_winter: blue drops; both far fewer and smaller than a full screen of water
+
+## CQ-ATM-03 | a villager in the cold: temperature line in the look-at tooltip, level icon on the villager's screen; baby villagers show no warm clothes
+@group client
+@client true
+@commands a grown and a baby villager in winter at midnight; the look-at tooltip; the right-click screen without and with a Thermometer
+@pass the tooltip names the level; the screen shows its icon, degrees with a Thermometer; the baby's body has no coat or hat drawn
+@fails WthitMobTemperature, client/MobTempInfo, BabyVillagerClothesMixin
+do {"macro": "clean_shot"}
+> season set MID_WINTER
+> time set midnight
+> forceload add 7280 0 7311 31
+> fill 7280 119 0 7300 130 20 minecraft:air
+> fill 7280 119 0 7300 119 20 minecraft:smooth_stone
+> fill 7280 120 0 7300 120 0 minecraft:glowstone
+> summon mca:male_villager 7290.5 120 7.5 {Tags:["vga"],NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+> summon mca:male_villager 7292.5 120 7.5 {Tags:["vgb"],NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[180f,0f]}
+do {"look": {"from": "7290.5 120 4.5", "yaw": 0, "pitch": 5}}
+do {"wait": 100}
+shot villager_tooltip
+do {"look": {"from": "7292.5 120 5", "yaw": 0, "pitch": 25}}
+do {"wait": 20}
+shot villager_baby
+do {"look": {"from": "7290.5 120 5", "yaw": 0, "pitch": 5}}
+> gamemode survival
+> clear @s
+do {"use": true}
+do {"wait": 20}
+do {"screen_info": true}
+shot villager_screen
+do {"screen": "close"}
+> give @s cold_sweat:thermometer
+do {"wait": 40}
+do {"use": true}
+do {"wait": 20}
+shot villager_screen_thermometer
+do {"screen": "close"}
+> gamemode creative
+> kill @e[type=!player,distance=..30]
+look as @pass
+
+## CQ-ATM-04 | breath in the cold, sideways and slow; hands shake at cold and more at freezing
+@group client
+@client true
+@commands a survival player in winter at midnight from the front for six seconds; two shots of the hand a few ticks apart at freezing
+@pass one puff about every five seconds, pushed forward before it rises; the hand in hand_a and hand_b not in the same place
+@absent creativeatmosphere:freezing
+@fails client/BreathPuff, BodyCues, CueRules.handShake
+do {"macro": "clean_shot"}
+> season set MID_WINTER
+> time set midnight
+do {"look": {"from": "7210.5 120 4.5", "yaw": 0, "pitch": 0}}
+> gamemode survival
+> item replace entity @s weapon.mainhand with minecraft:iron_sword
+> effect give @s creativeatmosphere:freezing 60
+do {"wait": 60}
+shot hand_a hide=hud
+do {"wait": 3}
+shot hand_b hide=hud
+do {"wait": 3}
+shot hand_c hide=hud
+do [{"press": "key.togglePerspective"}, {"press": "key.togglePerspective"}]
+do {"wait": 30}
+shot breath_a hide=hud
+do {"wait": 20}
+shot breath_b hide=hud
+do {"wait": 20}
+shot breath_c hide=hud
+do {"wait": 20}
+shot breath_d hide=hud
+do {"press": "key.togglePerspective"}
+> gamemode creative
+> effect clear @s
+look breath in one or two of the four shots; the hand moves between a, b and c
+
+## CQ-ATM-05 | frosted glass, dust layers and item drops
+@group client
+@client true
+@commands plain and frosted glass and panes; the 16 dust layers at 1, 4 and 8 layers with their blocks; paper, a feather and an ingot dropped from 6 blocks, shot in the air
+@pass each metal's layers match its dust block; paper and feather tilt in the air while the ingot lies on the ground
+@absent creativeengineering:aluminum_dust_layer creativeengineering:copper_dust_layer creativeengineering:gold_dust_layer creativeengineering:iron_dust_layer creativeengineering:lead_dust_layer creativeengineering:nickel_dust_layer creativeengineering:silver_dust_layer creativeengineering:uranium_dust_layer creativeengineering:electrum_dust_layer creativeengineering:steel_dust_layer creativeengineering:constantan_dust_layer creativeengineering:zinc_dust_layer creativeengineering:cast_iron_dust_layer creativeengineering:brass_dust_layer creativeengineering:diamond_dust_layer creativeengineering:rose_gold_dust_layer
+@fails dust/DustLayerBlock models, ItemPhysicDriftMixin
+do {"macro": "clean_shot"}
+> time set noon
+> season set MID_SPRING
+> forceload add 7312 0 7359 31
+> fill 7320 119 0 7345 130 24 minecraft:air
+> fill 7320 119 0 7345 119 24 minecraft:smooth_stone
+> setblock 7322 120 8 creativeengineering:aluminum_dust_layer[layers=1]
+> setblock 7322 120 10 creativeengineering:aluminum_dust_layer[layers=4]
+> setblock 7322 120 12 creativeengineering:aluminum_dust_layer[layers=8]
+> setblock 7322 120 15 creativeengineering:aluminum_dust_pile
+> setblock 7323 120 8 creativeengineering:copper_dust_layer[layers=1]
+> setblock 7323 120 10 creativeengineering:copper_dust_layer[layers=4]
+> setblock 7323 120 12 creativeengineering:copper_dust_layer[layers=8]
+> setblock 7323 120 15 creativeengineering:copper_dust_pile
+> setblock 7324 120 8 creativeengineering:gold_dust_layer[layers=1]
+> setblock 7324 120 10 creativeengineering:gold_dust_layer[layers=4]
+> setblock 7324 120 12 creativeengineering:gold_dust_layer[layers=8]
+> setblock 7324 120 15 creativeengineering:gold_dust_pile
+> setblock 7325 120 8 creativeengineering:iron_dust_layer[layers=1]
+> setblock 7325 120 10 creativeengineering:iron_dust_layer[layers=4]
+> setblock 7325 120 12 creativeengineering:iron_dust_layer[layers=8]
+> setblock 7325 120 15 creativeengineering:iron_dust_pile
+> setblock 7326 120 8 creativeengineering:lead_dust_layer[layers=1]
+> setblock 7326 120 10 creativeengineering:lead_dust_layer[layers=4]
+> setblock 7326 120 12 creativeengineering:lead_dust_layer[layers=8]
+> setblock 7326 120 15 creativeengineering:lead_dust_pile
+> setblock 7327 120 8 creativeengineering:nickel_dust_layer[layers=1]
+> setblock 7327 120 10 creativeengineering:nickel_dust_layer[layers=4]
+> setblock 7327 120 12 creativeengineering:nickel_dust_layer[layers=8]
+> setblock 7327 120 15 creativeengineering:nickel_dust_pile
+> setblock 7328 120 8 creativeengineering:silver_dust_layer[layers=1]
+> setblock 7328 120 10 creativeengineering:silver_dust_layer[layers=4]
+> setblock 7328 120 12 creativeengineering:silver_dust_layer[layers=8]
+> setblock 7328 120 15 creativeengineering:silver_dust_pile
+> setblock 7329 120 8 creativeengineering:uranium_dust_layer[layers=1]
+> setblock 7329 120 10 creativeengineering:uranium_dust_layer[layers=4]
+> setblock 7329 120 12 creativeengineering:uranium_dust_layer[layers=8]
+> setblock 7329 120 15 creativeengineering:uranium_dust_pile
+> setblock 7330 120 8 creativeengineering:electrum_dust_layer[layers=1]
+> setblock 7330 120 10 creativeengineering:electrum_dust_layer[layers=4]
+> setblock 7330 120 12 creativeengineering:electrum_dust_layer[layers=8]
+> setblock 7330 120 15 creativeengineering:electrum_dust_pile
+> setblock 7331 120 8 creativeengineering:steel_dust_layer[layers=1]
+> setblock 7331 120 10 creativeengineering:steel_dust_layer[layers=4]
+> setblock 7331 120 12 creativeengineering:steel_dust_layer[layers=8]
+> setblock 7331 120 15 creativeengineering:steel_dust_pile
+> setblock 7332 120 8 creativeengineering:constantan_dust_layer[layers=1]
+> setblock 7332 120 10 creativeengineering:constantan_dust_layer[layers=4]
+> setblock 7332 120 12 creativeengineering:constantan_dust_layer[layers=8]
+> setblock 7332 120 15 creativeengineering:constantan_dust_pile
+> setblock 7333 120 8 creativeengineering:zinc_dust_layer[layers=1]
+> setblock 7333 120 10 creativeengineering:zinc_dust_layer[layers=4]
+> setblock 7333 120 12 creativeengineering:zinc_dust_layer[layers=8]
+> setblock 7333 120 15 creativeengineering:zinc_dust_pile
+> setblock 7334 120 8 creativeengineering:cast_iron_dust_layer[layers=1]
+> setblock 7334 120 10 creativeengineering:cast_iron_dust_layer[layers=4]
+> setblock 7334 120 12 creativeengineering:cast_iron_dust_layer[layers=8]
+> setblock 7334 120 15 creativeengineering:cast_iron_dust_pile
+> setblock 7335 120 8 creativeengineering:brass_dust_layer[layers=1]
+> setblock 7335 120 10 creativeengineering:brass_dust_layer[layers=4]
+> setblock 7335 120 12 creativeengineering:brass_dust_layer[layers=8]
+> setblock 7335 120 15 creativeengineering:brass_dust_pile
+> setblock 7336 120 8 creativeengineering:diamond_dust_layer[layers=1]
+> setblock 7336 120 10 creativeengineering:diamond_dust_layer[layers=4]
+> setblock 7336 120 12 creativeengineering:diamond_dust_layer[layers=8]
+> setblock 7336 120 15 creativeengineering:diamond_dust_pile
+> setblock 7337 120 8 creativeengineering:rose_gold_dust_layer[layers=1]
+> setblock 7337 120 10 creativeengineering:rose_gold_dust_layer[layers=4]
+> setblock 7337 120 12 creativeengineering:rose_gold_dust_layer[layers=8]
+> setblock 7337 120 15 creativeengineering:rose_gold_dust_pile
+do {"look": {"from": "7329.5 124 3.5", "yaw": 0, "pitch": 32}}
+do {"wait": 20}
+shot dust_layers hide=hud,hand
+do {"look": {"from": "7325.5 121.5 5.5", "yaw": 0, "pitch": 25}}
+do {"wait": 10}
+shot dust_layers_close hide=hud,hand
+> fill 7320 120 0 7345 130 24 minecraft:air
+> summon minecraft:item 7331.5 126 7.5 {Item:{id:"minecraft:paper",Count:1b},PickupDelay:32767}
+> summon minecraft:item 7332.5 126 7.5 {Item:{id:"minecraft:feather",Count:1b},PickupDelay:32767}
+> summon minecraft:item 7333.5 126 7.5 {Item:{id:"minecraft:iron_ingot",Count:1b},PickupDelay:32767}
+do {"look": {"from": "7332.5 121 3.5", "yaw": 0, "pitch": -10}}
+do {"wait": 30}
+shot drift_a hide=hud,hand
+do {"wait": 15}
+shot drift_b hide=hud,hand
+do {"wait": 15}
+shot drift_c hide=hud,hand
+look as @pass
+
+## CQ-ATM-06 | a desert: dunes, and sand blowing only in a thunderstorm
+@group client
+@client true
+@commands the nearest desert from above in clear weather, in rain and in thunder
+@pass low wide dunes with layered slopes and bare hollows; no blowing sand in rain, much in thunder and higher than a person
+@fails SandDuneFeature, PrettyRainSandMixin
+do {"macro": "clean_shot"}
+> time set noon
+> season set MID_SUMMER
+> weather clear
+> execute positioned 0 70 0 run locate biome minecraft:desert
+waitlog nearest minecraft:desert is at 300
+capture DS is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> gamemode creative
+> tp @s {DS1} 140 {DS3} 0 5
+sleep 25
+do {"cmd": "execute positioned {DS1} 0 {DS3} positioned over motion_blocking run tp @s ~ ~14 ~ 0 25", "allow_fail": true}
+do {"flying": true}
+sleep 20
+shot dunes_above hide=hud,hand
+do {"cmd": "execute positioned {DS1} 0 {DS3} positioned over motion_blocking run tp @s ~ ~2 ~ 0 5", "allow_fail": true}
+sleep 4
+shot dunes_ground hide=hud,hand
+> weather rain
+sleep 15
+shot desert_rain hide=hud,hand
+> weather thunder
+sleep 15
+shot desert_thunder hide=hud,hand
+sleep 2
+shot desert_thunder_b hide=hud,hand
+> weather clear
+look as @pass
+
+## CQ-ATM-07 | the temperature test plots, the room's walls in particles, frosted glass
+@group client
+@client true
+@commands /cdevplots temperature at a far place; an overview, the rooms from outside, the walls shown from inside a hut, the glass after 2000 random ticks in winter
+@pass signs readable, every plot stands, no failed commands beyond a few; blue particles on the hut's walls; frosted glass on the plots
+@fails plots/PlotCommand, tools/test_world/gen_temperature_plots.py, TempCommand.room
+do {"macro": "clean_shot"}
+> season set MID_WINTER
+> time set noon
+> forceload add 7392 -16 7535 95
+sleep 10
+> fill 7400 119 0 7410 119 10 minecraft:stone
+> tp @s 7460 150 30 0 60
+sleep 15
+> cdevplots temperature 7400 119 0
+waitlog \[cdevplots\] temperature commands=\d+ failed=\d+ 60
+> tp @s 7420 140 -14 0 40
+do {"flying": true}
+sleep 8
+shot plots_west hide=hud,hand
+> tp @s 7490 140 -14 0 40
+sleep 4
+shot plots_east hide=hud,hand
+> tp @s 7425 135 74 180 40
+sleep 4
+shot plots_rooms hide=hud,hand
+> tp @s 7405.5 120 4.5 180 10
+do {"flying": false}
+sleep 2
+shot plots_signs hide=hud,hand
+> cdevtest randomtick 7500 119 8 7520 122 14 2000
+> tp @s 7508.5 120 16.5 180 10
+sleep 3
+shot plots_glass hide=hud,hand
+> tp @s 7405.5 120 53.5 45 0
+sleep 2
+> elementstemp room
+sleep 1
+shot room_walls hide=hud,hand
+look as @pass; name plots that look wrong

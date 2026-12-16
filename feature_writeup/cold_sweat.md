@@ -396,10 +396,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   or in lava; Fire Resistance stops the damage. A desert at noon in the wet season reads hot too.
 - [ ] **CSW-04 Hearth:** build a closed room with a Hearth (no Smokestack through the roof: in Cold Sweat 2.4.5 a
   Smokestack chain is a pipe that lets the warm air out at its far end), fuel with coal, stand inside in a snowy biome ->
-  Warmed II inside only (since `temperature #102`; Cold Sweat's own Warmth is gone); a potion in the Hearth spreads its
-  effect; a blocklisted effect is refused. The pack keeps Cold Sweat's `Automatic Hearth = false`, so the Hearth heats only
-  while a redstone signal reaches its east or south side (north-facing; turns with it): put a redstone block there. A
-  fueled Hearth without a signal does nothing (`temperature #41`, plan_scratch_fixes_1213_decisions.md D6).
+  it starts by itself and the room is warm (no Warmed effect in there, `temperature #136`); any redstone signal turns it
+  off and its fuel stays (`temperature #41`). A space it reaches that is no room (over 2000 blocks, or a hole in the
+  wall) -> Warmed II.
 - [ ] **CSW-05 Sewing Table:** sew goat fur onto an iron chestplate -> insulation tooltip; survives a netherite smithing
   upgrade.
 - [ ] **CSW-06 Wetness:** stand in rain in a plains biome, then in Mid Winter over a plains or forest where it
@@ -561,8 +560,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-39 Felsic:** full Felsic set -> no Fire Resistance; in a frozen peaks night the body never falls below
   chilly (`/elementstemp`); in the Nether it acts as epic armor (3 levels toward comfortable) and heat damage still
   hurts at burning. (`temperature #90`, `#59`)
-- [ ] **CSW-40 Hearth, Boiler, Icebox (each with a redstone block on a heating side, below the Icebox; D6):** stand by a fueled Hearth in the cold -> the clothing line moves toward
-  comfortable and the body follows; Icebox with one Smokestack on top in a desert -> cools (without one it only chills
+- [ ] **CSW-40 Hearth, Boiler, Icebox (they run by themselves; `temperature #41`):** stand by a fueled Hearth in the cold
+  -> the surroundings move toward comfortable and the body follows; Icebox with one Smokestack on top in a desert -> cools (without one it only chills
   its slots); no potion goes into the Hearth; clay and clay balls
   are no fuel; hover coal, blaze rod, snowball, blue ice -> "Fuel: Hearth 55 heat, Boiler 55" style line. (`temperature
   #18`)
@@ -669,9 +668,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   fur (also when killed by a mob or in a hopper trap); kill 20 adult hoglins with a sword -> 1 hoglin hide each and no
   leather (baby hoglins drop nothing); 20 adults with a knife -> about 1.5 hides each; JEI lists both hoglin hide -> leather ways (crafting 1 -> 2, knife
   cut 1 -> 4). (`temperature #40`)
-- [ ] **CSW-67 Warmth and Frigidness:** stand by a fueled Hearth in a cold biome with no armor -> Warmed II is on (no
-  Cold Sweat Warmth since row temperature #102) and the target is 2.5 levels (37.5) warmer, never past warm; an Icebox in
-  a desert -> Chilled II, 37.5 cooler, never past chilly; both with a redstone block on a heating side (D6). (`temperature #58`, `#41`, `#102`)
+- [ ] **CSW-67 Warmth and Frigidness:** stand by a fueled Hearth in a cold biome with no armor, in a space that is no room
+  (a missing wall block; in a room the room itself is heated, `temperature #136`) -> Warmed II is on and the target is 2.5 levels (37.5) warmer, never past warm; an Icebox in
+  a desert -> Chilled II, 37.5 cooler, never past chilly. (`temperature #58`, `#41`, `#102`)
 - [ ] **CSW-68 Drift speed:** with `/elementstemp` once a second, no armor in a cold river -> the body moves about 1.5x
   the dry speed; set on fire in a warm biome -> it reaches burning within seconds, in lava faster still; in powder snow it
   falls fast but slower than on fire; a full set of any armor slows it 40%, of leather or fur 60%. (`temperature #67`,

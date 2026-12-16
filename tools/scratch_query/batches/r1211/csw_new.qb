@@ -239,82 +239,8 @@ waitlog \[cdevreload\] elements: 30
 > forceload remove 18080 17000 18095 17015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-67 | Warmed II and Chilled II: a fueled, powered Hearth gives Warmed II, target 37.5 warmer; a powered Icebox in the heat gives Chilled II, 37.5 cooler
-@group A
-@commands X=17.5 (cold), noon: fueled Hearth room (as CSW-40: top placed before the bottom, no smokestack through the roof, a redstone block south of the Hearth: "Automatic Hearth" = false), bare bot c67 inside 75 s; effects and target_temperature; X=82.5 (hot): Icebox room fed snowballs, one smokestack on the Icebox (placed first), a redstone block under it, bare bot c67b inside 75 s
-@pass c67 effects carry `creativeatmosphere:warmed` II (Cold Sweat's Warmth becomes Warmed II on players since temperature #102), target about 55.0 (17.5 + 37.5, never past warm); c67b effects carry `creativeatmosphere:chilled` II (from Frigidness), target about 45.0 (82.5 - 37.5, never past chilly). LOOK: the two target values
-@fails ClothingRules.thermal (flat 2.5 levels, temperature #58), Cold Sweat 2.4.5 smart Hearth: Warmth only while the player's WORLD trait is under its FREEZING_POINT trait (HearthBlockEntity.getInsulationFor; the 2026-12-11 log lead of temperature #41): no Warmth = check those traits (read from ForgeCaps."cold_sweat:temperature" since the r1211w2b fix pass) and the Hearth block entity (fuel, insulation level); r1211w3b: traits right, HotFuel 990 never drained and lit=false = no air paths (hasSmokestack false from a bottom placed before its top, or the air piped out through a roof smokestack)
-@absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:icebox cold_sweat:smokestack
-@from CSW-67
-@reviewed 2026-12-14
-pace 0.5
-> forceload add 18144 17000 18159 17015
-> gamerule doDaylightCycle false
-> gamerule doWeatherCycle false
-> gamerule doMobSpawning false
-> weather clear
-> season set MID_SUMMER
-> time set noon
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 17.5, 17.5, 17.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
-> cdevreload elements
-waitlog \[cdevreload\] elements: 30
-> fill 18144 61 17000 18159 70 17015 minecraft:air
-> fill 18146 62 17002 18154 67 17010 minecraft:stone hollow
-# r1211w3b fix F: Cold Sweat 2.4.5's Hearth checks for its top (a smokestack piece) only on its first tick, so the
-# top goes in before the bottom (bottom-then-top left hasSmokestack false: no air paths, lit=false); a smokestack
-# chain is a pipe that lets the air out at its far end, so none runs through the roof (that put the air outside)
-> setblock 18150 64 17006 cold_sweat:hearth_top[facing=north]
-> setblock 18150 63 17006 cold_sweat:hearth_bottom[facing=north]
-> setblock 18151 63 17006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
-# 2026-12-14 (D6 safe default): "Automatic Hearth" / "Automatic Icebox" stay false: heating and cooling need a
-# redstone signal (Hearth: east or south of a north-facing one, east is the hopper; Icebox: any side or below)
-> setblock 18150 63 17007 minecraft:redstone_block
-> pbot spawn c67 18148.5 63 17004.5 minecraft:overworld survival
-> tag c67 add ce_temp_on
-sleep 4
-> clear c67
-> effect clear c67
-> cdevtest tickwarp 1500
-waitlog verb=tickwarp end=done ticks=1500 300
-> cdevtest player c67
-> data get entity c67 ForgeData."creativeatmosphere:world_temperature"
-> data get entity c67 ForgeData."creativeatmosphere:target_temperature"
-# diagnostics (r1211w2b: no Warmth): the bot's Cold Sweat traits (WORLD under FREEZING_POINT = smart Hearth heats) and the Hearth
-> data get entity c67 ForgeCaps."cold_sweat:temperature"
-> data get block 18150 63 17006
-> pbot remove c67
-> fill 18144 61 17000 18159 70 17015 minecraft:air
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 82.5, 82.5, 82.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
-> cdevreload elements
-waitlog \[cdevreload\] elements: 30
-> fill 18146 62 17002 18154 67 17010 minecraft:stone hollow
-# r1211w3b fix F: an Icebox spreads cold air only with a smokestack on top, read on its first tick: smokestack first
-> setblock 18150 64 17006 cold_sweat:smokestack
-> setblock 18150 63 17006 cold_sweat:icebox[facing=north]
-> setblock 18151 63 17006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
-> setblock 18150 62 17006 minecraft:redstone_block
-> pbot spawn c67b 18148.5 63 17004.5 minecraft:overworld survival
-> tag c67b add ce_temp_on
-sleep 4
-> clear c67b
-> effect clear c67b
-> cdevtest tickwarp 1500
-waitlog verb=tickwarp end=done ticks=1500 300
-> cdevtest player c67b
-> data get entity c67b ForgeData."creativeatmosphere:world_temperature"
-> data get entity c67b ForgeData."creativeatmosphere:target_temperature"
-> data get entity c67b ForgeCaps."cold_sweat:temperature"
-expect name=c67 effects=\S*creativeatmosphere:warmed:1:
-expect name=c67b effects=\S*creativeatmosphere:chilled:1:
-count (c67|c67b) has the following entity data: \d+(\.\d+)?d$ >= 4
-look CSW-67: c67 target about 55 (world about 17.5, never above 60); c67b target about 45 (world about 82.5, never below 25)
-> pbot remove c67b
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
-> cdevreload elements
-waitlog \[cdevreload\] elements: 30
-> fill 18144 61 17000 18159 70 17015 minecraft:air
-> forceload remove 18144 17000 18159 17015
-reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+# CSW-67 (Warmed II and Chilled II from a Hearth and an Icebox in a closed room) is gone: since rooms (temperature #136)
+# they move the room itself; see SQ-ATM-52 in r1216g/atm_c.qb and CSW-40 in r1206cs/csw.qb
 
 ## CSW-68 | Drift speed: bare x1.56, in water x2.34, on fire x9.38, in lava x28.13, in powder snow x4.69; full iron x0.60, leather x0.40 under a roof
 @group A

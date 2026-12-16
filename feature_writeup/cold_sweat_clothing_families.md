@@ -78,7 +78,7 @@ Rates are TBD unless a number is given. Members are last.
 | elytra | yes | none | none | none | tooltip says it has no temperature effect, like cardboard | vanilla elytra, AM tarantula hawk elytra, custom elytra |
 | insulation: sewn | no | pull | one kind per piece, set bonus by kind in section 3d, split 25% per piece | toward comfortable's middle, never past it | Cold Sweat sewing table opens the pack's menu (section 3c); second armor layer, applied after the outer armor; the items of a kind are the tag `creativeatmosphere:insulation/<kind>` | section 3d |
 | insulation: carried | no | TBD | TBD | TBD | Cold Sweat curio list is empty by default; Create backtanks and diving gear are armor-side | curios (Botania ice pendant today only freezes less), insulated minecart |
-| Warmed and Chilled (`temperature #102`, CS-137) | no | flat, capped | I 1 level (meal), II 2.5 levels (Hearth, Boiler, Icebox) | warm for Warmed, chilly for Chilled | applied after armor and insulation, with other effects and foods | meals, Hearth, Boiler, Icebox; Cold Sweat's Warmth and Frigidness are not used |
+| Warmed and Chilled (`temperature #102`, CS-137) | no | flat, capped | I 1 level (meal), II 2.5 levels (Boiler and pipes; a Hearth, Boiler or Icebox in a closed room moves the room itself instead, creative_atmosphere.md section 3) | warm for Warmed, chilly for Chilled | applied after armor and insulation, with other effects and foods | meals, Hearth, Boiler, Icebox; Cold Sweat's Warmth and Frigidness are not used |
 
 ## 3b. Sewing
 

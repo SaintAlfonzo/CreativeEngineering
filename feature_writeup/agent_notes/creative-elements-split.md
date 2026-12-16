@@ -6,6 +6,11 @@
 > `creative-split #1` (plan_cold_sweat.md section 5): surface/, melting/, itemphysic/, gravity/, shrapnel/,
 > mobs/FleetFootedFov, the Snow! Real Magic fold-in and their mixins. Temperature (Cold Sweat phases) is built here.
 
+**2026-12-16: Creative Elements and Creative Calendar merged into Creative Atmosphere** (`development/creativeAtmosphere`,
+mod id `creativeatmosphere`, row `creative-split #20`, plan_creative_atmosphere.md section 14). Read `creativeelements`
+below as `creativeatmosphere`: package, config file names (`config/creativeatmosphere-*.toml`), script folder and ids. The
+old config files carry over once at the first launch; old ids in saves are remapped by the swap lists.
+
 Written 2026-12-06 at the split. Row status lives in `todo.csv`; this note keeps where things went and the gotchas.
 
 **Where things are now**

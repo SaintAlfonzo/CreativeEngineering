@@ -163,6 +163,7 @@ look counts: layers 1 to 3 and 22 to 24 positive, floor layer 0, over stone 0 an
 pace 0.3
 > forceload add 53980 27980 54040 28040
 sleep 4
+> fill 53996 -61 27994 54018 -45 28006 minecraft:glass hollow
 > fill 54000 -60 28000 54000 -54 28000 minecraft:stone
 > setblock 54000 -53 28000 immersiveengineering:capacitor_creative
 > setblock 54000 -52 28000 immersiveengineering:connector_lv[facing=down]
@@ -183,7 +184,7 @@ expect verb=use main=empty off=empty state="immersiveengineering:connector_lv\[
 pace 1
 repeat 12
 sleep 12
-> execute as @e[tag=cwr,x=53999,y=-54,z=27999,dx=16,dy=3,dz=3] run data get entity @s Pos
+> execute as @e[tag=cwr] run data get entity @s Pos
 end
 > execute as @e[tag=cwr] run data get entity @s Health
 > execute as @e[tag=cwr] run data get entity @s ForgeData
