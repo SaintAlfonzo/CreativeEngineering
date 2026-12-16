@@ -26,7 +26,7 @@ public abstract class IcicleLandMixin {
 
 	@ModifyVariable(method = "m_142072_", at = @At("HEAD"), ordinal = 0, argsOnly = true, remap = false)
 	private float creativeatmosphere$always(float distance, Level level, BlockState state, BlockPos pos, Entity entity, float own) {
-		return IceLandings.distance(state, distance);
+		return IceLandings.distance(state, entity, distance);
 	}
 
 	@Inject(method = "m_142072_", at = @At("TAIL"), remap = false)

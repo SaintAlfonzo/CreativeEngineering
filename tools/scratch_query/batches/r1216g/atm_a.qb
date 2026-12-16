@@ -414,6 +414,37 @@ pace 0.5
 > fill 60460 63 30004 60464 68 30008 minecraft:snow[layers=8]
 > summon minecraft:husk 60452.5 75 30006.5 {Tags:["sna"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
 > summon minecraft:husk 60462.5 79 30006.5 {Tags:["snb"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
+# BF-FIX r1216g 2026-12-16: both climb back to the stand height within seconds, so their way down is sampled
+pace 0.1
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+> execute as @e[tag=sna] run data get entity @s Pos[1]
+> execute as @e[tag=snb] run data get entity @s Pos[1]
+pace 0.5
 sleep 4
 > say SNOWFALL six
 > data get entity @e[tag=sna,limit=1] Pos
@@ -421,7 +452,7 @@ sleep 4
 > say SNOWFALL ten
 > data get entity @e[tag=snb,limit=1] Pos
 > data get entity @e[tag=snb,limit=1] Health
-look both Health 20; six at about y 66 to 68, ten lower than six or at 66
+look both Health 20; the lowest y of ten is at or under the lowest of six, neither under 66
 > kill @e[tag=sna]
 > kill @e[tag=snb]
 
@@ -558,11 +589,11 @@ pace 0.5
 > fill 60722 62 30002 60724 62 30006 minecraft:mud
 > fill 60728 63 30002 60730 63 30006 immersive_weathering:oak_leaf_pile[layers=8]
 > cdevtest state 60729 63 30004
-> summon minecraft:husk {60705.5+6*i} 76 30004.5 {Tags:["fd0"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
-> summon minecraft:husk {60705.5+6*i} 76 30004.5 {Tags:["fd1"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
-> summon minecraft:husk {60705.5+6*i} 76 30004.5 {Tags:["fd2"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
-> summon minecraft:husk {60705.5+6*i} 76 30004.5 {Tags:["fd3"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
-> summon minecraft:husk {60705.5+6*i} 76 30004.5 {Tags:["fd4"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 60705.5 76 30004.5 {Tags:["fd0"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 60711.5 76 30004.5 {Tags:["fd1"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 60717.5 76 30004.5 {Tags:["fd2"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 60723.5 76 30004.5 {Tags:["fd3"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 60729.5 76 30004.5 {Tags:["fd4"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
 sleep 4
 > say FALL health
 > data get entity @e[tag=fd0,limit=1] Health

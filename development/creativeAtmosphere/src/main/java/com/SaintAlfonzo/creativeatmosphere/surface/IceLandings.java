@@ -70,8 +70,23 @@ public final class IceLandings {
 		return held != null && standingIcicle(held) ? held : s;
 	}
 
-	/** Fall distance an icicle's tip counts with: every landing hurts. */
-	public static float distance(BlockState state, float distance) {
+	/** Ticks in which the drop onto the rest of a broken icicle belongs to the landing that broke it. */
+	private static final int CHAIN = 40;
+	/** Server side: {game time, segments broken} of a creature's last landing. */
+	private static final java.util.Map<Entity, long[]> LAST = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+	/**
+	 * The creature only dropped onto what its last landing left of the icicle. Without this every break was a new
+	 * landing and a column broke to its foot (SQ-ATM-25, r1216g).
+	 */
+	private static boolean chained(Entity e, float distance) {
+		long[] last = e.level.isClientSide ? null : LAST.remove(e);
+		return last != null && e.level.getGameTime() - last[0] <= CHAIN && distance <= last[1] + LANDING;
+	}
+
+	/** Fall distance an icicle's tip counts with: every landing hurts, but for the drop onto the rest of it. */
+	public static float distance(BlockState state, Entity entity, float distance) {
+		if (tip(state) && distance >= LANDING && chained(entity, distance)) return 0;
 		return tip(state) && distance >= LANDING ? Math.max(distance, AT_LEAST) : distance;
 	}
 
@@ -85,11 +100,13 @@ public final class IceLandings {
 		if (level.isClientSide || !(entity instanceof LivingEntity) || distance < LANDING || !tip(state)) return;
 		Block block = state.getBlock();
 		BlockPos p = pos;
-		for (int n = breaks(distance); n > 0; n--, p = p.below()) {
+		int n = breaks(distance), broken = 0;
+		for (; broken < n; broken++, p = p.below()) {
 			BlockState s = raw(level, p);
-			if (s.getBlock() != block || !standingIcicle(s)) return;
+			if (s.getBlock() != block || !standingIcicle(s)) break;
 			shatter(level, p);
 		}
+		if (broken > 0) LAST.put(entity, new long[]{level.getGameTime(), broken});
 	}
 
 	/** An ice crystal: half of pointed dripstone's fall damage, then it breaks. */
@@ -117,6 +134,7 @@ public final class IceLandings {
 			if (!tip && !standingCrystal(held)) continue;
 			double top = tip ? TIP : CRYSTAL_TOP;
 			if (p.getY() + top - e.getY() < top / 2) return false;
+			if (tip && chained(e, distance)) return true;
 			float amount = (float) Math.ceil((distance - 0.5F) * (tip ? 2 : 1));
 			e.hurt(DamageSource.STALAGMITE, Math.max(1, amount));
 			if (tip) landed(e.level, held, p, e, distance);

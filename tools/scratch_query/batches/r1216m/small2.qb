@@ -160,6 +160,7 @@ look counts: layers 1 to 3 and 22 to 24 positive, floor layer 0, over stone 0 an
 @commands two poles 14 apart with a live LV copper wire, one steep wire; a chicken on the wire as control; eight crows for 2.5 minutes
 @pass at least one crow still at wire height (y -53 to -51) with the same position twice; every crow at full health; the chicken hurt or dead; a charged crow on the wire has ForgeData creativecompat:crow_charge above 0
 @fails mobs/CrowWires, mobs/CrowShocks, mixin/IeWirePushMixin
+# BF-FIX r1216g 2026-12-16: needs a server prepared with spawn-animals=true, else the crows are discarded at once
 pace 0.3
 > forceload add 53980 27980 54040 28040
 sleep 4
