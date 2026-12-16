@@ -17,7 +17,7 @@ import java.util.Set;
 
 /**
  * Cosmetic Curios items (#creativecompat:cosmetic_curios) in Cosmetic Armor Reworked's cosmetic slots and on armor stands,
- * never in the real armor slots (creative-compat-publish #55, gameplay/misc #14; owner, 2026-12-14). The place follows
+ * never in the real armor slots (creative-compat-publish #55, gameplay/misc #14). The place follows
  * the item's Curios types ({@link CosmeticFitRules}); client/CosmeticFitLayer draws it.
  */
 public final class CosmeticFit {

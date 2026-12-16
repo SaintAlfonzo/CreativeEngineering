@@ -85,6 +85,9 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("L2AttributeScreenMixin", List.of("l2library")),
 			// Feather on a Stick as a cat command (cats.CatFeather); the FishingHook ones check FeatherEntity
 			Map.entry("DiFeatherEntityMixin", DOMESTICATION),
+			// pet beds revive whole pets (pets.PetRevival)
+			Map.entry("DiPetDeathMixin", DOMESTICATION),
+			Map.entry("DiPetBedRevivalMixin", DOMESTICATION),
 			Map.entry("FishingHookFeatherPullMixin", DOMESTICATION),
 			// Cozy's Improved Cats (cats.CozyCats)
 			Map.entry("CozyMessageGenderMixin", COZY),
@@ -246,6 +249,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IECraftingTablePolymorphMixin", List.of("polymorph", "immersiveengineering")),
 			// Skips DI's three-mode click on Cozy cats only; nothing to do without both
 			Map.entry("CatCozyCommandMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			// No new Cat Collars: DI's pet beds revive cats
+			Map.entry("CozyNoNewCollarMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// Cozy's home goal calls cats.CatFeather, which uses DI's FeatherEntity (publish_readiness.md PR-CP-07)
 			Map.entry("CozyHomeGoalFeatherMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// WTHIT's item-tooltip mod name is dropped only when Mod Name Tooltip adds it (one line, ui/tooltips)

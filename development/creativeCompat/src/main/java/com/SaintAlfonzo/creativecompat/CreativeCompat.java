@@ -181,6 +181,8 @@ public class CreativeCompat {
 		// are mixins).
 		if (ModList.get().isLoaded("domesticationinnovation")) {
 			MinecraftForge.EVENT_BUS.register(CatFeather.class);
+			// pet beds bring pets back whole (feature_writeup/plan_pet_overhaul.md)
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetRevival.class);
 		}
 		if (ModList.get().isLoaded("cozys_improved_cats")) {
 			// after Cozy's own listener (normal priority) has added its ancient fish trades. Only with Creative Delight,

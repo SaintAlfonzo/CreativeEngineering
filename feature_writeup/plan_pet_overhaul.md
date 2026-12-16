@@ -73,6 +73,42 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | PET-44 | gift audit chat 2026-12-09 | Cat morning gifts: biome-dependent pool remembered from the bed's biome, nearest-water fish, Fish Bones, witch-cat brewing share, pruned candidate list; rulings G1 to G13 in [cat_gifts/audit.md](cat_gifts/audit.md) (`mob-and-block-tweaks #7`) | 2026-12-09 | chat and AskUserQuestion 2026-12-09 |
 | PET-45 | cat item notes | Notes only: cats seek out inedible ground items and drop them 5 to 10 blocks away (`mob-and-block-tweaks #9`); cats bat items around and target items on ledges (`mob-and-block-tweaks #10`) | 2026-12-09 | chat 2026-12-09 |
 | PET-46 | "belt item that increases charm slots"; "centralize all curios slot registering ... slot auditor" | Notes only: belt item (`mod-integration #135`); one Compat function registers every Curios slot, with an auditor (`mod-integration #136`) | 2026-12-08 | chat 2026-12-08 |
+| PET-47 | Cozy effects (C1): "Port as listed" | The list under "Cozy effects on the DI path" below is the port: worn and held items stay on the cat; the collar item, its second sound and the advancement trigger are dropped | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| PET-48 | Hotbar wording: "Use these lines" | The lines under "Hotbar lines" below, as lang entries | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| PET-49 | Lantern pool: "Cap of 50 per owner" | No expiry by time; at most 50 waiting pets per owner, the 51st permanently deletes that owner's oldest | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| PET-50 | Bed respawn: "Wait for the owner" | A pet returns to its bed only once the owner is online, alive and in the bed's dimension; until then it stays in the safety net | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| PET-51 | "di bed only, remove cozy cats bed" | Only DI pet beds protect a pet. The Cozy Cat Bed is removed and the DI bed takes over its home function (bed merge pulled in from `mod-integration #6`) | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| PET-52 | Mount beds: "Hay Bed with planks" | Large Pet Bed = 4 DI Pet Beds of one color in a square; Hay Bed = 3 hay bales over 3 planks | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| PET-53 | Scope: "Part A, then cats" | Steps 1 to 3c, then morning gifts and cat sleep, then mount beds and the hover card. Whiskers wait for the icon pick (D6); the whisker art is delivered (`todo/cat_whisker/cat_whisker_2.png`, owner, 2026-12-15). Not in this run: `mod-integration #133`, `#136`, `mob-and-block-tweaks #9`, `#10`, the rest of `mod-integration #6` | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| PET-54 | Live tests: "After each step" | Scratch servers and clients are allowed for this plan; each step's safety cases run and pass before the next step | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| PET-55 | "cats grace - add invisibility when not moving" | Cat's Grace also gives Invisibility while its holder is not moving (adds to PET-41). Build default, not ruled: starts after 1 s without moving, ends on the first movement; looking around does not count | 2026-12-15 | chat 2026-12-15 |
+
+## Cozy effects on the DI path (C1, PET-47)
+
+| Effect | DI path |
+|---|---|
+| Death counter +1 (`cozycats$acceptedNativeDeath`), fetch game canceled at death | kept, runs at death already |
+| Name, owner, class, gender, origin, variant, collar color, age, age lock, bond, XP, genetics, attributes, other mods' data | ported (`CollarRevival.restore`) |
+| Worn and held items stay on the cat | ported |
+| Full health; full hunger, hunger and healing timers reset (`withCare(100, 0, 0, 0)`) | ported |
+| Comes back sitting | ported |
+| Home link (`CatHomeService.reconcile`) | ported, home is the DI bed (PET-51) |
+| 30 soul particles, soul escape sound | ported, every pet (PET-30, PET-31) |
+| Revival ledger (dead, begin, add, finish) | ported, else the cat is inert |
+| Gold "has been revived!" line | replaced by the green line |
+| Cat Collar delivery for new deaths, second sound, advancement trigger | dropped |
+
+## Hotbar lines (PET-48)
+
+| Event | Color | Line |
+|---|---|---|
+| Death, has a bed | red | %s died and will return to its bed at dawn |
+| Death, never slept in a bed | red | %s died |
+| Bed revival | green | %s is back at its bed |
+| Lantern return | blue | %s found its way to a Wayward Lantern |
+| Lost | yellow | %s lost you! Return to them or find them at a Wayward Lantern |
+| Bed lost | yellow | %s lost its bed! Find them at a Wayward Lantern |
+| Potato release | yellow | %s is no longer bound to its bed |
 
 ## Current behavior (code read 2026-12-08, not run in game)
 
@@ -92,17 +128,17 @@ extensive testing will be needed for these respawn/lantern mechanics".
 
 | # | Check | Where it matters | How to settle |
 |---|---|---|---|
-| C1 | List every Cozy death and revival effect (what `NativeAcceptedDeathMixin` and the collar revival path do: counter, effects, particles, sound, equipment, ledger) and mark each as ported, dropped (collar item) or n/a | PET-2, step 1 | read Cozy's code first, write the list into this plan, owner confirms it (D1) |
-| C2 | Does Cozy's follow mode count as "following" for DI's lantern request | PET-8, PET-14, step 2 | code read, then a scratch row |
-| C3 | Does DI's leave-level event fire on logout, shutdown and dimension change, and can it be told from the owner walking away | PET-8, PET-9, step 2 | code read, then scratch rows for each |
-| C4 | Do cats chase DI's Feather on a Stick at all (whisker rule, mobs/tweaks #16) | not this plan; noted here as it shares DI code | code read |
+| C1 | List every Cozy death and revival effect (what `NativeAcceptedDeathMixin` and the collar revival path do: counter, effects, particles, sound, equipment, ledger) and mark each as ported, dropped (collar item) or n/a | PET-2, step 1 | settled 2026-12-15 (code read): list above, PET-47 |
+| C2 | Does Cozy's follow mode count as "following" for DI's lantern request | PET-8, PET-14, step 2 | code read 2026-12-15: no. Cozy never sets `DICommand`, so `shouldUnloadToLantern` is never true for a Cozy cat; its follow mode must be bridged. Scratch row still to run |
+| C3 | Does DI's leave-level event fire on logout, shutdown and dimension change, and can it be told from the owner walking away | PET-8, PET-9, step 2 | code read 2026-12-15: `onEntityLeaveWorld` checks only alive, tamed and following, not the removal reason; it must be told apart in step 2. Scratch rows still to run |
+| C4 | Do cats chase DI's Feather on a Stick at all (whisker rule, mobs/tweaks #16) | not this plan; noted here as it shares DI code | settled 2026-12-15 (code read): yes, Creative Compat makes cats chase it (`cats/`, cozy_cats.md section 10) |
 | C5 | DI saved data has no dimension or entity data per request: data model for the pool (id, type, owner, dimension, last position, full entity NBT, state dead/lost/waiting, time) and its migration | PET-9, PET-10, PET-21, PET-28 | design at the start of step 2 |
 
 ## Order (part A)
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 Bed revival with full data, collar off | `mod-integration #129` | agent | no | not run | none |
+| 1 Bed revival with full data, collar off | `mod-integration #129` | agent | partly: Cozy Cat Bed removal open | r1215p: 6 of 6 PASS | none |
 | 2 Lantern fallback and persistence | `mod-integration #130` | agent | no | not run | step 1 |
 | 3 Hotbar lines and chat | `mod-integration #131` | agent | no | not run | none |
 | 3b Worn lantern | `mod-integration #134` | agent | no | not run | none |
@@ -129,3 +165,11 @@ used while the same cat is in the DI queue.
 - 2026-12-08: PET-35 to PET-39 (held lantern, all tameables, mount beds, release, transforms).
 - 2026-12-09: open checks C1 to C5 written; owner decisions D1 to D5 listed in the decisions doc.
 - 2026-12-09: renamed from `plan_pet_respawn.md`; parts B to D (cats, charm slots, chat) merged in; PET-40 to PET-46 recorded from earlier chat.
+- 2026-12-15: D1 to D5 and D7 answered, PET-47 to PET-54 recorded; checks C1 and C4 settled, C2 and C3 read in code; build of step 1 started.
+- 2026-12-15: step 1 code written in Creative Compat (`pets/`, mixins `DiPetDeathMixin`, `DiPetBedRevivalMixin`, `CozyNoNewCollarMixin`); jar builds, not run in game. Whisker art delivered.
+- 2026-12-15: the whisker texture is `cat_whisker_2.png`, replacing `cat_whisker.png` (owner).
+- 2026-12-15: PET-55 added (Cat's Grace: Invisibility while not moving).
+- 2026-12-15: scratch run r1215p (batch `tools/scratch_query/batches/r1215p/pets1.qb`, superflat server): SQ-PET-01 wolf
+  twice, -02 cat (data compared by hand: pet id, class, variant, genetics, affinity and bed link kept, deaths 0 to 1),
+  -03 restart while waiting, -04 owner offline, -05 blocked bed, -06 cat without a bed: all PASS. Not covered: hunger reset
+  (the cat was already full), old Cat Collars, broken bed, unloaded bed chunk, other dimension, killed server, mounts.
