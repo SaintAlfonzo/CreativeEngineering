@@ -1,0 +1,55 @@
+{
+	"variants": {
+		"facing=north,part=0": {
+			"model": "creativecompat:block/large_pet_bed_pink"
+		},
+		"facing=north,part=1": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=north,part=2": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=north,part=3": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=east,part=0": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=east,part=1": {
+			"model": "creativecompat:block/large_pet_bed_pink",
+			"y": 90
+		},
+		"facing=east,part=2": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=east,part=3": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=south,part=0": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=south,part=1": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=south,part=2": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=south,part=3": {
+			"model": "creativecompat:block/large_pet_bed_pink",
+			"y": 180
+		},
+		"facing=west,part=0": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=west,part=1": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		},
+		"facing=west,part=2": {
+			"model": "creativecompat:block/large_pet_bed_pink",
+			"y": 270
+		},
+		"facing=west,part=3": {
+			"model": "creativecompat:block/large_pet_bed_part"
+		}
+	}
+}

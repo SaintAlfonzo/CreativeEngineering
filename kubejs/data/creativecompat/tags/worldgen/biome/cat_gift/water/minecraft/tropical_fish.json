@@ -1,0 +1,19 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:deep_lukewarm_ocean",
+  "minecraft:deep_warm_ocean",
+  "minecraft:lukewarm_ocean",
+  "minecraft:lush_caves",
+  "minecraft:mangrove_swamp",
+  "minecraft:warm_ocean",
+  {
+   "id": "terralith:cave/underground_jungle",
+   "required": false
+  },
+  {
+   "id": "terralith:warm_river",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:birch_forest",
+  "minecraft:dark_forest",
+  "minecraft:flower_forest",
+  "minecraft:forest",
+  "minecraft:grove",
+  "minecraft:old_growth_birch_forest",
+  "minecraft:old_growth_pine_taiga",
+  "minecraft:old_growth_spruce_taiga",
+  "minecraft:snowy_taiga",
+  "minecraft:taiga",
+  {
+   "id": "terralith:alpine_grove",
+   "required": false
+  },
+  {
+   "id": "terralith:alpine_highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:birch_taiga",
+   "required": false
+  },
+  {
+   "id": "terralith:blooming_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:bryce_canyon",
+   "required": false
+  },
+  {
+   "id": "terralith:cloud_forest",
+   "required": false
+  },
+  {
+   "id": "terralith:forested_highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:lavender_forest",
+   "required": false
+  },
+  {
+   "id": "terralith:lavender_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:lush_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:moonlight_grove",
+   "required": false
+  },
+  {
+   "id": "terralith:moonlight_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:sakura_grove",
+   "required": false
+  },
+  {
+   "id": "terralith:sakura_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:shield",
+   "required": false
+  },
+  {
+   "id": "terralith:shield_clearing",
+   "required": false
+  },
+  {
+   "id": "terralith:skylands_autumn",
+   "required": false
+  },
+  {
+   "id": "terralith:snowy_maple_forest",
+   "required": false
+  },
+  {
+   "id": "terralith:snowy_shield",
+   "required": false
+  },
+  {
+   "id": "terralith:temperate_highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:valley_clearing",
+   "required": false
+  },
+  {
+   "id": "terralith:wintry_forest",
+   "required": false
+  },
+  {
+   "id": "terralith:yellowstone",
+   "required": false
+  },
+  {
+   "id": "terralith:yosemite_lowlands",
+   "required": false
+  }
+ ]
+}

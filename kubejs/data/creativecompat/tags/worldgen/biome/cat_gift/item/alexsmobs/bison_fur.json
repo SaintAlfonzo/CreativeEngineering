@@ -1,0 +1,33 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:meadow",
+  "minecraft:plains",
+  "minecraft:snowy_plains",
+  "minecraft:sunflower_plains",
+  {
+   "id": "terralith:alpine_highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:cold_shrubland",
+   "required": false
+  },
+  {
+   "id": "terralith:highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:rocky_shrubland",
+   "required": false
+  },
+  {
+   "id": "terralith:steppe",
+   "required": false
+  },
+  {
+   "id": "terralith:valley_clearing",
+   "required": false
+  }
+ ]
+}

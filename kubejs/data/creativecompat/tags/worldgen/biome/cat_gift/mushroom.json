@@ -1,0 +1,18 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:mushroom_fields",
+  {
+   "id": "quark:glimmering_weald",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/fungal_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:mirage_isles",
+   "required": false
+  }
+ ]
+}

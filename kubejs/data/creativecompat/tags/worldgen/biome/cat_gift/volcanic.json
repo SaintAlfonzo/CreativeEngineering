@@ -1,0 +1,37 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "terralith:ashen_savanna",
+   "required": false
+  },
+  {
+   "id": "terralith:basalt_cliffs",
+   "required": false
+  },
+  {
+   "id": "terralith:caldera",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/mantle_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/thermal_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:volcanic_crater",
+   "required": false
+  },
+  {
+   "id": "terralith:volcanic_peaks",
+   "required": false
+  },
+  {
+   "id": "terralith:yellowstone",
+   "required": false
+  }
+ ]
+}

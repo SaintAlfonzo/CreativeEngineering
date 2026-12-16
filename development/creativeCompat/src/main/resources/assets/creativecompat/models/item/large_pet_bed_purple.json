@@ -1,0 +1,6 @@
+{
+	"parent": "creativecompat:block/large_pet_bed_item",
+	"textures": {
+		"bed": "domesticationinnovation:block/pet_bed_seat_purple"
+	}
+}

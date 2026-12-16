@@ -1,0 +1,16 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:mangrove_swamp",
+  "minecraft:river",
+  "minecraft:swamp",
+  {
+   "id": "terralith:ice_marsh",
+   "required": false
+  },
+  {
+   "id": "terralith:orchid_swamp",
+   "required": false
+  }
+ ]
+}
