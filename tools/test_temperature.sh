@@ -7,7 +7,7 @@
 # cauldrons, soul fire, kegs) and MobRulesTest the phase 6 ones (MobRules: mob ranges, kinds, spawn acclimation, the
 # mob table feature_writeup/cold_sweat/mob_temperature.csv) and FreezeRulesTest the phase 7 ones (FreezeRules: water freezing
 # and thawing edges, climates, frozen ocean patches, cost) and CueRulesTest the visible body cues (CueRules, row
-# temperature #96) with the shipped defaults. PrecipTable (the rain-or-snow sweep tools/gen_weather_table.py runs for
+# temperature #96) and RoomRulesTest roofs and rooms (RoomRules, row temperature #136) with the shipped defaults. PrecipTable (the rain-or-snow sweep tools/gen_weather_table.py runs for
 # feature_writeup/weather_by_biome.md, CS-210) must compile and give frozen snow all year, tropical never, the fixed
 # snowlines (temperate 320, cold 192, frozen -64, warm 448) and temperate snow in Mid Winter. Needs development/creativeAtmosphere/build/classes (./gradlew :creativeAtmosphere:compileJava --offline first).
 # No game, no Minecraft classes.
@@ -16,9 +16,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 CP="$ROOT/development/creativeAtmosphere/build/classes/java/main"
 D="$ROOT"/tools/temperature_test/com/SaintAlfonzo/creativeatmosphere/temperature
-javac -proc:none -nowarn -cp "$CP" -d "$T" "$D"/TempCurvesTest.java "$D"/EffectRulesTest.java "$D"/ClothingRulesTest.java "$D"/HeatRulesTest.java "$D"/MobRulesTest.java "$D"/FreezeRulesTest.java "$D"/CueRulesTest.java "$D"/PrecipTable.java
+javac -proc:none -nowarn -cp "$CP" -d "$T" "$D"/TempCurvesTest.java "$D"/EffectRulesTest.java "$D"/ClothingRulesTest.java "$D"/HeatRulesTest.java "$D"/MobRulesTest.java "$D"/FreezeRulesTest.java "$D"/CueRulesTest.java "$D"/RoomRulesTest.java "$D"/PrecipTable.java
 ok=0
-for t in TempCurvesTest EffectRulesTest ClothingRulesTest HeatRulesTest MobRulesTest FreezeRulesTest CueRulesTest; do
+for t in TempCurvesTest EffectRulesTest ClothingRulesTest HeatRulesTest MobRulesTest FreezeRulesTest CueRulesTest RoomRulesTest; do
 	java -cp "$T:$CP" com.SaintAlfonzo.creativeatmosphere.temperature.$t "$ROOT/feature_writeup/cold_sweat/mob_temperature.csv" > "$T/$t.txt" 2>&1 || true
 	echo "$t:"; grep -E '^(FAIL|ALL|[0-9]+ FAILED)|Exception|Error' "$T/$t.txt" || true
 	grep -q '^ALL [0-9]* OK' "$T/$t.txt" || ok=1

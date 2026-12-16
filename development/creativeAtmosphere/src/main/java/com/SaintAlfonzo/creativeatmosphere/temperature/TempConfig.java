@@ -432,6 +432,7 @@ public final class TempConfig {
 			mobs.drop();
 			freezing.drop();
 			WorldTemperature.onConfig();
+			Rooms.onConfig();
 			Precipitation.onConfig();
 		}
 	}

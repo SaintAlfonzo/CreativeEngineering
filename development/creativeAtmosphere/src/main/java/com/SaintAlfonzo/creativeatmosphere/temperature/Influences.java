@@ -18,7 +18,7 @@ public final class Influences {
 
 	/** The first is a value on the scale, the rest are steps; those before armor move the surroundings, the others the body. */
 	public enum Kind {
-		CLIMATE, UNDERGROUND, HEIGHT, WEATHER, TIME, FLUID, WET, SOURCES, WATERSKIN,
+		CLIMATE, UNDERGROUND, HEIGHT, WEATHER, TIME, ROOF, ROOM, FLUID, WET, SOURCES, WATERSKIN,
 		ARMOR, INSULATION, HEARTH, STICKY, FOOD, ACCLIMATION;
 
 		public boolean world() {
@@ -42,10 +42,12 @@ public final class Influences {
 	static void begin(Player player, WorldTemperature.Reading r) {
 		float[] v = new float[COUNT];
 		TempCurves.Breakdown b = r.breakdown;
-		v[(b.underground ? Kind.UNDERGROUND : Kind.CLIMATE).ordinal()] = (float) (b.total - b.height - b.weather - b.time);
+		v[(b.underground ? Kind.UNDERGROUND : Kind.CLIMATE).ordinal()] = (float) (b.total - b.height - b.weather - b.time - b.roof - b.heat);
 		v[Kind.HEIGHT.ordinal()] = (float) b.height;
 		v[Kind.WEATHER.ordinal()] = (float) b.weather;
 		v[Kind.TIME.ordinal()] = (float) b.time;
+		v[(r.room != null ? Kind.ROOM : Kind.ROOF).ordinal()] = (float) b.roof;
+		v[Kind.SOURCES.ordinal()] = (float) b.heat;
 		NOW.put(player.getUUID(), v);
 	}
 

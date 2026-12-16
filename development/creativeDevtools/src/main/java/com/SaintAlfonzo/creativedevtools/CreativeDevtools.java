@@ -79,6 +79,7 @@ public class CreativeDevtools {
 
 		// /cdevtest: the scratch-test probe verbs in Java, tick warp and random ticks (creative_devtools.md, /cdevtest)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.test.TestCommand::onRegisterCommands);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.plots.PlotCommand::onRegisterCommands);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.test.TestTicks::onServerTick);
 
 		List<String> missing = MEMBERS.stream().filter(id -> !ModList.get().isLoaded(id)).toList();

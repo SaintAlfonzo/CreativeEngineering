@@ -27,7 +27,7 @@ public final class Surroundings {
 	@Nullable public static volatile Held held;
 
 	public static double of(ServerPlayer player, BlockPos eyes, double world) {
-		return of(player, eyes, world, 0);
+		return of(player, eyes, world, 0, Double.NaN);
 	}
 
 	/**
@@ -36,12 +36,16 @@ public final class Surroundings {
 	 */
 	public static double rainShare(WorldTemperature.Reading r) {
 		TempCurves.Inputs in = r.inputs;
-		if (in == null || !in.sky || in.rain <= 0 || in.precip != TempCurves.Precip.RAIN) return 0;
+		if (in == null || r.room != null || !in.sky || in.rain <= 0 || in.precip != TempCurves.Precip.RAIN) return 0;
 		return r.breakdown.weather;
 	}
 
-	/** As {@link #of(ServerPlayer, BlockPos, double)}; {@code rain} is the rain line already in {@code world}. */
-	public static double of(ServerPlayer player, BlockPos eyes, double world, double rain) {
+	/**
+	 * As {@link #of(ServerPlayer, BlockPos, double)}; {@code rain} is the rain line already in {@code world}, {@code room}
+	 * the share of a room's heaters and coolers in it (NaN: not in a room). In a room block sources count by its air
+	 * instead of by distance, so the step below only keeps them for drying.
+	 */
+	public static double of(ServerPlayer player, BlockPos eyes, double world, double rain, double room) {
 		TempParams p = WorldTemperature.params();
 		HeatParams h = BlockHeat.heat();
 		Level level = player.level;
@@ -82,7 +86,7 @@ public final class Surroundings {
 		Influences.set(player, Influences.Kind.WET, s - before);
 		// 5: sources (water: those under it heat it through blocks)
 		double own = s;
-		s = ClothingRules.radiant(own, BlockHeat.forPlayer(player, water ? player.blockPosition() : eyes, own, water), worn, p);
+		s = ClothingRules.radiant(own, BlockHeat.forPlayer(player, water ? player.blockPosition() : eyes, own, water, !Double.isNaN(room) && !water), worn, p);
 		// drying reads only the sources with no wall in between (CS-68, row temperature #72)
 		double dry = ClothingRules.radiant(before, BlockHeat.dryingForPlayer(player, before), worn, p);
 		// magma beside, under or near the player, and heated floors (CA-2; rows temperature #120, #134, #146, #158)
@@ -91,7 +95,7 @@ public final class Surroundings {
 		s = ClothingRules.radiant(s, HeatRules.atLeast(s, magma.near()), worn, p);
 		dry = HeatRules.atLeast(dry, magma.near());
 		Wetness.second(player, dry, magma.dries(), p, h);
-		Influences.set(player, Influences.Kind.SOURCES, s - own);
+		Influences.set(player, Influences.Kind.SOURCES, s - own + (Double.isNaN(room) ? 0 : room));
 		double bare = s;
 		// held waterskins
 		Held hook = held;

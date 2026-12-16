@@ -101,6 +101,8 @@ public final class FoodTemp {
 		event.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
 		RegistryObject<MobEffect> r = warm ? warmed : chilled;
 		if (r == null || !r.isPresent()) return;
+		// in a room with the Hearth the room itself is warm (design_temperature_rooms.md D6); its fuel still burns for e
+		if (Rooms.heatedByMachine(e.level, new net.minecraft.core.BlockPos(e.getEyePosition()))) return;
 		e.addEffect(new MobEffectInstance(r.get(), Math.max(1, inst.getDuration()), HEARTH_AMPLIFIER, false, false, true));
 	}
 

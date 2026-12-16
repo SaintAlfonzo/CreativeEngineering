@@ -29,6 +29,7 @@ ServerEvents.recipes(e => {
 	// gear-tuning #9, plan_scratchpad_1214.md R7, R63). Golden food keeps taking either.
 	var gear = ['sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'knife', 'helmet', 'chestplate', 'leggings', 'boots']
 		.filter(p => global.has('farmersdelight') || p != 'knife').map(p => i['golden_' + p])
+	if (global.has('nethersdelight')) gear.push(i.golden_machete)
 	gear.forEach(id => goldOnly.push(id))
 	// Forge's own versions of these recipes already ask for the gold ingot tag, which rose gold is in
 	R.replaceInput({ output: gear }, i.any_ingot_gold, i.ingot_gold, e)

@@ -334,8 +334,8 @@ public final class BlockHeat {
 	 */
 	public static double at(Level level, BlockPos pos) {
 		if (!WorldTemperature.enabled()) return Double.NaN;
-		double base = WorldTemperature.at(level, pos);
-		return withSources(level, pos, base, false);
+		WorldTemperature.Reading r = WorldTemperature.felt(level, Rooms.beside(level, pos));
+		return r.room != null ? r.total() : withSources(level, pos, r.total(), false);
 	}
 
 	/** {@code base} at {@code pos} after the sources in reach (2.11 skips included). */
@@ -348,8 +348,11 @@ public final class BlockHeat {
 		return HeatRules.applySources(base, r.temps, r.weights, r.count, nether, end, p, h);
 	}
 
-	/** A player's sources, reused while the player stays in the same block for {@code cacheTicks}. */
-	static double forPlayer(net.minecraft.world.entity.player.Player player, BlockPos eyes, double base, boolean water) {
+	/**
+	 * A player's sources, reused while the player stays in the same block for {@code cacheTicks}. {@code room}: they are in
+	 * {@code base} already, the scan is only kept for {@link #dryingForPlayer}.
+	 */
+	static double forPlayer(net.minecraft.world.entity.player.Player player, BlockPos eyes, double base, boolean water, boolean room) {
 		HeatParams h = heat();
 		TempParams p = WorldTemperature.params();
 		Level level = player.level;
@@ -365,7 +368,7 @@ public final class BlockHeat {
 			c = new Cached(eyes.asLong(), water, now, level, r.temps, r.weights, r.open, r.count);
 			CACHE.put(player.getUUID(), c);
 		}
-		return HeatRules.applySources(base, c.temps, c.weights, c.count, nether, end, p, h);
+		return room ? base : HeatRules.applySources(base, c.temps, c.weights, c.count, nether, end, p, h);
 	}
 
 	/**

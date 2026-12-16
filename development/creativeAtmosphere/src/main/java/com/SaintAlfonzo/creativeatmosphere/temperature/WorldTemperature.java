@@ -97,6 +97,11 @@ public final class WorldTemperature {
 		return TempScale.levelOf(at(level, pos), params());
 	}
 
+	/** What a creature (or a keg) at {@code pos} feels of it: {@link #explain} with the roof or room there ({@link Rooms}). */
+	public static Reading felt(Level level, BlockPos pos) {
+		return Rooms.apply(level, pos, explain(level, pos, true));
+	}
+
 	/**
 	 * The steady temperature at {@code pos}: as {@link #at}, but read as if without sky access, so no weather and no time
 	 * of day (water freezing, 2.12: one edge that does not flip between day and night).
@@ -217,6 +222,33 @@ public final class WorldTemperature {
 		public double surfaceY = Double.NaN;
 		@Nullable public TempCurves.Inputs inputs;
 		public Breakdown breakdown = new Breakdown();
+		/** The room the reading was taken in ({@link Rooms#apply}), or null. */
+		@Nullable public Rooms.Region room;
+
+		Reading copy() {
+			Reading r = new Reading();
+			r.dimension = dimension;
+			r.biome = biome;
+			r.climateBiome = climateBiome;
+			r.climate = climate;
+			r.subSeason = subSeason;
+			r.surfaceY = surfaceY;
+			r.inputs = inputs;
+			r.room = room;
+			Breakdown b = r.breakdown;
+			b.base = breakdown.base;
+			b.height = breakdown.height;
+			b.weather = breakdown.weather;
+			b.time = breakdown.time;
+			b.total = breakdown.total;
+			b.roof = breakdown.roof;
+			b.heat = breakdown.heat;
+			b.raw = breakdown.raw;
+			b.underground = breakdown.underground;
+			b.line = breakdown.line;
+			b.source = breakdown.source;
+			return r;
+		}
 
 		public double total() {
 			return breakdown.total;

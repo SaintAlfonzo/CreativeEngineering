@@ -13,7 +13,9 @@ import net.minecraftforge.common.ForgeConfigSpec;
  */
 public final class HeatConfig {
 
-	private final ForgeConfigSpec.IntValue waterLevelsBelow, lavaBurningTicks, reach, maxSources, cacheTicks, stickyTicks, magmaReach, floorBlocks;
+	private final ForgeConfigSpec.IntValue waterLevelsBelow, lavaBurningTicks, reach, maxSources, cacheTicks, stickyTicks, magmaReach, floorBlocks, roomMaxAir;
+	private final ForgeConfigSpec.BooleanValue rooms;
+	private final ForgeConfigSpec.DoubleValue roofLevels, roomLevels, roomFullAir, roomStrong, roomExchange;
 	private final ForgeConfigSpec.DoubleValue waterMax, neutralSkin, pipeShare, share, wall, belowWater, soulTarget,
 			wetShare, rainMax, rainFirst, rainSeconds, wetShallow, wetWaist, waistDepth, drySecondsCold, drySecondsMid, drySecondsHot, netherDry, stickyJump, stickySpeed, stickyFluidDrag,
 			drinkPoints, heldShare, heldMax, kegSlow, kegFast, soulCoolPerSecond, fridgeWater, fridgeCoolPerUpdate;
@@ -121,6 +123,19 @@ public final class HeatConfig {
 		throwCooldowns = b.comment("Item cooldown in ticks after throwing (CS-198, like ender pearls): \"item id=ticks\".")
 				.defineListAllowEmpty(List.of("throwCooldowns"), () -> List.of("minecraft:snowball=5", "frostbittenbackport:ice_ball=10"),
 						o -> o instanceof String);
+		b.pop();
+
+		b.comment("Roofs and rooms (design_temperature_rooms.md), in the Overworld, for players, mobs and kegs. A room is a space",
+				"closed by solid faces, doors, trapdoors or glass (leaves do not close it). It keeps out weather, time of day,",
+				"depth and the daily fluctuation, and its heaters and coolers count by its air instead of by distance.",
+				"/elementstemp room shows the one you stand in.").push("rooms");
+		rooms = b.comment("false: no rooms and no pull under a roof.").define("enabled", d.rooms);
+		roomMaxAir = b.comment("A space with more blocks of air than this is no room.").defineInRange("maxAir", d.roomMaxAir, 1, 20000);
+		roofLevels = dbl(b, "roof", "Levels toward comfortable under a roof that is no room.", d.roofLevels, 0, 6);
+		roomLevels = dbl(b, "room", "Levels toward comfortable in a room.", d.roomLevels, 0, 6);
+		roomFullAir = dbl(b, "fullAir", "Blocks of air that one heater or cooler fills with its whole worth (its distance from comfortable); less in more.", d.roomFullAir, 1, 20000);
+		roomStrong = dbl(b, "strong", "A Hearth, Boiler or Icebox fills this many times as much.", d.roomStrong, 0, 100);
+		roomExchange = dbl(b, "exchange", "Share of the difference to outside that comes through the walls.", d.roomExchange, 0, 1);
 		b.pop();
 
 		b.comment("Wetness and drying (2.9).").push("wetness");
@@ -247,6 +262,13 @@ public final class HeatConfig {
 		p.waistDepth = waistDepth.get();
 		p.magmaReach = magmaReach.get();
 		p.floorBlocks = floorBlocks.get();
+		p.rooms = rooms.get();
+		p.roomMaxAir = roomMaxAir.get();
+		p.roofLevels = roofLevels.get();
+		p.roomLevels = roomLevels.get();
+		p.roomFullAir = roomFullAir.get();
+		p.roomStrong = roomStrong.get();
+		p.roomExchange = roomExchange.get();
 		p.drySecondsCold = drySecondsCold.get();
 		p.drySecondsMid = drySecondsMid.get();
 		p.drySecondsHot = drySecondsHot.get();

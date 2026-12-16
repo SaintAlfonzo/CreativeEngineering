@@ -44,6 +44,7 @@ public final class ColdSweatBridge {
 		MinecraftForge.EVENT_BUS.addListener(ColdSweatBridge::onDefaults);
 		MinecraftForge.EVENT_BUS.addListener(ColdSweatBridge::onPlayerTick);
 		MinecraftForge.EVENT_BUS.addListener(ColdSweatBridge::onInsulationTick);
+		com.SaintAlfonzo.creativeatmosphere.temperature.Rooms.machine = ColdSweatBridge::roomHeat;
 		MinecraftForge.EVENT_BUS.addListener(HearthFuelTooltip::onTooltip);
 		MinecraftForge.EVENT_BUS.addListener(Supercooled::onTooltip);
 		// smokestacks placed or broken after the first tick (CS-173, rows temperature #41, #58)
@@ -51,6 +52,22 @@ public final class ColdSweatBridge {
 		MinecraftForge.EVENT_BUS.addListener(NoChameleon::onJoin);
 		WaterskinBridge.register();
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, ColdSweatBridge::onModifierAdd);
+	}
+
+	private static final double[] IDLE = {};
+
+	/**
+	 * A Hearth, Boiler or Icebox as a heater of its room (row temperature #136, D6): with hot fuel where it is under
+	 * comfortable outside, with cold fuel above it, off on a redstone signal; the worth and the limits of the effect it
+	 * gives elsewhere (Warmth to warm's hot edge, Frigidness to chilly's cold edge).
+	 */
+	private static double[] roomHeat(net.minecraft.world.level.block.entity.BlockEntity be, double outside, TempParams p) {
+		if (!(be instanceof com.momosoftworks.coldsweat.common.blockentity.HearthBlockEntity hearth)) return null;
+		if (be.getLevel() == null || be.getLevel().hasNeighborSignal(be.getBlockPos())) return IDLE;
+		double worth = p.thermalLevels * p.levelPoints;
+		if (outside < p.edges[2] && hearth.getHotFuel() > 0) return new double[] {worth, p.edges[4] - 0.01};
+		if (outside > p.edges[3] && hearth.getColdFuel() > 0) return new double[] {-worth, p.edges[1]};
+		return IDLE;
 	}
 
 	/**

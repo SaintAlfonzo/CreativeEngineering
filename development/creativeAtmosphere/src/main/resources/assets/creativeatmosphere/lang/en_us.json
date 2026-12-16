@@ -150,6 +150,8 @@
   "creativeatmosphere.temperature.influence.height": "height",
   "creativeatmosphere.temperature.influence.weather": "weather",
   "creativeatmosphere.temperature.influence.time": "time of day",
+  "creativeatmosphere.temperature.influence.roof": "a roof overhead",
+  "creativeatmosphere.temperature.influence.room": "a closed room",
   "creativeatmosphere.temperature.influence.fluid": "the fluid you are in",
   "creativeatmosphere.temperature.influence.wet": "wetness",
   "creativeatmosphere.temperature.influence.sources": "heat or cold nearby",

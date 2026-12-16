@@ -301,7 +301,7 @@ public final class TempCurves {
 				b += (next - b) * Math.max(0, Math.min(1, nightShare(in.dayTime, p)));
 			}
 		}
-		if (!p.dayFluctuation || p.fluctuationShare <= 0) return b;
+		if (in.steady || !p.dayFluctuation || p.fluctuationShare <= 0) return b;
 		double prev = b, next = b;
 		if (vals != null) {
 			prev = pick(vals, idx - 1);
@@ -495,6 +495,8 @@ public final class TempCurves {
 		public double subPos = Double.NaN;
 		/** Days in one sub-season (for the gradient width, the once-a-day step and the night lead). */
 		public double subDays = 0;
+		/** Indoors: no fluctuation from half day to half day (design_temperature_rooms.md D3). */
+		public boolean steady;
 
 		public Inputs copy() {
 			Inputs c = new Inputs();
@@ -511,6 +513,7 @@ public final class TempCurves {
 			c.cave = cave;
 			c.subPos = subPos;
 			c.subDays = subDays;
+			c.steady = steady;
 			return c;
 		}
 	}
@@ -518,6 +521,8 @@ public final class TempCurves {
 	/** Each factor's share, for the /elementstemp readout and the harness. */
 	public static final class Breakdown {
 		public double base, height, weather, time, total;
+		/** The pull of a roof or a room toward comfortable, and what the room's heaters and coolers add ({@link Rooms}). */
+		public double roof, heat;
 		/** The total before the scale clamp (NaN where none was computed: Nether, End); animals subtract time and height from it (CSW-54). */
 		public double raw = Double.NaN;
 		public boolean underground;
@@ -530,6 +535,20 @@ public final class TempCurves {
 			return String.format(java.util.Locale.ROOT, "%s total=%.2f base=%.2f height=%.2f weather=%.2f time=%.2f line=%.1f",
 					source, total, base, height, weather, time, line);
 		}
+	}
+
+	/**
+	 * What lies outside a room's walls (design_temperature_rooms.md D3): no weather, time of day, daily fluctuation and
+	 * depth; underground the value of the surface above.
+	 */
+	public static Inputs indoors(Inputs in, TempParams p) {
+		Inputs c = in.copy();
+		c.sky = false;
+		c.steady = true;
+		c.cave = Double.NaN;
+		double line = undergroundLine(in.surfaceY, p);
+		if (c.y < line) c.y = Double.isNaN(in.surfaceY) ? line : Math.max(line, in.surfaceY);
+		return c;
 	}
 
 	/** The overworld temperature (2.2 factors 2 and 3). */

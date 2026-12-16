@@ -89,6 +89,17 @@ public final class HeatParams {
 	/** A floor over magma with at most this many blocks between still heats (0 hot, 1 warm, 2 comfortable). */
 	public int floorBlocks = 2;
 
+	// ── rooms (design_temperature_rooms.md, row temperature #136) ──
+	public boolean rooms = true;
+	/** A space of more blocks of air than this is no room. */
+	public int roomMaxAir = 2000;
+	/** Levels toward comfortable under a roof, and in a room. */
+	public double roofLevels = 0.5, roomLevels = 1.25;
+	/** Blocks of air one heater or cooler fills with its whole worth; a Hearth, Boiler or Icebox roomStrong times as many. */
+	public double roomFullAir = 200, roomStrong = 5;
+	/** Share of the difference to outside that the walls let through. */
+	public double roomExchange = 0.1;
+
 	// ── kegs (2.11) ─────────────────────────────────────────────────────
 	/** Fermenting speed at the cold and warm edge of the keg's step. */
 	public double kegSlow = 0.75, kegFast = 1.25;
