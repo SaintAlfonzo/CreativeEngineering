@@ -684,8 +684,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass 6 Immersive Portals blocks and a portal entity for 1 durability; 10 crying obsidian for every ordinary fire
 @fails `PortalFailureHandler`, `IPNetherPortalBridge` or the Dark Fire block
 @jars creativemagic
-@reviewed 2026-12-04
+@reviewed 2026-12-16
 @from NP-01 NP-02 NP-03 NP-04
+# 2026-12-16: the frame turns half a second after the click (tnt-and-portal #43), later on a busy server: 4 s waits
 pace 0.3
 > gamerule naturalRegeneration false
 > gamerule doMobSpawning false
@@ -719,21 +720,21 @@ expect creativemagic:flint_and_terrasteel\S*Damage:1
 # NP-01 flint and steel
 > tp npa 5011.5 -60 5720.5
 > cdevtest use 5011 -60 5718 as=npa held=minecraft:flint_and_steel face=up
-sleep 1
+sleep 4
 > cdevtest count 5010 -60 5718 5013 -56 5718 minecraft:crying_obsidian
 > execute if block 5010 -58 5718 minecraft:crying_obsidian run say W2NP flint_ruins
 expect \] W2NP flint_ruins\s*$
 # NP-04 the other axis, flint and steel
 > tp npa 5028.5 -60 5717.5
 > cdevtest use 5026 -60 5717 as=npa held=minecraft:flint_and_steel face=up
-sleep 1
+sleep 4
 > cdevtest count 5026 -60 5716 5026 -56 5719 minecraft:crying_obsidian
 > execute if block 5026 -58 5716 minecraft:crying_obsidian run say W2NP flint_z_ruins
 expect \] W2NP flint_z_ruins\s*$
 # NP-02 a fire charge by hand
 > tp npa 5011.5 -60 5730.5
 > cdevtest use 5011 -60 5728 as=npa held=minecraft:fire_charge face=up
-sleep 1
+sleep 4
 > cdevtest count 5010 -60 5728 5013 -56 5728 minecraft:crying_obsidian
 > execute if block 5010 -58 5728 minecraft:crying_obsidian run say W2NP charge_ruins
 expect \] W2NP charge_ruins\s*$
