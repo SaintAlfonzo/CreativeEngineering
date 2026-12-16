@@ -1,0 +1,35 @@
+{
+  "creativeatmosphere:run_speed": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativeatmosphere.surface.WthitRunSpeed"
+    },
+    "side": "client",
+    "required": [
+      "blockrunner"
+    ]
+  },
+  "creativeatmosphere:snowy_name": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativeatmosphere.compat.WthitSnowy"
+    },
+    "side": "client",
+    "required": [
+      "snowrealmagic"
+    ]
+  },
+  "creativeatmosphere:block_heat": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativeatmosphere.temperature.WthitBlockHeat"
+    },
+    "side": "client"
+  },
+  "creativeatmosphere:crop_seasons": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativeatmosphere.compat.WthitCropSeasons"
+    },
+    "side": "client",
+    "required": [
+      "sereneseasons"
+    ]
+  }
+}

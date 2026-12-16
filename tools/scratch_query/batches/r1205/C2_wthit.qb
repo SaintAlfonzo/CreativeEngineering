@@ -9,14 +9,14 @@
 @@feature wthit_lines
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativecompat creativedelight creativecalendar creativebrewing creativeengineering
+@@jars creativecompat creativedelight creativeatmosphere creativebrewing creativeengineering
 @@sources feature_writeup/wthit_lines.md
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/WthitRunSpeed.java development/creativeCompat/src/main/resources/waila_plugins.json development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/WthitRunSpeed.java development/creativeCompat/src/main/resources/waila_plugins.json development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@table
 
 ## CQ-WL-01 | WTHIT plugins load and the plugin list reads their names (WL-01, WL-02)
 @group client
-@commands boot log: WTHIT plugin init lines for the 15 `creativecompat:` plugins, `creativedelight:crop_growth`, `creativecalendar:crop_seasons`, `creativeengineering:electrified`, `brewinandchewin:keg`; open WTHIT's config (key `key.waila.config`), then Plugin Toggles and Plugin Settings; shots
+@commands boot log: WTHIT plugin init lines for the 15 `creativecompat:` plugins, `creativedelight:crop_growth`, `creativeatmosphere:crop_seasons`, `creativeengineering:electrified`, `brewinandchewin:keg`; open WTHIT's config (key `key.waila.config`), then Plugin Toggles and Plugin Settings; shots
 @pass no WTHIT plugin error line naming a pack plugin; each plugin's `Initializing plugin` line; LOOK: the lists show Run Speed, Block Model Icons, Coaster Drinks, Jar Contents, Hive Bees and Honey, "Servings, Slices, Eggs and Levels", Campfire Burn and Rain, Sheetmetal Tank Contents, ME Kitchen Station, Pot and Kettle Leftovers, Sheared Grass and Vines, Silk Touch Required, Barriers for Operators, Flower Pot Contents, Crop Growth, Crop Seasons, Keg Fermentation; no raw `config.waila.plugin_` key
 @fails a missing init line: `waila_plugins.json` of that jar (entrypoint class renamed, `required` mod id wrong); a raw key: `config.waila.plugin_<id>` missing from that jar's en_us.json
 @from WL-01 WL-02
@@ -26,9 +26,9 @@ bootexpect Initializing plugin creativecompat:state_lines
 bootexpect Initializing plugin creativecompat:operator_blocks
 bootexpect Initializing plugin brewinandchewin:keg
 bootexpect Initializing plugin creativedelight:crop_growth
-bootexpect Initializing plugin creativecalendar:crop_seasons
-bootreject (?i)\[WTHIT\].*(error|exception|failed).*(creativecompat|creativedelight|creativecalendar|creativeengineering|brewinandchewin|vinery):
-shell grep -oE "Initializing plugin (creativecompat|creativedelight|creativecalendar|creativeengineering|brewinandchewin|vinery):[a-z_]+" logs/latest.log | sort -u
+bootexpect Initializing plugin creativeatmosphere:crop_seasons
+bootreject (?i)\[WTHIT\].*(error|exception|failed).*(creativecompat|creativedelight|creativeatmosphere|creativeengineering|brewinandchewin|vinery):
+shell grep -oE "Initializing plugin (creativecompat|creativedelight|creativeatmosphere|creativeengineering|brewinandchewin|vinery):[a-z_]+" logs/latest.log | sort -u
 do {"macro": "clean_shot"}
 do {"press": "key.waila.config"}
 do {"wait": 10}

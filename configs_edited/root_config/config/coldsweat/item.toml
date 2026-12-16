@@ -14,7 +14,7 @@
 	Hearth = [["#minecraft:planks", 10], ["#minecraft:coals", 55], ["#minecraft:logs_that_burn", 40], ["minecraft:dried_kelp_block", 40], ["minecraft:coal_block", 500], ["minecraft:magma_block", 333], ["minecraft:lava_bucket", 1000], ["minecraft:blaze_rod", 80], ["minecraft:blaze_powder", 40], ["minecraft:fire_charge", 50], ["minecraft:magma_cream", 40], ["immersiveengineering:coal_coke", 110], ["immersiveengineering:coke", 1000], ["create:blaze_cake", 200], ["minecraft:snowball", -10], ["minecraft:snow", -10], ["minecraft:snow_block", -90], ["minecraft:powder_snow_bucket", -100], ["minecraft:ice", -250], ["minecraft:packed_ice", -1000], ["minecraft:blue_ice", -2500], ["immersive_weathering:icicle", -30]]
 
 # Insulation (temperature #55, CS-114): sewing is the pack's insulation kinds ([temperature.clothing] insulationKinds in
-# creativeelements-common.toml; the sewing table opens the pack's menu), so Cold Sweat's insulators and the built-in
+# creativeatmosphere-common.toml; the sewing table opens the pack's menu), so Cold Sweat's insulators and the built-in
 # points of its insulating armor are empty. Its insulating curios still count.
 [Insulation]
 	"Insulation Ingredients" = []

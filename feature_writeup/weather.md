@@ -9,7 +9,7 @@ the decisions and the tests.
 | Part | Status |
 |---|---|
 | Season types (arid, frozen, dry, tropical, temperate, adaptive) | BUILT 2026-10-08, dry + temperate + oceans 2026-10-09, in Creative Common 1.0.5 (in `mods/`, md5 68509043), DEPLOYED with pack 1.0.6 (2026-10-14). Server side checked on scratch servers (sections 6.2, 6.3); client side (rendering, tint, HUD) not run yet |
-| Biome lists | `kubejs/generation_scripts/worldgen/season_types.json` -> tags `creativeengineering:seasons/<type>` (`kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js`, Creative Calendar) |
+| Biome lists | `kubejs/generation_scripts/worldgen/season_types.json` -> tags `creativeengineering:seasons/<type>` (`kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js`, Creative Atmosphere) |
 | Arid | 15 sand/terracotta biomes: no rain all year, no seasonal temperature or tint, summer crops all year. HUD: "Arid", day N of the year |
 | Frozen | 24 cold land biomes plus frozen and deep frozen ocean: snow all year (held at 0.1 or colder), no melting, no seasonal tint, winter crops only. HUD: "Frozen", day N of the year |
 | Dry | 11 savannas, shrublands and hot grasslands (arid_highlands, savanna_badlands): Serene Seasons' wet/dry cycle, rain in Mid Wet only (Late Winter + Early Spring), as the mod does for a savanna |
@@ -19,16 +19,16 @@ the decisions and the tests.
 | Permanent seasons (3.4) | BUILT 2026-10-11, same jar. The four Terralith skylands: one season all year. Winter = frozen shown as "Winter"; summer never snows; spring/autumn split the year Early 1/4, Mid 1/2, Late 1/4 on the HUD and snow only in their Early Spring / Late Autumn (the world's winter) |
 | Adaptive | 7 rivers/beaches: each column takes the nearest land biome's type and temperature |
 | Untagged | Serene Seasons' own rules (tropical when on its list or warmer than 0.8, temperate otherwise; blacklisted = vanilla). Tagged biomes ignore the blacklist |
-| Rain or snow (3.4) | Creative Elements' `Precipitation` ([plan_cold_sweat.md](plan_cold_sweat.md) 11.16 to 11.19, `temperature #117`, CS-197, CS-206 to CS-210, CS-214): one bool from the biome's season value and the time of day, fixed height snowlines, pits, cave values, blizzards only in winter where snow is seasonal. Creative Calendar keeps the season types and the season rain rule only |
+| Rain or snow (3.4) | Creative Atmosphere's `Precipitation` ([plan_cold_sweat.md](plan_cold_sweat.md) 11.16 to 11.19, `temperature #117`, CS-197, CS-206 to CS-210, CS-214): one bool from the biome's season value and the time of day, fixed height snowlines, pits, cave values, blizzards only in winter where snow is seasonal. Creative Atmosphere keeps the season types and the season rain rule only |
 | Rain and cloud height (3.4) | 2026-10-11: Pretty Rain `cloudHeight` 191 -> 350 (`config/prettyrain.json5`); Rubidium Extra `cloud_height` 192 -> 350 (`config/sodium-extra-options.json`, vanilla clouds, which are off; Distant Horizons' clouds follow the same value via `DhCloudHeightMixin`). Both client, backed up in `configs_edited/root_config/` |
 
-**Files to open first:** `development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/SeasonTypes.java`
-(everything shared, with the design comment), then the mixins `Season*Mixin.java` in `mixin/` (Creative Calendar since
+**Files to open first:** `development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/SeasonTypes.java`
+(everything shared, with the design comment), then the mixins `Season*Mixin.java` in `mixin/` (Creative Atmosphere since
 2026-11-01, [creative_calendar.md](creative_calendar.md); before that Creative Common).
 
-**Knobs:** `season_types.json` (which biome is which, `/reload`); `config/creativecalendar-common.toml`
+**Knobs:** `season_types.json` (which biome is which, `/reload`); `config/creativeatmosphere-common.toml`
 `[seasons]`: `enabled` (false = Serene Seasons alone), `adaptiveRadius` (how far rivers/beaches look for land, default 64);
-rain or snow: `config/creativeelements-common.toml` `[temperature.precipitation]` (snowlines, pit floors) and `[temperature.season]` (gradient, fluctuation); the server's values are synced to clients on join;
+rain or snow: `config/creativeatmosphere-common.toml` `[temperature.precipitation]` (snowlines, pit floors) and `[temperature.season]` (gradient, fluctuation); the server's values are synced to clients on join;
 `config/prettyrain.json5` `cloudHeight` (highest y
 rain particles spawn at, 350); `config/sodium-extra-options.json` `cloud_height` (vanilla cloud layer, 350).
 
@@ -188,13 +188,13 @@ beaches off the gradient onto their land.
 | adaptive | the land's | the land's | unchanged (per biome, see 4) | the land's | the land's season |
 | fungal (`seasons #4`, 2026-12-11) | none, all year: no rain, thunder or snow | base, no seasonal offset | none; the sky tinted toward mycelium purple | crop seasons' fungal column (crops.md 2.12.1) | mushroom icon, Autumn's color, name "Fungal", day N of the year |
 
-Fungal (tag `creativecalendar:seasons/fungal`, season_types.json `fungal`: Mushroom Fields and Terralith Mirage
-Isles, DF38) is kept apart from `SeasonTypes.Type`: other jars switch over the type (Creative Elements' climate reads it), so to them a fungal biome
+Fungal (tag `creativeatmosphere:seasons/fungal`, season_types.json `fungal`: Mushroom Fields and Terralith Mirage
+Isles, DF38) is kept apart from `SeasonTypes.Type`: other jars switch over the type (Creative Atmosphere's climate reads it), so to them a fungal biome
 stays untagged. It is listed like a tagged biome, so Serene Seasons' blacklist (which names the Mushroom Fields) no
 longer turns its seasons off; `SeasonHooksTypesMixin` then answers "no rain" as for arid. The sky:
 `FungalSkyColorMixin` (client) moves the biome's sky color `fungalSkyTint` (0.5) of the way to `fungalSkyColor`
-(0x6F6265, the average of vanilla's mycelium top), Calendar config `[seasons]`. The HUD icon is Creative Calendar's
-font `creativecalendar:season_icons` (U+EA07 -> `textures/season/fungal.png`, the owner's pick: Farmer's Delight red
+(0x6F6265, the average of vanilla's mycelium top), Calendar config `[seasons]`. The HUD icon is Creative Atmosphere's
+font `creativeatmosphere:season_icons` (U+EA07 -> `textures/season/fungal.png`, the owner's pick: Farmer's Delight red
 mushroom colony stage 3 fitted to 9x9), swapped in by `SeasonHudCurrentSeasonMixin`; the calendar tooltip says
 "Here: Fungal".
 
@@ -225,7 +225,7 @@ the call just before (`MutableBlockPos.set` in renderSnowAndRain, `getHeightmapP
 | Mixin | Side | Target | Does |
 |---|---|---|---|
 | `SeasonBiomeConfigMixin` | both | `BiomeConfig.usesTropicalSeasons`, `enablesSeasonalEffects` | tagged types answer first (dry/tropical yes); any tagged biome has seasons despite the blacklist |
-| `SeasonHooksTypesMixin` | both | `SeasonHooks` | (no snow line and no snow seasons here: Creative Elements' `SereneSeasonsPrecipitationMixin` decides rain or snow at RETURN of `getBiomeTemperature(Level, ...)`, 3.4); oceans freeze only when frozen-tagged (`shouldFreezeWarmEnoughToRainHook`); adaptive temperature and gameplay rain; arid never rains; dry rains in Mid Wet only; arid/frozen no offset; frozen cap; temperate offset above 0.8 (redirect of `getBaseTemperature`, SRG `m_47554_`) |
+| `SeasonHooksTypesMixin` | both | `SeasonHooks` | (no snow line and no snow seasons here: Creative Atmosphere's `SereneSeasonsPrecipitationMixin` decides rain or snow at RETURN of `getBiomeTemperature(Level, ...)`, 3.4); oceans freeze only when frozen-tagged (`shouldFreezeWarmEnoughToRainHook`); adaptive temperature and gameplay rain; arid never rains; dry rains in Mid Wet only; arid/frozen no offset; frozen cap; temperate offset above 0.8 (redirect of `getBaseTemperature`, SRG `m_47554_`) |
 | `SeasonFertilityMixin` | both | `ModFertility.isCropFertile` | adaptive biome; arid tropical rule; frozen and permanent winter winter-only; permanent seasons count as their season (`ISeasonState.getSeason` redirect) |
 | `SeasonHooksClientMixin` | client | `SeasonHooks.getLevelRendererPrecipitation` | adaptive column for the renderer |
 | `SeasonRainColumnMixin` | client | `LevelRenderer` renderSnowAndRain / tickRain | records the column (SRG names, no refmap) |
@@ -237,14 +237,14 @@ the call just before (`MutableBlockPos.set` in renderSnowAndRain, `getHeightmapP
 
 ### 3.4 Rain or snow, cold, permanent seasons, rain and cloud height
 
-**Rain or snow** is decided by Creative Elements (`temperature/Precipitation`, `SereneSeasonsPrecipitationMixin` at
+**Rain or snow** is decided by Creative Atmosphere (`temperature/Precipitation`, `SereneSeasonsPrecipitationMixin` at
 RETURN of Serene Seasons' `getBiomeTemperature(Level, ...)`, after Calendar's river and beach swap), which clamps the
 column to 0.1 (snow) or 0.15 (rain), so the renderer, Pretty Rain, Cool Rain, gameplay rain, snow layers, ice and
-melting all follow it. Creative Calendar holds no snow line, y80 rule, per-biome snow seasons or height snow hook; it
+melting all follow it. Creative Atmosphere holds no snow line, y80 rule, per-biome snow seasons or height snow hook; it
 keeps the season types, the season rain rule (arid never, dry in Mid Wet only, tropical but Mid Dry) and the Serene
 Seasons melt mixins. The two jars install as a pair (an Elements jar older than this Calendar crashes at load).
 Rule and rulings: [plan_cold_sweat.md](plan_cold_sweat.md) 11.16 to 11.19; config
-`config/creativeelements-common.toml` `[temperature.precipitation]`, `[temperature.season]`.
+`config/creativeatmosphere-common.toml` `[temperature.precipitation]`, `[temperature.season]`.
 
 - **One bool.** The biome's season value (the temperature curve of its season type, [cold_sweat.md](cold_sweat.md)) with
   a 3-day gradient each side of a season change (once a day, nights a day ahead) and a day and night fluctuation of at
@@ -273,7 +273,7 @@ Rule and rulings: [plan_cold_sweat.md](plan_cold_sweat.md) 11.16 to 11.19; confi
   type's value; no rain-based ice forms except on frozen-typed oceans.
 
 **Cold** (`season_types.json` `cold`, tag `creativeengineering:seasons/cold`, 22 biomes chosen by the user): Serene
-Seasons' temperate seasons (offset, tint, crops, HUD); its season value in Creative Elements' curve is cold from Late Autumn to Early Spring (snow) and warmer the rest of the year. Every listed biome is 0.5 or colder, so the
+Seasons' temperate seasons (offset, tint, crops, HUD); its season value in Creative Atmosphere's curve is cold from Late Autumn to Early Spring (snow) and warmer the rest of the year. Every listed biome is 0.5 or colder, so the
 cap changes nothing in practice; the floor is what stops taiga (Mid Spring/Autumn) and windswept/birch taiga/yellowstone
 (all of spring and autumn) snowing early. cold_ocean and deep_cold_ocean moved here from temperate; like temperate
 oceans they get snow but never ice over (`vanillaIce`). windswept_savanna stays dry.
@@ -481,8 +481,8 @@ climbs back over 0.15.
 - [seasontags.js](../kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js): json -> biome tags via `global.tags` (ships in the Calendar jar)
 - [SeasonTypes.java](../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/SeasonTypes.java)
 - Mixins: [mixin/](../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/) `Season*Mixin.java`, `PrettyRainSeasonMixin.java`
-- `[seasons]` in `creativecalendar-common.toml`: [CalendarConfig.java](../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java)
-- Lang: `development/creativeCalendar/src/main/resources/assets/creativeengineering/lang/en_us.json` (keys unchanged)
+- `[seasons]` in `creativeatmosphere-common.toml`: [CalendarConfig.java](../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java)
+- Lang: `development/creativeAtmosphere/src/main/resources/assets/creativeengineering/lang/en_us.json` (keys unchanged)
 - Generator: [tools/gen_weather_table.py](../tools/gen_weather_table.py) -> [weather_by_biome.md](weather_by_biome.md)
 
 ## 6. Offline checks
@@ -601,7 +601,7 @@ Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-sea
 - [ ] **WE-41 rocky mountains (new world):** `terralith:rocky_mountains` in a new world (biome modifiers apply on world load), rain -> snow in every season and no rain drawn; `latest.log` has no error naming `creativeworldgen:precipitation` (CSW-242)
 - [ ] **WE-42 settings reach the client:** join a dedicated server whose `[temperature.precipitation] snowLineTemperate` differs from the client's file (e.g. 200) -> a flyer in plains `MID_SUMMER` sees snow from y200, not y320; after logout the client's own value applies
 - [ ] **WE-36 clouds:** overworld, look up from the ground and fly up: Distant Horizons' clouds at y350 (fly through them there; nothing at y520); rain particles reach the cloud layer. Turn vanilla clouds on (Video Settings) -> vanilla layer at the same height
-- [ ] **WE-17 switch off:** `[seasons] enabled = false` in creativecalendar-common.toml, rejoin -> deserts rain again in Mid Wet (Serene Seasons alone)
+- [ ] **WE-17 switch off:** `[seasons] enabled = false` in creativeatmosphere-common.toml, rejoin -> deserts rain again in Mid Wet (Serene Seasons alone)
 
 ## 9. History
 

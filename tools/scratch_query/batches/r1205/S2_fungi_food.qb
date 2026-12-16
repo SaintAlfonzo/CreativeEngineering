@@ -653,9 +653,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @feature food_families
 @group A
 @commands furnaces with a pear, a persimmon and durian flesh (coal fuel); a smoker with an arthropod; lit campfires take a rotten ham, a turtle egg and an arthropod from a fake player (the ghast tentacle is out: hostile-delight #9); `cdevtest tickwarp 800`; read the furnaces' Items and the items each campfire popped
-@pass furnaces hold Baked Pear, Dried Persimmon, Baked Durian in the output slot; the smoker holds Cooked Arthropod; the campfires popped Cooked Rotten Ham, Fried Turtle Egg and Cooked Arthropod, and the outputs survive on the lit campfire (FF-01, FF-02; a campfire's own output is not burned: Creative Elements CampfireCookTickMixin, rice-egg-and-sushi #2)
+@pass furnaces hold Baked Pear, Dried Persimmon, Baked Durian in the output slot; the smoker holds Cooked Arthropod; the campfires popped Cooked Rotten Ham, Fried Turtle Egg and Cooked Arthropod, and the outputs survive on the lit campfire (FF-01, FF-02; a campfire's own output is not burned: Creative Atmosphere CampfireCookTickMixin, rice-egg-and-sushi #2)
 @fails the family cook calls in `kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js` (`F.meatCook`, `F.eggCook`), `miners_delight/recipes.js`, the fruit cook rows of `fruitsdelight`; `CD.FOOD` campfire times
-@jars creativedelight creativecommon creativeelements
+@jars creativedelight creativecommon creativeatmosphere
 @sources feature_writeup/food_families.md
 @code kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js kubejs/data/creativedelight/kubejs/miners_delight/recipes.js kubejs/data/creativedelight/kubejs development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @reviewed 2026-12-04

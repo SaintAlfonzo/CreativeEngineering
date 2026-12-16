@@ -30,9 +30,9 @@ Serene Seasons' `underground_fertility_level` (32 in this pack) makes a position
 position, so a season check on the block itself is neutral below y 32, including every superflat scratch pad (y -61).
 Read seasons for spreading blocks one block up (`CropSeasons.refuseSpread` does since plan_scratch_findings_1121 F2).
 
-## Rain or snow moved to Creative Elements (2026-12-13, CS-197, `temperature #117`)
+## Rain or snow moved to Creative Atmosphere (2026-12-13, CS-197, `temperature #117`)
 
-The snow line, the y80 rule, `snow_seasons` and the `HeightSnow` hook are gone from Creative Calendar. Creative
+The snow line, the y80 rule, `snow_seasons` and the `HeightSnow` hook are gone from Creative Atmosphere. Creative
 Elements' `temperature/Precipitation` sits at RETURN of Serene Seasons' `getBiomeTemperature(Level, ...)`
 (`SereneSeasonsPrecipitationMixin`; Calendar's HEAD inject still resolves rivers and beaches first) and clamps to 0.1
 (snow) or 0.15 (rain), so the renderer, Pretty Rain, Cool Rain, snow layers, ice and melting all follow it. The pit
@@ -43,11 +43,11 @@ server's numbers from TempSync message 6 (cleared on logout). An Elements jar ol
 
 ## The weather table runs the Elements rule (2026-12-13, CS-210)
 
-`tools/gen_weather_table.py` no longer models rain or snow from Serene Seasons temperatures where Creative Elements
+`tools/gen_weather_table.py` no longer models rain or snow from Serene Seasons temperatures where Creative Atmosphere
 decides (season-typed biomes, the extreme cold tag, listed cave biomes). It compiles
-`tools/temperature_test/.../PrecipTable.java` against `development/creativeElements/build/classes` and runs
+`tools/temperature_test/.../PrecipTable.java` against `development/creativeAtmosphere/build/classes` and runs
 `TempCurves.precipSnows` (the method `Precipitation.snows` calls) over 4 years from a new world with the numbers of
-`config/creativeelements-common.toml`, so a rule change shows only after `:creativeElements:compileJava` (the
+`config/creativeatmosphere-common.toml`, so a rule change shows only after `:creativeAtmosphere:compileJava` (the
 generator warns when `Temp*.java` is newer than the classes). Cells `sNN` = snow NN% of storm time (mostly night: cold
 shoulder seasons and temperate Early/Late Winter cross 25 with the night offset). Whether anything falls (season rain
 rule, declared none) and untagged biomes are still restated in Python. `tools/test_temperature.sh` checks the harness

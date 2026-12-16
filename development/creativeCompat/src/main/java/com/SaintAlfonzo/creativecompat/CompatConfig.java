@@ -8,9 +8,9 @@ import net.minecraftforge.common.ForgeConfigSpec;
 /**
  * Creative Compat's COMMON config, {@code config/creativecompat-common.toml}. No carry-over from older files
  * (publish_readiness.md PR-CP-17), apart from the [jei] page switches ({@link JeiPageKeys}). The sections of the parts
- * that moved to Creative Elements ([fleet_footed], [item_physics], [boat_friction], [shrapnel],
+ * that moved to Creative Atmosphere ([fleet_footed], [item_physics], [boat_friction], [shrapnel],
  * [surface], [melting], [debug] and their [mixins] keys; row creative-split #1) are copied into
- * creativeelements-common.toml by that jar's MovedKeys; Forge then drops them from this file.
+ * creativeatmosphere-common.toml by that jar's MovedKeys; Forge then drops them from this file.
  */
 public final class CompatConfig {
 
@@ -818,7 +818,7 @@ public final class CompatConfig {
 					"Also show 'Silk Touch Required: False' (red) on every other block. Off by default."
 			).define("silkTouchShowFalse", false);
 
-			// cropSeasons, cropOutOfSeason: creativecalendar-common.toml [wthit] (Creative Calendar)
+			// cropSeasons, cropOutOfSeason: creativeatmosphere-common.toml [wthit] (Creative Atmosphere)
 
 			operatorBlocks = b.comment(
 					"WTHIT's blacklist hides barriers, structure voids and light blocks from everyone. With this on, players",

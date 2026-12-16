@@ -15,13 +15,13 @@
 ## SQ-TN-11 | a TNT minecart burst no longer breaks nearby minecarts and armor stands; mobs still take hits
 @group A
 @commands Ring of 8 minecarts, 8 armor stands and 8 NoAI zombies 10 blocks from a TNT minecart at X 2000 (outside the blast, inside the 12-block shrapnel reach); the cart explodes (`TNTFuse:1`); count the survivors
-@pass 8 minecarts and 8 armor stands left; LOOK: some zombies below 20 health (hit); no `creativecompat:shrapnel` left after 2 s
+@pass 8 minecarts and 8 armor stands left; LOOK: some zombies below 20 health (hit); no `creativeatmosphere:shrapnel` left after 2 s
 @fails fewer carts or stands: `ShrapnelEntity.canHitEntity` still hits non-living entities (or `hitsNonLiving` is true in the toml); no zombie hit: the filter drops living targets too
 @superseded runnable row SQ-TN-11 in batches/r1203/w1_gameplay.qb (2026-12-03)
 
 ## SQ-TN-12 | chain cap: five TNT going off in one tick fly at most 32 shrapnel pieces
 @group A
-@commands Five primed TNT summoned in one tick 20 blocks up at X 2100 (open air, so no piece stops on a block at once); count `creativecompat:shrapnel` while the pieces fly
+@commands Five primed TNT summoned in one tick 20 blocks up at X 2100 (open air, so no piece stops on a block at once); count `creativeatmosphere:shrapnel` while the pieces fly
 @pass every count reads 32 or fewer; at least one count above 24 (more than one burst fired, so the cap was what held it)
 @fails a count above 32: `ShrapnelSpawner` does not count the pieces in flight (`maxNearby`), or the config holds another value; every count 24 or fewer: only the first burst fired (look for a second explosion) or the count ran after the pieces were gone (timing)
 @superseded runnable row SQ-TN-12 in batches/r1203/w1_gameplay.qb (2026-12-03)

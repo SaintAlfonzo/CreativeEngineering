@@ -5,7 +5,7 @@
 	"development/creativeBrewing/": "creative_brewing.md",
 	"development/creativeBrewing/members/vinery/": "vinery.md",
 	"development/creativeBrewing/members/brewin/": "creative_brewing.md",
-	"development/creativeCalendar/": "creative_calendar.md",
+	"development/creativeAtmosphere/": "creative_calendar.md",
 	"development/creativeCommon/": "creative_engineering.md",
 	"development/creativeCompat/": "creative_compat.md",
 	"development/creativeDelight/": "creative_delight.md",
@@ -55,7 +55,7 @@
 	"kubejs/archive/": "pack_tooling.md",
 	"kubejs/data/creativebrewing/": "creative_brewing.md",
 	"kubejs/data/creativebrewing/kubejs/vinery/": "vinery.md",
-	"kubejs/data/creativecalendar/": "creative_calendar.md",
+	"kubejs/data/creativeatmosphere/": "creative_calendar.md",
 	"kubejs/data/creativecommon/": "creative_engineering.md",
 	"kubejs/data/creativecompat/": "creative_compat.md",
 	"kubejs/data/creativedelight/": "creative_delight.md",
@@ -94,7 +94,7 @@
 	"kubejs/assets/creativemagic/": "creative_magic.md",
 	"kubejs/assets/creativeengineering/": "creative_engineering.md",
 	"kubejs/assets/creativeworldgen/": "creative_worldgen.md",
-	"kubejs/assets/creativecalendar/": "creative_calendar.md",
+	"kubejs/assets/creativeatmosphere/": "creative_calendar.md",
 	"kubejs/assets/creativeloot/": "creative_loot.md",
 	"kubejs/assets/creativedevtools/": "creative_devtools.md"
 }

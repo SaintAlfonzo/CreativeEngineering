@@ -18,7 +18,7 @@ also ship blockstates for optional-compat blocks that never get registered.
       factor, grouped per mod; then the friction / jump / speed factor outliers, tiered or not.
       Exit 3 when the first list is not empty.
       Then the pass-through audit (plan_passthrough.md phase 4, report only): every block with no collision box (the
-      blocks you stand in) and no creativecompat:passthrough/<tier>, plant-like ones listed per mod, the rest counted.
+      blocks you stand in) and no creativeatmosphere:passthrough/<tier>, plant-like ones listed per mod, the rest counted.
       Tiers come from the last /dumptags (kubejs/exported/tags/block_tags_by_block.json), or offline from
       `--tiers out.json` written by node tools/passthrough_tag_sim.js.
 
@@ -62,13 +62,13 @@ NOT_PLANT = re.compile(r'(Potted|FlowerPot|Wall(Sign|Torch|Banner)|Sign|Button|P
 def pass_audit(dump, tiers_path):
 	if tiers_path:
 		members = json.load(open(tiers_path))
-		tiered = {b for k, v in members.items() if (k.startswith('creativecompat:passthrough/') and '/projectile/' not in k) or k == 'creativecompat:passthrough_layers' for b in v}
+		tiered = {b for k, v in members.items() if (k.startswith('creativeatmosphere:passthrough/') and '/projectile/' not in k) or k == 'creativeatmosphere:passthrough_layers' for b in v}
 		src = tiers_path if os.path.relpath(tiers_path, ROOT).startswith('..') else os.path.relpath(tiers_path, ROOT)
 	else:
 		tiered = set()
 		for mod in json.load(open(os.path.join(ROOT, 'kubejs/exported/tags/block_tags_by_block.json'))).values():
 			for b, tags in mod.items():
-				if any(t.startswith('creativecompat:passthrough/') or t == 'creativecompat:passthrough_layers' for t in tags): tiered.add(b)
+				if any(t.startswith('creativeatmosphere:passthrough/') or t == 'creativeatmosphere:passthrough_layers' for t in tags): tiered.add(b)
 		src = 'kubejs/exported/tags/block_tags_by_block.json'
 	plants, other = collections.defaultdict(collections.Counter), collections.Counter()
 	n_open = 0
@@ -82,7 +82,7 @@ def pass_audit(dump, tiers_path):
 		else: other[ns] += 1
 	total = sum(sum(c.values()) for c in plants.values())
 	print('# pass-through: %d blocks with no collision, %d tiered (tiers from %s)' % (n_open, len(tiered), src))
-	if not tiered: print('  no creativecompat:passthrough tags found: run /dumptags with the tags loaded, or pass --tiers')
+	if not tiered: print('  no creativeatmosphere:passthrough tags found: run /dumptags with the tags loaded, or pass --tiers')
 	print('# no collision, plant-like class, no pass-through tier: %d blocks in %d mods' % (total, len(plants)))
 	print_groups(plants)
 	print('# no collision, other classes (torches, signs, fluids, decor...), no tier: %d in %d mods: %s' % (

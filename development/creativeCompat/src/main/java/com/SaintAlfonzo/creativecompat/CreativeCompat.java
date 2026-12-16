@@ -59,7 +59,7 @@ public class CreativeCompat {
 		// creativecommon-common.toml, the leaf pile and pass-through table rewrites) were dropped before the first
 		// public release (publish_readiness.md PR-CP-17). The one kept: the four [jei] page switches -> [jei] pagesOff
 		// (PR-CP-11), a key rename inside this file. The wave 2 carries ([melting] from Creative Common's file, Raspberry
-		// Pie's fleetFootedFov) went to Creative Elements with those sections (creative-split #1, its MovedKeys).
+		// Pie's fleetFootedFov) went to Creative Atmosphere with those sections (creative-split #1, its MovedKeys).
 		JeiPageKeys.carryOver(FILE);
 		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CompatConfig.SPEC, FILE);
 
@@ -79,7 +79,7 @@ public class CreativeCompat {
 		// Moved from Creative Common in the wave 2 carve (plan_wave2_publish.md): the Quark glass shard drops
 		// (loot/GlassShardsModifier, feature_writeup/glass_shards.md) and sack sneak pick-up (storage/SneakPickup).
 		// Walking on blocks, pass-through blocks, melting, item physics, Create: Gravity low gravity, TNT shrapnel and the
-		// Fleet-Footed field of view moved on to Creative Elements (creative-split #1).
+		// Fleet-Footed field of view moved on to Creative Atmosphere (creative-split #1).
 		com.SaintAlfonzo.creativecompat.loot.GlassShardsModifier.register(modEventBus);
 		com.SaintAlfonzo.creativecompat.cats.CatGiftCondition.register(modEventBus);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.storage.SneakPickup.class);

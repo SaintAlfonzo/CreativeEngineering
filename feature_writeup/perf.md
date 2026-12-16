@@ -1941,7 +1941,7 @@ and the local-cap path in `MobCapMixin`. Note: `#forge:monsters` does not hold z
   call, not a recompile loop). Candidate: disable `jdk.Deoptimization` in `server/perf/ce-server.jfc` so the 512 MB cap
   keeps the full 30 min.
 
-### 19.1 Built (2026-11-07 evening; Creative Compat and Creative Calendar built, NOT installed: game running)
+### 19.1 Built (2026-11-07 evening; Creative Compat and Creative Atmosphere built, NOT installed: game running)
 
 - **Log spam**: Compat `compat/LogSpamFilter`, a config-level filter on the running log4j context (installed in the
   Compat constructor). Each listed message passes once per session after an info note, the rest are denied. Listed:
@@ -1965,7 +1965,7 @@ and the local-cap path in `MobCapMixin`. Note: `#forge:monsters` does not hold z
   per dimension: `SeasonBiomeConfigMixin` (HEAD returns a known answer, RETURN stores; the tag overrides store too),
   new `SeasonServerConfigMixin` (`isDimensionWhitelisted`), `SeasonColorUtilMixin` @Redirect of the two
   `BooleanValue.get()` (require 2). Cleared on TagsUpdatedEvent (`SeasonTypes.onTagsUpdated`) and on
-  ModConfigEvent Loading/Reloading of Creative Calendar and of Serene Seasons (its own mod bus through
+  ModConfigEvent Loading/Reloading of Creative Atmosphere and of Serene Seasons (its own mod bus through
   `FMLModContainer.getEventBus()`). Season and sub-season are still read live. Expected: about 350 of the 546
   getBiomeColor samples gone; the rest is Xaero's registry lookup (`MappedRegistry.get`, 44) and the color math.
   Not changed: Xaero `biome_blending` (true); turning it off would cut the calls 9x more but gives hard biome edges.

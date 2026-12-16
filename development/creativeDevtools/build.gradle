@@ -17,9 +17,9 @@ dependencies {
 	// BlockModelIcons (/cdevdumpicons). A hard dependency.
 	compileOnly project(':creativeCommon')
 	compileOnly project(':creativeCompat')
-	// Creative Elements: the pass-through bench, /dumpsurface and /cdevreload elements read its classes. An optional
+	// Creative Atmosphere: the pass-through bench, /dumpsurface and /cdevreload elements read its classes. An optional
 	// dependency: each reader checks ModList first.
-	compileOnly project(':creativeElements')
+	compileOnly project(':creativeAtmosphere')
 	// Creative Worldgen: BiomeLayoutTuner and PoolTuner (/cdevplace), SpawnTuning (/dumpspawns), MobCapLevels (/cdevperf).
 	// An optional dependency: each reader checks ModList first.
 	compileOnly project(':creativeWorldgen')

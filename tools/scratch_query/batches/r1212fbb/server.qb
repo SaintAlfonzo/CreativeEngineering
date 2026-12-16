@@ -1029,7 +1029,7 @@ look FBB-32: the located y is underground (below sea level); the counts are plau
 @@phase server
 @@date 2026-12-14
 @@reviewed 2026-12-14
-@@jars creativecompat creativeelements creativedevtools
+@@jars creativecompat creativeatmosphere creativedevtools
 @@sources feature_writeup/frostbitten_backport.md feature_writeup/plan_cold_sweat.md
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwThinIceBreakMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwThinIceNoSpillMixin.java
 @@table world
@@ -1038,7 +1038,7 @@ look FBB-32: the located y is underground (below sea level); the counts are plau
 @group A
 @commands Immersive Weathering thin ice: one on a 2-high stone pillar and one over air, each mined (`/cdevtest break`, survival, bare hand); pond 1 (5 x 5, thin ice over 2 deep water) with 2 water sources set beside one ice block, that block mined; pond 2 (all thin ice) its middle block mined; a thin ice block over a 3-block drop with MCA villagers (mca:male_villager) dropped on it from 4 blocks up until it breaks (2026-12-14: pigs are discarded on scratch servers, spawn-animals=false; a villager is not an Animal and passes Immersive Weathering's 0.512 crack size); pond 3 with a torch in it, the box random-ticked (`/cdevtest randomtick ... nofluids`); randomTickSpeed 0 otherwise, MID_WINTER
 @pass pillar and over-air: after=minecraft:air, no water within the area 3 s later; pond 1: the mined block is a water source; pond 2: the mined block is air 3 s later, the water under pond 2 all still (level 0 only), no water at the ice level; fall test: the thin ice ends as air (no water) within 20 villager drops; torch: the thin ice beside the torch is air, pond 3's water all still and none at the ice level
-@fails water left over the pillar or in a pond middle: IwThinIceBreakMixin (Level.setBlock m_6933_ ModifyVariable, 2-source count) not applied; pond 1 air: the source count skips open water or counts thin ice; flowing water under or around: IwThinIceNoSpillMixin; thin ice never breaks under villagers: Immersive Weathering ThinIceBlock.fallOn (mobGriefing, 50% crack); torch leaves water: the melt path (IceBlock.melt or Creative Elements Melting heat) bypasses the mixin
+@fails water left over the pillar or in a pond middle: IwThinIceBreakMixin (Level.setBlock m_6933_ ModifyVariable, 2-source count) not applied; pond 1 air: the source count skips open water or counts thin ice; flowing water under or around: IwThinIceNoSpillMixin; thin ice never breaks under villagers: Immersive Weathering ThinIceBlock.fallOn (mobGriefing, 50% crack); torch leaves water: the melt path (IceBlock.melt or Creative Atmosphere Melting heat) bypasses the mixin
 @odds 0.5 20
 @reviewed 2026-12-14
 pace 0.5

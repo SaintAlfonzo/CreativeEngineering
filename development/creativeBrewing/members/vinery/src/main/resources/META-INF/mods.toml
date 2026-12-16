@@ -36,10 +36,10 @@ versionRange="*"
 ordering="AFTER"
 side="BOTH"
 
-# Creative Calendar: forge/PackTime calls its time.WineTime (the pack's [time] master), so it is mandatory here as
+# Creative Atmosphere: forge/PackTime calls its time.WineTime (the pack's [time] master), so it is mandatory here as
 # well as on Creative Brewing. AFTER: Calendar's config is registered before Vinery reads it.
 [[dependencies.vinery]]
-modId="creativecalendar"
+modId="creativeatmosphere"
 mandatory=true
 versionRange="[1.0.0,)"
 ordering="AFTER"

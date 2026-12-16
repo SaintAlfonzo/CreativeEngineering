@@ -14,7 +14,7 @@ forbid = ["(?i)^creative(engineering|equipment|magic|worldgen|labels)-", "^creat
 
 [groups]
 base = ["rhino-forge-*", "architectury-*", "kubejs-forge-*", "cdevperfbot-*", "creativecommon-*", "creativedevtools-*", "creativecompat-*",
-        "creativecalendar-*", "SereneSeasons-*"]
+        "creativeatmosphere-*", "SereneSeasons-*"]
 chain = ["kubejs-create-forge-*", "kubejsdelight-*", "lootjs-forge-*", "morejs-forge-*", "create-1.19.2-*",
          "ImmersiveEngineering-*", "fruitsdelight-*", "FarmersDelight-*", "creativedelight-*", "creativebrewing-*", "creativeloot-*",
          "l2library-*"]

@@ -11,7 +11,7 @@ needed. Short name in this file: **SRM**. Test prefix `SRM-`. Code read from
 **Scope rule:** integration adds no recipe or mechanic that is not in SRM or defined by a pack rule unless the owner
 asks for it by name. Upstream bugs are fixed. Here the pack rules that apply are BlockRunner and pass-through
 ([blockrunner.md](blockrunner.md) 3.10, 3.11), melting ([melting.md](melting.md)), seasons ([weather_by_biome.md](weather_by_biome.md),
-Creative Calendar) and the salt layer ([salt.md](salt.md), Vintage Delight in Creative Delight).
+Creative Atmosphere) and the salt layer ([salt.md](salt.md), Vintage Delight in Creative Delight).
 
 **Owner's asks (2026-11-24):** (1) catalog every feature so the owner can mark the ones to leave out (section 3.1,
 column "Owner"); (2) look at running and falling into snow against the BlockRunner work (section 2.2); (3) make every
@@ -89,10 +89,10 @@ Other pack hooks on the same paths:
 |---|---|---|---|---|
 | Per-chunk snowfall and freezing | vanilla `ServerLevel.tickChunk`; IW injects there too (random-tick slice and TAIL, different slice: no clash) | `ServerLevelMixin` redirects vanilla's snow/freeze roll to `WorldTickHandler` (same 1 in 16) | Compat `BiomeMeltMixin` still covers freezing (`shouldFreeze` is called) but **not snow**: SRM never calls `Biome.shouldSnow`, so snow forms beside magma again | step 3 |
 | Worldgen snow (`SnowAndFreezeFeature`) | none | HEAD cancel, own placement (snow inside plants) | worldgen snowy plants (F7) | D1 |
-| Serene Seasons melt (`RandomUpdateHandler.onWorldTick`) | Creative Calendar `SereneSeasonsMeltThrottleMixin` HEAD (every 4th tick) | HEAD cancel: Serene Seasons' melt never runs, only its weather frequency; SRM melts by random tick instead | Calendar's throttle becomes a no-op (fine, the cost is gone) | step 4 |
+| Serene Seasons melt (`RandomUpdateHandler.onWorldTick`) | Creative Atmosphere `SereneSeasonsMeltThrottleMixin` HEAD (every 4th tick) | HEAD cancel: Serene Seasons' melt never runs, only its weather frequency; SRM melts by random tick instead | Calendar's throttle becomes a no-op (fine, the cost is gone) | step 4 |
 | Grass spread (`SpreadingSnowyDirtBlock.randomTick`) | Calendar `GrassSpreadSeasonMixin` HEAD cancel, Neapolitan and Vinery mixins on the class, IW `ModGrassBlock` (calls super) | HEAD cancel: SRM re-implements vanilla's spread | order between HEAD injects decides whether Calendar's crop-season check still runs | step 9 |
-| Melting tags | Compat `#creativecompat:melting/*` list `minecraft:snow` by id | 7 new snow blocks, not in any pack tag | snowy plants, fences, stairs never melt by fire, lava, salt or hot places | step 2 |
-| Walk-through, falling, replace tags | `#creativecompat:passthrough_layers`, `falling_layers`, `replaceable_layers` list `minecraft:snow` by id | `snowrealmagic:snow` not tagged | a snowy plant is solid snow with SRM's thin collision | step 5 |
+| Melting tags | Compat `#creativeatmosphere:melting/*` list `minecraft:snow` by id | 7 new snow blocks, not in any pack tag | snowy plants, fences, stairs never melt by fire, lava, salt or hot places | step 2 |
+| Walk-through, falling, replace tags | `#creativeatmosphere:passthrough_layers`, `falling_layers`, `replaceable_layers` list `minecraft:snow` by id | `snowrealmagic:snow` not tagged | a snowy plant is solid snow with SRM's thin collision | step 5 |
 | BlockRunner tiers | KubeJS tier tags | the 6 snow-topped variants and `snowrealmagic:snow` are untiered | a snowed oak stair loses the wood tier (1.10x -> 1.00x) | step 7 |
 | Pass-through tiers | `tall_plant`, `grass`, `bush`, `wild_crop` | a snowed plant is `snowrealmagic:snow` | the plant's walk rule is lost; SRM's own sweet berry stuck (0.8) returns instead of our `bush` 0.36 | step 7 |
 | Immersive Weathering snowy decor | IW snowy stone, cobblestone, stone bricks in every shape (`SnowGrowth`), melted back by Compat `meltProducts` | SRM converts any `#minecraft:stairs` bottom stair, bottom slab, wall, fence | IW snowy stairs, slabs and walls get wrapped in SRM's variants: IW's un-snow and our melt no longer see them | D9, step 8 |
@@ -130,7 +130,7 @@ it would be a solid thin slab you walk on.
 | IW ice melt (`ice_icicle_and_melt` growth) | Nether and warm-biome ice | unchanged (ice is not overwritten) | none |
 | Snow blocks | never melt naturally (only by the melting sources) | unchanged | see D6 (storm piling) |
 
-### 2.4 Seasons and weather ([weather_by_biome.md](weather_by_biome.md), Creative Calendar)
+### 2.4 Seasons and weather ([weather_by_biome.md](weather_by_biome.md), Creative Atmosphere)
 
 - Snowfall: SRM's `coldEnoughToSnow` asks Serene Seasons' `SeasonHooks.getBiomeTemperature`, where Calendar's
   `SeasonHooksTypesMixin` applies the season types and snow line. So snowfall follows Calendar's rules.
@@ -302,7 +302,7 @@ Step 11 is independent (CD).
 ## 4b. Built 2026-11-25 (part A: `mod-integration #14` to `#19`, `#26`)
 
 Rows `mod-integration #14` to `#19` and `#26`, read with the rulings in 5b. Config note (2026-11-28): `config/snowrealmagic-common.toml` shipped 2026-11-28 (plan_scratch_fixes_r1126q.md A1) from a scratch boot's default file with the values below; copy in `configs_edited/root_config/config/`. Jars: Creative Compat (most of it),
-Creative Calendar (seasons, grass order), Creative Common (`block_dict.js` keys). Mixins on SRM classes are `@Pseudo`
+Creative Atmosphere (seasons, grass order), Creative Common (`block_dict.js` keys). Mixins on SRM classes are `@Pseudo`
 and gated on `snowrealmagic` in `CompatMixinPlugin` (range `[6.5.4,6.6)`); SRM types are touched only in
 `compat/SnowRealMagic` (an inner class loaded when SRM is).
 
@@ -367,7 +367,7 @@ Defaults taken where the rulings are silent:
 
 ## 4d. Snowlogged partial blocks (built 2026-12-11, `mod-integration #163`)
 
-Ruling CS-39 with the readings CS-161 and CS-162 (plan_cold_sweat_decisions.md). Creative Elements
+Ruling CS-39 with the readings CS-161 and CS-162 (plan_cold_sweat_decisions.md). Creative Atmosphere
 `compat/SrmHeldSnow` holds the rules; every SRM type stays in its `Impl`.
 
 - **Count.** SRM's snow-holding `fence`, `fence2`, `fence_gate`, `wall` hold 1 to 8 layers around the base, `slab` 1 to
@@ -467,7 +467,7 @@ Built (part A, 2026-11-25), under `development/creativeCompat/src/main/java/com/
   `surface/CamoSpeed.java` (SRM held block speed).
 - `kubejs/data/creativecompat/kubejs/tags/melting_tags.js`, `passthrough_tags.js`, `blocktags.js` (`not_containables`).
 - Creative Common `kubejs_startup/creativecommon/_lib/block_dict.js` (`b.srm_*`, `b.t_srm_not_containables`).
-- Creative Calendar `mixin/SereneSeasonsSrmMeltMixin.java`, `compat/CalendarMixinPlugin.java` (`dropSrmMeltCancel`,
+- Creative Atmosphere `mixin/SereneSeasonsSrmMeltMixin.java`, `compat/CalendarMixinPlugin.java` (`dropSrmMeltCancel`,
   needs Serene Seasons too), `mixin/GrassSpreadSeasonMixin.java` (priority 800), `build.gradle` (SRM compileOnly).
 - `config/creativecompat-common.toml` (`snowFullBecomesBlock = false`) and its `configs_edited/root_config/config/` copy.
 
@@ -530,18 +530,18 @@ Still waiting for the first boot: `config/snowrealmagic-common.toml` and `-clien
 - [ ] **SRM-31 Snow look off (R19):** (queue SQ-SRM-11, CQ-SRM-02)**:** empty-hand right-click a snowy poppy, a snow-topped oak stair, a plain 3-layer snow on stone and IW snowy cobblestone -> each loses its snowy look (no snowy texture, no drip sides; the snow layers stay, walk-through unchanged; the cobblestone becomes plain cobblestone); place one snow layer on each (or let snow fall) -> the look comes back; sneak right-click still scoops 1 layer.
 - [ ] **SRM-32 IW snowy stone rate (R19):** a 9x9 cobblestone floor in a snowy biome, `/weather rain` for 5 minutes at `randomTickSpeed` 3 -> noticeably more snowy cobblestone than with IW's default 0.1 (count both runs).
 
-**Snow rules built 2026-12-06 (plan_cold_sweat.md section 6, steps S2 to S4; the code is in Creative Elements)**
+**Snow rules built 2026-12-06 (plan_cold_sweat.md section 6, steps S2 to S4; the code is in Creative Atmosphere)**
 - [ ] **SRM-33 8 layers (SN-1):** place 8 snow layers in one cell, look at it with WTHIT -> reads "Snow Block", looks like a snow block, stays `minecraft:snow[layers=8]` (F3), drops 8 snowballs (8 snow layers with Silk Touch). (`mod-integration #59`)
 - [ ] **SRM-34 Drip sides (SNOW-D2):** 1 snow layer on a snow block and on powder snow at a ledge -> no drip sides on them; on stone at a ledge -> drip sides as before. (`mod-integration #60`)
 - [ ] **SRM-35 Snow on ice (SNOW-D3):** place layers on ice, packed ice, reinforced ice; snowfall at `randomTickSpeed` 100 settles on an ice patch; melting the ice under a layer removes the layer, no floating snow. (`mod-integration #61`)
-- [ ] **SRM-36 Storm piling (SN-H10, SN-H11):** `/weather thunder` in a snowy plains -> snow piles to about 32 layers, paths and farmland included; after the storm it melts down to the natural height (1 to 3 layers in temperate biomes that snow only in winter, 6 to 10 in Creative Calendar's permanent-winter and frozen-season biomes, 12 to 18 at frozen heights: `SnowHeights.range`, CS-110; starts 5 real minutes after the storm; every column, however deep, is back at its natural height within one in-game day, about 20 real minutes, deeper columns melting in bigger steps, CS-42). Replaces the old SRM-11 cap check. (`mod-integration #63`, `#164`)
+- [ ] **SRM-36 Storm piling (SN-H10, SN-H11):** `/weather thunder` in a snowy plains -> snow piles to about 32 layers, paths and farmland included; after the storm it melts down to the natural height (1 to 3 layers in temperate biomes that snow only in winter, 6 to 10 in Creative Atmosphere's permanent-winter and frozen-season biomes, 12 to 18 at frozen heights: `SnowHeights.range`, CS-110; starts 5 real minutes after the storm; every column, however deep, is back at its natural height within one in-game day, about 20 real minutes, deeper columns melting in bigger steps, CS-42). Replaces the old SRM-11 cap check. (`mod-integration #63`, `#164`)
 - [ ] **SRM-37 Snow recipes (SN-15, SN-17):** 1 snow layer and 1 snowball craft into each other; the other layer and block recipes work. (`mod-integration #64`)
 - [ ] **SRM-38 Snow drops (SN-18, SN-H14):** 8 layers mined with Silk Touch drop 8 snow layers; a layer broken by hand drops nothing and one broken with a shovel drops 1 snowball (vanilla; crouch-collecting still gives one by hand, CS-110). (`mod-integration #64`)
 - [ ] **SRM-39 Freezing fan snow (CS-44, CS-157):** a Create: Dreams & Desires freezing fan on 64 snowballs -> about 8 snow
   blocks, the rest used up (1 in 8 per snowball); 16 snow layers pass through unchanged; JEI shows the snowball recipe
   at 12.5% and no snowball -> layer or layer -> block freezing recipe. (`mod-integration #165`)
 
-**Snowlogged partial blocks built 2026-12-11 (CS-39, CS-161, CS-162; Creative Elements `SrmHeldSnow`)**
+**Snowlogged partial blocks built 2026-12-11 (CS-39, CS-161, CS-162; Creative Atmosphere `SrmHeldSnow`)**
 - [ ] **SRM-40 Layers in fences (CS-39, CS-161):** snowy plains, an oak fence line, a cobblestone wall and an oak fence
   gate on grass, `/gamerule randomTickSpeed 100`, `/weather thunder` -> each turns snowy and its snow rises around the
   post layer by layer to 8; F3 on the column and the pile counts include it (snow then piles on top of the buried

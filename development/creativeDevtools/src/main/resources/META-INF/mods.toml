@@ -41,10 +41,10 @@ mandatory=false
 versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
-# Creative Elements: the pass-through bench (/cdevbench passthrough), /dumpsurface and /cdevreload elements, each only
+# Creative Atmosphere: the pass-through bench (/cdevbench passthrough), /dumpsurface and /cdevreload elements, each only
 # when it is loaded (creative-split #1).
 [[dependencies.creativedevtools]]
-modId="creativeelements"
+modId="creativeatmosphere"
 mandatory=false
 versionRange="[1.0.0,)"
 ordering="AFTER"

@@ -61,9 +61,9 @@ public class CreativeDevtools {
 				MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.CompatReloadClient::onRegisterClientCommands);
 			}
 		}
-		// /cdevbench passthrough: Creative Elements' pass-through micro benchmark (plan_passthrough.md 7.1); /cdevreload
-		// elements and /cdevreloadclient elements: ElementsConfigReload (creative-split #1)
-		if (ModList.get().isLoaded("creativeelements")) {
+		// /cdevbench passthrough: Creative Atmosphere's pass-through micro benchmark (plan_passthrough.md 7.1); /cdevreload
+		// elements and /cdevreloadclient elements: AtmosphereConfigReload (creative-split #1)
+		if (ModList.get().isLoaded("creativeatmosphere")) {
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.perf.PassBenchCommand::onRegisterCommands);
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.ElementsReloadCommand::onRegisterCommands);
 			if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {

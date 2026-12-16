@@ -43,7 +43,7 @@ SKIP = re.compile(r'/build/|moved_code_backup/|_upstream/|/exported/|generation_
 PACK_TAGS = {
 	'creativeengineering': 'CE', 'creativedelight': 'CD', 'creativeworldgen': 'CWG', 'creativebrewing': 'CB',
 	'creativeloot': 'CL', 'creativecommon': 'CCM', 'creativecompat': 'CCP', 'creativeequipment': 'CEQ',
-	'creativemagic': 'CMG', 'creativecalendar': 'CCAL', 'creativedevtools': 'CDEV', 'creativelabels': 'CLAB',
+	'creativemagic': 'CMG', 'creativeatmosphere': 'CCAL', 'creativedevtools': 'CDEV', 'creativelabels': 'CLAB',
 }
 # Global dicts and the aliases scripts bind them to.
 DICTS = {'item': 'item_dict.js', 'blocks': 'block_dict.js', 'fluid': 'fluid_dict.js', 'effect': 'effect_dict.js'}

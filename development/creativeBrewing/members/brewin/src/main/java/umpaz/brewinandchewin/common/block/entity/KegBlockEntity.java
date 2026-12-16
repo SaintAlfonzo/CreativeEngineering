@@ -93,7 +93,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
    private boolean currentlyOperating = false;
    public int kegTemperature;
    private boolean initialisedTemperature = false;
-   /** The pack's heat (Creative Elements BlockHeat, 0 to 100) at the keg, or NaN: then the count above rules. Synced, not saved. */
+   /** The pack's heat (Creative Atmosphere BlockHeat, 0 to 100) at the keg, or NaN: then the count above rules. Synced, not saved. */
    private double packHeat = Double.NaN;
    /** The keg step and fermenting speed from packHeat, refreshed with it (updatePackHeat). */
    private int packStep = 3;
@@ -898,7 +898,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
    }
 
    /**
-    * Port addition (plan_cold_sweat.md 2.11): reads the pack's heat scale at the keg (BnCPackHeat, Creative Elements by
+    * Port addition (plan_cold_sweat.md 2.11): reads the pack's heat scale at the keg (BnCPackHeat, Creative Atmosphere by
     * reflection). Kept out of updateTemperature so that method's calls stay as Create Central Kitchen's mixin needs
     * them; it only calls this. Syncs to clients when the shown value (whole number) or the step changes.
     */

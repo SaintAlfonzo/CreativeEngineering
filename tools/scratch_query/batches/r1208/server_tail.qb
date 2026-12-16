@@ -50,7 +50,7 @@ shell L=$(sed -n "s/^level-name=//p" server.properties); python3 -c 'import json
 @@phase server
 @@date 2026-12-08
 @@reviewed 2026-12-08
-@@jars creativedelight creativecommon creativecalendar
+@@jars creativedelight creativecommon creativeatmosphere
 @@sources feature_writeup/crop_yields.md feature_writeup/crops.md
 @@table world
 
@@ -58,7 +58,7 @@ shell L=$(sed -n "s/^level-name=//p" server.properties); python3 -c 'import json
 @group A
 @commands a Cave Carrot used on Farmland, Rich Farmland, Fertile Soil (mulch block), Rich Soil, Dirt and Stone; one planted crop under open sky and one set inside a closed stone shell (walls 2 away, light 0), each given 100 random ticks
 @pass planted on Farmland, Rich Farmland and Fertile Soil; nothing placed on Rich Soil, Dirt or Stone (crop_yields.md 5: farmland only); the open crop's age above 0, the dark crop's age 0 with `light_block=0 light_sky=0` (grows at light 9 or more, no cave exemption)
-@fails Miner's Delight member `CaveCarrotBlock` (plain CropBlock, `mayPlaceOn` farmland), the soil mixins and tags (`farmersdelight:rich_soil_farmland`, `immersive_weathering:mulch_block`), Creative Calendar crop seasons (cave type by height) if the open crop stays at 0
+@fails Miner's Delight member `CaveCarrotBlock` (plain CropBlock, `mayPlaceOn` farmland), the soil mixins and tags (`farmersdelight:rich_soil_farmland`, `immersive_weathering:mulch_block`), Creative Atmosphere crop seasons (cave type by height) if the open crop stays at 0
 pace 0.3
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false

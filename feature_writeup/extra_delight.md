@@ -666,7 +666,7 @@ Nothing here is built. D4 says drop; this section is so you can decide with the 
 
 Pack facts that matter for D4: the pack's corn is Corn Delight's, which has no `DENSE` state; with ED corn dropped (D4) nothing
 triggers the portal. Keeping the dimension therefore needs either ED's corn crop kept for this purpose only or a hook on Corn
-Delight's corn. The real-date check also clashes with Creative Calendar's reserved time and season handling, and
+Delight's corn. The real-date check also clashes with Creative Atmosphere's reserved time and season handling, and
 `allYearSpooky` is the only way around the date; the portal would be live every autumn in normal play (B7).
 H&H's Corn Maze structure (stage 2) is a separate maze with no dimension change.
 

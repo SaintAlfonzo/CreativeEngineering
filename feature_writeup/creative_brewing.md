@@ -69,7 +69,7 @@ moves `backportedVinery-*`, `backportedBrewin-*` out of `mods/` (to `development
 
 ### 2.2 Load order and dependencies
 
-`mods.toml`: `creativeengineering` (KubeJS, helpers, startup loader), `creativecalendar` (the `[time]` master the Vinery
+`mods.toml`: `creativeengineering` (KubeJS, helpers, startup loader), `creativeatmosphere` (the `[time]` master the Vinery
 member's `PackTime` calls, since 2026-11-01, [creative_calendar.md](creative_calendar.md)) and `creativedelight` (nests
 Farmer's Delight, Brewin's base; defines `global.CD`), all mandatory, all `ordering="AFTER"`; and MoreJS (`morejs`, mandatory since 2026-11-06,
 ordering NONE: `potions.js` adds every brewing mix through `MoreJSEvents.registerPotionBrewing`). Creative Common's startup
@@ -223,10 +223,10 @@ otherwise write defaults), plus a startup WARN in CB when the old keys are still
 `JeiFluidHelperTooltipMixin` (all drinks, not only alcohol), Central Kitchen's brewing guide tooltip (shares
 `MealSlotTooltip` with the cooking guide). Each stays unless the owner says otherwise (4.4 Q4).
 
-**Not CB: Creative Calendar.** `time/WineTime` and `[time.wine]` (the wine clock) moved to Creative Calendar with the
+**Not CB: Creative Atmosphere.** `time/WineTime` and `[time.wine]` (the wine clock) moved to Creative Atmosphere with the
 rest of the calendar, day and night, seasons and biome weather on 2026-11-01 ([creative_calendar.md](creative_calendar.md)).
-Creative Brewing requires Calendar; the Vinery member's `PackTime` calls `com.SaintAlfonzo.creativecalendar.time.WineTime`
-directly (`compileOnly project(':creativeCalendar')`).
+Creative Brewing requires Calendar; the Vinery member's `PackTime` calls `com.SaintAlfonzo.creativeatmosphere.time.WineTime`
+directly (`compileOnly project(':creativeAtmosphere')`).
 
 ### 4.3 What a move must check
 
@@ -244,7 +244,7 @@ directly (`compileOnly project(':creativeCalendar')`).
 | Q1 | Brewin' dishes and their food tags: CB or CD? | **Decided 2026-10-31 (owner): CD**, added only while Brewin' is loaded. Moved: CD `brewinandchewin/recipes.js` and `tags.js` (`// requires: brewinandchewin`), 4.5. |
 | Q2 | Ciders (CD `farmersdelight/recipes.js` 142-155) and the sweetener passes that list `vinery:wine_fermentation` / `brewinandchewin:fermenting` (CD `minecraft/recipes.js` 18-40) | Leave in CD: not alcohol, and the sweetener pass must see every recipe type in one place. |
 | Q3 | Copper poisoning (oxidized copper gear rolls Poison): effects (CB) or gear (stays)? | **Follows the gear effects into CB** (inferred from the 2026-10-31 decision that gear effects go to CB; confirm). |
-| Q4 | Anything in the "stays" list of 4.2 to move anyway? | **Decided 2026-10-31 (owner):** Winemaker trades, Vinery effects and gear effects move to CB; the wine clock goes to Creative Calendar. The rest stays. |
+| Q4 | Anything in the "stays" list of 4.2 to move anyway? | **Decided 2026-10-31 (owner):** Winemaker trades, Vinery effects and gear effects move to CB; the wine clock goes to Creative Atmosphere. The rest stays. |
 | Q5 | Effects unrelated to potions or drinks (echo armor set bonus, AM effects, mob effect text in `jeed_providers.js` 35-59): all effect text to CB? | Yes: JEED providers move whole, and with the 2026-10-31 decision gear behavior moves too. |
 
 ### 4.5 Move log
@@ -377,7 +377,7 @@ Paths: `PM` = `development/creativeCommon/src/main/java/com/SaintAlfonzo/creativ
 - **PM compat/**: AutomatedPotionMixingCategory, LingerificationCategory, DragonBreathingJEI, PotionFluidTooltip,
   DrinkFluidEffects (stays), WthitCoaster, WthitHolderContents (split, mostly not potions), jei/PotionPagesJEI,
   jei/world/PotionRows.
-- **PM other:** food/IntoxicatingDrinkTooltip; time/WineTime (Creative Calendar); trader/WinemakerTrades (CB);
+- **PM other:** food/IntoxicatingDrinkTooltip; time/WineTime (Creative Atmosphere); trader/WinemakerTrades (CB);
   shield/EffectTickContext (stays); fan/DragonBreathing* (stays); devtools/DisplayNameDump 168-203 (stays);
   CreativeEngineering.java 84-86, 156-165, 376-379; CEConfig (below).
 - **PM mixins:** effects (LivingEntityEffectRemap, LivingEntityUseItemIcon, GuiEffectIcon, MobEffectCategory,
@@ -404,7 +404,7 @@ Paths: `PM` = `development/creativeCommon/src/main/java/com/SaintAlfonzo/creativ
   (`#placeable_on_coaster`), CD `vintagedelight/recipes.js` 20-21 and 34, `vintagedelight/tags.js` 19 (Vintage rows that
   touch Brewin' items: stay in CD, they are Vintage's); `MangosteenCakeEffectMixin` (food fix, stays).
 - **CEConfig:** `[effects]` 3477-3537, `[magic_resistance]` 453-469, `[copper_poisoning]` 489-511, `[coaster]` 1293-1300,
-  `[alcohol]` 1494-1501 (phase 3); `[time.wine]` 1699-1713 (Creative Calendar), `[wthit] holderPotionEffects`, `[jei] potionBucketCategory`,
+  `[alcohol]` 1494-1501 (phase 3); `[time.wine]` 1699-1713 (Creative Atmosphere), `[wthit] holderPotionEffects`, `[jei] potionBucketCategory`,
   `[crafting]` felsic potion rows (stay).
 - **Third-party configs** (stay where they are, the members own them): `vinery-common.toml`, `vinery/config.json5`,
   `brewinandchewin-common.toml` / `-client.toml`, `jeed-client.toml`, `potionbundles-client.toml`.
@@ -427,7 +427,7 @@ Paths: `PM` = `development/creativeCommon/src/main/java/com/SaintAlfonzo/creativ
   jar, display names "Vinery (Creative Brewing)" and "Foundation (Creative Brewing)". Built, not installed.
 
 - 2026-10-31 (owner decisions): Brewin' dishes and tags moved into Creative Delight; Winemaker trades, Vinery
-  effects and gear effects added to the CB move plan; wine clock reserved for Creative Calendar.
+  effects and gear effects added to the CB move plan; wine clock reserved for Creative Atmosphere.
 - 2026-10-31 (later): `foundation` named "Creative Brewing", Brewin' "&", "(Alfonzo)" dropped from every mod name
   override (rebuilt, members clean-built after a missing Vinery refmap).
 - 2026-10-31: bundle built with the two ports nested, framework (config, core scripts, mixin plugin), tooling repointed,
@@ -530,7 +530,7 @@ Fixes: TODO `licence/cb #1` (buckets), `licence/cb #2` (effect icon).
 | Creative Brewing | 1.0.0 (23:31) | low: 6 Mojang-derived bucket textures and the vanilla Resistance icon (9.3); Botania icon removed 2026-11-05 | `licence/cb #1`, `#2` | 9.1 |
 | Creative Common | 1.1.0 (23:34) | OK: notices fixed, vanilla edits accepted (9.5), panorama the owner's own (all 2026-11-05); mixin version gates and manifest 2026-11-05 (`creativecommon/publish #1`) | `licence/common #1` to `#3` (closed) | [creative_engineering.md](creative_engineering.md) 7 |
 | Creative Compat | 1.0.0 (23:34) | remove / fix: all 475 paintings are other artists' art (126 not redistributable), banner-derived textures, TrashSlot overwrite; attribution NOTICE added 2026-11-05 | `licence/compat #1` to `#3` | [creative_compat.md](creative_compat.md) 6 |
-| Creative Calendar | 1.0.0 (23:34) | OK: Q3 "all own code" holds | none | [creative_calendar.md](creative_calendar.md) 10 |
+| Creative Atmosphere | 1.0.0 (23:34) | OK: Q3 "all own code" holds | none | [creative_calendar.md](creative_calendar.md) 10 |
 | Creative Delight | 1.1.0 (23:35), 20 nested members | fix: CfB basket and rack textures, Incubation art (`mobs/nests #2`), Rustic crate placeholders; notices fixed 2026-11-05; no member to remove | `licence/cd #1` to `#3`, `mobs/nests #2` | [creative_delight.md](creative_delight.md) 40 |
 | All five | `license="GPL-3.0-only"` (D4 settled as `-only`) and a GPLv3 file in every jar and member (M6 done) | GPL / LGPL source availability not met until the public repo (Step 3) | Step 3 | plan_cb_publish.md 10 |
 

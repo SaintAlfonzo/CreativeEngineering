@@ -8,7 +8,7 @@ namespace; their sources are in [members/](members/). Made for the Creative Engi
 
 ## Requirements
 
-Required: Creative Common, Creative Compat, Creative Calendar, Creative Loot, Farmer's Delight, KubeJS Create,
+Required: Creative Common, Creative Compat, Creative Atmosphere, Creative Loot, Farmer's Delight, KubeJS Create,
 KubeJS Delight and LootJS. Integrations with other food and cooking mods are optional.
 
 Some members read art or data from the original author's jar, which is not redistributed here. Those jars go in the

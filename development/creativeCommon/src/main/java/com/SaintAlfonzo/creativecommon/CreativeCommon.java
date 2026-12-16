@@ -161,7 +161,7 @@ public class CreativeCommon
 
 		// Per-hoe Quark harvest area and its tooltip: Creative Delight.
 
-		// [time], seasons and crop seasons (/ccaltime): Creative Calendar (development/creativeCalendar).
+		// [time], seasons and crop seasons (/ccaltime): Creative Atmosphere (development/creativeAtmosphere).
 
 		modEventBus.addListener(com.SaintAlfonzo.creativecommon.util.ModDisplayNames::onConfigReload);
 		// Own config watcher (plan_post_scratch_1115.md G11): our mods' config files reload on any save, debounced 1 s

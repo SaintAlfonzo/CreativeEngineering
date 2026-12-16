@@ -12,7 +12,7 @@
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java#TradeSync
 @@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java
 @@text
-@@text Target: `creativeengineering-1.1.08.jar` (new `trader/TradeSync`), `creativedelight`, `creativebrewing`, `creativecalendar`,
+@@text Target: `creativeengineering-1.1.08.jar` (new `trader/TradeSync`), `creativedelight`, `creativebrewing`, `creativeatmosphere`,
 @@text `creativecompat`, `creativeworldgen` 1.0.0, all built and installed in this instance's `mods/` 2026-11-03 (each Creative
 @@text jar's lang moved from `assets/creativeengineering/lang/` to `assets/<modid>/lang/`). The trade rows need a **dedicated**
 @@text scratch server and a client joined to it (singleplayer shares the tables and is skipped on purpose).

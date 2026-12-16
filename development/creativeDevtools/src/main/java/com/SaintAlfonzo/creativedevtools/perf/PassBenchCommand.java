@@ -11,12 +11,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.LongSupplier;
 
-import com.SaintAlfonzo.creativeelements.ElementsConfig;
-import com.SaintAlfonzo.creativeelements.surface.PassCountCache;
-import com.SaintAlfonzo.creativeelements.surface.PassItems;
-import com.SaintAlfonzo.creativeelements.surface.PassThrough;
-import com.SaintAlfonzo.creativeelements.surface.PassTier;
-import com.SaintAlfonzo.creativeelements.surface.PassValues;
+import com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig;
+import com.SaintAlfonzo.creativeatmosphere.surface.PassCountCache;
+import com.SaintAlfonzo.creativeatmosphere.surface.PassItems;
+import com.SaintAlfonzo.creativeatmosphere.surface.PassThrough;
+import com.SaintAlfonzo.creativeatmosphere.surface.PassTier;
+import com.SaintAlfonzo.creativeatmosphere.surface.PassValues;
 import com.google.gson.GsonBuilder;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -50,7 +50,7 @@ import org.slf4j.Logger;
  * server thread is busy for the whole run (seconds to tens of seconds at the default 1,000,000 calls).
  *
  * <p>{@code /cdevbench passthrough enabled <true|false>}: sets {@code [surface.passthrough] enabled} in
- * creativeelements-common.toml, saves it and re-sends the values to players at once; the perf suite plan
+ * creativeatmosphere-common.toml, saves it and re-sends the values to players at once; the perf suite plan
  * ({@code tools/perf/suite/plans/passthrough.py}) measures every scene both ways with it.
  *
  * <p>Registered only when Creative Compat is loaded ({@code CreativeDevtools}). Permission level 3.
@@ -89,8 +89,8 @@ public final class PassBenchCommand {
 	}
 
 	private static int setEnabled(CommandSourceStack src, boolean value) {
-		ElementsConfig.SURFACE.passthrough.enabled.set(value);
-		ElementsConfig.SPEC.save();
+		AtmosphereConfig.SURFACE.passthrough.enabled.set(value);
+		AtmosphereConfig.SPEC.save();
 		PassValues.refresh();
 		LOGGER.info("[cdevbench] [surface.passthrough] enabled set to {}", value);
 		say(src, "[surface.passthrough] enabled = " + value + " (saved, sent to players)", ChatFormatting.GREEN);

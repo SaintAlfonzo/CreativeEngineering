@@ -46,7 +46,7 @@ TODO row `farming/crops #15`.
 | 7 | `strawberry_bush` | Neapolitan (`StrawberryBushBlock`, `tick`) | flag | max age: no-op | **Stop** at max age |
 | 8 | `mint` | Neapolitan (`MintBlock`) | flag | max age: no growth; the spread roll (sprouts mint around it) still runs | **Keep** (spread is the point of mint) |
 | 9 | `adzuki_sprouts` | Neapolitan (`AdzukiSproutsBlock`) | flag | max age or flowering: returns | **Stop** at max age |
-| 10 | `grapevine_stem`, `grapevine_lattice` | Vinery port (`PaleStemBlock`, `LegacyLatticeStemBlock`) | flag | `isMature` (max age with grapes) returns at once | **Stop** when mature; check the Vinery season mixins first (Creative Calendar) |
+| 10 | `grapevine_stem`, `grapevine_lattice` | Vinery port (`PaleStemBlock`, `LegacyLatticeStemBlock`) | flag | `isMature` (max age with grapes) returns at once | **Stop** when mature; check the Vinery season mixins first (Creative Atmosphere) |
 | 11 | `stone_lantern`, `deepslate_lantern` | Redeco (`StoneLanternBlock`) | `isRandomlyTicking` always true | mosses over; returns when waxed or fully mossed | **Stop** when waxed or at max mossing |
 | 12 | 17 flower bushes (`poppy_bush` ... `wither_rose_bush`) | Floral Enchantment (`*VineBushBlock`) | `isRandomlyTicking` age < 3 | nothing: its growth method has the 1.18 signature (`randomTick(..., java.util.Random)`), which 1.19.2 never calls; the bushes only grow with bone meal | **Decide:** stop the ticks (no change in play), or make them grow (bridge `m_213898_` to the mod's method, a real gameplay change) |
 
@@ -74,11 +74,11 @@ Not counted: blocks outside the plant audit. A class scan for empty `randomTick`
 | 6 | `immersiveengineering:hemp growth=top0` | only the top half: the grown bottom (`bottom4`) regrows a cut top when the space above is air, which is not in the state |
 | 7, 9 | `neapolitan:strawberry_bush age=max`, `neapolitan:adzuki_sprouts age=max` | adzuki: `flowering` only changes the growth chance |
 | 8 | none | mint keeps spreading (Keep) |
-| 10 | `vinery:grapevine_stem`, `vinery:grapevine_lattice`: `age=4` with a grape (not `none`); built in Creative Brewing, not in `idleRandomTickRules` | `isRandomlyTicking` overrides in the Vinery member (`PaleStemBlock`, `LegacyLatticeStemBlock`). Stem: a stem with grapevine leaves pending keeps ticking. Lattice: `grape=none` at age 4 keeps ticking so the hops restore runs. Harvest and shears lower the age (ticks again); a lost support schedules its own tick. Creative Calendar checked: its crop seasons only gate growth (crop-grow event) and queue extra ticks for fertile growing blocks, nothing on a ripe stem. Test SQ-FCK-23 |
+| 10 | `vinery:grapevine_stem`, `vinery:grapevine_lattice`: `age=4` with a grape (not `none`); built in Creative Brewing, not in `idleRandomTickRules` | `isRandomlyTicking` overrides in the Vinery member (`PaleStemBlock`, `LegacyLatticeStemBlock`). Stem: a stem with grapevine leaves pending keeps ticking. Lattice: `grape=none` at age 4 keeps ticking so the hops restore runs. Harvest and shears lower the age (ticks again); a lost support schedules its own tick. Creative Atmosphere checked: its crop seasons only gate growth (crop-grow event) and queue extra ticks for fertile growing blocks, nothing on a ripe stem. Test SQ-FCK-23 |
 | 11 | `redeco:stone_lantern` / `deepslate_lantern`: `waxed!=0`, or `mossing=max` | unwaxing with an axe makes it tick again |
 | 12 | the 17 `floralench:*_bush` blocks, every state | no change in play (they grow only with bone meal) |
 
-- Interactions checked: Creative Calendar `CropSeasons` second random tick asks `isRandomlyTicking` (stopped states are
+- Interactions checked: Creative Atmosphere `CropSeasons` second random tick asks `isRandomlyTicking` (stopped states are
   no-ops anyway); `CropSeasonGrowHookMixin` gates growth only; Melting's random-tick hook does not touch these blocks;
   `cdevtest randomtick` counts only ticking states (`block_ticks`), which the queue rows use.
 - Tests: `tools/test_idle_random_ticks.sh` (headless: rule parsing, the 35 defaults, the table on vanilla states);
@@ -92,7 +92,7 @@ Not counted: blocks outside the plant audit. A class scan for empty `randomTick`
   so the cost is one field read. Or per-class mixins on `isRandomlyTicking` (cheaper to reason about, more files).
 - Mind the section count: a state's ticking flag changes the section's random-ticking count, so a fully grown farm
   section is skipped outright.
-- Interactions to check: Creative Calendar crop season mixins, Creative Delight `StemExtraFruit` and soil boosts
+- Interactions to check: Creative Atmosphere crop season mixins, Creative Delight `StemExtraFruit` and soil boosts
   (`MulchBlockCropGrowthMixin`, `FarmBlockUnderCropsMixin`), Immersive Weathering growths (they run from random ticks
   of the block and stop with it; none of the candidates has an IW growth), WTHIT growth lines (unaffected).
 

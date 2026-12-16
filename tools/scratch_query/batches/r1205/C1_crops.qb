@@ -10,9 +10,9 @@
 @@feature crops
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativecommon creativedelight creativecalendar creativedevtools
+@@jars creativecommon creativedelight creativeatmosphere creativedevtools
 @@sources feature_writeup/crops.md
-@@code development/creativeDelight/src/main development/creativeCommon/src/main development/creativeCalendar/src/main kubejs/assets/creativedelight
+@@code development/creativeDelight/src/main development/creativeCommon/src/main development/creativeAtmosphere/src/main kubejs/assets/creativedelight
 
 ## CQ-CR-03 | WTHIT growth lines: hemp, tobacco, grapes, no doubles
 @group client
@@ -72,7 +72,7 @@ look each hoe with an area also prints the right-click / break line in its READ 
 @group client
 @commands tooltips of the listed seeds and saplings; wheat on farmland in plains, `/season set mid_spring`, `mid_summer`, `mid_winter`, look; glass 5 and 10 blocks above, one to the side; hemp and tobacco in mid_winter
 @pass CR-89: wheat seeds "Fertile: Spring" / "Offseason: Winter, Dry"; tobacco seeds "Fertile: Summer, Dry" / "Offseason: Winter"; glow berries "Fertile: y<0" / "Offseason: y>128"; red grape seeds "Fertile: Temperate biomes" only; no Serene Seasons "Fertile Seasons" line; CR-90: plains wheat green "Fertile here: grows faster" in mid_spring, none in mid_summer, red "Offseason here: grows slower" in mid_winter, gone with glass 5 above; CR-99: glass 10 above in mid_winter -> green "Greenhouse: preventing offseason debuff", one to the side red again, mid_spring with glass red "Greenhouse: preventing fertile season buff", mid_summer none; CR-92 (plains part): hemp and tobacco red "Offseason here" in mid_winter
-@fails crop_seasons.json, the season tooltip handler, the WTHIT season line and greenhouse check (Creative Calendar)
+@fails crop_seasons.json, the season tooltip handler, the WTHIT season line and greenhouse check (Creative Atmosphere)
 @from CR-89 CR-90 CR-92 CR-99
 do {"tooltip_text": "minecraft:wheat_seeds", "expect": "Fertile: Spring"}
 do {"tooltip_text": "minecraft:wheat_seeds", "expect": "Offseason: Winter, Dry"}

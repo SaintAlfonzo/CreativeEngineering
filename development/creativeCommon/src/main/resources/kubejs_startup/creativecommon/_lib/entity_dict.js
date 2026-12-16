@@ -57,6 +57,6 @@ en.moobloom = 'moremooblooms:moobloom';
 
 // ############################## Entity type tags ##############################
 // Rabbit trap catch list (farming_for_blockheads.md 2.3.1, ruling D11; CD rabbit_trap.js fills it)
-// Cold-adapted mobs: no freezing, stand on deep snow (plan_cold_sweat.md 6.1, blockrunner #30; Creative Elements snow_tags.js)
+// Cold-adapted mobs: no freezing, stand on deep snow (plan_cold_sweat.md 6.1, blockrunner #30; Creative Atmosphere snow_tags.js)
 en.t_freeze_immune_entity_types = 'minecraft:freeze_immune_entity_types';
 en.t_rabbit_trap_capturable = 'farmingforblockheads:rabbit_trap_capturable';

@@ -41,14 +41,13 @@ DEV = ROOT / 'development'
 JARS = {
 	'creativecommon': ('creativeCommon', ['kubejs/data/creativecommon/kubejs', 'kubejs/assets/creativecommon/kubejs']),
 	'creativecompat': ('creativeCompat', ['kubejs/data/creativecompat/kubejs', 'kubejs/assets/creativecompat/kubejs']),
-	'creativeelements': ('creativeElements', ['kubejs/data/creativeelements/kubejs']),
 	'frostbittenbackport': ('frostbittenBackport', []),
-	'creativecalendar': ('creativeCalendar', ['kubejs/data/creativecalendar/kubejs']),
+	'creativeatmosphere': ('creativeAtmosphere', ['kubejs/data/creativeatmosphere/kubejs', 'kubejs/assets/creativeatmosphere/kubejs']),
 	'creativedelight': ('creativeDelight', ['kubejs/data/creativedelight/kubejs', 'kubejs/assets/creativedelight/kubejs']),
 	'creativebrewing': ('creativeBrewing', ['kubejs/data/creativebrewing/kubejs', 'kubejs/assets/creativebrewing/kubejs']),
 }
-OWN_NAMESPACES = {'minecraft', 'forge', 'c', 'kubejs', 'creativeengineering', 'creativecommon', 'creativecompat', 'creativeelements',
-				  'creativecalendar', 'creativedelight', 'creativebrewing', 'creativeequipment', 'creativemagic',
+OWN_NAMESPACES = {'minecraft', 'forge', 'c', 'kubejs', 'creativeengineering', 'creativecommon', 'creativecompat', 'creativeatmosphere',
+				  'creativeatmosphere', 'creativedelight', 'creativebrewing', 'creativeequipment', 'creativemagic',
 				  'creativeworldgen', 'creativeloot', 'creativedevtools', 'creativelabels', 'creativeflesh', 'frostbittenbackport'}
 DICTS = {'item', 'fluid', 'blocks', 'effect', 'food', 'tool', 'misc'}
 HELPERS = {'NCH', 'tags', 'tooltips'}

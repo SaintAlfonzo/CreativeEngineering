@@ -7,7 +7,7 @@ pace 2
 @family server/load/tech
 @feature creative_engineering
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
-bootreject creativecompat|creativecalendar|creativeengineering|creativeequipment|creativemagic|creativedelight|creativebrewing
+bootreject creativecompat|creativeatmosphere|creativeengineering|creativeequipment|creativemagic|creativedelight|creativebrewing
 bootreject (?i)(ChatOpen|SwapReport|SwapCapabilityKeys).*(error|exception|fail)
 bootreject (?i)(m_188230_|m_41712_|m_91326_|m_90893_|m_90889_).*(error|fail|not found|could not)
 bootexpect \[perf\] Immersive Weathering callTick handler .* now calls IwGrowthFast\.blockTick

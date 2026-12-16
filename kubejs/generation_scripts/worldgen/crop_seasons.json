@@ -1,7 +1,7 @@
 {
   "_readme": [
-    "Crop growing season types. Read by kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js, which fills the block tags",
-    "creativecalendar:crop_seasons/<type> (blocks) and the item tags of the same name (items); Creative Calendar",
+    "Crop growing season types. Read by kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js, which fills the block tags",
+    "creativeatmosphere:crop_seasons/<type> (blocks) and the item tags of the same name (items); Creative Atmosphere",
     "seasons/CropSeasons reads them for growth, the planting-item tooltip and WTHIT. Edit, then /reload.",
     "Reference and owner spec: feature_writeup/crops.md 2.12.1; check with python3 tools/crop_season_audit.py.",
     "",
@@ -17,7 +17,7 @@
     "  desert        arid fertile; summer and the dry season of dry biomes neutral; every other season off, tropical",
     "                (wet) biomes off all year. Cactus.",
     "  grass         winter off, every other season neutral, wet and dry neutral. Grass spread runs no crop-grow event:",
-    "                Creative Calendar hooks vanilla grass-block spread and Immersive Weathering growths that place the",
+    "                Creative Atmosphere hooks vanilla grass-block spread and Immersive Weathering growths that place the",
     "                owner's own type (grass sprouting, growing tall, ferns growing large); off skips the same share.",
     "                Modded grass blocks (IW rooted grass and IW's extra spread over mycelium and rooted dirt, Botania",
     "                grasses, Vinery grass slab, Vintage lush grass) are hooked on their own random tick.",

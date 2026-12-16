@@ -12,7 +12,7 @@ pace 1
 @family server/worldgen/weather
 @feature crops
 bootexpect Done \(
-shell grep -n grassOffPenalty config/creativecalendar-common.toml
+shell grep -n grassOffPenalty config/creativeatmosphere-common.toml
 > locate biome minecraft:jungle
 waitlog (is at \[|Could not find) 180
 capture J is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

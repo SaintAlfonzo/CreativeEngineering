@@ -6,7 +6,7 @@
 //   click     a player's click on an occupied-or-free bed: sleepers, unrelated villager, JoinRule result, day time,
 //             playersSleepingPercentage
 //   sleepevent  Forge's PlayerSleepInBedEvent after every listener (lowest priority): a result set by a mod, such as
-//             Creative Elements' too hot / too cold refusal (OTHER_PROBLEM), or none
+//             Creative Atmosphere's too hot / too cold refusal (OTHER_PROBLEM), or none
 //   start     an entity lay down: bed, slot given, refused (third sleeper)
 //   stop      an entity got up (LivingEntity.stopSleeping): bed, and the calling frames (java.* left out)
 package sircow.roomfortwo;

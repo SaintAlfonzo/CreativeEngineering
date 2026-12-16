@@ -64,6 +64,6 @@ ServerEvents.tags('block', e => {
 	t.addMatching(e, 'forge:bricks', [item.bricks, 'minecraft:brick_*'])
 	t.addMatching(e, 'forge:stone_bricks', [item.stone_bricks, 'minecraft:stone_brick_*'])
 
-	// Walking on blocks (dust particles, the BlockRunner tiers and their hooks): Creative Elements'
+	// Walking on blocks (dust particles, the BlockRunner tiers and their hooks): Creative Atmosphere'
 	// tags/surface_tags.js (creative-split #1)
 })

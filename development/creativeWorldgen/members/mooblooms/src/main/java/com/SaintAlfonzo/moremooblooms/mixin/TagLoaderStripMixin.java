@@ -50,7 +50,7 @@ public abstract class TagLoaderStripMixin<T> {
 	}
 
 	/**
-	 * Item physics tags ({@code creativecompat:physics/*}) keep the buttercup: they say how a dropped stack of any
+	 * Item physics tags ({@code creativeatmosphere:physics/*}) keep the buttercup: they say how a dropped stack of any
 	 * item still in a world behaves, and the unruled item warning reads them (IP-65, item-physics #26).
 	 */
 	@Unique

@@ -1,4 +1,4 @@
-# Scratch run r1205, row writer S2 (fork G3), 2026-12-04: Botany Pots lemon, Creative Calendar persistence, Devtools probes.
+# Scratch run r1205, row writer S2 (fork G3), 2026-12-04: Botany Pots lemon, Creative Atmosphere persistence, Devtools probes.
 # One group A boot on the full pack; the restart rows come last. perf/runs/r1205w/S2_map.csv maps test ids to rows.
 
 @@section 1
@@ -6,7 +6,7 @@
 @@family server/data/farming
 @@feature botany_pots
 @@date 2026-12-04
-@@jars creativecommon creativedevtools creativecalendar creativedelight creativebrewing
+@@jars creativecommon creativedevtools creativeatmosphere creativedelight creativebrewing
 @@reviewed 2026-12-04
 
 ## SQ-BOT-09 | Botany Pots lemon: pot crop grows in 9600 ticks and shows only the lower half of the tree
@@ -25,15 +25,15 @@ expect verb=rdetail id=fruitsdelight:botanypots/lemon part=numbers value="getGro
 shell python3 -I -c "import json,sys; d=json.load(open(sys.argv[1]))['display']; p=d.get('phases') or [d]; bad=[x for x in p if x.get('block')!='fruitsdelight:lemon_tree' or x.get('properties',{}).get('half')!='lower']; ages=[x.get('properties',{}).get('age') for x in p]; print('type', d.get('type'), 'phases', len(p), 'ages', ages, 'bad', bad); sys.exit(1 if bad or len(set(ages))!=len(p) else 0)" kubejs/data/fruitsdelight/recipes/botanypots/lemon.json
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
-## SQ-CAL-10 | Creative Calendar: season, calendar day and world day kept across a save and restart
+## SQ-CAL-10 | Creative Atmosphere: season, calendar day and world day kept across a save and restart
 @family server/jarsets/gameplay
 @feature creative_calendar
 @group A
 @commands Daylight cycle off; `/ccaltime date add 1 month`; `/ccaltime date` and `/season get` captured; `save-all flush`; restart; the same two commands must print the captured values
 @pass After the restart `[time] Year Y, SEASON, day D of 8` and `(world day N)` equal the captured ones and `/season get` names the same season and day; wine ages follow the world day (SQ-CAL-07). Client half (SeasonHUD shows the same date) is not covered here
-@fails Calendar state not saved with the world (`development/creativeCalendar` time and seasons saved data), or Serene Seasons' season tick reset at load
-@jars creativecalendar
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar
+@fails Calendar state not saved with the world (`development/creativeAtmosphere` time and seasons saved data), or Serene Seasons' season tick reset at load
+@jars creativeatmosphere
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere
 @sources feature_writeup/creative_calendar.md
 @reviewed 2026-12-04
 @from CAL-02

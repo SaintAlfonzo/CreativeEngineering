@@ -112,7 +112,7 @@ Frigidness and Ice Resistance effects, and a tamable Chameleon whose molt makes 
 
 ### 2.4 Systems
 
-- **Seasons (Serene Seasons and Creative Calendar).** Cold Sweat reads only Serene Seasons' sub-season and day and adds a
+- **Seasons (Serene Seasons and Creative Atmosphere).** Cold Sweat reads only Serene Seasons' sub-season and day and adds a
   flat offset for every biome (summer +0.4/+0.6/+0.4, winter -0.4/-0.6/-0.4, spring and autumn ramps; MC units,
   `world.toml`). Our season rules ([weather.md](weather.md), [weather_by_biome.md](weather_by_biome.md)) do not reach
   it: the `getBaseTemperature` redirect in `SeasonHooksTypesMixin` is scoped to Serene Seasons' own call, and Cold
@@ -125,12 +125,12 @@ Frigidness and Ice Resistance effects, and a tamable Chameleon whose molt makes 
 - **Water freezing and ice melting: conflict.** `MixinFreezingWater` replaces `Biome.shouldFreeze` and ice melting with
   Cold Sweat's own temperature, and `MixinSereneIceMelt` cancels Serene Seasons' `meltInChunk`. Both are on by default
   (`Custom Freezing Behavior`). That overrides our ocean-ice rules (`SeasonHooksTypesMixin` ocean freeze hook) and
-  Creative Calendar's `SereneSeasonsMeltThrottleMixin` (melt throttle in `[perf]`). Recommend turning it off (D4).
+  Creative Atmosphere's `SereneSeasonsMeltThrottleMixin` (melt throttle in `[perf]`). Recommend turning it off (D4).
 - **Ice drops.** `Custom Ice Drops` (default on) makes ice, packed ice and blue ice drop themselves with a pickaxe and
   never leave water, and makes packed ice mine 2.2x slower. That changes vanilla's silk-touch rule pack-wide and
   touches [loot.md](loot.md) and Immersive Weathering's ice. Recommend off (D5).
 - **Sleep.** `Check Sleeping Conditions` (default on) refuses sleep when body temperature is past +-100 or the world is
-  outside the comfortable range (50 to 100 F). This interacts with Creative Calendar's time pause and sleep skip
+  outside the comfortable range (50 to 100 F). This interacts with Creative Atmosphere's time pause and sleep skip
   ([creative_calendar.md](creative_calendar.md)) (D11).
 - **Natural regen.** `MixinLimitFoodRegen` stops food regen above the frozen-hearts cap (50% of health) while frozen.
   This works alongside Spice of Life and the pack food rules; there is no conflict in code.
@@ -306,7 +306,7 @@ temperature rules are in [plan_cold_sweat.md](plan_cold_sweat.md) section 2 and 
 | D10 | No potions in the Hearth (plan 2.13) |
 | D11 | Sleep blocked at hot, burning, cold and freezing (plan 2.13) |
 | D12 | "Hearth Smokestack", "Heating Boiler" (plan 2.14) |
-| D13 | Untouched jar; the pack's code goes in the new mod Creative Elements (plan section 5) |
+| D13 | Untouched jar; the pack's code goes in the new mod Creative Atmosphere (plan section 5) |
 | D14 | Power Grid devices give off heat by their own heat value (plan 2.11) |
 
 ## 6. File map (planned)
@@ -331,20 +331,20 @@ temperature rules are in [plan_cold_sweat.md](plan_cold_sweat.md) section 2 and 
 - `tools/test_temperature.sh` (phase 2 rule classes with the config defaults); `tools/temperature_graph.sh` redraws
   [temperature_by_height.png](cold_sweat/temperature_by_height.png).
 
-**Temperature as built (phase 2, Creative Elements `temperature/`, rows `temperature #1` to `#5`).** The pack's own
+**Temperature as built (phase 2, Creative Atmosphere `temperature/`, rows `temperature #1` to `#5`).** The pack's own
 0 to 100 scale (`TempScale`: levels, units, Cold Sweat conversion); every number in `TempParams`, read from
-`[temperature]` in creativeelements-common.toml (`TempConfig`); the rules as pure functions (`TempCurves`); the
+`[temperature]` in creativeatmosphere-common.toml (`TempConfig`); the rules as pure functions (`TempCurves`); the
 Minecraft side `WorldTemperature` (`at`, `level`, `explain`, `climate`), `Precipitation` (rain or snow, CS-197), `BodyTemperature` (`get`,
-`level`, `lastWorld`; drift once a second), `SurfaceHeights` (chunk NBT `creativeelements_surface_y`) and
-`coldsweat/PackWorldModifier` (Cold Sweat modifier `creativeelements:world`, first on players' WORLD trait). Display
-unit: `config/creativeelements-client.toml`. Readout: `/elementstemp [pos]` (operators). Readings: CS-48 to CS-55.
+`level`, `lastWorld`; drift once a second), `SurfaceHeights` (chunk NBT `creativeatmosphere_surface_y`) and
+`coldsweat/PackWorldModifier` (Cold Sweat modifier `creativeatmosphere:world`, first on players' WORLD trait). Display
+unit: `config/creativeatmosphere-client.toml`. Readout: `/elementstemp [pos]` (operators). Readings: CS-48 to CS-55.
 
 **What the player feels as built (phase 3, rows `temperature #6`, `#7`, `#27`, `#33`).** `temperature/LevelEffect`: six
-effects `creativeelements:freezing`, `cold`, `chilly`, `warm`, `hot`, `burning`, set once a second from the body
+effects `creativeatmosphere:freezing`, `cold`, `chilly`, `warm`, `hot`, `burning`, set once a second from the body
 temperature by `TempEffects` (ambient, no top-right icon, milk-proof, none in creative or spectator); their attribute
 changes (slowness, attack speed, attack damage, the speed trade-off) and every other penalty follow the active effect,
 so `/effect give` works too. The 2.6 table and the trade-off are `EffectRules` (pure, `tools/test_temperature.sh`),
-numbers in `EffectParams` / `[temperature.effects]`. Frost and heat damage every 3 s (`creativeelements.hypothermia`,
+numbers in `EffectParams` / `[temperature.effects]`. Frost and heat damage every 3 s (`creativeatmosphere.hypothermia`,
 `.heatstroke`), grace for new players (`TempGrace`, `[temperature.grace]`), no sleeping at freezing or burning only
 (CS-123). No sprinting at freezing only (mixin `NoSprintMixin`); no heat level slows, and burning sprints at the normal
 hunger cost (CS-217); frozen hearts: `FrozenHeartsMixin` (vanilla's). Cold Sweat's shivering,
@@ -352,8 +352,8 @@ ice overlay, view sway and heat blur read the pack's body value (`coldsweat/Cold
 `ColdSweatTempEffectMixin`, pack override `kubejs/data/cold_sweat/cold_sweat/entity/temp_effects/default_player.json`);
 its own body temperature is held at 0, its damage, grace and HUD are off (`config/coldsweat/main.toml`,
 `client.toml`). HUD icon and inventory hover: `client/TempHud`; breath and sweat: `client/TempClientFx`; frost on
-players: `PlayerFrost` (server) and `client/FrostLayer` (26.4 frost layer). Sync: channel `creativeelements:temperature`
-(`TempSync`). Power Grid's Thermometer is "Wire Thermometer" (`kubejs/assets/creativeelements/kubejs/names.js`).
+players: `PlayerFrost` (server) and `client/FrostLayer` (26.4 frost layer). Sync: channel `creativeatmosphere:temperature`
+(`TempSync`). Power Grid's Thermometer is "Wire Thermometer" (`kubejs/assets/creativeatmosphere/kubejs/names.js`).
 Readings: CS-56 to CS-60. HUD art (`temperature #26`, plan 11.10): the owner-confirmed seven-level set of
 [final_preview.png](cold_sweat/final_preview.png), copied from `cold_sweat/final/` to the jar's
 `textures/gui/temperature/` (`level_<level>.png` at 112 px with the freezing and burning heart badges, `mark_globe.png`);
@@ -427,7 +427,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-16 Soul stalk and lamp:** find soul stalk in the Nether, grow it with glowstone, eat a sprout -> cools; the
   Soulspring Lamp burns sprouts and cools only in the Nether.
 - [ ] **CSW-17 Scale readout:** `/elementstemp` in plains at noon, mid spring, clear -> about 50 comfortable, shown as 0,
-  20°C, 68°F, 293.2 K; set `unit` in creativeelements-client.toml to each value -> the option saves and the
+  20°C, 68°F, 293.2 K; set `unit` in creativeatmosphere-client.toml to each value -> the option saves and the
   Thermometer widget shows that unit.
 - [ ] **CSW-18 Dimensions:** `/elementstemp` in the Nether (82.5 hot), in Biomes O' Plenty's visceral heap (67.5 warm)
   and in the End (17.5 cold) -> no time or weather share in any of them.
@@ -448,7 +448,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-24 Body drift:** survival in frozen peaks with no armor -> `/elementstemp` body falls about 1.6 points a
   second (drift x1.56 with sky); full iron armor -> x0.60 indoors; full leather (warm clothing) -> x0.40; standing in
   snow speeds it x1.5; die -> body back to 50. Cold Sweat's thermometer shows the pack's world value in Celsius.
-- [ ] **CSW-25 Level effects:** `/effect give @s creativeelements:<level>` for each of the six (survival) -> the effect's
+- [ ] **CSW-25 Level effects:** `/effect give @s creativeatmosphere:<level>` for each of the six (survival) -> the effect's
   inventory hover lists what it does (JEED); cold: slower attacks (attack cooldown), lower jumps (still clears a
   block), slower mining; hot: weaker hits; chilly: bow draws slower; freezing: sprint key does nothing; burning:
   sprinting works (CS-217); warm, hot and burning: no slowdown (F3 or a speed readout never below comfortable's speed);
@@ -474,13 +474,13 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   body and surroundings differing -> the body icon with your skin's face at the bottom right, the surroundings icon
   above it with the globe. (`temperature #26`, `#7`)
 - [ ] **CSW-214 Perf bot immunity (server):** `/pbot spawn NAME` a perf bot in a freezing place (powder snow, ice spikes at
-  night) for 60 s -> `/effect` list of the bot has no `creativeelements:` level effect, its health stays full, no frost
+  night) for 60 s -> `/effect` list of the bot has no `creativeatmosphere:` level effect, its health stays full, no frost
   stage and no breath or frost particles on it; a real player beside it gets the cold level and damage.
   (`temperature #112`)
 - [ ] **CSW-215 Capture player immunity (client pair):** a capture client (run_captures.py) on a scratch server with
   Creative Devtools, standing in a freezing place -> no level effect, no damage, no particles on it; the same server
   without Creative Devtools -> the capture player is cold as usual. (`temperature #112`)
-- [ ] **CSW-216 Sleep at hot and cold (server):** body hot (`/effect give @s creativeelements:hot`) -> a bed at night
+- [ ] **CSW-216 Sleep at hot and cold (server):** body hot (`/effect give @s creativeatmosphere:hot`) -> a bed at night
   lets you sleep; cold the same; freezing and burning -> refused. (`temperature #42`, CS-123)
 - [ ] **CSW-217 Level swap cooldown (server):** cold body, `/gamemode creative` then back to survival within 5 s -> the
   cold effect comes back at most 9 s after the last swap, not at once; the body value moves once every 3 s (watch
@@ -503,8 +503,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   making one; `/give @s create_dd:visor_helmet` still works (the item stays registered, hidden). (`mod-integration
   #168`, CS-131)
 - [ ] **CSW-225 Insulation kinds are item tags (server):** hold white wool, `/kubejs hand` -> its tags list
-  `creativeelements:insulation/wool`; hold leather -> `creativeelements:insulation/leather`; `insulationKinds` in
-  `creativeelements-common.toml` names no insulator items (blank fourth field). The sewing table still sews 2 wool into
+  `creativeatmosphere:insulation/wool`; hold leather -> `creativeatmosphere:insulation/leather`; `insulationKinds` in
+  `creativeatmosphere-common.toml` names no insulator items (blank fourth field). The sewing table still sews 2 wool into
   leather boots (CSW-71) and the JEI sewing tab still shows every kind (CSW-74). (`temperature #55`, `#56`, CS-133)
 - [ ] **CSW-226 Comfortable equipment and leather (server):** a Wardrobe leather apron, brewing apron or fishing apron
   plus a Simple Hats explorer hat (or fez, fishing hat, bandana, dyeable bandana) in a snowy plains at night ->
@@ -616,7 +616,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   never takes damage. A cow that spawned in the snowy plains (not summoned elsewhere) stays fine (spawn acclimation).
   (`temperature #9`)
 - [ ] **CSW-55 Water mobs:** a cod in a frozen ocean and a tropical fish moved into it with a bucket -> the tropical
-  fish carry no `creativeelements:` level effect (water mobs read their range's home value, with no spawn acclimation since 2026-12-14, `temperature #110`, plan_scratch_fixes_1213_decisions.md D5; the earlier Chilly fish came from acclimation), never damaged; heated water still acts (CSW-86); out of the water they read the air. PASS in r1213b2. (`temperature #9`)
+  fish carry no `creativeatmosphere:` level effect (water mobs read their range's home value, with no spawn acclimation since 2026-12-14, `temperature #110`, plan_scratch_fixes_1213_decisions.md D5; the earlier Chilly fish came from acclimation), never damaged; heated water still acts (CSW-86); out of the water they read the air. PASS in r1213b2. (`temperature #9`)
 - [ ] **CSW-56 Villagers:** a new snowy village -> most villagers wear leather boots, some a leather chestplate or
   leggings; a dressed head is an armor helmet (leather or goat fur) 20% of the time (owner ruling R2, 2026-12-13,
   `temperature #118`), else a hat or hood (Snowy Hood, Snow Fox Hat); other slots keep the CS-176 rates (drawn only with MCA); none take frost damage on a blizzard night. A desert villager moved by
@@ -678,7 +678,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   `#59`)
 - [ ] **CSW-69 Prismarine:** full Immersive Armors prismarine set, stand in cold water and in the rain -> the water and
   rain lines change the surroundings by nothing; two pieces -> half. (`temperature #54`)
-- [ ] **CSW-70 Untagged armor warning:** start a server -> `logs/latest.log` has one `[creativeelements] [temperature]`
+- [ ] **CSW-70 Untagged armor warning:** start a server -> `logs/latest.log` has one `[creativeatmosphere] [temperature]`
   line: either every armor item is in a temperature family, or a warning listing the untagged ones. (`temperature #50`)
 - [ ] **CSW-71 Sewing table sews like an anvil:** right-click Cold Sweat's sewing table -> the pack's menu opens on the
   same background. Leather boots top left, 1 white wool bottom left -> no result; 2 white wool -> insulated boots on
@@ -713,7 +713,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-78 Level effects event-driven:** stand in a cold place until Cold; drink milk -> it stays; `/effect clear @s`
   -> back within a minute; walk between chilly and cold spots quickly -> the level swaps at most once every 5 s; switch
   to creative -> the effect goes at once, back to survival -> it returns at once; rejoin -> same level as before
-  (body saved); `/effect give @s creativeelements:freezing 30` -> `/elementstemp` body in freezing's middle and the
+  (body saved); `/effect give @s creativeatmosphere:freezing 30` -> `/elementstemp` body in freezing's middle and the
   effect stays past 30 s. (`temperature #52`, CS-106, CS-136)
 - [ ] **CSW-79 Level effect display:** at Cold, open the inventory -> no Cold entry in the vanilla effect list and no
   top-right effect icon, only the pack's temperature widget; hovering it adds "Affected by: armor, insulation,
@@ -770,7 +770,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-91 Thermometer widget:** a Thermometer in the hotbar -> Cold Sweat's gauge right of the hotbar with a
   whole number in F (pack config); move it to the main inventory -> gone; offhand or a Curios slot -> back. Borders:
   comfortable gray, chilly plain blue, cold small icicles, freezing large icicles, warm plain orange, hot medium
-  flames, burning large flames. `gaugeUnit = "PACK"` in creativeelements-client.toml -> 0 to 100; `gaugeMode =
+  flames, burning large flames. `gaugeUnit = "PACK"` in creativeatmosphere-client.toml -> 0 to 100; `gaugeMode =
   "DISTANCE"` -> signed, 0 at the middle of comfortable. Left-handed main arm -> left of the hotbar. Headless:
   CSW-H35 in `tools/test_temperature.sh`. (`temperature #69`, 11.1, CS-143)
 - [ ] **CSW-92 Frozen mobs:** a stray, a snow golem and a Frostbitten in a snowy plains at night -> no level effect, no
@@ -778,7 +778,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   noon -> burning level effect and a heart every 10 s. A cod in a frozen ocean is unaffected; a cod in water over
   magma (burning water) gets the burning effect and stops breeding. Headless CSW-H36. (`temperature #76`, CS-74)
 - [ ] **CSW-93 Mob level effects:** a zombie (spawn egg) at cold -> the cold level effect (slower, slower attacks, lower
-  jumps; WTHIT or `/data get entity` shows `creativeelements:cold`); at freezing -> no sprinting and a heart every 10 s
+  jumps; WTHIT or `/data get entity` shows `creativeatmosphere:cold`); at freezing -> no sprinting and a heart every 10 s
   (read within 10 s, or with `[temperature.mobs] convertExtremeTicks` raised: after that it turns Frostbitten, a frozen
   mob with no effect);
   in a desert at noon -> hot (weaker hits), burning -> heat damage; no breath or sweat particles on mobs. A creeper at
@@ -791,7 +791,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   its new level effect; once beside the lava, on snow or 2 levels out its effect follows changes within 3 s. Headless
   CSW-H37.
   (`temperature #83`, CS-78)
-- [ ] **CSW-96 Witch hats:** JEI lists the Apprentice, Gold, Amethyst and Diamond Witch Hats (Creative Elements) with
+- [ ] **CSW-96 Witch hats:** JEI lists the Apprentice, Gold, Amethyst and Diamond Witch Hats (Creative Atmosphere) with
   smithing recipes (apprentice hat + gold ingot, amethyst shard or diamond) and no crafting recipe; worn in third person
   each shows Witch Mobility's pointed hat in its colors; tooltips "10% less magic damage" (apprentice) and "25% less
   magic damage" (master), armor 2; splash a Potion of Harming on yourself with and without the hat -> less damage with
@@ -815,7 +815,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-234 Flesh and heat scales (CS-201, CS-211):** `/summon` a piglin and a Biomancy flesh blob in a basalt
   deltas biome (hot) and in a Visceral Heap (warm), wait 15 s each (`/effect` list via `/data get entity`): in the
   deltas the piglin has no level effect and shows neither sweat nor breath, the blob the warm level effect
-  (`creativeelements:warm`); in the Heap the piglin has the chilly level effect and puffs breath, the blob none. In a
+  (`creativeatmosphere:warm`); in the Heap the piglin has the chilly level effect and puffs breath, the blob none. In a
   plains at noon (comfortable): piglin the cold level effect, blob the chilly one; neither has the older plain Slowness
   or Weakness effects. In a snowy plains (cold): both the freezing level effect and frost damage at the player rate
   (not 1.5x). A piglin in a lava lake (burning) takes no heat damage beyond lava's own. Headless CSW-H56.
@@ -828,7 +828,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   snowy taiga at night, no spider or other warm bug spawns naturally where the bug would read under chilly's middle
   (32.5; spawn eggs still work). A cave centipede (`/summon alexsmobs:centipede_head`) deep underground -> no Slowness,
   and none beside lava either (CS-217);
-  `/data get entity @e[type=alexsmobs:centipede_head,limit=1] ForgeData` shows a `creativeelements:acclimation` value.
+  `/data get entity @e[type=alexsmobs:centipede_head,limit=1] ForgeData` shows a `creativeatmosphere:acclimation` value.
   Headless CSW-H57. (`temperature #103`, CS-144, CS-185, CS-202, CS-212)
 - [ ] **CSW-236 Sun hats and magic robes:** hover Simple Hats' sombrero, cowboy hat, palm tree hat, farmer brim, Hearth
   and Harvest's and Wardrobe's farmer's hat -> the sun hat clothing line (cools in heat only); a new desert village ->
@@ -846,7 +846,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   Summer the same shaft gets rain down to y16. A cave open to the sky at y48 or above (a ravine down into a lush,
   Terralith ice, andesite or fungal cave) -> what falls is the surface biome's answer (snow in a plains column in Mid
   Winter, rain in Mid Summer), whatever the cave's value (CS-214); `/elementstemp` underground in a covered andesite
-  cave reads the depth value, in a fungal cave 50 (comfortable, CS-214). `config/creativeelements-common.toml`
+  cave reads the depth value, in a fungal cave 50 (comfortable, CS-214). `config/creativeatmosphere-common.toml`
   `[temperature.underground] caves` lists every cave biome (18, `terralith:cave/fungal_caves=50.0`; headless CSW-H58,
   CSW-H59). (`temperature #117`)
 - [ ] **CSW-241 Blizzards only in winter where snow is seasonal (server, plan 11.19):** `/weather thunder`, a plains
@@ -872,7 +872,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-99 Frost name:** `/effect give @s frostbittenbackport:freezing 10` -> the effect list says "Frost"; JEI
   search `frost` lists Potion of Frost, Splash and Lingering Potion of Frost and Arrow of Frost; at Freezing body
   temperature the pack's widget and tooltips still say "Freezing". (`temperature #86`, CS-85)
-- [ ] **CSW-101 Creative Delight without Elements:** a throwaway client or server with `creativeelements` taken out of
+- [ ] **CSW-101 Creative Delight without Elements:** a throwaway client or server with `creativeatmosphere` taken out of
   `mods/` (and Creative Delight in) -> it loads with no missing-dependency screen and no Creative Delight error in
   `latest.log`; salt dust used on ice or snow places a salt layer (no melting step); powdered sugar still slows. With
   Elements back -> salt dust on ice melts it one stage and spends 1 dust (CS-37, `creative-split #6`).
@@ -923,7 +923,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   CSW-H25 to H27.
 - 2026-12-11: rework finished (plan_cold_sweat.md section 12, phases R1 to R8 and the loot update; status per row,
   decisions CS-122 to CS-162 in plan_cold_sweat_decisions.md). Last part: Snow! Real Magic's fences, gates and walls
-  hold 1 to 8 snow layers, its slab 1 to 4 and its stairs their 1-layer cap (Creative Elements `compat/SrmHeldSnow`,
+  hold 1 to 8 snow layers, its slab 1 to 4 and its stairs their 1-layer cap (Creative Atmosphere `compat/SrmHeldSnow`,
   `mod-integration #163`, CS-161, CS-162; SRM-40 to SRM-44). Changelog: family Temperature and Snow. Held:
   `creative-split #5` (CS-34).
 - 2026-12-13: orchestration lane A first agent: HUD art (the seven-level set, `#26`, `#7`), test bot and capture player
@@ -932,7 +932,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   (CS-169), CS-167 families (`#50`), smokestack recheck (`#41`, `#58`), "Affected by" wetness and sticky (`#53`).
   CSW-213 to CSW-224 added.
 - 2026-12-13: orchestration lane A second agent (plan 11.14): insulation kinds are item tags
-  `creativeelements:insulation/<kind>` (`temperature #55`, `#56`, CS-133); clothing families renamed warm_chilly,
+  `creativeatmosphere:insulation/<kind>` (`temperature #55`, `#56`, CS-133); clothing families renamed warm_chilly,
   warm_cold, cool and leather split off as a 1-level pull both ways with the Wardrobe aprons (`#106`, CS-188, CS-194);
   Felsic per piece, indented insulation line (`#57`, CS-135); Hearth, Boiler and Icebox give Warmed or Chilled II in
   place of Cold Sweat's Warmth and Frigidness, the soul sprout pulls the body toward warm (`#102`, CS-137, CS-195).
@@ -955,7 +955,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   headless CSW-H56, H57.
 - 2026-12-13: orchestration lane A sixth agent (plan 11.16): rain or snow is one bool from the season type, time of
   day, gradient and day fluctuation with fixed height snowlines, pits, cave values, client sync and the 25 edge
-  (`#117`, CS-197; Creative Calendar's snow line, y80 rule, snow seasons and height snow hook removed); day fluctuation
+  (`#117`, CS-197; Creative Atmosphere's snow line, y80 rule, snow seasons and height snow hook removed); day fluctuation
   share 0.25 (`#107`, CS-196); projectile points 3 and 6 and throw cooldowns (`#104`, CS-198); slime drips (`#74`,
   CS-200). CSW-21, -81, -230, -231 updated; CSW-237 to CSW-239 added; headless CSW-H48 extended, CSW-H55 added.
 - 2026-12-13: orchestration lane A eighth agent (plan 11.18): every cave biome in the cave list (`#117`, CS-208), the

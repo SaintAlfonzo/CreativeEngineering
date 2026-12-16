@@ -17,7 +17,7 @@
   "brewinandchewin:keg": true,
   "creativedelight:crop_growth": true,
   "creativedelight:kettle_tank": true,
-  "creativecalendar:crop_seasons": true,
+  "creativeatmosphere:crop_seasons": true,
   "barbequesdelight:grill": true,
   "creativedelight:powdered_sugar_name": true,
   "creativedelight:cookware_toggle": true,
@@ -41,7 +41,7 @@
   "creativeoxidation:stage": true,
   "creativeengineering:electrified": true,
   "creativecompat:icicles": true,
-  "creativeelements:run_speed": true,
-  "creativeelements:snowy_name": true,
-  "creativeelements:block_heat": true
+  "creativeatmosphere:run_speed": true,
+  "creativeatmosphere:snowy_name": true,
+  "creativeatmosphere:block_heat": true
 }

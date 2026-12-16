@@ -9,7 +9,7 @@
 @@feature composting
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativecommon creativecompat creativedelight creativeworldgen creativeloot creativecalendar creativedevtools
+@@jars creativecommon creativecompat creativedelight creativeworldgen creativeloot creativeatmosphere creativedevtools
 @@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 
@@ -151,10 +151,10 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @group A
 @commands this boot's log; the world's `serverconfig/sereneseasons-server.toml` and `seasonhud-server.toml`; `/wine time`
 @pass the log lists the pushed values (`[time]` lines); `day_duration = 24000`, `sub_season_duration = 8`; SeasonHUD's day length matches; `/wine time` answers 60 minutes a day
-@fails `TimePush` (Creative Calendar), or a preset other than SINGLEPLAYER in creativecalendar-common.toml
-@jars creativecalendar
+@fails `TimePush` (Creative Atmosphere), or a preset other than SINGLEPLAYER in creativeatmosphere-common.toml
+@jars creativeatmosphere
 @sources feature_writeup/time.md
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/time
 @from TI-01
 bootexpect \[time\]
 shell grep -hE "\[time\]" logs/latest.log | head -12

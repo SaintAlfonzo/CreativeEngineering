@@ -5335,7 +5335,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @group A
 @commands Plot 304 80. `/setblock 304 -60 80 hearthandharvest:trough`; `weather rain 600`; `sleep 8`; `/cdevtest tank 304 -60 80`; `weather clear 600`
 @pass tank amount 16 to 40 (`: minecraft:water (1[6-9]\|[23]\d\|40) /`) (4 mB per s). If it stays 0 and `/cdevtest season minecraft:plains` shows a dry season, the pack's weather rules, not the trough
-@fails `TroughBlockEntity.serverTick` rain branch, `isRainingAt(pos.above())`, Creative Calendar weather
+@fails `TroughBlockEntity.serverTick` rain branch, `isRainingAt(pos.above())`, Creative Atmosphere weather
 @from batches/r1111/hh_mach.qb
 @reviewed 2026-11-20
 > setblock 304 -60 80 hearthandharvest:trough
@@ -5439,7 +5439,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @group A
 @commands Plot 144 112. `/setblock 144 -60 112 hearthandharvest:sprinkler`; `sleep 5`; `/cdevtest tank 144 -60 112`; `weather rain 600`; `sleep 8`; `/cdevtest tank 144 -60 112`; `weather clear 600`
 @pass first `empty 0 / 10000` (no water, no rain, no neighbor source); second `: minecraft:water (1[4-9]\|2[0-4])0 / 10000` (20 mB per s, rounded to the 20-tick timer; 140 to 240 for the step gaps around the 8 s sleep). If rain never arrives, compare `/cdevtest season minecraft:plains` before reading it as a sprinkler bug
-@fails `refill` rain branch, `isRainingAt`, Creative Calendar weather
+@fails `refill` rain branch, `isRainingAt`, Creative Atmosphere weather
 @from batches/r1111/hh_mach.qb
 @reviewed 2026-11-26
 > setblock 144 -60 112 hearthandharvest:sprinkler
@@ -6927,13 +6927,13 @@ look locate time and candidates ([locate] line); corn_crop > 100, oak_fence 16, 
 @group A
 @commands `/cdevtest tag block creativeengineering:crop_seasons/autumn_fruit`; `/cdevtest tag block creativeengineering:crop_seasons/warm_dry`
 @pass `autumn_fruit` list contains `hearthandharvest:hops_vine`; `warm_dry` list contains `hearthandharvest:sunflower_stem` (J31, J32)
-@fails `crop_seasons.json`, `kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js`
+@fails `crop_seasons.json`, `kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js`
 @from batches/r1111/hh_wga.qb
 @reviewed 2026-11-20
-> cdevtest tag block creativecalendar:crop_seasons/autumn_fruit
-> cdevtest tag block creativecalendar:crop_seasons/warm_dry
-expect verb=tag kind=block tag=creativecalendar:crop_seasons/autumn_fruit n=\d+\b (?=.*[=,]hearthandharvest:hops_vine\b)
-expect verb=tag kind=block tag=creativecalendar:crop_seasons/warm_dry n=\d+\b (?=.*[=,]hearthandharvest:sunflower_stem\b)
+> cdevtest tag block creativeatmosphere:crop_seasons/autumn_fruit
+> cdevtest tag block creativeatmosphere:crop_seasons/warm_dry
+expect verb=tag kind=block tag=creativeatmosphere:crop_seasons/autumn_fruit n=\d+\b (?=.*[=,]hearthandharvest:hops_vine\b)
+expect verb=tag kind=block tag=creativeatmosphere:crop_seasons/warm_dry n=\d+\b (?=.*[=,]hearthandharvest:sunflower_stem\b)
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 
 ## CQ-HH-301
@@ -11144,7 +11144,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 ## SQ-HH-1550 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
 @group A
 @commands `/setblock 506 -61 520 minecraft:farmland`; `/setblock 506 -60 520 hearthandharvest:hops[age=0,facing=north]`; `/gamerule randomTickSpeed 3000`; wait 10 s; `/execute if block 506 -60 520 hearthandharvest:hops[age=4,facing=north]`; `/gamerule randomTickSpeed 3`
-@pass "Test passed" (HNH-76). In winter a Creative Calendar season may stop growth: run at an in-season date (crop season is `autumn_fruit`, J row)
+@pass "Test passed" (HNH-76). In winter a Creative Atmosphere season may stop growth: run at an in-season date (crop season is `autumn_fruit`, J row)
 @fails `randomTick`; `onCropsGrowPre`; `crop_seasons.json`
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
 ## SQ-HH-1551 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)

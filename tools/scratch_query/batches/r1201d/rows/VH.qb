@@ -355,6 +355,6 @@ look jump height on porous flesh about half (the jump READ lines: dy); no bounce
 @group client, survival, 2026-11-10 Compat jar
 @commands BR-58 in [blockrunner.md](../blockrunner.md): 10-high porous flesh pillar beside a honey pillar; jump off pressed against each; repeat with a pig; try plain flesh; repeat on a Banana Slug Slime Block pillar
 @pass LOOK: both slide at the same speed with sound and flesh particles, no fall damage; no slide on top, without contact, or on plain flesh
-@fails `Mixing InsideBlocksMixin` in latest.log (was WallSlideMixin); `#creativecompat:wall_slide` holds porous flesh (`/execute if block ~ ~ ~ #creativecompat:wall_slide`)
+@fails `Mixing InsideBlocksMixin` in latest.log (was WallSlideMixin); `#creativeatmosphere:wall_slide` holds porous flesh (`/execute if block ~ ~ ~ #creativeatmosphere:wall_slide`)
 @superseded hand check in feature_writeup/testing/user_checks.md
 

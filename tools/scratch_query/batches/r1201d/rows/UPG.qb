@@ -148,7 +148,7 @@ look swaps lines: every creativeengineering Equipment and Magic id remapped, 0 u
 @group A
 @boot 2
 @commands Same boot: the cardboard box, Botanist Pot, jar and nightstand; set off TNT near a mob (shrapnel); `/data get block` each
-@pass Box, pot, jar fluid and nightstand items present; the jar and nightstand caps read `creativecompat:jar_fluid_pipes` / `creativecompat:nightstand_storage`; shrapnel entities spawn as `creativecompat:shrapnel`; the monster box reward table (config `rewardTable`) still drops
+@pass Box, pot, jar fluid and nightstand items present; the jar and nightstand caps read `creativecompat:jar_fluid_pipes` / `creativecompat:nightstand_storage`; shrapnel entities spawn as `creativeatmosphere:shrapnel`; the monster box reward table (config `rewardTable`) still drops
 @fails Contents gone: `capabilities` entry in Compat's swap list, `SwapLists.renameCapabilityKeys`. Reward empty: `config/creativecompat-common.toml` still names `creativeengineering:misc/monster_box_reward`
 @from rows/NSM.qb SQ-NSM-03 (r1118 R3: was its fixture copy)
 > forceload add 0 0 24 16
@@ -164,7 +164,7 @@ expect verb=state pos=2,-60,4 state="?creativeengineering:weathered_cardboard_bo
 expect verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:poppy\\"
 expect verb=be be=\S+ nbt=.*creativecompat:jar_fluid_pipes
 expect verb=be be=\S+ nbt=.*minecraft:book
-expect \[nsmprobe\] spawned creativecompat:shrapnel
+expect \[nsmprobe\] spawned creativeatmosphere:shrapnel
 reject \[nsmprobe\] spawned creativeengineering:
 reject creativeengineering:misc/monster_box_reward
 reject \[cdevtest\] verb=\S+ done=0

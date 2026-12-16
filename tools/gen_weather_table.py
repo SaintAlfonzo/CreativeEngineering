@@ -5,15 +5,15 @@
 
 Writes feature_writeup/weather_by_biome.md (generated reference; the hand-written side is
 feature_writeup/weather.md). Rerun after `/dumpbiomes`, after adding or updating biome mods, after
-`/dumpclimate`, or after editing season_types.json, the Serene Seasons configs or creativeelements-common.toml
+`/dumpclimate`, or after editing season_types.json, the Serene Seasons configs or creativeatmosphere-common.toml
 [temperature]. Exit code 1 when season_types.json has problems (unknown ids, a biome in two lists) or the Creative
 Elements harness cannot run.
 
-Rain or snow (CS-197, CS-210, row temperature #117): Creative Elements' temperature/Precipitation decides it for
+Rain or snow (CS-197, CS-210, row temperature #117): Creative Atmosphere's temperature/Precipitation decides it for
 every biome with a season type, the extreme cold tag or a listed cave biome. This script does not restate that rule:
-it compiles tools/temperature_test/.../PrecipTable.java against development/creativeElements/build/classes (run
-`./gradlew :creativeElements:compileJava --offline` first) and runs TempCurves.precipSnows over whole years with the
-numbers of config/creativeelements-common.toml. Whether anything falls at all (the season rain rule, Creative Calendar
+it compiles tools/temperature_test/.../PrecipTable.java against development/creativeAtmosphere/build/classes (run
+`./gradlew :creativeAtmosphere:compileJava --offline` first) and runs TempCurves.precipSnows over whole years with the
+numbers of config/creativeatmosphere-common.toml. Whether anything falls at all (the season rain rule, Creative Atmosphere
 SeasonHooksTypesMixin.typedRain and SeasonTypes.precipitationAt) and untagged biomes (Serene Seasons' own answer) are
 restated here.
 
@@ -22,7 +22,7 @@ Inputs:
   precipitation, and the dimensions whose biome source can place it.
 - kubejs/generation_scripts/worldgen/season_types.json: the pack's season types (arid, frozen, dry, tropical,
   temperate, cold, adaptive, permanent, fungal), applied in game as biome tags by
-  kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js and Creative Calendar seasons/SeasonTypes.
+  kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js and Creative Atmosphere seasons/SeasonTypes.
 - Biome jsons (vanilla, Forge, mod jars, kubejs/data, via gen_crop_worldgen_table): temperature_modifier, and
   the is_ocean / is_river / is_beach tags.
 - kubejs/generation_scripts/worldgen/biome_config.json: post-tuning share of each dimension per biome.
@@ -32,13 +32,13 @@ Inputs:
 - configs_edited/server_config/sereneseasons-server.toml (the pack's server copy) and Serene Seasons' built-in
   defaults (what single-player worlds get: the pack ships no defaultconfigs/ copy), config/sereneseasons/
   seasons.toml, config/betterdays-common.toml, saves/*/serverconfig and saves/*/data/seasons.dat.
-- config/creativeelements-common.toml [temperature] (rule numbers, height snowlines, pits, cave biome values) and
-  kubejs/data/creativeelements/kubejs/tags/snow_tags.js (the extreme cold tag creativecompat:snow_height/frozen,
+- config/creativeatmosphere-common.toml [temperature] (rule numbers, height snowlines, pits, cave biome values) and
+  kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js (the extreme cold tag creativeatmosphere:snow_height/frozen,
   block_dict.js ids).
 
 The rules restate vanilla 1.19.2 (Biome, LevelRenderer.renderSnowAndRain, ServerLevel.tickChunk), Serene
 Seasons 8.1.0.24 (SeasonHooks, BiomeConfig, SeasonTime, MixinLevelRenderer, transformers/temperature.js) read
-from the decompiled jars, and the Creative Calendar season mixins (seasons/SeasonTypes.java,
+from the decompiled jars, and the Creative Atmosphere season mixins (seasons/SeasonTypes.java,
 mixin/SeasonHooksTypesMixin.java). The writeup's section 1 cites each one.
 """
 import gzip
@@ -63,14 +63,14 @@ CLIMATE = INSTANCE / 'kubejs/generation_scripts/worldgen/climate/minecraft__over
 SEASON_TYPES = INSTANCE / 'kubejs/generation_scripts/worldgen/season_types.json'
 SS_PACK = INSTANCE / 'configs_edited/server_config/sereneseasons-server.toml'
 SS_SEASONS = INSTANCE / 'config/sereneseasons/seasons.toml'
-CE_CONFIG = INSTANCE / 'config/creativecalendar-common.toml'  # Creative Calendar's [seasons] (creative_calendar.md 4.3)
+CE_CONFIG = INSTANCE / 'config/creativeatmosphere-common.toml'  # Creative Atmosphere's [seasons] (creative_calendar.md 4.3)
 BETTER_DAYS = INSTANCE / 'config/betterdays-common.toml'
 SAVES = INSTANCE / 'saves'
-ELEMENTS_CONFIG = INSTANCE / 'config/creativeelements-common.toml'
-ELEMENTS_SRC = INSTANCE / 'development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature'
-ELEMENTS_CLASSES = INSTANCE / 'development/creativeElements/build/classes/java/main'
-PRECIP_TABLE = INSTANCE / 'tools/temperature_test/com/SaintAlfonzo/creativeelements/temperature/PrecipTable.java'
-SNOW_TAGS = INSTANCE / 'kubejs/data/creativeelements/kubejs/tags/snow_tags.js'
+ELEMENTS_CONFIG = INSTANCE / 'config/creativeatmosphere-common.toml'
+ELEMENTS_SRC = INSTANCE / 'development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature'
+ELEMENTS_CLASSES = INSTANCE / 'development/creativeAtmosphere/build/classes/java/main'
+PRECIP_TABLE = INSTANCE / 'tools/temperature_test/com/SaintAlfonzo/creativeatmosphere/temperature/PrecipTable.java'
+SNOW_TAGS = INSTANCE / 'kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js'
 BLOCK_DICT = INSTANCE / 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js'
 SIM_YEARS = 4        # years from a new world the harness runs (the day fluctuation differs each half day)
 SIM_STEP = 100       # ticks between samples
@@ -105,7 +105,7 @@ SEASON_WORDS = ['spring', 'summer', 'autumn', 'winter']
 SUB_IDS = [f'{part}_{season}' for season in SEASON_WORDS for part in ('early', 'mid', 'late')]
 WINTER = {9, 10, 11}
 
-# filled by main() from the Creative Elements harness (load_elements): see Elements
+# filled by main() from the Creative Atmosphere harness (load_elements): see Elements
 ELEMENTS = None
 WET = {3, 4, 5}
 
@@ -121,7 +121,7 @@ TAGGED = ['arid', 'frozen', 'permanent_winter', 'permanent_spring', 'permanent_s
 FROZEN_LIKE = ('frozen', 'permanent_winter')
 # SeasonTypes.COLD_SNOW: Late Autumn to Early Spring (Serene Seasons temperature only; rain or snow is Elements')
 COLD_SNOW = {8, 9, 10, 11, 0}
-# season type -> Creative Elements climate (WorldTemperature.climate(SeasonTypes.Type)); untagged: SEASONLESS (None)
+# season type -> Creative Atmosphere climate (WorldTemperature.climate(SeasonTypes.Type)); untagged: SEASONLESS (None)
 CLIMATE_OF = {'temperate': 'TEMPERATE', 'cold': 'COLD', 'tropical': 'TROPICAL', 'dry': 'DRY', 'arid': 'ARID',
 			  'frozen': 'FROZEN', 'permanent_spring': 'PERMANENT_SPRING', 'permanent_summer': 'PERMANENT_SUMMER',
 			  'permanent_autumn': 'PERMANENT_AUTUMN', 'permanent_winter': 'PERMANENT_WINTER'}
@@ -139,7 +139,7 @@ CLASS_TITLES = [('arid', 'Arid'), ('fungal', 'Fungal (mushroom biomes: one seaso
 				('ss-temperate', 'Temperate by Serene Seasons\' rule (untagged)'),
 				('permanent_spring', 'Permanent spring'), ('permanent_summer', 'Permanent summer'),
 				('permanent_autumn', 'Permanent autumn'), ('permanent_winter', 'Permanent winter (frozen, shown as Winter)'),
-				('cave', 'Cave biomes (Creative Elements cave value decides rain or snow)'),
+				('cave', 'Cave biomes (Creative Atmosphere cave value decides rain or snow)'),
 				('adaptive', 'Adaptive (rivers and beaches)'), ('off', 'Seasons off (blacklisted)')]
 SEASONAL = ('temperate', 'cold', 'ss-temperate')
 WET_DRY = ('dry', 'tropical', 'ss-tropical')
@@ -261,7 +261,7 @@ def sea_level_temp(b, cls, sub):
 
 
 class Elements:
-	"""Creative Elements' rain-or-snow answer (CS-197), from the PrecipTable harness: per climate and sub-season the
+	"""Creative Atmosphere's rain-or-snow answer (CS-197), from the PrecipTable harness: per climate and sub-season the
     share of the time it snows on the ground below the height snowline (time of day, season gradient and day
     fluctuation included), the climate's height snowline, the cave biome values and the extreme cold tag."""
 
@@ -301,7 +301,7 @@ def toml_raw(body, key):
 	return m.group(1) if m else None
 
 
-# creativeelements-common.toml [temperature.*] key -> TempParams field (TempConfig.build)
+# creativeatmosphere-common.toml [temperature.*] key -> TempParams field (TempConfig.build)
 ELEMENTS_KEYS = {
 	'scale': {'edges': 'edges'},
 	'climate': {k: k for k in ('temperate', 'cold', 'tropical', 'dry', 'arid', 'frozen', 'extremeCold', 'seasonless',
@@ -321,7 +321,7 @@ ELEMENTS_DEFAULTS = {'edges': [10, 25, 40, 60, 75, 90], 'precipDecisionY': 48, '
 
 
 def extreme_cold_biomes():
-	"""Biome ids in creativecompat:snow_height/frozen (snow_tags.js through block_dict.js); the tag id is checked
+	"""Biome ids in creativeatmosphere:snow_height/frozen (snow_tags.js through block_dict.js); the tag id is checked
     against the config's extremeColdTag by the caller."""
 	ids = dict(re.findall(r"^b\.(\w+)\s*=\s*'([^']+)'", BLOCK_DICT.read_text(), re.M))
 	m = re.search(r't_snow_height_frozen,\s*\[(.*?)\]', SNOW_TAGS.read_text(), re.S)
@@ -359,15 +359,15 @@ def load_elements(ss_cfg):
 		except ValueError:
 			problems.append(f'cave line not understood: {line}')
 	tag = toml_value(toml_section(text, 'temperature.climate'), 'extremeColdTag')
-	extreme = extreme_cold_biomes() if tag in (None, 'creativecompat:snow_height/frozen') else set()
-	if tag not in (None, 'creativecompat:snow_height/frozen'):
-		problems.append(f'extremeColdTag `{tag}` is not read by this script (it knows creativecompat:snow_height/frozen)')
-	if not (ELEMENTS_CLASSES / 'com/SaintAlfonzo/creativeelements/temperature/TempCurves.class').exists():
-		raise SystemExit(f'gen_weather_table: no Creative Elements classes; run ./gradlew :creativeElements:compileJava --offline')
-	cls_time = (ELEMENTS_CLASSES / 'com/SaintAlfonzo/creativeelements/temperature/TempCurves.class').stat().st_mtime
+	extreme = extreme_cold_biomes() if tag in (None, 'creativeatmosphere:snow_height/frozen') else set()
+	if tag not in (None, 'creativeatmosphere:snow_height/frozen'):
+		problems.append(f'extremeColdTag `{tag}` is not read by this script (it knows creativeatmosphere:snow_height/frozen)')
+	if not (ELEMENTS_CLASSES / 'com/SaintAlfonzo/creativeatmosphere/temperature/TempCurves.class').exists():
+		raise SystemExit(f'gen_weather_table: no Creative Atmosphere classes; run ./gradlew :creativeAtmosphere:compileJava --offline')
+	cls_time = (ELEMENTS_CLASSES / 'com/SaintAlfonzo/creativeatmosphere/temperature/TempCurves.class').stat().st_mtime
 	stale = sorted(f.name for f in ELEMENTS_SRC.glob('Temp*.java') if f.stat().st_mtime > cls_time)
 	if stale:
-		problems.append(f'Creative Elements classes older than {", ".join(stale)}: rerun `./gradlew :creativeElements:compileJava --offline`')
+		problems.append(f'Creative Atmosphere classes older than {", ".join(stale)}: rerun `./gradlew :creativeAtmosphere:compileJava --offline`')
 	with tempfile.TemporaryDirectory() as tmp:
 		ov = os.path.join(tmp, 'overrides.txt')
 		with open(ov, 'w') as f:
@@ -375,7 +375,7 @@ def load_elements(ss_cfg):
 		subprocess.run(['javac', '-proc:none', '-nowarn', '-cp', str(ELEMENTS_CLASSES), '-d', tmp, str(PRECIP_TABLE)],
 					   check=True)
 		out = subprocess.run(['java', '-cp', f'{tmp}{os.pathsep}{ELEMENTS_CLASSES}',
-							  'com.SaintAlfonzo.creativeelements.temperature.PrecipTable', ov,
+							  'com.SaintAlfonzo.creativeatmosphere.temperature.PrecipTable', ov,
 							  str(ss_cfg['sub_season_duration']), str(ss_cfg['day_duration']), str(SIM_YEARS), str(SIM_STEP)],
 							 check=True, capture_output=True, text=True).stdout
 	share, line = defaultdict(lambda: [0.0] * 12), {}
@@ -396,7 +396,7 @@ def cell(b, cls, sub, raw=False):
     fluctuation cross the snow edge), - nothing, R! rain in a biome that declares no precipitation (Serene Seasons'
     own tropical Mid Wet, outside the dry type), -* nothing falls but snow layers still settle during storms
     (shouldSnow ignores the declaration), ~ adaptive (takes the land's cell). raw=True: Serene Seasons alone (no
-    season types, no Creative Elements).
+    season types, no Creative Atmosphere).
     """
 	if cls == 'adaptive':
 		return '~'
@@ -446,7 +446,7 @@ def snow_line(t):
 
 
 def biome_snow_line(b, cls):
-	"""The snow line column: the climate's fixed height snowline where Creative Elements decides (a cave biome has
+	"""The snow line column: the climate's fixed height snowline where Creative Atmosphere decides (a cave biome has
     none: its value decides at every height), else Serene Seasons' height line from the warmest to the coldest
     sub-season."""
 	c = ELEMENTS.climate(b.id, cls)
@@ -630,14 +630,14 @@ def main():
 	w('# Weather by biome (generated)\n')
 	w('Generated by `python3 tools/gen_weather_table.py`. Do not edit by hand. Rerun after `/dumpbiomes`, '
 	  '`/dumpclimate`, adding or updating biome mods, or editing `season_types.json`, the Serene Seasons configs or '
-	  '`creativeelements-common.toml` `[temperature]`; after a Creative Elements rule change, compile it first '
-	  '(`./gradlew :creativeElements:compileJava --offline`): the rain-or-snow cells come from its own rule classes. '
+	  '`creativeatmosphere-common.toml` `[temperature]`; after a Creative Atmosphere rule change, compile it first '
+	  '(`./gradlew :creativeAtmosphere:compileJava --offline`): the rain-or-snow cells come from its own rule classes. '
 	  'The hand-written side (design, decisions, tests) is [weather.md](weather.md).\n')
 	w('What falls from the sky in every biome, in every Serene Seasons sub-season, as the pack is configured now. '
 	  'Section 1 is the rules, section 2 the problems the generator finds, section 3 the overworld table, '
 	  'section 4 the other dimensions, section 5 the calendar and the local worlds.\n')
 	if types is None:
-		w('**`creativecalendar-common.toml` `[seasons] enabled = false`: the season types are off, Serene Seasons\' own rules apply.**\n')
+		w('**`creativeatmosphere-common.toml` `[seasons] enabled = false`: the season types are off, Serene Seasons\' own rules apply.**\n')
 
 	# ── 1. rules
 	w('## 1. How it is decided\n')
@@ -647,7 +647,7 @@ def main():
 	  '`none`, and for `rain` or `snow` draws snow when the temperature at that block is below 0.15 and rain '
 	  'otherwise. So a `snow` biome at 0.2 shows rain, and a `rain` biome at 0.0 shows snow.')
 	w('- **Height**: above y80 the temperature drops 0.05 per 40 blocks (plus or minus 8 blocks of noise), '
-	  '`Biome.getHeightAdjustedTemperature`. In the pack this only matters where Creative Elements does not decide '
+	  '`Biome.getHeightAdjustedTemperature`. In the pack this only matters where Creative Atmosphere does not decide '
 	  '(1.4): untagged biomes and the other dimensions, whose "snow line" column is where that crosses 0.15.')
 	w('- **Temperature modifier** `frozen` (frozen oceans): patches of the biome read 0.2 instead of the base.')
 	w('- **Gameplay rain** (`Level.isRainingAt`: fire put out, cauldrons, enderman damage, riptide, lightning '
@@ -675,14 +675,14 @@ def main():
 	w('- Other tropical seasons: the declared precipitation, as vanilla.')
 	w('- `isRainingAtHook` returns true for any tropical biome without checking the temperature.\n')
 	w('The renderer, the gameplay rain check, snow layers, freezing, melting and snow golem burning all use the '
-	  'seasonal temperature (coremod `transformers/temperature.js` plus the mixins); in the pack Creative Elements '
+	  'seasonal temperature (coremod `transformers/temperature.js` plus the mixins); in the pack Creative Atmosphere '
 	  'rewrites that temperature where it decides rain or snow (1.4). `generate_snow_ice` = '
 	  f'`{str(toml_value(seasons_txt, "generate_snow_ice")).lower()}`, `change_weather_frequency` = '
 	  f'`{str(toml_value(seasons_txt, "change_weather_frequency")).lower()}` (`RandomUpdateHandler.adjustWeatherFrequency`: '
 	  'in winter thunder is cleared and a dry spell longer than 1.5 days is cut to 0.5-1.5; in spring a dry spell '
 	  'longer than 4 days is cut to 0.5-4; in summer the wait for thunder is cut the same way to 0.5-1.5 days).\n')
-	w('### 1.3 The pack\'s season types (Creative Calendar `seasons/SeasonTypes`)\n')
-	w('Biome tags `creativecalendar:seasons/<type>` from `kubejs/generation_scripts/worldgen/season_types.json`; '
+	w('### 1.3 The pack\'s season types (Creative Atmosphere `seasons/SeasonTypes`)\n')
+	w('Biome tags `creativeatmosphere:seasons/<type>` from `kubejs/generation_scripts/worldgen/season_types.json`; '
 	  'details and tests in [weather.md](weather.md). A tagged biome ignores Serene Seasons\' tropical rule and its '
 	  'blacklist (oceans). Oceans that are not frozen-tagged get the seasonal weather but keep vanilla ice (they never '
 	  'freeze over); frozen oceans freeze with the season.\n')
@@ -710,23 +710,23 @@ def main():
 		w(f'| adaptive | {len(types["adaptive"])} (rivers, beaches) | the nearest land biome\'s, per column | the land\'s '
 		  '| the land\'s |')
 		w('| (untagged) | rest | Serene Seasons\' own rule (1.2) | | |\n')
-		w('"Weather" is whether anything falls (Creative Calendar `SeasonHooksTypesMixin.typedRain` and '
+		w('"Weather" is whether anything falls (Creative Atmosphere `SeasonHooksTypesMixin.typedRain` and '
 		  '`SeasonTypes.precipitationAt`); rain or snow is 1.4.\n')
 
-	# ── 1.4 Creative Elements
+	# ── 1.4 Creative Atmosphere
 	el = ELEMENTS
 	ep = el.params
 	edge = ep['edges'][1]
-	w('### 1.4 Rain or snow (Creative Elements `temperature/Precipitation`, CS-197)\n')
+	w('### 1.4 Rain or snow (Creative Atmosphere `temperature/Precipitation`, CS-197)\n')
 	if not el.enabled:
-		w('**`creativeelements-common.toml` `[temperature] enabled = false`: Creative Elements decides nothing; '
+		w('**`creativeatmosphere-common.toml` `[temperature] enabled = false`: Creative Atmosphere decides nothing; '
 		  'Serene Seasons\' temperature decides rain or snow everywhere (1.2).**\n')
 	w('Rows `temperature #117` (built) and `temperature #107`; rulings [plan_cold_sweat.md](plan_cold_sweat.md) 11.16. '
-	  'Creative Elements sits at RETURN of Serene Seasons\' `getBiomeTemperature(Level, ...)` '
-	  '(`SereneSeasonsPrecipitationMixin`, after Creative Calendar has swapped a river or beach for its land) and holds '
+	  'Creative Atmosphere sits at RETURN of Serene Seasons\' `getBiomeTemperature(Level, ...)` '
+	  '(`SereneSeasonsPrecipitationMixin`, after Creative Atmosphere has swapped a river or beach for its land) and holds '
 	  'the temperature at 0.1 where it snows and 0.15 or warmer where it rains, so the renderer, Pretty Rain, snow '
 	  'layers, ice and melting all follow one answer. In Serene Seasons\' seasonal dimensions only, and only for a '
-	  'biome with a season type, in the extreme cold tag (`creativecompat:snow_height/frozen`: '
+	  'biome with a season type, in the extreme cold tag (`creativeatmosphere:snow_height/frozen`: '
 	  f'{len(el.extreme)} biomes) or on the cave list; every other biome keeps Serene Seasons\' answer.\n')
 	w(f'- **Cave biomes** (`[temperature.underground] caves`, {len(el.caves)} listed): a column open to the sky at '
 	  f'y{ep.get("precipDecisionY", 48):g} takes the surface biome\'s season answer (the pit rule, CS-214); in a covered '
@@ -840,7 +840,7 @@ def main():
 				 and ELEMENTS.climate(b.id, cls_of[b.id]) is None]
 	w(f'### 2.4 Declared snow, warm enough to rain ({len(snow_decl)})\n')
 	w('Data quirk (the biome json): these draw rain at sea level whenever the temperature is 0.15 or more. '
-	  'Only biomes where Creative Elements does not decide (1.4) are listed.\n')
+	  'Only biomes where Creative Atmosphere does not decide (1.4) are listed.\n')
 	for b in snow_decl:
 		cells = ' '.join(f'{SUBS[s]}:{cell(b, cls_of[b.id], s)}' for s in range(12))
 		w(f'- `{b.id}` base {b.base:g}, {cls_of[b.id]}: {cells}')
@@ -868,8 +868,8 @@ def main():
 	w('')
 
 	changed = [b for b in ow if any(cell(b, cls_raw[b.id], s, True) != cell(b, cls_of[b.id], s) for s in range(12))]
-	w(f'### 2.7 What the season types and Creative Elements change ({len(changed)} biomes)\n')
-	w('Cells with Serene Seasons alone (server config) against cells with the season types and Creative Elements\' '
+	w(f'### 2.7 What the season types and Creative Atmosphere change ({len(changed)} biomes)\n')
+	w('Cells with Serene Seasons alone (server config) against cells with the season types and Creative Atmosphere\' '
 	  'rain or snow. Adaptive biomes show `~` (they take the land\'s row).\n')
 	w('| Biome | Before | After |')
 	w('|---|---|---|')
@@ -900,7 +900,7 @@ def main():
 	  'gradient or the day fluctuation cross the snow edge; 1.4 has the share per climate), **-** nothing, **R!** '
 	  'Serene Seasons\' Mid Wet rain in a biome that declares none, **-\\*** nothing falls but snow layers settle, '
 	  '**~** adaptive. Snow line: from there up it always snows (the climate\'s fixed height snowline, 1.4); for '
-	  'biomes Creative Elements does not decide, Serene Seasons\' height line in the warmest, then the coldest '
+	  'biomes Creative Atmosphere does not decide, Serene Seasons\' height line in the warmest, then the coldest '
 	  'sub-season. Share: post-tuning surface share of the overworld. '
 	  'Bands: the climate temperature band the biome was sampled in, percent of its samples '
 	  '(frozen/cold/temperate/warm/hot are vanilla\'s five).\n')

@@ -17,9 +17,9 @@
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-06
-@@jars creativeelements creativecompat creativecalendar creativedelight creativeloot creativedevtools
+@@jars creativeatmosphere creativecompat creativeatmosphere creativedelight creativeloot creativedevtools
 @@sources feature_writeup/snow_real_magic.md feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java kubejs/data/creativeelements/kubejs
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java kubejs/data/creativeatmosphere/kubejs
 @@table world
 
 ## SRM-01 | Boot with Snow! Real Magic: the mixins apply, Serene Seasons keeps its melt
@@ -27,14 +27,14 @@
 @group A
 @commands boot 1; grep the boot log
 @pass `SereneSeasons detected. Overriding melting behavior.`; the Calendar `Snow! Real Magic loaded: Serene Seasons still melts snow and ice` line; the Elements (or Compat) `Snow! Real Magic loaded: snow layers melt by its rules` line; no injection failure
-@fails the Calendar line missing: CalendarMixinPlugin.dropSrmMeltCancel did not find Snow! Real Magic's callback; an injection failure: a changed Snow! Real Magic target (SrmWorldTickMixin, SrmHooksMixin in Creative Elements)
+@fails the Calendar line missing: CalendarMixinPlugin.dropSrmMeltCancel did not find Snow! Real Magic's callback; an injection failure: a changed Snow! Real Magic target (SrmWorldTickMixin, SrmHooksMixin in Creative Atmosphere)
 @reviewed 2026-12-06
 @from SQ-SRM-01 (r1201d/rows/SRM.qb)
 bootexpect SereneSeasons detected\. Overriding melting behavior\.
-bootexpect \[creativecalendar\] Snow! Real Magic loaded: Serene Seasons still melts snow and ice
+bootexpect \[creativeatmosphere\] Snow! Real Magic loaded: Serene Seasons still melts snow and ice
 bootexpect \[creative(elements|compat)\] Snow! Real Magic loaded: snow layers melt by its rules
 bootreject Critical injection failure|InvalidInjectionException
-bootreject (?i)mixin.*creativeelements.*(fail|error)
+bootreject (?i)mixin.*creativeatmosphere.*(fail|error)
 bootreject Snow! Real Magic's Serene Seasons callback not found
 > cdevtest season minecraft:snowy_plains,minecraft:plains
 expect verb=season biome=minecraft:snowy_plains type=\S+
@@ -84,7 +84,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands four 30-block lanes walked at once by bots: stone, 3 snow layers, 3 layers on grass (`snowrealmagic:snow{Block:"minecraft:grass"}`), 3 layers on a sweet berry bush
 @pass snowy-grass ratio within 0.06 of the plain 3-layer ratio; snowy-bush ratio (to stone) 0.30 to 0.42 (the bush tier 0.36; Snow! Real Magic's extra 0.8 stuck would put it near 0.29 or lower)
 @fails snowy grass slower than snow: `snowrealmagic:snow` not in the passthrough layers tag or the collision hook; bush too slow: the 0.8 stuck still runs (PassThrough held plant tier, mod-integration #16)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagic.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java
 @reviewed 2026-12-06
 @from SRM-07 (CQ-SRM-01 superseded hand check)
 pace 0.5
@@ -140,7 +140,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands a plain oak stair and a snow-topped one (`snowrealmagic:stairs{Block:"minecraft:oak_stairs"}`), a bot spawned on each, BlockRunner modifier read
 @pass both bots read the same nonzero BlockRunner modifier (Wood 1.10x); WTHIT "Wood 1.10x" is the client half (snow_client.qb SRM-30)
 @fails the snowy stair "has no modifier" or a different value: CamoSpeed not reading Snow! Real Magic's held block (mod-integration #16)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagic.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java
 @reviewed 2026-12-06
 @from SRM-17; SQ-BR-02 (r1205/S4_blockrunner.qb) for the modifier read
 > forceload add 15192 15000 15239 15031
@@ -170,7 +170,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands four lanes walked at once by bare bots (glass reference at 1.00, 2, 5, 7 layers on stone), then the same sprinting
 @pass walk and sprint ratios to the glass lane (BlockRunner 1.00 tier): 2 layers 0.95, 5 layers 0.91, 7 layers 0.86 (1 - 0.75 x depth / 16, depth = half the pile), each within 0.06
 @fails all near 1.0: SnowPiles / SnowPileMotion walk value not applied; lower: BlockRunner's Snow tier or Snow! Real Magic drag stacked on the depth value (blockrunner #26)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPiles.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPiles.java
 @reviewed 2026-12-14
 @from SRM-05 (rewritten 2026-12-06 for blockrunner #26)
 pace 0.5
@@ -236,7 +236,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands a grass lane and a lane of 1 snow layer on grass, walked at once by bare bots
 @pass snow / grass ratio 0.95 to 1.05; the WTHIT line `Walk Through: 1.00x (1 layers)` is the client half (snow_client.qb BR-97c)
 @fails ratio near 0.75: BlockRunner's Snow tier applied to one layer; lower: minLayers still 2 for snow (SN-3, blockrunner #24)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface
 @reviewed 2026-12-06
 @from BR-97
 pace 0.5
@@ -270,7 +270,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands lanes of 2, 8 and 16 layers (two cells of 8) beside a stone lane; bare bots spawned on each pile's top, stand height read; all four walk at once
 @pass stand y: 2 layers -59.875, 8 layers -59.5, 16 layers -59.0 (half the pile); walk ratios to stone 0.95, 0.41, 0.31 each within 0.06 (8 and 16 layers: the pile's 0.81 and 0.63 times vanilla's full frozen slowdown 0.5, which SN-7 stacks on it; blockrunner #33); WTHIT `Walk Through: 0.95x (2 layers)` etc. is the client half (snow_client.qb BR-99c)
 @fails stand on top: the pile collision (SnowPileMotion.collision) not used for players; 16 layers about 0.15: BlockRunner's Snow tier of the lower pile cell stacked (SurfaceLayers.sunkInSnow); ratios: SnowPileMath.walk / depth, or the pile not read across cells (SnowPiles.at)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPiles.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPiles.java
 @reviewed 2026-12-14
 @from BR-99
 pace 0.5
@@ -337,7 +337,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands deep snow frost off (`[snow] deepSnowFrost false`, `/cdevreload elements`) so only suffocation could hurt; a vulnerable bare bot at the stand height of a 32-layer pile (eyes about 0.4 under the top), natural regeneration off, 10 s; frost back on
 @pass the bot stands at -58.0, health 20 and air 300 after 10 s; the white powder snow view is the client half (snow_client.qb BR-102c)
 @fails health lost: a full snow cell counts as suffocating at the eyes (vanilla snow layers 8 isSuffocating), the pile rules miss it
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/CameraSnowFogMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CameraSnowFogMixin.java
 @reviewed 2026-12-06
 @from BR-102
 pace 0.5
@@ -347,7 +347,7 @@ sleep 2
 > weather clear 1000000
 > difficulty normal
 > gamerule naturalRegeneration false
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml snow deepSnowFrost false
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml snow deepSnowFrost false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 15512 -60 15000 15559 -55 15031 minecraft:air
@@ -363,7 +363,7 @@ sleep 10
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); m=re.findall(r'verb=player name=b102 .*? y=(-?[0-9.]+) .*? health=([0-9.]+) .*? air=(-?\d+)', L)[-1]; y,h,a=float(m[0]),float(m[1]),int(m[2]); print('BR-102 y %s health %s air %s' % (y,h,a)); sys.exit(0 if abs(y+58.0) < 0.06 and h == 20 and a == 300 else 1)"
 > pbot remove b102
 > gamerule naturalRegeneration true
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml snow deepSnowFrost true
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml snow deepSnowFrost true
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 15512 -60 15000 15559 -55 15031 minecraft:air
@@ -375,7 +375,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands a 2-high powder snow lane (12 long, 3 wide) on stone and a stone lane; bots in a leather helmet (no boots: they sink) with deep snow frost off so vanilla's freeze slowdown stays out; both walk 10 blocks at once
 @pass powder / stone ratio 0.19 to 0.31 (stuck multiplier 0.55 sideways, SN-6); fall speed and the WTHIT 0.25x are LOOK / client (snow_client.qb BR-103c)
 @fails about 0.41: vanilla's 0.9 sideways stuck (MakeStuckInBlockMixin not applied); the bot stands on top: the helmet counted as warm boots (SnowLayers.warmFeet)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/MakeStuckInBlockMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/MakeStuckInBlockMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java
 @reviewed 2026-12-06
 @from BR-103
 pace 0.5
@@ -383,7 +383,7 @@ pace 0.5
 sleep 2
 > season set MID_WINTER
 > weather clear 1000000
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml snow deepSnowFrost false
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml snow deepSnowFrost false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 15576 -60 15000 15623 -55 15031 minecraft:air
@@ -411,7 +411,7 @@ shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').r
 look BR-103 fall speed unchanged (vertical 1.5 kept) is not timed here: owner or client check
 > pbot remove b103a
 > pbot remove b103b
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml snow deepSnowFrost true
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml snow deepSnowFrost true
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > fill 15576 -60 15000 15623 -55 15031 minecraft:air
@@ -424,7 +424,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands a bot in leather boots on a 32-layer pile (3 x 14): y read on top; walk 8 blocks; crouch 3 s, y read; back on top, crouch about 0.4 s and release, y read; walk 8 blocks at the caught depth
 @pass on top y -56.0; after the long crouch y -58.0 (bare stand height); after the short crouch a half block (y x 2 a whole number) between -58.0 and -56.5; the walk at the caught depth slower than on top
 @fails stays on top while crouching: PowderSnowWalkMixin / SnowPileMotion.target descending branch; y not a half block: the catch (halfStepBelow); same speed: the warm boot depth (depthUnder) not used for the walk
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/PowderSnowWalkMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/PowderSnowWalkMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowLayers.java
 @reviewed 2026-12-06
 @from BR-104
 pace 0.5
@@ -475,9 +475,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @family server/entities/gameplay
 @group A
 @commands a snow block floor; a bot spawned on it, y read; an item dropped on it, y read; `cdevtest tagsof minecraft:snow_block`
-@pass bot y -60 and item y -60.0 (full collision); block tags hold `creativecompat:sinking`; the 2 px view sink is the client half (snow_client.qb BR-105c)
-@fails bot lower: the sinking tag changed the collision; tag missing: snow_tags.js not loaded (Creative Elements scripts)
-@code kubejs/data/creativeelements/kubejs/tags/snow_tags.js
+@pass bot y -60 and item y -60.0 (full collision); block tags hold `creativeatmosphere:sinking`; the 2 px view sink is the client half (snow_client.qb BR-105c)
+@fails bot lower: the sinking tag changed the collision; tag missing: snow_tags.js not loaded (Creative Atmosphere scripts)
+@code kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js
 @reviewed 2026-12-06
 @from BR-105
 > forceload add 15704 15000 15751 15031
@@ -486,7 +486,7 @@ sleep 2
 > fill 15704 -60 15000 15751 -55 15031 minecraft:air
 > fill 15706 -61 15004 15712 -61 15008 minecraft:snow_block
 > cdevtest tagsof minecraft:snow_block
-expect verb=tagsof id=minecraft:snow_block block_tags=\S*creativecompat:sinking
+expect verb=tagsof id=minecraft:snow_block block_tags=\S*creativeatmosphere:sinking
 > pbot spawn b105 15707.5 -60 15005.5 minecraft:overworld survival
 sleep 4
 > cdevtest player b105
@@ -507,7 +507,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands `cdevtest tag item minecraft:freeze_immune_wearables`, `cdevtest tag entity minecraft:freeze_immune_entity_types`
 @pass items hold leather boots, wardrobe:fox_hat_helmet, immersive_armors:robe_chestplate and robe_boots; not minecraft:iron_helmet, vinery:straw_hat, minecraft:leather; mobs hold goat, sheep, fox, llama; the tooltip and JEI page are the client half (snow_client.qb BR-106c)
 @fails snow_tags.js item or entity_type block not loaded, or an id in item_dict.js wrong (KubeJS server log names it)
-@code kubejs/data/creativeelements/kubejs/tags/snow_tags.js
+@code kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js
 @reviewed 2026-12-06
 @from BR-106
 > cdevtest tag item minecraft:freeze_immune_wearables
@@ -528,7 +528,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @commands a bot holding snow layers clicks the top of 7 layers (makes 8), then once more; state read; the 8-layer cell broken with an iron shovel; a second 8-layer cell rolled with a Silk Touch shovel
 @pass after the click `minecraft:snow[layers=8]` (no snow block, no snowrealmagic block); the shovel break drops `minecraft:snowball:8`; the Silk Touch roll drops `minecraft:snow:8`; WTHIT "Snow Block" and the look are the client half (snow_client.qb SRM-33c)
 @fails `minecraft:snow_block`: snowFullBecomesBlock true (Compat or Elements default, SN-1); Silk Touch gives a snow block: snow_loot.js rewrite skipped (Creative Loot log `[skip] snow layer silk touch`)
-@code kubejs/data/creativeelements/kubejs/snow_loot.js development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java
+@code kubejs/data/creativeatmosphere/kubejs/snow_loot.js development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java
 @reviewed 2026-12-06
 @from SRM-33
 pace 0.5
@@ -572,7 +572,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands ice, packed ice, securitycraft reinforced ice and reinforced packed ice in the floor; a bot holding snow clicks the top of each; then layers on an ice and a packed ice block on stone, each ice replaced by water as a melt does (`cdevtest place ... flags=3`)
 @pass a `minecraft:snow[layers=1]` above each of the four; after the water replaces the ice the layer above is gone (no floating snow); snowfall settling on an ice patch is SRM-35b (section 2)
 @fails no layer: `#minecraft:snow_layer_cannot_survive_on` still holds the block (snow_tags.js, mod-integration #61); floating snow: canSurvive not rechecked on the neighbor update
-@code kubejs/data/creativeelements/kubejs/tags/snow_tags.js
+@code kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js
 @reviewed 2026-12-06
 @from SRM-35
 pace 0.5
@@ -625,23 +625,23 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @family server/data/gameplay
 @group A
 @commands `cdevtest makes` for snow block, snow layer and snowball; `cdevtest rdetail` on the pack's snow block recipe
-@pass a creativeelements shaped recipe makes `minecraft:snow_block*1` from 9 snowballs; a creativeelements shaped recipe makes `minecraft:snow*24`; shapeless snowball -> layer and layer -> snowball (each *1); the vanilla `minecraft:snow_block` and `minecraft:snow` recipes are gone; Vintage Improvements' vibrating table makes 1 snowball from a layer
+@pass a creativeatmosphere shaped recipe makes `minecraft:snow_block*1` from 9 snowballs; a creativeatmosphere shaped recipe makes `minecraft:snow*24`; shapeless snowball -> layer and layer -> snowball (each *1); the vanilla `minecraft:snow_block` and `minecraft:snow` recipes are gone; Vintage Improvements' vibrating table makes 1 snowball from a layer
 @fails vanilla ids still listed: snow_recipes.js not loaded (KubeJS server log); 9 snowballs missing: the NCH shaped pattern
-@code kubejs/data/creativeelements/kubejs/snow_recipes.js
+@code kubejs/data/creativeatmosphere/kubejs/snow_recipes.js
 @reviewed 2026-12-06
 @from SRM-37
 > cdevtest makes minecraft:snow_block
-capture SB verb=makes id=(creativeelements:\S+) result=minecraft:snow_block\*1 serializer=minecraft:crafting_shaped
+capture SB verb=makes id=(creativeatmosphere:\S+) result=minecraft:snow_block\*1 serializer=minecraft:crafting_shaped
 reject verb=makes id=minecraft:snow_block result=
 > cdevtest rdetail {SB}
-expect verb=rdetail id=creativeelements:\S+ .*ingredients=(minecraft:snowball,){8}minecraft:snowball\s*$
+expect verb=rdetail id=creativeatmosphere:\S+ .*ingredients=(minecraft:snowball,){8}minecraft:snowball\s*$
 > cdevtest makes minecraft:snow
-expect verb=makes id=creativeelements:\S+ result=minecraft:snow\*24 serializer=minecraft:crafting_shaped
-expect verb=makes id=creativeelements:\S+ result=minecraft:snow\*1 serializer=minecraft:crafting_shapeless
+expect verb=makes id=creativeatmosphere:\S+ result=minecraft:snow\*24 serializer=minecraft:crafting_shaped
+expect verb=makes id=creativeatmosphere:\S+ result=minecraft:snow\*1 serializer=minecraft:crafting_shapeless
 reject verb=makes id=minecraft:snow result=
 > cdevtest makes minecraft:snowball
-expect verb=makes id=creativeelements:\S+ result=minecraft:snowball\*1 serializer=minecraft:crafting_shapeless
-expect verb=makes id=creativeelements:\S+ result=minecraft:snowball\*1 serializer=vintageimprovements:\S+
+expect verb=makes id=creativeatmosphere:\S+ result=minecraft:snowball\*1 serializer=minecraft:crafting_shapeless
+expect verb=makes id=creativeatmosphere:\S+ result=minecraft:snowball\*1 serializer=vintageimprovements:\S+
 reject verb=makes id=vintageimprovements:vibrating/snow result=
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
@@ -650,7 +650,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @commands `cdevtest loot` with a Silk Touch shovel on 8 layers; `cdevtest break` of 1 layer with an iron shovel; `cdevtest loot` of a snow block with an iron shovel, 200 rolls; `cdevtest makes minecraft:snow_block`
 @pass Silk Touch `minecraft:snow:8` a roll; the shovel break drops `minecraft:snowball:1`; the snow block 200 rolls between 800 and 1600 snowballs (mean 6); no `create_dd:freezing/snow` recipe
 @fails the shovel break drops nothing (vanilla loot table changed); snow block 4 a roll: snow_loot.js rewrite skipped (`[skip] snow block snowballs`)
-@code kubejs/data/creativeelements/kubejs/snow_loot.js kubejs/data/creativeelements/kubejs/snow_recipes.js
+@code kubejs/data/creativeatmosphere/kubejs/snow_loot.js kubejs/data/creativeatmosphere/kubejs/snow_recipes.js
 @reviewed 2026-12-06
 @from SRM-38
 > forceload add 16024 15000 16071 15031
@@ -754,7 +754,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @commands 3 salt layers on stone: a bot clicks with an iron shovel, then sneaks and clicks with an empty hand, then clicks holding snow; a 3-salt-layer on a stone pillar whose pillar is removed; pigs (40 health, movement 0) dropped 10 blocks onto 6 salt layers and onto stone
 @pass the salt stays `vintagedelight:salt[layers=3]` through the three clicks and no snowball is dropped; the pillar salt lands as `vintagedelight:salt` (no `snowrealmagic:snow` entity seen); the two pigs have the same health, below 40
 @fails a layer lost or a snowball: the salt guard in SnowRealMagic.onUse (notSnowLayer) or SaltLayerBlock.use; snow on the salt: SaltLayerBlock placement override; less damage on salt: the layer fall rule (BR-92)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagic.java development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java
 @reviewed 2026-12-06
 @from SQ-SRM-10 (r1201d/rows/SRM.qb) passed
 pace 0.5
@@ -813,7 +813,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands a bot with an iron shovel clicks 5 layers and 1 layer; with an empty hand sneak-clicks 3 layers; with an empty hand plain-clicks another 3 layers
 @pass 5 -> 3 layers and a drop of 2 snowballs; 1 -> air and 1 snowball; sneak -> 2 layers and 1 snowball in the bot's inventory; plain click -> still 3 layers (it may turn into `snowrealmagic:snow[layers=3]` with its look off, SRM-31)
 @fails 4 layers: the 2-layer shovel scoop (SrmUseMixin) not applied; no snowball: drop skipped; plain click took a layer: sneakSnowball path runs without sneaking
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagic.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java
 @reviewed 2026-12-06
 @from SQ-SRM-09, SQ-SRM-10 (r1201d/rows/SRM.qb) passed
 pace 0.5
@@ -873,7 +873,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands 256 piles of 8 snow layers each touching a salt block, random ticks off, one melt tick read; then Salt Melt used on a fresh 8-layer pile
 @pass among the melted piles about 55% at 7, 35% at 6, 10% at 5, none lower; the Salt Melt pile at 4 layers
 @fails all at 7: `saltSourceSnowLayerOdds` not read (Melting.rollLayers); Salt Melt pile at 5: `saltMeltSnowLayers` still 3
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting
 @reviewed 2026-12-06
 @from SQ-SRM-14 (r1203/w1_gameplay.qb) passed
 > forceload add 16280 15000 16327 15047
@@ -923,7 +923,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands Snow! Real Magic fences set holding 3, 6 and 3 layers (`snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:N}`, the saved form); survival breaks (`/cdevtest break`) with an iron axe on 3 and 6, an iron shovel on 3; a plain 3-layer snow layer's shovel loot as the reference; the same three by a creative bot
 @pass survival: axe on 3 -> a 3-layer snow layer stays, drops 1 oak fence; axe on 6 -> bare minecraft:oak_fence stays, no drops (the axe is not a snow tool); shovel on 3 -> bare oak fence stays, drops the snowballs a plain 3-layer snow layer drops to the shovel (captured reference); creative: the same three end states, every drop list `-`. Not covered: the break particles and sounds (client)
 @fails snow mined at 3 by the axe, or the fence gone at 6: SrmHeldSnow.onBreak (BURIED 5, hasCorrectToolForDrops on snow); no snowballs from the shovel: dropAndWear; creative drops: the isCreative return in dropAndWear; count not 3 or 6 after setblock: SrmLookSaveMixin load (CreativeElementsLayers not read)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmHeldSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookSaveMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookOptionsMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmLookSaveMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmLookOptionsMixin.java
 @reviewed 2026-12-14
 pace 0.5
 > forceload add 16344 15000 16391 15031
@@ -985,7 +985,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands Snow! Real Magic holders set from their saved form: fence 5 layers (shovel, then sneak-hand clicks until bare), fence 5 (Salt Melt x3), oak stairs 4 (shovel; a second one Salt Melt x2), top oak slab with 3 under it (shovel; a second one Salt Melt x2); a bottom slab holding 4 beside a torch and a control slab holding 4 without one, randomTickSpeed 100, 6000 ticks warped with a watch on the torch slab's block entity
 @pass fence: shovel 5 -> 3 and 2 snowballs dropped; sneak hand 3 -> 2 with a snowball in the bot's inventory, then 1 (still a holder, no CreativeElementsLayers), then bare minecraft:oak_fence; Salt Melt fence 5 -> 3 -> 1 -> bare; stairs: shovel 4 -> 2 and 2 snowballs, Salt Melt 4 -> 2 -> bare minecraft:oak_stairs; top slab: shovel 3 -> 1 and 2 snowballs, Salt Melt 3 -> 1 -> bare minecraft:oak_slab[type=top]; torch slab: the watch shows 3 and 2 on the way down, then bare minecraft:oak_slab[type=bottom]; control slab still 4. Not covered: a salt block within range (the spec's alternative, a random roll), the scoop sounds (client)
 @fails 4 left after the shovel: the 2-layer scoop (SrmUseMixin) not reaching SrmHeldLayersMixin.onShovel; all snow gone at once: SrmHeldSnow.shovel / takeOne; salt took 1 or all: Melting.heldMelt (SALT_LAYERS 2); torch melted all at once or nothing: Melting heat path heldMelt(1) or the holder not a melt target (MeltTags); control melted: winter season not set (Serene Seasons melt) or SrmHeldSnow.meltTick
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmHeldSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagic.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHeldLayersMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmStairsMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting/Melting.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHeldLayersMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmStairsMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting/Melting.java
 @reviewed 2026-12-14
 pace 0.5
 > forceload add 16408 15000 16455 15031
@@ -1124,9 +1124,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06
-@@jars creativeelements creativecompat creativecalendar creativedevtools
+@@jars creativeatmosphere creativecompat creativeatmosphere creativedevtools
 @@sources feature_writeup/snow_real_magic.md feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java kubejs/data/creativeelements/kubejs
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java kubejs/data/creativeatmosphere/kubejs
 @@prep B: toml snowrealmagic-common.toml debug weatherTickSlowness 1
 @@text Every row locates the nearest snowy plains and builds at its own offset from it (SRM-04 0 0, SRM-26 +30 0,
 @@text SRM-35b 0 +30, SRM-36 +30 +30, BR-101 +30 +30, after SRM-36 clears it; the -50 0 spot is terralith:shield). weatherTickSlowness 1 makes each chunk roll snowfall every tick
@@ -1138,7 +1138,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands a 25 x 25 grass platform at y 140 by the snowy plains with one magma block in its middle; MID_WINTER, `/weather thunder`, 6000 ticks warped; snow counted in the 5 x 5 around the magma (every cell there within 3 of it: dx^2 + dz^2 + 1 <= 9) and on the whole platform
 @pass no snow (layers or snowy plants) in the 5 x 5 from y 141 to 145; snow elsewhere on the platform
 @fails snow inside: falling snow (blizzards) landing near magma (SrmHooksMixin placeLayersOn magma check) or SrmSnowfall's magmaBlocksFreezing; r1204 SQ-SRM-07 counted a 7 x 7, whose corners are 3.2 to 4.4 away and may hold snow
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmSnowfall.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHooksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting/Melting.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmSnowfall.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHooksMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting/Melting.java
 @reviewed 2026-12-06
 @from SQ-SRM-07 (r1203/w1_world.qb), rewritten to count by distance
 pace 0.5
@@ -1176,7 +1176,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands blizzard gamerules read; a 25 x 25 platform by the snowy plains, MID_WINTER; `/weather rain` 6100 ticks warped while `waitcount` watches for `snowrealmagic:snow` entities; layers read; `/weather thunder` 2000 ticks with the same watch, then 15 reads of the falling-snow entities' NBT (`Layers`) 2 s apart
 @pass gamerules 2 and 3500; rain: waitcount ends `timeout` (no falling snow) and the mean pile is inside the biome's natural range for its Calendar season type (FROZEN or WINTER 6 to 10, COLD 3 to 6, else 1 to 3); thunder: waitcount ends `ok` (falling snow) and every falling-snow entity read in thunder carries Layers 1 or 2 (writeup SRM-26: chunks of 1 to 2 layers; FallingSnowEntity NBT `Layers`)
 @fails rain makes no snow (r1204 SQ-SRM-13): SrmSnowfall not called (SrmWorldTickMixin, `[snow] ownSnowfall`) or ModUtil.coldEnoughToSnow false (plan_cold_sweat_decisions.md CS-38); falling snow in rain: the storm branch; no falling snow in thunder: blizzard() skipped (snowGravity, gamerules)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmSnowfall.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowHeights.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmWorldTickMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmSnowfall.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowHeights.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmWorldTickMixin.java
 @absent snowrealmagic:blizzardStrength snowrealmagic:snow (Snow! Real Magic gamerule and entity ids)
 @reviewed 2026-12-14
 @from SQ-SRM-13 (r1203/w1_world.qb), SQ-SRM-08 (r1201d/rows/SRM.qb)
@@ -1233,7 +1233,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands a 25 x 25 grass platform by the snowy plains with a 5 x 5 ice patch in its middle; MID_WINTER, `/weather rain` 3000 ticks warped; snow counted on the ice
 @pass at least 20 of the 25 ice cells carry snow at y 141
 @fails none: `#minecraft:snow_layer_cannot_survive_on` still holds ice for Snow! Real Magic's placeLayersOn (snow_tags.js, mod-integration #61)
-@code kubejs/data/creativeelements/kubejs/tags/snow_tags.js development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmSnowfall.java
+@code kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmSnowfall.java
 @reviewed 2026-12-06
 @from SRM-35
 pace 0.5
@@ -1270,7 +1270,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands a 25 x 25 grass platform by the snowy plains with a 3 x 3 dirt path and a 3 x 3 farmland; MID_WINTER, `/weather thunder` 12000 ticks warped; layers read (y 141 to 146); `/weather clear`, 5000 ticks (inside the 300 s delay), layers read; 21000 more ticks, layers read
 @pass storm: mean pile 28 to 36 layers, nothing at y 146, no `minecraft:snow_block`, the path and farmland piles 24 or more; 5000 ticks after: mean within 2 of the storm mean (not melting yet); 26000 after: mean at or under the natural top (10 for FROZEN or WINTER, 6 COLD, 3 else) plus 1
 @fails capped at 8: SRM's accumulation cap still in force (stormPeak not read); a snow block: snowFullBecomesBlock true (SN-1, SRM-11); no melt: StormSnow not recording (SrmHooksMixin beforePlace / afterPlace) or the delay counted in real time
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/StormSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmSnowfall.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowHeights.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHooksMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/StormSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmSnowfall.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowHeights.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHooksMixin.java
 @reviewed 2026-12-06
 @from SRM-36 SRM-11; SQ-SRM-20 (r1205/S1_snow.qb) for the platform
 pace 0.5
@@ -1326,7 +1326,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands a 48 x 48 grass platform by the snowy plains under 16 layers, midnight, difficulty normal; `cdevtest natspawn` monster 3000 calls (keep) on its center chunk; mobs on the platform listed; then the top cell removed (8 layers), mobs killed, natspawn again
 @pass deep: every mob on the platform is in `#minecraft:freeze_immune_entity_types` (strays, polar bears ...) and stands at the pile top (y 143.0) or above; 8 layers: at least one other mob (zombie, creeper, spider ...)
 @fails a zombie on the deep pile: SnowPileSpawns.onCheckSpawn not run for natural spawns; a stray inside the pile: the lift to p.top(); no mob at all in either pass: spawn conditions (light, difficulty), rerun with more calls
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileSpawns.java kubejs/data/creativeelements/kubejs/tags/snow_tags.js
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileSpawns.java kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js
 @reviewed 2026-12-06
 @from BR-101
 pace 0.5
@@ -1379,7 +1379,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands nearest taiga (its snow is seasonal, so winter thunder is a blizzard), a 13 x 13 grass platform at y 140 (on the located point itself), 3 oak fences in a line, a brick wall, an oak fence gate; MID_WINTER, `/weather thunder`, 12000 ticks warped with a 20-tick watch on the middle fence's block entity; block entities and the snow above each post read; save, `restart`, block entities read again; `/weather clear`, 240 s real, 24000 ticks warped with a watch, read again
 @pass storm: all 5 posts are snowrealmagic:fence / fence2 / wall / fence_gate holding CreativeElementsLayers:8 with snow layers above each (snow piles on the buried post); the watch count never falls during the storm, reaches 8 and passes at least 3 values below 8 (layer by layer); after the restart the 5 counts are unchanged; after the melt each column (held count + layers above) is at or under the natural top (10 FROZEN or WINTER, 6 COLD, 3 else; season type read at the platform's own biome) plus 1, and no watch step drops more than 2 layers at once (never all at once). Not covered: F3 and the snow pile count on the column (no verb; client), walking height on the buried post (client or owner), the look (SRM-44)
 @fails a post stays at 1: SrmHeldSnow.place not reached from SrmHooksMixin (placeLayersOn HEAD) or the convert branch; 8 but nothing above: the spill to the cell above, or Hooks.canSnowSurvive / SrmHeldSnow.fullBelow; counts lost on restart: SrmLookSaveMixin save/load (CreativeElementsLayers); melts all at once: SrmHeldSnow.meltTick not cancelling SRM's random tick (SrmHeldLayersMixin)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmHeldSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/StormSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHooksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHeldLayersMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookSaveMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/StormSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHooksMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHeldLayersMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmLookSaveMixin.java
 @reviewed 2026-12-16
 @from SRM-36 (storm, melt delay and natural top)
 # BF-FIX r1216b 2026-12-16: snowy plains are FROZEN, where thunder snows as plain snowfall since rule 11.19 (no blizzard):
@@ -1482,7 +1482,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands nearest snowy plains, a 13 x 13 grass platform at y 140 (offset +30 -30). Clear weather first: holders set from their saved form (bottom slab 2 and 4, oak stairs 2 and 4) with a survival bot dropped on each (stand y read); a top oak slab on the grass clicked 5 times with a snow layer on its underside (`/cdevtest use held=minecraft:snow face=down`). Then those cleared, a bottom oak slab and oak stairs on the grass, MID_WINTER, `/weather thunder` 11000 ticks warped with a watch on the slab; counts and the cell above read
 @pass stand y over the grass at y 140: slab 2 -> 141.5 (on the wood), slab 4 -> 141.875 (on the snow, 14 px), stairs lower step 2 -> 141.5, stairs 4 -> 141.875 (each within 0.03); top slab: after clicks 1 to 4 the count is 1, 2, 3, 4 (CreativeElementsLayers from 2), the cell above stays air, the fifth click leaves 4 and nothing above; storm: the slab and stairs hold CreativeElementsLayers:4 with snow above each; the slab's watch never falls and passes 2 or 3 on the way. Not covered: "the space under the top slab is solid at 4" (collision of a cell no bot can enter; client or owner), the clipped stairs look (SRM-44)
 @fails stand on the snow below 4: SrmHeldSnow.slabCollision / stairsCollision (walk-through until SLAB_MAX); 4 by hand on the top slab not reached or a fifth taken: SrmHeldSnow.handPlace / convertTopSlab (SnowRealMagic.onUse hook); storm slab stuck at 1: SrmHeldSnow.place (slab and stairs max 4) or the spill above (fullBelow)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmHeldSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagic.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmSlabShapeMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmStairsMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHooksMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmSlabShapeMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmStairsMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHooksMixin.java
 @reviewed 2026-12-14
 @from SRM-36 (storm), BR-99 (stand y)
 pace 0.5
@@ -1575,9 +1575,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @@phase server
 @@date 2026-12-06
 @@reviewed 2026-12-14
-@@jars creativeelements creativecompat creativecalendar creativedelight creativeloot creativedevtools
+@@jars creativeatmosphere creativecompat creativeatmosphere creativedelight creativeloot creativedevtools
 @@sources feature_writeup/snow_real_magic.md feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java kubejs/data/creativeelements/kubejs
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java kubejs/data/creativeatmosphere/kubejs
 # r1213b4: BR-100's pigs vanished with spawn-animals off; gamerule doMobSpawning false (set by the row) still stops natural spawns
 @@prep spawn-animals=true spawn-npcs=true
 @@table world
@@ -1587,7 +1587,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands a bare bot dropped 10 blocks into a 32-layer pile, y read; then it walks (into the side, climbs); pigs (40 health, movement 0, with AI since NoAI mobs do not fall; iron golems take no fall damage) dropped 10 blocks into a 32-layer pile, onto stone, and into a 4-layer pile; health read 4 s after the summons, before the pile's freeze damage starts (140 ticks), the 32-layer pig's y 3 s later
 @pass bot: lands at y -59.0 (3 blocks under the top -56.0) and stays there without input; after the walk it is at the stand height -58.0 or above; pigs: 32-layer pig 40 health (no damage, it climbed to about -58.0), stone pig hurt (about 33), 4-layer pig between the two (sunk half a block: about half the damage)
 @fails bot on top or at -58.0 at once: the fall-in rule (SnowPileMotion.fallingIn), or a Creative Devtools jar older than the 2026-12-14 BotPlayer (bots built no fall distance, so fallingIn never saw a fall); damage on the 32-layer pig: SnowFallDamageMixin; full damage on the 4-layer pig: the fall factor not scaled by the depth sunk
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowFallDamageMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowFallDamageMixin.java
 @reviewed 2026-12-14
 @from BR-100
 # 2026-12-14 (r1213b4 FAIL, half row fault): the three pigs were gone at once ("No entity was found"): prep_srv runs

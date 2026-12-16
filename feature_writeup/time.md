@@ -1,6 +1,6 @@
 # Time system: day length, seasons, wine aging
 
-One master section, `[time]` in `config/creativecalendar-common.toml` (Creative Calendar since 2026-11-01,
+One master section, `[time]` in `config/creativeatmosphere-common.toml` (Creative Atmosphere since 2026-11-01,
 [creative_calendar.md](creative_calendar.md); before that `creativeengineering-common.toml`), sets the length of a day (Better Days), the
 length of the seasons (Serene Seasons and SeasonHUD) and how fast wine ages (Backported Vinery). It also covers how
 all three show up in the GUI. Every length is given in **world days**: one sunrise to the next, as the player sees it.
@@ -24,7 +24,7 @@ types, SeasonHUD mixins), [weather_by_biome.md](weather_by_biome.md) (rain per s
 | Admin date commands, year fix (3.11) | BUILT 2026-10-30 in Creative Common, installed 2026-10-31 00:44; scratch server PASSED r1031 (2026-10-31, SQ-TD-01 to -03, -05, SQ-GF31-04 = TI-37 server half); SQ-TD-04 (wine clock, `/wine time` prints bare lang keys on a dedicated server) client check pending; `add` takes singular units only, TI-32 writes `days`; TI-32 to TI-37 in game pending (TODO `gameplay/time #6`) |
 | Decisions | DECIDED: T1 (A), T2, T3 (SUN), T4 (on), T6, T7 (rejoin), T8, T9, T10, T12, T5 (2026-10-19: cold / warm, 3.5); T11 dropped |
 
-**Files to open first:** `config/creativecalendar-common.toml` `[time]`, `config/betterdays-common.toml`,
+**Files to open first:** `config/creativeatmosphere-common.toml` `[time]`, `config/betterdays-common.toml`,
 `<world>/serverconfig/sereneseasons-server.toml`, `<world>/serverconfig/seasonhud-server.toml`,
 `config/vinery-common.toml` `[aging]` and `[wine]`.
 
@@ -155,7 +155,7 @@ that already agrees with the sun. It agrees only as long as nobody changes Bette
 
 ### 3.1 The master section
 
-One section in `creativecalendar-common.toml` (until 2026-11-01 in `creativeengineering-common.toml`). It shows in
+One section in `creativeatmosphere-common.toml` (until 2026-11-01 in `creativeengineering-common.toml`). It shows in
 Create's Configs screen (3.6). Every length is in world days, and one world day is `dayMinutes + nightMinutes`.
 
 ```toml
@@ -229,10 +229,10 @@ every client at login, so the HUD sees the same numbers. The fields are public s
 `club.iananderson.seasonhud.config.SeasonHudServer`), reached by reflection, so Creative Common gets no compile dependency.
 Old worlds get the master values on their next start, and new worlds get them on their first.
 
-**Vinery port (since 2026-10-27, [pack_hygiene.md](pack_hygiene.md) finding 39):** nothing is pushed. Creative Calendar has
+**Vinery port (since 2026-10-27, [pack_hygiene.md](pack_hygiene.md) finding 39):** nothing is pushed. Creative Atmosphere has
 a small public class `time/WineTime` (`active()`, `sunClock()`, `worldDayMinutes()`, `daysPerMonth()`,
 `monthsPerLevel()`, `maxLevel()`, `cellar` / `cold` / `warmMultiplier()`), and the port's `forge/PackTime` calls it
-directly (`compileOnly project(':creativeCalendar')`; Creative Brewing requires Calendar since 2026-11-01, before that a
+directly (`compileOnly project(':creativeAtmosphere')`; Creative Brewing requires Calendar since 2026-11-01, before that a
 soft dependency on Creative Common). The port's `VineryConfig` getters
 (`clockMode()`, `dayUnit()`, `daysPerYear()` and on) return the master's values while `[time] enabled`, else the port's
 own keys. So `vinery-common.toml` is never written by the pack, and its matching `[wine]` / `[aging]` keys are only
@@ -593,7 +593,7 @@ it starts after Early Spring. Worlds whose date was already off (migrated, `/sea
 
 | File | Role |
 |---|---|
-| [../config/creativecalendar-common.toml](../config/creativecalendar-common.toml) | master `[time]` (Creative Calendar) |
+| [../config/creativeatmosphere-common.toml](../config/creativecalendar-common.toml) | master `[time]` (Creative Atmosphere) |
 | [../config/betterdays-common.toml](../config/betterdays-common.toml) | Better Days; time values ignored while `[time] enabled` |
 | [../config/betterdays-client.toml](../config/betterdays-client.toml) | bed clock position |
 | [../config/seasonhud-client.toml](../config/seasonhud-client.toml) | HUD position and day display |
@@ -602,10 +602,10 @@ it starts after Early Spring. Worlds whose date was already off (migrated, `/sea
 | [../config/vinery-common.toml](../config/vinery-common.toml) | Vinery port `[aging]`, `[wine]` (the keys the master supplies are unused while it is on) |
 | [../development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine/VintageClock.java](../development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine/VintageClock.java) | vintage clock |
 | [../development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine/WineYears.java](../development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine/WineYears.java) | wine age, storage rate, cellar boost |
-| [../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java](../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java) | `Time` section |
-| [../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time/](../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time/) | `TimeSettings` (derived values, clock text), `TimePush`, `SeasonClock` (SUN counter, migration), `TimePause`, `TimeCommand` (`/ccaltime`), `TimeDate` (`/ccaltime date`, 3.11), `CalendarDate`, `TimeClient` (calendar), `WineTime` (public, read by the Vinery port's `forge/PackTime`) |
-| `../development/creativeCalendar/.../mixin/BetterDaysConfigMixin.java`, `BetterDaysTimePauseMixin.java`, `ServerLevelTimePauseMixin.java`, `SereneSeasonsClockMixin.java`, `SereneSeasonsClientClockMixin.java`, `SereneSeasonsTimeSkipMixin.java`, `SeasonHudCurrentSeasonMixin.java`, `XaeroTimeInfoMixin.java` | the mixins (3.8, 3.10) |
-| [../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHudHelperMixin.java](../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHudHelperMixin.java) | season-type HUD day; reads the same lengths |
+| [../development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java](../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java) | `Time` section |
+| [../development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/time/](../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time/) | `TimeSettings` (derived values, clock text), `TimePush`, `SeasonClock` (SUN counter, migration), `TimePause`, `TimeCommand` (`/ccaltime`), `TimeDate` (`/ccaltime date`, 3.11), `CalendarDate`, `TimeClient` (calendar), `WineTime` (public, read by the Vinery port's `forge/PackTime`) |
+| `../development/creativeAtmosphere/.../mixin/BetterDaysConfigMixin.java`, `BetterDaysTimePauseMixin.java`, `ServerLevelTimePauseMixin.java`, `SereneSeasonsClockMixin.java`, `SereneSeasonsClientClockMixin.java`, `SereneSeasonsTimeSkipMixin.java`, `SeasonHudCurrentSeasonMixin.java`, `XaeroTimeInfoMixin.java` | the mixins (3.8, 3.10) |
+| [../development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHudHelperMixin.java](../development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHudHelperMixin.java) | season-type HUD day; reads the same lengths |
 
 ## 6. Offline checks
 
@@ -618,7 +618,7 @@ it starts after Early Spring. Worlds whose date was already off (migrated, `/sea
 ## 7. In-game test suite
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-PST-01, -02, -06, -07, SQ-TI-01; rerun pending (batch fault) SQ-PST-03, -08, -09, -10, -11, -11b.
-- **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-PST-03, -09; FAIL SQ-PST-08, -10, -11, -11b: Botania vivid grass; Vintage lush grass; IW rooted grass; IW grass over mycelium: no winter slowdown (creativeCalendar `ModdedGrassSpreadSeasonMixin` 33-52; `require = 0` hides a target that does not apply).
+- **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-PST-03, -09; FAIL SQ-PST-08, -10, -11, -11b: Botania vivid grass; Vintage lush grass; IW rooted grass; IW grass over mycelium: no winter slowdown (creativeAtmosphere `ModdedGrassSpreadSeasonMixin` 33-52; `require = 0` hides a target that does not apply).
 
 Everything is built (2026-10-18), so all of these can run. TI-15 and TI-22 test the same calendar tooltip; TI-25 to
 TI-27 cover what the build added (3.8).
@@ -721,11 +721,11 @@ TI-27 cover what the build added (3.8).
   moving the sun, Serene Seasons in every level and the vintage clock together. The year now counts from the first
   sunrise and rounds up (`CalendarDate.year`), fixing a fresh world's two-year year 1. Compiles; TI-32 to TI-37 not run.
 - 2026-11-01: moved to Creative Calendar ([creative_calendar.md](creative_calendar.md)): the `time/` package, `[time]`
-  (now in `config/creativecalendar-common.toml`, same keys and comments) and the time mixins, same behaviour. The Vinery
+  (now in `config/creativeatmosphere-common.toml`, same keys and comments) and the time mixins, same behaviour. The Vinery
   port's `PackTime` calls Calendar's `time/WineTime` directly. Compiles; SQ-CAL rows queued.
 - 2026-11-02: client season counter anchored on each server sync (`SereneSeasonsClientClockMixin`, TODO
   `gameplay/time #7`): a `/ccaltime date` jump was counted twice on the client and stuck with `doDaylightCycle false`
-  (3.11). Compiles (`:creativeCalendar:compileJava`); SQ-PST row queued. `gameplay/time #4` (bed clock) rechecked: still
+  (3.11). Compiles (`:creativeAtmosphere:compileJava`); SQ-PST row queued. `gameplay/time #4` (bed clock) rechecked: still
   no in-game evidence (TI-31 / CQ-NEW-01 not run yet), no change.
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-TD-04 PASS (+8.0 days then -8.0 days, wine clock follows, no WARN).

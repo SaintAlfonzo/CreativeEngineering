@@ -329,8 +329,8 @@ do {"macro": "clean_shot_end"}
 @commands at a badlands / plains border, shots of the same view after `/season set EARLY_SPRING`, `MID_SUMMER`, `EARLY_AUTUMN`, `MID_WINTER`
 @pass WE-15: the badlands grass and the savanna-badlands trees look the same in all four shots; the plains grass changes (LOOK)
 @fails the Serene Seasons tint blacklist in `season_types.json` / `seasontags.js`
-@jars creativecalendar
-@code kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js kubejs/generation_scripts/worldgen/season_types.json
+@jars creativeatmosphere
+@code kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js kubejs/generation_scripts/worldgen/season_types.json
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-15

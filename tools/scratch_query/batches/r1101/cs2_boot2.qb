@@ -54,7 +54,7 @@ kjsreject creative_delight
 bootreject Unknown feature creative_delight
 > recipescan
 waitlog Scan complete 300
-look packs creativecalendar, creativedelight, creativebrewing load with core lines; recipescan clean of creative_delight ids
+look packs creativeatmosphere, creativedelight, creativebrewing load with core lines; recipescan clean of creative_delight ids
 
 ## SQ-CS2-07 | NCH.cfg lookup and the can action
 @family server/load/food

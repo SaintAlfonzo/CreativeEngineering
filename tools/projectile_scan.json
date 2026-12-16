@@ -136,7 +136,7 @@
   "class": "com.SaintAlfonzo.creativecompat.shrapnel.ShrapnelEntity",
   "jar": "creativecompat-1.0.0.jar",
   "ids": [
-   "creativecompat:shrapnel"
+   "creativeatmosphere:shrapnel"
   ],
   "default": "break",
   "tag": [

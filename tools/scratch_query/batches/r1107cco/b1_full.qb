@@ -9,7 +9,7 @@ pace 2
 @feature creative_engineering
 # 'Error loading class' WARNs are third-party mixin configs probing absent mods (Quark -> Lootr ConfigManager): not ours
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
-bootreject creativecompat|creativecalendar|creativeengineering|creativeequipment|creativemagic|creativedelight|creativebrewing
+bootreject creativecompat|creativeatmosphere|creativeengineering|creativeequipment|creativemagic|creativedelight|creativebrewing
 bootexpect \[perf\] Immersive Weathering callTick handler .* now calls IwGrowthFast\.blockTick
 bootexpect \[compat\] Immersive Portals overwrites conform to target visibility
 # the Heartstone priority line is client-only (orderHeartstoneBeforePortals returns on a dedicated server): CQ-CCO-01

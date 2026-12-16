@@ -324,12 +324,12 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   +0.5. `from` is the eye: y always exact, x and z follow the same rule. `qrun.py lint` reports a malformed look as
   E look. Before the fix every `at` component got +0.5 (decimals too) and a decimal `from` x / z was doubled; rows
   written for that (`at` y one above the block, "101.5" for a center) now aim half a block lower.
-- Since the Creative Elements split (de498278c, 2026-12-06) the `[fleet_footed]`, `[boat_friction]`, `[shrapnel]`,
-  `[item_physics]`, `[surface]`, `[melting]`, `[debug]`, `[mixins]` sections live in `creativeelements-common.toml`.
+- Since the Creative Atmosphere split (de498278c, 2026-12-06) the `[fleet_footed]`, `[boat_friction]`, `[shrapnel]`,
+  `[item_physics]`, `[surface]`, `[melting]`, `[debug]`, `[mixins]` sections live in `creativeatmosphere-common.toml`.
   A boot-1 `@@prep toml creativecompat-common.toml ...` still works (MovedKeys copies the sections into the new file at
-  that boot); a read or a mid-run `qrun.py toml` of the Compat file does not. Tags (`creativecompat:physics/*`,
+  that boot); a read or a mid-run `qrun.py toml` of the Compat file does not. Tags (`creativeatmosphere:physics/*`,
   `passthrough/*`) and the `CreativeCompatPass` NBT key kept their names. `@@modset port_chain` needed
-  `creativeelements-*.jar` (Creative Delight requires it; added r1210s1) (r1210s1).
+  `creativeatmosphere-*.jar` (Creative Delight requires it; added r1210s1) (r1210s1).
 - A `shell` step has `$INST` but not `$OUT` (that is set for `edit` only): use `..` for the OUT dir. Its output is
   not in the row's log segment; lines appended to `logs/latest.log` are overwritten by log4j's random-access appender.
   Send them to the console instead: `... | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done`
@@ -468,8 +468,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `zpth watchnew` tags every entity of the type in its box that lacks the new tag, so an earlier projectile still hanging
   there joins the new watch and its `count`: use a fresh box or kill the old one first. A per-5-tick `zpth watch` hides
   climb and sink rates in webs; use every 1 tick for rate rows (r1116 phase 2).
-- Summoned mobs take the spawn biome's Creative Elements acclimation (-30 in snow), so a cold-biome mob test shows no
-  effect until `ForgeData."creativeelements:acclimation"` is reset to 0 (after a `sleep`, the summon is not ready at
+- Summoned mobs take the spawn biome's Creative Atmosphere acclimation (-30 in snow), so a cold-biome mob test shows no
+  effect until `ForgeData."creativeatmosphere:acclimation"` is reset to 0 (after a `sleep`, the summon is not ready at
   once under lag). Superflat plains is `seasonless` (50 all year): rows that need cold set `temperature.climate
   seasonless` per row and reset it. A joining bot gets the starter kit (leather boots) about 5 s later: `sleep 6`
   then `clear` for a bare body (r1206cs).
@@ -607,7 +607,7 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   throws: compute the distance from `getX/getY/getZ` (r1111 `hh_crow_probe.js`). `new SimpleContainer(2)` resolves to
   the varargs constructor (size 1) (r1115). `JsonObject.addProperty('k', 400)` and `addProperty('k',
   Integer.valueOf(400))` both write the STRING "400.0": use `json.add('k', JsonParser.parseString('400'))` (r1107cc).
-- Creative Calendar `CropSeasons.typeOf` / `displayTypeOf` / `fertility` are overloaded (BlockState, ItemStack, Level
+- Creative Atmosphere `CropSeasons.typeOf` / `displayTypeOf` / `fertility` are overloaded (BlockState, ItemStack, Level
   forms): call them by signature, `CS['typeOf(net.minecraft.world.level.block.state.BlockState)'](state)` (r1211w1;
   `tools/scratch_query/csf_probe.js`).
 - Names Rhino does not reach: `Ingredient.getItems` (use `getStacks().toList()`); `ItemStack.getTag` (use `getNbt()` /
@@ -812,7 +812,7 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Capture-driver `look` takes `"x y z"` or `[x, y, z]` (arrays since generators-and-tests #61; before, "bad step:
   null"). `cmd` steps that legitimately change nothing (`/gamemode` to the same mode, `/fill` on
   air) fail unless `"allow_fail": true`. `wait` over 600 ticks times out: split it (r1206cs).
-- Client heap: with the 2026-12-06 jars (Cold Sweat, Creative Elements, Frostbitten Backport) the 4 GB default died with
+- Client heap: with the 2026-12-06 jars (Cold Sweat, Creative Atmosphere, Frostbitten Backport) the 4 GB default died with
   OutOfMemoryError (Distant Horizons world gen, then JEI plugin load without it): `serve --xmx 6G --drop
   'DistantHorizons-*.jar'` (r1206cs). r1208oxd: `--xmx 6G` alone (Distant Horizons kept) joined and ran 34 rows. `qrun.py pair` launched its client at the default and never joined in 590 s.
 - Capture client, dead player (r1209ff; driver fix generators-and-tests #58: every run_captures test and every qrun

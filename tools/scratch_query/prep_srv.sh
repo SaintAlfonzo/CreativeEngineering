@@ -51,8 +51,7 @@ SWAPS=(
   # swap rows for them (a rebuilt member reaches the scratch server through a rebuilt CD jar)
   "creativebrewing-*.jar|$INST/development/creativeBrewing/build/libs/creativebrewing-1.0.0.jar"
   "creativecompat-*.jar|$(newest creativeCompat creativecompat)"
-  "creativeelements-*.jar|$(newest creativeElements creativeelements)"
-  "creativecalendar-*.jar|$INST/development/creativeCalendar/build/libs/creativecalendar-1.0.0.jar"
+  "creativeatmosphere-*.jar|$(newest creativeAtmosphere creativeatmosphere)"
   "creativedevtools-*.jar|$INST/development/creativeDevtools/build/libs/creativedevtools-1.0.0.jar"
   "repackedStorage-*.jar|$INST/development/repackedStorage/build/libs/repackedStorage-25.12.09-1.19-forge-ce-19.2-01.jar"
   "creativeloot-*.jar|$(newest creativeLoot creativeloot)"

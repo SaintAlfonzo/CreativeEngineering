@@ -43,8 +43,8 @@ mods from the step's JFR); a fault from one of our jars gets a TODO row (PFR-7).
 |---|---|---|---|---|
 | STRS-10 | Creative Common | penned farm animals under Shocked, Brain Freeze, Magic Resistance, Wither Immunity | 64 mobs | 2048 |
 | STRS-11 | Creative Compat | corpses (decay ticking) | 64 corpses | 2048 |
-| STRS-12 | Creative Elements | floating item entities in a water pool | 128 items | 2048 |
-| STRS-13 | Creative Elements | primed TNT, blasts and shrapnel in the window | 8 TNT | 512 |
+| STRS-12 | Creative Atmosphere | floating item entities in a water pool | 128 items | 2048 |
+| STRS-13 | Creative Atmosphere | primed TNT, blasts and shrapnel in the window | 8 TNT | 512 |
 | STRS-14 | Creative Delight | lit grills cooking | 64 grills | 2048 |
 | STRS-15 | Creative Delight | sprinklers over wheat | 16 sprinklers | 1024 |
 | STRS-16 | Creative Brewing | kegs (temperature scan) | 64 kegs | 2048 |

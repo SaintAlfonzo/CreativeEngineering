@@ -189,7 +189,7 @@
 		'minecraft:chests/igloo_chest', /^snowy_tents:chests\/fixed\//,
 		'simply_houses:chests/taiga_woodcutter/taiga_woodcutter_treasure',
 	], coldPool(0.3), { name: 'cold clothing (ruins and camps)' })
-	if (Platform.isLoaded('creativeelements')) {
+	if (Platform.isLoaded('creativeatmosphere')) {
 		L.addPool([
 			'minecraft:chests/village/village_desert_house', 'minecraft:chests/village/village_savanna_house',
 			'terralith:village/desert/generic',

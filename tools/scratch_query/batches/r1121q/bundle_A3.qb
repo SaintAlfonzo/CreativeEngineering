@@ -478,7 +478,7 @@ sleep 4
 expect ps15b13 snow 2\+3 = 5
 expect ps15b13 snow 7\+3 = block \+ 2
 expect ps15b13 salt 7\+2 = block
-expect verb=state pos=1309,-60,1300 state="?creativecompat:bamboo_leaves_full\[.*layers=6
+expect verb=state pos=1309,-60,1300 state="?creativeatmosphere:bamboo_leaves_full\[.*layers=6
 expect ps15b13 sawdust landed
 expect ps15b13 water drop 3 snowballs
 > fill 1299 -61 1299 1316 -55 1301 minecraft:air
@@ -599,7 +599,7 @@ look only the lines of the pack-dump comparison (< pack dump only, > scratch ser
 @family server/data/farming
 @group A
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/` (or against the dump of the commit c65c5871 jars)
-@pass `TAGS_SAME` for `creativecompat:physics/floats`, `creativecompat:flower_box_plants`, `another_furniture:planter_box_placeables`, `minecraft:flowers`, `minecraft:small_flowers`, `minecraft:tall_flowers`, `creativeloot:loot/chalk` and `creativeloot:loot/golden_food`; any other tag line is explained in the run doc
+@pass `TAGS_SAME` for `creativeatmosphere:physics/floats`, `creativecompat:flower_box_plants`, `another_furniture:planter_box_placeables`, `minecraft:flowers`, `minecraft:small_flowers`, `minecraft:tall_flowers`, `creativeloot:loot/chalk` and `creativeloot:loot/golden_food`; any other tag line is explained in the run doc
 @fails a flower tag still holding a `wild_` item or a Botania special flower: Compat's `flower_tags.js` ran before a script that fills the flower tags (load order between script packs), or the jar is not installed; floats missing the wild plants: the same order problem, or `t.add` ran after the removal
 @jars creativecompat creativecommon creativeloot
 @sources kubejs/data/creativecompat/kubejs/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js kubejs/data/creativeloot/kubejs/tags/loottags.js
@@ -617,15 +617,15 @@ look only the lines of the pack-dump comparison (< pack dump only, > scratch ser
 ## SQ-RFX-31 | float tag members: the wild plants and Botania special flowers float, bees and hummingbirds lose them
 @family server/data/farming
 @group A
-@commands `/cdevtest tag item creativecompat:physics/floats`, `/cdevtest tag item minecraft:flowers`
+@commands `/cdevtest tag item creativeatmosphere:physics/floats`, `/cdevtest tag item minecraft:flowers`
 @pass the floats tag lists wild plants (for example `wild_onions` ids of the Delight crops), `botania` special flower ids (with Botania), `immersive_weathering:flower_crown` and the azalea leaf and flower piles; `minecraft:flowers` lists none of the `wild_` items, no Botania special flower, no flower crown
 @fails floats without the wild plants: `flower_tags.js` did not run or read the flower tag after the removal; flowers still holding wild plants: the removal did not run (script error in the log, search `flower_tags`)
 @jars creativecompat creativecommon creativeloot
 @sources kubejs/data/creativecompat/kubejs/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js kubejs/data/creativeloot/kubejs/tags/loottags.js
 @tier T2
-> cdevtest tag item creativecompat:physics/floats
+> cdevtest tag item creativeatmosphere:physics/floats
 > cdevtest tag item minecraft:flowers
-waitlog verb=tag kind=item tag=creativecompat:physics/floats n=[1-9]\d*
+waitlog verb=tag kind=item tag=creativeatmosphere:physics/floats n=[1-9]\d*
 reject verb=tag kind=item tag=minecraft:flowers n=\d+ ids=.*:wild_
 shell ! grep -nE "(ERROR|Error).*flower_tags" logs/kubejs/server.log
 look the floats tag member list (wild plants, special flowers, crown, piles) and the flowers list without them
@@ -652,8 +652,8 @@ look the two creativeloot lists are full and the worldgen id has no members
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py food $INST/kubejs/exported/baseline_rules_p3b_2026-11-17 kubejs/exported`
 @pass `FOOD_SAME`: Delightful's 17 foods (3.8.1 hunger and saturation), the Bellini Cocktail (one Heal Aura 10 s) and Ghost Charcoal (0 hunger, always edible, Wither 5 s, Fire Resistance 3 min) as before
 @fails `CHANGED <id>: <fields>`: the absolute row (`delightful_foods.js`, `fruits_foods.js`, `vintage_items.js`) or the applier (`food_value_copies.js`); effects in a new order or missing: `keepEffects` / `dedupeEffects`
-@jars creativecalendar creativecommon creativedelight creativeengineering
-@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeCalendar/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
+@jars creativeatmosphere creativecommon creativedelight creativeengineering
+@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeAtmosphere/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
 @tier T2
 @reviewed 2026-11-20
 # r1120fix, 2026-11-20: expect reads the log, never shell output, so "expect FOOD_SAME" could not pass; and the 2026-11-15 baseline predates
@@ -666,8 +666,8 @@ shell python3 "$INST/tools/dump_diff.py" food "$INST/kubejs/exported/baseline_ru
 @commands Fake player holding 5 `tmted:wheat_flour`; wait a second; read the player's inventory
 @pass the stack becomes 5 `create:wheat_flour`; `tmted:wheat_flour` stays hidden in JEI (removed items); recipes that took or made it take or make Create's flour (SQ-RFX-08 grep 0)
 @fails the stack stays: `merges_tmted.json` not read (`requires` tmted and create, both loaded?) or the `creativedelight` merge group's inventory half not running
-@jars creativecalendar creativecommon creativedelight creativeengineering
-@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeCalendar/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
+@jars creativeatmosphere creativecommon creativedelight creativeengineering
+@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeAtmosphere/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
 @tier T2
 @reviewed 2026-11-20
 > pbot spawn wfl1 0 -60 0 minecraft:overworld survival
@@ -686,7 +686,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @commands `/dumpall`; `dump_diff.py recipes`, `tags` (as SQ-RFX-08, -11) and `food` (as SQ-RFX-09) against the baselines
 @pass `RECIPES_SAME` with the P3a moves only; `TAGS_SAME` apart from the P3a renames (the `creativecompat:jei/*` tags are filled from Compat's pack now, same members); `FOOD_SAME` (the 44 alcoholic drinks through absolute rows: hunger 1, saturation 0, always edible, Intoxication hidden, Nausea unless Tipsy)
 @fails a recipe id `creativeengineering:` to `creativebrewing:`: a Brewing file outside `global.CB.recipes`; a drink with a second Nausea or no Intoxication: the `dropEffects` / `unlessHas` fields of the applier
-@jars creativebrewing creativecalendar creativecompat creativedelight creativeloot exposure
+@jars creativebrewing creativeatmosphere creativecompat creativedelight creativeloot exposure
 @sources kubejs/data/creativebrewing/kubejs kubejs/assets/creativebrewing/kubejs development/creativeBrewing kubejs/data/creativeloot/kubejs/loot/09_drops.js kubejs/data/creativedelight/kubejs development/creativeDelight/members development/creativeDelight/src/main/resources/packs/mods/vinery development/exposureBackport/src kubejs/data/creativecompat/kubejs/tags/jei_order_tags.js
 @tier T2
 @reviewed 2026-11-20
@@ -712,7 +712,7 @@ look only the lines of the pack-dump comparison (< pack dump only, > scratch ser
 @commands `[time.wine] clock = SUN`; `/wine time`; `/ccaltime date add 10 days`; `/ccaltime date set 1 early_spring 1 6:00 am`; `/wine time`
 @pass the date command's output ends with `wine clock moved back` (not `no wine clock registered`); the second `/wine time` shows the clock moved back by the same days
 @fails `no wine clock registered`: the Vinery port's `PackTime.registerDateMoves` did not run (Creative Brewing older than 2026-11-17)
-@jars creativebrewing creativecalendar creativecompat creativedelight creativeloot exposure
+@jars creativebrewing creativeatmosphere creativecompat creativedelight creativeloot exposure
 @sources kubejs/data/creativebrewing/kubejs kubejs/assets/creativebrewing/kubejs development/creativeBrewing kubejs/data/creativeloot/kubejs/loot/09_drops.js kubejs/data/creativedelight/kubejs development/creativeDelight/members development/creativeDelight/src/main/resources/packs/mods/vinery development/exposureBackport/src kubejs/data/creativecompat/kubejs/tags/jei_order_tags.js
 @tier T2
 @reviewed 2026-11-20

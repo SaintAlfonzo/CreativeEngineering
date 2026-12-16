@@ -216,8 +216,8 @@ BOOTS = [  # (name, mode, batch, env)
 	("p3", "optional", "p3b_optional_members_off", "REUSE=1 PRE='python3 $INST/tools/scratch_query/qrun.py toml config/creativebrewing-common.toml members vinery false && python3 $INST/tools/scratch_query/qrun.py toml config/creativebrewing-common.toml members brewinandchewin false'"),
 	("p4", "chain", "p4_iw", 'ADD="immersive_weathering-*.jar,moonlight-*.jar"'),
 	("p5", "cooking", "p5_cd_alone", 'DROP="creativebrewing-*.jar"'),
-	("p6", "chain", "p6_equipment", 'DROP="creativecalendar-*.jar creativedelight-*.jar creativebrewing-*.jar kubejsdelight-*.jar" PRE=\'cp $INST/development/creativeEquipment/build/libs/creativeequipment-1.0.0.jar mods/\''),
-	("p6f", "chain", "p6_equipment", 'ADD="Felsic Gear *.jar" DROP="creativecalendar-*.jar creativedelight-*.jar creativebrewing-*.jar kubejsdelight-*.jar" PRE=\'cp $INST/development/creativeEquipment/build/libs/creativeequipment-1.0.0.jar mods/\''),  # p6 rerun with Felsic Gear: End gear recipes
+	("p6", "chain", "p6_equipment", 'DROP="creativeatmosphere-*.jar creativedelight-*.jar creativebrewing-*.jar kubejsdelight-*.jar" PRE=\'cp $INST/development/creativeEquipment/build/libs/creativeequipment-1.0.0.jar mods/\''),
+	("p6f", "chain", "p6_equipment", 'ADD="Felsic Gear *.jar" DROP="creativeatmosphere-*.jar creativedelight-*.jar creativebrewing-*.jar kubejsdelight-*.jar" PRE=\'cp $INST/development/creativeEquipment/build/libs/creativeequipment-1.0.0.jar mods/\''),  # p6 rerun with Felsic Gear: End gear recipes
 ] + [(n, "chain", n, f'ADD="{a}"') for n, a in ((f"s{x[0]}", x[1]) for x in cbo.SINGLES if x[0] != "34")]  # s34 = p4
 
 if __name__ == "__main__":

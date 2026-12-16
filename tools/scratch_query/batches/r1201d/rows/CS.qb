@@ -7,9 +7,9 @@
 @@family server/player/farming
 @@feature crops
 @@date 2026-10-30
-@@jars creativecalendar creativedelight
+@@jars creativeatmosphere creativedelight
 @@sources feature_writeup/crops.md
-@@code development/creativeCalendar kubejs/data/creativecalendar kubejs/generation_scripts/worldgen/crop_seasons.json development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_fruitsdelight.json kubejs/data/creativedelight/kubejs/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
+@@code development/creativeAtmosphere kubejs/data/creativeatmosphere kubejs/generation_scripts/worldgen/crop_seasons.json development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_fruitsdelight.json kubejs/data/creativedelight/kubejs/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Needs Creative Common 1.1.04 built 2026-10-30 after 21:40 (`seasons/CropSeasons`, `CropSeasonGrowHookMixin`), backportedVinery
 @@text `-06`, creativedelight with endersAdditions `-02`, the new `config/sereneseasons/fertility.toml` and the KubeJS files
@@ -30,7 +30,7 @@ bootreject \[crop-seasons\].*(ERROR|error|Error)
 ## SQ-CS-02 | crop season type tags (each block passes its own type only)
 @family server/blocks/farming
 @group server
-@commands `/execute if block` on placed `minecraft:wheat`, `the_dirty_stuff:tobacco_seeds`, `minecraft:attached_melon_stem`, `minecraft:cave_vines` against `#creativecalendar:crop_seasons/temperate`, `warm_dry`, `warm_wet`, `cave`
+@commands `/execute if block` on placed `minecraft:wheat`, `the_dirty_stuff:tobacco_seeds`, `minecraft:attached_melon_stem`, `minecraft:cave_vines` against `#creativeatmosphere:crop_seasons/temperate`, `warm_dry`, `warm_wet`, `cave`
 @pass each passes for its own type only
 @fails tags not filled (script not run, registry check)
 @from batches/r1106spf/b1.qb
@@ -42,22 +42,22 @@ bootreject \[crop-seasons\].*(ERROR|error|Error)
 > setblock 34 -60 30 minecraft:attached_melon_stem
 > setblock 36 -50 30 minecraft:stone
 > setblock 36 -51 30 minecraft:cave_vines
-> execute if block 30 -60 30 #creativecalendar:crop_seasons/temperate
-> execute if block 30 -60 30 #creativecalendar:crop_seasons/warm_dry
-> execute if block 30 -60 30 #creativecalendar:crop_seasons/warm_wet
-> execute if block 30 -60 30 #creativecalendar:crop_seasons/cave
-> execute if block 32 -60 30 #creativecalendar:crop_seasons/temperate
-> execute if block 32 -60 30 #creativecalendar:crop_seasons/warm_dry
-> execute if block 32 -60 30 #creativecalendar:crop_seasons/warm_wet
-> execute if block 32 -60 30 #creativecalendar:crop_seasons/cave
-> execute if block 34 -60 30 #creativecalendar:crop_seasons/temperate
-> execute if block 34 -60 30 #creativecalendar:crop_seasons/warm_dry
-> execute if block 34 -60 30 #creativecalendar:crop_seasons/warm_wet
-> execute if block 34 -60 30 #creativecalendar:crop_seasons/cave
-> execute if block 36 -51 30 #creativecalendar:crop_seasons/temperate
-> execute if block 36 -51 30 #creativecalendar:crop_seasons/warm_dry
-> execute if block 36 -51 30 #creativecalendar:crop_seasons/warm_wet
-> execute if block 36 -51 30 #creativecalendar:crop_seasons/cave
+> execute if block 30 -60 30 #creativeatmosphere:crop_seasons/temperate
+> execute if block 30 -60 30 #creativeatmosphere:crop_seasons/warm_dry
+> execute if block 30 -60 30 #creativeatmosphere:crop_seasons/warm_wet
+> execute if block 30 -60 30 #creativeatmosphere:crop_seasons/cave
+> execute if block 32 -60 30 #creativeatmosphere:crop_seasons/temperate
+> execute if block 32 -60 30 #creativeatmosphere:crop_seasons/warm_dry
+> execute if block 32 -60 30 #creativeatmosphere:crop_seasons/warm_wet
+> execute if block 32 -60 30 #creativeatmosphere:crop_seasons/cave
+> execute if block 34 -60 30 #creativeatmosphere:crop_seasons/temperate
+> execute if block 34 -60 30 #creativeatmosphere:crop_seasons/warm_dry
+> execute if block 34 -60 30 #creativeatmosphere:crop_seasons/warm_wet
+> execute if block 34 -60 30 #creativeatmosphere:crop_seasons/cave
+> execute if block 36 -51 30 #creativeatmosphere:crop_seasons/temperate
+> execute if block 36 -51 30 #creativeatmosphere:crop_seasons/warm_dry
+> execute if block 36 -51 30 #creativeatmosphere:crop_seasons/warm_wet
+> execute if block 36 -51 30 #creativeatmosphere:crop_seasons/cave
 count Test passed == 4
 look order of the 16 answers in RES/rows/SQ-CS-02.log: pass on 1 (wheat temperate), 6 (tobacco warm_dry), 11 (melon stem warm_wet), 16 (cave vines cave); "Unknown block" for tobacco = id changed
 
@@ -256,8 +256,8 @@ look every "Test failed" = grew past age 0; an "Unknown block" or property error
 shell python3 -c "import json;p='kubejs/generation_scripts/worldgen/crop_seasons.json';d=json.load(open(p));b=d['blocks'];b['temperate'].remove('minecraft:wheat');b['cold'].append('minecraft:wheat');json.dump(d,open(p,'w'),indent=2)"
 > reload
 sleep 20
-> execute if block 30 -60 30 #creativecalendar:crop_seasons/cold
-> execute if block 30 -60 30 #creativecalendar:crop_seasons/temperate
+> execute if block 30 -60 30 #creativeatmosphere:crop_seasons/cold
+> execute if block 30 -60 30 #creativeatmosphere:crop_seasons/temperate
 shell cp "$INST/kubejs/generation_scripts/worldgen/crop_seasons.json" kubejs/generation_scripts/worldgen/crop_seasons.json
 expect Test passed
 expect Test failed

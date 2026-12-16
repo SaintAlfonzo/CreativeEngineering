@@ -7,7 +7,7 @@
 # 1300, 20 blocks apart (overworld, the End for cold, the Nether for hot). A level effect given with /effect moves the
 # body to that level's middle (TempEffects.onEffectAdded, CS-106), so rows give the level they need in a dimension that
 # holds it (the End 17.5 cold, the Nether 82.5 hot) instead of waiting for the drift.
-# Jars: creativeelements, creativecompat, creativecommon, creativebrewing, frostbittenbackport from the run's snapshot
+# Jars: creativeatmosphere, creativecompat, creativecommon, creativebrewing, frostbittenbackport from the run's snapshot
 # (several built, not installed: tools/jarstamp.py pending).
 
 @@section 1
@@ -16,9 +16,9 @@
 @@feature cold_sweat
 @@phase client
 @@date 2026-12-11
-@@jars creativeelements creativecompat creativecommon creativedevtools
+@@jars creativeatmosphere creativecompat creativecommon creativedevtools
 @@sources feature_writeup/cold_sweat.md feature_writeup/testing/user_checks.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/jei kubejs/client_scripts/namechanges.js
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/jei kubejs/client_scripts/namechanges.js
 @@table
 ## CSW-71 | Sewing table sews like an anvil: 2 wool insulate boots, 4 a chestplate; leather on leather, goat fur on goat fur, dragon and elytra give nothing
 @group client
@@ -147,7 +147,7 @@ look CSW-72: inventory_after_close holds one pair of leather boots and 2 feather
 @client true
 @commands JEI uses of white wool, of feather; the pack's sewing category; shots
 @pass screen_info RecipesGui on each page. LOOK: the tab is "Sewing Table: Insulation" with the sewing table as catalyst; boots page 2 wool, chestplate page 4; "Cold insulation: 0.75 levels for 4 pieces, 0.19 each"; the feathers page says unsewing gives back Feather Fluff; no leather armor on the leather pages, no dragon armor anywhere; Cold Sweat's own sewing tab shows no recipes
-@fails compat/jei/SewingJEI.java (pages per insulator tag, catalysts, side line), lang creativeelements.jei.sewing*
+@fails compat/jei/SewingJEI.java (pages per insulator tag, catalysts, side line), lang creativeatmosphere.jei.sewing*
 @from CSW-74
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
@@ -155,7 +155,7 @@ do {"screen": "jei_uses:minecraft:white_wool"}
 do {"wait": 20}
 do {"screen_info": true, "expect": "RecipesGui"}
 shot jei_uses_white_wool
-do {"screen": "jei_category:creativeelements:sewing"}
+do {"screen": "jei_category:creativeatmosphere:sewing"}
 do {"wait": 20}
 do {"screen_info": true, "expect": "RecipesGui"}
 shot jei_sewing_category
@@ -177,7 +177,7 @@ look CSW-74: the five JEI shots against the pass text (owner)
 @client true
 @commands tooltip text of iron helmet, leather boots, netherite chestplate, elytra, a Wardrobe hat, dragon helmet, Felsic helmet, white wool, a warm soup, a cold smoothie; shots of three
 @pass READ: iron helmet `[-N body temp while warmer than N]`; leather boots `[+N body temp while colder than N]`; netherite `[N toward N]`; elytra and the Wardrobe hat `[no temperature effect]`; dragon `[immune to temperature]`; Felsic `[full set: body never colder than N]`; white wool `Sewn into armor, per piece: [+N body temp while colder than N]`; the soup and the smoothie `When eaten: [`. LOOK: degrees in F with the degree sign. The `simple` half (server config, rejoin) is not driven
-@fails temperature/TempTooltip.java, TempTooltips.java (lines per family, unit), TempClientState (style from TempSync), lang tooltip.creativeelements.temp.*
+@fails temperature/TempTooltip.java, TempTooltips.java (lines per family, unit), TempClientState (style from TempSync), lang tooltip.creativeatmosphere.temp.*
 @from CSW-75
 do {"macro": "clean_shot"}
 do {"tooltip_text": "minecraft:iron_helmet", "expect": "\\[-[\\d.]+\\S* body temp while warmer than -?[\\d.]+\\S*\\]"}
@@ -258,8 +258,8 @@ look CQ-CSW-66: jei_uses_nd_hoglin_hide shows both leather ways, crafting hide -
 ## CQ-CSW-80 | Spicy food: eating gives Spicy (30 s) and Heat Immunity (3 min) together; the tooltip line (client half of CSW-80)
 @group client
 @commands tooltip text of the blazing chili; survival, hunger, eat one blazing chili; effects read; inventory shot
-@pass READ: blazing chili `[Spicy ...: +... body temp, heat burns twice as hard; then Heat Immunity ...]`; after eating `effects creativeelements:spicy amp 0 dur` 500 to 600 and `effects creativeelements:heat_immunity amp 0 dur` 3400 to 3600. LOOK: both in the inventory effect list with JEED text. Fire damage halves are server rows
-@fails FoodTemp (food/spicy tag, SPICY and heatImmunity durations), TempTooltip food line, lang tooltip.creativeelements.temp.spicy
+@pass READ: blazing chili `[Spicy ...: +... body temp, heat burns twice as hard; then Heat Immunity ...]`; after eating `effects creativeatmosphere:spicy amp 0 dur` 500 to 600 and `effects creativeatmosphere:heat_immunity amp 0 dur` 3400 to 3600. LOOK: both in the inventory effect list with JEED text. Fire damage halves are server rows
+@fails FoodTemp (food/spicy tag, SPICY and heatImmunity durations), TempTooltip food line, lang tooltip.creativeatmosphere.temp.spicy
 @from CSW-80
 do {"macro": "clean_shot"}
 do {"tooltip_text": "farmersrespite:blazing_chili", "expect": "\\[Spicy .+: \\+.*body temp, heat burns twice as hard; then Heat Immunity .+\\]"}
@@ -275,8 +275,8 @@ do {"wait": 80}
 > item replace entity @s weapon.mainhand with farmersrespite:blazing_chili 1
 do {"eat": true}
 do {"wait": 5}
-do {"effects": true, "expect": "creativeelements:spicy amp 0 dur (5\\d\\d|600)\\b"}
-do {"effects": true, "expect": "creativeelements:heat_immunity amp 0 dur (3[4-5]\\d\\d|3600)\\b"}
+do {"effects": true, "expect": "creativeatmosphere:spicy amp 0 dur (5\\d\\d|600)\\b"}
+do {"effects": true, "expect": "creativeatmosphere:heat_immunity amp 0 dur (3[4-5]\\d\\d|3600)\\b"}
 do {"screen": "inventory"}
 do {"wait": 10}
 shot inventory_spicy
@@ -291,10 +291,10 @@ look CQ-CSW-80: inventory_spicy lists Spicy and Heat Immunity (owner)
 @group client
 @commands tooltip text of cold_sweat:filled_waterskin with Temperature -32.5 marked (water 17.5, the fridge value) and with Temperature 20 marked (water 70)
 @pass READ: the cold skin has `Supercooled: this fluid is below its freezing point`; the warm one does not. Fridge and drinking halves are server rows
-@fails coldsweat/Supercooled.java (tooltip, supercooled()), WaterskinBridge.water (Temperature plus the creativeelements:water mark), HeatRules.supercooled
+@fails coldsweat/Supercooled.java (tooltip, supercooled()), WaterskinBridge.water (Temperature plus the creativeatmosphere:water mark), HeatRules.supercooled
 @from CSW-88
-do {"tooltip_text": "cold_sweat:filled_waterskin", "nbt": "{Temperature:-32.5d,\"creativeelements:water\":1b}", "expect": "Supercooled: this fluid is below its freezing point"}
-do {"tooltip_text": "cold_sweat:filled_waterskin", "nbt": "{Temperature:20.0d,\"creativeelements:water\":1b}", "reject": "Supercooled"}
+do {"tooltip_text": "cold_sweat:filled_waterskin", "nbt": "{Temperature:-32.5d,\"creativeatmosphere:water\":1b}", "expect": "Supercooled: this fluid is below its freezing point"}
+do {"tooltip_text": "cold_sweat:filled_waterskin", "nbt": "{Temperature:20.0d,\"creativeatmosphere:water\":1b}", "reject": "Supercooled"}
 
 ## CQ-CSW-89 | Keg and wine rack tooltips end with the "takes time" line (client half of CSW-89)
 @group client
@@ -310,25 +310,25 @@ do {"tooltip_text": "vinery:oak_wine_rack_small", "expect": "takes time to affec
 ## CQ-CSW-96 | Witch hats: JEI lists four with smithing recipes; tooltips 10% and 25% less magic damage, armor 2; the pointed hat on an armor stand (client half of CSW-96)
 @group client
 @commands JEI search "Witch Hat"; JEI recipes of the gold hat; tooltip text of the four hats; four armor stands wearing them, shot
-@pass READ: jei_search lists creativeelements:apprentice_witch_hat (n 4 or more); apprentice `10% less magic damage`, gold, amethyst, diamond `25% less magic damage`; LOOK: `+2 Armor` on the apprentice hat tooltip shot (attribute lines are placeholders in the text); smithing recipes (apprentice hat + gold ingot, amethyst shard, diamond), no crafting page; Witch Mobility's pointed hat in each color on the stands
-@fails creativeelements witch hat items (temperature #81), lang tooltip.creativeelements.witch_hat.magic, server smithing recipes
+@pass READ: jei_search lists creativeatmosphere:apprentice_witch_hat (n 4 or more); apprentice `10% less magic damage`, gold, amethyst, diamond `25% less magic damage`; LOOK: `+2 Armor` on the apprentice hat tooltip shot (attribute lines are placeholders in the text); smithing recipes (apprentice hat + gold ingot, amethyst shard, diamond), no crafting page; Witch Mobility's pointed hat in each color on the stands
+@fails creativeatmosphere witch hat items (temperature #81), lang tooltip.creativeatmosphere.witch_hat.magic, server smithing recipes
 @from CSW-96
 do {"macro": "clean_shot"}
-do {"tooltip_text": "creativeelements:apprentice_witch_hat", "expect": "10% less magic damage"}
-do {"tooltip_text": "creativeelements:gold_witch_hat", "expect": "25% less magic damage"}
-do {"tooltip_text": "creativeelements:amethyst_witch_hat", "expect": "25% less magic damage"}
-do {"tooltip_text": "creativeelements:diamond_witch_hat", "expect": "25% less magic damage"}
+do {"tooltip_text": "creativeatmosphere:apprentice_witch_hat", "expect": "10% less magic damage"}
+do {"tooltip_text": "creativeatmosphere:gold_witch_hat", "expect": "25% less magic damage"}
+do {"tooltip_text": "creativeatmosphere:amethyst_witch_hat", "expect": "25% less magic damage"}
+do {"tooltip_text": "creativeatmosphere:diamond_witch_hat", "expect": "25% less magic damage"}
 # r1211w3: attribute lines are `[AttributeComponent]` placeholders in the captured text (gotchas): the +2 Armor line is read by shot, the value by CSW-96's server `attrs`
-do {"tooltip": "creativeelements:apprentice_witch_hat"}
+do {"tooltip": "creativeatmosphere:apprentice_witch_hat"}
 shot tooltip_apprentice_hat
 do {"screen": "close", "allow_fail": true}
 do {"wait": "jei"}
 do {"screen": "inventory"}
 do {"wait": 10}
-do {"jei_search": "Witch Hat", "expect": "creativeelements:apprentice_witch_hat"}
+do {"jei_search": "Witch Hat", "expect": "creativeatmosphere:apprentice_witch_hat"}
 shot jei_witch_hats
 do {"jei_search": ""}
-do {"screen": "jei_recipes:creativeelements:gold_witch_hat"}
+do {"screen": "jei_recipes:creativeatmosphere:gold_witch_hat"}
 do {"wait": 20}
 shot jei_gold_hat_recipe
 do {"screen": "close"}
@@ -337,10 +337,10 @@ do {"wait": 40}
 do {"cmd": "fill 958 99 0 968 99 10 minecraft:stone", "allow_fail": true}
 do {"cmd": "fill 958 100 0 968 104 10 minecraft:air", "allow_fail": true}
 do {"cmd": "kill @e[type=minecraft:armor_stand,x=958,y=99,z=0,dx=10,dy=6,dz=10]", "allow_fail": true}
-do {"cmd": "summon minecraft:armor_stand 960.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeelements:apprentice_witch_hat\",Count:1b}]}"}
-do {"cmd": "summon minecraft:armor_stand 962.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeelements:gold_witch_hat\",Count:1b}]}"}
-do {"cmd": "summon minecraft:armor_stand 964.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeelements:amethyst_witch_hat\",Count:1b}]}"}
-do {"cmd": "summon minecraft:armor_stand 966.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeelements:diamond_witch_hat\",Count:1b}]}"}
+do {"cmd": "summon minecraft:armor_stand 960.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeatmosphere:apprentice_witch_hat\",Count:1b}]}"}
+do {"cmd": "summon minecraft:armor_stand 962.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeatmosphere:gold_witch_hat\",Count:1b}]}"}
+do {"cmd": "summon minecraft:armor_stand 964.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeatmosphere:amethyst_witch_hat\",Count:1b}]}"}
+do {"cmd": "summon minecraft:armor_stand 966.5 100 3.5 {NoGravity:1b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"creativeatmosphere:diamond_witch_hat\",Count:1b}]}"}
 do {"look": {"from": "963.5 102.2 8.5", "at": [963.5, 101.6, 3.5]}}
 do {"wait": 20}
 shot hats_on_stands
@@ -375,11 +375,11 @@ look CQ-CSW-97: tooltip_icicle shows 3.5 Attack Damage and 2 Attack Speed (owner
 
 ## CQ-CSW-99 | Frost name: the effect list says "Frost"; JEI lists Potion, Splash, Lingering Potion and Arrow of Frost; the temperature level still says Freezing (client half of CSW-99)
 @group client
-@commands effect give frostbittenbackport:freezing, effects read, inventory shot; tooltip names of the four frost items; JEI search "frost"; survival in the End with creativeelements:freezing, inventory shot
+@commands effect give frostbittenbackport:freezing, effects read, inventory shot; tooltip names of the four frost items; JEI search "frost"; survival in the End with creativeatmosphere:freezing, inventory shot
 @pass READ: `effects frostbittenbackport:freezing`; tooltips `0: Potion of Frost`, `0: Splash Potion of Frost`, `0: Lingering Potion of Frost`, `0: Arrow of Frost`; jei_search "frost" n 4 or more. LOOK: the effect list reads Frost; at Freezing body temperature the pack's widget and tooltips say Freezing
 @fails kubejs/client_scripts/namechanges.js (effect and potion lang), Frostbitten Backport potion registry (freezing, long_freezing)
 @from CSW-99
-@absent frostbittenbackport:freezing creativeelements:freezing (registered after the last /dumpall; effect.creativeelements.* and effect.frostbittenbackport.freezing are in the lang files)
+@absent frostbittenbackport:freezing creativeatmosphere:freezing (registered after the last /dumpall; effect.creativeatmosphere.* and effect.frostbittenbackport.freezing are in the lang files)
 do {"macro": "clean_shot"}
 do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"frostbittenbackport:freezing\"}", "expect": " 0: Potion of Frost$"}
 do {"tooltip_text": "minecraft:splash_potion", "nbt": "{Potion:\"frostbittenbackport:freezing\"}", "expect": " 0: Splash Potion of Frost$"}
@@ -406,9 +406,9 @@ do {"cmd": "execute in minecraft:the_end run fill 980 99 0 986 99 6 minecraft:ob
 do {"cmd": "execute in minecraft:the_end run fill 980 100 0 986 104 6 minecraft:air", "allow_fail": true}
 do {"cmd": "execute in minecraft:the_end run tp @s 983 100 3 0 0"}
 > gamemode survival
-> effect give @s creativeelements:freezing 60
+> effect give @s creativeatmosphere:freezing 60
 do {"wait": 40}
-do {"effects": true, "expect": "creativeelements:freezing"}
+do {"effects": true, "expect": "creativeatmosphere:freezing"}
 shot hud_freezing
 do {"screen": "inventory"}
 do {"wait": 10}
@@ -426,18 +426,18 @@ look CQ-CSW-99: inventory_frost_effect says Frost; hud_freezing and inventory_fr
 @@feature cold_sweat
 @@phase client
 @@date 2026-12-11
-@@jars creativeelements creativedevtools
+@@jars creativeatmosphere creativedevtools
 @@sources feature_writeup/cold_sweat.md feature_writeup/testing/user_checks.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
 @@table
 ## CSW-79 | Level effect display: at Cold no vanilla Cold entry and no top-right effect icon, only the pack's widget; its hover lists what affects the body
 @group client
 @client true
-@commands survival in the End at 1003 100 3, `effect give @s creativeelements:cold 600`, iron helmet worn; HUD shot; inventory shot
-@pass READ: `effects creativeelements:cold` (held on the player). LOOK: no Cold icon top right in hud_cold; no Cold entry in the inventory effect list, only the pack's temperature widget; hovering it (by hand) adds "Affected by: armor, ..." with the worn helmet
-@fails TempHud / the level effect's isVisible and renderInventory hooks (temperature #53), creativeelements.temperature.causes
+@commands survival in the End at 1003 100 3, `effect give @s creativeatmosphere:cold 600`, iron helmet worn; HUD shot; inventory shot
+@pass READ: `effects creativeatmosphere:cold` (held on the player). LOOK: no Cold icon top right in hud_cold; no Cold entry in the inventory effect list, only the pack's temperature widget; hovering it (by hand) adds "Affected by: armor, ..." with the worn helmet
+@fails TempHud / the level effect's isVisible and renderInventory hooks (temperature #53), creativeatmosphere.temperature.causes
 @from CSW-79
-@absent creativeelements:cold (registered after the last /dumpall; effect.creativeelements.* and effect.frostbittenbackport.freezing are in the lang files)
+@absent creativeatmosphere:cold (registered after the last /dumpall; effect.creativeatmosphere.* and effect.frostbittenbackport.freezing are in the lang files)
 do {"macro": "clean_shot"}
 do {"cmd": "execute in minecraft:the_end run tp @s 1003 100 3", "allow_fail": true}
 do {"wait": 40}
@@ -446,9 +446,9 @@ do {"cmd": "execute in minecraft:the_end run fill 1000 100 0 1006 104 6 minecraf
 do {"cmd": "execute in minecraft:the_end run tp @s 1003 100 3 0 0"}
 > item replace entity @s armor.head with minecraft:iron_helmet
 > gamemode survival
-> effect give @s creativeelements:cold 600
+> effect give @s creativeatmosphere:cold 600
 do {"wait": 60}
-do {"effects": true, "expect": "creativeelements:cold amp"}
+do {"effects": true, "expect": "creativeatmosphere:cold amp"}
 shot hud_cold
 do {"screen": "inventory"}
 do {"wait": 10}
@@ -463,11 +463,11 @@ look CSW-79: hud_cold has no top-right effect icon; inventory_cold no Cold entry
 ## CSW-90 | HUD icons: one blank 16 px icon between hearts and food at cold; body and surroundings icons stacked when they differ; unmoved by absorption; hot vignette and burning fog
 @group client
 @client true
-@commands survival in the End at 1023 100 3 with `creativeelements:cold`, shot; overworld at once (surroundings comfortable, body still cold), shot; absorption 4, shot; the Nether with `creativeelements:hot`, shot; `creativeelements:burning`, shot
+@commands survival in the End at 1023 100 3 with `creativeatmosphere:cold`, shot; overworld at once (surroundings comfortable, body still cold), shot; absorption 4, shot; the Nether with `creativeatmosphere:hot`, shot; `creativeatmosphere:burning`, shot
 @pass LOOK: hud_cold one blank icon centered between hearts and food on the hearts row, no number; hud_two_icons body icon (head mark) there and the globe icon right above; hud_absorption the pair unmoved; hud_hot Cold Sweat's heat vignette; hud_burning the heat fog as well
 @fails TempHud (client, temperature #68), TempSync state, Cold Sweat vignette and fog hooks fed the pack body value
 @from CSW-90
-@absent creativeelements:cold creativeelements:hot creativeelements:burning (registered after the last /dumpall; effect.creativeelements.* and effect.frostbittenbackport.freezing are in the lang files)
+@absent creativeatmosphere:cold creativeatmosphere:hot creativeatmosphere:burning (registered after the last /dumpall; effect.creativeatmosphere.* and effect.frostbittenbackport.freezing are in the lang files)
 do {"macro": "clean_shot"}
 do {"cmd": "execute in minecraft:the_end run tp @s 1023 100 3", "allow_fail": true}
 do {"wait": 40}
@@ -475,7 +475,7 @@ do {"cmd": "execute in minecraft:the_end run fill 1020 99 0 1026 99 6 minecraft:
 do {"cmd": "execute in minecraft:the_end run fill 1020 100 0 1026 104 6 minecraft:air", "allow_fail": true}
 do {"cmd": "execute in minecraft:the_end run tp @s 1023 100 3 0 0"}
 > gamemode survival
-> effect give @s creativeelements:cold 600
+> effect give @s creativeatmosphere:cold 600
 do {"wait": 60}
 shot hud_cold
 do {"cmd": "execute in minecraft:overworld run fill 1020 99 0 1026 99 6 minecraft:stone", "allow_fail": true}
@@ -493,10 +493,10 @@ do {"cmd": "execute in minecraft:the_nether run fill 1020 99 0 1026 99 6 minecra
 do {"cmd": "execute in minecraft:the_nether run fill 1020 100 0 1026 104 6 minecraft:air", "allow_fail": true}
 do {"cmd": "execute in minecraft:the_nether run tp @s 1023 100 3 0 0"}
 > effect give @s minecraft:fire_resistance 120
-> effect give @s creativeelements:hot 600
+> effect give @s creativeatmosphere:hot 600
 do {"wait": 60}
 shot hud_hot
-> effect give @s creativeelements:burning 600
+> effect give @s creativeatmosphere:burning 600
 do {"wait": 20}
 shot hud_burning
 > gamemode creative
@@ -512,7 +512,7 @@ look CSW-90: the five HUD shots against the pass text (owner)
 @pass LOOK: the gauge right of the hotbar with a whole number in F; gone with the Thermometer in the main inventory; back in the offhand; borders comfortable gray, chilly plain blue, cold small icicles, freezing large icicles, warm plain orange, hot medium flames, burning large flames. gaugeUnit PACK, gaugeMode DISTANCE and the left-handed arm are not driven (client config edits)
 @fails TempHud gauge (temperature #69), TempClientConfig gaugeUnit, the Curios and offhand check
 @from CSW-91
-@absent creativeelements:chilly creativeelements:cold creativeelements:freezing creativeelements:warm creativeelements:hot creativeelements:burning (registered after the last /dumpall; effect.creativeelements.* and effect.frostbittenbackport.freezing are in the lang files)
+@absent creativeatmosphere:chilly creativeatmosphere:cold creativeatmosphere:freezing creativeatmosphere:warm creativeatmosphere:hot creativeatmosphere:burning (registered after the last /dumpall; effect.creativeatmosphere.* and effect.frostbittenbackport.freezing are in the lang files)
 do {"macro": "clean_shot"}
 do {"cmd": "execute in minecraft:overworld run tp @s 1043 100 3", "allow_fail": true}
 do {"wait": 40}
@@ -537,13 +537,13 @@ do {"wait": 40}
 do {"cmd": "execute in minecraft:the_end run fill 1040 99 0 1046 99 6 minecraft:obsidian", "allow_fail": true}
 do {"cmd": "execute in minecraft:the_end run fill 1040 100 0 1046 104 6 minecraft:air", "allow_fail": true}
 do {"cmd": "execute in minecraft:the_end run tp @s 1043 100 3 0 0"}
-> effect give @s creativeelements:chilly 600
+> effect give @s creativeatmosphere:chilly 600
 do {"wait": 20}
 shot gauge_chilly
-> effect give @s creativeelements:cold 600
+> effect give @s creativeatmosphere:cold 600
 do {"wait": 20}
 shot gauge_cold
-> effect give @s creativeelements:freezing 600
+> effect give @s creativeatmosphere:freezing 600
 do {"wait": 20}
 shot gauge_freezing
 > effect clear @s
@@ -553,13 +553,13 @@ do {"cmd": "execute in minecraft:the_nether run fill 1040 99 0 1046 99 6 minecra
 do {"cmd": "execute in minecraft:the_nether run fill 1040 100 0 1046 104 6 minecraft:air", "allow_fail": true}
 do {"cmd": "execute in minecraft:the_nether run tp @s 1043 100 3 0 0"}
 > effect give @s minecraft:fire_resistance 120
-> effect give @s creativeelements:warm 600
+> effect give @s creativeatmosphere:warm 600
 do {"wait": 20}
 shot gauge_warm
-> effect give @s creativeelements:hot 600
+> effect give @s creativeatmosphere:hot 600
 do {"wait": 20}
 shot gauge_hot
-> effect give @s creativeelements:burning 600
+> effect give @s creativeatmosphere:burning 600
 do {"wait": 20}
 shot gauge_burning
 > gamemode creative

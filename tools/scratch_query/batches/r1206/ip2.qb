@@ -12,7 +12,7 @@
 @@reviewed 2026-12-06
 @@jars creativecompat creativecommon
 @@sources feature_writeup/item_physics.md feature_writeup/plan_item_physics_2.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/ItemPhysicServerMixin.java kubejs/data/creativeelements/kubejs/tags/item_physics_tags.js kubejs/server_scripts/other/misc_mods.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/LavaMovement.java
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/itemphysic development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/ItemPhysicServerMixin.java kubejs/data/creativeatmosphere/kubejs/tags/item_physics_tags.js kubejs/server_scripts/other/misc_mods.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/LavaMovement.java
 @@table world
 
 ## SQ-IP-28 | Timed wood ash: 64 oak planks in fire -> about 16 ash after about 1 s

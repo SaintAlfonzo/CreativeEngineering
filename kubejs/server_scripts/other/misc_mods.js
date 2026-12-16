@@ -86,7 +86,7 @@ R.remove({id: 'quarkdelight:cutting/knife/bamboo_mat_carpet'}, e)
 R.remove({id: 'create:crafting/tree_fertilizer'}, e)
 
 // Glass in machines (item-physics #17, plan_item_physics_2.md P23, P24). Furnace and blast furnace (the same list):
-// every glass, pane and shard form -> 1 dirty shard (Creative Elements raises the Create fan blasting count). The
+// every glass, pane and shard form -> 1 dirty shard (Creative Atmosphere raises the Create fan blasting count). The
 // Clayworks kiln only (no smoker; fan smoking runs kiln recipes): glass -> dirty glass, pane -> dirty pane, shard ->
 // dirty shard. No machine makes clear or colored shards. Cleaning: Create washing, and Supplementaries soap (kept).
 R.remove({id: 'quark:tweaks/smelting/clean_glass'}, e)

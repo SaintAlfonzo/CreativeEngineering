@@ -22,7 +22,7 @@ Test prefix **CR-** · Last updated **2026-11-02** · Overall status **reference
 | Wild-crops batch 2026-10-22: tea in 20 biomes, Vinery grapes under the system, wild flax off, Rustic Delight patches out of bone meal, white strawberries from Y 192 | §2.8, §4 V1, V6, V7, V20 | BUILT 2026-10-22 (data + KubeJS), DEPLOYED 1.1.01; `tools/test_wild_crops.sh` passes (53 crop tags, 52 add modifiers); built, scratch server PASSED 2026-10-22 (SQ-WC-00 to SQ-WC-05); CR-83, CR-86 to CR-88 in game |
 | Wild plants, bushes and trees on Immersive Weathering soils (humus, fluvisol, silt, vertisol, cryosol, rooted grass; not permafrost) | §2.8.1 | BUILT 2026-10-05, scratch-server tested (12 features x 9 grounds, before/after); the 65 `kubejs/data` overrides are DEPLOYED with 1.0.6 (2026-10-14); only new chunks change; CR-67, CR-68 |
 | Village farm crops: farm fields grow crops of the village's climate (`VillageFarmCrops`, `village_farms.json`) | §2.11 | BUILT 2026-10-25, DEPLOYED 1.1.03 (new villages only); SQ-VF-01 to -05 (group B) never run (not in r1102b's scope either, deep scan 2026-11-02); TODO `farming/crops #16`; `#19` (Rustic crops by wild rule) BUILT 2026-11-02, unreleased, SQ-PSD-06 LOOK in r1102b (not judged yet) |
-| Growing seasons: every crop has a type (temperate, cold, warm dry, warm wet, Nether, End, cave, mushroom); each season is fertile (+25 %), neutral or off (-25 %) by the biome's calendar | §2.12.1 + generated [crop_seasons_audit.md](crop_seasons_audit.md) | BUILT 2026-10-30 (Creative Common 1.1.04, Vinery `-06`, CD Ender's `-02`; installed 2026-10-31 00:29 to 00:44); scratch server PASSED r1031 (2026-10-31, SQ-CS-01 to -06, -08, -09); shipped 1.1.05; client CQ-CS-07 PASSED r1101 (tooltips, WTHIT here line); CR-89 to CR-99 in game pending; F-SS1, F-SS2 resolved. Since the Creative Split the season code lives in Creative Calendar (`development/creativeCalendar`, `seasons/CropSeasons`). Grasses typed (winter offseason, `farming/crops #28`) 2026-11-02, unreleased: r1102b SQ-PST-01, -02, -06, -07 PASS, the spread-rate rows batch faults (rerun) |
+| Growing seasons: every crop has a type (temperate, cold, warm dry, warm wet, Nether, End, cave, mushroom); each season is fertile (+25 %), neutral or off (-25 %) by the biome's calendar | §2.12.1 + generated [crop_seasons_audit.md](crop_seasons_audit.md) | BUILT 2026-10-30 (Creative Common 1.1.04, Vinery `-06`, CD Ender's `-02`; installed 2026-10-31 00:29 to 00:44); scratch server PASSED r1031 (2026-10-31, SQ-CS-01 to -06, -08, -09); shipped 1.1.05; client CQ-CS-07 PASSED r1101 (tooltips, WTHIT here line); CR-89 to CR-99 in game pending; F-SS1, F-SS2 resolved. Since the Creative Split the season code lives in Creative Atmosphere (`development/creativeAtmosphere`, `seasons/CropSeasons`). Grasses typed (winter offseason, `farming/crops #28`) 2026-11-02, unreleased: r1102b SQ-PST-01, -02, -06, -07 PASS, the spread-rate rows batch faults (rerun) |
 
 - **Open first:** §2.1 for "can I plant X on Y" or "does X replant on right-click". §2.2 and §2.3 explain why.
 - **Knobs:** `config/quark-common.toml` sections `[tweaks.simple_harvest]` and `[tweaks.hoe_harvesting]`.
@@ -1037,10 +1037,10 @@ Findings (2026-10-30):
 
 #### 2.12.1 Season model (owner spec 2026-10-30, BUILT 2026-10-30)
 
-**As built** (Creative Calendar since 2026-11-01, before that Creative Common: `seasons/CropSeasons`, `CropSeasonTooltip`, `compat/WthitCropSeasons`,
+**As built** (Creative Atmosphere since 2026-11-01, before that Creative Common: `seasons/CropSeasons`, `CropSeasonTooltip`, `compat/WthitCropSeasons`,
 `mixin/CropSeasonGrowHookMixin`; data [crop_seasons.json](../kubejs/generation_scripts/worldgen/crop_seasons.json) ->
 [cropseasontags.js](../kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js) -> block and item tags
-`creativeengineering:crop_seasons/<type>`; `[crop_seasons]` in `creativecalendar-common.toml`):
+`creativeengineering:crop_seasons/<type>`; `[crop_seasons]` in `creativeatmosphere-common.toml`):
 
 - Serene Seasons' crop rule is off (`config/sereneseasons/fertility.toml` `seasonal_crops = false`,
   `crop_tooltips = false`, copy in `configs_edited/root_config/sereneseasons/`). Its season tags stay in the mods but do
@@ -1098,7 +1098,7 @@ Findings (2026-10-30):
   blocks that spread are off in winter only [summer and the wet and dry seasons]"; replaces the 2026-11-03 rule of
   summer, wet and dry off). Grass, tall grass, ferns and large ferns show no growing seasons in tooltips and WTHIT.
   Rows SQ-PST-03, -08, -09c, -10c, -11, -11b test winter at `grassOffPenalty` (r1120fix, 2026-11-20).
-  Grass spreads without the crop-grow event, so Creative Calendar hooks it directly: `GrassSpreadSeasonMixin` on the
+  Grass spreads without the crop-grow event, so Creative Atmosphere hooks it directly: `GrassSpreadSeasonMixin` on the
   vanilla grass-block random tick (spread onto dirt; a covered grass block still turns to dirt at full speed; mycelium
   and nylium share the class but are untyped) and `IWGrowthSeasonMixin` on Immersive Weathering's block growths (a
   growth whose owner is typed and that places a block of the owner's type: grass sprouting on grass blocks, grass
@@ -1112,7 +1112,7 @@ Findings (2026-10-30):
   mutated). Their spread does not all run through the vanilla tick, so one Pseudo mixin per target (2026-11-03, was one
   four-target `ModdedGrassSpreadSeasonMixin` with `require = 0` that r1103 showed live on the Vinery slab only:
   SQ-PST-08, -10, -11, -11b ratios 0.97 to 1.04) hooks each, each gated on its own mod and `require = 1`, through
-  `seasons/GrassSeasonHook` (Serene Seasons checked there; the first call per target logs `[creativecalendar] grass
+  `seasons/GrassSeasonHook` (Serene Seasons checked there; the first call per target logs `[creativeatmosphere] grass
   season hook live: <target>`). `IWGrassSpreadSeasonMixin` and `VineryGrassSlabSeasonMixin` sit on the light check that
   opens the spread (`getMaxLocalRawBrightness`, first call), so what the tick does before it (covered slab turning back
   to dirt slab, IW path wear recovering) keeps full speed; `BotaniaGrassSeasonMixin` (`tick`) hooks HEAD,
@@ -1174,7 +1174,7 @@ winter set (snowy plains and the like); arid is the existing arid set.
 - DF35 (owner, 2026-12-10): the cave height rule and the grape chain win over the all-year frozen and arid rules;
   the mushroom type is neutral in dry biomes in both seasons, as in tropical ones.
 
-**As built 2026-12-11** (Creative Calendar; rows `crops #65` to `#68`, `seasons #4`, `wild-crops #18`; agent defaults
+**As built 2026-12-11** (Creative Atmosphere; rows `crops #65` to `#68`, `seasons #4`, `wild-crops #18`; agent defaults
 DF36 to DF41 in [plan_dated_fixes_decisions.md](plan_dated_fixes_decisions.md)):
 - `CropSeasons.Type` carries an `arid` and a `fungal` column beside the four seasons and wet/dry; frozen and permanent
   winter biomes read the winter column (the table's frozen column equals it for every type). New type `desert`
@@ -1188,10 +1188,10 @@ DF36 to DF41 in [plan_dated_fixes_decisions.md](plan_dated_fixes_decisions.md)):
   those columns are fertile or off, "Fungal" only to the fertile list (DF40, owner, 2026-12-13): e.g. wheat
   "Offseason: Winter, Frozen, Arid", cactus "Fertile: Arid" / "Offseason: Spring, Autumn, Winter, Frozen, Wet",
   mushroom colonies "Fertile: Fungal" / "Offseason: Winter, Frozen, Arid".
-- Cave crops off above y 64: `caveOffAboveY` default and `config/creativecalendar-common.toml` (copy in
+- Cave crops off above y 64: `caveOffAboveY` default and `config/creativeatmosphere-common.toml` (copy in
   `configs_edited/root_config/`).
-- Fungal season: biome tag `creativecalendar:seasons/fungal` from season_types.json `fungal` (Mushroom Fields and,
-  since 2026-12-13, Terralith Mirage Isles, DF38), kept outside `SeasonTypes.Type` so other jars that switch over the type (Creative Elements' climate) see an
+- Fungal season: biome tag `creativeatmosphere:seasons/fungal` from season_types.json `fungal` (Mushroom Fields and,
+  since 2026-12-13, Terralith Mirage Isles, DF38), kept outside `SeasonTypes.Type` so other jars that switch over the type (Creative Atmosphere's climate) see an
   untagged biome; details in [weather.md](weather.md) 3.1.
 - Per-crop types in crop_seasons.json as the table above; flax dropped from the json; the 17 Floral Enchantment bushes
   untyped (`floralench:sunflower_bush` too; `hearthandharvest:sunflower_stem` stays warm_dry); tomato on a treated
@@ -1266,7 +1266,7 @@ Per crop (68 review rows; "kept" = type unchanged; "spread pass" and "spread pas
 | pineapple | warm_wet | warm_wet (kept) |  |
 | lychee, mango, bayberry, mangosteen, durian | warm_wet | warm_wet (kept) |  |
 | peach | warm_wet | temperate | spread pass |
-| banana | none (untyped) | warm_wet | Creative Calendar growth hook if stalk growth fires no grow event |
+| banana | none (untyped) | warm_wet | Creative Atmosphere growth hook if stalk growth fires no grow event |
 | rubber tree | none (untyped) | warm_wet | growth hook; the season will also scale its fluid output once that integration is built |
 | apple | autumn_fruit | autumn_fruit (kept) |  |
 | hops | autumn_fruit | autumn_fruit (kept) |  |
@@ -1558,8 +1558,8 @@ Brief: [briefs/farming_crops.md](briefs/farming_crops.md). Nothing here is built
   `mixin/QuarkHoeAreaBreakMixin`; [equipmenttags.js](../kubejs/server_scripts/tags/equipmenttags.js) "Hoe harvest area"
 - Extra stem fruit (§2.10): Creative Common `crops/StemExtraFruit.java`, `mixin/AttachedStemExtraFruitMixin`, `CEConfig` `[stem_fruit]`
 - Crop seasons (§2.12.1): [crop_seasons.json](../kubejs/generation_scripts/worldgen/crop_seasons.json) (the types, the file
-  to edit), [cropseasontags.js](../kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js) (tags), Creative Calendar `seasons/CropSeasons`
-  (growth, rules), `seasons/CropSeasonTooltip`, `compat/WthitCropSeasons`, `mixin/CropSeasonGrowHookMixin`, `creativecalendar-common.toml`
+  to edit), [cropseasontags.js](../kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js) (tags), Creative Atmosphere `seasons/CropSeasons`
+  (growth, rules), `seasons/CropSeasonTooltip`, `compat/WthitCropSeasons`, `mixin/CropSeasonGrowHookMixin`, `creativeatmosphere-common.toml`
   `[crop_seasons]`, [fertility.toml](../config/sereneseasons/fertility.toml) (`seasonal_crops = false`)
 - Growing seasons (§2.12): [tools/crop_season_audit.py](../tools/crop_season_audit.py) -> [crop_seasons_audit.md](crop_seasons_audit.md); `/dumpcropgrowth` ([dump_crop_growth.js](../kubejs/server_scripts/_lib/dump_crop_growth.js)) records each block's item for it; [config/sereneseasons/fertility.toml](../config/sereneseasons/fertility.toml)
 - [kubejs/client_scripts/namechanges.js](../kubejs/client_scripts/namechanges.js): Fertile Soil rename

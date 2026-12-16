@@ -69,7 +69,7 @@ look swaps lines: every creativeengineering Equipment and Magic id and solapplep
 ## SQ-NSM-03
 @group Old save (NSM fixture)
 @commands Same boot: the cardboard box, Botanist Pot, jar and nightstand; set off TNT near a mob (shrapnel); `/data get block` each
-@pass Box, pot, jar fluid and nightstand items present; the jar and nightstand caps read `creativecompat:jar_fluid_pipes` / `creativecompat:nightstand_storage`; shrapnel entities spawn as `creativecompat:shrapnel`; the monster box reward table (config `rewardTable`) still drops
+@pass Box, pot, jar fluid and nightstand items present; the jar and nightstand caps read `creativecompat:jar_fluid_pipes` / `creativecompat:nightstand_storage`; shrapnel entities spawn as `creativeatmosphere:shrapnel`; the monster box reward table (config `rewardTable`) still drops
 @fails Contents gone: `capabilities` entry in Compat's swap list, `SwapLists.renameCapabilityKeys`. Reward empty: `config/creativecompat-common.toml` still names `creativeengineering:misc/monster_box_reward`
 @reviewed 2026-11-16
 @superseded by SQ-UPG-03 (1.2.02 upgrade section) (owner ruling 1, 2026-11-18)
@@ -87,7 +87,7 @@ expect verb=state pos=2,-60,4 state="?creativecompat:weathered_cardboard_box
 expect verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:poppy\\"
 expect verb=be be=\S+ nbt=.*creativecompat:jar_fluid_pipes
 expect verb=be be=\S+ nbt=.*minecraft:book
-expect \[nsmprobe\] spawned creativecompat:shrapnel
+expect \[nsmprobe\] spawned creativeatmosphere:shrapnel
 reject \[nsmprobe\] spawned creativeengineering:
 reject creativeengineering:misc/monster_box_reward
 reject \[cdevtest\] verb=\S+ done=0
@@ -175,8 +175,8 @@ look 11 dimension-move lines; ls shows only creativeworldgen; nsmY's respawn (lo
 @phase worldgen
 @group New world
 @commands Create a world on the new jars (live `config/creativeworldgen-common.toml` already rewritten); `/execute in creativeworldgen:<dim> run tp @s ~ 200 ~` for each of the 11 dimensions; `/locate structure creativeworldgen:sky_island`, `#creativeworldgen:meta/<any>`, a `creativeworldgen:group/settlements` member; `/cwglocate census`; `/dumptags` and grep `kubejs/exported` for Worldgen or Calendar tags still under `creativeengineering:`; create a world with the Flower Test preset
-@pass All 11 dimensions open with their biome and noise; `ls world/dimensions` shows only `creativeworldgen/`; sky islands, meta structures and groups locate and generate with terrain adaptation, earth fill and ground match; `[mob-spawns]` and `[bee-nests]` summaries with no rule idle; season and crop season tags (`creativecalendar:`) filled and the season tooltip shows; the Flower Test preset is listed and loads
-@fails Missing dimension: `data/creativeworldgen/dimension` not in the jar. Empty group or meta tag: a script still writing `creativeengineering:` (grep `kubejs/data/creativeworldgen`). No seasons: `kubejs/data/creativecalendar` scripts
+@pass All 11 dimensions open with their biome and noise; `ls world/dimensions` shows only `creativeworldgen/`; sky islands, meta structures and groups locate and generate with terrain adaptation, earth fill and ground match; `[mob-spawns]` and `[bee-nests]` summaries with no rule idle; season and crop season tags (`creativeatmosphere:`) filled and the season tooltip shows; the Flower Test preset is listed and loads
+@fails Missing dimension: `data/creativeworldgen/dimension` not in the jar. Empty group or meta tag: a script still writing `creativeengineering:` (grep `kubejs/data/creativeworldgen`). No seasons: `kubejs/data/creativeatmosphere` scripts
 @from batches/r1113/c4_b.qb
 @reviewed 2026-12-13
 @absent creativeworldgen:sky_island (a structure id in the jar's worldgen data, not in the registry dump)

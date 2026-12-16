@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "creativeatmosphere:item/diamond_witch_hat"
+  }
+}

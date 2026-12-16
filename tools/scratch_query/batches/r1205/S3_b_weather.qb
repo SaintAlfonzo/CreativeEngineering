@@ -14,9 +14,9 @@
 @@feature weather
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativecalendar creativedelight creativecommon creativedevtools
+@@jars creativeatmosphere creativedelight creativecommon creativedevtools
 @@sources feature_writeup/weather.md
-@@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false
 
 ## SQ-WE-05 | Eroded badlands stay dry in Early and Mid Spring (arid)
@@ -24,8 +24,8 @@
 @commands eroded badlands located from 0 0; trough and platform; EARLY_SPRING and MID_SPRING, rain on
 @pass WE-03: the trough stays empty and no snow lands in both sub-seasons (marks `tank empty`, `snow 0`)
 @fails `season_types.json` arid list (eroded_badlands), `SeasonBiomeConfigMixin` / `isRainingAtHook`
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-03
@@ -86,8 +86,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands savanna located from 0 0; LATE_WINTER, EARLY_SPRING, EARLY_WINTER, MID_SPRING, MID_SUMMER
 @pass WE-04: water in the trough in LATE_WINTER and EARLY_SPRING; empty in EARLY_WINTER, MID_SPRING, MID_SUMMER; never snow
 @fails `season_types.json` dry list, `SeasonTypes` wet window, `isRainingAtHook`
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-04
@@ -193,8 +193,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands jungle located from 0 0; EARLY_SUMMER, MID_SUMMER, LATE_SUMMER, EARLY_AUTUMN
 @pass WE-05: water in EARLY_SUMMER and MID_SUMMER; empty in LATE_SUMMER and EARLY_AUTUMN; never snow
 @fails Serene Seasons tropical split (`usesTropicalSeasons`), `SeasonBiomeConfigMixin`, the jungle's tropical tag
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-05
@@ -285,8 +285,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands snowy plains located from 0 0; MID_SUMMER twice (the layers are read after a second warp without clearing)
 @pass WE-06: MID_SUMMER snow above 0, trough empty; LOOK the `layers kept` count is not below the first
 @fails `season_types.json` frozen list, `SeasonHooksTypesMixin` frozen skip, Serene Seasons melting
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-06
@@ -338,8 +338,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands plains located from 0 0; MID_SUMMER, MID_WINTER
 @pass WE-07: MID_SUMMER water and no snow; MID_WINTER snow above 0 and the trough empty
 @fails temperate path unchanged: Serene Seasons temperature, `applySnowRules` below the snow line
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-07
@@ -400,8 +400,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands `terralith:warm_river` located from 0 0 (6.2 found it in a desert), the platform over the water; MID_WINTER, EARLY_WINTER
 @pass WE-08: trough empty and no snow in both; LOOK the `verb=state` biome and that the land around is desert
 @fails `adaptive` list (rivers), CEConfig `[seasons] adaptiveRadius`, the river-to-land swap in `SeasonHooksTypesMixin`
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-08
@@ -463,8 +463,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands jungle located from 4000 0, then `minecraft:river` located from the jungle hit; MID_WINTER
 @pass WE-09: water in the trough, snow 0; LOOK that the river runs through jungle
 @fails `adaptive` list, adaptive radius, the river-to-land swap
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-09
@@ -511,8 +511,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands `minecraft:river` located from -4000 0 (plains country), platform over the water; MID_WINTER
 @pass WE-10: snow above 0, trough empty; LOOK the land next to the river is plains
 @fails `adaptive` list, adaptive radius, the river-to-land swap
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-10
@@ -559,8 +559,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands `minecraft:beach` located from 0 -4000 and from 0 4000; MID_SUMMER and MID_WINTER on each, LOOK which land each beach borders
 @pass WE-11: a desert-side beach: trough empty and snow 0 in both; a plains-side beach: MID_WINTER snow above 0
 @fails `adaptive` list (beaches), adaptive radius
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-11
@@ -618,8 +618,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands `minecraft:cold_ocean` located from 0 0, platform at y 70 out at sea, a stone line in the open water beside it; MID_WINTER, MID_SUMMER
 @pass WE-21: MID_WINTER snow above 0 and ice 0; MID_SUMMER water in the trough, snow 0, ice 0
 @fails `vanillaIce` / `shouldFreezeWarmEnoughToRainHook` (oceanIce), cold list
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-21
@@ -693,8 +693,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands `minecraft:warm_ocean` located from 0 0, platform at sea; MID_WINTER, LATE_SUMMER
 @pass WE-22: MID_WINTER water, snow 0, ice 0; LATE_SUMMER trough empty
 @fails tropical ocean split (`usesTropicalSeasons`), oceanIce
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-22
@@ -767,8 +767,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands `minecraft:frozen_ocean` located from 0 0, platform at sea, stone line in the open water; MID_SUMMER
 @pass WE-23: snow above 0, trough empty; LOOK `ice` after the warp above `ice before`
 @fails frozen list, `shouldFreezeWarmEnoughToRainHook`
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-23
@@ -823,8 +823,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands `minecraft:ocean` located from 0 0 (out at sea); EARLY_SPRING, LATE_AUTUMN, EARLY_WINTER
 @pass WE-27 ocean half: water in EARLY_SPRING and LATE_AUTUMN with snow 0; EARLY_WINTER snow above 0; ice 0 throughout
 @fails `snow_seasons` ocean = winter, oceanIce
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-27
@@ -917,8 +917,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands `minecraft:cold_ocean` located from 0 4000; EARLY_SPRING, LATE_AUTUMN, MID_SPRING
 @pass WE-27 cold ocean half: snow above 0 in EARLY_SPRING and LATE_AUTUMN; MID_SPRING water and snow 0; ice 0 in all three
 @fails cold list (`seasonTemperature` floor and cap), `vanillaIce`
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-27
@@ -1011,8 +1011,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands plains located from 3000 0; platform at y 300 (under the y 320 snow line); MID_SUMMER; 256 snow layers laid on a second platform at y 300 beside it and counted after the warp
 @pass WE-28: trough water, snow 0 on the cleared platform; LOOK the laid snow count falls below 256
 @fails `applySnowRules` (CEConfig `[seasons] snowLineY` 320), Serene Seasons melting
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-28
@@ -1067,8 +1067,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands `minecraft:frozen_peaks` located from 0 0 at y 200; platform at y 280 (summit height); MID_SUMMER
 @pass WE-29: snow above 0, trough empty
 @fails frozen list, the snow line skip for frozen biomes
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-29
@@ -1113,9 +1113,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @group B
 @commands plains located from 0 3000; EARLY_WINTER before the edit (control: snow); `season_types.json` copy in the server gets `"minecraft:plains": ["mid_winter"]`, `/reload`; EARLY_WINTER again; the file is put back and reloaded
 @pass WE-31: control `EARLY_WINTER snow` above 0; after the edit the `SQ-WE-21 after` reads show water in the trough and snow 0
-@fails `seasontags.js` (reads the file at /reload into `creativecalendar:snow/no_<sub_season>`), `applySnowRules` snow-season branch
-@jars creativecalendar creativedelight
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonHooksTypesMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js
+@fails `seasontags.js` (reads the file at /reload into `creativeatmosphere:snow/no_<sub_season>`), `applySnowRules` snow-season branch
+@jars creativeatmosphere creativedelight
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonHooksTypesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js
 @sources feature_writeup/weather.md
 @reviewed 2026-12-04
 @from WE-31

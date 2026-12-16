@@ -98,7 +98,7 @@ public final class BnCHeatSources {
     * by reflection; keep the signature.
     */
    public static int climate(Level level, BlockPos pos) {
-      // row temperature #75: on the pack's heat scale when Creative Elements gives one (keg steps 1-2 cold, 4-5 warm)
+      // row temperature #75: on the pack's heat scale when Creative Atmosphere gives one (keg steps 1-2 cold, 4-5 warm)
       double heat = BnCPackHeat.at(level, pos);
       if (!Double.isNaN(heat)) {
          int step = BnCPackHeat.kegStep(heat);

@@ -218,7 +218,7 @@ look count 3 (250 max: 2 left plus the breaking one); hand empty (`minecraft:air
 
 # Hops rows: wet farmland (water source beside it), stone behind every lattice, autumn, randomTickSpeed 1000 (3000 put
 # the r1111 server 22 s behind). Growth checks poll, since hops never lose age or height once grown.
-## SQ-HH-1550 | "Test passed" (HNH-76). In winter a Creative Calendar season may stop
+## SQ-HH-1550 | "Test passed" (HNH-76). In winter a Creative Atmosphere season may stop
 @family server/blocks/farming
 @feature hearth_and_harvest
 > season set MID_AUTUMN

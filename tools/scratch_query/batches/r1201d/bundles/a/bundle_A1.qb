@@ -314,26 +314,26 @@ expect verb=food item=farmersdelight:tomato_sauce\*1 food=true nutrition=[1-9]
 
 ## SQ-SMK-21 | Calendar boots: features loaded, scripts ready, mixins
 @group A
-@commands Boot; grep `logs/latest.log` for `[creativecalendar]`; count `from creativecalendar.mixins.json` in `logs/debug.log`
-@pass `[creativecalendar] time, seasons and crop seasons loaded`; `N of N files loaded from its jar`; `server scripts ready, features on: seasons, crop_seasons, time`; jar found; at least one mixin applied; no ERROR line or mixin failure naming `creativecalendar`
+@commands Boot; grep `logs/latest.log` for `[creativeatmosphere]`; count `from creativeatmosphere.mixins.json` in `logs/debug.log`
+@pass `[creativeatmosphere] time, seasons and crop seasons loaded`; `N of N files loaded from its jar`; `server scripts ready, features on: seasons, crop_seasons, time`; jar found; at least one mixin applied; no ERROR line or mixin failure naming `creativeatmosphere`
 @fails Jar missing, a feature switched off by a config migration, a mixin target renamed (Serene Seasons, Better Days)
-@sources development/creativeCalendar
+@sources development/creativeAtmosphere
 @tier T1
 bootexpect Done \(
-bootexpect \[creativecalendar\] time, seasons and crop seasons loaded
-bootexpect \[jar-startup\] creativecalendar: (\d+) of \1 files loaded from its jar
-bootexpect \[creativecalendar\] server scripts ready, features on: seasons, crop_seasons, time
-bootreject /ERROR\].*\bcreativecalendar\b
-bootreject (Mixin apply.*failed|InvalidMixinException|InvalidInjectionException|InjectionError|MixinTransformerError).*\bcreativecalendar
-shell grep -q "Found valid mod file creativecalendar-[^ ]*\.jar with .creativecalendar." logs/debug.log
-shell echo "mixins $(grep -c 'from creativecalendar.mixins.json' logs/debug.log)"; test "$(grep -c 'from creativecalendar.mixins.json' logs/debug.log)" -gt 0
+bootexpect \[creativeatmosphere\] time, seasons and crop seasons loaded
+bootexpect \[jar-startup\] creativeatmosphere: (\d+) of \1 files loaded from its jar
+bootexpect \[creativeatmosphere\] server scripts ready, features on: seasons, crop_seasons, time
+bootreject /ERROR\].*\bcreativeatmosphere\b
+bootreject (Mixin apply.*failed|InvalidMixinException|InvalidInjectionException|InjectionError|MixinTransformerError).*\bcreativeatmosphere
+shell grep -q "Found valid mod file creativeatmosphere-[^ ]*\.jar with .creativeatmosphere." logs/debug.log
+shell echo "mixins $(grep -c 'from creativeatmosphere.mixins.json' logs/debug.log)"; test "$(grep -c 'from creativeatmosphere.mixins.json' logs/debug.log)" -gt 0
 
 ## SQ-SMK-22 | /ccaltime prints the calendar
 @group A
 @commands `/ccaltime`
 @pass prints `Preset:` and the world day line (`... day + ... night = ...`); no unknown command
 @fails `TimeCommand` not registered, `[time]` switched off (`[time] is off` line)
-@sources development/creativeCalendar
+@sources development/creativeAtmosphere
 @tier T1
 > ccaltime
 sleep 2
@@ -345,15 +345,15 @@ reject \[time\] is off
 ## SQ-SMK-23 | season biome tags are filled
 @family server/data/pack
 @group A
-@commands `/cdevtest tag biome creativecalendar:seasons/arid`; `/cdevtest tag biome creativecalendar:seasons/frozen`
+@commands `/cdevtest tag biome creativeatmosphere:seasons/arid`; `/cdevtest tag biome creativeatmosphere:seasons/frozen`
 @pass the arid tag holds `minecraft:desert`; the frozen tag is not empty
 @fails `SeasonTypes` tag data missing from the jar or the pack
-@sources development/creativeCalendar
+@sources development/creativeAtmosphere
 @tier T1
-> cdevtest tag biome creativecalendar:seasons/arid
-> cdevtest tag biome creativecalendar:seasons/frozen
-expect verb=tag kind=biome tag=creativecalendar:seasons/arid n=[1-9]\d* ids=.*minecraft:desert
-expect verb=tag kind=biome tag=creativecalendar:seasons/frozen n=[1-9]
+> cdevtest tag biome creativeatmosphere:seasons/arid
+> cdevtest tag biome creativeatmosphere:seasons/frozen
+expect verb=tag kind=biome tag=creativeatmosphere:seasons/arid n=[1-9]\d* ids=.*minecraft:desert
+expect verb=tag kind=biome tag=creativeatmosphere:seasons/frozen n=[1-9]
 
 ## SQ-SMK-54 | Raspberry Pie boots: diet ladder, mixins
 @group A

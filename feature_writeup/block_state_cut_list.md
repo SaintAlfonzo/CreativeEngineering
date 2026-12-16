@@ -112,7 +112,7 @@ features, loot tables other than the block's own, and pack files outside generat
   `vinery:window` and `fruitsdelight`/`vinery` apple leaves (sky villages), `create:framed_glass_trapdoor` (Dynamic
   Village desert train), Farmer's Delight crates (chef houses, Farmer's Structures), `dustrial_decor:industrial_iron_block`
   (pillager prison). A cut block in a template places as air.
-- **Pack code:** Creative Elements `ElementsConfig` (snowy and stone vertical slabs, permafrost, frosty glass),
+- **Pack code:** Creative Atmosphere `AtmosphereConfig` (snowy and stone vertical slabs, permafrost, frosty glass),
   `ItemFireBurn` (`quark:dirty_glass`), Creative Worldgen `FarmersTranslator` (Quark tuff bricks), Creative Compat
   `UndyedLook` (framed glass), Creative Worldgen config (`geode:budding_prismarine`), `SaltBlockTicks`
   (`vintagedelight:salt_block`). Every Compat picture frames are named only by `fabric.js` recipe edits of their own

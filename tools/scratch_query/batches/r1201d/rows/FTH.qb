@@ -695,8 +695,8 @@ look RECORD: the 15 drops lines in order (12 mobs plain, Herpad and Pincher with
 @family server/player/mobs
 @group A
 @commands `cdevtest tagsof architects_palette:entrails` and `entrails_slab`; `cdevtest break 5790 -60 5615` of a placed Entrails with `held=none`; `cdevtest recipes entrails`
-@pass Entrails in `#creativecompat:blockrunner/very_sticky` (not spongy), `#creativecompat:wall_slide`, `#minecraft:nether_carver_replaceables`, not `#minecraft:mineable/axe`; the item in `#creativecompat:physics/family/organic`; the slab the same apart from the carver tag; a bare-hand break drops the block
-@fails tags: `kubejs/data/creativecompat/kubejs/tags/blocktags.js` (spongy pattern, very sticky, wall slide), `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js` (carver, axe removal), Item Physic family `tools/item_physics_overrides.csv` -> `kubejs/data/creativecompat/tags/items/physics/family/organic.json`
+@pass Entrails in `#creativecompat:blockrunner/very_sticky` (not spongy), `#creativeatmosphere:wall_slide`, `#minecraft:nether_carver_replaceables`, not `#minecraft:mineable/axe`; the item in `#creativeatmosphere:physics/family/organic`; the slab the same apart from the carver tag; a bare-hand break drops the block
+@fails tags: `kubejs/data/creativecompat/kubejs/tags/blocktags.js` (spongy pattern, very sticky, wall slide), `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js` (carver, axe removal), Item Physic family `tools/item_physics_overrides.csv` -> `kubejs/data/creativeatmosphere/tags/items/physics/family/organic.json`
 @absent architects_palette:entrails creativeworldgen:createmixing/visceral_heap/entrails_cultivation (new in D5)
 > forceload add 5790 5615
 > cdevtest tagsof architects_palette:entrails
@@ -704,10 +704,10 @@ look RECORD: the 15 drops lines in order (12 mobs plain, Herpad and Pincher with
 > cdevtest place 5790 -60 5615 architects_palette:entrails
 > cdevtest break 5790 -60 5615 held=none
 sleep 1
-expect verb=tagsof id=architects_palette:entrails .*creativecompat:wall_slide
+expect verb=tagsof id=architects_palette:entrails .*creativeatmosphere:wall_slide
 expect verb=tagsof id=architects_palette:entrails .*minecraft:nether_carver_replaceables
 expect verb=tagsof id=architects_palette:entrails .*very_sticky
-expect verb=tagsof id=architects_palette:entrails .*creativecompat:physics/family/organic
+expect verb=tagsof id=architects_palette:entrails .*creativeatmosphere:physics/family/organic
 reject verb=tagsof id=architects_palette:entrails .*(minecraft:mineable/axe|spongy)
 expect verb=break .*drops=\S*architects_palette:entrails
 

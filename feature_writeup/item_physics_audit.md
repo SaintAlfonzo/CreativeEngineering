@@ -131,7 +131,7 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | exposure | 19 | 18 | 0 | 0 | 5 | fiber 12, machine 4, wood 2 |
 | immersiveengineering | 472 | 435 | 0 | 0 | 5 | metal 305, masonry 31, fiber 21 |
 | storagedrawers | 92 | 90 | 0 | 0 | 5 | wood 65, metal 8, stone 7 |
-| creativeelements | 5 | 0 | 0 | 0 | 4 | fiber 4, heavy_wood 1 |
+| creativeatmosphere | 5 | 0 | 0 | 0 | 4 | fiber 4, heavy_wood 1 |
 | immersive_paintings | 4 | 0 | 0 | 0 | 4 | fiber 2, wood 2 |
 | oceanic_delight | 45 | 43 | 0 | 0 | 4 | food 35, foliage 3, container 2 |
 | pneumaticcraft | 306 | 300 | 0 | 0 | 4 | metal 153, machine 96, container 16 |
@@ -1451,7 +1451,7 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `quantify_key` | metal (override) | float/burn | sink/fireproof |
 | `shroud_key` | metal (override) | float/burn | sink/fireproof |
 
-### creativeelements (4)
+### creativeatmosphere (4)
 
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|

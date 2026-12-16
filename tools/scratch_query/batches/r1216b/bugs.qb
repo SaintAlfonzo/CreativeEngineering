@@ -22,7 +22,7 @@ pace 1
 sleep 4
 > pbot spawn mcw 44203 -60 28009 minecraft:overworld creative
 > fill 44200 -60 28000 44206 -57 28006 minecraft:glass hollow
-> summon mca:male_villager 44203.5 -59 28003.5 {PersistenceRequired:1b,CustomName:'{"text":"mcv"}',Tags:["mcv"],ForgeData:{"creativeelements:mob_temp_init":1b},ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{id:"minecraft:leather_chestplate",Count:1b,tag:{display:{color:11546150}}},{id:"minecraft:leather_helmet",Count:1b}],Inventory:[{id:"minecraft:iron_chestplate",Count:1b}]}
+> summon mca:male_villager 44203.5 -59 28003.5 {PersistenceRequired:1b,CustomName:'{"text":"mcv"}',Tags:["mcv"],ForgeData:{"creativeatmosphere:mob_temp_init":1b},ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{id:"minecraft:leather_chestplate",Count:1b,tag:{display:{color:11546150}}},{id:"minecraft:leather_helmet",Count:1b}],Inventory:[{id:"minecraft:iron_chestplate",Count:1b}]}
 sleep 12
 > say MCW before
 > data get entity @e[tag=mcv,limit=1] ArmorItems

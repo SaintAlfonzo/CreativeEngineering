@@ -66,10 +66,10 @@ final class FrozenCorpse {
 		return roll < a ? STRAY : roll < a + b ? FROSTBITTEN : FROSTBITTEN_FROST;
 	}
 
-	/** Warm clothing (Creative Elements' clothing families that warm, CS-52; renamed in temperature #106) joins the armor pool (CS-100). */
+	/** Warm clothing (Creative Atmosphere's clothing families that warm, CS-52; renamed in temperature #106) joins the armor pool (CS-100). */
 	static final List<TagKey<Item>> WARMING = List.of(
-			ItemTags.create(new ResourceLocation("creativeelements", "clothing/warm_cold")),
-			ItemTags.create(new ResourceLocation("creativeelements", "clothing/warm_chilly")));
+			ItemTags.create(new ResourceLocation("creativeatmosphere", "clothing/warm_cold")),
+			ItemTags.create(new ResourceLocation("creativeatmosphere", "clothing/warm_chilly")));
 
 	/**
 	 * A worn piece for the slot: iron at the {@code iron} share, otherwise one of leather, chain, copper (Everything
@@ -121,7 +121,7 @@ final class FrozenCorpse {
 	 * {@link #IRON_SHIELD}. */
 	static final int SHIELD_W = 20, TORCH_W = 40, FOOD_W = 40;
 	static final double IRON_SHIELD = 0.15, TOOL_IN_HAND = 0.5;
-	/** A supercooled skin: Creative Elements' water mark and Cold Sweat's temperature for about -6 C (the fridge's
+	/** A supercooled skin: Creative Atmosphere's water mark and Cold Sweat's temperature for about -6 C (the fridge's
 	 * water, Supercooled#FRIDGE_WATER 17.5 -> 17.5 - 50). */
 	static final double SKIN_TEMP = 17.5 - 50;
 
@@ -152,7 +152,7 @@ final class FrozenCorpse {
 		if (!skins.isEmpty()) {
 			CompoundTag tag = skins.getOrCreateTag();
 			tag.putDouble("Temperature", SKIN_TEMP);
-			tag.putBoolean("creativeelements:water", true);
+			tag.putBoolean("creativeatmosphere:water", true);
 		}
 
 		ItemStack offhand;

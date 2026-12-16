@@ -6,7 +6,7 @@ INST = instance root, RES = the run's shared results dir. Shell steps run in OUT
 (RES/vars.json is shared with the other slices).
 
 Jars (checked 2026-11-02): mods/ has creativedelight 14:01 (= build/libs, nests Vintage -13 and Miner's -05),
-creativeengineering-1.1.07 14:08, creativecalendar 14:08, creativecompat 13:52, creativebrewing 13:52; all newer than
+creativeengineering-1.1.07 14:08, creativeatmosphere 14:08, creativecompat 13:52, creativebrewing 13:52; all newer than
 the sources the rows test. Check the times again right before each boot (gotchas.md).
 
 `/cegen` (plan_prescratch_fixes.md, item physics and WTHIT silk-touch generators): no row in this slice depends on it

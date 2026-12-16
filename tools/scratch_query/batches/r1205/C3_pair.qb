@@ -55,7 +55,7 @@ srv> forceload remove 71000 0 71015 15
 @fails values differ from single player: the server half reads a different camo (Creative Common or Compat jar mismatch); rubber-banding: client and server disagree on the sink or speed (CamoSpeed runs on one side only)
 @from BR-27
 # E 2026-12-11 rewrite (r1211w3a): Framed Blocks takes only solid-render or #framedblocks:frameable blocks as camo, so honey (translucent) never went in and the frame read the empty tier; clay (spongy 0.60, -0.04) stands in (blockrunner #37). The sprint reject caught the setup tp's "moved too quickly! 26.0": small deltas only, as CQ-SRM-04
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface
 srv> op @a
 srv> forceload add 71032 0 71047 15
 sleep 2

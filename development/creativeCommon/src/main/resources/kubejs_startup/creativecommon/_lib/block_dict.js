@@ -256,21 +256,21 @@ b.t_blendable_blocks = '#c:blendable_blocks';       // Rubidium: per-vertex biom
 
 // Melting (Creative Compat melting/, feature_writeup/melting.md, plan_bugfix_1114.md 3.8). The tags are filled by
 // Creative Compat's tags/melting_tags.js; the Java side reads them (melting/MeltTags.java). Mod globs match block ids.
-b.t_melt_salt = '#creativecompat:melting/salt';                 // salt sources: melt adjacent targets
-b.t_melt_fire = '#creativecompat:melting/fire';                 // fire sources; a block with a lit property counts only while lit
-b.t_melt_lava = '#creativecompat:melting/lava';                 // lava sources besides any block holding lava fluid
-b.t_meltable = '#creativecompat:melting/meltable';              // ice and frosted ice -> water (air when ultra-warm), snow -> air
-b.t_meltable_slow = '#creativecompat:melting/meltable_slow';    // packed and blue ice: one tier down, low chance
-b.t_melt_ultrawarm_instant = '#creativecompat:melting/ultrawarm_instant'; // air the moment it is placed in the Nether
-b.t_melt_saltable = '#creativecompat:melting/saltable';        // the only targets salt melts ([melting] saltProducts)
-b.t_melt_keeps_snow = '#creativecompat:melting/keeps_snow';    // snow resting on these ignores heat and light, not salt
-b.t_melt_magma = '#creativecompat:melting/magma';              // melts snow within 2 at once, stops snow and ice forming
-b.t_melt_lava_only = '#creativecompat:melting/lava_only';      // slow targets only touching lava melts (blue ice, IW permafrost; G11)
-b.t_melt_sluggish = '#creativecompat:melting/sluggish';        // melt at [melting] sluggishMeltFactor of their chance (snow bricks; E1)
-b.t_melt_hot_biomes = '#creativecompat:melting/hot';           // BIOME tag: ice and snow melt there with no source (G11)
-b.t_biome_seasons_arid = '#creativecalendar:seasons/arid';      // BIOME tag, Creative Calendar sereneseasons/seasontags.js
-b.t_biome_seasons_tropical = '#creativecalendar:seasons/tropical'; // BIOME tag, as above
-b.t_biome_seasons_dry = '#creativecalendar:seasons/dry';            // BIOME tag, as above
+b.t_melt_salt = '#creativeatmosphere:melting/salt';                 // salt sources: melt adjacent targets
+b.t_melt_fire = '#creativeatmosphere:melting/fire';                 // fire sources; a block with a lit property counts only while lit
+b.t_melt_lava = '#creativeatmosphere:melting/lava';                 // lava sources besides any block holding lava fluid
+b.t_meltable = '#creativeatmosphere:melting/meltable';              // ice and frosted ice -> water (air when ultra-warm), snow -> air
+b.t_meltable_slow = '#creativeatmosphere:melting/meltable_slow';    // packed and blue ice: one tier down, low chance
+b.t_melt_ultrawarm_instant = '#creativeatmosphere:melting/ultrawarm_instant'; // air the moment it is placed in the Nether
+b.t_melt_saltable = '#creativeatmosphere:melting/saltable';        // the only targets salt melts ([melting] saltProducts)
+b.t_melt_keeps_snow = '#creativeatmosphere:melting/keeps_snow';    // snow resting on these ignores heat and light, not salt
+b.t_melt_magma = '#creativeatmosphere:melting/magma';              // melts snow within 2 at once, stops snow and ice forming
+b.t_melt_lava_only = '#creativeatmosphere:melting/lava_only';      // slow targets only touching lava melts (blue ice, IW permafrost; G11)
+b.t_melt_sluggish = '#creativeatmosphere:melting/sluggish';        // melt at [melting] sluggishMeltFactor of their chance (snow bricks; E1)
+b.t_melt_hot_biomes = '#creativeatmosphere:melting/hot';           // BIOME tag: ice and snow melt there with no source (G11)
+b.t_biome_seasons_arid = '#creativeatmosphere:seasons/arid';      // BIOME tag, Creative Atmosphere sereneseasons/seasontags.js
+b.t_biome_seasons_tropical = '#creativeatmosphere:seasons/tropical'; // BIOME tag, as above
+b.t_biome_seasons_dry = '#creativeatmosphere:seasons/dry';            // BIOME tag, as above
 // Biomes with the deepest natural snow (12-18 layers, plan_cold_sweat.md 6.2): cold mountains, ice spikes, ice marsh
 b.biome_frozen_peaks = 'minecraft:frozen_peaks';
 b.biome_jagged_peaks = 'minecraft:jagged_peaks';
@@ -304,14 +304,14 @@ b.t_srm_not_containables = '#snowrealmagic:not_containables';  // blocks SRM nev
 b.t_salt_meltables = '#salt:meltables';                         // The Salt's own melt tag (item click, no-Common fallback); Creative Delight salt/block_tags.js follows melting/saltable
 b.t_fire = '#minecraft:fire';                                   // fire, soul fire, modded fires
 b.t_campfires = '#minecraft:campfires';
-// Glass near heat (Creative Elements glass/GlassHeat.java, rows temperature #34, #35): lava within 2 shatters glass,
+// Glass near heat (Creative Atmosphere glass/GlassHeat.java, rows temperature #34, #35): lava within 2 shatters glass,
 // these sources on a face soot it to dirty glass; heat-proof glass is exempt from both
 b.t_glass = '#forge:glass';
 b.t_glass_panes = '#forge:glass_panes';
 b.t_glass_tinted = '#forge:glass/tinted';
 b.t_glass_panes_tinted = '#forge:glass_panes/tinted';
-b.t_heat_proof_glass = '#creativeelements:heat_proof_glass';
-b.t_glass_soot_sources = '#creativeelements:glass_soot_sources';
+b.t_heat_proof_glass = '#creativeatmosphere:heat_proof_glass';
+b.t_glass_soot_sources = '#creativeatmosphere:glass_soot_sources';
 b.ice = 'minecraft:ice';
 b.frosted_ice = 'minecraft:frosted_ice';
 b.packed_ice = 'minecraft:packed_ice';
@@ -320,9 +320,9 @@ b.sc_reinforced_ice = 'securitycraft:reinforced_ice';               // SecurityC
 b.sc_reinforced_packed_ice = 'securitycraft:reinforced_packed_ice';
 b.t_snow_layer_cannot_survive_on = '#minecraft:snow_layer_cannot_survive_on'; // vanilla: snow layers refuse to rest on these
 b.t_snow = '#minecraft:snow';                                    // snow layers, snow block, powder snow, SRM snowy plant
-b.t_no_snow_drip = '#creativecompat:no_snow_drip';              // no Snow! Real Magic drip sides under a layer on these (mod-integration #60)
-b.t_sinking = '#creativecompat:sinking';                        // full blocks drawn 2 px sunk under feet (surface/SinkingRender)
-b.t_snow_height_frozen = '#creativecompat:snow_height/frozen';  // BIOME tag: natural snow height 12-18 layers (compat/SnowHeights)
+b.t_no_snow_drip = '#creativeatmosphere:no_snow_drip';              // no Snow! Real Magic drip sides under a layer on these (mod-integration #60)
+b.t_sinking = '#creativeatmosphere:sinking';                        // full blocks drawn 2 px sunk under feet (surface/SinkingRender)
+b.t_snow_height_frozen = '#creativeatmosphere:snow_height/frozen';  // BIOME tag: natural snow height 12-18 layers (compat/SnowHeights)
 b.rare_ice = 'rare-ice:rare_ice';                               // Rare Ice: ice with an item inside (in #minecraft:ice)
 b.torch = 'minecraft:torch';
 b.wall_torch = 'minecraft:wall_torch';
@@ -392,7 +392,7 @@ b.savanna_grape_bush_white = 'vinery:savanna_grape_bush_white';
 b.taiga_grape_bush_red = 'vinery:taiga_grape_bush_red';
 b.taiga_grape_bush_white = 'vinery:taiga_grape_bush_white';
 b.salmonberry_bush = 'delightful:salmonberry_bush';
-b.bamboo_leaves_full = 'creativecompat:bamboo_leaves_full';
+b.bamboo_leaves_full = 'creativeatmosphere:bamboo_leaves_full';
 b.twisting_vines_plant = 'minecraft:twisting_vines_plant';
 b.weeping_vines_plant = 'minecraft:weeping_vines_plant';
 b.cave_vines = 'minecraft:cave_vines';

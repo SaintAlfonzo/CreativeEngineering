@@ -11,9 +11,9 @@
 @@phase client
 @@date 2026-12-12
 @@reviewed 2026-12-12
-@@jars creativecompat creativeelements creativedevtools
+@@jars creativecompat creativeatmosphere creativedevtools
 @@sources feature_writeup/item_physics.md feature_writeup/testing/user_checks.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/jei/BurnRows.java
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/jei/BurnRows.java
 
 ## IP-57 | JEI Burning rows for a water bottle, glass, a glass pane, stew, a tube coral block, iron and diamond pickaxes; a mini fizz in fire pops after about 3 s
 @group client

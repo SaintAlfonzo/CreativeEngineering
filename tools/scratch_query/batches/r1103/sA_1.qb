@@ -2,7 +2,7 @@
 # More Mooblooms, Baby Mobs, Canned Goods, Golden Food, Salt, Create: The Salt; Creative Delight under its old id).
 # Group A superflat, level sAo; setup in sA_setup.md "Boot 1". The world carries into boots 2 and 3 (new jars).
 # Only setup halves here (row ids end in "o"): what the queue's "boot 1 on the old jars" / "old world" rows need saved.
-# No /zq (the current probe loads Creative Calendar classes, absent in 1.1.06): vanilla commands, clone counts and
+# No /zq (the current probe loads Creative Atmosphere classes, absent in 1.1.06): vanilla commands, clone counts and
 # perfBot only. Home: marker tagged sahome at world spawn, capture SAH (y = SAH2 = air above the superflat grass).
 # Sites (offsets from SAH): golems x+10..+12 z+10; cakes x+20..+22 z+10; Golden chests x+20 / x+23 z+14; End plants
 # x+30..+36 z+10, dishes chest x+30 z+14; mooshroom pen x+40..+46 z+8..+14; cows x+50 z+10; village x+160;

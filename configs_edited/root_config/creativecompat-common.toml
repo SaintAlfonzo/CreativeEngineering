@@ -238,7 +238,7 @@
 		copyCamo = true
 
 	#Visual soul-sand-style sinking: entities standing on a full block in the soft, dust,
-	#spongy or very_sticky tier (#creativecompat:sinking) are drawn lower, and so is the
+	#spongy or very_sticky tier (#creativeatmosphere:sinking) are drawn lower, and so is the
 	#camera. Collision, hitboxes, movement, mob AI and shadows are untouched.
 	[surface.sinking]
 		#How far the camera and entities appear to sink, in 1/16-block pixels (soul sand's real sink is 2). 0 = off.
@@ -284,7 +284,7 @@
 
 	#Walking and falling through blocks you stand in rather than on: crops, grass, ropes, vines,
 	#cobwebs, barbed wire, berry bushes, layered blocks (snow, leaf piles). Tier contents are the
-	#creativecompat:passthrough/<tier> block tags (layers: creativecompat:passthrough_layers; kubejs
+	#creativeatmosphere:passthrough/<tier> block tags (layers: creativeatmosphere:passthrough_layers; kubejs
 	#passthrough_tags.js); a block slows you while your box touches its outline. Several at once: the
 	#lowest walk and the lowest fall win. Soil speed (the surface tiers) multiplies with the walk value.
 	#Spectators, flying players, elytra gliding and swimming are never slowed. The server's values are

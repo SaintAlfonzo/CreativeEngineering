@@ -151,7 +151,7 @@ decay, names and render are Creative Compat's ([creative_compat.md](creative_com
 - **Clothing in structure chests** (`loot-tables #6`, CS-101, CS-111, CS-160, CS-187, CS-193; `07_rules.js`): one pool
   of the cold equipment table is added to cold structure chests (snowy and taiga village houses and Simply Houses taiga
   chests 15%; igloo, snowy tents, woodcutter treasure 30%), and a hot clothing pool (a worn warm-weather clothing piece
-  or a sun hat, Creative Elements' tags) to desert and savanna houses and Terralith's desert generic chest 15%,
+  or a sun hat, Creative Atmosphere's tags) to desert and savanna houses and Terralith's desert generic chest 15%,
   pyramids and jungle temples 30%, the Better Desert Temples wardrobe 60%. Each pool's chance goes through the loot
   condition `creativeloot:difficulty_chance` (`DifficultyChanceCondition`), read when the chest is rolled: peaceful x1.5,
   easy x1, normal x0.75, hard x0.5 (fixed in code, scaled chance capped at 1). Vanilla 1.19.2 has no such condition,

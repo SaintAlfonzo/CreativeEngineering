@@ -75,7 +75,7 @@ def compat_corpses(ctx, x, z):
 	return cols + 4, cmds
 
 
-# ---------------------------------------------------------------- Creative Elements: item physics, shrapnel
+# ---------------------------------------------------------------- Creative Atmosphere: item physics, shrapnel
 
 FLOAT_ITEMS = ["minecraft:oak_log", "minecraft:iron_ingot", "minecraft:cobblestone", "minecraft:wheat",
 			   "minecraft:bone", "minecraft:apple", "minecraft:string", "minecraft:feather", "minecraft:gold_ingot",

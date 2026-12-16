@@ -5,7 +5,7 @@ import net.minecraft.commands.Commands;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 
 /** {@code /cdevreloadclient elements}: the client half of {@link ElementsReloadCommand}, in its own class so a dedicated
- * server never links the client event. Registered by CreativeDevtools on a client with Creative Elements only. */
+ * server never links the client event. Registered by CreativeDevtools on a client with Creative Atmosphere only. */
 public final class ElementsReloadClient {
 
 	private ElementsReloadClient() {

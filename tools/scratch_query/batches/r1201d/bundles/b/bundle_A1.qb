@@ -664,16 +664,16 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @family server/data/farming
 @feature creative_compat
 @group A
-@commands `/cdevtest tag item creativecompat:physics/floats`, `/cdevtest tag item minecraft:flowers`
+@commands `/cdevtest tag item creativeatmosphere:physics/floats`, `/cdevtest tag item minecraft:flowers`
 @pass the floats tag lists wild plants (for example `wild_onions` ids of the Delight crops), `botania` special flower ids (with Botania), `immersive_weathering:flower_crown` and the azalea leaf and flower piles; `minecraft:flowers` lists none of the `wild_` items, no Botania special flower, no flower crown
 @fails floats without the wild plants: `flower_tags.js` did not run or read the flower tag after the removal; flowers still holding wild plants: the removal did not run (script error in the log, search `flower_tags`)
 @jars creativecompat creativecommon creativeloot
 @sources kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js kubejs/data/creativeloot/kubejs/tags/loottags.js
 @tier T2
 @reviewed 2026-11-26
-> cdevtest tag item creativecompat:physics/floats
+> cdevtest tag item creativeatmosphere:physics/floats
 > cdevtest tag item minecraft:flowers
-waitlog verb=tag kind=item tag=creativecompat:physics/floats n=[1-9]\d*
+waitlog verb=tag kind=item tag=creativeatmosphere:physics/floats n=[1-9]\d*
 reject verb=tag kind=item tag=minecraft:flowers n=\d+ ids=.*:wild_
 shell ! grep -nE "(ERROR|Error).*flower_tags" logs/kubejs/server.log
 look the floats tag member list (wild plants, special flowers, crown, piles) and the flowers list without them
@@ -701,7 +701,7 @@ look the two creativeloot lists are full and the worldgen id has no members
 @feature creative_compat
 @group A
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/` (or against the dump of the commit c65c5871 jars)
-@pass `TAGS_SAME` for `creativecompat:physics/floats`, `creativecompat:flower_box_plants`, `another_furniture:planter_box_placeables`, `minecraft:flowers`, `minecraft:small_flowers`, `minecraft:tall_flowers`, `creativeloot:loot/chalk` and `creativeloot:loot/golden_food`; any other tag line is explained in the run doc
+@pass `TAGS_SAME` for `creativeatmosphere:physics/floats`, `creativecompat:flower_box_plants`, `another_furniture:planter_box_placeables`, `minecraft:flowers`, `minecraft:small_flowers`, `minecraft:tall_flowers`, `creativeloot:loot/chalk` and `creativeloot:loot/golden_food`; any other tag line is explained in the run doc
 @fails a flower tag still holding a `wild_` item or a Botania special flower: Compat's `flower_tags.js` ran before a script that fills the flower tags (load order between script packs), or the jar is not installed; floats missing the wild plants: the same order problem, or `t.add` ran after the removal
 @jars creativecompat creativecommon creativeloot
 @sources kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js kubejs/data/creativeloot/kubejs/tags/loottags.js
@@ -744,13 +744,13 @@ look rdetail: the pickle ingredient is #creativedelight:sea_pickles (three of th
 @feature creative_compat publish_readiness
 @group A
 @commands Boot 1 (full pack, Snow! Real Magic 6.5.4 in it); two stone pillars at y 115 to 116 with a snow 3 and a salt 3 on top; remove the upper stones; read the landed blocks and the log
-@pass log line `Snow! Real Magic loaded: snow falls by its snowGravity` once; the snow lands as `minecraft:snow` at y 116; the salt lands as `vintagedelight:salt[layers=3]` at y 116 (never snow); no `creativecompat:falling_layer` entity for the snow
+@pass log line `Snow! Real Magic loaded: snow falls by its snowGravity` once; the snow lands as `minecraft:snow` at y 116; the salt lands as `vintagedelight:salt[layers=3]` at y 116 (never snow); no `creativeatmosphere:falling_layer` entity for the snow
 @fails no log line or a pack falling entity for snow: `FallingLayers.falls` not gating snow (`srmLoaded`); salt landed as snow: Snow! Real Magic's own tick fell it (its `tick` on every `SnowLayerBlock`, B3; step 11 of snow_real_magic.md); salt gone or floating: the pack hold missed; snow floating: Snow! Real Magic `snowGravity` off in its config
 @jars creativecommon creativecompat
 @sources feature_writeup/creative_compat.md feature_writeup/publish_readiness.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java
 @tier T2
 @reviewed 2026-11-24
-@absent creativecompat:falling_layer (Compat entity type, missing from the last /dumpall registry dump)
+@absent creativeatmosphere:falling_layer (Compat entity type, missing from the last /dumpall registry dump)
 bootexpect \[creativecompat\] Snow! Real Magic loaded: snow falls by its snowGravity
 > forceload add 0 0
 > setblock 0 115 0 minecraft:stone
@@ -762,7 +762,7 @@ bootexpect \[creativecompat\] Snow! Real Magic loaded: snow falls by its snowGra
 sleep 1
 > setblock 0 116 0 minecraft:air
 > setblock 3 116 0 minecraft:air
-> execute if entity @e[type=creativecompat:falling_layer,x=0,y=116,z=0,distance=..3] run say CMP38_SNOW_PACK_ENTITY
+> execute if entity @e[type=creativeatmosphere:falling_layer,x=0,y=116,z=0,distance=..3] run say CMP38_SNOW_PACK_ENTITY
 sleep 5
 > execute if block 0 116 0 minecraft:snow run say CMP38_SNOW_LANDED
 > execute if block 3 116 0 vintagedelight:salt[layers=3] run say CMP38_SALT_LANDED
@@ -1404,32 +1404,32 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 ## SQ-MELT-23 | melting still works under the new tag namespace
 @family server/player/gameplay
 @group A
-@commands block tag dumps `/cdevtest tag block creativecompat:melting/salt`, `/fire`, `/saltable`, `/meltable` and the biome tag `/cdevtest tag biome creativecompat:melting/hot` (a biome tag, not a block tag); salt block beside ice and snow with `gamerule randomTickSpeed 3`; grep latest.log for `[melting] tags:`
+@commands block tag dumps `/cdevtest tag block creativeatmosphere:melting/salt`, `/fire`, `/saltable`, `/meltable` and the biome tag `/cdevtest tag biome creativeatmosphere:melting/hot` (a biome tag, not a block tag); salt block beside ice and snow with `gamerule randomTickSpeed 3`; grep latest.log for `[melting] tags:`
 @pass the block tag dumps are non-empty with the same counts as before the move (compare SQ-MELT-09 / -16), the biome tag non-empty; `[melting] tags:` line present; ice and snow beside salt melt; `/cdevtest tag block creativecommon:melting/salt` is empty or absent; `creativecommon.tooltip.saltable` key unused
 @fails `kubejs/data/creativecompat/kubejs/tags/melting_tags.js` not loaded (data script path), `block_dict.js` `b.t_melt_*` values still naming the old namespace
 @jars creativecommon creativecompat creativedelight
 @sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-25
-@absent creativecompat:melting/salt creativecompat:melting/fire creativecompat:melting/saltable creativecompat:melting/hot (tags added 2026-11-24, after the last /dumpall)
+@absent creativeatmosphere:melting/salt creativeatmosphere:melting/fire creativeatmosphere:melting/saltable creativeatmosphere:melting/hot (tags added 2026-11-24, after the last /dumpall)
 # r1124gate (2026-11-24, runner-4): counts from the 2026-11-19 tag dump (creativecommon:melting/*: salt 40, fire 123,
 # saltable 44, meltable 35) and the r1124 boot line; melting/hot is a BIOME tag (block_dict t_melt_hot_biomes), read as kind biome.
 # Area x 2400 to 2431, z 2000 to 2031 (clear of the other MELT rows); bot m23 keeps it random-ticking.
 # r1125pub BF-FIX (2026-11-25): +7 meltable, saltable and ultra-warm instant since the Snow! Real Magic fold-in (melting_tags.js adds its 7 snowy blocks when the mod is loaded)
 bootexpect \[melting\] tags: 42 meltable, 11 slow, 40 salt, 123 fire, 1 lava, 15 ultra-warm instant, 51 saltable, 2 keeps snow, 2 magma
-> cdevtest tag block creativecompat:melting/salt
-> cdevtest tag block creativecompat:melting/fire
-> cdevtest tag block creativecompat:melting/saltable
-> cdevtest tag block creativecompat:melting/meltable
-> cdevtest tag biome creativecompat:melting/hot
+> cdevtest tag block creativeatmosphere:melting/salt
+> cdevtest tag block creativeatmosphere:melting/fire
+> cdevtest tag block creativeatmosphere:melting/saltable
+> cdevtest tag block creativeatmosphere:melting/meltable
+> cdevtest tag biome creativeatmosphere:melting/hot
 > cdevtest tag block creativecommon:melting/salt
 > cdevtest tag block creativecommon:melting/fire
 waitlog verb=tag kind=block tag=creativecommon:melting/fire n= 20
-expect verb=tag kind=block tag=creativecompat:melting/salt n=40 ids=\S*salt:salt_block
-expect verb=tag kind=block tag=creativecompat:melting/fire n=123 ids=\S*architects_palette:molten_nether_bricks
-expect verb=tag kind=block tag=creativecompat:melting/saltable n=51 ids=\S*minecraft:ice\b
-expect verb=tag kind=block tag=creativecompat:melting/meltable n=42 ids=
-expect verb=tag kind=biome tag=creativecompat:melting/hot n=[1-9]\d* ids=
+expect verb=tag kind=block tag=creativeatmosphere:melting/salt n=40 ids=\S*salt:salt_block
+expect verb=tag kind=block tag=creativeatmosphere:melting/fire n=123 ids=\S*architects_palette:molten_nether_bricks
+expect verb=tag kind=block tag=creativeatmosphere:melting/saltable n=51 ids=\S*minecraft:ice\b
+expect verb=tag kind=block tag=creativeatmosphere:melting/meltable n=42 ids=
+expect verb=tag kind=biome tag=creativeatmosphere:melting/hot n=[1-9]\d* ids=
 expect verb=tag kind=block tag=creativecommon:melting/salt n=0 ids=-
 expect verb=tag kind=block tag=creativecommon:melting/fire n=0 ids=-
 shell ! unzip -p mods/creativecommon-*.jar assets/creativecommon/lang/en_us.json | grep -n "tooltip.saltable"
@@ -1579,7 +1579,7 @@ look endNoFire true: setblock refused, flint and steel placed nothing, soul fire
 @feature creative_compat
 @group A
 @commands Boot on the P4 Common, Compat and Delight jars; `/dumpall`; `python3 $INST/tools/dump_diff.py recipes|tags|food $INST/kubejs/exported kubejs/exported`
-@pass no `[block_dict] Missing/invalid` line naming a new pass-through key, no `ReferenceError`, `is not defined` or `Cannot read property` from `neoCraftHelper.js`, `create_salting.js`, `passthrough_tags.js` or a `can_types.js`; `[salt] Create salting: N mixes added, M ... removed` as before; `[cans] registered N generated cans` with no `could not register`; recipe count and ids the same as the pack dump (the Create salting mixes and the Barbeque's skewering and Farmer's Delight axe salvaging recipes among them); every `creativecompat:passthrough*` block tag the same (Power Grid and Snow! Real Magic! entries aside); every `canned_` food keeps its nutrition, saturation, remainder and effects (effects capped at level I aside)
+@pass no `[block_dict] Missing/invalid` line naming a new pass-through key, no `ReferenceError`, `is not defined` or `Cannot read property` from `neoCraftHelper.js`, `create_salting.js`, `passthrough_tags.js` or a `can_types.js`; `[salt] Create salting: N mixes added, M ... removed` as before; `[cans] registered N generated cans` with no `could not register`; recipe count and ids the same as the pack dump (the Create salting mixes and the Barbeque's skewering and Farmer's Delight axe salvaging recipes among them); every `creativeatmosphere:passthrough*` block tag the same (Power Grid and Snow! Real Magic! entries aside); every `canned_` food keeps its nutrition, saturation, remainder and effects (effects capped at level I aside)
 @fails a dict key that resolves to nothing: the tag, recipe or effect drops out (an `ONLY_BASE` line or a can with fewer effects); `global.effect` undefined in a `can_types.js`: Creative Delight's startup pack ran before Common's dicts (JarStartupScripts order); `R.AXE` undefined in salvaging recipes: the NCH getter is missing or forPack did not copy it
 @jars creativecommon creativecompat creativedelight
 @sources development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib kubejs/data/creativedelight/kubejs/salt/create_salting.js kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js development/creativeDelight/src/main/resources/kubejs_startup tools/gen_can_types.py
@@ -1594,7 +1594,7 @@ shell for k in recipes tags food; do echo "== $k"; python3 "$INST/tools/dump_dif
 # rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the instance dump is the 2026-11-17 base, older than later removals, so ONLY_BASE canned_* lines are cans removed since (golden honey bottle and milk bucket 2026-11-22, the roll medley cans) and the passthrough tag gained snowrealmagic layers; the asserts ignore those two causes and still fail on a changed or new canned entry or any other passthrough drift
 # BF-FIX r1128q 2026-11-29: both asserts failed on baseline drift, not on this change: (1) all 335 canned_* foods CHANGED against the 2026-11-21 instance dump, 333 only in name, sol and tags (later commits), 2 in effects (Canned Raw Lionfish Nausea, Canned Enchanted Golden Moss Clump Water Breathing: amplifier 2 -> 0, the documented cap of same-at-every-level effects at level I, changelog "Effects that work the same at every level"); (2) passthrough tags lost powergrid:zap_projectile because the s55 jar set has no Power Grid jar -> the food assert compares only nutrition, saturation, remainder and effects of canned_* foods (a base amplifier above 0 that became 0 counts as the level-I cap), fails on any other change or a new can; the tag assert also ignores powergrid entries. Passes on the r1128q s55 dumps (335 compared, 0 bad); no /dumpall of the instance needed
 shell python3 -I -c "import json,sys; L=lambda p:{f['id']:f for f in json.load(open(p+'/food/foods.json'))['foods'] if ':canned_' in f['id']}; b,n=L(sys.argv[1]),L(sys.argv[2]); E=lambda es,ref:sorted((e['effect'],0 if ref is not None and e.get('amplifier',0)>0 and ref.get(e['effect'],-1)==0 else e.get('amplifier',0),e.get('seconds'),e.get('chance')) for e in (es or [])); bad=[i for i in n if i not in b or any(b[i].get(k)!=n[i].get(k) for k in ('nutrition','saturationModifier','remainder')) or E(b[i].get('effects'),{e['effect']:e.get('amplifier',0) for e in (n[i].get('effects') or [])})!=E(n[i].get('effects'),None)]; [print('BAD',i) for i in bad]; print('canned compared',len(n),'bad',len(bad)); sys.exit(1 if bad else 0)" "$INST/kubejs/exported" kubejs/exported
-shell ! python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported" kubejs/exported | grep -E 'creativecompat:passthrough' | grep -v snowrealmagic | grep -v powergrid
+shell ! python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported" kubejs/exported | grep -E 'creativeatmosphere:passthrough' | grep -v snowrealmagic | grep -v powergrid
 look the recipe and tag diffs: RECIPES_SAME and TAGS_SAME, or every line explained by a jar built after the pack dump (none from this change). Expected from later commits in the installed jars: the 12 wood composters moved `creativecommon:<wood>_composter` -> `creativedelight:<wood>_composter` (plan_wave2_publish.md W2-9) and `creativecompat:weathered_cardboard_box` -> `creativeengineering:weathered_cardboard_box`; their recipe and tag lines are not this change
 
 ## SQ-TP-30 | changed config numbers (server half; ConfigSyncPacket to a client is CQ)

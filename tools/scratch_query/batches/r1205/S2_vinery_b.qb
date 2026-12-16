@@ -709,7 +709,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-VB-57 | Cellar: a wine stored in a rack with no sky light ages at the cellar rate, one under the sky at x1
 @group A
 @commands two `vinery:oak_wine_rack_small[facing=south]`, one under the sky and one inside a closed stone box; the fake player puts a red wine into each (front face); `/cdevtest be` reads the stored wine's WineYear
-@pass VB-19 / VB-37: the cellar rack's light_sky=0 and its wine has `storageRate:200` (Creative Calendar `[time.wine.boosts] cellarMultiplier` 2.0; the test text says x2.5, which was the value until 2026-10-19), the sunny one `storageRate:100` and `storageKind:0`
+@pass VB-19 / VB-37: the cellar rack's light_sky=0 and its wine has `storageRate:200` (Creative Atmosphere `[time.wine.boosts] cellarMultiplier` 2.0; the test text says x2.5, which was the value until 2026-10-19), the sunny one `storageRate:100` and `storageKind:0`
 @fails `WineYears.startStorage` / `storageKind` (sky light 0 = cellar) / `storageRate` with the calendar master's cellar percent; the rack's `StorageBlock.useItemOn` hit section (a miss = the hit point is outside the rack's sections: try hit=0.25,0.25,1.0)
 @jars creativebrewing
 @code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine/WineYears.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/BottleStorageBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/foundation/storage/StorageBlock.java

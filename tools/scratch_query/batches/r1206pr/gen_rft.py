@@ -309,7 +309,7 @@ look RFT-01: shell lists only roomForTwo-0.2.0-ce-19.2-01.jar and count 0 for ro
 	# result and Forge's sleep event result (a mod's refusal), each lie-down, and each get-up with its callers
 	a("expect \\[rft-debug\\] click \\S+ id=\\d+ name=rbot9a bed=")
 	a("expect \\[rft-debug\\] sleepevent \\S+ id=\\d+ name=rbot9a bed=")
-	a("look RFT-09 debug: every [rft-debug] stop line's by= frames name who woke each bot; sleepevent result=null unless a mod refused (OTHER_PROBLEM = Creative Elements temperature)")
+	a("look RFT-09 debug: every [rft-debug] stop line's by= frames name who woke each bot; sleepevent result=null unless a mod refused (OTHER_PROBLEM = Creative Atmosphere temperature)")
 	a(REJECT)
 	a("look RFT-09: rbot9c's chat or action bar shows the bed-occupied message; rbot9a and rbot9b still asleep after the villager's try")
 	a("> zrft wake rbot9a")

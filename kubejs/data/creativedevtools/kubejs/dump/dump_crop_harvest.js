@@ -10,7 +10,7 @@
 //                      block of some entry's replant state), blacklisted (#quark:simple_harvest_blacklisted)
 //     ripeStates       Quark's "ripe -> replant" pairs for this block
 //     parity / ownPick / fromBottom   #creativedelight:crops/farmland_crops, crops/own_pick, crops/harvest_from_bottom
-//     season           the creativecalendar:crop_seasons/<type> tags it is in
+//     season           the creativeatmosphere:crop_seasons/<type> tags it is in
 //     ownSoilCheck     non-vanilla classes in its chain that declare canSurvive / mayPlaceOn (those may skip Forge's
 //                      canSustainPlant, so Rich Farmland or Fertile Soil can refuse them; a flag, not a placement test)
 //     wthitNative, classes, props, item   from the growth walk
@@ -55,8 +55,8 @@ function dumpCropHarvest() {
 		base.parity = tags.indexOf('creativedelight:crops/farmland_crops') >= 0
 		base.ownPick = tags.indexOf('creativedelight:crops/own_pick') >= 0
 		base.fromBottom = tags.indexOf('creativedelight:crops/harvest_from_bottom') >= 0
-		base.season = tags.filter(t => t.indexOf('creativecalendar:crop_seasons/') === 0)
-			.map(t => t.substring('creativecalendar:crop_seasons/'.length))
+		base.season = tags.filter(t => t.indexOf('creativeatmosphere:crop_seasons/') === 0)
+			.map(t => t.substring('creativeatmosphere:crop_seasons/'.length))
 		base.ownSoilCheck = toArr($Probe.ownSoilCheck(block))
 		return base
 	}

@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// creativeAtmosphere: Creative Atmosphere (mod id creativeatmosphere, feature_writeup/plan_creative_atmosphere.md section
+// 14): Creative Calendar and Creative Elements in one jar. Shared Forge setup comes from
+// build-logic/src/main/groovy/ce.forge-mod.gradle. This file adds what is specific to Atmosphere, the same way
+// creativeCompat/build.gradle does:
+//   - the script tree, authored in the pack folder so /reload picks it up without a rebuild, copied into the jar at the
+//     same resource path:
+//       kubejs/data/creativeatmosphere/kubejs/   -> server scripts: season and crop season tags, surface, pass-through,
+//                                                   melting and item physics tags
+//       kubejs/assets/creativeatmosphere/kubejs/ -> client scripts: warm clothing tooltip and JEI page
+//   - the generated item physics family tags (tools/item_physics_audit.py):
+//       kubejs/data/creativeatmosphere/tags/items/physics/
+//   - the generated season tables (kubejs/generation_scripts/worldgen/)
+//     Startup scripts live in this project (src/main/resources/kubejs_startup/creativeatmosphere/), loaded from the jar by
+//     Creative Common's startup loader.
+// Build: ./gradlew :creativeAtmosphere:build --offline   Install: ./gradlew :creativeAtmosphere:installToMods
+plugins {
+	id 'ce.forge-mod'
+}
+
+dependencies {
+	// Creative Common (creativecommon): a hard dependency (KubeJS, the shared helpers, the startup loader) and the
+	// Common APIs this jar calls (swap/ConfigRename, surface/LeafPileSlow, util/BurnBursts, compat/jei/world/WorldRows).
+	compileOnly project(':creativeCommon')
+	// Creative Compat: required by every Creative jar (creative_split.md 7.6); compat/HookFaults and its JEI world tab.
+	compileOnly project(':creativeCompat')
+	// The mods the hooks target: the pack's jars, shared with Creative Common (git-ignored libs/, SRG-named).
+	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'), include: '*.jar')
+}
+
+def scriptTrees = ['data/creativeatmosphere/kubejs', 'assets/creativeatmosphere/kubejs', 'data/creativeatmosphere/tags/items/physics']
+def genData = ['worldgen/season_types.json', 'worldgen/crop_seasons.json']
+
+tasks.named('processResources', ProcessResources).configure {
+	// Generated data the jar's scripts and Java read (instance kubejs/generation_scripts/ first, this copy second;
+	// Creative Common WorldgenFiles / global.genText).
+	from(rootProject.file('kubejs/generation_scripts')) {
+		into 'generation_scripts'
+		include genData
+	}
+	// the mob temperature table (tools/gen_mob_temperature.py; plan_cold_sweat.md 2.8, EX-14), kept beside the plan for review
+	from(rootProject.file('feature_writeup/cold_sweat/mob_temperature.csv')) {
+		into 'creativeatmosphere'
+	}
+	scriptTrees.each { tree ->
+		from(rootProject.file("kubejs/${tree}")) {
+			into tree
+			exclude '**/*.md'
+		}
+	}
+}
+
+// The scripts in the jar run only through KubeJS; a missing tree means the pack-folder path moved.
+tasks.named('jar', Jar).configure {
+	doLast {
+		def entries = new java.util.zip.ZipFile(archiveFile.get().asFile).withCloseable { z -> z.entries().collect { it.name } }
+		genData.each { f ->
+			if (!entries.contains('generation_scripts/' + f)) throw new GradleException("creativeatmosphere jar has no generation_scripts/${f}")
+		}
+		['kubejs_startup/creativeatmosphere/', 'data/creativeatmosphere/kubejs/', 'assets/creativeatmosphere/kubejs/'].each { dir ->
+			if (!entries.any { it.startsWith(dir) && it.endsWith('.js') }) {
+				throw new GradleException("creativeatmosphere jar has no scripts under ${dir}")
+			}
+		}
+	}
+}

@@ -57,7 +57,7 @@ sleep 20
 pace 0
 > summon minecraft:tnt 16 -40 16 {Fuse:1}
 sleep 0.15
-> kill @e[type=creativecompat:shrapnel]
+> kill @e[type=creativeatmosphere:shrapnel]
 waitlog Killed \d+ entit|No entity was found 20
 expect Killed 12 entit
 look one tick after the blast 12 shrapnel entities (config count 12 carried); if 0 or "No entity": the kill came too late or early, rerun with sleep 0.2 / 0.6 (BATCH-FAULT) before calling FAIL

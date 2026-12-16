@@ -195,8 +195,8 @@ look has_structure list contains `minecraft:plains`, `minecraft:sunflower_plains
 ## SQ-HH-329 | `autumn_fruit` list contains `hearthandharvest:hops`; `warm_dry` list
 @family server/blocks/farming
 @feature hearth_and_harvest
-> zq blocktag creativecalendar:crop_seasons/autumn_fruit
-> zq blocktag creativecalendar:crop_seasons/warm_dry
+> zq blocktag creativeatmosphere:crop_seasons/autumn_fruit
+> zq blocktag creativeatmosphere:crop_seasons/warm_dry
 look `autumn_fruit` list contains `hearthandharvest:hops`; `warm_dry` list contains `hearthandharvest:sunflower_stem` (J31, J32)
 
 

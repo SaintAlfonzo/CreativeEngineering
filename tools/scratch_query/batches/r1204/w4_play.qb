@@ -5,7 +5,7 @@
 @@title W4 gameplay (r1204)
 @@family server/player/farming
 @@date 2026-12-04
-@@jars creativecommon creativeequipment creativecompat creativebrewing creativedelight creativecalendar creativeloot moremooblooms
+@@jars creativecommon creativeequipment creativecompat creativebrewing creativedelight creativeatmosphere creativeloot moremooblooms
 @@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 @@prep toml moremooblooms-common.toml moobloom feedChance 1.0
@@ -631,8 +631,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @group A
 @commands `/cdevtest tickwarp` with a bot online, then 30 s with nobody online
 @pass the sun moves at the stated speeds; with nobody online it stands still while game time runs
-@fails `[time]` in creativecalendar-common.toml or the pause mixins
-@jars creativecalendar
+@fails `[time]` in creativeatmosphere-common.toml or the pause mixins
+@jars creativeatmosphere
 @reviewed 2026-12-04
 @from TI-02 TI-24 TI-09 TI-26
 pace 0.3
@@ -924,7 +924,7 @@ bootreject NoClassDefFoundError.*ItemPhysicSplit
 > summon minecraft:tnt_minecart 9024.5 -60 9536.5
 pace 0.1
 repeat 70
-> execute if entity @e[type=creativecompat:shrapnel] run say W4P TN05
+> execute if entity @e[type=creativeatmosphere:shrapnel] run say W4P TN05
 end
 pace 0.3
 expect \] W4P TN05\s*$

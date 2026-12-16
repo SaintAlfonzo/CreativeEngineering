@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Scratch-only probe (r1211, 2026-12-11): Creative Calendar crop season reads for CR-112 to CR-118 and WE-37
+// Scratch-only probe (r1211, 2026-12-11): Creative Atmosphere crop season reads for CR-112 to CR-118 and WE-37
 // (crops.md 2.12.1, weather.md). qrun copies it into a scratch server's kubejs/server_scripts as zz_csf_probe.js;
 // never into the pack. Calendar classes load lazily (inside the handlers), so the probe registers without the jar.
 // Overloads are called by signature (CS['typeOf(...BlockState)']): plain CS.typeOf(state) is ambiguous in Rhino (r1211w1).
@@ -30,7 +30,7 @@
 	const $CsfReg = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
 	const $CsfHm = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 	let csfOut = function (s) { console.info('[csf] ' + s) }
-	let csfSeasons = function () { return Java.loadClass('com.SaintAlfonzo.creativecalendar.seasons.CropSeasons') }
+	let csfSeasons = function () { return Java.loadClass('com.SaintAlfonzo.creativeatmosphere.seasons.CropSeasons') }
 	let csfFlat = function (c) {
 		let s = ''
 		let ct = c.getContents()
@@ -68,7 +68,7 @@
 		try { fert = String(CS['fertility(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState)'](level, pos, state)) } catch (e) { fert = 'error:' + e }
 		try {
 			let t = CS['typeOf(net.minecraft.world.level.block.state.BlockState)'](state)
-			open = t == null ? 'NEUTRAL' : String(CS['fertility(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,com.SaintAlfonzo.creativecalendar.seasons.CropSeasons$Type,boolean)'](level, pos, t, false))
+			open = t == null ? 'NEUTRAL' : String(CS['fertility(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,com.SaintAlfonzo.creativeatmosphere.seasons.CropSeasons$Type,boolean)'](level, pos, t, false))
 		} catch (e) { open = 'error:' + e }
 		try { fam = String(CS.familyAt(level, pos)) } catch (e) { fam = 'error:' + e }
 		csfOut('tag=' + tag + ' pos=' + pos.getX() + ',' + pos.getY() + ',' + pos.getZ() + ' block=' + id + ' type=' + type +
@@ -128,7 +128,7 @@
 	let csfItem = function (tag, id) {
 		return csfRun(tag, () => {
 			let CS = csfSeasons()
-			let Tip = Java.loadClass('com.SaintAlfonzo.creativecalendar.seasons.CropSeasonTooltip')
+			let Tip = Java.loadClass('com.SaintAlfonzo.creativeatmosphere.seasons.CropSeasonTooltip')
 			let stack = Item.of(id)
 			let t = CS['typeOf(net.minecraft.world.item.ItemStack)'](stack)
 			let d = CS['displayTypeOf(net.minecraft.world.item.ItemStack)'](stack)

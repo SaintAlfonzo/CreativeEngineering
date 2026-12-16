@@ -57,11 +57,11 @@ expect has the following block data: .*Buffer: \[\{.*minecraft:emerald
 sleep 15
 > execute positioned 61 -60 -19 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
 > execute positioned 61 -60 -13 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
-> cdevtest tag item creativecompat:physics/fireproof
+> cdevtest tag item creativeatmosphere:physics/fireproof
 shell grep -c "itemphysic\|ItemPhysic" logs/latest.log; true
 look burn transform outputs (charcoal / ash) as base; physics tags filled
 # judge-12, 2026-11-18: no burns_to_charcoal tag exists (physics/ has floats, sinks, fireproof, lavaproof); fire on netherrack so it stays lit
-expect verb=tag kind=item tag=creativecompat:physics/fireproof n=[1-9]
+expect verb=tag kind=item tag=creativeatmosphere:physics/fireproof n=[1-9]
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-SPF-14 | Compat cats and storage: feather on a stick
@@ -354,7 +354,7 @@ look the filling-direction jar shows ForgeCaps creativecompat:jar_fluid_pipes Pe
 @feature tnt_shrapnel
 @group A
 @commands Ring of 8 minecarts, 8 armor stands and 8 NoAI zombies 10 blocks from a TNT minecart at X 2000 (outside the blast, inside the 12-block shrapnel reach); the cart explodes (`TNTFuse:1`); count the survivors
-@pass 8 minecarts and 8 armor stands left; LOOK: some zombies below 20 health (hit); no `creativecompat:shrapnel` left after 2 s
+@pass 8 minecarts and 8 armor stands left; LOOK: some zombies below 20 health (hit); no `creativeatmosphere:shrapnel` left after 2 s
 @fails fewer carts or stands: `ShrapnelEntity.canHitEntity` still hits non-living entities (or `hitsNonLiving` is true in the toml); no zombie hit: the filter drops living targets too
 @jars creativecommon creativecompat
 @sources feature_writeup/tnt_shrapnel.md
@@ -402,7 +402,7 @@ look the zombie line: a count of 1 or more (hit zombies below 20 health); "Test 
 @family server/jarsets/gameplay
 @feature tnt_shrapnel
 @group A
-@commands Five primed TNT summoned in one tick 20 blocks up at X 2100 (open air, so no piece stops on a block at once); count `creativecompat:shrapnel` while the pieces fly
+@commands Five primed TNT summoned in one tick 20 blocks up at X 2100 (open air, so no piece stops on a block at once); count `creativeatmosphere:shrapnel` while the pieces fly
 @pass every count reads 32 or fewer; at least one count above 24 (more than one burst fired, so the cap was what held it)
 @fails a count above 32: `ShrapnelSpawner` does not count the pieces in flight (`maxNearby`), or the config holds another value; every count 24 or fewer: only the first burst fired (look for a second explosion) or the count ran after the pieces were gone (timing)
 @jars creativecommon creativecompat
@@ -419,11 +419,11 @@ look the zombie line: a count of 1 or more (hit zombies below 20 health); "Test 
 sleep 1
 > execute as @e[type=minecraft:armor_stand,tag=tn12] at @s run summon minecraft:tnt ~ ~ ~ {Fuse:4}
 sleep 0.3
-> execute if entity @e[type=creativecompat:shrapnel]
+> execute if entity @e[type=creativeatmosphere:shrapnel]
 sleep 0.05
-> execute if entity @e[type=creativecompat:shrapnel]
+> execute if entity @e[type=creativeatmosphere:shrapnel]
 sleep 0.05
-> execute if entity @e[type=creativecompat:shrapnel]
+> execute if entity @e[type=creativeatmosphere:shrapnel]
 reject Test passed, count: (3[3-9]|[4-9]\d|\d{3,})$
 count Test passed, count: (2[5-9]|3[0-2])$ >= 1
 > kill @e[x=2084,y=-64,z=-16,dx=32,dy=60,dz=32,type=!minecraft:player]
@@ -648,9 +648,9 @@ look held and set effects present (compare tool_effects / armor_effects rows for
 @family server/entities/farming
 @feature creative_engineering creative_split
 @group A
-@commands `/summon minecraft:tnt ~ ~ ~ {Fuse:1}`, then count `creativecompat:shrapnel` entities over 5 ticks. The chest half (wooden water bucket, sawblade, sawdust carried from the 1.1.09 save) is dropped: it needs the carried save, and old-id carry-over tests are dropped (owner, 2026-11-30; as SQ-CEN-02, superseded 2026-11-18)
+@commands `/summon minecraft:tnt ~ ~ ~ {Fuse:1}`, then count `creativeatmosphere:shrapnel` entities over 5 ticks. The chest half (wooden water bucket, sawblade, sawdust carried from the 1.1.09 save) is dropped: it needs the carried save, and old-id carry-over tests are dropped (owner, 2026-11-30; as SQ-CEN-02, superseded 2026-11-18)
 @pass Shrapnel pieces per TNT = `[shrapnel] count` in `creativecompat-common.toml` (24 in the pack config; 12 when the save prep set it)
-@fails Compat shrapnel registry not created (`ShrapnelEntities`); config not read. r1120nv batch fault: shrapnel moved to Creative Compat (`creativecompat:shrapnel`), the row counted `creativeengineering:shrapnel`
+@fails Compat shrapnel registry not created (`ShrapnelEntities`); config not read. r1120nv batch fault: shrapnel moved to Creative Compat (`creativeatmosphere:shrapnel`), the row counted `creativeengineering:shrapnel`
 @jars creativecommon creativeengineering
 @sources feature_writeup/creative_engineering.md feature_writeup/creative_split.md
 @tier T2
@@ -661,13 +661,13 @@ look held and set effects present (compare tool_effects / armor_effects rows for
 > fill 0 -60 0 15 -50 15 minecraft:air
 pace 0.05
 > summon minecraft:tnt 8 -60 8 {Fuse:1}
-> cdevtest entities 8 -60 8 24 type=creativecompat:shrapnel
-> cdevtest entities 8 -60 8 24 type=creativecompat:shrapnel
-> cdevtest entities 8 -60 8 24 type=creativecompat:shrapnel
+> cdevtest entities 8 -60 8 24 type=creativeatmosphere:shrapnel
+> cdevtest entities 8 -60 8 24 type=creativeatmosphere:shrapnel
+> cdevtest entities 8 -60 8 24 type=creativeatmosphere:shrapnel
 pace 2
 waitlog \[cdevtest\] verb=entities done= 30
 shell c=$(awk '/^\[shrapnel\]/{f=1;next} /^\[/{f=0} f && $1=="count"{print $3}' config/creativecompat-common.toml); echo "config count=$c"; grep -qE "verb=entities n=$c( |$)" logs/latest.log
-> kill @e[type=creativecompat:shrapnel]
+> kill @e[type=creativeatmosphere:shrapnel]
 > forceload remove 0 0 15 15
 reject \[cdevtest\] .*(done=0|error=)
 # r1130w2 (2026-11-30): the carried-chest look is gone (fresh world, no 1.1.09 save; owner 2026-11-30 dropped old-id carry-over tests)
@@ -885,8 +885,8 @@ look only the lines of the pack-dump comparison (< pack dump only, > scratch ser
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py recipes $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels`
 @pass `RECIPES_SAME`; no `ONLY_` line in the `creativedelight:` namespace apart from content added since 2026-11-17 (wood composters moved from Common, smoothies, new bakes and assemblies; Delight's old ids were already bound by `global.CD.recipes`); `tmted:crusher/wheat_flour` and `wheat_flour_from_bale` absent from `recipes/all.csv` as before (now `R.remove` in `create/recipes.js`, was a `forge:false` override); no recipe names `tmted:wheat_flour`
 @fails A `creativedelight:` id only on one side: a `forPack` alias that changed a namespace, or a recipe-id literal swapped to an item key (`literal_id_swap.py` reviewed list in the P3b report); the crusher recipes present: the removal ran before IE's recipes loaded (check the IE recipe serializer key)
-@jars creativecalendar creativecommon creativedelight creativeengineering
-@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeCalendar/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
+@jars creativeatmosphere creativecommon creativedelight creativeengineering
+@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeAtmosphere/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
 @tier T2
 @reviewed 2026-11-24
 > dumpall
@@ -906,8 +906,8 @@ look only the lines of the pack-dump comparison (< pack dump only, > scratch ser
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/`
 @pass `TAGS_SAME` (Hearth and Harvest crow, salt lick, butchering and pitchfork tags, the patty and bread tags, Display Delight mineable tags)
 @fails A tag lost or gained members: a swapped literal resolves to a different dict value, or an entity-type tag got an item key (the P3b swap reverted those by hand)
-@jars creativecalendar creativecommon creativedelight creativeengineering
-@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeCalendar/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
+@jars creativeatmosphere creativecommon creativedelight creativeengineering
+@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeAtmosphere/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
 @tier T2
 @reviewed 2026-11-24
 shell python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/ | tail -20
@@ -1060,7 +1060,7 @@ look item counts per namespace (displaydelight 212, fungidelight 32, veggiesdeli
 @commands `/dumpall`; `dump_diff.py recipes`, `tags` (as SQ-RFX-08, -11) and `food` (as SQ-RFX-09) against the baselines
 @pass `RECIPES_SAME` with the P3a moves only; `TAGS_SAME` apart from the P3a renames (the `creativecompat:jei/*` tags are filled from Compat's pack now, same members); `FOOD_SAME` (the 44 alcoholic drinks through absolute rows: hunger 1, saturation 0, always edible, Intoxication hidden, Nausea unless Tipsy)
 @fails a recipe id `creativeengineering:` to `creativebrewing:`: a Brewing file outside `global.CB.recipes`; a drink with a second Nausea or no Intoxication: the `dropEffects` / `unlessHas` fields of the applier
-@jars creativebrewing creativecalendar creativecompat creativedelight creativeloot exposure
+@jars creativebrewing creativeatmosphere creativecompat creativedelight creativeloot exposure
 @sources kubejs/data/creativebrewing/kubejs kubejs/assets/creativebrewing/kubejs development/creativeBrewing kubejs/data/creativeloot/kubejs/loot/09_drops.js kubejs/data/creativedelight/kubejs development/creativeDelight/members development/creativeDelight/src/main/resources/packs/mods/vinery development/exposureBackport/src kubejs/data/creativecompat/kubejs/tags/jei_order_tags.js
 @tier T2
 @reviewed 2026-11-24

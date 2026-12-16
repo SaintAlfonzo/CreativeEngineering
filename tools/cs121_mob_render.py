@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import render_recipe as R  # noqa: E402
 
-MOBRULES = ROOT / 'development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/MobRules.java'
+MOBRULES = ROOT / 'development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/MobRules.java'
 DEFAULT_LEATHER = 0xA06540
 ROBE_DEFAULT = 0xB02E26
 SLOTS = ['head', 'chest', 'legs', 'feet']
@@ -96,8 +96,8 @@ def item_icon(item, color, px):
 		if ov:
 			base.alpha_composite(ov)
 		return base.resize((px, px), Image.NEAREST)
-	if ns == 'creativeelements':  # the source tree, when the installed jar predates the item
-		f = ROOT / f'development/creativeElements/src/main/resources/assets/creativeelements/textures/item/{name}.png'
+	if ns == 'creativeatmosphere':  # the source tree, when the installed jar predates the item
+		f = ROOT / f'development/creativeAtmosphere/src/main/resources/assets/creativeatmosphere/textures/item/{name}.png'
 		if f.is_file():
 			return Image.open(f).convert('RGBA').resize((px, px), Image.NEAREST)
 	return R.render_item(item, px)

@@ -1,5 +1,5 @@
 # Run r1205 (row writer C2, plan_serious_fixes.md step R, 2026-12-04): client rows for advancements, armor effect
-# tooltips, camera bags, can parity, composting and Creative Calendar tests that had no batch row. Client from
+# tooltips, camera bags, can parity, composting and Creative Atmosphere tests that had no batch row. Client from
 # run_captures.py serve, single-player capture world (void, platforms near y 100); each row its own area x 4000 + 64 n.
 @@section 1
 @@title CQ-AV / CQ-AE / CQ-CB / CQ-CP / CQ-CM / CQ-CAL client checks, 2026-12-04
@@ -7,7 +7,7 @@
 @@feature can_parity
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativecommon creativedelight creativeequipment creativecalendar creativedevtools exposure
+@@jars creativecommon creativedelight creativeequipment creativeatmosphere creativedevtools exposure
 @@table
 
 ## CQ-AV-07 | advancement screen empty; crafting-table, log and Nether advancements give no toast or chat line
@@ -338,20 +338,20 @@ do {"screen": "close"}
 look CM-09: across the three shots the dirt slot shows different dirts from the eight; the page lists two crafting and two mixing recipes (cdevtest makes lines)
 do {"macro": "clean_shot_end"}
 
-## CQ-CAL-12 | Creative Calendar in the mod list; Delight and Brewing name it as a dependency
+## CQ-CAL-12 | Creative Atmosphere in the mod list; Delight and Brewing name it as a dependency
 @family client/tooltips/gameplay
 @feature creative_calendar
 @group client
-@commands pause menu -> Mods, search "Calendar" (shot); `unzip -p` the Delight and Brewing jars' mods.toml for a creativecalendar dependency
-@pass CAL-01: "Creative Calendar" listed; both mods.toml files have a `[[dependencies.*]]` with `modId="creativecalendar"`
+@commands pause menu -> Mods, search "Calendar" (shot); `unzip -p` the Delight and Brewing jars' mods.toml for a creativeatmosphere dependency
+@pass CAL-01: "Creative Atmosphere" listed; both mods.toml files have a `[[dependencies.*]]` with `modId="creativeatmosphere"`
 @fails the calendar jar not in mods/; the dependency block missing from a mods.toml
 @sources feature_writeup/creative_calendar.md
-@code development/creativeCalendar/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeBrewing/src/main/resources/META-INF/mods.toml
-@jars creativecalendar creativedelight creativebrewing
+@code development/creativeAtmosphere/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeBrewing/src/main/resources/META-INF/mods.toml
+@jars creativeatmosphere creativedelight creativebrewing
 @from CAL-01
 do {"macro": "clean_shot"}
-shell for j in mods/creativedelight-*.jar mods/creativebrewing-*.jar; do echo "$j: $(unzip -p "$j" META-INF/mods.toml | grep -c 'modId *= *"creativecalendar"')"; done
-shell for j in mods/creativedelight-*.jar mods/creativebrewing-*.jar; do unzip -p "$j" META-INF/mods.toml | grep -q 'modId *= *"creativecalendar"' || exit 1; done
+shell for j in mods/creativedelight-*.jar mods/creativebrewing-*.jar; do echo "$j: $(unzip -p "$j" META-INF/mods.toml | grep -c 'modId *= *"creativeatmosphere"')"; done
+shell for j in mods/creativedelight-*.jar mods/creativebrewing-*.jar; do unzip -p "$j" META-INF/mods.toml | grep -q 'modId *= *"creativeatmosphere"' || exit 1; done
 do {"press": "escape"}
 do {"wait": 10}
 do {"click_widget": "Mods"}
@@ -361,5 +361,5 @@ do {"type_into": {"class": "EditBox", "n": 0}, "text": "Calendar", "clear": true
 do {"wait": 5}
 shot mod_list_calendar
 do {"screen": "close"}
-look CAL-01: the mod list shows "Creative Calendar"
+look CAL-01: the mod list shows "Creative Atmosphere"
 do {"macro": "clean_shot_end"}

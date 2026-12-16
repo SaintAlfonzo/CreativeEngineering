@@ -7,9 +7,9 @@
 @@family server/entities/mobs
 @@feature cold_sweat
 @@date 2026-12-16
-@@jars creativeelements
+@@jars creativeatmosphere
 @@sources feature_writeup/plan_creative_atmosphere.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/FrozenMobs.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/MobRules.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/MobTemperature.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmSnowfall.java
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/FrozenMobs.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/MobRules.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/MobTemperature.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmSnowfall.java
 @@table
 
 ## SQ-CSW-246 | Frozen mobs: no Frost effect, no freezing in powder snow, ice does not slide under them
@@ -64,7 +64,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 ## SQ-CSW-247 | Villagers: acclimation stops at 45, an old save's 60 is cut to 45, cold water chills a dressed villager
 @group A
 @commands three villagers in mid winter at night: one new, one saved with 60 acclimation, one new in water 2 deep for 90 s
-@pass `creativeelements:acclimation_max` 45 or less on all (plains villagers need no clothes, so none are worn); the one in water loses health or has TicksFrozen or a cold effect, the dry ones do not
+@pass `creativeatmosphere:acclimation_max` 45 or less on all (plains villagers need no clothes, so none are worn); the one in water loses health or has TicksFrozen or a cold effect, the dry ones do not
 @fails temperature/MobRules (villagerAcclimation, soaked, villagerLeastPieces), MobTemperature.update
 pace 1
 > forceload add 47600 28000 47640 28040
@@ -81,7 +81,7 @@ sleep 4
 > fill 47621 -57 28001 47623 -57 28003 minecraft:air
 > fill 47621 -59 28001 47623 -58 28003 minecraft:water
 > summon mca:male_villager 47602.5 -59 28002.5 {Tags:["vtn"],PersistenceRequired:1b}
-> summon mca:male_villager 47612.5 -59 28002.5 {Tags:["vto"],PersistenceRequired:1b,ForgeData:{"creativeelements:mob_temp_init":1b,"creativeelements:acclimation_max":60.0d,"creativeelements:acclimation":-60.0d}}
+> summon mca:male_villager 47612.5 -59 28002.5 {Tags:["vto"],PersistenceRequired:1b,ForgeData:{"creativeatmosphere:mob_temp_init":1b,"creativeatmosphere:acclimation_max":60.0d,"creativeatmosphere:acclimation":-60.0d}}
 > summon mca:male_villager 47622.5 -59 28002.5 {Tags:["vtw"],PersistenceRequired:1b}
 sleep 30
 > elementstemp 47622 -59 28002

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Scratch run r1211w1 (2026-12-11): crop season redesign and fungal season, crops.md CR-112 to CR-119, weather.md WE-37
-# (server halves). TODO crops #65 to #68, wild-crops #18, seasons #4 (commit e6a00355a, Creative Calendar build jar).
+# (server halves). TODO crops #65 to #68, wild-crops #18, seasons #4 (commit e6a00355a, Creative Atmosphere build jar).
 # Group B normal world (seed 8675309). Readers: tools/scratch_query/csf_probe.js (`/csf`, CropSeasons.fertility = the
 # WTHIT here-line: FERTILE green, OFF red, NEUTRAL nothing; the tooltip lines as translation keys). Each row locates its
 # own biomes, forceloads the spot and reads it once with `/cdevtest state` before any `/csf` (no Rhino chunk loads).
@@ -13,11 +13,11 @@
 @@phase server
 @@date 2026-12-11
 @@prep toml creativedelight-common.toml food seasonedOverlay "last"
-@@jars creativecalendar creativedelight creativedevtools
+@@jars creativeatmosphere creativedelight creativedevtools
 @@sources feature_writeup/crops.md feature_writeup/weather.md
-@@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/generation_scripts/worldgen/crop_seasons.json kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativecalendar/kubejs/sereneseasons
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/crop_seasons.json kubejs/generation_scripts/worldgen/season_types.json kubejs/data/creativeatmosphere/kubejs/sereneseasons
 @@text
-@@text Creative Calendar 1.0.0 built at ab44488e8 (includes DF33). Reads: `/csf at|top|near TAG X [Y] Z ...` places (`near`: the first spot of the target biome in the located chunk, r1211w1 BF-FIX) a crop (flags 18) and prints type, display type, fertility (the WTHIT here-line) and biome; `/csf item TAG ID` prints the tooltip lines as translation keys (creativeengineering.crop_season.fertile / .off with desc.sereneseasons.<season>, creativeengineering.crop_season.wet / dry / arid / fungal).
+@@text Creative Atmosphere 1.0.0 built at ab44488e8 (includes DF33). Reads: `/csf at|top|near TAG X [Y] Z ...` places (`near`: the first spot of the target biome in the located chunk, r1211w1 BF-FIX) a crop (flags 18) and prints type, display type, fertility (the WTHIT here-line) and biome; `/csf item TAG ID` prints the tooltip lines as translation keys (creativeengineering.crop_season.fertile / .off with desc.sereneseasons.<season>, creativeengineering.crop_season.wet / dry / arid / fungal).
 @@text Serene Seasons takes the sub-season names in capitals (`season set MID_SUMMER`); lower case is refused with "Enum constant must be one of" and the season stays (r1211w1 BF-FIX).
 @@table
 
@@ -181,7 +181,7 @@ expect \[csf\] tag=J114WIN .* fert=OFF .*biome=minecraft:jungle\b
 @group B
 @commands `/csf item minecraft:glow_berries`; cave vines placed at y -10, 40 and 80 in plains, desert and snowy plains
 @pass tooltip off line cave_off(64); every biome: y -10 FERTILE, y 40 NEUTRAL, y 80 OFF (height wins over arid and frozen)
-@fails crop_seasons.json type lists (kubejs/generation_scripts/worldgen/crop_seasons.json) and the tags cropseasontags.js builds; CropSeasons.fertility / seasonal / familyAt; season_types.json biome types; SeasonTypes; config caveFertileBelowY / caveOffAboveY (config/creativecalendar-common.toml)
+@fails crop_seasons.json type lists (kubejs/generation_scripts/worldgen/crop_seasons.json) and the tags cropseasontags.js builds; CropSeasons.fertility / seasonal / familyAt; season_types.json biome types; SeasonTypes; config caveFertileBelowY / caveOffAboveY (config/creativeatmosphere-common.toml)
 @from CR-115
 pace 1
 > weather clear 1000000

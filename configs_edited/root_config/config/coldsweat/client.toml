@@ -1,5 +1,5 @@
 # Cold Sweat client settings: pack values only (plan_cold_sweat.md phase 3, CS-58). Forge fills in every other key.
-# The pack's temperature icon left of the hotbar (Creative Elements) replaces Cold Sweat's body icon, body readout and
+# The pack's temperature icon left of the hotbar (Creative Atmosphere) replaces Cold Sweat's body icon, body readout and
 # world gauge, and the hotbar keeps its vanilla layout. Its shivering, ice overlay, view sway and heat blur stay on and
 # follow the pack's body temperature.
 

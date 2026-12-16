@@ -1,4 +1,4 @@
-# Scratch run r1205 (row writer S4, 2026-12-04): never-run Creative Calendar time writeup tests without a row.
+# Scratch run r1205 (row writer S4, 2026-12-04): never-run Creative Atmosphere time writeup tests without a row.
 # Section 1: one group A world over three boots (boot 2: preset SERVER set with the server down; boot 3: [time]
 # enabled false). Section 2: its own boot with dayMinutes 5. perf/runs/r1205w/S4_map.csv maps test ids to rows.
 
@@ -8,12 +8,12 @@
 @@feature time
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativecalendar creativedevtools
+@@jars creativeatmosphere creativedevtools
 @@sources feature_writeup/time.md
-@@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/time development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java
 @@prep difficulty=normal spawn-monsters=false
-@@prep boot=2: toml creativecalendar-common.toml time preset '"SERVER"'
-@@prep boot=3: toml creativecalendar-common.toml time enabled false
+@@prep boot=2: toml creativeatmosphere-common.toml time preset '"SERVER"'
+@@prep boot=3: toml creativeatmosphere-common.toml time enabled false
 
 ## SQ-TI-03 | Boot 1: the Serene Seasons server file as the pack pushed it (baseline for SQ-TI-04, -05)
 @family server/load/gameplay
@@ -54,11 +54,11 @@ look Better Days' own values apply (its toml's day / night lengths in the shell.
 @@feature time
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativecalendar creativedevtools
+@@jars creativeatmosphere creativedevtools
 @@sources feature_writeup/time.md
-@@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/time development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java
 @@prep difficulty=normal spawn-monsters=false
-@@prep toml creativecalendar-common.toml time.day dayMinutes 5.0
+@@prep toml creativeatmosphere-common.toml time.day dayMinutes 5.0
 
 ## SQ-TI-06 | No double count: with dayMinutes 5 (time faster than 1) one world day moves the day count by exactly 1
 @group A

@@ -76,9 +76,9 @@ public final class SaltBlockTicks {
 			melters = Set.of();
 		}
 		LOGGER.info("[salt] {} Vintage salt blocks random tick like The Salt's", melters.size());
-		// salt layer vanish chance, salt dust dispenser (plan_post_scratch_1115 B2, B3); Creative Elements' melting, so only
+		// salt layer vanish chance, salt dust dispenser (plan_post_scratch_1115 B2, B3); Creative Atmosphere's melting, so only
 		// with Elements loaded (CS-37, creative-split #6)
-		if (ModList.get().isLoaded("creativeelements")) SaltLayerMelt.init();
+		if (ModList.get().isLoaded("creativeatmosphere")) SaltLayerMelt.init();
 	}
 
 	private static Set<Block> resolve(String[] ids) {

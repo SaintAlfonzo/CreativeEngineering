@@ -3,7 +3,7 @@
 
 **Type:** reference table for the temperature families, from the rework in [plan_cold_sweat.md](plan_cold_sweat.md);
 owner rulings of 2026-12-08 (CS-104 to CS-108), readings CS-129 to CS-131, CS-188 and CS-194. Config:
-`[temperature.clothing]` in creativeelements-common.toml; the code is in
+`[temperature.clothing]` in creativeatmosphere-common.toml; the code is in
 [creative_elements.md](creative_elements.md). Values marked TBD are not decided.
 
 ## 1. Rulings it rests on (owner, 2026-12-08)
@@ -76,7 +76,7 @@ Rates are TBD unless a number is given. Members are last.
 | shell | yes | flat | -0.5 level (full set) | none | slightly cool | vanilla turtle, creategoggles turtle, shulker shell, AM centipede, crocodile, rocky roller, spiked turtle shell |
 | hats | yes | none | none | none | tooltip says it has no temperature effect (like cardboard), unless the hat has a cold or warm theme (then warm_cold or cool) or is a sun hat or comfortable hat (above) | wardrobe hats, AM fedora, novelty hat, conductor caps, propeller hat, canned beanie, floralench flowers |
 | elytra | yes | none | none | none | tooltip says it has no temperature effect, like cardboard | vanilla elytra, AM tarantula hawk elytra, custom elytra |
-| insulation: sewn | no | pull | one kind per piece, set bonus by kind in section 3d, split 25% per piece | toward comfortable's middle, never past it | Cold Sweat sewing table opens the pack's menu (section 3c); second armor layer, applied after the outer armor; the items of a kind are the tag `creativeelements:insulation/<kind>` | section 3d |
+| insulation: sewn | no | pull | one kind per piece, set bonus by kind in section 3d, split 25% per piece | toward comfortable's middle, never past it | Cold Sweat sewing table opens the pack's menu (section 3c); second armor layer, applied after the outer armor; the items of a kind are the tag `creativeatmosphere:insulation/<kind>` | section 3d |
 | insulation: carried | no | TBD | TBD | TBD | Cold Sweat curio list is empty by default; Create backtanks and diving gear are armor-side | curios (Botania ice pendant today only freezes less), insulated minecart |
 | Warmed and Chilled (`temperature #102`, CS-137) | no | flat, capped | I 1 level (meal), II 2.5 levels (Hearth, Boiler, Icebox) | warm for Warmed, chilly for Chilled | applied after armor and insulation, with other effects and foods | meals, Hearth, Boiler, Icebox; Cold Sweat's Warmth and Frigidness are not used |
 
@@ -103,8 +103,8 @@ Rates are TBD unless a number is given. Members are last.
   insulated piece put into the right slot, then taking the armor or the insulation out on the left, converts it back and
   leaves both components, no losses. No new slot, so no new texture (owner, 2026-12-08).
 - Built 2026-12-11 (rows `temperature #55`, `#56`; defaults CS-132 to CS-134): the kinds below are the config list
-  `[temperature.clothing] insulationKinds` in creativeelements-common.toml; Cold Sweat's table block opens the pack's
-  menu on its own background. Since 2026-12-13 (CS-133) the items of each kind are the item tag `creativeelements:insulation/<kind>`
+  `[temperature.clothing] insulationKinds` in creativeatmosphere-common.toml; Cold Sweat's table block opens the pack's
+  menu on its own background. Since 2026-12-13 (CS-133) the items of each kind are the item tag `creativeatmosphere:insulation/<kind>`
   (`temperature_tags.js`, dict keys `i.t_insulation_<kind>`); the config line keeps side, set bonus, own-material armor
   and the return item.
 - Ratio rule (CS-188, CS-194, plan 11.15): warm and cool clothing are at least 1.5 times comfortable equipment's pull

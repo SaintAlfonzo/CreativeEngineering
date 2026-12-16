@@ -18,7 +18,7 @@ import umpaz.nethersdelight.common.tag.NDTags;
  *   <li>stays ({@code canSurvive}): on a growable-on floor always; elsewhere only while the raw light at the colony is
  *       below 13 and the floor sustains it (3.1: whenever the floor is one it may be placed on).</li>
  * </ul>
- * 4.0 also sends the growth roll through Forge's crop-grow event; in this pack Creative Calendar's
+ * 4.0 also sends the growth roll through Forge's crop-grow event; in this pack Creative Atmosphere's
  * {@code CropSeasonGrowHookMixin} already fires that event at the head of the colony's tick, so this mixin does not fire
  * it a second time. The colonies are crop season type {@code nether} (no calendar effect).
  *

@@ -5,25 +5,25 @@ pace 2
 ## SQ-CAL-01 | calendar loads, first-boot moved-keys WARN, mixins
 @family server/load/gameplay
 @feature creative_calendar
-bootexpect \[creativecalendar\] time, seasons and crop seasons loaded
-bootexpect still has keys that moved to config/creativecalendar-common.toml
-bootreject creativecalendar\.mixins\.json.*(Error|error|failed)
-shell grep -c "from creativecalendar.mixins.json" logs/debug.log; grep -o "Mixing [A-Za-z]* from creativecalendar.mixins.json" logs/debug.log | sort -u
+bootexpect \[creativeatmosphere\] time, seasons and crop seasons loaded
+bootexpect still has keys that moved to config/creativeatmosphere-common.toml
+bootreject creativeatmosphere\.mixins\.json.*(Error|error|failed)
+shell grep -c "from creativeatmosphere.mixins.json" logs/debug.log; grep -o "Mixing [A-Za-z]* from creativeatmosphere.mixins.json" logs/debug.log | sort -u
 look debug.log mixes 10 common mixins (CropSeasonGrowHook only with IE / Dirty Stuff / Nether's Delight)
 
 ## SQ-CAL-02 | config split (first half; restart half in cs1b)
 @family server/load/gameplay
 @feature creative_calendar
-shell grep -nE "^\s*\[" config/creativecalendar-common.toml; grep -n "seasonsMeltIntervalTicks\|cropSeasons\|cropOutOfSeason" config/creativecalendar-common.toml; echo CE:; grep -nE "^\[(seasons|time|crop_seasons)\]" config/creativeengineering-common.toml || echo "CE has no calendar sections"
+shell grep -nE "^\s*\[" config/creativeatmosphere-common.toml; grep -n "seasonsMeltIntervalTicks\|cropSeasons\|cropOutOfSeason" config/creativeatmosphere-common.toml; echo CE:; grep -nE "^\[(seasons|time|crop_seasons)\]" config/creativeengineering-common.toml || echo "CE has no calendar sections"
 look calendar file has [seasons], [crop_seasons], [time.*], [perf] seasonsMeltIntervalTicks = 4, [wthit]; CE file lost them
 
 ## SQ-CAL-03 | script pack order and calendar scripts
 @family server/load/gameplay
 @feature creative_calendar
-shell grep -E "startup script packs in order|creativecalendar\]|global.CAL missing" logs/kubejs/startup.log logs/kubejs/server.log
-kjsexpect \[creativecalendar\] server scripts ready, features on: seasons, crop_seasons, time
+shell grep -E "startup script packs in order|creativeatmosphere\]|global.CAL missing" logs/kubejs/startup.log logs/kubejs/server.log
+kjsexpect \[creativeatmosphere\] server scripts ready, features on: seasons, crop_seasons, time
 kjsreject global\.CAL missing
-look pack order lists creativecalendar before creativedelight and creativebrewing; core finished line present
+look pack order lists creativeatmosphere before creativedelight and creativebrewing; core finished line present
 
 ## SQ-CDV-01 | devtools loads
 @family server/load/pack

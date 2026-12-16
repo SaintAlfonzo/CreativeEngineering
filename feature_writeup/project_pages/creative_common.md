@@ -14,7 +14,7 @@
 *   **Creative Loot**: loot, drops and trades
 *   **Creative Labels**: sticky notes and labels
 *   **Creative Worldgen**: world generation and wildlife
-*   **Creative Calendar**: seasons and time
+*   **Creative Atmosphere**: seasons and time
 *   **Creative Flesh**: flesh and visceral mod integration
 *   **Creative Compat**: compatibility between third-party mods, and the JEI, WTHIT and tooltip improvements
 *   **Creative Devtools**: pack development tools

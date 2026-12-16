@@ -1,6 +1,6 @@
 // creativeCompat: Creative Compat (mod id creativecompat, feature_writeup/creative_compat.md). Shared Forge setup comes
 // from build-logic/src/main/groovy/ce.forge-mod.gradle. This file adds what is specific to Compat, the same way
-// creativeCalendar/build.gradle does:
+// creativeAtmosphere/build.gradle does:
 //   - the Compat script trees, authored in the pack folder so /reload (server) and F3+T (client) pick them up without a
 //     rebuild, copied into the jar at the same resource path:
 //       kubejs/data/creativecompat/kubejs/    -> data/creativecompat/kubejs/    (server scripts)
@@ -11,8 +11,8 @@
 //     Startup scripts live in this project (src/main/resources/kubejs_startup/creativecompat/), loaded from the jar by
 //     Creative Common's startup loader.
 //   - no nested members so Compat needs no donor jar.
-//   - walking on blocks, melting, item physics, gravity and shrapnel moved to Creative Elements
-//     (development/creativeElements, row creative-split #1), with their scripts and the physics tags.
+//   - walking on blocks, melting, item physics, gravity and shrapnel moved to Creative Atmosphere
+//     (development/creativeAtmosphere, row creative-split #1), with their scripts and the physics tags.
 // Build: ./gradlew :creativeCompat:build --offline   Install: ./gradlew :creativeCompat:installToMods
 plugins {
 	id 'ce.forge-mod'
@@ -37,7 +37,7 @@ tasks.named('processResources', ProcessResources).configure {
 		from(rootProject.file("kubejs/${tree}")) {
 			into tree
 			exclude '**/*.md'
-			// the item physics family tags ship in Creative Elements (creative-split #1)
+			// the item physics family tags ship in Creative Atmosphere (creative-split #1)
 			exclude 'items/physics/**'
 		}
 	}

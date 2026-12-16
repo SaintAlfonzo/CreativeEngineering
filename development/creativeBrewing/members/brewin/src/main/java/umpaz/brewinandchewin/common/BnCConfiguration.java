@@ -94,7 +94,7 @@ public class BnCConfiguration {
       stallWhenFull = common.comment("Port setting (not in 4.5.0): with remainderBuffer on, should the Keg wait instead of fermenting when a batch's leftovers wouldn't fit?",
             "False ferments anyway and throws what doesn't fit.", "Default: " + kd.stallWhenFull())
          .define("stallWhenFull", kd.stallWhenFull());
-      kegHeatReads = common.comment("Port setting (not in 4.5.0): with Creative Elements' heat scale, how often a fermenting Keg reads the heat around it",
+      kegHeatReads = common.comment("Port setting (not in 4.5.0): with Creative Atmosphere's heat scale, how often a fermenting Keg reads the heat around it",
             "and sets its step and speed: 1 = at the start only, 2 = start and half, 4 = each quarter, 8 = each 8th, 16 = each 16th.",
             "Between reads the brew keeps the last reading. Default: 4")
          .defineInList("kegHeatReads", 4, java.util.Arrays.asList(1, 2, 4, 8, 16));

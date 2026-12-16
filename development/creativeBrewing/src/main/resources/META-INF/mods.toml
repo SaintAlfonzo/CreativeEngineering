@@ -43,10 +43,10 @@ mandatory=true
 versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
-# Creative Calendar: the [time] master; the Vinery member's PackTime calls its time.WineTime directly
+# Creative Atmosphere: the [time] master; the Vinery member's PackTime calls its time.WineTime directly
 # (feature_writeup/creative_calendar.md). AFTER so its startup script pack (global.CAL) runs before CB's.
 [[dependencies.creativebrewing]]
-modId="creativecalendar"
+modId="creativeatmosphere"
 mandatory=true
 versionRange="[1.0.0,)"
 ordering="AFTER"

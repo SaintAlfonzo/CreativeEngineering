@@ -1,4 +1,7 @@
-# Creative Calendar: calendar, day and night, seasons and biome weather in one mod
+# Creative Calendar: calendar, day and night, seasons and biome weather (part of Creative Atmosphere)
+
+> Since 2026-12-16 this is the calendar part of [Creative Atmosphere](creative_atmosphere.md): mod id `creativeatmosphere`,
+> config `creativeatmosphere-common.toml`, tags `creativeatmosphere:`. Paths and ids below are the old ones.
 
 Written 2026-10-31 (reserved), execution doc since 2026-11-01. Owner, 2026-10-31: "mark the wine clock as part of a
 future migration of the calendar, day-night cycles, season and effects by biomes, that both creative delight and creative

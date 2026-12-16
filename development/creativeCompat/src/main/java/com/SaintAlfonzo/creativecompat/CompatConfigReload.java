@@ -14,7 +14,7 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
  * (plan_post_scratch_1115b.md E2): the file is loaded again, corrected like Forge corrects it, the spec's value caches
  * are reset, and {@link ModConfigEvent.Reloading} is posted on this mod's bus, so every reader acts as on a watched
  * save. The surface readers ({@code PassValues}, {@code PassSync}'s re-send, {@code SurfaceSpeeds}) moved to Creative
- * Elements with their sections; its ElementsConfigReload does the same for creativeelements-common.toml.
+ * Elements with their sections; its AtmosphereConfigReload does the same for creativeatmosphere-common.toml.
  *
  * <p>Why (E1): Forge's watcher is night-config 3.6.7's {@code FileWatcher}, which only acts on an
  * {@code ENTRY_MODIFY} event whose count is 1. An editor or script that saves by writing a new file and renaming it

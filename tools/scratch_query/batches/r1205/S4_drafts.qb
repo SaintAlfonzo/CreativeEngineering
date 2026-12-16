@@ -8,7 +8,7 @@
 @@feature cozy_cats
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativecompat creativedelight creativecalendar creativedevtools
+@@jars creativecompat creativedelight creativeatmosphere creativedevtools
 @@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 
@@ -353,9 +353,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @group A
 @commands a bot holding a fresh wine; `/wine info`; the bot sleeps through the night (`cdevtest sleep`); `/wine info` again; `/ccaltime date` before and after
 @pass the wine's age grows by the same fraction of a day as the world day count
-@fails Creative Calendar wine clock on sleep (`WineTime`)
+@fails Creative Atmosphere wine clock on sleep (`WineTime`)
 @sources feature_writeup/time.md
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/time
 @from TI-17
 @reviewed 2026-12-08
 # 2026-12-08 steps written: `/wine info` reads the source's player, so `execute as BOT run wine info` reads the

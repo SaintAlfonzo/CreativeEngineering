@@ -1138,9 +1138,9 @@ feature_writeup/testing/rows/SMK.qb:305: W stale SQ-SMK-19: stale: development/c
 feature_writeup/testing/rows/SMK.qb:316: W stale SQ-SMK-20: stale: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java changed 2026-11-19, after the row was reviewed (2026-11-16); rewrite the row and set @reviewed
 lint: 1 batch(es), 0 error(s), 3 warning(s)
 === 110 feature_writeup/testing/rows/SMK.qb
-feature_writeup/testing/rows/SMK.qb:338: W stale SQ-SMK-21: stale: development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfigMigration.java changed 2026-11-17, after the row was reviewed (2026-11-16); rewrite the row and set @reviewed
-feature_writeup/testing/rows/SMK.qb:352: W stale SQ-SMK-22: stale: development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfigMigration.java changed 2026-11-17, after the row was reviewed (2026-11-16); rewrite the row and set @reviewed
-feature_writeup/testing/rows/SMK.qb:364: W stale SQ-SMK-23: stale: development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfigMigration.java changed 2026-11-17, after the row was reviewed (2026-11-16); rewrite the row and set @reviewed
+feature_writeup/testing/rows/SMK.qb:338: W stale SQ-SMK-21: stale: development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfigMigration.java changed 2026-11-17, after the row was reviewed (2026-11-16); rewrite the row and set @reviewed
+feature_writeup/testing/rows/SMK.qb:352: W stale SQ-SMK-22: stale: development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfigMigration.java changed 2026-11-17, after the row was reviewed (2026-11-16); rewrite the row and set @reviewed
+feature_writeup/testing/rows/SMK.qb:364: W stale SQ-SMK-23: stale: development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfigMigration.java changed 2026-11-17, after the row was reviewed (2026-11-16); rewrite the row and set @reviewed
 lint: 1 batch(es), 0 error(s), 3 warning(s)
 === 111 feature_writeup/testing/rows/SMK.qb
 feature_writeup/testing/rows/SMK.qb:382: W stale SQ-SMK-24: stale: development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/TestData.java changed 2026-11-18, after the row was reviewed (2026-11-16); rewrite the row and set @reviewed

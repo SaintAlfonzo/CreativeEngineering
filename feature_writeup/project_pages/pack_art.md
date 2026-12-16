@@ -361,7 +361,7 @@ Usable if credit and license terms are kept; release the finished art under GPLv
 | Create: Dynamic Village | dynamicvillage-v0.4-1.19.2.jar | GPL-3.0 |
 | Create: Interiors | interiors-0.5.6+forge-mc1.19.2-build.105.jar | GPL-3.0 |
 | Creative Brewing | creativebrewing-1.0.0.jar | GPL-3.0-only |
-| Creative Calendar | creativecalendar-1.0.0.jar | GPL-3.0-only |
+| Creative Atmosphere | creativeatmosphere-1.0.0.jar | GPL-3.0-only |
 | Creative Common | creativecommon-1.1.0.jar | GPL-3.0-only |
 | Creative Compat | creativecompat-1.0.0.jar | GPL-3.0-only |
 | Creative Delight | creativedelight-1.1.0.jar | GPL-3.0-only |

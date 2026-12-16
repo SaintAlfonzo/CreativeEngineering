@@ -9,12 +9,12 @@
 @@date 2026-11-07
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @@sources feature_writeup/old_plans_need_execute/plan_owner_ids.md
-@@code tools/id_owner_lint.py tools/generators.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools development/creativeDevtools/members development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/resources/waila_plugins.json development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/func kubejs/assets/creativecompat/kubejs development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCommand.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CreativeCalendar.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeDelight/src/main/resources/waila_plugins.json kubejs/assets/creativecommon/jei_world development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei config/waila/plugin_toggle.json5 development/creativeCompat/src/main/resources/assets/creativecompat/state_lines.json
+@@code tools/id_owner_lint.py tools/generators.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools development/creativeDevtools/members development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/resources/waila_plugins.json development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/func kubejs/assets/creativecompat/kubejs development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCommand.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CreativeAtmosphere.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeDelight/src/main/resources/waila_plugins.json kubejs/assets/creativecommon/jei_world development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei config/waila/plugin_toggle.json5 development/creativeCompat/src/main/resources/assets/creativecompat/state_lines.json
 @@prep B: difficulty=normal
 @@text
 @@text Not run. Builds of 2026-11-07 (Common, Compat, Calendar, Delight, Equipment, Worldgen, Magic, Brewing, Devtools), on top
 @@text of the 7.19 builds (SQ-CIF). Run with SQ-CIF. Changed: two event subscribers that never registered (title plaques,
-@@text armor bar overflow tint); WTHIT plugin and line ids to `creativecompat:` / `creativecalendar:`; JEI uids and categories
+@@text armor bar overflow tint); WTHIT plugin and line ids to `creativecompat:` / `creativeatmosphere:`; JEI uids and categories
 @@text to `creativecompat:` / `creativedelight:` (`creativeengineering:baking` kept); channels `creativeequipment:stepstool`,
 @@text `creativecompat:sack_bundle`; commands `/ccswap /ccaltime /cwglocate /cwgspawnbox /cdevgen /cdevplace /cdevperf
 @@text /cdevdumpnames /cdevdumpicons`; Devtools members `cdevcapture` and `cdevperfbot` (system properties
@@ -76,7 +76,7 @@ look each new command printed usage or a result (no "Unknown or incomplete comma
 ## CQ-IDS-01
 @group client (full pack)
 @commands WTHIT config screen, Plugins; look at a state-line block, hive, campfire, coaster, sheared grass, silk-touch block, flower pot with a plant, cooking pot with leftovers, a crop with Serene Seasons on, a Blockrunner road
-@pass Creative Compat lists its 15 lines (block model icon, coaster, jar contents, hive, servings, campfire, sheetmetal tank, kitchen station, pot and kettle leftovers, sheared, silk touch, operator barriers, flower pot contents, run speed) and Creative Calendar lists Crop Seasons, each with a name (no raw `config.waila.plugin_*`); every line still shows in world
+@pass Creative Compat lists its 15 lines (block model icon, coaster, jar contents, hive, servings, campfire, sheetmetal tank, kitchen station, pot and kettle leftovers, sheared, silk touch, operator barriers, flower pot contents, run speed) and Creative Atmosphere lists Crop Seasons, each with a name (no raw `config.waila.plugin_*`); every line still shows in world
 @fails lang key not renamed with the plugin id
 @reviewed 2026-11-16
 > fill 0 100 0 10 100 2 minecraft:stone
@@ -92,7 +92,7 @@ shot wthit_pot
 do {"look": {"from": "8.5 102.6 -1", "at": "8.5 101.2 1.5"}}
 shot wthit_crop
 shell grep -c "creativecommon:\|creativeengineering:" config/waila/plugin_toggle.json5; true
-look WTHIT lines show in world with names; the WTHIT config Plugins page (by hand): Creative Compat 15 lines and Creative Calendar Crop Seasons, each named (no raw config.waila.plugin_*); shell count 0 (SQ-IDS-01's client half)
+look WTHIT lines show in world with names; the WTHIT config Plugins page (by hand): Creative Compat 15 lines and Creative Atmosphere Crop Seasons, each named (no raw config.waila.plugin_*); shell count 0 (SQ-IDS-01's client half)
 ## CQ-IDS-02
 @group client (same)
 @commands JEI: open the World tabs, Canning, Can Uses, Feast Plating, Seasoning, Baking; check the tab order against the 2026-11-06 client

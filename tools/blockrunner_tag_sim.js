@@ -65,7 +65,7 @@ eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubej
 eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js', 'utf8'))
 eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/fluid_dict.js', 'utf8'))
 eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js', 'utf8'))
-eval(fs.readFileSync(ROOT + 'kubejs/data/creativeelements/kubejs/tags/surface_tags.js', 'utf8'))
+eval(fs.readFileSync(ROOT + 'kubejs/data/creativeatmosphere/kubejs/tags/surface_tags.js', 'utf8'))
 handler(event)
 console.log(warnings.length ? 'WARNINGS:\n' + warnings.join('\n') : 'no dead patterns / unknown ids')
 const out = {}

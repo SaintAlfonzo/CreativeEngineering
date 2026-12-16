@@ -54,20 +54,20 @@ reject state="creativeengineering:pylon_hv\[[^\]]*insulated_\w+=true
 @@feature item_physics
 @@phase server
 @@date 2026-12-11
-@@jars creativeelements creativecompat creativedevtools
+@@jars creativeatmosphere creativecompat creativedevtools
 @@sources feature_writeup/item_physics.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/itemphysic/UnruledItems.java
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/itemphysic/UnruledItems.java
 @@table
 ## IP-65 | 0 unruled items at server start; waterskin and thermometer are containers and machines
 @group A
-@commands boot log read; `cdevtest tag item` of creativecompat:physics/family/container and the /machine family tag
+@commands boot log read; `cdevtest tag item` of creativeatmosphere:physics/family/container and the /machine family tag
 @pass `[itemphysic-unruled] 0 unruled items`, no `[itemphysic-unruled]` WARN line; cold_sweat:waterskin and cold_sweat:thermometer in both tags
-@fails itemphysic/UnruledItems (Creative Elements); the family tags in Creative Compat data/creativecompat/tags/items/physics
+@fails itemphysic/UnruledItems (Creative Atmosphere); the family tags in Creative Compat data/creativeatmosphere/tags/items/physics
 pace 0.5
 bootexpect \[itemphysic-unruled\] 0 unruled items
 bootreject WARN.*\[itemphysic-unruled\]
 reject verb=tag .*error=
-> cdevtest tag item creativecompat:physics/family/container
-expect verb=tag kind=item tag=creativecompat:physics/family/container n=\d+ ids=.*cold_sweat:waterskin
-> cdevtest tag item creativecompat:physics/family/machine
-expect verb=tag kind=item tag=creativecompat:physics/family/machine n=\d+ ids=.*cold_sweat:thermometer
+> cdevtest tag item creativeatmosphere:physics/family/container
+expect verb=tag kind=item tag=creativeatmosphere:physics/family/container n=\d+ ids=.*cold_sweat:waterskin
+> cdevtest tag item creativeatmosphere:physics/family/machine
+expect verb=tag kind=item tag=creativeatmosphere:physics/family/machine n=\d+ ids=.*cold_sweat:thermometer

@@ -6,7 +6,7 @@
 @@title SQ-CDW Creative Delight worldgen gated on its mods, 2026-11-06 ([creative_delight.md](../creative_delight.md) 24.4, TODO `creativedelight/framework #13`)
 @@family server/worldgen/features
 @@feature creative_delight
-@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/loot development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/packs kubejs/data/creativedelight development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/fluidbrewing/DragonBreathBrewing.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons kubejs/data/creativecalendar/kubejs development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat/DetailArmorBarCompat.java development/creativeDelight/members/oceanic/src development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/generation_scripts/worldgen/season_types.json kubejs/generation_scripts/worldgen/crop_seasons.json
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/loot development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/packs kubejs/data/creativedelight development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json kubejs/data/creativeworldgen/kubejs/worldgen/_biome_rules.js development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/fluidbrewing/DragonBreathBrewing.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/data/creativeatmosphere/kubejs development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat/DetailArmorBarCompat.java development/creativeDelight/members/oceanic/src development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/generation_scripts/worldgen/season_types.json kubejs/generation_scripts/worldgen/crop_seasons.json
 @@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json
 @@phase worldgen
 @@date 2026-11-06
@@ -126,22 +126,22 @@ do {"player_pos": true, "expect": "dim minecraft:overworld"}
 @group B
 @commands boot; grep `logs/kubejs/server.log` for `season-types`, `crop-seasons`, `food families`; `/kubejs list_tag minecraft:worldgen/biome creativeengineering:seasons/arid` (or JEI tag view)
 @pass no `could not read` / `not found` line; the arid tag has desert biomes
-@fails jar copy missing (`unzip -l creativecalendar*.jar generation_scripts/`), or `WorldgenFiles.existing` not reaching nested jars
+@fails jar copy missing (`unzip -l creativeatmosphere*.jar generation_scripts/`), or `WorldgenFiles.existing` not reaching nested jars
 @from batches/r1113/c3_ch1.qb
 @reviewed 2026-11-16
 kjsreject (season-types|crop-seasons|food families).*(could not read|not found)
 shell grep -hE "season-types|crop-seasons|food families" logs/kubejs/server.log logs/kubejs/startup.log | cut -c1-200 | head -6
-> cdevtest tag biome creativecalendar:seasons/arid
-waitlog verb=tag kind=biome tag=creativecalendar:seasons/arid n= 30
-expect verb=tag kind=biome tag=creativecalendar:seasons/arid n=[1-9]\d* ids=\S*minecraft:desert
+> cdevtest tag biome creativeatmosphere:seasons/arid
+waitlog verb=tag kind=biome tag=creativeatmosphere:seasons/arid n= 30
+expect verb=tag kind=biome tag=creativeatmosphere:seasons/arid n=[1-9]\d* ids=\S*minecraft:desert
 reject \[cdevtest\] .*done=0
-look tag id is creativecalendar:seasons/arid (row: creativeengineering:seasons/arid, before the 2026-11-09 namespace move)
+look tag id is creativeatmosphere:seasons/arid (row: creativeengineering:seasons/arid, before the 2026-11-09 namespace move)
 
 ## SQ-MIN-02
 @group B
 @commands desert and jungle: `/weather rain`, watch; WTHIT on a wheat crop in a desert
 @pass desert never rains; WTHIT shows the crop-season line ("Season: ...", fertile/offseason here)
-@fails SQ-MIN-01 first; then `[wthit] cropSeasons` in `creativecalendar-common.toml`
+@fails SQ-MIN-01 first; then `[wthit] cropSeasons` in `creativeatmosphere-common.toml`
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## SQ-MIN-03 | reduced set: no Constructor for / errored recipe / incomplete failed / ReferenceError / Couldn't parse loot table; no ERR hit

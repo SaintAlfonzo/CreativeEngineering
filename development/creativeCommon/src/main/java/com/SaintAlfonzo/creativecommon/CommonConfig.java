@@ -61,7 +61,7 @@ public final class CommonConfig {
 		// [wthit]: creativecompat-common.toml (interface carve) [leaf_piles], [moss], [vine_shearing], [campfire],
 		// [monster_box], [trash_slot]: creativecompat-common.toml (Creative Compat)
 		PERF = new Perf(builder);
-		// [seasons], [crop_seasons], [time]: creativecalendar-common.toml (Creative Calendar)
+		// [seasons], [crop_seasons], [time]: creativeatmosphere-common.toml (Creative Atmosphere)
 		// [wandering_trader]: creativeloot-common.toml (Creative Loot); [bees]: creativedelight-common.toml (Creative
 		// Delight). Wave 2 carve (plan_wave2_publish.md W2-2, W2-8); each carries the player's values over once.
 		ADVANCEMENTS = new Advancements(builder);
@@ -110,7 +110,7 @@ public final class CommonConfig {
 
 			// troughMissCooldownTicks: creativedelight-common.toml [perf] (Creative Delight)
 
-			// seasonsMeltIntervalTicks: creativecalendar-common.toml [perf] (Creative Calendar)
+			// seasonsMeltIntervalTicks: creativeatmosphere-common.toml [perf] (Creative Atmosphere)
 
 			// mobCapLevels, mobCapForceLevel, mobCapLevel1/2Chunks, mobCapHysteresisChunks, mobCapLevel1/2Monster,
 			// mobCapScaledCategories, spawnChunksLevel1/2, spawnBandLevel1/2, spawnBandCategories:
@@ -155,8 +155,8 @@ public final class CommonConfig {
 	}
 
 
-	// Season types ([seasons]), crop seasons ([crop_seasons]) and the [time] master: Creative Calendar's
-	// CalendarConfig (creativecalendar-common.toml).
+	// Season types ([seasons]), crop seasons ([crop_seasons]) and the [time] master: Creative Atmosphere's
+	// CalendarConfig (creativeatmosphere-common.toml).
 
 	/** Player changelog, "What's New" ({@code changelog/} package, feature_writeup/changelog.md). */
 	public static final class Changelog {

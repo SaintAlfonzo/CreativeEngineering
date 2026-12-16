@@ -69,7 +69,7 @@ look moss tint is client-only (CQ-SPF-01); vine and monster box: SQ-VS / SQ-MB r
 sleep 15
 > execute positioned 61 -60 -19 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
 > execute positioned 61 -60 -13 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
-> zq itemtag creativecompat:physics/burns_to_charcoal
+> zq itemtag creativeatmosphere:physics/burns_to_charcoal
 shell grep -c "itemphysic\|ItemPhysic" logs/latest.log
 look burn transform outputs (charcoal / ash) as base; physics tags filled
 
@@ -121,8 +121,8 @@ look cat reacts (log line or memory); Quark sort is in the Trinket Case probe (S
 > cetime date
 > time add 24000
 > cetime date
-shell grep -A12 "^\[time" config/creativecalendar-common.toml | head -14; grep -iE "dayLength|day_length|ticks" config/betterdays-common.toml | head -5; ls world/serverconfig/ | grep -i season; grep -iE "day|duration" world/serverconfig/sereneseasons-server.toml | head -5
-look date moved one day; Better Days and Serene Seasons values match [time.day] of creativecalendar-common.toml
+shell grep -A12 "^\[time" config/creativeatmosphere-common.toml | head -14; grep -iE "dayLength|day_length|ticks" config/betterdays-common.toml | head -5; ls world/serverconfig/ | grep -i season; grep -iE "day|duration" world/serverconfig/sereneseasons-server.toml | head -5
+look date moved one day; Better Days and Serene Seasons values match [time.day] of creativeatmosphere-common.toml
 
 ## SQ-SPF-22 | Calendar into Brewing: wine clock after 2 days
 @family server/load/food

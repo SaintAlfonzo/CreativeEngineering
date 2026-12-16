@@ -352,7 +352,7 @@ expect \[zrft\] state \d+ type=\S*player sleeping=false
 expect \[zrft\] state \d+ type=\S*female_villager sleeping=false
 expect \[rft-debug\] click \S+ id=\d+ name=rbot9a bed=
 expect \[rft-debug\] sleepevent \S+ id=\d+ name=rbot9a bed=
-look RFT-09 debug: every [rft-debug] stop line's by= frames name who woke each bot; sleepevent result=null unless a mod refused (OTHER_PROBLEM = Creative Elements temperature)
+look RFT-09 debug: every [rft-debug] stop line's by= frames name who woke each bot; sleepevent result=null unless a mod refused (OTHER_PROBLEM = Creative Atmosphere temperature)
 reject (\[zrft\] (error|unknown verb)|Unknown or incomplete command|Incorrect argument for command|No entity was found|Exception in server tick loop)
 look RFT-09: rbot9c's chat or action bar shows the bed-occupied message; rbot9a and rbot9b still asleep after the villager's try
 > zrft wake rbot9a

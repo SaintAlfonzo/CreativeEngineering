@@ -37,14 +37,14 @@ Written 2026-12-06 at part A. Row status lives in `todo.csv`; this note keeps se
   (`FrostbittenRules.freezingHold`), so no mixin and no fake powder snow flag (which would start skeleton and zombie
   conversions).
 - Zombie conversions call the protected `Zombie#convertToZombieType` (`m_34310_`) by reflection; conversion timers live
-  in a `WeakHashMap` and the mob's persistent data `frostbittenbackport:freeze`. Creative Elements' deep snow sets
+  in a `WeakHashMap` and the mob's persistent data `frostbittenbackport:freeze`. Creative Atmosphere's deep snow sets
   `isInPowderSnow`, so deep snow converts too (CS-86).
 - Baby looks are the jar's own (`client/baby/`, `creative-split #12`), ported from Baby Mobs' undead kit without
   mixins: the renderer swaps its `model` field per entity, and replaces the armor, held-item and head layers in its
   constructor with wrappers. The head wrapper pre-applies the inverse of 1.19.2's baby head transform (translate
   (0,-1,0), scale 1/0.7, translate (0,-0.03125,0)). Baby Mobs no longer registers a Frostbitten kit. The outer frost
   layer skips babies.
-- Creative Elements reads `[temperature.mobs] frostbittenId` and its mob table row `frostbittenbackport:frostbitten`
+- Creative Atmosphere reads `[temperature.mobs] frostbittenId` and its mob table row `frostbittenbackport:frostbitten`
   (`tools/gen_mob_temperature.py`, generic, cold).
 - Two "Freezing" effects exist (this mod's and Elements' temperature level): CS-85.
 

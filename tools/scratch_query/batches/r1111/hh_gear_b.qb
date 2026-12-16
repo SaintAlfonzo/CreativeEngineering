@@ -426,7 +426,7 @@ look "Test passed": facing kept
 > execute unless block 504 -60 520 hearthandharvest:hops
 look "Test passed": a lattice with grapes is not swapped
 
-## SQ-HH-1550 | "Test passed" (HNH-76). In winter a Creative Calendar season may stop
+## SQ-HH-1550 | "Test passed" (HNH-76). In winter a Creative Atmosphere season may stop
 @family server/blocks/farming
 @feature hearth_and_harvest
 > setblock 506 -61 520 minecraft:farmland
@@ -435,7 +435,7 @@ look "Test passed": a lattice with grapes is not swapped
 sleep 10
 > execute if block 506 -60 520 hearthandharvest:hops[age=4,facing=north]
 > gamerule randomTickSpeed 3
-look "Test passed" (HNH-76). In winter a Creative Calendar season may stop growth: run at an in-season date (crop season is `autumn_fruit`, J row)
+look "Test passed" (HNH-76). In winter a Creative Atmosphere season may stop growth: run at an in-season date (crop season is `autumn_fruit`, J row)
 
 ## SQ-HH-1551 | first "Test passed" (no farmland, no growth); second "Test passed" (HN
 @family server/blocks/farming

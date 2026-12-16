@@ -2,7 +2,7 @@
 // Compat's passthrough_tags.js in node against the exports and prints each tag's size, unknown ids, dead patterns and
 // the helper's overlap warnings. No game needed.
 //   node tools/passthrough_tag_sim.js              summary
-//   node tools/passthrough_tag_sim.js out.json     also write every creativecompat:passthrough* tag's members, the
+//   node tools/passthrough_tag_sim.js out.json     also write every creativeatmosphere:passthrough* tag's members, the
 //                                                  input of blockrunner_scan.py --audit --tiers and projectile_scan.py --tags
 // Block registry: kubejs/exported/surface_audit.json (/dumpsurface, every registered block) plus the /dumptags
 // export. Entity registry: /dumpnames entities, /dumptags entity types and tools/projectile_scan.json (run
@@ -11,7 +11,7 @@ const fs = require('fs')
 const ROOT = require('path').resolve(__dirname, '..') + '/'
 const read = p => JSON.parse(fs.readFileSync(ROOT + p))
 const exists = p => fs.existsSync(ROOT + p)
-const SCRIPT = 'kubejs/data/creativeelements/kubejs/tags/passthrough_tags.js'
+const SCRIPT = 'kubejs/data/creativeatmosphere/kubejs/tags/passthrough_tags.js'
 const LIB = 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/'
 
 function registryFor(type) {

@@ -105,8 +105,8 @@ bootexpect Done \(
 shell grep -E "scrap_wood|scrap_copper|floats|to_ash" logs/latest.log logs/kubejs/server.log | grep -iE "error|missing" | head || true
 shell grep -cE "\[ERROR\]" logs/kubejs/server.log logs/kubejs/startup.log || true
 shell grep -E "\[ERROR\]" logs/kubejs/server.log logs/kubejs/startup.log | grep -v zz_cl_probe | cut -c1-220 | head || true
-> cdevtest tag item creativecompat:physics/floats
-expect verb=tag kind=item tag=creativecompat:physics/floats n=[1-9]
+> cdevtest tag item creativeatmosphere:physics/floats
+expect verb=tag kind=item tag=creativeatmosphere:physics/floats n=[1-9]
 reject \[cdevtest\] .*done=0
 look no scrap error (the floats tag moved to creativecompat: since the row was written, SQ-CGE-12); 0 KubeJS errors apart from the scratch-only zz_cl_probe; startup order creativecommon, creativecompat_helpers, startup_scripts, creativecompat, ...
 

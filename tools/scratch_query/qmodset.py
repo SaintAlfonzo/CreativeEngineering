@@ -354,7 +354,7 @@ def pick(out, m, r, src, text=''):
 			if fnmatch.fnmatchcase(j.name, gl):
 				j.unlink()
 				log.append('dropped: %s' % j.name)
-	# a require glob the spec drops on purpose (-GLOB) is not missing (r1120nv: port_chain chain -creativecalendar-*.jar)
+	# a require glob the spec drops on purpose (-GLOB) is not missing (r1120nv: port_chain chain -creativeatmosphere-*.jar)
 	missing = [gl for gl in r.get('require', []) if gl not in r['drop']
 		and not any(fnmatch.fnmatchcase(j.name, gl) for j in mods.glob('*.jar'))]
 	if missing:

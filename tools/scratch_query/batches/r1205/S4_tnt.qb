@@ -8,13 +8,13 @@
 @@feature tnt_shrapnel
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativeelements creativedevtools
+@@jars creativeatmosphere creativedevtools
 @@sources feature_writeup/tnt_shrapnel.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/shrapnel development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java#shrapnel
-# r1210u: shrapnel moved to Creative Elements (creative-split #1); entity id stays creativecompat:shrapnel (CreativeElements.NS), config is creativeelements-common.toml [shrapnel]. SQ-TN-14 still edits the Compat toml + /cdevreload compat: stale, rewrite before running it
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/shrapnel development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java#shrapnel
+# r1210u: shrapnel moved to Creative Atmosphere (creative-split #1); entity id stays creativeatmosphere:shrapnel (CreativeAtmosphere.NS), config is creativeatmosphere-common.toml [shrapnel]. SQ-TN-14 still edits the Compat toml + /cdevreload compat: stale, rewrite before running it
 @@prep difficulty=normal spawn-monsters=false
-@@prep toml creativeelements-common.toml shrapnel speed 0.2
-@@prep toml creativeelements-common.toml shrapnel speedVariance 0.0
+@@prep toml creativeatmosphere-common.toml shrapnel speed 0.2
+@@prep toml creativeatmosphere-common.toml shrapnel speedVariance 0.0
 
 ## SQ-TN-13 | Burst: TNT lit with flint and steel throws a level ring of iron-nugget pieces that stop at about 12 blocks
 @group A
@@ -27,7 +27,7 @@
 # BF-FIX r1213b5 2026-12-14: at speed 1.4 a piece reaches maxDistance 12 in about 9 ticks and is removed, so the
 # old read (sleep 3 after the light, fuse 4 s) raced the burst: 19 or 20 of 24 seen. Pieces fly at speed 0.2 for this
 # row (0.15 to 0.25 a tick: 2.4 to 4 s to maxDistance), read 0.5 s and 1.5 s after the blast; speed restored at the end
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml shrapnel speed 0.2
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel speed 0.2
 restart
 bootexpect Done \(
 > forceload add 53000 53000 53031 53031
@@ -39,18 +39,18 @@ sleep 2
 pace 0
 # r1210u: sleep 5 read 6.9 s after the light (2.9 s after the blast, pieces near maxDistance): read at about 1 s
 sleep 4.5
-> cdevtest entities 53016 -40 53016 16 type=creativecompat:shrapnel
+> cdevtest entities 53016 -40 53016 16 type=creativeatmosphere:shrapnel
 > cdevtest entities 53016 -40 53016 24
 sleep 1
-> cdevtest entities 53016 -40 53016 16 type=creativecompat:shrapnel
+> cdevtest entities 53016 -40 53016 16 type=creativeatmosphere:shrapnel
 pace 2
 sleep 6
 > say S4TN01 late
-> cdevtest entities 53016 -40 53016 40 type=creativecompat:shrapnel
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml shrapnel speed 1.4
+> cdevtest entities 53016 -40 53016 40 type=creativeatmosphere:shrapnel
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel speed 1.4
 restart
 bootexpect Done \(
-expect verb=entities n=24\b by_type=creativecompat:shrapnel
+expect verb=entities n=24\b by_type=creativeatmosphere:shrapnel
 look the shrapnel entity lines spread around a full circle; every piece within 12.5 blocks of 53016.5 x 53016.5 z and y -44 to -36; the read after `S4TN01 late` is n=0 (pieces stop at maxDistance and go)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
@@ -70,12 +70,12 @@ waitlog \[cdevreload\] compat: 30
 > summon minecraft:tnt 53072.5 -40 53032.5 {Fuse:20}
 pace 0
 sleep 3
-> cdevtest entities 53072 -40 53032 40 type=creativecompat:shrapnel nbt
+> cdevtest entities 53072 -40 53032 40 type=creativeatmosphere:shrapnel nbt
 sleep 5
 > say S4TN08 far
-> cdevtest entities 53072 -40 53032 40 type=creativecompat:shrapnel
+> cdevtest entities 53072 -40 53032 40 type=creativeatmosphere:shrapnel
 pace 2
-expect verb=entities n=64\b by_type=creativecompat:shrapnel
+expect verb=entities n=64\b by_type=creativeatmosphere:shrapnel
 look the nbt lines name minecraft:flint; after `S4TN08 far` pieces sit 13 to 30 blocks out (flight past the old 12)
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml shrapnel enabled false
 > cdevreload compat
@@ -84,7 +84,7 @@ sleep 2
 pace 0
 sleep 3
 > say S4TN08 off
-> cdevtest entities 53056 -40 53056 20 type=creativecompat:shrapnel
+> cdevtest entities 53056 -40 53056 20 type=creativeatmosphere:shrapnel
 pace 2
 expect verb=entities n=0 by_type=-
 shell for kv in "enabled true" "count 24" "maxDistance 12.0" 'item "minecraft:iron_nugget"'; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml shrapnel $kv; done

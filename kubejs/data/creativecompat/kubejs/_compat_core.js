@@ -7,7 +7,7 @@
 // kubejs/server_scripts/ (publish_readiness.md D1), and the pack tuning (Botany Pots growth, flowers.js recipes, the
 // flower tag removals) followed (creative-compat-publish #13).
 // The startup half (func/jei_order.js) ships in the jar's kubejs_startup/creativecompat/. Item physics, surface,
-// pass-through and melting scripts moved to Creative Elements (kubejs/data/creativeelements/kubejs/, creative-split #1).
+// pass-through and melting scripts moved to Creative Atmosphere (kubejs/data/creativeatmosphere/kubejs/, creative-split #1).
 // Each script pack has its own scope: these scripts read only global.* (NCH, tags, item, blocks, fluid) at event time.
 ServerEvents.loaded(e => {
 	if (!global.jeiOrder) console.error('[creativecompat] global.jeiOrder missing: the Compat jar\'s startup ' +

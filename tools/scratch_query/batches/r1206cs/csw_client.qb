@@ -1,4 +1,4 @@
-# Scratch run r1206cs (2026-12-06), row writer csw: client rows for the Cold Sweat / Creative Elements temperature work
+# Scratch run r1206cs (2026-12-06), row writer csw: client rows for the Cold Sweat / Creative Atmosphere temperature work
 # (cold_sweat.md section 8; user_checks.md CSW-25 to CSW-53b). Server halves are in csw.qb.
 # Driven through tools/client_capture/run_captures.py serve (single-player world) and `qrun.py client GAME BATCH RES`;
 # shots go to test_captures/judgement/ for the owner (those rows end LOOK). Rows build their own platform at y 99 in
@@ -14,16 +14,16 @@
 @@phase client
 @@date 2026-12-06
 @@reviewed 2026-12-06
-@@jars creativeelements creativedevtools
+@@jars creativeatmosphere creativedevtools
 @@sources feature_writeup/cold_sweat.md feature_writeup/testing/user_checks.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature kubejs/assets/creativeelements/kubejs
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature kubejs/assets/creativeatmosphere/kubejs
 @@table world
 
 ## CSW-35 | Wire Thermometer: Power Grid's Thermometer block is "Wire Thermometer"; Cold Sweat's Thermometer stays "Thermometer"
 @group client
 @commands tooltip text of powergrid:thermometer and cold_sweat:thermometer; JEI search "Wire Thermometer"
 @pass `0: Wire Thermometer` for the Power Grid block; `0: Thermometer` for Cold Sweat's; JEI search finds it. LOOK: the display source name on a Create display link (not driven)
-@fails kubejs/assets/creativeelements/kubejs/names.js (lang override), resource pack order
+@fails kubejs/assets/creativeatmosphere/kubejs/names.js (lang override), resource pack order
 @from CSW-35
 do {"tooltip_text": "powergrid:thermometer", "expect": "0: Wire Thermometer$"}
 do {"tooltip_text": "cold_sweat:thermometer", "expect": "0: Thermometer$"}
@@ -34,10 +34,10 @@ do {"jei_search": "", "allow_fail": true}
 @group client
 @commands tooltip text of leather boots, iron boots, netherite boots, a Felsic helmet, diamond boots; JEI uses page of iron boots (shot)
 @pass leather "Warm clothing" and "Works in a cosmetic armor slot"; iron, netherite, Felsic, diamond "Cool clothing" and the cosmetic line; diamond not "Warm clothing". LOOK: colors (gold, aqua, dark gray), the JEI Cool clothing page, a straw hat "Cool clothing" (sun hat), echo and dragon pieces
-@fails kubejs/assets/creativeelements/kubejs/clothing_tooltips.js, tags minecraft:freeze_immune_wearables / creativeelements:cool_clothing
+@fails kubejs/assets/creativeatmosphere/kubejs/clothing_tooltips.js, tags minecraft:freeze_immune_wearables / creativeatmosphere:cool_clothing
 @from CSW-44
 @reviewed 2026-12-14
-# 2026-12-14: diamond armor cools since temperature #54 (2026-12-11, "2 levels cooler") and sun hats are in #creativeelements:cool_clothing, so both read "Cool clothing" (r1213b8 FAIL was this stale pass)
+# 2026-12-14: diamond armor cools since temperature #54 (2026-12-11, "2 levels cooler") and sun hats are in #creativeatmosphere:cool_clothing, so both read "Cool clothing" (r1213b8 FAIL was this stale pass)
 do {"tooltip_text": "minecraft:leather_boots", "expect": "Warm clothing"}
 do {"tooltip_text": "minecraft:leather_boots", "expect": "Works in a cosmetic armor slot"}
 do {"tooltip_text": "minecraft:iron_boots", "expect": "Cool clothing"}
@@ -55,7 +55,7 @@ look CSW-44: jei_iron_boots shows the Cool clothing information page
 @group client
 @commands tooltip text of coal, blaze rod, snowball, blue ice, clay ball, clay
 @pass coal and blaze rod `Fuel:` with `Hearth N heat` and `Boiler N`; snowball and blue ice `Hearth N cold` and `Icebox N`; clay ball and clay no `Fuel:`
-@fails HearthFuelTooltip (Creative Elements coldsweat), the fuel audit (clay out of the cold fuel list)
+@fails HearthFuelTooltip (Creative Atmosphere coldsweat), the fuel audit (clay out of the cold fuel list)
 @from CSW-40
 do {"tooltip_text": "minecraft:coal", "expect": "Fuel:.*Hearth \\d+ heat"}
 do {"tooltip_text": "minecraft:coal", "expect": "Boiler \\d+"}
@@ -68,9 +68,9 @@ do {"tooltip_text": "minecraft:clay", "reject": "Fuel:"}
 
 ## CSW-49b | Endothermic tooltip on soul torch, soul lantern, soul campfire; Sticky effect text
 @group client
-@commands tooltip text of soul torch, soul lantern, soul campfire, torch; `effect give @s creativeelements:sticky 30`, inventory shot
+@commands tooltip text of soul torch, soul lantern, soul campfire, torch; `effect give @s creativeatmosphere:sticky 30`, inventory shot
 @pass "Endothermic" on the three soul items, not on the torch. LOOK: the Sticky icon and JEED text in the inventory shot
-@fails tooltip.creativeelements.endothermic (SoulFire tooltip), Wetness sticky effect registration
+@fails tooltip.creativeatmosphere.endothermic (SoulFire tooltip), Wetness sticky effect registration
 @from CSW-49
 do {"tooltip_text": "minecraft:soul_torch", "expect": "Endothermic"}
 do {"tooltip_text": "minecraft:soul_lantern", "expect": "Endothermic"}
@@ -78,9 +78,9 @@ do {"tooltip_text": "minecraft:soul_campfire", "expect": "Endothermic"}
 do {"tooltip_text": "minecraft:torch", "reject": "Endothermic"}
 do {"macro": "clean_shot"}
 do {"cmd": "gamemode survival", "allow_fail": true}
-do {"cmd": "effect give @s creativeelements:sticky 30 0", "allow_fail": true}
+do {"cmd": "effect give @s creativeatmosphere:sticky 30 0", "allow_fail": true}
 do {"wait": 5}
-do {"effects": true, "expect": "creativeelements:sticky"}
+do {"effects": true, "expect": "creativeatmosphere:sticky"}
 do {"screen": "inventory"}
 do {"wait": 5}
 shot sticky_inventory
@@ -92,12 +92,12 @@ look CSW-49b: sticky_inventory shows the Sticky effect (interim Slowness icon) w
 @group client
 @commands tooltip text of farmersrespite:blazing_chili and of the first items of the warm and cold food tags (shot of a JEI search)
 @pass blazing chili "Spicy food"; LOOK: a stew "Warming food", ice cream "Cooling food", the Warmed / Chilled / Spicy effects with JEED text after eating (owner)
-@fails kubejs/assets/creativeelements/kubejs/clothing_tooltips.js food lines, tags creativeelements:food/*
+@fails kubejs/assets/creativeatmosphere/kubejs/clothing_tooltips.js food lines, tags creativeatmosphere:food/*
 @from CSW-42
 do {"tooltip_text": "farmersrespite:blazing_chili", "expect": "Spicy food"}
 do {"tooltip_text": "minecraft:mushroom_stew", "allow_fail": true}
 do {"tooltip_text": "minecraft:beetroot_soup", "allow_fail": true}
-look CSW-42b: the READ lines of the stews show "Warming food" when they are in #creativeelements:food/warm (cdevtest tag in CSW-42 lists the tag)
+look CSW-42b: the READ lines of the stews show "Warming food" when they are in #creativeatmosphere:food/warm (cdevtest tag in CSW-42 lists the tag)
 
 ## CQ-CSW-13 | Ice Resistance forms in JEI: potion, splash, lingering, tipped arrow (and potion bucket)
 @family client/jei/gameplay
@@ -114,39 +114,39 @@ do {"screen": "close"}
 do {"jei_search": "", "allow_fail": true}
 look CQ-CSW-13: jei_ice_resistance lists the forms; hover durations 3:00 and 6:00
 
-## CQ-CSW-17 | Unit option: unit in creativeelements-client.toml takes each value and saves
+## CQ-CSW-17 | Unit option: unit in creativeatmosphere-client.toml takes each value and saves
 @family client/jei/gameplay
 @group client
-@commands for CELSIUS, FAHRENHEIT, KELVIN, RAW, PLUS_MINUS: `qrun.py toml config/creativeelements-client.toml temperature unit VALUE`, wait 3 s, read the file back
-@pass the file keeps each value (no correction back to the default); `[creativecommon] creativeelements-client.toml reloaded` in the client log when Common watches the file. LOOK: the HUD hover numbers use the unit (CSW-32b)
+@commands for CELSIUS, FAHRENHEIT, KELVIN, RAW, PLUS_MINUS: `qrun.py toml config/creativeatmosphere-client.toml temperature unit VALUE`, wait 3 s, read the file back
+@pass the file keeps each value (no correction back to the default); `[creativecommon] creativeatmosphere-client.toml reloaded` in the client log when Common watches the file. LOOK: the HUD hover numbers use the unit (CSW-32b)
 @fails TempClientConfig (enum unit), Common's own config watcher list
 @from CSW-17
-shell for u in CELSIUS FAHRENHEIT KELVIN RAW PLUS_MINUS; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-client.toml temperature unit "\"$u\""; sleep 3; echo "CQCSW17 $u -> $(grep -E '^\s*unit' config/creativeelements-client.toml)"; done; true
+shell for u in CELSIUS FAHRENHEIT KELVIN RAW PLUS_MINUS; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-client.toml temperature unit "\"$u\""; sleep 3; echo "CQCSW17 $u -> $(grep -E '^\s*unit' config/creativeatmosphere-client.toml)"; done; true
 look CQ-CSW-17: shell.txt shows each value kept (last PLUS_MINUS, the default)
 
 ## CQ-CSW-25 | Level effect hover: each of the six level effects in the inventory shows its JEED text
 @family client/jei/gameplay
 @group client
-@commands survival; for each level `effect give @s creativeelements:<level> 60 0`, effects read at once, inventory shot
+@commands survival; for each level `effect give @s creativeatmosphere:<level> 60 0`, effects read at once, inventory shot
 @pass each effect is read right after the give (it may be taken off within a second: a comfortable body sets no level effect; doc vs code, see csw.qb CSW-25); LOOK: the hover lists the level's penalties, the milder levels' ones and the trade-off (owner)
-@fails LevelEffect descriptions (lang effect.creativeelements.*.description), JEED
+@fails LevelEffect descriptions (lang effect.creativeatmosphere.*.description), JEED
 @from CSW-25
 do {"macro": "clean_shot"}
 do {"cmd": "gamemode survival", "allow_fail": true}
-do {"cmd": "effect give @s creativeelements:cold 60 0", "allow_fail": true}
-do {"effects": true, "expect": "creativeelements:cold"}
+do {"cmd": "effect give @s creativeatmosphere:cold 60 0", "allow_fail": true}
+do {"effects": true, "expect": "creativeatmosphere:cold"}
 do {"screen": "inventory"}
 do {"wait": 2}
 shot effect_cold
 do {"screen": "close"}
-do {"cmd": "effect give @s creativeelements:freezing 60 0", "allow_fail": true}
-do {"effects": true, "expect": "creativeelements:freezing"}
+do {"cmd": "effect give @s creativeatmosphere:freezing 60 0", "allow_fail": true}
+do {"effects": true, "expect": "creativeatmosphere:freezing"}
 do {"screen": "inventory"}
 do {"wait": 2}
 shot effect_freezing
 do {"screen": "close"}
-do {"cmd": "effect give @s creativeelements:burning 60 0", "allow_fail": true}
-do {"effects": true, "expect": "creativeelements:burning"}
+do {"cmd": "effect give @s creativeatmosphere:burning 60 0", "allow_fail": true}
+do {"effects": true, "expect": "creativeatmosphere:burning"}
 do {"screen": "inventory"}
 do {"wait": 2}
 shot effect_burning
@@ -341,7 +341,7 @@ look CSW-34: frost_in_snow overlay at the depth's stage; frost_out_5s still ther
 ## CQ-CSW-50 | Heat-treated glass: sparkle in a dark room, looks like clear glass, JEI recipe
 @family client/jei/gameplay
 @group client
-@commands place creativeelements:heat_treated_glass in a closed dark room, shots; JEI recipe screen
+@commands place creativeatmosphere:heat_treated_glass in a closed dark room, shots; JEI recipe screen
 @pass LOOK: a white wax-off sparkle now and then outside its faces; clear-glass look; JEI shows 8 glass + 1 diamond grit
 @fails HeatTreatedGlassBlock animateTick, the texture row (sources.csv), the recipe
 @from CSW-50
@@ -350,14 +350,14 @@ do {"cmd": "time set midnight", "allow_fail": true}
 do {"cmd": "execute in minecraft:overworld run tp @s 423 100 3", "allow_fail": true}
 do {"wait": 40}
 do {"cmd": "execute in minecraft:overworld run fill 420 99 0 426 104 6 minecraft:stone hollow", "allow_fail": true}
-do {"cmd": "execute in minecraft:overworld run setblock 423 101 1 creativeelements:heat_treated_glass", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run setblock 423 101 1 creativeatmosphere:heat_treated_glass", "allow_fail": true}
 do {"cmd": "execute in minecraft:overworld run tp @s 423 100 5 180 10"}
 do {"fly": false}
 do {"wait": 40}
 shot glass_dark_a
 do {"wait": 40}
 shot glass_dark_b
-do {"screen": "jei_recipes:creativeelements:heat_treated_glass"}
+do {"screen": "jei_recipes:creativeatmosphere:heat_treated_glass"}
 do {"wait": 10}
 shot glass_recipe
 do {"screen": "close"}
@@ -422,7 +422,7 @@ look CQ-CSW-52: dirty_glass shows the soot, the pane row still joined; shattered
 @group client
 @commands look at a lit campfire, blue ice, a soul torch, an unlit furnace, a Brewin' keg; a shot each
 @pass LOOK: WTHIT lines "Heat: Hot (83)", "Heat: Freezing (5)", "Heat: Endothermic, toward Warm", none on the furnace; the keg "Temperature: Comfortable (50)" style and "Keg speed: N%"
-@fails WthitBlockHeat (Creative Elements), the keg WTHIT provider (temperature #15)
+@fails WthitBlockHeat (Creative Atmosphere), the keg WTHIT provider (temperature #15)
 @from CSW-53
 do {"macro": "clean_shot"}
 do {"cmd": "execute in minecraft:overworld run tp @s 483 100 3", "allow_fail": true}

@@ -13,15 +13,15 @@
 @@phase server
 @@date 2026-12-13
 @@reviewed 2026-12-14
-@@jars creativeelements creativeengineering creativecompat creativedevtools
+@@jars creativeatmosphere creativeengineering creativecompat creativedevtools
 @@sources feature_writeup/blockrunner.md feature_writeup/plan_scratch_fixes_1213.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/RubberTop.java kubejs/data/creativeelements/kubejs/tags/surface_tags.js
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/RubberTop.java kubejs/data/creativeatmosphere/kubejs/tags/surface_tags.js
 
 ## BR-109 | Insulated blocks walk soft (0.88); a pylon walks soft only with rubber on its top face, else metal (1.25); upright and HV pylons metal
 @group A
 @commands seven blocks set flush with the floor (fence on the floor), a bot spawned on each top, `attribute ... modifier value get` of the BlockRunner modifier: insulated block, insulated fence, upright LV pylon, sideways LV pylon with rubber on top (axis x, insulated_east), sideways LV pylon with rubber on a side only (axis x, insulated_north), sideways MV pylon with rubber on top (axis z, insulated_north), sideways HV pylon
 @pass soft (-0.012) on the insulated block, the fence and both pylons with rubber on top; metal (+0.025) on the upright LV, the side-rubber LV and the HV pylon
-@fails all metal on the rubber-top pylons: surface/RubberTop not applied (tag creativecompat:blockrunner_rubber_top or the face mapping, PylonBlock.face); no modifier: the block is untiered (surface_tags.js)
+@fails all metal on the rubber-top pylons: surface/RubberTop not applied (tag creativeatmosphere:blockrunner_rubber_top or the face mapping, PylonBlock.face); no modifier: the block is untiered (surface_tags.js)
 @reviewed 2026-12-14
 pace 0.3
 > forceload add 17056 15000 17111 15007

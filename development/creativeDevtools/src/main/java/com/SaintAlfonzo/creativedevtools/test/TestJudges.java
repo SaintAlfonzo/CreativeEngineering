@@ -30,14 +30,14 @@ import java.util.Set;
 import java.util.TreeMap;
 
 /**
- * Judge verbs of {@code /cdevtest}: season (Creative Calendar's cached season type, read reflectively so Devtools
+ * Judge verbs of {@code /cdevtest}: season (Creative Atmosphere's cached season type, read reflectively so Devtools
  * loads without Calendar), floating (sand and gravel over air), under (structure starts judged on their placed blocks,
  * the SQ-EFB judge) and nbt (an item stack's NBT as the game holds it). Output in the
  * {@code [cdevtest] verb=... key=value} form.
  */
 final class TestJudges {
 
-	private static final String SEASON_TYPES = "com.SaintAlfonzo.creativecalendar.seasons.SeasonTypes";
+	private static final String SEASON_TYPES = "com.SaintAlfonzo.creativeatmosphere.seasons.SeasonTypes";
 	/** Default earth tag of the under verb. */
 	static final String EARTH_TAG = "creativeworldgen:earth_fill/earth";
 	static final int MAX_STARTS = 30;
@@ -74,7 +74,7 @@ final class TestJudges {
 		try {
 			types = Class.forName(SEASON_TYPES, true, TestJudges.class.getClassLoader());
 		} catch (ClassNotFoundException | LinkageError e) {
-			throw new TestArgs.Bad("Creative Calendar not loaded");
+			throw new TestArgs.Bad("Creative Atmosphere not loaded");
 		}
 		Method tagged = types.getMethod("tagged", Holder.class);
 		Object enabled = types.getMethod("enabled").invoke(null);

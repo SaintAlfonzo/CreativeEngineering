@@ -812,10 +812,10 @@ look shots: 12 distinct woods next to vanilla's, fill at level 4 and the ready t
 @commands `/cdevtest makes creativedelight:spruce_composter`; `/cdevtest tag item creativedelight:composters`; `/cdevtest tag item creativecommon:composters`; `/cdevtest tag item creativecompat:floats` (or the item physics floats tag the Compat script fills); `/give @s creativecommon:spruce_composter`; grep latest.log for `composter`
 @pass the recipe is from 7 spruce slabs; `creativedelight:composters` has 13 entries; `creativecommon:composters` is empty or absent; the floats tag holds the 12 wood composters; the Common id is an unknown item; no ERROR line naming a composter id or `#creativedelight:composters`
 @fails `kubejs/data/creativedelight/kubejs/creativedelight/composters.js` not in the Delight jar; `item_dict.js` keys still naming `creativecommon:`; Compat's `item_physics_tags.js` guard (`global.has('creativedelight')`)
-@absent creativedelight:spruce_composter creativedelight:composters creativecommon:composters creativecompat:physics/floats (moved 2026-11-24, after the last /dumpall; the Common tag must be empty)
+@absent creativedelight:spruce_composter creativedelight:composters creativecommon:composters creativeatmosphere:physics/floats (moved 2026-11-24, after the last /dumpall; the Common tag must be empty)
 @modset none
 # r1124gate (2026-11-24, runner-4): recipe lines as SQ-CM-37 (spruce); floats tag = PHYSICS_TAG.floats in Compat's
-# item_physics_tags.js (creativecompat:physics/floats, nests #creativedelight:composters). Area x 5312 to 5327, z 5216 to 5231.
+# item_physics_tags.js (creativeatmosphere:physics/floats, nests #creativedelight:composters). Area x 5312 to 5327, z 5216 to 5231.
 bootreject ^(?=.*/ERROR\]).*(\w+_composter\b|creativedelight:composters)
 > cdevtest makes creativedelight:spruce_composter
 expect verb=makes id=\S+ .*result=creativedelight:spruce_composter\*1
@@ -825,8 +825,8 @@ expect verb=rdetail id=creativedelight:shaped/spruce_slab_to_spruce_composter_by
 expect verb=tag kind=item tag=creativedelight:composters n=13\b
 > cdevtest tag item creativecommon:composters
 expect verb=tag kind=item tag=creativecommon:composters n=0 ids=-
-> cdevtest tag item creativecompat:physics/floats
-expect verb=tag kind=item tag=creativecompat:physics/floats n=\d+ ids=(?=\S*creativedelight:spruce_composter\b)(?=\S*creativedelight:crimson_composter\b)(?=\S*creativedelight:warped_composter\b)(?=\S*creativedelight:twisted_composter\b)
+> cdevtest tag item creativeatmosphere:physics/floats
+expect verb=tag kind=item tag=creativeatmosphere:physics/floats n=\d+ ids=(?=\S*creativedelight:spruce_composter\b)(?=\S*creativedelight:crimson_composter\b)(?=\S*creativedelight:warped_composter\b)(?=\S*creativedelight:twisted_composter\b)
 > cdevtest reg item creativecommon:.*_composter
 expect verb=reg kind=item regex=\S+ n=0\b
 > cdevtest reg block creativecommon:.*_composter

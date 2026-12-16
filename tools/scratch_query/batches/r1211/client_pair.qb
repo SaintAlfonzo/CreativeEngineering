@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Scratch run r1211w1 (2026-12-11): client halves of CR-112, WE-37, WE-38 (crops #65, #68, seasons #4), run as
 # `qrun.py pair` on an own group B server (normal world, seed 8675309: Mushroom Fields exist, the capture client's
-# own world is a one-biome flat world) with the Creative Calendar build jar on both sides (client: serve --jar).
+# own world is a one-biome flat world) with the Creative Atmosphere build jar on both sides (client: serve --jar).
 
 @@section 1
 @@title CQ crop season tooltips and the fungal season on a client, 2026-12-11 ([crops.md](../../../../feature_writeup/crops.md) CR-112, [weather.md](../../../../feature_writeup/weather.md) WE-37, WE-38; TODO `crops #65`, `#68`, `seasons #4`)
@@ -9,15 +9,15 @@
 @@feature crops weather
 @@phase client
 @@date 2026-12-11
-@@jars creativecalendar creativedevtools
+@@jars creativeatmosphere creativedevtools
 @@sources feature_writeup/crops.md feature_writeup/weather.md
-@@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere
 @@table
 ## CQ-CR-112 | retyped crop tooltips as the client renders their text (CR-112)
 @group client
 @commands pair run; `tooltip_text` reads of pumpkin seeds, tomato seeds, cabbage seeds, bamboo, potato, Floral Enchantment poppy and sunflower bush, Hearth and Harvest sunflower seeds
 @pass READ lines: pumpkin "Fertile: Autumn" / "Offseason: Winter, Frozen, Arid" (Frozen added by DF40, 2026-12-13); tomato "Fertile: Summer, Dry" / "Offseason: Winter, Frozen"; cabbage "Fertile: Winter, Frozen" / "Offseason: Summer, Wet, Dry, Arid"; bamboo "Fertile: Spring" / "Offseason: Winter, Frozen, Arid"; potato "Fertile: Autumn"; poppy and sunflower bush no Fertile or Offseason line; H&H sunflower seeds "Fertile: Summer, Dry"
-@fails lang en_us.json of creativecalendar (creativeengineering.crop_season.*), CropSeasonTooltip, crop_seasons.json; the server half CR-112 reads the same lines as keys
+@fails lang en_us.json of creativeatmosphere (creativeengineering.crop_season.*), CropSeasonTooltip, crop_seasons.json; the server half CR-112 reads the same lines as keys
 @from CR-112
 srv> op @a
 srv> gamemode creative @a

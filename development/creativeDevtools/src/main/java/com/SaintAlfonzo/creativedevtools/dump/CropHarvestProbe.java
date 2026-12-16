@@ -27,7 +27,7 @@ public final class CropHarvestProbe {
 	private static final String QUARK_MODULE = "vazkii.quark.content.tweaks.module.SimpleHarvestModule";
 	/** Block tag namespaces and paths the audit reports (prefix match on "namespace:path"). */
 	private static final String[] TAG_PREFIXES = {
-			"quark:simple_harvest_blacklisted", "creativedelight:crops/", "creativecalendar:crop_seasons/",
+			"quark:simple_harvest_blacklisted", "creativedelight:crops/", "creativeatmosphere:crop_seasons/",
 	};
 	/** SRG and Mojmap names of Block.canSurvive and BushBlock.mayPlaceOn. */
 	private static final Set<String> SOIL_METHODS = Set.of("m_7898_", "canSurvive", "m_6266_", "mayPlaceOn");

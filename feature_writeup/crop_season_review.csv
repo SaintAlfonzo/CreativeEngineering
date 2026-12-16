@@ -57,7 +57,7 @@ tea,"farmersrespite:tea_bush, small_tea_bush",warm_wet,"temperate wet grassy, sw
 pineapple,fruitsdelight:pineapple,warm_wet,"warm beach, warm wet coastal",tropical,ok,
 "lychee, mango, bayberry, mangosteen, durian","fruitsdelight:*_leaves, saplings, fruits",warm_wet,jungle; swamp !cold,tropical and subtropical,ok,
 peach,"fruitsdelight:peach_leaves, sapling, fruit",warm_wet,jungle,"temperate tree, spring blossom, summer fruit",mismatch,temperate with a temperate wild rule; note DF20 puts peach trees in Skylands Summer
-banana,"neapolitan:banana_plant_common, banana_plant_uncommon (wild); Neapolitan banana stalk",none (untyped),jungles (add list); warm wet forest,tropical,missing,"warm_wet, if the stalk growth fires the crop-grow event (Creative Calendar hook needed otherwise)"
+banana,"neapolitan:banana_plant_common, banana_plant_uncommon (wild); Neapolitan banana stalk",none (untyped),jungles (add list); warm wet forest,tropical,missing,"warm_wet, if the stalk growth fires the crop-grow event (Creative Atmosphere hook needed otherwise)"
 rubber tree,"myrtrees:rubberwood_sapling, rubberwood_leaves",none (untyped),jungle,tropical,missing,warm_wet for the sapling item tooltip; tree growth runs no crop event
 apple,"vinery:apple_leaves, fruitsdelight:apple_leaves, saplings, minecraft:apple",autumn_fruit,oak forest,"temperate, autumn fruit",ok,
 hops,"hearthandharvest:hops, hops_vine",autumn_fruit,temperate grassy forest,"temperate perennial, late summer and autumn harvest",ok,

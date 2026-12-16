@@ -9,11 +9,11 @@
 @@date 2026-11-15
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115b.md feature_writeup/plans_archive/plan_passthrough.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface kubejs/data/creativeelements/kubejs/tags/passthrough_tags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/resources/kubejs_startup development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PassBenchCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java tools/perf/passthrough_timing.py development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/ArrowPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BambooLeafDropMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockRunnerBlockStateMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockRunnerFovMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockRunnerSpeedConfigMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockStatePassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BoatIceFrictionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BotaniaChakramPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/CameraSinkMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/CopycatMaterialOrderMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/EntityPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/EntitySinkRenderMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/FireworkPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/FramedDoubleCamoOrderMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IeSawdustCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IeSawdustFallMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/InsideBlocksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwLayerCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwLayerRulesMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwLeafPileReplaceMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwSandLayerFallMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LayerJumpMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LeafPilePathMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LevelChunkPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LivingClimbMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/MakeStuckInBlockMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/McaLeafPilePathMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/PassFovMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/ProjectilePassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/QuarkPickarangPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/QuarkTorchArrowPickupMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerFallMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerReplaceMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowMobMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowPathMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmSnowCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SuppAshCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SuppAshRulesMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SuppFodderFallMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/TwigsBambooLeavesMixin.java
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface kubejs/data/creativeatmosphere/kubejs/tags/passthrough_tags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/resources/kubejs_startup development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PassBenchCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java tools/perf/passthrough_timing.py development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/ArrowPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BambooLeafDropMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockRunnerBlockStateMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockRunnerFovMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockRunnerSpeedConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockStatePassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BoatIceFrictionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BotaniaChakramPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CameraSinkMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CopycatMaterialOrderMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/EntityPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/EntitySinkRenderMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/FireworkPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/FramedDoubleCamoOrderMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IeSawdustCollisionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IeSawdustFallMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/InsideBlocksMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwLayerCollisionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwLayerRulesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwLeafPileReplaceMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwSandLayerFallMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LayerJumpMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LeafPilePathMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LevelChunkPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LivingClimbMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/MakeStuckInBlockMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/McaLeafPilePathMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/PassFovMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/ProjectilePassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/QuarkPickarangPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/QuarkTorchArrowPickupMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowLayerFallMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowLayerPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowLayerReplaceMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowMobMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowPathMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmSnowCollisionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SuppAshCollisionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SuppAshRulesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SuppFodderFallMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/TwigsBambooLeavesMixin.java
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
 @@text Creative Compat 1.0.0 built 2026-11-15 15:42 (build/libs, not installed; carries another session's uncommitted Compat
-@@text edits). Supersedes SQ-PTH-03b, -11c, -25b and -28b (same setups, new model). Real tags (`creativecompat:passthrough_layers`
+@@text edits). Supersedes SQ-PTH-03b, -11c, -25b and -28b (same setups, new model). Real tags (`creativeatmosphere:passthrough_layers`
 @@text is new). Headless: `tools/test_passthrough.sh` ALL 292 OK. Rows that need `/cdevreload compat` wait for the Creative
 @@text Devtools build that adds it.
 @@text
@@ -69,7 +69,7 @@ look hp (100 - hp = damage): plain about 16; lone web about x0.85; 3 stacked abo
 @pass 995.5: snowball and pearl stop in the edge web and break about 3 ticks later where they stopped; the pearl teleports the bot there and is gone; 994.5 and 996.2 as SQ-PTH-11; with 0 the edge-cell snowball hangs (no break)
 @fails `PassProjectiles.stallBreaks`, `PassState.stallTicks`, `breakIn(.., false)`
 @from batches/r1116/ps15b_a.qb
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassThrough.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassTier.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassRule.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassResult.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassState.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassHolder.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassValues.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassCounts.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassCountData.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassChunkHolder.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassTierSlot.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassGrowth.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/InsideBlocksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockStatePassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LevelChunkPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassProjectiles.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassGroup.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassImpact.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/ProjectilePassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/EntityPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Passthrough,Tier,breakStallTicks,projectiles,denseFrom,surrounded,neighbours kubejs/data/creativeelements/kubejs/tags/passthrough_tags.js#break,cobweb,snowball,ender_pearl
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassThrough.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassTier.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassRule.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassResult.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassState.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassHolder.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassValues.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassCounts.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassCountData.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassChunkHolder.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassTierSlot.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassGrowth.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/InsideBlocksMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockStatePassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LevelChunkPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassProjectiles.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassGroup.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassImpact.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/ProjectilePassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/EntityPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Passthrough,Tier,breakStallTicks,projectiles,denseFrom,surrounded,neighbours kubejs/data/creativeatmosphere/kubejs/tags/passthrough_tags.js#break,cobweb,snowball,ender_pearl
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # forceload added (r1126q R2 prescreen, 2026-11-26): the batch boots without SQ-PS15B-01, whose forceload covered this
 # BF-FIX judge r1129cmr 2026-11-29: P did not exist (the batch boots without SQ-PS15B-01 and the row has no bot spawn: every zpth use failed with gameMode from null, count n=0 vacuous); spawn P at the first throw point
@@ -124,7 +124,7 @@ expect \[zpth\] count s02b n=0
 expect \[zpth\] count p02 n=0
 look 995.5 snowball and pearl: slow in the edge cell (z about 1000.7), gone about 3 ticks after stopping where they stopped; P ends at the pearl's stop point (x, z of the pearl's gone line); 994.5 and 996.2 break inside the cube as SQ-PTH-11
 # breakStallTicks 0: the 995.5 snowball stops in the edge web and hangs (no gone line in 100 ticks, still counted)
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough breakStallTicks 0
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough breakStallTicks 0
 > cdevreload elements
 sleep 3
 > item replace entity P weapon.mainhand with minecraft:snowball
@@ -138,7 +138,7 @@ reject \[zpth\] w s02d t=\d+ gone
 expect \[zpth\] count s02d n=1
 look s02d: the snowball stops in the edge cell (z 1000 to 1001) and stays there (mot under 0.05) to the end of the watch
 > kill @e[type=minecraft:snowball,tag=s02d]
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough breakStallTicks 3
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough breakStallTicks 3
 > cdevreload elements
 sleep 3
 > tp P 1000.5 -60 990.5
@@ -292,7 +292,7 @@ restart
 bootexpect Done \(
 > forceload add 992 976 1231 1215
 sleep 3
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml debug.passthrough timing true
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml debug.passthrough timing true
 > cdevreload elements
 > fill 1039 -60 1149 1047 -60 1157 minecraft:oak_fence
 > fill 1040 -60 1150 1046 -60 1156 minecraft:air
@@ -320,7 +320,7 @@ count \[passthrough-timing\] side=server .*counts=\d\b >= 3
 sleep 25
 > zpth mod c05
 look timing lines: counts= high in the first window after the setup, then near 0 for the 60 s; after the harvest (row z 1153: ages reset) and the replant row (z 1155 age 0) counts stays near 0; cows on age-0 cells mod none (Create harvester pass not run)
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml debug.passthrough timing false
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml debug.passthrough timing false
 > cdevreload elements
 
 ## SQ-PS15B-06 | 5x5 field: edge cell (3 of 4) dense; break its inner neighbour: 2 of 4 at once (0.75); plant it again: dense again with the seedling
@@ -447,18 +447,18 @@ look z08c y about -59 (hangs); bot crossings end reached (or note); left/right m
 @pass log line "pass-through tables moved to the 2026-11-15 model"; toml has SIDES / FACES, denseFrom 3, surroundedAt 6, `[surface.passthrough.layers]`, no leaf_pile; second boot: no line
 @fails `PassConfigMigration`
 @from batches/r1116/ps15b_a.qb
-# rewrite 2026-12-12 (r1212 batch faults): the [surface.passthrough] tables moved to creativeelements-common.toml in the
+# rewrite 2026-12-12 (r1212 batch faults): the [surface.passthrough] tables moved to creativeatmosphere-common.toml in the
 # 2026-12-06 split; the shape check reads that file (the row stays superseded: the migration was dropped)
 bootexpect pass-through tables moved to the 2026-11-15 model
-shell grep -c 'neighbours = "SIDES"' config/creativeelements-common.toml; grep -c 'neighbours = "FACES"' config/creativeelements-common.toml; grep -c 'neighbours = "RING"\|neighbours = "CUBE"' config/creativeelements-common.toml; grep -c 'denseFrom = 3' config/creativeelements-common.toml; grep -c 'surroundedAt = 6' config/creativeelements-common.toml; grep -c 'passthrough.layers\]' config/creativeelements-common.toml; grep -c 'passthrough.leaf_pile\]' config/creativeelements-common.toml; true
+shell grep -c 'neighbours = "SIDES"' config/creativeatmosphere-common.toml; grep -c 'neighbours = "FACES"' config/creativeatmosphere-common.toml; grep -c 'neighbours = "RING"\|neighbours = "CUBE"' config/creativeatmosphere-common.toml; grep -c 'denseFrom = 3' config/creativeatmosphere-common.toml; grep -c 'surroundedAt = 6' config/creativeatmosphere-common.toml; grep -c 'passthrough.layers\]' config/creativeatmosphere-common.toml; grep -c 'passthrough.leaf_pile\]' config/creativeatmosphere-common.toml; true
 look shell: SIDES >= 1, FACES >= 1, RING/CUBE 0, denseFrom 3 in every table, surroundedAt 6 in every table, layers 1, leaf_pile 0 (second boot: SQ-PS15B-09b)
 
 ## SQ-PS15B-10 | layer tier (G7.4): leaf pile to 0.6 at 8; bamboo leaves and full bamboo leaves on one 8-layer scale to 0.6 at 8; sand, ashes, fodder, sawdust never; a lone 8-layer snow stays a layer (snow walk speeds: BR-99)
 @family server/entities/pack
 @group A
-@commands Layered blocks with a zombie (speed 0) in each height (setblock with `layers=`): IW oak leaf pile 1 to 8, Twigs bamboo leaves 1 to 4, `creativecompat:bamboo_leaves_full` 5 to 8, IW sand layer, Supplementaries ash and fodder 1 to 8, IE sawdust 1 to 9; then a random-tick burst on a lone 8-layer snow
+@commands Layered blocks with a zombie (speed 0) in each height (setblock with `layers=`): IW oak leaf pile 1 to 8, Twigs bamboo leaves 1 to 4, `creativeatmosphere:bamboo_leaves_full` 5 to 8, IW sand layer, Supplementaries ash and fodder 1 to 8, IE sawdust 1 to 9; then a random-tick burst on a lone 8-layer snow
 @pass leaf pile none at 1, -0.057 ... -0.4 at 8; bamboo (Twigs 1 to 4, then full 5 to 8) as the leaf pile: none at 1, -0.057, -0.114, -0.171, then -0.229, -0.286, -0.343, -0.4 (one rising scale, no step back at 5); sand, ash, fodder, sawdust: none at every height (not walk-through); the 8-layer snow stays a layer (R5); no Frostbitten in the area
-@fails `PassRule.layerWalk` (H = max for leaf layers), tags `creativecompat:passthrough_layers` / `_open` (passthrough_tags.js); a zombie read "none found" or out of its cell: a mob wandered in and pushed it (check the reject line)
+@fails `PassRule.layerWalk` (H = max for leaf layers), tags `creativeatmosphere:passthrough_layers` / `_open` (passthrough_tags.js); a zombie read "none found" or out of its cell: a mob wandered in and pushed it (check the reject line)
 @reviewed 2026-12-14
 # rewrite 2026-12-14 (r1213b6 batch fault): snow layers left the 3.10 layer tier for the deep snow pile model
 # (plan_cold_sweat.md 6.1: 1 - 0.75 x depth / 16, depth = layers / 2; r1213b6 read -0.047 at 3 and -0.094 at 4),
@@ -690,7 +690,7 @@ reject \[cdevtest\] .*done=0
 @pass bare feet: y -60, only the pass-through modifier (a1386f64-...) at -0.343 (5 layers, 2026-11-30 respread), no BlockRunner modifier (blockrunner.md tier table, snow row: wading is the layer tier); leather boots: y -59.375 (5 of 8 layers), only BlockRunner's snow modifier (0.75), no pass-through modifier; sneaking in boots: y -60 and the pass-through modifier back; the 8th layer placed by hand gives snow[layers=8], not a snow block (snow_real_magic.md R5, snowFullBecomesBlock = false since 2026-11-25); sand 3 to 5: only BlockRunner (dust 0.85), no pass-through modifier
 @fails `SnowLayers.collision` (standsOn, isAbove, isDescending), `PassThrough.evaluate` / `touchesOutline` for a sunk player in boots, `SnowLayerPassMixin` getStateForPlacement, blocktags.js `runner.snow` with `b.snow`
 @reviewed 2026-11-30
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassThrough.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassTier.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassRule.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassResult.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassState.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassHolder.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassValues.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassCounts.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassCountData.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassChunkHolder.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassTierSlot.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassGrowth.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/InsideBlocksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockStatePassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LevelChunkPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SurfaceLayers.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SurfaceSpeeds.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SurfaceTier.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/LayerMotion.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerReplaceMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowMobMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockRunnerBlockStateMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockRunnerSpeedConfigMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwLayerCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwLayerRulesMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Passthrough,Tier,snowLightVolume,snowMaxSlow,minLayers,snowWalkThrough,snowFullBecomesBlock,Surface,speed kubejs/data/creativeelements/kubejs/tags/passthrough_tags.js#layers,snow_layer_light kubejs/data/creativecompat/kubejs/tags/blocktags.js#runner.snow,runner.dust,sand_layer,surface_layers,snow:,dust:
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassThrough.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassTier.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassRule.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassResult.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassState.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassHolder.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassValues.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassCounts.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassCountData.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassChunkHolder.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassTierSlot.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassGrowth.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/InsideBlocksMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockStatePassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LevelChunkPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowLayers.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SurfaceLayers.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SurfaceSpeeds.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SurfaceTier.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/LayerMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowLayerPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowLayerReplaceMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowMobMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockRunnerBlockStateMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockRunnerSpeedConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwLayerCollisionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwLayerRulesMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Passthrough,Tier,snowLightVolume,snowMaxSlow,minLayers,snowWalkThrough,snowFullBecomesBlock,Surface,speed kubejs/data/creativeatmosphere/kubejs/tags/passthrough_tags.js#layers,snow_layer_light kubejs/data/creativecompat/kubejs/tags/blocktags.js#runner.snow,runner.dust,sand_layer,surface_layers,snow:,dust:
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # written 2026-11-17 for G7.4 (replaces the r1116 version: snow layers now have an on-top speed in leather boots)
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1116 ps15b_a P2-setup
@@ -748,23 +748,23 @@ look attrs: bare feet only a1386f64 at -0.343 (no 23237052 Block speed boost) an
 ## SQ-PS15B-12
 @family server/entities/pack
 @group A
-@commands Reload test per switch in `creativeelements-common.toml` (needs `/cdevreload elements`): save each with `sed -i` (rename, missed by the watcher), then run the command: `[debug.passthrough] timing` true / false, cobweb `denseWalk` 0.2, `breakStallTicks` 0, cobweb `surroundedAt` 3, layers `snowMaxSlow` 0.3, layers `minLayers` 4; also one save written in place (single write) without the command
+@commands Reload test per switch in `creativeatmosphere-common.toml` (needs `/cdevreload elements`): save each with `sed -i` (rename, missed by the watcher), then run the command: `[debug.passthrough] timing` true / false, cobweb `denseWalk` 0.2, `breakStallTicks` 0, cobweb `surroundedAt` 3, layers `snowMaxSlow` 0.3, layers `minLayers` 4; also one save written in place (single write) without the command
 @pass each value applies after the command (timing lines start / stop, speeds change, the client gets the re-sent table: no rubber band); the in-place save applies within a few seconds without the command
-@fails `ElementsConfigReload.reload` (`/cdevreload elements`, `ElementsReloadCommand`), `PassValues.onConfig` re-send; night-config watcher (ENTRY_MODIFY, count 1 only)
+@fails `AtmosphereConfigReload.reload` (`/cdevreload elements`, `ElementsReloadCommand`), `PassValues.onConfig` re-send; night-config watcher (ENTRY_MODIFY, count 1 only)
 @reviewed 2026-12-12
-@jars creativeelements creativedevtools
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfigReload.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassValues.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassSync.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassTiming.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassThrough.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassRule.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/ElementsReloadCommand.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java#Passthrough,Tier,timing,Debug,denseWalk,breakStallTicks,surroundedAt,snowMaxSlow,minLayers
-@owns development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java
+@jars creativeatmosphere creativedevtools
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfigReload.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassValues.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassSync.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassTiming.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassThrough.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassRule.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowLayers.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/ElementsReloadCommand.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java#Passthrough,Tier,timing,Debug,denseWalk,breakStallTicks,surroundedAt,snowMaxSlow,minLayers
+@owns development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java
 # With the Creative Common build of 2026-11-17 (G11 own config watcher) each save here is also reloaded by Common about
-# 1 s later (one `[creativecommon] creativeelements-common.toml reloaded` line per save), so the in-place step at the end
+# 1 s later (one `[creativecommon] creativeatmosphere-common.toml reloaded` line per save), so the in-place step at the end
 # passes on Common alone; the save-without-command checks live in SQ-PS15B-26.
-# rewrite 2026-12-12 (r1212 batch faults): every key here moved to creativeelements-common.toml in the 2026-12-06 split
+# rewrite 2026-12-12 (r1212 batch faults): every key here moved to creativeatmosphere-common.toml in the 2026-12-06 split
 # (agent_notes/creative-elements-split.md), so the saves, the reload and the count name that file and /cdevreload elements.
 # every switch is saved by a whole-file rewrite (qrun.py toml), which the watcher misses, then /cdevreload elements;
 # the server copy is restored at the end. Cross web at 1000 -60 1200 (3 faces: dense), zombie z12x in it
 # BF-FIX judge-3 r1124fx: the section's server is peaceful (prep_srv default), which discards the summoned zombies (probe: none found); difficulty normal for the row (gotchas: Difficulty, spawning and mobs; PTH.qb preps it)
 > difficulty normal
-shell cp config/creativeelements-common.toml .ps15b12_elements.toml
+shell cp config/creativeatmosphere-common.toml .ps15b12_elements.toml
 > forceload add 990 1190 1110 1210
 > setblock 1000 -60 1200 minecraft:cobweb
 > setblock 999 -60 1200 minecraft:cobweb
@@ -774,51 +774,51 @@ shell cp config/creativeelements-common.toml .ps15b12_elements.toml
 > cdevtest tickwarp 20
 waitlog verb=tickwarp end=done ticks=20 60
 > zpth mod z12x
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml debug.passthrough timing true
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml debug.passthrough timing true
 > cdevreload elements
 waitlog \[passthrough-timing\] side=server 60
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.cobweb denseWalk 0.2
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.cobweb denseWalk 0.2
 > cdevreload elements
 > cdevtest tickwarp 21
 waitlog verb=tickwarp end=done ticks=21 60
 > zpth mod z12x
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.cobweb surroundedAt 3
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.cobweb surroundedAt 3
 > cdevreload elements
 > summon minecraft:zombie 1000.5 -59.6 1200.5 {Tags:["z12s","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
 > zpth watch z12s 40 10
 > cdevtest tickwarp 42
 waitlog verb=tickwarp end=done ticks=42 60
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough breakStallTicks 0
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough breakStallTicks 0
 > cdevreload elements
 > pbot spawn P12 1100.5 -59 1200.5 minecraft:overworld creative
 > setblock 1100 -60 1200 minecraft:snow[layers=3]
 > zpth attrs P12
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers snowMaxSlow 0.3
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers snowMaxSlow 0.3
 > cdevreload elements
 > cdevtest tickwarp 22
 waitlog verb=tickwarp end=done ticks=22 60
 > zpth attrs P12
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers minLayers 4
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers minLayers 4
 > cdevreload elements
 > cdevtest tickwarp 23
 waitlog verb=tickwarp end=done ticks=23 60
 > zpth attrs P12
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml debug.passthrough timing false
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml debug.passthrough timing false
 > cdevreload elements
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done ticks=400 120
 # in-place save (one write, no rename), no command: the watcher should pick it up
-shell python3 -c "p='config/creativeelements-common.toml';s=open(p).read().replace('timing = false','timing = true',1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
+shell python3 -c "p='config/creativeatmosphere-common.toml';s=open(p).read().replace('timing = false','timing = true',1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
 sleep 8
 > cdevtest tickwarp 401
 waitlog verb=tickwarp end=done ticks=401 120
-shell cp .ps15b12_elements.toml config/creativeelements-common.toml
+shell cp .ps15b12_elements.toml config/creativeatmosphere-common.toml
 > cdevreload elements
 > pbot remove P12
 > kill @e[tag=z12x]
 > kill @e[tag=z12s]
 > forceload remove 990 1190 1110 1210
-count \[creativeelements\] creativeelements-common.toml reloaded >= 8
+count \[creativeatmosphere\] creativeatmosphere-common.toml reloaded >= 8
 reject reload failed|value\(s\) corrected
 reject verb=pbot\.\S+ .*error=
 reject \[cdevtest\] .*done=0
@@ -907,7 +907,7 @@ do {"macro": "clean_shot_end"}
 @@date 2026-11-17
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115b.md feature_writeup/plans_archive/plan_passthrough.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface kubejs/data/creativeelements/kubejs/tags/passthrough_tags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/resources/kubejs_startup development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PassBenchCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java tools/perf/passthrough_timing.py development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/ArrowPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BambooLeafDropMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockRunnerBlockStateMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockRunnerFovMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockRunnerSpeedConfigMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BlockStatePassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BoatIceFrictionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/BotaniaChakramPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/CameraSinkMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/CopycatMaterialOrderMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/EntityPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/EntitySinkRenderMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/FireworkPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/FramedDoubleCamoOrderMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IeSawdustCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IeSawdustFallMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/InsideBlocksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwLayerCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwLayerRulesMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwLeafPileReplaceMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwSandLayerFallMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LayerJumpMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LeafPilePathMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LevelChunkPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/LivingClimbMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/MakeStuckInBlockMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/McaLeafPilePathMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/PassFovMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/ProjectilePassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/QuarkPickarangPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/QuarkTorchArrowPickupMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerFallMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerPassMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerReplaceMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowMobMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowPathMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmSnowCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SuppAshCollisionMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SuppAshRulesMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SuppFodderFallMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/TwigsBambooLeavesMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfigReload.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat tools/perf/suite development/creativeDevtools/src/main/resources/META-INF/mods.toml
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface kubejs/data/creativeatmosphere/kubejs/tags/passthrough_tags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/resources/kubejs_startup development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PassBenchCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java tools/perf/passthrough_timing.py development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/ArrowPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BambooLeafDropMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockRunnerBlockStateMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockRunnerFovMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockRunnerSpeedConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BlockStatePassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BoatIceFrictionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BotaniaChakramPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CameraSinkMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CopycatMaterialOrderMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/EntityPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/EntitySinkRenderMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/FireworkPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/FramedDoubleCamoOrderMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IeSawdustCollisionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IeSawdustFallMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/InsideBlocksMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwLayerCollisionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwLayerRulesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwLeafPileReplaceMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwSandLayerFallMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LayerJumpMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LeafPilePathMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LevelChunkPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LivingClimbMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/MakeStuckInBlockMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/McaLeafPilePathMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/PassFovMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/ProjectilePassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/QuarkPickarangPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/QuarkTorchArrowPickupMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowLayerFallMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowLayerPassMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowLayerReplaceMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowMobMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowPathMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmSnowCollisionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SuppAshCollisionMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SuppAshRulesMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SuppFodderFallMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/TwigsBambooLeavesMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfigReload.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat tools/perf/suite development/creativeDevtools/src/main/resources/META-INF/mods.toml
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/resources/META-INF/mods.toml
 @@text
 @@text Lane L2 of plan_exec_1117.md: Creative Compat and Creative Devtools build/libs, not installed. Headless:
@@ -958,7 +958,7 @@ sleep 4
 expect ps15b13 snow 2\+3 = 5
 expect ps15b13 snow 7\+3 = 8 \+ 2
 expect ps15b13 salt 7\+2 = block
-expect verb=state pos=1309,-60,1300 state="?creativecompat:bamboo_leaves_full\[.*layers=6
+expect verb=state pos=1309,-60,1300 state="?creativeatmosphere:bamboo_leaves_full\[.*layers=6
 expect ps15b13 sawdust landed
 expect ps15b13 water drop 3 snowballs
 > fill 1299 -61 1299 1316 -55 1301 minecraft:air
@@ -972,11 +972,11 @@ expect ps15b13 water drop 3 snowballs
 @modset nosrm
 @client false
 @reviewed 2026-12-12
-@jars creativeelements creativedevtools
-# rewrite 2026-12-12 (r1212 batch faults): [surface.passthrough.layers] moved to creativeelements-common.toml in the
+@jars creativeatmosphere creativedevtools
+# rewrite 2026-12-12 (r1212 batch faults): [surface.passthrough.layers] moved to creativeatmosphere-common.toml in the
 # 2026-12-06 split (agent_notes/creative-elements-split.md): toml and reload name that file
 > forceload add 1340 1290 1370 1310
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers layersFall false
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers layersFall false
 > cdevreload elements
 sleep 3
 > setblock 1350 -57 1300 minecraft:stone
@@ -987,7 +987,7 @@ sleep 3
 sleep 4
 > execute if block 1350 -60 1300 minecraft:air if block 1350 -56 1300 minecraft:air run say PS14 off_snow_gone
 > execute if block 1354 -56 1300 supplementaries:fodder run say PS14 off_fodder_floats
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers layersFall true
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers layersFall true
 > cdevreload elements
 sleep 3
 > setblock 1360 -57 1300 minecraft:stone
@@ -1013,10 +1013,10 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @fails `TwigsBambooLeavesMixin` canBeReplaced / getStateForPlacement, `FullBambooLeavesBlock.getDrops`, `BambooLeafDropMixin` (isRandomlyTicking needs the chunk loaded after the change: forceload the area after the reload), `BambooLeafDrops.land`
 @client false
 @reviewed 2026-12-12
-@jars creativeelements creativedevtools
-# rewrite 2026-12-12 (r1212 batch faults): bambooLeafChance is a key of [surface.passthrough.layers] (ElementsConfig Tier,
+@jars creativeatmosphere creativedevtools
+# rewrite 2026-12-12 (r1212 batch faults): bambooLeafChance is a key of [surface.passthrough.layers] (AtmosphereConfig Tier,
 # layered tier; it was there in CompatConfig too, the old [surface.passthrough] line added a stray key) and moved to
-# creativeelements-common.toml in the 2026-12-06 split: toml and reload name that file and section
+# creativeatmosphere-common.toml in the 2026-12-06 split: toml and reload name that file and section
 > forceload add 1380 1290 1410 1310
 > execute unless entity bl15 run pbot spawn bl15 1385.5 -60 1303.5 minecraft:overworld survival
 sleep 3
@@ -1026,11 +1026,11 @@ repeat 4
 > pbot use bl15 1385 -60 1300 up
 sleep 1
 end
-> execute if block 1385 -60 1300 creativecompat:bamboo_leaves_full[layers=8] run say BL15 full
+> execute if block 1385 -60 1300 creativeatmosphere:bamboo_leaves_full[layers=8] run say BL15 full
 > cdevtest break 1385 -60 1300
 expect \] BL15 full\s*$
 expect verb=break drops=twigs:bamboo_leaves:8\b
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers bambooLeafChance 1.0
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers bambooLeafChance 1.0
 > cdevreload elements
 sleep 3
 > fill 1394 -60 1294 1406 -50 1306 minecraft:air
@@ -1044,7 +1044,7 @@ sleep 10
 > execute if block 1399 -60 1300 twigs:bamboo_leaves[layers=4] if block 1401 -60 1300 minecraft:glass run say BL15 capped
 expect verb=count block=twigs:bamboo_leaves n=3\b
 expect \] BL15 capped\s*$
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers bambooLeafChance 0.0005
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers bambooLeafChance 0.0005
 > cdevreload elements
 > fill 1394 -60 1294 1406 -50 1306 minecraft:air
 > pbot remove bl15
@@ -1058,8 +1058,8 @@ reject (\[cdevtest\] .*error=|Unknown (item|block|block type|entity)|Incorrect a
 @fails `LayerJumpMixin` (getJumpPower), `PassResult.addLayer`, `PassThrough.apply` capFall; exempt mobs and players in leather boots on top have no cell
 @client false
 @reviewed 2026-12-12
-@jars creativeelements creativedevtools
-# rewrite 2026-12-12 (r1212 batch faults): [surface.passthrough.layers] moved to creativeelements-common.toml in the
+@jars creativeatmosphere creativedevtools
+# rewrite 2026-12-12 (r1212 batch faults): [surface.passthrough.layers] moved to creativeatmosphere-common.toml in the
 # 2026-12-06 split (agent_notes/creative-elements-split.md): toml and reload name that file
 > gamerule doMobSpawning false
 > forceload add 1420 1392 1470 1408
@@ -1111,7 +1111,7 @@ sleep 5
 > zpth watch jf16 80 1
 > tp jf16 1449.5 -57 1400.5
 sleep 5
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers snowJumpLayers 8
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers snowJumpLayers 8
 > cdevreload elements
 sleep 3
 > tp jf16 1443.5 -60 1400.5
@@ -1122,7 +1122,7 @@ sleep 2
 sleep 0.2
 > zpth input jf16 none
 sleep 2
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers snowJumpLayers 6
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers snowJumpLayers 6
 > cdevreload elements
 shell awk '$(NF-1)=="JF16"{k=$NF; q=99} /w jf16 t=/{match($0,/pos=[^ ]+ [^ ]+/); split(substr($0,RSTART,RLENGTH),p," "); y=p[2]+60; if(!(k in m)||y>m[k])m[k]=y; if(q<top[k]&&q>0.05&&q-y>f[k])f[k]=q-y; q=y} BEGIN{top["fsnow"]=0.87;top["fleaf"]=0.99} END{for(k in m)print k,"highest",m[k],"fastest fall inside",f[k]; ok=m["plain"]>1.1&&m["plain"]<1.35&&m["snow5"]>1.1&&m["snow5"]<1.35&&m["snow6"]>0.5&&m["snow6"]<0.8&&m["leaf5"]>0.95&&m["leaf5"]<1.15&&m["snow7off"]>1.1&&m["snow7off"]<1.35&&f["fsnow"]>0&&f["fsnow"]<=0.13&&f["fleaf"]>0&&f["fleaf"]<=0.26; exit !ok}' logs/latest.log
 > fill 1420 -60 1399 1452 -60 1401 minecraft:air
@@ -1133,7 +1133,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @group A
 @commands Bot P walks back and forth (pbot moveto) for 30 s in an 8-layer oak leaf pile with no armor, 2 armor pieces, 4 pieces; then walks, then sprints, 30 s each in a 6-layer and a 7-layer pile (no armor); then sneaks in the 8-layer pile; then a 5-layer pile sprinting; then creative; a fox, a rabbit and a cat in an 8-layer pile
 @pass pile 8, no armor, walking: about 0.25 pricks per second (half a heart, death message of the berry bush kind); 2 pieces about half that; 4 pieces none; piles 6 and 7: walking none, sprinting about 0.25 per second; sneaking in pile 8 none; pile 5 none; creative none; the fox, rabbit and cat take no damage and are not slowed (`passthrough_exempt/layers`)
-@fails `LeafThorns.onPlayerTick` (tick-to-tick speed over the pile's own walk factor), `LayerMotion.thornPrick` / `thornNeed` (`thornMinSpeed` 1.0 full, `thornPartialMinSpeed` 1.3 partial, the sprint flag), `LayerMotion.thornChance`, entity tag `creativecompat:passthrough_exempt/layers`
+@fails `LeafThorns.onPlayerTick` (tick-to-tick speed over the pile's own walk factor), `LayerMotion.thornPrick` / `thornNeed` (`thornMinSpeed` 1.0 full, `thornPartialMinSpeed` 1.3 partial, the sprint flag), `LayerMotion.thornChance`, entity tag `creativeatmosphere:passthrough_exempt/layers`
 @superseded runnable row SQ-PS15B-17 in batches/r1203/w1_gameplay.qb (2026-12-03)
 
 ## SQ-PS15B-18 | Zombies walk through a leaf pile of 5 and stop before one of 6
@@ -1198,7 +1198,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 sleep 8
 > cdevtest count 1507 -60 1445 1526 -60 1454 minecraft:snow
 > cdevtest count 1507 -59 1445 1526 -53 1454 minecraft:snow
-> execute unless entity @e[type=creativecompat:falling_layer,x=1500,y=-62,z=1440,dx=35,dy=15,dz=20] run say FL19 none_left
+> execute unless entity @e[type=creativeatmosphere:falling_layer,x=1500,y=-62,z=1440,dx=35,dy=15,dz=20] run say FL19 none_left
 count verb=count block=minecraft:snow n=200\b >= 2
 expect verb=count block=minecraft:snow n=0\b
 expect \] FL19 none_left\s*$
@@ -1209,9 +1209,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-PS15B-20 | Devtools boots without Compat (second boot of SQ-TX-18)
 @group A
 @reviewed 2026-12-12
-@commands A boot with Creative Compat and every jar that requires it removed, Creative Elements included (`@modset cc_only alone`: Common, Devtools, perfBot and KubeJS libraries only): `cdevreload compat`, `cdevreload elements`, `cdevbench passthrough`, `dumpsurface`, `cdevtest help`
-@pass the server starts; no ERROR or NoClassDefFoundError naming `creativecompat` or `creativeelements`; the Compat command and the three Elements commands are `Unknown or incomplete command`; `cdevtest help` works
-@fails Devtools mods.toml `creativecompat` / `creativeelements mandatory=false`, the `ModList.isLoaded("creativecompat")` guards in CreativeDevtools and WthitIconDump, the `ModList.isLoaded("creativeelements")` guards in CreativeDevtools (PassBenchCommand, ElementsReloadCommand) and SurfaceAudit
+@commands A boot with Creative Compat and every jar that requires it removed, Creative Atmosphere included (`@modset cc_only alone`: Common, Devtools, perfBot and KubeJS libraries only): `cdevreload compat`, `cdevreload elements`, `cdevbench passthrough`, `dumpsurface`, `cdevtest help`
+@pass the server starts; no ERROR or NoClassDefFoundError naming `creativecompat` or `creativeatmosphere`; the Compat command and the three Elements commands are `Unknown or incomplete command`; `cdevtest help` works
+@fails Devtools mods.toml `creativecompat` / `creativeatmosphere mandatory=false`, the `ModList.isLoaded("creativecompat")` guards in CreativeDevtools and WthitIconDump, the `ModList.isLoaded("creativeatmosphere")` guards in CreativeDevtools (PassBenchCommand, ElementsReloadCommand) and SurfaceAudit
 @modset cc_only alone
 @code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/resources/META-INF/mods.toml development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/CompatReloadCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/CompatReloadClient.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/ElementsReloadCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat/ElementsReloadClient.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PassBenchCommand.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/SurfaceAudit.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/WthitIconDump.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/TestCommand.java
 @owns development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/resources/META-INF/mods.toml
@@ -1220,12 +1220,12 @@ bootexpect Done \(
 bootreject (NoClassDefFoundError|ClassNotFoundException).*creativecompat
 bootreject (ERROR|FATAL).*creativecompat
 # rewrite 2026-12-12 (r1212 batch faults): since the 2026-12-06 split `cdevbench passthrough`, `dumpsurface` and the new
-# `cdevreload elements` are guarded by creativeelements (CreativeDevtools, SurfaceAudit), which requires Compat and is
+# `cdevreload elements` are guarded by creativeatmosphere (CreativeDevtools, SurfaceAudit), which requires Compat and is
 # absent from this set too: check that guard as well
-bootreject (NoClassDefFoundError|ClassNotFoundException).*creativeelements
-bootreject (ERROR|FATAL).*creativeelements
+bootreject (NoClassDefFoundError|ClassNotFoundException).*creativeatmosphere
+bootreject (ERROR|FATAL).*creativeatmosphere
 shell test "$(ls mods | grep -ci '^creativecompat')" = 0
-shell test "$(ls mods | grep -ci '^creativeelements')" = 0
+shell test "$(ls mods | grep -ci '^creativeatmosphere')" = 0
 > cdevreload compat
 > cdevreload elements
 > cdevbench passthrough
@@ -1258,9 +1258,9 @@ look tick_field and tick_web_cube medians under 1000; the two _recount rows pres
 
 ## SQ-PS15B-22 | cdevreload compat picks up the new layer keys
 @group A
-@commands Rename-save `[surface.passthrough.layers] snowJumpLayers 8`, `thornChance 0`, `layersFall false` in `creativeelements-common.toml` (moved there from Compat's toml in the 2026-12-06 split), then `/cdevreload compat` (reloads Compat's and Elements' files) or `/cdevreload elements`; restore
+@commands Rename-save `[surface.passthrough.layers] snowJumpLayers 8`, `thornChance 0`, `layersFall false` in `creativeatmosphere-common.toml` (moved there from Compat's toml in the 2026-12-06 split), then `/cdevreload compat` (reloads Compat's and Elements' files) or `/cdevreload elements`; restore
 @pass each applies after the command (jump in snow 7 normal; no pricks; a snow layer over a removed stone breaks as vanilla); the client gets the re-sent table (sync format 4)
-@fails `ElementsConfigReload.reload` (called by both commands), `PassValues.FORMAT` 4, `LayerMotion` read from the config
+@fails `AtmosphereConfigReload.reload` (called by both commands), `PassValues.FORMAT` 4, `LayerMotion` read from the config
 @reviewed 2026-12-12
 @superseded covered by SQ-PS15B-14 (layersFall) and SQ-PS15B-16 (snowJumpLayers), both by live reload
 
@@ -1279,20 +1279,20 @@ look tick_field and tick_web_cube medians under 1000; the two _recount rows pres
 @@date 2026-11-17
 @@jars creativecompat
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md feature_writeup/plans_archive/plan_passthrough.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface kubejs/data/creativeelements/kubejs/tags/passthrough_tags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#snow,horn
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface kubejs/data/creativeatmosphere/kubejs/tags/passthrough_tags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#snow,horn
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
 @@text Lane P of plan_post_scratch_1115.md G11: Creative Compat build/libs, not installed. Headless: `tools/test_passthrough.sh`
 @@text ALL 306 OK. Group A superflat: ground top -61, stand at -60. Defaults under test: `[surface.passthrough.layers]`
 @@text snowLightVolume 0.3, snowMobClimb true, snowSunkPathing true, thornPartialMinSpeed 1.3; entity tag
-@@text `creativecompat:snow_layer_light` (fox, rabbit, endermite, silverfish, bat, bee, allay, frog cats, ocelots, spiders, cave spiders, every bird: chicken, parrot, Alex's Mobs eagle, blue jay, crow, hummingbird, potoo, roadrunner, seagull, soul vulture, sunbird, toucan, ducks and geese; small modded mobs: Alex's slug, capuchin, cockroach, mosquito, fly, jerboa, ant, mudskipper, platypus, raccoon, rain frog, rattlesnake, skunk, sugar glider, tarantula hawk, terrapin, Tasmanian devil, Quark crab and stoneling, gingerbread man; owner 2026-11-17). SQ-PS15B-17 was rewritten for the thorn rule.
+@@text `creativeatmosphere:snow_layer_light` (fox, rabbit, endermite, silverfish, bat, bee, allay, frog cats, ocelots, spiders, cave spiders, every bird: chicken, parrot, Alex's Mobs eagle, blue jay, crow, hummingbird, potoo, roadrunner, seagull, soul vulture, sunbird, toucan, ducks and geese; small modded mobs: Alex's slug, capuchin, cockroach, mosquito, fly, jerboa, ant, mudskipper, platypus, raccoon, rain frog, rattlesnake, skunk, sugar glider, tarantula hawk, terrapin, Tasmanian devil, Quark crab and stoneling, gingerbread man; owner 2026-11-17). SQ-PS15B-17 was rewritten for the thorn rule.
 @@table
 ## SQ-PS15B-23 | light mobs stand on snow layers 5, heavy mobs sink: rabbit, fox, chicken, cat, baby cow on top; cow, zombie, wolf, Alex's Mobs tiger in
 @group A
 @reviewed 2026-12-14
 @commands A walled row of ten 2 x 3 cells of snow layers 5 (x 1100 to 1131, z 1160 to 1162, ceiling at y -55, one mob per cell, the tiger two cells from the wolf), one each of rabbit, fox, chicken, cat (Cozy's Improved Cats converts it to `cozys-improved-cats:improved_cat`), baby cow (`{Age:-24000}`), cow, zombie (leather helmet: no Frostbitten conversion, head slot does not hold it up), wolf, `alexsmobs:tiger`, a zombie in leather boots, all `{PersistenceRequired:1b}`; reads at 10 s and 30 s with movement speed base 0 and Jump Boost -9 (they cannot walk or jump, only fall); after 10 s read each mob's Y with `/cdevtest entities`
 @pass rabbit, fox, chicken, cat, baby cow, wolf (cold-adapted): Y -59.375 (on top of 5 layers); cow, zombie, tiger: Y -59.75 (held at stand height 2 layers, plan_cold_sweat.md 6.1); a zombie in leather boots stands on top
-@fails `PassThrough` light-mob collision (`creativecompat:passthrough_exempt/layers` and the layer collision for living entities, plan_passthrough.md); a mob not found: it was discarded (the row restarts with spawn-animals=true) or walked more than 1 block from its spawn x
+@fails `PassThrough` light-mob collision (`creativeatmosphere:passthrough_exempt/layers` and the layer collision for living entities, plan_passthrough.md); a mob not found: it was discarded (the row restarts with spawn-animals=true) or walked more than 1 block from its spawn x
 # r1126q (2026-11-26): prep servers run spawn-animals=false and discard every Animal (gotchas, Difficulty, spawning and mobs), so the row restarts once with spawn-animals=true and spawn-npcs=true and puts them back at the end; night + difficulty normal so the zombies live
 edit sed -i -e 's/^spawn-animals=.*/spawn-animals=true/' -e 's/^spawn-npcs=.*/spawn-npcs=true/' server.properties
 restart
@@ -1330,7 +1330,7 @@ sleep 3
 # was missing in both runs.
 # BF-FIX r1212w2 2026-12-12: stale values since the Snow S3 deep-pile rules (plan_cold_sweat.md 6.1: 4-5 layers = stand height 2 layers = y -59.75, not the ground -60; wolves are in #minecraft:freeze_immune_entity_types, snow_tags.js, so they stand on top at -59.375).
 # BF-FIX r1130pubr3 2026-11-30: Cozy's Improved Cats turns every summoned cat into cozys-improved-cats:improved_cat
-# (read that type; it sank to -59.58 until Compat added it to #creativecompat:snow_layer_light, owner ruling: cats are
+# (read that type; it sank to -59.58 until Compat added it to #creativeatmosphere:snow_layer_light, owner ruling: cats are
 # light); the tiger hit the wolf over the wall (alexsmobs:tiger -> minecraft:wolf damage line): the tiger gets its own
 # cell at x 1130-1131 with an empty cell 1127-1128 between, the booted zombie moves to 1124-1125; the read waits 10 s
 # (the adult cow and zombie were still sinking at the 5 s read)
@@ -1430,22 +1430,22 @@ restart
 @@table
 ## SQ-PS15B-26 | in-place and rename saves of an own toml apply about 1 s later without a command, one reload each
 @group A
-@commands Boot line `config watcher on`; Elements `[debug.passthrough] timing` (`creativeelements-common.toml`; Compat's until the 2026-12-06 split) true by an in-place save (truncate + write, count 2: Forge missed it), then false by `sed -i` (rename); one appended blank line to Common's toml (a single write: Forge's own watcher would also have fired)
+@commands Boot line `config watcher on`; Elements `[debug.passthrough] timing` (`creativeatmosphere-common.toml`; Compat's until the 2026-12-06 split) true by an in-place save (truncate + write, count 2: Forge missed it), then false by `sed -i` (rename); one appended blank line to Common's toml (a single write: Forge's own watcher would also have fired)
 @pass boot: `[creativecommon] config watcher on: N own config file(s)`; each save gives exactly one `[creativecommon] <file> reloaded` line within 3 s; `[passthrough-timing]` lines start after the first save and stop after the second; one line (not two) for Common's append
 @fails `OwnConfigWatcher.start` (FileWatcher.removeWatch, register MODIFY + CREATE), `OwnConfigLogic.Debounce`, `ConfigReload.reload` dispatch to the owning mod
 @reviewed 2026-12-12
-@jars creativecommon creativeelements
-# rewrite 2026-12-12 (r1212 batch faults): [debug.passthrough] moved to creativeelements-common.toml in the 2026-12-06
+@jars creativecommon creativeatmosphere
+# rewrite 2026-12-12 (r1212 batch faults): [debug.passthrough] moved to creativeatmosphere-common.toml in the 2026-12-06
 # split (agent_notes/creative-elements-split.md); the own toml under test is now Elements' (an own jar: Common watches it)
 bootexpect \[creativecommon\] config watcher on: [0-9]+ own config file
-shell cp config/creativeelements-common.toml .ps15b26_elements.toml
+shell cp config/creativeatmosphere-common.toml .ps15b26_elements.toml
 shell cp config/creativecommon-common.toml .ps15b26_common.toml
-shell python3 -c "p='config/creativeelements-common.toml';s=open(p).read().replace('timing = false','timing = true',1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
-waitlog \[creativecommon\] creativeelements-common.toml reloaded 10
+shell python3 -c "p='config/creativeatmosphere-common.toml';s=open(p).read().replace('timing = false','timing = true',1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
+waitlog \[creativecommon\] creativeatmosphere-common.toml reloaded 10
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done ticks=400 120
 waitlog \[passthrough-timing\] side=server 30
-shell sed -i 's/timing = true/timing = false/' config/creativeelements-common.toml
+shell sed -i 's/timing = true/timing = false/' config/creativeatmosphere-common.toml
 sleep 4
 > say ps15b26 after rename save
 > cdevtest tickwarp 401
@@ -1453,8 +1453,8 @@ waitlog verb=tickwarp end=done ticks=401 120
 shell printf '\n' >> config/creativecommon-common.toml
 sleep 4
 # counts read before the restore: the row-log count also took the restore's own reload of the Common toml (judge-7, r1120nv, 2026-11-21)
-shell n=$(grep -c '\[creativecommon\] creativeelements-common.toml reloaded' logs/latest.log); m=$(grep -c '\[creativecommon\] creativecommon-common.toml reloaded' logs/latest.log); echo "elements $n common $m"; [ "$n" = 2 ] && [ "$m" = 1 ]
-shell cp .ps15b26_elements.toml config/creativeelements-common.toml
+shell n=$(grep -c '\[creativecommon\] creativeatmosphere-common.toml reloaded' logs/latest.log); m=$(grep -c '\[creativecommon\] creativecommon-common.toml reloaded' logs/latest.log); echo "elements $n common $m"; [ "$n" = 2 ] && [ "$m" = 1 ]
+shell cp .ps15b26_elements.toml config/creativeatmosphere-common.toml
 shell cp .ps15b26_common.toml config/creativecommon-common.toml
 sleep 4
 reject reload failed
@@ -1463,31 +1463,31 @@ look `[passthrough-timing]` lines appear during the 400-tick warp and none after
 ## SQ-PS15B-27 | loop guard: a touch reloads nothing, a corrected value reloads once (no loop); third-party tomls not touched by Common
 @family server/load/pack
 @group A
-@commands `touch` Elements' toml (`creativeelements-common.toml`, where `[debug.passthrough] timing` lives since the 2026-12-06 split); then a wrong value `timing = "maybe"` saved in place (Forge-style correction: backup, fix to the default, save); then one appended blank line to a third-party toml (JEI's or Quark's, whichever exists in config/)
-@pass touch: no reload line within 4 s; bad value: exactly one `[creativecommon] creativeelements-common.toml reloaded (1 value(s) corrected)` line and no second line within 5 s (the correction save is not reloaded again), the file reads `timing = false` and a `.bak` copy exists; third-party save: no `[creativecommon]` line for that file
+@commands `touch` Elements' toml (`creativeatmosphere-common.toml`, where `[debug.passthrough] timing` lives since the 2026-12-06 split); then a wrong value `timing = "maybe"` saved in place (Forge-style correction: backup, fix to the default, save); then one appended blank line to a third-party toml (JEI's or Quark's, whichever exists in config/)
+@pass touch: no reload line within 4 s; bad value: exactly one `[creativecommon] creativeatmosphere-common.toml reloaded (1 value(s) corrected)` line and no second line within 5 s (the correction save is not reloaded again), the file reads `timing = false` and a `.bak` copy exists; third-party save: no `[creativecommon]` line for that file
 @fails `OwnConfigLogic.ContentGuard` (`OwnConfigWatcher.noteApplied` after the save), `OwnConfigLogic.isOwn`
 @reviewed 2026-12-12
-@jars creativecommon creativeelements
-@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/OwnConfigLogic.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/OwnConfigWatcher.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/ConfigReload.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java#timing,Debug
-@owns development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java
-# rewrite 2026-12-12 (r1212 batch faults): [debug.passthrough] moved to creativeelements-common.toml in the 2026-12-06
+@jars creativecommon creativeatmosphere
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/OwnConfigLogic.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/OwnConfigWatcher.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/ConfigReload.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java#timing,Debug
+@owns development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java
+# rewrite 2026-12-12 (r1212 batch faults): [debug.passthrough] moved to creativeatmosphere-common.toml in the 2026-12-06
 # split (agent_notes/creative-elements-split.md); the own toml under test is now Elements'
-shell cp config/creativeelements-common.toml .ps15b27_elements.toml
-shell touch config/creativeelements-common.toml
+shell cp config/creativeatmosphere-common.toml .ps15b27_elements.toml
+shell touch config/creativeatmosphere-common.toml
 sleep 4
 > say ps15b27 touch done
-shell sed -i 's/timing = false/timing = "maybe"/' config/creativeelements-common.toml
-waitlog \[creativecommon\] creativeelements-common.toml reloaded \(1 value\(s\) corrected\) 10
+shell sed -i 's/timing = false/timing = "maybe"/' config/creativeatmosphere-common.toml
+waitlog \[creativecommon\] creativeatmosphere-common.toml reloaded \(1 value\(s\) corrected\) 10
 sleep 5
-shell grep -c 'timing = false' config/creativeelements-common.toml; true
+shell grep -c 'timing = false' config/creativeatmosphere-common.toml; true
 shell sh -c 'f=$(ls config/jei-client.toml config/quark-common.toml 2>/dev/null | head -1); cp "$f" .ps15b27_third.toml; printf "\n" >> "$f"; echo "ps15b27 third=$f"'
 sleep 4
-count \[creativecommon\] creativeelements-common.toml reloaded == 1
+count \[creativecommon\] creativeatmosphere-common.toml reloaded == 1
 reject \[creativecommon\] (jei-client|quark-common)\.toml
 shell sh -c 'f=$(ls config/jei-client.toml config/quark-common.toml 2>/dev/null | head -1); cp .ps15b27_third.toml "$f"'
-shell cp .ps15b27_elements.toml config/creativeelements-common.toml
+shell cp .ps15b27_elements.toml config/creativeatmosphere-common.toml
 sleep 4
-look no reload line between the touch and `ps15b27 touch done`; the grep printed 1; a `creativeelements-common-*.bak` file was written by the correction (delete it after the run)
+look no reload line between the touch and `ps15b27 touch done`; the grep printed 1; a `creativeatmosphere-common-*.bak` file was written by the correction (delete it after the run)
 
 ## CQ-PS15B-04 | client: an own toml saved by rename while the client runs applies without a command
 @family client/tooltips/pack
@@ -1527,7 +1527,7 @@ do {"macro": "clean_shot_end"}
 @@text
 @@text Creative Compat 2026-11-19: the leaf overlay is gone; leaf piles draw their faces from the inside too
 @@text (`surface/LeafPileModels`, `leafInsideFaces`), tall IW piles use a see-through texture (`leafTallTexture` MEDIUM,
-@@text TREE or HEAVY); blocks in `#creativecompat:dust_particles` puff dust in the block's color
+@@text TREE or HEAVY); blocks in `#creativeatmosphere:dust_particles` puff dust in the block's color
 @@text (`surface/DustParticles`, `dustParticles`). Both read on the client; the model keys apply at the next resource
 @@text reload (F3+T).
 @@text
@@ -1543,7 +1543,7 @@ do {"macro": "clean_shot_end"}
 @group client
 @commands Walk through a 4-layer CE iron dust pile, IE sawdust, IW ash layer; walk on a powdered sugar block, red concrete powder and an IW ash block; stand still on each; jump off a 4-block tower onto red concrete powder; watch a cow walk on white concrete powder; then `dustParticles = false` (config watcher reload) and walk again
 @pass walking: small dust puffs at the feet about every other tick, colored like the block (iron dust gray, sawdust tan, red powder red); standing still: none; landing: a burst of about 6 puffs; the cow puffs too; Supplementaries ash unchanged (its own ash particles, no doubles); off: no puffs
-@fails `DustParticles.onClientTick`, `DustParticles.dustPos` (in a layer vs on a full block), `DustParticles.color` (tint else map color), tag `creativecompat:dust_particles` (blocktags.js)
+@fails `DustParticles.onClientTick`, `DustParticles.dustPos` (in a layer vs on a full block), `DustParticles.color` (tint else map color), tag `creativeatmosphere:dust_particles` (blocktags.js)
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 6
@@ -1553,7 +1553,7 @@ do {"macro": "clean_shot_end"}
 @@date 2026-11-30
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/plans_archive/plan_passthrough.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassRule.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassValues.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SnowLayerPassMixin.java
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowLayers.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassRule.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassValues.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowLayerPassMixin.java
 
 ## SQ-PS15B-28 | full snow layer (8): walked into from 4 layers (wades at 0.40x), a wall from bare ground or 3 layers (the bot jumps and stands on top at full block height), sneaking on top does not sink, 6 layers hop only 0.63
 @group A

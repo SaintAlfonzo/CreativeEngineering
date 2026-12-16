@@ -65,7 +65,7 @@ nothing under WTHIT; 2.6 to 2.8 port the ones that matter.
 | `creativecompat:remainder_buffer` | `compat/WthitRemainderBuffer` | both | nothing (pot / kettle parts only with `farmersdelight` / `farmersrespite`) | leftover slots, 2.9 |
 | `creativecompat:sheared` | `compat/WthitSheared` | client | nothing | "Sheared, prevents spreading and converting to dirt", 2.10 |
 | `creativecompat:silk_touch` | `compat/WthitSilkTouch` | client | nothing (the generated block tag) | Silk Touch book + "Needs Silk Touch", 2.11 |
-| `creativecalendar:crop_seasons` | `compat/WthitCropSeasons` | client | `sereneseasons` | "Fertile: ...", "Offseason: ...", "Fertile here" / "Offseason here", 2.12 |
+| `creativeatmosphere:crop_seasons` | `compat/WthitCropSeasons` | client | `sereneseasons` | "Fertile: ...", "Offseason: ...", "Fertile here" / "Offseason here", 2.12 |
 | `creativecompat:operator_blocks` | `compat/WthitOperatorBlocks` | client | nothing | barriers for operators (a redirect, no line), 2.13 |
 | `brewinandchewin:keg` (Brewin' port) | `integration/wthit/KegWthit` | both | nothing | keg lines, 2.8 |
 
@@ -266,7 +266,7 @@ season types, `farming/crops #5`, [crops.md](crops.md) §2.12.1), after the Grow
   biomes; neutral below y 32 with no sky and outside the overworld; greenhouse glass within 16 blocks above turns off
   into neutral). Nothing when neutral. Under greenhouse glass (every season neutral, crops.md §2.12.1): green
   "Greenhouse: preventing offseason debuff" or red "Greenhouse: preventing fertile season buff".
-- Nothing shows when `[crop_seasons] enabled` (creativecalendar-common.toml) is off. Client side only: the tags, the season and the configs
+- Nothing shows when `[crop_seasons] enabled` (creativeatmosphere-common.toml) is off. Client side only: the tags, the season and the configs
   are all there. Serene Seasons' own "Fertile Seasons" words are no longer used (its crop rule is off).
 - `[wthit] cropSeasons`, `[wthit] cropOutOfSeason`.
 
@@ -319,7 +319,7 @@ and single player with cheats on); everyone else falls through to the blacklist 
 
   WTHIT's own plugin toggles (`config/waila/plugin_toggle.json5`) turn a whole plugin off as well.
   `[debug.wthit] dumpIconsAtTitle` runs the icon dump at the title screen.
-- **Text:** `creativeengineering.wthit.*` and `config.waila.plugin_creativecompat.*` in Creative Compat's lang (`plugin_creativecalendar.*` in Calendar's);
+- **Text:** `creativeengineering.wthit.*` and `config.waila.plugin_creativecompat.*` in Creative Compat's lang (`plugin_creativeatmosphere.*` in Calendar's);
   `brewinandchewin.wthit.keg.*` and `config.waila.plugin_brewinandchewin*` in the port's. Unlit Campfire, Applied
   Cooking, the keg GUI and WTHIT's own keys are reused where they exist.
 - **Compile-only jars:** `development/creativeCommon/libs/` gained Moonlight, Unlit Campfire and Applied Cooking (WTHIT,

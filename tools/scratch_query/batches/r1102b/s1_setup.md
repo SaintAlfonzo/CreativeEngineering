@@ -34,16 +34,16 @@ cp "$INST/tools/fungi_probe/ztrades.js"                kubejs/server_scripts/zz_
 cp "$INST/tools/scratch_query/zloot_probe.js"          kubejs/server_scripts/zz_zloot_probe.js
 cp "$INST/tools/scratch_query/zti_probe.js"            kubejs/server_scripts/zz_zti_probe.js
 grep -n "placeAs\|farmlandBlocks" config/farmersdelight-ce-common.toml    # both keys present (rows edit them)
-grep -nE "^\[time\]|dayStart" config/creativecalendar-common.toml   # [time] enabled = true (line after), dayStart = 22300.0
+grep -nE "^\[time\]|dayStart" config/creativeatmosphere-common.toml   # [time] enabled = true (line after), dayStart = 22300.0
 ```
 
 - srv toml edits before the boot: none. During the run the batch edits `config/farmersdelight-ce-common.toml`
-  (SQ-FDB-05 placeAs, SQ-FDB-07 farmlandBlocks; both restored at the row end) and Creative Calendar's `[time] enabled`
+  (SQ-FDB-05 placeAs, SQ-FDB-07 farmlandBlocks; both restored at the row end) and Creative Atmosphere's `[time] enabled`
   through `/zti off|on` (SQ-TI-01, left on).
 - spawn-animals stays false: the only animals are iron golems (SQ-FDB-06) and villagers (FDB-07 and /ztrades), which
   are not discarded. Difficulty is set to easy by the first row (zombies in PS-03 / FDB-11).
 - New probes written for this slice: `tools/scratch_query/zloot_probe.js` (/zloot packs|adds, reads
-  `global.lootTuning`) and `tools/scratch_query/zti_probe.js` (/zti, Creative Calendar TimeSettings). Neither was run yet:
+  `global.lootTuning`) and `tools/scratch_query/zti_probe.js` (/zti, Creative Atmosphere TimeSettings). Neither was run yet:
   if /zloot or /zti logs `error:`, the rows using them (SQ-VTD4-07, SQ-VP-11, SQ-TI-01) FAIL on the probe, not the pack.
 - Order constraints: the Boot O read-back rows (VTD4-05, CBJ-04, CDJ-07) first; CBJ-04 sleeps 120 s on purpose;
   config-editing rows (FDB-05, FDB-07, TI-01) near the end; `/reload` only in the last row (SQ-VP-05b). No kjsexpect rows.

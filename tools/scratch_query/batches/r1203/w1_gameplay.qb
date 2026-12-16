@@ -554,7 +554,7 @@ reject (\[cdevtest\] .*(done=0|error=)|MinecraftServer/\]: (Unknown (item|block|
 @feature tnt_shrapnel
 @group A
 @commands Ring of 8 minecarts and 8 armor stands 10 blocks, 24 NoAI zombies 11 blocks from a TNT minecart at X 2000 (outside the blast, inside the 12-block shrapnel reach); two carts explode one after the other (`TNTFuse:1`); count the survivors
-@pass 8 minecarts and 8 armor stands left; a zombie below 20 health (hit); no `creativecompat:shrapnel` left after 2 s
+@pass 8 minecarts and 8 armor stands left; a zombie below 20 health (hit); no `creativeatmosphere:shrapnel` left after 2 s
 @jars creativecompat
 @from r1201d/rows/TN.qb (draft, steps unchanged)
 @reviewed 2026-12-03
@@ -621,7 +621,7 @@ sleep 3
 count Test passed, count: 8$ == 2
 > execute if entity @e[type=minecraft:zombie,x=1984,y=-64,z=-16,dx=32,dy=20,dz=32,nbt=!{Health:20.0f}] run say TN11 zombie hit
 expect TN11 zombie hit
-> execute if entity @e[type=creativecompat:shrapnel,x=1984,y=-64,z=-16,dx=32,dy=20,dz=32] run say TN11 shrapnel left
+> execute if entity @e[type=creativeatmosphere:shrapnel,x=1984,y=-64,z=-16,dx=32,dy=20,dz=32] run say TN11 shrapnel left
 reject TN11 shrapnel left
 > kill @e[x=1984,y=-64,z=-16,dx=32,dy=20,dz=32,type=!minecraft:player]
 
@@ -629,7 +629,7 @@ reject TN11 shrapnel left
 @family server/jarsets/gameplay
 @feature tnt_shrapnel
 @group A
-@commands Five primed TNT summoned in one tick 20 blocks up at X 2100 (open air, so no piece stops on a block at once); count `creativecompat:shrapnel` while the pieces fly
+@commands Five primed TNT summoned in one tick 20 blocks up at X 2100 (open air, so no piece stops on a block at once); count `creativeatmosphere:shrapnel` while the pieces fly
 @pass every count reads 32 or fewer; at least one count above 24 (more than one burst fired, so the cap was what held it)
 @jars creativecompat
 @from r1201d/rows/TN.qb (draft, steps unchanged)
@@ -650,7 +650,7 @@ sleep 1
 pace 0
 > execute as @e[type=minecraft:armor_stand,tag=tn12] at @s run summon minecraft:tnt ~ ~ ~ {Fuse:4}
 repeat 120
-> execute if entity @e[type=creativecompat:shrapnel]
+> execute if entity @e[type=creativeatmosphere:shrapnel]
 end
 pace 2
 sleep 2
@@ -781,7 +781,7 @@ sleep 15
 > data get entity @e[tag=cl24a,limit=1] Pos
 > data get entity @e[tag=cl24b,limit=1] Pos
 > kill @e[type=minecraft:cow,x=3243,y=-60,z=3242,distance=..12]
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers snowMobClimb false
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers snowMobClimb false
 > cdevreload elements
 sleep 3
 > fill 3239 -60 3239 3247 -58 3241 minecraft:glass
@@ -792,7 +792,7 @@ sleep 3
 sleep 15
 > execute if entity @e[tag=cl24c,x=3244,y=-59.1,z=3238,dx=3,dy=3,dz=10] run say CL off_out
 > data get entity @e[tag=cl24c,limit=1] Pos
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeelements-common.toml surface.passthrough.layers snowMobClimb true
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers snowMobClimb true
 > cdevreload elements
 expect CL on_stone
 expect CL on_snow
@@ -852,7 +852,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands Season mid spring, a chunk of open ice and a chunk of 1-layer snowy poppies, 60 s at randomTickSpeed 1000; season mid winter, a snowy poppy beside a sea lantern (mod-integration #19, SRM-12)
 @pass spring: 10 or more of 256 ice turn to water and 10 or more of 256 snowy poppies to bare poppies; winter: the snow stays
 @fails the Calendar postApply (SQ-SRM-01)
-@jars creativecalendar creativecompat
+@jars creativeatmosphere creativecompat
 @reviewed 2026-12-12
 @from SQ-SRM-06 in r1201d/rows/SRM.qb (draft)
 > forceload add 3360 3360 3391 3391
@@ -901,9 +901,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @jars creativecompat
 @reviewed 2026-12-03
 @from mod-integration #16
-> cdevtest tag block creativecompat:passthrough_layers
-> cdevtest tag block creativecompat:falling_layers
-> cdevtest tag block creativecompat:replaceable_layers
+> cdevtest tag block creativeatmosphere:passthrough_layers
+> cdevtest tag block creativeatmosphere:falling_layers
+> cdevtest tag block creativeatmosphere:replaceable_layers
 count verb=tag kind=block tag=creativecompat:(passthrough|falling|replaceable)_layers .*snowrealmagic:snow == 3
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 

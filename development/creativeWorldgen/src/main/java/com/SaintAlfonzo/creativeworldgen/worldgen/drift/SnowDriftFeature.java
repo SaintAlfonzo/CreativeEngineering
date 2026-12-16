@@ -60,7 +60,7 @@ import java.util.Map;
  * <li><b>Corpse</b> ({@code biomes #21}): one in {@code corpseOneIn} deep traps gets a frozen corpse at the bottom of
  * its deepest middle column ({@link FrozenCorpse}).</li>
  * </ul>
- * Worldgen only: placed snow is not storm snow, so Creative Elements' storm melt never takes it back.
+ * Worldgen only: placed snow is not storm snow, so Creative Atmosphere's storm melt never takes it back.
  */
 public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 

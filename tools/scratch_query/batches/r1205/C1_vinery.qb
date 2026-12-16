@@ -311,7 +311,7 @@ look the state lines: planted after the first use, older after grow, back to a l
 @reviewed 2026-12-08
 # storage NBT from r1205 S2_vinery_b.qb SQ-VB-57 (rack use hit=0.25,0.75,1.0 on the front, `cdevtest be` shows
 # storageKind / storageRate). Warm = Brewin's keg climate (BnCHeatSources: lit furnaces count) -> WARM bit 4 and
-# Creative Calendar [time.wine.boosts] warmMultiplier 0.75 -> storageRate:75; a sunny rack without heat is 100, so the
+# Creative Atmosphere [time.wine.boosts] warmMultiplier 0.75 -> storageRate:75; a sunny rack without heat is 100, so the
 # warm wine needs 100/75 = 4/3 the time. Cell x 12160 z 12000. VB-79 needs a save from before 2026-10-20: by hand
 do {"macro": "clean_shot"}
 > forceload add 12160 12000 12175 12015

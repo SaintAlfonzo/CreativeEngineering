@@ -912,7 +912,7 @@ sleep 60
 shell python3 $INST/tools/scratch_query/qrun.py toml config/farmersdelight-ce-common.toml villagers farmlandBlocks '["farmersdelight:rich_soil_farmland", "immersive_weathering:mulch_block"]'
 look first memories line: secondary_job_site lists rich farmland / mulch positions (x 76..80); zcount: wheat planted there; second line (empty list): secondary_job_site empty or absent
 
-## SQ-TI-01 | pack clock helpers, [time] on and off (toggles the Creative Calendar config, leaves it on)
+## SQ-TI-01 | pack clock helpers, [time] on and off (toggles the Creative Atmosphere config, leaves it on)
 @family server/blocks/gameplay
 @feature time
 > zti

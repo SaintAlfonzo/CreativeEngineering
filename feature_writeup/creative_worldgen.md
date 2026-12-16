@@ -125,7 +125,7 @@ Deep snow layer patches in snowy biomes (rules: [plan_cold_sweat.md](plan_cold_s
   the cold equipment table (a warm piece from the curated tag `#creativeloot:loot/cold_warm_wear`, CS-124) and, at 65%,
   2 to 8 items copied from the igloo chest's main pool with vanilla's weights, no golden apple
   ([creative_loot.md](creative_loot.md) 2c).
-- **With Creative Elements**: drift snow is worldgen snow, so the storm melt never takes it back and ordinary snowfall
+- **With Creative Atmosphere**: drift snow is worldgen snow, so the storm melt never takes it back and ordinary snowfall
   adds nothing above a biome's natural height; heat and light melting apply as to any snow. Mobs: deep piles spawn only
   cold-adapted mobs, on the surface (`SnowPileSpawns`, chunk generation included), so no passive mob starts inside a
   trap. Immersive Weathering's cryosol and permafrost keep their own rules (to check in game).

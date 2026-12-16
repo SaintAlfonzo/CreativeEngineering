@@ -7,7 +7,7 @@
 @@feature alcohol armor_effects baby_mobs creative_calendar
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativebrewing creativecommon creativeequipment creativeworldgen creativecalendar creativedevtools
+@@jars creativebrewing creativecommon creativeequipment creativeworldgen creativeatmosphere creativedevtools
 @@table
 
 ## SQ-AL-07 | Raging: Bloody Mary, four charged hits raise attack speed; stacks fall off
@@ -293,18 +293,18 @@ restart
 ## SQ-CAL-11 | calendar file sections; a toml save pushes the [time] values again
 @family server/load/food
 @group A
-@commands `grep` section headers of creativecalendar-common.toml and creativeengineering-common.toml / creativecommon-common.toml; write `[time.day] dayMinutes` while running (Forge file watch, the reload Create's Configs screen also fires); then set it back
+@commands `grep` section headers of creativeatmosphere-common.toml and creativeengineering-common.toml / creativecommon-common.toml; write `[time.day] dayMinutes` while running (Forge file watch, the reload Create's Configs screen also fires); then set it back
 @pass CAL-03: the calendar file has [seasons], [crop_seasons], [time], [time.day], [time.seasons], [time.wine]; neither CE's nor Common's file has [time], [seasons] or [crop_seasons]; after the edit latest.log gets new `[time]` lines (Better Days speeds). The old-file carry half is SQ-CAL-09
 @fails `TimePush.onConfigReload` not on the mod bus; `ConfigRename.carrySections` left sections in the old file
 @sources feature_writeup/creative_calendar.md
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CreativeCalendar.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time/TimePush.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CreativeAtmosphere.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/time/TimePush.java
 @from CAL-03
 # the live toml edits below are the test (CAL-03 "pushes again"); lint cfgedit W accepted
-shell test "$(grep -cE '^\[(seasons|crop_seasons|time)\]|^\s*\[time\.(day|seasons|wine)\]' config/creativecalendar-common.toml)" = 6
+shell test "$(grep -cE '^\[(seasons|crop_seasons|time)\]|^\s*\[time\.(day|seasons|wine)\]' config/creativeatmosphere-common.toml)" = 6
 shell ! grep -E "^\[(time|seasons|crop_seasons)\]" config/creativeengineering-common.toml config/creativecommon-common.toml 2>/dev/null
-shell grep -E "^\s*dayMinutes" config/creativecalendar-common.toml
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 40.0
+shell grep -E "^\s*dayMinutes" config/creativeatmosphere-common.toml
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time.day dayMinutes 40.0
 waitlog \[time\] (preset|Better Days|sereneseasons|seasonhud|.*dayMinutes|.*daySpeed) 30
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 45.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time.day dayMinutes 45.0
 waitlog \[time\] (preset|Better Days|sereneseasons|seasonhud|.*dayMinutes|.*daySpeed) 30
 look the second shell found nothing; both edits logged new [time] push lines

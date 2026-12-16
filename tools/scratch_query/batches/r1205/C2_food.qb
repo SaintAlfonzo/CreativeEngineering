@@ -17,8 +17,8 @@
 @group A
 @commands a smoker and a furnace loaded with an egg and coal, a lit campfire given an egg by the fake player; `tickwarp` 700; read the furnaces and the dropped items
 @pass FO-23: the smoker's output slot holds `farmersdelight:fried_egg`; the campfire drops a fried egg; the furnace leaves the egg uncooked (no smelting recipe since 2026-11-16, FO-62)
-@fails the recipe removals of SQ-FO-07 (CD `farmersdelight` recipe scripts); a pack `minecraft:smelting` egg recipe left; campfire: the cooked egg burned on its own campfire (Creative Elements CampfireCookTickMixin and CampfireItemBurnMixin, rice-egg-and-sushi #2)
-@jars creativedelight creativeelements
+@fails the recipe removals of SQ-FO-07 (CD `farmersdelight` recipe scripts); a pack `minecraft:smelting` egg recipe left; campfire: the cooked egg burned on its own campfire (Creative Atmosphere CampfireCookTickMixin and CampfireItemBurnMixin, rice-egg-and-sushi #2)
+@jars creativedelight creativeatmosphere
 @reviewed 2026-12-04
 @from FO-23
 > weather clear 1000000

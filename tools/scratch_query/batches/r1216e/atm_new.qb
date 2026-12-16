@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216e, boot 2: the world of atm_old.qb with Creative Atmosphere in place of the two old jars.
+
+@@section 1
+@@title r1216e the same world with Creative Atmosphere (creative-split #5, #20)
+@@family server/load/gameplay
+@@feature creative_atmosphere
+@@date 2026-12-16
+@@jars creativeatmosphere
+@@sources feature_writeup/creative_atmosphere.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/OldKeys.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/MovedKeys.java development/creativeAtmosphere/src/main/resources/data/creativeatmosphere/swaps/atmosphere_merge.json
+@@table
+
+## SQ-ATM-01 | old save under the merged jar: season, effects, entity data, items and blocks carry over; both config files too
+@group A
+@commands the places of SQ-ATM-01A read again; the config file; the boot log
+@pass season Mid Autumn; hat, waterskin, leaves, glass, the villager's acclimation and the Cold effects are creativeatmosphere:; villagerAcclimation 43 (set in the old file between the boots) carried into creativeatmosphere-common.toml with the calendar's sections; no missing registry entry of either old namespace, no script or mixin error naming them
+@fails swaps/atmosphere_merge.json, OldKeys, MovedKeys
+@absent creativeatmosphere:gold_witch_hat creativeatmosphere:heat_treated_glass creativeatmosphere:cold creativeatmosphere:bamboo_leaves_full (new namespace, newer than the dump)
+pace 1
+> forceload add 15984 15984 16031 16031
+sleep 6
+> season get
+expect (?i)(mid.?autumn|MID_AUTUMN)
+> data get block 16000 -60 16000
+expect id: "creativeatmosphere:gold_witch_hat"
+expect filled_waterskin
+> cdevtest state 16002 -60 16000
+expect state="?creativeatmosphere:bamboo_leaves_full
+> cdevtest state 16004 -60 16000
+expect state="?creativeatmosphere:heat_treated_glass
+> data get entity @e[tag=osv,limit=1] ForgeData
+expect creativeatmosphere:acclimation_max
+reject has the following entity data: .*creativeelements:acclimation
+> data get entity @e[tag=osc,limit=1] ActiveEffects
+expect creativeatmosphere:cold
+> pbot spawn osb 16010.5 -60 16010.5 minecraft:overworld survival
+sleep 3
+> cdevtest player osb
+expect verb=player name=osb effects=\S*creativeatmosphere:cold
+> data get entity osb ForgeData
+shell grep -n "villagerAcclimation = 43" config/creativeatmosphere-common.toml
+shell test "$(grep -c -E '^\[(seasons|crop_seasons|time|temperature|surface|melting|item_physics|mixins)\]' config/creativeatmosphere-common.toml)" -ge 7
+shell ! grep -E "(Missing|missing|Unknown registry|unmapped|Unidentified mapping).*creative(elements|calendar)" logs/latest.log
+shell ! grep -E "(ERROR|FATAL).*creativeatmosphere" logs/latest.log
+look the bot's ForgeData has creativeatmosphere keys only; grep of the boot log for "creativeelements" and "creativecalendar" shows only carry-over lines

@@ -48,7 +48,7 @@ global.NCH = {
 	_packTags: {
 		creativeengineering: 'CE', creativedelight: 'CD', creativeworldgen: 'CWG', creativebrewing: 'CB',
 		creativeloot: 'CL', creativecommon: 'CCM', creativecompat: 'CCP', creativeequipment: 'CEQ',
-		creativemagic: 'CMG', creativecalendar: 'CCAL', creativedevtools: 'CDEV', creativelabels: 'CLAB',
+		creativemagic: 'CMG', creativeatmosphere: 'CCAL', creativedevtools: 'CDEV', creativelabels: 'CLAB',
 	},
 
 	// The recipe helper bound to one script pack's namespace (plan_rules_fixes.md section 6, D22). Every script binds
@@ -1453,7 +1453,7 @@ global.NCH = {
 		}).id(`${global.NCH.ns()}:smoking/${idSuffix}`)
 	},
 
-	// Clayworks kiln (clayworks:baking, the smelting JSON shape). Creative Elements lets Create fan smoking run every
+	// Clayworks kiln (clayworks:baking, the smelting JSON shape). Creative Atmosphere lets Create fan smoking run every
 	// baking recipe (plan_item_physics_2.md P24).
 	kilnBaking(output, input, e, idOverride, xp, cookingtime) {
 		if (!global.has('clayworks')) return global.NCH._skip('clayworks')

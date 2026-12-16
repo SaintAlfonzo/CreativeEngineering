@@ -7,9 +7,9 @@
 @@feature creative_compat
 @@phase client
 @@date 2026-12-16
-@@jars creativecommon creativecompat creativedelight creativeequipment creativeworldgen creativemagic creativeelements
+@@jars creativecommon creativecompat creativedelight creativeequipment creativeworldgen creativemagic creativeatmosphere
 @@sources feature_writeup/plan_scratchpad_1214.md feature_writeup/plan_creative_atmosphere.md feature_writeup/testing/user_checks.md
-@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog/ConfigsButton.java kubejs/client_scripts/namechanges.js development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension/PortalFailureEffects.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/client/SkinLayers.java
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog/ConfigsButton.java kubejs/client_scripts/namechanges.js development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension/PortalFailureEffects.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/client/SkinLayers.java
 
 ## CQ-INT-36 | pause menu: no config buttons of Cold Sweat, Create, Tweaked Controllers, Quark and Vintage Improvements; the wrench opens Create's mod config list
 @group client
@@ -287,13 +287,13 @@ do {"press": "key.togglePerspective"}
 @client true
 @commands a hot survival player seen from behind for a few seconds
 @pass a small splash where a drop lands
-@absent creativeelements:burning creativeelements:hot (registered after the last dump)
+@absent creativeatmosphere:burning creativeatmosphere:hot (registered after the last dump)
 @fails temperature/client/BodyCues.sweatDrop
 do {"macro": "clean_shot"}
 do {"look": {"from": "6800.5 120 2.5", "yaw": 180, "pitch": 5}}
 > gamemode survival
 > effect give @s minecraft:fire_resistance 60
-> effect give @s creativeelements:burning 60
+> effect give @s creativeatmosphere:burning 60
 do {"press": "key.togglePerspective"}
 do {"wait": 60}
 shot sweat_a hide=hud

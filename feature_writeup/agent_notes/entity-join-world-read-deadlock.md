@@ -12,8 +12,8 @@ the log stops mid-worldgen (often a `placement-priority` or `earth-fill` line). 
 fresh-world testing (steps 129, 138, 140), each time when a row moved far and loaded new chunks with worldgen undead.
 
 **Stack** (`jcmd PID Thread.print`, the "Server thread", identical in two dumps a few seconds apart):
-`ServerChunkCache.getChunk` (parked) <- `Level.getBiome` <- `SeasonTypes.resolve` (creativecalendar) <-
-`UndeadClothes.onJoin` (creativeelements) <- `PersistentEntitySectionManager.addEntity` <- `ChunkMap` post-load of a
+`ServerChunkCache.getChunk` (parked) <- `Level.getBiome` <- `SeasonTypes.resolve` (creativeatmosphere) <-
+`UndeadClothes.onJoin` (creativeatmosphere) <- `PersistentEntitySectionManager.addEntity` <- `ChunkMap` post-load of a
 chunk's entities. Dumps: `perf/runs/r1212L/s128_res/server_thread_dump_csw43.txt` and peers.
 
 **Cause.** While a chunk is promoted to full, the server thread adds the entities worldgen placed in it (structure
@@ -25,7 +25,7 @@ server thread can finish.
 **Rule.** A join handler only marks and queues (or adds goals, tags, attributes that read nothing). World reads go in a
 later tick: queue the entity and handle it at `TickEvent.LevelTickEvent` END once `level.isLoaded(pos)`, with a
 persistent-data mark so an entity saved before its turn is handled after it loads. Model: `UndeadClothes` (mark
-`creativeelements:dress_pending`, `onLevelTick`) and `FallingLayers.queue` / `onLevelTick`.
+`creativeatmosphere:dress_pending`, `onLevelTick`) and `FallingLayers.queue` / `onLevelTick`.
 
 **Audit 2026-12-13.** Join handlers that read the world: only UndeadClothes (fixed). Creative Compat's SquidsAndWhales
 only adds AI goals (safe). Check new handlers with

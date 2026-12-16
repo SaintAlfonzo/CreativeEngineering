@@ -521,8 +521,8 @@ look the armoured horse (first data get) has Regeneration (Id 10) amplifier 0; t
 @commands Grill a raw skewer to done on a lit Grill; read the result's NBT; eat it as a fake player with a seasoned skewer
 @pass the cooked skewer carries `Seasonings:["barbequesdelight:grilled"]`; no `Creative Delight seasonings not found` warning in latest.log (the reflection is gone); eating applies the seasoning bonuses as before
 @fails a NoSuchMethodError or NoClassDefFoundError naming `food.Seasonings`: the member compiled against a different Creative Delight than it ships in
-@jars creativecalendar creativecommon creativedelight creativeengineering
-@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeCalendar/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
+@jars creativeatmosphere creativecommon creativedelight creativeengineering
+@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeAtmosphere/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
 @tier T2
 @reviewed 2026-11-26
 # 2026-11-26 (writer-3): the Grill is placed and the raw skewer set with cdevtest use at a hit point inside the slot box (pbot use hits y+1.0,
@@ -565,7 +565,7 @@ look the cooked skewer entry shows Seasonings ["barbequesdelight:grilled"]; eati
 @group A
 @commands cell A: `salt:salt_block` with touching `minecraft:snow_block`, `minecraft:powder_snow`, `minecraft:snow[layers=3]` (no ice); cell B, 10 blocks away: `salt:salt_block` with touching `minecraft:ice`; wait 120 s at randomTickSpeed 1000
 @pass cell A: the three -> air, the Salt Block stays; cell B: ice -> `minecraft:water[level=0]`, then the salt dissolves in it (salt in water dissolves since 2026-11-28, creative-compat-publish #29); latest.log `[melting] tags:` line with salt >= 2
-@fails `#creativecompat:melting/salt` empty (`melting_tags.js`, `has('salt')`); snow block and powder snow not melting: `[melting] random ticks on for N extra blocks` missing or N < 4 (`extraRandomTickBlocks`)
+@fails `#creativeatmosphere:melting/salt` empty (`melting_tags.js`, `has('salt')`); snow block and powder snow not melting: `[melting] random ticks on for N extra blocks` missing or N < 4 (`extraRandomTickBlocks`)
 @from batches/r1115/p3_a1.qb
 @jars creativebrewing creativecommon creativecompat creativedelight powergrid
 @sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_bugfix_1114.md

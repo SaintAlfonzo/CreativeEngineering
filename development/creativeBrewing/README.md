@@ -11,7 +11,7 @@ Brewing, alcohol and potions in one jar, made for the Creative Engineering pack:
 
 ## Requirements
 
-Required: Creative Common, Creative Compat, Creative Calendar, Creative Delight, Creative Loot and MoreJS. Other
+Required: Creative Common, Creative Compat, Creative Atmosphere, Creative Delight, Creative Loot and MoreJS. Other
 integrations are optional.
 
 Vinery's art and data are read from the original Vinery jars, which are not redistributed here. They go in the game's

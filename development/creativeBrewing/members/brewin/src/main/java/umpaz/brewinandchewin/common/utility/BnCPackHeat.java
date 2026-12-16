@@ -9,13 +9,13 @@ import net.minecraft.world.level.Level;
 import umpaz.brewinandchewin.BrewinAndChewin;
 
 /**
- * Port addition (plan_cold_sweat.md 2.11, row temperature #15): the pack's block heat scale from Creative Elements'
- * {@code com.SaintAlfonzo.creativeelements.temperature.BlockHeat}, found by reflection once. Without Elements (class or
+ * Port addition (plan_cold_sweat.md 2.11, row temperature #15): the pack's block heat scale from Creative Atmosphere'
+ * {@code com.SaintAlfonzo.creativeatmosphere.temperature.BlockHeat}, found by reflection once. Without Elements (class or
  * method missing), with the pack temperature off ({@code at} gives NaN), or when a call throws, {@link #at} gives NaN
  * and the keg keeps its own heat-tag count. A call that throws turns the bridge off for the session (logged once).
  */
 public final class BnCPackHeat {
-   private static final String CLASS = "com.SaintAlfonzo.creativeelements.temperature.BlockHeat";
+   private static final String CLASS = "com.SaintAlfonzo.creativeatmosphere.temperature.BlockHeat";
    private static volatile MethodHandle at;
    private static volatile MethodHandle kegStep;
    private static volatile MethodHandle kegSpeed;
@@ -45,7 +45,7 @@ public final class BnCPackHeat {
    }
 
    private static void fail(Throwable t) {
-      BrewinAndChewin.LOG.warn("Keg: Creative Elements block heat failed, kegs fall back to their own heat count", t);
+      BrewinAndChewin.LOG.warn("Keg: Creative Atmosphere block heat failed, kegs fall back to their own heat count", t);
       at = null;
    }
 

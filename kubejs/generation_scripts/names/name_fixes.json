@@ -214,7 +214,7 @@
    "block.createdeco.zinc_bars_overlay": "Zinc Panel Bars"
   },
   "creativeengineering": {
-   "entity.creativecompat.shrapnel": "Shrapnel"
+   "entity.creativeatmosphere.shrapnel": "Shrapnel"
   },
   "davebuildingmod": {
    "block.davebuildingmod.arrow_left_sign": "Arrow Left",
@@ -3252,13 +3252,13 @@
    "kind": "entity",
    "id": "create_things_and_misc:projectile_spout_gun_water"
   },
-  "entity.creativecompat.shrapnel": {
+  "entity.creativeatmosphere.shrapnel": {
    "name": "Shrapnel",
    "ns": "creativeengineering",
-   "was": "entity.creativecompat.shrapnel",
+   "was": "entity.creativeatmosphere.shrapnel",
    "why": "raw",
    "kind": "entity",
-   "id": "creativecompat:shrapnel"
+   "id": "creativeatmosphere:shrapnel"
   },
   "entity.decorative_blocks.dummy_entity": {
    "name": "Seat",

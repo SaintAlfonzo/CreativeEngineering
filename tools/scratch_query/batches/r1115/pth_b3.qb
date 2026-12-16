@@ -32,7 +32,7 @@ shell mkdir -p kubejs/data/creativecompat/tags/entity_types/passthrough/projecti
 > reload
 sleep 25
 > summon minecraft:snowball 1004.5 -58.5 1180.5 {NoGravity:1b,Tags:["m15c"]}
-> execute as @e[tag=m15c] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH15c-snowball-exempt
+> execute as @e[tag=m15c] if entity @s[type=#creativeatmosphere:passthrough_exempt/all] run say PTH15c-snowball-exempt
 > zpth watch m15c 45 1
 > zpth launch m15c none 1.5 0 0
 sleep 3

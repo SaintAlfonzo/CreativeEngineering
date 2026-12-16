@@ -1972,7 +1972,7 @@ the End are Creative Common's. Tests SQ-PS15-30, -31.
 ### 34.3 Install and tests
 
 Install with the game closed, all together: `./gradlew :creativeCommon:installToMods :creativeCompat:installToMods
-:creativeCalendar:installToMods :creativeDelight:installToMods :creativeBrewing:installToMods --offline` (Creative Common
+:creativeAtmosphere:installToMods :creativeDelight:installToMods :creativeBrewing:installToMods --offline` (Creative Common
 1.1.07 with CB phases 2 and 3 and this carve; CD requires `1.1.07,)`). Scratch SQ-CDJ4-01 to -08
 ([scratch_queue.md (in the removed `scratch_queue.md`)), after SQ-CS2, SQ-CMP and SQ-CBJ4 pass. In game: CDJ4-C1 oven (bake,
 leftover slot, WTHIT "Holding" line), CDJ4-C2 lunchbox (Netherite upgrade, dye, Slots line), CDJ4-C3 seasoning and an

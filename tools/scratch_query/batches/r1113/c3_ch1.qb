@@ -47,10 +47,10 @@ shell grep -qE "^\s*richSoilTicks = 10" config/creativedelight-common.toml && gr
 @feature creative_delight
 kjsreject (season-types|crop-seasons|food families).*(could not read|not found)
 shell grep -hE "season-types|crop-seasons|food families" logs/kubejs/server.log logs/kubejs/startup.log | cut -c1-200 | head -6
-> zq biometag creativecalendar:seasons/arid
-waitlog \[zq\] biometag creativecalendar:seasons/arid \(\d+\) 30
-expect biometag creativecalendar:seasons/arid \([1-9]\d*\):.*minecraft:desert
-look tag id is creativecalendar:seasons/arid (row: creativeengineering:seasons/arid, before the 11-09 namespace move)
+> zq biometag creativeatmosphere:seasons/arid
+waitlog \[zq\] biometag creativeatmosphere:seasons/arid \(\d+\) 30
+expect biometag creativeatmosphere:seasons/arid \([1-9]\d*\):.*minecraft:desert
+look tag id is creativeatmosphere:seasons/arid (row: creativeengineering:seasons/arid, before the 11-09 namespace move)
 
 ## SQ-MIN-03 | no constructor, errored recipe, incomplete, ReferenceError or loot parse error
 @family server/load/food

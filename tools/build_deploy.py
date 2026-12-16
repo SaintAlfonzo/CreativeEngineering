@@ -146,13 +146,11 @@ IN_TREE_MODS = [
 	('creativeDelight', 'creativedelight', True),
 	# Creative Brewing: the same for the Vinery and Brewin' ports (development/creativeBrewing/members/).
 	('creativeBrewing', 'creativebrewing', True),
-	# Creative Calendar: time, seasons, crop seasons (feature_writeup/creative_calendar.md); CD and CB require it.
-	('creativeCalendar', 'creativecalendar', True),
 	# Creative Compat: tweaks to third-party mods (feature_writeup/creative_compat.md); every other Creative jar requires it.
 	('creativeCompat', 'creativecompat', True),
-	# Creative Elements: temperature and world physics (walking on blocks, pass-through, melting, item physics, gravity,
-	# shrapnel), split out of Compat (plan_cold_sweat.md section 5, creative-split #1). Delight requires it.
-	('creativeElements', 'creativeelements', True),
+	# Creative Atmosphere: time, seasons, crop seasons, temperature and world physics (plan_creative_atmosphere.md 14; was
+	# Creative Calendar and Creative Elements); Delight and Brewing require it.
+	('creativeAtmosphere', 'creativeatmosphere', True),
 	# Frostbitten Backport: every Minecraft 26.4 backport (the Frostbitten, ice ball, Freezing; plan_cold_sweat.md 2.8,
 	# creative-split #2). Elements turns cold zombies into its Frostbitten.
 	('frostbittenBackport', 'frostbittenbackport', True),
@@ -197,9 +195,8 @@ IN_TREE_EXTRA_SRC = {
 						'development/shared'],
 	'creativeBrewing': ['development/creativeBrewing/members', 'kubejs/data/creativebrewing/kubejs',
 						'kubejs/assets/creativebrewing/kubejs'],
-	'creativeCalendar': ['kubejs/data/creativecalendar/kubejs'],
 	'creativeCompat': ['kubejs/data/creativecompat/kubejs', 'kubejs/assets/creativecompat/kubejs'],
-	'creativeElements': ['kubejs/data/creativeelements/kubejs', 'kubejs/data/creativecompat/tags/items/physics',
+	'creativeAtmosphere': ['kubejs/data/creativeatmosphere/kubejs', 'kubejs/data/creativeatmosphere/tags/items/physics',
 						 'development/shared'],
 	'creativeLoot': ['kubejs/data/creativeloot/kubejs'],
 	'creativeWorldgen': ['development/creativeWorldgen/members', 'kubejs/data/creativeworldgen/kubejs',
@@ -297,13 +294,11 @@ KUBEJS_CLASSES = [
 	# Creative Devtools' script trees: dev only, like its jar (feature_writeup/creative_devtools.md)
 	('data/creativedevtools/kubejs/*', 'dev'),
 	('assets/creativedevtools/kubejs/*', 'dev'),
-	# Creative Calendar's server script tree: the same, shipped only inside the creativecalendar jar
-	('data/creativecalendar/kubejs/*', 'dev'),
+	# Creative Atmosphere's server script tree: the same, shipped only inside the creativeatmosphere jar
+	('data/creativeatmosphere/kubejs/*', 'dev'),
 	# Creative Compat's script trees: the same, shipped only inside the creativecompat jar
 	('data/creativecompat/kubejs/*', 'dev'),
 	('assets/creativecompat/kubejs/*', 'dev'),
-	# Creative Elements' server script tree: the same, shipped only inside the creativeelements jar
-	('data/creativeelements/kubejs/*', 'dev'),
 	# Creative Loot's server script tree (with the loot framework's loot_config.json / loot_index.json): the same,
 	# shipped only inside the creativeloot jar
 	('data/creativeloot/kubejs/*', 'dev'),

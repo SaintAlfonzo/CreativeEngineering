@@ -834,7 +834,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands loot spawned from tables, `/ccaltime` at set times, a given sapling
 @pass fisher and hive loot drops, no Golden Food book in 20 dungeon chests, clock texts as in time.md 3.7
 @fails the loot aliases, the clock format or the merge list
-@jars creativeloot creativecalendar creativedelight
+@jars creativeloot creativeatmosphere creativedelight
 @reviewed 2026-12-04
 @from LT-15 LT-23 LT-25 TI-23 MG-47
 pace 0.3

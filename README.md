@@ -28,7 +28,7 @@ standalone mods.
 | **Creative Flesh** | Flesh content: the Visceral Heap in the Nether, flesh recipes, and the pack's changes to Flesh That Hates and Biomancy. |
 | **Creative Delight** | Food. A bundle of Delight add-on ports and native builds (Farmer's, Ocean's, Nether's, End's, Rustic, Veggies, Vintage, Fungi, Miner's, Display, Hearth and Harvest, Roll, Large Meals, Barbecue, Canned Goods, Golden Food, Salt and more), unified under one food-tuning system with shared composting, cans, lunchboxes and placeable-food tooltips. |
 | **Creative Brewing** | Brewing, alcohol and potions. Nests ports of Vinery and Brewin' and Chewin', and holds the pack's potion, effect and machine changes (automatic brewing, potion machines, effect refresh and HUD handling). |
-| **Creative Calendar** | Calendar, day/night cycle, seasons and biome weather, which Delight crops and Brewing's wine clock rely on. |
+| **Creative Atmosphere** | Calendar, day and night cycle, seasons and biome weather, body and mob temperature, and world physics: walk-through snow, leaves and webs, melting, and dropped items that float, sink and burn. Delight crops and Brewing's wine clock rely on it. |
 | **Creative Labels** | Sticky notes and labels rebuilt for the pack. |
 | **Creative Devtools** | Dev-only tools: `/cdevgen` generators, `/dumpall` and `/dump*` data exports, performance bots and the in-game structure placer. Not needed to play. |
 

@@ -20,7 +20,7 @@ public final class CompassHudRules {
 
 	/**
 	 * x of the compass item. One more slot left when that place is taken: by the offhand box (right-handed, offhand not
-	 * empty), or, left-handed, by the Thermometer's gauge and the attack indicator, which vanilla and Creative Elements
+	 * empty), or, left-handed, by the Thermometer's gauge and the attack indicator, which vanilla and Creative Atmosphere
 	 * put on that side.
 	 */
 	public static int itemX(int screenWidth, boolean leftHanded, boolean offhandEmpty) {

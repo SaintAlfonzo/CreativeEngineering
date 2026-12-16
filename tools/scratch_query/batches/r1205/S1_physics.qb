@@ -1,6 +1,6 @@
 # Scratch run r1205, row writer S1 (2026-12-04): item physics tests without rows (item_physics.md). Each row builds a
 # 3 deep water pool, a lava pool, a fire on netherrack and a lit campfire and drops summoned item entities into them
-# (ItemPhysic plus the #creativecompat:physics tags). Group A superflat. perf/runs/r1205w/S1_map.csv maps tests.
+# (ItemPhysic plus the #creativeatmosphere:physics tags). Group A superflat. perf/runs/r1205w/S1_map.csv maps tests.
 
 @@section 1
 @@title S1 item physics (r1205)
@@ -10,7 +10,7 @@
 @@reviewed 2026-12-04
 @@jars creativecompat
 @@sources feature_writeup/item_physics.md
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic kubejs/data/creativecompat/tags/items/physics kubejs/data/creativecompat/kubejs
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic kubejs/data/creativeatmosphere/tags/items/physics kubejs/data/creativecompat/kubejs
 
 ## SQ-IP-22 | Item physics: a spawn egg (technical family) sinks in water and burns in fire and lava
 @group A
@@ -80,7 +80,7 @@ expect \] S1IP IP05NETHERITE$
 
 ## SQ-IP-24 | Item physics: an item in both floats and sinks sinks
 @group A
-@commands a datapack tag adds oak planks to `#creativecompat:physics/sinks` (they are in floats), `/reload`, planks dropped in water; the tag file removed and `/reload`
+@commands a datapack tag adds oak planks to `#creativeatmosphere:physics/sinks` (they are in floats), `/reload`, planks dropped in water; the tag file removed and `/reload`
 @pass IP-03: `cdevtest tagsof` lists both tags; the planks rest at the pool bottom
 @fails the sinks-beats-floats order in the Compat ItemPhysic mixin
 @reviewed 2026-12-04
@@ -96,17 +96,17 @@ sleep 2
 > setblock 11653 -62 11017 minecraft:fire
 > setblock 11656 -63 11017 minecraft:campfire[lit=true]
 sleep 1
-shell mkdir -p kubejs/data/creativecompat/tags/items/physics && printf '%s\n' '{"replace": false, "values": ["minecraft:oak_planks"]}' > kubejs/data/creativecompat/tags/items/physics/sinks.json
+shell mkdir -p kubejs/data/creativeatmosphere/tags/items/physics && printf '%s\n' '{"replace": false, "values": ["minecraft:oak_planks"]}' > kubejs/data/creativeatmosphere/tags/items/physics/sinks.json
 > reload
 sleep 20
 > cdevtest tagsof minecraft:oak_planks
-expect verb=tagsof id=minecraft:oak_planks .*creativecompat:physics/floats
-expect verb=tagsof id=minecraft:oak_planks .*creativecompat:physics/sinks
+expect verb=tagsof id=minecraft:oak_planks .*creativeatmosphere:physics/floats
+expect verb=tagsof id=minecraft:oak_planks .*creativeatmosphere:physics/sinks
 > summon minecraft:item 11641.5 -60 11017.5 {Tags:["ip3"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:1b}}
 sleep 8
 > execute if entity @e[tag=ip3,x=11640,y=-64,z=11016,dx=2,dy=1.6,dz=2] run say S1IP IP03SANK
 expect \] S1IP IP03SANK$
-shell rm -f kubejs/data/creativecompat/tags/items/physics/sinks.json
+shell rm -f kubejs/data/creativeatmosphere/tags/items/physics/sinks.json
 > reload
 sleep 20
 > kill @e[type=minecraft:item,x=11639,y=-64,z=11015,dx=20,dy=8,dz=4]
@@ -129,16 +129,16 @@ sleep 2
 > setblock 11653 -62 11025 minecraft:fire
 > setblock 11656 -63 11025 minecraft:campfire[lit=true]
 sleep 1
-shell cp kubejs/data/creativecompat/tags/items/physics/family/wood.json s1_ip12_wood.bak && python3 -I -c "import json; p='kubejs/data/creativecompat/tags/items/physics/family/wood.json'; d=json.load(open(p)); d['values']=[v for v in d['values'] if v!='minecraft:oak_planks']; json.dump(d,open(p,'w'))"
+shell cp kubejs/data/creativeatmosphere/tags/items/physics/family/wood.json s1_ip12_wood.bak && python3 -I -c "import json; p='kubejs/data/creativeatmosphere/tags/items/physics/family/wood.json'; d=json.load(open(p)); d['values']=[v for v in d['values'] if v!='minecraft:oak_planks']; json.dump(d,open(p,'w'))"
 > reload
 sleep 20
 > cdevtest tagsof minecraft:oak_planks
-reject verb=tagsof id=minecraft:oak_planks .*creativecompat:physics/floats
+reject verb=tagsof id=minecraft:oak_planks .*creativeatmosphere:physics/floats
 > summon minecraft:item 11641.5 -60 11025.5 {Tags:["ip12"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:1b}}
 sleep 8
 > execute if entity @e[tag=ip12,x=11640,y=-64,z=11024,dx=2,dy=1.6,dz=2] run say S1IP IP12SANK
 expect \] S1IP IP12SANK$
-shell mv s1_ip12_wood.bak kubejs/data/creativecompat/tags/items/physics/family/wood.json
+shell mv s1_ip12_wood.bak kubejs/data/creativeatmosphere/tags/items/physics/family/wood.json
 > reload
 sleep 20
 > kill @e[type=minecraft:item,x=11639,y=-64,z=11023,dx=20,dy=8,dz=4]

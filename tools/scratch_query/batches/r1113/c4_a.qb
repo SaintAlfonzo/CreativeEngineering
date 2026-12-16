@@ -123,7 +123,7 @@ sleep 3
 > fill 40310 -63 40000 40310 -61 40002 minecraft:lava
 > zq tagsof vintagedelight:golden_egg
 waitlog \[zq\] done 20
-reject item tags of vintagedelight:golden_egg: .*creativecompat:physics/floats
+reject item tags of vintagedelight:golden_egg: .*creativeatmosphere:physics/floats
 > kill @e[type=minecraft:item,x=40290,y=-64,z=39990,dx=40,dy=20,dz=20]
 pace 0.05
 > summon minecraft:item 40300.5 -55 40000.5 {Item:{id:"vintagedelight:golden_egg",Count:1b},Tags:["gew"]}

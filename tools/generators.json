@@ -235,7 +235,7 @@
 			"groups": ["reports", "worldgen"],
 			"dumps": ["dumpbiomes"],
 			"outputs": ["feature_writeup/weather_by_biome.md"],
-			"apply": "nothing to apply: it is a report (precipitation per biome per Serene Seasons sub-season; rain or snow from Creative Elements' TempCurves through tools/temperature_test PrecipTable, needs :creativeElements:compileJava)"
+			"apply": "nothing to apply: it is a report (precipitation per biome per Serene Seasons sub-season; rain or snow from Creative Atmosphere's TempCurves through tools/temperature_test PrecipTable, needs :creativeAtmosphere:compileJava)"
 		},
 		{
 			"id": "structure_live_check",
@@ -604,7 +604,7 @@
 			"script": "tools/item_physics_audit.py",
 			"groups": ["reports", "physics"],
 			"dumps": ["dumpitemsbymod", "dumptags", "dumpgear", "dumpphysics"],
-			"outputs": ["kubejs/data/creativecompat/tags/items/physics/family/", "kubejs/data/creativecompat/tags/items/physics/lava_sinks.json", "feature_writeup/item_physics_leftovers.csv", "feature_writeup/item_physics_audit.md", "kubejs/generation_scripts/physics/item_physics_families.json"],
+			"outputs": ["kubejs/data/creativeatmosphere/tags/items/physics/family/", "kubejs/data/creativeatmosphere/tags/items/physics/lava_sinks.json", "feature_writeup/item_physics_leftovers.csv", "feature_writeup/item_physics_audit.md", "kubejs/generation_scripts/physics/item_physics_families.json"],
 			"apply": "/reload (the family tags are in the pack folder); :creativeCompat: rebuild and install for the jar copy (item_physics.md 9.5, 9.7)"
 		},
 		{

@@ -165,7 +165,7 @@ client rows (creative_split.md 7.8).
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-CMV-02 PASS (clean shutdown, all dimensions saved, no exception).
 
 **Install** (game closed; all at once, the jars only work together): `./gradlew :creativeCommon:installToMods
-:creativeEngineering:installToMods :creativeCompat:installToMods :creativeCalendar:installToMods
+:creativeEngineering:installToMods :creativeCompat:installToMods :creativeAtmosphere:installToMods
 :creativeDevtools:installToMods :creativeDelight:installToMods :creativeBrewing:installToMods
 :creativeWorldgen:installToMods :creativeMagic:installToMods :creativeEquipment:installToMods --offline`. Common's
 install moves `creativeengineering-1.1.09.jar` to `development/creativeCommon/jar_archive/displaced/`. Revert: remove the

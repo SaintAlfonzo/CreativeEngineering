@@ -12,9 +12,9 @@
 @@phase server
 @@date 2026-12-12
 @@reviewed 2026-12-12
-@@jars creativeelements creativecompat creativecalendar creativedevtools
+@@jars creativeatmosphere creativecompat creativeatmosphere creativedevtools
 @@sources feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
-@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMath.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowPileMotion.java
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java
 # r1213b2: summoned cows went missing with spawn-animals off; BR-108 summons tagged mobs only, so it fits
 @@prep spawn-animals=true spawn-npcs=true
 

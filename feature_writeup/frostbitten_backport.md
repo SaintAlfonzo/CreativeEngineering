@@ -29,12 +29,12 @@ built 2026-12-06.
 - **Spawns** (CS-84): vanilla cold biomes at 26.4's weights from the jar's biome modifiers (10: snowy plains, snowy
   slopes, jagged peaks; 25: ice spikes, frozen river, frozen peaks, frozen and deep frozen ocean), groups of 4; the pack
   adds every other snowy biome at 10 and Terralith's ice caves at 50 (`mob_spawns.json` rules `frostbitten_snowy`,
-  `frostbitten_ice_caves`). Creative Elements' cold zombies also turn Frostbitten (`temperature #21`).
+  `frostbitten_ice_caves`). Creative Atmosphere's cold zombies also turn Frostbitten (`temperature #21`).
 - **Parched** (`frostbittenbackport:parched`, `creative-split #7`, CS-120): 26.4's desert skeleton with its texture,
   mesh (an outer wrap on one 64x64 texture), sounds and spawn egg: 16 health, bow shots every 50 ticks on hard and 70
   otherwise (skeletons 20 and 40), arrows give Weakness for 30 s; loot as 26.4 (0 to 2 arrows, 0 to 2 bones, a
   Weakness tipped arrow when a player kills it). Spawns in the desert at weight 50, groups of 4 (biome modifier
-  `parched_desert`). No powder snow conversion and no Camel Husk jockey. Creative Elements turns hot skeletons into it
+  `parched_desert`). No powder snow conversion and no Camel Husk jockey. Creative Atmosphere turns hot skeletons into it
   (`temperature #82`).
 - **Ice ball** (stacks to 16): thrown like a snowball (by hand, dispenser, Frostbitten); deals its speed x 1.3 rounded
   up (2 from a player, 3 from a Frostbitten). No recipe in the jar (26.4 has none); the pack's are in section 1.1.

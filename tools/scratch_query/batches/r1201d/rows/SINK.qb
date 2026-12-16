@@ -42,7 +42,7 @@ look the two pigs sink to equal depth (the F5 third-person view of the row is th
 do {"macro": "clean_shot_end"}
 ## CQ-SINK-03
 @group client
-@commands BR-56: drop items on wool, sand, slime; then add sand to `creativecompat:sinking_hides_items` in `blocktags.js`, `/reload`
+@commands BR-56: drop items on wool, sand, slime; then add sand to `creativeatmosphere:sinking_hides_items` in `blocktags.js`, `/reload`
 @pass LOOK: items lie on the texture; after the edit the sand item sinks in, wool unchanged; revert the edit
 @fails `HIDES_ITEMS` check in `support`; ItemPhysic renders through `EntityRenderDispatcher#render`
 @reviewed 2026-11-30
@@ -62,7 +62,7 @@ do {"wait": "chunks"}
 > summon minecraft:item -1.5 101.3 2.5 {Item:{id:"minecraft:apple",Count:8b},PickupDelay:32767s}
 do {"wait": 40}
 shot items_on_blocks
-look the three apple stacks lie on the wool (middle), sand (+x, screen left) and slime (-x, screen right) textures, all in frame. The tag-edit half (add sand to `creativecompat:sinking_hides_items` in blocktags.js, /reload, the sand item sinks in, revert) edits a pack script: do it by hand in the same session
+look the three apple stacks lie on the wool (middle), sand (+x, screen left) and slime (-x, screen right) textures, all in frame. The tag-edit half (add sand to `creativeatmosphere:sinking_hides_items` in blocktags.js, /reload, the sand item sinks in, revert) edits a pack script: do it by hand in the same session
 do {"macro": "clean_shot_end"}
 
 @@section 2
@@ -193,7 +193,7 @@ count has the following entity data: == 29
 @group client
 @commands BR-90: first person, walk slowly across the rows of CQ-SINK-04 and from a 7-layer sand onto a sand block; drop an item on each
 @pass LOOK: the same sink at every block and count, no pop at the seams; items lie on top
-@fails `SinkingRender.support` surface layer branch; `#creativecompat:surface_layers` or `#creativecompat:sinking` missing the block
+@fails `SinkingRender.support` surface layer branch; `#creativeatmosphere:surface_layers` or `#creativeatmosphere:sinking` missing the block
 @superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-SINK-06
@@ -332,7 +332,7 @@ expect verb=makes id=\S*sand_from_sand_layers result=minecraft:sand\*1
 @group A
 @commands BR-94: `cdevtest use` cobblestone on 1 layer of sand, both ashes, salt, fodder and sawdust; on 1, 3 and 4 layers of snow, oak leaf pile and bamboo leaves; on 4 of salt; break 5 layers of sand and of fodder
 @pass surface layers stay (block on top); walk-through layers of 1 and 3 replaced, 4 not; sand drops 5 layers; note what fodder drops
-@fails `SurfaceLayers.replaceable`, `#creativecompat:replaceable_layers`; salt `SaltLayerBlock.canBeReplaced`
+@fails `SurfaceLayers.replaceable`, `#creativeatmosphere:replaceable_layers`; salt `SaltLayerBlock.canBeReplaced`
 @client false
 @phase server
 @reviewed 2026-12-04

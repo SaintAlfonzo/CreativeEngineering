@@ -417,7 +417,7 @@ global.removedItems.push(
 	// TODO temperature #46).
 	i.brittle_ice,
 	// Cold Sweat's chameleon leaves the game (plan_cold_sweat.md CS-116, TODO temperature #62; the mob itself is
-	// Creative Elements' temperature/coldsweat/NoChameleon). Its molt stays as Thermoweave Fiber.
+	// Creative Atmosphere's temperature/coldsweat/NoChameleon). Its molt stays as Thermoweave Fiber.
 	i.cs_chameleon_spawn_egg
 );
 

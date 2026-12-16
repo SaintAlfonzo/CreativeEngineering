@@ -9,9 +9,9 @@ Written for: the owner and agents working on the split. Own mod `creativecompat`
 `creativecompat-1.0.0.jar`, side both): the pack's tweaks to third-party mods that have no wider system of their own,
 plus the features moved from Creative Common and Raspberry Pie in wave 2 (section 1).
 
-> **Moved to Creative Elements (2026-12-06, row `creative-split #1`):** surface and pass-through (`surface/`), melting,
+> **Moved to Creative Atmosphere (2026-12-06, row `creative-split #1`):** surface and pass-through (`surface/`), melting,
 > item physics, gravity, shrapnel, the field of view part of Fleet Footed and the Snow! Real Magic code now live in
-> [creative_elements.md](creative_elements.md) (`development/creativeElements`, config `creativeelements-common.toml`,
+> [creative_elements.md](creative_elements.md) (`development/creativeAtmosphere`, config `creativeatmosphere-common.toml`,
 > where [agent_notes/creative-elements-split.md](agent_notes/creative-elements-split.md) lists every path). Sections below
 > that describe them under `creativecompat/` give the pre-split paths; ids keep the `creativecompat` namespace.
 
@@ -178,7 +178,7 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   through `global.tooltips` (published by `client_scripts/tooltips.js`), at event time.
 
 - **Wave 2 carve from Creative Common (2026-11-24; [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md), TODO `creative-common-publish #17`, `raspberry-pie-publish #25`):**
-  - Melting ([melting.md](melting.md)): `melting/` (Melting, MeltTags, SaltableTooltip), mixins `MeltingBlockStateMixin`, `BiomeMeltMixin`, `VanillaLightMeltMixin`, `RareIceNoInsertMixin` (no hand insertion into ice, Rare Ice from world generation only), `RareIceLightMeltMixin` (rare_ice) and `EndFireMixin`; `[melting]` in `creativecompat-common.toml` (all keys, `endNoFire` included); tags `creativecompat:melting/*`; lang key `creativecompat.tooltip.saltable`; enable keys `[mixins] meltingBlockState`, `biomeMelt`, `vanillaLightMelt`, `endFire`. Creative Delight's salt code calls `creativecompat.melting.Melting`.
+  - Melting ([melting.md](melting.md)): `melting/` (Melting, MeltTags, SaltableTooltip), mixins `MeltingBlockStateMixin`, `BiomeMeltMixin`, `VanillaLightMeltMixin`, `RareIceNoInsertMixin` (no hand insertion into ice, Rare Ice from world generation only), `RareIceLightMeltMixin` (rare_ice) and `EndFireMixin`; `[melting]` in `creativecompat-common.toml` (all keys, `endNoFire` included); tags `creativeatmosphere:melting/*`; lang key `creativecompat.tooltip.saltable`; enable keys `[mixins] meltingBlockState`, `biomeMelt`, `vanillaLightMelt`, `endFire`. Creative Delight's salt code calls `creativecompat.melting.Melting`.
   - Glass shards ([glass_shards.md](glass_shards.md)): `loot/GlassShardsModifier`, serializer `creativecompat:glass_shards`, definition, Forge list entry (replace false) and the `glm_entries.json` fragment (Common ships none).
   - Sack sneak pick-up ([storage_audit.md](storage_audit.md) 7): `storage/SneakPickup`, tag `#creativecompat:sneak_pickup`, script `tags/sneak_pickup_tags.js`.
   - Create: Gravity low gravity ([creative_engineering.md](creative_engineering.md) 7): `gravity/LowGravity` and the `LowGravity*` mixins for items, blocks, projectiles and boats, `CreateGravityConfigAccessor`, `LowGravityItemPhysicMixin` (needs ItemPhysic and Create Gravity) and `CreateGravityServerStartMixin` (the dedicated-server start fix, split from Common's `CreateGravityDimensionMixin`); gated on create_gravity [1.2.0,1.3). Common keeps `CreateGravityDimensionMixin` and `[perf] gravityLimitDimensions` / `gravityDimensions` (W2-4), exposed as `perf/GravityDimensions`, which `LowGravity` asks.

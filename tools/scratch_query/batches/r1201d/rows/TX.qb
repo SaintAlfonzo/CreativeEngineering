@@ -153,7 +153,7 @@ expect verb=energy energy=none
 @group A
 @commands `fill 900 -61 902 915 -61 917 minecraft:farmland`; `fill 900 -60 902 915 -60 917 minecraft:wheat`; `cdevtest ages 900 -60 902 915 -60 917 minecraft:wheat`; `cdevtest randomtick 900 -60 902 915 -60 917 20`; `cdevtest ages 900 -60 902 915 -60 917 minecraft:wheat`; `cdevtest count 900 -61 902 915 -60 917 #minecraft:crops`
 @pass first ages `n=256 mean=0.000 hist=0:256`; randomtick `rounds=20 block_ticks=5120 changed=` over 100, `equiv_game_ticks=27306` (randomTickSpeed 3); second ages mean over 1.0; count `n=256 on=minecraft:farmland:256`
-@fails crops not growing: a season or growth rule cancels CropGrowEvent (Creative Calendar season at the biome: `/cdevtest state` biome, `/zq season`); block_ticks 0: `isRandomlyTicking` false for the state
+@fails crops not growing: a season or growth rule cancels CropGrowEvent (Creative Atmosphere season at the biome: `/cdevtest state` biome, `/zq season`); block_ticks 0: `isRandomlyTicking` false for the state
 @from batches/r1116/tx.qb passed
 # forceload in-row since r1118 (judge-13, 2026-11-18): the section text's forceload was never a row step
 > forceload add 896 880 1007 927
@@ -471,7 +471,7 @@ look dump json: class=in_tag for snow 1-8, the IW leaf piles + azalea_flower_pil
 ## SQ-TX-18 | cdevreload compat with Compat loaded (boot 1 part)
 @family server/load/pack
 @group A
-@commands Compat swapped in: `cdevreload compat`; then SQ-PS15B-12 uses it. A second boot with `SKIPSWAP` and, from `OUT/srv/mods/`, the Compat jar plus the 8 Creative jars that require it (creativebrewing, creativecalendar, creativedelight, creativeengineering, creativeequipment, creativeloot, creativemagic, creativeworldgen; their mods.toml list `creativecompat` as mandatory, so Forge refuses the boot while any stays): `cdevreload compat`, `cdevtest help`
+@commands Compat swapped in: `cdevreload compat`; then SQ-PS15B-12 uses it. A second boot with `SKIPSWAP` and, from `OUT/srv/mods/`, the Compat jar plus the 8 Creative jars that require it (creativebrewing, creativeatmosphere, creativedelight, creativeengineering, creativeequipment, creativeloot, creativemagic, creativeworldgen; their mods.toml list `creativecompat` as mandatory, so Forge refuses the boot while any stays): `cdevreload compat`, `cdevtest help`
 @pass first boot: log line `[cdevreload] compat: ` followed by CompatConfigReload's result (not "not loaded yet"); second boot: `Unknown or incomplete command` for cdevreload, no ERROR or NoClassDefFoundError naming `creativecompat` at load, `cdevtest help` works
 @fails boot refused with "requires creativecompat": one of the 8 dependent jars is still in `mods/`; `CompatReloadCommand` registered outside the `ModList.isLoaded("creativecompat")` guard in `CreativeDevtools`
 @from batches/r1116/tx.qb passed
@@ -480,25 +480,25 @@ sleep 2
 expect \[cdevreload\] compat:
 reject not loaded yet
 
-## SQ-TX-19 | season (moved from /zq, Creative Calendar read reflectively)
+## SQ-TX-19 | season (moved from /zq, Creative Atmosphere read reflectively)
 @family server/data/pack
 @reviewed 2026-11-17
 @group A
-@jars creativedevtools creativecalendar
-@commands `cdevtest season minecraft:plains,minecraft:desert,minecraft:snowy_plains`; `cdevtest season minecraft:plains minecraft:jungle`; `cdevtest season minecraft:bogus`; `cdevtest tag biome creativecalendar:seasons/arid`
+@jars creativedevtools creativeatmosphere
+@commands `cdevtest season minecraft:plains,minecraft:desert,minecraft:snowy_plains`; `cdevtest season minecraft:plains minecraft:jungle`; `cdevtest season minecraft:bogus`; `cdevtest tag biome creativeatmosphere:seasons/arid`
 @pass one line per biome `verb=season biome=<id> type=<TEMPERATE|COLD|TROPICAL|DRY|ARID|FROZEN|PERMANENT_*|null> enabled=true` (3 lines, then 2 for the space form); bogus `error="no biome minecraft:bogus"` `done=0`; desert `type=ARID` exactly when the arid tag lists minecraft:desert; the types match what `/zq season` printed in older run docs
-@fails `TestJudges.season`: `error="Creative Calendar not loaded"` with Calendar in mods = the class name `com.SaintAlfonzo.creativecalendar.seasons.SeasonTypes` moved; `enabled=false` and every type null = Calendar seasons switched off in the scratch toml
+@fails `TestJudges.season`: `error="Creative Atmosphere not loaded"` with Calendar in mods = the class name `com.SaintAlfonzo.creativeatmosphere.seasons.SeasonTypes` moved; `enabled=false` and every type null = Calendar seasons switched off in the scratch toml
 @absent minecraft:bogus (the negative case: no such biome)
 > cdevtest season minecraft:plains,minecraft:desert,minecraft:snowy_plains
 > cdevtest season minecraft:plains minecraft:jungle
 > cdevtest season minecraft:bogus
-> cdevtest tag biome creativecalendar:seasons/arid
+> cdevtest tag biome creativeatmosphere:seasons/arid
 expect verb=season biome=minecraft:plains type=\S+ enabled=true
 expect verb=season biome=minecraft:snowy_plains type=\S+ enabled=
 expect verb=season biome=minecraft:jungle type=
 expect verb=season error="no biome minecraft:bogus"
 expect verb=season done=0
-reject Creative Calendar not loaded|Exception|\tat
+reject Creative Atmosphere not loaded|Exception|\tat
 look desert type=ARID only if the arid tag line lists minecraft:desert; snowy_plains FROZEN or COLD
 
 ## SQ-TX-20 | floating (moved from /zq)

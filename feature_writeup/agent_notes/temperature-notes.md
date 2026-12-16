@@ -4,10 +4,10 @@
 Mechanics and gotchas of the temperature plan ([plan_cold_sweat.md](../plan_cold_sweat.md), finished 2026-12-13). How
 the features work: [cold_sweat.md](../cold_sweat.md), [weather.md](../weather.md), [creative_elements.md](../creative_elements.md).
 
-- **Precipitation rule.** Creative Elements `Precipitation` decides rain or snow as one bool from the biome's season
+- **Precipitation rule.** Creative Atmosphere `Precipitation` decides rain or snow as one bool from the biome's season
   value and the time of day, fixed height snowlines, cave values and the 25 edge; height temperature never decides it.
   The harness `tools/temperature_test/.../PrecipTable.java` calls `TempCurves.precipSnows` (the method `Precipitation`
-  uses) and `tools/gen_weather_table.py` runs it to write `weather_by_biome.md`; compile `:creativeElements:compileJava`
+  uses) and `tools/gen_weather_table.py` runs it to write `weather_by_biome.md`; compile `:creativeAtmosphere:compileJava`
   first or the table shows the old rule ([weather-by-biome](weather-by-biome.md)). `tools/test_temperature.sh` checks it.
 - **Calendar and Elements boundary.** Calendar keeps time, season types, crop seasons and the Serene Seasons melt mixins;
   the snow line, y80 rule, per-biome snow seasons and height snow hook live in Elements. Calendar calls an Elements

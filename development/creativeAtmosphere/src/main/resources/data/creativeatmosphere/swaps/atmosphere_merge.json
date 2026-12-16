@@ -1,0 +1,23 @@
+{
+	"_comment": "Creative Calendar and Creative Elements became Creative Atmosphere (creative-split #5, #20). Effects, items, blocks, menus and entities of both, and the creativecompat ids of their code, keep working in old worlds. Never prune.",
+	"namespaces": {
+		"creativeelements": "creativeatmosphere",
+		"creativecalendar": "creativeatmosphere"
+	},
+	"replaces": {
+		"creativeatmosphere:falling_layer": [
+			"creativecompat:falling_layer"
+		],
+		"creativeatmosphere:shrapnel": [
+			"creativecompat:shrapnel"
+		],
+		"creativeatmosphere:bamboo_leaves_full": [
+			"creativecompat:bamboo_leaves_full"
+		]
+	},
+	"capabilities": {
+		"creativeatmosphere:pass_counts": [
+			"creativecompat:pass_counts"
+		]
+	}
+}

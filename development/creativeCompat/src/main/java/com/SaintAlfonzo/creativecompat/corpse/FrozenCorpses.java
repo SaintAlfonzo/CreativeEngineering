@@ -26,7 +26,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * row temperature #114) and {@code [corpses] frozenRiseTime} ticks have passed, raises them: a stray corpse as a
  * clothless stray ({@link BareStray}), a Frostbitten corpse as a Frostbitten (Frostbitten Backport; a bare stray
  * without it). The risen mob wears and holds exactly what was left on the corpse, drops all of it, never despawns and
- * carries {@link #RISEN}, so no spawn dressing (Creative Elements' UndeadClothes) adds anything.
+ * carries {@link #RISEN}, so no spawn dressing (Creative Atmosphere's UndeadClothes) adds anything.
  */
 public final class FrozenCorpses {
 	private FrozenCorpses() {}
@@ -51,7 +51,7 @@ public final class FrozenCorpses {
 		return (byte) ((flags & CorpseState.FLAG_FROZEN_STRAY) != 0 ? 1 : 0);
 	}
 
-	/** Persistent-data mark of a mob risen from a frozen corpse; Creative Elements' UndeadClothes reads the same key. */
+	/** Persistent-data mark of a mob risen from a frozen corpse; Creative Atmosphere's UndeadClothes reads the same key. */
 	public static final String RISEN = "creativecompat:risen_corpse";
 
 	/**

@@ -9,7 +9,7 @@
 @@feature effects
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativecommon creativecalendar creativebrewing creativedelight creativedevtools
+@@jars creativecommon creativeatmosphere creativebrewing creativedelight creativedevtools
 
 ## CQ-EF-01 | Effect names, JEED pages and descriptions, hidden effects, removed items
 @group client
@@ -244,9 +244,9 @@ look EF-03: the second player line under Comfort has health 1.0 to 2.0 higher th
 @group client
 @commands hover the Serene Seasons calendar; a fresh wine; `/wine clock add 1 day`, `add 8 day`, `add 24 day`; `/ccaltime`; `/ccaltime date add 40 day`, `/ccaltime date reset`, `/ccaltime date`; `/ccaltime date next day`; a wine in a dark rack and one under sky
 @pass TI-15 / TI-22: calendar shows day, sub-season, year, time of day, real time to the next sub-season, matching `/ccaltime`, no Vinery calendar; TI-11 / TI-18: one day older, 8 days -> one month older and one sub-season on, JEI Wine Aging 8 h per month; TI-19: 24 days -> level 1, months not years; TI-12 / TI-20: x2.0 in the dark (WTHIT, tooltip, `/wine info`); TI-32: reset -> "Year 1, Early Spring, day 1 of 8, 7:42 am (world day 1)", daytime 0; TI-36: `next day` moves SeasonHUD by exactly 1
-@fails Creative Calendar's clock (CalendarTime, ccaltime command), the port's wine clock
+@fails Creative Atmosphere's clock (CalendarTime, ccaltime command), the port's wine clock
 @sources feature_writeup/time.md
-@code development/creativeCalendar/src/main development/creativeBrewing/members/vinery/src/main
+@code development/creativeAtmosphere/src/main development/creativeBrewing/members/vinery/src/main
 @from TI-11 TI-12 TI-15 TI-18 TI-19 TI-20 TI-22 TI-32 TI-36
 > ccaltime
 > ccaltime date add 40 day
@@ -277,30 +277,30 @@ look the calendar tooltip READ against the first `/ccaltime` reply; the wine too
 @group client
 @commands `dayMinutes = 22.5` in Create's Configs screen; `enable_show_day = SHOW_WITH_TOTAL_DAYS`; preset SERVER then `daysPerSubSeason` 10 and back; dedicated server with `daysPerSubSeason = 5`
 @pass TI-03: the sun moves twice as fast at once, `/ccaltime` daySpeed 0.544; TI-08: "Day x/24" in temperate, arid / frozen through the 96-day year; TI-28: fresh config SINGLEPLAYER, monthsPerLevel 1, SERVER -> 3 and `/wine time` 3 months per level, 10 days -> CUSTOM, 8 -> SERVER; TI-14: a fresh client on the server shows "Day x/15"
-@fails creativecalendar-common.toml listeners, SeasonHudHelperMixin, preset logic
+@fails creativeatmosphere-common.toml listeners, SeasonHudHelperMixin, preset logic
 @sources feature_writeup/time.md
-@code development/creativeCalendar/src/main
+@code development/creativeAtmosphere/src/main
 @from TI-03 TI-08 TI-14 TI-28
 @reviewed 2026-12-08
-# the Configs screen writes creativecalendar-common.toml; a file edit takes the same path (Forge's watcher ->
+# the Configs screen writes creativeatmosphere-common.toml; a file edit takes the same path (Forge's watcher ->
 # ModConfigEvent.Reloading -> TimePresets.reconcile + TimePush.push, TimePush.java), logging "[time] <key> <old> -> <new>"
 # and "[time] preset X -> Y". Keys: [time] preset, [time.day] dayMinutes, [time.seasons] daysPerSubSeason,
 # [time.wine] monthsPerLevel. SeasonHUD: seasonhud-client.toml [SeasonHUD.Season] enable_show_day. TI-14 (a fresh
 # client on a dedicated server with daysPerSubSeason 5) needs `qrun.py pair`: by hand
-shell grep -E '^\s*(preset|monthsPerLevel|daysPerSubSeason|dayMinutes)\s*=' config/creativecalendar-common.toml
+shell grep -E '^\s*(preset|monthsPerLevel|daysPerSubSeason|dayMinutes)\s*=' config/creativeatmosphere-common.toml
 # TI-28: fresh config is SINGLEPLAYER, monthsPerLevel 1; SERVER -> 3; 10 days -> CUSTOM; 8 -> SERVER
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time preset '"SERVER"'
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time preset '"SERVER"'
 waitlog \[time\] wine\.monthsPerLevel 1 -> 3 40
 > wine time
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.seasons daysPerSubSeason 10
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time.seasons daysPerSubSeason 10
 waitlog \[time\] preset SERVER -> CUSTOM 40
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.seasons daysPerSubSeason 8
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time.seasons daysPerSubSeason 8
 waitlog \[time\] preset CUSTOM -> SERVER 40
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time preset '"SINGLEPLAYER"'
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time preset '"SINGLEPLAYER"'
 waitlog \[time\] wine\.monthsPerLevel 3 -> 1 40
 # TI-03: dayMinutes 22.5 doubles the day speed at once
 > ccaltime
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 22.5
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time.day dayMinutes 22.5
 waitlog \[time\] .*dayMinutes|\[time\] preset SINGLEPLAYER -> CUSTOM 40
 > ccaltime
 expect speeds 0\.544 by day
@@ -308,8 +308,8 @@ do {"look": {"yaw": 0, "pitch": -60}}
 shot ti03_sky_a
 do {"wait": 200}
 shot ti03_sky_b
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time.day dayMinutes 45.0
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecalendar-common.toml time preset '"SINGLEPLAYER"'
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time.day dayMinutes 45.0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time preset '"SINGLEPLAYER"'
 sleep 5
 # TI-08: the HUD shows "Day x/24" with the totals option (the pack's seasonhud-client.toml already sets
 # enable_show_day = "SHOW_WITH_TOTAL_DAYS", checked by the shell line)
@@ -324,9 +324,9 @@ look TI-28: the first shell line shows preset SINGLEPLAYER and monthsPerLevel 1,
 @group client
 @commands SeasonHUD and rain in a desert, snowy plains, a desert river, a jungle river, arid highlands, painted mountains, temperate highlands, skylands summer / winter / spring / autumn, taiga, windswept hills, at the listed sub-seasons
 @pass WE-02 / WE-12 / WE-13 / WE-14 / WE-18 / WE-19 / WE-20 / WE-24 / WE-26 / WE-32 / WE-33 / WE-34 / WE-35 as written in weather.md
-@fails SeasonTypes (Creative Calendar), PrettyRainSeasonMixin, the HUD mixins
+@fails SeasonTypes (Creative Atmosphere), PrettyRainSeasonMixin, the HUD mixins
 @sources feature_writeup/weather.md
-@code development/creativeCalendar/src/main
+@code development/creativeAtmosphere/src/main
 @from WE-02 WE-12 WE-13 WE-14 WE-18 WE-19 WE-20 WE-24 WE-26 WE-32 WE-33 WE-34 WE-35
 @draft needs owner: every check is in a real biome (desert, snowy plains, rivers, highlands, skylands, taiga) and the C1 client world is a one-biome void world with no /fillbiome in 1.19.2; it needs a normal-world client spec per biome group (client_capture.md 2.5), the owner's call, or a hand pass
 
@@ -338,7 +338,7 @@ look TI-28: the first shell line shows preset SINGLEPLAYER and monthsPerLevel 1,
 @pass WE-30: rain up to y 319, snow y 320 to about 360, nothing above, `P:` at or below the ground count; WE-25: in plains mid_summer Cool Rain's per-block sounds play; WE-36: DH clouds at y 350, nothing at y 520, rain reaches the cloud layer, vanilla clouds at the same height; WE-17: with seasons off deserts rain in Mid Wet (desert half by hand)
 @fails the rain height mixins, the cloud height config
 @sources feature_writeup/weather.md
-@code development/creativeCalendar/src/main
+@code development/creativeAtmosphere/src/main
 @from WE-17 WE-25 WE-30 WE-36
 > weather rain 6000
 > season set mid_summer
@@ -507,13 +507,13 @@ look FTH-12: an effects READ shows flesh_infection after one of the four eats (7
 @code development/creativeCommon/src/main
 @from TN-04 TN-13
 @reviewed 2026-12-08
-# shrapnel dials: config/creativeelements-common.toml [shrapnel] count (24), maxDistance (12), damage (3),
-# itemBlastDamageFactor (0.5) (ElementsConfig.java); the iron shield is minecraft:shield (physical 40 %, shields.md).
+# shrapnel dials: config/creativeatmosphere-common.toml [shrapnel] count (24), maxDistance (12), damage (3),
+# itemBlastDamageFactor (0.5) (AtmosphereConfig.java); the iron shield is minecraft:shield (physical 40 %, shields.md).
 # Raise: off-hand shield + `pbot useitem NAME off 400` (r1204 w3_play.qb SQ-W3G-07). TN-04 runs with count 256 so
 # both bots 10 blocks out (outside the blast, inside the shrapnel reach) take hits; TN-13 with count 0 so only the
 # blast hurts: a TNT item burnt on a lit campfire against a primed TNT, each 5 blocks from a bot
 pace 0.5
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml shrapnel count 256
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel count 256
 restart
 > gamerule doMobSpawning false
 > forceload add 12064 12640 12111 12687
@@ -552,7 +552,7 @@ sleep 4
 > data get entity tn41a Inventory[{Slot:-106b}].tag.Damage
 > pbot remove tn41a
 > pbot remove tn41b
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml shrapnel count 0
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel count 0
 restart
 > forceload add 12064 12640 12111 12687
 sleep 2
@@ -583,6 +583,6 @@ sleep 8
 count verb=player name=tn41[cd] >= 4
 > pbot remove tn41c
 > pbot remove tn41d
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml shrapnel count 24
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel count 24
 restart
 look TN-04: tn41a (shield raised) loses less health than tn41b over the two bursts, each of its hits about 60 % of a bare hit (damage 3 -> 1.8), and the shield Damage line is set; TN-13: tn41c (item blast) loses about half the health tn41d (primed TNT) loses, and both are pushed about as far east (x after the blast against 12080.5)

@@ -1,4 +1,4 @@
-# Melting: salt, fire and lava melt ice and snow (Creative Elements)
+# Melting: salt, fire and lava melt ice and snow (Creative Atmosphere)
 
 Creative Compat (`development/creativeCompat`, package `creativecompat/melting/`; moved out of Creative Common 2026-11-24, wave 2 carve, TODO `creative-common-publish #17`, [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md)); state is in the
 TODO rows below and the scratch queue (section 7). Plan: [plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 3.8 (owner, 2026-11-14). TODO
@@ -6,11 +6,11 @@ TODO rows below and the scratch queue (section 7). Plan: [plan_bugfix_1114.md](o
 [plan_post_scratch_1115.md](old_plans_need_execute/plan_post_scratch_1115.md) G7, G8; TODO `tooling/scratch-1115-follow-ups #20`. G11 rulings
 and E1 frozen decor built 2026-11-17 (lane C1, plan G12; TODO `#20`, `#22`, `#9`). Related: [salt.md](salt.md) (The Salt's item click and the switched-off block melt).
 
-> **Code moved (2026-12-06, row `creative-split #1`):** `melting/` and its mixins are now in Creative Elements
-> (`development/creativeElements/.../creativeelements/melting/`, config `[melting]` in `creativeelements-common.toml`, tags
-> script `kubejs/data/creativeelements/kubejs/tags/melting_tags.js`, headless test `tools/test_melting.sh` under
-> `tools/melting_test/com/SaintAlfonzo/creativeelements/melting/`); see [creative_elements.md](creative_elements.md). Tag ids keep
-> the `creativecompat:melting/` namespace. Mentions of Creative Compat below are the pre-split state.
+> **Code moved (2026-12-06, row `creative-split #1`):** `melting/` and its mixins are now in Creative Atmosphere
+> (`development/creativeAtmosphere/.../creativeatmosphere/melting/`, config `[melting]` in `creativeatmosphere-common.toml`, tags
+> script `kubejs/data/creativeatmosphere/kubejs/tags/melting_tags.js`, headless test `tools/test_melting.sh` under
+> `tools/melting_test/com/SaintAlfonzo/creativeatmosphere/melting/`); see [creative_elements.md](creative_elements.md). Tag ids keep
+> the `creativeatmosphere:melting/` namespace. Mentions of Creative Compat below are the pre-split state.
 
 ## 0. At a glance
 
@@ -27,7 +27,7 @@ melt ticks (about every 5 s), plus its random ticks.
 | lava | within 4 blocks | within 2 (`slowLavaRange`) | touching only: one step down |
 
 - Hot places (G11): in an ultra-warm dimension (the Nether) every target but blue ice and permafrost, and in a hot
-  biome (`#creativecompat:melting/hot`: Creative Calendar's arid, dry and tropical season types) ice, snow and frozen
+  biome (`#creativeatmosphere:melting/hot`: Creative Atmosphere's arid, dry and tropical season types) ice, snow and frozen
   decor (not packed ice or cryosol), take a melt tick every `hotMeltTickInterval` = 20 ticks (15 to 25) with no
   source, rolling `meltChance` (0.4; the slow tier too, so packed ice and cryosol melt rapidly in the Nether, owner
   2026-11-17). Packed ice placed in the Nether steps to ice, then air; cryosol steps to dirt. Snow on blue ice or
@@ -50,15 +50,15 @@ melt ticks (about every 5 s), plus its random ticks.
   grass, fern -> glass, pane, grass, fern; thin ice -> water (air when ultra-warm); coarse snow -> gravel; frost, icicle
   and the 5 snow brick blocks -> air. Snow bricks are `sluggish` (`sluggishMeltFactor` 0.25 of their chance) and vanish
   in the Nether like snow. Philips Ruins frozen prismarine never melts.
-- Salt melts only `#creativecompat:melting/saltable` (ice, frosted ice, Rare Ice, snow, snow block, powder snow,
+- Salt melts only `#creativeatmosphere:melting/saltable` (ice, frosted ice, Rare Ice, snow, snow block, powder snow,
   packed ice, cryosol, the frozen decor, AP packed ice). Product: a `saltProducts` row (packed ice -> ice, cryosol ->
   dirt), else the heat product (`meltProducts`, `slowSteps`), shared properties copied, else water for ice
   (`placeWater`), else air; snow loses layers instead. A salt block's melt removes 1 layer 55%, 2 layers
   35%, 3 layers 10% (`saltSourceSnowLayerOdds`, snow_real_magic.md R18; was 1); one salt dispense or Salt Melt use
   (`meltStep`) removes `saltMeltSnowLayers` = 4 (R18, was 3), a snow block counting as 8 (it becomes 4 layers). Items of saltable blocks show a gray "Saltable" tooltip line; Salt and Salt Melt show "Usable on ice and snow".
-- Snow resting on `#creativecompat:melting/keeps_snow` (blue ice, IW permafrost) ignores fire, lava, magma and
+- Snow resting on `#creativeatmosphere:melting/keeps_snow` (blue ice, IW permafrost) ignores fire, lava, magma and
   vanilla light melting; salt still melts it (G6 4b).
-- Magma (`#creativecompat:melting/magma`): snow within `magmaInstantRange` = 2 melts at once (on placement, on
+- Magma (`#creativeatmosphere:melting/magma`): snow within `magmaInstantRange` = 2 melts at once (on placement, on
   magma's tick, on the snow's melt tick); no snow forms from snowfall and no water freezes within `fireRange` = 3
   (`magmaStopsFreezing`, server weather only, not world generation).
 - Chances per roll: `meltChance` 0.4, `snowLayerMeltChance` 0.8 per layer, `slowMeltChance` 0.05 per tier, times
@@ -74,7 +74,7 @@ melt ticks (about every 5 s), plus its random ticks.
   lanterns no longer melt ice or snow layers. Torches, lanterns and glowstone melt through the fire rule (3 blocks).
   `vanillaLightMelting = true` brings vanilla's light melt back (it then runs beside this system).
 - Not touched: Serene Seasons' seasonal melt, Immersive Weathering's ice melt (section 6).
-- Water freezing (plan_cold_sweat.md 2.12, `temperature #17`, Creative Elements `temperature/Freezing`): covered water
+- Water freezing (plan_cold_sweat.md 2.12, `temperature #17`, Creative Atmosphere `temperature/Freezing`): covered water
   does not freeze at block light 10 or more, with magma within `fireRange`, or where heat sources lift its temperature
   past the cold edge, so it never refreezes what a source here melts; its own thaw runs only on covered ice touching
   water, at the chilly edge (hysteresis).
@@ -103,7 +103,7 @@ melt ticks (about every 5 s), plus its random ticks.
   its own scheduled ticks). Lava skips its own scan in ultra-warm dimensions (lava seas; Nether ice still finds lava
   by its random tick). G11: in ultra-warm dimensions lava scans only its 6 touching blocks (blue ice beside Nether
   lava; the rest melts as a hot place).
-- Hot places: `Melting.isHot` (ultra-warm dimension, or `getNoiseBiome` in `#creativecompat:melting/hot` for the
+- Hot places: `Melting.isHot` (ultra-warm dimension, or `getNoiseBiome` in `#creativeatmosphere:melting/hot` for the
   meltable tier) on the target's random tick, its melt tick and on placement (`onPlaced` schedules the first tick, as
   packed ice and cryosol do not random tick); `hotTick` rolls, melts as heat would and schedules the next tick at
   `hotMeltTickInterval`.
@@ -142,7 +142,7 @@ melt ticks (about every 5 s), plus its random ticks.
   `fireRange` (palette check first). Serene Seasons' patch inside `shouldFreeze` runs after it.
 - Saltable tooltip: `melting/SaltableTooltip` (client, `ItemTooltipEvent`), lang `creativecompat.tooltip.saltable`.
   The same handler adds a gray "Usable on ice and snow" line (lang `creativecompat.tooltip.salt_use`) to items in the
-  item tag `creativecompat:melting/salt_items` (`MeltTags.SALT_ITEMS`, dict key `i.t_melt_salt_items`; filled in
+  item tag `creativeatmosphere:melting/salt_items` (`MeltTags.SALT_ITEMS`, dict key `i.t_melt_salt_items`; filled in
   `melting_tags.js`): the salt dust `vintagedelight:salt_dust` ("Salt") and Salt Melt (2026-11-25,
   `creative-common-publish #22`). The Salt's own `salt:salt` is the merged duplicate ([item_merges.md](item_merges.md)
   2.9) and keeps the removed-item line (`#23`).
@@ -181,7 +181,7 @@ melt ticks (about every 5 s), plus its random ticks.
 
 ## 3. Tags
 
-Block tags under `creativecompat:melting/`, filled by Creative Compat's
+Block tags under `creativeatmosphere:melting/`, filled by Creative Compat's
 `kubejs/data/creativecompat/kubejs/tags/melting_tags.js` through `global.tags`; every mod's line is guarded by
 `global.has`. Ids and globs are `block_dict.js` keys (`b.t_melt_*`, `b.melt_fire_*`, ...). The Java side
 (`melting/MeltTags.java`) works with any tag empty, so Compat runs without The Salt or Vintage Delight.
@@ -231,8 +231,8 @@ Block tags under `creativecompat:melting/`, filled by Creative Compat's
 - `keeps_snow` (2026-11-17): blue ice, IW permafrost.
 - `magma` (2026-11-17): magma block, AP Molten Nether Bricks (G11; the only magma-like block in the 2026-11-17 dump:
   light 3, made to random tick). The Java side treats every magma block as a fire source too.
-- Biome tag `hot` (G11): `#creativecalendar:seasons/arid`, `/dry` (savannas, shrublands; owner 2026-11-17) and `/tropical` (only with
-  Creative Calendar loaded); the Nether counts by its ultra-warm dimension type.
+- Biome tag `hot` (G11): `#creativeatmosphere:seasons/arid`, `/dry` (savannas, shrublands; owner 2026-11-17) and `/tropical` (only with
+  Creative Atmosphere loaded); the Nether counts by its ultra-warm dimension type.
 
 The modded list is the 2026-11-13 `/dumpall` (`kubejs/exported/tags/block_tags_by_block.json`, tagged blocks only),
 re-grepped 2026-11-14 for torch / lantern / sconce / brazier / candelabra (same 131 ids). Light levels could not be
@@ -244,7 +244,7 @@ Moved 2026-11-24 from `creativecommon-common.toml` (every key, `endNoFire` inclu
 runs before the config registers: when Compat's toml is new it copies Common's whole `[melting]` section (log `[swaps] config sections [melting] carried over`);
 when Compat's toml exists without `[melting]` it merges the section (`... merged ...`); when nothing was copied and Common's file still has
 `[melting]` it logs one WARN naming it. Common then drops its old section on Forge's correction. Four enable keys in Compat's `[mixins]`:
-`meltingBlockState`, `biomeMelt`, `vanillaLightMelt`, `endFire`. Block and biome tags moved from `creativecommon:melting/*` to `creativecompat:melting/*`
+`meltingBlockState`, `biomeMelt`, `vanillaLightMelt`, `endFire`. Block and biome tags moved from `creativecommon:melting/*` to `creativeatmosphere:melting/*`
 (tags are not saved: no swap entries; `block_dict.js` keys `b.t_melt_*` unchanged). Creative Delight's salt code (`SaltLayerMelt`, the salt member's reflection)
 calls `creativecompat.melting.Melting`. Carry-over and rename tests: SQ-MELT-21 to -24, CQ-MELT-02.
 

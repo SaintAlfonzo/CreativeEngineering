@@ -1339,7 +1339,7 @@ WTHIT shows `cold x2.0`, `cellar x2.0`, `cold cellar x4.0`.
   preheater; PneumaticCraft heat blocks (vortex tube, heat sinks...); Compressed Creativity heater; D&D furnace
   engine; Create boilers; Cooking for Blockheads oven (no block state at all, so it would count while idle). The
   CFB fridge (a 2.7 "maybe") is left out. Decorative ovens (Handcrafted, Fantasy Furniture) left out too: their `lit` is a toggle.
-- **Pack heat scale (since 2026-12-06, plan_cold_sweat.md 2.11):** with Creative Elements' temperature on, the keg
+- **Pack heat scale (since 2026-12-06, plan_cold_sweat.md 2.11):** with Creative Atmosphere's temperature on, the keg
   reads the block heat (`BlockHeat.at`) instead of the count above. Since 2026-12-10 (row brewin-port #2) that scale's
   default `[temperature.sources] blocks` ends with `#brewinandchewin:heat_sources=82.5` and
   `#brewinandchewin:freeze_sources=17.5`, so every block of both tags still warms or chills a keg (one beside it is

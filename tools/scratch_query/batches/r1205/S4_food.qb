@@ -294,7 +294,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @group A
 @commands both lunchboxes dropped onto a lava pool, read 10 s later
 @pass the Netherite Lunchbox item still exists (above the lava), the Iron one is gone
-@fails the netherite box's fireResistant property (`LunchboxItems`), or `creativecompat:physics/lavaproof`
+@fails the netherite box's fireResistant property (`LunchboxItems`), or `creativeatmosphere:physics/lavaproof`
 @jars creativedelight creativecompat
 @sources feature_writeup/lunchboxes.md
 @code development/creativeDelight/src/main/java

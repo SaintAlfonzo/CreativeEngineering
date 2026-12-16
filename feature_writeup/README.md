@@ -71,9 +71,8 @@ prefix, its owner doc and the renamed ones are in
 | Creative Delight | [creative_delight.md](creative_delight.md) | `CDT- (19.2)`, `CDQ- (22.4)` |
 | Creative Brewing | [creative_brewing.md](creative_brewing.md) | `CBR-` |
 | Creative Brewing publish prep | [plan_cb_publish.md](old_plans_need_execute/plan_cb_publish.md), [plan_cb_polish.md](plans_archive/plan_cb_polish.md) | `SQ-DCM-`, `SQ-CBS-`, `SQ-CDFO-`, `CQ-CBS-`, `CQ-CDFO-`, `SQ-CBA-`, `CQ-CBA-`, `SQ-CBO-`, `CQ-CBO-`, `SQ-CBP-`, `CQ-CBP-`, `SQ-CDFL-` |
-| Creative Calendar | [creative_calendar.md](creative_calendar.md) | `SQ-CAL`, `CAL-` |
+| Creative Atmosphere | [creative_atmosphere.md](creative_atmosphere.md); calendar [creative_calendar.md](creative_calendar.md), temperature and world physics [creative_elements.md](creative_elements.md) | `ATM-`, `SQ-CAL`, `CAL-`, `CSW-`, `BR-`, `SRM-` |
 | Creative Compat | [creative_compat.md](creative_compat.md) | `SQ-CMP`, `CMP-` |
-| Creative Elements (world physics and temperature) | [creative_elements.md](creative_elements.md) | `CSW-`, `BR-`, `SRM-` |
 | Creative Devtools | [creative_devtools.md](creative_devtools.md) | `CDV-` |
 | Structure Catalog world type | [plan_structure_catalogue.md](old_plans_need_execute/plan_structure_catalogue.md) | `SCAT-` |
 | Creative Flesh | [creative_flesh.md](creative_flesh.md) | `FTH-` |

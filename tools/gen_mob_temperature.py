@@ -5,7 +5,7 @@
 Writes feature_writeup/cold_sweat/mob_temperature.csv: one row per mob that spawns in the pack (kubejs/exported/spawns.json)
 plus the vanilla mobs the rulings name. Columns:
   entity   entity type id
-  kind     how it reacts (Creative Elements temperature/MobRules.Kind): animal, water, villager, skeleton, zombie, fire,
+  kind     how it reacts (Creative Atmosphere temperature/MobRules.Kind): animal, water, villager, skeleton, zombie, fire,
            heat, flesh, slime, magma_cube, creeper, bug, generic, immune
   range    where it is comfortable, as a level shift: cold (-1), temperate (0), warm (+1), hot (+2), none (immune)
   size     small or large (animals only); depth: spawns acclimated to its depth reading (CS-144)
@@ -13,7 +13,7 @@ plus the vanilla mobs the rulings name. Columns:
   spawns   share of its spawn weight by climate (cold / temperate / warm / nether / end)
   note
 
-The Creative Elements jar ships this file (build.gradle copies it to creativeelements/mob_temperature.csv); the
+The Creative Atmosphere jar ships this file (build.gradle copies it to creativeatmosphere/mob_temperature.csv); the
 [temperature.mobs] overrides config list changes single rows on a server. Edit RULED / SMALL below and rerun, or edit
 the CSV by hand for review (a rerun overwrites hand edits).
 """

@@ -64,7 +64,7 @@
 	stretchPlaque = true
 
 #Melting: salt, fire and lava melt ice and snow (server side). Sources are the block tags
-#creativecompat:melting/salt, /fire (a block with a lit property counts only while lit) and /lava (plus any
+#creativeatmosphere:melting/salt, /fire (a block with a lit property counts only while lit) and /lava (plus any
 #block holding lava fluid); targets are /meltable (ice and frosted ice become water, snow loses a layer, frozen
 #decor becomes its meltProducts row, the rest air) and /meltable_slow (packed and blue ice, IW cryosol and
 #permafrost, one tier down; only lava and magma heat them, /lava_only ones only by touching lava). Salt melts
@@ -104,36 +104,36 @@
 	#Snow layers one melt by a salt block (or another salt source) removes: weights for 1, 2, 3, ... layers.
 	#Default: 1 layer 55%, 2 layers 35%, 3 layers 10%. An empty list removes 1.
 	saltSourceSnowLayerOdds = [55, 35, 10]
-	#No snow forms from snowfall and no water freezes into ice within fireRange of a creativecompat:melting/magma
+	#No snow forms from snowfall and no water freezes into ice within fireRange of a creativeatmosphere:melting/magma
 	#block (the weather's snow and ice placement, server only; world generation is not checked).
 	magmaStopsFreezing = true
 	#"from=to" block ids: what a saltable block becomes when salt melts it (shared properties copied). Not
 	#listed: ice (#minecraft:ice) becomes water as placeWater says, anything else air. Snow loses layers instead.
 	saltProducts = ["minecraft:packed_ice=minecraft:ice", "immersive_weathering:cryosol=minecraft:dirt"]
-	#Chance multiplier for creativecompat:melting/sluggish targets (snow bricks).
+	#Chance multiplier for creativeatmosphere:melting/sluggish targets (snow bricks).
 	#Range: 0.0 ~ 1.0
 	sluggishMeltFactor = 0.25
 	#Chance per tick (its random tick and each melt tick) that a meltable target with a source in reach
 	#melts. Snow layers use snowLayerMeltChance.
 	#Range: 0.0 ~ 1.0
 	meltChance = 0.4
-	#Blocks in creativecompat:melting/ultrawarm_instant (snow layers, snow blocks, powder snow) become air the
+	#Blocks in creativeatmosphere:melting/ultrawarm_instant (snow layers, snow blocks, powder snow) become air the
 	#moment they are placed in an ultra-warm dimension (the Nether): by hand, dispenser, /setblock or a mod.
 	ultraWarmInstantMelt = true
-	#Snow (layers, blocks, powder snow) within this reach of a block in creativecompat:melting/magma melts at
+	#Snow (layers, blocks, powder snow) within this reach of a block in creativeatmosphere:melting/magma melts at
 	#once: when placed, on magma's own tick, or on its melt tick. 0 = off.
 	#Range: 0 ~ 4
 	magmaInstantRange = 2
 	#Lava: reach for meltable_slow targets (packed ice, cryosol). Blue ice and permafrost
-	#(creativecompat:melting/lava_only) melt only touching lava, whatever this says. Other fire never melts them.
+	#(creativeatmosphere:melting/lava_only) melt only touching lava, whatever this says. Other fire never melts them.
 	#Range: 0 ~ 8
 	slowLavaRange = 2
 	#Hot places: in an ultra-warm dimension (the Nether) every target but the lava_only ones (blue ice,
-	#permafrost), and in a creativecompat:melting/hot biome (arid, dry and tropical) ice, snow and frozen decor, take a
+	#permafrost), and in a creativeatmosphere:melting/hot biome (arid, dry and tropical) ice, snow and frozen decor, take a
 	#melt tick this often with no source needed, rolling meltChance each time (the slow tier too). 0 = off.
 	#Range: 0 ~ 12000
 	hotMeltTickInterval = 20
-	#Magma (creativecompat:melting/magma): reach for meltable_slow targets that are not lava_only.
+	#Magma (creativeatmosphere:melting/magma): reach for meltable_slow targets that are not lava_only.
 	#Range: 0 ~ 8
 	slowMagmaRange = 2
 	#Blocks that get random ticks so they can find a fire or lava by themselves (vanilla gives none to these).
@@ -536,7 +536,7 @@
 		enabled = true
 
 	#Visual soul-sand-style sinking: entities standing on a full block in the soft, dust,
-	#spongy or very_sticky tier (#creativecompat:sinking) are drawn lower, and so is the
+	#spongy or very_sticky tier (#creativeatmosphere:sinking) are drawn lower, and so is the
 	#camera. Collision, hitboxes, movement, mob AI and shadows are untouched.
 	[surface.sinking]
 		#How far the camera and entities appear to sink, in 1/16-block pixels (soul sand's real sink is 2). 0 = off.
@@ -556,7 +556,7 @@
 
 	#Walking and falling through blocks you stand in rather than on: crops, grass, ropes, vines,
 	#cobwebs, barbed wire, berry bushes, layered blocks (snow, leaf piles). Tier contents are the
-	#creativecompat:passthrough/<tier> block tags (layers: creativecompat:passthrough_layers; kubejs
+	#creativeatmosphere:passthrough/<tier> block tags (layers: creativeatmosphere:passthrough_layers; kubejs
 	#passthrough_tags.js); a block slows you while your box touches its outline. Several at once: the
 	#lowest walk and the lowest fall win. Soil speed (the surface tiers) multiplies with the walk value.
 	#Spectators, flying players, elytra gliding and swimming are never slowed. The server's values are
@@ -897,7 +897,7 @@
 			#A mob sunk into snow layers climbs out when it walks into a block, like a ladder (server
 			#side).
 			snowMobClimb = true
-			#Client: blocks in the tag creativecompat:dust_particles puff dust colored like the block when
+			#Client: blocks in the tag creativeatmosphere:dust_particles puff dust colored like the block when
 			#walked in or on, and burst when landed on (Supplementaries ash's rule).
 			dustParticles = true
 			#Jump power multiplier in leaf layers from leafJumpLayers up (0.9: about 1.05 blocks, still
@@ -916,12 +916,12 @@
 			#Range: 0.0 ~ 4.0
 			thornMinSpeed = 1.0
 			#Walk multiplier inside leaf layers (Immersive Weathering leaf piles, Twigs bamboo leaves;
-			#tag creativecompat:passthrough_layers_open) at full height. Leaf layers are walk-through
+			#tag creativeatmosphere:passthrough_layers_open) at full height. Leaf layers are walk-through
 			#at every height and never act as a solid block.
 			#Range: 0.05 ~ 1.0
 			leafMaxSlow = 0.6
 			#Mobs whose hitbox (width x width x height, in blocks) is at most this stand on top of
-			#snow layers; bigger mobs sink in. Entity tag creativecompat:snow_layer_light adds mobs
+			#snow layers; bigger mobs sink in. Entity tag creativeatmosphere:snow_layer_light adds mobs
 			#of any size. Players stand on top only in leather boots. 0 = by tag only (server side).
 			#Range: 0.0 ~ 8.0
 			snowLightVolume = 0.3
@@ -940,7 +940,7 @@
 			snowJumpLayers = 6
 			#Snow layers 1 to 7 have no collision for mobs and players: they walk through at the
 			#slowdown above. Leather boots and light mobs (snowLightVolume, entity tag
-			#creativecompat:snow_layer_light) stand on top at the snow surface speed; sneaking sinks in.
+			#creativeatmosphere:snow_layer_light) stand on top at the snow surface speed; sneaking sinks in.
 			#Off: vanilla snow collision.
 			snowWalkThrough = true
 			#Fastest fall inside snow layers, blocks per tick (powder snow's is 0.12; 0 = no limit).
@@ -959,7 +959,7 @@
 			#Snow layers, salt layers, Twigs bamboo leaves (and the full bamboo leaves), Immersive
 			#Engineering sawdust and Supplementaries fodder fall when the block below is gone and stack
 			#on landing (capped at the most layers, the rest lands on top; items drop when it cannot
-			#land). Tag creativecompat:falling_layers. Immersive Weathering's layers and Supplementaries
+			#land). Tag creativeatmosphere:falling_layers. Immersive Weathering's layers and Supplementaries
 			#ash fall by their own code either way. Off: those blocks stay as before (server side).
 			layersFall = true
 			#A snow layer that reaches 8 layers (placed, or found on a random tick) becomes a snow block.
@@ -1402,7 +1402,7 @@
 	keepTopOnScreen = true
 
 #Dropped items on water and lava surfaces (both sides; needs ItemPhysic). Which items skim, float or sink
-#comes from the item tags creativecompat:physics/skims, floats, sinks, lavaproof and lava_sinks.
+#comes from the item tags creativeatmosphere:physics/skims, floats, sinks, lavaproof and lava_sinks.
 [item_physics]
 	#Light items (physics/skims) rest on the water surface, and lavaproof items other than heavy
 	#blocks (physics/lava_sinks) rest on the lava surface, instead of diving and bobbing.

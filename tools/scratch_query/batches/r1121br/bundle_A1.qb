@@ -150,9 +150,9 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @family server/entities/tech
 @feature creative_engineering creative_split
 @group A
-@commands Same save: `/data get block` the chest; `/summon minecraft:tnt ~ ~ ~ {Fuse:1}` near the bot, then count `creativecompat:shrapnel` entities over 5 ticks
+@commands Same save: `/data get block` the chest; `/summon minecraft:tnt ~ ~ ~ {Fuse:1}` near the bot, then count `creativeatmosphere:shrapnel` entities over 5 ticks
 @pass Wooden water bucket, sawblade and sawdust keep their ids and NBT; shrapnel pieces per TNT = `[shrapnel] count` in `creativecompat-common.toml` (24 in the pack config; 12 when the save prep set it)
-@fails Compat shrapnel registry not created (`ShrapnelEntities`); config not read. r1120nv batch fault: shrapnel moved to Creative Compat (`creativecompat:shrapnel`), the row counted `creativeengineering:shrapnel`
+@fails Compat shrapnel registry not created (`ShrapnelEntities`); config not read. r1120nv batch fault: shrapnel moved to Creative Compat (`creativeatmosphere:shrapnel`), the row counted `creativeengineering:shrapnel`
 @jars creativecommon creativeengineering
 @sources feature_writeup/creative_engineering.md feature_writeup/creative_split.md
 @tier T2
@@ -163,13 +163,13 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 > fill 0 -60 0 15 -50 15 minecraft:air
 pace 0.05
 > summon minecraft:tnt 8 -60 8 {Fuse:1}
-> cdevtest entities 8 -60 8 24 type=creativecompat:shrapnel
-> cdevtest entities 8 -60 8 24 type=creativecompat:shrapnel
-> cdevtest entities 8 -60 8 24 type=creativecompat:shrapnel
+> cdevtest entities 8 -60 8 24 type=creativeatmosphere:shrapnel
+> cdevtest entities 8 -60 8 24 type=creativeatmosphere:shrapnel
+> cdevtest entities 8 -60 8 24 type=creativeatmosphere:shrapnel
 pace 2
 waitlog \[cdevtest\] verb=entities done= 30
 shell c=$(awk '/^\[shrapnel\]/{f=1;next} /^\[/{f=0} f && $1=="count"{print $3}' config/creativecompat-common.toml); echo "config count=$c"; grep -qE "verb=entities n=$c( |$)" logs/latest.log
-> kill @e[type=creativecompat:shrapnel]
+> kill @e[type=creativeatmosphere:shrapnel]
 > forceload remove 0 0 15 15
 reject \[cdevtest\] .*(done=0|error=)
 look the carried chest (boot 1 save): `cdevtest inv X Y Z` at its position shows the wooden water bucket, sawblade and sawdust with their ids and NBT kept (position from the save prep)
@@ -376,7 +376,7 @@ sleep 4
 expect ps15b13 snow 2\+3 = 5
 expect ps15b13 snow 7\+3 = block \+ 2
 expect ps15b13 salt 7\+2 = block
-expect verb=state pos=1309,-60,1300 state="?creativecompat:bamboo_leaves_full\[.*layers=6
+expect verb=state pos=1309,-60,1300 state="?creativeatmosphere:bamboo_leaves_full\[.*layers=6
 expect ps15b13 sawdust landed
 expect ps15b13 water drop 3 snowballs
 > fill 1299 -61 1299 1316 -55 1301 minecraft:air
@@ -480,8 +480,8 @@ look the coal block count of the diamond recipe is 8 (rdetail the id from the ma
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py food $INST/kubejs/exported/baseline_rules_p3b_2026-11-17 kubejs/exported`
 @pass `FOOD_SAME`: Delightful's 17 foods (3.8.1 hunger and saturation), the Bellini Cocktail (one Heal Aura 10 s) and Ghost Charcoal (0 hunger, always edible, Wither 5 s, Fire Resistance 3 min) as before
 @fails `CHANGED <id>: <fields>`: the absolute row (`delightful_foods.js`, `fruits_foods.js`, `vintage_items.js`) or the applier (`food_value_copies.js`); effects in a new order or missing: `keepEffects` / `dedupeEffects`
-@jars creativecalendar creativecommon creativedelight creativeengineering
-@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeCalendar/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
+@jars creativeatmosphere creativecommon creativedelight creativeengineering
+@sources kubejs/data/creativedelight/kubejs kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java development/creativeDelight/members/barbeques/src/main/java development/creativeDelight/members/miners/src/main/java development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_tmted.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js development/creativeAtmosphere/src/main/java development/creativeEngineering/src/main/resources/kubejs_startup tools/dump_diff.py
 @tier T2
 @reviewed 2026-11-21
 # r1120fix, 2026-11-20: expect reads the log, never shell output, so "expect FOOD_SAME" could not pass; and the 2026-11-15 baseline predates
@@ -494,7 +494,7 @@ shell python3 "$INST/tools/dump_diff.py" food "$INST/kubejs/exported/baseline_ru
 @commands `/dumpall`; `dump_diff.py recipes`, `tags` (as SQ-RFX-08, -11) and `food` (as SQ-RFX-09) against the baselines
 @pass `RECIPES_SAME` with the P3a moves only; `TAGS_SAME` apart from the P3a renames (the `creativecompat:jei/*` tags are filled from Compat's pack now, same members); `FOOD_SAME` (the 44 alcoholic drinks through absolute rows: hunger 1, saturation 0, always edible, Intoxication hidden, Nausea unless Tipsy)
 @fails a recipe id `creativeengineering:` to `creativebrewing:`: a Brewing file outside `global.CB.recipes`; a drink with a second Nausea or no Intoxication: the `dropEffects` / `unlessHas` fields of the applier
-@jars creativebrewing creativecalendar creativecompat creativedelight creativeloot exposure
+@jars creativebrewing creativeatmosphere creativecompat creativedelight creativeloot exposure
 @sources kubejs/data/creativebrewing/kubejs kubejs/assets/creativebrewing/kubejs development/creativeBrewing kubejs/data/creativeloot/kubejs/loot/09_drops.js kubejs/data/creativedelight/kubejs development/creativeDelight/members development/creativeDelight/src/main/resources/packs/mods/vinery development/exposureBackport/src kubejs/data/creativecompat/kubejs/tags/jei_order_tags.js
 @tier T2
 @reviewed 2026-11-21

@@ -193,7 +193,7 @@ LINTS = {
 	'item_physics_unruled': (['python3', 'tools/item_physics_audit.py', '--lint'],
 							 ['kubejs/exported/items_by_mod/', 'kubejs/exported/tags/', 'kubejs/exported/physics/',
 							  'tools/item_physics_overrides.csv', 'tools/item_physics_unruled_exclude.csv',
-							  'kubejs/data/creativecompat/tags/items/physics/', 'kubejs/startup_scripts/removed/',
+							  'kubejs/data/creativeatmosphere/tags/items/physics/', 'kubejs/startup_scripts/removed/',
 							  'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/'], 2, False),
 	'todo_rows': (['python3', 'tools/todo.py', 'lint', '--changed'], ['feature_writeup/todo/todo.csv', 'feature_writeup/briefs/',
 																	 'tools/todo.py', 'tools/todo_rows.py'], 1, False),

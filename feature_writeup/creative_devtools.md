@@ -138,7 +138,7 @@ strings (the splitter strips double quotes), `none`. Unknown options and extra w
 | food, item, attrs | `food ITEM` etc. | food values read stack-sensitive; item class, stack size, use ticks; attribute modifiers per slot |
 | reg, tag, tagsof | `reg KIND REGEX`, `tag KIND TAG`, `tagsof ID` | KIND item, block, fluid, entity, block_entity_type, effect, potion, enchantment, recipe_serializer, menu, sound, attribute, biome |
 | potion, states | `potion ID [ING,ING]`, `states` | registered and brewing outputs; block-state count against 2^20 |
-| season | `season BIOME[,BIOME...]` | one line per biome: `type` (Creative Calendar's cached season type, `SeasonTypes.tagged`, read reflectively; `null` = untagged), `enabled`; error `Creative Calendar not loaded` without the jar |
+| season | `season BIOME[,BIOME...]` | one line per biome: `type` (Creative Atmosphere's cached season type, `SeasonTypes.tagged`, read reflectively; `null` = untagged), `enabled`; error `Creative Atmosphere not loaded` without the jar |
 | floating | `floating X Z R [dim=]` (R up to 64) | sand, red sand and gravel with air or cave air right below, y 0 to 140: up to 10 `block pos` lines, then `n`, `shown`, `skipped_columns` |
 | under | `under X Z RCHUNKS [IDTEXT\|-] [DIM] [earth=TAG]` (RCHUNKS up to 32) | per structure start in the loaded chunks (first 30, sorted by id in each chunk; the SQ-EFB judge, `efb_judge.py under` reads it): `id chunk box pieces cols unloaded_cols air_below air_max over6 water_below water_max base_water base_earth ring foreign`; then `starts`, `skipped_chunks`. Earth tag default `creativeworldgen:earth_fill/earth` |
 | nbt | `nbt ITEM` | `item has_tag tag share_tag potion`; a bare id gets `/zq nbt`'s fixed tag `{Potion:"minecraft:water",CustomPotionColor:1}`, `id{snbt}` its own |
@@ -149,7 +149,7 @@ strings (the splitter strips double quotes), `none`. Unknown options and extra w
 | lootroll | `lootroll TABLE N [origin=x,y,z] [dim=]` | N rolls of a loot table, `items` summed by id, `empty` rolls; nothing is dropped |
 | waituntil | `waituntil X Y Z STATE TIMEOUT` | `end=ok\|timeout t= seen=` once the block is STATE (`id` or `id[prop=value]`, unnamed properties free); TIMEOUT in ticks, runs with `tickwarp` |
 | waitcount | `waitcount SEL MIN MAX TIMEOUT` | the same once the number of selected entities is in MIN..MAX |
-| layerdump | `layerdump` | plan_post_scratch_1115b.md D0: every block with an integer `layers` / `layer` / `height` / `snow_layers` / `thickness` property, min, max, collision and outline height per value (pixels), class `in_tag` (`creativecompat:passthrough_layers`), `d1_out` (D1's out rows) or `new` (owner question); `tag_without_property` lines; file `kubejs/exported/passthrough_layers_dump.json` |
+| layerdump | `layerdump` | plan_post_scratch_1115b.md D0: every block with an integer `layers` / `layer` / `height` / `snow_layers` / `thickness` property, min, max, collision and outline height per value (pixels), class `in_tag` (`creativeatmosphere:passthrough_layers`), `d1_out` (D1's out rows) or `new` (owner question); `tag_without_property` lines; file `kubejs/exported/passthrough_layers_dump.json` |
 
 SEL is a target selector without spaces (`@e[type=#zq:villagers,limit=1]`).
 

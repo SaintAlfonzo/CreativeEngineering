@@ -1,5 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
-# Creative Elements
+# Creative Elements (part of Creative Atmosphere)
+
+> Since 2026-12-16 this is the temperature and world physics part of [Creative Atmosphere](creative_atmosphere.md): mod id
+> `creativeatmosphere`, config `creativeatmosphere-common.toml`, all ids in that namespace. Paths and ids below are the old ones.
 
 **Type:** writeup of the mod (layout: [layout.md](todo/layout.md)). Written 2026-12-06 at the finish of
 [plan_cold_sweat.md](plan_cold_sweat.md). Row status stays in `todo.csv`: the split is `creative-split #1`, temperature is
@@ -22,9 +25,7 @@ It holds the pack's world physics and, new in this plan, the temperature rules.
 | Temperature (`temperature/`) | new | section 2 and [cold_sweat.md](cold_sweat.md) |
 
 Stayed in Creative Compat: `HookFaults`, the JEI World tab, the Alex's Mobs fix `FleetFootedMixin`, `RareIceNoInsertMixin`.
-Ids keep the `creativecompat` namespace. Renaming them (`creative-split #5`) waits for the Creative Atmosphere merge
-(`creative-split #20`: Creative Calendar and Creative Elements become one mod), so the ids move once, to the merged
-namespace.
+The ids moved to `creativeatmosphere` with the merge ([creative_atmosphere.md](creative_atmosphere.md) 2).
 
 ## 2. Temperature
 
@@ -50,7 +51,7 @@ potions are off by config and it is fed the pack's value.
 Creative Elements owns the season -> weather rule; Creative Calendar keeps time, season types, crop seasons, grass
 hooks and the season rain rule (arid and fungal never, dry only in Mid Wet, tropical not in Mid Dry, a biome that
 declares no precipitation dry). Calendar's snow line, y80 rule, per-biome snow seasons and height snow hook are removed.
-**The two jars install as a pair** (Elements reads Calendar's season types); `creative-split #20` merges them.
+One jar since 2026-12-16.
 
 - **One bool.** `Precipitation` hooks the end of Serene Seasons' temperature read, so every rain-or-snow question
   (client rendering, snow layers, ice, melting, Pretty Rain, Cool Rain) gets the same answer: 0.1 or colder snows, 0.15

@@ -92,7 +92,7 @@ look the first reload line lands about 1 s after the edit (log timestamps agains
 @group client
 @commands Full pack client: hover a salt item, an ice block and a snow block in the inventory
 @pass the saltable tooltip line shows on the blocks salt melts; Salt (the salt dust) and Salt Melt show a gray "Usable on ice and snow" line; no tooltip line on blocks it does not melt; The Salt's merged salt (`salt:salt`) shows the removed-item line (it merges into the salt dust, item_merges.md 2.9)
-@fails saltable tag, item tag `creativecompat:melting/salt_items` (`melting_tags.js`, key `i.t_melt_salt_items` in Common's item_dict.js), tooltip handler (`SaltableTooltip` in Creative Compat's `melting/`), Compat lang keys `creativecompat.tooltip.saltable`, `creativecompat.tooltip.salt_use`
+@fails saltable tag, item tag `creativeatmosphere:melting/salt_items` (`melting_tags.js`, key `i.t_melt_salt_items` in Common's item_dict.js), tooltip handler (`SaltableTooltip` in Creative Compat's `melting/`), Compat lang keys `creativecompat.tooltip.saltable`, `creativecompat.tooltip.salt_use`
 @reviewed 2026-11-30
 @jars creativecompat creativecommon
 @sources development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/SaltableTooltip.java

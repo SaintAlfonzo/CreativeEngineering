@@ -1,6 +1,6 @@
 package net.satisfy.vinery.core.block;
 
-import com.SaintAlfonzo.creativecalendar.seasons.GrassSeasonHook;
+import com.SaintAlfonzo.creativeatmosphere.seasons.GrassSeasonHook;
 import net.satisfy.vinery.core.util.PortUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -117,7 +117,7 @@ public class SpreadableGrassSlabBlock extends SlabBlock implements BonemealableB
         if (!canSurviveNew(state, level, pos)) {
             level.setBlock(pos, getDirtSlabBlock().withPropertiesOf(state), Block.UPDATE_CLIENTS);
         } else {
-            // Crop seasons (feature_writeup/crops.md 2.12.1): Creative Calendar may refuse this spread try; the covered-slab
+            // Crop seasons (feature_writeup/crops.md 2.12.1): Creative Atmosphere may refuse this spread try; the covered-slab
             // revert above is untouched. Creative Brewing requires Calendar.
             if (GrassSeasonHook.refuse("vinery:SpreadableGrassSlabBlock", state, level, pos)) return;
             if (level.getMaxLocalRawBrightness(pos.above()) >= 9) {

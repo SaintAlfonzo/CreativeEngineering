@@ -9,8 +9,8 @@
 @@feature snow_real_magic
 @@date 2026-12-04
 @@reviewed 2026-12-04
-@@jars creativeelements creativecompat creativecalendar
-# 2026-12-12 (r1212L prescreen): the snow surface, Snow! Real Magic fold-in, melting and their mixins moved to Creative Elements on 2026-12-06
+@@jars creativeatmosphere creativecompat creativeatmosphere
+# 2026-12-12 (r1212L prescreen): the snow surface, Snow! Real Magic fold-in, melting and their mixins moved to Creative Atmosphere on 2026-12-06
 @@sources feature_writeup/snow_real_magic.md
 
 ## SQ-SRM-16 | Snow: leather boots stand on 5 layers at the Snow tier with no extra drag; 8 layers are stood on, 7 waded
@@ -18,7 +18,7 @@
 @commands a stone lane and a 5-layer snow lane, 36 blocks each; a bot in leather boots walks both (`pbot moveto ... walk`); then barefoot on one 8-layer and one 7-layer cell
 @pass SRM-06: snow-lane speed / stone-lane speed between 0.65 and 0.85 (Snow tier 0.75; Snow! Real Magic's drag would pull it lower each tick); SRM-11 second half: barefoot the bot stands at y -59 on 8 layers and at y -60 (on the ground) in 7
 @fails the leather-boots stand-on rule or the Snow tier (SnowLayers, SurfaceTier), `thinnerBoundingBox` not false, or the 8-layer collision (SrmSnowCollisionMixin)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SurfaceTier.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/RunSpeed.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmSnowCollisionMixin.java config/snowrealmagic-common.toml
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowLayers.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SurfaceTier.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/RunSpeed.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmSnowCollisionMixin.java config/snowrealmagic-common.toml
 @reviewed 2026-12-12
 @from SRM-06 SRM-11
 pace 0.5
@@ -64,7 +64,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @commands three vulnerable bots, Normal, natural regeneration off: one barefoot over 7 layers, one in leather boots over 7 layers, one over grass; each teleported 10 blocks up and dropped
 @pass SRM-08: the three healths are equal and below 20 (7 damage each, health 13; D2 = full damage)
 @fails `snowReduceFallDamage` not false (0.2x on the booted bot), or the pass-through slowdown resetting the fall (no damage barefoot)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/StuckInBlock.java config/snowrealmagic-common.toml
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowLayers.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/StuckInBlock.java config/snowrealmagic-common.toml
 @reviewed 2026-12-12
 @from SRM-08
 pace 0.5
@@ -108,7 +108,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @commands `snowrealmagic:fence{Block:"minecraft:oak_fence"}` and `snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}`, each broken by a bot holding an iron shovel (`pbot break`); items read around each
 @pass SRM-21 server half: the fence cell drops an oak fence and snow (snowball), the poppy cell a poppy and snow; LOOK pick block (fence or poppy) is a client check
 @fails Snow! Real Magic's loot for its variants (F26), or a pack loot rule eating the held block
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagic.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java
 @reviewed 2026-12-12
 @from SRM-21
 pace 0.5
@@ -144,11 +144,11 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @family server/blocks/gameplay
 @group A
 @commands `grassOffPenalty` set to 1.0 (live reload) so a winter tick never spreads; a 9x9 dirt pad with a grass center in MID_WINTER, randomTickSpeed 1000 for 60 s; the same on a fresh pad in MID_SPRING; penalty restored
-@pass SRM-18: winter pad holds only its center grass (Calendar's GrassSpreadSeasonMixin runs before Creative Elements' whole-tick replacement); spring pad 3 or more grass; LOOK Neapolitan and Vinery grass are unchanged (Vinery slab spread is SQ-SRM-05)
+@pass SRM-18: winter pad holds only its center grass (Calendar's GrassSpreadSeasonMixin runs before Creative Atmosphere's whole-tick replacement); spring pad 3 or more grass; LOOK Neapolitan and Vinery grass are unchanged (Vinery slab spread is SQ-SRM-05)
 @fails mixin order on SpreadingSnowyDirtBlock.randomTick (Calendar priority 800, Elements `SrmGrassSpreadMixin` 900, Snow! Real Magic 1000)
-@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/GrassSpreadSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/CropSeasons.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmGrassSpreadMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/GrassSpreadSeasonMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/CropSeasons.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmGrassSpreadMixin.java
 @reviewed 2026-12-12
-@jars creativeelements creativecompat creativecalendar
+@jars creativeatmosphere creativecompat creativeatmosphere
 @from SRM-18
 pace 0.5
 > forceload add 11064 11232 11127 11263
@@ -156,8 +156,8 @@ sleep 2
 > gamerule doDaylightCycle false
 > time set noon
 > weather clear
-shell sed -i 's/grassOffPenalty = 0.5/grassOffPenalty = 1.0/' config/creativecalendar-common.toml && grep -n 'grassOffPenalty = ' config/creativecalendar-common.toml
-waitlog \[creativecommon\] creativecalendar-common\.toml reloaded 20
+shell sed -i 's/grassOffPenalty = 0.5/grassOffPenalty = 1.0/' config/creativeatmosphere-common.toml && grep -n 'grassOffPenalty = ' config/creativeatmosphere-common.toml
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 20
 > season set MID_WINTER
 > fill 11067 -61 11235 11077 -61 11245 minecraft:stone
 > fill 11068 -61 11236 11076 -61 11244 minecraft:dirt
@@ -179,8 +179,8 @@ sleep 60
 > gamerule randomTickSpeed 3
 > cdevtest count 11088 -61 11236 11096 -61 11244 minecraft:grass_block
 expect verb=count block=minecraft:grass_block n=([3-9]|[1-9]\d)\b
-shell sed -i 's/grassOffPenalty = 1.0/grassOffPenalty = 0.5/' config/creativecalendar-common.toml && grep -n 'grassOffPenalty = ' config/creativecalendar-common.toml
-waitlog \[creativecommon\] creativecalendar-common\.toml reloaded 20
+shell sed -i 's/grassOffPenalty = 1.0/grassOffPenalty = 0.5/' config/creativeatmosphere-common.toml && grep -n 'grassOffPenalty = ' config/creativeatmosphere-common.toml
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 20
 look SRM-18: Neapolitan and Vinery grass behavior is a writeup-level LOOK (their mixins on the same class still fire: boot log has no mixin apply error naming them)
 bootreject (?i)mixin.*(neapolitan|vinery).*(SpreadingSnowyDirt|GrassBlock).*(fail|error)
 > pbot remove s19
@@ -193,8 +193,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @group B
 @commands nearest snowy plains, a 25x25 grass platform at y 140 with open sky, MID_WINTER, `/weather thunder`, randomTickSpeed 100, 36000 ticks warped; layers read back
 @pass SRM-11: the layers histogram has 8-layer cells; no `minecraft:snow_block` at y 141 and no snow at y 142 (nothing stacks above an 8-layer cell)
-@fails `snowAccumulationMaxLayers` not 8, or Creative Elements `[surface.passthrough.layers] snowFullBecomesBlock` not false (an 8-layer cell turns into a snow block, R5)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmWorldTickMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/SnowLayers.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/ElementsConfig.java config/snowrealmagic-common.toml
+@fails `snowAccumulationMaxLayers` not 8, or Creative Atmosphere `[surface.passthrough.layers] snowFullBecomesBlock` not false (an 8-layer cell turns into a snow block, R5)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmWorldTickMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowLayers.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java config/snowrealmagic-common.toml
 @reviewed 2026-12-12
 @from SRM-11
 pace 0.5
@@ -233,8 +233,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @group B
 @commands nearest snowy plains, stone platform at y 140 (40 east of the snowy plains spot), `immersive_weathering:snowy_stone_stairs` amid 3-layer snow, thunder 12000 ticks warped; then clear weather, a torch beside, randomTickSpeed 100, 6000 ticks warped
 @pass SRM-14: after the storm the block is still `immersive_weathering:snowy_stone_stairs` and no `snowrealmagic:stairs` is on the platform; after the torch it is `minecraft:stone_stairs`
-@fails D9: Snow! Real Magic wrapping IW's snowy stairs (SnowRealMagic.isVariant, the containable rule), or Creative Elements melting missing IW's snowy shapes (meltProducts)
-@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SnowRealMagic.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/IwSnowMeltSrmMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/melting kubejs/data/creativeelements/kubejs/tags/melting_tags.js
+@fails D9: Snow! Real Magic wrapping IW's snowy stairs (SnowRealMagic.isVariant, the containable rule), or Creative Atmosphere melting missing IW's snowy shapes (meltProducts)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwSnowMeltSrmMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting kubejs/data/creativeatmosphere/kubejs/tags/melting_tags.js
 @absent immersive_weathering:snowy_stone_stairs
 @reviewed 2026-12-12
 @from SRM-14

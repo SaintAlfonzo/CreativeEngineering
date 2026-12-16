@@ -38,7 +38,7 @@ look inventory holds rusticdelight:roasted_coffee_beans (or the give failed as u
 sleep 15
 > execute positioned 61 -60 -19 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
 > execute positioned 61 -60 -13 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
-> zq itemtag creativecompat:physics/burns_to_charcoal
+> zq itemtag creativeatmosphere:physics/burns_to_charcoal
 shell grep -c "itemphysic\|ItemPhysic" logs/latest.log
 look burn transform outputs (charcoal / ash) as base; physics tags filled
 

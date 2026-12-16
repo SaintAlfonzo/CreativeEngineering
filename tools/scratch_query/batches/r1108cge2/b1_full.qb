@@ -97,17 +97,17 @@ expect Entity Gravity for entity cge11 is 0\.08
 ## SQ-CGE-12 | physics tags renamed to creativecompat:, item physics still floats and sinks
 @family server/entities/tech
 @feature creative_engineering
-> zq itemtag creativecompat:physics/floats
-> zq itemtag creativecompat:physics/sinks
-> zq itemtag creativecompat:physics/fireproof
-> zq itemtag creativecompat:physics/lavaproof
+> zq itemtag creativeatmosphere:physics/floats
+> zq itemtag creativeatmosphere:physics/sinks
+> zq itemtag creativeatmosphere:physics/fireproof
+> zq itemtag creativeatmosphere:physics/lavaproof
 > zq itemtag creativecompat:burn/to_ash
 > zq itemtag creativeengineering:physics/floats
 > zq itemtag creativeengineering:physics/sinks
 > zq itemtag creativeengineering:physics/fireproof
 > zq itemtag creativeengineering:physics/lavaproof
-expect itemtag creativecompat:physics/floats \(\d{3,}\)
-expect itemtag creativecompat:physics/sinks \([1-9]\d*\)
+expect itemtag creativeatmosphere:physics/floats \(\d{3,}\)
+expect itemtag creativeatmosphere:physics/sinks \([1-9]\d*\)
 reject itemtag creativeengineering:physics/(floats|sinks|fireproof|lavaproof) \([1-9]
 # float check in the overworld tub of SQ-CGE-13 (acacia log floats, redstone sinks; both tags as of the 11-07 dump)
 > summon minecraft:item 21 61.2 21 {Item:{id:"minecraft:acacia_log",Count:1b},PickupDelay:32767,Tags:["cge12f"]}
@@ -115,6 +115,6 @@ reject itemtag creativeengineering:physics/(floats|sinks|fireproof|lavaproof) \(
 sleep 8
 > data get entity @e[tag=cge12f,limit=1] Pos[1] 1000
 > data get entity @e[tag=cge12s,limit=1] Pos[1] 1000
-shell grep -E "\[item_physics\] canonical tags" logs/kubejs/startup.log | grep -q "creativecompat:physics/floats" && echo "startup names creativecompat"
+shell grep -E "\[item_physics\] canonical tags" logs/kubejs/startup.log | grep -q "creativeatmosphere:physics/floats" && echo "startup names creativecompat"
 shell python3 -c "import re,sys;v=[int(m) for m in re.findall(r'Pos\[1\] on (?:Acacia Log|Redstone Dust) after scale factor of 1000\.00 is (-?\d+)',open('logs/latest.log').read())][-2:];print(v);sys.exit(0 if len(v)==2 and v[0]>=64500 and v[1]<=61500 else 1)"
 look shell.txt: log near the surface (>= 64.5), redstone on the floor (<= 61.5)

@@ -644,11 +644,11 @@ shell grep -niE "CoasterRendererOffset|blockheads_additions|creativedelight.mixi
 bootreject creativedelight\.mixins\.json.*(rror|ailed)
 look no apply error or skip line; Blockheads Additions is a CD compartment since M8 (no blockheads_additions.mixins.json any more), and the coaster mixin is client-side, so on a server only the absence of errors is checked
 
-## SQ-DEP-03 | Vinery loads after Creative Calendar, no dependency error
+## SQ-DEP-03 | Vinery loads after Creative Atmosphere, no dependency error
 @family server/load/farming
 @feature creative_split
-bootreject (?i)vinery.*creativecalendar.*(missing|requires|error)|Missing.*creativecalendar
-shell grep -niE "vinery.*creativecalendar|creativecalendar.*vinery" logs/latest.log | head -4 | cut -c1-200; true
+bootreject (?i)vinery.*creativeatmosphere.*(missing|requires|error)|Missing.*creativeatmosphere
+shell grep -niE "vinery.*creativeatmosphere|creativeatmosphere.*vinery" logs/latest.log | head -4 | cut -c1-200; true
 
 ## SQ-DEP-04 | no missing dependency or class error naming one of our jars or packages
 @family server/load/food
