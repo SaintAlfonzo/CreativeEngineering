@@ -171,7 +171,7 @@ sleep 4
 sleep 1
 > cdevtest use 54014 -52 28000 held=immersiveengineering:wirecoil_copper{linkingPos:{X:54000,Y:-52,Z:28000,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=up stand=54014,-60,28003
 expect verb=use main=empty off=empty state="immersiveengineering:connector_lv\[
-> summon minecraft:chicken 54007 -52.6 28000.5 {Tags:["cwc"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b}
+> summon minecraft:chicken 54007 -52.6 28000.5 {Tags:["cwc"],NoGravity:1b,PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.02d}]}
 > summon alexsmobs:crow 54003 -59 28003 {Tags:["cwr"],UUID:[I;7,0,0,1],PersistenceRequired:1b}
 > summon alexsmobs:crow 54005 -59 28003 {Tags:["cwr"],UUID:[I;7,0,0,2],PersistenceRequired:1b}
 > summon alexsmobs:crow 54007 -59 28003 {Tags:["cwr"],UUID:[I;7,0,0,4],PersistenceRequired:1b}
