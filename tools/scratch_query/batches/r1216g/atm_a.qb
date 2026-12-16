@@ -1,0 +1,674 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216g: plan_creative_atmosphere.md build groups 3 to 8 on the superflat (the rows that need a world are in
+# atm_b.qb, looks in atm_client.qb). Areas: x 60000 + 64 * n, z 30000, platforms at y 62 (eyes at y 64: no height share).
+# A player's surroundings are ForgeData."creativeatmosphere:world_temperature", wetness "creativeatmosphere:wetness".
+# Levels: freezing to 10, cold to 25, chilly to 40, comfortable to 60, warm to 75, hot to 90, burning above.
+
+@@section 1
+@@title r1216g wetness, waterskin, magma, heated floors, Hearth (temperature #127, #128, #129, #159, #120, #158, #41)
+@@family server/blocks/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-16
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_creative_atmosphere.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@prep difficulty=normal spawn-monsters=false
+@@prep toml creativeatmosphere-common.toml temperature.grace enabled false
+@@table world
+
+## SQ-ATM-10 | Wetness by depth: ankle deep 25%, one block 50%, eyes under 100%; rain 25% rising to 50%
+@group A
+@commands three survival bots for 4 s in running water one third high, one block of water and three blocks of water with a lid; a fourth in the rain for 3 s and after 3600 more ticks
+@pass wetness 0.25, 0.5, 1.0; in the rain 0.25 to 0.27, then 0.5
+@fails Wetness.depth, HeatRules.depth / rain, the [temperature.wetness] keys
+pace 0.5
+> forceload add 60000 30000 60031 30031
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> season set MID_SPRING
+> time set noon
+> weather clear
+> fill 60000 58 30000 60031 62 30015 minecraft:stone
+> fill 60000 63 30000 60031 70 30015 minecraft:air
+> fill 60001 62 30002 60007 62 30002 minecraft:air
+> setblock 60001 62 30002 minecraft:water
+> setblock 60012 62 30002 minecraft:water
+> fill 60018 60 30002 60018 62 30002 minecraft:water
+> setblock 60018 63 30002 minecraft:glass
+sleep 4
+> pbot spawn wt1 60006.5 62 30002.5 minecraft:overworld survival
+> pbot spawn wt2 60012.5 62 30002.5 minecraft:overworld survival
+> pbot spawn wt3 60018.5 60 30002.5 minecraft:overworld survival
+> tag wt1 add ce_temp_on
+> tag wt2 add ce_temp_on
+> tag wt3 add ce_temp_on
+sleep 4
+> cdevtest state 60006 62 30002
+> say WET ankle
+> data get entity wt1 ForgeData."creativeatmosphere:wetness"
+> say WET block
+> data get entity wt2 ForgeData."creativeatmosphere:wetness"
+> say WET deep
+> data get entity wt3 ForgeData."creativeatmosphere:wetness"
+> tp wt1 60006.5 63 30008.5
+> tp wt2 60012.5 63 30008.5
+> tp wt3 60018.5 63 30008.5
+sleep 2
+> say WET left
+> data get entity wt3 ForgeData."creativeatmosphere:wetness"
+> pbot remove wt1
+> pbot remove wt2
+> pbot remove wt3
+> weather rain
+sleep 8
+> pbot spawn wt4 60026.5 63 30008.5 minecraft:overworld survival
+> tag wt4 add ce_temp_on
+sleep 4
+> say WET rain
+> data get entity wt4 ForgeData."creativeatmosphere:wetness"
+> cdevtest tickwarp 3700
+waitlog verb=tickwarp end=done 300
+> say WET rain_later
+> data get entity wt4 ForgeData."creativeatmosphere:wetness"
+look ankle 0.25, block 0.5, deep 1.0, left just under 1.0, rain 0.25 to 0.28, rain_later 0.5
+> weather clear
+> pbot remove wt4
+
+## SQ-ATM-11 | Waterskin: four uses a fill; lava turns to obsidian (source) or cobblestone (flowing), in the Nether too
+@group A
+@commands a survival bot looks at a lava source, then at running lava, and uses one filled waterskin twice; pours it into a cauldron; drinks the last use; the same on a lava source in the Nether
+@pass obsidian, cobblestone; the skin's wear 1, 2, 3 and then an empty waterskin; obsidian in the Nether
+@fails WaterskinBridge.onLava / use, ColdSweatWaterskinUsesMixin
+@absent cold_sweat:filled_waterskin cold_sweat:waterskin
+pace 0.5
+> forceload add 60064 30000 60095 30031
+> fill 60064 58 30000 60095 62 30015 minecraft:stone
+> fill 60064 63 30000 60095 70 30015 minecraft:air
+> setblock 60070 62 30004 minecraft:lava
+> setblock 60080 62 30004 minecraft:lava
+> fill 60081 62 30004 60085 62 30004 minecraft:air
+> setblock 60074 63 30010 minecraft:cauldron
+> pbot spawn ws1 60068.5 63 30004.5 minecraft:overworld survival
+sleep 8
+> pbot inv ws1 clear
+> pbot inv ws1 set 0 cold_sweat:filled_waterskin
+> pbot inv ws1 select 0
+> pbot lookat ws1 60070.5 62.6 30004.5
+> cdevtest useair as=ws1
+sleep 1
+> say SKIN lava_source
+> cdevtest state 60070 62 30004
+> data get entity ws1 Inventory
+> tp ws1 60082.5 63 30006.5
+> pbot lookat ws1 60082.5 62.4 30004.5
+> cdevtest state 60082 62 30004
+> cdevtest useair as=ws1
+sleep 1
+> say SKIN lava_flowing
+> cdevtest state 60082 62 30004
+> data get entity ws1 Inventory
+> tp ws1 60074.5 63 30008.5
+> cdevtest use 60074 63 30010 as=ws1
+sleep 1
+> say SKIN cauldron
+> cdevtest state 60074 63 30010
+> data get entity ws1 Inventory
+> pbot eat ws1 main
+sleep 4
+> say SKIN drunk
+> data get entity ws1 Inventory
+> execute in minecraft:the_nether run forceload add 60064 30000 60079 30015
+sleep 6
+> execute in minecraft:the_nether run fill 60064 100 30000 60079 102 30015 minecraft:stone
+> execute in minecraft:the_nether run fill 60064 103 30000 60079 108 30015 minecraft:air
+> execute in minecraft:the_nether run setblock 60070 102 30004 minecraft:lava
+> pbot spawn ws2 60068.5 103 30004.5 minecraft:the_nether survival
+sleep 3
+> pbot inv ws2 set 0 cold_sweat:filled_waterskin
+> pbot inv ws2 select 0
+> pbot lookat ws2 60070.5 102.6 30004.5
+> cdevtest useair as=ws2
+sleep 1
+> say SKIN nether
+> execute in minecraft:the_nether run cdevtest state 60070 102 30004
+look lava_source obsidian with Damage 1; lava_flowing cobblestone with Damage 2; cauldron level 1 with Damage 3; drunk: an empty waterskin; nether obsidian
+> pbot remove ws1
+> pbot remove ws2
+> execute in minecraft:the_nether run forceload remove all
+
+## SQ-ATM-12 | Magma: burning on it, hot while sneaking and beside it, warm's hot edge one further, then down; it dries at once
+@group A
+@commands a wet survival bot steps on magma; readings on it, sneaking on it, and with 0, 1, 2, 3, 4 and 5 blocks of air between
+@pass on it 90 or more and no wetness left; sneaking 75 to 89; beside 75 or more; one further about 75 or just below; then falling to about 60 at the fifth; 50 past it
+@fails MagmaHeat, Surroundings, [temperature.sources] magmaReach
+pace 0.5
+> forceload add 60128 30000 60159 30031
+> season set MID_SPRING
+> time set noon
+> weather clear
+> fill 60128 58 30000 60159 62 30015 minecraft:stone
+> fill 60128 63 30000 60159 70 30015 minecraft:air
+> setblock 60130 63 30004 minecraft:magma_block
+> setblock 60130 62 30012 minecraft:magma_block
+> fill 60140 60 30012 60140 62 30012 minecraft:water
+> setblock 60140 63 30012 minecraft:glass
+> pbot spawn mg1 60140.5 60 30012.5 minecraft:overworld survival
+> tag mg1 add ce_temp_on
+sleep 5
+> say MAG wet
+> data get entity mg1 ForgeData."creativeatmosphere:wetness"
+> tp mg1 60130.5 63 30012.5
+sleep 4
+> say MAG on
+> data get entity mg1 ForgeData."creativeatmosphere:world_temperature"
+> data get entity mg1 ForgeData."creativeatmosphere:wetness"
+> pbot sneak mg1 on
+sleep 4
+> say MAG sneak
+> data get entity mg1 ForgeData."creativeatmosphere:world_temperature"
+> pbot sneak mg1 off
+> tp mg1 60131.5 63 30004.5
+sleep 4
+> say MAG air0
+> data get entity mg1 ForgeData."creativeatmosphere:world_temperature"
+> tp mg1 60132.5 63 30004.5
+sleep 4
+> say MAG air1
+> data get entity mg1 ForgeData."creativeatmosphere:world_temperature"
+> tp mg1 60133.5 63 30004.5
+sleep 4
+> say MAG air2
+> data get entity mg1 ForgeData."creativeatmosphere:world_temperature"
+> tp mg1 60134.5 63 30004.5
+sleep 4
+> say MAG air3
+> data get entity mg1 ForgeData."creativeatmosphere:world_temperature"
+> tp mg1 60135.5 63 30004.5
+sleep 4
+> say MAG air4
+> data get entity mg1 ForgeData."creativeatmosphere:world_temperature"
+> tp mg1 60137.5 63 30004.5
+sleep 4
+> say MAG air6
+> data get entity mg1 ForgeData."creativeatmosphere:world_temperature"
+look on >= 90 with no wetness; sneak 75 to 89; air0 >= 75; air1 74 to 75; air2 to air4 falling toward 60; air6 50
+> pbot remove mg1
+
+## SQ-ATM-13 | Floors over magma: hot, warm, comfortable by 0, 1 and 2 blocks between; no snow on them; grass dies on hot and warm ones
+@group A
+@commands winter midnight; a bot on stone with 0, 1, 2 and 3 blocks between it and magma; grass blocks on the same four floors get 400 random ticks; snow for 6000 ticks over the four floors
+@pass readings at least 75, 60 and 40, the fourth cold as the open ground; grass gone on 0 and 1, kept on 2 and 3; no snow on 0, 1 and 2, snow on 3
+@fails MagmaHeat floors, [temperature.sources] floorBlocks, the snow and grass hooks
+pace 0.5
+> forceload add 60192 30000 60223 30031
+> season set MID_WINTER
+> time set midnight
+> weather clear
+> fill 60192 56 30000 60223 62 30015 minecraft:stone
+> fill 60192 63 30000 60223 70 30015 minecraft:air
+> fill 60192 61 30002 60194 61 30006 minecraft:magma_block
+> fill 60200 60 30002 60202 60 30006 minecraft:magma_block
+> fill 60208 59 30002 60210 59 30006 minecraft:magma_block
+> fill 60216 58 30002 60218 58 30006 minecraft:magma_block
+> pbot spawn fl1 60193.5 63 30004.5 minecraft:overworld survival
+> tag fl1 add ce_temp_on
+sleep 5
+> say FLOOR f0
+> data get entity fl1 ForgeData."creativeatmosphere:world_temperature"
+> tp fl1 60201.5 63 30004.5
+sleep 4
+> say FLOOR f1
+> data get entity fl1 ForgeData."creativeatmosphere:world_temperature"
+> tp fl1 60209.5 63 30004.5
+sleep 4
+> say FLOOR f2
+> data get entity fl1 ForgeData."creativeatmosphere:world_temperature"
+> tp fl1 60217.5 63 30004.5
+sleep 4
+> say FLOOR f3
+> data get entity fl1 ForgeData."creativeatmosphere:world_temperature"
+> tp fl1 60213.5 63 30012.5
+> fill 60193 62 30002 60193 62 30003 minecraft:grass_block
+> fill 60201 62 30002 60201 62 30003 minecraft:grass_block
+> fill 60209 62 30002 60209 62 30003 minecraft:grass_block
+> fill 60217 62 30002 60217 62 30003 minecraft:grass_block
+> cdevtest randomtick 60192 62 30002 60218 62 30003 400
+sleep 2
+> say FLOOR grass
+> cdevtest state 60193 62 30002
+> cdevtest state 60201 62 30002
+> cdevtest state 60209 62 30002
+> cdevtest state 60217 62 30002
+> weather rain
+sleep 8
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 400
+> say FLOOR snow
+> cdevtest count 60192 63 30002 60194 63 30006 minecraft:snow
+> cdevtest count 60200 63 30002 60202 63 30006 minecraft:snow
+> cdevtest count 60208 63 30002 60210 63 30006 minecraft:snow
+> cdevtest count 60216 63 30002 60218 63 30006 minecraft:snow
+look f0 >= 75, f1 60 to 74, f2 40 to 59, f3 as cold as open winter ground; grass: not grass_block, not grass_block, grass_block, grass_block; snow n=0, 0, 0, above 0
+> weather clear
+> season set MID_SPRING
+> time set noon
+> pbot remove fl1
+
+## SQ-ATM-14 | Hearth runs by itself and stops on any redstone signal
+@group A
+@commands a closed stone room in winter with a fueled Hearth and no signal, 1500 ticks; then a redstone block beside it, 1500 ticks more
+@pass the bot inside has Warmed after the first wait and not after the second; LOOK: the Hearth's fuel keeps its level in the second half
+@fails ColdSweatRedstoneOffMixin, config/coldsweat/world.toml automatic keys
+@absent cold_sweat:hearth_bottom cold_sweat:hearth_top
+pace 0.5
+> forceload add 60256 30000 60287 30031
+> season set MID_WINTER
+> time set midnight
+> weather clear
+> fill 60258 62 30002 60266 67 30010 minecraft:stone hollow
+> setblock 60262 64 30006 cold_sweat:hearth_top[facing=north]
+> setblock 60262 63 30006 cold_sweat:hearth_bottom[facing=north]
+> setblock 60263 63 30006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+> pbot spawn hh1 60260.5 63 30004.5 minecraft:overworld survival
+> tag hh1 add ce_temp_on
+sleep 4
+> clear hh1
+> effect clear hh1
+> cdevtest tickwarp 1500
+waitlog verb=tickwarp end=done 200
+> say HEARTH running
+> cdevtest player hh1
+> cdevtest be 60262 63 30006
+> setblock 60262 63 30007 minecraft:redstone_block
+> cdevtest tickwarp 1500
+waitlog verb=tickwarp end=done 200
+> say HEARTH stopped
+> cdevtest player hh1
+> cdevtest be 60262 63 30006
+look effects hold creativeatmosphere:warmed under HEARTH running and not under HEARTH stopped; HotFuel falls in the first half only
+> season set MID_SPRING
+> time set noon
+> pbot remove hh1
+> fill 60258 62 30002 60266 67 30010 minecraft:air
+
+@@section 2
+@@title r1216g mobs, clothing, snow, ice, glass, falls, item weights (temperature #119, #151, #152, #100, #137, #138, #139, #148; blockrunner #21, #36; misc-gameplay #14, #17; item-physics #28, #29)
+@@family server/entities/mobs
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-16
+@@jars creativeatmosphere creativeengineering creativedevtools
+@@sources feature_writeup/plan_creative_atmosphere.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere
+@@prep difficulty=normal spawn-monsters=false
+@@table world
+
+## SQ-ATM-20 | Frozen mobs do not burn in the winter sun, in spring they do; a zombie burns in both
+@group A
+@commands noon, a stray and a zombie with empty heads under open sky in MID_WINTER, then new ones in MID_SPRING
+@pass winter: Fire of the stray 0 or less, of the zombie above 0; spring: both above 0
+@fails MobSunBurnFrozenMixin, MobTemperature.noSunburn
+pace 0.5
+> forceload add 60320 30000 60351 30031
+> fill 60320 61 30000 60351 62 30031 minecraft:stone
+> fill 60320 63 30000 60351 63 30031 minecraft:air
+> weather clear
+> time set noon
+> season set MID_WINTER
+> summon minecraft:stray 60324.5 63 30004.5 {Tags:["sbs"],NoAI:1b,Health:20f,PersistenceRequired:1b,HandItems:[{},{}]}
+> summon minecraft:zombie 60330.5 63 30004.5 {Tags:["sbz"],NoAI:1b,PersistenceRequired:1b,IsBaby:0b}
+sleep 1
+> item replace entity @e[tag=sbs] armor.head with minecraft:air
+> item replace entity @e[tag=sbz] armor.head with minecraft:air
+sleep 12
+> say SUN winter
+> data get entity @e[tag=sbs,limit=1] Fire
+> data get entity @e[tag=sbz,limit=1] Fire
+> kill @e[tag=sbs]
+> kill @e[tag=sbz]
+> season set MID_SPRING
+> summon minecraft:stray 60324.5 63 30004.5 {Tags:["sbs"],NoAI:1b,PersistenceRequired:1b}
+sleep 1
+> item replace entity @e[tag=sbs] armor.head with minecraft:air
+sleep 12
+> say SUN spring
+> data get entity @e[tag=sbs,limit=1] Fire
+> kill @e[tag=sbs]
+look winter: stray at most 0, zombie above 0; spring: stray above 0
+
+## SQ-ATM-21 | Hostile undead rarely wear clothes, baby ones never
+@group A
+@commands 400 grown and 200 baby zombies summoned in winter; heads, chests, legs and feet that are not empty are counted
+@pass grown: about 3% heads and 1 to 2% chests (4 to 25 of 400 wear anything); babies: 0
+@fails UndeadClothes.dress, MobRules.UNDEAD_HAT / UNDEAD_CHEST / UNDEAD_ARMOR
+pace 0
+> forceload add 60384 30000 60399 30015
+> fill 60384 62 30000 60399 62 30015 minecraft:stone
+> fill 60384 63 30000 60399 66 30015 minecraft:air
+> fill 60384 67 30000 60399 67 30015 minecraft:stone
+> gamerule maxEntityCramming 0
+> season set MID_WINTER
+repeat 400
+> summon minecraft:zombie 60392.5 63 30008.5 {Tags:["uga"],NoAI:1b,PersistenceRequired:1b,IsBaby:0b}
+end
+repeat 200
+> summon minecraft:zombie 60390.5 63 30004.5 {Tags:["ugb"],NoAI:1b,PersistenceRequired:1b,IsBaby:1b}
+end
+sleep 5
+pace 0.5
+> say DRESS all
+> execute if entity @e[tag=uga]
+> execute if entity @e[tag=ugb]
+> say DRESS bare
+> execute if entity @e[tag=uga,nbt={ArmorItems:[{},{},{},{}]}]
+> execute as @e[tag=uga] unless data entity @s ArmorItems[3].id run tag @s add nohat
+> execute as @e[tag=uga] unless data entity @s ArmorItems[2].id run tag @s add nochest
+> execute as @e[tag=uga] unless data entity @s ArmorItems[1].id run tag @s add nolegs
+> execute as @e[tag=uga] unless data entity @s ArmorItems[0].id run tag @s add nofeet
+> execute as @e[tag=ugb] unless data entity @s ArmorItems[3].id unless data entity @s ArmorItems[2].id unless data entity @s ArmorItems[1].id unless data entity @s ArmorItems[0].id run tag @s add bareb
+> say DRESS hats
+> execute if entity @e[tag=uga,tag=!nohat]
+> say DRESS chests
+> execute if entity @e[tag=uga,tag=!nochest]
+> say DRESS legs
+> execute if entity @e[tag=uga,tag=!nolegs]
+> say DRESS feet
+> execute if entity @e[tag=uga,tag=!nofeet]
+> say DRESS dressed_babies
+> execute if entity @e[tag=ugb,tag=!bareb]
+> kill @e[tag=uga]
+> kill @e[tag=ugb]
+> kill @e[type=item,x=60392,y=63,z=30008,distance=..30]
+> season set MID_SPRING
+look all 400 and 200; hats 4 to 25, chests 1 to 15, legs and feet 0 to 10 (vanilla armor on normal difficulty may add a few); dressed_babies: Test failed, or only vanilla metal armor
+
+## SQ-ATM-22 | Divine armor from robes: the four recipes; the pieces can be dyed
+@group A
+@commands recipes that make each Divine piece
+@pass each of the four has one shaped recipe with a robe piece, amethyst or phantom membrane, and gold plates
+@fails the Divine recipes in creativeAtmosphere's server scripts
+pace 0.5
+> cdevtest makes immersive_armors:divine_helmet
+> cdevtest makes immersive_armors:divine_chestplate
+> cdevtest makes immersive_armors:divine_leggings
+> cdevtest makes immersive_armors:divine_boots
+look four shaped recipes; name their ids
+
+## SQ-ATM-23 | Deep snow: a fall of 6 blocks stops on the stand height, one of 10 goes deeper
+@group A
+@commands two snow piles 6 blocks deep; a husk falls 6 blocks onto one and another 10 blocks onto the other
+@pass the first stands near the stand height (3 blocks under the top at most), the second lower than the first or at the 3 block floor; no damage in either
+@fails SnowPileMotion.FALL_IN, SnowFallDamageMixin
+pace 0.5
+> forceload add 60448 30000 60479 30031
+> fill 60448 56 30000 60479 62 30015 minecraft:stone
+> fill 60448 63 30000 60479 90 30015 minecraft:air
+> fill 60450 63 30004 60454 68 30008 minecraft:snow_block
+> fill 60460 63 30004 60464 68 30008 minecraft:snow_block
+> fill 60450 63 30004 60454 68 30008 minecraft:snow[layers=8]
+> fill 60460 63 30004 60464 68 30008 minecraft:snow[layers=8]
+> summon minecraft:husk 60452.5 75 30006.5 {Tags:["sna"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
+> summon minecraft:husk 60462.5 79 30006.5 {Tags:["snb"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
+sleep 4
+> say SNOWFALL six
+> data get entity @e[tag=sna,limit=1] Pos
+> data get entity @e[tag=sna,limit=1] Health
+> say SNOWFALL ten
+> data get entity @e[tag=snb,limit=1] Pos
+> data get entity @e[tag=snb,limit=1] Health
+look both Health 20; six at about y 66 to 68, ten lower than six or at 66
+> kill @e[tag=sna]
+> kill @e[tag=snb]
+
+## SQ-ATM-24 | Powder snow: a bot without boots walks sideways out of it and climbs a side slowly
+@group A
+@commands a survival bot in the middle of 5 x 5 powder snow, 2 deep, walks toward the edge for up to 20 s
+@pass it moves more than 2 blocks sideways and ends outside the snow or on its rim
+@fails MakeStuckInBlockMixin, LivingClimbMixin, SnowPileMotion.POWDER_CLIMB
+pace 0.5
+> forceload add 60512 30000 60543 30031
+> fill 60512 58 30000 60543 62 30015 minecraft:stone
+> fill 60512 63 30000 60543 70 30015 minecraft:air
+> fill 60514 61 30004 60518 62 30008 minecraft:powder_snow
+> pbot spawn ps1 60516.5 63 30006.5 minecraft:overworld survival
+sleep 4
+> say POWDER in
+> cdevtest player ps1
+> pbot moveto ps1 60526 30006 walk 600
+waitlog verb=pbot.moveto end= 60
+> say POWDER out
+> cdevtest player ps1
+look the bot sinks in (y near 61), then reaches x 60526 or at least stands past x 60519
+> pbot remove ps1
+
+## SQ-ATM-25 | Icicles and ice crystals: landing hurts and breaks them; more break from higher up
+@group A
+@commands husks fall 2, 6, 12 and 18 blocks onto icicle columns 5 high; a fifth falls 3 blocks onto an ice crystal and a sixth 3 blocks onto stone
+@pass 1, 2, 3 and 4 segments gone; every husk hurt; the crystal gone and its husk at 15 to 18 health
+@fails IceLandings, IcicleLandMixin, IceCrystalLandMixin
+@absent frostbittenbackport:ice_crystal
+pace 0.5
+> forceload add 60576 30000 60607 30031
+> fill 60576 58 30000 60607 62 30015 minecraft:stone
+> fill 60576 63 30000 60607 92 30015 minecraft:air
+> season set MID_WINTER
+> time set midnight
+> fill 60578 63 30004 60578 63 30004 immersive_weathering:icicle[vertical_direction=up,thickness=base]
+> fill 60584 63 30004 60584 63 30004 immersive_weathering:icicle[vertical_direction=up,thickness=base]
+> fill 60590 63 30004 60590 63 30004 immersive_weathering:icicle[vertical_direction=up,thickness=base]
+> fill 60596 63 30004 60596 63 30004 immersive_weathering:icicle[vertical_direction=up,thickness=base]
+> fill 60578 64 30004 60578 65 30004 immersive_weathering:icicle[vertical_direction=up,thickness=middle]
+> fill 60584 64 30004 60584 65 30004 immersive_weathering:icicle[vertical_direction=up,thickness=middle]
+> fill 60590 64 30004 60590 65 30004 immersive_weathering:icicle[vertical_direction=up,thickness=middle]
+> fill 60596 64 30004 60596 65 30004 immersive_weathering:icicle[vertical_direction=up,thickness=middle]
+> setblock 60578 66 30004 immersive_weathering:icicle[vertical_direction=up,thickness=frustum]
+> setblock 60584 66 30004 immersive_weathering:icicle[vertical_direction=up,thickness=frustum]
+> setblock 60590 66 30004 immersive_weathering:icicle[vertical_direction=up,thickness=frustum]
+> setblock 60596 66 30004 immersive_weathering:icicle[vertical_direction=up,thickness=frustum]
+> setblock 60578 67 30004 immersive_weathering:icicle[vertical_direction=up,thickness=tip]
+> setblock 60584 67 30004 immersive_weathering:icicle[vertical_direction=up,thickness=tip]
+> setblock 60590 67 30004 immersive_weathering:icicle[vertical_direction=up,thickness=tip]
+> setblock 60596 67 30004 immersive_weathering:icicle[vertical_direction=up,thickness=tip]
+> setblock 60602 63 30004 frostbittenbackport:ice_crystal[facing=up]
+sleep 1
+> cdevtest count 60576 63 30004 60600 68 30004 immersive_weathering:icicle
+> summon minecraft:husk 60578.5 69.7 30004.5 {Tags:["ia"],NoAI:0b,PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d},{Name:"generic.max_health",Base:60.0d}]}
+> summon minecraft:husk 60584.5 73.7 30004.5 {Tags:["ib"],PersistenceRequired:1b,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d},{Name:"generic.max_health",Base:100.0d}],Health:100f}
+> summon minecraft:husk 60590.5 79.7 30004.5 {Tags:["ic"],PersistenceRequired:1b,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d},{Name:"generic.max_health",Base:100.0d}],Health:100f}
+> summon minecraft:husk 60596.5 85.7 30004.5 {Tags:["id"],PersistenceRequired:1b,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d},{Name:"generic.max_health",Base:100.0d}],Health:100f}
+> summon minecraft:husk 60602.5 66.5 30004.5 {Tags:["ie"],PersistenceRequired:1b,IsBaby:0b,Health:20f,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 4
+> say ICE left
+> cdevtest count 60578 63 30004 60578 68 30004 immersive_weathering:icicle
+> cdevtest count 60584 63 30004 60584 68 30004 immersive_weathering:icicle
+> cdevtest count 60590 63 30004 60590 68 30004 immersive_weathering:icicle
+> cdevtest count 60596 63 30004 60596 68 30004 immersive_weathering:icicle
+> cdevtest state 60602 63 30004
+> say ICE health
+> data get entity @e[tag=ia,limit=1] Health
+> data get entity @e[tag=ib,limit=1] Health
+> data get entity @e[tag=ic,limit=1] Health
+> data get entity @e[tag=id,limit=1] Health
+> data get entity @e[tag=ie,limit=1] Health
+look left 4, 3, 2, 1 segments (a husk may land twice and break one more); crystal gone; all healths below their start, higher falls lose more
+> kill @e[type=husk,x=60590,y=63,z=30004,distance=..40]
+> season set MID_SPRING
+> time set noon
+
+## SQ-ATM-26 | Glass frosts in the cold and thaws back to its own kind; honeycomb stops it, an axe takes the wax off
+@group A
+@commands winter midnight; red stained glass, a glass pane and waxed glass under open sky get 2000 random ticks; then spring noon and 400 more; the waxed block is unwaxed with an axe, winter again, 2000 ticks
+@pass frosted red glass and pane, the waxed one plain; in spring red stained glass and a pane again; the unwaxed one frosts
+@fails GlassFrost, GlassMarks, MeltingBlockStateMixin
+@absent immersive_weathering:frosty_glass immersive_weathering:frosty_glass_pane
+pace 0.5
+> forceload add 60640 30000 60671 30031
+> fill 60640 58 30000 60671 62 30015 minecraft:stone
+> fill 60640 63 30000 60671 70 30015 minecraft:air
+> weather clear
+> season set MID_WINTER
+> time set midnight
+> setblock 60644 63 30004 minecraft:red_stained_glass
+> setblock 60648 63 30004 minecraft:glass_pane
+> setblock 60652 63 30004 minecraft:glass
+> cdevtest use 60652 63 30004 held=minecraft:honeycomb
+> elementstemp 60644 63 30005
+> cdevtest randomtick 60644 63 30004 60652 63 30004 2000
+sleep 2
+> say GLASS winter
+> cdevtest state 60644 63 30004
+> cdevtest state 60648 63 30004
+> cdevtest state 60652 63 30004
+> season set MID_SPRING
+> time set noon
+> cdevtest randomtick 60644 63 30004 60652 63 30004 400
+sleep 2
+> say GLASS spring
+> cdevtest state 60644 63 30004
+> cdevtest state 60648 63 30004
+> cdevtest use 60652 63 30004 held=minecraft:iron_axe
+> season set MID_WINTER
+> time set midnight
+> cdevtest randomtick 60652 63 30004 60652 63 30004 2000
+sleep 2
+> say GLASS unwaxed
+> cdevtest state 60652 63 30004
+> season set MID_SPRING
+> time set noon
+look winter: frosty_glass, frosty_glass_pane, minecraft:glass; spring: red_stained_glass, glass_pane; unwaxed: frosty_glass
+
+## SQ-ATM-27 | Softer landings: moss halves fall damage, sand and mud take less off, leaf piles too
+@group A
+@commands husks fall 13 blocks onto stone, moss, sand, mud and an 8-layer leaf pile
+@pass health 10 on stone, 15 on moss, about 13 on sand, about 12 on mud, 15 on the leaf pile (20 minus the damage, rounded up)
+@fails SoftLanding, [surface.falls]
+pace 0.5
+> forceload add 60704 30000 60735 30031
+> fill 60704 58 30000 60735 62 30015 minecraft:stone
+> fill 60704 63 30000 60735 90 30015 minecraft:air
+> fill 60710 62 30002 60712 62 30006 minecraft:moss_block
+> fill 60716 62 30002 60718 62 30006 minecraft:sand
+> fill 60722 62 30002 60724 62 30006 minecraft:mud
+> fill 60728 63 30002 60730 63 30006 immersive_weathering:oak_leaf_pile[layers=8]
+> cdevtest state 60729 63 30004
+> summon minecraft:husk {60705.5+6*i} 76 30004.5 {Tags:["fd0"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk {60705.5+6*i} 76 30004.5 {Tags:["fd1"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk {60705.5+6*i} 76 30004.5 {Tags:["fd2"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk {60705.5+6*i} 76 30004.5 {Tags:["fd3"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk {60705.5+6*i} 76 30004.5 {Tags:["fd4"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 4
+> say FALL health
+> data get entity @e[tag=fd0,limit=1] Health
+> data get entity @e[tag=fd1,limit=1] Health
+> data get entity @e[tag=fd2,limit=1] Health
+> data get entity @e[tag=fd3,limit=1] Health
+> data get entity @e[tag=fd4,limit=1] Health
+look stone 10, moss 15, sand 13 to 14, mud 12 to 13, leaf pile 15 or more
+> kill @e[type=husk,x=60717,y=63,z=30004,distance=..40]
+
+## SQ-ATM-28 | The End: five more safe blocks and half the damage
+@group A
+@commands in the End, husks fall 7 and 14 blocks onto end stone
+@pass 20 health after 7 blocks, 17 after 14 ((14 - 8) / 2 = 3)
+@fails SoftLanding.end, [surface.falls] endSafeBlocks / endFactor
+pace 0.5
+> execute in minecraft:the_end run forceload add 4000 4000 4015 4015
+sleep 8
+> execute in minecraft:the_end run fill 4000 99 4000 4015 100 4015 minecraft:end_stone
+> execute in minecraft:the_end run fill 4000 101 4000 4015 120 4015 minecraft:air
+> execute in minecraft:the_end run summon minecraft:husk 4004.5 108 4004.5 {Tags:["ea"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:husk 4010.5 115 4004.5 {Tags:["eb"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 10
+> say ENDFALL seven
+> data get entity @e[tag=ea,limit=1] Health
+> data get entity @e[tag=ea,limit=1] OnGround
+> say ENDFALL fourteen
+> data get entity @e[tag=eb,limit=1] Health
+> data get entity @e[tag=eb,limit=1] OnGround
+look both OnGround 1b; seven 20, fourteen 16 to 18
+> kill @e[tag=ea]
+> kill @e[tag=eb]
+> execute in minecraft:the_end run forceload remove all
+
+## SQ-ATM-29 | Item weights: paper drifts down slowly, iron drops and slides little, sticky items stay put; wood floats, iron sinks
+@group A
+@commands paper, a feather, an iron ingot, a slime ball and a stick dropped from 10 blocks up; heights after 2 s and places after 12 s; an oak log and an iron ingot in three blocks of water; the item physics tags of the oak log
+@pass after 2 s iron, slime ball and stick lie on the ground, paper and feather are still 6 blocks up or more; after 12 s all lie; the log is at the top of the water, the ingot at the bottom; the tags are under creativeatmosphere
+@fails ItemWeight, WeightRules, ItemPhysicServerMixin, item_weights.csv, ItemPhysicSplit.TAG_NS
+pace 0
+> forceload add 60768 30000 60799 30031
+> fill 60768 58 30000 60799 62 30015 minecraft:stone
+> fill 60768 63 30000 60799 80 30015 minecraft:air
+> fill 60794 60 30010 60796 62 30012 minecraft:water
+sleep 2
+> summon minecraft:item 60772.5 73 30004.5 {Tags:["wa"],Item:{id:"minecraft:paper",Count:1b},PickupDelay:32767}
+> summon minecraft:item 60776.5 73 30004.5 {Tags:["wb"],Item:{id:"minecraft:feather",Count:1b},PickupDelay:32767}
+> summon minecraft:item 60780.5 73 30004.5 {Tags:["wc"],Item:{id:"minecraft:iron_ingot",Count:1b},PickupDelay:32767,Motion:[0.0d,0.0d,0.15d]}
+> summon minecraft:item 60784.5 73 30004.5 {Tags:["wd"],Item:{id:"minecraft:slime_ball",Count:1b},PickupDelay:32767,Motion:[0.0d,0.0d,0.15d]}
+> summon minecraft:item 60788.5 73 30004.5 {Tags:["we"],Item:{id:"minecraft:stick",Count:1b},PickupDelay:32767,Motion:[0.0d,0.0d,0.15d]}
+> summon minecraft:item 60795.5 61 30011.5 {Tags:["wf"],Item:{id:"minecraft:oak_log",Count:1b},PickupDelay:32767}
+> summon minecraft:item 60795.5 61 30011.5 {Tags:["wg"],Item:{id:"minecraft:iron_ingot",Count:1b},PickupDelay:32767}
+sleep 2
+> say WEIGHT early
+> data get entity @e[tag=wa,limit=1] Pos
+> data get entity @e[tag=wb,limit=1] Pos
+> data get entity @e[tag=wc,limit=1] Pos
+> data get entity @e[tag=wd,limit=1] Pos
+> data get entity @e[tag=we,limit=1] Pos
+sleep 10
+pace 0.5
+> say WEIGHT late
+> data get entity @e[tag=wa,limit=1] Pos
+> data get entity @e[tag=wb,limit=1] Pos
+> data get entity @e[tag=wc,limit=1] Pos
+> data get entity @e[tag=wd,limit=1] Pos
+> data get entity @e[tag=we,limit=1] Pos
+> say WEIGHT water
+> data get entity @e[tag=wf,limit=1] Pos
+> data get entity @e[tag=wg,limit=1] Pos
+> cdevtest tagsof minecraft:oak_log
+> cdevtest tagsof minecraft:iron_ingot
+look early: paper and feather at y 69 or higher, the others at 63; late: all at 63, the slime ball nearest its drop point; log near y 62.5 or higher, ingot at 60; tags hold creativeatmosphere: entries of item physics
+> kill @e[type=item,x=60784,y=63,z=30006,distance=..40]
+
+## SQ-ATM-30 | Dust layers: a right click lays a layer, the ninth makes the dust block; digging gives the dust back
+@group A
+@commands a survival bot with 12 iron grit clicks stone nine times; a second spot gets three layers and is dug by hand; Create: Crafts & Additions diamond grit lays one layer
+@pass after one click layers=1, after nine the iron dust pile block and 3 grit left; the dug one drops 3 grit; a diamond layer stands
+@fails dust/DustLayers, dust/DustLayerBlock
+@absent creativeengineering:iron_dust_layer creativeengineering:diamond_dust_layer
+pace 0.5
+> forceload add 60832 30000 60863 30031
+> fill 60832 58 30000 60863 62 30015 minecraft:stone
+> fill 60832 63 30000 60863 70 30015 minecraft:air
+> pbot spawn dl1 60836.5 63 30004.5 minecraft:overworld survival
+sleep 4
+> pbot inv dl1 clear
+> pbot inv dl1 set 0 immersiveengineering:dust_iron 12
+> pbot inv dl1 select 0
+> pbot lookat dl1 60838.5 63 30004.5
+> cdevtest useair as=dl1 hand=main
+> say DUST one
+> cdevtest state 60838 63 30004
+repeat 8
+> cdevtest useair as=dl1 hand=main
+end
+> say DUST nine
+> cdevtest state 60838 63 30004
+> data get entity dl1 Inventory
+> pbot lookat dl1 60836.5 63 30006.5
+repeat 3
+> cdevtest useair as=dl1 hand=main
+end
+> say DUST three
+> cdevtest state 60836 63 30006
+> cdevtest break 60836 63 30006
+> pbot inv dl1 set 0 createaddition:diamond_grit 2
+> pbot lookat dl1 60836.5 63 30002.5
+> cdevtest useair as=dl1 hand=main
+> say DUST diamond
+> cdevtest state 60836 63 30002
+look one: iron_dust_layer layers=1; nine: iron_dust_pile with 3 iron grit left; three: layers=3, then 3 grit dropped; diamond: diamond_dust_layer
+> pbot remove dl1
