@@ -1387,8 +1387,11 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 # BF-FIX r1216m2 2026-12-16: 12000 storm ticks gave 3 to 7 layers (about one per 2700 ticks); 40000 fill every post.
 # BF-FIX r1216m 2026-12-16: the platform 30 blocks off lay in a beach; it now sits on the located point, searched at the
 # platform height, and the row stops when that cell is not taiga.
+# BF-FIX r1216g 2026-12-16: a natural thunderstorm came up during the melt (stormEnd in the saved storm data): no weather
+# cycle. The delay counts game ticks: 6000 + 24000 and some to spare are warped, no real wait.
 pace 0.5
 > gamerule doMobSpawning false
+> gamerule doWeatherCycle false
 > execute unless entity s40 run pbot spawn s40 0 150 0 minecraft:overworld creative
 sleep 3
 > execute positioned 0 141 0 run locate biome minecraft:taiga
@@ -1454,12 +1457,10 @@ sleep 5
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); S=L[L.rfind('SRM40 reloaded'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'be=none' in l else 1); be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; print('SRM-40 counts after restart', be); sys.exit(0 if be == [8]*5 else 1)"
 > season set MID_WINTER
 > weather clear
-# the melt delay is 5 real minutes after the storm (SRM-36, r1211w2bs); the restart used part of it
-sleep 240
 > say SRM40 meltwatch
-> cdevtest watch {SP1-3} 141 {SP3} 24000 20 what=be
-> cdevtest tickwarp 24000
-waitlog verb=tickwarp end=done ticks=\d+ asked=24000 2400
+> cdevtest watch {SP1-3} 141 {SP3} 31500 20 what=be
+> cdevtest tickwarp 31500
+waitlog verb=tickwarp end=done ticks=\d+ asked=31500 2400
 waitlog verb=watch end=done 300
 > cdevtest season {PB}
 > say SRM40 melted
