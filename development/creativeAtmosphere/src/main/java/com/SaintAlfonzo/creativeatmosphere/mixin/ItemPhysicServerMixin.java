@@ -7,6 +7,7 @@ import com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemBurnTransform;
 import com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemFireBurn;
 import com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemPhysicSplit;
 import com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemSurfaceFloat;
+import com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemWeight;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -62,6 +63,21 @@ public class ItemPhysicServerMixin {
 	private static void creativeengineering$allurementCurses(ItemEntity item, RandomSource rand, CallbackInfo ci) {
 		ItemSurfaceFloat.after(item);
 		AllurementItemCurses.tick(item);
+		try {
+			ItemWeight.beforeMove(item);
+		} catch (Throwable t) {
+			HookFaults.once("ItemPhysicServerMixin.weight", t);
+		}
+	}
+
+	/** Bounce and slide by weight (item-physics #28), after ItemPhysic's own friction. */
+	@Inject(method = "update", at = @At("RETURN"), remap = false)
+	private static void creativeatmosphere$weight(ItemEntity item, CallbackInfo ci) {
+		try {
+			ItemWeight.afterMove(item);
+		} catch (Throwable t) {
+			HookFaults.once("ItemPhysicServerMixin.weight", t);
+		}
 	}
 
 	/** Surface floating ({@link ItemSurfaceFloat}) needs the vertical speed before ItemPhysic changes it. */

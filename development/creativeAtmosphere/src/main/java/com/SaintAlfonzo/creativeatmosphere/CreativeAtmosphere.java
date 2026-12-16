@@ -101,7 +101,11 @@ public class CreativeAtmosphere {
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TagsUpdatedEvent.class, event -> {
 			PassThrough.clearCache();
 			com.SaintAlfonzo.creativeatmosphere.surface.PassCounts.onTagsUpdated();
+			com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemWeight.clear();
+			com.SaintAlfonzo.creativeatmosphere.surface.RunSpeed.clearTierCache();
 		});
+		// fall damage by the block landed on and in the End (rows blockrunner #21, misc-gameplay #14)
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.surface.SoftLanding::onFall);
 		// neighbor counts baked into the chunk (surface/PassCounts, plan_post_scratch_1115b.md C2): a chunk capability,
 		// saved on the server; block changes drop them through mixin/LevelChunkPassMixin
 		modEventBus.addListener(com.SaintAlfonzo.creativeatmosphere.surface.PassCounts::registerCaps);
@@ -109,6 +113,8 @@ public class CreativeAtmosphere {
 				com.SaintAlfonzo.creativeatmosphere.surface.PassCounts::attach);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.surface.PassCounts::onChunkLoad);
 		modEventBus.addListener(PassValues::onConfig);
+		modEventBus.addListener((net.minecraftforge.fml.event.config.ModConfigEvent event) ->
+				com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemWeight.clear());
 		// layers fall and stack, the full bamboo leaves, leaf thorns (plan_post_scratch_1115.md G7.5, G7.9, G7.14)
 		com.SaintAlfonzo.creativeatmosphere.surface.FallingLayerEntities.register(modEventBus);
 		com.SaintAlfonzo.creativeatmosphere.temperature.BreathType.PARTICLES.register(modEventBus); // visible breath (row temperature #145)

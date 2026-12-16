@@ -71,6 +71,7 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			Map.entry("PrettyRainSeasonMixin", List.of("particlerain")),
 			Map.entry("CoolRainSeasonMixin", List.of("coolrain")),
 			Map.entry("ItemPhysicServerMixin", List.of("itemphysic")),
+			Map.entry("ItemPhysicDriftMixin", List.of("itemphysic")),
 			Map.entry("CampfireItemBurnMixin", List.of("itemphysic")),
 			Map.entry("CampfireCookTickMixin", List.of("itemphysic")),
 			// falling and stacking layers, bamboo leaf drops (surface/FallingLayers, BambooLeafDrops; G7.5, G7.9)

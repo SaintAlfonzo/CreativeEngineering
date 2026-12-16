@@ -123,6 +123,7 @@
     "SaplingSeasonGrowHookMixin"
   ],
   "client": [
+    "ItemPhysicDriftMixin",
     "ColdSweatDropletsMixin",
     "BabyVillagerClothesMixin",
     "SrmRenderMixin",

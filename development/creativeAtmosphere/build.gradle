@@ -42,6 +42,10 @@ tasks.named('processResources', ProcessResources).configure {
 	from(rootProject.file('feature_writeup/cold_sweat/mob_temperature.csv')) {
 		into 'creativeatmosphere'
 	}
+	// dropped item weights (item-physics #28, feature_writeup/item_physics.md)
+	from(rootProject.file('feature_writeup/item_weights.csv')) {
+		into 'creativeatmosphere'
+	}
 	scriptTrees.each { tree ->
 		from(rootProject.file("kubejs/${tree}")) {
 			into tree

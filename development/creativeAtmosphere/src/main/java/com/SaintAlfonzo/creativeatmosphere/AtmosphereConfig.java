@@ -72,6 +72,27 @@ public final class AtmosphereConfig {
 		}
 	}
 
+	/** {@code [surface.falls]}: fall damage by the block landed on, and in the End (surface/SoftLanding). */
+	public static final class Falls {
+		public final ForgeConfigSpec.DoubleValue soft, dust, spongy, leafPiles, endSafeBlocks, endFactor;
+		public final ForgeConfigSpec.BooleanValue crouchJump;
+
+		private Falls(ForgeConfigSpec.Builder b) {
+			b.comment("Fall damage: share taken by the block landed on (1.0 = all of it). Blocks with a fall rule of their own",
+					"(hay, beds, honey) keep it. Snow takes off by its depth instead.").push("falls");
+			soft = b.comment("Soft blocks (wool, moss, sponge).").defineInRange("soft", 0.5, 0.0, 1.0);
+			dust = b.comment("Dust blocks (sand, concrete powder, sawdust).").defineInRange("dust", 0.65, 0.0, 1.0);
+			spongy = b.comment("Spongy blocks (mud, clay, wet sponge).").defineInRange("spongy", 0.75, 0.0, 1.0);
+			leafPiles = b.comment("Leaf piles: share taken per 8 layers landed in.").defineInRange("leafPiles", 0.5, 0.0, 1.0);
+			endSafeBlocks = b.comment("In the End: blocks a living thing falls further before it is hurt.")
+					.defineInRange("endSafeBlocks", 5.0, 0.0, 256.0);
+			endFactor = b.comment("In the End: share of the fall damage taken.").defineInRange("endFactor", 0.5, 0.0, 1.0);
+			crouchJump = b.comment("In the End's low gravity a crouching player jumps no higher than elsewhere.")
+					.define("crouchJump", true);
+			b.pop();
+		}
+	}
+
 	/**
 	 * Dropped items on water and lava surfaces ({@code itemphysic.ItemSurfaceFloat}, feature_writeup/item_physics.md 10).
 	 * Both sides read it: item motion is simulated on the client too.
@@ -145,9 +166,18 @@ public final class AtmosphereConfig {
 			fanShardFactor = b.comment("Create fan blasting: dirty shards = this x the input's shard content (glass block 4, pane",
 					"1.5, shard 1), rounded at random, at least 1 (furnaces give 1; P24).").defineInRange("fanShardFactor", 0.75, 0.0, 4.0);
 
+			weights = b.comment("Dropped items bounce and slide by their weight; sticky and very light items stay where they land,",
+					"and very light ones (paper, feathers, maps) fall slowly, rocking. The weights are in the jar",
+					"(creativeatmosphere/item_weights.csv).").define("weights", true);
+			weightOverrides = b.comment("More weight rows, \"key,weight,sticky,bounce\": key an item id (* allowed), #item:tag or family:name;",
+					"weight very_light, light, medium, heavy or very_heavy; sticky yes or empty; bounce a factor or empty.")
+					.defineList("weightOverrides", List.of(), o -> o instanceof String);
+
 			b.pop(); // item_physics
 		}
 
+		public final ForgeConfigSpec.BooleanValue weights;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> weightOverrides;
 		public final Motion lavaRise;
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> skimSurfaces;
 		public final ForgeConfigSpec.BooleanValue timedBurn;
@@ -298,6 +328,7 @@ public final class AtmosphereConfig {
 		public final Sinking sinking;
 		public final Wthit wthit;
 		public final Passthrough passthrough;
+		public final Falls falls;
 
 		private Surface(ForgeConfigSpec.Builder b) {
 			b.comment(
@@ -323,6 +354,7 @@ public final class AtmosphereConfig {
 			sinking = new Sinking(b);
 			wthit = new Wthit(b);
 			passthrough = new Passthrough(b);
+			falls = new Falls(b);
 
 			b.pop(); // surface
 		}
