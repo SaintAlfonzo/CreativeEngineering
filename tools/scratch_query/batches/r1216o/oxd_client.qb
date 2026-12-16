@@ -92,7 +92,7 @@ do {"macro": "clean_shot_end"}
 @client true
 @commands a waxed weathered Fluid Pipe and an exposed Copper Casing; look at each, pick block, read the held item
 @pass the held item has `CreativeOxidationStage:"weathered"` and the wax key, then `"exposed"`; the WTHIT panel's icon is the weathered pipe, not the clean one
-@fails ForgeHooksPickMixin (pick); compat/wthit/OxidationWthit.getIcon (icon)
+@fails client/PickBlockMixin (pick); compat/wthit/OxidationWthit.getIcon (icon)
 do [{"screen": "close"}, {"wait": 3}]
 > gamemode creative @s
 > clear @s

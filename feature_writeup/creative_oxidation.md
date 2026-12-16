@@ -75,7 +75,7 @@ Blocks in the world age, wax and scrape whatever these say.
 | Supplementaries soap | removes wax and all oxidation (R9); hook is HEAD of `tryWashWithInterface`, gated to Supplementaries 1.19.2-2.4.20 |
 | Spout (250 mB water) and fan washing | one stage per use, waxed not accepted (R2) |
 | Break | by hand or tool the drop keeps its stage and loses its wax, Silk Touch keeps both (`[items]`); placing restores what the item has, both door halves |
-| Pick block (creative) | the item has the block's stage and wax (`ForgeHooksPickMixin`, R49, `mod-integration #203`) |
+| Pick block (creative) | the item has the block's stage and wax (`PickBlockMixin`, R49, `mod-integration #203`) |
 | Item tooltip | gray "Oxidizes" on copper that ages, "Rusts" on iron that ages, none on waxed (`client/OxidationTooltip`, R57; [tooltips.md](tooltips.md)) |
 | Hit with an aged copper tool | Creative Equipment: Poison I by stage, exposed 10% for 2 s, weathered 20% for 3 s, oxidized 30% for 4 s; waxed and clean never. Waxed gear never poisons its holder either (`effect/CopperPoisoningHandler`, config `[copper_poisoning]`, R65, R66, `potions/effects #21`) |
 | Light | the 4 Create Deco cage lamps and the Design n' Decor copper light give clean light x 15, 12, 8, 4 over 15 by stage, rounded; waxed keeps its stage's level (R22, R34; hook on `BlockStateBase.getLightEmission`) |

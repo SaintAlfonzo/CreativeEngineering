@@ -35,16 +35,22 @@ do {"wait": 200}
 shot hud_plain
 do {"screen": "inventory"}
 do {"wait": 5}
-do {"hover": {"anchor": "center", "x": 0, "y": 226}}
+do {"hover": {"anchor": "center", "x": 0, "y": 218}}
 do {"wait": 3}
 shot hover_plain
+do {"hover": {"anchor": "center", "x": 0, "y": 235}}
+do {"wait": 3}
+shot hover_plain_body
 do {"screen": "close"}
 > give @s cold_sweat:thermometer
 do {"wait": 60}
 do {"screen": "inventory"}
-do {"hover": {"anchor": "center", "x": 0, "y": 226}}
+do {"hover": {"anchor": "center", "x": 0, "y": 218}}
 do {"wait": 3}
 shot hover_thermometer
+do {"hover": {"anchor": "center", "x": 0, "y": 235}}
+do {"wait": 3}
+shot hover_thermometer_body
 do {"screen": "close"}
 > gamemode creative
 do {"wait": 10}
@@ -61,30 +67,37 @@ look hover_plain: surroundings above body, influences named without numbers; hov
 @pass small clear drops in spring; light blue ones in the cold; drops still seen in the spyglass
 @fails ColdSweatDropletsMixin, client/ScreenDrops
 do {"macro": "clean_shot"}
-> season set MID_SPRING
-> time set noon
-> forceload add 7232 0 7263 31
-> fill 7240 119 0 7260 130 20 minecraft:air
-> fill 7240 117 0 7260 119 20 minecraft:smooth_stone
-> fill 7250 118 4 7250 119 4 minecraft:water
-> gamemode survival
-> tp @s 7250.5 118 4.5 0 5
-do {"wait": 80}
-> tp @s 7252.5 120 8.5 0 5
-do {"wait": 10}
-shot drops_spring
 > season set MID_WINTER
-> time set midnight
-> tp @s 7250.5 118 4.5 0 5
-do {"wait": 80}
-> tp @s 7252.5 120 8.5 0 5
-do {"wait": 40}
-shot drops_winter
-> weather rain
-do {"wait": 100}
 > weather clear
 > gamemode creative
-look drops_spring: small clear drops; drops_winter: blue drops; both far fewer and smaller than a full screen of water
+> time set noon
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture CP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {CP1} 160 {CP3} run forceload add ~-16 ~-16 ~31 ~31
+sleep 15
+> execute positioned {CP1} 160 {CP3} run fill ~ ~-3 ~ ~20 ~11 ~20 minecraft:air
+> execute positioned {CP1} 160 {CP3} run fill ~ ~-3 ~ ~20 ~-1 ~20 minecraft:smooth_stone
+> execute positioned {CP1} 160 {CP3} run fill ~4 ~-2 ~4 ~4 ~-1 ~4 minecraft:water
+> execute positioned {CP1} 160 {CP3} run fill ~ ~ ~ ~20 ~ ~ minecraft:glowstone
+> gamemode survival
+> execute positioned {CP1} 160 {CP3} run tp @s ~4.5 ~-2 ~4.5 0 5
+do {"wait": 100}
+> execute positioned {CP1} 160 {CP3} run tp @s ~6.5 ~ ~8.5 0 5
+do {"wait": 60}
+shot drops_cold_a
+do {"wait": 60}
+shot drops_cold_b
+> execute positioned {CP1} 160 {CP3} run tp @s ~4.5 ~-2 ~4.5 0 5
+> season set MID_SUMMER
+do {"wait": 100}
+> execute positioned {CP1} 160 {CP3} run tp @s ~6.5 ~ ~8.5 0 5
+do {"wait": 60}
+shot drops_summer_a
+do {"wait": 60}
+shot drops_summer_b
+> gamemode creative
+look drops_cold: light blue drops; drops_summer: clear or water colored drops; both far fewer and smaller than a full screen of water
 
 ## CQ-ATM-03 | a villager in the cold: temperature line in the look-at tooltip, level icon on the villager's screen; baby villagers show no warm clothes
 @group client
@@ -94,35 +107,34 @@ look drops_spring: small clear drops; drops_winter: blue drops; both far fewer a
 @fails WthitMobTemperature, client/MobTempInfo, BabyVillagerClothesMixin
 do {"macro": "clean_shot"}
 > season set MID_WINTER
+> weather clear
+> gamemode creative
 > time set midnight
-> forceload add 7280 0 7311 31
-> fill 7280 119 0 7300 130 20 minecraft:air
-> fill 7280 119 0 7300 119 20 minecraft:smooth_stone
-> fill 7280 120 0 7300 120 0 minecraft:glowstone
-> summon mca:male_villager 7290.5 120 7.5 {Tags:["vga"],NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
-> summon mca:male_villager 7292.5 120 7.5 {Tags:["vgb"],NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[180f,0f]}
-do {"look": {"from": "7290.5 121.62 4.5", "yaw": 0, "pitch": 5}}
+> execute positioned {CP1} 160 {CP3} run tp @s ~10.5 ~ ~5 0 5
+sleep 5
+> execute positioned {CP1} 160 {CP3} run summon mca:male_villager ~10.5 ~ ~7.5
+> execute positioned {CP1} 160 {CP3} run data merge entity @e[type=mca:male_villager,limit=1,sort=nearest] {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["vga"]}
 do {"wait": 100}
 shot villager_tooltip
-do {"look": {"from": "7292.5 121.62 5", "yaw": 0, "pitch": 25}}
-do {"wait": 20}
-shot villager_baby
-do {"look": {"from": "7290.5 121.62 5", "yaw": 0, "pitch": 5}}
-> gamemode survival
 > clear @s
-do {"use": true}
+do {"press": "key.use"}
 do {"wait": 20}
 do {"screen_info": true}
 shot villager_screen
 do {"screen": "close"}
 > give @s cold_sweat:thermometer
 do {"wait": 40}
-do {"use": true}
+do {"press": "key.use"}
 do {"wait": 20}
 shot villager_screen_thermometer
 do {"screen": "close"}
-> gamemode creative
-> kill @e[type=!player,distance=..30]
+> tp @e[tag=vga] ~ ~-100 ~
+> execute positioned {CP1} 160 {CP3} run summon mca:male_villager ~10.5 ~ ~7.5
+> execute positioned {CP1} 160 {CP3} run data merge entity @e[type=mca:male_villager,limit=1,sort=nearest] {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Age:-24000,Tags:["vgb"]}
+> execute positioned {CP1} 160 {CP3} run tp @s ~10.5 ~ ~5 0 28
+do {"wait": 60}
+shot villager_baby
+> kill @e[type=mca:male_villager,distance=..300]
 look as @pass
 
 ## CQ-ATM-04 | breath in the cold, sideways and slow; hands shake at cold and more at freezing
@@ -134,18 +146,21 @@ look as @pass
 @fails client/BreathPuff, BodyCues, CueRules.handShake
 do {"macro": "clean_shot"}
 > season set MID_WINTER
+> weather clear
+> gamemode creative
 > time set midnight
-do {"look": {"from": "7210.5 121.62 4.5", "yaw": 0, "pitch": 0}}
+> execute positioned {CP1} 160 {CP3} run tp @s ~10.5 ~ ~4.5 0 0
+do {"slot": 0}
 > gamemode survival
 > item replace entity @s weapon.mainhand with minecraft:iron_sword
 > effect give @s creativeatmosphere:freezing 60
 do {"wait": 60}
-shot hand_a hide=hud
+shot hand_a
 do {"wait": 3}
-shot hand_b hide=hud
+shot hand_b
 do {"wait": 3}
-shot hand_c hide=hud
-do [{"press": "key.togglePerspective"}, {"press": "key.togglePerspective"}]
+shot hand_c
+do [{"press": "v", "shift": true}, {"press": "v", "shift": true}]
 do {"wait": 30}
 shot breath_a hide=hud
 do {"wait": 20}
@@ -154,10 +169,12 @@ do {"wait": 20}
 shot breath_c hide=hud
 do {"wait": 20}
 shot breath_d hide=hud
-do {"press": "key.togglePerspective"}
+do {"wait": 20}
+shot breath_e hide=hud
+do {"press": "v", "shift": true}
 > gamemode creative
 > effect clear @s
-look breath in one or two of the four shots; the hand moves between a, b and c
+look breath in one or two of the five shots; the hand moves between a, b and c
 
 ## CQ-ATM-05 | frosted glass, dust layers and item drops
 @group client
@@ -265,13 +282,13 @@ do {"macro": "clean_shot"}
 > time set noon
 > season set MID_SUMMER
 > weather clear
-> execute positioned 0 70 0 run locate biome minecraft:desert
+> execute positioned 1888 70 1696 run locate biome minecraft:desert
 waitlog nearest minecraft:desert is at 300
 capture DS is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > gamemode creative
 > tp @s {DS1} 140 {DS3} 0 5
 sleep 25
-do {"cmd": "execute positioned {DS1} 0 {DS3} positioned over motion_blocking run tp @s ~ ~14 ~ 0 25", "allow_fail": true}
+do {"cmd": "execute positioned {DS1} 0 {DS3} positioned over motion_blocking run tp @s ~ ~14 ~-12 0 30", "allow_fail": true}
 > gamemode spectator
 sleep 20
 shot dunes_above hide=hud,hand
@@ -300,30 +317,30 @@ do {"macro": "clean_shot"}
 > time set noon
 > forceload add 7392 -16 7535 95
 sleep 10
-> fill 7400 119 0 7410 119 10 minecraft:stone
-> tp @s 7460 150 30 0 60
+> fill 7400 249 0 7410 249 10 minecraft:stone
+> tp @s 7460 280 30 0 60
 sleep 15
-> cdevplots temperature 7400 119 0
+> cdevplots temperature 7400 249 0
 waitlog \[cdevplots\] temperature commands=\d+ failed=\d+ 60
-> tp @s 7420 140 -14 0 40
+> tp @s 7420 270 -14 0 40
 > gamemode spectator
 sleep 8
 shot plots_west hide=hud,hand
-> tp @s 7490 140 -14 0 40
+> tp @s 7490 270 -14 0 40
 sleep 4
 shot plots_east hide=hud,hand
-> tp @s 7425 135 74 180 40
+> tp @s 7425 265 74 180 40
 sleep 4
 shot plots_rooms hide=hud,hand
-> tp @s 7405.5 120 4.5 180 10
+> tp @s 7405.5 250 4.5 180 10
 > gamemode creative
 sleep 2
 shot plots_signs hide=hud,hand
-> cdevtest randomtick 7500 119 8 7520 122 14 2000
-> tp @s 7508.5 120 16.5 180 10
+> cdevtest randomtick 7500 249 8 7520 252 14 2000
+> tp @s 7508.5 250 16.5 180 10
 sleep 3
 shot plots_glass hide=hud,hand
-> tp @s 7405.5 120 53.5 45 0
+> tp @s 7405.5 250 53.5 45 0
 sleep 2
 > elementstemp room
 sleep 1

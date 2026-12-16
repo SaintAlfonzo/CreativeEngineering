@@ -10,7 +10,6 @@
     "BlockMixin",
     "BlockStateBaseMixin",
     "FluidTransportBehaviourMixin",
-    "ForgeHooksPickMixin",
     "ItemStackMixin",
     "LightningBoltMixin",
     "RegistrateBlockBuilderMixin",
@@ -21,6 +20,7 @@
     "client.FluidTankRendererMixin",
     "client.FluidValveInstanceMixin",
     "client.FluidValveRendererMixin",
+    "client.PickBlockMixin",
     "client.PortableStorageInterfaceRendererMixin",
     "client.SlidingDoorRendererMixin"
   ],
