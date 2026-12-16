@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeelements.temperature.client;
 
+import com.SaintAlfonzo.creativeelements.temperature.CueRules;
 import com.SaintAlfonzo.creativeelements.temperature.EffectRules;
 import com.SaintAlfonzo.creativeelements.temperature.EffectRules.Feature;
 import com.SaintAlfonzo.creativeelements.temperature.TempClientState;
@@ -54,7 +55,7 @@ public final class TempClientFx {
 			double a = r.nextDouble() * Math.PI * 2;
 			double x = player.getX() + Math.cos(a) * 0.3, z = player.getZ() + Math.sin(a) * 0.3;
 			double y = player.getEyeY() - 0.05 - r.nextDouble() * 0.2;
-			mc.level.addParticle(ParticleTypes.FALLING_WATER, x, y, z, 0, 0, 0);
+			BodyCues.sweatDrop(mc, x, y, z, CueRules.sweatScale(level), 2 + r.nextInt(3));
 		}
 	}
 

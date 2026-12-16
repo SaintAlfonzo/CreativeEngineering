@@ -1787,7 +1787,7 @@
 		animalAcclimation = 45.0
 		#Spawn acclimation cap of villagers (points, EX-10); above the raiders' so villagers outlast their biome's extremes.
 		#Range: 0.0 ~ 100.0
-		villagerAcclimation = 60.0
+		villagerAcclimation = 45.0
 		#Spawn acclimation cap of pillagers, other illagers and witches (points).
 		#Range: 0.0 ~ 100.0
 		raiderAcclimation = 30.0

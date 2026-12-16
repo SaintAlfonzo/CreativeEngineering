@@ -46,7 +46,13 @@ public final class TempTooltip {
 	}
 
 	public static MutableComponent component(Line line) {
-		return Component.translatable(line.key(), line.args().toArray());
+		Object[] args = new Object[line.args().size()];
+		for (int i = 0; i < args.length; i++) {
+			TempScale.Level tone = line.tone(i);
+			args[i] = tone == null ? line.args().get(i)
+					: Component.literal(line.args().get(i)).withStyle(s -> s.withColor(TempColors.rgb(tone)));
+		}
+		return Component.translatable(line.key(), args);
 	}
 
 	/** Head 0, chest 1, legs 2, feet 3 for anything worn in an armor slot; -1 otherwise. */

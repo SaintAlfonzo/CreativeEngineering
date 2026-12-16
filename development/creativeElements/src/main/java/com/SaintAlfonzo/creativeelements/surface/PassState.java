@@ -64,6 +64,8 @@ public final class PassState {
 	/** The world half block a warm-boot wearer caught at after a crouch; NaN = on top. */
 	double snowBootLevel = Double.NaN;
 	boolean snowWasDescending;
+	/** A player who fell into the pile they are in; not when the pile grew around them (row temperature #157). */
+	boolean snowFell;
 
 	void clearSnowBoot() {
 		snowBootLevel = Double.NaN;

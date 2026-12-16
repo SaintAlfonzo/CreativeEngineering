@@ -1,8 +1,3 @@
-#What a broken aged or waxed block drops. ALWAYS: an item that keeps the stage and wax, and placing it restores them.
-#SILK_TOUCH: that item only when broken with Silk Touch, otherwise the plain item.
-#NEVER: always the plain item; oxidation is only visual (spout and fan do not age items, aged items are not listed in the creative tab or JEI).
-#Allowed Values: ALWAYS, SILK_TOUCH, NEVER
-breakDrops = "ALWAYS"
 
 [oxidation]
 	#Copper machine aging, waxing, scraping and lightning cleaning on Create, Create Deco and Design n' Decor copper blocks.
@@ -10,4 +5,20 @@ breakDrops = "ALWAYS"
 	#Multiplier on vanilla copper's aging attempt rate. 0 stops aging; 1 is vanilla speed.
 	#Range: 0.0 ~ 100.0
 	speedFactor = 1.0
+
+#Aged and waxed copper blocks as items.
+[items]
+	#What a block broken without Silk Touch keeps on its item. NOTHING: the plain item. STAGE: exposed, weathered or oxidized, without wax. STAGE_AND_WAX: both. Placing the item restores what it kept.
+	#Allowed Values: NOTHING, STAGE, STAGE_AND_WAX
+	breakKeeps = "STAGE"
+	#The same for a block broken with Silk Touch.
+	#Allowed Values: NOTHING, STAGE, STAGE_AND_WAX
+	silkTouchKeeps = "STAGE_AND_WAX"
+	#Water ages copper machine items one stage at a time: spout (250 mB) and fan splashing. Needs /reload.
+	waterAging = true
+	#Aged items listed in JEI. NONE, UNWAXED (exposed, weathered, oxidized) or ALL (waxed too).
+	#Allowed Values: NONE, UNWAXED, ALL
+	jei = "UNWAXED"
+	#A creative tab with every aged and waxed item. Needs a restart.
+	creativeTab = false
 

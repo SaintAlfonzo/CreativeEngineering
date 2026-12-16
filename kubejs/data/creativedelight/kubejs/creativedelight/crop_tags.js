@@ -50,7 +50,7 @@ ServerEvents.tags('item', e => {
 	// area reaches one block further toward where the player looks. A hoe in none of these
 	// keeps Quark's own 3x3 / 5x5 (config/quark-common.toml [tweaks.hoe_harvesting]).
 	global.tags.add(e, 'creativedelight:hoe_harvest/1x1', [i.wooden_hoe, i.stone_hoe])
-	global.tags.add(e, 'creativedelight:hoe_harvest/2x2', [i.copper_hoe, i.golden_hoe])
+	global.tags.add(e, 'creativedelight:hoe_harvest/2x2', [i.copper_hoe, i.golden_hoe, i.rose_gold_hoe])
 	global.tags.add(e, 'creativedelight:hoe_harvest/3x3', [i.iron_hoe, i.hoe_steel, i.manasteel_hoe])
 	global.tags.add(e, 'creativedelight:hoe_harvest/4x4', [i.diamond_hoe, i.netherite_hoe, i.elementium_hoe])
 	global.tags.add(e, 'creativedelight:hoe_harvest/5x5', [i.echo_hoe, i.felsic_hoe, i.dragon_hoe])

@@ -112,20 +112,6 @@ public final class OxidationRules {
 		return out;
 	}
 
-	/**
-	 * Breaking a staged or waxed block (P3, R8, R24): the drops keep the stage under breakDrops ALWAYS, or SILK_TOUCH
-	 * with a Silk Touch tool, and only when the state is not plain; only drops that are a target's own item
-	 * ({@link OxidationTargets#isTargetItem}) get it.
-	 */
-	public static boolean dropKeepsStage(OxidationConfig.BreakDrops mode, boolean silkTouch, boolean waxed, OxidationStage stage) {
-		boolean keep = switch (mode) {
-			case ALWAYS -> true;
-			case SILK_TOUCH -> silkTouch;
-			case NEVER -> false;
-		};
-		return keep && (waxed || stage != OxidationStage.UNAFFECTED);
-	}
-
 	/** Copper bulb light per stage over 15 (R22): unaffected 15, exposed 12, weathered 8, oxidized 4. */
 	private static final int[] BULB_LIGHT = {15, 12, 8, 4};
 

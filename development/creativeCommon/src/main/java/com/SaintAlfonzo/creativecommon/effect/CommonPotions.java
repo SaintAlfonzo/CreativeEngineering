@@ -85,8 +85,15 @@ public final class CommonPotions {
 		}
 		POTIONS.register("toxin", () -> new Potion(new MobEffectInstance(Toxin.EFFECT.get(), TOXIN_DURATION, 0)));
 		POTIONS.register("antidote", () -> new Potion(new MobEffectInstance(Toxin.ANTIDOTE.get(), 1, 0)));
+		POTIONS.register("cats_grace", () -> new Potion(new MobEffectInstance(CatsGrace.EFFECT.get(), CATS_GRACE_DURATION, 0)));
+		POTIONS.register("long_cats_grace",
+				() -> new Potion(new MobEffectInstance(CatsGrace.EFFECT.get(), LONG_CATS_GRACE_DURATION, 0)));
 		POTIONS.register(modEventBus);
 	}
+
+	/** Cat's Grace (PET-41): 90 s, 4 min extended, one level. */
+	private static final int CATS_GRACE_DURATION = 90 * S;
+	private static final int LONG_CATS_GRACE_DURATION = 240 * S;
 
 	private static void add(Row row, String name, int duration, int amplifier) {
 		POTIONS.register(name, () -> {

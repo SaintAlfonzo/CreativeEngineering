@@ -73,6 +73,7 @@ public class CreativeEquipment {
 		// mixin/CopperPoisoningEffectMixin). From Creative Brewing (plan_cb_polish.md 1).
 		if (net.minecraftforge.fml.ModList.get().isLoaded("everythingcopper"))
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeequipment.effect.CopperPoisoningHandler.class);
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeequipment.effect.CopperPoisoningTooltip.class);
 
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modEventBus.addListener(CreativeEquipment::commonSetup);
@@ -85,6 +86,8 @@ public class CreativeEquipment {
 		// mixin/LivingEntityShieldMixin, everything tunable in CEQConfig.SHIELDS.
 		ShieldItems.register(modEventBus);
 		com.SaintAlfonzo.creativeequipment.faraday.FaradayGlove.register(modEventBus);
+		// Rose gold armor, weapons and tools (gear-tuning #9).
+		com.SaintAlfonzo.creativeequipment.gear.RoseGoldGear.register(modEventBus);
 		// Backpack skins: smithing + clearing recipes, Curios equip block (backpackskin/; the looks are
 		// mixin/BackpackSkin*).
 		BackpackSkinSerializers.register(modEventBus);

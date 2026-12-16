@@ -100,6 +100,7 @@ Run: python3 tools/build_deploy.py [--version X.Y.Z] [--mode update|install] [--
 import argparse
 import atexit
 import contextlib
+import csv
 import datetime
 import fnmatch
 import hashlib
@@ -938,6 +939,19 @@ def stage_pack_version(files, version, stage_dir):
 PACK_CONFIG_PLAYER_LIST = '_player_files.txt'
 
 
+# Player files whose changed default has to reach existing players once (row releases #7): path (below config/), version
+# (1, 2, ... one higher per push), date, reason.
+PLAYER_CONFIG_VERSIONS = 'tools/player_config_versions.csv'
+
+
+def player_config_versions(root=ROOT):
+	path = os.path.join(root, PLAYER_CONFIG_VERSIONS)
+	if not os.path.isfile(path):
+		return {}
+	with open(path, encoding='utf8', newline='') as f:
+		return {r['path']: int(r['version']) for r in csv.DictReader(f)}
+
+
 def stage_pack_config(files, stage_dir, root=ROOT):
 	pack = {}
 	for rel in not_ignored(walk('config', root)):
@@ -945,13 +959,18 @@ def stage_pack_config(files, stage_dir, root=ROOT):
 			continue
 		pack[rel[len('config/'):]] = os.path.join(root, rel)
 	player = sorted(p for p in pack if config_rule(p)[0] == 'player')
+	versions = player_config_versions(root)
+	stray = sorted(set(versions) - set(player))
+	if stray:
+		raise SystemExit(f'{PLAYER_CONFIG_VERSIONS}: not shipped player files: {stray}')
 	out = os.path.join(stage_dir, PACK_CONFIG_PLAYER_LIST)
 	with open(out, 'w', encoding='utf8') as f:
 		f.write('# config/ paths Creative Common copies only when missing (player settings; build_deploy CONFIG_CLASSES)\n')
-		f.writelines(p + '\n' for p in player)
+		f.writelines(f'{p},{versions[p]}\n' if p in versions else p + '\n' for p in player)
 	pack[PACK_CONFIG_PLAYER_LIST] = out
 	files['pack_config'] = pack
-	print(f'pack_config: {len(pack) - 1} config files ({len(player)} player settings, copied only when missing)')
+	print(f'pack_config: {len(pack) - 1} config files ({len(player)} player settings, copied only when missing; '
+		f'{len(versions)} with a version that replaces the player file once)')
 
 
 def freeze_changelog(version):

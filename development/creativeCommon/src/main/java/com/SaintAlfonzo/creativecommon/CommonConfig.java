@@ -163,6 +163,7 @@ public final class CommonConfig {
 		public final ForgeConfigSpec.BooleanValue enabled;
 		public final ForgeConfigSpec.BooleanValue titleButton;
 		public final ForgeConfigSpec.BooleanValue pauseButton;
+		public final ForgeConfigSpec.BooleanValue modConfigsButton;
 		public final ForgeConfigSpec.BooleanValue updatePopup;
 
 		private Changelog(ForgeConfigSpec.Builder b) {
@@ -174,8 +175,10 @@ public final class CommonConfig {
 					.define("enabled", true);
 			titleButton = b.comment("Book button on the title screen, right of Singleplayer.")
 					.define("titleButton", true);
-			pauseButton = b.comment("Book button on the pause menu, right of Back to Game.")
+			pauseButton = b.comment("Book button on the pause menu, right of the Options row.")
 					.define("pauseButton", true);
+			modConfigsButton = b.comment("Wrench button on the pause menu, right of the Options row: Create's list of every mod's config.")
+					.define("modConfigsButton", true);
 			updatePopup = b.comment(
 					"Speech bubble beside the book button while the newest version's notes are unread. Opening the",
 					"changelog once acknowledges it (config/creativecommon/changelog_seen.txt)."

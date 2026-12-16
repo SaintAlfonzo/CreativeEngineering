@@ -40,6 +40,9 @@ import java.util.WeakHashMap;
  *    reads a DH region.
  *  - For a marked chunk the noise settings (NoiseSettings#clampToHeightAccessor, in fillFromNoise and
  *    NoiseChunk#forChunk) start at clipBelowY instead of the world bottom: no density, aquifer or ore-vein work below it.
+ *  - Where the ground lies below the clip, vanilla's preliminary surface search finds nothing and answers
+ *    Integer.MAX_VALUE; the aquifer adds 8 to it, the sum turns negative, and the sea of that column and its neighbors
+ *    came out as air (empty oceans, locate #8). Such a sampler answers the clip height instead (surfaceLevel).
  *  - After the noise fill, the band below is filled: a column whose block at clipBelowY is water in an ocean biome
  *    keeps water down to a fake sand (ocean) or gravel (deep ocean) floor that rolls around oceanFloorY /
  *    deepOceanFloorY by floorVariation (smooth noise seeded from the world seed, rolls about floorScale wide);
@@ -99,6 +102,12 @@ public final class DistantClip {
 		int top = clamped.minY() + clamped.height();
 		if (clip <= clamped.minY() || clip >= top) return clamped;
 		return new NoiseSettings(clip, top - clip, clamped.noiseSizeHorizontal(), clamped.noiseSizeVertical());
+	}
+
+	/** NoiseChunk#forChunk RETURN: tell a marked chunk's sampler where its range was cut. */
+	public static void tellSampler(Object sampler, ChunkAccess chunk) {
+		Integer clip = CLIPPED.get(chunk);
+		if (clip != null) ((ClippedSampler) sampler).creativeworldgen$clippedAt(clip);
 	}
 
 	/** ConfiguredFeature#place HEAD: skip a feature placed below the clip in DH's generation. */

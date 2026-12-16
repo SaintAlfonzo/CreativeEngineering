@@ -141,7 +141,7 @@ public final class SnowLayers {
 		if (!(e instanceof LivingEntity le)) return false;
 		if (warmFeet(le)) return true;
 		if (!(e instanceof Player) && e.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) return true;
-		return light(le);
+		return light(le) || com.SaintAlfonzo.creativeelements.temperature.FrozenMobs.immune(le); // row temperature #140
 	}
 
 	/** Warm footwear in the feet slot (SN-16): freeze immune, or vanilla's powder snow boots. */

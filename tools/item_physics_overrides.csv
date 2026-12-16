@@ -580,3 +580,30 @@ creativeelements:amethyst_witch_hat,fiber,"R40 (hats fiber): cloth master witch 
 creativeelements:diamond_witch_hat,fiber,"R40 (hats fiber): cloth master witch hat, diamond trim; newer than the 2026-12-10 dump (IP-65, plan_item_physics_3_decisions.md)"
 frostbittenbackport:parched_spawn_egg,technical,"spawn eggs technical (rung 5 spawn_egg), JEI visible (R46); newer than the 2026-12-10 dump (IP-65)"
 brewinandchewin:tankard,wood,item-physics #27: wooden container like the bowl (woodenContainers): floats and burns to ash
+creativecompat:cat_whisker,fiber,"cat whisker: light hair, like feathers (mobs/tweaks #16)"
+creativeequipment:rose_gold_sword,metal,gear-tuning #9: rose gold gear with the golden gear; newer than the dump
+creativeequipment:rose_gold_pickaxe,metal,gear-tuning #9: rose gold gear with the golden gear; newer than the dump
+creativeequipment:rose_gold_axe,metal,gear-tuning #9: rose gold gear with the golden gear; newer than the dump
+creativeequipment:rose_gold_shovel,metal,gear-tuning #9: rose gold gear with the golden gear; newer than the dump
+creativeequipment:rose_gold_hoe,metal,gear-tuning #9: rose gold gear with the golden gear; newer than the dump
+creativeequipment:rose_gold_helmet,metal,gear-tuning #9: rose gold gear with the golden gear; newer than the dump
+creativeequipment:rose_gold_chestplate,metal,gear-tuning #9: rose gold gear with the golden gear; newer than the dump
+creativeequipment:rose_gold_leggings,metal,gear-tuning #9: rose gold gear with the golden gear; newer than the dump
+creativeequipment:rose_gold_boots,metal,gear-tuning #9: rose gold gear with the golden gear; newer than the dump
+creativecompat:large_pet_bed_black,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_blue,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_brown,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_cyan,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_gray,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_green,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_light_blue,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_light_gray,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_lime,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_magenta,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_orange,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_pink,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_purple,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_red,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_white,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:large_pet_bed_yellow,fiber,wool and wood like the small pet beds; newer than the dump
+creativecompat:hay_bed,packed,hay like the hay block; newer than the dump

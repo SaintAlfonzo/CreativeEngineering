@@ -728,7 +728,8 @@ def main():
 	# dumps; IP-65: four witch hats, a spawn egg): ruled as if dumped, until the next /dumpall lists them.
 	mods = set(items.values())
 	for iid in overrides.ids:
-		if iid not in items and iid.split(':', 1)[0] in mods:
+		# our own mods count as dumped: creativecompat had no item of its own before the pet beds
+		if iid not in items and (iid.split(':', 1)[0] in mods or iid.startswith('creative')):
 			items[iid] = iid.split(':', 1)[0]
 	# items the pack removes (global.removedItems, kubejs/startup_scripts/removed/removed_items.js) get no family:
 	# not in the family tags, the JSON or the leftovers

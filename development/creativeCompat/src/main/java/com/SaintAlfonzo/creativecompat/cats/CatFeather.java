@@ -52,7 +52,7 @@ public final class CatFeather {
 	/** Cats are re-targeted this often while a feather holds a mob. */
 	private static final int TARGET_EVERY = 10;
 
-	private record Hook(UUID owner, long tick) {}
+	private record Hook(UUID owner, long tick, Entity feather) {}
 
 	/** Hooked mob -> the caster and the last tick the hook was seen on it. */
 	private static final Map<LivingEntity, Hook> HOOKED = new WeakHashMap<>();
@@ -111,12 +111,14 @@ public final class CatFeather {
 		long now = hook.level.getGameTime();
 		if (hook.isOnGround() && feather.closestPet != null) {
 			CHASING.put(feather.closestPet, now);
+			// DI's own reach: the cat has caught the feather
+			if (feather.closestPet instanceof Cat cat && cat.distanceTo(hook) <= cat.getBbWidth() + 1.0F) CatWhiskers.played(hook, cat);
 		}
 		Player owner = hook.getPlayerOwner();
 		if (owner == null || !enabled() || !(hook.getHookedIn() instanceof LivingEntity target) || !target.isAlive()) {
 			return;
 		}
-		HOOKED.put(target, new Hook(owner.getUUID(), now));
+		HOOKED.put(target, new Hook(owner.getUUID(), now, hook));
 		if (hook.tickCount % TARGET_EVERY != 0) return;
 		for (Cat cat : hook.level.getEntitiesOfClass(Cat.class, owner.getBoundingBox().inflate(RANGE),
 				c -> c != target && c.isTame() && c.isOwnedBy(owner) && canJoin(feather, c))) {
@@ -172,6 +174,7 @@ public final class CatFeather {
 	public static void onHurt(LivingHurtEvent event) {
 		if (!(event.getSource().getDirectEntity() instanceof Cat cat) || cat.level.isClientSide) return;
 		if (!isFeatheredFor(cat, event.getEntity())) return;
+		CatWhiskers.played(HOOKED.get(event.getEntity()).feather(), cat);
 		int seconds = CompatConfig.CATS.buffSeconds.get();
 		if (seconds <= 0) return;
 		int ticks = seconds * 20;

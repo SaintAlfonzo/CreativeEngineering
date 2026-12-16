@@ -34,7 +34,9 @@ public final class WthitBlockHeat implements IWailaClientPlugin, IBlockComponent
 		double t = BlockHeat.sourceTemp(accessor.getBlockState(), h);
 		if (Double.isNaN(t)) return;
 		TempParams p = WorldTemperature.params();
-		Component level = Component.translatable("creativeelements.temperature.level." + TempScale.levelOf(t, p).id());
+		TempScale.Level at = TempScale.levelOf(t, p);
+		Component level = Component.translatable("creativeelements.temperature.level." + at.id())
+				.withStyle(s -> s.withColor(TempColors.rgb(at)));
 		Component value = BlockHeat.soul(accessor.getBlockState())
 				? Component.translatable("creativeelements.wthit.block_heat.soul", level)
 				: Component.translatable("creativeelements.wthit.block_heat.value", level, Math.round(t));

@@ -1,0 +1,247 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1216o (2026-12-16): plan O phases O1 to O6 on a server. Replaces r1201d SQ-OXD-06, -12 and -14.
+# Group A superflat (ground top y -61); each row forceloads and builds its own area.
+
+@@section 1
+@@title SQ-OXD Creative Oxidation: item settings, copper hits, iron and rust, 2026-12-16 ([plan_creative_oxidation.md](../../../../feature_writeup/old_plans_need_execute/plan_creative_oxidation.md) phases O1 to O6; TODO `mod-integration #216`, `#207`, `#62`, `#106`, `potions/effects #21`)
+@@family server/blocks/tech
+@@feature creative_oxidation
+@@date 2026-12-16
+@@reviewed 2026-12-16
+@@jars creativeengineering creativeequipment creativedevtools
+@@sources feature_writeup/creative_oxidation.md
+@@code development/creativeEngineering/members/creativeoxidation/src development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/effect/CopperPoisoningHandler.java kubejs/data/creativeengineering/kubejs/metal/misc_metal_crafts.js
+
+## SQ-OXD-06 | what a broken block keeps: stage by hand, stage and wax with Silk Touch; place restores; door halves
+@group A
+@commands Break a waxed weathered Fluid Pipe with a plain and with a Silk Touch iron pickaxe and read each item; place a staged pipe and Copper Door
+@pass plain pickaxe: `CreativeOxidationStage:"weathered"` and the wax off (0b); Silk Touch: stage and `CreativeOxidationWaxed:1b`; the placed pipe is exposed and waxed, both door halves oxidized
+@fails wax on the plain drop or none on the silk one: OxidationItemData.kept or the BlockStateBase.getDrops mixin; placed plain: BlockItemMixin
+> forceload add 24000 24000 24031 24031
+sleep 2
+> fill 24000 -50 24000 24012 -50 24012 minecraft:stone
+> setblock 24002 -49 24002 create:fluid_pipe[creativeoxidation_stage=weathered,creativeoxidation_waxed=true]
+> cdevtest break 24002 -49 24002 held=minecraft:iron_pickaxe keep
+expect verb=break who=fake broken=true
+sleep 1
+> execute positioned 24002 -49 24002 run say oxd06 plain follows
+> data get entity @e[type=minecraft:item,x=24002,y=-49,z=24002,distance=..4,limit=1,sort=nearest] Item
+expect has the following entity data: .*create:fluid_pipe.*CreativeOxidationStage: ?"weathered"
+reject has the following entity data: .*CreativeOxidationWaxed: ?1b
+> kill @e[type=minecraft:item,x=24002,y=-49,z=24002,distance=..6]
+> setblock 24010 -49 24002 minecraft:stone
+> setblock 24006 -50 24008 minecraft:stone
+> cdevtest use 24006 -50 24008 held=create:fluid_pipe{CreativeOxidationStage:'exposed',CreativeOxidationWaxed:1b} face=up stand=24008,-49,24008
+> execute if block 24006 -49 24008 create:fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true] run say oxd06-pipe-placed
+waitlog oxd06-pipe-placed 10
+> cdevtest use 24010 -50 24008 held=create:copper_door{CreativeOxidationStage:'oxidized',CreativeOxidationWaxed:0b} face=up stand=24012,-49,24008
+> execute if block 24010 -49 24008 create:copper_door[half=lower,creativeoxidation_stage=oxidized] run say oxd06-door-lower
+> execute if block 24010 -48 24008 create:copper_door[half=upper,creativeoxidation_stage=oxidized] run say oxd06-door-upper
+waitlog oxd06-door-upper 10
+expect oxd06-door-lower
+
+## SQ-OXD-06S | Silk Touch keeps stage and wax
+@group A
+@commands Break a waxed weathered Fluid Pipe with a Silk Touch iron pickaxe, read the item
+@pass the item carries `CreativeOxidationStage:"weathered"` and `CreativeOxidationWaxed:1b`
+@fails no wax key: `[items] silkTouchKeeps`, or the tool's Silk Touch level not read in OxidationItemData.kept
+> forceload add 24000 24000 24031 24031
+sleep 1
+> fill 24016 -50 24000 24024 -50 24008 minecraft:stone
+> setblock 24020 -49 24004 create:fluid_pipe[creativeoxidation_stage=weathered,creativeoxidation_waxed=true]
+> cdevtest break 24020 -49 24004 held=minecraft:iron_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} keep
+expect verb=break who=fake broken=true
+sleep 1
+> data get entity @e[type=minecraft:item,x=24020,y=-49,z=24004,distance=..4,limit=1,sort=nearest] Item
+expect has the following entity data: .*create:fluid_pipe.*CreativeOxidationStage: ?"weathered"
+expect has the following entity data: .*CreativeOxidationWaxed: ?1b
+> kill @e[type=minecraft:item,x=24020,y=-49,z=24004,distance=..6]
+
+## SQ-OXD-21 | coins are no target: the coinstack block has no stage, no coin aging recipe, an old aged coin item still works
+@group A
+@commands `cdevtest rdetail` for coin aging; `/setblock` a staged coinstack; give a bot an aged coin
+@pass no `creativeoxidation:` recipe names a coin; the setblock with a stage property is refused; the give works
+@fails a recipe or property is left: OxidationTargets or aging.js still lists the coins
+> cdevtest rdetail creativeoxidation:createfilling/staged/createdeco/copper_coin
+reject verb=rdetail id=creativeoxidation:\S*coin
+> forceload add 24000 24000 24031 24031
+> setblock 24026 -49 24026 createdeco:copper_coinstack_block[creativeoxidation_stage=exposed]
+expect (does not have property|Unknown block type|no property)
+> execute unless entity oxc run pbot spawn oxc 24020 -60 24020 minecraft:overworld survival
+sleep 2
+> give oxc createdeco:copper_coin{CreativeOxidationStage:"weathered"} 1
+expect Gave 1\s+\[
+
+## SQ-OXD-12 | spout and fan: plain pipe -> exposed; weathered -> oxidized; waxed not accepted
+@group A
+@commands `cdevtest rdetail` on the staged pipe recipes; three fan lanes with a plain, a weathered and a waxed exposed Fluid Pipe item
+@pass both recipe kinds listed; plain -> exposed (one stage), weathered -> oxidized, waxed exposed unchanged
+@fails unknown recipe: aging.js or its `waterAging()` read; the waxed pipe ages: StagedIngredient.matches
+bootreject Parsing error loading recipe creativeoxidation:
+bootreject Unknown ingredient type.*creativeoxidation
+> cdevtest rdetail creativeoxidation:createfilling/staged/create/fluid_pipe_
+> cdevtest rdetail creativeoxidation:createsplashing/staged/create/fluid_pipe_
+expect verb=rdetail id=creativeoxidation:createfilling/staged/create/fluid_pipe_exposed serializer=create:filling
+expect verb=rdetail id=creativeoxidation:createsplashing/staged/create/fluid_pipe_oxidized serializer=create:splashing
+> forceload add 24032 24000 24079 24031
+sleep 1
+> fill 24032 -50 24002 24062 -50 24010 minecraft:stone
+> setblock 24032 -49 24002 create:creative_motor[facing=east]
+> setblock 24033 -49 24002 create:encased_fan[facing=east]
+> setblock 24034 -49 24002 minecraft:chain[axis=x,waterlogged=true]
+> setblock 24032 -49 24006 create:creative_motor[facing=east]
+> setblock 24033 -49 24006 create:encased_fan[facing=east]
+> setblock 24034 -49 24006 minecraft:chain[axis=x,waterlogged=true]
+> setblock 24032 -49 24010 create:creative_motor[facing=east]
+> setblock 24033 -49 24010 create:encased_fan[facing=east]
+> setblock 24034 -49 24010 minecraft:chain[axis=x,waterlogged=true]
+> summon minecraft:item 24036 -49 24002 {Item:{id:"create:fluid_pipe",Count:1b},PickupDelay:32767}
+> summon minecraft:item 24036 -49 24006 {Item:{id:"create:fluid_pipe",Count:1b,tag:{CreativeOxidationStage:"weathered"}},PickupDelay:32767}
+> summon minecraft:item 24036 -49 24010 {Item:{id:"create:fluid_pipe",Count:1b,tag:{CreativeOxidationStage:"exposed",CreativeOxidationWaxed:1b}},PickupDelay:32767}
+sleep 15
+> execute positioned 24036 -49 24002 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
+expect create:fluid_pipe.*CreativeOxidationStage: "exposed"
+> execute positioned 24036 -49 24006 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
+expect create:fluid_pipe.*CreativeOxidationStage: "oxidized"
+> execute positioned 24036 -49 24010 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
+expect (?=.*CreativeOxidationStage: "exposed")(?=.*CreativeOxidationWaxed: 1b)create:fluid_pipe
+
+## SQ-OXD-14 | iron rusting: cut iron, iron door and iron trapdoor on a fan lane, one stage each
+@group A
+@commands `cdevtest rdetail` on the iron recipes; fan lanes with Cut Iron, an Iron Door and an Iron Trapdoor
+@pass Cut Iron, the door and the trapdoor come out Exposed; neither door nor trapdoor turns into Dustrial Decor's
+@fails the trapdoor comes out as Dustrial Decor's: the pack's own splashing recipe in misc_metal_crafts.js is back
+> cdevtest rdetail creativeoxidation:createfilling/iron/cut_iron_
+> cdevtest rdetail creativeoxidation:createsplashing/iron/iron_
+expect verb=rdetail id=creativeoxidation:createfilling/iron/cut_iron_exposed serializer=create:filling
+expect verb=rdetail id=creativeoxidation:createsplashing/iron/iron_door_exposed serializer=create:splashing
+expect verb=rdetail id=creativeoxidation:createsplashing/iron/iron_trapdoor_exposed serializer=create:splashing
+> forceload add 24032 24032 24079 24063
+sleep 1
+> fill 24032 -50 24034 24062 -50 24042 minecraft:stone
+> setblock 24032 -49 24034 create:creative_motor[facing=east]
+> setblock 24033 -49 24034 create:encased_fan[facing=east]
+> setblock 24034 -49 24034 minecraft:chain[axis=x,waterlogged=true]
+> setblock 24032 -49 24038 create:creative_motor[facing=east]
+> setblock 24033 -49 24038 create:encased_fan[facing=east]
+> setblock 24034 -49 24038 minecraft:chain[axis=x,waterlogged=true]
+> setblock 24032 -49 24042 create:creative_motor[facing=east]
+> setblock 24033 -49 24042 create:encased_fan[facing=east]
+> setblock 24034 -49 24042 minecraft:chain[axis=x,waterlogged=true]
+> summon minecraft:item 24036 -49 24034 {Item:{id:"immersive_weathering:cut_iron",Count:1b},PickupDelay:32767}
+> summon minecraft:item 24036 -49 24038 {Item:{id:"minecraft:iron_door",Count:1b},PickupDelay:32767}
+> summon minecraft:item 24036 -49 24042 {Item:{id:"minecraft:iron_trapdoor",Count:1b},PickupDelay:32767}
+sleep 15
+> execute positioned 24036 -49 24034 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
+expect has the following entity data: \{.*id: "immersive_weathering:exposed_cut_iron"
+> execute positioned 24036 -49 24038 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
+expect has the following entity data: \{.*id: "immersive_weathering:exposed_iron_door"
+> execute positioned 24036 -49 24042 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
+expect has the following entity data: \{.*id: "immersive_weathering:exposed_iron_trapdoor"
+reject has the following entity data: \{.*id: "dustrial_decor:
+
+## SQ-OXD-22 | Old iron door and trapdoor: from every rusting stage by hand; no washing recipe; Quark's rusty plates have no recipe
+@group A
+@commands `cdevtest makes` on the two old blocks and the four Quark plates; craft each of the six stages in a grid
+@pass each of the exposed, weathered and rusted door and trapdoor crafts into the old one; no splashing recipe makes them; no recipe makes `quark:rusty_iron_plate` or its slab, stairs and vertical slab
+@fails a stage not accepted: the ingredient list in misc_metal_crafts.js; a plate recipe left: removed_items.js or a later script
+> forceload add 24000 24000 24031 24031
+> execute unless entity oxc run pbot spawn oxc 24020 -60 24020 minecraft:overworld survival
+sleep 2
+> cdevtest makes dustrial_decor:rusty_iron_door
+> cdevtest makes dustrial_decor:rusty_iron_trapdoor
+expect verb=makes id=\S+ result=dustrial_decor:rusty_iron_door
+expect verb=makes id=\S+ result=dustrial_decor:rusty_iron_trapdoor
+reject verb=makes id=\S+ result=dustrial_decor:rusty_iron_(door|trapdoor)\S* serializer=create:splashing
+> zc3 craft oxc immersive_weathering:exposed_iron_door|-|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> \d+ dustrial_decor:rusty_iron_door
+> zc3 craft oxc immersive_weathering:weathered_iron_door|-|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> \d+ dustrial_decor:rusty_iron_door
+> zc3 craft oxc immersive_weathering:rusted_iron_door|-|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> \d+ dustrial_decor:rusty_iron_door
+> zc3 craft oxc immersive_weathering:exposed_iron_trapdoor|-|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> \d+ dustrial_decor:rusty_iron_trapdoor
+> zc3 craft oxc immersive_weathering:weathered_iron_trapdoor|-|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> \d+ dustrial_decor:rusty_iron_trapdoor
+> zc3 craft oxc immersive_weathering:rusted_iron_trapdoor|-|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> \d+ dustrial_decor:rusty_iron_trapdoor
+reject craft: no recipe
+> cdevtest makes quark:rusty_iron_plate
+> cdevtest makes quark:rusty_iron_plate_slab
+> cdevtest makes quark:rusty_iron_plate_stairs
+> cdevtest makes quark:rusty_iron_plate_vertical_slab
+reject verb=makes id=\S+ result=quark:rusty_iron_plate
+
+## SQ-OXD-23 | hits with aged copper tools poison by stage; waxed and clean ones never
+@group A
+@commands hit chances set to 1.0 in the scratch config; a bot hits one cow each with an exposed, weathered, oxidized, waxed oxidized and clean copper sword
+@pass Poison I of about 2, 3 and 4 s (40, 60, 80 ticks) on the first three cows; none on the last two
+@fails none at all: CopperPoisoningHandler.onHit not registered or `hits` off; poison from the waxed one: stage()
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml copper_poisoning exposedHitChance 1.0
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml copper_poisoning weatheredHitChance 1.0
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml copper_poisoning oxidizedHitChance 1.0
+restart
+> forceload add 24000 24032 24031 24063
+sleep 2
+> pbot spawn oxh 24010 -60 24040 minecraft:overworld survival
+sleep 3
+> kill @e[type=minecraft:cow,x=24010,y=-60,z=24040,distance=..12]
+> summon minecraft:cow 24012 -60 24040 {Tags:["oxh1"],NoAI:1b}
+> summon minecraft:cow 24008 -60 24040 {Tags:["oxh2"],NoAI:1b}
+> summon minecraft:cow 24010 -60 24042 {Tags:["oxh3"],NoAI:1b}
+> summon minecraft:cow 24010 -60 24038 {Tags:["oxh4"],NoAI:1b}
+> summon minecraft:cow 24012 -60 24042 {Tags:["oxh5"],NoAI:1b}
+sleep 1
+pace 0.2
+> item replace entity oxh weapon.mainhand with everythingcopper:copper_sword{state:"exposed"}
+sleep 1
+> pbot attack oxh @e[tag=oxh1,limit=1]
+> data get entity @e[tag=oxh1,limit=1] ActiveEffects
+expect "minecraft:poison"
+> item replace entity oxh weapon.mainhand with everythingcopper:copper_sword{state:"weathered"}
+sleep 1
+> pbot attack oxh @e[tag=oxh2,limit=1]
+> data get entity @e[tag=oxh2,limit=1] ActiveEffects
+> item replace entity oxh weapon.mainhand with everythingcopper:copper_sword{state:"oxidized"}
+sleep 1
+> pbot attack oxh @e[tag=oxh3,limit=1]
+> data get entity @e[tag=oxh3,limit=1] ActiveEffects
+> item replace entity oxh weapon.mainhand with everythingcopper:copper_sword{state:"oxidized",waxed:1b}
+sleep 1
+> pbot attack oxh @e[tag=oxh4,limit=1]
+> execute as @e[tag=oxh4,nbt={ActiveEffects:[{Id:19}]}] run say oxd23 waxed poisons
+> data get entity @e[tag=oxh4,limit=1] Health
+> item replace entity oxh weapon.mainhand with everythingcopper:copper_sword
+sleep 1
+> pbot attack oxh @e[tag=oxh5,limit=1]
+> execute as @e[tag=oxh5,nbt={ActiveEffects:[{Id:19}]}] run say oxd23 clean poisons
+> data get entity @e[tag=oxh5,limit=1] Health
+reject oxd23 (waxed|clean) poisons
+pace 1
+look three ActiveEffects lines with poison, Amplifier 0, Duration near 40, 60 and 80; the two Health lines below 10 (the hits landed)
+> kill @e[type=minecraft:cow,x=24010,y=-60,z=24040,distance=..12]
+> pbot remove oxh
+
+## SQ-OXD-24 | item settings off: breaking keeps nothing, no water aging recipes for staged items
+@group A
+@commands `[items] breakKeeps` NOTHING and `waterAging` false, restart; break a weathered pipe; `cdevtest rdetail` the staged and the copper block recipes
+@pass the drop has no `CreativeOxidation` key; no `staged/` recipe; the vanilla copper block recipes are what the setting's comment says (copper machine items only)
+@fails the drop keeps its stage: OxidationItemData.kept; staged recipes left: aging.js `waterAging()`
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeoxidation-common.toml items breakKeeps '"NOTHING"'
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeoxidation-common.toml items waterAging false
+restart
+> forceload add 24000 24000 24031 24031
+sleep 2
+> fill 24000 -50 24014 24008 -50 24022 minecraft:stone
+> setblock 24004 -49 24018 create:fluid_pipe[creativeoxidation_stage=weathered]
+> cdevtest break 24004 -49 24018 held=minecraft:iron_pickaxe keep
+expect verb=break who=fake broken=true
+sleep 1
+> data get entity @e[type=minecraft:item,x=24004,y=-49,z=24018,distance=..4,limit=1,sort=nearest] Item
+expect has the following entity data: .*create:fluid_pipe
+reject has the following entity data: .*CreativeOxidation
+> cdevtest rdetail creativeoxidation:createfilling/staged/
+> cdevtest rdetail creativeoxidation:createsplashing/staged/
+> cdevtest rdetail creativeoxidation:createfilling/copper_block_exposed
+reject verb=rdetail id=creativeoxidation:\S+/staged/
+expect verb=rdetail id=creativeoxidation:createfilling/copper_block_exposed

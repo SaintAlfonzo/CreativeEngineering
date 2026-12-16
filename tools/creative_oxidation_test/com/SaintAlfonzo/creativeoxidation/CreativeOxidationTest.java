@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 
 /**
- * Headless checks of Creative Oxidation (plan_creative_oxidation.md P1, P2, P6): the 38 target ids, the staged art, the B1 decision that
+ * Headless checks of Creative Oxidation (plan_creative_oxidation.md P1, P2, P6): the 37 target ids, the staged art, the B1 decision that
  * StateDefinitionBuilderMixin asks (properties only while Registrate builds a target id; vanilla iron bars and doors,
  * built outside Registrate, and create:andesite_casing get none), the B2 random tick decisions, the aging chances, the
  * item NBT round trip and the creativeoxidation:staged matching rule (R10).
@@ -48,10 +48,10 @@ public class CreativeOxidationTest {
 
 		// target list (plan 2.1 + 2.2)
 		List<String> ids = OxidationTargets.ORDERED_BLOCK_IDS;
-		check(ids.size() == 38, "38 target ids (" + ids.size() + ")");
+		check(ids.size() == 37, "37 target ids (" + ids.size() + ")");
 		check(new HashSet<>(ids).size() == ids.size(), "no duplicate target id");
 		check(ids.stream().filter(i -> i.startsWith("create:")).count() == 18, "18 Create ids");
-		check(ids.stream().filter(i -> i.startsWith("createdeco:")).count() == 14, "14 Create Deco ids");
+		check(ids.stream().filter(i -> i.startsWith("createdeco:")).count() == 13, "13 Create Deco ids");
 		check(ids.stream().filter(i -> i.startsWith("design_decor:")).count() == 6, "6 Design n' Decor ids (boiler, bolt, catwalk, floodlight with 2.2b art since R27; the rest without fitting upstream art left out)");
 		String tag = java.nio.file.Files.readString(java.nio.file.Path.of(
 				"development/creativeEngineering/members/creativeoxidation/src/main/resources/data/creativeoxidation/tags/blocks/oxidizable_blocks.json"));
@@ -75,7 +75,7 @@ public class CreativeOxidationTest {
 				if (!java.nio.file.Files.exists(java.nio.file.Path.of(file))) missingArt.add(file);
 			}
 		}
-		check(manifest.size() == 78 && missingArt.isEmpty(), "78 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
+		check(manifest.size() == 73 && missingArt.isEmpty(), "73 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
 		long partials = 0;
 		for (String stage : List.of("exposed", "weathered", "oxidized")) {
 			for (String part : List.of("steam_engine/gauge", "steam_engine/gauge_dial", "portable_fluid_interface/block_top",
@@ -169,29 +169,23 @@ public class CreativeOxidationTest {
 		check(parsed.item() == Items.IRON_BARS && parsed.stage() == OxidationStage.EXPOSED && !parsed.waxed(), "JSON round trip");
 		check(net.minecraft.world.item.crafting.Ingredient.of(Items.IRON_BARS).test(exposedStack), "a plain item ingredient still takes a staged item (R15)");
 
-		// P3 drops, placer items, display name
-		OxidationConfig.BreakDrops always = OxidationConfig.BreakDrops.ALWAYS, silk = OxidationConfig.BreakDrops.SILK_TOUCH,
-				never = OxidationConfig.BreakDrops.NEVER;
-		check(OxidationRules.dropKeepsStage(always, false, false, OxidationStage.WEATHERED) && OxidationRules.dropKeepsStage(always, false, true, OxidationStage.UNAFFECTED),
-				"breakDrops ALWAYS: staged or waxed drops keep the stage on any break");
-		check(OxidationRules.dropKeepsStage(silk, true, false, OxidationStage.EXPOSED) && !OxidationRules.dropKeepsStage(silk, false, false, OxidationStage.EXPOSED),
-				"breakDrops SILK_TOUCH: only a Silk Touch break keeps the stage");
-		check(!OxidationRules.dropKeepsStage(never, true, true, OxidationStage.OXIDIZED), "breakDrops NEVER: drops plain even with Silk Touch");
-		check(!OxidationRules.dropKeepsStage(always, true, false, OxidationStage.UNAFFECTED), "plain block: nothing written");
+		// P3 drops (R51), display name
+		OxidationItemData.StoredState waxedWeathered = new OxidationItemData.StoredState(OxidationStage.WEATHERED, true);
+		check(OxidationItemData.kept(OxidationConfig.Keeps.NOTHING, waxedWeathered).isPlain(), "NOTHING: a plain item");
+		check(OxidationItemData.kept(OxidationConfig.Keeps.STAGE, waxedWeathered).equals(new OxidationItemData.StoredState(OxidationStage.WEATHERED, false))
+				&& OxidationItemData.kept(OxidationConfig.Keeps.STAGE, new OxidationItemData.StoredState(OxidationStage.UNAFFECTED, true)).isPlain(),
+				"STAGE: the stage without wax; a waxed clean block drops the plain item");
+		check(OxidationItemData.kept(OxidationConfig.Keeps.STAGE_AND_WAX, waxedWeathered).equals(waxedWeathered), "STAGE_AND_WAX: both");
+		check(OxidationConfig.breakKeeps() == OxidationConfig.Keeps.STAGE && OxidationConfig.silkTouchKeeps() == OxidationConfig.Keeps.STAGE_AND_WAX
+				&& OxidationConfig.waterAging() && OxidationConfig.jei() == OxidationConfig.JeiItems.UNWAXED && !OxidationConfig.creativeTab(),
+				"defaults of R51");
 		check(OxidationRules.agedLight(15, OxidationStage.UNAFFECTED) == 15 && OxidationRules.agedLight(15, OxidationStage.EXPOSED) == 12
 				&& OxidationRules.agedLight(15, OxidationStage.WEATHERED) == 8 && OxidationRules.agedLight(15, OxidationStage.OXIDIZED) == 4,
 				"aged lamp light 15 -> 15, 12, 8, 4 as the copper bulb (R22)");
 		check(OxidationRules.agedLight(0, OxidationStage.OXIDIZED) == 0 && OxidationRules.agedLight(10, OxidationStage.WEATHERED) == 5,
 				"aged lamp light: unlit stays 0, other levels scale by bulb step");
-		check(OxidationTargets.isTargetItem("create:fluid_pipe", "create:fluid_pipe"), "fluid pipe item takes the stage");
-		check(OxidationTargets.isTargetItem("createdeco:copper_coinstack", null), "coin stack item (not a BlockItem) takes the stage");
-		check(OxidationTargets.isTargetItem("createdeco:copper_coin", null) && !OxidationTargets.isTarget("createdeco:copper_coin")
-				&& OxidationTargets.ITEM_TARGETS.equals(java.util.List.of("createdeco:copper_coin")), "loose copper coin: item-only target (R28)");
-		check(!OxidationTargets.isTargetItem("minecraft:copper_ingot", null) && !OxidationTargets.isTargetItem("create:andesite_casing", "create:andesite_casing"),
-				"other drops stay plain");
-		check("createdeco:copper_coinstack_block".equals(OxidationTargets.placedBlockOf("createdeco:copper_coinstack"))
-				&& OxidationTargets.placedBlockOf("create:fluid_pipe") == null, "placer item map");
-		check(OxidationTargets.isTarget(OxidationTargets.PLACER_ITEMS.get("createdeco:copper_coinstack")), "placer item places a target");
+		check(OxidationTargets.isTarget("create:fluid_pipe") && !OxidationTargets.isTarget("create:andesite_casing"), "fluid pipe ages, andesite casing does not");
+		check(OxidationTargets.ORDERED_BLOCK_IDS.stream().noneMatch(id -> id.contains("coin")), "coins and coinstacks do not age (R50)");
 		net.minecraft.network.chat.Component base = net.minecraft.network.chat.Component.literal("Fluid Pipe");
 		net.minecraft.network.chat.Component named = OxidationItemData.displayName(weatheredWaxed, base);
 		check(named.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc

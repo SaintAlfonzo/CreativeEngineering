@@ -26,6 +26,7 @@
     "EndFireMixin",
     "CreateGravityServerStartMixin",
     "BoatIceFrictionMixin",
+    "FrozenMobGripMixin",
     "ItemPhysicServerMixin",
     "CampfireItemBurnMixin",
     "CampfireCookTickMixin",
@@ -105,7 +106,9 @@
     "BlockRunnerFovMixin",
     "FrozenHeartsMixin",
     "MobEffectBadgeMixin",
-    "SoulFireOverlayMixin"
+    "SoulFireOverlayMixin",
+    "PrettyRainBlizzardMixin",
+    "PrettyRainSnowSpeedMixin"
   ],
   "server": []
 }

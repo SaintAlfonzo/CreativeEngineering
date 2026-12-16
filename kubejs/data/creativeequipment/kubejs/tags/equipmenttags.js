@@ -22,7 +22,7 @@ t.add(e, 'creativeequipment:bottled_air/fire_sources', [i.campfire, i.soul_campf
 // diving gear, backtanks, goggles, Immersive Armors, Wardrobe, Botania and other custom models (audit: gear/tuning #16).
 var trimPieces = ['helmet', 'chestplate', 'leggings', 'boots']
 var trimSets = ['leather', 'chainmail', 'iron', 'golden', 'diamond', 'netherite',  // vanilla
-	'copper', 'echo', 'felsic', 'dragon']                                             // Everything Copper, D&D echo, Felsic, Dragon Loot
+	'copper', 'rose_gold', 'echo', 'felsic', 'dragon']                                // Everything Copper, rose gold, D&D echo, Felsic, Dragon Loot
 var trimmable = []
 trimSets.forEach(m => trimPieces.forEach(p => trimmable.push(i[m + '_' + p])))
 trimmable.push(i.turtle_helmet, i.upgraded_dragon_chestplate,

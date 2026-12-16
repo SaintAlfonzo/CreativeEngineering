@@ -68,6 +68,10 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("ImmersivePaintingMotiveAliasMixin", List.of("immersive_paintings")),
 			Map.entry("AnotherFurniturePlanterRenderMixin", List.of("another_furniture")),
 			Map.entry("McaCombEyeColourMixin", List.of("mca")),
+			// MCA's armor task leaves a villager's own clothes on (temperature #124)
+			Map.entry("McaArmorKeepsClothesMixin", List.of("mca")),
+			// Portable Wardrobe's keys do nothing outside a world (mod-integration #217)
+			Map.entry("PortableWardrobeKeyMixin", List.of("portablewardrobe")),
 			Map.entry("BedspreadsBannerPatternMixin", List.of("bedspreads")),
 			Map.entry("CustomizableElytraBannerPatternMixin", List.of("customizableelytra")),
 			Map.entry("TrashSlotGuiHandlerMixin", TRASHSLOT),
@@ -75,6 +79,11 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("TrashSlotSaveStateAccessor", TRASHSLOT),
 			// Item Trash Can: 27-slot delete-on-close screen, sneak keeps the filter (compat/TrashCanScreen)
 			Map.entry("TrashCansItemCanUseMixin", List.of("trashcans")),
+			Map.entry("EffectiveFlowingSplashMixin", List.of("effective_fg")),
+			Map.entry("SoapColorInvoker", List.of("supplementaries")),
+			Map.entry("BellowsSoapyAirMixin", List.of("supplementaries")),
+			Map.entry("CreateFanSoapyAirMixin", List.of("create", "supplementaries")),
+			Map.entry("FlowingSplashSpeedMixin", List.of("effective_fg")),
 			Map.entry("DhCloudHeightMixin", List.of("distanthorizons")),
 			Map.entry("DhNoGenerationMixin", List.of("distanthorizons")),
 			Map.entry("XaeroAtlasColourMixin", List.of("xaeroworldmap")),
@@ -202,6 +211,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("immersiveengineering", "[1.19.2-9.2.4-170,1.19.2-9.3)"),
 			Map.entry("immersive_weathering", "[1.19.2-1.2.10,1.19.2-1.3)"),
 			Map.entry("mca", "[7.5.20+1.19.2,7.6)"),
+			Map.entry("portablewardrobe", "[1.0.2,1.1)"),
 			Map.entry("quark", "[3.4-418,3.5)"),
 			Map.entry("immersive_paintings", "[0.6.7+1.19.2,0.7)"),
 			Map.entry("another_furniture", "[1.19.2-2.1.4,1.19.2-2.2)"),
@@ -211,6 +221,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("trashslot", "[12.1.0,12.2)"),
 			Map.entry("trashcans", "[1.0.18,1.1)"),
 			Map.entry("distanthorizons", "[3.0.2-b,3.1)"),
+			Map.entry("effective_fg", "[1.3.4,1.4)"),
 			Map.entry("xaeroworldmap", "[1.40.11,1.41)"),
 			Map.entry("simplehats", "[1.19.2-0.3.2,1.19.2-0.4)"),
 			Map.entry("domesticationinnovation", "[1.6.1,1.7)"),

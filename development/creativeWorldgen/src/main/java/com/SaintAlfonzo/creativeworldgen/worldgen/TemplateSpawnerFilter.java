@@ -23,7 +23,8 @@ import java.util.WeakHashMap;
  * template when it loads, so every placement of it, jar templates included, has air there instead. The spawn boxes
  * (StructureSpawnBoxes) respawn the structure's mobs instead. A spawner counts when its SpawnData entity or any
  * SpawnPotentials entry is listed; a template that loses one also loses its spawners with no mob at all (the
- * Mysticrift End tower's two empty ones). Feature_writeup/structure_tuning.md "Spawners and spawn boxes".
+ * Mysticrift End tower's two empty ones). Templates of a removeSpawnersIn mod (Philip's Ruins, structure-contents #4)
+ * lose every spawner. Feature_writeup/structure_tuning.md "Spawners and spawn boxes".
  *
  * Mixin: StructureTemplateManagerSwapMixin (StructureTemplateManager#get RETURN), after TemplateBlockSwaps.
  */
@@ -51,14 +52,15 @@ public final class TemplateSpawnerFilter {
 	@SuppressWarnings("unchecked")
 	public static void apply(ResourceLocation id, StructureTemplate template) {
 		List<? extends String> listed = WorldgenConfig.removeSpawners();
-		if (listed.isEmpty() || !DONE.add(template)) return;
+		boolean all = WorldgenConfig.removeSpawnersIn().contains(id.getNamespace());
+		if (listed.isEmpty() && !all || !DONE.add(template)) return;
 		Set<String> ids = Set.copyOf(listed);
 		try {
 			List<Object> palettes = (List<Object>) TemplateBlockSwaps.PALETTES.get(template);
 			boolean any = false;
 			for (Object palette : palettes) {
 				for (StructureTemplate.StructureBlockInfo info : (List<StructureTemplate.StructureBlockInfo>) TemplateBlockSwaps.PALETTE_BLOCKS.get(palette)) {
-					if (info.state.is(Blocks.SPAWNER) && entities(info.nbt).stream().anyMatch(ids::contains)) { any = true; break; }
+					if (info.state.is(Blocks.SPAWNER) && (all || entities(info.nbt).stream().anyMatch(ids::contains))) { any = true; break; }
 				}
 				if (any) break;
 			}
@@ -70,7 +72,7 @@ public final class TemplateSpawnerFilter {
 					StructureTemplate.StructureBlockInfo info = blocks.get(i);
 					if (!info.state.is(Blocks.SPAWNER)) continue;
 					List<String> mobs = entities(info.nbt);
-					boolean listedMob = mobs.stream().anyMatch(ids::contains);
+					boolean listedMob = all && !mobs.isEmpty() || mobs.stream().anyMatch(ids::contains);
 					if (!listedMob && !mobs.isEmpty()) continue;
 					blocks.set(i, new StructureTemplate.StructureBlockInfo(info.pos, Blocks.AIR.defaultBlockState(), null));
 					if (listedMob) removed++;

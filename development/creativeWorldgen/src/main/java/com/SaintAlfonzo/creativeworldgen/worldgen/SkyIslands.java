@@ -1,12 +1,16 @@
 package com.SaintAlfonzo.creativeworldgen.worldgen;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -41,10 +45,16 @@ import java.util.concurrent.atomic.LongAdder;
  *       or overlapping.</li>
  * </ul>
  * mixin/ConfiguredFeatureSkyIslandsMixin answers ConfiguredFeature#place for any feature registered under
- * {@code sky_structures} with {@link #place}: the same roll, dimension check (Overworld only), template, mirror,
+ * {@code sky_structures} with {@link #place}: a third of the roll, the same dimension check (Overworld only), template, mirror,
  * rotation and processor as the mod, but one island per hit, and its height measured from the highest of the ground and
  * any water under its footprint (center and corners), never below sea level. The height band (16 + 0..63 above that)
  * is the mod's; TODO structures/sky #3 is where it changes.
+ *
+ * BIOME AND RATE (sky-structures #1, plan_scratchpad_1214.md R31): every roll is a third of the mod's, and the island that
+ * stands is the one of the biome below it ({@link #variant}): the tree of its tag {@code creativeworldgen:sky_island/<wood>}
+ * (tools/gen_sky_island_biomes.py, table feature_writeup/sky_islands_by_biome.csv), the bees only over oaks, the plain grass
+ * island over every biome without a tag. The blacksmith's stays what it is. The grouped structure does the same
+ * ({@link SkyIslandStructure}).
  *
  * {@code /place feature sky_structures:<island>} skips the 150-in-a-million roll (the level is not a WorldGenRegion
  * there), so one command places one island. Islands placed are counted per template and by base (sea or land) and
@@ -58,6 +68,26 @@ public final class SkyIslands {
 	/** The mod's band: 16 + nextInt(64) above the base. */
 	static final int MIN_GAP = 16;
 	static final int GAP_SPREAD = 64;
+
+	/** Rolls per million the mod makes, divided by this. */
+	static final int RARER = 3;
+
+	/** Wood -> its template; the biome tag has the wood's name. */
+	static final Map<String, String> WOODS = Map.of("oak", "grass_island_oak", "birch", "grass_island_birch", "spruce", "grass_island_spruce",
+			"dark_oak", "grass_island_darkoak", "acacia", "grass_island_acacia", "jungle", "grass_island_jungle");
+	private static final Map<String, TagKey<Biome>> TAGS = WOODS.keySet().stream().collect(java.util.stream.Collectors.toMap(w -> w,
+			w -> TagKey.create(Registry.BIOME_REGISTRY, new ResourceLocation("creativeworldgen", "sky_island/" + w))));
+
+	/** The template that belongs over {@code biome} when the mod rolled {@code rolled}. */
+	static ResourceLocation variant(ResourceLocation rolled, Holder<Biome> biome) {
+		if (rolled.getPath().equals("sky_grass_blacksmith")) return rolled;
+		for (Map.Entry<String, TagKey<Biome>> e : TAGS.entrySet()) {
+			if (!biome.is(e.getValue())) continue;
+			if (e.getKey().equals("oak") && rolled.getPath().equals("grass_island_bees")) return rolled;
+			return new ResourceLocation(NAMESPACE, WOODS.get(e.getKey()));
+		}
+		return new ResourceLocation(NAMESPACE, "grass_island");
+	}
 
 	record Island(ResourceLocation template, int chance) {}
 
@@ -77,7 +107,7 @@ public final class SkyIslands {
 			if (key == null || !NAMESPACE.equals(key.getNamespace())) return Optional.empty();
 			// The blacksmith island's feature and template names differ; the others share the name.
 			boolean smith = key.getPath().equals("grass_island_blacksmith");
-			return Optional.of(new Island(new ResourceLocation(NAMESPACE, smith ? "sky_grass_blacksmith" : key.getPath()), smith ? 130 : 150));
+			return Optional.of(new Island(new ResourceLocation(NAMESPACE, smith ? "sky_grass_blacksmith" : key.getPath()), (smith ? 130 : 150) / RARER));
 		});
 	}
 
@@ -89,9 +119,12 @@ public final class SkyIslands {
 		ServerLevel server = level.getLevel();
 		if (server.dimension() != Level.OVERWORLD) return false;
 		if (level instanceof WorldGenRegion && random.nextInt(1_000_000) + 1 > island.chance()) return false;
-		StructureTemplate template = server.getStructureManager().getOrCreate(island.template());
 		int x = origin.getX() + random.nextInt(16);
 		int z = origin.getZ() + random.nextInt(16);
+		// /place feature keeps the island it names, so each can still be looked at
+		ResourceLocation id = !(level instanceof WorldGenRegion) ? island.template() : variant(island.template(),
+				level.getBiome(new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), z)));
+		StructureTemplate template = server.getStructureManager().getOrCreate(id);
 		StructurePlaceSettings settings = new StructurePlaceSettings()
 				.setMirror(Mirror.values()[random.nextInt(2)])
 				.setRotation(Rotation.values()[random.nextInt(3)])
@@ -113,8 +146,8 @@ public final class SkyIslands {
 		if (y + box.getYSpan() >= level.getMaxBuildHeight()) return false;
 		BlockPos pos = new BlockPos(x, y, z);
 		boolean placed = template.placeInWorld(level, pos, pos, settings, random, 2);
-		if (placed) PLACED.computeIfAbsent(island.template().getPath() + (overWater ? " over water" : " over land"), k -> new LongAdder()).increment();
-		if (placed) LOG.debug("[sky-islands] {} at {} {} {} (base y {})", island.template(), x, y, z, base);
+		if (placed) PLACED.computeIfAbsent(id.getPath() + (overWater ? " over water" : " over land"), k -> new LongAdder()).increment();
+		if (placed) LOG.debug("[sky-islands] {} at {} {} {} (base y {})", id, x, y, z, base);
 		return placed;
 	}
 

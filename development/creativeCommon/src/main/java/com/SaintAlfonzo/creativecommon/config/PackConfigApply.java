@@ -14,11 +14,10 @@ import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
@@ -33,7 +32,9 @@ import java.util.stream.Stream;
  *   <li>otherwise left alone (the player's edits stay).</li>
  * </ul>
  * Files listed in {@link #PLAYER_LIST} (the player's own settings, build_deploy CONFIG_CLASSES 'player') are only
- * copied when missing. Runs once per start, first from {@code perf.CommonMixinPlugin}'s constructor (Mixin creates
+ * copied when missing, with one exception: a list line {@code path,version} (tools/player_config_versions.csv) replaces
+ * the player's file once when that version is higher than the one last applied (row releases #7). The player's old file is
+ * kept under {@link #REPLACED}. Runs once per start, first from {@code perf.CommonMixinPlugin}'s constructor (Mixin creates
  * it before any mod is constructed and before Forge loads client and common configs), else from the mod constructor.
  * Mixin config plugins of other mods may read their file before this runs: they see the change one start later.
  */
@@ -43,7 +44,9 @@ public final class PackConfigApply {
 	public static final String SOURCE = "pack_config";
 	/** Inside {@link #SOURCE}: paths (relative to config/) copied only when missing; never itself copied. */
 	public static final String PLAYER_LIST = "_player_files.txt";
-	/** From the game folder: {@code path,sha1} of each pack file as last applied. Never shipped. */
+	/** Below config/: the player's own copy of a player file a version replaced (the newest one only). */
+	public static final String REPLACED = "creativecommon/replaced_player_files";
+	/** From the game folder: {@code path,sha1} of each pack file as last applied, {@code path,v<version>} of a player file. Never shipped. */
 	public static final String STATE = "config/creativecommon/pack_config_applied.csv";
 	private static final String DONE_PROPERTY = "creativecommon.packconfig.applied";
 
@@ -72,7 +75,7 @@ public final class PackConfigApply {
 		Path config = game.resolve("config");
 		Path stateFile = game.resolve(STATE);
 		Map<String, String> state = readState(stateFile);
-		Set<String> player = readPlayerList(source.resolve(PLAYER_LIST));
+		Map<String, Integer> player = readPlayerList(source.resolve(PLAYER_LIST));
 		List<Path> files;
 		try (Stream<Path> walk = Files.walk(source)) {
 			files = walk.filter(Files::isRegularFile).sorted().toList();
@@ -84,11 +87,31 @@ public final class PackConfigApply {
 			if (rel.equals(PLAYER_LIST)) continue;
 			Path target = config.resolve(rel).normalize();
 			if (!target.startsWith(config)) continue;
+			if (player.containsKey(rel)) {
+				int version = player.get(rel);
+				boolean missing = !Files.exists(target);
+				if (missing) {
+					copy(file, target);
+					copied.add(rel);
+				} else if (version > appliedVersion(state.get(rel)) && !sha1(file).equals(sha1(target))) {
+					copy(target, config.resolve(REPLACED).resolve(rel));
+					copy(file, target);
+					replaced.add(rel);
+				} else {
+					kept++;
+				}
+				String mark = "v" + version;
+				if (version > appliedVersion(state.get(rel))) {
+					state.put(rel, mark);
+					stateChanged = true;
+				}
+				continue;
+			}
 			String packSha = sha1(file);
 			if (!Files.exists(target)) {
 				copy(file, target);
 				copied.add(rel);
-			} else if (!player.contains(rel) && !packSha.equals(state.get(rel))) {
+			} else if (!packSha.equals(state.get(rel))) {
 				if (!packSha.equals(sha1(target))) {
 					copy(file, target);
 					replaced.add(rel);
@@ -97,7 +120,6 @@ public final class PackConfigApply {
 				}
 			} else {
 				kept++;
-				if (player.contains(rel)) continue;
 			}
 			if (!packSha.equals(state.get(rel))) {
 				state.put(rel, packSha);
@@ -153,12 +175,29 @@ public final class PackConfigApply {
 		}
 	}
 
-	private static Set<String> readPlayerList(Path file) throws IOException {
-		Set<String> out = new HashSet<>();
+	/** The version a state entry records for a player file; 0 for none. */
+	private static int appliedVersion(String state) {
+		return state != null && state.startsWith("v") ? number(state.substring(1)) : 0;
+	}
+
+	private static int number(String s) {
+		try {
+			return Integer.parseInt(s.trim());
+		} catch (NumberFormatException e) {
+			return 0;
+		}
+	}
+
+	/** Player files and their versions (0 without one). */
+	private static Map<String, Integer> readPlayerList(Path file) throws IOException {
+		Map<String, Integer> out = new HashMap<>();
 		if (!Files.isRegularFile(file)) return out;
 		for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
 			String s = line.trim();
-			if (!s.isEmpty() && !s.startsWith("#")) out.add(s);
+			if (s.isEmpty() || s.startsWith("#")) continue;
+			int comma = s.lastIndexOf(',');
+			if (comma < 0) out.put(s, 0);
+			else out.put(s.substring(0, comma).trim(), number(s.substring(comma + 1)));
 		}
 		return out;
 	}

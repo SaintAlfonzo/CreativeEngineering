@@ -10,6 +10,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.client.event.ClientChatReceivedEvent;
+import net.minecraftforge.common.MinecraftForge;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -35,6 +37,9 @@ public final class MessageQueue {
 			amount = m.amount;
 		}
 	}
+
+	/** Marks our lines for such a handler: the style insertion, which is not drawn ({@code cehotbar:<source>/<event>}). */
+	private static final String TAG = "cehotbar:diet/";
 
 	private static final Deque<Entry> QUEUE = new ArrayDeque<>();
 
@@ -62,7 +67,12 @@ public final class MessageQueue {
 		Minecraft mc = Minecraft.getInstance();
 		if (QUEUE.isEmpty() || mc.player == null) return;
 		if (((GuiAccessor) mc.gui).solrp$overlayMessageTime() > 0) return;
-		mc.gui.setOverlayMessage(render(QUEUE.poll()), false);
+		Entry e = QUEUE.poll();
+		boolean gain = e.kind == S2CMessage.Kind.GAINED || e.kind == S2CMessage.Kind.AMOUNT && e.amount >= 0;
+		Component line = render(e).copy().withStyle(s -> s.withInsertion(TAG + (gain ? "gain" : "info")));
+		// a handler for tagged lines (Creative Compat) cancels the event and shows the line in its turn
+		if (MinecraftForge.EVENT_BUS.post(new ClientChatReceivedEvent.System(null, line, true))) return;
+		mc.gui.setOverlayMessage(line, false);
 	}
 
 	private static Component render(Entry e) {

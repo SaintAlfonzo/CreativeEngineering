@@ -56,5 +56,11 @@ public abstract class BlockRunnerBlockStateMixin {
 			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("BlockRunnerBlockStateMixin#3", t);
 			// leave BlockRunner's modifier as it is
 		}
+		try {
+			com.SaintAlfonzo.creativeelements.temperature.FrozenMobs.afterBlockRunner(self);
+		} catch (Throwable t) {
+			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("BlockRunnerBlockStateMixin#5", t);
+			// leave BlockRunner's modifier as it is
+		}
 	}
 }

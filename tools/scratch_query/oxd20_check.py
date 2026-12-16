@@ -9,7 +9,8 @@ Usage (cwd = the scratch server folder, as a qrun `shell` step): python3 -I oxd2
 
 The row counts each of the seven set boxes of every target id over the whole field (x1 = 4 + 35 * set, 31 wide, y -59 to
 -57, z 4 to 1023), in id order then set order, so the last seven `verb=count block=ID` lines of an id are its sets.
-Checks: 38 lines, no `skipped`, report y in -59..-57 and every line inside z 1023 (the row's box), each set count equals
+A line with `set_ids` (the iron blocks, one block id per stage) is counted once per id in its own set box.
+Checks: 48 lines (37 copper, 11 iron), no `skipped`, report y in -59..-57 and every line inside z 1023 (the row's box), each set count equals
 the report's per_set, total equals the sum, the plain count equals each of the other six, no skipped column.
 Exit 0 when all hold; prints one line per failed check and a summary.
 """
@@ -26,8 +27,8 @@ def main():
 	bad = []
 	lines = report.get('lines', [])
 	sets = report.get('sets', [])
-	if len(lines) != 38:
-		bad.append('lines %d, expected 38' % len(lines))
+	if len(lines) != 48:
+		bad.append('lines %d, expected 48' % len(lines))
 	if report.get('skipped'):
 		bad.append('skipped: %s' % report['skipped'])
 	y = report.get('y')
@@ -42,7 +43,10 @@ def main():
 		bid = line['id']
 		if line.get('z2', 0) > 1023:
 			bad.append('%s z2 %s past the counted z 1023 (row box fault)' % (bid, line['z2']))
-		got = counts.get(bid, [])[-len(sets):]
+		if line.get('set_ids'):
+			got = [n for s in line['set_ids'] for n in counts.get(s, [])[-1:]]
+		else:
+			got = counts.get(bid, [])[-len(sets):]
 		if len(got) != len(sets):
 			bad.append('%s: %d count replies, expected %d' % (bid, len(got), len(sets)))
 			continue

@@ -10,6 +10,7 @@
     "BlockMixin",
     "BlockStateBaseMixin",
     "FluidTransportBehaviourMixin",
+    "ForgeHooksPickMixin",
     "ItemStackMixin",
     "LightningBoltMixin",
     "RegistrateBlockBuilderMixin",

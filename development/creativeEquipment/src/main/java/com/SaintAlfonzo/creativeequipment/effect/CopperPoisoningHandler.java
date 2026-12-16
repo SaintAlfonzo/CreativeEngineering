@@ -2,8 +2,11 @@ package com.SaintAlfonzo.creativeequipment.effect;
 
 
 import com.SaintAlfonzo.creativeequipment.CEQConfig;
+import java.util.List;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.EntityDamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -11,7 +14,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TieredItem;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -21,12 +26,15 @@ import net.minecraftforge.registries.ForgeRegistries;
  * <p>Each player has a next-roll time in its persistent data ({@value #NEXT_ROLL_KEY}, level game time),
  * {@code [copper_poisoning].intervalSeconds} +- {@code jitterSeconds} apart. At a roll the player's worn
  * armor, hotbar and offhand are scanned for Everything Copper items whose {@code state} tag is
- * {@code oxidized} (waxed or not: Everything Copper's own {@code ICopperItem#getAge}). Each such piece
+ * {@code oxidized} and that are not waxed (R65). Each such piece
  * poisons with {@code chancePerPiece}; on a hit the player gets Poison I for {@code baseSeconds} plus
  * {@code secondsPerExtraPiece} per piece after the first, capped at {@code maxSeconds}.
  *
  * <p>Cost: the scan runs only at a roll (14 stacks, one NBT string each, every few minutes per player);
  * between rolls the handler is one game-time compare per player per second.
+ *
+ * <p>A melee hit with an unwaxed aged Everything Copper tool can poison too, by stage ({@link #onHit},
+ * {@code potions/effects #21}).
  *
  * <p>The other half, Copper Poisoning's own tick giving Poison instead of damage, is
  * {@code mixin/CopperPoisoningEffectMixin} via {@link #poisonFromEffect}.
@@ -35,6 +43,8 @@ public final class CopperPoisoningHandler {
 
 	static final String NEXT_ROLL_KEY = "ce_copper_poison_roll";
 	private static final String NAMESPACE = "everythingcopper";
+	/** Everything Copper's aged states, in order. */
+	static final List<String> STAGES = List.of("exposed", "weathered", "oxidized");
 	private static final EquipmentSlot[] ARMOR = {
 			EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET };
 
@@ -95,11 +105,36 @@ public final class CopperPoisoningHandler {
 	}
 
 	static boolean isOxidized(ItemStack stack) {
-		if (stack.isEmpty() || !stack.hasTag()) return false;
+		return stage(stack) == STAGES.size() - 1;
+	}
+
+	/** 0 to 2 for an unwaxed exposed, weathered or oxidized Everything Copper item; -1 for anything else. */
+	static int stage(ItemStack stack) {
+		if (stack.isEmpty() || !stack.hasTag()) return -1;
 		CompoundTag tag = stack.getTag();
-		if (tag == null || !"oxidized".equals(tag.getString("state"))) return false;
+		if (tag == null || tag.getBoolean("waxed")) return -1;
+		int stage = STAGES.indexOf(tag.getString("state"));
+		if (stage < 0) return -1;
 		ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
-		return id != null && NAMESPACE.equals(id.getNamespace());
+		return id != null && NAMESPACE.equals(id.getNamespace()) ? stage : -1;
+	}
+
+	/** An Everything Copper tool or weapon, whose hits can poison. */
+	static boolean isTool(ItemStack stack) {
+		return stack.getItem() instanceof TieredItem;
+	}
+
+	/** A landed melee hit with an unwaxed aged copper tool: Poison I by stage (R65). */
+	@SubscribeEvent
+	public static void onHit(LivingDamageEvent event) {
+		if (event.getEntity().level.isClientSide || event.getAmount() <= 0 || !CEQConfig.COPPER_POISONING.hits.get()) return;
+		if (!(event.getSource().getDirectEntity() instanceof LivingEntity attacker) || attacker != event.getSource().getEntity()
+				|| attacker == event.getEntity()
+				|| event.getSource() instanceof EntityDamageSource source && source.isThorns()) return;
+		ItemStack tool = attacker.getMainHandItem();
+		int stage = stage(tool);
+		if (stage < 0 || !isTool(tool) || attacker.getRandom().nextDouble() >= CEQConfig.COPPER_POISONING.hitChance[stage].get()) return;
+		event.getEntity().addEffect(new MobEffectInstance(MobEffects.POISON, CEQConfig.COPPER_POISONING.hitSeconds[stage].get() * 20, 0), attacker);
 	}
 
 	private static long nextIntervalTicks(Player player) {

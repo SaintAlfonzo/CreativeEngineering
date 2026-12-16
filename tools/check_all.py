@@ -94,6 +94,7 @@ TEST_EST = {
 	'test_room_for_two': 1,
 	'test_rp_ladder': 4,
 	'test_shields': 4,
+	'test_pack_config': 3,
 	'test_shipping_bin': 1,
 	'test_shocked': 1,
 	'test_snow_drifts': 1,

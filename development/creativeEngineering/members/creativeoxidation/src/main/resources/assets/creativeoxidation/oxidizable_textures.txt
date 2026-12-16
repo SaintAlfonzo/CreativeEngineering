@@ -49,9 +49,6 @@ create:block/valve_closed
 create:block/valve_handle/valve_handle_copper
 create:block/valve_open
 create:item/copper_door
-createdeco:block/copper_coinstack_bottom
-createdeco:block/copper_coinstack_side
-createdeco:block/copper_coinstack_top
 createdeco:block/palettes/cage_lamp/copper_lamp
 createdeco:block/palettes/catwalks/copper_catwalk
 createdeco:block/palettes/catwalks/copper_catwalk_connected
@@ -68,8 +65,6 @@ createdeco:block/palettes/sheet_metal/copper_sheet_metal
 createdeco:block/palettes/sheet_metal/copper_sheet_metal_connected
 createdeco:block/palettes/sheet_metal/copper_sheet_metal_top
 createdeco:block/palettes/support/copper_support
-createdeco:item/copper_coin
-createdeco:item/copper_coinstack
 createdeco:item/locked_copper_door
 design_decor:block/boilers/copper
 design_decor:block/bolts/copper

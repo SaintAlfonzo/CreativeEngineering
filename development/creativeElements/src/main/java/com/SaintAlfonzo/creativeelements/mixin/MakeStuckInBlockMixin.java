@@ -41,7 +41,9 @@ public abstract class MakeStuckInBlockMixin {
 	private void creativecompat$passThroughStuck(BlockState state, Vec3 multiplier, CallbackInfo ci) {
 		boolean cancel;
 		try {
-			cancel = PassThrough.cancelsStuck((Entity) (Object) this, state);
+			cancel = PassThrough.cancelsStuck((Entity) (Object) this, state)
+					// frozen mobs walk through powder snow freely (row temperature #140)
+					|| state.is(Blocks.POWDER_SNOW) && com.SaintAlfonzo.creativeelements.temperature.FrozenMobs.immune((Entity) (Object) this);
 		} catch (Throwable t) {
 			cancel = false; // keep vanilla's slowdown if the lookup breaks
 		}

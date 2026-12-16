@@ -22,8 +22,9 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import org.slf4j.Logger;
 
 /**
- * Pet lines above the hotbar (PET-5 to PET-8, PET-48). The slot shows one line at a time, so lines for one player go out
- * 3 seconds apart. Lines for an offline owner wait in {@link PetRecords}.
+ * Pet lines above the hotbar (PET-5 to PET-8, PET-48). The slot shows one line at a time: the client's
+ * {@code client/HotbarLines} puts the lines of every sender in order, so they go out as they come, from 3 seconds after a
+ * login on. Lines for an offline owner wait in {@link PetRecords}.
  */
 public final class PetLines {
 
@@ -94,17 +95,15 @@ public final class PetLines {
 				continue;
 			}
 			if (now < NEXT.getOrDefault(entry.getKey(), 0)) continue;
-			Waiting next = entry.getValue().poll();
-			if (next == null) {
-				it.remove();
-				NEXT.remove(entry.getKey());
-				continue;
+			for (Waiting next; (next = entry.getValue().poll()) != null; ) {
+				Line line = next.line();
+				LOGGER.info("[creativecompat] pet line {} for {}: {}", line, player.getGameProfile().getName(), next.name().getString());
+				String type = line.name().toLowerCase(Locale.ROOT);
+				HotbarMessages.send(player, "pet", type, Component.translatable("message.creativecompat.pet." + type, next.name())
+						.withStyle(style -> style.withColor(line.color)));
 			}
-			LOGGER.info("[creativecompat] pet line {} for {}: {}", next.line(), player.getGameProfile().getName(), next.name().getString());
-			String type = next.line().name().toLowerCase(Locale.ROOT);
-			HotbarMessages.send(player, "pet", type, Component.translatable("message.creativecompat.pet." + type, next.name())
-					.withStyle(style -> style.withColor(next.line().color)));
-			NEXT.put(entry.getKey(), now + GAP);
+			it.remove();
+			NEXT.remove(entry.getKey());
 		}
 	}
 

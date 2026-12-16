@@ -97,6 +97,8 @@ public class CreativeWorldgen {
 		// feature and biome modifier are data.
 		com.SaintAlfonzo.creativeworldgen.worldgen.drift.SnowDrifts.register(modEventBus);
 		com.SaintAlfonzo.creativeworldgen.worldgen.icecave.IceCaveLiningFeature.register(modEventBus);
+		// bone block teeth in the Visceral Heap (mod-integration #195)
+		com.SaintAlfonzo.creativeworldgen.visceralheap.HeapTeethFeature.register(modEventBus);
 
 		// Leaf decay ([leaf_decay]): Fast Leaf Decay's air-neighbor trigger, ported in; the range and timing rules are
 		// mixin.LeavesDecayRangeMixin + block.LeafDecayRange.

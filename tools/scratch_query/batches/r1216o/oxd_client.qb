@@ -1,0 +1,170 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216o client (2026-12-16): looks and reads of plan O phases O1 to O6. Capture-driver client, flat world.
+
+@@section 1
+@@title r1216o Creative Oxidation: pipe interiors, pick block, tooltips, JEI list, Old names
+@@family client/screens/gear
+@@feature creative_oxidation
+@@phase client
+@@date 2026-12-16
+@@jars creativeengineering creativeequipment
+@@sources feature_writeup/creative_oxidation.md feature_writeup/old_plans_need_execute/plan_creative_oxidation.md
+@@code development/creativeEngineering/members/creativeoxidation/src development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/effect kubejs/client_scripts/namechanges.js
+
+## CQ-OXD-52 | pipe mouths, pump, valve, engine, hose pulley and interface at every stage: the inside of a pipe is dark
+@group client
+@client true
+@commands booth at 5400 120 0, columns unaffected, exposed, weathered, oxidized; open pipe ends and machine mouths face the camera
+@pass LOOK: no green or brown fill inside a pipe mouth at any stage; the rest of each aged sprite unchanged
+@fails the 24 sprites of mod-integration #204 (palette_swap.py --val-shift -0.15)
+do {"macro": "clean_shot"}
+> time set noon
+> forceload add 5352 -48 5448 48
+sleep 3
+> fill 5384 119 -14 5416 130 14 minecraft:air
+> fill 5384 120 -14 5416 120 14 minecraft:white_concrete
+> cdevtest place 5388 121 -8 create:fluid_pipe[north=false,south=true,east=false,west=false,up=false,down=false,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5390 121 -8 create:fluid_pipe[north=false,south=false,east=false,west=false,up=true,down=false,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5388 121 -4 create:mechanical_pump[facing=south,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5390 121 -4 create:mechanical_pump[facing=up,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5388 121 0 create:fluid_valve[facing=south,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5390 121 0 create:fluid_valve[facing=up,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5388 121 4 create:portable_fluid_interface[facing=south,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5390 121 4 minecraft:air flags=18
+> cdevtest place 5388 121 8 create:hose_pulley[facing=south,creativeoxidation_stage=unaffected] flags=18
+> cdevtest place 5390 121 8 minecraft:air flags=18
+> cdevtest place 5394 121 -8 create:fluid_pipe[north=false,south=true,east=false,west=false,up=false,down=false,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5396 121 -8 create:fluid_pipe[north=false,south=false,east=false,west=false,up=true,down=false,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5394 121 -4 create:mechanical_pump[facing=south,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5396 121 -4 create:mechanical_pump[facing=up,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5394 121 0 create:fluid_valve[facing=south,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5396 121 0 create:fluid_valve[facing=up,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5394 121 4 create:portable_fluid_interface[facing=south,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5396 121 4 minecraft:air flags=18
+> cdevtest place 5394 121 8 create:hose_pulley[facing=south,creativeoxidation_stage=exposed] flags=18
+> cdevtest place 5396 121 8 minecraft:air flags=18
+> cdevtest place 5400 121 -8 create:fluid_pipe[north=false,south=true,east=false,west=false,up=false,down=false,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5402 121 -8 create:fluid_pipe[north=false,south=false,east=false,west=false,up=true,down=false,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5400 121 -4 create:mechanical_pump[facing=south,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5402 121 -4 create:mechanical_pump[facing=up,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5400 121 0 create:fluid_valve[facing=south,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5402 121 0 create:fluid_valve[facing=up,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5400 121 4 create:portable_fluid_interface[facing=south,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5402 121 4 minecraft:air flags=18
+> cdevtest place 5400 121 8 create:hose_pulley[facing=south,creativeoxidation_stage=weathered] flags=18
+> cdevtest place 5402 121 8 minecraft:air flags=18
+> cdevtest place 5406 121 -8 create:fluid_pipe[north=false,south=true,east=false,west=false,up=false,down=false,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5408 121 -8 create:fluid_pipe[north=false,south=false,east=false,west=false,up=true,down=false,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5406 121 -4 create:mechanical_pump[facing=south,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5408 121 -4 create:mechanical_pump[facing=up,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5406 121 0 create:fluid_valve[facing=south,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5408 121 0 create:fluid_valve[facing=up,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5406 121 4 create:portable_fluid_interface[facing=south,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5408 121 4 minecraft:air flags=18
+> cdevtest place 5406 121 8 create:hose_pulley[facing=south,creativeoxidation_stage=oxidized] flags=18
+> cdevtest place 5408 121 8 minecraft:air flags=18
+do {"look": {"from": "5398 140 0", "yaw": 180, "pitch": 90}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot top hide=hud
+do {"look": {"from": "5398 124 -2", "at": "5398 121 -8"}}
+do {"wait": 10}
+shot pipe hide=hud
+do {"look": {"from": "5398 124 2", "at": "5398 121 -4"}}
+do {"wait": 10}
+shot pump hide=hud
+do {"look": {"from": "5398 124 6", "at": "5398 121 0"}}
+do {"wait": 10}
+shot valve hide=hud
+do {"look": {"from": "5398 124 10", "at": "5398 121 4"}}
+do {"wait": 10}
+shot interface hide=hud
+do {"look": {"from": "5398 124 14", "at": "5398 121 8"}}
+do {"wait": 10}
+shot hose_pulley hide=hud
+look the six shots: columns unaffected, exposed, weathered, oxidized (west to east); each pair faces the camera and up
+> fill 5384 119 -14 5416 130 14 minecraft:air
+> forceload remove 5352 -48 5448 48
+do {"macro": "clean_shot_end"}
+
+## CQ-OXD-53 | creative pick block keeps stage and wax; WTHIT shows the staged item as its icon
+@group client
+@client true
+@commands a waxed weathered Fluid Pipe and an exposed Copper Casing; look at each, pick block, read the held item
+@pass the held item has `CreativeOxidationStage:"weathered"` and the wax key, then `"exposed"`; the WTHIT panel's icon is the weathered pipe, not the clean one
+@fails ForgeHooksPickMixin (pick); compat/wthit/OxidationWthit.getIcon (icon)
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 6 99 6 12 104 14 minecraft:air
+> fill 6 99 6 12 99 14 minecraft:smooth_stone
+> setblock 8 100 8 create:fluid_pipe[creativeoxidation_stage=weathered,creativeoxidation_waxed=true]
+> setblock 10 100 8 create:copper_casing[creativeoxidation_stage=exposed]
+do {"look": {"from": "8.5 101.6 10.5", "at": "8 100 8"}}
+do {"wait": 15}
+do {"target": true, "expect": "create:fluid_pipe"}
+shot wthit_icon
+do {"press": "key.pickItem"}
+do {"wait": 10}
+> data get entity @s SelectedItem
+expect create:fluid_pipe.*CreativeOxidationStage: ?"weathered"
+expect create:fluid_pipe.*CreativeOxidationWaxed: ?1b
+do {"look": {"from": "10.5 101.6 10.5", "at": "10 100 8"}}
+do {"wait": 10}
+do {"press": "key.pickItem"}
+do {"wait": 10}
+> data get entity @s SelectedItem
+expect create:copper_casing.*CreativeOxidationStage: ?"exposed"
+look the wthit_icon shot: the panel's item icon is tinted weathered
+
+## CQ-OXD-54 | tooltips: Oxidizes, Rusts, copper poisoning lines; names Old Iron Door and family
+@group client
+@client true
+@commands tooltip reads of copper, iron and gear items
+@pass "Oxidizes" on clean and aged copper, "Rusts" on iron that ages, neither on waxed or fully aged ones' waxed twin; the poisoning line on an exposed sword and an oxidized helmet, none on waxed or clean gear; the Dustrial Decor and Dramatic Doors blocks read Old
+@fails client/OxidationTooltip, effect/CopperPoisoningTooltip, namechanges.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"tooltip_text": "create:copper_casing", "expect": "Oxidizes"}
+do {"tooltip_text": "create:copper_casing", "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}", "reject": "Oxidizes"}
+do {"tooltip_text": "minecraft:copper_block", "expect": "Oxidizes"}
+do {"tooltip_text": "minecraft:waxed_copper_block", "reject": "Oxidizes"}
+do {"tooltip_text": "minecraft:iron_door", "expect": "Rusts"}
+do {"tooltip_text": "immersive_weathering:cut_iron", "expect": "Rusts"}
+do {"tooltip_text": "immersive_weathering:waxed_cut_iron", "reject": "Rusts"}
+do {"tooltip_text": "minecraft:iron_block", "reject": "Rusts"}
+do {"tooltip_text": "everythingcopper:copper_sword", "nbt": "{state:\"exposed\"}", "expect": "Attacks can inflict copper poisoning"}
+do {"tooltip_text": "everythingcopper:copper_sword", "nbt": "{state:\"oxidized\",waxed:1b}", "reject": "poisoning"}
+do {"tooltip_text": "everythingcopper:copper_sword", "reject": "poisoning"}
+do {"tooltip_text": "everythingcopper:copper_helmet", "nbt": "{state:\"oxidized\"}", "expect": "while worn"}
+do {"tooltip_text": "dustrial_decor:rusty_iron_block", "expect": "Old Iron Block"}
+do {"tooltip_text": "dustrial_decor:rusty_iron_door", "expect": "Old Iron Door"}
+do {"tooltip_text": "dustrial_decor:rusty_sheet_metal_plating_vertical_slab", "expect": "Old Sheet Metal Plating Vertical Slab"}
+do {"tooltip_text": "dramaticdoors:tall_rusty_sheet_metal_door", "expect": "Tall Old Sheet Metal Door"}
+do {"tooltip_text": "immersive_weathering:rusted_iron_door", "expect": "Rusted Iron Door"}
+do {"tooltip_text": "createdeco:copper_coin", "nbt": "{CreativeOxidationStage:\"weathered\"}", "reject": "Weathered"}
+
+## CQ-OXD-55 | JEI lists the unwaxed stages once each and no waxed one; Quark's rusty plates and the aged coins are gone
+@group client
+@client true
+@commands JEI searches in the inventory screen
+@pass one Exposed, Weathered and Oxidized Fluid Valve, no waxed one; no Rusty Iron Plate; the coins only in their clean form
+@fails OxidationJEI.onRuntimeAvailable, `[items] jei`, removed_items.js
+do {"macro": "clean_shot"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "exposed fluid valve", "expect": "n 1 "}
+do {"jei_search": "weathered fluid valve", "expect": "n 1 "}
+do {"jei_search": "oxidized fluid valve", "expect": "n 1 "}
+do {"jei_search": "waxed fluid valve", "expect": "n 0"}
+do {"jei_search": "rusty iron plate", "expect": "n 0"}
+do {"jei_search": "weathered coin", "expect": "n 0"}
+do {"jei_search": "old sheet metal"}
+do {"wait": 5}
+shot jei_old_sheet_metal
+do {"jei_search": "fluid valve"}
+do {"wait": 5}
+shot jei_fluid_valve
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look the two shots: Old Sheet Metal blocks under one name; the fluid valve with its three aged stages

@@ -85,26 +85,37 @@ public final class OxidationItemData {
 		return stored.isEmpty() ? base : Component.translatable(variantKey(stored.get()), base);
 	}
 
-	/** A target's own item: a BlockItem of a target block, or a target's placer item (OxidationTargets.PLACER_ITEMS). */
+	/**
+	 * An item that carries a target's stage: a BlockItem of a target block. A glass or encased fluid pipe drops the plain
+	 * fluid pipe item, which takes the stage too.
+	 */
 	public static boolean isTargetItem(ItemStack stack) {
 		Item item = stack.getItem();
-		String blockId = item instanceof BlockItem blockItem ? id(ForgeRegistries.BLOCKS.getKey(blockItem.getBlock())) : null;
-		return OxidationTargets.isTargetItem(id(ForgeRegistries.ITEMS.getKey(item)), blockId);
+		return item instanceof BlockItem blockItem
+				&& OxidationTargets.isTarget(id(ForgeRegistries.BLOCKS.getKey(blockItem.getBlock())));
 	}
 
 	/**
-	 * Breaking a staged or waxed block (P3, R8, R24): when breakDrops lets the drop keep the stage (ALWAYS; SILK_TOUCH
-	 * with a Silk Touch tool), every drop that is a target's own item takes the stage and wax (the coin stack block drops
-	 * createdeco:copper_coinstack; glass and encased fluid pipes drop the fluid pipe). Otherwise drops stay plain.
+	 * Breaking a staged or waxed block (P3, R51): every drop that is a target's own item takes what [items] breakKeeps,
+	 * or silkTouchKeeps with a Silk Touch tool, lets it keep (glass and encased fluid pipes drop the fluid pipe).
 	 */
 	public static void keepStageInDrops(BlockState state, List<ItemStack> drops, boolean silkTouch) {
 		if (!OxidationProperties.isOxidizable(state)) return;
-		OxidationStage stage = state.getValue(OxidationProperties.STAGE);
-		boolean waxed = state.getValue(OxidationProperties.WAXED);
-		if (!OxidationRules.dropKeepsStage(OxidationConfig.breakDrops(), silkTouch, waxed, stage)) return;
+		StoredState kept = kept(silkTouch ? OxidationConfig.silkTouchKeeps() : OxidationConfig.breakKeeps(),
+				new StoredState(state.getValue(OxidationProperties.STAGE), state.getValue(OxidationProperties.WAXED)));
+		if (kept.isPlain()) return;
 		for (ItemStack drop : drops) {
-			if (!drop.isEmpty() && isTargetItem(drop)) write(drop, stage, waxed);
+			if (!drop.isEmpty() && isTargetItem(drop)) write(drop, kept.stage(), kept.waxed());
 		}
+	}
+
+	/** What the item of a broken block keeps of its state. */
+	public static StoredState kept(OxidationConfig.Keeps keeps, StoredState block) {
+		return switch (keeps) {
+			case NOTHING -> new StoredState(OxidationStage.UNAFFECTED, false);
+			case STAGE -> new StoredState(block.stage(), false);
+			case STAGE_AND_WAX -> block;
+		};
 	}
 
 	private static String id(ResourceLocation key) {

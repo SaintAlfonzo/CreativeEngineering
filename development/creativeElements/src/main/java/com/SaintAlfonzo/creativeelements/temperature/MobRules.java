@@ -636,6 +636,23 @@ public final class MobRules {
 		return (int) Math.max(0, Math.min(4, Math.floor(need / gearPoints + r)));
 	}
 
+	/**
+	 * The least pieces a villager wears (CA-22): its biome's cold or heat {@code want} past the acclimation cap, in whole
+	 * pieces, so a lower cap is made up by clothing.
+	 */
+	public static int villagerLeastPieces(double want, double cap, double gearPoints) {
+		if (gearPoints <= 0) return 0;
+		return (int) Math.max(0, Math.min(4, Math.ceil((Math.abs(want) - cap) / gearPoints)));
+	}
+
+	/**
+	 * Water soaks a villager, illager or trader (row temperature #141): on the cold side neither their acclimation nor
+	 * their warm clothes help, so freezing water hurts them.
+	 */
+	public static boolean soaked(Profile pr, boolean inWater, double reading, TempParams p) {
+		return inWater && pr.kind == Kind.VILLAGER && reading < TempScale.comfortableCenter(p);
+	}
+
 	/** The first {@code k} slots a villager dresses: boots, then chest and legs in a rolled order, then the head. */
 	public static java.util.List<String> villagerSlots(int k, double r) {
 		java.util.List<String> order = r < 0.5 ? java.util.List.of("feet", "chest", "legs", "head")

@@ -9,7 +9,7 @@ weathered, oxidized) in a grid, then shoots it; one block per shot, all the show
 Two sets per block, shot apart (owner, 2026-12-08):
   facing  every facing / axis value (other properties default); pipes and bars: a representative connection set
   props   the properties that change the look (door open and hinge, lamp lit and inverted, glass pipe alt, valve
-          axis and enabled, scaffolding bottom, catwalk bottom, coin layers, tank sizes), in the orientations that
+          axis and enabled, scaffolding bottom, catwalk bottom, tank sizes), in the orientations that
           matter only
 
 Placement (owner, 2026-12-08):
@@ -174,9 +174,8 @@ add("createdeco:copper_bars", bars())
 add("createdeco:copper_bars_overlay", bars())
 add("createdeco:copper_catwalk", [one()], [one(f"bottom={b}", name=f"bottom-{b}") for b in ("false", "true")])
 add("createdeco:copper_catwalk_stairs", facing4())
-# CQ-OXD-36: the copper coin stack is a target again (plan R28, mod-integration #157)
-add("createdeco:copper_coinstack_block", [one("layers=1")], [one(f"layers={n}", name=f"layers-{n}") for n in range(2, 9)],
-	kind="ground")
+# CQ-OXD-36: the copper coin stack no longer ages (plan R50, mod-integration #207); kept so the ids after it stay
+add("createdeco:copper_coinstack_block", [one("layers=1")], kind="ground", retired=True)
 add("createdeco:copper_hull", facing6())
 add("createdeco:copper_mesh_fence", bars())
 add("createdeco:copper_sheet_metal", [one()])
@@ -449,9 +448,6 @@ def gen(path):
 	# item frames (owner request): every target item at the four stages in fixed frames on a white wall, for the
 	# item textures; items along the wall (8 per shot), stages top to bottom (unaffected on top)
 	items = [b["id"] for b in BLOCKS if not b["retired"] and b["id"] not in ("create:glass_fluid_pipe", "create:encased_fluid_pipe")]
-	# the coin stack block's item is the coin stack (PLACER_ITEMS); the loose coin is an item-only target (R28)
-	items = ["createdeco:copper_coinstack" if i == "createdeco:copper_coinstack_block" else i for i in items]
-	items.append("createdeco:copper_coin")
 	rid = f"CQ-OXD-{10 + len(BLOCKS)}"
 	row = Row()
 	row.lines.append('do {"macro": "clean_shot"}')

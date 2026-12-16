@@ -120,6 +120,8 @@ public final class MetaStructure extends Structure {
 			DeferredRegister.create(Registry.STRUCTURE_PIECE_REGISTRY, CreativeWorldgen.NS);
 
 	public static final RegistryObject<StructureType<MetaStructure>> TYPE = STRUCTURE_TYPES.register("meta", () -> (StructureType<MetaStructure>) MetaStructure::codec);
+	/** Floating islands by biome ({@link SkyIslandStructure}). */
+	public static final RegistryObject<StructureType<SkyIslandStructure>> SKY_ISLAND_TYPE = STRUCTURE_TYPES.register("sky_island", () -> () -> SkyIslandStructure.CODEC);
 	public static final RegistryObject<StructurePieceType> INDEX_PIECE = PIECE_TYPES.register("meta_index", () -> Index::new);
 	public static final RegistryObject<StructurePieceType> FEATURE_PIECE = PIECE_TYPES.register("meta_feature", () -> MetaFeaturePiece::new);
 	public static final RegistryObject<StructurePieceType> PUNCH_PIECE = PIECE_TYPES.register("meta_punch", () -> MetaPunchPiece::new);

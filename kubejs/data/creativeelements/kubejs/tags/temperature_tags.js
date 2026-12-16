@@ -19,6 +19,7 @@ ServerEvents.tags('item', e => {
 		i.chainmail_helmet, i.chainmail_chestplate, i.chainmail_leggings, i.chainmail_boots,
 		i.golden_helmet, i.golden_chestplate, i.golden_leggings, i.golden_boots,
 		i.copper_helmet, i.copper_chestplate, i.copper_leggings, i.copper_boots,
+		i.rose_gold_helmet, i.rose_gold_chestplate, i.rose_gold_leggings, i.rose_gold_boots,
 		i.copper_diving_helmet, i.copper_diving_boots, i.copper_backtank, i.goggle_diving_helmet,
 		i.armor_steel_head, i.armor_steel_chest, i.armor_steel_legs, i.armor_steel_feet,
 		i.armor_faraday_head, i.armor_faraday_chest, i.armor_faraday_legs, i.armor_faraday_feet,

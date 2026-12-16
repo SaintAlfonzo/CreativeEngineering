@@ -64,6 +64,10 @@ public final class CompoundEffects {
 		// Toxin holds Slowness II, Weakness II and Nausea (ocean-foods #2); HeldEffectParts applies them.
 		add("creativecommon:toxin", Part.text("wither_damage"), Part.fixed("minecraft:slowness", 1),
 				Part.fixed("minecraft:weakness", 1), Part.effect("minecraft:nausea", false));
+		// Cat's Grace (mobs/tweaks #16): HeldEffectParts applies the four effects, CatsGrace the Invisibility.
+		add("creativecommon:cats_grace", Part.fixed("minecraft:speed", 1), Part.fixed("minecraft:jump_boost", 1),
+				Part.effect("alexsmobs:fleet_footed", false), Part.effect("botania:feather_feet", false),
+				Part.text("still_invisibility"));
 	}
 
 	private CompoundEffects() {}

@@ -7,6 +7,7 @@ import java.util.Locale;
 
 import com.SaintAlfonzo.creativeelements.temperature.ClothingRules.Family;
 import com.SaintAlfonzo.creativeelements.temperature.InsulationKinds.Kind;
+import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
 import com.SaintAlfonzo.creativeelements.temperature.TempScale.Unit;
 
 /**
@@ -33,10 +34,22 @@ public final class TempTooltips {
 		}
 	}
 
-	/** One line: a lang key under {@code tooltip.creativeelements.temp.} and its arguments. */
-	public record Line(String key, List<String> args) {
+	/**
+	 * One line: a lang key under {@code tooltip.creativeelements.temp.}, its arguments, and the level whose color each
+	 * argument takes ({@link TempColors}); null or missing = plain.
+	 */
+	public record Line(String key, List<String> args, List<Level> tones) {
 		static Line of(String key, String... args) {
-			return new Line(PREFIX + key, List.of(args));
+			return new Line(PREFIX + key, List.of(args), List.of());
+		}
+
+		Line tones(Level... tones) {
+			return new Line(key, args, java.util.Collections.unmodifiableList(java.util.Arrays.asList(tones)));
+		}
+
+		@org.jetbrains.annotations.Nullable
+		public Level tone(int arg) {
+			return arg < tones.size() ? tones.get(arg) : null;
 		}
 	}
 
@@ -67,21 +80,21 @@ public final class TempTooltips {
 	/** Lowers the body (exact: by {@code levels}, only while warmer than {@code floor}; NaN floor: always). */
 	static Line lowers(double levels, double floor, Style style, Unit unit, TempParams p) {
 		if (style == Style.SIMPLE) return Line.of("lowers");
-		if (Double.isNaN(floor)) return Line.of("flat", delta(-levels, unit, p));
-		return Line.of("while_warmer", delta(-levels, unit, p), at(floor, unit, p));
+		if (Double.isNaN(floor)) return Line.of("flat", delta(-levels, unit, p)).tones(Level.CHILLY);
+		return Line.of("while_warmer", delta(-levels, unit, p), at(floor, unit, p)).tones(Level.CHILLY, TempScale.levelOf(floor, p));
 	}
 
 	/** Raises the body (exact: by {@code levels}, only while colder than {@code cap}). */
 	static Line raises(double levels, double cap, Style style, Unit unit, TempParams p) {
 		if (style == Style.SIMPLE) return Line.of("raises");
-		if (Double.isNaN(cap)) return Line.of("flat", delta(levels, unit, p));
-		return Line.of("while_colder", delta(levels, unit, p), at(cap, unit, p));
+		if (Double.isNaN(cap)) return Line.of("flat", delta(levels, unit, p)).tones(Level.WARM);
+		return Line.of("while_colder", delta(levels, unit, p), at(cap, unit, p)).tones(Level.WARM, TempScale.levelOf(cap, p));
 	}
 
 	/** Pulls the body toward comfortable's middle by {@code levels}. */
 	static Line toward(double levels, Style style, Unit unit, TempParams p) {
 		if (style == Style.SIMPLE) return Line.of("comfortable");
-		return Line.of("toward", amount(levels, unit, p), at(TempScale.comfortableCenter(p), unit, p));
+		return Line.of("toward", amount(levels, unit, p), at(TempScale.comfortableCenter(p), unit, p)).tones(null, Level.COMFORTABLE);
 	}
 
 	/**
@@ -103,12 +116,14 @@ public final class TempTooltips {
 			case WARM_CHILLY -> out.add(raises(s * p.chillyClothesLevels, e[4], style, unit, p));
 			case WARM_COLD -> out.add(raises(s * p.coldClothesLevels, e[5], style, unit, p));
 			case SLIME -> out.add(style == Style.SIMPLE ? Line.of("raises")
-					: Line.of("range", delta(s * p.slimeLow, unit, p), delta(s * p.slimeHigh, unit, p), at(e[5], unit, p)));
+					: Line.of("range", delta(s * p.slimeLow, unit, p), delta(s * p.slimeHigh, unit, p), at(e[5], unit, p))
+							.tones(Level.WARM, Level.HOT, TempScale.levelOf(e[5], p)));
 			case NETHERITE -> out.add(toward(s * p.netheriteLevels, style, unit, p));
 			case EPIC -> out.add(toward(s * p.epicLevels, style, unit, p));
 			case WOODEN -> out.add(style == Style.SIMPLE ? Line.of("comfortable")
 					: Line.of("toward_outside", amount(s * p.woodenLevels, unit, p),
-							at(TempScale.comfortableCenter(p), unit, p), at(e[1], unit, p), at(e[4], unit, p)));
+							at(TempScale.comfortableCenter(p), unit, p), at(e[1], unit, p), at(e[4], unit, p))
+							.tones(null, Level.COMFORTABLE, TempScale.levelOf(e[1], p), TempScale.levelOf(e[4], p)));
 			case PRISMARINE -> out.add(style == Style.SIMPLE ? Line.of("water_simple")
 					: Line.of("water", TempScale.trim(Math.min(1, s * p.prismarineWater) * 100)));
 			case DRAGON -> out.add(Line.of("immune"));
@@ -117,7 +132,7 @@ public final class TempTooltips {
 		}
 		// Felsic per piece (CS-135): its share of the cold below chilly kept out, worded like the other families
 		if (felsic) out.add(style == Style.SIMPLE ? Line.of("felsic_simple")
-				: Line.of("felsic", TempScale.trim(Math.min(1, s) * 100), at(e[1], unit, p)));
+				: Line.of("felsic", TempScale.trim(Math.min(1, s) * 100), at(e[1], unit, p)).tones(null, TempScale.levelOf(e[1], p)));
 		return out;
 	}
 
@@ -144,7 +159,8 @@ public final class TempTooltips {
 		if (cold) out.add(lowers(p.foodCold / lv, p.edges[2], style, unit, p));
 		// Spicy (row temperature #71, CS-118): a short spell, then Heat Immunity running longer
 		if (spicy) out.add(style == Style.SIMPLE ? Line.of("spicy_simple")
-				: Line.of("spicy", duration(p.spicyTicks), delta(p.foodSpicy / lv, unit, p), duration(p.heatImmunityTicks)));
+				: Line.of("spicy", duration(p.spicyTicks), delta(p.foodSpicy / lv, unit, p), duration(p.heatImmunityTicks))
+						.tones(null, Level.HOT));
 		return out;
 	}
 

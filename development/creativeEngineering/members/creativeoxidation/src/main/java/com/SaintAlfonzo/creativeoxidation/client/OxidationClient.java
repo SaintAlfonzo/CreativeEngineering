@@ -46,6 +46,7 @@ public final class OxidationClient {
 		OxidizedPartialModels.init();
 		modBus.addListener(EventPriority.LOWEST, OxidationClient::onBakingCompleted);
 		modBus.addListener(OxidationClient::onTextureStitch);
+		net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(OxidationTooltip::onTooltip);
 	}
 
 	/** The staged copies are named by no model, so they are added to the block atlas here (1.19.2 has no atlas sources). */
@@ -57,11 +58,8 @@ public final class OxidationClient {
 	private static void onBakingCompleted(ModelEvent.BakingCompleted event) {
 		QuadRemapper.clearCaches();
 		OxidizedModel.STAGE_MODELS.clear();
-		// block ids plus the item ids of their items, the placer items (createdeco:copper_coinstack_block drops
-		// createdeco:copper_coinstack, whose block's asItem() is not that item) and the item-only targets
+		// block ids plus the item ids of their items
 		Set<String> ids = new HashSet<>(OxidationTargets.BLOCK_IDS);
-		ids.addAll(OxidationTargets.PLACER_ITEMS.keySet());
-		ids.addAll(OxidationTargets.ITEM_TARGETS);
 		for (String blockId : OxidationTargets.BLOCK_IDS) {
 			ResourceLocation id = ResourceLocation.tryParse(blockId);
 			if (id == null || !Registry.BLOCK.containsKey(id)) continue;

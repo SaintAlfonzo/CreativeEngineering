@@ -51,6 +51,7 @@ public final class WorldgenConfig {
 	public static boolean templateBlockSwapsEnabled() { return get(() -> wg().systems.templateBlockSwaps.get(), true); }
 	public static boolean spawnBoxesEnabled() { return get(() -> wg().systems.spawnBoxes.get(), true); }
 	public static java.util.List<? extends String> removeSpawners() { return get(() -> wg().systems.removeSpawners.get(), java.util.List.of("minecraft:pillager")); }
+	public static java.util.List<? extends String> removeSpawnersIn() { return get(() -> wg().systems.removeSpawnersIn.get(), java.util.List.of("philipsruins")); }
 	public static boolean oceanGeodesEnabled() { return get(() -> wg().systems.oceanGeodes.get(), true); }
 	public static boolean placementPriorityEnabled() { return get(() -> wg().systems.placementPriority.get(), true); }
 	public static boolean mulberrySaplingEnabled() { return get(() -> wg().systems.mulberrySapling.get(), true); }

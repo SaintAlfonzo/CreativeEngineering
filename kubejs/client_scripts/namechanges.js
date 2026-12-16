@@ -49,6 +49,8 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.crushed_block_silver, 'Crushed Raw Silver Pile')
 	e.renameItem(global.item.crushed_block_uranium, 'Crushed Raw Uranium Pile')
 
+	e.add('create_dd', 'block.create_dd.item_stockpile', 'Item Silo')
+
 	e.renameItem(global.item.zinc_coin, 'Decorative Zinc Coin')
 	e.renameItem(global.item.zinc_coinstack, 'Decorative Zinc Coinstack')
 	e.renameItem(global.item.copper_coin, 'Decorative Copper Coin')
@@ -65,6 +67,28 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.cast_iron_coinstack, 'Decorative Cast Iron Coinstack')
 	e.renameItem(global.item.mca_blueprint, 'Village Blueprint')
 	e.renameItem('create_questing:blueprint', 'Quest Blueprint')
+	// Dustrial Decor's rusty iron and sheet metal never age, so they are "Old": Rusted is the last stage of iron that
+	// does (Immersive Weathering, aged by Creative Oxidation; TODO mod-integration #106). Ids stay
+	e.renameItem(global.item.rusty_iron_block, 'Old Iron Block')
+	e.renameItem(global.item.rusty_iron_door, 'Old Iron Door')
+	e.renameItem(global.item.rusty_iron_trapdoor, 'Old Iron Trapdoor')
+	e.renameItem(global.item.rusty_sheet_metal_door, 'Old Sheet Metal Door')
+	e.renameItem(global.item.rusty_sheet_metal_trapdoor, 'Old Sheet Metal Trapdoor')
+	e.renameItem(global.item.rusty_sheet_metal_treading, 'Old Sheet Metal Treading')
+	e.renameItem(global.item.rusty_sheet_metal_treading_slab, 'Old Sheet Metal Treading Slab')
+	e.renameItem(global.item.rusty_sheet_metal_treading_stairs, 'Old Sheet Metal Treading Stairs')
+	e.renameItem(global.item.rusty_sheet_metal_treading_vertical_slab, 'Old Sheet Metal Treading Vertical Slab')
+	e.renameItem(global.item.rusty_sheet_metal_walling, 'Old Sheet Metal Walling')
+	e.renameItem(global.item.rusty_sheet_metal_siding, 'Old Sheet Metal Siding')
+	e.renameItem(global.item.rusty_sheet_metal_paneling, 'Old Sheet Metal Paneling')
+	e.renameItem(global.item.rusty_sheet_metal_plating, 'Old Sheet Metal Plating')
+	e.renameItem(global.item.rusty_sheet_metal_plating_slab, 'Old Sheet Metal Plating Slab')
+	e.renameItem(global.item.rusty_sheet_metal_plating_stairs, 'Old Sheet Metal Plating Stairs')
+	e.renameItem(global.item.rusty_sheet_metal_plating_vertical_slab, 'Old Sheet Metal Plating Vertical Slab')
+	e.renameItem(global.item.short_rusty_iron_door, 'Short Old Iron Door')
+	e.renameItem(global.item.tall_rusty_iron_door, 'Tall Old Iron Door')
+	e.renameItem(global.item.short_rusty_sheet_metal_door, 'Short Old Sheet Metal Door')
+	e.renameItem(global.item.tall_rusty_sheet_metal_door, 'Tall Old Sheet Metal Door')
 	e.renameItem(global.item.modular_accumulator, 'Modular Accumulator')
 	e.renameItem(global.item.crt_tube, 'Cathode-Ray Tube')
 

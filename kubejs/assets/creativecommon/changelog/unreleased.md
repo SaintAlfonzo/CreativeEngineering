@@ -28,7 +28,8 @@
 
 ## Copper and Iron Aging <!-- icon: create:fluid_pipe -->
 
-- **Changed:** Design n' Decor Copper Boilers, Copper Bolts, Copper Catwalks and Copper Floodlights age and take wax [stayed plain]; Decorative Copper Coins age as items and Decorative Copper Coinstacks as blocks.
+- **Changed:** Design n' Decor Copper Boilers, Copper Bolts, Copper Catwalks and Copper Floodlights age and take wax [stayed plain].
+- **Changed:** Breaking an aged copper block keeps its stage and takes its wax; Silk Touch keeps both [every break kept both]. Pick block gives the aged block [plain]. JEI lists no waxed stages [all]. Hits with unwaxed exposed, weathered and oxidized copper tools poison 10 %, 20 % and 30 % of the time for 2, 3 and 4 s, and waxed gear never poisons its holder. Copper that ages reads "Oxidizes", iron that ages "Rusts". Exposed, weathered and rusted iron doors and trapdoors craft into Dustrial Decor's, which read "Old" with the other rusty iron and sheet metal blocks ["Rusty"]. Quark's Rusty Iron Plates are removed. Aged pipes are dark inside [green].
 - **Changed:** Aged Create Deco copper lamps and the Design n' Decor Copper Light give 12, 8 and 4 fifteenths of their light when exposed, weathered and oxidized; waxed lamps keep their stage's light [full light at every stage].
 - **Changed:** Create's copper machines, pipes, ladder, bars, door, backtank, steam whistle, shingles and tiles use Create 6 art and models; Create Deco copper blocks use Create Deco 2.1.3 art; Design n' Decor copper blocks use Design n' Decor 2.2b art and models.
 - **Changed:** The copper ingot, Create's Copper Nugget and Crushed Raw Copper use Create 6 art.
@@ -120,6 +121,10 @@
   - Arrows on an open backpack step through the carried backpacks.
   - Fixed: worn elytra came off on rejoin, the eye button did not hide Customizable Elytra, and corpses returned curios to the wrong slots.
   - Simple Hats hats go to the corpse on death [kept].
+
+## Pets <!-- icon: domesticationinnovation:wayward_lantern -->
+
+- **New:** Pet Beds bring back every pet whole the morning after its death [cats lost their data]; bedless and lost pets return at a Wayward Lantern, placed, worn or held. Large Pet Beds and the Hay Bed do the same for horses. Pet Beds replace Cat Beds and Cat Collars. Pet news shows above the hotbar, and hovering a pet's name in chat shows its stats. Tamed cats nap half the time, bring gifts by biome and shed Cat Whiskers, which brew Cat's Grace.
 
 ## Test Fixes <!-- icon: minecraft:iron_boots -->
 

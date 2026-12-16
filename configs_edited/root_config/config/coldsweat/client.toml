@@ -8,3 +8,7 @@
 	"Show Body Temperature Icon" = false
 	"Show Body Temperature Readout" = false
 	"Show World Temperature Gauge" = false
+
+# No config button on the Options screen (interface #36); the pause menu has one button for every mod's config.
+[Misc]
+	"Enable In-Game Config" = false

@@ -73,6 +73,7 @@ public final class SnowFrost {
 	@Nullable
 	public static Boolean canFreeze(LivingEntity e) {
 		if (iceResistant(e)) return Boolean.FALSE; // Cold Sweat's Ice Resistance stops all freezing (temperature #38)
+		if (com.SaintAlfonzo.creativeelements.temperature.FrozenMobs.immune(e)) return Boolean.FALSE; // row temperature #140
 		if (!(e instanceof Player player) || !on() || player.isSpectator()) return null;
 		if (player.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) return null;
 		int pieces = 0;

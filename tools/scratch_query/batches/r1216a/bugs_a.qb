@@ -1,0 +1,133 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216a: the bug rows of plan A (plan_creative_atmosphere.md section 17, group 1). Group A superflat
+# (plains, MID_WINTER while a row needs cold); the blizzard row is group B, default snow settings.
+
+@@section 1
+@@title r1216a temperature bug rows (temperature #140, #141, #153)
+@@family server/entities/mobs
+@@feature cold_sweat
+@@date 2026-12-16
+@@jars creativeelements
+@@sources feature_writeup/plan_creative_atmosphere.md
+@@code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/FrozenMobs.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/MobRules.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/MobTemperature.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmSnowfall.java
+@@table
+
+## SQ-CSW-246 | Frozen mobs: no Frost effect, no freezing in powder snow, ice does not slide under them
+@group A
+@commands a stray and a husk each get the Frost effect, stand in powder snow 10 s, and are pushed along packed ice and along stone at the same speed
+@pass the stray has no Frost effect and TicksFrozen 0, the husk has both; on ice the husk slides past 3.5 blocks, the stray stays within 3.5
+@absent frostbittenbackport:freezing (own effect, newer than the effect dump)
+@fails temperature/FrozenMobs (onEffect, immune, friction), mixin/FrozenMobGripMixin not applied, MakeStuckInBlockMixin
+pace 1
+> forceload add 47200 28000 47240 28040
+> difficulty normal
+> gamerule doMobSpawning false
+> season set MID_WINTER
+> time set 18000
+sleep 4
+> pbot spawn fzb 47220 -60 28036 minecraft:overworld creative
+> fill 47200 -60 28000 47204 -59 28001 minecraft:powder_snow
+> summon minecraft:stray 47201.5 -60 28000.5 {Tags:["fzs"],PersistenceRequired:1b,NoAI:1b}
+> summon minecraft:husk 47203.5 -60 28000.5 {Tags:["fzh"],PersistenceRequired:1b,NoAI:1b}
+> effect give @e[tag=fzs] frostbittenbackport:freezing 60
+> effect give @e[tag=fzh] frostbittenbackport:freezing 60
+sleep 10
+> say FZ stray
+> data get entity @e[tag=fzs,limit=1] TicksFrozen
+> execute if entity @e[tag=fzs,nbt={ActiveEffects:[{"forge:id":"frostbittenbackport:freezing"}]}] run say FZ stray_has_frost
+> say FZ husk
+> data get entity @e[tag=fzh,limit=1] TicksFrozen
+> execute if entity @e[tag=fzh,nbt={ActiveEffects:[{"forge:id":"frostbittenbackport:freezing"}]}] run say FZ husk_has_frost
+> kill @e[tag=fzs]
+> kill @e[tag=fzh]
+> fill 47200 -60 28000 47204 -59 28001 minecraft:air
+> fill 47200 -61 28010 47220 -61 28024 minecraft:packed_ice
+> summon minecraft:stray 47202.5 -60 28012.5 {Tags:["fzs"],PersistenceRequired:1b,Motion:[0.6d,0.0d,0.0d]}
+> summon minecraft:husk 47202.5 -60 28020.5 {Tags:["fzh"],PersistenceRequired:1b,Motion:[0.6d,0.0d,0.0d]}
+sleep 2
+> execute if entity @e[tag=fzs,x=47202.5,y=-60,z=28012.5,distance=..3.5] run say FZ stray_grips
+> execute unless entity @e[tag=fzh,x=47202.5,y=-60,z=28020.5,distance=..3.5] run say FZ husk_slides
+> data get entity @e[tag=fzs,limit=1] Pos
+> data get entity @e[tag=fzh,limit=1] Pos
+expect FZ husk_has_frost
+expect FZ stray_grips
+expect FZ husk_slides
+reject FZ stray_has_frost
+look TicksFrozen is 0 for the stray and above 0 for the husk
+> kill @e[tag=fzs]
+> kill @e[tag=fzh]
+> fill 47200 -61 28010 47220 -61 28024 minecraft:grass_block
+> pbot remove fzb
+> forceload remove 47200 28000 47240 28040
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CSW-247 | Villagers: acclimation stops at 45, an old save's 60 is cut to 45, cold water chills a dressed villager
+@group A
+@commands three villagers in mid winter at night: one new, one saved with 60 acclimation, one new in water 2 deep for 90 s
+@pass `creativeelements:acclimation_max` 45 or less on all (plains villagers need no clothes, so none are worn); the one in water loses health or has TicksFrozen or a cold effect, the dry ones do not
+@fails temperature/MobRules (villagerAcclimation, soaked, villagerLeastPieces), MobTemperature.update
+pace 1
+> forceload add 47600 28000 47640 28040
+> gamerule doMobSpawning false
+> season set MID_WINTER
+> time set 14000
+sleep 4
+> pbot spawn vtb 47620 -60 28036 minecraft:overworld creative
+> fill 47600 -60 28000 47604 -57 28004 minecraft:glass hollow
+> fill 47601 -57 28001 47603 -57 28003 minecraft:air
+> fill 47610 -60 28000 47614 -57 28004 minecraft:glass hollow
+> fill 47611 -57 28001 47613 -57 28003 minecraft:air
+> fill 47620 -60 28000 47624 -57 28004 minecraft:glass hollow
+> fill 47621 -57 28001 47623 -57 28003 minecraft:air
+> fill 47621 -59 28001 47623 -58 28003 minecraft:water
+> summon mca:male_villager 47602.5 -59 28002.5 {Tags:["vtn"],PersistenceRequired:1b}
+> summon mca:male_villager 47612.5 -59 28002.5 {Tags:["vto"],PersistenceRequired:1b,ForgeData:{"creativeelements:mob_temp_init":1b,"creativeelements:acclimation_max":60.0d,"creativeelements:acclimation":-60.0d}}
+> summon mca:male_villager 47622.5 -59 28002.5 {Tags:["vtw"],PersistenceRequired:1b}
+sleep 30
+> elementstemp 47622 -59 28002
+sleep 60
+> say VT new
+> data get entity @e[tag=vtn,limit=1]
+> say VT old
+> data get entity @e[tag=vto,limit=1]
+> say VT water
+> data get entity @e[tag=vtw,limit=1]
+> say VT end
+look acclimation_max 45.0 at most on all three; the one in water at least one cold stage worse than the dry new one
+> kill @e[tag=vtn]
+> kill @e[tag=vto]
+> kill @e[tag=vtw]
+> fill 47600 -60 28000 47624 -57 28004 minecraft:air
+> pbot remove vtb
+> forceload remove 47600 28000 47640 28040
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SRM-46 | Falling snow piles at the default blizzard settings: seen in a taiga winter thunderstorm, stop when the snow is at storm height
+@group B
+@commands Mid Winter taiga with default snow settings (blizzardFrequency 3500, strength 2): thunder with a bot standing in the open; falling `snowrealmagic:snow` counted every 2 s for 5 minutes, then snow layers read
+@pass one or more falling piles in the 5 minutes; the count and the layers are the reading for the row
+@absent snowrealmagic:blizzardFrequency snowrealmagic:snow (Snow! Real Magic gamerule and entity ids)
+@fails compat/SrmSnowfall.blizzard, temperature/Precipitation.blizzard
+pace 0.5
+> gamerule snowrealmagic:blizzardFrequency
+expect blizzardFrequency is currently set to: 3500
+> gamerule doMobSpawning false
+> season set MID_WINTER
+> pbot spawn s46 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:taiga
+waitlog nearest minecraft:taiga is at 300
+capture TG nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp s46 {TG1} 150 {TG3}
+sleep 30
+> weather thunder 100000
+sleep 5
+repeat 150
+> execute as @e[type=snowrealmagic:snow,x={TG1-48},y=40,z={TG3-48},dx=96,dy=240,dz=96] run say SRM46 pile
+sleep 2
+end
+> cdevtest rain {TG1} 140 {TG3}
+expect SRM46 pile
+> weather clear
+> pbot remove s46
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

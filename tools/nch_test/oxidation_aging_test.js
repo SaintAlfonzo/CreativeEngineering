@@ -20,9 +20,9 @@
 	check('b: 33 copper splashing recipes', ids.filter(function (id) { return /^creativeoxidation:createsplashing\/[a-z_]+$/.test(id) }).length === 33)
 	check('b: Copper Splashing names kept', !!byId['creativeoxidation:createsplashing/copper_block_exposed']
 		&& !!byId['creativeoxidation:createsplashing/cut_copper_vertical_slab_oxidized'])
-	// c: 37 staged items x 3 steps x (spout + fan) (33 + the 4 Design n' Decor blocks of R27)
-	check('c: 111 staged spout recipes', count('creativeoxidation:createfilling/staged/') === 111, count('creativeoxidation:createfilling/staged/'))
-	check('c: 111 staged splashing recipes', count('creativeoxidation:createsplashing/staged/') === 111, count('creativeoxidation:createsplashing/staged/'))
+	// c: 35 staged items x 3 steps x (spout + fan) (R50: no coins)
+	check('c: 105 staged spout recipes', count('creativeoxidation:createfilling/staged/') === 105, count('creativeoxidation:createfilling/staged/'))
+	check('c: 105 staged splashing recipes', count('creativeoxidation:createsplashing/staged/') === 105, count('creativeoxidation:createsplashing/staged/'))
 	// d: 11 iron chains x 3 steps x 2
 	check('d: 33 iron spout recipes', count('creativeoxidation:createfilling/iron/') === 33, count('creativeoxidation:createfilling/iron/'))
 	check('d: 33 iron splashing recipes', count('creativeoxidation:createsplashing/iron/') === 33, count('creativeoxidation:createsplashing/iron/'))
@@ -38,10 +38,10 @@
 		check('stage NBT result', fj.results.length === 1 && fj.results[0].item === 'create:fluid_pipe'
 			&& fj.results[0].nbt === '{CreativeOxidationStage:"exposed"}', JSON.stringify(fj.results))
 	}
-	var s = byId['creativeoxidation:createsplashing/staged/createdeco/copper_coinstack_oxidized']
+	var s = byId['creativeoxidation:createsplashing/staged/createdeco/copper_support_oxidized']
 	var sj = s && s.json
-	check('staged splashing: weathered -> oxidized coin stack', sj && sj.type === 'create:splashing'
-		&& sj.ingredients[0].stage === 'weathered' && sj.ingredients[0].item === 'createdeco:copper_coinstack'
+	check('staged splashing: weathered -> oxidized copper support', sj && sj.type === 'create:splashing'
+		&& sj.ingredients[0].stage === 'weathered' && sj.ingredients[0].item === 'createdeco:copper_support'
 		&& sj.results[0].nbt === '{CreativeOxidationStage:"oxidized"}', JSON.stringify(sj))
 	var p = byId['creativeoxidation:createfilling/iron/iron_door_exposed']
 	check('iron door spout stays on kubejs-create', p && p.kind === 'create.filling' && p.out === 'immersive_weathering:exposed_iron_door'

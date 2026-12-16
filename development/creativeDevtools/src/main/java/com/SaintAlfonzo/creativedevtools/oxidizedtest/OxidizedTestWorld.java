@@ -18,9 +18,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -39,9 +42,12 @@ import java.util.List;
  * world of preset {@code creativedevtools:oxidized_test} it lays out one line per Creative Oxidation target block
  * ({@code OxidationTargets.ORDERED_BLOCK_IDS}, read reflectively so the jar needs no Creative Oxidation at compile time).
  * Along each line (+X) come seven sets: plain, exposed, weathered, oxidized, then waxed exposed, weathered, oxidized;
- * each set holds every other property state of the block (facings, connections, waterlogged ...), 16 to a row, one
- * block of air between states. Placed without neighbor or shape updates, random ticks off, so nothing ages or
- * reconnects. Report with the box and count of every line and set: {@link #REPORT}.
+ * each set holds every other property state of the block (facings, connections ...), 16 to a row, one block of air
+ * between states. Waterlogged states are left out (generators-and-tests #77) and a door stands as its lower and upper
+ * half (#76). After the copper come the iron blocks that rust (#79, {@link #IRON}): Immersive Weathering has one block
+ * per stage, so the sets of such a line are seven blocks, rusted in the place of oxidized. Placed without neighbor or
+ * shape updates, random ticks off, so nothing ages or reconnects. Report with the box and count of every line and set:
+ * {@link #REPORT}.
  */
 public final class OxidizedTestWorld {
 	private static final Logger LOG = LogManager.getLogger("creativedevtools/oxidizedtest");
@@ -64,6 +70,21 @@ public final class OxidizedTestWorld {
 			{"waxed_exposed", "exposed", "true"},
 			{"waxed_weathered", "weathered", "true"},
 			{"waxed_oxidized", "oxidized", "true"},
+	};
+	private static final String IW = "immersive_weathering:";
+	/** {plain block, the name its stages carry}: the iron chains of kubejs creativeoxidation/aging.js, in its order. */
+	static final String[][] IRON = {
+			{IW + "cut_iron", "cut_iron"},
+			{IW + "plate_iron", "plate_iron"},
+			{"minecraft:iron_bars", "iron_bars"},
+			{"minecraft:iron_door", "iron_door"},
+			{"minecraft:iron_trapdoor", "iron_trapdoor"},
+			{IW + "cut_iron_slab", "cut_iron_slab"},
+			{IW + "cut_iron_stairs", "cut_iron_stairs"},
+			{IW + "cut_iron_vertical_slab", "cut_iron_vertical_slab"},
+			{IW + "plate_iron_slab", "plate_iron_slab"},
+			{IW + "plate_iron_stairs", "plate_iron_stairs"},
+			{IW + "plate_iron_vertical_slab", "plate_iron_vertical_slab"},
 	};
 	static final int X0 = 4, Z0 = 4;
 	static final int COLS = 16;          // states per row in a set
@@ -157,8 +178,40 @@ public final class OxidizedTestWorld {
 		List<BlockState> out = new ArrayList<>();
 		if (sp == null || wp == null) return out;
 		for (BlockState s : block.getStateDefinition().getPossibleStates())
-			if (name(s, sp).equals(stage) && name(s, wp).equals(waxed)) out.add(s);
+			if (shown(s) && name(s, sp).equals(stage) && name(s, wp).equals(waxed)) out.add(s);
 		return out;
+	}
+
+	/** Every shown state of one block of an iron line. */
+	static List<BlockState> statesOf(Block block) {
+		List<BlockState> out = new ArrayList<>();
+		for (BlockState s : block.getStateDefinition().getPossibleStates()) if (shown(s)) out.add(s);
+		return out;
+	}
+
+	/** No waterlogged states, and of a door only the lower half: {@link #place} puts the upper one on it. */
+	private static boolean shown(BlockState s) {
+		if (s.hasProperty(BlockStateProperties.WATERLOGGED) && s.getValue(BlockStateProperties.WATERLOGGED)) return false;
+		return !isDoor(s) || s.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER;
+	}
+
+	private static boolean isDoor(BlockState s) {
+		return s.getBlock() instanceof DoorBlock;
+	}
+
+	/** Places one state, a door with its upper half; returns the number of blocks placed. */
+	private static int place(ServerLevel level, BlockPos pos, BlockState state) {
+		level.setBlock(pos, state, UPDATE);
+		if (!isDoor(state)) return 1;
+		level.setBlock(pos.above(), state.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), UPDATE);
+		return 2;
+	}
+
+	/** The seven blocks of an iron line in {@link #SETS} order. */
+	static String[] ironIds(String[] chain) {
+		String n = chain[1];
+		return new String[] {chain[0], IW + "exposed_" + n, IW + "weathered_" + n, IW + "rusted_" + n,
+				IW + "waxed_exposed_" + n, IW + "waxed_weathered_" + n, IW + "waxed_rusted_" + n};
 	}
 
 	private static <T extends Comparable<T>> String name(BlockState s, Property<T> p) {
@@ -173,7 +226,8 @@ public final class OxidizedTestWorld {
 		for (int s = 0; s < SETS.length; s++) {
 			sets.add(SETS[s][0]);
 			int sx = setX(s);
-			sign(level, new BlockPos(sx, y, Z0 - 2), List.of(SETS[s][0].replace('_', ' ')));
+			String head = SETS[s][0].replace('_', ' ');
+			sign(level, new BlockPos(sx, y, Z0 - 2), head.endsWith("oxidized") ? List.of(head, "iron: rusted") : List.of(head));
 		}
 		root.add("sets", sets);
 		JsonArray lines = new JsonArray();
@@ -186,47 +240,67 @@ public final class OxidizedTestWorld {
 				continue;
 			}
 			List<List<BlockState>> perSet = new ArrayList<>();
-			int rows = 1;
-			for (String[] set : SETS) {
-				List<BlockState> st = statesOf(block, set[1], set[2]);
-				perSet.add(st);
-				rows = Math.max(rows, (st.size() + COLS - 1) / COLS);
-			}
+			for (String[] set : SETS) perSet.add(statesOf(block, set[1], set[2]));
 			if (perSet.get(0).isEmpty()) {
 				skipped.add(id + ": no Creative Oxidation properties");
 				continue;
 			}
-			int depth = (rows - 1) * STEP + 1;
-			JsonObject line = new JsonObject();
-			line.addProperty("id", id);
-			line.addProperty("x1", setX(0));
-			line.addProperty("x2", setX(SETS.length - 1) + SET_WIDTH - 1);
-			line.addProperty("z1", z);
-			line.addProperty("z2", z + depth - 1);
-			JsonObject counts = new JsonObject();
-			int lineTotal = 0;
-			for (int s = 0; s < SETS.length; s++) {
-				List<BlockState> st = perSet.get(s);
-				for (int k = 0; k < st.size(); k++) {
-					BlockPos pos = new BlockPos(setX(s) + (k % COLS) * STEP, y, z + (k / COLS) * STEP);
-					level.setBlock(pos, st.get(k), UPDATE);
+			z = line(level, y, z, id, null, perSet, lines, totals);
+		}
+		for (String[] chain : IRON) {
+			String[] blocks = ironIds(chain);
+			List<List<BlockState>> perSet = new ArrayList<>();
+			for (String id : blocks) {
+				Block block = Registry.BLOCK.getOptional(new ResourceLocation(id)).orElse(null);
+				if (block == null || block == Blocks.AIR) {
+					skipped.add(id + ": not registered");
+					break;
 				}
-				counts.addProperty(SETS[s][0], st.size());
-				lineTotal += st.size();
+				perSet.add(statesOf(block));
 			}
-			sign(level, new BlockPos(X0 - 2, y, z), label(id));
-			line.add("per_set", counts);
-			line.addProperty("total", lineTotal);
-			lines.add(line);
-			totals[0]++;
-			totals[1] += lineTotal;
-			z += depth + LINE_GAP;
+			if (perSet.size() == SETS.length) z = line(level, y, z, chain[0], blocks, perSet, lines, totals);
 		}
 		root.addProperty("set_width", SET_WIDTH);
 		root.addProperty("set_x", "x1 + set index * " + (SET_WIDTH + SET_GAP));
 		root.add("lines", lines);
 		root.add("skipped", skipped);
 		return new GsonBuilder().setPrettyPrinting().create().toJson(root) + "\n";
+	}
+
+	/** Places one line and reports it; {@code blocks}: the block of each set, null when all are {@code id}. Returns the next z. */
+	private static int line(ServerLevel level, int y, int z, String id, String[] blocks, List<List<BlockState>> perSet,
+			JsonArray lines, int[] totals) {
+		int rows = 1;
+		for (List<BlockState> st : perSet) rows = Math.max(rows, (st.size() + COLS - 1) / COLS);
+		int depth = (rows - 1) * STEP + 1;
+		JsonObject line = new JsonObject();
+		line.addProperty("id", id);
+		if (blocks != null) {
+			JsonArray ids = new JsonArray();
+			for (String b : blocks) ids.add(b);
+			line.add("set_ids", ids);
+		}
+		line.addProperty("x1", setX(0));
+		line.addProperty("x2", setX(SETS.length - 1) + SET_WIDTH - 1);
+		line.addProperty("z1", z);
+		line.addProperty("z2", z + depth - 1);
+		JsonObject counts = new JsonObject();
+		int lineTotal = 0;
+		for (int s = 0; s < SETS.length; s++) {
+			List<BlockState> st = perSet.get(s);
+			int placed = 0;
+			for (int k = 0; k < st.size(); k++)
+				placed += place(level, new BlockPos(setX(s) + (k % COLS) * STEP, y, z + (k / COLS) * STEP), st.get(k));
+			counts.addProperty(SETS[s][0], placed);
+			lineTotal += placed;
+		}
+		sign(level, new BlockPos(X0 - 2, y, z), label(id));
+		line.add("per_set", counts);
+		line.addProperty("total", lineTotal);
+		lines.add(line);
+		totals[0]++;
+		totals[1] += lineTotal;
+		return z + depth + LINE_GAP;
 	}
 
 	static int setX(int s) {

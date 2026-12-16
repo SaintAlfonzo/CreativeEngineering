@@ -773,9 +773,15 @@ public final class CEQConfig {
 		public final ForgeConfigSpec.IntValue maxSeconds;
 		public final ForgeConfigSpec.IntValue effectPoisonSeconds;
 
+		public final ForgeConfigSpec.BooleanValue hits;
+		/** By stage: exposed, weathered, oxidized. */
+		public final ForgeConfigSpec.DoubleValue[] hitChance = new ForgeConfigSpec.DoubleValue[3];
+		public final ForgeConfigSpec.IntValue[] hitSeconds = new ForgeConfigSpec.IntValue[3];
+		public final ForgeConfigSpec.BooleanValue tooltip;
+
 		private CopperPoisoning(ForgeConfigSpec.Builder b) {
 			b.comment(
-					"Fully oxidized Everything Copper gear (armor worn, or any piece in the hotbar or",
+					"Fully oxidized, unwaxed Everything Copper gear (armor worn, or any piece in the hotbar or",
 					"offhand) poisons its holder now and then, and the Copper Poisoning effect (copper",
 					"nuggets) gives Poison instead of dealing damage itself."
 			).push("copper_poisoning");
@@ -800,6 +806,18 @@ public final class CEQConfig {
 					"gives level II, so twice this)."
 			).defineInRange("effectPoisonSeconds", 4, 1, 600);
 
+			hits = b.comment("Melee hits with exposed, weathered or oxidized copper tools can poison. Waxed and clean tools never do.")
+					.define("hits", true);
+			String[] stages = {"exposed", "weathered", "oxidized"};
+			double[] chances = {0.10, 0.20, 0.30};
+			for (int i = 0; i < 3; i++) {
+				hitChance[i] = b.comment("Chance per hit with a tool at this stage.")
+						.defineInRange(stages[i] + "HitChance", chances[i], 0.0, 1.0);
+				hitSeconds[i] = b.comment("Poison I seconds from that hit.")
+						.defineInRange(stages[i] + "HitSeconds", 2 + i, 1, 600);
+			}
+			tooltip = b.comment("Warning line on copper gear that can poison (client side).")
+					.define("tooltip", true);
 			b.pop(); // copper_poisoning
 		}
 	}

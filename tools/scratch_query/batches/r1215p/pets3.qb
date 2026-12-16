@@ -78,7 +78,8 @@ waitlog pet line LANTERN_BACK for plb: lb 30
 waitlog creativecompat:pet_deaths.?: 1 10
 expect HasPetBed: 0b
 sleep 20
-> execute if entity @e[name=lb,x=31200,y=-60,z=28000,distance=..7]
+# it follows its owner: the follow goal starts past 10 blocks
+> execute if entity @e[name=lb,x=31200,y=-60,z=28000,distance=..14]
 waitlog Test passed, count: 1 10
 
 ## SQ-PET-22 | no return at night, under a roof, beside a monster or within 15 s of a fight
@@ -246,12 +247,12 @@ sleep 1
 sleep 2
 > save-all flush
 sleep 4
-shell rm -rf ../crash && cp -r r1215p ../crash
+shell W=$(sed -n 's/^level-name=//p' server.properties) && rm -rf ../crash && cp -r "$W" ../crash
 > time add 24000
 waitlog pet line LANTERN_BACK for plg: lg 30
 sleep 1
-shell cp r1215p/data/creativecompat_pets.dat ../crash/data/
-edit rm -rf r1215p && mv ../crash r1215p
+shell W=$(sed -n 's/^level-name=//p' server.properties) && cp "$W/data/creativecompat_pets.dat" ../crash/data/
+edit W=$(sed -n 's/^level-name=//p' server.properties) && [ -d "../crash/data" ] && rm -rf "$W" && mv ../crash "$W"
 restart
 > forceload add 33170 27970 33230 28030
 sleep 4

@@ -1,5 +1,14 @@
 {
   "key.creativeengineering.stepstool": "Step Up (Stepstool)",
+  "item.creativeequipment.rose_gold_sword": "Rose Gold Sword",
+  "item.creativeequipment.rose_gold_pickaxe": "Rose Gold Pickaxe",
+  "item.creativeequipment.rose_gold_axe": "Rose Gold Axe",
+  "item.creativeequipment.rose_gold_shovel": "Rose Gold Shovel",
+  "item.creativeequipment.rose_gold_hoe": "Rose Gold Hoe",
+  "item.creativeequipment.rose_gold_helmet": "Rose Gold Helmet",
+  "item.creativeequipment.rose_gold_chestplate": "Rose Gold Chestplate",
+  "item.creativeequipment.rose_gold_leggings": "Rose Gold Leggings",
+  "item.creativeequipment.rose_gold_boots": "Rose Gold Boots",
   "item.creativeequipment.copper_shield": "Copper Shield",
   "item.creativeequipment.gold_shield": "Gold Shield",
   "item.creativeequipment.diamond_shield": "Diamond Shield",
@@ -23,5 +32,8 @@
   "curios.modifiers.feet": "When on feet:",
   "curios.modifiers.quiver": "When in quiver slot:",
   "curios.modifiers.spyglass": "When in spyglass slot:",
-  "curios.modifiers.compass": "When in compass slot:"
+  "curios.modifiers.compass": "When in compass slot:",
+  "creativeequipment.tooltip.copper_poisoning.attack": "Attacks can inflict copper poisoning",
+  "creativeequipment.tooltip.copper_poisoning.held": "Can inflict copper poisoning while held",
+  "creativeequipment.tooltip.copper_poisoning.worn": "Can inflict copper poisoning while worn"
 }

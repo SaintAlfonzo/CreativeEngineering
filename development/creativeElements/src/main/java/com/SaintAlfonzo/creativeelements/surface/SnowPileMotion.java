@@ -124,11 +124,16 @@ public final class SnowPileMotion {
 	@Nullable
 	public static Vec3 motion(LivingEntity e, Vec3 motion, boolean jumping) {
 		if (PassThrough.skipsEntity(e) || !quickCheck(e)) {
-			PassState st = PassThrough.state(e, false);
-			if (st != null) st.clearSnowBoot();
+			boolean falling = e instanceof Player && fallingIn(e); // a fast fall can reach the pile within this move
+			PassState st = PassThrough.state(e, falling);
+			if (st != null) {
+				st.clearSnowBoot();
+				st.snowFell = falling;
+			}
 			return null;
 		}
 		SnowPiles.Pile p = under(e);
+		if (e instanceof Player) trackFall(e, p);
 		boolean boots = SnowLayers.standsOn(e);
 		if (boots) trackBoots(e, p);
 		if (!boots && !e.isPassenger() && (jumping || e.horizontalCollision) && e.getFeetBlockState().is(Blocks.POWDER_SNOW)) {
@@ -148,7 +153,9 @@ public final class SnowPileMotion {
 			boolean climb = e instanceof Player ? jumping || e.horizontalCollision || walking(e) : mobClimbs();
 			double rate = boots ? SnowPileMath.POWDER_RATE : SnowPileMath.BARE_CLIMB;
 			e.resetFallDistance();
-			return new Vec3(0.0, climb ? rate : Math.min(motion.y, 0.0), 0.0);
+			double up = climb ? rate : Math.min(motion.y, 0.0);
+			// snow placed around a player's feet (row temperature #157): no fall, so no lock; the depth slows the walk
+			return fellIn(e) ? new Vec3(0.0, up, 0.0) : new Vec3(motion.x, up, motion.z);
 		}
 		if (boots && jumping && !e.isDescending() && feet < p.top() - SUNK_EPS) {
 			// warm boots climbing back up inside the pile (SN-12, SN-13)
@@ -156,6 +163,23 @@ public final class SnowPileMotion {
 			return new Vec3(motion.x, SnowPileMath.POWDER_RATE, motion.z);
 		}
 		return null;
+	}
+
+	/** Remembers that {@code e} fell into this pile, until its feet are back at the stand height or out of the snow. */
+	private static void trackFall(LivingEntity e, @Nullable SnowPiles.Pile p) {
+		if (fallingIn(e)) {
+			PassThrough.state(e, true).snowFell = true;
+			return;
+		}
+		PassState st = PassThrough.state(e, false);
+		if (st != null && st.snowFell && (p == null ? e.isOnGround() : e.getY() >= p.stand() - SUNK_EPS)) st.snowFell = false;
+	}
+
+	/** Sunk by a fall (mobs always count): locked sideways. A player the pile grew around is not. */
+	private static boolean fellIn(LivingEntity e) {
+		if (!(e instanceof Player)) return true;
+		PassState st = PassThrough.state(e, false);
+		return st != null && st.snowFell;
 	}
 
 	/** Walking input (forward or strafe) this tick: the client's keys, or a bot's set input. */

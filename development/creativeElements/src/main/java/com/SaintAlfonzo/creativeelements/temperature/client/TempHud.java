@@ -7,6 +7,7 @@ import java.util.List;
 import com.SaintAlfonzo.creativeelements.temperature.TempClientConfig;
 import com.SaintAlfonzo.creativeelements.temperature.TempClientState;
 import com.SaintAlfonzo.creativeelements.temperature.TempParams;
+import com.SaintAlfonzo.creativeelements.temperature.TempColors;
 import com.SaintAlfonzo.creativeelements.temperature.TempScale;
 import com.SaintAlfonzo.creativeelements.temperature.TempScale.Level;
 import com.SaintAlfonzo.creativeelements.temperature.WorldTemperature;
@@ -221,15 +222,8 @@ public final class TempHud {
 	}
 
 	public static MutableComponent levelName(Level level) {
-		ChatFormatting color = switch (level) {
-			case FREEZING -> ChatFormatting.AQUA;
-			case COLD, CHILLY -> ChatFormatting.BLUE;
-			case COMFORTABLE -> ChatFormatting.GREEN;
-			case WARM -> ChatFormatting.YELLOW;
-			case HOT -> ChatFormatting.GOLD;
-			case BURNING -> ChatFormatting.RED;
-		};
-		return Component.translatable("creativeelements.temperature.level." + level.id()).withStyle(color);
+		return Component.translatable("creativeelements.temperature.level." + level.id())
+				.withStyle(s -> s.withColor(TempColors.rgb(level)));
 	}
 
 	// ── drawing ──

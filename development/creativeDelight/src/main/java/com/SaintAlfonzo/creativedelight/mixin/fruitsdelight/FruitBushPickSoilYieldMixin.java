@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativedelight.mixin.fruitsdelight;
 
+import com.SaintAlfonzo.creativedelight.crops.CranberryStem;
 import com.SaintAlfonzo.creativedelight.crops.SoilYieldPicks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -24,6 +25,7 @@ public abstract class FruitBushPickSoilYieldMixin {
 					target = "m_49840_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)V"),
 			index = 2)
 	private ItemStack creativedelight$soilExtra(Level level, BlockPos pos, ItemStack stack) {
-		return SoilYieldPicks.withSoilExtra(level, pos, stack);
+		// cranberries over water give double (crops #70)
+		return CranberryStem.waterYield(level, pos, SoilYieldPicks.withSoilExtra(level, pos, stack));
 	}
 }

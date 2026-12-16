@@ -9,16 +9,26 @@ public final class OxidationConfig {
 	public static final ForgeConfigSpec SPEC;
 	public static final ForgeConfigSpec.BooleanValue ENABLED;
 	public static final ForgeConfigSpec.DoubleValue SPEED_FACTOR;
-	public static final ForgeConfigSpec.EnumValue<BreakDrops> BREAK_DROPS;
+	public static final ForgeConfigSpec.EnumValue<Keeps> BREAK_KEEPS;
+	public static final ForgeConfigSpec.EnumValue<Keeps> SILK_TOUCH_KEEPS;
+	public static final ForgeConfigSpec.BooleanValue WATER_AGING;
+	public static final ForgeConfigSpec.EnumValue<JeiItems> JEI;
+	public static final ForgeConfigSpec.BooleanValue CREATIVE_TAB;
 
-	/** What a broken aged or waxed block drops (R24, replaces keepStageOnBreak of R8 and R12). */
-	public enum BreakDrops {
-		/** The drop keeps the stage and wax on any break. */
-		ALWAYS,
-		/** The drop keeps them only when the tool has Silk Touch; otherwise it is the plain item. */
-		SILK_TOUCH,
-		/** Always the plain item; oxidation is only visual: no staged items from spout or fan, none listed. */
-		NEVER
+	/** What the item of a broken aged or waxed block keeps (R51). */
+	public enum Keeps {
+		/** The plain item. */
+		NOTHING,
+		/** The stage, never the wax. */
+		STAGE,
+		STAGE_AND_WAX
+	}
+
+	/** The aged items JEI lists (R51, R56). */
+	public enum JeiItems {
+		NONE,
+		UNWAXED,
+		ALL
 	}
 
 	static {
@@ -31,12 +41,24 @@ public final class OxidationConfig {
 				.translation("creativeoxidation.config.oxidationSpeedFactor")
 				.defineInRange("speedFactor", 1.0, 0.0, 100.0);
 		b.pop();
-		// R24 (plan_creative_oxidation.md): replaces keepStageOnBreak (R12), which replaced upstream's clutterReducer3000
-		BREAK_DROPS = b.comment("What a broken aged or waxed block drops. ALWAYS: an item that keeps the stage and wax, and placing it restores them.",
-						"SILK_TOUCH: that item only when broken with Silk Touch, otherwise the plain item.",
-						"NEVER: always the plain item; oxidation is only visual (spout and fan do not age items, aged items are not listed in the creative tab or JEI).")
-				.translation("creativeoxidation.config.breakDrops")
-				.defineEnum("breakDrops", BreakDrops.ALWAYS);
+		// R51 (plan_creative_oxidation.md): replaces breakDrops (R24)
+		b.comment("Aged and waxed copper blocks as items.").push("items");
+		BREAK_KEEPS = b.comment("What a block broken without Silk Touch keeps on its item. NOTHING: the plain item. STAGE: exposed, weathered or oxidized, without wax. STAGE_AND_WAX: both. Placing the item restores what it kept.")
+				.translation("creativeoxidation.config.breakKeeps")
+				.defineEnum("breakKeeps", Keeps.STAGE);
+		SILK_TOUCH_KEEPS = b.comment("The same for a block broken with Silk Touch.")
+				.translation("creativeoxidation.config.silkTouchKeeps")
+				.defineEnum("silkTouchKeeps", Keeps.STAGE_AND_WAX);
+		WATER_AGING = b.comment("Water ages copper machine items one stage at a time: spout (250 mB) and fan splashing. Needs /reload.")
+				.translation("creativeoxidation.config.waterAging")
+				.define("waterAging", true);
+		JEI = b.comment("Aged items listed in JEI. NONE, UNWAXED (exposed, weathered, oxidized) or ALL (waxed too).")
+				.translation("creativeoxidation.config.jei")
+				.defineEnum("jei", JeiItems.UNWAXED);
+		CREATIVE_TAB = b.comment("A creative tab with every aged and waxed item. Needs a restart.")
+				.translation("creativeoxidation.config.creativeTab")
+				.define("creativeTab", false);
+		b.pop();
 		SPEC = b.build();
 	}
 
@@ -51,12 +73,24 @@ public final class OxidationConfig {
 		return SPEC.isLoaded() ? Math.max(0.0, SPEED_FACTOR.get()) : 1.0;
 	}
 
-	public static BreakDrops breakDrops() {
-		return SPEC.isLoaded() ? BREAK_DROPS.get() : BreakDrops.ALWAYS;
+	public static Keeps breakKeeps() {
+		return SPEC.isLoaded() ? BREAK_KEEPS.get() : Keeps.STAGE;
 	}
 
-	/** False under breakDrops NEVER: no staged item routes (spout, fan, creative tab, JEI). Read by aging.js. */
-	public static boolean stagedItemsObtainable() {
-		return breakDrops() != BreakDrops.NEVER;
+	public static Keeps silkTouchKeeps() {
+		return SPEC.isLoaded() ? SILK_TOUCH_KEEPS.get() : Keeps.STAGE_AND_WAX;
+	}
+
+	/** Spout and fan splashing recipes for the staged items. Read by aging.js. */
+	public static boolean waterAging() {
+		return !SPEC.isLoaded() || WATER_AGING.get();
+	}
+
+	public static JeiItems jei() {
+		return SPEC.isLoaded() ? JEI.get() : JeiItems.UNWAXED;
+	}
+
+	public static boolean creativeTab() {
+		return SPEC.isLoaded() && CREATIVE_TAB.get();
 	}
 }

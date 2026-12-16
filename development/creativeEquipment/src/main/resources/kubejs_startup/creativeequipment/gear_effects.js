@@ -49,6 +49,8 @@
 	var goldenEffects = [{ effect: ef.luck }]
 	if (global.has('immersiveengineering')) goldenEffects.push({ effect: ef.conductive })
 	global.armorEffects.set([i.golden_helmet, i.golden_chestplate, i.golden_leggings, i.golden_boots], goldenEffects)
+	// the same two as copper and gold together
+	global.armorEffects.set([i.rose_gold_helmet, i.rose_gold_chestplate, i.rose_gold_leggings, i.rose_gold_boots], goldenEffects)
 
 	global.armorEffects.set(
 		[i.diamond_helmet, i.diamond_chestplate, i.diamond_leggings, i.diamond_boots],

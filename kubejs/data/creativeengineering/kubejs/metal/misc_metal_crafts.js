@@ -21,6 +21,11 @@ R.bulk('remove', [
 	[{id:'dustrial_decor:rusty_iron_ingot_from_nugget'}, e],
 	[{id:i.rusty_iron_nugget}, e],
 	[{id:'dustrial_decor:rusty_iron_nugget_from_ingot'}, e],
+	// Quark's Rusty Iron Plate set is off; the washing and the hand recipes go by output (mod-integration #106)
+	[{output:i.rusty_iron_plate}, e],
+	[{output:i.rusty_iron_plate_slab}, e],
+	[{output:i.rusty_iron_plate_stairs}, e],
+	[{output:i.rusty_iron_plate_vertical_slab}, e],
 	[{id:i.rusty_iron_door}, e],
 	[{id:i.rusty_iron_trapdoor}, e],
 	[{id:i.rusty_iron_block}, e],
@@ -55,11 +60,10 @@ R.bulk('ieArcFurnace', [
 
 // ============================================================
 // Clean -> rusty washing recipes (bulk createSplashing)
-// The iron door is left to Creative Oxidation, which ages it one stage on a washing lane; the exposed stages of the
-// door and the trapdoor craft into the rusty ones by hand (below).
+// The iron door and trapdoor are left to Creative Oxidation, which ages them one stage on a washing lane; their exposed,
+// weathered and rusted stages craft into Dustrial Decor's old ones by hand (below).
 // ============================================================
 R.bulk('createSplashing', [
-	[i.rusty_iron_trapdoor, i.iron_trapdoor, e],
 	[i.rusty_iron_block, i.block_iron, e],
 	[i.rusty_sheet_metal_door, i.sheet_metal_door, e],
 	[i.rusty_sheet_metal_trapdoor, i.sheet_metal_trapdoor, e],
@@ -71,8 +75,8 @@ R.bulk('createSplashing', [
 	// Broken? Item still craftable
 	[i.tall_rusty_iron_door, i.tall_iron_door, e],
 ]);
-R.shapeless(i.rusty_iron_door, [i.exposed_iron_door], e)
-R.shapeless(i.rusty_iron_trapdoor, [i.exposed_iron_trapdoor], e)
+R.shapeless(i.rusty_iron_door, [[i.exposed_iron_door, i.weathered_iron_door, i.rusted_iron_door]], e)
+R.shapeless(i.rusty_iron_trapdoor, [[i.exposed_iron_trapdoor, i.weathered_iron_trapdoor, i.rusted_iron_trapdoor]], e)
 
 // ============================================================
 // Gilded blackstone deploying

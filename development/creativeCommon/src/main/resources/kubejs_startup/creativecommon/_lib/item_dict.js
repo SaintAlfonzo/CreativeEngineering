@@ -6165,6 +6165,16 @@ i.echo_pickaxe          = 'creativeequipment:echo_pickaxe';
 i.echo_axe              = 'creativeequipment:echo_axe';
 i.echo_shovel           = 'creativeequipment:echo_shovel';
 i.echo_hoe              = 'creativeequipment:echo_hoe';
+// Rose gold gear (Creative Equipment gear/RoseGoldGear.java, gear-tuning #9); the knife is Delightful's
+i.rose_gold_sword       = 'creativeequipment:rose_gold_sword';
+i.rose_gold_pickaxe     = 'creativeequipment:rose_gold_pickaxe';
+i.rose_gold_axe         = 'creativeequipment:rose_gold_axe';
+i.rose_gold_shovel      = 'creativeequipment:rose_gold_shovel';
+i.rose_gold_hoe         = 'creativeequipment:rose_gold_hoe';
+i.rose_gold_helmet      = 'creativeequipment:rose_gold_helmet';
+i.rose_gold_chestplate  = 'creativeequipment:rose_gold_chestplate';
+i.rose_gold_leggings    = 'creativeequipment:rose_gold_leggings';
+i.rose_gold_boots       = 'creativeequipment:rose_gold_boots';
 i.molten_echo_bucket    = 'create_deep_dark:molten_echo_bucket';
 i.sculk_flour           = 'create_deep_dark:sculk_flour';
 
@@ -12662,6 +12672,7 @@ i.large_pet_bed_red              = 'creativecompat:large_pet_bed_red';
 i.large_pet_bed_white            = 'creativecompat:large_pet_bed_white';
 i.large_pet_bed_yellow           = 'creativecompat:large_pet_bed_yellow';
 i.hay_bed                        = 'creativecompat:hay_bed';
+i.cat_whisker                    = 'creativecompat:cat_whisker';  // Creative Compat cats/CatWhiskers
 
 // ===== cloudstorage  -  17 new  (21 items, 4 already mapped) =====
 i.angry_cloud_in_a_bottle = 'cloudstorage:angry_cloud_in_a_bottle';

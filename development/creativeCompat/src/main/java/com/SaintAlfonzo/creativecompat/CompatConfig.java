@@ -21,6 +21,9 @@ public final class CompatConfig {
 	public static final TrashSlot TRASH_SLOT;
 	public static final Cats CATS;
 	public static final Golems GOLEMS;
+	public static final Chickens CHICKENS;
+	public static final Crows CROWS;
+	public static final WaterSplash WATER_SPLASH;
 	public static final Paintings PAINTINGS;
 	public static final VeinUndo VEIN_UNDO;
 	public static final Jei JEI;
@@ -45,6 +48,10 @@ public final class CompatConfig {
 		CATS = new Cats(builder);
 		// golem farm cooldown (plan_small_fixes_1116.md R2)
 		GOLEMS = new Golems(builder);
+		// plan_scratchpad_1214.md R56, R34
+		CHICKENS = new Chickens(builder);
+		CROWS = new Crows(builder);
+		WATER_SPLASH = new WaterSplash(builder);
 		PAINTINGS = new Paintings(builder);
 		VEIN_UNDO = new VeinUndo(builder);
 		// from creativecommon-common.toml
@@ -275,6 +282,8 @@ public final class CompatConfig {
 	 * section 10). Server side; read live.
 	 */
 	public static final class Cats {
+		public final ForgeConfigSpec.DoubleValue whiskerWanderDays;
+		public final ForgeConfigSpec.DoubleValue whiskerFeatherChance;
 		public final ForgeConfigSpec.BooleanValue featherHooksMobs;
 		public final ForgeConfigSpec.BooleanValue hookHostile;
 		public final ForgeConfigSpec.BooleanValue hookNeutralAndPassive;
@@ -290,6 +299,14 @@ public final class CompatConfig {
 					"Share of its idle time a tamed cat spends asleep, day or night (0: cats do not nap on their own).",
 					"Cozy's Improved Cats cats with a home nap in their bed for this share."
 			).defineInRange("sleepShare", 0.5, 0.0, 0.95);
+
+			whiskerWanderDays = b.comment(
+					"Days a tamed cat wanders on average before it drops a Cat Whisker (0: none from wandering). The same cat",
+					"drops at most one a day."
+			).defineInRange("whiskerWanderDays", 3.0, 0.0, 1000.0);
+			whiskerFeatherChance = b.comment(
+					"Chance of a Cat Whisker each time a cat plays with its owner's Feather on a Stick (one roll per cast)."
+			).defineInRange("whiskerFeatherChance", 0.2, 0.0, 1.0);
 
 			featherHooksMobs = b.comment(
 					"true: a cast Feather on a Stick sticks to a mob it hits, like a fishing hook (reeling in lets go, no",
@@ -342,6 +359,58 @@ public final class CompatConfig {
 
 		public static boolean on() {
 			return SPEC.isLoaded() && GOLEMS.enabled.get();
+		}
+	}
+
+	/** Feathers of a killed chicken ({@code mobs.ChickenFeathers}; mob-and-block-tweaks #12). Server side. */
+	public static final class Chickens {
+		public final ForgeConfigSpec.BooleanValue featherBurst;
+		public final ForgeConfigSpec.IntValue feathersMin;
+		public final ForgeConfigSpec.IntValue feathersMax;
+
+		private Chickens(ForgeConfigSpec.Builder b) {
+			b.comment("Feathers of a killed grown chicken (server side).").push("chickens");
+			featherBurst = b.comment("The feathers pop out one by one in separate directions with a soft poof. Off: the normal drop.")
+					.define("featherBurst", true);
+			feathersMin = b.comment("Fewest feathers.").defineInRange("feathersMin", 2, 0, 64);
+			feathersMax = b.comment("Most feathers, before Looting (each level adds up to one).").defineInRange("feathersMax", 4, 0, 64);
+			b.pop(); // chickens
+		}
+
+		public static boolean on() {
+			return SPEC.isLoaded() && CHICKENS.featherBurst.get();
+		}
+	}
+
+	/** Crows that rest on wires ({@code mobs.CrowWires}; new-blocks #3). Server side. */
+	public static final class Crows {
+		public final ForgeConfigSpec.BooleanValue wires;
+		public final ForgeConfigSpec.IntValue wireInterval;
+		public final ForgeConfigSpec.DoubleValue maxSlope;
+		public final ForgeConfigSpec.DoubleValue chargedChance;
+
+		private Crows(ForgeConfigSpec.Builder b) {
+			b.comment("Alex's Mobs crows on Immersive Engineering wires, ropes and cables (server side).").push("crows");
+			wires = b.comment("Crows fly to a wire near them and rest on it. Wires never shock a crow.").define("wires", true);
+			wireInterval = b.comment("A free crow looks for a wire once in this many ticks on average.")
+					.defineInRange("wireInterval", 600, 20, 72000);
+			maxSlope = b.comment("Steepest wire a crow sits on: height over distance (0.6 is about 31 degrees).")
+					.defineInRange("maxSlope", 0.6, 0.0, 10.0);
+			chargedChance = b.comment("Share of the crows that show a made-up energy bar in WTHIT while they sit on a wire. 0 = none.",
+					"No energy leaves the wire.").defineInRange("chargedChance", 0.05, 0.0, 1.0);
+			b.pop(); // crows
+		}
+	}
+
+	/** Splashes that Effective makes on flowing water ({@code client.FlowingSplash}; interface #38). Client side. */
+	public static final class WaterSplash {
+		public final ForgeConfigSpec.DoubleValue speed;
+
+		private WaterSplash(ForgeConfigSpec.Builder b) {
+			b.comment("Splash particles on flowing water (client side, needs Effective). Their number is Effective's own",
+					"\"splash abundance\".").push("waterSplash");
+			speed = b.comment("Their speed, as a part of the normal one. 1 = unchanged.").defineInRange("speed", 1.0 / 3.0, 0.0, 1.0);
+			b.pop(); // waterSplash
 		}
 	}
 

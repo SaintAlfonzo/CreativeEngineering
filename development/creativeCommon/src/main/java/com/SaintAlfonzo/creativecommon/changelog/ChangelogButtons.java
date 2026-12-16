@@ -34,8 +34,9 @@ import java.util.List;
  * (feature_writeup/changelog.md 3.3, CommonConfig {@code [changelog]}).
  *
  * <p>Spot: right of Singleplayer on the title screen (vanilla leaves it empty and Quark's Q button sits by
- * Mods / Realms / Options), else right of Multiplayer, else left of Singleplayer; right of Back to Game on the
- * pause menu, else left of it. A spot overlapping another widget or off screen is skipped. Buttons are found
+ * Mods / Realms / Options), else right of Multiplayer, else left of Singleplayer. On the pause menu right of the Options
+ * row, after the mod config button ({@link ConfigsButton}, row interface #37), else left of the row, else right of Back
+ * to Game. A spot overlapping another widget or off screen is skipped. Buttons are found
  * by their translation key, so moved vanilla buttons still work.
  *
  * <p>Bubble: while the newest version is above the read marker, "New in X!" bobs one pixel every half second
@@ -78,12 +79,13 @@ public final class ChangelogButtons {
 		Screen screen = event.getScreen();
 		CommonConfig.Changelog cfg = CommonConfig.CHANGELOG;
 		boolean title = screen instanceof TitleScreen;
+		boolean configs = screen instanceof PauseScreen && ConfigsButton.add(event);
 		if (!cfg.enabled.get() || !(title && cfg.titleButton.get() || screen instanceof PauseScreen && cfg.pauseButton.get())) return;
 
 		ResourceManager manager = Minecraft.getInstance().getResourceManager();
 		if (ChangelogStore.versions(manager).isEmpty() && !ChangelogStore.hasDevList(manager)) return;
 
-		int[] spot = spot(screen, event.getListenersList(), title);
+		int[] spot = spot(screen, event.getListenersList(), title, configs);
 		if (spot == null) return;
 		button = new BookButton(spot[0], spot[1], b -> Minecraft.getInstance().setScreen(new ChangelogScreen(screen)),
 				(b, pose, mouseX, mouseY) -> screen.renderTooltip(pose, TOOLTIP, mouseX, mouseY));
@@ -124,7 +126,15 @@ public final class ChangelogButtons {
 	}
 
 	@Nullable
-	private static int[] spot(Screen screen, List<GuiEventListener> widgets, boolean title) {
+	private static int[] spot(Screen screen, List<GuiEventListener> widgets, boolean title, boolean configs) {
+		if (!title) {
+			int[] row = optionsRow(widgets);
+			if (row != null) {
+				// the mod config button is already part of the row when it was added
+				if (free(screen, widgets, row[1] + (configs ? 0 : 4), row[2])) return new int[]{row[1] + (configs ? 0 : 4), row[2]};
+				if (free(screen, widgets, row[0] - 24, row[2])) return new int[]{row[0] - 24, row[2]};
+			}
+		}
 		AbstractWidget first = find(widgets, title ? "menu.singleplayer" : "menu.returnToGame");
 		AbstractWidget second = title ? find(widgets, "menu.multiplayer") : null;
 		int[][] candidates = {
@@ -134,14 +144,33 @@ public final class ChangelogButtons {
 		String[] names = {"right of " + name(first), "right of " + name(second), "left of " + name(first)};
 		for (int i = 0; i < candidates.length; i++) {
 			int[] c = candidates[i];
-			if (c == null || c[0] < 0 || c[1] < 0 || c[0] + 20 > screen.width || c[1] + 20 > screen.height) continue;
-			if (widgets.stream().anyMatch(l -> l instanceof AbstractWidget wd && wd.visible
-					&& c[0] < wd.x + wd.getWidth() && wd.x < c[0] + 20 && c[1] < wd.y + wd.getHeight() && wd.y < c[1] + 20)) continue;
+			if (c == null || !free(screen, widgets, c[0], c[1])) continue;
 			log(screen, names[i]);
 			return c;
 		}
 		log(screen, "nowhere (every spot is taken)");
 		return null;
+	}
+
+	/** Room for a 20 x 20 button. */
+	static boolean free(Screen screen, List<GuiEventListener> widgets, int x, int y) {
+		if (x < 0 || y < 0 || x + 20 > screen.width || y + 20 > screen.height) return false;
+		return widgets.stream().noneMatch(l -> l instanceof AbstractWidget wd && wd.visible
+				&& x < wd.x + wd.getWidth() && wd.x < x + 20 && y < wd.y + wd.getHeight() && wd.y < y + 20);
+	}
+
+	/** Left end, right end and y of the pause menu's Options row; null without an Options button. */
+	@Nullable
+	static int[] optionsRow(List<GuiEventListener> widgets) {
+		AbstractWidget options = find(widgets, "menu.options");
+		if (options == null) return null;
+		int left = options.x, right = options.x + options.getWidth();
+		for (GuiEventListener l : widgets) {
+			if (!(l instanceof AbstractWidget w) || !w.visible || w.y != options.y) continue;
+			left = Math.min(left, w.x);
+			right = Math.max(right, w.x + w.getWidth());
+		}
+		return new int[]{left, right, options.y};
 	}
 
 	@Nullable

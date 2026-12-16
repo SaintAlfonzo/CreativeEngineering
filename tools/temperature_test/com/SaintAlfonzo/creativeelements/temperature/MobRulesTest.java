@@ -262,7 +262,7 @@ public final class MobRulesTest {
 	static void spawn() {
 		Profile villager = pr(Kind.VILLAGER, Range.TEMPERATE, false);
 		double cap = MobRules.acclimationCap(villager, true, M);
-		near("villager cap (row temperature #95, above raiders)", 60, cap);
+		near("villager cap (row temperature #95, above raiders)", 45, cap);
 		near("raider cap", 30, MobRules.acclimationCap(villager, false, M));
 		near("animal cap (CS-75)", 45, MobRules.acclimationCap(pr(Kind.ANIMAL, Range.TEMPERATE, false), false, M));
 		near("no cap for water mobs (row temperature #110: they read their home value)", 0, MobRules.acclimationCap(pr(Kind.WATER, Range.WARM, false), false, M));
@@ -422,6 +422,13 @@ public final class MobRulesTest {
 		near("trader pull: one step toward comfortable", 7.5, MobRules.traderPull(0, c + 40, 90, 7.5, tp));
 		near("trader pull: stops at the want", 40, MobRules.traderPull(35, c + 40, 90, 7.5, tp));
 		near("trader pull: capped", 90, MobRules.traderPull(88, c + 200, 90, 7.5, tp));
+		eq("least pieces: 60 cold over a cap of 45 -> 2", 2, MobRules.villagerLeastPieces(-60, 45, 7.5));
+		eq("least pieces: inside the cap -> 0", 0, MobRules.villagerLeastPieces(-40, 45, 7.5));
+		eq("least pieces: at most 4", 4, MobRules.villagerLeastPieces(90, 45, 7.5));
+		eq("soaked: villager in cold water", true, MobRules.soaked(MobRules.Profile.parse("villager", "", ""), true, 10, tp));
+		eq("soaked: not on land", false, MobRules.soaked(MobRules.Profile.parse("villager", "", ""), false, 10, tp));
+		eq("soaked: not in warm water", false, MobRules.soaked(MobRules.Profile.parse("villager", "", ""), true, c + 5, tp));
+		eq("soaked: animals keep theirs", false, MobRules.soaked(MobRules.Profile.parse("animal", "", ""), true, 10, tp));
 		eq("villagers acclimate more than raiders", true, M.villagerAcclimation > M.raiderAcclimation);
 	}
 

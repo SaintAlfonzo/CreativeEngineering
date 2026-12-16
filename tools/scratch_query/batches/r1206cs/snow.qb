@@ -1376,100 +1376,104 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SRM-40 | Layers in fences: a storm fills an oak fence line, a brick wall and an oak fence gate to 8 layers one at a time, then snow lies on top; the counts survive a restart; after the storm the column melts back to the natural height
 @group B
-@commands nearest snowy plains, a 13 x 13 grass platform at y 140 (offset 0 -30), 3 oak fences in a line, a brick wall, an oak fence gate; MID_WINTER, `/weather thunder`, 12000 ticks warped with a 20-tick watch on the middle fence's block entity; block entities and the snow above each post read; save, `restart`, block entities read again; `/weather clear`, 240 s real, 24000 ticks warped with a watch, read again
+@commands nearest taiga (its snow is seasonal, so winter thunder is a blizzard), a 13 x 13 grass platform at y 140 (on the located point itself), 3 oak fences in a line, a brick wall, an oak fence gate; MID_WINTER, `/weather thunder`, 12000 ticks warped with a 20-tick watch on the middle fence's block entity; block entities and the snow above each post read; save, `restart`, block entities read again; `/weather clear`, 240 s real, 24000 ticks warped with a watch, read again
 @pass storm: all 5 posts are snowrealmagic:fence / fence2 / wall / fence_gate holding CreativeElementsLayers:8 with snow layers above each (snow piles on the buried post); the watch count never falls during the storm, reaches 8 and passes at least 3 values below 8 (layer by layer); after the restart the 5 counts are unchanged; after the melt each column (held count + layers above) is at or under the natural top (10 FROZEN or WINTER, 6 COLD, 3 else; season type read at the platform's own biome) plus 1, and no watch step drops more than 2 layers at once (never all at once). Not covered: F3 and the snow pile count on the column (no verb; client), walking height on the buried post (client or owner), the look (SRM-44)
 @fails a post stays at 1: SrmHeldSnow.place not reached from SrmHooksMixin (placeLayersOn HEAD) or the convert branch; 8 but nothing above: the spill to the cell above, or Hooks.canSnowSurvive / SrmHeldSnow.fullBelow; counts lost on restart: SrmLookSaveMixin save/load (CreativeElementsLayers); melts all at once: SrmHeldSnow.meltTick not cancelling SRM's random tick (SrmHeldLayersMixin)
 @code development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/SrmHeldSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/compat/StormSnow.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHooksMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmHeldLayersMixin.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/mixin/SrmLookSaveMixin.java
-@reviewed 2026-12-14
+@reviewed 2026-12-16
 @from SRM-36 (storm, melt delay and natural top)
+# BF-FIX r1216b 2026-12-16: snowy plains are FROZEN, where thunder snows as plain snowfall since rule 11.19 (no blizzard):
+# the posts stopped at that column's natural height, 7. Taiga is COLD and gets the storm peak in winter.
+# BF-FIX r1216m 2026-12-16: the platform 30 blocks off lay in a beach; it now sits on the located point, searched at the
+# platform height, and the row stops when that cell is not taiga.
 pace 0.5
 > gamerule doMobSpawning false
 > execute unless entity s40 run pbot spawn s40 0 150 0 minecraft:overworld creative
 sleep 3
-> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
-waitlog nearest minecraft:snowy_plains is at 300
+> execute positioned 0 141 0 run locate biome minecraft:taiga
+waitlog nearest minecraft:taiga is at 300
 capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute positioned {SP1} 70 {SP3-30} run forceload add ~-16 ~-16 ~16 ~16
+> execute positioned {SP1} 70 {SP3} run forceload add ~-16 ~-16 ~16 ~16
 sleep 10
 > season set MID_WINTER
 > weather clear
-> fill {SP1-6} 140 {SP3-36} {SP1+6} 140 {SP3-24} minecraft:grass_block
-> fill {SP1-6} 141 {SP3-36} {SP1+6} 150 {SP3-24} minecraft:air
-> setblock {SP1+9} 140 {SP3-30} minecraft:stone
-> tp s40 {SP1+9} 141 {SP3-30}
-> setblock {SP1-4} 141 {SP3-30} minecraft:oak_fence
-> setblock {SP1-3} 141 {SP3-30} minecraft:oak_fence
-> setblock {SP1-2} 141 {SP3-30} minecraft:oak_fence
+> fill {SP1-6} 140 {SP3-6} {SP1+6} 140 {SP3+6} minecraft:grass_block
+> fill {SP1-6} 141 {SP3-6} {SP1+6} 150 {SP3+6} minecraft:air
+> setblock {SP1+9} 140 {SP3} minecraft:stone
+> tp s40 {SP1+9} 141 {SP3}
+> setblock {SP1-4} 141 {SP3} minecraft:oak_fence
+> setblock {SP1-3} 141 {SP3} minecraft:oak_fence
+> setblock {SP1-2} 141 {SP3} minecraft:oak_fence
 # BF-FIX r1213b5 2026-12-14: Immersive Weathering's snowy_stones growth (block_snowcover, chance 0.5) turned the cobblestone
 # wall into immersive_weathering:snowy_cobblestone_wall during the storm, which SRM never wraps (snow_real_magic.md D9, R8):
 # the wall post uses a brick wall (no IW snowy form). The cobblestone case is plan_scratch_fixes_1213_decisions.md D9
-> setblock {SP1+1} 141 {SP3-30} minecraft:brick_wall
-> setblock {SP1+4} 141 {SP3-30} minecraft:oak_fence_gate
+> setblock {SP1+1} 141 {SP3} minecraft:brick_wall
+> setblock {SP1+4} 141 {SP3} minecraft:oak_fence_gate
 # 2026-12-14: the platform 30 blocks off the located point may lie in a neighbour biome (r1213b2: terralith:cold_shrubland); the season type is read at the platform's own biome
-> cdevtest state {SP1} 141 {SP3-30}
-waitlog verb=state pos=\S+ .*biome=\S+ 20
+> cdevtest state {SP1} 141 {SP3}
+waitlog verb=state pos=\S+ .*biome="?minecraft:taiga 20
 capture PB verb=state pos=\S+ .*biome=(\S+)
 > cdevtest season {PB}
 > say SRM40 stormwatch
-> cdevtest watch {SP1-3} 141 {SP3-30} 12000 20 what=be
+> cdevtest watch {SP1-3} 141 {SP3} 12000 20 what=be
 > weather thunder 100000
 > cdevtest tickwarp 12000
 waitlog verb=tickwarp end=done ticks=\d+ asked=12000 2400
 waitlog verb=watch end=done 300
 > weather clear
 > say SRM40 storm
-> cdevtest state {SP1-4} 141 {SP3-30}
+> cdevtest state {SP1-4} 141 {SP3}
 expect verb=state pos=\S+ state="?snowrealmagic:fence2?\[
-> cdevtest state {SP1+1} 141 {SP3-30}
+> cdevtest state {SP1+1} 141 {SP3}
 expect verb=state pos=\S+ state="?snowrealmagic:wall\b
-> cdevtest state {SP1+4} 141 {SP3-30}
+> cdevtest state {SP1+4} 141 {SP3}
 expect verb=state pos=\S+ state="?snowrealmagic:fence_gate\b
-> cdevtest be {SP1-4} 141 {SP3-30}
-> cdevtest be {SP1-3} 141 {SP3-30}
-> cdevtest be {SP1-2} 141 {SP3-30}
-> cdevtest be {SP1+1} 141 {SP3-30}
-> cdevtest be {SP1+4} 141 {SP3-30}
-> cdevtest ages {SP1-4} 142 {SP3-30} {SP1-4} 146 {SP3-30} minecraft:snow prop=layers
-> cdevtest ages {SP1-3} 142 {SP3-30} {SP1-3} 146 {SP3-30} minecraft:snow prop=layers
-> cdevtest ages {SP1-2} 142 {SP3-30} {SP1-2} 146 {SP3-30} minecraft:snow prop=layers
-> cdevtest ages {SP1+1} 142 {SP3-30} {SP1+1} 146 {SP3-30} minecraft:snow prop=layers
-> cdevtest ages {SP1+4} 142 {SP3-30} {SP1+4} 146 {SP3-30} minecraft:snow prop=layers
+> cdevtest be {SP1-4} 141 {SP3}
+> cdevtest be {SP1-3} 141 {SP3}
+> cdevtest be {SP1-2} 141 {SP3}
+> cdevtest be {SP1+1} 141 {SP3}
+> cdevtest be {SP1+4} 141 {SP3}
+> cdevtest ages {SP1-4} 142 {SP3} {SP1-4} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1-3} 142 {SP3} {SP1-3} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1-2} 142 {SP3} {SP1-2} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1+1} 142 {SP3} {SP1+1} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1+4} 142 {SP3} {SP1+4} 146 {SP3} minecraft:snow prop=layers
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); W=L[L.rfind('SRM40 stormwatch'):L.rfind('SRM40 storm\n') if L.rfind('SRM40 storm\n') > 0 else None]; S=L[L.rfind('SRM40 storm'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'nbt=none' in l or 'be=none' in l else 1); w=[n(l) for l in W.splitlines() if 'verb=watch t=' in l]; be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; tot=lambda h: sum(int(k)*int(v) for k,v in (p.split(':') for p in h.split(',') if ':' in p)); up=[tot(h) for h in re.findall(r'verb=ages block=minecraft:snow prop=layers n=\d+ mean=\S+ hist=(\S+)', S)[:5]]; mono=all(b >= a for a,b in zip(w, w[1:])); vals=sorted(set(v for v in w if 0 < v < 8)); print('SRM-40 storm counts', be, 'layers above', up, 'watch values', vals, 'monotone', mono, 'last', w[-1:] ); sys.exit(0 if be == [8]*5 and len(up) == 5 and all(u > 0 for u in up) and mono and w and w[-1] == 8 and len(vals) >= 3 else 1)"
 > save-all flush
 waitlog Saved the game 300
 restart
-> execute unless entity s40 run pbot spawn s40 {SP1+9} 141 {SP3-30} minecraft:overworld creative
+> execute unless entity s40 run pbot spawn s40 {SP1+9} 141 {SP3} minecraft:overworld creative
 sleep 5
 > say SRM40 reloaded
-> cdevtest be {SP1-4} 141 {SP3-30}
-> cdevtest be {SP1-3} 141 {SP3-30}
-> cdevtest be {SP1-2} 141 {SP3-30}
-> cdevtest be {SP1+1} 141 {SP3-30}
-> cdevtest be {SP1+4} 141 {SP3-30}
+> cdevtest be {SP1-4} 141 {SP3}
+> cdevtest be {SP1-3} 141 {SP3}
+> cdevtest be {SP1-2} 141 {SP3}
+> cdevtest be {SP1+1} 141 {SP3}
+> cdevtest be {SP1+4} 141 {SP3}
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); S=L[L.rfind('SRM40 reloaded'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'be=none' in l else 1); be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; print('SRM-40 counts after restart', be); sys.exit(0 if be == [8]*5 else 1)"
 > season set MID_WINTER
 > weather clear
 # the melt delay is 5 real minutes after the storm (SRM-36, r1211w2bs); the restart used part of it
 sleep 240
 > say SRM40 meltwatch
-> cdevtest watch {SP1-3} 141 {SP3-30} 24000 20 what=be
+> cdevtest watch {SP1-3} 141 {SP3} 24000 20 what=be
 > cdevtest tickwarp 24000
 waitlog verb=tickwarp end=done ticks=\d+ asked=24000 2400
 waitlog verb=watch end=done 300
 > cdevtest season {PB}
 > say SRM40 melted
-> cdevtest be {SP1-4} 141 {SP3-30}
-> cdevtest be {SP1-3} 141 {SP3-30}
-> cdevtest be {SP1-2} 141 {SP3-30}
-> cdevtest be {SP1+1} 141 {SP3-30}
-> cdevtest be {SP1+4} 141 {SP3-30}
-> cdevtest ages {SP1-4} 142 {SP3-30} {SP1-4} 146 {SP3-30} minecraft:snow prop=layers
-> cdevtest ages {SP1-3} 142 {SP3-30} {SP1-3} 146 {SP3-30} minecraft:snow prop=layers
-> cdevtest ages {SP1-2} 142 {SP3-30} {SP1-2} 146 {SP3-30} minecraft:snow prop=layers
-> cdevtest ages {SP1+1} 142 {SP3-30} {SP1+1} 146 {SP3-30} minecraft:snow prop=layers
-> cdevtest ages {SP1+4} 142 {SP3-30} {SP1+4} 146 {SP3-30} minecraft:snow prop=layers
+> cdevtest be {SP1-4} 141 {SP3}
+> cdevtest be {SP1-3} 141 {SP3}
+> cdevtest be {SP1-2} 141 {SP3}
+> cdevtest be {SP1+1} 141 {SP3}
+> cdevtest be {SP1+4} 141 {SP3}
+> cdevtest ages {SP1-4} 142 {SP3} {SP1-4} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1-3} 142 {SP3} {SP1-3} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1-2} 142 {SP3} {SP1-2} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1+1} 142 {SP3} {SP1+1} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1+4} 142 {SP3} {SP1+4} 146 {SP3} minecraft:snow prop=layers
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); t=re.findall(r'verb=season biome=\S+ type=(\S+)', L)[-1].upper(); hi=10 if t in ('FROZEN','WINTER') else 6 if t == 'COLD' else 3; W=L[L.rfind('SRM40 meltwatch'):L.rfind('SRM40 melted')]; S=L[L.rfind('SRM40 melted'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'nbt=none' in l or 'be=none' in l else 1); w=[n(l) for l in W.splitlines() if 'verb=watch t=' in l]; be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; tot=lambda h: sum(int(k)*int(v) for k,v in (p.split(':') for p in h.split(',') if ':' in p)); up=[tot(h) for h in re.findall(r'verb=ages block=minecraft:snow prop=layers n=\d+ mean=\S+ hist=(\S+)', S)[:5]]; col=[a+b for a,b in zip(be, up)]; big=max([a-b for a,b in zip(w, w[1:])] or [0]); print('SRM-40 type', t, 'natural top', hi, 'held', be, 'above', up, 'columns', col, 'largest watch drop', big, 'watch first/last', w[:1], w[-1:]); sys.exit(0 if len(col) == 5 and all(c <= hi + 1 for c in col) and big <= 2 else 1)"
-> fill {SP1-6} 140 {SP3-36} {SP1+9} 150 {SP3-24} minecraft:air
+> fill {SP1-6} 140 {SP3-6} {SP1+9} 150 {SP3+6} minecraft:air
 > pbot remove s40
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 

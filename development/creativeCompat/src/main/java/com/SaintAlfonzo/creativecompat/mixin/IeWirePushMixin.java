@@ -4,6 +4,7 @@ package com.SaintAlfonzo.creativecompat.mixin;
 import com.SaintAlfonzo.creativecommon.effect.ShockRules;
 import com.SaintAlfonzo.creativecommon.effect.Shocked;
 import com.SaintAlfonzo.creativecommon.effect.WireHold;
+import com.SaintAlfonzo.creativecompat.mobs.CrowShocks;
 
 import blusunrize.immersiveengineering.api.wires.WireCollisionData;
 import blusunrize.immersiveengineering.api.wires.localhandlers.WireDamageHandler;
@@ -30,7 +31,7 @@ public abstract class IeWirePushMixin {
 			target = "Lblusunrize/immersiveengineering/api/wires/utils/IElectricDamageSource;apply(Lnet/minecraft/world/entity/Entity;)Z"))
 	private boolean creativecompat$wireTouch(IElectricDamageSource damage, Entity target,
 			LivingEntity collided, BlockPos pos, WireCollisionData.CollisionInfo info) {
-		if (Shocked.immune(collided)) return false;
+		if (Shocked.immune(collided) || CrowShocks.spared(collided)) return false;
 		if (info.connection().type instanceof WireDamageHandler.IShockingWire wire) {
 			Vec3 a = info.intersectA(), b = info.intersectB();
 			WireHold.contact(collided, ShockRules.wireLevel(wire.getElectricSource().level),

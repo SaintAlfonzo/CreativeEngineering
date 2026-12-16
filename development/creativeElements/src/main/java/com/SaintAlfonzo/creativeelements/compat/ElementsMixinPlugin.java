@@ -102,6 +102,9 @@ public class ElementsMixinPlugin extends GatedMixinPlugin {
 			// Camouflage order on Framed Blocks and Copycats+ (surface/LastInserted*)
 			Map.entry("FramedDoubleCamoOrderMixin", List.of("framedblocks")),
 			Map.entry("CopycatMaterialOrderMixin", List.of("copycats")),
+			// blizzard snow, twice the flakes and speed (temperature/client/BlizzardSnow, row temperature #153)
+			Map.entry("PrettyRainBlizzardMixin", List.of("particlerain")),
+			Map.entry("PrettyRainSnowSpeedMixin", List.of("particlerain")),
 			// temperature phase 3: Cold Sweat's visual effects read the pack's body temperature (ColdSweatVisuals)
 			Map.entry("ColdSweatTempEffectMixin", List.of("cold_sweat")),
 			// CS-47: goats drop only Cold Sweat's fur (temperature #40)
@@ -124,6 +127,7 @@ public class ElementsMixinPlugin extends GatedMixinPlugin {
 			Map.entry("blockrunner", "[4.2.2,4.3)"),
 			Map.entry("botania", "[1.19.2-440.2-FORGE,1.19.2-441)"),
 			Map.entry("copycats", "[2.2.2+mc.1.19.2-forge,2.3)"),
+			Map.entry("particlerain", "[1.1.1,1.2)"),
 			Map.entry("snowrealmagic", "[6.5.4,6.6)"));
 
 	/** Every listed mod must be loaded. */

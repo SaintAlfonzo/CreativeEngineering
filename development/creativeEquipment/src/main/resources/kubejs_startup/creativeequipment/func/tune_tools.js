@@ -126,6 +126,8 @@ var i = global.item;
 	// ─────────────────────────────────── More Delight knives ─────────────────�
 	// Vanilla Wood / Stone tier values (More Delight 26.05.20, feature_writeup/more_delight.md 2.2); the installed
 	// 25.07.28 knives had mining speed 8 and harvest level 3-4. Damage on FD's 0.5 knife base; durability unchanged.
+	// Delightful's rose gold knife: the better of the copper and golden knife (gear-tuning #9; its own 900 uses, 3.5 damage)
+	if (global.has('delightful')) tune(i.rose_gold_knife, { damage: 3, attackSpeed: 2.0, miningSpeed: 12, durability: 180, enchantability: 22, miningLevel: 2 })
 	tune(i.wooden_knife, { damage: 1.5, attackSpeed: 2.0, miningSpeed: 2, enchantability: 15, miningLevel: 0 })
 	tune(i.stone_knife,  { damage: 2.5, attackSpeed: 2.0, miningSpeed: 4, enchantability: 5,  miningLevel: 1 })
 

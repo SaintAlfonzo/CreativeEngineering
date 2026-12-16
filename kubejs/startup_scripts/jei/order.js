@@ -89,6 +89,10 @@ global.jeiOrder.define({
 					jeiI.golden_boots, jeiI.goggle_golden_helmet, jeiI.golden_backtank, jeiI.golden_horse_armor,
 					jeiI.ce_gold_shield,
 				] },
+				{ id: 'rose_gold', sort: ['list', 'mod', 'creative'], list: [
+					jeiI.rose_gold_sword, jeiI.rose_gold_pickaxe, jeiI.rose_gold_axe, jeiI.rose_gold_shovel, jeiI.rose_gold_hoe,
+					jeiI.rose_gold_knife, jeiI.rose_gold_helmet, jeiI.rose_gold_chestplate, jeiI.rose_gold_leggings, jeiI.rose_gold_boots,
+				] },
 				{ id: 'diamond', sort: ['list', 'mod', 'creative'], list: [
 					jeiI.diamond_sword, jeiI.diamond_pickaxe, jeiI.diamond_axe, jeiI.diamond_shovel, jeiI.diamond_hoe,
 					jeiI.diamond_knife, jeiI.diamond_machete, jeiI.diamond_helmet, jeiI.diamond_chestplate, jeiI.diamond_leggings,

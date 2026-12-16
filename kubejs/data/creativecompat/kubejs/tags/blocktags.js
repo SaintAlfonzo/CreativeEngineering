@@ -10,6 +10,10 @@ ServerEvents.tags('block', e => {
 	t.mineable(e, 'pickaxe', 'diamond', b.monster_box, { exclusive: true })
 	t.add(e, b.t_create_non_movable, b.monster_box)
 
+	// Fans blow through a wet sponge (soapy air, compat/SoapyAir.java, dyeing #10), as Supplementaries' bellows do
+	t.add(e, b.t_create_fan_transparent, i.wet_sponge)
+	t.add(e, b.t_create_dd_industrial_fan_transparent, i.wet_sponge)
+
 	// Rubidium blends the vanilla grass block's tint per vertex across neighbors (biome blend > 0) but colors
 	// modded blocks flat per block, so Vinery's grass slab came out a shade off next to grass. This tag opts it in.
 	t.add(e, b.t_blendable_blocks, i.grass_slab)

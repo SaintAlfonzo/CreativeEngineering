@@ -5,6 +5,11 @@
   perf_suite.py resume RUN          continue after a runner kill, a signal or a reboot of the machine
   perf_suite.py status RUN
   perf_suite.py report RUN [--baseline OTHER_RUN]
+  perf_suite.py soak PLAN RUN [--feature WORD,WORD] [--hours H] [--rounds N]
+                                    unattended loop: the chosen scenarios round after round, each on a fresh server,
+                                    until the time or the rounds are over; ends with RUN/soak.md and RUN.zip
+  perf_suite.py features PLAN       every scenario with the words --feature finds it by
+  perf_suite.py bundle RUN [--jfr]  pack a run or a soak into perf/suite/RUN.zip
   perf_suite.py plan PLAN [--only ID] [--scale N] [--full] [--check-ids]
                                     dry print of every scenario's commands (ramps expanded into steps), no server;
                                     exit 1 if a command is over the RCON limit
@@ -33,6 +38,7 @@ import signal
 import subprocess
 import sys
 import time
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -484,8 +490,16 @@ def run_group(run, group, opts):
 	run.log(f"{gid}: done")
 
 
+def feature_words(sc):
+	"""What --feature searches: the id, the title and the scenario's own features=[...] list."""
+	return " ".join([sc["id"], sc.get("title", "")] + list(sc.get("features", []))).lower()
+
+
 def selected(sc, options):
 	only = options.get("only")
+	words = options.get("feature")
+	if words and not any(w.lower() in feature_words(sc) for w in words):
+		return False
 	if only:
 		# a ramp is picked whole by its id (STRS-20) or one step at a time (STRS-20@4)
 		return sc["id"] in only or sc.get("ramp_of") in only
@@ -535,12 +549,151 @@ def cmd_run(a):
 		sys.exit(f"run {a.run} exists; use resume, or pick a new name")
 	os.makedirs(run.dir, exist_ok=True)
 	importlib.import_module(a.plan)  # fail early on a bad plan
-	run.state = {"plan": a.plan, "created": int(time.time()), "status": "running", "groups": {}, "scenarios": {},
-				 "options": {"groups": a.groups.split(",") if a.groups else None,
-							 "only": a.only.split(",") if a.only else None, "scale": a.scale,
-							 "include_disabled": a.include_disabled, "hang_s": a.hang_s, "keep_srv": a.keep_srv}}
+	run.state = new_state(a)
 	run.save()
 	execute(run)
+
+
+def new_options(a):
+	return {"groups": a.groups.split(",") if a.groups else None, "only": a.only.split(",") if a.only else None,
+			"feature": a.feature.split(",") if a.feature else None, "scale": a.scale,
+			"include_disabled": a.include_disabled, "hang_s": a.hang_s, "keep_srv": a.keep_srv}
+
+
+def new_state(a):
+	return {"plan": a.plan, "created": int(time.time()), "status": "running", "groups": {}, "scenarios": {},
+			"options": new_options(a)}
+
+
+# ---------------------------------------------------------------- soak (performance-and-server #46)
+# A soak is a folder of ordinary runs, RUN/r01, RUN/r02 ...: every round boots a fresh server, so a failed round costs
+# only itself, and `resume RUN/r03` still works. soak.json keeps the plan, the deadline and the rounds done.
+
+def picked_groups(a, options):
+	"""Groups of the plan that still hold a chosen scenario, so a round never boots a server for nothing."""
+	return [g["id"] for g in plan_groups(a.plan, options) if any(selected(sc, options) for sc in expand(g["scenarios"]))]
+
+
+def cmd_soak(a):
+	base = os.path.join(RUNS, a.run)
+	soak_path = os.path.join(base, "soak.json")
+	groups = picked_groups(a, new_options(a))
+	if not groups:
+		sys.exit("no scenario matches; see: perf_suite.py features " + a.plan)
+	a.groups = ",".join(groups)
+	if os.path.exists(soak_path):
+		with open(soak_path) as fh:
+			soak = json.load(fh)
+	else:
+		os.makedirs(base, exist_ok=True)
+		soak = {"plan": a.plan, "started": int(time.time()), "hours": a.hours, "rounds": a.rounds, "done": []}
+	deadline = time.time() + a.hours * 3600 if a.hours else None
+	failed_in_row = 0
+	while not STOP["flag"]:
+		n = len(soak["done"]) + 1
+		if a.rounds and n > a.rounds or deadline and time.time() >= deadline:
+			break
+		if failed_in_row >= 3:
+			soak["stopped"] = "three rounds in a row without one good scenario"
+			break
+		run = Run(f"{a.run}/r{n:02d}")
+		if os.path.exists(run.state_path):  # the runner was killed inside this round
+			run.load()
+			run.state["status"] = "running"
+			run.log("resume")
+		else:
+			os.makedirs(run.dir, exist_ok=True)
+			run.state = new_state(a)
+			run.save()
+		try:
+			execute(run)
+		except Exception as e:  # recorded in the round's state; the next round starts clean
+			run.log(f"round ended with {e!r}")
+		if STOP["flag"]:
+			break  # the round stays open: the same soak command goes on with it
+		good = any(r.get("status") == "ok" for r in read_results(run.dir))
+		failed_in_row = 0 if good else failed_in_row + 1
+		soak["done"].append({"round": n, "ended": int(time.time()), "status": run.state["status"]})
+		with open(soak_path, "w") as fh:
+			json.dump(soak, fh, indent=1)
+		write_soak(base, a.run, soak)
+	with open(soak_path, "w") as fh:
+		json.dump(soak, fh, indent=1)
+	print(write_soak(base, a.run, soak))
+	print(bundle(a.run))
+
+
+def write_soak(base, name, soak):
+	"""soak.md: each scenario across the rounds, first against last, and every server that ended unasked."""
+	per, endings = {}, []
+	for d in soak["done"]:
+		for r in read_results(os.path.join(base, f"r{d['round']:02d}")):
+			per.setdefault(r["id"], []).append((d["round"], r))
+			if r.get("ending"):
+				endings.append((d["round"], r))
+	out = [f"# Soak {name}", "", f"Plan {soak['plan']}, {len(soak['done'])} rounds."]
+	if soak.get("stopped"):
+		out.append(f"Stopped early: {soak['stopped']}.")
+	out += ["", "| ID | Scenario | OK | Failed | MSPT mean first | last | worst | p95 worst | heap floor first | last |",
+			"|---|---|---|---|---|---|---|---|---|---|"]
+	for sid, rows in per.items():
+		ok = [r.get("window") or {} for _, r in rows if r.get("status") == "ok"]
+		means = [w["mspt_mean"] for w in ok if w.get("mspt_mean") is not None]
+		p95 = [w["mspt_p95"] for w in ok if w.get("mspt_p95") is not None]
+		heap = [w["heap_floor_mb"] for w in ok if w.get("heap_floor_mb") is not None]
+		out.append(f"| {sid} | {rows[0][1].get('title', '')} | {len(ok)} | {len(rows) - len(ok)} | "
+				   f"{means[0] if means else ''} | {means[-1] if means else ''} | {max(means) if means else ''} | "
+				   f"{max(p95) if p95 else ''} | {heap[0] if heap else ''} | {heap[-1] if heap else ''} |")
+	if endings:
+		out += ["", "## Servers that ended unasked", "", "| Round | ID | Cause | Found |", "|---|---|---|---|"]
+		for n, r in endings:
+			e = r["ending"]
+			out.append(f"| {n} | {r['id']} | {e.get('cause')} | {'; '.join(e.get('found', []))} |")
+	path = os.path.join(base, "soak.md")
+	with open(path, "w") as fh:
+		fh.write("\n".join(out) + "\n")
+	return path
+
+
+TEXT_EXT = (".md", ".json", ".jsonl", ".log", ".txt", ".csv", ".tsv")
+
+
+def bundle(name, jfr=False):
+	"""RUN.zip beside the run: reports, results, logs, endings and tick logs. Never the server folder, the RCON secret or
+	the pid file; recordings only with --jfr. The home folder's path becomes ~ in text files."""
+	base = os.path.join(RUNS, name)
+	if not os.path.isdir(base):
+		sys.exit(f"no run {name}")
+	out = base.rstrip("/") + ".zip"
+	home = os.path.expanduser("~").encode()
+	with zipfile.ZipFile(out + ".tmp", "w", zipfile.ZIP_DEFLATED) as z:
+		for d, subdirs, files in os.walk(base):
+			subdirs[:] = sorted(x for x in subdirs if x != "srv" and (jfr or x != "jfr"))
+			for f in sorted(files):
+				if f in ("rcon.secret", "runner.pid") or f.endswith(".zip") or not jfr and f.endswith(".jfr"):
+					continue
+				path = os.path.join(d, f)
+				arc = os.path.join(os.path.basename(base), os.path.relpath(path, base))
+				if f.endswith(TEXT_EXT):
+					with open(path, "rb") as fh:
+						z.writestr(arc, fh.read().replace(home, b"~"))
+				else:
+					z.write(path, arc)
+	os.replace(out + ".tmp", out)
+	return out
+
+
+def cmd_bundle(a):
+	print(bundle(a.run, a.jfr))
+
+
+def cmd_features(a):
+	for group in importlib.import_module(a.plan).GROUPS:
+		print(f"== group {group['id']}: {group.get('title')}")
+		for sc in group["scenarios"]:
+			off = "" if sc.get("enabled", True) else "  (off; --include-disabled)"
+			more = f"  [{', '.join(sc['features'])}]" if sc.get("features") else ""
+			print(f"   {sc['id']:8} {sc.get('title', '')}{more}{off}")
 
 
 def cmd_resume(a):
@@ -725,16 +878,28 @@ def write_summary(run_dir, name, baseline=None):
 def main():
 	ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	sub = ap.add_subparsers(dest="what", required=True)
-	r = sub.add_parser("run")
-	r.add_argument("plan")
-	r.add_argument("run")
-	r.add_argument("--groups")
-	r.add_argument("--only")
-	r.add_argument("--scale", type=int, default=1)
-	r.add_argument("--include-disabled", action="store_true")
-	r.add_argument("--hang-s", type=int, default=120)
-	r.add_argument("--keep-srv", action="store_true")
-	r.set_defaults(fn=cmd_run)
+	for name, fn in (("run", cmd_run), ("soak", cmd_soak)):
+		r = sub.add_parser(name)
+		r.add_argument("plan")
+		r.add_argument("run")
+		r.add_argument("--groups")
+		r.add_argument("--only")
+		r.add_argument("--feature", help="words; a scenario with one of them in its id, title or features list is chosen")
+		r.add_argument("--scale", type=int, default=1)
+		r.add_argument("--include-disabled", action="store_true")
+		r.add_argument("--hang-s", type=int, default=120)
+		r.add_argument("--keep-srv", action="store_true")
+		if name == "soak":
+			r.add_argument("--hours", type=float, help="no new round after this time; the round under way finishes")
+			r.add_argument("--rounds", type=int)
+		r.set_defaults(fn=fn)
+	p = sub.add_parser("features")
+	p.add_argument("plan")
+	p.set_defaults(fn=cmd_features)
+	p = sub.add_parser("bundle")
+	p.add_argument("run")
+	p.add_argument("--jfr", action="store_true", help="with the flight recordings")
+	p.set_defaults(fn=cmd_bundle)
 	for name, fn in (("resume", cmd_resume), ("status", cmd_status)):
 		p = sub.add_parser(name)
 		p.add_argument("run")
@@ -754,6 +919,8 @@ def main():
 	p.add_argument("--baseline")
 	p.set_defaults(fn=cmd_report)
 	a = ap.parse_args()
+	if a.what == "soak" and not a.hours and not a.rounds:
+		ap.error("soak needs --hours or --rounds")
 	a.fn(a)
 
 

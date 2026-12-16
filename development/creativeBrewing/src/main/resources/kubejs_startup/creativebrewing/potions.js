@@ -80,6 +80,13 @@ if (global.has('better_beacons')) {
 	}
 }
 
+// Cat's Grace (mobs/tweaks #16): the potions are Creative Common's, the whisker Creative Compat's
+if (global.has(global.item.cat_whisker)) {
+	CB_POTION_MIXES.push(
+		[global.item.cat_whisker, 'minecraft:strong_swiftness', 'creativecommon:cats_grace'],
+		[global.item.redstone,    'creativecommon:cats_grace',  'creativecommon:long_cats_grace'])
+}
+
 // Toxin and the Antidote (ruling DF23, ocean-foods #2): both potions are Creative Common's (effect/CommonPotions), one
 // each, no long or strong step. Toxin from Poison II + fugu slice (Ocean's Delight); the Antidote from Toxin + fermented
 // spider eye, or awkward + raw lionfish (Upgrade Aquatic). [reagent, fromPotion, toPotion]

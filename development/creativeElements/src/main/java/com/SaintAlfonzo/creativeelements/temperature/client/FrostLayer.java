@@ -30,7 +30,8 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 /**
  * Frost on players (row temperature #33; FC-2): the Minecraft 26.4 Frostbite frost layer (copied, frost pixels at the
  * feet, hands and shoulders) drawn on the player's legs and arms by stage: 1 legs (snowy feet), 2 legs and the lower
- * half of the arms (hands), 3 legs and whole arms (shoulders). "Painted on" (FC-2): just over the skin's outer layer,
+ * half of the arms (hands), 3 legs and whole arms (shoulders). "Painted on" (FC-2): just over the skin, or over its
+ * outer layer where the skin draws a sleeve or trouser leg ({@link SkinLayers}, row temperature #156),
  * or just over the armor worn there (boots or leggings on the legs, a chestplate on the arms), not bulging. The lower
  * arm is its own 6 px cube whose texture origin is moved down 6 px, so its sides show the lower half of the arm.
  */
@@ -39,13 +40,14 @@ public final class FrostLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
 	static final ResourceLocation TEXTURE = new ResourceLocation(CreativeElements.MOD_ID, "textures/entity/player_frost.png");
 
 	/** Skin outer layer is 0.25, inner armor 0.5, outer armor 1.0: just over each. */
-	static final ModelLayerLocation BARE = loc("bare"), INNER = loc("inner"), OUTER = loc("outer");
+	static final ModelLayerLocation SKIN = loc("skin"), BARE = loc("bare"), INNER = loc("inner"), OUTER = loc("outer");
 
 	private static ModelLayerLocation loc(String fit) {
 		return new ModelLayerLocation(new ResourceLocation(CreativeElements.MOD_ID, "player_frost"), fit);
 	}
 
 	public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+		event.registerLayerDefinition(SKIN, () -> mesh(0.02f));
 		event.registerLayerDefinition(BARE, () -> mesh(0.27f));
 		event.registerLayerDefinition(INNER, () -> mesh(0.52f));
 		event.registerLayerDefinition(OUTER, () -> mesh(1.02f));
@@ -76,10 +78,11 @@ public final class FrostLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
 		return LayerDefinition.create(mesh, 64, 64);
 	}
 
-	private final ModelPart bare, inner, outer;
+	private final ModelPart skin, bare, inner, outer;
 
 	public FrostLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent, EntityModelSet models) {
 		super(parent);
+		skin = models.bakeLayer(SKIN);
 		bare = models.bakeLayer(BARE);
 		inner = models.bakeLayer(INNER);
 		outer = models.bakeLayer(OUTER);
@@ -91,20 +94,26 @@ public final class FrostLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
 		Integer stage = TempClientState.FROST.get(player.getId());
 		if (stage == null || stage <= 0 || player.isInvisible()) return;
 		PlayerModel<AbstractClientPlayer> model = getParentModel();
-		VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+		VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCullZOffset(TEXTURE));
 		boolean slim = "slim".equals(player.getModelName());
 
 		ModelPart legs = !player.getItemBySlot(EquipmentSlot.FEET).isEmpty() ? outer
-				: !player.getItemBySlot(EquipmentSlot.LEGS).isEmpty() ? inner : bare;
-		part(legs, "right_leg", model.rightLeg, pose, vc, light);
-		part(legs, "left_leg", model.leftLeg, pose, vc, light);
+				: !player.getItemBySlot(EquipmentSlot.LEGS).isEmpty() ? inner : null;
+		int layers = SkinLayers.of(player);
+		part(legs != null ? legs : fit(player, layers, SkinLayers.RIGHT_LEG), "right_leg", model.rightLeg, pose, vc, light);
+		part(legs != null ? legs : fit(player, layers, SkinLayers.LEFT_LEG), "left_leg", model.leftLeg, pose, vc, light);
 		if (stage >= 2) {
-			ModelPart arms = !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty() ? outer : bare;
+			ModelPart arms = !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty() ? outer : null;
 			String piece = stage >= 3 ? "_arm" : "_hand";
 			String suffix = slim ? "_slim" : "";
-			part(arms, "right" + piece + suffix, model.rightArm, pose, vc, light);
-			part(arms, "left" + piece + suffix, model.leftArm, pose, vc, light);
+			part(arms != null ? arms : fit(player, layers, SkinLayers.RIGHT_ARM), "right" + piece + suffix, model.rightArm, pose, vc, light);
+			part(arms != null ? arms : fit(player, layers, SkinLayers.LEFT_ARM), "left" + piece + suffix, model.leftArm, pose, vc, light);
 		}
+	}
+
+	/** The bare limb's mesh: over the outer layer when it is drawn there, else on the skin. */
+	private ModelPart fit(AbstractClientPlayer player, int layers, SkinLayers.Limb limb) {
+		return (layers & limb.bit()) != 0 && player.isModelPartShown(limb.part()) ? bare : skin;
 	}
 
 	private static void part(ModelPart root, String name, ModelPart pose, PoseStack stack, VertexConsumer vc, int light) {

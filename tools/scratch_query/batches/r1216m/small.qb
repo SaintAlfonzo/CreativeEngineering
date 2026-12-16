@@ -1,0 +1,188 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216m: plan M small rows and the milk crash. Group A superflat.
+
+@@section 1
+@@title r1216m compound effects under milk and /effect clear; chicken feathers (plan_scratchpad_1214.md)
+@@family server/player/effects
+@@feature effects
+@@date 2026-12-16
+@@jars creativecommon creativecompat
+@@sources feature_writeup/effects.md feature_writeup/plan_scratchpad_1214.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/HeldEffectParts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/ChickenFeathers.java
+@@prep spawn-animals=true
+@@table
+
+## SQ-EF-44 | compound effects leave with their hidden parts under milk and /effect clear, without a crash
+@group A
+@commands four holders at once; milk; the four again; /effect clear; one holder cleared alone
+@absent creativecommon:cats_grace creativecommon:toxin (not in the older effect dump)
+@pass the server lives; no effect left after milk (Toxin and its parts may stay, milk does not cure it), none after clear; Fleet-Footed cleared alone takes Feather Feet along
+@fails effect/HeldEffectParts.dropLater (a removal inside the event is a ConcurrentModificationException)
+pace 1
+> forceload add 46980 27980 47020 28020
+sleep 4
+> pbot spawn efa 47000 -60 28000 minecraft:overworld survival
+sleep 4
+> effect give efa alexsmobs:fleet_footed 600 0
+> effect give efa botania:emptiness 600 0
+> effect give efa farmersrespite:caffeinated 600 0
+> effect give efa creativecommon:cats_grace 600 0
+sleep 5
+> pbot inv efa set 0 minecraft:milk_bucket 1
+> pbot inv efa select 0
+> pbot eat efa main
+sleep 4
+> cdevtest player efa
+> execute unless data entity efa ActiveEffects[0] run say efa clean after milk
+waitlog efa clean after milk 10
+> effect give efa alexsmobs:fleet_footed 600 0
+> effect give efa botania:emptiness 600 0
+> effect give efa creativecommon:toxin 600 0
+> effect give efa creativecommon:cats_grace 600 0
+sleep 5
+> effect clear efa
+sleep 1
+> execute unless data entity efa ActiveEffects[0] run say efa clean after clear
+waitlog efa clean after clear 10
+> effect give efa alexsmobs:fleet_footed 600 0
+sleep 1
+> cdevtest player efa
+waitlog verb=player name=efa effects=\S*feather_feet 10
+> effect clear efa alexsmobs:fleet_footed
+sleep 1
+> execute unless data entity efa ActiveEffects[0] run say efa clean after one
+waitlog efa clean after one 10
+
+## SQ-MOB-FEATHER-01 | a killed chicken pops 2 to 4 feathers in separate directions; a chick none
+@group A
+@family server/entities/mobs
+@commands five chickens killed one by one; the item entities and their motion right after; one chick
+@pass 2 to 4 single feathers each time, with different motions; normal meat drop kept; no feather from the chick
+@fails mobs/ChickenFeathers
+pace 1
+> forceload add 47980 27980 48020 28020
+sleep 4
+repeat 5
+> summon minecraft:chicken 48000 -60 28000 {Tags:["fth"],NoAI:1b}
+sleep 1
+> kill @e[tag=fth]
+> execute as @e[type=item,x=48000,y=-60,z=28000,distance=..8] run data get entity @s Pos
+> cdevtest items 48000 -60 28000 6
+sleep 1
+> kill @e[type=item,x=48000,y=-60,z=28000,distance=..8]
+end
+> summon minecraft:chicken 48000 -60 28000 {Tags:["fth"],NoAI:1b,Age:-24000}
+sleep 1
+> kill @e[tag=fth]
+> cdevtest items 48000 -60 28000 6
+sleep 2
+look five chickens: 2 to 4 feathers each, positions apart in different directions; the chick leaves none
+
+## SQ-NP-13 | failed Nether portal: the frame stands for half a second, then is crying obsidian; 16 durability gone, nobody hurt
+@group A
+@family server/entities/mobs
+@commands flint and steel in a 4 x 5 frame beside a survival bot
+@pass frame still obsidian right after the click, crying obsidian 1 s later, no portal block at any time; Damage 16; the bot keeps its health
+@fails dimension/PortalFailureEffects, dimension/PortalFailureHandler
+pace 0.1
+> forceload add 48980 27980 49040 28020
+sleep 4
+> pbot spawn npf 49001.5 -60 28002.5 minecraft:overworld survival
+sleep 4
+> pbot vulnerable npf on
+> fill 49000 -60 28000 49003 -56 28000 minecraft:obsidian
+> fill 49001 -59 28000 49002 -57 28000 minecraft:air
+
+sleep 1
+> cdevtest use 49001 -60 28000 as=npf held=minecraft:flint_and_steel face=up
+> execute if block 49000 -58 28000 minecraft:obsidian run say npf frame stands
+> execute if block 49001 -58 28000 minecraft:nether_portal run say npf portal block
+
+sleep 2
+expect held\S*=minecraft:flint_and_steel\S*Damage:16|Damage:16
+> execute if block 49000 -58 28000 minecraft:crying_obsidian run say npf ruined
+waitlog npf ruined 5
+> execute if block 49001 -59 28000 minecraft:soul_fire run say npf soul fire kept
+waitlog npf soul fire kept 5
+reject \] npf portal block
+> execute if entity @a[name=npf,nbt={Health:20.0f}] run say npf unhurt
+waitlog npf unhurt 5
+look whether "npf frame stands" was said right after the click (the half second wait)
+
+## SQ-STC-04 | Philip's Ruins templates place without a spawner; its seven spawn boxes load
+@group A
+@family server/worldgen/structures
+@commands place four templates that had spawners; count spawners; the spawn box line of the boot log
+@pass no spawner in any of the four; a [spawner-filter] line each; the boxes name no unknown structure or mob
+@fails worldgen/TemplateSpawnerFilter, spawn_boxes.json ruins_*
+pace 1
+> forceload add 49980 27980 50060 28060
+sleep 4
+> place template philipsruins:crypt_room8 50000 -59 28000
+> place template philipsruins:bone_dungeon_room3 50030 -59 28000
+> place template philipsruins:ocean_ruin3 50000 -59 28030
+> place template philipsruins:level_three_ruins4 50030 -59 28030
+sleep 2
+count Loaded template > 3
+> cdevtest count 49995 -60 27995 50058 -1 28058 minecraft:spawner
+waitlog verb=count .*\bn=0\b 20
+expect \[spawner-filter\] philipsruins:crypt_room8
+bootreject \[spawn-boxes\].*(no pool|no entity type|is in box)
+
+## SQ-DYE-30 | soapy air: a fan and bellows through a wet sponge beside a soap block wash blocks and items; without soap they do not
+@group A
+@family server/blocks/food
+@commands fan lanes with dirty glass, red wool and thrown red wool; the same lane without soap; a bellows lane
+@pass dirty glass becomes glass, red wool loses its dye (block and the whole thrown stack of 5); the lane without soap stays red; bellows wash their wool and stack too
+@fails compat/SoapyAir, SoapyWashingType, CreateFanSoapyAirMixin, BellowsSoapyAirMixin, tag create:fan_transparent
+pace 0.5
+> forceload add 50980 27980 51040 28040
+sleep 4
+
+> setblock 51000 -60 28000 create:creative_motor[facing=east]
+> setblock 51000 -60 28004 create:creative_motor[facing=east]
+> setblock 51000 -60 28008 create:creative_motor[facing=east]
+> setblock 51000 -60 28012 create:creative_motor[facing=east]
+> setblock 51002 -60 28000 minecraft:wet_sponge
+> setblock 51002 -59 28000 supplementaries:soap_block
+> setblock 51004 -60 28000 quark:dirty_glass
+> setblock 51002 -60 28004 minecraft:wet_sponge
+> setblock 51002 -59 28004 supplementaries:soap_block
+> setblock 51004 -60 28004 minecraft:red_wool
+> setblock 51002 -60 28008 minecraft:wet_sponge
+> setblock 51004 -60 28008 minecraft:red_wool
+> setblock 51002 -60 28012 minecraft:wet_sponge
+> setblock 51002 -59 28012 supplementaries:soap_block
+> setblock 51005 -60 28012 minecraft:stone
+> setblock 51004 -60 28011 minecraft:stone
+> setblock 51004 -60 28013 minecraft:stone
+> setblock 51003 -60 28011 minecraft:stone
+> setblock 51003 -60 28013 minecraft:stone
+> setblock 51001 -60 28000 create:encased_fan[facing=east]
+> setblock 51001 -60 28004 create:encased_fan[facing=east]
+> setblock 51001 -60 28008 create:encased_fan[facing=east]
+> setblock 51001 -60 28012 create:encased_fan[facing=east]
+> summon item 51003.5 -59.5 28012.5 {Item:{id:"minecraft:red_wool",Count:5b},PickupDelay:32767s}
+> setblock 51002 -60 28020 minecraft:wet_sponge
+> setblock 51002 -59 28020 supplementaries:soap_block
+> setblock 51005 -60 28020 minecraft:red_wool
+> setblock 51003 -60 28019 minecraft:stone
+> setblock 51003 -60 28021 minecraft:stone
+> setblock 51004 -60 28019 minecraft:stone
+> setblock 51004 -60 28021 minecraft:stone
+> setblock 51001 -60 28020 supplementaries:bellows[facing=east]
+> setblock 51001 -60 28021 minecraft:redstone_block
+> summon item 51003.5 -59.5 28020.5 {Item:{id:"minecraft:red_wool",Count:5b},PickupDelay:32767s}
+sleep 25
+> cdevtest state 51004 -60 28000
+> cdevtest state 51004 -60 28004
+> cdevtest state 51004 -60 28008
+> cdevtest state 51005 -60 28020
+waitlog verb=state pos=51004,-60,28000 state=minecraft:glass\b 10
+waitlog verb=state pos=51004,-60,28004 state=minecraft:white_wool 10
+waitlog verb=state pos=51004,-60,28008 state=minecraft:red_wool 10
+waitlog verb=state pos=51005,-60,28020 state=minecraft:white_wool 10
+> cdevtest items 51003 -60 28012 3
+waitlog verb=items .*minecraft:white_wool:5 10
+> cdevtest items 51003 -60 28020 3
+waitlog verb=items .*minecraft:white_wool:5 10

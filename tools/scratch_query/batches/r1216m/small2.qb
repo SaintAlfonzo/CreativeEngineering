@@ -1,0 +1,194 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216m: plan M rows built after the first pass. Group A superflat.
+
+@@section 1
+@@title r1216m cranberries under water, rose gold gear, bone teeth, crows on wires (plan_scratchpad_1214.md)
+@@family server/player/effects
+@@feature effects
+@@date 2026-12-16
+@@jars creativecommon creativecompat creativedelight creativeequipment creativeworldgen
+@@sources feature_writeup/plan_scratchpad_1214.md feature_writeup/crop_yields.md feature_writeup/visceral_heap.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/CranberryStem.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/RoseGoldGear.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapTeethFeature.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/CrowWires.java
+@@prep spawn-animals=true
+@@table
+
+## SQ-CRP-70 | cranberries under water: stem up to the surface, bush on top, double pick, depth limit
+@group A
+@family server/blocks/farming
+@commands a cranberry used on dirt under 3 blocks of water, bone meal to the surface, a ripe bush picked over water and on land; the same under 5 blocks of water
+@pass stem planted, three stems then a cranberry bush above the water; pick over water 2 to 4 berries (even), on land 1 to 2; nothing planted at 5 deep; a cut stem takes the rest down
+@absent creativedelight:cranberry_stem (new block, not in the dump yet)
+@fails crops/CranberryStem, mixin/fruitsdelight/FruitBushPickSoilYieldMixin
+pace 1
+> forceload add 50980 27980 51060 28020
+sleep 4
+> pbot spawn cran 51004.5 -56 28000.5 minecraft:overworld survival
+sleep 4
+> fill 50998 -61 27998 51002 -58 28002 minecraft:glass
+> fill 50999 -61 27999 51001 -61 28001 minecraft:dirt
+> fill 50999 -60 27999 51001 -58 28001 minecraft:water
+sleep 2
+> cdevtest use 51000 -61 28000 as=cran held=fruitsdelight:cranberry face=up
+> execute if block 51000 -60 28000 creativedelight:cranberry_stem run say cran planted
+waitlog cran planted 10
+repeat 3
+> cdevtest use 51000 -60 28000 as=cran held=minecraft:bone_meal face=up
+> cdevtest use 51000 -59 28000 as=cran held=minecraft:bone_meal face=up
+> cdevtest use 51000 -58 28000 as=cran held=minecraft:bone_meal face=up
+end
+> execute if block 51000 -58 28000 creativedelight:cranberry_stem if block 51000 -57 28000 fruitsdelight:cranberry_bush run say cran bush on top
+waitlog cran bush on top 10
+repeat 6
+> setblock 51000 -57 28000 fruitsdelight:cranberry_bush[age=4]
+> cdevtest use 51000 -57 28000 as=cran face=up
+> cdevtest items 51000 -57 28000 4
+> kill @e[type=item,x=51000,y=-57,z=28000,distance=..8]
+end
+> fill 51020 -61 28000 51020 -61 28000 minecraft:dirt
+repeat 6
+> setblock 51020 -60 28000 fruitsdelight:cranberry_bush[age=4]
+> cdevtest use 51020 -60 28000 as=cran face=up
+> cdevtest items 51020 -60 28000 4
+> kill @e[type=item,x=51020,y=-60,z=28000,distance=..8]
+end
+> setblock 51000 -60 28000 minecraft:water
+sleep 2
+> execute unless block 51000 -59 28000 creativedelight:cranberry_stem unless block 51000 -58 28000 creativedelight:cranberry_stem unless block 51000 -57 28000 fruitsdelight:cranberry_bush run say cran all down
+waitlog cran all down 10
+> fill 51038 -61 27998 51042 -56 28002 minecraft:glass
+> fill 51039 -61 27999 51041 -61 28001 minecraft:dirt
+> fill 51039 -60 27999 51041 -56 28001 minecraft:water
+sleep 2
+> cdevtest use 51040 -61 28000 as=cran held=fruitsdelight:cranberry face=up
+> execute if block 51040 -60 28000 minecraft:water run say cran too deep
+waitlog cran too deep 10
+look six picks over water: 2 to 4 berries each, always even; six on land: 1 or 2
+
+## SQ-GT-09 | rose gold gear: recipes from rose gold only, golden gear from gold only, the better stats of copper and gold
+@group A
+@family server/data/gear
+@absent creativeequipment:rose_gold_sword creativeequipment:rose_gold_pickaxe creativeequipment:rose_gold_helmet creativeequipment:rose_gold_chestplate creativeequipment:rose_gold_leggings creativeequipment:rose_gold_boots creativeequipment:rose_gold_axe creativeequipment:rose_gold_hoe (new items, not in the dump yet)
+@commands craft swords, pickaxes and helmets from both ingots; golden apple from rose gold; a bot in the full set; mine diamond ore
+@pass rose gold ingots make the rose gold piece, gold ingots the golden one, never the other; the golden apple still takes rose gold; full set: armor 13, knockback resistance 0.4 like copper, Luck and Conductive; diamond ore drops
+@fails equipment/rose_gold_gear.js, metal/rose_gold_interchange.js, gear/RoseGoldGear
+pace 1
+> forceload add 51980 27980 52020 28020
+sleep 4
+> pbot spawn rgg 52000.5 -60 28000.5 minecraft:overworld survival
+sleep 4
+> zc3 craft rgg mca:rose_gold_ingot|-|-|mca:rose_gold_ingot|-|-|minecraft:stick|-|-
+expect craft: recipe \S+ -> 1 creativeequipment:rose_gold_sword
+> zc3 craft rgg minecraft:gold_ingot|-|-|minecraft:gold_ingot|-|-|minecraft:stick|-|-
+expect craft: recipe \S+ -> 1 minecraft:golden_sword
+> zc3 craft rgg mca:rose_gold_ingot|mca:rose_gold_ingot|mca:rose_gold_ingot|mca:rose_gold_ingot|-|mca:rose_gold_ingot|-|-|-
+expect craft: recipe \S+ -> 1 creativeequipment:rose_gold_helmet
+> zc3 craft rgg minecraft:gold_ingot|minecraft:gold_ingot|minecraft:gold_ingot|minecraft:gold_ingot|-|minecraft:gold_ingot|-|-|-
+expect craft: recipe \S+ -> 1 minecraft:golden_helmet
+> cdevtest makes minecraft:golden_pickaxe
+> cdevtest makes creativeequipment:rose_gold_pickaxe
+> cdevtest uses mca:rose_gold_ingot
+sleep 2
+> item replace entity rgg armor.head with creativeequipment:rose_gold_helmet
+> item replace entity rgg armor.chest with creativeequipment:rose_gold_chestplate
+> item replace entity rgg armor.legs with creativeequipment:rose_gold_leggings
+> item replace entity rgg armor.feet with creativeequipment:rose_gold_boots
+sleep 4
+> attribute rgg minecraft:generic.armor get
+expect is 13\.0
+> attribute rgg minecraft:generic.knockback_resistance get
+> cdevtest player rgg
+expect verb=player name=rgg effects=\S*luck
+> item replace entity rgg armor.head with everythingcopper:copper_helmet
+> item replace entity rgg armor.chest with everythingcopper:copper_chestplate
+> item replace entity rgg armor.legs with everythingcopper:copper_leggings
+> item replace entity rgg armor.feet with everythingcopper:copper_boots
+sleep 2
+> attribute rgg minecraft:generic.knockback_resistance get
+> item replace entity rgg weapon.mainhand with creativeequipment:rose_gold_axe
+sleep 1
+> attribute rgg minecraft:generic.attack_damage get
+expect is 8\.8
+> item replace entity rgg weapon.mainhand with creativeequipment:rose_gold_hoe
+sleep 1
+> attribute rgg minecraft:generic.attack_damage get
+expect is 1\.0
+> setblock 52004 -60 28004 minecraft:diamond_ore
+> cdevtest break 52004 -60 28004 held=creativeequipment:rose_gold_pickaxe keep
+expect drops=minecraft:diamond
+reject craft: no recipe
+look the rose gold set and the copper set give the same knockback resistance; "uses mca:rose_gold_ingot" lists no golden tool or armor but still the golden food
+
+## SQ-VH-22 | bone teeth: `heap_teeth` stands on flesh floors and hangs from flesh ceilings, on nothing else
+@group A
+@family server/worldgen/features
+@commands a flesh floor and ceiling 24 apart in air; `/place feature creativeworldgen:heap_teeth` at 12 spots; the same over stone; bone blocks counted by layer
+@pass bone blocks near the floor and near the ceiling, at least 3 open layers between them; none over stone; every count line positive
+@fails visceralheap/HeapTeethFeature, packs/biomesoplenty+creativeflesh/data/creativeworldgen
+pace 1
+> forceload add 52980 27980 53060 28040
+sleep 4
+> fill 52990 0 27990 53030 0 28030 biomesoplenty:flesh
+> fill 52990 25 27990 53030 25 28030 biomesoplenty:porous_flesh
+pace 0.3
+repeat 3
+> place feature creativeworldgen:heap_teeth 52996 12 27996
+> place feature creativeworldgen:heap_teeth 53008 12 27996
+> place feature creativeworldgen:heap_teeth 53022 12 27996
+> place feature creativeworldgen:heap_teeth 52996 12 28010
+> place feature creativeworldgen:heap_teeth 53010 12 28010
+> place feature creativeworldgen:heap_teeth 53022 12 28010
+> place feature creativeworldgen:heap_teeth 52996 12 28022
+> place feature creativeworldgen:heap_teeth 53010 12 28022
+> place feature creativeworldgen:heap_teeth 53022 12 28022
+end
+pace 1
+expect Placed "creativeworldgen:heap_teeth"
+> cdevtest count 52990 1 27990 53030 3 28030 minecraft:bone_block
+> cdevtest count 52990 4 27990 53030 12 28030 minecraft:bone_block
+> cdevtest count 52990 13 27990 53030 21 28030 minecraft:bone_block
+> cdevtest count 52990 22 27990 53030 24 28030 minecraft:bone_block
+> cdevtest count 52990 0 27990 53030 0 28030 minecraft:bone_block
+> fill 53042 0 27990 53056 0 28004 minecraft:stone
+> fill 53042 25 27990 53056 25 28004 minecraft:stone
+> place feature creativeworldgen:heap_teeth 53049 12 27997
+> cdevtest count 53042 1 27990 53056 24 28004 minecraft:bone_block
+look counts: layers 1 to 3 and 22 to 24 positive, floor layer 0, over stone 0 and the place command failed there
+
+## SQ-NB-03 | crows sit on a live wire, unharmed; a rare one fills a made-up charge; a steep wire stays empty
+@group A
+@family server/entities/mobs
+@commands two poles 14 apart with a live LV copper wire, one steep wire; a chicken on the wire as control; eight crows for 2.5 minutes
+@pass at least one crow still at wire height (y -53 to -51) with the same position twice; every crow at full health; the chicken hurt or dead; a charged crow on the wire has ForgeData creativecompat:crow_charge above 0
+@fails mobs/CrowWires, mobs/CrowShocks, mixin/IeWirePushMixin
+pace 0.3
+> forceload add 53980 27980 54040 28040
+sleep 4
+> fill 54000 -60 28000 54000 -54 28000 minecraft:stone
+> setblock 54000 -53 28000 immersiveengineering:capacitor_creative
+> setblock 54000 -52 28000 immersiveengineering:connector_lv[facing=down]
+> fill 54014 -60 28000 54014 -53 28000 minecraft:stone
+> setblock 54014 -52 28000 immersiveengineering:connector_lv[facing=down]
+sleep 1
+> cdevtest use 54014 -52 28000 held=immersiveengineering:wirecoil_copper{linkingPos:{X:54000,Y:-52,Z:28000,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=up stand=54014,-60,28003
+expect verb=use main=empty off=empty state="immersiveengineering:connector_lv\[
+> summon minecraft:chicken 54007 -52.6 28000.5 {Tags:["cwc"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b}
+> summon alexsmobs:crow 54003 -59 28003 {Tags:["cwr"],UUID:[I;7,0,0,1],PersistenceRequired:1b}
+> summon alexsmobs:crow 54005 -59 28003 {Tags:["cwr"],UUID:[I;7,0,0,2],PersistenceRequired:1b}
+> summon alexsmobs:crow 54007 -59 28003 {Tags:["cwr"],UUID:[I;7,0,0,4],PersistenceRequired:1b}
+> summon alexsmobs:crow 54009 -59 28003 {Tags:["cwr"],UUID:[I;7,0,0,8],PersistenceRequired:1b}
+> summon alexsmobs:crow 54003 -59 27997 {Tags:["cwr"],UUID:[I;7,0,0,16],PersistenceRequired:1b}
+> summon alexsmobs:crow 54005 -59 27997 {Tags:["cwr"],UUID:[I;7,0,0,32],PersistenceRequired:1b}
+> summon alexsmobs:crow 54007 -59 27997 {Tags:["cwr"],UUID:[I;7,0,0,600],PersistenceRequired:1b}
+> summon alexsmobs:crow 54009 -59 27997 {Tags:["cwr"],UUID:[I;7,0,0,700],PersistenceRequired:1b}
+pace 1
+repeat 12
+sleep 12
+> execute as @e[tag=cwr,x=53999,y=-54,z=27999,dx=16,dy=3,dz=3] run data get entity @s Pos
+end
+> execute as @e[tag=cwr] run data get entity @s Health
+> execute as @e[tag=cwr] run data get entity @s ForgeData
+> execute as @e[tag=cwr,x=53999,y=-54,z=27999,dx=16,dy=3,dz=3] run data get entity @s Pos
+sleep 2
+> execute as @e[tag=cwr,x=53999,y=-54,z=27999,dx=16,dy=3,dz=3] run data get entity @s Pos
+> data get entity @e[tag=cwc,limit=1] Health
+look a crow with the same position over several samples at wire height; all crow healths equal the maximum (8); chicken dead or below 4

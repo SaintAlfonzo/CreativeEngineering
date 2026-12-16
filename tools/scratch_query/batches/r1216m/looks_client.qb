@@ -1,0 +1,351 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216m client: looks of the plan M rows and of the plan A bug rows. Capture-driver client.
+
+@@section 1
+@@title r1216m client looks: menus, names, tooltips, portal failure, feathers, soapy air, cranberries, rose gold, teeth, crow, frost, sweat, blizzard
+@@family client/screens/interface
+@@feature creative_compat
+@@phase client
+@@date 2026-12-16
+@@jars creativecommon creativecompat creativedelight creativeequipment creativeworldgen creativemagic creativeelements
+@@sources feature_writeup/plan_scratchpad_1214.md feature_writeup/plan_creative_atmosphere.md feature_writeup/testing/user_checks.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog/ConfigsButton.java kubejs/client_scripts/namechanges.js development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension/PortalFailureEffects.java development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/temperature/client/SkinLayers.java
+
+## CQ-INT-36 | pause menu: no config buttons of Cold Sweat, Create, Tweaked Controllers, Quark and Vintage Improvements; the wrench opens Create's mod config list
+@group client
+@client true
+@commands the pause menu; its widget list; a click on the wrench button
+@pass one wrench and one What's New book in the Options row and nothing else beside the vanilla buttons; the wrench opens a screen that lists mods with a config
+@fails changelog/ConfigsButton; the button switches in quark-common, create-client, vintageimprovements-client, createtweakedcontrollers-client, coldsweat/client
+do {"macro": "clean_shot"}
+do [{"press": "escape"}, {"wait": "screen:PauseScreen"}, {"wait": 5}]
+do {"widgets": true}
+shot pause
+do {"click_widget": {"class": "ConfigsButton", "n": 0}}
+do {"wait": 10}
+do {"screen_info": true}
+shot config_list
+do {"screen": "close"}
+look pause: wrench right of the Options row, the book right of it, no other mod buttons; config_list: a list of mods
+
+## CQ-NAM-17 | Create: Dreams & Desires' Item Stockpile reads Item Silo
+@group client
+@client true
+@commands the tooltip name
+@pass Item Silo
+@fails kubejs/client_scripts/namechanges.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"tooltip_text": "create_dd:item_stockpile", "expect": "Item Silo"}
+
+## CQ-TT-27 | clothing and temperature tooltip lines share the level colors
+@group client
+@client true
+@commands tooltip shots of fur and cool clothing, a hot and a cold food, a temperature armor with Ctrl
+@pass cold words in the cold level icons' colors, warm words in the warm ones', amounts and limits the same; nothing too dark to read
+@fails temperature/TempColors, TempTooltips, clothing_tooltips.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"tooltip": "cold_sweat:goat_fur_chestplate"}
+do {"wait": 5}
+shot fur_parka
+do {"tooltip": "cold_sweat:chameleon_chestplate"}
+do {"wait": 5}
+shot thermoweave
+do {"tooltip": "cold_sweat:goat_fur_chestplate", "shift": true}
+do {"wait": 5}
+shot fur_parka_shift
+do {"tooltip": "minecraft:leather_chestplate"}
+do {"wait": 5}
+shot leather
+do {"tooltip": "minecraft:blaze_powder"}
+do {"wait": 5}
+shot blaze_powder
+do {"screen": "close"}
+
+## CQ-NP-14 | failed Nether portal: souls and purple dust in the portal's shape, then a burst that turns them white
+@group client
+@client true
+@commands a 4 x 5 obsidian frame lit by hand; shots at 5, 12 and 20 ticks
+@pass purple dust and souls fill the inner area first; a burst with white dust after half a second; the frame turns to crying obsidian
+@fails dimension/PortalFailureEffects
+do {"macro": "clean_shot"}
+> time set 14000
+> fill 6092 119 -8 6108 130 12 minecraft:air
+> fill 6092 119 -8 6108 119 12 minecraft:smooth_stone
+> fill 6098 120 0 6101 124 0 minecraft:obsidian
+> fill 6099 121 0 6100 123 0 minecraft:air
+> item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+do {"slot": 0}
+do {"look": {"from": "6100 120 3.2", "at": "6099 120 0"}}
+do {"wait": 10}
+do [{"use": true}, {"look": {"from": "6100 121 6.5", "yaw": 180, "pitch": 0}}, {"wait": 2}]
+shot portal_a hide=hud,hand
+do {"wait": 5}
+shot portal_b hide=hud,hand
+do {"wait": 8}
+shot portal_c hide=hud,hand
+do {"wait": 20}
+shot portal_end hide=hud,hand
+do {"macro": "clean_shot_end"}
+
+## CQ-MOB-FEATHER-02 | a killed chicken throws its feathers outward
+@group client
+@client true
+@commands a chicken killed in view; shots 4 and 10 ticks later
+@pass 2 to 4 feathers fly apart, each its own way
+@fails mobs/ChickenFeathers
+do {"macro": "clean_shot"}
+> fill 6192 119 -8 6208 130 12 minecraft:air
+> fill 6192 119 -8 6208 119 12 minecraft:smooth_stone
+do {"look": {"from": "6200.5 121 4.5", "at": "6200 120 0"}}
+> summon minecraft:chicken 6200.5 120 0.5 {Tags:["cqf"],NoAI:1b}
+do {"wait": 15}
+do [{"cmd": "kill @e[tag=cqf]"}, {"wait": 2}]
+shot feathers_a hide=hud,hand
+do {"wait": 5}
+shot feathers_b hide=hud,hand
+
+## CQ-DYE-31 | soapy air: bubbles in the fan's stream behind the soap and wet sponge
+@group client
+@client true
+@commands a running fan with wet sponge and soap, red wool at the end, another without soap
+@pass soap bubbles or a pink tint in the first lane only; its wool turns white
+@fails compat/SoapyWashingType
+do {"macro": "clean_shot"}
+> fill 6292 119 -8 6312 130 12 minecraft:air
+> fill 6292 119 -8 6312 119 12 minecraft:smooth_stone
+> setblock 6302 120 0 minecraft:wet_sponge
+> setblock 6302 121 0 supplementaries:soap_block
+> setblock 6302 120 4 minecraft:wet_sponge
+> setblock 6306 120 0 minecraft:red_wool
+> setblock 6306 120 4 minecraft:red_wool
+> setblock 6300 120 0 create:creative_motor[facing=east]
+> setblock 6300 120 4 create:creative_motor[facing=east]
+> setblock 6301 120 0 create:encased_fan[facing=east]
+> setblock 6301 120 4 create:encased_fan[facing=east]
+do {"look": {"from": "6304.5 124 8.5", "at": "6304 120 2"}}
+do {"wait": 60}
+shot soapy_air hide=hud,hand
+do {"wait": 400}
+shot soapy_air_done hide=hud,hand
+
+## CQ-CRP-71 | cranberries under water: stems like kelp, the fruit bush floating on the surface at each stage
+@group client
+@client true
+@commands a glass tank 3 deep with stems under cranberry bushes of age 0 to 4
+@pass stems line up under each bush, no gap at the water surface, the bush looks right on the water
+@absent creativedelight:cranberry_stem (new block, not in the dump yet)
+@fails models block/cranberry_stem.json, crops/CranberryStem
+do {"macro": "clean_shot"}
+> fill 6392 119 -8 6412 130 12 minecraft:air
+> fill 6396 119 -2 6408 123 2 minecraft:glass
+> fill 6397 119 -1 6407 119 1 minecraft:dirt
+> fill 6397 120 -1 6407 122 1 minecraft:water
+> fill 6397 123 -1 6407 123 1 minecraft:air
+> fill 6398 120 0 6398 122 0 creativedelight:cranberry_stem
+> setblock 6398 123 0 fruitsdelight:cranberry_bush[age=0]
+> fill 6400 120 0 6400 122 0 creativedelight:cranberry_stem
+> setblock 6400 123 0 fruitsdelight:cranberry_bush[age=1]
+> fill 6402 120 0 6402 122 0 creativedelight:cranberry_stem
+> setblock 6402 123 0 fruitsdelight:cranberry_bush[age=2]
+> fill 6404 120 0 6404 122 0 creativedelight:cranberry_stem
+> setblock 6404 123 0 fruitsdelight:cranberry_bush[age=3]
+> fill 6406 120 0 6406 122 0 creativedelight:cranberry_stem
+> setblock 6406 123 0 fruitsdelight:cranberry_bush[age=4]
+do {"look": {"from": "6402.5 124 6.5", "at": "6402 122 0"}}
+do {"wait": 20}
+shot stems_side hide=hud,hand
+do {"look": {"from": "6402.5 126.5 3.5", "at": "6402 123 0"}}
+do {"wait": 10}
+shot stems_top hide=hud,hand
+
+## CQ-GT-10 | rose gold gear worn and in hand
+@group client
+@client true
+@commands an armor stand and the player in the set, the five tools in hand and in item frames
+@pass rose gold (pink) color, wooden sticks, no missing texture; the armor bar has the set's color
+@absent creativeequipment:rose_gold_helmet creativeequipment:rose_gold_chestplate creativeequipment:rose_gold_leggings creativeequipment:rose_gold_boots creativeequipment:rose_gold_sword creativeequipment:rose_gold_pickaxe creativeequipment:rose_gold_axe creativeequipment:rose_gold_shovel creativeequipment:rose_gold_hoe (new items)
+@fails textures item/rose_gold_*.png, models/armor/rose_gold_layer_*.png, DetailArmorBarCompat
+do {"macro": "clean_shot"}
+> fill 6492 119 -8 6512 130 12 minecraft:air
+> fill 6492 119 -8 6512 119 12 minecraft:smooth_stone
+> fill 6494 120 -1 6508 124 -1 minecraft:white_concrete
+> summon minecraft:armor_stand 6500.5 120 0.5 {ShowArms:1b,NoBasePlate:1b,ArmorItems:[{id:"creativeequipment:rose_gold_boots",Count:1b},{id:"creativeequipment:rose_gold_leggings",Count:1b},{id:"creativeequipment:rose_gold_chestplate",Count:1b},{id:"creativeequipment:rose_gold_helmet",Count:1b}],HandItems:[{id:"creativeequipment:rose_gold_sword",Count:1b},{id:"creativeequipment:rose_gold_axe",Count:1b}]}
+> summon minecraft:item_frame 6502 122 0 {Facing:3b,Item:{id:"creativeequipment:rose_gold_sword",Count:1b}}
+> summon minecraft:item_frame 6503 122 0 {Facing:3b,Item:{id:"creativeequipment:rose_gold_pickaxe",Count:1b}}
+> summon minecraft:item_frame 6504 122 0 {Facing:3b,Item:{id:"creativeequipment:rose_gold_axe",Count:1b}}
+> summon minecraft:item_frame 6503 121 0 {Facing:3b,Item:{id:"creativeequipment:rose_gold_shovel",Count:1b}}
+> summon minecraft:item_frame 6504 121 0 {Facing:3b,Item:{id:"creativeequipment:rose_gold_hoe",Count:1b}}
+> item replace entity @s armor.head with creativeequipment:rose_gold_helmet
+> item replace entity @s armor.chest with creativeequipment:rose_gold_chestplate
+> item replace entity @s armor.legs with creativeequipment:rose_gold_leggings
+> item replace entity @s armor.feet with creativeequipment:rose_gold_boots
+> item replace entity @s hotbar.0 with creativeequipment:rose_gold_pickaxe
+do {"slot": 0}
+do {"look": {"from": "6502 121 4", "at": "6502 121 0"}}
+do {"wait": 20}
+shot rose_gold_set hide=hud
+> gamemode survival
+do {"wait": 10}
+shot rose_gold_hud
+> gamemode creative
+do {"screen": "inventory"}
+do {"wait": 10}
+shot rose_gold_worn
+do {"screen": "close"}
+do {"tooltip": "creativeequipment:rose_gold_pickaxe"}
+do {"wait": 5}
+shot rose_gold_tooltip
+do {"screen": "close"}
+
+## CQ-VH-23 | bone teeth in a flesh cave
+@group client
+@client true
+@commands a flesh hall with `/place feature creativeworldgen:heap_teeth`
+@pass teeth taper from floor and ceiling like stalagmites; they read as teeth
+@fails visceralheap/HeapTeethFeature
+do {"macro": "clean_shot"}
+> forceload add 6580 -20 6620 20
+sleep 3
+> fill 6586 112 -14 6614 112 14 biomesoplenty:flesh
+> fill 6586 113 -14 6614 124 14 minecraft:air
+> fill 6586 125 -14 6614 135 14 minecraft:air
+> fill 6586 136 -14 6614 136 14 biomesoplenty:porous_flesh
+repeat 3
+do {"cmd": "place feature creativeworldgen:heap_teeth 6594 124 -8", "allow_fail": true}
+do {"cmd": "place feature creativeworldgen:heap_teeth 6606 124 -8", "allow_fail": true}
+do {"cmd": "place feature creativeworldgen:heap_teeth 6600 124 0", "allow_fail": true}
+end
+> effect give @s minecraft:night_vision 600
+do {"look": {"from": "6600 120 13", "at": "6600 120 -4"}}
+do {"wait": 30}
+shot teeth hide=hud,hand
+do {"look": {"from": "6600 116 8", "at": "6600 114 -2"}}
+do {"wait": 10}
+shot teeth_floor hide=hud,hand
+> effect clear @s
+
+## CQ-NB-04 | a crow sits on a wire
+@group client
+@client true
+@commands a copper wire between two poles, four crows, 3 minutes
+@pass a crow rests with its feet on the wire, not in or above it, across its direction
+@fails mobs/CrowWires
+do {"macro": "clean_shot"}
+> forceload add 6680 -20 6720 20
+sleep 3
+> fill 6694 119 -6 6712 130 6 minecraft:air
+> fill 6694 119 -6 6712 119 6 minecraft:grass_block
+> fill 6696 120 0 6696 125 0 minecraft:stone
+> setblock 6696 126 0 immersiveengineering:connector_lv[facing=down]
+> fill 6710 120 0 6710 125 0 minecraft:stone
+> setblock 6710 126 0 immersiveengineering:connector_lv[facing=down]
+sleep 1
+> cdevtest use 6710 126 0 held=immersiveengineering:wirecoil_copper{linkingPos:{X:6696,Y:126,Z:0,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=up s
+> summon alexsmobs:crow 6700 120 3 {Tags:["cqc"],PersistenceRequired:1b,UUID:[I;7,0,0,1]}
+> summon alexsmobs:crow 6702 120 3 {Tags:["cqc"],PersistenceRequired:1b,UUID:[I;7,0,0,2]}
+> summon alexsmobs:crow 6704 120 3 {Tags:["cqc"],PersistenceRequired:1b,UUID:[I;7,0,0,4]}
+> summon alexsmobs:crow 6706 120 3 {Tags:["cqc"],PersistenceRequired:1b,UUID:[I;7,0,0,8]}
+> gamemode spectator @s
+> tp @s 6703 126 14 180 5
+sleep 60
+shot crow_a hide=hud,hand
+sleep 45
+shot crow_b hide=hud,hand
+sleep 45
+shot crow_c hide=hud,hand
+> gamemode creative @s
+> kill @e[tag=cqc]
+
+## CQ-CSW-248 | frost on a bare-armed skin hugs the arm
+@group client
+@client true
+@commands the Frost effect on the player, front and back view without armor, with a fur parka
+@pass the frost and snow layers sit tight on arms and legs, no gap like a wide sleeve; over clothes they sit on the clothes
+@absent frostbittenbackport:freezing (own effect, newer than the effect dump)
+@fails temperature/client/SkinLayers, FrostLayer
+do {"macro": "clean_shot"}
+> fill 6792 119 -8 6808 130 12 minecraft:air
+> fill 6792 119 -8 6808 119 12 minecraft:smooth_stone
+do {"look": {"from": "6800.5 120 2.5", "yaw": 180, "pitch": 5}}
+> gamemode survival
+> effect give @s frostbittenbackport:freezing 60 3
+do {"press": "key.togglePerspective"}
+do {"wait": 80}
+shot frost_back hide=hud
+do {"press": "key.togglePerspective"}
+do {"wait": 10}
+shot frost_front hide=hud
+> item replace entity @s armor.chest with cold_sweat:goat_fur_chestplate
+do {"wait": 40}
+shot frost_parka hide=hud
+do {"press": "key.togglePerspective"}
+> gamemode creative
+> effect clear @s
+
+## CQ-CSW-249 | sweat drops splash on the ground
+@group client
+@client true
+@commands a hot survival player seen from behind for a few seconds
+@pass a small splash where a drop lands
+@absent creativeelements:burning creativeelements:hot (registered after the last dump)
+@fails temperature/client/BodyCues.sweatDrop
+do {"macro": "clean_shot"}
+do {"look": {"from": "6800.5 120 2.5", "yaw": 180, "pitch": 5}}
+> gamemode survival
+> effect give @s minecraft:fire_resistance 60
+> effect give @s creativeelements:burning 60
+do {"press": "key.togglePerspective"}
+do {"wait": 60}
+shot sweat_a hide=hud
+do {"wait": 6}
+shot sweat_b hide=hud
+do {"wait": 6}
+shot sweat_c hide=hud
+do [{"press": "key.togglePerspective"}, {"press": "key.togglePerspective"}]
+> gamemode creative
+> effect clear @s
+
+## CQ-CSW-250 | blizzard snow: denser and faster than plain snowfall
+@group client
+@client true
+@commands a taiga in mid winter: snowfall, then thunder, same view
+@pass the thunder shots have clearly more flakes, slanted by the wind
+@fails temperature/client/BlizzardSnow, PrettyRainBlizzardMixin, PrettyRainSnowSpeedMixin
+do {"macro": "clean_shot"}
+> season set MID_WINTER
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> gamemode creative
+do {"cmd": "execute positioned {SP1} 0 {SP3} positioned over motion_blocking run tp @s ~ ~2 ~ 0 5", "allow_fail": true}
+> tp @s {SP1} 140 {SP3} 0 5
+> weather rain 10000
+sleep 30
+shot snowfall hide=hud,hand
+> weather thunder 10000
+sleep 20
+shot blizzard_a hide=hud,hand
+sleep 3
+shot blizzard_b hide=hud,hand
+> weather clear
+> season set EARLY_SUMMER
+do {"macro": "clean_shot_end"}
+
+## CQ-INT-38 | splashes on flowing water stay low
+@group client
+@client true
+@commands a 6 block waterfall into a basin, seen from the side
+@pass droplets hop at most half a block above the water, where the water moves
+@fails client/FlowingSplash, mixin/FlowingSplashSpeedMixin
+do {"macro": "clean_shot"}
+> fill 6892 119 -8 6908 132 12 minecraft:air
+> fill 6892 119 -8 6908 119 12 minecraft:stone
+> fill 6896 120 -4 6904 121 4 minecraft:stone
+> fill 6897 120 -3 6903 121 3 minecraft:water
+> fill 6899 122 -5 6901 127 -4 minecraft:stone
+> setblock 6900 128 -4 minecraft:water
+do {"look": {"from": "6900.5 124 7.5", "at": "6900 122 -2"}}
+do {"wait": 100}
+shot waterfall_a hide=hud,hand
+do {"wait": 5}
+shot waterfall_b hide=hud,hand

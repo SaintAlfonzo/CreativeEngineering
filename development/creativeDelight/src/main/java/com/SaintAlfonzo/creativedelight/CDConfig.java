@@ -449,6 +449,7 @@ public final class CDConfig {
 		public final ForgeConfigSpec.DoubleValue redBonusChance;
 		public final ForgeConfigSpec.DoubleValue greenBonusChance;
 		public final ForgeConfigSpec.DoubleValue yellowBonusChance;
+		public final ForgeConfigSpec.DoubleValue cranberryWaterYield;
 		public final SoilYield SOIL_YIELD;
 
 		private CropDrops(ForgeConfigSpec.Builder b) {
@@ -483,9 +484,15 @@ public final class CDConfig {
 					.defineInRange("yellowBonusChance", 0.15, 0.0, 1.0);
 
 			b.pop(); // bell_peppers
+			cranberryWaterYield = b.comment(
+					"Fruits Delight cranberries planted under water: the berries picked from a bush above water are",
+					"multiplied by this. 1 = the same as a bush on land."
+			).defineInRange("cranberryWaterYield", 2.0, 1.0, 8.0);
 			SOIL_YIELD = new SoilYield(b);
 			b.pop(); // crop_drops
 		}
+
+		public double cranberryWaterYield() { return SPEC.isLoaded() ? cranberryWaterYield.get() : 2.0; }
 	}
 
 	/**

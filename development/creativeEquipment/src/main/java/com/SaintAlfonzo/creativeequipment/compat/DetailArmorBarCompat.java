@@ -253,6 +253,11 @@ public class DetailArmorBarCompat {
 				"immersive_armors:robe_helmet", "immersive_armors:robe_chestplate",
 				"immersive_armors:robe_leggings", "immersive_armors:robe_boots");
 
+		// Rose gold (gear/RoseGoldGear)
+		recolor(new Color(0xEDB36C),
+				"creativeequipment:rose_gold_helmet", "creativeequipment:rose_gold_chestplate",
+				"creativeequipment:rose_gold_leggings", "creativeequipment:rose_gold_boots");
+
 		// Copper - Weathered gear obtainable?
 		Color copperBase = new Color(0xC26B4C);
 		recolor(copperBase,

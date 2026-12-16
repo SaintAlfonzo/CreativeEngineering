@@ -17,15 +17,24 @@ ItemEvents.tooltip(e => {
 	var id = tag => String(tag).replace(/^#/, '')
 	var WARM = id(i.t_freeze_immune_wearables), COOL = id(i.t_cool_clothing)
 	var FOOD_WARM = id(i.t_food_warm), FOOD_COLD = id(i.t_food_cold), FOOD_SPICY = id(i.t_food_spicy)
-	var warm = Text.of(T.buildTooltipLine(['Warm clothing', T.col.gold]))
-	var cool = Text.of(T.buildTooltipLine(['Cool clothing', T.col.aqua]))
+	var HOT = id(i.t_clothing_warm_cold)
+	// the temperature icons' background colors (temperature/TempColors.java, row tooltips #27): only the words that name
+	// the family or the temperature are colored
+	var tone = { chilly: '#BCCCE9', warm: '#FFC100', hot: '#E38A1D' }
+	var named = (name, color, rest) => {
+		var line = Text.of(name).color(color)
+		return rest ? Text.of('').append(line).append(Text.of(rest).color(T.col.gray)) : line
+	}
+	var warm = named('Warm clothing', tone.warm)
+	var hot = named('Warm clothing', tone.hot)
+	var cool = named('Cool clothing', tone.chilly)
 	var cosmetic = Text.of(T.buildTooltipLine(['Works in a cosmetic armor slot', T.col.dark_gray]))
-	var foodWarm = Text.of(T.buildTooltipLine(['Warming food: 1 level warmer for 3 minutes', T.col.gold]))
-	var foodCold = Text.of(T.buildTooltipLine(['Cooling food: 1 level cooler for 3 minutes', T.col.aqua]))
-	var foodSpicy = Text.of(T.buildTooltipLine(['Spicy food: 2 levels warmer for 3 minutes, no heat penalties', T.col.red]))
+	var foodWarm = named('Warming food', tone.warm, ': 1 level warmer for 3 minutes')
+	var foodCold = named('Cooling food', tone.chilly, ': 1 level cooler for 3 minutes')
+	var foodSpicy = named('Spicy food', tone.hot, ': 2 levels warmer for 3 minutes, no heat penalties')
 	e.addAdvancedToAll((item, advanced, text) => {
 		var w = item.hasTag(WARM), c = item.hasTag(COOL)
-		if (w) text.add(warm)
+		if (w) text.add(item.hasTag(HOT) ? hot : warm)
 		if (c) text.add(cool)
 		if (w || c) text.add(cosmetic)
 		if (item.hasTag(FOOD_SPICY)) text.add(foodSpicy)

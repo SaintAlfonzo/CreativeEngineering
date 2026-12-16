@@ -32,8 +32,7 @@ public final class OxidationJeiData {
 		out.addProperty("waxed_key", OxidationItemData.WAXED_KEY);
 		out.addProperty("supplementaries", ModList.get().isLoaded("supplementaries"));
 		JsonArray items = new JsonArray();
-		// in-world tool rows: only targets that are placed blocks (no item-only target, the loose coin)
-		for (Item item : OxidationCreativeTab.blockTargetItems()) items.add(Registry.ITEM.getKey(item).toString());
+		for (Item item : OxidationCreativeTab.targetItems()) items.add(Registry.ITEM.getKey(item).toString());
 		out.add("items", items);
 		JsonArray transitions = new JsonArray();
 		for (OxidationRules.Transition t : OxidationRules.transitions()) {

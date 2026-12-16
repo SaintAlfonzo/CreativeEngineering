@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Sends a line to the message slot above the hotbar (the jukebox "Now playing" line), tagged with its source and type
- * so that a later message handler can order and prioritize lines from different senders.
+ * so that Creative Compat's handler (client/HotbarLines) shows lines from different senders one at a time, by priority.
  *
  * <p>The tag travels in the component's style insertion ({@code cehotbar:<source>/<type>}), which is not drawn. Without
  * a handler the line shows as any vanilla overlay message does. A handler reads it on the client from the overlay

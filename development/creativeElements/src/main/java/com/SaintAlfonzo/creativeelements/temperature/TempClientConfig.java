@@ -20,6 +20,8 @@ public final class TempClientConfig {
 	/** Visible body cues on players and mobs (row temperature #96, CS-182). */
 	public static final ForgeConfigSpec.BooleanValue BODY_CUES;
 	public static final ForgeConfigSpec.IntValue BODY_CUE_RANGE;
+	/** Flakes and speed of Pretty Rain's snow in a blizzard (row temperature #153). */
+	public static final ForgeConfigSpec.DoubleValue BLIZZARD_SNOW;
 	/** The heart badge on the freezing and burning effect icons (CS-218, row temperature #26); read live. */
 	public static final ForgeConfigSpec.BooleanValue EFFECT_ICON_BADGES;
 
@@ -59,6 +61,8 @@ public final class TempClientConfig {
 				"at warm and hotter, breath puffs at chilly and colder (row temperature #96). Also follows the Particles video setting.")
 				.define("bodyCues", true);
 		BODY_CUE_RANGE = b.comment("How far away, in blocks, those signs show.").defineInRange("bodyCueRange", 24, 4, 64);
+		BLIZZARD_SNOW = b.comment("Snow in a blizzard: this many times the flakes and the speed (Pretty Rain).")
+				.defineInRange("blizzardSnow", 2.0, 1.0, 4.0);
 		EFFECT_ICON_BADGES = b.comment("Show the freezing and burning heart badge on effect icons (JEI effect pages).")
 				.define("effectIconBadges", true);
 		b.pop();

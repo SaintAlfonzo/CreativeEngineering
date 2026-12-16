@@ -402,7 +402,8 @@ public final class MobTemperature {
 			add(n, replace(mob, EquipmentSlot.FEET, item("immersive_armors:prismarine_boots"), cold));
 		}
 		double need = cold ? Math.max(-want, MobRules.coldNeed(pr, min, p)) : want;
-		int k = MobRules.villagerPieceCount(need, mp.gearPoints, r.nextDouble());
+		int k = Math.max(MobRules.villagerPieceCount(need, mp.gearPoints, r.nextDouble()),
+				MobRules.villagerLeastPieces(want, mp.villagerAcclimation, mp.gearPoints));
 		if (!mob.getItemBySlot(EquipmentSlot.FEET).isEmpty()) k--;
 		for (String slot : MobRules.villagerSlots(4, r.nextDouble())) {
 			if (k <= 0) break;
@@ -559,6 +560,17 @@ public final class MobTemperature {
 		}
 		// water mobs: no acclimation (row temperature #110), also for ones saved with a spawn shift before the fix
 		double shift = pr.kind() == Kind.WATER ? 0 : Acclimation.get(mob);
+		if (mob instanceof AbstractVillager && !(mob instanceof net.minecraft.world.entity.npc.WanderingTrader)
+				&& Acclimation.max(mob) > mp.villagerAcclimation) {
+			// villagers saved under a higher cap (CA-22)
+			Acclimation.setMax(mob, mp.villagerAcclimation);
+			Acclimation.set(mob, shift);
+			shift = Acclimation.get(mob);
+		}
+		if (MobRules.soaked(pr, mob.isInWater(), reading, p)) {
+			shift = Math.max(0, shift);
+			warm = 0;
+		}
 		double felt = MobRules.felt(reading, shift, warm, cool, mp, p);
 		// warm bugs read their own point scale (CS-202); every other mob the plain level
 		TempScale.Level lv = pr.kind() == Kind.BUG && !pr.depthAcclimated() ? MobRules.bugLevel(pr, felt, p) : TempScale.levelOf(felt, p);

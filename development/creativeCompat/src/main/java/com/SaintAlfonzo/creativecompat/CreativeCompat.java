@@ -95,6 +95,11 @@ public class CreativeCompat {
 		}
 		// golem farm cooldown (plan_small_fixes_1116.md R2)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.GolemCooldown::onDeath);
+		MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOW, com.SaintAlfonzo.creativecompat.mobs.ChickenFeathers::onDrops);
+		// crows rest on wires (new-blocks #3)
+		if (ModList.get().isLoaded("alexsmobs") && ModList.get().isLoaded("immersiveengineering")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.CrowWires::onJoin);
+		}
 
 		// Portal Gun dyeing (portalgun/, plan_portal_gun.md 4): the serializer names the gun only by id, so it registers
 		// always; its recipe JSON loads only with the mod.
@@ -128,6 +133,8 @@ public class CreativeCompat {
 		// Manager), Curios and Cosmetic Armor open from each other (client/InventoryButtons).
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			com.SaintAlfonzo.creativecompat.client.InventoryButtons.register(modEventBus);
+			// tagged lines above the hotbar wait for each other (row interface #41)
+			com.SaintAlfonzo.creativecompat.client.HotbarLines.register();
 		}
 		// Cosmetic Curios items worn in cosmetic armor slots or on an armor stand (compat/CosmeticFit)
 		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("curios")) {
@@ -188,6 +195,9 @@ public class CreativeCompat {
 			// pet beds bring pets back whole (feature_writeup/plan_pet_overhaul.md)
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetRevival.class);
 			com.SaintAlfonzo.creativecompat.pets.MountBedBlock.register(modEventBus);
+			// cats in wander mode or at play shed whiskers
+			com.SaintAlfonzo.creativecompat.cats.CatWhiskers.register(modEventBus);
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatWhiskers::onTick);
 			// a hovered pet name in chat shows the pet and its stats
 			com.SaintAlfonzo.creativecompat.pets.PetCard.register();
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.pets.PetCard::onLogout);
@@ -221,6 +231,10 @@ public class CreativeCompat {
 	private static void commonSetup(FMLCommonSetupEvent event) {
 		// Glow berries and glow lichen in Supplementaries' flower box (checks Supplementaries itself).
 		event.enqueueWork(PlantBoxModels::commonSetup);
+		// Fans through a soapy sponge (dyeing #10)
+		if (ModList.get().isLoaded("create") && ModList.get().isLoaded("supplementaries")) {
+			event.enqueueWork(() -> com.SaintAlfonzo.creativecompat.compat.SoapyWashingType.register());
+		}
 	}
 
 	/** Client half: MOD bus, client only. */

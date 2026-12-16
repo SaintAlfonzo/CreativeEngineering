@@ -26,6 +26,7 @@ public final class ElementsMixinSwitches {
 
 	static {
 		put("BoatIceFrictionMixin", "Boat-only block friction ([boat_friction]).");
+		put("FrozenMobGripMixin", "Frozen mobs do not slip on ice.");
 		put("InsideBlocksMixin", "Pass-through blocks: each entity's pass-through state and the movement hook "
 				+ "([surface.passthrough]). Off: entities walk through as vanilla.");
 		put("BlockStatePassMixin", "Pass-through blocks: the tier cached on each block state (off: looked up each time).");

@@ -69,6 +69,8 @@ ef.shocked = 'creativecommon:shocked';
 ef.toxin = 'creativecommon:toxin';
 // Antidote (TODO ocean-foods #2, DF23): instant, removes Toxin and Poison; registered in Java (effect/Toxin)
 ef.antidote = 'creativecommon:antidote';
+// Cat's Grace (mobs/tweaks #16): registered in Java (effect/CatsGrace)
+ef.cats_grace = 'creativecommon:cats_grace';
 
 // ############################## Keys added by tools/literal_id_swap.py ##############################
 // Ids used two or more times as literals in scripts (plan_rules_fixes.md section 7).

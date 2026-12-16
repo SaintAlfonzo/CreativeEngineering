@@ -14,6 +14,8 @@
   "creativedelight.cookware.holds": "Holds:",
   "creativedelight.cookware.holds_entry": " %s x %s",
   "creativedelight.wthit.kettle_tank.value": "%s %s / %s",
+  "block.creativedelight.cranberry_stem": "Cranberry Stem",
+  "creativedelight.cranberry_stem.too_deep": "Cranberries need still water at most %s blocks deep, open above",
   "block.creativedelight.treated_stick": "Treated Stick",
   "block.creativedelight.treated_stick_tomatoes": "Tomatoes",
   "creativedelight.jei.flavor": "Flavor",

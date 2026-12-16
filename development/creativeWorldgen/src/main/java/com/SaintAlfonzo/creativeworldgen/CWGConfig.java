@@ -350,6 +350,7 @@ public final class CWGConfig {
 		public final ForgeConfigSpec.BooleanValue templateBlockSwaps;
 		public final ForgeConfigSpec.BooleanValue spawnBoxes;
 		public final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> removeSpawners;
+		public final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> removeSpawnersIn;
 		public final ForgeConfigSpec.BooleanValue permafrostMerge;
 		public final ForgeConfigSpec.BooleanValue mulberrySapling;
 		public final ForgeConfigSpec.BooleanValue firstTickWater;
@@ -437,6 +438,9 @@ public final class CWGConfig {
 					"TemplateSpawnerFilter); the spawn boxes take their place. A template that loses one also loses its spawners with",
 					"no mob. Empty list: every spawner stays. Rejoin; new chunks only.")
 					.defineList("removeSpawners", java.util.List.of("minecraft:pillager"), o -> o instanceof String);
+			removeSpawnersIn = b.comment("Mods (namespaces) whose structure templates lose every mob spawner, whatever it spawns; the spawn boxes take",
+					"their place. Rejoin; new chunks only.")
+					.defineList("removeSpawnersIn", java.util.List.of("philipsruins"), o -> o instanceof String);
 			permafrostMerge = b.comment("Quark's frozen peaks cave style lays Immersive Weathering's permafrost on floors, ceilings and pillars",
 					"instead of Quark's own block (renamed Froststone; Creative Common QuarkPermafrostStyleMixin). Walls stay packed ice.",
 					"Off: Quark's block. New chunks only.")

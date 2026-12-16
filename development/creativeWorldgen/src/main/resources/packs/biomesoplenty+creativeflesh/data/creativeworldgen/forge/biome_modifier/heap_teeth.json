@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "biomesoplenty:visceral_heap"
+  ],
+  "features": [
+    "creativeworldgen:heap_teeth"
+  ],
+  "step": "underground_decoration"
+}

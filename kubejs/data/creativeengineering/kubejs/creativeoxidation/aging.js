@@ -11,7 +11,7 @@
 //      kubejs/server_scripts/other/feature_ports.js, recipes unchanged; ids were creativecompat:createsplashing/)
 //   c. Staged Create, Create Deco and Design n' Decor copper blocks: spout and fan splashing with the
 //      creativeoxidation:staged input (R10: "unaffected" matches only an item with no stage tag) and the stage in the
-//      result's NBT (CreativeOxidationStage); 37 items x 3 stages x 2 = 222 recipes
+//      result's NBT (CreativeOxidationStage); 35 items x 3 stages x 2 = 210 recipes
 //   d. Iron rusting (I11): Immersive Weathering's chain plain -> exposed -> weathered -> rusted for cut and plate iron
 //      (block, slab, stairs, vertical slab) and iron bars, door, trapdoor: spout and fan splashing, 33 x 2 = 66 recipes
 ServerEvents.recipes(e => {
@@ -39,21 +39,20 @@ ServerEvents.recipes(e => {
 		}
 	})
 
-	// c: staged copper blocks (the items of OxidationTargets; glass and encased fluid pipes have no item of their own,
-	// the coin stack block is placed by the coin stack item; the loose coin is an item-only target, plan R28)
+	// c: staged copper blocks (the items of OxidationTargets; glass and encased fluid pipes have no item of their own)
 	var stagedItems = [i.copper_casing, i.cr_pipe, i.mechanical_pump, i.smart_fluid_pipe, i.cr_fluid_valve, i.copper_valve_handle,
 		i.cr_tank, i.hose_pulley, i.item_drain, i.spout, i.portable_fluid_interface, i.steam_engine, i.copper_ladder,
 		i.ornate_copper_bars, i.copper_scaffolding, i.copper_door,
-		i.blue_copper_lamp, i.copper_bars, i.copper_bars_overlay, i.copper_catwalk, i.copper_catwalk_stairs, i.copper_coin, i.copper_coinstack,
+		i.blue_copper_lamp, i.copper_bars, i.copper_bars_overlay, i.copper_catwalk, i.copper_catwalk_stairs,
 		i.copper_hull, i.copper_mesh_fence, i.copper_sheet_metal, i.copper_support, i.green_copper_lamp, i.locked_copper_door,
 		i.red_copper_lamp, i.yellow_copper_lamp,
 		i.design_decor_copper_boiler, i.copper_bolt, i.design_decor_copper_catwalk, i.copper_floodlight, i.copper_large_chain, i.copper_light]
 	var stages = ['unaffected', 'exposed', 'weathered', 'oxidized']
-	// breakDrops NEVER (plan R24): oxidation is only visual, no staged item recipes
-	// (the headless Rhino harness has no member class: ALWAYS, the default)
-	var itemsObtainable = true
-	try { itemsObtainable = Java.loadClass('com.SaintAlfonzo.creativeoxidation.OxidationConfig').stagedItemsObtainable() } catch (err) { }
-	if (itemsObtainable) stagedItems.filter(id => global.has(id)).forEach(id => {
+	// [items] waterAging off (plan R51, R67): no spout or fan recipes for staged items
+	// (the headless Rhino harness has no member class: on, the default)
+	var waterAging = true
+	try { waterAging = Java.loadClass('com.SaintAlfonzo.creativeoxidation.OxidationConfig').waterAging() } catch (err) { }
+	if (waterAging) stagedItems.filter(id => global.has(id)).forEach(id => {
 		// staged/<namespace>/<path>_<stage>: Create and Create Deco both have copper_bars
 		var name = id.replace(':', '/')
 		for (var s = 0; s < 3; s++) {

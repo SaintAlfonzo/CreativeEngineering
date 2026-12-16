@@ -59,7 +59,12 @@ public final class CozyCats {
 				&& cat.featureState().mode() == CatMode.STAY;
 	}
 
-	/** DI command 0 (follow, DI's default) on a Cozy cat, so DI's follow goal mixin never holds it in DI stay / wander. */
+	static boolean inWander(Entity entity) {
+		return entity instanceof ImprovedCatEntity cat && cat.hasReadableData()
+				&& cat.featureState().mode() == CatMode.WANDER;
+	}
+
+	/** DI command 0 (wander, DI's default) on a Cozy cat, so DI's follow goal mixin never holds it in DI stay / wander. */
 	static void clearDiCommand(Cat cat) {
 		if (cat instanceof ImprovedCatEntity && cat instanceof IComandableMob commandable && commandable.getCommand() != 0) {
 			commandable.setCommand(0);

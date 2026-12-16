@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216b: bug rows of the four plans. Group A superflat.
+
+@@section 1
+@@title r1216b MCA armor task keeps a villager's own clothes (temperature #124)
+@@family server/entities/mobs
+@@feature temperature
+@@date 2026-12-16
+@@jars creativecompat
+@@sources feature_writeup/plan_creative_atmosphere.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/VillagerClothes.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/McaArmorKeepsClothesMixin.java
+@@table
+
+## SQ-MCA-10 | MCA armor on and off leaves a villager's own clothes on; armor from the inventory goes over them and they come back
+@group A
+@commands a villager in leather boots, chestplate and cap with an iron chestplate in the MCA inventory; MCA's wearArmor flag set on, then off, 15 s each
+@pass on: iron chestplate, leather boots and cap still worn; off: leather chestplate (its red dye kept), boots and cap worn, the iron chestplate still in the inventory
+@fails compat/VillagerClothes (own / issued), mixin/McaArmorKeepsClothesMixin not applied
+pace 1
+> forceload add 44200 28000 44210 28010
+> gamerule doMobSpawning false
+sleep 4
+> pbot spawn mcw 44203 -60 28009 minecraft:overworld creative
+> fill 44200 -60 28000 44206 -57 28006 minecraft:glass hollow
+> summon mca:male_villager 44203.5 -59 28003.5 {PersistenceRequired:1b,CustomName:'{"text":"mcv"}',Tags:["mcv"],ForgeData:{"creativeelements:mob_temp_init":1b},ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{id:"minecraft:leather_chestplate",Count:1b,tag:{display:{color:11546150}}},{id:"minecraft:leather_helmet",Count:1b}],Inventory:[{id:"minecraft:iron_chestplate",Count:1b}]}
+sleep 12
+> say MCW before
+> data get entity @e[tag=mcv,limit=1] ArmorItems
+> data get entity @e[tag=mcv,limit=1] Inventory
+> data get entity @e[tag=mcv,limit=1] wearArmor
+> mcawear 1
+waitlog mcawear. on=true villagers=1 10
+sleep 15
+> say MCW on
+> data get entity @e[tag=mcv,limit=1] ArmorItems
+> data get entity @e[tag=mcv,limit=1] ForgeData
+> mcawear 0
+waitlog mcawear. on=false villagers=1 10
+sleep 15
+> say MCW off
+> data get entity @e[tag=mcv,limit=1] ArmorItems
+> data get entity @e[tag=mcv,limit=1] Inventory
+> data get entity @e[tag=mcv,limit=1] ForgeData
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rfind('MCW before'):]; on=L[L.find('MCW on'):L.find('MCW off')]; off=L[L.find('MCW off'):]; a=lambda s: next(l for l in s.splitlines() if 'entity data' in l); x,y=a(on),a(off); ok=all(i in x for i in ('leather_boots','leather_helmet','iron_chestplate')) and 'leather_chestplate' not in x and all(i in y for i in ('leather_boots','leather_helmet','leather_chestplate','11546150')) and 'iron_chestplate' not in y and 'iron_chestplate' in off; print('SQ-MCA-10', ok, '| on', x[-260:], '| off', y[-260:]); sys.exit(0 if ok else 1)"
+> kill @e[tag=mcv]
+> pbot remove mcw
+> fill 44200 -60 28000 44206 -57 28006 minecraft:air
+> forceload remove 44200 28000 44210 28010

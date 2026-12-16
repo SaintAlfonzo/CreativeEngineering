@@ -231,6 +231,13 @@ ItemEvents.tooltip(e => {
 	);
 	addTooltipPattern(e, 'framedblocks:*double*', ['Hybrid block: each part holds its own camo', col.norm]);
 
+// ############################## Soapy Air ##############################
+
+	// compat/SoapyAir.java (dyeing.md)
+	addTooltips(e,
+		[[i.soap_block, i.wet_sponge], ['A fan or bellows blowing through a wet sponge beside a soap block cleans dirty glass and washes out dye', col.norm]]
+	);
+
 // ############################## Flower Pots ##############################
 
 	// Wall-mountable plant boxes (feature_writeup/flower_pots.md 3.2.7)

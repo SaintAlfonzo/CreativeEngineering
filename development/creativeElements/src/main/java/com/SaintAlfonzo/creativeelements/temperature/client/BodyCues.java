@@ -28,8 +28,8 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 /**
  * Visible body cues on players and mobs in view (row temperature #96, CS-182; rules {@link CueRules}): water drops
- * while wet (falling water drips), white sweat droplets sliding down the body at warm and hotter (falling water drips
- * tinted white, slow and short-lived), breath puffs leaving the mouth at chilly and colder (white cloud puffs, the
+ * while wet (falling water drips), white sweat droplets sliding down the body at warm and hotter, then falling and
+ * splashing (falling water drips tinted white), breath puffs leaving the mouth at chilly and colder (white cloud puffs, the
  * smoke sprites, translucent, drifting forward and up). Levels and players' wetness come from the server
  * ({@link TempClientState#CUES}); mobs' wetness is worked out here from water and rain. Vanilla particles only, tinted
  * by code. Skipped: invisible entities, spectators, the camera entity in first person (its own breath and sweat are
@@ -52,6 +52,7 @@ public final class BodyCues {
 		LocalPlayer me = mc.player;
 		ClientLevel level = mc.level;
 		if (me == null || level == null || mc.isPaused()) return;
+		letGo();
 		if (!TempClientConfig.BODY_CUES.get()) return;
 		int setting = mc.options.particles().get().getId();
 		if (setting >= 2) return;
@@ -99,18 +100,42 @@ public final class BodyCues {
 		if (p != null) p.scale(CueRules.dripScale(wet));
 	}
 
-	/** A white droplet on the body surface, upper half, sliding down slowly and gone before it reaches the ground. */
+	/** A white droplet on the body surface, upper half: slides down slowly, then falls and splashes where it lands. */
 	private static void sweat(Minecraft mc, LivingEntity e, RandomSource r, Level lv) {
 		double a = r.nextDouble() * Math.PI * 2;
 		double rad = e.getBbWidth() * 0.5 + 0.03;
 		double x = e.getX() + Math.cos(a) * rad, z = e.getZ() + Math.sin(a) * rad;
 		double y = e.getY() + e.getBbHeight() * (0.55 + r.nextDouble() * 0.38);
+		sweatDrop(mc, x, y, z, CueRules.sweatScale(lv), 8 + r.nextInt(7));
+	}
+
+	/** A sliding drop and the tick it lets go. */
+	private record Drop(Particle particle, long letGo) {}
+
+	private static final java.util.ArrayDeque<Drop> SLIDING = new java.util.ArrayDeque<>();
+	private static long now;
+
+	/**
+	 * A white sweat droplet that slides for {@code slide} ticks, then falls like any drip; vanilla's falling water turns
+	 * into a splash on the ground (row temperature #133). Also the player's own in first person ({@link TempClientFx}).
+	 */
+	static void sweatDrop(Minecraft mc, double x, double y, double z, float scale, int slide) {
 		Particle p = spawn(mc, ParticleTypes.FALLING_WATER, x, y, z, 0, -0.005, 0);
 		if (p == null) return;
 		p.setColor(1f, 1f, 1f);
-		p.scale(CueRules.sweatScale(lv));
-		p.setLifetime(8 + r.nextInt(7));
+		p.scale(scale);
+		p.setLifetime(slide + 60);
 		slow(p, 0.008f);
+		if (SLIDING.size() < 256) SLIDING.add(new Drop(p, now + slide));
+	}
+
+	private static void letGo() {
+		now++;
+		SLIDING.removeIf(d -> {
+			if (now < d.letGo() && d.particle().isAlive()) return false;
+			slow(d.particle(), 0.06f); // vanilla's drip
+			return true;
+		});
 	}
 
 	/** One breath: a few white puffs from the mouth, moving forward from the face, drifting up and fading out. */
@@ -182,6 +207,7 @@ public final class BodyCues {
 
 	public static void clear() {
 		MOB_WET.clear();
+		SLIDING.clear();
 		ticks = 0;
 	}
 }

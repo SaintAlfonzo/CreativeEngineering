@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216b client: looks of the bug rows. Capture-driver client on a copy of the r1216b normal world (seed 8675309).
+
+@@section 1
+@@title r1216b floodlight hood, fluid valve window, Distant Horizons oceans, Portable Wardrobe keys
+@@family client/screens/gear
+@@feature bugs
+@@phase client
+@@date 2026-12-16
+@@jars creativecompat creativeworldgen
+@@sources feature_writeup/plan_scratchpad_1214.md feature_writeup/old_plans_need_execute/plan_creative_oxidation.md
+@@code kubejs/assets/design_decor/models/block/frontlight kubejs/assets/create/models/block/fluid_valve development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/NoiseChunkDistantSurfaceMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/PortableWardrobeKeyMixin.java
+
+## CQ-BUG-01 | Copper Floodlight has its hood as a block; the Fluid Valve's window shows its pointer
+@group client
+@client true
+@commands floodlights on and off, fluid valves open and closed, horizontal and vertical, on a platform in the air
+@pass each floodlight has the hood its item shows; each valve has a see-through window with the pointer behind it, no black or solid pane
+@fails models frontlight.json, frontlight_off.json (hood elements), fluid_valve/block_*.json (render_type)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode creative @s
+> tp @s 8.5 200 8.5
+do [{"wait": 60}]
+> fill 0 198 0 16 198 12 minecraft:smooth_stone
+> setblock 3 199 4 design_decor:copper_floodlight[facing=south,turned_on=true]
+> setblock 5 199 4 design_decor:copper_floodlight[facing=south,turned_on=false]
+> setblock 7 199 4 design_decor:copper_floodlight[facing=up,turned_on=false]
+> setblock 9 199 4 create:fluid_valve[facing=up,enabled=false]
+> setblock 10 199 4 create:fluid_valve[facing=up,enabled=true]
+> setblock 11 199 4 create:fluid_valve[facing=south,enabled=false]
+> setblock 12 199 4 create:fluid_valve[facing=south,enabled=true]
+> setblock 13 199 4 create:fluid_valve[facing=east,enabled=false]
+> tp @s 5 199 7 180 25
+do [{"wait": 40}]
+shot floodlights hide=hud,hand,crosshair
+> tp @s 11 199.5 6.2 180 45
+do [{"wait": 20}]
+shot valves hide=hud,hand,crosshair
+
+## CQ-BUG-02 | Distant Horizons draws the sea of ocean chunks that were never generated
+@group client
+@client true
+@commands a far deep ocean, seen from y 180 while Distant Horizons builds its far terrain
+@pass the far ocean is water at sea level out to the edge of the far terrain, no dry basins or stone floor
+@fails mixin/NoiseChunkDistantSurfaceMixin, worldgen/DistantClip
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> execute positioned 3000 70 3000 run locate biome minecraft:deep_ocean
+waitlog nearest minecraft:deep_ocean is at 300
+capture OC is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> gamemode spectator @s
+> tp @s {OC1} 180 {OC3} 0 20
+sleep 150
+shot south hide=hud,hand,crosshair
+> tp @s {OC1} 180 {OC3} 180 20
+sleep 10
+shot north hide=hud,hand,crosshair
+> gamemode creative @s
+
+## CQ-BUG-03 | Portable Wardrobe's keys in the main menu do not crash the game
+@group client
+@client true
+@commands leave the world, press the wardrobe keys on the title screen; last row, the client has no world after it
+@pass the client still answers on the title screen after all six keys
+@fails mixin/PortableWardrobeKeyMixin
+do [{"screen": "close"}, {"wait": 3}]
+do [{"press": "escape"}, {"wait": "screen:PauseScreen"}, {"click_widget": "Save and Quit to Title"}]
+sleep 25
+do [{"press": "key.portablewardrobe.quick_swap_1"}, {"press": "key.portablewardrobe.quick_swap_2"}, {"press": "key.portablewardrobe.magic_wardrobe_k_ey"}]
+sleep 5
+do [{"screen_info": true}]
