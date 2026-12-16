@@ -80,7 +80,7 @@ public final class TempCommand {
 				b.total - b.roof - b.heat, b.roof, b.heat)), false);
 		if (player != null) {
 			for (net.minecraft.world.phys.Vec3 v : Rooms.outline(r.room, 1500)) {
-				level.sendParticles(player, new net.minecraft.core.particles.DustParticleOptions(new com.mojang.math.Vector3f(0.2f, 0.9f, 0.9f), 1), true,
+				level.sendParticles(player, net.minecraft.core.particles.ParticleTypes.END_ROD, true, // three seconds; dust is gone in half a one
 						v.x, v.y, v.z, 1, 0, 0, 0, 0);
 			}
 		}

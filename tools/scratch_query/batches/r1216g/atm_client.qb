@@ -19,6 +19,8 @@
 @pass two icons, the surroundings one on top; the text lists influences under each, numbers only with the Thermometer; creative shows icons only with it
 @fails temperature/client/TempHud, Influences
 do {"macro": "clean_shot"}
+> tag @s add ce_temp_on
+> curios clear @s
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
 > difficulty normal
@@ -35,22 +37,14 @@ do {"wait": 200}
 shot hud_plain
 do {"screen": "inventory"}
 do {"wait": 5}
-do {"hover": {"anchor": "center", "x": 0, "y": 218}}
-do {"wait": 3}
-shot hover_plain
-do {"hover": {"anchor": "center", "x": 0, "y": 235}}
-do {"wait": 3}
-shot hover_plain_body
+shot hover_plain hover=480,488
+shot hover_plain_body hover=480,505
 do {"screen": "close"}
 > give @s cold_sweat:thermometer
 do {"wait": 60}
 do {"screen": "inventory"}
-do {"hover": {"anchor": "center", "x": 0, "y": 218}}
-do {"wait": 3}
-shot hover_thermometer
-do {"hover": {"anchor": "center", "x": 0, "y": 235}}
-do {"wait": 3}
-shot hover_thermometer_body
+shot hover_thermometer hover=480,488
+shot hover_thermometer_body hover=480,505
 do {"screen": "close"}
 > gamemode creative
 do {"wait": 10}
@@ -67,6 +61,8 @@ look hover_plain: surroundings above body, influences named without numbers; hov
 @pass small clear drops in spring; light blue ones in the cold; drops still seen in the spyglass
 @fails ColdSweatDropletsMixin, client/ScreenDrops
 do {"macro": "clean_shot"}
+> tag @s add ce_temp_on
+> curios clear @s
 > season set MID_WINTER
 > weather clear
 > gamemode creative
@@ -106,6 +102,8 @@ look drops_cold: light blue drops; drops_summer: clear or water colored drops; b
 @pass the tooltip names the level; the screen shows its icon, degrees with a Thermometer; the baby's body has no coat or hat drawn
 @fails WthitMobTemperature, client/MobTempInfo, BabyVillagerClothesMixin
 do {"macro": "clean_shot"}
+> tag @s add ce_temp_on
+> curios clear @s
 > season set MID_WINTER
 > weather clear
 > gamemode creative
@@ -145,6 +143,8 @@ look as @pass
 @absent creativeatmosphere:freezing
 @fails client/BreathPuff, BodyCues, CueRules.handShake
 do {"macro": "clean_shot"}
+> tag @s add ce_temp_on
+> curios clear @s
 > season set MID_WINTER
 > weather clear
 > gamemode creative
@@ -275,24 +275,20 @@ look as @pass
 ## CQ-ATM-06 | a desert: dunes, and sand blowing only in a thunderstorm
 @group client
 @client true
-@commands the nearest desert from above in clear weather, in rain and in thunder
+@commands the world of SQ-ATM-40 (seed 8675309, desert at 1888 1696) from above in clear weather, in rain and in thunder
 @pass low wide dunes with layered slopes and bare hollows; no blowing sand in rain, much in thunder and higher than a person
 @fails SandDuneFeature, PrettyRainSandMixin
 do {"macro": "clean_shot"}
 > time set noon
 > season set MID_SUMMER
 > weather clear
-> execute positioned 1888 70 1696 run locate biome minecraft:desert
-waitlog nearest minecraft:desert is at 300
-capture DS is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> gamemode creative
-> tp @s {DS1} 140 {DS3} 0 5
-sleep 25
-do {"cmd": "execute positioned {DS1} 0 {DS3} positioned over motion_blocking run tp @s ~ ~14 ~-12 0 30", "allow_fail": true}
 > gamemode spectator
+> tp @s 1888 150 1696 0 30
 sleep 20
+> execute positioned 1888 0 1696 positioned over motion_blocking run tp @s ~ ~14 ~-12 0 30
+sleep 10
 shot dunes_above hide=hud,hand
-do {"cmd": "execute positioned {DS1} 0 {DS3} positioned over motion_blocking run tp @s ~ ~2 ~ 0 5", "allow_fail": true}
+> execute positioned 1888 0 1696 positioned over motion_blocking run tp @s ~ ~2 ~ 0 5
 sleep 4
 shot dunes_ground hide=hud,hand
 > weather rain
@@ -304,13 +300,14 @@ shot desert_thunder hide=hud,hand
 sleep 2
 shot desert_thunder_b hide=hud,hand
 > weather clear
+> gamemode creative
 look as @pass
 
 ## CQ-ATM-07 | the temperature test plots, the room's walls in particles, frosted glass
 @group client
 @client true
 @commands /cdevplots temperature at a far place; an overview, the rooms from outside, the walls shown from inside a hut, the glass after 2000 random ticks in winter
-@pass signs readable, every plot stands, no failed commands beyond a few; blue particles on the hut's walls; frosted glass on the plots
+@pass signs readable, every plot stands, no failed commands beyond a few; sparks on the hut's walls; frosted glass in the snow
 @fails plots/PlotCommand, tools/test_world/gen_temperature_plots.py, TempCommand.room
 do {"macro": "clean_shot"}
 > season set MID_WINTER
@@ -336,13 +333,27 @@ shot plots_rooms hide=hud,hand
 > gamemode creative
 sleep 2
 shot plots_signs hide=hud,hand
-> cdevtest randomtick 7500 249 8 7520 252 14 2000
-> tp @s 7508.5 250 16.5 180 10
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture GP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> time set midnight
+> execute positioned {GP1} 160 {GP3} run forceload add ~-16 ~-16 ~31 ~31
+sleep 8
+> execute positioned {GP1} 190 {GP3} run fill ~ ~-1 ~ ~20 ~11 ~20 minecraft:air
+> execute positioned {GP1} 190 {GP3} run fill ~ ~-1 ~ ~20 ~-1 ~20 minecraft:smooth_stone
+> execute positioned {GP1} 190 {GP3} run fill ~2 ~ ~4 ~4 ~2 ~4 minecraft:glass
+> execute positioned {GP1} 190 {GP3} run fill ~6 ~ ~4 ~8 ~2 ~4 minecraft:light_blue_stained_glass
+> execute positioned {GP1} 190 {GP3} run fill ~10 ~ ~4 ~12 ~2 ~4 minecraft:glass_pane
+> gamerule randomTickSpeed 400
+sleep 12
+> gamerule randomTickSpeed 3
+> time set noon
+> execute positioned {GP1} 190 {GP3} run tp @s ~7.5 ~ ~9 180 5
 sleep 3
-shot plots_glass hide=hud,hand
+shot frosted_glass hide=hud,hand
 > tp @s 7405.5 250 53.5 45 0
 sleep 2
 > elementstemp room
-sleep 1
+do {"wait": 10}
 shot room_walls hide=hud,hand
 look as @pass; name plots that look wrong

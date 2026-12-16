@@ -961,3 +961,7 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `shot_sheet.py --since "YYYY-MM-DD HH:MM"` keeps shots of earlier runs of the same row out of the sheets.
 - Server boots too can hit the construction-time race (`ConcurrentModificationException`, 2026-12-16 in Create: Dreams & Desires): boot once more before looking for a cause.
 - The capture client needs `serve --xmx 6G --drop "DistantHorizons*"` with the full pack: the 4 GB default runs out of heap while the world opens (2026-12-16); keep Distant Horizons only for rows that test it.
+- `{"use": true}` uses the held item, not the block or entity in view: light a portal or talk to a villager with `{"press": "key.use"}`.
+- Forge 1.19.2 never calls `ForgeHooks.onPickBlock`; pick block runs in `Minecraft.pickBlock`. Hook the latter.
+- `summon` with NBT skips the mob's own spawn setup: a Minecraft Comes Alive villager then has no skin (purple and black).
+  Summon it plain, then `data merge`.

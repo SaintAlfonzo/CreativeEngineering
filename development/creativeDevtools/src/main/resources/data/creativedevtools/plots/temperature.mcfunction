@@ -132,7 +132,7 @@ summon minecraft:armor_stand ~28 ~1 ~17 {ShowArms:1b,ArmorItems:[{id:"immersive_
 setblock ~28 ~1 ~19 oak_sign[rotation=0]{Text1:'{"text":"Less rain cold"}',Text2:'{"text":"(prismarine)"}'}
 summon minecraft:armor_stand ~31 ~1 ~17 {ShowArms:1b,ArmorItems:[{id:"immersive_armors:bone_boots",Count:1b},{id:"immersive_armors:bone_leggings",Count:1b},{id:"immersive_armors:bone_chestplate",Count:1b},{id:"immersive_armors:bone_helmet",Count:1b}]}
 setblock ~31 ~1 ~19 oak_sign[rotation=0]{Text1:'{"text":"Slightly cool"}',Text2:'{"text":"(bone)"}'}
-setblock ~2 ~1 ~60 oak_sign[rotation=0]{Text1:'{"text":"ROOMS"}',Text2:'{"text":"read one with"}',Text3:'{"text":"/elementstemp room"}',Text4:'{"text":"walls show blue"}'}
+setblock ~2 ~1 ~60 oak_sign[rotation=0]{Text1:'{"text":"ROOMS"}',Text2:'{"text":"read one with"}',Text3:'{"text":"/elementstemp room"}',Text4:'{"text":"walls sparkle"}'}
 fill ~2 ~0 ~50 ~8 ~4 ~56 minecraft:stone hollow
 setblock ~5 ~1 ~56 minecraft:oak_door[half=lower,facing=north]
 setblock ~5 ~2 ~56 minecraft:oak_door[half=upper,facing=north]

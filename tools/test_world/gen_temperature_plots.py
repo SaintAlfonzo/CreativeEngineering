@@ -171,7 +171,7 @@ def hut(x, z, w, h, d, name, *text, roof="stone", inside=()):
 
 
 def rooms(x, z):
-	sign(x, z + 4, "ROOMS", "read one with", "/elementstemp room", "walls show blue")
+	sign(x, z + 4, "ROOMS", "read one with", "/elementstemp room", "walls sparkle")
 	hut(x, z, 5, 3, 5, "Closed hut", "no heater:", "1.25 levels", "milder")
 	hut(x + 9, z, 5, 3, 5, "One campfire", "warm in winter", inside=[(0, 0, 0, "campfire[lit=true]")])
 	hut(x + 18, z, 5, 3, 5, "Blue ice", "cools a warm", "room", inside=[(0, 0, 0, "blue_ice"), (1, 0, 0, "blue_ice")])
