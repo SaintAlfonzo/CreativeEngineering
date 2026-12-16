@@ -960,3 +960,4 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `qrun.py judge` writes to the folder it is given: with reruns in their own folder, judge the rerun's folder, or the newest verdict stays LOOK.
 - `shot_sheet.py --since "YYYY-MM-DD HH:MM"` keeps shots of earlier runs of the same row out of the sheets.
 - Server boots too can hit the construction-time race (`ConcurrentModificationException`, 2026-12-16 in Create: Dreams & Desires): boot once more before looking for a cause.
+- The capture client needs `serve --xmx 6G --drop "DistantHorizons*"` with the full pack: the 4 GB default runs out of heap while the world opens (2026-12-16); keep Distant Horizons only for rows that test it.
