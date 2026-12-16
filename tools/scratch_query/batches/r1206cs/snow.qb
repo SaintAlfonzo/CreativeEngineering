@@ -1376,7 +1376,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SRM-40 | Layers in fences: a storm fills an oak fence line, a brick wall and an oak fence gate to 8 layers one at a time, then snow lies on top; the counts survive a restart; after the storm the column melts back to the natural height
 @group B
-@commands nearest taiga (its snow is seasonal, so winter thunder is a blizzard), a 13 x 13 grass platform at y 140 (on the located point itself), 3 oak fences in a line, a brick wall, an oak fence gate; MID_WINTER, `/weather thunder`, 12000 ticks warped with a 20-tick watch on the middle fence's block entity; block entities and the snow above each post read; save, `restart`, block entities read again; `/weather clear`, 240 s real, 24000 ticks warped with a watch, read again
+@commands nearest taiga (its snow is seasonal, so winter thunder is a blizzard), a 13 x 13 grass platform at y 140 (on the located point itself), 3 oak fences in a line, a brick wall, an oak fence gate; MID_WINTER, `/weather thunder`, 40000 ticks warped with a 40-tick watch on the middle fence's block entity; block entities and the snow above each post read; save, `restart`, block entities read again; `/weather clear`, 240 s real, 24000 ticks warped with a watch, read again
 @pass storm: all 5 posts are snowrealmagic:fence / fence2 / wall / fence_gate holding CreativeElementsLayers:8 with snow layers above each (snow piles on the buried post); the watch count never falls during the storm, reaches 8 and passes at least 3 values below 8 (layer by layer); after the restart the 5 counts are unchanged; after the melt each column (held count + layers above) is at or under the natural top (10 FROZEN or WINTER, 6 COLD, 3 else; season type read at the platform's own biome) plus 1, and no watch step drops more than 2 layers at once (never all at once). Not covered: F3 and the snow pile count on the column (no verb; client), walking height on the buried post (client or owner), the look (SRM-44)
 @fails a post stays at 1: SrmHeldSnow.place not reached from SrmHooksMixin (placeLayersOn HEAD) or the convert branch; 8 but nothing above: the spill to the cell above, or Hooks.canSnowSurvive / SrmHeldSnow.fullBelow; counts lost on restart: SrmLookSaveMixin save/load (CreativeElementsLayers); melts all at once: SrmHeldSnow.meltTick not cancelling SRM's random tick (SrmHeldLayersMixin)
 @code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/StormSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHooksMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHeldLayersMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmLookSaveMixin.java
@@ -1384,6 +1384,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @from SRM-36 (storm, melt delay and natural top)
 # BF-FIX r1216b 2026-12-16: snowy plains are FROZEN, where thunder snows as plain snowfall since rule 11.19 (no blizzard):
 # the posts stopped at that column's natural height, 7. Taiga is COLD and gets the storm peak in winter.
+# BF-FIX r1216m2 2026-12-16: 12000 storm ticks gave 3 to 7 layers (about one per 2700 ticks); 40000 fill every post.
 # BF-FIX r1216m 2026-12-16: the platform 30 blocks off lay in a beach; it now sits on the located point, searched at the
 # platform height, and the row stops when that cell is not taiga.
 pace 0.5
@@ -1415,10 +1416,10 @@ waitlog verb=state pos=\S+ .*biome="?minecraft:taiga 20
 capture PB verb=state pos=\S+ .*biome=(\S+)
 > cdevtest season {PB}
 > say SRM40 stormwatch
-> cdevtest watch {SP1-3} 141 {SP3} 12000 20 what=be
+> cdevtest watch {SP1-3} 141 {SP3} 40000 40 what=be
 > weather thunder 100000
-> cdevtest tickwarp 12000
-waitlog verb=tickwarp end=done ticks=\d+ asked=12000 2400
+> cdevtest tickwarp 40000
+waitlog verb=tickwarp end=done ticks=\d+ asked=40000 3600
 waitlog verb=watch end=done 300
 > weather clear
 > say SRM40 storm

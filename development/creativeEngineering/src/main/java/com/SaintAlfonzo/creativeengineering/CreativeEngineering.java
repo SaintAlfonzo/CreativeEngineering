@@ -38,6 +38,7 @@ public class CreativeEngineering {
 		// Precision sawblade and creosote-soaked sawdust (item/), the dragon breathing recipe type and serializer.
 		CreativeEngineeringItems.register(modEventBus);
 		DragonBreathingRecipeType.register(modEventBus);
+		com.SaintAlfonzo.creativeengineering.dust.DustLayers.register(modEventBus);
 
 		// Electrified rows and pylons (electrified/, creativeengineering-electrified.toml)
 		if (ModList.get().isLoaded("immersiveengineering")) com.SaintAlfonzo.creativeengineering.electrified.Electrified.register(modEventBus);

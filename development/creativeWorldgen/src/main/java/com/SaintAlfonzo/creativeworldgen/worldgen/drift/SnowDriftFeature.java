@@ -353,6 +353,11 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 		return false;
 	}
 
+	/** For the sand dunes ({@code worldgen/dune}): a structure piece other than a ruin within {@code reach} blocks. */
+	public static boolean nearStructure(WorldGenLevel level, int cx, int cz, int reach, int y) {
+		return blockedByStructure(level, cx, cz, reach, y);
+	}
+
 	static boolean isRuin(Registry<Structure> registry, Structure structure) {
 		return registry.getResourceKey(structure).flatMap(registry::getHolder).map(h -> h.is(SnowDrifts.RUINS)).orElse(false);
 	}

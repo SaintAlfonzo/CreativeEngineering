@@ -1,0 +1,5 @@
+{
+  "__comment": "Sand dunes (row biomes #30, ruling CA-24): Java feature worldgen/dune/SandDuneFeature.",
+  "type": "creativeworldgen:sand_dune",
+  "config": {}
+}

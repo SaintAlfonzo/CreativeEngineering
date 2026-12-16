@@ -34,5 +34,21 @@
   "creativeengineering.wthit.tier.3": "HV",
   "creativeengineering.wthit.circuit.live": "Live",
   "creativeengineering.wthit.circuit.dead": "Dead",
-  "creativeengineering.wthit.circuit.cut": "Cut"
+  "creativeengineering.wthit.circuit.cut": "Cut",
+  "block.creativeengineering.aluminum_dust_layer": "Aluminum Grit Layers",
+  "block.creativeengineering.copper_dust_layer": "Copper Grit Layers",
+  "block.creativeengineering.gold_dust_layer": "Gold Grit Layers",
+  "block.creativeengineering.iron_dust_layer": "Iron Grit Layers",
+  "block.creativeengineering.lead_dust_layer": "Lead Grit Layers",
+  "block.creativeengineering.nickel_dust_layer": "Nickel Grit Layers",
+  "block.creativeengineering.silver_dust_layer": "Silver Grit Layers",
+  "block.creativeengineering.uranium_dust_layer": "Uranium Grit Layers",
+  "block.creativeengineering.zinc_dust_layer": "Zinc Grit Layers",
+  "block.creativeengineering.diamond_dust_layer": "Diamond Grit Layers",
+  "block.creativeengineering.rose_gold_dust_layer": "Rose Gold Grit Layers",
+  "block.creativeengineering.cast_iron_dust_layer": "Cast Iron Grit Layers",
+  "block.creativeengineering.electrum_dust_layer": "Electrum Grit Layers",
+  "block.creativeengineering.steel_dust_layer": "Steel Grit Layers",
+  "block.creativeengineering.constantan_dust_layer": "Constantan Grit Layers",
+  "block.creativeengineering.brass_dust_layer": "Brass Grit Layers"
 }

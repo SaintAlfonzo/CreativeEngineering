@@ -6,6 +6,8 @@
 INST="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT=${1:?OUT}; cd "$OUT/srv/mods" || exit 1
 [ -n "$(bash "$INST/tools/scratch_query/game_jvms.sh" 2>/dev/null)" ] && { echo "a game JVM is up" >&2; exit 1; }
+# merged into Creative Atmosphere 2026-12-16: the new jar refuses to load beside them
+rm -f ./creativecalendar-*.jar ./creativeelements-*.jar
 for p in creativeCommon:creativecommon creativeCompat:creativecompat creativeAtmosphere:creativeatmosphere \
          creativeDelight:creativedelight creativeBrewing:creativebrewing creativeEquipment:creativeequipment \
          creativeEngineering:creativeengineering creativeMagic:creativemagic creativeLoot:creativeloot creativeWorldgen:creativeworldgen; do

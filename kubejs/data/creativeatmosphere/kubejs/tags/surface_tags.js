@@ -13,7 +13,7 @@ ServerEvents.tags('block', e => {
 	// block's color like Supplementaries ash (ash itself has its own particles, so it is not listed). Dust layer piles,
 	// full powder blocks and the concrete powders.
 	t.addMatching(e, 'creativeatmosphere:dust_particles', [
-		'creativeengineering:*_dust_pile', i.immersiveengineering_sawdust, i.ash_layer_block, i.ash_block,
+		'creativeengineering:*_dust_pile', 'creativeengineering:*_dust_layer', i.immersiveengineering_sawdust, i.ash_layer_block, i.ash_block,
 		i.powdered_obsidian_block, i.create_things_and_misc_powdered_obsidian_block, b.powdered_sugar_block,
 		'mna:vinteum_dust_block', 'minecraft:*_concrete_powder'])
 
@@ -317,7 +317,7 @@ ServerEvents.tags('block', e => {
 		item.ash,
 		'/^immersive_weathering:(red_)?sand_layer_block$/', 'immersive_weathering:ash*',
 		item.vintagedelight_salt,   // salt layers (Vintage Delight); the full salt blocks are soft
-		'creativeengineering:*_dust_pile', 'create_compressed:*_flour_pile', item.immersiveengineering_sawdust,
+		'creativeengineering:*_dust_pile', 'creativeengineering:*_dust_layer', 'create_compressed:*_flour_pile', item.immersiveengineering_sawdust,
 		'create_compressed:crushed_*_pile', item.powdered_obsidian_block,
 		item.create_things_and_misc_powdered_obsidian_block, 'oldguns:*_powder_block',
 	])
@@ -621,6 +621,7 @@ ServerEvents.tags('block', e => {
 	// (creativeatmosphere:passthrough_layers) instead.
 	t.add(e, 'creativeatmosphere:surface_layers', [i.sand_layer_block, i.red_sand_layer_block, i.ash_layer_block, i.ash,
 		i.vintagedelight_salt, i.immersiveengineering_sawdust, i.fodder])
+	t.addMatching(e, 'creativeatmosphere:surface_layers', ['creativeengineering:*_dust_layer'])
 	// Layers a placed block replaces like grass, up to [surface.passthrough.layers] replaceMaxLayers (surface/SurfaceLayers):
 	// the walk-through layers (snow, leaf piles, bamboo leaves). Every other layer is never replaced.
 	t.add(e, 'creativeatmosphere:replaceable_layers', '#creativeatmosphere:passthrough_layers')

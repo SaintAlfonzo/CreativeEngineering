@@ -72,6 +72,11 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CoolRainSeasonMixin", List.of("coolrain")),
 			Map.entry("ItemPhysicServerMixin", List.of("itemphysic")),
 			Map.entry("ItemPhysicDriftMixin", List.of("itemphysic")),
+			// sand winds, balloon wind by the weather, river tint by place (misc-gameplay #12, temperature #154, seasons #3)
+			Map.entry("PrettyRainSandMixin", List.of("particlerain")),
+			Map.entry("BreezyBalloonWindMixin", List.of("breezy")),
+			Map.entry("BreezyWindParticleMixin", List.of("breezy")),
+			Map.entry("SeasonTintMixin", SERENE),
 			Map.entry("CampfireItemBurnMixin", List.of("itemphysic")),
 			Map.entry("CampfireCookTickMixin", List.of("itemphysic")),
 			// falling and stacking layers, bamboo leaf drops (surface/FallingLayers, BambooLeafDrops; G7.5, G7.9)

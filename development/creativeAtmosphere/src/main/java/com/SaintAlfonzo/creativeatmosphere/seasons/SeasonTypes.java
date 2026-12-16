@@ -373,6 +373,9 @@ public final class SeasonTypes {
 		return SeasonHelper.getSeasonState(level).getDay() % yearDays(level) + 1;
 	}
 
+	/** {@link SeasonTint}'s adaptive biomes (kept here: that class is client only). */
+	static final Map<Biome, java.util.Optional<Holder<Biome>>> ADAPTIVE_CACHE = new ConcurrentHashMap<>();
+
 	// ── adaptive biomes ─────────────────────────────────────────────────
 
 	/**
@@ -443,6 +446,7 @@ public final class SeasonTypes {
 	public static void onTagsUpdated(TagsUpdatedEvent event) {
 		TYPE_CACHE = new ConcurrentHashMap<>();
 		FUNGAL_CACHE = new ConcurrentHashMap<>();
+		ADAPTIVE_CACHE.clear();
 		SeasonAnswers.clear();
 		synchronized (CACHES) {
 			CACHES.clear();

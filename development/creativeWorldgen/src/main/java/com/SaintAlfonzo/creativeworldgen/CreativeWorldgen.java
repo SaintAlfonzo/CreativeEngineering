@@ -96,6 +96,7 @@ public class CreativeWorldgen {
 		// Snow drifts: the creativeworldgen:snow_drift feature type (worldgen/drift, plan_cold_sweat.md 6.6); its placed
 		// feature and biome modifier are data.
 		com.SaintAlfonzo.creativeworldgen.worldgen.drift.SnowDrifts.register(modEventBus);
+		com.SaintAlfonzo.creativeworldgen.worldgen.dune.SandDunes.register(modEventBus);
 		com.SaintAlfonzo.creativeworldgen.worldgen.icecave.IceCaveLiningFeature.register(modEventBus);
 		// bone block teeth in the Visceral Heap (mod-integration #195)
 		com.SaintAlfonzo.creativeworldgen.visceralheap.HeapTeethFeature.register(modEventBus);

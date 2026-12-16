@@ -104,6 +104,10 @@ public class CreativeAtmosphere {
 			com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemWeight.clear();
 			com.SaintAlfonzo.creativeatmosphere.surface.RunSpeed.clearTierCache();
 		});
+		if (ModList.get().isLoaded("breezy")) MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.weather.BalloonWind::onLevelTick);
+		if (ModList.get().isLoaded("immersive_weathering") && ModList.get().isLoaded("sereneseasons")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.weather.StormSand::onLevelTick);
+		}
 		// fall damage by the block landed on and in the End (rows blockrunner #21, misc-gameplay #14)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.surface.SoftLanding::onFall);
 		// neighbor counts baked into the chunk (surface/PassCounts, plan_post_scratch_1115b.md C2): a chunk capability,

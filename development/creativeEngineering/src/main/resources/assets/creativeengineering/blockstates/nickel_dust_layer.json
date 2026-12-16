@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "layers=1": {
+      "model": "creativeengineering:block/dust_layer/nickel_1"
+    },
+    "layers=2": {
+      "model": "creativeengineering:block/dust_layer/nickel_2"
+    },
+    "layers=3": {
+      "model": "creativeengineering:block/dust_layer/nickel_3"
+    },
+    "layers=4": {
+      "model": "creativeengineering:block/dust_layer/nickel_4"
+    },
+    "layers=5": {
+      "model": "creativeengineering:block/dust_layer/nickel_5"
+    },
+    "layers=6": {
+      "model": "creativeengineering:block/dust_layer/nickel_6"
+    },
+    "layers=7": {
+      "model": "creativeengineering:block/dust_layer/nickel_7"
+    },
+    "layers=8": {
+      "model": "creativeengineering:block/dust_layer/nickel_8"
+    }
+  }
+}

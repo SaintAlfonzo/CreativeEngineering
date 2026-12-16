@@ -24,6 +24,7 @@ public final class AtmosphereConfig {
 	public static final Shrapnel SHRAPNEL;
 	public static final ItemPhysics ITEM_PHYSICS;
 	public static final Surface SURFACE;
+	public static final Weather WEATHER;
 	public static final MeltingConfig MELTING;
 	public static final Snow SNOW;
 	public static final com.SaintAlfonzo.creativeatmosphere.temperature.TempConfig TEMPERATURE;
@@ -41,6 +42,7 @@ public final class AtmosphereConfig {
 		// dropped items on water and lava surfaces (feature_writeup/item_physics.md 10, rulings R4, R16, R17, R23)
 		ITEM_PHYSICS = new ItemPhysics(builder);
 		SURFACE = new Surface(builder);
+		WEATHER = new Weather(builder);
 		// melting, from Creative Common (plan_wave2_publish.md W2-8; melting/, feature_writeup/melting.md)
 		MELTING = new MeltingConfig(builder);
 		// snowfall and deep snow (plan_cold_sweat.md 6)
@@ -69,6 +71,26 @@ public final class AtmosphereConfig {
 							"1.0 = unchanged, 0.0 = none. Other speed changes widen the view as usual.")
 					.defineInRange("fov", 0.25, 0.0, 1.0);
 			b.pop(); // fleet_footed
+		}
+	}
+
+	/** {@code [weather]}: balloon wind (weather/BalloonWind) and the sand of sandstorms (weather/StormSand). */
+	public static final class Weather {
+		public final ForgeConfigSpec.IntValue windRain, windThunder, sandMaxLayers, sandErodeTicks;
+		public final ForgeConfigSpec.BooleanValue sandPiles;
+
+		private Weather(ForgeConfigSpec.Builder b) {
+			b.comment("Wind and sandstorms.").push("weather");
+			b.comment("Breezy's wind: balloon speed, how often the direction shifts and the wind particles, times this much.").push("wind");
+			windRain = b.comment("In rain.").defineInRange("rain", 2, 1, 10);
+			windThunder = b.comment("In thunder.").defineInRange("thunder", 3, 1, 10);
+			b.pop();
+			b.comment("Sand layers laid by thunderstorms on open sand in arid biomes near players.").push("sand_piles");
+			sandPiles = b.comment("Sandstorms lay sand.").define("enabled", true);
+			sandMaxLayers = b.comment("Most layers a storm piles up (8 = a full block).").defineInRange("maxLayers", 4, 1, 8);
+			sandErodeTicks = b.comment("Ticks one storm layer lasts on average after the storm.").defineInRange("erodeTicks", 12000, 600, 1000000);
+			b.pop();
+			b.pop();
 		}
 	}
 

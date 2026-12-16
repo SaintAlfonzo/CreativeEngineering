@@ -297,6 +297,7 @@ public final class CWGConfig {
 		public final DistantCfg distant;
 		public final FirstTickWaterCfg firstTickWater;
 		public final SnowDriftsCfg snowDrifts;
+		public final ForgeConfigSpec.BooleanValue sandDunes;
 
 		private Worldgen(ForgeConfigSpec.Builder b) {
 			b.comment(
@@ -320,6 +321,8 @@ public final class CWGConfig {
 			distant = new DistantCfg(b);
 			firstTickWater = new FirstTickWaterCfg(b);
 			snowDrifts = new SnowDriftsCfg(b);
+			sandDunes = b.comment("Low, wide sand dunes in deserts and badlands (4 to 16 sand layers; needs Immersive Weathering).")
+					.define("sandDunes", true);
 			b.pop(); // worldgen
 		}
 	}

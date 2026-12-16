@@ -101,6 +101,7 @@ TEST_EST = {
 	'test_structure_groups': 12,
 	'test_temperature': 2,
 	'test_item_weights': 1,
+	'test_sand_dunes': 1,
 	'test_texturetools': 32,
 	'test_wild_crops': 5,
 	'test_wild_flowers': 7,

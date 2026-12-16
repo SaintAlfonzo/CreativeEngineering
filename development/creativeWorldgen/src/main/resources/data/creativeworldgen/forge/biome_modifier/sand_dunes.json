@@ -1,0 +1,7 @@
+{
+  "__comment": "Sand dunes (row biomes #30): before plants, so that bushes and cacti stand on the finished ground.",
+  "type": "forge:add_features",
+  "biomes": "#creativeworldgen:sand_dunes",
+  "features": "creativeworldgen:sand_dune",
+  "step": "local_modifications"
+}

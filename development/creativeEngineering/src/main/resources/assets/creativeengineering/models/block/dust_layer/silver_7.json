@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/snow_height14",
+  "textures": {
+    "particle": "creativeengineering:block/dust_pile/silver_dust_pile",
+    "texture": "creativeengineering:block/dust_pile/silver_dust_pile"
+  }
+}
