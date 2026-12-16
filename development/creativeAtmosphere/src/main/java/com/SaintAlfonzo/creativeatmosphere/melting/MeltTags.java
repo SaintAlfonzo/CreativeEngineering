@@ -49,12 +49,12 @@ public final class MeltTags {
 	 * Filled from Creative Atmosphere's arid and tropical season types. Ultra-warm dimensions (the Nether) count without it.
 	 */
 	public static final TagKey<Biome> HOT_BIOMES = TagKey.create(Registry.BIOME_REGISTRY,
-			new ResourceLocation("creativecompat", "melting/hot"));
+			new ResourceLocation("creativeatmosphere", "melting/hot"));
 
 	/** Items that melt ice and snow (salt dust, placed as a salt layer; Salt Melt): the "Usable on ice and snow" tooltip. */
-	public static final TagKey<Item> SALT_ITEMS = ItemTags.create(new ResourceLocation("creativecompat", "melting/salt_items"));
+	public static final TagKey<Item> SALT_ITEMS = ItemTags.create(new ResourceLocation("creativeatmosphere", "melting/salt_items"));
 
 	private static TagKey<Block> tag(String path) {
-		return BlockTags.create(new ResourceLocation("creativecompat", "melting/" + path));
+		return BlockTags.create(new ResourceLocation("creativeatmosphere", "melting/" + path));
 	}
 }

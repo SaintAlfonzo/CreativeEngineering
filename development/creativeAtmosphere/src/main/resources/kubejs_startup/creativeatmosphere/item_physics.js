@@ -45,7 +45,7 @@
 //  burst, glass blocks and panes -> dirty glass or shards -> dirty shards, glass containers -> 0 to 2 shards, bowl
 //  foods -> 1 to 2 ash, living coral -> dead coral, tool salvage; ash and dirty shards survive fire.
 //  Backed by Creative Compat ItemBurnTransform + the discard() redirect in ItemPhysicServerMixin.
-//  Bucket membership (#creativecompat:burn/*) is reload-able in the tags file.
+//  Bucket membership (#creativeatmosphere:burn/*) is reload-able in the tags file.
 // ─────────────────────────────────────────────────────────────────────────────
 
 console.log('Item Physics (fire/lava split) starting')
@@ -154,7 +154,7 @@ console.log('Item Physics (fire/lava split) starting')
 	// ── Burn-transform rules ────────────────────────────────────────────────
 	//  Fires when fire/lava would destroy the dropped item — in FIRE only if the item
 	//  isn't in the physics/fireproof tag, otherwise LAVA only. Bucket membership
-	//  (#forge:glass, #quark:shards, #creativecompat:burn/*) is reload-able in
+	//  (#forge:glass, #quark:shards, #creativeatmosphere:burn/*) is reload-able in
 	//  creativeatmosphere/kubejs/tags/item_physics_tags.js; only the params below need a restart.
 
 	// exclusions FIRST — the end products never re-transform when re-dropped
@@ -163,12 +163,12 @@ console.log('Item Physics (fire/lava split) starting')
 	// glass, drinks, bowl foods, coral and tools are built in (ItemFireBurn); delays in config [item_physics]
 	api.burnReplace(global.item.tankard, global.item.ash, 1.0, true)   // empty tankard -> ash (after woodDelay)
 	api.burnPop(global.item.soda, global.item.reef_cola, global.item.oculemonade, global.item.mini_fizz)   // canned sodas pop
-	api.burnReplace('#creativecompat:burn/to_ash', global.item.ash, 0.25, true) // wood -> ~1-in-4 ash per plank/log
+	api.burnReplace('#creativeatmosphere:burn/to_ash', global.item.ash, 0.25, true) // wood -> ~1-in-4 ash per plank/log
 
 	api.burnExplode(global.item.tnt,          2.0, 1.0, true)   // shrapnel — see CEConfig.Shrapnel
 	api.burnExplode(global.item.tnt_minecart, 2.0, 1.0, true)
 	api.burnExplode(global.item.gunpowder,    1.0, 1.0)
-	api.burnExplode('#creativecompat:burn/explosive', 1.0, 1.0)             // spare bucket for anything else
+	api.burnExplode('#creativeatmosphere:burn/explosive', 1.0, 1.0)             // spare bucket for anything else
 
 	console.log('[item_physics] ' + api.summary())
 })()

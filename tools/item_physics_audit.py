@@ -41,9 +41,9 @@ OVERRIDES = os.path.join(ROOT, 'tools', 'item_physics_overrides.csv')
 # physics/unruled_exclude, which the server-start warning (Creative Atmosphere ItemPhysicSplit) skips
 UNRULED_EXCLUDE = os.path.join(ROOT, 'tools', 'item_physics_unruled_exclude.csv')
 # family tags: in the pack's kubejs/data tree, copied into the Creative Atmosphere jar (development/creativeAtmosphere/
-# build.gradle; Compat's build excludes them since creative-split #1); the namespace stays creativecompat, like the four
+# build.gradle; namespace creativeatmosphere since the merge, creative-split #20), like the four
 # behavior tags ItemPhysicSplit reads (plan_cold_sweat_decisions.md CS-34)
-TAG_DIR = os.path.join(ROOT, 'kubejs', 'data', 'creativecompat', 'tags', 'items', 'physics')
+TAG_DIR = os.path.join(ROOT, 'kubejs', 'data', 'creativeatmosphere', 'tags', 'items', 'physics')
 OUT_LEFTOVERS = os.path.join(ROOT, 'feature_writeup', 'item_physics_leftovers.csv')
 P = 'creativeatmosphere:physics/'
 

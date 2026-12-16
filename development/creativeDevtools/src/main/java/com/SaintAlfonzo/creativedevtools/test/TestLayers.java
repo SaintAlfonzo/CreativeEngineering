@@ -39,7 +39,7 @@ import java.util.regex.Pattern;
 final class TestLayers {
 
 	static final Set<String> NAMES = Set.of("layers", "layer", "height", "snow_layers", "thickness");
-	static final ResourceLocation TAG = new ResourceLocation("creativecompat", "passthrough_layers");
+	static final ResourceLocation TAG = new ResourceLocation("creativeatmosphere", "passthrough_layers");
 	/** D1 rows marked out by the owner: Create Deco coin stacks, Control Engineering logic cabinet, Copycats. */
 	static final List<Pattern> D1_OUT = List.of(Pattern.compile("^createdeco:[a-z_]*coinstack[a-z_]*$"),
 			Pattern.compile("^controlengineering:logic_cabinet$"), Pattern.compile("^copycats:"));

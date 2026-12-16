@@ -46,7 +46,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 @JeiPlugin
 public final class OperatorOnlyJEI implements IModPlugin {
 
-	public static final TagKey<Item> OPERATOR_ONLY = ItemTags.create(new ResourceLocation("creativecompat", "physics/jei_operator_only"));
+	public static final TagKey<Item> OPERATOR_ONLY = ItemTags.create(new ResourceLocation("creativeatmosphere", "physics/jei_operator_only"));
 	private static final ResourceLocation UID = new ResourceLocation(CreativeAtmosphere.MOD_ID, "operator_only");
 
 	private static IJeiRuntime runtime;

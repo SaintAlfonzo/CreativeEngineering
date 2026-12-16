@@ -31,8 +31,8 @@ const PHYSICS_FAMILIES = {
 	// burn transforms, consumed by Creative Atmosphere ItemBurnTransform (outcomes: startup script
 	// creativecompat/item_physics.js): to_ash leaves supplementaries:ash (25% per item), explosive a blast of 1.0 with
 	// no block damage
-	'creativecompat:burn/to_ash': ['wood'],                                                                // R18 (D2)
-	'creativecompat:burn/explosive': ['explosive'],                                                        // R19 (D3)
+	'creativeatmosphere:burn/to_ash': ['wood'],                                                                // R18 (D2)
+	'creativeatmosphere:burn/explosive': ['explosive'],                                                        // R19 (D3)
 }
 
 ServerEvents.tags('item', e => {

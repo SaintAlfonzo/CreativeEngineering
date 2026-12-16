@@ -53,7 +53,7 @@ public final class ItemPhysicSplit {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger("creativeatmosphere/itemphysic");
 
-	public static final String TAG_NS = "creativecompat";
+	public static final String TAG_NS = "creativeatmosphere";
 	public static final TagKey<Item> FLOATS    = itemTag(TAG_NS, "physics/floats");
 	public static final TagKey<Item> SINKS     = itemTag(TAG_NS, "physics/sinks");
 	public static final TagKey<Item> FIREPROOF = itemTag(TAG_NS, "physics/fireproof");

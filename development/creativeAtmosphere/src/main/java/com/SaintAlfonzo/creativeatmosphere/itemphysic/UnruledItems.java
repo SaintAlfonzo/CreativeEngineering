@@ -38,7 +38,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class UnruledItems {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger("creativeatmosphere/itemphysic");
-	private static final String NS = "creativecompat";
+	private static final String NS = "creativeatmosphere";
 	private static final String FAMILY = "physics/family/";
 	private static final String UNCLASSIFIED = FAMILY + "unclassified";
 	public static final TagKey<Item> EXCLUDE = ItemTags.create(new ResourceLocation(NS, "physics/unruled_exclude"));
