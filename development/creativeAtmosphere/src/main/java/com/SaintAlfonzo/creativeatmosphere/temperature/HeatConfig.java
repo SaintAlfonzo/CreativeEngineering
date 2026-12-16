@@ -13,9 +13,9 @@ import net.minecraftforge.common.ForgeConfigSpec;
  */
 public final class HeatConfig {
 
-	private final ForgeConfigSpec.IntValue waterLevelsBelow, lavaBurningTicks, reach, maxSources, cacheTicks, stickyTicks;
+	private final ForgeConfigSpec.IntValue waterLevelsBelow, lavaBurningTicks, reach, maxSources, cacheTicks, stickyTicks, magmaReach, floorBlocks;
 	private final ForgeConfigSpec.DoubleValue waterMax, neutralSkin, pipeShare, share, wall, belowWater, soulTarget,
-			wetShare, rainMax, rainPerSecond, drySecondsCold, drySecondsMid, drySecondsHot, netherDry, stickyJump, stickySpeed, stickyFluidDrag,
+			wetShare, rainMax, rainFirst, rainSeconds, wetShallow, wetWaist, waistDepth, drySecondsCold, drySecondsMid, drySecondsHot, netherDry, stickyJump, stickySpeed, stickyFluidDrag,
 			drinkPoints, heldShare, heldMax, kegSlow, kegFast, soulCoolPerSecond, fridgeWater, fridgeCoolPerUpdate;
 	private final ForgeConfigSpec.IntValue fridgeUpdatesPerDay;
 	private final ForgeConfigSpec.ConfigValue<List<? extends String>> warmWaterBiomes;
@@ -84,6 +84,12 @@ public final class HeatConfig {
 		share = dbl(b, "share", "Share of the way to the source's temperature, beside it.", d.share, 0, 1);
 		wall = dbl(b, "wall", "Share kept per wall (full block) between source and player.", d.wall, 0, 1);
 		belowWater = dbl(b, "belowWater", "Sources under water heat it this many times, through blocks.", d.belowWater, 0, 10);
+		magmaReach = b.comment("Magma makes the air around it at least hot beside it, warm's hot edge one block further, then down to",
+				"warm's low edge at this many blocks (through air only). Touching magma is burning, hot while sneaking. 0: off.")
+				.defineInRange("magmaReach", d.magmaReach, 0, 5);
+		floorBlocks = b.comment("Floors over magma: at most this many blocks between the magma and the floor. 0 between: a hot floor,",
+				"1: warm, 2: comfortable. Such a floor takes no snow, grass on a hot or warm one dies, and it warms players and",
+				"mobs standing on it. -1: no heated floors.").defineInRange("floorBlocks", d.floorBlocks, -1, 2);
 		soulTarget = dbl(b, "soulTarget", "Soul flames pull toward this from both sides (warm).", d.soulTarget, 0, 100);
 		soulCoolPerSecond = dbl(b, "soulCoolPerSecond", "Standing in soul fire cools the body this much a second, never below soulTarget.",
 				15, 0, 100);
@@ -119,9 +125,13 @@ public final class HeatConfig {
 
 		b.comment("Wetness and drying (2.9).").push("wetness");
 		wetness = b.comment("false: no wetness.").define("enabled", true);
-		wetShare = dbl(b, "share", "Fully wet: this share of the way from the surroundings to the water's temperature.", d.wetShare, 0, 1);
-		rainMax = dbl(b, "rainMax", "Rain soaks up to this wetness (water is 1).", d.rainMax, 0, 1);
-		rainPerSecond = dbl(b, "rainPerSecond", "Rain soaks this much a second.", d.rainPerSecond, 0, 1);
+		wetShare = dbl(b, "share", "Fully wet: this share of the pull of the fluid the player left stays until dry.", d.wetShare, 0, 1);
+		wetShallow = dbl(b, "shallow", "Wetness from any water after one second in it (eyes under water is 1).", d.wetShallow, 0, 1);
+		wetWaist = dbl(b, "waist", "Wetness from water one block deep, until the eyes are under.", d.wetWaist, 0, 1);
+		waistDepth = dbl(b, "waistDepth", "Water this high on the player counts as one block deep (a full water block is 0.89).", d.waistDepth, 0, 2);
+		rainFirst = dbl(b, "rainFirst", "Wetness from rain after one second.", d.rainFirst, 0, 1);
+		rainMax = dbl(b, "rainMax", "Rain soaks up to this wetness.", d.rainMax, 0, 1);
+		rainSeconds = dbl(b, "rainSeconds", "Seconds of rain from rainFirst to rainMax.", d.rainSeconds, 1, 100000);
 		drySecondsCold = dbl(b, "drySecondsCold", "Seconds to dry fully at 0.", d.drySecondsCold, 1, 100000);
 		drySecondsMid = dbl(b, "drySecondsMid", "Seconds to dry fully at 50.", d.drySecondsMid, 1, 100000);
 		drySecondsHot = dbl(b, "drySecondsHot", "Seconds to dry fully at 100.", d.drySecondsHot, 1, 100000);
@@ -230,7 +240,13 @@ public final class HeatConfig {
 		p.cacheTicks = cacheTicks.get();
 		p.wetShare = wetShare.get();
 		p.rainMax = rainMax.get();
-		p.rainPerSecond = rainPerSecond.get();
+		p.rainFirst = rainFirst.get();
+		p.rainSeconds = rainSeconds.get();
+		p.wetShallow = wetShallow.get();
+		p.wetWaist = wetWaist.get();
+		p.waistDepth = waistDepth.get();
+		p.magmaReach = magmaReach.get();
+		p.floorBlocks = floorBlocks.get();
 		p.drySecondsCold = drySecondsCold.get();
 		p.drySecondsMid = drySecondsMid.get();
 		p.drySecondsHot = drySecondsHot.get();

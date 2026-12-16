@@ -105,7 +105,10 @@ public final class HeatRules {
 
 	// ── wetness (2.9) ───────────────────────────────────────────────────
 
-	/** A wet player's surroundings: pulled toward the water's temperature by wetness x {@code wetShare}. */
+	/**
+	 * A wet player's surroundings: wetness keeps that share of the pull of the fluid the player left until dry (row
+	 * temperature #142), so fully wet feels like still being in it ({@code wetShare} scales it).
+	 */
 	public static double wet(double world, double wetness, double waterTemp, HeatParams h) {
 		if (wetness <= 0) return world;
 		return world + (waterTemp - world) * Math.min(1, wetness) * h.wetShare;
@@ -121,9 +124,24 @@ public final class HeatRules {
 		return nether ? rate * h.netherDry : rate;
 	}
 
-	/** Rain soaks a second's worth, up to {@code rainMax}; wetter players stay as wet. */
+	/**
+	 * One second of rain (CA-5, row temperature #127): {@code rainFirst} at once, then evenly to {@code rainMax} over
+	 * {@code rainSeconds}; wetter players stay as wet.
+	 */
 	public static double rain(double wetness, HeatParams h) {
-		return wetness >= h.rainMax ? wetness : Math.min(h.rainMax, wetness + h.rainPerSecond);
+		if (wetness >= h.rainMax) return wetness;
+		if (wetness < h.rainFirst) return Math.min(h.rainFirst, h.rainMax);
+		return Math.min(h.rainMax, wetness + (h.rainMax - h.rainFirst) / h.rainSeconds);
+	}
+
+	/**
+	 * Wetness (and the share of the water's pull felt) at a depth (CA-5): {@code height} is how high the water stands on
+	 * the player; any water {@code wetShallow}, one block {@code wetWaist}, eyes under 1.
+	 */
+	public static double depth(double height, boolean eyesUnder, HeatParams h) {
+		if (eyesUnder) return 1;
+		if (height <= 0) return 0;
+		return height >= h.waistDepth ? h.wetWaist : h.wetShallow;
 	}
 
 	/** The water temperature of mixed wetness: weighted by how much each adds. */
@@ -303,6 +321,97 @@ public final class HeatRules {
 	 */
 	public static double heatedOverride(double t, double heated) {
 		return Double.isNaN(heated) ? t : heated;
+	}
+
+	// ── magma and heated floors (CA-2; rows temperature #120, #134, #146, #158) ──
+
+	/**
+	 * Blocks of air from a cell to the nearest magma: 1 beside it, at most {@code max}; 0 for none. Heat goes through
+	 * anything but full blocks.
+	 */
+	public static int magmaSteps(WaterGrid g, int x, int y, int z, int max) {
+		if (max <= 0) return 0;
+		int w = 2 * max + 1;
+		boolean[] seen = new boolean[w * w * w];
+		java.util.ArrayDeque<int[]> queue = new java.util.ArrayDeque<>();
+		queue.add(new int[] {0, 0, 0, 1});
+		seen[((max * w) + max) * w + max] = true;
+		while (!queue.isEmpty()) {
+			int[] c = queue.poll();
+			for (int[] d : SIDES) {
+				int dx = c[0] + d[0], dy = c[1] + d[1], dz = c[2] + d[2];
+				if (g.magma(x + dx, y + dy, z + dz)) return c[3];
+			}
+			if (c[3] >= max) continue;
+			for (int[] d : SIDES) {
+				int dx = c[0] + d[0], dy = c[1] + d[1], dz = c[2] + d[2];
+				if (Math.abs(dx) > max || Math.abs(dy) > max || Math.abs(dz) > max) continue;
+				int i = (((dx + max) * w) + dy + max) * w + dz + max;
+				if (seen[i]) continue;
+				seen[i] = true;
+				if (!g.solid(x + dx, y + dy, z + dz)) queue.add(new int[] {dx, dy, dz, c[3] + 1});
+			}
+		}
+		return 0;
+	}
+
+	/**
+	 * The air {@code steps} blocks from magma (row temperature #134): beside it hot, one further the hot edge of warm,
+	 * from there evenly down to warm's low edge at {@code magmaReach}; NaN for 0.
+	 */
+	public static double magmaAir(int steps, TempParams p, HeatParams h) {
+		if (steps <= 0 || steps > h.magmaReach) return Double.NaN;
+		if (steps == 1) return TempScale.center(Level.HOT, p);
+		double top = p.edges[4] - 0.01;
+		if (steps == 2 || h.magmaReach <= 2) return top;
+		return top + (p.edges[3] - top) * (steps - 2) / (h.magmaReach - 2.0);
+	}
+
+	/** Touching magma (CA-2): burning, hot while sneaking on it. */
+	public static double magmaTouch(boolean sneaking, TempParams p) {
+		return TempScale.center(sneaking ? Level.HOT : Level.BURNING, p);
+	}
+
+	/** Solid blocks between a floor block and magma straight below it (0 = the floor lies on it), or -1 for none. */
+	public static int floorGap(WaterGrid g, int x, int y, int z, int most) {
+		if (most < 0 || g.magma(x, y, z) || !g.solid(x, y, z)) return -1;
+		for (int k = 1; k <= most + 1; k++) {
+			if (g.magma(x, y - k, z)) return k - 1;
+			if (!g.solid(x, y - k, z)) return -1;
+		}
+		return -1;
+	}
+
+	/** What a heated floor makes the surroundings of someone on it (row temperature #158): hot, warm, comfortable, else NaN. */
+	public static double floorTemp(int gap, TempParams p) {
+		return switch (gap) {
+			case 0 -> TempScale.center(Level.HOT, p);
+			case 1 -> TempScale.center(Level.WARM, p);
+			case 2 -> TempScale.center(Level.COMFORTABLE, p);
+			default -> Double.NaN;
+		};
+	}
+
+	/** Surroundings raised to {@code heat} (never lowered); NaN changes nothing. */
+	public static double atLeast(double t, double heat) {
+		return Double.isNaN(heat) ? t : Math.max(t, heat);
+	}
+
+	// ── a Bloviator's blast (row temperature #143) ──────────────────────
+
+	/**
+	 * The body after one tick in a Bloviator's blast: one level a second down to chilly, one level in two seconds through
+	 * chilly and cold to freezing, then freezing's top to bottom over ten seconds.
+	 */
+	public static double blast(double body, TempParams p) {
+		Level level = TempScale.levelOf(body, p);
+		double wide = TempScale.highEdge(level, p) - TempScale.lowEdge(level, p);
+		double ticks = switch (level) {
+			case FREEZING -> 200;
+			case COLD, CHILLY -> 40;
+			default -> 20;
+		};
+		return Math.max(TempParams.MIN, body - wide / ticks);
 	}
 
 	/** The temperature of a heated water step (the middle of warm, hot, burning), or NaN for 0. */

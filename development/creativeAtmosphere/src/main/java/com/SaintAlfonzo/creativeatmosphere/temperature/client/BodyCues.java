@@ -73,6 +73,8 @@ public final class BodyCues {
 				wet = CueRules.wet(cue);
 			} else {
 				int t = CueRules.mobWetTimer(MOB_WET.getOrDefault(id, 0), inWater, e.isInWaterOrRain() && !inWater);
+				// burning, magma and hot floors dry mobs at once (row temperature #159)
+				if (t > 0 && !inWater && (e.isOnFire() || com.SaintAlfonzo.creativeatmosphere.temperature.MagmaHeat.driesClient(e))) t = 0;
 				if (t > 0) MOB_WET.put(id, t);
 				else MOB_WET.remove(id);
 				wet = CueRules.mobWetBucket(t);

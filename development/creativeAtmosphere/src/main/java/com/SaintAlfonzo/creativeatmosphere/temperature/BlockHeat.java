@@ -381,6 +381,15 @@ public final class BlockHeat {
 		return HeatRules.applySources(base, c.temps, w, c.count, nether, end, WorldTemperature.params(), h);
 	}
 
+	/** Block sources are switched on ([temperature.sources] enabled). */
+	static boolean sourcesOn() {
+		try {
+			return WorldTemperature.enabled() && AtmosphereConfig.TEMPERATURE.heat.sources.get();
+		} catch (IllegalStateException notLoaded) {
+			return false;
+		}
+	}
+
 	public static HeatParams heat() {
 		return AtmosphereConfig.TEMPERATURE.heat.params();
 	}

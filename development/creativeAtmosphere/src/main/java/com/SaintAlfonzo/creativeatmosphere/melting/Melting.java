@@ -401,7 +401,9 @@ public final class Melting {
 		if (!(reader instanceof ServerLevel level)) return false; // worldgen regions: no check
 		Values c = cfg;
 		if (!c.enabled() || !c.magmaStopsFreezing() || c.fireRange() < 1) return false;
-		return magmaWithin(level, pos, endContact(level, c) ? 1 : c.fireRange());
+		if (magmaWithin(level, pos, endContact(level, c) ? 1 : c.fireRange())) return true;
+		// floors over magma take no snow (row temperature #158)
+		return com.SaintAlfonzo.creativeatmosphere.temperature.MagmaHeat.floorGap(level, pos.below()) >= 0;
 	}
 
 	/** The light vanilla IceBlock / SnowLayerBlock (and Rare Ice) melt by: 0 unless vanillaLightMelting is on. */

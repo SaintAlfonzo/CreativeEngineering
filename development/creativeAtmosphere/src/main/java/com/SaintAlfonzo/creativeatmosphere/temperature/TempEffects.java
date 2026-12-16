@@ -363,7 +363,7 @@ public final class TempEffects {
 		EffectParams e = params();
 		if (EffectRules.has(level, Feature.LOW_JUMP)) {
 			Vec3 v = entity.getDeltaMovement();
-			entity.setDeltaMovement(v.x, v.y * e.jumpFactor, v.z);
+			entity.setDeltaMovement(v.x, v.y * (level == Level.FREEZING ? e.jumpFactorFreezing : e.jumpFactor), v.z);
 		}
 		if (feature(entity, Feature.COSTLY_SPRINT) && entity instanceof Player player && !player.level.isClientSide) {
 			// a sprint jump's own cost only where sprinting is costly (warm, hot; CS-217)

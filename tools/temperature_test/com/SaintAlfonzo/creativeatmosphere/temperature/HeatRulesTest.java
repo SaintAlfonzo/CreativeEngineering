@@ -18,6 +18,8 @@ public final class HeatRulesTest {
 		sources();
 		fluids();
 		wetness();
+		magma();
+		blast();
 		skins();
 		soul();
 		kegs();
@@ -85,15 +87,84 @@ public final class HeatRulesTest {
 	// CSW-H11
 	static void wetness() {
 		near("dry player unchanged", 50, HeatRules.wet(50, 0, 17.5, H));
-		near("soaked: half way to the water", 50 - 32.5 * 0.5, HeatRules.wet(50, 1, 17.5, H));
+		near("soaked: keeps the water's whole pull (temperature #142)", 17.5, HeatRules.wet(50, 1, 17.5, H));
+		near("half wet: half of it", 50 - 32.5 * 0.5, HeatRules.wet(50, 0.5, 17.5, H));
 		near("End never dries", 0, HeatRules.dryPerSecond(50, false, true, H));
 		near("comfortable: 180 s", 1.0 / 180, HeatRules.dryPerSecond(50, false, false, H));
 		near("Nether twice as fast", 2.0 / 180, HeatRules.dryPerSecond(50, true, false, H));
 		eq("hotter dries faster", true, HeatRules.dryPerSecond(90, false, false, H) > HeatRules.dryPerSecond(20, false, false, H));
-		near("rain soaks a step", 0.05, HeatRules.rain(0, H));
-		near("rain caps at rainMax", 0.5, HeatRules.rain(0.48, H));
+		near("rain: a quarter first (CA-5)", 0.25, HeatRules.rain(0, H));
+		double rained = HeatRules.rain(0, H);
+		for (int i = 0; i < 90; i++) rained = HeatRules.rain(rained, H);
+		near("rain: half way to a half after 90 s", 0.375, rained);
+		for (int i = 0; i < 91; i++) rained = HeatRules.rain(rained, H);
+		near("rain: a half after 180 s, no more", 0.5, rained);
+		near("ankle deep", 0.25, HeatRules.depth(0.2, false, H));
+		near("one block deep", 0.5, HeatRules.depth(0.889, false, H));
+		near("deep, eyes above", 0.5, HeatRules.depth(1.5, false, H));
+		near("eyes under", 1, HeatRules.depth(1.7, true, H));
+		near("no water", 0, HeatRules.depth(0, false, H));
+		near("rain caps at rainMax", 0.5, HeatRules.rain(0.4999, H));
 		near("rain never dries a soaked player", 1, HeatRules.rain(1, H));
 		near("mixed water by amount", 25, HeatRules.mixWater(0.5, 20, 0.5, 30));
+	}
+
+	// CSW-H61: magma air, contact, heated floors (CA-2; rows temperature #120, #134, #146, #158)
+	static void magma() {
+		near("beside magma: hot", 82.5, HeatRules.magmaAir(1, P, H));
+		eq("one further: still warm, at its hot edge", true, HeatRules.magmaAir(2, P, H) < 75 && HeatRules.magmaAir(2, P, H) > 74.9);
+		eq("third and fourth fall", true, HeatRules.magmaAir(3, P, H) > HeatRules.magmaAir(4, P, H));
+		near("fifth: warm's low edge", 60, HeatRules.magmaAir(5, P, H));
+		eq("sixth: nothing", true, Double.isNaN(HeatRules.magmaAir(6, P, H)));
+		near("touching: burning", 95, HeatRules.magmaTouch(false, P));
+		near("sneaking: hot", 82.5, HeatRules.magmaTouch(true, P));
+		// magma at 0,0,0; a wall plane at x = 2
+		HeatRules.WaterGrid open = grid(false), walled = grid(true);
+		eq("on it: 1", 1, HeatRules.magmaSteps(open, 0, 1, 0, 5));
+		eq("diagonal: 2", 2, HeatRules.magmaSteps(open, 1, 1, 0, 5));
+		eq("five away: 5", 5, HeatRules.magmaSteps(open, 5, 0, 0, 5));
+		eq("six away: 0", 0, HeatRules.magmaSteps(open, 6, 0, 0, 5));
+		eq("behind a wall: 0", 0, HeatRules.magmaSteps(walled, 3, 0, 0, 5));
+		// floors: solid ground over magma at y 0
+		HeatRules.WaterGrid ground = new HeatRules.WaterGrid() {
+			public boolean water(int x, int y, int z) { return false; }
+			public boolean magma(int x, int y, int z) { return y == 0; }
+			public boolean lava(int x, int y, int z) { return false; }
+			public boolean solid(int x, int y, int z) { return y >= 0 && y <= 4 && x == 0; }
+		};
+		eq("floor on magma: 0 between", 0, HeatRules.floorGap(ground, 0, 1, 0, 2));
+		eq("two between", 2, HeatRules.floorGap(ground, 0, 3, 0, 2));
+		eq("three between: none", -1, HeatRules.floorGap(ground, 0, 4, 0, 2));
+		eq("magma itself is no floor", -1, HeatRules.floorGap(ground, 0, 0, 0, 2));
+		eq("air is no floor", -1, HeatRules.floorGap(ground, 1, 1, 0, 2));
+		near("hot floor", 82.5, HeatRules.floorTemp(0, P));
+		near("warm floor", 67.5, HeatRules.floorTemp(1, P));
+		near("comfortable floor", 50, HeatRules.floorTemp(2, P));
+		near("heat never cools", 90, HeatRules.atLeast(90, 82.5));
+		near("no heat, no change", 20, HeatRules.atLeast(20, Double.NaN));
+	}
+
+	private static HeatRules.WaterGrid grid(boolean wall) {
+		return new HeatRules.WaterGrid() {
+			public boolean water(int x, int y, int z) { return false; }
+			public boolean magma(int x, int y, int z) { return x == 0 && y == 0 && z == 0; }
+			public boolean lava(int x, int y, int z) { return false; }
+			public boolean solid(int x, int y, int z) { return wall && x == 2; }
+		};
+	}
+
+	// CSW-H62: a Bloviator's blast (row temperature #143)
+	static void blast() {
+		double b = 59;
+		int t = 0;
+		while (b >= P.edges[2]) { b = HeatRules.blast(b, P); t++; }
+		eq("comfortable to chilly in about a second", true, t >= 18 && t <= 21);
+		t = 0;
+		while (b >= P.edges[0]) { b = HeatRules.blast(b, P); t++; }
+		eq("chilly and cold take about four seconds", true, t >= 76 && t <= 82);
+		t = 0;
+		while (b > 0) { b = HeatRules.blast(b, P); t++; }
+		eq("freezing's top to bottom in about ten seconds", true, t >= 190 && t <= 201);
 	}
 
 	// CSW-H12

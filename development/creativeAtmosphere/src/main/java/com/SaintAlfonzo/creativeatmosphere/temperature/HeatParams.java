@@ -49,10 +49,14 @@ public final class HeatParams {
 	public int cacheTicks = 40;
 
 	// ── wetness (2.9) ───────────────────────────────────────────────────
-	/** A wet player feels this share of the way from the surroundings to the water's temperature (fully wet). */
-	public double wetShare = 0.5;
-	/** Rain soaks up to this wetness, at this much a second. */
-	public double rainMax = 0.5, rainPerSecond = 0.05;
+	/** Fully wet: this share of the fluid's pull is kept after leaving it (row temperature #142: all of it). */
+	public double wetShare = 1;
+	/** Water wets by how deep it is, after one second in it (CA-5): ankle deep, one block (waist deep), eyes under = 1. */
+	public double wetShallow = 0.25, wetWaist = 0.5;
+	/** Water this high on the player counts as one block deep (a full source block is 0.89). */
+	public double waistDepth = 0.8;
+	/** Rain (CA-5): wetness rainFirst after a second, then evenly to rainMax over rainSeconds. */
+	public double rainFirst = 0.25, rainMax = 0.5, rainSeconds = 180;
 	/** Seconds to dry fully at freezing (0), comfortable's middle (50) and burning's top (100); linear between. */
 	public double drySecondsCold = 600, drySecondsMid = 180, drySecondsHot = 45;
 	/** The Nether dries this many times as fast; the End never dries. */
@@ -78,6 +82,12 @@ public final class HeatParams {
 	 */
 	public double fridgeWater = 30, fridgeCoolPerUpdate = 10;
 	public int fridgeUpdatesPerDay = 8;
+
+	// ── magma and heated floors (CA-2; rows temperature #120, #134, #146, #158) ──
+	/** Magma heats the air up to this many blocks away (first hot, second warm's hot edge, the rest blend to warm's low edge). */
+	public int magmaReach = 5;
+	/** A floor over magma with at most this many blocks between still heats (0 hot, 1 warm, 2 comfortable). */
+	public int floorBlocks = 2;
 
 	// ── kegs (2.11) ─────────────────────────────────────────────────────
 	/** Fermenting speed at the cold and warm edge of the keg's step. */

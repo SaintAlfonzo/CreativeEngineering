@@ -99,6 +99,11 @@ public final class WaterTemp {
 	}
 
 	private static boolean heatNear(Level level, BlockPos pos) {
+		return near(level, pos, WaterTemp::heatBlock);
+	}
+
+	/** Whether a chunk section within 5 blocks holds such a block (palette check, loaded chunks only). */
+	static boolean near(Level level, BlockPos pos, java.util.function.Predicate<BlockState> what) {
 		int r = 5;
 		for (int cx = (pos.getX() - r) >> 4; cx <= (pos.getX() + r) >> 4; cx++) {
 			for (int cz = (pos.getZ() - r) >> 4; cz <= (pos.getZ() + r) >> 4; cz++) {
@@ -109,7 +114,7 @@ public final class WaterTemp {
 					int idx = chunk.getSectionIndexFromSectionY(sy);
 					if (idx < 0 || idx >= chunk.getSections().length) continue;
 					LevelChunkSection sec = chunk.getSection(idx);
-					if (!sec.hasOnlyAir() && sec.getStates().maybeHas(WaterTemp::heatBlock)) return true;
+					if (!sec.hasOnlyAir() && sec.getStates().maybeHas(what)) return true;
 				}
 			}
 		}
@@ -121,7 +126,7 @@ public final class WaterTemp {
 	}
 
 	/** The level as the pure rule's grid (loaded chunks; unloaded reads as nothing). */
-	private record LevelGrid(Level level) implements HeatRules.WaterGrid {
+	record LevelGrid(Level level) implements HeatRules.WaterGrid {
 		private BlockState state(int x, int y, int z) {
 			BlockPos p = new BlockPos(x, y, z);
 			return level.isLoaded(p) ? level.getBlockState(p) : Blocks.VOID_AIR.defaultBlockState();

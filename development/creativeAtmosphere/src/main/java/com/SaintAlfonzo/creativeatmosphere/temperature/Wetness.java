@@ -39,11 +39,12 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Wetness and drying (plan_cold_sweat.md 2.9, 2.10; rows temperature #11, #13, blockrunner #32). Players only, server
- * side, in persistent data: a wetness 0 to 1 and the temperature of the water it came from. Water soaks fully, rain up
- * to {@code rainMax}; a pour or Create's fan washing soaks at the water's temperature. Drying starts once there is no
- * water or rain and then follows only the temperature (faster in the Nether, never in the End). Burning or a drying item
- * (sponge) removes it; a full diving set ignores it. A wet player's surroundings move toward the water's temperature
- * ({@link HeatRules#wet}). Chocolate, honey and milk leave the player Sticky instead ({@link Sticky}, CS-164) until
+ * side, in persistent data: a wetness 0 to 1 and the temperature of the water it came from. Water wets by its depth
+ * after a second in it (CA-5, row temperature #127; {@link HeatRules#depth}), rain to a quarter and then slowly to a
+ * half; a pour or Create's fan washing soaks at the water's temperature. Drying starts once there is no water or rain
+ * and then follows only the temperature (faster in the Nether, never in the End). Burning, touching magma, a hot heated
+ * floor (row temperature #159) or a drying item (sponge) removes it; a full diving set ignores it. Wetness keeps that
+ * share of the pull of the water the player left ({@link HeatRules#wet}, row temperature #142). Chocolate, honey and milk leave the player Sticky instead ({@link Sticky}, CS-164) until
  * water or rain touches them or {@code stickyTicks} pass.
  *
  * Lava (2.10): the body is at least hot at once and at least burning after {@code lavaBurningTicks} ({@link #onTick}).
@@ -55,6 +56,8 @@ public final class Wetness {
 	public static final String WET = "creativeatmosphere:wetness";
 	public static final String WET_TEMP = "creativeatmosphere:wet_temperature";
 	private static final String LAVA = "creativeatmosphere:lava_ticks";
+	/** Seconds in water or rain so far; wetting starts with the second one (the one second of grace, CA-5). */
+	private static final String CONTACT = "creativeatmosphere:water_seconds";
 
 	static RegistryObject<MobEffect> sticky;
 
@@ -120,29 +123,41 @@ public final class Wetness {
 	// ── once a second (from BodyTemperature) ────────────────────────────
 
 	/**
-	 * Soak, dry or stay; {@code surroundings} is the temperature before wetness, {@code drying} the same with only the
-	 * sources that have no wall in between (drying speed, CS-68). Returns the surroundings with wetness applied.
+	 * Soak, dry or stay; {@code drying} is the temperature without wetness and with only the sources that have no wall
+	 * in between (drying speed, CS-68), {@code hot} whether magma or a hot floor dries the player at once.
 	 */
-	static double second(ServerPlayer player, double surroundings, double drying, TempParams p, HeatParams h) {
+	static void second(ServerPlayer player, double drying, boolean hot, TempParams p, HeatParams h) {
 		if (!enabled()) {
 			if (player.getPersistentData().contains(WET)) set(player, 0, 0);
-			return surroundings;
+			return;
 		}
 		Level level = player.level;
 		boolean nether = level.dimension() == Level.NETHER, end = level.dimension() == Level.END;
 		double wet = get(player), temp = waterTemp(player);
 		BlockPos feet = player.blockPosition();
+		CompoundTag data = player.getPersistentData();
+		boolean water = player.isInWaterOrBubble(), rain = !water && player.isInWaterRainOrBubble();
+		boolean soaks = false;
+		if (water || rain) {
+			soaks = data.getBoolean(CONTACT);
+			data.putBoolean(CONTACT, true);
+			clearSticky(player);
+		} else if (data.contains(CONTACT)) {
+			data.remove(CONTACT);
+		}
 		if (player.isOnFire() || player.isInLava()) {
 			wet = 0;
-		} else if (player.isInWaterOrBubble()) {
-			wet = 1;
-			temp = WaterTemp.at(level, feet);
-			clearSticky(player);
-		} else if (player.isInWaterRainOrBubble()) {
-			double next = HeatRules.rain(wet, h);
-			temp = HeatRules.mixWater(wet, temp, next - wet, WaterTemp.base(level, feet));
+		} else if (water) {
+			// the water's own temperature takes over as far as it reaches; a wetter player stays as wet
+			double deep = soaks ? depth(player, h) : 0;
+			if (deep >= wet && deep > 0) temp = WaterTemp.at(level, feet);
+			wet = Math.max(wet, deep);
+		} else if (rain) {
+			double next = soaks ? HeatRules.rain(wet, h) : wet;
+			if (next > wet) temp = HeatRules.mixWater(wet, temp, next - wet, WaterTemp.base(level, feet));
 			wet = next;
-			clearSticky(player);
+		} else if (hot) {
+			wet = 0;
 		} else if (wet > 0) {
 			wet = Math.max(0, wet - HeatRules.dryPerSecond(drying, nether, end, h));
 		}
@@ -150,7 +165,12 @@ public final class Wetness {
 		set(player, wet, temp);
 		// sticky fluids and blocks (CS-164): full or half sticky (Sticky; water above cleared it)
 		Sticky.second(player, h);
-		return HeatRules.wet(surroundings, wet, temp, h);
+	}
+
+	/** How deep the player is in water as a wetness (CA-5): ankle deep, one block, eyes under. */
+	static double depth(Player player, HeatParams h) {
+		return HeatRules.depth(player.getFluidHeight(net.minecraft.tags.FluidTags.WATER),
+				player.isEyeInFluid(net.minecraft.tags.FluidTags.WATER), h);
 	}
 
 	private static void clearSticky(LivingEntity entity) {

@@ -27,6 +27,11 @@ public final class HearthFuelTooltip {
 	static void onTooltip(ItemTooltipEvent event) {
 		ItemStack stack = event.getItemStack();
 		if (stack.isEmpty()) return;
+		var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem());
+		if (id != null && id.getNamespace().equals("cold_sweat") && java.util.Set.of("hearth", "boiler", "icebox").contains(id.getPath())) {
+			event.getToolTip().add(Component.translatable("creativeatmosphere.hearth.runs." + id.getPath()).withStyle(ChatFormatting.GRAY));
+			event.getToolTip().add(Component.translatable("creativeatmosphere.hearth.redstone").withStyle(ChatFormatting.GRAY));
+		}
 		List<Component> parts = new ArrayList<>();
 		try {
 			int hearth = fuel(ConfigSettings.HEARTH_FUEL, stack);

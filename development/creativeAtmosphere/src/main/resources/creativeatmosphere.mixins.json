@@ -88,6 +88,9 @@
     "ChunkGeneratorSurfaceMixin",
     "NoSprintMixin",
     "ColdSweatTempEffectMixin",
+    "ColdSweatWaterskinUsesMixin",
+    "ColdSweatRedstoneOffMixin",
+    "CloudstorageBloviatorMixin",
     "DeepSnowFrostMixin",
     "SoulFireColdMixin",
     "CreateWashingWetMixin",
@@ -113,6 +116,7 @@
     "SaplingSeasonGrowHookMixin"
   ],
   "client": [
+    "ColdSweatDropletsMixin",
     "SrmRenderMixin",
     "FallingBlockWaterSplashMixin",
     "EntitySinkRenderMixin",

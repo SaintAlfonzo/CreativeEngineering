@@ -671,6 +671,15 @@ public final class MobTemperature {
 		}
 		double t = MobRules.reading(pr, c.total, c.raw, c.time, c.height, c.base, c.depth);
 		if (inWater) t = HeatRules.inFluid(t, water, mob.isUnderWater() ? 1 : 0.5);
+		// magma and heated floors (rows temperature #120, #158); Nether mobs live on magma
+		if (mp.sources && level.dimension() != Level.NETHER) {
+			TempParams p = WorldTemperature.params();
+			MagmaHeat.Feel magma = MagmaHeat.feel(mob, inWater, p, BlockHeat.heat());
+			if (!Double.isNaN(magma.touch()) || !Double.isNaN(magma.near())) {
+				t = HeatRules.atLeast(HeatRules.atLeast(t, magma.touch()), magma.near());
+				s.nearSource = true;
+			}
+		}
 		return t;
 	}
 

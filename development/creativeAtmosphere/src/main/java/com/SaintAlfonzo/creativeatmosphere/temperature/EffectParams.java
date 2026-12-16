@@ -22,6 +22,8 @@ public final class EffectParams {
 	public double hotAttackDamage = 0.15;
 	/** Lower jumps at cold: jump speed kept (0.92 still clears one block; CS-56). */
 	public double jumpFactor = 0.92;
+	/** Lower still at freezing (row temperature #155): 0.9 clears one block by 0.05, so only from close by. */
+	public double jumpFactorFreezing = 0.9;
 	/** Hungry faster at chilly and warm: food exhaustion added a second (vanilla Hunger I adds 0.1). */
 	public double hungerPerSecond = 0.05;
 	/** Costly sprinting and jumping at warm: extra share of their vanilla food exhaustion. */

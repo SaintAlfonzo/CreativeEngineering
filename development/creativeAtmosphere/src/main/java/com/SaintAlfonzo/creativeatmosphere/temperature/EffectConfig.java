@@ -15,7 +15,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class EffectConfig {
 
 	public final ForgeConfigSpec.BooleanValue effects, coldSweatVisuals;
-	private final ForgeConfigSpec.DoubleValue slowness, miningPenalty, coldAttackSpeed, hotAttackDamage, jumpFactor,
+	private final ForgeConfigSpec.DoubleValue slowness, miningPenalty, coldAttackSpeed, hotAttackDamage, jumpFactor, jumpFactorFreezing,
 			hungerPerSecond, sprintJumpExtra, bowDrawSlow, speedWarm, speedHot, speedBurning, resistChilly, resistCold,
 			resistFreezing, damageHearts;
 	private final ForgeConfigSpec.IntValue damageInterval, swapCooldown, safetyCheck, graceTicks, graceNewPlayerTicks, frostTicks;
@@ -38,6 +38,8 @@ public final class EffectConfig {
 		coldAttackSpeed = dbl(b, "coldAttackSpeed", "Cold: attack speed share lost.", d.coldAttackSpeed);
 		hotAttackDamage = dbl(b, "hotAttackDamage", "Hot: attack damage share lost.", d.hotAttackDamage);
 		jumpFactor = dbl(b, "jumpFactor", "Cold: jump speed kept (0.92 still clears a block).", d.jumpFactor);
+		jumpFactorFreezing = dbl(b, "jumpFactorFreezing", "Freezing: jump speed kept (0.9 still clears a block, 0.88 is the least that does).",
+				d.jumpFactorFreezing);
 		hungerPerSecond = b.comment("Chilly and warm: food exhaustion added a second (vanilla Hunger I adds 0.1).")
 				.defineInRange("hungerPerSecond", d.hungerPerSecond, 0, 4);
 		sprintJumpExtra = b.comment("Warm: extra share of the food exhaustion of sprinting and jumping (0.5 = 50% more).")
@@ -105,6 +107,7 @@ public final class EffectConfig {
 		p.coldAttackSpeed = coldAttackSpeed.get();
 		p.hotAttackDamage = hotAttackDamage.get();
 		p.jumpFactor = jumpFactor.get();
+		p.jumpFactorFreezing = jumpFactorFreezing.get();
 		p.hungerPerSecond = hungerPerSecond.get();
 		p.sprintJumpExtra = sprintJumpExtra.get();
 		p.bowDrawSlow = bowDrawSlow.get();

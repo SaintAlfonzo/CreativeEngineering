@@ -57,9 +57,9 @@ public final class Surroundings {
 			s = TempParams.MAX; // lava: burning (2.10)
 		} else if (player.isInWater()) {
 			water = true;
-			double sub = player.isEyeInFluid(FluidTags.WATER) ? 1 : 0.5;
 			heated = WaterTemp.heatedWater(level, player.blockPosition());
-			s = ClothingRules.prismarine(s, HeatRules.inFluid(s, WaterTemp.at(level, player.blockPosition()), sub), worn, p);
+			double sub = Wetness.depth(player, h), t = WaterTemp.at(level, player.blockPosition());
+			s = ClothingRules.prismarine(s, HeatRules.inFluid(s, t, sub), worn, p);
 		} else {
 			FluidState feet = level.getFluidState(player.blockPosition());
 			FluidState top = level.getFluidState(eyes);
@@ -69,13 +69,27 @@ public final class Surroundings {
 				if (!Double.isNaN(t)) s = HeatRules.inFluid(s, t, !top.isEmpty() ? 1 : 0.5);
 			}
 		}
-		// 5: sources (water: those under it heat it through blocks)
+		// wetness (2.9) keeps its share of the pull of the water the player left (row temperature #142); in water the
+		// deeper of the two counts, never both. It comes before the sources, as the water itself, so a fire still warms
 		double before = s;
-		s = ClothingRules.radiant(s, BlockHeat.forPlayer(player, water ? player.blockPosition() : eyes, s, water), worn, p);
+		double wet = Wetness.enabled() ? Wetness.effective(player) : 0;
+		if (wet > 0) {
+			boolean wetter = water && wet > Wetness.depth(player, h);
+			double from = wetter ? world : s;
+			if (!water || wetter) s = ClothingRules.prismarine(from, HeatRules.wet(from, wet, Wetness.waterTemp(player), h), worn, p);
+		}
+		// 5: sources (water: those under it heat it through blocks)
+		double own = s;
+		s = ClothingRules.radiant(own, BlockHeat.forPlayer(player, water ? player.blockPosition() : eyes, own, water), worn, p);
 		// drying reads only the sources with no wall in between (CS-68, row temperature #72)
 		double dry = ClothingRules.radiant(before, BlockHeat.dryingForPlayer(player, before), worn, p);
-		// wetness (2.9), then held waterskins
-		s = ClothingRules.prismarine(s, Wetness.second(player, s, dry, p, h), worn, p);
+		// magma beside, under or near the player, and heated floors (CA-2; rows temperature #120, #134, #146, #158)
+		MagmaHeat.Feel magma = MagmaHeat.feel(player, water, p, h);
+		s = HeatRules.atLeast(s, magma.touch());
+		s = ClothingRules.radiant(s, HeatRules.atLeast(s, magma.near()), worn, p);
+		dry = HeatRules.atLeast(dry, magma.near());
+		Wetness.second(player, dry, magma.dries(), p, h);
+		// held waterskins
 		Held hook = held;
 		if (hook != null) {
 			double[] waters = new double[10];

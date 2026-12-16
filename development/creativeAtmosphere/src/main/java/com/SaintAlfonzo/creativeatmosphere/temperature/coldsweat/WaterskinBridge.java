@@ -37,7 +37,9 @@ import net.minecraftforge.event.server.ServerStartedEvent;
  * Drinking moves the body toward the water at most {@code drinkPoints} (in the Nether only down, never below hot);
  * pouring it over the head does the same and soaks the player at the water's temperature. Held in the hotbar or
  * offhand, a skin pulls the surroundings toward its water ({@link Surroundings#held}). Poured into a cauldron, it
- * mixes its water in. Also switches Cold Sweat's Cold Soul Fire off (the pack's soul fire rule, CSD-2) and clears its
+ * mixes its water in. One fill gives Cold Sweat's Waterskin Uses (4) drinks, pours or cauldron levels ({@link #use},
+ * mixin ColdSweatWaterskinUsesMixin, row temperature #129). Used on lava it turns one block to stone, in the Nether too
+ * ({@link #onLava}, row temperature #128). Also switches Cold Sweat's Cold Soul Fire off (the pack's soul fire rule, CSD-2) and clears its
  * wetness when the pack's is dried off.
  */
 public final class WaterskinBridge {
@@ -50,6 +52,7 @@ public final class WaterskinBridge {
 		MinecraftForge.EVENT_BUS.addListener(WaterskinBridge::onFill);
 		MinecraftForge.EVENT_BUS.addListener(WaterskinBridge::onFinish);
 		MinecraftForge.EVENT_BUS.addListener(WaterskinBridge::onRightClickBlock);
+		MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGH, WaterskinBridge::onLava);
 		MinecraftForge.EVENT_BUS.addListener(WaterskinBridge::onServerStarted);
 		MinecraftForge.EVENT_BUS.addListener(WaterskinBridge::onPlayerTick);
 		Surroundings.held = WaterskinBridge::held;
@@ -101,6 +104,46 @@ public final class WaterskinBridge {
 		else return;
 		if (levels >= 3) return;
 		WaterTemp.pour(level, event.getPos(), levels, water(stack), 1);
+	}
+
+	/**
+	 * One use of a filled waterskin (row temperature #129): true when the skin still holds water after it, its wear one
+	 * higher; false when this was the last use and Cold Sweat empties it. Cold Sweat itself counts only drinks.
+	 */
+	public static boolean use(ItemStack skin, net.minecraft.world.entity.LivingEntity user) {
+		if (!skin.is(ModItems.FILLED_WATERSKIN)) return false;
+		int most = skin.getMaxDamage();
+		if (most <= 1 || skin.getDamageValue() + 1 >= most) return false;
+		if (!(user instanceof net.minecraft.world.entity.player.Player p && p.getAbilities().instabuild)) skin.setDamageValue(skin.getDamageValue() + 1);
+		return true;
+	}
+
+	/**
+	 * A filled waterskin used on lava (CA-6, row temperature #128): one use turns the block looked at to obsidian (a
+	 * source) or cobblestone (flowing), in every dimension, the Nether included.
+	 */
+	private static void onLava(PlayerInteractEvent.RightClickItem event) {
+		ItemStack stack = event.getItemStack();
+		if (!stack.is(ModItems.FILLED_WATERSKIN)) return;
+		net.minecraft.world.entity.player.Player player = event.getEntity();
+		Level level = event.getLevel();
+		if (!(player.pick(player.getReachDistance(), 1, true) instanceof net.minecraft.world.phys.BlockHitResult hit)
+				|| hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return;
+		BlockPos pos = hit.getBlockPos();
+		BlockState state = level.getBlockState(pos);
+		if (!(state.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock)
+				|| !state.getFluidState().is(net.minecraft.tags.FluidTags.LAVA)) return;
+		if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, hit.getDirection(), stack)) return;
+		if (!level.isClientSide) {
+			BlockState stone = (state.getFluidState().isSource() ? Blocks.OBSIDIAN : Blocks.COBBLESTONE).defaultBlockState();
+			level.setBlockAndUpdate(pos, net.minecraftforge.event.ForgeEventFactory.fireFluidPlaceBlockEvent(level, pos, pos, stone));
+			level.levelEvent(1501, pos, 0);
+			com.momosoftworks.coldsweat.common.item.FilledWaterskinItem.consumeWaterskin(stack, player, event.getHand());
+			player.getCooldowns().addCooldown(ModItems.FILLED_WATERSKIN, 10);
+			player.getCooldowns().addCooldown(ModItems.WATERSKIN, 10);
+		}
+		event.setCancellationResult(net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide));
+		event.setCanceled(true);
 	}
 
 	/** Filled waterskins in the hotbar and offhand (Cold Sweat's own carried-skin rule needs |Temperature| >= 0.1). */
