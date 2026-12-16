@@ -43,6 +43,7 @@ Older Testing rows ran with them: `r1206cs` (CSW, SRM-40), `r1211` (CSW), `r1212
 - The capture client runs without Distant Horizons after its first launches; with it, no far terrain appeared even after 8 minutes, so
   CQ-BUG-02 is not judged.
 - `qrun.py pair` needs a server and a client at once, which the one-game rule forbids: SQ-OXD-15 did not run.
+- Soak check (`performance-and-server #46`): one round on 1024 hoppers, MSPT mean 15.3, p95 25.7, no failure.
 
 ## 4. Open after the run
 
