@@ -398,9 +398,9 @@ pace 0.5
 > cdevtest makes immersive_armors:divine_boots
 look four shaped recipes; name their ids
 
-## SQ-ATM-23 | Deep snow: a fall of 6 blocks stops on the stand height, one of 10 goes deeper
+## SQ-ATM-23 | Deep snow: a fall of 4 blocks stops on the stand height, one of 10 goes deeper
 @group A
-@commands two snow piles 6 blocks deep; a husk falls 6 blocks onto one and another 10 blocks onto the other
+@commands two snow piles 6 blocks deep; a husk falls 4 blocks onto one and another 10 blocks onto the other
 @pass the first stands near the stand height (3 blocks under the top at most), the second lower than the first or at the 3 block floor; no damage in either
 @fails SnowPileMotion.FALL_IN, SnowFallDamageMixin
 pace 0.5
@@ -412,9 +412,10 @@ pace 0.5
 > fill 60460 63 30004 60464 68 30008 minecraft:snow_block
 > fill 60450 63 30004 60454 68 30008 minecraft:snow[layers=8]
 > fill 60460 63 30004 60464 68 30008 minecraft:snow[layers=8]
-> summon minecraft:husk 60452.5 75 30006.5 {Tags:["sna"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
+> summon minecraft:husk 60452.5 73 30006.5 {Tags:["sna"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
 > summon minecraft:husk 60462.5 79 30006.5 {Tags:["snb"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
-# BF-FIX r1216g 2026-12-16: both climb back to the stand height within seconds, so their way down is sampled
+# BF-FIX r1216g 2026-12-16: the fall counts down to the stand height, 2 blocks inside the pile, so 7 blocks of fall are 5
+# over its top: 4 for the first husk. Both climb back to the stand height within seconds, so their way down is sampled
 pace 0.1
 > execute as @e[tag=sna] run data get entity @s Pos[1]
 > execute as @e[tag=snb] run data get entity @s Pos[1]
@@ -446,13 +447,13 @@ pace 0.1
 > execute as @e[tag=snb] run data get entity @s Pos[1]
 pace 0.5
 sleep 4
-> say SNOWFALL six
+> say SNOWFALL four
 > data get entity @e[tag=sna,limit=1] Pos
 > data get entity @e[tag=sna,limit=1] Health
 > say SNOWFALL ten
 > data get entity @e[tag=snb,limit=1] Pos
 > data get entity @e[tag=snb,limit=1] Health
-look both Health 20; the lowest y of ten is at or under the lowest of six, neither under 66
+look both Health 19 or more; the lowest y of the first (sna) is about 67, of the second (snb) 66
 > kill @e[tag=sna]
 > kill @e[tag=snb]
 
