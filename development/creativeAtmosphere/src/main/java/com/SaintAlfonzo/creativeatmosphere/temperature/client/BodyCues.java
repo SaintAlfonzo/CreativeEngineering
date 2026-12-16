@@ -2,7 +2,6 @@
 package com.SaintAlfonzo.creativeatmosphere.temperature.client;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -29,8 +28,8 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 /**
  * Visible body cues on players and mobs in view (row temperature #96, CS-182; rules {@link CueRules}): water drops
  * while wet (falling water drips), white sweat droplets sliding down the body at warm and hotter, then falling and
- * splashing (falling water drips tinted white), breath puffs leaving the mouth at chilly and colder (white cloud puffs, the
- * smoke sprites, translucent, drifting forward and up). Levels and players' wetness come from the server
+ * splashing (falling water drips tinted white), breath puffs leaving the mouth at chilly and colder (the smoke sprites,
+ * translucent; {@link BreathPuff}): a mob's own level, a player's surroundings (row temperature #145). Levels and players' wetness come from the server
  * ({@link TempClientState#CUES}); mobs' wetness is worked out here from water and rain. Vanilla particles only, tinted
  * by code. Skipped: invisible entities, spectators, the camera entity in first person (its own breath and sweat are
  * {@link TempClientFx}), anything past {@code bodyCueRange}; off with {@code bodyCues} false or Particles minimal.
@@ -43,7 +42,6 @@ public final class BodyCues {
 	private static final Map<Integer, Integer> MOB_WET = new HashMap<>();
 	private static int ticks;
 	private static boolean looked;
-	@Nullable private static Method setAlpha;
 	@Nullable private static Field gravity;
 
 	public static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -85,9 +83,11 @@ public final class BodyCues {
 			Level lv = CueRules.level(cue);
 			if (lv.steps() > 0 && !inWater && CueRules.due(ticks, id, CueRules.withSetting(CueRules.sweatEvery(lv), setting))) {
 				sweat(mc, e, r, lv);
-			} else if (lv.steps() < 0 && !e.isUnderWater()
-					&& CueRules.due(ticks, id, CueRules.withSetting(CueRules.breathEvery(lv), setting))) {
-				breath(mc, e, r, lv);
+			}
+			Level cold = CueRules.breath(cue);
+			int every = cold == Level.COMFORTABLE ? 0 : e instanceof Player ? CueRules.PLAYER_BREATH : CueRules.breathEvery(cold);
+			if (every > 0 && !e.isUnderWater() && CueRules.due(ticks, id, CueRules.withSetting(every, setting))) {
+				breath(mc, e, r, cold, 0);
 			}
 		}
 	}
@@ -98,8 +98,18 @@ public final class BodyCues {
 		double x = e.getX() + (r.nextDouble() - 0.5) * w;
 		double y = e.getY() + h * (0.25 + r.nextDouble() * 0.55);
 		double z = e.getZ() + (r.nextDouble() - 0.5) * w;
-		Particle p = spawn(mc, ParticleTypes.FALLING_WATER, x, y, z, 0, 0, 0);
-		if (p != null) p.scale(CueRules.dripScale(wet));
+		// frozen drops do not splash where they land (row temperature #149): falling nectar is the same drop without one
+		Level around = ScreenDrops.around(e);
+		boolean frozen = around == Level.FREEZING;
+		Particle p = spawn(mc, frozen ? ParticleTypes.FALLING_NECTAR : ParticleTypes.FALLING_WATER, x, y, z, 0, 0, 0);
+		if (p == null) return;
+		int color = ScreenDrops.color(around, -1);
+		if (color != -1) p.setColor((color >> 16 & 0xFF) / 255f, (color >> 8 & 0xFF) / 255f, (color & 0xFF) / 255f);
+		if (frozen) {
+			p.setLifetime(60);
+			slow(p, 0.06f);
+		}
+		p.scale(CueRules.dripScale(wet));
 	}
 
 	/** A white droplet on the body surface, upper half: slides down slowly, then falls and splashes where it lands. */
@@ -140,25 +150,23 @@ public final class BodyCues {
 		});
 	}
 
-	/** One breath: a few white puffs from the mouth, moving forward from the face, drifting up and fading out. */
-	private static void breath(Minecraft mc, LivingEntity e, RandomSource r, Level lv) {
-		Vec3 look = e.getViewVector(1.0F);
-		Vec3 eye = e.getEyePosition();
-		double fwd = e.getBbWidth() * 0.5 + 0.05;
+	/**
+	 * One breath: white puffs pushed out of the mouth with the breather's own motion, which rise only once they have
+	 * slowed ({@link BreathPuff}). {@code forward} blocks further out, for the player's own eyes.
+	 */
+	static void breath(Minecraft mc, LivingEntity e, RandomSource r, Level lv, double forward) {
+		Vec3 look = e.getViewVector(1.0F), eye = e.getEyePosition();
+		double fwd = e.getBbWidth() * 0.5 + 0.05 + forward;
 		double size = Math.max(0.4, Math.min(1.5, e.getBbHeight() / 1.8));
-		Vec3 mouth = eye.add(look.x * fwd, look.y * fwd - 0.1 * size, look.z * fwd);
+		Vec3 mouth = eye.add(look.x * fwd, look.y * fwd - 0.12 * size, look.z * fwd);
+		Vec3 own = new Vec3(e.getX() - e.xo, e.getY() - e.yo, e.getZ() - e.zo);
 		float alpha = CueRules.breathAlpha(lv);
-		int n = CueRules.breathPuffs(lv);
-		for (int i = 0; i < n; i++) {
-			double vx = look.x * 0.035 + (r.nextDouble() - 0.5) * 0.01;
-			double vy = 0.012 + look.y * 0.02 + r.nextDouble() * 0.006;
-			double vz = look.z * 0.035 + (r.nextDouble() - 0.5) * 0.01;
-			Particle p = spawn(mc, ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, vx, vy, vz);
-			if (p == null) continue;
-			p.setColor(1f, 1f, 1f);
-			p.scale((float) (0.4 * size));
-			p.setLifetime(18 + r.nextInt(10));
-			alpha(p, alpha);
+		for (int i = 0, n = CueRules.breathPuffs(lv); i < n; i++) {
+			double push = 0.07 + 0.05 * r.nextDouble();
+			Particle p = spawn(mc, BreathPuff.TYPE.get(), mouth.x, mouth.y, mouth.z,
+					look.x * push + own.x + (r.nextDouble() - 0.5) * 0.015, look.y * push + own.y * 0.5 + (r.nextDouble() - 0.5) * 0.01,
+					look.z * push + own.z + (r.nextDouble() - 0.5) * 0.015);
+			if (p instanceof BreathPuff puff) puff.strength(alpha, (float) size);
 		}
 	}
 
@@ -171,24 +179,9 @@ public final class BodyCues {
 		if (looked) return;
 		looked = true;
 		try {
-			setAlpha = ObfuscationReflectionHelper.findMethod(Particle.class, "m_107271_", float.class); // setAlpha
-		} catch (RuntimeException missing) {
-			setAlpha = null;
-		}
-		try {
 			gravity = ObfuscationReflectionHelper.findField(Particle.class, "f_107226_"); // gravity
 		} catch (RuntimeException missing) {
 			gravity = null;
-		}
-	}
-
-	private static void alpha(Particle p, float a) {
-		look();
-		if (setAlpha == null) return;
-		try {
-			setAlpha.invoke(p, a);
-		} catch (ReflectiveOperationException | RuntimeException ignored) {
-			// fully opaque then
 		}
 	}
 

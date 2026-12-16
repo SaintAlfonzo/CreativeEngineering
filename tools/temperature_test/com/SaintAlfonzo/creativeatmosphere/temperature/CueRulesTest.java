@@ -33,6 +33,12 @@ public final class CueRulesTest {
 			}
 		}
 		check("every level and wet bucket round-trips in one byte", true);
+		check("breath packs apart from the level (temperature #145)", CueRules.breath(CueRules.pack(Level.HOT, 3, 2)) == Level.COLD
+				&& CueRules.level(CueRules.pack(Level.HOT, 3, 2)) == Level.HOT && CueRules.wet(CueRules.pack(Level.HOT, 3, 2)) == 3);
+		check("a mob's breath is its level's", CueRules.breath(CueRules.pack(Level.FREEZING, 0)) == Level.FREEZING
+				&& CueRules.breath(CueRules.pack(Level.HOT, 0)) == Level.COMFORTABLE);
+		check("hands shake at cold, more at freezing (temperature #144)", CueRules.handShake(Level.CHILLY) == 0
+				&& CueRules.handShake(Level.COLD) > 0 && CueRules.handShake(Level.FREEZING) > CueRules.handShake(Level.COLD));
 		check("wet bucket clamps to 3", CueRules.wet(CueRules.pack(Level.HOT, 9)) == 3);
 		check("dry under 0.05", CueRules.wetBucket(0.04) == 0 && CueRules.wetBucket(Double.NaN) == 0);
 		check("buckets 1, 2, 3 at 0.2, 0.5, 1", CueRules.wetBucket(0.2) == 1 && CueRules.wetBucket(0.5) == 2

@@ -22,6 +22,9 @@ public final class TempClientState {
 	/** Acclimation shift (CS-59) and the drift target after clothing and heat sources (row temperature #8). */
 	public static volatile double shift, target = 50;
 
+	/** What moves them now, by {@link Influences.Kind} (row temperature #135). */
+	public static volatile float[] influences = new float[Influences.COUNT];
+
 	/** The server's tooltip style (TempSync message 3, row temperature #57); null until a server sent it. */
 	public static volatile TempTooltips.Style tooltipStyle;
 
@@ -53,6 +56,7 @@ public final class TempClientState {
 		thermometer = false;
 		shift = 0;
 		target = 50;
+		influences = new float[Influences.COUNT];
 		tooltipStyle = null;
 		FROST.clear();
 		CUES.clear();

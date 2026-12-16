@@ -46,7 +46,7 @@ public final class TempGauge {
 	private static void render(ForgeGui gui, PoseStack pose, float partial, int width, int height) {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
-		if (mc.options.hideGui || player == null || player.isSpectator() || !gui.shouldDrawSurvivalElements()) return;
+		if (mc.options.hideGui || player == null || player.isSpectator() || !player.isCreative() && !gui.shouldDrawSurvivalElements()) return;
 		if (!TempClientConfig.GAUGE.get() || !TempClientState.known || !ModList.get().isLoaded("cold_sweat")) return;
 		if (!carried(player)) return;
 		TempScale.Level level = TempClientState.worldLevel();

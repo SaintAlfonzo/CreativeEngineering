@@ -10,16 +10,15 @@ import com.SaintAlfonzo.creativeatmosphere.temperature.TempScale.Level;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.event.TickEvent;
 
 /**
  * The small visible signs of a body temperature level (plan_cold_sweat.md 2.6), local player in first person only (in
- * third person, and on other players and mobs, {@link BodyCues} shows them, row temperature #96): visible breath at
- * chilly and colder (a puff in front of the face every 2 s), minor sweating at warm (a water drip from the head every 2 s) and sweating at hot and burning (every half
+ * third person, and on other players and mobs, {@link BodyCues} shows them, row temperature #96): visible breath in
+ * chilly and colder surroundings (every 5 s), held items shaking at cold and freezing, minor sweating at warm (a water drip from the head every 2 s) and sweating at hot and burning (every half
  * second). Vanilla particles, no textures. Shivering, the ice overlay, view sway and heat blur are Cold Sweat's own
  * (ColdSweatVisuals).
  */
@@ -34,19 +33,15 @@ public final class TempClientFx {
 		if (player == null || mc.level == null || mc.isPaused() || player.isSpectator() || player.isInvisible()) return;
 		// first person only; in third person the player's own cues are BodyCues' (row temperature #96)
 		if (!mc.options.getCameraType().isFirstPerson() || mc.getCameraEntity() != player) return;
-		Level level = TempEffects.activeLevel(player);
-		if (level == Level.COMFORTABLE) return;
 		RandomSource r = player.getRandom();
 		int t = player.tickCount;
-		if (EffectRules.has(level, Feature.BREATH) && t % 40 == 0 && !player.isUnderWater()) {
-			Vec3 eye = player.getEyePosition();
-			Vec3 look = player.getLookAngle();
-			Vec3 at = eye.add(look.scale(0.6)).add(0, -0.15, 0);
-			for (int i = 0; i < 2; i++) {
-				mc.level.addParticle(ParticleTypes.POOF, at.x, at.y, at.z, look.x * 0.02 + (r.nextDouble() - 0.5) * 0.01,
-						0.005, look.z * 0.02 + (r.nextDouble() - 0.5) * 0.01);
-			}
+		// breath follows the surroundings: one every 5 s (row temperature #145)
+		Level cold = TempClientState.known ? CueRules.breath(TempClientState.CUES.getOrDefault(player.getId(), 0)) : Level.COMFORTABLE;
+		if (cold != Level.COMFORTABLE && t % CueRules.PLAYER_BREATH == 0 && !player.isUnderWater()) {
+			BodyCues.breath(mc, player, r, cold, 0.25);
 		}
+		Level level = TempEffects.activeLevel(player);
+		if (level == Level.COMFORTABLE) return;
 		// spicy food cancels sweating with the other heat penalties (2.13)
 		boolean spicy = com.SaintAlfonzo.creativeatmosphere.temperature.FoodTemp.spicy(player);
 		int sweatEvery = EffectRules.active(level, Feature.SWEAT, spicy) ? 10
@@ -57,6 +52,20 @@ public final class TempClientFx {
 			double y = player.getEyeY() - 0.05 - r.nextDouble() * 0.2;
 			BodyCues.sweatDrop(mc, x, y, z, CueRules.sweatScale(level), 2 + r.nextInt(3));
 		}
+	}
+
+	/**
+	 * RenderHandEvent: what is held shakes at cold and shakes more at freezing (row temperature #144); the view itself
+	 * shakes only at freezing (Cold Sweat's shiver, range in default_player.json).
+	 */
+	public static void onRenderHand(RenderHandEvent event) {
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (player == null) return;
+		double by = CueRules.handShake(TempEffects.activeLevel(player));
+		if (by <= 0) return;
+		double t = player.tickCount + event.getPartialTick() + (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND ? 0 : 7);
+		double wave = 0.6 + 0.4 * Math.sin(t / 9); // shivers come and go
+		event.getPoseStack().translate(Math.sin(t * 2.7) * by * wave, Math.sin(t * 3.4 + 1) * by * wave, 0);
 	}
 
 	public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {

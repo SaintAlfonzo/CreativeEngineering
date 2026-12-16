@@ -26,7 +26,9 @@ public final class TempClient {
 		modBus.addListener(FrostLayer::addLayers);
 		MinecraftForge.EVENT_BUS.addListener(TempHud::onScreenRender);
 		MinecraftForge.EVENT_BUS.addListener(MobTempInfo::onScreenRender); // villager interact screen (row temperature #123)
+		modBus.addListener(BreathPuff::onProviders); // breath (row temperature #145)
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onClientTick);
+		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onRenderHand); // shaking hands (row temperature #144)
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onLoggingOut);
 		MinecraftForge.EVENT_BUS.addListener(BodyCues::onClientTick); // body cues others see (row temperature #96)
 		// a capture client claims test immunity on login (row temperature #112)

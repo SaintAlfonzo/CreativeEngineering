@@ -9,6 +9,15 @@
 	"Show Body Temperature Readout" = false
 	"Show World Temperature Gauge" = false
 
+# Water drops on the screen: smaller and fainter (temperature #131).
+[Preferences]
+	"Water Droplet Opacity" = 0.3
+	"Water Droplet Scale" = [24, 32]
+
+# The view shakes only at freezing, and harder (temperature #144).
+[Accessibility]
+	"Shiver Intensity" = 2.0
+
 # No config button on the Options screen (interface #36); the pause menu has one button for every mod's config.
 [Misc]
 	"Enable In-Game Config" = false

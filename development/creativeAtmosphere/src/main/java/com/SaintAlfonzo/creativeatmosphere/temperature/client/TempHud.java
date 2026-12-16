@@ -4,6 +4,7 @@ package com.SaintAlfonzo.creativeatmosphere.temperature.client;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.SaintAlfonzo.creativeatmosphere.temperature.Influences;
 import com.SaintAlfonzo.creativeatmosphere.temperature.TempClientConfig;
 import com.SaintAlfonzo.creativeatmosphere.temperature.TempClientState;
 import com.SaintAlfonzo.creativeatmosphere.temperature.TempParams;
@@ -22,11 +23,9 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
-import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * The temperature icon (plan_cold_sweat.md 2.6 HUD; row temperature #7; placed by 11.1, row temperature #68): 16 px,
@@ -36,9 +35,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  * surroundings are not comfortable: one blank icon when both are in the same level; when they differ, one icon each,
  * the body's with the player's head (face and hat layer drawn from the loaded skin; Steve's when it is not loaded) and
  * the surroundings' with a globe; a comfortable side then shows the comfortable icon. Nothing when both are
- * comfortable. In the inventory the icons are drawn again over the screen, and hovering them lists the levels; with a
- * Thermometer carried or worn, the exact numbers (in the player's display unit), what clothing and heat sources move
- * the surroundings to, the acclimation shift (CS-59) and the body's drift speed.
+ * comfortable, and in creative only with a Thermometer carried or worn (CA-4, row temperature #125). In the inventory
+ * the icons are drawn again over the screen, and hovering them lists the levels and what moves them ({@link Influences});
+ * with a Thermometer the exact numbers (in the player's display unit) and the body's drift speed too.
  *
  * Art (row temperature #26, plan 2.6 and 11.10): the owner-confirmed seven-level set of
  * feature_writeup/cold_sweat/final_preview.png, copied into {@code textures/gui/temperature/}: one 112 px icon per
@@ -96,7 +95,13 @@ public final class TempHud {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.options.hideGui || mc.player == null || mc.player.isSpectator() || !TempClientConfig.HUD.get()) return;
 		if (mc.screen instanceof EffectRenderingInventoryScreen) return; // drawn over the screen instead
+		if (creativeOff(mc)) return;
 		drawAll(pose, width, height);
+	}
+
+	/** Creative shows icons and gauge only with a Thermometer (CA-4, row temperature #125). */
+	static boolean creativeOff(Minecraft mc) {
+		return mc.player != null && mc.player.isCreative() && !TempClientState.thermometer;
 	}
 
 	private static List<Icon> drawAll(PoseStack pose, int width, int height) {
@@ -116,7 +121,7 @@ public final class TempHud {
 	public static void onScreenRender(ScreenEvent.Render.Post event) {
 		if (!(event.getScreen() instanceof EffectRenderingInventoryScreen<?> screen)) return;
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null || !TempClientConfig.HUD.get()) return;
+		if (mc.player == null || !TempClientConfig.HUD.get() || creativeOff(mc)) return;
 		PoseStack pose = event.getPoseStack();
 		pose.pushPose();
 		pose.translate(0, 0, 300);
@@ -130,33 +135,29 @@ public final class TempHud {
 		}
 	}
 
+	/**
+	 * Surroundings on top and body below, as the icons stand (rows temperature #126, #135): under each the things that
+	 * move it, with their numbers when a Thermometer is carried, and what the body's level does.
+	 */
 	static List<Component> tooltip() {
 		List<Component> lines = new ArrayList<>();
 		boolean exact = TempClientState.thermometer;
 		TempScale.Unit unit = TempClientConfig.UNIT.get();
+		TempParams p = WorldTemperature.params();
+		Level body = TempClientState.bodyLevel();
 		lines.add(Component.translatable("creativeatmosphere.temperature.title"));
-		lines.add(line("creativeatmosphere.temperature.body", TempClientState.bodyLevel(), TempClientState.body, exact, unit));
 		lines.add(line("creativeatmosphere.temperature.world", TempClientState.worldLevel(), TempClientState.world, exact, unit));
-		// what affects the temperature now (row temperature #53, CS-106): the level effect is not in the vanilla lists
-		Component causes = causes();
-		if (causes != null) lines.add(Component.translatable("creativeatmosphere.temperature.causes", causes).withStyle(ChatFormatting.GRAY));
+		influences(lines, true, exact, unit, p);
+		if (body != TempClientState.worldLevel()) lines.add(Component.empty());
+		lines.add(line("creativeatmosphere.temperature.body", body, TempClientState.body, exact, unit));
+		influences(lines, false, exact, unit, p);
+		if (body != Level.COMFORTABLE) {
+			for (String part : new String[]{"bad", "good"}) {
+				lines.add(Component.translatable("creativeatmosphere.temperature.does." + body.id() + "." + part)
+						.withStyle(part.equals("bad") ? ChatFormatting.RED : ChatFormatting.BLUE));
+			}
+		}
 		if (exact) {
-			TempParams p = WorldTemperature.params();
-			// clothing, insulation and the Hearth (row temperature #8): what the body drifts to, when it differs
-			double moved = TempClientState.target - TempClientState.world;
-			if (Math.abs(moved) >= 0.5) {
-				lines.add(Component.translatable("creativeatmosphere.temperature.clothing",
-						TempScale.formatDelta(moved, unit, p)).withStyle(ChatFormatting.GRAY));
-			}
-			// acclimation (CS-59): the level edges moved toward where the player lives
-			double shift = TempClientState.shift;
-			if (Math.abs(shift) >= 0.05) {
-				lines.add(Component.translatable(shift > 0 ? "creativeatmosphere.temperature.acclimation.heat"
-						: "creativeatmosphere.temperature.acclimation.cold", TempScale.formatDelta(shift, unit, p))
-						.withStyle(ChatFormatting.GRAY));
-			} else {
-				lines.add(Component.translatable("creativeatmosphere.temperature.acclimation.none").withStyle(ChatFormatting.GRAY));
-			}
 			lines.add(Component.translatable("creativeatmosphere.temperature.drift",
 					Math.round(TempClientState.factor * 100)).withStyle(ChatFormatting.GRAY));
 			lines.add(Component.translatable("creativeatmosphere.temperature.acclimation.hint").withStyle(ChatFormatting.DARK_GRAY));
@@ -170,49 +171,22 @@ public final class TempHud {
 		return lines;
 	}
 
-	private static final ResourceLocation[] CAUSE_EFFECTS = {
-			new ResourceLocation("creativeatmosphere", "warmed"), new ResourceLocation("creativeatmosphere", "chilled"),
-			new ResourceLocation("creativeatmosphere", "spicy")}; // Warmth and Frigidness are Warmed and Chilled II (row temperature #102)
-
-	/** The things moving the local player's temperature: armor, insulation, food and Hearth effects, acclimation. */
-	@javax.annotation.Nullable
-	static Component causes() {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null) return null;
-		List<Component> parts = new ArrayList<>();
-		boolean armor = false, insulated = false;
-		for (ItemStack stack : mc.player.getArmorSlots()) {
-			com.SaintAlfonzo.creativeatmosphere.temperature.ClothingRules.Family f =
-					com.SaintAlfonzo.creativeatmosphere.temperature.Clothing.familyOf(stack);
-			if (f.worn() && f != com.SaintAlfonzo.creativeatmosphere.temperature.ClothingRules.Family.PLAIN && !f.noEffect()) armor = true;
-			if (com.SaintAlfonzo.creativeatmosphere.temperature.sewing.Sewing.insulation(stack) != null) insulated = true;
+	/** The things that move the surroundings or the body: one line of names, or with a Thermometer one line each. */
+	private static void influences(List<Component> lines, boolean world, boolean exact, TempScale.Unit unit, TempParams p) {
+		float[] v = TempClientState.influences;
+		MutableComponent names = null;
+		for (Influences.Kind k : Influences.Kind.values()) {
+			if (k.world() != world || !Influences.shown(v, k)) continue;
+			Component name = Component.translatable(k.key());
+			if (exact) {
+				double step = v[k.ordinal()];
+				String value = k.base() ? TempScale.format(step, unit, p) : TempScale.formatDelta(step, unit, p);
+				lines.add(Component.translatable("creativeatmosphere.temperature.influence", name, value).withStyle(ChatFormatting.GRAY));
+			} else {
+				names = names == null ? Component.empty().append(name) : names.append(", ").append(name);
+			}
 		}
-		if (armor) parts.add(Component.translatable("creativeatmosphere.temperature.cause.armor"));
-		if (insulated) parts.add(Component.translatable("creativeatmosphere.temperature.cause.insulation"));
-		// wetness and sticky fluids when they act (CS-137, row temperature #53); detail stays in the Thermometer
-		if (com.SaintAlfonzo.creativeatmosphere.temperature.CueRules.wet(TempClientState.CUES.getOrDefault(mc.player.getId(), 0)) > 0) {
-			parts.add(Component.translatable("creativeatmosphere.temperature.cause.wet"));
-		}
-		// sticky (CS-164): the Sticky effect outside the fluid (its slime warming); in the fluid its heat counts
-		if (com.SaintAlfonzo.creativeatmosphere.temperature.Sticky.level(mc.player) > 0
-				&& !com.SaintAlfonzo.creativeatmosphere.temperature.Sticky.inFluid(mc.player)) {
-			parts.add(Component.translatable("creativeatmosphere.temperature.cause.sticky"));
-		}
-		for (ResourceLocation id : CAUSE_EFFECTS) {
-			net.minecraft.world.effect.MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(id);
-			if (effect != null && mc.player.hasEffect(effect)) parts.add(effect.getDisplayName());
-		}
-		if (Math.abs(TempClientState.target - TempClientState.world) >= 0.5 && !armor && !insulated) {
-			parts.add(Component.translatable("creativeatmosphere.temperature.cause.sources"));
-		}
-		if (Math.abs(TempClientState.shift) >= 0.05) parts.add(Component.translatable("creativeatmosphere.temperature.cause.acclimation"));
-		if (parts.isEmpty()) return null;
-		MutableComponent out = Component.empty();
-		for (int i = 0; i < parts.size(); i++) {
-			if (i > 0) out.append(", ");
-			out.append(parts.get(i));
-		}
-		return out;
+		if (names != null) lines.add(Component.translatable("creativeatmosphere.temperature.causes", names).withStyle(ChatFormatting.GRAY));
 	}
 
 	static Component line(String key, Level level, double value, boolean exact, TempScale.Unit unit) {

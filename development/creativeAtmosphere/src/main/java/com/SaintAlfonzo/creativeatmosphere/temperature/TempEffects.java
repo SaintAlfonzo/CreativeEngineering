@@ -152,7 +152,8 @@ public final class TempEffects {
 			int every = EffectRules.damageInterval(level, spicy, e, WorldTemperature.params());
 			if (player.tickCount % every < 20) hurt(player, level, grace, spicy, e);
 		}
-		sendState(player, level, grace);
+		// the HUD state goes out every 2 s (row temperature #147), at once to a player who has none yet
+		if (player.tickCount / 20 % 2 == 0 || !LAST_SENT.containsKey(player.getUUID())) sendState(player, level, grace);
 		// visible body cues for other players (row temperature #96); none on test players (row temperature #112)
 		if (TestImmunity.immune(player)) TempCues.set(player, 0);
 		else TempCues.player(player, level, on, spicy);
@@ -310,7 +311,7 @@ public final class TempEffects {
 		if (Double.isNaN(target)) target = world;
 		TempSync.State s = new TempSync.State((float) BodyTemperature.felt(player), (float) world, (byte) body.ordinal(),
 				(byte) TempScale.levelOf(ClothingRules.felt(world, shift), p).ordinal(), factor, grace, hasThermometer(player),
-				(float) shift, (float) target);
+				(float) shift, (float) target, Influences.get(player));
 		TempSync.State last = LAST_SENT.get(player.getUUID());
 		if (s.differs(last)) {
 			LAST_SENT.put(player.getUUID(), s);

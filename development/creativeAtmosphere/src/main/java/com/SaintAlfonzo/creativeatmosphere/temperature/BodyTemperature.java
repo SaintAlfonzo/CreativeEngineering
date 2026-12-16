@@ -112,6 +112,7 @@ public final class BodyTemperature {
 		double world = reading.total();
 		// phase 5: the fluid the player is in, heat and cold sources, wetness and held waterskins (Surroundings);
 		// acclimation keeps following the world temperature itself
+		Influences.begin(player, reading);
 		double around = player instanceof net.minecraft.server.level.ServerPlayer sp0
 				? Surroundings.of(sp0, eyes, world, Surroundings.rainShare(reading)) : world;
 		player.getPersistentData().putDouble(WORLD, around);
@@ -119,6 +120,7 @@ public final class BodyTemperature {
 		// the surroundings themselves (CS-59)
 		double target = Clothing.target(player, around);
 		player.getPersistentData().putDouble(TARGET, target);
+		Clothing.influences(player, around);
 		if (!player.isCreative() && !player.isSpectator()) Acclimation.tick(player, world, 1.0);
 		double factor = factor(player, eyes, p);
 		soulSproutSecond(player, p);

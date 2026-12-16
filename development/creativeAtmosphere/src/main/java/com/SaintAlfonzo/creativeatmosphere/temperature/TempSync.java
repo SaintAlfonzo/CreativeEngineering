@@ -229,7 +229,7 @@ public final class TempSync {
 	}
 
 	public record State(float body, float world, byte bodyLevel, byte worldLevel, float factor, int grace, boolean thermometer,
-			float shift, float target) {
+			float shift, float target, float[] influences) {
 		void encode(FriendlyByteBuf buf) {
 			buf.writeFloat(body);
 			buf.writeFloat(world);
@@ -240,11 +240,12 @@ public final class TempSync {
 			buf.writeBoolean(thermometer);
 			buf.writeFloat(shift);
 			buf.writeFloat(target);
+			Influences.encode(influences, buf);
 		}
 
 		static State decode(FriendlyByteBuf buf) {
 			return new State(buf.readFloat(), buf.readFloat(), buf.readByte(), buf.readByte(), buf.readFloat(),
-					buf.readVarInt(), buf.readBoolean(), buf.readFloat(), buf.readFloat());
+					buf.readVarInt(), buf.readBoolean(), buf.readFloat(), buf.readFloat(), Influences.decode(buf));
 		}
 
 		void handle(Supplier<NetworkEvent.Context> ctx) {
@@ -260,6 +261,7 @@ public final class TempSync {
 				TempClientState.thermometer = thermometer;
 				TempClientState.shift = shift;
 				TempClientState.target = target;
+				TempClientState.influences = influences;
 				TempClientState.known = true;
 			});
 			c.setPacketHandled(true);
@@ -270,7 +272,8 @@ public final class TempSync {
 			return o == null || o.bodyLevel != bodyLevel || o.worldLevel != worldLevel || o.thermometer != thermometer
 					|| Math.abs(o.body - body) >= 0.5f || Math.abs(o.world - world) >= 0.5f
 					|| Math.abs(o.factor - factor) >= 0.01f || o.grace / 1200 != grace / 1200
-					|| Math.abs(o.shift - shift) >= 0.1f || Math.abs(o.target - target) >= 0.5f;
+					|| Math.abs(o.shift - shift) >= 0.1f || Math.abs(o.target - target) >= 0.5f
+					|| Influences.differ(o.influences, influences);
 		}
 	}
 

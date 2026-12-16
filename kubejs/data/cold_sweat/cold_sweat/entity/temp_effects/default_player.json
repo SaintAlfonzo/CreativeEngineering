@@ -7,7 +7,7 @@
   "effects": [
     {
       "effect": "cold_sweat:freeze_shiver",
-      "range": { "min": -40, "max": -100 }
+      "range": { "min": -80, "max": -92 }
     },
     {
       "effect": "cold_sweat:freeze_overlay",

@@ -23,13 +23,32 @@ public final class CueRules {
 	}
 
 	/**
-	 * One cue byte: bits 0 to 2 the shown level (0 comfortable, else ordinal + 1), bits 3 and 4 the wet bucket. 0 means
-	 * nothing to show, so a mob that never shows a cue is never sent.
+	 * One cue byte: bits 0 to 2 the shown level (0 comfortable, else ordinal + 1), bits 3 and 4 the wet bucket, bits 5
+	 * and 6 the breath (0 none, 1 chilly, 2 cold, 3 freezing). 0 means nothing to show, so a mob that never shows a cue is
+	 * never sent.
 	 */
-	public static int pack(Level level, int wetBucket) {
+	public static int pack(Level level, int wetBucket, int breath) {
 		int l = level == Level.COMFORTABLE ? 0 : level.ordinal() + 1;
-		return (l & 7) | ((Math.max(0, Math.min(3, wetBucket)) & 3) << 3);
+		return (l & 7) | ((Math.max(0, Math.min(3, wetBucket)) & 3) << 3) | ((Math.max(0, Math.min(3, breath)) & 3) << 5);
 	}
+
+	/** With the breath of the level itself (mobs). */
+	public static int pack(Level level, int wetBucket) {
+		return pack(level, wetBucket, -level.steps());
+	}
+
+	/** The breath as the cold level it belongs to; players breathe out what their surroundings make of it (temperature #145). */
+	public static Level breath(int cue) {
+		return switch ((cue >> 5) & 3) {
+			case 1 -> Level.CHILLY;
+			case 2 -> Level.COLD;
+			case 3 -> Level.FREEZING;
+			default -> Level.COMFORTABLE;
+		};
+	}
+
+	/** A player's breath: one every 5 s at any cold level (row temperature #145). */
+	public static final int PLAYER_BREATH = 100;
 
 	public static Level level(int cue) {
 		int l = cue & 7;
@@ -76,22 +95,22 @@ public final class CueRules {
 		};
 	}
 
-	/** Breath particles per puff: 2, 3, 4. */
+	/** Breath particles per puff: 2, 5, 9 (row temperature #145). */
 	public static int breathPuffs(Level level) {
 		return switch (level) {
 			case CHILLY -> 2;
-			case COLD -> 3;
-			case FREEZING -> 4;
+			case COLD -> 5;
+			case FREEZING -> 9;
 			default -> 0;
 		};
 	}
 
-	/** Breath opacity: 0.3, 0.5, 0.75 (the cloud particle is translucent). */
+	/** Breath opacity: 0.25, 0.4, 0.7 (a translucent particle). */
 	public static float breathAlpha(Level level) {
 		return switch (level) {
-			case CHILLY -> 0.3f;
-			case COLD -> 0.5f;
-			case FREEZING -> 0.75f;
+			case CHILLY -> 0.25f;
+			case COLD -> 0.4f;
+			case FREEZING -> 0.7f;
 			default -> 0f;
 		};
 	}
@@ -151,6 +170,15 @@ public final class CueRules {
 	/** This tick shows the cue: every {@code every} ticks, staggered by entity id. */
 	public static boolean due(int tick, int entityId, int every) {
 		return every > 0 && Math.floorMod(tick + entityId * 7, every) == 0;
+	}
+
+	/** Held items shake: 0 to chilly, a little at cold, 3 times that at freezing (row temperature #144), in blocks. */
+	public static double handShake(Level level) {
+		return switch (level) {
+			case COLD -> 0.004;
+			case FREEZING -> 0.012;
+			default -> 0;
+		};
 	}
 
 	// ── mob wetness, worked out on each client (mobs have no wetness of their own) ──

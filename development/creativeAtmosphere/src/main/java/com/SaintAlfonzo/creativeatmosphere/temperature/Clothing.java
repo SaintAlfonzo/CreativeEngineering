@@ -134,6 +134,26 @@ public final class Clothing {
 				ClothingRules.stickyShare(Sticky.level(entity), Sticky.inFluid(entity), p), p);
 	}
 
+	/** The same steps one after the other, for the hover text (row temperature #135): armor, insulation, Hearth, sticky. */
+	static void influences(Player player, double world) {
+		TempParams p = WorldTemperature.params();
+		double[] ins = insulation(player, p);
+		ClothingRules.Family[] worn = worn(player);
+		double felsic = felsicShare(player, p), sticky = ClothingRules.stickyShare(Sticky.level(player), Sticky.inFluid(player), p);
+		boolean warmed = FoodTemp.hearthWarmed(player), chilled = FoodTemp.hearthChilled(player);
+		double armor = ClothingRules.target(world, worn, felsic, 0, 0, 0, false, false, 0, p);
+		double sewn = ClothingRules.target(world, worn, felsic, ins[0], ins[1], ins[2], false, false, 0, p);
+		double hearth = ClothingRules.target(world, worn, felsic, ins[0], ins[1], ins[2], warmed, chilled, 0, p);
+		double all = ClothingRules.target(world, worn, felsic, ins[0], ins[1], ins[2], warmed, chilled, sticky, p);
+		Influences.set(player, Influences.Kind.ARMOR, armor - world);
+		Influences.set(player, Influences.Kind.INSULATION, sewn - armor);
+		Influences.set(player, Influences.Kind.HEARTH, hearth - sewn);
+		Influences.set(player, Influences.Kind.STICKY, all - hearth);
+		double body = BodyTemperature.get(player);
+		Influences.set(player, Influences.Kind.FOOD, FoodTemp.offset(player, body));
+		Influences.set(player, Influences.Kind.ACCLIMATION, -Acclimation.get(player));
+	}
+
 	/**
 	 * [cold levels, heat levels, immune share] of the sewn insulation kinds on the worn pieces (row temperature #55; a
 	 * filled cosmetic slot's piece counts, as for the families). Curios never count (CS-167).

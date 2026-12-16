@@ -3,8 +3,11 @@ package com.SaintAlfonzo.creativeatmosphere.temperature.client;
 
 import com.SaintAlfonzo.creativeatmosphere.temperature.CueRules;
 import com.SaintAlfonzo.creativeatmosphere.temperature.TempClientState;
+import com.SaintAlfonzo.creativeatmosphere.temperature.TempScale.Level;
+import com.SaintAlfonzo.creativeatmosphere.temperature.WorldTemperature;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.Entity;
 
 /**
  * The own player's wetness for Cold Sweat's water drops on the screen (row temperature #127; mixin
@@ -26,6 +29,27 @@ public final class ScreenDrops {
 			case 3 -> 1;
 			default -> 0;
 		};
+	}
+
+	/** A thunderstorm pours on the player: twice the drops (row temperature #131). */
+	public static boolean pouring() {
+		Minecraft mc = Minecraft.getInstance();
+		return mc.level != null && mc.player != null && mc.level.getThunderLevel(1) > 0.5f
+				&& mc.level.isRainingAt(mc.player.blockPosition().above());
+	}
+
+	/** Blue ice's blue and lapis (rows temperature #149, #161; defaults of CA-20). */
+	private static final int COLD = 0x74A8FD, FROZEN = 0x2E52A8;
+
+	/** The color of water drops where it is cold or freezing, {@code own} anywhere warmer. */
+	public static int color(Level surroundings, int own) {
+		return surroundings == Level.FREEZING ? FROZEN : surroundings == Level.COLD ? COLD : own;
+	}
+
+	/** The surroundings an entity's drops take their color from: the player's synced value, elsewhere the place's own. */
+	public static Level around(Entity e) {
+		if (e == Minecraft.getInstance().player && TempClientState.known) return TempClientState.worldLevel();
+		return WorldTemperature.enabled() ? WorldTemperature.level(e.level, e.blockPosition()) : Level.COMFORTABLE;
 	}
 
 	/** Opacity of the drops: the wetness, kept from the last wet moment so drops still fade out by themselves. */

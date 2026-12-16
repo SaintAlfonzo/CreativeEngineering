@@ -69,6 +69,7 @@ public final class Surroundings {
 				if (!Double.isNaN(t)) s = HeatRules.inFluid(s, t, !top.isEmpty() ? 1 : 0.5);
 			}
 		}
+		Influences.set(player, Influences.Kind.FLUID, s - world);
 		// wetness (2.9) keeps its share of the pull of the water the player left (row temperature #142); in water the
 		// deeper of the two counts, never both. It comes before the sources, as the water itself, so a fire still warms
 		double before = s;
@@ -78,6 +79,7 @@ public final class Surroundings {
 			double from = wetter ? world : s;
 			if (!water || wetter) s = ClothingRules.prismarine(from, HeatRules.wet(from, wet, Wetness.waterTemp(player), h), worn, p);
 		}
+		Influences.set(player, Influences.Kind.WET, s - before);
 		// 5: sources (water: those under it heat it through blocks)
 		double own = s;
 		s = ClothingRules.radiant(own, BlockHeat.forPlayer(player, water ? player.blockPosition() : eyes, own, water), worn, p);
@@ -89,6 +91,8 @@ public final class Surroundings {
 		s = ClothingRules.radiant(s, HeatRules.atLeast(s, magma.near()), worn, p);
 		dry = HeatRules.atLeast(dry, magma.near());
 		Wetness.second(player, dry, magma.dries(), p, h);
+		Influences.set(player, Influences.Kind.SOURCES, s - own);
+		double bare = s;
 		// held waterskins
 		Held hook = held;
 		if (hook != null) {
@@ -96,8 +100,10 @@ public final class Surroundings {
 			int n = hook.waters(player, waters);
 			s = HeatRules.held(s, waters, n, h);
 		}
+		Influences.set(player, Influences.Kind.WATERSKIN, s - bare);
 		// heated water (CS-163): the step value itself, not a blend with the surroundings (wetness above still runs)
 		s = HeatRules.heatedOverride(s, heated);
+		if (!Double.isNaN(heated)) Influences.set(player, Influences.Kind.SOURCES, s - own);
 		return TempScale.clamp(s);
 	}
 }

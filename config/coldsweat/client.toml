@@ -71,11 +71,11 @@
 	# The opacity of the water droplets on-screen
 	# ⌄ 
 	#Range: 0.0 ~ 1.0
-	"Water Droplet Opacity" = 0.5
+	"Water Droplet Opacity" = 0.3
 	#─────────────────────────────────────────────────────────────────────────
 	# The scale of the water droplets on-screen, in scaled "pixels"
 	# ⌄ 
-	"Water Droplet Scale" = [40, 48]
+	"Water Droplet Scale" = [24, 32]
 	#─────────────────────────────────────────────────────────────────────────
 	# Defines the primary (right-click) action for the waterskin
 	# Can be one of "drink", "pour", or "none"
@@ -110,7 +110,7 @@
 	# The intensity of the shivering effect when the player is too cold
 	# ⌄ 
 	#Range: 0.0 ~ 2.0
-	"Shiver Intensity" = 1.0
+	"Shiver Intensity" = 2.0
 	#─────────────────────────────────────────────────────────────────────────
 	# The opacity of the pulsing red border around the screen when the player is too hot
 	# ⌄ 

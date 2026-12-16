@@ -46,7 +46,10 @@ public final class TempCues {
 				|| EffectRules.active(level, EffectRules.Feature.SWEAT, spicy);
 		Level shown = on ? CueRules.shown(level, true, sweats) : Level.COMFORTABLE;
 		int wet = WorldTemperature.enabled() && Wetness.enabled() ? CueRules.wetBucket(Wetness.effective(player)) : 0;
-		set(player, CueRules.pack(shown, wet));
+		// breath follows the surroundings, not the body (row temperature #145)
+		double world = BodyTemperature.lastWorld(player);
+		int breath = on && !Double.isNaN(world) ? -TempScale.levelOf(world, WorldTemperature.params()).steps() : 0;
+		set(player, CueRules.pack(shown, wet, breath));
 	}
 
 	/** A mob at a reading: its felt level, shown only by warm-blooded kinds (never undead or golems). */
