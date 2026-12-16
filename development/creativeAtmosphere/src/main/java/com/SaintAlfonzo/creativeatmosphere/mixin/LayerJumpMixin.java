@@ -19,7 +19,8 @@ public abstract class LayerJumpMixin {
 	private void creativecompat$layerJump(CallbackInfoReturnable<Float> cir) {
 		try {
 			float p = cir.getReturnValueF();
-			float q = PassThrough.jumpPower((LivingEntity) (Object) this, p);
+			float q = com.SaintAlfonzo.creativeatmosphere.surface.SnowPileMotion.powderJump((LivingEntity) (Object) this,
+					PassThrough.jumpPower((LivingEntity) (Object) this, p));
 			if (q != p) cir.setReturnValue(q);
 		} catch (Throwable t) {
 			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("LayerJumpMixin", t);

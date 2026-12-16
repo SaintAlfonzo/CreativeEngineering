@@ -70,6 +70,9 @@ public class IcicleBlock extends Block implements SimpleWaterloggedBlock, Fallab
 	private static final VoxelShape SHAPE_FRUSTUM = Block.box(4, 0, 4, 12, 16, 12);
 	private static final VoxelShape SHAPE_MIDDLE = Block.box(3, 0, 3, 13, 16, 13);
 	private static final VoxelShape SHAPE_BASE = Block.box(2, 0, 2, 14, 16, 14);
+	/** How a column reads its neighbors; a mod that can put snow around a segment may replace it. */
+	public static volatile java.util.function.BiFunction<BlockGetter, BlockPos, BlockState> reader = BlockGetter::getBlockState;
+
 	/** Longest column the base rule and the column walks look at. */
 	private static final int MAX_SCAN = 16;
 
@@ -139,7 +142,7 @@ public class IcicleBlock extends Block implements SimpleWaterloggedBlock, Fallab
 	/** Behind the new segment: a sturdy face toward it, or another segment of this block pointing the same way. */
 	private boolean isValidPlacement(LevelReader level, BlockPos pos, Direction tip) {
 		BlockPos behind = pos.relative(tip.getOpposite());
-		BlockState b = level.getBlockState(behind);
+		BlockState b = reader.apply(level, behind);
 		return b.isFaceSturdy(level, behind, tip) || isThisWithDirection(b, tip);
 	}
 
@@ -150,14 +153,14 @@ public class IcicleBlock extends Block implements SimpleWaterloggedBlock, Fallab
 	/** 26.4's thickness rule: what is in front of the segment decides tip, merged tip, frustum, middle or base. */
 	private DripstoneThickness thickness(LevelReader level, BlockPos pos, Direction tip, boolean merge) {
 		Direction base = tip.getOpposite();
-		BlockState front = level.getBlockState(pos.relative(tip));
+		BlockState front = reader.apply(level, pos.relative(tip));
 		if (isThisWithDirection(front, base)) {
 			return !merge && front.getValue(THICKNESS) != DripstoneThickness.TIP_MERGE ? DripstoneThickness.TIP : DripstoneThickness.TIP_MERGE;
 		}
 		if (!isThisWithDirection(front, tip)) return DripstoneThickness.TIP;
 		DripstoneThickness f = front.getValue(THICKNESS);
 		if (f == DripstoneThickness.TIP || f == DripstoneThickness.TIP_MERGE) return DripstoneThickness.FRUSTUM;
-		return isThisWithDirection(level.getBlockState(pos.relative(base)), tip) ? DripstoneThickness.MIDDLE : DripstoneThickness.BASE;
+		return isThisWithDirection(reader.apply(level, pos.relative(base)), tip) ? DripstoneThickness.MIDDLE : DripstoneThickness.BASE;
 	}
 
 	@Override

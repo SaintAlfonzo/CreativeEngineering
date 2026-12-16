@@ -66,11 +66,13 @@ public final class GlassHeat {
 		if (!(event.getLevel() instanceof ServerLevel level)) return;
 		BlockState state = event.getState();
 		BlockPos pos = event.getPos();
+		boolean glass = isGlass(state);
+		GlassMarks.changed(level, pos, glass, glass && ForgeRegistries.BLOCKS.getKey(state.getBlock()).getPath().startsWith("frosty_"));
 		if (isLava(state)) {
 			queueAround(level, pos, LAVA_RANGE);
 		} else if (state.is(SOOT_SOURCES)) {
 			queueAround(level, pos, 1);
-		} else if (isGlass(state)) {
+		} else if (glass) {
 			queue(level, pos);
 		}
 	}
@@ -122,11 +124,31 @@ public final class GlassHeat {
 			level.destroyBlock(pos, true);
 			return;
 		}
-		if (level.getBlockEntity(pos) != null || !touchesSource(level, pos)) return;
+		if (touchesSource(level, pos)) soot(level, pos, state);
+	}
+
+	/** Turns a glass block or pane into dirty glass, unless it is waxed (row temperature #148) or holds another block. */
+	private static void soot(ServerLevel level, BlockPos pos, BlockState state) {
+		if (level.getBlockEntity(pos) != null || GlassMarks.waxed(level, pos)) return;
 		boolean pane = state.is(GLASS_PANES);
 		Block dirty = ForgeRegistries.BLOCKS.getValue(pane ? DIRTY_PANE : DIRTY_GLASS);
 		if (dirty == null || dirty == Blocks.AIR || state.is(dirty)) return;
 		level.setBlock(pos, copyShared(state, dirty.defaultBlockState()), Block.UPDATE_ALL);
+	}
+
+	/**
+	 * A Create fan that smokes or blasts dirties the glass its air blows on (row temperature #148): once a second each
+	 * block of the stream, and the one that ends it, with a chance of 1 in 8.
+	 */
+	public static void fan(ServerLevel level, BlockPos fan, Direction towards, int reach, java.util.function.IntPredicate hot) {
+		if ((level.getGameTime() + fan.asLong()) % 20 != 0) return;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		for (int i = 1; i <= reach; i++) {
+			p.set(fan).move(towards, i);
+			if (!level.hasChunkAt(p)) return;
+			BlockState state = level.getBlockState(p);
+			if (isGlass(state) && hot.test(i) && level.random.nextInt(8) == 0) soot(level, p.immutable(), state);
+		}
 	}
 
 	static boolean isGlass(BlockState state) {
@@ -161,7 +183,7 @@ public final class GlassHeat {
 
 	/** Copies every property both states share (pane sides, waterlogged). */
 	@SuppressWarnings({"unchecked", "rawtypes"})
-	private static BlockState copyShared(BlockState from, BlockState to) {
+	static BlockState copyShared(BlockState from, BlockState to) {
 		for (Property prop : from.getProperties()) {
 			if (to.hasProperty(prop)) to = to.setValue(prop, from.getValue(prop));
 		}

@@ -27,7 +27,8 @@ public abstract class MeltingBlockStateMixin {
 	@Inject(method = "m_222972_", at = @At("HEAD"), cancellable = true, remap = false, require = 1)
 	private void creativecompat$meltRandomTick(ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
 		if (Melting.onRandomTick((BlockState) (Object) this, level, pos, random)
-				|| com.SaintAlfonzo.creativeatmosphere.temperature.MagmaHeat.grassDies((BlockState) (Object) this, level, pos)) ci.cancel();
+				|| com.SaintAlfonzo.creativeatmosphere.temperature.MagmaHeat.grassDies((BlockState) (Object) this, level, pos)
+				|| com.SaintAlfonzo.creativeatmosphere.glass.GlassFrost.tick((BlockState) (Object) this, level, pos, random)) ci.cancel();
 	}
 
 	/** BlockStateBase.tick ({@code m_222963_}, scheduled ticks): the melt tick a target near a source scheduled. */

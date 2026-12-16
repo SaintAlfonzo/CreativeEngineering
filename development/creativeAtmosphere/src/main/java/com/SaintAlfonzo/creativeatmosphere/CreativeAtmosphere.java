@@ -221,6 +221,8 @@ public class CreativeAtmosphere {
 	private static void commonSetup(FMLCommonSetupEvent event) {
 		// Before any chunk loads: sections count their random tickers on load (melting)
 		event.enqueueWork(com.SaintAlfonzo.creativeatmosphere.melting.Melting::initRandomTicks);
+		event.enqueueWork(com.SaintAlfonzo.creativeatmosphere.glass.GlassFrost::init); // frost on glass (row temperature #148)
+		event.enqueueWork(com.SaintAlfonzo.creativeatmosphere.surface.IceLandings::init); // snowlogged icicles (row temperature #139)
 		// ItemPhysicServerMixin applies when ItemPhysic first loads its server helper; pre-load the split registry it
 		// references so a late transform can resolve it.
 		if (ModList.get().isLoaded("itemphysic")) {

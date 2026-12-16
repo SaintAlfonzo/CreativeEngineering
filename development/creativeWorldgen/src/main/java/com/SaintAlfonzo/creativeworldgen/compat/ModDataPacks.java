@@ -26,6 +26,7 @@ import java.util.stream.Stream;
  * Ids under creativeworldgen: upgrade_aquatic (driftwood on
  * land, the flotilla driftwood meta part), farmersdelight and fungidelight (wild mushroom colonies and patches),
  * miners_delight (cave carrots), vintagedelight (wild ghost peppers).
+ * packs/immersive_weathering/: frost patches on bare stone in frozen biomes (temperature #148).
  * packs/immersive_weathering+upgrade_aquatic/: Immersive Weathering coral growth for Upgrade Aquatic corals.
  * packs/frostbittenbackport+immersive_weathering/: 26.4 (thin) icicle clusters beside Immersive Weathering's in icy
  * biomes (FB-5; the pack's kubejs/data halves Immersive Weathering's own). packs/frostbittenbackport+immersive_weathering+terralith/:

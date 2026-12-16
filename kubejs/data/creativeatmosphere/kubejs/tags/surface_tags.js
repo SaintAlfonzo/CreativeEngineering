@@ -631,6 +631,11 @@ ServerEvents.tags('block', e => {
 		t.add(e, b.t_srm_not_containables, [i.stone_slab, i.stone_stairs, i.cobblestone_slab, i.cobblestone_stairs,
 			i.cobblestone_wall, i.stone_brick_slab, i.stone_brick_stairs, i.stone_brick_wall])
 	}
+	// Snow layers fill standing icicles and ice crystals (rows temperature #138, #139; surface/IceLandings)
+	if (global.has('snowrealmagic')) {
+		if (global.has('immersive_weathering')) t.add(e, b.t_srm_containables, [b.iw_icicle])
+		if (global.has('frostbittenbackport')) t.add(e, b.t_srm_containables, [b.fb_icicle, b.fb_ice_crystal])
+	}
 	// Honey's wall slide on blocks that aren't honey (surface/WallSlide; honey and Fruits Delight jelly blocks already
 	// slide, they extend HoneyBlock)
 	t.add(e, 'creativeatmosphere:wall_slide', [i.banana_slug_slime_block])

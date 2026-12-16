@@ -1,0 +1,6 @@
+{
+	"type": "forge:add_features",
+	"biomes": "#creativeworldgen:frost_patch",
+	"features": "creativeworldgen:frost_patch",
+	"step": "vegetal_decoration"
+}

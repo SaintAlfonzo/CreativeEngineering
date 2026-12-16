@@ -91,6 +91,12 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			Map.entry("McaLeafPilePathMixin", List.of("mca")),
 			// Create fan washing wets players (temperature/Wetness, row temperature #13)
 			Map.entry("CreateWashingWetMixin", List.of("create")),
+			// soot and wax on glass, landings on icicles and ice crystals (rows temperature #138, #139, #148)
+			Map.entry("CreateFanSootMixin", List.of("create")),
+			Map.entry("SuppBrickWaxMixin", SUPPLEMENTARIES),
+			Map.entry("IwIcicleSnowMixin", List.of("immersive_weathering")),
+			Map.entry("IceCrystalLandMixin", List.of("frostbittenbackport")),
+			Map.entry("SrmIcicleMixin", SRM),
 			// Create: Gravity low gravity and the dedicated server start fix, from Creative Common (wave 2 carve, W2-4);
 			// the ItemPhysic tie needs Create: Gravity too (NEEDS_ALL)
 			Map.entry("CreateGravityServerStartMixin", GRAVITY),

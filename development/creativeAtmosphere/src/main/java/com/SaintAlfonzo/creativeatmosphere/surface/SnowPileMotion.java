@@ -32,8 +32,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *       the next world half block down; jump climbs back at the powder snow rate. Their depth is the distance under
  *       the top.</li>
  * </ul>
- * In powder snow, every walker without warm boots climbs up at vanilla's leather boot rate when jumping or walking into a
- * side (CS-40).
+ * In powder snow, walkers without warm boots move sideways, climb slowly along a side and jump lower; booted and
+ * cold-adapted mobs climb up through it (R13, row blockrunner #36).
  * Collision is only ever at or under the entity's feet in a column it already stands in (vanilla ignores a box it is
  * inside), and at the column's own height for a column next to it (a step or a wall).
  */
@@ -41,12 +41,15 @@ public final class SnowPileMotion {
 
 	private SnowPileMotion() {}
 
-	/** Fall distance over which a fall goes on into the pile (more than a jump). */
-	static final float FALL_IN = 2.0F;
+	/** Fall distance over which a fall goes on into the pile (5 blocks more than before, row temperature #137). */
+	static final float FALL_IN = 7.0F;
 	/** Falling at least this fast (blocks per tick) counts as falling in. */
 	static final double FALL_IN_SPEED = 0.1;
-	/** Climb speed up powder snow for every walker (blocks per tick; vanilla's leather boot climb, CS-40). */
-	static final double POWDER_CLIMB = 0.2;
+	/**
+	 * Powder snow (plan_scratch_fixes_1213.md R13, row blockrunner #36): without warm boots a walker climbs only along a
+	 * side, at a quarter of the ladder speed, and jumps half as high; a warm booted or cold-adapted mob climbs up through it.
+	 */
+	static final double POWDER_CLIMB = 0.05, POWDER_RISE = 0.2, POWDER_JUMP = 0.5;
 	/** Feet under the stand height by more than this: sunk (locked sideways, climbing). */
 	static final double SUNK_EPS = 0.02;
 
@@ -136,11 +139,16 @@ public final class SnowPileMotion {
 		if (e instanceof Player) trackFall(e, p);
 		boolean boots = SnowLayers.standsOn(e);
 		if (boots) trackBoots(e, p);
-		if (!boots && !e.isPassenger() && (jumping || e.horizontalCollision) && e.getFeetBlockState().is(Blocks.POWDER_SNOW)) {
-			// every walker climbs up powder snow quickly, at vanilla's leather boot rate (CS-40); warm boots and
-			// cold-adapted mobs keep walking on top (PowderSnowWalkMixin)
-			e.resetFallDistance();
-			return new Vec3(motion.x, POWDER_CLIMB, motion.z);
+		if (!e.isPassenger() && e.getFeetBlockState().is(Blocks.POWDER_SNOW)) {
+			if (!boots && e.horizontalCollision) {
+				e.resetFallDistance();
+				return new Vec3(motion.x, POWDER_CLIMB, motion.z);
+			}
+			// a mob that turned cold-adapted inside it (a converted husk) climbs out when it has somewhere to go
+			if (boots && e instanceof net.minecraft.world.entity.Mob m && (m.getTarget() != null || m.getNavigation().isInProgress())) {
+				e.resetFallDistance();
+				return new Vec3(motion.x, POWDER_RISE, motion.z);
+			}
 		}
 		if (p == null || e.isPassenger()) return null;
 		double feet = e.getY();
@@ -244,6 +252,11 @@ public final class SnowPileMotion {
 		SnowPiles.Pile p = under(e);
 		if (p == null) return distance;
 		return (float) (distance * SnowPileMath.fallFactor(p.top() - e.getY()));
+	}
+
+	/** Jumps out of powder snow without warm boots are half as high, as on honey (R13). */
+	public static float powderJump(LivingEntity e, float power) {
+		return e.getFeetBlockState().is(Blocks.POWDER_SNOW) && !SnowLayers.standsOn(e) ? (float) (power * POWDER_JUMP) : power;
 	}
 
 	/** Eyes inside a pile cell, under its snow (client camera; SN-H2). */

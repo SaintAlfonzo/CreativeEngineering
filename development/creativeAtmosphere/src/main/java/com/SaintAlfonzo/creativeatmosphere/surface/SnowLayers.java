@@ -228,8 +228,14 @@ public final class SnowLayers {
 	/** True while a node evaluator plans for a mob that is sunk in snow layers (server thread; {@link #beginPath}). */
 	private static final ThreadLocal<boolean[]> SUNK_PATH = ThreadLocal.withInitial(() -> new boolean[1]);
 
+	/** The same for a mob in powder snow without warm boots. */
+	private static final ThreadLocal<boolean[]> POWDER_PATH = ThreadLocal.withInitial(() -> new boolean[1]);
+
 	/** Start of a path search ({@code mixin/SnowPathMixin}, NodeEvaluator.prepare): remembers whether the mob is sunk. */
 	public static void beginPath(@Nullable Mob mob) {
+		// in powder snow a mob without warm boots paths sideways through it (R13, row blockrunner #36)
+		POWDER_PATH.get()[0] = mob != null && !mob.level.isClientSide
+				&& mob.getFeetBlockState().is(net.minecraft.world.level.block.Blocks.POWDER_SNOW) && !standsOn(mob);
 		boolean sunk = false;
 		if (mob != null && !mob.level.isClientSide && AtmosphereConfig.SPEC.isLoaded()
 				&& AtmosphereConfig.SURFACE.passthrough.snowSunkPathing.get()) {
@@ -241,6 +247,7 @@ public final class SnowLayers {
 	/** End of a path search (NodeEvaluator.done). */
 	public static void endPath() {
 		SUNK_PATH.get()[0] = false;
+		POWDER_PATH.get()[0] = false;
 	}
 
 	/**
@@ -249,6 +256,7 @@ public final class SnowLayers {
 	 * to stand on). {@code mixin/LeafPilePathMixin} and {@code McaLeafPilePathMixin} call it.
 	 */
 	public static boolean openForPath(BlockState state) {
+		if (state.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW)) return POWDER_PATH.get()[0];
 		if (!(state.getBlock() instanceof SnowLayerBlock) || !SUNK_PATH.get()[0]) return false;
 		return walkThrough(state, PassValues.local());
 	}

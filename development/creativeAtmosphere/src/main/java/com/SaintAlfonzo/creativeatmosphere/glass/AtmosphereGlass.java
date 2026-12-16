@@ -55,6 +55,7 @@ public final class AtmosphereGlass {
 		ITEMS.register(modBus);
 		modBus.addListener(AtmosphereGlass::onAddPackFinders);
 		MinecraftForge.EVENT_BUS.register(GlassHeat.class);
+		MinecraftForge.EVENT_BUS.addListener(GlassFrost::onUse); // wax (row temperature #148)
 	}
 
 	private static void onAddPackFinders(AddPackFindersEvent event) {
