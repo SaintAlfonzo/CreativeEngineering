@@ -78,7 +78,11 @@ public final class MobTemperature {
 	public static final class State {
 		public TempScale.Level level = TempScale.Level.COMFORTABLE;
 		double jump = 1, knockback = 1;
-		boolean worseAim;
+		double aim;
+		/** The last reading for the interact screen and WTHIT (rows temperature #123, wthit #22): surroundings, felt, shift. */
+		float world = 50, felt = 50, shift;
+		byte warm, cool;
+		boolean read;
 		int damageTicks;
 		/** Game time of the last reading and of the next one (CS-78). */
 		long last, next;
@@ -585,7 +589,13 @@ public final class MobTemperature {
 		TempCues.mob(mob, pr.kind(), MobRules.cueLevel(pr, lv, mp)); // breath and sweat (row temperature #96), comfort span (CS-144)
 		s.jump = o.jump;
 		s.knockback = o.knockback;
-		s.worseAim = o.worseAim;
+		s.aim = o.aim;
+		s.world = (float) reading;
+		s.felt = (float) felt;
+		s.shift = (float) shift;
+		s.warm = (byte) warm;
+		s.cool = (byte) cool;
+		s.read = true;
 		int keep = next + 10;
 		if (o.slow >= 0) mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, keep, o.slow, true, false));
 		if (o.weak >= 0) mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, keep, o.weak, true, false));
@@ -804,8 +814,30 @@ public final class MobTemperature {
 	public static float aim(Mob mob, float inaccuracy) {
 		if (mob.level.isClientSide) return inaccuracy;
 		State s = STATES.get(mob);
-		if (s == null || !s.worseAim) return inaccuracy;
+		if (s == null || s.aim <= 0) return inaccuracy;
 		MobParams mp = params();
-		return (float) (inaccuracy * mp.aimMultiplier + mp.aimAdd);
+		return (float) (inaccuracy * (1 + (mp.aimMultiplier - 1) * s.aim) + mp.aimAdd * s.aim);
+	}
+
+	/** What a client may know about a mob's temperature, or null before its first reading (TempSync messages 7 and 8). */
+	@Nullable
+	static TempSync.MobInfo info(Mob mob) {
+		State s = STATES.get(mob);
+		if (s == null || !s.read || !on()) return null;
+		return new TempSync.MobInfo(mob.getId(), (byte) s.level.ordinal(), s.felt, s.world, s.shift, s.warm, s.cool);
+	}
+
+	/** A frozen mob the sun would burn now (MobSunBurnFrozenMixin; row temperature #151). */
+	public static boolean noSunburn(Mob mob) {
+		if (mob.level.isClientSide || !on()) return false;
+		Profile pr = profile(mob);
+		if (pr.kind() != Kind.FROZEN) return false;
+		Level level = mob.level;
+		BlockPos pos = mob.blockPosition();
+		Holder<Biome> biome = level.getBiome(pos);
+		Climate climate = WorldTemperature.climate(SeasonTypes.resolve(level, biome, pos));
+		boolean winter = sereneseasons.api.season.SeasonHelper.getSeasonState(level).getSeason() == sereneseasons.api.season.Season.WINTER;
+		boolean snowing = level.isRaining() && Boolean.TRUE.equals(Precipitation.snows(level, biome, pos));
+		return MobRules.noSunburn(pr.kind(), climate, winter, snowing);
 	}
 }

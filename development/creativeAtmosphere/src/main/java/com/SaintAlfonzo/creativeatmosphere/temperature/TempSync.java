@@ -26,13 +26,15 @@ import net.minecraftforge.network.simple.SimpleChannel;
  * Message 5, client to server: a capture client claims test immunity on login ({@link TestImmunity}; row temperature #112).
  * Message 6: the server's precipitation settings, on join and after a config reload ({@link Precipitation}; CS-197, row
  * temperature #117), so the client draws rain or snow by the server's numbers.
+ * Message 7, client to server: what is this mob's temperature (the Minecraft Comes Alive interact screen and WTHIT, rows
+ * temperature #123 and wthit #22); message 8 answers it ({@link MobInfo}).
  * A side without the channel is accepted (no HUD, no frost overlay, no body cues).
  */
 public final class TempSync {
 
 	private TempSync() {}
 
-	private static final String PROTOCOL = "6";
+	private static final String PROTOCOL = "7";
 
 	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
 			new ResourceLocation(CreativeAtmosphere.MOD_ID, "temperature"),
@@ -51,6 +53,61 @@ public final class TempSync {
 				TestImmunity.Claim::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
 		CHANNEL.registerMessage(6, Weather.class, Weather::encode, Weather::decode, Weather::handle,
 				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+		CHANNEL.registerMessage(7, MobAsk.class, MobAsk::encode, MobAsk::decode, MobAsk::handle,
+				Optional.of(NetworkDirection.PLAY_TO_SERVER));
+		CHANNEL.registerMessage(8, MobInfo.class, MobInfo::encode, MobInfo::decode, MobInfo::handle,
+				Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+	}
+
+	/** Message 7: asks for one mob in sight; the server answers only for mobs within 32 blocks. */
+	public record MobAsk(int entityId) {
+		void encode(FriendlyByteBuf buf) {
+			buf.writeVarInt(entityId);
+		}
+
+		static MobAsk decode(FriendlyByteBuf buf) {
+			return new MobAsk(buf.readVarInt());
+		}
+
+		void handle(Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			ServerPlayer sender = c.getSender();
+			c.enqueueWork(() -> {
+				if (sender == null || !(sender.level.getEntity(entityId) instanceof net.minecraft.world.entity.Mob mob)
+						|| mob.distanceToSqr(sender) > 32 * 32) return;
+				MobInfo info = MobTemperature.info(mob);
+				if (info != null) CHANNEL.send(PacketDistributor.PLAYER.with(() -> sender), info);
+			});
+			c.setPacketHandled(true);
+		}
+	}
+
+	/** Message 8: a mob's level, felt value, surroundings, acclimation shift, and its warm and cool clothing pieces. */
+	public record MobInfo(int entityId, byte level, float felt, float world, float shift, byte warm, byte cool) {
+		void encode(FriendlyByteBuf buf) {
+			buf.writeVarInt(entityId);
+			buf.writeByte(level);
+			buf.writeFloat(felt);
+			buf.writeFloat(world);
+			buf.writeFloat(shift);
+			buf.writeByte(warm);
+			buf.writeByte(cool);
+		}
+
+		static MobInfo decode(FriendlyByteBuf buf) {
+			return new MobInfo(buf.readVarInt(), buf.readByte(), buf.readFloat(), buf.readFloat(), buf.readFloat(),
+					buf.readByte(), buf.readByte());
+		}
+
+		public TempScale.Level at() {
+			return TempScale.Level.values()[Math.floorMod(level, TempScale.Level.values().length)];
+		}
+
+		void handle(Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> TempClientState.MOBS.put(entityId, this));
+			c.setPacketHandled(true);
+		}
 	}
 
 	/**

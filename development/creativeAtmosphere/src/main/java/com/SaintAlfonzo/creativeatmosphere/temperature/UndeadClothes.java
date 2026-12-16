@@ -85,6 +85,7 @@ public final class UndeadClothes {
 	}
 
 	static void dress(Mob mob, Holder<Biome> biome, Climate climate) {
+		if (mob.isBaby()) return; // CA-1, row temperature #119
 		var r = mob.getRandom();
 		boolean cold = MobRules.coldClimate(climate);
 		boolean dry = climate == Climate.DRY || climate == Climate.ARID;

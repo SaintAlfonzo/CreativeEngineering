@@ -115,10 +115,13 @@ ServerEvents.tags('item', e => {
 		i.goggles, i.botania_tiny_potato, i.sophisticatedbackpacks_backpack, i.copper_backpack, i.iron_backpack,
 		i.gold_backpack, i.diamond_backpack, i.netherite_backpack])
 	t.add(e, i.t_clothing_elytra, [i.elytra, i.tarantula_hawk_elytra, i.custom_elytra, i.glider]) // IE glider (CS-167)
-	// Cool clothing (tooltip and JEI page): every family that cools in heat.
-	t.add(e, i.t_cool_clothing, [i.t_clothing_metal, i.t_clothing_netherite, i.t_clothing_epic, i.t_clothing_dragon,
-		i.t_clothing_diamond, i.t_clothing_bone, i.t_clothing_shell, i.t_clothing_wooden, i.t_clothing_cool,
-		i.t_clothing_sun_hat, i.t_clothing_comfortable])
+	// Names shown on items and JEI pages (temperature #121): Warm clothing (warm_chilly, on the freeze immune tag), Very
+	// warm clothing (warm_cold), Cool clothing (every family that only cools) and Temperate clothing (the families that
+	// pull toward comfortable from both sides).
+	t.add(e, i.t_cool_clothing, [i.t_clothing_metal, i.t_clothing_diamond, i.t_clothing_bone, i.t_clothing_shell,
+		i.t_clothing_cool, i.t_clothing_sun_hat])
+	t.add(e, i.t_temperate_clothing, [i.t_clothing_netherite, i.t_clothing_epic, i.t_clothing_dragon, i.t_clothing_wooden,
+		i.t_clothing_comfortable])
 
 	// Insulation kinds (temperature #55, #56; CS-133; families doc 3d): the items in creativeatmosphere:insulation/<kind>
 	// sew as that kind at the sewing table; side, set bonus, own-material armor and return item stay in

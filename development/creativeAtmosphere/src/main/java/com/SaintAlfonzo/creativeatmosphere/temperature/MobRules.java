@@ -243,7 +243,9 @@ public final class MobRules {
 	/** What one reading leads to. Amplifiers are -1 for none. */
 	public static final class Outcome {
 		public int slow = -1, weak = -1;
-		public boolean noBreed, worseAim;
+		public boolean noBreed;
+		/** How much worse a skeleton aims: 0 as usual, 0.5 at chilly, 1 from cold down. */
+		public double aim;
 		/** Damage per hit and ticks between hits (0: none); cold true = frost damage, false = heat damage. */
 		public double damage;
 		public int damageEvery;
@@ -274,7 +276,7 @@ public final class MobRules {
 		}
 
 		public boolean any() {
-			return slow >= 0 || weak >= 0 || noBreed || worseAim || damageEvery > 0 || jump != 1 || knockback != 1 || convert != 0
+			return slow >= 0 || weak >= 0 || noBreed || aim > 0 || damageEvery > 0 || jump != 1 || knockback != 1 || convert != 0
 					|| split > 0 || effect != null;
 		}
 	}
@@ -307,7 +309,8 @@ public final class MobRules {
 			}
 			case SKELETON -> {
 				// cold: worse aim, turns into a stray; hot: turns into a Parched (CS-76, CS-120)
-				if (off <= -2) o.worseAim = true;
+				// chilly: half as much worse (row temperature #111)
+				if (off <= -1) o.aim = off <= -2 ? 1 : 0.5;
 				if (n >= 2) {
 					o.convert = cold ? 1 : -1;
 					o.extreme = n >= 3;
@@ -536,9 +539,10 @@ public final class MobRules {
 
 	/**
 	 * Fresh zombies and skeletons: a cosmetic hat, a cosmetic chest piece, and per empty slot a clothing armor piece
-	 * (rarer than on villagers); cosmetics drop often, armor pieces at the vanilla rate.
+	 * (rarer than on villagers); cosmetics drop often, armor pieces at the vanilla rate. An eighth of the first chances
+	 * (CA-23, row temperature #152); babies get none (CA-1, row temperature #119).
 	 */
-	public static final double UNDEAD_HAT = 0.25, UNDEAD_CHEST = 0.12, UNDEAD_ARMOR = 0.05, UNDEAD_COSMETIC_DROP = 0.25;
+	public static final double UNDEAD_HAT = 0.25 / 8, UNDEAD_CHEST = 0.12 / 8, UNDEAD_ARMOR = 0.05 / 8, UNDEAD_COSMETIC_DROP = 0.25;
 	/** Hats any undead may wear, outside the cold and hot pools. */
 	public static final String[] UNDEAD_HATS = {"wardrobe:farmers_hat_helmet", "wardrobe:fletchers_hat_helmet",
 			"wardrobe:hat_helmet", "wardrobe:newsboy_cap_helmet", "wardrobe:leather_top_hat_helmet", ANY_FLOWER_CROWN};
@@ -716,6 +720,17 @@ public final class MobRules {
 	public static int nextInterval(Outcome o, boolean nearSource, MobParams mp) {
 		boolean near = nearSource || Math.abs(o.off) >= 2 || o.damageEvery > 0 || o.convert != 0 || o.split > 0;
 		return near ? mp.intervalNear : mp.intervalCalm;
+	}
+
+	/**
+	 * Frozen mobs do not burn in daylight (row temperature #151): in biomes cold all year, while it snows there, and all
+	 * winter where there is a winter.
+	 */
+	public static boolean noSunburn(Kind kind, TempCurves.Climate c, boolean winter, boolean snowing) {
+		if (kind != Kind.FROZEN) return false;
+		if (alwaysCold(c) || snowing) return true;
+		return winter && c != TempCurves.Climate.TROPICAL && c != TempCurves.Climate.DRY && c != TempCurves.Climate.ARID
+				&& c != TempCurves.Climate.PERMANENT_SUMMER;
 	}
 
 	/** Cold biomes, where villagers spawn in leather (2.8). */

@@ -23,6 +23,12 @@
     },
     "side": "client"
   },
+  "creativeatmosphere:mob_temperature": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativeatmosphere.temperature.WthitMobTemperature"
+    },
+    "side": "client"
+  },
   "creativeatmosphere:crop_seasons": {
     "entrypoints": {
       "client": "com.SaintAlfonzo.creativeatmosphere.compat.WthitCropSeasons"

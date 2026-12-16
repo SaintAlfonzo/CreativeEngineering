@@ -215,7 +215,7 @@ public final class TempHud {
 		return out;
 	}
 
-	private static Component line(String key, Level level, double value, boolean exact, TempScale.Unit unit) {
+	static Component line(String key, Level level, double value, boolean exact, TempScale.Unit unit) {
 		MutableComponent name = levelName(level);
 		if (exact) name = name.append(" (" + TempScale.format(value, unit, WorldTemperature.params()) + ")");
 		return Component.translatable(key, name);
@@ -227,6 +227,14 @@ public final class TempHud {
 	}
 
 	// ── drawing ──
+
+	/** One level icon, {@code size} pixels wide, at the pose's origin. */
+	static void drawLevel(PoseStack pose, Level level, int size) {
+		pose.pushPose();
+		pose.scale(size / (float) SIZE, size / (float) SIZE, 1f);
+		draw(pose, 0, 0, new Icon(level, Mark.NONE));
+		pose.popPose();
+	}
 
 	static void draw(PoseStack pose, int x, int y, Icon icon) {
 		RenderSystem.enableBlend();

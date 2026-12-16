@@ -10,3 +10,16 @@
 # Cold Sweat's own check read its world value and refused sleep at chilly (row temperature #42).
 [Misc]
 	"Check Sleeping Conditions" = false
+
+# The Hearth, Boiler and Icebox run by themselves for a player inside who is too cold or too hot; a redstone signal turns
+# them off (Creative Atmosphere, row temperature #41).
+["Thermal Sources"]
+
+	["Thermal Sources".Hearth]
+		"Automatic Hearth" = true
+
+	["Thermal Sources".Boiler]
+		"Automatic Boiler" = true
+
+	["Thermal Sources".Icebox]
+		"Automatic Icebox" = true

@@ -41,7 +41,8 @@ i.pie_tin = 'creativedelight:pie_tin';
 i.muffin_tin = 'creativedelight:muffin_tin';
 i.t_freeze_immune_wearables = '#minecraft:freeze_immune_wearables'; // warm clothing: no freezing, warm boots stand on deep snow (blockrunner #30)
 // temperature clothing table and food (Creative Atmosphere, plan_cold_sweat.md 2.7, 2.13; rows temperature #8, #19, #28)
-i.t_cool_clothing = '#creativeatmosphere:cool_clothing'; // cools in heat: metal, netherite, echo, Felsic, dragon ("Cool clothing" tooltip)
+i.t_cool_clothing = '#creativeatmosphere:cool_clothing'; // cools: metal, diamond, bone, shell, cool clothing, sun hats ("Cool clothing" tooltip)
+i.t_temperate_clothing = '#creativeatmosphere:temperate_clothing'; // toward comfortable from both sides: netherite, epic, dragon, wooden, comfortable equipment ("Temperate clothing" tooltip)
 i.t_clothing_metal = '#creativeatmosphere:clothing/metal';
 i.t_clothing_netherite = '#creativeatmosphere:clothing/netherite';
 i.t_clothing_felsic = '#creativeatmosphere:clothing/felsic'; // felsic set: cold immunity (temperature #90); its pieces are also epic

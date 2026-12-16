@@ -25,6 +25,7 @@ public final class TempClient {
 		MinecraftForge.EVENT_BUS.addListener(StickyClient::onFogColor);
 		modBus.addListener(FrostLayer::addLayers);
 		MinecraftForge.EVENT_BUS.addListener(TempHud::onScreenRender);
+		MinecraftForge.EVENT_BUS.addListener(MobTempInfo::onScreenRender); // villager interact screen (row temperature #123)
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onClientTick);
 		MinecraftForge.EVENT_BUS.addListener(TempClientFx::onLoggingOut);
 		MinecraftForge.EVENT_BUS.addListener(BodyCues::onClientTick); // body cues others see (row temperature #96)

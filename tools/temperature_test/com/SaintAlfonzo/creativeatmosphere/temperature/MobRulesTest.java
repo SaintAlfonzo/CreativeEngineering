@@ -123,13 +123,19 @@ public final class MobRulesTest {
 	// CSW-H17 (conversions by felt level since row temperature #82)
 	static void undead() {
 		Outcome o = out(Kind.SKELETON, Range.TEMPERATE, false, Level.CHILLY);
-		eq("skeleton chilly: chilly effect, no turning", true, o.effect == Level.CHILLY && o.convert == 0 && !o.worseAim);
+		eq("frozen mobs: no sunburn in always cold biomes (temperature #151)", true, MobRules.noSunburn(MobRules.Kind.FROZEN, TempCurves.Climate.FROZEN, false, false));
+		eq("frozen mobs: burn in a temperate summer", false, MobRules.noSunburn(MobRules.Kind.FROZEN, TempCurves.Climate.TEMPERATE, false, false));
+		eq("frozen mobs: not in winter", true, MobRules.noSunburn(MobRules.Kind.FROZEN, TempCurves.Climate.TEMPERATE, true, false));
+		eq("frozen mobs: burn in a desert winter", false, MobRules.noSunburn(MobRules.Kind.FROZEN, TempCurves.Climate.ARID, true, false));
+		eq("frozen mobs: not while it snows", true, MobRules.noSunburn(MobRules.Kind.FROZEN, TempCurves.Climate.COLD, false, true));
+		eq("zombies burn as always", false, MobRules.noSunburn(MobRules.Kind.ZOMBIE, TempCurves.Climate.FROZEN, true, true));
+		eq("skeleton chilly: chilly effect, no turning, aim half worse (temperature #111)", true, o.effect == Level.CHILLY && o.convert == 0 && o.aim == 0.5);
 		o = out(Kind.SKELETON, Range.TEMPERATE, false, Level.COLD);
-		eq("skeleton cold: worse aim, turns into a stray in a minute", true, o.worseAim && o.convert == 1 && !o.extreme);
+		eq("skeleton cold: worse aim, turns into a stray in a minute", true, o.aim == 1 && o.convert == 1 && !o.extreme);
 		o = out(Kind.SKELETON, Range.TEMPERATE, false, Level.FREEZING);
 		eq("skeleton freezing: turns in 10 s", true, o.extreme && o.convert == 1);
 		o = out(Kind.SKELETON, Range.TEMPERATE, false, Level.HOT);
-		eq("skeleton hot: turns into a Parched", true, o.convert == -1 && !o.extreme && !o.worseAim);
+		eq("skeleton hot: turns into a Parched", true, o.convert == -1 && !o.extreme && o.aim == 0);
 		o = out(Kind.ZOMBIE, Range.TEMPERATE, false, Level.COLD);
 		eq("zombie cold: Frostbitten side", true, o.convert == 1 && o.effect == Level.COLD);
 		o = out(Kind.ZOMBIE, Range.TEMPERATE, false, Level.HOT);

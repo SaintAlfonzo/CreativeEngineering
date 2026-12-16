@@ -19,3 +19,7 @@
 [Insulation]
 	"Insulation Ingredients" = []
 	"Insulating Armor" = []
+
+# One fill is four drinks, pours or cauldron levels (row temperature #129).
+[Consumables]
+	"Waterskin Uses" = 4
