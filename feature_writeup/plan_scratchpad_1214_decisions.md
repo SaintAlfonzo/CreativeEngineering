@@ -274,3 +274,12 @@ Nothing is built.
 - c) Ask the Create Deco authors first; the row waits.
 - d) Use shapes with a free license instead (vanilla bars, Create ladder); fewer shapes.
 - Answer:
+
+### Config buttons (`interface #36`)
+
+**D99. The Dreams & Desires config button.** Your list (R23) named Cold Sweat, Create, Create Tweaked Controllers, Quark
+and Vintage Improvements; those five are gone. The client run of 2026-12-16 shows one more of the kind: Create: Dreams &
+Desires still puts its own button on the pause menu, right above the wrench (the wrench list already holds that mod).
+- a) Hide it too: `mainMenuConfigButtonRow` and `ingameMenuConfigButtonRow` 0 in `create_dd-client.toml`. **rec**
+- b) Keep it.
+- Answer:

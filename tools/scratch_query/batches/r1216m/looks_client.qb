@@ -15,18 +15,18 @@
 @group client
 @client true
 @commands the pause menu; its widget list; a click on the wrench button
-@pass one wrench and one What's New book in the Options row and nothing else beside the vanilla buttons; the wrench opens a screen that lists mods with a config
+@pass one wrench and one What's New book in the Options row and, beside the vanilla buttons, only the button of Dreams & Desires (D99) and Panorama; the wrench opens a screen that lists mods with a config
 @fails changelog/ConfigsButton; the button switches in quark-common, create-client, vintageimprovements-client, createtweakedcontrollers-client, coldsweat/client
 do {"macro": "clean_shot"}
 do [{"press": "escape"}, {"wait": "screen:PauseScreen"}, {"wait": 5}]
 do {"widgets": true}
 shot pause
-do {"click_widget": {"class": "ConfigsButton", "n": 0}}
+do {"click_widget": {"class": "Wrench", "n": 0}}
 do {"wait": 10}
 do {"screen_info": true}
 shot config_list
 do {"screen": "close"}
-look pause: wrench right of the Options row, the book right of it, no other mod buttons; config_list: a list of mods
+look pause: wrench right of the Options row, the book right of it, no other mod button but the one of Dreams & Desires above the wrench (D99); config_list: a list of mods
 
 ## CQ-NAM-17 | Create: Dreams & Desires' Item Stockpile reads Item Silo
 @group client
@@ -69,15 +69,17 @@ do {"screen": "close"}
 @fails dimension/PortalFailureEffects
 do {"macro": "clean_shot"}
 > time set 14000
+> forceload add 6080 -20 6120 20
+sleep 3
 > fill 6092 119 -8 6108 130 12 minecraft:air
 > fill 6092 119 -8 6108 119 12 minecraft:smooth_stone
 > fill 6098 120 0 6101 124 0 minecraft:obsidian
 > fill 6099 121 0 6100 123 0 minecraft:air
 > item replace entity @s weapon.mainhand with minecraft:flint_and_steel
 do {"slot": 0}
-do {"look": {"from": "6100 120 3.2", "at": "6099 120 0"}}
+do {"look": {"from": "6100 121.62 3.2", "at": "6099 120 0"}}
 do {"wait": 10}
-do [{"use": true}, {"look": {"from": "6100 121 6.5", "yaw": 180, "pitch": 0}}, {"wait": 2}]
+do [{"use": true}, {"look": {"from": "6100 121.62 6.5", "yaw": 180, "pitch": 0}}, {"wait": 2}]
 shot portal_a hide=hud,hand
 do {"wait": 5}
 shot portal_b hide=hud,hand
@@ -94,6 +96,8 @@ do {"macro": "clean_shot_end"}
 @pass 2 to 4 feathers fly apart, each its own way
 @fails mobs/ChickenFeathers
 do {"macro": "clean_shot"}
+> forceload add 6180 -20 6220 20
+sleep 3
 > fill 6192 119 -8 6208 130 12 minecraft:air
 > fill 6192 119 -8 6208 119 12 minecraft:smooth_stone
 do {"look": {"from": "6200.5 121 4.5", "at": "6200 120 0"}}
@@ -111,6 +115,8 @@ shot feathers_b hide=hud,hand
 @pass soap bubbles or a pink tint in the first lane only; its wool turns white
 @fails compat/SoapyWashingType
 do {"macro": "clean_shot"}
+> forceload add 6280 -20 6324 20
+sleep 3
 > fill 6292 119 -8 6312 130 12 minecraft:air
 > fill 6292 119 -8 6312 119 12 minecraft:smooth_stone
 > setblock 6302 120 0 minecraft:wet_sponge
@@ -136,6 +142,8 @@ shot soapy_air_done hide=hud,hand
 @absent creativedelight:cranberry_stem (new block, not in the dump yet)
 @fails models block/cranberry_stem.json, crops/CranberryStem
 do {"macro": "clean_shot"}
+> forceload add 6380 -20 6424 20
+sleep 3
 > fill 6392 119 -8 6412 130 12 minecraft:air
 > fill 6396 119 -2 6408 123 2 minecraft:glass
 > fill 6397 119 -1 6407 119 1 minecraft:dirt
@@ -166,6 +174,8 @@ shot stems_top hide=hud,hand
 @absent creativeequipment:rose_gold_helmet creativeequipment:rose_gold_chestplate creativeequipment:rose_gold_leggings creativeequipment:rose_gold_boots creativeequipment:rose_gold_sword creativeequipment:rose_gold_pickaxe creativeequipment:rose_gold_axe creativeequipment:rose_gold_shovel creativeequipment:rose_gold_hoe (new items)
 @fails textures item/rose_gold_*.png, models/armor/rose_gold_layer_*.png, DetailArmorBarCompat
 do {"macro": "clean_shot"}
+> forceload add 6480 -20 6524 20
+sleep 3
 > fill 6492 119 -8 6512 130 12 minecraft:air
 > fill 6492 119 -8 6512 119 12 minecraft:smooth_stone
 > fill 6494 120 -1 6508 124 -1 minecraft:white_concrete
@@ -181,17 +191,17 @@ do {"macro": "clean_shot"}
 > item replace entity @s armor.feet with creativeequipment:rose_gold_boots
 > item replace entity @s hotbar.0 with creativeequipment:rose_gold_pickaxe
 do {"slot": 0}
-do {"look": {"from": "6502 121 4", "at": "6502 121 0"}}
+do {"look": {"from": "6502 121.62 4", "at": "6502 121 0"}}
 do {"wait": 20}
 shot rose_gold_set hide=hud
 > gamemode survival
 do {"wait": 10}
 shot rose_gold_hud
-> gamemode creative
 do {"screen": "inventory"}
 do {"wait": 10}
 shot rose_gold_worn
 do {"screen": "close"}
+> gamemode creative
 do {"tooltip": "creativeequipment:rose_gold_pickaxe"}
 do {"wait": 5}
 shot rose_gold_tooltip
@@ -240,7 +250,7 @@ sleep 3
 > fill 6710 120 0 6710 125 0 minecraft:stone
 > setblock 6710 126 0 immersiveengineering:connector_lv[facing=down]
 sleep 1
-> cdevtest use 6710 126 0 held=immersiveengineering:wirecoil_copper{linkingPos:{X:6696,Y:126,Z:0,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=up s
+> cdevtest use 6710 126 0 held=immersiveengineering:wirecoil_copper{linkingPos:{X:6696,Y:126,Z:0,index:0},linkingDim:'overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:.5,hitY:.5,hitZ:.5}} face=up stand=6710,120,3
 > summon alexsmobs:crow 6700 120 3 {Tags:["cqc"],PersistenceRequired:1b,UUID:[I;7,0,0,1]}
 > summon alexsmobs:crow 6702 120 3 {Tags:["cqc"],PersistenceRequired:1b,UUID:[I;7,0,0,2]}
 > summon alexsmobs:crow 6704 120 3 {Tags:["cqc"],PersistenceRequired:1b,UUID:[I;7,0,0,4]}
@@ -264,9 +274,11 @@ shot crow_c hide=hud,hand
 @absent frostbittenbackport:freezing (own effect, newer than the effect dump)
 @fails temperature/client/SkinLayers, FrostLayer
 do {"macro": "clean_shot"}
+> forceload add 6780 -20 6820 20
+sleep 3
 > fill 6792 119 -8 6808 130 12 minecraft:air
 > fill 6792 119 -8 6808 119 12 minecraft:smooth_stone
-do {"look": {"from": "6800.5 120 2.5", "yaw": 180, "pitch": 5}}
+do {"look": {"from": "6800.5 121.62 2.5", "yaw": 180, "pitch": 5}}
 > gamemode survival
 > effect give @s frostbittenbackport:freezing 60 3
 do {"press": "key.togglePerspective"}
@@ -290,7 +302,7 @@ do {"press": "key.togglePerspective"}
 @absent creativeatmosphere:burning creativeatmosphere:hot (registered after the last dump)
 @fails temperature/client/BodyCues.sweatDrop
 do {"macro": "clean_shot"}
-do {"look": {"from": "6800.5 120 2.5", "yaw": 180, "pitch": 5}}
+do {"look": {"from": "6800.5 121.62 2.5", "yaw": 180, "pitch": 5}}
 > gamemode survival
 > effect give @s minecraft:fire_resistance 60
 > effect give @s creativeatmosphere:burning 60
@@ -338,6 +350,8 @@ do {"macro": "clean_shot_end"}
 @pass droplets hop at most half a block above the water, where the water moves
 @fails client/FlowingSplash, mixin/FlowingSplashSpeedMixin
 do {"macro": "clean_shot"}
+> forceload add 6880 -20 6920 20
+sleep 3
 > fill 6892 119 -8 6908 132 12 minecraft:air
 > fill 6892 119 -8 6908 119 12 minecraft:stone
 > fill 6896 120 -4 6904 121 4 minecraft:stone
