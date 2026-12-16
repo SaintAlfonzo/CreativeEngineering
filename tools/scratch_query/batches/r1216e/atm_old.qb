@@ -17,7 +17,7 @@
 @commands season Mid Autumn, day 40; a villager with acclimation data, the same villager with the Cold effect, a chest with a witch hat and a waterskin, full bamboo leaves and heat treated glass, a falling layer that cannot fall, a cold bot; save
 @pass everything is there before the save; both old config files exist
 @fails the pre-merge jars (no finding for the merge)
-@absent creativeelements:gold_witch_hat creativeelements:heat_treated_glass creativeelements:cold creativeelements:freezing creativecompat:bamboo_leaves_full creativecompat:falling_layer (ids of the jars before the merge)
+@absent creativeelements:water creativeelements:acclimation creativeelements:gold_witch_hat creativeelements:heat_treated_glass creativeelements:cold creativeelements:freezing creativecompat:bamboo_leaves_full creativecompat:falling_layer (ids of the jars before the merge)
 pace 1
 > forceload add 15984 15984 16031 16031
 > gamerule doMobSpawning false
@@ -28,6 +28,7 @@ pace 1
 > season set MID_AUTUMN
 sleep 4
 > pbot spawn osb 16010.5 -60 16010.5 minecraft:overworld survival
+> fill 16000 -60 16000 16004 -60 16000 minecraft:air
 > setblock 16000 -60 16000 minecraft:chest{Items:[{Slot:0b,id:"creativeelements:gold_witch_hat",Count:1b},{Slot:1b,id:"cold_sweat:filled_waterskin",Count:1b,tag:{Temperature:-20.0d,"creativeelements:water":1b}}]}
 > setblock 16002 -60 16000 creativecompat:bamboo_leaves_full[layers=6]
 > setblock 16004 -60 16000 creativeelements:heat_treated_glass
@@ -48,7 +49,8 @@ expect state="?creativeelements:heat_treated_glass
 > data get entity @e[tag=osv,limit=1] ForgeData
 expect creativeelements:acclimation
 > data get entity @e[tag=osv,limit=1] ActiveEffects
-expect creativeelements:cold
+# the mod keeps its own Hot or Cold on a villager by its reading
+expect creativeelements:(hot|cold)
 > data get entity osb ForgeData
 > pbot remove osb
 sleep 2

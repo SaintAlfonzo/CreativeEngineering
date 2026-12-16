@@ -73,6 +73,7 @@ same pass as the renames.
 | `AE-` | [armor_effects.md](../armor_effects.md) |  | briefs/potions_effects.md |  |
 | `AL-` | [alcohol.md](../alcohol.md) |  | briefs/alcohol_brewinport.md |  |
 | `AR-` | [archery.md](../archery.md) |  |  |  |
+| `ATM-` | [creative_atmosphere.md](../creative_atmosphere.md) | SQ-ATM (2) |  | the old-save check of the merge (batches r1216e) |
 | `AV-` | [advancements.md](../advancements.md) | CQ-AV (2), SQ-AV (1) |  |  |
 | `BBQ-` | [barbeques_delight.md](../barbeques_delight.md) | SQ-BBQ (8) | plan_meals_rolls_bbq.md |  |
 | `BM-` | [baby_mobs.md](../baby_mobs.md) | CQ-BM (7), SQ-BM (2) |  |  |
@@ -136,6 +137,7 @@ same pass as the renames.
 | `GLD-` | [golden_food.md](../golden_food.md) | CQ-GLD (3), SQ-GLD (16) |  |  |
 | `GR-` | [gear_tuning.md](../gear_tuning.md) |  | briefs/gear_tuning.md |  |
 | `GSH-` | [glass_shards.md](../glass_shards.md) | SQ-GSH (7) | plan_wood_bucket_batch_1121.md |  |
+| `GT-` | [gear_tuning.md](../gear_tuning.md) | SQ-GT (1), CQ-GT (1) |  | rose gold gear; the older tests of that writeup are `GR-` |
 | `HNH-` | [hearth_and_harvest.md](../hearth_and_harvest.md) |  | plan_hearth_crow_salt.md |  |
 | `HTD-` | [hostile_delight.md](../hostile_delight.md) |  |  |  |
 | `IM-` | [plan_1.0.3.md](../plans_archive/plan_1.0.3.md) |  |  | not in the README index yet |
