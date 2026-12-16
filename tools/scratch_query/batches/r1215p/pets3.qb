@@ -1,0 +1,464 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1215p3 (2026-12-15): pet overhaul steps 2, 3, 3b and 3c (plan_pet_overhaul.md, mod-integration #130, #131,
+# #134, #137). Group A superflat, ground -61, mobs stand at -60. "pet line X for BOT: NAME" is the server log of a hotbar
+# line. A pet that must stay behind rides a boat: a following one teleports to its owner while its chunk ticks.
+
+@@section 1
+@@title r1215p3 Wayward Lantern net, hotbar lines, carried lantern, potato (plan_pet_overhaul.md steps 2 to 3c)
+@@family server/entities/mobs
+@@feature cozy_cats
+@@date 2026-12-15
+@@jars creativecompat
+@@sources feature_writeup/plan_pet_overhaul.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DiLanternMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DiNoLanternRequestMixin.java
+@@prep spawn-animals=true
+@@table
+
+## SQ-PET-20 | a following pet left behind walks in to a lantern; its old copy is dropped
+@group A
+@commands wolf in a boat, owner 600 blocks off at a lantern, its chunk unloads; later its old chunk loads again
+@pass line LOST, then LANTERN_BACK; one wolf near the lantern with petmark 77, within 6 blocks of owner or lantern after 25 s; on loading the old chunk the log drops an old copy; one wolf in all
+@fails pets/PetNet (lose, bringBack, onJoin), PetArrivals
+pace 1
+> forceload add 29970 27970 30030 28030
+sleep 3
+> time set 1000
+> pbot spawn pla 30000 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity pla UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:boat 30000.5 -60 28004.5 {Passengers:[{id:"minecraft:wolf",Tags:["la"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"la"}',PersistenceRequired:1b,DICommand:2,ForgeData:{petmark:77}}]}
+sleep 3
+> forceload add 30570 27970 30630 28030
+sleep 3
+> setblock 30600 -60 28000 domesticationinnovation:wayward_lantern
+> tp pla 30602.5 -60 28000.5
+> forceload remove 29970 27970 30030 28030
+waitlog pet line LOST for pla: la 60
+waitlog pet line LANTERN_BACK for pla: la 60
+> data get entity @e[name=la,x=30600,y=-60,z=28000,distance=..40,limit=1] ForgeData
+waitlog petmark: 77 10
+sleep 25
+> execute if entity @e[name=la,x=30600,y=-60,z=28000,distance=..7]
+waitlog Test passed, count: 1 10
+> forceload add 29970 27970 30030 28030
+waitlog dropped an old copy 30
+sleep 2
+> execute if entity @e[name=la]
+waitlog Test passed, count: 1 10
+reject could not
+
+## SQ-PET-21 | a dead pet whose bed is broken comes back at a lantern the next morning
+@group A
+@commands wolf linked to a bed, killed, bed removed, lantern near; before and after midnight
+@pass lines DEATH_BED, BED_LOST; nothing before the next day; then LANTERN_BACK, pet_deaths 1, not sitting, HasPetBed 0
+@fails pets/PetRevival.bedRemoved, PetNet
+pace 1
+> forceload add 31170 27970 31230 28030
+sleep 3
+> time set 1000
+> pbot spawn plb 31200 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity plb UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> setblock 31205 -60 28000 domesticationinnovation:pet_bed_red
+> setblock 31202 -60 28000 domesticationinnovation:wayward_lantern
+> summon minecraft:wolf 31203.5 -60 28003.5 {Tags:["lb"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"lb"}',PersistenceRequired:1b,ForgeData:{petmark:77},Sitting:1b,CitadelData:{HasPetBed:1b,PetBedX:31205,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+sleep 2
+> kill @e[name=lb]
+waitlog pet line DEATH_BED for plb: lb 15
+> setblock 31205 -60 28000 minecraft:air
+waitlog pet line BED_LOST for plb: lb 15
+sleep 10
+> execute unless entity @e[name=lb] run say lb waits
+waitlog lb waits 10
+> time add 24000
+waitlog pet line LANTERN_BACK for plb: lb 30
+> data get entity @e[name=lb,limit=1]
+waitlog creativecompat:pet_deaths.?: 1 10
+expect HasPetBed: 0b
+sleep 20
+> execute if entity @e[name=lb,x=31200,y=-60,z=28000,distance=..7]
+waitlog Test passed, count: 1 10
+
+## SQ-PET-22 | no return at night, under a roof, beside a monster or within 15 s of a fight
+@group A
+@commands a lost pet waiting while each rule blocks in turn
+@pass no LANTERN_BACK until the last rule is lifted; then one
+@fails pets/PetNet (dayAndSky, monstersNear, LAST_FIGHT)
+pace 1
+> forceload add 31570 27970 31630 28030
+sleep 3
+> time set 1000
+> pbot spawn plc 31600 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity plc UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> difficulty easy
+> time set 18000
+> setblock 31602 -60 28000 domesticationinnovation:wayward_lantern
+> summon minecraft:wolf 31603.5 -60 28003.5 {Tags:["lc"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"lc"}',PersistenceRequired:1b,ForgeData:{petmark:77},CitadelData:{HasPetBed:0b,PetBedX:31609,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+sleep 1
+> kill @e[name=lc]
+waitlog pet line BED_LOST for plc: lc 15
+> time add 24000
+sleep 12
+> execute unless entity @e[name=lc] run say lc night
+waitlog lc night 10
+> setblock 31602 -50 28000 minecraft:stone
+> time add 7000
+sleep 12
+> execute unless entity @e[name=lc] run say lc roof
+waitlog lc roof 10
+> summon minecraft:zombie 31604.5 -60 28002.5 {NoAI:1b,PersistenceRequired:1b,Tags:["zc"],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+> setblock 31602 -50 28000 minecraft:air
+sleep 12
+> execute unless entity @e[name=lc] run say lc monster
+waitlog lc monster 10
+> summon minecraft:cow 31601.5 -60 27998.5 {NoAI:1b,Tags:["cc"],Health:500f,Attributes:[{Name:"minecraft:generic.max_health",Base:500d}]}
+> pbot attack plc @e[tag=cc,limit=1]
+> tp @e[tag=zc] 0 -200 0
+sleep 6
+> execute unless entity @e[name=lc] run say lc fight
+waitlog lc fight 10
+waitlog pet line LANTERN_BACK for plc: lc 40
+> execute if entity @e[name=lc]
+waitlog Test passed, count: 1 10
+> kill @e[tag=cc]
+> difficulty peaceful
+
+## SQ-PET-23 | five pets wait: three come at once, two after 15 s
+@group A
+@commands five wolves dead without a bed, one day on
+@pass 3 LANTERN_BACK within 5 s, all 5 after 25 s; five wolves
+@fails pets/PetNet (PER_RETURN, COOLDOWN)
+pace 1
+> forceload add 31970 27970 32030 28030
+sleep 3
+> time set 1000
+> pbot spawn pld 32000 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity pld UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:wolf 31996.5 -60 28004.5 {Tags:["ld0"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ld0"}',PersistenceRequired:1b,ForgeData:{petmark:77},CitadelData:{HasPetBed:0b,PetBedX:32009,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+> summon minecraft:wolf 31998.5 -60 28004.5 {Tags:["ld1"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ld1"}',PersistenceRequired:1b,ForgeData:{petmark:77},CitadelData:{HasPetBed:0b,PetBedX:32009,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+> summon minecraft:wolf 32000.5 -60 28004.5 {Tags:["ld2"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ld2"}',PersistenceRequired:1b,ForgeData:{petmark:77},CitadelData:{HasPetBed:0b,PetBedX:32009,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+> summon minecraft:wolf 32002.5 -60 28004.5 {Tags:["ld3"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ld3"}',PersistenceRequired:1b,ForgeData:{petmark:77},CitadelData:{HasPetBed:0b,PetBedX:32009,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+> summon minecraft:wolf 32004.5 -60 28004.5 {Tags:["ld4"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ld4"}',PersistenceRequired:1b,ForgeData:{petmark:77},CitadelData:{HasPetBed:0b,PetBedX:32009,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+sleep 1
+> kill @e[type=minecraft:wolf,x=32000,y=-60,z=28000,distance=..40]
+sleep 2
+> time add 24000
+> setblock 32002 -60 28000 domesticationinnovation:wayward_lantern
+sleep 5
+> execute if entity @e[type=minecraft:wolf,x=32000,y=-60,z=28000,distance=..40]
+waitlog Test passed, count: 3 5
+sleep 20
+> execute if entity @e[type=minecraft:wolf,x=32000,y=-60,z=28000,distance=..40]
+waitlog Test passed, count: 5 5
+
+## SQ-PET-24 | a pet lost in the Nether comes back at an Overworld lantern
+@group A
+@commands wolf in a boat in a Nether room, owner back in the Overworld, Nether chunk unloads
+@pass LOST, then LANTERN_BACK in the Overworld; the Nether copy is dropped when its chunk loads
+@fails pets/PetNet
+pace 1
+> forceload add 32370 27970 32430 28030
+sleep 3
+> time set 1000
+> pbot spawn ple 32400 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity ple UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> execute in minecraft:the_nether run forceload add 4000 4000
+sleep 4
+> execute in minecraft:the_nether run fill 3998 100 3998 4004 104 4004 minecraft:glass hollow
+> execute in minecraft:the_nether run tp ple 4001.5 101 4001.5
+sleep 2
+> execute in minecraft:the_nether run summon minecraft:boat 4002.5 101 4002.5 {Passengers:[{id:"minecraft:wolf",Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"le"}',PersistenceRequired:1b,DICommand:2,ForgeData:{petmark:77}}]}
+sleep 2
+> setblock 32402 -60 28000 domesticationinnovation:wayward_lantern
+> execute in minecraft:overworld run tp ple 32400.5 -60 28000.5
+> execute in minecraft:the_nether run forceload remove 4000 4000
+waitlog pet line LOST for ple: le 60
+waitlog pet line LANTERN_BACK for ple: le 60
+> execute in minecraft:overworld if entity @e[name=le,x=32400,y=-60,z=28000,distance=..40]
+waitlog Test passed, count: 1 10
+> execute in minecraft:the_nether run forceload add 4000 4000
+waitlog dropped an old copy 30
+> execute in minecraft:the_nether run forceload remove all
+
+## SQ-PET-25 | waiting pets survive a restart; a returned pet is not brought back again by one
+@group A
+@commands one wolf dead without a bed and one returned; restart; a day on
+@pass after the restart the waiting one returns, the returned one is there once and gives no second line
+@fails pets/PetRecords (save, load, confirm), PetNet.onStopped
+pace 1
+> forceload add 32770 27970 32830 28030
+sleep 3
+> time set 1000
+> pbot spawn plf 32800 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity plf UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> setblock 32802 -60 28000 domesticationinnovation:wayward_lantern
+> summon minecraft:wolf 32803.5 -60 28003.5 {Tags:["lf1"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"lf1"}',PersistenceRequired:1b,ForgeData:{petmark:77},CitadelData:{HasPetBed:0b,PetBedX:32809,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+sleep 1
+> kill @e[name=lf1]
+sleep 2
+> time add 24000
+waitlog pet line LANTERN_BACK for plf: lf1 30
+> summon minecraft:wolf 32803.5 -60 28003.5 {Tags:["lf2"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"lf2"}',PersistenceRequired:1b,ForgeData:{petmark:77},CitadelData:{HasPetBed:0b,PetBedX:32809,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+sleep 1
+> kill @e[name=lf2]
+sleep 2
+restart
+> forceload add 32770 27970 32830 28030
+sleep 4
+> time add 24000
+> pbot spawn plf 32800 -60 28000 minecraft:overworld survival
+waitlog pet line BED_LOST for plf: lf2 20
+waitlog pet line LANTERN_BACK for plf: lf2 40
+sleep 10
+> execute if entity @e[name=lf1]
+waitlog Test passed, count: 1 10
+> execute if entity @e[name=lf2]
+waitlog Test passed, count: 1 10
+count pet line LANTERN_BACK for plf: lf1 <= 1
+
+## SQ-PET-26 | a crash right after a return loses no pet and doubles none
+@group A
+@commands saved world, pet returns, its record file copied, stop, world put back as it was saved with the copied record file
+@pass after the boot the pet is due again and comes back once
+@fails pets/PetRecords (returned kept until a world save)
+pace 1
+> forceload add 33170 27970 33230 28030
+sleep 3
+> time set 1000
+> pbot spawn plg 33200 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity plg UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> setblock 33202 -60 28000 domesticationinnovation:wayward_lantern
+> summon minecraft:wolf 33203.5 -60 28003.5 {Tags:["lg"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"lg"}',PersistenceRequired:1b,ForgeData:{petmark:77},CitadelData:{HasPetBed:0b,PetBedX:33209,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+sleep 1
+> kill @e[name=lg]
+sleep 2
+> save-all flush
+sleep 4
+shell rm -rf ../crash && cp -r r1215p ../crash
+> time add 24000
+waitlog pet line LANTERN_BACK for plg: lg 30
+sleep 1
+shell cp r1215p/data/creativecompat_pets.dat ../crash/data/
+edit rm -rf r1215p && mv ../crash r1215p
+restart
+> forceload add 33170 27970 33230 28030
+sleep 4
+> time add 24000
+> pbot spawn plg 33200 -60 28000 minecraft:overworld survival
+waitlog pet line LANTERN_BACK for plg: lg 40
+sleep 3
+> execute if entity @e[name=lg]
+waitlog Test passed, count: 1 10
+
+## SQ-PET-27 | a held or worn lantern brings the wearer's pet in
+@group A
+@commands pet dead without a bed, day on, lantern in hand; again with the lantern in a charm slot
+@pass LANTERN_BACK twice; the pet ends within 4 blocks of the bot
+@fails pets/PetNet.carriesLantern
+pace 1
+> forceload add 33570 27970 33630 28030
+sleep 3
+> time set 1000
+> pbot spawn plh 33600 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity plh UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:wolf 33603.5 -60 28003.5 {Tags:["lh"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"lh"}',PersistenceRequired:1b,ForgeData:{petmark:77},CitadelData:{HasPetBed:0b,PetBedX:33609,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+sleep 1
+> kill @e[name=lh]
+sleep 2
+> time add 24000
+sleep 8
+> execute unless entity @e[name=lh] run say lh none yet
+waitlog lh none yet 10
+> pbot hold plh domesticationinnovation:wayward_lantern
+waitlog pet line LANTERN_BACK for plh: lh 20
+sleep 25
+> execute if entity @e[name=lh,x=33600,y=-60,z=28000,distance=..6]
+waitlog Test passed, count: 1 10
+> pbot hold plh minecraft:stick
+> kill @e[name=lh]
+sleep 2
+> curios replace charm 0 plh with domesticationinnovation:wayward_lantern 1
+sleep 1
+> time add 24000
+waitlog pet line LANTERN_BACK for plh: lh 40
+
+## SQ-PET-28 | a poisonous potato frees a pet from its bed
+@group A
+@commands linked wolf fed a poisonous potato, killed, a day on
+@pass RELEASED; one potato gone; on death line DEATH (not DEATH_BED); it does not come back
+@fails pets/PetBonds.onFeed
+pace 1
+> forceload add 33970 27970 34030 28030
+sleep 3
+> time set 1000
+> pbot spawn pli 34000 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity pli UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> setblock 34005 -60 28000 domesticationinnovation:pet_bed_red
+> setblock 33997 -60 28000 domesticationinnovation:wayward_lantern
+> summon minecraft:wolf 34002.5 -60 28002.5 {Tags:["li"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"li"}',PersistenceRequired:1b,ForgeData:{petmark:77},Sitting:1b,CitadelData:{HasPetBed:1b,PetBedX:34005,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+sleep 1
+> pbot hold pli minecraft:poisonous_potato
+> pbot interact pli @e[name=li,limit=1]
+waitlog pet line RELEASED for pli: li 15
+> kill @e[name=li]
+waitlog pet line DEATH for pli: li 15
+> time add 24000
+sleep 12
+> execute unless entity @e[name=li] run say li gone
+waitlog li gone 10
+
+## SQ-PET-29 | a horse is revived by a Large Pet Bed, not a small one; as a zombie horse it keeps the bed
+@group A
+@commands tamed horse standing on a small bed, then on a placed Large Pet Bed until linked, killed, a day on; then a Rotten Apple; then a quarter of the bed replaced by air
+@pass no link on the small bed; HasPetBed 1 on the 2x2, linked to its part 0; after the quarter goes all four are air and one bed item lies there; DEATH_BED, BED_BACK; the zombie horse has the bed link and pet_deaths 1
+@fails pets/PetRevival (mounts), PetBonds.onConvert
+pace 1
+> forceload add 34370 27970 34430 28030
+sleep 3
+> time set 1000
+> pbot spawn plj 34400 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity plj UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 34402 -60 27999 34405 -58 28002 minecraft:glass
+> fill 34403 -60 28000 34404 -58 28001 minecraft:air
+> fill 34409 -60 27999 34412 -58 28002 minecraft:glass
+> fill 34410 -60 28000 34411 -58 28001 minecraft:air
+> fill 34410 -60 28000 34411 -60 28001 domesticationinnovation:pet_bed_red
+> cdevtest use 34404 -61 28000 as=plj held=creativecompat:large_pet_bed_red face=up
+> execute if block 34403 -60 28000 creativecompat:large_pet_bed_red[part=0] if block 34404 -60 28000 creativecompat:large_pet_bed_red[part=1] if block 34403 -60 28001 creativecompat:large_pet_bed_red[part=2] if block 34404 -60 28001 creativecompat:large_pet_bed_red[part=3] run say large bed stands
+waitlog large bed stands 10
+> summon minecraft:horse 34411.0 -59.5 28001.0 {Tame:1b,Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"lj"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 8
+> data get entity @e[name=lj,limit=1] Pos
+> data get entity @e[name=lj,limit=1] CitadelData
+> execute unless data entity @e[name=lj,limit=1] CitadelData.HasPetBed run say lj unlinked
+waitlog lj unlinked 10
+> tp @e[name=lj] 34404.0 -59.5 28001.0
+sleep 8
+> data get entity @e[name=lj,limit=1] CitadelData
+waitlog HasPetBed: 1b 10
+> kill @e[name=lj]
+waitlog pet line DEATH_BED for plj: lj 15
+> time add 24000
+waitlog pet line BED_BACK for plj: lj 15
+> execute if entity @e[name=lj]
+waitlog Test passed, count: 1 10
+> pbot hold plj domesticationinnovation:rotten_apple
+> pbot interact plj @e[name=lj,limit=1]
+sleep 2
+> data get entity @e[type=minecraft:zombie_horse,name=lj,limit=1]
+waitlog creativecompat:pet_deaths.?: 1 10
+expect HasPetBed: 1b
+sleep 4
+reject pet line LOST for plj
+> kill @e[name=lj]
+> kill @e[type=item,x=34404,y=-60,z=28001,distance=..8]
+> setblock 34404 -60 28001 minecraft:air
+sleep 2
+> execute if block 34403 -60 28000 air if block 34404 -60 28000 air if block 34403 -60 28001 air run say large bed gone
+waitlog large bed gone 10
+> execute if entity @e[type=item,x=34404,y=-60,z=28001,distance=..8,nbt={Item:{id:"creativecompat:large_pet_bed_red"}}]
+waitlog Test passed, count: 1 10
+
+## SQ-PET-30 | a death while the owner is offline is told at the next login; a logout loses no pet
+@group A
+@commands linked wolf, bot leaves, wolf killed, bot back; a following wolf in a boat during the logout
+@pass DEATH_BED shown after the join; no LOST line for the wolf in the boat
+@fails pets/PetLines (keepLine, onLogin), PetNet.lose
+pace 1
+> forceload add 34770 27970 34830 28030
+sleep 3
+> time set 1000
+> pbot spawn plk 34800 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity plk UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> setblock 34805 -60 28000 domesticationinnovation:pet_bed_red
+> summon minecraft:wolf 34802.5 -60 28002.5 {Tags:["lk"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"lk"}',PersistenceRequired:1b,ForgeData:{petmark:77},Sitting:1b,CitadelData:{HasPetBed:1b,PetBedX:34805,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+> summon minecraft:boat 34800.5 -60 28006.5 {Passengers:[{id:"minecraft:wolf",Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"lkb"}',PersistenceRequired:1b,DICommand:2}]}
+sleep 2
+> pbot remove plk
+sleep 2
+> kill @e[name=lk]
+sleep 2
+> forceload remove 34770 27970 34830 28030
+sleep 20
+> forceload add 34770 27970 34830 28030
+sleep 3
+> pbot spawn plk 34800 -60 28000 minecraft:overworld survival
+waitlog pet line DEATH_BED for plk: lk 20
+reject pet line LOST for plk
+
+## SQ-PET-31 | a following Cozy cat is covered by the net and keeps its identity
+@group A
+@commands cat without AI (it would teleport after its owner) left behind, lantern 600 blocks off
+@pass LOST, LANTERN_BACK; same pet_id before and after, Deaths unchanged, not inert
+@fails pets/CozyRevival (following, add)
+pace 1
+> forceload add 35170 27970 35230 28030
+sleep 3
+> time set 1000
+> pbot spawn pll 35200 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity pll UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 35202.5 -60 28002.5 {Tags:["ll"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ll"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 4
+> data get entity @e[name=ll,limit=1] CozyCatsFeatures
+> data get entity @e[name=ll,limit=1] CozyCatsFeatures.pet_id
+capture P data: "([0-9a-f-]+)"
+# Cozy's swap of a vanilla cat makes it sit
+> data merge entity @e[name=ll,limit=1] {NoAI:1b,Sitting:0b}
+> forceload add 35770 27970 35830 28030
+sleep 3
+> setblock 35800 -60 28000 domesticationinnovation:wayward_lantern
+> tp pll 35802.5 -60 28000.5
+> forceload remove 35170 27970 35230 28030
+sleep 20
+> data get entity @e[name=ll,limit=1] Pos
+> data get entity @e[name=ll,limit=1] CozyCatsFeatures
+waitlog pet line LOST for pll: ll 60
+waitlog pet line LANTERN_BACK for pll: ll 60
+> data get entity @e[name=ll,x=35800,y=-60,z=28000,distance=..40,limit=1] CozyCatsFeatures.pet_id
+waitlog {P} 10
+> data get entity @e[name=ll,x=35800,y=-60,z=28000,distance=..40,limit=1] Deaths
+waitlog data: 0 10
+reject is inert
+
+## SQ-PET-32 | the 51st waiting pet deletes the oldest
+@group A
+@commands 51 wolves without a bed killed one after another
+@pass one line "more than 50 pets were waiting"
+@fails pets/PetRecords.trim
+pace 1
+> forceload add 35970 27970 36030 28030
+sleep 3
+> time set 1000
+> pbot spawn plm 36000 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity plm UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+repeat 51
+> summon minecraft:wolf 36002.5 -60 28002.5 {Tags:["lm"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"lm"}',PersistenceRequired:1b,ForgeData:{petmark:77},NoAI:1b,CitadelData:{HasPetBed:0b,PetBedX:36009,PetBedY:-60,PetBedZ:28000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+> kill @e[name=lm]
+end
+waitlog more than 50 pets were waiting 20
+count more than 50 pets were waiting == 1
+

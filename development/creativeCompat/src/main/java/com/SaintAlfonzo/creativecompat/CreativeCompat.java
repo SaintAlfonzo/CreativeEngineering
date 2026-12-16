@@ -81,6 +81,7 @@ public class CreativeCompat {
 		// Walking on blocks, pass-through blocks, melting, item physics, Create: Gravity low gravity, TNT shrapnel and the
 		// Fleet-Footed field of view moved on to Creative Elements (creative-split #1).
 		com.SaintAlfonzo.creativecompat.loot.GlassShardsModifier.register(modEventBus);
+		com.SaintAlfonzo.creativecompat.cats.CatGiftCondition.register(modEventBus);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.storage.SneakPickup.class);
 		// squid and glow squid flee cachalot whales, the giant squid fights them (wave 1 ruling W17)
 		if (ModList.get().isLoaded("alexsmobs")) {
@@ -176,6 +177,9 @@ public class CreativeCompat {
 		if (ModList.get().isLoaded("quark")) {
 			MinecraftForge.EVENT_BUS.register(MonsterBoxVault.class);
 		}
+		// tamed cats nap about half their idle time ([cats] sleepShare)
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onJoin);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onSound);
 		// Pet cats (feature_writeup/cozy_cats.md 10): DI's Feather on a Stick hooks mobs for cats to attack ([cats]);
 		// Cozy: no ancient fish trades (with Creative Delight's fish merge), no gender line in the collar tooltip (the chat line and the DI / Cozy mode split
 		// are mixins).
@@ -183,6 +187,21 @@ public class CreativeCompat {
 			MinecraftForge.EVENT_BUS.register(CatFeather.class);
 			// pet beds bring pets back whole (feature_writeup/plan_pet_overhaul.md)
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetRevival.class);
+			com.SaintAlfonzo.creativecompat.pets.MountBedBlock.register(modEventBus);
+			// a hovered pet name in chat shows the pet and its stats
+			com.SaintAlfonzo.creativecompat.pets.PetCard.register();
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.pets.PetCard::onLogout);
+			if (FMLEnvironment.dist == Dist.CLIENT) {
+				modEventBus.addListener(com.SaintAlfonzo.creativecompat.client.PetCardView::onFactories);
+				MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.client.PetCardView::onLogout);
+			}
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetNet.class);
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetLines.class);
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetBonds.class);
+			if (ModList.get().isLoaded("cozys_improved_cats")) {
+				// the pet bed is the cat home, in place of Cozy's Cat Bed
+				MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.cats.CatHomes.class);
+			}
 		}
 		if (ModList.get().isLoaded("cozys_improved_cats")) {
 			// after Cozy's own listener (normal priority) has added its ancient fish trades. Only with Creative Delight,
@@ -214,6 +233,10 @@ public class CreativeCompat {
 		public static void onClientSetup(FMLClientSetupEvent event) {
 			if (ModList.get().isLoaded("trashslot")) {
 				TrashSlotCompat.register();
+			}
+			if (ModList.get().isLoaded("curios") && ModList.get().isLoaded("domesticationinnovation")) {
+				// a worn Wayward Lantern at the hip (plan_pet_overhaul.md PET-34)
+				event.enqueueWork(com.SaintAlfonzo.creativecompat.client.WornLanternRenderer::register);
 			}
 			if (ModList.get().isLoaded("polymorph")) {
 				CraftingMenuPolymorphClient.register();

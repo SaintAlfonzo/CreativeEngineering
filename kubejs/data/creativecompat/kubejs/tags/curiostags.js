@@ -26,6 +26,9 @@ ServerEvents.tags('item', e => {
 		i.engagement_ring, i.engagement_ring_rg, i.wedding_ring, i.wedding_ring_rg, i.matchmaker_ring,
 	])
 
+	// Charm: the Wayward Lantern works worn as it does placed (pets/PetNet, plan_pet_overhaul.md PET-19, PET-20).
+	t.add(e, i.t_curios_charm, i.wayward_lantern)
+
 	// Cosmetic armor slots and armor stands (compat/CosmeticFit; creative-compat-publish #55, gameplay/misc #14): items worn
 	// only for their look, no rings, charms, backpacks or the breathing reed. The Curios slot tag picks the armor place.
 	t.addMatching(e, i.t_cosmetic_curios, 'botania:cosmetic_*')

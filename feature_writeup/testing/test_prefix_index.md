@@ -207,6 +207,7 @@ same pass as the renames.
 | `CSD-` | [plan_cold_sweat.md](../plan_cold_sweat.md) section 3.9 |  |  | glass and soul fire rulings (not tests) |
 | `PFR-` | [plan_performance.md](../plan_performance.md) |  |  | performance plan rulings (not tests) |
 | `PET-` | [plan_pet_overhaul.md](../plan_pet_overhaul.md) |  |  | pet overhaul plan rulings (not tests) |
+| `PETS-` | [pets.md](../pets.md) | SQ-PET (29) |  | new 2026-12-15 |
 | `TF-` | [plan_test_families.md](../plan_test_families.md) |  |  | test family plan rulings (not tests) |
 | `STRS-` | [perf_stress.md](../perf_stress.md) | SQ-STRS |  | new 2026-12-06, performance stress (plan_performance.md) |
 | `RFT-` | [room_for_two.md](../room_for_two.md) | SQ-RFT |  | new 2026-12-06, Room for Two fork (plan_performance.md) |
@@ -487,6 +488,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `SQ-OM-` | 1 | [alcohol.md](../alcohol.md) |  |
 | `SQ-PCK-` | 5 | [food_families.md](../food_families.md) |  |
 | `SQ-PERFCFG-` | 4 | [perf_suite.md](../perf_suite.md) |  |
+| `SQ-PET-` | 29 | [pets.md](../pets.md) |  |
 | `SQ-PF16-` | 4 | [perf.md](../perf.md) |  |
 | `SQ-PG-` | 4 | [plan_portal_gun.md](../old_plans_need_execute/plan_portal_gun.md) |  |
 | `SQ-PJL-` | 5 | [recipes_cooking.md](../recipes_cooking.md) |  |

@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1215p5 (2026-12-15): client looks of the pet overhaul (pets.md): 2x2 beds, worn lantern, pet card.
+# Capture-driver client on the default flat capture world; hover positions are for a 1280x720 window at GUI scale 2.
+
+@@section 1
+@@title r1215p5 pet overhaul client looks ([pets.md](../../../../feature_writeup/pets.md))
+@@family client/screens/gear
+@@feature pets
+@@phase client
+@@date 2026-12-15
+@@jars creativecompat creativecommon
+@@sources feature_writeup/pets.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client
+
+## CQ-PET-01 | Large Pet Beds in four directions and a Hay Bed are whole, beside a small Pet Bed
+@group client
+@client true
+@commands beds placed by the player facing south, west, north and east; hay bed; a small bed for scale
+@pass each bed is one 2x2 bed without gaps or missing faces, its open front toward the player who placed it
+@fails tools/gen_mount_beds.py (models, CARRIER), pets/MountBedBlock
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode creative @s
+> fill 2000 -61 2000 2030 -61 2020 minecraft:smooth_stone
+> fill 2000 -60 2000 2030 -50 2020 minecraft:air
+> tp @s 2004.5 -60 2002.5 0 40
+> cdevtest use 2004 -61 2005 held=creativecompat:large_pet_bed_red face=up
+> tp @s 2012.5 -60 2006.5 90 40
+> cdevtest use 2010 -61 2006 held=creativecompat:large_pet_bed_light_blue face=up
+> tp @s 2016.5 -60 2009.5 180 40
+> cdevtest use 2016 -61 2006 held=creativecompat:large_pet_bed_lime face=up
+> tp @s 2018.5 -60 2005.5 -90 40
+> cdevtest use 2021 -61 2005 held=creativecompat:large_pet_bed_white face=up
+> tp @s 2005.5 -60 2009.5 0 40
+> cdevtest use 2005 -61 2012 held=creativecompat:hay_bed face=up
+> setblock 2010 -60 2012 domesticationinnovation:pet_bed_red[facing=north]
+> clear @s
+> tp @s 2013.5 -54 1998.5 0 40
+do [{"wait": 40}]
+shot overview
+> tp @s 2004.5 -57.5 2002.5 0 45
+do [{"wait": 20}]
+shot red
+> tp @s 2005.5 -57.5 2009.5 0 45
+do [{"wait": 20}]
+shot hay
+
+## CQ-PET-02 | A worn Wayward Lantern hangs at the right hip
+@group client
+@client true
+@commands lantern in a charm slot, third person back and front
+@pass the lantern hangs at the right hip, upright, not inside the body
+@fails client/WornLanternRenderer
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> curios clear @s
+> tp @s 2013.5 -60 2016.5 0 10
+> curios replace charm 0 @s with domesticationinnovation:wayward_lantern 1
+do [{"wait": 20}, {"press": "v", "shift": true}, {"wait": 10}]
+shot back
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot front
+do [{"press": "v", "shift": true}, {"wait": 5}]
+> curios clear @s
+
+## CQ-PET-03 | Hovering a pet's name in chat shows the pet and its stats
+@group client
+@client true
+@commands a tamed wolf and a tamed horse of the player, their names in chat, the mouse on the name
+@pass a tooltip with the name, the animal's picture inside the box and gray stat lines; the horse has speed and jump height
+@fails pets/PetCard, client/PetCardView, mixin/PetCardHoverMixin
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> tp @s 2013.5 -60 2016.5 0 10
+> kill @e[type=!player]
+> summon minecraft:wolf 2012.5 -60 2019.5 {Sitting:1b,CustomName:'{"text":"Cardwolf"}',PersistenceRequired:1b}
+> summon minecraft:horse 2015.5 -60 2019.5 {Tame:1b,CustomName:'{"text":"Cardhorse"}',PersistenceRequired:1b}
+> data modify entity @e[name=Cardwolf,limit=1] Owner set from entity @s UUID
+> data modify entity @e[name=Cardhorse,limit=1] Owner set from entity @s UUID
+> tellraw @s {"selector":"@e[name=Cardwolf]"}
+do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}, {"hover": {"anchor": "screen", "x": 12, "y": 315}}, {"wait": 40}]
+shot wolf
+do [{"screen": "close"}, {"wait": 5}]
+> tellraw @s {"selector":"@e[name=Cardhorse]"}
+do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}, {"hover": {"anchor": "screen", "x": 12, "y": 315}}, {"wait": 40}]
+shot horse
+do [{"screen": "close"}, {"wait": 5}]

@@ -1,0 +1,299 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1215p4 (2026-12-15): cat morning gifts (mob-and-block-tweaks #7, cat_gifts/audit.md) and cat sleep
+# (mobs/tweaks #10, PET-43). Needs tools/scratch_query/pet_probe.js in srv/kubejs/server_scripts. Group A superflat.
+
+@@section 1
+@@title r1215p4 cat morning gifts and cat sleep (plan_pet_overhaul.md part B)
+@@family server/entities/mobs
+@@feature cozy_cats
+@@date 2026-12-15
+@@jars creativecompat creativeflesh
+@@sources feature_writeup/plan_pet_overhaul.md feature_writeup/cat_gifts/audit.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats
+@@prep spawn-animals=true
+@@table
+
+## SQ-PET-40 | a cat in its pet bed remembers the bed's biome, nearby open water and depth
+@group A
+@commands three beds over 100 blocks apart: open with a 7x7 pool 12 blocks off, open with one lone water block, under a roof 14 up
+@pass gift_bed on all three cats with the biome; Water only on the first; Underground 1b only on the third
+@fails cats/CatGifts (inBed, nearestWater, open, underground), mixin/DiPetBedRemovedMixin
+pace 1
+> forceload add 33940 33940 34060 34060
+> forceload add 34140 33940 34260 34060
+> forceload add 34340 33940 34460 34060
+sleep 8
+> fill 34012 -61 33997 34018 -61 34003 minecraft:water
+> setblock 34212 -61 34000 minecraft:water
+> fill 34398 -60 33998 34402 -56 34002 minecraft:stone hollow
+> fill 34398 -46 33998 34402 -46 34002 minecraft:stone
+> fill 33999 -60 33999 34001 -59 34001 minecraft:glass
+> fill 34000 -60 34000 34000 -59 34000 minecraft:air
+> setblock 34000 -60 34000 domesticationinnovation:pet_bed_red
+> summon minecraft:cat 34000.5 -59.4 34000.5 {Tags:["gb1"],Owner:[I;11,12,13,14],CustomName:'{"text":"gb1"}',PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:34000,PetBedY:-60,PetBedZ:34000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+> fill 34199 -60 33999 34201 -59 34001 minecraft:glass
+> fill 34200 -60 34000 34200 -59 34000 minecraft:air
+> setblock 34200 -60 34000 domesticationinnovation:pet_bed_red
+> summon minecraft:cat 34200.5 -59.4 34000.5 {Tags:["gb2"],Owner:[I;11,12,13,14],CustomName:'{"text":"gb2"}',PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:34200,PetBedY:-60,PetBedZ:34000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+> fill 34399 -60 33999 34401 -57 34001 minecraft:glass
+> fill 34400 -60 34000 34400 -58 34000 minecraft:air
+> setblock 34400 -60 34000 domesticationinnovation:pet_bed_red
+> summon minecraft:cat 34400.5 -59.4 34000.5 {Tags:["gb3"],Owner:[I;11,12,13,14],CustomName:'{"text":"gb3"}',PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:34400,PetBedY:-60,PetBedZ:34000,PetBedDimension:"ResourceKey[minecraft:dimension / minecraft:overworld]"}}
+sleep 12
+> data get entity @e[name=gb1,limit=1] ForgeData."creativecompat:gift_bed"
+waitlog Water: "minecraft 10
+> data get entity @e[name=gb2,limit=1] ForgeData."creativecompat:gift_bed"
+waitlog Biome: "minecraft 10
+> data get entity @e[name=gb3,limit=1] ForgeData."creativecompat:gift_bed"
+waitlog Underground: 1b 10
+> execute unless data entity @e[name=gb2,limit=1] ForgeData."creativecompat:gift_bed".Water run say gb2 dry
+waitlog gb2 dry 10
+> execute if data entity @e[name=gb1,limit=1] ForgeData."creativecompat:gift_bed"{Underground:0b} run say gb1 above
+waitlog gb1 above 10
+
+## SQ-PET-41 | mushroom biome gifts: mushrooms, no fish without water
+@group A
+@commands 256 rolls of minecraft:gameplay/cat_morning_gift by one cat whose bed memory is written
+@pass morel and inky cap dropped; no cod, no tropical fish, no flesh slice, no biotic matter
+@fails tools/gen_cat_gifts.py, cats/CatGiftCondition, Creative Flesh BiomancyCatGiftMixin
+pace 1
+> forceload add 35980 35980 36020 36020
+sleep 4
+> summon minecraft:cat 36000.5 -60 36000.5 {Tags:["gr41"],Owner:[I;11,12,13,14],CustomName:'{"text":"gr41"}',PersistenceRequired:1b,Sitting:1b,ForgeData:{"creativecompat:gift_bed":{Bed:0L,Level:"minecraft:overworld",Biome:"minecraft:mushroom_fields",Underground:0b}}}
+sleep 3
+> data get entity @e[name=gr41,limit=1] ForgeData
+> summon minecraft:marker 36008 -60 36008 {Tags:["mk41"]}
+> execute at @e[tag=mk41] run summon minecraft:marker ~ ~ ~ {Tags:["mk41"]}
+> execute at @e[tag=mk41] run summon minecraft:marker ~ ~ ~ {Tags:["mk41"]}
+> execute at @e[tag=mk41] run summon minecraft:marker ~ ~ ~ {Tags:["mk41"]}
+> execute at @e[tag=mk41] run summon minecraft:marker ~ ~ ~ {Tags:["mk41"]}
+> execute at @e[tag=mk41] run summon minecraft:marker ~ ~ ~ {Tags:["mk41"]}
+> execute at @e[tag=mk41] run summon minecraft:marker ~ ~ ~ {Tags:["mk41"]}
+> execute at @e[tag=mk41] run summon minecraft:marker ~ ~ ~ {Tags:["mk41"]}
+> execute at @e[tag=mk41] run summon minecraft:marker ~ ~ ~ {Tags:["mk41"]}
+> execute as @e[name=gr41,limit=1] at @e[tag=mk41] run loot spawn 36008 -58 36008 loot minecraft:gameplay/cat_morning_gift
+sleep 1
+> execute if entity @e[type=item,x=36008,y=-60,z=36008,distance=..16,nbt={Item:{id:"fungidelight:morel_mushroom"}}] run say g41 if morel_mushroom
+waitlog g41 if morel_mushroom 10
+> execute if entity @e[type=item,x=36008,y=-60,z=36008,distance=..16,nbt={Item:{id:"fungidelight:inky_cap_mushroom"}}] run say g41 if inky_cap_mushroom
+waitlog g41 if inky_cap_mushroom 10
+> execute unless entity @e[type=item,x=36008,y=-60,z=36008,distance=..16,nbt={Item:{id:"minecraft:cod"}}] run say g41 unless cod
+waitlog g41 unless cod 10
+> execute unless entity @e[type=item,x=36008,y=-60,z=36008,distance=..16,nbt={Item:{id:"minecraft:tropical_fish"}}] run say g41 unless tropical_fish
+waitlog g41 unless tropical_fish 10
+> execute unless entity @e[type=item,x=36008,y=-60,z=36008,distance=..16,nbt={Item:{id:"biomancy:organic_matter"}}] run say g41 unless organic_matter
+waitlog g41 unless organic_matter 10
+> execute unless entity @e[type=item,x=36008,y=-60,z=36008,distance=..16,nbt={Item:{id:"flesh_that_hates:flesh"}}] run say g41 unless flesh
+waitlog g41 unless flesh 10
+> kill @e[type=item,x=36008,y=-60,z=36008,distance=..24]
+> kill @e[tag=mk41]
+
+## SQ-PET-42 | warm ocean water gives tropical fish, no mushroom signatures
+@group A
+@commands 256 rolls of minecraft:gameplay/cat_morning_gift by one cat whose bed memory is written
+@pass tropical fish dropped; no morel
+@fails tools/gen_cat_gifts.py, cats/CatGiftCondition, Creative Flesh BiomancyCatGiftMixin
+pace 1
+> forceload add 36180 35980 36220 36020
+sleep 4
+> summon minecraft:cat 36200.5 -60 36000.5 {Tags:["gr42"],Owner:[I;11,12,13,14],CustomName:'{"text":"gr42"}',PersistenceRequired:1b,Sitting:1b,ForgeData:{"creativecompat:gift_bed":{Bed:0L,Level:"minecraft:overworld",Biome:"minecraft:plains",Water:"minecraft:warm_ocean",Underground:0b}}}
+sleep 3
+> data get entity @e[name=gr42,limit=1] ForgeData
+> summon minecraft:marker 36208 -60 36008 {Tags:["mk42"]}
+> execute at @e[tag=mk42] run summon minecraft:marker ~ ~ ~ {Tags:["mk42"]}
+> execute at @e[tag=mk42] run summon minecraft:marker ~ ~ ~ {Tags:["mk42"]}
+> execute at @e[tag=mk42] run summon minecraft:marker ~ ~ ~ {Tags:["mk42"]}
+> execute at @e[tag=mk42] run summon minecraft:marker ~ ~ ~ {Tags:["mk42"]}
+> execute at @e[tag=mk42] run summon minecraft:marker ~ ~ ~ {Tags:["mk42"]}
+> execute at @e[tag=mk42] run summon minecraft:marker ~ ~ ~ {Tags:["mk42"]}
+> execute at @e[tag=mk42] run summon minecraft:marker ~ ~ ~ {Tags:["mk42"]}
+> execute at @e[tag=mk42] run summon minecraft:marker ~ ~ ~ {Tags:["mk42"]}
+> execute as @e[name=gr42,limit=1] at @e[tag=mk42] run loot spawn 36208 -58 36008 loot minecraft:gameplay/cat_morning_gift
+sleep 1
+> execute if entity @e[type=item,x=36208,y=-60,z=36008,distance=..16,nbt={Item:{id:"minecraft:tropical_fish"}}] run say g42 if tropical_fish
+waitlog g42 if tropical_fish 10
+> execute unless entity @e[type=item,x=36208,y=-60,z=36008,distance=..16,nbt={Item:{id:"fungidelight:morel_mushroom"}}] run say g42 unless morel_mushroom
+waitlog g42 unless morel_mushroom 10
+> execute unless entity @e[type=item,x=36208,y=-60,z=36008,distance=..16,nbt={Item:{id:"biomancy:organic_matter"}}] run say g42 unless organic_matter
+waitlog g42 unless organic_matter 10
+> execute unless entity @e[type=item,x=36208,y=-60,z=36008,distance=..16,nbt={Item:{id:"flesh_that_hates:flesh"}}] run say g42 unless flesh
+waitlog g42 unless flesh 10
+> kill @e[type=item,x=36208,y=-60,z=36008,distance=..24]
+> kill @e[tag=mk42]
+
+## SQ-PET-43 | an underground bed gives a Cave Centipede Leg
+@group A
+@commands 256 rolls of minecraft:gameplay/cat_morning_gift by one cat whose bed memory is written
+@pass centipede leg dropped
+@fails tools/gen_cat_gifts.py, cats/CatGiftCondition, Creative Flesh BiomancyCatGiftMixin
+pace 1
+> forceload add 36380 35980 36420 36020
+sleep 4
+> summon minecraft:cat 36400.5 -60 36000.5 {Tags:["gr43"],Owner:[I;11,12,13,14],CustomName:'{"text":"gr43"}',PersistenceRequired:1b,Sitting:1b,ForgeData:{"creativecompat:gift_bed":{Bed:0L,Level:"minecraft:overworld",Biome:"minecraft:plains",Underground:1b}}}
+sleep 3
+> data get entity @e[name=gr43,limit=1] ForgeData
+> summon minecraft:marker 36408 -60 36008 {Tags:["mk43"]}
+> execute at @e[tag=mk43] run summon minecraft:marker ~ ~ ~ {Tags:["mk43"]}
+> execute at @e[tag=mk43] run summon minecraft:marker ~ ~ ~ {Tags:["mk43"]}
+> execute at @e[tag=mk43] run summon minecraft:marker ~ ~ ~ {Tags:["mk43"]}
+> execute at @e[tag=mk43] run summon minecraft:marker ~ ~ ~ {Tags:["mk43"]}
+> execute at @e[tag=mk43] run summon minecraft:marker ~ ~ ~ {Tags:["mk43"]}
+> execute at @e[tag=mk43] run summon minecraft:marker ~ ~ ~ {Tags:["mk43"]}
+> execute at @e[tag=mk43] run summon minecraft:marker ~ ~ ~ {Tags:["mk43"]}
+> execute at @e[tag=mk43] run summon minecraft:marker ~ ~ ~ {Tags:["mk43"]}
+> execute as @e[name=gr43,limit=1] at @e[tag=mk43] run loot spawn 36408 -58 36008 loot minecraft:gameplay/cat_morning_gift
+sleep 1
+> execute if entity @e[type=item,x=36408,y=-60,z=36008,distance=..16,nbt={Item:{id:"alexsmobs:centipede_leg"}}] run say g43 if centipede_leg
+waitlog g43 if centipede_leg 10
+> execute unless entity @e[type=item,x=36408,y=-60,z=36008,distance=..16,nbt={Item:{id:"biomancy:organic_matter"}}] run say g43 unless organic_matter
+waitlog g43 unless organic_matter 10
+> execute unless entity @e[type=item,x=36408,y=-60,z=36008,distance=..16,nbt={Item:{id:"flesh_that_hates:flesh"}}] run say g43 unless flesh
+waitlog g43 unless flesh 10
+> kill @e[type=item,x=36408,y=-60,z=36008,distance=..24]
+> kill @e[tag=mk43]
+
+## SQ-PET-44 | idle tamed cats sleep about half the time; wild cats do not
+@group A
+@commands 8 sitting cats, 8 standing cats beside their owner, 8 cats of an absent owner, 4 wild cats; the pose counted every 30 s from 4 to 12 minutes
+@pass mean of the 16 counts 3 to 5 of 8 in each tamed group; wild always 0
+@fails cats/CatSleepGoal
+pace 0.2
+> forceload add 37980 37980 38020 38020
+sleep 4
+> pbot spawn psl 38000 -60 38000 minecraft:overworld survival
+sleep 3
+> data get entity psl UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 37996 -60 38002 37998 -58 38004 minecraft:glass
+> fill 37997 -60 38003 37997 -59 38003 minecraft:air
+> summon minecraft:cat 37997.5 -60 38003.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slstand"}',PersistenceRequired:1b}
+> fill 37998 -60 38002 38000 -58 38004 minecraft:glass
+> fill 37999 -60 38003 37999 -59 38003 minecraft:air
+> summon minecraft:cat 37999.5 -60 38003.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slstand"}',PersistenceRequired:1b}
+> fill 38000 -60 38002 38002 -58 38004 minecraft:glass
+> fill 38001 -60 38003 38001 -59 38003 minecraft:air
+> summon minecraft:cat 38001.5 -60 38003.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slstand"}',PersistenceRequired:1b}
+> fill 38002 -60 38002 38004 -58 38004 minecraft:glass
+> fill 38003 -60 38003 38003 -59 38003 minecraft:air
+> summon minecraft:cat 38003.5 -60 38003.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slstand"}',PersistenceRequired:1b}
+> fill 37996 -60 38004 37998 -58 38006 minecraft:glass
+> fill 37997 -60 38005 37997 -59 38005 minecraft:air
+> summon minecraft:cat 37997.5 -60 38005.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slstand"}',PersistenceRequired:1b}
+> fill 37998 -60 38004 38000 -58 38006 minecraft:glass
+> fill 37999 -60 38005 37999 -59 38005 minecraft:air
+> summon minecraft:cat 37999.5 -60 38005.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slstand"}',PersistenceRequired:1b}
+> fill 38000 -60 38004 38002 -58 38006 minecraft:glass
+> fill 38001 -60 38005 38001 -59 38005 minecraft:air
+> summon minecraft:cat 38001.5 -60 38005.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slstand"}',PersistenceRequired:1b}
+> fill 38002 -60 38004 38004 -58 38006 minecraft:glass
+> fill 38003 -60 38005 38003 -59 38005 minecraft:air
+> summon minecraft:cat 38003.5 -60 38005.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slstand"}',PersistenceRequired:1b}
+> fill 37985 -60 37989 37987 -58 37991 minecraft:glass
+> fill 37986 -60 37990 37986 -59 37990 minecraft:air
+> summon minecraft:cat 37986.5 -60 37990.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slsit"}',PersistenceRequired:1b,Sitting:1b}
+> fill 37988 -60 37989 37990 -58 37991 minecraft:glass
+> fill 37989 -60 37990 37989 -59 37990 minecraft:air
+> summon minecraft:cat 37989.5 -60 37990.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slsit"}',PersistenceRequired:1b,Sitting:1b}
+> fill 37991 -60 37989 37993 -58 37991 minecraft:glass
+> fill 37992 -60 37990 37992 -59 37990 minecraft:air
+> summon minecraft:cat 37992.5 -60 37990.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slsit"}',PersistenceRequired:1b,Sitting:1b}
+> fill 37994 -60 37989 37996 -58 37991 minecraft:glass
+> fill 37995 -60 37990 37995 -59 37990 minecraft:air
+> summon minecraft:cat 37995.5 -60 37990.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slsit"}',PersistenceRequired:1b,Sitting:1b}
+> fill 37997 -60 37989 37999 -58 37991 minecraft:glass
+> fill 37998 -60 37990 37998 -59 37990 minecraft:air
+> summon minecraft:cat 37998.5 -60 37990.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slsit"}',PersistenceRequired:1b,Sitting:1b}
+> fill 38000 -60 37989 38002 -58 37991 minecraft:glass
+> fill 38001 -60 37990 38001 -59 37990 minecraft:air
+> summon minecraft:cat 38001.5 -60 37990.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slsit"}',PersistenceRequired:1b,Sitting:1b}
+> fill 38003 -60 37989 38005 -58 37991 minecraft:glass
+> fill 38004 -60 37990 38004 -59 37990 minecraft:air
+> summon minecraft:cat 38004.5 -60 37990.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slsit"}',PersistenceRequired:1b,Sitting:1b}
+> fill 38006 -60 37989 38008 -58 37991 minecraft:glass
+> fill 38007 -60 37990 38007 -59 37990 minecraft:air
+> summon minecraft:cat 38007.5 -60 37990.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"slsit"}',PersistenceRequired:1b,Sitting:1b}
+> fill 37985 -60 38011 37987 -58 38013 minecraft:glass
+> fill 37986 -60 38012 37986 -59 38012 minecraft:air
+> summon minecraft:cat 37986.5 -60 38012.5 {Owner:[I;11,12,13,14],CustomName:'{"text":"slaway"}',PersistenceRequired:1b}
+> fill 37988 -60 38011 37990 -58 38013 minecraft:glass
+> fill 37989 -60 38012 37989 -59 38012 minecraft:air
+> summon minecraft:cat 37989.5 -60 38012.5 {Owner:[I;11,12,13,14],CustomName:'{"text":"slaway"}',PersistenceRequired:1b}
+> fill 37991 -60 38011 37993 -58 38013 minecraft:glass
+> fill 37992 -60 38012 37992 -59 38012 minecraft:air
+> summon minecraft:cat 37992.5 -60 38012.5 {Owner:[I;11,12,13,14],CustomName:'{"text":"slaway"}',PersistenceRequired:1b}
+> fill 37994 -60 38011 37996 -58 38013 minecraft:glass
+> fill 37995 -60 38012 37995 -59 38012 minecraft:air
+> summon minecraft:cat 37995.5 -60 38012.5 {Owner:[I;11,12,13,14],CustomName:'{"text":"slaway"}',PersistenceRequired:1b}
+> fill 37997 -60 38011 37999 -58 38013 minecraft:glass
+> fill 37998 -60 38012 37998 -59 38012 minecraft:air
+> summon minecraft:cat 37998.5 -60 38012.5 {Owner:[I;11,12,13,14],CustomName:'{"text":"slaway"}',PersistenceRequired:1b}
+> fill 38000 -60 38011 38002 -58 38013 minecraft:glass
+> fill 38001 -60 38012 38001 -59 38012 minecraft:air
+> summon minecraft:cat 38001.5 -60 38012.5 {Owner:[I;11,12,13,14],CustomName:'{"text":"slaway"}',PersistenceRequired:1b}
+> fill 38003 -60 38011 38005 -58 38013 minecraft:glass
+> fill 38004 -60 38012 38004 -59 38012 minecraft:air
+> summon minecraft:cat 38004.5 -60 38012.5 {Owner:[I;11,12,13,14],CustomName:'{"text":"slaway"}',PersistenceRequired:1b}
+> fill 38006 -60 38011 38008 -58 38013 minecraft:glass
+> fill 38007 -60 38012 38007 -59 38012 minecraft:air
+> summon minecraft:cat 38007.5 -60 38012.5 {Owner:[I;11,12,13,14],CustomName:'{"text":"slaway"}',PersistenceRequired:1b}
+> fill 37985 -60 38015 37987 -58 38017 minecraft:glass
+> fill 37986 -60 38016 37986 -59 38016 minecraft:air
+> summon minecraft:cat 37986.5 -60 38016.5 {CustomName:'{"text":"slwild"}',PersistenceRequired:1b}
+> fill 37988 -60 38015 37990 -58 38017 minecraft:glass
+> fill 37989 -60 38016 37989 -59 38016 minecraft:air
+> summon minecraft:cat 37989.5 -60 38016.5 {CustomName:'{"text":"slwild"}',PersistenceRequired:1b}
+> fill 37991 -60 38015 37993 -58 38017 minecraft:glass
+> fill 37992 -60 38016 37992 -59 38016 minecraft:air
+> summon minecraft:cat 37992.5 -60 38016.5 {CustomName:'{"text":"slwild"}',PersistenceRequired:1b}
+> fill 37994 -60 38015 37996 -58 38017 minecraft:glass
+> fill 37995 -60 38016 37995 -59 38016 minecraft:air
+> summon minecraft:cat 37995.5 -60 38016.5 {CustomName:'{"text":"slwild"}',PersistenceRequired:1b}
+sleep 5
+# Cozy's swap of a vanilla cat makes it sit
+> execute as @e[name=slstand] run data merge entity @s {Sitting:0b}
+> execute as @e[name=slaway] run data merge entity @s {Sitting:0b}
+sleep 232
+repeat 16
+> petprobe lying slsit
+> petprobe lying slstand
+> petprobe lying slaway
+> petprobe lying slwild
+sleep 30
+end
+look the petprobe lines: mean lying per group, half of each tamed group, wild always 0
+
+## SQ-PET-45 | a cat with a home naps in its bed for minutes, not 15 seconds
+@group A
+@commands SQ-PET-07's link, then mode WANDER with the nap clock at its end
+@pass lying on the bed 40 s and 100 s after the nap began
+@fails mixin/CozyHomeNapMixin
+pace 1
+> forceload add 39980 27980 40020 28020
+sleep 4
+> pbot spawn petn 40003 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity petn UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> kill @e[name=nap1]
+> fill 39999 -60 27999 40001 -59 28001 minecraft:glass
+> fill 40000 -60 28000 40000 -59 28000 minecraft:air
+> setblock 40000 -60 28000 domesticationinnovation:pet_bed_red
+> summon minecraft:cat 40000.5 -59 28000.5 {Sitting:1b,Tags:["nap1"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"nap1"}',PersistenceRequired:1b}
+sleep 10
+> cdevtest use 40000 -60 28000 as=petn held=cozys-improved-cats:training_string face=up
+sleep 2
+> pbot hold petn cozys-improved-cats:training_string
+> data merge entity @e[name=nap1,limit=1] {Sitting:0b}
+> pbot interact petn @e[name=nap1,limit=1]
+sleep 2
+> data get entity @e[name=nap1,limit=1] CozyCatsFeatures
+waitlog home_id 10
+> data merge entity @e[name=nap1,limit=1] {CozyCatsFeatures:{mode:"WANDER",home_routine:{active_ticks:5998,nap_ticks:0}}}
+sleep 40
+> data get entity @e[name=nap1,limit=1] CozyCatsFeatures
+> petprobe lying nap1
+waitlog petprobe nap1 lying 1 of 1 10
+sleep 60
+> data get entity @e[name=nap1,limit=1] CozyCatsFeatures
+> petprobe lying nap1
+waitlog petprobe nap1 lying 1 of 1 10

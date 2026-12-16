@@ -1,0 +1,139 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1215p2 (2026-12-15): pet overhaul step 1, second half (plan_pet_overhaul.md PET-51): the pet bed is the cat
+# home, the Cat Bed item is merged away, hunger reset, bed in another dimension. Group A superflat.
+
+@@section 1
+@@title r1215p2 pet bed as cat home, Cat Bed removed (plan_pet_overhaul.md step 1)
+@@family server/entities/mobs
+@@feature cozy_cats
+@@date 2026-12-15
+@@jars creativecompat
+@@sources feature_writeup/plan_pet_overhaul.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets
+@@prep spawn-animals=true
+@@table
+
+## SQ-PET-07 | a pet bed is a cat's home: Training String links it, Stay walks the cat back, a broken bed ends it
+@group A
+@commands string on the bed, then on the cat; Stay written to the cat; cat moved 4 blocks off; bed replaced by air
+@pass home_id on the cat after the link; mode STAY; the cat is back on the bed; after the bed is gone no home_id and mode FOLLOW
+@fails cats/CatHomes, CozyPetBedHomeMixin, CozyTrainingStringBedMixin, CozyPetBedPathMixin, DiPetBedRemovedMixin
+pace 1
+> forceload add 28236 27996 28244 28004
+sleep 4
+> pbot spawn petg 28243 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity petg UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> kill @e[type=cozys-improved-cats:improved_cat,x=28240,y=-59,z=28000,distance=..20]
+> fill 28239 -60 27999 28241 -59 28001 minecraft:glass
+> fill 28240 -60 28000 28240 -59 28000 minecraft:air
+> setblock 28240 -60 28000 domesticationinnovation:pet_bed_red
+> summon minecraft:cat 28240.5 -59 28000.5 {Sitting:1b,Tags:["pt7"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"pt7"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 25
+> fill 28239 -60 27999 28241 -59 28001 minecraft:air replace minecraft:glass
+> cdevtest use 28240 -60 28000 as=petg held=cozys-improved-cats:training_string face=up
+sleep 2
+> pbot hold petg cozys-improved-cats:training_string
+> data merge entity @e[type=cozys-improved-cats:improved_cat,x=28240,y=-59,z=28000,distance=..6,limit=1] {Sitting:0b}
+> pbot interact petg @e[type=cozys-improved-cats:improved_cat,x=28240,y=-59,z=28000,distance=..6,limit=1]
+sleep 2
+> data get entity @e[type=cozys-improved-cats:improved_cat,x=28240,y=-59,z=28000,distance=..6,limit=1] CozyCatsFeatures
+waitlog home_id 10
+# /cozycats mode checks the console at parse time, so the mode is written
+> data merge entity @e[type=cozys-improved-cats:improved_cat,x=28240,y=-59,z=28000,distance=..6,limit=1] {CozyCatsFeatures:{mode:"STAY"}}
+sleep 2
+> data get entity @e[type=cozys-improved-cats:improved_cat,x=28240,y=-59,z=28000,distance=..6,limit=1] CozyCatsFeatures
+waitlog mode: "STAY" 10
+> tp @e[type=cozys-improved-cats:improved_cat,x=28240,y=-59,z=28000,distance=..6,limit=1] 28237.5 -60 28003.5
+sleep 20
+> execute positioned 28240.5 -59.5 28000.5 if entity @e[type=cozys-improved-cats:improved_cat,distance=..1.3] run say pt7 home
+waitlog pt7 home 10
+> setblock 28240 -60 28000 minecraft:air
+sleep 3
+> data get entity @e[type=cozys-improved-cats:improved_cat,x=28240,y=-59,z=28000,distance=..8,limit=1] CozyCatsFeatures
+waitlog mode: "FOLLOW" 10
+> execute unless data entity @e[type=cozys-improved-cats:improved_cat,x=28240,y=-59,z=28000,distance=..8,limit=1] CozyCatsFeatures.home_id run say pt7 homeless
+waitlog pt7 homeless 10
+
+## SQ-PET-08 | a hungry cat comes back with full hunger; its old home is linked again
+@group A
+@commands cat on a bed, hunger set to 5, kill, one day on
+@pass hunger 100 after the revival, starvation 0
+@fails pets/CozyRevival (withCare)
+pace 1
+> forceload add 28276 27996 28284 28004
+sleep 4
+> pbot spawn peth 28283 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity peth UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 28279 -60 27999 28281 -59 28001 minecraft:glass
+> fill 28280 -60 28000 28280 -59 28000 minecraft:air
+> setblock 28280 -60 28000 domesticationinnovation:pet_bed_red
+> summon minecraft:cat 28280.5 -59 28000.5 {Sitting:1b,Tags:["pt8"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"pt8"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 25
+> data merge entity @e[type=cozys-improved-cats:improved_cat,x=28280,y=-59,z=28000,distance=..6,limit=1] {CozyCatsFeatures:{hunger:5.0d}}
+sleep 1
+> data get entity @e[type=cozys-improved-cats:improved_cat,x=28280,y=-59,z=28000,distance=..6,limit=1] CozyCatsFeatures.hunger
+waitlog : [45]\.\d+d 10
+> kill @e[type=cozys-improved-cats:improved_cat,x=28280,y=-59,z=28000,distance=..6,limit=1]
+sleep 4
+> time add 24000
+sleep 5
+> data get entity @e[type=cozys-improved-cats:improved_cat,x=28280,y=-59,z=28000,distance=..6,limit=1] CozyCatsFeatures.hunger
+waitlog : (100|99)\.\d+d 15
+
+## SQ-PET-09 | the Cat Bed item becomes a white pet bed and has no recipe
+@group A
+@commands give a cat_bed to a bot, read its inventory; list recipes making either bed
+@pass pet_bed_white in the inventory, no cat_bed; no recipe makes cat_bed; the white pet bed keeps only its own recipes
+@fails startup_scripts/removed/item_merges.js, server_scripts/other/item_merges.js
+pace 1
+> forceload add 28316 27996 28324 28004
+> pbot spawn peti 28320 -60 28000 minecraft:overworld survival
+sleep 3
+> give peti cozys-improved-cats:cat_bed 2
+sleep 4
+> pbot inv peti get
+waitlog pet_bed_white 10
+> cdevtest makes cozys-improved-cats:cat_bed
+sleep 2
+> cdevtest makes domesticationinnovation:pet_bed_white
+sleep 2
+look no recipe line for cat_bed; pet_bed_white only from domesticationinnovation
+
+## SQ-PET-10 | the owner in another dimension: the pet waits, then returns when the owner is back
+@group A
+@commands wolf on a bed, kill, owner to the Nether, one day on, read; owner back, read
+@pass absent while the owner is away, back once after
+@fails pets/PetRevival.ownerReady
+pace 1
+> forceload add 28356 27996 28364 28004
+sleep 4
+> pbot spawn petj 28363 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity petj UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 28359 -60 27999 28361 -59 28001 minecraft:glass
+> fill 28360 -60 28000 28360 -59 28000 minecraft:air
+> setblock 28360 -60 28000 domesticationinnovation:pet_bed_red
+> summon minecraft:wolf 28360.5 -59 28000.5 {Sitting:1b,Tags:["pt10"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"pt10"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 25
+> data get entity @e[type=minecraft:wolf,x=28360,y=-59,z=28000,distance=..6,limit=1]
+waitlog HasPetBed: 1b 20
+> kill @e[type=minecraft:wolf,x=28360,y=-59,z=28000,distance=..6,limit=1]
+sleep 4
+> execute in minecraft:the_nether run forceload add 0 0
+> execute in minecraft:the_nether run fill -2 100 -2 2 104 2 minecraft:glass hollow
+> execute in minecraft:the_nether run tp petj 0.5 101 0.5
+sleep 3
+> time add 24000
+sleep 8
+> execute unless entity @e[type=minecraft:wolf,x=28360,y=-59,z=28000,distance=..6,limit=1] run say pt10 waits
+waitlog pt10 waits 10
+> execute in minecraft:overworld run tp petj 28363 -60 28000
+sleep 6
+> execute if entity @e[type=minecraft:wolf,x=28360,y=-59,z=28000,distance=..6]
+waitlog Test passed, count: 1 10
+

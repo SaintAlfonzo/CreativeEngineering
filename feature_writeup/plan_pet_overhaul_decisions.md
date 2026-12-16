@@ -9,5 +9,7 @@ D1 to D5 and D7 were answered 2026-12-15 (PET-47 to PET-54).
 
 ### Part B: cats
 
-- **D6** (`mobs/tweaks #16`): the Cat's Grace effect icon. Rec: when the effect is built, the agent shows candidate icons
-  (clickable image links) and the owner picks; no icon is drawn by an agent. Answer:
+- **D6** (`mobs/tweaks #16`): the Cat's Grace effect icon. Existing art only, none drawn by an agent:
+  [candidates](todo/cat_whisker/cats_grace_icon_candidates.png). A the whisker item, B Fleet-Footed (Alex's Mobs),
+  C Feather Feet (Botania), D Agility (Neapolitan), E cat ears (Botania), F Cat Treat (Cozy), I Speed, J Jump Boost,
+  K Slow Falling. Rec: A, since B, C, I and J would look like the effect they belong to. Answer:

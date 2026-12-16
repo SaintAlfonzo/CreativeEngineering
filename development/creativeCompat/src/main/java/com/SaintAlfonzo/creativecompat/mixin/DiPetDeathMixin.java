@@ -22,6 +22,6 @@ public abstract class DiPetDeathMixin {
 			remap = false), remap = false)
 	private BlockPos creativecompat$fileWholePet(LivingEntity pet) {
 		BlockPos bed = TameableUtils.getPetBedPos(pet);
-		return bed != null && PetRevival.recordDeath(pet, bed) ? null : bed;
+		return PetRevival.recordDeath(pet) ? null : bed;
 	}
 }

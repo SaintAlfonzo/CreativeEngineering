@@ -35,6 +35,9 @@ ServerEvents.recipes(e => {
 	// Quark's is Froststone and gets IW's craft with stone for dirt. Its bricks, slabs, stairs and walls keep Quark's.
 	R.shapeless(Item.of(i.froststone, 2), [i.packed_ice, i.packed_ice, i.stone, i.stone], e, 'froststone')
 
+	// Cozy's Cat Bed (plan_pet_overhaul.md PET-51): its 32 color recipes would all make the white pet bed
+	;['colored_cat_bed', 'recolor_cat_bed'].forEach(type => R.remove({ type: 'cozys-improved-cats:' + type }, e))
+
 	// Hoglin hide (Cold Sweat's -> Nether's Delight's, plan_cold_sweat.md 2.14). Both ways to leather stay (CS-46):
 	// Cold Sweat's 1 hide -> 2 leather craft (its ingredient swapped to Nether's Delight's hide by the
 	// merge) beside Nether's Delight's knife cut (1 hide -> 4 leather).

@@ -4,6 +4,7 @@ package com.SaintAlfonzo.creativecompat.pets;
 import java.util.UUID;
 import net.cozy.cozysimprovedcats.entity.custom.ImprovedCatEntity;
 import net.cozy.cozysimprovedcats.entity.state.CatHomeService;
+import net.cozy.cozysimprovedcats.entity.state.CatMode;
 import net.cozy.cozysimprovedcats.entity.state.CatWorldState;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
@@ -23,12 +24,20 @@ final class CozyRevival {
 		return entity instanceof ImprovedCatEntity;
 	}
 
-	static Outcome add(Entity entity, ServerLevel level) {
+	static boolean following(Entity entity) {
+		ImprovedCatEntity cat = (ImprovedCatEntity) entity;
+		return cat.hasReadableData() && cat.featureState().mode() == CatMode.FOLLOW;
+	}
+
+	/** @param died false for a lost cat, which only moves */
+	static Outcome add(Entity entity, ServerLevel level, boolean died) {
 		ImprovedCatEntity cat = (ImprovedCatEntity) entity;
 		if (!cat.hasReadableData()) return Outcome.REFUSED;
-		// the data was saved as the death began, before Cozy counted it
-		cat.incrementDeathCount();
-		cat.restoreFeatureState(cat.featureState().withCare(100.0, 0.0, 0, 0));
+		if (died) {
+			// the data was saved as the death began, before Cozy counted it
+			cat.incrementDeathCount();
+			cat.restoreFeatureState(cat.featureState().withCare(100.0, 0.0, 0, 0));
+		}
 		CatWorldState ledger = CatWorldState.get(level);
 		UUID id = cat.featureState().petId();
 		CatWorldState.Pet known = ledger.pet(id).orElse(null);

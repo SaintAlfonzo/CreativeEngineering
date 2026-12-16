@@ -126,6 +126,7 @@ prefix, its owner doc and the renamed ones are in
 | Energy basic mode | [energy_basic.md](energy_basic.md) | none |
 | Energy advanced mode | [energy_advanced.md](energy_advanced.md) | `(tests in power_grid.md PWG-)` |
 | Cozy's Improved Cats and Domestication Innovation overlap and integration report | [cozy_cats.md](cozy_cats.md) | `CIC-` |
+| Pets: beds that revive, Wayward Lantern safety net, cat sleep and morning gifts, mount beds, pet card | [pets.md](pets.md) | `PETS-` |
 | Extra Delight overlap and integration report | [extra_delight.md](extra_delight.md) | `EXD-` |
 | Fungi Delight backport | [fungi_delight.md](fungi_delight.md) | `FGD-` |
 | Storage audit | [storage_audit.md](storage_audit.md) | none |
@@ -261,7 +262,7 @@ Status is in each doc's header and in the TODO rows, not here.
 | Flesh recipes | [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md) | [visceral_heap.md](visceral_heap.md) |
 | Dated fixes | [plan_dated_fixes.md](plan_dated_fixes.md) | rows named in the plan |
 | Food and farming | [plan_food_farming.md](plan_food_farming.md) | [creative_delight.md](creative_delight.md) |
-| Cold Sweat, temperature and snow | [plan_cold_sweat.md](plan_cold_sweat.md) | [cold_sweat.md](cold_sweat.md), [snow_real_magic.md](snow_real_magic.md) |
+| Creative Atmosphere (temperature, Cold Sweat, snow, seasons, weather, physics) | [plan_creative_atmosphere.md](plan_creative_atmosphere.md) | [cold_sweat.md](cold_sweat.md), [snow_real_magic.md](snow_real_magic.md) |
 | Raspberry Pie | [plan_raspberry_pie.md](plan_raspberry_pie.md) | [raspberry_pie.md](raspberry_pie.md) |
 | Creative Flesh | [plan_flesh_2.md](plan_flesh_2.md) | [flesh_that_hates.md](flesh_that_hates.md) |
 | Visceral Heap | [plan_visceral_heap.md](old_plans_need_execute/plan_visceral_heap.md) | [visceral_heap.md](visceral_heap.md) |

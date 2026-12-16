@@ -661,6 +661,12 @@
 			"groups": ["food"],
 			"outputs": ["development/creativeFlesh/src/main/resources/cfoverlay/flesh_that_hates/data/flesh_that_hates/loot_tables/entities"],
 			"apply": "a Creative Flesh rebuild, install and restart (Flesh That Hates mob loot from feature_writeup/flesh_that_hates/flesh_loot.csv, creative_flesh.md 9)"
+		}, {
+			"id": "cat_gifts",
+			"script": "tools/gen_cat_gifts.py",
+			"groups": ["loot"],
+			"outputs": ["kubejs/data/minecraft/loot_tables/gameplay/cat_morning_gift.json", "kubejs/data/creativecompat/loot_tables/gameplay", "kubejs/data/creativecompat/tags/worldgen/biome/cat_gift"],
+			"apply": "/reload (cat morning gifts by biome, cat_gifts/audit.md)"
 		}
 	]
 }

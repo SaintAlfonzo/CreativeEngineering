@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativecompat.mixin;
 
-import com.github.alexthe668.domesticationinnovation.server.entity.TameableUtils;
+import com.SaintAlfonzo.creativecompat.pets.PetRevival;
 import java.util.UUID;
 import net.cozy.cozysimprovedcats.entity.custom.ImprovedCatEntity;
 import net.cozy.cozysimprovedcats.entity.state.CatRevivalTickets;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
  * Pet beds revive cats, so a death gives no Cat Collar (PET-1). Collars already in a world, and ones Cozy had queued,
- * still work (PET-4), which is why {@code reviveEnabled} stays on. A cat without a pet bed dies for good (PET-11) and
+ * still work (PET-4), which is why {@code reviveEnabled} stays on. A cat that never slept in a pet bed dies for good (PET-11) and
  * its items drop; Cozy would have kept them for the collar.
  */
 @Mixin(value = CatRevivalTickets.class, remap = false)
@@ -33,6 +33,6 @@ public abstract class CozyNoNewCollarMixin {
 			target = "Lnet/cozy/cozysimprovedcats/entity/custom/ImprovedCatEntity;m_8061_(Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/ItemStack;)V",
 			remap = false), remap = false)
 	private static void creativecompat$dropWithoutBed(ImprovedCatEntity cat, EquipmentSlot slot, ItemStack empty) {
-		if (TameableUtils.getPetBedPos(cat) != null) cat.setItemSlot(slot, empty);
+		if (PetRevival.keepsItems(cat)) cat.setItemSlot(slot, empty);
 	}
 }

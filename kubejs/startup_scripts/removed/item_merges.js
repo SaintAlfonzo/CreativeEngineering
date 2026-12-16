@@ -24,6 +24,9 @@ global.addItemMerges('pack', [
 	// Frostbitten Backport's 26.4 icicle -> Immersive Weathering's (FB-5, temperature #31): one icicle item places
 	// either type (Creative Compat IwIciclePlaceMixin); the 26.4 icicle block stays and drops the survivor
 	[i.fb_icicle, i.icicle],
+	// Cozy's Cat Bed -> Domestication Innovation's pet bed, which is the cat home too (plan_pet_overhaul.md PET-51;
+	// Creative Compat cats/CatHomes). Cat Beds already placed stay homes until broken
+	[i.cat_bed, i.pet_bed_white],
 ])
 
 console.log(`[itemMerges] ${global.itemMergeGroups.pack.length} pack merges registered`)

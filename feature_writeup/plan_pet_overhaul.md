@@ -134,17 +134,21 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | C4 | Do cats chase DI's Feather on a Stick at all (whisker rule, mobs/tweaks #16) | not this plan; noted here as it shares DI code | settled 2026-12-15 (code read): yes, Creative Compat makes cats chase it (`cats/`, cozy_cats.md section 10) |
 | C5 | DI saved data has no dimension or entity data per request: data model for the pool (id, type, owner, dimension, last position, full entity NBT, state dead/lost/waiting, time) and its migration | PET-9, PET-10, PET-21, PET-28 | design at the start of step 2 |
 
-## Order (part A)
+## Order
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 Bed revival with full data, collar off | `mod-integration #129` | agent | partly: Cozy Cat Bed removal open | r1215p: 6 of 6 PASS | none |
-| 2 Lantern fallback and persistence | `mod-integration #130` | agent | no | not run | step 1 |
-| 3 Hotbar lines and chat | `mod-integration #131` | agent | no | not run | none |
-| 3b Worn lantern | `mod-integration #134` | agent | no | not run | none |
-| 3c Potato release | `mod-integration #137` | agent | no | not run | step 1 |
-| 4 Pet hover card, share | `mod-integration #132`, `mod-integration #133` | agent | no | not run | low priority |
-| 5 Mount beds | `mod-integration #138` | agent | no | not run | low priority |
+| 1 Bed revival with full data, collar off | `mod-integration #129` | agent | yes | SQ-PET-01 to -10 PASS | none |
+| 2 Lantern fallback and persistence | `mod-integration #130` | agent | yes | SQ-PET-20 to -28, -31, -32 PASS | none |
+| 3 Hotbar lines and chat | `mod-integration #131` | agent | yes | SQ-PET-30 PASS; lines read in the log of every row | look in game (PETS-03) |
+| 3b Worn lantern | `mod-integration #134` | agent | yes | SQ-PET-27 PASS (return); look: CQ-PET-02 | look in game (PETS-02) |
+| 3c Potato release | `mod-integration #137` | agent | yes | PASS with the rows of step 2 | none |
+| 4 Pet hover card | `mod-integration #132` | agent | yes | look: CQ-PET-03 | look in game (PETS-04) |
+| 4b Share a pet | `mod-integration #133` | agent | no | not run | not in this run (PET-53) |
+| 5 Mount beds | `mod-integration #138` | agent | yes | SQ-PET-29; look: CQ-PET-01 | look in game (PETS-05) |
+| 6 Morning gifts | `mob-and-block-tweaks #7` | agent | yes | SQ-PET-40 to -43 PASS | a real night (PETS-08) |
+| 7 Cat sleep | `mobs/tweaks #10` | agent | yes | SQ-PET-44, -45 | look in game (PETS-07) |
+| 8 Whiskers and Cat's Grace | `mobs/tweaks #16` | agent | no | not run | D6, the effect icon |
 
 ## Respawn safety cases the tests must cover
 
@@ -173,3 +177,9 @@ used while the same cat is in the DI queue.
   twice, -02 cat (data compared by hand: pet id, class, variant, genetics, affinity and bed link kept, deaths 0 to 1),
   -03 restart while waiting, -04 owner offline, -05 blocked bed, -06 cat without a bed: all PASS. Not covered: hunger reset
   (the cat was already full), old Cat Collars, broken bed, unloaded bed chunk, other dimension, killed server, mounts.
+- 2026-12-15: steps 1 to 5 and the cat content (gifts, sleep) built; writeup [pets.md](pets.md). Scratch runs r1215p2 to
+  r1215p5, batches `tools/scratch_query/batches/r1215p/`. Row faults fixed on the way: pets that walked out of a kill
+  range, a horse without AI (never counted as inside a bed), cats that Cozy's swap made sit and stripped of their tags.
+- 2026-12-15: found in the runs and fixed: DI links horses to small beds itself, now only the 2x2 beds take them
+  (PET-36); cats of an absent owner never napped, since vanilla's sit goal holds them.
+- 2026-12-15: the gift tables live in `kubejs/data`, not in the Compat jar, since they name many other mods' items.

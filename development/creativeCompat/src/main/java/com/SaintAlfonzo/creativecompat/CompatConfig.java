@@ -281,9 +281,15 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.BooleanValue hookPlayers;
 		public final ForgeConfigSpec.IntValue buffSeconds;
 		public final ForgeConfigSpec.IntValue buffLevel;
+		public final ForgeConfigSpec.DoubleValue sleepShare;
 
 		private Cats(ForgeConfigSpec.Builder b) {
 			b.comment("Pet cats and the Feather on a Stick (server side).").push("cats");
+
+			sleepShare = b.comment(
+					"Share of its idle time a tamed cat spends asleep, day or night (0: cats do not nap on their own).",
+					"Cozy's Improved Cats cats with a home nap in their bed for this share."
+			).defineInRange("sleepShare", 0.5, 0.0, 0.95);
 
 			featherHooksMobs = b.comment(
 					"true: a cast Feather on a Stick sticks to a mob it hits, like a fishing hook (reeling in lets go, no",

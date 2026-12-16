@@ -88,9 +88,16 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// pet beds revive whole pets (pets.PetRevival)
 			Map.entry("DiPetDeathMixin", DOMESTICATION),
 			Map.entry("DiPetBedRevivalMixin", DOMESTICATION),
+			Map.entry("DiPetBedRemovedMixin", DOMESTICATION),
+			// the Wayward Lantern's net (pets.PetNet)
+			Map.entry("DiLanternMixin", DOMESTICATION),
+			Map.entry("PetCardHoverMixin", DOMESTICATION),
+			Map.entry("DiNoLanternRequestMixin", DOMESTICATION),
 			Map.entry("FishingHookFeatherPullMixin", DOMESTICATION),
 			// Cozy's Improved Cats (cats.CozyCats)
 			Map.entry("CozyMessageGenderMixin", COZY),
+			Map.entry("CozyWitchlingGiftMixin", COZY),
+			Map.entry("CozyHomeNapMixin", COZY),
 			// vanilla cat -> Cozy cat swap deferred out of the entity load (server-stability #8, SF-D13)
 			Map.entry("CozyCatReplaceDeferMixin", COZY),
 			// Alex's Mobs giant squid never flees cachalot whales (it fights them, mobs/SquidsAndWhales)
@@ -251,6 +258,10 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CatCozyCommandMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// No new Cat Collars: DI's pet beds revive cats
 			Map.entry("CozyNoNewCollarMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			// DI's pet bed is the cat home (cats.CatHomes)
+			Map.entry("CozyPetBedHomeMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			Map.entry("CozyTrainingStringBedMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			Map.entry("CozyPetBedPathMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// Cozy's home goal calls cats.CatFeather, which uses DI's FeatherEntity (publish_readiness.md PR-CP-07)
 			Map.entry("CozyHomeGoalFeatherMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// WTHIT's item-tooltip mod name is dropped only when Mod Name Tooltip adds it (one line, ui/tooltips)

@@ -138,5 +138,17 @@ R.shaped(i.twig_nest, ['T T', 'TTT'], { T: [i.twig, i.any_stick] }, e, 'twig_nes
 // Emu, duck and goose nests and the duck/goose egg crates: recipes ship in Incubation Additions
 // (development/incubationAdditions, packs/<mod id>/data), loaded only with their bird's mod
 
+// ============================================================
+// 2x2 pet beds for mounts (Creative Compat pets/MountBedBlock, PET-52)
+// ============================================================
+
+if (Platform.isLoaded('domesticationinnovation')) {
+	['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple', 'blue',
+		'brown', 'green', 'red', 'black'].forEach(color => {
+		R.shaped(i['large_pet_bed_' + color], ['BB', 'BB'], { B: i['pet_bed_' + color] }, e, 'large_pet_bed_' + color)
+	})
+	R.shaped(i.hay_bed, ['HHH', 'PPP'], { H: i.hay_bale, P: i.planks }, e, 'hay_bed')
+}
+
 console.log('misc mods finished')
 })

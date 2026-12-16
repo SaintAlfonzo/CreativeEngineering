@@ -2432,6 +2432,7 @@ i.t_curios_feet = '#curios:feet';                     // pack slot: Creative Equ
 i.t_curios_back = '#curios:back';
 i.t_cosmetic_curios = '#creativecompat:cosmetic_curios';  // fit cosmetic armor slots and armor stands (Creative Compat compat/CosmeticFit)
 i.t_curios_belt = '#curios:belt';
+i.t_curios_charm = '#curios:charm';
 i.t_curios_quiver = '#curios:quiver';                 // pack slot: Creative Equipment compat/PackSlots (IMC; opens while a belt is worn)
 i.t_trimmable_armor = '#creativecommon:trimmable_armor';  // Armor Trims allowlist, Creative Common compat/ArmorTrimsItemCache (gear/tuning #14)
 i.frosting = 'creativedelight:frosting';          // CD creativedelight/baking_ingredients.js
@@ -12643,6 +12644,24 @@ i.pet_bed_purple                 = 'domesticationinnovation:pet_bed_purple';
 i.pet_bed_red                    = 'domesticationinnovation:pet_bed_red';
 i.pet_bed_white                  = 'domesticationinnovation:pet_bed_white';
 i.pet_bed_yellow                 = 'domesticationinnovation:pet_bed_yellow';
+// 2x2 pet beds for mounts (Creative Compat pets/MountBedBlock)
+i.large_pet_bed_black            = 'creativecompat:large_pet_bed_black';
+i.large_pet_bed_blue             = 'creativecompat:large_pet_bed_blue';
+i.large_pet_bed_brown            = 'creativecompat:large_pet_bed_brown';
+i.large_pet_bed_cyan             = 'creativecompat:large_pet_bed_cyan';
+i.large_pet_bed_gray             = 'creativecompat:large_pet_bed_gray';
+i.large_pet_bed_green            = 'creativecompat:large_pet_bed_green';
+i.large_pet_bed_light_blue       = 'creativecompat:large_pet_bed_light_blue';
+i.large_pet_bed_light_gray       = 'creativecompat:large_pet_bed_light_gray';
+i.large_pet_bed_lime             = 'creativecompat:large_pet_bed_lime';
+i.large_pet_bed_magenta          = 'creativecompat:large_pet_bed_magenta';
+i.large_pet_bed_orange           = 'creativecompat:large_pet_bed_orange';
+i.large_pet_bed_pink             = 'creativecompat:large_pet_bed_pink';
+i.large_pet_bed_purple           = 'creativecompat:large_pet_bed_purple';
+i.large_pet_bed_red              = 'creativecompat:large_pet_bed_red';
+i.large_pet_bed_white            = 'creativecompat:large_pet_bed_white';
+i.large_pet_bed_yellow           = 'creativecompat:large_pet_bed_yellow';
+i.hay_bed                        = 'creativecompat:hay_bed';
 
 // ===== cloudstorage  -  17 new  (21 items, 4 already mapped) =====
 i.angry_cloud_in_a_bottle = 'cloudstorage:angry_cloud_in_a_bottle';

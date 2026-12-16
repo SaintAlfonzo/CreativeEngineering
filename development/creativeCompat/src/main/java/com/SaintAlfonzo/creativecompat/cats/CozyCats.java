@@ -1,8 +1,10 @@
 package com.SaintAlfonzo.creativecompat.cats;
 
 import com.github.alexthe666.citadel.server.entity.IComandableMob;
+import net.cozy.cozysimprovedcats.classes.CatClasses;
 import net.cozy.cozysimprovedcats.entity.custom.ImprovedCatEntity;
 import net.cozy.cozysimprovedcats.entity.state.CatMode;
+import net.cozy.cozysimprovedcats.goals.CatHomeGoal;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.entity.Entity;
@@ -40,6 +42,15 @@ public final class CozyCats {
 
 	public static boolean isCozy(Entity entity) {
 		return entity instanceof ImprovedCatEntity;
+	}
+
+	/** Cozy's home goal runs the cat (Wander, Guard or Stay with a home), naps included. */
+	static boolean atHome(Entity entity) {
+		return entity instanceof ImprovedCatEntity cat && CatHomeGoal.controlled(cat);
+	}
+
+	public static boolean isWitch(Entity entity) {
+		return entity instanceof ImprovedCatEntity cat && CatClasses.WITCHLING_ID.equals(cat.getCatClassId());
 	}
 
 	/** Cozy's Stay mode (a home is required for it; without one Cozy falls back to Follow). */
