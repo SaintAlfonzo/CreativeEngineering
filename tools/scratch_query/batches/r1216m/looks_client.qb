@@ -64,7 +64,7 @@ do {"screen": "close"}
 ## CQ-NP-14 | failed Nether portal: souls and purple dust in the portal's shape, then a burst that turns them white
 @group client
 @client true
-@commands a 4 x 5 obsidian frame lit by hand; shots at 5, 12 and 20 ticks
+@commands a 4 x 5 obsidian frame, the fire placed by command (the same event as flint and steel); shots at 5, 12 and 20 ticks
 @pass purple dust and souls fill the inner area first; a burst with white dust after half a second; the frame turns to crying obsidian
 @fails dimension/PortalFailureEffects
 do {"macro": "clean_shot"}
@@ -75,11 +75,9 @@ sleep 3
 > fill 6092 119 -8 6108 119 12 minecraft:smooth_stone
 > fill 6098 120 0 6101 124 0 minecraft:obsidian
 > fill 6099 121 0 6100 123 0 minecraft:air
-> item replace entity @s weapon.mainhand with minecraft:flint_and_steel
-do {"slot": 0}
-do {"look": {"from": "6100 121.62 1.35", "at": "6099 120 0"}}
+do {"look": {"from": "6100 121.62 6.5", "yaw": 180, "pitch": 0}}
 do {"wait": 10}
-do [{"press": "key.use"}, {"wait": 2}, {"look": {"from": "6100 121.62 6.5", "yaw": 180, "pitch": 0}}, {"wait": 2}]
+> setblock 6099 121 0 minecraft:fire
 shot portal_a hide=hud,hand
 do {"wait": 5}
 shot portal_b hide=hud,hand

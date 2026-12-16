@@ -275,7 +275,7 @@ look as @pass
 ## CQ-ATM-06 | a desert: dunes, and sand blowing only in a thunderstorm
 @group client
 @client true
-@commands the world of SQ-ATM-40 (seed 8675309, desert at 1888 1696) from above in clear weather, in rain and in thunder
+@commands the world of SQ-ATM-40 (seed 8675309, dunes at -840 -1400) from above in clear weather, in rain and in thunder
 @pass low wide dunes with layered slopes and bare hollows; no blowing sand in rain, much in thunder and higher than a person
 @fails SandDuneFeature, PrettyRainSandMixin
 do {"macro": "clean_shot"}
@@ -283,12 +283,13 @@ do {"macro": "clean_shot"}
 > season set MID_SUMMER
 > weather clear
 > gamemode spectator
-> tp @s 1888 150 1696 0 30
-sleep 20
-> execute positioned 1888 0 1696 positioned over motion_blocking run tp @s ~ ~14 ~-12 0 30
-sleep 10
+> tp @s -840 90 -1368 180 28
+sleep 25
 shot dunes_above hide=hud,hand
-> execute positioned 1888 0 1696 positioned over motion_blocking run tp @s ~ ~2 ~ 0 5
+> tp @s -800 88 -1440 60 25
+sleep 8
+shot dunes_above_b hide=hud,hand
+> tp @s -848 75.5 -1378 180 5
 sleep 4
 shot dunes_ground hide=hud,hand
 > weather rain
@@ -338,6 +339,7 @@ waitlog nearest minecraft:snowy_plains is at 300
 capture GP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > time set midnight
 > execute positioned {GP1} 160 {GP3} run forceload add ~-16 ~-16 ~31 ~31
+> execute positioned {GP1} 190 {GP3} run tp @s ~7.5 ~2 ~9 180 5
 sleep 8
 > execute positioned {GP1} 190 {GP3} run fill ~ ~-1 ~ ~20 ~11 ~20 minecraft:air
 > execute positioned {GP1} 190 {GP3} run fill ~ ~-1 ~ ~20 ~-1 ~20 minecraft:smooth_stone

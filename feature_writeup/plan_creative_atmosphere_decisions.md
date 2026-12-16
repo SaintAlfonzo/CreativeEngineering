@@ -37,6 +37,22 @@ A heater adds its distance from comfortable (campfire 32, furnace 25, Hearth 37)
 - c) Other numbers (all in `[temperature.rooms]`).
 - Answer:
 
+**CA-Q7. Fall damage in the End** (`misc-gameplay #14`, ruling CA-12: 5 more safe blocks, half damage). Create: Gravity
+already shrinks the counted fall in the End by 7.5% every tick. The ruled numbers come on top of that, so a fall there now
+hurts by 1 at most (SQ-ATM-28). Worked out from the code (health lost, 20 is a full bar):
+
+| Fall (blocks) | Before the plan | a) now | b) ruled numbers alone | Overworld |
+|---|---|---|---|---|
+| 14 | 3 | 0 | 3 | 11 |
+| 30 | 5 | 0 | 11 | 27 |
+| 50 | 6 | 1 | 21 | 47 |
+| 120 | 7 | 1 | 56 | 117 |
+
+- a) Keep it: the End hardly hurts. **built**
+- b) Take out Create: Gravity's shrinking, so only the ruled numbers count; long falls then hurt more than before the plan.
+- c) Keep the shrinking and drop the 5 safe blocks, so a fall costs half of "before the plan".
+- Answer:
+
 ## Pinned by the owner (2026-12-16, "pin for later")
 
 The rows are Pinned and nothing is built for them. Pictures: [temperature.png](renders/opening_1216/temperature.png).

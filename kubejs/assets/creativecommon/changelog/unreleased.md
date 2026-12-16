@@ -115,7 +115,7 @@
   - Magma warms by distance; floors over magma are hot, warm or comfortable with 0, 1 or 2 blocks between. Snow does not lie on them.
   - A filled waterskin gives 4 drinks or cauldron levels, or turns 4 lava blocks into obsidian or cobblestone, in the Nether too.
   - Glass frosts over in the cold and thaws again; Honeycomb prevents it. Frost patches grow on stone in frozen biomes.
-  - Falls into deep snow sink from 7 blocks [2]. Falls on soft blocks, dust, sponge and leaf piles hurt less; in The End falls hurt half as much.
+  - Falls into deep snow sink from 7 blocks [2]. Falls on soft blocks, dust, sponge and leaf piles hurt less; falls in The End barely hurt.
   - Undead wear clothing 8 times less often, do not burn in frozen biomes or snowfall, and cold skeletons aim worse.
   - Temperature icons share one hover text; creative mode shows them only with a Thermometer. The villager screen shows the villager's temperature.
   - Very light items drift down. Sixteen dusts lie in layers; the ninth makes the block.

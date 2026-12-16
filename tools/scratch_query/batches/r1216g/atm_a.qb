@@ -32,7 +32,9 @@ pace 0.5
 > weather clear
 > fill 60000 58 30000 60031 62 30015 minecraft:stone
 > fill 60000 63 30000 60031 70 30015 minecraft:air
-> fill 60001 62 30002 60007 62 30002 minecraft:air
+> fill 60001 62 30002 60006 62 30002 minecraft:air
+> fill 60004 63 30001 60007 64 30003 minecraft:glass
+> fill 60004 63 30002 60006 63 30002 minecraft:air
 > setblock 60001 62 30002 minecraft:water
 > setblock 60012 62 30002 minecraft:water
 > fill 60018 60 30002 60018 62 30002 minecraft:water
@@ -46,6 +48,7 @@ sleep 4
 > tag wt3 add ce_temp_on
 sleep 4
 > cdevtest state 60006 62 30002
+> data get entity wt1 Pos
 > say WET ankle
 > data get entity wt1 ForgeData."creativeatmosphere:wetness"
 > say WET block
@@ -259,7 +262,7 @@ look f0 >= 75, f1 60 to 74, f2 40 to 59, f3 as cold as open winter ground; grass
 ## SQ-ATM-14 | Hearth runs by itself and stops on any redstone signal
 @group A
 @commands a closed stone room in winter with a fueled Hearth and no signal, 1500 ticks; then a redstone block beside it, 1500 ticks more
-@pass the bot inside has Warmed after the first wait and not after the second; LOOK: the Hearth's fuel keeps its level in the second half
+@pass the room around the bot is warm after the first wait and cold after the second (a Hearth heats its room and gives no Warmed there since temperature #153); LOOK: the Hearth's fuel keeps its level in the second half
 @fails ColdSweatRedstoneOffMixin, config/coldsweat/world.toml automatic keys
 @absent cold_sweat:hearth_bottom cold_sweat:hearth_top
 pace 0.5
@@ -280,14 +283,16 @@ sleep 4
 waitlog verb=tickwarp end=done 200
 > say HEARTH running
 > cdevtest player hh1
+> data get entity hh1 ForgeData."creativeatmosphere:world_temperature"
 > cdevtest be 60262 63 30006
 > setblock 60262 63 30007 minecraft:redstone_block
 > cdevtest tickwarp 1500
 waitlog verb=tickwarp end=done 200
 > say HEARTH stopped
 > cdevtest player hh1
+> data get entity hh1 ForgeData."creativeatmosphere:world_temperature"
 > cdevtest be 60262 63 30006
-look effects hold creativeatmosphere:warmed under HEARTH running and not under HEARTH stopped; HotFuel falls in the first half only
+look world_temperature 60 or more under HEARTH running and 20 or more lower under HEARTH stopped; HotFuel falls in the first half only
 > season set MID_SPRING
 > time set noon
 > pbot remove hh1
@@ -400,20 +405,23 @@ look four shaped recipes; name their ids
 
 ## SQ-ATM-23 | Deep snow: a fall of 4 blocks stops on the stand height, one of 10 goes deeper
 @group A
-@commands two snow piles 6 blocks deep; a husk falls 4 blocks onto one and another 10 blocks onto the other
-@pass the first stands near the stand height (3 blocks under the top at most), the second lower than the first or at the 3 block floor; no damage in either
+@commands two snow piles 4 blocks deep; a husk falls 4 blocks onto one and another 10 blocks onto the other
+@pass the first stops on the stand height (half the pile, 2 blocks), the second goes 1 block deeper (3 blocks under the top); no damage in either
 @fails SnowPileMotion.FALL_IN, SnowFallDamageMixin
 pace 0.5
 > difficulty normal
+> season set MID_SPRING
+> time set noon
+> weather clear
 > forceload add 60448 30000 60479 30031
 > fill 60448 56 30000 60479 62 30015 minecraft:stone
 > fill 60448 63 30000 60479 90 30015 minecraft:air
-> fill 60450 63 30004 60454 68 30008 minecraft:snow_block
-> fill 60460 63 30004 60464 68 30008 minecraft:snow_block
-> fill 60450 63 30004 60454 68 30008 minecraft:snow[layers=8]
-> fill 60460 63 30004 60464 68 30008 minecraft:snow[layers=8]
-> summon minecraft:husk 60452.5 73 30006.5 {Tags:["sna"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
-> summon minecraft:husk 60462.5 79 30006.5 {Tags:["snb"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
+> fill 60450 63 30004 60454 66 30008 minecraft:snow_block
+> fill 60460 63 30004 60464 66 30008 minecraft:snow_block
+> fill 60450 63 30004 60454 66 30008 minecraft:snow[layers=8]
+> fill 60460 63 30004 60464 66 30008 minecraft:snow[layers=8]
+> summon minecraft:husk 60452.5 71 30006.5 {Tags:["sna"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
+> summon minecraft:husk 60462.5 77 30006.5 {Tags:["snb"],PersistenceRequired:1b,Health:20f,IsBaby:0b}
 # BF-FIX r1216g 2026-12-16: the fall counts down to the stand height, 2 blocks inside the pile, so 7 blocks of fall are 5
 # over its top: 4 for the first husk. Both climb back to the stand height within seconds, so their way down is sampled
 pace 0.1
@@ -453,7 +461,7 @@ sleep 4
 > say SNOWFALL ten
 > data get entity @e[tag=snb,limit=1] Pos
 > data get entity @e[tag=snb,limit=1] Health
-look both Health 19 or more; the lowest y of the first (sna) is about 67, of the second (snb) 66
+look both Health 19 or more; the lowest y of the first (sna) is about 65, of the second (snb) 64
 > kill @e[tag=sna]
 > kill @e[tag=snb]
 
@@ -582,6 +590,9 @@ look winter: frosty_glass, frosty_glass_pane, minecraft:glass; spring: red_stain
 @fails SoftLanding, [surface.falls]
 pace 0.5
 > difficulty normal
+> season set MID_SPRING
+> time set noon
+> weather clear
 > forceload add 60704 30000 60735 30031
 > fill 60704 58 30000 60735 62 30015 minecraft:stone
 > fill 60704 63 30000 60735 90 30015 minecraft:air
@@ -612,13 +623,19 @@ look stone 10, moss 15, sand 13 to 14, mud 12 to 13, leaf pile 15 or more
 @fails SoftLanding.end, [surface.falls] endSafeBlocks / endFactor
 pace 0.5
 > difficulty normal
+> season set MID_SPRING
+> time set noon
+> weather clear
 > execute in minecraft:the_end run forceload add 4000 4000 4015 4015
 sleep 8
 > execute in minecraft:the_end run fill 4000 99 4000 4015 100 4015 minecraft:end_stone
 > execute in minecraft:the_end run fill 4000 101 4000 4015 120 4015 minecraft:air
 > execute in minecraft:the_end run summon minecraft:husk 4004.5 108 4004.5 {Tags:["ea"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
 > execute in minecraft:the_end run summon minecraft:husk 4010.5 115 4004.5 {Tags:["eb"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
-sleep 10
+sleep 2
+> data get entity @e[tag=ea,limit=1] Health
+> data get entity @e[tag=eb,limit=1] Health
+sleep 2
 > say ENDFALL seven
 > data get entity @e[tag=ea,limit=1] Health
 > data get entity @e[tag=ea,limit=1] OnGround
