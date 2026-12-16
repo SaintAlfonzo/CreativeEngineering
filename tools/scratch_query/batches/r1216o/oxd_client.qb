@@ -96,12 +96,15 @@ do {"macro": "clean_shot_end"}
 do [{"screen": "close"}, {"wait": 3}]
 > gamemode creative @s
 > clear @s
+> forceload add 0 0 15 15
+> tp @s 9 102 12
+sleep 5
 > fill 6 99 6 12 104 14 minecraft:air
 > fill 6 99 6 12 99 14 minecraft:smooth_stone
 > setblock 8 100 8 create:fluid_pipe[creativeoxidation_stage=weathered,creativeoxidation_waxed=true]
 > setblock 10 100 8 create:copper_casing[creativeoxidation_stage=exposed]
 do {"look": {"from": "8.5 101.6 10.5", "at": "8 100 8"}}
-do {"wait": 15}
+do {"wait": 60}
 do {"target": true, "expect": "create:fluid_pipe"}
 shot wthit_icon
 do {"press": "key.pickItem"}
@@ -110,7 +113,8 @@ do {"wait": 10}
 expect create:fluid_pipe.*CreativeOxidationStage: ?"weathered"
 expect create:fluid_pipe.*CreativeOxidationWaxed: ?1b
 do {"look": {"from": "10.5 101.6 10.5", "at": "10 100 8"}}
-do {"wait": 10}
+do {"wait": 40}
+do {"target": true, "expect": "create:copper_casing"}
 do {"press": "key.pickItem"}
 do {"wait": 10}
 > data get entity @s SelectedItem

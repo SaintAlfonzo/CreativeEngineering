@@ -51,7 +51,7 @@ waitlog nearest minecraft:deep_ocean is at 300
 capture OC is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > gamemode spectator @s
 > tp @s {OC1} 180 {OC3} 0 20
-sleep 150
+sleep 480
 shot south hide=hud,hand,crosshair
 > tp @s {OC1} 180 {OC3} 180 20
 sleep 10
