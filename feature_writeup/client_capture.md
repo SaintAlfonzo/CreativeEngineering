@@ -207,7 +207,8 @@ px), `max_edge` (default 1024 px).
 
 All rects are in GUI coordinates and converted with the frame's GUI scale, so a different window size doesn't break
 specs. `hide` takes `chat`, `hand`, `crosshair`, `hud`, `toasts`, `debug`. Toasts and chat are cleared before every
-capture whatever `hide` says (a recipe-unlock toast landing on a JEI page is the most common way to spoil a shot).
+capture whatever `hide` says (a recipe-unlock toast landing on a JEI page is the most common way to spoil a shot); `keep_chat` in `hide` spares the
+chat, for shots of chat lines and their tooltips.
 
 `frames: [n, interval]` takes n shots `interval` ticks apart (`FX-43_f1.png`...). Use it where JEI cycles tag
 ingredients or a block animates.

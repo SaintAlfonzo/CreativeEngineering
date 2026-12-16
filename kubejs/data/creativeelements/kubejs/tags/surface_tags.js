@@ -298,7 +298,7 @@ ServerEvents.tags('block', e => {
 		'quark:thatch*', 'quark:bonded_*', 'quark:*_sack', item.glow_shroom_block, item.glow_shroom_stem,
 		item.feather_block, item.flax_block, item.fodder, item.sack,
 		// beds (not full blocks, so no visual sink)
-		item.t_beds, 'handcrafted:*_fancy_bed', 'everycomp:hc/*_fancy_bed', 'domesticationinnovation:pet_bed_*',
+		item.t_beds, 'handcrafted:*_fancy_bed', 'everycomp:hc/*_fancy_bed', 'domesticationinnovation:pet_bed_*', 'creativecompat:large_pet_bed_*', item.hay_bed,
 		// fabric, fur, padding, rubber, petals, thatch, wax, cardboard
 		'/^create_dd:([a-z_]+_)?(velvet_block|padded_[a-z_]+|rubber_block)$/', item.belt_block,
 		'/^dustrial_decor:(mini_)?padded_(?!door$)[a-z_]+$/', '/^dustrial_decor:(smooth_cardboard[a-z_]*|folded_cardboard|cardboard_box|cardboard_trapdoor)$/',

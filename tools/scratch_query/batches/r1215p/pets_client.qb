@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Scratch run r1215p5 (2026-12-15): client looks of the pet overhaul (pets.md): 2x2 beds, worn lantern, pet card.
-# Capture-driver client on the default flat capture world; hover positions are for a 1280x720 window at GUI scale 2.
+# Capture-driver client on the default flat capture world; hover positions are for a 1920x1080 screen at GUI scale 2.
 
 @@section 1
 @@title r1215p5 pet overhaul client looks ([pets.md](../../../../feature_writeup/pets.md))
@@ -21,35 +21,40 @@
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 > gamemode creative @s
+> tp @s 2013.5 -60 2010.5
+do [{"wait": 60}]
 > fill 2000 -61 2000 2030 -61 2020 minecraft:smooth_stone
 > fill 2000 -60 2000 2030 -50 2020 minecraft:air
 > tp @s 2004.5 -60 2002.5 0 40
-> cdevtest use 2004 -61 2005 held=creativecompat:large_pet_bed_red face=up
+> cdevtest use 2004 -61 2005 held=creativecompat:large_pet_bed_red face=up as=PerfEval
 > tp @s 2012.5 -60 2006.5 90 40
-> cdevtest use 2010 -61 2006 held=creativecompat:large_pet_bed_light_blue face=up
+> cdevtest use 2010 -61 2006 held=creativecompat:large_pet_bed_light_blue face=up as=PerfEval
 > tp @s 2016.5 -60 2009.5 180 40
-> cdevtest use 2016 -61 2006 held=creativecompat:large_pet_bed_lime face=up
+> cdevtest use 2016 -61 2006 held=creativecompat:large_pet_bed_lime face=up as=PerfEval
 > tp @s 2018.5 -60 2005.5 -90 40
-> cdevtest use 2021 -61 2005 held=creativecompat:large_pet_bed_white face=up
+> cdevtest use 2021 -61 2005 held=creativecompat:large_pet_bed_white face=up as=PerfEval
 > tp @s 2005.5 -60 2009.5 0 40
-> cdevtest use 2005 -61 2012 held=creativecompat:hay_bed face=up
+> cdevtest use 2005 -61 2012 held=creativecompat:hay_bed face=up as=PerfEval
 > setblock 2010 -60 2012 domesticationinnovation:pet_bed_red[facing=north]
 > clear @s
-> tp @s 2013.5 -54 1998.5 0 40
+> setblock 2012 -55 2001 minecraft:barrier
+> tp @s 2012.5 -54 2001.5 0 45
 do [{"wait": 40}]
-shot overview
-> tp @s 2004.5 -57.5 2002.5 0 45
+shot overview hide=hud,hand,crosshair
+> setblock 2005 -59 2002 minecraft:barrier
+> tp @s 2005 -58 2002.5 0 40
 do [{"wait": 20}]
-shot red
-> tp @s 2005.5 -57.5 2009.5 0 45
+shot red hide=hud,hand,crosshair
+> setblock 2006 -59 2009 minecraft:barrier
+> tp @s 2006 -58 2009.5 0 40
 do [{"wait": 20}]
-shot hay
+shot hay hide=hud,hand,crosshair
 
 ## CQ-PET-02 | A worn Wayward Lantern hangs at the right hip
 @group client
 @client true
 @commands lantern in a charm slot, third person back and front
-@pass the lantern hangs at the right hip, upright, not inside the body
+@pass the lantern hangs at the right hip, upright, its top just below the hand
 @fails client/WornLanternRenderer
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
@@ -78,10 +83,10 @@ do {"macro": "clean_shot"}
 > data modify entity @e[name=Cardwolf,limit=1] Owner set from entity @s UUID
 > data modify entity @e[name=Cardhorse,limit=1] Owner set from entity @s UUID
 > tellraw @s {"selector":"@e[name=Cardwolf]"}
-do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}, {"hover": {"anchor": "screen", "x": 12, "y": 315}}, {"wait": 40}]
-shot wolf
+do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}]
+shot wolf hide=keep_chat hover=20,495
 do [{"screen": "close"}, {"wait": 5}]
 > tellraw @s {"selector":"@e[name=Cardhorse]"}
-do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}, {"hover": {"anchor": "screen", "x": 12, "y": 315}}, {"wait": 40}]
-shot horse
+do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}]
+shot horse hide=keep_chat hover=20,495
 do [{"screen": "close"}, {"wait": 5}]

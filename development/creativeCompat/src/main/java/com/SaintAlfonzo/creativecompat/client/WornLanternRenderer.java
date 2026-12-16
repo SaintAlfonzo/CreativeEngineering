@@ -19,7 +19,7 @@ import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 import top.theillusivec4.curios.api.client.ICurioRenderer;
 
 /**
- * A worn Wayward Lantern hangs at the right hip, its own block model made small (PET-34); the spyglass has the left. The
+ * A worn Wayward Lantern hangs at the right hip just below the hand, its own block model made small (PET-34); the spyglass has the left. The
  * slot's render toggle hides it. Only loaded with Curios and Domestication Innovation.
  */
 public final class WornLanternRenderer implements ICurioRenderer {
@@ -27,7 +27,7 @@ public final class WornLanternRenderer implements ICurioRenderer {
 	private static final float SCALE = 0.35F;
 	/** On the body, in pixels: out from the middle, down from the neck; one pixel further out over leggings. */
 	private static final float OUT = 6.0F;
-	private static final float DOWN = 12.5F;
+	private static final float DOWN = 14.8F;
 
 	private WornLanternRenderer() {}
 

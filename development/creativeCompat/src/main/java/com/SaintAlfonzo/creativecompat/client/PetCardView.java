@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.creativecompat.client;
 
 import com.SaintAlfonzo.creativecompat.pets.PetCard;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
@@ -115,8 +117,16 @@ public final class PetCardView {
 		@Override
 		public void renderImage(Font font, int x, int y, PoseStack pose, ItemRenderer items, int blitOffset) {
 			LivingEntity pet = picture.pet();
-			int scale = (int) Math.max(1, SIZE / Math.max(1.0F, Math.max(pet.getBbHeight(), pet.getBbWidth() * 1.2F)));
+			// a horse's head stands well above its hitbox
+			float height = pet.getBbHeight() * (pet instanceof AbstractHorse ? 1.45F : 1);
+			int scale = (int) Math.max(1, SIZE / Math.max(1.0F, Math.max(height, pet.getBbWidth() * 1.2F)));
+			// the inventory's own drawing sits at depth 50, behind a tooltip's box at 400
+			PoseStack view = RenderSystem.getModelViewStack();
+			view.pushPose();
+			view.translate(0, 0, blitOffset + 100);
 			InventoryScreen.renderEntityInInventory(x + SIZE / 2 + 5, y + SIZE + 1, scale, -30, -8, pet);
+			view.popPose();
+			RenderSystem.applyModelViewMatrix();
 		}
 	}
 }

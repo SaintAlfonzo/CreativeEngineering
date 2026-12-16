@@ -50,7 +50,7 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
 - By day and under open sky only (not asked in dimensions with a fixed time), with no monster within 8 blocks.
 - Pets walk in from a short way off; without a path they appear beside the lantern.
 - It works across dimensions. DI's own lantern requests are no longer made.
-- A worn lantern shows at the right hip (`client/WornLanternRenderer`).
+- A worn lantern shows at the right hip, just below the hand (`client/WornLanternRenderer`).
 
 ## 4. Messages and the pet card
 
@@ -88,7 +88,7 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
 Server rows: `tools/scratch_query/batches/r1215p/` `pets1.qb` to `pets4.qb` (superflat, bots as owners). In game:
 
 - [ ] **PETS-01:** Right-click a Pet Bed with an own cat within 8 blocks -> the cat home menu opens
-- [ ] **PETS-02:** Wayward Lantern in a Curios charm slot -> it hangs at the right hip, also while sneaking and in armor
+- [ ] **PETS-02:** Wayward Lantern in a Curios charm slot -> it hangs at the right hip just below the hand, also while sneaking and in armor
 - [ ] **PETS-03:** Pet dies, is lost, comes back -> colored hotbar lines, one after another
 - [ ] **PETS-04:** Hover a pet's name in its death message -> the pet's picture and stats
 - [ ] **PETS-05:** Large Pet Bed in two colors and the Hay Bed, placed facing all four ways -> one whole bed, no gaps; breaking any quarter drops one bed
