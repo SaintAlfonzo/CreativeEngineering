@@ -84,12 +84,12 @@ Rows: `python3 tools/todo.py find --plan plan_scratchpad_1214.md --open`. Open d
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | `releases #7` (`process #17` is Complete) | agent | no | not run | none |
-| 2 | `mod-integration #211` | agent | no | not run | none |
-| 3 | `mod-integration #212` | agent | no | not run | design doc |
+| 1 | `releases #7` (`process #17` is Complete) | agent | yes | tool tests pass; first real update open | none |
+| 2 | `mod-integration #211` | agent | report written | not run | approval (D72 to D89) |
+| 3 | `mod-integration #212` | agent | design written | not run | approval |
 | 4 | `mod-integration #213`, `mod-integration #214` | agent | no | not run | after step 3 |
 | 5 | `feature-porting #2`, `mod-integration #202` | agent | no | not run | Pinned (R61) |
-| 6 | `mod-integration #217` (Portable Wardrobe key crashes the client outside a world) | agent | no | not run | none |
+| 6 | `mod-integration #217` (Portable Wardrobe key crashes the client outside a world) | agent | yes | client row CQ-BUG-03 | none |
 
 The other rows have no order between them.
 
@@ -136,6 +136,9 @@ world (`sky-structures #1`, `structure-contents #4`); blocks and mobs (`new-bloc
 
 ## Running changes
 
+- 2026-12-16: every row that needed no approval, pin or missing part is built, installed and tested (runs r1216o, r1216m2,
+  r1216g; verdicts in [scratch_run_2026-12-16.md](testing/scratch_run_2026-12-16.md)). Open: `mod-integration #196` waits for the bile fluid
+  (`#77`), `tnt-and-portal #42` for D96, the design rows for approval.
 - 2026-12-16: five design docs written (D72 to D89); their rows wait for approval.
 - 2026-12-14: intake of the human scratchpad; rows added, nothing built.
 - 2026-12-15: `mod-integration #217` added: a scratch client crashed when a key press reached Portable Wardrobe while loading (null connection in its key mapping); fix is a connection check in a mixin or a patched send, not built.
