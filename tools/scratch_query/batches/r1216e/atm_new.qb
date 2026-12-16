@@ -32,7 +32,7 @@ expect state="?creativeatmosphere:heat_treated_glass
 > data get entity @e[tag=osv,limit=1] ForgeData
 expect creativeatmosphere:acclimation_max
 reject has the following entity data: .*creativeelements:acclimation
-> data get entity @e[tag=osc,limit=1] ActiveEffects
+> data get entity @e[tag=osv,limit=1] ActiveEffects
 expect creativeatmosphere:cold
 > pbot spawn osb 16010.5 -60 16010.5 minecraft:overworld survival
 sleep 3
