@@ -396,7 +396,7 @@ look slots do not overlap, names and the temperature readable; leather boots sit
 @@reviewed 2026-12-17
 @@jars create_vibrant_vaults creativecommon creativedevtools
 @@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/briefs/item_vault_containers.md
-@@code development/build_jars.csv
+@@code development/backportedVibrantVaults tools/vibrant_vaults_test
 
 ## CQ-VBV-01 | Shipping containers and colored vaults: joined looks, tooltip, recipe page
 @group client

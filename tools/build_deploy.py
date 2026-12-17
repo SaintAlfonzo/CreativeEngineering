@@ -163,6 +163,9 @@ IN_TREE_MODS = [
 	# Yuushya Modelling 2.4.1 backport (feature_writeup/old_plans_need_execute/plan_yuushya_backport.md): replaces the stock 2.2.0 jar (same mod
 	# id); installed by plan step A10, so a release needs its jar.
 	('backportedYuushyaModelling', 'backportedYuushyaModelling', True),
+	# Create: Vibrant Vaults 0.2.0 port (briefs/misc_2026-12-17.md section 12, mod-integration #201): colored item vaults
+	# and shipping containers, mod id create_vibrant_vaults; the 101 blocks that need no Create 6 (D122).
+	('backportedVibrantVaults', 'backportedVibrantVaults', True),
 	# Room For Two 0.2.0 fork (plan_performance.md, rows room-for-two-fork #1 to #5): replaces the third-party
 	# roomfortwo-forge jar (same mod id); the sleeping-villager hitbox without the every-entity hook.
 	('roomForTwo', 'roomForTwo', True),

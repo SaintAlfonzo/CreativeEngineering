@@ -101,3 +101,8 @@ project(':solRaspberryPie').projectDir = file('development/solRaspberryPie')
 // during the port (not installed into mods/, plan E1).
 include 'backportedPowerGrid'
 project(':backportedPowerGrid').projectDir = file('development/backportedPowerGrid')
+
+// Create: Vibrant Vaults 0.2.0 port (feature_writeup/briefs/misc_2026-12-17.md section 12, mod-integration #201): its own
+// jar, mod id create_vibrant_vaults; the 101 vault and container blocks.
+include 'backportedVibrantVaults'
+project(':backportedVibrantVaults').projectDir = file('development/backportedVibrantVaults')

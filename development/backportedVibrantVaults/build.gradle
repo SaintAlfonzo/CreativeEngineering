@@ -1,0 +1,18 @@
+// backportedVibrantVaults: Create: Vibrant Vaults 0.2.0 (Forge 1.20.1) ported to Forge 1.19.2 and Create 0.5.1.i
+// (mod id create_vibrant_vaults, all ids as upstream). Brief: feature_writeup/briefs/misc_2026-12-17.md section 12;
+// notes in PORT_NOTES.md. Upstream is MIT (code and art); NOTICE-upstream-MIT.txt keeps its notice.
+// Shared Forge setup comes from build-logic/src/main/groovy/ce.forge-mod.gradle.
+// Build from the instance root: ./gradlew :backportedVibrantVaults:build --offline
+// SPDX-License-Identifier: GPL-3.0-only
+plugins {
+	id 'ce.forge-mod'
+}
+
+dependencies {
+	// The pack's jars (hard links in libs/, git-ignored; flatDir notation 'local:<file name without -version>:<version>').
+	// fg.deobf remaps the SRG-named jars to Mojang names.
+	compileOnly fg.deobf('local:create-1.19.2:0.5.1.i')
+	compileOnly fg.deobf('local:flywheel-forge-1.19.2:0.6.11-22')
+	// Registrate as Create 0.5.1.i nests it (CreateRegistrate)
+	compileOnly fg.deobf('local:Registrate-MC1.19:1.1.5')
+}

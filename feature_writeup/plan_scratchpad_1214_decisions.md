@@ -15,7 +15,7 @@ D61, D62, D71 and D87 and the approval of [design_mca_clothes.md](design_mca_clo
 decisions fields of `ports/featureporting #2`, `mod-integration #202`, `biomes #29` and `mod-integration #210`. D97 is
 ruled (R95): the climate-family direction (`sky-structures #3`) replaces it.
 
-Open since 2026-12-17: D100 to D131 (no D109), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
+Open since 2026-12-17: D100 to D136 (no D109), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
 a default, marked "(agent default, 2026-12-17)", that a build follows until you answer. D117 to D121 belong to the review you
 asked for in R100: nothing is built from them before your answer.
 
@@ -69,3 +69,8 @@ asked for in R100: nothing is built from them before your answer.
 | # | Question | Default (agent default, 2026-12-17) | Other choice |
 |---|---|---|---|
 | D122 `mod-integration #201` | R94: "all the blocks that mod adds". 64 of them and the gauge color machines of Create 6, which the pack does not have | the 101 vault and container blocks; own jar with the mod's own ids | also wait for the rest with a Create 6 update |
+| D132 `mod-integration #201` | Create: Design n' Decor (installed) already has a Red, Green and Blue "Container" that work like Create vaults, with their own look | both stay: Design n' Decor's three and the 101 new blocks; nothing merged or hidden | hide or merge Design n' Decor's three |
+| D133 `mod-integration #201` | The wrench turns a vault upright or back by swapping the block, so the turned block drops its items on the ground (as upstream; Create's own vault cannot be turned this way at all) | as upstream: the items drop | the items stay inside |
+| D134 `mod-integration #201` | Upstream ships a resource pack "C:VV Legacy Vaults" (an older look of the colored item vaults); in 0.2.0 its files sit at paths the mod never reads | left out | port it with fixed paths |
+| D135 `mod-integration #201` | Upright blocks are named as upstream: "Red Vertical Item Vault", "Vertical Shipping Container" | upstream's names | "Upright ..." |
+| D136 `mod-integration #201` | "JEI: one group per type": the pack's JEI 11 cannot fold items into groups | own creative tab "Create: Vibrant Vaults" in groups (per shape: lying, then upright; undyed first, then the 16 colors in dye order), which the JEI list follows; all 101 shown | hide the dyed ones from the list |

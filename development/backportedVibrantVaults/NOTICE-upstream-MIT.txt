@@ -1,0 +1,37 @@
+backportedVibrantVaults is licensed under the GNU General Public License v3 (see LICENSE.txt).
+
+It is a port of Create: Vibrant Vaults 0.2.0 (Forge, Minecraft 1.20.1, Create 0.5.1.j) by ZLT to Forge 1.19.2 and
+Create 0.5.1.i. Upstream: https://modrinth.com/mod/create-vibrant-vaults (version 0.2.0+1.20.1, jar and sources jar),
+repository https://github.com/ZLT9/create-vibrant-vaults.
+
+Which parts are ours: every Java file in this jar is either derived from upstream classes (each names them in its
+header) or written for the port. Our own work and our changes are GPLv3; the upstream MIT notice below covers the
+upstream parts, including the textures, models, blockstates, lang file and loot tables carried over from the upstream
+jar. Every deviation from 0.2.0 is listed in PORT_NOTES.md.
+
+Upstream's license: the 0.2.0 jar declares license="MIT" in META-INF/mods.toml and ships no license file; the
+repository and Modrinth name the MIT License, copyright line "Copyright (c) 2024 ZLT". The MIT License text:
+
+-------------------------------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2024 ZLT
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-------------------------------------------------------------------------------------------------------

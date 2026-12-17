@@ -5,7 +5,7 @@
 # are the brief's: /afktest, /cpaths, /cflesh awareness, attribute creativemagic:enchanting_aptitude, features
 # creativeworldgen:heap_bile_lake, heap_bile_fall, heap_bone_wreck; /zmisc is misc_probe.js. Bots are exempt from the idle
 # clock, so the AFK rows start the test by command. Lint knows neither the new commands nor the new ids (warnings). Put the new source
-# folders in @@code when they exist: creativecompat/afk, development/backportedVibrantVaults, development/creativePaths.
+# folders in @@code when they exist: creativecompat/afk, development/creativePaths (development/backportedVibrantVaults: in, 2026-12-17).
 
 @@section 1
 @@title r1221a superflat: witch hat tiers, the bonus of the first failed portal
@@ -674,7 +674,7 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item
 @@reviewed 2026-12-17
 @@jars create_vibrant_vaults creativecommon creativedevtools
 @@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/briefs/item_vault_containers.md
-@@code development/build_jars.csv
+@@code development/backportedVibrantVaults tools/vibrant_vaults_test
 @@prep difficulty=easy spawn-animals=false spawn-monsters=false
 
 ## SQ-VBV-01 | 101 vault blocks, none of the Create 6 ones, recipes for dye and stonecutter
