@@ -1,0 +1,27 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+# Orchestration 2026-12-16: five plans, unattended
+
+Running record for the orchestrator session (role `impl`). Status of rows lives in `todo.csv`; this file holds only where the
+run stands and how to resume. The owner is away: no prompts; defaults go in each plan's decisions doc as "(agent default, date)".
+
+## Order
+
+| # | Plan | State |
+|---|---|---|
+| 1 | [Bugs](../plan_bug_session_1216.md) | steps 0 to 2 in progress; run 1 batches in `tools/scratch_query/batches/r1217/` |
+| 2 | [Atmosphere](../plan_creative_atmosphere.md) | waiting: `temperature #130`, `#136` (CA-30), `#150`, `#153` (CA-28), `#160`, `#165`; `misc-gameplay #14` moves to plan 1 step 5 |
+| 3 | [Oxidation](../old_plans_need_execute/plan_creative_oxidation.md) | waiting: phase O8 (R76 to R91) |
+| 4 | [Pets](../plan_pet_overhaul.md) | waiting: PET-58, PET-59 |
+| 5 | [Misc](../plan_scratchpad_1214.md) | waiting: small rows first, then villager inventory, flesh awareness, bile (R101), Creative Paths; desire paths last |
+
+## Standing choices
+
+- One code owner at a time; agents do not push, the orchestrator pushes to `agent_staging`.
+- The owner's uncommitted files in `config/`, `kubejs/generation_scripts/worldgen/`, `tools/.nested_jars/`, `tools/perf/` and
+  `tools/scratch_query/batches/r1201d/` are never committed or changed.
+- Pinned rows stay pinned; `mod-integration #210` is not built (R86); `interface #43` waits for the next release.
+- A row that still fails after 3 real fix attempts is logged as blocked with its evidence and skipped.
+
+## Log
+
+- 2026-12-16 23:40: owner's 12 questions answered (R88 to R91, R98 to R102, CA-34, PET-58, PET-59); plan 1 started.
