@@ -101,6 +101,8 @@ Rows: `python3 tools/todo.py find --plan plan_scratchpad_1214.md --open`. Open d
 | R89 | D94 (`mod-updates #6`) | Leave out all newer Supplementaries features; the cannonball is the only one still open (D61) | 2026-12-16 | owner, 2026-12-16 |
 | R90 | D95 (`performance-and-server #47`) | Update Distant Horizons to 3.4.1 and measure; no Turbo (`performance-and-server #49`) | 2026-12-16 | owner, 2026-12-16 |
 | R91 | D96 (`tnt-and-portal #42`) | A client option: Nether portal blocks show purple with a black starry void texture on the far end until the player walks through | 2026-12-16 | owner, 2026-12-16 |
+| R92 | D98 (`metal-and-materials #4`) | a: the game makes the rose gold Create Deco sprites at load from the player's Create Deco jar and the rose gold block; no Create Deco art in our jars; small client part | 2026-12-16 | owner, 2026-12-16 |
+| R93 | D99 (`interface #36`) | a: hide the Dreams & Desires config button (`mainMenuConfigButtonRow` and `ingameMenuConfigButtonRow` 0 in `create_dd-client.toml`) | 2026-12-16 | owner, 2026-12-16 |
 
 ## Order
 
