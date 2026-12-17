@@ -8,7 +8,7 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
 
 | # | Plan | State |
 |---|---|---|
-| 1 | [Bugs](../plan_bug_session_1216.md) | steps 0 to 2 in progress; run 1 batches in `tools/scratch_query/batches/r1217/` |
+| 1 | [Bugs](../plan_bug_session_1216.md) | built; run 2 judged, rerun r1217br and a 5-row client rerun open, then STRS-35 and the finish |
 | 2 | [Atmosphere](../plan_creative_atmosphere.md) | waiting: `temperature #130`, `#136` (CA-30), `#150`, `#153` (CA-28), `#160`, `#165`; `misc-gameplay #14` moves to plan 1 step 5 |
 | 3 | [Oxidation](../old_plans_need_execute/plan_creative_oxidation.md) | waiting: phase O8 (R76 to R91) |
 | 4 | [Pets](../plan_pet_overhaul.md) | waiting: PET-58, PET-59 |
@@ -32,3 +32,5 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
   up since 2026-12-13 15:04): run `r1217strs`, stop at x4, mean 74.81 ms, max 8051.97 ms; x2 mean 27.16 ms.
 - 2026-12-17: step 4 committed (`79d8dd642` to `29a392f63`). Waiting for the owner: D1 (Nether loot, plan 1 decisions doc). Next: client fixes,
   held patches, install, run 2 (`run2.plan.json`, `run2_client_list.txt`, `run2_bare.sh` in `batches/r1217/`), STRS-35 again, then plan finish.
+- 2026-12-17 04:55: run 2 (r1217b) judged, server and client (run doc sections 3 and 4). Carrot rate raised and installed (`b2b3a1e5e`). Server rerun
+  r1217br runs (`perf/runs/r1217b/rerun.plan.json`); client rerun list `perf/runs/r1217b/client_rerun.txt`; then STRS-35 against baseline `r1217strs`.

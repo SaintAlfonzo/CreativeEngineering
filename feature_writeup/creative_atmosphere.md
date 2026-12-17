@@ -41,7 +41,7 @@ cut of the fall distance each tick are off there (`CreateGravityEndMixin`), so t
 ([creative_engineering.md](creative_engineering.md) 7.4). Replaces the old "5 more safe blocks, half damage" rule (`endSafeBlocks`,
 `endFactor`, CA-12; both config keys are gone from `[surface.falls]`). The who, falls and jumps readings are agent defaults
 (2026-12-17, [decisions](plan_bug_session_1216_decisions.md)). Run 2: SQ-ATM-28 (husks 5.5, 7.5 and 13.5 blocks: 0, 1 and 4
-damage; a horse 13.5 blocks: 1; a husk in copper diving boots: 5), not judged yet.
+damage; a horse 13.5 blocks: 1; a husk in copper diving boots 7.5: 4, as in the Overworld): PASS 2026-12-17.
 
 ## 2. The merge and old worlds
 

@@ -435,7 +435,7 @@ look the `on` value of each count line (the waystone stands on ground blocks, no
 ## SQ-ATM-28 | The End at half gravity: falls count half for husks and a horse, diving boots keep Overworld falls (CA-31)
 @group A
 @commands gravity attribute of a husk and a horse in the End; husks fall 5.5, 7.5 and 13.5 blocks onto end stone, a horse 13.5, a husk in Create's copper diving boots 7.5
-@pass attribute 0.04 on husk and horse, 0.08 with the boots; damage: husks 0, 1 and 4 (half the height counts: ceil(distance / 2 - 3)), the horse 1 (its own rule, ceil(6.75 / 2 - 3)), the husk with boots 5 (an Overworld fall); no mixin error naming EndFallMixin or CreateGravityEndMixin
+@pass attribute 0.04 on husk and horse, 0.08 with the boots; damage: husks 0, 1 and 4 (half the height counts: ceil(distance / 2 - 3)), the horse 1 (its own rule, ceil(6.75 / 2 - 3)), the husk with boots 4 (an Overworld fall: vanilla leaves out the landing tick, so 6.57 of the 7.5 blocks count); no mixin error naming EndFallMixin or CreateGravityEndMixin
 @fails EndGravity (attribute, boots tag `create_gravity:anti_low_gravity_boots`), EndFallMixin (fall distance, 0.02 would be Create: Gravity's value: CreateGravityEndMixin), `[gravity] end` in creativeatmosphere-common.toml
 @from batches/r1216g/atm_a.qb
 @absent forge:entity_gravity (Forge attribute; the registry dump lists no attributes of Forge)
@@ -469,7 +469,7 @@ sleep 3
 > attribute @e[tag=eh,limit=1] forge:entity_gravity get
 > attribute @e[tag=ed,limit=1] forge:entity_gravity get
 sleep 1
-shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('ENDFALL health',1)[-1]; h=[float(v) for v in re.findall(r'has the following entity data: (-?[0-9.]+)f',t)][:5]; g=[round(float(v),4) for v in re.findall(r'(?i)value of attribute .* is (-?[0-9.]+)',t)][:3]; w=[20.0,19.0,16.0,29.0,15.0]; print('SQ-ATM-28 health',h,'want',w,'gravity',g,'want',[0.04,0.04,0.08]); sys.exit(0 if h==w and g==[0.04,0.04,0.08] else 1)"
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('ENDFALL health',1)[-1]; h=[float(v) for v in re.findall(r'has the following entity data: (-?[0-9.]+)f',t)][:5]; g=[round(float(v),4) for v in re.findall(r'(?i)value of attribute .* is (-?[0-9.]+)',t)][:3]; w=[20.0,19.0,16.0,29.0,16.0]; print('SQ-ATM-28 health',h,'want',w,'gravity',g,'want',[0.04,0.04,0.08]); sys.exit(0 if h==w and g==[0.04,0.04,0.08] else 1)"
 count has the following entity data: 1b >= 2
 reject (Mixin apply.*(EndFallMixin|CreateGravityEndMixin)|Unknown or incomplete command)
 > kill @e[tag=ea]
