@@ -228,12 +228,14 @@ Rows: `tools/scratch_query/batches/r1218a/server.qb` section 1, with SQ-ATM-50 a
 |---|---|---|
 | SQ-ATM-50 | PASS | 8 rooms (plain, door, door_open, trapdoor_open, glass, slabs, glass_roof, closed_again) all 41.8 at 75 blocks; hole, bars, leaves: No room |
 | SQ-ATM-52 | PASS | HEAT on: Hearth line, heaters +31.3 (capped, total 70.0, same as r1216g), warm only and no warmed, world 69.981 vs room 70.0; off +0.0 / 41.8; icebox outside 67.5, heaters -25.0 |
-| CSW-80 | FAIL (product, then row) | spicy foods still gave their own Fire Resistance (against CA-15), and a flat 12-value climate counted as a snow season and was capped; both fixed in the tree, rerun pending |
-| SQ-ATM-63 | BATCH-FAULT | same flat climate, hot half only; cold half passed (32.5 held, 0 -> 22.5 -> 32.5); row corrected, rerun pending (the result file still says FAIL) |
+| CSW-80 | FAIL, then PASS in r1218b | spicy foods still gave their own Fire Resistance (against CA-15), and a flat 12-value climate counted as a snow season and was capped; both fixed in the tree, rerun below |
+| SQ-ATM-63 | BATCH-FAULT, then PASS in r1218b | same flat climate, hot half only; cold half passed (32.5 held, 0 -> 22.5 -> 32.5); row corrected, rerun below |
 | SQ-ATM-51 | PASS | open 9.4 < roof 31.9 < hut 41.8 < campfire 71.0; hall_1785 share +32.5 = campfire's; hall_3213 a room, share +20.2; bot 71.025 |
 | SQ-ATM-60 | PASS | hall_hearth +31.3 = small_hearth +31.3; hall_boiler +23.3 in 3212 blocks (about 2000/3212 of a full worth near 37; the boiler in a small room was not read) |
 | SQ-ATM-61 | PASS | ms per tick: outside 9.40, room_11160 8.51, open_14400 8.29; 14400 blocks No room, 11160 a room |
 | SQ-ATM-64 | PASS | four wall uses CONSUME, facing north, south, east, west; top PASS and chest opened with the item kept; y 65 and the chest's north side air; loot 1 thermometer; pillar removed gives 3 items |
+| CSW-13 | PASS | 13 checks (the soul sprout gives no Ice Resistance, Frost Immunity brews and lasts as listed) |
+| SQ-ATM-62 | PASS | 10 checks (old Ice Resistance bottles, effects and apples give Frost Immunity; saved Heat Immunity loads as Fire Resistance) |
 
 No flat-climate fault in these rows: every outside value is a seasonal one (24.9 winter, 67.5 summer).
 

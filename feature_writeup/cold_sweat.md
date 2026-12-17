@@ -420,11 +420,11 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   [creative_calendar.md](creative_calendar.md).
 - [ ] **CSW-12 Hoglin hide:** kill hoglins, barter with piglins -> only `nethersdelight:hoglin_hide`; hoglin armor crafts
   from it; no leather from hoglins.
-- [ ] **CSW-13 Frost Immunity:** brew Mundane Potion + mint leaves, then + redstone -> Potion of Frost Immunity 3:00
+- [x] **CSW-13 Frost Immunity:** brew Mundane Potion + mint leaves, then + redstone -> Potion of Frost Immunity 3:00
   and 6:00 (Cold Sweat's Ice Resistance icon); awkward + soul sprout no longer brews anything; splash, lingering, tipped
   arrow and potion bucket forms exist; old Ice Resistance bottles, effects and the enchanted golden apple give Frost
   Immunity; powder snow does not freeze the drinker. Without Neapolitan: Fire Resistance + fermented spider eye. Client look
-  CQ-CSW-13 (r1218a, mint and Mundane Potion brew it, no soul sprout tab; owner looks, [run doc](testing/scratch_run_2026-12-17.md) 9); server rows CSW-13 and SQ-ATM-62 not recorded in the run doc. (`temperature #130`, CA-14, CA-32)
+  CQ-CSW-13 (r1218a, mint and Mundane Potion brew it, no soul sprout tab; owner looks, [run doc](testing/scratch_run_2026-12-17.md) 9); server rows CSW-13 (13 checks) and SQ-ATM-62 (old bottles, effects and apples carry over) PASS. (`temperature #130`, CA-14, CA-32)
 - [ ] **CSW-14 Waterskin:** fill, heat on a campfire and in a Boiler, cool in an Icebox, drink in the cold and the heat
   -> body temperature moves the matching way; empty waterskin returned.
 - [ ] **CSW-15 No chameleon:** `/summon cold_sweat:chameleon` and a jungle search -> no chameleon joins the level;
