@@ -1,0 +1,552 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1221a (2026-12-17): client rows of plan 5, the misc rows of plan_scratchpad_1214
+# (feature_writeup/briefs/misc_2026-12-17.md). Capture-driver client, afk.idleMinutes = 0 in its config. Needs the jars of that build:
+# run one section per finished part. Platforms at y 120, x 8600 + 40 * n; superflat, no biome is looked for. Every row clears effects,
+# inventory and the temperature tag first. CQ-RCL-01 needs the resource pack Updated Engineering turned on. CQ-CPT-01 needs the Via Romana
+# 2.2.3 jar as donor; CQ-CPT-02 is an OWN LAUNCH without it (-Dcreativeengineering.donorjars.nofetch=true), never in the shared list. Put the
+# new source folders in @@code when they exist.
+
+@@section 1
+@@title r1221a client looks: stats line, Nether portal view, ingots, skull, rose gold
+@@family client/world/tech
+@@feature nether_portal immersive_portals
+@@phase client
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativemagic creativecompat creativeengineering creativecommon creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/nether_portal.md feature_writeup/immersive_portals.md feature_writeup/texture_sources.md
+@@code development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/portals development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/donor
+
+## CQ-NP-20 | Enchanting Aptitude stands in the stats screen with its description
+@group client
+@client true
+@family client/screens/gameplay
+@commands the attribute set to 5, the inventory's Attributes tab, the mouse on three lines
+@pass a line "Enchanting Aptitude 5"; its description says it helps at the enchanting table
+@fails the AttributeEntry call behind the L2 Library guard, the lang key in Creative Compat
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode survival @s
+> forceload add 8600 0 8623 23
+do {"wait": 20}
+> fill 8600 119 0 8620 130 20 minecraft:air
+> fill 8600 119 0 8620 119 20 minecraft:smooth_stone
+> tp @s 8610.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> attribute @s creativemagic:enchanting_aptitude base set 5
+do [{"press": "e"}, {"wait": 15}, {"click_widget": {"class": "TabAttributes"}}, {"wait": "screen:AttributeScreen"}, {"wait": 10}]
+shot list
+do {"hover": {"anchor": "center", "x": -50, "y": 53}}
+shot line
+> attribute @s creativemagic:enchanting_aptitude base set 0
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=8596,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 8600 119 0 8620 130 20 minecraft:air
+> forceload remove 8600 0 8623 23
+do {"macro": "clean_shot_end"}
+look the line is there with the value 5; when the hover shot shows another line, move y
+
+## CQ-PRT-10 | Nether portal view off: a purple sheet over a starry void, crossing without a loading screen
+@group client
+@client true
+@commands a lit Nether portal; shots with the option on, off from 6 blocks and off from the side; then a walk through it
+@pass on: the Nether is seen; off: purple over the End portal's stars, nothing of the Nether; the walk ends in the Nether without a loading screen
+@fails PortalLimits.skip for Nether portals, the layer in OverlayRendering
+@absent creativemagic:dark_fire (a fire block without an item)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8640 0 8663 23
+do {"wait": 20}
+> fill 8640 119 0 8660 130 20 minecraft:air
+> fill 8640 119 0 8660 119 20 minecraft:smooth_stone
+> tp @s 8650.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> fill 8648 120 12 8651 124 12 minecraft:obsidian
+> fill 8649 121 12 8650 123 12 minecraft:air
+> setblock 8649 121 12 creativemagic:dark_fire
+do {"wait": 400}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-client.toml immersive_portals netherPortalView true
+> cdevreload compat
+do {"wait": 40}
+do {"look": {"from": "8650 121 5", "at": "8650 122 12"}}
+do {"wait": 10}
+shot on
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-client.toml immersive_portals netherPortalView false
+> cdevreload compat
+do {"wait": 40}
+do {"look": {"from": "8650 121 5", "at": "8650 122 12"}}
+do {"wait": 10}
+shot off
+do {"look": {"from": "8644 121 8", "at": "8650 122 12"}}
+do {"wait": 10}
+shot side
+> tp @s 8650 120 9 0 0
+do [{"fly": false}, {"wait": 10}]
+do {"walk": 30, "keys": "forward", "after": 10}
+do {"player_pos": true}
+expect player_pos .* dim minecraft:the_nether
+> execute in minecraft:overworld run tp @s 8650 120 2 0 10
+do {"wait": 60}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-client.toml immersive_portals netherPortalView true
+> cdevreload compat
+do {"wait": 40}
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=8636,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 8640 119 0 8660 130 20 minecraft:air
+> forceload remove 8640 0 8663 23
+do {"macro": "clean_shot_end"}
+look off: stars behind a purple sheet, no Nether blocks, no flicker; the walk shows no loading screen (shot side shows no gap at the frame)
+
+## CQ-RCL-01 | Three ingots and the skull on the chiseled bone bricks are the approved ones
+@group client
+@client true
+@commands red electrum, silver and nickel ingots beside iron, gold and steel in the hand bar and as tooltips; a wall of chiseled, fractured and plain bone bricks
+@pass the three ingots have the Updated Engineering shape in red, pale blue gray and brown gray; the skull is faint against the bricks
+@fails RecolorPack order above the resource packs, the color lists
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8680 0 8703 23
+do {"wait": 20}
+> fill 8680 119 0 8700 130 20 minecraft:air
+> fill 8680 119 0 8700 119 20 minecraft:smooth_stone
+> tp @s 8690.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> item replace entity @s hotbar.0 with projectred_core:red_ingot
+> item replace entity @s hotbar.1 with immersiveengineering:ingot_silver
+> item replace entity @s hotbar.2 with immersiveengineering:ingot_nickel
+> item replace entity @s hotbar.3 with minecraft:iron_ingot
+> item replace entity @s hotbar.4 with minecraft:gold_ingot
+> item replace entity @s hotbar.5 with immersiveengineering:ingot_steel
+do {"tooltip": "projectred_core:red_ingot"}
+shot red
+do {"tooltip": "immersiveengineering:ingot_silver"}
+shot silver
+do {"tooltip": "immersiveengineering:ingot_nickel"}
+shot nickel
+do [{"screen": "inventory"}, {"wait": 10}]
+shot row
+do [{"screen": "close"}, {"wait": 5}]
+> fill 8684 120 8 8687 123 8 philipsruins:chiseled_bone_bricks
+> fill 8688 120 8 8691 123 8 philipsruins:fractured_bone_bricks
+> fill 8692 120 8 8695 123 8 philipsruins:bone_bricks
+do {"look": {"from": "8690 122 2", "at": "8690 122 8"}}
+do {"wait": 10}
+shot skull
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=8676,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 8680 119 0 8700 130 20 minecraft:air
+> forceload remove 8680 0 8703 23
+do {"macro": "clean_shot_end"}
+look compare with caves_and_chasms/ingot_drop_darkest.png and the bottom row of renders/owner_looks_1216.png
+
+## CQ-RCL-02 | Rose gold decor: every block has its look, sheet metal joins
+@group client
+@client true
+@commands each rose gold block in front of its gold twin; a 4 x 4 wall of sheet metal beside rose gold blocks; four lamps
+@pass no purple and black; same shapes as gold; the wall joins into one sheet; color of the rose gold block
+@fails runtime sprites and models, connected textures, lamp states
+@absent creativeengineering:rose_gold_sheet_metal creativeengineering:rose_gold_hull creativeengineering:rose_gold_catwalk creativeengineering:rose_gold_support creativeengineering:rose_gold_bars creativeengineering:rose_gold_mesh_fence creativeengineering:rose_gold_sheet_slab creativeengineering:rose_gold_sheet_stairs creativeengineering:yellow_rose_gold_lamp creativeengineering:red_rose_gold_lamp creativeengineering:green_rose_gold_lamp creativeengineering:blue_rose_gold_lamp (new blocks of the build)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8720 0 8743 23
+do {"wait": 20}
+> fill 8720 119 0 8740 130 20 minecraft:air
+> fill 8720 119 0 8740 119 20 minecraft:smooth_stone
+> tp @s 8730.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> setblock 8722 120 8 creativeengineering:rose_gold_sheet_metal
+> setblock 8722 120 11 createdeco:gold_sheet_metal
+> setblock 8724 120 8 creativeengineering:rose_gold_hull
+> setblock 8724 120 11 createdeco:gold_hull
+> setblock 8726 120 8 creativeengineering:rose_gold_catwalk
+> setblock 8726 120 11 createdeco:gold_catwalk
+> setblock 8728 120 8 creativeengineering:rose_gold_support
+> setblock 8728 120 11 createdeco:gold_support
+> setblock 8730 120 8 creativeengineering:rose_gold_bars
+> setblock 8730 120 11 createdeco:gold_bars
+> setblock 8732 120 8 creativeengineering:rose_gold_mesh_fence
+> setblock 8732 120 11 createdeco:gold_mesh_fence
+> setblock 8734 120 8 creativeengineering:rose_gold_sheet_slab
+> setblock 8734 120 11 createdeco:gold_sheet_slab
+> setblock 8736 120 8 creativeengineering:rose_gold_sheet_stairs
+> setblock 8736 120 11 createdeco:gold_sheet_stairs
+> fill 8722 123 12 8725 126 12 creativeengineering:rose_gold_sheet_metal
+> fill 8728 123 12 8731 126 12 mca:rose_gold_block
+> setblock 8733 123 12 creativeengineering:yellow_rose_gold_lamp
+> setblock 8734 123 12 creativeengineering:red_rose_gold_lamp
+> setblock 8735 123 12 creativeengineering:green_rose_gold_lamp
+> setblock 8736 123 12 creativeengineering:blue_rose_gold_lamp
+do {"look": {"from": "8730 122 3", "at": "8730 121 9"}}
+do {"wait": 10}
+shot front
+do {"look": {"from": "8728 125 6", "at": "8728 124 12"}}
+do {"wait": 10}
+shot wall
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=8716,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 8720 119 0 8740 130 20 minecraft:air
+> forceload remove 8720 0 8743 23
+do {"macro": "clean_shot_end"}
+look compare with renders/rose_gold_decor.png
+
+@@section 2
+@@title r1221a client looks: Bile, the AFK test, the villager screen
+@@family client/world/mobs
+@@feature visceral_heap creative_compat
+@@phase client
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeflesh creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/visceral_heap.md feature_writeup/design_mca_villager_inventory.md
+@@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat
+
+## CQ-VH-30 | Bile: name, color and floating items
+@group client
+@client true
+@commands a flesh basin of Bile with a log, a feather and an ingot dropped in; bucket and item tooltips
+@pass the bucket is "Bile Bucket", the item still "Bile"; a green yellow fluid; log and feather at the surface, the ingot below
+@fails lang overrides, item physics
+@absent biomancy:acid_fluid_block (a fluid block without an item)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8760 0 8783 23
+do {"wait": 20}
+> fill 8760 119 0 8780 130 20 minecraft:air
+> fill 8760 119 0 8780 119 20 minecraft:smooth_stone
+> tp @s 8770.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> fill 8766 120 6 8774 122 14 biomesoplenty:flesh
+> fill 8767 120 7 8773 122 13 biomancy:acid_fluid_block
+do {"tooltip": "biomancy:acid_bucket"}
+shot bucket
+do {"tooltip": "biomancy:bile"}
+shot item
+do [{"screen": "close"}, {"wait": 5}]
+> summon minecraft:item 8769.5 123.5 10.5 {Item:{id:"minecraft:oak_log",Count:1b}}
+> summon minecraft:item 8770.5 123.5 9.5 {Item:{id:"minecraft:feather",Count:1b}}
+> summon minecraft:item 8771.5 123.5 10.5 {Item:{id:"minecraft:iron_ingot",Count:1b}}
+do {"wait": 200}
+do {"look": {"from": "8770 126 5", "at": "8770 122 10"}}
+do {"wait": 10}
+shot pool
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=8756,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 8760 119 0 8780 130 20 minecraft:air
+> forceload remove 8760 0 8783 23
+do {"macro": "clean_shot_end"}
+look names in the two tooltips; nothing of the word Acid; the pool color; which items lie at the surface
+
+## CQ-AFK-01 | The AFK test: blurred world, nine items, one line of text; it closes on the right answer
+@group client
+@client true
+@family client/screens/gameplay
+@commands the test started by command, two items clicked and sent, then answered right by command
+@pass a 3 x 3 grid centered on a blurred world, the question names one kind of item; still open after the wrong answer; closed after the right one
+@fails AfkScreen, the blur shader
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode survival @s
+> forceload add 8800 0 8823 23
+do {"wait": 20}
+> fill 8800 119 0 8820 130 20 minecraft:air
+> fill 8800 119 0 8820 119 20 minecraft:smooth_stone
+> tp @s 8810.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> afktest start @s
+do [{"wait": "screen:AfkScreen"}, {"wait": 20}]
+shot test
+do {"widgets": true}
+do {"press": "escape"}
+do {"wait": 10}
+do {"assert_screen": "AfkScreen"}
+> afktest answer @s wrong
+do {"wait": 40}
+do {"assert_screen": "AfkScreen"}
+shot again
+> afktest answer @s right
+do {"wait": 20}
+do {"assert_screen": "none"}
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=8796,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 8800 119 0 8820 130 20 minecraft:air
+> forceload remove 8800 0 8823 23
+do {"macro": "clean_shot_end"}
+look readable text, items not stretched, the world behind is blurred; nothing off the screen
+
+## CQ-CMP-70 | Villager screen: storage, armor, clothing and hands; armor drawn over clothing
+@group client
+@client true
+@family client/screens/mobs
+@commands a creative player opens the inventory of a villager in a wool coat and an iron chestplate through MCA's button
+@pass 27 storage, 4 armor, 4 clothing and 2 hand slots, the villager and its temperature; outside only the chestplate is drawn on the chest
+@fails the screen, VillagerAccess, the layer rule
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8840 0 8863 23
+do {"wait": 20}
+> fill 8840 119 0 8860 130 20 minecraft:air
+> fill 8840 119 0 8860 119 20 minecraft:smooth_stone
+> tp @s 8850.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> summon mca:male_villager 8850.5 120 5.5 {NoAI:1b,PersistenceRequired:1b,Tags:["cmpv"],Rotation:[180f,0f],ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{id:"minecraft:iron_chestplate",Count:1b},{}],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+do {"wait": 40}
+shot worn
+do {"use": true}
+do [{"wait": "screen:InteractScreen"}, {"wait": 10}]
+do {"click_widget": "Inventory"}
+do [{"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
+shot screen
+do {"widgets": true}
+do {"slot_item": 0}
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=8836,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 8840 119 0 8860 130 20 minecraft:air
+> forceload remove 8840 0 8863 23
+do {"macro": "clean_shot_end"}
+look slots do not overlap, names and the temperature readable; leather boots sit in a clothing slot or an armor slot, not both
+
+@@section 3
+@@title r1221a client looks: Vibrant Vaults
+@@family client/world/tech
+@@feature create_6
+@@phase client
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars create_vibrant_vaults creativecommon creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/briefs/item_vault_containers.md
+@@code development/build_jars.csv
+
+## CQ-VBV-01 | Shipping containers and colored vaults: joined looks, tooltip, recipe page
+@group client
+@client true
+@commands rows of red, blue, undyed and basic containers, a red vault, upright ones, the normal vault; tooltips; the recipe page
+@pass red and blue do not join; doors at the ends only; "Acts as a Create vault" on the container; recipes shown
+@fails block textures, the connection behavior, the tooltip line
+@absent create_vibrant_vaults:red_shipping_container create_vibrant_vaults:blue_shipping_container create_vibrant_vaults:shipping_container create_vibrant_vaults:basic_shipping_container create_vibrant_vaults:red_item_vault create_vibrant_vaults:vertical_item_vault create_vibrant_vaults:vertical_shipping_container (new blocks of the build)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8880 0 8903 23
+do {"wait": 20}
+> fill 8880 119 0 8900 130 20 minecraft:air
+> fill 8880 119 0 8900 119 20 minecraft:smooth_stone
+> tp @s 8890.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> fill 8881 120 8 8883 120 8 create_vibrant_vaults:red_shipping_container[axis=x]
+> fill 8884 120 8 8886 120 8 create_vibrant_vaults:blue_shipping_container[axis=x]
+> fill 8888 120 8 8890 120 8 create_vibrant_vaults:shipping_container[axis=x]
+> fill 8892 120 8 8894 120 8 create_vibrant_vaults:basic_shipping_container[axis=x]
+> fill 8896 120 8 8897 121 9 create_vibrant_vaults:red_item_vault[axis=x]
+> fill 8882 120 13 8882 122 13 create_vibrant_vaults:vertical_item_vault
+> fill 8885 120 13 8885 122 13 create_vibrant_vaults:vertical_shipping_container
+> fill 8888 120 13 8890 120 13 create:item_vault[axis=x]
+do {"wait": 40}
+do {"look": {"from": "8890 124 2", "at": "8890 121 9"}}
+do {"wait": 10}
+shot front
+do {"look": {"from": "8879 122 5", "at": "8883 120 8"}}
+do {"wait": 10}
+shot end
+do {"tooltip": "create_vibrant_vaults:red_shipping_container"}
+shot tip
+do {"tooltip": "create_vibrant_vaults:red_item_vault"}
+shot tipvault
+do [{"screen": "jei_recipes:create_vibrant_vaults:red_shipping_container"}, {"wait": 20}]
+shot jei
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=8876,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 8880 119 0 8900 130 20 minecraft:air
+> forceload remove 8880 0 8903 23
+do {"macro": "clean_shot_end"}
+look compare with renders/item_vault_containers/looks.png
+
+@@section 4
+@@title r1221a client looks: Creative Paths
+@@family client/screens/gameplay
+@@feature via_romana
+@@phase client
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativepaths creativecommon creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/design_via_romana_addon.md
+@@code development/build_jars.csv
+
+## CQ-CPT-01 | The destination list at a sign, in the art of the player's Via Romana file
+@group client
+@client true
+@commands two signs joined by command, both discovered; a left click on the first sign
+@pass a list with "Eastgate" and its distance, framed in the donor's art; the Charting Map has its icon; a message and no 1.1.3 travel
+@fails SignClick at highest priority, the donor art, the list screen
+@absent creativepaths:charting_map (new item of the build)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8920 0 8943 23
+do {"wait": 20}
+> fill 8920 119 0 8940 130 20 minecraft:air
+> fill 8920 119 0 8940 119 20 minecraft:smooth_stone
+> tp @s 8930.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> fill 8921 119 8 8939 119 8 minecraft:dirt_path
+> setblock 8922 120 8 minecraft:oak_sign{Text1:'{"text":"Westgate"}'}
+> setblock 8938 120 8 minecraft:oak_sign{Text1:'{"text":"Eastgate"}'}
+> cpaths link 8922 120 8 8938 120 8
+> cpaths discover @s 8922 120 8
+> cpaths discover @s 8938 120 8
+do {"tooltip": "creativepaths:charting_map"}
+shot map
+do [{"screen": "close"}, {"wait": 5}]
+do {"look": {"from": "8922 120 6", "at": "8922 120 8"}}
+do [{"wait": 5}, {"attack": true}]
+do [{"wait": "screen:TravelListScreen"}, {"wait": 10}]
+shot list
+do {"widgets": true}
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=8916,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 8920 119 0 8940 130 20 minecraft:air
+> forceload remove 8920 0 8943 23
+do {"macro": "clean_shot_end"}
+look names and distance readable; frame not stretched; no purple and black
+
+## CQ-CPT-02 | Without the Via Romana 2.2.3 file the addon stays off and says so once
+@group client_nodonor
+@client true
+@commands own launch without the donor and without downloads; the chat after joining; a left click on a sign
+@pass one chat line names the file and where to get it; no Creative Paths screen opens; the game does not stop
+@fails DonorJars.verifyOrFail in place of fetchMissing; the switch
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8960 0 8983 23
+do {"wait": 20}
+> fill 8960 119 0 8980 130 20 minecraft:air
+> fill 8960 119 0 8980 119 20 minecraft:smooth_stone
+> tp @s 8970.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> setblock 8962 120 8 minecraft:oak_sign
+do {"look": {"from": "8962 120 6", "at": "8962 120 8"}}
+do [{"wait": 5}, {"attack": true}, {"wait": 20}]
+do {"assert_screen": "none"}
+do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}]
+shot chat hide=keep_chat
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=8956,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 8960 119 0 8980 130 20 minecraft:air
+> forceload remove 8960 0 8983 23
+do {"macro": "clean_shot_end"}
+look the line with the file name and the official address is in the chat once

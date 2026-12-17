@@ -1,0 +1,883 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1221a (2026-12-17): server rows of plan 5, the misc rows of plan_scratchpad_1214
+# (feature_writeup/briefs/misc_2026-12-17.md). Needs the jars of that build: run one section per finished part. Superflat, areas
+# x 90000 + 200 * n, z 28000, floor at y -61; the rows in the Nether build their own floor and look for no biome. Names the rows read
+# are the brief's: /afktest, /cpaths, /cflesh awareness, attribute creativemagic:enchanting_aptitude, features
+# creativeworldgen:heap_bile_lake, heap_bile_fall, heap_bone_wreck; /zmisc is misc_probe.js. Bots are exempt from the idle
+# clock, so the AFK rows start the test by command. Lint knows neither the new commands nor the new ids (warnings). Put the new source
+# folders in @@code when they exist: creativecompat/afk, development/backportedVibrantVaults, development/creativePaths.
+
+@@section 1
+@@title r1221a superflat: witch hat tiers, the bonus of the first failed portal
+@@family server/player/gear
+@@feature gear_tuning nether_portal
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeatmosphere creativemagic creativecompat creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/gear_tuning.md feature_writeup/nether_portal.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mobs/witchhat development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## SQ-GT-310 | Witch hats: novice like a leather helmet, gold, amethyst and diamond each with their own armor
+@group A
+@commands attribute reads of the four hats
+@pass armor 1, 2, 2, 3; toughness 1 on amethyst and 2 on diamond, none on the other two
+@fails WitchHatRules (one shared master value), WitchHats.Material
+> cdevtest attrs creativeatmosphere:apprentice_witch_hat
+expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=1(\.0+)?(\s|$)
+> cdevtest attrs creativeatmosphere:gold_witch_hat
+> cdevtest attrs creativeatmosphere:amethyst_witch_hat
+count verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=2(\.0+)?(\s|$) == 2
+expect verb=attrs slot=head attribute=minecraft:generic\.armor_toughness op=ADDITION amount=1(\.0+)?(\s|$)
+> cdevtest attrs creativeatmosphere:diamond_witch_hat
+expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=3(\.0+)?(\s|$)
+expect verb=attrs slot=head attribute=minecraft:generic\.armor_toughness op=ADDITION amount=2(\.0+)?(\s|$)
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-NP-20 | The first failed portal gives +5 Enchanting Aptitude once; a second failure adds nothing; death keeps it
+@group A
+@commands a bot lights two obsidian frames with flint and steel, then dies; the attribute read before, after each and after the respawn
+@pass 0, then 5, 5 and 5
+@fails PortalFailureHandler.failFrame (lighter, flag), the clone event
+> forceload add 90184 27984 90231 28031
+sleep 2
+> pbot spawn npbon 90206 -60 28003 minecraft:overworld survival
+sleep 6
+> attribute npbon creativemagic:enchanting_aptitude get
+expect for entity npbon is 0(\.0+)?\b
+> fill 90200 -60 28006 90203 -56 28006 minecraft:obsidian
+> fill 90201 -59 28006 90202 -57 28006 minecraft:air
+> cdevtest use 90201 -60 28006 as=npbon held=minecraft:flint_and_steel face=up
+sleep 12
+> attribute npbon creativemagic:enchanting_aptitude get
+count for entity npbon is 5(\.0+)?\b >= 1
+> fill 90210 -60 28006 90213 -56 28006 minecraft:obsidian
+> fill 90211 -59 28006 90212 -57 28006 minecraft:air
+> cdevtest use 90211 -60 28006 as=npbon held=minecraft:flint_and_steel face=up
+sleep 12
+> attribute npbon creativemagic:enchanting_aptitude get
+count for entity npbon is 5(\.0+)?\b >= 2
+> kill npbon
+sleep 8
+> attribute npbon creativemagic:enchanting_aptitude get
+count for entity npbon is 5(\.0+)?\b == 3
+reject for entity npbon is (10|15)
+> pbot remove npbon
+> fill 90198 -60 28000 90220 -50 28012 minecraft:air
+> forceload remove 90184 27984 90231 28031
+look a bot that stays dead after the kill is a fault of the row, not of the bonus: respawn it and read again
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 2
+@@title r1221a superflat: Philips Ruins duplicates, cracked bone in the Heap teeth
+@@family server/worldgen/structures
+@@feature item_merges visceral_heap structure_tuning
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeworldgen creativeflesh creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/item_merges.md feature_writeup/visceral_heap.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap kubejs/generation_scripts/worldgen/misc_block_swaps.json kubejs/data/philipsruins kubejs/data/creativeloot/kubejs/loot
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## SQ-SWP-20 | Philips templates place Quark sandstone, scorchia and bone bricks instead of the duplicates
+@group A
+@commands five templates placed by command; the nine old blocks and the four new ones counted
+@pass 0 of every old block, more than 0 of each new one
+@fails TemplateBlockSwaps byBlock table; for sculk blocks the processor list override
+> forceload add 90384 27984 90511 28063
+sleep 3
+> place template philipsruins:desert_ruin1 90400 -60 28000
+> place template philipsruins:desert_ruin4 90424 -60 28000
+> place template philipsruins:ancient_pyramid1 90448 -60 28000
+> place template philipsruins:nether_dungeon_room1 90472 -60 28000
+> place template philipsruins:sculk_dungeon_start 90490 -60 28000
+sleep 3
+> cdevtest count 90384 -62 27984 90447 0 28047 philipsruins:sand_stone_brick
+> cdevtest count 90448 -62 27984 90511 0 28047 philipsruins:sand_stone_brick
+> cdevtest count 90384 -62 27984 90447 0 28047 philipsruins:sandstone_tiles
+> cdevtest count 90448 -62 27984 90511 0 28047 philipsruins:sandstone_tiles
+> cdevtest count 90384 -62 27984 90447 0 28047 philipsruins:red_sand_stone_brick
+> cdevtest count 90448 -62 27984 90511 0 28047 philipsruins:red_sand_stone_brick
+> cdevtest count 90384 -62 27984 90447 0 28047 philipsruins:dark_brick
+> cdevtest count 90448 -62 27984 90511 0 28047 philipsruins:dark_brick
+> cdevtest count 90384 -62 27984 90447 0 28047 philipsruins:sculk_bone_block
+> cdevtest count 90448 -62 27984 90511 0 28047 philipsruins:sculk_bone_block
+> cdevtest count 90384 -62 27984 90447 0 28047 philipsruins:sculk_bone_bricks
+> cdevtest count 90448 -62 27984 90511 0 28047 philipsruins:sculk_bone_bricks
+> cdevtest count 90384 -62 27984 90447 0 28047 philipsruins:sculk_bone_bricks_slab
+> cdevtest count 90448 -62 27984 90511 0 28047 philipsruins:sculk_bone_bricks_slab
+> cdevtest count 90384 -62 27984 90447 0 28047 philipsruins:sculk_bone_bricks_stairs
+> cdevtest count 90448 -62 27984 90511 0 28047 philipsruins:sculk_bone_bricks_stairs
+> cdevtest count 90384 -62 27984 90447 0 28047 philipsruins:infested_sculk_bone_bricks
+> cdevtest count 90448 -62 27984 90511 0 28047 philipsruins:infested_sculk_bone_bricks
+count verb=count block=philipsruins:\S+ n=0\b == 18
+> cdevtest count 90384 -62 27984 90447 0 28047 quark:sandstone_bricks
+> cdevtest count 90448 -62 27984 90511 0 28047 quark:sandstone_bricks
+> cdevtest count 90384 -62 27984 90447 0 28047 quark:red_sandstone_bricks
+> cdevtest count 90448 -62 27984 90511 0 28047 quark:red_sandstone_bricks
+> cdevtest count 90384 -62 27984 90447 0 28047 create:cut_scorchia_bricks
+> cdevtest count 90448 -62 27984 90511 0 28047 create:cut_scorchia_bricks
+> cdevtest count 90384 -62 27984 90447 0 28047 philipsruins:bone_bricks
+> cdevtest count 90448 -62 27984 90511 0 28047 philipsruins:bone_bricks
+expect verb=count block=quark:sandstone_bricks n=[1-9]
+expect verb=count block=quark:red_sandstone_bricks n=[1-9]
+expect verb=count block=create:cut_scorchia_bricks n=[1-9]
+expect verb=count block=philipsruins:bone_bricks n=[1-9]
+> fill 90384 -60 27984 90447 -45 28015 minecraft:air
+> forceload remove 90384 27984 90511 28063
+look a template taller or wider than the counted box leaves blocks behind: harmless, the next rows stand elsewhere
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-SWP-21 | Philips duplicates leave loot and recipes
+@group A
+@commands 400 rolls of the sculk dungeon chest; what makes seven of the old blocks
+@pass no sculk bone item in the rolls; no recipe makes an old block
+@fails loot rules 07_rules.js; recipe removals
+> cdevtest lootroll philipsruins:chest/sculk_dungeon_loot 400
+expect verb=lootroll table=philipsruins:chest/sculk_dungeon_loot rolls=400 .*items=\S+
+reject verb=lootroll .*philipsruins:(sculk_bone|infested_sculk)
+> cdevtest makes philipsruins:sand_stone_brick
+> cdevtest makes philipsruins:sandstone_tiles
+> cdevtest makes philipsruins:red_sand_stone_tiles
+> cdevtest makes philipsruins:soul_sand_bricks
+> cdevtest makes philipsruins:dark_brick
+> cdevtest makes philipsruins:mossy_dark_brick
+> cdevtest makes philipsruins:sculk_bone_bricks
+reject verb=makes id=
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-VH-30 | Teeth of the Heap mix cracked bone into the bone, upright like the rest
+@group A
+@commands a flesh floor and ceiling, the teeth feature placed 24 times, both blocks counted, a wrong axis counted
+@pass both blocks present, cracked bone between 15 and 60 percent of all, none lying on its side
+@fails HeapTeethFeature.place; the mixin on the bone spines is not covered
+@absent creativeworldgen:heap_teeth (a feature, not in the dumps)
+> forceload add 90584 27984 90631 28031
+sleep 2
+> fill 90584 -60 27984 90631 -60 28031 biomesoplenty:flesh
+repeat 24
+> place feature creativeworldgen:heap_teeth 90608 -59 28008
+end
+sleep 2
+> cdevtest count 90584 -59 27984 90631 -20 28031 minecraft:bone_block
+> cdevtest count 90584 -59 27984 90631 -20 28031 philipsruins:cracked_bone
+expect verb=count block=minecraft:bone_block n=[1-9]
+expect verb=count block=philipsruins:cracked_bone n=[1-9]
+> fill 90584 -59 27984 90631 -40 28015 minecraft:air replace philipsruins:cracked_bone[axis=x]
+expect No blocks were filled
+> fill 90584 -60 27984 90631 -45 28031 minecraft:air
+> forceload remove 90584 27984 90631 28031
+look share: cracked / (cracked + bone) of the two counts, 15 to 60 percent
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 3
+@@title r1221a superflat: rose gold decor
+@@family server/blocks/tech
+@@feature rose_gold
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeengineering creativecommon creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/texture_sources.md
+@@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/donor kubejs/data/creativeengineering/kubejs
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## SQ-RCL-01 | Rose gold decor: 15 blocks registered, each has a recipe and drops itself
+@group A
+@commands registry read, ten of them placed and their drops rolled with an iron pickaxe, recipes of all 15
+@pass 15 blocks; ten drop themselves; 15 with a recipe
+@fails block registration behind Create Deco, loot tables, mineable tag, NCH recipes
+@absent creativeengineering:rose_gold_sheet_metal creativeengineering:rose_gold_sheet_slab creativeengineering:rose_gold_sheet_slab_vert creativeengineering:rose_gold_sheet_stairs creativeengineering:rose_gold_bars creativeengineering:rose_gold_mesh_fence creativeengineering:rose_gold_hull creativeengineering:rose_gold_catwalk creativeengineering:rose_gold_catwalk_stairs creativeengineering:rose_gold_ladder creativeengineering:rose_gold_support creativeengineering:yellow_rose_gold_lamp creativeengineering:red_rose_gold_lamp creativeengineering:green_rose_gold_lamp creativeengineering:blue_rose_gold_lamp (new blocks of the build)
+> forceload add 90784 27984 90831 28031
+sleep 2
+> cdevtest reg block creativeengineering:.*rose_gold.*
+expect verb=reg kind=block regex=\S*rose_gold\S* n=15\b
+> cdevtest place 90800 -60 28000 creativeengineering:rose_gold_sheet_metal flags=18
+> cdevtest loot 90800 -60 28000 tool=minecraft:iron_pickaxe
+> cdevtest place 90802 -60 28000 creativeengineering:rose_gold_sheet_slab flags=18
+> cdevtest loot 90802 -60 28000 tool=minecraft:iron_pickaxe
+> cdevtest place 90804 -60 28000 creativeengineering:rose_gold_sheet_slab_vert flags=18
+> cdevtest loot 90804 -60 28000 tool=minecraft:iron_pickaxe
+> cdevtest place 90806 -60 28000 creativeengineering:rose_gold_sheet_stairs flags=18
+> cdevtest loot 90806 -60 28000 tool=minecraft:iron_pickaxe
+> cdevtest place 90808 -60 28000 creativeengineering:rose_gold_bars flags=18
+> cdevtest loot 90808 -60 28000 tool=minecraft:iron_pickaxe
+> cdevtest place 90810 -60 28000 creativeengineering:rose_gold_mesh_fence flags=18
+> cdevtest loot 90810 -60 28000 tool=minecraft:iron_pickaxe
+> cdevtest place 90812 -60 28000 creativeengineering:rose_gold_hull flags=18
+> cdevtest loot 90812 -60 28000 tool=minecraft:iron_pickaxe
+> cdevtest place 90814 -60 28000 creativeengineering:rose_gold_catwalk flags=18
+> cdevtest loot 90814 -60 28000 tool=minecraft:iron_pickaxe
+> cdevtest place 90800 -60 28002 creativeengineering:rose_gold_catwalk_stairs flags=18
+> cdevtest loot 90800 -60 28002 tool=minecraft:iron_pickaxe
+> cdevtest place 90804 -60 28002 creativeengineering:rose_gold_support flags=18
+> cdevtest loot 90804 -60 28002 tool=minecraft:iron_pickaxe
+count verb=loot state="?creativeengineering:rose_gold\S* .*drops=\S*creativeengineering:rose_gold == 10
+> cdevtest makes creativeengineering:rose_gold_sheet_metal
+> cdevtest makes creativeengineering:rose_gold_sheet_slab
+> cdevtest makes creativeengineering:rose_gold_sheet_slab_vert
+> cdevtest makes creativeengineering:rose_gold_sheet_stairs
+> cdevtest makes creativeengineering:rose_gold_bars
+> cdevtest makes creativeengineering:rose_gold_mesh_fence
+> cdevtest makes creativeengineering:rose_gold_hull
+> cdevtest makes creativeengineering:rose_gold_catwalk
+> cdevtest makes creativeengineering:rose_gold_catwalk_stairs
+> cdevtest makes creativeengineering:rose_gold_ladder
+> cdevtest makes creativeengineering:rose_gold_support
+> cdevtest makes creativeengineering:yellow_rose_gold_lamp
+> cdevtest makes creativeengineering:red_rose_gold_lamp
+> cdevtest makes creativeengineering:green_rose_gold_lamp
+> cdevtest makes creativeengineering:blue_rose_gold_lamp
+count verb=makes\sitem=creativeengineering:\S*rose_gold\S* n=[1-9] == 15
+> fill 90800 -60 28000 90816 -60 28004 minecraft:air
+> forceload remove 90784 27984 90831 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 4
+@@title r1221a superflat: Bile in the Nether, damage, items, lake, fall, wreck
+@@family server/blocks/mobs
+@@feature visceral_heap item_physics
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeflesh creativeworldgen creativeatmosphere creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/visceral_heap.md feature_writeup/item_physics.md
+@@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/itemphysic development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## SQ-VH-31 | A Bile bucket can be emptied in the Nether; a water bucket still steams away
+@group A
+@commands a bot in the Nether empties a Bile bucket and a water bucket on netherrack
+@pass Bile stands there; no water
+@fails the vaporize override on the acid fluid type
+> execute in minecraft:the_nether run forceload add 90984 27984 91031 28031
+sleep 5
+> execute in minecraft:the_nether run fill 90996 99 27996 91012 99 28012 minecraft:netherrack
+> execute in minecraft:the_nether run fill 90996 100 27996 91012 104 28012 minecraft:air
+> pbot spawn vhbile 91000 100 28000 minecraft:the_nether survival
+sleep 6
+> item replace entity vhbile weapon.mainhand with biomancy:acid_bucket
+> pbot use vhbile 91002 99 28000
+sleep 1
+> cdevtest state 91002 100 28000 dim=minecraft:the_nether
+expect verb=state .*biomancy:acid_fluid_block
+> item replace entity vhbile weapon.mainhand with minecraft:water_bucket
+> pbot use vhbile 91002 99 28003
+sleep 1
+> cdevtest state 91002 100 28003 dim=minecraft:the_nether
+reject verb=state .*minecraft:water
+> pbot remove vhbile
+> execute in minecraft:the_nether run fill 90996 99 27996 91012 104 28012 minecraft:air
+> execute in minecraft:the_nether run forceload remove 90984 27984 91031 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-VH-32 | Bile hurts a cow, leaves a flesh mob of the Heap alone
+@group A
+@commands a cow and a flesh mob in two walled Bile pools for 6 seconds
+@pass the cow lost health or died and has Corrosive; the flesh mob has full health and no Corrosive
+@fails entity tag creativeflesh:bile_immune, AcidFluid effects
+@absent biomancy:acid_fluid_block (a fluid block without an item)
+> forceload add 91184 27984 91231 28031
+sleep 2
+> fill 91200 -60 28000 91204 -58 28004 minecraft:glass
+> fill 91201 -60 28001 91203 -58 28003 biomancy:acid_fluid_block
+> fill 91210 -60 28000 91214 -58 28004 minecraft:glass
+> fill 91211 -60 28001 91213 -58 28003 biomancy:acid_fluid_block
+> summon minecraft:cow 91202.5 -60 28002.5 {Tags:["vhcow"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.max_health",Base:200.0}],Health:200.0f}
+> summon flesh_that_hates:scp_6101 91212.5 -60 28002.5 {Tags:["vhflesh"],PersistenceRequired:1b}
+sleep 6
+> cdevtest entities 91202 -60 28002 3 type=minecraft:cow nbt
+> cdevtest entities 91212 -60 28002 3 type=flesh_that_hates:scp_6101 nbt
+count verb=entities type=minecraft:cow .*health=200\b == 0
+expect verb=entities type=minecraft:cow .*(corrosive|ActiveEffects)
+expect verb=entities type=flesh_that_hates:scp_6101
+reject verb=entities type=flesh_that_hates:scp_6101 .*corrosive
+> kill @e[tag=vhcow]
+> kill @e[tag=vhflesh]
+> fill 91200 -60 28000 91214 -58 28004 minecraft:air
+> forceload remove 91184 27984 91231 28031
+look the flesh mob's health equals its maximum in the NBT line
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-VH-33 | Items skim, float and sink in Bile as in water
+@group A
+@commands an oak log, an iron ingot and a feather dropped into a 4 deep Bile pool and into the same pool of water
+@pass each item rests within 0.3 blocks of the height it has in water
+@fails ItemSurfaceFloat, ItemPhysicServerMixin (the acid type is not read as a liquid)
+@absent biomancy:acid_fluid_block (a fluid block without an item)
+> forceload add 91384 27984 91431 28031
+sleep 2
+> fill 91400 -60 28000 91406 -56 28006 minecraft:glass
+> fill 91401 -60 28001 91405 -57 28005 biomancy:acid_fluid_block
+> fill 91410 -60 28000 91416 -56 28006 minecraft:glass
+> fill 91411 -60 28001 91415 -57 28005 minecraft:water
+> fill 91401 -56 28001 91405 -56 28005 minecraft:air
+> fill 91411 -56 28001 91415 -56 28005 minecraft:air
+> summon minecraft:item 91402.5 -56 28002.5 {Item:{id:"minecraft:oak_log",Count:1b},Tags:["vh33"]}
+> summon minecraft:item 91404.5 -56 28002.5 {Item:{id:"minecraft:iron_ingot",Count:1b},Tags:["vh33"]}
+> summon minecraft:item 91403.5 -56 28004.5 {Item:{id:"minecraft:feather",Count:1b},Tags:["vh33"]}
+> summon minecraft:item 91412.5 -56 28002.5 {Item:{id:"minecraft:oak_log",Count:1b},Tags:["vh33"]}
+> summon minecraft:item 91414.5 -56 28002.5 {Item:{id:"minecraft:iron_ingot",Count:1b},Tags:["vh33"]}
+> summon minecraft:item 91413.5 -56 28004.5 {Item:{id:"minecraft:feather",Count:1b},Tags:["vh33"]}
+sleep 10
+> cdevtest entities 91403 -58 28003 5 type=minecraft:item nbt
+> cdevtest entities 91413 -58 28003 5 type=minecraft:item nbt
+count verb=entities type=minecraft:item >= 6
+> kill @e[tag=vh33]
+> fill 91400 -60 28000 91416 -56 28006 minecraft:air
+> forceload remove 91384 27984 91431 28031
+look compare the y of each item between the first three lines (Bile) and the last three (water)
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-VH-34 | Bile lake and Bile fall place in flesh
+@group A
+@commands a solid flesh box; the lake feature placed 8 times, the fall feature at a one-open-side hole
+@pass Bile in the box after the lakes; Bile at the hole
+@fails configured features heap_bile_lake and heap_bile_fall, their data pack folder
+@absent biomancy:acid_fluid_block creativeworldgen:heap_bile_lake creativeworldgen:heap_bile_fall (fluid block without an item; features of the build)
+> forceload add 91584 27984 91631 28031
+sleep 2
+> fill 91584 -60 27984 91631 -45 28031 biomesoplenty:flesh
+repeat 8
+> place feature creativeworldgen:heap_bile_lake 91604 -48 28004
+end
+> cdevtest count 91584 -60 27984 91631 -40 28031 biomancy:acid_fluid_block
+expect verb=count block=biomancy:acid_fluid_block n=[1-9]
+> fill 91584 -60 27984 91631 -45 28031 biomesoplenty:flesh
+> setblock 91625 -50 28025 minecraft:air
+> fill 91626 -60 28025 91626 -50 28025 minecraft:air
+> place feature creativeworldgen:heap_bile_fall 91625 -50 28025
+sleep 1
+> cdevtest state 91625 -50 28025
+expect verb=state .*biomancy:acid_fluid_block
+> fill 91584 -60 27984 91631 -45 28031 minecraft:air
+> forceload remove 91584 27984 91631 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-VH-35 | A bone wreck lies in its own Bile pool and has no wood left
+@group A
+@family server/worldgen/structures
+@commands the wreck feature placed once on a flesh plain; bone, Bile and wood counted
+@pass bone blocks or bone bricks and Bile present; no planks, logs, wooden stairs, trapdoors, jigsaws or water
+@fails the wood to bone processor, the pool of the wreck feature
+@absent biomancy:acid_fluid_block creativeworldgen:heap_bone_wreck (fluid block without an item; a feature of the build)
+> forceload add 91768 27968 91847 28047
+sleep 3
+> fill 91768 -60 27968 91807 -50 28007 biomesoplenty:flesh
+> fill 91808 -60 27968 91847 -50 28007 biomesoplenty:flesh
+> fill 91768 -60 28008 91807 -50 28047 biomesoplenty:flesh
+> fill 91808 -60 28008 91847 -50 28047 biomesoplenty:flesh
+> place feature creativeworldgen:heap_bone_wreck 91808 -49 28008
+sleep 2
+> cdevtest count 91776 -60 27976 91839 -30 28039 minecraft:bone_block
+> cdevtest count 91776 -60 27976 91839 -30 28039 philipsruins:bone_bricks
+> cdevtest count 91776 -60 27976 91839 -30 28039 philipsruins:bone_bricks_stairs
+> cdevtest count 91776 -60 27976 91839 -30 28039 biomancy:acid_fluid_block
+> cdevtest count 91776 -60 27976 91839 -30 28039 #minecraft:planks
+> cdevtest count 91776 -60 27976 91839 -30 28039 #minecraft:logs
+> cdevtest count 91776 -60 27976 91839 -30 28039 #minecraft:wooden_stairs
+> cdevtest count 91776 -60 27976 91839 -30 28039 #minecraft:wooden_trapdoors
+> cdevtest count 91776 -60 27976 91839 -30 28039 minecraft:jigsaw
+> cdevtest count 91776 -60 27976 91839 -30 28039 minecraft:water
+expect verb=count block=(minecraft:bone_block|philipsruins:bone_bricks) n=[1-9]
+expect verb=count block=biomancy:acid_fluid_block n=[1-9]
+count verb=count block=(#?minecraft:(planks|logs|wooden_stairs|wooden_trapdoors|jigsaw|water)) n=0\b == 6
+> fill 91768 -60 27968 91807 -40 28007 minecraft:air
+> fill 91808 -60 27968 91847 -40 28007 minecraft:air
+> fill 91768 -60 28008 91807 -40 28047 minecraft:air
+> fill 91808 -60 28008 91847 -40 28047 minecraft:air
+> forceload remove 91768 27968 91847 28047
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 5
+@@title r1221a superflat: flesh colony awareness
+@@family server/entities/mobs
+@@feature creative_flesh
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeflesh creativecommon creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/plan_flesh_2.md feature_writeup/creative_flesh.md
+@@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/incubator
+@@prep difficulty=normal spawn-animals=false spawn-monsters=false
+
+## SQ-FTH-70 | Ten broken flesh blocks are noticed, nine are not; the same cube says it once
+@group A
+@commands a small incubator over a flesh floor; a bot breaks nine flesh blocks, then one more, then three more
+@pass no spot after nine, one spot after ten, still one message after thirteen
+@fails Awareness counters, the cube rule, HotbarMessages
+> forceload add 91984 27984 92031 28031
+sleep 2
+> fill 91984 -61 27984 92031 -61 28031 biomesoplenty:flesh
+> summon flesh_that_hates:small_scp_6106 92000 -60 28000 {Tags:["fthaw"],PersistenceRequired:1b}
+sleep 3
+> pbot spawn fthaw 92008 -60 28012 minecraft:overworld survival
+sleep 6
+> item replace entity fthaw weapon.mainhand with minecraft:diamond_axe
+> pbot break fthaw 92004 -61 28010
+> pbot break fthaw 92005 -61 28010
+> pbot break fthaw 92006 -61 28010
+> pbot break fthaw 92007 -61 28010
+> pbot break fthaw 92008 -61 28010
+> pbot break fthaw 92009 -61 28010
+> pbot break fthaw 92010 -61 28010
+> pbot break fthaw 92011 -61 28010
+> pbot break fthaw 92012 -61 28010
+sleep 2
+> cflesh awareness
+expect awareness main=\S+ .*spot=none
+> pbot break fthaw 92013 -61 28010
+sleep 2
+> cflesh awareness
+expect awareness main=\S+ .*spot=-?\d+,-?\d+,-?\d+ .*messages=1\b
+> pbot break fthaw 92014 -61 28010
+> pbot break fthaw 92015 -61 28010
+> pbot break fthaw 92003 -61 28010
+sleep 2
+> cflesh awareness
+reject awareness main=\S+ .*messages=[2-9]
+> pbot remove fthaw
+> kill @e[tag=fthaw]
+> fill 91984 -61 27984 92031 -61 28031 minecraft:grass_block
+> forceload remove 91984 27984 92031 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-FTH-71 | One hit on a flesh mob is noticed from a survival player, never from a creative one
+@group A
+@commands a small incubator and a flesh mob; a creative bot hits it, then a survival bot
+@pass no spot after the first, a spot after the second
+@fails Awareness attack trigger and its player check
+> forceload add 92184 27984 92231 28031
+sleep 2
+> fill 92184 -61 27984 92231 -61 28031 biomesoplenty:flesh
+> kill @e[type=flesh_that_hates:small_scp_6106]
+> summon flesh_that_hates:small_scp_6106 92200 -60 28000 {Tags:["fthat"],PersistenceRequired:1b}
+> summon flesh_that_hates:scp_6101 92208 -60 28010 {Tags:["fthat","fthmob"],CustomName:'"Fthmob"',PersistenceRequired:1b,NoAI:1b}
+sleep 3
+> pbot spawn fthcre 92208 -60 28012 minecraft:overworld creative
+sleep 4
+> pbot attack fthcre Fthmob weak
+sleep 1
+> cflesh awareness
+expect awareness main=\S+ .*spot=none
+> pbot remove fthcre
+> pbot spawn fthsur 92208 -60 28012 minecraft:overworld survival
+sleep 4
+> pbot attack fthsur Fthmob weak
+sleep 1
+> cflesh awareness
+expect awareness main=\S+ .*spot=-?\d+,-?\d+,-?\d+
+> pbot remove fthsur
+> kill @e[tag=fthat]
+> fill 92184 -61 27984 92231 -61 28031 minecraft:grass_block
+> forceload remove 92184 27984 92231 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 6
+@@title r1221a superflat: the AFK test
+@@family server/player/gameplay
+@@feature afk_test
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/plan_scratchpad_1214.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat
+@@prep difficulty=normal spawn-animals=false spawn-monsters=false
+
+## SQ-AFK-01 | AFK test: a right answer ends it, four wrong ones do not, the fifth lets the player through
+@group A
+@commands three tests on one bot by command
+@pass none after the right answer; still testing after the fourth wrong one; none after the fifth
+@fails the test state, maxFailures
+> forceload add 92384 27984 92431 28031
+sleep 2
+> pbot spawn afkone 92400 -60 28000 minecraft:overworld survival
+sleep 5
+> afktest status afkone
+expect \[afktest\] afkone state=none
+> afktest start afkone
+> afktest status afkone
+expect \[afktest\] afkone state=testing failures=0
+> afktest answer afkone right
+> afktest status afkone
+count \[afktest\] afkone state=none >= 2
+> afktest start afkone
+repeat 4
+> afktest answer afkone wrong
+sleep 2
+end
+> afktest status afkone
+expect \[afktest\] afkone state=testing failures=4
+> afktest answer afkone wrong
+sleep 2
+> afktest status afkone
+count \[afktest\] afkone state=none >= 3
+> pbot remove afkone
+> forceload remove 92384 27984 92431 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-AFK-02 | Mobs lose sight of a player in the test and find them again after it
+@group A
+@commands a zombie 6 blocks from a bot that can be hurt; the test open for 8 s, then answered
+@pass no damage while the test is open; damage within 15 s after it
+@fails the target event, dropping the old target
+> forceload add 92584 27984 92631 28031
+sleep 2
+> time set midnight
+> pbot spawn afktwo 92600 -60 28000 minecraft:overworld survival
+sleep 5
+> afktest start afktwo
+> pbot vulnerable afktwo on
+> summon minecraft:zombie 92600 -60 28006 {Tags:["afkz"],PersistenceRequired:1b}
+sleep 8
+> cdevtest player afktwo
+expect verb=player name=afktwo .*health=20(\.0)?\b
+> afktest answer afktwo right
+sleep 15
+> cdevtest player afktwo
+expect verb=player name=afktwo .*health=(1?\d(\.\d+)?)\b(?!\d)
+> kill @e[tag=afkz]
+> pbot remove afktwo
+> forceload remove 92584 27984 92631 28031
+look the second health is below 20
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-AFK-03 | Chunks around a player in the test unload and come back
+@group A
+@commands a bot alone on an area without forced chunks; chunk 5 away read before, 40 s into the test and 20 s after the answer
+@pass loaded, not loaded, loaded; the player's own chunk always loaded
+@fails ChunkMap.skipPlayer and the Immersive Portals chunk loader list
+> pbot spawn afkthree 92800 -60 28000 minecraft:overworld survival
+sleep 10
+> cdevtest chunk 5805 1750
+count verb=chunk chunk=5805,1750 loaded=true == 1
+> afktest start afkthree
+sleep 40
+> cdevtest chunk 5805 1750
+> cdevtest chunk 5800 1750
+expect verb=chunk chunk=5805,1750 loaded=false
+expect verb=chunk chunk=5800,1750 loaded=true
+> afktest answer afkthree right
+sleep 20
+> cdevtest chunk 5805 1750
+count verb=chunk chunk=5805,1750 loaded=true == 2
+> pbot remove afkthree
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-AFK-04 | An AFK player does not hold up the night, and cannot end it alone
+@group A
+@commands two bots, all must sleep; one ignores the test; first nobody sleeps for 8 s, then the other goes to bed
+@pass still night after the first part, morning after the second
+@fails SleepStatus count
+> forceload add 92984 27984 93031 28031
+sleep 2
+> gamerule playersSleepingPercentage 100
+> gamerule doDaylightCycle true
+> weather clear
+> time set midnight
+> pbot spawn afkfour 93000 -60 28000 minecraft:overworld survival
+> pbot spawn afkbed 93004 -60 28000 minecraft:overworld survival
+> setblock 93004 -60 28002 minecraft:red_bed[part=foot,facing=south]
+> setblock 93004 -60 28003 minecraft:red_bed[part=head,facing=south]
+sleep 5
+> afktest start afkfour
+> afktest timeout afkfour
+> afktest status afkfour
+expect \[afktest\] afkfour state=afk
+sleep 8
+> time query daytime
+expect The time is 1[89]\d\d\d
+> cdevtest sleep @a[name=afkbed] 93004 -60 28003
+sleep 10
+> time query daytime
+expect The time is \d{1,3}$
+> pbot remove afkfour
+> pbot remove afkbed
+> fill 93004 -60 28002 93004 -60 28003 minecraft:air
+> time set noon
+> forceload remove 92984 27984 93031 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 7
+@@title r1221a superflat: villager inventory access, armor and drops
+@@family server/entities/mobs
+@@feature creative_compat
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/design_mca_villager_inventory.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@prep difficulty=easy spawn-animals=false spawn-npcs=true spawn-monsters=false
+
+## SQ-CMP-70 | A stranger's inventory, armor and job commands are refused; a creative player's are not; nobody reaches a villager from afar
+@group A
+@commands a survival stranger sends three commands next to a villager; a creative bot sends inventory beside it and from 40 blocks away
+@pass no menu for the stranger; a menu beside it in creative, none from afar
+@fails VillagerAccess, the guard in VillagerCommandHandler.handle
+> forceload add 93184 27984 93263 28031
+sleep 2
+> summon mca:male_villager 93200 -60 28000 {NoAI:1b,PersistenceRequired:1b,Tags:["mcvone"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> pbot spawn mcvstr 93202 -60 28000 minecraft:overworld survival
+> pbot spawn mcvcre 93202 -60 28002 minecraft:overworld creative
+sleep 6
+> zmisc mca mcvstr mcvone inventory
+> zmisc mca mcvstr mcvone armor
+> zmisc mca mcvstr mcvone sethome
+count \[zmisc\] mca mcvstr mcvone \S+ menu=none == 3
+> zmisc mca mcvcre mcvone inventory
+expect \[zmisc\] mca mcvcre mcvone inventory menu=open
+> zmisc close mcvcre
+> tp mcvcre 93242 -60 28002
+sleep 2
+> zmisc mca mcvcre mcvone inventory
+expect \[zmisc\] mca mcvcre mcvone inventory menu=none
+> pbot remove mcvstr
+> pbot remove mcvcre
+> kill @e[tag=mcvone]
+> forceload remove 93184 27984 93263 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-CMP-71 | A worn chestplate is one item: taken from storage, dropped once at death, clothing too
+@group A
+@commands a villager with an iron chestplate in storage and leather boots on its feet turns armor on, then dies; drops counted
+@pass exactly one iron chestplate and one pair of leather boots
+@fails armor moved not copied, old clothing converted, drops of VillagerEntityMCA.die
+> forceload add 93384 27984 93431 28031
+sleep 2
+> summon mca:male_villager 93400 -60 28000 {PersistenceRequired:1b,Tags:["mcvtwo"],Inventory:[{Slot:0b,id:"minecraft:iron_chestplate",Count:1b}],ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{}],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> pbot spawn mcvown 93402 -60 28000 minecraft:overworld creative
+sleep 6
+> zmisc mca mcvown mcvtwo armor
+sleep 8
+> pbot remove mcvown
+> kill @e[tag=mcvtwo]
+sleep 2
+> cdevtest items 93400 -60 28000 12
+expect verb=items items=\S*minecraft:iron_chestplate:1\b
+expect verb=items items=\S*minecraft:leather_boots:1\b
+> forceload remove 93384 27984 93431 28031
+look when the villager had no chestplate in the NBT (the Inventory key has another form), write the item in through the creative menu and run again
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 8
+@@title r1221a superflat: Vibrant Vaults
+@@family server/blocks/tech
+@@feature vibrant_vaults
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars create_vibrant_vaults creativecommon creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/briefs/item_vault_containers.md
+@@code development/build_jars.csv
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## SQ-VBV-01 | 101 vault blocks, none of the Create 6 ones, recipes for dye and stonecutter
+@group A
+@commands registry reads; recipes of four blocks
+@pass 101 blocks; no packager, frogport, stock link, requester or gauge; every asked block has a recipe
+@fails the block list of the port; NCH recipes
+@absent create_vibrant_vaults:shipping_container create_vibrant_vaults:red_shipping_container create_vibrant_vaults:red_item_vault create_vibrant_vaults:vertical_item_vault (new blocks of the build)
+> cdevtest reg block create_vibrant_vaults:.*
+expect verb=reg kind=block regex=\S* n=101\b
+> cdevtest reg block create_vibrant_vaults:.*(packager|frogport|stock_link|requester|gauge).*
+expect verb=reg kind=block regex=\S*packager\S* n=0\b
+> cdevtest makes create_vibrant_vaults:shipping_container
+> cdevtest makes create_vibrant_vaults:red_shipping_container
+> cdevtest makes create_vibrant_vaults:red_item_vault
+> cdevtest makes create_vibrant_vaults:vertical_item_vault
+count verb=makes\sitem=\S+ n=[1-9] == 4
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-VBV-02 | Vaults join their own color and type only
+@group A
+@commands three red containers in a row, a blue one after them, a red vault after that, an undyed one last; contents size of each
+@pass the three red ones share one inventory (slots of 3 blocks), each of the others has its own
+@fails the connection helper compares block and orientation
+@absent create_vibrant_vaults:red_shipping_container create_vibrant_vaults:blue_shipping_container create_vibrant_vaults:red_item_vault create_vibrant_vaults:shipping_container (new blocks of the build)
+> forceload add 93584 27984 93631 28031
+sleep 2
+> setblock 93600 -60 28000 create_vibrant_vaults:red_shipping_container[axis=x]
+> setblock 93601 -60 28000 create_vibrant_vaults:red_shipping_container[axis=x]
+> setblock 93602 -60 28000 create_vibrant_vaults:red_shipping_container[axis=x]
+> setblock 93603 -60 28000 create_vibrant_vaults:blue_shipping_container[axis=x]
+> setblock 93604 -60 28000 create_vibrant_vaults:red_item_vault[axis=x]
+> setblock 93605 -60 28000 create_vibrant_vaults:shipping_container[axis=x]
+sleep 3
+> cdevtest be 93600 -60 28000
+> cdevtest be 93601 -60 28000
+> cdevtest be 93603 -60 28000
+> cdevtest be 93604 -60 28000
+> cdevtest be 93605 -60 28000
+expect verb=be .*Length:3
+count verb=be .*Length:3 == 1
+count verb=be .*Length:[2456] == 0
+> fill 93600 -60 28000 93605 -60 28000 minecraft:air
+> kill @e[type=item,x=93592,y=-64,z=27992,dx=24,dy=20,dz=16]
+> forceload remove 93584 27984 93631 28031
+look the second line names its controller, the other three have Length 1
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-VBV-03 | A container keeps its items when the row is cut and drops them when it goes
+@group A
+@commands 64 iron in a row of two red containers, one block broken, then the other
+@pass 64 iron in all after the two breaks
+@fails splitMulti and the drop of the block
+@absent create_vibrant_vaults:red_shipping_container (new block of the build)
+> forceload add 93784 27984 93831 28031
+sleep 2
+> setblock 93800 -60 28000 create_vibrant_vaults:red_shipping_container[axis=x]
+> setblock 93801 -60 28000 create_vibrant_vaults:red_shipping_container[axis=x]
+sleep 3
+> data merge block 93800 -60 28000 {Inventory:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:64b}]}}
+> cdevtest inv 93800 -60 28000
+expect verb=inv slot=0 item="?minecraft:iron_ingot\*64\b
+> cdevtest break 93801 -60 28000 held=minecraft:iron_pickaxe keep
+sleep 2
+> cdevtest break 93800 -60 28000 held=minecraft:iron_pickaxe keep
+sleep 2
+> cdevtest items 93800 -60 28000 8
+expect verb=items items=\S*minecraft:iron_ingot:64\b
+expect verb=items items=\S*red_shipping_container:2\b
+> forceload remove 93784 27984 93831 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 9
+@@title r1221a superflat: Creative Paths
+@@family server/player/gameplay
+@@feature creative_paths
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativepaths creativecommon creativedevtools
+@@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/design_via_romana_addon.md feature_writeup/design_desire_paths.md
+@@code development/build_jars.csv
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false allow-flight=true
+
+## SQ-CPT-01 | An old 1.1.3 link is read once as a dashed edge; broken data is ignored
+@group A
+@commands two signs 60 blocks apart with the link data of 1.1.3, a third with nonsense data
+@pass one network with two signs and one old edge; the third sign is unlinked; no error
+@fails OldLinks (six numbers as text, range check)
+> forceload add 93984 27984 94079 28031
+sleep 2
+> setblock 94000 -60 28000 minecraft:oak_sign{ForgeData:{linkedSign:"OTQwNjAuMCUtNjAuMCUyODAwMC4wJTk0MDYwLjAlLTYwLjAlMjgwMDAuMCVjcHQx"}}
+> setblock 94060 -60 28000 minecraft:oak_sign{ForgeData:{linkedSign:"OTQwMDAuMCUtNjAuMCUyODAwMC4wJTk0MDAwLjAlLTYwLjAlMjgwMDAuMCVjcHQx"}}
+> setblock 94030 -60 28010 minecraft:oak_sign{ForgeData:{linkedSign:"bm90IGEgbGluaw=="}}
+sleep 2
+> cpaths sign 94000 -60 28000
+> cpaths sign 94060 -60 28000
+> cpaths sign 94030 -60 28010
+expect \[cpaths\] sign=94000,-60,28000 linked=true edges=1 old=1
+expect \[cpaths\] sign=94060,-60,28000 linked=true edges=1 old=1
+expect \[cpaths\] sign=94030,-60,28010 linked=false
+reject (Exception|/ERROR\]).*(creativepaths|cpaths)
+> fill 94000 -60 28000 94060 -60 28010 minecraft:air replace minecraft:oak_sign
+> forceload remove 93984 27984 94079 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-CPT-02 | Charting works on a dirt path and is refused on open grass
+@group A
+@commands a bot walks 60 blocks with the Charting Map along a dirt path between two signs, then the same over grass 20 blocks beside it
+@pass a network with 8 to 16 nodes and two signs; the grass walk refused for low quality
+@fails the path tag without air, node spacing, quality check
+@absent creativepaths:charting_map (new item of the build)
+> forceload add 94184 27984 94279 28047
+sleep 2
+> fill 94198 -61 27999 94262 -61 28001 minecraft:dirt_path
+> setblock 94200 -60 28001 minecraft:oak_sign
+> setblock 94260 -60 28001 minecraft:oak_sign
+> setblock 94200 -60 28021 minecraft:oak_sign
+> setblock 94260 -60 28021 minecraft:oak_sign
+> pbot spawn cptwalk 94200 -60 28000 minecraft:overworld survival
+sleep 6
+> item replace entity cptwalk weapon.mainhand with creativepaths:charting_map
+> cpaths chart cptwalk start
+> pbot moveto cptwalk 94210 28000 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> pbot moveto cptwalk 94220 28000 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> pbot moveto cptwalk 94230 28000 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> pbot moveto cptwalk 94240 28000 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> pbot moveto cptwalk 94250 28000 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> pbot moveto cptwalk 94260 28000 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> cpaths chart cptwalk finish
+> cpaths network 94200 -60 28001
+expect \[cpaths\] network=\S+ nodes=([89]|1[0-6]) signs=2
+> tp cptwalk 94200 -60 28020
+sleep 2
+> cpaths chart cptwalk start
+> pbot moveto cptwalk 94210 28020 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> pbot moveto cptwalk 94220 28020 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> pbot moveto cptwalk 94230 28020 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> pbot moveto cptwalk 94240 28020 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> pbot moveto cptwalk 94250 28020 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> pbot moveto cptwalk 94260 28020 walk 200
+waitlog verb=pbot\.moveto bot=cptwalk end= 30
+> cpaths chart cptwalk finish
+expect \[cpaths\] chart cptwalk (finish )?result=low_quality
+> pbot remove cptwalk
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-CPT-03 | Travel: refused before discovery, from afar and while tired; works once otherwise
+@group A
+@commands on the network of SQ-CPT-02: a bot beside the first sign asks for the second
+@pass undiscovered, then arrived, then fatigue; from 30 blocks off too_far; the bot stands at the second sign
+@fails travel checks on the server
+> forceload add 94184 27984 94279 28047
+> pbot spawn cpttrav 94200 -60 28000 minecraft:overworld survival
+sleep 6
+> cpaths travel cpttrav 94200 -60 28001 94260 -60 28001
+expect \[cpaths\] travel cpttrav result=undiscovered
+> cpaths discover cpttrav 94260 -60 28001
+> tp cpttrav 94230 -60 28010
+sleep 1
+> cpaths travel cpttrav 94200 -60 28001 94260 -60 28001
+expect \[cpaths\] travel cpttrav result=too_far
+> tp cpttrav 94200 -60 28000
+sleep 1
+> cpaths travel cpttrav 94200 -60 28001 94260 -60 28001
+expect \[cpaths\] travel cpttrav result=ok
+sleep 5
+> execute positioned 94260 -60 28001 if entity @a[name=cpttrav,distance=..5] run say S1CPT ARRIVED
+expect \] S1CPT ARRIVED$
+> cpaths travel cpttrav 94260 -60 28001 94200 -60 28001
+expect \[cpaths\] travel cpttrav result=fatigue
+> pbot remove cpttrav
+> fill 94198 -61 27999 94262 -61 28001 minecraft:grass_block
+> fill 94200 -60 28001 94260 -60 28021 minecraft:air replace minecraft:oak_sign
+> forceload remove 94184 27984 94279 28047
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-CPT-04 | Desire paths count only with boots on and tracking on
+@group A
+@commands a bot without boots and tracking, with tracking only, and with both
+@pass off without boots; on with both
+@fails the tracking switch (tome and key share it)
+> forceload add 94384 27984 94431 28031
+sleep 2
+> pbot spawn cptboot 94400 -60 28000 minecraft:overworld survival
+sleep 6
+> clear cptboot
+> cpaths track cptboot
+expect \[cpaths\] track cptboot switch=off boots=false counts=false
+> cpaths track cptboot on
+expect \[cpaths\] track cptboot switch=on boots=false counts=false
+> item replace entity cptboot armor.feet with minecraft:leather_boots
+> cpaths track cptboot
+expect \[cpaths\] track cptboot switch=on boots=true counts=true
+> pbot remove cptboot
+> forceload remove 94384 27984 94431 28031
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

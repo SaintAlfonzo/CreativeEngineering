@@ -4,6 +4,9 @@
 **Type:** design doc ([layout.md](todo/layout.md) type d). Waits for the owner's approval; no code before it. Rows:
 `mod-integration #211` (the comparison, section 1), `#212` (the addon). Plan:
 [plan_scratchpad_1214.md](plan_scratchpad_1214.md), ruling R4. Follow-up: [design_desire_paths.md](design_desire_paths.md).
+Travel map, path speed, drawn terrain and the Xaero finding (`mod-integration #229`, `#230`):
+[design_via_romana_map.md](design_via_romana_map.md), waiting for the owner's review. Build brief:
+[briefs/misc_2026-12-17.md](briefs/misc_2026-12-17.md), where the checks of 2026-12-17 correct sections 1 and 3 below.
 
 ## 1. Comparison: 1.1.3 (installed) with 2.2.3 (for 1.20.1)
 
@@ -40,7 +43,8 @@ Walking a charted path is faster. The network is the data that desire paths and 
 - **License:** the 1.1.3 jar says All Rights Reserved. The author's current
   [Responsive Source License](https://github.com/RasaNovum/responsive-source-license/blob/main/LICENSE.md) encourages
   addons that use the mod's API, point to the official download and bundle nothing, and forbids sharing ports without
-  permission. It was read through a summary only: read the full text before any publishing.
+  permission. The full text was read 2026-12-17: an addon must send the player to an official source (CurseForge, Modrinth, GitHub) for
+  the jar and may bundle neither code nor art; publishing a port or backport needs permission.
 - The 2.x jar is for 1.20.1 and cannot load here. As a donor it can only be a file the player adds, from which the addon
   reads art. Without it everything still works.
 - 1.1.3 listens to plain Forge events (sign click, player tick), so the addon can take a click first and cancel it. No

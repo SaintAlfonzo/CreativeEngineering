@@ -71,6 +71,7 @@ same pass as the renames.
 |---|---|---|---|---|
 | `ABD-` | [abnormals_delight.md](../abnormals_delight.md) | CQ-ABD (1), SQ-ABD (5) |  |  |
 | `AE-` | [armor_effects.md](../armor_effects.md) |  | briefs/potions_effects.md |  |
+| `AFK-` | [briefs/misc_2026-12-17.md](../briefs/misc_2026-12-17.md) | CQ-AFK (1), SQ-AFK (4) | move to the AFK test's writeup when built | new 2026-12-17, drafted tests |
 | `AL-` | [alcohol.md](../alcohol.md) |  | briefs/alcohol_brewinport.md |  |
 | `AR-` | [archery.md](../archery.md) |  |  |  |
 | `ATM-` | [creative_atmosphere.md](../creative_atmosphere.md) | SQ-ATM (2) |  | the old-save check of the merge (batches r1216e) |
@@ -98,6 +99,7 @@ same pass as the renames.
 | `CNS-` | [comfort_nourishment.md](../comfort_nourishment.md) | SQ-CNS (3) |  | the Common namespace wave 9 rows that used `SQ-CNS-` are `SQ-CSN-` (section 2) |
 | `CORN-` | [corn_delight.md](../corn_delight.md) | CQ-CORN (1), SQ-CORN (9) |  | new 2026-11-16, was CN- (README only; cans.md owns CN-); queue SQ-CN and CQ-CN become SQ-CORN, CQ-CORN |
 | `CP-` | [can_parity.md](../can_parity.md) | SQ-CP (1) |  |  |
+| `CPT-` | [design_via_romana_addon.md](../design_via_romana_addon.md) | CQ-CPT (2), SQ-CPT (4) | design_desire_paths.md, briefs/misc_2026-12-17.md; move to the Creative Paths writeup when built | new 2026-12-17, drafted tests |
 | `CR-` | [crops.md](../crops.md) |  | briefs/farming_crops.md, briefs/farming_wild-crops.md |  |
 | `CRN-` | [archive/carnivore.md](../archive/carnivore.md) |  |  |  |
 | `CS-` | [curios_slots.md](../curios_slots.md) | CQ-CS (1), SQ-CS (8) |  |  |
@@ -193,6 +195,7 @@ same pass as the renames.
 | `RA-` | [recipes_magic.md](../recipes_magic.md) |  | creative_magic.md, briefs/recipes_magic.md |  |
 | `RB-` | [remainder_buffer.md](../remainder_buffer.md) | SQ-RB (2) |  |  |
 | `RC-` | [recipes_cooking.md](../recipes_cooking.md) |  | briefs/recipes_cooking.md |  |
+| `RCL-` | [texture_sources.md](../texture_sources.md) | CQ-RCL (2), SQ-RCL (1) | briefs/misc_2026-12-17.md | new 2026-12-17, sprites recolored while the game loads, drafted tests |
 | `RD-` | [rustic_delight.md](../rustic_delight.md) | SQ-RD (34) | plan_1.0.3.md |  |
 | `RE-` | [recipes_engineering.md](../recipes_engineering.md) | SQ-RE (1) | briefs/recipes_engineering.md |  |
 | `REL-` | [plan_1.3.1.md](../plan_1.3.1.md) |  |  | doc-local ruling id (owner, 2026-12-05), not a test |
@@ -241,6 +244,7 @@ same pass as the renames.
 | `UD-` | [unusual_delight.md](../unusual_delight.md) |  |  |  |
 | `UPG-` | [plan_rowfix_r1118.md](../plans_archive/plan_rowfix_r1118.md) section 4 | SQ-UPG (0) |  | new 2026-11-18: the 1.2.02 upgrade section (a world built on the 1.2.02 jars in `deploy/latest/mods/`, booted on the current jars; owner ruling 1); replaces the dev-jar old-save fixtures |
 | `VB-` | [alcohol_part_b.md](../alcohol_part_b.md) |  | briefs/alcohol_vineryport.md, alcohol.md |  |
+| `VBV-` | [briefs/item_vault_containers.md](../briefs/item_vault_containers.md) | CQ-VBV (1), SQ-VBV (3) | briefs/misc_2026-12-17.md; move to the Vibrant Vaults writeup when built | new 2026-12-17, drafted tests |
 | `VD-` | [veggies_delight.md](../veggies_delight.md) |  |  |  |
 | `VH-` | [visceral_heap.md](../visceral_heap.md) | CQ-VH (5), SQ-VH (14) | plan_visceral_heap.md |  |
 | `VJ-` | [vinery_jei.md](../vinery_jei.md) |  |  |  |

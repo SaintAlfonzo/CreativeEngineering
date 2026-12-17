@@ -15,4 +15,50 @@ D61, D62, D71 and D87 and the approval of [design_mca_clothes.md](design_mca_clo
 decisions fields of `ports/featureporting #2`, `mod-integration #202`, `biomes #29` and `mod-integration #210`. D97 is
 ruled (R95): the climate-family direction (`sky-structures #3`) replaces it.
 
-No open questions right now; the file stays for reuse by testing and fixes.
+Open since 2026-12-17: D100 to D124 (no D109), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
+a default, marked "(agent default, 2026-12-17)", that a build follows until you answer. D117 to D121 belong to the review you
+asked for in R100: nothing is built from them before your answer.
+
+## Small numbers and looks
+
+| # | Question | Default (agent default, 2026-12-17) | Other choice |
+|---|---|---|---|
+| D100 `gear-tuning #7` | R75: amethyst hat between gold (2) and diamond (3). There is no whole number between | armor 2 with toughness 1; diamond 3 with toughness 2 (its helmet's value), gold 2 | amethyst 3 without toughness |
+| D101 `gear-tuning #7` | R75 names an iron hat; none exists | no new hat | add one: needs an art pick |
+| D102 `tnt-and-portal #44` | What do +5 enchantability do? | better enchantments at the table; the level costs shown there stay the same. New stat "Enchanting Aptitude" | none in this version of the game |
+| D103 `tnt-and-portal #44` | Who gets it, and what about old worlds? | the player whose flint lit the frame; earlier failures do not count, the next one does; dispensers give nobody anything | give it to all old players |
+| D104 `structure-contents #3` | Philips blocks already placed in old worlds | they stay as they are; only new structures, loot and recipes change | swap them in saves too |
+| D105 `structure-contents #6` | Share of cracked bone | 35 percent of the bone blocks in teeth and spines | another share |
+| D106 `metal-and-materials #3`, `structure-contents #7` | Your approved recolors (R33, R98) start from art that may not be shared: Updated Engineering has no license file, Philips Ruins is All Rights Reserved | made while the game loads from the player's own files, as you ruled for rose gold (R92). Same look as the approved pictures, nothing in our jar. Without the files the old look stays. The ingots keep the hex lists of silver and nickel | keep baked files on your computer only |
+| D107 `metal-and-materials #4` | Which Create Deco gold blocks? | all building blocks, four lamp colors; no coin stack | with coins |
+| D108 `tnt-and-portal #42` | Start value of the Nether portal option | off as an option: portals look as today until a player turns the view off | closed view for everybody |
+
+## Bile, wrecks, AFK test, villagers
+
+| # | Question | Default (agent default, 2026-12-17) | Other choice |
+|---|---|---|---|
+| D110 `mod-integration #77` | Biomancy already has an item named Bile | fluid "Bile", bucket "Bile Bucket", the item keeps its name | rename the item too |
+| D111 `mod-integration #77` | Acid already does about as much damage as lava, also to flesh mobs, and eats leaves, moss and copper near it | keep the damage; flesh mobs are immune; what it eats stays as Biomancy has it until `mod-integration #78` | weaker damage |
+| D112 `mod-integration #199` | Where do the wrecks come from? | vanilla and Revamped Shipwrecks pieces up to 28 blocks long, turned to bone while the world generates, each in its own Bile pool, about 1 in 6 chunks; every third has a chest | fewer, or also the big Unwrecked Ships hulls |
+| D113 `misc-gameplay #11` | R20 takes AFK players out of the sleep count, R74 counts them; "AFK gains" is not defined | an AFK player counts as asleep, but only when somebody really sleeps; no experience orbs and no fishing catch while AFK; part of Creative Compat; also on in singleplayer | other gains |
+| D114 `mob-and-block-tweaks #11` | R85 trusts "any rank in a village". The game gives every newcomer the rank Peasant, so that would open all inventories to everyone | Merchant, the first rank a player earns | Peasant, as written |
+
+## Roads
+
+| # | Question | Default (agent default, 2026-12-17) | Other choice |
+|---|---|---|---|
+| D115 `mod-integration #212` | How does a player pick a destination before the travel map is approved? | a list of discovered signs with distance, drawn with Via Romana's own art | no travel until the map is there |
+| D116 `mod-integration #212` | How does the player get the 2.2.3 file? | the game downloads it from Modrinth at the first start, as for the Create 6 looks; it is never in the pack's files. If that fails: the addon is off and a chat line says what is missing | every player adds it by hand |
+| D117 review, `mod-integration #229` | When is a sign discovered? | charted, clicked, or passed within 10 blocks | only when clicked |
+| D118 review | How fast is a charted road? | 1.40, as Via Romana 2 and as concrete here; faster blocks keep their own speed | 1.25, like brick |
+| D119 review | Drawn terrain | the server draws it from chunks that are loaded anyway, 10 chunks around the roads ([options](design_via_romana_map.md)) | none |
+| D120 review | Terrain in the Nether and in caves | none, roads on plain parchment | a slice at the road's height |
+| D121 review, `mod-integration #230` | Drawing the roads on Xaero's World Map works, without changing Xaero's mod. Before or instead of the drawn terrain? | after the travel map; terrain stays | Xaero layer first, terrain dropped |
+| D123 `mod-integration #213` | What may a trail not touch? | claimed land of others, block entities and what carries them; at most 8 blocks change per tick | no limit in claims |
+| D124 `mod-integration #214` | Snow needs two places in Snow Real Magic, not one | both are hooked, first and further layers; blizzard snow and hand-placed snow are unchanged | first layer only |
+
+## New blocks
+
+| # | Question | Default (agent default, 2026-12-17) | Other choice |
+|---|---|---|---|
+| D122 `mod-integration #201` | R94: "all the blocks that mod adds". 64 of them and the gauge color machines of Create 6, which the pack does not have | the 101 vault and container blocks; own jar with the mod's own ids | also wait for the rest with a Create 6 update |

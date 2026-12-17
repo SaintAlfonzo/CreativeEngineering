@@ -169,6 +169,9 @@ world (`sky-structures #1`, `structure-contents #4`); blocks and mobs (`new-bloc
 
 ## Running changes
 
+- 2026-12-17: [build brief](briefs/misc_2026-12-17.md) of the open rows in 12 parts, defaults D100 to D124 in the decisions doc, test rows
+  r1221a (not run). `mod-integration #229` and `#230` written as [design_via_romana_map.md](design_via_romana_map.md); `#229` waits for the review
+  (R100). Nothing built.
 - 2026-12-16: every row that needed no approval, pin or missing part is built, installed and tested (runs r1216o, r1216m2,
   r1216g; verdicts in [scratch_run_2026-12-16.md](testing/scratch_run_2026-12-16.md)). Open: `mod-integration #196` waits for the bile fluid
   (`#77`), `tnt-and-portal #42` for D96, the design rows for approval.
