@@ -421,6 +421,8 @@ do {"wait": 20}
 > fill 8010 120 6 8012 122 6 create:ornate_iron_window
 > setblock 8016 120 6 minecraft:barrel[facing=up]
 > setblock 8016 120 5 creativeengineering:item_hatch[facing=south]
+> setblock 8018 120 6 minecraft:barrel[facing=up]
+> setblock 8018 120 5 creativeengineering:item_hatch[facing=south,open=true]
 > item replace entity @s hotbar.0 with creativeengineering:industrial_iron_window
 > item replace entity @s hotbar.1 with creativeengineering:industrial_iron_window_pane
 > item replace entity @s hotbar.2 with creativeengineering:item_hatch
@@ -429,7 +431,7 @@ do {"look": {"from": "8007.5 122.0 1.0", "at": "8007.5 121.4 6.5"}}
 do {"wait": "chunks"}
 do {"wait": 10}
 shot windows hide=hud
-do {"look": {"from": "8016.5 121.4 2.5", "at": "8016.5 120.5 5.5"}}
+do {"look": {"from": "8017.5 121.6 2.0", "at": "8017.5 120.5 5.5"}}
 do {"wait": 10}
 shot hatch hide=hud
 do {"screen": "inventory"}
@@ -442,7 +444,7 @@ do {"tooltip_text": "creativeengineering:item_hatch", "expect": "Item Hatch"}
 > fill 8000 119 0 8020 128 12 minecraft:air
 > forceload remove 8000 0 8023 15
 do {"macro": "clean_shot_end"}
-look windows: a 3 x 3 window and pane whose frame runs around the whole wall, with no frames between the blocks (the ornate iron one beside them joins only top to bottom), with the Create 6 sprites of renders/create6_iron_windows.png; hatch: flat on the barrel, door closed; items: pane flat, window and hatch as blocks
+look windows: a 3 x 3 window and pane whose frame runs around the whole wall, with no frames between the blocks (the ornate iron one beside them joins only top to bottom), with the Create 6 sprites of renders/create6_iron_windows.png; hatch: flat on the barrels, left or right the open one, neither with the purple missing look; items: pane flat, window and hatch as blocks
 
 ## CQ-CSIX-03 | Wrench menu: ring of facings for a shaft and a hopper, none for stone
 @group client

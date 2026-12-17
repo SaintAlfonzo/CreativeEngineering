@@ -308,3 +308,19 @@ Server drives `perf/runs/r1219b` (jars of 2a9583e7c), `r1219c` (rows corrected) 
 | SQ-CSIX-08 | PASS (r1219d) | Waxed Weathered Copper ends as Copper Block, Oxidized Copper Shingles as clean shingles; both axes at damage 0; 40 + 30 recipes |
 | SQ-CSIX-10 | PASS (r1219d) | the bot with three pieces was killed at 14:25:59, the hidden one had 20 health then, and was killed only after it stood up |
 | SQ-CSIX-09 | PASS (r1219f) | train assembled and running; 53 samples in 30 s, none in the train map; overworld 5.6 ms a tick. Two faults before it: the first bogey has to stand one block past the station mark |
+
+Client, `perf/runs/r1219ac` (client2_res to client5_res). The readings are the agent's, the owner decides the looks.
+
+| ID | Verdict | Reading |
+|---|---|---|
+| CQ-OXD-56 | OWNER | every stage matches the copper block beside it; levels, lava and powder snow show; tooltip "Oxidation: Weathered", "Level 2 / 3" ([above](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-56_above.png), [WTHIT](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-56_wthit.png)) |
+| CQ-OXD-59 | OWNER | two sprays with name, help line and 128 uses; filling and mixing recipes ([coating](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-59_coating.png), [oxidizer](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-59_oxidizer.png), [filling](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-59_filling.png), [mixing](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-59_mixing.png)). First run BATCH-FAULT: the pattern hit the item id line |
+| CQ-CSIX-03 | OWNER | five positions for the hopper, three for the shaft, no menu on stone ([hopper](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-03_hopper.png), [shaft](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-03_shaft.png)). First run BATCH-FAULT: capture driver older than the row |
+| CQ-CSIX-12 | OWNER | box while sneaking, cardboard armor while standing ([box](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-12_box.png), [standing](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-12_standing.png)) |
+| CQ-CSIX-14 | OWNER | hatch on its block, window and pane join at corners ([windows](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-14_windows.png), [hatch](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-14_hatch.png)) |
+| CQ-CSIX-01 | OWNER | Xaero: tracks on the map's own track blocks, two stations, the train in three places, off and on ([at the station](../../test_captures/judgement/qrun_r1219a_trainmap_res/CQ-CSIX-01_train_tooltip.png), [running](../../test_captures/judgement/qrun_r1219a_trainmap_res/CQ-CSIX-01_running_3.png), [off](../../test_captures/judgement/qrun_r1219a_trainmap_res/CQ-CSIX-01_switched_off.png)). The button's tooltip is not shown: the overlay reads the real mouse, not the driver's |
+| CQ-CSIX-02 | OWNER | FTB Chunks: the same drawing, button beside the claim button, one tooltip at a time ([at the station](../../test_captures/judgement/qrun_r1219a_trainmap_res/CQ-CSIX-02_train_tooltip.png), [running](../../test_captures/judgement/qrun_r1219a_trainmap_res/CQ-CSIX-02_running_2.png), [off](../../test_captures/judgement/qrun_r1219a_trainmap_res/CQ-CSIX-02_switched_off.png)). First run BATCH-FAULT: the driver clicked only the key mapping, FTB Chunks listens to Forge's key event |
+
+A client without Xaero's World Map and FTB Chunks starts, loads a world and runs CQ-CSIX-03 (CSIX-22 done).
+
+Found in that log: the open model of the item hatch did not find its parent, so an open hatch had the missing look. Fixed; CQ-CSIX-14 reruns with an open hatch beside the closed one. Eight new items have no item physics rule yet (cauldron, two sprays, window, pane, hatch, and two older ones).
