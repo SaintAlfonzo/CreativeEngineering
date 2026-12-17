@@ -61,6 +61,6 @@ Full options: [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_decisions
 
 | # | Question | Recommended |
 |---|---|---|
-| D87 | Where do new skins come from? | The agent searches for skins with an open license, you pick from a sheet |
-| D88 | Which MCA outfits go? | The 9 exact copies, plus the ones you name from the sheets |
-| D89 | Which parts? | Top, bottom, shoes and hat |
+| D87 | Where do new skins come from? | Open: the owner wants a list of mod names with skins and licenses (`mod-integration #231`). Recommended: the agent searches for skins with an open license, you pick from a sheet |
+| D88 | Which MCA outfits go? | Pinned for a later low-priority skin customization item (owner, 2026-12-16, R86) |
+| D89 | Which parts? | Pinned for a later low-priority skin customization item (owner, 2026-12-16, R86) |

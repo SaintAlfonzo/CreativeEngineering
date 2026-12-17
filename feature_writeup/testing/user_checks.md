@@ -14,7 +14,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 ## Reviews the owner asked for (2026-12-16)
 
 - **Copper cauldron art** (owner) look at the four stages in [copper.png](../renders/opening_1216/copper.png), rows "Cauldron side" and "Cauldron inner" -> pick or name other art; nothing is built yet | `blocks/new #16`
-- **All cannonballs** (owner) creative mode, get and place or fire each: `blocky_siege:cannon_ball_0` to `cannon_ball_7`, `blocky_siege:giant_cannon_ball`, `oldguns:medium_iron_cannonball`, `oldguns:medium_metal_cannonball` -> which stay, merge or go | `feature-porting #2`, `mod-integration #202`
+- **All cannonballs** (owner) creative mode, get and place or fire each: `blocky_siege:cannon_ball_0` to `cannon_ball_7`, `blocky_siege:giant_cannon_ball`, `oldguns:medium_iron_cannonball`, `oldguns:medium_metal_cannonball` -> which stay, merge or go; the result also decides D61 and D62 of plan_scratchpad_1214_decisions.md (owner, 2026-12-16) | `feature-porting #2`, `mod-integration #202`
 
 ## Looks of the 2026-12-16 run
 

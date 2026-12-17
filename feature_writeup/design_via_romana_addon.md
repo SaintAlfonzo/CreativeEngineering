@@ -77,7 +77,7 @@ Full options: [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_decisions
 
 | # | Question | Recommended |
 |---|---|---|
-| D72 | Which features first? | Graph, charting, sign links, travel map without terrain, path speed |
-| D73 | Replace the 1.1.3 sign travel or run beside it? | Replace, reading old links once |
-| D74 | Screens without the 2.x donor jar? | Plain vanilla-style screens |
-| D75 | Own mod or part of Creative Compat? | Own mod, "Creative Paths", shared with desire paths |
+| D72 | Which features first? | Ruled (owner, 2026-12-16, R76): all but the travel map, path speed and drawn terrain are built first; those three are defined here first (`mod-integration #229`); drawing the path on Xaero's map is investigated (`#230`); undiscovered signs cannot be traveled to and no path is drawn to them |
+| D73 | Replace the 1.1.3 sign travel or run beside it? | Ruled: replaced (owner, 2026-12-16, R77) |
+| D74 | Screens without the 2.x donor jar? | Ruled: the addon requires the donor jar, no fallback screens (owner, 2026-12-16, R78) |
+| D75 | Own mod or part of Creative Compat? | Ruled: Creative Paths holds all Via Romana behavior and acts as the backport addon (owner, 2026-12-16, R79) |

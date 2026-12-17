@@ -25,7 +25,8 @@ One code session at a time; each phase ends as section 4 says.
 | O5 More copper | `potions/effects #21` | R61, R65, R66, R68 to R71 | nothing |
 | O6 Iron and rust | `mod-integration #62`, `mod-integration #106`, `generators-and-tests #79` | R55, R62 to R64 | nothing |
 | O7 Investigations | `mod-integration #171`, `mod-integration #188` | R9, R46 | reports only |
-| Pinned | `shields #7`, `interface #31`, `blocks/new #16`, `jei-ordering #12`, `mod-integration #206` (R72 to R75); `mod-integration #96` (redstone acid deoxidizes; [plan_flesh_2.md](../plan_flesh_2.md)); boilers and train boilers merge (R53) | | owner unpins |
+| O8 Owner rulings 2026-12-16 | `mod-integration #218` to `#226`, `#227`, `#228`, `interface #42`; `shields #7`, `interface #31`, `blocks/new #16`, `jei-ordering #12`, `mod-integration #206` unpinned (R76 to R85) | R76 to R85 | the owner's look after the re-renders (R81, R82) |
+| Pinned (until 2026-12-16) | `shields #7`, `interface #31`, `blocks/new #16`, `jei-ordering #12`, `mod-integration #206` (R72 to R75); `mod-integration #96` (redstone acid deoxidizes; [plan_flesh_2.md](../plan_flesh_2.md)); boilers and train boilers merge (R53) | | owner unpins |
 | Testing | `mod-integration #28`, `mod-integration #31`, `mod-integration #32`, `mod-integration #33`, `mod-integration #34`, `mod-integration #35`, `mod-integration #105`, `mod-integration #140`, `mod-integration #147`, `mod-integration #152`, `mod-integration #153`, `mod-integration #156`, `mod-integration #157`, `mod-integration #158`, `mod-integration #159`, `mod-integration #160`, `metal-and-materials #2`, `jei-ordering #9`, `generators-and-tests #66`, `performance-and-server #24` | R55 | owner's looks in a new Oxidized Test world, after O1 and O2 |
 
 O2 replaces what `mod-integration #156` tests, and O1 removes what `mod-integration #157`, `mod-integration #160` test for coins: skip those checks.
@@ -205,6 +206,16 @@ Listed so nothing is assumed covered. No art means no oxidation (texture rule: n
 | R73 | Copper cauldron | clear | "mark a review for the copper cauldrons": owner review in [user_checks.md](../testing/user_checks.md) | 2026-12-16 | chat 2026-12-16 |
 | R74 | JEI copper group and washing recipes | clear | "pin for later": `jei-ordering #12` is Pinned | 2026-12-16 | AskUserQuestion 2026-12-16 |
 | R75 | Copper door hitbox | clear | "pin for later": `mod-integration #206` is Pinned; the ruled test world fixes (R55) go on | 2026-12-16 | AskUserQuestion 2026-12-16 |
+| R76 | D16 small parts of Create 6 | clear | All of a to d: P1 train map on Xaero's and FTB Chunks maps, P2 wrench facing menu, P3 copying clipboards, filters and schedules by crafting, P4 spouts fill cauldrons and make mud (script), P5 deployers with an axe scrape copper items (script), A1 item hatch, A2 cardboard stealth, A3 ComputerCraft control; rows `mod-integration #218` to `#225` (P1 to P5, A1 to A3) | 2026-12-16 | owner, 2026-12-16 |
+| R77 | D17 package logistics | clear | Skip | 2026-12-16 | owner, 2026-12-16 |
+| R78 | D14 washing recipes | clear | Fan washing, one stage per wash, for all but the SecurityCraft reinforced blocks; acid stays pinned (`jei-ordering #12`) | 2026-12-16 | owner, 2026-12-16 |
+| R79 | D15 copper door hitbox | clear | Fix the test world, then check one hand-placed door (`mod-integration #206`) | 2026-12-16 | owner, 2026-12-16 |
+| R80 | D20 copper sprays (`mod-integration #188`) | clear | Both sprays and the two mixer fluids with spout filling, as upstream (`mod-integration #226`) | 2026-12-16 | owner, 2026-12-16 |
+| R81 | D10 aged copper shield (`shields #7`) | clear | Re-render with the wood and other parts that the other copper_casing swaps masked out excluded (palette-swap only the metal); the owner looks again before it ships | 2026-12-16 | owner, 2026-12-16 |
+| R82 | D11 copper cauldron (`blocks/new #16`) | clear | Variant a stands (vanilla cauldron, weathered and oxidized leak). Re-palette: every stage but exposed looks good; for exposed exclude the lightest orange colors from the source palette so it reads greener; owner's tools only; then owner look | 2026-12-16 | owner, 2026-12-16 |
+| R83 | D12 wax icon (`interface #31`) | clear | Top left corner on every item of any mod; a per-item list for other corners comes later (`interface #42`) | 2026-12-16 | owner, 2026-12-16 |
+| R84 | D13 copper in JEI (`jei-ordering #12`) | clear | Every copper stage shows in JEI in the order of where its parent copper block would sit, not as a group at the end | 2026-12-16 | owner, 2026-12-16 |
+| R85 | D18 iron windows, D19 Create 6 looks | open | Neither decided: both are rendered side by side first (D18 industrial and weathered iron windows; D19 old against new per family), then the owner picks. Render rows `mod-integration #227`, `#228`. Defaults hold (skip; keep 0.5.1 look) | 2026-12-16 | owner, 2026-12-16 |
 - 2026-12-13: test-row ruling: SQ-OXD-08 retired. (owner, 2026-12-13; [orchestration_2026-12-13b.md](testing/orchestration_2026-12-13b.md))
 
 ## 4. Phases (build order)

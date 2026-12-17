@@ -79,6 +79,28 @@ Rows: `python3 tools/todo.py find --plan plan_scratchpad_1214.md --open`. Open d
 | R67 | Ingots, Philips Ruins blocks: "pin for later" | `metal-and-materials #3`, `structure-contents #3` Pinned | 2026-12-16 | AskUserQuestion 2026-12-16 |
 | R68 | Agent defaults for plan M: "pin for later" | `tnt-and-portal #44`, `misc-gameplay #11`, `gear-tuning #7`, `biomes #29` Pinned | 2026-12-16 | AskUserQuestion 2026-12-16 |
 | R69 | Design docs: "Early, alongside" | The five design docs are written while plans O and A are built | 2026-12-16 | AskUserQuestion 2026-12-16 |
+| R70 | D63 (`recipes/metal #7`) | Gear (golden tools and armor) needs real gold; golden food, including the golden apple, takes any gold (rose gold too). Gear is the only part that needs real gold; replaces R63's reading | 2026-12-16 | owner, 2026-12-16 |
+| R71 | D64 (`mod-integration #197` to `#199`) | The owner builds houses and greenhouse later (`#197`, `#198` stay Pinned); bile lakes use Biomancy's bile and acid fluid, no new Bile fluid; the agent scripts bone shipwrecks and placement (`#199` unpinned) | 2026-12-16 | owner, 2026-12-16 |
+| R72 | D66 (`metal-and-materials #3`) | Redraw only the three ingots of R33 (red electrum, silver, nickel); unpinned | 2026-12-16 | owner, 2026-12-16 |
+| R73 | D68 (`tnt-and-portal #44`) | +5 enchantability, once, kept through death; unpinned | 2026-12-16 | owner, 2026-12-16 |
+| R74 | D69 (`misc-gameplay #11`) | While AFK: counts for sleep, mobs cannot see the player, the world is blurred while in the captcha, and chunks stop ticking and loading while in the captcha (aggressive, configurable, default on); unpinned | 2026-12-16 | owner, 2026-12-16 |
+| R75 | D70 (`gear-tuning #7`) | Novice hat has the leather helmet value; gold, iron and diamond hats match their helmets; amethyst sits between gold and diamond; unpinned | 2026-12-16 | owner, 2026-12-16 |
+| R76 | D72 (`mod-integration #211`, `#212`) | Everything is built first except the travel map, path speed and drawn terrain, which are defined in the design doc first (`mod-integration #229`); investigate drawing the path on Xaero's map, even only via the Via Romana map widget outline and controls (`#230`); signs not discovered cannot be traveled to and no path is drawn to them | 2026-12-16 | owner, 2026-12-16 |
+| R77 | D73 | Replaced: old links are read once and keep working, dashed until charted again | 2026-12-16 | owner, 2026-12-16 |
+| R78 | D74 | The addon requires the donor jar; no vanilla-style fallback screens | 2026-12-16 | owner, 2026-12-16 |
+| R79 | D75 | Creative Paths mod holds all Via Romana behavior and acts as the backport addon | 2026-12-16 | owner, 2026-12-16 |
+| R80 | D76 (`mod-integration #213`) | Any block in the ground list may change, placed or not | 2026-12-16 | owner, 2026-12-16 |
+| R81 | D77 | 8 chunks and 5 minutes | 2026-12-16 | owner, 2026-12-16 |
+| R82 | D78 | The tome is a green or brown dyed book; the delete tool uses the same texture as the Via Romana tool | 2026-12-16 | owner, 2026-12-16 |
+| R83 | D79 | Up to 80 percent fewer snow layers on the best paths, about 20 percent on a plain footpath | 2026-12-16 | owner, 2026-12-16 |
+| R84 | D80 to D82 (`mod-integration #200`) | Living mobs walk to a remembered spot and new spawns favor it; extra spawns until the tank is half empty; hotbar message "The flesh has noticed you."; design approved with these | 2026-12-16 | owner, 2026-12-16 |
+| R85 | D83 to D86 (`mob-and-block-tweaks #11`) | Allowed players take and put in anything except guards' free armor; four clothing slots; villagers get weather clothing from their own inventory and also from chests in their home; a friend is 40 hearts or any rank in a village; design approved with these | 2026-12-16 | owner, 2026-12-16 |
+| R86 | D88, D89 (`mod-integration #210`) | Pinned for a later low-priority skin customization item (outfits to remove, mixable parts); marked in design_mca_clothes.md | 2026-12-16 | owner, 2026-12-16 |
+| R87 | D90 (`interface #36`, `releases #7`) | Replace the five client files once at the next release (`interface #43`); the old ones stay in config/creativecommon/replaced_player_files/ | 2026-12-16 | owner, 2026-12-16 |
+| R88 | D93 (`mod-integration #209`) | Install nothing; `kitchen #45` design starts from Cuisine Delight's skillet rules when unpinned | 2026-12-16 | owner, 2026-12-16 |
+| R89 | D94 (`mod-updates #6`) | Leave out all newer Supplementaries features; the cannonball is the only one still open (D61) | 2026-12-16 | owner, 2026-12-16 |
+| R90 | D95 (`performance-and-server #47`) | Update Distant Horizons to 3.4.1 and measure; no Turbo (`performance-and-server #49`) | 2026-12-16 | owner, 2026-12-16 |
+| R91 | D96 (`tnt-and-portal #42`) | A client option: Nether portal blocks show purple with a black starry void texture on the far end until the player walks through | 2026-12-16 | owner, 2026-12-16 |
 
 ## Order
 

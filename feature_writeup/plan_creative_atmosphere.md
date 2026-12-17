@@ -1899,6 +1899,20 @@ Defaults approved with CA-20 (all numbers are config values):
 | `temperature #153`, `#147` | blizzard snow at twice the speed and particles; HUD state every 2 s |
 | `misc-gameplay #12` | sand winds 1.5x height, 1.5 to 2x radius |
 
+### 16.2 Rulings of 2026-12-16 (owner, from the decisions doc)
+
+| # | Row | Ruling |
+|---|---|---|
+| CA-28 | `temperature #153` | Any snowy thunderstorm is a blizzard, identical in all biomes (drop the winter and seasonal-biome condition) (owner, 2026-12-16). To build: the code changes |
+| CA-29 | `temperature #139` | Icicle landings stay as built (segments broken by fall height, every landing from half a block up hurts) (owner, 2026-12-16) |
+| CA-30 | `temperature #136` | Heater air fill matches Cold Sweat's room (air fill) size limits and big rooms are allowed; the 200 and 1000 block caps are replaced (owner, 2026-12-16). To build: an agent first looks up Cold Sweat's air fill limits |
+| CA-31 | `misc-gameplay #14` | One system sets gravity in the End: 50% of the Overworld by default (configurable); falling acceleration and maximum fall speed are 50%; damage thresholds double (minimum fall distance before damage doubled, each damage step takes 2x the blocks of the Overworld). Replaces the "5 safe blocks, half damage" rule and Create: Gravity's 0.925 shrinking, which must not stack with it; supersedes CA-12 on this point (owner, 2026-12-16). To build |
+
+*Pinned rows, owner follow-ups of 2026-12-16:* `temperature #130` (CA-Q1) stays pinned; the art for both icon options
+is rendered first (`temperature #163`). `temperature #99` (CA-Q2) stays pinned; other mods are searched online for snowshoe
+or boot art (`temperature #164`). `temperature #160` and `#150` (CA-Q3) stay pinned; the real thermometer source textures
+are extracted and linked (`temperature #165`).
+
 ## 17. Build notes (2026-12-16, code read, nothing run)
 
 Causes and premises:
