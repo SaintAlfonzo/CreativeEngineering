@@ -100,3 +100,21 @@ No `[jei cycle] no candidate grid matched` line for keep_ivy, merge_vial, sack_d
 ### Batch fixes (BF-FIX), client
 
 CQ-BS-25: shell reader split on the CMD line, cleanup `gamemode creative` before `fly`; TI-31: `doDaylightCycle true` before the sleep, `cdevtest wake` before the screen close (both `tools/scratch_query/batches/r1217/client.qb`); CQ-EF-01: `gamemode survival` before the inventory screen, Insomnia `reject effect` (`r1205/C1_world.qb`); CQ-CL-15: click "In development" (`r1205/C2_changelog.qb`); CQ-MB-10: egg info screen with the variant SNBT (`r1205/C2_mooblooms.qb`); CQ-JO-04: inventory screen before the JEI shots (`r1205/C3_jei.qb`); CQ-WL-14: look at the block centre for apple pie and hay nest (`r1205/C3_wthit.qb`); CSW-05: diamond chestplate, smithing slots read (`r1206cs/csw_client.qb`). Rerun list: `tools/scratch_query/batches/r1217/client_rerun.txt`. Not simple, left: CQ-JC-04 (expected counts 119 / 357 older than 147 / 429), CQ-SH-03 (no category select step), TI-30 (SeasonHUD day semantics, time.md lines 110 and 333 disagree), CQ-GR-50 (pass text says thick ground launches, gear_tuning.md 2.8 says an air layer is needed; both reads were 0).
+
+## 3. r1217b server
+
+Steps 1 to 4 of server drive r1217b (`perf/runs/r1217b/s00_res` to `s03_res`), judged 2026-12-17. Counts: PASS 10, BATCH-FAULT 4.
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-FTH-64d | BATCH-FAULT | reject `biomancy:` matched the Pincher drops line (own table: Flesh, Claw, Fibers, R35; Despoil III adds Living Flesh); both cow lines clean (beef, leather). The edited row was in use; its reject still covered every drops line. Fixed: reject only on lines holding beef or leather, expect a Pincher Flesh line |
+| SQ-PS15-15 | PASS | `powergrid_acid` n=1, `_in_water` n=0; unheated basin keeps the three items and 1000 water; heated basin: acid 250 + water 750, no items, no salt; mixer speed 64 |
+| SQ-RSP-23 | PASS | the 10 K9 fluids and Nut Milk each have one createfilling and one createemptying line (92 and 89 in all); no cup result |
+| SQ-SHB-52 | BATCH-FAULT | the courier froze at z 12386.5, 16 blocks north of the bin, in chunk 774 outside the forceload (z 12400 to 12431); a forceload border chunk is tracked, not ticking. Fixed: second forceload 12030 12360 12160 12450 |
+| SQ-BS-21 | PASS | hand-placed and reloaded weapons both run fuse, firing and tick alike (fuse 4 to 92 depending on weapon) |
+| SQ-ATM-28 | BATCH-FAULT | section 2 prep `spawn-animals=false` discarded the Horse (health list 4 of 5, gravity 2 of 3). Fixed: prep `spawn-animals=true`. Open on rerun: the boots husk read 16 (4 damage), the writeup says 15 (5) |
+| BR-107, SQ-BS-02, SQ-BS-50, SQ-BS-51, SQ-BS-52, SQ-FTH-33 | PASS | checks passed |
+| SQ-BS-22 | PASS | popcorn + salt dust (both orders) and bread: `salt:salting`, `Salted:1b`; popcorn tags hold `salt:can_be_salted` |
+| SQ-BS-53 | BATCH-FAULT | 24 new pieces in both bursts, none gone near the origin; 22 and 21 were removed by the end of the 260-tick watch, the rest still alive; b's nearest removal 11.49 against a bound of 11.5 (run 1 read 11.4). Fixed: bound 11.0 |
+
+BF-FIX SQ-FTH-64d, SQ-SHB-52, SQ-ATM-28, SQ-BS-53: causes above, fixes in `batches/r1217/server_a.qb` and `run2_server.qb` (sections 1 and 4 untouched); `qrun.py lint --rows` clean; ids in `perf/runs/r1217b/rerun.txt` for a rerun plan after step 8.

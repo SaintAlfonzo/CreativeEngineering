@@ -43,10 +43,10 @@ reject (death\.attack\.mob\.player|fth33 was slain by)
 @feature creative_flesh
 @jars creativeflesh
 @from batches/r1201d/rows/FTH.qb
-@reviewed 2026-12-16
+@reviewed 2026-12-17
 @group A
 @commands `cdevtest kill` 100 cows with a plain diamond sword at 5490 and 100 bare-handed at 5510; 20 Pinchers (`flesh_that_hates:scp_6103`) with a Harvesting III sword at 5530
-@pass no Biomancy item on any of the three drops lines (no empty-hand roll R14; flesh mobs only drop their own table R35)
+@pass no Biomancy item on the two cow drops lines (no empty-hand roll R14); the Pincher line has only its own table (R35: Flesh, Claw, Fibers; Despoil III may add Living Flesh), so it is expected to carry Biomancy items
 @fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`
 @absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
 > forceload add 5480 5400 5540 5420
@@ -59,7 +59,8 @@ sleep 3
 expect verb=kill type=minecraft:cow n=100 killed=100 who=fake main=minecraft:diamond_sword\*1\b
 expect verb=kill type=minecraft:cow n=100 killed=100 who=fake main=empty\b
 expect verb=kill type=flesh_that_hates:scp_6103 n=20 killed=20 who=
-reject verb=kill drops=\S*biomancy:
+reject verb=kill drops=(?=\S*minecraft:(beef|leather))\S*biomancy:
+expect verb=kill drops=\S*flesh_that_hates:flesh:
 
 ## SQ-PS15-15 | acid recipe: one heated recipe only (redstone, blaze powder, rotten flesh, 250 mB water); no in-water variant; unheated nothing; water first no longer becomes salt
 @feature melting
@@ -193,7 +194,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SQ-SHB-52 | Shipping bin sales, courier walk and timeout, rabbit trap lure and release (server)
 @jars creativedelight creativeatmosphere creativedevtools
-@reviewed 2026-12-16
+@reviewed 2026-12-17
 @family server/blocks/farming
 @feature farming_for_blockheads
 @group A
@@ -211,6 +212,8 @@ pace 0.5
 > gamerule doMobSpawning false
 > time set noon
 > forceload add 12064 12400 12127 12431
+# r1217b: the courier walks 16 blocks out in a random direction; its entry point (z 12386 in the run) sat in an unforced chunk, so it froze there
+> forceload add 12030 12360 12160 12450
 sleep 3
 > fill 12064 -61 12400 12127 -61 12431 minecraft:stone
 > fill 12064 -60 12400 12127 -54 12431 minecraft:air
