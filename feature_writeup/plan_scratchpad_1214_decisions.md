@@ -11,41 +11,8 @@ D5 to D7, D12 to D14, D16, D18, D23, D30 and D55 moved 2026-12-15 to
 
 D1 to D60 are answered (rulings in the plan). D63, D64, D66, D68 to D70, D72 to D86, D88 to D90 and D93 to D96 are rulings R70 to R91 (owner, 2026-12-16).
 
-## Pinned by the owner (2026-12-16, "pin for later")
+D61, D62, D71 and D87 and the approval of [design_mca_clothes.md](design_mca_clothes.md) moved 2026-12-16 into the
+decisions fields of `ports/featureporting #2`, `mod-integration #202`, `biomes #29` and `mod-integration #210`. D97 is
+ruled (R95): the climate-family direction (`sky-structures #3`) replaces it.
 
-The rows are Pinned and nothing is built for them.
-
-**D61. Supplementaries cannon** (`feature-porting #2`). Its license v1.6 (sections 2.3 and 2.7) forbids ports and AI
-rewrites without written permission; private use is allowed. Waits for the owner's cannonball review.
-- a) No port: only the beach, shipwreck and island spawns, with Blocky Siege cannonball piles. **rec**
-- b) Ask the Supplementaries team for permission.
-- Answer: no ruling yet; the cannonballs need the owner's in-game review first (`testing/user_checks.md`); D94 is ruled: no newer Supplementaries features (owner, 2026-12-16).
-
-**D62. Cannonballs and braziers** (`mod-integration #202`).
-- a) Blocky Siege brazier becomes the Decorative Blocks brazier; single cannonballs merge into Old Guns' medium iron
-  cannonball; the piles stay. **rec**
-- b) Braziers only.
-- Answer: needs an in-game look (`testing/user_checks.md`); stays open (owner, 2026-12-16).
-
-**D71. Dead coral End biome** (`biomes #29`): no mod with one found (CurseForge unchecked).
-- a) Built by us from vanilla dead coral on end stone. **rec**
-- b) Report only.
-- Answer: check CurseForge first, a big biome mod likely has a dead coral End biome (`biomes #31`). Stays open until found (owner, 2026-12-16).
-
-## Design docs waiting for approval (2026-12-16)
-
-Nothing of these is built before you approve the doc. "Approve <doc>, rec" approves it with every recommended option.
-
-### MCA clothes ([design](design_mca_clothes.md), `mod-integration #210`)
-
-**D87. New skins.** The one addon found on Modrinth is All Rights Reserved and for 1.20 and up.
-- a) The agent searches for skins with an open license; you pick from a sheet. **rec**
-- b) You name skins or packs; the agent checks the license.
-- c) No new skins, only parts and removals.
-- Answer: the owner wants a list of mod names that have skins, with licenses (`mod-integration #231`). Stays open (owner, 2026-12-16).
-
-### Investigations of 2026-12-16 (plan M; nothing built)
-
-### Floating islands (`sky-structures #1`)
-
-**D97** is ruled (R95): the climate-family direction (`sky-structures #3`) replaces it. Only biomes of loaded mods matter: Biomes O' Plenty is not loaded (see [the breakdown](sky_islands_breakdown.md)).
+No open questions right now; the file stays for reuse by testing and fixes.

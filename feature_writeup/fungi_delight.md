@@ -94,7 +94,7 @@ All 14 biome modifiers are plain `forge:add_features` / `forge:add_spawns`. Rari
 | | `#forge:is_coniferous`, dark forest | 1 in 32 | `coniferous`, `dark_oak` (23 biomes) |
 | | mushroom fields | 1 in 12 | `mushroom` |
 | Inky cap / morel colony (FD `wild_crop`, mycelium only) | mushroom fields | 1 in 15 each | `mushroom` |
-| Huge inky cap / huge morel | mushroom fields | 1 in 3 / 1 in 4 | `mushroom` |
+| Huge inky cap / huge morel | mushroom fields | about 1 in 11 chunks for either (measured 37 and 40 of 400 chunks, owner rulings 2026-12-12 and R4 2026-12-13: keep the density; SQ-FGD-12m PASS in r1213b1; the per-feature 1 in 3 / 1 in 4 do not add up to it) | `mushroom` |
 | Rooted dirt blob (size 20, replaces dirt, surface height) | `#minecraft:is_taiga`, dark forest | 1 in 3 | `coniferous`, `dark_oak` |
 | Truffle dirt (size 6, replaces rooted dirt, 5 tries) | same | every chunk | same |
 | Inky Cap Cow, Morel Cow spawns (weight 8 each, 3 to 4) | mushroom fields | | `mob_spawns.json` |
@@ -313,6 +313,15 @@ with the mean of brown and red):
 | cave patches (cave) | every overworld biome | inky 1024, morel 1024 (8 floor tries per rolled chunk) |
 | cave colonies (cave) | every overworld biome | 120 each, all four |
 
+Cave colonies as measured (`fungi-delight-port #3`, r1212L and r1213b1; plan_scratch_fixes_1213_decisions.md D4, D7): the
+placed features need cave air at a random height and then a floor in `#minecraft:dirt` or
+`#minecraft:mushroom_grow_block` within 16 blocks, never stone. Terralith adds gravel and moss to the grow-block tag, so
+colonies and cave singles stand on gravel and moss (all 12 colony blocks of r1213b1 stood on gravel). The real rate is
+far under "1 in 120 chunks": about 2 singles and 3 colony blocks in 8640 chunks below y 50, almost all in lush caves.
+Safe defaults applied, no worldgen change: colonies stay a lush-cave and gravel-floor find; `SQ-FGD-13` wants colonies
+only over dirt-like or gravel floors, none on stone. SQ-FGD-13 still FAILs on its singles count (0 inky or morel singles
+in 4032 chunks, r1213b4): `fungi-delight-port #3` is a Bug awaiting the owner's rate decision.
+
 Open values: pairing by color instead of the mean (inky 1/1024, morel 1/2048 singles); swamp morel colonies borrow
 the dark-forest 1/60 (swamps have no FD colony); cave count 8 and 16-block scan are guesses, and `crops_by_biome.md`
 counts all 8 tries, so its cave rows read high; Terralith Mirage Isles has no `mushroom` / `dark_oak` word, so no
@@ -368,7 +377,7 @@ wild-crops rules never match cave biomes (`NEVER = {ocean, cave}`) and mushrooms
 |---|---|---|---|---|
 | Dark forest | single, colony, huge | single, colony, huge | as vanilla / FD | each Fungi form at a small fraction (start: 1 in 4) of the vanilla brown/red form it matches: single patch vs patch, colony vs FD colony, huge vs vanilla dark-forest huge |
 | Any swamp (`swamp`) | no | single, colony, huge | as vanilla / FD | morel forms at the same fraction as the swamp's brown/red patch and colony; huge morel at the dark-forest huge rate |
-| Mushroom fields (`mushroom`) | upstream (1 in 16 patch, 1 in 15 colony, 1 in 3 huge) | upstream (1 in 12, 1 in 15, 1 in 4) | unchanged | upstream |
+| Mushroom fields (`mushroom`) | upstream (1 in 16 patch, 1 in 15 colony, 1 in 3 huge) | upstream (1 in 12, 1 in 15, huge forms about 1 in 11 chunks measured) | unchanged | upstream |
 | Caves | single, rare | single, rare | vanilla cave mushrooms unchanged | inky and morel singles rarer than the vanilla cave brown/red (start: 1 in 3 of it); **rare colonies of all four** (start: 1 in 8 of the surface colony rate, never on stone-only floors without a growable block) |
 | Everywhere else | none | none | unchanged | the upstream "all overworld" patches (1 in 768 / 1 in 384) are dropped; the upstream swamp, birch and taiga/coniferous patches are replaced by the rows above |
 

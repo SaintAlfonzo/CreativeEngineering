@@ -2,8 +2,6 @@
 
 ## Open plans, dont touch
 
-Updated by the scratchpad intake 2026-12-05 (marked "updated 2026-12-05" below with what changed).
-
 ### To do
 
 - 1.3.1
@@ -34,19 +32,49 @@ Updated by the scratchpad intake 2026-12-05 (marked "updated 2026-12-05" below w
     - plan_caves_and_chasms.md
     - plan_caves_and_chasms_decisions.md
 
-- 26.4 backport publish
-    - feature_writeup/plan_frostbitten_standalone.md
-    - feature_writeup/design_standalone_gradle.md
+- feature_writeup/testing/orchestration_2026-12-11.md
+- feature_writeup/plan_scratch_fixes_1210_decisions.md
 
-- pet respawn
+### Building
+
+- *Atmosphere- building
+    - feature_writeup/plan_creative_atmosphere.md
+    - feature_writeup/plan_creative_atmosphere_decisions.md
+
+- *Oxidation- building
+    - feature_writeup/old_plans_need_execute/plan_creative_oxidation.md
+    - feature_writeup/old_plans_need_execute/plan_creative_oxidation_decisions.md
+
+- *Pet- building
     - feature_writeup/plan_pet_overhaul.md
     - feature_writeup/plan_pet_overhaul_decisions.md
 
+- *Misc- building
+    - feature_writeup/plan_scratchpad_1214.md
+    - feature_writeup/plan_scratchpad_1214_decisions.md
+
+- *Bug fixing- building
+    - feature_writeup/plan_bug_session_1216.md
+    - feature_writeup/plan_bug_session_1216_decisions.md
+
 ### In progress
 
-- *temp- build starting
-    - feature_writeup/plan_cold_sweat.md
-    - feature_writeup/plan_cold_sweat_decisions.md
+- 26.4 backport publish, Standalone Gradle build
+    - feature_writeup/plan_frostbitten_standalone.md
+    - feature_writeup/design_standalone_gradle.md
+
+- fixes
+    - feature_writeup/plan_scratch_fixes_1213.md
+    - feature_writeup/testing/orchestration_2026-12-13b.md
+
+- publishing
+    - feature_writeup/publish_readiness.md
+
+- updating
+    - feature_writeup/plan_update_pipeline.md
+
+- playtesting
+    - feature_writeup/testing/user_checks.md
 
 - *electrified- build started
     - feature_writeup/old_plans_need_execute/plan_shocked_electrified.md
@@ -64,23 +92,19 @@ Updated by the scratchpad intake 2026-12-05 (marked "updated 2026-12-05" below w
     - feature_writeup/plan_dated_fixes.md
     - feature_writeup/plan_dated_fixes_decisions.md
 
-- feature_writeup/testing/orchestration_2026-12-11.md
-
 ### Testing
 
-- *oxidation: build finished
-    - feature_writeup/old_plans_need_execute/plan_creative_oxidation.md
+- *curios inv- gameplay checks
+    - feature_writeup/plan_curios_inventory.md
+    - feature_writeup/plan_curios_inventory_decisions.md
 
-### Known open decisions
+### Scratch testing
 
-- feature_writeup/plan_cold_sweat_decisions.md
-- check feature_writeup/testing/orchestration_2026-12-11_answers.md
-    - feature_writeup/plan_dated_fixes_decisions.md
-    - feature_writeup/plan_item_physics_3_decisions.md
-    - feature_writeup/old_plans_need_execute/plan_creative_oxidation.md
-    - feature_writeup/old_plans_need_execute/plan_creative_oxidation_decisions.md
-    - feature_writeup/plan_scratch_fixes_1210_decisions.md
-    - feature_writeup/plan_shocked_electrified_decisions.md
+- feature_writeup/testing/orchestration_2026-12-13b.md
+- feature_writeup/plan_scratch_fixes_1213.md
+- feature_writeup/plan_scratch_fixes_1213_decisions.md
+- feature_writeup/testing/scratch_run_2026-12-13.md
+- feature_writeup/testing/scratch_run_2026-12-14.md
 
 ### Single
 
@@ -89,46 +113,6 @@ feature_writeup/texture_sources/source_unknown.csv
 
 ## Prompt scratchpad, dont touch
 
-## Idea, Notes, Changes (Human scratchpad, don't write up or add to plans unless directed)
+## Idea, Notes, Changes (Human scratchpad, don't write up or add to plans unless directed) 
 
-- trial chamber backport
-- change all ingots to new vanilla ingot shape w/ palette swap (some already look good, review feature_writeup/caves_and_chasms/all_metals.png)
-
-- unified 'jukebox line' notification handler, never required but mediates multiple messages from difference sources with priority, shipped in creative compat
-    - raspberry pie diet
-    - cozy cats pet death, respawn, lost, and found
-
-- water skin usable to convert lava to obsidian, even in nether
-    - water skin has 4 fill/pour uses
-- lava waterfalls in nether
-
-- freezing potion
-- freezing immunity
-    - dragon armor
-    - prevents body temp from dropping below chilly
-
-- asbestos
-    - 'mountain leather' in mountain biomes
-    - smelted into asbestos
-    - used as clothing insulation 
-    - more uses
-
-- lilypad regrowth
-    - cut lilypad into lilypad clipping (1/4 texture of lily pad)
-    - plant lilypad clipping on 2+ block underwater dirt
-    - give base recolored sea grass texture and stem/bud when growing up
-    - breaking lily pad leaves the stem with a bud directly below it
-
-- make cranberries plantable underwater for better yield
-    - grows like connected stem 'lily pad' plant idea in notes
-
-- shrink rain overlay size, increase transparancy, set a higher driplet rate in thunder
-
-- temp gui
-    - center icon centered between hearts and food, 2nd icon centered between 2nd row if temps differ
-    - with thermometer equiped in curios or in hotbar/slot, the default thermometer widget shows in the same place
-        - only 3 borders for hot/cold temps, drop 2nd to last cold and 3rd to last warm
-
-- witch hats
-    - new tier smithed with high tier magic (sculk, end, nether materials), botania
-    - diamond and gold should give defenses similar to their counterpart helmet but slightly lower, amethyst is slightly lower than iron, novice is slightly lower than copper. novice, apprentice, mage, master. novice is first, apprentice is existing, mage is echo, nether, misc materials, master is end materials. defense is still based on armor helmet. 
+- server 'mailbox' for players that can deliver announcements, game updates, gifts/rewards, player communication, guide books on updates

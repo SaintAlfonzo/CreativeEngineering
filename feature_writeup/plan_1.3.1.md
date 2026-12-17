@@ -92,6 +92,8 @@ Questions from the old decision lists that no longer need an answer.
 | RUSTY-1 | Display names read Old <base name>, ids unchanged (owner, 2026-12-05; `mod-integration #106`) |
 | T-BF2, T-BF6 | T-BF2: stone under the crosshair is correct, no bug (owner, 2026-12-05). T-BF6: flesh spilling into a biome that is not a flesh Heap turns to rotten flesh blocks (`i.rotten_flesh_block`) at world generation (owner, 2026-12-05; `tooling/scratch-1115-follow-ups #16`, new Biomes row) |
 
+Oxidation and rust work (`mod-integration #62`, `#106`) moved 2026-12-15 to [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) (R62 to R64); do not build it from this plan.
+
 Prompts P1 to P7 and P9 of the wave 1 update live on as CMP-D1, CMP-D2 and CR-D4 in the decisions doc, and
 RP-D1 to RP-D5 in [plan_raspberry_pie_decisions.md](plan_raspberry_pie_decisions.md).
 

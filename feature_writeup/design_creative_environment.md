@@ -2,7 +2,8 @@
 # Creative Environment: merge question, precipitation inputs, fluctuation cases, LowOnFire art (2026-12-13)
 
 **Type:** design doc ([layout.md](todo/layout.md) type d). Analysis for owner decisions before code is written;
-nothing here is built. Asked in the owner's CS-196 to CS-199 answers
+nothing here is built. Owner 2026-12-13: merge, as Creative Atmosphere; the merge is tracked in
+[plan_creative_atmosphere.md](plan_creative_atmosphere.md) section 14. Asked in the owner's CS-196 to CS-199 answers
 ([orchestration_2026-12-13.md](testing/orchestration_2026-12-13.md) Log, 2026-12-13). Rows: `temperature #65`, `#66`,
 `#107`, `#108` (season model), `#73` (soul fire). Rulings live in [plan_cold_sweat.md](plan_cold_sweat.md) 11.x; open
 items in [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md). Code read at commit `0b345f3d8` (analysis lane,

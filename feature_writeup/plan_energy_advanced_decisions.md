@@ -3,7 +3,7 @@
 
 **Type:** decisions doc for [energy_advanced.md](energy_advanced.md). Only questions still waiting on the owner.
 
-Pinned to the advanced mode build (TODO `mod-integration #46`; owner, 2026-12-05): none of these is needed before it.
+Pinned to the advanced mode build (TODO `mod-integration #46`; owner, 2026-12-05; pinned to that row only, no separate plan, owner 2026-12-13): not asked until that build starts, none is needed before it.
 Basic mode keeps its rulings and what is built. Findings behind them: energy_advanced.md section 9.
 
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. Every recommendation is an agent proposal.

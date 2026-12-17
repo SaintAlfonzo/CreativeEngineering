@@ -84,8 +84,8 @@ bottle recipes but get no bucket recipes. Machine tipped arrows also skip no-eff
 ### 2.4 Tooltip
 
 Vanilla bottle style: one line per effect, "Name II (0:30)", blue for beneficial, red for harmful; "No Effects" on a
-blank bucket. No attribute lines (vanilla's "+20% Speed" appendix). Durations are the potion's, not × `effectMult`
-(F2).
+blank bucket. No attribute lines (vanilla's "+20% Speed" appendix). Durations are the applied ones: the potion's duration × the bucket's
+`effectMult` (F2; strong regeneration lingering 450 ticks × 1.2 = 0:27, as the cloud gives; owner, 2026-12-13).
 
 ### 2.5 Machine-tipped arrows
 
@@ -190,8 +190,8 @@ recipes)` with N > 0.
 
 - [ ] **PB-01 Looks:** `/give` each bucket with `{Potion:"minecraft:swiftness"}` -> light-blue liquid, bucket body
   untinted; a blank bucket's liquid is white.
-- [ ] **PB-02 Tooltip:** hover a strong regeneration lingering bucket -> "Regeneration II (0:22)" in blue (vanilla
-  bottle wording); a blank bucket -> gray "No Effects".
+- [ ] **PB-02 Tooltip:** hover a strong regeneration lingering bucket -> "Regeneration II (0:27)" in blue (the potion's 0:22
+  scaled by the lingering bucket's ×1.2, owner 2026-12-13); a blank bucket -> gray "No Effects".
 - [x] **PB-03 Burst, regular:** right-click the ground with a Swiftness potion bucket -> one small cloud grows for under
   2 s; standing in it gives Swiftness. The bucket becomes an empty bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
 - [ ] **PB-04 Dome:** lingering bucket on flat ground -> four stacked rings, widest at the bottom, the top ring about 1.5
