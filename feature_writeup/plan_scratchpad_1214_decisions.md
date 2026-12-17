@@ -84,3 +84,8 @@ rainforest).
 - b) Keep them plain.
 - c) Only the ones you name.
 - Breakdown of island families, biomes with and without islands: [sky_islands_breakdown.md](sky_islands_breakdown.md). The owner asked for it (2026-12-16), has seen the request and decides after reading it. Stays open.
+- Owner note (2026-12-16), a direction rather than an answer to a-c: islands get more families by climate: frozen, desert,
+  mushroom, badlands, dead coral and so on. Only grassy hot, grassy temperate and grassy cold (not snowy) biomes keep the plain
+  grass island, and it spawns at a low frequency. Tracked as `sky-structures #3`; the 50 treeless and the 67 other plain biomes
+  would then map to those families instead of the plain grass one, so D97 a/b/c is mostly replaced. Stays open until the
+  family list is drawn up.
