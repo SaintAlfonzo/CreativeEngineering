@@ -875,6 +875,7 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.IntValue mirrorViewDistance;
 		public final ForgeConfigSpec.IntValue portalGunViewDistance;
 		public final ForgeConfigSpec.IntValue netherViewDistance;
+		public final ForgeConfigSpec.BooleanValue netherPortalView;
 		public final Fog nether;
 		public final Fog portalGun;
 		public final Fog mirror;
@@ -903,6 +904,12 @@ public final class CompatConfig {
 					"fog below fades it). Immersive Portals loads the far side to its indirectLoadingRadiusCap (2 chunks",
 					"in this pack). 0 = the normal render distance."
 			).defineInRange("netherViewDistance", 32, 0, 512);
+			netherPortalView = b.comment(
+					"Nether portals show the world on the other side. false = a closed purple portal with the End",
+					"portal's stars behind the sheet: nothing is drawn through it, clicks do not reach through, and",
+					"the server loads less of the far side for this player. Walking through stays seamless. For",
+					"slower computers; Portal Gun portals and mirrors are not affected."
+			).define("netherPortalView", true);
 
 			b.comment(
 					"Fog drawn while looking through a portal, per portal type. Distances are blocks past the portal",

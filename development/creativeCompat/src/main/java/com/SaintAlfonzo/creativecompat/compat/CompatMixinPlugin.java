@@ -150,6 +150,10 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IPPortalRenderingAccessor", IMM_PTL),
 			Map.entry("IPPortalRenderLimitsMixin", IMM_PTL),
 			Map.entry("IPPortalFogMixin", IMM_PTL),
+			// closed Nether portal view (tnt-and-portal #42, portals/NetherPortalView)
+			Map.entry("IPNetherOverlayMixin", IMM_PTL),
+			Map.entry("IPNetherClickMixin", IMM_PTL),
+			Map.entry("IPNetherLoadMixin", IMM_PTL),
 			// Corpse decay, wither look and live equipment (corpse/, plan_corpses.md 3.1)
 			Map.entry("CorpseDecayMixin", List.of("corpse")),
 			Map.entry("CorpseNameMixin", List.of("corpse")),

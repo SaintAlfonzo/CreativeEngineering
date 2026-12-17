@@ -19,6 +19,7 @@ import java.util.List;
  *   <li>Mirrors farther than {@code mirrorRenderDistance} from the camera are skipped (the glass behind shows).</li>
  *   <li>A mirror is skipped once {@code mirrorMaxBounces} mirrors are already being drawn through, when every
  *   portal in that chain is a mirror. IP's {@code maxPortalLayer} still caps everything.</li>
+ *   <li>Nether portals are skipped when {@code netherPortalView} is off ({@link NetherPortalView}).</li>
  *   <li>Gun portals are skipped when {@code opaquePortals} is on (the gun's renderer then draws its filled disc,
  *   mixin/PortalGunRendererOpaqueMixin).</li>
  *   <li>Inside a mirror the world is drawn to {@code mirrorViewDistance}, through a gun portal to
@@ -33,6 +34,7 @@ public final class PortalLimits {
 		if (!CompatConfig.SPEC.isLoaded()) return false;
 		PortalKind kind = PortalKind.of(portal);
 		if (kind == PortalKind.GUN) return CompatConfig.PORTAL_GUN.opaquePortals.get();
+		if (kind == PortalKind.NETHER) return NetherPortalView.closed();
 		if (kind != PortalKind.MIRROR) return false;
 
 		CompatConfig.ImmersivePortals c = CompatConfig.IMMERSIVE_PORTALS;

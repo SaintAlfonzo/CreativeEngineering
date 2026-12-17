@@ -85,13 +85,13 @@ do {"wait": 20}
 > fill 8649 121 12 8650 123 12 minecraft:air
 > setblock 8649 121 12 creativemagic:dark_fire
 do {"wait": 400}
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-client.toml immersive_portals netherPortalView true
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml immersive_portals netherPortalView true
 > cdevreload compat
 do {"wait": 40}
 do {"look": {"from": "8650 121 5", "at": "8650 122 12"}}
 do {"wait": 10}
 shot on
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-client.toml immersive_portals netherPortalView false
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml immersive_portals netherPortalView false
 > cdevreload compat
 do {"wait": 40}
 do {"look": {"from": "8650 121 5", "at": "8650 122 12"}}
@@ -107,7 +107,7 @@ do {"player_pos": true}
 expect player_pos .* dim minecraft:the_nether
 > execute in minecraft:overworld run tp @s 8650 120 2 0 10
 do {"wait": 60}
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-client.toml immersive_portals netherPortalView true
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml immersive_portals netherPortalView true
 > cdevreload compat
 do {"wait": 40}
 do [{"screen": "close"}, {"wait": 3}]
