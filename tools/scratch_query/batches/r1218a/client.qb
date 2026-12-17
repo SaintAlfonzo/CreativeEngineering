@@ -1,0 +1,248 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1218a (2026-12-17): client rows of plan 2, Creative Atmosphere (CA-7, CA-15, CA-16, CA-28, CA-32 to CA-34;
+# feature_writeup/briefs/atmosphere_2026-12-17.md). Capture-driver client. Needs the jars of that build. Platforms at
+# y 120, x 7600 + 40 * n. The option name `bothIcons` of CQ-ATM-10 is the brief's proposal: change it here when built otherwise.
+
+@@section 1
+@@title r1218a client looks: thermometer item and wall block, icon stack, Frost Immunity, Spicy, blizzard in snowy plains
+@@family client/screens/interface
+@@feature cold_sweat
+@@phase client
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeatmosphere creativebrewing creativedevtools
+@@sources feature_writeup/plan_creative_atmosphere.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature development/creativeAtmosphere/src/main/resources development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js
+
+## CQ-ATM-08 | Thermometer item: Cold Sweat's level 2 texture with its outline, upside down, the same in cold and heat
+@group client
+@client true
+@commands the item in the tooltip stage; in the hotbar, in the hand and on the ground at winter midnight on a high platform, then in the Nether beside lava
+@pass bulb at the bottom, scale end at the top in every view; the same picture in the cold and in the Nether (CA-33: the texture does not follow the temperature); no purple texture, no doubled layer
+@fails the item model (display rotation per context), the pack that overrides cold_sweat:models/item/thermometer.json is below Cold Sweat's jar
+do {"macro": "clean_shot"}
+do {"tooltip": "cold_sweat:thermometer"}
+shot stage
+do {"screen": "close"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_WINTER
+> time set midnight
+> forceload add 7600 0 7615 15
+> fill 7600 119 0 7612 126 12 minecraft:air
+> fill 7600 119 0 7612 119 12 minecraft:smooth_stone
+> fill 7600 121 12 7612 124 12 minecraft:sea_lantern
+do {"look": {"from": "7606.5 121.62 4.5", "yaw": 0, "pitch": 25}}
+> item replace entity @s weapon.mainhand with cold_sweat:thermometer
+> summon minecraft:item 7606.5 120.2 7.5 {PickupDelay:32767s,Age:-32768s,Item:{id:"cold_sweat:thermometer",Count:1b}}
+> summon minecraft:item_frame 7608 122 11 {Facing:2b,Item:{id:"cold_sweat:thermometer",Count:1b}}
+do {"wait": 60}
+shot cold
+> execute in minecraft:the_nether run forceload add 7600 0 7615 15
+> execute in minecraft:the_nether run fill 7600 99 0 7612 106 12 minecraft:air
+> execute in minecraft:the_nether run fill 7600 99 0 7612 99 12 minecraft:smooth_stone
+> execute in minecraft:the_nether run tp @s 7606.5 100 4.5 0 25
+do {"wait": 100}
+shot nether
+> execute in minecraft:the_nether run forceload remove 7600 0 7615 15
+> execute in minecraft:overworld run tp @s 7606.5 120 4.5
+> clear @s cold_sweat:thermometer
+> kill @e[type=minecraft:item_frame,x=7600,y=118,z=0,dx=14,dy=10,dz=14]
+> kill @e[type=minecraft:item,x=7600,y=118,z=0,dx=14,dy=10,dz=14]
+do {"macro": "clean_shot_end"}
+look stage, cold and nether: bulb at the bottom, the red of level 2 in both dimensions; hand, dropped item and item frame the right way round
+
+## CQ-ATM-09 | Wall thermometer: flat on the wall, upside down sprite as the item, four sides, right name
+@group client
+@client true
+@commands thermometers on the four sides of a white pillar, seen from the front and from the side; the crosshair on one
+@pass the same picture as the item, upright for the viewer (bulb at the bottom) on all four sides, flat on the wall with no gap, no dark or purple faces, outline box around the sprite; the look-at tooltip names it Thermometer
+@fails blockstates/thermometer.json rotation, the model's uv or face rotation, render type (opaque background), lang block.creativeatmosphere.thermometer
+@absent creativeatmosphere:thermometer (new in this build)
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> weather clear
+> time set noon
+> forceload add 7640 0 7655 15
+> fill 7640 119 0 7652 126 12 minecraft:air
+> fill 7640 119 0 7652 119 12 minecraft:smooth_stone
+> setblock 7646 121 6 minecraft:white_concrete
+> setblock 7646 121 5 creativeatmosphere:thermometer[facing=north]
+> setblock 7646 121 7 creativeatmosphere:thermometer[facing=south]
+> setblock 7647 121 6 creativeatmosphere:thermometer[facing=east]
+> setblock 7645 121 6 creativeatmosphere:thermometer[facing=west]
+do {"look": {"from": "7646.5 121.62 2.8", "at": "7646.5 121.5 5.9"}}
+do {"wait": 20}
+do {"target": true, "expect": "creativeatmosphere:thermometer"}
+shot north
+do {"look": {"from": "7646.5 121.62 10.2", "at": "7646.5 121.5 7.1"}}
+do {"wait": 10}
+shot south hide=hud
+do {"look": {"from": "7650.2 121.62 6.5", "at": "7647.1 121.5 6.5"}}
+do {"wait": 10}
+shot east hide=hud
+do {"look": {"from": "7642.8 121.62 6.5", "at": "7645.9 121.5 6.5"}}
+do {"wait": 10}
+shot west hide=hud
+do {"look": {"from": "7649 122.6 3", "at": "7646.5 121.5 5.9"}}
+do {"wait": 10}
+shot corner hide=hud
+> fill 7640 119 0 7652 126 12 minecraft:air
+> forceload remove 7640 0 7655 15
+do {"macro": "clean_shot_end"}
+look the four sides alike, bulb at the bottom; corner: thin and on the wall; north: tooltip "Thermometer"
+
+## CQ-ATM-10 | Gauge number is the surroundings' temperature; the option stacks the body icon under the surroundings icon at all times
+@group client
+@client true
+@commands winter midnight in survival with a Thermometer in the hotbar: icons and gauge shot at once (body still comfortable) and after the climate is comfortable; then `bothIcons = true` in creativeatmosphere-client.toml and the same comfortable place again
+@pass the gauge's number follows the surroundings at once, while the body is still comfortable; option off (default): no icons in the comfortable place; option on: two icons there, the player's head icon below, the world icon above (#160)
+@fails client/TempHud.icons, client/TempGauge, TempClientConfig (option)
+do {"macro": "clean_shot"}
+> tag @s add ce_temp_on
+> curios clear @s
+> difficulty normal
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SPRING
+> time set noon
+> forceload add 7680 0 7695 15
+> fill 7680 69 0 7692 76 12 minecraft:air
+> fill 7680 69 0 7692 69 12 minecraft:smooth_stone
+do {"look": {"from": "7686.5 71.62 4.5", "yaw": 0, "pitch": 5}}
+> gamemode survival
+> item replace entity @s hotbar.0 with cold_sweat:thermometer
+do {"slot": 1}
+do {"wait": 200}
+> elementstemp
+shot off_comfortable
+> season set MID_WINTER
+> time set midnight
+do {"wait": 60}
+> elementstemp
+shot off_cold_gauge
+> season set MID_SPRING
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-client.toml temperature bothIcons true
+do {"wait": 400}
+> elementstemp
+shot on_comfortable
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-client.toml temperature bothIcons false
+do {"wait": 60}
+> gamemode creative
+> clear @s
+> fill 7680 69 0 7692 76 12 minecraft:air
+> forceload remove 7680 0 7695 15
+do {"macro": "clean_shot_end"}
+look off_comfortable: no icons, gauge number as the World line; off_cold_gauge: the number dropped with the World line; on_comfortable: head icon below, world icon above
+
+## CQ-CSW-13 | Frost Immunity in JEI: potion, splash, lingering, tipped arrow with Cold Sweat's Ice Resistance icon; no Ice Resistance potions left; mint is the reagent
+@family client/jei/gameplay
+@group client
+@commands JEI search "Frost Immunity" and "Ice Resistance"; the brewing uses of mint leaves and of the soul sprout; the effect given, inventory shot
+@pass at least four results for Frost Immunity, none for Ice Resistance; mint leaves show Mundane Potion -> Frost Immunity; the soul sprout shows no brewing recipe; the effect's icon is the picked one (feature_writeup/cold_sweat/ice_resistance.png), name Frost Immunity, with a description
+@fails PotionBrewing mixes, the JEI hiding of cold_sweat potions, Cold Sweat's PotionRecipes, lang effect.creativeatmosphere.frost_immunity
+@from batches/r1206cs/csw_client.qb
+@absent creativeatmosphere:frost_immunity (new in this build)
+do {"jei_search": "Frost Immunity", "expect": "n ([4-9]|\\d\\d)"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot jei_frost_immunity
+do {"screen": "close"}
+do {"jei_search": "Ice Resistance", "expect": "n 0"}
+do {"jei_search": "", "allow_fail": true}
+do {"screen": "jei_uses:neapolitan:mint_leaves"}
+do {"wait": 10}
+do {"jei_tab": "minecraft:brewing", "allow_fail": true}
+shot jei_mint
+do {"screen": "close", "allow_fail": true}
+do {"screen": "jei_uses:cold_sweat:soul_sprout", "allow_fail": true}
+do {"wait": 10}
+do {"jei_tab": true, "allow_fail": true}
+shot jei_soul_sprout
+do {"screen": "close", "allow_fail": true}
+> effect give @s creativeatmosphere:frost_immunity 120 0
+do {"effects": true, "expect": "creativeatmosphere:frost_immunity amp 0"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot effect_icon
+do {"screen": "close"}
+> effect clear @s
+look jei_mint: Mundane Potion + mint -> Frost Immunity; jei_soul_sprout: no brewing tab; effect_icon: the snowflake icon of ice_resistance.png, name and JEED text
+
+## CQ-CSW-80 | Spicy on the client: the tooltip without Heat Immunity, 30 s of Spicy alone, burning hearts while it runs
+@group client
+@commands tooltip text of the blazing chili; survival, hungry, eat one; effects read; the hearts shot during Spicy, then in plain fire, then after both
+@pass tooltip names Spicy and no Heat Immunity; after eating `creativeatmosphere:spicy` 500 to 600 ticks and neither heat_immunity nor fire_resistance listed; the hearts are drawn as burning hearts during Spicy (CA-16) and while on fire, plain afterwards; the screen is not covered by fire from Spicy
+@fails FoodTemp, TempTooltip, lang tooltip.creativeatmosphere.temp.spicy, the burning hearts mixin
+@from batches/r1211/csw_client.qb
+do {"macro": "clean_shot"}
+do {"tooltip_text": "farmersrespite:blazing_chili", "expect": "\\[?Spicy", "reject": "Heat Immunity"}
+> difficulty normal
+> forceload add 7720 0 7735 15
+> fill 7720 119 0 7732 126 12 minecraft:air
+> fill 7720 119 0 7732 119 12 minecraft:smooth_stone
+> tp @s 7726.5 120 4.5 0 10
+> gamemode survival
+> effect give @s minecraft:hunger 3 255
+do {"wait": 80}
+> effect clear @s minecraft:hunger
+> item replace entity @s weapon.mainhand with farmersrespite:blazing_chili 1
+do {"eat": true}
+do {"wait": 5}
+do {"effects": true, "expect": "creativeatmosphere:spicy amp 0 dur (5\\d\\d|600)\\b", "reject": "heat_immunity|fire_resistance"}
+do {"wait": 70}
+shot hearts_spicy
+do {"screen": "inventory"}
+do {"wait": 10}
+shot inventory_spicy
+do {"screen": "close"}
+> effect clear @s
+do {"wait": 20}
+shot hearts_plain
+> setblock 7726 120 4 minecraft:fire
+do {"wait": 20}
+shot hearts_fire
+> fill 7720 119 0 7732 126 12 minecraft:air
+> gamemode creative
+> effect clear @s
+> forceload remove 7720 0 7735 15
+do {"macro": "clean_shot_end"}
+look hearts_spicy and hearts_fire: lava-colored hearts; hearts_plain: red ones; no fire overlay in hearts_spicy
+
+## CQ-CSW-250 | Blizzard snow in snowy plains: denser and faster than plain snowfall, snow piles seen falling
+@group client
+@client true
+@commands snowy plains in mid winter: snowfall, then thunder, same view; blizzardFrequency 100 for the piles
+@pass the thunder shots have clearly more flakes, slanted by the wind, and falling snow piles in at least one; the snowfall shot has neither (CA-28; the shots of 2026-12-16 were taken in this biome before it could have a blizzard, so they proved nothing)
+@fails Precipitation.blizzard, temperature/client/BlizzardSnow, PrettyRainBlizzardMixin, PrettyRainSnowSpeedMixin
+@absent snowrealmagic:blizzardFrequency snowrealmagic:snow (gamerule and entity ids)
+@from batches/r1216m/looks_client.qb
+do {"macro": "clean_shot"}
+> season set MID_WINTER
+> time set noon
+> gamerule doWeatherCycle false
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> gamemode creative
+> tp @s {SP1} 140 {SP3} 0 5
+> weather rain 10000
+sleep 30
+shot snowfall hide=hud,hand
+> gamerule snowrealmagic:blizzardFrequency 100
+> weather thunder 10000
+sleep 20
+shot blizzard_a hide=hud,hand
+sleep 3
+shot blizzard_b hide=hud,hand
+sleep 3
+shot blizzard_c hide=hud,hand
+> execute if entity @e[type=snowrealmagic:snow,distance=..96] run say CSW250 pile_near
+> gamerule snowrealmagic:blizzardFrequency 3500
+> weather clear
+> season set EARLY_SUMMER
+do {"macro": "clean_shot_end"}
+look blizzard shots against snowfall: more flakes, slanted; a falling pile in one of the three, or the CSW250 line

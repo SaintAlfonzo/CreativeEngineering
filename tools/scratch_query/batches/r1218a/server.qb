@@ -1,0 +1,604 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1218a (2026-12-17): server rows of plan 2, Creative Atmosphere (CA-7, CA-14 to CA-17, CA-28, CA-30, CA-32 to
+# CA-34; feature_writeup/briefs/atmosphere_2026-12-17.md). Needs the jars of that build; every row FAILs on older ones.
+# Group A is the superflat, floors at y 62, areas x 63000 + 64 * n, z 30000. Group B is a normal world.
+# Reruns from their own batches, unchanged: SQ-ATM-50, SQ-ATM-52 (batches/r1216g/atm_c.qb), SQ-SRM-13 (batches/r1203/w1_world.qb).
+
+@@section 1
+@@title r1218a superflat: rooms by Cold Sweat's air limits, Frost Immunity, Fire Resistance, Spicy, wall thermometer
+@@family server/player/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeatmosphere creativebrewing creativedevtools
+@@sources feature_writeup/plan_creative_atmosphere.md feature_writeup/design_temperature_rooms.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/coldsweat development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js
+@@prep difficulty=normal spawn-monsters=false
+
+## SQ-ATM-51 | Room values: warmer than the winter night without a heater, warm with a campfire; a hall of 1785 blocks as warm as the hut; 3213 blocks is still a room
+@group A
+@family server/blocks/gameplay
+@commands winter midnight: the open air, a stone roof on posts, the closed hut, the hut with one lit campfire; a hall of 21 x 5 x 17 = 1785 blocks with one campfire; the same hall 9 high = 3213 blocks; a survival bot in the heated hut
+@pass open < roof < hut < hut with campfire; the 1785 hall with a campfire has the hut's heater share (CA-30: no 200 block cap); the 3213 hall is a room ("Room of 3213", CA-30: big rooms allowed) and its heater share is above 0; the bot's surroundings equal the room value
+@fails RoomRules.spread, HeatParams roomMaxAir / roomFullAir, Rooms.fill; "No room" in the 3213 hall = the cap is still 2000
+@from batches/r1216g/atm_c.qb
+pace 0.3
+> forceload add 63000 30000 63063 30031
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_WINTER
+> time set midnight
+> fill 63000 58 30000 63063 62 30031 minecraft:stone
+> fill 63000 63 30000 63063 75 30031 minecraft:air
+> say VAL open
+> elementstemp room 63026 64 30028
+> fill 63020 66 30022 63028 66 30030 minecraft:stone
+sleep 3
+> say VAL roof
+> elementstemp room 63024 64 30026
+> fill 63002 62 30002 63008 66 30008 minecraft:stone hollow
+> say VAL hut
+> elementstemp room 63005 64 30005
+> setblock 63003 63 30003 minecraft:campfire[lit=true]
+> pbot spawn rm1 63005.5 63 30005.5 minecraft:overworld survival
+> tag rm1 add ce_temp_on
+sleep 5
+> say VAL campfire
+> elementstemp room 63005 64 30005
+> data get entity rm1 ForgeData."creativeatmosphere:world_temperature"
+> pbot remove rm1
+> fill 63036 62 30002 63058 68 30020 minecraft:stone hollow
+> setblock 63039 63 30004 minecraft:campfire[lit=true]
+sleep 2
+> say VAL hall_1785
+> elementstemp room 63045 64 30010
+> fill 63036 62 30002 63058 72 30020 minecraft:stone hollow
+> setblock 63039 63 30004 minecraft:campfire[lit=true]
+sleep 2
+> say VAL hall_3213
+> elementstemp room 63045 64 30010
+expect Room of 17\d\d blocks of air, 1 heaters
+expect Room of 32\d\d blocks of air, 1 heaters
+look order of the values: open < roof < hut < campfire; heater share of hall_1785 = campfire's; hall_3213 a room with a heater share above 0; bot = campfire
+> fill 63000 63 30000 63063 75 30031 minecraft:air
+> forceload remove 63000 30000 63063 30031
+
+## SQ-ATM-60 | Hearth, Boiler and Icebox heat the volume Cold Sweat gives them: a 3213 block hall at full worth from a Hearth, less from a Boiler
+@group A
+@family server/blocks/gameplay
+@commands winter midnight, a hall of 21 x 9 x 17 = 3213 blocks, fueled Hearth for 1200 ticks, the room read; the same hall with a fueled Boiler; a 7 x 4 x 7 room with a fueled Hearth
+@pass Cold Sweat's air limits are 12000 for the Hearth and 2000 for Boiler and Icebox: the Hearth's share in the hall equals its share in the small room; the Boiler's share in the hall is above 0 and lower than its full worth
+@fails ColdSweatBridge.roomHeat, the per-machine full volume (config temperature.rooms), Rooms.sources
+@absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:boiler
+pace 0.5
+> forceload add 63064 30000 63127 30031
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_WINTER
+> time set midnight
+> fill 63064 58 30000 63127 62 30031 minecraft:stone
+> fill 63064 63 30000 63127 75 30031 minecraft:air
+> fill 63066 62 30002 63074 67 30010 minecraft:stone hollow
+> setblock 63070 64 30006 cold_sweat:hearth_top[facing=north]
+> setblock 63070 63 30006 cold_sweat:hearth_bottom[facing=north]
+> setblock 63071 63 30006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+> fill 63100 62 30002 63122 72 30020 minecraft:stone hollow
+> setblock 63110 64 30010 cold_sweat:hearth_top[facing=north]
+> setblock 63110 63 30010 cold_sweat:hearth_bottom[facing=north]
+> setblock 63111 63 30010 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 200
+> say MACH small_hearth
+> elementstemp room 63068 64 30004
+> say MACH hall_hearth
+> elementstemp room 63104 64 30006
+expect Room of 32\d\d blocks of air, \d+ heaters and coolers, a Hearth, Boiler or Icebox
+> setblock 63111 63 30010 minecraft:air
+> setblock 63110 64 30010 minecraft:air
+> setblock 63110 63 30010 minecraft:air
+> setblock 63110 63 30010 cold_sweat:boiler[facing=north]
+> setblock 63111 63 30010 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 200
+> say MACH hall_boiler
+> elementstemp room 63104 64 30006
+> cdevtest be 63110 63 30010
+look heaters and coolers share: hall_hearth = small_hearth (within 1); hall_boiler above 0 and below its share in a small room
+> fill 63064 63 30000 63127 75 30031 minecraft:air
+> forceload remove 63064 30000 63127 30031
+
+## SQ-ATM-61 | Over the largest Cold Sweat volume there is no room; reading a big room and a big open space stays cheap
+@group A
+@family server/blocks/gameplay
+@commands a hall of 40 x 9 x 40 = 14400 blocks, and one of 31 x 9 x 40 = 11160 blocks, both read; a bot stands in each for 400 ticks of tickwarp, the ms of the warp read against the same warp with the bot outside
+@pass 14400 blocks: no room (cap 12000, the Hearth's volume in Cold Sweat); 11160 blocks: a room; the warps with a bot in a hall take at most 2 ms per tick more than the one outside
+@fails HeatParams.roomMaxAir, Rooms.fill, Rooms.find (a capped fill must not repeat often), Rooms.sources
+pace 0.5
+> forceload add 63128 30000 63231 30047
+> gamerule doDaylightCycle false
+> fill 63128 60 30000 63179 62 30047 minecraft:stone
+> fill 63180 60 30000 63231 62 30047 minecraft:stone
+> fill 63130 62 30002 63171 72 30043 minecraft:stone hollow
+> fill 63180 62 30002 63212 72 30043 minecraft:stone hollow
+sleep 3
+> say BIG 14400
+> elementstemp room 63140 64 30010
+> say BIG 11160
+> elementstemp room 63190 64 30010
+expect No room at 63140
+expect Room of 111\d\d blocks of air
+> pbot spawn big 63225.5 63 30010.5 minecraft:overworld survival
+> tag big add ce_temp_on
+sleep 4
+> say WARP outside
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 200
+> tp big 63190.5 63 30010.5
+> say WARP room_11160
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 200
+> tp big 63140.5 63 30010.5
+> say WARP open_14400
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 200
+look ms of the three warps / 400: room_11160 and open_14400 at most 2 ms per tick over outside
+> pbot remove big
+> fill 63128 63 30000 63179 72 30047 minecraft:air
+> fill 63180 63 30000 63231 72 30047 minecraft:air
+> forceload remove 63128 30000 63231 30047
+
+## CSW-13 | Frost Immunity brewing: mundane + mint, + redstone; the soul sprout recipe is gone; powder snow does not freeze the drinker
+@group A
+@commands `cdevtest reg` of frost_immunity (effect, potion) and heat_immunity (effect); brewing outputs of mundane + mint, the result + redstone, awkward + soul sprout, Fire Resistance + fermented spider eye; three real brewing stands (mundane + mint, awkward + soul sprout, awkward + nether wart as control of an unchanged bottle); bot c13 with Frost Immunity and c13b without, both in powder snow for 200 ticks
+@pass effect and two potions (normal, long) registered, no heat_immunity effect left; mundane + mint gives Frost Immunity, redstone the long one; soul sprout gives no Frost or Ice Resistance in the list and in a real stand (Cold Sweat's own stand recipe is gone too); the spider eye way is not there while mint is in the pack (CA-7); c13 TicksFrozen 0, c13b above 0
+@fails Creative Brewing potions.js (CS_POTION_MIXES, frost mix), Cold Sweat's PotionRecipes still registered, TempEffects / SnowFrost reading the old effect
+@from batches/r1206cs/csw.qb
+@absent creativeatmosphere:frost_immunity creativeatmosphere:long_frost_immunity (new in this build)
+pace 0.5
+> forceload add 63232 30000 63263 30031
+> cdevtest reg effect ^creativeatmosphere:frost_immunity$
+expect verb=reg kind=effect regex=\S+frost_immunity\S* n=1$
+> cdevtest reg effect ^creativeatmosphere:heat_immunity$
+expect verb=reg kind=effect regex=\S+heat_immunity\S* n=0$
+> cdevtest reg potion ^creativeatmosphere:(long_)?frost_immunity$
+expect verb=reg kind=potion regex=\S+frost_immunity\S* n=2$
+> cdevtest potion minecraft:mundane neapolitan:mint_leaves
+expect potion=minecraft:mundane ingredient=neapolitan:mint_leaves output="?minecraft:potion creativeatmosphere:frost_immunity
+> cdevtest potion creativeatmosphere:frost_immunity minecraft:redstone
+expect potion=creativeatmosphere:frost_immunity ingredient=minecraft:redstone output="?minecraft:potion creativeatmosphere:long_frost_immunity
+> cdevtest potion minecraft:awkward cold_sweat:soul_sprout
+reject ingredient=cold_sweat:soul_sprout output="?minecraft:potion \S*(ice_resistance|frost_immunity)
+> cdevtest potion minecraft:fire_resistance minecraft:fermented_spider_eye
+reject ingredient=minecraft:fermented_spider_eye output="?minecraft:potion \S*frost_immunity
+> fill 63234 62 30002 63250 62 30016 minecraft:stone
+> fill 63234 63 30002 63250 70 30016 minecraft:air
+> setblock 63236 63 30004 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:mundane"}},{Slot:3b,id:"neapolitan:mint_leaves",Count:1b}]}
+> setblock 63238 63 30004 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:awkward"}},{Slot:3b,id:"cold_sweat:soul_sprout",Count:1b}]}
+> fill 63242 63 30010 63242 64 30010 minecraft:powder_snow
+> fill 63246 63 30010 63246 64 30010 minecraft:powder_snow
+> pbot spawn c13 63242.5 63 30010.5 minecraft:overworld survival
+> tag c13 add ce_temp_on
+> pbot spawn c13b 63246.5 63 30010.5 minecraft:overworld survival
+> tag c13b add ce_temp_on
+sleep 4
+> clear c13
+> clear c13b
+> effect clear c13
+> effect clear c13b
+> effect give c13 creativeatmosphere:frost_immunity 120 0
+> tp c13 63242.5 63 30010.5
+> tp c13b 63246.5 63 30010.5
+> cdevtest tickwarp 500
+waitlog verb=tickwarp end=done ticks=500 120
+> say C13 stands
+> data get block 63236 63 30004 Items
+> data get block 63238 63 30004 Items
+> say C13 frozen
+> data get entity c13 TicksFrozen
+> data get entity c13b TicksFrozen
+expect 63236, 63, 30004 has the following block data: .*creativeatmosphere:frost_immunity
+expect 63238, 63, 30004 has the following block data: .*Potion: "minecraft:awkward"
+expect Found no elements matching TicksFrozen|c13 has the following entity data: 0$
+expect c13b has the following entity data: [1-9]\d*$
+> pbot remove c13
+> pbot remove c13b
+> fill 63234 63 30002 63250 70 30016 minecraft:air
+> forceload remove 63232 30000 63263 30031
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect|That position is not loaded
+
+## SQ-ATM-62 | Old potions and effects carry over: Ice Resistance bottles, effects and golden apples give Frost Immunity, saved Heat Immunity loads as Fire Resistance
+@group A
+@commands a bot drinks a `cold_sweat:ice_resistance` and one a `cold_sweat:long_ice_resistance` bottle; one eats an enchanted golden apple; a villager gets the effect by command; a villager is summoned with saved Heat Immunity under both old ids
+@pass Frost Immunity on all four and no cold_sweat:ice_resistance on any (CA-32: the old potions become Frost Immunity); the two summoned villagers have minecraft:fire_resistance (CA-14, "merge heat immunity into fire immunity")
+@fails the Potion.byName map, the MobEffectEvent.Applicable change, ApplyPotionEffects of Cold Sweat; heat_immunity lost = no `replaces` entry in swaps/atmosphere_merge.json for that id
+@absent creativeelements:heat_immunity creativeatmosphere:heat_immunity creativeatmosphere:frost_immunity cold_sweat:ice_resistance cold_sweat:long_ice_resistance (the first two are old ids, on purpose; the rest is newer than the dump)
+pace 0.5
+> forceload add 63264 30000 63295 30031
+> fill 63264 62 30000 63295 62 30031 minecraft:stone
+> fill 63264 63 30000 63295 70 30031 minecraft:air
+> pbot spawn o1 63266.5 63 30002.5 minecraft:overworld survival
+> pbot spawn o2 63270.5 63 30002.5 minecraft:overworld survival
+> pbot spawn o3 63274.5 63 30002.5 minecraft:overworld survival
+sleep 4
+> effect clear o1
+> effect clear o2
+> effect clear o3
+> pbot hunger o3 10
+> item replace entity o1 weapon.mainhand with minecraft:potion{Potion:"cold_sweat:ice_resistance"} 1
+> item replace entity o2 weapon.mainhand with minecraft:potion{Potion:"cold_sweat:long_ice_resistance"} 1
+> item replace entity o3 weapon.mainhand with minecraft:enchanted_golden_apple 1
+> pbot eat o1 main
+waitlog verb=pbot\.useitem bot=o1 end=\S+ 30
+> pbot eat o2 main
+waitlog verb=pbot\.useitem bot=o2 end=\S+ 30
+> pbot eat o3 main
+waitlog verb=pbot\.useitem bot=o3 end=\S+ 30
+> cdevtest player o1
+> cdevtest player o2
+> cdevtest player o3
+expect name=o1 .*effects=\S*creativeatmosphere:frost_immunity:0:
+expect name=o2 .*effects=\S*creativeatmosphere:frost_immunity:0:
+expect name=o3 .*effects=\S*creativeatmosphere:frost_immunity:0:
+reject name=o[123] .*cold_sweat:ice_resistance
+> summon mca:male_villager 63266.5 63 30010.5 {Tags:["ov1"],NoAI:1b,PersistenceRequired:1b}
+> summon mca:male_villager 63270.5 63 30010.5 {Tags:["ov2"],NoAI:1b,PersistenceRequired:1b,ActiveEffects:[{"forge:id":"creativeatmosphere:heat_immunity",Id:0b,Amplifier:0b,Duration:3600,ShowParticles:1b,ShowIcon:1b,Ambient:0b}]}
+> summon mca:male_villager 63274.5 63 30010.5 {Tags:["ov3"],NoAI:1b,PersistenceRequired:1b,ActiveEffects:[{"forge:id":"creativeelements:heat_immunity",Id:0b,Amplifier:0b,Duration:3600,ShowParticles:1b,ShowIcon:1b,Ambient:0b}]}
+sleep 2
+> effect give @e[tag=ov1,limit=1] cold_sweat:ice_resistance 120 0
+sleep 2
+> say OLD ov1
+> data get entity @e[tag=ov1,limit=1] ActiveEffects
+> say OLD ov2
+> data get entity @e[tag=ov2,limit=1] ActiveEffects
+> say OLD ov3
+> data get entity @e[tag=ov3,limit=1] ActiveEffects
+expect has the following entity data: \[.*creativeatmosphere:frost_immunity
+count has the following entity data: \[.*minecraft:fire_resistance == 2
+reject has the following entity data: \[.*(cold_sweat:ice_resistance|heat_immunity)
+> kill @e[type=mca:male_villager,x=63264,y=60,z=30000,dx=32,dy=10,dz=32]
+> pbot remove o1
+> pbot remove o2
+> pbot remove o3
+> fill 63264 63 30000 63295 70 30031 minecraft:air
+> forceload remove 63264 30000 63295 30031
+
+## SQ-ATM-63 | Frost Immunity holds the body at mid chilly and raises it 1 level per 2 s; Fire Resistance holds it at mid warm
+@group A
+@commands temperate climate set to 0.0 all year; bot f1 with Frost Immunity and f2 without for 3600 ticks, body values read; then f2 gets Frost Immunity, read after 2 s, 4 s and 10 s; climate set to 100.0: the same with Fire Resistance on f1 and then on f2
+@pass cold: f1 32.5 and never lower, f2 below 17.5; after the effect f2 rises about 15 points per 2 s and stops at 32.5; hot: f1 67.5 and never higher, f2 above 82.5; after the effect f2 falls about 15 points per 2 s and stops at 67.5 (CA-7, CA-17)
+@fails BodyTemperature.onPlayerTick (limits, the per-second step), TempConfig values of the limits
+@absent creativeatmosphere:frost_immunity (new in this build)
+pace 0.3
+> forceload add 63296 30000 63327 30031
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 63296 62 30000 63327 62 30031 minecraft:stone
+> fill 63296 63 30000 63327 70 30031 minecraft:air
+> pbot spawn f1 63300.5 63 30004.5 minecraft:overworld survival
+> tag f1 add ce_temp_on
+> pbot spawn f2 63306.5 63 30004.5 minecraft:overworld survival
+> tag f2 add ce_temp_on
+sleep 4
+> clear f1
+> clear f2
+> effect clear f1
+> effect clear f2
+> effect give f1 creativeatmosphere:frost_immunity 1200 0
+> cdevtest tickwarp 3600
+waitlog verb=tickwarp end=done ticks=3600 300
+> say LIM cold f1
+> data get entity f1 ForgeData."creativeatmosphere:body_temperature"
+expect f1 has the following entity data: 32\.5d
+> say LIM cold f2
+> data get entity f2 ForgeData."creativeatmosphere:body_temperature"
+> effect give f2 creativeatmosphere:frost_immunity 1200 0
+sleep 2
+> say LIM f2 2s
+> data get entity f2 ForgeData."creativeatmosphere:body_temperature"
+sleep 2
+> say LIM f2 4s
+> data get entity f2 ForgeData."creativeatmosphere:body_temperature"
+sleep 6
+> say LIM f2 10s
+> data get entity f2 ForgeData."creativeatmosphere:body_temperature"
+expect f2 has the following entity data: 32\.5d
+> effect clear f1
+> effect clear f2
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> effect give f1 minecraft:fire_resistance 1200 0
+> cdevtest tickwarp 5000
+waitlog verb=tickwarp end=done ticks=5000 300
+> say LIM hot f1
+> data get entity f1 ForgeData."creativeatmosphere:body_temperature"
+expect f1 has the following entity data: 67\.5d
+> say LIM hot f2
+> data get entity f2 ForgeData."creativeatmosphere:body_temperature"
+> effect give f2 minecraft:fire_resistance 1200 0
+sleep 2
+> say LIM f2 hot 2s
+> data get entity f2 ForgeData."creativeatmosphere:body_temperature"
+sleep 8
+> say LIM f2 hot 10s
+> data get entity f2 ForgeData."creativeatmosphere:body_temperature"
+expect f2 has the following entity data: 67\.5d
+look cold f2 below 17.5 before the effect, then about +15 per 2 s up to 32.5; hot f2 above 82.5 before, then about -15 per 2 s down to 67.5
+> pbot remove f1
+> pbot remove f2
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 63296 63 30000 63327 70 30031 minecraft:air
+> forceload remove 63296 30000 63327 30031
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect|That position is not loaded
+
+## CSW-80 | Spicy: 30 s of acid damage, half a heart per 3 s, through armor and a raised shield; fire does not hurt meanwhile; the body rises to mid hot and is never lowered
+@group A
+@commands comfortable climate, noon: c80 eats the first spicy food; c80a in diamond armor gets Spicy by command and blocks with a shield; c80f gets Spicy and stands in a fire for 4 s; c80n stands in a fire without Spicy; all vulnerable and hungry (no regeneration); read at 10 s and 34 s; then the climate at 100.0, c80n with a burning body gets Spicy, body read before and after 5 s
+@pass c80 has `creativeatmosphere:spicy` for 600 ticks at most, no heat_immunity and no fire_resistance in its effect list; c80, c80a and c80f each lose 10 health (9 to 10 hits of 1.0) over the 30 s, fire adds nothing to c80f (CA-15, CA-16); c80n loses health to the fire; c80's body is about 82.5 when Spicy ends and no higher; the burning body is not lowered by Spicy
+@fails FoodTemp (onFinish, onAttack, the Spicy second), EffectRules.heatHit, ClothingRules.foodOffset still adding 30
+@from batches/r1211/csw_new.qb
+@absent creativeatmosphere:spicy (registered after the last /dumpall)
+pace 0.3
+> forceload add 63328 30000 63359 30031
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tag item creativeatmosphere:food/spicy
+capture FS verb=tag kind=item tag=creativeatmosphere:food/spicy n=[1-9]\d* ids=(?:\S*,)?(farmersrespite:blazing_chili)
+> fill 63328 62 30000 63359 62 30031 minecraft:stone
+> fill 63328 63 30000 63359 70 30031 minecraft:air
+> pbot spawn c80 63330.5 63 30002.5 minecraft:overworld survival
+> pbot spawn c80a 63336.5 63 30002.5 minecraft:overworld survival
+> pbot spawn c80f 63342.5 63 30002.5 minecraft:overworld survival
+> pbot spawn c80n 63348.5 63 30002.5 minecraft:overworld survival
+sleep 4
+> tag c80 add ce_temp_on
+> tag c80a add ce_temp_on
+> tag c80f add ce_temp_on
+> tag c80n add ce_temp_on
+> clear c80
+> clear c80a
+> clear c80f
+> clear c80n
+> effect clear c80
+> effect clear c80a
+> effect clear c80f
+> effect clear c80n
+> pbot hunger c80 5
+> pbot hunger c80a 5
+> pbot hunger c80f 5
+> pbot hunger c80n 5
+> item replace entity c80a armor.chest with minecraft:diamond_chestplate
+> item replace entity c80a armor.legs with minecraft:diamond_leggings
+> item replace entity c80a weapon.offhand with minecraft:shield
+> pbot vulnerable c80 on
+> pbot vulnerable c80a on
+> pbot vulnerable c80f on
+> pbot vulnerable c80n on
+> setblock 63342 63 30006 minecraft:fire
+> setblock 63348 63 30006 minecraft:fire
+> pbot inv c80 set 0 {FS} 1
+> pbot inv c80 select 0
+> pbot eat c80 main
+waitlog verb=pbot\.useitem bot=c80 end=\S+ 30
+> effect give c80a creativeatmosphere:spicy 30 0
+> effect give c80f creativeatmosphere:spicy 30 0
+> pbot useitem c80a off 600
+> say SPICY start
+> cdevtest player c80
+> tp c80f 63342.5 63 30006.5
+> tp c80n 63348.5 63 30006.5
+sleep 4
+> tp c80f 63342.5 63 30012.5
+> tp c80n 63348.5 63 30012.5
+sleep 5
+> say SPICY 10s
+> cdevtest player c80
+> cdevtest player c80a
+> cdevtest player c80f
+> cdevtest player c80n
+sleep 19
+> say SPICY body_end
+> data get entity c80 ForgeData."creativeatmosphere:body_temperature"
+sleep 5
+> say SPICY 34s
+> cdevtest player c80
+> cdevtest player c80a
+> cdevtest player c80f
+expect name=c80 .*effects=\S*creativeatmosphere:spicy:0:(5\d\d|600)\b
+reject name=c80 .*effects=\S*(heat_immunity|fire_resistance)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot vulnerable c80n off
+> cdevtest tickwarp 5000
+waitlog verb=tickwarp end=done ticks=5000 300
+> say SPICY burning_before
+> data get entity c80n ForgeData."creativeatmosphere:body_temperature"
+> effect give c80n creativeatmosphere:spicy 30 0
+sleep 5
+> say SPICY burning_after
+> data get entity c80n ForgeData."creativeatmosphere:body_temperature"
+look health from start to 34s: c80, c80a and c80f each lose 9 to 10; c80n lost health in the fire by 10s; body_end about 82.5 and not over; burning_after not below burning_before
+> pbot remove c80
+> pbot remove c80a
+> pbot remove c80f
+> pbot remove c80n
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 63328 63 30000 63359 70 30031 minecraft:air
+> forceload remove 63328 30000 63359 30031
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect|That position is not loaded
+
+## SQ-ATM-64 | Wall thermometer: a right-click with the Thermometer places it on a wall only, breaking it or its wall gives the Thermometer back
+@group A
+@family server/blocks/gameplay
+@commands `cdevtest use` with cold_sweat:thermometer on the north, south, east and west side of a stone pillar, on its top, and on a chest; the states read; one broken by hand; the pillar removed under the others; item entities counted
+@pass `creativeatmosphere:thermometer` facing away from the wall on the four sides, one item used each; nothing placed on the top or on the chest's side while the chest opens; the broken one drops one cold_sweat:thermometer, the pillar's removal three more; the loot read gives one
+@fails the ThermometerItem use hook, the block's canSurvive / updateShape, the loot table blocks/thermometer.json
+@absent creativeatmosphere:thermometer (new in this build)
+pace 0.5
+> forceload add 63360 30000 63391 30031
+> fill 63360 62 30000 63391 62 30031 minecraft:stone
+> fill 63360 63 30000 63391 70 30031 minecraft:air
+> setblock 63370 64 30010 minecraft:stone
+> setblock 63380 63 30010 minecraft:chest
+> cdevtest use 63370 64 30010 held=cold_sweat:thermometer face=north stand=63370.5,63,30007.5
+> cdevtest use 63370 64 30010 held=cold_sweat:thermometer face=south stand=63370.5,63,30013.5
+> cdevtest use 63370 64 30010 held=cold_sweat:thermometer face=east stand=63373.5,63,30010.5
+> cdevtest use 63370 64 30010 held=cold_sweat:thermometer face=west stand=63367.5,63,30010.5
+> cdevtest use 63370 64 30010 held=cold_sweat:thermometer face=up stand=63370.5,63,30007.5
+> cdevtest use 63380 63 30010 held=cold_sweat:thermometer face=north stand=63380.5,63,30007.5
+> cdevtest state 63370 64 30009
+> cdevtest state 63370 64 30011
+> cdevtest state 63371 64 30010
+> cdevtest state 63369 64 30010
+> cdevtest state 63370 65 30010
+> cdevtest state 63380 63 30009
+expect creativeatmosphere:thermometer\[.*facing=north
+expect creativeatmosphere:thermometer\[.*facing=south
+expect creativeatmosphere:thermometer\[.*facing=east
+expect creativeatmosphere:thermometer\[.*facing=west
+> cdevtest loot 63370 64 30009
+> cdevtest break 63370 64 30009
+expect \[cdevtest\] verb=break drops=cold_sweat:thermometer:1 stacks=1
+> setblock 63370 64 30010 minecraft:air
+sleep 2
+> say WALL gone
+> cdevtest state 63370 64 30011
+> cdevtest items 63370 63 30010 6
+expect verb=items .*cold_sweat:thermometer:3
+look the use lines show one thermometer fewer for the four sides and none used on top or on the chest; y 65 and the chest's north side are air; the loot line gives one cold_sweat:thermometer
+> fill 63360 63 30000 63391 70 30031 minecraft:air
+> forceload remove 63360 30000 63391 30031
+
+@@section 2
+@@title r1218a normal world: blizzards in every snowy thunderstorm (CA-28)
+@@family server/worldgen/weather
+@@feature snow_real_magic
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_creative_atmosphere.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/Precipitation.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/WorldTemperature.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat
+@@prep difficulty=normal spawn-monsters=false
+
+## SQ-ATM-65 | A snowy thunderstorm is a blizzard in a frozen biome too, in winter and in spring: falling snow and blizzard cold; plain snowfall and rain are not
+@group B
+@commands snowy plains (frozen-typed, never a blizzard before CA-28): a platform at y 140, blizzardFrequency 100: snowfall 30 s, then thunder 120 s in Mid Winter, then thunder in Early Spring; falling `snowrealmagic:snow` over the platform sampled every 2 s; `/elementstemp` in each
+@pass Mid Winter and Early Spring thunder: falling snow seen; snowfall without thunder: none; the weather share of `/elementstemp` is colder in thunder than in snowfall by the blizzard value or down to the blizzard floor (0.0), the same rule in both seasons (CA-28: identical in all biomes)
+@fails Precipitation.blizzard (TempCurves.blizzardClimate still asked), WorldTemperature's thunder line, SrmSnowfall / SrmWorldTickMixin
+@absent snowrealmagic:blizzardFrequency snowrealmagic:snow (gamerule and entity ids)
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> time set noon
+> season set MID_WINTER
+> pbot spawn bz 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP nearest minecraft:snowy_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1} 70 {SP3} run forceload add ~-16 ~-16 ~16 ~16
+> tp bz {SP1} 150 {SP3}
+sleep 20
+> fill {SP1-12} 140 {SP3-12} {SP1+12} 140 {SP3+12} minecraft:grass_block
+> fill {SP1-12} 141 {SP3-12} {SP1+12} 160 {SP3+12} minecraft:air
+> gamerule snowrealmagic:blizzardFrequency 100
+> weather rain 100000
+sleep 10
+repeat 15
+> execute as @e[type=snowrealmagic:snow,x={SP1-12},y=140,z={SP3-12},dx=24,dy=60,dz=24,limit=1] run say ATM65 snowfall_pile
+sleep 2
+end
+> cdevtest rain {SP1} 141 {SP3}
+> say ATM65 snowfall
+> elementstemp {SP1} 142 {SP3}
+expect verb=rain pos=.* biome=minecraft:snowy_plains( |$)
+reject ATM65 snowfall_pile
+> weather thunder 100000
+sleep 10
+repeat 60
+> execute as @e[type=snowrealmagic:snow,x={SP1-12},y=140,z={SP3-12},dx=24,dy=60,dz=24,limit=1] run say ATM65 winter_pile
+sleep 2
+end
+> say ATM65 winter_thunder
+> elementstemp {SP1} 142 {SP3}
+expect ATM65 winter_pile
+> season set EARLY_SPRING
+sleep 5
+repeat 60
+> execute as @e[type=snowrealmagic:snow,x={SP1-12},y=140,z={SP3-12},dx=24,dy=60,dz=24,limit=1] run say ATM65 spring_pile
+sleep 2
+end
+> cdevtest rain {SP1} 141 {SP3}
+> say ATM65 spring_thunder
+> elementstemp {SP1} 142 {SP3}
+expect ATM65 spring_pile
+look weather share: winter_thunder and spring_thunder colder than snowfall, or the value at 0.0
+> gamerule snowrealmagic:blizzardFrequency 3500
+> weather clear
+> fill {SP1-12} 140 {SP3-12} {SP1+12} 148 {SP3+12} minecraft:air
+> execute positioned {SP1} 70 {SP3} run forceload remove ~-16 ~-16 ~16 ~16
+> pbot remove bz
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-ATM-66 | A thunderstorm that rains is no blizzard: warm biome in summer
+@group B
+@commands plains in Mid Summer, platform at y 100, blizzardFrequency 100, thunder 60 s; falling snow sampled every 2 s; `/elementstemp`
+@pass no falling snow, no snow layer; the weather share is the rain and thunder value, not the blizzard one
+@fails Precipitation.blizzard returns true for every thunderstorm instead of a snowing one
+@absent snowrealmagic:blizzardFrequency snowrealmagic:snow (gamerule and entity ids)
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> time set noon
+> season set MID_SUMMER
+> pbot spawn bw 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:plains
+waitlog nearest minecraft:plains is at 300
+capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {PL1} 70 {PL3} run forceload add ~-16 ~-16 ~16 ~16
+> tp bw {PL1} 110 {PL3}
+sleep 20
+> fill {PL1-12} 100 {PL3-12} {PL1+12} 100 {PL3+12} minecraft:grass_block
+> fill {PL1-12} 101 {PL3-12} {PL1+12} 120 {PL3+12} minecraft:air
+> gamerule snowrealmagic:blizzardFrequency 100
+> weather thunder 100000
+sleep 10
+repeat 30
+> execute as @e[type=snowrealmagic:snow,x={PL1-12},y=100,z={PL3-12},dx=24,dy=60,dz=24,limit=1] run say ATM66 pile
+sleep 2
+end
+> cdevtest rain {PL1} 101 {PL3}
+> cdevtest count {PL1-12} 101 {PL3-12} {PL1+12} 101 {PL3+12} minecraft:snow
+> elementstemp {PL1} 102 {PL3}
+expect verb=rain pos=.* biome=minecraft:plains( |$)
+expect verb=count .*n=0
+reject ATM66 pile
+look the weather share is the rain and thunder one (warm climate), far from the blizzard's
+> gamerule snowrealmagic:blizzardFrequency 3500
+> weather clear
+> fill {PL1-12} 100 {PL3-12} {PL1+12} 100 {PL3+12} minecraft:air
+> execute positioned {PL1} 70 {PL3} run forceload remove ~-16 ~-16 ~16 ~16
+> pbot remove bw
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
