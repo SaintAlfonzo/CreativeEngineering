@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
@@ -379,6 +380,17 @@ public final class SeasonTypes {
 	// ── adaptive biomes ─────────────────────────────────────────────────
 
 	/**
+	 * Whether a sample may read this chunk. {@code hasChunk} also accepts one that is still generating, and reading that
+	 * one holds the whole server until it is done (STRS-35: up to 9 s a tick for players at a shore in new land).
+	 */
+	private static boolean readable(Level level, int chunkX, int chunkZ) {
+		if (level instanceof ServerLevel server && server.getServer().isSameThread()) {
+			return server.getChunkSource().getChunkNow(chunkX, chunkZ) != null;
+		}
+		return level.hasChunk(chunkX, chunkZ);
+	}
+
+	/**
 	 * For a river or beach column: the land biome it should behave like. Every other biome (and anything
 	 * outside a real, whitelisted level) comes back unchanged.
 	 */
@@ -412,7 +424,7 @@ public final class SeasonTypes {
 			for (int[] d : DIRECTIONS) {
 				int dist = d[0] != 0 && d[1] != 0 ? Math.round(step * 0.7071F) : step;
 				int sx = x + d[0] * dist, sz = z + d[1] * dist;
-				if (!level.hasChunk(sx >> 4, sz >> 4)) {
+				if (!readable(level, sx >> 4, sz >> 4)) {
 					complete = false;
 					continue;
 				}

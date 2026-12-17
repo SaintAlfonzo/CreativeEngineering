@@ -44,6 +44,11 @@ public final class ReadyChunks {
 		return entity instanceof ServerPlayer && !(IMM_PTL && Portals.touching(entity));
 	}
 
+	/** A player whose body touches land that is still generating; at a portal they tick, as with the collisions. */
+	public static boolean pausesTick(ServerPlayer player) {
+		return !around(player.getLevel(), player.getBlockX(), player.getBlockZ(), 1) && skipsCollisions(player);
+	}
+
 	/** Loaded only with Immersive Portals. */
 	private static final class Portals {
 		static boolean touching(Entity entity) {

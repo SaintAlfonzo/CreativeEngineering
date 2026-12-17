@@ -30,6 +30,9 @@ public final class MixinSwitches {
 		put("StructureTemplateBotanistPotMixin", "Botanist workbenches placed by structures start with a flower (Beautify).");
 		put("VineBlockShearMixin", "Sheared vines stop growing ([vine_shearing]).");
 		put("ReadyChunkCollisionMixin", "Player collisions do not wait for chunks that are still generating.");
+		put("ReadyChunkPlayerTickMixin", "A player's tick pauses while the land around their feet is still generating.");
+		put("ReadyChunkEntityTickMixin", "The same for the world's own tick of a player.");
+		put("ReadyChunkPositionMixin", "Placing a player on land that is still generating does not wait for it.");
 		put("ScreenTooltipTopMixin", "A tooltip taller than the screen keeps its top on screen (client).");
 		put("ContainerTitlePlaqueMixin", "GUI resource pack title plaques stretched to long titles ([gui_title], client).");
 		put("ToastFilterMixin", "Tutorial and advancement toasts filtered ([toasts], client).");
