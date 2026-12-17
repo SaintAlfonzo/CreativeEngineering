@@ -65,16 +65,20 @@ public final class ShareKeys {
 		modEventBus.addListener((RegisterKeyMappingsEvent event) -> event.register(SHARE));
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, ScreenEvent.KeyPressed.Pre.class,
 				event -> onInput(event, event.getScreen() instanceof AbstractContainerScreen<?> screen ? screen : null,
-						InputConstants.getKey(event.getKeyCode(), event.getScanCode())));
+						InputConstants.getKey(event.getKeyCode(), event.getScanCode()), KeyMods.held(SHARE.getKeyModifier(), event.getModifiers())));
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, ScreenEvent.MouseButtonPressed.Pre.class,
 				event -> onInput(event, event.getScreen() instanceof AbstractContainerScreen<?> screen ? screen : null,
-						InputConstants.Type.MOUSE.getOrCreate(event.getButton())));
+						// a mouse press carries no modifier bits: the keyboard is read
+						InputConstants.Type.MOUSE.getOrCreate(event.getButton()), SHARE.getKeyModifier().isActive(null)));
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TickEvent.ClientTickEvent.class, ShareKeys::onTick);
 	}
 
-	/** On a filled slot the press is ours, shared or still in the pause after the last share. */
-	private static void onInput(Event event, AbstractContainerScreen<?> screen, InputConstants.Key key) {
-		if (screen == null || SHARE.isUnbound() || !key.equals(SHARE.getKey()) || !SHARE.getKeyModifier().isActive(null)) return;
+	/**
+	 * On a filled slot the press is ours, shared or still in the pause after the last share. {@code modifier}: the key's
+	 * modifier is held, from the event's own bits for a key press ({@link KeyMods}).
+	 */
+	private static void onInput(Event event, AbstractContainerScreen<?> screen, InputConstants.Key key, boolean modifier) {
+		if (screen == null || SHARE.isUnbound() || !key.equals(SHARE.getKey()) || !modifier) return;
 		Slot slot = screen.getSlotUnderMouse();
 		if (slot == null || !slot.hasItem() || typing(screen)) return;
 		event.setCanceled(true);

@@ -31,6 +31,7 @@ public class ShareTest {
 		names();
 		sizes();
 		recent();
+		modifiers();
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED");
 	}
 
@@ -103,5 +104,19 @@ public class ShareTest {
 		ids.add(u[4], 6);
 		check("sharing again moves an id to the end", ids.has(u[1], 6) && !ids.has(u[2], 6));
 		check("an id runs out", ids.has(u[4], 1006) && !ids.has(u[4], 1007));
+	}
+
+	/** The share key's modifier is read from the key press (CQ-PET-10: a driver's shift + T has the bit, no key down). */
+	private static void modifiers() {
+		int shift = 0x1, ctrl = 0x2, capsLock = 0x10, numLock = 0x20; // GLFW_MOD_* (no LWJGL on the test path)
+		check("shift bit counts for Shift", com.SaintAlfonzo.creativecompat.client.KeyMods.held(
+				net.minecraftforge.client.settings.KeyModifier.SHIFT, shift));
+		check("caps lock or num lock bits do not stop it", com.SaintAlfonzo.creativecompat.client.KeyMods.held(
+				net.minecraftforge.client.settings.KeyModifier.SHIFT, shift | capsLock));
+		check("no shift bit: no Shift", !com.SaintAlfonzo.creativecompat.client.KeyMods.held(
+				net.minecraftforge.client.settings.KeyModifier.SHIFT, ctrl));
+		check("NONE only without Shift, Control and Alt", com.SaintAlfonzo.creativecompat.client.KeyMods.held(
+				net.minecraftforge.client.settings.KeyModifier.NONE, numLock)
+				&& !com.SaintAlfonzo.creativecompat.client.KeyMods.held(net.minecraftforge.client.settings.KeyModifier.NONE, shift));
 	}
 }
