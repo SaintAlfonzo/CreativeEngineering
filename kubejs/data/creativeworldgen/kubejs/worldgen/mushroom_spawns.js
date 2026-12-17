@@ -12,7 +12,8 @@
 // creativeworldgen:off. Each rule has a mode:
 //   - surface: vegetal_decoration; biomes marked ocean or cave never match (as in the wild crop rules);
 //   - cave: underground_decoration; every biome can match (the placed features search a cave floor below sea level,
-//     at least 13 blocks under the surface, so they stay out of the light).
+//     at least 13 blocks under the surface, so they stay out of the light). A rule's own "step" wins: what grows on the
+//     moss of lush caves runs in vegetal_decoration, where that moss is placed.
 // Rarity lives in the placed features (development/creativeWorldgen packs/<modid>/data/creativeworldgen/worldgen/placed_feature/wild/mushrooms/).
 // Vanilla's own brown and red patches and huge mushrooms are not touched.
 //
@@ -38,7 +39,7 @@
 			offMessage: 'off in creativeworldgen-common.toml [worldgen.systems] mushroomSpawns: mushrooms spawn where their mods put them',
 			enabled: enabled,
 			never: function (rule) { return rule.mode === 'cave' ? {} : { ocean: true, cave: true } },
-			step: function (rule) { return rule.mode === 'cave' ? 'underground_decoration' : 'vegetal_decoration' },
+			step: function (rule) { return rule.step ? rule.step : rule.mode === 'cave' ? 'underground_decoration' : 'vegetal_decoration' },
 			reportUnclassified: false,   // CD's wild crop script reports the biome table
 		}))
 	}

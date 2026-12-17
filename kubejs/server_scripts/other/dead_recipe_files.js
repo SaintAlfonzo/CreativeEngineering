@@ -11,15 +11,13 @@ var add = (ns, paths) => paths.forEach(p => ids.push(ns + ':' + p))
 // Biomes O' Plenty registers none of these here, and the other jars still ship their variants.
 ;['cherry', 'dead', 'fir', 'hellbark', 'jacaranda', 'magic', 'mahogany', 'palm', 'redwood', 'umbran', 'willow'].forEach(w => {
 	add('create', [w + '_log', w + '_wood', 'stripped_' + w + '_log', 'stripped_' + w + '_wood'].map(p => 'cutting/compat/biomesoplenty/' + p))
-	add('dramaticdoors', ['short_bop_' + w + '_door', 'tall_bop_' + w + '_door'])
 	add('railways', ['', '_narrow', '_wide'].map(g => 'sequenced_assembly/track_biomesoplenty_' + w + g))
 })
 add('create', ['blue_hydrangea', 'burning_blossom', 'glowflower', 'lavender', 'orange_cosmos', 'pink_daffodil', 'pink_hibiscus',
 	'rose', 'violet', 'wildflower', 'wilted_lily'].map(p => 'milling/compat/biomesoplenty/' + p))
 
-// Doors of blocks that are not here (Create casings, Biome Makeover, bamboo and blossom wood).
-add('dramaticdoors', ['andesite_casing', 'brass_casing', 'copper_casing', 'fleshkin', 'stripped_bamboo'].map(p => 'tall_' + p + '_door'))
-add('dramaticdoors', ['andesite_casing', 'brass_casing', 'copper_casing', 'fleshkin', 'quark_blossom', 'stripped_bamboo'].map(p => 'short_' + p + '_door'))
+// Dramatic Doors writes its recipes in code, past every data file: Creative Compat drops those of absent doors
+// (compat/DoorRecipes).
 
 // Golden foods whose item is gone.
 add('minecraft', ['beetroot_soup', 'honey_bottle', 'milk_bucket', 'mushroom_stew', 'rabbit_stew'].map(p => 'golden_' + p))

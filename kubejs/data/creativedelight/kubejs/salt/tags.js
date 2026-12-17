@@ -73,5 +73,6 @@ ServerEvents.tags('item', e => {
 	] // G5 end
 	var add = MEAT_DISHES.filter(id => typeof id === 'string' && Platform.isLoaded(id.split(':')[0]))
 	t.add(e, i.t_can_be_salted, add)
+	if (Platform.isLoaded('corn_delight')) t.add(e, i.t_can_be_salted, i.popcorn) // seasoning #38
 	t.remove(e, i.t_can_be_salted, [i.bone_broth, i.cooked_rice, i.tomato_sauce])
 })
