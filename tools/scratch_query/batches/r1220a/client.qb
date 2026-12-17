@@ -1,0 +1,372 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1220a (2026-12-17): client rows of plan 4, Pets (PET-58, PET-59;
+# feature_writeup/briefs/pets_2026-12-17.md). Capture-driver client. Needs the jars of that build AND the Devtools jar whose
+# `press` fires the screen key events (step A of the brief); with an older one every Shift + T row in a screen FAILs.
+# Platforms at y 120, x 8200 + 40 * n. The world is superflat with no biomes to look for. Every row clears effects, inventory
+# and the temperature tag first (the capture player is temperature-immune without ce_temp_on).
+
+@@section 1
+@@title r1220a client looks: share in chat, tooltips, the cat guide, carried items, the mode line
+@@family client/screens/interface
+@@feature pets cozy_cats
+@@phase client
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/briefs/pets_2026-12-17.md feature_writeup/pets.md feature_writeup/cozy_cats.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats kubejs/assets/creativecompat/kubejs
+
+## CQ-PET-10 | Shift + T on a slot shares the item once, with its icon and tooltip in chat
+@group client
+@client true
+@commands a named, enchanted sword in hotbar 0; inventory open, mouse on it, Shift + T twice within a second, again after 6 s; the chat line hovered
+@pass two chat lines in all (the second press is in the cooldown); the line has Quark's item icon; hovering it shows the sword's tooltip with the enchantment
+@fails client/ShareKeys (screen event), share/ShareChat, QuarkItemSharingMixin (a second line by Quark), the module switched off (no icon)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule sendCommandFeedback false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode survival @s
+> forceload add 8200 0 8223 23
+do {"wait": 20}
+> fill 8200 119 0 8220 128 20 minecraft:air
+> fill 8200 119 0 8220 119 20 minecraft:smooth_stone
+> tp @s 8210.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> item replace entity @s hotbar.0 with minecraft:diamond_sword{display:{Name:'{"text":"Shareblade"}'},Enchantments:[{id:"minecraft:sharpness",lvl:5s}]}
+do {"wait": 120}
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": 36}, {"wait": 5}]
+do [{"press": "t", "shift": true}, {"wait": 10}, {"press": "t", "shift": true}, {"wait": 10}]
+do {"assert_screen": "InventoryScreen"}
+do {"wait": 120}
+do [{"press": "t", "shift": true}, {"wait": 10}]
+do [{"screen": "close"}, {"wait": 5}]
+do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}]
+shot line hide=keep_chat
+shot hover hide=keep_chat hover=100,495
+do [{"screen": "close"}, {"wait": 5}]
+> kill @e[type=!player,x=8196,y=110,z=-4,dx=28,dy=30,dz=28]
+> clear @s
+> gamemode creative @s
+> fill 8200 119 0 8220 128 20 minecraft:air
+> forceload remove 8200 0 8223 23
+> gamerule sendCommandFeedback true
+do {"macro": "clean_shot_end"}
+count Render thread.*CHAT\] (\[[^\]]*\] )?<[^>]+> .*Shareblade == 2
+look line: two lines with the item icon in front of the name; hover: the sword's tooltip with Sharpness V, nothing off the screen
+
+## CQ-PET-11 | Shift + T on a mob shares it; a pet shows its card on hover, a wild mob its name, type and health
+@group client
+@client true
+@commands an own wolf and a wild cow 8 blocks off, each looked at and shared with Shift + T; both chat lines hovered
+@pass no chat screen opens; one line per mob; the wolf's card has picture and stats, the cow's name, type and health
+@fails client/ShareKeys conflict context, share/ShareChat.mob, pets/PetCard for shared wild mobs
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule sendCommandFeedback false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8240 0 8263 23
+do {"wait": 20}
+> fill 8240 119 0 8260 128 20 minecraft:air
+> fill 8240 119 0 8260 119 20 minecraft:smooth_stone
+> tp @s 8250.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> summon minecraft:wolf 8246.5 120 10.5 {NoAI:1b,Sitting:1b,CustomName:'{"text":"Sharewolf"}',PersistenceRequired:1b}
+> summon minecraft:cow 8254.5 120 10.5 {NoAI:1b,CustomName:'{"text":"Sharecow"}',PersistenceRequired:1b}
+> data modify entity @e[name=Sharewolf,limit=1] Owner set from entity @s UUID
+do {"wait": 120}
+do {"look": {"from": "8246.5 121.62 2.5", "at": "8246.5 120.5 10.5"}}
+do {"wait": 10}
+do [{"press": "t", "shift": true}, {"wait": 10}]
+do {"assert_screen": "none"}
+do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}]
+shot wolf hide=keep_chat hover=100,495
+do [{"screen": "close"}, {"wait": 120}]
+do {"look": {"from": "8254.5 121.62 2.5", "at": "8254.5 120.7 10.5"}}
+do {"wait": 10}
+do [{"press": "t", "shift": true}, {"wait": 10}]
+do {"assert_screen": "none"}
+do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}]
+shot cow hide=keep_chat hover=100,495
+do [{"screen": "close"}, {"wait": 5}]
+> kill @e[type=!player,x=8236,y=110,z=-4,dx=28,dy=30,dz=28]
+> clear @s
+> gamemode creative @s
+> fill 8240 119 0 8260 128 20 minecraft:air
+> forceload remove 8240 0 8263 23
+> gamerule sendCommandFeedback true
+do {"macro": "clean_shot_end"}
+count Render thread.*CHAT\] (\[[^\]]*\] )?<[^>]+> .*Sharewolf == 1
+count Render thread.*CHAT\] (\[[^\]]*\] )?<[^>]+> .*Sharecow == 1
+look wolf: the pet card with the animal's picture and gray stat lines; cow: name, type and health, no empty box
+
+## CQ-PET-12 | Shift + T elsewhere: locks as before, nothing shared from a search box, chat still opens without a mob
+@group client
+@client true
+@commands sword in hotbar 0; inventory with the mouse on an empty slot: Shift + T; then on the sword: Shift + T; then "T" typed into JEI's search with the mouse on the sword; in the world with no mob in view: Shift + T
+@pass the first press flips the food bar's lock and shares nothing; the second shares once and leaves the lock as it is; the search takes the letter and shares nothing; in the world the chat screen opens
+@fails client/ShareKeys (empty slot, focus check, fall through to key.chat); the event not cancelled on a filled slot
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule sendCommandFeedback false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode survival @s
+> forceload add 8280 0 8303 23
+do {"wait": 20}
+> fill 8280 119 0 8300 128 20 minecraft:air
+> fill 8280 119 0 8300 119 20 minecraft:smooth_stone
+> tp @s 8290.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> item replace entity @s hotbar.0 with minecraft:diamond_sword{display:{Name:'{"text":"Clashblade"}'}}
+do {"wait": 120}
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": 20}, {"wait": 5}]
+shot before
+do [{"press": "t", "shift": true}, {"wait": 10}]
+shot empty
+do [{"hover": 36}, {"wait": 5}, {"press": "t", "shift": true}, {"wait": 10}]
+shot filled
+do {"wait": 120}
+do [{"widgets": true}, {"jei_search": ""}, {"hover": 36}, {"wait": 5}]
+do {"type_into": null, "text": "T", "clear": false}
+do {"wait": 10}
+shot search
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 10}]
+do {"look": {"from": "8290.5 121.62 2.5", "yaw": 0, "pitch": 10}}
+do [{"press": "t", "shift": true}, {"wait": "screen:ChatScreen"}]
+do {"assert_screen": "ChatScreen"}
+do [{"screen": "close"}, {"wait": 5}]
+> kill @e[type=!player,x=8276,y=110,z=-4,dx=28,dy=30,dz=28]
+> clear @s
+> gamemode creative @s
+> fill 8280 119 0 8300 128 20 minecraft:air
+> forceload remove 8280 0 8303 23
+> gamerule sendCommandFeedback true
+do {"macro": "clean_shot_end"}
+count Render thread.*CHAT\] (\[[^\]]*\] )?<[^>]+> .*Clashblade == 1
+look before, empty: the lock of the Raspberry Pie bar changes between the two; filled: the same lock state as in empty; search: the letter stands in JEI's search box (if it does not, the driver had no focus there: check by hand)
+
+## CQ-PET-13 | Tooltips on the Cozy Cats items that had none
+@group client
+@client true
+@commands tooltip text and a shot of Cat Treat, Yarn Ball, Cat Care Guide and Cat Food Bowl
+@pass every one has a line of its own under the name; the Yarn Ball says to throw it
+@fails kubejs/assets/creativecompat/kubejs/tooltips.js
+do {"macro": "clean_shot"}
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+do {"tooltip_text": "cozys-improved-cats:cat_treat", "expect": " 1: .*[Bb]reed"}
+do {"tooltip": "cozys-improved-cats:cat_treat"}
+shot cat_treat
+do [{"screen": "close"}, {"wait": 3}]
+do {"tooltip_text": "cozys-improved-cats:yarn_ball", "expect": " 1: .*[Tt]hrow"}
+do {"tooltip": "cozys-improved-cats:yarn_ball"}
+shot yarn_ball
+do [{"screen": "close"}, {"wait": 3}]
+do {"tooltip_text": "cozys-improved-cats:cat_guidebook", "expect": " 1: .*."}
+do {"tooltip": "cozys-improved-cats:cat_guidebook"}
+shot cat_guidebook
+do [{"screen": "close"}, {"wait": 3}]
+do {"tooltip_text": "cozys-improved-cats:cat_food_bowl", "expect": " 1: .*[Ff]ood"}
+do {"tooltip": "cozys-improved-cats:cat_food_bowl"}
+shot cat_food_bowl
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look every shot: short, plain sentences, no key names or ids, nothing off the screen
+
+## CQ-PET-14 | The Cat Care Guide: short, and only what this pack has
+@group client
+@client true
+@commands the guide opened from the hand; the first six pages
+@pass 12 to 16 pages; no ancient fish, collars, cat beds, commands or backups; text fits each page
+@fails the CatGuidebook.content mixin, lang keys missing (raw guide.creativecompat.cats keys shown)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule sendCommandFeedback false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8320 0 8343 23
+do {"wait": 20}
+> fill 8320 119 0 8340 128 20 minecraft:air
+> fill 8320 119 0 8340 119 20 minecraft:smooth_stone
+> tp @s 8330.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> item replace entity @s weapon.mainhand with cozys-improved-cats:cat_guidebook
+do {"wait": 5}
+do {"use": true}
+do {"wait": "screen:BookViewScreen"}
+do {"wait": 10}
+shot p1
+do [{"press": "page.down"}, {"wait": 5}]
+shot p2
+do [{"press": "page.down"}, {"wait": 5}]
+shot p3
+do [{"press": "page.down"}, {"wait": 5}]
+shot p4
+do [{"press": "page.down"}, {"wait": 5}]
+shot p5
+do [{"press": "page.down"}, {"wait": 5}]
+shot p6
+do [{"press": "page.down"}, {"wait": 5}]
+do [{"screen": "close"}, {"wait": 5}]
+> kill @e[type=!player,x=8316,y=110,z=-4,dx=28,dy=30,dz=28]
+> clear @s
+> gamemode creative @s
+> fill 8320 119 0 8340 128 20 minecraft:air
+> forceload remove 8320 0 8343 23
+> gamerule sendCommandFeedback true
+do {"macro": "clean_shot_end"}
+look p1 to p6: page number "of 12" to "of 16"; every page readable with no line cut off at the bottom; modes named Sit, Follow, Wander, Guard
+
+## CQ-PET-15 | A cat carrying an item: the item sits at its mouth
+@group client
+@client true
+@commands itemPlaySeconds 5; an own standing cat and six sticks around it in a glass pen; ten shots two seconds apart
+@pass on at least one shot the cat walks with a stick at its mouth, not inside its body, not above its head, not jumping behind it
+@fails cats/CatItemPlayGoal carry position; client interpolation of the item; ItemPhysic's flat lay
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 5
+> cdevreload compat
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule sendCommandFeedback false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 8360 0 8383 23
+do {"wait": 20}
+> fill 8360 119 0 8380 128 20 minecraft:air
+> fill 8360 119 0 8380 119 20 minecraft:smooth_stone
+> tp @s 8370.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> fill 8362 120 4 8378 122 18 minecraft:glass hollow
+> fill 8363 120 5 8377 122 17 minecraft:air
+> gamerule sendCommandFeedback true
+> data get entity @s UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> gamerule sendCommandFeedback false
+> summon minecraft:cat 8370.5 120 10.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"Lookcat"}',PersistenceRequired:1b}
+do {"wait": 60}
+> data merge entity @e[name=Lookcat,limit=1] {Sitting:0b}
+> summon minecraft:item 8373.5 120 10.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 8367.5 120 10.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 8370.5 120 13.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 8370.5 120 7.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 8374.5 120 14.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 8366.5 120 6.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+do {"look": {"from": "8370.5 126.0 3.5", "at": "8370.5 120.3 10.5"}}
+do {"wait": 300}
+shot c1 hide=hud
+do {"wait": 40}
+shot c2 hide=hud
+do {"wait": 40}
+shot c3 hide=hud
+do {"wait": 40}
+shot c4 hide=hud
+do {"wait": 40}
+shot c5 hide=hud
+do {"wait": 40}
+shot c6 hide=hud
+do {"wait": 40}
+shot c7 hide=hud
+do {"wait": 40}
+shot c8 hide=hud
+do {"wait": 40}
+shot c9 hide=hud
+do {"wait": 40}
+shot c10 hide=hud
+do {"wait": 40}
+> fill 8362 120 4 8378 122 18 minecraft:air
+> kill @e[type=!player,x=8356,y=110,z=-4,dx=28,dy=30,dz=28]
+> clear @s
+> gamemode creative @s
+> fill 8360 119 0 8380 128 20 minecraft:air
+> forceload remove 8360 0 8383 23
+> gamerule sendCommandFeedback true
+do {"macro": "clean_shot_end"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 180
+> cdevreload compat
+look c1 to c10: at least one with a stick at the cat's mouth; if none catches a carry, run the row again before calling it a fail
+
+## CQ-PET-16 | The hotbar line after a click names the cat's mode
+@group client
+@client true
+@commands an own sitting cat without a bed, clicked twice with an empty hand
+@pass a short line above the hotbar each time: follow with the hint to link a Pet Bed, then sit
+@fails the mode line of the click cycle, raw lang keys
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule sendCommandFeedback false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode survival @s
+> forceload add 8400 0 8423 23
+do {"wait": 20}
+> fill 8400 119 0 8420 128 20 minecraft:air
+> fill 8400 119 0 8420 119 20 minecraft:smooth_stone
+> tp @s 8410.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> gamerule sendCommandFeedback true
+> data get entity @s UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> gamerule sendCommandFeedback false
+> summon minecraft:cat 8410.5 120 5.0 {NoAI:1b,Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"Linecat"}',PersistenceRequired:1b}
+do {"wait": 60}
+> data merge entity @e[name=Linecat,limit=1] {Sitting:1b}
+do {"look": {"from": "8410.5 121.62 3.0", "at": "8410.5 120.3 5.0"}}
+do {"wait": 10}
+do {"target": true, "expect": "improved_cat"}
+do [{"use": true}, {"wait": 5}]
+shot first
+do {"wait": 60}
+do [{"use": true}, {"wait": 5}]
+shot second
+> kill @e[type=!player,x=8396,y=110,z=-4,dx=28,dy=30,dz=28]
+> clear @s
+> gamemode creative @s
+> fill 8400 119 0 8420 128 20 minecraft:air
+> forceload remove 8400 0 8423 23
+> gamerule sendCommandFeedback true
+do {"macro": "clean_shot_end"}
+look first: the follow line and the Pet Bed hint, not over the health and food icons; second: the sit line

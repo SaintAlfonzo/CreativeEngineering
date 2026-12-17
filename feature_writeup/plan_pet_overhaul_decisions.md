@@ -9,4 +9,28 @@ D1 to D5 and D7 were answered 2026-12-15 (PET-47 to PET-54); D6 and D8 on 2026-1
 
 ### Part B: cats
 
-No open questions; the file stays for questions from testing and fixes.
+No open questions from the first build.
+
+### Part C: leftover rows (PET-58, PET-59)
+
+Written 2026-12-17 with the [build brief](briefs/pets_2026-12-17.md). The owner was away: each default is built unless an
+answer comes first, and all are (agent default, 2026-12-17). None is hard to undo.
+
+| # | Row | Question | Default |
+|---|---|---|---|
+| D9 | `mod-integration #6` | What does an empty-hand click on an own cat with a Pet Bed do? Today it only sits and stands | Sit -> Follow -> Wander -> Guard -> Sit, with a hotbar line. Cozy's Stay (goes home and stays) is only in the bed menu (agent default, 2026-12-17) |
+| D10 | `mod-integration #6` | And a cat without a bed? Wander and Guard need a home | Sit <-> Follow, with a hint to link a Pet Bed (agent default, 2026-12-17) |
+| D11 | `mod-integration #6` | Gender was switched off on 2026-11-01 and asked for again on 2026-11-22. Which holds? | The later one: gender on, shown in stats and tooltips (agent default, 2026-12-17) |
+| D12 | `mod-integration #6` | "Asexual reproduction": any two cats, or one cat alone? | Any two tame cats, whatever their gender. One cat alone is not built (agent default, 2026-12-17) |
+| D13 | `mod-integration #6` | Which raw foods do cats refuse? | Fugu slice, lionfish, pufferfish, Flesh That Hates flesh, mint chops. "Cave carrot meats" is read as Miner's Delight's raw meats: accepted, with squid, bat wing and spider leg (agent default, 2026-12-17) |
+| D14 | `mod-integration #6` | Totem reroll: on? It costs the totem and 50 to 100 % of affinity and bond | On, only while sneaking, so a plain click cannot do it (agent default, 2026-12-17) |
+| D15 | `mob-and-block-tweaks #9`, `#10` | Which cats play with items, and how often? | Tame, awake, standing cats, about every 3 minutes; off with `mobGriefing` off or the config key at 0 (agent default, 2026-12-17) |
+| D16 | `mob-and-block-tweaks #9`, `#10` | Which items are safe from cats? | Food, items younger than 10 s, items meant for one player, display items, thrown Yarn Balls, a tag for more. Never toward lava, fire, cactus or the void (agent default, 2026-12-17) |
+| D17 | `mod-integration #133` | Shift + T also locks the food bar and the trash slot, and Quark shares items with it | On a filled slot it shares, anywhere else it locks as today. Ours replaces Quark's sharing; Quark's item icons in chat stay (agent default, 2026-12-17) |
+| D18 | `mod-integration #133` | What does a shared wild mob show on hover? | Name, type and health; a pet shows its full card (agent default, 2026-12-17) |
+| D19 | `mod-integration #6` | How long is the new Cat Care Guide? It has 102 pages now | 12 to 16 pages, own text, only what works in this pack (agent default, 2026-12-17) |
+| D20 | `mod-integration #133` | Range and cooldown of sharing | Mobs up to 16 blocks and in view; one share per 5 seconds, items and mobs together (agent default, 2026-12-17) |
+| D21 | `mod-integration #133` | Sneaking + T in the world opens chat today | With a mob in view it shares the mob, otherwise it opens chat as before (agent default, 2026-12-17) |
+| D22 | `mod-integration #133` | Can items in JEI's list and other players be shared? | No: only items in slots, and mobs (agent default, 2026-12-17) |
+
+Answer:

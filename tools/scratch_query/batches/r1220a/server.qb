@@ -1,0 +1,664 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1220a (2026-12-17): server rows of plan 4, Pets (PET-58, PET-59;
+# feature_writeup/briefs/pets_2026-12-17.md). Needs the jars of that build. Superflat, areas x 82000 + 200 * n, z 28000,
+# floor at y -61. Names the rows read, from the brief: class creativecompat.share.ShareChat (through share_probe.js), config
+# [cats] itemPlaySeconds, tag creativecompat:cat_peace. SQ-PET-70 also runs on the old jar, to see the Yarn Ball's fault.
+
+@@section 1
+@@title r1220a superflat: share in chat, cats and items, the Cozy Cats pass
+@@family server/entities/mobs
+@@feature pets cozy_cats
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/briefs/pets_2026-12-17.md feature_writeup/pets.md feature_writeup/cozy_cats.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats kubejs/data/creativedelight/kubejs/cozys-improved-cats
+@@prep difficulty=easy spawn-animals=true spawn-monsters=false
+
+## SQ-PET-60 | Sharing a slot: the server's own stack goes to chat once, bad slots and quick repeats are refused
+@group A
+@commands a bot with a named sword in hotbar 0: share index 36, again at once, then after 6 s an empty slot, index 999, index -1 and a container that is not open
+@pass results shared, cooldown, empty, bad_slot, bad_slot, bad_slot; one chat line with the sword's name
+@fails share/ShareChat.slot (checks, cooldown), chat line not sent
+> forceload add 81984 27984 82016 28016
+sleep 2
+> pbot spawn shaone 82000 -60 28000 minecraft:overworld survival
+> item replace entity shaone hotbar.0 with minecraft:diamond_sword{display:{Name:'{"text":"Sharpy"}'}}
+sleep 6
+> zshare slot shaone 0 36
+> zshare slot shaone 0 36
+sleep 6
+> zshare slot shaone 0 37
+> zshare slot shaone 0 999
+> zshare slot shaone 0 -1
+> zshare slot shaone 77 36
+sleep 2
+> pbot remove shaone
+> forceload remove 81984 27984 82016 28016
+count \[zshare\] slot shaone 0 36 result=shared == 1
+count \[zshare\] slot shaone 0 36 result=cooldown == 1
+expect \[zshare\] slot shaone 0 37 result=empty
+expect \[zshare\] slot shaone 0 999 result=bad_slot
+expect \[zshare\] slot shaone 0 -1 result=bad_slot
+expect \[zshare\] slot shaone 77 36 result=bad_slot
+count <shaone> .*Sharpy == 1
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-61 | Sharing a mob: in view and near only; never through a wall, from afar, an invisible one, a player or an armor stand
+@group A
+@commands a bot and five named mobs: 6 blocks away in the open, 6 blocks away behind stone, 30 blocks away, one with Invisibility, an armor stand; then a second bot; 6 s between tries
+@pass shared for the first, hidden behind stone and for the invisible one, too_far at 30, bad_target for the armor stand and the player; one chat line
+@fails share/ShareChat.mob (range, line of sight, type)
+> forceload add 82184 27984 82248 28048
+sleep 2
+> kill @e[type=!player,x=82168,y=-64,z=27968,dx=90,dy=40,dz=90]
+> pbot spawn shatwo 82200 -60 28000 minecraft:overworld survival
+> pbot spawn shathree 82200 -60 27994 minecraft:overworld survival
+> fill 82193 -60 27998 82196 -57 28002 minecraft:stone
+> fill 82194 -60 27999 82195 -58 28001 minecraft:air
+> summon minecraft:pig 82200.5 -60 28006.5 {NoAI:1b,CustomName:'{"text":"Sharenear"}',PersistenceRequired:1b}
+> summon minecraft:pig 82195.0 -60 28000.5 {NoAI:1b,CustomName:'{"text":"Sharewall"}',PersistenceRequired:1b}
+> summon minecraft:pig 82200.5 -60 28030.5 {NoAI:1b,CustomName:'{"text":"Sharefar"}',PersistenceRequired:1b}
+> summon minecraft:pig 82206.5 -60 28000.5 {NoAI:1b,CustomName:'{"text":"Shareghost"}',PersistenceRequired:1b,ActiveEffects:[{Id:14b,Amplifier:0b,Duration:99999,ShowParticles:0b}]}
+> summon minecraft:armor_stand 82204.5 -60 28004.5 {CustomName:'{"text":"Sharestand"}'}
+sleep 6
+> zshare mob shatwo Sharenear
+sleep 6
+> zshare mob shatwo Sharewall
+sleep 6
+> zshare mob shatwo Sharefar
+sleep 6
+> zshare mob shatwo Shareghost
+sleep 6
+> zshare mob shatwo Sharestand
+sleep 6
+> zshare mob shatwo shathree
+sleep 1
+> kill @e[type=!player,x=82168,y=-64,z=27968,dx=90,dy=40,dz=90]
+> fill 82193 -60 27998 82196 -57 28002 minecraft:air
+> pbot remove shatwo
+> pbot remove shathree
+> forceload remove 82184 27984 82248 28048
+expect mob shatwo Sharenear result=shared
+expect mob shatwo Sharewall result=hidden
+expect mob shatwo Sharefar result=too_far
+expect mob shatwo Shareghost result=hidden
+expect mob shatwo Sharestand result=bad_target
+expect mob shatwo shathree result=bad_target
+count <shatwo> .*Share(near|wall|far|ghost|stand) == 1
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-62 | A stack with a huge tag is shared cut down, a plain one whole
+@group A
+@commands a bot with a book of about 30,000 characters in hotbar 0 and an enchanted sword in hotbar 1; the length of both chat pieces; the book shared
+@pass both pieces within 16,384 characters; the book's share answers shared and the server goes on
+@fails share/ShareChat.itemName (limit not applied, the full tag sent)
+> forceload add 82384 27984 82416 28016
+sleep 2
+> pbot spawn shafour 82400 -60 28000 minecraft:overworld survival
+> item replace entity shafour hotbar.0 with minecraft:written_book{title:"Long",author:"x",pages:['{"text":"x"}']}
+> data modify storage zshare:t s set value "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"
+> data modify storage zshare:t a set value ["","","","","","","",""]
+> data modify storage zshare:t a[] set from storage zshare:t s
+> data modify storage zshare:t b set value [[],[],[],[],[],[],[],[]]
+> data modify storage zshare:t b[] set from storage zshare:t a
+> data modify storage zshare:t c set value [[],[],[],[],[]]
+> data modify storage zshare:t c[] set from storage zshare:t b
+> setblock 82402 -60 28000 minecraft:chest{Items:[{Slot:0b,id:"minecraft:written_book",Count:1b,tag:{title:"Long",author:"x",pages:[]}}]}
+> data modify block 82402 -60 28000 Items[0].tag.zfill set from storage zshare:t c
+> item replace entity shafour hotbar.0 from block 82402 -60 28000 container.0
+> item replace entity shafour hotbar.1 with minecraft:diamond_sword{Enchantments:[{id:"minecraft:sharpness",lvl:5s}]}
+sleep 6
+> zshare size shafour 36
+> zshare size shafour 37
+> zshare slot shafour 0 36
+sleep 1
+> cdevtest player shafour
+> setblock 82402 -60 28000 minecraft:air
+> pbot remove shafour
+> forceload remove 82384 27984 82416 28016
+expect size shafour 36 chars=\d+ within=true
+expect size shafour 37 chars=\d+ within=true
+expect slot shafour 0 36 result=shared
+expect verb=player .*done=1
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-63 | A cat carries a stick 5 to 10 blocks away and sets it down; there is still exactly one
+@group A
+@commands itemPlaySeconds 5; a following cat beside its owner and one stick 3 blocks off on open ground
+@pass within 3 minutes the stick lies 4.5 to 11 blocks from its place, on the ground; one stick in all, none on the cat
+@fails cats/CatItemPlayGoal carry act (item lost, doubled, dropped too near)
+pace 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 5
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> forceload add 82568 27968 82632 28032
+sleep 3
+> kill @e[type=!player,x=82568,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn ipcarry 82600 -60 28000 minecraft:overworld survival
+> pbot pickup ipcarry off
+> data get entity ipcarry UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 82601.5 -60 28001.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipca"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=ipca,limit=1] {Sitting:0b}
+> summon minecraft:item 82603.5 -60 28000.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",Count:1b}}
+sleep 5
+> cdevtest waitcount @e[type=minecraft:item,x=82603.5,y=-60,z=28000.5,distance=4.5..11] 1 1 4000
+waitlog verb=waitcount .*end=(ok|timeout) 240
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 0
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+sleep 25
+> execute if entity @e[type=minecraft:item,x=82603.5,y=-60,z=28000.5,distance=4.5..11]
+> data get entity @e[type=minecraft:item,x=82600,y=-60,z=28000,distance=..30,limit=1] OnGround
+> cdevtest items 82600 -60 28000 30
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 180
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> kill @e[name=ipca]
+> pbot remove ipcarry
+> forceload remove 82568 27968 82632 28032
+expect verb=waitcount .*end=ok
+expect Test passed
+expect entity data: 1b
+expect verb=items items=minecraft:stick:1 stacks=1
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-64 | Cats leave food, an item meant for a player and a display item alone
+@group A
+@commands itemPlaySeconds 5; a cat among a bread, a diamond with an Owner, an emerald with age -32768, and a stick as the control
+@pass after the stick has moved, bread, diamond and emerald are within half a block of their places
+@fails cats/CatItemPlayGoal item filter
+pace 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 5
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> forceload add 82768 27968 82832 28032
+sleep 3
+> kill @e[type=!player,x=82768,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn ipskip 82800 -60 28000 minecraft:overworld survival
+> pbot pickup ipskip off
+> data get entity ipskip UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 82801.5 -60 28001.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipsk"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=ipsk,limit=1] {Sitting:0b}
+> summon minecraft:item 82804.5 -60 28000.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:bread",Count:1b}}
+> summon minecraft:item 82796.5 -60 28000.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:diamond",Count:1b},Owner:[I;1,2,3,4]}
+> summon minecraft:item 82800.5 -60 28004.5 {PickupDelay:32767s,Age:-32768s,Item:{id:"minecraft:emerald",Count:1b}}
+> summon minecraft:item 82800.5 -60 27996.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",Count:1b}}
+sleep 5
+> cdevtest waitcount @e[type=minecraft:item,x=82800.5,y=-60,z=27996.5,distance=0..2] 0 0 4000
+waitlog verb=waitcount .*end=(ok|timeout) 240
+sleep 40
+> cdevtest items 82804 -60 28000 1 keep
+> cdevtest items 82796 -60 28000 1 keep
+> cdevtest items 82800 -60 28004 1 keep
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 180
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> kill @e[name=ipsk]
+> kill @e[type=minecraft:item,x=82800,y=-60,z=28000,distance=..30]
+> pbot remove ipskip
+> forceload remove 82768 27968 82832 28032
+expect verb=waitcount .*end=ok
+expect verb=items items=minecraft:bread:1
+expect verb=items items=minecraft:diamond:1
+expect verb=items items=minecraft:emerald:1
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-65 | A cat knocks an item off a ledge
+@group A
+@commands itemPlaySeconds 5; a 5 x 5 platform 6 blocks high with the owner, a cat and a stick on its edge
+@pass within 3 minutes the stick lies at the foot of the platform; one stick in all
+@fails cats/CatItemPlayGoal bat act, ledge search
+pace 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 5
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> forceload add 82968 27968 83032 28032
+sleep 3
+> kill @e[type=!player,x=82968,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn ipledge 83000 -60 28000 minecraft:overworld survival
+> pbot pickup ipledge off
+> data get entity ipledge UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 82991 -60 27991 83009 -60 28009 minecraft:stone
+> fill 82992 -60 27992 83008 -60 28008 minecraft:air
+> fill 82998 -60 27998 83002 -55 28002 minecraft:stone
+> tp ipledge 83000 -54 28000
+> summon minecraft:cat 82999.5 -54 27999.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"iple"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=iple,limit=1] {Sitting:0b}
+> summon minecraft:item 83002.5 -54 28000.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",Count:1b}}
+sleep 5
+> cdevtest waitcount @e[type=minecraft:item,x=82991,y=-61,z=27991,dx=18,dy=2,dz=18] 1 1 4000
+waitlog verb=waitcount .*end=(ok|timeout) 240
+> cdevtest items 83000 -58 28000 14
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 180
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> kill @e[name=iple]
+> fill 82991 -60 27991 83009 -55 28009 minecraft:air
+> pbot remove ipledge
+> forceload remove 82968 27968 83032 28032
+expect verb=waitcount .*end=ok
+expect verb=items items=minecraft:stick:1 stacks=1
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-66 | No item is knocked or carried into lava
+@group A
+@commands as SQ-PET-65 with lava around the platform; 2 minutes
+@pass the stick is still on the platform
+@fails cats/CatItemPlayGoal hazard check
+pace 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 5
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> forceload add 83168 27968 83232 28032
+sleep 3
+> kill @e[type=!player,x=83168,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn iplava 83200 -60 28000 minecraft:overworld survival
+> pbot pickup iplava off
+> data get entity iplava UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 83191 -60 27991 83209 -60 28009 minecraft:stone
+> fill 83192 -60 27992 83208 -60 28008 minecraft:lava
+> fill 83198 -60 27998 83202 -55 28002 minecraft:stone
+> tp iplava 83200 -54 28000
+> summon minecraft:cat 83199.5 -54 27999.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipla"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=ipla,limit=1] {Sitting:0b}
+> summon minecraft:item 83202.5 -54 28000.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",Count:1b}}
+sleep 5
+sleep 120
+> cdevtest items 83200 -54 28000 5 keep
+> execute if entity @e[name=ipla,x=83200,y=-54,z=28000,distance=..6]
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 180
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> kill @e[name=ipla]
+> kill @e[type=minecraft:item,x=83200,y=-54,z=28000,distance=..20]
+> fill 83191 -60 27991 83209 -55 28009 minecraft:air
+> pbot remove iplava
+> forceload remove 83168 27968 83232 28032
+expect verb=items items=minecraft:stick:1
+expect Test passed
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-67 | No cat touches an item while it sits, with mobGriefing off, or with the key at 0
+@group A
+@commands a stick beside a cat for 60 s each: sitting with itemPlaySeconds 5; standing with mobGriefing off; standing with itemPlaySeconds 0
+@pass the stick has not moved in any round
+@fails cats/CatItemPlayGoal.canUse
+pace 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 5
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> forceload add 83368 27968 83432 28032
+sleep 3
+> kill @e[type=!player,x=83368,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn ipoff 83400 -60 28000 minecraft:overworld survival
+> pbot pickup ipoff off
+> data get entity ipoff UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 83401.5 -60 28001.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipof"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=ipof,limit=1] {Sitting:1b}
+> summon minecraft:item 83402.5 -60 28000.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",Count:1b}}
+sleep 60
+> cdevtest items 83402 -60 28000 1 keep
+> gamerule mobGriefing false
+> data merge entity @e[name=ipof,limit=1] {Sitting:0b}
+sleep 60
+> cdevtest items 83402 -60 28000 1 keep
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 0
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> gamerule mobGriefing true
+sleep 60
+> cdevtest items 83402 -60 28000 1 keep
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 180
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> kill @e[name=ipof]
+> kill @e[type=minecraft:item,x=83400,y=-60,z=28000,distance=..30]
+> pbot remove ipoff
+> forceload remove 83368 27968 83432 28032
+count verb=items items=minecraft:stick:1 == 3
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-70 | Yarn Ball: thrown, fetched and laid at the owner's feet, by a fed cat and by a hungry one
+@group A
+@commands itemPlaySeconds 0 and sleepShare 0 so nothing else moves the ball or the cat; a following cat at hunger 100, then one at hunger 40; the bot throws a ball each time and waits 45 s. Run once on the old jar too: there the hungry cat is expected to fail
+@pass both balls land more than 4 blocks off and are back within 4 blocks of the bot
+@fails CatFetching.prepare (wantsFood), enabled; the throw itself (YarnBallItem.use)
+pace 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 0
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats sleepShare 0.0
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> forceload add 83568 27968 83632 28032
+sleep 3
+> kill @e[type=!player,x=83568,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn ipball 83600 -60 28000 minecraft:overworld survival
+> pbot pickup ipball off
+> data get entity ipball UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 83602.5 -60 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipfed"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=ipfed,limit=1] {Sitting:0b}
+> data merge entity @e[name=ipfed,limit=1] {CozyCatsFeatures:{hunger:100.0d}}
+> data get entity @e[name=ipfed,limit=1] CozyCatsFeatures.hunger
+> pbot look ipball 0 10
+> item replace entity ipball weapon.mainhand with cozys-improved-cats:yarn_ball
+> pbot useitem ipball main
+sleep 2
+> execute if entity @e[type=minecraft:item,x=83600,y=-60,z=28000,distance=4..20]
+> say ipfed thrown
+sleep 45
+> cdevtest items 83600 -60 28000 4 keep
+> cdevtest items 83600 -60 28000 24
+> kill @e[name=ipfed]
+> summon minecraft:cat 83602.5 -60 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"iphungry"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=iphungry,limit=1] {Sitting:0b}
+> data merge entity @e[name=iphungry,limit=1] {CozyCatsFeatures:{hunger:40.0d}}
+> data get entity @e[name=iphungry,limit=1] CozyCatsFeatures.hunger
+> pbot look ipball 0 10
+> item replace entity ipball weapon.mainhand with cozys-improved-cats:yarn_ball
+> pbot useitem ipball main
+sleep 2
+> execute if entity @e[type=minecraft:item,x=83600,y=-60,z=28000,distance=4..20]
+> say iphungry thrown
+sleep 45
+> cdevtest items 83600 -60 28000 4 keep
+> cdevtest items 83600 -60 28000 24
+> kill @e[name=iphungry]
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 180
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats sleepShare 0.5
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> pbot remove ipball
+> forceload remove 83568 27968 83632 28032
+count Test passed == 2
+count verb=items items=cozys-improved-cats:yarn_ball:1 == 4
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-71 | Empty-hand clicks on a cat with a home: Sit, Follow, Wander, Guard, Sit
+@group A
+@commands a cat linked to a pet bed, made to sit in Follow; four empty-hand clicks, the mode and the sit flag read after each
+@pass FOLLOW 0, WANDER 0, GUARD 0, then Sitting 1; every click is taken
+@fails mixin/CatCozyCommandMixin cycle; CatHomeService.mode refused
+pace 1
+> forceload add 83768 27968 83832 28032
+sleep 3
+> kill @e[type=!player,x=83768,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn ipmode 83800 -60 28000 minecraft:overworld survival
+> pbot pickup ipmode off
+> data get entity ipmode UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 83801.5 -60 28001.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipmo"}',PersistenceRequired:1b}
+sleep 5
+> setblock 83803 -60 28003 domesticationinnovation:pet_bed_red
+> cdevtest use 83803 -60 28003 as=ipmode held=cozys-improved-cats:training_string face=up
+sleep 2
+> pbot hold ipmode cozys-improved-cats:training_string
+> pbot interact ipmode @e[name=ipmo,limit=1]
+sleep 2
+> data get entity @e[name=ipmo,limit=1] CozyCatsFeatures
+waitlog home_id 10
+> data merge entity @e[name=ipmo,limit=1] {Sitting:1b,CozyCatsFeatures:{mode:"FOLLOW"}}
+> pbot hold ipmode minecraft:air
+sleep 2
+> pbot interact ipmode @e[name=ipmo,limit=1]
+sleep 1
+> data get entity @e[name=ipmo,limit=1] CozyCatsFeatures.mode
+> data get entity @e[name=ipmo,limit=1] Sitting
+sleep 1
+> pbot interact ipmode @e[name=ipmo,limit=1]
+sleep 1
+> data get entity @e[name=ipmo,limit=1] CozyCatsFeatures.mode
+> data get entity @e[name=ipmo,limit=1] Sitting
+sleep 1
+> pbot interact ipmode @e[name=ipmo,limit=1]
+sleep 1
+> data get entity @e[name=ipmo,limit=1] CozyCatsFeatures.mode
+> data get entity @e[name=ipmo,limit=1] Sitting
+sleep 1
+> pbot interact ipmode @e[name=ipmo,limit=1]
+sleep 1
+> data get entity @e[name=ipmo,limit=1] CozyCatsFeatures.mode
+> data get entity @e[name=ipmo,limit=1] Sitting
+sleep 1
+> kill @e[name=ipmo]
+> setblock 83803 -60 28003 minecraft:air
+> pbot remove ipmode
+> forceload remove 83768 27968 83832 28032
+expect entity data: "FOLLOW"(?s:.*)entity data: 0b(?s:.*)entity data: "WANDER"(?s:.*)entity data: 0b(?s:.*)entity data: "GUARD"(?s:.*)entity data: 0b(?s:.*)entity data: 1b
+count verb=pbot.interact .*result=PASS == 1
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-72 | Empty-hand clicks on a cat without a home only sit and stand it
+@group A
+@commands a cat without a bed, sitting; three empty-hand clicks
+@pass mode FOLLOW throughout; Sitting 0, 1, 0
+@fails the cycle offers Wander or Guard without a home
+pace 1
+> forceload add 83968 27968 84032 28032
+sleep 3
+> kill @e[type=!player,x=83968,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn ipnoh 84000 -60 28000 minecraft:overworld survival
+> pbot pickup ipnoh off
+> data get entity ipnoh UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 84001.5 -60 28001.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipno"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=ipno,limit=1] {Sitting:1b}
+> pbot hold ipnoh minecraft:air
+sleep 2
+> pbot interact ipnoh @e[name=ipno,limit=1]
+sleep 1
+> data get entity @e[name=ipno,limit=1] CozyCatsFeatures.mode
+> data get entity @e[name=ipno,limit=1] Sitting
+sleep 1
+> pbot interact ipnoh @e[name=ipno,limit=1]
+sleep 1
+> data get entity @e[name=ipno,limit=1] CozyCatsFeatures.mode
+> data get entity @e[name=ipno,limit=1] Sitting
+sleep 1
+> pbot interact ipnoh @e[name=ipno,limit=1]
+sleep 1
+> data get entity @e[name=ipno,limit=1] CozyCatsFeatures.mode
+> data get entity @e[name=ipno,limit=1] Sitting
+sleep 1
+> kill @e[name=ipno]
+> pbot remove ipnoh
+> forceload remove 83968 27968 84032 28032
+count entity data: "FOLLOW" == 3
+expect entity data: 0b(?s:.*)entity data: 1b(?s:.*)entity data: 0b
+reject entity data: "(WANDER|GUARD|STAY)"
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-73 | Gender is on, and two cats of the same gender breed
+@group A
+@commands two female cats in a small pen, a Cat Treat to each
+@pass both keep Gender FEMALE; a third cat appears within 60 s, with a gender of its own
+@fails ImprovedCatEntity.canMate mixin; genderSystemEnabled not on
+pace 1
+> forceload add 84168 27968 84232 28032
+sleep 3
+> kill @e[type=!player,x=84168,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn ipbreed 84200 -60 28000 minecraft:overworld survival
+> pbot pickup ipbreed off
+> data get entity ipbreed UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 84198 -60 27998 84204 -58 28004 minecraft:glass hollow
+> tp ipbreed 84201 -59 28001
+> summon minecraft:cat 84200.5 -59 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipba"}',PersistenceRequired:1b}
+> summon minecraft:cat 84202.5 -59 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipbb"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=ipba,limit=1] {Sitting:0b,Gender:"FEMALE"}
+> data merge entity @e[name=ipbb,limit=1] {Sitting:0b,Gender:"FEMALE"}
+> data get entity @e[name=ipba,limit=1] Gender
+> data get entity @e[name=ipbb,limit=1] Gender
+> pbot hold ipbreed cozys-improved-cats:cat_treat
+> pbot interact ipbreed @e[name=ipba,limit=1]
+> pbot hold ipbreed cozys-improved-cats:cat_treat
+> pbot interact ipbreed @e[name=ipbb,limit=1]
+> cdevtest waitcount @e[type=cozys-improved-cats:improved_cat,x=84200,y=-59,z=28000,distance=..12] 3 3 1200
+waitlog verb=waitcount .*end=(ok|timeout) 90
+> kill @e[type=cozys-improved-cats:improved_cat,x=84200,y=-59,z=28000,distance=..12]
+> fill 84198 -60 27998 84204 -58 28004 minecraft:air
+> pbot remove ipbreed
+> forceload remove 84168 27968 84232 28032
+shell grep -n genderSystemEnabled $INST/config/cozys_improved_cats-common.toml
+count entity data: "FEMALE" == 2
+expect verb=waitcount .*end=ok
+expect genderSystemEnabled = true
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-74 | Cat food takes pack raw meat and fish, not the poisonous ones; the peace tag has wheat, feathers and foods
+@group A
+@commands tagsof for accepted foods, refused foods and peace items
+@pass 5 accepted ones carry cozys-improved-cats:cat_food, 6 refused ones do not; wheat, feather, Feather on a Stick and beef carry creativecompat:cat_peace
+@fails the hand file in kubejs/data/creativedelight/kubejs/cozys-improved-cats, the exclusion list, the creativecompat:cat_peace tag
+> cdevtest tagsof minecraft:beef
+> cdevtest tagsof upgrade_aquatic:perch
+> cdevtest tagsof miners_delight:bat_wing
+> cdevtest tagsof miners_delight:squid
+> cdevtest tagsof oceanic_delight:salmon_eggs
+> cdevtest tagsof oceansdelight:fugu_slice
+> cdevtest tagsof upgrade_aquatic:lionfish
+> cdevtest tagsof minecraft:pufferfish
+> cdevtest tagsof flesh_that_hates:flesh
+> cdevtest tagsof neapolitan:mint_chops
+> cdevtest tagsof minecraft:cooked_beef
+> cdevtest tagsof minecraft:wheat
+> cdevtest tagsof minecraft:feather
+> cdevtest tagsof domesticationinnovation:feather_on_a_stick
+sleep 2
+count verb=tagsof .*cozys-improved-cats:cat_food\b == 5
+count verb=tagsof .*creativecompat:cat_peace\b >= 4
+reject verb=tagsof .*oceansdelight:fugu_slice\b.*cozys-improved-cats:cat_food
+reject verb=tagsof .*upgrade_aquatic:lionfish\b.*cozys-improved-cats:cat_food
+reject verb=tagsof .*minecraft:pufferfish\b.*cozys-improved-cats:cat_food
+reject verb=tagsof .*flesh_that_hates:flesh\b.*cozys-improved-cats:cat_food
+reject verb=tagsof .*neapolitan:mint_chops\b.*cozys-improved-cats:cat_food
+reject verb=tagsof .*minecraft:cooked_beef\b.*cozys-improved-cats:cat_food
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-75 | No new cat has a merged-away fish as its favorite food
+@group A
+@commands 40 owned cats summoned at once, every favorite read
+@pass 40 favorites, none of them an ancient fish (on the old jar about 9 of 40 are)
+@fails CatInteractionController.assignFavoriteFood mixin
+@odds 40 cats without an ancient favorite by chance on the old jar: (7/9)^40, under 0.01 %
+> forceload add 84368 27968 84432 28032
+sleep 3
+> kill @e[type=!player,x=84368,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn ipfav 84400 -60 28000 minecraft:overworld survival
+> pbot pickup ipfav off
+> data get entity ipfav UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 84400.5 -60 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84401.5 -60 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84402.5 -60 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84403.5 -60 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84404.5 -60 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84405.5 -60 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84406.5 -60 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84407.5 -60 28002.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84400.5 -60 28003.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84401.5 -60 28003.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84402.5 -60 28003.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84403.5 -60 28003.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84404.5 -60 28003.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84405.5 -60 28003.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84406.5 -60 28003.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84407.5 -60 28003.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84400.5 -60 28004.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84401.5 -60 28004.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84402.5 -60 28004.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84403.5 -60 28004.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84404.5 -60 28004.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84405.5 -60 28004.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84406.5 -60 28004.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84407.5 -60 28004.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84400.5 -60 28005.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84401.5 -60 28005.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84402.5 -60 28005.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84403.5 -60 28005.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84404.5 -60 28005.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84405.5 -60 28005.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84406.5 -60 28005.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84407.5 -60 28005.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84400.5 -60 28006.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84401.5 -60 28006.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84402.5 -60 28006.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84403.5 -60 28006.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84404.5 -60 28006.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84405.5 -60 28006.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84406.5 -60 28006.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+> summon minecraft:cat 84407.5 -60 28006.5 {Owner:[I;{U1},{U2},{U3},{U4}],Tags:["ipfv"],PersistenceRequired:1b}
+sleep 6
+> execute as @e[type=cozys-improved-cats:improved_cat,x=84400,y=-60,z=28000,distance=..20] run data get entity @s FavoriteFood
+sleep 2
+> kill @e[type=cozys-improved-cats:improved_cat,x=84400,y=-60,z=28000,distance=..20]
+> pbot remove ipfav
+> forceload remove 84368 27968 84432 28032
+count entity data: "(minecraft|cozys-improved-cats):\w+" == 40
+reject entity data: "cozys-improved-cats:ancient_\w+"
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-76 | Totem of Undying rerolls a cat only while sneaking
+@group A
+@commands a cat with 1000 affinity; a totem used on it standing, then sneaking
+@pass standing: affinity 1000 and the totem kept; sneaking: at most 500 left and the totem gone
+@fails the sneak guard mixin; enableTotemReroll not on
+pace 1
+> forceload add 84568 27968 84632 28032
+sleep 3
+> kill @e[type=!player,x=84568,y=-64,z=27968,dx=64,dy=40,dz=64]
+> pbot spawn iptot 84600 -60 28000 minecraft:overworld survival
+> pbot pickup iptot off
+> data get entity iptot UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 84601.5 -60 28001.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipto"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=ipto,limit=1] {AffinityXp:1000}
+> data get entity @e[name=ipto,limit=1] AffinityXp
+> pbot hold iptot minecraft:totem_of_undying
+> pbot interact iptot @e[name=ipto,limit=1]
+sleep 1
+> data get entity @e[name=ipto,limit=1] AffinityXp
+> pbot hold iptot minecraft:totem_of_undying
+> pbot sneak iptot on
+sleep 1
+> pbot interact iptot @e[name=ipto,limit=1]
+sleep 1
+> pbot sneak iptot off
+> data get entity @e[name=ipto,limit=1] AffinityXp
+> kill @e[name=ipto]
+> pbot remove iptot
+> forceload remove 84568 27968 84632 28032
+count entity data: 1000$ == 2
+expect entity data: ([0-4]?\d?\d|500)\b
+expect verb=pbot.interact .*held_before=minecraft:totem_of_undying.*held_after=empty
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-77 | The Cat Care Guide has 12 to 16 pages
+@group A
+@commands page count of the guide's content (102 before)
+@pass 12 to 16
+@fails CatGuidebook.content mixin
+> zshare guide
+sleep 1
+expect \[zshare\] guide pages=1[2-6]\b
+reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
