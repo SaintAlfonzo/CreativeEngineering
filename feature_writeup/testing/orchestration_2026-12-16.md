@@ -10,8 +10,8 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
 |---|---|---|
 | 1 | [Bugs](../plan_bug_session_1216.md) | done 2026-12-17; D1 waits for the owner |
 | 2 | [Atmosphere](../plan_creative_atmosphere.md) | done 2026-12-17 (looks for the owner): `temperature #130`, `#136` (CA-30), `#150`, `#153` (CA-28), `#160`, `#165`; `misc-gameplay #14` moves to plan 1 step 5 |
-| 3 | [Oxidation](../old_plans_need_execute/plan_creative_oxidation.md) | in progress since 2026-12-17: phase O8 (R76 to R91) |
-| 4 | [Pets](../plan_pet_overhaul.md) | waiting: PET-58, PET-59 |
+| 3 | [Oxidation](../old_plans_need_execute/plan_creative_oxidation.md) done 2026-12-17 (looks for the owner): phase O8 (R76 to R91), all server rows PASS, `mod-integration #223` (item hatch) stays at Testing for its look rerun |
+| 4 | [Pets](../plan_pet_overhaul.md) | in progress 2026-12-17 (r1220a) |
 | 5 | [Misc](../plan_scratchpad_1214.md) | waiting: small rows first, then villager inventory, flesh awareness, bile (R101), Creative Paths; desire paths last |
 
 ## Standing choices
@@ -41,3 +41,4 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
 - 2026-12-17 13:00: Oxidation orders 1 to 9 built and installed (A to H, up to 0fb5016b8); drive r1219a runs on them, then the client rows, CQ-CSIX-11 first
   (`JAVA_TOOL_OPTIONS=-Dcreativeengineering.donorjars.nofetch=true`, donor jar not in the capture game yet). Orders 10 to 15 are being written. Briefs ready:
   [pets](../briefs/pets_2026-12-17.md) (r1220a), [misc](../briefs/misc_2026-12-17.md) (r1221a, 12 parts).
+- 2026-12-17: plan 3 closed in the docs (writeups, test lists, rows set Complete except `mod-integration #223`); plan 4 (Pets) in progress.

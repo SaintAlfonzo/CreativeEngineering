@@ -519,8 +519,8 @@ on F3+H. "Raise" means hold right click.
   `ShieldTier` (Creative Common 1.1.01, 2026-10-22) and in the dev `creativeengineering-common.toml`.
 - [ ] **SH-45 Copper shield ages:** hold a copper shield (selected slot) with `speedFactor` raised -> exposed, weathered, oxidized, name and
   picture change each stage; honeycomb in the grid waxes it ("Waxed ..."), alone in the grid it loses wax, then one stage. (SQ-SH-45 PASS
-  2026-12-17, r1219a, 9 checks; look CQ-SH-45 is an owner look)
-- [ ] **SH-46 Shield poisoning:** an oxidized copper shield in the inventory can poison its carrier, a waxed one cannot; hits on the shield never
+  2026-12-17, r1219a, 9 checks; look CQ-SH-45 is an owner look that reads right: [user_checks.md](testing/user_checks.md) "Looks of plan 3")
+- [x] **SH-46 Shield poisoning:** an oxidized copper shield in the inventory can poison its carrier, a waxed one cannot; hits on the shield never
   poison. (SQ-SH-46 PASS 2026-12-17, r1219a, 13 checks)
 
 ## 8. History

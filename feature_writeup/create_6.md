@@ -178,29 +178,29 @@ Nothing exists yet. Planned: a member under `development/creativeEngineering/mem
 
 Rows of `tools/scratch_query/batches/r1219a` in brackets; results of 2026-12-17 are in [scratch_run_2026-12-17.md](testing/scratch_run_2026-12-17.md) 10.
 
-- [ ] **CSIX-01 Train map:** (CQ-CSIX-01, trainmap.qb; to rerun) open Xaero's World Map near a running train -> tracks, stations and the moving train show; the toggle hides them.
-- [ ] **CSIX-02 FTB map:** (CQ-CSIX-02; to rerun) the same on the FTB Chunks map -> the same drawing, no double tooltips.
-- [ ] **CSIX-03 Wrench menu:** (CQ-CSIX-03; to rerun; the key is unbound: bind it first) hold the menu key on a shaft, a hopper and a vanilla stone block -> ring of facings for the first two, nothing on stone; the pick turns the block.
+- [ ] **CSIX-01 Train map:** (CQ-CSIX-01 owner look, reads right: Xaero's map, tracks, two stations, the train in three places, off and on) open Xaero's World Map near a running train -> tracks, stations and the moving train show; the toggle hides them.
+- [ ] **CSIX-02 FTB map:** (CQ-CSIX-02 owner look, reads right: the same on FTB Chunks, button beside the claim button, one tooltip) the same on the FTB Chunks map -> the same drawing, no double tooltips.
+- [ ] **CSIX-03 Wrench menu:** (CQ-CSIX-03 owner look, reads right: five positions for a hopper, three for a shaft, none on stone; the key is unbound: bind it first) hold the menu key on a shaft, a hopper and a vanilla stone block -> ring of facings for the first two, nothing on stone; the pick turns the block.
 - [ ] **CSIX-04 Claims:** (no row; needs two teams) use the wrench menu in another team's claim -> the block does not turn.
-- [ ] **CSIX-05 Item copying:** (SQ-CSIX-05 PASS 2026-12-17) craft a written clipboard with 2 blank ones -> 3 written clipboards; the same for a list filter and a train schedule.
-- [ ] **CSIX-06 Spout on farmland:** (SQ-CSIX-06; farmland 700 mB for 7 steps, water cauldron 750 mB, dirt to mud 250 mB measured, rerun with the copper cauldron) water spout above dry farmland -> moisture rises, 100 mB per step.
-- [ ] **CSIX-07 Spout on cauldron and dirt:** (SQ-CSIX-06) water spout above an empty cauldron, then dirt -> the cauldron fills; dirt becomes mud for 250 mB.
-- [ ] **CSIX-08 Deployer scraping:** (SQ-CSIX-08; BATCH-FAULT, fixed, rerun) a deployer with an axe over a depot with Waxed Weathered Copper -> Weathered, then Exposed, then plain Copper; the axe stays.
-- [ ] **CSIX-09 Performance:** (SQ-CSIX-09) the perf suite with trains running, map closed -> no measurable cost from the train map.
+- [x] **CSIX-05 Item copying:** (SQ-CSIX-05 PASS 2026-12-17) craft a written clipboard with 2 blank ones -> 3 written clipboards; the same for a list filter and a train schedule.
+- [x] **CSIX-06 Spout on farmland:** (SQ-CSIX-06 PASS r1219b, with the copper cauldron) water spout above dry farmland -> moisture rises, 100 mB per step.
+- [x] **CSIX-07 Spout on cauldron and dirt:** (SQ-CSIX-06 PASS) water spout above an empty cauldron, then dirt -> the cauldron fills; dirt becomes mud for 250 mB.
+- [x] **CSIX-08 Deployer scraping:** (SQ-CSIX-08 PASS r1219d) a deployer with an axe over a depot with Waxed Weathered Copper -> Weathered, then Exposed, then plain Copper; the axe stays.
+- [x] **CSIX-09 Performance:** (SQ-CSIX-09 PASS r1219f: 53 samples in 30 s, none in the train map) the perf suite with trains running, map closed -> no measurable cost from the train map.
 
 - [ ] **CSIX-10 Looks from the donor jar:** the sheets (Sturdy Plate, Unprocessed Obsidian Sheet), contraption and train controls,
   rope pulley, wood windows, potato cannon and linked controller show Create 6 art; `upstream/create-1.21.1-6.0.10.jar` is downloaded
-  at the first start. Owner look. (CQ-CSIX-10)
+  at the first start. Owner look, reads right: [user_checks.md](testing/user_checks.md) "Looks of plan 3". (CQ-CSIX-10)
 - [ ] **CSIX-11 Without the donor jar:** the game starts, two warnings name the jar, Create keeps its own looks, the train map stays
-  off. Owner look. (CQ-CSIX-11)
+  off. Owner look, reads right. (CQ-CSIX-11)
 - [ ] **CSIX-12 Cardboard stealth:** sneaking in the four Dustrial Decor cardboard pieces -> mobs lose their target, the wearer looks
-  like a box; three pieces or standing up -> no. (SQ-CSIX-10, CQ-CSIX-12; the look is the owner's)
+  like a box; three pieces or standing up -> no. (SQ-CSIX-10 PASS r1219d; CQ-CSIX-12 owner look, reads right: box while sneaking)
 - [ ] **CSIX-13 Industrial iron window and pane:** recipes (2 windows from 3 industrial iron blocks around glass, 16 panes from 6
-  windows), Silk Touch drop, no weathered variant; looks and connected textures. (SQ-CSIX-13 PASS 2026-12-17; look CQ-CSIX-14)
+  windows), Silk Touch drop, no weathered variant; looks and connected textures. (SQ-CSIX-13 PASS 2026-12-17; look CQ-CSIX-14 owner, window and pane join at corners)
 - [ ] **CSIX-14 Item hatch:** right-click puts in the held stack, sneak right-click everything but the hotbar; filter slot; looks and
-  names. (SQ-CSIX-11, CQ-CSIX-14)
-- [ ] **CSIX-15 Computer peripherals:** with CC: Tweaked a program finds the creative motor, nixie tube and sticker and sets the motor
-  to 64 RPM. (SQ-CSIX-12; the train signal and track observer are not covered by a row)
+  names. (SQ-CSIX-11 PASS r1219b; look CQ-CSIX-14 reruns: the open hatch model was missing, fixed)
+- [x] **CSIX-15 Computer peripherals:** with CC: Tweaked a program finds the creative motor, nixie tube and sticker and sets the motor
+  to 64 RPM. (SQ-CSIX-12 PASS r1219c; the train signal and track observer are not covered by a row)
 - [ ] **CSIX-16 Picking in the wrench menu with the mouse:** bind "Open Block Rotation Menu", hold a Create wrench, look at a shaft and
   hold the key -> the ring opens; left click or releasing the key takes the pointed position, right click closes, the wheel changes
   the block's next property; the block turns; no ring on stone. By hand (the batch only shoots the ring).
@@ -214,8 +214,8 @@ Rows of `tools/scratch_query/batches/r1219a` in brackets; results of 2026-12-17 
   carriage until it comes out. By hand.
 - [ ] **CSIX-21 Claimed chunk tooltip:** on FTB Chunks' map over a claimed chunk and over a train -> one tooltip at a time, the train's
   over the claim's. By hand.
-- [ ] **CSIX-22 Start without Xaero's or FTB Chunks:** start the client without Xaero's World Map, then without FTB Chunks -> no error,
-  the other map still shows the overlay. By hand.
+- [x] **CSIX-22 Start without Xaero's or FTB Chunks:** start the client without Xaero's World Map, then without FTB Chunks -> no error,
+  the other map still shows the overlay. Done 2026-12-17: the client starts without both and runs CQ-CSIX-03. By hand.
 
 ## 10. Built 2026-12-17 (plan 3; rulings R76 to R91, defaults D21 to D50)
 
@@ -234,11 +234,11 @@ a notice; files are GPL-3.0-only.
 | Cardboard stealth (`#224`) | sneaking in the full Dustrial Decor cardboard set: mobs lose target, anger and last attacker, hitbox 0.6 x 0.8, Cardboard Box look, dark edges in first person (D31, D43) |
 | Item hatch (`#223`) | `creativeengineering:item_hatch`, shapeless andesite alloy + iron trapdoor, Decoration Blocks tab; no top or bottom placement, no fake players (D44) |
 | Computer peripherals (`#225`) | creative motor, nixie tube, train signal, sticker, track observer as CC: Tweaked peripherals, with signal, observer and gauge events (D45, D46) |
-| Train map (`#218`) | tracks, stations, signals and moving trains with tooltips and a button on Xaero's World Map and FTB Chunks' large map; positions only to players with a map open, every 5 ticks; Xaero's map keeps the game running (D47 to D50). Not run yet |
+| Train map (`#218`) | tracks, stations, signals and moving trains with tooltips and a button on Xaero's World Map and FTB Chunks' large map; positions only to players with a map open, every 5 ticks; Xaero's map keeps the game running (D47 to D50). Looks read right on both maps |
 | Sprays, copper cauldron, wax icon | [creative_oxidation.md](creative_oxidation.md) 2.1, [create_waxed_up.md](create_waxed_up.md) |
 
 ## 9. History
 
 - 2026-12-16: investigation written, nothing built (`mod-integration #171`).
 - 2026-12-17: five picks and the Ask list built (section 10), tests CSIX-10 to CSIX-22 added; r1219a first half judged
-  (SQ-CSIX-05, SQ-CSIX-13 PASS); the train map not run yet.
+  (SQ-CSIX-05, SQ-CSIX-13 PASS); the rest PASS by 2026-12-17 (r1219b to r1219f), client rows owner looks that read right; open: CSIX-04, CSIX-16 to CSIX-21 by hand, the CQ-CSIX-14 rerun.

@@ -56,4 +56,6 @@ each; none changes a ruling.
 | D49 | `mod-integration #218` | Xaero's World Map pauses a singleplayer game, so trains would stand still on it | the game goes on while trains and tracks are drawn; with the overlay off the map pauses as before (agent default, 2026-12-17) |
 | D50 | `mod-integration #218` | How often positions are sent, and which trains | as Create 6: trains of all dimensions, only to players with a map open, every 5 ticks, names and stations every 10; the client asks every 10 ticks (agent default, 2026-12-17) |
 
+D21 to D50 were built as listed (agent defaults, 2026-12-17; plan finished, tested in r1219a to r1219f); each stays open for the owner, and a different answer changes only the part it names.
+
 Answer:

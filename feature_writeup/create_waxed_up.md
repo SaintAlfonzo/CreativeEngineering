@@ -133,13 +133,13 @@ Options and answer: [plan_creative_oxidation_decisions.md](old_plans_need_execut
 
 ## 8. In-game test suite (drafted)
 
-- [ ] **WXU-01 Coating:** Copper Coating Spray on a weathered Fluid Tank, a vanilla Cut Copper block and a Copper Shingles block -> each is waxed at its stage, 1 use each.
-- [ ] **WXU-02 Oxidizer:** Oxidizer Spray on clean Copper Casing 4 times -> exposed, weathered, oxidized, then nothing and no use spent.
-- [ ] **WXU-03 Waxed block:** Oxidizer Spray on a waxed block -> nothing happens.
-- [ ] **WXU-04 Off hand:** place 5 Fluid Pipes with the coating in the off hand -> all waxed, 5 uses spent.
-- [ ] **WXU-05 Doors:** each spray on one half of a Create copper door and of an Everything Copper door -> both halves change, nothing breaks.
-- [ ] **WXU-06 Used up:** spend the last use by hand and with a deployer -> a glass bottle remains both times.
-- [ ] **WXU-07 Deployer:** a deployer holding the oxidizer in front of Copper Casing -> one stage per use.
+- [x] **WXU-01 Coating:** Copper Coating Spray on a weathered Fluid Tank, a vanilla Cut Copper block and a Copper Shingles block -> each is waxed at its stage, 1 use each.
+- [x] **WXU-02 Oxidizer:** Oxidizer Spray on clean Copper Casing 4 times -> exposed, weathered, oxidized, then nothing and no use spent.
+- [x] **WXU-03 Waxed block:** Oxidizer Spray on a waxed block -> nothing happens.
+- [x] **WXU-04 Off hand:** place 5 Fluid Pipes with the coating in the off hand -> all waxed, 5 uses spent.
+- [x] **WXU-05 Doors:** each spray on one half of a Create copper door and of an Everything Copper door -> both halves change, nothing breaks.
+- [x] **WXU-06 Used up:** spend the last use by hand and with a deployer -> a glass bottle remains both times.
+- [x] **WXU-07 Deployer:** a deployer holding the oxidizer in front of Copper Casing -> one stage per use.
 
 ## 10. Built 2026-12-17 (`mod-integration #226`, R80, D29, D40)
 
@@ -147,7 +147,7 @@ Both sprays are in Creative Oxidation ([creative_oxidation.md](creative_oxidatio
 use, off hand while placing, both door halves, all copper by id, never iron; upstream's bugs B1 (a deployer lost the bottle) and B2
 (staged items ignored) are fixed. The two fluids have no bucket or block; two heated mixing and two filling recipes make the sprays; no
 crafting recipe. Art: exact copies of upstream's two sprites and the spray sound, rows in `sources.csv`. Tests: SQ-OXD-29 (by hand),
-SQ-OXD-30 (off hand, doors, deployer), SQ-OXD-31 (recipes), CQ-OXD-59 (look); they cover WXU-01 to WXU-07, in test, r1219a.
+SQ-OXD-30 (off hand, doors, deployer), SQ-OXD-31 (recipes), CQ-OXD-59 (look); they cover WXU-01 to WXU-07, SQ-OXD-29, -30, -31 PASS (r1219b to r1219d); CQ-OXD-59 is an owner look that reads right.
 
 ## 9. History
 
