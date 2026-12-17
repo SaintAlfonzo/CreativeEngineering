@@ -170,12 +170,15 @@ other mod data (F5). Applies to every sequenced assembly, but only does anything
   own version needs `quark:dragon_scale`, which is removed. Recipe id
   `creativeengineering:elytraduplication/dragon_scale_elytra`, type `creativeequipment:elytra_duplication`
   (catalyst and result from the JSON).
-- **Rocket takeoff:** Easy Elytra Takeoff 4.2 launches you with a firework only if you wear an `ElytraItem` and nothing
-  but air is in the 3x3 layer two blocks under your feet. Two Creative Common mixins:
+- **Rocket takeoff, elytra:** Quark's `Better Elytra Rocket` (on in `quark-common.toml`) answers first: a firework used with
+  anything on the chest for which Forge's `canElytraFly` is true jumps and glides at once, from any ground or in the
+  air, and cancels the event, so Easy Elytra Takeoff never sees it.
+- **Rocket takeoff, the rest:** Easy Elytra Takeoff 4.2 launches you with a firework only if you wear an `ElytraItem` and
+  something other than air is in the 3x3 layer two blocks under your feet. Two Creative Equipment mixins:
   - `EasyElytraTakeoffHelperMixin`: "wearing an elytra" also counts any armor stack in
     `#creativeequipment:elytra_chestplates` or for which Forge's `canElytraFly` is true.
-  - `EasyElytraTakeoffGroundCheckMixin`: for tagged chestplates the air-below check is skipped, so the rocket works
-    from a single glass block or mid-fall. Vanilla elytra keep the stock rule.
+  - `EasyElytraTakeoffGroundCheckMixin`: for tagged chestplates the ground check is skipped, so the rocket works
+    from a single glass block or mid-fall, as it does for elytra through Quark.
   - Tag today: `dragonloot:upgraded_dragon_chestplate` only.
 
 ### 2.9 Air brake
@@ -456,8 +459,8 @@ Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to
 - [ ] **GR-27 Air brake off:** `[air_brake] enabled = false` -> holding it changes nothing. Put it back.
 - [ ] **GR-28 Use duration (F7):** set `useDurationTicks = 40`, restart, hold the brake while gliding -> if it keeps
   braking past 2 s, F7 is confirmed. Put it back.
-- [ ] **GR-29 Vanilla elytra rocket rule unchanged:** vanilla elytra, standing on one glass block over a drop, firework
-  -> stock Easy Elytra Takeoff behavior (no forced takeoff).
+- [ ] **GR-29 Vanilla elytra rocket:** vanilla elytra, firework used on one glass block over a drop, then on thick ground
+  -> takeoff both times (Quark's Better Elytra Rocket).
 - [ ] **GR-30 Tooltips:** felsic pieces show "Capable of binding to dragon scale"; the air brake, dragon scale and
   dragon anvil show their lines.
 - [ ] **GR-31 Felsic Long Reach fill (F2):** JEI on the felsic helmet assembly: 500 mB Long Reach, then 500 mB Magic

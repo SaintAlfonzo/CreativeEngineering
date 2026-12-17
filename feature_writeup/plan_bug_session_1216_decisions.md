@@ -84,3 +84,17 @@ Taken to keep going; each stands unless the owner says otherwise.
   death message ("died"), because NuMa Revive does not save who hit them.
 - **A15, Dramatic Doors** (agent default, 2026-12-17): the recipes of doors whose base door is not in the pack are dropped in code;
   the short blossom door is cut from Quark's blossom door (the mod names a door that does not exist).
+
+## Agent defaults of the client fixes (agent default, 2026-12-17)
+
+Taken to keep going; each stands unless the owner says otherwise.
+
+- **Frostbitten Backport without its 26.4 assets** (agent default, 2026-12-17): only the freezing particle gets a stand-in (vanilla's
+  small round puffs). Textures, models and sounds stay missing until the download works, as the chat line says.
+- **Pancake plates** (agent default, 2026-12-17): up to six pancakes read "4 / 6", a higher stack "8 / 12". Alternative: always
+  "n / 12", which reads as half empty on a freshly placed plate.
+- **Lunchbox pages in JEI** (agent default, 2026-12-17): the looks get one Smithing page per box and look (22 pages), since JEI's
+  Smithing page shows one result. Dye and soap cycle on crafting pages.
+- **CQ-GR-50, rocket takeoff with elytra** (agent default, 2026-12-17): Quark's Better Elytra Rocket stays on, so any elytra takes off
+  from any ground, also from one glass block. Writeup and test now say so; Easy Elytra Takeoff's ground rule only counts for
+  gear Forge does not see as an elytra.

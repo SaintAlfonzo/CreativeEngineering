@@ -262,11 +262,26 @@ do {"screen": "close"}
 do {"screen": "inventory"}
 shot lunchboxes_and_camera_bags
 do {"screen": "close"}
+bootreject \[jei cycle\] no candidate grid matched.*lunchbox
+bootexpect \[jei cycle\] [1-9]\d* lunchbox skin pages
 do {"screen": "jei_uses:solapplepie:lunchbox"}
+do {"jei_tab": "minecraft:crafting"}
+do {"wait": 5}
 shot lunchbox_uses
+do {"jei_tab": "minecraft:crafting", "page": 2}
+do {"wait": 5}
+shot lunchbox_uses_2
+do {"jei_tab": "minecraft:smithing"}
+do {"wait": 5}
+shot lunchbox_uses_skins
+do {"screen": "close"}
+do {"screen": "jei_uses:supplementaries:soap"}
+do {"jei_tab": "minecraft:crafting"}
+do {"wait": 5}
+shot soap_uses
 do {"screen": "close"}
 do {"macro": "clean_shot_end"}
-look screen titles match the names, 5 and 18 (two rows of 9) slots; the four looks (paper, copper, iron, netherite) and the old camera bag textures in the inventory shot; lunchbox_uses shows the dye, soap and basket recipes. The dye / soap / skin results (LB-08, LB-09, LB-11) crafted by hand
+look screen titles match the names, 5 and 18 (two rows of 9) slots; the four looks (paper, copper, iron, netherite) and the old camera bag textures in the inventory shot; lunchbox_uses and lunchbox_uses_2 show the dye and soap pages, lunchbox_uses_skins the berry basket and lower-tier looks on the Smithing tab. The dye / soap / skin results (LB-08, LB-09, LB-11) crafted by hand
 
 ## CQ-LB-03 | Seagulls never take a lunchbox
 @group client

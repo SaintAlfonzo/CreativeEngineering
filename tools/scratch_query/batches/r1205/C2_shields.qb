@@ -120,18 +120,22 @@ bootexpect \[jei\] Armor Trims pages: \d+ trim recipe\(s\), \d+ template upgrade
 bootexpect \[jei\] hid \d+ template-only smithing recipe\(s\)
 bootreject (?i)armor.?trims.*no recipe category registered|couldn't (fill Armor Trims' JEI pages|hide template-only smithing recipes)
 do {"screen": "jei_recipes:creativeequipment:netherite_shield"}
+do {"jei_tab": "armor_trims:item_upgrading", "reject": "minecraft:smithing"}
 do {"wait": 10}
 shot netherite_shield_recipes
 do {"screen": "close"}
 do {"screen": "jei_recipes:minecraft:netherite_sword"}
+do {"jei_tab": "armor_trims:item_upgrading", "reject": "minecraft:smithing"}
 do {"wait": 10}
 shot netherite_sword_recipes
 do {"screen": "close"}
 do {"screen": "jei_uses:minecraft:shield"}
+do {"jei_tab": "minecraft:smithing"}
 do {"wait": 10}
 shot iron_shield_uses
 do {"screen": "close"}
 do {"screen": "jei_uses:armor_trims:coast_armor_trim_smithing_template"}
+do {"jei_tab": "armor_trims:armor_trimming"}
 do {"wait": 10}
 shot coast_template_uses
 do {"screen": "close"}

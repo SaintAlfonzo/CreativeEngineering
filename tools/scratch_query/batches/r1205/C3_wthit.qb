@@ -163,7 +163,7 @@ do {"macro": "clean_shot_end"}
 @group client
 @reviewed 2026-12-16
 @commands set states as after the eating the tests name: Roast Chicken block servings 3, Rustic Delight honey pancakes servings 2 (two eaten), cake bites 2, FD apple pie bites 1, Brewin' flaxen cheese wheel servings 1 (cut twice), Incubation hay nest eggs 3, turtle eggs 3, respawn anchor charges 2, 3 sea pickles; look at each, shot; then copy Compat's `state_lines.json` to `kubejs/assets/creativecompat/` without the pickle rule, F3+T, look at the pickles again; remove the copy and F3+T
-@pass WL-20: "Servings: 3 / 4", pancakes "Servings: 4 / 6"; WL-21: cake "Slices: 5 / 7", pie "Slices: 3 / 4", cheese "Slices: 2 / 4" and no "Servings" line; WL-22: "Eggs: 3 / 6", turtle eggs "Eggs" and "Hatching"; WL-24: "Charges: 2 / 4", "Pickles: 3 / 4", gone with the override, back after it is removed (LOOK)
+@pass WL-20: "Servings: 3 / 4", pancakes "Servings: 4 / 6", the higher stack "Servings: 8 / 12"; WL-21: cake "Slices: 5 / 7", pie "Slices: 3 / 4", cheese "Slices: 2 / 4" and no "Servings" line; WL-22: "Eggs: 3 / 6", turtle eggs "Eggs" and "Hatching"; WL-24: "Charges: 2 / 4", "Pickles: 3 / 4", gone with the override, back after it is removed (LOOK)
 @fails rule order or `mode` in `state_lines.json` (`taken`, `plus_one`); the override not read: the resource path is `assets/creativecompat/state_lines.json` (the file's own comment says `kubejs/assets/creativecommon/`, which is the wrong folder)
 @from WL-20 WL-21 WL-22 WL-24
 do {"macro": "clean_shot"}
@@ -182,6 +182,7 @@ sleep 2
 > setblock 70100 101 10 minecraft:water
 > setblock 70100 102 10 minecraft:water
 > setblock 70100 101 10 minecraft:sea_pickle[pickles=3,waterlogged=true]
+> setblock 70103 101 10 rusticdelight:honey_pancakes[servings=7]
 > cdevtest state 70107 101 4
 expect verb=state .*hay_chicken_nest\[.*eggs=3
 > cdevtest state 70099 101 4
@@ -208,6 +209,9 @@ shot hay_nest
 do {"look": {"from": "70109 103 7", "at": "70109 101 4"}}
 do {"wait": 20}
 shot turtle_eggs
+do {"look": {"from": "70103 103 13", "at": "70103 101 10"}}
+do {"wait": 20}
+shot pancakes_high
 do {"look": {"from": "70097 103 13", "at": "70097 101 10"}}
 do {"wait": 20}
 shot anchor
@@ -224,7 +228,7 @@ shell rm -f kubejs/assets/creativecompat/state_lines.json; echo removed
 do {"reload": true}
 do {"wait": 20}
 shot pickles_back
-look Servings 3 / 4 and 4 / 6; Slices 5 / 7, 3 / 4, 2 / 4 (cheese: no Servings line); Eggs 3 / 6; turtle Eggs + Hatching; Charges 2 / 4; Pickles 3 / 4, gone in pickles_override, back in pickles_back
+look Servings 3 / 4 and 4 / 6, pancakes_high 8 / 12; Slices 5 / 7, 3 / 4, 2 / 4 (cheese: no Servings line); Eggs 3 / 6; turtle Eggs + Hatching; Charges 2 / 4; Pickles 3 / 4, gone in pickles_override, back in pickles_back
 > fill 70096 100 0 70111 106 15 minecraft:air
 > forceload remove 70096 0 70111 15
 do {"macro": "clean_shot_end"}

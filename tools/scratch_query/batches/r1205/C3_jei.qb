@@ -53,7 +53,10 @@ do {"screen": "jei_uses:botania:life_essence"}
 shot jc11_life_essence
 do {"screen": "jei_uses:botania:lens_normal"}
 shot jc11_lens
-do {"screen": "jei_uses:botania:brew_vial"}
+# a vial without a brew is a JEI entry of its own (no recipe): ask for one with a brew, as JEI's list shows them
+do {"screen": "jei_uses:botania:brew_vial{brewKey:\"botania:speed\"}"}
+do {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page"}
+do {"wait": 5}
 shot jc11_brew_vial
 do {"screen": "jei_uses:botania:cosmetic_black_bowtie"}
 shot jc11_cosmetic
