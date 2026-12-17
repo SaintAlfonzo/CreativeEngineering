@@ -42,12 +42,16 @@ import java.util.List;
  * factor outliers.
  *
  * <p>Shapes are asked of an empty world at the origin with an empty collision context, so blocks whose shape depends on
- * neighbors, a block entity or the entity may differ in game; a block that throws is listed with {@code error}.
+ * neighbors, a block entity or the entity may differ in game; a block that throws is listed with {@code error}. Ids that
+ * only an old world still names (Forge fills each with a dummy air block) are left out and counted in the summary.
  */
 @Mod.EventBusSubscriber(modid = CreativeDevtools.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class SurfaceAudit {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+
+	/** Package-private in Forge, so it is compared by name. */
+	private static final String DUMMY_CLASS = "net.minecraftforge.registries.GameData$BlockCallbacks$BlockDummyAir";
 
 	private SurfaceAudit() {}
 
@@ -73,12 +77,16 @@ public final class SurfaceAudit {
 	public static String dump() throws IOException {
 		RunSpeed.clearTierCache(); // read the tags as they are now
 		JsonArray blocks = new JsonArray();
-		int errors = 0, tiered = 0;
+		int errors = 0, tiered = 0, dummies = 0;
 		List<ResourceLocation> keys = new ArrayList<>(ForgeRegistries.BLOCKS.getKeys());
 		keys.sort(ResourceLocation::compareTo);
 		for (ResourceLocation id : keys) {
 			Block block = ForgeRegistries.BLOCKS.getValue(id);
 			if (block == null) continue;
+			if (block.getClass().getName().equals(DUMMY_CLASS)) {
+				dummies++;
+				continue;
+			}
 			JsonObject row = new JsonObject();
 			row.addProperty("id", id.toString());
 			row.addProperty("class", block.getClass().getName());
@@ -112,7 +120,8 @@ public final class SurfaceAudit {
 		root.add("blocks", blocks);
 		Path out = FMLPaths.GAMEDIR.get().resolve("kubejs/exported/surface_audit.json");
 		DumpWriter.writeText(out, () -> GSON.toJson(root) + "\n");   // off the tick (plan_serious_fixes.md D7)
-		String summary = blocks.size() + " blocks, " + tiered + " tiered, " + errors + " errors";
+		String summary = blocks.size() + " blocks, " + tiered + " tiered, " + errors + " errors, "
+				+ dummies + " ids of the world without a block skipped";
 		LOGGER.info("[dumpsurface] {}", summary);
 		return summary;
 	}
