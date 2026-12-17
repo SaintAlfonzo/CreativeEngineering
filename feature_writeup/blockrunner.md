@@ -981,9 +981,9 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 
 **Deep snow and snow rules (2026-12-06, plan_cold_sweat.md section 6, rulings SN-*; the code is in Creative Atmosphere)**
 - [ ] **BR-97 WTHIT one snow layer (SN-3):** look at 1 snow layer on grass -> `Walk Through: 1.00x (1 layers)`; walking on it is as fast as grass. (`blockrunner #24`)
-- [ ] **BR-98 Surrounded by cobwebs (E35):** walk 10 blocks through a cobweb lane on the floor, hanging inside a plus-shaped web tube, and in the middle of a web block 7 wide and 6 high -> the same speed in all three, about a third of open ground. (`blockrunner #25`)
+- [ ] **BR-98 Surrounded by cobwebs (E35):** walk 10 blocks through a cobweb lane on the floor, hanging inside a plus-shaped web tube, and in the middle of a web block 7 wide and 6 high -> the same speed in all three, about a third of open ground. (`blockrunner #25`) *2026-12-17 scratch server PASSED (r1217, BR-98: 0.076 to 0.079 a tick in all three, open ground 0.227).*
 - [ ] **BR-99 WTHIT deep snow (SN-H15):** look at piles of 2, 8 and 16 layers -> `Walk Through: 0.95x (2 layers)`, `0.81x (8 layers)`, `0.63x (16 layers)`; any cell of a pile shows the whole pile. (`blockrunner #26`)
-- [ ] **BR-100 Falling in, bare feet:** drop into a 4-block pile from 10 blocks -> fall damage shrinks with the distance sunk and is gone from 1 block of sink; the fall slows and stops at most 3 blocks under the surface; under stand height no sideways movement until climbing (slowly, half the rate of warm boots) or digging out. (`blockrunner #26`; `blockrunner #29` adds the climb rules)
+- [ ] **BR-100 Falling in, bare feet:** drop a pig from 10 blocks onto 1, 4 and 8 snow layers (a pile of at most one block) -> it stops on top and takes the full damage of a stone landing, like SRM-08 and CS-109 (agent default, 2026-12-17: only the old test asked for less; SQ-BS-23 read 7 health lost on all four, `blockrunner #26`); drop into a 4-block pile from 10 blocks -> fall damage shrinks with the distance sunk and is gone from 1 block of sink; the fall slows and stops at most 3 blocks under the surface; under stand height no sideways movement until climbing (slowly, half the rate of warm boots) or digging out. (`blockrunner #26`; `blockrunner #29` adds the climb rules)
 - [ ] **BR-101 Spawning:** a pile over 8 layers deep -> only cold-adapted mobs spawn, on the surface, nothing inside it; up to 8 layers the old rule stands. (`blockrunner #26`)
 - [ ] **BR-102 Head covered (SN-H2):** stand in a 4-block pile without warm boots, look around -> the powder snow view (white fog) while the eyes are under the snow, no suffocation damage. (`blockrunner #26`)
 - [ ] **BR-103 Powder snow walk (SN-6):** timed walk across 10 blocks of powder snow at the bottom -> about 4 times a grass walk; fall speed unchanged; WTHIT reads 0.25x. (`blockrunner #27`)
@@ -1007,6 +1007,7 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 
 ## 8. History
 
+- **2026-12-17:** a mob sunk in a pile no longer hops on the spot (`MobLayerHopMixin`, `LivingClimbMixin`); it still climbs out when it walks into the side of a pile; calves and the open-field adult read in SQ-BS-24 (`tooling/scratch-1115-follow-ups #23`, agent default). Falls onto up to one block of snow keep full damage (BR-100). Cobwebs: one speed in a fully surrounding web (`blockrunner #25`, BR-98).
 - **2026-09-25:** HappyTrails added alongside BlockRunner.
 - **2026-09-26:**
   - HappyTrails uninstalled (duplicate feature, FOV warp).

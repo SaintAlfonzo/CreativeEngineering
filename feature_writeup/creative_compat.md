@@ -221,6 +221,21 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   - `client/HotbarLines`, `client/FlowingSplash`: message placement above the hotbar, and Effective's splashes where water
     flows into water (client only).
 
+### 1.1 Bug session additions (2026-12-17, [plan_bug_session_1216.md](plan_bug_session_1216.md) steps 2 and 4)
+
+| Part | What it does | Row |
+|---|---|---|
+| `compat/SiegeFuse`, `SiegeUseFuseMixin`, `SiegeRedstoneFuseMixin` | Blocky Siege's cannon, mortar and giant cannon count the fuse down in a block tick they schedule themselves. World generation places them without that first tick, so the weapons of ships and camps burned and never fired. After the mod handles a click or a redstone signal, a lit weapon with no pending tick gets one. Proven: a generated cannon stayed unlit, then burned for 6 s with `tick=false` (SQ-BS-21b, run 1) | `mod-integration #215` |
+| `revive/BleedOut`, `NumaReviveBleedOutMixin` | NuMa Revive kills a bleeding player with a plain `kill()`. The downing hit is kept and the bleed-out death repeats its type and attacker, so the mob's death message and kill credit return. A player who logs out bleeding and bleeds out after the login gets a plain "died" (agent default, 2026-12-17) | `mod-integration #40` |
+| `compat/DoorRecipes` | Dramatic Doors writes door recipes in code, past every data file; each one for an absent door failed at every load. Once at load complete they leave the lists; the short blossom door is cut from Quark's blossom door | `performance-and-server #1` |
+| `compat/ReadyChunks`, `ReadyChunkCollisionMixin`, `CloudStorageSkySpawnMixin` | A player's collision check and Cloud Storage's sky mob spawner no longer wait for a chunk that is still generating (a tick of 6.0 s in STRS-35). Only players skip it; mobs, boats and minecarts the server moves, and a player at a portal, still wait (agent default, 2026-12-17) | `performance-and-server #40` |
+| `compat/jei/ArmorTrimsSmithing`, `ArmorTrimsJeiMixin`, `RemovedEffectsJEI`, `cycling/` | Armor Trims' own JEI call is canceled (its crash dropped the mod's pages from the second JEI start); pages for removed effects; recipe cycling pages for ivy, vial, sack dye and shader bags; lunchbox looks (`cycling/LunchboxSkins`) | `jei-coverage #40` to `#45` |
+| `StateLines`, `WthitStateLines` | Pancake plates read the servings by the pancakes left: up to six pancakes "n / 6", a higher stack "n / 12" (agent default, 2026-12-17) | `wthit #23` |
+
+Tests: SQ-BS-21 and SQ-BS-55 (siege weapons by hand, after a reload and generated with a ship), SQ-BS-50 (Dramatic Doors), STRS-35
+(collision wait), CQ-BS-41 and CQ-BS-42 (Central Kitchen pages and the Miner's Cooking Guide), CQ-WL-14 (plate counts). Run 1 passed
+SQ-BS-21b, SQ-BS-04 failed on the door lines before the fix; run 2 not judged yet.
+
 ## 2. Edges to Common and hooks for the jars above (Common never imports Compat)
 
 Compat requires Common; Common names no Compat class. Since 2026-11-23 (PR-CP-12, owner ruling on
@@ -332,6 +347,7 @@ and takes no shock), client looks CQ-MOB-FEATHER-02 and CQ-NB-04 ([user_checks.m
 
 ## 5. History
 
+- 2026-12-17: siege fuse, bleed-out attacker, Dramatic Doors recipes, ready-chunk skips, Armor Trims and cycling JEI pages (1.1).
 - 2026-12-16: chicken feathers, crows on wires, soapy air, hotbar lines, flowing splashes (section 1, last entry).
 - 2026-12-15: inventory screens and worn items (section 1, last entry; plan_curios_inventory.md steps 3 and 5 to 8).
 - 2026-11-28: the one-color Nether fog removed (`NetherFogColour`, `[nether_fog]`; `#26`, N1); the surface tier and vein

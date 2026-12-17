@@ -236,7 +236,7 @@ All five Everything Copper tools share one tier, a step between stone and iron (
 `CopperToolTierMixin`): mining level 1, 180 uses, speed 5.0, damage bonus 1.5, enchantability 9 (the mod's own: level 2,
 speed 7, 1.8, 18). The tier is not in Forge's tier list, so the level alone decides: copper mines what stone mines. The
 former level between stone and iron (`needs_copper_tool`) is gone; its 14 iron and aluminum blocks need a stone tool
-(`harvest.js`). Delightful's copper knife has the same level, uses, speed and enchantability (`tune_tools.js`), damage 3.
+(`harvest.js`). Delightful's copper knife has the same level, uses, speed and enchantability (`tune_tools.js`), damage 3. Create: Things and Misc's copper knife is a sword and keeps its values (agent default, 2026-12-16).
 
 `gear/RoseGoldGear` in Creative Equipment: sword, pickaxe, axe, shovel, hoe and four armor pieces with copper's strength
 and gold's handling. Crafted from rose gold ingots in the vanilla shapes; golden tools, armor and the golden knife need
@@ -480,6 +480,10 @@ Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to
 - [ ] **GT-09 Rose gold gear (`gear-tuning #9`):** craft each of the 9 pieces from rose gold ingots -> made; a golden sword from
   rose gold ingots is not. Wear the set near piglins -> neutral, Luck shown, 13 armor points. Look at the worn set and the
   tools in hand: rose gold color, wooden sticks (SQ-GT-09, CQ-GT-10).
+- [ ] **GT-10 Copper and rose gold tools (`gear-tuning #11`, 2026-12-17):** every copper tool and the rose gold pickaxe show 180 uses; speed 5.0
+  (rose gold 12), damage bonus 1.5, level 1. Mine iron ore, raw copper ore and stone with a copper pickaxe -> they drop; gold ore and
+  diamond ore do not, nor does iron ore with a wooden pickaxe. Delightful's copper knife follows. Enchant
+  table: copper tools offer 9 enchantability, rose gold 22. *Server half PASSED in run 1 (SQ-BS-05, 23 checks, r1217).*
 
 ## 8. History
 

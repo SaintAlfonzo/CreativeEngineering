@@ -399,8 +399,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   it starts by itself and the room is warm (no Warmed effect in there, `temperature #136`); any redstone signal turns it
   off and its fuel stays (`temperature #41`). A space it reaches that is no room (over 2000 blocks, or a hole in the
   wall) -> Warmed II.
-- [ ] **CSW-05 Sewing Table:** sew goat fur onto an iron chestplate -> insulation tooltip; survives a netherite smithing
-  upgrade.
+- [ ] **CSW-05 Sewing Table:** sew goat fur onto a diamond chestplate (the netherite upgrade takes diamond gear only; an iron chestplate has none) ->
+  insulation tooltip; the sewn insulation survives the netherite smithing upgrade (r1217 run 1: sewing PASS, the iron chestplate row
+  was the fault; fixed 2026-12-17, rerun in run 2).
 - [ ] **CSW-06 Wetness:** stand in rain in a plains biome, then in Mid Winter over a plains or forest where it
   snows (CSW-21) -> wet in rain, not wet where it snows.
 - [ ] **CSW-07 Seasons:** `/season set` to mid winter and mid summer in a temperate, a cold and a tropical biome; read

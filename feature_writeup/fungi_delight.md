@@ -312,6 +312,9 @@ with the mean of brown and red):
 | inky cap, morel (surface) | `mushroom` | 16 / 15 / 3; 12 / 15 / 4 (upstream) |
 | cave patches (cave) | every overworld biome | inky 1024, morel 1024 (8 floor tries per rolled chunk) |
 | cave colonies (cave) | every overworld biome | 120 each, all four |
+| cave colonies, stone floors (built 2026-12-17, R15) | every cave floor with stone | 1 in 120 chunks per kind at a quarter of the old size |
+| cave colonies, lush caves (built 2026-12-17, R15) | moss of lush caves | 1 in 15 chunks, 12 spots, in place of grass and moss carpet |
+| rooted dirt patches, caves (built 2026-12-17, R16) | outside lush caves | 1 in 24 chunks, radius 2 to 4, a quarter of the patch under mushrooms |
 
 Cave colonies as measured (`fungi-delight-port #3`, r1212L and r1213b1; plan_scratch_fixes_1213_decisions.md D4, D7): the
 placed features need cave air at a random height and then a floor in `#minecraft:dirt` or
@@ -320,7 +323,10 @@ colonies and cave singles stand on gravel and moss (all 12 colony blocks of r121
 far under "1 in 120 chunks": about 2 singles and 3 colony blocks in 8640 chunks below y 50, almost all in lush caves.
 Safe defaults applied, no worldgen change: colonies stay a lush-cave and gravel-floor find; `SQ-FGD-13` wants colonies
 only over dirt-like or gravel floors, none on stone. SQ-FGD-13 still FAILs on its singles count (0 inky or morel singles
-in 4032 chunks, r1213b4): `fungi-delight-port #3` is a Bug awaiting the owner's rate decision.
+in 4032 chunks, r1213b4). Built 2026-12-17 after the rulings R15 and R16 of plan_scratch_fixes_1213.md (rates in the three
+rows above, agent defaults of plan_bug_session_1216_decisions.md): colonies of all four kinds also stand on stone floors at a
+low rate, lush caves get a higher one on moss, and non-lush caves get rare rooted dirt patches. Never on clay. Gravel is
+kept as a floor and not placed. Not yet counted in a new world: SQ-FGD-13 reruns in run 2 (`fungi-delight-port #3`).
 
 Open values: pairing by color instead of the mean (inky 1/1024, morel 1/2048 singles); swamp morel colonies borrow
 the dark-forest 1/60 (swamps have no FD colony); cave count 8 and 16-block scan are guesses, and `crops_by_biome.md`

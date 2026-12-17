@@ -200,6 +200,14 @@ the ice cave tests in [frostbitten_backport.md](frostbitten_backport.md).
   `SinglePoolElementMixin` cancels a `/waystone` piece within 100 blocks of one it placed) also applies: a ruin within
   100 blocks of a village waystone keeps its ruin piece but gets no waystone. No change (safe default); `SQ-WGE-14` counts
   such a ruin as passing and PASSed in r1213b4 (4 of 4 own waystones).
+- **Waystone distance 250 (built 2026-12-17, R20 of plan_scratch_fixes_1213.md, `structures/rates-and-groups #11`):** the 100-block
+  spacing is fixed in Waystones' own code, so `WaystoneSpacingMixin` and `worldgen/WaystoneSpacing` change it to
+  `[worldgen] waystoneDistance` (default 250 blocks; the change in the ruin paragraph above is the old 100). Waystones' list of
+  placed waystones is cleared when a world closes, so one world no longer thins out the waystones of the next. Tests SQ-WGE-14
+  and SQ-WGE-05a, -05b in fresh worlds in run 2, not judged yet.
+- **Drift shores (built 2026-12-17, `biomes #23`, agent default):** a snow drift no longer digs the shore block beside open
+  water; snow may lie on top of it unless water stands beside that layer too. Run 1 placed the water by the drift, not melted
+  after it (SQ-BS-29). Test CWG-13 and SQ-BS-54 (a lake shore) in run 2.
 - **Pack folder `frostbittenbackport+immersive_weathering+rare_ice+terralith` (2026-12-14, `mod-integration #194`):** it
   had no `pack.mcmeta`, so every full-pack server stopped at datapack load; added, boots verified in r1213b0.
 - SQ-CWG-06 FAIL 2026-12-01 (r1130w2): `/place structure creativeworldgen:meta/meteorite_desert_pyramid` on located desert answered 'Failed to place structure', cause unproven (meta log off) (TODO `structures/metas #12`)

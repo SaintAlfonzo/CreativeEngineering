@@ -43,14 +43,14 @@ Steps 1 and 2 share one build and one test run; steps 4 and 5 share the second.
 
 | Step | What | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 0 | Close rows that already pass; queue the outdated failures | agent | no code | not run | none |
-| 1 | Group A: text, data, tags, tools | agent | no | not run | "Before the first build" |
-| 2 | Group B: small Java fixes | agent | no | not run | step 1 |
-| 3 | Build, install, run 1: tests of 0 to 2 plus the readings for group C | agent | no | not run | step 2 |
-| 4 | Group C: fix what run 1 explains | agent | no | not run | step 3 |
-| 5 | Ruled changes (R3) | agent | no | not run | step 3 |
-| 6 | Build, install, run 2, reruns | agent | no | not run | steps 4, 5 |
-| 7 | Finish: rows, writeups, test lists, changelog, `check_all.py --docs` | agent | no | not run | step 6 |
+| 0 | Close rows that already pass; queue the outdated failures | agent | no code (2026-12-16) | rows closed or queued; verdicts in [run doc](testing/scratch_run_2026-12-17.md) | none |
+| 1 | Group A: text, data, tags, tools | agent | built 2026-12-16 (986f0162d) | run 1 judged 2026-12-17: SQ-BS-01, -03, SQ-RSP-23, SQ-CBP-07 PASS; SQ-BS-02, -04 FAIL (rerun in run 2) | none |
+| 2 | Group B: small Java fixes | agent | built 2026-12-16 (a7a2c4618, e28ded99b) | run 1: BR-98, SQ-BS-05, CQ-BS-11 to -13, CQ-BS-31, -32 PASS; BR-107 FAIL (harness) | none |
+| 3 | Build, install, run 1: tests of 0 to 2 plus the readings for group C | agent | installed (jar_archive/installed.csv) | run 1 done 2026-12-17: server PASS 19, FAIL 6, BATCH-FAULT 4; client PASS 13, FAIL 7, BATCH-FAULT 10, LOOK 2 | none |
+| 4 | Group C: fix what run 1 explains | agent | built 2026-12-17 (79d8dd642, 1fcba3fd8, 46f77f559, 29a392f63; client fixes 802cb61ca to cbe7e4bc7) | in run 2 (r1217b), not judged | step 3 |
+| 5 | Ruled changes (R3) | agent | built 2026-12-17 (211098a8b, dcd672d9c, 9232f2325, 91f49531e; held halves 0fa348992) | in run 2 (r1217b), not judged | step 3 |
+| 6 | Build, install, run 2, reruns | agent | installed 2026-12-17 03:05 (jar_archive/installed.csv) | r1217b running | steps 4, 5 |
+| 7 | Finish: rows, writeups, test lists, changelog, `check_all.py --docs` | agent | docs half done 2026-12-17; rows wait for run 2 verdicts | docs only | step 6 verdicts for rows |
 
 If the session has to end early, stop after step 3 or step 6: both leave installed, tested jars.
 
@@ -180,3 +180,9 @@ Worldgen tests of steps 4 and 5 share fresh worlds (CR-119, SQ-FGD-13, SQ-WGE-05
 ## Running changes
 
 - 2026-12-16 22:33: plan written from 2946 rows, the run reports of 2026-12-10 to 2026-12-16 and code reads; R1 to R13 ruled.
+- 2026-12-17 (steps 1, 2): group A and B built (986f0162d, a7a2c4618, e28ded99b): Corn Delight chest loot, the Bumpy Filter's chest source, Tempad chroniton texts, 1000 mB lingering batches, one copper tool tier with Rose Gold following (R5, R6), cutting board in creative, cobweb speed, hidden compound parts, Armor Trims and cycling JEI pages, 143 dead recipe files off, surface audit skips dummy blocks. Defaults A7, A9, A10, A11, A15, B2, B5, B6 in the decisions doc.
+- 2026-12-17 (step 3): run 1 judged; verdicts in [scratch_run_2026-12-17.md](testing/scratch_run_2026-12-17.md). Readings C1 to C13 gave the causes fixed in step 4.
+- 2026-12-17 (step 4): siege fuse tick, bleed-out names the killer, Dramatic Doors recipes dropped in code, players skip unfinished chunks, shrapnel on the ground, sunk mobs no longer hop, drift keeps the shore block (79d8dd642, 1fcba3fd8, 46f77f559, 29a392f63). Defaults C3, C4, C6, C9, C10 in the decisions doc.
+- 2026-12-17 (step 5): End gravity as one system (211098a8b), cave mushrooms, lush cave carrots, waystone distance 250 (dcd672d9c, 0fa348992), Trinket Case key on both sides, Miner's Delight names for Central Kitchen (9232f2325).
+- 2026-12-17 (client fixes): Frostbitten Backport starts without its 26.4 assets, pancake plate count, lunchbox JEI pages, all rows of the potion pages, capture driver click (802cb61ca to cbe7e4bc7).
+- 2026-12-17 (step 7, docs half): writeups, test lists, changelog bullets and user checks written; no row set to Complete while run 2 (r1217b) runs. Contradictions found are listed in the hand-over.

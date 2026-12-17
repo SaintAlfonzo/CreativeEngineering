@@ -236,6 +236,10 @@ Each is documented where it belongs; one line each here.
   and Botania takes every curio. `vazkii.botania.client.gui.box.BaubleBoxGui` is
   added to Quark's `Allowed Screens` (`quark-common.toml`, backed up in `configs_edited/`). Sorting runs through the
   pack's safe sort (2.20); the case item in the hotbar is a locked slot and Quark's player sort skips the hotbar.
+- **Key on both sides (built 2026-12-17, run 2 CQ-FX-03):** the client's menu holds the 24 slots in a plain container that knows no
+  case stack, so `isOpenCase` said no there and the hotbar key over a case slot moved the case out of the hand and closed the
+  screen. `TrinketCaseMenuMixin` now overrides `clicked` on both sides: the case's own hotbar (or off hand) key does nothing
+  over any slot, not only over the case's slots (agent default, 2026-12-17). Other number keys still swap.
 - **Limits:** only real trinkets equip from the case (Botania's quick-swap). The `$1` class names are compiler output;
   a Botania update can move them and the mixins then fail at launch.
 
@@ -488,6 +492,7 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
   box and a second Trinket Case too. With the case open, hover an empty case slot and press the hotbar key of the
   case itself -> nothing moves. Close and reopen -> contents kept. (Scratch server 2026-10-22: canPlaceItem, slot
   mayPlace and shift-click PASS for every item, the open case refused; the clicks themselves need a client.)
+- [ ] **FX-51 Trinket case key over any slot (2026-12-17):** open the case from the hotbar, hover an inventory slot, a case slot and an empty slot, press the case's own number key each time -> nothing moves, the screen stays, the case stays in the hand; another number key still swaps (CQ-FX-03; run 2 not judged yet).
 - [ ] **FX-22 Trinket case sort and search:** open the case with mixed items -> Quark's sort button and search bar
   show; sort -> items grouped, none lost; the sort keybind works; search dims non-matching slots; the deposit /
   restock buttons move items in and out. (Scratch server: menu is `IQuarkButtonAllowed`, Quark's transfer handler

@@ -663,7 +663,7 @@ rows corrected 2026-10-21 to the 2026-10-10 rules)
 | Pumpkin | cold grassy forest, not snowy + "autumn" | 11: taigas, windswept forest, birch taiga, cloud forest, forested highlands, haze mountain, shield, siberian taiga, Yellowstone, skylands autumn |
 | Melon, Mini Melon, Vanilla, Rice, Bell Pepper, Coffee (RD) | warm wet, not cliff | 11: the 8 jungles, mangrove and orchid swamps, skylands summer |
 | Cocoa | warm wet, not cliff, minus biomes that already grow cocoa trees | 3 new: bamboo jungle, mangrove swamp, orchid swamp (the 8 others keep their own trees) |
-| Sugar Cane | rivers + beaches, not cold (`wild-crops #18`, 2026-12-11) | 4: river, warm river, beach, gravel beach |
+| Sugar Cane | rivers, beaches, swamps and every warm wet biome, never cold ones (`wild-crops #18`, `#19`, 2026-12-11, 2026-12-17) | 16 on 2026-12-17: river, warm river, beach, gravel beach, swamps, the jungles and the other warm wet biomes; frozen river, snowy beach and ice marsh are out |
 | Tomato, Cotton, Cantaloupe, Corn | warm dry grassy | 12: savannas (plateau, windswept, slopes, ashen, fractured, badlands), wooded badlands, arid highlands, brushland, shrublands |
 | Brown/Red Mushroom Colony | mushroom + dark forest | 2: mushroom fields, dark forest |
 | Tea | temperate wet grassy + every swamp + every jungle + cherry (sakura) + dark forest, Lush Valley, Cloud Forest (2026-10-22) | 20: swamp, mangrove, orchid swamp, ice marsh, the 9 jungles, sakura grove and valley, dark forest, Lush Valley, Cloud Forest, Blooming Valley, Mirage Isles |
@@ -1202,7 +1202,7 @@ DF36 to DF41 in [plan_dated_fixes_decisions.md](plan_dated_fixes_decisions.md)):
   hook: the three frond blocks are typed warm_wet. Rubber tree: `SaplingSeasonGrowHookMixin` fires the crop-grow event
   from the vanilla sapling random tick for typed sapling blocks only (`myrtrees:rubberwood_sapling`, warm_wet); untyped
   saplings fire nothing. The fluid output part waits on `engineering/dreams-and-desires #2`.
-- Sugar cane wild rule (`wild-crops #18`): `river !cold`, `beach !cold` (frozen river and snowy beach out; 4 biomes).
+- Sugar cane wild rule (`wild-crops #18`, `#19`): `river !cold`, `beach !cold`, `swamp !cold`, `warm wet` (frozen river, snowy beach and ice marsh out). Every chunk of these biomes rolls one patch of 64 tries within 7 blocks (owner, 2026-12-14; the "tropical = every warm wet biome" reading is an agent default, 2026-12-17); a patch still needs water beside the ground. Applied 2026-12-17.
 
 Per crop (68 review rows; "kept" = type unchanged; "spread pass" and "spread pass 2" = moved in the owner's two later rounds the same day, which override the first list):
 
@@ -1732,7 +1732,7 @@ without it). New world, or unexplored chunks; `/locate biome <id>`.
 - [ ] **CR-54 Mushrooms:** `dark_forest` -> brown and red mushroom colonies on the shaded floor (not on leaves). `mushroom_fields`
   -> colonies on mycelium.
 - [ ] **CR-55 Tea and mint:** `swamp`, `mangrove_swamp` and `jungle` -> wild tea bushes (CR-83 for the rest). `grove` or `terralith:highlands` -> mint ponds. No mint in plains, meadow or windswept hills (2026-10-10 rules).
-- [ ] **CR-56 Sugar cane only by rivers and beaches:** a desert lake or swamp has no sugar cane; a river bank has it.
+- [ ] **CR-56 Sugar cane by rivers, beaches, swamps and the tropics:** a desert lake or a frozen river has no wild sugar cane; river banks, beaches, swamps and jungles have it (`wild-crops #19`, 2026-12-17: swamps and warm wet biomes added to the rivers and beaches of 2026-12-11).
 - [ ] **CR-57 Leaf drops [scratch server PASSED 2026-10-22, SQ-CD-02, 2000 rolls each / game]:** break 200 oak leaves, 200 dark oak leaves and 200 Myrtrees rubberwood leaves (or
   `/loot spawn ~ ~ ~ mine ~ ~ ~` on placed leaves) -> saplings and sticks, no apples; the log has
   `[leaf-apples] apples removed from 3 of 3 leaf tables`. Break jungle leaves -> no Alex's Mobs bananas. Basalt Deltas -> no wild coffee bushes.
@@ -1887,9 +1887,10 @@ potato no longer off in a jungle, grapes on the family chain).
   Speed (scratch, optional): 20 rubberwood saplings, `randomTickSpeed` 100, `mid_winter` vs `mid_summer`: winter grows
   fewer trees in the same time.
 - [ ] **CR-119 Sugar cane wild [game]:** new chunks around a frozen river, a snowy beach, a river and a beach -> every
-  wild sugar cane stands in a river, beach, gravel beach or warm river (never a frozen river or snowy beach), and there
-  is some. Read the biome under each cane, not a count per square: the patch is 1 in 6 chunks, spreads 4 blocks past
-  its biome and needs a water edge at sea level, so one square can hold none (2026-12-11, `wild-crops #19`).
+  wild sugar cane stands in a river, beach, gravel beach, warm river, swamp or warm wet biome (never a frozen river, snowy
+  beach or ice marsh), and there is some. Read the biome under each cane, not a count per square: every chunk of these
+  biomes rolls one patch of 64 tries within 7 blocks, spreads 4 blocks past its biome and needs a water edge at sea level,
+  so one square can hold none (2026-12-17, `wild-crops #19`).
 - [ ] **CR-97 Reload [game]:** move `minecraft:wheat` from temperate to cold in crop_seasons.json, `/reload`: wheat seeds
   tooltip and WTHIT change to the cold lines without a restart. Put it back, `/reload`.
 

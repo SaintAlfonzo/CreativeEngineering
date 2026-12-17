@@ -29,7 +29,10 @@
 ## Copper and Iron Aging <!-- icon: create:fluid_pipe -->
 
 - **Changed:** Design n' Decor Copper Boilers, Copper Bolts, Copper Catwalks and Copper Floodlights age and take wax [stayed plain].
-- **Changed:** Breaking an aged copper block keeps its stage and takes its wax; Silk Touch keeps both [every break kept both]. Pick block gives the aged block [plain]. JEI lists no waxed stages [all]. Hits with unwaxed exposed, weathered and oxidized copper tools poison 10 %, 20 % and 30 % of the time for 2, 3 and 4 s, and waxed gear never poisons its holder. Copper that ages reads "Oxidizes", iron that ages "Rusts". Exposed, weathered and rusted iron doors and trapdoors craft into Dustrial Decor's, which read "Old" with the other rusty iron and sheet metal blocks ["Rusty"]. Quark's Rusty Iron Plates are removed. Aged pipes are dark inside [green].
+- **Changed:** Breaking an aged copper block keeps its stage and takes its wax; Silk Touch keeps both [every break kept both]. Pick block gives the aged block [plain]. JEI lists no waxed stages [all].
+- **Changed:** Hits with unwaxed exposed, weathered and oxidized copper tools poison 10 %, 20 % and 30 % of the time for 2, 3 and 4 s; waxed gear never poisons its holder.
+- **Changed:** Copper that ages reads "Oxidizes", iron that ages "Rusts". Aged pipes are dark inside [green].
+- **Changed:** Exposed, weathered and rusted iron doors and trapdoors craft into Dustrial Decor's, which read "Old" with the other rusty iron and sheet metal blocks ["Rusty"]. Quark's Rusty Iron Plates are removed.
 - **Changed:** Aged Create Deco copper lamps and the Design n' Decor Copper Light give 12, 8 and 4 fifteenths of their light when exposed, weathered and oxidized; waxed lamps keep their stage's light [full light at every stage].
 - **Changed:** Create's copper machines, pipes, ladder, bars, door, backtank, steam whistle, shingles and tiles use Create 6 art and models; Create Deco copper blocks use Create Deco 2.1.3 art; Design n' Decor copper blocks use Design n' Decor 2.2b art and models.
 - **Changed:** The copper ingot, Create's Copper Nugget and Crushed Raw Copper use Create 6 art.
@@ -109,49 +112,113 @@
 - **New:** Snowballs, ice balls, icicles and stray arrows cool what they hit; ice caves have a thick packed ice lining and crystals; rare ice forms only in ice caves [also in freezing water].
 - **New:** Temperature effect icons use the new seven-level art.
 - **New:** From Minecraft 26.4: Frostbitten, the Frost effect, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
-- **New:** Rooms, water, frost and weather:
-  - Closed rooms hold their own temperature: heat and cold blocks, a Hearth, Boiler or Icebox warm or cool the whole room up to 2.5 levels, and a roof halves the night's chill and the noon heat. Hearths, Boilers and Iceboxes run by themselves; a redstone signal turns them off.
-  - Water wets the body 25 % at the feet, 50 % one block deep and fully with the head under; rain wets it 25 % to 50 % over 3 minutes. Magma, fire and hot floors dry it at once.
-  - Magma warms by distance; floors over magma are hot, warm or comfortable with 0, 1 or 2 blocks between. Snow does not lie on them.
-  - A filled waterskin gives 4 drinks or cauldron levels, or turns 4 lava blocks into obsidian or cobblestone, in the Nether too.
-  - Glass frosts over in the cold and thaws again; Honeycomb prevents it. Frost patches grow on stone in frozen biomes.
-  - Falls into deep snow sink from 7 blocks [2]. Falls on soft blocks, dust, sponge and leaf piles hurt less; falls in The End barely hurt.
-  - Undead wear clothing 8 times less often, do not burn in frozen biomes or snowfall, and cold skeletons aim worse.
-  - Temperature icons share one hover text; creative mode shows them only with a Thermometer. The villager screen shows the villager's temperature.
-  - Very light items drift down. Sixteen dusts lie in layers; the ninth makes the block.
-  - Sand blows only in thunderstorms and leaves up to 4 layers of sand that wear off; deserts and badlands have sand dunes. Balloons fly twice as fast in rain, three times in thunder.
+- **New:** Closed rooms hold their own temperature: heat and cold blocks, a Hearth, Boiler or Icebox warm or cool the whole room up to 2.5 levels, and a roof halves the night's chill and the noon heat. Hearths, Boilers and Iceboxes run by themselves; a redstone signal turns them off.
+- **New:** Water wets the body 25 % at the feet, 50 % one block deep and fully with the head under; rain wets it 25 % to 50 % over 3 minutes. Magma, fire and hot floors dry it at once.
+- **New:** Magma warms by distance; floors over magma are hot, warm or comfortable with 0, 1 or 2 blocks between. Snow does not lie on them.
+- **New:** A filled waterskin gives 4 drinks or cauldron levels, or turns 4 lava blocks into obsidian or cobblestone, in the Nether too.
+- **New:** Glass frosts over in the cold and thaws again; Honeycomb prevents it. Frost patches grow on stone in frozen biomes.
+- **New:** Falls into deep snow sink from 7 blocks [2]. Falls on soft blocks, dust, sponge and leaf piles hurt less.
+- **New:** Undead wear clothing 8 times less often, do not burn in frozen biomes or snowfall, and cold skeletons aim worse.
+- **New:** Temperature icons share one hover text; creative mode shows them only with a Thermometer. The villager screen shows the villager's temperature.
+- **New:** Very light items drift down. Sixteen dusts lie in layers; the ninth makes the block.
+- **New:** Sand blows only in thunderstorms and leaves up to 4 layers of sand that wear off; deserts and badlands have sand dunes. Balloons fly twice as fast in rain, three times in thunder.
 
 ## Curios and Inventory <!-- icon: minecraft:spyglass -->
 
-- **Changed:** Curios and inventory screens:
-  - Eyes and Mouth slots [Face]; Compass slot, the worn compass and its distance show beside the hotbar; MCA rings fit ring slots.
-  - Botania sashes open Quiver and Spyglass slots and add 2 charm slots; the cosmetic head slot is gone.
-  - Curios and Attributes screens use a wood panel; attributes have descriptions.
-  - Cosmetic curios fit cosmetic armor slots and armor stands; shift-click fills cosmetic armor slots first; the Curios and Cosmetic Armor screens have buttons to each other.
-  - Lightman's Currency's Team Manager opens with Alt+T [inventory button]; its notification button is gone.
-  - Arrows on an open backpack step through the carried backpacks.
-  - Fixed: worn elytra came off on rejoin, the eye button did not hide Customizable Elytra, and corpses returned curios to the wrong slots.
-  - Simple Hats hats go to the corpse on death [kept].
+- **Changed:** Eyes and Mouth slots [Face]; Compass slot, the worn compass and its distance show beside the hotbar; MCA rings fit ring slots.
+- **Changed:** Botania sashes open Quiver and Spyglass slots and add 2 charm slots; the cosmetic head slot is gone.
+- **Changed:** Curios and Attributes screens use a wood panel; attributes have descriptions.
+- **Changed:** Cosmetic curios fit cosmetic armor slots and armor stands; shift-click fills cosmetic armor slots first; the Curios and Cosmetic Armor screens have buttons to each other.
+- **Changed:** Lightman's Currency's Team Manager opens with Alt+T [inventory button]; its notification button is gone.
+- **Changed:** Arrows on an open backpack step through the carried backpacks.
+- **Fixed:** Worn elytra came off on rejoin, the eye button did not hide Customizable Elytra, and corpses returned curios to the wrong slots.
+- **Changed:** Simple Hats hats go to the corpse on death [kept].
 
 ## Pets <!-- icon: domesticationinnovation:wayward_lantern -->
 
-- **New:** Pet Beds bring back every pet whole the morning after its death [cats lost their data]; bedless and lost pets return at a Wayward Lantern, placed, worn or held. Large Pet Beds and the Hay Bed do the same for horses. Pet Beds replace Cat Beds and Cat Collars. Pet news shows above the hotbar, and hovering a pet's name in chat shows its stats. Tamed cats nap half the time, bring gifts by biome and shed Cat Whiskers, which brew Cat's Grace.
+- **New:** Pet Beds bring back every pet whole the morning after its death [cats lost their data]; bedless and lost pets return at a Wayward Lantern, placed, worn or held. Large Pet Beds and the Hay Bed do the same for horses. Pet Beds replace Cat Beds and Cat Collars.
+- **New:** Pet news shows above the hotbar, and hovering a pet's name in chat shows its stats. Tamed cats nap half the time, bring gifts by biome and shed Cat Whiskers, which brew Cat's Grace.
+
+## Copper Tools <!-- icon: minecraft:copper_ingot -->
+
+- **Changed:** Copper tools (Everything Copper, Delightful's Copper Knife) mine what stone tools mine, last 180 uses, mine at speed 5.0 [7], add 1.5 damage [1.8] and have enchantability 9 [18]; the level between stone and iron is gone.
+- **Changed:** Iron ore and 13 other blocks that needed a copper tool need a stone tool or better.
+
+## Siege Weapons <!-- icon: minecraft:tnt -->
+
+- **Fixed:** Cannons, mortars and giant cannons that generate in structures fire when lit [burned down and never fired].
+
+## End Gravity <!-- icon: minecraft:end_stone -->
+
+- **Changed:** The End has half the Overworld's gravity for every creature, item, projectile and boat, creative players and bosses included; Create's diving boots and gliding on an elytra keep Overworld gravity.
+- **Changed:** Falls in the End hurt from twice the height and each point of damage takes twice the blocks, also for horses, goats, foxes and boats [5 safe blocks, half damage].
+- **Changed:** A standing jump in the End reaches about 2.2 blocks; a crouching jump keeps the Overworld height.
+
+## Waystones <!-- icon: minecraft:compass -->
+
+- **Changed:** Waystones that generate in structures keep 250 blocks apart [100], also after a world was closed and another opened.
+
+## Wild Crops and Mushrooms <!-- icon: minecraft:sugar_cane -->
+
+- **Changed:** Wild Sugar Cane grows by every river, beach, swamp and warm, wet biome, never a frozen river, snowy beach or ice marsh [rivers and beaches only, 1 chunk in 6].
+- **Changed:** Wild brown, red, Inky Cap and Morel mushroom colonies also grow on stone cave floors, more often on the moss of lush caves; non-lush caves get rooted dirt patches.
+- **Changed:** Lush caves grow many more Wild Cave Carrots on moss.
+
+## Food Fixes <!-- icon: minecraft:cooked_beef -->
+
+- **Fixed:** Popcorn takes salt and gives salted popcorn [stayed plain].
+- **Fixed:** Pancake plates read 4 / 6 with four pancakes left [10 / 12]; stacks above six read n / 12.
+- **Fixed:** Corn items appear in village house and shipwreck supply chests [never].
+- **Fixed:** Creative players keep the knife taken off a cutting board [it vanished].
+- **Fixed:** The Bumpy Filter generates in the chests that hold the other Exposure Expanded filters [nowhere].
+
+## Potions and Effects <!-- icon: minecraft:potion -->
+
+- **Changed:** Phantom Bane from Caffeinated is hidden in the inventory effect list as on the HUD, and Caffeinated's tooltip names it.
+- **Changed:** Lingering potions from Lingerification are made in batches of 1000 mB [1500 plus 250].
+- **Fixed:** Restfulness and Insomnia no longer show in JEI.
+
+## JEI Pages <!-- icon: minecraft:book -->
+
+- **New:** JEI lists lunchbox dyes, soap and looks, and five more crafting recipes that had no page.
+- **Fixed:** Tipped Arrows and Potion Buckets pages list the Spout, Item Drain and Bottling Machine recipes.
+- **Fixed:** Create: Central Kitchen's JEI pages and ponder scenes return; the Miner's Cooking Guide no longer crashes.
+- **Fixed:** Armor Trims pages fill on the second JEI start and later [dropped].
+
+## Storage <!-- icon: minecraft:chest -->
+
+- **Fixed:** The Trinket Case's own hotbar key does nothing while the case is open [moved it out of the hand and closed the screen].
+
+## Tempad <!-- icon: minecraft:clock -->
+
+- **Changed:** Tempad texts say Chronitons [Chronons].
+
+## Mobs and Snow <!-- icon: minecraft:snow -->
+
+- **Changed:** A fully surrounding cobweb slows as five or six webs do [it slowed less].
+- **Changed:** Mobs sunk in snow stay down while they want to move and no longer hop on the spot; calves stand on top.
+- **Fixed:** All 24 pieces of TNT shrapnel fly when TNT bursts on the ground [about a quarter hit the ground and vanished].
+- **Fixed:** Snow drifts keep the shore block beside open water.
+- **Fixed:** A player who bleeds out gets the death message of the mob that downed them [no killer named].
+
+## Performance <!-- icon: minecraft:elytra -->
+
+- **Fixed:** Moving or flying into land that is still generating no longer stalls the server for seconds.
 
 ## Gear, Mobs and World <!-- icon: mca:rose_gold_ingot -->
 
-- **Changed:** Gear, mobs, world and menus:
-  - New: rose gold tools and armor (copper damage and protection, gold mining speed and enchantability). Golden tools, armor and the golden machete take gold ingots only [rose gold too].
-  - New: Cranberries grow under water on a stem up to 4 blocks deep, with the bush floating on top, and give twice the fruit.
-  - New: crows land on wires without getting shocked; 5 % of them show a charge.
-  - A killed grown chicken throws 2 to 4 feathers in separate directions [0 to 2 in one spot]; Looting adds 1 per level.
-  - New: air from a fan or bellows through a wet sponge beside a Soap Block cleans dirty glass and dyed blocks and items.
-  - A failing Nether portal shows souls and purple dust, costs 16 flint and steel durability and bursts without damage.
-  - Floating islands carry the tree of the biome below them and generate a third as often.
-  - Philip's Ruins have spawn boxes instead of spawners. Flesh Heaps grow sharp and round teeth.
-  - The pause menu has a wrench button for Create's mod config list. The config buttons of Cold Sweat, Create, Create Tweaked Controllers, Quark and Vintage Improvements are gone from the menus.
-  - Lines above the hotbar queue by importance [overwrote each other]. Splashes on flowing water stay low.
-  - Dreams & Desires' Item Stockpile is named Item Silo.
-  - Fixed: the Copper Floodlight had no hood, the Portable Wardrobe key crashed the game outside a world, and Distant Horizons drew ungenerated oceans empty.
+- **New:** Rose gold tools and armor (copper damage and protection, gold mining speed 12 and enchantability 22 for tools; tools mine as stone does and last 180 uses). Golden tools, armor and the golden machete take gold ingots only [rose gold too].
+- **New:** Cranberries grow under water on a stem up to 4 blocks deep, with the bush floating on top, and give twice the fruit.
+- **New:** Crows land on wires without getting shocked; 5 % of them show a charge.
+- **Changed:** A killed grown chicken throws 2 to 4 feathers in separate directions [0 to 2 in one spot]; Looting adds 1 per level.
+- **New:** Air from a fan or bellows through a wet sponge beside a Soap Block cleans dirty glass and dyed blocks and items.
+- **Changed:** A failing Nether portal shows souls and purple dust, costs 16 flint and steel durability and bursts without damage.
+- **Changed:** Floating islands carry the tree of the biome below them and generate a third as often.
+- **Changed:** Philip's Ruins have spawn boxes instead of spawners. Flesh Heaps grow sharp and round teeth.
+- **Changed:** The pause menu has a wrench button for Create's mod config list. The config buttons of Cold Sweat, Create, Create Tweaked Controllers, Quark and Vintage Improvements are gone from the menus.
+- **Changed:** Lines above the hotbar queue by importance [overwrote each other]. Splashes on flowing water stay low.
+- **Changed:** Dreams & Desires' Item Stockpile is named Item Silo.
+- **Fixed:** The Copper Floodlight had no hood, the Portable Wardrobe key crashed the game outside a world, and Distant Horizons drew ungenerated oceans empty.
 
 ## Test Fixes <!-- icon: minecraft:iron_boots -->
 

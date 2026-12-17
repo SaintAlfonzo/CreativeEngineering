@@ -608,6 +608,7 @@ projectiles, boats, minecarts and every mob, with no network cost, the dimension
 rule working, a cleaner script load order, and the physics tags named for Compat. Owner answers: client mirror, keep
 low oxygen in the End, per-file header.
 
+- **Since 2026-12-17 the End's gravity is Creative Atmosphere's** ([creative_atmosphere.md](creative_atmosphere.md) 1.1, `[gravity] end`, default 0.5): one number for living things, items, projectiles, boats and fall damage, Create: Gravity's own End value and its 0.925 fall shrinking are off there (`CreateGravityEndMixin`) so the two never stack. Diving boots and elytra gliding keep Overworld gravity. The Mobs and Everything-else bullets below describe Create: Gravity's biome rule, which holds for any other gravity biome.
 - **Mobs**: Create: Gravity already lowers the gravity attribute of every living entity in a gravity biome except
   `#create_gravity:low_gravity_blacklist` (= `#forge:bosses`: Ender Dragon, Wither), elytra flyers, creative and
   spectator players and anyone in Create diving boots (`#create_gravity:anti_low_gravity_boots`); falling mobs also

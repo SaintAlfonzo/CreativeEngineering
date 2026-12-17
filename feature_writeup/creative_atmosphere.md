@@ -27,6 +27,22 @@ Creative Elements (row `creative-split #20`, ids `creative-split #5`; plan secti
 | Snow! Real Magic fold-in | `compat/` | [snow_real_magic.md](snow_real_magic.md) |
 | Melting, item physics, gravity, shrapnel | `melting/`, `itemphysic/`, `gravity/`, `shrapnel/` | [melting.md](melting.md), [item_physics.md](item_physics.md) |
 
+### 1.1 Gravity in the End (`misc-gameplay #14`, CA-31, built 2026-12-17)
+
+One number sets gravity in the End: `[gravity] end` in `creativeatmosphere-common.toml`, default 0.5 of the Overworld's
+(range 0.05 to 1.0). `gravity/EndGravity` multiplies the gravity attribute of every living thing in the End by it (creative
+players and bosses included), so fall acceleration and the highest fall speed follow; items, projectiles and boats take it
+through `LowGravity.pullScale`. Fall damage follows through the fall distance itself (`EndFallMixin` counts a block fallen as
+`end` of a block, for mobs with their own fall rule such as horses, goats and foxes, for boats and for riders too): at 0.5 the
+height before damage and the height per point of damage are doubled. A standing jump reaches about 2.2 blocks, a crouching one
+1.2 as in the Overworld (`crouchJump = false` turns that rule off). Two exceptions keep Overworld gravity and falls: Create's
+diving boots (`#create_gravity:anti_low_gravity_boots`) and gliding on an elytra. Create: Gravity's own End value and its 7.5 %
+cut of the fall distance each tick are off there (`CreateGravityEndMixin`), so the two never stack; its oxygen rule stays
+([creative_engineering.md](creative_engineering.md) 7.4). Replaces the old "5 more safe blocks, half damage" rule (`endSafeBlocks`,
+`endFactor`, CA-12; both config keys are gone from `[surface.falls]`). The who, falls and jumps readings are agent defaults
+(2026-12-17, [decisions](plan_bug_session_1216_decisions.md)). Run 2: SQ-ATM-28 (husks 5.5, 7.5 and 13.5 blocks: 0, 1 and 4
+damage; a horse 13.5 blocks: 1; a husk in copper diving boots: 5), not judged yet.
+
 ## 2. The merge and old worlds
 
 Both jars and every id of theirs became `creativeatmosphere`, with the ids this code still had under `creativecompat:` (tags
@@ -87,10 +103,12 @@ tools/test_world/build_temperature_world.sh WORKDIR` saves them as a superflat w
   and its fuel stays. (`temperature #136`, `#41`)
 - [ ] **ATM-03 Test plots:** `/cdevplots temperature` on flat ground -> signs and plots for each mechanic; click "Mid
   winter" and "Midnight" -> season and time change. (`temperature #162`)
+- **SQ-ATM-28** End gravity (see 1.1): gravity attribute 0.04 in the End and 0.08 with diving boots; fall damage counts half the height.
 - **SQ-ATM-10 to -14, -20 to -30, -40 to -42, -50 to -52, CQ-ATM-01 to -07** scratch rows of plan groups 3 to 10
   (`tools/scratch_query/batches/r1216g`).
 - The parts keep their own lists: `CAL-`, `CSW-`, `BR-`, `SRM-`, `MELT-`, `IPH-`.
 
 ## 5. History
 
+- 2026-12-17: End gravity of 50 percent as one system (`[gravity]`, 1.1); `endSafeBlocks` and `endFactor` removed (`misc-gameplay #14`).
 - 2026-12-16: Creative Calendar (carved 2026-11-01) and Creative Elements (split 2026-12-06) merged.

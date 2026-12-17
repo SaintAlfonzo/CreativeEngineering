@@ -29,7 +29,7 @@ load time (sha1-pinned), and everything the port ships is our own GPLv3 code. Se
 | Merged inventory: 69 items, 10 blocks, 4 potions | §2 | reference |
 | Overlap list | §3 | analysis; every overlap ships, review after play |
 | Port work, pack integration, cave carrot worldgen | §4 | port BUILT 2026-10-24, shipped in 1.1.03; port `-02` BUILT 2026-11-01 (Copper Pot leftover slot I8, four textures in the 1.1.2 look §5, split confirmed by the owner, verify in game), installed 2026-11-01 16:38; I2, I4, I5, I7, I9 done; I3 partly (cans built 2026-11-01; names audit waits for a client dump); I1, I6 open; cave carrot worldgen BUILT 2026-10-24 (§4.3). **Deep scan 2026-11-02:** port `-05` is a nested Creative Delight member (`members/miners`), in the installed `mods/creativedelight-1.0.0.jar` (2026-11-02 14:01); the 21:10 build (copper cup family removed) reuses the `-05` name and is not installed; `server_mods/` still `-01` |
-| Tests | §8 | MND-01 to MND-41 drafted, none ticked; queued in scratch_queue.md. Deep scan 2026-11-02: r1102 (nested `-02` / `-03`) SQ-MDP-01, -03, -04a/b, -05, -08a/b/d to h, -09, -11, -12, -15, -17 PASS, SQ-MD-01 PASS (4412 wild cave carrots, max Y 45: MND-32 server half), FAIL SQ-MDP-08c, -13, -14, -16 (fixed 2026-11-02, TODO `creativedelight/members #38` to `#41`; reruns queued in "SQ-CDJ5 fix rerun", not in the r1102b scope), r1102b SQ-MDP-18 PASS; CQ-MND client rows open |
+| Tests | §8 | MND-01 to MND-42 drafted, none ticked; queued in scratch_queue.md. Deep scan 2026-11-02: r1102 (nested `-02` / `-03`) SQ-MDP-01, -03, -04a/b, -05, -08a/b/d to h, -09, -11, -12, -15, -17 PASS, SQ-MD-01 PASS (4412 wild cave carrots, max Y 45: MND-32 server half), FAIL SQ-MDP-08c, -13, -14, -16 (fixed 2026-11-02, TODO `creativedelight/members #38` to `#41`; reruns queued in "SQ-CDJ5 fix rerun", not in the r1102b scope), r1102b SQ-MDP-18 PASS; CQ-MND client rows open |
 
 ### 0.1 The four builds on disk
 
@@ -66,7 +66,7 @@ against the 1.21.1 jar. Because of the license (D2) neither is a code or asset s
 
 | # | Proposal | Why |
 |---|---|---|
-| D1 | **Mod id `miners_delight`**, Java package `com.sammy.minersdelight` kept, class names `CopperPotBlockEntity` and `StickyBasketBlockEntity` kept | Create Central Kitchen 1.3.11.c has three mixins into it: `CopperPotBlockEntityMixin` (inject at the `setRecipeUsed(Recipe)` call inside `processCooking`), `StickyBasketBlockEntityMixin` (HEAD of `setTransferCooldown`) and an invoker for `isOnTransferCooldown`. Same trap as the Brewin' keg: keep those methods' shape. The 1.1.2 id also keeps any item already in a test world |
+| D1 | **Mod id `miners_delight`**, Java package `com.sammy.minersdelight` kept, class names `CopperPotBlockEntity` and `StickyBasketBlockEntity` kept | Create Central Kitchen 1.3.11.c has three mixins into it: `CopperPotBlockEntityMixin` (inject at the `setRecipeUsed(Recipe)` call inside `processCooking`), `StickyBasketBlockEntityMixin` (HEAD of `setTransferCooldown`) and an invoker for `isOnTransferCooldown`. Same trap as the Brewin' keg: keep those methods' shape. Central Kitchen's own JEI part also names `com.sammy.minersdelight.jei.CopperPotCookingRecipeCategory`, `logic.CupConversionReloadListener` and the `MDBlocks` entries as `BlockEntry`; since 2026-12-17 the port has those class names (a stand-in `repack.registrate.util.entry.BlockEntry`), so Central Kitchen's plugin no longer throws `NoClassDefFoundError` at JEI start, its pages and ponder scenes return and the Miner's Cooking Guide stops crashing (`jei-coverage #43`; run 2 not judged yet) The 1.1.2 id also keeps any item already in a test world |
 | D2 | **Licence: all rights reserved (owner, SETTLED).** Vinery method: the port's jar holds only our own GPLv3 code and no upstream asset or data file; the upstream jar is a donor read at load time (D12). Hot cocoa cup falls out of this (D3) |
 | D3 | **Union of ids, minus the hot cocoa cup (owner, SETTLED):** the 69 1.4.5 items, 10 blocks, 4 potions. Same id in both versions: 1.4.5 wins. `hot_cocoa_cup` (1.1.2 only) is **dropped**: it is not in 1.4.5, so the donor has no art for it. Stacks already in a world vanish when the registry entry goes (a Forge missing-entry warning, no conversion: the pack has no cross-id conversions) |
 | D4 | **Nothing is dropped before play.** Every overlap ships marked (§3); drops are decided in `MND-40` and done as a separate change | Owner: "some things will be dropped, but they need to be tested in game first" |
@@ -242,6 +242,9 @@ rule (`forge:none`); it is skipped without the mod.
   `tools/test_mushroom_spawns.sh` fails if any carrot band's height range tops 44.
 - The rates are a first guess from the owner's words (very common near 0, less common but not rare near 32 to 48
   and -64), compared with the mod's own 1 in 3 chunks over Y -54 to 48. `MND-32` tunes them.
+- **Lush caves (built 2026-12-17, R17 of plan_scratch_fixes_1213.md, `wild-crops #22`):** a second placed feature tries 20
+  spots for wild cave carrots on the moss of lush caves in every chunk, Y 44 at most. Its rate is an agent default; the
+  count in a new world is a run 2 reading (`MND-32`).
 - The wild carrots are still the mod's own block: with the 1.1.2 jar the rule works now, and keeps working after the
   port (same block id `miners_delight:wild_cave_carrots`).
 
@@ -362,6 +365,7 @@ Review (decides the drops)
   D7 (haste potions), D9 (onion soup cup) and the 13 redrawn textures.
 - [ ] **MND-41 After the drops are built:** the dropped ids are gone from JEI, loot and worldgen; nothing in `latest.log`
   names them.
+- [ ] **MND-42 Central Kitchen JEI part (2026-12-17):** start the game with Create Central Kitchen and Miner's Delight -> no `NoClassDefFoundError` for `CopperPotCookingRecipeCategory` in `latest.log`; the Miner's Cooking Guide opens without a crash (`jei-coverage #43`).
 
 ### 8.1 Loot rules that replace the loot modifiers (D8, `creativedelight/members #51`, 2026-11-02)
 
@@ -433,6 +437,7 @@ Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 - 2026-11-02: Upstream ids the port does not register: the hot cocoa cup (D3) and, since TODO dishes/meals #53 (2026-11-02), the Copper Cup and every cup (water, milk, powder snow, the 15 soup and stew cups) (development/creativeDelight/members/miners/src/main/java/com/sammy/minersdelight/upstream/MinersTranslator.java)
 - 2026-11-02: The items of Miner's Delight 1.4.5, in its creative tab order, without the Copper Cup and every cup (TODO dishes/meals #53, 2026-11-02; 1.1.2's hot cocoa cup was never ported, D3) (development/creativeDelight/members/miners/src/main/java/com/sammy/minersdelight/registry/MDItems.java)
 - 2026-11-17: V-14 (package `com.sammy.minersdelight` kept) closed as not applicable by the owner: the member is an upstream-license (ARR, donor-jar) member like golden, roll, largemeals and oceanic, with no NOTICE file and the same lint scope; Create Central Kitchen targets its class names (D1) (plan_rules_fixes_followup.md F1).
+- 2026-12-17: Central Kitchen class names added to the port (`jei-coverage #43`, commit 9232f2325); see D1.
 
 
 ## 10. Original survey (2026-10-23, before the port plan)

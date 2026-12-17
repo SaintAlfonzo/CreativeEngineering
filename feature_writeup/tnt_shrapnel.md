@@ -122,9 +122,11 @@ Use a flat test area, armor off, a few zombies or armor stands around.
   zombies are hit.
 - [ ] **TN-12 Chain cap (queue SQ-TN-12):** five TNT in one tick -> at most 32 pieces in flight.
 - [ ] **TN-13 Item blast (queue CQ-TN-13):** a TNT item in a campfire hurts about half as much, same push.
+- [ ] **TN-14 Shrapnel on the ground (2026-12-17, `gameplay/tnt-and-portal #3`, SQ-BS-53):** light TNT on flat ground -> all 24 pieces fly; none vanishes within a block of the blast (run 1 SQ-BS-26 read 6 of 24 gone at 0.4 to 0.6 blocks).
 
 ## 8. History
 
+- 2026-12-17: when TNT bursts on the ground, pieces aimed down fly up at the same angle (`ShrapnelSpawner`); they hit the ground within two ticks and about a quarter of the burst was lost (agent default; run 1 reading SQ-BS-26). Rerun as SQ-BS-53 in run 2.
 - Before 2026-09-27: shrapnel built with the item-physics burn transforms; shipped in the 1.0.3 jar.
 - 2026-10-02: shrapnel package first committed.
 - 2026-10-18: this writeup; findings F1 to F4; tests TN-01 to TN-10. No code changed.
