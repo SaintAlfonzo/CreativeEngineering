@@ -13,6 +13,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;
+import net.minecraftforge.client.ForgeHooksClient;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -312,8 +313,8 @@ final class Widgets {
 			VirtualInput.shift = s0 || shift;
 			try {
 				if (mc.screen != null) {
-					note = "screen keyPressed " + key.getName() + " -> " + mc.screen.keyPressed(key.getValue(), 0, mods);
-					if (mc.screen != null) mc.screen.keyReleased(key.getValue(), 0, mods);
+					note = "screen keyPressed " + key.getName() + " -> " + screenKey(mc.screen, key.getValue(), mods);
+					if (mc.screen != null) screenKeyUp(mc.screen, key.getValue(), mods);
 				} else if (key.getValue() == InputConstants.KEY_ESCAPE) {
 					mc.pauseGame(false);
 					note = "pause menu";
@@ -324,6 +325,19 @@ final class Widgets {
 			} finally {
 				VirtualInput.shift = s0;
 			}
+		}
+
+		/** A key down as {@code KeyboardHandler.keyPress} sends it: Forge's screen events around the screen's own handling. */
+		private static boolean screenKey(Screen s, int key, int mods) {
+			s.afterKeyboardAction();
+			return ForgeHooksClient.onScreenKeyPressedPre(s, key, 0, mods)
+					|| s.keyPressed(key, 0, mods)
+					|| ForgeHooksClient.onScreenKeyPressedPost(s, key, 0, mods);
+		}
+
+		private static void screenKeyUp(Screen s, int key, int mods) {
+			if (ForgeHooksClient.onScreenKeyReleasedPre(s, key, 0, mods) || s.keyReleased(key, 0, mods)) return;
+			ForgeHooksClient.onScreenKeyReleasedPost(s, key, 0, mods);
 		}
 
 		/** A mapping without a key (a mod's unbound default) gets F25 for this one press. */

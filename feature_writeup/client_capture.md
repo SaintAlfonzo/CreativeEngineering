@@ -189,7 +189,7 @@ on what their last frame found under the cursor: Minecraft Comes Alive's comb pa
 | `{"type_into": REF \| null, "text": "...", "clear": true, "enter": false}` | clicks REF (null: keep the focused widget), clears an EditBox, types each character through the screen's `charTyped`; the note has the EditBox value |
 | `{"scroll": d, "at": REF}` or `{"scroll": d, "x": gx, "y": gy}` | `mouseScrolled` there (default screen center) |
 | `{"click": {"x": gx, "y": gy} \| {"px": wx, "py": wy}, "button": 0}` | raw click in GUI coordinates or window pixels |
-| `{"press": "escape" \| "e" \| "enter" \| "key.inventory", "shift": false}` | a key: to the open screen (`keyPressed` / `keyReleased`); with no screen through its key mapping, `escape` opens the pause menu. F3 combinations are not keys here (`reload` covers F3+T) |
+| `{"press": "escape" \| "e" \| "enter" \| "key.inventory", "shift": false}` | a key: to the open screen (`keyPressed` / `keyReleased`, with Forge's `ScreenEvent.KeyPressed` / `KeyReleased` Pre and Post around them, so the keys mods listen for there work); with no screen through its key mapping, `escape` opens the pause menu. F3 combinations are not keys here (`reload` covers F3+T) |
 
 ### 2.3 Capture and crop
 
