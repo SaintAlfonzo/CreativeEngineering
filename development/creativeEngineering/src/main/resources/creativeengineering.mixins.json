@@ -24,12 +24,23 @@
     "CreateTeaPipeIconMixin",
     "FluidTagInputMixin",
     "CrushingOutputCapMixin",
-    "ProcessingInventoryMixin"
+    "ProcessingInventoryMixin",
+    "cc.ComputerBehaviourMixin",
+    "cc.ComputerPartsMixin",
+    "cc.SyncedPeripheralMixin",
+    "cc.NixieTubeBlockEntityMixin",
+    "cc.NixieTubeBlockMixin",
+    "cc.SignalBlockEntityMixin",
+    "cc.SignalBlockMixin",
+    "cc.TrackObserverBlockEntityMixin",
+    "cc.SpeedGaugeBlockEntityMixin",
+    "cc.StressGaugeBlockEntityMixin"
   ],
   "client": [
     "SkullBlockEntityMixin",
     "JeiFluidHelperTooltipMixin",
     "JeiCrushingPoolsMixin",
-    "JeiMillingPoolsMixin"
+    "JeiMillingPoolsMixin",
+    "cc.NixieTubeRendererMixin"
   ]
 }

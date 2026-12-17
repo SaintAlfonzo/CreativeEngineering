@@ -15,7 +15,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Parts of Create 6 on Create 0.5.1 (feature_writeup/create_6.md; mod-integration #219, #220, #224), from Create 6's MIT code
+ * Parts of Create 6 on Create 0.5.1 (feature_writeup/create_6.md; mod-integration #219, #220, #224, #225), from Create 6's MIT code
  * (NOTICE-thirdparty-create6.txt). Registered only with Create.
  */
 public final class Create6Parts {
@@ -33,6 +33,7 @@ public final class Create6Parts {
 		SERIALIZERS.register(modBus);
 		Create6Net.register();
 		if (ModList.get().isLoaded("dustrial_decor")) MinecraftForge.EVENT_BUS.register(CardboardStealth.class);
+		if (ModList.get().isLoaded("computercraft")) com.SaintAlfonzo.creativeengineering.create6.cc.ComputerParts.register();
 		if (FMLEnvironment.dist.isClient()) Create6Client.register(modBus);
 	}
 }

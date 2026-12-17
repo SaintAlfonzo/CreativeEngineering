@@ -73,5 +73,6 @@
   "creativeengineering.wrench_menu.value.wall": "Wall",
   "creativeengineering.wrench_menu.value.ceiling": "Ceiling",
   "creativeengineering.wrench_menu.value.true": "Yes",
-  "creativeengineering.wrench_menu.value.false": "No"
+  "creativeengineering.wrench_menu.value.false": "No",
+  "creativeengineering.computer.signal_mode": "A computer sets the mode of this signal"
 }

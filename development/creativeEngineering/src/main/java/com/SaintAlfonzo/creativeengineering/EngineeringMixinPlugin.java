@@ -59,6 +59,7 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 	private static final Map<String, String> MOD_RANGE = Map.ofEntries(
 			Map.entry("create", "[0.5.1.i,0.5.2)"),
 			Map.entry("immersiveengineering", "[1.19.2-9.2.4-170,1.19.2-9.3)"),
+			Map.entry("computercraft", "[1.101.4,1.102)"),
 			Map.entry("jei", "[11.8.1.1034,11.9)"));
 
 	public EngineeringMixinPlugin() {
@@ -68,8 +69,12 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 	/** Mixins on Create's JEI categories: they need Create and JEI both, where the table gate is any of its mods. */
 	private static final Set<String> NEEDS_CREATE_AND_JEI = Set.of("JeiCrushingPoolsMixin", "JeiMillingPoolsMixin");
 
+	/** Package of the mixins on Create's ComputerCraft code (create6/cc): they need Create and CC: Tweaked both. */
+	private static final String COMPUTERS = ".mixin.cc.";
+
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+		if (mixinClassName.contains(COMPUTERS)) return modOn("create") && modOn("computercraft");
 		if (NEEDS_CREATE_AND_JEI.contains(mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1)))
 			return modOn("create") && modOn("jei");
 		return super.shouldApplyMixin(targetClassName, mixinClassName);
