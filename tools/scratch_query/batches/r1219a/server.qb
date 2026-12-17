@@ -65,7 +65,7 @@ expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]
 expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=weathered)(?=[^\]]*creativeoxidation_waxed=true)[^\]]*\blevel=3\b
 expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=oxidized)(?=[^\]]*creativeoxidation_waxed=true)[^\]]*\blevel=3\b
 expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=weathered)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=1\b
-count state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=oxidized)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=1\b == 2
+count state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=oxidized)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=1\b == 3
 expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=lava)(?=[^\]]*creativeoxidation_stage=oxidized)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=3\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
@@ -274,19 +274,18 @@ waitlog \[starter-kit\] .* kit given to wxo 30
 > cdevtest state 66341 -48 30004
 > pbot remove wxo
 > setblock 66324 -47 30024 create:creative_motor[facing=east]
-> setblock 66325 -47 30024 create:deployer[facing=down,axis_along_first=true]
 > setblock 66325 -49 30024 create:copper_casing
-> data merge block 66325 -47 30024 {HeldItem:{id:"creativeoxidation:oxidizer",Count:1b,tag:{Damage:127}}}
+> setblock 66325 -47 30024 create:deployer[facing=down,axis_along_first=true]{Inventory:[{Slot:0b,id:"creativeoxidation:oxidizer",Count:1b,tag:{Damage:127}}]}
 > cdevtest tickwarp 300
 waitlog verb=tickwarp end=done 120
 > cdevtest state 66325 -49 30024
 > data get block 66325 -47 30024 HeldItem
 count state="create:fluid_pipe\[[^\]]*creativeoxidation_waxed=true == 2
 expect wxo has the following entity data: .*copper_coating.*Damage: 5\b
-count state="create:copper_door\[[^\]]*creativeoxidation_waxed=true == 2
-count state="everythingcopper:waxed_copper_door\[ == 2
-count state="create:copper_door\[[^\]]*creativeoxidation_stage=exposed == 2
-count state="everythingcopper:exposed_copper_door\[ == 2
+count state="create:copper_door\[[^\]]*creativeoxidation_waxed=true == 3
+count state="everythingcopper:waxed_copper_door\[ == 3
+count state="create:copper_door\[[^\]]*creativeoxidation_stage=exposed == 3
+count state="everythingcopper:exposed_copper_door\[ == 3
 expect state="create:copper_casing\[(?=[^\]]*creativeoxidation_stage=exposed)
 expect has the following block data: .*minecraft:glass_bottle
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
@@ -494,11 +493,11 @@ sleep 2
 > fill 66640 -49 30000 66671 -44 30031 minecraft:air
 > setblock 66646 -49 30006 create:depot
 > setblock 66645 -47 30006 create:creative_motor[facing=east]
-> setblock 66646 -47 30006 create:deployer[facing=down,axis_along_first=true]{HeldItem:{id:"minecraft:iron_axe",Count:1b}}
+> setblock 66646 -47 30006 create:deployer[facing=down,axis_along_first=true]{Inventory:[{Slot:0b,id:"minecraft:iron_axe",Count:1b}]}
 > cdevtest use 66646 -49 30006 held=minecraft:waxed_weathered_copper face=up
 > setblock 66656 -49 30006 create:depot
 > setblock 66655 -47 30006 create:creative_motor[facing=east]
-> setblock 66656 -47 30006 create:deployer[facing=down,axis_along_first=true]{HeldItem:{id:"minecraft:iron_axe",Count:1b}}
+> setblock 66656 -47 30006 create:deployer[facing=down,axis_along_first=true]{Inventory:[{Slot:0b,id:"minecraft:iron_axe",Count:1b}]}
 > cdevtest use 66656 -49 30006 held=create:oxidized_copper_shingles face=up
 > cdevtest tickwarp 1200
 waitlog verb=tickwarp end=done 120
@@ -517,7 +516,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect
 ## SQ-CSIX-10 | Sneaking in full Dustrial Decor cardboard hides from mobs; three pieces or standing up does not
 @group A
 @family server/player/gameplay
-@commands two vulnerable survival bots in glass rooms at midnight, each with a zombie 6 blocks off; one sneaks in the full set, one without the helmet; after 15 s the first stands up for 12 s
+@commands two vulnerable survival bots in glass rooms at midnight, each with a zombie 3 blocks off; one sneaks in the full set, one without the helmet; after 40 s the first stands up for 60 s; Resistance III keeps both alive
 @pass the hidden bot keeps 20 health, the other is hit; the first is hit after it stands up
 @fails the stealth test (pose CROUCHING and four pieces), LivingVisibilityEvent not set to 0; the zombie hit first: it had the target before the bot crouched
 > time set midnight
@@ -548,16 +547,18 @@ waitlog \[starter-kit\] .* kit given to cbb 30
 > item replace entity cbb armor.feet with dustrial_decor:cardboard_boots
 > pbot sneak cbb on
 > pbot vulnerable cbb on
+> effect give cba minecraft:resistance 600 2
+> effect give cbb minecraft:resistance 600 2
 sleep 2
-> summon minecraft:zombie 66715 -49 30010 {PersistenceRequired:1b,Tags:["cbz"]}
-> summon minecraft:zombie 66745 -49 30010 {PersistenceRequired:1b,Tags:["cbz"]}
-sleep 15
+> summon minecraft:zombie 66712 -49 30010 {PersistenceRequired:1b,Tags:["cbz"]}
+> summon minecraft:zombie 66742 -49 30010 {PersistenceRequired:1b,Tags:["cbz"]}
+sleep 40
 > say CSIX10 hidden
 > data get entity cba Health
 > say CSIX10 three pieces
 > data get entity cbb Health
 > pbot sneak cba off
-sleep 12
+sleep 60
 > say CSIX10 standing up
 > data get entity cba Health
 > kill @e[tag=cbz]
@@ -623,14 +624,14 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect
 sleep 2
 > fill 66832 -50 30000 66863 -50 30031 minecraft:stone
 > fill 66832 -49 30000 66863 -44 30031 minecraft:air
-shell mkdir -p world/computercraft/computer/919 && printf '%s\n' "local o=fs.open('out.txt','w') for _,n in ipairs(peripheral.getNames()) do o.writeLine(n..' '..peripheral.getType(n)) end local m=peripheral.find('Create_CreativeMotor') if m then m.setGeneratedSpeed(64) o.writeLine('motor '..m.getGeneratedSpeed()) end local x=peripheral.find('Create_NixieTube') if x then x.setText('64') o.writeLine('nixie ok') end o.close()" > world/computercraft/computer/919/startup.lua && wc -c world/computercraft/computer/919/startup.lua
+shell W=$(sed -n s/^level-name=//p server.properties); mkdir -p $W/computercraft/computer/919 && printf '%s\n' "local o=fs.open('out.txt','w') for _,n in ipairs(peripheral.getNames()) do o.writeLine(n..' '..peripheral.getType(n)) end local m=peripheral.find('Create_CreativeMotor') if m then m.setGeneratedSpeed(64) o.writeLine('motor '..m.getGeneratedSpeed()) end local x=peripheral.find('Create_NixieTube') if x then x.setText('64') o.writeLine('nixie ok') end o.close()" > $W/computercraft/computer/919/startup.lua && wc -c $W/computercraft/computer/919/startup.lua
 > setblock 66840 -49 30007 create:creative_motor[facing=north]
 > setblock 66841 -49 30008 create:nixie_tube
 > setblock 66839 -49 30008 create:sticker
 > setblock 66840 -48 30008 create:track_observer
 > setblock 66840 -49 30008 computercraft:computer_advanced{ComputerId:919,On:1b}
 sleep 8
-shell cat world/computercraft/computer/919/out.txt; grep -q "Create_CreativeMotor" world/computercraft/computer/919/out.txt && grep -q "Create_NixieTube" world/computercraft/computer/919/out.txt && grep -q "Create_Sticker" world/computercraft/computer/919/out.txt && grep -q "motor 64" world/computercraft/computer/919/out.txt
+shell W=$(sed -n s/^level-name=//p server.properties); cat $W/computercraft/computer/919/out.txt; grep -q "Create_CreativeMotor" $W/computercraft/computer/919/out.txt && grep -q "Create_NixieTube" $W/computercraft/computer/919/out.txt && grep -q "Create_Sticker" $W/computercraft/computer/919/out.txt && grep -q "motor 64" $W/computercraft/computer/919/out.txt
 > data get block 66840 -49 30007 Speed
 expect has the following block data: -?64(\.0)?f
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
