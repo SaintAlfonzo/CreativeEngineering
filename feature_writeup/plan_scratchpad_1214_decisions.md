@@ -30,16 +30,7 @@ rewrites without written permission; private use is allowed. Waits for the owner
 **D65. Asbestos art** (`new-blocks #2`; [sheet](renders/opening_1216/asbestos_cranberry.png)).
 - a) Glow lichen mat, leather and Immersive Engineering hemp fiber in the calcite palette. **rec**
 - b) Twigs petrified lichen for the mat, items as in a.
-- Answer: partly: mountain leather should be a white "ore" texture in stone only; the owner wants a render of all ore shapes and of white source palettes (limestone, calcite, diorite and others) first (`new-blocks #5`). Stays open (owner, 2026-12-16).
-
-**D67. Philips Ruins swaps** (`structure-contents #3`). Twins matched by name and average color. Tick any:
-- Sandstone, red sandstone and soul sand bricks -> Quark's. **rec**
-- Sandstone and red sandstone tiles -> vanilla cut sandstone, cut red sandstone. **rec**
-- Bone chunk block, cracked bone -> vanilla bone block. **rec**
-- Dark brick -> Create cut scorchia bricks. **rec**
-- Kept, nothing close: mossy dark brick, obsidian brick set, bone bricks set, sculk bone set, frozen prismarine set,
-  frozen sea lantern.
-- Answer: not yet: the owner wants all duplicate block sets rendered next to each other first (`structure-contents #5`). Stays open (owner, 2026-12-16).
+- Answer: partly (R97): the coal ore shape in the calcite palette is picked as the ore shape (white ore in stone only); shape for items and final palette undecided; the owner asked a further render of calcite and similar palettes on coal, charcoal, dyes and other blob-like shapes (`new-blocks #5`). Stays open (owner, 2026-12-16).
 
 **D71. Dead coral End biome** (`biomes #29`): no mod with one found (CurseForge unchecked).
 - a) Built by us from vanilla dead coral on end stone. **rec**
