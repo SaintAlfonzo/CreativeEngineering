@@ -138,21 +138,21 @@ tools/test_world/build_temperature_world.sh WORKDIR` saves them as a superflat w
 - **SQ-ATM-28** End gravity (see 1.1): gravity attribute 0.04 in the End and 0.08 with diving boots; fall damage counts half the height. PASS 2026-12-17 (r1217br).
 - **SQ-ATM-10 to -14, -20 to -30, -40 to -42, -50 to -52, CQ-ATM-01 to -07** scratch rows of plan groups 3 to 10
   (`tools/scratch_query/batches/r1216g`).
-- In test, r1218a (`tools/scratch_query/batches/r1218a`, plan 2 of 2026-12-17): **SQ-ATM-51** room values (rewritten) and
+- Run r1218a, [run doc](testing/scratch_run_2026-12-17.md) 8 and 9 (`tools/scratch_query/batches/r1218a`, plan 2 of 2026-12-17): **SQ-ATM-51** room values (rewritten) and
   **SQ-ATM-60, -61** Hearth, Boiler and Icebox volumes and the cost of big fills (`temperature #136`); **SQ-ATM-62, -63**
   carry-over of old potions and effects, the body limits (`#130`); **SQ-ATM-64** wall Thermometer (`#150`); **SQ-ATM-65,
   -66** blizzards in frozen biomes, rain storm is none (`#153`); **CQ-ATM-08** Thermometer item, **CQ-ATM-09** wall block,
-  **CQ-ATM-10** gauge number and both icons (`#160`, `#150`). Reruns unchanged: SQ-ATM-50, -52, SQ-SRM-13. No result yet.
+  **CQ-ATM-10** gauge number and both icons (`#160`, `#150`). Reruns unchanged: SQ-ATM-50, -52, SQ-SRM-13. Server rows PASS 2026-12-17; the client rows CQ-ATM-08, -09, -10 are owner looks; CQ-CSW-250 is running again.
 - [ ] **ATM-04 Wall Thermometer:** right-click the side of a stone block with a Thermometer -> it hangs flat, upside down
   like the item; top face -> nothing; look at it -> the surroundings' level and number; break it -> the Thermometer drops.
-  In test, r1218a (SQ-ATM-64, CQ-ATM-09). (`temperature #150`)
+  SQ-ATM-64 PASS 2026-12-17; the look CQ-ATM-09 is the owner's (r1218a). (`temperature #150`)
 - [ ] **ATM-05 Both icons:** `bothIcons = true` in `creativeatmosphere-client.toml`, comfortable weather -> two icons
-  (body under the surroundings); off -> none; off with F3 open -> both. In test, r1218a (CQ-ATM-10). (`temperature #160`)
+  (body under the surroundings); off -> none; off with F3 open -> both. Owner look CQ-ATM-10 (r1218a: off, no icons; on, both icons, body below). (`temperature #160`)
 - The parts keep their own lists: `CAL-`, `CSW-`, `BR-`, `SRM-`, `MELT-`, `IPH-`.
 
 ## 5. History
 
-- 2026-12-17: plan 2 built, in test (r1218a): blizzards everywhere it snows (`temperature #153`), rooms to 12000 blocks
+- 2026-12-17: plan 2 built, tested 2026-12-17 (r1218a, owner looks open): blizzards everywhere it snows (`temperature #153`), rooms to 12000 blocks
   (`#136`), wall Thermometer, upside-down item and `bothIcons` (`#150`, `#160`), Frost Immunity, body limits, Spicy as a
   steady burn, burning hearts, Heat Immunity removed (`#130`); sections 3 to 3.2.
 - 2026-12-17: End gravity of 50 percent as one system (`[gravity]`, 1.1); `endSafeBlocks` and `endFactor` removed (`misc-gameplay #14`).

@@ -423,8 +423,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-13 Frost Immunity:** brew Mundane Potion + mint leaves, then + redstone -> Potion of Frost Immunity 3:00
   and 6:00 (Cold Sweat's Ice Resistance icon); awkward + soul sprout no longer brews anything; splash, lingering, tipped
   arrow and potion bucket forms exist; old Ice Resistance bottles, effects and the enchanted golden apple give Frost
-  Immunity; powder snow does not freeze the drinker. Without Neapolitan: Fire Resistance + fermented spider eye. In test,
-  r1218a (CSW-13, SQ-ATM-62, CQ-CSW-13). (`temperature #130`, CA-14, CA-32)
+  Immunity; powder snow does not freeze the drinker. Without Neapolitan: Fire Resistance + fermented spider eye. Client look
+  CQ-CSW-13 (r1218a, mint and Mundane Potion brew it, no soul sprout tab; owner looks, [run doc](testing/scratch_run_2026-12-17.md) 9); server rows CSW-13 and SQ-ATM-62 not recorded in the run doc. (`temperature #130`, CA-14, CA-32)
 - [ ] **CSW-14 Waterskin:** fill, heat on a campfire and in a Boiler, cool in an Icebox, drink in the cold and the heat
   -> body temperature moves the matching way; empty waterskin returned.
 - [ ] **CSW-15 No chameleon:** `/summon cold_sweat:chameleon` and a jungle search -> no chameleon joins the level;
@@ -723,11 +723,11 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-79 Level effect display:** at Cold, open the inventory -> no Cold entry in the vanilla effect list and no
   top-right effect icon, only the pack's temperature widget; hovering it adds "Affected by: armor, insulation,
   wetness, sticky, heat or cold nearby, acclimation" with those that apply. (`temperature #53`, CS-137)
-- [ ] **CSW-80 Spicy:** eat a spicy food -> Spicy (30 s) only, no Heat Immunity; half a heart every 3 s (5 hearts over
+- [x] **CSW-80 Spicy:** eat a spicy food -> Spicy (30 s) only, no Heat Immunity; half a heart every 3 s (5 hearts over
   the 30 s) through armor and a raised shield, the first after 3 s; fire, lava and heat do no damage meanwhile and
   nothing is doubled; the body warms to mid hot by its end and is never lowered; hovering the food reads "[Spicy 30 s:
-  costs 5 hearts, warms to hot; fire does not hurt]"; dying of it reads "burned up from the inside". In test, r1218a
-  (CSW-80, CQ-CSW-80). (`temperature #130`, CA-15, CA-16, CS-118)
+  costs 5 hearts, warms to hot; fire does not hurt]"; dying of it reads "burned up from the inside". PASS 2026-12-17 (r1218b, CSW-80; the
+  fix: Blazing Chili and its can no longer give their own Fire Resistance); the client tooltip look CQ-CSW-80 is the owner's. (`temperature #130`, CA-15, CA-16, CS-118)
 - [ ] **CSW-81 Snow line region and season blend:** in a plains, `/elementstemp` in Mid Spring at y50 and y64 -> the same
   height value (the region y48 to y64 reads its average), the height table again above y64; in Mid Winter at noon the
   value is 24.9 (cold, just under cold's edge) and it snows from y48 up (CSW-237); over the 3 days around a sub-season
@@ -855,21 +855,21 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   cave reads the depth value, in a fungal cave 50 (comfortable, CS-214). `config/creativeatmosphere-common.toml`
   `[temperature.underground] caves` lists every cave biome (18, `terralith:cave/fungal_caves=50.0`; headless CSW-H58,
   CSW-H59). (`temperature #117`)
-- [ ] **CSW-241 Blizzards in every biome and season (server, plan 11.19, CA-28):** `/weather thunder` where it snows: a
+- [x] **CSW-241 Blizzards in every biome and season (server, plan 11.19, CA-28):** `/weather thunder` where it snows: a
   plains at y70 in Mid Winter and a snowy tundra or ice spikes (frozen) in Mid Winter and in Early Spring -> snow piles
   past the natural height toward the storm peak and Snow! Real Magic's falling snow drops; a warm biome in Mid Summer
   (rain) -> a plain rain storm, no blizzard; `/elementstemp` reads the blizzard line wherever it snows with thunder.
-  Thunder in winter still happens (CS-127). Headless CSW-H59; in test, r1218a (SQ-ATM-65, SQ-ATM-66). (`temperature
+  Thunder in winter still happens (CS-127). Headless CSW-H59; PASS 2026-12-17 (r1218a, SQ-ATM-65, SQ-ATM-66; CQ-CSW-250 still running). (`temperature
   #117`, `#153`)
-- [ ] **CSW-245 Frost Immunity and Fire Resistance hold the body (server, CA-7, CA-17):** in a cold climate a player with
+- [x] **CSW-245 Frost Immunity and Fire Resistance hold the body (server, CA-7, CA-17):** in a cold climate a player with
   Frost Immunity stays at mid chilly (32.5) or warmer and one without falls below; one past the limit rises 1 level per
   2 s; in a hot climate Fire Resistance (shown as Fire Immunity) holds the body at mid warm (67.5) or cooler; during Spicy
-  the Fire Resistance limit does not apply. Headless CSW-H63 (Frost Immunity and Fire Resistance limits); in test, r1218a
-  (SQ-ATM-63). (`temperature #130`)
+  the Fire Resistance limit does not apply. Headless CSW-H63 (Frost Immunity and Fire Resistance limits); PASS 2026-12-17 (r1218b,
+  SQ-ATM-63). (`temperature #130`)
 - [ ] **CSW-246 Burning hearts (client, CA-16, CA-32):** survival, normal difficulty and hardcore: the hearts are drawn
   burning (the frozen heart recolored with the lava palette) during Spicy, at the burning level and while on fire without
-  Fire Resistance; poison and wither hearts stay; none with Fire Resistance on fire. In test, r1218a (CQ-CSW-80).
-  (`temperature #130`)
+  Fire Resistance; poison and wither hearts stay; none with Fire Resistance on fire. Owner look, r1218a CQ-CSW-80: orange hearts during Spicy
+  and on fire, red after ([spicy](../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-80_hearts_spicy.png), [fire](../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-80_hearts_fire.png), [plain](../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-80_hearts_plain.png)). (`temperature #130`)
 - [ ] **CSW-242 Rocky mountains snow (server and client, plan 11.19):** a new world (biome modifiers apply on world
   load), `/locate biome terralith:rocky_mountains`, `/weather rain` -> snow is drawn there and snow layers settle in
   every season; `latest.log` has no biome modifier error naming `creativeworldgen:precipitation`. (`temperature #117`)
