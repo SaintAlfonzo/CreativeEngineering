@@ -44,6 +44,8 @@ public final class Create6Looks {
 	private static final String CREATE = "assets/create/";
 	private static final String PALETTES = CREATE + "textures/block/palettes/";
 	private static final List<String> WINDOW_PARTS = List.of("", "_connected", "_end", "_pane_top");
+	/** The item hatch's models (#223); they go over our plain ones (D22) and ask for Create's sprites. */
+	private static final List<String> HATCH_MODELS = List.of("block/item_hatch/block_closed.json", "block/item_hatch/block_open.json");
 	/** How long the first resource load waits for the download; it goes on in the background for the next start. */
 	private static final long WAIT_MINUTES = 5;
 
@@ -103,6 +105,7 @@ public final class Create6Looks {
 			Map<String, String> wanted = new LinkedHashMap<>();
 			for (String name : exposed()) wanted.put(name, name);
 			for (String part : WINDOW_PARTS) wanted.put(PALETTES + "industrial_iron_window" + part + ".png", windowSprite(part));
+			for (String door : HATCH_MODELS) wanted.put(CREATE + "models/" + door, "assets/" + CreativeEngineering.MODID + "/models/" + door);
 			Map<String, byte[]> donor = DonorJars.read(DonorJars.path(UpstreamJars.FOLDER, UpstreamJars.CREATE_6), wanted.keySet().toArray(new String[0]));
 			wanted.forEach((from, to) -> {
 				byte[] bytes = donor.get(from);
@@ -173,6 +176,8 @@ public final class Create6Looks {
 		// #241 linked controller
 		models(out, "item/linked_controller/", "item", "powered", "button");
 		textures(out, "item/", "linked_controller", "linked_controller_powered");
+		// #223 item hatch: new sprites, Create 0.5.1 has none of these names
+		textures(out, "block/", "hatch", "hatch_closed", "hatch_open");
 		return out;
 	}
 

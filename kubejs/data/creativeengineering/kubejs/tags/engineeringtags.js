@@ -47,6 +47,8 @@ ServerEvents.tags('block', e => {
 	// Creative Oxidation's copper cauldron, as vanilla's
 	t.add(e, 'minecraft:cauldrons', i.copper_cauldron)
 	t.mineable(e, 'pickaxe', null, i.copper_cauldron)
+
+	t.mineable(e, 'pickaxe', null, i.item_hatch)
 })
 
 console.log('engineering tags finished')

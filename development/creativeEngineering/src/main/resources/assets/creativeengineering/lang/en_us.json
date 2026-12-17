@@ -74,5 +74,11 @@
   "creativeengineering.wrench_menu.value.ceiling": "Ceiling",
   "creativeengineering.wrench_menu.value.true": "Yes",
   "creativeengineering.wrench_menu.value.false": "No",
+  "block.creativeengineering.item_hatch": "Item Hatch",
+  "block.creativeengineering.item_hatch.tooltip.summary": "A door on the side of a _container_ that takes items without opening it.",
+  "block.creativeengineering.item_hatch.tooltip.condition1": "When R-Clicked",
+  "block.creativeengineering.item_hatch.tooltip.behaviour1": "Puts the _held stack_ into the container. _Sneaking_ puts in _everything_ outside the hotbar. Its _filter slot_ limits both.",
+  "creativeengineering.item_hatch.held": "Held items put in",
+  "creativeengineering.item_hatch.inventory": "Inventory items put in",
   "creativeengineering.computer.signal_mode": "A computer sets the mode of this signal"
 }

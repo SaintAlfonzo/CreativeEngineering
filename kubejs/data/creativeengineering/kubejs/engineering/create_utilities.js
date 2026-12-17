@@ -61,5 +61,10 @@ R.replaceInput(
 	i.any_rope, e
 )
 
+// ############################## Item hatch ##############################
+
+//Create 6's item hatch (#223), priced like there
+R.shapeless(Item.of(i.item_hatch, 1), [i.andesite_alloy, i.iron_trapdoor], e)
+
 console.log('The create utilites event has finished!')
 })

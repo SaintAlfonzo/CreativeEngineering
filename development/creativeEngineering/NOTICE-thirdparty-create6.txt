@@ -9,6 +9,8 @@ Wrench menu (create6/WrenchMenu*, Create6Net): Create 6.0.10, content/contraptio
 RadialWrenchMenuSubmitPacket.
 Cardboard stealth (create6/CardboardStealth*): Create 6.0.10, content/equipment/armor/CardboardArmorHandler, CardboardArmorHandlerClient
 and CardboardArmorStealthOverlay.
+Item hatch (create6/ItemHatch*): Create 6.0.10, content/logistics/itemHatch/ItemHatchBlock, ItemHatchBlockEntity, ItemHatchHandler and
+HatchFilterSlot.
 ComputerCraft peripherals (create6/cc, mixin/cc): Create 6.0.10, compat/computercraft (CreativeMotorPeripheral, NixieTubePeripheral,
 SignalPeripheral, StickerPeripheral, TrackObserverPeripheral, SyncedPeripheral and the events), content/redstone/nixieTube
 (NixieTubeBlockEntity.ComputerSignal, NixieTubeRenderer) and the computer hooks of the blocks.

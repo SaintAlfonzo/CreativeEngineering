@@ -9,6 +9,7 @@ public final class Create6Config {
 	static final ForgeConfigSpec.BooleanValue ITEM_COPYING;
 	static final ForgeConfigSpec.BooleanValue WRENCH_MENU;
 	static final ForgeConfigSpec.BooleanValue CARDBOARD_STEALTH;
+	static final ForgeConfigSpec.BooleanValue ITEM_HATCH;
 	public static final ForgeConfigSpec.BooleanValue COMPUTER_PARTS;
 
 	static {
@@ -21,6 +22,9 @@ public final class Create6Config {
 				.define("wrenchMenu", true);
 		CARDBOARD_STEALTH = b.comment("Sneaking in a full set of Dustrial Decor's cardboard armor hides the player from mobs and looks like a box.")
 				.define("cardboardStealth", true);
+		ITEM_HATCH = b.comment("A right-click on an item hatch puts the held stack into the container behind it, a sneak right-click everything",
+						"but the hotbar. Off, the hatch is only a decoration.")
+				.define("itemHatch", true);
 		COMPUTER_PARTS = b.comment("With CC: Tweaked, the creative motor, nixie tube, train signal, sticker and track observer are peripherals,",
 						"and the signal, the observer and the two gauges send events.")
 				.define("computerParts", true);
