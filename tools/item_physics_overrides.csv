@@ -607,3 +607,25 @@ creativecompat:large_pet_bed_red,fiber,wool and wood like the small pet beds; ne
 creativecompat:large_pet_bed_white,fiber,wool and wood like the small pet beds; newer than the dump
 creativecompat:large_pet_bed_yellow,fiber,wool and wood like the small pet beds; newer than the dump
 creativecompat:hay_bed,packed,hay like the hay block; newer than the dump
+creativeoxidation:copper_cauldron,metal,like the iron cauldron; newer than the dump
+creativeoxidation:copper_coating,container,a spray in a glass bottle; newer than the dump
+creativeoxidation:oxidizer,container,a spray in a glass bottle; newer than the dump
+creativeengineering:industrial_iron_window,glass,like Create's ornate iron window; newer than the dump
+creativeengineering:industrial_iron_window_pane,glass,like Create's ornate iron window pane; newer than the dump
+creativeengineering:item_hatch,metal,like the item vault; newer than the dump
+buzzier_bees:buttercup,foliage,a flower like the dandelion
+creativeengineering:rose_gold_sheet_metal,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:rose_gold_sheet_slab,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:rose_gold_sheet_slab_vert,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:rose_gold_sheet_stairs,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:rose_gold_bars,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:rose_gold_mesh_fence,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:rose_gold_hull,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:rose_gold_catwalk,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:rose_gold_catwalk_stairs,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:rose_gold_ladder,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:rose_gold_support,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:yellow_rose_gold_lamp,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:red_rose_gold_lamp,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:green_rose_gold_lamp,metal,like Create Deco's gold one; newer than the dump
+creativeengineering:blue_rose_gold_lamp,metal,like Create Deco's gold one; newer than the dump
