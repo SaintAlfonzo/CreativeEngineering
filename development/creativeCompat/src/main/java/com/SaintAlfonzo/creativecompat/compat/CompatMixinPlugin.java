@@ -63,6 +63,9 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("VillagerSleepCacheMixin", List.of("roomfortwo")),
 			Map.entry("QuarkSortingHandlerMixin", QUARK),
 			Map.entry("QuarkCutVineSupportMixin", QUARK),
+			// sharing in chat is ours (share/ShareChat): Quark's key and its unchecked packet do nothing
+			Map.entry("QuarkItemSharingMixin", QUARK),
+			Map.entry("QuarkShareMessageMixin", QUARK),
 			Map.entry("MonsterBoxBlockEntityMixin", QUARK),
 			// old placed paintings move to the creativecompat painting ids (namespace_move.md D-PAINT)
 			Map.entry("ImmersivePaintingMotiveAliasMixin", List.of("immersive_paintings")),

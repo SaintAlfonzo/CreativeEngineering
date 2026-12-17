@@ -90,6 +90,7 @@
   "tooltip.creativecompat.corpse.cosmetic": "Cosmetic armor",
   "tooltip.creativecompat.pottable": "Pottable",
   "key.creativecompat.team_manager": "Open Team Manager",
+  "key.creativecompat.share": "Share Item or Mob in Chat",
   "creativecompat.attribute.desc.minecraft.generic.max_health": "Your health when full. 2 points are 1 heart.",
   "creativecompat.attribute.desc.minecraft.generic.armor": "Lowers damage from most hits. Big hits get through more of it.",
   "creativecompat.attribute.desc.minecraft.generic.armor_toughness": "Keeps armor working against big hits.",

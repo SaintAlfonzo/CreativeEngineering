@@ -80,6 +80,7 @@ TEST_EST = {
 	'test_nch_blueprint': 2,
 	'test_palette_swap': 1,
 	'test_passthrough': 8,
+	'test_pets': 3,
 	'test_perf_gen': 5,
 	'test_perf_hooks': 15,
 	'test_perf_report': 3,

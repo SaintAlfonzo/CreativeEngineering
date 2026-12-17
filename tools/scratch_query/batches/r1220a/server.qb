@@ -13,7 +13,7 @@
 @@reviewed 2026-12-17
 @@jars creativecompat creativecommon creativedevtools
 @@sources feature_writeup/briefs/pets_2026-12-17.md feature_writeup/pets.md feature_writeup/cozy_cats.md
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats kubejs/data/creativedelight/kubejs/cozys-improved-cats
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/share development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats kubejs/data/creativedelight/kubejs/cozys-improved-cats
 @@prep difficulty=easy spawn-animals=true spawn-monsters=false
 
 ## SQ-PET-60 | Sharing a slot: the server's own stack goes to chat once, bad slots and quick repeats are refused

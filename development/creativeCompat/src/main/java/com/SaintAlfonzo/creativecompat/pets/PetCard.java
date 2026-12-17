@@ -5,6 +5,7 @@ import com.SaintAlfonzo.creativecompat.CreativeCompat;
 import com.SaintAlfonzo.creativecompat.client.PetCardView;
 import com.SaintAlfonzo.creativecompat.pets.PetRecords.Entry;
 import com.SaintAlfonzo.creativecompat.pets.PetRecords.State;
+import com.SaintAlfonzo.creativecompat.share.ShareChat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -35,8 +36,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Hovering a pet's name in chat shows the pet and its stats (plan_pet_overhaul.md PET-12). The client asks for the
- * hovered entity's card; the server answers for pets only, loaded ones and those in {@link PetRecords}, with what a
+ * hovered entity's card; the server answers for pets, loaded ones and those in {@link PetRecords}, with what a
  * player standing next to the pet could see: its synced data and the lines below. Never a position or an inventory.
+ * For a wild mob shared in chat not long ago ({@link ShareChat}) the card is its type and health only, without a picture.
  * Only loaded with Domestication Innovation.
  */
 public final class PetCard {
@@ -78,7 +80,7 @@ public final class PetCard {
 		}
 	}
 
-	/** @param data {@code SynchedEntityData.getAll}, null when there is none */
+	/** @param data {@code SynchedEntityData.getAll}, null for a card without a picture */
 	public record Card(UUID pet, ResourceLocation type, List<SynchedEntityData.DataItem<?>> data, List<Component> lines) {
 
 		void encode(FriendlyByteBuf buf) {
@@ -114,17 +116,26 @@ public final class PetCard {
 		return ++asked[1] <= ASKS;
 	}
 
-	/** Null when the entity is unknown or no pet. */
+	/** Null when the entity is unknown, or neither a pet nor a mob shared in chat lately. */
 	static Card card(ServerLevel level, UUID id) {
 		MinecraftServer server = level.getServer();
 		for (ServerLevel each : server.getAllLevels()) {
 			Entity entity = each.getEntity(id);
-			if (entity instanceof LivingEntity pet && pet.isAlive() && Pets.isPet(pet)) return card(server, id, pet, null);
+			if (!(entity instanceof LivingEntity living) || !living.isAlive()) continue;
+			if (Pets.isPet(living)) return card(server, id, living, null);
+			if (ShareChat.recentlyShared(id)) return wild(living);
 		}
 		Entry entry = PetRecords.get(server).find(id);
 		if (entry == null) return null;
 		LivingEntity pet = PetRevival.build(level, entry);
 		return pet == null ? null : card(server, id, pet, entry);
+	}
+
+	private static Card wild(LivingEntity mob) {
+		List<Component> lines = new ArrayList<>();
+		if (mob.hasCustomName()) lines.add(mob.getType().getDescription().copy());
+		lines.add(line("health", number(mob.getHealth()), number(mob.getMaxHealth())));
+		return new Card(mob.getUUID(), ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()), null, lines);
 	}
 
 	private static Card card(MinecraftServer server, UUID id, LivingEntity pet, Entry entry) {

@@ -79,10 +79,10 @@ public final class PetCardView {
 		shown.pet = null;
 		Minecraft mc = Minecraft.getInstance();
 		var type = ForgeRegistries.ENTITY_TYPES.getValue(card.type());
-		if (mc.level == null || type == null) return;
+		if (mc.level == null || type == null || card.data() == null) return;
 		try {
 			if (type.create(mc.level) instanceof LivingEntity pet) {
-				if (card.data() != null) pet.getEntityData().assignValues(card.data());
+				pet.getEntityData().assignValues(card.data());
 				// the name stands above it already
 				pet.setCustomName(null);
 				pet.setCustomNameVisible(false);

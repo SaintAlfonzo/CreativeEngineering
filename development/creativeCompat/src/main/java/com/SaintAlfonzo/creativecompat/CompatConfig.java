@@ -20,6 +20,7 @@ public final class CompatConfig {
 	public static final MonsterBox MONSTER_BOX;
 	public static final TrashSlot TRASH_SLOT;
 	public static final Cats CATS;
+	public static final Share SHARE;
 	public static final Golems GOLEMS;
 	public static final Chickens CHICKENS;
 	public static final Crows CROWS;
@@ -46,6 +47,8 @@ public final class CompatConfig {
 		MONSTER_BOX = new MonsterBox(builder);
 		TRASH_SLOT = new TrashSlot(builder);
 		CATS = new Cats(builder);
+		// plan_pet_overhaul.md PET-59
+		SHARE = new Share(builder);
 		// golem farm cooldown (plan_small_fixes_1116.md R2)
 		GOLEMS = new Golems(builder);
 		// plan_scratchpad_1214.md R56, R34
@@ -332,6 +335,21 @@ public final class CompatConfig {
 					.defineInRange("buffLevel", 3, 1, 10);
 
 			b.pop(); // cats
+		}
+	}
+
+	/** Sharing an item or a mob in chat ({@code share.ShareChat}). Read live. */
+	public static final class Share {
+		public final ForgeConfigSpec.IntValue cooldownSeconds;
+		public final ForgeConfigSpec.IntValue mobRange;
+
+		private Share(ForgeConfigSpec.Builder b) {
+			b.comment("The key that shares the item under the mouse, or the mob looked at, in chat (Shift + T by default).").push("share");
+			cooldownSeconds = b.comment("Seconds between two shares of one player, items and mobs together (server side).")
+					.defineInRange("cooldownSeconds", 5, 0, 3600);
+			mobRange = b.comment("Blocks up to which a mob in view can be shared (both sides: the client picks, the server checks).")
+					.defineInRange("mobRange", 16, 1, 64);
+			b.pop(); // share
 		}
 	}
 

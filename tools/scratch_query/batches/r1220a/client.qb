@@ -14,7 +14,7 @@
 @@reviewed 2026-12-17
 @@jars creativecompat creativecommon creativedevtools
 @@sources feature_writeup/briefs/pets_2026-12-17.md feature_writeup/pets.md feature_writeup/cozy_cats.md
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats kubejs/assets/creativecompat/kubejs
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/share development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats kubejs/assets/creativecompat/kubejs
 
 ## CQ-PET-10 | Shift + T on a slot shares the item once, with its icon and tooltip in chat
 @group client

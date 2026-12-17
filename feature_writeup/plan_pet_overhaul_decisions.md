@@ -32,5 +32,6 @@ answer comes first, and all are (agent default, 2026-12-17). None is hard to und
 | D20 | `mod-integration #133` | Range and cooldown of sharing | Mobs up to 16 blocks and in view; one share per 5 seconds, items and mobs together (agent default, 2026-12-17) |
 | D21 | `mod-integration #133` | Sneaking + T in the world opens chat today | With a mob in view it shares the mob, otherwise it opens chat as before (agent default, 2026-12-17) |
 | D22 | `mod-integration #133` | Can items in JEI's list and other players be shared? | No: only items in slots, and mobs (agent default, 2026-12-17) |
+| D23 | `mod-integration #133` | Can items of the creative tabs be shared? The server does not know the tabs, so the client has to send the stack | Yes, from players in Creative only, who can make any item anyway; everyone else can share slots only (agent default, 2026-12-17) |
 
 Answer:

@@ -188,6 +188,9 @@ public class CreativeCompat {
 		if (ModList.get().isLoaded("quark")) {
 			MinecraftForge.EVENT_BUS.register(MonsterBoxVault.class);
 		}
+		// the item under the mouse or the mob looked at, shared in chat (plan_pet_overhaul.md PET-59)
+		com.SaintAlfonzo.creativecompat.share.ShareChat.register();
+		if (FMLEnvironment.dist == Dist.CLIENT) com.SaintAlfonzo.creativecompat.client.ShareKeys.register(modEventBus);
 		// tamed cats nap about half their idle time ([cats] sleepShare)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onJoin);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onSound);
