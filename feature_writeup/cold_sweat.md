@@ -859,7 +859,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   plains at y70 in Mid Winter and a snowy tundra or ice spikes (frozen) in Mid Winter and in Early Spring -> snow piles
   past the natural height toward the storm peak and Snow! Real Magic's falling snow drops; a warm biome in Mid Summer
   (rain) -> a plain rain storm, no blizzard; `/elementstemp` reads the blizzard line wherever it snows with thunder.
-  Thunder in winter still happens (CS-127). Headless CSW-H59; PASS 2026-12-17 (r1218a, SQ-ATM-65, SQ-ATM-66; CQ-CSW-250 still running). (`temperature
+  Thunder in winter still happens (CS-127). Headless CSW-H59; PASS 2026-12-17 (r1218a, SQ-ATM-65, SQ-ATM-66; CQ-CSW-250 owner look). (`temperature
   #117`, `#153`)
 - [x] **CSW-245 Frost Immunity and Fire Resistance hold the body (server, CA-7, CA-17):** in a cold climate a player with
   Frost Immunity stays at mid chilly (32.5) or warmer and one without falls below; one past the limit rises 1 level per

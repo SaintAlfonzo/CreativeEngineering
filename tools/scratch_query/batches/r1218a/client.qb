@@ -221,7 +221,7 @@ look hearts_spicy and hearts_fire: lava-colored hearts; hearts_plain: red ones; 
 @fails Precipitation.blizzard, temperature/client/BlizzardSnow, PrettyRainBlizzardMixin, PrettyRainSnowSpeedMixin
 @absent snowrealmagic:blizzardFrequency snowrealmagic:snow (gamerule and entity ids)
 @from batches/r1216m/looks_client.qb
-# needs a world with seed 8675309 (client world bbugs, normal terrain): seed 1 has no snowy plains in reach
+# needs real terrain: serve with --world NEW --world-src <server world with normal terrain> (a plain --world NAME is wiped and made flat)
 do {"macro": "clean_shot"}
 > season set MID_WINTER
 > time set noon
