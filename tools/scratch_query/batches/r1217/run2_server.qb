@@ -1,0 +1,480 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1217 (2026-12-17): run 2 of feature_writeup/plan_bug_session_1216.md, the server rows of step 5 (ruled
+# changes R14 to R17 and R20 of plan_scratch_fixes_1213.md, CA-31). Needs the step 5 jars (creativeworldgen,
+# creativedelight, creativeatmosphere) and the step 5 kubejs edits. Section 1 needs a NEW world (new worldgen).
+
+@@section 1
+@@title Fresh normal world: sugar cane, cave mushrooms, lush cave carrots, waystone spacing (step 5), plan_bug_session_1216.md
+@@family server/worldgen/features
+@@feature creative_worldgen
+@@phase worldgen
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeworldgen creativedelight creativecommon creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md feature_writeup/plan_scratch_fixes_1213.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WaystoneSpacing.java development/creativeWorldgen/src/main/resources/packs/farmersdelight development/creativeWorldgen/src/main/resources/packs/fungidelight development/creativeWorldgen/src/main/resources/packs/miners_delight kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen/mushroom_spawns.json
+@@prep difficulty=normal spawn-animals=false spawn-npcs=false spawn-monsters=false
+
+## CR-119 | wild sugar cane: common along rivers, beaches, swamps and jungle water; none along a frozen river or a snowy beach
+@group B, fresh world
+@commands `cdevtest tag biome` the sugar cane rule tag (captured); locate frozen_river, snowy_beach, river, beach, swamp, jungle; forceload 128 x 128 around each; `cdevtest count` minecraft:sugar_cane in four 64 x 64 x 22 boxes; `save-all flush`; `shell` region_blocks.py reads the biome cell of every sugar cane block in the world's region files
+@pass the tag holds river, beach, swamp and jungle, not frozen_river or snowy_beach; every sugar cane block stands in a biome cell of the tag or within 7 blocks (same y) of one, the patch spread; the river and beach squares hold cane (at least 5 blocks each), the swamp square at least 1; the jungle square is information (needs water at its surface)
+@fails wild_crops.json sugar cane `where` (`river !cold`, `beach !cold`, `swamp !cold`, `warm wet`); placed feature creativedelight:wild/sugar_cane still has its 1 in 6 roll, or the configured feature creativedelight:wild/sugar_cane is missing (load error in the log): wild-crops #19, ruling R14
+@feature crops
+@from batches/r1211/crops.qb
+# 2026-12-17: R14 makes cane certain on rivers and beaches, so D3 (0 cane passes) no longer holds
+@reviewed 2026-12-17
+pace 0.5
+reject \[cdevtest\] .*done=0
+reject Enum constant must be one of
+> cdevtest tag biome creativedelight:wild_crops/sugar_cane
+waitlog verb=tag kind=biome tag=creativedelight:wild_crops/sugar_cane 30
+capture ST tag=creativedelight:wild_crops/sugar_cane n=\d+ ids=(\S+)
+shell python3 -I -c "import sys; t=set(sys.argv[1].split(',')); y={'minecraft:river','minecraft:beach','minecraft:swamp','minecraft:jungle'}; n={'minecraft:frozen_river','minecraft:snowy_beach'}; print(len(t),'biomes; missing',y-t,'wrong',n&t); sys.exit(1 if (y-t) or (n&t) else 0)" "{ST}"
+> locate biome minecraft:frozen_river
+waitlog (?i)(nearest minecraft:frozen_river is at|could not find minecraft:frozen_river) 400
+capture FR nearest minecraft:frozen_river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {FR1-64} {FR3-64} {FR1+63} {FR3+63}
+sleep 40
+> say CR119 BEGIN frozen_river
+> cdevtest count {FR1-64} 58 {FR3-64} {FR1-1} 79 {FR3-1} minecraft:sugar_cane
+> cdevtest count {FR1+0} 58 {FR3-64} {FR1+63} 79 {FR3-1} minecraft:sugar_cane
+> cdevtest count {FR1-64} 58 {FR3+0} {FR1-1} 79 {FR3+63} minecraft:sugar_cane
+> cdevtest count {FR1+0} 58 {FR3+0} {FR1+63} 79 {FR3+63} minecraft:sugar_cane
+> say CR119 END frozen_river
+> forceload remove {FR1-64} {FR3-64} {FR1+63} {FR3+63}
+> locate biome minecraft:snowy_beach
+waitlog (?i)(nearest minecraft:snowy_beach is at|could not find minecraft:snowy_beach) 400
+capture SB nearest minecraft:snowy_beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SB1-64} {SB3-64} {SB1+63} {SB3+63}
+sleep 40
+> say CR119 BEGIN snowy_beach
+> cdevtest count {SB1-64} 58 {SB3-64} {SB1-1} 79 {SB3-1} minecraft:sugar_cane
+> cdevtest count {SB1+0} 58 {SB3-64} {SB1+63} 79 {SB3-1} minecraft:sugar_cane
+> cdevtest count {SB1-64} 58 {SB3+0} {SB1-1} 79 {SB3+63} minecraft:sugar_cane
+> cdevtest count {SB1+0} 58 {SB3+0} {SB1+63} 79 {SB3+63} minecraft:sugar_cane
+> say CR119 END snowy_beach
+> forceload remove {SB1-64} {SB3-64} {SB1+63} {SB3+63}
+> locate biome minecraft:river
+waitlog (?i)(nearest minecraft:river is at|could not find minecraft:river) 400
+capture RV nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {RV1-64} {RV3-64} {RV1+63} {RV3+63}
+sleep 40
+> say CR119 BEGIN river
+> cdevtest count {RV1-64} 58 {RV3-64} {RV1-1} 79 {RV3-1} minecraft:sugar_cane
+> cdevtest count {RV1+0} 58 {RV3-64} {RV1+63} 79 {RV3-1} minecraft:sugar_cane
+> cdevtest count {RV1-64} 58 {RV3+0} {RV1-1} 79 {RV3+63} minecraft:sugar_cane
+> cdevtest count {RV1+0} 58 {RV3+0} {RV1+63} 79 {RV3+63} minecraft:sugar_cane
+> say CR119 END river
+> forceload remove {RV1-64} {RV3-64} {RV1+63} {RV3+63}
+> locate biome minecraft:beach
+waitlog (?i)(nearest minecraft:beach is at|could not find minecraft:beach) 400
+capture BE nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {BE1-64} {BE3-64} {BE1+63} {BE3+63}
+sleep 40
+> say CR119 BEGIN beach
+> cdevtest count {BE1-64} 58 {BE3-64} {BE1-1} 79 {BE3-1} minecraft:sugar_cane
+> cdevtest count {BE1+0} 58 {BE3-64} {BE1+63} 79 {BE3-1} minecraft:sugar_cane
+> cdevtest count {BE1-64} 58 {BE3+0} {BE1-1} 79 {BE3+63} minecraft:sugar_cane
+> cdevtest count {BE1+0} 58 {BE3+0} {BE1+63} 79 {BE3+63} minecraft:sugar_cane
+> say CR119 END beach
+> forceload remove {BE1-64} {BE3-64} {BE1+63} {BE3+63}
+> locate biome minecraft:swamp
+waitlog (?i)(nearest minecraft:swamp is at|could not find minecraft:swamp) 400
+capture SW nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SW1-64} {SW3-64} {SW1+63} {SW3+63}
+sleep 40
+> say CR119 BEGIN swamp
+> cdevtest count {SW1-64} 58 {SW3-64} {SW1-1} 79 {SW3-1} minecraft:sugar_cane
+> cdevtest count {SW1+0} 58 {SW3-64} {SW1+63} 79 {SW3-1} minecraft:sugar_cane
+> cdevtest count {SW1-64} 58 {SW3+0} {SW1-1} 79 {SW3+63} minecraft:sugar_cane
+> cdevtest count {SW1+0} 58 {SW3+0} {SW1+63} 79 {SW3+63} minecraft:sugar_cane
+> say CR119 END swamp
+> forceload remove {SW1-64} {SW3-64} {SW1+63} {SW3+63}
+> locate biome minecraft:jungle
+waitlog (?i)(nearest minecraft:jungle is at|could not find minecraft:jungle) 400
+capture JU nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {JU1-64} {JU3-64} {JU1+63} {JU3+63}
+sleep 40
+> say CR119 BEGIN jungle
+> cdevtest count {JU1-64} 58 {JU3-64} {JU1-1} 79 {JU3-1} minecraft:sugar_cane
+> cdevtest count {JU1+0} 58 {JU3-64} {JU1+63} 79 {JU3-1} minecraft:sugar_cane
+> cdevtest count {JU1-64} 58 {JU3+0} {JU1-1} 79 {JU3+63} minecraft:sugar_cane
+> cdevtest count {JU1+0} 58 {JU3+0} {JU1+63} 79 {JU3+63} minecraft:sugar_cane
+> say CR119 END jungle
+> forceload remove {JU1-64} {JU3-64} {JU1+63} {JU3+63}
+count verb=count block=minecraft:sugar_cane n=\d+ == 24
+shell python3 -I -c "import re; t=open('logs/latest.log',errors='replace').read(); n={b: [int(v) for v in re.findall(r'verb=count block=minecraft:sugar_cane n=(\d+)', t[t.rindex('CR119 BEGIN '+b):t.rindex('CR119 END '+b)])] for b in ('frozen_river','snowy_beach','river','beach','swamp','jungle')}; print('CR-119 boxes', n); ok=sum(n['river'])>=5 and sum(n['beach'])>=5 and sum(n['swamp'])>=1; print('CR-119 cane on river, beach and swamp:', 'ok' if ok else 'BAD'); raise SystemExit(0 if ok else 1)"
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ "minecraft:sugar_cane$" --json cr119_cane.json
+# a cane patch spreads up to 7 blocks from its origin, so cane within 7 blocks of a rule-tag cell counts
+shell python3 -I -c "exec('import os,sys,glob\nsys.path.insert(0,os.environ[\"INST\"]+\"/tools/scratch_query\")\nimport region_blocks as R\nlv=[l.split(\"=\",1)[1].strip() for l in open(\"server.properties\") if l.startswith(\"level-name=\")][0]\nok=set(\"{ST}\".split(\",\"))\nB=dict(); C=[]\nfor f in glob.glob(lv+\"/region/*.mca\"):\n for d in R.chunks(f):\n  if not R.full(d): continue\n  cx=d.get(\"xPos\",0); cz=d.get(\"zPos\",0)\n  for s in d.get(\"sections\") or []:\n   sy=s.get(\"Y\"); B[(cx,cz,sy)]=R.section_biomes(s)\n   if \"minecraft:sugar_cane\" not in [e.get(\"Name\") for e in (s.get(\"block_states\") or dict()).get(\"palette\") or []]: continue\n   pal,idx=R.section_blocks(s)\n   C+=[(cx*16+(k&15),sy*16+(k>>8),cz*16+((k>>4)&15)) for k,v in enumerate(idx) if pal[v]==\"minecraft:sugar_cane\"]\ndef bio(x,y,z):\n t=B.get((x>>4,z>>4,y>>4))\n if t is None: return \"?\"\n return t[0][t[1][(((y&15)>>2)*4+((z&15)>>2))*4+((x&15)>>2)]]\nown=[c for c in C if bio(*c) in ok]\nnear=[c for c in C if bio(*c) not in ok and any(bio(c[0]+a,c[1],c[2]+b) in ok for a in range(-7,8) for b in range(-7,8))]\nbad=[(c,bio(*c)) for c in C if c not in own and c not in near]\nr=not bad\nprint(\"CR-119 sugar cane\",len(C),\"in a rule-tag cell\",len(own),\"within 7 blocks of one\",len(near),[(c,bio(*c)) for c in near][:10],\"farther\",bad[:10],\"ok\" if r else \"BAD\")\nif not C: print(\"CR-119 information: no cane in the sample\")\nsys.exit(0 if r else 1)')"
+
+## SQ-FGD-13 | cave mushroom colonies: on stone floors, on rooted dirt patches, more on lush cave moss, none on clay
+@feature fungi_delight
+@group B, fresh world
+@commands Chunky radius 500 around 1700 1500 and radius 250 around the nearest lush caves; `save-all flush`; `cave_floors.py fungi` reads every chunk of the world at y 49 and lower: what each mushroom and colony stands on, in lush caves and elsewhere; region_blocks.py reads the depth of every colony there
+@pass colonies on stone or deepslate floors outside lush caves; mushrooms or colonies on rooted dirt patches outside lush caves; colonies on the moss of lush caves; all four kinds; no colony on clay; none less than 13 blocks under the surface
+@fails 0 on moss: the lush rules lost their `step` (vegetal_decoration, after the moss) in mushroom_spawns.json or mushroom_spawns.js; 0 on stone or rooted dirt: the creativeworldgen jar is older than 2026-12-17; a load error naming `environment_scan` or `vegetation_patch`
+@from batches/r1201d/rows/RD.qb
+@reviewed 2026-12-17
+# fungi-delight-port #3, rulings R15 and R16 (2026-12-14). The r1214a row judged dirt-like floors only, before stone floors
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 500
+> chunky start
+waitlog Task finished for minecraft:overworld 7200
+> execute in minecraft:overworld positioned 1700 -20 1500 run locate biome minecraft:lush_caves
+waitlog (?i)(nearest minecraft:lush_caves is at|could not find minecraft:lush_caves) 400
+capture LC nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> say FGD13 LUSH
+> chunky center {LC1} {LC3}
+> chunky radius 250
+> chunky start
+shell for i in $(seq 1 360); do sed -n '/FGD13 LUSH/,$p' logs/latest.log | grep -q 'Task finished for minecraft:overworld' && exit 0; sleep 5; done; exit 1
+> save-all flush
+waitlog Saved the game 300
+shell python3 $INST/tools/scratch_query/batches/r1217/cave_floors.py fungi --max-y 49
+shell python3 -I -c "exec('import os,sys,glob\nsys.path.insert(0,os.environ[\"INST\"]+\"/tools/scratch_query\")\nimport region_blocks as R\nlv=[l.split(\"=\",1)[1].strip() for l in open(\"server.properties\") if l.startswith(\"level-name=\")][0]\nn=0; bad=[]\nfor f in glob.glob(lv+\"/region/*.mca\"):\n for d in R.chunks(f):\n  if not R.full(d): continue\n  top=R.surface(d)\n  for s in d.get(\"sections\") or []:\n   if s.get(\"Y\",9)>2 or not any(str(e.get(\"Name\")).endswith(\"_mushroom_colony\") for e in (s.get(\"block_states\") or dict()).get(\"palette\") or []): continue\n   pal,idx=R.section_blocks(s)\n   for k,v in enumerate(idx):\n    if not pal[v].endswith(\"_mushroom_colony\"): continue\n    n+=1; dep=(top[k&255]-65)-(s[\"Y\"]*16+(k>>8)) if top else 99\n    if dep<13: bad.append((d[\"xPos\"]*16+(k&15),s[\"Y\"]*16+(k>>8),d[\"zPos\"]*16+((k>>4)&15),dep))\nprint(\"FGD-13 cave colonies\",n,\"under 13 blocks deep\",len(bad),bad[:8])\nsys.exit(1 if bad else 0)')"
+reject (Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-BS-41 | wild cave carrots on the moss of lush caves, far more per chunk than in other caves
+@feature miners_delight
+@group B, same world as SQ-FGD-13 (reads the chunks that row made)
+@commands `cave_floors.py carrots` over every chunk of the world at y 49 and lower
+@pass wild cave carrots stand on moss in lush caves, with more of them per chunk than in the other caves; the count per chunk is the number to judge (every lush cave chunk tries 20 floor spots)
+@fails 0 on moss: the rule `lush_cave_carrots` or its `step` missing in mushroom_spawns.json; placed feature creativeworldgen:wild/cave_carrots/lush not in the creativeworldgen jar (older than 2026-12-17)
+@code development/creativeWorldgen/src/main/resources/packs/miners_delight kubejs/generation_scripts/worldgen/mushroom_spawns.json
+@reviewed 2026-12-17
+# wild-crops #22, ruling R17 (2026-12-14)
+shell python3 $INST/tools/scratch_query/batches/r1217/cave_floors.py carrots --max-y 49
+look the per chunk number: "much higher rate" than the other caves, yet not a carpet of carrots (about 5 to 40 per lush cave chunk)
+
+## SQ-WGE-05a | waystone toml 60 and forceSpawnInVillages; the boot line of the 250-block spacing; lone waystone rate
+@group B, fresh world
+@commands `grep -n 'frequency\|forceSpawnInVillages' OUT/srv/config/waystones-common.toml`; `/locate structure` has no waystone entry, so use `/cwglocate census 128 0 0` or a block probe over 40,000 chunks counting `waystones:*waystone*` blocks outside villages (`zq_probe.js`)
+@pass the boot line `[creativeworldgen] structure waystones keep [worldgen] waystoneDistance` is there and `waystoneDistance = 250` in creativeworldgen-common.toml (R20); toml frequency 60 and forceSpawnInVillages true; lone waystones about 1 per 60 chunks of free land (was 25: about 5.8 times fewer in count), deserts no longer the densest area
+@fails `waystones-common.toml` not in the scratch `config/`; a world made before the change: use a new level-name
+@feature structure_tuning
+@from batches/r1201d/rows/WGE.qb
+@reviewed 2026-12-17
+shell grep -n 'waystoneDistance' config/creativeworldgen-common.toml | grep 250 && zcat -f logs/latest.log logs/debug.log 2>/dev/null | grep -m1 'structure waystones keep'
+shell grep -nE 'frequency|forceSpawnInVillages' config/waystones-common.toml | grep -v '#'
+> forceload add -128 -128 127 127
+sleep 60
+# a count box is at most 262144 blocks (64x64x64): the 256-block square runs as slices from y 30 (no land waystone lower); the shell sums them
+> say WGE05A begin
+> cdevtest count -128 30 -128 127 33 127 #waystones:waystones
+> cdevtest count -128 34 -128 127 37 127 #waystones:waystones
+> cdevtest count -128 38 -128 127 41 127 #waystones:waystones
+> cdevtest count -128 42 -128 127 45 127 #waystones:waystones
+> cdevtest count -128 46 -128 127 49 127 #waystones:waystones
+> cdevtest count -128 50 -128 127 53 127 #waystones:waystones
+> cdevtest count -128 54 -128 127 57 127 #waystones:waystones
+> cdevtest count -128 58 -128 127 61 127 #waystones:waystones
+> cdevtest count -128 62 -128 127 65 127 #waystones:waystones
+> cdevtest count -128 66 -128 127 69 127 #waystones:waystones
+> cdevtest count -128 70 -128 127 73 127 #waystones:waystones
+> cdevtest count -128 74 -128 127 77 127 #waystones:waystones
+> cdevtest count -128 78 -128 127 81 127 #waystones:waystones
+> cdevtest count -128 82 -128 127 85 127 #waystones:waystones
+> cdevtest count -128 86 -128 127 89 127 #waystones:waystones
+> cdevtest count -128 90 -128 127 93 127 #waystones:waystones
+> cdevtest count -128 94 -128 127 97 127 #waystones:waystones
+> cdevtest count -128 98 -128 127 101 127 #waystones:waystones
+> cdevtest count -128 102 -128 127 105 127 #waystones:waystones
+> cdevtest count -128 106 -128 127 109 127 #waystones:waystones
+> cdevtest count -128 110 -128 127 113 127 #waystones:waystones
+> cdevtest count -128 114 -128 127 117 127 #waystones:waystones
+> cdevtest count -128 118 -128 127 121 127 #waystones:waystones
+> cdevtest count -128 122 -128 127 125 127 #waystones:waystones
+> cdevtest count -128 126 -128 127 129 127 #waystones:waystones
+> cdevtest count -128 130 -128 127 133 127 #waystones:waystones
+> cdevtest count -128 134 -128 127 137 127 #waystones:waystones
+> cdevtest count -128 138 -128 127 141 127 #waystones:waystones
+> cdevtest count -128 142 -128 127 145 127 #waystones:waystones
+> cdevtest count -128 146 -128 127 149 127 #waystones:waystones
+> cdevtest count -128 150 -128 127 153 127 #waystones:waystones
+> cdevtest count -128 154 -128 127 157 127 #waystones:waystones
+> cdevtest count -128 158 -128 127 161 127 #waystones:waystones
+> cdevtest count -128 162 -128 127 165 127 #waystones:waystones
+> cdevtest count -128 166 -128 127 169 127 #waystones:waystones
+> cdevtest count -128 170 -128 127 173 127 #waystones:waystones
+> cdevtest count -128 174 -128 127 177 127 #waystones:waystones
+> cdevtest count -128 178 -128 127 181 127 #waystones:waystones
+> cdevtest count -128 182 -128 127 185 127 #waystones:waystones
+> cdevtest count -128 186 -128 127 189 127 #waystones:waystones
+> cdevtest count -128 190 -128 127 193 127 #waystones:waystones
+> cdevtest count -128 194 -128 127 197 127 #waystones:waystones
+> cdevtest count -128 198 -128 127 201 127 #waystones:waystones
+> cdevtest count -128 202 -128 127 205 127 #waystones:waystones
+> cdevtest count -128 206 -128 127 209 127 #waystones:waystones
+> cdevtest count -128 210 -128 127 213 127 #waystones:waystones
+> cdevtest count -128 214 -128 127 217 127 #waystones:waystones
+> cdevtest count -128 218 -128 127 221 127 #waystones:waystones
+> cdevtest count -128 222 -128 127 225 127 #waystones:waystones
+> cdevtest count -128 226 -128 127 229 127 #waystones:waystones
+> cdevtest count -128 230 -128 127 233 127 #waystones:waystones
+> cdevtest count -128 234 -128 127 237 127 #waystones:waystones
+> cdevtest count -128 238 -128 127 241 127 #waystones:waystones
+> cdevtest count -128 242 -128 127 245 127 #waystones:waystones
+> cdevtest count -128 246 -128 127 249 127 #waystones:waystones
+> cdevtest count -128 250 -128 127 253 127 #waystones:waystones
+> cdevtest count -128 254 -128 127 257 127 #waystones:waystones
+> cdevtest count -128 258 -128 127 261 127 #waystones:waystones
+> cdevtest count -128 262 -128 127 265 127 #waystones:waystones
+> cdevtest count -128 266 -128 127 269 127 #waystones:waystones
+> cdevtest count -128 270 -128 127 273 127 #waystones:waystones
+> cdevtest count -128 274 -128 127 277 127 #waystones:waystones
+> cdevtest count -128 278 -128 127 281 127 #waystones:waystones
+> cdevtest count -128 282 -128 127 285 127 #waystones:waystones
+> cdevtest count -128 286 -128 127 289 127 #waystones:waystones
+> cdevtest count -128 290 -128 127 293 127 #waystones:waystones
+> cdevtest count -128 294 -128 127 297 127 #waystones:waystones
+> cdevtest count -128 298 -128 127 301 127 #waystones:waystones
+> cdevtest count -128 302 -128 127 305 127 #waystones:waystones
+> cdevtest count -128 306 -128 127 309 127 #waystones:waystones
+> cdevtest count -128 310 -128 127 313 127 #waystones:waystones
+> cdevtest count -128 314 -128 127 317 127 #waystones:waystones
+> cdevtest count -128 318 -128 127 320 127 #waystones:waystones
+> say WGE05A end
+waitlog WGE05A end 900
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" WGE05A
+> forceload remove -128 -128 127 127
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look toml frequency 60 and forceSpawnInVillages true; the shell's summed count over 256 chunks (village ones included: the `on` list shows what each stands on) is about 4 or fewer lone waystones (1 per 60 chunks; was 1 per 25); deserts no longer densest
+
+## SQ-WGE-05b | 7 of 10 villages have a waystone near their center, with the 250-block spacing
+@phase long
+@group B
+@commands find 10 villages (`/locate structure minecraft:village_plains` and the other four kinds), `tp` to each, look for a waystone within 20 blocks of the village centre (probe: nearest `waystones:` block entity)
+@pass at least 7 of 10 villages have one, near the center (owner ruling 2026-12-12: threshold lowered from 8; r1103w found 8, r1212 found 7); each waystone is registered (right-click shows a name)
+@fails fewer than 7: `waystoneDistance` 250 may drop the waystone of a village close to another one, check the distance of each village without one first (list the villages without one): `forceSpawnInVillages` not read, or a village mod (Towns and Towers, Villages and Pillages) without the waystone piece, list which
+@feature structure_tuning
+@from batches/r1201d/rows/WGE.qb
+@reviewed 2026-12-17
+@absent minecraft:village_plains minecraft:village_desert minecraft:village_savanna minecraft:village_snowy minecraft:village_taiga (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_plains
+waitlog (The nearest minecraft:village_plains is at|Could not find|timed out after) 600
+capture VA The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VA1-24} {VA3-24} {VA1+24} {VA3+24}
+sleep 10
+# a count box is at most 262144 blocks: 41 x 155 x 41 (y 6 to 160, below any village surface)
+> cdevtest count {VA1-20} 6 {VA3-20} {VA1+20} 160 {VA3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VA1-24} {VA3-24} {VA1+24} {VA3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_desert
+waitlog (The nearest minecraft:village_desert is at|Could not find|timed out after) 600
+capture VB The nearest minecraft:village_desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VB1-24} {VB3-24} {VB1+24} {VB3+24}
+sleep 10
+> cdevtest count {VB1-20} 6 {VB3-20} {VB1+20} 160 {VB3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VB1-24} {VB3-24} {VB1+24} {VB3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_savanna
+waitlog (The nearest minecraft:village_savanna is at|Could not find|timed out after) 600
+capture VC The nearest minecraft:village_savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VC1-24} {VC3-24} {VC1+24} {VC3+24}
+sleep 10
+> cdevtest count {VC1-20} 6 {VC3-20} {VC1+20} 160 {VC3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VC1-24} {VC3-24} {VC1+24} {VC3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_snowy
+waitlog (The nearest minecraft:village_snowy is at|Could not find|timed out after) 600
+capture VD The nearest minecraft:village_snowy is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VD1-24} {VD3-24} {VD1+24} {VD3+24}
+sleep 10
+> cdevtest count {VD1-20} 6 {VD3-20} {VD1+20} 160 {VD3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VD1-24} {VD3-24} {VD1+24} {VD3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_taiga
+waitlog (The nearest minecraft:village_taiga is at|Could not find|timed out after) 600
+capture VE The nearest minecraft:village_taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VE1-24} {VE3-24} {VE1+24} {VE3+24}
+sleep 10
+> cdevtest count {VE1-20} 6 {VE3-20} {VE1+20} 160 {VE3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VE1-24} {VE3-24} {VE1+24} {VE3+24}
+# the second village of a kind: the waitlog skips the first one's reply line (same pattern), else the capture can read the old village
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_plains
+waitlog (The nearest minecraft:village_plains is at \[(?!{VA1}, )|Could not find|timed out after) 600
+capture VF The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VF1-24} {VF3-24} {VF1+24} {VF3+24}
+sleep 10
+> cdevtest count {VF1-20} 6 {VF3-20} {VF1+20} 160 {VF3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VF1-24} {VF3-24} {VF1+24} {VF3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_desert
+waitlog (The nearest minecraft:village_desert is at \[(?!{VB1}, )|Could not find|timed out after) 600
+capture VG The nearest minecraft:village_desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VG1-24} {VG3-24} {VG1+24} {VG3+24}
+sleep 10
+> cdevtest count {VG1-20} 6 {VG3-20} {VG1+20} 160 {VG3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VG1-24} {VG3-24} {VG1+24} {VG3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_savanna
+waitlog (The nearest minecraft:village_savanna is at \[(?!{VC1}, )|Could not find|timed out after) 600
+capture VH The nearest minecraft:village_savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VH1-24} {VH3-24} {VH1+24} {VH3+24}
+sleep 10
+> cdevtest count {VH1-20} 6 {VH3-20} {VH1+20} 160 {VH3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VH1-24} {VH3-24} {VH1+24} {VH3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_snowy
+waitlog (The nearest minecraft:village_snowy is at \[(?!{VD1}, )|Could not find|timed out after) 600
+capture VI The nearest minecraft:village_snowy is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VI1-24} {VI3-24} {VI1+24} {VI3+24}
+sleep 10
+> cdevtest count {VI1-20} 6 {VI3-20} {VI1+20} 160 {VI3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VI1-24} {VI3-24} {VI1+24} {VI3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_taiga
+waitlog (The nearest minecraft:village_taiga is at \[(?!{VE1}, )|Could not find|timed out after) 600
+capture VJ The nearest minecraft:village_taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VJ1-24} {VJ3-24} {VJ1+24} {VJ3+24}
+sleep 10
+> cdevtest count {VJ1-20} 6 {VJ3-20} {VJ1+20} 160 {VJ3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VJ1-24} {VJ3-24} {VJ1+24} {VJ3+24}
+count \[cdevtest\] verb=count block=#waystones:waystones n=[1-9] >= 7
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look the villages with n=0 (ruling 2026-12-12: 7 of 10 pass); right-click one waystone in a client session for the name screen (registered)
+
+## SQ-WGE-14 | waystone ruins: own waystone, or none when another structure waystone stands within 250 blocks
+@phase long
+@group B
+@commands `/locate structure creativeworldgen:meta/waystone_ruins` 4 times (log on); tp to each; right-click the waystone
+@pass a small ruin with one waystone 4 to 12 blocks from its center, standing on the ground, not inside a wall, at 2 or more of the 4 ruins; a ruin without one is near (250 blocks, R20) another structure waystone, which may lie outside the chunks this row makes; ruin_scatter still found; plain stone waystone in every biome (Waystones' BIOME style only covers its lone waystones)
+@fails `no satellite fitted` for most: margin 1 too tight, raise distance; waystone not registered: template block entity, compare with a village waystone
+@feature structure_tuning
+@from batches/r1201d/rows/WGE.qb
+@reviewed 2026-12-17
+# r1204e3 BF-FIX: the waystone piece sits 16 to 21 blocks from the locate point (piece boxes in the saved world: -466 -210, 2557 -512, -237 3166, -3234 -3232), so the 16 block box found none; box now 32 blocks around the point, in slices of 61 layers (a count box is at most 262144 blocks)
+# r1213b: a waystone fell outside the 32-block box (r1212L count B 0); box widened to 48 around the point, slices of 27 layers (97 x 97 x 27 = 254043 blocks)
+> execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRA The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRA1-112} {WRA3-112} {WRA1+112} {WRA3+112}
+sleep 45
+> cdevtest count {WRA1-48} -20 {WRA3-48} {WRA1+48} 6 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 7 {WRA3-48} {WRA1+48} 33 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 34 {WRA3-48} {WRA1+48} 60 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 61 {WRA3-48} {WRA1+48} 87 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 88 {WRA3-48} {WRA1+48} 114 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 115 {WRA3-48} {WRA1+48} 141 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 142 {WRA3-48} {WRA1+48} 168 {WRA3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRA1-112} {WRA3-112} {WRA1+112} {WRA3+112}
+> execute in minecraft:overworld positioned 3000 70 0 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRB The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRB1-112} {WRB3-112} {WRB1+112} {WRB3+112}
+sleep 45
+> cdevtest count {WRB1-48} -20 {WRB3-48} {WRB1+48} 6 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 7 {WRB3-48} {WRB1+48} 33 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 34 {WRB3-48} {WRB1+48} 60 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 61 {WRB3-48} {WRB1+48} 87 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 88 {WRB3-48} {WRB1+48} 114 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 115 {WRB3-48} {WRB1+48} 141 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 142 {WRB3-48} {WRB1+48} 168 {WRB3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRB1-112} {WRB3-112} {WRB1+112} {WRB3+112}
+> execute in minecraft:overworld positioned 0 70 3000 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRC The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRC1-112} {WRC3-112} {WRC1+112} {WRC3+112}
+sleep 45
+> cdevtest count {WRC1-48} -20 {WRC3-48} {WRC1+48} 6 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 7 {WRC3-48} {WRC1+48} 33 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 34 {WRC3-48} {WRC1+48} 60 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 61 {WRC3-48} {WRC1+48} 87 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 88 {WRC3-48} {WRC1+48} 114 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 115 {WRC3-48} {WRC1+48} 141 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 142 {WRC3-48} {WRC1+48} 168 {WRC3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRC1-112} {WRC3-112} {WRC1+112} {WRC3+112}
+> execute in minecraft:overworld positioned -3000 70 -3000 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRD The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRD1-112} {WRD3-112} {WRD1+112} {WRD3+112}
+sleep 45
+> cdevtest count {WRD1-48} -20 {WRD3-48} {WRD1+48} 6 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 7 {WRD3-48} {WRD1+48} 33 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 34 {WRD3-48} {WRD1+48} 60 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 61 {WRD3-48} {WRD1+48} 87 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 88 {WRD3-48} {WRD1+48} 114 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 115 {WRD3-48} {WRD1+48} 141 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 142 {WRD3-48} {WRD1+48} 168 {WRD3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRD1-112} {WRD3-112} {WRD1+112} {WRD3+112}
+# D8 and R20: the spacing between structure waystones is 250 blocks (100 before), so a ruin may stand without one. Each ruin is
+# forceloaded 112 around the locate point; after a save the region files give every waystone block there
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I -c "exec('import os,sys,glob,re\nsys.path.insert(0,os.environ[\"INST\"]+\"/tools/scratch_query\")\nimport region_blocks as R\nlv=[l.split(\"=\",1)[1].strip() for l in open(\"server.properties\") if l.startswith(\"level-name=\")][0]\nP=[(\"A\",\"{WRA1}\",\"{WRA3}\"),(\"B\",\"{WRB1}\",\"{WRB3}\"),(\"C\",\"{WRC1}\",\"{WRC3}\"),(\"D\",\"{WRD1}\",\"{WRD3}\")]\nP=[(n,int(x),int(z)) for n,x,z in P if re.fullmatch(\"-?[0-9]+\",x) and re.fullmatch(\"-?[0-9]+\",z)]\nrx=re.compile(\"waystones:([a-z_]+_)?waystone\")\nW=[]\nfor f in glob.glob(lv+\"/region/*.mca\"):\n for d in R.chunks(f,(min(p[1] for p in P)-130,min(p[2] for p in P)-130,max(p[1] for p in P)+130,max(p[2] for p in P)+130) if P else None):\n  if not R.full(d): continue\n  cx=d.get(\"xPos\",0); cz=d.get(\"zPos\",0)\n  for s in d.get(\"sections\") or []:\n   if not any(rx.fullmatch(str(e.get(\"Name\"))) for e in (s.get(\"block_states\") or dict()).get(\"palette\") or []): continue\n   pal,idx=R.section_blocks(s)\n   W+=[(cx*16+(k&15),s.get(\"Y\")*16+(k>>8),cz*16+((k>>4)&15)) for k,v in enumerate(idx) if rx.fullmatch(pal[v])]\nok=len(P)==4\nhave=0\nfor n,x,z in P:\n own=[w for w in W if abs(w[0]-x)<=48 and abs(w[2]-z)<=48]\n dist=sorted((round(((w[0]-x)**2+(w[2]-z)**2)**0.5),w) for w in W)\n near=[t for t in dist if t[0]<=271]\n r=\"own waystone\" if own else (\"spaced out by the waystone %d blocks away at %s (D8)\" % near[0] if near else \"no waystone in the chunks made\")\n have+=bool(own)\n print(\"SQ-WGE-14 ruin\",n,x,z,r,\"own\",own[:2],\"nearest\",dist[:2])\nok=ok and have>=2\nprint(\"SQ-WGE-14 ruins located\",len(P),\"of 4, with an own waystone\",have,\"ok\" if ok else \"BAD\")\nsys.exit(0 if ok else 1)')"
+> execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/ruin_scatter
+waitlog (The nearest creativeworldgen:meta/ruin_scatter is at|Could not find|timed out after) 900
+expect The nearest creativeworldgen:meta/ruin_scatter is at
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look the `on` value of each count line (the waystone stands on ground blocks, not in a wall); 4 to 12 blocks from the ruin centre and the name screen need a client look
+
+@@section 2
+@@title The End: one gravity value of 50% (CA-31), plan_bug_session_1216.md
+@@family server/entities/gameplay
+@@feature creative_atmosphere
+@@phase full
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/EndFallMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CreateGravityEndMixin.java
+
+## SQ-ATM-28 | The End at half gravity: falls count half for husks and a horse, diving boots keep Overworld falls (CA-31)
+@group A
+@commands gravity attribute of a husk and a horse in the End; husks fall 5.5, 7.5 and 13.5 blocks onto end stone, a horse 13.5, a husk in Create's copper diving boots 7.5
+@pass attribute 0.04 on husk and horse, 0.08 with the boots; damage: husks 0, 1 and 4 (half the height counts: ceil(distance / 2 - 3)), the horse 1 (its own rule, ceil(6.75 / 2 - 3)), the husk with boots 5 (an Overworld fall); no mixin error naming EndFallMixin or CreateGravityEndMixin
+@fails EndGravity (attribute, boots tag `create_gravity:anti_low_gravity_boots`), EndFallMixin (fall distance, 0.02 would be Create: Gravity's value: CreateGravityEndMixin), `[gravity] end` in creativeatmosphere-common.toml
+@from batches/r1216g/atm_a.qb
+@absent forge:entity_gravity (Forge attribute; the registry dump lists no attributes of Forge)
+@reviewed 2026-12-17
+pace 0.5
+> difficulty normal
+> season set MID_SPRING
+> time set noon
+> weather clear
+shell grep -nA 12 '^\[gravity\]' config/creativeatmosphere-common.toml | grep 'end = 0.5'
+> execute in minecraft:the_end run forceload add 4000 4000 4015 4015
+sleep 8
+> execute in minecraft:the_end run fill 4000 99 4000 4015 100 4015 minecraft:end_stone
+> execute in minecraft:the_end run fill 4000 101 4000 4015 122 4015 minecraft:air
+> execute in minecraft:the_end run summon minecraft:husk 4002.5 106.5 4004.5 {Tags:["ea"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:husk 4005.5 108.5 4004.5 {Tags:["eb"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:husk 4008.5 114.5 4004.5 {Tags:["ec"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:horse 4005.5 114.5 4010.5 {Tags:["eh"],PersistenceRequired:1b,Health:30f,Attributes:[{Name:"generic.max_health",Base:30.0d},{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:husk 4012.5 108.5 4004.5 {Tags:["ed"],PersistenceRequired:1b,Health:20f,IsBaby:0b,ArmorItems:[{id:"create:copper_diving_boots",Count:1b},{},{},{}],Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 3
+> say ENDFALL health
+> data get entity @e[tag=ea,limit=1] Health
+> data get entity @e[tag=eb,limit=1] Health
+> data get entity @e[tag=ec,limit=1] Health
+> data get entity @e[tag=eh,limit=1] Health
+> data get entity @e[tag=ed,limit=1] Health
+> say ENDFALL ground
+> data get entity @e[tag=ec,limit=1] OnGround
+> data get entity @e[tag=eh,limit=1] OnGround
+> attribute @e[tag=ea,limit=1] forge:entity_gravity get
+> attribute @e[tag=eh,limit=1] forge:entity_gravity get
+> attribute @e[tag=ed,limit=1] forge:entity_gravity get
+sleep 1
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('ENDFALL health',1)[-1]; h=[float(v) for v in re.findall(r'has the following entity data: (-?[0-9.]+)f',t)][:5]; g=[round(float(v),4) for v in re.findall(r'(?i)value of attribute .* is (-?[0-9.]+)',t)][:3]; w=[20.0,19.0,16.0,29.0,15.0]; print('SQ-ATM-28 health',h,'want',w,'gravity',g,'want',[0.04,0.04,0.08]); sys.exit(0 if h==w and g==[0.04,0.04,0.08] else 1)"
+count has the following entity data: 1b >= 2
+reject (Mixin apply.*(EndFallMixin|CreateGravityEndMixin)|Unknown or incomplete command)
+> kill @e[tag=ea]
+> kill @e[tag=eb]
+> kill @e[tag=ec]
+> kill @e[tag=ed]
+> kill @e[tag=eh]
+> execute in minecraft:the_end run forceload remove all

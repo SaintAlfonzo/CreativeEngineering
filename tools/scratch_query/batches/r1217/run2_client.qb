@@ -1,0 +1,175 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1217 (2026-12-17): run 2 of feature_writeup/plan_bug_session_1216.md, the client rows of step 5. Needs the
+# step 5 jars (creativemagic, creativedelight, creativeatmosphere). CQ-MB-10 (JEI moobloom eggs) is a repaired row, no jar:
+# it runs from batches/r1205/C2_mooblooms.qb.
+
+@@section 1
+@@title Trinket Case key, Central Kitchen in JEI, End jumps (step 5), plan_bug_session_1216.md
+@@family client/jei/gameplay
+@@feature fixes_compat
+@@phase client
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativemagic creativedelight creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code development/creativeMagic/src/main development/creativeDelight/members/miners/src/main development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity
+
+## CQ-FX-03 | Trinket Case: any item by click, hotbar key guard, Quark sort and search, quick equip
+@group client
+@commands open a Trinket Case; click cobblestone, a sword, food, a shulker box, a second case in; shift-click; click a stack onto the case item in the inventory; hotbar key of the case on an empty slot; close and reopen; Quark sort button, sort keybind, search bar, deposit / restock; a trinket quick-equip from the screen
+@pass FX-21: all accepted, the hotbar key of the case itself moves nothing, contents kept on reopen; FX-22: sort button and search bar show, sorting keeps every item, search dims, deposit / restock move items; FX-23: a trinket quick-equips, cobblestone does not
+@fails Trinket Case mixins (Creative Magic), IQuarkButtonAllowed on the menu
+@code development/creativeMagic/src/main
+@jars creativemagic creativecommon creativedevtools
+@from batches/r1205/C1_compat.qb
+@reviewed 2026-12-17
+# Trinket Case = botania:bauble_box, screen BaubleBoxGui. Menu slots (BaubleBoxContainer, Botania 440.2): 0-23 case,
+# 24-50 main inventory (player slots 9-35), 51-59 hotbar (the open case's own slot is a SlotLocked)
+do {"macro": "clean_shot"}
+> clear @s
+> item replace entity @s hotbar.0 with botania:bauble_box
+> item replace entity @s inventory.0 with minecraft:cobblestone 16
+> item replace entity @s inventory.1 with minecraft:iron_sword
+> item replace entity @s inventory.2 with minecraft:bread 8
+> item replace entity @s inventory.3 with minecraft:shulker_box
+> item replace entity @s inventory.4 with botania:bauble_box
+> item replace entity @s inventory.5 with botania:cloud_pendant
+do {"slot": 0}
+do {"use": "item"}
+do {"wait": 10}
+do {"assert_screen": "BaubleBoxGui"}
+do {"click_slot": 24}
+do {"click_slot": 0}
+do {"click_slot": 25, "shift": true}
+do {"click_slot": 26, "shift": true}
+do {"click_slot": 27, "shift": true}
+do {"click_slot": 28, "shift": true}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "minecraft:cobblestone x16"}
+do {"slot_item": 1, "expect": "minecraft:iron_sword x1"}
+do {"slot_item": 2, "expect": "minecraft:bread x8"}
+do {"slot_item": 3, "expect": "minecraft:shulker_box x1"}
+do {"slot_item": 4, "expect": "botania:bauble_box x1"}
+# r1215: the case left hotbar slot 51 about a second after the key and the screen closed; pressed over a case slot, then
+# over an inventory slot, with a second to settle after each
+do {"hover": {"slot": 10}}
+do {"press": "1"}
+do {"wait": 25}
+do {"assert_screen": "BaubleBoxGui"}
+do {"slot_item": 51, "expect": "botania:bauble_box x1"}
+do {"hover": {"slot": 40}}
+do {"press": "1"}
+do {"wait": 25}
+do {"hover": "off"}
+do {"slot_item": 40, "expect": "empty"}
+do {"assert_screen": "BaubleBoxGui"}
+> data get entity @s Inventory[{Slot:0b}]
+expect has the following entity data: .*botania:bauble_box
+do {"wait": 5}
+do {"slot_item": 10, "expect": "empty"}
+do {"slot_item": 51, "expect": "botania:bauble_box x1"}
+do {"widgets": true}
+shot case_filled_quark_buttons
+do {"press": "escape"}
+do {"wait": 5}
+do {"slot": 0}
+do {"use": "item"}
+do {"wait": 10}
+do {"assert_screen": "BaubleBoxGui"}
+do {"slot_item": 0, "expect": "minecraft:cobblestone x16"}
+do {"slot_item": 4, "expect": "botania:bauble_box x1"}
+do {"press": "escape"}
+> clear @s
+do {"macro": "clean_shot_end"}
+look case_filled_quark_buttons: Quark's sort button and search bar beside the case grid (READ widgets lists them); sort, the sort keybind, search dimming, deposit / restock (FX-22), a stack clicked onto the case item in the inventory (FX-21) and the trinket quick-equip with cobblestone refused (FX-23) by hand
+
+## CQ-BS-41 | Create: Central Kitchen in JEI: the plugin loads, its deploying pages and the guides' ponder lines are there
+@family client/jei/gameplay
+@feature miners_delight
+@group client
+@commands the log of the JEI start; JEI category `create_central_kitchen:cutting_board_deploying`; tooltip of the Blaze Stove, the Copper Pot and the Miner's Cooking Guide in the inventory
+@pass no "Caught an error from mod plugin" line for Central Kitchen, no NoClassDefFoundError naming com/sammy/minersdelight; the category opens and shows a cutting board recipe done by a deployer; each tooltip has Create's "Ponder" line
+@fails `jei/CopperPotCookingRecipeCategory` (JEI), `setup/MDBlocks` (ponders: the client setup stopped before any of its scenes) in Creative Delight's Miner's Delight member; `logic/CupConversionReloadListener` (the guide screen)
+@jars creativedelight create_central_kitchen
+@reviewed 2026-12-17
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+shell ! grep -aE "Caught an error from mod plugin.*createcentralkitchen|NoClassDefFoundError: com/sammy/minersdelight" logs/latest.log | cut -c1-200 | grep .
+do {"screen": "jei_category:create_central_kitchen:cutting_board_deploying"}
+do {"wait": 10}
+do {"assert_screen": "RecipesGui"}
+shot cck_deploying_page
+do {"press": "escape"}
+do {"screen": "inventory"}
+do {"tooltip_text": "create_central_kitchen:blaze_stove", "expect": "(?i)ponder"}
+do {"tooltip_text": "miners_delight:copper_pot", "expect": "(?i)ponder"}
+do {"tooltip_text": "create_central_kitchen:miners_cooking_guide", "expect": "(?i)ponder"}
+do {"press": "escape"}
+do {"macro": "clean_shot_end"}
+look cck_deploying_page: a deployer over a cutting board with input, tool and output slots
+
+## CQ-BS-42 | Miner's Cooking Guide: a recipe filled in with JEI's [+] shows its result, no crash
+@family client/jei/gameplay
+@feature miners_delight
+@group client
+@commands open the guide with use; JEI recipes of Farmer's Delight tomato sauce (one to four ingredients) from the guide's screen
+@pass the guide screen opens with four ingredient slots; the Copper Pot page offers a working [+]; the result slot shows the meal; the client and its server live
+@fails `logic/CupConversionReloadListener` missing: NoClassDefFoundError when the guide finds a recipe
+@jars creativedelight create_central_kitchen
+@reviewed 2026-12-17
+do {"macro": "clean_shot"}
+> clear @s
+> item replace entity @s hotbar.0 with create_central_kitchen:miners_cooking_guide
+do {"slot": 0}
+do {"use": "item"}
+do {"wait": 10}
+do {"assert_screen": "MinersCookingGuideScreen"}
+shot guide_open
+do {"screen": "jei_recipes:farmersdelight:tomato_sauce"}
+do {"wait": 10}
+shot guide_jei_tomato_sauce
+do {"press": "escape"}
+do {"wait": 5}
+do {"press": "escape"}
+> clear @s
+shell ! grep -aE "NoClassDefFoundError: com/sammy/minersdelight" logs/latest.log | cut -c1-200 | grep .
+do {"macro": "clean_shot_end"}
+look guide_open: 2 x 2 ingredient slots and a result slot; guide_jei_tomato_sauce: a Copper Pot tab whose [+] is active (not grayed); the click on [+] and the result slot by hand
+
+## CQ-BS-43 | Jumps in the End: standing reaches 2 blocks, crouching only 1 as in the Overworld (CA-31)
+@family client/input/gameplay
+@feature creative_atmosphere
+@group client
+@commands in the End on end stone: jump forward against a 2-block wall crouching, then standing; jump forward against a 1-block wall crouching
+@pass crouching stays at y 101 before the 2-block wall and gets onto the 1-block wall (y 102); standing gets onto the 2-block wall (y 103); server gravity attribute of the player 0.04
+@fails EndGravity.crouchJump / LayerJumpMixin, `[gravity] end` and `crouchJump`; the attribute: EndGravity.onTick, Create: Gravity's value is 0.016
+@absent forge:entity_gravity (Forge attribute; the registry dump lists no attributes of Forge)
+@jars creativeatmosphere
+@reviewed 2026-12-17
+do {"macro": "clean_shot"}
+> clear @s
+> execute in minecraft:the_end run forceload add 432 432 463 463
+do {"wait": 40}
+> execute in minecraft:the_end run fill 432 99 432 463 100 463 minecraft:end_stone
+> execute in minecraft:the_end run fill 432 101 432 463 112 463 minecraft:air
+> execute in minecraft:the_end run fill 445 101 432 463 102 443 minecraft:end_stone
+> execute in minecraft:the_end run fill 445 101 448 463 101 459 minecraft:end_stone
+> execute in minecraft:the_end run tp @s 444.6 101 438.5 -90 0
+do {"wait": 60}
+> attribute @s forge:entity_gravity get
+expect (?i)value of attribute .* is 0\.04\d*
+do {"walk": 3, "keys": "forward sneak jump", "after": 0}
+do {"walk": 30, "keys": "forward sneak", "after": 5}
+do {"player_pos": true, "expect": "\\S+ 101(\\.0+)? .*dim minecraft:the_end"}
+> execute in minecraft:the_end run tp @s 444.6 101 438.5 -90 0
+do {"wait": 10}
+do {"walk": 3, "keys": "forward jump", "after": 0}
+do {"walk": 24, "keys": "forward", "after": 5}
+do {"player_pos": true, "expect": "\\S+ 103(\\.0+)? .*dim minecraft:the_end"}
+> execute in minecraft:the_end run tp @s 444.6 101 453.5 -90 0
+do {"wait": 10}
+do {"walk": 3, "keys": "forward sneak jump", "after": 0}
+do {"walk": 30, "keys": "forward sneak", "after": 5}
+do {"player_pos": true, "expect": "\\S+ 102(\\.0+)? .*dim minecraft:the_end"}
+> execute in minecraft:the_end run forceload remove 432 432 463 463
+do {"macro": "clean_shot_end"}

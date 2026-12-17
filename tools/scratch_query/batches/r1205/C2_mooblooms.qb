@@ -155,26 +155,22 @@ do {"macro": "clean_shot_end"}
 
 ## CQ-MB-10 | JEI: 11 named eggs with info pages, middle-click egg, no buttercup or Buzzier Bees egg, no Just Enough Breeding page for Buzzier Bees' moobloom (MB-71, MB-102, MB-62, MB-103)
 @group client
-@commands JEI search `moobloom` and `buttercup`; creative inventory search; info page of three eggs; JEI uses of Buzzier Bees' egg; pick-block on a moobloom
-@pass MB-71: `jei_search "moobloom"` lists 11 `moremooblooms:moobloom_spawn_egg` stacks and no `buzzier_bees:moobloom_spawn_egg`; each named "<Name> Spawn Egg"; pick-block on a lilybloom gives the lilybloom egg (Variant in its NBT); MB-62: `jei_search "buttercup"` n 0; MB-103: no Just Enough Breeding page for Buzzier Bees' moobloom; MB-102: LOOK the info pages are a few short lines whose numbers match `moremooblooms-common.toml`
+@commands JEI search `&moobloom_spawn_egg` and `buttercup`; creative inventory search; info page of three eggs; JEI uses of Buzzier Bees' egg; pick-block on a moobloom
+@pass MB-71: `jei_search "&moobloom_spawn_egg"` lists 11 `moremooblooms:moobloom_spawn_egg` stacks and no `buzzier_bees:moobloom_spawn_egg`; each named "<Name> Spawn Egg"; pick-block on a lilybloom gives the lilybloom egg (Variant in its NBT); MB-62: `jei_search "buttercup"` n 0; MB-103: no Just Enough Breeding page for Buzzier Bees' moobloom; MB-102: LOOK the info pages are a few short lines whose numbers match `moremooblooms-common.toml`
 @fails eggs missing: `MoobloomSpawnEggItem.fillItemCategory` / `MoreMoobloomsJeiPlugin` subtypes; BB egg shown: `hideMoobloomEgg` switch, `BuzzierBeesSet`; JEBr page for BB: `MoreMoobloomsJeiPlugin` JEBR_BREEDING hide
 @jars creativeworldgen
 @sources feature_writeup/mooblooms.md
 @from feature_writeup/mooblooms.md MB-71 MB-102 MB-62 MB-103
-@reviewed 2026-12-16
+@reviewed 2026-12-17
 do {"macro": "clean_shot"}
 > forceload add 6464 6528 6495 6559
 > fill 6464 100 6528 6474 100 6538 minecraft:stone
 > tp @s 6468 101 6530 0 20
 do {"wait": "jei"}
-# r1215: one plain egg was listed, so the list was built before the variant table came. Read it at join and after a
-# reload (JEI rebuilds); the two READ lines tell the join order from a missing table
-do {"jei_search": "moobloom"}
-shot mb71_list_at_join
-> reload
-do {"wait": 200}
-do {"wait": "jei"}
-do {"jei_search": "moobloom", "expect": "n (1[1-9]|[2-9]\\d) ", "reject": "buzzier_bees:moobloom_spawn_egg"}
+# r1215 fault was this row's: a plain search reads names only, and one egg is named "Moobloom Spawn Egg" (the others
+# Bluebloom, Lilybloom, ...), so n 1 was right. `&` searches the ids (JEI's ResourceLocationSearchMode)
+do {"jei_search": "moobloom", "expect": "n 1 first moremooblooms:moobloom_spawn_egg"}
+do {"jei_search": "&moobloom_spawn_egg", "expect": "n 11 ", "reject": "buzzier_bees:moobloom_spawn_egg"}
 do {"tooltip_text": "moremooblooms:moobloom_spawn_egg", "expect": "Spawn Egg"}
 shot mb71_jei_moobloom_list
 do {"jei_search": "buttercup", "expect": "n 0 "}

@@ -31,3 +31,28 @@ Taken to keep going; each stands unless the owner says otherwise.
   Bane. Reason: the same rule already hides them on the HUD.
 - **B6** (agent default, 2026-12-16): Armor Trims' own JEI recipe call is canceled, so its untrimming text page is not
   shown. Reason: that call crashes, and the crash drops the mod's pages from the second JEI start on.
+
+## Agent defaults of step 5 (agent default, 2026-12-17)
+
+Taken to keep going; each stands unless the owner says otherwise.
+
+- **End gravity (CA-31), who** (agent default, 2026-12-17): half gravity in the End holds for creative players and bosses too. Two
+  exceptions keep Overworld gravity: Create's diving boots (Create: Gravity already exempts them) and gliding on an elytra.
+- **End gravity (CA-31), falls** (agent default, 2026-12-17): the fall height itself counts half in the End, for mobs with their own fall
+  rule (horses, goats, foxes) and boats too. Reason: changing the damage instead would miss them.
+- **End gravity (CA-31), jumps** (agent default, 2026-12-17): a standing jump reaches about 2.2 blocks, a crouching one 1.2 as in the
+  Overworld. `[gravity] crouchJump = false` turns the crouch rule off.
+- **Ruling R14** (agent default, 2026-12-17): "tropical" is every `warm wet` biome, and swamps exclude the cold ones (ice marsh).
+  Every chunk of these biomes rolls one patch of 64 tries; it still needs water beside the ground.
+- **Ruling R15** (agent default, 2026-12-17): on cave floors with stone each of the four colony kinds rolls 1 in 120 chunks at a
+  quarter of the old size; on the moss of lush caves 1 in 15 chunks with 12 spots, in place of grass and moss carpet.
+- **Ruling R16** (agent default, 2026-12-17): rooted dirt patches roll 1 in 24 chunks outside lush caves, 2 to 4 blocks in radius,
+  a quarter of the patch under mushrooms.
+- **Ruling R17** (agent default, 2026-12-17): lush caves try 20 spots for wild cave carrots in every chunk, Y 44 at most.
+- **Ruling R20** (agent default, 2026-12-17): the 250 blocks are a config value, `[worldgen] waystoneDistance`. Waystones' list of
+  placed waystones is cleared when a world closes, so one world no longer thins out the waystones of the next.
+- **CQ-FX-03** (agent default, 2026-12-17): while a Trinket Case is open, its own number key does nothing over any slot,
+  not only over the case's slots.
+- **jei-coverage #43** (agent default, 2026-12-17): the fix is in our Miner's Delight port (the class names Central Kitchen
+  looks for), not a skip of its plugin part. Reason: every page stays, and it also brings back Central Kitchen's ponder
+  scenes and stops a crash of the Miner's Cooking Guide.

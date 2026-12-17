@@ -1056,7 +1056,7 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [x] **MB-89 Flowers NBT:** `/summon ... {Variant:"moremooblooms:rosebloom",Flowers:["minecraft:poppy","minecraft:dandelion","minecraft:rose_bush[half=upper]"]}` -> the dandelion position is re-rolled from the pool, the other two kept (scratch)
 
 **Spawn eggs and JEI**
-- [ ] **MB-71 JEI eggs:** JEI search "moobloom" -> 11 eggs named "<Name> Spawn Egg" in their colors, each with an info page (pool odds, food, shearing); middle-click a moobloom in creative -> its own egg
+- [ ] **MB-71 JEI eggs:** JEI search `&moobloom_spawn_egg` (a plain search reads names only and finds one) -> 11 eggs named "<Name> Spawn Egg" in their colors, each with an info page (pool odds, food, shearing); middle-click a moobloom in creative -> its own egg
 - [ ] **MB-81 JEI breeding:** JEI uses of the rosebloom egg -> "Moobloom Breeding" pages, e.g. rosebloom + lilybloom -> peonybloom 35%
 - [ ] **MB-100 JEI shearing:** JEI uses of shears -> "Moobloom Shearing", 11 pages; rosebloom shows rose bush 1.5, poppy 1.2, red tulip 0.3 per shear; witherbloom wither rose 0.3; the rendered moobloom cycles through every pool flower and turns with the mouse; the cow egg slot appears (and is gone with `shearBareToCow = false` after a restart)
 - [ ] **MB-101 JEI breeding outputs:** rosebloom egg -> pages for rosebloom + rosebloom -> rosebloom 100%, rosebloom + lilybloom -> peonybloom 35% / random 65%, the random-calf page (no witherbloom); each parent shows its food cycling; moobloom + moobloom -> sunbloom 10% / moobloom 90%
