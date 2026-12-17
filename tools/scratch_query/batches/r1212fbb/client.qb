@@ -118,6 +118,7 @@ look FBB-34 owner: assets_cache_reuse shows the textured Frostbitten; the launch
 @fails the fetcher's failure path (must not throw out of the resource reload), the one-time warning (ClientPlayerNetworkEvent.LoggingIn or the first world join), FBConfig client spec ([assets] offline)
 bootexpect (?i)FrostbittenAssets.*(offline|unavailable|could not|failed|skipp)
 do {"macro": "clean_shot"}
+bootexpect FrostbittenAssets: the freezing particle uses vanilla sprites
 bootexpect \[CHAT\].*frostbittenbackport_assets
 do {"wait": 100}
 do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
@@ -127,6 +128,8 @@ do {"look": {"from": "45.5 101.62 0", "yaw": 0, "pitch": 10}}
 do {"fly": true}
 do {"wait": 40}
 do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
+do {"cmd": "particle frostbittenbackport:freezing 45.5 101.5 3 0.5 0.5 0.2 0 60"}
+do {"wait": 5}
 shot assets_offline
 do {"cmd": "kill @e[tag=c35]", "allow_fail": true}
 do {"macro": "clean_shot_end"}

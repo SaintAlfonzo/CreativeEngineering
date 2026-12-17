@@ -62,6 +62,13 @@ public final class AssetCacheTest {
 			check(none.pack() == null && none.missing() > 0, "a failed first build serves no pack and counts the missing files");
 			check(!Files.exists(empty.resolve(AssetCache.DIR + "/pack")), "no partial pack left behind");
 		}
+		// Minecraft stops when a particle definition is missing (creative-split #21): each needs a stand-in in the jar
+		for (AssetManifest.Entry e : m.entries()) {
+			if (!e.target().startsWith("particles/")) continue;
+			try (java.io.InputStream in = AssetCache.class.getResourceAsStream("/frostbittenbackport/fallback/assets/frostbittenbackport/" + e.target())) {
+				check(in != null && new String(in.readAllBytes()).contains("\"minecraft:"), "stand-in for " + e.target());
+			}
+		}
 		System.out.println(fails == 0 ? "AssetCacheTest: all passed" : "AssetCacheTest: " + fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
 	}

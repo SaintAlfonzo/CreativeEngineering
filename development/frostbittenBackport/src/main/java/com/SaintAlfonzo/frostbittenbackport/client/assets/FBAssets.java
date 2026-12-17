@@ -19,18 +19,25 @@ import net.minecraftforge.resource.PathPackResources;
 import org.slf4j.Logger;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
  * Client only: builds the Minecraft 26.4 asset cache ({@link AssetCache}) when the resource packs are first gathered, and
- * serves it as a hidden, always-on resource pack just above vanilla. Without it the game still loads; the player gets
- * one chat warning per launch, and the next launch tries again.
+ * serves it as a hidden, always-on resource pack. Without it the game still loads; the player gets one chat warning per
+ * launch, and the next launch tries again. Missing textures, models and sounds only log a warning, but Minecraft stops
+ * when a particle has no definition file: while the cache has none, the jar's {@link #FALLBACK_ID} pack (our definition,
+ * drawn with vanilla sprites) is served. It is a pack of its own because the cache pack can sit below the mod jar's
+ * resources, where a definition in the jar would hide the 26.4 one.
  */
 public final class FBAssets {
 	private FBAssets() {}
 
 	private static final Logger LOG = LogUtils.getLogger();
 	public static final String PACK_ID = FrostbittenBackport.MOD_ID + "_assets";
+	public static final String FALLBACK_ID = FrostbittenBackport.MOD_ID + "_fallback";
+	/** The only kind of file whose absence stops the game. */
+	private static final String PARTICLE = "assets/" + FrostbittenBackport.MOD_ID + "/particles/freezing.json";
 	private static AssetCache.Result result;
 	private static boolean warned;
 
@@ -41,17 +48,30 @@ public final class FBAssets {
 			r = result = build();
 		}
 		Path pack = r.pack();
-		if (pack == null) return;
-		event.addRepositorySource((consumer, constructor) -> {
-			try (PathPackResources probe = new PathPackResources(PACK_ID, pack)) {
-				PackMetadataSection meta = probe.getMetadataSection(PackMetadataSection.SERIALIZER);
-				if (meta == null) throw new IOException("no pack.mcmeta");
-				consumer.accept(constructor.create(PACK_ID, Component.literal("Frostbitten Backport: Minecraft " + AssetCache.VERSION + " assets"),
-						true, () -> new PathPackResources(PACK_ID, pack), meta, Pack.Position.BOTTOM, PackSource.BUILT_IN, true));
-			} catch (IOException e) {
-				LOG.warn("FrostbittenAssets: cache pack unreadable ({}); delete {} to rebuild it", e.getMessage(), AssetCache.DIR);
+		boolean served = pack != null
+				&& add(event, PACK_ID, pack, "Frostbitten Backport: Minecraft " + AssetCache.VERSION + " assets");
+		if (!served || !Files.isRegularFile(pack.resolve(PARTICLE))) {
+			Path fallback = ModList.get().getModFileById(FrostbittenBackport.MOD_ID).getFile()
+					.findResource(FrostbittenBackport.MOD_ID, "fallback");
+			if (add(event, FALLBACK_ID, fallback, "Frostbitten Backport: stand-ins")) {
+				LOG.info("FrostbittenAssets: the freezing particle uses vanilla sprites");
 			}
-		});
+		}
+	}
+
+	/** Adds the folder as a hidden, always-on pack; false when it is no readable pack. */
+	private static boolean add(AddPackFindersEvent event, String id, Path root, String title) {
+		PackMetadataSection meta;
+		try (PathPackResources probe = new PathPackResources(id, root)) {
+			meta = probe.getMetadataSection(PackMetadataSection.SERIALIZER);
+			if (meta == null) throw new IOException("no pack.mcmeta");
+		} catch (IOException e) {
+			LOG.warn("FrostbittenAssets: pack {} unreadable ({}); delete {} to rebuild the cache", id, e.getMessage(), AssetCache.DIR);
+			return false;
+		}
+		event.addRepositorySource((consumer, constructor) -> consumer.accept(constructor.create(id, Component.literal(title),
+				true, () -> new PathPackResources(id, root), meta, Pack.Position.BOTTOM, PackSource.BUILT_IN, true)));
+		return true;
 	}
 
 	private static AssetCache.Result build() {

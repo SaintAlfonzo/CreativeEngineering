@@ -28,6 +28,11 @@ Written 2026-12-06 at part A. Row status lives in `todo.csv`; this note keeps se
 - `AddPackFindersEvent` (client resources) runs before Forge loads the client configs: a `ForgeConfigSpec` value read
   there is silently its default (`creative-split #21`, scratch r1215). `FBClientConfig.readEarly` reads the toml itself.
   The cache build is synchronous in that handler (first launch waits for the download on the loading screen).
+- Missing assets: only a registered particle type without `particles/<id>.json` stops the client (`ParticleEngine` throws
+  out of the resource reload); missing models, block states, sprites and sounds log a warning. A new 26.4 particle needs a
+  stand-in in `src/main/resources/frostbittenbackport/fallback/` (`tools/test_frostbitten_assets.sh` checks it). Never put it
+  under `assets/`: the cache pack can load below the mod jar (seen: `frostbittenbackport_assets, Default, Mod Resources`)
+  and the stand-in would win (`creative-split #22`).
 - 26.4 particle definitions name sprites without the `particle/` folder (`minecraft:freezing_0`); `AssetBuilder`
   special-cases `particles/`. Shaped recipes from 26.4 have ragged patterns (`"#"`, `"##"`, `"###"`); 1.19.2 needs
   equal-width rows.

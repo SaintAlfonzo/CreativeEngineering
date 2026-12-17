@@ -134,6 +134,8 @@ armor textures copied, 169 sounds, 56 models, block states and the particle file
 block item models made from 26.4's item definitions). The pack is swapped in only when complete; a manifest change
 rebuilds it. Failure: the game loads without the 26.4 art and sounds, the log has a `FrostbittenAssets` warning, one
 yellow chat line names the cache folder, and the next launch tries again (an older complete cache is still served).
+Without a cache the freezing particle uses vanilla sprites (the jar's `frostbittenbackport/fallback/` pack): Minecraft
+stops at the loading screen when a particle has no definition file, the one kind of missing asset it does not survive.
 `[assets] offline = true` uses nothing but `localJar`. The server never downloads; worldgen, loot and tag data stay in
 the jar. Measured 2026-12-12: download build 8 s, cache 4.1 MB; jar 254 KB.
 
@@ -312,7 +314,7 @@ only; launch order in the file header). Jar defaults apply (empty config: `[iceC
   (needed files only, no jar kept), and the Frostbitten, Parched and blocks are textured, sounds play.
 - [ ] **FBB-34 Cache reuse:** the second launch logs the cache and downloads nothing.
 - [ ] **FBB-35 Offline:** with `[assets] offline = true` and no cache the game still loads, one chat warning names the
-  cache folder and the log says the assets are unavailable; the next launch with the network allowed fetches them.
+  cache folder and the log says the assets are unavailable; `/particle frostbittenbackport:freezing` shows small puffs; the next launch with the network allowed fetches them.
 - [ ] **FBB-36 Local jar:** `[assets] localJar` naming a 26.4 client jar (offline on) fills the cache from that jar.
 - [ ] **FBB-37 Mob looks:** the Frostbitten with its frost layer; the baby Frostbitten in the 26.1 baby zombie mesh with
   the 26.4 baby texture and no frost layer, drawn by the jar; the Parched; names of both spawn eggs, the ice ball and
