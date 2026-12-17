@@ -66,7 +66,10 @@ import java.util.function.Consumer;
  * <p>NBT variants follow their item, except where a node's {@code nbt} entries name them: an item stack whose tag
  * holds every key and value of an entry sits at that node (the entry with the most keys wins; on a tie the first in
  * definition order). Inside the node: by the plain item's own place in the pack order, then the entry's position.
- * Creative Oxidation's staged copper items use it (jei_ordering.md 12.7).
+ * With {@code besideParent: true} on the node the variants sit right after their plain item instead, in entry order,
+ * wherever that item is: they take its whole key and differ only in {@link Key#variant}. The definition's {@code follow}
+ * map does the same for items with ids of their own (parent id -> ids after it). Creative Oxidation's staged copper
+ * items and every copper family use these (jei_ordering.md 12.7).
  *
  * <p>Sorted (by {@code mixin.JeiStarterMixin} / {@code JeiIngredientFilterMixin}) when JEI has finished starting,
  * which is after KubeJS's runtime adds and hides, and again when a mod adds ingredients later; JEI's own sort runs
@@ -176,7 +179,7 @@ public final class PackIngredientOrder {
 			Placements placed = placements();
 			List<IListElement<?>> elements = new ArrayList<>(allElements(target));
 			plainItems.clear();
-			if (!placed.nbtRules.isEmpty()) {
+			if (!placed.nbtRules.isEmpty() || !definition.follow.isEmpty()) {
 				for (IListElement<?> element : elements) {
 					if (element.getTypedIngredient().getIngredient() instanceof ItemStack stack && !stack.hasTag()) {
 						plainItems.putIfAbsent(stack.getItem(), element);
@@ -230,20 +233,32 @@ public final class PackIngredientOrder {
 		long fallback = jei != null ? jei : (long) Integer.MAX_VALUE + element.getCreatedIndex();
 
 		ResourceLocation id = safeId(helper, ingredient);
+		Follow follow = ingredient instanceof ItemStack && id != null ? definition.follow.get(id) : null;
+		if (follow != null) {
+			IListElement<?> parent = plainItems.get(Registry.ITEM.get(follow.parent));
+			if (parent != null && parent != element) return baseKey(parent, manager, placed).beside(follow.variant, fallback);
+		}
 		if (ingredient instanceof ItemStack stack && stack.getTag() != null && !placed.nbtRules.isEmpty()) {
 			NbtRule rule = placed.nbtRuleFor(stack.getTag());
 			if (rule != null) {
 				IListElement<?> plain = plainItems.get(stack.getItem());
-				Key base = plain != null && plain != element ? keys.get(plain) : null;
-				if (base == null && plain != null && plain != element) {
-					base = keyOf(plain, manager, placed); // plain items never match a rule, so no recursion
-					keys.put(plain, base);
-				}
-				if (base == null) base = idKey(element, typeRank, fallback, helper, ingredient, id, placed, typeKey);
+				Key base = plain != null && plain != element ? baseKey(plain, manager, placed)
+						: idKey(element, typeRank, fallback, helper, ingredient, id, placed, typeKey);
+				if (rule.besideParent) return base.beside(rule.index + 1, fallback);
 				return new Key(typeRank, rule.placement.atEnd, rule.placement.ranks, rule.placement.names, new Object[]{base, rule.index}, fallback);
 			}
 		}
 		return idKey(element, typeRank, fallback, helper, ingredient, id, placed, typeKey);
+	}
+
+	/** The key of a plain (NBT-less) item another one is placed by. No recursion: no tag, no rule; a parent follows nobody. */
+	private static Key baseKey(IListElement<?> plain, IIngredientManager manager, Placements placed) {
+		Key base = keys.get(plain);
+		if (base == null) {
+			base = keyOf(plain, manager, placed);
+			keys.put(plain, base);
+		}
+		return base;
 	}
 
 	/** The key from the ingredient's id alone (jei tags, then lists); NBT variants share it. */
@@ -321,8 +336,26 @@ public final class PackIngredientOrder {
 	// Sort key
 	// ------------------------------------------------------------------------------------------------
 
-	private record Key(int typeRank, boolean atEnd, @Nullable int[] ranks, @Nullable String[] names, Object[] leaf, long fallback)
-			implements Comparable<Key> {
+	/**
+	 * {@code variant}: 0 for an item in its own place, 1 and up for one that sits beside its parent and carries the
+	 * parent's other fields; {@code own}: the element's own fallback, the last tie break between such elements.
+	 */
+	private record Key(int typeRank, boolean atEnd, @Nullable int[] ranks, @Nullable String[] names, Object[] leaf, long fallback,
+					   int variant, long own) implements Comparable<Key> {
+
+		Key(int typeRank, boolean atEnd, @Nullable int[] ranks, @Nullable String[] names, Object[] leaf, long fallback) {
+			this(typeRank, atEnd, ranks, names, leaf, fallback, 0, fallback);
+		}
+
+		Key beside(int variant, long own) {
+			return new Key(typeRank, atEnd, ranks, names, leaf, fallback, variant, own);
+		}
+
+		private int compareEnd(Key o) {
+			int c = Long.compare(fallback, o.fallback);
+			if (c == 0) c = Integer.compare(variant, o.variant);
+			return c != 0 ? c : Long.compare(own, o.own);
+		}
 
 		@Override
 		@SuppressWarnings({"unchecked", "rawtypes"})
@@ -333,7 +366,7 @@ public final class PackIngredientOrder {
 			if (c != 0) return c;
 			if (ranks == null || o.ranks == null) {
 				if (ranks != o.ranks) return ranks == null ? 1 : -1; // placed first
-				return Long.compare(fallback, o.fallback);
+				return compareEnd(o);
 			}
 			int len = Math.min(ranks.length, o.ranks.length);
 			for (int i = 0; i < len; i++) {
@@ -351,7 +384,7 @@ public final class PackIngredientOrder {
 						: leaf[i].getClass().getName().compareTo(o.leaf[i].getClass().getName());
 				if (c != 0) return c;
 			}
-			return Long.compare(fallback, o.fallback);
+			return compareEnd(o);
 		}
 	}
 
@@ -370,6 +403,8 @@ public final class PackIngredientOrder {
 		final List<Map<String, JsonElement>> nbt = new ArrayList<>();
 		/** {@code atEnd}: this node and its children sort after every unplaced ingredient of the type. */
 		boolean atEnd;
+		/** {@code besideParent}: the {@code nbt} variants sit right after their plain item, not at this node. */
+		boolean besideParent;
 		final Map<String, Node> children = new LinkedHashMap<>();
 
 		Node(String type, List<String> path, @Nullable List<String> sort, @Nullable List<String> modOrder) {
@@ -399,7 +434,7 @@ public final class PackIngredientOrder {
 	}
 
 	static final class Definition {
-		static final Definition EMPTY = new Definition(List.of(), List.of(), Map.of(), Map.of());
+		static final Definition EMPTY = new Definition(List.of(), List.of(), Map.of(), Map.of(), Map.of());
 
 		final List<String> types;
 		final List<String> modOrder;
@@ -407,13 +442,16 @@ public final class PackIngredientOrder {
 		final Map<String, Node> roots;
 		/** type key -> ids the pack leaves out of JEI on purpose (never added, so not a runtime hide). */
 		final Map<String, List<ResourceLocation>> packHidden;
+		/** Item id -> the item it sits beside. A parent that itself follows another item is dropped (no chains). */
+		final Map<ResourceLocation, Follow> follow;
 
 		Definition(List<String> types, List<String> modOrder, Map<String, Node> roots,
-				   Map<String, List<ResourceLocation>> packHidden) {
+				   Map<String, List<ResourceLocation>> packHidden, Map<ResourceLocation, Follow> follow) {
 			this.types = types;
 			this.modOrder = modOrder;
 			this.roots = roots;
 			this.packHidden = packHidden;
+			this.follow = follow;
 		}
 
 		int typeRank(String typeKey) {
@@ -444,7 +482,22 @@ public final class PackIngredientOrder {
 					packHidden.put(e.getKey(), strings(e.getValue()).stream().map(ResourceLocation::new).toList());
 				}
 			}
-			return new Definition(types, modOrder, roots, packHidden);
+			Map<ResourceLocation, Follow> follow = new HashMap<>();
+			if (obj.has("follow") && obj.getAsJsonObject("follow").has("item")) {
+				for (Map.Entry<String, JsonElement> e : obj.getAsJsonObject("follow").getAsJsonObject("item").entrySet()) {
+					ResourceLocation parent = ResourceLocation.tryParse(e.getKey());
+					if (parent == null) continue;
+					int variant = 0;
+					for (String child : strings(e.getValue())) {
+						variant++;
+						ResourceLocation rl = ResourceLocation.tryParse(child);
+						if (rl != null && !rl.equals(parent)) follow.putIfAbsent(rl, new Follow(parent, variant));
+					}
+				}
+				Set<ResourceLocation> followers = Set.copyOf(follow.keySet());
+				follow.values().removeIf(f -> followers.contains(f.parent));
+			}
+			return new Definition(types, modOrder, roots, packHidden, follow);
 		}
 
 		private static void addChildren(Node parent, JsonArray children) {
@@ -461,6 +514,7 @@ public final class PackIngredientOrder {
 					if (rl != null) node.listIndex.putIfAbsent(rl, node.listIndex.size());
 				}
 				node.atEnd = o.has("atEnd") && o.get("atEnd").getAsBoolean();
+				node.besideParent = o.has("besideParent") && o.get("besideParent").getAsBoolean();
 				if (o.has("nbt") && o.get("nbt").isJsonArray()) {
 					for (JsonElement entry : o.getAsJsonArray("nbt")) {
 						if (!entry.isJsonObject() || entry.getAsJsonObject().size() == 0) continue;
@@ -551,7 +605,7 @@ public final class PackIngredientOrder {
 			Node items = def.roots.get("item");
 			if (items != null) items.forEach(node -> {
 				for (int i = 0; i < node.nbt.size(); i++) {
-					p.nbtRules.add(new NbtRule(node.nbt.get(i), i, p.placementFor(def, "item", node.path, "nbt")));
+					p.nbtRules.add(new NbtRule(node.nbt.get(i), i, node.besideParent, p.placementFor(def, "item", node.path, "nbt")));
 				}
 			});
 			def.roots.values().forEach(root -> root.forEach(node -> {
@@ -623,13 +677,18 @@ public final class PackIngredientOrder {
 		}
 	}
 
+	/** One entry of the definition's {@code follow} map: the item to sit beside and the place after it, from 1. */
+	record Follow(ResourceLocation parent, int variant) {}
+
 	/** One {@code nbt} entry of an item node: the tag must hold each key with that value. */
 	static final class NbtRule {
 		final Map<String, JsonElement> match;
 		final int index;
+		final boolean besideParent;
 		final Placement placement;
 
-		NbtRule(Map<String, JsonElement> match, int index, Placement placement) {
+		NbtRule(Map<String, JsonElement> match, int index, boolean besideParent, Placement placement) {
+			this.besideParent = besideParent;
 			this.match = match;
 			this.index = index;
 			this.placement = placement;

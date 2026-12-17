@@ -20,6 +20,26 @@
 	check('b: 33 copper splashing recipes', ids.filter(function (id) { return /^creativeoxidation:createsplashing\/[a-z_]+$/.test(id) }).length === 33)
 	check('b: Copper Splashing names kept', !!byId['creativeoxidation:createsplashing/copper_block_exposed']
 		&& !!byId['creativeoxidation:createsplashing/cut_copper_vertical_slab_oxidized'])
+	// b: the 23 families of other mods (jei-ordering #12, SQ-OXD-28), one folder per namespace
+	var fan = { everythingcopper: 51, metalfences: 6, twigs: 3, architects_palette: 3, dramaticdoors: 6 }
+	Object.keys(fan).forEach(function (ns) {
+		var n = count('creativeoxidation:createsplashing/' + ns + '/')
+		check('b: ' + fan[ns] + ' ' + ns + ' washing recipes', n === fan[ns], n)
+	})
+	check('34 copper families', global.copperFamilies.length === 34, global.copperFamilies.length)
+	check('136 waxed ids, none twice', (function () {
+		var seen = {}
+		global.copperFamilies.forEach(function (c) { c.waxed.concat(c.stages).forEach(function (id) { seen[id] = true }) })
+		return Object.keys(seen).length === 272 && Object.keys(seen).every(function (id) { return /copper/.test(id) })
+	})())
+	var d2 = byId['creativeoxidation:createsplashing/dramaticdoors/tall_ec_copper_door_weathered']
+	check('tall copper door exposed -> weathered', d2 && d2.out === 'dramaticdoors:tall_ec_weathered_copper_door'
+		&& d2.in[0] === 'dramaticdoors:tall_ec_exposed_copper_door', JSON.stringify(d2))
+	var an = byId['creativeoxidation:createsplashing/everythingcopper/chipped_copper_anvil_exposed']
+	check('chipped anvil clean -> exposed', an && an.out === 'everythingcopper:chipped_exposed_copper_anvil'
+		&& an.in[0] === 'everythingcopper:chipped_copper_anvil', JSON.stringify(an))
+	check('12 Dreams and Desires washing recipes removed', __removed.length === 12
+		&& __removed.indexOf('create_dd:splashing/exposed_copper') >= 0 && __removed.indexOf('create_dd:splashing/copper_block') >= 0, __removed.join())
 	// c: 35 staged items x 3 steps x (spout + fan) (R50: no coins)
 	check('c: 105 staged spout recipes', count('creativeoxidation:createfilling/staged/') === 105, count('creativeoxidation:createfilling/staged/'))
 	check('c: 105 staged splashing recipes', count('creativeoxidation:createsplashing/staged/') === 105, count('creativeoxidation:createsplashing/staged/'))

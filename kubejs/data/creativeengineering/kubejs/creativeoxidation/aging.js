@@ -7,8 +7,9 @@
 // member as Creative Brewing's members), copied into the Creative Engineering jar.
 //
 //   a. Spout 250 mB water on vanilla and Create copper (the 30 recipes of the dropped create_oxidized 0.1.1 jar)
-//   b. Fan splashing on vanilla and Create copper (Create: Copper Splashing port, moved from
-//      kubejs/server_scripts/other/feature_ports.js, recipes unchanged; ids were creativecompat:createsplashing/)
+//   b. Fan splashing on every copper family with separate items (global.copperFamilies): vanilla, Create and Quark (Create:
+//      Copper Splashing port, ids were creativecompat:createsplashing/), Everything Copper, Metal Fences, Twigs,
+//      Architect's Palette and Dramatic Doors (R78, jei-ordering #12): 34 families x 3 = 102 recipes
 //   c. Staged Create, Create Deco and Design n' Decor copper blocks: spout and fan splashing with the
 //      creativeoxidation:staged input (R10: "unaffected" matches only an item with no stage tag) and the stage in the
 //      result's NBT (CreativeOxidationStage); 35 items x 3 stages x 2 = 210 recipes
@@ -21,23 +22,27 @@ ServerEvents.recipes(e => {
 	var water = () => Fluid.of(f.water, 250)
 	var count = 0
 
-	// a + b: vanilla and Create copper. The spout set is the old jar's 10 shapes; splashing adds Quark's cut copper
-	// vertical slab (the dict drops it when Quark is absent).
-	var spoutShapes = ['copper_shingle_slab', 'copper_shingle_stairs', 'copper_shingles', 'copper_tile_slab', 'copper_tile_stairs',
-		'copper_tiles', 'cut_copper', 'cut_copper_slab', 'cut_copper_stairs']
-	var copperChains = [['copper_block', [i.block_copper, i.exposed_copper, i.weathered_copper, i.oxidized_copper], true]]
-	spoutShapes.concat(['cut_copper_vertical_slab']).forEach(shape => {
-		copperChains.push([shape, [i[shape], i['exposed_' + shape], i['weathered_' + shape], i['oxidized_' + shape]], shape !== 'cut_copper_vertical_slab'])
-	})
+	// a + b: copper whose stages are separate items (global.copperFamilies, Creative Engineering startup script
+	// func/copper_families.js). Spout: the old jar's 10 vanilla and Create shapes. Fan: every family, one stage per wash
+	// (R78; all but SecurityCraft's reinforced copper).
 	var stepNames = ['exposed', 'weathered', 'oxidized']
-	copperChains.filter(c => global.has(c[1])).forEach(c => {
-		var name = c[0], chain = c[1], spout = c[2]
+	global.copperFamilies.filter(c => global.has(c.stages)).forEach(c => {
 		for (var s = 0; s < 3; s++) {
-			// b keeps the Copper Splashing ids' names (copper_block_exposed, <shape>_exposed)
-			R.createSplashing(Item.of(chain[s + 1]), chain[s], e, name + '_' + stepNames[s]); count++
-			if (spout) { R.createFilling(Item.of(chain[s + 1]), [chain[s], water()], e, name + '_' + stepNames[s]); count++ }
+			// b keeps the Copper Splashing ids' names (copper_block_exposed, <shape>_exposed); other mods' copper:
+			// <namespace>/<clean item>_exposed
+			R.createSplashing(Item.of(c.stages[s + 1]), c.stages[s], e, c.name + '_' + stepNames[s]); count++
+			if (c.create) { R.createFilling(Item.of(c.stages[s + 1]), [c.stages[s], water()], e, c.name + '_' + stepNames[s]); count++ }
 		}
 	})
+	// Create: Dreams and Desires ships the same 12 washing recipes for vanilla copper: one recipe per input
+	if (global.has('create_dd')) {
+		;['copper_block', 'cut_copper', 'cut_copper_slab', 'cut_copper_stairs'].forEach(shape => {
+			;['', 'exposed_', 'weathered_'].forEach(stage => {
+				var from = shape === 'copper_block' && stage ? stage + 'copper' : stage + shape
+				R.remove({ id: 'create_dd:splashing/' + from }, e)
+			})
+		})
+	}
 
 	// c: staged copper blocks (the items of OxidationTargets; glass and encased fluid pipes have no item of their own)
 	var stagedItems = [i.copper_casing, i.cr_pipe, i.mechanical_pump, i.smart_fluid_pipe, i.cr_fluid_valve, i.copper_valve_handle,

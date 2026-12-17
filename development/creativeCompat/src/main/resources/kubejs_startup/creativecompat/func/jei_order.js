@@ -18,6 +18,8 @@
 //     },
 //     packHidden: { fluid: [ids] },                           // left out of JEI on purpose (never added); the report
 //                                                             // counts them as hidden by the pack
+//     follow: { item: { parentId: [ids] } },                  // items only: these ids sit right after parentId, in this
+//                                                             // order, wherever it is (placed or not); wins over tags
 //   }
 //   node: {
 //     id:       'copper',                                     // path segment: lowercase a-z 0-9 _
@@ -39,6 +41,8 @@
 //                                                             //   Values: string, number, boolean (a byte 0/1 tag)
 //     atEnd:    true,                                         // this node and its children sort after every unplaced
 //                                                             //   ingredient of the type (the end of the list)
+//     besideParent: true,                                     // with nbt: the variants sit right after their plain item,
+//                                                             //   in entry order, instead of at this node
 //   }
 // A node holds its own members before its children's. Multiblocks have no registry: their nodes place by `list`
 // only. An ingredient's deepest creativecompat:jei/... tag is its place; see the writeup for conflicts.
@@ -51,7 +55,7 @@ global.jeiOrder = {
 	TAG_REGISTRY: { item: 'item', fluid: 'fluid', effect: 'mob_effect', multiblock: null },
 	SORT_MODES: ['list', 'mod', 'name', 'alphabetical', 'creative'],
 
-	_def: { types: [], modOrder: [], trees: {}, packHidden: {} },
+	_def: { types: [], modOrder: [], trees: {}, packHidden: {}, follow: {} },
 
 	// set the definition (startup_scripts/jei/order.js); checks it and keeps a plain copy
 	define(def) {
@@ -60,6 +64,7 @@ global.jeiOrder = {
 			modOrder: this._strings(def.modOrder),
 			trees: {},
 			packHidden: {},
+			follow: {},
 		}
 		const trees = def.trees || {}
 		Object.keys(trees).forEach(type => {
@@ -68,6 +73,12 @@ global.jeiOrder = {
 		})
 		const hidden = def.packHidden || {}
 		Object.keys(hidden).forEach(type => { out.packHidden[type] = this._strings(hidden[type]) })
+		const follow = def.follow || {}
+		Object.keys(follow).forEach(type => {
+			if (type !== 'item') console.warn('global.jeiOrder: follow "' + type + '", only item is read')
+			out.follow[type] = {}
+			Object.keys(follow[type]).forEach(parent => { out.follow[type][String(parent)] = this._strings(follow[type][parent]) })
+		})
 		this._def = out
 		let n = 0
 		Object.keys(out.trees).forEach(type => this.walk(type, () => n++))
@@ -146,6 +157,10 @@ global.jeiOrder = {
 				})
 			}
 			if (node.atEnd) out.atEnd = true
+			if (node.besideParent) {
+				out.besideParent = true
+				if (!node.nbt) console.warn('global.jeiOrder: ' + type + ' node "' + path + '" has `besideParent` but no `nbt`')
+			}
 			if (node.from) out.from = this._strings(node.from)
 			if (node.except) out.except = this._strings(node.except)
 			if (node.except && !node.from) console.warn('global.jeiOrder: ' + type + ' node "' + path + '" has `except` but no `from`')

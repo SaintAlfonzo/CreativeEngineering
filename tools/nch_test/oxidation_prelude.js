@@ -21,3 +21,7 @@ Java.loadClass = function (n) {
 	if (n === 'com.SaintAlfonzo.creativeoxidation.OxidationConfig') return { waterAging: function () { return true } };
 	return {};
 };
+// aging.js removes Create: Dreams and Desires' copper washing recipes (jei-ordering #12)
+var __removed = [];
+__E.remove = function (filter) { __removed.push(filter && filter.id) };
+__E.findRecipes = __E.findRecipes || function () { return { iterator: function () { return { hasNext: function () { return false } } } } };
