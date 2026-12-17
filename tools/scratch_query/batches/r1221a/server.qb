@@ -192,7 +192,7 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item
 @absent creativeengineering:rose_gold_sheet_metal creativeengineering:rose_gold_sheet_slab creativeengineering:rose_gold_sheet_slab_vert creativeengineering:rose_gold_sheet_stairs creativeengineering:rose_gold_bars creativeengineering:rose_gold_mesh_fence creativeengineering:rose_gold_hull creativeengineering:rose_gold_catwalk creativeengineering:rose_gold_catwalk_stairs creativeengineering:rose_gold_ladder creativeengineering:rose_gold_support creativeengineering:yellow_rose_gold_lamp creativeengineering:red_rose_gold_lamp creativeengineering:green_rose_gold_lamp creativeengineering:blue_rose_gold_lamp (new blocks of the build)
 > forceload add 90784 27984 90831 28031
 sleep 2
-> cdevtest reg block creativeengineering:.*rose_gold.*
+> cdevtest reg block creativeengineering:(?!rose_gold_dust).*rose_gold.*
 expect verb=reg kind=block regex=\S*rose_gold\S* n=15\b
 > cdevtest place 90800 -60 28000 creativeengineering:rose_gold_sheet_metal flags=18
 > cdevtest loot 90800 -60 28000 tool=minecraft:iron_pickaxe
