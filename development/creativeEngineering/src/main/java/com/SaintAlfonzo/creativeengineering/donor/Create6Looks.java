@@ -197,6 +197,8 @@ public final class Create6Looks {
 		textures(out, "item/", "linked_controller", "linked_controller_powered");
 		// #223 item hatch: new sprites, Create 0.5.1 has none of these names
 		textures(out, "block/", "hatch", "hatch_closed", "hatch_open");
+		// the open model names the closed one, under Create's name, as its parent
+		models(out, "block/item_hatch/", "block_closed");
 		return out;
 	}
 
