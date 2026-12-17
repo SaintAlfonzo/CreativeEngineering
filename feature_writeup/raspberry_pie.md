@@ -507,7 +507,7 @@ Losses from a confirmed paid action were already listed on the confirm panel; th
   are not shown here (they appear grayed on the effect screen). Hover gives the tooltip
   (effect, level, source, threshold).
 - Click: opens the effect screen.
-- Lock/unlock with Shift+T (toggle, the same key as TrashSlot's; both widgets lock and unlock together by default). Unlocked: drag it anywhere, and while dragging it
+- Lock/unlock with Shift+T (not when the pointer is on a filled slot: there Shift+T shares the item in chat, [pets.md](pets.md); toggle, the same key as TrashSlot's; both widgets lock and unlock together by default). Unlocked: drag it anywhere, and while dragging it
   snaps to the inventory edges horizontally and vertically at the same time, with TrashSlot's snappy feel. Locked: it
   stays put and clicks open the screen. Position and lock state saved per client (client config).
 - Hidden while the Curios panel or the recipe book is open.

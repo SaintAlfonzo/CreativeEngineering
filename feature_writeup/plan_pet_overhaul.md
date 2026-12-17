@@ -192,3 +192,10 @@ used while the same cat is in the DI queue.
   summoned owned cat sits (Cozy's swap), and Cozy refuses Wander for a cat without a home.
 - 2026-12-16: every row that PET-53 does not rule out is built, installed and tested, `largecontent/mod-additions #34` stays In
   Progress. Left for the owner: looks CQ-PET-01 to -03 ([user_checks.md](testing/user_checks.md)) and PETS-01 to PETS-13 in game.
+
+## Closing note (2026-12-17, plan 4 docs pass)
+
+Plan 4 is closed in the docs: [pets.md](pets.md) and [cozy_cats.md](cozy_cats.md) (10.1) describe the build, the tests are
+`PETS-14` to `PETS-16` and [user_checks.md](testing/user_checks.md) (CQ-PET-11 to -16), the changelog has its bullets.
+Server rows all pass; the client looks are the owner's. Left open: `mod-integration #133` stays at Testing, CQ-PET-10
+(Shift + T item share) fails in [scratch_run_2026-12-17.md](testing/scratch_run_2026-12-17.md) section 14.

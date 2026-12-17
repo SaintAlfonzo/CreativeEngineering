@@ -162,6 +162,13 @@
 
 - **New:** Pet Beds bring back every pet whole the morning after its death [cats lost their data]; bedless and lost pets return at a Wayward Lantern, placed, worn or held. Large Pet Beds and the Hay Bed do the same for horses. Pet Beds replace Cat Beds and Cat Collars.
 - **New:** Pet news shows above the hotbar, and hovering a pet's name in chat shows its stats. Tamed cats nap half the time, bring gifts by biome and shed Cat Whiskers, which brew Cat's Grace.
+- **Changed:** Cat care reworked:
+  - An empty-hand click on your cat cycles Sit, Follow, Wander and Guard [Sit and Follow only] with a line above the hotbar; a cat without a Pet Bed switches between Sit and Follow.
+  - Cats have genders again [none], any two tame cats breed, and the totem re-roll works only while sneaking.
+  - Cats refuse raw pufferfish, lionfish, fugu and flesh, and accept every other raw meat and fish.
+  - Fixed Yarn Balls ignored by hungry or napping cats, and favorite foods of Ancient Fish that no longer exist.
+  - Cats carry loose items around and knock them about, never onto lava or the void; the Cat Care Guide has 16 pages of this pack's own text.
+- **New:** Shift + T on a hovered item or in view of a mob shares it in chat, with its picture and tooltip on hover [Quark shared items only, trusting the client]; a pet shows its stats card and a wild mob its name, type and health.
 
 ## Copper Tools <!-- icon: minecraft:copper_ingot -->
 

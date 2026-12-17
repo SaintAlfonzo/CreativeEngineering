@@ -60,6 +60,15 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
   speed and jump height (`PetCard`, `client/PetCardView`). The server answers only for pets, with what a player beside the
   pet could see, at most 5 times a second per player. With advanced tooltips (F3+H) the game's own lines show instead.
 
+- **Share in chat** (`share/ShareChat`, `client/ShareKeys`, `[share]` in the Compat config): Shift + T shares the item under
+  the pointer (any container screen) or the mob in view (in the world; with no mob the key opens chat as before). The
+  client sends only a slot or an entity id; the server reads the stack itself, so a forged item cannot be shared. One
+  cooldown per player on the server (`cooldownSeconds` 5), mobs within `mobRange` 16 and in line of sight. A shared pet's
+  name shows its card on hover; a shared wild mob shows name, type and health. Quark's own item sharing is cut off by
+  `QuarkItemSharingMixin` (its module stays on for the chat icons). Shift + T on a filled slot shares, anywhere else it
+  locks the trash slot and the food bar as before ([trashslot.md](trashslot.md), [raspberry_pie.md](raspberry_pie.md)).
+  Row `mod-integration #133` is still Testing: the key press did not reach the share code in the first client runs.
+
 ## 5. Cats
 
 - **Sleep** (`CatSleepGoal`, `[cats] sleepShare`, default 0.5): an idle tamed cat lies asleep for 1 to 4 minutes at a time,
@@ -80,6 +89,22 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
   Feather on a Stick, or hits the mob it holds, drops one at 20% (`whiskerFeatherChance`), one roll per cast. A drop
   starts a 1 day cooldown for that cat. Sitting, following and wild cats drop none on their own. Wander is Cozy's mode,
   which needs a home; on a cat without Cozy it is Domestication Innovation's wander command.
+- **Click modes** (`CatCozyCommandMixin`): an empty hand on your own cat goes Sit, Follow, Wander, Guard, Sit; a cat
+  without a usable Pet Bed goes Sit and Follow only, with a hint to link a bed. A hotbar line names the mode. Cozy's Stay
+  stays in the bed menu.
+- **Genders and breeding:** gender is on again (stats and tooltips show it) and any two tame cats breed whatever their
+  genders. The totem re-roll (class, health, gender; costs the totem and 50 to 100 % of affinity and bond) is on, only
+  while sneaking.
+- **Food:** the cat food tag holds the vanilla foods plus every raw meat and raw fish of the pack, minus fugu slice,
+  lionfish, pufferfish, Flesh That Hates flesh and mint chops. A favorite food can no longer be an Ancient Fish. Wheat,
+  feathers, Feather on a Stick and cat food (tag `creativecompat:cat_peace`) clear a grudge; with none, the click feeds.
+- **Yarn Ball:** a thrown ball is fetched also by a hungry cat and wakes a napping one within 16 blocks. Animals do not
+  eat or get hungry while unloaded.
+- **Items** (`CatItemPlayGoal`, rows `mob-and-block-tweaks #9`, `#10`): a tame, awake, standing cat picks up an inedible loose
+  item about every 3 minutes, carries it 5 to 10 blocks and drops it, or bats it around. Never food, items younger than
+  10 s, items meant for one player, display items or thrown Yarn Balls; never an edge above lava or the void. Off with
+  `mobGriefing` off.
+- **Cat Care Guide:** 16 pages of the pack's own text; tooltips on the Cat Treat, Yarn Ball and Cat Food Bowl.
 - **Cat's Grace** (Creative Common `effect/CatsGrace`, [effects.md](effects.md) 2.7): Potion of Swiftness II + Cat Whisker,
   90 s; redstone makes it 4 min; no level II.
 
@@ -108,3 +133,6 @@ owners). In game:
 - [ ] **PETS-11:** Drink a Potion of Cat's Grace and stand still for 3 s -> you turn invisible; look around: still invisible; walk, swing or open a chest -> visible again. Inventory and HUD show one icon, a calico cat face (placeholder)
 - [ ] **PETS-12:** Hover the potion and look the effect up in JEI -> Speed II, Jump Boost II, Fleet-Footed, Feather Feet and Invisibility while Still are listed
 - [ ] **PETS-13:** Cat Whisker in the inventory and on the ground -> your whisker art; the item floats and burns
+- [ ] **PETS-14:** Shift + T over a sword in the inventory, then in the world facing a pet and a cow -> one chat line each; hover shows the item tooltip, the pet's card, the cow's name, type and health
+- [ ] **PETS-15:** Click an own cat with an empty hand five times, with and without a linked Pet Bed -> Sit, Follow, Wander, Guard, Sit with a hotbar line each; without a bed Sit and Follow only
+- [ ] **PETS-16:** Drop sticks near a tame cat for a few minutes -> it carries or bats them, none ends on an edge above lava
