@@ -47,6 +47,8 @@ public final class Create6Looks {
 	private static final String PALETTES = CREATE + "textures/block/palettes/";
 	private static final List<String> WINDOW_PARTS = List.of("", "_connected", "_end", "_pane_top");
 	/** The item hatch's models (#223); they go over our plain ones (D22) and ask for Create's sprites. */
+	/** Its parent is the closed model, under Create's name: renamed to ours on the copy. */
+	private static final String OPEN_HATCH = "assets/" + CreativeEngineering.MODID + "/models/block/item_hatch/block_open.json";
 	private static final List<String> HATCH_MODELS = List.of("block/item_hatch/block_closed.json", "block/item_hatch/block_open.json");
 	/** The train map (#218) takes its trains from a sheet of its own and its small sprites from the widget sheet, which 0.5.1 also has. */
 	public static final ResourceLocation TRAIN_MAP = new ResourceLocation(CreativeEngineering.MODID, "textures/gui/train_map.png");
@@ -118,7 +120,9 @@ public final class Create6Looks {
 			wanted.forEach((from, to) -> {
 				byte[] bytes = donor.get(from);
 				if (bytes == null) LOGGER.warn("[creativeengineering] Create 6 donor jar has no {}", from);
-				else out.put(to, bytes);
+				else out.put(to, OPEN_HATCH.equals(to) ? new String(bytes, StandardCharsets.UTF_8)
+						.replace("\"create:block/item_hatch/block_closed\"", "\"" + CreativeEngineering.MODID + ":block/item_hatch/block_closed\"")
+						.getBytes(StandardCharsets.UTF_8) : bytes);
 			});
 			keepDreamsAndDesires(out);
 			trainMap = out.containsKey(packPath(TRAIN_MAP)) && out.containsKey(packPath(WIDGETS));
@@ -197,8 +201,6 @@ public final class Create6Looks {
 		textures(out, "item/", "linked_controller", "linked_controller_powered");
 		// #223 item hatch: new sprites, Create 0.5.1 has none of these names
 		textures(out, "block/", "hatch", "hatch_closed", "hatch_open");
-		// the open model names the closed one, under Create's name, as its parent
-		models(out, "block/item_hatch/", "block_closed");
 		return out;
 	}
 
