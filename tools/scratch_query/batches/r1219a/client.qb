@@ -253,7 +253,7 @@ shot oxidizer
 do {"screen": "close"}
 do {"tooltip_text": "creativeoxidation:copper_coating", "expect": "Copper Coating Spray"}
 do {"tooltip_text": "creativeoxidation:oxidizer", "expect": "Oxidizer Spray"}
-do {"tooltip_text": "creativeoxidation:oxidizer", "reject": "(?i)oxidiser|creativeoxidation:"}
+do {"tooltip_text": "creativeoxidation:oxidizer", "reject": "(?i)oxidiser|(item|block)\\.creativeoxidation\\."}
 do {"screen": "jei_recipes:creativeoxidation:copper_coating"}
 do {"wait": 10}
 shot filling
