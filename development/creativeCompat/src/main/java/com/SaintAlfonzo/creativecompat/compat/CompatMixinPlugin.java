@@ -110,6 +110,14 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CozyMessageGenderMixin", COZY),
 			Map.entry("CozyWitchlingGiftMixin", COZY),
 			Map.entry("CozyHomeNapMixin", COZY),
+			// food, forgiveness, Yarn Ball and Dreamer fixes (cats.CatCare)
+			Map.entry("CozyRecoveryInvoker", COZY),
+			Map.entry("CozyRecoveryItemsMixin", COZY),
+			Map.entry("CozyInteractionMixin", COZY),
+			Map.entry("CozyCatEntityMixin", COZY),
+			Map.entry("CozyDreamerBottlesMixin", COZY),
+			Map.entry("CozyFetchHungryMixin", COZY),
+			Map.entry("CozyYarnThrowMixin", COZY),
 			// vanilla cat -> Cozy cat swap deferred out of the entity load (server-stability #8, SF-D13)
 			Map.entry("CozyCatReplaceDeferMixin", COZY),
 			// Alex's Mobs giant squid never flees cachalot whales (it fights them, mobs/SquidsAndWhales)

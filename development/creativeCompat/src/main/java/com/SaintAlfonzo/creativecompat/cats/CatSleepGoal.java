@@ -67,6 +67,13 @@ public final class CatSleepGoal extends Goal {
 		return cat.goalSelector.getRunningGoals().anyMatch(goal -> goal.getGoal() instanceof CatSleepGoal);
 	}
 
+	/** Ends the nap of a standing cat. */
+	static void wake(Cat cat) {
+		cat.goalSelector.getRunningGoals().forEach(goal -> {
+			if (goal.getGoal() instanceof CatSleepGoal nap && !nap.sitting) nap.clock.sleepUntil = 0;
+		});
+	}
+
 	private static double share() {
 		return CompatConfig.CATS.sleepShare.get();
 	}
