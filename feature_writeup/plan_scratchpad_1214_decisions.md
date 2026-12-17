@@ -60,32 +60,6 @@ Nothing of these is built before you approve the doc. "Approve <doc>, rec" appro
 
 ### Investigations of 2026-12-16 (plan M; nothing built)
 
-**D91. Shipping containers** (`mod-integration #201`, [report](briefs/item_vault_containers.md)). Two Create addons have a
-shipping container that works like the item vault; neither has it for 1.19.2. The textures fit the vault without editing.
-- a) New blocks: an undyed container and 16 colors, made from a vault. The item vault keeps its look. **rec**
-- b) Only new textures: every item vault, also placed ones, looks like a container.
-- c) Skip.
-- Answer: the owner wants the two addons listed by name (`mod-integration #232`); stays open until D92 is checked (owner, 2026-12-16).
-
-**D92. Which container look** (only with D91 a or b). Pictures: [all looks](renders/item_vault_containers/looks.png).
-- a) Vibrant Vaults "Shipping Container", with door bars (row A). MIT. **rec**
-- b) Vibrant Vaults "Basic Shipping Container", plain doors (row B). MIT.
-- c) Create Deco 2 (row C). Its license differs by place: CC0, MIT and All Rights Reserved; the author would be asked first.
-- Answer: the owner asks whether the installed Create Deco already has shipping containers; if not, use the Vibrant Vaults jar in the decompiled mods (`mod-integration #233`). Stays open (owner, 2026-12-16).
-
 ### Floating islands (`sky-structures #1`)
 
-**D97. Biomes without an island of their own.** Built: 74 of 191 surface biomes get the island with their own tree, the
-other 117 the plain grass one, as you asked. [The table](sky_islands_by_biome.csv) lists each with the reason and, in the
-column `could_take`, the island that comes closest: all of Biomes O' Plenty (its trees are registered in code and could not
-be read; the suggestions come from knowledge of the mod), and biomes whose trees have other leaves (oases, amethyst
-rainforest).
-- a) Use the `could_take` column for all of them. **rec**
-- b) Keep them plain.
-- c) Only the ones you name.
-- Breakdown of island families, biomes with and without islands: [sky_islands_breakdown.md](sky_islands_breakdown.md). The owner asked for it (2026-12-16), has seen the request and decides after reading it. Stays open.
-- Owner note (2026-12-16), a direction rather than an answer to a-c: islands get more families by climate: frozen, desert,
-  mushroom, badlands, dead coral and so on. Only grassy hot, grassy temperate and grassy cold (not snowy) biomes keep the plain
-  grass island, and it spawns at a low frequency. Tracked as `sky-structures #3`; the 50 treeless and the 67 other plain biomes
-  would then map to those families instead of the plain grass one, so D97 a/b/c is mostly replaced. Stays open until the
-  family list is drawn up.
+**D97** is ruled (R95): the climate-family direction (`sky-structures #3`) replaces it. Only biomes of loaded mods matter: Biomes O' Plenty is not loaded (see [the breakdown](sky_islands_breakdown.md)).

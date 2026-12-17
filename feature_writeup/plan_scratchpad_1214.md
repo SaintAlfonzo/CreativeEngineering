@@ -103,6 +103,8 @@ Rows: `python3 tools/todo.py find --plan plan_scratchpad_1214.md --open`. Open d
 | R91 | D96 (`tnt-and-portal #42`) | A client option: Nether portal blocks show purple with a black starry void texture on the far end until the player walks through | 2026-12-16 | owner, 2026-12-16 |
 | R92 | D98 (`metal-and-materials #4`) | a: the game makes the rose gold Create Deco sprites at load from the player's Create Deco jar and the rose gold block; no Create Deco art in our jars; small client part | 2026-12-16 | owner, 2026-12-16 |
 | R93 | D99 (`interface #36`) | a: hide the Dreams & Desires config button (`mainMenuConfigButtonRow` and `ingameMenuConfigButtonRow` 0 in `create_dd-client.toml`) | 2026-12-16 | owner, 2026-12-16 |
+| R94 | D91, D92 (`mod-integration #201`) | Use Vibrant Vaults (MIT, jar in the decompiled mods) and add all the blocks that mod adds. Vault types and colors may not be mixed (a vault multiblock only joins the same color and type). Every shipping container item gets a tooltip like "Acts as a Create vault"; functionally an item vault. The installed Create Deco question is moot. Textures need `sources.csv` rows when built; rows `mod-integration #232` and `#233` are not needed | 2026-12-16 | owner, 2026-12-16 |
+| R95 | D97 (`sky-structures #1`) | Moot: Biomes O' Plenty is not loaded (its jar is only used for the flesh heap), so its 58 biomes do not matter; the climate-family direction (`sky-structures #3`) replaces options a to c | 2026-12-16 | owner, 2026-12-16 |
 
 ## Order
 
