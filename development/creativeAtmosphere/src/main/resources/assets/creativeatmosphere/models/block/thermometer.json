@@ -1,0 +1,29 @@
+{
+	"ambientocclusion": false,
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"particle": "creativeatmosphere:block/thermometer",
+		"outline": "creativeatmosphere:block/thermometer",
+		"level": "creativeatmosphere:block/thermometer_level_2"
+	},
+	"elements": [
+		{
+			"from": [4, 0, 15.5],
+			"to": [12, 16, 15.5],
+			"shade": false,
+			"faces": {
+				"north": { "uv": [4, 0, 12, 16], "rotation": 180, "texture": "#outline" },
+				"south": { "uv": [12, 0, 4, 16], "rotation": 180, "texture": "#outline" }
+			}
+		},
+		{
+			"from": [4, 0, 15.5],
+			"to": [12, 16, 15.5],
+			"shade": false,
+			"faces": {
+				"north": { "uv": [4, 0, 12, 16], "rotation": 180, "texture": "#level" },
+				"south": { "uv": [12, 0, 4, 16], "rotation": 180, "texture": "#level" }
+			}
+		}
+	]
+}

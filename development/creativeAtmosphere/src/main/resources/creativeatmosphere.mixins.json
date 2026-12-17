@@ -94,6 +94,7 @@
     "ColdSweatTempEffectMixin",
     "MobSunBurnFrozenMixin",
     "ColdSweatWaterskinUsesMixin",
+    "ColdSweatThermometerMixin",
     "ColdSweatRedstoneOffMixin",
     "CloudstorageBloviatorMixin",
     "DeepSnowFrostMixin",

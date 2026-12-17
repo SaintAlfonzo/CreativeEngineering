@@ -71,8 +71,10 @@ public final class TempHud {
 		List<Icon> out = new ArrayList<>(2);
 		if (!TempClientState.known) return out;
 		Level body = TempClientState.bodyLevel(), world = TempClientState.worldLevel();
-		if (body == Level.COMFORTABLE && world == Level.COMFORTABLE) return out;
-		if (body == world) {
+		// the option, or the F3 screen: both at all times (row temperature #160)
+		boolean both = TempClientConfig.BOTH_ICONS.get() || Minecraft.getInstance().options.renderDebug;
+		if (!both && body == Level.COMFORTABLE && world == Level.COMFORTABLE) return out;
+		if (!both && body == world) {
 			out.add(new Icon(body, Mark.NONE));
 		} else {
 			out.add(new Icon(body, Mark.HEAD));

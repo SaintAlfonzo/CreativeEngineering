@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Scratch list r1218a (2026-12-17): client rows of plan 2, Creative Atmosphere (CA-7, CA-15, CA-16, CA-28, CA-32 to CA-34;
 # feature_writeup/briefs/atmosphere_2026-12-17.md). Capture-driver client. Needs the jars of that build. Platforms at
-# y 120, x 7600 + 40 * n. The option name `bothIcons` of CQ-ATM-10 is the brief's proposal: change it here when built otherwise.
+# y 120, x 7600 + 40 * n. The option of CQ-ATM-10 is `bothIcons` in creativeatmosphere-client.toml.
 
 @@section 1
 @@title r1218a client looks: thermometer item and wall block, icon stack, Frost Immunity, Spicy, blizzard in snowy plains

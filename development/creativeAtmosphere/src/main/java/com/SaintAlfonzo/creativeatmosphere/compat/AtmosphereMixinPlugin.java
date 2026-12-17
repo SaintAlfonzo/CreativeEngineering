@@ -159,6 +159,7 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			Map.entry("ColdSweatTempEffectMixin", List.of("cold_sweat")),
 			// waterskin uses, redstone off, screen drops (rows temperature #129, #41, #127), Bloviator blast (#143)
 			Map.entry("ColdSweatWaterskinUsesMixin", List.of("cold_sweat")),
+			Map.entry("ColdSweatThermometerMixin", List.of("cold_sweat")),
 			Map.entry("ColdSweatRedstoneOffMixin", List.of("cold_sweat")),
 			Map.entry("ColdSweatDropletsMixin", List.of("cold_sweat")),
 			Map.entry("CloudstorageBloviatorMixin", List.of("cloudstorage")),

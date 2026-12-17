@@ -157,6 +157,8 @@ public class CreativeAtmosphere {
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.temperature.Precipitation::onLogin);
 		if (ModList.get().isLoaded("cold_sweat")) {
 			com.SaintAlfonzo.creativeatmosphere.temperature.coldsweat.ColdSweatBridge.register();
+			// the Thermometer on a wall and its upside-down item model (rows temperature #150, #160)
+			com.SaintAlfonzo.creativeatmosphere.temperature.ThermometerBlock.register(modEventBus);
 		}
 		// Insulation kinds and the sewing table on Cold Sweat's block (rows temperature #55, #56; temperature/sewing/)
 		com.SaintAlfonzo.creativeatmosphere.temperature.sewing.Sewing.register(modEventBus);

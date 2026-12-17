@@ -57,12 +57,16 @@ public final class TempGauge {
 		RenderSystem.setShaderTexture(0, GAUGE);
 		GuiComponent.blit(pose, x, y, 0, TempScale.gaugeFrame(level) * H, W, H, W, TEX_H);
 		RenderSystem.disableBlend();
-		TempClientConfig.GaugeUnit unit = TempClientConfig.GAUGE_UNIT.get();
-		boolean distance = TempClientConfig.GAUGE_MODE.get() == TempClientConfig.GaugeMode.DISTANCE;
-		int n = TempScale.gaugeNumber(TempClientState.world, unit.unit, distance, WorldTemperature.params());
-		String text = (distance && n > 0 ? "+" : "") + n;
+		String text = number();
 		int color = level.steps() > 0 ? HOT_COLOR : level.steps() < 0 ? COLD_COLOR : NEUTRAL_COLOR;
 		mc.font.draw(pose, text, x + 13 - mc.font.width(text) / 2f, y + 4, color);
+	}
+
+	/** The surroundings' number in the gauge's unit and mode. */
+	public static String number() {
+		boolean distance = TempClientConfig.GAUGE_MODE.get() == TempClientConfig.GaugeMode.DISTANCE;
+		int n = TempScale.gaugeNumber(TempClientState.world, TempClientConfig.GAUGE_UNIT.get().unit, distance, WorldTemperature.params());
+		return (distance && n > 0 ? "+" : "") + n;
 	}
 
 	private static String itemId;

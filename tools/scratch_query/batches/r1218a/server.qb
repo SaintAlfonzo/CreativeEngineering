@@ -70,7 +70,7 @@ look order of the values: open < roof < hut < campfire; heater share of hall_178
 @family server/blocks/gameplay
 @commands winter midnight, a hall of 21 x 9 x 17 = 3213 blocks, fueled Hearth for 1200 ticks, the room read; the same hall with a fueled Boiler; a 7 x 4 x 7 room with a fueled Hearth
 @pass Cold Sweat's air limits are 12000 for the Hearth and 2000 for Boiler and Icebox: the Hearth's share in the hall equals its share in the small room; the Boiler's share in the hall is above 0 and lower than its full worth
-@fails ColdSweatBridge.roomHeat, the per-machine full volume (config temperature.rooms), Rooms.sources
+@fails ColdSweatBridge.roomHeat, the per-machine full volume (config temperature.rooms hearthAir, boilerAir, iceboxAir), Rooms.sources
 @absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:boiler
 pace 0.5
 > forceload add 63064 30000 63127 30031
@@ -452,7 +452,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown effe
 @family server/blocks/gameplay
 @commands `cdevtest use` with cold_sweat:thermometer on the north, south, east and west side of a stone pillar, on its top, and on a chest; the states read; one broken by hand; the pillar removed under the others; item entities counted
 @pass `creativeatmosphere:thermometer` facing away from the wall on the four sides, one item used each; nothing placed on the top or on the chest's side while the chest opens; the broken one drops one cold_sweat:thermometer, the pillar's removal three more; the loot read gives one
-@fails the ThermometerItem use hook, the block's canSurvive / updateShape, the loot table blocks/thermometer.json
+@fails ColdSweatThermometerMixin / ThermometerBlock.place, the block's canSurvive / updateShape, ThermometerBlock.getDrops (there is no loot table)
 @absent creativeatmosphere:thermometer (new in this build)
 pace 0.5
 > forceload add 63360 30000 63391 30031

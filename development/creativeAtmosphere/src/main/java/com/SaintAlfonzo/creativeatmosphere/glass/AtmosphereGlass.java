@@ -53,22 +53,23 @@ public final class AtmosphereGlass {
 	public static void register(IEventBus modBus) {
 		BLOCKS.register(modBus);
 		ITEMS.register(modBus);
-		modBus.addListener(AtmosphereGlass::onAddPackFinders);
+		modBus.addListener((AddPackFindersEvent event) -> builtInPack(event, "soul_fire_down", "Soul Fire Down"));
 		MinecraftForge.EVENT_BUS.register(GlassHeat.class);
 		MinecraftForge.EVENT_BUS.addListener(GlassFrost::onUse); // wax (row temperature #148)
 	}
 
-	private static void onAddPackFinders(AddPackFindersEvent event) {
+	/** Adds {@code resourcepacks/<dir>/} of this jar as a required client pack above all others (a copy in the jar's assets can lose). */
+	public static void builtInPack(AddPackFindersEvent event, String dir, String title) {
 		if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
 		IModFile file = ModList.get().getModFileById(CreativeAtmosphere.MOD_ID).getFile();
-		Path root = file.findResource("resourcepacks", "soul_fire_down");
+		Path root = file.findResource("resourcepacks", dir);
 		if (!Files.isDirectory(root)) {
-			LOGGER.warn("Soul fire: built-in pack resourcepacks/soul_fire_down is missing from the jar");
+			LOGGER.warn("Built-in pack resourcepacks/{} is missing from the jar", dir);
 			return;
 		}
 		event.addRepositorySource((consumer, constructor) -> {
-			Pack pack = Pack.create(CreativeAtmosphere.MOD_ID + ":soul_fire_down", true,
-					() -> new PathPackResources("Soul Fire Down", root), constructor, Pack.Position.TOP, PackSource.BUILT_IN);
+			Pack pack = Pack.create(CreativeAtmosphere.MOD_ID + ":" + dir, true,
+					() -> new PathPackResources(title, root), constructor, Pack.Position.TOP, PackSource.BUILT_IN);
 			if (pack != null) consumer.accept(pack);
 		});
 	}

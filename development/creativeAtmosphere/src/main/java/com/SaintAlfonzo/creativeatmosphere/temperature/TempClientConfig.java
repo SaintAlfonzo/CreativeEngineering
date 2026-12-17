@@ -12,6 +12,8 @@ public final class TempClientConfig {
 	public static final ForgeConfigSpec SPEC;
 	public static final ForgeConfigSpec.EnumValue<TempScale.Unit> UNIT;
 	public static final ForgeConfigSpec.BooleanValue HUD;
+	/** Body and surroundings icon always, one above the other (row temperature #160). */
+	public static final ForgeConfigSpec.BooleanValue BOTH_ICONS;
 	public static final ForgeConfigSpec.IntValue HUD_X, HUD_Y;
 	/** The Thermometer widget (plan_cold_sweat.md 11.1, row temperature #69). */
 	public static final ForgeConfigSpec.BooleanValue GAUGE;
@@ -48,6 +50,9 @@ public final class TempClientConfig {
 		HUD = b.comment("Show the temperature icons between the hearts and the food bar (2.6, 11.1; hidden while body and",
 				"surroundings are comfortable).")
 				.define("hud", true);
+		BOTH_ICONS = b.comment("Always show both icons, the body's (player head) below and the surroundings' (globe) above, also when they",
+				"are the same or comfortable. The F3 screen does this too.")
+				.define("bothIcons", false);
 		HUD_X = b.comment("Move the icons right (negative: left), in GUI pixels.").defineInRange("hudOffsetX", 0, -2000, 2000);
 		HUD_Y = b.comment("Move the icons down (negative: up), in GUI pixels.").defineInRange("hudOffsetY", 0, -2000, 2000);
 		GAUGE = b.comment("Show Cold Sweat's surroundings gauge beside the hotbar while a Thermometer is in a Curios slot, the hotbar",
