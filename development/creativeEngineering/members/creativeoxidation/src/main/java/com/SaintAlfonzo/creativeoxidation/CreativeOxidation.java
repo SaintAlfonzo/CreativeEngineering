@@ -31,6 +31,7 @@ public final class CreativeOxidation {
 	public CreativeOxidation() {
 		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, OxidationConfig.SPEC);
+		ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, OxidationClientConfig.SPEC);
 		modBus.addListener(CreativeOxidation::onRegister);
 		modBus.addListener(CreativeOxidation::onSetup);
 		OxidationEvents.register();

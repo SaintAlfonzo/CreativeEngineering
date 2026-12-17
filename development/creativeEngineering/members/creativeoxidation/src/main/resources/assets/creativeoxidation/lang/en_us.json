@@ -6,6 +6,7 @@
   "creativeoxidation.config.waterAging": "Water ages items (spout and fan)",
   "creativeoxidation.config.jei": "Aged items in JEI",
   "creativeoxidation.config.creativeTab": "Creative tab",
+  "creativeoxidation.config.waxIcon": "Honeycomb icon on waxed items",
   "itemGroup.creativeoxidation": "Creative Oxidation",
   "item.creativeoxidation.variant.exposed": "Exposed %s",
   "item.creativeoxidation.variant.weathered": "Weathered %s",

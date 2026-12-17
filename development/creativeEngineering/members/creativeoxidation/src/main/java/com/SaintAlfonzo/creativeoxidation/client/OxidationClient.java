@@ -46,6 +46,7 @@ public final class OxidationClient {
 		OxidizedPartialModels.init();
 		modBus.addListener(EventPriority.LOWEST, OxidationClient::onBakingCompleted);
 		modBus.addListener(OxidationClient::onTextureStitch);
+		modBus.addListener(WaxIcon::register);
 		net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(OxidationTooltip::onTooltip);
 	}
 
