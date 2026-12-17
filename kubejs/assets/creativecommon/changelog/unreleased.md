@@ -38,7 +38,12 @@
 - **Changed:** The copper ingot, Create's Copper Nugget and Crushed Raw Copper use Create 6 art.
 - **Changed:** Create's Copper Nugget is the only copper nugget [Immersive Engineering and Everything Copper had their own].
 - **Changed:** Looking at an aged or waxed copper block shows its stage and wax, and pipes keep both when wrenched or encased [they reset].
-- **Changed:** Aged and waxed copper items sit at the end of the JEI list [after Storage Delight].
+- **Changed:** Aged copper items sit beside their clean item in JEI, and waxed copper items are hidden [both at the end of the list, after Storage Delight]. Fan washing takes 23 more copper families down one stage per wash.
+- **New:** Copper Cauldron: holds water, lava or powder snow; 3 levels clean or exposed, 2 weathered, 1 oxidized, 3 waxed. Weathered and oxidized ones leak water. It ages, takes wax and scrapes with the other copper blocks.
+- **New:** Copper Coating Spray waxes and Oxidizer Spray ages copper one stage (128 uses each, a glass bottle is left), also from the off hand while placing. Made by heated mixing and filling in Create.
+- **New:** Waxed items of any mod show a small honeycomb in the corner (client option).
+- **New:** The Copper Shield ages while held, takes wax from honeycomb and loses wax or one stage when alone in the crafting grid; an oxidized one can poison its carrier, a waxed one cannot.
+- **New:** Water spouts wet farmland (100 mB a step), make mud from dirt (250 mB) and fill cauldrons; deployers with an axe take wax or one stage off copper on a belt or depot and keep the axe whole.
 - **Fixed:** Aged Fluid Pipes, Smart Fluid Pipes, Mechanical Pumps, Fluid Valves and Steam Engines showed black faces. Aged Item Drains had unframed sides. Aged and waxed copper items showed as plain copper in inventories, hands and item frames. Open aged Copper Doors showed plain copper panels.
 
 ## Electricity <!-- icon: creativeengineering:pylon_lv -->
@@ -130,6 +135,17 @@
 - **New:** Temperature icons share one hover text; creative mode shows them only with a Thermometer. The villager screen shows the villager's temperature.
 - **New:** Very light items drift down. Sixteen dusts lie in layers; the ninth makes the block.
 - **New:** Sand blows only in thunderstorms and leaves up to 4 layers of sand that wear off; deserts and badlands have sand dunes. Balloons fly twice as fast in rain, three times in thunder.
+
+## Create 6 Parts <!-- icon: create:wrench -->
+
+- **New:** Create 6 art for Sturdy Plate, Unprocessed Obsidian Sheet, contraption and train controls, rope pulley, wood windows, potato cannon and linked controller. The 19 MB Create 6 file is downloaded at the first start; without it the old art stays.
+- **New:** Industrial Iron Window and Pane.
+- **New:** Crafting a written clipboard, filter, attribute filter or schedule with blank ones of the same kind copies it.
+- **New:** Wrench menu: bind "Open Block Rotation Menu" (unbound), hold Create's wrench and hold the key on a block to pick its position from a ring.
+- **New:** Sneaking in a full set of Dustrial Decor's cardboard armor hides you from mobs and looks like a box.
+- **New:** Item Hatch (andesite alloy + iron trapdoor): right-click puts the held stack into the container behind it, sneak right-click everything but the hotbar; it has a filter slot.
+- **New:** With CC: Tweaked, the creative motor, nixie tube, train signal, sticker and track observer are computer peripherals.
+- **New:** Tracks, stations, signals and moving trains show on Xaero's World Map and FTB Chunks' large map; a button on the map switches them.
 
 ## Curios and Inventory <!-- icon: minecraft:spyglass -->
 

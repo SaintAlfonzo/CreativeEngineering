@@ -272,6 +272,15 @@ message ids in `data/creativecommon/damage_tags/<name>.json`:
   - `DamageTags` is the API.
   - `DamageTagLogger` logs each new source once when `logSeenSources = true`.
 
+### 3.1 The copper shield ages (`shields #7`, R61, R68, R81, R88; built 2026-12-17)
+
+With Everything Copper loaded the copper shield ages while held (the selected or first slot, as that mod's own shield), through its
+`ICopperItem`: exposed, weathered, oxidized, with a look per stage (palette-swapped from the copper casing, banner patterns kept).
+A honeycomb in the crafting grid waxes it, the shield alone in the grid loses its wax and then one stage, no axe (D32); a waxed one
+is named "Waxed Exposed Copper Shield" (D33). Wax and stage carry over when it is smithed into an iron or gold shield. Copper poisoning
+counts a carried or worn unwaxed, fully oxidized copper shield like other copper gear; shield hits never poison (D25). Without Everything
+Copper the shield does not age. Tests SH-45, SH-46 below.
+
 ## 4. Limits and decisions
 
 ### Findings (2026-10-05)
@@ -508,8 +517,15 @@ on F3+H. "Raise" means hold right click.
   for 2 s. Felsic: Resistance II for 2 s. Dragon: Regeneration I (5 s) and Resistance II (2 s); the zombie gets
   Poison. Netherite and below: no effect. The tooltip "On block, you gain:" lists the same. Defaults in
   `ShieldTier` (Creative Common 1.1.01, 2026-10-22) and in the dev `creativeengineering-common.toml`.
+- [ ] **SH-45 Copper shield ages:** hold a copper shield (selected slot) with `speedFactor` raised -> exposed, weathered, oxidized, name and
+  picture change each stage; honeycomb in the grid waxes it ("Waxed ..."), alone in the grid it loses wax, then one stage. (SQ-SH-45 PASS
+  2026-12-17, r1219a, 9 checks; look CQ-SH-45 is an owner look)
+- [ ] **SH-46 Shield poisoning:** an oxidized copper shield in the inventory can poison its carrier, a waxed one cannot; hits on the shield never
+  poison. (SQ-SH-46 PASS 2026-12-17, r1219a, 13 checks)
 
 ## 8. History
+
+- 2026-12-17: the copper shield ages, waxes and scrapes (3.1, `shields #7`); SH-45, SH-46.
 
 - 2026-09-20: research (shield block path and every mod touching shields); tier shields and the damage tag
   layer built.

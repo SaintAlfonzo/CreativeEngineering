@@ -14,7 +14,7 @@ generated block below.
 
 | Part | Where | Status |
 |---|---|---|
-| Target blocks (37) and items (35), properties only on those ids | section 1 | built |
+| Target blocks (38, the copper cauldron included) and items (36), properties only on those ids | section 1 | built |
 | Aging, wax, scrape, lightning, soap, item stage | section 2 | built |
 | Recipes (339, in `aging.js`) | section 3 | built |
 | Aged lamp light (R22, R34) | section 2 | built |
@@ -27,7 +27,12 @@ generated block below.
 | JEI: subtype interpreter, world rows, Oxidized Copper family | section 4 | built, needs game to regenerate |
 | WTHIT stage line (R14, plan P8c) | section 2 | built |
 | Quad cache bound and stage kept across Create pipe swaps (P5, B3, B4) | section 2, section 5 | built |
-| Tests OXD-01 to OXD-25 | section 6 | per test |
+| Copper cauldron: capacity and leak by stage, wax, scrape (R69, R82, R89; `blocks/new #16`) | 2.1 | built, in test |
+| Copper Coating and Oxidizer sprays (R80; `mod-integration #226`) | 2.1 | built, in test |
+| Wax icon in the corner of every waxed item (R70, R83; `interface #31`) | 2.1 | built, in test |
+| JEI: stages beside the clean item, waxed copper hidden, fan washing for 23 more copper families (R78, R84; `jei-ordering #12`) | 2.1 | built, SQ-OXD-28 PASS |
+| Spouts and deployers on copper (`mod-integration #221`, `#222`) | 2.1 | built, in test |
+| Tests OXD-01 to OXD-33 | section 6 | per test |
 
 ## 1. What it adds
 
@@ -87,6 +92,30 @@ Stage and wax carry across contraptions and schematics (OXD-11). Create rebuilds
 default state when it is wrenched to glass, encased or opened again; `ConversionStage` carries stage and wax across,
 hooked on `FluidTransportBehaviour.cacheFlows` and `loadFlows`, which Create calls around each of those swaps (B4). A
 tank that becomes a boiler keeps its block, so nothing is needed there.
+
+### 2.1 Phase O8 (built 2026-12-17; rulings R76 to R91, defaults D21 to D50)
+
+Brief: [oxidation_2026-12-17.md](briefs/oxidation_2026-12-17.md). Defaults are agent defaults of 2026-12-17 and stay open in the
+[decisions](old_plans_need_execute/plan_creative_oxidation_decisions.md).
+
+- **Copper cauldron** (`creativeoxidation:copper_cauldron`, the mod's first own block; `blocks/new #16`): holds water, lava or powder snow.
+  Clean and exposed hold 3 levels, weathered 2, oxidized 1, waxed always 3; too much water is lost at a stage change. Unwaxed
+  weathered and oxidized cauldrons leak water (about one level in 5 minutes and in 2); lava, powder snow and waxed ones never.
+  Ages, takes wax and scrapes like the other staged blocks; drops with its stage; vanilla shape with 7 copper ingots; Create spouts
+  fill it (water 250 mB a level, lava 1000 mB into an empty one); a bucket takes water out only at 3 levels (D23, D38, D39).
+- **Sprays** (`mod-integration #226`): Copper Coating Spray waxes and Oxidizer Spray ages copper one stage, by right-click, or from the
+  off hand while placing; 128 uses each (`[items] coatingUses`, `oxidizerUses`), a glass bottle back at the last use, nothing spent
+  where nothing happens, both door halves, a deployer keeps the bottle. They work on all copper with waxed and aged twins found by id,
+  never iron (D40). Two heated Create mixing and two filling recipes make them (Copper Coating Mixture: 3 honeycomb, slime ball;
+  Oxidizer Mixture: 3 spider eyes, copper ingot; 250 mB each); no crafting recipe (D29). Art and sound are exact copies from
+  Create: Waxed Up (MIT).
+- **Wax icon** (`interface #31`): a small honeycomb top left on every waxed item of any mod, iron and salt included (D26); client switch
+  `waxIcon`, on.
+- **JEI** (`jei-ordering #12`): the aged stages of staged items and of 23 more copper families (Everything Copper, Metal Fences, Twigs,
+  Architect's Palette, Dramatic Doors) sit behind their clean item; waxed copper is hidden, waxed iron stays (D27). The 23 families
+  have fan washing now, one stage per wash (69 recipes). [jei_ordering.md](jei_ordering.md) 12.8.
+- **Spouts and deployers** (`mod-integration #221`, `#222`): see [create_6.md](create_6.md) 8.1.
+- **Copper shield** ages, waxes and scrapes: [shields.md](shields.md) 3.1.
 
 ## 3. Recipes (339, `kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js`)
 
@@ -192,8 +221,8 @@ tests.
 - [ ] **OXD-19 Item settings:** `breakKeeps` NOTHING drops plain items; `waterAging` false removes the staged spout and fan
   recipes and keeps the vanilla copper ones. (SQ-OXD-24, `mod-integration #216`)
 - [ ] **OXD-20 Oxidized Test world:** a dedicated server with `level-type=creativedevtools\:oxidized_test` and a fresh
-  world, Creative Devtools and Creative Engineering loaded -> log `[oxidizedtest] Oxidized Test built: 48 lines`;
-  `kubejs/exported/oxidized_test_report.json` lists 48 lines (37 copper, 11 iron) and no `skipped`; for each line, `forceload add` its box
+  world, Creative Devtools and Creative Engineering loaded -> log `[oxidizedtest] Oxidized Test built: 49 lines`;
+  `kubejs/exported/oxidized_test_report.json` lists 49 lines (38 copper, 11 iron) and no `skipped`; for each line, `forceload add` its box
   (`x1 z1 x2 z2`) and `/cdevtest count x1 y z1 x2 y z2 ID` gives its `total`; each set box (x from `x1 + set index *
   (set_width + 4)`, `set_width` wide) counts its `per_set` value; `randomTickSpeed` is 0; the plain count equals each
   of the other six; an iron line names the block of each set in `set_ids`. Doors stand as pairs and no state is
@@ -210,6 +239,22 @@ tests.
 - [ ] **OXD-25 Old iron:** an exposed, a weathered and a rusted iron door each craft into an Old Iron Door, the trapdoor
   the same; both wash one stage on a fan lane; JEI finds no Rusty Iron Plate. (SQ-OXD-14, -22, CQ-OXD-55)
 
+- [ ] **OXD-26 Copper cauldron stages:** fill a copper cauldron with water at each stage -> 3 levels clean and exposed, 2 weathered, 1
+  oxidized, 3 waxed at any stage; lava and powder snow fill it fully. (SQ-OXD-25; in test)
+- [ ] **OXD-27 Cauldron leak:** unwaxed weathered -> about one level lost in 5 minutes, oxidized in 2; waxed and lava never. (SQ-OXD-26; in test)
+- [ ] **OXD-28 Cauldron wax, scrape, drop:** honeycomb waxes, an axe scrapes, breaking drops the item with its stage, the recipe
+  gives one, it is in `minecraft:cauldrons`. (SQ-OXD-27; in test)
+- [ ] **OXD-29 Cauldron look:** four stages, water height, lava and powder snow, item in the hand, look-at tooltip. Owner look.
+  (CQ-OXD-56; pictures in [user_checks.md](testing/user_checks.md) "Looks of plan 3")
+- [x] **OXD-30 Fan washing for 23 more families:** a fan lane washes an oxidized Everything Copper Chain, Twigs Copper Pillar and
+  the others one stage per wash. PASS 2026-12-17 (r1219a, SQ-OXD-28, 10 checks).
+- [ ] **OXD-31 Sprays by hand:** Copper Coating Spray waxes, Oxidizer Spray ages one stage; nothing spent on a waxed or fully
+  oxidized block; a glass bottle at the last use; off hand while placing; both door halves; a deployer keeps the bottle; the two
+  mixing and two filling recipes. (SQ-OXD-29, -30, -31; in test)
+- [ ] **OXD-32 Spray look:** sprite, names, recipes and fluids in JEI. Owner look. (CQ-OXD-59)
+- [ ] **OXD-33 Wax icon and JEI order:** a honeycomb top left on every waxed item (hotbar, chest, JEI); stages sit behind their
+  clean item and no waxed copper is listed. Owner looks. (CQ-OXD-57, CQ-OXD-58)
+
 ## 7. Known limits and open items
 
 - **Design n' Decor:** six blocks age (copper light, large chain since R18; boiler, bolt, catwalk, floodlight since
@@ -217,7 +262,7 @@ tests.
 - Large chain art is offset 2 px (upstream's link pattern sits 2 px lower; periodic, so it tiles).
 - Recipes built at runtime by other mods' code were not scanned for strict-NBT ingredients (R15 check covered the
   jars, `kubejs/data`, `data/` and scripts).
-- Waxed Up compat dropped (mod not in the pack).
+- Create: Waxed Up is not in the pack; its two sprays are built into this mod (2.1), without upstream's crafting recipes and fluid buckets.
 
 Needs the game (nothing run yet): `/dumpall` (recipe dumps still list `create_oxidized:`; display names), then
 `/dumpworldjei`, then `/cdevgen jei_world` (waxing, soaping, lightning rows in `generated.json`), then a client
@@ -225,6 +270,8 @@ restart. `pack/manifest.json` regeneration is left to the owner.
 
 ## 8. History
 
+- 2026-12-17: phase O8 built (2.1): copper cauldron, copper sprays, wax icon, JEI order and washing for 23 families, spouts and
+  deployers, the Oxidized Test world holds 49 lines. First half PASS (SQ-OXD-28); the rest in test, r1219a.
 - 2026-12-16: fixes and rulings R49 to R71 (plan phases O1 to O6): darker pipe interiors, fluid valve window, coins no
   longer age, item settings `[items]`, pick block, "Oxidizes" and "Rusts" lines, staged look-at icon, copper tool hits,
   Old iron names, iron lines in the Oxidized Test world.

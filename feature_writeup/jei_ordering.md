@@ -397,6 +397,7 @@ Equipment family (12.5):
 
 Open points for the build:
 
+- [ ] **JO-18:** (12.8, CQ-OXD-58) Exposed, weathered and oxidized Copper Casing, a Grate, a Pipe and Shingles sit side by side behind the clean item; no waxed copper is listed; washing shows. Owner look. SQ-OXD-28 (fan washing, 23 families) PASS 2026-12-17.
 - Whether the definition should also accept item ids with NBT (one enchanted book level placed
   separately). Not needed for the goals; NBT variants follow their item.
 - Reload: a tag change applies on `/reload` (JEI restarts). A definition change needs the startup
@@ -574,6 +575,8 @@ then IE), and everything listed below.
 
 ### 12.7 Oxidized copper family (2026-11-25)
 
+Superseded 2026-12-17 by 12.8: aged stages now sit beside the clean item, not in a family at the end.
+
 Owner note 2026-11-25 ([plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) R17, P8b): Creative Oxidation's
 staged Create copper blocks (exposed, weathered, oxidized, and waxed of each) are NBT variants of the plain items. The
 plain, unwaxed item stays where the block logically sits in the tree; every oxidized or waxed state goes to a
@@ -598,3 +601,14 @@ Built 2026-11-25 (`jei-ordering #9`; Creative Compat `PackIngredientOrder`, `fun
 - Checked off-game: the definition through Node with the helper (no warnings, the 7 entries); the Java rule match on
   the parsed JSON (each of the 7 states picks its own entry, a waxed state never the unwaxed one, other NBT none).
   In game: CQ-OXD-04.
+
+### 12.8 Copper stages beside their parent (2026-12-17, `jei-ordering #12`, R78, R84)
+
+Replaces the end-of-list family of 12.7. Built from [oxidation_2026-12-17.md](briefs/oxidation_2026-12-17.md) 3:
+
+- Each aged stage of a staged copper item (the NBT variants) and each stage of the 23 copper families with separate ids (Everything Copper
+  17, Metal Fences 2, Twigs 1, Architect's Palette 1, Dramatic Doors 2) follows its clean item (`variant` 1 to 3 after the parent's key), also where the
+  parent is unplaced. The `oxidized_copper` node at the end of the item tree is gone.
+- Waxed copper is hidden in JEI (`[items] jei` UNWAXED); waxed iron stays listed (D27).
+- The 23 families got fan washing, one stage per wash (69 recipes, ids `creativeoxidation:createsplashing/<namespace>/<clean path>_<stage>`).
+- Tests: JO-18.

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Create: Waxed Up: overlap and integration report
 
-Written 2026-12-16; investigation only, nothing built. TODO row `mod-integration #188`, plan
+Written 2026-12-16 as an investigation; the sprays were built 2026-12-17 (section 10). TODO row `mod-integration #188`, plan
 [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) phase O7. Jar:
 `DecompiledMods/create-waxed-up-1.21.1-neoforge-1.0.0.jar` (mod id `waxedup`, Minecraft 1.21.1, NeoForge, Create 6
 optional), MIT, author Mr.Mulle, who also wrote Create: Oxidized, the source of our Creative Oxidation. A port to Forge 1.19.2 is needed. Short name: **Waxed Up**. Test prefix `WXU-`.
@@ -17,8 +17,8 @@ asks by name; upstream bugs are fixed.
 | Overlap: waxing is covered by honeycomb; aging a placed block by hand is new | 2 | 6 rows |
 | Upstream bugs B1, B2 | 3.4 | found in code |
 | Fold-in into Creative Oxidation | 4 | 7 steps |
-| Decision | 5 | D20 open |
-| Tests | 8 | WXU-01 to WXU-07 drafted |
+| Decision | 5 | D20 answered (R80): both sprays |
+| Built 2026-12-17 | 10 | sprays, mixing and filling recipes; tests WXU-01 to WXU-07 map to SQ-OXD-29 to -31 |
 
 - License: the jar's mod file says MIT; the jar holds no license text. Code, 2 sprites and 1 sound would be used with a notice, as for Create: Oxidized.
 - Dependencies: none beyond NeoForge; Create is optional.
@@ -141,6 +141,15 @@ Options and answer: [plan_creative_oxidation_decisions.md](old_plans_need_execut
 - [ ] **WXU-06 Used up:** spend the last use by hand and with a deployer -> a glass bottle remains both times.
 - [ ] **WXU-07 Deployer:** a deployer holding the oxidizer in front of Copper Casing -> one stage per use.
 
+## 10. Built 2026-12-17 (`mod-integration #226`, R80, D29, D40)
+
+Both sprays are in Creative Oxidation ([creative_oxidation.md](creative_oxidation.md) 2.1): 128 uses each, glass bottle back at the last
+use, off hand while placing, both door halves, all copper by id, never iron; upstream's bugs B1 (a deployer lost the bottle) and B2
+(staged items ignored) are fixed. The two fluids have no bucket or block; two heated mixing and two filling recipes make the sprays; no
+crafting recipe. Art: exact copies of upstream's two sprites and the spray sound, rows in `sources.csv`. Tests: SQ-OXD-29 (by hand),
+SQ-OXD-30 (off hand, doors, deployer), SQ-OXD-31 (recipes), CQ-OXD-59 (look); they cover WXU-01 to WXU-07, in test, r1219a.
+
 ## 9. History
 
 - 2026-12-16: investigation written, nothing built (`mod-integration #188`).
+- 2026-12-17: sprays built (section 10).
