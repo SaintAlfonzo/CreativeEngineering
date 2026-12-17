@@ -102,3 +102,6 @@ Taken to keep going; each stands unless the owner says otherwise.
 - **C5, air brake (`gear-tuning #10`)** (agent default, 2026-12-17): no change. The climb was measured while the rocket still pushed; a running
   rocket beats the brake, and after it ends the brake stops the climb (4.5 blocks of momentum). To make the brake win against a rocket, raise
   `[air_brake] upwardDecelerationPerTick` (0.05).
+- **C10, the player's tick** (agent default, 2026-12-17): while the land at a player's feet is still generating, the server pauses that
+  player's tick (hunger, effects, temperature, damage over time) as the client does. Away from that nothing changes. Each part has a switch
+  in `creativecompat-common.toml` `[mixins]`.

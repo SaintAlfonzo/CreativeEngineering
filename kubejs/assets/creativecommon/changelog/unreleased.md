@@ -228,6 +228,10 @@
 - **Fixed:** Lone villagers spawn naturally [never]. Tree-top crow nests generate in about 1 in 8 forest chunks [1 in 16]. Myrtrees rubber trees no longer generate in the 23 biomes that still had them.
 - **Fixed:** Snow drifts no longer form walls taller than a block or sit on permafrost in shallow piles.
 
+## Performance <!-- icon: minecraft:elytra -->
+
+- **Fixed:** Players moving or flying into land that is still generating no longer stall the server for seconds.
+
 ## Food and Farming Fixes <!-- icon: minecraft:cooked_beef -->
 
 - **Fixed:** A stack of waffles gives one waffle per click [took the whole stack].

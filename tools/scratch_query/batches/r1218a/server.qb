@@ -602,3 +602,50 @@ look the weather share is the rain and thunder one (warm climate), far from the 
 > execute positioned {PL1} 70 {PL3} run forceload remove ~-16 ~-16 ~16 ~16
 > pbot remove bw
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 3
+@@title r1218a normal world: players on land that is still generating (performance-and-server #40)
+@@family server/player/gameplay
+@@feature fixes_compat
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/ReadyChunks.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+@@prep difficulty=normal spawn-monsters=false
+
+## SQ-BS-56 | A player set down on land that does not exist yet: the server does not wait, the player keeps their place and their tick goes on once the land is there
+@group B
+@commands a survival bot with 30 s of Regeneration is teleported to 60000 200 60000 (nothing generated), three times to new places, then on to the Nether; effect time left and position read after 20 s; `Can't keep up` lines counted
+@pass the bot is alive, its x and z are the target's, its y is above the world's bottom, the Regeneration time has gone down (its tick runs again); no tick over 5 s behind named after the teleports
+@fails ReadyChunks.pausesTick never ends (the effect time stands still), ReadyChunkPositionMixin (a fall out of the world, a wrong section), ReadyChunkPlayerTickMixin
+> gamerule doMobSpawning false
+> pbot spawn rc 0 150 0 minecraft:overworld creative
+sleep 15
+> say BS56 start
+> effect give rc minecraft:regeneration 600 0 true
+> effect give rc minecraft:resistance 600 4 true
+> effect give rc minecraft:slow_falling 600 0 true
+> tp rc 60000 200 60000
+sleep 1
+> tp rc 64000 200 60000
+sleep 1
+> tp rc 64000 200 64000
+sleep 40
+> say BS56 overworld
+> data get entity rc Pos
+> data get entity rc Health
+> data get entity rc ActiveEffects[0].Duration
+sleep 5
+> data get entity rc ActiveEffects[0].Duration
+> execute in minecraft:the_nether run tp rc 9000 200 9000
+sleep 30
+> say BS56 nether
+> data get entity rc Pos
+> data get entity rc Dimension
+sleep 1
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('BS56 start',1)[-1]; p=[[float(v) for v in m] for m in re.findall(r'entity data: \[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]',t)]; d=[int(v) for v in re.findall(r'entity data: (\d+)(?!\S)',t.split('BS56 nether')[0])]; b=[int(v) for v in re.findall(r'Running (\d+)ms',t)]; print('BS-56 pos',p,'durations',d,'behind ms',b); sys.exit(0 if len(p)==2 and abs(p[0][0]-64000)<3 and abs(p[0][2]-64000)<3 and p[0][1]>-60 and len(d)==2 and d[1]<d[0]<11900 and max(b or [0])<5000 else 1)"
+expect minecraft:the_nether
+> pbot remove rc
+reject (Unknown or incomplete command|Incorrect argument for command|No entity was found|fell out of the world)
