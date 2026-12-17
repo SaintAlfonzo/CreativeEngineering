@@ -38,7 +38,7 @@ player standing in one room.
 ## 4. Rules (D1 to D4 ruled; the rest proposed, all config values)
 
 - Rooms are found by filling the air from the player, cached until a block changes (D1). Size limit: configurable,
-  2000 blocks of air by default (D2).
+  12000 blocks of air by default (D8, before that 2000, D2).
 - What seals (D5): any solid face, partial blocks included, doors and trapdoors whether open or closed (so toggling one
   needs no recalculation), glass blocks and panes. Leaves do not seal (D7). Over the limit, or reaching open sky,
   means not a room.
@@ -50,8 +50,8 @@ player standing in one room.
   Icebox count as strong sources in the room.
 - Inside a room, the Hearth, Boiler and Icebox heat or cool the room in place of their flat effect; outside a room they
   keep it (D6).
-- Filled in by the agent (D7), all config values: a source adds its level value times `min(1, 200 / air blocks)` to the
-  whole room, summed and capped at that source's own level; the room then moves toward outside by 10% of the difference
+- Filled in by the agent (D7), all config values: a source adds its level value times `min(1, full / air blocks)` to the
+  whole room (full: 2000, Hearth 12000, Boiler and Icebox 2000; D8), summed and capped at that source's own level; the room then moves toward outside by 10% of the difference
   (the flat exchange).
 - Rooms count for players, mobs and kegs, in the Overworld only. A room inside a cave uses the surface value of its
   column, without depth, as its outside.
@@ -59,7 +59,7 @@ player standing in one room.
 
 ## 5. Decisions to make
 
-None open. D1 to D7 are in the log.
+None open. D1 to D8 are in the log.
 
 ## 6. Decision log
 
@@ -72,6 +72,7 @@ None open. D1 to D7 are in the log.
 | D5 | "solid faces (even if partial blocks), open/closed doors/trapdoors (no need to recalucate), glass blocks, panes" | owner | 2026-12-15 |
 | D6 | Room heating replaces the Hearth, Boiler and Icebox flat effect | owner | 2026-12-15 |
 | D7 | Design approved: the agent fills the gaps; rooms count for players, mobs and kegs, Overworld only; leaves do not seal. The formula numbers are the agent's, to be tuned in game | owner | 2026-12-16 |
+| D8 | Room sizes as Cold Sweat's, big rooms allowed (CA-30). Agent defaults (2026-12-17): largest room 12000 (the Hearth's volume), campfires and furnaces whole up to 2000 (CA-Q8, CA-Q9) | owner | 2026-12-16 |
 
 ## 7. Build steps handed over
 

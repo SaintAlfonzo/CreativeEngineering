@@ -23,8 +23,15 @@ public final class RoomRulesTest {
 		near("hot room", RoomRules.comfort(90, h.roomLevels, p), 90 - 1.25 * lv);
 		near("never past the middle, cold", RoomRules.comfort(c - 3, h.roomLevels, p), c);
 		near("never past the middle, hot", RoomRules.comfort(c + 3, h.roomLevels, p), c);
-		near("small room", RoomRules.spread(75, 200), 1);
-		near("large room", RoomRules.spread(800, 200), 0.25);
+		// Cold Sweat's volumes (CA-30): campfire 2000, Hearth 12000, Boiler and Icebox 2000; nothing over 12000 is a room
+		near("largest room", h.roomMaxAir, 12000);
+		near("campfire in a hut", RoomRules.spread(75, h.roomFullAir), 1);
+		near("campfire in a 1785 hall", RoomRules.spread(1785, h.roomFullAir), 1);
+		near("campfire in a 4000 hall", RoomRules.spread(4000, h.roomFullAir), 0.5);
+		near("Hearth in a 3213 hall", RoomRules.spread(3213, h.hearthAir), 1);
+		near("Hearth in the largest room", RoomRules.spread(h.roomMaxAir, h.hearthAir), 1);
+		near("Boiler in a 4000 hall", RoomRules.spread(4000, h.boilerAir), 0.5);
+		near("Icebox in a 8000 hall", RoomRules.spread(8000, h.iceboxAir), 0.25);
 
 		double cold = 36.25;
 		near("campfire", RoomRules.heat(cold, new double[] {32.5}, new double[] {82.5}, 1), 32.5);

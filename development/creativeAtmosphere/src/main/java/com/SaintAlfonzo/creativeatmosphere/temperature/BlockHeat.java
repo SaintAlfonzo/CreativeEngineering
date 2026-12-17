@@ -334,7 +334,7 @@ public final class BlockHeat {
 	 */
 	public static double at(Level level, BlockPos pos) {
 		if (!WorldTemperature.enabled()) return Double.NaN;
-		WorldTemperature.Reading r = WorldTemperature.felt(level, Rooms.beside(level, pos));
+		WorldTemperature.Reading r = WorldTemperature.felt(level, Rooms.beside(level, pos), false);
 		return r.room != null ? r.total() : withSources(level, pos, r.total(), false);
 	}
 

@@ -15,7 +15,7 @@ public final class HeatConfig {
 
 	private final ForgeConfigSpec.IntValue waterLevelsBelow, lavaBurningTicks, reach, maxSources, cacheTicks, stickyTicks, magmaReach, floorBlocks, roomMaxAir;
 	private final ForgeConfigSpec.BooleanValue rooms;
-	private final ForgeConfigSpec.DoubleValue roofLevels, roomLevels, roomFullAir, roomStrong, roomExchange;
+	private final ForgeConfigSpec.DoubleValue roofLevels, roomLevels, roomFullAir, hearthAir, boilerAir, iceboxAir, roomExchange;
 	private final ForgeConfigSpec.DoubleValue waterMax, neutralSkin, pipeShare, share, wall, belowWater, soulTarget,
 			wetShare, rainMax, rainFirst, rainSeconds, wetShallow, wetWaist, waistDepth, drySecondsCold, drySecondsMid, drySecondsHot, netherDry, stickyJump, stickySpeed, stickyFluidDrag,
 			drinkPoints, heldShare, heldMax, kegSlow, kegFast, soulCoolPerSecond, fridgeWater, fridgeCoolPerUpdate;
@@ -130,11 +130,14 @@ public final class HeatConfig {
 				"depth and the daily fluctuation, and its heaters and coolers count by its air instead of by distance.",
 				"/elementstemp room shows the one you stand in.").push("rooms");
 		rooms = b.comment("false: no rooms and no pull under a roof.").define("enabled", d.rooms);
-		roomMaxAir = b.comment("A space with more blocks of air than this is no room.").defineInRange("maxAir", d.roomMaxAir, 1, 20000);
+		roomMaxAir = b.comment("A space with more blocks of air than this is no room (12000 is a Cold Sweat Hearth's largest). Higher costs server time",
+				"in caves and other big open spaces.").defineInRange("maxAir", d.roomMaxAir, 1, 65536);
 		roofLevels = dbl(b, "roof", "Levels toward comfortable under a roof that is no room.", d.roofLevels, 0, 6);
 		roomLevels = dbl(b, "room", "Levels toward comfortable in a room.", d.roomLevels, 0, 6);
-		roomFullAir = dbl(b, "fullAir", "Blocks of air that one heater or cooler fills with its whole worth (its distance from comfortable); less in more.", d.roomFullAir, 1, 20000);
-		roomStrong = dbl(b, "strong", "A Hearth, Boiler or Icebox fills this many times as much.", d.roomStrong, 0, 100);
+		roomFullAir = dbl(b, "fullAir", "Blocks of air that one heater or cooler fills with its whole worth (its distance from comfortable); less in more.", d.roomFullAir, 1, 65536);
+		hearthAir = dbl(b, "hearthAir", "The same for a Hearth.", d.hearthAir, 1, 65536);
+		boilerAir = dbl(b, "boilerAir", "The same for a Boiler.", d.boilerAir, 1, 65536);
+		iceboxAir = dbl(b, "iceboxAir", "The same for an Icebox.", d.iceboxAir, 1, 65536);
 		roomExchange = dbl(b, "exchange", "Share of the difference to outside that comes through the walls.", d.roomExchange, 0, 1);
 		b.pop();
 
@@ -267,7 +270,9 @@ public final class HeatConfig {
 		p.roofLevels = roofLevels.get();
 		p.roomLevels = roomLevels.get();
 		p.roomFullAir = roomFullAir.get();
-		p.roomStrong = roomStrong.get();
+		p.hearthAir = hearthAir.get();
+		p.boilerAir = boilerAir.get();
+		p.iceboxAir = iceboxAir.get();
 		p.roomExchange = roomExchange.get();
 		p.drySecondsCold = drySecondsCold.get();
 		p.drySecondsMid = drySecondsMid.get();

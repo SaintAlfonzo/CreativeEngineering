@@ -67,7 +67,7 @@ public final class TempCommand {
 		ServerPlayer player = src.getPlayer();
 		BlockPos pos = at != null ? at : player != null ? new BlockPos(player.getEyePosition()) : new BlockPos(src.getPosition());
 		TempParams p = WorldTemperature.params();
-		WorldTemperature.Reading open = WorldTemperature.explain(level, pos), r = Rooms.apply(level, pos, open);
+		WorldTemperature.Reading open = WorldTemperature.explain(level, pos), r = Rooms.apply(level, pos, open, true);
 		if (r.room == null) {
 			src.sendSuccess(Component.literal(String.format(Locale.ROOT, "No room at %d %d %d%s: %s", pos.getX(), pos.getY(), pos.getZ(),
 					r == open ? "" : String.format(Locale.ROOT, ", a roof (%+.1f)", r.breakdown.roof), line(r.total(), p))), false);

@@ -59,14 +59,18 @@ public final class ColdSweatBridge {
 	/**
 	 * A Hearth, Boiler or Icebox as a heater of its room (row temperature #136, D6): with hot fuel where it is under
 	 * comfortable outside, with cold fuel above it, off on a redstone signal; the worth and the limits of the effect it
-	 * gives elsewhere (Warmth to warm's hot edge, Frigidness to chilly's cold edge).
+	 * gives elsewhere (Warmth to warm's hot edge, Frigidness to chilly's cold edge), whole in the volume Cold Sweat gives
+	 * the machine (CA-30).
 	 */
 	private static double[] roomHeat(net.minecraft.world.level.block.entity.BlockEntity be, double outside, TempParams p) {
 		if (!(be instanceof com.momosoftworks.coldsweat.common.blockentity.HearthBlockEntity hearth)) return null;
 		if (be.getLevel() == null || be.getLevel().hasNeighborSignal(be.getBlockPos())) return IDLE;
 		double worth = p.thermalLevels * p.levelPoints;
-		if (outside < p.edges[2] && hearth.getHotFuel() > 0) return new double[] {worth, p.edges[4] - 0.01};
-		if (outside > p.edges[3] && hearth.getColdFuel() > 0) return new double[] {-worth, p.edges[1]};
+		com.SaintAlfonzo.creativeatmosphere.temperature.HeatParams h = com.SaintAlfonzo.creativeatmosphere.temperature.BlockHeat.heat();
+		double air = be instanceof com.momosoftworks.coldsweat.common.blockentity.BoilerBlockEntity ? h.boilerAir
+				: be instanceof com.momosoftworks.coldsweat.common.blockentity.IceboxBlockEntity ? h.iceboxAir : h.hearthAir;
+		if (outside < p.edges[2] && hearth.getHotFuel() > 0) return new double[] {worth, p.edges[4] - 0.01, air};
+		if (outside > p.edges[3] && hearth.getColdFuel() > 0) return new double[] {-worth, p.edges[1], air};
 		return IDLE;
 	}
 

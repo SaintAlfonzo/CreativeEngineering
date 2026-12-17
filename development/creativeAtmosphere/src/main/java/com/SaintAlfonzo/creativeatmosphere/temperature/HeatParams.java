@@ -91,12 +91,15 @@ public final class HeatParams {
 
 	// ── rooms (design_temperature_rooms.md, row temperature #136) ──
 	public boolean rooms = true;
-	/** A space of more blocks of air than this is no room. */
-	public int roomMaxAir = 2000;
+	/** A space of more blocks of air than this is no room (CA-30: Cold Sweat's largest, the Hearth's). */
+	public int roomMaxAir = 12000;
 	/** Levels toward comfortable under a roof, and in a room. */
 	public double roofLevels = 0.5, roomLevels = 1.25;
-	/** Blocks of air one heater or cooler fills with its whole worth; a Hearth, Boiler or Icebox roomStrong times as many. */
-	public double roomFullAir = 200, roomStrong = 5;
+	/**
+	 * Blocks of air one heater or cooler fills with its whole worth; the Hearth, Boiler and Icebox have Cold Sweat's own
+	 * volumes (its config/coldsweat/world.toml).
+	 */
+	public double roomFullAir = 2000, hearthAir = 12000, boilerAir = 2000, iceboxAir = 2000;
 	/** Share of the difference to outside that the walls let through. */
 	public double roomExchange = 0.1;
 

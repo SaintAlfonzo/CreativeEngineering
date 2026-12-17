@@ -70,18 +70,19 @@ Built 2026-12-16 from the [rooms design](design_temperature_rooms.md) (`temperat
 (finding, cache, sources), `temperature/RoomRules` (numbers), config `[temperature.rooms]`. Overworld only; players, mobs
 and kegs.
 
-- **Finding.** A fill of the air from the creature's eyes, at most `maxAir` (2000) blocks. Solid faces close a room
+- **Finding.** A fill of the air from the creature's eyes, at most `maxAir` (12000) blocks. Solid faces close a room
   (slabs and stairs with the face they fill), doors and trapdoors open or shut, glass blocks and panes; leaves, bars and
   fences do not. A cell above the topmost solid block, an unloaded chunk or too much air means no room. Rooms and open
   spaces are remembered per world (nothing is saved); a block change in or around one drops it at once
-  (`LevelChunkPassMixin`), an open space is looked at again after 10 s.
+  (`LevelChunkPassMixin`), an open space is looked at again after 10 s, one that is only too big after 60 s. A fill that
+  meets a known open space stops there, and once a tick has filled 12000 blocks mobs and kegs wait for a later one.
 - **Value.** Outside = season, biome and height at the surface, without weather, time of day, daily fluctuation and
   depth. The room pulls it 1.25 levels toward comfortable, adds its heaters and coolers, and lets 10% of the difference
   back in. A roof that is no room pulls 0.5 level (above the underground line only).
 - **Heaters and coolers.** Every source block or machine of `[temperature.sources]` in or around the room adds its distance
-  from comfortable (campfire 32.5, furnace 25), whole in up to 200 blocks of air, less in more; together never past the
-  hottest one's own temperature. A Hearth, Boiler or Icebox adds its 2.5 levels, whole up to 1000 blocks, never past warm
-  or chilly, and gives no Warmed or Chilled in that room.
+  from comfortable (campfire 32.5, furnace 25), whole in up to 2000 blocks of air (`fullAir`), less in more; together never past the
+  hottest one's own temperature. A Hearth, Boiler or Icebox adds its 2.5 levels, whole up to Cold Sweat's own volumes
+  (12000, 2000, 2000; `hearthAir`, `boilerAir`, `iceboxAir`; CA-30), never past warm or chilly, and gives no Warmed or Chilled in that room.
 - **Reading it.** `/elementstemp room` (operators) prints size, sources and value and draws the walls in particles; the
   hover text of the temperature icons names "a roof overhead" or "a closed room".
 

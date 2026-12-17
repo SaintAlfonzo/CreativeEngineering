@@ -99,7 +99,12 @@ public final class WorldTemperature {
 
 	/** What a creature (or a keg) at {@code pos} feels of it: {@link #explain} with the roof or room there ({@link Rooms}). */
 	public static Reading felt(Level level, BlockPos pos) {
-		return Rooms.apply(level, pos, explain(level, pos, true));
+		return felt(level, pos, true);
+	}
+
+	/** As {@link #felt(Level, BlockPos)}; {@code soon} false for the many that can wait (mobs, kegs; {@link Rooms#apply}). */
+	static Reading felt(Level level, BlockPos pos, boolean soon) {
+		return Rooms.apply(level, pos, explain(level, pos, true), soon);
 	}
 
 	/**

@@ -38,18 +38,23 @@ import net.minecraftforge.registries.ForgeRegistries;
  * trapdoors open or closed, glass blocks and panes close it; leaves do not. More than roomMaxAir blocks, or a block of
  * it open to the sky, means no room. What was found, rooms and open spaces, is kept until a block in or around it
  * changes or it gets old; nothing is saved. Server thread only.
+ *
+ * Cost with big rooms (CA-30): a space that is too big is looked at again after a minute only, a fill that meets a known
+ * open space stops there, and mobs and kegs wait for a later tick once a tick has filled FILL_BUDGET blocks.
  */
 public final class Rooms {
 
 	private Rooms() {}
 
-	/** Open spaces are looked at again after this many ticks, rooms nobody asked for are dropped, all are refilled. */
-	private static final int OPEN_LIFE = 200, IDLE = 1200, LIFE = 12000, SWEEP = 200, SOURCES_EVERY = 20;
+	/** Open and too big spaces are looked at again after this many ticks, rooms nobody asked for are dropped, all are refilled. */
+	private static final int OPEN_LIFE = 200, BIG_LIFE = 1200, IDLE = 1200, LIFE = 12000, SWEEP = 200, SOURCES_EVERY = 20;
+	/** Blocks filled in one tick after which a mob or keg waits; open spaces chained to each other at most. */
+	private static final int FILL_BUDGET = 12000, CHAIN = 8;
 	private static final byte ALL = 63;
 
 	/** A heater or cooler that is no plain source block (Cold Sweat's Hearth, Boiler and Icebox; its bridge sets it). */
 	public interface Machine {
-		/** {worth in points, own temperature}, {} for one that does nothing now, null for any other block entity. */
+		/** {worth in points, own temperature, blocks of air it fills whole}, {} for one that does nothing now, null for any other block entity. */
 		double @Nullable [] of(BlockEntity be, double outside, TempParams p);
 	}
 
@@ -63,7 +68,9 @@ public final class Rooms {
 		final Long2ObjectOpenHashMap<Region> cells = new Long2ObjectOpenHashMap<>();
 		final Long2ObjectOpenHashMap<List<Region>> shells = new Long2ObjectOpenHashMap<>();
 		final List<Region> all = new ArrayList<>();
-		long swept;
+		long swept, tick;
+		/** Blocks filled in {@code tick}. */
+		int filled;
 	}
 
 	/** One filled space. */
@@ -74,6 +81,14 @@ public final class Rooms {
 		long used, sourcesAt = Long.MIN_VALUE;
 		/** Blocks in or around the room that can be a source in some state. */
 		final LongOpenHashSet candidates = new LongOpenHashSet();
+		/** The chunks of a room (as ChunkPos longs), whose block entities may heat it. */
+		long[] chunks = {};
+		/** No room because of its size alone. */
+		boolean big;
+		/** No room because it leads into this known open space; {@code chain} such steps in a row. */
+		@Nullable Region into;
+		int chain;
+		boolean gone;
 		double[] worth = new double[8], cap = new double[8];
 		int count;
 		/** A Hearth, Boiler or Icebox stands here: it heats the room in place of its own effect (D6). */
@@ -114,14 +129,15 @@ public final class Rooms {
 
 	/**
 	 * {@code r} as a creature at {@code pos} feels it: the room's value, the roof's pull, or {@code r} itself. In a room
-	 * {@link WorldTemperature.Reading#room} is set and the sources of the room are in the value already.
+	 * {@link WorldTemperature.Reading#room} is set and the sources of the room are in the value already. {@code soon}
+	 * false: a space not known yet may read as open when this tick has filled enough.
 	 */
-	public static WorldTemperature.Reading apply(Level level, BlockPos pos, WorldTemperature.Reading r) {
+	public static WorldTemperature.Reading apply(Level level, BlockPos pos, WorldTemperature.Reading r, boolean soon) {
 		HeatParams h = BlockHeat.heat();
 		if (!h.rooms || r.inputs == null || !(level instanceof ServerLevel server) || level.dimension() != Level.OVERWORLD
 				|| !server.getServer().isSameThread()) return r;
 		TempParams p = WorldTemperature.params();
-		Region room = find(server, pos, h);
+		Region room = find(server, pos, h, soon);
 		if (room == null) {
 			if (r.inputs.sky || r.breakdown.underground || !roofed(level, pos)) return r;
 			double before = r.breakdown.total, v = RoomRules.comfort(before, h.roofLevels, p);
@@ -148,18 +164,18 @@ public final class Rooms {
 		return out;
 	}
 
-	/** The room at {@code pos}, or null. */
+	/** The room at {@code pos}, or null; {@code soon} as in {@link #apply}. */
 	@Nullable
-	public static Region at(Level level, BlockPos pos) {
+	public static Region at(Level level, BlockPos pos, boolean soon) {
 		HeatParams h = BlockHeat.heat();
 		if (!h.rooms || !(level instanceof ServerLevel server) || level.dimension() != Level.OVERWORLD
 				|| !server.getServer().isSameThread()) return null;
-		return find(server, pos, h);
+		return find(server, pos, h, soon);
 	}
 
 	/** A Hearth, Boiler or Icebox heats the room at {@code pos}, so its own effect stays away there (D6). */
 	public static boolean heatedByMachine(Level level, BlockPos pos) {
-		Region r = at(level, pos);
+		Region r = at(level, pos, true);
 		return r != null && r.thermal;
 	}
 
@@ -183,7 +199,7 @@ public final class Rooms {
 	// ── finding ───────────────────────────────────────────────────
 
 	@Nullable
-	private static Region find(ServerLevel level, BlockPos pos, HeatParams h) {
+	private static Region find(ServerLevel level, BlockPos pos, HeatParams h, boolean soon) {
 		if (!roofed(level, pos)) return null;
 		long now = level.getGameTime();
 		Index ix = INDEX.computeIfAbsent(level, k -> new Index());
@@ -193,9 +209,15 @@ public final class Rooms {
 			r.used = now;
 			return r.room ? r : null;
 		}
+		if (ix.tick != now) {
+			ix.tick = now;
+			ix.filled = 0;
+		}
+		if (!soon && ix.filled >= FILL_BUDGET) return r != null && r.room ? r : null;
 		if (r != null) drop(ix, r);
-		r = fill(level, pos, now, h);
+		r = fill(level, ix, pos, now, h);
 		if (r == null) return null;
+		ix.filled += r.air();
 		ix.all.add(r);
 		for (LongIterator it = r.cells.iterator(); it.hasNext(); ) ix.cells.put(it.nextLong(), r);
 		if (r.room) {
@@ -205,7 +227,8 @@ public final class Rooms {
 	}
 
 	private static boolean old(Region r, long now) {
-		return now < r.born || now - r.born >= (r.room ? LIFE : OPEN_LIFE) || r.room && now - r.used >= IDLE;
+		return r.gone || now < r.born || now - r.born >= (r.room ? LIFE : r.big ? BIG_LIFE : OPEN_LIFE) || r.room && now - r.used >= IDLE
+				|| r.into != null && old(r.into, now);
 	}
 
 	private static void sweep(Index ix, long now) {
@@ -214,6 +237,7 @@ public final class Rooms {
 	}
 
 	private static void drop(Index ix, Region r) {
+		r.gone = true;
 		ix.all.remove(r);
 		for (LongIterator it = r.cells.iterator(); it.hasNext(); ) {
 			long k = it.nextLong();
@@ -229,7 +253,7 @@ public final class Rooms {
 
 	/** The space around {@code start}; null where the start itself is closed on every side. */
 	@Nullable
-	private static Region fill(ServerLevel level, BlockPos start, long now, HeatParams h) {
+	private static Region fill(ServerLevel level, Index ix, BlockPos start, long now, HeatParams h) {
 		LongOpenHashSet cells = new LongOpenHashSet(), shell = new LongOpenHashSet(), candidates = new LongOpenHashSet();
 		LongArrayFIFOQueue queue = new LongArrayFIFOQueue();
 		BlockPos.MutableBlockPos a = new BlockPos.MutableBlockPos(), b = new BlockPos.MutableBlockPos();
@@ -237,7 +261,8 @@ public final class Rooms {
 		if (chunk == null || faces(level, start, chunk.getBlockState(start)) == ALL) return null;
 		cells.add(start.asLong());
 		queue.enqueue(start.asLong());
-		boolean open = false;
+		boolean open = false, big = false;
+		Region into = null;
 		while (!queue.isEmpty() && !open) {
 			long at = queue.dequeueLong();
 			a.set(at);
@@ -267,16 +292,34 @@ public final class Rooms {
 					if (shell.add(to) && BlockHeat.candidate(sb)) candidates.add(to);
 					continue;
 				}
+				// air of a known open space: this one is open too
+				Region known = ix.cells.get(to);
+				if (known != null && !known.room && known.chain < CHAIN && !old(known, now)) {
+					into = known;
+					open = true;
+					break;
+				}
 				cells.add(to);
 				queue.enqueue(to);
 				if (cells.size() > h.roomMaxAir) {
-					open = true;
+					open = big = true;
 					break;
 				}
 			}
 		}
 		Region r = new Region(!open, cells, shell, now);
-		if (!open) r.candidates.addAll(candidates);
+		if (!open) {
+			r.candidates.addAll(candidates);
+			LongOpenHashSet chunks = new LongOpenHashSet();
+			for (LongIterator it = shell.iterator(); it.hasNext(); ) {
+				long k = it.nextLong();
+				chunks.add(net.minecraft.world.level.ChunkPos.asLong(BlockPos.getX(k) >> 4, BlockPos.getZ(k) >> 4));
+			}
+			r.chunks = chunks.toLongArray();
+		}
+		r.big = big || into != null && into.big;
+		r.into = into;
+		r.chain = into == null ? 0 : into.chain + 1;
 		return r;
 	}
 
@@ -342,7 +385,6 @@ public final class Rooms {
 		r.thermal = false;
 		if (!BlockHeat.sourcesOn()) return;
 		double c = TempScale.comfortableCenter(p), spread = RoomRules.spread(r.air(), h.roomFullAir);
-		double strong = RoomRules.spread(r.air(), h.roomFullAir * h.roomStrong);
 		BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
 		for (LongIterator it = r.candidates.iterator(); it.hasNext(); ) {
 			m.set(it.nextLong());
@@ -353,13 +395,7 @@ public final class Rooms {
 		}
 		boolean machines = com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig.TEMPERATURE.heat.machines.get();
 		Machine hook = machine;
-		LongOpenHashSet chunks = new LongOpenHashSet();
-		for (LongIterator it = r.shell.iterator(); it.hasNext(); ) {
-			long k = it.nextLong();
-			chunks.add(net.minecraft.world.level.ChunkPos.asLong(BlockPos.getX(k) >> 4, BlockPos.getZ(k) >> 4));
-		}
-		for (LongIterator it = chunks.iterator(); it.hasNext(); ) {
-			long k = it.nextLong();
+		for (long k : r.chunks) {
 			LevelChunk chunk = level.getChunkSource().getChunkNow(net.minecraft.world.level.ChunkPos.getX(k), net.minecraft.world.level.ChunkPos.getZ(k));
 			if (chunk == null) continue;
 			for (Iterator<BlockEntity> bes = chunk.getBlockEntities().values().iterator(); bes.hasNext(); ) {
@@ -368,7 +404,7 @@ public final class Rooms {
 				double[] own = hook == null ? null : hook.of(be, outside, p);
 				if (own != null) {
 					r.thermal = true;
-					if (own.length == 2) r.add(own[0] * strong, own[1]);
+					if (own.length == 3) r.add(own[0] * RoomRules.spread(r.air(), own[2]), own[1]);
 					continue;
 				}
 				double[] tw = machines ? FluidHeat.blockEntity(be, h) : null;

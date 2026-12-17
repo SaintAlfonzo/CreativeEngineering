@@ -705,13 +705,13 @@ public final class MobTemperature {
 				SWEPT.put(level.dimension(), now);
 			}
 			key = BlockPos.asLong(pos.getX() >> 3, pos.getY() >> 3, pos.getZ() >> 3) * 8 + (sky ? 1 : 0) + (water ? 2 : 0)
-					+ (!sky && Rooms.at(level, pos) != null ? 4 : 0);
+					+ (!sky && Rooms.at(level, pos, false) != null ? 4 : 0);
 			Cell c = map.get(key);
 			if (c != null && now - c.tick < mp.intervalNear && now >= c.tick) return c;
 		}
 		Cell c = new Cell();
 		c.tick = now;
-		WorldTemperature.Reading felt = WorldTemperature.felt(level, pos);
+		WorldTemperature.Reading felt = WorldTemperature.felt(level, pos, false);
 		TempCurves.Breakdown b = felt.breakdown;
 		c.total = mp.sources && felt.room == null ? BlockHeat.withSources(level, pos, b.total, false) : b.total;
 		c.sourced = Math.abs(c.total - b.total) >= 1 || Math.abs(b.heat) >= 1;
