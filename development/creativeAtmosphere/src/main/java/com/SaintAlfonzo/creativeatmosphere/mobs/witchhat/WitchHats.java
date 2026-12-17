@@ -22,8 +22,8 @@ import java.util.function.Supplier;
 
 /**
  * Witch hats (row {@code temperature #81}, plan_cold_sweat.md 11.4, CS-75): Witch Mobility's four hats, ported when the
- * mod left the pack (old worlds swap {@code witchmobility:*} into these ids, {@code swaps/witch_hats.json}). Apprentice
- * and master tiers ({@link WitchHatRules}); smithing, witch drops and chest loot are Creative Atmosphere's scripts
+ * mod left the pack (old worlds swap {@code witchmobility:*} into these ids, {@code swaps/witch_hats.json}). Novice
+ * ({@code apprentice_witch_hat}) and master tiers ({@link WitchHatRules}); smithing, witch drops and chest loot are Creative Atmosphere's scripts
  * ({@code kubejs/data/creativeatmosphere/kubejs/witch_hats.js}); temperature counts them as hats (temperature_tags.js).
  */
 public final class WitchHats {
@@ -32,18 +32,20 @@ public final class WitchHats {
 	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, CreativeAtmosphere.MOD_ID);
 
 	static final ArmorMaterial APPRENTICE = new Material("apprentice_witch_hat", WitchHatRules.APPRENTICE_DURABILITY_MULT,
-			WitchHatRules.APPRENTICE_DEFENSE, WitchHatRules.APPRENTICE_ENCHANTABILITY, () -> Ingredient.of(Items.LEATHER));
-	static final ArmorMaterial GOLD = master("gold_witch_hat", () -> Ingredient.of(Items.GOLD_INGOT));
-	static final ArmorMaterial AMETHYST = master("amethyst_witch_hat", () -> Ingredient.of(Items.AMETHYST_SHARD));
-	static final ArmorMaterial DIAMOND = master("diamond_witch_hat", () -> Ingredient.of(Items.DIAMOND));
+			WitchHatRules.APPRENTICE_DEFENSE, 0.0F, WitchHatRules.APPRENTICE_ENCHANTABILITY, () -> Ingredient.of(Items.LEATHER));
+	static final ArmorMaterial GOLD = master("gold_witch_hat", WitchHatRules.GOLD_DEFENSE, 0.0F, () -> Ingredient.of(Items.GOLD_INGOT));
+	static final ArmorMaterial AMETHYST = master("amethyst_witch_hat", WitchHatRules.AMETHYST_DEFENSE,
+			WitchHatRules.AMETHYST_TOUGHNESS, () -> Ingredient.of(Items.AMETHYST_SHARD));
+	static final ArmorMaterial DIAMOND = master("diamond_witch_hat", WitchHatRules.DIAMOND_DEFENSE,
+			WitchHatRules.DIAMOND_TOUGHNESS, () -> Ingredient.of(Items.DIAMOND));
 
 	public static final RegistryObject<Item> APPRENTICE_WITCH_HAT = hat("apprentice", APPRENTICE, WitchHatRules.APPRENTICE_MAGIC_CUT);
 	public static final RegistryObject<Item> GOLD_WITCH_HAT = hat("gold", GOLD, WitchHatRules.MASTER_MAGIC_CUT);
 	public static final RegistryObject<Item> AMETHYST_WITCH_HAT = hat("amethyst", AMETHYST, WitchHatRules.MASTER_MAGIC_CUT);
 	public static final RegistryObject<Item> DIAMOND_WITCH_HAT = hat("diamond", DIAMOND, WitchHatRules.MASTER_MAGIC_CUT);
 
-	private static ArmorMaterial master(String name, Supplier<Ingredient> repair) {
-		return new Material(name, WitchHatRules.MASTER_DURABILITY_MULT, WitchHatRules.MASTER_DEFENSE,
+	private static ArmorMaterial master(String name, int defense, float toughness, Supplier<Ingredient> repair) {
+		return new Material(name, WitchHatRules.MASTER_DURABILITY_MULT, defense, toughness,
 				WitchHatRules.MASTER_ENCHANTABILITY, repair);
 	}
 
@@ -88,7 +90,7 @@ public final class WitchHats {
 	}
 
 	/** One helmet's armor material; only the head slot is used. */
-	private record Material(String name, int durabilityMult, int defense, int enchantability,
+	private record Material(String name, int durabilityMult, int defense, float toughness, int enchantability,
 			Supplier<Ingredient> repair) implements ArmorMaterial {
 		@Override
 		public int getDurabilityForSlot(EquipmentSlot slot) {
@@ -122,7 +124,7 @@ public final class WitchHats {
 
 		@Override
 		public float getToughness() {
-			return 0.0F;
+			return toughness;
 		}
 
 		@Override

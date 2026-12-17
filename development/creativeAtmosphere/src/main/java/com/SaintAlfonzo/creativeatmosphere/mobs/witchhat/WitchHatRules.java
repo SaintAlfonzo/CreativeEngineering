@@ -2,20 +2,24 @@
 package com.SaintAlfonzo.creativeatmosphere.mobs.witchhat;
 
 /**
- * Pure numbers of the witch hats (row {@code temperature #81}, plan_cold_sweat.md 11.4, CS-75; defaults CS-147), tested
- * headless by {@code tools/test_temperature.sh} (MobRulesTest). No Minecraft classes.
+ * Pure numbers of the witch hats (row {@code temperature #81}, plan_cold_sweat.md 11.4, CS-75; defaults CS-147; the
+ * defense per hat: {@code gear-tuning #7}, R75 and D100 of plan_scratchpad_1214), tested headless by {@code tools/test_temperature.sh} (MobRulesTest). No Minecraft classes.
  */
 public final class WitchHatRules {
 	private WitchHatRules() {}
 
-	/** Apprentice hat: the defense of the pack's copper helmet (Everything Copper, 2), 10% less magic damage. */
-	public static final int APPRENTICE_DEFENSE = 2;
+	/** Novice hat (id apprentice_witch_hat): the defense of a leather helmet, 10% less magic damage. */
+	public static final int APPRENTICE_DEFENSE = 1;
 	public static final float APPRENTICE_MAGIC_CUT = 0.10F;
 	public static final int APPRENTICE_ENCHANTABILITY = 3;
 	/** Leather helmet durability multiplier (5 x 11 = 55), CS-147. */
 	public static final int APPRENTICE_DURABILITY_MULT = 5;
-	/** Master hats (gold, amethyst, diamond): the defense of Immersive Engineering's steel helmet (2), 25% less. */
-	public static final int MASTER_DEFENSE = 2;
+	/** Master hats, 25% less magic damage. Gold and diamond match their helmets, amethyst sits between them. */
+	public static final int GOLD_DEFENSE = 2;
+	public static final int AMETHYST_DEFENSE = 2;
+	public static final int DIAMOND_DEFENSE = 3;
+	public static final float AMETHYST_TOUGHNESS = 1.0F;
+	public static final float DIAMOND_TOUGHNESS = 2.0F;
 	public static final float MASTER_MAGIC_CUT = 0.25F;
 	public static final int MASTER_ENCHANTABILITY = 8;
 	/** Iron helmet durability multiplier (15 x 11 = 165), CS-147. */

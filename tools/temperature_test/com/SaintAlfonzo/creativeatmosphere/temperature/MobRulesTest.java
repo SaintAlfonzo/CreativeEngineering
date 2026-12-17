@@ -302,10 +302,14 @@ public final class MobRulesTest {
 	}
 
 	// CSW-H21
-	/** Witch hats (temperature #81, CS-75, CS-147): copper and steel helmet defense, the magic cut, enchantability. */
+	/** Witch hats (temperature #81, CS-75, CS-147; gear-tuning #7, R75, D100): armor per hat, the magic cut, enchantability. */
 	static void witchHats() {
-		eq("apprentice hat defense", 2, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.APPRENTICE_DEFENSE);
-		eq("master hat defense", 2, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.MASTER_DEFENSE);
+		eq("novice hat defense", 1, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.APPRENTICE_DEFENSE);
+		eq("gold hat defense", 2, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.GOLD_DEFENSE);
+		eq("amethyst hat defense", 2, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.AMETHYST_DEFENSE);
+		eq("diamond hat defense", 3, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.DIAMOND_DEFENSE);
+		near("amethyst hat toughness", 1.0, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.AMETHYST_TOUGHNESS);
+		near("diamond hat toughness", 2.0, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.DIAMOND_TOUGHNESS);
 		eq("apprentice enchantability", 3, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.APPRENTICE_ENCHANTABILITY);
 		eq("master enchantability", 8, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.MASTER_ENCHANTABILITY);
 		near("apprentice: 10 magic -> 9", 9.0, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.magicDamage(10.0F,
