@@ -8,6 +8,7 @@ public final class Create6Config {
 	static final ForgeConfigSpec SPEC;
 	static final ForgeConfigSpec.BooleanValue ITEM_COPYING;
 	static final ForgeConfigSpec.BooleanValue WRENCH_MENU;
+	static final ForgeConfigSpec.BooleanValue CARDBOARD_STEALTH;
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -17,6 +18,8 @@ public final class Create6Config {
 		WRENCH_MENU = b.comment("The key \"Open Block Rotation Menu\" (not bound by default) opens a ring with the positions of the block",
 						"looked at, with a Create wrench in the main hand.")
 				.define("wrenchMenu", true);
+		CARDBOARD_STEALTH = b.comment("Sneaking in a full set of Dustrial Decor's cardboard armor hides the player from mobs and looks like a box.")
+				.define("cardboardStealth", true);
 		SPEC = b.build();
 	}
 

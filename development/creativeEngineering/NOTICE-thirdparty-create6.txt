@@ -7,6 +7,8 @@ assets, which are All Rights Reserved, are in this jar.
 Item copying (create6/ItemCopyingRecipe): Create 6.0.10, foundation/recipe/ItemCopyingRecipe.
 Wrench menu (create6/WrenchMenu*, Create6Net): Create 6.0.10, content/contraptions/wrench/RadialWrenchMenu, RadialWrenchHandler and
 RadialWrenchMenuSubmitPacket.
+Cardboard stealth (create6/CardboardStealth*): Create 6.0.10, content/equipment/armor/CardboardArmorHandler, CardboardArmorHandlerClient
+and CardboardArmorStealthOverlay.
 
 
 -------------------------------------------------------------------------------------------------------
