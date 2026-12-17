@@ -249,8 +249,9 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 
 	/**
 	 * The column's ground: the first block down from the surface that is not air, a plant, snow layers, leaves or a log.
-	 * Unusable over a fluid, or with a log right on the ground (a trunk). {@code maxDig} > 0 counts the ground blocks
-	 * that may turn into snow: in the ground tag, solid under, solid (or the same column's snow) at the sides, no fluid.
+	 * Unusable over a fluid, with a fluid beside the block above it, or with a log right on the ground (a trunk).
+	 * {@code maxDig} > 0 counts the ground blocks that may turn into snow: in the ground tag, solid under, solid (or the
+	 * same column's snow) at the sides, no fluid in them or beside them.
 	 */
 	static Column scan(WorldGenLevel level, int x, int z, int maxDig) {
 		Column c = new Column();
@@ -280,7 +281,8 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 		if (y <= min) return c;
 		c.ground = y;
 		c.skyOpen = open;
-		c.usable = !above.is(BlockTags.LOGS);
+		// nor where water or lava stands beside the snow's first layer
+		c.usable = !above.is(BlockTags.LOGS) && !fluidBeside(level, m, x, y + 1, z);
 		if (!c.usable || !open || maxDig <= 0) return c;
 		int dug = 0;
 		for (int yy = y; dug < maxDig && yy > min + 1; yy--) {
@@ -288,11 +290,22 @@ public class SnowDriftFeature extends Feature<NoneFeatureConfiguration> {
 			if (!s.is(SnowDrifts.GROUND) || !s.getFluidState().isEmpty()) break;
 			BlockState under = level.getBlockState(m.set(x, yy - 1, z));
 			if (under.isAir() || !under.getFluidState().isEmpty()) break;
-			if (yy < y && !closedSides(level, m, x, yy, z)) break;
+			if (yy < y ? !closedSides(level, m, x, yy, z) : fluidBeside(level, m, x, yy, z)) break;
 			dug++;
 		}
 		c.diggable = dug;
 		return c;
+	}
+
+	/**
+	 * Water or lava beside the surface block: on a lake shore the snow dug into that block was washed out by the lake
+	 * wherever the water does not freeze over (biomes #23, scratch row SQ-BS-29: 1706 62 1448).
+	 */
+	static boolean fluidBeside(WorldGenLevel level, BlockPos.MutableBlockPos m, int x, int y, int z) {
+		for (Direction d : Direction.Plane.HORIZONTAL) {
+			if (!level.getFluidState(m.set(x + d.getStepX(), y, z + d.getStepZ())).isEmpty()) return true;
+		}
+		return false;
 	}
 
 	/** No air, plant or fluid beside a ground block below the surface (the snow would show a face or touch water). */

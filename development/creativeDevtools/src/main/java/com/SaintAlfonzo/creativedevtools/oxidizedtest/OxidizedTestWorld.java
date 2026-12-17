@@ -43,8 +43,8 @@ import java.util.List;
  * ({@code OxidationTargets.ORDERED_BLOCK_IDS}, read reflectively so the jar needs no Creative Oxidation at compile time).
  * Along each line (+X) come seven sets: plain, exposed, weathered, oxidized, then waxed exposed, weathered, oxidized;
  * each set holds every other property state of the block (facings, connections ...), 16 to a row, one block of air
- * between states. Waterlogged states are left out (generators-and-tests #77) and a door stands as its lower and upper
- * half (#76). After the copper come the iron blocks that rust (#79, {@link #IRON}): Immersive Weathering has one block
+ * between states. Waterlogged states are left out (generators-and-tests #77), a door stands as its lower and upper half
+ * (#76), and half-slid Create doors are left out. After the copper come the iron blocks that rust (#79, {@link #IRON}): Immersive Weathering has one block
  * per stage, so the sets of such a line are seven blocks, rusted in the place of oxidized. Placed without neighbor or
  * shape updates, random ticks off, so nothing ages or reconnects. Report with the box and count of every line and set:
  * {@link #REPORT}.
@@ -189,10 +189,17 @@ public final class OxidizedTestWorld {
 		return out;
 	}
 
-	/** No waterlogged states, and of a door only the lower half: {@link #place} puts the upper one on it. */
+	/**
+	 * No waterlogged states, and of a door only the lower half: {@link #place} puts the upper one on it. Create's sliding
+	 * doors hide their block model ({@code visible=false}) while open or sliding, so a door at rest is visible exactly when
+	 * it is closed; the other two states would stand there as half-slid doors (mod-integration #206).
+	 */
 	private static boolean shown(BlockState s) {
 		if (s.hasProperty(BlockStateProperties.WATERLOGGED) && s.getValue(BlockStateProperties.WATERLOGGED)) return false;
-		return !isDoor(s) || s.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER;
+		if (!isDoor(s)) return true;
+		Property<?> visible = s.getBlock().getStateDefinition().getProperty("visible");
+		if (visible != null && name(s, visible).equals("true") == s.getValue(DoorBlock.OPEN)) return false;
+		return s.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER;
 	}
 
 	private static boolean isDoor(BlockState s) {
