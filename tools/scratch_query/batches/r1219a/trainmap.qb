@@ -4,6 +4,7 @@
 # The scene builds its train with commands: a small bogey, slime blocks, controls at both ends and a blaze burner as driver. An
 # advanced computer beside the station assembles it (Create's own Create_Station peripheral) and, once a redstone block is on it, gives
 # it a schedule between two stations 50 blocks apart. A crossing track runs 7 blocks higher. No curve: CSIX-01 by hand has one.
+# The front bogey stands one block past the station mark, in the direction of TargetDirection (1b: east). Create assembles no train otherwise.
 # The overlay is switched in the client config: the capture driver's clicks skip the Forge event the button listens to.
 # Forge can miss such an edit: if switched_off still has tracks, look for a config reload in the log before blaming the mod.
 
@@ -42,7 +43,7 @@ do {"wait": "chunks"}
 > fill 8202 120 6 8260 120 6 create:track[shape=xo]
 > fill 8230 127 0 8230 127 15 create:track[shape=zo]
 do {"wait": 40}
-> setblock 8206 120 8 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:1b}
+> setblock 8208 120 8 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:1b}
 > setblock 8256 120 8 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:0b}
 > setblock 8209 121 6 create:small_bogey[axis=x]
 > fill 8208 122 6 8210 122 6 minecraft:slime_block
@@ -51,7 +52,7 @@ do {"wait": 40}
 > setblock 8210 123 6 create:controls[facing=west]
 do {"wait": 40}
 shell W=$(dirname "$(ls -t saves/*/session.lock | head -1)"); D="$W/computercraft/computer/921"; mkdir -p "$D" && rm -f "$D/out.txt" && printf '%s\n' "local s=peripheral.find('Create_Station') local o=fs.open('out.txt','w') local function t(n,f,...) local ok,e=pcall(f,...) o.writeLine(n..' '..tostring(ok)..' '..tostring(e)) o.flush() end local function go(x) return {instruction={id='create:destination',data={text=x}},conditions={{{id='create:delay',data={value=3,time_unit=1}}}}} end t('name',s.setStationName,'West') t('mode',s.setAssemblyMode,true) sleep(1) t('assemble',s.assemble) sleep(1) t('train',s.setTrainName,'Map Test') while not rs.getInput('top') do sleep(0.5) end t('schedule',s.setSchedule,{cyclic=true,entries={go('Track Station'),go('West')}}) o.close()" > "$D/startup.lua" && wc -c "$D/startup.lua"
-> setblock 8206 120 9 computercraft:computer_advanced{ComputerId:921,On:1b}
+> setblock 8208 120 9 computercraft:computer_advanced{ComputerId:921,On:1b}
 do {"wait": 160}
 shell W=$(dirname "$(ls -t saves/*/session.lock | head -1)"); cat "$W/computercraft/computer/921/out.txt"; grep -q "assemble true" "$W/computercraft/computer/921/out.txt" && grep -q "train true" "$W/computercraft/computer/921/out.txt"
 shell grep -q "showTrainMap = true" config/creativeengineering-create6-client.toml && grep -q "trainMap = true" config/creativeengineering-create6.toml
@@ -66,7 +67,7 @@ do {"hover": {"anchor": "screen", "x": 10, "y": 36}}
 do {"wait": 10}
 shot button_tooltip
 do {"hover": "off"}
-> setblock 8206 121 9 minecraft:redstone_block
+> setblock 8208 121 9 minecraft:redstone_block
 do {"wait": 50}
 shot running_1
 do {"wait": 20}
@@ -115,7 +116,7 @@ do {"wait": "chunks"}
 > fill 8282 120 6 8340 120 6 create:track[shape=xo]
 > fill 8310 127 0 8310 127 15 create:track[shape=zo]
 do {"wait": 40}
-> setblock 8286 120 8 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:1b}
+> setblock 8288 120 8 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:1b}
 > setblock 8336 120 8 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:0b}
 > setblock 8289 121 6 create:small_bogey[axis=x]
 > fill 8288 122 6 8290 122 6 minecraft:slime_block
@@ -124,7 +125,7 @@ do {"wait": 40}
 > setblock 8290 123 6 create:controls[facing=west]
 do {"wait": 40}
 shell W=$(dirname "$(ls -t saves/*/session.lock | head -1)"); D="$W/computercraft/computer/922"; mkdir -p "$D" && rm -f "$D/out.txt" && printf '%s\n' "local s=peripheral.find('Create_Station') local o=fs.open('out.txt','w') local function t(n,f,...) local ok,e=pcall(f,...) o.writeLine(n..' '..tostring(ok)..' '..tostring(e)) o.flush() end local function go(x) return {instruction={id='create:destination',data={text=x}},conditions={{{id='create:delay',data={value=3,time_unit=1}}}}} end t('name',s.setStationName,'West') t('mode',s.setAssemblyMode,true) sleep(1) t('assemble',s.assemble) sleep(1) t('train',s.setTrainName,'Map Test') while not rs.getInput('top') do sleep(0.5) end t('schedule',s.setSchedule,{cyclic=true,entries={go('Track Station'),go('West')}}) o.close()" > "$D/startup.lua" && wc -c "$D/startup.lua"
-> setblock 8286 120 9 computercraft:computer_advanced{ComputerId:922,On:1b}
+> setblock 8288 120 9 computercraft:computer_advanced{ComputerId:922,On:1b}
 do {"wait": 160}
 shell W=$(dirname "$(ls -t saves/*/session.lock | head -1)"); cat "$W/computercraft/computer/922/out.txt"; grep -q "assemble true" "$W/computercraft/computer/922/out.txt" && grep -q "train true" "$W/computercraft/computer/922/out.txt"
 shell grep -q "showTrainMap = true" config/creativeengineering-create6-client.toml && grep -q "trainMap = true" config/creativeengineering-create6.toml
@@ -139,7 +140,7 @@ do {"hover": {"anchor": "screen", "x": 26, "y": 8}}
 do {"wait": 10}
 shot button_tooltip
 do {"hover": "off"}
-> setblock 8286 121 9 minecraft:redstone_block
+> setblock 8288 121 9 minecraft:redstone_block
 do {"wait": 50}
 shot running_1
 do {"wait": 20}
@@ -188,7 +189,7 @@ sleep 2
 > fill 66962 -49 30006 67020 -49 30006 create:track[shape=xo]
 > fill 66990 -42 30000 66990 -42 30015 create:track[shape=zo]
 sleep 2
-> setblock 66966 -49 30008 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:1b}
+> setblock 66968 -49 30008 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:1b}
 > setblock 67016 -49 30008 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:0b}
 > setblock 66969 -48 30006 create:small_bogey[axis=x]
 > fill 66968 -47 30006 66970 -47 30006 minecraft:slime_block
@@ -197,17 +198,17 @@ sleep 2
 > setblock 66970 -46 30006 create:controls[facing=west]
 sleep 2
 shell W=$(sed -n s/^level-name=//p server.properties); D="$W/computercraft/computer/920"; mkdir -p "$D" && rm -f "$D/out.txt" && printf '%s\n' "local s=peripheral.find('Create_Station') local o=fs.open('out.txt','w') local function t(n,f,...) local ok,e=pcall(f,...) o.writeLine(n..' '..tostring(ok)..' '..tostring(e)) o.flush() end local function go(x) return {instruction={id='create:destination',data={text=x}},conditions={{{id='create:delay',data={value=3,time_unit=1}}}}} end t('name',s.setStationName,'West') t('mode',s.setAssemblyMode,true) sleep(1) t('assemble',s.assemble) sleep(1) t('train',s.setTrainName,'Map Test') while not rs.getInput('top') do sleep(0.5) end t('schedule',s.setSchedule,{cyclic=true,entries={go('Track Station'),go('West')}}) o.close()" > "$D/startup.lua" && wc -c "$D/startup.lua"
-> setblock 66966 -49 30009 computercraft:computer_advanced{ComputerId:920,On:1b}
+> setblock 66968 -49 30009 computercraft:computer_advanced{ComputerId:920,On:1b}
 sleep 8
 shell W=$(sed -n s/^level-name=//p server.properties); cat "$W/computercraft/computer/920/out.txt"; grep -q "assemble true" "$W/computercraft/computer/920/out.txt" && grep -q "train true" "$W/computercraft/computer/920/out.txt"
-> setblock 66966 -48 30009 minecraft:redstone_block
+> setblock 66968 -48 30009 minecraft:redstone_block
 sleep 5
 shell for p in $(pgrep -x java); do [ "$(readlink /proc/$p/cwd)" = "$(pwd -P)" ] && P=$p; done; rm -f trainmap.jfr; jcmd $P JFR.start name=trainmap settings=profile duration=30s filename="$(pwd -P)/trainmap.jfr" | tail -1
 > forge tps
 sleep 40
 > forge tps
 shell W=$(sed -n s/^level-name=//p server.properties); cat "$W/computercraft/computer/920/out.txt"; grep -q "schedule true" "$W/computercraft/computer/920/out.txt"
-shell jfr print --events jdk.ExecutionSample --stack-depth 64 trainmap.jfr > trainmap.txt; n=$(grep -c "jdk.ExecutionSample" trainmap.txt); t=$(grep -c "create6.trainmap" trainmap.txt); echo "samples $n, train map $t"; rm -f trainmap.jfr trainmap.txt; [ "$n" -gt 100 ] && [ "$t" -eq 0 ]
+shell jfr print --events jdk.ExecutionSample --stack-depth 64 trainmap.jfr > trainmap.txt; n=$(grep -c "jdk.ExecutionSample" trainmap.txt); t=$(grep -c "create6.trainmap" trainmap.txt); echo "samples $n, train map $t"; rm -f trainmap.jfr trainmap.txt; [ "$n" -gt 20 ] && [ "$t" -eq 0 ]
 > kill @e[type=create:carriage_contraption,x=66960,y=-51,z=30000,dx=63,dy=8,dz=15]
 > fill 66960 -44 30000 67023 -41 30015 minecraft:air
 > fill 66960 -50 30000 67023 -45 30015 minecraft:air

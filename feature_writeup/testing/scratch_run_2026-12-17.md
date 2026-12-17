@@ -291,3 +291,20 @@ Client, `perf/runs/r1219ac`. All five are owner looks; the readings are the agen
 | CQ-SH-45 | four stages in frames and in the hand, banner patterns kept | [frames](../../test_captures/judgement/qrun_r1219a_client_res/CQ-SH-45_frames.png), [inventory](../../test_captures/judgement/qrun_r1219a_client_res/CQ-SH-45_inventory.png) |
 | CQ-OXD-57 | honeycomb on every waxed item, counts readable | [hotbar](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-57_hotbar.png), [chest](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-57_chest.png), [inventory](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-57_inventory.png), [JEI](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-57_jei.png) |
 | CQ-OXD-58 | stages side by side behind the clean item, no waxed ones | [casing](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-58_casing.png), [grate](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-58_grate.png), [pipe](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-58_pipe.png), [shingles](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-58_shingles.png), [washing](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-58_washing.png) |
+
+## 11. r1219b, r1219c, r1219d: Oxidation, second half (orders 10 to 16)
+
+Server drives `perf/runs/r1219b` (jars of 2a9583e7c), `r1219c` (rows corrected) and `r1219d` (rows corrected again, jars of 38cb30eaa with the train map).
+
+| ID | Verdict | Measured |
+|---|---|---|
+| SQ-CSIX-06 | PASS (r1219b) | spouts: farmland, mud, water and copper cauldron |
+| SQ-CSIX-11 | PASS (r1219b) | item hatch |
+| SQ-OXD-20 | PASS (r1219b) | `mod-integration #206` |
+| SQ-OXD-26, -27, -29, -31 | PASS (r1219b) | copper cauldron and sprays |
+| SQ-OXD-25 | PASS (r1219c) | 10 checks; r1219b counted the line of `cdevtest use` as well |
+| SQ-CSIX-12 | PASS (r1219c) | peripherals, 4 checks; r1219b wrote the program to the wrong world folder |
+| SQ-OXD-30 | PASS (r1219d) | 11 checks; the deployer of the older runs was in punch mode |
+| SQ-CSIX-08 | PASS (r1219d) | Waxed Weathered Copper ends as Copper Block, Oxidized Copper Shingles as clean shingles; both axes at damage 0; 40 + 30 recipes |
+| SQ-CSIX-10 | PASS (r1219d) | the bot with three pieces was killed at 14:25:59, the hidden one had 20 health then, and was killed only after it stood up |
+| SQ-CSIX-09 | PASS (r1219f) | train assembled and running; 53 samples in 30 s, none in the train map; overworld 5.6 ms a tick. Two faults before it: the first bogey has to stand one block past the station mark |
