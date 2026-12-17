@@ -139,7 +139,7 @@ Rules apply in order; a later rule whose label or property the block already sho
 | Line | Blocks (2026-10-20 dry run) | Mode |
 |---|---|---|
 | "Servings: 3 / 4" | 10 feasts: FD (roast chicken, ham, shepherd's pie, rice roll, stuffed pumpkin), Corn Delight, Fruits Delight, Nether's and End's Delight stuffed blocks | count (servings left) |
-| "Servings: 4 / 6" | Rustic Delight's 3 pancake stacks | taken (servings eaten) |
+| "Servings: 4 / 6" | Rustic Delight's pancake plates with 1 to 6 on them; a higher stack shows "8 / 12" | taken_then_added (`placed` 6) |
 | "Slices: 2 / 4" | Brewin' cheese wheels and pizza | plus_one (a last slice at 0) |
 | "Slices: 5 / 7" | 38 cakes and pies (`bites`): vanilla cake, FD, Delightful, Central Kitchen, Neapolitan, Create Additions, Farmer's Respite, Supplementaries, Golden Food | taken |
 | "Eggs: 3 / 6" | 12: Incubation and Incubation Additions egg nests, turtle egg, Alex's Mobs crocodile and terrapin eggs | count |
@@ -455,7 +455,7 @@ Line-specific tests elsewhere: BR-44 to BR-47 ([blockrunner.md](blockrunner.md))
 **State lines**
 
 - [ ] **WL-20 Feast:** a Roast Chicken block, take one serving -> "Servings: 3 / 4"; Rustic Delight honey pancakes, eat
-  two -> "Servings: 4 / 6".
+  two -> "Servings: 4 / 6"; put back until it holds 8 -> "Servings: 8 / 12".
 - [ ] **WL-21 Cakes and cheese:** a cake with two slices eaten -> "Slices: 5 / 7"; an FD apple pie, one slice -> "Slices:
   3 / 4"; a Brewin' flaxen cheese wheel, cut twice -> "Slices: 2 / 4" and no "Servings" line.
 - [ ] **WL-22 Eggs:** an Incubation hay nest with 3 eggs -> "Eggs: 3 / 6"; a turtle egg cluster -> "Eggs" and "Hatching".

@@ -59,8 +59,8 @@ public final class WthitStateLines implements IWailaClientPlugin, IBlockComponen
 	private static boolean hooked;
 
 	/** A rule bound to one block's property. */
-	private record Bound(IntegerProperty property, StateLines.Mode mode, int min, int top, ResourceLocation line,
-						 String label) {}
+	private record Bound(IntegerProperty property, StateLines.Mode mode, int min, int top, int placed,
+						 ResourceLocation line, String label) {}
 
 	@Override
 	public void register(IClientRegistrar registrar) {
@@ -82,7 +82,7 @@ public final class WthitStateLines implements IWailaClientPlugin, IBlockComponen
 			if (on != null && !on.get()) {
 				continue;
 			}
-			StateLines.Shown shown = StateLines.evaluate(b.mode(), state.getValue(b.property()), b.min(), b.top());
+			StateLines.Shown shown = StateLines.evaluate(b.mode(), state.getValue(b.property()), b.min(), b.top(), b.placed());
 			tooltip.setLine(b.line(), new PairComponent(
 					Component.translatable("creativecommon.wthit.state." + b.label()),
 					Component.literal(shown.value() + " / " + shown.max())));
@@ -110,7 +110,7 @@ public final class WthitStateLines implements IWailaClientPlugin, IBlockComponen
 			taken.add("label:" + rule.label());
 			taken.add("property:" + rule.property());
 			out.add(new Bound(ip, rule.mode(), Collections.min(ip.getPossibleValues()),
-					Collections.max(ip.getPossibleValues()),
+					Collections.max(ip.getPossibleValues()), rule.placed(),
 					new ResourceLocation(CreativeCompat.MOD_ID, "state_" + rule.label()), rule.label()));
 		}
 		return out.isEmpty() ? List.of() : List.copyOf(out);

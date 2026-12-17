@@ -93,14 +93,14 @@ public class PotionPagesJEI implements IModPlugin {
 	private static final List<Kind> BUCKET_KINDS = List.of(
 			new Kind("shapeless/potion_bucket_fill/", PAGE_CRAFTING, RecipeRows::crafting, TABLE),
 			new Kind("shapeless/potion_bucket_drain/", PAGE_CRAFTING, RecipeRows::crafting, TABLE),
-			new Kind("create_filling/potion_bucket/", PAGE_SPOUT, RecipeRows::create, SPOUT),
-			new Kind("create_emptying/potion_bucket/", PAGE_DRAIN, RecipeRows::create, ITEM_DRAIN),
-			new Kind("bottling/potion_bucket/", PAGE_BOTTLING, RecipeRows::bottling, BOTTLING_MACHINE));
+			new Kind("createfilling/potion_bucket/", PAGE_SPOUT, RecipeRows::create, SPOUT),
+			new Kind("createemptying/potion_bucket/", PAGE_DRAIN, RecipeRows::create, ITEM_DRAIN),
+			new Kind("iebottling/potion_bucket/", PAGE_BOTTLING, RecipeRows::bottling, BOTTLING_MACHINE));
 
 	/** Row order on a Tipped Arrows page, after the hand craft. */
 	private static final List<Kind> ARROW_KINDS = List.of(
 			new Kind("createfilling/tipped_arrow/", PAGE_SPOUT, RecipeRows::create, SPOUT),
-			new Kind("bottling/tipped_arrow/", PAGE_BOTTLING, RecipeRows::bottling, BOTTLING_MACHINE));
+			new Kind("iebottling/tipped_arrow/", PAGE_BOTTLING, RecipeRows::bottling, BOTTLING_MACHINE));
 
 	/** Recipe ids now on these pages, per page they came from (set by the last reload). */
 	private Map<ResourceLocation, Set<ResourceLocation>> moved = Map.of();

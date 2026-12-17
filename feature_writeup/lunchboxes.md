@@ -166,6 +166,9 @@ with no step for the skin, and Supplementaries' recipe would compete with the pa
 - [ ] **LB-10 Dyed skin:** dye an Iron Lunchbox wearing the copper skin -> copper-shaped box with dyed base.
 - [ ] **LB-11 Soap:** dyed and skinned box + Soap -> dye gone, skin stays; + Soap again -> own look; undyed unskinned box +
   Soap -> no result. Contents kept each time.
+- [ ] **LB-16 JEI:** uses of a Copper Lunchbox -> Crafting tab with the dye pages (16 colors, then mixes), the soap page and
+  the iron upgrade; Smithing tab with a page per look it takes (Lunchbag, the four berry baskets). Uses of Soap -> the
+  lunchbox soap page.
 - [ ] **LB-12 Seagulls:** stand on a beach with only lunchboxes (with food inside) and one Bread in the inventory ->
   gulls take the Bread, never a box. Drop a lunchbox near gulls -> they ignore it (MT-26).
 - [ ] **LB-14 Eaten food counts, not the box:** fill a Netherite Lunchbox with 3 foods never eaten, eat from it

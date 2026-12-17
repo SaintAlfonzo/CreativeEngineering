@@ -63,6 +63,9 @@ public class CyclingCraftingJEI implements IModPlugin {
 		long start = System.nanoTime();
 		List<CyclingCraftingDisplay> pages = CyclingCraftingPages.build(Minecraft.getInstance().level);
 		registration.addRecipes(RecipeTypes.CRAFTING, List.copyOf(pages));
+		var skins = LunchboxSkins.pages(Minecraft.getInstance().level);
+		registration.addRecipes(RecipeTypes.SMITHING, skins);
+		LOGGER.info("[jei cycle] {} lunchbox skin pages", skins.size());
 		LOGGER.info("[jei cycle] built in {} ms", (System.nanoTime() - start) / 1_000_000);
 	}
 

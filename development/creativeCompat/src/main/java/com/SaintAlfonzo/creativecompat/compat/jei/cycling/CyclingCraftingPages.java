@@ -32,6 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.UpgradeRecipe;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
@@ -83,6 +84,7 @@ final class CyclingCraftingPages {
 		p.run("fairylights", p::fairylights);
 		p.run("immersiveengineering", p::immersiveEngineering);
 		p.run("littlelogistics", p::littleLogistics);
+		p.run("lunchboxes", p::lunchboxes);
 		p.run("nock_enough_arrows", p::paintArrows);
 		p.run("oldguns", p::oldGuns);
 		p.run("quark", p::quark);
@@ -294,6 +296,36 @@ final class CyclingCraftingPages {
 				summary.put(id, 0);
 			}
 		});
+	}
+
+	/** Spice of Life lunchboxes (Creative Delight, lunchboxes.md): a dye page per box, and soap takes the dye or the skin off. */
+	private void lunchboxes() {
+		List<ItemStack> boxes = lunchboxItems();
+		dyePages("creativedelight:lunchbox/lunchbox_dye", i -> boxes.stream().anyMatch(b -> b.is(i)), new HashSet<>());
+		ItemStack soap = stack("supplementaries:soap");
+		if (soap.isEmpty()) {
+			return;
+		}
+		withRecipe("creativedelight:lunchbox/lunchbox_soap", (r, probe) -> {
+			recipe("creativedelight:lunchbox/lunchbox_dye").ifPresent(dye -> {
+				CraftingProbe make = new CraftingProbe(dye, level);
+				for (ItemStack box : boxes) {
+					for (DyeColor c : List.of(DyeColor.RED, DyeColor.BLUE)) {
+						probe.add(CraftingProbe.cells(make.craft(CraftingProbe.cells(box, new ItemStack(DyeItem.byColor(c)))), soap));
+					}
+				}
+			});
+			for (UpgradeRecipe skin : LunchboxSkins.pages(level)) {
+				probe.add(CraftingProbe.cells(skin.getResultItem(), soap));
+			}
+			emit(r.getId().toString(), probe.page("all", true));
+		});
+	}
+
+	/** Every lunchbox in the pack, lowest tier first. */
+	static List<ItemStack> lunchboxItems() {
+		return java.util.stream.Stream.of("solapplepie:lunchbag", "solapplepie:lunchbox", "solapplepie:golden_lunchbox",
+				"creativedelight:netherite_lunchbox").map(CyclingCraftingPages::stack).filter(s -> !s.isEmpty()).toList();
 	}
 
 	/** Each color alone, then two- and three-dye mixes (kept only when the recipe takes them). */

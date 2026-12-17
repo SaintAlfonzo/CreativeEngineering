@@ -106,6 +106,8 @@ CYCLING_PAGES = {
 	'botania:dynamic/split_lens',
 	'botania:dynamic/black_hole_talisman_extract',
 	'chimes:glass_bells_custom',
+	'creativedelight:lunchbox/lunchbox_dye',
+	'creativedelight:lunchbox/lunchbox_soap',
 	'cloudstorage:balloon_arrow',
 	'computercraft:colour',
 	'computercraft:disk',
