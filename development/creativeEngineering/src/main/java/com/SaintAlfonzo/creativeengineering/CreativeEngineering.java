@@ -40,6 +40,9 @@ public class CreativeEngineering {
 		DragonBreathingRecipeType.register(modEventBus);
 		com.SaintAlfonzo.creativeengineering.dust.DustLayers.register(modEventBus);
 
+		// Create 6's industrial iron window and pane (windows/)
+		if (ModList.get().isLoaded("create")) com.SaintAlfonzo.creativeengineering.windows.IndustrialIronWindows.register(modEventBus);
+
 		// Electrified rows and pylons (electrified/, creativeengineering-electrified.toml)
 		if (ModList.get().isLoaded("immersiveengineering")) com.SaintAlfonzo.creativeengineering.electrified.Electrified.register(modEventBus);
 

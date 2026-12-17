@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -34,16 +35,21 @@ import org.slf4j.Logger;
  *
  * <p>The pack sits on top: at the bottom Create's own files would win. A jar that is missing is downloaded (19 MB) in the
  * background from the mod constructor on; one that cannot be had is a warning, and the 0.5.1 looks stay (D22).
+ *
+ * <p>The same pack holds the four sprites of the industrial iron window ({@code windows/}, #234).
  */
 public final class Create6Looks {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	private static final String PACK_ID = "creativeengineering_create6_looks";
 	private static final String CREATE = "assets/create/";
+	private static final String PALETTES = CREATE + "textures/block/palettes/";
+	private static final List<String> WINDOW_PARTS = List.of("", "_connected", "_end", "_pane_top");
 	/** How long the first resource load waits for the download; it goes on in the background for the next start. */
 	private static final long WAIT_MINUTES = 5;
 
 	private static CompletableFuture<String> jarProblems = CompletableFuture.completedFuture("");
 	@Nullable private static Map<String, byte[]> files;
+	private static volatile boolean windowBorrowed;
 
 	private Create6Looks() {
 	}
@@ -89,27 +95,55 @@ public final class Create6Looks {
 		}
 		if (!problems.isEmpty()) {
 			LOGGER.warn("[creativeengineering] Create 6 looks are off, Create keeps its own: the donor jar is not usable:{}", problems);
+			borrowWindow(out);
 			return out;
 		}
 		try {
-			List<String> wanted = exposed();
-			Map<String, byte[]> donor = DonorJars.read(DonorJars.path(UpstreamJars.FOLDER, UpstreamJars.CREATE_6), wanted.toArray(new String[0]));
-			for (String name : wanted) {
-				byte[] bytes = donor.get(name);
-				if (bytes == null) LOGGER.warn("[creativeengineering] Create 6 donor jar has no {}", name);
-				else out.put(name, bytes);
-			}
+			// path in the donor jar -> path in the pack
+			Map<String, String> wanted = new LinkedHashMap<>();
+			for (String name : exposed()) wanted.put(name, name);
+			for (String part : WINDOW_PARTS) wanted.put(PALETTES + "industrial_iron_window" + part + ".png", windowSprite(part));
+			Map<String, byte[]> donor = DonorJars.read(DonorJars.path(UpstreamJars.FOLDER, UpstreamJars.CREATE_6), wanted.keySet().toArray(new String[0]));
+			wanted.forEach((from, to) -> {
+				byte[] bytes = donor.get(from);
+				if (bytes == null) LOGGER.warn("[creativeengineering] Create 6 donor jar has no {}", from);
+				else out.put(to, bytes);
+			});
 			keepDreamsAndDesires(out);
 			LOGGER.info("[creativeengineering] Create 6 looks: {} files from {}", out.size(), UpstreamJars.CREATE_6.file());
 		} catch (IOException | RuntimeException e) {
 			LOGGER.error("[creativeengineering] Create 6 looks are off, {} could not be read", UpstreamJars.CREATE_6.file(), e);
 			out.clear();
+			borrowWindow(out);
 		}
 		return out;
 	}
 
+	/** Whether the industrial iron window wears the ornate iron window's sprites; settled once the pack was read. */
+	public static boolean windowIsBorrowed() {
+		return windowBorrowed;
+	}
+
+	/** The industrial iron window's sprites (#234) under the names our models ask for. */
+	private static String windowSprite(String part) {
+		return "assets/" + CreativeEngineering.MODID + "/textures/block/industrial_iron_window" + part + ".png";
+	}
+
+	/** Without the donor the window wears Create 0.5.1's ornate iron window (D22). */
+	private static void borrowWindow(Map<String, byte[]> out) {
+		windowBorrowed = true;
+		for (String part : WINDOW_PARTS) {
+			try {
+				byte[] bytes = modFile("create", PALETTES + "ornate_iron_window" + part + ".png");
+				if (bytes != null) out.put(windowSprite(part), bytes);
+			} catch (IOException e) {
+				LOGGER.error("[creativeengineering] Create's ornate iron window could not be read", e);
+			}
+		}
+	}
+
 	/**
-	 * Every donor file the pack shows, by its path in the jar. A file kubejs/assets/create already replaces must not be
+	 * Every donor file the pack shows under its own name, by its path in the jar. A file kubejs/assets/create already replaces must not be
 	 * here: this pack can sit above it.
 	 */
 	private static List<String> exposed() {

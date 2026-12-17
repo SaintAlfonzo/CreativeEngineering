@@ -442,7 +442,7 @@ do {"tooltip_text": "creativeengineering:item_hatch", "expect": "Item Hatch"}
 > fill 8000 119 0 8020 128 12 minecraft:air
 > forceload remove 8000 0 8023 15
 do {"macro": "clean_shot_end"}
-look windows: a 3 x 3 window and pane joined top to bottom like the ornate iron one beside them, with the Create 6 sprites of renders/create6_iron_windows.png; hatch: flat on the barrel, door closed; items: pane flat, window and hatch as blocks
+look windows: a 3 x 3 window and pane whose frame runs around the whole wall, with no frames between the blocks (the ornate iron one beside them joins only top to bottom), with the Create 6 sprites of renders/create6_iron_windows.png; hatch: flat on the barrel, door closed; items: pane flat, window and hatch as blocks
 
 ## CQ-CSIX-03 | Wrench menu: ring of facings for a shaft and a hopper, none for stone
 @group client
