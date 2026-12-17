@@ -36,5 +36,11 @@ each; none changes a ruling.
 | D29 | `mod-integration #226` | Crafting table recipes for the sprays. Upstream turns them off when Create is installed, and Creative Oxidation always needs Create | left out (agent default, 2026-12-17) |
 | D30 | `mod-integration #219` | Key of the wrench menu. Upstream leaves it unbound | unbound, listed in the controls (agent default, 2026-12-17) |
 | D31 | `mod-integration #224` | What a hidden player looks like. Create 6 draws one of its packages (reserved art, not named by R90) | Dustrial Decor's Cardboard Box block model, no new art (agent default, 2026-12-17) |
+| D32 | `shields #7` | How the copper shield is waxed and scraped in the grid | as Everything Copper's own gear: honeycomb waxes it, the shield alone in the grid loses its wax, then one stage; no axe in the grid (agent default, 2026-12-17) |
+| D33 | `shields #7` | Name of a waxed copper shield | "Waxed" in front, as Everything Copper's gear: "Waxed Exposed Copper Shield" (agent default, 2026-12-17) |
+| D34 | `mod-integration #222` | Which axes a deployer takes. `#minecraft:axes` of Create 6 holds only Everything Copper's axe in 1.19.2 | every axe in `#forge:tools/axes`; none wears (agent default, 2026-12-17) |
+| D35 | `mod-integration #234` | How the industrial window joins. Create 6's sheet draws one frame around the whole wall; the ornate iron window joins top to bottom only | as Create 6, with the donor jar; as the ornate window without it (agent default, 2026-12-17) |
+| D36 | `mod-integration #235` to `#241` | Dreams and Desires' helm, excavation drill and handheld nozzle draw with Create's sprites in the 0.5.1 layout | they keep the 0.5.1 sprites, so only Create's own items change (agent default, 2026-12-17) |
+| D37 | `mod-integration #220` | Does item copying show in JEI | no, it is a special recipe like map or book copying, and Create 6 shows none (agent default, 2026-12-17) |
 
 Answer:
