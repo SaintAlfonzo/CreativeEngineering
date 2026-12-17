@@ -38,3 +38,6 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
   Plan 2 starts from [the brief](../briefs/atmosphere_2026-12-17.md); batch r1218a holds its rows. The machine sleeps when the lid closes; a drive goes on after it.
 - 2026-12-17 12:20: plan 2 finished (run doc sections 8 and 9): 13 server rows PASS, 6 client rows owner looks, rows `temperature #153, #136, #160, #150,
   #130` Complete. Plan 3 starts from [the brief](../briefs/oxidation_2026-12-17.md), batch r1219a, in two builds: orders 1 to 9, then 10 to 16.
+- 2026-12-17 13:00: Oxidation orders 1 to 9 built and installed (A to H, up to 0fb5016b8); drive r1219a runs on them, then the client rows, CQ-CSIX-11 first
+  (`JAVA_TOOL_OPTIONS=-Dcreativeengineering.donorjars.nofetch=true`, donor jar not in the capture game yet). Orders 10 to 15 are being written. Briefs ready:
+  [pets](../briefs/pets_2026-12-17.md) (r1220a), [misc](../briefs/misc_2026-12-17.md) (r1221a, 12 parts).

@@ -494,13 +494,11 @@ sleep 2
 > fill 66640 -49 30000 66671 -44 30031 minecraft:air
 > setblock 66646 -49 30006 create:depot
 > setblock 66645 -47 30006 create:creative_motor[facing=east]
-> setblock 66646 -47 30006 create:deployer[facing=down,axis_along_first=true]
-> data merge block 66646 -47 30006 {HeldItem:{id:"minecraft:iron_axe",Count:1b}}
+> setblock 66646 -47 30006 create:deployer[facing=down,axis_along_first=true]{HeldItem:{id:"minecraft:iron_axe",Count:1b}}
 > cdevtest use 66646 -49 30006 held=minecraft:waxed_weathered_copper face=up
 > setblock 66656 -49 30006 create:depot
 > setblock 66655 -47 30006 create:creative_motor[facing=east]
-> setblock 66656 -47 30006 create:deployer[facing=down,axis_along_first=true]
-> data merge block 66656 -47 30006 {HeldItem:{id:"minecraft:iron_axe",Count:1b}}
+> setblock 66656 -47 30006 create:deployer[facing=down,axis_along_first=true]{HeldItem:{id:"minecraft:iron_axe",Count:1b}}
 > cdevtest use 66656 -49 30006 held=create:oxidized_copper_shingles face=up
 > cdevtest tickwarp 1200
 waitlog verb=tickwarp end=done 120
@@ -508,8 +506,8 @@ waitlog verb=tickwarp end=done 120
 > data get block 66646 -47 30006 HeldItem
 > data get block 66656 -49 30006 HeldItem
 > data get block 66656 -47 30006 HeldItem
-count verb=rdetail id=creativeoxidation:createdeploying/\S+_from_removing_wax == 40
-count verb=rdetail id=creativeoxidation:createdeploying/\S+_from_deoxidizing == 30
+count verb=rdetail id=creativeoxidation:createdeploying/\S+_from_removing_wax\sserializer == 40
+count verb=rdetail id=creativeoxidation:createdeploying/\S+_from_deoxidizing\sserializer == 30
 expect has the following block data: .*id: ?"minecraft:copper_block"
 expect has the following block data: .*id: ?"create:copper_shingles"
 count has the following block data: (?=.*minecraft:iron_axe)(?!.*Damage: ?[1-9]) == 2
