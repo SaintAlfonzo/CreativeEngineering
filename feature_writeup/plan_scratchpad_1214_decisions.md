@@ -15,7 +15,7 @@ D61, D62, D71 and D87 and the approval of [design_mca_clothes.md](design_mca_clo
 decisions fields of `ports/featureporting #2`, `mod-integration #202`, `biomes #29` and `mod-integration #210`. D97 is
 ruled (R95): the climate-family direction (`sky-structures #3`) replaces it.
 
-Open since 2026-12-17: D100 to D139 (no D109), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
+Open since 2026-12-17: D100 to D141 (no D109), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
 a default, marked "(agent default, 2026-12-17)", that a build follows until you answer. D117 to D121 belong to the review you
 asked for in R100: nothing is built from them before your answer.
 
@@ -52,6 +52,8 @@ asked for in R100: nothing is built from them before your answer.
 | D138 `misc-gameplay #11` | What do the three kinds show? | boats (every wood, chest boats too), minecarts (five kinds), the bell; the other items are common vanilla things (food, tools, ingots) | other kinds |
 | D139 `tnt-and-portal #42` | The brief puts the option in a client file, but Creative Compat has one file for both sides | `netherPortalView` sits in `config/creativecompat-common.toml`, section `[immersive_portals]`; each player sets it in the file of their own game | a new client file |
 | D114 `mob-and-block-tweaks #11` | R85 trusts "any rank in a village". The game gives every newcomer the rank Peasant, so that would open all inventories to everyone | Merchant, the first rank a player earns | Peasant, as written |
+| D140 `mob-and-block-tweaks #11` | MCA shows a hired mercenary's Inventory and Work buttons to every player and does not record who hired it | a mercenary's inventory and work stay open to everyone; its armor and bed buttons follow the trust rule | the trust rule for mercenaries too |
+| D141 `mob-and-block-tweaks #11` | How do the Armor and Locations buttons look to a player the villager does not trust? | grayed out, as MCA shows other buttons a player may not use; the Change Profession command also needs the Monarch rank on the server, as its button does | hidden |
 
 ## Roads
 
