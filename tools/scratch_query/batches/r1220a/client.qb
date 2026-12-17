@@ -186,7 +186,7 @@ do {"tooltip_text": "cozys-improved-cats:yarn_ball", "expect": " [12]: .*[Tt]hro
 do {"tooltip": "cozys-improved-cats:yarn_ball"}
 shot yarn_ball
 do [{"screen": "close"}, {"wait": 3}]
-do {"tooltip_text": "cozys-improved-cats:cat_guidebook", "expect": " [12]: [A-Z][a-z]+ [a-z]"}
+do {"tooltip_text": "cozys-improved-cats:cat_guidebook", "expect": " [12]: [A-Z][a-z]+[, ][a-z]"}
 do {"tooltip": "cozys-improved-cats:cat_guidebook"}
 shot cat_guidebook
 do [{"screen": "close"}, {"wait": 3}]

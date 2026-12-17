@@ -375,3 +375,16 @@ Judged 2026-12-17. Results in `perf/runs/r1221a/s00_res` to `s05_res`, rows in `
 | SQ-VBV-03 | PASS | 4 checks passed |
 
 Rerun: SQ-NP-20, SQ-SWP-20, SQ-VH-31, SQ-VH-32, SQ-VH-34, SQ-FTH-71.
+
+## 14. r1221ac: Misc (plan 5) client rows and pets reruns
+
+Client run 2026-12-17 16:55 to 17:02, Common a223fb58e, Compat 39e30570c (share key fix, AFK test, villager access session 1), Devtools 0feeaff83. Pictures in `test_captures/judgement/qrun_r1221a_client_res/` and `qrun_r1220a_client_res/`.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| CQ-PET-16 | OWNER | agent's reading: first click "Linecat follows you. Link a Pet Bed for more modes", second click "Linecat sits", both above the hotbar, clear of the health and food icons. [second](../../test_captures/judgement/qrun_r1220a_client_res/CQ-PET-16_second.png) |
+| CQ-PET-13 | OWNER, pattern fixed | Cat Treat, Yarn Ball and Cat Food Bowl lines matched; the guide's line "Taming, homes, food and classes of cats" missed only because the pattern wanted a space after the first word (now `[, ]`) |
+| CQ-PET-10 | FAIL, open | on the share key fix the screen still takes the press (`keyPressed -> true`) and nothing reaches chat; no error in the log. Next session: log in ShareKeys.onInput whether the slot, the modifier and `present()` pass |
+| CQ-PRT-10 | FAIL, open | no `player_pos ... dim minecraft:the_nether` line after the walk through the portal; pictures for the owner |
+| CQ-CMP-70 | not judged | waits for villager inventory session 2 (no VillagerInventoryScreen yet) |
+| CQ-NP-20, CQ-RCL-01, CQ-RCL-02, CQ-VH-30, CQ-AFK-01, CQ-VBV-01 | OWNER | looks for the owner, pictures in `qrun_r1221a_client_res/`; not yet read by an agent |
