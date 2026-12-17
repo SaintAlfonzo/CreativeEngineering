@@ -286,6 +286,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CatCozyCommandMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// No new Cat Collars: DI's pet beds revive cats
 			Map.entry("CozyNoNewCollarMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			// the guide's own pages: pet beds in place of cat beds and collars, no ancient fish (cats.CatGuide)
+			Map.entry("CozyGuidebookMixin", List.of("cozys_improved_cats", "domesticationinnovation", "creativedelight")),
 			// DI's pet bed is the cat home (cats.CatHomes)
 			Map.entry("CozyPetBedHomeMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			Map.entry("CozyTrainingStringBedMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
