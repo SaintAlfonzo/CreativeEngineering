@@ -266,3 +266,28 @@ Results: `perf/runs/r1218ac/client_res/r1218a_client_res` and `perf/runs/r1218bc
 | CQ-CSW-13 | OWNER | mint + Mundane Potion (splash and lingering too) brew Frost Immunity; soul sprout has no brewing tab; icon is the snowflake shield ([JEI](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-13_jei_frost_immunity.png), [mint](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-13_jei_mint.png), [soul sprout](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-13_jei_soul_sprout.png), [icon](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-13_effect_icon.png)) |
 | CQ-CSW-80 | OWNER | orange hearts during Spicy and on fire, red after; no fire overlay in Spicy; log: effects spicy 586, chilly, comfort ([spicy](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-80_hearts_spicy.png), [fire](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-80_hearts_fire.png), [plain](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-80_hearts_plain.png), [inventory](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-80_inventory_spicy.png)) |
 | CQ-CSW-250 | owner look | thunder has more and larger flakes than [snowfall](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-250_snowfall.png), and a falling pile was near: [a](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-250_blizzard_a.png), [b](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-250_blizzard_b.png), [c](../../test_captures/judgement/qrun_r1218a_client_res/CQ-CSW-250_blizzard_c.png) (run r1218dc on a copy of the server world; three launches before it got a superflat world, BATCH-FAULT) |
+
+## 10. r1219a: Oxidation, first half (orders 1 to 9)
+
+Server drive `perf/runs/r1219a`, jars of 0fb5016b8.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| SQ-OXD-28 | PASS | 10 checks |
+| SQ-SH-45 | PASS | 9 checks |
+| SQ-SH-46 | PASS | 13 checks |
+| SQ-CSIX-05 | PASS | 5 checks |
+| SQ-CSIX-13 | PASS | 6 checks |
+| SQ-CSIX-06 | rerun with the second half | farmland 700 mB for 7 steps, water cauldron 750 mB, dirt, coarse and rooted dirt to mud 250 mB each, grass untouched; the copper cauldron is not built yet |
+| SQ-CSIX-08 | BATCH-FAULT, rerun | the deployers held nothing (a merged HeldItem is read only before the first tick); recipes counted three times each. Row fixed |
+| SQ-PET-70 | FAIL, as expected | for plan 4: the fed cat returns the Yarn Ball, the hungry one does not |
+
+Client, `perf/runs/r1219ac`. All five are owner looks; the readings are the agent's.
+
+| ID | Reading | Pictures |
+|---|---|---|
+| CQ-CSIX-11 | without the donor jar the game starts, two warnings name it, Create keeps its own looks | [machines](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-11_machines.png), [windows](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-11_windows.png), [cannon](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-11_cannon.png) |
+| CQ-CSIX-10 | Create 6 art on every listed part; jar downloaded at the start, sha1 as listed | [machines](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-10_machines.png), [windows](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-10_windows.png), [cannon](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-10_cannon.png), [controller](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-10_controller.png), [items](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-10_items.png) |
+| CQ-SH-45 | four stages in frames and in the hand, banner patterns kept | [frames](../../test_captures/judgement/qrun_r1219a_client_res/CQ-SH-45_frames.png), [inventory](../../test_captures/judgement/qrun_r1219a_client_res/CQ-SH-45_inventory.png) |
+| CQ-OXD-57 | honeycomb on every waxed item, counts readable | [hotbar](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-57_hotbar.png), [chest](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-57_chest.png), [inventory](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-57_inventory.png), [JEI](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-57_jei.png) |
+| CQ-OXD-58 | stages side by side behind the clean item, no waxed ones | [casing](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-58_casing.png), [grate](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-58_grate.png), [pipe](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-58_pipe.png), [shingles](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-58_shingles.png), [washing](../../test_captures/judgement/qrun_r1219a_client_res/CQ-OXD-58_washing.png) |
