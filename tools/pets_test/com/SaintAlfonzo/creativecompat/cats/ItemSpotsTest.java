@@ -97,6 +97,33 @@ public class ItemSpotsTest {
 		}
 		check("not into the void", ItemSpots.landing(new World().platform(), edge, push(Direction.EAST)) == null);
 
+		// an item at rest past the edge, held by a sliver of its box (r1220c SQ-PET-66): the platform ends at x 3
+		for (int deep : new int[] {3, 10}) {
+			World high = new World().fill(-20, 5 - deep, -20, 20, 5 - deep, 20, Blocks.LAVA)
+					.fill(-20, 4 - deep, -20, 20, 4 - deep, 20, Blocks.STONE).fill(-2, 5, -2, 2, 5, 2, Blocks.STONE);
+			String lava = " with lava " + deep + " below";
+			check("over the edge" + lava, ItemSpots.overHazard(high, new Vec3(3.088, 6, 0.5)));
+			check("near the edge" + lava, ItemSpots.overHazard(high, new Vec3(2.7, 6, 0.5)));
+			check("a block's middle is safe" + lava, !ItemSpots.overHazard(high, new Vec3(2.5, 6, 0.5)));
+			int refused = 0;
+			boolean clear = true;
+			for (double x = -1.5; x <= 2.5; x += 0.01) {
+				Vec3 rest = ItemSpots.landing(high, new Vec3(x, 6, 0.5), push(Direction.EAST));
+				if (rest == null) refused++;
+				else clear &= rest.y == 6 && rest.x <= 2.66;
+			}
+			check("no push ends within 0.35 of the edge" + lava + " (" + refused + " refused)", clear && refused > 0 && refused < 401);
+			check("no place at the edge" + lava, !ItemSpots.restingPlace(high, edgeBlock));
+			check("set down on the block, not past it" + lava,
+					ItemSpots.safest(high, new Vec3(3.088, 6, 0.5)).equals(new Vec3(2.5, 6, 0.5)));
+			check("a safe place stays" + lava, ItemSpots.safest(high, new Vec3(0.8, 6, 0.8)).equals(new Vec3(0.8, 6, 0.8)));
+		}
+		check("the edge above the void counts", ItemSpots.overHazard(new World().platform(), new Vec3(3.088, 6, 0.5)));
+		check("the edge above safe ground does not", !ItemSpots.overHazard(tower, new Vec3(3.088, 6, 0.5)));
+		boolean all = true;
+		for (double x = -1.5; x <= 2.9; x += 0.01) all &= ItemSpots.landing(tower, new Vec3(x, 6, 0.5), push(Direction.EAST)) != null;
+		check("above safe ground every push is allowed", all);
+
 		Vec3 start = new Vec3(0.5, 0, 0.5);
 		for (Block block : new Block[] {Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.CACTUS, Blocks.CAMPFIRE, Blocks.NETHER_PORTAL, Blocks.LAVA_CAULDRON}) {
 			World row = new World().floor(Blocks.STONE).fill(4, 0, -3, 4, 0, 3, block);

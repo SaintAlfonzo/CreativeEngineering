@@ -347,7 +347,8 @@ public final class CatItemPlayGoal extends Goal {
 		readyUntil = 0;
 	}
 
-	private void putDown(Vec3 place) {
+	private void putDown(Vec3 where) {
+		Vec3 place = ItemSpots.safest(cat.level, where);
 		item.setPos(place.x, place.y + 0.05, place.z);
 		item.setDeltaMovement(Vec3.ZERO);
 		item.hasImpulse = true;

@@ -27,6 +27,8 @@ final class ItemSpots {
 	private static final double HALF = 0.125;
 	private static final double HEIGHT = 0.25;
 	private static final int LONGEST_FALL = 400;
+	/** An item lying this near an edge may as well fall over it: the real one is off from the one reckoned here. */
+	private static final double EDGE = 0.35;
 
 	private ItemSpots() {}
 
@@ -63,9 +65,48 @@ final class ItemSpots {
 		return true;
 	}
 
+	/** Whether an item at this place, or a little beside it, would fall into a hazard or out of the world. */
+	static boolean overHazard(BlockGetter level, Vec3 place) {
+		int feet = Mth.floor(place.y + 0.001);
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				if (fallsIntoHazard(level, new BlockPos(Mth.floor(place.x + dx * EDGE), feet, Mth.floor(place.z + dz * EDGE)))) return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean fallsIntoHazard(BlockGetter level, BlockPos from) {
+		for (BlockPos pos = from; pos.getY() >= level.getMinBuildHeight(); pos = pos.below()) {
+			if (hazard(level, pos)) return true;
+			if (!open(level, pos)) return false;
+		}
+		return true;
+	}
+
+	/** This place, or when an item could fall from it into a hazard, the nearest safe block beside it. */
+	static Vec3 safest(BlockGetter level, Vec3 place) {
+		if (!overHazard(level, place)) return place;
+		BlockPos feet = new BlockPos(place.x, place.y + 0.001, place.z);
+		Vec3 best = place;
+		double nearest = Double.MAX_VALUE;
+		for (int x = -1; x <= 1; x++) {
+			for (int z = -1; z <= 1; z++) {
+				BlockPos beside = feet.offset(x, 0, z);
+				Vec3 middle = Vec3.atBottomCenterOf(beside);
+				double distance = middle.distanceToSqr(place);
+				if (distance < nearest && open(level, beside) && !open(level, beside.below()) && !overHazard(level, middle)) {
+					nearest = distance;
+					best = middle;
+				}
+			}
+		}
+		return best;
+	}
+
 	/**
 	 * Where an item pushed this way comes to rest, by the item entity's own movement, or null when it would touch or lie
-	 * beside a hazard on its way, leave the world or not come to rest.
+	 * beside a hazard on its way, slide along an edge above one, leave the world or not come to rest.
 	 */
 	static Vec3 landing(BlockGetter level, Vec3 from, Vec3 push) {
 		double x = from.x;
@@ -88,6 +129,7 @@ final class ItemSpots {
 			if (dz != vz) vz = 0;
 			if (y < level.getMinBuildHeight()) return null;
 			if (touchesHazard(level, x, y, z, 0.25)) return null;
+			if (ground && overHazard(level, new Vec3(x, y, z))) return null;
 			double friction = 0.98;
 			if (ground) friction *= level.getBlockState(new BlockPos(x, y - 1, z)).getBlock().getFriction();
 			vx *= friction;
