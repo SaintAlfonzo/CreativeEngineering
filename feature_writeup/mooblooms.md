@@ -159,18 +159,18 @@ wither rose (never generates), flowers on trees or in structures.
 
 | Variant | Flower | Per 1000 chunks | Biomes | Most patches per chunk (top 6) |
 |---|---|---|---|---|
-| Bluebloom | cornflower | 33.2 | 35 | `old_growth_birch_forest` 1.33, `terralith:orchid_swamp` 0.60, `terralith:moonlight_grove` 0.58, `terralith:moonlight_valley` 0.58, `windswept_forest` 0.19, `meadow` 0.18 |
+| Bluebloom | cornflower | 33.2 | 36 | `old_growth_birch_forest` 1.33, `terralith:orchid_swamp` 0.60, `terralith:moonlight_grove` 0.58, `terralith:moonlight_valley` 0.58, `windswept_forest` 0.19, `meadow` 0.18 |
 | Lilybloom | lily of the valley | 22.8 | 43 | `birch_forest` 0.39, `terralith:cloud_forest` 0.33, `terralith:moonlight_grove` 0.25, `terralith:moonlight_valley` 0.25, `terralith:temperate_highlands` 0.21, `terralith:yosemite_lowlands` 0.18 |
 | Lilybloom | white tulip | 15.9 | 33 | `old_growth_birch_forest` 1.33, `terralith:blooming_plateau` 0.27, `terralith:blooming_valley` 0.27, `terralith:cloud_forest` 0.25, `terralith:temperate_highlands` 0.17, `terralith:skylands_spring` 0.14 |
-| Moobloom, Sunbloom | dandelion | 18.2 | 61 | `terralith:skylands_summer` 1.45, `terralith:orchid_swamp` 0.60, `terralith:alpha_islands` 0.50, `terralith:alpha_islands_winter` 0.50, `meadow` 0.18, `terralith:skylands_spring` 0.15 |
-| Onionbloom | allium | 14.9 | 20 | `terralith:lavender_forest` 0.80, `terralith:lavender_valley` 0.80, `terralith:sakura_grove` 0.56, `terralith:sakura_valley` 0.56, `meadow` 0.18, `terralith:highlands` 0.16 |
+| Moobloom, Sunbloom | dandelion | 18.2 | 62 | `terralith:skylands_summer` 1.45, `terralith:orchid_swamp` 0.60, `terralith:alpha_islands` 0.50, `terralith:alpha_islands_winter` 0.50, `meadow` 0.18, `terralith:skylands_spring` 0.15 |
+| Onionbloom | allium | 14.9 | 21 | `terralith:lavender_forest` 0.80, `terralith:lavender_valley` 0.80, `terralith:sakura_grove` 0.56, `terralith:sakura_valley` 0.56, `meadow` 0.18, `terralith:highlands` 0.16 |
 | Onionbloom, Peonybloom | pink tulip | 12.1 | 14 | `old_growth_birch_forest` 1.33, `terralith:sakura_grove` 0.58, `terralith:sakura_valley` 0.58, `terralith:blooming_plateau` 0.14, `terralith:blooming_valley` 0.14, `terralith:skylands_spring` 0.14 |
 | Orchidbloom | blue orchid | 20.1 | 14 | `terralith:orchid_swamp` 1.93, `swamp` 0.20, `terralith:moonlight_grove` 0.18, `terralith:moonlight_valley` 0.18, `bamboo_jungle` 0.15, `jungle` 0.15 |
-| Oxeyebloom | azure bluet | 11.9 | 39 | `terralith:cloud_forest` 0.25, `meadow` 0.18, `terralith:ice_marsh` 0.15, `terralith:blooming_plateau` 0.12, `terralith:blooming_valley` 0.12, `terralith:moonlight_grove` 0.12 |
-| Oxeyebloom | oxeye daisy | 11.6 | 45 | `terralith:skylands_summer` 0.73, `birch_forest` 0.28, `terralith:cloud_forest` 0.25, `meadow` 0.18, `terralith:blooming_plateau` 0.12, `terralith:blooming_valley` 0.12 |
+| Oxeyebloom | azure bluet | 11.9 | 40 | `terralith:cloud_forest` 0.25, `meadow` 0.18, `terralith:ice_marsh` 0.15, `terralith:blooming_plateau` 0.12, `terralith:blooming_valley` 0.12, `terralith:moonlight_grove` 0.12 |
+| Oxeyebloom | oxeye daisy | 11.6 | 46 | `terralith:skylands_summer` 0.73, `birch_forest` 0.28, `terralith:cloud_forest` 0.25, `meadow` 0.18, `terralith:blooming_plateau` 0.12, `terralith:blooming_valley` 0.12 |
 | Peonybloom | lilac | 17.9 | 9 | `old_growth_birch_forest` 3.24, `terralith:lavender_forest` 0.25, `terralith:lavender_valley` 0.25, `terralith:highlands` 0.038, `birch_forest` 0.036, `dark_forest` 0.036 |
 | Peonybloom | peony | 6.7 | 17 | `old_growth_birch_forest` 0.84, `terralith:sakura_grove` 0.083, `terralith:sakura_valley` 0.083, `terralith:highlands` 0.038, `birch_forest` 0.036, `dark_forest` 0.036 |
-| Rosebloom | poppy | 21.5 | 67 | `terralith:alpha_islands` 0.53, `terralith:alpha_islands_winter` 0.50, `terralith:temperate_highlands` 0.20, `meadow` 0.18, `terralith:forested_highlands` 0.12, `bamboo_jungle` 0.092 |
+| Rosebloom | poppy | 21.5 | 69 | `terralith:alpha_islands` 0.53, `terralith:alpha_islands_winter` 0.50, `terralith:temperate_highlands` 0.20, `meadow` 0.18, `terralith:forested_highlands` 0.12, `bamboo_jungle` 0.092 |
 | Rosebloom | red tulip | 6.4 | 25 | `terralith:blooming_plateau` 0.14, `terralith:blooming_valley` 0.14, `terralith:skylands_spring` 0.14, `terralith:hot_shrubland` 0.087, `terralith:forested_highlands` 0.083, `terralith:snowy_maple_forest` 0.083 |
 | Rosebloom | rose bush | 3.7 | 17 | `terralith:forested_highlands` 0.077, `terralith:snowy_maple_forest` 0.077, `terralith:temperate_highlands` 0.077, `bamboo_jungle` 0.042, `jungle` 0.042, `sparse_jungle` 0.042 |
 | Sunbloom | orange tulip | 13.0 | 33 | `terralith:moonlight_valley` 1.88, `terralith:temperate_highlands` 0.17, `terralith:blooming_plateau` 0.14, `terralith:blooming_valley` 0.14, `terralith:skylands_spring` 0.14, `terralith:hot_shrubland` 0.11 |
@@ -218,6 +218,7 @@ wither rose (never generates), flowers on trees or in structures.
 | `terralith:rocky_jungle` | 0.30 | yes | 0.38 | 6 | orchidbloom 40, rosebloom 36, sunbloom 14, peonybloom 6, moobloom 5 |
 | `terralith:tropical_jungle` | 0.10 | yes | 0.38 | 6 | orchidbloom 40, rosebloom 36, sunbloom 14, peonybloom 6, moobloom 5 |
 | `terralith:alpine_highlands` | 0.73 | yes | 0.37 | 5 | oxeyebloom 50, bluebloom 33, onionbloom 9, rosebloom 8 |
+| `terralith:mountain_steppe` | <0.03 | yes | 0.37 | 5 | oxeyebloom 50, bluebloom 33, onionbloom 9, rosebloom 8 |
 | `terralith:yellowstone` | 4.28 | yes | 0.36 | 4 | bluebloom 46, lilybloom 30, rosebloom 21 |
 | `terralith:ice_marsh` | 0.54 | yes | 0.35 | 5 | oxeyebloom 47, orchidbloom 29, lilybloom 24 |
 | `dark_forest` | 1.49 | yes | 0.34 | 7 | lilybloom 43, peonybloom 21, rosebloom 17, onionbloom 16 |
@@ -244,7 +245,7 @@ The rest, under 0.25 pool-flower patches per chunk, grouped by the pool flowers 
 |---|---|
 | none | 30: `badlands`, `desert`, `eroded_badlands`, `frozen_peaks`, `frozen_river`, `ice_spikes`, `jagged_peaks`, `mushroom_fields`, `snowy_beach`, `snowy_slopes`, `stony_peaks`, `terralith:ancient_sands`, `terralith:bryce_canyon`, `terralith:desert_canyon`, `terralith:desert_oasis`, `terralith:desert_spires`, `terralith:emerald_peaks`, `terralith:frozen_cliffs`, `terralith:glacial_chasm`, `terralith:gravel_desert`, `terralith:lush_desert`, `terralith:painted_mountains`, `terralith:red_oasis`, `terralith:sandstone_valley`, `terralith:snowy_badlands`, `terralith:stony_spires`, `terralith:volcanic_crater`, `terralith:volcanic_peaks`, `terralith:warped_mesa`, `terralith:white_mesa` |
 | azure bluet, lily of the valley, oxeye daisy, white tulip | 13: `grove`, `snowy_plains`, `snowy_taiga`, `terralith:alpine_grove`, `terralith:birch_taiga`, `terralith:rocky_mountains`, `terralith:scarlet_mountains`, `terralith:siberian_grove`, `terralith:siberian_taiga`, `terralith:skylands_winter`, `terralith:snowy_shield`, `terralith:wintry_forest`, `terralith:wintry_lowlands` |
-| dandelion, poppy | 10: `beach`, `river`, `stony_shore`, `windswept_gravelly_hills`, `terralith:basalt_cliffs`, `terralith:granite_cliffs`, `terralith:gravel_beach`, `terralith:warm_river`, `terralith:white_cliffs`, `terralith:windswept_spires` |
+| dandelion, poppy | 11: `beach`, `river`, `stony_shore`, `windswept_gravelly_hills`, `terralith:basalt_cliffs`, `terralith:granite_cliffs`, `terralith:gravel_beach`, `terralith:skylands`, `terralith:warm_river`, `terralith:white_cliffs`, `terralith:windswept_spires` |
 | allium, azure bluet, cornflower, dandelion, oxeye daisy, poppy | 2: `windswept_hills`, `terralith:caldera` |
 | allium, blue orchid | 2: `mangrove_swamp`, `swamp` |
 | azure bluet, cornflower, oxeye daisy, poppy, sunflower | 2: `terralith:steppe`, `terralith:valley_clearing` |
@@ -691,7 +692,7 @@ A cow that a rule under 100% leaves still gets the rare roll (any variant, by `a
 | `terralith:cold_shrubland`, `terralith:rocky_shrubland` | lilybloom 0.6, oxeyebloom 0.5, moobloom 0.4, rosebloom 0.3, sunbloom 0.2 |
 | `plains` | oxeyebloom 0.5, moobloom 0.4, rosebloom 0.4, bluebloom 0.3, sunbloom 0.2, lilybloom 0.2 |
 | `bamboo_jungle`, `jungle`, `sparse_jungle`, `terralith:amethyst_canyon`, `terralith:amethyst_rainforest`, `terralith:jungle_mountains`, `terralith:rocky_jungle`, `terralith:tropical_jungle` | orchidbloom 0.8, rosebloom 0.7, sunbloom 0.3, peonybloom 0.1, moobloom 0.1 |
-| `terralith:alpine_highlands` | oxeyebloom 1, bluebloom 0.7, onionbloom 0.2, rosebloom 0.1 |
+| `terralith:alpine_highlands`, `terralith:mountain_steppe` | oxeyebloom 1, bluebloom 0.7, onionbloom 0.2, rosebloom 0.1 |
 | `terralith:yellowstone` | bluebloom 1, lilybloom 0.6, rosebloom 0.4 |
 | `terralith:ice_marsh` | oxeyebloom 0.9, orchidbloom 0.6, lilybloom 0.5 |
 | `dark_forest` | lilybloom 0.9, peonybloom 0.4, rosebloom 0.4, onionbloom 0.3 |

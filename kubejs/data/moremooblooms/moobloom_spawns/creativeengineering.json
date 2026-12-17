@@ -54,7 +54,7 @@
       "replace": [{ "variant": "moremooblooms:oxeyebloom", "percent": 0.5 }, { "variant": "moremooblooms:moobloom", "percent": 0.4 }, { "variant": "moremooblooms:rosebloom", "percent": 0.4 }, { "variant": "moremooblooms:bluebloom", "percent": 0.3 }, { "variant": "moremooblooms:sunbloom", "percent": 0.2 }, { "variant": "moremooblooms:lilybloom", "percent": 0.2 }] },
     { "biomes": ["minecraft:bamboo_jungle", "minecraft:jungle", "minecraft:sparse_jungle", "terralith:amethyst_canyon", "terralith:amethyst_rainforest", "terralith:jungle_mountains", "terralith:rocky_jungle", "terralith:tropical_jungle"],
       "replace": [{ "variant": "moremooblooms:orchidbloom", "percent": 0.8 }, { "variant": "moremooblooms:rosebloom", "percent": 0.7 }, { "variant": "moremooblooms:sunbloom", "percent": 0.3 }, { "variant": "moremooblooms:peonybloom", "percent": 0.1 }, { "variant": "moremooblooms:moobloom", "percent": 0.1 }] },
-    { "biomes": ["terralith:alpine_highlands"],
+    { "biomes": ["terralith:alpine_highlands", "terralith:mountain_steppe"],
       "replace": [{ "variant": "moremooblooms:oxeyebloom", "percent": 1 }, { "variant": "moremooblooms:bluebloom", "percent": 0.7 }, { "variant": "moremooblooms:onionbloom", "percent": 0.2 }, { "variant": "moremooblooms:rosebloom", "percent": 0.1 }] },
     { "biomes": ["terralith:yellowstone"],
       "replace": [{ "variant": "moremooblooms:bluebloom", "percent": 1 }, { "variant": "moremooblooms:lilybloom", "percent": 0.6 }, { "variant": "moremooblooms:rosebloom", "percent": 0.4 }] },

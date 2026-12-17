@@ -2,7 +2,10 @@
  "replace": false,
  "values": [
   "minecraft:deep_lukewarm_ocean",
-  "minecraft:deep_warm_ocean",
+  {
+   "id": "minecraft:deep_warm_ocean",
+   "required": false
+  },
   "minecraft:lukewarm_ocean",
   "minecraft:lush_caves",
   "minecraft:mangrove_swamp",

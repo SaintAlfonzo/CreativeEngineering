@@ -6,7 +6,10 @@
   "minecraft:deep_cold_ocean",
   "minecraft:deep_lukewarm_ocean",
   "minecraft:deep_ocean",
-  "minecraft:deep_warm_ocean",
+  {
+   "id": "minecraft:deep_warm_ocean",
+   "required": false
+  },
   "minecraft:lukewarm_ocean",
   "minecraft:ocean",
   "minecraft:snowy_beach",

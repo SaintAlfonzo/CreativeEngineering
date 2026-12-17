@@ -1,7 +1,10 @@
 {
  "replace": false,
  "values": [
-  "minecraft:deep_warm_ocean",
+  {
+   "id": "minecraft:deep_warm_ocean",
+   "required": false
+  },
   "minecraft:mangrove_swamp",
   "minecraft:warm_ocean"
  ]
