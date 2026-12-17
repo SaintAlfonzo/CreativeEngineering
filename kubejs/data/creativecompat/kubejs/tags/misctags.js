@@ -38,4 +38,10 @@ ServerEvents.tags('item', e => {
 	// Every backtank Create itself accepts as an air source (Create Goggles' five) and the goggle diving helmets count.
 	t.add(e, 'create_gravity:backtanks', '#create:pressurized_air_sources')
 	t.add(e, 'create_gravity:diving_helmets', [i.goggle_diving_helmet, i.goggle_netherite_diving_helmet])
+
+	// What calms a cat a player hit by accident (cats/CatCare; cozy_cats.md 10). Items that cats never play with go in
+	// creativecompat:cat_ignored, which is empty here.
+	if (global.has('cozys_improved_cats')) {
+		t.add(e, 'creativecompat:cat_peace', [i.wheat, i.feather, i.feather_on_a_stick, '#cozys-improved-cats:cat_food'])
+	}
 })

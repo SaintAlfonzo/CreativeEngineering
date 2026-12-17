@@ -35,6 +35,14 @@ ItemEvents.tooltip(e => {
 	);
 	addTooltipPattern(e, 'domesticationinnovation:pet_bed*', ['Allows pets to respawn if killed', col.good]);
 
+	//Cozy's Improved Cats
+	addTooltips(e,
+		[i.cat_treat, ['Give one each to two healthy cats to breed them', col.norm]],
+		[i.yarn_ball, ['Throw it and your cat brings it back', col.norm]],
+		[i.cat_guidebook, ['Taming, homes, food and classes of cats', col.norm]],
+		[i.cat_food_bowl, ['Fill it with raw food for your hungry cats', col.norm]]
+	);
+
 	//Everything copper
 	addTooltips(e,
 		[i.copper_anvil, ['Remember to wax your anvils', col.norm]]
