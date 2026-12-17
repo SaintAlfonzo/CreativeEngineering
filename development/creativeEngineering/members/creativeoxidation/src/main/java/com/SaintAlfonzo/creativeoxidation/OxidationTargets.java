@@ -16,6 +16,8 @@ import java.util.Set;
  *
  * Create Deco's decorative copper coin and coinstack do not age (R50).
  *
+ * The copper cauldron (blocks/new #16) is our own block: it has the properties in its own state definition, not from here.
+ *
  * No Minecraft types here, so tools/test_creative_oxidation.sh can check the decision without a game.
  */
 public final class OxidationTargets {
@@ -57,7 +59,8 @@ public final class OxidationTargets {
 		"design_decor:copper_catwalk",
 		"design_decor:copper_floodlight",
 		"design_decor:copper_large_chain",
-		"design_decor:copper_light"
+		"design_decor:copper_light",
+		"creativeoxidation:copper_cauldron"
 	);
 	public static final Set<String> BLOCK_IDS = Set.copyOf(ORDERED_BLOCK_IDS);
 

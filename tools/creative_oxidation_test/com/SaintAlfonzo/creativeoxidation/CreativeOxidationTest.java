@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 
 /**
- * Headless checks of Creative Oxidation (plan_creative_oxidation.md P1, P2, P6): the 37 target ids, the staged art, the B1 decision that
+ * Headless checks of Creative Oxidation (plan_creative_oxidation.md P1, P2, P6): the 38 target ids, the staged art, the B1 decision that
  * StateDefinitionBuilderMixin asks (properties only while Registrate builds a target id; vanilla iron bars and doors,
  * built outside Registrate, and create:andesite_casing get none), the B2 random tick decisions, the aging chances, the
  * item NBT round trip and the creativeoxidation:staged matching rule (R10).
@@ -48,14 +48,15 @@ public class CreativeOxidationTest {
 
 		// target list (plan 2.1 + 2.2)
 		List<String> ids = OxidationTargets.ORDERED_BLOCK_IDS;
-		check(ids.size() == 37, "37 target ids (" + ids.size() + ")");
+		check(ids.size() == 38, "38 target ids (" + ids.size() + ")");
 		check(new HashSet<>(ids).size() == ids.size(), "no duplicate target id");
 		check(ids.stream().filter(i -> i.startsWith("create:")).count() == 18, "18 Create ids");
 		check(ids.stream().filter(i -> i.startsWith("createdeco:")).count() == 13, "13 Create Deco ids");
 		check(ids.stream().filter(i -> i.startsWith("design_decor:")).count() == 6, "6 Design n' Decor ids (boiler, bolt, catwalk, floodlight with 2.2b art since R27; the rest without fitting upstream art left out)");
+		check(ids.contains("creativeoxidation:copper_cauldron"), "the copper cauldron (blocks/new #16)");
 		String tag = java.nio.file.Files.readString(java.nio.file.Path.of(
 				"development/creativeEngineering/members/creativeoxidation/src/main/resources/data/creativeoxidation/tags/blocks/oxidizable_blocks.json"));
-		check(ids.stream().allMatch(i -> tag.contains("\"" + i + "\"")) && tag.split("\"(create|createdeco|design_decor):").length - 1 == ids.size(),
+		check(ids.stream().allMatch(i -> tag.contains("\"" + i + "\"")) && tag.split("\"(create|createdeco|design_decor|creativeoxidation):").length - 1 == ids.size(),
 				"oxidizable_blocks tag lists exactly the target ids");
 		check(!OxidationTargets.isTarget("create:copper_table_cloth") && !OxidationTargets.isTarget("dndecor:copper_boiler"),
 				"absent upstream ids dropped");
@@ -75,7 +76,7 @@ public class CreativeOxidationTest {
 				if (!java.nio.file.Files.exists(java.nio.file.Path.of(file))) missingArt.add(file);
 			}
 		}
-		check(manifest.size() == 73 && missingArt.isEmpty(), "73 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
+		check(manifest.size() == 77 && missingArt.isEmpty(), "77 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
 		long partials = 0;
 		for (String stage : List.of("exposed", "weathered", "oxidized")) {
 			for (String part : List.of("steam_engine/gauge", "steam_engine/gauge_dial", "portable_fluid_interface/block_top",
@@ -126,6 +127,30 @@ public class CreativeOxidationTest {
 		check(OxidationRules.runOwnRandomTick(true, false), "a block that ticks by itself keeps its own randomTick");
 		check(!OxidationRules.runOwnRandomTick(false, false), "a block that ticks only to age: own randomTick (tick()) skipped");
 		check(!OxidationRules.runOwnRandomTick(true, true), "state just aged: own randomTick skipped");
+
+		// copper cauldron (blocks/new #16, R69)
+		int[] capacity = {3, 3, 2, 1};
+		boolean fits = true;
+		for (OxidationStage stage : OxidationStage.values()) {
+			fits &= OxidationRules.cauldronCapacity(stage, false) == capacity[stage.ordinal()] && OxidationRules.cauldronCapacity(stage, true) == 3
+					&& OxidationRules.cauldronLeakChance(stage, true) == 0 && (OxidationRules.cauldronLeakChance(stage, false) > 0) == (capacity[stage.ordinal()] < 3);
+		}
+		check(fits, "cauldron holds 3, 3, 2, 1 levels, waxed 3; only unwaxed weathered and oxidized ones leak");
+		check(Math.abs(OxidationRules.cauldronLeakChance(OxidationStage.WEATHERED, false) - 0.2276) < 0.0005
+				&& Math.abs(OxidationRules.cauldronLeakChance(OxidationStage.OXIDIZED, false) - 0.5689) < 0.0005, "leak chance per random tick 0.228 and 0.569");
+		((net.minecraft.core.MappedRegistry<?>) (Object) net.minecraft.core.Registry.BLOCK).unfreeze();
+		var cauldron = new com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock(
+				net.minecraft.world.level.block.state.BlockBehaviour.Properties.of(net.minecraft.world.level.material.Material.METAL));
+		var water = com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock.Content.WATER;
+		var lava = com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock.Content.LAVA;
+		var level = com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock.LEVEL;
+		var old = cauldron.defaultBlockState().setValue(OxidationProperties.STAGE, OxidationStage.OXIDIZED).setValue(OxidationProperties.WAXED, false);
+		check(cauldron.with(old, water, 3).getValue(level) == 1 && cauldron.with(old, lava, 3).getValue(level) == 3, "oxidized: a water bucket leaves 1 level, lava 3");
+		check(cauldron.takes(old, water) && !cauldron.takes(cauldron.with(old, water, 1), water) && !cauldron.takes(cauldron.with(old, lava, 3), water),
+				"takes water empty, not at its capacity nor over lava");
+		check(cauldron.isRandomlyTicking(cauldron.with(old, water, 1)) && !cauldron.isRandomlyTicking(old) && !cauldron.isRandomlyTicking(cauldron.with(old, lava, 3)),
+				"random ticks only with water to lose");
+
 
 		// chances
 		check(OxidationRules.attemptChance(0.0) == 0.0, "speedFactor 0: no attempts");

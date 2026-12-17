@@ -7,6 +7,7 @@ import com.SaintAlfonzo.creativeoxidation.OxidationManager;
 import com.SaintAlfonzo.creativeoxidation.OxidationProperties;
 import com.SaintAlfonzo.creativeoxidation.OxidationRules;
 import com.SaintAlfonzo.creativeoxidation.OxidationStage;
+import com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -89,6 +90,7 @@ public abstract class BlockStateBaseMixin {
 		if (clean <= 0) return;
 		if (!creativeoxidation$hasProps()) return;
 		BlockState state = (BlockState) (Object) this;
+		if (state.getBlock() instanceof CopperCauldronBlock) return; // its light is the lava's
 		OxidationStage stage = state.getValue(OxidationProperties.STAGE);
 		if (stage != OxidationStage.UNAFFECTED) cir.setReturnValue(OxidationRules.agedLight(clean, stage));
 	}

@@ -12,12 +12,13 @@
 //      Architect's Palette and Dramatic Doors (R78, jei-ordering #12): 34 families x 3 = 102 recipes
 //   c. Staged Create, Create Deco and Design n' Decor copper blocks: spout and fan splashing with the
 //      creativeoxidation:staged input (R10: "unaffected" matches only an item with no stage tag) and the stage in the
-//      result's NBT (CreativeOxidationStage); 35 items x 3 stages x 2 = 210 recipes
+//      result's NBT (CreativeOxidationStage); 36 items x 3 stages x 2 = 216 recipes
 //   d. Iron rusting (I11): Immersive Weathering's chain plain -> exposed -> weathered -> rusted for cut and plate iron
 //      (block, slab, stairs, vertical slab) and iron bars, door, trapdoor: spout and fan splashing, 33 x 2 = 66 recipes
 //   e. Deployer holding an axe on vanilla and Create copper, as in Create 6 (mod-integration #222): wax off (40) and one
 //      stage back (30); the axe takes no damage. Ids creativeoxidation:createdeploying/<result>_from_removing_wax and
 //      <result>_from_deoxidizing
+//   f. The copper cauldron (blocks/new #16), in the iron cauldron's shape
 ServerEvents.recipes(e => {
 	var i = global.item
 	var f = global.fluid
@@ -54,7 +55,7 @@ ServerEvents.recipes(e => {
 		i.blue_copper_lamp, i.copper_bars, i.copper_bars_overlay, i.copper_catwalk, i.copper_catwalk_stairs,
 		i.copper_hull, i.copper_mesh_fence, i.copper_sheet_metal, i.copper_support, i.green_copper_lamp, i.locked_copper_door,
 		i.red_copper_lamp, i.yellow_copper_lamp,
-		i.design_decor_copper_boiler, i.copper_bolt, i.design_decor_copper_catwalk, i.copper_floodlight, i.copper_large_chain, i.copper_light]
+		i.design_decor_copper_boiler, i.copper_bolt, i.design_decor_copper_catwalk, i.copper_floodlight, i.copper_large_chain, i.copper_light, i.copper_cauldron]
 	var stages = ['unaffected', 'exposed', 'weathered', 'oxidized']
 	// [items] waterAging off (plan R51, R67): no spout or fan recipes for staged items
 	// (the headless Rhino harness has no member class: on, the default)
@@ -99,6 +100,9 @@ ServerEvents.recipes(e => {
 			if (s > 0) scrape(c.stages[s], c.stages[s - 1], '_from_deoxidizing')
 		}
 	})
+
+	// f
+	R.shaped(Item.of(i.copper_cauldron), ['C C', 'C C', 'CCC'], {C: i.ingot_copper}, e, 'copper_cauldron'); count++
 
 	console.log('Creative Oxidation aging: ' + count + ' recipes')
 })

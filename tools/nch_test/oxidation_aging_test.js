@@ -40,9 +40,9 @@
 		&& an.in[0] === 'everythingcopper:chipped_copper_anvil', JSON.stringify(an))
 	check('12 Dreams and Desires washing recipes removed', __removed.length === 12
 		&& __removed.indexOf('create_dd:splashing/exposed_copper') >= 0 && __removed.indexOf('create_dd:splashing/copper_block') >= 0, __removed.join())
-	// c: 35 staged items x 3 steps x (spout + fan) (R50: no coins)
-	check('c: 105 staged spout recipes', count('creativeoxidation:createfilling/staged/') === 105, count('creativeoxidation:createfilling/staged/'))
-	check('c: 105 staged splashing recipes', count('creativeoxidation:createsplashing/staged/') === 105, count('creativeoxidation:createsplashing/staged/'))
+	// c: 36 staged items x 3 steps x (spout + fan) (R50: no coins)
+	check('c: 108 staged spout recipes', count('creativeoxidation:createfilling/staged/') === 108, count('creativeoxidation:createfilling/staged/'))
+	check('c: 108 staged splashing recipes', count('creativeoxidation:createsplashing/staged/') === 108, count('creativeoxidation:createsplashing/staged/'))
 	// d: 11 iron chains x 3 steps x 2
 	check('d: 33 iron spout recipes', count('creativeoxidation:createfilling/iron/') === 33, count('creativeoxidation:createfilling/iron/'))
 	check('d: 33 iron splashing recipes', count('creativeoxidation:createsplashing/iron/') === 33, count('creativeoxidation:createsplashing/iron/'))
@@ -55,6 +55,10 @@
 	check('e: exposed -> clean copper block', sc && sc.out === 'minecraft:copper_block' && sc.in[0] === 'minecraft:exposed_copper', JSON.stringify(sc))
 	var wx = byId['creativeoxidation:createdeploying/weathered_copper_from_removing_wax']
 	check('e: waxed weathered -> weathered', wx && wx.out === 'minecraft:weathered_copper' && wx.in[0] === 'minecraft:waxed_weathered_copper', JSON.stringify(wx))
+
+	// f: the copper cauldron (blocks/new #16)
+	var ca = byId['creativeoxidation:shaped/copper_cauldron']
+	check('f: copper cauldron', ca && ca.out === 'creativeoxidation:copper_cauldron' && ca.in.join() === 'C C,C C,CCC', JSON.stringify(ca))
 
 	var f = byId['creativeoxidation:createfilling/staged/create/fluid_pipe_exposed']
 	var fj = f && f.json

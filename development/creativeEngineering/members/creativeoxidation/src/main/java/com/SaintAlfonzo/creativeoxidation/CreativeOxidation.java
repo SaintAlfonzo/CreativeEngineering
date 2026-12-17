@@ -19,7 +19,7 @@ import net.minecraftforge.registries.RegisterEvent;
  * Creative Oxidation (feature_writeup/plan_creative_oxidation.md), a Creative Engineering member: Create: Oxidized
  * 1.0.0 (createoxidized, Forge 1.20.1, Mr.Mulle, MIT) ported to Forge 1.19.2 / Create 0.5.1.
  *
- * <p>No new blocks or items. Two block state properties ({@link OxidationProperties}) on the target ids only
+ * <p>Own content ({@link OxidationRegistry}): the copper cauldron. Two block state properties ({@link OxidationProperties}) on the target ids only
  * ({@link OxidationTargets}); aging on random ticks ({@link OxidationManager}); stage and wax on items as NBT
  * ({@link OxidationItemData}); the {@code creativeoxidation:staged} ingredient ({@link StagedIngredient}); an
  * optional creative tab with every variant; the client wraps the target blocks' baked models and swaps copper sprites for staged copies.
@@ -32,6 +32,7 @@ public final class CreativeOxidation {
 		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, OxidationConfig.SPEC);
 		ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, OxidationClientConfig.SPEC);
+		OxidationRegistry.register(modBus);
 		modBus.addListener(CreativeOxidation::onRegister);
 		modBus.addListener(CreativeOxidation::onSetup);
 		OxidationEvents.register();

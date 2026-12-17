@@ -3,8 +3,11 @@
 package com.SaintAlfonzo.creativeoxidation.client;
 
 import com.SaintAlfonzo.creativeoxidation.OxidationItemData;
+import com.SaintAlfonzo.creativeoxidation.OxidationRegistry;
 import com.SaintAlfonzo.creativeoxidation.OxidationStage;
 import com.SaintAlfonzo.creativeoxidation.OxidationTargets;
+import com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock;
+import com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock.Content;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +15,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
@@ -27,6 +31,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.client.model.BakedModelWrapper;
 import net.minecraftforge.client.model.data.ModelData;
@@ -46,6 +51,7 @@ public final class OxidationClient {
 		OxidizedPartialModels.init();
 		modBus.addListener(EventPriority.LOWEST, OxidationClient::onBakingCompleted);
 		modBus.addListener(OxidationClient::onTextureStitch);
+		modBus.addListener(OxidationClient::onBlockColors);
 		modBus.addListener(WaxIcon::register);
 		net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(OxidationTooltip::onTooltip);
 	}
@@ -54,6 +60,12 @@ public final class OxidationClient {
 	private static void onTextureStitch(TextureStitchEvent.Pre event) {
 		if (!event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS)) return;
 		for (ResourceLocation sprite : QuadRemapper.stagedSprites()) event.addSprite(sprite);
+	}
+
+	/** The copper cauldron's water, as vanilla's water cauldron. */
+	private static void onBlockColors(RegisterColorHandlersEvent.Block event) {
+		event.register((state, level, pos, tint) -> level != null && pos != null && CopperCauldronBlock.holds(state, Content.WATER)
+				? BiomeColors.getAverageWaterColor(level, pos) : -1, OxidationRegistry.COPPER_CAULDRON.get());
 	}
 
 	private static void onBakingCompleted(ModelEvent.BakingCompleted event) {

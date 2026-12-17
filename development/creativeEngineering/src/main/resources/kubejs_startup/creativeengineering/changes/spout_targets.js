@@ -6,7 +6,6 @@
 //        fluid:  the fluid it takes,
 //        amount: mB for one step,
 //        next:   properties => [new block, its properties], or null when the target is full }
-// blocks/new #16: the copper cauldron gets a row of its own here (250 mB of water a level, up to its stage's capacity).
 
 (function () {
 	if (!global.has('create', 'kubejs_create')) return
@@ -20,6 +19,15 @@
 		{ block: b.cauldron, fluid: f.lava, amount: 1000, next: () => [b.lava_cauldron, {}] },
 	]
 	;[b.dirt, b.coarse_dirt, b.rooted_dirt].forEach(dirt => rows.push({ block: dirt, fluid: f.water, amount: 250, next: () => [b.mud, {}] }))
+
+	// blocks/new #16: water up to what its stage holds (CopperCauldronBlock clamps too), lava only into an empty one
+	if (global.has('creativeoxidation')) {
+		var filled = (p, content, level) => [b.copper_cauldron, { content: content, level: level,
+			creativeoxidation_stage: p.creativeoxidation_stage, creativeoxidation_waxed: p.creativeoxidation_waxed }]
+		var holds = p => String(p.creativeoxidation_waxed) === 'true' ? 3 : ({ weathered: 2, oxidized: 1 })[String(p.creativeoxidation_stage)] || 3
+		rows.push({ block: b.copper_cauldron, fluid: f.water, amount: 250, next: p => String(p.content) === 'water' && Number(p.level) < holds(p) ? filled(p, 'water', step(p.level)) : null })
+		rows.push({ block: b.copper_cauldron, fluid: f.lava, amount: 1000, next: p => Number(p.level) === 0 ? filled(p, 'lava', '3') : null })
+	}
 
 	// block properties are text, and a Rhino number would arrive as "2.0"
 	function step(value) { return String((Number(value) + 1) | 0) }

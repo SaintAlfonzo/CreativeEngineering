@@ -13,6 +13,7 @@ function __kjs(kind) {
 	};
 }
 __E.recipes = { create: { filling: __kjs('create.filling'), splashing: __kjs('create.splashing'), deploying: __kjs('create.deploying') } };
+__E.shaped = __kjs('shaped');
 // every fluid exists (NCH._fluidExists reads the Forge registry through these two classes)
 Java.loadClass = function (n) {
 	if (n === 'net.minecraftforge.registries.ForgeRegistries') return { FLUIDS: { containsKey: function () { return true } } };

@@ -43,6 +43,10 @@ ServerEvents.tags('block', e => {
 	// The industrial iron window and pane: the tags of Create's ornate iron pair.
 	t.add(e, 'minecraft:impermeable', i.industrial_iron_window)
 	t.add(e, 'forge:glass_panes', i.industrial_iron_window_pane)
+
+	// Creative Oxidation's copper cauldron, as vanilla's
+	t.add(e, 'minecraft:cauldrons', i.copper_cauldron)
+	t.mineable(e, 'pickaxe', null, i.copper_cauldron)
 })
 
 console.log('engineering tags finished')

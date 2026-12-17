@@ -76,3 +76,7 @@ design_decor:block/copper_catwalk_connected
 design_decor:block/frontlight/copper
 design_decor:block/copper_large_chain
 design_decor:block/copper_light
+creativeoxidation:block/copper_cauldron_side
+creativeoxidation:block/copper_cauldron_inner
+creativeoxidation:block/copper_cauldron_top
+creativeoxidation:block/copper_cauldron_bottom

@@ -123,4 +123,27 @@ public final class OxidationRules {
 		if (cleanLight <= 0) return cleanLight;
 		return (cleanLight * BULB_LIGHT[stage.ordinal()] + 7) / 15;
 	}
+
+	/** Levels of water a copper cauldron holds (R69): clean and exposed 3, weathered 2, oxidized 1, waxed always 3. */
+	public static int cauldronCapacity(OxidationStage stage, boolean waxed) {
+		if (waxed) return 3;
+		return switch (stage) {
+			case UNAFFECTED, EXPOSED -> 3;
+			case WEATHERED -> 2;
+			case OXIDIZED -> 1;
+		};
+	}
+
+	/** Mean seconds between two random ticks of a block at vanilla's randomTickSpeed 3 (4096 blocks in a section). */
+	private static final double RANDOM_TICK_SECONDS = 4096.0 / 3.0 / 20.0;
+
+	/** Chance per random tick that a cauldron loses a level of water: one in 5 minutes weathered, in 2 oxidized, never waxed. */
+	public static double cauldronLeakChance(OxidationStage stage, boolean waxed) {
+		if (waxed) return 0;
+		return switch (stage) {
+			case UNAFFECTED, EXPOSED -> 0;
+			case WEATHERED -> RANDOM_TICK_SECONDS / 300.0;
+			case OXIDIZED -> RANDOM_TICK_SECONDS / 120.0;
+		};
+	}
 }

@@ -148,6 +148,7 @@
     {
       "id": "design_decor:copper_light",
       "required": false
-    }
+    },
+    "creativeoxidation:copper_cauldron"
   ]
 }
