@@ -5,6 +5,9 @@
 	"compatibilityLevel": "JAVA_17",
 	"plugin": "com.SaintAlfonzo.creativecompat.compat.CompatMixinPlugin",
 	"mixins": [
+		"AfkSkipPlayerMixin",
+		"AfkSleepStatusMixin",
+		"IPAfkChunkLoaderMixin",
 		"SoapColorInvoker",
 		"BellowsSoapyAirMixin",
 		"CreateFanSoapyAirMixin",

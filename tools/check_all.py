@@ -57,6 +57,7 @@ FAST_LIMIT = 15.0
 # under parallel load are higher and are only recorded for information (jar_archive/check_times.json).
 TEST_EST = {
 	'test_bee_nests': 12,
+	'test_afk': 1,
 	'test_brain_freeze': 1,
 	'test_brewing_heat': 1,
 	'test_cd_food': 2,

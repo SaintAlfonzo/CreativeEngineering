@@ -1,4 +1,9 @@
 {
+  "afk.creativecompat.tab": " [AFK]",
+  "screen.creativecompat.afk.title": "Are you there?",
+  "screen.creativecompat.afk.question.boats": "Click the boats",
+  "screen.creativecompat.afk.question.minecarts": "Click the minecarts",
+  "screen.creativecompat.afk.question.bells": "Click the bells",
   "chat.creativeengineering.monster_box.sneak": "Breaking the monster box destroys it for good. Sneak while mining to break it.",
   "creativeengineering.mca_eyes.shape": "Eye Shape %s",
   "creativeengineering.mca_eyes.colour.brown": "Brown Eyes",

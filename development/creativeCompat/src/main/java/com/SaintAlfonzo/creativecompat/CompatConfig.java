@@ -21,6 +21,7 @@ public final class CompatConfig {
 	public static final TrashSlot TRASH_SLOT;
 	public static final Cats CATS;
 	public static final Share SHARE;
+	public static final Afk AFK;
 	public static final Golems GOLEMS;
 	public static final Chickens CHICKENS;
 	public static final Crows CROWS;
@@ -49,6 +50,8 @@ public final class CompatConfig {
 		CATS = new Cats(builder);
 		// plan_pet_overhaul.md PET-59
 		SHARE = new Share(builder);
+		// the AFK test (misc-gameplay #11, D113)
+		AFK = new Afk(builder);
 		// golem farm cooldown (plan_small_fixes_1116.md R2)
 		GOLEMS = new Golems(builder);
 		// plan_scratchpad_1214.md R56, R34
@@ -357,6 +360,29 @@ public final class CompatConfig {
 			mobRange = b.comment("Blocks up to which a mob in view can be shared (both sides: the client picks, the server checks).")
 					.defineInRange("mobRange", 16, 1, 64);
 			b.pop(); // share
+		}
+	}
+
+	/** The AFK test ({@code afk.AfkTests}, row misc-gameplay #11, D113). Server side; read every second. */
+	public static final class Afk {
+		public final ForgeConfigSpec.IntValue idleMinutes;
+		public final ForgeConfigSpec.IntValue ignoreSeconds;
+		public final ForgeConfigSpec.IntValue maxFailures;
+		public final ForgeConfigSpec.BooleanValue unloadChunks;
+
+		private Afk(ForgeConfigSpec.Builder b) {
+			b.comment("The AFK test: a player idle this long gets a small item test. While it is open mobs leave them alone;",
+					"ignored, the player is AFK: counted as asleep while somebody really sleeps, no experience orbs, no fishing catch.",
+					"Creative and spectator players are not tested.").push("afk");
+			idleMinutes = b.comment("Minutes without moving, looking or acting before the test. 0 = never.")
+					.defineInRange("idleMinutes", 10, 0, 1440);
+			ignoreSeconds = b.comment("Seconds the test may stay unanswered before the player counts as AFK.")
+					.defineInRange("ignoreSeconds", 60, 5, 3600);
+			maxFailures = b.comment("Wrong answers after which the player is let through.")
+					.defineInRange("maxFailures", 5, 1, 100);
+			unloadChunks = b.comment("While the test is open the chunks around the player unload (other players' and forced",
+					"chunks stay); the player's own chunk stays loaded.").define("unloadChunks", true);
+			b.pop(); // afk
 		}
 	}
 

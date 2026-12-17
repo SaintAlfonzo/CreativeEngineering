@@ -190,6 +190,8 @@ public class CreativeCompat {
 		}
 		// the item under the mouse or the mob looked at, shared in chat (plan_pet_overhaul.md PET-59)
 		com.SaintAlfonzo.creativecompat.share.ShareChat.register();
+		// the AFK test (misc-gameplay #11): its messages; the events are afk.AfkTests's own subscriber
+		com.SaintAlfonzo.creativecompat.afk.AfkTests.register();
 		if (FMLEnvironment.dist == Dist.CLIENT) com.SaintAlfonzo.creativecompat.client.ShareKeys.register(modEventBus);
 		// tamed cats nap about half their idle time ([cats] sleepShare)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onJoin);

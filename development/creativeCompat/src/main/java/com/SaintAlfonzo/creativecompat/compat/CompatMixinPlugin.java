@@ -150,6 +150,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IPPortalRenderingAccessor", IMM_PTL),
 			Map.entry("IPPortalRenderLimitsMixin", IMM_PTL),
 			Map.entry("IPPortalFogMixin", IMM_PTL),
+			// the AFK test keeps one chunk loader (misc-gameplay #11)
+			Map.entry("IPAfkChunkLoaderMixin", IMM_PTL),
 			// closed Nether portal view (tnt-and-portal #42, portals/NetherPortalView)
 			Map.entry("IPNetherOverlayMixin", IMM_PTL),
 			Map.entry("IPNetherClickMixin", IMM_PTL),
