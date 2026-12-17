@@ -27,7 +27,7 @@ Cold Sweat's temperature rules is in [creative_elements.md](creative_elements.md
 | Overlap: 2 duplicate items (goat fur, hoglin hide), 1 parallel armor line (Wardrobe), seasons, water freezing, ice melting, ice drops, sleep, mob drops and spawns | section 2 | read |
 | Fold-in, 18 steps | section 4 | planned |
 | Decisions D1-D14 | section 5 | moved to the plan |
-| Tests CSW-01 to CSW-246 (and headless CSW-H01 to CSW-H62, defined in `tools/temperature_test`) | section 8 | snow tests SRM-33 to SRM-45 in snow_real_magic.md |
+| Tests CSW-01 to CSW-246 (and headless CSW-H01 to CSW-H63, defined in `tools/temperature_test`) | section 8 | snow tests SRM-33 to SRM-45 in snow_real_magic.md |
 
 - **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `disabledmods/` since 2026-11-13. Never loaded in this instance: no
   `config/coldsweat/`, no log lines.
@@ -864,7 +864,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-245 Frost Immunity and Fire Resistance hold the body (server, CA-7, CA-17):** in a cold climate a player with
   Frost Immunity stays at mid chilly (32.5) or warmer and one without falls below; one past the limit rises 1 level per
   2 s; in a hot climate Fire Resistance (shown as Fire Immunity) holds the body at mid warm (67.5) or cooler; during Spicy
-  the Fire Resistance limit does not apply. Headless CSW-H61 (Frost Immunity and Fire Resistance limits); in test, r1218a
+  the Fire Resistance limit does not apply. Headless CSW-H63 (Frost Immunity and Fire Resistance limits); in test, r1218a
   (SQ-ATM-63). (`temperature #130`)
 - [ ] **CSW-246 Burning hearts (client, CA-16, CA-32):** survival, normal difficulty and hardcore: the hearts are drawn
   burning (the frozen heart recolored with the lava palette) during Spicy, at the burning level and while on fire without
@@ -988,5 +988,5 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - 2026-12-17: plan 2 built, in test (r1218a): every snowy thunderstorm is a blizzard (`#153`, CA-28; CSW-241 rewritten,
   headless CSW-H59 updated); Frost Immunity replaces Ice Resistance, Fire Resistance and Frost Immunity hold the body, Heat
   Immunity removed, Spicy a steady burn, burning hearts (`#130`, CA-7, CA-14 to CA-17, CA-32; CSW-13, CSW-80, CSW-85
-  rewritten, CSW-245 and CSW-246 added, headless CSW-H61 added in ClothingRulesTest). Rooms and the wall Thermometer:
+  rewritten, CSW-245 and CSW-246 added, headless CSW-H63 added in ClothingRulesTest). Rooms and the wall Thermometer:
   [creative_atmosphere.md](creative_atmosphere.md) 3 and 3.1.

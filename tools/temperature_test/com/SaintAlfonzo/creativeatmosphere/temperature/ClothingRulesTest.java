@@ -9,7 +9,7 @@ import com.SaintAlfonzo.creativeatmosphere.temperature.TempScale.Level;
 /**
  * Headless checks of the phase 4 rules (plan_cold_sweat.md 2.7, 2.13, EX-11, EX-13, CS-59, SN-7 to SN-9; rows
  * temperature #8, #18, #19, blockrunner #29) against the shipped defaults. Run by tools/test_temperature.sh.
- * Test ids: CSW-H01 armor families, H02 insulation, H03 Warmth and Frigidness, H04 acclimation, H05 food, H06 spicy (H27 Spicy itself), H61 Frost Immunity and Fire Resistance limits, H07 deep
+ * Test ids: CSW-H01 armor families, H02 insulation, H03 Warmth and Frigidness, H04 acclimation, H05 food, H06 spicy (H27 Spicy itself), H63 Frost Immunity and Fire Resistance limits, H07 deep
  * snow frost pieces, H25 tooltip lines (row temperature #57, CS-117), H41 leather (CS-188, replaced by H49 comfortable equipment, CS-194), H42 Felsic per piece (CS-135),
  * H43 soul sprout (row temperature #102), H49 comfortable equipment (CS-194), H50 timed soul sprout (CS-195), H51 Sticky rules (CS-164).
  */
@@ -318,7 +318,7 @@ public final class ClothingRulesTest {
 				TempTooltips.food(false, false, true, TempTooltips.Style.EXACT, TempScale.Unit.PLUS_MINUS, P).get(0).args());
 	}
 
-	// CSW-H61: Frost Immunity and Fire Resistance limits (CA-7, CA-17, row temperature #130)
+	// CSW-H63: Frost Immunity and Fire Resistance limits (CA-7, CA-17, row temperature #130)
 	static void immunity() {
 		near("frost: drift stops at mid chilly", 32.5, ClothingRules.immunityHold(34, 29, true, false, P));
 		near("frost: no colder when below", 10, ClothingRules.immunityHold(10, 7, true, false, P));
