@@ -42,7 +42,8 @@ shell python3 $INST/tools/scratch_query/qrun.py toml config/creativedelight-comm
 > item replace entity @s hotbar.3 with salt:salt 1
 > item replace entity @s hotbar.8 with corn_delight:popcorn{Flavors:["creativedelight:garlic","creativedelight:onion"]} 1
 do {"look": {"from": "27604.5 101.62 27606.5", "at": "27604.5 100.5 27604.5"}}
-do {"wait": 10}
+# the client needs time to receive the chunk after the teleport (run r1217b: "use: no block targeted" at 10 ticks)
+do {"wait": 80}
 do [{"slot": 4}, {"use": "block"}, {"wait": 10}]
 do {"screen_info": true, "expect": "CraftingScreen"}
 # A: popcorn + garlic -> hotbar.5 (42)

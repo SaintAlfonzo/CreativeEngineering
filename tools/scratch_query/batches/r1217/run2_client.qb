@@ -87,7 +87,7 @@ look case_filled_quark_buttons: Quark's sort button and search bar beside the ca
 @family client/jei/gameplay
 @feature miners_delight
 @group client
-@commands the log of the JEI start; JEI category `create_central_kitchen:cutting_board_deploying`; tooltip of the Blaze Stove, the Copper Pot and the Miner's Cooking Guide in the inventory
+@commands the log of the JEI start; JEI category `create_central_kitchen:cutting_board_deploying`; tooltip of the Cooking Guide, the Copper Pot and the Miner's Cooking Guide in the inventory
 @pass no "Caught an error from mod plugin" line for Central Kitchen, no NoClassDefFoundError naming com/sammy/minersdelight; the category opens and shows a cutting board recipe done by a deployer; each tooltip has Create's "Ponder" line
 @fails `jei/CopperPotCookingRecipeCategory` (JEI), `setup/MDBlocks` (ponders: the client setup stopped before any of its scenes) in Creative Delight's Miner's Delight member; `logic/CupConversionReloadListener` (the guide screen)
 @jars creativedelight create_central_kitchen
@@ -101,7 +101,8 @@ do {"assert_screen": "RecipesGui"}
 shot cck_deploying_page
 do {"press": "escape"}
 do {"screen": "inventory"}
-do {"tooltip_text": "create_central_kitchen:blaze_stove", "expect": "(?i)ponder"}
+# the Blaze Stove is a block with no item (blockstate only, no item model or lang key in the jar); its ponders hang on the Cooking Guide
+do {"tooltip_text": "create_central_kitchen:cooking_guide", "expect": "(?i)ponder"}
 do {"tooltip_text": "miners_delight:copper_pot", "expect": "(?i)ponder"}
 do {"tooltip_text": "create_central_kitchen:miners_cooking_guide", "expect": "(?i)ponder"}
 do {"press": "escape"}
