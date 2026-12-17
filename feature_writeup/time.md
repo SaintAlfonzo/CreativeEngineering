@@ -330,7 +330,7 @@ Deep cellar and storage type stay optional (T5).
 | Where | Today | Planned |
 |---|---|---|
 | **Create's Configs screen** (CEConfig, Common tab) | no time settings | the `[time]` section, edited in game. Single player applies at once (3.2 live edits); on a server, Serene Seasons / SeasonHUD numbers reach clients on rejoin |
-| **SeasonHUD** (top left) | "Early Spring (Day 3)", `SHOW_DAY` | `enable_show_day = "SHOW_WITH_TOTAL_DAYS"` ("Day 3/24"), since the length is now a pack setting. Days are world days, so the count changes at sunrise. Optional: the time of day next to it (T6) |
+| **SeasonHUD** (top left) | "Early Spring (Day 3)", `SHOW_DAY` | `enable_show_day = "SHOW_WITH_TOTAL_DAYS"` ("Day 3/24"), since the length is now a pack setting. The count does not change at sunrise (TI-31 shots, r1217b, 2026-12-17: Day 1 at 23:24, Day 2 at 02:09 and still at 07:42). Optional: the time of day next to it (T6) |
 | **Serene Seasons calendar** item | its own season screen; not needed for the HUD (`need_calendar = false`) | tooltip and held action bar with season, day, year and time of day, replacing the removed Vinery calendar (3.7) |
 | **Better Days bed clock** | shown while sleeping (`displayBedClock`) | unchanged |
 | **Wine tooltip, JEI Wine Aging page, WTHIT lines** (port) | read the vintage clock snapshot; "days" are aging days | unchanged code. Once the master pushes `dayUnit = WORLD`, "4 days" means four sunrises of play. The JEI page shows the year and level in real time from the pushed values |

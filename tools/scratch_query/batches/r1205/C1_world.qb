@@ -26,6 +26,14 @@ do {"wait": "jei"}
 do {"screen": "inventory"}
 do {"wait": "screen:InventoryScreen"}
 shot effect_names_inventory
+# with the JEI list open the effects are icons only (r1217b); hovering each one shows its name
+do {"hover": {"anchor": "gui", "x": 194, "y": 16}}
+do {"wait": 5}
+shot effect_name_hover_1
+do {"hover": {"anchor": "gui", "x": 194, "y": 49}}
+do {"wait": 5}
+shot effect_name_hover_2
+do {"hover": "off"}
 do {"screen": "close"}
 > effect clear @s
 do {"jei_search": "Arrow of Intimidation"}

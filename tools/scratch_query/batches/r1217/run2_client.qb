@@ -121,13 +121,23 @@ look cck_deploying_page: a deployer over a cutting board with input, tool and ou
 do {"macro": "clean_shot"}
 > clear @s
 > item replace entity @s hotbar.0 with create_central_kitchen:miners_cooking_guide
+> item replace entity @s hotbar.1 with farmersdelight:tomato 16
 do {"slot": 0}
 do {"use": "item"}
 do {"wait": 10}
 do {"assert_screen": "MinersCookingGuideScreen"}
 shot guide_open
+# menu slots: 0 to 8 hotbar, 36 to 39 the ghost ingredients, 40 the meal shown; two tomatoes are tomato sauce
+do {"click_slot": 1}
+do {"click_slot": 36}
+do {"click_slot": 37}
+do {"click_slot": 1}
+do {"wait": 10}
+shot guide_filled_by_hand
 do {"screen": "jei_recipes:farmersdelight:tomato_sauce"}
 do {"wait": 10}
+do {"jei_tab": "minersdelight:cooking"}
+do {"wait": 5}
 shot guide_jei_tomato_sauce
 do {"press": "escape"}
 do {"wait": 5}
@@ -135,7 +145,7 @@ do {"press": "escape"}
 > clear @s
 shell ! grep -aE "NoClassDefFoundError: com/sammy/minersdelight" logs/latest.log | cut -c1-200 | grep .
 do {"macro": "clean_shot_end"}
-look guide_open: 2 x 2 ingredient slots and a result slot; guide_jei_tomato_sauce: a Copper Pot tab whose [+] is active (not grayed); the click on [+] and the result slot by hand
+look guide_open: 2 x 2 ingredient slots and a result slot; guide_filled_by_hand: two tomatoes and the meal in the result slot; guide_jei_tomato_sauce: a Copper Pot tab whose [+] is active (not grayed); the click on [+] by hand
 
 ## CQ-BS-43 | Jumps in the End: standing reaches 2 blocks, crouching only 1 as in the Overworld (CA-31)
 @family client/input/gameplay
