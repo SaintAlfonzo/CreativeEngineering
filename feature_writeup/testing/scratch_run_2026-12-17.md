@@ -219,3 +219,23 @@ STRS-35 (bots flying apart at 10 blocks/s into new land, two minutes a step, sam
 | r1217strs5 | the world's tick of a player | 22.8 / 1591 | 26.4 / 333 | 19.2 / 2277 | 2.3 | x16 |
 
 At x32 the watchdog ended the server: MCA's villager queue waited over 60 s (`performance-and-server #50`).
+
+## 8. r1218a server (plan 2, Creative Atmosphere; steps s00 and s01 judged 2026-12-17)
+
+Rows: `tools/scratch_query/batches/r1218a/server.qb` section 1, with SQ-ATM-50 and SQ-ATM-52 from `tools/scratch_query/batches/r1216g/atm_c.qb`. Results: `perf/runs/r1218a/s00_res`, `perf/runs/r1218a/s01_res`. Numbers expected: `feature_writeup/briefs/atmosphere_2026-12-17.md`, `feature_writeup/design_temperature_rooms.md`.
+
+| id | verdict | evidence |
+|---|---|---|
+| SQ-ATM-50 | PASS | 8 rooms (plain, door, door_open, trapdoor_open, glass, slabs, glass_roof, closed_again) all 41.8 at 75 blocks; hole, bars, leaves: No room |
+| SQ-ATM-52 | PASS | HEAT on: Hearth line, heaters +31.3 (capped, total 70.0, same as r1216g), warm only and no warmed, world 69.981 vs room 70.0; off +0.0 / 41.8; icebox outside 67.5, heaters -25.0 |
+| CSW-80 | FAIL (product, then row) | spicy foods still gave their own Fire Resistance (against CA-15), and a flat 12-value climate counted as a snow season and was capped; both fixed in the tree, rerun pending |
+| SQ-ATM-63 | BATCH-FAULT | same flat climate, hot half only; cold half passed (32.5 held, 0 -> 22.5 -> 32.5); row corrected, rerun pending (the result file still says FAIL) |
+| SQ-ATM-51 | PASS | open 9.4 < roof 31.9 < hut 41.8 < campfire 71.0; hall_1785 share +32.5 = campfire's; hall_3213 a room, share +20.2; bot 71.025 |
+| SQ-ATM-60 | PASS | hall_hearth +31.3 = small_hearth +31.3; hall_boiler +23.3 in 3212 blocks (about 2000/3212 of a full worth near 37; the boiler in a small room was not read) |
+| SQ-ATM-61 | PASS | ms per tick: outside 9.40, room_11160 8.51, open_14400 8.29; 14400 blocks No room, 11160 a room |
+| SQ-ATM-64 | PASS | four wall uses CONSUME, facing north, south, east, west; top PASS and chest opened with the item kept; y 65 and the chest's north side air; loot 1 thermometer; pillar removed gives 3 items |
+
+No flat-climate fault in these rows: every outside value is a seasonal one (24.9 winter, 67.5 summer).
+
+Steps 3 and 4 (to be added below):
+
