@@ -35,3 +35,9 @@ Asked 2026-12-17, from [the build brief](briefs/atmosphere_2026-12-17.md). The b
   off, and the stack also shows while F3 is open. Alt: the config option only. Answer:
 - **CA-Q13** (`temperature #150`): does the wall thermometer show a number? Rec: in the look-at tooltip, nothing drawn in the
   world. Alt: a number drawn on the block; no number. Answer:
+
+## Defaults of the unattended run (agent default, 2026-12-17)
+
+The owner is away and asked for no prompts, so plan 2 is built with the safest default of each open item above. Each stays open for the owner:
+CA-Q8 2000 blocks; CA-Q9 12000, config up to 65536; CA-Q10 the owner's picked icon stays; CA-Q11 Spicy keeps canceling heat-level penalties;
+CA-Q12 config off, also shown while F3 is open; CA-Q13 number in the look-at tooltip only.
