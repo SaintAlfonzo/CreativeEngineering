@@ -96,7 +96,7 @@
 - **New:** Scale 0 to 100, shown as -50 to +50; seven levels, Freezing to Burning, with effects and damage that can kill outside Peaceful. New players get 1 hour without damage.
 - **New:** Warm and cool clothing, Warmed, Chilled and Spicy food, Hearth fuel values, Thermometer readout.
 - **New:** Spicy lasts 30 seconds and burns half a heart every 3 seconds through armor and shields; fire, lava and heat do not hurt meanwhile, and the body warms to mid hot.
-- **Changed:** Spicy foods such as Blazing Chili no longer give Fire Immunity of their own.
+- **Changed:** Blazing Chili, canned too, no longer gives Fire Immunity; it gives Spicy.
 - **New:** Frost Immunity (3:00, 6:00 with redstone; Mundane Potion + mint leaves) stops freezing and keeps the body at mid chilly or warmer, rising 1 level every 2 seconds. It replaces Cold Sweat's Ice Resistance.
 - **New:** Fire Immunity keeps the body at mid warm or cooler.
 - **New:** Hearts are drawn burning during Spicy, at the Burning level and while on fire without Fire Immunity.

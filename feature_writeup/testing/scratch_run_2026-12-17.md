@@ -237,5 +237,17 @@ Rows: `tools/scratch_query/batches/r1218a/server.qb` section 1, with SQ-ATM-50 a
 
 No flat-climate fault in these rows: every outside value is a seasonal one (24.9 winter, 67.5 summer).
 
-Steps 3 and 4 (to be added below):
+Steps 3 and 4:
 
+| ID | Verdict | Measured |
+|---|---|---|
+| SQ-ATM-65 | PASS | falling snow in winter thunder (4 sightings) and spring thunder (8), none in plain snowfall; the world value is 0.0, the floor, in all three, so the blizzard's extra cold cannot be told apart at y 142 |
+| SQ-ATM-66 | PASS | rain, no snow layer, no falling snow; weather -30.0 (62.5 -> 32.5) is temperate rain thunder, the same number as a blizzard's, so the precipitation decides |
+| SQ-SRM-13 | PASS | 7 checks |
+
+Rerun r1218b (Creative Delight with the Fire Resistance fix, rows with a colder first month):
+
+| ID | Verdict | Measured |
+|---|---|---|
+| CSW-80 | PASS | eater, armor with raised shield, and fire: each 20 -> 10 health; without Spicy 20 -> 4 in the fire; no Fire Resistance left; body 82.5 as Spicy ends; a body at 99.8 is not lowered |
+| SQ-ATM-63 | PASS | cold: held 32.5, 0 -> 22.5 in 2 s -> 32.5 in 4 s; hot: held 67.5, 99.8 -> 84.8 in 2 s -> 67.5 |
