@@ -28,3 +28,7 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
 - 2026-12-17 00:20: plan 1 steps 1 and 2 built, installed, pushed (`986f0162d`, `a7a2c4618`, `e28ded99b`); server drive r1217 running.
 - 2026-12-17: step 5 written, compiled only (`211098a8b` to `91f49531e`). After r1217: apply `tools/scratch_query/batches/r1217/step5_held.patch`,
   build and install Worldgen, Atmosphere, Magic and Delight, set `wild-crops #19`, `#22`, `fungi-delight-port #3` to Testing, then run `run2_server.qb`, `run2_client.qb`.
+- 2026-12-17 02:41: run 1 done and judged ([run doc](scratch_run_2026-12-17.md)). Baseline STRS-35 (old jars, same machine boot as the retest must be,
+  up since 2026-12-13 15:04): run `r1217strs`, stop at x4, mean 74.81 ms, max 8051.97 ms; x2 mean 27.16 ms.
+- 2026-12-17: step 4 committed (`79d8dd642` to `29a392f63`). Waiting for the owner: D1 (Nether loot, plan 1 decisions doc). Next: client fixes,
+  held patches, install, run 2 (`run2.plan.json`, `run2_client_list.txt`, `run2_bare.sh` in `batches/r1217/`), STRS-35 again, then plan finish.
