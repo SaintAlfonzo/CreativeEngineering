@@ -1,0 +1,230 @@
+--- a/kubejs/generation_scripts/worldgen/mushroom_spawns.json
++++ b/kubejs/generation_scripts/worldgen/mushroom_spawns.json
+@@ -11,15 +11,18 @@
+     "  mode: surface (vegetal_decoration; biomes marked ocean or cave never match) or cave (underground_decoration;",
+     "    every biome can match, the placed features search a cave floor below sea level and 13+ blocks under the surface).",
+     "  where / add / except / features / disable_modifiers / label / notes: as in wild_crops.json.",
++    "  step: the decoration step, if not the mode's. Lush cave rules need vegetal_decoration: the moss is placed in that step.",
+     "Rates live in the placed features (development/creativeWorldgen packs/<modid>/data/creativeworldgen/worldgen/placed_feature/wild/mushrooms/):",
+     "  sparse = dark forest and swamps: patch 1 in 1365, colony 1 in 60, huge 1 in 7 chunks: a quarter of the mean of",
+     "    brown and red there (patches 1/256 and 1/512, FD colonies 1/15 each, huge 16 x 2.5% and 16 x 4.9% per chunk",
+     "    from dark_forest_vegetation);",
+     "  fields = mushroom fields, Fungi Delight's defaults: inky cap 16 / 15 / 3, morel 12 / 15 / 4;",
+-    "  cave patches 1 in 1024 (a third of the mean vanilla brown/red patch rate), cave colonies 1 in 120 (an eighth of",
+-    "    the 1 in 15 surface colony); a rolled cave chunk tries 8 floor spots.",
++    "  cave patches 1 in 1024 (a third of the mean vanilla brown/red patch rate); cave colonies, stone floors too, 1 in 120 (an",
++    "    eighth of the 1 in 15 surface colony) and a quarter of its size; rooted dirt patches with mushrooms 1 in 24 outside lush",
++    "    caves; a rolled cave chunk tries 8 floor spots;",
++    "  lush cave colonies on moss 1 in 15 each, 12 floor spots. No colony on clay anywhere (owner, 2026-12-14).",
+     "Cave carrots (Miner's Delight) are the cave_carrots rule: three Y bands (core -24 to 24 1 in 2 chunks, deep -64 to -25 1 in 5,",
+-    "    high 25 to 44 1 in 8; 8 floor spots tried per rolled chunk), nothing above Y 48. Placed features: placed_feature/wild/cave_carrots/.",
++    "    high 25 to 44 1 in 8; 8 floor spots tried per rolled chunk), nothing above Y 48; on lush cave moss every chunk, 20 spots. Placed features: placed_feature/wild/cave_carrots/.",
+     "Vanilla's own brown and red patches and huge mushrooms are not touched."
+   ],
+   "rules": {
+@@ -78,7 +81,31 @@
+       "mode": "cave",
+       "where": ["!ocean", "ocean"],
+       "features": ["creativeworldgen:wild/mushrooms/brown_colonies_cave", "creativeworldgen:wild/mushrooms/red_colonies_cave", "creativeworldgen:wild/mushrooms/inky_cap_colonies_cave", "creativeworldgen:wild/mushrooms/morel_colonies_cave"],
+-      "notes": "Every overworld biome. 1 in 120 chunks each; a rolled chunk tries 8 cave floor spots (crops_by_biome.md counts all 8 as attempts, most land in rock). Only on #minecraft:mushroom_grow_block or #minecraft:dirt (moss, rooted dirt, dirt pockets), never on bare stone."
++      "notes": "Every overworld biome. 1 in 120 chunks each; a rolled chunk tries 8 cave floor spots (crops_by_biome.md counts all 8 as attempts, most land in rock). Small colonies on stone, deepslate, dirt, gravel or moss, in noise caves and carver caves, never on clay (fungi-delight-port #3, owner, 2026-12-14)."
++    },
++    "cave_rooted_dirt": {
++      "label": "Rooted dirt patches with mushrooms (caves)",
++      "mode": "cave",
++      "where": ["!ocean", "ocean"],
++      "except": ["minecraft:lush_caves"],
++      "features": ["creativeworldgen:wild/mushrooms/rooted_dirt_cave"],
++      "notes": "Every overworld biome but lush caves: 1 in 24 chunks, a patch of rooted dirt 2 to 4 blocks in radius in a cave floor, a quarter of it under colonies and single mushrooms of all four kinds (owner, 2026-12-14)."
++    },
++    "lush_cave_colonies": {
++      "label": "Mushroom colonies (lush caves)",
++      "mode": "cave",
++      "step": "vegetal_decoration",
++      "add": ["minecraft:lush_caves"],
++      "features": ["creativeworldgen:wild/mushrooms/brown_colonies_lush", "creativeworldgen:wild/mushrooms/red_colonies_lush", "creativeworldgen:wild/mushrooms/inky_cap_colonies_lush", "creativeworldgen:wild/mushrooms/morel_colonies_lush"],
++      "notes": "Only on moss: 1 in 15 chunks each, 12 cave floor spots tried, in place of the grass and moss carpet that cover most of it. They run after the moss (vegetal_decoration); the cave rules above run before it and never saw any (owner, 2026-12-14)."
++    },
++    "lush_cave_carrots": {
++      "label": "Cave Carrots (lush caves)",
++      "mode": "cave",
++      "step": "vegetal_decoration",
++      "add": ["minecraft:lush_caves"],
++      "features": ["creativeworldgen:wild/cave_carrots/lush"],
++      "notes": "Only on moss: every chunk, 20 cave floor spots tried, Y 44 at most, in place of grass and moss carpet (wild-crops #22, owner, 2026-12-14). Comes on top of the three bands of cave_carrots."
+     },
+     "cave_carrots": {
+       "label": "Cave Carrots (caves)",
+--- a/kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json
++++ b/kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json
+@@ -179,9 +179,9 @@
+ 		},
+ 		"sugar_cane": {
+ 			"label": "Sugar Cane",
+-			"where": ["river !cold", "beach !cold"],
++			"where": ["river !cold", "beach !cold", "swamp !cold", "warm wet"],
+ 			"features": ["creativedelight:wild/sugar_cane"],
+-			"notes": "No cold rivers or beaches (wild-crops #18, DF33 2026-12-10): frozen river and snowy beach are out. A river biome next to cold land is still minecraft:river (temperate) and keeps its cane.",
++			"notes": "Rivers, beaches, swamps and the tropical (warm wet) biomes; every chunk rolls, 64 tries within 7 blocks (wild-crops #19, owner, 2026-12-14). Nothing cold (wild-crops #18, DF33 2026-12-10): frozen river, snowy beach and ice marsh are out. A river biome next to cold land is still minecraft:river (temperate) and keeps its cane.",
+ 			"remove_features": ["minecraft:patch_sugar_cane", "minecraft:patch_sugar_cane_swamp", "minecraft:patch_sugar_cane_desert",
+ 													"minecraft:patch_sugar_cane_badlands", "terralith:cherry/sugarcane"]
+ 		},
+--- a/kubejs/data/creativeworldgen/kubejs/worldgen/mushroom_spawns.js
++++ b/kubejs/data/creativeworldgen/kubejs/worldgen/mushroom_spawns.js
+@@ -12,7 +12,8 @@
+ // creativeworldgen:off. Each rule has a mode:
+ //   - surface: vegetal_decoration; biomes marked ocean or cave never match (as in the wild crop rules);
+ //   - cave: underground_decoration; every biome can match (the placed features search a cave floor below sea level,
+-//     at least 13 blocks under the surface, so they stay out of the light).
++//     at least 13 blocks under the surface, so they stay out of the light). A rule's own "step" wins: what grows on the
++//     moss of lush caves runs in vegetal_decoration, where that moss is placed.
+ // Rarity lives in the placed features (development/creativeWorldgen packs/<modid>/data/creativeworldgen/worldgen/placed_feature/wild/mushrooms/).
+ // Vanilla's own brown and red patches and huge mushrooms are not touched.
+ //
+@@ -38,7 +39,7 @@
+ 			offMessage: 'off in creativeworldgen-common.toml [worldgen.systems] mushroomSpawns: mushrooms spawn where their mods put them',
+ 			enabled: enabled,
+ 			never: function (rule) { return rule.mode === 'cave' ? {} : { ocean: true, cave: true } },
+-			step: function (rule) { return rule.mode === 'cave' ? 'underground_decoration' : 'vegetal_decoration' },
++			step: function (rule) { return rule.step ? rule.step : rule.mode === 'cave' ? 'underground_decoration' : 'vegetal_decoration' },
+ 			reportUnclassified: false,   // CD's wild crop script reports the biome table
+ 		}))
+ 	}
+--- a/kubejs/data/creativedelight/worldgen/placed_feature/wild/sugar_cane.json
++++ b/kubejs/data/creativedelight/worldgen/placed_feature/wild/sugar_cane.json
+@@ -1,11 +1,7 @@
+ {
+-  "feature": "minecraft:patch_sugar_cane",
++  "feature": "creativedelight:wild/sugar_cane",
+   "placement": [
+     {
+-      "type": "minecraft:rarity_filter",
+-      "chance": 6
+-    },
+-    {
+       "type": "minecraft:in_square"
+     },
+     {
+diff --git a/kubejs/data/creativedelight/worldgen/configured_feature/wild/sugar_cane.json b/kubejs/data/creativedelight/worldgen/configured_feature/wild/sugar_cane.json
+new file mode 100644
+index 000000000..940ffdb5b
+--- /dev/null
++++ b/kubejs/data/creativedelight/worldgen/configured_feature/wild/sugar_cane.json
+@@ -0,0 +1,117 @@
++{
++  "type": "minecraft:random_patch",
++  "config": {
++    "tries": 64,
++    "xz_spread": 7,
++    "y_spread": 0,
++    "feature": {
++      "feature": {
++        "type": "minecraft:block_column",
++        "config": {
++          "allowed_placement": {
++            "type": "minecraft:matching_blocks",
++            "blocks": "minecraft:air"
++          },
++          "direction": "up",
++          "layers": [
++            {
++              "height": {
++                "type": "minecraft:biased_to_bottom",
++                "value": {
++                  "max_inclusive": 4,
++                  "min_inclusive": 2
++                }
++              },
++              "provider": {
++                "type": "minecraft:simple_state_provider",
++                "state": {
++                  "Name": "minecraft:sugar_cane",
++                  "Properties": {
++                    "age": "0"
++                  }
++                }
++              }
++            }
++          ],
++          "prioritize_tip": false
++        }
++      },
++      "placement": [
++        {
++          "type": "minecraft:block_predicate_filter",
++          "predicate": {
++            "type": "minecraft:all_of",
++            "predicates": [
++              {
++                "type": "minecraft:matching_blocks",
++                "blocks": "minecraft:air"
++              },
++              {
++                "type": "minecraft:would_survive",
++                "state": {
++                  "Name": "minecraft:sugar_cane",
++                  "Properties": {
++                    "age": "0"
++                  }
++                }
++              },
++              {
++                "type": "minecraft:any_of",
++                "predicates": [
++                  {
++                    "type": "minecraft:matching_fluids",
++                    "fluids": [
++                      "minecraft:water",
++                      "minecraft:flowing_water"
++                    ],
++                    "offset": [
++                      1,
++                      -1,
++                      0
++                    ]
++                  },
++                  {
++                    "type": "minecraft:matching_fluids",
++                    "fluids": [
++                      "minecraft:water",
++                      "minecraft:flowing_water"
++                    ],
++                    "offset": [
++                      -1,
++                      -1,
++                      0
++                    ]
++                  },
++                  {
++                    "type": "minecraft:matching_fluids",
++                    "fluids": [
++                      "minecraft:water",
++                      "minecraft:flowing_water"
++                    ],
++                    "offset": [
++                      0,
++                      -1,
++                      1
++                    ]
++                  },
++                  {
++                    "type": "minecraft:matching_fluids",
++                    "fluids": [
++                      "minecraft:water",
++                      "minecraft:flowing_water"
++                    ],
++                    "offset": [
++                      0,
++                      -1,
++                      -1
++                    ]
++                  }
++                ]
++              }
++            ]
++          }
++        }
++      ]
++    }
++  }
++}

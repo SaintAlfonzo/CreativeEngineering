@@ -25,3 +25,6 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
 ## Log
 
 - 2026-12-16 23:40: owner's 12 questions answered (R88 to R91, R98 to R102, CA-34, PET-58, PET-59); plan 1 started.
+- 2026-12-17 00:20: plan 1 steps 1 and 2 built, installed, pushed (`986f0162d`, `a7a2c4618`, `e28ded99b`); server drive r1217 running.
+- 2026-12-17: step 5 written, compiled only (`211098a8b` to `91f49531e`). After r1217: apply `tools/scratch_query/batches/r1217/step5_held.patch`,
+  build and install Worldgen, Atmosphere, Magic and Delight, set `wild-crops #19`, `#22`, `fungi-delight-port #3` to Testing, then run `run2_server.qb`, `run2_client.qb`.
