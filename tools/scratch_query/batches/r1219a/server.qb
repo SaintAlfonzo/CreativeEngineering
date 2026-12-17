@@ -1,0 +1,1045 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1219a (2026-12-17): server rows of plan 3, Creative Oxidation phase O8 (R76 to R91;
+# feature_writeup/briefs/oxidation_2026-12-17.md). Needs the jars of that build: every row but SQ-OXD-20 FAILs on older ones.
+# Section 1: superflat, areas x 66000 + 64 * n, z 30000, floor at y -50. Section 2: the Oxidized Test world (own boot).
+# Names the rows read, from the brief: block creativeoxidation:copper_cauldron (`level` 0 to 3, `content` water, lava or
+# powder_snow), items creativeoxidation:copper_coating and oxidizer, creativeengineering:industrial_iron_window and item_hatch.
+
+@@section 1
+@@title r1219a superflat: copper cauldron, washing chains, sprays, copper shield, Create 6 parts
+@@family server/blocks/tech
+@@feature creative_oxidation create_6 shields
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeengineering creativeequipment creativecommon creativedevtools
+@@sources feature_writeup/briefs/oxidation_2026-12-17.md feature_writeup/creative_oxidation.md feature_writeup/create_6.md feature_writeup/create_waxed_up.md
+@@code development/creativeEngineering/members/creativeoxidation/src development/creativeEngineering/src/main kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield
+@@prep difficulty=normal spawn-monsters=false
+@@prep copy tools/scratch_query/c3_probe.js kubejs/server_scripts/zz_c3_probe.js
+
+## SQ-OXD-25 | Copper cauldron holds 3 levels clean and exposed, 2 weathered, 1 oxidized, 3 when waxed
+@group A
+@commands a water bucket into a cauldron of each stage and into a waxed weathered and a waxed oxidized one; a glass bottle into the weathered one; a full clean cauldron set to oxidized; a lava bucket into an oxidized one
+@pass levels 3, 3, 2, 1, 3, 3 (R69); the bottle takes one level; the cauldron that aged while full keeps 1; lava is not limited (D23)
+@fails CopperCauldronBlock capacity by stage, onPlace clamp on a stage change, waxed not read first
+@absent creativeoxidation:copper_cauldron
+> forceload add 66000 30000 66031 30031
+sleep 2
+> fill 66000 -50 30000 66031 -50 30031 minecraft:stone
+> fill 66000 -49 30000 66031 -44 30031 minecraft:air
+> setblock 66002 -49 30004 creativeoxidation:copper_cauldron[creativeoxidation_stage=unaffected,creativeoxidation_waxed=false]
+> cdevtest use 66002 -49 30004 held=minecraft:water_bucket
+> cdevtest state 66002 -49 30004
+> setblock 66006 -49 30004 creativeoxidation:copper_cauldron[creativeoxidation_stage=exposed,creativeoxidation_waxed=false]
+> cdevtest use 66006 -49 30004 held=minecraft:water_bucket
+> cdevtest state 66006 -49 30004
+> setblock 66010 -49 30004 creativeoxidation:copper_cauldron[creativeoxidation_stage=weathered,creativeoxidation_waxed=false]
+> cdevtest use 66010 -49 30004 held=minecraft:water_bucket
+> cdevtest state 66010 -49 30004
+> setblock 66014 -49 30004 creativeoxidation:copper_cauldron[creativeoxidation_stage=oxidized,creativeoxidation_waxed=false]
+> cdevtest use 66014 -49 30004 held=minecraft:water_bucket
+> cdevtest state 66014 -49 30004
+> setblock 66018 -49 30004 creativeoxidation:copper_cauldron[creativeoxidation_stage=weathered,creativeoxidation_waxed=true]
+> cdevtest use 66018 -49 30004 held=minecraft:water_bucket
+> cdevtest state 66018 -49 30004
+> setblock 66022 -49 30004 creativeoxidation:copper_cauldron[creativeoxidation_stage=oxidized,creativeoxidation_waxed=true]
+> cdevtest use 66022 -49 30004 held=minecraft:water_bucket
+> cdevtest state 66022 -49 30004
+> say OXD25 bottle
+> cdevtest use 66010 -49 30004 held=minecraft:glass_bottle
+> cdevtest state 66010 -49 30004
+> say OXD25 stage change
+> setblock 66004 -49 30012 creativeoxidation:copper_cauldron[creativeoxidation_stage=unaffected,creativeoxidation_waxed=false,content=water,level=3]
+> setblock 66004 -49 30012 creativeoxidation:copper_cauldron[creativeoxidation_stage=oxidized,creativeoxidation_waxed=false,content=water,level=3]
+> cdevtest state 66004 -49 30012
+> say OXD25 lava
+> setblock 66010 -49 30012 creativeoxidation:copper_cauldron[creativeoxidation_stage=oxidized,creativeoxidation_waxed=false]
+> cdevtest use 66010 -49 30012 held=minecraft:lava_bucket
+> cdevtest state 66010 -49 30012
+> forceload remove 66000 30000 66031 30031
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=unaffected)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=3\b
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=exposed)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=3\b
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=weathered)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=2\b
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=oxidized)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=1\b
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=weathered)(?=[^\]]*creativeoxidation_waxed=true)[^\]]*\blevel=3\b
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=oxidized)(?=[^\]]*creativeoxidation_waxed=true)[^\]]*\blevel=3\b
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=weathered)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=1\b
+count state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=oxidized)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=1\b == 2
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=lava)(?=[^\]]*creativeoxidation_stage=oxidized)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=3\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-OXD-26 | Copper cauldron leak: weathered about one level in 5 minutes, oxidized in 2, waxed and lava never
+@group A
+@commands 256 weathered (level 2), 256 oxidized (level 1) and 256 waxed oxidized (level 3) cauldrons and 128 oxidized ones with lava; one random tick each (10 for waxed and lava); mean level read. One random tick is 68.3 s of game time at speed 3
+@pass mean level 1.77 (1.65 to 1.84) weathered: 22.8% leaked; 0.43 (0.33 to 0.53) oxidized: 56.9% leaked; 3.000 for waxed and lava
+@fails CopperCauldronBlock.randomTick chance (68.3 / 300 and 68.3 / 120), isRandomlyTicking false for a waxed or lava one; mean equal to the start value: BlockStateBaseMixin does not pass the tick on
+@absent creativeoxidation:copper_cauldron
+> forceload add 66064 30000 66127 30031
+sleep 2
+> fill 66064 -50 30000 66127 -50 30031 minecraft:stone
+> fill 66064 -49 30000 66127 -44 30031 minecraft:air
+> fill 66064 -49 30002 66079 -49 30017 creativeoxidation:copper_cauldron[creativeoxidation_stage=weathered,creativeoxidation_waxed=false,content=water,level=2]
+> fill 66082 -49 30002 66097 -49 30017 creativeoxidation:copper_cauldron[creativeoxidation_stage=oxidized,creativeoxidation_waxed=false,content=water,level=1]
+> fill 66100 -49 30002 66115 -49 30017 creativeoxidation:copper_cauldron[creativeoxidation_stage=oxidized,creativeoxidation_waxed=true,content=water,level=3]
+> fill 66118 -49 30002 66125 -49 30017 creativeoxidation:copper_cauldron[creativeoxidation_stage=oxidized,creativeoxidation_waxed=false,content=lava,level=3]
+> cdevtest randomtick 66064 -49 30002 66079 -49 30017 1 nofluids
+> cdevtest ages 66064 -49 30002 66079 -49 30017 creativeoxidation:copper_cauldron prop=level
+> cdevtest randomtick 66082 -49 30002 66097 -49 30017 1 nofluids
+> cdevtest ages 66082 -49 30002 66097 -49 30017 creativeoxidation:copper_cauldron prop=level
+> cdevtest randomtick 66100 -49 30002 66115 -49 30017 10 nofluids
+> cdevtest ages 66100 -49 30002 66115 -49 30017 creativeoxidation:copper_cauldron prop=level
+> cdevtest randomtick 66118 -49 30002 66125 -49 30017 10 nofluids
+> cdevtest ages 66118 -49 30002 66125 -49 30017 creativeoxidation:copper_cauldron prop=level
+expect verb=ages .*n=256\b.*mean=1\.(6[5-9]|7\d|8[0-4])
+expect verb=ages .*n=256\b.*mean=0\.(3[3-9]|4\d|5[0-3])
+expect verb=ages .*n=256\b.*mean=3\.000
+expect verb=ages .*n=128\b.*mean=3\.000
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> fill 66064 -49 30002 66127 -49 30017 minecraft:air
+> forceload remove 66064 30000 66127 30031
+
+## SQ-OXD-27 | Copper cauldron: wax, scrape, drop with its stage, recipe, tags
+@group A
+@commands honeycomb, then an axe twice on a weathered cauldron with 2 levels; a waxed oxidized one broken with an iron pickaxe; recipes and tags read
+@pass waxed at weathered, then plain, then exposed, the water stays at 2; the drop carries `CreativeOxidationStage:"oxidized"`; one crafting recipe; tags minecraft:cauldrons and mineable/pickaxe
+@fails OxidationTargets list or the oxidizable_blocks tag without the id; loot table; NCH recipe; global.tags rows
+@absent creativeoxidation:copper_cauldron
+> forceload add 66192 30000 66223 30031
+sleep 2
+> fill 66192 -50 30000 66223 -50 30031 minecraft:stone
+> fill 66192 -49 30000 66223 -44 30031 minecraft:air
+> setblock 66196 -49 30004 creativeoxidation:copper_cauldron[creativeoxidation_stage=weathered,creativeoxidation_waxed=false,content=water,level=2]
+> cdevtest use 66196 -49 30004 held=minecraft:honeycomb
+> cdevtest state 66196 -49 30004
+> cdevtest use 66196 -49 30004 held=minecraft:iron_axe
+> cdevtest use 66196 -49 30004 held=minecraft:iron_axe
+> cdevtest state 66196 -49 30004
+> setblock 66196 -49 30004 creativeoxidation:copper_cauldron[creativeoxidation_stage=oxidized,creativeoxidation_waxed=true]
+> cdevtest break 66196 -49 30004 held=minecraft:iron_pickaxe keep
+sleep 1
+> data get entity @e[type=minecraft:item,x=66196,y=-49,z=30004,distance=..4,limit=1,sort=nearest] Item
+> kill @e[type=minecraft:item,x=66196,y=-49,z=30004,distance=..6]
+> cdevtest makes creativeoxidation:copper_cauldron
+> cdevtest tagsof creativeoxidation:copper_cauldron
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=weathered)(?=[^\]]*creativeoxidation_waxed=true)[^\]]*\blevel=2\b
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=exposed)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=2\b
+expect has the following entity data: .*creativeoxidation:copper_cauldron.*CreativeOxidationStage: ?"oxidized"
+expect verb=makes id=\S*copper_cauldron\S*
+expect verb=tagsof .*minecraft:cauldrons
+expect verb=tagsof .*minecraft:mineable/pickaxe
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66192 30000 66223 30031
+
+## SQ-OXD-28 | Fan washing for the 23 copper families that had none, one stage per wash
+@group A
+@commands recipes listed by namespace: Everything Copper 17 families, Metal Fences 2, Twigs 1, Architects Palette 1, Dramatic Doors 2; results read for four items
+@pass 51, 6, 3, 3 and 6 splashing recipes (23 families x 3 stages = 69); none makes a SecurityCraft reinforced block (R78)
+@fails aging.js copperChains; a missing item_dict key (metalfences has none today); 0 of one mod: the jar is not loaded
+@absent creativeoxidation:createsplashing/everythingcopper/copper_door_exposed (new in this build)
+> cdevtest rdetail creativeoxidation:createsplashing/everythingcopper/ max=80
+> cdevtest rdetail creativeoxidation:createsplashing/metalfences/ max=20
+> cdevtest rdetail creativeoxidation:createsplashing/twigs/ max=20
+> cdevtest rdetail creativeoxidation:createsplashing/architects_palette/ max=20
+> cdevtest rdetail creativeoxidation:createsplashing/dramaticdoors/ max=20
+sleep 2
+> cdevtest makes everythingcopper:chipped_oxidized_copper_anvil
+> cdevtest makes everythingcopper:oxidized_copper_door
+> cdevtest makes dramaticdoors:tall_ec_weathered_copper_door
+> cdevtest makes securitycraft:reinforced_oxidized_copper
+count verb=rdetail id=creativeoxidation:createsplashing/everythingcopper/\S+ .*serializer=create:splashing == 51
+count verb=rdetail id=creativeoxidation:createsplashing/metalfences/\S+ .*serializer=create:splashing == 6
+count verb=rdetail id=creativeoxidation:createsplashing/twigs/\S+ .*serializer=create:splashing == 3
+count verb=rdetail id=creativeoxidation:createsplashing/architects_palette/\S+ .*serializer=create:splashing == 3
+count verb=rdetail id=creativeoxidation:createsplashing/dramaticdoors/\S+ .*serializer=create:splashing == 6
+expect verb=makes id=creativeoxidation:createsplashing/everythingcopper/\S+ result=everythingcopper:chipped_oxidized_copper_anvil
+expect verb=makes id=creativeoxidation:createsplashing/everythingcopper/\S+ result=everythingcopper:oxidized_copper_door
+expect verb=makes id=creativeoxidation:createsplashing/dramaticdoors/\S+ result=dramaticdoors:tall_ec_weathered_copper_door
+reject verb=makes id=\S*splashing\S* result=securitycraft:
+reject Parsing error loading recipe creativeoxidation:
+
+## SQ-OXD-29 | Sprays by hand: coating waxes, oxidizer ages one stage, nothing spent where nothing happens, bottle back
+@group A
+@commands a survival bot: Copper Coating Spray on a weathered Fluid Tank, Cut Copper, exposed Copper Shingles and a weathered Copper Grate; Oxidizer Spray on exposed copper, Copper Shingles, a waxed copper block, then four times on clean Copper Casing; a last-use oxidizer
+@pass each block waxed at its stage, 4 uses; copper one stage older, the waxed block unchanged, 2 uses; casing oxidized after 3, the fourth click spends nothing, 5 uses; the last use leaves a glass bottle (WXU-01, -02, -03, -06)
+@fails OxidationEvents: staged blocks only (bridge to the vanilla wax and aging tables missing); damage taken on a refused click; the break callback without the bottle
+@absent creativeoxidation:copper_coating creativeoxidation:oxidizer
+> forceload add 66256 30000 66287 30031
+sleep 2
+> fill 66256 -50 30000 66287 -50 30031 minecraft:stone
+> fill 66256 -49 30000 66287 -44 30031 minecraft:air
+> pbot spawn wxs 66270 -49 30020 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to wxs 30
+> clear wxs
+> item replace entity wxs weapon.mainhand with creativeoxidation:copper_coating
+> setblock 66258 -49 30004 create:fluid_tank[creativeoxidation_stage=weathered]
+> cdevtest use 66258 -49 30004 as=wxs hand=client
+> cdevtest state 66258 -49 30004
+> setblock 66262 -49 30004 minecraft:cut_copper
+> cdevtest use 66262 -49 30004 as=wxs hand=client
+> cdevtest state 66262 -49 30004
+> setblock 66266 -49 30004 create:exposed_copper_shingles
+> cdevtest use 66266 -49 30004 as=wxs hand=client
+> cdevtest state 66266 -49 30004
+> setblock 66270 -49 30004 everythingcopper:weathered_copper_grate
+> cdevtest use 66270 -49 30004 as=wxs hand=client
+> cdevtest state 66270 -49 30004
+> data get entity wxs SelectedItem
+> item replace entity wxs weapon.mainhand with creativeoxidation:oxidizer
+> setblock 66274 -49 30004 minecraft:exposed_copper
+> cdevtest use 66274 -49 30004 as=wxs hand=client
+> cdevtest state 66274 -49 30004
+> setblock 66278 -49 30004 create:copper_shingles
+> cdevtest use 66278 -49 30004 as=wxs hand=client
+> cdevtest state 66278 -49 30004
+> setblock 66282 -49 30004 minecraft:waxed_copper_block
+> cdevtest use 66282 -49 30004 as=wxs hand=client
+> cdevtest state 66282 -49 30004
+> data get entity wxs SelectedItem
+> say WXU casing
+> setblock 66270 -49 30012 create:copper_casing
+> cdevtest use 66270 -49 30012 as=wxs hand=client
+> cdevtest use 66270 -49 30012 as=wxs hand=client
+> cdevtest use 66270 -49 30012 as=wxs hand=client
+> cdevtest use 66270 -49 30012 as=wxs hand=client
+> cdevtest state 66270 -49 30012
+> data get entity wxs SelectedItem
+> item replace entity wxs weapon.mainhand with creativeoxidation:oxidizer{Damage:127}
+> setblock 66270 -49 30012 create:copper_casing
+> cdevtest use 66270 -49 30012 as=wxs hand=client
+> data get entity wxs SelectedItem
+> pbot remove wxs
+expect state="create:fluid_tank\[(?=[^\]]*creativeoxidation_stage=weathered)[^\]]*creativeoxidation_waxed=true
+expect state="?minecraft:waxed_cut_copper
+expect state="?create:waxed_exposed_copper_shingles
+expect state="?everythingcopper:waxed_weathered_copper_grate
+expect state="?minecraft:weathered_copper\b
+expect state="?create:exposed_copper_shingles
+expect state="?minecraft:waxed_copper_block
+expect wxs has the following entity data: .*copper_coating.*Damage: 4\b
+expect wxs has the following entity data: .*oxidizer.*Damage: 2\b
+expect wxs has the following entity data: .*oxidizer.*Damage: 5\b
+expect state="create:copper_casing\[(?=[^\]]*creativeoxidation_stage=oxidized)
+expect wxs has the following entity data: .*minecraft:glass_bottle
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66256 30000 66287 30031
+
+## SQ-OXD-30 | Sprays: off hand while placing, both door halves, a deployer keeps the bottle
+@group A
+@commands a survival bot places 5 Fluid Pipes with the coating in the off hand; each spray on the lower half of a Create and an Everything Copper door; a deployer with an oxidizer on its last use above Copper Casing
+@pass the first and last pipe waxed, 5 uses; both halves of every door changed, none broken; casing exposed and the deployer holds a glass bottle (WXU-04, -05, -07, upstream bug B1)
+@fails the place hook; a door half set without the other; Create damages the held stack itself (B1)
+@absent creativeoxidation:copper_coating creativeoxidation:oxidizer
+> forceload add 66320 30000 66351 30031
+sleep 2
+> fill 66320 -50 30000 66351 -50 30031 minecraft:stone
+> fill 66320 -49 30000 66351 -44 30031 minecraft:air
+> pbot spawn wxo 66334 -49 30016 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to wxo 30
+> clear wxo
+> item replace entity wxo weapon.mainhand with create:fluid_pipe 5
+> item replace entity wxo weapon.offhand with creativeoxidation:copper_coating
+> cdevtest use 66322 -50 30010 as=wxo face=up hand=client
+> cdevtest use 66325 -50 30010 as=wxo face=up hand=client
+> cdevtest use 66328 -50 30010 as=wxo face=up hand=client
+> cdevtest use 66331 -50 30010 as=wxo face=up hand=client
+> cdevtest use 66334 -50 30010 as=wxo face=up hand=client
+> cdevtest state 66322 -49 30010
+> cdevtest state 66334 -49 30010
+> data get entity wxo Inventory[{Slot:-106b}]
+> item replace entity wxo weapon.offhand with minecraft:air
+> cdevtest place 66323 -49 30004 create:copper_door[half=lower] flags=18
+> cdevtest place 66323 -48 30004 create:copper_door[half=upper] flags=18
+> item replace entity wxo weapon.mainhand with creativeoxidation:copper_coating
+> cdevtest use 66323 -49 30004 as=wxo hand=client
+> cdevtest state 66323 -49 30004
+> cdevtest state 66323 -48 30004
+> cdevtest place 66329 -49 30004 everythingcopper:copper_door[half=lower] flags=18
+> cdevtest place 66329 -48 30004 everythingcopper:copper_door[half=upper] flags=18
+> item replace entity wxo weapon.mainhand with creativeoxidation:copper_coating
+> cdevtest use 66329 -49 30004 as=wxo hand=client
+> cdevtest state 66329 -49 30004
+> cdevtest state 66329 -48 30004
+> cdevtest place 66335 -49 30004 create:copper_door[half=lower] flags=18
+> cdevtest place 66335 -48 30004 create:copper_door[half=upper] flags=18
+> item replace entity wxo weapon.mainhand with creativeoxidation:oxidizer
+> cdevtest use 66335 -49 30004 as=wxo hand=client
+> cdevtest state 66335 -49 30004
+> cdevtest state 66335 -48 30004
+> cdevtest place 66341 -49 30004 everythingcopper:copper_door[half=lower] flags=18
+> cdevtest place 66341 -48 30004 everythingcopper:copper_door[half=upper] flags=18
+> item replace entity wxo weapon.mainhand with creativeoxidation:oxidizer
+> cdevtest use 66341 -49 30004 as=wxo hand=client
+> cdevtest state 66341 -49 30004
+> cdevtest state 66341 -48 30004
+> pbot remove wxo
+> setblock 66324 -47 30024 create:creative_motor[facing=east]
+> setblock 66325 -47 30024 create:deployer[facing=down,axis_along_first=true]
+> setblock 66325 -49 30024 create:copper_casing
+> data merge block 66325 -47 30024 {HeldItem:{id:"creativeoxidation:oxidizer",Count:1b,tag:{Damage:127}}}
+> cdevtest tickwarp 300
+waitlog verb=tickwarp end=done 120
+> cdevtest state 66325 -49 30024
+> data get block 66325 -47 30024 HeldItem
+count state="create:fluid_pipe\[[^\]]*creativeoxidation_waxed=true == 2
+expect wxo has the following entity data: .*copper_coating.*Damage: 5\b
+count state="create:copper_door\[[^\]]*creativeoxidation_waxed=true == 2
+count state="everythingcopper:waxed_copper_door\[ == 2
+count state="create:copper_door\[[^\]]*creativeoxidation_stage=exposed == 2
+count state="everythingcopper:exposed_copper_door\[ == 2
+expect state="create:copper_casing\[(?=[^\]]*creativeoxidation_stage=exposed)
+expect has the following block data: .*minecraft:glass_bottle
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66320 30000 66351 30031
+
+## SQ-OXD-31 | Sprays: two heated mixing and two filling recipes, no crafting recipe
+@group A
+@commands recipes that make the sprays, the two mixing recipes and the two fluids
+@pass both sprays only from a spout (250 mB and a glass bottle); both mixtures from the mixer; no crafting recipe, as upstream with Create (D29)
+@fails aging.js or its sprays part not loaded; a fluid not registered before recipes load
+@absent creativeoxidation:copper_coating creativeoxidation:oxidizer
+> cdevtest makes creativeoxidation:copper_coating
+> cdevtest makes creativeoxidation:oxidizer
+> cdevtest rdetail creativeoxidation:createfilling/copper_coating
+> cdevtest rdetail creativeoxidation:createfilling/oxidizer
+> cdevtest reg fluid creativeoxidation:.*_mixture
+> cdevtest bytype create:mixing max=2000
+sleep 3
+expect verb=makes id=creativeoxidation:createfilling/copper_coating result=creativeoxidation:copper_coating
+expect verb=makes id=creativeoxidation:createfilling/oxidizer result=creativeoxidation:oxidizer
+reject verb=makes id=\S*(shaped|shapeless|crafting)\S* result=creativeoxidation:
+expect creativeoxidation:createmixing/copper_coating_mixture
+expect creativeoxidation:createmixing/oxidizer_mixture
+expect verb=reg .*creativeoxidation:copper_coating_mixture
+expect verb=reg .*creativeoxidation:oxidizer_mixture
+
+## SQ-SH-45 | Copper shield ages while held, honeycomb waxes it, an axe takes wax or one stage off
+@group A
+@family server/player/gear
+@commands crafting grid: weathered shield with honeycomb, waxed weathered shield with an axe, weathered shield with an axe; a survival bot holds a clean shield for 40000 ticks, then a waxed one
+@pass waxed at weathered with its damage kept; wax off, still weathered; exposed; the held clean shield has aged (chance of no step 0.05%); the waxed one has not
+@fails the two Everything Copper recipes for the shield; TierShieldItem.inventoryTick not calling the weathering step; waxed not read
+> forceload add 66384 30000 66415 30031
+sleep 2
+> fill 66384 -50 30000 66415 -50 30031 minecraft:stone
+> fill 66384 -49 30000 66415 -44 30031 minecraft:air
+> pbot spawn shw 66398 -49 30010 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to shw 30
+> clear shw
+> zc3 craft shw creativeequipment:copper_shield{state:"weathered",Damage:20}|minecraft:honeycomb|-|-|-|-|-|-|-
+> say SH45 scrape waxed
+> zc3 craft shw creativeequipment:copper_shield{state:"weathered",waxed:1b}|minecraft:iron_axe|-|-|-|-|-|-|-
+> say SH45 scrape plain
+> zc3 craft shw creativeequipment:copper_shield{state:"weathered"}|minecraft:iron_axe|-|-|-|-|-|-|-
+> item replace entity shw weapon.mainhand with creativeequipment:copper_shield
+> cdevtest tickwarp 40000
+waitlog verb=tickwarp end=done 900
+> data get entity shw SelectedItem
+> item replace entity shw weapon.mainhand with creativeequipment:copper_shield{waxed:1b}
+> cdevtest tickwarp 40000
+waitlog verb=tickwarp end=done 900
+> say SH45 waxed held
+> data get entity shw SelectedItem
+> pbot remove shw
+expect craft: recipe \S+ -> 1 creativeequipment:copper_shield nbt (?=.*Damage:20)(?=.*state:"weathered")(?=.*waxed:1b)
+expect craft: recipe \S+ -> 1 creativeequipment:copper_shield nbt (?=.*state:"weathered")(?!.*waxed:1b)
+expect craft: recipe \S+ -> 1 creativeequipment:copper_shield nbt (?=.*state:"exposed")
+expect shw has the following entity data: .*copper_shield.*state: ?"(exposed|weathered|oxidized)"
+reject shw has the following entity data: (?=.*waxed: ?1b)(?=.*state: ?"(exposed|weathered|oxidized)")
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66384 30000 66415 30031
+
+## SQ-SH-46 | A carried oxidized copper shield can poison, a waxed one cannot
+@group A
+@family server/player/gear
+@commands boot with a roll every 10 s at chance 1; one bot with an oxidized shield in the off hand, one with a waxed oxidized shield; effects read after 11 and 14 s
+@pass the first bot has had Poison, the second never (D25)
+@fails CopperPoisoningHandler.stage still asks for the everythingcopper namespace; waxed not read
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml copper_poisoning intervalSeconds 10
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml copper_poisoning jitterSeconds 0
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml copper_poisoning chancePerPiece 1.0
+restart
+> forceload add 66448 30000 66479 30031
+sleep 2
+> fill 66448 -50 30000 66479 -50 30031 minecraft:stone
+> fill 66448 -49 30000 66479 -44 30031 minecraft:air
+> pbot spawn shp 66454 -49 30010 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to shp 30
+> clear shp
+> effect clear shp
+> pbot spawn shq 66470 -49 30010 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to shq 30
+> clear shq
+> effect clear shq
+> item replace entity shp weapon.offhand with creativeequipment:copper_shield{state:"oxidized"}
+> item replace entity shq weapon.offhand with creativeequipment:copper_shield{state:"oxidized",waxed:1b}
+sleep 11
+> cdevtest player shp
+> cdevtest player shq
+sleep 3
+> cdevtest player shp
+> cdevtest player shq
+> pbot remove shp
+> pbot remove shq
+expect verb=player .*shp.*poison
+reject verb=player .*shq.*poison
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66448 30000 66479 30031
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml copper_poisoning intervalSeconds 300
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml copper_poisoning jitterSeconds 120
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeequipment-common.toml copper_poisoning chancePerPiece 0.15
+restart
+
+## SQ-CSIX-05 | Crafting a written clipboard, filter, attribute filter or schedule with two blank ones gives three written ones
+@group A
+@family server/load/tech
+@commands crafting grid: each written item with two blank ones; two written filters; a written filter with a blank schedule
+@pass three copies with the data each time; the two mixed grids craft nothing
+@fails the item_copying serializer not registered; the copy rule reads the wrong key (Pages, Items, MatchedAttributes, Schedule)
+@absent creativeengineering:item_copying (new in this build)
+> forceload add 66512 30000 66543 30031
+sleep 2
+> fill 66512 -50 30000 66543 -50 30031 minecraft:stone
+> fill 66512 -49 30000 66543 -44 30031 minecraft:air
+> pbot spawn cpy 66520 -49 30010 minecraft:overworld survival
+sleep 3
+> zc3 craft cpy create:clipboard{Type:1,Pages:[{Entries:[{Text:'{"text":"CSIX"}',Checked:0b}]}]}|create:clipboard|create:clipboard|-|-|-|-|-|-
+> zc3 craft cpy create:filter{Items:{Size:18,Items:[{Slot:0,id:"minecraft:dirt",Count:1b}]}}|create:filter|create:filter|-|-|-|-|-|-
+> zc3 craft cpy create:attribute_filter{WhitelistMode:0,MatchedAttributes:[{standard_trait:"enchanted",Inverted:0b}]}|create:attribute_filter|create:attribute_filter|-|-|-|-|-|-
+> zc3 craft cpy create:schedule{Schedule:{Cyclic:1b,Progress:0,Entries:[]}}|create:schedule|create:schedule|-|-|-|-|-|-
+> say CSIX05 refused
+> zc3 craft cpy create:filter{Items:{Size:18,Items:[{Slot:0,id:"minecraft:dirt",Count:1b}]}}|create:filter{Items:{Size:18,Items:[{Slot:0,id:"minecraft:dirt",Count:1b}]}}|-|-|-|-|-|-|-
+> zc3 craft cpy create:filter{Items:{Size:18,Items:[{Slot:0,id:"minecraft:dirt",Count:1b}]}}|create:schedule|-|-|-|-|-|-|-
+> pbot remove cpy
+expect craft: recipe creativeengineering:\S+ -> 3 create:clipboard nbt .*CSIX
+expect craft: recipe creativeengineering:\S+ -> 3 create:filter nbt .*dirt
+expect craft: recipe creativeengineering:\S+ -> 3 create:attribute_filter nbt .*MatchedAttributes
+expect craft: recipe creativeengineering:\S+ -> 3 create:schedule nbt .*Cyclic
+count craft: no recipe == 2
+> forceload remove 66512 30000 66543 30031
+
+## SQ-CSIX-06 | Water spout: farmland 100 mB a step, cauldron 250 mB a level, dirt to mud for 250 mB
+@group A
+@commands spouts with 1000 mB of water two blocks above dry farmland, an empty cauldron, dirt, coarse dirt, rooted dirt, a grass block and a weathered copper cauldron; 400 ticks
+@pass farmland moisture 7 (300 mB left), water cauldron level 3 (250 left), three mud blocks (750 left each), grass block untouched (1000 left), copper cauldron at its 2 levels (500 left)
+@fails the CreateEvents.spoutHandler startup script; nothing changes: the target must be exactly two blocks below; a level lost to the leak before the read: run again
+@absent creativeoxidation:copper_cauldron
+> forceload add 66576 30000 66607 30031
+sleep 2
+> fill 66576 -50 30000 66607 -50 30031 minecraft:stone
+> fill 66576 -49 30000 66607 -44 30031 minecraft:air
+> setblock 66578 -49 30004 minecraft:farmland[moisture=0]
+> setblock 66578 -47 30004 create:spout
+> data merge block 66578 -47 30004 {Tanks:[{TankContent:{FluidName:"minecraft:water",Amount:1000},Level:{Speed:0.25f,Target:1.0f,Value:1.0f}}]}
+> setblock 66582 -49 30004 minecraft:cauldron
+> setblock 66582 -47 30004 create:spout
+> data merge block 66582 -47 30004 {Tanks:[{TankContent:{FluidName:"minecraft:water",Amount:1000},Level:{Speed:0.25f,Target:1.0f,Value:1.0f}}]}
+> setblock 66586 -49 30004 minecraft:dirt
+> setblock 66586 -47 30004 create:spout
+> data merge block 66586 -47 30004 {Tanks:[{TankContent:{FluidName:"minecraft:water",Amount:1000},Level:{Speed:0.25f,Target:1.0f,Value:1.0f}}]}
+> setblock 66590 -49 30004 minecraft:coarse_dirt
+> setblock 66590 -47 30004 create:spout
+> data merge block 66590 -47 30004 {Tanks:[{TankContent:{FluidName:"minecraft:water",Amount:1000},Level:{Speed:0.25f,Target:1.0f,Value:1.0f}}]}
+> setblock 66594 -49 30004 minecraft:rooted_dirt
+> setblock 66594 -47 30004 create:spout
+> data merge block 66594 -47 30004 {Tanks:[{TankContent:{FluidName:"minecraft:water",Amount:1000},Level:{Speed:0.25f,Target:1.0f,Value:1.0f}}]}
+> setblock 66598 -49 30004 minecraft:grass_block
+> setblock 66598 -47 30004 create:spout
+> data merge block 66598 -47 30004 {Tanks:[{TankContent:{FluidName:"minecraft:water",Amount:1000},Level:{Speed:0.25f,Target:1.0f,Value:1.0f}}]}
+> setblock 66602 -49 30004 creativeoxidation:copper_cauldron[creativeoxidation_stage=weathered,creativeoxidation_waxed=false]
+> setblock 66602 -47 30004 create:spout
+> data merge block 66602 -47 30004 {Tanks:[{TankContent:{FluidName:"minecraft:water",Amount:1000},Level:{Speed:0.25f,Target:1.0f,Value:1.0f}}]}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 120
+> cdevtest state 66578 -49 30004
+> cdevtest tank 66578 -47 30004
+> cdevtest state 66582 -49 30004
+> cdevtest tank 66582 -47 30004
+> cdevtest state 66586 -49 30004
+> cdevtest tank 66586 -47 30004
+> cdevtest state 66590 -49 30004
+> cdevtest tank 66590 -47 30004
+> cdevtest state 66594 -49 30004
+> cdevtest tank 66594 -47 30004
+> cdevtest state 66598 -49 30004
+> cdevtest tank 66598 -47 30004
+> cdevtest state 66602 -49 30004
+> cdevtest tank 66602 -47 30004
+expect state="?minecraft:farmland\[moisture=7\]
+expect state="?minecraft:water_cauldron\[level=3\]
+count state="?minecraft:mud\b == 3
+expect state="?minecraft:grass_block
+expect state="creativeoxidation:copper_cauldron\[(?=[^\]]*content=water)(?=[^\]]*creativeoxidation_stage=weathered)(?=[^\]]*creativeoxidation_waxed=false)[^\]]*\blevel=2\b
+expect verb=tank .*minecraft:water\D+300\b
+count verb=tank .*minecraft:water\D+250\b == 1
+count verb=tank .*minecraft:water\D+750\b == 3
+count verb=tank .*minecraft:water\D+500\b == 1
+count verb=tank .*minecraft:water\D+1000\b == 1
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66576 30000 66607 30031
+
+## SQ-CSIX-08 | Deployer with an axe takes wax or one stage off copper items on a depot, the axe stays whole
+@group A
+@family server/blocks/tech
+@commands recipes counted; two deployers with an iron axe above depots holding Waxed Weathered Copper and Oxidized Copper Shingles, 1200 ticks
+@pass 40 wax removal and 30 deoxidizing recipes; both depots end with the clean block, each axe without damage (keepHeldItem)
+@fails createDeploying without keepHeldItem (the axe wears out); the item still at an in-between stage: the depot hands its result on after one step, judge by hand
+@absent creativeoxidation:createdeploying/copper_block_from_deoxidizing (new in this build)
+> cdevtest rdetail _from_removing_wax max=100
+> cdevtest rdetail _from_deoxidizing max=100
+sleep 2
+> forceload add 66640 30000 66671 30031
+sleep 2
+> fill 66640 -50 30000 66671 -50 30031 minecraft:stone
+> fill 66640 -49 30000 66671 -44 30031 minecraft:air
+> setblock 66646 -49 30006 create:depot
+> setblock 66645 -47 30006 create:creative_motor[facing=east]
+> setblock 66646 -47 30006 create:deployer[facing=down,axis_along_first=true]
+> data merge block 66646 -47 30006 {HeldItem:{id:"minecraft:iron_axe",Count:1b}}
+> cdevtest use 66646 -49 30006 held=minecraft:waxed_weathered_copper face=up
+> setblock 66656 -49 30006 create:depot
+> setblock 66655 -47 30006 create:creative_motor[facing=east]
+> setblock 66656 -47 30006 create:deployer[facing=down,axis_along_first=true]
+> data merge block 66656 -47 30006 {HeldItem:{id:"minecraft:iron_axe",Count:1b}}
+> cdevtest use 66656 -49 30006 held=create:oxidized_copper_shingles face=up
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 120
+> data get block 66646 -49 30006 HeldItem
+> data get block 66646 -47 30006 HeldItem
+> data get block 66656 -49 30006 HeldItem
+> data get block 66656 -47 30006 HeldItem
+count verb=rdetail id=creativeoxidation:createdeploying/\S+_from_removing_wax == 40
+count verb=rdetail id=creativeoxidation:createdeploying/\S+_from_deoxidizing == 30
+expect has the following block data: .*id: ?"minecraft:copper_block"
+expect has the following block data: .*id: ?"create:copper_shingles"
+count has the following block data: (?=.*minecraft:iron_axe)(?!.*Damage: ?[1-9]) == 2
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66640 30000 66671 30031
+
+## SQ-CSIX-10 | Sneaking in full Dustrial Decor cardboard hides from mobs; three pieces or standing up does not
+@group A
+@family server/player/gameplay
+@commands two vulnerable survival bots in glass rooms at midnight, each with a zombie 6 blocks off; one sneaks in the full set, one without the helmet; after 15 s the first stands up for 12 s
+@pass the hidden bot keeps 20 health, the other is hit; the first is hit after it stands up
+@fails the stealth test (pose CROUCHING and four pieces), LivingVisibilityEvent not set to 0; the zombie hit first: it had the target before the bot crouched
+> time set midnight
+> gamerule doDaylightCycle false
+> gamerule naturalRegeneration false
+> forceload add 66704 30000 66751 30031
+sleep 2
+> fill 66704 -50 30000 66751 -50 30031 minecraft:stone
+> fill 66704 -49 30000 66751 -44 30031 minecraft:air
+> fill 66707 -50 30005 66717 -46 30015 minecraft:glass hollow
+> pbot spawn cba 66709 -49 30010 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cba 30
+> clear cba
+> effect clear cba
+> item replace entity cba armor.head with dustrial_decor:cardboard_helmet
+> item replace entity cba armor.chest with dustrial_decor:cardboard_chestplate
+> item replace entity cba armor.legs with dustrial_decor:cardboard_leggings
+> item replace entity cba armor.feet with dustrial_decor:cardboard_boots
+> pbot sneak cba on
+> pbot vulnerable cba on
+> fill 66737 -50 30005 66747 -46 30015 minecraft:glass hollow
+> pbot spawn cbb 66739 -49 30010 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cbb 30
+> clear cbb
+> effect clear cbb
+> item replace entity cbb armor.chest with dustrial_decor:cardboard_chestplate
+> item replace entity cbb armor.legs with dustrial_decor:cardboard_leggings
+> item replace entity cbb armor.feet with dustrial_decor:cardboard_boots
+> pbot sneak cbb on
+> pbot vulnerable cbb on
+sleep 2
+> summon minecraft:zombie 66715 -49 30010 {PersistenceRequired:1b,Tags:["cbz"]}
+> summon minecraft:zombie 66745 -49 30010 {PersistenceRequired:1b,Tags:["cbz"]}
+sleep 15
+> say CSIX10 hidden
+> data get entity cba Health
+> say CSIX10 three pieces
+> data get entity cbb Health
+> pbot sneak cba off
+sleep 12
+> say CSIX10 standing up
+> data get entity cba Health
+> kill @e[tag=cbz]
+> pbot remove cba
+> pbot remove cbb
+> gamerule naturalRegeneration true
+> gamerule doDaylightCycle true
+expect cba has the following entity data: 20\.0f
+expect cbb has the following entity data: (1\d|\d)(\.\d+)?f
+expect cba has the following entity data: (1\d|\d)(\.\d+)?f
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66704 30000 66751 30031
+
+## SQ-CSIX-11 | Item hatch: right-click puts in the held stack, sneak right-click everything but the hotbar
+@group A
+@commands a hatch on a chest; a survival bot clicks with 64 cobblestone, then sneaks and clicks with sticks in the hotbar, dirt and gravel in the inventory; a fake player clicks with a diamond; the hatch drop read
+@pass cobblestone in the chest; then dirt and gravel too, sticks stay with the bot; no diamond; the hatch drops itself
+@fails the slot filter (Inventory.isHotbarSlot), the neighbor taken on the wrong side of `facing`, the fake player guard
+@absent creativeengineering:item_hatch
+> forceload add 66768 30000 66799 30031
+sleep 2
+> fill 66768 -50 30000 66799 -50 30031 minecraft:stone
+> fill 66768 -49 30000 66799 -44 30031 minecraft:air
+> setblock 66776 -49 30008 minecraft:chest
+> setblock 66775 -49 30008 creativeengineering:item_hatch[facing=east]
+> pbot spawn hat 66773 -49 30008 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to hat 30
+> clear hat
+> pbot inv hat set 0 minecraft:cobblestone 64
+> pbot inv hat set 1 minecraft:stick 5
+> pbot inv hat set 9 minecraft:dirt 32
+> pbot inv hat set 20 minecraft:gravel 16
+> pbot inv hat select 0
+> cdevtest use 66775 -49 30008 as=hat face=west hand=client
+> cdevtest inv 66776 -49 30008
+> say CSIX11 sneak
+> pbot sneak hat on
+> cdevtest use 66775 -49 30008 as=hat face=west hand=client
+> cdevtest inv 66776 -49 30008
+> pbot inv hat get
+sleep 1
+> cdevtest state 66775 -49 30008
+> say CSIX11 fake player
+> cdevtest use 66775 -49 30008 held=minecraft:diamond face=west
+> cdevtest inv 66776 -49 30008
+> pbot remove hat
+> cdevtest loot 66775 -49 30008
+expect verb=inv .*minecraft:cobblestone\D+64
+expect verb=inv .*minecraft:dirt\D+32.*
+expect verb=inv .*minecraft:gravel\D+16
+reject verb=inv .*minecraft:(stick|diamond)
+expect verb=loot .*creativeengineering:item_hatch
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66768 30000 66799 30031
+
+## SQ-CSIX-12 | ComputerCraft: creative motor, nixie tube and sticker are peripherals; a program sets the motor to 64 RPM
+@group A
+@family server/blocks/tech
+@commands an advanced computer with a motor, a nixie tube, a sticker and a track observer on four sides; its startup program lists the peripherals, sets the motor and writes the tube
+@pass out.txt names Create_CreativeMotor, Create_NixieTube and Create_Sticker and reads the motor back as 64; the motor runs at 64. The train signal and the track observer need a track: not judged here
+@fails ComputerBehaviour.getPeripheralFor throws for the new block entities (the mixin did not apply); the block entity has no computer behavior added; no out.txt: the program did not start
+> forceload add 66832 30000 66863 30031
+sleep 2
+> fill 66832 -50 30000 66863 -50 30031 minecraft:stone
+> fill 66832 -49 30000 66863 -44 30031 minecraft:air
+shell mkdir -p world/computercraft/computer/919 && printf '%s\n' "local o=fs.open('out.txt','w') for _,n in ipairs(peripheral.getNames()) do o.writeLine(n..' '..peripheral.getType(n)) end local m=peripheral.find('Create_CreativeMotor') if m then m.setGeneratedSpeed(64) o.writeLine('motor '..m.getGeneratedSpeed()) end local x=peripheral.find('Create_NixieTube') if x then x.setText('64') o.writeLine('nixie ok') end o.close()" > world/computercraft/computer/919/startup.lua && wc -c world/computercraft/computer/919/startup.lua
+> setblock 66840 -49 30007 create:creative_motor[facing=north]
+> setblock 66841 -49 30008 create:nixie_tube
+> setblock 66839 -49 30008 create:sticker
+> setblock 66840 -48 30008 create:track_observer
+> setblock 66840 -49 30008 computercraft:computer_advanced{ComputerId:919,On:1b}
+sleep 8
+shell cat world/computercraft/computer/919/out.txt; grep -q "Create_CreativeMotor" world/computercraft/computer/919/out.txt && grep -q "Create_NixieTube" world/computercraft/computer/919/out.txt && grep -q "Create_Sticker" world/computercraft/computer/919/out.txt && grep -q "motor 64" world/computercraft/computer/919/out.txt
+> data get block 66840 -49 30007 Speed
+expect has the following block data: -?64(\.0)?f
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66832 30000 66863 30031
+
+## SQ-CSIX-13 | Industrial iron window and pane: recipes, drop with Silk Touch, no weathered variant
+@group A
+@commands recipes of both, both placed side by side, the window drop rolled with a Silk Touch pickaxe
+@pass window from industrial iron blocks and glass, pane from six windows; no washing recipe (R86: no weathered set); the window drops with Silk Touch
+@fails registration in Creative Engineering, item_dict keys, loot table
+@absent creativeengineering:industrial_iron_window creativeengineering:industrial_iron_window_pane
+> forceload add 66896 30000 66927 30031
+sleep 2
+> fill 66896 -50 30000 66927 -50 30031 minecraft:stone
+> fill 66896 -49 30000 66927 -44 30031 minecraft:air
+> cdevtest makes creativeengineering:industrial_iron_window
+> cdevtest makes creativeengineering:industrial_iron_window_pane
+> setblock 66900 -49 30004 creativeengineering:industrial_iron_window
+> setblock 66901 -49 30004 creativeengineering:industrial_iron_window_pane
+> cdevtest state 66901 -49 30004
+> cdevtest loot 66900 -49 30004 tool=minecraft:iron_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest tagsof creativeengineering:industrial_iron_window
+expect verb=makes .*result=creativeengineering:industrial_iron_window\b(?!_)
+expect verb=makes .*result=creativeengineering:industrial_iron_window_pane
+expect state="creativeengineering:industrial_iron_window_pane\[
+expect verb=loot .*creativeengineering:industrial_iron_window
+reject verb=makes .*(splashing|weathered)\S* result=creativeengineering:industrial_iron
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+> forceload remove 66896 30000 66927 30031
+
+@@section 2
+@@title r1219a Oxidized Test world with the copper cauldron and only resting doors (mod-integration #206, blocks/new #16)
+@@family server/load/pack
+@@feature creative_oxidation creative_devtools
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativedevtools creativeengineering
+@@sources feature_writeup/briefs/oxidation_2026-12-17.md feature_writeup/creative_oxidation.md
+@@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/oxidizedtest/OxidizedTestWorld.java tools/scratch_query/oxd20_check.py
+@@prep level-type=creativedevtools:oxidized_test generate-structures=false
+
+## SQ-OXD-20 | Oxidized Test world: a fresh dedicated world of that type builds 38 copper and 11 iron lines, doors with both halves, nothing waterlogged
+@group A
+@from batches/r1216o/world.qb
+@absent creativeoxidation:copper_cauldron
+@commands fresh world with `level-type=creativedevtools:oxidized_test` (own boot); wait for the builder line; `gamerule randomTickSpeed`; forceload x 0-255, z 0-1023 (four 256-chunk boxes); `/cdevtest count` of each copper id in each of the 7 set boxes and of each iron id in its own set box (x1 = 4 + 35 * set, 31 wide, y -59 to -57, z 4 to 1023); judge tools/scratch_query/oxd20_check.py against kubejs/exported/oxidized_test_report.json
+@pass OXD-20 server part: log `[oxidizedtest] Oxidized Test built: 49 lines`; randomTickSpeed 0; oxd20_check.py exits 0 (49 lines, no skipped, each set count equals the report's per_set, total the sum, plain equal to each of the other six, no skipped column)
+@fails no builder line: preset or its world_preset/normal.json tag entry missing from the Devtools jar, isPreset layer signature out of step with oxidized_test.json, `[features] oxidizedTest` off; a count off: OxidizedTestWorld.build / statesOf / place; a box fault (y outside -59..-57, z2 past 1023) is the row's, not the product's
+@jars creativedevtools creativeengineering
+bootexpect Done \(
+waitlog \[oxidizedtest\] Oxidized Test built: 49 lines 600
+> gamerule randomTickSpeed
+expect Gamerule randomTickSpeed is currently set to: 0
+pace 0.5
+> forceload add 0 0 255 255
+> forceload add 0 256 255 511
+> forceload add 0 512 255 767
+> forceload add 0 768 255 1023
+sleep 20
+pace 0
+> cdevtest count 4 -59 4 34 -57 1023 creativeoxidation:copper_cauldron
+> cdevtest count 39 -59 4 69 -57 1023 creativeoxidation:copper_cauldron
+> cdevtest count 74 -59 4 104 -57 1023 creativeoxidation:copper_cauldron
+> cdevtest count 109 -59 4 139 -57 1023 creativeoxidation:copper_cauldron
+> cdevtest count 144 -59 4 174 -57 1023 creativeoxidation:copper_cauldron
+> cdevtest count 179 -59 4 209 -57 1023 creativeoxidation:copper_cauldron
+> cdevtest count 214 -59 4 244 -57 1023 creativeoxidation:copper_cauldron
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_casing
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_casing
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_casing
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_casing
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_casing
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_casing
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_casing
+> cdevtest count 4 -59 4 34 -57 1023 create:fluid_pipe
+> cdevtest count 39 -59 4 69 -57 1023 create:fluid_pipe
+> cdevtest count 74 -59 4 104 -57 1023 create:fluid_pipe
+> cdevtest count 109 -59 4 139 -57 1023 create:fluid_pipe
+> cdevtest count 144 -59 4 174 -57 1023 create:fluid_pipe
+> cdevtest count 179 -59 4 209 -57 1023 create:fluid_pipe
+> cdevtest count 214 -59 4 244 -57 1023 create:fluid_pipe
+> cdevtest count 4 -59 4 34 -57 1023 create:encased_fluid_pipe
+> cdevtest count 39 -59 4 69 -57 1023 create:encased_fluid_pipe
+> cdevtest count 74 -59 4 104 -57 1023 create:encased_fluid_pipe
+> cdevtest count 109 -59 4 139 -57 1023 create:encased_fluid_pipe
+> cdevtest count 144 -59 4 174 -57 1023 create:encased_fluid_pipe
+> cdevtest count 179 -59 4 209 -57 1023 create:encased_fluid_pipe
+> cdevtest count 214 -59 4 244 -57 1023 create:encased_fluid_pipe
+> cdevtest count 4 -59 4 34 -57 1023 create:glass_fluid_pipe
+> cdevtest count 39 -59 4 69 -57 1023 create:glass_fluid_pipe
+> cdevtest count 74 -59 4 104 -57 1023 create:glass_fluid_pipe
+> cdevtest count 109 -59 4 139 -57 1023 create:glass_fluid_pipe
+> cdevtest count 144 -59 4 174 -57 1023 create:glass_fluid_pipe
+> cdevtest count 179 -59 4 209 -57 1023 create:glass_fluid_pipe
+> cdevtest count 214 -59 4 244 -57 1023 create:glass_fluid_pipe
+> cdevtest count 4 -59 4 34 -57 1023 create:mechanical_pump
+> cdevtest count 39 -59 4 69 -57 1023 create:mechanical_pump
+> cdevtest count 74 -59 4 104 -57 1023 create:mechanical_pump
+> cdevtest count 109 -59 4 139 -57 1023 create:mechanical_pump
+> cdevtest count 144 -59 4 174 -57 1023 create:mechanical_pump
+> cdevtest count 179 -59 4 209 -57 1023 create:mechanical_pump
+> cdevtest count 214 -59 4 244 -57 1023 create:mechanical_pump
+> cdevtest count 4 -59 4 34 -57 1023 create:smart_fluid_pipe
+> cdevtest count 39 -59 4 69 -57 1023 create:smart_fluid_pipe
+> cdevtest count 74 -59 4 104 -57 1023 create:smart_fluid_pipe
+> cdevtest count 109 -59 4 139 -57 1023 create:smart_fluid_pipe
+> cdevtest count 144 -59 4 174 -57 1023 create:smart_fluid_pipe
+> cdevtest count 179 -59 4 209 -57 1023 create:smart_fluid_pipe
+> cdevtest count 214 -59 4 244 -57 1023 create:smart_fluid_pipe
+> cdevtest count 4 -59 4 34 -57 1023 create:fluid_valve
+> cdevtest count 39 -59 4 69 -57 1023 create:fluid_valve
+> cdevtest count 74 -59 4 104 -57 1023 create:fluid_valve
+> cdevtest count 109 -59 4 139 -57 1023 create:fluid_valve
+> cdevtest count 144 -59 4 174 -57 1023 create:fluid_valve
+> cdevtest count 179 -59 4 209 -57 1023 create:fluid_valve
+> cdevtest count 214 -59 4 244 -57 1023 create:fluid_valve
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_valve_handle
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_valve_handle
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_valve_handle
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_valve_handle
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_valve_handle
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_valve_handle
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_valve_handle
+> cdevtest count 4 -59 4 34 -57 1023 create:fluid_tank
+> cdevtest count 39 -59 4 69 -57 1023 create:fluid_tank
+> cdevtest count 74 -59 4 104 -57 1023 create:fluid_tank
+> cdevtest count 109 -59 4 139 -57 1023 create:fluid_tank
+> cdevtest count 144 -59 4 174 -57 1023 create:fluid_tank
+> cdevtest count 179 -59 4 209 -57 1023 create:fluid_tank
+> cdevtest count 214 -59 4 244 -57 1023 create:fluid_tank
+> cdevtest count 4 -59 4 34 -57 1023 create:hose_pulley
+> cdevtest count 39 -59 4 69 -57 1023 create:hose_pulley
+> cdevtest count 74 -59 4 104 -57 1023 create:hose_pulley
+> cdevtest count 109 -59 4 139 -57 1023 create:hose_pulley
+> cdevtest count 144 -59 4 174 -57 1023 create:hose_pulley
+> cdevtest count 179 -59 4 209 -57 1023 create:hose_pulley
+> cdevtest count 214 -59 4 244 -57 1023 create:hose_pulley
+> cdevtest count 4 -59 4 34 -57 1023 create:item_drain
+> cdevtest count 39 -59 4 69 -57 1023 create:item_drain
+> cdevtest count 74 -59 4 104 -57 1023 create:item_drain
+> cdevtest count 109 -59 4 139 -57 1023 create:item_drain
+> cdevtest count 144 -59 4 174 -57 1023 create:item_drain
+> cdevtest count 179 -59 4 209 -57 1023 create:item_drain
+> cdevtest count 214 -59 4 244 -57 1023 create:item_drain
+> cdevtest count 4 -59 4 34 -57 1023 create:spout
+> cdevtest count 39 -59 4 69 -57 1023 create:spout
+> cdevtest count 74 -59 4 104 -57 1023 create:spout
+> cdevtest count 109 -59 4 139 -57 1023 create:spout
+> cdevtest count 144 -59 4 174 -57 1023 create:spout
+> cdevtest count 179 -59 4 209 -57 1023 create:spout
+> cdevtest count 214 -59 4 244 -57 1023 create:spout
+> cdevtest count 4 -59 4 34 -57 1023 create:portable_fluid_interface
+> cdevtest count 39 -59 4 69 -57 1023 create:portable_fluid_interface
+> cdevtest count 74 -59 4 104 -57 1023 create:portable_fluid_interface
+> cdevtest count 109 -59 4 139 -57 1023 create:portable_fluid_interface
+> cdevtest count 144 -59 4 174 -57 1023 create:portable_fluid_interface
+> cdevtest count 179 -59 4 209 -57 1023 create:portable_fluid_interface
+> cdevtest count 214 -59 4 244 -57 1023 create:portable_fluid_interface
+> cdevtest count 4 -59 4 34 -57 1023 create:steam_engine
+> cdevtest count 39 -59 4 69 -57 1023 create:steam_engine
+> cdevtest count 74 -59 4 104 -57 1023 create:steam_engine
+> cdevtest count 109 -59 4 139 -57 1023 create:steam_engine
+> cdevtest count 144 -59 4 174 -57 1023 create:steam_engine
+> cdevtest count 179 -59 4 209 -57 1023 create:steam_engine
+> cdevtest count 214 -59 4 244 -57 1023 create:steam_engine
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_ladder
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_ladder
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_ladder
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_ladder
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_ladder
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_ladder
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_ladder
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_bars
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_bars
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_bars
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_bars
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_bars
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_bars
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_bars
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_scaffolding
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_scaffolding
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_scaffolding
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_scaffolding
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_scaffolding
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_scaffolding
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_scaffolding
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_door
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_door
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_door
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_door
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_door
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_door
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_door
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_bars
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_bars
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_bars
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_bars
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_bars
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_bars
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_bars
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_catwalk
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_catwalk
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_catwalk
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_catwalk
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_catwalk
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_catwalk
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_catwalk
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_hull
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_hull
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_hull
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_hull
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_hull
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_hull
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_hull
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_support
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_support
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_support
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_support
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_support
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_support
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_support
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:locked_copper_door
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:locked_copper_door
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:locked_copper_door
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:locked_copper_door
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:locked_copper_door
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:locked_copper_door
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:locked_copper_door
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_boiler
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_boiler
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_boiler
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_boiler
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_boiler
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_boiler
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_boiler
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_bolt
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_bolt
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_bolt
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_bolt
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_bolt
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_bolt
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_bolt
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_catwalk
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_catwalk
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_catwalk
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_catwalk
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_catwalk
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_catwalk
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_catwalk
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_floodlight
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_floodlight
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_floodlight
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_floodlight
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_floodlight
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_floodlight
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_floodlight
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_large_chain
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_large_chain
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_large_chain
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_large_chain
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_large_chain
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_large_chain
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_large_chain
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_light
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_light
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_light
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_light
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_light
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_light
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_light
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:cut_iron
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_cut_iron
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_cut_iron
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_cut_iron
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_cut_iron
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_cut_iron
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_cut_iron
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:plate_iron
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_plate_iron
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_plate_iron
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_plate_iron
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_plate_iron
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_plate_iron
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_plate_iron
+> cdevtest count 4 -59 4 34 -57 1023 minecraft:iron_bars
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_iron_bars
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_iron_bars
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_iron_bars
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_iron_bars
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_iron_bars
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_iron_bars
+> cdevtest count 4 -59 4 34 -57 1023 minecraft:iron_door
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_iron_door
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_iron_door
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_iron_door
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_iron_door
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_iron_door
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_iron_door
+> cdevtest count 4 -59 4 34 -57 1023 minecraft:iron_trapdoor
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_iron_trapdoor
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_iron_trapdoor
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_iron_trapdoor
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_iron_trapdoor
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_iron_trapdoor
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_iron_trapdoor
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:cut_iron_slab
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_cut_iron_slab
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_cut_iron_slab
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_cut_iron_slab
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_cut_iron_slab
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_cut_iron_slab
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_cut_iron_slab
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:cut_iron_stairs
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_cut_iron_stairs
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_cut_iron_stairs
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_cut_iron_stairs
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_cut_iron_stairs
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_cut_iron_stairs
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_cut_iron_stairs
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:cut_iron_vertical_slab
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_cut_iron_vertical_slab
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_cut_iron_vertical_slab
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_cut_iron_vertical_slab
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_cut_iron_vertical_slab
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_cut_iron_vertical_slab
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_cut_iron_vertical_slab
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:plate_iron_slab
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_plate_iron_slab
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_plate_iron_slab
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_plate_iron_slab
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_plate_iron_slab
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_plate_iron_slab
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_plate_iron_slab
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:plate_iron_stairs
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_plate_iron_stairs
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_plate_iron_stairs
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_plate_iron_stairs
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_plate_iron_stairs
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_plate_iron_stairs
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_plate_iron_stairs
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:plate_iron_vertical_slab
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_plate_iron_vertical_slab
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_plate_iron_vertical_slab
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_plate_iron_vertical_slab
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_plate_iron_vertical_slab
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_plate_iron_vertical_slab
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_plate_iron_vertical_slab
+pace 0.5
+sleep 2
+shell python3 -I "$INST/tools/scratch_query/oxd20_check.py"
+> forceload remove all
+reject \[oxidizedtest\] could not
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Too many chunks)

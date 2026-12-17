@@ -1,0 +1,526 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1219a (2026-12-17): client rows of plan 3, Creative Oxidation phase O8 (R76 to R91;
+# feature_writeup/briefs/oxidation_2026-12-17.md). Capture-driver client. Needs the jars of that build. Platforms at y 120,
+# x 7800 + 40 * n. The client needs upstream/create-1.21.1-6.0.10.jar (the build downloads it at the first start, 19 MB):
+# wait for that before judging CQ-CSIX-*. CQ-CSIX-11 is an OWN LAUNCH: that file moved away and
+# -Dcreativeengineering.donorjars.nofetch=true; never in the shared list.
+
+@@section 1
+@@title r1219a client looks: copper cauldron, shield stages, wax icon, JEI order, sprays, Create 6 looks from the donor jar
+@@family client/screens/interface
+@@feature creative_oxidation create_6 shields
+@@phase client
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeengineering creativeequipment creativecommon creativecompat creativedevtools
+@@sources feature_writeup/briefs/oxidation_2026-12-17.md feature_writeup/creative_oxidation.md feature_writeup/create_6.md
+@@code development/creativeEngineering/members/creativeoxidation/src development/creativeEngineering/src/main development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield kubejs/startup_scripts/jei/order.js kubejs/client_scripts/jeichanges.js
+
+## CQ-OXD-56 | Copper cauldron: four stages, water height, lava and powder snow, item, look-at tooltip
+@group client
+@client true
+@family client/world/tech
+@commands cauldrons of each stage with their full water level and empty ones beside the copper block of that stage; one with lava, one with powder snow; the four items; tooltip and look-at reads
+@pass the approved looks of R82 and R89; water blue and at the right height; no purple or black faces; names carry the stage
+@fails palette_swap output or oxidizable_textures.txt without the four sprites; water tint (block color not registered); the blockstate multipart misses a stage
+@absent creativeoxidation:copper_cauldron
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> forceload add 7800 0 7823 15
+do {"wait": 20}
+> fill 7800 119 0 7820 128 12 minecraft:air
+> fill 7800 119 0 7820 119 12 minecraft:smooth_stone
+> tp @s 7810 120 2 0 10
+> setblock 7803 120 5 creativeoxidation:copper_cauldron[creativeoxidation_stage=unaffected,content=water,level=3]
+> setblock 7803 120 8 creativeoxidation:copper_cauldron[creativeoxidation_stage=unaffected]
+> setblock 7804 120 8 minecraft:copper_block
+> setblock 7807 120 5 creativeoxidation:copper_cauldron[creativeoxidation_stage=exposed,content=water,level=3]
+> setblock 7807 120 8 creativeoxidation:copper_cauldron[creativeoxidation_stage=exposed]
+> setblock 7808 120 8 minecraft:exposed_copper
+> setblock 7811 120 5 creativeoxidation:copper_cauldron[creativeoxidation_stage=weathered,content=water,level=2]
+> setblock 7811 120 8 creativeoxidation:copper_cauldron[creativeoxidation_stage=weathered]
+> setblock 7812 120 8 minecraft:weathered_copper
+> setblock 7815 120 5 creativeoxidation:copper_cauldron[creativeoxidation_stage=oxidized,content=water,level=1]
+> setblock 7815 120 8 creativeoxidation:copper_cauldron[creativeoxidation_stage=oxidized]
+> setblock 7816 120 8 minecraft:oxidized_copper
+> setblock 7819 120 5 creativeoxidation:copper_cauldron[content=lava,level=3]
+> setblock 7819 120 8 creativeoxidation:copper_cauldron[content=powder_snow,level=3]
+do {"look": {"from": "7810.5 127.0 0.5", "at": "7810.5 120.5 6.5"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot above hide=hud
+do {"look": {"from": "7810.5 121.2 0.2", "at": "7810.5 120.8 6.5"}}
+do {"wait": 10}
+shot front hide=hud
+> item replace entity @s hotbar.0 with creativeoxidation:copper_cauldron
+> item replace entity @s hotbar.1 with creativeoxidation:copper_cauldron{CreativeOxidationStage:"exposed"}
+> item replace entity @s hotbar.2 with creativeoxidation:copper_cauldron{CreativeOxidationStage:"weathered"}
+> item replace entity @s hotbar.3 with creativeoxidation:copper_cauldron{CreativeOxidationStage:"oxidized"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot items
+do {"screen": "close"}
+do {"look": {"from": "7811.5 121.6 2.5", "at": "7811 120 5"}}
+do {"target": true, "expect": "creativeoxidation:copper_cauldron"}
+shot wthit
+do {"tooltip_text": "creativeoxidation:copper_cauldron", "expect": "Copper Cauldron"}
+do {"tooltip_text": "creativeoxidation:copper_cauldron", "expect": "Oxidizes"}
+do {"tooltip_text": "creativeoxidation:copper_cauldron", "nbt": "{CreativeOxidationStage:\"weathered\"}", "expect": "Weathered Copper Cauldron"}
+> fill 7800 119 0 7820 128 12 minecraft:air
+> forceload remove 7800 0 7823 15
+do {"macro": "clean_shot_end"}
+look above, front: four stages west to east beside the copper block of the stage; exposed reads green-brown as rows 2 and 3 of owner_looks_1216.png, no bright orange left; water one level lower at weathered, two at oxidized; inside and underside have the stage too
+look items: the block model as the item, four stages; wthit: name, stage and level lines
+
+## CQ-SH-45 | Copper shield: look, name and tooltip lines at each stage
+@group client
+@client true
+@family client/screens/gear
+@commands four stages in the hotbar, with and without a banner pattern, in item frames, a waxed one in the off hand; tooltip reads
+@pass sprites as approved in R88; names carry the stage; Oxidizes on an unwaxed shield that still ages, the poisoning line on the unwaxed oxidized one only
+@fails TierShieldMaterials stitch of the 6 new sprites (purple shield), the renderer reads the tier only, lang keys
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> forceload add 7840 0 7863 15
+do {"wait": 20}
+> fill 7840 119 0 7860 128 12 minecraft:air
+> fill 7840 119 0 7860 119 12 minecraft:smooth_stone
+> tp @s 7850 120 2 0 10
+> fill 7843 120 7 7857 123 7 minecraft:white_concrete
+> item replace entity @s hotbar.0 with creativeequipment:copper_shield
+> item replace entity @s hotbar.4 with creativeequipment:copper_shield{BlockEntityTag:{Base:11,Patterns:[{Pattern:"cs",Color:0}]}}
+> summon minecraft:item_frame 7845 121 6 {Facing:2b,Invisible:1b,Item:{id:"creativeequipment:copper_shield",Count:1b}}
+> item replace entity @s hotbar.1 with creativeequipment:copper_shield{state:"exposed"}
+> item replace entity @s hotbar.5 with creativeequipment:copper_shield{state:"exposed",BlockEntityTag:{Base:11,Patterns:[{Pattern:"cs",Color:0}]}}
+> summon minecraft:item_frame 7848 121 6 {Facing:2b,Invisible:1b,Item:{id:"creativeequipment:copper_shield",Count:1b,tag:{state:"exposed"}}}
+> item replace entity @s hotbar.2 with creativeequipment:copper_shield{state:"weathered"}
+> item replace entity @s hotbar.6 with creativeequipment:copper_shield{state:"weathered",BlockEntityTag:{Base:11,Patterns:[{Pattern:"cs",Color:0}]}}
+> summon minecraft:item_frame 7851 121 6 {Facing:2b,Invisible:1b,Item:{id:"creativeequipment:copper_shield",Count:1b,tag:{state:"weathered"}}}
+> item replace entity @s hotbar.3 with creativeequipment:copper_shield{state:"oxidized"}
+> item replace entity @s hotbar.7 with creativeequipment:copper_shield{state:"oxidized",BlockEntityTag:{Base:11,Patterns:[{Pattern:"cs",Color:0}]}}
+> summon minecraft:item_frame 7854 121 6 {Facing:2b,Invisible:1b,Item:{id:"creativeequipment:copper_shield",Count:1b,tag:{state:"oxidized"}}}
+> item replace entity @s weapon.offhand with creativeequipment:copper_shield{state:"oxidized",waxed:1b}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot inventory
+do {"screen": "close"}
+do {"look": {"from": "7850.5 121.6 2.0", "at": "7850.5 121.5 6.9"}}
+do {"wait": 20}
+shot frames
+do {"tooltip_text": "creativeequipment:copper_shield", "expect": "Copper Shield"}
+do {"tooltip_text": "creativeequipment:copper_shield", "nbt": "{state:\"exposed\"}", "expect": "Exposed Copper Shield"}
+do {"tooltip_text": "creativeequipment:copper_shield", "nbt": "{state:\"weathered\"}", "expect": "Weathered Copper Shield"}
+do {"tooltip_text": "creativeequipment:copper_shield", "nbt": "{state:\"oxidized\"}", "expect": "Oxidized Copper Shield"}
+do {"tooltip_text": "creativeequipment:copper_shield", "expect": "Oxidizes"}
+do {"tooltip_text": "creativeequipment:copper_shield", "nbt": "{state:\"weathered\",waxed:1b}", "reject": "Oxidizes"}
+do {"tooltip_text": "creativeequipment:copper_shield", "nbt": "{state:\"oxidized\"}", "expect": "while held|while worn|copper poisoning"}
+do {"tooltip_text": "creativeequipment:copper_shield", "nbt": "{state:\"oxidized\",waxed:1b}", "reject": "poisoning"}
+> kill @e[type=minecraft:item_frame,distance=..30]
+> fill 7840 119 0 7860 128 12 minecraft:air
+> forceload remove 7840 0 7863 15
+do {"macro": "clean_shot_end"}
+look inventory, frames: slots 1 to 4 clean, exposed, weathered, oxidized; 5 to 8 the same with a banner pattern; metal only is recolored, wood and handle the same brown on all (renders/owner_looks_1216.png, top row)
+
+## CQ-OXD-57 | Wax icon: a small honeycomb top left on every waxed item of any mod, nothing else
+@group client
+@client true
+@family client/screens/interface
+@commands nine waxed items of seven mods in the hotbar (by id, by Creative Oxidation data, by Everything Copper data), unwaxed twins in the inventory, a chest and a JEI recipe
+@pass R83: icon top left on every waxed item; unwaxed ones and the honeycomb itself have none; pixels sharp (8 x 8 from scale_tex.py --down 2)
+@fails the item decoration handler; a mod whose items are found neither by id nor by data; drawn under the item (z level)
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> forceload add 7880 0 7903 15
+do {"wait": 20}
+> fill 7880 119 0 7900 128 12 minecraft:air
+> fill 7880 119 0 7900 119 12 minecraft:smooth_stone
+> tp @s 7890 120 2 0 10
+> item replace entity @s hotbar.0 with minecraft:waxed_copper_block 12
+> item replace entity @s hotbar.1 with create:waxed_exposed_copper_shingles
+> item replace entity @s hotbar.2 with create:fluid_pipe{CreativeOxidationStage:"weathered",CreativeOxidationWaxed:1b} 3
+> item replace entity @s hotbar.3 with everythingcopper:copper_pickaxe{waxed:1b,Damage:60}
+> item replace entity @s hotbar.4 with everythingcopper:waxed_copper_lantern
+> item replace entity @s hotbar.5 with immersive_weathering:waxed_rusted_iron_bars
+> item replace entity @s hotbar.6 with creativeequipment:copper_shield{waxed:1b}
+> item replace entity @s hotbar.7 with twigs:waxed_copper_pillar
+> item replace entity @s hotbar.8 with metalfences:waxed_copper_fence
+> item replace entity @s inventory.0 with minecraft:copper_block 12
+> item replace entity @s inventory.1 with create:fluid_pipe{CreativeOxidationStage:"weathered",CreativeOxidationWaxed:0b}
+> item replace entity @s inventory.2 with everythingcopper:copper_pickaxe{Damage:60}
+> item replace entity @s inventory.3 with minecraft:honeycomb
+> item replace entity @s inventory.5 with minecraft:exposed_copper
+> item replace entity @s inventory.6 with create:copper_casing
+> item replace entity @s inventory.7 with minecraft:iron_block
+> item replace entity @s inventory.8 with minecraft:shield
+do {"wait": 10}
+shot hotbar
+do {"screen": "inventory"}
+do {"wait": 10}
+shot inventory
+do {"screen": "close"}
+> setblock 7890 120 4 minecraft:chest{Items:[{Slot:0b,id:"minecraft:waxed_cut_copper",Count:64b},{Slot:1b,id:"minecraft:cut_copper",Count:64b}]}
+do {"look": {"from": "7890.5 121.62 1.8", "at": "7890 120 4"}}
+do {"press": "key.use"}
+do {"wait": 10}
+shot chest
+do {"screen": "close"}
+do {"screen": "jei_recipes:minecraft:waxed_copper_block"}
+do {"wait": 10}
+shot jei
+do {"screen": "close"}
+> fill 7880 119 0 7900 128 12 minecraft:air
+> forceload remove 7880 0 7903 15
+do {"macro": "clean_shot_end"}
+look hotbar, inventory, chest, jei: a small honeycomb in the top left corner of all nine hotbar items, in every slot kind; none on the top inventory row; count, damage bar and icon do not overlap badly
+
+## CQ-OXD-58 | JEI: copper stages sit beside their parent block, waxed ones are hidden, washing shown
+@group client
+@client true
+@commands searches for waxed and aged copper; the list for four searches; the recipe of an oxidized Everything Copper door
+@pass no waxed copper result; the four stages in a row in wear order; the door shows Bulk Washing (R78, R84)
+@fails order.js still has the oxidized_copper family at the end; PackIngredientOrder rule for stages; jeichanges.js list of waxed ids
+do {"macro": "clean_shot"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"jei_search": "waxed copper", "expect": "n 0"}
+do {"jei_search": "waxed cut copper", "expect": "n 0"}
+do {"jei_search": "exposed copper casing", "expect": "n 1 "}
+do {"jei_search": "oxidized copper anvil", "expect": "n [1-9]"}
+do {"jei_search": "weathered copper fence", "expect": "n [1-9]"}
+do {"jei_search": "waxed copper lantern", "expect": "n 0"}
+do {"jei_search": "waxed copper fence", "expect": "n 0"}
+do {"jei_search": "copper casing", "expect": "n [1-9]"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot casing
+do {"screen": "close"}
+do {"jei_search": "fluid pipe", "expect": "n [1-9]"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot pipe
+do {"screen": "close"}
+do {"jei_search": "copper grate", "expect": "n [1-9]"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot grate
+do {"screen": "close"}
+do {"jei_search": "copper shingles", "expect": "n [1-9]"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot shingles
+do {"screen": "close"}
+do {"jei_search": "", "expect": "n [1-9]"}
+do {"screen": "jei_recipes:everythingcopper:oxidized_copper_door"}
+do {"wait": 10}
+shot washing
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look casing, pipe, grate, shingles: clean, exposed, weathered, oxidized side by side in that order; no stage far away at the end of the list; washing: the fan page with Weathered -> Oxidized Copper Door
+
+## CQ-OXD-59 | Sprays: pictures, names, recipes and fluids
+@group client
+@client true
+@commands tooltip stage for both; JEI pages of the coating and of the oxidizer mixture
+@pass names in American spelling, one line of help each, recipes as upstream
+@fails lang file, fluid type tint, recipes missing
+@absent creativeoxidation:copper_coating creativeoxidation:oxidizer
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+do {"tooltip": "creativeoxidation:copper_coating"}
+shot coating
+do {"screen": "close"}
+do {"tooltip": "creativeoxidation:oxidizer"}
+shot oxidizer
+do {"screen": "close"}
+do {"tooltip_text": "creativeoxidation:copper_coating", "expect": "Copper Coating Spray"}
+do {"tooltip_text": "creativeoxidation:oxidizer", "expect": "Oxidizer Spray"}
+do {"tooltip_text": "creativeoxidation:oxidizer", "reject": "(?i)oxidiser|creativeoxidation:"}
+do {"screen": "jei_recipes:creativeoxidation:copper_coating"}
+do {"wait": 10}
+shot filling
+do {"screen": "close"}
+do {"screen": "jei_recipes:fluid:creativeoxidation:oxidizer_mixture"}
+do {"wait": 10}
+shot mixing
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look coating, oxidizer: the two upstream bottles; filling: spout, glass bottle and 250 mB; mixing: heated, 3 spider eyes and a copper ingot; both fluids tinted, not plain water
+
+## CQ-CSIX-10 | Create 6 looks from the donor jar: sheets, controls, rope pulley, wood windows, cannon, controller
+@group client
+@client true
+@commands the blocks on a platform, nine items in the inventory, cannon and controller in the hand
+@pass each look as on its sheet; no missing model or texture in the log
+@fails the built-in pack is below Create (Pack.Position.TOP), or a file is missing from the exposed list
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> forceload add 7920 0 7943 15
+do {"wait": 20}
+> fill 7920 119 0 7940 128 12 minecraft:air
+> fill 7920 119 0 7940 119 12 minecraft:smooth_stone
+> tp @s 7930 120 2 0 10
+> fill 7920 120 8 7940 125 8 minecraft:white_concrete
+> setblock 7928 124 5 minecraft:smooth_stone
+> setblock 7922 120 5 create:contraption_controls[facing=north]
+> setblock 7925 120 5 create:controls[facing=north]
+> setblock 7928 123 5 create:rope_pulley
+> setblock 7931 120 5 create:oak_window
+> setblock 7932 120 5 create:spruce_window
+> setblock 7933 120 5 create:jungle_window
+> setblock 7934 120 5 create:dark_oak_window
+> setblock 7936 120 5 create:oak_window_pane
+> setblock 7938 120 5 create:warped_window
+> setblock 7931 121 5 create:oak_window
+> setblock 7932 121 5 create:spruce_window
+> setblock 7933 121 5 create:jungle_window
+> setblock 7934 121 5 create:dark_oak_window
+> item replace entity @s hotbar.0 with create:sturdy_sheet
+> item replace entity @s hotbar.1 with create:unprocessed_obsidian_sheet
+> item replace entity @s hotbar.2 with create:contraption_controls
+> item replace entity @s hotbar.3 with create:controls
+> item replace entity @s hotbar.4 with create:rope_pulley
+> item replace entity @s hotbar.5 with create:potato_cannon
+> item replace entity @s hotbar.6 with create:linked_controller
+> item replace entity @s hotbar.7 with create:oak_window_pane
+> item replace entity @s hotbar.8 with create:dark_oak_window_pane
+do {"wait": 20}
+do {"look": {"from": "7925.5 122.0 1.0", "at": "7925.5 121.2 5.5"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot machines hide=hud
+do {"look": {"from": "7935.5 122.0 1.0", "at": "7935.5 121.0 5.5"}}
+do {"wait": 10}
+shot windows hide=hud
+do {"screen": "inventory"}
+do {"wait": 10}
+shot items
+do {"screen": "close"}
+> item replace entity @s weapon.mainhand with create:potato_cannon
+do {"wait": 10}
+shot cannon
+> item replace entity @s weapon.mainhand with create:linked_controller
+do {"wait": 10}
+shot controller
+shell ! grep -E "(Unable to load model|Missing textures|FileNotFound).*(contraption_controls|block/controls|rope_pulley|potato_cannon|linked_controller|window)" logs/latest.log
+> fill 7920 119 0 7940 128 12 minecraft:air
+> forceload remove 7920 0 7943 15
+do {"macro": "clean_shot_end"}
+look machines, windows, items, cannon, controller: each as the right half of its sheet in feature_writeup/renders/create6_looks/; window panes as flat sprites in the inventory (R91); nothing purple
+
+## CQ-CSIX-11 | Create 6 looks without the donor jar: the game starts, one warning, the current look stays
+@group client_nodonor
+@client true
+@commands own launch without the jar and without downloads; the same scene as CQ-CSIX-10
+@pass the client reaches the world; one warning names the jar; all looks are the ones of today (R90, agent reading)
+@fails the build used DonorJars.verifyOrFail (stops the game) in place of fetchMissing
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> forceload add 7960 0 7983 15
+do {"wait": 20}
+> fill 7960 119 0 7980 128 12 minecraft:air
+> fill 7960 119 0 7980 119 12 minecraft:smooth_stone
+> tp @s 7970 120 2 0 10
+> fill 7960 120 8 7980 125 8 minecraft:white_concrete
+> setblock 7968 124 5 minecraft:smooth_stone
+> setblock 7962 120 5 create:contraption_controls[facing=north]
+> setblock 7965 120 5 create:controls[facing=north]
+> setblock 7968 123 5 create:rope_pulley
+> setblock 7971 120 5 create:oak_window
+> setblock 7972 120 5 create:spruce_window
+> setblock 7973 120 5 create:jungle_window
+> setblock 7974 120 5 create:dark_oak_window
+> setblock 7976 120 5 create:oak_window_pane
+> setblock 7978 120 5 create:warped_window
+> setblock 7971 121 5 create:oak_window
+> setblock 7972 121 5 create:spruce_window
+> setblock 7973 121 5 create:jungle_window
+> setblock 7974 121 5 create:dark_oak_window
+> item replace entity @s hotbar.0 with create:sturdy_sheet
+> item replace entity @s hotbar.1 with create:unprocessed_obsidian_sheet
+> item replace entity @s hotbar.2 with create:contraption_controls
+> item replace entity @s hotbar.3 with create:controls
+> item replace entity @s hotbar.4 with create:rope_pulley
+> item replace entity @s hotbar.5 with create:potato_cannon
+> item replace entity @s hotbar.6 with create:linked_controller
+> item replace entity @s hotbar.7 with create:oak_window_pane
+> item replace entity @s hotbar.8 with create:dark_oak_window_pane
+do {"wait": 20}
+do {"look": {"from": "7965.5 122.0 1.0", "at": "7965.5 121.2 5.5"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot machines hide=hud
+do {"look": {"from": "7975.5 122.0 1.0", "at": "7975.5 121.0 5.5"}}
+do {"wait": 10}
+shot windows hide=hud
+do {"screen": "inventory"}
+do {"wait": 10}
+shot items
+do {"screen": "close"}
+> item replace entity @s weapon.mainhand with create:potato_cannon
+do {"wait": 10}
+shot cannon
+> item replace entity @s weapon.mainhand with create:linked_controller
+do {"wait": 10}
+shot controller
+shell grep -i "create-1.21.1-6.0.10.jar" logs/latest.log | head -3; grep -qiE "WARN.*create-1.21.1-6.0.10|WARN.*Create 6" logs/latest.log
+> fill 7960 119 0 7980 128 12 minecraft:air
+> forceload remove 7960 0 7983 15
+do {"macro": "clean_shot_end"}
+look the same five shots: the 0.5.1 looks (left halves of the sheets), nothing purple; industrial window and item hatch not covered here
+
+## CQ-CSIX-14 | Industrial iron window and pane, item hatch: looks, connected textures, names
+@group client
+@client true
+@commands 3 x 3 walls of window, pane and ornate iron window; a hatch on a barrel; the three items
+@pass joined frames, see-through glass, Create 6 sprites, right names
+@fails the sprite shift not registered for our ids (single frames), render layer (black glass), lang
+@absent creativeengineering:item_hatch creativeengineering:industrial_iron_window creativeengineering:industrial_iron_window_pane
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> forceload add 8000 0 8023 15
+do {"wait": 20}
+> fill 8000 119 0 8020 128 12 minecraft:air
+> fill 8000 119 0 8020 119 12 minecraft:smooth_stone
+> tp @s 8010 120 2 0 10
+> fill 8002 120 6 8004 122 6 creativeengineering:industrial_iron_window
+> fill 8006 120 6 8008 122 6 creativeengineering:industrial_iron_window_pane
+> fill 8010 120 6 8012 122 6 create:ornate_iron_window
+> setblock 8016 120 6 minecraft:barrel[facing=up]
+> setblock 8016 120 5 creativeengineering:item_hatch[facing=south]
+> item replace entity @s hotbar.0 with creativeengineering:industrial_iron_window
+> item replace entity @s hotbar.1 with creativeengineering:industrial_iron_window_pane
+> item replace entity @s hotbar.2 with creativeengineering:item_hatch
+do {"wait": 20}
+do {"look": {"from": "8007.5 122.0 1.0", "at": "8007.5 121.4 6.5"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot windows hide=hud
+do {"look": {"from": "8016.5 121.4 2.5", "at": "8016.5 120.5 5.5"}}
+do {"wait": 10}
+shot hatch hide=hud
+do {"screen": "inventory"}
+do {"wait": 10}
+shot items
+do {"screen": "close"}
+do {"tooltip_text": "creativeengineering:industrial_iron_window", "expect": "Industrial Iron Window"}
+do {"tooltip_text": "creativeengineering:industrial_iron_window_pane", "expect": "Industrial Iron Window Pane"}
+do {"tooltip_text": "creativeengineering:item_hatch", "expect": "Item Hatch"}
+> fill 8000 119 0 8020 128 12 minecraft:air
+> forceload remove 8000 0 8023 15
+do {"macro": "clean_shot_end"}
+look windows: a 3 x 3 window and pane joined top to bottom like the ornate iron one beside them, with the Create 6 sprites of renders/create6_iron_windows.png; hatch: flat on the barrel, door closed; items: pane flat, window and hatch as blocks
+
+## CQ-CSIX-03 | Wrench menu: ring of facings for a shaft and a hopper, none for stone
+@group client
+@client true
+@commands wrench in hand, the menu key on a shaft, a hopper and a stone block
+@pass the ring opens for the first two with the names of the property; nothing on stone. Picking with the mouse is a user check
+@fails the key mapping name (the row presses key.creativeengineering.rotate_menu); the press goes to an unbound key
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> forceload add 8040 0 8063 15
+do {"wait": 20}
+> fill 8040 119 0 8060 128 12 minecraft:air
+> fill 8040 119 0 8060 119 12 minecraft:smooth_stone
+> tp @s 8050 120 2 0 10
+> setblock 8050 120 5 create:shaft[axis=y]
+> item replace entity @s weapon.mainhand with create:wrench
+do {"look": {"from": "8050.5 121.62 2.5", "at": "8050 120 5"}}
+do {"wait": 10}
+do {"press": "key.creativeengineering.rotate_menu"}
+do {"wait": 10}
+shot shaft
+do {"screen": "close"}
+> setblock 8050 120 5 minecraft:hopper[facing=down]
+do {"wait": 10}
+do {"press": "key.creativeengineering.rotate_menu"}
+do {"wait": 10}
+shot hopper
+do {"screen": "close"}
+> setblock 8050 120 5 minecraft:stone
+do {"wait": 10}
+do {"press": "key.creativeengineering.rotate_menu"}
+do {"wait": 10}
+shot stone
+do {"screen": "close"}
+> fill 8040 119 0 8060 128 12 minecraft:air
+> forceload remove 8040 0 8063 15
+do {"macro": "clean_shot_end"}
+look shaft, hopper: a ring of previews, 3 axes and 5 facings; stone: no menu opened
+
+## CQ-CSIX-12 | Cardboard stealth: the sneaking wearer looks like a box
+@group client
+@client true
+@commands full Dustrial Decor cardboard armor in third person, standing, then crouched under a half slab (a lasting crouch without a held key)
+@pass a cardboard box (D31: the pack box model, no new art) while sneaking, the player otherwise
+@fails RenderPlayerEvent.Pre not canceled; armor layers still drawn over the box
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> forceload add 8080 0 8103 15
+do {"wait": 20}
+> fill 8080 119 0 8100 128 12 minecraft:air
+> fill 8080 119 0 8100 119 12 minecraft:smooth_stone
+> tp @s 8090 120 2 0 10
+> item replace entity @s armor.head with dustrial_decor:cardboard_helmet
+> item replace entity @s armor.chest with dustrial_decor:cardboard_chestplate
+> item replace entity @s armor.legs with dustrial_decor:cardboard_leggings
+> item replace entity @s armor.feet with dustrial_decor:cardboard_boots
+> tp @s 8090.5 120 5.5 0 20
+do {"fly": false}
+do {"wait": 10}
+do {"press": "v", "shift": true}
+do {"wait": 10}
+shot standing
+> setblock 8090 121 5 minecraft:smooth_stone_slab[type=top]
+do {"wait": 20}
+shot box
+do {"press": "v", "shift": true}
+do {"press": "v", "shift": true}
+> fill 8080 119 0 8100 128 12 minecraft:air
+> forceload remove 8080 0 8103 15
+do {"macro": "clean_shot_end"}
+look standing: the armor as today; box: a cardboard box in place of the player, about 0.8 blocks high
