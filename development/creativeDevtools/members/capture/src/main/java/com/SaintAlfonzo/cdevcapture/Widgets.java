@@ -302,6 +302,10 @@ final class Widgets {
 			} catch (IllegalArgumentException e) {
 				key = InputConstants.UNKNOWN;
 			}
+			if (mapping != null && key == InputConstants.UNKNOWN && mc.screen == null) {
+				pressUnbound(mapping);
+				return;
+			}
 			if (key == InputConstants.UNKNOWN) throw new Steps.StepFailed("press: unknown key " + name);
 			int mods = shift ? 1 : 0; // GLFW_MOD_SHIFT
 			boolean s0 = VirtualInput.shift;
@@ -320,6 +324,17 @@ final class Widgets {
 			} finally {
 				VirtualInput.shift = s0;
 			}
+		}
+
+		/** A mapping without a key (a mod's unbound default) gets F25 for this one press. */
+		private void pressUnbound(KeyMapping mapping) {
+			InputConstants.Key spare = InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_F25);
+			mapping.setKey(spare);
+			KeyMapping.resetMapping();
+			KeyMapping.click(spare);
+			mapping.setKey(InputConstants.UNKNOWN);
+			KeyMapping.resetMapping();
+			note = "mapping click " + mapping.getName() + " (unbound)";
 		}
 	}
 }

@@ -5,6 +5,8 @@ below are written after Create 6's code (https://github.com/Creators-of-Create/C
 assets, which are All Rights Reserved, are in this jar.
 
 Item copying (create6/ItemCopyingRecipe): Create 6.0.10, foundation/recipe/ItemCopyingRecipe.
+Wrench menu (create6/WrenchMenu*, Create6Net): Create 6.0.10, content/contraptions/wrench/RadialWrenchMenu, RadialWrenchHandler and
+RadialWrenchMenuSubmitPacket.
 
 
 -------------------------------------------------------------------------------------------------------
