@@ -24,6 +24,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -32,8 +33,9 @@ import java.util.Set;
 /**
  * What a failed Nether portal looks like (row tnt-and-portal #43, plan_scratchpad_1214.md R52; the rule itself is
  * {@link PortalFailureHandler}): souls cry out and purple dust fills the shape the portal would have had; the flint and
- * steel that lit it loses a quarter of its durability. {@link #DELAY} ticks later a burst without damage comes from the
- * lighting point: the frame becomes crying obsidian and the dust turns white, flies apart and is gone within a second.
+ * steel that lit it loses a quarter of its durability, and a player's first failure gives {@link EnchantingAptitude}.
+ * {@link #DELAY} ticks later a burst without damage comes from the lighting point: the frame becomes crying obsidian and
+ * the dust turns white, flies apart and is gone within a second.
  */
 @Mod.EventBusSubscriber(modid = CreativeMagic.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class PortalFailureEffects {
@@ -77,7 +79,11 @@ public final class PortalFailureEffects {
 	static void start(ServerLevel level, BlockPos fire, Set<BlockPos> interior, Set<BlockPos> frame) {
 		ACTIVE.add(new Failure(level, fire.immutable(), interior, frame));
 		level.playSound(null, fire, SoundEvents.SOUL_ESCAPE, SoundSource.BLOCKS, 2.5F, 0.8F);
-		wearLighter(level, fire);
+		Lighter by = takeLighter(level, fire);
+		if (by != null) {
+			wear(by);
+			EnchantingAptitude.onFailedPortal(by.player());
+		}
 	}
 
 	@SubscribeEvent
@@ -153,11 +159,17 @@ public final class PortalFailureEffects {
 		lighter = new Lighter(player, event.getHand(), event.getPos().immutable(), player.level.getGameTime());
 	}
 
-	/** A quarter of its durability in all; the item itself already takes one. */
-	private static void wearLighter(ServerLevel level, BlockPos fire) {
+	/** Who lit this fire by hand; null for dispensers, lava and other fire. */
+	@Nullable
+	private static Lighter takeLighter(ServerLevel level, BlockPos fire) {
 		Lighter l = lighter;
 		lighter = null;
-		if (l == null || l.player().level != level || level.getGameTime() - l.time() > 2 || l.at().distManhattan(fire) > 1) return;
+		if (l == null || l.player().level != level || level.getGameTime() - l.time() > 2 || l.at().distManhattan(fire) > 1) return null;
+		return l;
+	}
+
+	/** A quarter of its durability in all; the item itself already takes one. */
+	private static void wear(Lighter l) {
 		ItemStack stack = l.player().getItemInHand(l.hand());
 		if (!(stack.getItem() instanceof FlintAndSteelItem)) return;
 		stack.hurtAndBreak(Math.max(0, stack.getMaxDamage() / 4 - 1), l.player(), p -> p.broadcastBreakEvent(l.hand()));

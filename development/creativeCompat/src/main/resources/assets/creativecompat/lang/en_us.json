@@ -101,6 +101,7 @@
   "creativecompat.attribute.desc.forge.reach_distance": "How far away you can place, break and use blocks.",
   "creativecompat.attribute.desc.forge.attack_range": "How far away you can hit in melee.",
   "creativecompat.attribute.desc.minecraft.generic.luck": "Better loot from fishing and from chests that count luck.",
+  "creativecompat.attribute.desc.creativemagic.enchanting_aptitude": "Better enchantments at the enchanting table. The level costs shown there stay the same.",
   "creativecompat.wthit.icicle": "Icicle",
   "creativecompat.wthit.icicle.thin": "Thin Icicle",
   "creativecompat.wthit.icicle.thick": "Thick Icicle",

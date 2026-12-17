@@ -18,7 +18,9 @@
     "XpPumpUpgradeWrapperMixin",
     "XPFluidManagerMixin",
     "IPFireGateMixin",
-    "IWLightningPortalFrameMixin"
+    "IWLightningPortalFrameMixin",
+    "EnchantmentMenuAptitudeMixin",
+    "EnchantmentHelperAptitudeMixin"
   ],
   "client": [],
   "server": []
