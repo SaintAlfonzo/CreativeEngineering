@@ -6,11 +6,16 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.runtime.IJeiRuntime;
+import mezz.jei.gui.recipes.IRecipeGuiLogic;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
+import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -73,6 +78,25 @@ public class CaptureJeiPlugin implements IModPlugin {
 		Optional<RecipeType<?>> type = r.getRecipeManager().getRecipeType(new ResourceLocation(uid));
 		if (type.isEmpty()) throw new IllegalArgumentException("no JEI category " + uid);
 		r.getRecipesGui().showTypes(List.of(type.get()));
+	}
+
+	/** Selects a category tab of the open recipe screen (null keeps the current one) and a page of it; returns what is open. */
+	public static String tab(Screen screen, String uid, int page) throws ReflectiveOperationException {
+		Field f = screen.getClass().getDeclaredField("logic");
+		f.setAccessible(true);
+		IRecipeGuiLogic logic = (IRecipeGuiLogic) f.get(screen);
+		List<String> tabs = new ArrayList<>();
+		IRecipeCategory<?> want = null;
+		for (IRecipeCategory<?> c : logic.getRecipeCategories()) {
+			String id = c.getRecipeType().getUid().toString();
+			tabs.add(id);
+			if (id.equals(uid)) want = c;
+		}
+		if (uid != null && want == null) throw new IllegalArgumentException("no tab " + uid + ", tabs: " + String.join(",", tabs));
+		if (want != null) logic.setRecipeCategory(want);
+		if (want != null || page > 1) logic.goToFirstPage();
+		for (int i = 1; i < page; i++) logic.nextPage();
+		return logic.getSelectedRecipeCategory().getRecipeType().getUid() + " page " + logic.getPageString() + " tabs " + String.join(",", tabs);
 	}
 
 	/** Sets JEI's search text and returns the items it now lists. */

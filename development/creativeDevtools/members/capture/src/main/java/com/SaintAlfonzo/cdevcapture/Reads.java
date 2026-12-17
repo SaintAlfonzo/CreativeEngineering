@@ -40,6 +40,8 @@ import java.util.regex.Pattern;
  * {"effects": true}                                    READ effects &lt;id&gt; amp a dur d | none
  * {"target": true}                                     READ target block &lt;id&gt; at x y z | entity &lt;type&gt; | miss
  * {"jei_search": "&lt;text&gt;"}                           READ jei_search "&lt;text&gt;" n &lt;count&gt; first &lt;id&gt;,... (text stays set)
+ * {"jei_tab": "&lt;category uid&gt;" | true, "page": N}      READ jei_tab &lt;uid&gt; page &lt;n/m&gt; tabs &lt;uid&gt;,... (the open recipe screen's tabs;
+ *                                                      a uid selects that tab, fails when it is not there; page from 1)
  * {"widgets": true}                                    READ widgets &lt;i&gt; &lt;class&gt; "&lt;message&gt;" x y w h [value "..."]
  * </pre>
  */
@@ -49,7 +51,7 @@ final class Reads {
 
 	static Steps.Step parse(JsonObject o) {
 		for (String k : new String[]{"assert_screen", "screen_info", "slot_item", "tooltip_text", "player_pos",
-				"player_motion", "held", "effects", "target", "widgets", "jei_search"}) {
+				"player_motion", "held", "effects", "target", "widgets", "jei_search", "jei_tab"}) {
 			if (o.has(k)) return new Read(k, o);
 		}
 		return null;
@@ -156,6 +158,12 @@ final class Reads {
 					List<String> ids = new ArrayList<>();
 					for (ItemStack st : found.subList(0, Math.min(10, found.size()))) ids.add(id(st));
 					lines.add(quote(text) + " n " + found.size() + " first " + String.join(",", ids));
+				}
+				case "jei_tab" -> {
+					if (!Steps.screenIs(mc.screen, "mezz.jei.gui.recipes.RecipesGui")) throw new Steps.StepFailed("jei_tab: no JEI recipe screen open");
+					var ref = o.get("jei_tab").getAsJsonPrimitive();
+					lines.add(com.SaintAlfonzo.cdevcapture.compat.CaptureJeiPlugin.tab(mc.screen, ref.isString() ? ref.getAsString() : null,
+							o.has("page") ? o.get("page").getAsInt() : 1));
 				}
 				case "widgets" -> {
 					List<Widgets.Entry> ws = Widgets.list(mc.screen);

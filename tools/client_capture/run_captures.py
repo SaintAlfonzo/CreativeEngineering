@@ -70,7 +70,7 @@ STEP_KEYS = {
 	"cmd", "look", "wait", "slot", "use", "eat", "attack", "screen", "tooltip", "hover", "key", "reload", "macro",
 	# TX-03 readback
 	"assert_screen", "screen_info", "slot_item", "tooltip_text", "player_pos", "player_motion", "held", "effects",
-	"target", "widgets", "jei_search",
+	"target", "widgets", "jei_search", "jei_tab",
 	# TX-04 movement
 	"walk", "sneak", "jump", "fly",
 	# TX-05 widgets

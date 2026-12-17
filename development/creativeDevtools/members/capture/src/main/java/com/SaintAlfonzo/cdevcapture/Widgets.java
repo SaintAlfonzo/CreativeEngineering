@@ -159,6 +159,8 @@ final class Widgets {
 		double x, y;
 		int button;
 		boolean shift0;
+		/** Frame the mouse got to its place, tick of the click; -1 before. */
+		int parked = -1, clicked = -1;
 
 		Act(String kind, JsonObject o) {
 			super(kind);
@@ -176,20 +178,25 @@ final class Widgets {
 			Minecraft mc = d.mc;
 			switch (kind) {
 				case "click_slot", "click_widget", "click" -> {
-					if (ticks == 0) {
+					// The mouse is there for two rendered frames before the click: some screens (MCA's comb page) act on
+					// what their last frame found under the cursor, not on the click's own position
+					if (clicked < 0) {
 						Screen s = screen(mc);
 						target(mc, s);
+						parkMouse(mc, x, y);
+						if (parked < 0) parked = d.frames;
+						if (d.frames < parked + 2) return false;
 						shift0 = VirtualInput.shift;
 						VirtualInput.shift = shift0 || Steps.bool(o, "shift");
-						parkMouse(mc, x, y);
 						note = kind + " at " + (int) x + "," + (int) y + " -> " + s.mouseClicked(x, y, button);
+						clicked = ticks;
 						return false;
 					}
-					if (ticks == 1) {
+					if (ticks == clicked + 1) {
 						if (mc.screen != null) mc.screen.mouseReleased(x, y, button);
 						VirtualInput.shift = shift0;
 					}
-					return ticks >= 3;
+					return ticks >= clicked + 3;
 				}
 				case "type_into" -> {
 					if (ticks == 0) {

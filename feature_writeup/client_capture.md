@@ -159,6 +159,7 @@ lines to the test's `reads`. Optional `"expect"` / `"reject"` (Java regex, `find
 | `{"target": true}` | `target block <id> at x y z`, `target entity <type>`, `target miss` |
 | `{"widgets": true}` | `widgets <i> <class> "<message>" x y w h [value "<text>"] [inactive]` (the index TX-05 uses) |
 | `{"jei_search": "<text>"}` | `jei_search "<text>" n <count> first <id>,...` (the text stays in JEI's search box) |
+| `{"jei_tab": "<category uid>" \| true, "page": N}` | `jei_tab <uid> page <n/m> tabs <uid>,...` of the open JEI recipe screen; a uid selects that category tab first (fails when it has none), `page` turns to page N |
 
 **Movement (TX-04, `Moves.java`).** Keys are held through the game's key mappings (normal input path), counted in
 client ticks. Pressed at the end of the tick the step starts in, so logged tick 1 is the first tick of input. Every
@@ -176,7 +177,8 @@ Toggle-mode sprint / sneak mappings are pressed on the edges only. A walk step's
 
 **Widget actions (TX-05, `Widgets.java`).** Resolved from the open screen's widget list (`children()`, nested
 containers flattened), never from window pixels; clicks go through the screen's own `mouseClicked` /
-`mouseReleased` at the center, and the virtual mouse is parked there.
+`mouseReleased` at the center, and the virtual mouse is parked there two rendered frames before a click (some screens act
+on what their last frame found under the cursor: Minecraft Comes Alive's comb page picked a hairstyle instead).
 
 | Step | Does |
 |---|---|
