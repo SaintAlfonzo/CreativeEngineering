@@ -282,10 +282,12 @@ sleep 2
 > fill 91211 -60 28001 91213 -58 28003 biomancy:acid_fluid_block
 > summon minecraft:cow 91202.5 -60 28002.5 {Tags:["vhcow"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.max_health",Base:1000.0}],Health:1000.0f}
 > summon flesh_that_hates:scp_6101 91212.5 -60 28002.5 {Tags:["vhflesh"],PersistenceRequired:1b}
-sleep 6
-> cdevtest entities 91202 -60 28002 3 type=minecraft:cow nbt
+sleep 1
+> cdevtest entities 91202 -60 28002 8 type=minecraft:cow
+sleep 5
+> cdevtest entities 91202 -60 28002 8 type=minecraft:cow nbt
 > cdevtest entities 91212 -60 28002 3 type=flesh_that_hates:scp_6101 nbt
-count verb=entities type=minecraft:cow .*health=1000\b == 0
+count verb=entities type=minecraft:cow .*health=1000 max=1000 nbt= == 0
 expect verb=entities type=minecraft:cow .*(corrosive|ActiveEffects)
 expect verb=entities type=flesh_that_hates:scp_6101
 reject verb=entities type=flesh_that_hates:scp_6101 .*corrosive
@@ -537,12 +539,11 @@ sleep 8
 expect verb=player name=afktwo .*health=20(\.0)?\b
 > afktest answer afktwo right
 sleep 15
-> cdevtest player afktwo
-expect verb=player name=afktwo .*health=(1?\d(\.\d+)?)\b(?!\d)
+expect \[damage-tags\] seen msgId='mob' .*attacker=minecraft:zombie .*victim=minecraft:player
 > kill @e[tag=afkz]
 > pbot remove afktwo
 > forceload remove 92584 27984 92631 28031
-look the second health is below 20
+look the second health may be 20 again: the bot heals 3 points within seconds, so the hit is read from the damage line
 reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-AFK-03 | Chunks around a player in the test unload and come back
@@ -552,17 +553,17 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item
 @fails ChunkMap.skipPlayer and the Immersive Portals chunk loader list
 > pbot spawn afkthree 92800 -60 28000 minecraft:overworld survival
 sleep 10
-> cdevtest chunk 5805 1750
+> cdevtest chunk 92880 28000
 count verb=chunk chunk=5805,1750 loaded=true == 1
 > afktest start afkthree
 sleep 40
-> cdevtest chunk 5805 1750
-> cdevtest chunk 5800 1750
+> cdevtest chunk 92880 28000
+> cdevtest chunk 92800 28000
 expect verb=chunk chunk=5805,1750 loaded=false
 expect verb=chunk chunk=5800,1750 loaded=true
 > afktest answer afkthree right
 sleep 20
-> cdevtest chunk 5805 1750
+> cdevtest chunk 92880 28000
 count verb=chunk chunk=5805,1750 loaded=true == 2
 > pbot remove afkthree
 reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
@@ -630,13 +631,13 @@ sleep 6
 count \[zmisc\] mca mcvstr mcvone \S+ menu=none == 3
 > zmisc mca mcvcre mcvone inventory
 expect \[zmisc\] mca mcvcre mcvone inventory menu=open
-> zmisc close mcvcre
-> tp mcvcre 93242 -60 28002
-sleep 2
-> zmisc mca mcvcre mcvone inventory
-expect \[zmisc\] mca mcvcre mcvone inventory menu=none
+> pbot spawn mcvfar 93242 -60 28002 minecraft:overworld creative
+sleep 3
+> zmisc mca mcvfar mcvone inventory
+expect \[zmisc\] mca mcvfar mcvone inventory menu=none
 > pbot remove mcvstr
 > pbot remove mcvcre
+> pbot remove mcvfar
 > kill @e[tag=mcvone]
 > forceload remove 93184 27984 93263 28031
 reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
@@ -648,11 +649,12 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item
 @fails armor moved not copied, old clothing converted, drops of VillagerEntityMCA.die
 > forceload add 93384 27984 93431 28031
 sleep 2
-> summon mca:male_villager 93400 -60 28000 {PersistenceRequired:1b,Tags:["mcvtwo"],Inventory:[{Slot:0b,id:"minecraft:iron_chestplate",Count:1b}],ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{}],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> summon mca:male_villager 93400 -60 28000 {PersistenceRequired:1b,Tags:["mcvtwo"],NoAI:1b,Inventory:[{Slot:0b,id:"minecraft:iron_chestplate",Count:1b}],ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{}],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
 > pbot spawn mcvown 93402 -60 28000 minecraft:overworld creative
 sleep 6
 > zmisc mca mcvown mcvtwo armor
 sleep 8
+> cdevtest entities 93400 -60 28000 3 type=mca:male_villager nbt
 > pbot remove mcvown
 > kill @e[tag=mcvtwo]
 sleep 2

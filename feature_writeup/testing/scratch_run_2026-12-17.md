@@ -388,3 +388,19 @@ Client run 2026-12-17 16:55 to 17:02, Common a223fb58e, Compat 39e30570c (share 
 | CQ-PRT-10 | FAIL, open | no `player_pos ... dim minecraft:the_nether` line after the walk through the portal; pictures for the owner |
 | CQ-CMP-70 | not judged | waits for villager inventory session 2 (no VillagerInventoryScreen yet) |
 | CQ-NP-20, CQ-RCL-01, CQ-RCL-02, CQ-VH-30, CQ-AFK-01, CQ-VBV-01 | OWNER | looks for the owner, pictures in `qrun_r1221a_client_res/`; not yet read by an agent |
+
+## 15. r1221b: Misc (plan 5) server rerun
+
+Judged 2026-12-17. Results in `perf/runs/r1221b/s00_res` to `s05_res`, rows in `tools/scratch_query/batches/r1221a/server.qb`. Jars: Common a223fb58e, Compat 39e30570c, Engineering ea53976ce. Villager clothing slots (mob-and-block-tweaks #11 session 2) are not built. No game was started in this judging; reruns wait for the next session.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| SQ-NP-20, SQ-VH-31, SQ-VH-34, SQ-FTH-71, SQ-AFK-01, SQ-AFK-04 | PASS | passed in the run |
+| SQ-SWP-20 | PASS | all six checks passed: 18 old-block counts n=0, quark sandstone 455, red sandstone 713, scorchia 337, bone bricks above 0; the LOOK is informational. The row places `philipsruins:desert_ruin4`, which does not exist ("no template"); the red sandstone came from the other templates, so the line is dead weight |
+| SQ-VH-32 | BATCH-FAULT | flesh mob health 20 of 20, no Corrosive (passes); the cow (1000 hp) is again not within 3 blocks after 6 s and no death or damage line names it, so it left the box or vanished. Row now reads it at 1 s and 6 s within 8 blocks. If it is gone at 1 s too, look at Biomancy's acid effect on a cow as a possible product issue |
+| SQ-AFK-02 | BATCH-FAULT | the zombie hit the bot (`[damage-tags] msgId='mob' attacker=minecraft:zombie victim=minecraft:player amount=3.0`, after the answer, none before: health 20 at 8 s); the bot healed back to 20 before the read 15 s later. Row now expects the damage line |
+| SQ-AFK-03 | BATCH-FAULT | `cdevtest chunk X Z` takes block coordinates; the row passed chunk numbers, so it read chunk 362,109 four times (never loaded). Row now uses blocks 92880 28000 (chunk 5805,1750) and 92800 28000 (chunk 5800,1750) |
+| SQ-CMP-70 | BATCH-FAULT | stranger: menu=none for inventory, armor, sethome (3 of 3, passes); creative beside it: menu=open (passes). `/zmisc close` failed (`closeContainer` is not found on the bot), so the menu stayed open and the "from afar" read said open. Row now sends the far command from a second creative bot placed 40 blocks away, no close needed |
+| SQ-CMP-71 | BATCH-FAULT | the villager (no NoAI) walked 23 blocks from its summon point before the kill, so the drops count box (12 blocks) found nothing, and it had lost its job. Row now summons it with NoAI and prints its NBT before the kill. Clothing slots are session 2: expect the clothing half to fail until that is built |
+
+Rerun next session: SQ-VH-32, SQ-AFK-02, SQ-AFK-03, SQ-CMP-70, SQ-CMP-71 (CMP-71 after villager clothing session 2 is installed). No product bug found.
