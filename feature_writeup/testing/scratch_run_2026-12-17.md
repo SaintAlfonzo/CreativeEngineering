@@ -29,7 +29,14 @@ Steps 1 to 5 of drive r1217 (CBP, server_a sections 1 to 3, WGE group A), judged
 | SQ-BS-31 | PASS | reading C11: the placed copper door has both halves, visible=true closed, false open (Create sliding door), shape like the iron door |
 | SQ-BS-33 | PASS | reading C13: both sleeping villagers keep one position and motion for 200 ticks: the server is still |
 | SQ-WGE-00 | FAIL | harness ALL PASS, JSON_OK, DIFFS_EMPTY; changelog lint 0 errors, 5 warnings in unreleased.md (bullets over 300 characters, lines 32, 112, 126, 138, 142): a doc item |
+| SQ-FTH-36 | FAIL | conversions pass (f36z, f36h Humanoid, f36c Animal, f36k Pincher, names kept; player-killed villager and Overworld villager leave no Humanoid); drops fail: items line `items=- stacks=0` at the cow cell, no item within 14 blocks of the Heap cell row except 5 at x -42 to -39; a chicken always drops 1 raw chicken, none near x -28.5. Same as r1203a. Suspect `conversion/DeathConversion.java` |
+| SQ-BS-21b | PASS | C1: generated cannon at -1481 67 -1534 stayed unlit (6 reads); flint and steel gave firing=true, fuse 0.000, tick=false for 6 s; after the by-hand block tick fuse 6, 26, 46, then fired (firing=false). Lost first tick on a structure block proven |
+| SQ-BS-27 | PASS | C7: spawned=4 -> 0 after the player left; scp_6103 and scp_6107 gone reason=DISCARDED (no UNLOADED_TO_CHUNK); 2 of 4 gone lines missing from a probe error (zz_zpth_probe.js#77) |
+| SQ-BS-29 | PASS | C9: water at 1706 62 1448 with no random tick (snow neighbors), no ice in any read: placed by the drift, not melted after it |
+| FBB-13 | PASS | crystals 3974, thin ice 2797 (358 beside water, lids 2 deep 84, 3 deep 1), stray natspawn 8/2/3, 0 ERROR lines; snow_layer (EX-14) not counted; lid depth for the owner |
+| SQ-EFB-09 | PASS | foreign 0 in snow, badlands (+2 excepted), volcanic (+1 excepted); badlands bases grass, dirt, podzol; C8: watchtower base_earth grass 214 + podzol 11 (225 cols, earth-fill 224 earth), jungle outpost grass 249, moss 68, dirt 65, no ground-match line names either start; lag 01:13 to 01:21 changed no line |
+| SQ-WGE-01b | PASS | R10: nearest shadowlands 2447, 1565, 32, 1357 blocks (limit 3000); crystal peaks and void barrens found; End share sample (12 to 20 %) not measurable, owner or SQ-WG30-E03 |
 
-Counts: {'PASS': 13, 'FAIL': 5, 'BATCH-FAULT': 4}. Rerun list: `perf/runs/r1217/rerun.txt` (SQ-FTH-64d, SQ-PS15-15, SQ-SHB-52, SQ-BS-21, SQ-BS-22).
+Counts, all 8 steps: PASS 19, FAIL 6, BATCH-FAULT 4 (29 rows).
 
 Batch fixes (BF-FIX): SQ-FTH-64d (`tools/scratch_query/batches/r1201d/rows/FTH.qb`), SQ-PS15-15, SQ-SHB-52, SQ-BS-21, SQ-BS-22, SQ-BS-04 regex (`tools/scratch_query/batches/r1217/server_a.qb`).
