@@ -35,6 +35,7 @@ import java.util.stream.Stream;
  * lining and crevasses, so their ice holds rare ice at Rare Ice's chance (CS-159, mod-integration #162).
  * packs/biomesoplenty+creativeflesh/: the Visceral Heap's Nether surface rule and biome tags, on only with Creative Flesh
  * (plan_creative_flesh.md A3; the BOP containment itself is Java, visceralheap/, and stays on with BOP alone).
+ * packs/biomancy+biomesoplenty+creativeflesh/: Bile lakes and falls and bone wrecks in the Visceral Heap (mod-integration #196, #199).
  * Also Upgrade Aquatic's own overridden ids (upgrade_aquatic:river_tree configured feature, trees_river
  * and driftwood_* placed features), here so a pack without Upgrade Aquatic boots (plan_post_scratch_1115.md D5). UA registers those in Java, so a datapack entry here still overrides them.
  */

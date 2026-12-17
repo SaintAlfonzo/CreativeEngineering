@@ -1,0 +1,8 @@
+{
+  "pack": {
+    "description": "Creative Worldgen: Bile lakes, Bile falls and bone wrecks in the Visceral Heap (added only with Biomancy, Biomes O' Plenty and Creative Flesh)",
+    "pack_format": 10,
+    "forge:resource_pack_format": 9,
+    "forge:data_pack_format": 10
+  }
+}
