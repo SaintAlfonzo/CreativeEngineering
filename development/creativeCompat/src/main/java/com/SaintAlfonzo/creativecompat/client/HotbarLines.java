@@ -26,7 +26,8 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
  * {@link HotbarMessages} wait here and are shown one at a time, by priority: death, lost, return, gain, info, and in the
  * order they came within one. Any other line (a jukebox, another mod) is never touched and never replaced: ours wait
  * until it is gone. One exception among ours: a more urgent line replaces a less urgent one at once, which then comes
- * back after it.
+ * back after it. A line that names a state (type "mode", as a cat's after each click) takes the place of an earlier one
+ * with the same tag, shown or waiting.
  *
  * <p>Senders need nothing from this class: a server line arrives as a tagged overlay message, and client code may post
  * {@code ClientChatReceivedEvent.System} with a tagged line itself and show the line only when the event is not canceled
@@ -45,7 +46,12 @@ public final class HotbarLines {
 			Map.entry("gain", 3));
 	private static final int INFO = 4;
 
-	private record Line(Component text, int priority) {}
+	private record Line(Component text, String tag, int priority) {
+		/** Only the newest of these counts. */
+		boolean replaces(Line other) {
+			return other != null && tag.endsWith("/mode") && tag.equals(other.tag);
+		}
+	}
 
 	private static final List<Line> WAITING = new ArrayList<>();
 	/** Our line on screen, null when the slot is free or another mod's. */
@@ -71,12 +77,13 @@ public final class HotbarLines {
 		String tag = HotbarMessages.tagOf(event.getMessage());
 		if (tag == null) return;
 		event.setCanceled(true);
-		add(new Line(event.getMessage(), priority(tag)));
+		add(new Line(event.getMessage(), tag, priority(tag)));
 		LOGGER.debug("[creativecompat] hotbar line {} waits ({} waiting)", tag, WAITING.size());
 	}
 
 	/** Behind the lines of its own priority. */
 	private static void add(Line line) {
+		WAITING.removeIf(line::replaces);
 		if (WAITING.size() >= MOST) return;
 		int at = 0;
 		while (at < WAITING.size() && WAITING.get(at).priority <= line.priority) at++;
@@ -94,13 +101,19 @@ public final class HotbarLines {
 			if (WAITING.isEmpty()) return;
 			Line next = WAITING.get(0);
 			if (busy) {
-				if (shown == null || next.priority >= shown.priority) return;
-				Line back = shown;
-				WAITING.remove(0);
-				// first of its own priority again
-				int at = 0;
-				while (at < WAITING.size() && WAITING.get(at).priority < back.priority) at++;
-				WAITING.add(at, back);
+				Line newer = WAITING.stream().filter(line -> line.replaces(shown)).findFirst().orElse(null);
+				if (newer != null) {
+					next = newer;
+					WAITING.remove(newer);
+				} else {
+					if (shown == null || next.priority >= shown.priority) return;
+					Line back = shown;
+					WAITING.remove(0);
+					// first of its own priority again
+					int at = 0;
+					while (at < WAITING.size() && WAITING.get(at).priority < back.priority) at++;
+					WAITING.add(at, back);
+				}
 			} else {
 				WAITING.remove(0);
 			}
