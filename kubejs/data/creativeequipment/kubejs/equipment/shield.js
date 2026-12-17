@@ -30,6 +30,10 @@ if (Ingredient.of(i.any_rod_gold).itemIds.length > 0) {
 	R.shaped(Item.of(i.ce_gold_shield, 1), ['RWR','WPW', 'RWR'], {W: i.planks, R: i.any_rod_gold, P: i.any_plate_gold}, e);
 }
 
+// Everything Copper's wax and scrape recipes for the copper shield (shields #7): with honeycomb, or alone in the grid,
+// as its copper tools
+R.copperGearWaxScrape(i.ce_copper_shield, e);
+
 // ============================================================
 // Smithing
 // ============================================================

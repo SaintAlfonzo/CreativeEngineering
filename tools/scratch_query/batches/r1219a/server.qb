@@ -313,10 +313,10 @@ expect creativeoxidation:createmixing/oxidizer_mixture
 expect verb=reg .*creativeoxidation:copper_coating_mixture
 expect verb=reg .*creativeoxidation:oxidizer_mixture
 
-## SQ-SH-45 | Copper shield ages while held, honeycomb waxes it, an axe takes wax or one stage off
+## SQ-SH-45 | Copper shield ages while held, honeycomb waxes it, alone in the grid it loses its wax or one stage
 @group A
 @family server/player/gear
-@commands crafting grid: weathered shield with honeycomb, waxed weathered shield with an axe, weathered shield with an axe; a survival bot holds a clean shield for 40000 ticks, then a waxed one
+@commands crafting grid: weathered shield with honeycomb, waxed weathered shield alone, weathered shield alone (Everything Copper's scrape recipe takes no axe); a survival bot holds a clean shield for 40000 ticks, then a waxed one
 @pass waxed at weathered with its damage kept; wax off, still weathered; exposed; the held clean shield has aged (chance of no step 0.05%); the waxed one has not
 @fails the two Everything Copper recipes for the shield; TierShieldItem.inventoryTick not calling the weathering step; waxed not read
 > forceload add 66384 30000 66415 30031
@@ -328,9 +328,9 @@ waitlog \[starter-kit\] .* kit given to shw 30
 > clear shw
 > zc3 craft shw creativeequipment:copper_shield{state:"weathered",Damage:20}|minecraft:honeycomb|-|-|-|-|-|-|-
 > say SH45 scrape waxed
-> zc3 craft shw creativeequipment:copper_shield{state:"weathered",waxed:1b}|minecraft:iron_axe|-|-|-|-|-|-|-
+> zc3 craft shw creativeequipment:copper_shield{state:"weathered",waxed:1b}|-|-|-|-|-|-|-|-
 > say SH45 scrape plain
-> zc3 craft shw creativeequipment:copper_shield{state:"weathered"}|minecraft:iron_axe|-|-|-|-|-|-|-
+> zc3 craft shw creativeequipment:copper_shield{state:"weathered"}|-|-|-|-|-|-|-|-
 > item replace entity shw weapon.mainhand with creativeequipment:copper_shield
 > cdevtest tickwarp 40000
 waitlog verb=tickwarp end=done 900

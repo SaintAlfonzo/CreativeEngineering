@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativeequipment.effect;
 
 
 import com.SaintAlfonzo.creativeequipment.CEQConfig;
+import com.SaintAlfonzo.creativeequipment.CreativeEquipment;
 import java.util.List;
 
 import net.minecraft.nbt.CompoundTag;
@@ -25,7 +26,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  *
  * <p>Each player has a next-roll time in its persistent data ({@value #NEXT_ROLL_KEY}, level game time),
  * {@code [copper_poisoning].intervalSeconds} +- {@code jitterSeconds} apart. At a roll the player's worn
- * armor, hotbar and offhand are scanned for Everything Copper items whose {@code state} tag is
+ * armor, hotbar and offhand are scanned for Everything Copper items and the pack's copper shield whose {@code state} tag is
  * {@code oxidized} and that are not waxed (R65). Each such piece
  * poisons with {@code chancePerPiece}; on a hit the player gets Poison I for {@code baseSeconds} plus
  * {@code secondsPerExtraPiece} per piece after the first, capped at {@code maxSeconds}.
@@ -43,6 +44,8 @@ public final class CopperPoisoningHandler {
 
 	static final String NEXT_ROLL_KEY = "ce_copper_poison_roll";
 	private static final String NAMESPACE = "everythingcopper";
+	/** The pack's copper shield carries the same data (shields #7, D25); its blocks and hits never poison ({@link #isTool}). */
+	private static final ResourceLocation COPPER_SHIELD = new ResourceLocation(CreativeEquipment.NS, "copper_shield");
 	/** Everything Copper's aged states, in order. */
 	static final List<String> STAGES = List.of("exposed", "weathered", "oxidized");
 	private static final EquipmentSlot[] ARMOR = {
@@ -108,7 +111,7 @@ public final class CopperPoisoningHandler {
 		return stage(stack) == STAGES.size() - 1;
 	}
 
-	/** 0 to 2 for an unwaxed exposed, weathered or oxidized Everything Copper item; -1 for anything else. */
+	/** 0 to 2 for an unwaxed exposed, weathered or oxidized Everything Copper item or copper shield; -1 for anything else. */
 	static int stage(ItemStack stack) {
 		if (stack.isEmpty() || !stack.hasTag()) return -1;
 		CompoundTag tag = stack.getTag();
@@ -116,7 +119,7 @@ public final class CopperPoisoningHandler {
 		int stage = STAGES.indexOf(tag.getString("state"));
 		if (stage < 0) return -1;
 		ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
-		return id != null && NAMESPACE.equals(id.getNamespace()) ? stage : -1;
+		return id != null && (NAMESPACE.equals(id.getNamespace()) || COPPER_SHIELD.equals(id)) ? stage : -1;
 	}
 
 	/** An Everything Copper tool or weapon, whose hits can poison. */

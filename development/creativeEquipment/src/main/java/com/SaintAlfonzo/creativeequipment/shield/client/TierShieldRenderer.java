@@ -57,7 +57,7 @@ public final class TierShieldRenderer extends BlockEntityWithoutLevelRenderer {
 	public void renderByItem(ItemStack stack, ItemTransforms.TransformType transformType, PoseStack poseStack,
 							 MultiBufferSource buffer, int packedLight, int packedOverlay) {
 		ShieldTier tier = ShieldTier.of(stack);
-		TierShieldMaterials.Pair materials = tier == null ? null : TierShieldMaterials.of(tier);
+		TierShieldMaterials.Pair materials = tier == null ? null : TierShieldMaterials.of(tier, stack);
 		if (materials == null) return; // not a tier shield (or IRON, which never reaches this renderer)
 
 		if (shieldModel == null) {
