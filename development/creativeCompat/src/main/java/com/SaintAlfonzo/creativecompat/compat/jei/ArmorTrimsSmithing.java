@@ -40,7 +40,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * <p><b>Why this exists.</b> Armor Trims 1.3.3's own JEI plugin registers its two categories under
  * {@code RecipeType(uid, ArmortrimsRecipe.class)} but adds recipes under {@code RecipeType(uid,
  * IArmortrimsRecipe.class)}. JEI 11.8 matches on both, throws "no recipe category registered" on the first
- * {@code addRecipes}, and both pages stay empty (seen in logs/latest.log). This adds the recipes
+ * {@code addRecipes}, and both pages stay empty (seen in logs/latest.log). JEI also drops a plugin that threw for the rest
+ * of the session, categories included, so {@code mixin/ArmorTrimsJeiMixin} skips that call. This adds the recipes
  * under the type the categories actually use:
  * <ul>
  *   <li>trimming: Armor Trims' own maker, unchanged (bounded lists, ran in under a second);</li>

@@ -161,6 +161,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("JeiStarterMixin", List.of("jei")),
 			Map.entry("JeiPluginCallerMixin", List.of("jei")),
 			Map.entry("JeiIngredientManagerMixin", List.of("jei")),
+			Map.entry("ArmorTrimsJeiMixin", List.of("armor_trims", "jei")),
 			Map.entry("LCEasyScreenHelperMixin", List.of("lightmanscurrency")),
 			Map.entry("LCEasyGuiGraphicsMixin", List.of("lightmanscurrency")),
 			Map.entry("IcebergTitleBreakMixin", List.of("legendarytooltips")),

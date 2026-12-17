@@ -116,6 +116,7 @@
     "ChatOpenArmMixin",
     "ChatOpenCharDropMixin",
     "EffectColumnsMixin",
+    "InventoryHiddenPartsMixin",
     "EntityTurnShockedMixin",
     "MultiPlayerGameModeShockedMixin",
     "ToxinHeartsMixin",

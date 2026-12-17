@@ -27,8 +27,8 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Rose gold armor, weapons and tools (row gear-tuning #9, plan_scratchpad_1214.md R58, R62). Every stat is the better one
- * of Everything Copper's copper gear and vanilla gold: copper's damage, durability (180), mining level (2), armor and
+ * Rose gold armor, weapons and tools (rows gear-tuning #9 and #11, plan_scratchpad_1214.md R58, R62). Every stat is the better one
+ * of the pack's copper gear and vanilla gold: copper's damage, durability (180), mining level (1), armor and
  * knockback resistance; gold's mining speed (12) and enchantability (22, armor 25). Piglins treat the armor as gold. It
  * never ages. Recipes: kubejs/data/creativeequipment/kubejs/equipment/rose_gold_gear.js.
  */
@@ -40,10 +40,10 @@ public final class RoseGoldGear {
 		return Ingredient.of(ItemTags.create(new ResourceLocation("forge", "ingots/rose_gold")));
 	}
 
-	/** Not in the TierSortingRegistry, like copper's own tier: the mining level decides. */
-	private static final ForgeTier TIER = new ForgeTier(2, 180, 12.0F, 1.8F, 22, BlockTags.NEEDS_IRON_TOOL, RoseGoldGear::repair);
-	/** Gold's hoe hits for 1, copper's for 0.8. */
-	private static final ForgeTier HOE_TIER = new ForgeTier(2, 180, 12.0F, 2.0F, 22, BlockTags.NEEDS_IRON_TOOL, RoseGoldGear::repair);
+	/** Not in the TierSortingRegistry, like copper's (CEQTiers): the mining level decides. */
+	private static final ForgeTier TIER = new ForgeTier(1, 180, 12.0F, 1.5F, 22, BlockTags.NEEDS_STONE_TOOL, RoseGoldGear::repair);
+	/** Gold's hoe hits for 1, copper's for 0.5. */
+	private static final ForgeTier HOE_TIER = new ForgeTier(1, 180, 12.0F, 2.0F, 22, BlockTags.NEEDS_STONE_TOOL, RoseGoldGear::repair);
 
 	private static final ArmorMaterial ARMOR = new ArmorMaterial() {
 		// feet, legs, chest, head

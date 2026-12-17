@@ -15,13 +15,13 @@ earlier ([creative_magic.md](creative_magic.md)).
 - **Java** (`com.SaintAlfonzo.creativeequipment`, same subpackages as in Creative Common; 35 classes plus 3 new):
   - `shield/` (tier shields, all but `EffectTickContext`) with `shield/client/`; `stepstool/` with `stepstool/client/`
     (the `creativeequipment:stepstool` network channel, renamed 2026-11-07, plan_owner_ids.md); `backpackskin/` (7); `gear/` (air brake,
-    elytra duplication and its serializer); `item/BottledAir`; `CEQTiers` (copper tool tier, registered in this
-    constructor); `util/ArmorEnchantabilityBridge`, `BonemealCharms`, `ElytraChestplates`;
+    elytra duplication and its serializer); `item/BottledAir`; `CEQTiers` (copper tool tier, unregistered since
+    `gear-tuning #11`); `util/ArmorEnchantabilityBridge`, `BonemealCharms`, `ElytraChestplates`;
     `compat/NockRecipeBookSync` (still needed: it fixes the RecipeBookType count in the recipe packet, which the
     recipe book's removal from the UI does not touch).
   - New: `CreativeEquipment` (main class, every registration that left `CreativeEngineering.java`, same order:
     serializers, shield items, backpack skins, stepstool channel and Curios listeners, air brake, Bottled Air, shield
-    listeners, copper tier; client: shield item properties, stepstool key and client tick), `CEQConfig`,
+    listeners; client: shield item properties, stepstool key and client tick), `CEQConfig`,
     `EquipmentMixinPlugin` (a `GatedMixinPlugin`).
 - **Mixins:** `creativeequipment.mixins.json`, 25 common and 7 client as of 2026-12-14 (the 20 below plus the copper poisoning, echo armor (2), Immersive armor material (2), Wardrobe apron and Curios quiver and column mixins; client: 3 backpack skin, the armor bar renderer pair, 2 Curios screen mixins), SRG with `remap = false`, member prefixes still
   `creativeengineering$`: the 20 sweep B Equipment rows (stepstool 2, shields 6, backpack skins 6, Easy Elytra Takeoff 2,
@@ -69,7 +69,6 @@ earlier ([creative_magic.md](creative_magic.md)).
 
 - Recipe ids of the moved recipe scripts change namespace (`creativeequipment:`); item, tag and config ids do not.
 - Event listener order shifts a little: Equipment's registrations run in its constructor, after Creative Common and Compat.
-  The copper tier is sorted between stone and iron the same way.
 - Tooltip lines from the moved client rows are added after the pack's own lines for the same item.
 - `tools/shield_test/` (the javac harness for `ShieldConfig`) still uses the old package and needs a path update
   before its next run; `tools/shield_check.py`, `gear_misc_probe.js` and `older_misc_probe.js` (Bottled Air) were

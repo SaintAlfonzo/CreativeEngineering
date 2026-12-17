@@ -197,7 +197,7 @@ vanilla's label drawing are touched. `[gui_title] stretchPlaque`, `logOverflow` 
 | `CreativeMenuDisableMixin` | creative players get the survival inventory: the creative tab screen builds a cache of every item on first open (a multi-second freeze in this pack); JEI's cheat mode covers giving items |
 | XP fluid merge: `XpHelperMixin`, `XpPumpUpgradeWrapperMixin`, `XPFluidManagerMixin`, `MemoryStickItemMixin`, `PneumaticCraftUtilsMixin` | every liquid XP is Create: Enchantment Industry's experience (Sophisticated Backpacks' ratio 20 -> 1 mB per point, its XP pump fills the CEI fluid, PneumaticCraft's memory stick and orb absorber use it without dividing by zero) |
 | `IETagUtilsMixin` | IE's recycling picked a material from an item's tags in hash order, so `forge:rods/all_metal` could win over `forge:rods/iron` and recycle to air; now the first candidate with a real ingot tag wins |
-| `CopperPickaxeItemMixin` | Everything Copper's copper pickaxe gets the pack's copper tier instead of stone (`CEQTiers.COPPER`) |
+| `CopperToolTierMixin` | Everything Copper's five tools get the pack's copper tier (`CEQTiers.COPPER`, [gear_tuning.md](gear_tuning.md) 2.11) |
 
 ### 2.20 to 2.23
 

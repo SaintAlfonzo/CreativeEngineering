@@ -232,6 +232,16 @@ public final class PassMath {
 		return 0.0;
 	}
 
+	/**
+	 * Steady sideways speed (blocks per tick) for an input speed and the drag it is multiplied with each tick. On the
+	 * ground the input is {@code speed attribute x 0.216 / 0.6^3} with drag 0.546, in the air {@code flyingSpeed} with
+	 * drag 0.91; both come to about 0.22 at full speed, so scaling the air input by the dense walk value gives a hanging
+	 * entity the sideways speed of one walking in a dense web (blockrunner #25).
+	 */
+	public static double steadySpeed(double input, double drag) {
+		return input / (1.0 - drag);
+	}
+
 	// ---- arrow despawn (plan 5.4) ----
 
 	/** Vanilla's stuck-arrow life ({@code AbstractArrow#tickDespawn}). */

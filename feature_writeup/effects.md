@@ -476,6 +476,12 @@ from any source; CEConfig `[effects] forceHudIconItems` (server; `mixin/LivingEn
 `LivingEntity#completeUsingItem`) turns the icon on for every effect added while one of the listed items is finished, so
 the same effect from armor stays hidden; pack-owned foods use the six-argument constructor (no particles, icon on).
 
+Compound parts (`mob-and-block-tweaks #13`, 2026-12-16): the hidden parts a compound really applies (Caffeinated's Phantom
+Bane, the `HeldEffectParts` ones) show nowhere but in the compound's own text. `HeldEffectParts.addPart` switches the item
+rule above off (the `farmersrespite` entry had turned Phantom Bane's HUD icon on for every coffee), and
+`mixin/InventoryHiddenPartsMixin` leaves them out of the inventory list while the compound is active
+(`CompoundEffects.isHiddenPart`). A visible Phantom Bane (potion, beacon) still shows.
+
 | Effect | Source | Hidden how | Decision |
 |---|---|---|---|
 | Intoxication | every alcoholic drink (backportedBrewin `BnCFoods`, `alcohol_drinks.js`) | 5-arg, visible false | **shown** (`forceHudIcon`) |
@@ -520,7 +526,7 @@ JEED page text ("Compound of: ...", `mixin/JeedEffectInfoMixin`). Text only, exc
 
 | Compound | Parts | Notes |
 |---|---|---|
-| Caffeinated (Farmer's Respite) | Phantom Bane | Its +10% speed and +20% attack speed show as its own modifiers. Phantom Bane is really applied, hidden, same time (`PhantomBaneRules`); Caffeinated's own tick (Time Since Rest set to -24000 every tick, phantoms gone for days after) is canceled (`CaffeinatedEffectMixin`). Decided 2026-10-31 |
+| Caffeinated (Farmer's Respite) | Phantom Bane | Its +10% speed and +20% attack speed show as its own modifiers. Phantom Bane is really applied, hidden, same time (Creative Delight `CaffeinatedPhantomBane`); Caffeinated's own tick (Time Since Rest set to -24000 every tick, phantoms gone for days after) is canceled (`CaffeinatedEffectMixin`). Decided 2026-10-31 |
 | Stimulation (Create Confectionery) | Refreshing, Sweetening | Same result: clears Slowness and Mining Fatigue each tick (the parts refuse them) |
 | Recovering (Fruits Delight) | Poison Resistance, Wither Immunity (text) | |
 | Double Jump (Vinery) | Jump Boost (same level), One Mid-Air Jump (text) | With Jump Boost on too, the higher jump power counts (fixed 2026-10-31, backportedVinery -06; upstream replaced Jump Boost's) |

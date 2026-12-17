@@ -57,7 +57,8 @@ public final class FBAssets {
 	private static AssetCache.Result build() {
 		String version = ModList.get().getModContainerById(FrostbittenBackport.MOD_ID)
 				.map(c -> c.getModInfo().getVersion().toString()).orElse("unknown");
-		AssetCache.Options options = new AssetCache.Options(FBClientConfig.LOCAL_JAR.get(), !FBClientConfig.OFFLINE.get(), !FBClientConfig.OFFLINE.get(),
+		FBClientConfig.Early config = FBClientConfig.readEarly(FMLPaths.CONFIGDIR.get());
+		AssetCache.Options options = new AssetCache.Options(config.localJar(), !config.offline(), !config.offline(),
 				"FrostbittenBackport/" + version);
 		AssetCache.Result r;
 		try {

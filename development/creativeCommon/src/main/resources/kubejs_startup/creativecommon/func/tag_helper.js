@@ -176,15 +176,15 @@ global.tags = {
 	},
 
 	// ── bonus: block mining tool + level in one call (ServerEvents.tags('block'))
-	// TAGS.mineable(e, 'pickaxe', 'iron', ['mod:block'])   level: null|stone|copper|iron|diamond|gold|netherite
+	// TAGS.mineable(e, 'pickaxe', 'iron', ['mod:block'])   level: null|stone|iron|diamond|gold|netherite
 	// tool null = set only the level. opts.exclusive: also take the blocks out of every other tool's
 	// mineable tag (when tool is given) and every other level's needs_ tag (when level is given).
-	//   TAGS.mineable(e, null, 'copper', ['mod:block'], { exclusive: true })
+	//   TAGS.mineable(e, null, 'stone', ['mod:block'], { exclusive: true })
 	mineable(event, tool, level, blocks, opts) {
 		opts = opts || {}
 		const tools = ['pickaxe', 'shovel', 'axe', 'hoe']
-		const needs = { stone: 'minecraft:needs_stone_tool', copper: 'creativeequipment:needs_copper_tool',
-			iron: 'minecraft:needs_iron_tool', diamond: 'minecraft:needs_diamond_tool',
+		const needs = { stone: 'minecraft:needs_stone_tool', iron: 'minecraft:needs_iron_tool',
+			diamond: 'minecraft:needs_diamond_tool',
 			gold: 'forge:needs_gold_tool', netherite: 'forge:needs_netherite_tool' }
 		if (level && !needs[level]) throw new Error('global.tags.mineable: unknown level "' + level + '"')
 		this._ents(event, blocks).forEach(id => {

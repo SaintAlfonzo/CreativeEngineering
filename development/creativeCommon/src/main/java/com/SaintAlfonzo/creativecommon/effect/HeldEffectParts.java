@@ -80,16 +80,23 @@ public final class HeldEffectParts {
 		List<Part> parts = PARTS.get(added.getEffect());
 		if (parts == null || entity.level.isClientSide) return;
 		for (Part p : parts) {
-			MobEffect part = p.effect();
-			// a visible copy from another source (beacon, ladder) that lasts at least as long stays as it is; adding a
-			// hidden one over it would hide its icon (MobEffectInstance.update copies visibility)
-			MobEffectInstance held = entity.getEffect(part);
-			if (held != null && held.isVisible() && held.getDuration() >= added.getDuration()
-					&& held.getAmplifier() >= p.amplifier()) continue;
-			MobEffectInstance hidden = new MobEffectInstance(part, added.getDuration(), p.amplifier(), added.isAmbient(), false, false);
-			hidden.setCurativeItems(new ArrayList<>(added.getCurativeItems()));
-			entity.addEffect(hidden);
+			addPart(entity, added, p.effect(), p.amplifier());
 		}
+	}
+
+	/**
+	 * Adds one hidden part of the just {@code added} holder, for the holder's time and with its curative items. Also
+	 * called by Creative Delight for Caffeinated's Phantom Bane. Server side.
+	 */
+	public static void addPart(LivingEntity entity, MobEffectInstance added, MobEffect part, int amplifier) {
+		// a visible copy from another source (beacon, ladder) that lasts at least as long stays as it is; adding a
+		// hidden one over it would hide its icon (MobEffectInstance.update copies visibility)
+		MobEffectInstance held = entity.getEffect(part);
+		if (held != null && held.isVisible() && held.getDuration() >= added.getDuration()
+				&& held.getAmplifier() >= amplifier) return;
+		MobEffectInstance hidden = new MobEffectInstance(part, added.getDuration(), amplifier, added.isAmbient(), false, false);
+		hidden.setCurativeItems(new ArrayList<>(added.getCurativeItems()));
+		EffectRules.withoutItemIcon(() -> entity.addEffect(hidden));
 	}
 
 	@SubscribeEvent

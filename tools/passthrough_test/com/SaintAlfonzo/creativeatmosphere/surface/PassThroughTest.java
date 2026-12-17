@@ -479,6 +479,11 @@ public final class PassThroughTest {
 		check("surrounded: sneak descends 0.15 x 0.35 = 0.0525", near(PassMath.surroundedVertical(false, true, dw), -0.0525));
 		check("surrounded: no input hangs", near(PassMath.surroundedVertical(false, false, dw), 0.0));
 		check("surrounded: jump wins over sneak", PassMath.surroundedVertical(true, true, dw) > 0);
+		// blockrunner #25: hanging (air input x dense walk, drag 0.91) against walking in a dense web (drag 0.6 x 0.91)
+		double hang = PassMath.steadySpeed(0.02 * dw, 0.91), ground = PassMath.steadySpeed(0.1 * dw, 0.546);
+		check("surrounded: sideways speed within 5 percent of 5 neighbors", Math.abs(hang - ground) < ground * 0.05);
+		double hangRun = PassMath.steadySpeed(0.026 * dw, 0.91), groundRun = PassMath.steadySpeed(0.13 * dw, 0.546);
+		check("surrounded: sprinting sideways within 5 percent of 5 neighbors", Math.abs(hangRun - groundRun) < groundRun * 0.05);
 		PassResult r = new PassResult();
 		PassTier.Values web = PassTier.COBWEB.defaults();
 		r.add(5L, PassRule.cell(PassTier.COBWEB, web, 5), true, true);

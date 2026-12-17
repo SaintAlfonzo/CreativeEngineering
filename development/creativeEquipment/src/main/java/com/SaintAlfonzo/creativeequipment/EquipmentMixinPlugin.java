@@ -16,8 +16,8 @@ public class EquipmentMixinPlugin extends GatedMixinPlugin {
 	private static final List<String> EASY_ELYTRA = List.of("easyelytratakeoff");
 
 	private static final Map<String, List<String>> NEEDS_MOD = Map.ofEntries(
-			// Copper tool tier on Everything Copper's pickaxe (CEQTiers)
-			Map.entry("CopperPickaxeItemMixin", List.of("everythingcopper")),
+			// Copper tool tier on Everything Copper's five tools (CEQTiers)
+			Map.entry("CopperToolTierMixin", List.of("everythingcopper")),
 			// Backpack skins (backpackskin/)
 			Map.entry("BackpackSkinItemRendererMixin", BACKPACKS),
 			Map.entry("BackpackSkinBakedModelMixin", BACKPACKS),

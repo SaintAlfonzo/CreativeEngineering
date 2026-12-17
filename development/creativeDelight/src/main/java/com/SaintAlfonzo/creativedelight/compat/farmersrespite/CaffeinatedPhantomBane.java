@@ -1,5 +1,7 @@
 package com.SaintAlfonzo.creativedelight.compat.farmersrespite;
 
+import com.SaintAlfonzo.creativecommon.effect.HeldEffectParts;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -37,6 +39,6 @@ public final class CaffeinatedPhantomBane {
 		MobEffectInstance added = event.getEffectInstance();
 		LivingEntity entity = event.getEntity();
 		if (caffeinated == null || phantomBane == null || entity.level.isClientSide || added.getEffect() != caffeinated) return;
-		entity.addEffect(new MobEffectInstance(phantomBane, added.getDuration(), 0, added.isAmbient(), false, false));
+		HeldEffectParts.addPart(entity, added, phantomBane, 0);
 	}
 }

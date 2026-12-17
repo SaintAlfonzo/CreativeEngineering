@@ -1,6 +1,7 @@
 package com.SaintAlfonzo.creativecommon.effect;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -81,6 +82,23 @@ public final class CompoundEffects {
 		ResourceLocation id = ForgeRegistries.MOB_EFFECTS.getKey(effect);
 		List<Part> parts = id == null ? null : PARTS.get(id);
 		return parts == null ? List.of() : parts;
+	}
+
+	/**
+	 * True when {@code instance} is the hidden part (no particles, no icon) of another effect in {@code active}. The HUD
+	 * skips it by itself; the inventory's effect list asks here ({@code mixin/InventoryHiddenPartsMixin}).
+	 */
+	public static boolean isHiddenPart(MobEffectInstance instance, Collection<MobEffectInstance> active) {
+		if (instance.isVisible() || instance.showIcon()) return false;
+		ResourceLocation id = ForgeRegistries.MOB_EFFECTS.getKey(instance.getEffect());
+		if (id == null) return false;
+		for (MobEffectInstance other : active) {
+			if (other.getEffect() == instance.getEffect()) continue;
+			for (Part part : parts(other.getEffect())) {
+				if (id.equals(part.effect())) return true;
+			}
+		}
+		return false;
 	}
 
 	/** One tooltip line per part of {@code instance}'s effect, colored by the part's category (blue for text parts). */

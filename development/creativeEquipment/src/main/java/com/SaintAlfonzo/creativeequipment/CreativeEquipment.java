@@ -16,12 +16,10 @@ import com.SaintAlfonzo.creativeequipment.stepstool.Stepstool;
 import com.SaintAlfonzo.creativeequipment.stepstool.client.StepstoolClient;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Tiers;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.TierSortingRegistry;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
@@ -32,8 +30,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
-
-import java.util.List;
 
 /**
  * Creative Equipment (feature_writeup/creative_equipment.md): the pack's gear. Tier shields, stepstools, backpack
@@ -115,14 +111,6 @@ public class CreativeEquipment {
 		// Iron tier: folds the player's real vanilla shield into the tier system (ShieldTier.IRON, no new item); this
 		// listener gives that item the tier tooltip lines.
 		MinecraftForge.EVENT_BUS.register(IronShieldTooltip.class);
-
-		// Copper tool tier, between stone and iron (CEQTiers; Everything Copper's pickaxe uses it, mixin/CopperPickaxeItemMixin).
-		TierSortingRegistry.registerTier(
-				CEQTiers.COPPER,
-				new ResourceLocation(NS, "copper"),
-				List.of(Tiers.STONE),   // this tier is after stone
-				List.of(Tiers.IRON)     // and before iron
-		);
 
 		LOGGER.info("[creativeequipment] loaded (config/{})", FILE);
 	}

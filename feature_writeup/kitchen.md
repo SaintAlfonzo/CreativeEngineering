@@ -81,6 +81,8 @@ water".
 
 ### 2.3 Cutting board, plates and coasters on a counter
 
+- Creative mode: taking an item off a board puts it in the inventory unless the same stack is there (`cooking/kitchen #35`,
+  `mixin/farmersdelight/CuttingBoardCreativePickupMixin`); Farmer's Delight discarded it.
 - CfB's `CounterBlock.use` returns FAIL for any block item on its top face (and for CfB's cutting board item), which
   lets the item place itself; CfB means boards to sit there. The placed block's `canSurvive` then refused: FD 1.2.4's
   cutting board wants a rigid or center support face below, Display Delight 1.2.0's plates and plated foods

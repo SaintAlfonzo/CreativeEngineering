@@ -25,8 +25,9 @@ Written 2026-12-06 at part A. Row status lives in `todo.csv`; this note keeps se
   `freezing`). Asset file paths under `sounds/` keep 26.4's folders.
 
 **Gotchas**
-- `AddPackFindersEvent` (client resources) runs after Forge's CONFIG_LOAD state, so the client config is readable there;
-  the cache build is synchronous in that handler (first launch waits for the download on the loading screen).
+- `AddPackFindersEvent` (client resources) runs before Forge loads the client configs: a `ForgeConfigSpec` value read
+  there is silently its default (`creative-split #21`, scratch r1215). `FBClientConfig.readEarly` reads the toml itself.
+  The cache build is synchronous in that handler (first launch waits for the download on the loading screen).
 - 26.4 particle definitions name sprites without the `particle/` folder (`minecraft:freezing_0`); `AssetBuilder`
   special-cases `particles/`. Shaped recipes from 26.4 have ragged patterns (`"#"`, `"##"`, `"###"`); 1.19.2 needs
   equal-width rows.

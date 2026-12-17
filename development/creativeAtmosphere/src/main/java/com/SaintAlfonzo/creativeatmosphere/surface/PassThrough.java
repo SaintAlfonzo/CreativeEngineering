@@ -322,7 +322,7 @@ public final class PassThrough {
 	/**
 	 * Walk value inside a layer height block (plan_post_scratch_1115.md G7.4), from its own {@code layers} value and
 	 * maximum: leaf layers ({@code #creativeatmosphere:passthrough_layers_open}) walk through at every height down to
-	 * {@code leafMaxSlow}, snow and any other layer block up to one layer below full down to {@code snowMaxSlow}. NaN
+	 * {@code leafMaxSlow}, any other layer block (not snow: {@link SnowPileMotion#walk}) down to {@code snowMaxSlow}. NaN
 	 * when the block has no layers property, has fewer than {@code minLayers}, or is full.
 	 */
 	public static double layerWalk(BlockState state, PassTier.Values v, PassValues values) {
@@ -760,6 +760,21 @@ public final class PassThrough {
 		double dw = values.tier(st.result.surroundedTier).denseWalk();
 		e.resetFallDistance();
 		return new Vec3(motion.x, PassMath.surroundedVertical(jumping, e.isShiftKeyDown(), dw), motion.z);
+	}
+
+	/**
+	 * RETURN of {@code LivingEntity#getFrictionInfluencedSpeed} ({@code mixin/LivingClimbMixin}): an entity hanging in a
+	 * surrounded web moves sideways with {@code flyingSpeed}, which ignores the walk modifier, so the air input is
+	 * scaled by the dense walk value here (blockrunner #25, {@link PassMath#steadySpeed}). On the ground the modifier
+	 * already slows it. Reads last tick's result, as {@link #surroundedMotion} does.
+	 */
+	public static float surroundedInput(LivingEntity e, float speed) {
+		if (e.isOnGround()) return speed;
+		PassState st = state(e, false);
+		if (st == null || !st.result.surrounded || st.result.surroundedTier == null) return speed;
+		PassValues values = PassValues.of(e.level.isClientSide);
+		if (!values.enabled || skipsEntity(e)) return speed;
+		return (float) (speed * values.tier(st.result.surroundedTier).denseWalk());
 	}
 
 	private static void apply(LivingEntity e, PassState st, PassResult r) {

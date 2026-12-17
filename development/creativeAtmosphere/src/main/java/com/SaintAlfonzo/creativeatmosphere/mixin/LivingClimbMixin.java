@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * motion the land move of {@code travel} is about to use, the same place vanilla caps a ladder slide. In a surrounded
  * web {@code surface.PassThrough#surroundedMotion} sets the vertical speed: jump ({@code jumping}, {@code f_20899_};
  * players' input, mobs' jump control) climbs, sneak descends, otherwise the entity hangs. Common side: the local player
- * moves itself on the client, mobs on the server. Deep snow ({@code surface.SnowPileMotion#motion}, plan_cold_sweat.md
+ * moves itself on the client, mobs on the server. {@code LivingEntity#getFrictionInfluencedSpeed} ({@code m_21330_}): a
+ * hanging entity's sideways input takes the dense walk value ({@code PassThrough#surroundedInput}). Deep snow ({@code surface.SnowPileMotion#motion}, plan_cold_sweat.md
  * 6.2): climbing and the sideways lock under the stand height. SRG names, {@code remap = false}.
  */
 @Mixin(value = LivingEntity.class, remap = false)
@@ -34,6 +35,18 @@ public abstract class LivingClimbMixin {
 		} catch (Throwable t) {
 			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("LivingClimbMixin", t);
 			// keep vanilla's motion if the lookup breaks
+		}
+	}
+
+	@Inject(method = "m_21330_", at = @At("RETURN"), cancellable = true)
+	private void creativecompat$surroundedInput(float friction, CallbackInfoReturnable<Float> cir) {
+		try {
+			float speed = cir.getReturnValueF();
+			float out = PassThrough.surroundedInput((LivingEntity) (Object) this, speed);
+			if (out != speed) cir.setReturnValue(out);
+		} catch (Throwable t) {
+			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("LivingClimbMixin", t);
+			// keep vanilla's speed if the lookup breaks
 		}
 	}
 }

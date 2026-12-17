@@ -134,6 +134,7 @@
 		"JeiStarterMixin",
 		"JeiPluginCallerMixin",
 		"JeiIngredientManagerMixin",
+		"ArmorTrimsJeiMixin",
 		"LCEasyScreenHelperMixin",
 		"LCEasyGuiGraphicsMixin",
 		"SubMenuConfigScreenMixin",

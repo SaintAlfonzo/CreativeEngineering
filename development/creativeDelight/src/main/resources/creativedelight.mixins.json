@@ -86,6 +86,7 @@
     "incubation.LayEggInNestGoalMixin",
     "farmersrespite.CaffeinatedEffectMixin",
     "farmersdelight.CookingPotKeepContentsMixin",
+    "farmersdelight.CuttingBoardCreativePickupMixin",
     "farmersrespite.KettleKeepContentsMixin",
     "minecraft.ItemStackCookwareGlintMixin",
     "farmersrespite.CoffeeBushRemovedMixin",

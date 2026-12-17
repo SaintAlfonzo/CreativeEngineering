@@ -261,7 +261,8 @@ final class CyclingCraftingPages {
 		dyePages("quark:dye_item", i -> true, done);
 		dyePages("immersiveengineering:crafting/curtain_colour", inMod("immersiveengineering"), done);
 		dyePages("fantasyfurniture:dyeable", inMod("fantasyfurniture"), done);
-		dyePages("suppsquared:sack_dye", inMod("suppsquared"), done);
+		// the plain sack is Supplementaries' own; only it takes a dye
+		dyePages("suppsquared:sack_dye", i -> id(i).toString().equals("supplementaries:sack"), done);
 	}
 
 	private void dyePages(String id, Predicate<Item> filter, Set<Item> done) {
@@ -376,7 +377,7 @@ final class CyclingCraftingPages {
 			emit(r.getId().toString(), probe.page("all", true));
 		});
 
-		oneIngredientOver("botania:dynamic/keep_ivy", "botania:resolute_ivy", damageableStacks(), "all");
+		oneIngredientOver("botania:dynamic/keep_ivy", "botania:keep_ivy", damageableStacks(), "all");
 		oneIngredientOver("botania:dynamic/phantom_ink_apply", "botania:phantom_ink",
 				itemsWhere(i -> i instanceof ArmorItem), "all");
 		List<ItemStack> enchantedGear = new ArrayList<>();
@@ -432,8 +433,18 @@ final class CyclingCraftingPages {
 		});
 
 		withRecipe("botania:dynamic/merge_vial", (r, probe) -> {
-			for (ItemStack vial : subtypes(stack("botania:vial").getItem())) {
-				probe.add(CraftingProbe.cells(vial, vial));
+			// two half-used vials or flasks of one brew into a full one
+			for (String container : List.of("brew_vial:2", "brew_flask:3")) {
+				String[] c = container.split(":");
+				ItemStack plain = stack("botania:" + c[0]);
+				if (plain.isEmpty()) {
+					continue;
+				}
+				for (ItemStack brew : subtypes(plain.getItem())) {
+					ItemStack half = brew.copy();
+					half.getOrCreateTag().putInt("swigsLeft", Integer.parseInt(c[1]));
+					probe.add(CraftingProbe.cells(half, half));
+				}
 			}
 			emit(r.getId().toString(), probe.page("all", true));
 		});
@@ -688,7 +699,8 @@ final class CyclingCraftingPages {
 		});
 
 		withRecipe("immersiveengineering:shaderbag_downgrading", (r, probe) -> {
-			subtypes(stack("immersiveengineering:shader").getItem()).forEach(s -> probe.add(CraftingProbe.cells(s)));
+			itemsWhere(i -> id(i).getNamespace().equals("immersiveengineering") && id(i).getPath().startsWith("shader_bag_"))
+					.forEach(s -> probe.add(CraftingProbe.cells(s)));
 			emit(r.getId().toString(), probe.page("all", true));
 		});
 
@@ -757,16 +769,17 @@ final class CyclingCraftingPages {
 	}
 
 	private void quark() {
-		// Chest from eight planks of mixed woods: each cell cycles through the planks, offset so they differ.
-		for (String id : List.of("quark:tweaks/crafting/utility/chests/mixed_chest_wood", "quark:building/crafting/chests/mixed_chest")) {
+		// Chest from eight mixed planks, four chests from eight mixed logs: each cell cycles through them, offset so they differ.
+		String logs = "quark:tweaks/crafting/utility/chests/mixed_chest_wood";
+		for (String id : List.of(logs, "quark:building/crafting/chests/mixed_chest")) {
 			withRecipe(id, (r, probe) -> {
-				List<ItemStack> planks = new ArrayList<>();
-				ForgeRegistries.ITEMS.tags().getTag(ItemTags.PLANKS).forEach(i -> planks.add(new ItemStack(i)));
-				for (int k = 0; k < planks.size(); k++) {
+				List<ItemStack> woods = new ArrayList<>();
+				ForgeRegistries.ITEMS.tags().getTag(id.equals(logs) ? ItemTags.LOGS : ItemTags.PLANKS).forEach(i -> woods.add(new ItemStack(i)));
+				for (int k = 0; k < woods.size(); k++) {
 					ItemStack[] g = new ItemStack[9];
 					for (int cell = 0, n = 0; cell < 9; cell++) {
 						if (cell != 4) {
-							g[cell] = planks.get((k + n++) % planks.size());
+							g[cell] = woods.get((k + n++) % woods.size());
 						}
 					}
 					probe.add(List.of(g[0], g[1], g[2], g[3], ItemStack.EMPTY, g[5], g[6], g[7], g[8]));

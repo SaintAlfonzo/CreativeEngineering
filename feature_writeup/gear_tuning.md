@@ -227,7 +227,13 @@ means Armor Trims' full list. Trim materials were already cut to 8 (`gear/tuning
 Limits: a piece trimmed before the change keeps its `trim` NBT; whether it still draws the trim or the decorator is
 unknown until checked (GR-44). Appearance of the kept sets was not checked in a client (GR-43).
 
-### 2.11 Rose gold gear (`gear-tuning #9`, built 2026-12-16)
+### 2.11 Copper and rose gold gear (`gear-tuning #9`, `#11`, built 2026-12-16)
+
+All five Everything Copper tools share one tier, a step between stone and iron (`CEQTiers.COPPER`, swapped in by
+`CopperToolTierMixin`): mining level 1, 180 uses, speed 5.0, damage bonus 1.5, enchantability 9 (the mod's own: level 2,
+speed 7, 1.8, 18). The tier is not in Forge's tier list, so the level alone decides: copper mines what stone mines. The
+former level between stone and iron (`needs_copper_tool`) is gone; its 14 iron and aluminum blocks need a stone tool
+(`harvest.js`). Delightful's copper knife has the same level, uses, speed and enchantability (`tune_tools.js`), damage 3.
 
 `gear/RoseGoldGear` in Creative Equipment: sword, pickaxe, axe, shovel, hoe and four armor pieces with copper's strength
 and gold's handling. Crafted from rose gold ingots in the vanilla shapes; golden tools, armor and the golden knife need
@@ -235,7 +241,7 @@ gold itself (`rose_gold_interchange.js`), so both sets stay craftable.
 
 | | Value | Taken from |
 |---|---|---|
-| Attack damage, mining level, uses | as copper, level 2, 180 | copper |
+| Attack damage, mining level, uses | as copper (bonus 1.5; the hoe hits for 1 as gold's), level 1, 180 | copper |
 | Mining speed, tool / armor enchantability | 12, 22 / 25 | gold |
 | Armor (H / C / L / B) | 2 / 5 / 4 / 2 | copper |
 | Knockback resistance | 0.1 a piece | pack |
