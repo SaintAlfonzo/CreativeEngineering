@@ -16,7 +16,8 @@
 	check('no NCH error', __errors.length === 0, __errors.join('; '))
 	check('no duplicate id', ids.length === __recipes.length, ids.length + ' ids, ' + __recipes.length + ' recipes')
 	// a + b: 10 copper chains by spout (old jar) and 11 by fan (Copper Splashing), 3 steps each
-	check('a: 30 copper spout recipes', ids.filter(function (id) { return /^creativeoxidation:createfilling\/[a-z_]+$/.test(id) }).length === 30)
+	check('a: 30 copper spout recipes', ids.filter(function (id) { return /^creativeoxidation:createfilling\/[a-z_]+$/.test(id)
+		&& !/(copper_coating|oxidizer)$/.test(id) }).length === 30)
 	check('b: 33 copper splashing recipes', ids.filter(function (id) { return /^creativeoxidation:createsplashing\/[a-z_]+$/.test(id) }).length === 33)
 	check('b: Copper Splashing names kept', !!byId['creativeoxidation:createsplashing/copper_block_exposed']
 		&& !!byId['creativeoxidation:createsplashing/cut_copper_vertical_slab_oxidized'])
@@ -59,6 +60,16 @@
 	// f: the copper cauldron (blocks/new #16)
 	var ca = byId['creativeoxidation:shaped/copper_cauldron']
 	check('f: copper cauldron', ca && ca.out === 'creativeoxidation:copper_cauldron' && ca.in.join() === 'C C,C C,CCC', JSON.stringify(ca))
+
+	// g: the sprays (mod-integration #226)
+	;['copper_coating', 'oxidizer'].forEach(function (name) {
+		var mix = byId['creativeoxidation:createmixing/' + name + '_mixture']
+		check('g: ' + name + ' mixture', mix && mix.heated && mix.in.length === 4 && mix.out.amount === 250
+			&& mix.out.fluid === 'creativeoxidation:' + name + '_mixture', JSON.stringify(mix))
+		var spray = byId['creativeoxidation:createfilling/' + name]
+		check('g: ' + name + ' spray', spray && spray.out === 'creativeoxidation:' + name && spray.in[0] === 'minecraft:glass_bottle'
+			&& spray.in[1].fluid === 'creativeoxidation:' + name + '_mixture' && spray.in[1].amount === 250, JSON.stringify(spray))
+	})
 
 	var f = byId['creativeoxidation:createfilling/staged/create/fluid_pipe_exposed']
 	var fj = f && f.json

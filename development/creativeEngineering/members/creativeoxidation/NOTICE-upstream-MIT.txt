@@ -5,6 +5,10 @@ Create 0.5.1. Create: Oxidized is published under the MIT License (its mods.toml
 and the resources taken from it (lang, block tag, texture manifest, and in later phases its textures and partial
 models) keep that notice:
 
+The copper sprays (java package spray, textures/item/copper_coating.png and oxidizer.png, sounds/spray_use.ogg) come from
+Create: Waxed Up 1.0.0 (mod id waxedup, NeoForge 1.21.1), also by Mr.Mulle and published under the MIT License (its
+neoforge.mods.toml: license="MIT"), with the same notice:
+
 -------------------------------------------------------------------------------------------------------
 MIT License
 

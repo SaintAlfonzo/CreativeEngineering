@@ -19,6 +19,7 @@
 //      stage back (30); the axe takes no damage. Ids creativeoxidation:createdeploying/<result>_from_removing_wax and
 //      <result>_from_deoxidizing
 //   f. The copper cauldron (blocks/new #16), in the iron cauldron's shape
+//   g. The two sprays (mod-integration #226): mixtures from a heated mixer, 250 mB and a glass bottle make a spray
 ServerEvents.recipes(e => {
 	var i = global.item
 	var f = global.fluid
@@ -103,6 +104,12 @@ ServerEvents.recipes(e => {
 
 	// f
 	R.shaped(Item.of(i.copper_cauldron), ['C C', 'C C', 'CCC'], {C: i.ingot_copper}, e, 'copper_cauldron'); count++
+
+	// g
+	R.createMixing(Fluid.of(f.copper_coating_mixture, 250), [i.honeycomb, i.honeycomb, i.honeycomb, i.slime], e, 'copper_coating_mixture', 'heated'); count++
+	R.createMixing(Fluid.of(f.oxidizer_mixture, 250), [i.spider_eye, i.spider_eye, i.spider_eye, i.ingot_copper], e, 'oxidizer_mixture', 'heated'); count++
+	R.createFilling(Item.of(i.copper_coating), [i.glass_bottle, Fluid.of(f.copper_coating_mixture, 250)], e, 'copper_coating'); count++
+	R.createFilling(Item.of(i.oxidizer), [i.glass_bottle, Fluid.of(f.oxidizer_mixture, 250)], e, 'oxidizer'); count++
 
 	console.log('Creative Oxidation aging: ' + count + ' recipes')
 })

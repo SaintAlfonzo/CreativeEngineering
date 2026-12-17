@@ -14,6 +14,8 @@ public final class OxidationConfig {
 	public static final ForgeConfigSpec.BooleanValue WATER_AGING;
 	public static final ForgeConfigSpec.EnumValue<JeiItems> JEI;
 	public static final ForgeConfigSpec.BooleanValue CREATIVE_TAB;
+	public static final ForgeConfigSpec.IntValue COATING_USES;
+	public static final ForgeConfigSpec.IntValue OXIDIZER_USES;
 
 	/** What the item of a broken aged or waxed block keeps (R51). */
 	public enum Keeps {
@@ -59,6 +61,14 @@ public final class OxidationConfig {
 				.translation("creativeoxidation.config.creativeTab")
 				.define("creativeTab", false);
 		b.pop();
+		b.comment("Copper Coating Spray and Oxidizer Spray.").push("sprays");
+		COATING_USES = b.comment("Uses of one Copper Coating Spray.")
+				.translation("creativeoxidation.config.coatingUses")
+				.defineInRange("coatingUses", 128, 1, 1000000);
+		OXIDIZER_USES = b.comment("Uses of one Oxidizer Spray.")
+				.translation("creativeoxidation.config.oxidizerUses")
+				.defineInRange("oxidizerUses", 128, 1, 1000000);
+		b.pop();
 		SPEC = b.build();
 	}
 
@@ -92,5 +102,9 @@ public final class OxidationConfig {
 
 	public static boolean creativeTab() {
 		return SPEC.isLoaded() && CREATIVE_TAB.get();
+	}
+
+	public static int sprayUses(boolean coating) {
+		return SPEC.isLoaded() ? (coating ? COATING_USES : OXIDIZER_USES).get() : 128;
 	}
 }

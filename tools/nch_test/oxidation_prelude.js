@@ -9,10 +9,12 @@ function __kjs(kind) {
 	return function (out, input) {
 		var r = { kind: kind, out: out, in: Array.isArray(input) ? input : [input], id: null };
 		__recipes.push(r);
-		return { id: function (s) { r.id = String(s); return this }, keepHeldItem: function () { r.keepHeldItem = true; return this } };
+		return { id: function (s) { r.id = String(s); return this }, keepHeldItem: function () { r.keepHeldItem = true; return this },
+			heated: function () { r.heated = true; return this } };
 	};
 }
-__E.recipes = { create: { filling: __kjs('create.filling'), splashing: __kjs('create.splashing'), deploying: __kjs('create.deploying') } };
+__E.recipes = { create: { filling: __kjs('create.filling'), splashing: __kjs('create.splashing'), deploying: __kjs('create.deploying'),
+	mixing: __kjs('create.mixing') } };
 __E.shaped = __kjs('shaped');
 // every fluid exists (NCH._fluidExists reads the Forge registry through these two classes)
 Java.loadClass = function (n) {

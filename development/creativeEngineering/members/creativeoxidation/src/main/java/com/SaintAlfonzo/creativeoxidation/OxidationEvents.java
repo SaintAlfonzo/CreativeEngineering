@@ -2,6 +2,8 @@
 // Port of Create: Oxidized 1.0.0 (Mr.Mulle, MIT; NOTICE-upstream-MIT.txt).
 package com.SaintAlfonzo.creativeoxidation;
 
+import com.SaintAlfonzo.creativeoxidation.spray.CopperSprayItem;
+import com.SaintAlfonzo.creativeoxidation.spray.SprayEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.stats.Stats;
@@ -21,7 +23,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Hand interactions on staged blocks (P4): honeycomb waxes; an axe (any item that can AXE_SCRAPE) or Immersive
  * Weathering's steel wool (R6) takes the wax off first, then one stage back, and loses 1 durability. Waxed Up support
- * (upstream) is dropped: the mod is not in the pack. Deployers fire the same event, so they wax and scrape too.
+ * (upstream) is our own sprays ({@link SprayEvents}). Deployers fire the same event, so they wax and scrape too.
  */
 public final class OxidationEvents {
 	private static final ResourceLocation STEEL_WOOL = new ResourceLocation("immersive_weathering", "steel_wool");
@@ -45,6 +47,10 @@ public final class OxidationEvents {
 
 	private static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
 		ItemStack stack = event.getItemStack();
+		if (stack.getItem() instanceof CopperSprayItem spray) {
+			SprayEvents.onUse(event, spray);
+			return;
+		}
 		OxidationRules.Tool tool = toolOf(stack);
 		if (tool == null || !OxidationConfig.enabled()) return;
 		Level level = event.getLevel();

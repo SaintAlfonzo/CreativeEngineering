@@ -151,6 +151,21 @@ public class CreativeOxidationTest {
 		check(cauldron.isRandomlyTicking(cauldron.with(old, water, 1)) && !cauldron.isRandomlyTicking(old) && !cauldron.isRandomlyTicking(cauldron.with(old, lava, 3)),
 				"random ticks only with water to lose");
 
+		// sprays (mod-integration #226)
+		var wax = com.SaintAlfonzo.creativeoxidation.spray.Treatment.WAX;
+		var age = com.SaintAlfonzo.creativeoxidation.spray.Treatment.OXIDIZE;
+		check(wax.nextPaths("tall_ec_exposed_copper_door").equals(List.of("tall_ec_waxed_exposed_copper_door"))
+				&& wax.nextPaths("chipped_copper_anvil").equals(List.of("waxed_chipped_copper_anvil")) && wax.nextPaths("waxed_copper_door").isEmpty(),
+				"coating: names of the waxed block");
+		check(age.nextPaths("tall_ec_weathered_copper_door").equals(List.of("tall_ec_oxidized_copper_door"))
+				&& age.nextPaths("chipped_copper_anvil").contains("chipped_exposed_copper_anvil") && age.nextPaths("copper_fence").contains("exposed_copper_fence")
+				&& age.nextPaths("oxidized_copper_fence").isEmpty() && age.nextPaths("waxed_copper_fence").isEmpty(), "oxidizer: names of the next stage");
+		check(wax.treatItem(new ItemStack(Items.COPPER_BLOCK)).is(Items.WAXED_COPPER_BLOCK) && age.treatItem(new ItemStack(Items.COPPER_BLOCK)).is(Items.EXPOSED_COPPER)
+				&& age.treatItem(new ItemStack(Items.OXIDIZED_COPPER)).isEmpty() && age.treatItem(new ItemStack(Items.WAXED_COPPER_BLOCK)).isEmpty()
+				&& wax.treatItem(new ItemStack(Items.IRON_BLOCK)).isEmpty(), "sprays on vanilla copper items");
+		check(wax.applies(Blocks.CUT_COPPER_STAIRS.defaultBlockState()) && age.applies(Blocks.WEATHERED_COPPER.defaultBlockState())
+				&& !age.applies(Blocks.OXIDIZED_COPPER.defaultBlockState()) && !wax.applies(Blocks.WAXED_COPPER_BLOCK.defaultBlockState())
+				&& !age.applies(Blocks.COPPER_ORE.defaultBlockState()) && !wax.applies(Blocks.COPPER_ORE.defaultBlockState()), "sprays: which blocks they change");
 
 		// chances
 		check(OxidationRules.attemptChance(0.0) == 0.0, "speedFactor 0: no attempts");
