@@ -980,6 +980,6 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `summon` with NBT skips the mob's own spawn setup: a Minecraft Comes Alive villager then has no skin (purple and black).
   Summon it plain, then `data merge`.
 
-- (r1219a) A deployer takes its held item from `Inventory:[{Slot:0b,...}]` in the `setblock` data, read once before its first tick; `HeldItem` is only for the client, and a later `data merge` does nothing.
+- (r1219a) A deployer takes its held item from `Inventory:[{Slot:0b,...}]` in the `setblock` data, read once before its first tick; `HeldItem` is only for the client, and a later `data merge` does nothing. Add `Mode:"USE"`: without it the deployer is in punch mode and leaves depots and belts alone (r1219c).
 - (r1219a) `cdevtest use` prints the new `state=` too: a `count state=...` over use and state lines counts each target once more.
 - (r1219a) The server world folder is `level-name` in server.properties (the run name), not `world/`: read it before writing files such as `computercraft/computer/N/startup.lua`.
