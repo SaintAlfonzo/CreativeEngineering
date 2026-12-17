@@ -84,6 +84,8 @@ extensive testing will be needed for these respawn/lantern mechanics".
 | PET-55 | "cats grace - add invisibility when not moving" | Cat's Grace also gives Invisibility while its holder is not moving (adds to PET-41). Build default, not ruled: starts after 1 s without moving, ends on the first movement; looking around does not count | 2026-12-15 | chat 2026-12-15 |
 | PET-56 | D6: "use the calico cat face for the icon"; "whisker texture should be given" | Cat's Grace effect icon is the calico cat face, a placeholder for now: a copy of FTB Chunks' 8x8 cat face (`ftbchunks:textures/faces/minecraft/cat.png`, human art, no edit); the whisker item uses `todo/cat_whisker/cat_whisker_2.png` as delivered | 2026-12-15 | chat 2026-12-15 |
 | PET-57 | D8: "3 seconds, end on attack or use"; install now; wardrobe fix after whiskers | Cat's Grace Invisibility starts after 3 s without moving and ends on the first movement, an attack, an item use or opening a container (replaces the PET-55 default of 1 s); looking around does not count. Jars installed now; the Portable Wardrobe fix (`mod-integration #217`) follows whiskers | 2026-12-15 | AskUserQuestion 2026-12-15 |
+| PET-58 | Leftover rows: "Cat item behavior, Share a pet in chat, Rest of Cozy Cats pass" | Built in this run: `mob-and-block-tweaks #9`, `#10`, `mod-integration #133`, `#6` (widens PET-53). `mod-integration #136` (central Curios slots) was not picked and stays out | 2026-12-16 | AskUserQuestion 2026-12-16 |
+| PET-59 | "shift + t to share item hovered over, mob hovered over" | Shift + T shares in chat: in a screen the item under the cursor, in the world the mob looked at | 2026-12-16 | AskUserQuestion 2026-12-16 |
 
 ## Cozy effects on the DI path (C1, PET-47)
 
