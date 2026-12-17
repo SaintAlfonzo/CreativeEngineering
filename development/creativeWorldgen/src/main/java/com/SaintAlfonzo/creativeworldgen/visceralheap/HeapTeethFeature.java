@@ -12,8 +12,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
@@ -23,7 +21,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Feature {@code creativeworldgen:heap_teeth} (row mod-integration #195, plan_scratchpad_1214.md R39): teeth of bone blocks
- * in the Visceral Heap, standing on the floor or hanging from the ceiling. A sharp one tapers to a point and leans a
+ * ({@link HeapBone}) in the Visceral Heap, standing on the floor or hanging from the ceiling. A sharp one tapers to a point and leans a
  * little; a round one keeps its width and has a rounded end. It starts in open air, looks up or down for a surface of the
  * {@code base} blocks and fills only air, so it never cuts into the flesh or blocks the far side.
  */
@@ -84,7 +82,6 @@ public final class HeapTeethFeature extends Feature<HeapTeethFeature.Config> {
 		radius = Math.min(radius, 2.6F);
 		float leanX = sharp ? (random.nextFloat() - 0.5F) * 0.5F : 0.0F;
 		float leanZ = sharp ? (random.nextFloat() - 0.5F) * 0.5F : 0.0F;
-		BlockState bone = Blocks.BONE_BLOCK.defaultBlockState();
 		// one block into the surface, so a tooth on a slope has no gap under its edge
 		for (int h = -1; h < height; h++) {
 			float t = Math.max(0, h) / (float) height;
@@ -96,7 +93,7 @@ public final class HeapTeethFeature extends Feature<HeapTeethFeature.Config> {
 				for (int dz = -w; dz <= w; dz++) {
 					if (dx * dx + dz * dz > r * r + 0.3F) continue;
 					pos.setWithOffset(root, x0 + dx, dir * (h + 1), z0 + dz);
-					if (level.isEmptyBlock(pos)) level.setBlock(pos, bone, Block.UPDATE_CLIENTS);
+					if (level.isEmptyBlock(pos)) level.setBlock(pos, HeapBone.next(random), Block.UPDATE_CLIENTS);
 				}
 			}
 		}

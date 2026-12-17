@@ -53,6 +53,7 @@ public class WorldgenMixinPlugin extends GatedMixinPlugin {
 			Map.entry("HeapModBiomesMixin", BOP),
 			Map.entry("HeapModVanillaCompatMixin", BOP),
 			Map.entry("HeapFleshTendonFeatureMixin", BOP),
+			Map.entry("HeapBoneSpineFeatureMixin", BOP),
 			Map.entry("HeapItemsTabMixin", BOP),
 			Map.entry("HeapColorHandlerMixin", BOP),
 			Map.entry("HeapEntityRendererHandlerMixin", BOP),

@@ -297,6 +297,7 @@ public final class CWGConfig {
 		public final DistantCfg distant;
 		public final FirstTickWaterCfg firstTickWater;
 		public final SnowDriftsCfg snowDrifts;
+		public final VisceralHeapCfg visceralHeap;
 		public final ForgeConfigSpec.BooleanValue sandDunes;
 		public final ForgeConfigSpec.IntValue waystoneDistance;
 
@@ -322,6 +323,7 @@ public final class CWGConfig {
 			distant = new DistantCfg(b);
 			firstTickWater = new FirstTickWaterCfg(b);
 			snowDrifts = new SnowDriftsCfg(b);
+			visceralHeap = new VisceralHeapCfg(b);
 			sandDunes = b.comment("Low, wide sand dunes in deserts and badlands (4 to 16 sand layers; needs Immersive Weathering).")
 					.define("sandDunes", true);
 			waystoneDistance = b.comment("Least distance in blocks between two waystones that generate as part of a structure (villages, waystone",
@@ -1083,6 +1085,17 @@ public final class CWGConfig {
 			corpseIronShare = b.comment("Share of a stray corpse's armor that is iron; the rest is leather.")
 					.defineInRange("corpseIronShare", 0.25, 0.0, 1.0);
 			b.pop(); // snow_drifts
+		}
+	}
+
+	public static final class VisceralHeapCfg {
+		public final ForgeConfigSpec.DoubleValue crackedBoneShare;
+
+		private VisceralHeapCfg(ForgeConfigSpec.Builder b) {
+			b.comment("The Visceral Heap (Nether). Only chunks generated afterwards change.").push("visceral_heap");
+			crackedBoneShare = b.comment("Share of the bone blocks in teeth and bone spines that are cracked bone (needs Philips Ruins).")
+					.defineInRange("crackedBoneShare", 0.35, 0.0, 1.0);
+			b.pop(); // visceral_heap
 		}
 	}
 
