@@ -76,3 +76,27 @@ ItemEvents.modification(e => {
 	if (!global.has('hearthandharvest')) return
 	e.modify(global.item.street_corn, it => it.setFoodProperties(fb => fb.effect(global.effect.fire_resistance, 600, 0, 1.0)))
 })
+
+// Spicy foods give Spicy instead of Fire Resistance (temperature #130, CA-15; Creative Atmosphere gives Spicy on eating
+// to #creativeatmosphere:food/spicy). Same key pattern as that tag's, in kubejs/data/creativeatmosphere/kubejs/tags/
+// temperature_tags.js: change both.
+ItemEvents.modification(e => {
+	if (!global.has('creativeatmosphere')) return
+	var $SpicyRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+	var $SpicyRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+	var resistance = global.effect.resolve(global.effect.fire_resistance)
+	var done = []
+	Object.keys(global.food).forEach(k => {
+		var id = global.food[k]
+		if (!/chili|curry|ghost_pepper/.test(k) || typeof id !== 'string' || id.charAt(0) === '#') return
+		var item = $SpicyRegistries.ITEMS.getValue(new $SpicyRL(id))
+		var food = item ? item.getFoodProperties() : null
+		if (!food) return
+		var has = false
+		food.getEffects().forEach(pair => { if (pair.getFirst().getEffect().equals(resistance)) has = true })
+		if (!has) return
+		e.modify(id, it => it.setFoodProperties(fb => fb.removeEffect(resistance)))
+		done.push(id)
+	})
+	console.log('[food values] Fire Resistance taken off ' + done.length + ' spicy foods: ' + done.join(', '))
+})

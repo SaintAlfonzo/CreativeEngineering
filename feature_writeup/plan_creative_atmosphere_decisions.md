@@ -57,3 +57,5 @@ Smaller choices the brief left open, also (agent default, 2026-12-17):
   Fire Resistance and a fermented spider eye.
 - `temperature #130`: Cold Sweat's two old potions are no longer registered, where the brief had them renamed and hidden in JEI;
   old bottles load through the swap list like every other old id.
+- `temperature #130`: "instead of giving Fire Resistance" (CA-15) covers every dish that gives Spicy: each loses its own Fire
+  Resistance (Blazing Chili and its can, for example), other effects stay (agent default, 2026-12-17; found by CSW-80).

@@ -313,7 +313,7 @@ sleep 6
 expect f2 has the following entity data: 32\.5d
 > effect clear f1
 > effect clear f2
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]"
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]"
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > effect give f1 minecraft:fire_resistance 1200 0
@@ -356,7 +356,7 @@ pace 0.3
 > weather clear
 > season set MID_SUMMER
 > time set noon
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]"
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[40.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]"
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > cdevtest tag item creativeatmosphere:food/spicy
@@ -413,17 +413,18 @@ sleep 5
 > cdevtest player c80a
 > cdevtest player c80f
 > cdevtest player c80n
-sleep 19
+sleep 15
 > say SPICY body_end
+> cdevtest player c80
 > data get entity c80 ForgeData."creativeatmosphere:body_temperature"
-sleep 5
+sleep 9
 > say SPICY 34s
 > cdevtest player c80
 > cdevtest player c80a
 > cdevtest player c80f
 expect name=c80 .*effects=\S*creativeatmosphere:spicy:0:(5\d\d|600)\b
 reject name=c80 .*effects=\S*(heat_immunity|fire_resistance)
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]"
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]"
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > pbot vulnerable c80n off
