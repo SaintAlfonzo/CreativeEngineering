@@ -15,7 +15,7 @@ D61, D62, D71 and D87 and the approval of [design_mca_clothes.md](design_mca_clo
 decisions fields of `ports/featureporting #2`, `mod-integration #202`, `biomes #29` and `mod-integration #210`. D97 is
 ruled (R95): the climate-family direction (`sky-structures #3`) replaces it.
 
-Open since 2026-12-17: D100 to D136 (no D109), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
+Open since 2026-12-17: D100 to D139 (no D109), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
 a default, marked "(agent default, 2026-12-17)", that a build follows until you answer. D117 to D121 belong to the review you
 asked for in R100: nothing is built from them before your answer.
 
@@ -48,6 +48,9 @@ asked for in R100: nothing is built from them before your answer.
 | D130 `mod-integration #200` | A small colony claims the place and a big one is in range: which notices? | the big one, as you ruled that small ones stay quiet then (R13) | the one claiming the place |
 | D131 `mod-integration #200` | Which blocks count as stepped on? | the one a player stands on, looked at twice a second while on the ground; standing still counts once | only blocks walked over |
 | D113 `misc-gameplay #11` | R20 takes AFK players out of the sleep count, R74 counts them; "AFK gains" is not defined | an AFK player counts as asleep, but only when somebody really sleeps; no experience orbs and no fishing catch while AFK; part of Creative Compat; also on in singleplayer | other gains |
+| D137 `misc-gameplay #11` | Who gets the AFK test without a command? | survival and adventure players whose game has Creative Compat; creative and spectator players, bots and fake players never (`/afktest start` still works on anybody) | creative players too |
+| D138 `misc-gameplay #11` | What do the three kinds show? | boats (every wood, chest boats too), minecarts (five kinds), the bell; the other items are common vanilla things (food, tools, ingots) | other kinds |
+| D139 `tnt-and-portal #42` | The brief puts the option in a client file, but Creative Compat has one file for both sides | `netherPortalView` sits in `config/creativecompat-common.toml`, section `[immersive_portals]`; each player sets it in the file of their own game | a new client file |
 | D114 `mob-and-block-tweaks #11` | R85 trusts "any rank in a village". The game gives every newcomer the rank Peasant, so that would open all inventories to everyone | Merchant, the first rank a player earns | Peasant, as written |
 
 ## Roads
