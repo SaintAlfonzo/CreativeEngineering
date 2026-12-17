@@ -1,0 +1,15 @@
+// creativePaths: Creative Paths (mod id creativepaths), the Via Romana addon (mod-integration #212, design
+// feature_writeup/design_via_romana_addon.md, brief feature_writeup/briefs/misc_2026-12-17.md section 13).
+// Shared Forge setup comes from build-logic/src/main/groovy/ce.forge-mod.gradle.
+// Skeleton: not in settings.gradle yet, so nothing builds it; session 1 adds it there.
+plugins {
+	id 'ce.forge-mod-refmap'
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// Via Romana 1.1.3 is referred to by event, block entity data and resource location only: no compile dependency.
+}

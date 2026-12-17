@@ -58,6 +58,7 @@ FAST_LIMIT = 15.0
 TEST_EST = {
 	'test_bee_nests': 12,
 	'test_afk': 1,
+	'test_paths': 1,
 	'test_brain_freeze': 1,
 	'test_brewing_heat': 1,
 	'test_cd_food': 2,
