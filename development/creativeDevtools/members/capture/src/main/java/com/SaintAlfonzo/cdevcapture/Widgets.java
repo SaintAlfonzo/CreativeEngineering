@@ -320,6 +320,9 @@ final class Widgets {
 					note = "pause menu";
 				} else {
 					KeyMapping.click(key);
+					// as KeyboardHandler does: some mods (FTB Chunks) open their screen from this event, not from the mapping
+					ForgeHooksClient.onKeyInput(key.getValue(), 0, InputConstants.PRESS, mods);
+					ForgeHooksClient.onKeyInput(key.getValue(), 0, InputConstants.RELEASE, mods);
 					note = "mapping click " + key.getName();
 				}
 			} finally {
