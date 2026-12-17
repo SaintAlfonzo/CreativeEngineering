@@ -132,6 +132,7 @@ ServerEvents.tags('block', e => {
 	t.addMatching(e, runner.grating, [
 		item.grate, 'everythingcopper:*copper_grate', 'design_decor:*_catwalk', item.ornate_grate,
 		'createdeco:*_catwalk', 'createdeco:*_catwalk_stairs', 'create:*_scaffolding', item.steel_mesh_trapdoor,
+		item.rose_gold_catwalk, item.rose_gold_catwalk_stairs,
 		'/^immersiveengineering:(slab_|stairs_)?(alu|steel)_scaffolding_(grate_top|standard)$/',
 		'engineersdecor:steel_catwalk*', item.steel_floor_grating,
 		'/^dustrial_decor:(chain|iron_bar)_trapdoor$/',
@@ -162,6 +163,8 @@ ServerEvents.tags('block', e => {
 		item.unobtanium_block, item.block_manasteel, item.block_terrasteel, item.block_elementium,
 		item.vanadium_block, item.block_felsic, item.block_rose_gold, 'create_dd:dark_metal_*',
 		'createdeco:*_sheet_*', 'createdeco:*_hull', item.block_cast_iron, 'createdeco:*_mesh_fence', 'createdeco:*_trapdoor',
+		item.rose_gold_sheet_metal, item.rose_gold_sheet_slab, item.rose_gold_sheet_slab_vert, item.rose_gold_sheet_stairs,
+		item.rose_gold_hull, item.rose_gold_mesh_fence,
 		'/^create_things_and_misc:(brass_(brick|tile)[a-z_]*|sturdy_sheet_[a-z_]+)$/',
 		'create_compressed:*_sheet_block', '/^create_compressed:(shaft_bundle|mechanism_block)$/',
 		'/^design_decor:([a-z_]+_)?metal_(sheet|plate)[a-z_]*$/', 'design_decor:*_floor', 'design_decor:*_railing',
@@ -557,6 +560,8 @@ ServerEvents.tags('block', e => {
 		'@ends_delight', '@endersdelight', '@nethersdelight', '@miners_delight', '@oceanic_delight', '@farmersrespite',
 		'@corn_delight', '@salt', '@tintedcampfires', '@buzzier_bees', '@biomesoplenty', '@geode', '@diamethysts',
 		'@nock_enough_arrows', 'everythingcopper:*copper_lamp',
+		item.rose_gold_bars, item.rose_gold_ladder, item.rose_gold_support, item.yellow_rose_gold_lamp, item.red_rose_gold_lamp,
+		item.green_rose_gold_lamp, item.blue_rose_gold_lamp,
 		item.dragon_egg, 'minecraft:*_head', 'minecraft:*_skull', item.flower_pot, item.end_rod,
 		'minecraft:*_stained_glass_pane', item.light, item.sculk_vein, item.glow_lichen,
 		// bars, chains, ladders, lanterns, candles and other small blocks (TODO blockrunner #20)

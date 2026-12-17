@@ -8,7 +8,7 @@
 // creativeengineering:gloved_chest: chestplates that give safe hands on live blocks (electrified/Rows.java).
 ;(() => {
 	const MODS = '(?:minecraft|create|createdeco|everythingcopper|metalfences|gates|supplementaries|immersive_weathering|quark'
-		+ '|immersiveengineering|immersiveposts|davebuildingmod|engineersdecor|dustrial_decor|mca)'
+		+ '|immersiveengineering|immersiveposts|davebuildingmod|engineersdecor|dustrial_decor|mca|creativeengineering)'
 	const WORD = '(?:(?:waxed|polished|locked|exposed|weathered|oxidized|rusted|rusty|bolted|engraved|barbed|chiseled|cut)_)'
 	const PRE = WORD + '*'
 	const COLOR = '(?:(?:white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)_)?'

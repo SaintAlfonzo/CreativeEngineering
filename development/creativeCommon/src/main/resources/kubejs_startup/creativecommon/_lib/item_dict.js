@@ -1681,6 +1681,23 @@ i.wire_coil_block_rose_gold = i.na;
 	i.coil_block_rose_gold = i.na;
 i.spring_rose_gold = 'vintageimprovements:rose_gold_spring';
 i.small_spring_rose_gold = 'vintageimprovements:small_rose_gold_spring';
+
+// Rose gold building blocks after Create Deco's gold set (metal-and-materials #4; creativeengineering decor/RoseGoldDecor)
+i.rose_gold_sheet_metal      = 'creativeengineering:rose_gold_sheet_metal';
+i.rose_gold_sheet_slab       = 'creativeengineering:rose_gold_sheet_slab';
+i.rose_gold_sheet_slab_vert  = 'creativeengineering:rose_gold_sheet_slab_vert';
+i.rose_gold_sheet_stairs     = 'creativeengineering:rose_gold_sheet_stairs';
+i.rose_gold_bars             = 'creativeengineering:rose_gold_bars';
+i.rose_gold_mesh_fence       = 'creativeengineering:rose_gold_mesh_fence';
+i.rose_gold_hull             = 'creativeengineering:rose_gold_hull';
+i.rose_gold_catwalk          = 'creativeengineering:rose_gold_catwalk';
+i.rose_gold_catwalk_stairs   = 'creativeengineering:rose_gold_catwalk_stairs';
+i.rose_gold_ladder           = 'creativeengineering:rose_gold_ladder';
+i.rose_gold_support          = 'creativeengineering:rose_gold_support';
+i.yellow_rose_gold_lamp      = 'creativeengineering:yellow_rose_gold_lamp';
+i.red_rose_gold_lamp         = 'creativeengineering:red_rose_gold_lamp';
+i.green_rose_gold_lamp       = 'creativeengineering:green_rose_gold_lamp';
+i.blue_rose_gold_lamp        = 'creativeengineering:blue_rose_gold_lamp';
 //Any Tags
 i.any_dust_gold = "#forge:dusts/gold";
 i.any_nugget_gold = "#forge:nuggets/gold";
