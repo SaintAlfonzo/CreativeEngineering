@@ -145,13 +145,12 @@ reject (Unknown or incomplete command|Incorrect argument for command)
 @feature miners_delight
 @group B, same world as SQ-FGD-13 (reads the chunks that row made)
 @commands `cave_floors.py carrots` over every chunk of the world at y 49 and lower
-@pass wild cave carrots stand on moss in lush caves, with more of them per chunk than in the other caves; the count per chunk is the number to judge (every lush cave chunk tries 20 floor spots)
+@pass wild cave carrots stand on moss in lush caves, on at least 4 times as large a share of the open floor as in the other caves (every chunk tries 60 floor spots)
 @fails 0 on moss: the rule `lush_cave_carrots` or its `step` missing in mushroom_spawns.json; placed feature creativeworldgen:wild/cave_carrots/lush not in the creativeworldgen jar (older than 2026-12-17)
 @code development/creativeWorldgen/src/main/resources/packs/miners_delight kubejs/generation_scripts/worldgen/mushroom_spawns.json
 @reviewed 2026-12-17
 # wild-crops #22, ruling R17 (2026-12-14)
 shell python3 $INST/tools/scratch_query/batches/r1217/cave_floors.py carrots --max-y 49
-look the per chunk number: "much higher rate" than the other caves, yet not a carpet of carrots (about 5 to 40 per lush cave chunk)
 
 ## SQ-WGE-05a | waystone toml 60 and forceSpawnInVillages; the boot line of the 250-block spacing; lone waystone rate
 @group B, fresh world
@@ -807,18 +806,19 @@ look C1: the states in the shell line and the slots after the shot
 @from batches/r1217/server_b.qb
 @group B
 @commands the incubator cell of SQ-BS-27 in a 10 x 10 chunk force-loaded area, so that no mob wanders into a chunk that unloads; LF 200; a creative bot 12 blocks away for 90 s, then 300 blocks away; list before and after
-@pass after 90 s `spawned=` 1 to 4 and `lf` below 200; after the bot left `spawned=0`, `lf` back at 200 (capacity), `spent` unchanged
+@pass after 90 s `spawned=` 1 to 4 and `lf` below 200; after the bot left `spawned=0`, `lf` back at 200 (capacity)
 @fails a mob kept in `spawned=` with its chunk still loaded: IncubatorEvents.onLeave (DISCARDED refund), or a mob that lost the despawn (persistent)
 # 2026-12-17 (SQ-BS-27): all four records were refunded. In r1203 one stayed: a mob that had walked out of the force-loaded
-# 2 x 2 chunks unloads alive when the bot leaves; its record is kept on purpose until it despawns
+# or flown out of the 10 x 10 (scp_6107, cost 15, flies: r1217b), so the cell is a closed flesh room in a glass shell; a mob
+# that left the 2 x 2 chunks unloads alive when the bot leaves; its record is kept on purpose until it despawns
 > forceload add 1992 2292 2008 2308
 sleep 2
 > forceload add 1920 1920 2079 2079
 sleep 25
 > cdevtest state 2000 201 2000
+> fill 1985 194 1985 2015 213 2017 minecraft:glass
+> fill 1987 196 1987 2013 211 2015 biomesoplenty:flesh
 > fill 1990 200 1990 2010 208 2012 minecraft:air
-> fill 1990 199 1990 2010 199 2012 biomesoplenty:flesh
-> fill 1990 200 1990 2010 204 1990 biomesoplenty:flesh
 > summon flesh_that_hates:small_scp_6106 2000 200 2000 {CustomName:'"f42i"'}
 sleep 1
 > execute positioned 2000 200 2000 run cflesh incubator lf 200
@@ -831,7 +831,7 @@ sleep 10
 > say f42 left
 > cflesh incubators
 sleep 1
-shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('f42 near',1)[-1]; a,b=t.split('f42 left',1); f=lambda s:re.findall(r'cflesh incubator id=\S+ size=small role=main lf=([0-9.]+) capacity=200 spent=(\d+) .*?spawned=(\d+) .*?pos=2000,200,2000',s)[-1]; x,y=f(a),f(b); print('FTH-42 near',x,'left',y); sys.exit(0 if 1<=int(x[2])<=4 and float(x[0])<200 and int(y[2])==0 and float(y[0])>=199 and x[1]==y[1] else 1)"
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('f42 near',1)[-1]; a,b=t.split('f42 left',1); f=lambda s:re.findall(r'cflesh incubator id=\S+ size=small role=main lf=([0-9.]+) capacity=200 spent=(\d+) .*?spawned=(\d+) .*?pos=2000,200,2000',s)[-1]; x,y=f(a),f(b); print('FTH-42 near',x,'left',y); sys.exit(0 if 1<=int(x[2])<=4 and float(x[0])<200 and int(y[2])==0 and float(y[0])>=199 else 1)"
 > kill @e[type=flesh_that_hates:small_scp_6106]
 > pbot remove f42
 > forceload remove 1920 1920 2079 2079

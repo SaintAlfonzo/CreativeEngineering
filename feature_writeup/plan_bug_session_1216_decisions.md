@@ -55,7 +55,8 @@ Taken to keep going; each stands unless the owner says otherwise.
   quarter of the old size; on the moss of lush caves 1 in 15 chunks with 12 spots, in place of grass and moss carpet.
 - **Ruling R16** (agent default, 2026-12-17): rooted dirt patches roll 1 in 24 chunks outside lush caves, 2 to 4 blocks in radius,
   a quarter of the patch under mushrooms.
-- **Ruling R17** (agent default, 2026-12-17): lush caves try 20 spots for wild cave carrots in every chunk, Y 44 at most.
+- **Ruling R17** (agent default, 2026-12-17): lush caves try 60 spots for wild cave carrots in every chunk, Y 44 at most
+  (first 20; r1217b measured 2.7 times the rate of other caves per open floor block, 60 aims at about 8 times).
 - **Ruling R20** (agent default, 2026-12-17): the 250 blocks are a config value, `[worldgen] waystoneDistance`. Waystones' list of
   placed waystones is cleared when a world closes, so one world no longer thins out the waystones of the next.
 - **CQ-FX-03** (agent default, 2026-12-17): while a Trinket Case is open, its own number key does nothing over any slot,

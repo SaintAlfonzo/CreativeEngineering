@@ -242,9 +242,10 @@ rule (`forge:none`); it is skipped without the mod.
   `tools/test_mushroom_spawns.sh` fails if any carrot band's height range tops 44.
 - The rates are a first guess from the owner's words (very common near 0, less common but not rare near 32 to 48
   and -64), compared with the mod's own 1 in 3 chunks over Y -54 to 48. `MND-32` tunes them.
-- **Lush caves (built 2026-12-17, R17 of plan_scratch_fixes_1213.md, `wild-crops #22`):** a second placed feature tries 20
-  spots for wild cave carrots on the moss of lush caves in every chunk, Y 44 at most. Its rate is an agent default; the
-  count in a new world is a run 2 reading (`MND-32`).
+- **Lush caves (built 2026-12-17, R17 of plan_scratch_fixes_1213.md, `wild-crops #22`):** a second placed feature tries 60
+  spots for wild cave carrots on the moss of lush caves in every chunk, Y 44 at most. Its rate is an agent default. With 20
+  spots 3.0 percent of the open moss floor carried a carrot against 1.1 percent of the stone floors of other caves (r1217b),
+  too little for "much higher"; 60 spots aim at about 9 percent (`MND-32`).
 - The wild carrots are still the mod's own block: with the 1.1.2 jar the rule works now, and keeps working after the
   port (same block id `miners_delight:wild_cave_carrots`).
 

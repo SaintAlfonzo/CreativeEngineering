@@ -135,3 +135,10 @@ Steps 5 to 8 (`perf/runs/r1217b/s04_res` to `s07_res`), judged 2026-12-17. Count
 | SQ-WGE-14 | PASS | 3 of 4 ruins have an own waystone (19, 19, 22 blocks from the locate point, standing on corundum), ruin B has none because a waystone stands 79 blocks away (D8); distance from the ruin centre and name screen need a client look |
 
 BF-FIX CR-119, SQ-FTH-36: causes above, fixes in `batches/r1217/run2_server.qb` (line 107 and the section 4 `@@prep` line 747); `qrun.py lint --rows` clean; ids appended to `perf/runs/r1217b/rerun.txt`.
+
+Second look by the orchestrator (2026-12-17), two verdicts changed:
+
+- **SQ-FTH-42: BATCH-FAULT, not FAIL.** 200 - 160 spent + 145 refunded + 5.5 passive gain = 190.5, so one mob of cost 15 is missing.
+  That is `scp_6107`, a flyer that left the force-loaded area; the record of an unloaded mob is kept on purpose. The row uses a closed room now.
+- **SQ-BS-41: FAIL confirmed, with a better measure.** Per open floor block, lush cave moss carries 3.0 percent and stone floors of
+  other caves 1.1 percent. The feature tries 60 spots now (was 20) and the row asks for 4 times the rate. Both are in `rerun.txt`.

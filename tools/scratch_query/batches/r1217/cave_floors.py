@@ -52,6 +52,38 @@ def read(wanted, max_y):
 	return found, chunks, lush_chunks
 
 
+def floor_rates(max_y=44, files=8):
+	"""Share of open cave floor blocks under a carrot: moss in lush caves, stone floors elsewhere. Chunk counts mislead: most
+	chunks with the lush caves biome have no open lush cave. Reads the first region files only."""
+	plant = next(iter(CARROT))
+	free = {'minecraft:air', 'minecraft:cave_air', 'minecraft:grass', 'minecraft:moss_carpet', plant}
+	ground = STONE | {'minecraft:dirt'}
+	level = [l.split('=', 1)[1].strip() for l in open('server.properties') if l.startswith('level-name=')][0]
+	floor = collections.Counter(); grown = collections.Counter()
+	for f in sorted(glob.glob(os.path.join(level, 'region', '*.mca')))[:files]:
+		for d in R.chunks(f):
+			if not R.full(d): continue
+			secs = {s.get('Y'): s for s in d.get('sections') or []}
+			below = None
+			for sy in range(-4, max_y // 16 + 1):
+				pal, idx = R.section_blocks(secs.get(sy) or {})
+				if not pal:
+					below = None
+					continue
+				for dy in range(16):
+					y = sy * 16 + dy
+					if y > max_y: break
+					layer = [pal[idx[(dy << 8) | i]] if idx is not None else pal[0] for i in range(256)]
+					for i in range(256) if below else ():
+						moss = below[i] == 'minecraft:moss_block'
+						if layer[i] not in free or not (moss or below[i] in ground): continue
+						if moss != (R.biome_at(secs, i & 15, y, i >> 4) == 'minecraft:lush_caves'): continue
+						floor[moss] += 1
+						grown[moss] += layer[i] == plant
+					below = layer
+	return tuple(grown[k] / floor[k] if floor[k] else 0.0 for k in (True, False))
+
+
 def main():
 	mode = sys.argv[1] if len(sys.argv) > 1 else ''
 	if mode not in ('fungi', 'carrots'): sys.exit(__doc__)
@@ -87,7 +119,9 @@ def main():
 		check('wild cave carrots on lush cave moss: %d, %.2f per chunk with lush caves' % (n, per), n > 0)
 		o = total(CARROT, lush=False)
 		print('  information: %d elsewhere, %.3f per chunk' % (o, o / chunks if chunks else 0.0))
-		check('lush caves hold more per chunk than the rest', per > (o / chunks if chunks else 0.0))
+		rate = floor_rates()
+		check('carrots per open floor block: lush moss %.4f, stone of other caves %.4f; lush at least 4 times as many' % rate,
+			rate[0] >= 4 * rate[1] > 0)
 	sys.exit(1 if bad else 0)
 
 

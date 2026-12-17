@@ -22,7 +22,7 @@
     "    caves; a rolled cave chunk tries 8 floor spots;",
     "  lush cave colonies on moss 1 in 15 each, 12 floor spots. No colony on clay anywhere (owner, 2026-12-14).",
     "Cave carrots (Miner's Delight) are the cave_carrots rule: three Y bands (core -24 to 24 1 in 2 chunks, deep -64 to -25 1 in 5,",
-    "    high 25 to 44 1 in 8; 8 floor spots tried per rolled chunk), nothing above Y 48; on lush cave moss every chunk, 20 spots. Placed features: placed_feature/wild/cave_carrots/.",
+    "    high 25 to 44 1 in 8; 8 floor spots tried per rolled chunk), nothing above Y 48; on lush cave moss every chunk, 60 spots. Placed features: placed_feature/wild/cave_carrots/.",
     "Vanilla's own brown and red patches and huge mushrooms are not touched."
   ],
   "rules": {
@@ -105,7 +105,7 @@
       "step": "vegetal_decoration",
       "add": ["minecraft:lush_caves"],
       "features": ["creativeworldgen:wild/cave_carrots/lush"],
-      "notes": "Only on moss: every chunk, 20 cave floor spots tried, Y 44 at most, in place of grass and moss carpet (wild-crops #22, owner, 2026-12-14). Comes on top of the three bands of cave_carrots."
+      "notes": "Only on moss: every chunk, 60 cave floor spots tried, Y 44 at most, in place of grass and moss carpet (wild-crops #22, owner, 2026-12-14). Comes on top of the three bands of cave_carrots."
     },
     "cave_carrots": {
       "label": "Cave Carrots (caves)",
