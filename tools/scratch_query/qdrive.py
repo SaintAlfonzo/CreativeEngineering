@@ -782,6 +782,9 @@ def main(argv):
 		print(__doc__)
 		return 2
 	cmd, run = argv[0], argv[1]
+	if run.startswith('-'):
+		print(__doc__)
+		sys.exit('not a run name: %s' % run)
 	if cmd == 'watchdog':
 		pid, out = int(argv[1]), argv[2]
 		while True:
