@@ -29,6 +29,7 @@ public final class MixinSwitches {
 		put("BlockItemOwnStackFillMixin", "Sweet berries and glow berries listed in the creative tabs and JEI again.");
 		put("StructureTemplateBotanistPotMixin", "Botanist workbenches placed by structures start with a flower (Beautify).");
 		put("VineBlockShearMixin", "Sheared vines stop growing ([vine_shearing]).");
+		put("ReadyChunkCollisionMixin", "Player collisions do not wait for chunks that are still generating.");
 		put("ScreenTooltipTopMixin", "A tooltip taller than the screen keeps its top on screen (client).");
 		put("ContainerTitlePlaqueMixin", "GUI resource pack title plaques stretched to long titles ([gui_title], client).");
 		put("ToastFilterMixin", "Tutorial and advancement toasts filtered ([toasts], client).");

@@ -147,6 +147,10 @@ public class CreativeCompat {
 				MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.client.BackpackArrows.class);
 			}
 		}
+		// Dramatic Doors' recipes of doors that are not here (compat/DoorRecipes)
+		if (ModList.get().isLoaded("dramaticdoors")) {
+			modEventBus.addListener(com.SaintAlfonzo.creativecompat.compat.DoorRecipes::onLoadComplete);
+		}
 		// Flower box plant models: glow berries / lichen (Supplementaries, Another Furniture, the botanist pot).
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			modEventBus.addListener(PlantBoxModelsClient::onRegisterAdditional);

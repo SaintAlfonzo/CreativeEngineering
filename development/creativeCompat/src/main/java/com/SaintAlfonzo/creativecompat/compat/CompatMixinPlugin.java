@@ -118,6 +118,11 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// Ore Excavation undo rules (excavation/)
 			// a bleed-out death keeps its attacker (revive/BleedOut)
 			Map.entry("NumaReviveBleedOutMixin", List.of("numarevive")),
+			// structure siege weapons fire (compat/SiegeFuse)
+			Map.entry("SiegeRedstoneFuseMixin", List.of("blocky_siege")),
+			Map.entry("SiegeUseFuseMixin", List.of("blocky_siege")),
+			// Sky mobs spawn only in loaded chunks (compat/ReadyChunks, performance-and-server #40)
+			Map.entry("CloudStorageSkySpawnMixin", List.of("cloudstorage")),
 			Map.entry("OreExcavationBlockHistoryMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationCommandUndoMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationHistoryMixin", ORE_EXCAVATION),
