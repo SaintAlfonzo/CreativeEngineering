@@ -19,7 +19,7 @@ import org.slf4j.Logger;
  * the engineering scripts (components, metals, wood, machines, the former Creative Computers rows). Requires Creative
  * Common (the shared helpers, the startup loader, the Common APIs) and Creative Compat.
  *
- * <p>Its only config file is creativeengineering-electrified.toml: TNT shrapnel, Ore Excavation's undo rules and BlockRunner surfaces are Creative
+ * <p>Its config files are creativeengineering-electrified.toml and creativeengineering-create6.toml: TNT shrapnel, Ore Excavation's undo rules and BlockRunner surfaces are Creative
  * Compat's (with [shrapnel], [surface] and [vein_undo]), the liquid XP bridge is Creative Magic's, the wooden bucket
  * Creative Delight's.
  *
@@ -40,8 +40,11 @@ public class CreativeEngineering {
 		DragonBreathingRecipeType.register(modEventBus);
 		com.SaintAlfonzo.creativeengineering.dust.DustLayers.register(modEventBus);
 
-		// Create 6's industrial iron window and pane (windows/)
-		if (ModList.get().isLoaded("create")) com.SaintAlfonzo.creativeengineering.windows.IndustrialIronWindows.register(modEventBus);
+		// Create 6's industrial iron window and pane (windows/) and item copying (create6/, creativeengineering-create6.toml)
+		if (ModList.get().isLoaded("create")) {
+			com.SaintAlfonzo.creativeengineering.windows.IndustrialIronWindows.register(modEventBus);
+			com.SaintAlfonzo.creativeengineering.create6.Create6Parts.register(modEventBus);
+		}
 
 		// Electrified rows and pylons (electrified/, creativeengineering-electrified.toml)
 		if (ModList.get().isLoaded("immersiveengineering")) com.SaintAlfonzo.creativeengineering.electrified.Electrified.register(modEventBus);
