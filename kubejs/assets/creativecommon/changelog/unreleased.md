@@ -201,10 +201,6 @@
 - **Fixed:** Snow drifts keep the shore block beside open water.
 - **Fixed:** A player who bleeds out gets the death message of the mob that downed them [no killer named].
 
-## Performance <!-- icon: minecraft:elytra -->
-
-- **Fixed:** Moving or flying into land that is still generating no longer stalls the server for seconds.
-
 ## Gear, Mobs and World <!-- icon: mca:rose_gold_ingot -->
 
 - **New:** Rose gold tools and armor (copper damage and protection, gold mining speed 12 and enchantability 22 for tools; tools mine as stone does and last 180 uses). Golden tools, armor and the golden machete take gold ingots only [rose gold too].
