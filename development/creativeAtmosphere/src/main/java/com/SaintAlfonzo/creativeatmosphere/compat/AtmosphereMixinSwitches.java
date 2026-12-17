@@ -36,6 +36,7 @@ public final class AtmosphereMixinSwitches {
 		put("LeafPilePathMixin", "Mobs do not path through deep leaf piles.");
 		put("LayerJumpMixin", "Weaker jumps inside deep snow and leaf layers.");
 		put("SnowMobMixin", "Mobs sunk in snow layers climb out when they walk into a block.");
+		put("MobLayerHopMixin", "Mobs walking sunk in snow layers do not hop.");
 		put("SnowPathMixin", "Path searches of mobs sunk in snow layers start from the layer.");
 		put("LevelChunkPassMixin", "Pass-through neighbor counts stored in chunks (off: counted each time).");
 		put("MakeStuckInBlockMixin", "Pass-through blocks set their own slowdown instead of the cobweb one.");

@@ -197,6 +197,18 @@ public final class SnowLayers {
 	}
 
 	/**
+	 * The shape {@code MoveControl} checks to jump out of the block at {@code mob}'s feet ({@code mixin.MobLayerHopMixin}):
+	 * empty for a layer the mob walks through ({@link #collision} rules it), else {@code shape}.
+	 */
+	public static VoxelShape hopShape(Mob mob, VoxelShape shape) {
+		if (shape.isEmpty()) return shape;
+		BlockPos feet = mob.blockPosition();
+		BlockState state = mob.level.getBlockState(feet);
+		if (!(state.getBlock() instanceof SnowLayerBlock)) return shape;
+		return collision(state, mob.level, feet, CollisionContext.of(mob)) == null ? shape : Shapes.empty();
+	}
+
+	/**
 	 * End of {@code handleRelativeFrictionAndCalculateMovement} for a mob ({@code mixin/SnowMobMixin}): a mob sunk in
 	 * snow layers that walks into a block climbs at ladder speed ({@code snowMobClimb}); a sunk mob whose path still
 	 * steps up onto a walk-through layer (planned before it sank) asks for a new path ({@code snowSunkPathing}).

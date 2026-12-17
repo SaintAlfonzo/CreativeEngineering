@@ -41,6 +41,7 @@ public final class ShrapnelSpawner {
 		// random angles - keeps a fairly uniform ring even at low counts.
 		double baseStep = (Math.PI * 2.0) / count;
 		double startAngle = rng.nextDouble() * Math.PI * 2.0;
+		boolean grounded = onGround(level, center);
 
 		for (int i = 0; i < count; i++) {
 			double yaw = startAngle + baseStep * i + (rng.nextDouble() - 0.5) * baseStep * 0.5;
@@ -50,7 +51,7 @@ public final class ShrapnelSpawner {
 			double horiz = Math.cos(pitch);
 			double dx = Math.cos(yaw) * horiz;
 			double dz = Math.sin(yaw) * horiz;
-			double dy = Math.sin(pitch);
+			double dy = grounded ? Math.abs(Math.sin(pitch)) : Math.sin(pitch);
 
 			double pieceSpeed = speed * (1.0 + (rng.nextDouble() * 2.0 - 1.0) * speedVariance);
 
@@ -61,5 +62,13 @@ public final class ShrapnelSpawner {
 			shrapnel.init(center, maxDistance, damage);
 			level.addFreshEntity(shrapnel);
 		}
+	}
+
+	/**
+	 * A block right below the burst: TNT bursts 0.06 above the block it lies on, so every piece aimed down ended in that
+	 * block within two ticks (scratch row SQ-BS-26: 6 of 24). Such a burst aims those pieces up by the same angle.
+	 */
+	private static boolean onGround(Level level, Vec3 center) {
+		return !level.noCollision(new AABB(center.x - 0.1, center.y - 0.5, center.z - 0.1, center.x + 0.1, center.y, center.z + 0.1));
 	}
 }

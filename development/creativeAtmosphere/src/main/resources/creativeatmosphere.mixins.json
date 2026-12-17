@@ -70,6 +70,7 @@
     "McaLeafPilePathMixin",
     "LayerJumpMixin",
     "SnowMobMixin",
+    "MobLayerHopMixin",
     "SnowPathMixin",
     "LevelChunkPassMixin",
     "MakeStuckInBlockMixin",
