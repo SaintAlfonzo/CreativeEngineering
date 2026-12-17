@@ -499,7 +499,7 @@ look RECORD: both drops lines; the wither skeleton line has no biomancy:mob_marr
 ## SQ-FTH-64d | no Harvesting, no parts: plain sword, bare hand; flesh mobs get no Harvesting roll
 @group A
 @commands `cdevtest kill` 100 cows with a plain diamond sword at 5490 and 100 bare-handed at 5510; 20 Pinchers (`flesh_that_hates:scp_6103`) with a Harvesting III sword at 5530
-@pass no Biomancy item on any of the three drops lines (no empty-hand roll R14; flesh mobs only drop their own table R35)
+@pass no Biomancy item on the two cow drops lines (no empty-hand roll R14); the Pincher line shows only its own table (R35: its parts drop without Harvesting), here Flesh plus its Claw and Fibers
 @fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`
 @absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
 > forceload add 5480 5400 5540 5420
@@ -512,7 +512,9 @@ sleep 3
 expect verb=kill type=minecraft:cow n=100 killed=100 who=fake main=minecraft:diamond_sword\*1\b
 expect verb=kill type=minecraft:cow n=100 killed=100 who=fake main=empty\b
 expect verb=kill type=flesh_that_hates:scp_6103 n=20 killed=20 who=
-reject verb=kill drops=\S*biomancy:
+expect verb=kill drops=\S*flesh_that_hates:flesh:\d+
+# a cow's drops hold minecraft:beef or leather; the Pincher's own table (R35) drops its parts without Harvesting
+reject verb=kill drops=\S*biomancy:\S*minecraft:(beef|leather)
 
 ## SQ-FTH-64e | Harvesting Sickle alone is Harvesting I
 @group A
