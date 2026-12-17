@@ -201,6 +201,18 @@
 		L.addPool(['betterdeserttemples:chests/wardrobe'], hotPool(0.6), { name: 'hot clothing (wardrobe)' })
 	}
 
+	// Philips Ruins' sculk dungeon (structure-contents #3): its sculk bone items are hidden, so the chest gives the plain
+	// ones instead, at the same weights in the same pool (the two brick entries become one).
+	if (Platform.isLoaded('philipsruins')) {
+		var sculk = 'philipsruins:chest/sculk_dungeon_loot'
+		L.remove([i.philips_sculk_bone, i.philips_sculk_bone_meal, i.philips_sculk_bone_block, i.philips_sculk_bone_bricks,
+			i.philips_infested_sculk_bone_bricks], { tables: sculk })
+		L.add(sculk, i.bone, { weight: 14, pool: 0 })
+		L.add(sculk, i.bonemeal, { weight: 14, pool: 0 })
+		L.add(sculk, i.bone_block, { weight: 14, pool: 0 })
+		L.add(sculk, i.philips_bone_bricks, { weight: 28, pool: 0 })
+	}
+
 	// ── containers that name a table nobody ships (always empty): one roll of a sibling ───────
 	L.alias('kaisyn:village/village_birch_forest_house',                    'minecraft:chests/village/village_plains_house')
 	L.alias('kaisyn:village/village_forest_ruins/forest_ruins_butcher',     'minecraft:chests/village/village_butcher')

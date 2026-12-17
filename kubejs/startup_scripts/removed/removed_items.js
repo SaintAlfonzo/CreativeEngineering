@@ -429,4 +429,24 @@ Object.keys(i).filter(k => k.indexOf('floral_large_') === 0).forEach(k => global
 // Immersive Weathering's (CS-82, CS-89, row temperature #85; Creative Compat swaps/sharp_icicle.json and SharpIcicleSwap).
 global.removedItems.push(i.sharp_icicle)
 
+// Philips Ruins blocks that duplicate other mods' (structure-contents #3, misc_2026-12-17 brief part 2): templates place
+// Quark, Create and vanilla blocks instead (misc_block_swaps.json byBlock), loot gives bones (creativeloot 07_rules.js),
+// recipes removed in data/creativeworldgen/kubejs/recipes/philips_blocks.js. Placed ones stay (D104).
+if (Platform.isLoaded('philipsruins')) global.removedItems.push(
+	i.philips_sand_stone_brick,
+	i.philips_sandstone_tiles,
+	i.philips_red_sand_stone_brick,
+	i.philips_red_sand_stone_tiles,
+	i.philips_soul_sand_bricks,
+	i.philips_dark_brick,
+	i.philips_mossy_dark_brick,
+	i.philips_sculk_bone,
+	i.philips_sculk_bone_meal,
+	i.philips_sculk_bone_block,
+	i.philips_sculk_bone_bricks,
+	i.philips_sculk_bone_bricks_slab,
+	i.philips_sculk_bone_bricks_stairs,
+	i.philips_infested_sculk_bone_bricks
+)
+
 console.log(`[jeiRemove] ${global.removedItems.length} removed items registered (pack list added)`)

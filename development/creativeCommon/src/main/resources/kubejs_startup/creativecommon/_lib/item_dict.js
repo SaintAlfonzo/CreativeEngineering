@@ -12887,6 +12887,22 @@ i.philips_sand_stone_brick     = 'philipsruins:sand_stone_brick';
 i.philips_red_sand_stone_brick = 'philipsruins:red_sand_stone_brick';
 i.philips_sandstone_tiles      = 'philipsruins:sandstone_tiles';
 
+// ===== Philips Ruins blocks that duplicate other mods' (structure-contents #3): hidden, recipes removed, swapped in templates =====
+i.philips_red_sand_stone_tiles      = 'philipsruins:red_sand_stone_tiles';
+i.philips_soul_sand_bricks          = 'philipsruins:soul_sand_bricks';
+i.philips_dark_brick                = 'philipsruins:dark_brick';
+i.philips_mossy_dark_brick          = 'philipsruins:mossy_dark_brick';
+i.philips_sculk_bone                = 'philipsruins:sculk_bone';
+i.philips_sculk_bone_meal           = 'philipsruins:sculk_bone_meal';
+i.philips_sculk_bone_block          = 'philipsruins:sculk_bone_block';
+i.philips_sculk_bone_bricks         = 'philipsruins:sculk_bone_bricks';
+i.philips_sculk_bone_bricks_slab    = 'philipsruins:sculk_bone_bricks_slab';
+i.philips_sculk_bone_bricks_stairs  = 'philipsruins:sculk_bone_bricks_stairs';
+i.philips_infested_sculk_bone_bricks = 'philipsruins:infested_sculk_bone_bricks';
+i.philips_bone_bricks               = 'philipsruins:bone_bricks';
+i.philips_bone_bricks_slab          = 'philipsruins:bone_bricks_slab';
+i.philips_bone_bricks_stairs        = 'philipsruins:bone_bricks_stairs';
+
 // ===== Visceral Heap items (Biomes O' Plenty) and flesh crush drops (plan_flesh_recipes.md) =====
 i.flesh                       = 'biomesoplenty:flesh';
 i.porous_flesh                = 'biomesoplenty:porous_flesh';
