@@ -46,6 +46,9 @@ public class CreativeEngineering {
 			com.SaintAlfonzo.creativeengineering.create6.Create6Parts.register(modEventBus);
 		}
 
+		// Create Deco's metal set in rose gold (decor/)
+		if (ModList.get().isLoaded("createdeco")) com.SaintAlfonzo.creativeengineering.decor.RoseGoldDecor.register(modEventBus);
+
 		// Electrified rows and pylons (electrified/, creativeengineering-electrified.toml)
 		if (ModList.get().isLoaded("immersiveengineering")) com.SaintAlfonzo.creativeengineering.electrified.Electrified.register(modEventBus);
 

@@ -15,7 +15,7 @@ D61, D62, D71 and D87 and the approval of [design_mca_clothes.md](design_mca_clo
 decisions fields of `ports/featureporting #2`, `mod-integration #202`, `biomes #29` and `mod-integration #210`. D97 is
 ruled (R95): the climate-family direction (`sky-structures #3`) replaces it.
 
-Open since 2026-12-17: D100 to D124 (no D109), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
+Open since 2026-12-17: D100 to D127 (no D109), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
 a default, marked "(agent default, 2026-12-17)", that a build follows until you answer. D117 to D121 belong to the review you
 asked for in R100: nothing is built from them before your answer.
 
@@ -32,6 +32,9 @@ asked for in R100: nothing is built from them before your answer.
 | D106 `metal-and-materials #3`, `structure-contents #7` | Your approved recolors (R33, R98) start from art that may not be shared: Updated Engineering has no license file, Philips Ruins is All Rights Reserved | made while the game loads from the player's own files, as you ruled for rose gold (R92). Same look as the approved pictures, nothing in our jar. Without the files the old look stays. The ingots keep the hex lists of silver and nickel | keep baked files on your computer only |
 | D107 `metal-and-materials #4` | Which Create Deco gold blocks? | all building blocks, four lamp colors; no coin stack | with coins |
 | D108 `tnt-and-portal #42` | Start value of the Nether portal option | off as an option: portals look as today until a player turns the view off | closed view for everybody |
+| D125 `metal-and-materials #3` | Updated Engineering is installed, but a player turns it off in the pack screen | the three ingots keep the recolored look: only the file has to be in the resource pack folder | recolored only while the pack is on |
+| D126 `metal-and-materials #4` | Create Deco also has gold panel bars (bars flat against the edge, made from gold bars one to one) | no rose gold version; the set is 15 blocks | add it as the 16th |
+| D127 `metal-and-materials #4` | Without MCA Reborn there are no rose gold colors | the blocks stay registered and look like Create Deco's gold ones | no blocks |
 
 ## Bile, wrecks, AFK test, villagers
 
