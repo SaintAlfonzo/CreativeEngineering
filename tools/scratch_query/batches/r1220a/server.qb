@@ -662,3 +662,18 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|bloc
 sleep 1
 expect \[zshare\] guide pages=1[2-6]\b
 reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-78 | Item, tag and physics dumps for the item physics audit
+@group A
+@family server/data/interface
+@commands /dumpitemsbymod, /dumptags item, /dumpphysics (last, they stall the server); the files are copied to the instance by hand
+@pass three dumps written with the new items of plans 3 and 4
+@fails a dump script error in the server log
+> dumpitemsbymod
+sleep 10
+> dumptags item
+sleep 10
+> dumpphysics
+sleep 20
+shell ls -l --time-style=long-iso kubejs/exported/physics/item_physics.json kubejs/exported/tags/item_tags_by_item.json | awk '{print $5,$6,$7,$8}'; grep -q "creativeengineering:item_hatch" kubejs/exported/physics/item_physics.json && grep -q "creativeengineering:item_hatch" kubejs/exported/items_by_mod/creativeengineering.json
+reject (Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command)
