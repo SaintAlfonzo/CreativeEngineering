@@ -8,8 +8,8 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
 
 | # | Plan | State |
 |---|---|---|
-| 1 | [Bugs](../plan_bug_session_1216.md) | built; run 2 judged, rerun r1217br and a 5-row client rerun open, then STRS-35 and the finish |
-| 2 | [Atmosphere](../plan_creative_atmosphere.md) | waiting: `temperature #130`, `#136` (CA-30), `#150`, `#153` (CA-28), `#160`, `#165`; `misc-gameplay #14` moves to plan 1 step 5 |
+| 1 | [Bugs](../plan_bug_session_1216.md) | done 2026-12-17; D1 waits for the owner |
+| 2 | [Atmosphere](../plan_creative_atmosphere.md) | in progress since 2026-12-17: `temperature #130`, `#136` (CA-30), `#150`, `#153` (CA-28), `#160`, `#165`; `misc-gameplay #14` moves to plan 1 step 5 |
 | 3 | [Oxidation](../old_plans_need_execute/plan_creative_oxidation.md) | waiting: phase O8 (R76 to R91) |
 | 4 | [Pets](../plan_pet_overhaul.md) | waiting: PET-58, PET-59 |
 | 5 | [Misc](../plan_scratchpad_1214.md) | waiting: small rows first, then villager inventory, flesh awareness, bile (R101), Creative Paths; desire paths last |
@@ -34,3 +34,5 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
   held patches, install, run 2 (`run2.plan.json`, `run2_client_list.txt`, `run2_bare.sh` in `batches/r1217/`), STRS-35 again, then plan finish.
 - 2026-12-17 04:55: run 2 (r1217b) judged, server and client (run doc sections 3 and 4). Carrot rate raised and installed (`b2b3a1e5e`). Server rerun
   r1217br runs (`perf/runs/r1217b/rerun.plan.json`); client rerun list `perf/runs/r1217b/client_rerun.txt`; then STRS-35 against baseline `r1217strs`.
+- 2026-12-17 10:30: plan 1 finished (run doc sections 5 to 7, stall fix `c9438db5a`). Leftover for any later client: `/cdevdumpicons` and `/dumpsurface` (`wthit #20`).
+  Plan 2 starts from [the brief](../briefs/atmosphere_2026-12-17.md); batch r1218a holds its rows. The machine sleeps when the lid closes; a drive goes on after it.

@@ -196,3 +196,26 @@ Fixes (BF-FIX): CQ-CL-15 scroll to the bottom; CQ-FO-76 wait 80 after the look; 
 | CQ-BS-41 | PASS | Deploying page with a deployer over a cutting board; ponder lines on the Copper Pot and the guide |
 | CQ-BS-42 | PASS | two tomatoes give tomato sauce in the guide, no crash. The FAIL was the JEI tab id (`miners_delight:cooking`), corrected; the click on [+] by hand |
 
+## 7. Last rows of plan 1, r1217c (2026-12-17 10:00 to 10:22)
+
+| id | verdict | evidence |
+|---|---|---|
+| SQ-BS-56 | PASS | a bot set down three times on land that did not exist, then in the Nether: place kept, effect time runs on (11404 -> 11292), no tick behind |
+| CQ-BS-44 | PASS | a player 30000 blocks away falls to the ground, walks 4.3 blocks in 20 ticks; Nether and back; health 20 |
+| SQ-BS-04 | PASS | 0 failed recipes at boot |
+| PO-32 | PASS | 6 checks |
+| SQ-CCO-16 | PASS | vanilla and Quark offers only |
+| SQ-PS15B-23 | PASS | rabbit, fox, chicken, cat, calf, wolf and the booted zombie at -59.375; cow, zombie, tiger at -59.75 |
+| SQ-PS15B-24 | PASS | both cows climb out at y -59; with `snowMobClimb = false` the cow stays at -60 |
+
+STRS-35 (bots flying apart at 10 blocks/s into new land, two minutes a step, same machine boot):
+
+| run | change | x1 mean / max ms | x2 mean / max | x4 mean / max | x4 seconds in ticks over 250 ms | last good step |
+|---|---|---|---|---|---|---|
+| r1217strs | old jars | 21.6 / 1012 | 27.2 / 1661 | 74.8 / 8052 | 70.5 | x2 |
+| r1217strs2 | collisions, sky mobs | 21.3 / 813 | 27.7 / 1673 | 65.7 / 9016 | 62.5 | x2 |
+| r1217strs3 | season lookup, the player's own tick | 21.1 / 842 | 27.8 / 2685 | 68.2 / 7182 | 64.3 | x2 |
+| r1217strs4 | a position loads no chunk | 19.9 / 757 | 25.1 / 305 | 65.1 / 16254 | 67.5 | x2 |
+| r1217strs5 | the world's tick of a player | 22.8 / 1591 | 26.4 / 333 | 19.2 / 2277 | 2.3 | x16 |
+
+At x32 the watchdog ended the server: MCA's villager queue waited over 60 s (`performance-and-server #50`).

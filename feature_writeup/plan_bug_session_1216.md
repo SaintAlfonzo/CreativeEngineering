@@ -3,7 +3,7 @@
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The running record of one build and test session that closes as many
 bug rows as possible, lowest effort first. Row status and row text stay in `todo.csv`: this plan links row ids. Causes
-marked "suspect" are not proven. Everything here was read from code, logs and run verdicts; nothing is built or run yet.
+marked "suspect" are not proven. Everything here was read from code, logs and run verdicts. **Finished 2026-12-17**, except D1 (Nether mob loot), which waits for the owner.
 
 Open decisions: [plan_bug_session_1216_decisions.md](plan_bug_session_1216_decisions.md). Rows that keep another plan in
 their `plan` field are worked here too; log them in the row as "plan_bug_session_1216".
@@ -49,8 +49,8 @@ Steps 1 and 2 share one build and one test run; steps 4 and 5 share the second.
 | 3 | Build, install, run 1: tests of 0 to 2 plus the readings for group C | agent | installed (jar_archive/installed.csv) | run 1 done 2026-12-17: server PASS 19, FAIL 6, BATCH-FAULT 4; client PASS 13, FAIL 7, BATCH-FAULT 10, LOOK 2 | none |
 | 4 | Group C: fix what run 1 explains | agent | built 2026-12-17 (79d8dd642, 1fcba3fd8, 46f77f559, 29a392f63; client fixes 802cb61ca to cbe7e4bc7) | judged 2026-12-17 (r1217b, r1217br): rows closed or tiered, see the item table below | step 3 |
 | 5 | Ruled changes (R3) | agent | built 2026-12-17 (211098a8b, dcd672d9c, 9232f2325, 91f49531e; held halves 0fa348992) | judged 2026-12-17 (r1217b, r1217br): wild crops, mushrooms, End gravity PASS; waystones PASS, name screen by the owner | step 3 |
-| 6 | Build, install, run 2, reruns | agent | installed 2026-12-17 03:05 (jar_archive/installed.csv) | r1217b and r1217br judged; client rerun (CQ-EF-01, CQ-BS-41, CQ-BS-42, CQ-CL-15, CQ-FO-76) and STRS-35 retest still to run | steps 4, 5 |
-| 7 | Finish: rows, writeups, test lists, changelog, `check_all.py --docs` | agent | docs half done 2026-12-17; rows closed 2026-12-17 for every item with PASS | docs only | the open items of the table below |
+| 6 | Build, install, run 2, reruns | agent | installed 2026-12-17 | r1217b, r1217br, r1217c, the client reruns and STRS-35 judged: all pass ([run doc](testing/scratch_run_2026-12-17.md) sections 3 to 7) | none |
+| 7 | Finish: rows, writeups, test lists, changelog, `check_all.py --docs` | agent | done 2026-12-17 | docs only | D1 (owner); owner looks in [user_checks.md](testing/user_checks.md) |
 
 If the session has to end early, stop after step 3 or step 6: both leave installed, tested jars.
 
@@ -187,3 +187,4 @@ Worldgen tests of steps 4 and 5 share fresh worlds (CR-119, SQ-FGD-13, SQ-WGE-05
 - 2026-12-17 (client fixes): Frostbitten Backport starts without its 26.4 assets, pancake plate count, lunchbox JEI pages, all rows of the potion pages, capture driver click (802cb61ca to cbe7e4bc7).
 - 2026-12-17 (step 7, docs half): writeups, test lists, changelog bullets and user checks written; no row set to Complete while run 2 (r1217b) runs. Contradictions found are listed in the hand-over.
 - 2026-12-17 (step 7, rows): closing pass over the run verdicts (r1217, r1217b, r1217br). Complete: `alcohol #1`, `creative-split #22`, `wild-crops #19`, `fungi-delight-port #3`, `gear-tuning #11`, `jei-coverage #41`, `#44`, `#45`, `wthit #23`, `blockrunner #25`, `#35`, `gameplay/tnt-and-portal #27`, `largecontent/mod-additions #31`, `mod-integration #44`, `#215`, `mooblooms #7`, `farming/crops #42`, `hearth-and-harvest #15`, `drinks #24`, `earth-fill #1`, `biomes #23`, `mob-and-block-tweaks #13`, `generators-and-tests #71`, `#72`, `#80`. Client or play tier still open (server tier passed): `loot/tables #8`, `blockrunner #26`, `gameplay/tnt-and-portal #3`, `misc-gameplay #14`, `structures/rates-and-groups #11`, `worldgen/biomes #9`, `cooking/kitchen #35`, `temperature #32`. Also Complete: `wild-crops #22` (SQ-BS-41 PASS in r1217br). Left open: `gear-tuning #10` (brake with a running rocket does not win: needs a ruling), `jei-coverage #40`, `#42` (CQ-SH-03b has no verdict), `#43`, `seasoning #38`, `wthit #20` (dump by hand), `storage-and-item-loss #20` (owner look), `potions/potions #2` (PO-32 not run), `conventions #40`, `performance-and-server #1` (SQ-BS-04 not rerun), `#40` (STRS-35), `mob-and-block-tweaks #15` (D1), `mod-integration #38`, `#40`, `#41`, `#206`, `creative-split #21`. New rows: `generators-and-tests #81`, `#82`, `jei-coverage #46`, `loot-tables #7`, `texture-tooling #8`.
+- 2026-12-17 (finish): `performance-and-server #40` needed three more rounds: our season lookup, the player's own tick, Forge's chunk load per position and the world's tick of a player all waited for unfinished land (c9438db5a). Also Complete: `performance-and-server #1`, `conventions #40`, `potions/potions #2`, `jei-coverage #40`, `#43`, `seasoning #38`, `generators-and-tests #78`, `gear-tuning #10`. New: `performance-and-server #50` (MCA's villager queue).
