@@ -95,6 +95,12 @@
 - **New:** Body temperature (Cold Sweat added) from biome, season, weather, time, height, caves, water, heat and cold blocks, clothing and food.
 - **New:** Scale 0 to 100, shown as -50 to +50; seven levels, Freezing to Burning, with effects and damage that can kill outside Peaceful. New players get 1 hour without damage.
 - **New:** Warm and cool clothing, Warmed, Chilled and Spicy food, Hearth fuel values, Thermometer readout.
+- **New:** Spicy lasts 30 seconds and burns half a heart every 3 seconds through armor and shields; fire, lava and heat do not hurt meanwhile, and the body warms to mid hot.
+- **New:** Frost Immunity (3:00, 6:00 with redstone; Mundane Potion + mint leaves) stops freezing and keeps the body at mid chilly or warmer, rising 1 level every 2 seconds. It replaces Cold Sweat's Ice Resistance.
+- **New:** Fire Immunity keeps the body at mid warm or cooler.
+- **New:** Hearts are drawn burning during Spicy, at the Burning level and while on fire without Fire Immunity.
+- **New:** The Thermometer hangs on a wall: right-click the side of a block; looking at it shows the surroundings' level and number. The Thermometer item is drawn upside down.
+- **New:** A client option stacks the body icon under the surroundings icon at all times; F3 also shows both.
 - **New:** Animals, villagers, undead, Nether mobs, slimes and creepers react to temperature.
 - **New:** Covered water freezes slowly and thaws; frozen ocean patches freeze at a quarter of the normal rate.
 - **New:** Soul fire cools what it burns, down to warm; glass next to heat turns dirty; heat-treated glass resists it; Brewin' and Chewin' kegs use the new scale.
@@ -106,13 +112,14 @@
 - **New:** Icicles are weapons: 3.5 attack damage, 2 attack speed, with durability; Sharp Icicle is merged into them.
 - **New:** Cold structure chests hold cold-weather clothing; hot ones hold warm-weather clothing and sun hats.
 - **New:** Snow drifts and frozen corpses with cold equipment generate in snowy biomes.
-- **New:** Rain and snow follow one rule: the biome's season and the time of day decide, with a 3-day blend at season borders. Snow lines are fixed (temperate 320, cold 192, frozen everywhere) [near y80]; falling snow reaches down pits to y16; blizzards only in winter where snow is seasonal.
+- **New:** Rain and snow follow one rule: the biome's season and the time of day decide, with a 3-day blend at season borders. Snow lines are fixed (temperate 320, cold 192, frozen everywhere) [near y80]; falling snow reaches down pits to y16; every thunderstorm that snows is a blizzard.
 - **New:** Heat levels no longer slow you; Burning lets you sprint. Sticky fluids (honey, slime, chocolate, milk) slow you on the ground and drip their own color.
 - **New:** Leather is chilly-weather clothing; aprons and simple hats are comfortable equipment. Sun hats suit hot places; Warmed and Chilled replace Warmth and Frigidness.
 - **New:** Snowballs, ice balls, icicles and stray arrows cool what they hit; ice caves have a thick packed ice lining and crystals; rare ice forms only in ice caves [also in freezing water].
 - **New:** Temperature effect icons use the new seven-level art.
 - **New:** From Minecraft 26.4: Frostbitten, the Frost effect, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
-- **New:** Closed rooms hold their own temperature: heat and cold blocks, a Hearth, Boiler or Icebox warm or cool the whole room up to 2.5 levels, and a roof halves the night's chill and the noon heat. Hearths, Boilers and Iceboxes run by themselves; a redstone signal turns them off.
+- **New:** Closed rooms up to 12000 blocks of air hold their own temperature: heat and cold blocks, a Hearth, Boiler or Icebox warm or cool the room up to 2.5 levels; a roof halves the night's chill and the noon heat. Hearths, Boilers and Iceboxes run by themselves; a redstone signal turns them off.
+- **New:** A campfire or furnace warms a room at full strength up to 2000 blocks of air, a Hearth up to 12000, a Boiler or Icebox up to 2000.
 - **New:** Water wets the body 25 % at the feet, 50 % one block deep and fully with the head under; rain wets it 25 % to 50 % over 3 minutes. Magma, fire and hot floors dry it at once.
 - **New:** Magma warms by distance; floors over magma are hot, warm or comfortable with 0, 1 or 2 blocks between. Snow does not lie on them.
 - **New:** A filled waterskin gives 4 drinks or cauldron levels, or turns 4 lava blocks into obsidian or cobblestone, in the Nether too.

@@ -88,7 +88,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Nausea `minecraft:nausea` | Minecraft | Y (pack) | Y | Y | Y |  | N | I (capped) |  | N |  | Tipsy, Trippy, Earthquake: slight | Screen wobble. | Wobbles and warps the screen. |
 | Regeneration `minecraft:regeneration` | Minecraft | Y | Y | Y | Y | Melon; Orange | Y | VI (aged wine) | 1 HP every 2.5 s at I; interval halves per level (1.25 s at II; 0.6 s at III); every tick from VII | N |  | Jellie: total; Comfort, Sweet Heart: slight | 1 HP every 2.5 s (halved per level). | Regenerates health over time; higher levels make health regenerate quicker. |
 | Resistance `minecraft:resistance` | Minecraft | Y (pack) | Y | Y | Y | Cantaloupe (Delightful) | Y | VI (aged wine) | -20% damage taken per level; immune at V | N |  | Magic Resistance, Armor (Vinery), Berserking: slight | -20% damage taken. | Provides 20% damage reduction per level. |
-| Fire Immunity (was Fire Resistance) `minecraft:fire_resistance` | Minecraft | Y | Y | Y | Y |  | N | I (capped) |  | N |  | Anti-Fire (IP): slight | Immune to fire and lava damage. | Grants immunity to fire damage as well as damage from lava. |
+| Fire Immunity (was Fire Resistance) `minecraft:fire_resistance` | Minecraft | Y | Y | Y | Y |  | N | I (capped) |  | N |  | Anti-Fire (IP): slight | Immune to fire and lava damage; with Creative Atmosphere the body stays at mid warm or cooler (2026-12-17, `temperature #130`). | Grants immunity to fire damage as well as damage from lava. |
 | Water Breathing `minecraft:water_breathing` | Minecraft | Y | Y | Y | Y | Salmonberries; Sea Grapes (juice) | N | I (capped) |  | N |  | Conduit Power: total | No drowning. | Prevents drowning and allows to breathe underwater. |
 | Invisibility `minecraft:invisibility` | Minecraft | Y | Y | Y | Y |  | N | I (capped) |  (the 0.07 detection multiplier ignores level) | N |  |  | Invisible; mobs see you from closer. | Grants invisibility, making the user invisible and reducing its detection range. Held or worn items will still be visible. Higher levels further decrease the detection range |
 | Blindness `minecraft:blindness` | Minecraft | Y (pack) | Y | Y | Y |  | N | I (capped) |  | N |  | Darkness, Flashed: slight | Short view, no sprint or crits. | Impairs vision and disables the ability to sprint and critical hit. |
@@ -229,6 +229,13 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | No WM Cave Maps `xaeroworldmap:no_cave_maps_harmful` | Xaero's World Map | N | - | N | N |  | N | I (capped) |  | N |  | No WM Cave Maps: total | Same, harmful category. | PROPOSED: Disables and hides cave maps on Xaero's World Map. |
 | No World Map `xaeroworldmap:no_world_map` | Xaero's World Map | N | - | N | N |  | N | I (capped) |  | N |  | No World Map (harmful): total | Server switch: world map off. | PROPOSED: Disables and hides Xaero's World Map. |
 | No World Map `xaeroworldmap:no_world_map_harmful` | Xaero's World Map | N | - | N | N |  | N | I (capped) |  | N |  | No World Map: total | Same, harmful category. | PROPOSED: Disables and hides Xaero's World Map. |
+
+Creative Atmosphere's effects (`creativeatmosphere:*`: Warmed, Chilled, the level effects, Spicy, Frost Immunity) are not in
+the table; they are described in [cold_sweat.md](cold_sweat.md) and [creative_atmosphere.md](creative_atmosphere.md) 3.2.
+2026-12-17 (`temperature #130`): **Frost Immunity** (beneficial, Cold Sweat's Ice Resistance icon) replaces Cold Sweat's Ice
+Resistance (effect and both potions are no longer registered): no freezing or frost damage, body held at mid chilly or
+warmer, rising 1 level per 2 s. **Heat Immunity** is removed; running ones become Fire Resistance (shown as Fire Immunity),
+which now also holds the body at mid warm or cooler. **Spicy** burns half a heart per 3 s for 30 s and stops fire and heat damage meanwhile.
 
 Not in the table: `vinery:health_effect`, `vinery:luck_effect` and `vinery:resistance_effect`. The Vinery port
 dropped them (alcohol_part_b.md 7.3); its wines give vanilla Health Boost, Luck and Resistance instead. Botania's brews also

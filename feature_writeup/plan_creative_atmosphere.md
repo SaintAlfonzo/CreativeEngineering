@@ -1773,6 +1773,9 @@ Row ids only; `python3 tools/todo.py show ID` gives the text. Rulings on them ar
 
 `temperature #110` and `#132` are also listed in [plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md).
 
+Built 2026-12-17 and at Testing (section 18): `temperature #153`, `#136`, `#160`, `#150`, `#130`; they stay in the lists above for the
+order they were planned in.
+
 ### 13.2 Built rows that move with the merge (at Testing)
 
 - Temperature and snow: the Testing rows of this plan (the `find` command above).
@@ -2002,3 +2005,26 @@ All rows that were not pinned are built, installed and tested. Verdicts:
 - Not chased: `biomes #23`.
 - Without a live row: `temperature #111`, `#143`, `#147`, `#154`, `#155`, `seasons #3`.
 - Next: the owner's looks and answers, then ATM-01 to ATM-03 in game.
+
+## 18. Plan 2 build (2026-12-17, in test, r1218a)
+
+Brief: [atmosphere_2026-12-17.md](briefs/atmosphere_2026-12-17.md). Built in five commits in the order of the brief; every row
+is at Testing and the server drive r1218a (`tools/scratch_query/batches/r1218a`) is running, so no test below is ticked and no
+verdict is written yet. Row status and log: `python3 tools/todo.py show ID`.
+
+| Row | Rulings | Built | Writeup | Tests in test, r1218a |
+|---|---|---|---|---|
+| `temperature #153` | CA-28 | every thunderstorm that snows is a blizzard, in any biome and season [only seasonal snow, never in always-frozen biomes] | [weather.md](weather.md) 3.4, [cold_sweat.md](cold_sweat.md) CSW-241, [snow_real_magic.md](snow_real_magic.md) SRM-26 | SQ-ATM-65, SQ-ATM-66, CQ-CSW-250 |
+| `temperature #136` | CA-30, CA-Q8, CA-Q9 | rooms up to 12000 blocks [2000]; campfire and furnace full up to 2000 [200]; Hearth 12000, Boiler and Icebox 2000 | [creative_atmosphere.md](creative_atmosphere.md) 3, [design_temperature_rooms.md](design_temperature_rooms.md) D8 | SQ-ATM-51, SQ-ATM-60, SQ-ATM-61 (50 and 52 rerun) |
+| `temperature #160` | CA-33, CA-34, CA-Q12 | Thermometer item upside down; option `bothIcons` (off, also on with F3 open) | creative_atmosphere.md 3.1, ATM-05 | CQ-ATM-08, CQ-ATM-10 |
+| `temperature #150` | CA-33, CA-34, CA-Q13 | wall block `creativeatmosphere:thermometer`, look-at number | creative_atmosphere.md 3.1, ATM-04 | SQ-ATM-64, CQ-ATM-09 |
+| `temperature #130` | CA-7, CA-14 to CA-17, CA-32, CA-Q10, CA-Q11 | Frost Immunity for Ice Resistance, body limits of it and Fire Resistance, Spicy a steady burn, Heat Immunity removed, burning hearts | creative_atmosphere.md 3.2, cold_sweat.md CSW-13, -80, -85, -245, -246, [potions.md](potions.md) 2.2, [effects.md](effects.md) | CSW-13, CSW-80, SQ-ATM-62, SQ-ATM-63, CQ-CSW-13, CQ-CSW-80 |
+
+Corrections to the readings above: the 17.1 reading for `#153` (piles only in winter and seasonal climates) no longer holds, and
+the `#41` finding (Automatic Hearth, Boiler and Icebox are false) is true since commit 66ac03462 (brief 3.3). The "no fault
+visible" of CQ-CSW-250 (2026-12-16) came from snowy plains, where the old rule allowed no blizzard, so it proved nothing about the
+blizzard half.
+
+State: built; which jars still wait for an install is `python3 tools/jarstamp.py pending`; headless checks pass per the row logs; live results and the owner's looks
+([user_checks.md](testing/user_checks.md), "Looks of plan 2") are open. The decisions CA-Q8 to CA-Q13 were taken as the agent defaults of
+2026-12-17 and stay open in the [decisions doc](plan_creative_atmosphere_decisions.md) for the owner.

@@ -66,7 +66,7 @@ One jar since 2026-12-16.
   take their cave value where covered (cold snows, `depth` rains) and the surface season's answer where the column is
   open to the sky at y48; unlisted biomes keep Serene Seasons' answer. Every cave biome is listed, ice caves included;
   fungal caves read temperate.
-- **Blizzard.** Snow with thunder is a blizzard only in winter where snow is seasonal; the storm piling, Snow! Real
+- **Blizzard.** Snow with thunder is a blizzard in every biome and season where snow falls (CA-28, 2026-12-17) [only in winter where snow is seasonal]; the storm piling, Snow! Real
   Magic's falling snow and the blizzard temperature use `Precipitation.blizzard`. Frozen-typed biomes snow even when
   the biome declares none (Creative Worldgen biome modifier `frozen_snowfall`, data, not code).
 - **Clients.** The settings arrive on join and after a config reload (`TempSync`), so the client never draws rain
@@ -81,6 +81,10 @@ One jar since 2026-12-16.
   food, with Cold Sweat's heat vignette and fog; the Thermometer widget on Cold Sweat's gauge (`TempGauge`); the six
   18 px effect icons are the final set scaled with `scale_tex.py` and show only in JEI through JEED (`temperature #26`,
   `#7`, `#68`, `#69`).
+- **Immunities and Spicy** (2026-12-17, `temperature #130`; [creative_atmosphere.md](creative_atmosphere.md) 3.2): Frost Immunity
+  (`FrostImmunity`, replaces Cold Sweat's Ice Resistance) and Fire Resistance hold the body at mid chilly or mid warm, rising 1
+  level per 2 s (`[temperature.immunity]`); Heat Immunity is removed; Spicy is a 30 s steady burn that warms to mid hot; burning
+  hearts show while Spicy, burning or on fire. Rooms up to 12000 blocks and the wall Thermometer: creative_atmosphere.md 3, 3.1.
 - **TestImmunity** (`temperature #112`): Creative Devtools' perf bots and every Forge fake player (the capture player)
   get no level effects, damage, frost or body cues; real players never. Switch off in normal play.
 - **SrmHeldSnow** (`compat/`): snow held by fences, gates, walls, slabs and stairs, and the path and farmland filler
@@ -88,7 +92,7 @@ One jar since 2026-12-16.
 - **Heat levels** give no movement slowness; burning sprints at the normal hunger cost (CS-217).
 
 Debug command `/elementstemp` prints the world value, the body value and the contributions. Headless checks:
-`tools/test_temperature.sh` (`tools/temperature_test`, ids `CSW-H01` to `CSW-H33`, `CSW-H35` to `CSW-H60`; the list is in [cold_sweat.md](cold_sweat.md)), `tools/test_brewing_heat.sh` (`CSW-H34`, keg and Vinery heat reads, Creative Brewing), `tools/test_passthrough.sh`,
+`tools/test_temperature.sh` (`tools/temperature_test`, ids `CSW-H01` to `CSW-H33`, `CSW-H35` to `CSW-H62`; the list is in [cold_sweat.md](cold_sweat.md)), `tools/test_brewing_heat.sh` (`CSW-H34`, keg and Vinery heat reads, Creative Brewing), `tools/test_passthrough.sh`,
 `tools/test_melting.sh`. The height graph: [temperature_by_height.png](cold_sweat/temperature_by_height.png).
 
 ## 3. Related

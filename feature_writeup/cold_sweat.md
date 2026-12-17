@@ -27,7 +27,7 @@ Cold Sweat's temperature rules is in [creative_elements.md](creative_elements.md
 | Overlap: 2 duplicate items (goat fur, hoglin hide), 1 parallel armor line (Wardrobe), seasons, water freezing, ice melting, ice drops, sleep, mob drops and spawns | section 2 | read |
 | Fold-in, 18 steps | section 4 | planned |
 | Decisions D1-D14 | section 5 | moved to the plan |
-| Tests CSW-01 to CSW-244 (and headless CSW-H01 to CSW-H60, defined in `tools/temperature_test`) | section 8 | snow tests SRM-33 to SRM-45 in snow_real_magic.md |
+| Tests CSW-01 to CSW-246 (and headless CSW-H01 to CSW-H62, defined in `tools/temperature_test`) | section 8 | snow tests SRM-33 to SRM-45 in snow_real_magic.md |
 
 - **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `disabledmods/` since 2026-11-13. Never loaded in this instance: no
   `config/coldsweat/`, no log lines.
@@ -71,6 +71,8 @@ Frigidness and Ice Resistance effects, and a tamable Chameleon whose molt makes 
 | Config | `config/coldsweat/main.toml`, `world.toml`, `item.toml`, `entity.toml`, `client.toml`, plus data-driven `data/<ns>/cold_sweat/` (temp regions, entity temperatures, insulators) |
 | Mixins | about 40 (section 3.4) |
 
+In the pack since 2026-12-17 (`temperature #130`, CA-14, CA-32): the jar's Ice Resistance effect and its two potions are replaced by Creative Atmosphere's Frost Immunity (section 7, CSW-13); the soul sprout brewing recipe is removed. Ice Resistance and the soul sprout recipe in the tables and lists of sections 1 to 4 describe the jar as shipped.
+
 ## 2. Overlap
 
 ### 2.1 Items
@@ -106,7 +108,7 @@ Frigidness and Ice Resistance effects, and a tamable Chameleon whose molt makes 
 | Cold Sweat | Pack | Relation |
 |---|---|---|
 | Warmth, Frigidness (from the Hearth, Boiler, Icebox) | Farmer's Delight Comfort | different (Comfort is regen and cures slowness); no merge; the pack uses its own Warmed and Chilled instead (section 7) |
-| Ice Resistance (powder snow and freeze immunity) | vanilla freeze-immune wearables (leather), Vinery Frosty Armor (an armor buff) | different; new effect, so it gets a JEED line and goes through the potion pipeline (step 6) |
+| Ice Resistance (powder snow and freeze immunity) | vanilla freeze-immune wearables (leather), Vinery Frosty Armor (an armor buff) | different; replaced 2026-12-17 by Frost Immunity (Creative Atmosphere's own effect and potions, mint brewing, holds the body at mid chilly or warmer), which gets a JEED line and goes through the potion pipeline (step 6) |
 | Grace (no temperature damage after spawn, 5 min) | none | internal; JEED line only |
 | Hearth potion spreading (any effect not blocklisted reaches everyone inside) | beacons, Botania | new mechanic of the mod; the blocklist covers only 6 harmful vanilla effects, so pack effects need review (D10) |
 
@@ -214,7 +216,7 @@ smokestack), icebox (planks, cobblestone slab), sewing table (planks, wool), smo
 (chameleon molt, terracotta), thermometer (gold, redstone), soulspring lamp (chain, gold nugget, heart of the sea, iron
 ingot), waterskin x2 (leather, string), minecart insulation (leather + wool or goat fur), insulated minecart (three
 ways), 12 armor pieces from their material tags. Shapeless: hoglin hide -> 2 leather. Campfire: filled waterskin
-(heats it). Brewing: awkward + soul sprout -> Ice Resistance, + redstone -> long.
+(heats it). Brewing in the jar: awkward + soul sprout -> Ice Resistance, + redstone -> long (the pack cancels both and brews Frost Immunity from Mundane + mint leaves instead, CSW-13).
 
 ### 3.6 Upstream bugs and oddities
 
@@ -254,9 +256,9 @@ Calendar (time and seasons are reserved for it).
    already drops fur on death) and `hide_from_hoglin` (empty it); `entities/goat_shearing` -> Wardrobe fur;
    `piglin_barters` -> Nether's Delight hide, weights per D7. Wandering-trader trades are added in code (`AddWanderingTrades`);
    check whether a config switch exists, otherwise they stay with the merged item swapped by the item merge.
-6. **Potions** ([potions.md](potions.md)): Ice Resistance and long Ice Resistance into the potion tables, Create
+6. **Potions** ([potions.md](potions.md)): Frost Immunity (in place of Ice Resistance since 2026-12-17) and long Frost Immunity into the potion tables, Create
    mixing, [potion_buckets.md](potion_buckets.md) (regular, splash, lingering) and tipped arrows.
-7. **Effects** ([effects.md](effects.md)): JEED text for warmth, frigidness, ice_resistance, grace; review the Hearth
+7. **Effects** ([effects.md](effects.md)): JEED text for warmth, frigidness, frost_immunity (was ice_resistance), grace; review the Hearth
    potion blocklist (`mob_effect/hearth_blacklisted` tag) against the pack's harmful effects (D10).
 8. **Food** (Creative Delight tree): soul sprout into `food_types.json` and [food.md](food.md) values;
    `tools/food_families.py --check`; compost entry ([composting.md](composting.md)).
@@ -375,8 +377,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   soul flame overlay (CS-183).
 - *Season and weather:* a 3-day gradient and a day and night fluctuation (share 0.25) in `[temperature.season]`
   (CS-138, CS-174, CS-196); rain or snow is `Precipitation`, one bool per column with fixed height snowlines, pits and cave
-  values (CS-197, CS-214; [weather.md](weather.md), [creative_elements.md](creative_elements.md)); blizzards only in winter
-  where snow is seasonal; `terralith:rocky_mountains` snows through a Creative Worldgen biome modifier.
+  values (CS-197, CS-214; [weather.md](weather.md), [creative_elements.md](creative_elements.md)); every thunderstorm that snows is a blizzard,
+  in every biome and season (CA-28); `terralith:rocky_mountains` snows through a Creative Worldgen biome modifier.
 - *Sources:* heated water is a step value by distance (CS-163); the Cooking for Blockheads fridge cools waterskins to 30 at
   8 fixed times a day (CS-141); projectiles move the body 3 points (snowball) or 6 (ice ball, ice shard, stray arrow, falling
   icicle, a stray's icicle hit; Parched arrows warm) with throw cooldowns of 5 and 10 ticks (CS-198, CS-209).
@@ -418,8 +420,11 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   [creative_calendar.md](creative_calendar.md).
 - [ ] **CSW-12 Hoglin hide:** kill hoglins, barter with piglins -> only `nethersdelight:hoglin_hide`; hoglin armor crafts
   from it; no leather from hoglins.
-- [ ] **CSW-13 Ice Resistance:** brew awkward + soul sprout, then + redstone -> 3:00 and 6:00 potions; splash, lingering,
-  tipped arrow and potion bucket forms exist; powder snow does not freeze the drinker.
+- [ ] **CSW-13 Frost Immunity:** brew Mundane Potion + mint leaves, then + redstone -> Potion of Frost Immunity 3:00
+  and 6:00 (Cold Sweat's Ice Resistance icon); awkward + soul sprout no longer brews anything; splash, lingering, tipped
+  arrow and potion bucket forms exist; old Ice Resistance bottles, effects and the enchanted golden apple give Frost
+  Immunity; powder snow does not freeze the drinker. Without Neapolitan: Fire Resistance + fermented spider eye. In test,
+  r1218a (CSW-13, SQ-ATM-62, CQ-CSW-13). (`temperature #130`, CA-14, CA-32)
 - [ ] **CSW-14 Waterskin:** fill, heat on a campfire and in a Boiler, cool in an Icebox, drink in the cold and the heat
   -> body temperature moves the matching way; empty waterskin returned.
 - [ ] **CSW-15 No chameleon:** `/summon cold_sweat:chameleon` and a jungle search -> no chameleon joins the level;
@@ -718,10 +723,11 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-79 Level effect display:** at Cold, open the inventory -> no Cold entry in the vanilla effect list and no
   top-right effect icon, only the pack's temperature widget; hovering it adds "Affected by: armor, insulation,
   wetness, sticky, heat or cold nearby, acclimation" with those that apply. (`temperature #53`, CS-137)
-- [ ] **CSW-80 Spicy and Heat Immunity:** eat a spicy food -> Spicy (30 s) and Heat Immunity (3 min) in the effect list;
-  step into fire during Spicy -> burning damage ("burned up from the inside" on death) about twice a normal fire hit;
-  after Spicy ends, fire and lava do no damage until Heat Immunity ends; hovering the food reads "[Spicy 30 s: +... body
-  temp, heat burns twice as hard; then Heat Immunity 3 min]". (`temperature #71`, CS-118)
+- [ ] **CSW-80 Spicy:** eat a spicy food -> Spicy (30 s) only, no Heat Immunity; half a heart every 3 s (5 hearts over
+  the 30 s) through armor and a raised shield, the first after 3 s; fire, lava and heat do no damage meanwhile and
+  nothing is doubled; the body warms to mid hot by its end and is never lowered; hovering the food reads "[Spicy 30 s:
+  costs 5 hearts, warms to hot; fire does not hurt]"; dying of it reads "burned up from the inside". In test, r1218a
+  (CSW-80, CQ-CSW-80). (`temperature #130`, CA-15, CA-16, CS-118)
 - [ ] **CSW-81 Snow line region and season blend:** in a plains, `/elementstemp` in Mid Spring at y50 and y64 -> the same
   height value (the region y48 to y64 reads its average), the height table again above y64; in Mid Winter at noon the
   value is 24.9 (cold, just under cold's edge) and it snows from y48 up (CSW-237); over the 3 days around a sub-season
@@ -738,7 +744,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   lit Creative Delight oven, Quark or keypad furnace -> 75. (`temperature #91`, CS-68, CS-139)
 - [ ] **CSW-85 Soul fire:** step into soul fire -> never set burning (no fire left after stepping out), a lowered blue
   soul fire overlay in first person instead of the fire overlay, damage reads as a hot floor ("discovered the floor
-  was lava"), Fire Resistance or Heat Immunity stops it; the body still cools toward warm. (`temperature #73`, CS-70,
+  was lava"), Fire Resistance (shown as Fire Immunity) stops it; the body still cools toward warm. (`temperature #73`, CS-70,
   CS-140)
 - [ ] **CSW-86 Heated water:** swim beside a magma block -> `/elementstemp` water burning; one block further hot, 2 to 3
   further warm; water with 1 stone block over lava hot, 2 to 3 blocks warm, 4 not heated; a cod in the burning water
@@ -849,12 +855,21 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   cave reads the depth value, in a fungal cave 50 (comfortable, CS-214). `config/creativeatmosphere-common.toml`
   `[temperature.underground] caves` lists every cave biome (18, `terralith:cave/fungal_caves=50.0`; headless CSW-H58,
   CSW-H59). (`temperature #117`)
-- [ ] **CSW-241 Blizzards only in winter where snow is seasonal (server, plan 11.19):** `/weather thunder`, a plains
-  (temperate) at y70 in Mid Winter -> snow piles past the natural height toward the storm peak and Snow! Real Magic's
-  falling snow drops; the same plains in Late Autumn at y330 (above the snowline, so it snows) -> plain snowfall only,
-  no pile past the natural height, no falling snow; a snowy tundra or ice spikes (frozen) in Mid Winter -> plain
-  snowfall; `/elementstemp` in the Late Autumn snow reads the snow line, not a blizzard line, and in the Mid Winter
-  plains the blizzard line. Thunder in winter still happens (CS-127). Headless CSW-H59. (`temperature #117`)
+- [ ] **CSW-241 Blizzards in every biome and season (server, plan 11.19, CA-28):** `/weather thunder` where it snows: a
+  plains at y70 in Mid Winter and a snowy tundra or ice spikes (frozen) in Mid Winter and in Early Spring -> snow piles
+  past the natural height toward the storm peak and Snow! Real Magic's falling snow drops; a warm biome in Mid Summer
+  (rain) -> a plain rain storm, no blizzard; `/elementstemp` reads the blizzard line wherever it snows with thunder.
+  Thunder in winter still happens (CS-127). Headless CSW-H59; in test, r1218a (SQ-ATM-65, SQ-ATM-66). (`temperature
+  #117`, `#153`)
+- [ ] **CSW-245 Frost Immunity and Fire Resistance hold the body (server, CA-7, CA-17):** in a cold climate a player with
+  Frost Immunity stays at mid chilly (32.5) or warmer and one without falls below; one past the limit rises 1 level per
+  2 s; in a hot climate Fire Resistance (shown as Fire Immunity) holds the body at mid warm (67.5) or cooler; during Spicy
+  the Fire Resistance limit does not apply. Headless CSW-H61 (Frost Immunity and Fire Resistance limits); in test, r1218a
+  (SQ-ATM-63). (`temperature #130`)
+- [ ] **CSW-246 Burning hearts (client, CA-16, CA-32):** survival, normal difficulty and hardcore: the hearts are drawn
+  burning (the frozen heart recolored with the lava palette) during Spicy, at the burning level and while on fire without
+  Fire Resistance; poison and wither hearts stay; none with Fire Resistance on fire. In test, r1218a (CQ-CSW-80).
+  (`temperature #130`)
 - [ ] **CSW-242 Rocky mountains snow (server and client, plan 11.19):** a new world (biome modifiers apply on world
   load), `/locate biome terralith:rocky_mountains`, `/weather rain` -> snow is drawn there and snow layers settle in
   every season; `latest.log` has no biome modifier error naming `creativeworldgen:precipitation`. (`temperature #117`)
@@ -970,3 +985,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - 2026-12-13: orchestration lane A tenth agent (plan 11.20): no heat level slows (the 15% hot-side slowness is gone, the
   cave centipede's burning Slowness I too) and burning may sprint at the normal hunger cost (`#103`, CS-217). CSW-25,
   -26, -27, -235 updated; CSW-244 added (user check); headless CSW-H60 added, CSW-H57 and the centipede check updated.
+- 2026-12-17: plan 2 built, in test (r1218a): every snowy thunderstorm is a blizzard (`#153`, CA-28; CSW-241 rewritten,
+  headless CSW-H59 updated); Frost Immunity replaces Ice Resistance, Fire Resistance and Frost Immunity hold the body, Heat
+  Immunity removed, Spicy a steady burn, burning hearts (`#130`, CA-7, CA-14 to CA-17, CA-32; CSW-13, CSW-80, CSW-85
+  rewritten, CSW-245 and CSW-246 added, headless CSW-H61 added in ClothingRulesTest). Rooms and the wall Thermometer:
+  [creative_atmosphere.md](creative_atmosphere.md) 3 and 3.1.

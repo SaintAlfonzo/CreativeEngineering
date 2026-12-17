@@ -86,6 +86,12 @@ KubeJS's potion registry runs before any mod's mob effects exist, so potions for
 | Phantom Bane | `better_beacons:phantom_bane` | celestite shard (Geode+) | `CommonPotions` (must be Better Beacons' real effect object: its phantom-spawn check compares by identity) |
 | Magic Resistance | `creativeengineering:magic_resistance` | amethyst shard (**placeholder**) | `CommonPotions` ([armor_effects.md](armor_effects.md) 2.5) |
 
+Creative Atmosphere's **Frost Immunity** (`creativeatmosphere:frost_immunity`, `long_frost_immunity`, 3:00 and 6:00;
+registered with Cold Sweat loaded, in place of Cold Sweat's Ice Resistance since 2026-12-17, `temperature #130`) is brewed from
+the mixes in `potions.js` (`FROST_POTION_MIXES`, Creative Brewing): Mundane Potion + mint leaves, + redstone for the long one;
+without Neapolitan, Fire Resistance + fermented spider eye (long from long Fire Resistance). The soul sprout recipe is gone;
+old Ice Resistance bottles load as Frost Immunity. Test: CSW-13 ([cold_sweat.md](cold_sweat.md)).
+
 ### 2.3 Other mods' potions made to work everywhere
 
 | Source | Steps re-added as item-agnostic mixes | Why |

@@ -19,7 +19,7 @@ the decisions and the tests.
 | Permanent seasons (3.4) | BUILT 2026-10-11, same jar. The four Terralith skylands: one season all year. Winter = frozen shown as "Winter"; summer never snows; spring/autumn split the year Early 1/4, Mid 1/2, Late 1/4 on the HUD and snow only in their Early Spring / Late Autumn (the world's winter) |
 | Adaptive | 7 rivers/beaches: each column takes the nearest land biome's type and temperature |
 | Untagged | Serene Seasons' own rules (tropical when on its list or warmer than 0.8, temperate otherwise; blacklisted = vanilla). Tagged biomes ignore the blacklist |
-| Rain or snow (3.4) | Creative Atmosphere's `Precipitation` ([plan_cold_sweat.md](plan_cold_sweat.md) 11.16 to 11.19, `temperature #117`, CS-197, CS-206 to CS-210, CS-214): one bool from the biome's season value and the time of day, fixed height snowlines, pits, cave values, blizzards only in winter where snow is seasonal. Creative Atmosphere keeps the season types and the season rain rule only |
+| Rain or snow (3.4) | Creative Atmosphere's `Precipitation` ([plan_cold_sweat.md](plan_cold_sweat.md) 11.16 to 11.19, `temperature #117`, CS-197, CS-206 to CS-210, CS-214): one bool from the biome's season value and the time of day, fixed height snowlines, pits, cave values, every thunderstorm that snows is a blizzard, in any biome and season (CA-28, `temperature #153`). Creative Atmosphere keeps the season types and the season rain rule only |
 | Rain and cloud height (3.4) | 2026-10-11: Pretty Rain `cloudHeight` 191 -> 350 (`config/prettyrain.json5`); Rubidium Extra `cloud_height` 192 -> 350 (`config/sodium-extra-options.json`, vanilla clouds, which are off; Distant Horizons' clouds follow the same value via `DhCloudHeightMixin`). Both client, backed up in `configs_edited/root_config/` |
 
 **Files to open first:** `development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/SeasonTypes.java`
@@ -266,8 +266,9 @@ Rule and rulings: [plan_cold_sweat.md](plan_cold_sweat.md) 11.16 to 11.19; confi
   is cold, `terralith:skylands` temperate. Frozen-typed biomes snow even when they declare none: a Creative Worldgen
   biome modifier adds snowfall to `terralith:rocky_mountains` (applied at world load).
 - **Blizzards.** Snow with thunder (storm peak piling, Snow! Real Magic's falling snow, the blizzard temperature) is a
-  blizzard only in winter where snow is seasonal (temperate, cold, permanent spring and autumn); elsewhere it is plain
-  snowfall. Thunder in winter is kept.
+  blizzard wherever and whenever snow is what falls on that column (CA-28, `temperature #153`, built 2026-12-17): frozen
+  biomes in any season, temperate ones in winter or spring. A thunderstorm that rains is no blizzard. [Before: only in
+  winter where snow is seasonal; never in always-frozen biomes.] Thunder in winter is kept.
 - **Sync.** The server's precipitation settings reach clients on join (TempSync message 6, cleared on logout).
 - **Pretty Rain** passes the particle position, so a snowline shows in the air above the ground. Oceans take their season
   type's value; no rain-based ice forms except on frozen-typed oceans.
@@ -597,7 +598,7 @@ Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-sea
   day N / year length; the same through `/season set mid_winter` and `mid_summer`; a held calendar says "Fungal" for
   here. Grass color on the island does not change with the season.
 - [ ] **WE-39 gradient and fluctuation:** plains, `/weather rain`, `/season set LATE_AUTUMN`, then wait through the days (or `/time add`): the snow share rises over the 3 days before `EARLY_WINTER`, nights before days; on a winter or summer day the same weather keeps its answer for the whole day or night (one pick per day and per night). Compare with [weather_by_biome.md](weather_by_biome.md) `sNN` cells (CSW-230 checks the numbers)
-- [ ] **WE-40 blizzard sky:** `/weather thunder`, plains in `MID_WINTER` -> snow particles with lightning, snow piles up past the natural height; the same plains in `MID_SUMMER` or a snowy tundra in winter -> no pile-up beyond plain snowfall (CSW-241 checks the values)
+- [ ] **WE-40 blizzard sky:** `/weather thunder`, plains in `MID_WINTER` -> snow particles with lightning, snow piles up past the natural height; a frozen biome (snowy plains) in `MID_SUMMER` and in `EARLY_SPRING` piles up the same; plains in `MID_SUMMER` (rain) -> no pile-up (CSW-241 checks the values; in test, r1218a: SQ-ATM-65, SQ-ATM-66)
 - [ ] **WE-41 rocky mountains (new world):** `terralith:rocky_mountains` in a new world (biome modifiers apply on world load), rain -> snow in every season and no rain drawn; `latest.log` has no error naming `creativeworldgen:precipitation` (CSW-242)
 - [ ] **WE-42 settings reach the client:** join a dedicated server whose `[temperature.precipitation] snowLineTemperate` differs from the client's file (e.g. 200) -> a flyer in plains `MID_SUMMER` sees snow from y200, not y320; after logout the client's own value applies
 - [ ] **WE-36 clouds:** overworld, look up from the ground and fly up: Distant Horizons' clouds at y350 (fly through them there; nothing at y520); rain particles reach the cloud layer. Turn vanilla clouds on (Video Settings) -> vanilla layer at the same height

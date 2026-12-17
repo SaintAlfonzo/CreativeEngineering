@@ -83,6 +83,19 @@ Shots of run 1 of [plan_bug_session_1216.md](../plan_bug_session_1216.md) ([run 
 - **SQ-WGE-05b, SQ-WGE-14** Waystone name screens -> in a village and at a waystone ruin the waystone opens its name screen; the ruin's waystone stands 4 to 12 blocks from the ruin's center | `structures/new #5`, `structures/rates-and-groups #11`
 - **WTHIT icon dump** (by hand, once) -> in a client run `/cdevdumpicons` and `/dumpsurface`, then no post id other than the six kept materials is listed in `kubejs/exported/wthit_icons.json` and `surface_audit.json` | `wthit #20`
 
+## Looks of plan 2 (build of 2026-12-17, in test, r1218a)
+
+Each wants your eyes after the jars of 2026-12-17 are installed; no result yet. Rows: [plan_creative_atmosphere.md](../plan_creative_atmosphere.md) 18, [creative_atmosphere.md](../creative_atmosphere.md) 3.1, 3.2.
+
+- **CQ-ATM-08** Thermometer item -> in the inventory, hand (first and third person), on the ground, in a frame: the bulb is at the bottom, the outline and fill are Cold Sweat's level 2, and it looks the same in cold and in heat | `temperature #160`
+- **CQ-ATM-09** Wall Thermometer -> right-click the side of stone on all four sides: it hangs flat, upside down like the item, named "Thermometer"; top face nothing; look at it -> the surroundings' level and number; in water it stays; break it -> the Thermometer drops | `temperature #150`
+- **CQ-ATM-10 and ATM-05** Both icons -> comfortable weather: no icons; `bothIcons = true` in `creativeatmosphere-client.toml` -> body icon under the surroundings icon, always; back to false and open F3 -> both show again | `temperature #160`
+- **Burning hearts** (normal and hardcore) -> eat blazing chili: hearts burn for 30 s; stand at the Burning level and in plain fire without Fire Immunity -> same; with Fire Immunity on fire -> normal hearts; poison and wither hearts still show; hardcore hearts burn too | `temperature #130`, CSW-246
+- **Spicy tooltip** -> hover a spicy food: "[Spicy 30 s: costs 5 hearts, warms to hot; fire does not hurt]", no Heat Immunity; after eating, the effect list holds Spicy only | `temperature #130`, CQ-CSW-80
+- **Frost Immunity and Chilled icon** (CA-Q10) -> effect list and JEI with both on: Frost Immunity and Chilled show the same picture; names tell them apart; say whether to give one of them another icon | `temperature #130`, decisions doc CA-Q10
+- **Frost Immunity in JEI** -> potion, splash, lingering and tipped arrow of Frost Immunity with the Ice Resistance icon; no Ice Resistance potion; Mundane Potion + mint leaves is the recipe | `temperature #130`, CQ-CSW-13
+- **Blizzards in frozen biomes** -> `/weather thunder` in snowy plains in Mid Summer and Early Spring: dense fast snow, piles falling, blizzard cold on the gauge; rain storm in a warm biome: none | `temperature #153`, CQ-CSW-250, CSW-241
+
 ## Alcohol (alcohol)
 
 - **AL-97** (proposed) JEI: the six brews sit in the chosen category with their new effects; each jar craft uses one glass bottle; names are spaced correctly. | [alcohol_pack.md](../briefs/alcohol_pack.md)

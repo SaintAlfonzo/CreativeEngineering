@@ -42,6 +42,8 @@ The owner is away and asked for no prompts, so plan 2 is built with the safest d
 CA-Q8 2000 blocks; CA-Q9 12000, config up to 65536; CA-Q10 the owner's picked icon stays; CA-Q11 Spicy keeps canceling heat-level penalties;
 CA-Q12 config off, also shown while F3 is open; CA-Q13 number in the look-at tooltip only.
 
+Built on these defaults 2026-12-17; in test, r1218a. A different answer changes only the config value, the icon or one rule named in the item.
+
 Smaller choices the brief left open, also (agent default, 2026-12-17):
 
 - `temperature #136`: a space that is only too big is read again after 60 s; one tick reads at most 12000 blocks for mobs and kegs,

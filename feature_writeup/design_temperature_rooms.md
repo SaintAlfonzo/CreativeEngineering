@@ -82,3 +82,6 @@ All under `temperature #136`; split into rows when building starts.
 2. Roof and room pulls.
 3. Sources by room, then exchange.
 4. Test world plots, with room size and heating machine demos (`temperature #162`).
+5. Sizes of D8, built 2026-12-17: `[temperature.rooms]` `maxAir` 12000 [2000], `fullAir` 2000 [200], `hearthAir` 12000, `boilerAir` 2000,
+   `iceboxAir` 2000 (`strong` removed); a space that is only too big is read again after 60 s; one tick reads at most 12000 blocks
+   for mobs and kegs, players never wait (agent default, 2026-12-17). In test, r1218a (SQ-ATM-51, -60, -61).
