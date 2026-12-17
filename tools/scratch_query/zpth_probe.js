@@ -74,7 +74,8 @@
 		var x = e.getX(), y = e.getY(), z = e.getZ(), best = null, d = 99
 		ow(server).getEntitiesOfClass($PEntity, new $PAABB(x - 2, y - 2, z - 2, x + 2, y + 2, z + 2)).forEach(o => {
 			if (o == e || typeId(o) == typeId(e)) return
-			var q = o.distanceToSqr(x, y, z)
+			// by hand: Rhino picks distanceToSqr(Vec3) for three numbers and throws
+			var ox = o.getX() - x, oy = o.getY() - y, oz = o.getZ() - z, q = ox * ox + oy * oy + oz * oz
 			if (q < d) { d = q; best = o }
 		})
 		return s + ' near=' + (best == null ? 'none' : typeId(best) + '@' + f(Math.sqrt(d)))

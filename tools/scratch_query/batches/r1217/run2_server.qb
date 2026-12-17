@@ -478,3 +478,429 @@ reject (Mixin apply.*(EndFallMixin|CreateGravityEndMixin)|Unknown or incomplete 
 > kill @e[tag=ed]
 > kill @e[tag=eh]
 > execute in minecraft:the_end run forceload remove all
+
+@@section 3
+@@title Flat world: fixes of step 4 and of the product failures of run 1, plan_bug_session_1216.md
+@@family server/blocks/gameplay
+@@feature fixes_compat
+@@phase full
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativecompat creativeatmosphere creativedelight creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code development/creativeCompat/src/main development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/shrapnel development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface kubejs/data/creativedelight/kubejs/salt
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true spawn-monsters=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml creativeatmosphere-common.toml shrapnel speed 0.2
+
+## SQ-BS-50 | Dramatic Doors: no failed recipe of an absent door; the short blossom door is cut from Quark's blossom door
+@group A
+@commands the boot log; `cdevtest rdetail` of the short blossom door, `cdevtest recipes` of the Dramatic Doors recipes
+@pass the line `[creativecompat/doors]` names dropped recipes and repaired short_quark_blossom_door; no failed or erroneous `dramaticdoors:` recipe in the boot log; the short blossom door recipe takes quark:blossom_door
+@fails compat/DoorRecipes.java: the recipe lists were not cleaned before the first data load, or the mod's field names differ (a warning line)
+bootexpect \[creativecompat/doors\] Dramatic Doors: [1-9]\d* recipe\(s\) of absent doors dropped, repaired: \[.*short_quark_blossom_door
+bootreject (Failed to parse|Error parsing) recipe .*dramaticdoors:
+bootreject \[creativecompat/doors\] .*not as expected
+> cdevtest rdetail short_quark_blossom_door
+expect verb=rdetail .*short_quark_blossom_door.*quark:blossom_door
+> cdevtest recipes dramaticdoors: max=1
+expect verb=recipes text=dramaticdoors: n=[1-9]\d+
+
+## SQ-BS-02 | Immersive Weathering growths without `sky_access`: no boot line; fire on grass leaves dirt
+@family server/blocks/gameplay
+@feature jei_world_tabs
+@jars creativedevtools
+@code kubejs/data/immersive_weathering/block_growths
+@from batches/r1217/server_a.qb
+@group A
+@commands the boot log; a creative bot beside a 16 x 16 grass floor with fire on it, random tick speed 200 for 48 s; dirt counted
+@pass no `sky_access` line in the boot log; dirt blocks appear under the fire (growth `fire_burns_grass_block`, 5 % a block tick)
+@fails a boot line: the override in `kubejs/data/immersive_weathering/block_growths/`; no dirt: the growth does not run on `block_tick` for fire
+# 2026-12-17: run 1 was a batch fault. The growth runs in the random ticks of ServerLevel.tickChunk, which a force-loaded
+# chunk gets only with a player near it (ServerChunkCache: anyPlayerCloseEnoughForSpawning); `cdevtest randomtick` skips it
+bootreject sky_access
+> forceload add 40000 40000 40015 40015
+sleep 2
+> fill 40000 -61 40000 40015 -61 40015 minecraft:grass_block
+> fill 40000 -62 40000 40015 -62 40015 minecraft:stone
+> pbot spawn bs02 40020 -60 40008 minecraft:overworld creative
+sleep 3
+> gamerule randomTickSpeed 200
+repeat 6
+> fill 40000 -60 40000 40015 -60 40015 minecraft:fire
+sleep 8
+end
+> gamerule randomTickSpeed 3
+> fill 40000 -60 40000 40015 -60 40015 minecraft:air
+> cdevtest count 40000 -61 40000 40015 -61 40015 minecraft:dirt
+expect verb=count block=minecraft:dirt n=[1-9]
+> pbot remove bs02
+> forceload remove 40000 40000 40015 40015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-107 | Long falls into deep snow: 10 blocks into 8 blocks stops 3 under the top, 70 blocks stops 4 under, a 2-block pile stops 1 above its base; no fall damage; no sideways move while held
+@family server/player/gameplay
+@feature blockrunner
+@jars creativeatmosphere creativecompat creativedevtools
+@from batches/r1217/server_a.qb
+@group A
+@commands two 8-block piles (64 layers, top y -52) and a 2-block pile (top y -58); cows without walking speed summoned 10 blocks (column a), 70 blocks (column b) above the 8-block piles and 10 blocks above the 2-block pile (column c); position and health every tick for 120 ticks; the lowest y of each, its health at that tick, and the sideways move up to it
+@pass lowest y: a -55.0, b -56.0 (one more block for the full 64 blocks of drop), c -59.0 (1 above the base); each cow at full health when it stops; under 0.1 blocks sideways from the summon to the lowest point
+@fails a and b both at -55.0: the drop term of SnowPileMath.floorLayers(pile, drop) not applied; c at -61 or on top: the base clamp; health a whole heart below max at the stop: SnowFallDamageMixin depth scaling; no tick lines: the watch tag
+# 2026-12-17 (run 1, batch faults): read 9 s after the summon the cows had reached their floor and climbed back (b at
+# -55.0004 = -56 + 17 climb steps), and had freeze damage. The first stop is the ruled value, so every tick is read. The bot
+# was teleported in, not fallen in, so it moves by design (temperature #157); the sideways check moved to the cows. Two
+# fills instead of one over the 32768 block limit
+pace 0.5
+> forceload add 17000 15000 17047 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> fill 17000 -60 15000 17031 -30 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:stone
+> fill 17002 -60 15004 17006 -53 15008 minecraft:snow[layers=8]
+> fill 17012 -60 15004 17016 -53 15008 minecraft:snow[layers=8]
+> fill 17022 -60 15004 17026 -59 15008 minecraft:snow[layers=8]
+pace 0
+> summon minecraft:cow 17004.5 -42 15006.5 {Tags:["b107"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:cow 17014.5 18 15006.5 {Tags:["b107"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:cow 17024.5 -48 15006.5 {Tags:["b107"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> zpth watch b107 120 1
+pace 1
+waitlog watch done b107 30
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'w b107 t=(\d+) minecraft:cow .*?hp=([0-9.]+) .*?pos=([0-9.]+) (-?[0-9.]+) ([0-9.]+)',L); G={}; [G.setdefault('a' if float(x)<17010 else 'b' if float(x)<17020 else 'c',[]).append((float(y),int(t),float(h),float(x)%10-4.5,float(z)-15006.5)) for t,h,x,y,z in R]; w={'a':-55.0,'b':-56.0,'c':-59.0}; m={k:min(v) for k,v in G.items()}; print('BR-107 lowest (y, tick, hp, dx, dz)',m); sys.exit(0 if len(m)==3 and all(abs(m[k][0]-w[k])<0.07 and m[k][2]>=9.0 and abs(m[k][3])<0.1 and abs(m[k][4])<0.1 for k in w) else 1)"
+> kill @e[tag=b107]
+> fill 17000 -61 15000 17031 -50 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+> gamerule doMobSpawning true
+> forceload remove 17000 15000 17047 15031
+
+## SQ-BS-51 | Fall damage on snow (C3): 1, 4 and 8 layers hurt like stone, a pile over a block deep hurts less, 4 blocks not at all
+@family server/entities/gameplay
+@feature blockrunner snow_real_magic
+@jars creativeatmosphere creativedevtools
+@group A
+@commands pigs with 40 health falling 10 blocks onto stone and onto piles of 4, 8, 16 and 32 layers; health every tick for 3 s
+@pass stone, 4 and 8 layers leave the same health (a pile of at most one block stops a fall on its top, SRM-08, CS-109); 16 and 32 layers leave 40 (a block sunk absorbs the whole fall, SN-H4)
+@fails more health on 4 or 8 layers: SnowPileMath.floorLayers no longer stops on top; less than 40 on 16 or 32: SnowFallDamageMixin
+# 2026-12-17: BR-100 of batches/r1206cs/snow.qb asks for half damage on 4 layers; that text means a 4-block pile
+> forceload add 40500 40500 40563 40531
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> fill 40500 -61 40500 40563 -61 40531 minecraft:stone
+> fill 40500 -60 40500 40531 -46 40531 minecraft:air
+> fill 40532 -60 40500 40563 -46 40531 minecraft:air
+> fill 40514 -60 40504 40516 -60 40506 minecraft:snow[layers=4]
+> fill 40524 -60 40504 40526 -60 40506 minecraft:snow[layers=8]
+> fill 40534 -60 40504 40536 -59 40506 minecraft:snow[layers=8]
+> fill 40544 -60 40504 40546 -57 40506 minecraft:snow[layers=8]
+pace 0
+> summon minecraft:pig 40505.5 -50 40505.5 {Tags:["bs51"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40515.5 -49.5 40505.5 {Tags:["bs51"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40525.5 -49 40505.5 {Tags:["bs51"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40535.5 -48 40505.5 {Tags:["bs51"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40545.5 -46 40505.5 {Tags:["bs51"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> zpth watch bs51 60 1
+pace 1
+waitlog watch done bs51 20
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'w bs51 t=(\d+) minecraft:pig .*?hp=([0-9.]+) .*?pos=([0-9.]+) ',L); G={}; [G.__setitem__(int(float(x)-40505)//10*10,float(h)) for t,h,x in R]; print('BS-51 health stone, 4, 8, 16, 32 layers',[G.get(k) for k in (0,10,20,30,40)]); sys.exit(0 if len(G)==5 and G[0]<36 and G[10]==G[0]==G[20] and G[30]>=39 and G[40]>=39 else 1)"
+> kill @e[tag=bs51]
+> fill 40500 -60 40500 40563 -50 40531 minecraft:air
+> season set MID_SPRING
+> gamerule doMobSpawning true
+> forceload remove 40500 40500 40563 40531
+
+## SQ-BS-52 | A heavy mob sunk in 5 snow layers stays down while it wants to move (C4); a calf stands on top
+@family server/entities/gameplay
+@feature blockrunner snow_real_magic
+@jars creativeatmosphere creativedevtools
+@group A
+@commands SQ-BS-24's cells without Jump Boost: an adult cow on a column border, one in the middle of a block, one in open snow, and a calf; every tick for 15 s
+@pass from tick 40 on the three cows keep y -59.75 and the calf -59.375, with no jump; a cow in open snow may walk with speed 0 only, so it stays too
+@fails a cow that bobs: MobLayerHopMixin (MoveControl reads the layer height without the mob) or SnowLayers.hopShape
+# 2026-12-17: the old rows gave the cows Jump Boost with amplifier -10, read back as a boost: jumps of 0.52 instead of 0.42
+> forceload add 40600 40600 40647 40631
+sleep 2
+> season set MID_WINTER
+> gamerule doMobSpawning false
+> fill 40600 -61 40600 40647 -61 40631 minecraft:stone
+> fill 40600 -60 40600 40647 -50 40631 minecraft:air
+> fill 40603 -60 40603 40606 -55 40607 minecraft:stone
+> fill 40604 -60 40604 40605 -55 40606 minecraft:air
+> fill 40611 -60 40603 40615 -55 40607 minecraft:stone
+> fill 40612 -60 40604 40614 -55 40606 minecraft:air
+> fill 40620 -60 40620 40630 -60 40630 minecraft:snow[layers=5]
+> fill 40635 -60 40620 40645 -60 40630 minecraft:snow[layers=5]
+> fill 40604 -60 40604 40605 -60 40606 minecraft:snow[layers=5]
+> fill 40612 -60 40604 40614 -60 40606 minecraft:snow[layers=5]
+pace 0
+> summon minecraft:cow 40605.0 -58 40605.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],PersistenceRequired:1b,Tags:["bs52"]}
+> summon minecraft:cow 40613.5 -58 40605.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],PersistenceRequired:1b,Tags:["bs52"]}
+> summon minecraft:cow 40625.5 -58 40625.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],PersistenceRequired:1b,Tags:["bs52"]}
+> summon minecraft:cow 40640.5 -58 40625.5 {Age:-24000,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],PersistenceRequired:1b,Tags:["bs52"]}
+> zpth watch bs52 300 1
+pace 2
+waitlog watch done bs52 40
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'w bs52 t=(\d+) minecraft:cow .*?pos=([0-9.]+) (-?[0-9.]+) ',L); N={'40604':'border','40605':'border','40613':'centered','40625':'open','40640':'calf'}; G={}; [G.setdefault(N.get(x.split('.')[0],x),[]).append(float(y)) for t,x,y in R if int(t)>=40]; r={k:(min(v),max(v)) for k,v in G.items()}; print('BS-52 y range from tick 40',r); sys.exit(0 if len(r)==4 and all(abs(a+(59.375 if k=='calf' else 59.75))<0.02 and b-a<0.05 for k,(a,b) in r.items()) else 1)"
+> kill @e[tag=bs52]
+> fill 40600 -60 40600 40647 -50 40631 minecraft:air
+> season set MID_SPRING
+> gamerule doMobSpawning true
+> forceload remove 40600 40600 40647 40631
+
+## SQ-BS-53 | TNT shrapnel on the ground: all 24 pieces fly (C6)
+@family server/blocks/tech
+@feature tnt_shrapnel
+@jars creativeatmosphere creativedevtools
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/shrapnel
+@group A
+@commands SQ-BS-26's burst twice: TNT on a 16 x 16 obsidian floor, then TNT in the air on one obsidian block; each piece's removal with its distance from the TNT
+@pass 24 `new` lines a burst; no piece goes before 11.5 blocks
+@fails pieces gone within a block at t 123 or 124: ShrapnelSpawner.onGround; gone further out in one direction: something stands there
+> forceload add 53000 53000 53031 53031
+sleep 2
+> gamerule doMobSpawning false
+> fill 53000 -42 53000 53031 -36 53031 minecraft:air
+> fill 53000 -41 53000 53031 -41 53031 minecraft:obsidian
+> setblock 53016 -40 53016 minecraft:tnt
+> zpth watchnew creativeatmosphere:shrapnel bs53a 260 1000 53016 -40 53016 24
+> cdevtest use 53016 -40 53016 held=minecraft:flint_and_steel face=up
+waitlog watch done bs53a 40
+> fill 53000 -41 53000 53031 -41 53031 minecraft:air
+> setblock 53016 -41 53016 minecraft:obsidian
+> setblock 53016 -40 53016 minecraft:tnt
+> zpth watchnew creativeatmosphere:shrapnel bs53b 260 1000 53016 -40 53016 24
+> cdevtest use 53016 -40 53016 held=minecraft:flint_and_steel face=up
+waitlog watch done bs53b 40
+shell python3 -I -c "import re,sys,math; L=open('logs/latest.log',errors='replace').read(); bad=0; exec('for w in (\"bs53a\",\"bs53b\"):\n n=len(re.findall(r\"w \"+w+r\" t=\d+ new \",L)); d=sorted(round(math.hypot(float(x)-53016.5,float(z)-53016.5),2) for x,z in re.findall(r\"w \"+w+r\" t=\d+ gone \S+ at (\S+) \S+ (\S+) \",L)); print(w,\"new\",n,\"gone at\",d); bad+=n!=24 or not d or d[0]<11.5'); sys.exit(1 if bad else 0)"
+> kill @e[type=creativeatmosphere:shrapnel]
+> setblock 53016 -41 53016 minecraft:air
+> gamerule doMobSpawning true
+> forceload remove 53000 53000 53031 53031
+
+## SQ-FTH-33 | flesh mob melee death message after the bleed-out, with Second Chance in play
+@family server/player/mobs
+@feature creative_flesh flesh_that_hates fixes_compat
+@jars creativecompat creativeflesh creativedevtools
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/revive
+@from batches/r1217/server_a.qb
+@group A
+@commands a survival bot beside a Herpad (`flesh_that_hates:scp_6108`); it is downed for 30 s and bleeds out; the mob is removed and the log read for 45 s more (the bot that logs in again still bleeds)
+@pass the death line reads "fth33 was torn apart by a ..." (or the raw key `death.attack.creativeflesh.flesh_mob`); no "didn't want to live", no "was slain by" without a name
+@fails BleedOut.finish (Second Chance left the player alive, then the plain kill spoke); "was slain by " and nothing after it: NumaReviveBleedOutMixin's second redirect; no attack: the bot was no target
+@absent flesh_that_hates:scp_6108 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5220 5220
+> pbot spawn fth33 5220 -60 5220 minecraft:overworld survival
+sleep 3
+> pbot vulnerable fth33 on
+> summon flesh_that_hates:scp_6108 5221 -60 5220
+waitlog (fth33 was torn apart by|death\.attack\.creativeflesh\.flesh_mob) 120
+> kill @e[type=flesh_that_hates:scp_6108]
+sleep 45
+> pbot remove fth33
+> forceload remove 5220 5220
+reject (death\.attack\.mob\.player|fth33 was slain by|fth33 didn't want to live|fth33 died because)
+
+## SQ-BS-22 | Popcorn takes salt from the crafting table (C2)
+@family server/data/food
+@feature food
+@jars creativedelight creativedevtools
+@code kubejs/data/creativedelight/kubejs/salt
+@from batches/r1217/server_a.qb
+@group A
+@commands `/zc3 craft` popcorn + salt dust in both orders, bread + salt dust as the control; the tags of popcorn
+@pass the popcorn grids and the bread grid return the food with the salted mark; popcorn's tags hold salt:can_be_salted
+@fails `no recipe` for popcorn only: the tag line in kubejs/data/creativedelight/kubejs/salt/tags.js; for bread too: the salting recipe or forge:salts
+# 2026-12-17: run 1 used salt:salt, which no longer is in forge:salts (only vintagedelight:salt_dust since the salt merge)
+> forceload add 40400 40400 40415 40415
+sleep 2
+> pbot spawn bs22 40400.5 -60 40400.5 minecraft:overworld survival
+sleep 4
+> zc3 craft bs22 corn_delight:popcorn|vintagedelight:salt_dust|-|-|-|-|-|-|-
+> zc3 craft bs22 vintagedelight:salt_dust|corn_delight:popcorn|-|-|-|-|-|-|-
+> zc3 craft bs22 minecraft:bread|vintagedelight:salt_dust|-|-|-|-|-|-|-
+> cdevtest tagsof corn_delight:popcorn
+count \[c3\] craft: == 3
+reject \[c3\] craft: .*no recipe
+expect verb=tagsof .*salt:can_be_salted
+look C2: the result NBT of the three grids carries the salted mark
+> pbot remove bs22
+> forceload remove 40400 40400 40415 40415
+
+@@section 4
+@@title Fresh normal world: fixes of step 4 that need worldgen, plan_bug_session_1216.md
+@@family server/worldgen/weather
+@@feature creative_worldgen
+@@phase worldgen
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativecompat creativeworldgen creativeflesh creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/drift development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeFlesh/src/main
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true spawn-monsters=true
+@@prep toml creativeworldgen-common.toml worldgen.snow_drifts debugGlass false
+@@prep toml pdgamerules-common.toml 'rules."minecraft:the_nether"' doMobLoot '"true"'
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:snowy_plains"}}}' > kubejs/data/zztest/dimension/snowy_plains.json
+
+## SQ-BS-54 | Snow drift on a lake shore: the block beside open water is not dug (C9, CWG-13)
+@group B
+@commands randomTickSpeed 0, first load of the chunks around 1706 62 1448 in `zztest:snowy_plains`; the cell, the water cell north of it and the blocks above and below
+@pass 1706 62 1447 is water and 1706 62 1448 is neither water nor snow (the shore block stayed); snow may lie on it. CWG-13 (batches/r1213b) over the whole area: 0 wet columns
+@fails water at 1706 62 1448: SnowDriftFeature.fluidBeside; no water at 1706 62 1447: another seed or terrain, then only CWG-13 counts
+> gamerule randomTickSpeed 0
+> execute in zztest:snowy_plains run forceload add 1680 1424 1727 1471
+waitlog Marked .*chunk 120
+sleep 3
+> cdevtest state 1706 62 1447 dim=zztest:snowy_plains
+> cdevtest state 1706 61 1448 dim=zztest:snowy_plains
+> cdevtest state 1706 62 1448 dim=zztest:snowy_plains
+> cdevtest state 1706 63 1448 dim=zztest:snowy_plains
+expect verb=state pos=1706,62,1447 state="?minecraft:water
+reject verb=state pos=1706,62,1448 state="?minecraft:(water|snow|air)
+> gamerule randomTickSpeed 3
+> execute in zztest:snowy_plains run forceload remove 1680 1424 1727 1471
+
+## SQ-BS-55 | A cannon generated with a pillager ship fires when lit by hand (C1)
+@family server/blocks/gameplay
+@feature fixes_compat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SiegeFuse.java
+@from batches/r1217/server_b.qb
+@absent blocky_siege:pillager_ship (a structure)
+@group B
+@commands SQ-BS-21b without its hand-run tick: the last cannon listed of a pillager ship is loaded and lit; its fuse and the scheduled tick once a second for 8 s; then its slots
+@pass after the light `tick=true` or a fuse that counts up, then `firing=false` again: it fired; the cannon ball is gone from slot 0
+@fails `firing=true fuse=0.000 tick=false` throughout: SiegeFuse.lit did not schedule the tick (SiegeUseFuseMixin)
+> locate structure blocky_siege:pillager_ship
+waitlog (nearest blocky_siege:pillager_ship is at \[|Could not find .*pillager_ship) 180
+capture S nearest blocky_siege:pillager_ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S1-48} {S3-48} {S1+48} {S3+48}
+sleep 45
+> zpth siege {S1} {S3} 3
+waitlog \[zpth\] siege total= 60
+capture C siege blocky_siege:cannon at (-?\d+) (-?\d+) (-?\d+)
+> item replace block {C1} {C2} {C3} container.0 with blocky_siege:cannon_ball_0 1
+> item replace block {C1} {C2} {C3} container.1 with minecraft:gunpowder 4
+pace 0.2
+> say bs55 lit
+> cdevtest use {C1} {C2} {C3} held=minecraft:flint_and_steel face=up
+repeat 8
+> zpth siege {C1} {C3} 0
+sleep 0.8
+end
+pace 2
+> say bs55 after
+> zpth siege {C1} {C3} 0
+> cdevtest be {C1} {C2} {C3}
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('bs55 lit',1)[-1]; a,b=t.split('bs55 after',1); p='{C1} {C2} {C3}'; f=lambda s:re.findall(r'siege blocky_siege:cannon at '+re.escape(p)+r' firing=(\w+) fuse=([0-9.]+) tick=(\w+)',s); x,y=f(a),f(b); print('BS-55',x,'then',y); sys.exit(0 if y and y[-1][0]=='false' and any(i[0]=='true' for i in x) else 1)"
+look C1: the states in the shell line and the slots after the shot
+> forceload remove {S1-48} {S3-48} {S1+48} {S3+48}
+
+## SQ-FTH-42 | Incubator spawning: mobs under the cap, each debits its cost; a despawn refunds
+@family server/entities/mobs
+@feature creative_flesh flesh_that_hates
+@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/incubator
+@from batches/r1217/server_b.qb
+@group B
+@commands the incubator cell of SQ-BS-27 in a 10 x 10 chunk force-loaded area, so that no mob wanders into a chunk that unloads; LF 200; a creative bot 12 blocks away for 90 s, then 300 blocks away; list before and after
+@pass after 90 s `spawned=` 1 to 4 and `lf` below 200; after the bot left `spawned=0`, `lf` back at 200 (capacity), `spent` unchanged
+@fails a mob kept in `spawned=` with its chunk still loaded: IncubatorEvents.onLeave (DISCARDED refund), or a mob that lost the despawn (persistent)
+# 2026-12-17 (SQ-BS-27): all four records were refunded. In r1203 one stayed: a mob that had walked out of the force-loaded
+# 2 x 2 chunks unloads alive when the bot leaves; its record is kept on purpose until it despawns
+> forceload add 1992 2292 2008 2308
+sleep 2
+> forceload add 1920 1920 2079 2079
+sleep 25
+> cdevtest state 2000 201 2000
+> fill 1990 200 1990 2010 208 2012 minecraft:air
+> fill 1990 199 1990 2010 199 2012 biomesoplenty:flesh
+> fill 1990 200 1990 2010 204 1990 biomesoplenty:flesh
+> summon flesh_that_hates:small_scp_6106 2000 200 2000 {CustomName:'"f42i"'}
+sleep 1
+> execute positioned 2000 200 2000 run cflesh incubator lf 200
+> pbot spawn f42 2000 200 2012 minecraft:overworld creative
+sleep 90
+> say f42 near
+> cflesh incubators
+> tp f42 2000 200 2300
+sleep 10
+> say f42 left
+> cflesh incubators
+sleep 1
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('f42 near',1)[-1]; a,b=t.split('f42 left',1); f=lambda s:re.findall(r'cflesh incubator id=\S+ size=small role=main lf=([0-9.]+) capacity=200 spent=(\d+) .*?spawned=(\d+) .*?pos=2000,200,2000',s)[-1]; x,y=f(a),f(b); print('FTH-42 near',x,'left',y); sys.exit(0 if 1<=int(x[2])<=4 and float(x[0])<200 and int(y[2])==0 and float(y[0])>=199 and x[1]==y[1] else 1)"
+> kill @e[type=flesh_that_hates:small_scp_6106]
+> pbot remove f42
+> forceload remove 1920 1920 2079 2079
+> forceload remove 1992 2292 2008 2308
+
+## SQ-FTH-36 | death conversion: Pincher kills in the Heap; outside the Heap and player kills do not convert
+@family server/entities/mobs
+@feature creative_flesh flesh_that_hates
+@jars creativeflesh
+@from batches/r1217/server_b.qb
+@reviewed 2026-12-16
+@group B
+@commands Locate the Heap; 5 barrier cells on netherrack (no standing conversion), each with a Pincher and a 1-health victim: villager, zombified piglin, husk, cow, chicken; one more villager killed by a player (`cdevtest kill`); in the Overworld at y 200 a Pincher and a 1-health villager on glass (outside the Heap); `cdevtest entities` per cell after 30 s
+@pass In the Heap the villager, zombified piglin and husk come back as Flesh Humanoids, the cow as a Flesh Animal, the chicken as a Pincher, each with the victim's custom name (a Minecraft Comes Alive villager has none, so its Humanoid is judged by cell), the victim's body gone and its normal drops on the ground (the cow's leather or beef); the player-killed villager leaves no flesh mob; the Overworld villager dies without a conversion
+@fails "F36 cow placed" or "chicken placed" missing: the animal left the world before any Pincher came (r1201d: both gone, no death line); find what removes it first. `conversion/DeathConversion.java` (killer `FleshMobs.isFlesh(source.getEntity())`, Heap, not burning, the end-of-tick spawn); `FleshConversions.targetOf` (R9 tag `flesh_converts/humanoid`, R3 `largeAnimalWidth` 0.9, override tags `/large`, `/small`)
+@absent flesh_that_hates:scp_6101 flesh_that_hates:scp_6102 flesh_that_hates:scp_6103 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+# 2026-12-17 (run 1): the drops were missing because config/pdgamerules-common.toml turns doMobLoot off in the Nether (the
+# example default of Per-Dimension Game Rules); the section's prep turns it on here
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
+> execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
+waitlog (nearest biomesoplenty:visceral_heap is at \[|Could not find .*visceral_heap) 120
+capture H nearest biomesoplenty:visceral_heap is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {H1-16} {H3-8} {H1+16} {H3+8}
+> forceload add -8 -8 8 8
+sleep 10
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run kill @e[type=!minecraft:player,distance=..24]
+sleep 2
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run kill @e[type=!minecraft:player,distance=..24]
+> cdevtest state {H1} 64 {H3} dim=minecraft:the_nether
+> execute in minecraft:the_nether run fill {H1-12} 63 {H3-6} {H1+12} 63 {H3+6} minecraft:netherrack
+> execute in minecraft:the_nether run fill {H1-12} 64 {H3-6} {H1+12} 67 {H3+6} minecraft:barrier
+> execute in minecraft:the_nether run fill {H1-9} 64 {H3-1} {H1-9} 65 {H3+1} minecraft:air
+> execute in minecraft:the_nether run fill {H1-6} 64 {H3-1} {H1-6} 65 {H3+1} minecraft:air
+> execute in minecraft:the_nether run fill {H1-3} 64 {H3-1} {H1-3} 65 {H3+1} minecraft:air
+> execute in minecraft:the_nether run fill {H1} 64 {H3-1} {H1} 65 {H3+1} minecraft:air
+> execute in minecraft:the_nether run fill {H1+3} 64 {H3-1} {H1+3} 65 {H3+1} minecraft:air
+> fill -2 199 -2 2 199 2 minecraft:glass
+> fill -2 200 -2 2 202 2 minecraft:barrier
+> fill 0 200 -1 0 201 1 minecraft:air
+> execute in minecraft:the_nether run summon mca:male_villager {H1-9} 64 {H3+1} {CustomName:'"f36v"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon minecraft:zombified_piglin {H1-6} 64 {H3+1} {CustomName:'"f36z"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon minecraft:husk {H1-3} 64 {H3+1} {CustomName:'"f36h"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon minecraft:cow {H1} 64 {H3+1} {CustomName:'"f36c"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon minecraft:chicken {H1+3} 64 {H3+1} {CustomName:'"f36k"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether positioned {H1} 64 {H3} if entity @e[type=minecraft:cow,distance=..2] run say F36 cow placed
+> execute in minecraft:the_nether positioned {H1+3} 64 {H3} if entity @e[type=minecraft:chicken,distance=..2] run say F36 chicken placed
+> summon mca:male_villager 0 200 1 {CustomName:'"f36o"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-9} 64 {H3-1} {PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-6} 64 {H3-1} {PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-3} 64 {H3-1} {PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1} 64 {H3-1} {PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1+3} 64 {H3-1} {PersistenceRequired:1b}
+> summon flesh_that_hates:scp_6103 0 200 -1 {PersistenceRequired:1b}
+> cdevtest kill {H1+9} 64 {H3} mca:male_villager dim=minecraft:the_nether keep
+sleep 30
+> execute in minecraft:the_nether positioned {H1-9} 64 {H3} if entity @e[type=flesh_that_hates:scp_6101,distance=..2] run say F36 v humanoid
+> cdevtest entities {H1} 64 {H3} 14 dim=minecraft:the_nether
+> cdevtest entities 0 200 0 4
+> cdevtest items {H1} 64 {H3} 3 dim=minecraft:the_nether keep
+sleep 2
+expect verb=state .*biome=biomesoplenty:visceral_heap
+expect F36 cow placed
+expect F36 chicken placed
+expect F36 v humanoid
+expect verb=entities type=flesh_that_hates:scp_6101 .*name=f36z
+expect verb=entities type=flesh_that_hates:scp_6101 .*name=f36h
+expect verb=entities type=flesh_that_hates:scp_6102 .*name=f36c
+expect verb=entities type=flesh_that_hates:scp_6103 .*name=f36k
+reject verb=entities type=minecraft:(zombified_piglin|husk|cow|chicken) .*name=f36[zhck]
+reject verb=entities type=mca:
+reject verb=entities type=flesh_that_hates:\S+ .*name=f36o
+expect verb=items items=\S*minecraft:(beef|leather|chicken|feather)
+look the cow cell's drops (leather or beef) in the items line; the player-killed villager at {H1+9} left no Flesh Humanoid (5 Pinchers plus the 5 named conversions in the Heap count); if a Pincher never reached its victim in 30 s, note it (the cells are 3 long)

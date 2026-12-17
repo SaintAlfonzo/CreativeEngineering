@@ -1,0 +1,31 @@
+diff --git a/kubejs/data/creativedelight/kubejs/salt/tags.js b/kubejs/data/creativedelight/kubejs/salt/tags.js
+--- a/kubejs/data/creativedelight/kubejs/salt/tags.js
++++ b/kubejs/data/creativedelight/kubejs/salt/tags.js
+@@ -73,5 +73,6 @@
+ 	] // G5 end
+ 	var add = MEAT_DISHES.filter(id => typeof id === 'string' && Platform.isLoaded(id.split(':')[0]))
+ 	t.add(e, i.t_can_be_salted, add)
++	if (Platform.isLoaded('corn_delight')) t.add(e, i.t_can_be_salted, i.popcorn) // seasoning #38
+ 	t.remove(e, i.t_can_be_salted, [i.bone_broth, i.cooked_rice, i.tomato_sauce])
+ })
+diff --git a/kubejs/server_scripts/other/dead_recipe_files.js b/kubejs/server_scripts/other/dead_recipe_files.js
+--- a/kubejs/server_scripts/other/dead_recipe_files.js
++++ b/kubejs/server_scripts/other/dead_recipe_files.js
+@@ -11,15 +11,13 @@
+ // Biomes O' Plenty registers none of these here, and the other jars still ship their variants.
+ ;['cherry', 'dead', 'fir', 'hellbark', 'jacaranda', 'magic', 'mahogany', 'palm', 'redwood', 'umbran', 'willow'].forEach(w => {
+ 	add('create', [w + '_log', w + '_wood', 'stripped_' + w + '_log', 'stripped_' + w + '_wood'].map(p => 'cutting/compat/biomesoplenty/' + p))
+-	add('dramaticdoors', ['short_bop_' + w + '_door', 'tall_bop_' + w + '_door'])
+ 	add('railways', ['', '_narrow', '_wide'].map(g => 'sequenced_assembly/track_biomesoplenty_' + w + g))
+ })
+ add('create', ['blue_hydrangea', 'burning_blossom', 'glowflower', 'lavender', 'orange_cosmos', 'pink_daffodil', 'pink_hibiscus',
+ 	'rose', 'violet', 'wildflower', 'wilted_lily'].map(p => 'milling/compat/biomesoplenty/' + p))
+ 
+-// Doors of blocks that are not here (Create casings, Biome Makeover, bamboo and blossom wood).
+-add('dramaticdoors', ['andesite_casing', 'brass_casing', 'copper_casing', 'fleshkin', 'stripped_bamboo'].map(p => 'tall_' + p + '_door'))
+-add('dramaticdoors', ['andesite_casing', 'brass_casing', 'copper_casing', 'fleshkin', 'quark_blossom', 'stripped_bamboo'].map(p => 'short_' + p + '_door'))
++// Dramatic Doors writes its recipes in code, past every data file: Creative Compat drops those of absent doors
++// (compat/DoorRecipes).
+ 
+ // Golden foods whose item is gone.
+ add('minecraft', ['beetroot_soup', 'honey_bottle', 'milk_bucket', 'mushroom_stew', 'rabbit_stew'].map(p => 'golden_' + p))

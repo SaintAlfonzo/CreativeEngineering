@@ -1587,11 +1587,12 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## BR-100 | Falling into a 4-block pile: sinks to 3 blocks under the top, no damage from 1 block sunk, climbs out slowly
 @group A
 @commands a bare bot dropped 10 blocks into a 32-layer pile, y read; then it walks (into the side, climbs); pigs (40 health, movement 0, with AI since NoAI mobs do not fall; iron golems take no fall damage) dropped 10 blocks into a 32-layer pile, onto stone, and into a 4-layer pile; health read 4 s after the summons, before the pile's freeze damage starts (140 ticks), the 32-layer pig's y 3 s later
-@pass bot: lands at y -59.0 (3 blocks under the top -56.0) and stays there without input; after the walk it is at the stand height -58.0 or above; pigs: 32-layer pig 40 health (no damage, it climbed to about -58.0), stone pig hurt (about 33), 4-layer pig between the two (sunk half a block: about half the damage)
-@fails bot on top or at -58.0 at once: the fall-in rule (SnowPileMotion.fallingIn), or a Creative Devtools jar older than the 2026-12-14 BotPlayer (bots built no fall distance, so fallingIn never saw a fall); damage on the 32-layer pig: SnowFallDamageMixin; full damage on the 4-layer pig: the fall factor not scaled by the depth sunk
+@pass bot: lands at y -59.0 (3 blocks under the top -56.0) and stays there without input; after the walk it is at the stand height -58.0 or above; pigs: 32-layer pig 40 health (no damage, it climbed to about -58.0), stone pig hurt (about 33), 4-layer pig the same as the stone pig (a pile of at most one block stops a fall on its top, SRM-08, CS-109)
+@fails bot on top or at -58.0 at once: the fall-in rule (SnowPileMotion.fallingIn), or a Creative Devtools jar older than the 2026-12-14 BotPlayer (bots built no fall distance, so fallingIn never saw a fall); damage on the 32-layer pig: SnowFallDamageMixin; less damage on the 4-layer pig: SnowPileMath.floorLayers no longer stops on top
 @code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowFallDamageMixin.java
 @reviewed 2026-12-14
 @from BR-100
+# 2026-12-17 (SQ-BS-23): the 4-layer pig was expected at half damage against SRM-08, CS-109 and SnowPileTest; a batch fault
 # 2026-12-14 (r1213b4 FAIL, half row fault): the three pigs were gone at once ("No entity was found"): prep_srv runs
 # spawn-animals=false, which discards every Animal on its next tick (gotchas: Difficulty, spawning and mobs). The row
 # moved to section 3, whose @@prep sets spawn-animals=true spawn-npcs=true (section 1 rows keep their prep). The walk
@@ -1632,7 +1633,7 @@ sleep 4
 > data get entity @e[tag=b100c,limit=1] Health
 sleep 3
 > data get entity @e[tag=b100a,limit=1] Pos[1]
-shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=[float(x) for x in re.findall(r'has the following entity data: (-?[0-9.]+)f', L)[-3:]]; p=float(re.findall(r'has the following entity data: (-?[0-9.]+)d', L)[-1]); print('BR-100 pig health 32 layers, stone, 4 layers', h, 'pig y in the pile', p); sys.exit(0 if h[0] == 40 and h[1] < 40 and h[1] < h[2] < 40 and p >= -58.1 else 1)"
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=[float(x) for x in re.findall(r'has the following entity data: (-?[0-9.]+)f', L)[-3:]]; p=float(re.findall(r'has the following entity data: (-?[0-9.]+)d', L)[-1]); print('BR-100 pig health 32 layers, stone, 4 layers', h, 'pig y in the pile', p); sys.exit(0 if h[0] == 40 and h[1] < 40 and h[2] == h[1] and p >= -58.1 else 1)"
 > kill @e[tag=b100a]
 > kill @e[tag=b100b]
 > kill @e[tag=b100c]

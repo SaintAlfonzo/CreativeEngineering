@@ -6,7 +6,14 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-No open questions (2026-12-16): the questions of the planning session are R1 to R13 in the plan.
+The questions of the planning session are R1 to R13 in the plan.
+
+## Open
+
+- **D1, Nether loot** (2026-12-17): mobs in the Nether drop no loot and no XP. `config/pdgamerules-common.toml` still holds the
+  example that Per-Dimension Game Rules ships as its default (`doMobLoot` off in the Nether); no ruling or doc asks for it.
+  Turn loot on there? Rec: yes (patch ready, not applied: `tools/scratch_query/batches/r1217/step4_nether_loot_held.patch`).
+  Alt: keep it off; then conversions in the Visceral Heap leave no drops either. Answer:
 
 Unattended run 2026-12-16: anything that comes up is added here as "(agent default, date)".
 
@@ -56,3 +63,24 @@ Taken to keep going; each stands unless the owner says otherwise.
 - **jei-coverage #43** (agent default, 2026-12-17): the fix is in our Miner's Delight port (the class names Central Kitchen
   looks for), not a skip of its plugin part. Reason: every page stays, and it also brings back Central Kitchen's ponder
   scenes and stops a crash of the Miner's Cooking Guide.
+
+## Agent defaults of step 4 (agent default, 2026-12-17)
+
+Taken to keep going; each stands unless the owner says otherwise.
+
+- **C3, `blockrunner #26`** (agent default, 2026-12-17): the rule of SRM-08 and CS-109 stays: a pile of at most one block
+  stops a fall on its top, with full damage, for players and mobs. Only the test asked for less. Alternative: such a pile lets
+  you sink to the walk height and takes 25% (4 layers) to 50% (8 layers) off the damage.
+- **C4, `tooling/scratch-1115-follow-ups #23`** (agent default, 2026-12-17): a sunk mob no longer hops on the spot; it still
+  climbs out when it walks into the side of a pile.
+- **C6, `gameplay/tnt-and-portal #3`** (agent default, 2026-12-17): when TNT bursts on the ground, the pieces aimed down fly up at
+  the same angle instead. Reason: they hit the ground within two ticks, so about a quarter of the burst was lost.
+- **C9, `biomes #23`** (agent default, 2026-12-17): a snow drift no longer digs the shore block beside open water; snow may
+  still lie on top of it, unless water stands beside that layer too.
+- **C10, `performance-and-server #40`** (agent default, 2026-12-17): only players skip collisions with chunks that are not
+  generated yet. Mobs, boats and minecarts the server moves still wait, and so does a player at a portal. Reason: they could sink
+  into land that is not there yet.
+- **`mod-integration #38`** (agent default, 2026-12-17): a player who logs out while bleeding and bleeds out after the login gets a plain
+  death message ("died"), because NuMa Revive does not save who hit them.
+- **A15, Dramatic Doors** (agent default, 2026-12-17): the recipes of doors whose base door is not in the pack are dropped in code;
+  the short blossom door is cut from Quark's blossom door (the mod names a door that does not exist).
