@@ -122,7 +122,7 @@ Use a flat test area, armor off, a few zombies or armor stands around.
   zombies are hit.
 - [ ] **TN-12 Chain cap (queue SQ-TN-12):** five TNT in one tick -> at most 32 pieces in flight.
 - [ ] **TN-13 Item blast (queue CQ-TN-13):** a TNT item in a campfire hurts about half as much, same push.
-- [ ] **TN-14 Shrapnel on the ground (2026-12-17, `gameplay/tnt-and-portal #3`, SQ-BS-53):** light TNT on flat ground -> all 24 pieces fly; none vanishes within a block of the blast (run 1 SQ-BS-26 read 6 of 24 gone at 0.4 to 0.6 blocks).
+- [x] **TN-14 Shrapnel on the ground (2026-12-17, `gameplay/tnt-and-portal #3`, SQ-BS-53):** light TNT on flat ground -> all 24 pieces fly; none vanishes within a block of the blast (run 1 SQ-BS-26 read 6 of 24 gone at 0.4 to 0.6 blocks). SQ-BS-53 PASS 2026-12-17 (r1217br, bound 11.0).
 
 ## 8. History
 

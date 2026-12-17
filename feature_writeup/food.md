@@ -1168,7 +1168,7 @@ Cooking oil and fried eggs (3.7), after a restart:
 
 ## 8. History
 
-- 2026-12-17: popcorn takes salt (`seasoning #38`): the popcorn item is in the saltable tag, so popcorn + salt gives salted popcorn with the salted flavor note, as garlic does (run 1 reading SQ-BS-22: no recipe in either order). Tests SQ-BS-22 (crafting table) and CQ-FO-76 (the can and the note on the stack; its look half is an owner check).
+- 2026-12-17: popcorn takes salt (`seasoning #38`): the popcorn item is in the saltable tag, so popcorn + salt gives salted popcorn with the salted flavor note, as garlic does (run 1 reading SQ-BS-22: no recipe in either order). Tests SQ-BS-22 (crafting table; PASS 2026-12-17, r1217b: salt dust gives `Salted:1b` in both orders) and CQ-FO-76 (rerun pending) (the can and the note on the stack; its look half is an owner check).
 - 2026-11-17: absolute rows gained `dropEffects`, `unlessHas`, `visible`, `requireEffects` and the merging `global.foodValueCopies.absolute`; Creative Brewing's alcoholic drinks became rows (plan_rules_fixes.md V-36, P3c; SQ-RFX-19).
 - **2026-11-17** Absolute rows in the food value applier (3.19, plan_rules_fixes.md section 12, V-36); no rows use them yet.
 

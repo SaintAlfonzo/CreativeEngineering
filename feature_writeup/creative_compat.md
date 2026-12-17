@@ -234,7 +234,7 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
 
 Tests: SQ-BS-21 and SQ-BS-55 (siege weapons by hand, after a reload and generated with a ship), SQ-BS-50 (Dramatic Doors), STRS-35
 (collision wait), CQ-BS-41 and CQ-BS-42 (Central Kitchen pages and the Miner's Cooking Guide), CQ-WL-14 (plate counts). Run 1 passed
-SQ-BS-21b, SQ-BS-04 failed on the door lines before the fix; run 2 not judged yet.
+SQ-BS-21b; SQ-BS-04 failed on the door lines before the fix. Run 2 (r1217b, 2026-12-17): SQ-BS-21, SQ-BS-55, SQ-BS-50 PASS (SQ-BS-55: whether the cannon keeps its ball is an owner check); SQ-BS-04 not rerun; the CQ-WL-14 plate counts PASS; STRS-35 retest, CQ-BS-41 and CQ-BS-42 still open.
 
 ## 2. Edges to Common and hooks for the jars above (Common never imports Compat)
 

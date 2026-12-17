@@ -77,6 +77,11 @@ Shots of run 1 of [plan_bug_session_1216.md](../plan_bug_session_1216.md) ([run 
 - **CQ-WL-14** Pancake plate lines -> four pancakes read "Servings 4 / 6"; a stack above six reads "n / 12" | `wthit #23`
 - **FX-51** Trinket Case key -> with the case open, the case's own number key over any slot moves nothing and the screen stays | `storage-and-item-loss #20`
 - **CQ-BS-43** End jump -> standing jump reaches about 2 blocks, crouching 1; items and your own fall feel slow (half gravity) | `misc-gameplay #14`
+- **CQ-FX-03** Trinket Case with Quark ([shot](../../test_captures/judgement/qrun_r1217_run2_client_res/CQ-FX-03_case_filled_quark_buttons.png)) -> four Quark buttons at the case grid; press Quark's search key: the search bar shows; sort, deposit and the search dimming work on the case | `storage-and-item-loss #20`
+- **SQ-BS-55** Cannon ball after the shot -> light a cannon with a ball loaded and fire it: the ball is used up (the scratch read left it in slot 0) | `mod-integration #215`
+- **SQ-SHB-52** Rabbit trap and courier by eye -> the courier walks in to the bin and leaves, you hear the sale sound; the trap holds its chicken | `mod-integration #44`
+- **SQ-WGE-05b, SQ-WGE-14** Waystone name screens -> in a village and at a waystone ruin the waystone opens its name screen; the ruin's waystone stands 4 to 12 blocks from the ruin's center | `structures/new #5`, `structures/rates-and-groups #11`
+- **WTHIT icon dump** (by hand, once) -> in a client run `/cdevdumpicons` and `/dumpsurface`, then no post id other than the six kept materials is listed in `kubejs/exported/wthit_icons.json` and `surface_audit.json` | `wthit #20`
 
 ## Alcohol (alcohol)
 

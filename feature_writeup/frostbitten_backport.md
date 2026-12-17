@@ -313,7 +313,7 @@ only; launch order in the file header). Jar defaults apply (empty config: `[iceC
   installed 26.4 jar or Mojang's download) and file counts, makes `frostbittenbackport_assets/` in the game folder
   (needed files only, no jar kept), and the Frostbitten, Parched and blocks are textured, sounds play.
 - [ ] **FBB-34 Cache reuse:** the second launch logs the cache and downloads nothing.
-- [ ] **FBB-35 Offline:** with `[assets] offline = true` and no cache the game still loads, one chat warning names the
+- [x] **FBB-35 Offline (PASS 2026-12-17, r1217b):** with `[assets] offline = true` and no cache the game still loads, one chat warning names the
   cache folder and the log says the assets are unavailable; `/particle frostbittenbackport:freezing` shows small puffs; the next launch with the network allowed fetches them.
 - [ ] **FBB-36 Local jar:** `[assets] localJar` naming a 26.4 client jar (offline on) fills the cache from that jar.
 - [ ] **FBB-37 Mob looks:** the Frostbitten with its frost layer; the baby Frostbitten in the 26.1 baby zombie mesh with

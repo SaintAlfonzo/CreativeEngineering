@@ -103,7 +103,7 @@ tools/test_world/build_temperature_world.sh WORKDIR` saves them as a superflat w
   and its fuel stays. (`temperature #136`, `#41`)
 - [ ] **ATM-03 Test plots:** `/cdevplots temperature` on flat ground -> signs and plots for each mechanic; click "Mid
   winter" and "Midnight" -> season and time change. (`temperature #162`)
-- **SQ-ATM-28** End gravity (see 1.1): gravity attribute 0.04 in the End and 0.08 with diving boots; fall damage counts half the height.
+- **SQ-ATM-28** End gravity (see 1.1): gravity attribute 0.04 in the End and 0.08 with diving boots; fall damage counts half the height. PASS 2026-12-17 (r1217br).
 - **SQ-ATM-10 to -14, -20 to -30, -40 to -42, -50 to -52, CQ-ATM-01 to -07** scratch rows of plan groups 3 to 10
   (`tools/scratch_query/batches/r1216g`).
 - The parts keep their own lists: `CAL-`, `CSW-`, `BR-`, `SRM-`, `MELT-`, `IPH-`.

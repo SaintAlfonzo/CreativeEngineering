@@ -981,7 +981,7 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 
 **Deep snow and snow rules (2026-12-06, plan_cold_sweat.md section 6, rulings SN-*; the code is in Creative Atmosphere)**
 - [ ] **BR-97 WTHIT one snow layer (SN-3):** look at 1 snow layer on grass -> `Walk Through: 1.00x (1 layers)`; walking on it is as fast as grass. (`blockrunner #24`)
-- [ ] **BR-98 Surrounded by cobwebs (E35):** walk 10 blocks through a cobweb lane on the floor, hanging inside a plus-shaped web tube, and in the middle of a web block 7 wide and 6 high -> the same speed in all three, about a third of open ground. (`blockrunner #25`) *2026-12-17 scratch server PASSED (r1217, BR-98: 0.076 to 0.079 a tick in all three, open ground 0.227).*
+- [x] **BR-98 Surrounded by cobwebs (E35):** walk 10 blocks through a cobweb lane on the floor, hanging inside a plus-shaped web tube, and in the middle of a web block 7 wide and 6 high -> the same speed in all three, about a third of open ground. (`blockrunner #25`) *2026-12-17 scratch server PASSED (r1217, BR-98: 0.076 to 0.079 a tick in all three, open ground 0.227).*
 - [ ] **BR-99 WTHIT deep snow (SN-H15):** look at piles of 2, 8 and 16 layers -> `Walk Through: 0.95x (2 layers)`, `0.81x (8 layers)`, `0.63x (16 layers)`; any cell of a pile shows the whole pile. (`blockrunner #26`)
 - [ ] **BR-100 Falling in, bare feet:** drop a pig from 10 blocks onto 1, 4 and 8 snow layers (a pile of at most one block) -> it stops on top and takes the full damage of a stone landing, like SRM-08 and CS-109 (agent default, 2026-12-17: only the old test asked for less; SQ-BS-23 read 7 health lost on all four, `blockrunner #26`); drop into a 4-block pile from 10 blocks -> fall damage shrinks with the distance sunk and is gone from 1 block of sink; the fall slows and stops at most 3 blocks under the surface; under stand height no sideways movement until climbing (slowly, half the rate of warm boots) or digging out. (`blockrunner #26`; `blockrunner #29` adds the climb rules)
 - [ ] **BR-101 Spawning:** a pile over 8 layers deep -> only cold-adapted mobs spawn, on the surface, nothing inside it; up to 8 layers the old rule stands. (`blockrunner #26`)
@@ -990,9 +990,9 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 - [ ] **BR-104 Warm boots and crouching (SN-12, SN-13):** in a pile with warm boots, crouch -> down to the stand height of a bare player; slowdown and frost follow the current depth; releasing crouch catches at the next half-block step down. (`blockrunner #28`)
 - [ ] **BR-105 Snow block sink (SN-14):** first person, walk from grass onto snow blocks -> the view and feet sink 2 px (like wool), the block stays solid, an item dropped on it lies on top. (`blockrunner #31`)
 - [ ] **BR-106 Warm clothing (SN-H16):** hover leather boots, a Wardrobe fox hat and an Immersive Armors robe -> a gold `Warm clothing` line; an iron helmet and a straw hat -> none. JEI (U on the leather boots) -> a Warm clothing information page listing the tagged items. (`blockrunner #30`)
-- [ ] **BR-107 Long falls into deep snow (CS-109):** no warm boots, drop into an 8-block pile from 10 blocks -> no fall
+- [x] **BR-107 Long falls into deep snow (CS-109):** no warm boots, drop into an 8-block pile from 10 blocks -> no fall
   damage, stops 3 blocks under the top; from 70 blocks -> stops 4 blocks under the top; into a 2-block pile from 10
-  blocks -> stops 1 block above the bottom snow block; under the stand height no sideways movement. (`blockrunner #35`)
+  blocks -> stops 1 block above the bottom snow block; under the stand height no sideways movement. (`blockrunner #35`) *PASS 2026-12-17 (r1217b, BR-107 after the row rewrite).*
 - [ ] **BR-108 Powder snow climb (CS-40):** bare feet and a zombie in a 3-deep powder snow hole -> jumping or walking into
   the side climbs up quickly (leather boot rate); a stray and warm boots stand on top. A zombie with no path to a
   target never walks into the side (vanilla path malus), so the zombie half takes a 1-deep step; powder snow traps
