@@ -18,6 +18,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraftforge.event.AddPackFindersEvent;
@@ -36,7 +37,8 @@ import org.slf4j.Logger;
  * <p>The pack sits on top: at the bottom Create's own files would win. A jar that is missing is downloaded (19 MB) in the
  * background from the mod constructor on; one that cannot be had is a warning, and the 0.5.1 looks stay (D22).
  *
- * <p>The same pack holds the four sprites of the industrial iron window ({@code windows/}, #234).
+ * <p>The same pack holds the four sprites of the industrial iron window ({@code windows/}, #234) and the two sheets of the train map
+ * ({@code create6/trainmap/}, #218).
  */
 public final class Create6Looks {
 	private static final Logger LOGGER = LogUtils.getLogger();
@@ -46,12 +48,16 @@ public final class Create6Looks {
 	private static final List<String> WINDOW_PARTS = List.of("", "_connected", "_end", "_pane_top");
 	/** The item hatch's models (#223); they go over our plain ones (D22) and ask for Create's sprites. */
 	private static final List<String> HATCH_MODELS = List.of("block/item_hatch/block_closed.json", "block/item_hatch/block_open.json");
+	/** The train map (#218) takes its trains from a sheet of its own and its small sprites from the widget sheet, which 0.5.1 also has. */
+	public static final ResourceLocation TRAIN_MAP = new ResourceLocation(CreativeEngineering.MODID, "textures/gui/train_map.png");
+	public static final ResourceLocation WIDGETS = new ResourceLocation(CreativeEngineering.MODID, "textures/gui/create6_widgets.png");
 	/** How long the first resource load waits for the download; it goes on in the background for the next start. */
 	private static final long WAIT_MINUTES = 5;
 
 	private static CompletableFuture<String> jarProblems = CompletableFuture.completedFuture("");
 	@Nullable private static Map<String, byte[]> files;
 	private static volatile boolean windowBorrowed;
+	private static volatile boolean trainMap;
 
 	private Create6Looks() {
 	}
@@ -106,6 +112,8 @@ public final class Create6Looks {
 			for (String name : exposed()) wanted.put(name, name);
 			for (String part : WINDOW_PARTS) wanted.put(PALETTES + "industrial_iron_window" + part + ".png", windowSprite(part));
 			for (String door : HATCH_MODELS) wanted.put(CREATE + "models/" + door, "assets/" + CreativeEngineering.MODID + "/models/" + door);
+			wanted.put(CREATE + "textures/gui/trainmap_sprite_sheet.png", packPath(TRAIN_MAP));
+			wanted.put(CREATE + "textures/gui/widgets.png", packPath(WIDGETS));
 			Map<String, byte[]> donor = DonorJars.read(DonorJars.path(UpstreamJars.FOLDER, UpstreamJars.CREATE_6), wanted.keySet().toArray(new String[0]));
 			wanted.forEach((from, to) -> {
 				byte[] bytes = donor.get(from);
@@ -113,10 +121,12 @@ public final class Create6Looks {
 				else out.put(to, bytes);
 			});
 			keepDreamsAndDesires(out);
+			trainMap = out.containsKey(packPath(TRAIN_MAP)) && out.containsKey(packPath(WIDGETS));
 			LOGGER.info("[creativeengineering] Create 6 looks: {} files from {}", out.size(), UpstreamJars.CREATE_6.file());
 		} catch (IOException | RuntimeException e) {
 			LOGGER.error("[creativeengineering] Create 6 looks are off, {} could not be read", UpstreamJars.CREATE_6.file(), e);
 			out.clear();
+			trainMap = false;
 			borrowWindow(out);
 		}
 		return out;
@@ -125,6 +135,15 @@ public final class Create6Looks {
 	/** Whether the industrial iron window wears the ornate iron window's sprites; settled once the pack was read. */
 	public static boolean windowIsBorrowed() {
 		return windowBorrowed;
+	}
+
+	/** Whether the train map has its sprites; without the donor it stays off (D22). */
+	public static boolean hasTrainMap() {
+		return trainMap;
+	}
+
+	private static String packPath(ResourceLocation file) {
+		return "assets/" + file.getNamespace() + "/" + file.getPath();
 	}
 
 	/** The industrial iron window's sprites (#234) under the names our models ask for. */

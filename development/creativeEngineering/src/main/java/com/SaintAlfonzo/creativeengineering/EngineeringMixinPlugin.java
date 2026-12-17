@@ -60,7 +60,9 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 			Map.entry("create", "[0.5.1.i,0.5.2)"),
 			Map.entry("immersiveengineering", "[1.19.2-9.2.4-170,1.19.2-9.3)"),
 			Map.entry("computercraft", "[1.101.4,1.102)"),
-			Map.entry("jei", "[11.8.1.1034,11.9)"));
+			Map.entry("jei", "[11.8.1.1034,11.9)"),
+			Map.entry("xaeroworldmap", "[1.40.11,1.41)"),
+			Map.entry("ftbchunks", "[1902.4.7-build.420,1902.5)"));
 
 	public EngineeringMixinPlugin() {
 		super("[creativeengineering]", NEEDS_MOD, MOD_RANGE);
@@ -72,9 +74,19 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 	/** Package of the mixins on Create's ComputerCraft code (create6/cc): they need Create and CC: Tweaked both. */
 	private static final String COMPUTERS = ".mixin.cc.";
 
+	/** Package of the train map's mixins (create6/trainmap): they need Create, and the two on a map mod also that mod. */
+	private static final String TRAIN_MAP = ".mixin.trainmap.";
+
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
 		if (mixinClassName.contains(COMPUTERS)) return modOn("create") && modOn("computercraft");
+		if (mixinClassName.contains(TRAIN_MAP)) {
+			return modOn("create") && switch (mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1)) {
+				case "GuiMapMixin" -> modOn("xaeroworldmap");
+				case "RegionMapPanelMixin" -> modOn("ftbchunks");
+				default -> true;
+			};
+		}
 		if (NEEDS_CREATE_AND_JEI.contains(mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1)))
 			return modOn("create") && modOn("jei");
 		return super.shouldApplyMixin(targetClassName, mixinClassName);

@@ -14,6 +14,8 @@ HatchFilterSlot.
 ComputerCraft peripherals (create6/cc, mixin/cc): Create 6.0.10, compat/computercraft (CreativeMotorPeripheral, NixieTubePeripheral,
 SignalPeripheral, StickerPeripheral, TrackObserverPeripheral, SyncedPeripheral and the events), content/redstone/nixieTube
 (NixieTubeBlockEntity.ComputerSignal, NixieTubeRenderer) and the computer hooks of the blocks.
+Train map (create6/trainmap, mixin/trainmap): Create 6.0.10, compat/trainmap (all but JourneyTrainMap), foundation/mixin/compat/xaeros and
+BezierConnection.rasterise.
 
 
 -------------------------------------------------------------------------------------------------------

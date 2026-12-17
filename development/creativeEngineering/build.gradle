@@ -24,6 +24,8 @@ dependencies {
 	// The mods the mixins target (Create, IE, Immersive Posts, Dreams and Desires, JEI): the pack's jars, shared with
 	// Creative Common (git-ignored libs/, SRG-named).
 	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'), include: '*.jar')
+	// The map mods of the train map (create6/trainmap), only this project's: Xaero's World Map, its nested library, FTB Chunks.
+	compileOnly fileTree(dir: 'libs', include: '*.jar')
 }
 
 def scriptTrees = ['data/creativeengineering/kubejs', 'assets/creativeengineering/kubejs']

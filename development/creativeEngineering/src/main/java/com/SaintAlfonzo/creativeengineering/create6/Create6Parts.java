@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.creativeengineering.create6;
 
 import com.SaintAlfonzo.creativeengineering.CreativeEngineering;
+import com.SaintAlfonzo.creativeengineering.create6.trainmap.TrainMapServer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -25,7 +26,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Parts of Create 6 on Create 0.5.1 (feature_writeup/create_6.md; mod-integration #219, #220, #223, #224, #225), from Create 6's MIT code
+ * Parts of Create 6 on Create 0.5.1 (feature_writeup/create_6.md; mod-integration #218, #219, #220, #223, #224, #225), from Create 6's MIT code
  * (NOTICE-thirdparty-create6.txt). Registered only with Create.
  */
 public final class Create6Parts {
@@ -63,6 +64,10 @@ public final class Create6Parts {
 		Create6Net.register();
 		if (ModList.get().isLoaded("dustrial_decor")) MinecraftForge.EVENT_BUS.register(CardboardStealth.class);
 		if (ModList.get().isLoaded("computercraft")) com.SaintAlfonzo.creativeengineering.create6.cc.ComputerParts.register();
-		if (FMLEnvironment.dist.isClient()) Create6Client.register(modBus);
+		MinecraftForge.EVENT_BUS.register(TrainMapServer.class);
+		if (FMLEnvironment.dist.isClient()) {
+			ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, Create6ClientConfig.SPEC, "creativeengineering-create6-client.toml");
+			Create6Client.register(modBus);
+		}
 	}
 }

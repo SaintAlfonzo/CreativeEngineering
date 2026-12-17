@@ -10,6 +10,7 @@ public final class Create6Config {
 	static final ForgeConfigSpec.BooleanValue WRENCH_MENU;
 	static final ForgeConfigSpec.BooleanValue CARDBOARD_STEALTH;
 	static final ForgeConfigSpec.BooleanValue ITEM_HATCH;
+	public static final ForgeConfigSpec.BooleanValue TRAIN_MAP;
 	public static final ForgeConfigSpec.BooleanValue COMPUTER_PARTS;
 
 	static {
@@ -28,6 +29,9 @@ public final class Create6Config {
 		COMPUTER_PARTS = b.comment("With CC: Tweaked, the creative motor, nixie tube, train signal, sticker and track observer are peripherals,",
 						"and the signal, the observer and the two gauges send events.")
 				.define("computerParts", true);
+		TRAIN_MAP = b.comment("Xaero's World Map and FTB Chunks' large map can show tracks, stations and trains. Off, the map has no button",
+						"for it, and a server tells nobody where its trains are. Each player switches the overlay with that button.")
+				.define("trainMap", true);
 		SPEC = b.build();
 	}
 

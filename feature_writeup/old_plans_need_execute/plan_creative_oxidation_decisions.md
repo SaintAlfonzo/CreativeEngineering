@@ -51,5 +51,9 @@ each; none changes a ruling.
 | D44 | `mod-integration #223` | Creative tab and tooltip of the item hatch | Decoration Blocks; a Create style Shift tooltip in our own words (agent default, 2026-12-17) |
 | D45 | `mod-integration #225` | Which Create 6 computer events come along | signal state, trains on an observer, speed and stress of the gauges; not the station's arrival and departure events and not the packages (agent default, 2026-12-17) |
 | D46 | `mod-integration #225` | Lamps that a program lights in a nixie tube (`setSignal`). Create 6 has new lamp models | Create 0.5.1's white signal lamp in the program's color (agent default, 2026-12-17) |
+| D47 | `mod-integration #218` | Which parts of the train map can be switched | the whole part in the common config (`trainMap`), the drawing in the client config and with the button on the map; both on. Create 6's three track colors stay as a client option, red by default (agent default, 2026-12-17) |
+| D48 | `mod-integration #218` | Color of a train on the map. Create 6 has a color picker in the station, Create 0.5.1 has none | one of Create 6's 16 colors, fixed by the train's id (agent default, 2026-12-17) |
+| D49 | `mod-integration #218` | Xaero's World Map pauses a singleplayer game, so trains would stand still on it | the game goes on while trains and tracks are drawn; with the overlay off the map pauses as before (agent default, 2026-12-17) |
+| D50 | `mod-integration #218` | How often positions are sent, and which trains | as Create 6: trains of all dimensions, only to players with a map open, every 5 ticks, names and stations every 10; the client asks every 10 ticks (agent default, 2026-12-17) |
 
 Answer:

@@ -1,0 +1,216 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1219a, train map (2026-12-17): mod-integration #218 (Create 6 part P1, feature_writeup/create_6.md). Not run yet.
+# Needs the Creative Engineering jar of that build and, on the client, upstream/create-1.21.1-6.0.10.jar (as client.qb).
+# The scene builds its train with commands: a small bogey, slime blocks, controls at both ends and a blaze burner as driver. An
+# advanced computer beside the station assembles it (Create's own Create_Station peripheral) and, once a redstone block is on it, gives
+# it a schedule between two stations 50 blocks apart. A crossing track runs 7 blocks higher. No curve: CSIX-01 by hand has one.
+# The overlay is switched in the client config: the capture driver's clicks skip the Forge event the button listens to.
+# Forge can miss such an edit: if switched_off still has tracks, look for a config reload in the log before blaming the mod.
+
+@@section 1
+@@title r1219a train map, client: Xaero's World Map and FTB Chunks' large map over a running train
+@@family client/screens/tech
+@@feature create_6
+@@phase client
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeengineering creativecommon creativecompat creativedevtools
+@@sources feature_writeup/briefs/oxidation_2026-12-17.md feature_writeup/create_6.md
+@@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/create6/trainmap development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/trainmap
+
+## CQ-CSIX-01 | Train map on Xaero's World Map: tracks, stations, the moving train, the switch
+@group client
+@client true
+@commands the scene at x 8200; the world map over the standing train, the mouse on the train and on the button, the train on its way three times a second apart, the overlay switched off and on
+@pass two red tracks with a black outline, the higher one unbroken over the other; two station signs; the train in three different places (the game goes on behind the map); tooltips name the train and the button; off, only the button is left
+@fails GuiMapMixin not applied (GuiMapSwitching.renderText moved); sheets missing from the donor pack; isPauseScreen not overridden (the train stands still or is missing); scale or camera wrong (the overlay is off the map's own tracks)
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> forceload add 8200 0 8263 15
+do {"wait": 40}
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> setblock 8209 125 6 minecraft:barrier
+> tp @s 8209.5 126 6.5 0 30
+do {"wait": "chunks"}
+> fill 8200 119 0 8263 119 15 minecraft:smooth_stone
+> fill 8200 120 0 8263 124 15 minecraft:air
+> fill 8202 120 6 8260 120 6 create:track[shape=xo]
+> fill 8230 127 0 8230 127 15 create:track[shape=zo]
+do {"wait": 40}
+> setblock 8206 120 8 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:1b}
+> setblock 8256 120 8 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:0b}
+> setblock 8209 121 6 create:small_bogey[axis=x]
+> fill 8208 122 6 8210 122 6 minecraft:slime_block
+> setblock 8208 123 6 create:controls[facing=east]
+> setblock 8209 123 6 create:blaze_burner[blaze=smouldering]
+> setblock 8210 123 6 create:controls[facing=west]
+do {"wait": 40}
+shell W=$(dirname "$(ls -t saves/*/session.lock | head -1)"); D="$W/computercraft/computer/921"; mkdir -p "$D" && rm -f "$D/out.txt" && printf '%s\n' "local s=peripheral.find('Create_Station') local o=fs.open('out.txt','w') local function t(n,f,...) local ok,e=pcall(f,...) o.writeLine(n..' '..tostring(ok)..' '..tostring(e)) o.flush() end local function go(x) return {instruction={id='create:destination',data={text=x}},conditions={{{id='create:delay',data={value=3,time_unit=1}}}}} end t('name',s.setStationName,'West') t('mode',s.setAssemblyMode,true) sleep(1) t('assemble',s.assemble) sleep(1) t('train',s.setTrainName,'Map Test') while not rs.getInput('top') do sleep(0.5) end t('schedule',s.setSchedule,{cyclic=true,entries={go('Track Station'),go('West')}}) o.close()" > "$D/startup.lua" && wc -c "$D/startup.lua"
+> setblock 8206 120 9 computercraft:computer_advanced{ComputerId:921,On:1b}
+do {"wait": 160}
+shell W=$(dirname "$(ls -t saves/*/session.lock | head -1)"); cat "$W/computercraft/computer/921/out.txt"; grep -q "assemble true" "$W/computercraft/computer/921/out.txt" && grep -q "train true" "$W/computercraft/computer/921/out.txt"
+shell grep -q "showTrainMap = true" config/creativeengineering-create6-client.toml && grep -q "trainMap = true" config/creativeengineering-create6.toml
+do {"press": "gui.xaero_open_map"}
+do {"wait": 60}
+do {"screen_info": true}
+shot at_station
+do {"hover": {"anchor": "center"}}
+do {"wait": 10}
+shot train_tooltip
+do {"hover": {"anchor": "screen", "x": 10, "y": 36}}
+do {"wait": 10}
+shot button_tooltip
+do {"hover": "off"}
+> setblock 8206 121 9 minecraft:redstone_block
+do {"wait": 50}
+shot running_1
+do {"wait": 20}
+shot running_2
+do {"wait": 20}
+shot running_3
+shell sed -i "s/showTrainMap = true/showTrainMap = false/" config/creativeengineering-create6-client.toml
+do {"wait": 60}
+shot switched_off
+shell sed -i "s/showTrainMap = false/showTrainMap = true/" config/creativeengineering-create6-client.toml
+do {"wait": 60}
+shot switched_on
+do {"press": "escape"}
+do {"wait": 20}
+shell ! grep -E "train map on Xaero|(Mixin apply|InvalidInjection|InvalidMixin).*(GuiMap|RegionMapPanel|TrackGraphSync|TrainStatus)" logs/latest.log
+> kill @e[type=create:carriage_contraption,x=8200,y=118,z=0,dx=63,dy=8,dz=15]
+> fill 8200 125 0 8263 128 15 minecraft:air
+> fill 8200 119 0 8263 124 15 minecraft:air
+> forceload remove 8200 0 8263 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+look at_station, train_tooltip, button_tooltip: the tracks lie on the map's own track blocks; the train is at the screen's center beside the west station; "Map Test", "At West"; "Show Trains and Tracks" below the button under the settings button
+look running_1 to running_3: the train further east in each or back; switched_off: no tracks and a button in its other state; switched_on: as before
+
+## CQ-CSIX-02 | Train map on FTB Chunks' large map: the same drawing, one tooltip
+@group client
+@client true
+@commands the scene at x 8280; the same steps on the large map of FTB Chunks
+@pass as CQ-CSIX-01; the map's own buttons stay on top; one tooltip at a time
+@fails ScreenEvent.Render.Post not seen for FTB's ScreenWrapper; scroll or region arithmetic wrong (overlay off the map's tracks); RegionMapPanelMixin not applied (two tooltips)
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> forceload add 8280 0 8343 15
+do {"wait": 40}
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> setblock 8289 125 6 minecraft:barrier
+> tp @s 8289.5 126 6.5 0 30
+do {"wait": "chunks"}
+> fill 8280 119 0 8343 119 15 minecraft:smooth_stone
+> fill 8280 120 0 8343 124 15 minecraft:air
+> fill 8282 120 6 8340 120 6 create:track[shape=xo]
+> fill 8310 127 0 8310 127 15 create:track[shape=zo]
+do {"wait": 40}
+> setblock 8286 120 8 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:1b}
+> setblock 8336 120 8 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:0b}
+> setblock 8289 121 6 create:small_bogey[axis=x]
+> fill 8288 122 6 8290 122 6 minecraft:slime_block
+> setblock 8288 123 6 create:controls[facing=east]
+> setblock 8289 123 6 create:blaze_burner[blaze=smouldering]
+> setblock 8290 123 6 create:controls[facing=west]
+do {"wait": 40}
+shell W=$(dirname "$(ls -t saves/*/session.lock | head -1)"); D="$W/computercraft/computer/922"; mkdir -p "$D" && rm -f "$D/out.txt" && printf '%s\n' "local s=peripheral.find('Create_Station') local o=fs.open('out.txt','w') local function t(n,f,...) local ok,e=pcall(f,...) o.writeLine(n..' '..tostring(ok)..' '..tostring(e)) o.flush() end local function go(x) return {instruction={id='create:destination',data={text=x}},conditions={{{id='create:delay',data={value=3,time_unit=1}}}}} end t('name',s.setStationName,'West') t('mode',s.setAssemblyMode,true) sleep(1) t('assemble',s.assemble) sleep(1) t('train',s.setTrainName,'Map Test') while not rs.getInput('top') do sleep(0.5) end t('schedule',s.setSchedule,{cyclic=true,entries={go('Track Station'),go('West')}}) o.close()" > "$D/startup.lua" && wc -c "$D/startup.lua"
+> setblock 8286 120 9 computercraft:computer_advanced{ComputerId:922,On:1b}
+do {"wait": 160}
+shell W=$(dirname "$(ls -t saves/*/session.lock | head -1)"); cat "$W/computercraft/computer/922/out.txt"; grep -q "assemble true" "$W/computercraft/computer/922/out.txt" && grep -q "train true" "$W/computercraft/computer/922/out.txt"
+shell grep -q "showTrainMap = true" config/creativeengineering-create6-client.toml && grep -q "trainMap = true" config/creativeengineering-create6.toml
+do {"press": "key.ftbchunks.map"}
+do {"wait": 60}
+do {"screen_info": true}
+shot at_station
+do {"hover": {"anchor": "center"}}
+do {"wait": 10}
+shot train_tooltip
+do {"hover": {"anchor": "screen", "x": 26, "y": 8}}
+do {"wait": 10}
+shot button_tooltip
+do {"hover": "off"}
+> setblock 8286 121 9 minecraft:redstone_block
+do {"wait": 50}
+shot running_1
+do {"wait": 20}
+shot running_2
+do {"wait": 20}
+shot running_3
+shell sed -i "s/showTrainMap = true/showTrainMap = false/" config/creativeengineering-create6-client.toml
+do {"wait": 60}
+shot switched_off
+shell sed -i "s/showTrainMap = false/showTrainMap = true/" config/creativeengineering-create6-client.toml
+do {"wait": 60}
+shot switched_on
+do {"press": "escape"}
+do {"wait": 20}
+shell ! grep -E "train map on Xaero|(Mixin apply|InvalidInjection|InvalidMixin).*(GuiMap|RegionMapPanel|TrackGraphSync|TrainStatus)" logs/latest.log
+> kill @e[type=create:carriage_contraption,x=8280,y=118,z=0,dx=63,dy=8,dz=15]
+> fill 8280 125 0 8343 128 15 minecraft:air
+> fill 8280 119 0 8343 124 15 minecraft:air
+> forceload remove 8280 0 8343 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+look at_station, train_tooltip, button_tooltip: as CQ-CSIX-01, the button beside the claim button; a single tooltip; the buttons on the left edge over the tracks
+look running_1 to running_3, switched_off, switched_on: as CQ-CSIX-01
+
+@@section 2
+@@title r1219a train map, server: no cost while no map is open
+@@family server/perf
+@@feature create_6
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeengineering creativecommon creativedevtools
+@@sources feature_writeup/briefs/oxidation_2026-12-17.md feature_writeup/create_6.md
+@@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/create6/trainmap
+@@prep difficulty=normal spawn-monsters=false
+
+## SQ-CSIX-09 | A running train and no map open: the train map takes no time on the server
+@group A
+@commands the scene at x 66960 on the superflat; the train runs; a 30 s Java flight recording of the server; its samples searched for the train map
+@pass the train is assembled and runs; the recording has samples and none in create6.trainmap
+@fails TrainMapServer.onTick does more than ask whether anyone has a map open; the scene: out.txt says which call failed
+> forceload add 66960 30000 67023 30015
+sleep 2
+> fill 66960 -50 30000 67023 -50 30015 minecraft:smooth_stone
+> fill 66960 -49 30000 67023 -45 30015 minecraft:air
+> fill 66962 -49 30006 67020 -49 30006 create:track[shape=xo]
+> fill 66990 -42 30000 66990 -42 30015 create:track[shape=zo]
+sleep 2
+> setblock 66966 -49 30008 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:1b}
+> setblock 67016 -49 30008 create:track_station{TargetTrack:{X:0,Y:0,Z:-2},TargetDirection:0b}
+> setblock 66969 -48 30006 create:small_bogey[axis=x]
+> fill 66968 -47 30006 66970 -47 30006 minecraft:slime_block
+> setblock 66968 -46 30006 create:controls[facing=east]
+> setblock 66969 -46 30006 create:blaze_burner[blaze=smouldering]
+> setblock 66970 -46 30006 create:controls[facing=west]
+sleep 2
+shell W=$(sed -n s/^level-name=//p server.properties); D="$W/computercraft/computer/920"; mkdir -p "$D" && rm -f "$D/out.txt" && printf '%s\n' "local s=peripheral.find('Create_Station') local o=fs.open('out.txt','w') local function t(n,f,...) local ok,e=pcall(f,...) o.writeLine(n..' '..tostring(ok)..' '..tostring(e)) o.flush() end local function go(x) return {instruction={id='create:destination',data={text=x}},conditions={{{id='create:delay',data={value=3,time_unit=1}}}}} end t('name',s.setStationName,'West') t('mode',s.setAssemblyMode,true) sleep(1) t('assemble',s.assemble) sleep(1) t('train',s.setTrainName,'Map Test') while not rs.getInput('top') do sleep(0.5) end t('schedule',s.setSchedule,{cyclic=true,entries={go('Track Station'),go('West')}}) o.close()" > "$D/startup.lua" && wc -c "$D/startup.lua"
+> setblock 66966 -49 30009 computercraft:computer_advanced{ComputerId:920,On:1b}
+sleep 8
+shell W=$(sed -n s/^level-name=//p server.properties); cat "$W/computercraft/computer/920/out.txt"; grep -q "assemble true" "$W/computercraft/computer/920/out.txt" && grep -q "train true" "$W/computercraft/computer/920/out.txt"
+> setblock 66966 -48 30009 minecraft:redstone_block
+sleep 5
+shell for p in $(pgrep -x java); do [ "$(readlink /proc/$p/cwd)" = "$(pwd -P)" ] && P=$p; done; rm -f trainmap.jfr; jcmd $P JFR.start name=trainmap settings=profile duration=30s filename="$(pwd -P)/trainmap.jfr" | tail -1
+> forge tps
+sleep 40
+> forge tps
+shell W=$(sed -n s/^level-name=//p server.properties); cat "$W/computercraft/computer/920/out.txt"; grep -q "schedule true" "$W/computercraft/computer/920/out.txt"
+shell jfr print --events jdk.ExecutionSample --stack-depth 64 trainmap.jfr > trainmap.txt; n=$(grep -c "jdk.ExecutionSample" trainmap.txt); t=$(grep -c "create6.trainmap" trainmap.txt); echo "samples $n, train map $t"; rm -f trainmap.jfr trainmap.txt; [ "$n" -gt 100 ] && [ "$t" -eq 0 ]
+> kill @e[type=create:carriage_contraption,x=66960,y=-51,z=30000,dx=63,dy=8,dz=15]
+> fill 66960 -44 30000 67023 -41 30015 minecraft:air
+> fill 66960 -50 30000 67023 -45 30015 minecraft:air
+> forceload remove 66960 30000 67023 30015
+expect Mean tick time
+reject (Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

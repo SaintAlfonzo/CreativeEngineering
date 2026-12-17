@@ -80,5 +80,20 @@
   "block.creativeengineering.item_hatch.tooltip.behaviour1": "Puts the _held stack_ into the container. _Sneaking_ puts in _everything_ outside the hotbar. Its _filter slot_ limits both.",
   "creativeengineering.item_hatch.held": "Held items put in",
   "creativeengineering.item_hatch.inventory": "Inventory items put in",
-  "creativeengineering.computer.signal_mode": "A computer sets the mode of this signal"
+  "creativeengineering.computer.signal_mode": "A computer sets the mode of this signal",
+  "creativeengineering.train_map.toggle": "Show Trains and Tracks",
+  "creativeengineering.train_map.owner": "Owner: %1$s",
+  "creativeengineering.train_map.conductor_missing": "No conductor",
+  "creativeengineering.train_map.derailed": "Derailed",
+  "creativeengineering.train_map.navigation_failed": "No way to the next station",
+  "creativeengineering.train_map.schedule_interrupted": "Schedule paused",
+  "creativeengineering.train_map.player_controlled": "Driven by a player",
+  "creativeengineering.train_map.at_station": "At %1$s",
+  "creativeengineering.train_map.to_station": "To %1$s, %2$s m left",
+  "creativeengineering.train_map.waiting_at_signal": "Waiting at a signal",
+  "creativeengineering.train_map.redstone_powered": "Redstone holds the signal",
+  "creativeengineering.train_map.other_train": "For %1$s to leave the track",
+  "creativeengineering.train_map.section_taken": "The track ahead is taken",
+  "creativeengineering.train_map.section_beyond_taken": "The track past the next signal is taken",
+  "creativeengineering.train_map.fueled": "Fuel boost"
 }

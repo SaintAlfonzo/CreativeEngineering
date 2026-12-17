@@ -103,6 +103,7 @@ TEST_EST = {
 	'test_item_weights': 1,
 	'test_sand_dunes': 1,
 	'test_texturetools': 32,
+	'test_train_map': 6,
 	'test_wild_crops': 5,
 	'test_wild_flowers': 7,
 	'test_worldgen_tools': 59,

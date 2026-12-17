@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeengineering.create6;
 
+import com.SaintAlfonzo.creativeengineering.create6.trainmap.TrainMapClient;
 import com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.TooltipHelper;
@@ -25,6 +26,7 @@ final class Create6Client {
 		modBus.addListener(Create6Client::onRenderers);
 		modBus.addListener(WrenchMenuKey::register);
 		MinecraftForge.EVENT_BUS.addListener(WrenchMenuKey::onTick);
+		TrainMapClient.register();
 		if (ModList.get().isLoaded("dustrial_decor")) {
 			modBus.addListener(CardboardStealthClient::registerOverlay);
 			MinecraftForge.EVENT_BUS.register(CardboardStealthClient.class);

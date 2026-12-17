@@ -34,13 +34,17 @@
     "cc.SignalBlockMixin",
     "cc.TrackObserverBlockEntityMixin",
     "cc.SpeedGaugeBlockEntityMixin",
-    "cc.StressGaugeBlockEntityMixin"
+    "cc.StressGaugeBlockEntityMixin",
+    "trainmap.TrainStatusAccessor"
   ],
   "client": [
     "SkullBlockEntityMixin",
     "JeiFluidHelperTooltipMixin",
     "JeiCrushingPoolsMixin",
     "JeiMillingPoolsMixin",
-    "cc.NixieTubeRendererMixin"
+    "cc.NixieTubeRendererMixin",
+    "trainmap.GuiMapMixin",
+    "trainmap.RegionMapPanelMixin",
+    "trainmap.TrackGraphSyncPacketMixin"
   ]
 }
