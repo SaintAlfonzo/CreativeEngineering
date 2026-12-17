@@ -18,7 +18,7 @@
 @commands after the join, wait for JEI; grep latest.log for the `[jei cycle]` and `[jei]` page lines
 @pass JC-06: `[jei cycle] N crafting pages, N variants` and `[jei cycle] hid N AE2 facades`; any `no candidate grid matched` names only `immersiveengineering:revolver_cycle`. JC-20: `[jei cycle] built in N ms` with N under 2000. JC-21: `[jei] Tipped Arrows: N page(s); Potion Buckets: N page(s); moved N recipe(s)` (one page per potion; one per potion and bucket kind without the 4 base potions; 17 recipes moved per potion: 147, 429 and 2431 on 2026-12-17), `[jei] Canning: N recipe(s); Using Cans: N recipe(s)`, the `hid N tipped arrow / potion bucket` and `hid N can craft(s)` lines; no `couldn't build` warning
 @fails `CyclingCraftingJEI` / `CyclingCraftingPages` (Compat), `PotionPagesJEI` (Creative Brewing), `CanPagesJEI` (CD)
-@reviewed 2026-12-04
+@reviewed 2026-12-17
 @from JC-06 JC-20 JC-21
 do {"wait": "jei"}
 bootexpect \[jei cycle\] \d+ crafting pages, \d+ variants

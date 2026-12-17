@@ -110,6 +110,7 @@ do {"macro": "clean_shot_end"}
 ## CQ-SH-03 | JEI: netherite shield and netherite sword on an Item Upgrading page with the template; iron to diamond on vanilla Smithing; trim templates on Armor Trimming; both log lines (SH-43)
 @group client
 @commands JEI recipes of `creativeequipment:netherite_shield` and `minecraft:netherite_sword`; uses of `minecraft:shield` and of the coast trim template; latest.log
+@reviewed 2026-12-17
 @pass log has `[jei] Armor Trims pages: N trim recipe(s), M template upgrade recipe(s)` and `[jei] hid K template-only smithing recipe(s)`, no Armor Trims "no recipe category registered" error; the netherite shield and sword pages are Item Upgrading with diamond item, Netherite Upgrade Smithing Template and netherite ingot, no two-slot Smithing page; the iron shield's uses show the diamond shield on the vanilla Smithing page; the coast template's uses show Armor Trimming pages (LOOK on shots)
 @fails no log lines: `SmithingTemplateJEI` (now in Creative Compat, compat/jei) not registered as a JEI plugin; two-slot page still shown: the hide pass failed (warn line `couldn't hide template-only smithing recipes`)
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/SmithingTemplateJEI.java

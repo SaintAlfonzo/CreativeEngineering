@@ -104,7 +104,7 @@ look CWG-12: in rows/CWG-12.shell.txt, the share check passed; pile histograms (
 @pass CWG-13 and biomes #19: drift columns over 50; walls 0; snow beside water or lava 0; supports of piles of 3 to 16 layers include immersive_weathering:cryosol, and permafrost is at most 1 % of their cryosol plus permafrost (natural Immersive Weathering permafrost: the neighbor chunk's permafrost ore reaches under a shallow pile; r1213b1 24 of 13110, 0.18 %); cryosol under a pile over 16 layers only at exactly 17 (neighbor drift 16 plus freeze_top_layer 1); LOOK: the pile histogram (rim 1 or 2 layers are below the judge's 3-layer floor)
 @fails SnowDriftFeature columns (6.6.3: rise at most 1 block), DriftMath.permafrost (cryosol up to 16 layers), snow_drift/ground and snow_drift/soil tags (blocktags.js)
 @from CWG-13
-@reviewed 2026-12-14
+@reviewed 2026-12-17
 pace 0.5
 > chunky cancel
 > chunky world zztest:snowy_plains

@@ -38,6 +38,7 @@ do {"macro": "clean_shot_end"}
 ## CQ-JC-08 | Coverage pages: Botania, glass wind bell, wand core, elytra, ender chest, fairy light, tug route, paint arrow, powder horn (JC-11, JC-12, JC-14, JC-15)
 @group client
 @commands JEI uses of Resolute Ivy, Phantom Ink, Spellbinding Cloth, Life Essence, the mana lens, a brew vial, a cosmetic bauble, Black Hole Talisman, the glass bells, the angel core, an elytra, an ender chest, a fairy light, a tug route, a paint arrow, gunpowder; a 3-frame capture where pages cycle
+@reviewed 2026-12-17
 @pass JC-11: each Botania item has its page (shard levels 0 to 19 for Life Essence; lens dye, mana blaster load/unload, split composite; vial merge; bauble attach and remove; talisman extract); JC-12: dye above / bell / dye below cycling base x trim; JC-14: wand pages from the angel core; elytra dye, banner, hide cape, glow and split pages; ender chest dye in each of the three top slots; JC-15: fairy light copy color, route copy with 1-3 blanks, paint arrow dye page, powder horn refill from gunpowder (LOOK)
 @fails a missing page: Creative Common's CyclingCraftingJEI entry for that recipe class (jei_coverage.md table) or the hidden-recipe list
 @from JC-11 JC-12 JC-14 JC-15

@@ -114,7 +114,8 @@ look FBB-34 owner: assets_cache_reuse shows the textured Frostbitten; the launch
 @group client
 @client true
 @commands launch L3 (cache removed, `[assets] offline = true`); boot log reads; the world loads; chat read after 5 s; a Frostbitten summoned and shot
-@pass FBB-35: a `FrostbittenAssets` line reports that the assets are unavailable (offline); the client reaches the world (the driver serves); a chat line naming frostbittenbackport_assets at the world join and no second one during the row (summon, resource use); no crash; LOOK: the Frostbitten renders with the missing texture and the game is otherwise normal
+@reviewed 2026-12-17
+@pass FBB-35: a `FrostbittenAssets` line reports that the assets are unavailable (offline); the client reaches the world (the driver serves); a chat line naming frostbittenbackport_assets at the world join and no second one during the row (summon, resource use); no crash, the freezing particle spawns with vanilla sprites (creative-split #22); LOOK: the Frostbitten renders with the missing texture and the game is otherwise normal
 @fails the fetcher's failure path (must not throw out of the resource reload), the one-time warning (ClientPlayerNetworkEvent.LoggingIn or the first world join), FBConfig client spec ([assets] offline)
 bootexpect (?i)FrostbittenAssets.*(offline|unavailable|could not|failed|skipp)
 do {"macro": "clean_shot"}

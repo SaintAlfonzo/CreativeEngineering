@@ -425,7 +425,7 @@ look the `on` value of each count line (the waystone stands on ground blocks, no
 @@title The End: one gravity value of 50% (CA-31), plan_bug_session_1216.md
 @@family server/entities/gameplay
 @@feature creative_atmosphere
-@@phase full
+@@phase server
 @@date 2026-12-17
 @@reviewed 2026-12-17
 @@jars creativeatmosphere creativedevtools
@@ -483,7 +483,7 @@ reject (Mixin apply.*(EndFallMixin|CreateGravityEndMixin)|Unknown or incomplete 
 @@title Flat world: fixes of step 4 and of the product failures of run 1, plan_bug_session_1216.md
 @@family server/blocks/gameplay
 @@feature fixes_compat
-@@phase full
+@@phase server
 @@date 2026-12-17
 @@reviewed 2026-12-17
 @@jars creativecompat creativeatmosphere creativedelight creativedevtools
@@ -519,7 +519,7 @@ expect verb=recipes text=dramaticdoors: n=[1-9]\d+
 # 2026-12-17: run 1 was a batch fault. The growth runs in the random ticks of ServerLevel.tickChunk, which a force-loaded
 # chunk gets only with a player near it (ServerChunkCache: anyPlayerCloseEnoughForSpawning); `cdevtest randomtick` skips it
 bootreject sky_access
-> forceload add 40000 40000 40015 40015
+> forceload add 40000 40000 40031 40015
 sleep 2
 > fill 40000 -61 40000 40015 -61 40015 minecraft:grass_block
 > fill 40000 -62 40000 40015 -62 40015 minecraft:stone
@@ -535,7 +535,7 @@ end
 > cdevtest count 40000 -61 40000 40015 -61 40015 minecraft:dirt
 expect verb=count block=minecraft:dirt n=[1-9]
 > pbot remove bs02
-> forceload remove 40000 40000 40015 40015
+> forceload remove 40000 40000 40031 40015
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
 ## BR-107 | Long falls into deep snow: 10 blocks into 8 blocks stops 3 under the top, 70 blocks stops 4 under, a 2-block pile stops 1 above its base; no fall damage; no sideways move while held

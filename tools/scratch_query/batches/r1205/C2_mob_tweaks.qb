@@ -139,7 +139,7 @@ do {"macro": "clean_shot_end"}
 @jars creativecompat
 @sources feature_writeup/mob_block_tweaks.md
 @from feature_writeup/mob_block_tweaks.md MT-40
-@reviewed 2026-12-16
+@reviewed 2026-12-17
 do {"macro": "clean_shot"}
 > forceload add 6720 6400 6751 6431
 > fill 6720 100 6400 6730 100 6410 minecraft:stone
