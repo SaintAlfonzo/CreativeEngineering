@@ -25,6 +25,8 @@
     "RareIceLightMeltMixin",
     "EndFireMixin",
     "CreateGravityServerStartMixin",
+    "CreateGravityEndMixin",
+    "EndFallMixin",
     "BoatIceFrictionMixin",
     "FrozenMobGripMixin",
     "ItemPhysicServerMixin",

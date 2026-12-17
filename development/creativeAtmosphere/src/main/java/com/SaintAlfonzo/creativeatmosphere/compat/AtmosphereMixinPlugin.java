@@ -107,6 +107,7 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			// the ItemPhysic tie needs Create: Gravity too (NEEDS_ALL)
 			Map.entry("CreateGravityServerStartMixin", GRAVITY),
 			Map.entry("CreateGravityConfigAccessor", GRAVITY),
+			Map.entry("CreateGravityEndMixin", GRAVITY),
 			Map.entry("LowGravityPullMixin", GRAVITY),
 			Map.entry("LowGravitySlowPullMixin", GRAVITY),
 			Map.entry("LowGravityArrowMixin", GRAVITY),

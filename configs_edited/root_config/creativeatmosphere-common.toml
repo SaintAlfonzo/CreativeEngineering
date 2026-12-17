@@ -927,14 +927,16 @@
 		#Leaf piles: share taken per 8 layers landed in.
 		#Range: 0.0 ~ 1.0
 		leafPiles = 0.5
-		#In the End: blocks a living thing falls further before it is hurt.
-		#Range: 0.0 ~ 256.0
-		endSafeBlocks = 5.0
-		#In the End: share of the fall damage taken.
-		#Range: 0.0 ~ 1.0
-		endFactor = 0.5
-		#In the End's low gravity a crouching player jumps no higher than elsewhere.
-		crouchJump = true
+
+#Gravity in the End.
+[gravity]
+	#Gravity in the End as a share of the Overworld's (1.0 = the same). Fall acceleration and the highest
+	#fall speed follow it. Fall damage too: at 0.5 a fall starts to hurt from twice the height and each
+	#point of damage takes twice the blocks. Replaces Create: Gravity's value there, not its oxygen rule.
+	#Range: 0.05 ~ 1.0
+	end = 0.5
+	#A crouching player jumps no higher in the End than elsewhere.
+	crouchJump = true
 
 #TNT shrapnel: when a primed TNT entity or a burning TNT item explodes, it also
 #flings out a burst of fast, gravity-immune projectiles mostly along the horizontal

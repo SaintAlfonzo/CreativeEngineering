@@ -16,7 +16,8 @@ import net.minecraft.world.level.biome.Biome;
 import org.slf4j.Logger;
 
 /**
- * Create: Gravity's biome gravity factor for any entity, on both sides (creative_engineering.md 7.4).
+ * The gravity of entities that are not living things, on both sides (creative_engineering.md 7.4): in the End
+ * {@link EndGravity}'s share, elsewhere Create: Gravity's biome gravity factor.
  *
  * Create: Gravity only lowers the gravity attribute of living entities. Items, falling blocks, TNT, XP orbs, arrows,
  * thrown projectiles, boats and minecarts each add a fixed pull per tick instead; Compat's LowGravity* mixins scale that
@@ -48,10 +49,11 @@ public final class LowGravity {
 	private LowGravity() {}
 
 	/**
-	 * Multiplier for the entity's fixed vanilla pull at its position: 1 = vanilla, 0.2 = factor -0.8, 0 = factor -1.
+	 * Multiplier for the entity's fixed vanilla pull at its position: 1 = vanilla, 0.5 = half. A biome factor of -0.8 is 0.2.
 	 */
 	public static double pullScale(Entity entity) {
 		Level level = entity.getLevel();
+		if (EndGravity.inEnd(level)) return EndGravity.share();
 		if (!GravityDimensions.allowed(level)) return 1.0;
 		Holder<Biome> biome = level.getBiome(entity.blockPosition());
 		double factor = level.isClientSide ? clientFactor(biome) : serverFactor(biome);

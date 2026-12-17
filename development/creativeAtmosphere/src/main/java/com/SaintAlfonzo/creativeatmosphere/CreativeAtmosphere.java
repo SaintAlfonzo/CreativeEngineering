@@ -108,8 +108,9 @@ public class CreativeAtmosphere {
 		if (ModList.get().isLoaded("immersive_weathering") && ModList.get().isLoaded("sereneseasons")) {
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.weather.StormSand::onLevelTick);
 		}
-		// fall damage by the block landed on and in the End (rows blockrunner #21, misc-gameplay #14)
+		// fall damage by the block landed on (row blockrunner #21); gravity in the End (row misc-gameplay #14)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.surface.SoftLanding::onFall);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.gravity.EndGravity::onTick);
 		// neighbor counts baked into the chunk (surface/PassCounts, plan_post_scratch_1115b.md C2): a chunk capability,
 		// saved on the server; block changes drop them through mixin/LevelChunkPassMixin
 		modEventBus.addListener(com.SaintAlfonzo.creativeatmosphere.surface.PassCounts::registerCaps);

@@ -25,6 +25,7 @@ public final class AtmosphereConfig {
 	public static final ItemPhysics ITEM_PHYSICS;
 	public static final Surface SURFACE;
 	public static final Weather WEATHER;
+	public static final Gravity GRAVITY;
 	public static final MeltingConfig MELTING;
 	public static final Snow SNOW;
 	public static final com.SaintAlfonzo.creativeatmosphere.temperature.TempConfig TEMPERATURE;
@@ -43,6 +44,8 @@ public final class AtmosphereConfig {
 		ITEM_PHYSICS = new ItemPhysics(builder);
 		SURFACE = new Surface(builder);
 		WEATHER = new Weather(builder);
+		// gravity and falls in the End (ruling CA-31)
+		GRAVITY = new Gravity(builder);
 		// melting, from Creative Common (plan_wave2_publish.md W2-8; melting/, feature_writeup/melting.md)
 		MELTING = new MeltingConfig(builder);
 		// snowfall and deep snow (plan_cold_sweat.md 6)
@@ -94,10 +97,25 @@ public final class AtmosphereConfig {
 		}
 	}
 
-	/** {@code [surface.falls]}: fall damage by the block landed on, and in the End (surface/SoftLanding). */
-	public static final class Falls {
-		public final ForgeConfigSpec.DoubleValue soft, dust, spongy, leafPiles, endSafeBlocks, endFactor;
+	/** {@code [gravity]}: gravity in the End (gravity/EndGravity). */
+	public static final class Gravity {
+		public final ForgeConfigSpec.DoubleValue end;
 		public final ForgeConfigSpec.BooleanValue crouchJump;
+
+		private Gravity(ForgeConfigSpec.Builder b) {
+			b.comment("Gravity in the End.").push("gravity");
+			end = b.comment("Gravity in the End as a share of the Overworld's (1.0 = the same). Fall acceleration and the highest",
+							"fall speed follow it. Fall damage too: at 0.5 a fall starts to hurt from twice the height and each",
+							"point of damage takes twice the blocks. Replaces Create: Gravity's value there, not its oxygen rule.")
+					.defineInRange("end", 0.5, 0.05, 1.0);
+			crouchJump = b.comment("A crouching player jumps no higher in the End than elsewhere.").define("crouchJump", true);
+			b.pop();
+		}
+	}
+
+	/** {@code [surface.falls]}: fall damage by the block landed on (surface/SoftLanding). */
+	public static final class Falls {
+		public final ForgeConfigSpec.DoubleValue soft, dust, spongy, leafPiles;
 
 		private Falls(ForgeConfigSpec.Builder b) {
 			b.comment("Fall damage: share taken by the block landed on (1.0 = all of it). Blocks with a fall rule of their own",
@@ -106,11 +124,6 @@ public final class AtmosphereConfig {
 			dust = b.comment("Dust blocks (sand, concrete powder, sawdust).").defineInRange("dust", 0.65, 0.0, 1.0);
 			spongy = b.comment("Spongy blocks (mud, clay, wet sponge).").defineInRange("spongy", 0.75, 0.0, 1.0);
 			leafPiles = b.comment("Leaf piles: share taken per 8 layers landed in.").defineInRange("leafPiles", 0.5, 0.0, 1.0);
-			endSafeBlocks = b.comment("In the End: blocks a living thing falls further before it is hurt.")
-					.defineInRange("endSafeBlocks", 5.0, 0.0, 256.0);
-			endFactor = b.comment("In the End: share of the fall damage taken.").defineInRange("endFactor", 0.5, 0.0, 1.0);
-			crouchJump = b.comment("In the End's low gravity a crouching player jumps no higher than elsewhere.")
-					.define("crouchJump", true);
 			b.pop();
 		}
 	}
