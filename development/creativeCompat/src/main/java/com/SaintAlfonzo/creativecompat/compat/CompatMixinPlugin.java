@@ -73,6 +73,11 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("McaCombEyeColourMixin", List.of("mca")),
 			// MCA's armor task leaves a villager's own clothes on (temperature #124)
 			Map.entry("McaArmorKeepsClothesMixin", List.of("mca")),
+			Map.entry("McaButtonAccessMixin", List.of("mca")),
+			Map.entry("McaInteractDataMixin", List.of("mca")),
+			Map.entry("McaInteractReachMixin", List.of("mca")),
+			Map.entry("McaVillagerAccessMixin", List.of("mca")),
+			Map.entry("McaVillagerDropsMixin", List.of("mca")),
 			// Portable Wardrobe's keys do nothing outside a world (mod-integration #217)
 			Map.entry("PortableWardrobeKeyMixin", List.of("portablewardrobe")),
 			Map.entry("BedspreadsBannerPatternMixin", List.of("bedspreads")),
