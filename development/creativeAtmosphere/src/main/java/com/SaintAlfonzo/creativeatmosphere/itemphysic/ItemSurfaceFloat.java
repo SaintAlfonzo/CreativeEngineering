@@ -33,6 +33,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 
 /**
  * Surface floating for dropped items under ItemPhysic (feature_writeup/item_physics.md 10; rulings 9.6 R4, R16, R17,
@@ -69,6 +70,17 @@ public final class ItemSurfaceFloat {
 	/** Ground friction for a skimmer held on a layer top (vanilla block friction 0.6; the item is not on ground). */
 	private static final double LAYER_FRICTION = 0.6;
 
+	/**
+	 * Fluids without the water tag in which items move as in water: Bile (Biomancy's acid, row mod-integration #77). They
+	 * stay out of {@code minecraft:water}, or mobs would breathe them and farmland would use them.
+	 */
+	private static final TagKey<Fluid> LIKE_WATER =
+			TagKey.create(Registry.FLUID_REGISTRY, new ResourceLocation("creativeatmosphere", "items_float_as_in_water"));
+	private static final Predicate<FluidState> WATER = fs -> fs.is(FluidTags.WATER) || fs.is(LIKE_WATER);
+	private static final Predicate<FluidState> LAVA = fs -> fs.is(FluidTags.LAVA);
+	/** Push of flowing water on an item per tick, and its smallest one (vanilla, as in ItemPhysicServer). */
+	private static final double FLOW = 0.014, MIN_FLOW = 0.0045;
+
 	private static final ThreadLocal<double[]> VY_BEFORE = ThreadLocal.withInitial(() -> new double[1]);
 
 	/** HEAD of {@code updatePre}: the vertical speed before ItemPhysic's change. */
@@ -84,17 +96,28 @@ public final class ItemSurfaceFloat {
 		AtmosphereConfig.ItemPhysics cfg = AtmosphereConfig.ITEM_PHYSICS;
 		Fluid fluid = ItemPhysicServer.fluid.get();
 		if (fluid != null) {
+			if (fluid.is(LIKE_WATER)) flow(item);
 			inFluid(item, stack, fluid, cfg);
 		} else {
 			inAir(item, stack, cfg);
 		}
 	}
 
+	/** ItemPhysic pushes items only in fluids of the water and lava tags. */
+	private static void flow(ItemEntity item) {
+		BlockPos pos = item.blockPosition();
+		FluidState fs = item.level.getFluidState(pos);
+		Vec3 push = fs.getFlow(item.level, pos);
+		if (push.lengthSqr() < 1.0E-6) return;
+		double depth = pos.getY() + fs.getHeight(item.level, pos) - item.getY();
+		push = push.normalize().scale(Math.max(MIN_FLOW, FLOW * Mth.clamp(depth / 0.4, 0.0, 1.0)));
+		item.setDeltaMovement(item.getDeltaMovement().add(push));
+	}
+
 	private static void inFluid(ItemEntity item, ItemStack stack, Fluid fluid, AtmosphereConfig.ItemPhysics cfg) {
 		AtmosphereConfig.ItemPhysics.Motion m = motion(stack, fluid.is(FluidTags.LAVA), cfg);
 		if (m == null) return;
-		TagKey<Fluid> tag = fluid.is(FluidTags.LAVA) ? FluidTags.LAVA : FluidTags.WATER;
-		double surface = surface(item.level, item.blockPosition(), tag);
+		double surface = surface(item.level, item.blockPosition(), fluid.is(FluidTags.LAVA) ? LAVA : WATER);
 		if (Double.isNaN(surface)) return;
 		double max = cfg.maxPush.get();
 		double rest = surface - m.depth.get();
@@ -140,13 +163,12 @@ public final class ItemSurfaceFloat {
 			pos.set(item.getBlockX(), cy, item.getBlockZ());
 			if (water || lava) {
 				FluidState fs = level.getFluidState(pos);
-				TagKey<Fluid> tag = water && fs.is(FluidTags.WATER) ? FluidTags.WATER
-						: lava && fs.is(FluidTags.LAVA) ? FluidTags.LAVA : null;
-				if (tag != null) {
+				Predicate<FluidState> kind = water && WATER.test(fs) ? WATER : lava && LAVA.test(fs) ? LAVA : null;
+				if (kind != null) {
 					// entry look-ahead: stop at the rest height instead of passing it this tick
-					double surface = surface(level, pos, tag);
+					double surface = surface(level, pos, kind);
 					if (Double.isNaN(surface)) return;
-					double rest = surface - (tag == FluidTags.LAVA ? cfg.lava : cfg.skim).depth.get();
+					double rest = surface - (kind == LAVA ? cfg.lava : cfg.skim).depth.get();
 					if (y + vy < rest && y >= rest) land(item, rest - y, false);
 					return;
 				}
@@ -217,14 +239,14 @@ public final class ItemSurfaceFloat {
 	 * Surface height of the fluid column holding {@code start} (the top fluid block's own height), or NaN when
 	 * {@code start} holds none of it.
 	 */
-	public static double surface(Level level, BlockPos start, TagKey<Fluid> tag) {
+	public static double surface(Level level, BlockPos start, Predicate<FluidState> kind) {
 		BlockPos.MutableBlockPos pos = start.mutable();
 		FluidState fs = level.getFluidState(pos);
-		if (!fs.is(tag)) return Double.NaN;
+		if (!kind.test(fs)) return Double.NaN;
 		for (int n = 0; n < MAX_DEPTH; n++) {
 			pos.move(0, 1, 0);
 			FluidState up = level.getFluidState(pos);
-			if (!up.is(tag)) {
+			if (!kind.test(up)) {
 				pos.move(0, -1, 0);
 				break;
 			}

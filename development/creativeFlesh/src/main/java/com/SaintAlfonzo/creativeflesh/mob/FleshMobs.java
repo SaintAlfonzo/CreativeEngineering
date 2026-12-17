@@ -29,6 +29,10 @@ public final class FleshMobs {
 	public static final TagKey<EntityType<?>> TAG =
 			TagKey.create(Registry.ENTITY_TYPE_REGISTRY, new ResourceLocation(CreativeFlesh.MOD_ID, "flesh_mobs"));
 
+	/** Unharmed by Bile, Biomancy's acid ({@code mixin/biomancy/BiomancyBileImmuneMixin}): the flesh mobs and Biomancy's blobs. */
+	public static final TagKey<EntityType<?>> BILE_IMMUNE =
+			TagKey.create(Registry.ENTITY_TYPE_REGISTRY, new ResourceLocation(CreativeFlesh.MOD_ID, "bile_immune"));
+
 	private FleshMobs() {}
 
 	/** Whether an entity has the flesh mob type. */

@@ -1,0 +1,7 @@
+{
+	"replace": false,
+	"values": [
+		{"id": "biomancy:acid", "required": false},
+		{"id": "biomancy:flowing_acid", "required": false}
+	]
+}

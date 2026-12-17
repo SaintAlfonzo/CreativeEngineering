@@ -1,4 +1,7 @@
 {
+	"block.biomancy.acid_fluid_block": "Bile",
+	"fluid_type.biomancy.acid": "Bile",
+	"item.biomancy.acid_bucket": "Bile Bucket",
 	"enchantment.biomancy.despoil": "Harvesting",
 	"enchantment.biomancy.despoil.desc": "Creatures killed with this weapon can drop extra parts, such as fangs, claws, glands, fibers and bones. Each level raises the chance and the count.",
 	"effect.biomancy.despoil": "Harvesting",
