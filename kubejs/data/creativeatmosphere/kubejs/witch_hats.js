@@ -2,9 +2,9 @@
 // requires: creativeloot
 // SPDX-License-Identifier: GPL-3.0-only
 // Creative Atmosphere: witch hats (plan_cold_sweat.md 11.4, CS-75; row temperature #81; defaults CS-148).
-//   - smithing an Apprentice Witch Hat with a gold ingot, an amethyst shard or a diamond makes the master hats
-//   - all witches spawn wearing the apprentice hat (MobTemperature, drop chance 5%); the witch loot table drops no hat (row temperature #94)
-//   - witch hut and witch village chests rarely hold one (apprentice 2% of a roll, each master hat 0.5%)
+//   - smithing a Novice Witch Hat (id apprentice_witch_hat) with a gold ingot, an amethyst shard or a diamond makes the master hats
+//   - all witches spawn wearing the Novice hat (MobTemperature, drop chance 5%); the witch loot table drops no hat (row temperature #94)
+//   - witch hut and witch village chests rarely hold one (Novice 2% of a roll, each master hat 0.5%)
 // Witch Mobility's crafting recipes left with the mod; the hats have no crafting recipe.
 
 ServerEvents.recipes(e => {
