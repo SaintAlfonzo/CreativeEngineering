@@ -9,10 +9,10 @@ function __kjs(kind) {
 	return function (out, input) {
 		var r = { kind: kind, out: out, in: Array.isArray(input) ? input : [input], id: null };
 		__recipes.push(r);
-		return { id: function (s) { r.id = String(s); return this } };
+		return { id: function (s) { r.id = String(s); return this }, keepHeldItem: function () { r.keepHeldItem = true; return this } };
 	};
 }
-__E.recipes = { create: { filling: __kjs('create.filling'), splashing: __kjs('create.splashing') } };
+__E.recipes = { create: { filling: __kjs('create.filling'), splashing: __kjs('create.splashing'), deploying: __kjs('create.deploying') } };
 // every fluid exists (NCH._fluidExists reads the Forge registry through these two classes)
 Java.loadClass = function (n) {
 	if (n === 'net.minecraftforge.registries.ForgeRegistries') return { FLUIDS: { containsKey: function () { return true } } };

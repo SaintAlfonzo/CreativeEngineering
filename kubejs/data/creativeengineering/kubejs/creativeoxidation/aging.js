@@ -15,6 +15,9 @@
 //      result's NBT (CreativeOxidationStage); 35 items x 3 stages x 2 = 210 recipes
 //   d. Iron rusting (I11): Immersive Weathering's chain plain -> exposed -> weathered -> rusted for cut and plate iron
 //      (block, slab, stairs, vertical slab) and iron bars, door, trapdoor: spout and fan splashing, 33 x 2 = 66 recipes
+//   e. Deployer holding an axe on vanilla and Create copper, as in Create 6 (mod-integration #222): wax off (40) and one
+//      stage back (30); the axe takes no damage. Ids creativeoxidation:createdeploying/<result>_from_removing_wax and
+//      <result>_from_deoxidizing
 ServerEvents.recipes(e => {
 	var i = global.item
 	var f = global.fluid
@@ -83,6 +86,17 @@ ServerEvents.recipes(e => {
 		for (var s = 0; s < 3; s++) {
 			R.createFilling(Item.of(chain[s + 1]), [chain[s], water()], e, 'iron/' + name + '_' + rustNames[s]); count++
 			R.createSplashing(Item.of(chain[s + 1]), chain[s], e, 'iron/' + name + '_' + rustNames[s]); count++
+		}
+	})
+
+	// e: any axe (#minecraft:axes holds only Everything Copper's in 1.19.2)
+	var scrape = (from, to, suffix) => {
+		R.createDeploying(Item.of(to), [from, i.any_axe], e, String(to).split(':')[1] + suffix, null, true); count++
+	}
+	global.copperFamilies.filter(c => c.create && global.has(c.stages)).forEach(c => {
+		for (var s = 0; s < 4; s++) {
+			scrape(c.waxed[s], c.stages[s], '_from_removing_wax')
+			if (s > 0) scrape(c.stages[s], c.stages[s - 1], '_from_deoxidizing')
 		}
 	})
 

@@ -46,6 +46,15 @@
 	// d: 11 iron chains x 3 steps x 2
 	check('d: 33 iron spout recipes', count('creativeoxidation:createfilling/iron/') === 33, count('creativeoxidation:createfilling/iron/'))
 	check('d: 33 iron splashing recipes', count('creativeoxidation:createsplashing/iron/') === 33, count('creativeoxidation:createsplashing/iron/'))
+	// e: 10 copper families x (4 wax off + 3 one stage back), the axe unharmed (mod-integration #222, SQ-CSIX-08)
+	var axe = __recipes.filter(function (r) { return r.kind === 'create.deploying' })
+	check('e: 40 wax removal and 30 deoxidizing recipes', axe.filter(function (r) { return /_from_removing_wax$/.test(r.id) }).length === 40
+		&& axe.filter(function (r) { return /_from_deoxidizing$/.test(r.id) }).length === 30, axe.length)
+	check('e: every one takes any axe and keeps it', axe.every(function (r) { return r.in[1] === '#forge:tools/axes' && r.keepHeldItem }))
+	var sc = byId['creativeoxidation:createdeploying/copper_block_from_deoxidizing']
+	check('e: exposed -> clean copper block', sc && sc.out === 'minecraft:copper_block' && sc.in[0] === 'minecraft:exposed_copper', JSON.stringify(sc))
+	var wx = byId['creativeoxidation:createdeploying/weathered_copper_from_removing_wax']
+	check('e: waxed weathered -> weathered', wx && wx.out === 'minecraft:weathered_copper' && wx.in[0] === 'minecraft:waxed_weathered_copper', JSON.stringify(wx))
 
 	var f = byId['creativeoxidation:createfilling/staged/create/fluid_pipe_exposed']
 	var fj = f && f.json
