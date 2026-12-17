@@ -99,14 +99,14 @@ configVersion = 5
 
 [toggles]
 	teleportSoundEnabled = true
-	genderSystemEnabled = false
+	genderSystemEnabled = true
 	reviveEnabled = true
 	bedRevivalEnabled = false
 	fetchingEnabled = true
 	accidentalAttackRecoveryEnabled = true
 	allowVanillaTaming = true
 	enableFallDamage = false
-	enableTotemReroll = false
+	enableTotemReroll = true
 
 [misc]
 	shouldAlwaysRenderName = true
