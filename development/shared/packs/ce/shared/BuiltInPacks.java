@@ -4,11 +4,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
 import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackCompatibility;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraftforge.event.AddPackFindersEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.forgespi.language.IModFileInfo;
 import net.minecraftforge.resource.PathPackResources;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -51,6 +56,26 @@ public final class BuiltInPacks {
 					constructor, position, PackSource.BUILT_IN);
 			if (pack != null) consumer.accept(pack);
 		});
+	}
+
+	/**
+	 * An in-memory resource pack that stays above every pack the player turns on. The fixed position does it: the game
+	 * does not save such a pack in options.txt, so it is put on top again at each start, and the pack screen neither
+	 * moves it nor puts a pack above it.
+	 */
+	public static void addOnTop(AddPackFindersEvent event, String packId, String description, Supplier<Map<String, byte[]>> files) {
+		if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
+		event.addRepositorySource((consumer, constructor) -> consumer.accept(new Pack(packId, true,
+				() -> new MemoryPackResources(packId, PackType.CLIENT_RESOURCES, description, files), Component.literal(packId),
+				Component.literal(description), PackCompatibility.COMPATIBLE, Pack.Position.TOP, true, PackSource.BUILT_IN, true)));
+	}
+
+	/** One file of an installed mod's jar, or null without the mod or the file. */
+	@Nullable
+	public static byte[] modFile(String modId, String path) throws IOException {
+		IModFileInfo info = ModList.get().getModFileById(modId);
+		Path file = info == null ? null : info.getFile().findResource(path);
+		return file != null && Files.isRegularFile(file) ? Files.readAllBytes(file) : null;
 	}
 
 	/**

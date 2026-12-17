@@ -163,6 +163,11 @@ public class CreativeCommon
 
 		// [time], seasons and crop seasons (/ccaltime): Creative Atmosphere (development/creativeAtmosphere).
 
+		// Ingots and chiseled bone bricks recolored from the player's own files (metal-and-materials #3, structure-contents #7)
+		if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
+			com.SaintAlfonzo.creativecommon.recolor.RecolorPack.register(modEventBus);
+		}
+
 		modEventBus.addListener(com.SaintAlfonzo.creativecommon.util.ModDisplayNames::onConfigReload);
 		// Own config watcher (plan_post_scratch_1115.md G11): our mods' config files reload on any save, debounced 1 s
 		modEventBus.addListener(com.SaintAlfonzo.creativecommon.config.OwnConfigWatcher::onLoadComplete);
