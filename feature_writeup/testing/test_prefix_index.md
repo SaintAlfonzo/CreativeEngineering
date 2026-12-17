@@ -269,6 +269,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `CQ-BBQF-` | 1 | [barbeques_delight.md](../barbeques_delight.md) |  |
 | `CQ-BPT-` | 3 | [creative_compat.md](../creative_compat.md) |  |
 | `CQ-BRA-` | 1 | [blockrunner.md](../blockrunner.md) |  |
+| `CQ-BS-` | 7 | [plan_bug_session_1216.md](../plan_bug_session_1216.md) | run 1 of the plan: rows across features, kept in `batches/r1217/` |
 | `CQ-CAT-` | 10 | [cozy_cats.md](../cozy_cats.md) |  |
 | `CQ-CBA-` | 4 | [creative_brewing.md](../creative_brewing.md) |  |
 | `CQ-CBC-` | 1 | [plan_cb_publish.md](../old_plans_need_execute/plan_cb_publish.md) |  |
@@ -325,6 +326,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `CQ-LTC-` | 1 | none found | no doc names it: the first lint run assigns an owner |
 | `CQ-MBX-` | 1 | [mob_block_tweaks.md](../mob_block_tweaks.md) | monster box (CQ-MBX-08) |
 | `CQ-CSN-` | 1 | [creative_split.md](../creative_split.md) | Common namespace wave 9 (`CNS.qb`); renamed from `CQ-CNS-` 2026-11-17 |
+| `SQ-BS-` | 15 | [plan_bug_session_1216.md](../plan_bug_session_1216.md) | run 1 of the plan: rows across features, kept in `batches/r1217/` |
 | `SQ-CSN-` | 5 | [creative_split.md](../creative_split.md) | Common namespace wave 9 (`CNS.qb`); renamed from `SQ-CNS-` 2026-11-17 |
 | `CQ-MRGT-` | 1 | none found | no doc names it: the first lint run assigns an owner |
 | `CQ-MXS-` | 1 | none found | no doc names it: the first lint run assigns an owner |
@@ -574,3 +576,4 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 - 2026-11-21: queue series `SQ-SNP-` / `CQ-SNP-` added for the sack pickup rows of [storage_audit.md](../storage_audit.md) section 7 (SB-10 to SB-14). Collision found: `SQ-SB-01` to `-08` (`rows/SB.qb`) are spawn-box rows, not storage_audit.md's `SB-` tests; left as is, the owner decides on a rename.
 - 2026-12-02: `CSW-` added for [cold_sweat.md](../cold_sweat.md) (Cold Sweat integration report).
 - 2026-12-06: plan_cold_sweat.md doc pass: `CSW-H`, `BR-97` to `BR-106` and `SRM-33` to `SRM-38` indexed; `CSW-` and `SRM-` notes updated.
+- 2026-12-16: queue series `SQ-BS-` / `CQ-BS-` added for run 1 of [plan_bug_session_1216.md](../plan_bug_session_1216.md); `BR-98` (surrounded cobwebs) written into [blockrunner.md](../blockrunner.md).

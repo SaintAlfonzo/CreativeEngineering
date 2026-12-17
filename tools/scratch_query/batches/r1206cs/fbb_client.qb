@@ -25,11 +25,15 @@
 @pass FBB-01b: the target reads entity frostbittenbackport:frostbitten; JEI finds "Frostbitten" (n 1 or more); tooltips read "Frostbitten Spawn Egg", "Ice Ball", "Sharp Icicle"; LOOK: 26.4 frost texture with the outer layer on arms and legs, the baby with the 26.4 baby texture and no frost layer, WTHIT "Frostbitten", the egg untinted (owner)
 @fails client/FrostbittenRenderer, FrostbittenOuterLayer, Baby Mobs kit (Creative Worldgen); assets/frostbittenbackport/lang/en_us.json
 @absent frostbittenbackport:frostbitten frostbittenbackport:frostbitten_spawn_egg frostbittenbackport:ice_ball frostbittenbackport:sharp_icicle (registered after the last /dumpall)
-@reviewed 2026-12-14
+@reviewed 2026-12-16
 @from FBB-01
 # 2026-12-14 (r1213b8 FAIL, row fault): look.from y is the eye; "45 100 0" put the feet at 98.38 inside the y 99 floor
 # (suffocation, READ target miss). Eye now 101.62 over the y 100 floor top (gotchas: Clients, look.from).
 do {"macro": "clean_shot"}
+# 2026-12-16 (r1215 FAIL, row fault): an earlier row had left the player in the Nether; clean_shot does not bring it back
+do {"cmd": "execute in minecraft:overworld run tp @s 45.5 101 0.5", "allow_fail": true}
+do {"wait": 40}
+do {"wait": "chunks"}
 do {"cmd": "gamemode survival", "allow_fail": true}
 do {"cmd": "time set 18000", "allow_fail": true}
 do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}

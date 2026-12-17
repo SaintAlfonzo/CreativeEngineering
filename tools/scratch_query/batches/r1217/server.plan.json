@@ -1,0 +1,292 @@
+[
+ {
+  "id": "SQ-CBP-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBP.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-33",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-64d",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-PS15-15",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-RSP-23",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "BR-107",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-SHB-52",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-01",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-02",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-03",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "PO-32",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-04",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-05",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "BR-98",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-21",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 3,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-22",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 3,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-23",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 3,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-24",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 3,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-26",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 3,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-31",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 3,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-33",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 3,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-00",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-36",
+  "file": "tools/scratch_query/batches/r1217/server_b.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-27",
+  "file": "tools/scratch_query/batches/r1217/server_b.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-21b",
+  "file": "tools/scratch_query/batches/r1217/server_b.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-29",
+  "file": "tools/scratch_query/batches/r1217/server_b.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FBB-13",
+  "file": "tools/scratch_query/batches/r1217/server_b.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-09",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "phase": "long",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-01b",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "phase": "long",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ }
+]

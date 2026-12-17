@@ -2,7 +2,7 @@
 """Judges earth fill on the placed blocks (scratch queue SQ-EFB, SQ-WGE-03b; run r1102b). Pure reader.
 
     efb_judge.py under LOG [--box X0 Z0 X1 Z1] [--id REGEX] [--except REGEX] [--fail CHECK]... [--need CHECK] [--level LEVEL]
-                       [--biome REGEX]
+                       [--biome REGEX] [--keep-earth REGEX] [--grass-dirt]
     efb_judge.py log LOG [--box X0 Z0 X1 Z1] [--id REGEX]
     efb_judge.py vslog LOG [--box X0 Z0 X1 Z1] [--id REGEX] [--except REGEX] [--level LEVEL]
     efb_judge.py gone LEVEL LOG [--box X0 Z0 X1 Z1] [--id REGEX]
@@ -30,6 +30,8 @@ under:  every "[cdevtest] verb=under id=..." line of /cdevtest under (Creative D
         3.13), so a column counts only when its lowest solid block is in the bottom 3 layers of the lowest piece there.
         Base water counts at sea level and below only (a farm's or a well's own water inland is the template's).
         Terrain-matching pieces (village streets, field_stone_ruins_rocks) are left out, as earth fill skips them.
+        --keep-earth REGEX (under): base earth ids that are no finding in any start (ground matching leaves them alone)
+        --grass-dirt (under): dirt is no finding where the ring shows grass, podzol or coarse dirt (dirt lies under them)
         --biome REGEX (under, needs --level): only starts in a matching surface biome, by the saved world: the start chunk
         or the middle of any piece (a village reaching into the biome counts). A start the world does not hold stays in.
         Exit 1 when no start is left: a square without a sample proves nothing (SQ-EFB-09).
@@ -74,14 +76,16 @@ EF_PRUNE = re.compile(r': pruned (\d+) of (\d+) pieces')
 
 
 def opts(a):
-	o = {'box': None, 'id': None, 'except': None, 'fail': [], 'need': None, 'level': None, 'biome': None}
+	o = {'box': None, 'id': None, 'except': None, 'fail': [], 'need': None, 'level': None, 'biome': None, 'keep-earth': None, 'grass-dirt': False}
 	pos, i = [], 0
 	while i < len(a):
 		k = a[i]
 		if k == '--box':
 			o['box'] = [int(v) for v in a[i + 1:i + 5]]; i += 5
-		elif k in ('--id', '--except', '--need', '--level', '--biome'):
+		elif k in ('--id', '--except', '--need', '--level', '--biome', '--keep-earth'):
 			o[k[2:]] = a[i + 1]; i += 2
+		elif k == '--grass-dirt':
+			o['grass-dirt'] = True; i += 1
 		elif k == '--fail':
 			o['fail'].append(a[i + 1]); i += 2
 		else:
@@ -171,6 +175,8 @@ def read_log(log, o):
 	return out
 
 
+# ground that has dirt right under it; the ring lists surface blocks only
+GRASSY = re.compile(r'minecraft:(grass_block|podzol|coarse_dirt|rooted_dirt|mycelium)\b')
 BASE_LAYERS = 3
 SEA = 62  # highest water layer at sea level 63
 WATERY = re.compile(r'^(water|kelp|kelp_plant|seagrass|tall_seagrass|bubble_column)$')
@@ -286,6 +292,13 @@ def in_biome(starts, level, rx):
 
 def cmd_under(log, o):
 	s = read_under(log, o)
+	if o['keep-earth']:
+		for st in s.values():
+			st['foreign'] = ','.join(b for b in st['foreign'].split(',') if not re.fullmatch(o['keep-earth'], b)) or 'none'
+	if o['grass-dirt']:
+		for st in s.values():
+			if GRASSY.search(st['ring']):
+				st['foreign'] = ','.join(b for b in st['foreign'].split(',') if b != 'minecraft:dirt') or 'none'
 	if o['biome']:
 		if not o['level']: sys.exit('--biome needs --level')
 		s = in_biome(s, o['level'], o['biome'])

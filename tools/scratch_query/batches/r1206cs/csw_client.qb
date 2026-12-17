@@ -458,9 +458,9 @@ look CSW-53b: the five WTHIT shots read as the pass says (owner)
 @commands Sewing Table GUI: iron chestplate plus goat fur; tooltip; smithing to netherite
 @pass insulation tooltip on the chestplate, kept after the upgrade
 @fails Cold Sweat sewing (insulation NBT), the smithing carry
-@reviewed 2026-12-08
-# 2026-12-08 steps written: SewingContainer slots 0 armor, 1 insulation, 2 result, then the player's main 3 to 29 and
-# hotbar 30 to 38; Armor Trims' smithing table: 0 template, 1 base, 2 material, 3 result, hotbar 31 to 39
+@reviewed 2026-12-16
+# 2026-12-16: a chestplate costs 4 insulators (Sewing.cost). 2026-12-08 steps written: SewingContainer slots 0 armor, 1 insulation, 2 result, then the player's main 3 to 29 and
+# hotbar 30 to 38; Armor Trims' smithing table: 0 base, 1 template, 2 material, 3 result, hotbar 31 to 39
 # (C3_crafting.qb CQ-LB-05). The insulation tag name is read from the result's nbt, then looked for after smithing
 do {"macro": "clean_shot"}
 do {"cmd": "execute in minecraft:overworld run tp @s 503 100 3", "allow_fail": true}
@@ -471,7 +471,7 @@ do {"cmd": "execute in minecraft:overworld run setblock 502 100 3 cold_sweat:sew
 do {"cmd": "execute in minecraft:overworld run setblock 508 100 3 minecraft:smithing_table", "allow_fail": true}
 > clear @s
 > item replace entity @s hotbar.0 with minecraft:iron_chestplate 1
-> item replace entity @s hotbar.1 with cold_sweat:goat_fur 1
+> item replace entity @s hotbar.1 with cold_sweat:goat_fur 4
 > item replace entity @s hotbar.2 with armor_trims:netherite_upgrade_smithing_template 1
 > item replace entity @s hotbar.3 with minecraft:netherite_ingot 1
 do {"look": {"from": "502.5 101.6 5.5", "at": [502.5, 100.5, 3.5]}}
@@ -485,7 +485,7 @@ do {"click_slot": 1}
 do {"wait": 5}
 do {"slot_item": 0}
 do {"slot_item": 1}
-do {"slot_item": 2, "expect": "minecraft:iron_chestplate .*nbt"}
+do {"slot_item": 2, "expect": "minecraft:iron_chestplate .*CreativeInsulation"}
 shot sewing
 do {"click_slot": 2, "shift": true}
 do {"wait": 5}
@@ -495,11 +495,14 @@ do {"tooltip_text": "held"}
 shot sewn_tooltip
 do {"look": {"from": "508.5 101.6 5.5", "at": [508.5, 100.5, 3.5]}}
 do [{"use": "block"}, {"wait": 10}]
-do {"click_slot": 33, "shift": true}
-do {"click_slot": 39, "shift": true}
-do {"click_slot": 34, "shift": true}
+do {"click_slot": 39}
+do {"click_slot": 0}
+do {"click_slot": 33}
+do {"click_slot": 1}
+do {"click_slot": 34}
+do {"click_slot": 2}
 do {"wait": 5}
-do {"slot_item": 3, "expect": "minecraft:netherite_chestplate .*nbt"}
+do {"slot_item": 3, "expect": "minecraft:netherite_chestplate .*CreativeInsulation"}
 do {"click_slot": 3, "shift": true}
 do {"wait": 5}
 do {"screen": "close"}

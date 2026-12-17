@@ -198,17 +198,18 @@ look peaks from the READ move lines in order: baseline about 102.25, JB II alone
 > fill 70544 100 0 70559 112 15 minecraft:air
 > forceload remove 70544 0 70559 15
 
-## CQ-GR-50 | Vanilla elytra keep Easy Elytra Takeoff's stock rule: launch from one glass block over a drop, none from the floor (GR-29)
+## CQ-GR-50 | Vanilla elytra keep Easy Elytra Takeoff's stock rule: no launch from one glass block over a drop, launch from thick ground (GR-29)
 @group client
-@commands creative, not flying, vanilla elytra worn, fireworks in hand; on one glass block 6 above the floor (nothing in the 3 x 3 two below): use a firework, read `FallFlying`; then standing on the floor (blocks two below): use a firework, read `FallFlying`
-@pass glass over the drop: `FallFlying` 1 (stock rule: air below); on the floor: 0 (no forced takeoff; only `#creativeequipment:elytra_chestplates` skip the air check)
-@fails a floor launch: `EasyElytraTakeoffGroundCheckMixin` skips the check for vanilla elytra too (gear_tuning.md 2.8)
+@reviewed 2026-12-16
+@commands creative, not flying, vanilla elytra worn, fireworks in hand; on one glass block 6 above the floor (nothing in the 3 x 3 two below): use a firework, read `FallFlying`; then standing on a floor three blocks thick (blocks two below): use a firework, read `FallFlying`
+@pass glass over the drop: `FallFlying` 0 (stock rule: the 3 x 3 layer two blocks below the feet is all air, so no takeoff; only `#creativeequipment:elytra_chestplates` skip that check); on thick ground: 1 (stock takeoff)
+@fails a launch from the glass block: `EasyElytraTakeoffGroundCheckMixin` skips the check for vanilla elytra too (gear_tuning.md 2.8)
 @from GR-29
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon
 do {"macro": "clean_shot"}
 > forceload add 70576 0 70591 15
 sleep 2
-> fill 70576 100 0 70591 100 15 minecraft:stone
+> fill 70576 98 0 70591 100 15 minecraft:stone
 > fill 70576 101 0 70591 112 15 minecraft:air
 > setblock 70583 106 8 minecraft:glass
 > item replace entity @s armor.chest with minecraft:elytra
@@ -220,7 +221,7 @@ do {"wait": 10}
 do {"use": true}
 do {"wait": 10}
 > data get entity @s FallFlying
-expect CMD /data get entity @s FallFlying -> 1
+expect CMD /data get entity @s FallFlying -> 0
 do {"wait": 40}
 > tp @s 70580 101 4 0 -20
 do {"fly": false}
@@ -228,10 +229,10 @@ do {"wait": 20}
 do {"use": true}
 do {"wait": 10}
 > data get entity @s FallFlying
-expect CMD /data get entity @s FallFlying -> 0
+expect CMD /data get entity @s FallFlying -> 1
 do {"fly": true}
 > clear @s
-> fill 70576 100 0 70591 112 15 minecraft:air
+> fill 70576 98 0 70591 112 15 minecraft:air
 > forceload remove 70576 0 70591 15
 do {"macro": "clean_shot_end"}
 

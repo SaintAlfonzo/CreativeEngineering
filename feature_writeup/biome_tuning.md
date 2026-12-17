@@ -304,6 +304,8 @@ before), only when an input changed: the result is cached on the input hashes in
   less than usual.
 - [ ] **WG-05 End:** outer End islands in a new world -> shadowlands noticeably rarer than in a world made with
   `biomeLayout = false`; note how crystal peaks compare (F1).
+  Shadowlands sit in clusters (accepted; owner, 2026-12-16): SQ-WGE-01b wants the nearest one under 3000 blocks from
+  0 0, 3000 0, 0 3000 and -3000 -3000.
 - [ ] **WG-06 Skylands (F3):** `/locate biome terralith:skylands_spring` in a new world -> note the distance.
 - [ ] **WG-07 Replace:** set `replace_with` on a test biome, `/reload`, new world -> that biome never appears; its
   replacement takes its place.

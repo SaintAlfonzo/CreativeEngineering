@@ -1,0 +1,607 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1217 (2026-12-16): run 1 of feature_writeup/plan_bug_session_1216.md, new client rows. Section 1: steps 1
+# and 2 (pass conditions are the rulings). Section 2: readings of step 4: they log values, the judge reads them.
+# The existing client rows of the plan run from their own batches: client_list.txt in this folder.
+
+@@section 1
+@@title Steps 1 and 2 (A11, B3, B5, B6), plan_bug_session_1216.md
+@@family client/tooltips/gameplay
+@@feature immersive_portals
+@@phase client
+@@date 2026-12-16
+@@reviewed 2026-12-16
+@@jars creativecompat creativedelight creativecommon creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code development/creativeCompat/src/main development/creativeCommon/src/main development/creativeDelight/src/main
+
+## CQ-BS-11 | Tempad: every text that named chronons says chronitons, the knowledge projector lines too
+@family client/tooltips/gameplay
+@feature immersive_portals
+@jars tempad
+@code development/backportedTempad/src/main/java/earth/terrarium/tempad/forge/UpstreamTranslator.java
+@group client
+@commands each of the 22 lang keys whose upstream text has "chronon" printed in chat as a translated line; tooltips of the three items; JEI search
+@pass every chat line says "chroniton(s)", none "chronon" or "chronoton"; the item names are Chroniton Cell, Battery and Generator; ids unchanged
+@fails a raw key in chat: the key is gone from the jar; "chronon" left: `UpstreamTranslator.nameChronitons`
+do {"macro": "clean_shot"}
+pace 0.3
+> tellraw @s {"translate":"item.tempad.chronon_battery"}
+> tellraw @s {"translate":"item.tempad.chronon_cell"}
+> tellraw @s {"translate":"item.tempad.chronon_generator"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.cell_crafting"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.cell_overview"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.cell_usage"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.chronometer_overview"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.chronometer_usage"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.chronon_battery_crafting"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.chronon_battery_overview"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.chronon_battery_usage"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.chronongen_crafting"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.chronongen_overview"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.chronongen_usage"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.metronomes_booted"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.metronomes_crafting"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.metronomes_multi_charge"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.metronomes_overview"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.metronomes_usage"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.projector_timedoors_2"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.tempad_app_teleport"}
+> tellraw @s {"translate":"item.tempad.knowledge_projector.tempad_timedoors_2"}
+pace 2
+do {"wait": 20}
+count \[CHAT\] .*[Cc]hroniton >= 22
+reject \[CHAT\] .*([Cc]hronon|[Cc]hronoton|item\.tempad\.)
+do {"tooltip_text": "tempad:chronon_cell", "expect": "0: Chroniton Cell", "reject": "[Cc]hron(on|oton)\\b"}
+do {"tooltip_text": "tempad:chronon_battery", "expect": "0: Chroniton Battery", "reject": "[Cc]hron(on|oton)\\b"}
+do {"tooltip_text": "tempad:chronon_generator", "expect": "0: Chroniton Generator", "reject": "[Cc]hron(on|oton)\\b"}
+do {"wait": "jei"}
+do {"jei_search": "Chroniton", "expect": "n [3-9]"}
+shot jei_chroniton
+do {"jei_search": ""}
+do {"macro": "clean_shot_end"}
+
+## CQ-BS-12 | Creative: a knife taken off a cutting board comes back to the inventory; none twice
+@family client/input/food
+@feature creative_delight
+@jars creativedelight
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersdelight
+@group client
+@commands creative; an iron knife put on a cutting board, the hotbar emptied, the board used with an empty hand; the same again with the same knife still in the inventory; then survival
+@pass the inventory holds one iron knife after the first pickup, still one after the second (the same stack is there already) and one in survival; the board is empty each time
+@fails no knife: `CuttingBoardCreativePickupMixin` did not apply (upstream drops the item in creative)
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 41000.5 101 41006.5", "allow_fail": true}
+do {"wait": 20}
+> forceload add 41000 41000 41015 41015
+sleep 2
+> fill 41000 100 41000 41015 100 41015 minecraft:stone
+> fill 41000 101 41000 41015 110 41015 minecraft:air
+> gamemode creative
+> clear @s
+> setblock 41004 101 41004 farmersdelight:cutting_board
+> item replace entity @s hotbar.0 with farmersdelight:iron_knife
+do {"look": {"from": "41004.5 102.62 41006", "at": "41004.5 101.05 41004.5"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+do {"slot": 0}
+do {"target": true, "expect": "farmersdelight:cutting_board"}
+do {"use": "block"}
+do {"wait": 10}
+> data get block 41004 101 41004
+expect 41004, 101, 41004 has the following block data: .*farmersdelight:iron_knife
+shot knife_on_board
+> clear @s
+do {"slot": 0}
+do {"use": "block"}
+do {"wait": 10}
+do {"held": true}
+> execute store result score @s bs12 run clear @s farmersdelight:iron_knife 0
+> clear @s farmersdelight:iron_knife 0
+expect Found 1 matching item
+do {"slot": 0}
+do {"use": "block"}
+do {"wait": 10}
+> item replace entity @s hotbar.0 with farmersdelight:iron_knife
+do {"slot": 4}
+do {"use": "block"}
+do {"wait": 10}
+> data get entity @s Inventory
+> clear @s farmersdelight:iron_knife 0
+reject Found [2-9] matching item
+> clear @s
+> gamemode survival
+> item replace entity @s hotbar.0 with farmersdelight:iron_knife
+do {"slot": 0}
+do {"use": "block"}
+do {"wait": 10}
+do {"use": "block"}
+do {"wait": 10}
+> clear @s farmersdelight:iron_knife 0
+count Found 1 matching item == 3
+> gamemode creative
+> clear @s
+> fill 41000 100 41000 41015 110 41015 minecraft:air
+> forceload remove 41000 41000 41015 41015
+do {"macro": "clean_shot_end"}
+
+## CQ-BS-13 | Phantom Bane from Caffeinated is hidden: not in the HUD, not in the inventory list; the coffee tooltip names it; a visible one still shows
+@family client/tooltips/effects
+@feature effects
+@jars creativecommon creativedelight creativecompat
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompoundEffectTooltip.java
+@sources feature_writeup/effects.md
+@group client
+@commands drink a coffee in survival (the item path turned the icon on before); effect data; HUD and inventory shots; tooltip of the coffee; the JEED page of Caffeinated; then Phantom Bane alone by command, HUD and inventory again
+@pass `data`: Phantom Bane active with `ShowIcon:0b` and `ShowParticles:0b`; LOOK: HUD and inventory list show Caffeinated and no Phantom Bane; the coffee tooltip and the JEED page list Phantom Bane as a part; Phantom Bane given alone shows in both
+@fails an icon in the HUD: `HeldEffectParts.addPart` / `EffectRules.withoutItemIcon`; in the inventory list only: `InventoryHiddenPartsMixin`
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 41100.5 101 41106.5", "allow_fail": true}
+do {"wait": 20}
+> forceload add 41100 41100 41115 41115
+sleep 2
+> fill 41100 100 41100 41115 100 41115 minecraft:stone
+> fill 41100 101 41100 41115 110 41115 minecraft:air
+> effect clear @s
+> gamemode survival
+> clear @s
+> effect give @s minecraft:hunger 4 40 true
+> item replace entity @s hotbar.0 with rusticdelight:coffee
+do {"look": {"from": "41104.5 102.62 41106", "yaw": 180, "pitch": 0}}
+do {"fly": false}
+do {"slot": 0}
+do {"wait": 60}
+do {"eat": true}
+do {"wait": 10}
+do {"effects": true, "expect": "farmersrespite:caffeinated"}
+> data get entity @s ActiveEffects
+expect has the following entity data: .*better_beacons:phantom_bane
+expect has the following entity data: .*ShowIcon: 0b
+shot hud_caffeinated
+do {"screen": "inventory"}
+do {"wait": 10}
+shot inventory_caffeinated
+do {"screen": "close"}
+do {"tooltip_text": "rusticdelight:coffee", "expect": "Phantom Bane"}
+do {"wait": "jei"}
+do {"jei_search": "Caffeinated"}
+shot jei_caffeinated
+do {"jei_search": ""}
+> effect clear @s
+> effect give @s better_beacons:phantom_bane 60 0
+do {"wait": 10}
+shot hud_phantom_bane_alone
+do {"screen": "inventory"}
+do {"wait": 10}
+shot inventory_phantom_bane_alone
+do {"screen": "close"}
+look hud_caffeinated and inventory_caffeinated: Caffeinated (with its speed) and no Phantom Bane entry or empty gap; *_phantom_bane_alone: Phantom Bane shows; the JEED page opened from the search hit names the part
+> effect clear @s
+> gamemode creative
+> fill 41100 100 41100 41115 110 41115 minecraft:air
+> forceload remove 41100 41100 41115 41115
+do {"macro": "clean_shot_end"}
+
+## CQ-SH-03b | Armor Trims JEI pages through five JEI rebuilds: no "no recipe category registered" in any
+@family client/jei/gear
+@feature shields
+@jars creativecompat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei
+@sources feature_writeup/shields.md
+@group client
+@commands after the join, four `/reload` and one resource reload, each followed by a wait for JEI; the log; the coast template's uses
+@pass no `no recipe category registered for armor_trims` and no `couldn't fill Armor Trims' JEI pages` line; a `[jei] Armor Trims pages:` line after each rebuild that has the category; LOOK the template's page is filled
+@fails the line in one rebuild: the plugin fills before Armor Trims registers its category (`ArmorTrimsSmithing`, `ArmorTrimsJeiMixin`)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> reload
+do {"wait": 200}
+do {"wait": "jei"}
+do {"wait": 40}
+> reload
+do {"wait": 200}
+do {"wait": "jei"}
+do {"wait": 40}
+> reload
+do {"wait": 200}
+do {"wait": "jei"}
+do {"wait": 40}
+> reload
+do {"wait": 200}
+do {"wait": "jei"}
+do {"wait": 40}
+do {"reload": true}
+do {"wait": "jei"}
+do {"wait": 40}
+shell grep -E "Armor Trims|armor_trims" logs/latest.log | grep -E "\[jei\]|category" | cut -c1-200 | tail -20
+count \[jei\] Armor Trims pages: \d+ trim recipe >= 4
+bootreject no recipe category registered for:? ?.*armor_trims|couldn't fill Armor Trims' JEI pages
+do {"screen": "jei_uses:armor_trims:coast_armor_trim_smithing_template"}
+do {"wait": 10}
+shot coast_template_after_rebuilds
+do {"screen": "close"}
+look coast_template_after_rebuilds: filled Armor Trimming pages
+do {"macro": "clean_shot_end"}
+
+@@section 2
+@@title Readings for step 4 (group C): air brake, copper door, WTHIT on plants, sleeping villager, clocks
+@@family client/input/gear
+@@feature gear_tuning
+@@phase client
+@@date 2026-12-16
+@@reviewed 2026-12-16
+@@jars creativeequipment creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code development/creativeEquipment/src/main development/creativeCompat/src/main
+
+## CQ-BS-25 | Reading C5: speed, height and pitch per tick with the air brake, while a rocket runs, after it ended, and without brake
+@family client/input/gear
+@feature gear_tuning
+@jars creativeequipment
+@code development/creativeEquipment/src/main
+@sources feature_writeup/gear_tuning.md
+@group client
+@commands winged dragon chestplate, start from a glass block 200 blocks up, one rocket; (a) brake 40 ticks right after the rocket, (b) brake 40 ticks once no rocket is left, (c) the same wait and no brake, (d) brake with the view 30 degrees down; rockets in the world counted before each hold
+@pass a reading: dy per tick of the READ move lines in the four holds. If (a) climbs and (b) does not, the rocket still pushes; if (b) climbs too, the brake keeps an upward speed
+@fails `FallFlying` 0 at the start: no takeoff, the holds read a fall
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 41204 301 41210", "allow_fail": true}
+do {"wait": 20}
+> forceload add 41184 41200 41231 41263
+sleep 2
+> gamemode survival
+> effect give @s minecraft:resistance 600 4 true
+> item replace entity @s armor.chest with dragonloot:upgraded_dragon_chestplate
+> item replace entity @s weapon.offhand with minecraft:air
+> setblock 41208 300 41210 minecraft:glass
+> tp @s 41208.5 301 41210.5 0 -20
+do {"fly": false}
+> item replace entity @s hotbar.0 with minecraft:firework_rocket{Fireworks:{Flight:2b}} 4
+> item replace entity @s hotbar.1 with creativeequipment:air_brake
+do {"slot": 0}
+do {"wait": 10}
+> say bs25 a brake while the rocket runs
+do {"use": true}
+do {"wait": 5}
+do {"slot": 1}
+do {"wait": 2}
+> data get entity @s FallFlying
+> execute if entity @e[type=minecraft:firework_rocket,distance=..40]
+do {"player_pos": true}
+do {"walk": 40, "keys": "forward use", "after": 5}
+do {"player_pos": true}
+do {"player_motion": true}
+> setblock 41208 300 41210 minecraft:glass
+> tp @s 41208.5 301 41210.5 0 -20
+do {"fly": false}
+> item replace entity @s hotbar.0 with minecraft:firework_rocket{Fireworks:{Flight:2b}} 4
+> item replace entity @s hotbar.1 with creativeequipment:air_brake
+do {"slot": 0}
+do {"wait": 10}
+> say bs25 b brake after the rocket
+do {"use": true}
+do {"wait": 60}
+do {"slot": 1}
+do {"wait": 2}
+> data get entity @s FallFlying
+> execute if entity @e[type=minecraft:firework_rocket,distance=..40]
+do {"player_pos": true}
+do {"walk": 40, "keys": "forward use", "after": 5}
+do {"player_pos": true}
+do {"player_motion": true}
+> setblock 41208 300 41210 minecraft:glass
+> tp @s 41208.5 301 41210.5 0 -20
+do {"fly": false}
+> item replace entity @s hotbar.0 with minecraft:firework_rocket{Fireworks:{Flight:2b}} 4
+> item replace entity @s hotbar.1 with creativeequipment:air_brake
+do {"slot": 0}
+do {"wait": 10}
+> say bs25 c no brake after the rocket
+do {"use": true}
+do {"wait": 60}
+do {"slot": 1}
+do {"wait": 2}
+> data get entity @s FallFlying
+> execute if entity @e[type=minecraft:firework_rocket,distance=..40]
+do {"player_pos": true}
+do {"walk": 40, "keys": "forward", "after": 5}
+do {"player_pos": true}
+do {"player_motion": true}
+> setblock 41208 300 41210 minecraft:glass
+> tp @s 41208.5 301 41210.5 0 30
+do {"fly": false}
+> item replace entity @s hotbar.0 with minecraft:firework_rocket{Fireworks:{Flight:2b}} 4
+> item replace entity @s hotbar.1 with creativeequipment:air_brake
+do {"slot": 0}
+do {"wait": 10}
+> say bs25 d brake after the rocket, view down
+do {"use": true}
+do {"wait": 60}
+do {"slot": 1}
+do {"wait": 2}
+> data get entity @s FallFlying
+> execute if entity @e[type=minecraft:firework_rocket,distance=..40]
+do {"player_pos": true}
+do {"walk": 40, "keys": "forward use", "after": 5}
+do {"player_pos": true}
+do {"player_motion": true}
+expect CMD /data get entity @s FallFlying -> 1
+shell python3 -c "import re;t=open('logs/latest.log',encoding='utf-8',errors='replace').read().rsplit('bs25 a ',1)[-1];[print('abcd'[k],'ticks',len(m),'sum dy',round(sum(float(x[0]) for x in m),2),'first and last hspeed',m[0][1],m[-1][1],'dy',[round(float(x[0]),2) for x in m][::4]) for k,m in enumerate(re.findall(r'READ move \d+ pos .*? moved \S+ (\S+) \S+ hspeed (\S+)',p) for p in re.split(r'bs25 [bcd] ',t)) if m]"
+look C5: the shell line per hold (summed dy, hspeed); rockets present before hold a and absent before b, c and d
+> tp @s 41208.5 101 41210.5
+do {"fly": true}
+> gamemode creative
+> clear @s
+> effect clear @s
+> setblock 41208 300 41210 minecraft:air
+> forceload remove 41184 41200 41231 41263
+do {"macro": "clean_shot_end"}
+
+## CQ-BS-31 | Reading C11: one copper door placed by hand next to an iron door: look, outline and collision
+@family client/world/tech
+@feature creative_oxidation
+@jars creativeengineering
+@code development/creativeEngineering/members/creativeoxidation/src
+@sources feature_writeup/creative_oxidation.md
+@group client
+@commands place both doors with the item from the hand; target reads at knee and head height; a walk into the closed door, then through the opened one; shots with the block outline
+@pass a reading: both halves targeted at their own height, the player stopped by the closed door as by the iron one, the outline as tall as the door
+@fails the target passes through or the outline is tiny: the placed door is wrong too, so the fix is in the jar and not only in the test world
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 41304.5 101 41309.5", "allow_fail": true}
+do {"wait": 20}
+> forceload add 41300 41300 41315 41315
+sleep 2
+> fill 41300 100 41300 41315 100 41315 minecraft:stone
+> fill 41300 101 41300 41315 110 41315 minecraft:air
+> gamemode creative
+> item replace entity @s hotbar.0 with create:copper_door
+> item replace entity @s hotbar.1 with minecraft:iron_door
+do {"look": {"from": "41304.5 102.62 41307.5", "at": "41304.5 101 41304.5"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+do {"slot": 0}
+do {"use": "block"}
+do {"wait": 10}
+do {"look": {"from": "41308.5 102.62 41307.5", "at": "41308.5 101 41304.5"}}
+do {"slot": 1}
+do {"use": "block"}
+do {"wait": 10}
+do {"slot": 8}
+> cdevtest count 41300 101 41300 41315 103 41315 create:copper_door
+> cdevtest count 41300 101 41300 41315 103 41315 minecraft:iron_door
+expect verb=count block=create:copper_door n=2
+do {"look": {"from": "41304.5 102.62 41307.5", "at": "41304.5 101.5 41304.5"}}
+do {"wait": 10}
+do {"target": true}
+shot copper_door_lower
+do {"look": {"from": "41304.5 102.62 41307.5", "at": "41304.5 102.5 41304.5"}}
+do {"wait": 10}
+do {"target": true}
+shot copper_door_upper
+do {"look": {"from": "41308.5 102.62 41307.5", "at": "41308.5 102.5 41304.5"}}
+do {"wait": 10}
+do {"target": true}
+shot iron_door_upper
+> gamemode survival
+> tp @s 41304.5 101 41307.5 180 0
+do {"fly": false}
+do {"walk": 30, "keys": "forward", "after": 2}
+do {"player_pos": true}
+> tp @s 41308.5 101 41307.5 180 0
+do {"walk": 30, "keys": "forward", "after": 2}
+do {"player_pos": true}
+> gamemode creative
+look C11: the two target reads name create:copper_door at y 101 and 102; the z where each walk ends (copper and iron door the same); the outline in the shots
+> fill 41300 100 41300 41315 110 41315 minecraft:air
+> forceload remove 41300 41300 41315 41315
+do {"macro": "clean_shot_end"}
+
+## CQ-BS-32 | Reading C12: WTHIT season line on grass, fern, flower and a real crop (none on plants without growth stages)
+@family client/tooltips/farming
+@feature wthit_lines
+@jars creativeatmosphere
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/WthitCropSeasons.java
+@sources feature_writeup/wthit_lines.md
+@group client
+@commands grass, tall grass, fern, dandelion and half grown wheat in a row; a target read and a shot of each
+@pass ruled 2026-12-05: grass, tall grass, fern and dandelion show no season line and no raw `crop_season.` key; the wheat shows its season line in words
+@fails a raw key: the lang file; a season line on grass: the pass-through plant rule
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 41404.5 101 41409.5", "allow_fail": true}
+do {"wait": 20}
+> forceload add 41400 41400 41415 41415
+sleep 2
+> fill 41400 100 41400 41415 100 41415 minecraft:stone
+> fill 41400 101 41400 41415 110 41415 minecraft:air
+> fill 41402 101 41404 41412 101 41404 minecraft:grass_block
+> setblock 41402 102 41404 minecraft:grass
+> setblock 41404 102 41404 minecraft:tall_grass[half=lower]
+> setblock 41404 103 41404 minecraft:tall_grass[half=upper]
+> setblock 41406 102 41404 minecraft:fern
+> setblock 41408 102 41404 minecraft:dandelion
+> setblock 41410 101 41404 minecraft:farmland[moisture=7]
+> setblock 41410 102 41404 minecraft:wheat[age=4]
+do {"look": {"from": "41402.5 103.6 41406.5", "at": "41402.5 102.3 41404.5"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:grass"}
+shot wthit_grass
+do {"look": {"from": "41404.5 103.6 41406.5", "at": "41404.5 102.3 41404.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:tall_grass"}
+shot wthit_tall_grass
+do {"look": {"from": "41406.5 103.6 41406.5", "at": "41406.5 102.3 41404.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:fern"}
+shot wthit_fern
+do {"look": {"from": "41408.5 103.6 41406.5", "at": "41408.5 102.3 41404.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:dandelion"}
+shot wthit_dandelion
+do {"look": {"from": "41410.5 103.6 41406.5", "at": "41410.5 102.3 41404.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:wheat"}
+shot wthit_wheat
+look C12: no season line and no `crop_season.` key on the first four; the wheat shot has a season line in words
+> fill 41400 100 41400 41415 110 41415 minecraft:air
+> forceload remove 41400 41400 41415 41415
+do {"macro": "clean_shot_end"}
+
+## CQ-BS-33 | Reading C13 (MT-38): a sleeping adult Minecraft Comes Alive villager, six shots a few ticks apart
+@family client/world/mobs
+@feature mob_block_tweaks
+@jars creativecompat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+@sources feature_writeup/briefs/mobs_tweaks.md
+@group client
+@commands night; an adult villager put to sleep in a bed; position, pose and motion read between six shots from above
+@pass a reading: limbs straight and the same in all six shots, position and pose constant. Bent or jumping limbs with a constant position = client side
+@fails none: the judge describes the limbs per shot
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 41504.5 101 41509.5", "allow_fail": true}
+do {"wait": 20}
+> forceload add 41500 41500 41515 41515
+sleep 2
+> fill 41500 100 41500 41515 100 41515 minecraft:stone
+> fill 41500 101 41500 41515 110 41515 minecraft:air
+> time set 14000
+> gamerule doDaylightCycle false
+> setblock 41504 101 41505 minecraft:red_bed[part=foot,facing=north]
+> setblock 41504 101 41504 minecraft:red_bed[part=head,facing=north]
+> summon mca:male_villager 41504.5 101 41507.5 {Tags:["cbs33"],PersistenceRequired:1b}
+> effect give @s minecraft:night_vision 120 0 true
+sleep 2
+> cdevtest sleep @e[tag=cbs33,limit=1] 41504 101 41504
+expect verb=sleep .*sleeping=true
+do {"look": {"from": "41506 104 41505", "at": "41504.5 101.6 41505"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot asleep_1
+> data get entity @e[tag=cbs33,limit=1] Pos
+do {"wait": 3}
+shot asleep_2
+> data get entity @e[tag=cbs33,limit=1] Pos
+do {"wait": 3}
+shot asleep_3
+> data get entity @e[tag=cbs33,limit=1] Pos
+do {"wait": 3}
+shot asleep_4
+> data get entity @e[tag=cbs33,limit=1] Pos
+do {"wait": 40}
+shot asleep_5
+> data get entity @e[tag=cbs33,limit=1] Pos
+do {"wait": 40}
+shot asleep_6
+> data get entity @e[tag=cbs33,limit=1] Pos
+do {"wait": 40}
+> cdevtest entities 41504 101 41505 4
+look C13: arms and legs in asleep_1 to asleep_6 (same straight pose, or bent and changing); the six Pos reads
+> kill @e[tag=cbs33]
+> effect clear @s
+> gamerule doDaylightCycle true
+> time set noon
+> fill 41500 100 41500 41515 110 41515 minecraft:air
+> forceload remove 41500 41500 41515 41515
+do {"macro": "clean_shot_end"}
+
+## TI-30 | Reading C13: minimap lines agree: SeasonHUD and Xaero show the same clock and change the day together
+@family client/world/farming
+@feature time
+@jars creativeatmosphere
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere
+@sources feature_writeup/time.md
+@group client
+@commands `/time set 11800`, shot; `/time set 22250`, shots before and after the sunrise step; the Nether
+@pass 11800: SeasonHUD's line ends "7:30 pm", Xaero's reads "Day N, 19:30"; both step the day at 6:00 am; in the Nether Xaero's line is its own
+@fails lines 1:42 apart: `XaeroTimeInfoMixin`
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 41604.5 101 41609.5", "allow_fail": true}
+do {"wait": 20}
+> forceload add 41600 41600 41615 41615
+sleep 2
+> fill 41600 100 41600 41615 100 41615 minecraft:stone
+> fill 41600 101 41600 41615 110 41615 minecraft:air
+> time set 11800
+do {"wait": 30}
+shot clock_11800
+> time set 22250
+do {"wait": 10}
+shot clock_before_sunrise
+do {"wait": 60}
+shot clock_after_sunrise
+> time query daytime
+look TI-30: SeasonHUD and Xaero lines per shot (clock and day number); the Nether half by hand
+> time set noon
+> fill 41600 100 41600 41615 110 41615 minecraft:air
+> forceload remove 41600 41600 41615 41615
+do {"macro": "clean_shot_end"}
+
+## TI-31 | Reading C13: which clock stands still while the player sleeps: bed clock, hotbar clock, or the time itself
+@family client/world/farming
+@feature time
+@jars creativeatmosphere
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere
+@sources feature_writeup/time.md
+@group client
+@commands survival, clock in the hotbar, dusk; the player sleeps in a real bed; day time read and a shot every 10 ticks for 80 ticks, then after waking
+@pass a reading: `time query daytime` rises between the reads (about 110 a tick expected) and both clock faces turn with it
+@fails day time rises and a face stands still: the clock property on the client; day time stands still: the night is not fast-forwarded
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 41704.5 101 41709.5", "allow_fail": true}
+do {"wait": 20}
+> forceload add 41700 41700 41715 41715
+sleep 2
+> fill 41700 100 41700 41715 100 41715 minecraft:stone
+> fill 41700 101 41700 41715 110 41715 minecraft:air
+> gamemode survival
+> clear @s
+> item replace entity @s hotbar.4 with minecraft:clock
+do {"slot": 4}
+do {"fly": false}
+> weather clear 100000
+> setblock 41704 101 41705 minecraft:red_bed[part=foot,facing=north]
+> setblock 41704 101 41704 minecraft:red_bed[part=head,facing=north]
+> tp @s 41706 101 41705.5
+> time set 13000
+do {"wait": 20}
+shot awake_clock
+> cdevtest sleep @s 41704 101 41704
+do {"wait": 5}
+do {"screen_info": true}
+> time query daytime
+shot asleep_clock_1
+do {"wait": 10}
+> time query daytime
+shot asleep_clock_2
+do {"wait": 10}
+> time query daytime
+shot asleep_clock_3
+do {"wait": 10}
+> time query daytime
+shot asleep_clock_4
+do {"wait": 10}
+> time query daytime
+shot asleep_clock_5
+do {"wait": 10}
+> time query daytime
+shot asleep_clock_6
+do {"wait": 10}
+> time query daytime
+shot asleep_clock_7
+do {"wait": 10}
+> time query daytime
+shot asleep_clock_8
+do {"wait": 10}
+do {"wait": 100}
+> time query daytime
+shot after_sleep
+do {"screen_info": true}
+look TI-31: the daytime numbers beside the faces of the bed clock (top right) and the hotbar clock in asleep_clock_1 to _8
+do {"screen": "close"}
+> cdevtest wake @s
+> gamemode creative
+> clear @s
+> time set noon
+> fill 41700 100 41700 41715 110 41715 minecraft:air
+> forceload remove 41700 41700 41715 41715
+do {"macro": "clean_shot_end"}

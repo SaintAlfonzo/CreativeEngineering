@@ -94,7 +94,8 @@
 				if (db == null) { out('refine: no dragon breath fluid'); return }
 				let r = RR.findRecipe(level, splash, Fluid.of(db, 250), Item.of('minecraft:air'))
 				if (r == null) r = RR.findRecipe(level, Fluid.of(db, 250), splash, Item.of('minecraft:air'))
-				out('refine ' + pid + ' splash + ' + db + ' -> ' + (r == null ? 'none' : r.getId() + ' -> ' + $ZSAFR().getKey(r.output.getFluid()) + ' ' + r.output.getTag()))
+				out('refine ' + pid + ' splash + ' + db + ' -> ' + (r == null ? 'none' : r.getId() + ' -> ' + $ZSAFR().getKey(r.output.getFluid()) + ' ' + r.output.getTag()
+					+ ' in=' + r.input0.getAmount() + '+' + r.input1.getAmount() + ' out=' + r.output.getAmount()))
 			}
 		} catch (err) { out('error ' + err) }
 		out('done')

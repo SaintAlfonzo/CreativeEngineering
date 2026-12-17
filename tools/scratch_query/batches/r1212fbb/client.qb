@@ -170,6 +170,7 @@ look FBB-36 owner: assets_local_jar shows the textured Parched
 ## FBB-37 | Standalone mob looks: Frostbitten with its frost layer, the baby Frostbitten drawn by the jar, Parched; names
 @family client/world/mobs
 @group client
+@reviewed 2026-12-16
 @client true
 @commands launch L1 (after FBB-33); night; summon a Frostbitten, a baby Frostbitten and a Parched (NoAI) in front of the player; target reads; front and back shots; tooltip names of the spawn eggs, ice ball and sharp icicle
 @pass FBB-37: the target reads entity frostbittenbackport:frostbitten; tooltips read "Frostbitten Spawn Egg", "Parched Spawn Egg", "Ice Ball", "Sharp Icicle"; LOOK: the 26.4 frost texture with the outer layer on arms and legs; the baby has the 26.1 baby zombie mesh (big head, short body) with the 26.4 baby texture and no frost layer, drawn by the jar (no Baby Mobs in this set, R7); the Parched with its wrapped limbs and head; the eggs untinted (owner)
@@ -185,8 +186,11 @@ do {"cmd": "summon frostbittenbackport:frostbitten 44.5 100 3.5 {NoAI:1b,Persist
 do {"cmd": "summon frostbittenbackport:frostbitten 46.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,IsBaby:1b,Rotation:[180f,0f],Tags:[\"c37\"]}"}
 do {"cmd": "summon frostbittenbackport:parched 48.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c37\"]}"}
 do {"wait": 20}
-do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
 shot mobs_front
+# the eye line at 46.5 passes over the baby, so the target is read on the adult at 44.5
+do {"look": {"from": "44.5 101.62 0.5", "at": "44.5 101.2 3.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
 do {"look": {"from": "46.5 101.62 6.5", "yaw": 180, "pitch": 10}}
 do {"wait": 10}
 shot mobs_back

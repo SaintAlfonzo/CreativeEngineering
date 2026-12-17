@@ -96,7 +96,7 @@ look `edible` READ n is 0 (or only items named edible), `$edible` n above 0; the
 @code development/creativeMagic/src/main
 @jars creativemagic creativecommon creativedevtools
 @from FX-21 FX-22 FX-23
-@reviewed 2026-12-08
+@reviewed 2026-12-16
 # Trinket Case = botania:bauble_box, screen BaubleBoxGui. Menu slots (BaubleBoxContainer, Botania 440.2): 0-23 case,
 # 24-50 main inventory (player slots 9-35), 51-59 hotbar (the open case's own slot is a SlotLocked)
 do {"macro": "clean_shot"}
@@ -127,6 +127,9 @@ do {"slot_item": 4, "expect": "botania:bauble_box x1"}
 do {"hover": {"slot": 10}}
 do {"press": "1"}
 do {"hover": "off"}
+do {"assert_screen": "BaubleBoxGui"}
+> data get entity @s Inventory[{Slot:0b}]
+expect has the following entity data: .*botania:bauble_box
 do {"wait": 5}
 do {"slot_item": 10, "expect": "empty"}
 do {"slot_item": 51, "expect": "botania:bauble_box x1"}

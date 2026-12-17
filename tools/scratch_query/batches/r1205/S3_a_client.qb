@@ -69,7 +69,7 @@ do {"macro": "clean_shot_end"}
 @jars creativeequipment
 @code development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/CameraBagItem.java kubejs/data/creativeequipment
 @sources feature_writeup/camera_bags.md
-@reviewed 2026-12-04
+@reviewed 2026-12-16
 @from CB-04 CB-08
 do {"macro": "clean_shot"}
 > forceload add 13632 13600 13647 13615
@@ -87,14 +87,19 @@ do {"slot_item": 4}
 expect slot_item 4 exposureextras:iron_camera_bag x1
 do {"click_slot": 4}
 do {"click_slot": 0}
+# Armor Trims smithing slots: 0 base, 1 template, 2 material (takes nothing until slot 1 holds a template), 3 result
 do {"click_slot": 5}
 do {"click_slot": 2}
 do {"wait": 5}
+do {"slot_item": 2, "expect": "empty"}
 do {"slot_item": 3}
 expect slot_item 3 empty
 shot smithing_no_template
+do {"click_slot": 5}
 do {"click_slot": 6}
 do {"click_slot": 1}
+do {"click_slot": 5}
+do {"click_slot": 2}
 do {"wait": 5}
 do {"slot_item": 3}
 expect slot_item 3 exposureextras:netherite_camera_bag x1 nbt .*CameraBag

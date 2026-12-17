@@ -101,7 +101,7 @@ do {"macro": "clean_shot_end"}
 ## CQ-YMB-11 | Item Block screen: layers, color, AO and full-block reach the server
 @group client
 @from YMB-08 (ymb_client.qb; renamed 2026-12-12, YMB-08 stays the ymb_server.qb full-block row)
-@reviewed 2026-12-12
+@reviewed 2026-12-16
 @commands Add and copy a layer, color, AO, full block; read the server
 @pass Three layers, red color, enable_ao and full_block on
 @fails ItemBlockScreen, TransformDataOncePacket, UpdateAOPacket
@@ -130,7 +130,8 @@ do {"click_widget": "Mode:Fine Tune"}
 do {"click_widget": "Mode:Input"}
 do {"widgets": true}
 do {"type_into": {"class": "EditBox", "n": 11}, "text": "#FF0000", "clear": true}
-do {"click": {"x": 630, "y": 200}}
+# the typed color is taken over by the box's own finish button (U+221A, not the transform boxes' check mark)
+do {"click_widget": "√"}
 do {"wait": 10}
 shot color_mode
 do {"screen": "close"}

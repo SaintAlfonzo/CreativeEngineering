@@ -365,6 +365,7 @@ look rain at the ground and y 300, snow at y 340, DH cloud layer near y 350, no 
 @family client/jei/gameplay
 @feature immersive_paintings
 @group client
+@reviewed 2026-12-16
 @commands place an Immersive Painting on a wall; Datapacks page; search `rebirth` and a painting name; pick a 2 x 2 pack painting; hover a vanilla painting, Earth, a DarkPaintings one
 @pass PA-01: the Datapacks page lists the pack's 475 paintings next to Immersive's 32 px ones; PA-02: `rebirth` shows only Rebirth Paintings, a name finds its painting; PA-04: placed at 2 x 2, sharp like the vanilla variant; PA-06: "By Kristoffer Zetterstrand", Earth "By Mojang", a DarkPaintings painting its artist
 @fails the painting datapack conversion (paintings.json, author fields)
@@ -381,9 +382,13 @@ do {"wait": "chunks"}
 > item replace entity @s hotbar.0 with immersive_paintings:painting
 do {"slot": 0}
 do {"look": {"from": "12036 102.6 12258", "at": "12036 102.5 12261"}}
+# the first use only hangs the painting entity; the editor opens on interacting with that entity
 do {"use": "block"}
 do {"wait": 20}
-do {"screen_info": true}
+do {"target": true, "expect": "entity immersive_paintings:painting"}
+do {"walk": 1, "keys": "use"}
+do {"wait": 30}
+do {"screen_info": true, "expect": "immersive_paintings"}
 do {"widgets": true}
 shot paintings_screen
 do {"type_into": {"class": "EditBox", "n": 0}, "text": "rebirth"}

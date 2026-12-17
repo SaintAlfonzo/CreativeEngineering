@@ -123,6 +123,7 @@ do {"macro": "clean_shot_end"}
 
 ## CQ-JO-04 | JEI order report: type order, own category order, one class per ingredient, pack hides, double-tagged ingredients, fluid_jei fluids sorted in (JO-05, JO-06, JO-07, JO-08, JO-12)
 @group client
+@reviewed 2026-12-16
 @commands `[jei] orderReport = true` in `config/creativecompat-common.toml`, `/reload` so JEI restarts and writes `kubejs/exported/jei_order.json`; a Python read of the report; JEI list shots at the first fluid and the first effect page; the toml set back
 @pass JO-05: every item's position is before every fluid's, every fluid's before every effect's (multiblock entries, if any, between items and fluids); JO-06: fluids and effects each in their category order (LOOK the shots against jei_ordering.md); JO-07: every entry carries one `class` of shown / hidden_pack / hidden_mod / hidden_player / not_shown, and `create_dd:excavation_drill` (in `global.removedItems`) is `hidden_pack`; JO-08: the `conflicts` list names each double-tagged id with the `kept` leaf as its `path`; JO-12: fluids added by fluid_jei.js (`addedBy` kubejs) do not all sit after every other fluid
 @fails no report: the key lives in `creativecompat-common.toml` (`tools/jei_order_report.py` says `creativecommon-common.toml`; a wrong path there is a tool message fault, not a pack fault); order faults: `PackOrderReport` / the pack order comparator in compat/jei
@@ -135,11 +136,12 @@ shell rm -f kubejs/exported/jei_order.json; echo cleared
 do {"wait": 200}
 do {"wait": "jei"}
 shell for i in $(seq 1 30); do [ -s kubejs/exported/jei_order.json ] && break; sleep 2; done; ls -la kubejs/exported/jei_order.json | awk '{print "report bytes", $5}'
-shell python3 -c "import json;d=json.load(open('kubejs/exported/jei_order.json'));E=[e for v in (d.values() if isinstance(d,dict) else [d]) if isinstance(v,list) for e in v if isinstance(e,dict) and 'class' in e and 'id' in e];C={'shown','hidden_pack','hidden_mod','hidden_player','not_shown'};print('entries',len(E),'bad_class',sum(1 for e in E if e['class'] not in C));P=lambda t:[e['position'] for e in E if e.get('type')==t and 'position' in e];I,F,X=P('item'),P('fluid'),P('effect');print('types',sorted({e.get('type') for e in E}));print('JO05 item<fluid',bool(I and F and max(I)<min(F)),'fluid<effect',bool(F and X and max(F)<min(X)));dd=[e for e in E if e['id']=='create_dd:excavation_drill'];print('JO07 drill',dd[0]['class'] if dd else 'absent');pr=d.get('problems',{}) if isinstance(d,dict) else {};cf=pr.get('conflicts',[]);print('JO08 conflicts',len(cf),cf[:3]);K=[e['position'] for e in E if e.get('type')=='fluid' and 'position' in e and 'kubejs' in json.dumps(e.get('addedBy',''))];O=[p for p in F if p not in K];print('JO12 kubejs_fluids',len(K),'interleaved',bool(K and O and min(K)<max(O)))"
-expect bad_class 0
-expect JO05 item<fluid True fluid<effect True
-expect JO07 drill hidden_pack
-expect JO12 kubejs_fluids \d+ interleaved True
+shell python3 -c "import json;d=json.load(open('kubejs/exported/jei_order.json'));E=[e for v in (d.values() if isinstance(d,dict) else [d]) if isinstance(v,list) for e in v if isinstance(e,dict) and 'class' in e and 'id' in e];C={'shown','hidden_pack','hidden_mod','hidden_player','not_shown'};print('entries',len(E),'bad_class',sum(1 for e in E if e['class'] not in C));P=lambda t:[e['position'] for e in E if e.get('type')==t and 'position' in e];I,F,X=P('item'),P('fluid'),P('effect');print('types',sorted({e.get('type') for e in E}));print('JO05 item<fluid',bool(I and F and max(I)<min(F)),'fluid<effect',bool(F and X and max(F)<min(X)));dd=[e for e in E if e['id']=='create_dd:excavation_drill'];print('JO07 drill',dd[0]['class'] if dd else 'absent');pr=d.get('problems',{}) if isinstance(d,dict) else {};cf=pr.get('conflicts',[]);print('JO08 conflicts',len(cf),cf[:3]);K=[e['position'] for e in E if e.get('type')=='fluid' and 'position' in e and 'kubejs' in json.dumps(e.get('addedBy',''))];O=[p for p in F if p not in K];print('JO12 kubejs_fluids',len(K),'interleaved',bool(K and O and min(K)<max(O)))" > jo04.txt; cat jo04.txt
+# expect reads the game log, not shell output, so the report is judged by the exit code of grep
+shell grep -Eq "bad_class 0$" jo04.txt
+shell grep -q "JO05 item<fluid True fluid<effect True" jo04.txt
+shell grep -q "JO07 drill hidden_pack" jo04.txt
+shell grep -Eq "JO12 kubejs_fluids [0-9]+ interleaved True" jo04.txt
 do {"jei_search": "@minecraft water"}
 shot jo06_fluids
 do {"jei_search": "speed"}

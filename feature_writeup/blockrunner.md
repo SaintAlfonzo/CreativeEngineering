@@ -981,6 +981,7 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 
 **Deep snow and snow rules (2026-12-06, plan_cold_sweat.md section 6, rulings SN-*; the code is in Creative Atmosphere)**
 - [ ] **BR-97 WTHIT one snow layer (SN-3):** look at 1 snow layer on grass -> `Walk Through: 1.00x (1 layers)`; walking on it is as fast as grass. (`blockrunner #24`)
+- [ ] **BR-98 Surrounded by cobwebs (E35):** walk 10 blocks through a cobweb lane on the floor, hanging inside a plus-shaped web tube, and in the middle of a web block 7 wide and 6 high -> the same speed in all three, about a third of open ground. (`blockrunner #25`)
 - [ ] **BR-99 WTHIT deep snow (SN-H15):** look at piles of 2, 8 and 16 layers -> `Walk Through: 0.95x (2 layers)`, `0.81x (8 layers)`, `0.63x (16 layers)`; any cell of a pile shows the whole pile. (`blockrunner #26`)
 - [ ] **BR-100 Falling in, bare feet:** drop into a 4-block pile from 10 blocks -> fall damage shrinks with the distance sunk and is gone from 1 block of sink; the fall slows and stops at most 3 blocks under the surface; under stand height no sideways movement until climbing (slowly, half the rate of warm boots) or digging out. (`blockrunner #26`; `blockrunner #29` adds the climb rules)
 - [ ] **BR-101 Spawning:** a pile over 8 layers deep -> only cold-adapted mobs spawn, on the surface, nothing inside it; up to 8 layers the old rule stands. (`blockrunner #26`)

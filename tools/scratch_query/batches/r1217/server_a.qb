@@ -1,0 +1,824 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1217 (2026-12-16): run 1 of feature_writeup/plan_bug_session_1216.md, server rows on one superflat boot.
+# Section 1: the outdated failures of step 0 (copies, so they share the boot; the copy here is the live one).
+# Section 2: steps 1 and 2 (the pass conditions are the rulings). Section 3: readings of step 4: they log values and
+# fail only when nothing was read. Group A superflat, ground top y -61; every row loads and clears its own area.
+
+@@section 1
+@@title Outdated failures of step 0, plan_bug_session_1216.md
+@@family server/entities/mobs
+@@feature creative_flesh
+@@date 2026-12-16
+@@reviewed 2026-12-16
+@@jars creativeflesh creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code development/creativeFlesh/src/main development/creativeDelight/src/main
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true spawn-monsters=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml creativeatmosphere-common.toml shrapnel speed 0.2
+
+## SQ-FTH-33 | flesh mob melee death message
+@feature creative_flesh flesh_that_hates
+@jars creativeflesh
+@from batches/r1201d/rows/FTH.qb
+@reviewed 2026-12-16
+@family server/player/mobs
+@group A
+@commands `pbot spawn fth33 5220 -60 5220 minecraft:overworld survival`; `pbot vulnerable fth33 on`; `summon flesh_that_hates:scp_6108 5221 -60 5220`; wait for the death; `pbot remove fth33`
+@pass the death line reads "fth33 was torn apart by a ..." (or the raw key `death.attack.creativeflesh.flesh_mob`). NuMa Revive downs the bot for 30 s first. The server prints the upstream mob name ("SCP-610-8 (Herpad)"); the renamed one is a client check (CQ-FTH-32)
+@fails `mixin/fth/FthDeathMessageMixin.java` (EntityDamageSource `m_6157_`, msgId `mob`); the Herpad never hit: the bot was not a target (NearestAttackableTargetGoal on Player, survival mode)
+@absent flesh_that_hates:scp_6108 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5220 5220
+> pbot spawn fth33 5220 -60 5220 minecraft:overworld survival
+sleep 3
+> pbot vulnerable fth33 on
+> summon flesh_that_hates:scp_6108 5221 -60 5220
+waitlog (fth33 was torn apart by|death\.attack\.creativeflesh\.flesh_mob) 120
+> pbot remove fth33
+> kill @e[type=flesh_that_hates:scp_6108]
+reject (death\.attack\.mob\.player|fth33 was slain by)
+
+## SQ-FTH-64d | no Harvesting, no parts: plain sword, bare hand; flesh mobs get no Harvesting roll
+@family server/entities/mobs
+@feature creative_flesh
+@jars creativeflesh
+@from batches/r1201d/rows/FTH.qb
+@reviewed 2026-12-16
+@group A
+@commands `cdevtest kill` 100 cows with a plain diamond sword at 5490 and 100 bare-handed at 5510; 20 Pinchers (`flesh_that_hates:scp_6103`) with a Harvesting III sword at 5530
+@pass no Biomancy item on any of the three drops lines (no empty-hand roll R14; flesh mobs only drop their own table R35)
+@fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`
+@absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
+> forceload add 5480 5400 5540 5420
+> cdevtest kill 5490 -60 5410 minecraft:cow n=100 held=minecraft:diamond_sword
+sleep 2
+> cdevtest kill 5510 -60 5410 minecraft:cow n=100 held=none
+sleep 2
+> cdevtest kill 5530 -60 5410 flesh_that_hates:scp_6103 n=20 held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}
+sleep 3
+expect verb=kill type=minecraft:cow n=100 killed=100 who=fake main=minecraft:diamond_sword\*1\b
+expect verb=kill type=minecraft:cow n=100 killed=100 who=fake main=empty\b
+expect verb=kill type=flesh_that_hates:scp_6103 n=20 killed=20 who=
+reject verb=kill drops=\S*biomancy:
+
+## SQ-PS15-15 | acid recipe: one heated recipe only (redstone, blaze powder, rotten flesh, 250 mB water); no in-water variant; unheated nothing; water first no longer becomes salt
+@feature melting
+@jars creativedelight
+@reviewed 2026-12-16
+@family server/blocks/gameplay
+@group A
+@commands `/cdevtest recipes powergrid_acid`, `/cdevtest recipes powergrid_acid_in_water`, `/cdevtest makes powergrid:acid_bucket`; heated basin (`zpwg9c basin 1142 -60 1894`, SQ-PWG-80b setup): `zpwg9c bfill 1142 -60 1894 minecraft:water 1000` first, then `zpwg9c put` redstone, blaze powder, rotten flesh, wait, `zpwg9c show`; an unheated basin on stone (`zpwg9c basin 1150 -60 1894`, stone at y -61) with the same fill and items
+@pass Salt.md section 8 and `kubejs/server_scripts/other/power_grid.js`: only the heated recipe `powergrid_acid` exists (redstone + blaze powder + rotten flesh + 250 mB water -> 250 mB acid); `powergrid_acid_in_water` is gone (0 recipes); heated, water first: `minecraft:water 750` and `powergrid:acid 250`, items consumed, no salt (the heated water to salt mixing needs a Rock Salt Block in the basin); unheated: no acid, the three items stay in the basin; no ERROR
+@fails Acid in water still listed: `power_grid.js` not loaded or an old recipe copy (`power grid recipes done` missing); water becomes salt before the items land: Creative Delight `rock_salt_water_salt` lost its Rock Salt Block ingredient (`creativedelight/salt.js`); acid without heat: another unheated mixing took the items (record its id)
+@from batches/r1116/ps15_pwg.qb
+# self-contained since r1118 (judge-10, 2026-11-18): forceload from r1116 ps15_pwg (the Power Grid jar is still needed: chain mod set)
+> forceload add 1135 1855 1200 1915
+sleep 2
+# the three items land in one tick: Create runs the first recipe that matches, so redstone alone in water starts
+# Automatic Brewing (mundane potion) before the rest arrive (r1210u); with all present it takes the recipe with the most
+# ingredients first (hearth-and-harvest #15)
+> zpwg3 recipes powergrid
+waitlog \[zpwg3\] recipes \d+ 30
+> cdevtest recipes powergrid_acid
+> cdevtest recipes powergrid_acid_in_water
+> cdevtest makes powergrid:acid_bucket
+> zpwg9c basin 1150 -60 1894
+waitlog \[zpwg9c\] done 20
+> setblock 1150 -61 1894 minecraft:stone
+sleep 0.5
+> cdevtest state 1150 -61 1894
+> zpwg9c bfill 1150 -60 1894 minecraft:water 1000
+sleep 0.25
+pace 0
+> zpwg9c put 1150 -60 1894 minecraft:redstone 1
+> zpwg9c put 1150 -60 1894 minecraft:blaze_powder 1
+> zpwg9c put 1150 -60 1894 minecraft:rotten_flesh 1
+pace 2
+sleep 10
+> zpwg9c show 1150 -60 1894
+> zpwg9c show 1150 -58 1894
+> say ps15 heated
+> zpwg9c basin 1142 -60 1894
+waitlog \[zpwg9c\] done 20
+> zpwg9c bfill 1142 -60 1894 minecraft:water 1000
+sleep 0.25
+pace 0
+> zpwg9c put 1142 -60 1894 minecraft:redstone 1
+> zpwg9c put 1142 -60 1894 minecraft:blaze_powder 1
+> zpwg9c put 1142 -60 1894 minecraft:rotten_flesh 1
+pace 2
+sleep 10
+> zpwg9c show 1142 -60 1894
+> zpwg9c show 1142 -58 1894
+sleep 1
+kjsexpect power grid recipes done
+expect \[cdevtest\] verb=recipes text=powergrid_acid_in_water n=0\b
+expect \[zpwg9c\] fill minecraft:water 1000/1000 at 1150 -60 1894
+expect \[cdevtest\] verb=state pos=1150,-61,1894 state="?minecraft:stone
+reject \[zpwg\w*\] (error|unknown subcommand)
+reject An unexpected error occurred trying to execute that command
+reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
+look recipes powergrid_acid: exactly the one heated recipe (id contains powergrid_acid, no _in_water); heated basin 1142: tanks water 750 + powergrid:acid 250, no items left, no salt; unheated basin 1150: no acid, redstone, blaze powder and rotten flesh still in the basin; mixer speed non-zero
+
+## SQ-RSP-23 | Spout and Item Drain: every new drink fluid fills and drains; no cup recipe (Miner's Delight cups are not ported)
+@feature farmers_respite
+@jars creativedelight creativedevtools
+@absent creativedelight:createfilling creativedelight:createemptying (recipe id prefixes)
+@reviewed 2026-12-16
+@family server/data/food
+@group A
+@commands `/cdevtest recipes createfilling` and `createemptying` (ids and results)
+@pass RSP-07: no `Error parsing recipe creativedelight:createfilling/` or `createemptying/` in the KubeJS log; no recipe names a water cup or a copper cup (every Miner's Delight cup is out, TODO dishes/meals #53; drinks #24); LOOK every new drink fluid of farmers_respite.md K9 has a filling and an emptying line
+@fails NCH `createBottle` (filling + emptying) called in kettle.js and miners_delight/recipes.js
+@code kubejs/data/creativedelight/kubejs/farmersrespite/kettle.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@from RSP-07
+kjsreject Error parsing recipe creativedelight:create(filling|emptying)/
+> cdevtest recipes creativedelight:createfilling max=500
+> cdevtest recipes creativedelight:createemptying max=500
+reject verb=recipes id=\S* result=[a-z_]+:(water|copper)_cup\*
+look RSP-07: each drink fluid of farmers_respite.md K9 (fluids.js) shows one createfilling and one createemptying line
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## BR-107 | Long falls into deep snow: 10 blocks into 8 blocks stops 3 under the top, 70 blocks stops 4 under, a 2-block pile stops 1 above its base; no damage; no sideways move under the walk layer
+@family server/player/gameplay
+@feature blockrunner
+@jars creativeatmosphere creativecompat creativedevtools
+@from batches/r1212L/BR.qb
+@reviewed 2026-12-16
+@group A
+@commands two 8-block piles (64 layers, top y -52) and a 2-block pile (top y -58); cows (LivingEntity, server-side fall physics) summoned 10 blocks (column a), 70 blocks (column b) above the 8-block piles and 10 blocks above the 2-block pile (column c); y and health 4 s after landing; then a bot placed at column b's floor walks sideways for 8 ticks
+@pass cow a y -55.0 and health within 0.5 of max; cow b y -56.0 (one more block for the full 64 blocks of drop) and health within 0.5 of max; cow c y -59.0 (1 above the base, not 3 under its top) and health within 0.5 of max; the bot's 8-tick moveto under the walk layer moves under 0.1 blocks sideways
+@fails a and b both at -55.0: the drop term of SnowPileMath.floorLayers(pile, drop) / Pile.floor(drop) not applied; c at -61 or on top: the base clamp; health a whole heart or more below max: SnowFallDamageMixin depth scaling (winter freeze ticks cost under 0.1 in 4 s, hence the 0.5 margin); sideways move: SnowPileMotion lock under the 3-block walk layer; no cow found: it walked out of its 5x5 column (widen the read radius)
+# 2026-12-13 rewrite (r1212Lreh judge): a perfBot sends no move packets, so a player's fallDistance never builds
+# from a tp drop (b107b stopped at -55, not -56), and health==20 tripped on winter freeze damage (19.93). The fall
+# code is LivingEntity's (SnowFallDamageMixin targets LivingEntity, SnowPileMotion reads e.fallDistance), so cows
+# fall under server physics instead; the health check allows the freeze ticks.
+pace 0.5
+> forceload add 17000 15000 17047 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> fill 17000 -60 15000 17047 25 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:stone
+> fill 17002 -60 15004 17006 -53 15008 minecraft:snow[layers=8]
+> fill 17012 -60 15004 17016 -53 15008 minecraft:snow[layers=8]
+> fill 17022 -60 15004 17026 -59 15008 minecraft:snow[layers=8]
+> kill @e[type=minecraft:cow,x=17000,y=-61,z=15000,dx=47,dy=90,dz=31]
+> summon minecraft:cow 17004.5 -42 15006.5
+> summon minecraft:cow 17014.5 18 15006.5
+> summon minecraft:cow 17024.5 -48 15006.5
+sleep 9
+> cdevtest entities 17004 -55 15006 3 type=minecraft:cow
+> cdevtest entities 17014 -56 15006 3 type=minecraft:cow
+> cdevtest entities 17024 -59 15006 3 type=minecraft:cow
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'verb=entities type=minecraft:cow uuid=\\S+ x=(17[0-9.]+) y=(-?[0-9.]+) z=\\S+ health=([0-9.]+) max=([0-9.]+)', L)[-3:]; c={('a' if float(x)<17010 else 'b' if float(x)<17020 else 'c'): (float(y), float(h), float(m)) for x,y,h,m in R}; print('BR-107 cows', c); want={'a': -55.0, 'b': -56.0, 'c': -59.0}; ok=len(c)==3 and all(abs(c[k][0]-want[k])<0.06 and c[k][1]>=c[k][2]-0.5 for k in want); sys.exit(0 if ok else 1)"
+> pbot spawn b107b 17014.5 -51 15010.5 minecraft:overworld survival
+sleep 5
+> clear b107b
+> effect clear b107b
+> tp b107b 17014.5 -56 15006.5
+sleep 2
+> pbot moveto b107b 17018.5 15006.5 walk 8
+waitlog verb=pbot\.moveto bot=b107b end=\w+ 10
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); d=float(re.findall(r'verb=pbot\.moveto bot=b107b end=\w+ .*?dist=([0-9.]+)', L)[-1]); print('BR-107 sideways distance in 8 ticks under the walk layer', d); sys.exit(0 if d < 0.1 else 1)"
+> pbot remove b107b
+> kill @e[type=minecraft:cow,x=17000,y=-61,z=15000,dx=47,dy=90,dz=31]
+> fill 17000 -61 15000 17047 25 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SHB-52 | Shipping bin sales, courier walk and timeout, rabbit trap lure and release (server)
+@jars creativedelight creativeatmosphere creativedevtools
+@reviewed 2026-12-16
+@family server/blocks/farming
+@feature farming_for_blockheads
+@group A
+@commands bot sells 63 wheat and 31 carrots; courier spawns under a roof; spawn point behind a maze with `courierWalkTimeoutTicks` 200; a rabbit trap in plains with chickens, bot 10 blocks away; release the trap 8 times
+@pass SHB-04: 63 wheat -> 1 emerald, 32 taken, 31 stay; 31 carrots -> 1 emerald, 26 taken, 5 stay, 27 points; SHB-10: crate on the bin, courier walks in from about the configured distance, takes it, walks out, drinks invisibility and vanishes, no damage; SHB-18: teleports after 60 s with the Enderman sound, after 10 s at 200; SHB-21: the nearest chicken walks in, the trap snaps; SHB-22: the chicken steps out, the trap pops off with 7 of 8 uses, gone after 8
+@sources feature_writeup/farming_for_blockheads.md
+@code development/creativeDelight/src/main
+@from SHB-04 SHB-10 SHB-18 SHB-21 SHB-22
+@absent farmingforblockheads:shipping_bin farmingforblockheads:courier_spawn farmingforblockheads:shipping_crate farmingforblockheads:courier farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
+# steps from r1201d rows/SHB.qb SQ-SHB-02, -05, -06 and -08 (ids, bin NBT, courier tags); bin slots 0-5 inputs, 6-11
+# outputs; [shipping_bin] courierWalkTimeoutTicks in creativedelight-common.toml (CDConfig.java). A courier held by
+# Slowness 255 cannot walk, so it reaches the bin only by the timeout teleport
+# the section's prep runs with spawn-animals=true (r1209ff: without it the summoned chickens are discarded)
+pace 0.5
+> gamerule doMobSpawning false
+> time set noon
+> forceload add 12064 12400 12127 12415
+sleep 3
+> fill 12064 -61 12400 12127 -61 12415 minecraft:stone
+> fill 12064 -60 12400 12127 -54 12415 minecraft:air
+# SHB-04: 63 wheat sells one load (32 taken, 31 stay); 31 carrots one load (26 taken, 5 stay, 27 points left)
+> setblock 12066 -60 12402 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:63b}]}
+> setblock 12070 -60 12402 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:carrot",Count:31b}]}
+sleep 4
+> data get block 12066 -60 12402
+> data get block 12070 -60 12402
+expect 12066, -60, 12402 has the following block data: .*(\{Count: 31b, Slot: 0b, id: "minecraft:wheat"\}|\{Slot: 0b, id: "minecraft:wheat", Count: 31b\})
+expect 12066, -60, 12402 has the following block data: .*minecraft:emerald
+expect 12070, -60, 12402 has the following block data: .*(\{Count: 5b, Slot: 0b, id: "minecraft:carrot"\}|\{Slot: 0b, id: "minecraft:carrot", Count: 5b\})
+expect 12070, -60, 12402 has the following block data: .*Value: 27\b
+# SHB-10: under a roof a crate lands on the bin and a courier comes, takes it and leaves
+> fill 12074 -58 12400 12078 -58 12404 minecraft:stone
+> setblock 12076 -60 12402 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> execute if entity @e[type=farmingforblockheads:shipping_crate,x=12076,y=-59,z=12402,distance=..2] run say SHB52 CRATE
+> execute positioned 12076 -60 12402 if entity @e[type=farmingforblockheads:courier,distance=..20] run say SHB52 COURIER
+sleep 75
+> execute positioned 12076 -60 12402 unless entity @e[type=farmingforblockheads:courier,distance=..40] run say SHB52 COURIER_GONE
+> execute positioned 12076 -59 12402 unless entity @e[type=farmingforblockheads:shipping_crate,distance=..2] run say SHB52 CRATE_TAKEN
+expect \] SHB52 CRATE\s*$
+expect \] SHB52 COURIER\s*$
+expect \] SHB52 COURIER_GONE\s*$
+expect \] SHB52 CRATE_TAKEN\s*$
+# SHB-18: a courier that cannot walk teleports to the bin at the timeout: 200 ticks (10 s); the default 1200 (60 s)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml shipping_bin courierWalkTimeoutTicks 200
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+> setblock 12120 -61 12408 farmingforblockheads:courier_spawn
+> fill 12088 -58 12406 12092 -58 12410 minecraft:stone
+> setblock 12090 -60 12408 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> effect give @e[type=farmingforblockheads:courier] minecraft:slowness 120 255 true
+sleep 5
+> execute positioned 12090 -60 12408 unless entity @e[type=farmingforblockheads:courier,distance=..4] run say SHB52 T200_NOT_YET
+sleep 8
+> execute positioned 12090 -60 12408 if entity @e[type=farmingforblockheads:courier,distance=..4] run say SHB52 T200_TELEPORTED
+> kill @e[type=farmingforblockheads:courier]
+> kill @e[type=farmingforblockheads:shipping_crate]
+> setblock 12090 -60 12408 minecraft:air
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml shipping_bin courierWalkTimeoutTicks 1200
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+> setblock 12090 -60 12408 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> effect give @e[type=farmingforblockheads:courier] minecraft:slowness 120 255 true
+sleep 50
+> execute positioned 12090 -60 12408 unless entity @e[type=farmingforblockheads:courier,distance=..4] run say SHB52 T1200_NOT_YET
+sleep 15
+> execute positioned 12090 -60 12408 if entity @e[type=farmingforblockheads:courier,distance=..4] run say SHB52 T1200_TELEPORTED
+expect \] SHB52 T200_NOT_YET\s*$
+expect \] SHB52 T200_TELEPORTED\s*$
+expect \] SHB52 T1200_NOT_YET\s*$
+expect \] SHB52 T1200_TELEPORTED\s*$
+> kill @e[type=farmingforblockheads:courier]
+> kill @e[type=farmingforblockheads:shipping_crate]
+> setblock 12120 -61 12408 minecraft:stone
+# SHB-21 / SHB-22: a chicken lured in, released 7 of 8 uses; a trap at 7 uses is gone after its 8th release
+> pbot spawn shb52 12100.5 -60 12414.5 minecraft:overworld survival
+sleep 3
+> setblock 12100 -60 12404 farmingforblockheads:rabbit_trap[facing=north]
+> summon minecraft:chicken 12104.5 -60 12404.5 {PersistenceRequired:1b}
+sleep 20
+> data get block 12100 -60 12404
+expect 12100, -60, 12404 has the following block data: .*CaughtEntity: \{.*id: "minecraft:chicken"
+> cdevtest use 12100 -60 12404 as=shb52 face=up
+sleep 1
+> execute if block 12100 -60 12404 minecraft:air run say SHB52 TRAP_POPPED
+> execute if entity @e[type=minecraft:item,x=12100.5,y=-60,z=12404.5,distance=..3,nbt={Item:{id:"farmingforblockheads:rabbit_trap",tag:{TrapDamage:1}}}] run say SHB52 TRAP_7_LEFT
+> kill @e[type=minecraft:item,x=12100.5,y=-60,z=12404.5,distance=..4]
+> kill @e[type=minecraft:chicken,x=12100.5,y=-60,z=12404.5,distance=..8]
+> cdevtest use 12107 -61 12404 as=shb52 held=farmingforblockheads:rabbit_trap{TrapDamage:7} face=up
+> summon minecraft:chicken 12111.5 -60 12404.5 {PersistenceRequired:1b}
+sleep 20
+> cdevtest use 12107 -60 12404 as=shb52 face=up
+sleep 1
+> execute positioned 12107.5 -60 12404.5 unless entity @e[type=minecraft:item,distance=..3,nbt={Item:{id:"farmingforblockheads:rabbit_trap"}}] run say SHB52 TRAP_8TH_GONE
+expect \] SHB52 TRAP_POPPED\s*$
+expect \] SHB52 TRAP_7_LEFT\s*$
+expect \] SHB52 TRAP_8TH_GONE\s*$
+> pbot remove shb52
+> kill @e[type=minecraft:chicken,x=12064,y=-64,z=12400,dx=64,dy=10,dz=16]
+> fill 12064 -60 12400 12127 -54 12415 minecraft:air
+look SHB-10: courier walk-in and invisibility drink by eye (the console shows arrival and departure only); SHB-18: the Enderman sound at the teleport by hand; SHB-21: the chicken walks in (CaughtEntity), r1126q SQ-SHB-08 failed this (TODO mod-integration #44): a FAIL here is that known bug
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 2
+@@title Steps 1 and 2 (A8 to A10, A12, A15, B2, B4), plan_bug_session_1216.md
+@@family server/data/gameplay
+@@feature gear_tuning
+@@date 2026-12-16
+@@reviewed 2026-12-16
+@@jars creativeequipment creativebrewing creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code kubejs/data development/creativeEquipment/src/main development/creativeBrewing/src/main development/creativeAtmosphere/src/main
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true spawn-monsters=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml creativeatmosphere-common.toml shrapnel speed 0.2
+
+## SQ-BS-01 | Corn Delight's two loot modifiers load: corn in village house and shipwreck supply chests
+@family server/data/food
+@feature creative_delight
+@jars creativedevtools
+@code kubejs/data/corn_delight/loot_modifiers
+@group A
+@commands the boot log; 200 rolls of the five village house tables and of the shipwreck supply table
+@pass no `corn_delight` modifier is skipped at boot; every one of the six tables gives corn and corn seeds (Corn Delight's own tables: 2 to 5 stacks a house chest, 1 to 4 a supply chest)
+@fails a skip line: the serializer name in the override (`mysterious_mountain_lib:add_loot_table`); no corn without a skip: the GLM merge of Creative Loot
+bootreject (Could not decode GlobalLootModifier with json id corn_delight:|\[GlmMerge\] skipped: .*corn_delight:)
+> cdevtest lootroll minecraft:chests/village/village_plains_house 200
+> cdevtest lootroll minecraft:chests/village/village_desert_house 200
+> cdevtest lootroll minecraft:chests/village/village_savanna_house 200
+> cdevtest lootroll minecraft:chests/village/village_snowy_house 200
+> cdevtest lootroll minecraft:chests/village/village_taiga_house 200
+> cdevtest lootroll minecraft:chests/shipwreck_supply 200
+count verb=lootroll table=minecraft:chests/\S+ rolls=200 .*items=.*corn_delight:corn:\d+ == 6
+count verb=lootroll table=minecraft:chests/\S+ rolls=200 .*items=.*corn_delight:corn_seeds:\d+ == 6
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-BS-02 | Immersive Weathering growths without `sky_access`: no boot line; fire on grass leaves dirt
+@family server/blocks/gameplay
+@feature jei_world_tabs
+@jars creativedevtools
+@code kubejs/data/immersive_weathering/block_growths
+@group A
+@commands the boot log; a 16 x 16 grass floor with fire on it, block ticks at fire-tick speed for 60 s; dirt counted
+@pass no `sky_access` line in the boot log; dirt blocks appear under the fire (growth `fire_burns_grass_block`, 5 % a block tick). The thin ice growth needs packed ice in an icy biome: it is only read from the log
+@fails a boot line: the override in `kubejs/data/immersive_weathering/block_growths/`; no dirt: the growth does not run on `block_tick` for fire
+bootreject sky_access
+> forceload add 40000 40000 40015 40015
+sleep 2
+> fill 40000 -61 40000 40015 -61 40015 minecraft:grass_block
+> fill 40000 -62 40000 40015 -62 40015 minecraft:stone
+repeat 6
+> fill 40000 -60 40000 40015 -60 40015 minecraft:fire
+sleep 8
+end
+> fill 40000 -60 40000 40015 -60 40015 minecraft:air
+> cdevtest count 40000 -61 40000 40015 -61 40015 minecraft:dirt
+expect verb=count block=minecraft:dirt n=[1-9]
+> forceload remove 40000 40000 40015 40015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-BS-03 | Bumpy Filter beside its sister filter in the 16 Exposure Expanded chest tables, same weight
+@family server/data/gameplay
+@feature exposure
+@jars exposure_expanded creativedevtools
+@code development/exposureBackport/src/expanded/resources/data/exposure_expanded/loot_tables/chests
+@group A
+@commands 400 rolls of each of the 16 tables that hold an Expanded filter; 400 rolls of a vanilla simple dungeon chest
+@pass every table gives the Bumpy Filter in 11 to 25 % of the rolls and no sister filter differs from it by more than half (exposure.md: 20 % each, about 18 % after the shared pool); the simple dungeon chest gives it too
+@fails a table without it: its json; the dungeon chest without it: the `exposure:add_table` modifier
+@odds 0.18 400
+> cdevtest lootroll exposure_expanded:chests/abandoned_mineshaft 400
+> cdevtest lootroll exposure_expanded:chests/ancient_city 400
+> cdevtest lootroll exposure_expanded:chests/bastion_other 400
+> cdevtest lootroll exposure_expanded:chests/buried_treasure 400
+> cdevtest lootroll exposure_expanded:chests/desert_pyramid 400
+> cdevtest lootroll exposure_expanded:chests/end_city_treasure 400
+> cdevtest lootroll exposure_expanded:chests/igloo_chest 400
+> cdevtest lootroll exposure_expanded:chests/jungle_temple 400
+> cdevtest lootroll exposure_expanded:chests/nether_bridge 400
+> cdevtest lootroll exposure_expanded:chests/pillager_outpost 400
+> cdevtest lootroll exposure_expanded:chests/ruined_portal 400
+> cdevtest lootroll exposure_expanded:chests/shipwreck_supply 400
+> cdevtest lootroll exposure_expanded:chests/simple_dungeon 400
+> cdevtest lootroll exposure_expanded:chests/underwater_ruin_small 400
+> cdevtest lootroll exposure_expanded:chests/village_temple 400
+> cdevtest lootroll exposure_expanded:chests/woodland_mansion 400
+> cdevtest lootroll minecraft:chests/simple_dungeon 400
+count verb=lootroll table=exposure_expanded:chests/\S+ rolls=400 .*exposure_expanded:bumpy_filter:\d+ == 16
+expect verb=lootroll table=minecraft:chests/simple_dungeon rolls=400 .*exposure_expanded:bumpy_filter:[1-9]
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=dict(re.findall(r'verb=lootroll table=exposure_expanded:chests/(\w+) rolls=400 empty=\d+ items=(\S+)',L)); D={t:dict((k,int(v)) for k,v in re.findall(r'exposure_expanded:(\w+_filter):(\d+)',i)) for t,i in R.items()}; bad=[t for t,d in D.items() if not (44<=d.get('bumpy_filter',0)<=100 and all(abs(v-d['bumpy_filter'])<=0.5*max(v,d['bumpy_filter']) for v in d.values()))]; [print(t,d) for t,d in sorted(D.items())]; print('tables',len(D),'bad',bad); sys.exit(0 if len(D)==16 and not bad else 1)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## PO-32 | Lingerification takes 1000 mB splash potion and 250 mB dragon's breath and gives 1000 mB lingering potion
+@family server/data/gameplay
+@feature potions
+@jars creativebrewing creativedevtools
+@code development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/fluidbrewing/Lingerification.java tools/scratch_query/cc_seqasm_probe.js
+@sources feature_writeup/potions.md
+@group A
+@commands `/zsa refine` for Resistance and Swiftness (IE Refinery lookup, amounts printed)
+@pass both recipes print `in=1000+250 out=1000`, the rate of the Create mixer
+@fails 1500: `Lingerification.POTION_AMOUNT`
+bootexpect Lingerification: generated [1-9]\d* refinery recipes
+> zsa refine creativecommon:resistance
+waitlog \[zsa\] done 20
+> zsa refine minecraft:swiftness
+waitlog \[zsa\] refine minecraft:swiftness 20
+expect \[zsa\] refine creativecommon:resistance splash .*in=(1000\+250|250\+1000) out=1000
+expect \[zsa\] refine minecraft:swiftness splash .*in=(1000\+250|250\+1000) out=1000
+reject \[zsa\] (error|refine: no dragon breath)
+
+## SQ-BS-04 | Failed recipes at boot: none of the recipes whose item is gone, count against the 92 of 2026-12-16
+@family server/data/gameplay
+@feature log_warnings
+@jars creativecommon
+@code kubejs/server_scripts/other/dead_recipe_files.js
+@group A
+@commands the boot log: KubeJS's failed recipe count, `Error parsing recipe` and `Failed to parse recipe` lines
+@pass `[dead recipe files]` logged its count; fewer than 10 failed recipes (92 before); no `Failed to parse recipe` line for Biomes O' Plenty tracks, Dramatic Doors or the five golden foods
+@fails a named recipe left: its id in `dead_recipe_files.js`; the same count as before: the highPriorityData event did not write the files
+bootexpect \[dead recipe files\] \d+ recipe file\(s\) switched off
+bootexpect with \d failed recipes
+bootreject (Failed to parse|Error parsing) recipe .*(track_biomesoplenty_|dramaticdoors:|minecraft:golden_(beetroot_soup|honey_bottle|milk_bucket|mushroom_stew|rabbit_stew))
+shell grep -oE "with [0-9]+ failed recipes" logs/latest.log; grep -oE "(Error parsing|Failed to parse) recipe [a-z0-9_./:-]+" logs/latest.log | sort -u | head -60
+look the recipes still named in the shell output (each is a recipe of another jar): a new item id to switch off, or a real fault
+
+## SQ-BS-05 | Copper and Rose Gold tools: level 1, 180 uses, speed 5 and 12; iron ore drops, gold ore does not
+@family server/player/gear
+@feature gear_tuning
+@jars creativeequipment creativecommon creativedevtools
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQTiers.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/RoseGoldGear.java kubejs/data/creativeequipment/kubejs/other/harvest.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js
+@sources feature_writeup/gear_tuning.md
+@absent creativeequipment:needs_copper_tool creativeequipment:rose_gold_sword creativeequipment:rose_gold_pickaxe creativeequipment:rose_gold_axe creativeequipment:rose_gold_shovel creativeequipment:rose_gold_hoe (the tag is removed; the tools came after the last /dumpall)
+@group A
+@commands `/zpth tool` on the ten tools and the two knives; `cdevtest break` of iron, gold and copper ore with stone, copper, Rose Gold and iron pickaxes; the tag list of iron ore
+@pass the ten tools read level 1, 180 uses, speed 5.0 (Rose Gold 12), damage bonus 1.5 (the Rose Gold hoe 2.0: it hits for 1), enchantability 9 (Rose Gold 22); the knives 180 uses, enchantability 9 and 22; iron ore drops raw iron with stone, copper and Rose Gold; gold ore drops nothing with those and raw gold with iron; `needs_copper_tool` is on no block
+@fails level 2 or speed 7: `CopperToolTierMixin` did not apply; iron ore without a drop with stone: `harvest.js`
+> zpth tool everythingcopper:copper_sword
+> zpth tool everythingcopper:copper_pickaxe minecraft:iron_ore minecraft:gold_ore minecraft:stone
+> zpth tool everythingcopper:copper_axe
+> zpth tool everythingcopper:copper_shovel
+> zpth tool everythingcopper:copper_hoe
+> zpth tool creativeequipment:rose_gold_sword
+> zpth tool creativeequipment:rose_gold_pickaxe minecraft:iron_ore minecraft:gold_ore minecraft:stone
+> zpth tool creativeequipment:rose_gold_axe
+> zpth tool creativeequipment:rose_gold_shovel
+> zpth tool creativeequipment:rose_gold_hoe
+> zpth tool delightful:copper_knife
+> zpth tool delightful:rose_gold_knife
+sleep 1
+expect \[zpth\] tool everythingcopper:copper_sword uses=180 ench=9 level=1 speed=5\.000 bonus=1\.500
+expect \[zpth\] tool everythingcopper:copper_pickaxe uses=180 ench=9 level=1 speed=5\.000 bonus=1\.500
+expect \[zpth\] tool everythingcopper:copper_axe uses=180 ench=9 level=1 speed=5\.000 bonus=1\.500
+expect \[zpth\] tool everythingcopper:copper_shovel uses=180 ench=9 level=1 speed=5\.000 bonus=1\.500
+expect \[zpth\] tool everythingcopper:copper_hoe uses=180 ench=9 level=1 speed=5\.000 bonus=1\.500
+expect \[zpth\] tool creativeequipment:rose_gold_sword uses=180 ench=22 level=1 speed=12\.000 bonus=1\.500
+expect \[zpth\] tool creativeequipment:rose_gold_pickaxe uses=180 ench=22 level=1 speed=12\.000 bonus=1\.500
+expect \[zpth\] tool creativeequipment:rose_gold_axe uses=180 ench=22 level=1 speed=12\.000 bonus=1\.500
+expect \[zpth\] tool creativeequipment:rose_gold_shovel uses=180 ench=22 level=1 speed=12\.000 bonus=1\.500
+expect \[zpth\] tool creativeequipment:rose_gold_hoe uses=180 ench=22 level=1 speed=12\.000 bonus=2\.000
+expect \[zpth\] tool delightful:copper_knife uses=180 ench=9
+expect \[zpth\] tool delightful:rose_gold_knife uses=180 ench=22
+expect \[zpth\] tool everythingcopper:copper_pickaxe on minecraft:iron_ore dig=5\.000 correct=true
+expect \[zpth\] tool everythingcopper:copper_pickaxe on minecraft:gold_ore dig=5\.000 correct=false
+expect \[zpth\] tool creativeequipment:rose_gold_pickaxe on minecraft:iron_ore dig=12\.000 correct=true
+expect \[zpth\] tool creativeequipment:rose_gold_pickaxe on minecraft:gold_ore dig=12\.000 correct=false
+> forceload add 40100 40100 40115 40115
+sleep 2
+> say bs05 iron ore
+> setblock 40104 -60 40104 minecraft:iron_ore
+> cdevtest break 40104 -60 40104 held=minecraft:stone_pickaxe
+> setblock 40104 -60 40104 minecraft:iron_ore
+> cdevtest break 40104 -60 40104 held=everythingcopper:copper_pickaxe
+> setblock 40104 -60 40104 minecraft:iron_ore
+> cdevtest break 40104 -60 40104 held=creativeequipment:rose_gold_pickaxe
+count verb=break drops=\S*minecraft:raw_iron == 3
+> say bs05 gold ore
+> setblock 40104 -60 40104 minecraft:gold_ore
+> cdevtest break 40104 -60 40104 held=everythingcopper:copper_pickaxe
+> setblock 40104 -60 40104 minecraft:gold_ore
+> cdevtest break 40104 -60 40104 held=creativeequipment:rose_gold_pickaxe
+> setblock 40104 -60 40104 minecraft:gold_ore
+> cdevtest break 40104 -60 40104 held=minecraft:iron_pickaxe
+count verb=break drops=\S*minecraft:raw_gold == 1
+count verb=break drops=- == 2
+> cdevtest tagsof minecraft:iron_ore
+expect verb=tagsof id=minecraft:iron_ore block_tags=.*minecraft:needs_stone_tool
+bootreject Couldn't load tag .*needs_copper_tool
+reject needs_copper_tool
+> forceload remove 40100 40100 40115 40115
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-98 | Cobwebs: 5 neighbors on the floor, 6 neighbors hanging and all 26 around give one sideways speed
+@family server/player/gameplay
+@feature blockrunner
+@jars creativeatmosphere creativedevtools
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface
+@sources feature_writeup/blockrunner.md
+@group A
+@commands three web lanes 14 long: 3 wide and 2 high (walk on the floor, 5 neighbors), a plus-shaped tube (each center cell has exactly 6 web neighbors, bot hanging), 7 wide and 6 high (all 26 around); a bot walks 9 blocks in each and on open ground; x per tick read
+@pass the middle speeds of the three web lanes lie within 10 % of each other, about 0.076 blocks a tick (0.35 x the open lane)
+@fails the hanging lanes near 0.22: `PassThrough.surroundedInput` (`LivingClimbMixin`, `getFrictionInfluencedSpeed`)
+@from feature_writeup/briefs/plan131_snow_blockrunner.md E35
+> forceload add 40200 40200 40247 40231
+sleep 2
+> gamerule doMobSpawning false
+> fill 40200 -61 40200 40247 -61 40231 minecraft:stone
+> fill 40200 -60 40200 40247 -52 40231 minecraft:air
+> fill 40204 -60 40203 40218 -59 40205 minecraft:cobweb
+> fill 40204 -58 40210 40218 -56 40212 minecraft:cobweb
+> fill 40204 -60 40218 40218 -55 40224 minecraft:cobweb
+> pbot spawn br98 40206.5 -60 40204.5 minecraft:overworld survival
+sleep 4
+> clear br98
+> tag br98 add br98a
+> tag br98 add br98b
+> tag br98 add br98c
+> tag br98 add br98d
+# lane a: floor, 5 neighbors
+> tp br98 40206.5 -60 40204.5 -90 0
+sleep 2
+> zpth watch br98a 200 1
+> pbot moveto br98 40215.5 40204.5 walk 190
+waitlog watch done br98a 30
+# lane b: hanging in a 3 x 3 tube, center y -57: 6 neighbors
+> tp br98 40206.5 -57 40211.5 -90 0
+sleep 1
+> zpth watch br98b 200 1
+> pbot moveto br98 40215.5 40211.5 walk 190
+waitlog watch done br98b 30
+# lane c: hanging in a thick block: webs on all sides of every cell the bot touches
+> tp br98 40206.5 -58 40221.5 -90 0
+sleep 1
+> zpth watch br98c 200 1
+> pbot moveto br98 40215.5 40221.5 walk 190
+waitlog watch done br98c 30
+# lane d: open ground
+> tp br98 40206.5 -60 40229.5 -90 0
+sleep 1
+> zpth watch br98d 60 1
+> pbot moveto br98 40215.5 40229.5 walk 190
+waitlog watch done br98d 30
+shell python3 -I -c "import re,sys,statistics as st; L=open('logs/latest.log',errors='replace').read(); v={}; [v.setdefault(t,[]).append(float(x)) for t,x in re.findall(r'\[zpth\] w br98([abcd]) t=\d+ .*? pos=([0-9.]+) ',L)]; m={}; exec('for t,x in v.items():\n d=[b-a for a,b in zip(x,x[1:]) if b>a+0.005 and 40207.5<a<40214.5]\n m[t]=st.median(d) if d else 0'); print('BR-98 blocks a tick',{k:round(x,4) for k,x in m.items()}); w=[m.get(k,0) for k in 'abc']; sys.exit(0 if min(w)>0.05 and max(w)/min(w)<=1.10 and max(w)<0.1 else 1)"
+look BR-98: the shell line has one speed per lane (a floor with 5 neighbors, b tube, c thick block, d open ground)
+> pbot remove br98
+> fill 40200 -60 40200 40247 -52 40231 minecraft:air
+> gamerule doMobSpawning true
+> forceload remove 40200 40200 40247 40231
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
+
+@@section 3
+@@title Readings for step 4 (group C), plan_bug_session_1216.md: they log values, the judge reads them
+@@family server/blocks/gameplay
+@@feature fixes_compat
+@@date 2026-12-16
+@@reviewed 2026-12-16
+@@jars creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code tools/scratch_query/zpth_probe.js
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true spawn-monsters=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml creativeatmosphere-common.toml shrapnel speed 0.2
+
+## SQ-BS-21 | Reading C1: fuse and firing of cannon, mortar and giant cannon each second, placed by hand, then after a chunk reload
+@family server/blocks/gameplay
+@group A
+@commands each weapon placed with its item, ball and gunpowder put in, lit with flint and steel: `/zpth siege` once a second for 6 s (`tick` = the level holds its block tick); the same with three weapons whose chunks unloaded and loaded again before the lighting
+@pass a reading: the judge compares `fuse` (0 to 60 in 3 s when it works), `firing` and `tick` between the two sets; the structure-generated weapon is SQ-BS-21b
+@fails `fuse` standing at 0 with `tick=false`: the block tick the weapon schedules in `onPlace` is lost; with `tick=true`: the tick procedure
+> forceload add 40300 40300 40347 40331
+sleep 2
+> fill 40300 -61 40300 40347 -61 40331 minecraft:stone
+> fill 40300 -60 40300 40347 -50 40331 minecraft:air
+> say bs21 placed by hand
+> cdevtest use 40306 -61 40306 held=blocky_siege:cannon face=up stand=40306,-60,40310
+> cdevtest use 40318 -61 40306 held=blocky_siege:mortar face=up stand=40318,-60,40310
+> cdevtest use 40330 -61 40306 held=blocky_siege:giant_cannon face=up stand=40330,-60,40310
+sleep 1
+> item replace block 40306 -60 40306 container.0 with blocky_siege:cannon_ball_0 1
+> item replace block 40306 -60 40306 container.1 with minecraft:gunpowder 4
+> item replace block 40318 -60 40306 container.0 with blocky_siege:cannon_ball_0 1
+> item replace block 40318 -60 40306 container.1 with minecraft:gunpowder 4
+> item replace block 40330 -60 40306 container.0 with blocky_siege:giant_cannon_ball 1
+> item replace block 40330 -60 40306 container.1 with minecraft:gunpowder 16
+pace 0.2
+> cdevtest use 40306 -60 40306 held=minecraft:flint_and_steel face=up stand=40306,-60,40310
+> cdevtest use 40318 -60 40306 held=minecraft:flint_and_steel face=up stand=40318,-60,40310
+> cdevtest use 40330 -60 40306 held=minecraft:flint_and_steel face=up stand=40330,-60,40310
+repeat 6
+> zpth siege 40314 40306 2
+sleep 0.6
+end
+pace 2
+> say bs21 reload
+> cdevtest use 40306 -61 40322 held=blocky_siege:cannon face=up stand=40306,-60,40326
+> cdevtest use 40318 -61 40322 held=blocky_siege:mortar face=up stand=40318,-60,40326
+> cdevtest use 40330 -61 40322 held=blocky_siege:giant_cannon face=up stand=40330,-60,40326
+sleep 1
+> item replace block 40306 -60 40322 container.0 with blocky_siege:cannon_ball_0 1
+> item replace block 40306 -60 40322 container.1 with minecraft:gunpowder 4
+> item replace block 40318 -60 40322 container.0 with blocky_siege:cannon_ball_0 1
+> item replace block 40318 -60 40322 container.1 with minecraft:gunpowder 4
+> item replace block 40330 -60 40322 container.0 with blocky_siege:giant_cannon_ball 1
+> item replace block 40330 -60 40322 container.1 with minecraft:gunpowder 16
+> zpth siege 40314 40322 2
+> forceload remove 40300 40300 40347 40331
+sleep 40
+> execute if loaded 40306 -60 40322 run say bs21 still loaded
+> forceload add 40300 40300 40347 40331
+sleep 4
+> zpth siege 40314 40322 2
+pace 0.2
+> cdevtest use 40306 -60 40322 held=minecraft:flint_and_steel face=up stand=40306,-60,40326
+> cdevtest use 40318 -60 40322 held=minecraft:flint_and_steel face=up stand=40318,-60,40326
+> cdevtest use 40330 -60 40322 held=minecraft:flint_and_steel face=up stand=40330,-60,40326
+repeat 6
+> zpth siege 40314 40322 2
+sleep 0.6
+end
+pace 2
+> cdevtest entities 40318 -55 40316 40
+expect \[zpth\] siege blocky_siege:cannon at
+expect \[zpth\] siege blocky_siege:mortar at
+expect \[zpth\] siege blocky_siege:giant_cannon at
+look C1: per weapon and set, the six `siege` lines a second apart: firing, fuse and tick; `bs21 still loaded` means the reload half read nothing
+> fill 40300 -60 40300 40347 -50 40331 minecraft:air
+> forceload remove 40300 40300 40347 40331
+
+## SQ-BS-22 | Reading C2: which recipe answers popcorn + salt in the crafting table, and is popcorn saltable
+@family server/data/food
+@feature food
+@jars creativedelight creativedevtools
+@code kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/creativedelight/flavor.js
+@group A
+@commands `/zc3 craft` popcorn + salt in both orders, with garlic as the control and bread + salt as the saltable control; the tags of popcorn
+@pass a reading: the recipe id and the result NBT of each grid; the judge names the recipe that wins, or the missing `salt:can_be_salted`
+@fails `no recipe`: popcorn is in no salt recipe
+> forceload add 40400 40400 40415 40415
+sleep 2
+> pbot spawn bs22 40400.5 -60 40400.5 minecraft:overworld survival
+sleep 4
+> zc3 craft bs22 corn_delight:popcorn|salt:salt|-|-|-|-|-|-|-
+> zc3 craft bs22 salt:salt|corn_delight:popcorn|-|-|-|-|-|-|-
+> zc3 craft bs22 corn_delight:popcorn|creativedelight:garlic_powder|-|-|-|-|-|-|-
+> zc3 craft bs22 minecraft:bread|salt:salt|-|-|-|-|-|-|-
+> cdevtest tagsof corn_delight:popcorn
+> cdevtest uses corn_delight:popcorn
+count \[zc3\] craft >= 4
+look C2: recipe id and NBT of the two popcorn + salt lines against the garlic and bread lines; whether popcorn's item tags hold salt:can_be_salted
+> pbot remove bs22
+> forceload remove 40400 40400 40415 40415
+
+## SQ-BS-23 | Reading C3: damage of a pig falling 10 blocks on stone, 1, 4 and 8 snow layers (BR-100)
+@family server/entities/gameplay
+@feature blockrunner snow_real_magic
+@jars creativeatmosphere creativedevtools
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface
+@group A
+@commands four pigs with 40 health dropped so each falls 10 blocks to the top of its pile; position, fall distance and health every tick for 3 s
+@pass a reading: health after the landing per pile; ruled absorption grows with the depth sunk (none at 0, all at 1 block), so 4 layers should leave more health than stone
+@fails the same damage on 4 layers as on stone: the share absorbed by a shallow pile is lost for mobs
+> forceload add 40500 40500 40547 40531
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> fill 40500 -61 40500 40547 -61 40531 minecraft:stone
+> fill 40500 -60 40500 40547 -40 40531 minecraft:air
+> fill 40514 -60 40504 40516 -60 40506 minecraft:snow[layers=1]
+> fill 40524 -60 40504 40526 -60 40506 minecraft:snow[layers=4]
+> fill 40534 -60 40504 40536 -60 40506 minecraft:snow[layers=8]
+pace 0
+> summon minecraft:pig 40505.5 -50 40505.5 {Tags:["bs23s","bs23"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40515.5 -49.875 40505.5 {Tags:["bs23a","bs23"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40525.5 -49.5 40505.5 {Tags:["bs23b","bs23"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40535.5 -49 40505.5 {Tags:["bs23c","bs23"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> zpth watch bs23 80 1
+pace 2
+waitlog watch done bs23 20
+> cdevtest entities 40520 -59 40505 20 type=minecraft:pig
+count verb=entities type=minecraft:pig == 4
+look C3: health of the pigs at x 40505 (stone), 40515 (1 layer), 40525 (4), 40535 (8) and the tick each lost it; `fall=` at the landing tick
+> kill @e[tag=bs23]
+> fill 40500 -60 40500 40547 -40 40531 minecraft:air
+> season set MID_SPRING
+> gamerule doMobSpawning true
+> forceload remove 40500 40500 40547 40531
+
+## SQ-BS-24 | Reading C4: position and ground state per tick of an adult cow on 5 snow layers, on a block border, centered, and in open snow
+@family server/entities/gameplay
+@feature blockrunner snow_real_magic
+@jars creativeatmosphere creativedevtools
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface
+@group A
+@commands SQ-PS15B-23's summon (no speed, no jump) for a cow on the border of two columns in a walled 2 x 3 cell, one in the middle of a block in a 3 x 3 cell, one in an open snow field, and a calf as the control; every tick for 15 s
+@pass a reading: the stand height is y -59.75; the judge reads which cow bobs, its period, and whether `ground` or `climb` flips with it
+@fails the border cow bobs and the centered one does not: the box touches a neighbor column of another stand height or the cell wall (`SnowPileMotion` mob climb)
+> forceload add 40600 40600 40647 40631
+sleep 2
+> season set MID_WINTER
+> gamerule doMobSpawning false
+> fill 40600 -61 40600 40647 -61 40631 minecraft:stone
+> fill 40600 -60 40600 40647 -50 40631 minecraft:air
+> fill 40603 -60 40603 40606 -55 40607 minecraft:stone
+> fill 40604 -60 40604 40605 -55 40606 minecraft:air
+> fill 40611 -60 40603 40615 -55 40607 minecraft:stone
+> fill 40612 -60 40604 40614 -55 40606 minecraft:air
+> fill 40620 -60 40620 40630 -60 40630 minecraft:snow[layers=5]
+> fill 40635 -60 40620 40645 -60 40630 minecraft:snow[layers=5]
+> fill 40604 -60 40604 40605 -60 40606 minecraft:snow[layers=5]
+> fill 40612 -60 40604 40614 -60 40606 minecraft:snow[layers=5]
+pace 0
+> summon minecraft:cow 40605.0 -58 40605.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],PersistenceRequired:1b,Tags:["bs24w","bs24"]}
+> summon minecraft:cow 40613.5 -58 40605.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],PersistenceRequired:1b,Tags:["bs24m","bs24"]}
+> summon minecraft:cow 40625.5 -58 40625.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],PersistenceRequired:1b,Tags:["bs24o","bs24"]}
+> summon minecraft:cow 40640.5 -58 40625.5 {Age:-24000,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],PersistenceRequired:1b,Tags:["bs24k","bs24"]}
+> zpth watch bs24 300 1
+pace 2
+waitlog watch done bs24 40
+shell python3 -I -c "import re; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'w bs24 t=(\d+) minecraft:cow .*?climb=(\w+) pos=([0-9.]+) (-?[0-9.]+) \S+ .*?ground=(\w+)',L); N={'40604':'border','40605':'border','40613':'centered','40625':'open','40640':'calf'}; G={}; [G.setdefault(N.get(x.split('.')[0],x),[]).append((int(t),float(y),g,c)) for t,c,x,y,g in R]; [print(k,'n',len(v),'last 200 ticks y min',min(a[1] for a in v[-200:]),'max',max(a[1] for a in v[-200:]),'ground flips',sum(a[2]!=b[2] for a,b in zip(v,v[1:])),'climb ticks',sum(a[3]=='true' for a in v)) for k,v in G.items()]"
+count \[zpth\] w bs24 t=\d+ minecraft:cow >= 400
+look C4: the shell lines (y range over the last 200 ticks per cow); for a bobbing cow the tick lines around one bob
+> kill @e[tag=bs24]
+> fill 40600 -60 40600 40647 -50 40631 minecraft:air
+> season set MID_SPRING
+> gamerule doMobSpawning true
+> forceload remove 40600 40600 40647 40631
+
+## SQ-BS-26 | Reading C6: why 4 of 24 shrapnel pieces go early: a removal line per piece (SQ-TN-13)
+@family server/blocks/tech
+@feature tnt_shrapnel
+@jars creativeatmosphere creativedevtools
+@code development/creativeAtmosphere/src/main
+@group A
+@commands SQ-TN-13's burst (TNT on obsidian at y -40, speed 0.2 from the section's prep); every piece tagged when it appears, its removal logged with position, reason, block and nearest entity
+@pass a reading: 24 `new` lines; per `gone` line the distance from the TNT and what is there. A piece that stops at 12 blocks is right; one gone earlier names its obstacle
+@fails fewer than 24 `new` lines: the spawner's limit (`maxNearby`), not a hit
+> forceload add 53000 53000 53031 53031
+sleep 2
+> gamerule doMobSpawning false
+> setblock 53016 -41 53016 minecraft:obsidian
+> setblock 53016 -40 53016 minecraft:tnt
+> cdevtest entities 53016 -40 53016 16
+> zpth watchnew creativeatmosphere:shrapnel bs26 260 1000 53016 -40 53016 24
+> cdevtest use 53016 -40 53016 held=minecraft:flint_and_steel face=up
+waitlog watch done bs26 40
+shell python3 -I -c "import re,math; L=open('logs/latest.log',errors='replace').read(); n=len(re.findall(r'w bs26 t=\d+ new ',L)); print('new',n); [print('t',t,'dist',round(math.hypot(float(x)-53016.5,float(z)-53016.5),2),'angle',round(math.degrees(math.atan2(float(z)-53016.5,float(x)-53016.5))%360),'y',y,r) for t,x,y,z,r in re.findall(r'w bs26 t=(\d+) gone \S+ at (\S+) (\S+) (\S+) (.*)',L)]"
+count \[zpth\] w bs26 t=\d+ new >= 1
+look C6: the shell list: pieces gone before 12 blocks, their angles, `reason=`, `block=` and `near=`
+> kill @e[type=creativeatmosphere:shrapnel]
+> fill 53016 -41 53016 53016 -40 53016 minecraft:air
+> forceload remove 53000 53000 53031 53031
+
+## SQ-BS-31 | Reading C11: one copper door placed by hand: both halves, visible, shape
+@family server/blocks/tech
+@feature creative_oxidation
+@jars creativeengineering creativedevtools
+@code development/creativeEngineering/members/creativeoxidation/src
+@group A
+@commands a copper door and an iron door (control) placed with the item; states of both halves; the door opened and closed by use; a second door placed by a bot
+@pass lower and upper half stand, `visible=true` where the block has it, the same shape top as the iron door; the client half is CQ-BS-31
+@fails a lone half or `visible=false` on the placed door: a product fault, not only the test world
+> forceload add 40700 40700 40715 40715
+sleep 2
+> fill 40700 -61 40700 40715 -61 40715 minecraft:stone
+> fill 40700 -60 40700 40715 -56 40715 minecraft:air
+> cdevtest use 40704 -61 40704 held=create:copper_door face=up stand=40704,-60,40707
+> cdevtest use 40708 -61 40704 held=minecraft:iron_door face=up stand=40708,-60,40707
+sleep 1
+> cdevtest state 40704 -60 40704
+> cdevtest state 40704 -59 40704
+> cdevtest state 40708 -60 40704
+> cdevtest state 40708 -59 40704
+expect verb=state pos=40704,-60,40704 state="?create:copper_door\[.*half=lower
+expect verb=state pos=40704,-59,40704 state="?create:copper_door\[.*half=upper
+> cdevtest use 40704 -60 40704 held=none face=south stand=40704,-60,40707
+sleep 1
+> cdevtest state 40704 -60 40704
+> cdevtest state 40704 -59 40704
+> cdevtest use 40704 -60 40704 held=none face=south stand=40704,-60,40707
+sleep 1
+> cdevtest state 40704 -60 40704
+look C11: `visible` and the shape fields of the copper door's halves beside the iron door's, closed, open and closed again
+> fill 40700 -60 40700 40715 -56 40715 minecraft:air
+> forceload remove 40700 40700 40715 40715
+
+## SQ-BS-33 | Reading C13 (MT-38): position, motion, pose and passengers of a sleeping Minecraft Comes Alive villager each tick
+@family server/entities/mobs
+@feature mob_block_tweaks
+@jars creativedevtools
+@code development/creativeCompat/src/main
+@group A
+@commands night; an adult villager and a vanilla-size baby put to sleep in beds (`cdevtest sleep`); 200 ticks of position and motion; then pose, vehicle, sleeping position and brain activity read three times
+@pass a reading: position and motion constant and pose `sleeping` every time = the glitch is client side (CQ-BS-33 shots); a changing value names the cause
+@fails pose or position flapping: an activity or a nudge while asleep (briefs/mobs_tweaks.md (d))
+> forceload add 40800 40800 40815 40815
+sleep 2
+> gamerule doMobSpawning false
+> time set 14000
+> gamerule doDaylightCycle false
+> fill 40800 -61 40800 40815 -61 40815 minecraft:stone
+> fill 40800 -60 40800 40815 -56 40815 minecraft:air
+> setblock 40804 -60 40805 minecraft:red_bed[part=foot,facing=north]
+> setblock 40804 -60 40804 minecraft:red_bed[part=head,facing=north]
+> setblock 40810 -60 40805 minecraft:red_bed[part=foot,facing=north]
+> setblock 40810 -60 40804 minecraft:red_bed[part=head,facing=north]
+> summon mca:male_villager 40804.5 -60 40807.5 {Tags:["bs33a","bs33"],PersistenceRequired:1b}
+> summon mca:female_villager 40810.5 -60 40807.5 {Tags:["bs33b","bs33"],PersistenceRequired:1b,Age:-24000}
+sleep 3
+> cdevtest sleep @e[tag=bs33a,limit=1] 40804 -60 40804
+> cdevtest sleep @e[tag=bs33b,limit=1] 40810 -60 40804
+sleep 1
+> zpth watch bs33 200 1
+waitlog watch done bs33 30
+repeat 3
+> execute as @e[tag=bs33] run data get entity @s Pos
+> execute as @e[tag=bs33] run data get entity @s SleepingY
+> execute as @e[tag=bs33] run data get entity @s Brain
+> cdevtest entities 40807 -60 40804 8
+end
+shell python3 -I -c "import re; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'w bs33 t=\d+ (\S+) .*?pos=(\S+ \S+ \S+) mot=(\S+ \S+ \S+)',L); G={}; [G.setdefault(a,[]).append((p,m)) for a,p,m in R]; [print(k,'n',len(v),'positions',len({a for a,b in v}),sorted({a for a,b in v})[:6],'motions',sorted({b for a,b in v})[:6]) for k,v in G.items()]"
+count \[zpth\] w bs33 t=\d+ mca: >= 200
+look C13: one position and no motion over the 200 ticks means the server is still; more than one names the nudge; an adult that woke is in the entities lines at another y
+> kill @e[tag=bs33]
+> kill @e[type=minecraft:item,x=40807,y=-60,z=40805,distance=..12]
+> fill 40800 -60 40800 40815 -56 40815 minecraft:air
+> gamerule doDaylightCycle true
+> gamerule doMobSpawning true
+> time set noon
+> forceload remove 40800 40800 40815 40815

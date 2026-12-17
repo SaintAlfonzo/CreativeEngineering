@@ -87,7 +87,8 @@ do {"macro": "clean_shot_end"}
 
 ## CQ-LB-05 | Netherite Lunchbox by smithing: no result without the template, food kept and template used with it (LB-05)
 @group client
-@commands smithing table; an Iron Lunchbox with 2 foods and a netherite ingot shift-clicked in, no template: read the result; then add the Netherite Upgrade template: read the result, take it, count templates
+@reviewed 2026-12-16
+@commands smithing table; an Iron Lunchbox with 2 foods and a netherite ingot clicked into base and material, no template: read the result; then add the Netherite Upgrade template: read the result, take it, count templates
 @pass no template: result slot empty; with it: `creativedelight:netherite_lunchbox` holding the 2 foods; after taking it the template count is 0
 @fails result without the template: `lunchboxSmithing` (NCH) emits a legacy 2-input recipe that Armor Trims still honors; food lost: the lunchbox smithing recipe class
 @from LB-05
@@ -106,23 +107,30 @@ do {"wait": "chunks"}
 do [{"slot": 8}, {"use": "block"}, {"wait": 10}]
 do {"screen_info": true}
 do {"slot_item": 31, "expect": "solapplepie:golden_lunchbox"}
-do {"click_slot": 31, "shift": true}
-do {"click_slot": 32, "shift": true}
+# slots: 0 base, 1 template, 2 material (takes nothing until slot 1 holds a template), 3 result
+do {"click_slot": 31}
+do {"click_slot": 0}
+do {"click_slot": 32}
+do {"click_slot": 2}
 do {"wait": 5}
 do {"slot_item": 0}
 do {"slot_item": 1}
-do {"slot_item": 2}
+do {"slot_item": 2, "expect": "empty"}
 do {"slot_item": 3, "expect": "empty"}
 shot no_template
-do {"click_slot": 33, "shift": true}
+do {"click_slot": 32}
+do {"click_slot": 33}
+do {"click_slot": 1}
+do {"click_slot": 32}
+do {"click_slot": 2}
 do {"wait": 5}
-do {"slot_item": 0, "expect": "netherite_upgrade_smithing_template"}
+do {"slot_item": 1, "expect": "netherite_upgrade_smithing_template"}
 do {"slot_item": 3, "expect": "creativedelight:netherite_lunchbox .*apple"}
 expect slot_item 3 creativedelight:netherite_lunchbox .*bread
 shot with_template
 do {"click_slot": 3, "shift": true}
 do {"wait": 5}
-do {"slot_item": 0, "expect": "empty"}
+do {"slot_item": 1, "expect": "empty"}
 do {"screen": "close"}
 look no_template: empty result; with_template: Netherite Lunchbox
 > clear @s

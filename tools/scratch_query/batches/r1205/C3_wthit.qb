@@ -161,6 +161,7 @@ do {"macro": "clean_shot_end"}
 
 ## CQ-WL-14 | Servings, Slices, Eggs, Charges, Pickles lines and the state_lines.json override (WL-20, WL-21, WL-22, WL-24)
 @group client
+@reviewed 2026-12-16
 @commands set states as after the eating the tests name: Roast Chicken block servings 3, Rustic Delight honey pancakes servings 2 (two eaten), cake bites 2, FD apple pie bites 1, Brewin' flaxen cheese wheel servings 1 (cut twice), Incubation hay nest eggs 3, turtle eggs 3, respawn anchor charges 2, 3 sea pickles; look at each, shot; then copy Compat's `state_lines.json` to `kubejs/assets/creativecompat/` without the pickle rule, F3+T, look at the pickles again; remove the copy and F3+T
 @pass WL-20: "Servings: 3 / 4", pancakes "Servings: 4 / 6"; WL-21: cake "Slices: 5 / 7", pie "Slices: 3 / 4", cheese "Slices: 2 / 4" and no "Servings" line; WL-22: "Eggs: 3 / 6", turtle eggs "Eggs" and "Hatching"; WL-24: "Charges: 2 / 4", "Pickles: 3 / 4", gone with the override, back after it is removed (LOOK)
 @fails rule order or `mode` in `state_lines.json` (`taken`, `plus_one`); the override not read: the resource path is `assets/creativecompat/state_lines.json` (the file's own comment says `kubejs/assets/creativecommon/`, which is the wrong folder)
@@ -175,14 +176,14 @@ sleep 2
 > setblock 70101 101 4 minecraft:cake[bites=2]
 > setblock 70103 101 4 farmersdelight:apple_pie[bites=1]
 > setblock 70105 101 4 brewinandchewin:flaxen_cheese_wheel[servings=1]
-> setblock 70107 101 4 incubation:hay_nest[eggs=3]
+> setblock 70107 101 4 incubation:hay_chicken_nest[eggs=3]
 > setblock 70109 101 4 minecraft:turtle_egg[eggs=3,hatch=1]
 > setblock 70097 101 10 minecraft:respawn_anchor[charges=2]
 > setblock 70100 101 10 minecraft:water
 > setblock 70100 102 10 minecraft:water
 > setblock 70100 101 10 minecraft:sea_pickle[pickles=3,waterlogged=true]
 > cdevtest state 70107 101 4
-expect verb=state .*hay_nest\[.*eggs=3
+expect verb=state .*hay_chicken_nest\[.*eggs=3
 > cdevtest state 70099 101 4
 expect verb=state .*honey_pancakes\[.*servings=2
 do {"look": {"from": "70097 103 7", "at": "70097 101 4"}}

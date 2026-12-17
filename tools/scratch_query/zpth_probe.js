@@ -11,7 +11,8 @@
 //   /zpth input NAME jump|sneak|none   sets a bot's jumping / shift flag (held until changed)
 //   /zpth reel NAME           retrieves NAME's fishing hook with the held rod
 //   /zpth near TYPE X Y Z R   every entity of TYPE (full id) within R: tags, pos, age-like fields
-//   /zpth watchnew TYPE TAG TICKS EVERY X Y Z R   as watch, for entities of TYPE that appear in the box (tagged TAG)
+//   /zpth watchnew TYPE TAG TICKS EVERY X Y Z R   as watch, for entities of TYPE (or `namespace:*`) that appear in the
+//                             box (tagged TAG)
 //   /zpth fly NAME true|false  sets a creative player's flying flag (synced to the client)
 //   /zpth count TAG           "count TAG n=.." (alive tagged entities)
 //   /zpth states ID ...       block state properties of each block id
@@ -19,6 +20,11 @@
 //   /zpth release NAME TICKS  releases a held use (bow, trident) as if charged TICKS ticks
 //   /zpth attrs NAME|TAG      every movement-speed modifier of a player/bot (or of each tagged entity): uuid, name,
 //                             amount, operation, then the attribute value (r1116 SQ-PS15B-11)
+//   /zpth tool ITEM BLOCK ...  an item's uses, enchantability, tier (level, speed, damage bonus), and per block its
+//                             dig speed and whether it is the correct tool (r1217 B2)
+//   /zpth siege X Z R         every Blocky Siege weapon in the loaded chunks R chunks around block X Z: id, pos, its saved
+//                             firing / fuse values and whether the level still holds its block tick (r1217 C1)
+// A "gone" line names the removal reason, the block there and the nearest other entity within 2 blocks (r1217 C6, C7).
 //   /zpth pass NAME           a fresh pass-through evaluate of a player/bot (any, cells, walk, tier), last tick's
 //                             stored result, and shift, descending, pose, onGround, standsOn, box y (r1129cmr2)
 // Also available as Devtools verbs (creative_devtools.md): input NAME sneak -> /pbot sneak, states -> /cdevtest state.
@@ -46,6 +52,7 @@
 		return list
 	}
 	function typeId(e) { return String($PET.getKey(e.getType())) }
+	function isType(e, t) { return t.endsWith(':*') ? typeId(e).startsWith(t.slice(0, -1)) : typeId(e) == t }
 	function desc(e) {
 		var s = typeId(e)
 		if (e instanceof $PLiving) {
@@ -62,6 +69,16 @@
 	}
 	function player(server, name) { return server.getPlayerList().getPlayerByName(name) }
 	var watches = []
+	function why(server, e) {
+		var s = ' reason=' + e.getRemovalReason() + ' block=' + $PForge.BLOCKS.getKey(ow(server).getBlockState(e.blockPosition()).getBlock())
+		var x = e.getX(), y = e.getY(), z = e.getZ(), best = null, d = 99
+		ow(server).getEntitiesOfClass($PEntity, new $PAABB(x - 2, y - 2, z - 2, x + 2, y + 2, z + 2)).forEach(o => {
+			if (o == e || typeId(o) == typeId(e)) return
+			var q = o.distanceToSqr(x, y, z)
+			if (q < d) { d = q; best = o }
+		})
+		return s + ' near=' + (best == null ? 'none' : typeId(best) + '@' + f(Math.sqrt(d)))
+	}
 	function run(server, args) {
 		var a = args.trim().split(/\s+/)
 		var c = a[0]
@@ -168,6 +185,29 @@
 				+ ' onGround=' + pe.isOnGround() + ' standsOn=' + $SL.standsOn(pe) + ' minY=' + f(bb.minY) + ' maxY=' + f(bb.maxY)
 				+ ' tick=' + pe.tickCount)
 			}
+		} else if (c == 'tool') {
+			var ts = Item.of(a[1]), ti = ts.getItem(), tr = null
+			try { tr = ti.getTier() } catch (err) { }
+			out('tool ' + a[1] + ' uses=' + ts.getMaxDamage() + ' ench=' + ti.getEnchantmentValue(ts)
+				+ (tr == null ? ' tier=none' : ' level=' + tr.getLevel() + ' speed=' + f(tr.getSpeed()) + ' bonus=' + f(tr.getAttackDamageBonus())))
+			a.slice(2).forEach(id => {
+				var bs = $PForge.BLOCKS.getValue(new $PRL(id)).defaultBlockState()
+				out('tool ' + a[1] + ' on ' + id + ' dig=' + f(ts.getDestroySpeed(bs)) + ' correct=' + ts.isCorrectToolForDrops(bs))
+			})
+		} else if (c == 'siege') {
+			var lv = ow(server), cx = a[1] >> 4, cz = a[2] >> 4, cr = a[3] * 1, sn = 0
+			for (let ix = cx - cr; ix <= cx + cr; ix++) for (let iz = cz - cr; iz <= cz + cr; iz++) {
+				if (!lv.hasChunk(ix, iz)) continue
+				lv.getChunk(ix, iz).getBlockEntities().forEach((pos, be) => {
+					var bk = be.getBlockState().getBlock(), id = String($PForge.BLOCKS.getKey(bk))
+					if (!/^blocky_siege:(cannon|mortar|giant_cannon)$/.test(id)) return
+					sn++
+					var pd = be.getPersistentData()
+					out('siege ' + id + ' at ' + pos.getX() + ' ' + pos.getY() + ' ' + pos.getZ() + ' firing=' + pd.getBoolean('firing')
+						+ ' fuse=' + f(pd.getDouble('fuse')) + ' tick=' + lv.getBlockTicks().hasScheduledTick(pos, bk))
+				})
+			}
+			out('siege total=' + sn)
 		} else if (c == 'count') {
 			out('count ' + a[1] + ' n=' + tagged(server, a[1]).filter(e => !e.isRemoved()).length)
 		} else out('error unknown ' + c)
@@ -178,7 +218,7 @@
 			w.t++
 			if (w.type) {
 				ow(event.server).getEntitiesOfClass($PEntity, w.box).forEach(e => {
-					if (typeId(e) != w.type || e.getTags().contains(w.tag)) return
+					if (!isType(e, w.type) || e.getTags().contains(w.tag)) return
 					e.addTag(w.tag)
 					w.ents.push({ e: e, gone: false })
 					out('w ' + w.tag + ' t=' + w.t + ' new ' + desc(e))
@@ -186,7 +226,7 @@
 			}
 			w.ents.forEach(o => {
 				if (o.gone) return
-				if (o.e.isRemoved()) { o.gone = true; out('w ' + w.tag + ' t=' + w.t + ' gone ' + typeId(o.e) + ' at ' + f(o.e.getX()) + ' ' + f(o.e.getY()) + ' ' + f(o.e.getZ())); return }
+				if (o.e.isRemoved()) { o.gone = true; out('w ' + w.tag + ' t=' + w.t + ' gone ' + typeId(o.e) + ' at ' + f(o.e.getX()) + ' ' + f(o.e.getY()) + ' ' + f(o.e.getZ()) + why(event.server, o.e)); return }
 				if (w.t % w.every == 0) out('w ' + w.tag + ' t=' + w.t + ' ' + desc(o.e))
 			})
 			if (w.t >= w.end) { out('watch done ' + w.tag); watches.splice(i, 1) }

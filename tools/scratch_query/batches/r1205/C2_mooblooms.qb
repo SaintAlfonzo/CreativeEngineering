@@ -161,11 +161,18 @@ do {"macro": "clean_shot_end"}
 @jars creativeworldgen
 @sources feature_writeup/mooblooms.md
 @from feature_writeup/mooblooms.md MB-71 MB-102 MB-62 MB-103
-@reviewed 2026-12-04
+@reviewed 2026-12-16
 do {"macro": "clean_shot"}
 > forceload add 6464 6528 6495 6559
 > fill 6464 100 6528 6474 100 6538 minecraft:stone
 > tp @s 6468 101 6530 0 20
+do {"wait": "jei"}
+# r1215: one plain egg was listed, so the list was built before the variant table came. Read it at join and after a
+# reload (JEI rebuilds); the two READ lines tell the join order from a missing table
+do {"jei_search": "moobloom"}
+shot mb71_list_at_join
+> reload
+do {"wait": 200}
 do {"wait": "jei"}
 do {"jei_search": "moobloom", "expect": "n (1[1-9]|[2-9]\\d) ", "reject": "buzzier_bees:moobloom_spawn_egg"}
 do {"tooltip_text": "moremooblooms:moobloom_spawn_egg", "expect": "Spawn Egg"}

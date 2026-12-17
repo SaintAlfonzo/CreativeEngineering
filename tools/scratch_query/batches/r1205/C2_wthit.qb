@@ -61,9 +61,10 @@ do {"macro": "clean_shot_end"}
 
 ## CQ-WL-03 | Block model icons: Display Delight plates, other mods untouched, model icons outside Display Delight, exclude list (WL-04, WL-05, WL-06, WL-07, WL-08)
 @group client
-@commands place 3 cookies on a plate (`displaydelight:plated_cookie[stacks=3]`), a Plated Hamburger, a Farmer's Delight apple pie, a vanilla cake, a red Colored Water cauldron (level 2), an Immersive Posts concrete post, a Delightful salmonberry pie, a backpack; look at each, shot; then `[wthit] iconExclude = ["colored_water"]`, `/cdevreload compat`, look at the cauldron again; set it back
+@commands place 3 cookies on a plate (`displaydelight:plated_cookie[stacks=3]`), a Plated Hamburger, a Farmer's Delight apple pie, a vanilla cake, a red Colored Water cauldron (level 2), an Immersive Posts steel post (the pack registers wood, aluminum, steel, iron, copper and nickel posts only), a Delightful salmonberry pie, a backpack; look at each, shot; then `[wthit] iconExclude = ["colored_water"]`, `/cdevreload compat`, look at the cauldron again; set it back
 @pass LOOK: plate with 3 cookies drawn as the icon; hamburger shows its item icon (no purple cube); FD pie and cake have WTHIT's normal icons; cauldron, post and Delightful pie show their own models, the backpack its item; with the exclude the cauldron's icon slot is empty
 @fails `BlockModelIcons` / `WthitBlockModelIcon` (iconItems, iconExclude read per call); a purple cube: the item model missing for the block's item
+@reviewed 2026-12-16
 @from WL-04 WL-05 WL-06 WL-07 WL-08
 do {"macro": "clean_shot"}
 > forceload add 6600 0 6615 15
@@ -75,7 +76,7 @@ sleep 2
 > setblock 6605 101 4 farmersdelight:apple_pie
 > setblock 6607 101 4 minecraft:cake
 > setblock 6609 101 4 colored_water:red_water_cauldron[level=2]
-> setblock 6611 101 4 immersiveposts:concretepost
+> setblock 6611 101 4 immersiveposts:steelpost
 > setblock 6613 101 4 delightful:salmonberry_pie
 > setblock 6601 101 10 sophisticatedbackpacks:backpack
 do {"look": {"from": "6601 103 7", "at": "6601 101 4"}}
@@ -101,7 +102,7 @@ do {"target": true, "expect": "colored_water:red_water_cauldron"}
 shot cauldron
 do {"look": {"from": "6611 103 7", "at": "6611 101 4"}}
 do {"wait": 20}
-do {"target": true, "expect": "immersiveposts:concretepost"}
+do {"target": true, "expect": "immersiveposts:steelpost"}
 shot post
 do {"look": {"from": "6613 103 7", "at": "6613 101.2 4"}}
 do {"wait": 20}
@@ -126,18 +127,21 @@ do {"macro": "clean_shot_end"}
 
 ## CQ-WL-04 | Substitute item and Forge pick icons: D&D powered flywheel, skull pile, skull with candles (WL-09, WL-10)
 @group client
+@reviewed 2026-12-16
 @commands a D&D furnace engine driving a powered flywheel (running); a Supplementaries skull pile of a skeleton and a wither skeleton skull; a skull with candles; look at each part, shot
 @pass LOOK: the running flywheel shows Create's flywheel as the icon (`iconItems` `create_dd:powered_flywheel=create:flywheel`); the skull pile icon is the skull looked at, the other half the other skull; the candle skull shows the skull
 @fails `WthitBlockModelIcon` iconItems lookup, or Forge's hit-aware getCloneItemStack not tried first
-# The icon lookup is by block id (iconItems), so a placed create_dd:powered_flywheel is enough for WL-09; the row reads
-# its state after 2 s in case D&D turns an engine-less one back into a plain flywheel. Skull pile and candle skull are
+# The icon lookup is by block id (iconItems), for WL-09. D&D turns a powered flywheel without an engine two
+# blocks beside it back into a plain one on a random tick, so a furnace and its engine stand behind it. Skull pile and candle skull are
 # made by a fake-player use (Supplementaries' place-on-skull path) and read back by state.
 do {"macro": "clean_shot"}
 > forceload add 6696 0 6711 15
 sleep 2
 > fill 6696 100 0 6711 100 15 minecraft:stone
 > fill 6696 101 0 6711 106 15 minecraft:air
-> setblock 6698 101 4 create_dd:powered_flywheel
+> setblock 6698 101 1 minecraft:furnace
+> setblock 6698 101 2 create_dd:furnace_engine[face=wall,facing=south]
+> setblock 6698 101 4 create_dd:powered_flywheel[axis=x]
 > setblock 6702 101 4 minecraft:skeleton_skull
 > cdevtest use 6702 101 4 held=minecraft:wither_skeleton_skull face=up stand=6702,101,6
 > setblock 6706 101 4 minecraft:skeleton_skull

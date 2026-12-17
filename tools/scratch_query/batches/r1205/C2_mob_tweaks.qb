@@ -69,7 +69,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|fea
 @jars creativeworldgen
 @sources feature_writeup/mob_block_tweaks.md
 @from feature_writeup/mob_block_tweaks.md MT-31 MT-33
-@reviewed 2026-12-04
+@reviewed 2026-12-16
 do {"macro": "clean_shot"}
 > forceload add 6656 6400 6687 6431
 > fill 6656 100 6400 6680 100 6424 minecraft:grass_block
@@ -82,16 +82,19 @@ do {"macro": "clean_shot"}
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml named_mobs chance 1.0
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml named_mobs spawnReasons '["NATURAL", "CHUNK_GENERATION", "STRUCTURE", "COMMAND"]'
 waitlog creativeworldgen-common.toml reloaded 30
-> summon minecraft:cow 6660 101 6404 {Tags:["qmt2"],NoAI:1b}
-> summon minecraft:mooshroom 6662 101 6404 {Tags:["qmt2"],NoAI:1b}
-> summon minecraft:pig 6664 101 6404 {Tags:["qmt2","qmt2pig"],NoAI:1b}
-> summon minecraft:sheep 6666 101 6404 {Tags:["qmt2"],NoAI:1b}
-> summon minecraft:chicken 6668 101 6404 {Tags:["qmt2"],NoAI:1b}
-> summon minecraft:goat 6670 101 6404 {Tags:["qmt2"],NoAI:1b}
-> summon minecraft:horse 6672 101 6404 {Tags:["qmt2x"],NoAI:1b}
-> summon minecraft:rabbit 6674 101 6404 {Tags:["qmt2x"],NoAI:1b}
+# /summon with NBT skips finalizeSpawn and so the name roll; NoAI and the tag come after
+> summon minecraft:cow 6660 101 6404
+> summon minecraft:mooshroom 6662 101 6404
+> summon minecraft:pig 6664 101 6404
+> summon minecraft:sheep 6666 101 6404
+> summon minecraft:chicken 6668 101 6404
+> summon minecraft:goat 6670 101 6404
+> summon minecraft:horse 6672 101 6404
+> summon minecraft:rabbit 6674 101 6404
+> execute as @e[type=!minecraft:player,x=6667,y=101,z=6404,distance=..12] run data merge entity @s {NoAI:1b}
+> tag @e[type=minecraft:pig,x=6664,y=101,z=6404,distance=..6] add qmt2pig
 sleep 1
-> cdevtest entities 6667 101 6404 10 nbt
+> cdevtest entities 6667 101 6404 12 nbt
 count verb=entities type=minecraft:(cow|mooshroom|pig|sheep|chicken|goat) .*creativeengineering:named_mob\\?"?:2b >= 6
 reject verb=entities type=minecraft:(horse|rabbit) .*CustomName
 # breeding and the spawn egg: config back to the shipped reasons first, so only the roll-free paths are left
@@ -130,13 +133,13 @@ do {"macro": "clean_shot_end"}
 @family client/world/mobs
 @group client
 @commands hold `mca:comb`, use it in the air; read the editor's widgets; `>` twice, shape toggle, shot, Done; comb damage read; open again, `>`, Escape, damage read again; villager and heterochromia parts by hand
-@pass MT-40: widgets list `<`, `Brown Eyes`, `>`, `Eye Shape 1`; after two `>` the label is another color and after the toggle `Eye Shape 2`; comb Damage 1 after Done, still 1 after Escape; LOOK: hair previews show the changed eyes; by hand: a combed MCA villager's eyes change in the world and after a relog, a heterochromia villager keeps its two-color art, hairstyle plus eyes = 2 uses
+@pass MT-40: widgets list `<`, `<color> Eyes`, `>`, `Eye Shape <n>` (start values come from the player's own genes); after two `>` the color label differs and after the toggle the shape number differs; comb Damage 1 after Done, still 1 after Escape; LOOK: hair previews show the changed eyes; by hand: a combed MCA villager's eyes change in the world and after a relog, a heterochromia villager keeps its two-color art, hairstyle plus eyes = 2 uses
 @fails buttons missing: `McaCombEyeColourMixin` not applied (client log, `VillagerEditorScreen` page name changed in MCA); no use lost: the comb's own damage path in MCA; labels show raw keys: Compat lang `creativeengineering.mca_eyes.*`
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/McaCombEyeColourMixin.java
 @jars creativecompat
 @sources feature_writeup/mob_block_tweaks.md
 @from feature_writeup/mob_block_tweaks.md MT-40
-@reviewed 2026-12-04
+@reviewed 2026-12-16
 do {"macro": "clean_shot"}
 > forceload add 6720 6400 6751 6431
 > fill 6720 100 6400 6730 100 6410 minecraft:stone
@@ -146,12 +149,13 @@ do {"macro": "clean_shot"}
 do {"slot": 0}
 do {"use": "item"}
 do {"wait": 20}
-do {"widgets": true, "expect": "Brown Eyes"}
-do {"widgets": true, "expect": "Eye Shape 1"}
+do {"widgets": true, "expect": "[A-Z]\\w+ Eyes"}
+do {"widgets": true, "expect": "Eye Shape \\d"}
 do {"click_widget": ">"}
 do {"click_widget": ">"}
 do {"click_widget": "Eye Shape"}
-do {"widgets": true, "expect": "Eye Shape 2", "reject": "Brown Eyes"}
+do {"widgets": true, "expect": "Eye Shape \\d"}
+shell python3 -c "import re,sys;t=open('logs/latest.log',encoding='utf-8',errors='replace').read().rsplit('item replace entity @s hotbar.0 with mca:comb',1)[-1];W=[l for l in t.splitlines() if 'READ widgets' in l];E=[m for l in W for m in re.findall(r'([A-Z]\w+) Eyes',l)];H=[m for l in W for m in re.findall(r'Eye Shape (\d)',l)];print(E,H);sys.exit(0 if E and H and E[0]!=E[-1] and H[0]!=H[-1] else 1)"
 shot mt40_comb_page_changed
 do {"click_widget": "Done"}
 do {"wait": 10}
