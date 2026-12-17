@@ -33,5 +33,7 @@ answer comes first, and all are (agent default, 2026-12-17). None is hard to und
 | D21 | `mod-integration #133` | Sneaking + T in the world opens chat today | With a mob in view it shares the mob, otherwise it opens chat as before (agent default, 2026-12-17) |
 | D22 | `mod-integration #133` | Can items in JEI's list and other players be shared? | No: only items in slots, and mobs (agent default, 2026-12-17) |
 | D23 | `mod-integration #133` | Can items of the creative tabs be shared? The server does not know the tabs, so the client has to send the stack | Yes, from players in Creative only, who can make any item anyway; everyone else can share slots only (agent default, 2026-12-17) |
+| D24 | `mob-and-block-tweaks #9`, `#10` | May cats take items a player dropped with Q? Every such item has a thrower, so "no thrower" would leave only mob and block drops | Yes, after 10 s on the ground; items reserved for one player stay theirs. A cat plays near its owner or inside its home, and one in Stay not at all (agent default, 2026-12-17) |
+| D25 | `mod-integration #6` | What does a click do to a cat in Cozy's Stay, which is not in the click cycle? | It follows, as a sitting cat does; Guard goes on to Sit (agent default, 2026-12-17) |
 
 Answer:

@@ -194,8 +194,11 @@ public class CreativeCompat {
 		// tamed cats nap about half their idle time ([cats] sleepShare)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onJoin);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onSound);
+		// and play with items on the ground ([cats] itemPlaySeconds)
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatItemPlayGoal::onJoin);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatItemPlayGoal::onLevelTick);
 		// Pet cats (feature_writeup/cozy_cats.md 10): DI's Feather on a Stick hooks mobs for cats to attack ([cats]);
-		// Cozy: no ancient fish trades (with Creative Delight's fish merge), no gender line in the collar tooltip (the chat line and the DI / Cozy mode split
+		// Cozy: no ancient fish trades (with Creative Delight's fish merge), no gender line in the collar tooltip while genders are off (the chat line and the DI / Cozy mode split
 		// are mixins).
 		if (ModList.get().isLoaded("domesticationinnovation")) {
 			MinecraftForge.EVENT_BUS.register(CatFeather.class);

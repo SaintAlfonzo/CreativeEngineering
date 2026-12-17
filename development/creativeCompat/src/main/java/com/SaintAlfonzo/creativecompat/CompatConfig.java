@@ -294,6 +294,7 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.IntValue buffSeconds;
 		public final ForgeConfigSpec.IntValue buffLevel;
 		public final ForgeConfigSpec.DoubleValue sleepShare;
+		public final ForgeConfigSpec.IntValue itemPlaySeconds;
 
 		private Cats(ForgeConfigSpec.Builder b) {
 			b.comment("Pet cats and the Feather on a Stick (server side).").push("cats");
@@ -302,6 +303,12 @@ public final class CompatConfig {
 					"Share of its idle time a tamed cat spends asleep, day or night (0: cats do not nap on their own).",
 					"Cozy's Improved Cats cats with a home nap in their bed for this share."
 			).defineInRange("sleepShare", 0.5, 0.0, 0.95);
+
+			itemPlaySeconds = b.comment(
+					"Seconds between two plays of a tamed cat with an item on the ground, on average (0: never). It knocks the",
+					"item about or carries it 5 to 10 blocks. Never food, a thrown Yarn Ball, an item younger than 10 seconds",
+					"or one of the tag creativecompat:cat_ignored, and only while the gamerule mobGriefing is on."
+			).defineInRange("itemPlaySeconds", 180, 0, 86400);
 
 			whiskerWanderDays = b.comment(
 					"Days a tamed cat wanders on average before it drops a Cat Whisker (0: none from wandering). The same cat",

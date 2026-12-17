@@ -4,12 +4,17 @@ import com.github.alexthe666.citadel.server.entity.IComandableMob;
 import net.cozy.cozysimprovedcats.classes.CatClasses;
 import net.cozy.cozysimprovedcats.config.ModConfig;
 import net.cozy.cozysimprovedcats.entity.custom.ImprovedCatEntity;
+import net.cozy.cozysimprovedcats.entity.state.CatFetchTransfers;
 import net.cozy.cozysimprovedcats.entity.state.CatMode;
+import net.cozy.cozysimprovedcats.entity.state.CatWorldState;
 import net.cozy.cozysimprovedcats.goals.CatHomeGoal;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.village.VillagerTradesEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -58,6 +63,25 @@ public final class CozyCats {
 	public static boolean inStay(Entity entity) {
 		return entity instanceof ImprovedCatEntity cat && cat.hasReadableData()
 				&& cat.featureState().mode() == CatMode.STAY;
+	}
+
+	/** A cat with nothing of its own to do: not in Stay, at a nap, after a Yarn Ball or on its way to food. */
+	static boolean mayPlay(Entity entity) {
+		return !(entity instanceof ImprovedCatEntity cat) || cat.hasReadableData() && cat.featureState().mode() != CatMode.STAY
+				&& cat.featureState().homeRoutine().napTicks() == 0 && !cat.fetching().active()
+				&& !CatCare.goesToEat(cat.bowlSeeking());
+	}
+
+	/** Inside the radius of the cat's home. */
+	static boolean inHome(Entity entity, Vec3 place) {
+		return entity instanceof ImprovedCatEntity cat && cat.level instanceof ServerLevel level
+				&& cat.featureState().homeId().flatMap(id -> CatWorldState.get(level).home(id))
+				.filter(home -> home.location().dimension().equals(level.dimension()) && CatHomeGoal.inside(place, home)).isPresent();
+	}
+
+	/** A Yarn Ball a player threw for a cat and that no cat has brought back. */
+	static boolean thrownBall(ItemStack stack) {
+		return CatFetchTransfers.marker(stack).filter(CatFetchTransfers.Thrown::active).isPresent();
 	}
 
 	static boolean inWander(Entity entity) {
