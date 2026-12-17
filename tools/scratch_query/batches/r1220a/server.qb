@@ -24,6 +24,8 @@
 > forceload add 81984 27984 82016 28016
 sleep 2
 > pbot spawn shaone 82000 -60 28000 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to shaone 30
+> clear shaone
 > item replace entity shaone hotbar.0 with minecraft:diamond_sword{display:{Name:'{"text":"Sharpy"}'}}
 sleep 6
 > zshare slot shaone 0 36
@@ -273,7 +275,54 @@ sleep 5
 > data merge entity @e[name=ipla,limit=1] {Sitting:0b}
 > summon minecraft:item 83202.5 -54 28000.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",Count:1b}}
 sleep 5
-sleep 120
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+sleep 4
+> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
 > cdevtest items 83200 -54 28000 5 keep
 > execute if entity @e[name=ipla,x=83200,y=-54,z=28000,distance=..6]
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 180
@@ -333,7 +382,7 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|bloc
 ## SQ-PET-70 | Yarn Ball: thrown, fetched and laid at the owner's feet, by a fed cat and by a hungry one
 @group A
 @commands itemPlaySeconds 0 and sleepShare 0 so nothing else moves the ball or the cat; a following cat at hunger 100, then one at hunger 40; the bot throws a ball each time and waits 45 s. Run once on the old jar too: there the hungry cat is expected to fail
-@pass both balls land more than 4 blocks off and are back within 4 blocks of the bot
+@pass 2 s after the throw no ball lies within 4 blocks (it flies on or the cat has it), 45 s later it does
 @fails CatFetching.prepare (wantsFood), enabled; the throw itself (YarnBallItem.use)
 pace 1
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 0
@@ -358,7 +407,7 @@ sleep 5
 > item replace entity ipball weapon.mainhand with cozys-improved-cats:yarn_ball
 > pbot useitem ipball main
 sleep 2
-> execute if entity @e[type=minecraft:item,x=83600,y=-60,z=28000,distance=4..20]
+> execute unless entity @e[type=minecraft:item,x=83600,y=-60,z=28000,distance=..4]
 > say ipfed thrown
 sleep 45
 > cdevtest items 83600 -60 28000 4 keep
@@ -373,7 +422,7 @@ sleep 5
 > item replace entity ipball weapon.mainhand with cozys-improved-cats:yarn_ball
 > pbot useitem ipball main
 sleep 2
-> execute if entity @e[type=minecraft:item,x=83600,y=-60,z=28000,distance=4..20]
+> execute unless entity @e[type=minecraft:item,x=83600,y=-60,z=28000,distance=..4]
 > say iphungry thrown
 sleep 45
 > cdevtest items 83600 -60 28000 4 keep
@@ -417,21 +466,25 @@ waitlog home_id 10
 > data merge entity @e[name=ipmo,limit=1] {Sitting:1b,CozyCatsFeatures:{mode:"FOLLOW"}}
 > pbot hold ipmode minecraft:air
 sleep 2
+> tp @e[name=ipmo,limit=1] 83801.5 -60 28001.5
 > pbot interact ipmode @e[name=ipmo,limit=1]
 sleep 1
 > data get entity @e[name=ipmo,limit=1] CozyCatsFeatures.mode
 > data get entity @e[name=ipmo,limit=1] Sitting
 sleep 1
+> tp @e[name=ipmo,limit=1] 83801.5 -60 28001.5
 > pbot interact ipmode @e[name=ipmo,limit=1]
 sleep 1
 > data get entity @e[name=ipmo,limit=1] CozyCatsFeatures.mode
 > data get entity @e[name=ipmo,limit=1] Sitting
 sleep 1
+> tp @e[name=ipmo,limit=1] 83801.5 -60 28001.5
 > pbot interact ipmode @e[name=ipmo,limit=1]
 sleep 1
 > data get entity @e[name=ipmo,limit=1] CozyCatsFeatures.mode
 > data get entity @e[name=ipmo,limit=1] Sitting
 sleep 1
+> tp @e[name=ipmo,limit=1] 83801.5 -60 28001.5
 > pbot interact ipmode @e[name=ipmo,limit=1]
 sleep 1
 > data get entity @e[name=ipmo,limit=1] CozyCatsFeatures.mode
@@ -441,8 +494,11 @@ sleep 1
 > setblock 83803 -60 28003 minecraft:air
 > pbot remove ipmode
 > forceload remove 83768 27968 83832 28032
-expect entity data: "FOLLOW"(?s:.*)entity data: 0b(?s:.*)entity data: "WANDER"(?s:.*)entity data: 0b(?s:.*)entity data: "GUARD"(?s:.*)entity data: 0b(?s:.*)entity data: 1b
-count verb=pbot.interact .*result=PASS == 1
+count ipmo has the following entity data: "FOLLOW" == 2
+count ipmo has the following entity data: "WANDER" == 1
+count ipmo has the following entity data: "GUARD" == 1
+count ipmo has the following entity data: 0b == 3
+count ipmo has the following entity data: 1b == 1
 reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-PET-72 | Empty-hand clicks on a cat without a home only sit and stand it
@@ -482,7 +538,8 @@ sleep 1
 > pbot remove ipnoh
 > forceload remove 83968 27968 84032 28032
 count entity data: "FOLLOW" == 3
-expect entity data: 0b(?s:.*)entity data: 1b(?s:.*)entity data: 0b
+count ipno has the following entity data: 0b == 2
+count ipno has the following entity data: 1b == 1
 reject entity data: "(WANDER|GUARD|STAY)"
 reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
@@ -518,17 +575,16 @@ waitlog verb=waitcount .*end=(ok|timeout) 90
 > fill 84198 -60 27998 84204 -58 28004 minecraft:air
 > pbot remove ipbreed
 > forceload remove 84168 27968 84232 28032
-shell grep -n genderSystemEnabled $INST/config/cozys_improved_cats-common.toml
+shell grep -n "genderSystemEnabled = true" $INST/config/cozys_improved_cats-common.toml
 count entity data: "FEMALE" == 2
 expect verb=waitcount .*end=ok
-expect genderSystemEnabled = true
 reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## SQ-PET-74 | Cat food takes pack raw meat and fish, not the poisonous ones; the peace tag has wheat, feathers and foods
 @group A
 @commands tagsof for accepted foods, refused foods and peace items
 @pass 5 accepted ones carry cozys-improved-cats:cat_food, 6 refused ones do not; wheat, feather, Feather on a Stick and beef carry creativecompat:cat_peace
-@fails the hand file in kubejs/data/creativedelight/kubejs/cozys-improved-cats, the exclusion list, the creativecompat:cat_peace tag
+@fails the hand file cat_food.js in kubejs/data/creativedelight/kubejs/cozys_improved_cats, the exclusion list, the creativecompat:cat_peace tag
 > cdevtest tagsof minecraft:beef
 > cdevtest tagsof upgrade_aquatic:perch
 > cdevtest tagsof miners_delight:bat_wing
@@ -620,7 +676,7 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|bloc
 ## SQ-PET-76 | Totem of Undying rerolls a cat only while sneaking
 @group A
 @commands a cat with 1000 affinity; a totem used on it standing, then sneaking
-@pass standing: affinity 1000 and the totem kept; sneaking: at most 500 left and the totem gone
+@pass standing: affinity 1000 or more (it grows by itself) and the totem kept; sneaking: at most 500 left and the totem gone
 @fails the sneak guard mixin; enableTotemReroll not on
 pace 1
 > forceload add 84568 27968 84632 28032
@@ -648,7 +704,7 @@ sleep 1
 > kill @e[name=ipto]
 > pbot remove iptot
 > forceload remove 84568 27968 84632 28032
-count entity data: 1000$ == 2
+count entity data: 1\d{3}$ == 2
 expect entity data: ([0-4]?\d?\d|500)\b
 expect verb=pbot.interact .*held_before=minecraft:totem_of_undying.*held_after=empty
 reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

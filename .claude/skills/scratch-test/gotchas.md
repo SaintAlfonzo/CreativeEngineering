@@ -984,3 +984,5 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - (r1219a) `cdevtest use` prints the new `state=` too: a `count state=...` over use and state lines counts each target once more.
 - (r1219a) The server world folder is `level-name` in server.properties (the run name), not `world/`: read it before writing files such as `computercraft/computer/N/startup.lua`.
 - (r1219e) A train built with commands: the first bogey stands one block past the station mark (`TargetTrack`) in the direction of `TargetDirection` (1b is the positive axis), else `assemble` fails.
+- (r1220a) `expect` reads one line at a time: a pattern over several lines never matches; count each value instead.
+- (r1220a) A cat in Follow or Wander leaves the spot between two steps: `tp` it back before each `pbot interact`; Cozy refuses an owner more than 8 blocks off.
