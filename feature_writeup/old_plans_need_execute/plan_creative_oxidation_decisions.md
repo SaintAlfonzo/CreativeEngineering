@@ -42,5 +42,14 @@ each; none changes a ruling.
 | D35 | `mod-integration #234` | How the industrial window joins. Create 6's sheet draws one frame around the whole wall; the ornate iron window joins top to bottom only | as Create 6, with the donor jar; as the ornate window without it (agent default, 2026-12-17) |
 | D36 | `mod-integration #235` to `#241` | Dreams and Desires' helm, excavation drill and handheld nozzle draw with Create's sprites in the 0.5.1 layout | they keep the 0.5.1 sprites, so only Create's own items change (agent default, 2026-12-17) |
 | D37 | `mod-integration #220` | Does item copying show in JEI | no, it is a special recipe like map or book copying, and Create 6 shows none (agent default, 2026-12-17) |
+| D38 | `blocks/new #16` | May a spout pour lava into a copper cauldron | yes, 1000 mB into an empty one, as for the iron cauldron (agent default, 2026-12-17) |
+| D39 | `blocks/new #16` | Do the smaller capacity and the leak of aged cauldrons stay when copper aging is switched off | yes, they follow the stage a cauldron already has; it just ages no further (agent default, 2026-12-17) |
+| D40 | `mod-integration #226` | What the sprays treat | all copper with waxed or aged twins, found by id in other mods too, and the staged machines; never iron. A block's contents are kept (agent default, 2026-12-17) |
+| D41 | `mod-integration #219` | Which blocks the wrench menu turns. Create 6 takes every block with one of the listed properties, so beds, long pistons, portals and Immersive Engineering machines too | Create blocks and addons, vanilla blocks, and other mods' blocks without a block entity; never one half of a bed, door, double chest or extended piston, nor a block that cannot be broken (agent default, 2026-12-17) |
+| D42 | `mod-integration #219` | Which wrench opens the menu | Create's wrench in the main hand, as Create 6 (agent default, 2026-12-17) |
+| D43 | `mod-integration #224` | What the hidden player sees. Create 6 blurs the edges with a reserved texture | plain dark edges in first person, drawn by code (agent default, 2026-12-17) |
+| D44 | `mod-integration #223` | Creative tab and tooltip of the item hatch | Decoration Blocks; a Create style Shift tooltip in our own words (agent default, 2026-12-17) |
+| D45 | `mod-integration #225` | Which Create 6 computer events come along | signal state, trains on an observer, speed and stress of the gauges; not the station's arrival and departure events and not the packages (agent default, 2026-12-17) |
+| D46 | `mod-integration #225` | Lamps that a program lights in a nixie tube (`setSignal`). Create 6 has new lamp models | Create 0.5.1's white signal lamp in the program's color (agent default, 2026-12-17) |
 
 Answer:
