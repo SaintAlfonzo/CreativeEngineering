@@ -21,9 +21,9 @@ import java.util.function.Function;
  *   <li>issued: a guard's or archer's piece made from nothing, never dropped or put in storage;</li>
  *   <li>own: anything else, such as the clothes the villager spawned in.</li>
  * </ul>
- * Own clothes are kept aside while armor or an issued piece covers them and come back when it comes off. Until
- * 2026-12-17 MCA copied the best armor out of storage and left it there as well; {@link #convert} turns that worn copy into
- * the real piece once per villager (version 2).
+ * Own clothes are kept aside while armor or an issued piece covers them and come back when it comes off. MCA alone
+ * copies the best armor out of storage and leaves it there as well; {@link #convert} turns such a worn copy into the real
+ * piece once per villager (version 2).
  */
 public final class VillagerClothes {
 
