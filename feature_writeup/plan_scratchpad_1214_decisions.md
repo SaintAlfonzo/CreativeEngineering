@@ -27,11 +27,6 @@ rewrites without written permission; private use is allowed. Waits for the owner
 - b) Braziers only.
 - Answer: needs an in-game look (`testing/user_checks.md`); stays open (owner, 2026-12-16).
 
-**D65. Asbestos art** (`new-blocks #2`; [sheet](renders/opening_1216/asbestos_cranberry.png)).
-- a) Glow lichen mat, leather and Immersive Engineering hemp fiber in the calcite palette. **rec**
-- b) Twigs petrified lichen for the mat, items as in a.
-- Answer: partly (R97): the coal ore shape in the calcite palette is picked as the ore shape (white ore in stone only); shape for items and final palette undecided; the owner asked a further render of calcite and similar palettes on coal, charcoal, dyes and other blob-like shapes (`new-blocks #5`). Stays open (owner, 2026-12-16).
-
 **D71. Dead coral End biome** (`biomes #29`): no mod with one found (CurseForge unchecked).
 - a) Built by us from vanilla dead coral on end stone. **rec**
 - b) Report only.
