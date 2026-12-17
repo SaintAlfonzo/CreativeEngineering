@@ -80,10 +80,13 @@ public final class IncubatorSpawning {
 		return EMERGING.containsKey(entity.getUUID());
 	}
 
-	/** A random flesh face near {@code origin} inside {@code main}'s claim with room for {@code type}, or null. */
+	/**
+	 * A random flesh face near {@code origin} inside {@code main}'s claim with room for {@code type}, or null; with
+	 * {@code near}, the one of all tries that is nearest to it.
+	 */
 	@Nullable
 	public static Spot findFace(ServerLevel level, IncubatorData data, IncubatorData.Incubator main, BlockPos origin,
-			EntityType<?> type, boolean ceiling) {
+			EntityType<?> type, boolean ceiling, @Nullable BlockPos near) {
 		CFConfig.Incubators cfg = CFConfig.INCUBATORS;
 		RandomSource random = level.getRandom();
 		int r = cfg.spawnRadius.get();
@@ -91,6 +94,7 @@ public final class IncubatorSpawning {
 		List<Direction> dirs = new ArrayList<>(List.of(Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST,
 				Direction.WEST));
 		if (ceiling) dirs.add(Direction.DOWN);
+		List<Spot> found = new ArrayList<>();
 		for (int t = 0; t < cfg.placementTries.get(); t++) {
 			int x = origin.getX() + random.nextInt(2 * r + 1) - r;
 			int z = origin.getZ() + random.nextInt(2 * r + 1) - r;
@@ -102,10 +106,15 @@ public final class IncubatorSpawning {
 			Collections.shuffle(dirs, new java.util.Random(random.nextLong()));
 			for (Direction dir : dirs) {
 				Spot spot = faceSpot(level, b, dir, dims, state);
-				if (spot != null && data.claimerAt(new BlockPos(spot.end())) == main) return spot;
+				if (spot == null || data.claimerAt(new BlockPos(spot.end())) != main) continue;
+				if (near == null) return spot;
+				found.add(spot);
+				break;
 			}
 		}
-		return null;
+		if (found.isEmpty()) return null;
+		return found.get(AwarenessRules.nearest(found.stream().map(s -> new double[]{s.end().x, s.end().y, s.end().z}).toList(),
+				near.getX() + 0.5, near.getY() + 0.5, near.getZ() + 0.5));
 	}
 
 	@Nullable

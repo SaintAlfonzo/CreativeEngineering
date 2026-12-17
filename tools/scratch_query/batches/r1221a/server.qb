@@ -411,6 +411,8 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item
 > forceload add 91984 27984 92031 28031
 sleep 2
 > fill 91984 -61 27984 92031 -61 28031 biomesoplenty:flesh
+# the bot stands here: a step on flesh would count
+> setblock 92008 -61 28012 minecraft:stone
 > summon flesh_that_hates:small_scp_6106 92000 -60 28000 {Tags:["fthaw"],PersistenceRequired:1b}
 sleep 3
 > pbot spawn fthaw 92008 -60 28012 minecraft:overworld survival
