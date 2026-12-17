@@ -304,6 +304,8 @@ public final class CaptureDriver {
 			fail("bad step: " + ex.getMessage());
 			return;
 		}
+		// a step allowed to run longer than the step timeout (walk, reload) extends the request by the difference
+		for (Steps.Step x : list) serveTimeoutTicks += Math.max(0, x.maxTicks(this) - plan.stepTimeoutTicks());
 		beginSteps(list);
 	}
 

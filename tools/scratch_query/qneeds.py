@@ -83,7 +83,7 @@ def needs(rows, want):
 		for rid in todo:
 			done.add(rid)
 			r = by[rid]
-			for x in re.findall(r"(?:SQ|CQ)-[\w-]+", r["meta"].get("needs", "")):
+			for x in re.split(r"[\s,;]+", r["meta"].get("needs", "")):  # any id shape: PF-43, SQ-ZN-04
 				add(x, "@needs of " + rid)
 			for b in _bots(r, names):
 				hit = next((p["id"] for p in reversed(rows[:pos[rid]]) if any(

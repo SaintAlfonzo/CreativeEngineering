@@ -3154,6 +3154,21 @@ global.NCH = {
 		e.add(global.NCH.ns() + ':recipes/sawmill/' + idSuffix + '.json', global.NCH._jsonText(json))
 	},
 
+	// Switches recipes off before anything parses them: writes each id's own datapack path with a condition that is never
+	// met, in ServerEvents.highPriorityData (e = that event). For recipes of other jars whose item does not exist here:
+	// remove() in the recipe event comes after the parse, so the "Error parsing recipe" / "Failed to parse recipe" lines
+	// stay in the log. ids: one full recipe id or a list.
+	//   R.disableRaw(['create_netherless:soul_sand_from_sequenced_assembly'], e)
+	disableRaw(ids, e) {
+		if (!e || typeof e.add !== 'function') throw new Error('disableRaw needs the ServerEvents.highPriorityData event')
+		var text = global.NCH._jsonText({ type: 'minecraft:crafting_shapeless', conditions: [{ type: 'forge:false' }] });
+		(Array.isArray(ids) ? ids : [ids]).forEach(id => {
+			var at = String(id).indexOf(':')
+			if (id == null || at < 1) throw new Error('disableRaw: not a full recipe id: ' + id)
+			e.add(String(id).substring(0, at) + ':recipes/' + String(id).substring(at + 1) + '.json', text)
+		})
+	},
+
 	// IE Bottling Machine. NBT-aware like ieBlueprint: a result may be Item.of(id, '{nbt}'), an input
 	// Item.of(id, '{nbt}') / { item, nbt } (forge:partial_nbt). fluid: an id, Fluid.of(...), or
 	// { tag, amount, nbt }. IE matches the fluid NBT exactly; with Creative Engineering (FluidTagInputMixin) the match is

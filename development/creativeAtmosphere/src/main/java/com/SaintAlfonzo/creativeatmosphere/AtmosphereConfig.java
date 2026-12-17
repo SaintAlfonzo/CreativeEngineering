@@ -576,16 +576,18 @@ public final class AtmosphereConfig {
 						itemStickChance = null;
 						projectiles = null;
 						snowMaxSlow = b.comment(
-								"Walk multiplier inside snow layers at 7 of 8 layers, the highest walk-through height (a full",
-								"layer becomes a snow block). One layer does not slow; from 2 layers the value falls in",
-								"equal steps to this one at 7. Also any other layer block outside the leaf layers.")
+								"Walk multiplier at the highest walk-through height of layer blocks that are neither snow nor leaf",
+								"layers. One layer does not slow; from 2 layers the value falls in equal steps to this one.",
+								"Snow does not read it: snow slows by the depth of the pile, 1.00x down to 0.25x at 2 blocks deep.")
 								.defineInRange("snowMaxSlow", d.snowMaxSlow(), 0.05, 1.0);
 						leafMaxSlow = b.comment(
 								"Walk multiplier inside leaf layers (Immersive Weathering leaf piles, Twigs bamboo leaves;",
 								"tag creativeatmosphere:passthrough_layers_open) at full height. Leaf layers are walk-through",
 								"at every height and never act as a solid block.")
 								.defineInRange("leafMaxSlow", d.leafMaxSlow(), 0.05, 1.0);
-						minLayers = b.comment("Piles with fewer layers than this are ignored (one layer never slows).")
+						minLayers = b.comment(
+								"Layer blocks with fewer layers than this are ignored (one layer never slows). Snow does not",
+								"read it: snow slows by the depth of the pile.")
 								.defineInRange("minLayers", d.minLayers(), 1, 16);
 						parent.snowWalkThrough = b.comment(
 								"Snow layers have no collision for mobs and players above where a pile holds them: half the pile without",
@@ -599,11 +601,9 @@ public final class AtmosphereConfig {
 								"Off by default: 8 layers stay a layer, part of a deep snow pile (plan_cold_sweat.md SN-1).")
 								.define("snowFullBecomesBlock", false);
 						parent.snowFullEnterLayers = b.comment(
-								"A full snow layer (8 layers) is walk-through for a mob or player on the ground inside snow of",
-								"at least this many layers beside it (or already inside it), at snowMaxSlow; anyone else stands",
-								"on top of it at full block height, sneaking or not, so a jump from shallower snow lands on it.",
-								"Snow walks through in equal steps from 1 layer down to snowMaxSlow at 8.",
-								"0: a full layer keeps vanilla's collision (walk-through stays 1 to 7, snowMaxSlow at 7).")
+								"Above 0: layer blocks that are neither snow nor leaf layers walk through at full height too, with",
+								"snowMaxSlow at the full height. 0: a full layer acts as a solid block, snowMaxSlow one layer below.",
+								"Snow does not read it: snow slows by the depth of the pile (snowWalkThrough).")
 								.defineInRange("snowFullEnterLayers",
 										com.SaintAlfonzo.creativeatmosphere.surface.PassValues.DEFAULT_FULL_ENTER, 0, 8);
 						com.SaintAlfonzo.creativeatmosphere.surface.LayerMotion m =

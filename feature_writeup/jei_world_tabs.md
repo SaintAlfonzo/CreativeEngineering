@@ -92,8 +92,9 @@ pipe-spill collisions; Farmer's Delight bark (cutting board only); candle-skull 
 - Unlit Campfire's config is server-side; `CampfireRows` reads `defaultconfigs/unlitcampfire-server.toml`, so an
   edited world config shows the pack default.
 - **Mod behavior found while building** (shown as it really behaves, not fixed): Salt's melting places water only in
-  ultra-warm dimensions, elsewhere the block becomes air (its config comment says water); two IW growths use
-  `sky_access`, not a valid tick source; Backported Vinery's stem shearing stepped the stem back one
+  ultra-warm dimensions, elsewhere the block becomes air (its config comment says water); two IW growths
+  (`thin_ice_to_ice`, `fire_burns_grass_block`) list `sky_access`, not a valid tick source, so the whole list is dropped and
+  they run on the block's own tick: pack overrides in `kubejs/data/immersive_weathering/block_growths/` name `block_tick`; Backported Vinery's stem shearing stepped the stem back one
   stage, so repeated shearing duplicated seeds: since 2026-11-22 shears drop grapes (ripe) and seeds and empty the stem, as
   upstream 1.3.10 (`alcohol/vineryport #24`). TODO row open: `jei/jei-coverage #6` (salt, IW). The salt rework in 1.1.04 (salt no longer melts ice or snow when
   used or dispensed) may change the salt half: recheck before fixing.

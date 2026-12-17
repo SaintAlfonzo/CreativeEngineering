@@ -34,12 +34,12 @@ public enum PassTier {
 			v(0.36, 1.0, Growth.ANY, Neighbours.NONE, 3, 0.36, 1.0)),
 	/**
 	 * Layer height blocks (plan_post_scratch_1115b.md D, plan_post_scratch_1115.md G7.4): snow layers, leaf piles,
-	 * bamboo leaves. The walk value comes from the block's height ({@link PassRule#layerWalk}), not from {@code walk};
+	 * bamboo leaves. The walk value comes from the block's height ({@link PassRule#layerWalk}; snow: the pile's depth), not from {@code walk};
 	 * tag {@code creativeatmosphere:passthrough_layers}.
 	 */
 	LAYERS("layers", "Layer height blocks: snow layers, Immersive Weathering leaf piles, Twigs bamboo leaves. "
-			+ "The walk value falls with the height: snow to snowMaxSlow at 7 of 8 layers, leaf layers to leafMaxSlow "
-			+ "at full height.",
+			+ "Snow slows by the depth of the pile. Leaf layers slow by their height, down to leafMaxSlow when full; any "
+			+ "other layer block down to snowMaxSlow.",
 			v(1.0, 1.0, Growth.ANY, Neighbours.NONE, 3, 1.0, 1.0).minLayers(2).depthStriderPasses(true)
 					.layers(0.4, 0.6)), // SNOW_MAX_SLOW, LEAF_MAX_SLOW
 	GRASS("grass", "Short grass, fern and other short plants. 1.0 = no effect; listed so it can be tuned.",
@@ -102,8 +102,8 @@ public enum PassTier {
 	/**
 	 * Every config value of one tier, as one immutable snapshot (also the wire format of {@link PassSync}).
 	 * {@code surroundedAt}: the count that makes a {@code WEB} tier surrounded (clamped to the shape's max);
-	 * {@code minLayers}, {@code snowMaxSlow}, {@code leafMaxSlow}: the layer height rule ({@link #LAYERS} only; snow
-	 * layers and every other layer block, and the leaf layers of {@code creativeatmosphere:passthrough_layers_open}).
+	 * {@code minLayers}, {@code snowMaxSlow}, {@code leafMaxSlow}: the layer height rule ({@link #LAYERS} only; not
+	 * snow, which slows by pile depth ({@link SnowPileMath#walk}): layer blocks other than snow, and the leaf layers of {@code creativeatmosphere:passthrough_layers_open}).
 	 */
 	public record Values(double walk, double fall, Growth growth, Neighbours neighbours, int denseFrom,
 						 double denseWalk, double denseFall, boolean denseResetsFall, Surround surrounded,

@@ -459,7 +459,8 @@ class DriverClient:
 		steps = json.loads(arg)
 		steps = expand_do_macros(steps if isinstance(steps, list) else [steps])
 		walk = sum(int(s.get("walk", 0)) + int(s.get("after", 0)) for s in steps if isinstance(s, dict))
-		r = self.run(steps, timeout=300.0 + walk / 20.0)
+		reloads = sum(1 for s in steps if isinstance(s, dict) and "reload" in s)   # up to 4800 ticks each (Steps.Reload)
+		r = self.run(steps, timeout=300.0 + walk / 20.0 + 240.0 * reloads)
 		return r.get("error", "") if r.get("status") != "ok" else ""
 
 	def shot(self, path):
@@ -498,8 +499,13 @@ class DriverClient:
 				steps.append({"reload": True})
 				continue
 			shift = any(p.lower() == "shift" for p in parts[:-1])
-			steps.append({"press": self.XKEYS.get(parts[-1], parts[-1].lower()), "shift": shift})
-		self.run(steps)
+			steps.append({"press": self.key_name(parts[-1]), "shift": shift})
+		self.run(steps, timeout=300.0 + 240.0 * sum(1 for s in steps if "reload" in s))
+
+	@classmethod
+	def key_name(cls, k):
+		"""Driver name of an xdotool key; a key mapping's name (key.togglePerspective) keeps its case (#78)."""
+		return cls.XKEYS.get(k) or (k if "." in k else k.lower())
 
 	def click(self, x, y):
 		self.run([{"click": {"px": float(x), "py": float(y)}}])

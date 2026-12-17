@@ -1,46 +1,37 @@
 
-#Moss block and moss carpet colour (client only; the server ignores this section).
-[moss]
-	#On: moss block and moss carpet take the biome's grass colour, like grass blocks.
-	#Off: vanilla's fixed green moss. Read when models load: press F3+T or restart after changing it.
-	biomeTint = true
-	#How far moss follows the grass colour. 1.0 = shifts as much as grass does from Lush Caves
-	#grass (where moss keeps its vanilla green); 0.0 = vanilla green everywhere. Chunks pick up
-	#a change when they re-render (F3+A).
-	#Range: 0.0 ~ 1.0
-	tintStrength = 1.0
-
-#Shears on a modded vine (Floral Enchantment's flower vines, Botania's solid vine) stop it growing,
-#as Quark's Shear Vines does for the vanilla vine. Shears on the tip of a weeping, twisting or cave
-#vine or kelp stop it growing longer (1.20's behaviour).
-[vine_shearing]
-	#Shears stop vines growing. Off: shears do nothing to vines (vines already sheared stay so).
-	enabled = true
-	#Shearing a modded vine also removes the same vine hanging below it, as Quark does.
-	cutBelow = true
-	#Client: a sheared modded vine is drawn with its bottom trimmed, like Quark's cut vine. Read when
-	#models load: press F3+T or restart after changing it.
-	trimmedLook = true
-
 #Quark monster boxes (server side).
 [monster_box]
-	#true: a box stays after it spawns its wave, ejects one reward when the wave is gone, then waits
-	#cooldownTicks before it can trigger again; it only breaks while sneaking, and Create drills skip it.
-	#false: Quark's own box (breaks itself after spawning).
-	vaultMode = true
-	#Game ticks between the reward and the box re-arming (72000 = 1 hour).
-	#Range: > 20
-	cooldownTicks = 72000
-	#Loot table rolled once for the reward; one stack of the result is ejected.
-	rewardTable = "creativecompat:misc/monster_box_reward"
 	#true: the ejected stack is cut to 1 item; false: the stack as the table rolled it.
 	rewardSingleCount = false
 	#A wave mob farther than this many blocks from its box counts as gone.
 	#Range: 4 ~ 256
 	leashRange = 24
+	#Loot table rolled once for the reward; one stack of the result is ejected.
+	rewardTable = "creativecompat:misc/monster_box_reward"
 	#Ticks between checks of an active box's wave.
 	#Range: 1 ~ 200
 	checkIntervalTicks = 20
+	#Game ticks between the reward and the box re-arming (72000 = 1 hour).
+	#Range: > 20
+	cooldownTicks = 72000
+	#true: a box stays after it spawns its wave, ejects one reward when the wave is gone, then waits
+	#cooldownTicks before it can trigger again; it only breaks while sneaking, and Create drills skip it.
+	#false: Quark's own box (breaks itself after spawning).
+	vaultMode = true
+
+#Portal Gun portals.
+[portalgun]
+	#Server side. Seconds between a gun portal's distance checks.
+	#Range: 1 ~ 600
+	heartbeatSeconds = 10
+	#Server side. A gun portal dissolves when its owner is farther than this many blocks from it
+	#(checked every heartbeat). Portals also dissolve when the owner logs out or changes dimension.
+	#0 = no distance limit.
+	#Range: 0 ~ 100000
+	despawnDistance = 128
+	#Client side. Gun portals are not rendered through: each shows a flat disc in its color. Walking
+	#through still works.
+	opaquePortals = false
 
 #TrashSlot defaults (client side). Screens are full Java class names; F3 can't show them,
 #but TrashSlotSaveState.json in the game folder lists every screen opened so far.
@@ -48,760 +39,38 @@
 	#Screens that show the trash slot by default. Each one is switched on once per client, the
 	#first time it opens after being added here; pressing the toggle key afterwards still sticks.
 	enabledScreens = ["net.minecraft.client.gui.screens.inventory.InventoryScreen", "net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen", "net.minecraft.client.gui.screens.inventory.ContainerScreen", "net.minecraft.client.gui.screens.inventory.CraftingScreen", "net.minecraft.client.gui.screens.inventory.FurnaceScreen", "net.minecraft.client.gui.screens.inventory.BlastFurnaceScreen", "net.minecraft.client.gui.screens.inventory.SmokerScreen", "net.minecraft.client.gui.screens.inventory.AnvilScreen", "net.minecraft.client.gui.screens.inventory.SmithingScreen", "net.minecraft.client.gui.screens.inventory.GrindstoneScreen", "net.minecraft.client.gui.screens.inventory.StonecutterScreen", "net.minecraft.client.gui.screens.inventory.LoomScreen", "net.minecraft.client.gui.screens.inventory.CartographyTableScreen", "net.minecraft.client.gui.screens.inventory.EnchantmentScreen", "net.minecraft.client.gui.screens.inventory.BrewingStandScreen", "net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackScreen"]
-	#true: every other container screen (modded machines, storage, ...) also shows it by default,
-	#except the ones in excludedScreens. false: only enabledScreens do.
-	allContainers = false
 	#Never switched on by allContainers.
 	excludedScreens = ["net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackSettingsScreen"]
 	#Starting position for a screen the player hasn't opened yet: 'class|anchorX|anchorY|x|y'.
-	#The anchor is a fraction of the panel (0.5 = centre, 1.0 = right/bottom edge) and x/y are
+	#The anchor is a fraction of the panel (0.5 = center, 1.0 = right/bottom edge) and x/y are
 	#pixels from it to the slot's top-left; the slot is 28x28. Screens not listed start under the
 	#panel's bottom-right corner. Dragging the slot in game overrides this.
 	positions = ["net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen|1.0|1.0|0|-28", "net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackScreen|1.0|1.0|-28|0"]
 	#true: each Sophisticated Backpacks tier (leather, copper, iron, gold, diamond, netherite)
 	#remembers its own trash slot position and on/off state. false: all backpacks share one.
 	splitBackpacksByTier = true
+	#true: every other container screen (modded machines, storage, ...) also shows it by default,
+	#except the ones in excludedScreens. false: only enabledScreens do.
+	allContainers = false
 
-#Pet cats and the Feather on a Stick (server side).
-[cats]
-	#true: a cast Feather on a Stick sticks to a mob it hits, like a fishing hook (reeling in lets go, no
-	#pull), and the caster's tamed cats nearby attack the hooked mob while it stays hooked. Sitting cats and
-	#Cozy's Improved Cats cats in Stay mode do not join. false: the feather passes through mobs (Domestication
-	#Innovation's own behaviour).
-	featherHooksMobs = true
-	#Hostile mobs (monsters that are not neutral) can be hooked.
-	hookHostile = true
-	#Peaceful and neutral mobs (animals, villagers, iron golems, wolves, endermen, zombified piglins, ...) can
-	#be hooked. The caster's own pets never can.
-	hookNeutralAndPassive = false
-	#Players other than the caster can be hooked, and the caster's cats attack them. Independent of the
-	#server's pvp setting.
-	hookPlayers = false
-	#A cat that lands an attack on a mob hooked by its owner's feather gets Strength, Resistance and
-	#Regeneration for this many seconds (0: no effects).
-	#Range: 0 ~ 600
-	buffSeconds = 10
-	#Level of those three effects (3 = III).
-	#Range: 1 ~ 10
-	buffLevel = 3
-
-#Immersive Paintings: every modded painting variant is offered on its Datapacks page, built from the
-#art in the installed mod jars when the world's data loads (server side). Vanilla paintings come from
-#the pack's own datapack, not from here.
-[paintings]
-	#Build the modded paintings set.
-	enabled = true
-	#More places to read painting art from (assets/<mod>/textures/painting/<id>.png and the en_us lang),
-	#after the installed mods; a later entry wins for the same painting. Paths are relative to the game
-	#folder (or absolute). Each entry is a jar or zip (a painting mod, a resource pack that retextures
-	#paintings), a folder with assets/ in it, or a folder of jars and zips.
-	#Example: ["resourcepacks/My Paintings.zip", "painting_jars"]
-	extraSources = []
-
-#TNT shrapnel: when a primed TNT entity or a burning TNT item explodes, it also
-#flings out a burst of fast, gravity-immune projectiles mostly along the horizontal
-#plane (with some vertical variation) that despawn once they've travelled far enough.
-[shrapnel]
-	#Master on/off switch for TNT shrapnel.
-	enabled = true
-	#Number of shrapnel projectiles spawned per TNT explosion, spread evenly around the full circle.
-	#Range: 0 ~ 512
-	count = 24
-	#Base shrapnel speed, in blocks/tick.
-	#Range: 0.0 ~ 10.0
-	speed = 1.4
-	#Random speed variation as a fraction of the base speed (e.g. 0.25 = each piece
-	#gets a random speed between 75% and 125% of speed).
-	#Range: 0.0 ~ 1.0
-	speedVariance = 0.25
-	#Max vertical launch angle in degrees, either side of dead-level (0 = perfectly
-	#horizontal, 90 = could fire straight up/down). Each piece rolls an independent
-	#random angle in [-verticalAngle, +verticalAngle].
-	#Range: 0.0 ~ 90.0
-	verticalAngle = 15.0
-	#Distance in blocks a shrapnel piece travels before it despawns.
-	#Range: 0.5 ~ 128.0
-	maxDistance = 12.0
-	#Damage dealt to whatever a shrapnel piece hits.
-	#Range: 0.0 ~ 100.0
-	damage = 3.0
-	#Item id rendered as the flying shrapnel piece.
-	item = "minecraft:iron_nugget"
-
-#Walking on blocks: speed per surface tier (BlockRunner), sticky pistons, framed / copycat
-#blocks and visual sinking. Tier contents are the blockrunner:surface/* block tags
-#(kubejs blocktags.js). Keep this section the same on server and client, apart from
-#[surface.sinking], which is client-side only.
-[surface]
-
-	#Walk-speed multiplier per surface tier. 1.0 = normal speed, 1.5 = 50% faster, 0.5 = half.
-	#These replace the tier entries in config/blockrunner.json, which now only holds one-off
-	#block overrides. The server's values are sent to players. Saving the file re-applies
-	#them straight away; you feel a change after stepping onto a new block.
-	[surface.speed]
-		#Asphalt: Immersive Petroleum asphalt, Create D&D coloured asphalt.
-		#Range: 0.05 ~ 4.0
-		asphalt = 1.5
-		#Concrete: vanilla concrete, IE concrete and hempcrete, Engineer's Decor rebar concrete, cinder blocks.
-		#Range: 0.05 ~ 4.0
-		concrete = 1.4
-		#See-through walkway floors: catwalks, floor grating, Quark grate, metal scaffolding.
-		#Range: 0.05 ~ 4.0
-		grating = 1.3
-		#Solid metal: storage blocks, copper, sheet metal and plating, metal fences, gates and trapdoors.
-		#Range: 0.05 ~ 4.0
-		metal = 1.25
-		#Ice and soap: ice, packed/blue ice, soap block, thin ice.
-		#Range: 0.05 ~ 4.0
-		slippery = 1.25
-		#Cut, polished and tiled stone: smooth stone, polished stones, quartz, glazed terracotta.
-		#Range: 0.05 ~ 4.0
-		constructed_smooth = 1.25
-		#Bricks and masonry: every brick and tile family, prismarine, purpur, shingles.
-		#Range: 0.05 ~ 4.0
-		constructed_brick = 1.25
-		#Trodden ground: dirt path, coarse dirt, gravel, cobblestone families.
-		#Range: 0.05 ~ 4.0
-		natural_path = 1.15
-		#Wood: planks, logs, wooden slabs/stairs, fences, gates and trapdoors, scaffolding.
-		#Range: 0.05 ~ 4.0
-		wood = 1.1
-		#Raw rock: stone, deepslate, tuff, calcite, terracotta, ores, obsidian.
-		#Range: 0.05 ~ 4.0
-		natural_smooth = 1.05
-		#Machines and plumbing: processing machines, belts, shafts, casings, tanks, pumps, boilers, logic gates and computers.
-		#Range: 0.05 ~ 4.0
-		machinery = 1.0
-		#Workstations and magic blocks: altars, apothecaries, waystones, anvils, crafting stations.
-		#Range: 0.05 ~ 4.0
-		functional = 1.0
-		#Decor that is not furniture: trim, girders, vents, stepping stones, statues, trophies, coin piles.
-		#Range: 0.05 ~ 4.0
-		decorative = 1.0
-		#Framed / copycat blocks. Only used by an empty frame, or by every frame when [surface.camouflage] copyCamo is false.
-		#Range: 0.05 ~ 4.0
-		camouflage = 1.0
-		#Glass blocks, framed glass, windows, sea lantern.
-		#Range: 0.05 ~ 4.0
-		glass = 1.0
-		#Leftover #minecraft:dirt: grass block, dirt, rooted dirt, rich soil.
-		#Range: 0.05 ~ 4.0
-		dirt = 1.0
-		#Rough, crumbly ground: podzol, mycelium, nylium, netherrack, basalt, raw ore blocks.
-		#Range: 0.05 ~ 4.0
-		natural_rough = 0.92
-		#Soft and fibrous: wool, hay, moss, beds, sponge, sculk. Full blocks also sink (see [surface.sinking]).
-		#Range: 0.05 ~ 4.0
-		soft = 0.88
-		#Loose powder: sand, concrete powder, dust piles, sawdust. Full blocks also sink.
-		#Range: 0.05 ~ 4.0
-		dust = 0.85
-		#Edible blocks: chocolate, cake, pies, melon, pumpkins.
-		#Range: 0.05 ~ 4.0
-		confectionery = 0.85
-		#Crop fields: farmland, rich soil farmland, tilled end stone.
-		#Range: 0.05 ~ 4.0
-		tilled = 0.8
-		#Leaves and hedges.
-		#Range: 0.05 ~ 4.0
-		leaves = 0.78
-		#Snow block, coarse snow, powder snow. Snow layers slow by height instead ([surface.passthrough.layers]).
-		#Range: 0.05 ~ 4.0
-		snow = 0.75
-		#One sticky face: sticky pistons and their heads, sticky launchers (see [surface.sticky]).
-		#Range: 0.05 ~ 4.0
-		sticky = 0.65
-		#Squelching ground: mud, clay, wet sponge, dough, flesh blocks. Full blocks also sink.
-		#Range: 0.05 ~ 4.0
-		spongy = 0.6
-		#Whole slime and honey blocks. Full blocks also sink.
-		#Range: 0.05 ~ 4.0
-		very_sticky = 0.45
-		#Furniture and storage: benches, desks, counters, couches, chests, crates, barrels, drawers, cabinets.
-		#Range: 0.05 ~ 4.0
-		furniture = 1.0
-		#Plants and nature props tall enough to stand on: pots, stumps, coral, mushrooms, nests.
-		#Range: 0.05 ~ 4.0
-		flora = 1.0
-
-	#The sticky tier (sticky pistons, piston heads, sticky launchers).
-	[surface.sticky]
-		#true: a sticky piston only slows you while its sticky face points up (a piston head
-		#only while it's a sticky head). false: every block in the tier slows you whichever way it faces.
-		faceUpOnly = true
-
-	#Walk speed on framed / copycat blocks (FramedBlocks, Copycats+, Create copycats).
-	[surface.camouflage]
-		#true: walk like the camo block (its own tier speed). Hybrid blocks holding several
-		#materials use the one inserted most recently. false: the camouflage tier's flat speed.
-		#Independent of [surface.sinking] copyCamo.
-		copyCamo = true
-
-	#Visual soul-sand-style sinking: entities standing on a full block in the soft, dust,
-	#spongy or very_sticky tier (#creativeatmosphere:sinking) are drawn lower, and so is the
-	#camera. Collision, hitboxes, movement, mob AI and shadows are untouched.
-	[surface.sinking]
-		#How far the camera and entities appear to sink, in 1/16-block pixels (soul sand's real sink is 2). 0 = off.
-		#Range: 0 ~ 8
-		depthPixels = 2
-		#true: full framed / copycat blocks (cubes, hybrid double slabs, anything with a full
-		#block shape) sink like their camo, the newest one in a hybrid. Frames that aren't a
-		#full block never sink, same as any other block. false: frames never sink.
-		#Independent of [surface.camouflage] copyCamo.
-		copyCamo = true
-
-	#A 'Run Speed' line in WTHIT's look-at overlay: the speed you'd walk at on that block, by
-	#the same rules as movement (camo and sticky facing included). Blocks you pass through
-	#get no Run Speed line: pass-through blocks get the passThrough lines below, and the few
-	#others that slow you from inside (powder snow, bamboo spikes) a 'walking through' line;
-	#thin layers (carpet, 1-2 snow layers) show the block beneath, which is the one you walk on.
-	#Client-side only; it reads BlockRunner's own speed table, no server traffic.
-	[surface.wthit]
-		#Master on/off switch for the line.
-		enabled = true
-		#true: no line on any block at normal speed (1.0), tiered or not.
-		hideNormal = true
-		#true: name the surface tier after the value, e.g. 'Run Speed: 1.50× (Asphalt)', and add
-		#notes: 'from camo', 'sticky face not up', 'block below' (thin layers), 'own speed'
-		#(soul sand), 'walking through' (cobwebs and other blocks that slow you from inside).
-		showTier = true
-		#MULTIPLIER: 1.50× / 0.88×. PERCENT: +50% / -12%.
-		#Allowed Values: MULTIPLIER, PERCENT
-		format = "MULTIPLIER"
-		#true: no line on blocks nothing gives a speed to: no surface tier, no blockrunner.json
-		#entry, no speed of their own, and they don't slow you from inside. Those are always 1.0,
-		#so this only matters with hideNormal = false: tiered 1.0 blocks (Glass, Dirt) still show.
-		hideUntyped = true
-		#Pass-through blocks ([surface.passthrough]: crops, ropes, vines, cobwebs, layered blocks):
-		#'Walk Through: 0.50× (Dense neighbors) on Farmland (Tilled)' (the block's walk value times
-		#the soil's speed; the soil is named only when its speed is not 1.00; layered blocks add '3 of 8
-		#layers'), 'Fall Through: 0.20×' or 'Fall Through: stopped' (a surrounded web), and
-		#'Neighbors: 3 of 4' for tiers that count them. A pile high enough to act whole gets the Run Speed line.
-		#hideNormal hides a 1.00 walk or fall line. No line for a crop below its growth rule or when
-		#you are exempt (Depth Strider on a leaf pile). Uses the server's values. false = no lines.
-		#Read on every overlay refresh, so a saved change applies at once (see [surface.passthrough]).
-		passThrough = true
-
-	#Walking and falling through blocks you stand in rather than on: crops, grass, ropes, vines,
-	#cobwebs, barbed wire, berry bushes, layered blocks (snow, leaf piles). Tier contents are the
-	#creativeatmosphere:passthrough/<tier> block tags (layers: creativeatmosphere:passthrough_layers; kubejs
-	#passthrough_tags.js); a block slows you while your box touches its outline. Several at once: the
-	#lowest walk and the lowest fall win. Soil speed (the surface tiers) multiplies with the walk value.
-	#Spectators, flying players, elytra gliding and swimming are never slowed. The server's values are
-	#sent to players on join and on save. A saved edit applies when Forge's file watcher sees it; an
-	#editor that saves by replacing the file is missed: then run /cdevreload compat (Creative
-	#Devtools) or restart.
-	[surface.passthrough]
-		#Master switch. false = every pass-through block behaves as before this system (its
-		#own vanilla or mod slowdown).
-		enabled = true
-		#Ticks a pickable arrow stuck in a block or a web lasts before it despawns (vanilla 1200 = 1
-		#minute). Unpickable arrows (skeletons, Infinity, multishot) keep vanilla's minute.
-		#Range: 1200 ~ 1728000
-		arrowLifeTicks = 12000
-		#Long-life arrows per chunk. When one more sticks, the oldest drops to vanilla's minute (and
-		#despawns at once if it is already past it).
-		#Range: 0 ~ 4096
-		arrowLongLifeCap = 128
-		#Snowballs, ender pearls, fireballs and the other projectiles that break on impact: ticks one
-		#must stay stopped (under 0.05 blocks per tick) inside a web before it breaks where it stopped
-		#(an ender pearl teleports there). 0 = off (they break only in a web enclosed on every side).
-		#Range: 0 ~ 100
-		breakStallTicks = 3
-
-		#Crops grown in thick fields: corn, IE hemp, rice and rice panicles, Vintage Delight oats, wheat, tomatoes.
-		[surface.passthrough.dense_crop]
-			#Horizontal speed multiplier while inside (1.0 = normal).
-			#Range: 0.05 ~ 1.5
-			walk = 0.75
-			#Multiplier on downward speed each tick, and on fall distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 1.0
-			#ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.
-			#Allowed Values: ANY, HALF, TALL_HALF
-			growth = "TALL_HALF"
-			#Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6
-			#face-adjacent blocks). Same-tier blocks count, grown or not.
-			#Allowed Values: NONE, SIDES, FACES
-			neighbours = "SIDES"
-			#Neighbour count at which the dense values apply (above the shape's max: never).
-			#Range: 1 ~ 6
-			denseFrom = 3
-			#Walk multiplier once dense.
-			#Range: 0.05 ~ 1.5
-			denseWalk = 0.5
-			#Fall multiplier once dense.
-			#Range: 0.0 ~ 1.0
-			denseFall = 1.0
-			#Fall damage resets every tick while dense.
-			denseResetsFall = false
-			#What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).
-			#Allowed Values: NONE, WEB
-			surrounded = "NONE"
-			#Walk slowdown only while moving horizontally through the block (vines).
-			walkOnlyMoving = false
-			#Dropped items and experience orbs: NONE, or STICK (they stop inside the block).
-			#Allowed Values: NONE, STICK
-			items = "NONE"
-			#With items = STICK: chance per tick that an item inside stops where it is.
-			#Range: 0.0 ~ 1.0
-			itemStickChance = 0.35
-			#Projectiles are slowed in every direction (modded bullets never are).
-			projectiles = false
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = false
-			#Neighbour count that makes a block surrounded (clamped to the shape's max: 4 or 6).
-			#Range: 1 ~ 6
-			surroundedAt = 6
-
-		#Every other planted crop, Farmer's Respite coffee.
-		[surface.passthrough.crop]
-			#Horizontal speed multiplier while inside (1.0 = normal).
-			#Range: 0.05 ~ 1.5
-			walk = 0.75
-			#Multiplier on downward speed each tick, and on fall distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 1.0
-			#ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.
-			#Allowed Values: ANY, HALF, TALL_HALF
-			growth = "HALF"
-			#Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6
-			#face-adjacent blocks). Same-tier blocks count, grown or not.
-			#Allowed Values: NONE, SIDES, FACES
-			neighbours = "NONE"
-			#Neighbour count at which the dense values apply (above the shape's max: never).
-			#Range: 1 ~ 6
-			denseFrom = 3
-			#Walk multiplier once dense.
-			#Range: 0.05 ~ 1.5
-			denseWalk = 0.75
-			#Fall multiplier once dense.
-			#Range: 0.0 ~ 1.0
-			denseFall = 1.0
-			#Fall damage resets every tick while dense.
-			denseResetsFall = false
-			#What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).
-			#Allowed Values: NONE, WEB
-			surrounded = "NONE"
-			#Walk slowdown only while moving horizontally through the block (vines).
-			walkOnlyMoving = false
-			#Dropped items and experience orbs: NONE, or STICK (they stop inside the block).
-			#Allowed Values: NONE, STICK
-			items = "NONE"
-			#With items = STICK: chance per tick that an item inside stops where it is.
-			#Range: 0.0 ~ 1.0
-			itemStickChance = 0.35
-			#Projectiles are slowed in every direction (modded bullets never are).
-			projectiles = false
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = false
-			#Neighbour count that makes a block surrounded (clamped to the shape's max: 4 or 6).
-			#Range: 1 ~ 6
-			surroundedAt = 6
-
-		#Wild crops (Farmer's Delight and other mods).
-		[surface.passthrough.wild_crop]
-			#Horizontal speed multiplier while inside (1.0 = normal).
-			#Range: 0.05 ~ 1.5
-			walk = 0.75
-			#Multiplier on downward speed each tick, and on fall distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 1.0
-			#ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.
-			#Allowed Values: ANY, HALF, TALL_HALF
-			growth = "ANY"
-			#Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6
-			#face-adjacent blocks). Same-tier blocks count, grown or not.
-			#Allowed Values: NONE, SIDES, FACES
-			neighbours = "NONE"
-			#Neighbour count at which the dense values apply (above the shape's max: never).
-			#Range: 1 ~ 6
-			denseFrom = 3
-			#Walk multiplier once dense.
-			#Range: 0.05 ~ 1.5
-			denseWalk = 0.75
-			#Fall multiplier once dense.
-			#Range: 0.0 ~ 1.0
-			denseFall = 1.0
-			#Fall damage resets every tick while dense.
-			denseResetsFall = false
-			#What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).
-			#Allowed Values: NONE, WEB
-			surrounded = "NONE"
-			#Walk slowdown only while moving horizontally through the block (vines).
-			walkOnlyMoving = false
-			#Dropped items and experience orbs: NONE, or STICK (they stop inside the block).
-			#Allowed Values: NONE, STICK
-			items = "NONE"
-			#With items = STICK: chance per tick that an item inside stops where it is.
-			#Range: 0.0 ~ 1.0
-			itemStickChance = 0.35
-			#Projectiles are slowed in every direction (modded bullets never are).
-			projectiles = false
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = false
-			#Neighbour count that makes a block surrounded (clamped to the shape's max: 4 or 6).
-			#Range: 1 ~ 6
-			surroundedAt = 6
-
-		#Every vine: vanilla, twisting, weeping and cave vines, grape vines, modded vines. Slows only while moving through it.
-		[surface.passthrough.vine]
-			#Horizontal speed multiplier while inside (1.0 = normal).
-			#Range: 0.05 ~ 1.5
-			walk = 0.75
-			#Multiplier on downward speed each tick, and on fall distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 1.0
-			#ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.
-			#Allowed Values: ANY, HALF, TALL_HALF
-			growth = "ANY"
-			#Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6
-			#face-adjacent blocks). Same-tier blocks count, grown or not.
-			#Allowed Values: NONE, SIDES, FACES
-			neighbours = "NONE"
-			#Neighbour count at which the dense values apply (above the shape's max: never).
-			#Range: 1 ~ 6
-			denseFrom = 3
-			#Walk multiplier once dense.
-			#Range: 0.05 ~ 1.5
-			denseWalk = 0.75
-			#Fall multiplier once dense.
-			#Range: 0.0 ~ 1.0
-			denseFall = 1.0
-			#Fall damage resets every tick while dense.
-			denseResetsFall = false
-			#What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).
-			#Allowed Values: NONE, WEB
-			surrounded = "NONE"
-			#Walk slowdown only while moving horizontally through the block (vines).
-			walkOnlyMoving = true
-			#Dropped items and experience orbs: NONE, or STICK (they stop inside the block).
-			#Allowed Values: NONE, STICK
-			items = "NONE"
-			#With items = STICK: chance per tick that an item inside stops where it is.
-			#Range: 0.0 ~ 1.0
-			itemStickChance = 0.35
-			#Projectiles are slowed in every direction (modded bullets never are).
-			projectiles = false
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = false
-			#Neighbour count that makes a block surrounded (clamped to the shape's max: 4 or 6).
-			#Range: 1 ~ 6
-			surroundedAt = 6
-
-		#2-tall plants: tall grass, large fern, double flowers, eyebulb.
-		[surface.passthrough.tall_plant]
-			#Horizontal speed multiplier while inside (1.0 = normal).
-			#Range: 0.05 ~ 1.5
-			walk = 0.75
-			#Multiplier on downward speed each tick, and on fall distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 1.0
-			#ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.
-			#Allowed Values: ANY, HALF, TALL_HALF
-			growth = "ANY"
-			#Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6
-			#face-adjacent blocks). Same-tier blocks count, grown or not.
-			#Allowed Values: NONE, SIDES, FACES
-			neighbours = "NONE"
-			#Neighbour count at which the dense values apply (above the shape's max: never).
-			#Range: 1 ~ 6
-			denseFrom = 3
-			#Walk multiplier once dense.
-			#Range: 0.05 ~ 1.5
-			denseWalk = 0.75
-			#Fall multiplier once dense.
-			#Range: 0.0 ~ 1.0
-			denseFall = 1.0
-			#Fall damage resets every tick while dense.
-			denseResetsFall = false
-			#What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).
-			#Allowed Values: NONE, WEB
-			surrounded = "NONE"
-			#Walk slowdown only while moving horizontally through the block (vines).
-			walkOnlyMoving = false
-			#Dropped items and experience orbs: NONE, or STICK (they stop inside the block).
-			#Allowed Values: NONE, STICK
-			items = "NONE"
-			#With items = STICK: chance per tick that an item inside stops where it is.
-			#Range: 0.0 ~ 1.0
-			itemStickChance = 0.35
-			#Projectiles are slowed in every direction (modded bullets never are).
-			projectiles = false
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = false
-			#Neighbour count that makes a block surrounded (clamped to the shape's max: 4 or 6).
-			#Range: 1 ~ 6
-			surroundedAt = 6
-
-		#Sugar cane, Nether's Delight propelplant.
-		[surface.passthrough.cane]
-			#Horizontal speed multiplier while inside (1.0 = normal).
-			#Range: 0.05 ~ 1.5
-			walk = 0.5
-			#Multiplier on downward speed each tick, and on fall distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 1.0
-			#ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.
-			#Allowed Values: ANY, HALF, TALL_HALF
-			growth = "ANY"
-			#Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6
-			#face-adjacent blocks). Same-tier blocks count, grown or not.
-			#Allowed Values: NONE, SIDES, FACES
-			neighbours = "NONE"
-			#Neighbour count at which the dense values apply (above the shape's max: never).
-			#Range: 1 ~ 6
-			denseFrom = 3
-			#Walk multiplier once dense.
-			#Range: 0.05 ~ 1.5
-			denseWalk = 0.5
-			#Fall multiplier once dense.
-			#Range: 0.0 ~ 1.0
-			denseFall = 1.0
-			#Fall damage resets every tick while dense.
-			denseResetsFall = false
-			#What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).
-			#Allowed Values: NONE, WEB
-			surrounded = "NONE"
-			#Walk slowdown only while moving horizontally through the block (vines).
-			walkOnlyMoving = false
-			#Dropped items and experience orbs: NONE, or STICK (they stop inside the block).
-			#Allowed Values: NONE, STICK
-			items = "NONE"
-			#With items = STICK: chance per tick that an item inside stops where it is.
-			#Range: 0.0 ~ 1.0
-			itemStickChance = 0.35
-			#Projectiles are slowed in every direction (modded bullets never are).
-			projectiles = false
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = false
-			#Neighbour count that makes a block surrounded (clamped to the shape's max: 4 or 6).
-			#Range: 1 ~ 6
-			surroundedAt = 6
-
-		#Ropes (Farmer's Delight, Supplementaries, Quark). Not while climbing: ladder rules stay vanilla.
-		[surface.passthrough.rope]
-			#Horizontal speed multiplier while inside (1.0 = normal).
-			#Range: 0.05 ~ 1.5
-			walk = 0.75
-			#Multiplier on downward speed each tick, and on fall distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 1.0
-			#ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.
-			#Allowed Values: ANY, HALF, TALL_HALF
-			growth = "ANY"
-			#Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6
-			#face-adjacent blocks). Same-tier blocks count, grown or not.
-			#Allowed Values: NONE, SIDES, FACES
-			neighbours = "NONE"
-			#Neighbour count at which the dense values apply (above the shape's max: never).
-			#Range: 1 ~ 6
-			denseFrom = 3
-			#Walk multiplier once dense.
-			#Range: 0.05 ~ 1.5
-			denseWalk = 0.75
-			#Fall multiplier once dense.
-			#Range: 0.0 ~ 1.0
-			denseFall = 1.0
-			#Fall damage resets every tick while dense.
-			denseResetsFall = false
-			#What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).
-			#Allowed Values: NONE, WEB
-			surrounded = "NONE"
-			#Walk slowdown only while moving horizontally through the block (vines).
-			walkOnlyMoving = false
-			#Dropped items and experience orbs: NONE, or STICK (they stop inside the block).
-			#Allowed Values: NONE, STICK
-			items = "NONE"
-			#With items = STICK: chance per tick that an item inside stops where it is.
-			#Range: 0.0 ~ 1.0
-			itemStickChance = 0.35
-			#Projectiles are slowed in every direction (modded bullets never are).
-			projectiles = false
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = false
-			#Neighbour count that makes a block surrounded (clamped to the shape's max: 4 or 6).
-			#Range: 1 ~ 6
-			surroundedAt = 6
-
-		#Cobwebs, reinforced cobwebs, Fantasy Furniture webs, Create Crafts & Additions barbed wire, IE razor wire.
-		[surface.passthrough.cobweb]
-			#Horizontal speed multiplier while inside (1.0 = normal).
-			#Range: 0.05 ~ 1.5
-			walk = 0.5
-			#Multiplier on downward speed each tick, and on fall distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 0.85
-			#ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.
-			#Allowed Values: ANY, HALF, TALL_HALF
-			growth = "ANY"
-			#Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6
-			#face-adjacent blocks). Same-tier blocks count, grown or not.
-			#Allowed Values: NONE, SIDES, FACES
-			neighbours = "FACES"
-			#Neighbour count at which the dense values apply (above the shape's max: never).
-			#Range: 1 ~ 6
-			denseFrom = 3
-			#Walk multiplier once dense.
-			#Range: 0.05 ~ 1.5
-			denseWalk = 0.35
-			#Fall multiplier once dense.
-			#Range: 0.0 ~ 1.0
-			denseFall = 0.2
-			#Fall damage resets every tick while dense.
-			denseResetsFall = true
-			#What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).
-			#Allowed Values: NONE, WEB
-			surrounded = "WEB"
-			#Walk slowdown only while moving horizontally through the block (vines).
-			walkOnlyMoving = false
-			#Dropped items and experience orbs: NONE, or STICK (they stop inside the block).
-			#Allowed Values: NONE, STICK
-			items = "STICK"
-			#With items = STICK: chance per tick that an item inside stops where it is.
-			#Range: 0.0 ~ 1.0
-			itemStickChance = 0.35
-			#Projectiles are slowed in every direction (modded bullets never are).
-			projectiles = true
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = false
-			#Neighbour count that makes a block surrounded (clamped to the shape's max: 4 or 6).
-			#Range: 1 ~ 6
-			surroundedAt = 6
-
-		#Berry bushes: sweet berry, raspberry, grape bushes.
-		[surface.passthrough.bush]
-			#Horizontal speed multiplier while inside (1.0 = normal).
-			#Range: 0.05 ~ 1.5
-			walk = 0.36
-			#Multiplier on downward speed each tick, and on fall distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 1.0
-			#ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.
-			#Allowed Values: ANY, HALF, TALL_HALF
-			growth = "ANY"
-			#Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6
-			#face-adjacent blocks). Same-tier blocks count, grown or not.
-			#Allowed Values: NONE, SIDES, FACES
-			neighbours = "NONE"
-			#Neighbour count at which the dense values apply (above the shape's max: never).
-			#Range: 1 ~ 6
-			denseFrom = 3
-			#Walk multiplier once dense.
-			#Range: 0.05 ~ 1.5
-			denseWalk = 0.36
-			#Fall multiplier once dense.
-			#Range: 0.0 ~ 1.0
-			denseFall = 1.0
-			#Fall damage resets every tick while dense.
-			denseResetsFall = false
-			#What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).
-			#Allowed Values: NONE, WEB
-			surrounded = "NONE"
-			#Walk slowdown only while moving horizontally through the block (vines).
-			walkOnlyMoving = false
-			#Dropped items and experience orbs: NONE, or STICK (they stop inside the block).
-			#Allowed Values: NONE, STICK
-			items = "NONE"
-			#With items = STICK: chance per tick that an item inside stops where it is.
-			#Range: 0.0 ~ 1.0
-			itemStickChance = 0.35
-			#Projectiles are slowed in every direction (modded bullets never are).
-			projectiles = false
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = false
-			#Neighbour count that makes a block surrounded (clamped to the shape's max: 4 or 6).
-			#Range: 1 ~ 6
-			surroundedAt = 6
-
-		#Short grass, fern and other short plants. 1.0 = no effect; listed so it can be tuned.
-		[surface.passthrough.grass]
-			#Horizontal speed multiplier while inside (1.0 = normal).
-			#Range: 0.05 ~ 1.5
-			walk = 1.0
-			#Multiplier on downward speed each tick, and on fall distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 1.0
-			#ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.
-			#Allowed Values: ANY, HALF, TALL_HALF
-			growth = "ANY"
-			#Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6
-			#face-adjacent blocks). Same-tier blocks count, grown or not.
-			#Allowed Values: NONE, SIDES, FACES
-			neighbours = "NONE"
-			#Neighbour count at which the dense values apply (above the shape's max: never).
-			#Range: 1 ~ 6
-			denseFrom = 3
-			#Walk multiplier once dense.
-			#Range: 0.05 ~ 1.5
-			denseWalk = 1.0
-			#Fall multiplier once dense.
-			#Range: 0.0 ~ 1.0
-			denseFall = 1.0
-			#Fall damage resets every tick while dense.
-			denseResetsFall = false
-			#What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).
-			#Allowed Values: NONE, WEB
-			surrounded = "NONE"
-			#Walk slowdown only while moving horizontally through the block (vines).
-			walkOnlyMoving = false
-			#Dropped items and experience orbs: NONE, or STICK (they stop inside the block).
-			#Allowed Values: NONE, STICK
-			items = "NONE"
-			#With items = STICK: chance per tick that an item inside stops where it is.
-			#Range: 0.0 ~ 1.0
-			itemStickChance = 0.35
-			#Projectiles are slowed in every direction (modded bullets never are).
-			projectiles = false
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = false
-			#Neighbour count that makes a block surrounded (clamped to the shape's max: 4 or 6).
-			#Range: 1 ~ 6
-			surroundedAt = 6
-
-		#Layer height blocks: snow layers, leaf piles, ash and sand layers, bamboo leaves, fodder, sawdust. The walk value falls with the height (layerMaxSlow at the highest walk-through layer); high piles act whole.
-		[surface.passthrough.layers]
-			#Walk multiplier at the highest walk-through layer H (5 of 8 at the defaults). One layer
-			#does not slow; from 2 layers the value falls in equal steps to this one at H.
-			#Range: 0.05 ~ 1.0
-			layerMaxSlow = 0.5
-			#Stages below full at which a pile stops being walk-through and acts whole (normal
-			#collision and speed, no slowdown): 2 = 6, 7 and 8 of 8 act whole, so H = max - 3. 0 = only
-			#the full block acts whole. The max is read from each block's own layers property (IE
-			#sawdust 9, Twigs bamboo leaves 4). A value that leaves H under 2 means the block never slows.
-			#Range: 0 ~ 16
-			solidBelowFull = 2
-			#Piles with fewer layers than this are ignored (one layer never slows).
-			#Range: 1 ~ 16
-			minLayers = 2
-			#Per-block solidBelowFull, entries 'blockid=value'. Twigs bamboo leaves (4 layers) walk
-			#through up to one layer below full: layers 1 to 3, 0.5 at layer 3.
-			solidBelowFullOverrides = ["twigs:bamboo_leaves=0"]
-			#Multiplier on downward speed each tick inside a walk-through pile, and on fall
-			#distance per block passed.
-			#Range: 0.0 ~ 1.0
-			fall = 1.0
-			#Depth Strider boots walk through unslowed.
-			depthStriderPasses = true
-
-#Ore Excavation's /undo_excavation. An undo is refused when the vein mine broke a block in
-##creativecompat:vein_undo_denied (ores, storage blocks, budding blocks, spawners, ancient
-#debris; filled by KubeJS). Server side.
-[vein_undo]
-	#Seconds a player waits after a successful undo before the next one. 0 = none.
-	#Range: 0 ~ 3600
-	cooldownSeconds = 5
-	#Also refuse when the vein mine broke a block with a block entity (chests, furnaces...).
-	#A restored chest keeps its unrolled loot table, so mine-and-undo would reroll structure loot.
-	denyBlockEntities = true
+#Container title plaques from GUI resource packs (client side).
+[gui_title]
+	#Record every title that needed a stretch in kubejs/exported/gui_title_overflow.json
+	#(screen class, texture, title and widths; kept across sessions). A developer report: off by default.
+	logOverflow = true
+	#When a container title is wider than the plaque the resource pack painted behind it, stretch the
+	#plaque to fit. Titles wider than the whole GUI are cut short with "...". Only screens that draw
+	#their title the vanilla way (chests, barrels, shulker boxes, hoppers, horses, dispensers, furnaces).
+	stretchPlaque = true
 
 #JEI recipe screen tweaks (client side).
 [jei]
-	#When the recipe screen is opened over a screen that can take recipe transfers (crafting table,
-	#inventory, modded crafting GUIs), list the recipes whose + button is enabled first. The rest follow,
-	#most-complete first (the share of inputs you already have). Other screens keep JEI's own order.
-	#Takes effect the next time a recipe lookup opens.
-	craftableFirst = true
+	#How full a fluid looks in JEI tanks (every mod's recipe pages and the pack's own) for its amount.
+	#LOG: small amounts stay visible and 250, 1000 and 8000 mB look different. SQRT: a milder curve.
+	#LINEAR: JEI's own (fill = amount / tank size, so small amounts are a sliver).
+	#Takes effect at once.
+	#Allowed Values: LOG, SQRT, LINEAR
+	fluidAmountScale = "LOG"
 	#Order JEI's ingredient list by the pack's definition (kubejs/startup_scripts/jei/order.js) and its
 	#creativecompat:jei/... tags: by type (items, multiblocks, fluids, effects), then category, then
 	#each category's own order. Ingredients with no place keep JEI's own order ([sorting] in
@@ -819,116 +88,119 @@
 	#Ids in this pack: seasoning, cans, potion_buckets, tipped_arrows. Empty: every page is shown.
 	#Takes effect the next time JEI starts (rejoin or /reload).
 	pagesOff = []
-	#How full a fluid looks in JEI tanks (every mod's recipe pages and the pack's own) for its amount.
-	#LOG: small amounts stay visible and 250, 1000 and 8000 mB look different. SQRT: a milder curve.
-	#LINEAR: JEI's own (fill = amount / tank size, so small amounts are a sliver).
-	#Takes effect at once.
-	#Allowed Values: LOG, SQRT, LINEAR
-	fluidAmountScale = "LOG"
-
-#Container title plaques from GUI resource packs (client side).
-[gui_title]
-	#When a container title is wider than the plaque the resource pack painted behind it, stretch the
-	#plaque to fit. Titles wider than the whole GUI are cut short with "...". Only screens that draw
-	#their title the vanilla way (chests, barrels, shulker boxes, hoppers, horses, dispensers, furnaces).
-	stretchPlaque = true
-	#Record every title that needed a stretch in kubejs/exported/gui_title_overflow.json
-	#(screen class, texture, title and widths; kept across sessions).
-	logOverflow = true
+	#When the recipe screen is opened over a screen that can take recipe transfers (crafting table,
+	#inventory, modded crafting GUIs), list the recipes whose + button is enabled first. The rest follow,
+	#most-complete first (the share of inputs you already have). Other screens keep JEI's own order.
+	#Takes effect the next time a recipe lookup opens.
+	craftableFirst = true
 
 #Pop-up toasts in the top-right corner (client side).
 [toasts]
+	#Show advancement toasts (vanilla's "Advancement Made!" and Patchouli's book-unlocked toast).
+	#Only matters while [advancements] enabled is on. Default on (vanilla); the pack sets false.
+	advancement = false
 	#Show tutorial toasts: vanilla's (move, find a tree, punch, craft planks, open inventory,
 	#social interactions, bundles), Exposure's camera/lightroom hints and Fairy Lights' Clippy
 	#balloons. Takes effect for the next toast. Default on (vanilla); the pack sets false.
 	tutorial = false
-	#Show advancement toasts (vanilla's "Advancement Made!" and Patchouli's book-unlocked toast).
-	#Only matters while [advancements] enabled is on. Default on (vanilla); the pack sets false.
-	advancement = false
 
-#Item tooltips (client side).
-[tooltips]
-	#A tooltip taller than the screen starts at the top and runs off the bottom (vanilla keeps the
-	#bottom on screen and cuts off the name). Takes effect on the next frame.
-	keepTopOnScreen = true
-
-#Brewin' and Chewin' coasters (client side).
-[coaster]
-	#WTHIT lines on a coaster: 'Coaster: 3 / 4' ('(put away)' once the coaster itself was taken
-	#back) and one line per item on it, in the order they went on.
-	wthit = true
+#Changes to vanilla that need no other mod, one switch each (all on by default).
+#Read at game start: restart the game after changing one.
+[mixins]
+	#HUD effect icons for effects listed in Creative Common's [effects] forceHudIcon (client).
+	guiEffectIcon = true
+	#Botanist workbenches placed by structures start with a flower (Beautify).
+	structureTemplateBotanistPot = true
+	#Sheared vines stop growing ([vine_shearing]).
+	vineBlockShear = true
+	#Sign text not drawn far from the camera (client).
+	signTextDistance = true
+	#Sweet berries and glow berries listed in the creative tabs and JEI again.
+	blockItemOwnStackFill = true
+	#Iron golem farm cooldown ([golems]).
+	villagerGolemCooldown = true
+	#GUI resource pack title plaques stretched to long titles ([gui_title], client).
+	containerTitlePlaque = true
+	#[screens] dimWorldBehindScreens (client).
+	screenBackgroundDim = true
+	#Tutorial and advancement toasts filtered ([toasts], client).
+	toastFilter = true
+	#Finds a container screen's background for the title plaques (client).
+	renderSystemShaderTexture = true
+	#A tooltip taller than the screen keeps its top on screen (client).
+	screenTooltipTop = true
 
 #WTHIT look-at overlay lines (client side). See feature_writeup/wthit_lines.md.
 [wthit]
-	#Block model icons: a block with no item (or whose item draws as the purple/black missing model)
-	#shows its own block model in WTHIT's icon slot. Off = WTHIT's empty icon, Display Delight included.
-	iconBlockModel = true
-	#Block model icons: before drawing the model, ask Forge's hit-aware pick block (what middle-click
-	#gives), so a block holding several things shows the part looked at (Supplementaries' skull pile).
-	iconForgePick = true
-	#Block model icons: use the iconItems list below.
-	iconSubstitutes = true
-	#Block model icons: when the looked-at block has no item, or its item draws as the purple/black
-	#missing model, WTHIT's icon slot shows the block's own model instead. Blocks listed here keep
-	#WTHIT's normal icon. Entries: a namespace ('create') or a block id ('create:belt').
-	#/cdevdumpicons + tools/wthit_icon_audit.py list every block the icon applies to.
-	iconExclude = []
-	#Block model icons: an item to show for a block that has none and draws no model of its own
-	#(block-entity rendered). Entries 'block=item'. D&D's powered flywheel is Create's flywheel.
-	iconItems = ["create_dd:powered_flywheel=create:flywheel"]
-	#Supplementaries jars, goblets and cages: 'Contents: Honey (6 / 12)' (fluid in bottles, with the
-	#jar's capacity; a goblet just 'Water'), 'Contents: Cookie (5 / 12)', or the mob inside.
-	holderContents = true
-	#Under a potion in a jar or goblet, one line per effect with its strength and length, as the
-	#potion's own tooltip shows them ('Instant Health II', 'Regeneration (0:45)').
-	holderPotionEffects = true
-	#A one-bottle holder (goblet) shows just the fluid ('Contents: Water'). Off = 'Water (1 / 1)'.
-	holderSingleName = true
-	#Beehives and bee nests: 'Bees: 2 / 3'. The count comes from the server (WTHIT and the pack's
-	#mod on both sides); without it the line is left out.
-	hiveBees = true
-	#The Bees line takes the place of WTHIT's occupant-names line ('2 Bee') and sits above Honey Level.
-	#Off = WTHIT's names line stays and Bees goes at the end.
-	hiveBeesOnTop = true
-	#Beehives and bee nests: WTHIT's 'Honey Level: 3' becomes 'Honey Level: 3 / 5'. Still follows
-	#WTHIT's own 'Show Beehive Honey Level' option.
-	hiveHoneyMax = true
-	#Numbers kept in block state: 'Servings: 3 / 4' (feasts), 'Slices: 5 / 7' (cakes, pies), 'Eggs' and
-	#'Hatching' (nests, turtle eggs), 'Level' (cauldrons WTHIT has no fluid bar for), anchor charges,
-	#sea pickles. Rules in assets/creativecompat/state_lines.json (override from kubejs/assets).
-	stateLines = true
-	#Lit campfires: Unlit Campfire's burn line ('Burns forever' / 'Burn time: 42s'). Server data.
-	campfireBurn = true
-	#Lit plain campfires: the pack's rain rule ('Rain: Puts it out', 'Going out in 6s', 'Safe (fuel
-	#block below)'). Server data.
-	campfireRain = true
-	#IE sheetmetal tanks: the tank's fluid bar on every part, not only the two fluid ports. Server side.
-	sheetmetalTank = true
-	#Applied Cooking's ME Kitchen Station: online / offline and the security terminal it is tied to.
-	kitchenStation = true
 	#FD cooking pot, Farmer's Respite kettle and oven: 'Holding: 3 Glass Bottle, 1 Bucket' for the two
 	#leftover slots, and 'Waiting: leftover slots full' while a craft waits for room ([cooking] stallWhenFull).
 	remainderBuffer = true
+	#Also show 'Silk Touch Required: False' (red) on every other block. Off by default.
+	silkTouchShowFalse = false
+	#Supplementaries jars, goblets and cages: 'Contents: Honey (6 / 12)' (fluid in bottles, with the
+	#jar's capacity; a goblet just 'Water'), 'Contents: Cookie (5 / 12)', or the mob inside.
+	holderContents = true
+	#Lit campfires: Unlit Campfire's burn line ('Burns forever' / 'Burn time: 42s'). Server data.
+	campfireBurn = true
+	#Beehives and bee nests: WTHIT's 'Honey Level: 3' becomes 'Honey Level: 3 / 5'. Still follows
+	#WTHIT's own 'Show Beehive Honey Level' option.
+	hiveHoneyMax = true
+	#'Silk Touch Required' line: True (green) when nothing drops without Silk Touch, Drops Differently
+	#(yellow) when something else drops (block tags creativecommon:wthit/needs_silk_touch and
+	#wthit/silk_touch_differs, from tools/gen_silk_touch_blocks.py). Hidden while the main-hand tool has Silk Touch.
+	silkTouch = true
+	#Block model icons: a block with no item (or whose item draws as the purple/black missing model)
+	#shows its own block model in WTHIT's icon slot. Off = WTHIT's empty icon, Display Delight included.
+	iconBlockModel = true
+	#Lit plain campfires: the pack's rain rule ('Rain: Puts it out', 'Going out in 6s', 'Safe (fuel
+	#block below)'). Server data.
+	campfireRain = true
 	#Grass-like blocks cut with shears (fertile=false: grass, mycelium, lush grass, grass slabs):
 	#'Sheared, prevents spreading and converting to dirt'. Sheared vines ([vine_shearing]) and Vinery's
 	#sterilized jungle grape vine: 'Sheared, stops growing'. Weeping, twisting and cave vine and kelp
 	#tips and Immersive Weathering ivy at their last age: 'Stopped growing'.
 	sheared = true
-	#'Silk Touch Required' line: True (green) when nothing drops without Silk Touch, Drops Differently
-	#(yellow) when something else drops (block tags creativecommon:wthit/needs_silk_touch and
-	#wthit/silk_touch_differs, from tools/gen_silk_touch_blocks.py). Hidden while the main-hand tool has Silk Touch.
-	silkTouch = true
+	#Under a potion in a jar or goblet, one line per effect with its strength and length, as the
+	#potion's own tooltip shows them ('Instant Health II', 'Regeneration (0:45)').
+	holderPotionEffects = true
+	#The Bees line takes the place of WTHIT's occupant-names line ('2 Bee') and sits above Honey Level.
+	#Off = WTHIT's names line stays and Bees goes at the end.
+	hiveBeesOnTop = true
 	#WTHIT's blacklist hides barriers, structure voids and light blocks from everyone. With this on, players
 	#with operatorBlockLevel see the blocks in operatorBlockList; everyone else still sees through them.
 	operatorBlocks = true
-	#Blocks shown to operators only (block ids).
-	operatorBlockList = ["minecraft:barrier", "minecraft:structure_void", "minecraft:light"]
+	#A one-bottle holder (goblet) shows just the fluid ('Contents: Water'). Off = 'Water (1 / 1)'.
+	holderSingleName = true
+	#Applied Cooking's ME Kitchen Station: online / offline and the security terminal it is tied to.
+	kitchenStation = true
+	#Block model icons: an item to show for a block that has none and draws no model of its own
+	#(block-entity rendered). Entries 'block=item'. D&D's powered flywheel is Create's flywheel.
+	iconItems = ["create_dd:powered_flywheel=create:flywheel"]
+	#Block model icons: before drawing the model, ask Forge's hit-aware pick block (what middle-click
+	#gives), so a block holding several things shows the part looked at (Supplementaries' skull pile).
+	iconForgePick = true
+	#Numbers kept in block state: 'Servings: 3 / 4' (feasts), 'Slices: 5 / 7' (cakes, pies), 'Eggs' and
+	#'Hatching' (nests, turtle eggs), 'Level' (cauldrons WTHIT has no fluid bar for), anchor charges,
+	#sea pickles. Rules in assets/creativecompat/state_lines.json (override from kubejs/assets).
+	stateLines = true
+	#Block model icons: use the iconItems list below.
+	iconSubstitutes = true
+	#Beehives and bee nests: 'Bees: 2 / 3'. The count comes from the server (WTHIT and the pack's
+	#mod on both sides); without it the line is left out.
+	hiveBees = true
+	#IE sheetmetal tanks: the tank's fluid bar on every part, not only the two fluid ports. Server side.
+	sheetmetalTank = true
 	#Permission level that sees them: 2 = operators who can use /give and command blocks (also single
 	#player with cheats on), 4 = server owners only, 0 = every player.
 	#Range: 0 ~ 4
 	operatorBlockLevel = 2
-	#Also show 'Silk Touch Required: False' (red) on every other block. Off by default.
-	silkTouchShowFalse = false
+	#Blocks shown to operators only (block ids).
+	operatorBlockList = ["minecraft:barrier", "minecraft:structure_void", "minecraft:light"]
+	#Block model icons: when the looked-at block has no item, or its item draws as the purple/black
+	#missing model, WTHIT's icon slot shows the block's own model instead. Blocks listed here keep
+	#WTHIT's normal icon. Entries: a namespace ('create') or a block id ('create:belt').
+	#/cdevdumpicons + tools/wthit_icon_audit.py list every block the icon applies to.
+	iconExclude = []
 	#Flower pots, flower boxes and planter boxes: 'Contains: Poppy' (every plant inside, a box's plants
 	#in slot order, '2 Poppy' for a double); a Twigs silt pot 'Rooted Dirt: Yes / No'. A Beautify hanging
 	#pot standing on the ground is named 'Rich Pot'.
@@ -936,44 +208,165 @@
 
 	#One switch per state line (a label added by an overriding state_lines.json is always on).
 	[wthit.state_lines]
-		#'Servings: 3 / 4' (feasts, Rustic Delight pancakes)
-		servings = true
 		#'Slices: 5 / 7' (cakes, pies, Brewin' cheese wheels and pizza)
 		slices = true
 		#'Eggs: 3 / 6' (nests, turtle eggs)
 		eggs = true
-		#'Hatching: 1 / 2' (turtle, crocodile, terrapin eggs)
-		hatch = true
-		#'Level: 2 / 3' (cauldrons)
-		level = true
+		#'Servings: 3 / 4' (feasts, Rustic Delight pancakes)
+		servings = true
 		#'Charges: 2 / 4' (respawn anchor)
 		charges = true
+		#'Level: 2 / 3' (cauldrons)
+		level = true
 		#'Pickles: 3 / 4' (sea pickles)
 		pickles = true
+		#'Hatching: 1 / 2' (turtle, crocodile, terrapin eggs)
+		hatch = true
+
+#Screen look (client side).
+[screens]
+	#On: vanilla's dark overlay over the world behind the inventory and other container screens.
+	#Off: the world stays undimmed. Menus outside a world (title screen) are unchanged.
+	#Takes effect the next time a screen draws.
+	dimWorldBehindScreens = true
+
+#Immersive Paintings: every modded painting variant is offered on its Datapacks page, built from the
+#art in the installed mod jars when the world's data loads (server side). Vanilla paintings come from
+#the pack's own datapack, not from here.
+[paintings]
+	#More places to read painting art from (assets/<mod>/textures/painting/<id>.png and the en_us lang),
+	#after the installed mods; a later entry wins for the same painting. Paths are relative to the game
+	#folder (or absolute). Each entry is a jar or zip (a painting mod, a resource pack that retextures
+	#paintings), a folder with assets/ in it, or a folder of jars and zips.
+	#Example: ["resourcepacks/My Paintings.zip", "painting_jars"]
+	extraSources = []
+	#Build the modded paintings set.
+	enabled = true
+
+#Iron golem farm cooldown (server side). A village is its meeting point (bell) within 64 blocks.
+[golems]
+	#Ticks the village summons no golems (24000 = 1 in-game day).
+	#Range: 1 ~ 10000000
+	cooldown = 24000
+	#Those deaths must fall within this many ticks (12000 = 10 minutes).
+	#Range: 1 ~ 10000000
+	window = 12000
+	#When a village loses villager-summoned iron golems this fast, its villagers stop summoning for a while.
+	#Player-built golems neither count nor are affected.
+	enabled = true
+	#Golem deaths in one village that start the cooldown.
+	#Range: 1 ~ 1000
+	deaths = 5
+
+#Ore Excavation's /undo_excavation. An undo is refused when the vein mine broke a block in
+##creativecompat:vein_undo_denied (ores, storage blocks, budding blocks, spawners, ancient
+#debris; filled by KubeJS). Server side.
+[vein_undo]
+	#Also refuse when the vein mine broke a block with a block entity (chests, furnaces...).
+	#A restored chest keeps its unrolled loot table, so mine-and-undo would reroll structure loot.
+	denyBlockEntities = true
+	#Seconds a player waits after a successful undo before the next one. 0 = none.
+	#Range: 0 ~ 3600
+	cooldownSeconds = 5
+
+#Corpse mod decay on world time (server side). Times are in ticks (20 = 1 second, 24000 = 1 in-game day)
+#and count while the corpse's chunk is unloaded too (caught up when it loads).
+[corpses]
+	#Skeleton corpses (player, ancient and remains) sink in water and lava instead of floating up.
+	#Corpses that still show the player model keep the Corpse mod's floating.
+	skeletonsSink = true
+	#The corpse and its skeleton show only the armor and held items still inside it.
+	followContents = true
+	#Nether: a corpse that still holds items turns into a skeleton this long after death (24000 = 1 day).
+	#Range: > 0
+	netherSkeletonTime = 24000
+	#The corpse screen shows cosmetic armor in 4 slots on its top row and curios in a panel left of the
+	#window, each item where it was worn, instead of on the Additional Items pages.
+	sectionedScreen = true
+	#Use these rules instead of the Corpse mod's own skeleton_time and despawn time.
+	enabled = true
+	#An emptied corpse is removed this long after it became empty, in every dimension (6000 = 5 min).
+	#Putting items back in resets it.
+	#Range: > 0
+	emptyDespawnTime = 6000
+	#Dimensions that use the Nether rules.
+	netherDimensions = ["minecraft:the_nether"]
+	#Nether: an emptied skeleton withers this long after it became a skeleton (600 = 30 s).
+	#Range: > 0
+	netherEmptyWitherTime = 600
+	#Top sinking speed of a skeleton corpse in water or lava, in blocks per tick (0.1 = 2 blocks a second).
+	#Range: 0.01 ~ 2.0
+	sinkSpeed = 0.1
+	#An emptied corpse turns into a skeleton this long after it became empty (600 = 30 s).
+	#Range: > 0
+	emptySkeletonTime = 600
+	#Dimensions where corpses never turn into skeletons (they keep the player model until removed).
+	noDecayDimensions = ["minecraft:the_end"]
+	#Nether: it turns into a wither skeleton this long after it became a skeleton (24000 = 1 day).
+	#It never despawns while it holds items.
+	#Range: > 0
+	netherWitherTime = 24000
+	#Curio slots on the corpse screen (columns of 12). Curios past this count stay on the Additional Items pages.
+	#Synced to clients through the corpse, so only the server's value counts.
+	#Range: 0 ~ 48
+	curioCap = 24
+	#Nether: an emptied corpse turns into a skeleton this long after it became empty (300 = 15 s).
+	#Range: > 0
+	netherEmptySkeletonTime = 300
+	#A corpse that still holds items turns into a skeleton this long after death (168000 = 7 days).
+	#Range: > 0
+	skeletonTime = 168000
+	#Frozen corpses (snow drifts): ticks after one is fully looted before it rises as a stray or a
+	#Frostbitten (1200 = 1 minute). Putting an item back resets it. Applies whether or not enabled is on.
+	#Range: > 0
+	frozenRiseTime = 1200
+
+#Shears on a modded vine (Floral Enchantment's flower vines, Botania's solid vine) stop it growing,
+#as Quark's Shear Vines does for the vanilla vine. Shears on the tip of a weeping, twisting or cave
+#vine or kelp stop it growing longer (1.20's behavior).
+[vine_shearing]
+	#Client: a sheared modded vine is drawn with its bottom trimmed, like Quark's cut vine. Read when
+	#models load: press F3+T or restart after changing it.
+	trimmedLook = true
+	#Shears stop vines growing. Off: shears do nothing to vines (vines already sheared stay so).
+	enabled = true
+	#Shearing a modded vine also removes the same vine hanging below it, as Quark does.
+	cutBelow = true
+
+#Moss block and moss carpet color (client only; the server ignores this section).
+[moss]
+	#How far moss follows the grass color. 1.0 = shifts as much as grass does from Lush Caves
+	#grass (where moss keeps its vanilla green); 0.0 = vanilla green everywhere. Chunks pick up
+	#a change when they re-render (F3+A).
+	#Range: 0.0 ~ 1.0
+	tintStrength = 1.0
+	#On: moss block and moss carpet take the biome's grass color, like grass blocks.
+	#Off: vanilla's fixed green moss. Read when models load: press F3+T or restart after changing it.
+	biomeTint = true
 
 #Immersive Portals rendering (client side).
 [immersive_portals]
-	#Mirrors farther than this many blocks from the camera are not rendered through and show their
-	#glass. 0 = no limit.
-	#Range: 0 ~ 512
-	mirrorRenderDistance = 12
-	#Reflections drawn inside reflections when every portal in the chain is a mirror. Immersive
-	#Portals' own maxPortalLayer still caps every portal (and stays the cap for gun portals).
-	#Range: 1 ~ 16
-	mirrorMaxBounces = 4
-	#Blocks of world drawn inside a mirror, rounded up to whole chunks (a hard cut; the mirror fog
-	#below fades it instead). 0 = the normal render distance.
-	#Range: 0 ~ 512
-	mirrorViewDistance = 32
 	#Blocks of world drawn through a Portal Gun portal, rounded up to whole chunks (a hard cut; the
 	#portalGun fog below fades it). 0 = the normal render distance.
 	#Range: 0 ~ 512
 	portalGunViewDistance = 32
+	#Reflections drawn inside reflections when every portal in the chain is a mirror. Immersive
+	#Portals' own maxPortalLayer still caps every portal (and stays the cap for gun portals).
+	#Range: 1 ~ 16
+	mirrorMaxBounces = 4
+	#Mirrors farther than this many blocks from the camera are not rendered through and show their
+	#glass. 0 = no limit.
+	#Range: 0 ~ 512
+	mirrorRenderDistance = 12
 	#Blocks of world drawn through a Nether portal, rounded up to whole chunks (a hard cut; the nether
 	#fog below fades it). Immersive Portals loads the far side to its indirectLoadingRadiusCap (2 chunks
 	#in this pack). 0 = the normal render distance.
 	#Range: 0 ~ 512
 	netherViewDistance = 32
+	#Blocks of world drawn inside a mirror, rounded up to whole chunks (a hard cut; the mirror fog
+	#below fades it instead). 0 = the normal render distance.
+	#Range: 0 ~ 512
+	mirrorViewDistance = 32
 
 	#Fog drawn while looking through a portal, per portal type. Distances are blocks past the portal
 	#plane: clear up to start, full fog at end. enabled = false keeps the normal fog. Keep nether.end at
@@ -981,60 +374,93 @@
 	#where the world seen through stops.
 	[immersive_portals.fog]
 
+		#Portal Gun portals.
+		[immersive_portals.fog.portalGun]
+			#Blocks past the portal plane where the fog starts.
+			#Range: 0 ~ 1024
+			start = 16
+			#Blocks past the portal plane where the fog is full (kept above start).
+			#Range: 1 ~ 1024
+			end = 32
+			enabled = true
+
 		#Nether portals.
 		[immersive_portals.fog.nether]
-			enabled = true
 			#Blocks past the portal plane where the fog starts.
 			#Range: 0 ~ 1024
 			start = 8
 			#Blocks past the portal plane where the fog is full (kept above start).
 			#Range: 1 ~ 1024
 			end = 32
-
-		#Portal Gun portals.
-		[immersive_portals.fog.portalGun]
 			enabled = true
-			#Blocks past the portal plane where the fog starts.
-			#Range: 0 ~ 1024
-			start = 16
-			#Blocks past the portal plane where the fog is full (kept above start).
-			#Range: 1 ~ 1024
-			end = 32
 
 		#Mirrors.
 		[immersive_portals.fog.mirror]
-			enabled = true
 			#Blocks past the portal plane where the fog starts.
 			#Range: 0 ~ 1024
 			start = 16
 			#Blocks past the portal plane where the fog is full (kept above start).
 			#Range: 1 ~ 1024
 			end = 32
+			enabled = true
 
-#Portal Gun portals.
-[portalgun]
-	#Client side. Gun portals are not rendered through: each shows a flat disc in its colour. Walking
-	#through still works.
-	opaquePortals = false
-	#Server side. A gun portal dissolves when its owner is farther than this many blocks from it
-	#(checked every heartbeat). Portals also dissolve when the owner logs out or changes dimension.
-	#0 = no distance limit.
-	#Range: 0 ~ 100000
-	despawnDistance = 128
-	#Server side. Seconds between a gun portal's distance checks.
-	#Range: 1 ~ 600
-	heartbeatSeconds = 10
+#Pet cats and the Feather on a Stick (server side).
+[cats]
+	#A cat that lands an attack on a mob hooked by its owner's feather gets Strength, Resistance and
+	#Regeneration for this many seconds (0: no effects).
+	#Range: 0 ~ 600
+	buffSeconds = 10
+	#Level of those three effects (3 = III).
+	#Range: 1 ~ 10
+	buffLevel = 3
+	#true: a cast Feather on a Stick sticks to a mob it hits, like a fishing hook (reeling in lets go, no
+	#pull), and the caster's tamed cats nearby attack the hooked mob while it stays hooked. Sitting cats and
+	#Cozy's Improved Cats cats in Stay mode do not join. false: the feather passes through mobs (Domestication
+	#Innovation's own behavior).
+	featherHooksMobs = true
+	#Hostile mobs (monsters that are not neutral) can be hooked.
+	hookHostile = true
+	#Players other than the caster can be hooked, and the caster's cats attack them. Independent of the
+	#server's pvp setting.
+	hookPlayers = false
+	#Peaceful and neutral mobs (animals, villagers, iron golems, wolves, endermen, zombified piglins, ...) can
+	#be hooked. The caster's own pets never can.
+	hookNeutralAndPassive = false
 
-#Developer switches (all off by default).
-[debug]
+#Brewin' and Chewin' coasters (client side).
+[coaster]
+	#WTHIT lines on a coaster: 'Coaster: 3 / 4' ('(put away)' once the coaster itself was taken
+	#back) and one line per item on it, in the order they went on.
+	wthit = true
 
-	#Pass-through blocks ([surface.passthrough], plan_passthrough.md 7.3).
-	[debug.passthrough]
-		#true: time the pass-through hook and log one '[passthrough-timing]' line every 200 ticks, for
-		#the server and the client separately: hook calls, total and longest time, entity-ticks inside a
-		#pass-through block, neighbour counts, and the tick time they share. Read them with
-		#python3 tools/perf/passthrough_timing.py logs/latest.log. Read every tick, so it applies as soon
-		#as the file is reloaded (an editor that saves by replacing the file is missed by Forge's watcher:
-		#run /cdevreload compat or restart).
-		timing = false
+#Item tooltips (client side).
+[tooltips]
+	#A tooltip taller than the screen starts at the top and runs off the bottom (vanilla keeps the
+	#bottom on screen and cuts off the name). Takes effect on the next frame.
+	keepTopOnScreen = true
+
+#Immersive Weathering's icicle item places Immersive Weathering's thick icicle or Minecraft 26.4's thin
+#one (Frostbitten Backport). A segment added to a column keeps that column's type.
+[icicles]
+	#Chance a new icicle column is the thin (26.4) type. 0: always thick (Immersive Weathering's).
+	#Range: 0.0 ~ 1.0
+	sharedItemThinChance = 0.5
+	#WTHIT: an icicle column of 1 or 2 is named 'Icicle'; from 3 on 'Thin Icicle' (26.4) or 'Thick Icicle'
+	#(Immersive Weathering).
+	wthitNames = true
+	#The icicle is a weapon (plan_cold_sweat.md 11.5): attack damage added in the main hand.
+	#Range: 0.0 ~ 20.0
+	weaponDamage = 2.5
+	#Hits an icicle takes before it breaks off the stack (a Frostbitten never wears it). 0: not damageable.
+	#Needs a restart.
+	#Range: 0 ~ 1000
+	weaponUses = 8
+	#A thick icicle column shows the attached base (Frostbitten Backport's frosty collar at its
+	#support) only at this length and longer (the thin icicle's baseMinLength is 4).
+	#Range: 1 ~ 16
+	thickBaseMinLength = 4
+	#Share of long enough thick icicle columns that show the base, picked by the column's first segment
+	#(plan_cold_sweat.md 11.6: 1/3).
+	#Range: 0.0 ~ 1.0
+	thickBaseShare = 0.3333
 

@@ -18,6 +18,7 @@ the dumps).
     qrowlint.py [FILE.qb ...] [--changed PATH ...] [--quiet] [--gate] [--write-baseline]
         no files: every rows file. --changed: the session's changed files; a stale row whose source is among them and
         whose .qb is not is an error (the rewrite was forgotten); other stale rows are warnings.
+Header notes: `## SQ-X-01 (note)` is an error; the id ends at the `|`, so the note belongs after it.
 Library: lint_file(path, changed=None) -> [(severity, line, row id, message)].
 """
 import csv
@@ -43,6 +44,7 @@ POS = [  # (regex on the command, registry) the first id after the match is chec
 	(re.compile(r'^summon +'), 'entity'),
 	(re.compile(r'^effect give +\S+ +'), 'effect'),
 ]
+NOTE_ID = re.compile(r'^\S+ +\(')   # ## SQ-X-01 (note) without the | (generators-and-tests #71)
 SKIP_NS = {'http', 'https', 'file', 'jar'}
 
 
@@ -340,6 +342,9 @@ def lint_file(path, changed=None):
 				continue
 			m = qrows.effective(sec, r)
 			day = reviewed(sec, r)
+			if NOTE_ID.match(r['id']):
+				out.append(('E', r['line'], r['id'], 'the note is part of the id, so --rows and the planner match nothing: '
+							'write ## ID | (note)'))
 			for src in (m.get('sources') or '').split():
 				hit = changed_after(src, day) if day else None
 				if hit:

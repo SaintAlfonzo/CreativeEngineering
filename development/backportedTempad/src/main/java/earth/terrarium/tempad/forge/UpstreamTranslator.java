@@ -29,7 +29,7 @@ import java.util.TreeSet;
  * rendertype_timedoor loads on 1.19.2 unchanged. One addition: the lang lines {@code config.jade.plugin_tempad.*} are
  * also served as {@code config.waila.plugin_tempad.*}, the names of the WTHIT toggles that replace upstream's Jade plugin
  * (common/compat/WthitPlugin). Lang lines written as component arrays are flattened to plain strings
- * ({@link #flattenRichLang}).
+ * ({@link #flattenRichLang}), and every text calls the energy chronitons ({@link #nameChronitons}).
  * <p>
  * Data (TP-D6):
  * <ul>
@@ -96,6 +96,7 @@ public final class UpstreamTranslator {
             // The Olympus GUI art and lang (dropdown chevrons, modal, colour picker), from the Olympus jar upstream nests.
             UpstreamJars.olympus().forEach(assets::putIfAbsent);
             flattenRichLang(assets);
+            nameChronitons(assets);
             aliasWthitConfigNames(assets);
             Tempad.LOGGER.info("Tempad upstream assets: {} files", assets.size());
         }
@@ -192,6 +193,34 @@ public final class UpstreamTranslator {
             JsonObject object = part.getAsJsonObject();
             if (object.has("text")) text.append(object.get("text").getAsString());
             if (object.has("extra")) appendText(object.get("extra"), text);
+        }
+    }
+
+    private static final java.util.regex.Pattern CHRONON = java.util.regex.Pattern.compile("([Cc]hron)(?:on|oton)");
+
+    /** Upstream's "chronon" (and one "chronoton") in a shown text becomes "chroniton"; lang keys, ids and config keys stay. */
+    static String chroniton(String text) {
+        return CHRONON.matcher(text).replaceAll("$1iton");
+    }
+
+    /** {@link #chroniton} on every lang line of Tempad, all languages. */
+    static void nameChronitons(Map<String, byte[]> assets) {
+        for (Map.Entry<String, byte[]> entry : assets.entrySet()) {
+            String path = entry.getKey();
+            if (!path.startsWith("assets/tempad") || !path.contains("/lang/") || !path.endsWith(".json")) continue;
+            JsonObject lang;
+            try {
+                lang = JsonParser.parseString(new String(entry.getValue(), StandardCharsets.UTF_8)).getAsJsonObject();
+            } catch (RuntimeException e) {
+                continue;
+            }
+            JsonObject out = new JsonObject();
+            for (Map.Entry<String, JsonElement> line : lang.entrySet()) {
+                JsonElement value = line.getValue();
+                if (value.isJsonPrimitive()) value = new com.google.gson.JsonPrimitive(chroniton(value.getAsString()));
+                out.add(line.getKey(), value);
+            }
+            entry.setValue(GSON.toJson(out).getBytes(StandardCharsets.UTF_8));
         }
     }
 

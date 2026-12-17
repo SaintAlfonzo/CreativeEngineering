@@ -950,9 +950,11 @@ def st32():
 				   + row('SQ-ZN-05', '> setblock 810 -60 810 minecraft:stone')
 				   + row('SQ-ZN-06', '> say {POS}')
 				   + row('SQ-ZN-07', '> say fireRate')
-				   + row('SQ-ZN-08', '> say x', '@needs SQ-ZN-04\n'))
+				   + row('SQ-ZN-08', '> say x', '@needs SQ-ZN-04\n')
+				   + row('ZN-09', '> say x') + row('SQ-ZN-10', '> say y', '@needs ZN-09, SQ-ZN-07\n'))
 	rows = qrun.parse(str(p))
-	want = {'04': ['01'], '05': ['02'], '06': ['02'], '07': ['03'], '08': ['01', '04'], '01': []}
+	want = {'04': ['01'], '05': ['02'], '06': ['02'], '07': ['03'], '08': ['01', '04'], '01': [],
+			'10': ['03', '07', '09']}
 	for i, exp in want.items():
 		got = sorted(x[-2:] for x in qneeds.needs(rows, ['SQ-ZN-' + i]))
 		assert got == exp, (i, got)
@@ -964,6 +966,20 @@ def st32():
 							   '--setup', 'SQ-ZN-01'], capture_output=True, text=True, timeout=60)
 	have = sorted(x.name for x in (res / 'verdicts').glob('*.json'))
 	assert have == ['SQ-ZN-08.json'], (have, r.stdout[-300:], r.stderr[-300:])
+
+
+@case('generators-and-tests #78: key sends a key mapping name in its own case')
+def gt78():
+	import qrun
+	got = [qrun.DriverClient.key_name(k) for k in ('key.togglePerspective', 'F5', 'Escape', 'key.swapOffhand')]
+	assert got == ['key.togglePerspective', 'f5', 'escape', 'key.swapOffhand'], got
+
+
+@case('generators-and-tests #71: a note inside the id is an error, a note after the | is not')
+def gt71():
+	p = write_rows('ZK.qb', SECTION % ('zjar', 'T2') + row('SQ-ZK-01 (all)', '> say x') + row('SQ-ZK-02', '> say (y)'))
+	got = [x[2] for x in qrowlint.lint_file(p) if 'part of the id' in x[3]]
+	assert got == ['SQ-ZK-01 (all)'], got
 
 
 @case('ST-37 a row log spans the midnight rotation; a replaced log with no new archive is a new boot')

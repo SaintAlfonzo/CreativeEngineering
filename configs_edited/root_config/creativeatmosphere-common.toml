@@ -512,7 +512,7 @@
 			#Range: 0.05 ~ 1.5
 			walk = 0.75
 
-		#Layer height blocks: snow layers, Immersive Weathering leaf piles, Twigs bamboo leaves. The walk value falls with the height: snow to snowMaxSlow at 7 of 8 layers, leaf layers to leafMaxSlow at full height.
+		#Layer height blocks: snow layers, Immersive Weathering leaf piles, Twigs bamboo leaves. Snow slows by the depth of the pile. Leaf layers slow by their height, down to leafMaxSlow when full; any other layer block down to snowMaxSlow.
 		[surface.passthrough.layers]
 			#Client: texture of the tall Immersive Weathering piles, whose own 'heavy' texture has no
 			#see-through pixels. MEDIUM = the pile's own medium texture, TREE = the leaves block's texture,
@@ -570,7 +570,8 @@
 			#each free side (Immersive Weathering's leaf pile chance is 0.0005). 0 = off (server side).
 			#Range: 0.0 ~ 1.0
 			bambooLeafChance = 5.0E-4
-			#Piles with fewer layers than this are ignored (one layer never slows).
+			#Layer blocks with fewer layers than this are ignored (one layer never slows). Snow does not
+			#read it: snow slows by the depth of the pile.
 			#Range: 1 ~ 16
 			minLayers = 2
 			#In a full leaf pile, pricks only while moving at least this fast (1.0 = walking),
@@ -589,9 +590,9 @@
 			snowLightVolume = 0.3
 			#Depth Strider boots walk through unslowed.
 			depthStriderPasses = true
-			#Walk multiplier inside snow layers at 7 of 8 layers, the highest walk-through height (a full
-			#layer becomes a snow block). One layer does not slow; from 2 layers the value falls in
-			#equal steps to this one at 7. Also any other layer block outside the leaf layers.
+			#Walk multiplier at the highest walk-through height of layer blocks that are neither snow nor leaf
+			#layers. One layer does not slow; from 2 layers the value falls in equal steps to this one.
+			#Snow does not read it: snow slows by the depth of the pile, 1.00x down to 0.25x at 2 blocks deep.
 			#Range: 0.05 ~ 1.0
 			snowMaxSlow = 0.4
 			#Ticks between prick checks.
@@ -628,11 +629,9 @@
 			#A snow layer that reaches 8 layers (placed, or found on a random tick) becomes a snow block.
 			#Off by default: 8 layers stay a layer, part of a deep snow pile (plan_cold_sweat.md SN-1).
 			snowFullBecomesBlock = false
-			#A full snow layer (8 layers) is walk-through for a mob or player on the ground inside snow of
-			#at least this many layers beside it (or already inside it), at snowMaxSlow; anyone else stands
-			#on top of it at full block height, sneaking or not, so a jump from shallower snow lands on it.
-			#Snow walks through in equal steps from 1 layer down to snowMaxSlow at 8.
-			#0: a full layer keeps vanilla's collision (walk-through stays 1 to 7, snowMaxSlow at 7).
+			#Above 0: layer blocks that are neither snow nor leaf layers walk through at full height too, with
+			#snowMaxSlow at the full height. 0: a full layer acts as a solid block, snowMaxSlow one layer below.
+			#Snow does not read it: snow slows by the depth of the pile (snowWalkThrough).
 			#Range: 0 ~ 8
 			snowFullEnterLayers = 4
 

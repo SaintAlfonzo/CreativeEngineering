@@ -12,7 +12,7 @@
 | Pack customization (KubeJS recipes, tags, loot rules) | none yet; everything is upstream behavior |
 
 - **What it is:** our own port of Exposure 1.9.19 and two of its addons from NeoForge 1.21.1 to Forge 1.19.2.
-  Everything is in one jar, `mods/exposureBackport-1.9.19-ce-19.2-04.jar` (DEPLOYED with pack 1.0.7; `-02` shipped with 1.0.4, `-03` with 1.0.6), built from
+  Everything is in one jar, `mods/exposureBackport-1.9.19-ce-19.2-05.jar` (`-02` shipped with 1.0.4, `-03` with 1.0.6, `-04` with 1.0.7), built from
   [development/exposureBackport](../development/exposureBackport/). It replaced Exposure 1.6.0.
 - **Files to open:** the port's [README.md](../development/exposureBackport/README.md) (layout, conventions,
   every deviation from upstream), [Exposure.java](../development/exposureBackport/src/main/java/io/github/mortuusars/exposure/Exposure.java)
@@ -161,6 +161,7 @@ palette with `/exposure palette export <id> json <file>`.
 | village_desert / savanna / snowy_house | NES / C64 / CGA film: 2 pre-exposed + 1 blank, 10% each |
 | village_temple, woodland_mansion, ancient_city, bastion_other, buried_treasure, desert_pyramid, end_city_treasure, igloo_chest, jungle_temple, nether_bridge, pillager_outpost, shipwreck_supply, ruined_portal, underwater_ruin_small | one Expanded filter each, 20% (deconverge, desaturate, sobel, ntsc, pencil, bits, wobble, art, color_convolve, blobs, scan_pincushion x2, flip, blur) |
 | trial_chamber_corridor | bumpy filter: **never rolls**, 1.19.2 has no trial chambers |
+| every chest above with an Expanded filter (16) | bumpy filter beside it in the same pool, 20% each, at most one of the two (about 18% each) |
 
 ### Configs (defaults; the pack changes none)
 
@@ -240,8 +241,7 @@ palette with `/exposure palette export <id> json <file>`.
 - **Catalog is on hold** (owner, 2026-10-01). Its 1230-line GUI needs a 1.19.2 rewrite. Its source set,
   mixin configs and mods.toml entry exist but are empty.
 - **Expanded's filters are loot-only**, as upstream. The bumpy filter's only chest (trial chambers) doesn't
-  exist in 1.19.2, so it can't be found. Options: a KubeJS recipe, or adding it to another chest through the
-  loot rules ([loot.md](loot.md)). Not done; it's a pack decision.
+  exist in 1.19.2, so it is in the chests of the 16 other filters (owner, 2026-12-16).
 - **Datapack registries load at world start.** A new lens, filter or palette needs a world rejoin (or server
   restart), not just `/reload`.
 - **Projector URL loading** is limited to the allowed domains in `exposure-client.toml` on servers. Files load

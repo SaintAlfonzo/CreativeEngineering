@@ -128,6 +128,8 @@ Port-only code that gives upstream the 1.20/1.21 APIs it expects, so most upstre
   - The instant slides always register as `InstantSlideItem`. Upstream's `is_polaroid_loaded` is set to
     `false` when Polaroid *is* present, before the item suppliers run, which would make them plain items.
   - `ExposureExpandedLootModifier` isn't ported: its codec is Exposure's `add_table`, which the loot JSON names anyway.
+  - The Bumpy Filter's only chest is a trial chamber, not in 1.19.2: it joins the 16 chest tables of the other filters,
+    same 20% chance (`tools/hand_ported_resources.txt` keeps `port_data.py --refresh` off them).
   - The 91 `assets/minecraft/shaders` files aren't shipped. They're 1.21 re-adds of the removed vanilla
     "super secret settings" shaders, and byte-identical to 1.19.2's own.
   - Create developing needs no Expanded code: the base `FillingBySpoutMixin` carries frames for any `FilmItem`.

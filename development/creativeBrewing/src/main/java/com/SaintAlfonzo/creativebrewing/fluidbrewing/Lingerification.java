@@ -62,8 +62,11 @@ public final class Lingerification {
 	private static final ResourceLocation CREATE_POTION =
 			new ResourceLocation("create", "potion");
 
-	/** Pack design: Lingerification runs in 1500 mB increments (matches the IE-Mixer potion amount). */
-	private static final int POTION_AMOUNT = 1500;
+	/**
+	 * 1000 mB per 250 mB of dragon's breath, the rate of every machine that makes lingering potions
+	 * (potions.md F1). The IE Mixer keeps 1500 mB for regular and splash brewing.
+	 */
+	private static final int POTION_AMOUNT = 1000;
 
 	/** Dragon's breath is a catalyst-style reagent: a quarter-bucket per operation. */
 	private static final int DRAGON_BREATH_AMOUNT = 250;

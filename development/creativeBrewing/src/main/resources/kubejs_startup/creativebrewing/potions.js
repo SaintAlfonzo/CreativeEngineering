@@ -16,8 +16,8 @@
 //        .POTION_MIXES after common setup (1000 mB, automatic, shows in JEI).
 //   • Create Mechanical Mixer — same list.
 //   • IE Mixer multiblock — IE's mixer_potion_list is generated from the same
-//        PotionBrewing.POTION_MIXES; Creative Common PotionRecipeGeneratorsMixin
-//        redirects its fluid in/out to create:potion @ 1000 mB, and
+//        PotionBrewing.POTION_MIXES; Creative Brewing PotionRecipeGeneratorsMixin
+//        redirects its fluid in/out to create:potion @ 1500 mB (1000 mB into lingering), and
 //        PotionHelperMixin un-skips the thick / mundane base potions so brews
 //        from those bases are craftable on the multiblock too.
 //   • Splash / lingering  — vanilla CONTAINER_MIXES (universal) + Creative Common's

@@ -685,10 +685,18 @@ final class Steps {
 	}
 
 	static class Reload extends Step {
+		/** A full-pack resource reload takes about a minute, up to a few on a busy machine: 4 minutes of ticks. */
+		static final int MAX_TICKS = 4800;
+
 		CompletableFuture<Void> future;
 
 		Reload() {
 			super("reload");
+		}
+
+		@Override
+		int maxTicks(CaptureDriver d) {
+			return Math.max(MAX_TICKS, super.maxTicks(d));
 		}
 
 		@Override

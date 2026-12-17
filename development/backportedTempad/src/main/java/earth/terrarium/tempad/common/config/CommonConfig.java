@@ -155,8 +155,8 @@ public final class CommonConfig {
         static void define(ForgeConfigSpec.Builder b) {
             b.push("chronon_generator");
             capacitorGenerator = anInt(b, "capacity", 0, "The amount of fuel that the Chronometer can store.");
-            generationRate = anInt(b, "generation_rate", 48, "The amount of time it takes for the Chronometer to generate 1 chronon (in ticks).");
-            generationAmount = anInt(b, "generation_amount", 1, "The amount of chronons generated everytime the Chronometer does a tick of work.");
+            generationRate = anInt(b, "generation_rate", 48, "The amount of time it takes for the Chronometer to generate 1 chroniton (in ticks).");
+            generationAmount = anInt(b, "generation_amount", 1, "The amount of chronitons generated everytime the Chronometer does a tick of work.");
             b.pop();
         }
 
@@ -177,8 +177,8 @@ public final class CommonConfig {
         static void define(ForgeConfigSpec.Builder b) {
             b.push("chronometer");
             capacityChronometer = anInt(b, "capacity", 0, "The amount of fuel that the Chronometer can store.");
-            generationRate = anInt(b, "generation_rate", 36, "The amount of time it takes for the Chronometer to generate 1 chronon (in ticks).");
-            generationAmount = anInt(b, "generation_amount", 1, "The amount of chronons generated everytime the Chronometer does a tick of work.");
+            generationRate = anInt(b, "generation_rate", 36, "The amount of time it takes for the Chronometer to generate 1 chroniton (in ticks).");
+            generationAmount = anInt(b, "generation_amount", 1, "The amount of chronitons generated everytime the Chronometer does a tick of work.");
             b.pop();
         }
 
@@ -202,12 +202,12 @@ public final class CommonConfig {
         static void define(ForgeConfigSpec.Builder b) {
             b.push("metronome");
             capacityMetronome = anInt(b, "capacity", 6000, "The amount of fuel that the Chronometer can store.");
-            generationRate = anInt(b, "generation_rate", 24, "The amount of time it takes for the Chronometer to generate 1 chronon (in ticks).");
-            generationAmount = anInt(b, "generation_amount", 1, "The number of chronons generated everytime the Chronometer does a tick of work.");
-            scaleGeneration = b.comment("Whether or not the number of chronons generated per cycle is scaled to the number of metronomes placed")
+            generationRate = anInt(b, "generation_rate", 24, "The amount of time it takes for the Chronometer to generate 1 chroniton (in ticks).");
+            generationAmount = anInt(b, "generation_amount", 1, "The number of chronitons generated everytime the Chronometer does a tick of work.");
+            scaleGeneration = b.comment("Whether or not the number of chronitons generated per cycle is scaled to the number of metronomes placed")
                     .define("should_scale_generation", true);
-            transferRate = anInt(b, "transfer_rate", 20, "The number of chronons thats transferred to each internal slot or to a neighboring block per tick.");
-            jumpStartAmount = anInt(b, "jump_start_amount", 2000, "Whether or not the number of chronons generated per cycle is scaled to the number of metronomes placed");
+            transferRate = anInt(b, "transfer_rate", 20, "The number of chronitons thats transferred to each internal slot or to a neighboring block per tick.");
+            jumpStartAmount = anInt(b, "jump_start_amount", 2000, "Whether or not the number of chronitons generated per cycle is scaled to the number of metronomes placed");
             b.pop();
         }
 

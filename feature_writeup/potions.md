@@ -105,7 +105,7 @@ KubeJS's potion registry runs before any mod's mob effects exist, so potions for
 | Create Automatic Brewing (Mechanical Mixer + basin) | every mix and container conversion, rebuilt after MoreJS adds the pack's | 1000 mB | `potions.js` part 3 (postInit) |
 | Create mixer, dragon's breath | splash + 250 mB dragon's breath fluid -> lingering, **heated**; the item dragon's breath recipe is removed | 1000 mB | `DragonBreathBrewing` + `MechanicalMixerBlockEntityMixin` |
 | IE Mixer | every mix in REGULAR, SPLASH and LINGERING; per potion REGULAR + gunpowder -> SPLASH and SPLASH + dragon's breath item -> LINGERING; thick/mundane bases | 1500 mB (into lingering: 1000 mB) | `PotionRecipeGeneratorsMixin`, `PotionHelperMixin` |
-| IE Refinery, Lingerification | REGULAR or SPLASH + 250 mB `#forge:fluid/dragon_breath` -> LINGERING, 120 RF/t | 1500 mB | `Lingerification` + `data/creativeengineering/recipes/lingerification_list.json` |
+| IE Refinery, Lingerification | REGULAR or SPLASH + 250 mB `#forge:fluid/dragon_breath` -> LINGERING, 120 RF/t | 1000 mB | `Lingerification` + `data/creativeengineering/recipes/lingerification_list.json` |
 | IE Bottling Machine | 250 mB `create:potion` + glass bottle -> potion / splash / lingering item, per potion | 250 mB | [potion_bottling.js](../kubejs/data/creativeengineering/kubejs/engineering/potion_bottling.js) |
 | Create Spout / Item Drain | Create's own bottle fill and empty | 250 mB | Create |
 
@@ -174,11 +174,9 @@ line 66). Potion buckets and tipped arrows on these machines: [potion_buckets.md
 
 ### Findings (2026-10-18)
 
-- **F1. Batch sizes differ between machines.** DECIDED 2026-10-29 (owner): keep the IE Mixer's 1500 mB batch (TODO `potions/potions #2`; the brief's matching build drops Lingerification to 1000). Create 1000 mB; IE Mixer 1500 mB, but 1000 mB for the step
-  into lingering "so Create and IE stay in step"; Lingerification 1500 mB + 250 mB dragon's breath. So 250 mB of
-  dragon's breath makes 1000 mB of lingering in the Create mixer and 1500 mB in the Refinery, and one dragon's breath
-  bottle makes 1000 mB in the IE Mixer. Either is fine; the comment in the IE Mixer class implies they were meant to
-  line up.
+- **F1. Batch sizes differ between machines.** DECIDED 2026-10-29 (owner, `potions/potions #2`): one lingering rate
+  everywhere, 1000 mB per 250 mB of dragon's breath or per dragon's breath item: Create mixer, IE Mixer's step into
+  lingering, Lingerification. The IE Mixer keeps 1500 mB for regular and splash brewing.
 - **F2. Lingering from regular, only on the Refinery.** DECIDED 2026-10-29 (owner): keep the Refinery shortcut (TODO `potions/potions #3`, no change). Lingerification takes regular or splash; the Create
   mixer and the IE Mixer only convert splash (vanilla's rule). Keep the Refinery as the shortcut, or drop its
   regular -> lingering recipes.
@@ -264,7 +262,7 @@ Creative for setup, survival-like for the machines. Use JEI (R / U) and F3+H.
 - [ ] **PO-15 IE Mixer thick base:** 1500 mB thick + golden apple -> Health Boost (blocked before `PotionHelperMixin`).
 - [ ] **PO-16 IE Mixer lava vision:** 1500 mB lava + bone serpent tooth -> Lava Vision. Create mixer: 1000 mB lava +
   tooth, heated -> Lava Vision.
-- [ ] **PO-17 Lingerification:** IE Refinery, 1500 mB regular Resistance + 250 mB dragon's breath fluid -> 1500 mB
+- [ ] **PO-17 Lingerification:** IE Refinery, 1000 mB regular Resistance + 250 mB dragon's breath fluid -> 1000 mB
   lingering Resistance; same from splash.
 - [x] **PO-18 IE Bottling:** Bottling Machine, `create:potion` Resistance + glass bottles -> Potions of Resistance
   (250 mB each). Splash and lingering fluids give splash and lingering bottles. IE's own `immersiveengineering:potion`
@@ -283,6 +281,8 @@ Creative for setup, survival-like for the machines. Use JEI (R / U) and F3+H.
 - [x] **PO-25 Luck:** awkward + four-leaf clover -> Potion of Luck; + redstone -> long Luck. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
 - [x] **PO-26 Speed III:** Swiftness II + gazelle horn -> Speed III (AM), on the brewing stand and in the Create mixer. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
 - [ ] **PO-27 Burrowing:** awkward + truffle -> Burrowing, + redstone -> long, + glowstone -> Burrowing II, on the brewing stand, in the Create mixer and the IE Mixer; JEED shows the Burrowing and Weak Stomach descriptions (= FGD-18, FGD-37).
+- [ ] **PO-32 Lingerification rate:** IE Refinery, 1000 mB splash Resistance + 250 mB dragon's breath -> 1000 mB lingering
+  Resistance, as the Create mixer and the IE Mixer.
 
 ## 8. History
 

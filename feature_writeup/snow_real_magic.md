@@ -481,7 +481,7 @@ Built (part B, 2026-11-25, 4c), same tree:
   `SrmWorldTickMixin.java` (blizzards, snowfall turns the look on); `CreativeCompat.java` (client setup).
 - `melting/Melting.java` (`rollLayers`, salt source odds), `CompatConfig.java` (`saltMeltSnowLayers` 4,
   `saltSourceSnowLayerOdds`), `config/creativecommon-common.toml` (the live `[melting]` Compat copies on its next boot)
-  and `configs_edited/root_config/config/creativecompat-common.toml`; `tools/melting_test` checks.
+  and `configs_edited/root_config/creativeatmosphere-common.toml` (`[melting]` moved there); `tools/melting_test` checks.
 - Creative Delight `members/vintage/.../block/custom/SaltLayerBlock.java`.
 - `kubejs/data/immersive_weathering/block_growths/block_snowcover.json` (0.5).
 
