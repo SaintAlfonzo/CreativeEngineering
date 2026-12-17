@@ -130,7 +130,7 @@ through `cmd`.
 | `look` | `{"from": pos, "at": pos}` or `{"from": pos, "yaw": a, "pitch": b}`: teleports and sets rotation exactly. pos is `"x y z"` or `[x, y, z]`; `at` names the target block: a whole number aims at the block's center on that axis (+0.5), a decimal is the exact point. `from` is the eye: y exact, x and z as `at` (generators-and-tests #61) |
 | `wait` | Ticks (`20`), or `chunks` (every section in render distance compiled), `screen:<class>`, `jei` (JEI runtime ready), `resources` (no reload in progress). Always followed by 3 settle frames |
 | `slot` | Selects a hotbar slot |
-| `use` | Right-clicks the targeted block or the held item through `gameMode.useItemOn` / `useItem` (opens real GUIs: pickling jar, kettle, oven) |
+| `use` | Right-clicks as the game does: the targeted entity (`gameMode.interactAt`, then `interact`), else the targeted block, else the held item (`useItemOn` / `useItem`); `"entity"`, `"block"` or `"item"` force one (opens real GUIs: pickling jar, kettle, oven) |
 | `attack` | Left-click on the target (one swing) |
 | `screen` | `inventory`, `creative:<tab>`, `jei_recipes:<item>`, `jei_uses:<item>`, `jei_category:<uid>`, `close`; `jei_recipes:fluid:<id>` / `jei_uses:fluid:<id>` for a fluid (an id with no item but a fluid is taken as the fluid) |
 | `tooltip` | Opens the driver's stage screen: flat `#202020` background, the item at the center, its tooltip drawn by the normal path (so Legendary Tooltips, AppleSkin, KubeJS and our tooltip lines all run). Options: `shift`, `ctrl`, `advanced` (F3+H) | Option `"at": [x, y]` places the item at that share of the screen (0 to 1), for edge cases such as a tooltip that must flip left.

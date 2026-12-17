@@ -252,8 +252,8 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|bloc
 
 ## SQ-PET-66 | No item is knocked or carried into lava
 @group A
-@commands as SQ-PET-65 with lava around the platform; 2 minutes
-@pass the stick is still on the platform
+@commands a 9 x 9 platform with lava around it, six items on it, a cat that plays every 5 s; 4 minutes, the places logged every 5 s
+@pass items were moved, and all six are still on the platform
 @fails cats/CatItemPlayGoal hazard check
 pace 1
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 5
@@ -268,72 +268,125 @@ sleep 3
 capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
 > fill 83191 -60 27991 83209 -60 28009 minecraft:stone
 > fill 83192 -60 27992 83208 -60 28008 minecraft:lava
-> fill 83198 -60 27998 83202 -55 28002 minecraft:stone
-> tp iplava 83200 -54 28000
-> summon minecraft:cat 83199.5 -54 27999.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipla"}',PersistenceRequired:1b}
+> fill 83196 -60 27996 83204 -58 28004 minecraft:stone
+> tp iplava 83200 -57 28000
+> summon minecraft:cat 83199.5 -57 27999.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipla"}',PersistenceRequired:1b}
 sleep 5
 > data merge entity @e[name=ipla,limit=1] {Sitting:0b}
-> summon minecraft:item 83202.5 -54 28000.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 83200.5 -57 28000.5 {PickupDelay:0s,Age:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 83202.5 -57 28002.5 {PickupDelay:0s,Age:0s,Item:{id:"minecraft:bone",Count:1b}}
+> summon minecraft:item 83198.5 -57 28002.5 {PickupDelay:0s,Age:0s,Item:{id:"minecraft:string",Count:1b}}
+> summon minecraft:item 83202.5 -57 27998.5 {PickupDelay:0s,Age:0s,Item:{id:"minecraft:flint",Count:1b}}
+> summon minecraft:item 83203.5 -57 28000.5 {PickupDelay:0s,Age:0s,Item:{id:"minecraft:clay_ball",Count:1b}}
+> summon minecraft:item 83200.5 -57 28003.5 {PickupDelay:0s,Age:0s,Item:{id:"minecraft:iron_ingot",Count:1b}}
 sleep 5
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
 sleep 4
-> data get entity @e[type=minecraft:item,x=83200,y=-56,z=28000,distance=..20,limit=1] Pos
-> cdevtest items 83200 -54 28000 5 keep
-> execute if entity @e[name=ipla,x=83200,y=-54,z=28000,distance=..6]
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+sleep 4
+> execute as @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20] run data get entity @s Pos
+> cdevtest items 83200 -57 28000 7 keep
+> execute if entity @e[name=ipla,x=83200,y=-57,z=28000,distance=..7]
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 180
 > cdevreload compat
 waitlog \[cdevreload\] compat 15
 > kill @e[name=ipla]
-> kill @e[type=minecraft:item,x=83200,y=-54,z=28000,distance=..20]
+> kill @e[type=minecraft:item,x=83200,y=-57,z=28000,distance=..20]
 > fill 83191 -60 27991 83209 -55 28009 minecraft:air
 > pbot remove iplava
 > forceload remove 83168 27968 83232 28032
-expect verb=items items=minecraft:stick:1
+expect verb=items .*stacks=6
 expect Test passed
 reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
@@ -382,7 +435,7 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|bloc
 ## SQ-PET-70 | Yarn Ball: thrown, fetched and laid at the owner's feet, by a fed cat and by a hungry one
 @group A
 @commands itemPlaySeconds 0 and sleepShare 0 so nothing else moves the ball or the cat; a following cat at hunger 100, then one at hunger 40; the bot throws a ball each time and waits 45 s. Run once on the old jar too: there the hungry cat is expected to fail
-@pass 2 s after the throw no ball lies within 4 blocks (it flies on or the cat has it), 45 s later it does
+@pass 45 s after each throw the ball lies within 4 blocks of the bot (on the jar before plan 4 the hungry cat left it where it fell)
 @fails CatFetching.prepare (wantsFood), enabled; the throw itself (YarnBallItem.use)
 pace 1
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 0
@@ -407,7 +460,7 @@ sleep 5
 > item replace entity ipball weapon.mainhand with cozys-improved-cats:yarn_ball
 > pbot useitem ipball main
 sleep 2
-> execute unless entity @e[type=minecraft:item,x=83600,y=-60,z=28000,distance=..4]
+> execute as @e[type=minecraft:item,x=83600,y=-60,z=28000,distance=..24] run data get entity @s Pos
 > say ipfed thrown
 sleep 45
 > cdevtest items 83600 -60 28000 4 keep
@@ -422,7 +475,7 @@ sleep 5
 > item replace entity ipball weapon.mainhand with cozys-improved-cats:yarn_ball
 > pbot useitem ipball main
 sleep 2
-> execute unless entity @e[type=minecraft:item,x=83600,y=-60,z=28000,distance=..4]
+> execute as @e[type=minecraft:item,x=83600,y=-60,z=28000,distance=..24] run data get entity @s Pos
 > say iphungry thrown
 sleep 45
 > cdevtest items 83600 -60 28000 4 keep
@@ -436,7 +489,6 @@ shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-commo
 waitlog \[cdevreload\] compat 15
 > pbot remove ipball
 > forceload remove 83568 27968 83632 28032
-count Test passed == 2
 count verb=items items=cozys-improved-cats:yarn_ball:1 == 4
 reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 

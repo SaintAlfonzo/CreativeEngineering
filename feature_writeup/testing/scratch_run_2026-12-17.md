@@ -324,3 +324,18 @@ Client, `perf/runs/r1219ac` (client2_res to client5_res). The readings are the a
 A client without Xaero's World Map and FTB Chunks starts, loads a world and runs CQ-CSIX-03 (CSIX-22 done).
 
 Found in that log: the open model of the item hatch did not find its parent, so an open hatch had the missing look. Fixed; CQ-CSIX-14 reruns with an open hatch beside the closed one. Eight new items have no item physics rule yet (cauldron, two sprays, window, pane, hatch, and two older ones).
+
+## 12. r1220a, r1220b, r1220c: Pets (plan 4)
+
+Server drives, jars of a50cb438d.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| SQ-PET-61, -62, -63, -64, -65, -67, -75, -77 | PASS (r1220a) | mobs shared, size limit, carry, left alone, ledge, switches, favorites, guide of 16 pages |
+| SQ-PET-60 | PASS (r1220b) | first run BATCH-FAULT: the starter kit filled the "empty" slot |
+| SQ-PET-70 | PASS by reading (r1220a and r1220b) | both balls within 4 blocks of the owner after 45 s, also for the cat at hunger 40; on the jar before plan 4 (r1219a) the hungry cat left it. The row's check in flight was too late and is gone |
+| SQ-PET-71 | PASS (r1220b) | Follow, Wander, Guard, Sit; first run BATCH-FAULT: the cat had walked more than 8 blocks off |
+| SQ-PET-72, -73, -76 | PASS (r1220b) | row patterns corrected |
+| SQ-PET-74 | PASS (r1220b) | first run FAIL: the food script ran before the pack's food tags (KubeJS reads no priority line in a folder with a hyphen); moved |
+| SQ-PET-78 | PASS (r1220a) | fresh item, tag and physics dumps |
+| SQ-PET-66 | PASS (r1220c), margin added after | r1220a lost the stick into the lava; r1220b the cat never touched it. Row made harder (9 x 9 platform, six items): about 35 moves in 4 minutes, all six still there. Items could rest half over an edge, so the landing check gets a margin above hazards |

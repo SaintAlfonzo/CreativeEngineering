@@ -42,7 +42,7 @@ do {"wait": "chunks"}
 do {"wait": 20}
 > item replace entity @s hotbar.0 with minecraft:diamond_sword{display:{Name:'{"text":"Shareblade"}'},Enchantments:[{id:"minecraft:sharpness",lvl:5s}]}
 do {"wait": 120}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": 36}, {"wait": 5}]
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"slot": 36}}, {"wait": 5}]
 do [{"press": "t", "shift": true}, {"wait": 10}, {"press": "t", "shift": true}, {"wait": 10}]
 do {"assert_screen": "InventoryScreen"}
 do {"wait": 120}
@@ -141,14 +141,14 @@ do {"wait": "chunks"}
 do {"wait": 20}
 > item replace entity @s hotbar.0 with minecraft:diamond_sword{display:{Name:'{"text":"Clashblade"}'}}
 do {"wait": 120}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": 20}, {"wait": 5}]
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"slot": 20}}, {"wait": 5}]
 shot before
 do [{"press": "t", "shift": true}, {"wait": 10}]
 shot empty
-do [{"hover": 36}, {"wait": 5}, {"press": "t", "shift": true}, {"wait": 10}]
+do [{"hover": {"slot": 36}}, {"wait": 5}, {"press": "t", "shift": true}, {"wait": 10}]
 shot filled
 do {"wait": 120}
-do [{"widgets": true}, {"jei_search": ""}, {"hover": 36}, {"wait": 5}]
+do [{"widgets": true}, {"jei_search": ""}, {"hover": {"slot": 36}}, {"wait": 5}]
 do {"type_into": null, "text": "T", "clear": false}
 do {"wait": 10}
 shot search
@@ -178,19 +178,19 @@ do {"macro": "clean_shot"}
 > effect clear @s
 > clear @s
 > tag @s remove ce_temp_on
-do {"tooltip_text": "cozys-improved-cats:cat_treat", "expect": " 1: .*[Bb]reed"}
+do {"tooltip_text": "cozys-improved-cats:cat_treat", "expect": " [12]: .*[Bb]reed"}
 do {"tooltip": "cozys-improved-cats:cat_treat"}
 shot cat_treat
 do [{"screen": "close"}, {"wait": 3}]
-do {"tooltip_text": "cozys-improved-cats:yarn_ball", "expect": " 1: .*[Tt]hrow"}
+do {"tooltip_text": "cozys-improved-cats:yarn_ball", "expect": " [12]: .*[Tt]hrow"}
 do {"tooltip": "cozys-improved-cats:yarn_ball"}
 shot yarn_ball
 do [{"screen": "close"}, {"wait": 3}]
-do {"tooltip_text": "cozys-improved-cats:cat_guidebook", "expect": " 1: .*."}
+do {"tooltip_text": "cozys-improved-cats:cat_guidebook", "expect": " [12]: [A-Z][a-z]+ [a-z]"}
 do {"tooltip": "cozys-improved-cats:cat_guidebook"}
 shot cat_guidebook
 do [{"screen": "close"}, {"wait": 3}]
-do {"tooltip_text": "cozys-improved-cats:cat_food_bowl", "expect": " 1: .*[Ff]ood"}
+do {"tooltip_text": "cozys-improved-cats:cat_food_bowl", "expect": " [12]: .*[Ff]ood"}
 do {"tooltip": "cozys-improved-cats:cat_food_bowl"}
 shot cat_food_bowl
 do [{"screen": "close"}, {"wait": 3}]

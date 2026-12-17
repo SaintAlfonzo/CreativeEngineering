@@ -21,6 +21,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.CreativeModeTab;
@@ -364,7 +365,7 @@ final class Steps {
 		}
 	}
 
-	/** Right-click: {@code "auto"} uses the targeted block, else the held item; {@code "block"} / {@code "item"} force one. */
+	/** Right-click: {@code "auto"} uses the targeted entity or block, else the held item; {@code "entity"} / {@code "block"} / {@code "item"} force one. */
 	static class Use extends Step {
 		final String mode;
 
@@ -379,8 +380,16 @@ final class Steps {
 			if (ticks == 0) {
 				HitResult hit = mc.hitResult;
 				boolean onBlock = hit instanceof BlockHitResult b && b.getType() == HitResult.Type.BLOCK;
+				boolean onEntity = hit instanceof EntityHitResult e && e.getType() == HitResult.Type.ENTITY;
 				if (mode.equals("block") && !onBlock) throw new StepFailed("use: no block targeted");
-				if (onBlock && !mode.equals("item")) {
+				if (mode.equals("entity") && !onEntity) throw new StepFailed("use: no entity targeted");
+				if (onEntity && !mode.equals("item") && !mode.equals("block")) {
+					// as Minecraft.startUseItem: the exact spot first, then the entity, then the item
+					EntityHitResult eh = (EntityHitResult) hit;
+					InteractionResult r = mc.gameMode.interactAt(mc.player, eh.getEntity(), eh, InteractionHand.MAIN_HAND);
+					if (!r.consumesAction()) r = mc.gameMode.interact(mc.player, eh.getEntity(), InteractionHand.MAIN_HAND);
+					note = "on entity " + eh.getEntity().getType().builtInRegistryHolder().key().location() + " -> " + r;
+				} else if (onBlock && !mode.equals("item")) {
 					note = "on block " + ((BlockHitResult) hit).getBlockPos().toShortString() + " -> "
 							+ mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, (BlockHitResult) hit);
 				} else {
