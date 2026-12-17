@@ -325,7 +325,7 @@ A client without Xaero's World Map and FTB Chunks starts, loads a world and runs
 
 Found in that log: the open model of the item hatch did not find its parent, so an open hatch had the missing look. Fixed; CQ-CSIX-14 reruns with an open hatch beside the closed one. Eight new items have no item physics rule yet (cauldron, two sprays, window, pane, hatch, and two older ones).
 
-## 12. r1220a, r1220b, r1220c: Pets (plan 4)
+## 12. r1220a to r1220d: Pets (plan 4)
 
 Server drives, jars of a50cb438d.
 
@@ -339,3 +339,14 @@ Server drives, jars of a50cb438d.
 | SQ-PET-74 | PASS (r1220b) | first run FAIL: the food script ran before the pack's food tags (KubeJS reads no priority line in a folder with a hyphen); moved |
 | SQ-PET-78 | PASS (r1220a) | fresh item, tag and physics dumps |
 | SQ-PET-66 | PASS (r1220c), margin added after | r1220a lost the stick into the lava; r1220b the cat never touched it. Row made harder (9 x 9 platform, six items): about 35 moves in 4 minutes, all six still there. Items could rest half over an edge, so the landing check gets a margin above hazards |
+| SQ-PET-63, -65, -66 | PASS (r1220d) | rerun on Compat 44607fa99 with the edge margin (9e179c115): carry 13 checks, ledge 9, lava 8; all six items still on the platform |
+
+Client rerun r1220dc (2026-12-17 16:20), Devtools 0feeaff83 (use clicks entities), Compat 44607fa99, Engineering ea53976ce, Creative Common still 88c69c992:
+
+| ID | Verdict | Measured |
+|---|---|---|
+| CQ-CSIX-14 | OWNER | agent's reading: the open item hatch now shows its model (dark open slot), the closed one its grille, both on barrels; no purple and black. [shot](../../test_captures/judgement/qrun_r1219a_client_res/CQ-CSIX-14_hatch.png) |
+| CQ-PET-16 | OWNER, second shot rerun | agent's reading: first click shows "Linecat follows you. Link a Pet Bed for more modes" above the hotbar, clear of the health and food icons. Second shot BATCH-FAULT: the following cat walked out of the cross hair; row now puts it back before the second click. [first](../../test_captures/judgement/qrun_r1220a_client_res/CQ-PET-16_first.png) |
+| CQ-PET-12 | OWNER | agent's reading: shift+T on an empty slot toggles the trash slot lock ("Trash slot unlocked. Press SHIFT + t to lock it."); on the filled slot the lock state stays; the JEI search box stayed empty (driver focus, check by hand). [empty](../../test_captures/judgement/qrun_r1220a_client_res/CQ-PET-12_empty.png) |
+| CQ-PET-13 | BATCH-FAULT | Engineering ea53976ce needs a Creative Common class (recolor/PaletteSwap) the installed Common lacks: the startup load of the jars' client scripts threw NoClassDefFoundError, so no Creative Common or Compat tooltip ran (pack log: "global.tooltips missing"). Rerun after the Common install |
+| CQ-PET-10 | FAIL, product fix sent | shift+T on the hovered sword shared nothing: ShareKeys reads shift from the live keyboard (KeyModifier.isActive), not from the key event's modifiers, so a driven press (and any press the event carries alone) is ignored. Fix: read the event's modifiers (mod-integration #133) |

@@ -360,6 +360,13 @@ do {"target": true, "expect": "improved_cat"}
 do [{"use": true}, {"wait": 5}]
 shot first
 do {"wait": 60}
+# Following, the cat walks off (r1220dc): put it back in the cross hair before the second click.
+> tp @e[name=Linecat,limit=1] 8410.5 120 5.0
+> data merge entity @e[name=Linecat,limit=1] {NoAI:1b}
+do {"wait": 5}
+do {"look": {"from": "8410.5 121.62 3.0", "at": "8410.5 120.3 5.0"}}
+do {"wait": 5}
+do {"target": true, "expect": "improved_cat"}
 do [{"use": true}, {"wait": 5}]
 shot second
 > kill @e[type=!player,x=8396,y=110,z=-4,dx=28,dy=30,dz=28]
