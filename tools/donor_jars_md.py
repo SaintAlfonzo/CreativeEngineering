@@ -11,7 +11,7 @@ import csv, glob, io, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # project folder -> mod id of the jar a player installs (the folder's donor is needed only with that jar)
-OWNER = {'backportedTempad': 'tempad', 'creativeBrewing': 'creativebrewing', 'creativeCompat': 'creativecompat', 'creativeDelight': 'creativedelight', 'creativeWorldgen': 'creativeworldgen'}
+OWNER = {'backportedTempad': 'tempad', 'creativeBrewing': 'creativebrewing', 'creativeCompat': 'creativecompat', 'creativeDelight': 'creativedelight', 'creativeEngineering': 'creativeengineering', 'creativeWorldgen': 'creativeworldgen'}
 JAR = re.compile(r'new Jar\(\s*"([^"]+)",\s*"([0-9a-f]{40})",\s*Fetch\.(DIRECT|BROWSER|PACK),\s*"([^"]*)",\s*"((?:[^"\\]|\\.)*)"\)', re.S)
 CSV = os.path.join(ROOT, 'tools', 'donor_fetch', 'donors.csv')
 

@@ -50,6 +50,8 @@ public class CreativeEngineering {
 		// only, and only with Create, whose emptying recipes it reads.
 		if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient() && ModList.get().isLoaded("create")) {
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeengineering.compat.DrinkFluidEffects::onRecipesUpdated);
+			// Create 6 looks from the donor jar (donor/, client only)
+			com.SaintAlfonzo.creativeengineering.donor.Create6Looks.register(modEventBus);
 		}
 
 		LOGGER.info("[creativeengineering] loaded");

@@ -37,6 +37,7 @@ release); **Distant Horizons settings are player config**, never pushed after 1.
        R49, `mod-integration #170`).
      - Create 6.0.10 art (assets All Rights Reserved, code MIT): exact copies in `kubejs/assets/create/textures/` and
        Creative Engineering's `textures/item/transmitter.png` (plan_creative_oxidation.md R46; `create_6.md`).
+     - Create 6.0.10 is also a donor jar (Creative Engineering `donor/`, R90): downloaded by the client, never shipped.
    - No open TODO row says "Blocks the next release" (`python3 tools/todo.py find "Blocks the next release" --open`);
      report any to the owner before staging.
 2b. **Clean-up pass** (plan_process_overhaul.md P3.6, D10), before staging. Run the fixers, then the report:
