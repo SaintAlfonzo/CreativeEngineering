@@ -251,7 +251,7 @@ look p1 to p6: page number "of 12" to "of 16"; every page readable with no line 
 ## CQ-PET-15 | A cat carrying an item: the item sits at its mouth
 @group client
 @client true
-@commands itemPlaySeconds 5; an own standing cat and six sticks around it in a glass pen; ten shots two seconds apart
+@commands itemPlaySeconds 5 (cats play only within 10 blocks of their owner, so the pen lies inside that around the camera); an own standing cat and six sticks around it in a glass pen; ten shots two seconds apart
 @pass on at least one shot the cat walks with a stick at its mouth, not inside its body, not above its head, not jumping behind it
 @fails cats/CatItemPlayGoal carry position; client interpolation of the item; ItemPhysic's flat lay
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 5
@@ -274,22 +274,22 @@ do {"wait": 20}
 > tp @s 8370.5 120 2.5 0 10
 do {"wait": "chunks"}
 do {"wait": 20}
-> fill 8362 120 4 8378 122 18 minecraft:glass hollow
-> fill 8363 120 5 8377 122 17 minecraft:air
+> fill 8364 120 4 8377 122 13 minecraft:glass hollow
+> fill 8365 120 5 8376 122 12 minecraft:air
 > gamerule sendCommandFeedback true
 > data get entity @s UUID
 capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
 > gamerule sendCommandFeedback false
-> summon minecraft:cat 8370.5 120 10.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"Lookcat"}',PersistenceRequired:1b}
+> summon minecraft:cat 8370.5 120 8.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"Lookcat"}',PersistenceRequired:1b}
 do {"wait": 60}
 > data merge entity @e[name=Lookcat,limit=1] {Sitting:0b}
-> summon minecraft:item 8373.5 120 10.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
-> summon minecraft:item 8367.5 120 10.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
-> summon minecraft:item 8370.5 120 13.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
-> summon minecraft:item 8370.5 120 7.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
-> summon minecraft:item 8374.5 120 14.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
-> summon minecraft:item 8366.5 120 6.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
-do {"look": {"from": "8370.5 126.0 3.5", "at": "8370.5 120.3 10.5"}}
+> summon minecraft:item 8373.5 120 8.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 8367.5 120 8.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 8370.5 120 11.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 8370.5 120 6.0 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 8375.0 120 11.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+> summon minecraft:item 8366.0 120 6.5 {PickupDelay:0s,Item:{id:"minecraft:stick",Count:1b}}
+do {"look": {"from": "8370.5 124.62 5.5", "at": "8370.5 120.3 9.0"}}
 do {"wait": 300}
 shot c1 hide=hud
 do {"wait": 40}
