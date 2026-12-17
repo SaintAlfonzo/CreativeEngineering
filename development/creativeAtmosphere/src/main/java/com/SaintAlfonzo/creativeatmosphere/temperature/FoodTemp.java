@@ -26,10 +26,10 @@ import net.minecraftforge.registries.RegistryObject;
 /**
  * Food temperature (plan_cold_sweat.md 2.13, row temperature #19): eating or drinking an item in
  * {@code #creativeatmosphere:food/warm} gives Warmed (up 1 level, never past comfortable's top), in {@code food/cold}
- * Chilled (down 1 level, never past its bottom), in {@code food/spicy} Spicy (up 2 levels, no cap; it cancels every heat
- * penalty except damage), each for 3 minutes. Since row temperature #71 (CS-63, CS-118) Spicy is a short spell (30 s)
- * in which any heat damage is taken as burning damage at 2x, and a longer Heat Immunity (3 minutes) runs with it,
- * stopping lava, fire and other heat damage but not Spicy's burning ({@link EffectRules#heatHit}). The three are mob effects so the client sees them (the penalty handlers run on both sides). The offset is
+ * Chilled (down 1 level, never past its bottom), each for 3 minutes, in {@code food/spicy} Spicy for 30 s (CA-15, CA-16,
+ * row temperature #130): half a heart of {@link #SPICY_BURN} every 3 s past armor and shields, no damage from fire, lava or
+ * heatstroke, the heat penalties canceled, and the body rising to mid hot ({@link ClothingRules#spicyStep}). The three are
+ * mob effects so the client sees them (the penalty handlers run on both sides). The offset is
  * {@link ClothingRules#foodOffset}; Cold Sweat's own food temperatures arrive here through the bridge.
  */
 public final class FoodTemp {
@@ -38,9 +38,9 @@ public final class FoodTemp {
 
 	public static final TagKey<Item> WARM = tag("food/warm"), COLD = tag("food/cold"), SPICY = tag("food/spicy");
 
-	static RegistryObject<MobEffect> warmed, chilled, spicy, heatImmunity;
+	static RegistryObject<MobEffect> warmed, chilled, spicy;
 
-	/** Spicy's burning (row temperature #71): what heat damage becomes while Spicy runs; Heat Immunity does not stop it. */
+	/** Spicy's burning, acid from the inside (CA-16): past armor and so past shields; no fire damage, so nothing fireproof stops it. */
 	public static final net.minecraft.world.damagesource.DamageSource SPICY_BURN =
 			new net.minecraft.world.damagesource.DamageSource(CreativeAtmosphere.MOD_ID + ".spicy_burn").bypassArmor();
 
@@ -49,10 +49,9 @@ public final class FoodTemp {
 	}
 
 	static void register() {
-		warmed = TempEffects.EFFECTS.register("warmed", () -> new FoodEffect(MobEffectCategory.BENEFICIAL, 0xE8A040, false));
-		chilled = TempEffects.EFFECTS.register("chilled", () -> new FoodEffect(MobEffectCategory.BENEFICIAL, 0x9CD0F0, false));
-		spicy = TempEffects.EFFECTS.register("spicy", () -> new FoodEffect(MobEffectCategory.NEUTRAL, 0xD8401C, true));
-		heatImmunity = TempEffects.EFFECTS.register("heat_immunity", () -> new FoodEffect(MobEffectCategory.BENEFICIAL, 0xF0B030, false));
+		warmed = TempEffects.EFFECTS.register("warmed", () -> new FoodEffect(MobEffectCategory.BENEFICIAL, 0xE8A040));
+		chilled = TempEffects.EFFECTS.register("chilled", () -> new FoodEffect(MobEffectCategory.BENEFICIAL, 0x9CD0F0));
+		spicy = TempEffects.EFFECTS.register("spicy", () -> new SpicyEffect(0xD8401C));
 	}
 
 	private static boolean has(LivingEntity e, @Nullable RegistryObject<MobEffect> r) {
@@ -61,6 +60,12 @@ public final class FoodTemp {
 
 	public static boolean spicy(LivingEntity e) {
 		return has(e, spicy);
+	}
+
+	/** Seconds of Spicy left, this one included; 0 without it. */
+	static int spicySeconds(LivingEntity e) {
+		MobEffectInstance i = spicy(e) ? e.getEffect(spicy.get()) : null;
+		return i == null ? 0 : Math.max(1, (i.getDuration() + 19) / 20);
 	}
 
 	/**
@@ -108,9 +113,9 @@ public final class FoodTemp {
 
 	/** The offset food adds to this body value now (the meal's level I Warmed or Chilled; row temperature #102). */
 	public static double offset(LivingEntity e, double body) {
-		boolean w = amplifier(e, warmed) == 0, c = amplifier(e, chilled) == 0, s = has(e, spicy);
-		if (!w && !c && !s) return 0;
-		return ClothingRules.foodOffset(body, w, c, s, WorldTemperature.params());
+		boolean w = amplifier(e, warmed) == 0, c = amplifier(e, chilled) == 0;
+		if (!w && !c) return 0;
+		return ClothingRules.foodOffset(body, w, c, WorldTemperature.params());
 	}
 
 	/** Server: a finished eat or drink applies the item's food temperature. */
@@ -121,35 +126,16 @@ public final class FoodTemp {
 		UseAnim anim = stack.getUseAnimation();
 		if (anim != UseAnim.EAT && anim != UseAnim.DRINK) return;
 		int ticks = WorldTemperature.params().foodTicks;
-		if (stack.is(SPICY)) {
-			TempParams p = WorldTemperature.params();
-			give(e, spicy, p.spicyTicks);
-			if (p.heatImmunityTicks > 0) give(e, heatImmunity, p.heatImmunityTicks);
-		}
+		if (stack.is(SPICY)) give(e, spicy, WorldTemperature.params().spicyTicks);
 		else if (stack.is(WARM)) apply(e, true, ticks);
 		else if (stack.is(COLD)) apply(e, false, ticks);
 	}
 
-	/**
-	 * Heat damage (fire, lava, hot floor, heatstroke) while Spicy or Heat Immunity runs (row temperature #71): Spicy
-	 * takes it as burning damage at spicyBurn times; Heat Immunity stops it. Server side, before armor.
-	 */
+	/** Spicy holds fire immunity (CA-15): no damage from fire, lava, hot floors and heatstroke. Server side, before armor. */
 	static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
 		LivingEntity e = event.getEntity();
 		if (e.level.isClientSide) return;
-		net.minecraft.world.damagesource.DamageSource src = event.getSource();
-		if (src == SPICY_BURN) return;
-		boolean heat = src.isFire() || src == TempEffects.HEATSTROKE;
-		boolean s = has(e, spicy), immune = has(e, heatImmunity);
-		switch (EffectRules.heatHit(heat, s, immune)) {
-			case STOPPED -> event.setCanceled(true);
-			case BURN -> {
-				event.setCanceled(true);
-				float amount = (float) (event.getAmount() * WorldTemperature.params().spicyBurnFactor);
-				if (amount > 0) e.hurt(SPICY_BURN, amount);
-			}
-			default -> {}
-		}
+		if ((event.getSource().isFire() || event.getSource() == TempEffects.HEATSTROKE) && has(e, spicy)) event.setCanceled(true);
 	}
 
 	/** Warmed or Chilled for {@code ticks}; one replaces the other (Cold Sweat foods use this too). */
@@ -166,31 +152,48 @@ public final class FoodTemp {
 		e.addEffect(new MobEffectInstance(r.get(), ticks, 0, false, false, true));
 	}
 
-	/** Warmed, Chilled or Spicy. Spicy re-applies the level effect's attribute changes when it comes and goes. */
-	static final class FoodEffect extends MobEffect {
-		private final boolean refresh;
+	/** Warmed and Chilled. */
+	static class FoodEffect extends MobEffect {
 
-		FoodEffect(MobEffectCategory category, int color, boolean refresh) {
+		FoodEffect(MobEffectCategory category, int color) {
 			super(category, color);
-			this.refresh = refresh;
-		}
-
-		@Override
-		public void addAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
-			super.addAttributeModifiers(entity, map, amplifier);
-			if (refresh) LevelEffect.refresh(entity, map);
-		}
-
-		@Override
-		public void removeAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
-			super.removeAttributeModifiers(entity, map, amplifier);
-			if (refresh) LevelEffect.refresh(entity, map);
 		}
 
 		/** Milk does not wash out a meal's warmth or spice. */
 		@Override
 		public List<ItemStack> getCurativeItems() {
 			return new ArrayList<>();
+		}
+	}
+
+	/** Spicy: burns now and then, and re-applies the level effect's attribute changes when it comes and goes. */
+	static final class SpicyEffect extends FoodEffect {
+
+		SpicyEffect(int color) {
+			super(MobEffectCategory.NEUTRAL, color);
+		}
+
+		@Override
+		public boolean isDurationEffectTick(int duration, int amplifier) {
+			return EffectRules.spicyHit(duration, WorldTemperature.params());
+		}
+
+		@Override
+		public void applyEffectTick(LivingEntity entity, int amplifier) {
+			float amount = (float) WorldTemperature.params().spicyDamage;
+			if (!entity.level.isClientSide && amount > 0) entity.hurt(SPICY_BURN, amount);
+		}
+
+		@Override
+		public void addAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
+			super.addAttributeModifiers(entity, map, amplifier);
+			LevelEffect.refresh(entity, map);
+		}
+
+		@Override
+		public void removeAttributeModifiers(LivingEntity entity, AttributeMap map, int amplifier) {
+			super.removeAttributeModifiers(entity, map, amplifier);
+			LevelEffect.refresh(entity, map);
 		}
 	}
 }

@@ -293,9 +293,9 @@ public final class ClothingRules {
 
 	/**
 	 * Offset food adds to the body: warm food up to foodWarm but never past comfortable's top edge, cold food down to
-	 * foodCold but never past its bottom edge, spicy foodSpicy on top with no cap.
+	 * foodCold but never past its bottom edge.
 	 */
-	public static double foodOffset(double body, boolean warmed, boolean chilled, boolean spicy, TempParams p) {
+	public static double foodOffset(double body, boolean warmed, boolean chilled, TempParams p) {
 		double t = body;
 		if (warmed) {
 			double top = p.edges[3] - 0.01;
@@ -305,8 +305,42 @@ public final class ClothingRules {
 			double bottom = p.edges[2];
 			if (t > bottom) t = Math.max(bottom, t - p.foodCold);
 		}
-		if (spicy) t += p.foodSpicy;
 		return TempScale.clamp(t) - body;
+	}
+
+	/**
+	 * One second of Spicy (CA-15): the body rises in even steps to mid hot, reached as Spicy ends ({@code secondsLeft}
+	 * counts this one); a warmer body stays.
+	 */
+	public static double spicyStep(double body, int secondsLeft, TempParams p) {
+		double top = TempScale.center(TempScale.Level.HOT, p);
+		return body >= top ? body : body + (top - body) / Math.max(1, secondsLeft);
+	}
+
+	/** The body after a drift step while Spicy runs: not cooled on its way up to mid hot (CA-15). */
+	public static double spicyHold(double before, double after, TempParams p) {
+		return before <= TempScale.center(TempScale.Level.HOT, p) ? Math.max(before, after) : after;
+	}
+
+	// ── Frost Immunity and Fire Resistance (CA-7, CA-17) ────────────────
+
+	/**
+	 * The body after a drift step from {@code before} to {@code after}: Frost Immunity never lets it fall below mid chilly,
+	 * Fire Resistance never lets it rise above mid warm; already past it, it gets no further.
+	 */
+	public static double immunityHold(double before, double after, boolean frost, boolean fire, TempParams p) {
+		if (frost) after = Math.max(after, Math.min(before, TempScale.center(TempScale.Level.CHILLY, p)));
+		if (fire) after = Math.min(after, Math.max(before, TempScale.center(TempScale.Level.WARM, p)));
+		return after;
+	}
+
+	/** One second of them past their limit: back toward it, one level per {@code immunitySeconds}, and no further. */
+	public static double immunityStep(double body, boolean frost, boolean fire, TempParams p) {
+		double step = p.levelPoints / Math.max(0.05, p.immunitySeconds);
+		double low = TempScale.center(TempScale.Level.CHILLY, p), high = TempScale.center(TempScale.Level.WARM, p);
+		if (frost && body < low) return Math.min(low, body + step);
+		if (fire && body > high) return Math.max(high, body - step);
+		return body;
 	}
 
 	/** The soul sprout (row temperature #102, CS-137): the body {@code points} toward warm's middle, never past it. */

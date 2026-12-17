@@ -86,30 +86,15 @@ public final class EffectRules {
 		return Math.max(20, e.damageInterval);
 	}
 
-	/** What happens to a hit (CS-118, row temperature #71). */
-	public enum HeatHit {
-		/** Not heat damage, or nothing changes it. */
-		NORMAL,
-		/** Heat Immunity stops it. */
-		STOPPED,
-		/** Spicy: taken as burning damage, spicyBurnFactor times as much (Heat Immunity does not stop it). */
-		BURN
+	/** Spicy hurts now: every {@code spicyDamageTicks} while it lasts, the last time as it ends (CA-16; 10 times in 30 s). */
+	public static boolean spicyHit(int ticksLeft, TempParams p) {
+		int every = Math.max(1, p.spicyDamageTicks);
+		return ticksLeft % every == 1 % every;
 	}
 
-	/** A hit of heat damage (fire, lava, hot floor, heatstroke) while Spicy and Heat Immunity may be running. */
-	public static HeatHit heatHit(boolean heat, boolean spicy, boolean immune) {
-		if (!heat) return HeatHit.NORMAL;
-		if (spicy) return HeatHit.BURN;
-		return immune ? HeatHit.STOPPED : HeatHit.NORMAL;
-	}
-
-	/**
-	 * Frost or heat damage is skipped while it would double other damage: heat damage does not stack with fire or lava
-	 * (2.6), except when spicy food brought the burning (2.13: it stacks). Fire Resistance, a full Felsic set (EX-13)
-	 * and Ice Resistance keep it out.
-	 */
-	public static boolean heatDamageBlocked(boolean onFireOrLava, boolean spicy, boolean fireResistant) {
-		return fireResistant || (onFireOrLava && !spicy);
+	/** Heat damage is skipped while fire or lava already hurts (2.6), and under Fire Resistance or Spicy (CA-15). */
+	public static boolean heatDamageBlocked(boolean onFireOrLava, boolean fireImmune) {
+		return fireImmune || onFireOrLava;
 	}
 
 	public static boolean hungry(Level l) {

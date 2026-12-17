@@ -189,17 +189,18 @@ public final class TempParams {
 	public double acclimationDays = 3;
 
 	// ── food (2.13, row temperature #19), in points ─────────────────────
-	/** Warm foods: up, never past comfortable's top; cold foods: down, never past its bottom; spicy: up, no cap. */
-	public double foodWarm = 15, foodCold = 15, foodSpicy = 30;
+	/** Warm foods: up, never past comfortable's top; cold foods: down, never past its bottom. */
+	public double foodWarm = 15, foodCold = 15;
 	/** How long a food's temperature lasts, ticks (3 minutes). */
 	public int foodTicks = 3600;
 	/**
-	 * Spicy food (CS-63, CS-118; row temperature #71): a short Spicy spell (spicyTicks) turning heat damage into burning
-	 * damage at spicyBurnFactor, and a longer Heat Immunity (heatImmunityTicks) stopping lava, fire and other heat
-	 * damage but not Spicy's burning, running together.
+	 * Spicy food (CA-15, CA-16; row temperature #130): Spicy for spicyTicks; every spicyDamageTicks of it spicyDamage health
+	 * points (half a heart), past armor and shields. Fire and heat do no harm meanwhile, and the body rises to mid hot.
 	 */
-	public int spicyTicks = 600, heatImmunityTicks = 3600;
-	public double spicyBurnFactor = 2.0;
+	public int spicyTicks = 600, spicyDamageTicks = 60;
+	public double spicyDamage = 1.0;
+	/** Seconds per level that Frost Immunity and Fire Resistance bring a body back with that is past their limit (CA-17). */
+	public double immunitySeconds = 2.0;
 	/** Cold Sweat body units (-100 to 100) to points, for its waterskins and foods. */
 	public double coldSweatBodyPoints = 0.5;
 	/** The soul sprout's pull toward warm's middle runs over this many seconds (CS-195; 0 = at once). */

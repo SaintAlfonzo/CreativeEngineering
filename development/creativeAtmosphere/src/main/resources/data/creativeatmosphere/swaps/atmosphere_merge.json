@@ -5,6 +5,16 @@
 		"creativecalendar": "creativeatmosphere"
 	},
 	"replaces": {
+		"minecraft:fire_resistance": [
+			"creativeatmosphere:heat_immunity",
+			"creativeelements:heat_immunity"
+		],
+		"creativeatmosphere:frost_immunity": [
+			"cold_sweat:ice_resistance"
+		],
+		"creativeatmosphere:long_frost_immunity": [
+			"cold_sweat:long_ice_resistance"
+		],
 		"creativeatmosphere:falling_layer": [
 			"creativecompat:falling_layer"
 		],

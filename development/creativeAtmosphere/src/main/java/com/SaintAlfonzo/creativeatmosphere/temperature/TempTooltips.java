@@ -151,17 +151,22 @@ public final class TempTooltips {
 		};
 	}
 
-	/** Food lines: warm food up to comfortable's top, cold food down to its bottom, spicy on top (2.13). */
+	/** Food lines: warm food up to comfortable's top, cold food down to its bottom, spicy (2.13, CA-15). */
 	public static List<Line> food(boolean warm, boolean cold, boolean spicy, Style style, Unit unit, TempParams p) {
 		List<Line> out = new ArrayList<>();
 		double lv = p.levelPoints;
 		if (warm) out.add(raises(p.foodWarm / lv, p.edges[3], style, unit, p));
 		if (cold) out.add(lowers(p.foodCold / lv, p.edges[2], style, unit, p));
-		// Spicy (row temperature #71, CS-118): a short spell, then Heat Immunity running longer
+		// Spicy (row temperature #130, CA-15, CA-16): time and hearts lost
 		if (spicy) out.add(style == Style.SIMPLE ? Line.of("spicy_simple")
-				: Line.of("spicy", duration(p.spicyTicks), delta(p.foodSpicy / lv, unit, p), duration(p.heatImmunityTicks))
-						.tones(null, Level.HOT));
+				: Line.of("spicy", duration(p.spicyTicks), hearts(p)));
 		return out;
+	}
+
+	/** Hearts one Spicy costs: "5", "2.5". */
+	private static String hearts(TempParams p) {
+		double h = p.spicyTicks / Math.max(1, p.spicyDamageTicks) * p.spicyDamage / 2;
+		return h == Math.rint(h) ? String.valueOf((long) h) : String.format(java.util.Locale.ROOT, "%.1f", h);
 	}
 
 	/** Ticks as "30 s" or "3 min". */

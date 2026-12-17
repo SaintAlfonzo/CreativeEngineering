@@ -62,6 +62,8 @@ public final class TempEffects {
 		reg(Level.BURNING, 0xC8321E);
 		// Warmed, Chilled, Spicy (row temperature #19)
 		FoodTemp.register();
+		// Frost Immunity and its potions (row temperature #130)
+		FrostImmunity.registerEffect();
 		// Sticky (blockrunner #32)
 		Wetness.registerEffects();
 	}
@@ -74,8 +76,6 @@ public final class TempEffects {
 	public static final DamageSource HYPOTHERMIA = new DamageSource(CreativeAtmosphere.MOD_ID + ".hypothermia").bypassArmor();
 	public static final DamageSource HEATSTROKE = new DamageSource(CreativeAtmosphere.MOD_ID + ".heatstroke").bypassArmor();
 
-	private static final ResourceLocation ICE_RESISTANCE = new ResourceLocation("cold_sweat", "ice_resistance");
-
 	/** Effectively permanent: the body temperature takes it off; shown as ambient (the permanent column). */
 	private static final int DURATION = Integer.MAX_VALUE / 2;
 
@@ -83,6 +83,7 @@ public final class TempEffects {
 
 	public static void register(IEventBus modBus) {
 		EFFECTS.register(modBus);
+		FrostImmunity.register(modBus);
 		MinecraftForge.EVENT_BUS.addListener(TempEffects::onHurt);
 		MinecraftForge.EVENT_BUS.addListener(TempEffects::onBreakSpeed);
 		MinecraftForge.EVENT_BUS.addListener(TempEffects::onJump);
@@ -284,15 +285,13 @@ public final class TempEffects {
 	private static void hurt(ServerPlayer player, Level level, int grace, boolean spicy, EffectParams e) {
 		DamageSource source;
 		if (EffectRules.has(level, Feature.FROST_DAMAGE)) {
-			// Cold Sweat's Ice Resistance keeps the cold out (CS-57)
-			MobEffect ice = ForgeRegistries.MOB_EFFECTS.getValue(ICE_RESISTANCE);
-			if (ice != null && player.hasEffect(ice)) return;
+			// Frost Immunity keeps the cold out (CS-57, CA-7)
+			if (FrostImmunity.has(player)) return;
 			source = HYPOTHERMIA;
 		} else if (EffectRules.has(level, Feature.HEAT_DAMAGE)) {
-			// does not stack with fire or lava damage unless spicy food brought it (2.13); Fire Resistance (CS-57) keeps the
-			// heat out (the Felsic set's Fire Resistance was dropped, row temperature #90)
+			// does not stack with fire or lava damage; Fire Resistance (CS-57) and Spicy (CA-15) keep the heat out
 			boolean resist = player.hasEffect(MobEffects.FIRE_RESISTANCE);
-			if (EffectRules.heatDamageBlocked(player.isOnFire() || player.isInLava(), spicy, resist)) return;
+			if (EffectRules.heatDamageBlocked(player.isOnFire() || player.isInLava(), spicy || resist)) return;
 			source = HEATSTROKE;
 		} else {
 			return;
@@ -342,7 +341,7 @@ public final class TempEffects {
 	/** Trade-off (CS-33): damage reduction at chilly, cold and freezing; not on this pack's temperature damage. */
 	private static void onHurt(LivingHurtEvent event) {
 		DamageSource src = event.getSource();
-		if (src == HYPOTHERMIA || src == HEATSTROKE || src.isBypassMagic()) return;
+		if (src == HYPOTHERMIA || src == HEATSTROKE || src == FoodTemp.SPICY_BURN || src.isBypassMagic()) return;
 		Level level = activeLevel(event.getEntity());
 		double r = EffectRules.resistance(level, params());
 		if (r > 0) event.setAmount((float) (event.getAmount() * (1.0 - r)));

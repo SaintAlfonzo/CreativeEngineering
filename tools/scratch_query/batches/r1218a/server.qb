@@ -154,7 +154,7 @@ look ms of the three warps / 400: room_11160 and open_14400 at most 2 ms per tic
 @group A
 @commands `cdevtest reg` of frost_immunity (effect, potion) and heat_immunity (effect); brewing outputs of mundane + mint, the result + redstone, awkward + soul sprout, Fire Resistance + fermented spider eye; three real brewing stands (mundane + mint, awkward + soul sprout, awkward + nether wart as control of an unchanged bottle); bot c13 with Frost Immunity and c13b without, both in powder snow for 200 ticks
 @pass effect and two potions (normal, long) registered, no heat_immunity effect left; mundane + mint gives Frost Immunity, redstone the long one; soul sprout gives no Frost or Ice Resistance in the list and in a real stand (Cold Sweat's own stand recipe is gone too); the spider eye way is not there while mint is in the pack (CA-7); c13 TicksFrozen 0, c13b above 0
-@fails Creative Brewing potions.js (CS_POTION_MIXES, frost mix), Cold Sweat's PotionRecipes still registered, TempEffects / SnowFrost reading the old effect
+@fails Creative Brewing potions.js (FROST_POTION_MIXES), ColdSweatPotionRecipesMixin not applied (Cold Sweat's recipes back), TempEffects / SnowFrost not asking FrostImmunity.has
 @from batches/r1206cs/csw.qb
 @absent creativeatmosphere:frost_immunity creativeatmosphere:long_frost_immunity (new in this build)
 pace 0.5
@@ -213,7 +213,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown effe
 @group A
 @commands a bot drinks a `cold_sweat:ice_resistance` and one a `cold_sweat:long_ice_resistance` bottle; one eats an enchanted golden apple; a villager gets the effect by command; a villager is summoned with saved Heat Immunity under both old ids
 @pass Frost Immunity on all four and no cold_sweat:ice_resistance on any (CA-32: the old potions become Frost Immunity); the two summoned villagers have minecraft:fire_resistance (CA-14, "merge heat immunity into fire immunity")
-@fails the Potion.byName map, the MobEffectEvent.Applicable change, ApplyPotionEffects of Cold Sweat; heat_immunity lost = no `replaces` entry in swaps/atmosphere_merge.json for that id
+@fails ColdSweatPotionsMixin not applied (the old potions still registered, so swaps/atmosphere_merge.json and Common's PotionByNameRemapMixin leave them alone), FrostImmunity.onApplicable; heat_immunity lost = no `replaces` entry in swaps/atmosphere_merge.json for that id
 @absent creativeelements:heat_immunity creativeatmosphere:heat_immunity creativeatmosphere:frost_immunity cold_sweat:ice_resistance cold_sweat:long_ice_resistance (the first two are old ids, on purpose; the rest is newer than the dump)
 pace 0.5
 > forceload add 63264 30000 63295 30031
@@ -269,7 +269,7 @@ reject has the following entity data: \[.*(cold_sweat:ice_resistance|heat_immuni
 @group A
 @commands temperate climate set to 0.0 all year; bot f1 with Frost Immunity and f2 without for 3600 ticks, body values read; then f2 gets Frost Immunity, read after 2 s, 4 s and 10 s; climate set to 100.0: the same with Fire Resistance on f1 and then on f2
 @pass cold: f1 32.5 and never lower, f2 below 17.5; after the effect f2 rises about 15 points per 2 s and stops at 32.5; hot: f1 67.5 and never higher, f2 above 82.5; after the effect f2 falls about 15 points per 2 s and stops at 67.5 (CA-7, CA-17)
-@fails BodyTemperature.onPlayerTick (limits, the per-second step), TempConfig values of the limits
+@fails BodyTemperature.onPlayerTick (the per-second step), ClothingRules.immunityHold / immunityStep, config temperature.immunity.secondsPerLevel
 @absent creativeatmosphere:frost_immunity (new in this build)
 pace 0.3
 > forceload add 63296 30000 63327 30031
@@ -346,7 +346,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown effe
 @group A
 @commands comfortable climate, noon: c80 eats the first spicy food; c80a in diamond armor gets Spicy by command and blocks with a shield; c80f gets Spicy and stands in a fire for 4 s; c80n stands in a fire without Spicy; all vulnerable and hungry (no regeneration); read at 10 s and 34 s; then the climate at 100.0, c80n with a burning body gets Spicy, body read before and after 5 s
 @pass c80 has `creativeatmosphere:spicy` for 600 ticks at most, no heat_immunity and no fire_resistance in its effect list; c80, c80a and c80f each lose 10 health (9 to 10 hits of 1.0) over the 30 s, fire adds nothing to c80f (CA-15, CA-16); c80n loses health to the fire; c80's body is about 82.5 when Spicy ends and no higher; the burning body is not lowered by Spicy
-@fails FoodTemp (onFinish, onAttack, the Spicy second), EffectRules.heatHit, ClothingRules.foodOffset still adding 30
+@fails FoodTemp (onFinish, onAttack, SpicyEffect), EffectRules.spicyHit, ClothingRules.spicyStep / spicyHold
 @from batches/r1211/csw_new.qb
 @absent creativeatmosphere:spicy (registered after the last /dumpall)
 pace 0.3

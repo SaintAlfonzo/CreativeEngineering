@@ -38,7 +38,7 @@ public final class SoulFire {
 		}
 		entity.clearFire();
 		if (level.isClientSide) return true;
-		// heat damage, a warm block (CS-70, row temperature #73): fire resistance and Heat Immunity stop it; fire's
+		// heat damage, a warm block (CS-70, row temperature #73): Fire Resistance and Spicy stop it; fire's
 		// damage (1, vanilla fire block) at half its rate, once a second (CS-140)
 		if (!entity.fireImmune() && entity.tickCount % 20 == 0) entity.hurt(DamageSource.HOT_FLOOR, 1.0F);
 		if (entity instanceof Player player && WorldTemperature.enabled() && entity.tickCount % 20 == 0) {

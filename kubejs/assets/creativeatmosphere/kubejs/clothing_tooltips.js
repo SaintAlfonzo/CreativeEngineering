@@ -33,7 +33,7 @@ ItemEvents.tooltip(e => {
 	var cosmetic = Text.of(T.buildTooltipLine(['Works in a cosmetic armor slot', T.col.dark_gray]))
 	var foodWarm = named('Warming food', tone.warm, ': 1 level warmer for 3 minutes')
 	var foodCold = named('Cooling food', tone.chilly, ': 1 level cooler for 3 minutes')
-	var foodSpicy = named('Spicy food', tone.hot, ': 2 levels warmer for 3 minutes, no heat penalties')
+	var foodSpicy = named('Spicy food', tone.hot, ': burns half a heart every 3 seconds for 30 seconds; warms you to hot, fire and heat do not hurt')
 	e.addAdvancedToAll((item, advanced, text) => {
 		var w = item.hasTag(WARM), c = item.hasTag(COOL), m = item.hasTag(TEMPERATE)
 		if (w) text.add(item.hasTag(HOT) ? hot : warm)
@@ -68,5 +68,5 @@ JEIEvents.information(e => {
 	])
 	e.addItem(i.t_food_warm, [Text.of('Warming food: body temperature 1 level warmer for 3 minutes, never past comfortable.')])
 	e.addItem(i.t_food_cold, [Text.of('Cooling food: body temperature 1 level cooler for 3 minutes, never past comfortable.')])
-	e.addItem(i.t_food_spicy, [Text.of('Spicy food: body temperature 2 levels warmer for 3 minutes, with no limit. Heat penalties are gone while it lasts, but heat damage still hurts, 3 times as often and on top of fire and lava.')])
+	e.addItem(i.t_food_spicy, [Text.of('Spicy food: Spicy for 30 seconds. It burns you from the inside, half a heart every 3 seconds, past armor and shields. Fire, lava and heat do not hurt meanwhile, there are no heat penalties, and body temperature rises to hot.')])
 })

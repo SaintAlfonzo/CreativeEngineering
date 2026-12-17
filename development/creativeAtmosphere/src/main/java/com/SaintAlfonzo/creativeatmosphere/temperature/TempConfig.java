@@ -54,9 +54,9 @@ public final class TempConfig {
 	private final ForgeConfigSpec.BooleanValue acclimation;
 	private final ForgeConfigSpec.DoubleValue acclimationMax, acclimationShare, acclimationDays;
 	/** [temperature.food] (row temperature #19). */
-	private final ForgeConfigSpec.DoubleValue foodWarm, foodCold, foodSpicy, coldSweatBodyPoints;
-	private final ForgeConfigSpec.IntValue foodTicks, spicyTicks, heatImmunityTicks, soulSproutSeconds;
-	private final ForgeConfigSpec.DoubleValue spicyBurnFactor;
+	private final ForgeConfigSpec.DoubleValue foodWarm, foodCold, coldSweatBodyPoints;
+	private final ForgeConfigSpec.IntValue foodTicks, spicyTicks, spicyDamageTicks, soulSproutSeconds;
+	private final ForgeConfigSpec.DoubleValue spicyDamage, immunitySeconds;
 	public final ForgeConfigSpec.BooleanValue enabled, coldSweatWorld;
 	/** [temperature.effects], [temperature.grace], [temperature.frost] (phase 3). */
 	public final EffectConfig effects;
@@ -257,17 +257,21 @@ public final class TempConfig {
 				"temperatures. In points (15 = 1 level).").push("food");
 		foodWarm = dbl(b, "warm", "Warm food: up this much, never past comfortable's top.", d.foodWarm, 0, 100);
 		foodCold = dbl(b, "cold", "Cold food: down this much, never past comfortable's bottom.", d.foodCold, 0, 100);
-		foodSpicy = dbl(b, "spicy", "Spicy food: up this much while Spicy lasts, no cap; heat penalties except damage are canceled.", d.foodSpicy, 0, 100);
 		foodTicks = b.comment("How long it lasts, ticks (3600 = 3 minutes).").defineInRange("ticks", d.foodTicks, 1, 1_000_000);
-		spicyTicks = b.comment("Spicy food (CS-118): the Spicy spell, ticks (600 = 30 s); heat damage becomes burning damage,",
-				"spicyBurn times as much.").defineInRange("spicyTicks", d.spicyTicks, 1, 1_000_000);
-		spicyBurnFactor = dbl(b, "spicyBurn", "Spicy: heat damage taken as burning damage this many times as much.", d.spicyBurnFactor, 0, 20);
-		heatImmunityTicks = b.comment("Spicy food: Heat Immunity at the same time, ticks (3600 = 3 minutes); stops lava, fire and",
-				"other heat damage, not Spicy's burning.").defineInRange("heatImmunityTicks", d.heatImmunityTicks, 0, 1_000_000);
+		spicyTicks = b.comment("Spicy food: how long Spicy lasts, ticks (600 = 30 s). The body rises to the middle of hot by its end; fire,",
+				"lava and heatstroke do no damage meanwhile.").defineInRange("spicyTicks", d.spicyTicks, 1, 1_000_000);
+		spicyDamage = dbl(b, "spicyDamage", "Spicy: damage each time it burns, in health points (1 = half a heart), past armor and shields.",
+				d.spicyDamage, 0, 100);
+		spicyDamageTicks = b.comment("Spicy: ticks between two burns (60 = 3 s).").defineInRange("spicyDamageTicks", d.spicyDamageTicks, 10, 1200);
 		coldSweatBodyPoints = dbl(b, "coldSweatBodyPoints", "Cold Sweat body units (-100 to 100) to points, for its waterskins and foods.",
 				d.coldSweatBodyPoints, 0, 10);
 		soulSproutSeconds = b.comment("Soul sprout (CS-195): its pull toward warm's middle runs over this many seconds (0 = at once).")
 				.defineInRange("soulSproutSeconds", d.soulSproutSeconds, 0, 600);
+		b.pop();
+
+		b.comment("Frost Immunity keeps a player's body at the middle of chilly or warmer, Fire Resistance at the middle of warm or",
+				"cooler (not while Spicy).").push("immunity");
+		immunitySeconds = dbl(b, "secondsPerLevel", "A body already past that limit comes back one level in this many seconds.", d.immunitySeconds, 0.05, 600);
 		b.pop();
 
 		effects = new EffectConfig(b);
@@ -413,11 +417,11 @@ public final class TempConfig {
 		p.acclimationDays = acclimationDays.get();
 		p.foodWarm = foodWarm.get();
 		p.foodCold = foodCold.get();
-		p.foodSpicy = foodSpicy.get();
 		p.foodTicks = foodTicks.get();
 		p.spicyTicks = spicyTicks.get();
-		p.heatImmunityTicks = heatImmunityTicks.get();
-		p.spicyBurnFactor = spicyBurnFactor.get();
+		p.spicyDamageTicks = spicyDamageTicks.get();
+		p.spicyDamage = spicyDamage.get();
+		p.immunitySeconds = immunitySeconds.get();
 		p.coldSweatBodyPoints = coldSweatBodyPoints.get();
 		p.soulSproutSeconds = soulSproutSeconds.get();
 		return p;

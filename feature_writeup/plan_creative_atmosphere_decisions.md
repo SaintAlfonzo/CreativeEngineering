@@ -41,3 +41,17 @@ Asked 2026-12-17, from [the build brief](briefs/atmosphere_2026-12-17.md). The b
 The owner is away and asked for no prompts, so plan 2 is built with the safest default of each open item above. Each stays open for the owner:
 CA-Q8 2000 blocks; CA-Q9 12000, config up to 65536; CA-Q10 the owner's picked icon stays; CA-Q11 Spicy keeps canceling heat-level penalties;
 CA-Q12 config off, also shown while F3 is open; CA-Q13 number in the look-at tooltip only.
+
+Smaller choices the brief left open, also (agent default, 2026-12-17):
+
+- `temperature #136`: a space that is only too big is read again after 60 s; one tick reads at most 12000 blocks for mobs and kegs,
+  players never wait.
+- `temperature #150`: the number in the look-at tooltip is the surroundings where the player stands, the same as the gauge's.
+- `temperature #130`: Spicy first burns 3 s in and can kill; the Protection enchantment and Resistance still weaken it, as only
+  armor and shields are ruled out (CA-15).
+- `temperature #130`: burning hearts show during Spicy, at the burning level and while on fire without Fire Resistance; poison and
+  wither hearts stay.
+- `temperature #130`: Frost Immunity lasts 3:00, 6:00 with redstone (Cold Sweat's lengths). Without Neapolitan it is brewed from
+  Fire Resistance and a fermented spider eye.
+- `temperature #130`: Cold Sweat's two old potions are no longer registered, where the brief had them renamed and hidden in JEI;
+  old bottles load through the swap list like every other old id.

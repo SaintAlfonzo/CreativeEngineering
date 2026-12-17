@@ -143,7 +143,7 @@ look off_comfortable: no icons, gauge number as the World line; off_cold_gauge: 
 @group client
 @commands JEI search "Frost Immunity" and "Ice Resistance"; the brewing uses of mint leaves and of the soul sprout; the effect given, inventory shot
 @pass at least four results for Frost Immunity, none for Ice Resistance; mint leaves show Mundane Potion -> Frost Immunity; the soul sprout shows no brewing recipe; the effect's icon is the picked one (feature_writeup/cold_sweat/ice_resistance.png), name Frost Immunity, with a description
-@fails PotionBrewing mixes, the JEI hiding of cold_sweat potions, Cold Sweat's PotionRecipes, lang effect.creativeatmosphere.frost_immunity
+@fails Creative Brewing potions.js (FROST_POTION_MIXES), ColdSweatPotionsMixin and ColdSweatPotionRecipesMixin not applied, jeed-client.toml hidden_effects, lang effect.creativeatmosphere.frost_immunity
 @from batches/r1206cs/csw_client.qb
 @absent creativeatmosphere:frost_immunity (new in this build)
 do {"jei_search": "Frost Immunity", "expect": "n ([4-9]|\\d\\d)"}
@@ -176,7 +176,7 @@ look jei_mint: Mundane Potion + mint -> Frost Immunity; jei_soul_sprout: no brew
 @group client
 @commands tooltip text of the blazing chili; survival, hungry, eat one; effects read; the hearts shot during Spicy, then in plain fire, then after both
 @pass tooltip names Spicy and no Heat Immunity; after eating `creativeatmosphere:spicy` 500 to 600 ticks and neither heat_immunity nor fire_resistance listed; the hearts are drawn as burning hearts during Spicy (CA-16) and while on fire, plain afterwards; the screen is not covered by fire from Spicy
-@fails FoodTemp, TempTooltip, lang tooltip.creativeatmosphere.temp.spicy, the burning hearts mixin
+@fails FoodTemp, TempTooltips, BurningHeartsMixin / FrozenHeartsMixin, lang tooltip.creativeatmosphere.temp.spicy, the burning hearts mixin
 @from batches/r1211/csw_client.qb
 do {"macro": "clean_shot"}
 do {"tooltip_text": "farmersrespite:blazing_chili", "expect": "\\[?Spicy", "reject": "Heat Immunity"}

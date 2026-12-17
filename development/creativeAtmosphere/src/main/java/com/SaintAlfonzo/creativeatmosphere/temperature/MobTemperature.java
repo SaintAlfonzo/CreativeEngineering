@@ -610,7 +610,7 @@ public final class MobTemperature {
 			if (s.damageTicks >= o.damageEvery) {
 				int hits = Math.min(2, s.damageTicks / o.damageEvery);
 				s.damageTicks -= hits * o.damageEvery;
-				boolean blocked = o.cold ? iceResistant(mob) : mob.hasEffect(MobEffects.FIRE_RESISTANCE);
+				boolean blocked = o.cold ? FrostImmunity.has(mob) : mob.hasEffect(MobEffects.FIRE_RESISTANCE);
 				if (!blocked) mob.hurt(o.cold ? TempEffects.HYPOTHERMIA : TempEffects.HEATSTROKE, (float) (o.damage * hits));
 			}
 		} else {
@@ -647,11 +647,6 @@ public final class MobTemperature {
 
 	private static boolean pet(Mob mob) {
 		return mob instanceof TamableAnimal t && t.isTame() || mob instanceof AbstractHorse h && h.isTamed();
-	}
-
-	private static boolean iceResistant(LivingEntity e) {
-		var ice = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("cold_sweat", "ice_resistance"));
-		return ice != null && e.hasEffect(ice);
 	}
 
 	/** The world temperature this mob reads (2.8: animals and bugs fewer factors, water mobs only their water). */

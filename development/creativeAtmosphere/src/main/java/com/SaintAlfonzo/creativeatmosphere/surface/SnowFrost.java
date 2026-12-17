@@ -72,7 +72,7 @@ public final class SnowFrost {
 	 */
 	@Nullable
 	public static Boolean canFreeze(LivingEntity e) {
-		if (iceResistant(e)) return Boolean.FALSE; // Cold Sweat's Ice Resistance stops all freezing (temperature #38)
+		if (com.SaintAlfonzo.creativeatmosphere.temperature.FrostImmunity.has(e)) return Boolean.FALSE; // rows temperature #38, #130
 		if (com.SaintAlfonzo.creativeatmosphere.temperature.FrozenMobs.immune(e)) return Boolean.FALSE; // row temperature #140
 		if (!(e instanceof Player player) || !on() || player.isSpectator()) return null;
 		if (player.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) return null;
@@ -89,21 +89,6 @@ public final class SnowFrost {
 		boolean[] warm = new boolean[FEET_UP.length];
 		for (int i = 0; i < FEET_UP.length; i++) warm[i] = player.getItemBySlot(FEET_UP[i]).is(ItemTags.FREEZE_IMMUNE_WEARABLES);
 		return !SnowPileMath.frostProtected(warm, pieces);
-	}
-
-	private static final net.minecraft.resources.ResourceLocation ICE_RESISTANCE =
-			new net.minecraft.resources.ResourceLocation("cold_sweat", "ice_resistance");
-	@Nullable
-	private static net.minecraft.world.effect.MobEffect iceEffect;
-	private static boolean iceLooked;
-
-	/** Under Cold Sweat's Ice Resistance (looked up once; absent without Cold Sweat). */
-	static boolean iceResistant(LivingEntity e) {
-		if (!iceLooked) {
-			iceEffect = net.minecraftforge.registries.ForgeRegistries.MOB_EFFECTS.getValue(ICE_RESISTANCE);
-			iceLooked = true;
-		}
-		return iceEffect != null && e.hasEffect(iceEffect);
 	}
 
 	/** Powder snow blocks from the feet up (0 to 3). */

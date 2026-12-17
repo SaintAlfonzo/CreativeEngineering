@@ -34,7 +34,7 @@ public final class BodyTemperature {
 	}
 
 	/**
-	 * The value levels are read from (phase 4): the body plus food (Warmed, Chilled, Spicy; row temperature #19), minus
+	 * The value levels are read from (phase 4): the body plus food (Warmed, Chilled; row temperature #19), minus
 	 * the acclimation shift (CS-59).
 	 */
 	public static double felt(Player player) {
@@ -126,10 +126,19 @@ public final class BodyTemperature {
 		soulSproutSecond(player, p);
 		// a full Felsic set: the body never falls past chilly (row temperature #90)
 		// the body drifts once every DRIFT_SECONDS at that many steps (CS-136: every 3 s at 3x the step)
+		int spicy = FoodTemp.spicySeconds(player);
+		// Fire Resistance's limit waits for Spicy's end (CA-15)
+		boolean frost = FrostImmunity.has(player), fire = spicy == 0 && player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
 		if (player.tickCount % (20 * DRIFT_SECONDS) < 20) {
-			set(player, ClothingRules.felsicFloor(TempCurves.drift(get(player), target, DRIFT_SECONDS, factor, p),
-					Clothing.felsicShare(player, p), p));
+			double before = get(player);
+			double after = ClothingRules.felsicFloor(TempCurves.drift(before, target, DRIFT_SECONDS, factor, p),
+					Clothing.felsicShare(player, p), p);
+			if (spicy > 0) after = ClothingRules.spicyHold(before, after, p);
+			set(player, ClothingRules.immunityHold(before, after, frost, fire, p));
 		}
+		// each second: Spicy's rise to mid hot, Frost Immunity and Fire Resistance back to their limit (row temperature #130)
+		if (spicy > 0) set(player, ClothingRules.spicyStep(get(player), spicy, p));
+		if (frost || fire) set(player, ClothingRules.immunityStep(get(player), frost, fire, p));
 		// phase 3: the level effect, damage, grace and the HUD state follow the new value (TempEffects)
 		if (player instanceof net.minecraft.server.level.ServerPlayer sp) TempEffects.second(sp);
 	}

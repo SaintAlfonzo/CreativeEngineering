@@ -9,7 +9,7 @@ import com.SaintAlfonzo.creativeatmosphere.temperature.TempScale.Level;
 /**
  * Headless checks of the phase 4 rules (plan_cold_sweat.md 2.7, 2.13, EX-11, EX-13, CS-59, SN-7 to SN-9; rows
  * temperature #8, #18, #19, blockrunner #29) against the shipped defaults. Run by tools/test_temperature.sh.
- * Test ids: CSW-H01 armor families, H02 insulation, H03 Warmth and Frigidness, H04 acclimation, H05 food, H06 spicy (H27 Spicy and Heat Immunity), H07 deep
+ * Test ids: CSW-H01 armor families, H02 insulation, H03 Warmth and Frigidness, H04 acclimation, H05 food, H06 spicy (H27 Spicy itself), H61 Frost Immunity and Fire Resistance limits, H07 deep
  * snow frost pieces, H25 tooltip lines (row temperature #57, CS-117), H41 leather (CS-188, replaced by H49 comfortable equipment, CS-194), H42 Felsic per piece (CS-135),
  * H43 soul sprout (row temperature #102), H49 comfortable equipment (CS-194), H50 timed soul sprout (CS-195), H51 Sticky rules (CS-164).
  */
@@ -26,6 +26,7 @@ public final class ClothingRulesTest {
 		acclimation();
 		food();
 		spicy();
+		immunity();
 		snowFrost();
 		tooltips();
 		sticky();
@@ -261,14 +262,12 @@ public final class ClothingRulesTest {
 
 	// CSW-H05
 	static void food() {
-		near("warm food in the cold: 1 level", 15, ClothingRules.foodOffset(17.5, true, false, false, P));
-		near("warm food never past comfortable's top", 59.99 - 50, ClothingRules.foodOffset(50, true, false, false, P));
-		near("warm food when already warm: nothing", 0, ClothingRules.foodOffset(67.5, true, false, false, P));
-		near("cold food in the heat: 1 level", -15, ClothingRules.foodOffset(82.5, false, true, false, P));
-		near("cold food never past comfortable's bottom", -10, ClothingRules.foodOffset(50, false, true, false, P));
-		near("cold food when chilly: nothing", 0, ClothingRules.foodOffset(32.5, false, true, false, P));
-		near("spicy: 2 levels, no cap", 30, ClothingRules.foodOffset(67.5, false, false, true, P));
-		near("spicy clamps at 100", 5, ClothingRules.foodOffset(95, false, false, true, P));
+		near("warm food in the cold: 1 level", 15, ClothingRules.foodOffset(17.5, true, false, P));
+		near("warm food never past comfortable's top", 59.99 - 50, ClothingRules.foodOffset(50, true, false, P));
+		near("warm food when already warm: nothing", 0, ClothingRules.foodOffset(67.5, true, false, P));
+		near("cold food in the heat: 1 level", -15, ClothingRules.foodOffset(82.5, false, true, P));
+		near("cold food never past comfortable's bottom", -10, ClothingRules.foodOffset(50, false, true, P));
+		near("cold food when chilly: nothing", 0, ClothingRules.foodOffset(32.5, false, true, P));
 		near("Cold Sweat body units", -10, ClothingRules.fromColdSweatBody(-20, P));
 	}
 
@@ -290,20 +289,50 @@ public final class ClothingRulesTest {
 		eq("damage interval plain", 60, EffectRules.damageInterval(Level.BURNING, false, E, P));
 		eq("damage interval spicy burning: plain since CS-63 (row temperature #71)", 60, EffectRules.damageInterval(Level.BURNING, true, E, P));
 		eq("damage interval spicy freezing: plain", 60, EffectRules.damageInterval(Level.FREEZING, true, E, P));
-		eq("heat damage blocked in fire", true, EffectRules.heatDamageBlocked(true, false, false));
-		eq("spicy heat damage stacks with fire", false, EffectRules.heatDamageBlocked(true, true, false));
-		eq("fire resistance or felsic blocks", true, EffectRules.heatDamageBlocked(false, true, true));
-		// CSW-H27: Spicy and Heat Immunity (CS-118, row temperature #71)
-		EffectRules.HeatHit B = EffectRules.HeatHit.BURN, S = EffectRules.HeatHit.STOPPED, N = EffectRules.HeatHit.NORMAL;
-		eq("spicy: heat damage burns", B, EffectRules.heatHit(true, true, false));
-		eq("spicy and immunity together: still burns", B, EffectRules.heatHit(true, true, true));
-		eq("immunity alone stops heat", S, EffectRules.heatHit(true, false, true));
-		eq("immunity does not stop other damage", N, EffectRules.heatHit(false, false, true));
-		eq("nothing running: normal", N, EffectRules.heatHit(true, false, false));
-		check("spell short, immunity longer", P.spicyTicks < P.heatImmunityTicks);
-		near("burn 2x", 2.0, P.spicyBurnFactor);
-		eq("spicy tooltip durations", java.util.List.of("30 s", "+30", "3 min"),
+		eq("heat damage blocked in fire", true, EffectRules.heatDamageBlocked(true, false));
+		eq("heat damage without fire", false, EffectRules.heatDamageBlocked(false, false));
+		eq("Fire Resistance or Spicy blocks", true, EffectRules.heatDamageBlocked(false, true));
+		// CSW-H27: Spicy (CA-15, CA-16, row temperature #130)
+		int hits = 0, first = 0;
+		for (int left = P.spicyTicks; left >= 1; left--) {
+			if (!EffectRules.spicyHit(left, P)) continue;
+			if (hits++ == 0) first = P.spicyTicks - left;
+		}
+		eq("30 s of Spicy: 10 hits", 10, hits);
+		near("5 hearts", 10, hits * P.spicyDamage);
+		eq("the first after 3 s", 59, first);
+		for (double start : new double[] {5, 50, 80}) {
+			double body = start;
+			boolean rises = true;
+			for (int left = 30; left >= 1; left--) {
+				double next = ClothingRules.spicyStep(ClothingRules.spicyHold(body, body - 3, P), left, P);
+				rises &= next > body && next <= 82.5 + 1e-9;
+				body = next;
+			}
+			near("Spicy from " + start + ": mid hot at its end", 82.5, body);
+			check("Spicy from " + start + ": rises every second", rises);
+		}
+		near("a hotter body is not lowered", 95, ClothingRules.spicyStep(95, 1, P));
+		near("a hotter body drifts as usual", 92, ClothingRules.spicyHold(95, 92, P));
+		eq("spicy tooltip: time and hearts", java.util.List.of("30 s", "5"),
 				TempTooltips.food(false, false, true, TempTooltips.Style.EXACT, TempScale.Unit.PLUS_MINUS, P).get(0).args());
+	}
+
+	// CSW-H61: Frost Immunity and Fire Resistance limits (CA-7, CA-17, row temperature #130)
+	static void immunity() {
+		near("frost: drift stops at mid chilly", 32.5, ClothingRules.immunityHold(34, 29, true, false, P));
+		near("frost: no colder when below", 10, ClothingRules.immunityHold(10, 7, true, false, P));
+		near("frost: may warm up below", 12, ClothingRules.immunityHold(10, 12, true, false, P));
+		near("frost: heat untouched", 90, ClothingRules.immunityHold(85, 90, true, false, P));
+		near("fire: drift stops at mid warm", 67.5, ClothingRules.immunityHold(66, 70, false, true, P));
+		near("fire: no hotter when above", 90, ClothingRules.immunityHold(90, 93, false, true, P));
+		near("fire: cold untouched", 5, ClothingRules.immunityHold(8, 5, false, true, P));
+		near("neither: as drifted", 5, ClothingRules.immunityHold(8, 5, false, false, P));
+		near("frost: 1 level in 2 s", 15, ClothingRules.immunityStep(ClothingRules.immunityStep(0, true, false, P), true, false, P));
+		near("frost: stops at mid chilly", 32.5, ClothingRules.immunityStep(30, true, false, P));
+		near("fire: 1 level in 2 s", 85, ClothingRules.immunityStep(ClothingRules.immunityStep(100, false, true, P), false, true, P));
+		near("fire: stops at mid warm", 67.5, ClothingRules.immunityStep(70, false, true, P));
+		near("inside the limits: nothing", 50, ClothingRules.immunityStep(50, true, true, P));
 	}
 
 	// CSW-H07 (blockrunner #29)

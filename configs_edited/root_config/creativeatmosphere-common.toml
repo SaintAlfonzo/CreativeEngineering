@@ -1655,29 +1655,32 @@
 		#How long it lasts, ticks (3600 = 3 minutes).
 		#Range: 1 ~ 1000000
 		ticks = 3600
-		#Spicy: heat damage taken as burning damage this many times as much.
-		#Range: 0.0 ~ 20.0
-		spicyBurn = 2.0
-		#Spicy food: Heat Immunity at the same time, ticks (3600 = 3 minutes); stops lava, fire and
-		#other heat damage, not Spicy's burning.
-		#Range: 0 ~ 1000000
-		heatImmunityTicks = 3600
 		#Cold food: down this much, never past comfortable's bottom.
 		#Range: 0.0 ~ 100.0
 		cold = 15.0
-		#Spicy food (CS-118): the Spicy spell, ticks (600 = 30 s); heat damage becomes burning damage,
-		#spicyBurn times as much.
+		#Spicy food: how long Spicy lasts, ticks (600 = 30 s). The body rises to the middle of hot by its end; fire,
+		#lava and heatstroke do no damage meanwhile.
 		#Range: 1 ~ 1000000
 		spicyTicks = 600
-		#Spicy food: up this much while Spicy lasts, no cap; heat penalties except damage are canceled.
+		#Spicy: damage each time it burns, in health points (1 = half a heart), past armor and shields.
 		#Range: 0.0 ~ 100.0
-		spicy = 30.0
+		spicyDamage = 1.0
+		#Spicy: ticks between two burns (60 = 3 s).
+		#Range: 10 ~ 1200
+		spicyDamageTicks = 60
 		#Soul sprout (CS-195): its pull toward warm's middle runs over this many seconds (0 = at once).
 		#Range: 0 ~ 600
 		soulSproutSeconds = 15
 		#Cold Sweat body units (-100 to 100) to points, for its waterskins and foods.
 		#Range: 0.0 ~ 10.0
 		coldSweatBodyPoints = 0.5
+
+	#Frost Immunity keeps a player's body at the middle of chilly or warmer, Fire Resistance at the middle of warm or
+	#cooler (not while Spicy).
+	[temperature.immunity]
+		#A body already past that limit comes back one level in this many seconds.
+		#Range: 0.05 ~ 600.0
+		secondsPerLevel = 2.0
 
 	#Precipitation (CS-197): rain or snow is one answer from the biome's season type: its season value (gradient,
 	#day fluctuation, snow-season lowering) plus the time of day; snow below cold's top edge. Height never decides,
