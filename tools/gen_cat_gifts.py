@@ -230,7 +230,8 @@ def build():
 	for name, biomes in tags.items():
 		files[f'creativecompat/tags/worldgen/biome/cat_gift/{name}.json'] = {
 			'replace': False,
-			'values': [b if b.startswith('minecraft:') else {'id': b, 'required': False} for b in sorted(set(biomes))]}
+			# deep_warm_ocean is not a vanilla biome since 1.18: a mod's worldgen adds it back
+			'values': [b if b.startswith('minecraft:') and b != 'minecraft:deep_warm_ocean' else {'id': b, 'required': False} for b in sorted(set(biomes))]}
 
 	for b in sorted(overworld):
 		signature = sum(e['weight'] for e in entries if any(

@@ -19,7 +19,7 @@
 @family server/load/food
 @group A
 @commands Boot; `grep -n "\[cans\]\|\[food types\]\|\[placeable\]\|\[can servings\]\|\[mortar\]\|genPut\|genMerge" logs/kubejs/startup.log logs/kubejs/server.log \| head -20`; `grep -n "Error occurred while handling event" logs/latest.log \| head`
-@pass `[cans] registered N generated cans` (301 on r1130w2, 307 on r1120lr); `[food types] ... in 32 types` (food_catalog.md); `[placeable]` counts; `[can servings] 338 cans` (= the 338 keys of the record `kubejs/generation_scripts/food/can_servings.json`, written by `tools/gen_can_types.py`; 344 until the golden and gilded cans were removed 2026-11-23, food/types-and-tuning #26; fewer only if a can's mod is absent); `[mortar] 6 of 6 catalog crafts`; no "no ... member scripts loaded" error
+@pass `[cans] registered N generated cans` (301 on r1130w2, 307 on r1120lr); `[food types] ... in 32 types` (food_catalog.md); `[placeable]` counts; `[can servings] 336 cans` (= the 336 keys of the record `kubejs/generation_scripts/food/can_servings.json`, written by `tools/gen_can_types.py`; 338 until 2026-12-10, 344 until the golden and gilded cans were removed 2026-11-23, food/types-and-tuning #26; fewer only if a can's mod is absent); `[mortar] 6 of 6 catalog crafts`; no "no ... member scripts loaded" error
 @fails a member script did not load: check its `// requires:` mod id and that the jar loader honors `requires`; rerun `tools/test_gen_members.py`
 @reviewed 2026-11-30
 @from batches/r1102b/s3_A.qb
@@ -28,7 +28,7 @@ bootexpect \[cans\] registered \d+ generated cans
 bootexpect \[food types\] \d+ foods in 32 types
 bootexpect \[placeable\]
 # r1130w2 (2026-11-30): pinned to the record's 338 (recount: python3 -c on can_servings.json; a generator run changes both)
-bootexpect \[can servings\] 338 cans
+bootexpect \[can servings\] 336 cans
 bootexpect \[mortar\] 6 of 6 catalog crafts
 bootreject (?i)no .* member scripts loaded
 shell grep -hn "\[cans\]\|\[food types\]\|\[placeable\]\|\[can servings\]\|\[mortar\]\|genPut\|genMerge" logs/kubejs/startup.log logs/kubejs/server.log | head -20; true

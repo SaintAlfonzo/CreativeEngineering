@@ -80,7 +80,8 @@ expect #b has 7 \[wt4\]
 > kill @e[tag=wt4a]
 > kill @e[tag=wt4b]
 > scoreboard objectives remove wt4
-edit python3 "$INST/tools/scratch_query/qmodset.py" switch "$OUT" loot_alone
+# the switch carries the row's own config edits over (config_edits.csv); the last part reads the generated defaults
+edit rm -f "$OUT/config_edits.csv" && python3 "$INST/tools/scratch_query/qmodset.py" switch "$OUT" loot_alone
 restart
 bootreject (?i)(WanderingTrader(Spawner|Trades)Mixin|mixin.*WanderingTrader).*(error|fail|exception|could not)
 shell awk '/^\[wandering_trader\]/{f=1;next} /^\[/{f=0} f' config/creativeloot-common.toml | grep -E '^\s*enabled = false\s*$'

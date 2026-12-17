@@ -113,7 +113,10 @@ def files():
 					v['y'] = y
 				variants[f'facing={facing},part={part}'] = v
 		put(f'assets/creativecompat/blockstates/{block}.json', {'variants': variants})
-		put(f'data/creativecompat/loot_tables/blocks/{block}.json', {'type': 'minecraft:block', 'pools': [{
+		put(f'data/creativecompat/loot_tables/blocks/{block}.json', {
+			# the beds exist with Domestication Innovation only (Creative Common reads this key)
+			'forge:conditions': [{'type': 'forge:mod_loaded', 'modid': 'domesticationinnovation'}],
+			'type': 'minecraft:block', 'pools': [{
 			'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:item', 'name': f'creativecompat:{block}'}],
 			'conditions': [{'condition': 'minecraft:block_state_property', 'block': f'creativecompat:{block}', 'properties': {'part': '0'}},
 						   {'condition': 'minecraft:survives_explosion'}]}]})

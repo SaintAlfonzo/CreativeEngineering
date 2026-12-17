@@ -23,7 +23,7 @@
 ## SQ-PTH-01 | boot: no pass-through mixin error; [surface.passthrough] keys and 11 tier tables
 @family server/load/gameplay
 @group A
-@commands Boot; grep latest.log for `InsideBlocksMixin`, `MakeStuckInBlockMixin`, `Mixin apply failed`; read `config/creativecompat-common.toml`
+@commands Boot; grep latest.log for `InsideBlocksMixin`, `MakeStuckInBlockMixin`, `Mixin apply failed`; read `config/creativeatmosphere-common.toml`
 @pass no mixin error; `[surface.passthrough]` with `enabled`, `arrowLifeTicks`, `arrowLongLifeCap` and 11 tier tables
 @fails mixin SRG names (`m_20101_`, `m_7601_`); `CompatConfig.Surface.Passthrough`
 @from batches/r1115/pth_a0.qb
@@ -32,7 +32,7 @@
 bootreject Mixin apply failed
 bootreject InvalidMixin
 bootreject (InsideBlocksMixin|MakeStuckInBlockMixin).*(rror|xception|fail)
-shell grep -cE '^\s*\[surface\.passthrough\.[a-z_]+\]' config/creativecompat-common.toml; grep -nE '^\s*(enabled|arrowLifeTicks|arrowLongLifeCap)\s*=' config/creativecompat-common.toml | sed -n '1,40p' | grep -A0 -E 'arrow|enabled'; awk '/^\s*\[surface\.passthrough\]/{f=1} f&&/^\s*\[surface\.passthrough\./{ exit } f' config/creativecompat-common.toml | grep -E '='
+shell grep -cE '^\s*\[surface\.passthrough\.[a-z_]+\]' config/creativeatmosphere-common.toml; grep -nE '^\s*(enabled|arrowLifeTicks|arrowLongLifeCap)\s*=' config/creativeatmosphere-common.toml | sed -n '1,40p' | grep -A0 -E 'arrow|enabled'; awk '/^\s*\[surface\.passthrough\]/{f=1} f&&/^\s*\[surface\.passthrough\./{ exit } f' config/creativeatmosphere-common.toml | grep -E '='
 look shell: 11 tier tables; enabled, arrowLifeTicks, arrowLongLifeCap under [surface.passthrough]
 
 ## SQ-PTH-02 | cobweb tier: lone web -0.5, cube center -0.65, keeps moving, barbed wire hurts (razor wire added)
@@ -620,7 +620,7 @@ look 3 arrows stuck at x 1140, 1142, 1144
 > forceload add 992 976 1231 1215
 sleep 3
 > fill 1010 -60 1179 1012 -58 1181 minecraft:cobweb
-shell mkdir -p kubejs/data/creativecompat/tags/entity_types/passthrough/projectile && printf '{"replace":false,"values":["minecraft:snowball"]}' > kubejs/data/creativecompat/tags/entity_types/passthrough/projectile/exempt.json
+shell mkdir -p kubejs/data/creativeatmosphere/tags/entity_types/passthrough/projectile && printf '{"replace":false,"values":["minecraft:snowball"]}' > kubejs/data/creativeatmosphere/tags/entity_types/passthrough/projectile/exempt.json
 > reload
 sleep 25
 > summon minecraft:snowball 1004.5 -58.5 1180.5 {NoGravity:1b,Tags:["m15"]}
@@ -655,7 +655,7 @@ waitlog watch done c15e 20
 expect \[zpth\] w c15 t=\d+ minecraft:minecart.* pos=1011\.[78]\d+ \S+ \S+ mot=0\.0[1-9]
 expect \[zpth\] w c15 t=\d+ minecraft:minecart.* pos=1011\.(8[89]|9[01])\d \S+ \S+ mot=0\.000
 expect \[zpth\] w c15e t=\d+ minecraft:minecart.* pos=101[5-9]\.
-shell rm -f kubejs/data/creativecompat/tags/entity_types/passthrough/projectile/exempt.json
+shell rm -f kubejs/data/creativeatmosphere/tags/entity_types/passthrough/projectile/exempt.json
 > reload
 sleep 25
 expect PTH15-snowball-exempt$

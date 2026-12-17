@@ -80,8 +80,9 @@ if (global.has('better_beacons')) {
 	}
 }
 
-// Cat's Grace (mobs/tweaks #16): the potions are Creative Common's, the whisker Creative Compat's
-if (global.has(global.item.cat_whisker)) {
+// Cat's Grace (mobs/tweaks #16): the potions are Creative Common's, the whisker Creative Compat's, which has it with
+// Domestication Innovation only (its cats' nap and play)
+if (global.has(global.item.cat_whisker, 'domesticationinnovation')) {
 	CB_POTION_MIXES.push(
 		[global.item.cat_whisker, 'minecraft:strong_swiftness', 'creativecommon:cats_grace'],
 		[global.item.redstone,    'creativecommon:cats_grace',  'creativecommon:long_cats_grace'])

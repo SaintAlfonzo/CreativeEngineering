@@ -281,6 +281,9 @@ expect Unknown or incomplete command
 @pass `powergrid-common.toml` has `clientMirror = true` with its comment; `powergrid-server.toml` has `solverBackend = "JAVA"`, the `splittingsTransformers` key, a comment above `generatorCommutatorInertia`, no `TFMGConnectorPower`, no Cold Sweat section; `powergrid-client.toml` is not written on a dedicated server
 @fails `config/CCommon`, `CSolver`, `CGenerator`, `CElectricity`, `CServer` in the port; `ModdedConfigs.register` / `PowerGridImpl` config events
 @from batches/r1113/pwg0.qb
+# r1216s: the prep copies the instance's config/, powergrid-client.toml included, so "absent" could never show; delete it, boot again, then look
+edit rm -f config/powergrid-client.toml
+restart
 shell f=config/powergrid-common.toml; s=$(ls */serverconfig/powergrid-server.toml | head -1); echo "FILES $f $s"; grep -n -B3 -A2 -E 'clientMirror' $f; grep -n -B3 -A2 -E 'solverBackend|splittingsTransformers|generatorCommutatorInertia' $s; echo "TFMG $(grep -ci tfmg $f $s | paste -sd,)"; echo "COLDSWEAT $(grep -ci -E 'cold ?sweat' $f $s | paste -sd,)"; ls config/powergrid-client.toml 2>&1; true
 look shell output: clientMirror = true with a comment above; solverBackend = "JAVA"; splittingsTransformers key; comment above generatorCommutatorInertia; TFMG counts 0; Cold Sweat counts 0; powergrid-client.toml absent
 

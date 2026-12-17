@@ -81,20 +81,21 @@ reject \[cdevtest\] verb=\S+ .*error=
 ## SQ-LGM-05 | knife kills drop racks of mutton (sheep at 190)
 @family server/entities/food
 @group A
-@commands Summon 20 sheep, bot kills each with a knife in the main hand; again burning; again with a stone sword
+@commands Summon 60 sheep, bot kills each with a knife in the main hand; again burning; again with a stone sword
 @pass about half drop a Raw Rack of Mutton; burning ones the Cooked Rack; none with the sword (LGM-05, 06)
 @fails loot modifier (`data/forge/loot_modifiers`)
 @from batches/r1102b/s3_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-16
+# r1216s BF-FIX: 4 racks of 20 at the 50 % chance of global_loot_modifiers.json is a 0.6 % draw: 60 sheep per batch, 16 to 44 racks
 # r1120lr batch fault: x 180-210 z 500 was not loaded ('That position is not loaded' / verb=kill error=unloaded); the row loads its own chunks
 > forceload add 175 495 215 510
 sleep 3
-> cdevtest kill 190 -60 500 minecraft:sheep n=20 held=farmersdelight:iron_knife
-> cdevtest kill 190 -60 500 minecraft:sheep n=20 held=farmersdelight:iron_knife fire
-> cdevtest kill 190 -60 500 minecraft:sheep n=20 held=minecraft:stone_sword
-count verb=kill type=minecraft:sheep n=20 killed=20 == 3
-expect verb=kill drops=\S*largemeals:raw_mutton_rack:([5-9]|1[0-5])\b
-expect verb=kill drops=\S*largemeals:cooked_mutton_rack:([5-9]|1[0-5])\b
+> cdevtest kill 190 -60 500 minecraft:sheep n=60 held=farmersdelight:iron_knife
+> cdevtest kill 190 -60 500 minecraft:sheep n=60 held=farmersdelight:iron_knife fire
+> cdevtest kill 190 -60 500 minecraft:sheep n=60 held=minecraft:stone_sword
+count verb=kill type=minecraft:sheep n=60 killed=60 == 3
+expect verb=kill drops=\S*largemeals:raw_mutton_rack:(1[6-9]|[23]\d|4[0-4])\b
+expect verb=kill drops=\S*largemeals:cooked_mutton_rack:(1[6-9]|[23]\d|4[0-4])\b
 reject verb=kill drops=\S*cooked_mutton_rack:\d+,\S*raw_mutton_rack:
 count verb=kill drops=\S*mutton_rack: == 2
 look drops lines in order knife, knife burning, sword: about half of each knife batch drops a rack; the burning batch has no raw rack; the sword batch none

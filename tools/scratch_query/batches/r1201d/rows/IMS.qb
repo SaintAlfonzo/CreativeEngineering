@@ -67,7 +67,8 @@ look after the /reload the two [itemMerges] recipe lines (pack, creativedelight)
 @commands `/recipescan` (recipe_scan.js), grep `[jeiRemove]` for every purged id (banana, milk bottle, chocolate cake, diced potatoes, rocky dirt, the 7 coffee ids, pickled pickles, The Salt's salt, Vintage's salt block, a river wood id)
 @pass No recipe names a purged id; Gambler's Tea and the chocolate cake cutting recipe now under `creativedelight:`
 @fails A purged id left: the pair's group never ran (CD jar missing or member gate)
-@reviewed 2026-11-20
+@reviewed 2026-12-16
+# r1216s BF-FIX: the diet log and Biomancy digesting take any food by its nutrition (biomancy:food_nutrition), they name no item; every other use still fails
 > recipescan
 sleep 20
 shell grep -h "\[jeiRemove\]" logs/latest.log logs/kubejs/server.log | cut -c1-200 | tail -30; true
@@ -97,7 +98,7 @@ shell grep -h "\[jeiRemove\]" logs/latest.log logs/kubejs/server.log | cut -c1-2
 > cdevtest recipes chocolate_cake
 reject verb=makes item=\S+ n=[1-9]
 reject verb=uses item=\S+ alone=[1-9]
-reject verb=uses item=\S+ alone=\d+ shared=[1-9]
+reject verb=uses id=(?!biomancy:digesting/nutrient_paste_from_digesting_\w+_food |solraspberrypie:diet_log )\S+
 expect verb=recipes id=creativedelight:\S*gamblers_tea
 expect verb=recipes id=creativedelight:\S*chocolate_cake
 look verb=uses error lines (an id no longer registered) count as clean; the jeiRemove lines and the pickled pickles and river wood ids (not queried by id here) name no recipe left

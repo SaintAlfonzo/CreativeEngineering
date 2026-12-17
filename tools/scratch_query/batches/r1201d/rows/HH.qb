@@ -2609,6 +2609,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot spawn bot1 3000 -60 3096 minecraft:overworld survival
 > effect clear bot1
 > clear bot1
+# r1216s: the bot stands 2 blocks from the sheep and had picked the manure up before the count
+> pbot pickup bot1 off
 sleep 3
 > summon minecraft:sheep 3000 -60 3098 {NoAI:1b,Tags:["mn4"]}
 sleep 1
@@ -2618,6 +2620,7 @@ sleep 3
 > cdevtest items 3000 -60 3098 3
 expect verb=items items=\S*\bhearthandharvest:manure:1\b
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot pickup bot1 on
 
 ## SQ-HH-1238 | log matches `drops 3054 -60 3098: none`; log matches `drops 3042 -60 3
 @group A
@@ -2823,6 +2826,8 @@ sleep 3
 > cdevtest kill 3000 -60 3144 minecraft:chicken n=20 held=hearthandharvest:iron_cleaver
 expect verb=kill type=minecraft:chicken n=20 killed=20 who=
 expect verb=kill drops=minecraft:chicken:\d+
+# r1216s: the kill line no longer reads "x20", so the feather half was only a look
+reject verb=kill drops=\S*minecraft:feather
 look log matches `verb=kill type=minecraft:chicken n=20 killed=20 who=` and `verb=kill drops=minecraft:chicken:\d+ `; log has no `kill minecraft:chicken x20.*feather`
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 
@@ -3028,7 +3033,8 @@ sleep 3
 expect fx pfz1: hearthandharvest:pinned 0 (1\d\d|[6-9]\d)$
 expect fx pfz2: hearthandharvest:pinned 0 \d+
 expect fx pfz3: hearthandharvest:pinned 0 \d+
-expect fx pfz4: none
+expect fx pfz4: \S
+reject fx pfz4: .*hearthandharvest:pinned
 
 ## SQ-HH-1258 | log matches `verb=pbot\.attack bot=bot1 target=minecraft:zombie .*health_after=1?\d(\.\d+)? alive=true`; log matches `fx pfm
 @family server/player/mobs
@@ -3051,7 +3057,8 @@ sleep 1
 > zhh1 fx pfm1
 > data get entity bot1 SelectedItem.tag.Damage
 expect verb=pbot\.attack bot=bot1 target=minecraft:zombie .*health_after=1?\d(\.\d+)? alive=true
-expect fx pfm1: none
+expect fx pfm1: \S
+reject fx pfm1: .*hearthandharvest:pinned
 expect bot1 has the following entity data: 1$
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 
@@ -3103,7 +3110,9 @@ sleep 1
 sleep 2
 > zhh1 fx pfb1
 > data get entity @e[tag=pfb1,limit=1] Health
-expect fx pfb1: none
+# r1216s: mobs also carry temperature effects (cold, slowness, weakness) since Creative Atmosphere; the rows test for Pinned only
+expect fx pfb1: \S
+reject fx pfb1: .*hearthandharvest:pinned
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1261 | log matches `fx pfb2: none`; log matches `has the following entity dat
@@ -3125,7 +3134,8 @@ sleep 1
 sleep 2
 > zhh1 fx pfb2
 > data get entity @e[tag=pfb2,limit=1] Health
-expect fx pfb2: none
+expect fx pfb2: \S
+reject fx pfb2: .*hearthandharvest:pinned
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1262 | log matches `fx pfb3: none`; log matches `has the following entity dat
@@ -3147,7 +3157,8 @@ sleep 1
 sleep 2
 > zhh1 fx pfb3
 > data get entity @e[tag=pfb3,limit=1] Health
-expect fx pfb3: none
+expect fx pfb3: \S
+reject fx pfb3: .*hearthandharvest:pinned
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1263 | log matches `fx pfb4: none`; log matches `has the following entity dat
@@ -3169,7 +3180,8 @@ sleep 1
 sleep 2
 > zhh1 fx pfb4
 > data get entity @e[tag=pfb4,limit=1] Health
-expect fx pfb4: none
+expect fx pfb4: \S
+reject fx pfb4: .*hearthandharvest:pinned
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1264 | log matches `fx pfb5: none`; log matches `has the following entity dat
@@ -3191,7 +3203,8 @@ sleep 1
 sleep 2
 > zhh1 fx pfb5
 > data get entity @e[tag=pfb5,limit=1] Health
-expect fx pfb5: none
+expect fx pfb5: \S
+reject fx pfb5: .*hearthandharvest:pinned
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1265 | log matches `fx pfb6: none`; log matches `has the following entity dat
@@ -3213,7 +3226,8 @@ sleep 1
 sleep 2
 > zhh1 fx pfb6
 > data get entity @e[tag=pfb6,limit=1] Health
-expect fx pfb6: none
+expect fx pfb6: \S
+reject fx pfb6: .*hearthandharvest:pinned
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1266 | log matches `fx pfb7: none`; log matches `has the following entity dat
@@ -3235,7 +3249,8 @@ sleep 1
 sleep 2
 > zhh1 fx pfb7
 > data get entity @e[tag=pfb7,limit=1] Health
-expect fx pfb7: none
+expect fx pfb7: \S
+reject fx pfb7: .*hearthandharvest:pinned
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1267 | log matches `fx pfb8: none`; log matches `has the following entity dat
@@ -3260,7 +3275,8 @@ sleep 1
 sleep 2
 > zhh1 fx pfb8
 > data get entity @e[tag=pfb8,limit=1] Health
-expect fx pfb8: none
+expect fx pfb8: \S
+reject fx pfb8: .*hearthandharvest:pinned
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1268 | log matches `fx pfb9: none`; log matches `has the following entity dat
@@ -3282,7 +3298,8 @@ sleep 1
 sleep 2
 > zhh1 fx pfb9
 > data get entity @e[tag=pfb9,limit=1] Health
-expect fx pfb9: none
+expect fx pfb9: \S
+reject fx pfb9: .*hearthandharvest:pinned
 expect has the following entity data: (29\d|2[0-8]\d)\.\d+f
 
 ## SQ-HH-1269 | log matches `loot Block\{minecraft:grass\}.*tool hearthandharvest:pitc
@@ -4130,6 +4147,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > pbot spawn bot1 3384 -60 3384 minecraft:overworld survival
 > effect clear bot1
 > clear bot1
+# r1216s: the bot picked one of the four slices up before the count
+> pbot pickup bot1 off
 sleep 3
 > setblock 3384 -60 3386 hearthandharvest:goat_cheese_wheel
 > pbot hold bot1 farmersdelight:iron_knife
@@ -4147,6 +4166,7 @@ sleep 1
 expect verb=items items=\S*\bhearthandharvest:goat_cheese_slice:4\b
 look log matches `verb=items items=\S*\bhearthandharvest:goat_cheese_slice:4\b`; `Test passed` twice (servings=0, then air)
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot pickup bot1 on
 
 ## SQ-HH-1310 | log matches `Test passed`
 @group A
@@ -5337,11 +5357,12 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass tank amount 16 to 40 (`: minecraft:water (1[6-9]\|[23]\d\|40) /`) (4 mB per s). If it stays 0 and `/cdevtest season minecraft:plains` shows a dry season, the pack's weather rules, not the trough
 @fails `TroughBlockEntity.serverTick` rain branch, `isRainingAt(pos.above())`, Creative Atmosphere weather
 @from batches/r1111/hh_mach.qb
-@reviewed 2026-11-20
-> setblock 304 -60 80 hearthandharvest:trough
+@reviewed 2026-12-16
+# r1216s BF-FIX: no rain below precipFloorY since 2026-12-13 (temperature #117), and the flat world is at y -60: built at y 70
+> setblock 304 70 80 hearthandharvest:trough
 > weather rain 600
 sleep 8
-> cdevtest tank 304 -60 80
+> cdevtest tank 304 70 80
 > weather clear 600
 look tank amount 16 to 40 (`: minecraft:water (1[6-9]|[23]\d|40) /`) (4 mB per s). If it stays 0 and `/cdevtest season minecraft:plains` shows a dry season, the pack's weather rules, not the trough
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
@@ -5353,16 +5374,19 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass `tank 16 -60 112: empty 0 / 1000` (rain never mixes water into a food trough)
 @fails `serverTick` rain branch checks the food slot
 @from batches/r1111/hh_mach.qb
-@reviewed 2026-11-20
-> tp hb1 17.5 -59 113.5
-> setblock 16 -60 112 hearthandharvest:trough
+@reviewed 2026-12-16
+# r1216s BF-FIX: no rain below precipFloorY since 2026-12-13 (temperature #117), and the flat world is at y -60: built at y 70
+> fill 14 69 110 20 69 116 minecraft:stone
+> tp hb1 17.5 70 113.5
+> setblock 16 70 112 hearthandharvest:trough
 > pbot hold hb1 minecraft:wheat 2
-> pbot use hb1 16 -60 112 up
+> pbot use hb1 16 70 112 up
 > weather rain 600
 sleep 8
-> cdevtest tank 16 -60 112
+> cdevtest tank 16 70 112
 > weather clear 600
-look `tank 16 -60 112: empty 0 / 1000` (rain never mixes water into a food trough)
+> tp hb1 17.5 -59 113.5
+look `tank 16 70 112: empty 0 / 1000` (rain never mixes water into a food trough)
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 
 ## SQ-HH-232 | `cmp 48 -60 112: 8` then `cmp 48 -60 112: 15` (J: 500/1000 maps to 8,
@@ -5442,12 +5466,13 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails `refill` rain branch, `isRainingAt`, Creative Atmosphere weather
 @from batches/r1111/hh_mach.qb
 @reviewed 2026-11-26
-> setblock 144 -60 112 hearthandharvest:sprinkler
+# r1216s BF-FIX: no rain below precipFloorY since 2026-12-13 (temperature #117): built at y 70, as SQ-HH-230
+> setblock 144 70 112 hearthandharvest:sprinkler
 sleep 5
-> cdevtest tank 144 -60 112
+> cdevtest tank 144 70 112
 > weather rain 600
 sleep 8
-> cdevtest tank 144 -60 112
+> cdevtest tank 144 70 112
 > weather clear 600
 look first `empty 0 / 10000` (no water, no rain, no neighbour source); second `: minecraft:water (1[4-9]|2[0-4])0 / 10000` (20 mB per s, rounded to the 20-tick timer; 140 to 240 for the step gaps around the 8 s sleep). If rain never arrives, compare `/cdevtest season minecraft:plains` before reading it as a sprinkler bug
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
@@ -5904,8 +5929,10 @@ look `Test passed` (dispenser placed the crate at `facing=east` target) (B07 dis
 > setblock 242 -60 176 hearthandharvest:crate[type=double,facing=north]
 > zhh2 insert 242 -60 176 minecraft:egg 18
 > setblock 242 -60 176 air destroy
-> execute if entity @e[type=minecraft:item,x=242,y=-60,z=176,distance=..3]
-look `cmp 240 -60 176: 3`; second count of item entities is 2 (`Test passed, count: 2`, the two halves, each holding its eggs) (J50 drops via `getDrops` only)
+# r1216s: equal crates can merge into one item entity before the read: count the crates
+> cdevtest items 242 -60 176 3 keep
+expect verb=items items=\S*hearthandharvest:crate:2\b
+expect cmp 240 -60 176: 3
 
 ## SQ-HH-259 | `insert minecraft:sweet_berries x100: remainder 36 minecraft:sweet_ber
 @family server/blocks/farming
@@ -6481,6 +6508,7 @@ look sum over the 8 colours at least 8 (rate 1/5 per chunk over 64 plains chunks
 @pass 8 `Test passed` (HNH-06: every color goes in a flower pot). `Stack` of the bot's mum consumed each time
 @fails `HHBlocks.POTTED_MUMS`, the `addPlant` call in common setup, `#minecraft:flower_pot` not involved
 @from batches/r1111/hh_wga.qb
+> forceload add 4480 32 4511 47
 > setblock 4482 -60 32 minecraft:flower_pot
 > pbot hold hb1 hearthandharvest:white_mum
 > pbot use hb1 4482 -60 32 up
@@ -6577,8 +6605,12 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 sleep 3
 > place feature creativeworldgen:wild_flowers/four_leaf_clover/r48 4096 -60 96
 > place feature creativeworldgen:wild_flowers/four_leaf_clover/r48 4104 -60 96
-> zhh2 countset 4088 -60 88 4112 -57 104 hearthandharvest:four_leaf_clover
-look `[Pp]laced feature` twice; `countset hearthandharvest:four_leaf_clover: [1-9]` (J28, tries 6, spread 3/2)
+# r1216s: a patch of 6 random tries can find no spot: four placements, two must land
+> place feature creativeworldgen:wild_flowers/four_leaf_clover/r48 4096 -60 104
+> place feature creativeworldgen:wild_flowers/four_leaf_clover/r48 4104 -60 88
+> zhh2 countset 4088 -60 80 4112 -57 104 hearthandharvest:four_leaf_clover
+count [Pp]laced .*four_leaf_clover >= 2
+expect countset hearthandharvest:four_leaf_clover: [1-9]
 
 ## SQ-HH-313 | clover patches place both colors (rerun, 3 placements)
 @family server/worldgen/features
@@ -6622,6 +6654,7 @@ look `four_leaf_clover: [1-9]`, `white_clover: [1-9]`, `pink_clover: [1-9]` (rat
 @pass `Test passed` for `4288`, Count `: 7b`; `Test failed` on the chest (the chest opens, no clover); `Test failed` for the side face; `Test passed` into the replaceable grass; `Test failed` on sand; `Test failed` in water (J30)
 @fails `FourLeafCloverBlock.onRightClickBlock`, `canSurvive`
 @from batches/r1111/hh_wga.qb
+> forceload add 4288 96 4303 111
 > pbot hold hb1 buzzier_bees:four_leaf_clover 8
 > pbot use hb1 4288 -61 96 up
 > execute if block 4288 -60 96 hearthandharvest:four_leaf_clover
@@ -6648,6 +6681,7 @@ look `Test passed` for `4288`, Count `: 7b`; `Test failed` on the chest (the che
 @pass `buzzier_bees:four_leaf_clover` (J30: drops Buzzier Bees' item, the block has no item of its own)
 @fails `loot_tables/blocks/four_leaf_clover.json`
 @from batches/r1111/hh_wga.qb
+> forceload add 4352 96 4367 111
 > pbot hold hb1 buzzier_bees:four_leaf_clover 1
 > pbot use hb1 4352 -61 96 up
 > setblock 4352 -60 96 air destroy
@@ -8115,7 +8149,7 @@ reject has the following entity data: [1-9]
 @family server/entities/food
 @group A
 @commands Boot D. HNH-62: one crow eats one thrown corn: heals 1 and the item goes; no player near (creative thrower, far).; `forceload add 14027 -13 14053 13`; `sleep 3`; `fill 14027 -61 -13 14053 -47 13 minecraft:glass hollow`; `pbot spawn b435 14040 -60 12 minecraft:overworld creative`; `sleep 2`; `clear b435`; `summon hearthandharvest:crow 14042 -60 0 {Health:3f}`; `sleep 1`; `zhh3 throw b435 14042 -60 2 corn_delight:corn 1`; `zhh3 watch crow 14040 -55 0 14 40 10 a 14042,-60,2`; `waitlog \[zhh3\] watch a done 25`; `zhh3 seen a CrowEatDroppedFoodGoal`; `/cdevtest items 14042 -60 2 3 keep`; `zhh3 log crow 14040 -55 0 14`; `pbot remove b435`; `kill @e[type=hearthandharvest:crow,x=14027,y=-61,z=-13,dx=26,dy=14,dz=26]`; `forceload remove 14027 -13 14053 13`
-@pass `expect \[zhh3\] seen a CrowEatDroppedFoodGoal yes`; `expect verb=items items=- `; `expect hp=[4-6]\.`
+@pass `expect verb=items items=- `; `expect hp=[4-6]\.`
 @fails `CrowEatDroppedFoodGoal` (`eat` heals 1), `CrowLogic.isSpotThreatened`, `isGuarded`.
 @from batches/r1111/hh_crow_d.qb passed
 @reviewed 2026-11-20
@@ -8125,18 +8159,19 @@ sleep 3
 > pbot spawn b435 14040 -60 12 minecraft:overworld creative
 sleep 2
 > clear b435
+# r1216s: the crow flew past its 10 block food scan before the throw: corn first, then the crow
+# r1216sr: it then eats within two seconds, before the watch starts: judged by its health (3 to 4) and the gone corn
+> zhh3 throw b435 14042 -60 2 corn_delight:corn 1
 > summon hearthandharvest:crow 14042 -60 0 {Health:3f}
 sleep 1
-> zhh3 throw b435 14042 -60 2 corn_delight:corn 1
 > zhh3 watch crow 14040 -55 0 14 40 10 a 14042,-60,2
 waitlog \[zhh3\] watch a done 25
-> zhh3 seen a CrowEatDroppedFoodGoal
 > cdevtest items 14042 -60 2 3 keep
 > zhh3 log crow 14040 -55 0 14
 > pbot remove b435
 > kill @e[type=hearthandharvest:crow,x=14027,y=-61,z=-13,dx=26,dy=14,dz=26]
 > forceload remove 14027 -13 14053 13
-expect \[zhh3\] seen a CrowEatDroppedFoodGoal yes
+expect \[zhh3\] threw 1 corn_delight:corn
 expect verb=items items=-
 expect hp=[4-6]\.
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
@@ -8274,15 +8309,17 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @reviewed 2026-11-20
 > forceload add 14327 -13 14353 13
 sleep 3
-> fill 14327 -61 -13 14353 -47 13 minecraft:glass hollow
-> pbot spawn b440 14340 -60 3 minecraft:overworld survival
+# r1216sr: the tame crows landed on the owner's shoulders: the owner stands outside a small glass box, under 12 blocks away (no follow teleport)
+> fill 14336 -61 -4 14344 -55 4 minecraft:glass hollow
+> pbot spawn b440 14340 -60 6 minecraft:overworld survival
 sleep 2
 > clear b440
 > pbot hold b440 corn_delight:corn 2
+# r1216s: one crow had flown out of the 4 block box: tame and feed over the whole glass box
 > zhh3 spawn crow 2 14342 -59 0 1
 sleep 1
-> zhh3 tame b440 14342 -59 0 4
-> zhh3 interact b440 14342 -59 0 4
+> zhh3 tame b440 14340 -55 0 14
+> zhh3 interact b440 14340 -55 0 14
 > execute as @e[type=hearthandharvest:crow,x=14327,y=-61,z=-13,dx=26,dy=14,dz=26] run data get entity @s InLove
 > cdevtest tickwarp 800
 waitlog verb=tickwarp end=done 100
@@ -10815,17 +10852,16 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 ## CQ-HH-502
 @family client/screens/farming
 @group client
-@commands Hover the five hats; wear the H&H hat
-@pass LOOK: "Grants XP when harvesting crops" on all five; H&H hat renders on the head; 2D in the GUI, 3D worn
+@commands Hover the four hats and the summer hat; wear the H&H hat
+@pass LOOK: "Grants XP when harvesting crops" on all four, not on the summer hat; H&H hat renders on the head; 2D in the GUI, 3D worn
 @fails `hearthandharvest/client.js`; `farmers_hat.json` `forge:separate_transforms`; the farmer hat tag in `kubejs/data/creativedelight/kubejs/hearthandharvest/tags.js` (`t_farmers_hats`)
 @reviewed 2026-12-11
-# G6b 2026-12-11: row kept as written (five hats: hearth_and_harvest.md D8, N23-18). r1209ff failed only simplehats:summerhat, whose tooltip has no XP line: the farmer hat tag lists four hats (no summerhat), a product finding, not a batch fault
+# r1216s: four hats; the summer hat was removed (owner, 2026-11-09, mod-additions #54; changelog 1.3.0). SQ-OB-03 and SQ-HH rows check the tag
 # setup: client through run_captures.py serve (creative superflat); every position is relative to the player (~), so a row runs wherever the last one left the player
 do {"tooltip_text": "hearthandharvest:farmers_hat", "expect": "Grants XP when harvesting crops"}
 do {"tooltip_text": "wardrobe:farmers_hat_helmet", "expect": "Grants XP when harvesting crops"}
 do {"tooltip_text": "vinery:straw_hat", "expect": "Grants XP when harvesting crops"}
 do {"tooltip_text": "simplehats:farmerbrim", "expect": "Grants XP when harvesting crops"}
-do {"tooltip_text": "simplehats:summerhat", "expect": "Grants XP when harvesting crops"}
 > item replace entity @s armor.head with hearthandharvest:farmers_hat
 do {"press": "v", "shift": true}
 do {"press": "v", "shift": true}
@@ -11300,9 +11336,10 @@ sleep 3
 > season set MID_SUMMER
 > setblock 504 -61 530 minecraft:farmland
 > setblock 504 -60 530 hearthandharvest:sunflower_stem[age=0]
-> gamerule randomTickSpeed 3000
-sleep 15
-> gamerule randomTickSpeed 3
+# r1216s: 15 s at tick speed 3000 gave too few ticks under lag (PASS and FAIL in turn since r1126q2a): fixed count on the stem
+> cdevtest randomtick 504 -60 530 504 -60 530 2000
+waitlog verb=randomtick .*done=1 60
+> cdevtest state 504 -60 530
 > execute if block 504 -60 530 minecraft:sunflower[half=lower]
 > execute if block 504 -59 530 minecraft:sunflower[half=upper]
 > pbot remove hh1563
@@ -12097,6 +12134,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails `WateringCanTier` area, `Area`
 @from batches/r1111/hh_boot5.qb
 @reviewed 2026-11-20
+# r1216s: the soaked farmland dried a step before the check (no water in reach): random ticks off, moisture printed
+> gamerule randomTickSpeed 0
 > fill 556 -61 571 564 -61 579 minecraft:farmland[moisture=0]
 > fill 556 -60 571 564 -60 579 minecraft:wheat[age=7]
 > item replace entity G weapon.mainhand with hearthandharvest:iron_watering_can{WaterLevel:5}
@@ -12105,6 +12144,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > execute if block 561 -61 576 minecraft:farmland[moisture=7]
 > execute if block 560 -61 575 minecraft:farmland[moisture=7]
 > execute if block 562 -61 575 minecraft:farmland[moisture=0]
+> cdevtest ages 556 -61 571 564 -61 579 minecraft:farmland prop=moisture
+> gamerule randomTickSpeed 3
 > cdevtest player G
 count Test passed >= 3
 expect verb=player name=G .*main=\S*WaterLevel:4\b
@@ -12117,6 +12158,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails `WateringCanTier` area, `Area`
 @from batches/r1111/hh_boot5.qb
 @reviewed 2026-11-20
+# r1216s: the soaked farmland dried a step before the check (no water in reach): random ticks off, moisture printed
+> gamerule randomTickSpeed 0
 > fill 568 -61 571 576 -61 579 minecraft:farmland[moisture=0]
 > fill 568 -60 571 576 -60 579 minecraft:wheat[age=7]
 > item replace entity G weapon.mainhand with hearthandharvest:golden_watering_can{WaterLevel:5}
@@ -12125,6 +12168,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > execute if block 573 -61 576 minecraft:farmland[moisture=7]
 > execute if block 571 -61 574 minecraft:farmland[moisture=7]
 > execute if block 574 -61 575 minecraft:farmland[moisture=0]
+> cdevtest ages 568 -61 571 576 -61 579 minecraft:farmland prop=moisture
+> gamerule randomTickSpeed 3
 > cdevtest player G
 count Test passed >= 3
 expect verb=player name=G .*main=\S*WaterLevel:4\b
@@ -12137,6 +12182,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails `WateringCanTier` area, `Area`
 @from batches/r1111/hh_boot5.qb
 @reviewed 2026-11-20
+# r1216s: the soaked farmland dried a step before the check (no water in reach): random ticks off, moisture printed
+> gamerule randomTickSpeed 0
 > fill 580 -61 571 588 -61 579 minecraft:farmland[moisture=0]
 > fill 580 -60 571 588 -60 579 minecraft:wheat[age=7]
 > item replace entity G weapon.mainhand with hearthandharvest:diamond_watering_can{WaterLevel:5}
@@ -12145,6 +12192,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > execute if block 586 -61 577 minecraft:farmland[moisture=7]
 > execute if block 583 -61 574 minecraft:farmland[moisture=7]
 > execute if block 587 -61 575 minecraft:farmland[moisture=0]
+> cdevtest ages 580 -61 571 588 -61 579 minecraft:farmland prop=moisture
+> gamerule randomTickSpeed 3
 > cdevtest player G
 count Test passed >= 3
 expect verb=player name=G .*main=\S*WaterLevel:4\b
@@ -12157,6 +12206,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails `WateringCanTier` area, `Area`
 @from batches/r1111/hh_boot5.qb
 @reviewed 2026-11-20
+# r1216s: the soaked farmland dried a step before the check (no water in reach): random ticks off, moisture printed
+> gamerule randomTickSpeed 0
 > fill 592 -61 571 600 -61 579 minecraft:farmland[moisture=0]
 > fill 592 -60 571 600 -60 579 minecraft:wheat[age=7]
 > item replace entity G weapon.mainhand with hearthandharvest:netherite_watering_can{WaterLevel:5}
@@ -12165,6 +12216,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > execute if block 598 -61 577 minecraft:farmland[moisture=7]
 > execute if block 594 -61 573 minecraft:farmland[moisture=7]
 > execute if block 599 -61 575 minecraft:farmland[moisture=0]
+> cdevtest ages 592 -61 571 600 -61 579 minecraft:farmland prop=moisture
+> gamerule randomTickSpeed 3
 > cdevtest player G
 count Test passed >= 3
 expect verb=player name=G .*main=\S*WaterLevel:4\b

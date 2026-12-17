@@ -431,6 +431,18 @@ def trees(out, m):
 					log.append('donor folder left out: %s' % u.name)
 					continue
 				(srv / u.name).symlink_to(u)
+		# One merged upstream/ folder (releases #5), hard-linked by scratch_server.sh setup: take the jars
+		# out there ("goldenfood_upstream" or "goldenfood": every jar with goldenfood in its name) and stop the game from
+		# downloading them again (DonorJars nofetch), else a "donor missing" row boots.
+		gone = [j for j in sorted((srv / 'upstream').glob('*.jar')) if up == 'none' or any(
+			n == 'upstream' or n.removesuffix('_upstream') in j.name for n in m.get('noupstream', []))]
+		for j in gone:
+			j.unlink()
+		if gone:
+			log.append('donor jars left out: %s' % ', '.join(j.name for j in gone))
+			if m.get('noupstream'):
+				with open(srv / 'user_jvm_args.txt', 'a') as f:
+					f.write('-Dcreativeengineering.donorjars.nofetch=true\n')
 		log.append('donor folders: %s' % up)
 	for a, b in m.get('copy', []):
 		s, d = INST / a, srv / b

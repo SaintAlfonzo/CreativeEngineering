@@ -1225,10 +1225,12 @@ repeat 4
 > pbot use fst {H1+6} {H2} {H3+31} up
 end
 > data get entity fst Inventory
-> zcount {H1} {H2} {H3+31} {H1+6} {H2} {H3+31}
+> cdevtest state {H1} {H2} {H3+31}
+> cdevtest state {H1+3} {H2} {H3+31}
+> cdevtest state {H1+6} {H2} {H3+31}
 > setblock {H1+3} {H2} {H3+31} minecraft:air destroy
 sleep 3
-> zcount {H1+2} {H2} {H3+30} {H1+4} {H2+2} {H3+32}
+> cdevtest items {H1+3} {H2} {H3+31} 2
 expect id: "miners_delight:bowl_of_stuffed_squid"
 expect id: "miners_delight:plate_of_fake_meatloaf"
 expect id: "miners_delight:plate_of_glazed_arachnid_limbs"
@@ -1244,7 +1246,7 @@ sleep 10
 > data get block {H1} {H2} {H3+34}
 expect has the following block data: \{(?=.*id: "minecraft:hopper")(?=.*minecraft:apple)
 # copper cup part removed (r1126q R2 prescreen, 2026-11-26): Miner's cups were dropped on 2026-11-02 (owner), so miners_delight:copper_cup does not exist
-look feasts: 4 servings each into the right container (bowl / plate ids above; a "needs a X" refusal means the container is not a bowl: BATCH-FAULT, rerun with that item), the meatloaf block left as its leftover state in the first zcount line, its break drops only the leftover; sticky basket: apples in the hopper below (the basket collected them; the hopper pulls them within about 1 s, so the basket line may already be empty); copper cup on a cow (milk cup) and on a fish (nothing) need an entity use: CQ-MND-01
+look feasts: 4 servings each into the right container (bowl / plate ids above; a "needs a X" refusal means the container is not a bowl: BATCH-FAULT, rerun with that item), the meatloaf block left as its leftover state in the state lines, its break drops only the leftover; sticky basket: apples in the hopper below (the basket collected them; the hopper pulls them within about 1 s, so the basket line may already be empty); copper cup on a cow (milk cup) and on a fish (nothing) need an entity use: CQ-MND-01
 
 ## SQ-MDP-11 | Miner's haste / mining fatigue brews
 @feature display_delight
@@ -2348,12 +2350,12 @@ sleep 1
 expect LE03 swiftness cloud
 expect (?i)has the following entity data: .*(swiftness|minecraft:speed|Id: 1b)
 
-## SQ-LE-04 | luck / unluck brews: only the pack's six, none from fermented spider eye
+## SQ-LE-04 | luck / unluck brews: only the pack's five, none from fermented spider eye
 @family server/load/effects
 @feature potions
 @group A
 @commands probe `PotionBrewing.POTION_MIXES`
-@pass Exactly one mix each: awkward + clover -> luck, luck + redstone -> long_luck, luck + glowstone -> strong_luck, unluck + glowstone -> strong_unluck, awkward + silverfish bottle -> unluck, unluck + redstone -> long_unluck; none from luck + fermented spider eye (EF-05)
+@pass One mix each: awkward + clover -> luck, luck + redstone -> long_luck, luck + glowstone -> nothing (strong Luck needs a Fortune horseshoe, ruling DF7), unluck + glowstone -> strong_unluck, awkward + silverfish bottle -> unluck, unluck + redstone -> long_unluck; none from luck + fermented spider eye (EF-05)
 @fails `removeByPotion` wildcard
 @jars creativecommon
 @from batches/r1102b/s1_A.qb
@@ -2365,13 +2367,13 @@ expect (?i)has the following entity data: .*(swiftness|minecraft:speed|Id: 1b)
 expect verb=potion potion=minecraft:awkward ingredient=buzzier_bees:four_leaf_clover output="minecraft:potion
 expect verb=potion potion=minecraft:awkward ingredient=buzzier_bees:silverfish_bottle output="minecraft:potion
 expect verb=potion potion=minecraft:luck ingredient=minecraft:redstone output="minecraft:potion
-expect verb=potion potion=minecraft:luck ingredient=minecraft:glowstone_dust output="minecraft:potion
+expect verb=potion potion=minecraft:luck ingredient=minecraft:glowstone_dust output=nothing
 expect verb=potion potion=buzzier_bees:unluck ingredient=minecraft:redstone output="minecraft:potion
 expect verb=potion potion=buzzier_bees:unluck ingredient=minecraft:glowstone_dust output="minecraft:potion
 expect verb=potion potion=minecraft:luck ingredient=minecraft:fermented_spider_eye output=nothing
 reject registered=false
 reject verb=potion done=0
-look the potion ids on the six output lines (luck / unluck and their long_ / strong_ ids; "exactly one mix each" is not provable from a command: PotionBrewing.POTION_MIXES is private)
+look the potion ids on the five output lines (luck / unluck and their long_ / strong_ ids; "exactly one mix each" is not provable from a command: PotionBrewing.POTION_MIXES is private)
 
 ## SQ-LE-05 | no bedroll from leatherworkers
 @family server/blocks/effects

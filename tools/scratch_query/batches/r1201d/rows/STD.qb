@@ -15,7 +15,7 @@
 ## SQ-STD-01
 @group B
 @commands Boot a server with the jar and the pack's Quark; `/dumpall`
-@pass No `storagedelight` error in `logs/latest.log`; 140 `storagedelight:` blocks, 50 of them new; the 50 recipes load (`storagedelight:` recipe ids for the 36 stone countertops and 14 bamboo blocks)
+@pass No `storagedelight` error in `logs/latest.log`; 230 `storagedelight:` blocks (90 old, 50 new, 90 half cabinets of 2026-11-23); the 50 recipes load (`storagedelight:` recipe ids for the 36 stone countertops and 14 bamboo blocks)
 @fails Depends on: repackedStorage jar
 @reviewed 2026-11-16
 @absent storagedelight:bamboo_ (a registry regex prefix, not an id)
@@ -25,10 +25,10 @@ bootreject (?i)(ERROR|Exception).*storagedelight
 > cdevtest recipes storagedelight: max=1
 > cdevtest reg block ^storagedelight:.*countertop max=1
 > cdevtest reg block ^storagedelight:bamboo_ max=1
-expect verb=reg kind=block regex=\^storagedelight: n=140$
+expect verb=reg kind=block regex=\^storagedelight: n=230$
 expect verb=recipes text=storagedelight: n=([5-9]\d|\d{3,})
 reject \[cdevtest\] verb=\S+ done=0
-look recipe count at least the 50 new rows (36 stone countertops and 14 bamboo blocks: the countertop and bamboo reg counts); a different block count than 140: record it against storage_delight.md 5
+look recipe count at least the 50 new rows (36 stone countertops and 14 bamboo blocks: the countertop and bamboo reg counts); a different block count than 230: record it against storage_delight.md 5
 ## SQ-STD-02 | Storage Delight drawer and cabinets: 27 slots, dropped with contents (x 100..104; queue group B)
 @group B
 @commands `/give` and place a `storagedelight:bamboo_drawer`, a `storagedelight:oak_cabinet_with_polished_tuff_countertop` and a `storagedelight:warped_cabinet_with_stone_bricks_countertop`; open and close each, break with an axe

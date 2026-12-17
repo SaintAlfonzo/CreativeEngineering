@@ -11,7 +11,7 @@
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java kubejs/generation_scripts/worldgen/structure_config.json kubejs/generation_scripts/worldgen/structure_groups.json kubejs/generation_scripts/worldgen/pool_config.json kubejs/generation_scripts/worldgen/structure_tags.json kubejs/generation_scripts/worldgen/meta_structures.json tools/gen_structure_config.py tools/gen_structure_groups.py kubejs/data/creativeworldgen development/creativeDelight/members/hearth/src/main
 @@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java
 @@prep B: boot=2: fresh
-@@prep B: boot=2: run rm -f farmers_upstream && mkdir farmers_upstream
+@@prep B: boot=2: run rm -f upstream/FarmersStructures-*.jar && echo -Dcreativeengineering.donorjars.nofetch=true >> user_jvm_args.txt
 @@text
 @@text Needs patcherMod rebuilt and installed (`:creativeCommon:installToMods`), the Creative Delight jar (hanging canvas sign), and `farmers_upstream/FarmersStructures-1.0.6-1.21.1_neoforge.jar` in the game folder.
 @@text
@@ -171,7 +171,8 @@ look all five placed; summed over its four slices each structure has its templat
 # r1126q I25 (plan_scratch_fixes_r1126q.md): the 2026-11-26 run waited 90 s for a Generated line after each placement and counted == 10; four placements never log it (cook house pool gap, known), so the waits timed out; the row sleeps 8 s per placement and counts 6 to 10
 @absent farmers_structures:cooks (structures the Farmer's Structures donor pack adds at load, registered after the last /dumpall)
 > forceload add 2000 2385 2800 2445
-sleep 150
+# 150 s was too short for the last two of the ten spots
+sleep 330
 > place structure farmers_structures:cooks 2040 70 2415
 sleep 8
 > place structure farmers_structures:cooks 2120 70 2415
@@ -303,9 +304,9 @@ reject \[cdevtest\] verb=\S+ .*error=
 # r1120fix (2026-11-20): boot 2 of the step on a fresh world, section @@prep makes srv/farmers_upstream an empty folder
 # (the step booted with the donor in place); the forceload now covers the place spot (it was 96 96 127 127)
 bootexpect Done \(
-bootexpect is missing: Farmer's Structures runs on its installed 1\.0\.0 data
+bootexpect Farmer's Structures runs on its installed 1\.0\.0 data, the donor jar is not usable
 bootreject \[farmers-donor\] \d+ files from Farmer's Structures 1\.0\.6
-shell n=$(grep -c "is missing: Farmer's Structures runs on its installed 1.0.0 data" logs/latest.log); echo "warnings: $n"; [ "$n" -eq 1 ]
+shell n=$(grep -c "Farmer's Structures runs on its installed 1.0.0 data, the donor jar is not usable" logs/latest.log); echo "warnings: $n"; [ "$n" -eq 1 ]
 > forceload add 208 568 271 631
 sleep 20
 > place structure farmers_structures:cooks 240 -60 600

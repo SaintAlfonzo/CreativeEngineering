@@ -29,6 +29,7 @@
 @reviewed 2026-12-08
 > forceload add 292 288 308 304
 sleep 2
+> forceload add 288 288 303 303
 > pbot spawn c2b 300.5 -60 296.5 minecraft:overworld survival
 sleep 3
 > pbot hunger c2b 4

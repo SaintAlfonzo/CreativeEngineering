@@ -46,6 +46,12 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   pair` client (which has it) crashed on join with `Registry entry not present: powergrid:thermometer` (r1210pb3).
   PGJAR=<path> replaces it, PGJAR=1 takes the newest build jar, PGJAR=0 boots without it; a pair matrix case that wants
   the mismatch uses `srv_drop`. PGJAR paths resolve against the instance root ("PGJAR NOT FOUND" when missing).
+- (r1216s) Donor jars sit in one `upstream/` folder since 2026-12-13 (releases #5), hard-linked into `srv/upstream/`, and
+  the game downloads a missing one. A "donor missing" row removes the file there and adds
+  `-Dcreativeengineering.donorjars.nofetch=true` to `user_jvm_args.txt` (DNR.qb); `noupstream=NAME` in a mod set does both
+  (every jar with NAME in its file name). Remove before you copy: writing through the hard link changes the pack's own jar.
+- (r1216s) A drive imports `qmodset.py` and its own code once, at start: a tool fix made while it runs only reaches a
+  drive started later (rerun those rows after it ends). Row files (`.qb`) are read per step.
 - No server boots without Creative Compat: 8 own jars, Devtools included, declare it mandatory (FML refuses at once)
   (r1116). The full pack cannot boot without Creative Delight (Farmer's Delight is nested in it), so a jar-out row for
   CD, Calendar or Compat belongs on the port chain, not the full pack (r1106spfx).
@@ -433,6 +439,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - A big `forceload add` box in a fresh normal world generates every chunk synchronously on the server thread, inside the console command; all later console lines, `stop` included, wait behind it (and SIGTERM's shutdown waits too). Six 169-chunk boxes held a group B server for over 10 minutes after its rows ended (SQ-HCS, r1118). Keep forceload boxes small in group B, or `/cdevtest tickwarp` after each one.
 - A vanilla furnace or smoker placed by `setblock ... {Items:[...]}` loads CookTimeTotal 0 and never cooks (cooking finishes when progress equals the total; `Container.setItem` sets it). Put inputs in with `item replace block X Y Z container.0 with ...` (r1209ff SQ-FO-20, SQ-FF-33).
 - Tickwarp reads land about 20 ticks late: a value read right after a warp is already the later state; sample inside the warp or widen the window (r1209ff). A kettle also did not brew under tickwarp, but real-time waits did not fix it either (product, drinks #22).
+- (r1216s) No rain or snow reaches a superflat world's surface: since 2026-12-13 nothing falls below `precipFloorY`
+  (Creative Atmosphere, `Precipitation.reaches`, temperature #117) and that world sits at y -60. `weather rain` still says
+  it rains. Build rain rows at y 70 (SQ-BBQ-05, SQ-HH-230, -231); an older PASS at y -60 no longer counts.
 
 ## Difficulty, spawning and mobs
 

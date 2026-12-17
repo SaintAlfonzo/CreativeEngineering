@@ -94,7 +94,7 @@ to `development/repackedStorage/jar_archive/displaced/`).
 
 | ID | Check |
 |---|---|
-| STD-01 | Boot: no registry, model or recipe error mentioning `storagedelight` in `logs/latest.log`; creative tab holds 140 blocks (90 + 50) |
+| STD-01 | Boot: no registry, model or recipe error mentioning `storagedelight` in `logs/latest.log`; creative tab holds 230 blocks (90 + 50, and the 90 half cabinets of section 6) |
 | STD-02 | Craft one countertop of each new stone (Polished Blackstone, Polished Diorite, Stone Bricks, Polished Tuff) on two woods, one nether wood included: slab row + trapdoor + wood slabs; the Tuff one takes a Quark Polished Tuff Slab |
 | STD-03 | Craft all 14 bamboo blocks from Quark Bamboo Planks Slabs and Bamboo Trapdoors (countertops with the matching stone slab; glass doors with a glass pane) |
 | STD-04 | Place a new countertop cabinet, a bamboo drawer and a bamboo cabinet with glass doors: each opens as 27 slots, keeps its items, drops them (and itself) when broken with an axe, model changes open / closed, in all four facings |

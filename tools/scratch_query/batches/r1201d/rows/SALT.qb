@@ -1104,7 +1104,16 @@ look the use lines for the three Rock Salt clicks each show main=salt:raw_rock_s
 sleep 3
 > setblock 5400 -60 5400 hearthandharvest:heavily_licked_salt_block
 > setblock 5400 -59 5400 vintagedelight:salt[layers=3]
-repeat 150
+# a drop despawns after 5 minutes and the 150 clicks take that long, so the items are read after every 50
+repeat 50
+> cdevtest use 5400 -60 5400 held=none face=north
+end
+> cdevtest items 5400 -60 5400 4
+repeat 50
+> cdevtest use 5400 -60 5400 held=none face=north
+end
+> cdevtest items 5400 -60 5400 4
+repeat 50
 > cdevtest use 5400 -60 5400 held=none face=north
 end
 > cdevtest state 5400 -60 5400

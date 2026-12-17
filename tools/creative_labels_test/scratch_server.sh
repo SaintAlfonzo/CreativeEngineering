@@ -27,7 +27,7 @@ setup)
   ln -sfn "$SRVBASE/libraries" libraries
   cp "$SRVBASE/run.sh" .
   # ports that read a donor jar refuse to load without their *_upstream folder (Vinery, Miner's)
-  for u in "$INST"/*_upstream; do ln -sfn "$u" "$(basename "$u")"; done
+  for u in "$INST"/*_upstream; do [ -d "$u" ] || continue; ln -sfn "$u" "$(basename "$u")"; done
   # since the *_upstream folders merged into one upstream/ folder: hard-linked copies, so a port that fetches a
   # missing donor jar from Downloads writes into the scratch folder, not the instance
   if [ -d "$INST/upstream" ]; then

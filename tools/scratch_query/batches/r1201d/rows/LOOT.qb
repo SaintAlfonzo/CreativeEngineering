@@ -92,7 +92,9 @@ shell python3 -c "import json,sys; a=json.load(open('kubejs/data/creativeloot/ku
 > loottuning
 sleep 2
 expect Loot tuning: active
-shell grep -hiE "crate|bag|sack" logs/kubejs/server.log | grep -iE "veggie|vintage|rustic|miner|cave_carrot" | head -15
+> zloot packs crate
+waitlog \[zloot\] packs crate: \d+ 30
+expect \[zloot\] pack .*(veggiesdelight|vintagedelight|rusticdelight).*crate
 look veggie, vintage, rustic and cave carrot crate pairs listed, as SQ-CWG-04 found before the split
 
 @@section 2

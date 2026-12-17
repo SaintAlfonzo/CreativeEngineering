@@ -748,7 +748,7 @@ look attrs: bare feet only a1386f64 at -0.343 (no 23237052 Block speed boost) an
 ## SQ-PS15B-12
 @family server/entities/pack
 @group A
-@commands Reload test per switch in `creativeatmosphere-common.toml` (needs `/cdevreload elements`): save each with `sed -i` (rename, missed by the watcher), then run the command: `[debug.passthrough] timing` true / false, cobweb `denseWalk` 0.2, `breakStallTicks` 0, cobweb `surroundedAt` 3, layers `snowMaxSlow` 0.3, layers `minLayers` 4; also one save written in place (single write) without the command
+@commands Reload test per switch in `creativeatmosphere-common.toml` (needs `/cdevreload elements`): save each with `sed -i` (rename, missed by the watcher), then run the command: `[debug.passthrough] timing` true / false, cobweb `denseWalk` 0.2, `breakStallTicks` 0, cobweb `surroundedAt` 3, layers `leafMaxSlow` 0.3, layers `minLayers` 4; also one save written in place (single write) without the command
 @pass each value applies after the command (timing lines start / stop, speeds change, the client gets the re-sent table: no rubber band); the in-place save applies within a few seconds without the command
 @fails `AtmosphereConfigReload.reload` (`/cdevreload elements`, `ElementsReloadCommand`), `PassValues.onConfig` re-send; night-config watcher (ENTRY_MODIFY, count 1 only)
 @reviewed 2026-12-12
@@ -791,9 +791,9 @@ waitlog verb=tickwarp end=done ticks=42 60
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough breakStallTicks 0
 > cdevreload elements
 > pbot spawn P12 1100.5 -59 1200.5 minecraft:overworld creative
-> setblock 1100 -60 1200 minecraft:snow[layers=3]
+> setblock 1100 -60 1200 immersive_weathering:oak_leaf_pile[layers=3]
 > zpth attrs P12
-shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers snowMaxSlow 0.3
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers leafMaxSlow 0.3
 > cdevreload elements
 > cdevtest tickwarp 22
 waitlog verb=tickwarp end=done ticks=22 60
@@ -822,7 +822,7 @@ count \[creativeatmosphere\] creativeatmosphere-common.toml reloaded >= 8
 reject reload failed|value\(s\) corrected
 reject verb=pbot\.\S+ .*error=
 reject \[cdevtest\] .*done=0
-look z12x mod after denseWalk 0.2 (second zpth mod line) is lower than before (first line, about -0.65); z12s y stays about -59.6 in the watch (surroundedAt 3: the 3-face web holds it); P12 snow-3 modifier amount changes after snowMaxSlow 0.3 (-0.2 -> -0.233) and is gone after minLayers 4; `[passthrough-timing]` lines stop during the 400-tick warp after timing false and come back within a few seconds of the in-place save (no command); breakStallTicks 0 has no readback here (projectile rows SQ-PS15B-02 cover it)
+look z12x mod after denseWalk 0.2 (second zpth mod line) is lower than before (first line, about -0.65); z12s y stays about -59.6 in the watch (surroundedAt 3: the 3-face web holds it); P12 leaf pile of 3 modifier amount changes after leafMaxSlow 0.3 (-0.114 -> -0.2; snow follows its depth since SN-20, not this tier) and is gone after minLayers 4; `[passthrough-timing]` lines stop during the 400-tick warp after timing false and come back within a few seconds of the in-place save (no command); breakStallTicks 0 has no readback here (projectile rows SQ-PS15B-02 cover it)
 ## SQ-PTH-25c | /cdevbench passthrough, run 1: 12 cases
 @family server/player/gameplay
 @feature blockrunner

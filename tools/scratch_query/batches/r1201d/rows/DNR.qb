@@ -209,8 +209,8 @@ look the chorus flame drops as in EDL-01; the fruiting voidpepper_block half (it
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md
 @@code development/creativeDelight/members/oceanic development/shared/upstream development/creativeDelight/build.gradle
-@@reviewed 2026-11-20
-@@prep run rm -f oceanic_upstream && mkdir oceanic_upstream
+@@reviewed 2026-12-16
+@@prep run rm -f upstream/oceanic_delight-1.0.1-forge-1.19.2.jar && echo "-Dcreativeengineering.donorjars.nofetch=true" >> user_jvm_args.txt
 @@text
 @@text Split out of section 1 (r1120fix, 2026-11-20): the row needs its own boot with the donor folder changed, and the server stops at
 @@text startup (every row of the step has `bootreject Done \(`, so the driver waits for the stop instead of Done). The donor folder in
@@ -219,16 +219,18 @@ look the chorus flame drops as in EDL-01; the fruiting voidpepper_block half (it
 @@table
 ## SQ-DNR-O-05
 @group A
-@commands Move `oceanic_upstream/oceanic_delight-1.0.1-forge-1.19.2.jar` away and start; then put any other jar there under that name and start; restore
-@pass Startup stops with the "reads its textures, models and recipes from the original Oceanic Delight jar ... folder 'oceanic_upstream' ... missing" message and the Modrinth URL; the second run says "wrong file ... expected 91fd8842..."
+@commands Move `upstream/oceanic_delight-1.0.1-forge-1.19.2.jar` away and start; then put any other jar there under that name and start; restore
+@pass Startup stops with the "reads its textures, models and recipes from the original Oceanic Delight jar ... folder 'upstream' ... missing" message and the Modrinth URL; the second run says "wrong file ... expected 91fd8842..."
 @fails Game starts: `UpstreamJars.verifyOrFail` is not the first call of the constructor
-@reviewed 2026-11-20
+@reviewed 2026-12-16
+# r1216s BF-FIX: all donor jars are in one upstream/ folder and the game downloads a missing one (2026-12-13, releases #5 R10): the prep
+# removes the hard-linked file there and sets -Dcreativeengineering.donorjars.nofetch=true, so the stop message is reached
 # r1120fix (2026-11-20): own step, section @@prep makes srv/oceanic_upstream an empty folder (r1120lr booted with the donor in
 # place, so no message). Message format: development/shared/upstream/ce/shared/DonorJars.java (one line per part). The wrong-file
 # half is the same shared DonorJars check, tested on the Ender's pin by SQ-DNR-E-04
-bootexpect Oceanic Delight \(Creative Delight\) reads its textures, models and recipes from the original Oceanic Delight jar, which must be in the folder 'oceanic_upstream'
-bootexpect missing: \S*oceanic_upstream/oceanic_delight-1\.0\.1-forge-1\.19\.2\.jar
-bootexpect get it from https://cdn\.modrinth\.com/\S+/oceanic_delight-1\.0\.1-forge-1\.19\.2\.jar
+bootexpect Oceanic Delight \(Creative Delight\) reads its textures, models and recipes from the original Oceanic Delight jar, which must be in the folder 'upstream'
+bootexpect missing: \S*upstream/oceanic_delight-1\.0\.1-forge-1\.19\.2\.jar
+bootexpect get the exact file from https://cdn\.modrinth\.com/\S+/oceanic_delight-1\.0\.1-forge-1\.19\.2\.jar
 bootreject Done \(
 look the wrong-file half ("wrong file ... expected 91fd8842") is not run here: same DonorJars code as SQ-DNR-E-04
 
@@ -240,8 +242,8 @@ look the wrong-file half ("wrong file ... expected 91fd8842") is not run here: s
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md
 @@code development/creativeDelight/members/ends development/shared/upstream development/creativeDelight/build.gradle
-@@reviewed 2026-11-20
-@@prep run rm -f enders_upstream && mkdir enders_upstream
+@@reviewed 2026-12-16
+@@prep run rm -f upstream/endersdelight-1.1.4.jar && echo "-Dcreativeengineering.donorjars.nofetch=true" >> user_jvm_args.txt
 @@text
 @@text Split out of section 1 (r1120fix, 2026-11-20): the row needs its own boot with the donor folder changed, and the server stops at
 @@text startup (every row of the step has `bootreject Done \(`, so the driver waits for the stop instead of Done). The donor folder in
@@ -250,13 +252,15 @@ look the wrong-file half ("wrong file ... expected 91fd8842") is not run here: s
 @@table
 ## SQ-DNR-E-03
 @group A
-@commands Move `enders_upstream/endersdelight-1.1.4.jar` away and start; restore
-@pass Startup stops with the "Ender's Delight Additions (Creative Delight) ... folder 'enders_upstream' ... missing" message
+@commands Move `upstream/endersdelight-1.1.4.jar` away and start; restore
+@pass Startup stops with the "Ender's Delight Additions (Creative Delight) ... folder 'upstream' ... missing" message
 @fails `verifyOrFail` is not running first
-@reviewed 2026-11-20
+@reviewed 2026-12-16
+# r1216s BF-FIX: all donor jars are in one upstream/ folder and the game downloads a missing one (2026-12-13, releases #5 R10): the prep
+# removes the hard-linked file there and sets -Dcreativeengineering.donorjars.nofetch=true, so the stop message is reached
 # r1120fix (2026-11-20): own step, section @@prep makes srv/enders_upstream an empty folder (r1120lr booted with the donor in place)
-bootexpect Ender's Delight Additions \(Creative Delight\) reads its textures, models and recipes from the original Ender's Delight 1\.1\.4 jar, which must be in the folder 'enders_upstream'
-bootexpect missing: \S*enders_upstream/endersdelight-1\.1\.4\.jar
+bootexpect Ender's Delight Additions \(Creative Delight\) reads its textures, models and recipes from the original Ender's Delight 1\.1\.4 jar, which must be in the folder 'upstream'
+bootexpect missing: \S*upstream/endersdelight-1\.1\.4\.jar
 bootreject Done \(
 
 @@section 4
@@ -267,8 +271,8 @@ bootreject Done \(
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md
 @@code development/creativeDelight/members/ends development/shared/upstream development/creativeDelight/build.gradle
-@@reviewed 2026-11-20
-@@prep run rm -f enders_upstream && mkdir enders_upstream && cp "$INST/oceanic_upstream/oceanic_delight-1.0.1-forge-1.19.2.jar" enders_upstream/endersdelight-1.1.4.jar
+@@reviewed 2026-12-16
+@@prep run rm -f upstream/endersdelight-1.1.4.jar && cp "$INST/upstream/oceanic_delight-1.0.1-forge-1.19.2.jar" upstream/endersdelight-1.1.4.jar && echo "-Dcreativeengineering.donorjars.nofetch=true" >> user_jvm_args.txt
 @@text
 @@text Split out of section 1 (r1120fix, 2026-11-20): the row needs its own boot with the donor folder changed, and the server stops at
 @@text startup (every row of the step has `bootreject Done \(`, so the driver waits for the stop instead of Done). The donor folder in
@@ -280,7 +284,9 @@ bootreject Done \(
 @commands Put another jar there under the same name and start; restore
 @pass Stops with "wrong file ... expected d1541d70..."
 @fails The sha1 pin is not checked
-@reviewed 2026-11-20
+@reviewed 2026-12-16
+# r1216s BF-FIX: all donor jars are in one upstream/ folder and the game downloads a missing one (2026-12-13, releases #5 R10): the prep
+# removes the hard-linked file there and sets -Dcreativeengineering.donorjars.nofetch=true, so the stop message is reached
 # r1120fix (2026-11-20): own step, section @@prep puts the Oceanic donor jar into a scratch srv/enders_upstream under Ender's name
-bootexpect wrong file: \S*enders_upstream/endersdelight-1\.1\.4\.jar \(sha1 [0-9a-f]+, expected d1541d70
+bootexpect wrong file: \S*upstream/endersdelight-1\.1\.4\.jar \(sha1 [0-9a-f]+, expected d1541d70
 bootreject Done \(

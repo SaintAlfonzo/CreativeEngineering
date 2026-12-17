@@ -99,14 +99,15 @@ expect \[cdevtest\] verb=tag kind=block tag=forge:storage_blocks/gold n=\d+ ids=
 look rdetail ingredients= of clock, rail (gold rods since the pack recipe), crafter, golden apple/pickaxe/chestplate/carrot: the gold ingredient lists several items (a tag holding rose gold); gold ingot (nuggets) and gold block recipes (makes ids, then rdetail) take literal gold only; golden watering can smithing addition lists the gold block tag (2 or more items); Create Deco gold sheet metal stonecutting keeps the literal gold block
 reject \[cdevtest\] verb=\S+ done=0
 
-## SQ-GAP-05 | golden egg: falls, sinks in water like an ordinary item, in no floating tag
+## SQ-GAP-05 | golden egg: falls, floats in water like every egg
 @family server/entities/pack
 @group A
 @commands Golden egg item gravity (TODO `items/item-physics #5`): `/give @s <golden egg id>` (id: `grep -rhoE "[a-z_]+:golden_egg" kubejs/exported/ \| sort -u`); drop it 5 blocks above water, above lava and above solid ground: `/summon item ~ ~5 ~ {Item:{id:"<id>",Count:1b}}`; read Pos[1] at 10 ticks; `/dumptags` the four item physics tags
-@pass the egg falls (Pos[1] drops about 0.04 per tick squared) and sinks in water like an ordinary item; it is in none of the floating tags (or the owner's wish is recorded as floating)
+@pass the egg falls (Pos[1] drops about 0.04 per tick squared) and floats in water like every egg (organic family, item_physics.md)
 @fails `item_physics` tag json, ItemPhysic config
 @from batches/r1113/c4_a.qb
-@reviewed 2026-11-21
+@reviewed 2026-12-16
+# r1216s BF-FIX: eggs are the organic family since item physics 2 and 3, which floats and burns (item_physics.md family table)
 > forceload add 40290 39990 40330 40010
 sleep 3
 > fill 40300 -63 40000 40300 -61 40002 minecraft:water
@@ -114,7 +115,7 @@ sleep 3
 > cdevtest tagsof vintagedelight:golden_egg
 waitlog \[cdevtest\] verb=tagsof done=1 20
 expect \[cdevtest\] verb=tagsof id=vintagedelight:golden_egg .*item_tags=
-reject \[cdevtest\] verb=tagsof id=vintagedelight:golden_egg .*item_tags=\S*creativeatmosphere:physics/floats
+expect \[cdevtest\] verb=tagsof id=vintagedelight:golden_egg .*item_tags=\S*creativeatmosphere:physics/floats
 > kill @e[type=minecraft:item,x=40290,y=-64,z=39990,dx=40,dy=20,dz=20]
 > summon minecraft:item 40300.5 -55 40000.5 {Item:{id:"vintagedelight:golden_egg",Count:1b},Tags:["gew"]}
 > summon minecraft:item 40300.5 -55 40002.5 {Item:{id:"minecraft:egg",Count:1b},Tags:["cew"]}
@@ -128,7 +129,7 @@ sleep 4
 > data get entity @e[tag=cew,limit=1] Pos
 > execute as @e[tag=gel] run data get entity @s Pos
 > data get entity @e[tag=geg,limit=1] Pos
-look after 10 ticks both golden eggs are below y -55 (falling); after 4 s the water egg rests on the bottom (y -63; the plain egg floats at the surface, minecraft:egg is in the floats tag), the ground egg at -60.0, the lava egg burns or floats per the lava rule; it is in no floating tag
+look after 10 ticks both golden eggs are below y -55 (falling); after 4 s the golden egg and the plain egg both float at the water surface (about y -60), the ground egg at -60.0, the lava egg burns or floats per the lava rule
 reject \[cdevtest\] verb=\S+ done=0
 
 ## SQ-GAP-06 | renames that need no client (lang sources)

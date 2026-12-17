@@ -139,6 +139,8 @@ reject \[cdevtest\] verb=\S+ done=0
 sleep 2
 > pbot spawn ob8 14 -60 1000 minecraft:overworld survival
 sleep 3
+# r1216s: group B runs on Peaceful, which refills hunger before the bot eats (food=20, result=FAIL); normal for this row
+> difficulty normal
 > effect clear ob8
 > cdevtest food hearthandharvest:street_corn
 waitlog \[cdevtest\] verb=food done=1 20
@@ -152,6 +154,7 @@ sleep 1
 expect \[cdevtest\] verb=player name=ob8 effects=\S*minecraft:fire_resistance:0:(5\d\d|600)\b
 expect \[cdevtest\] verb=player name=ob8 effects=\S*minecraft:haste:
 expect \[cdevtest\] verb=food item=hearthandharvest:street_corn\S* food=true .*effects=\S*minecraft:fire_resistance:0:600:
+> difficulty peaceful
 look effects= on the player line: fire resistance about 600 ticks plus Haste, no Nourishment (r1115 rule); the food line lists the same
 reject \[cdevtest\] verb=\S+ done=0
 reject \[cdevtest\] verb=pbot\.\S+ bot=\S+ error=

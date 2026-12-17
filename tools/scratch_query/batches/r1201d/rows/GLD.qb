@@ -813,14 +813,14 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 ## SQ-GLD-10 | Golden Food member stops startup naming the missing donor jar
 @family server/jarsets/food
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-12-16
 @commands own step (`@modset port_chain chain +creativedevtools-*.jar noupstream=goldenfood_upstream`: the step's server has no `goldenfood_upstream` link); boot; `grep -n -A6 "reads its textures" logs/latest.log` or the crash report
-@pass Startup stops with "Golden Food (Creative Delight) reads its textures, models and recipes from the original Golden Food jar, which must be in the folder 'goldenfood_upstream' of the game directory (not in mods/):" and the missing `goldenfood-1.19.2-2.0.0.jar` with its source line; no `Done (`; no other mod named as the cause. The wrong-file half (another jar under that name: "wrong file ... expected 4109e4d6...") is the same `DonorJars` code as SQ-MDP-17 / SQ-DNR-E-04 and is not run here
+@pass Startup stops with "Golden Food (Creative Delight) reads its textures, models and recipes from the original Golden Food jar, which must be in the folder 'upstream' of the game directory (not in mods/):" and the missing `goldenfood-1.19.2-2.0.0.jar` with its source line; no `Done (`; no other mod named as the cause. The wrong-file half (another jar under that name: "wrong file ... expected 4109e4d6...") is the same `DonorJars` code as SQ-MDP-17 / SQ-DNR-E-04 and is not run here
 @fails Game starts: `UpstreamJars.verifyOrFail` is not the first call in `GoldenFoodMod` (member init order)
 @jars creativedelight
 @modset port_chain chain +creativedevtools-*.jar noupstream=goldenfood_upstream
-bootexpect Golden Food \(Creative Delight\) reads its textures, models and recipes from the original Golden Food jar, which must be in the folder 'goldenfood_upstream' of the game directory \(not in mods/\):
-bootexpect missing: .*goldenfood_upstream/goldenfood-1\.19\.2-2\.0\.0\.jar
+bootexpect Golden Food \(Creative Delight\) reads its textures, models and recipes from the original Golden Food jar, which must be in the folder 'upstream' of the game directory \(not in mods/\):
+bootexpect missing: \S*/upstream/goldenfood-1\.19\.2-2\.0\.0\.jar
 bootreject Done \(
 shell grep -n -A6 "reads its textures" logs/latest.log | head -20
 shell f=$(ls -t crash-reports/*.txt 2>/dev/null | head -1); [ -n "$f" ] && { echo "$f"; grep -n -m12 -iE "Description|reads its textures|Suspected Mod|Mod File|Failure message|Caused by" "$f"; }; true

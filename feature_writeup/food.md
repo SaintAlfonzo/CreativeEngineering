@@ -1033,8 +1033,8 @@ FO-14 to FO-22 cans ran as SQ-OF-00 to -03 (PASS 2026-10-22); FO-23 to FO-27 fri
   from 4 IE iron plates; an Empty Can in a furnace or blast furnace no longer smelts to an iron ingot.
 
 - [ ] **FO-14 restart and tags:** after deploying the jar and restarting, `logs/kubejs/server.log` has
-  `[can servings] 338 cans: 3 x 1, 20 x 2, 52 x 3, 105 x 4, 13 x 5, 31 x 6, 68 x 8, 46 x 10` (scratch server log
-  2026-12-09 06:08; was `247 cans` earlier and `39 cans: 3 x 1, 36 x 2` before the generated cans) and no `[can servings]` warning. `/kubejs hand` on a Canned Beef lists
+  `[can servings] 336 cans: 3 x 1, 20 x 2, 52 x 3, 105 x 4, 13 x 5, 29 x 6, 68 x 8, 46 x 10` (scratch server log
+  2026-12-16 18:28; was `247 cans` earlier and `39 cans: 3 x 1, 36 x 2` before the generated cans) and no `[can servings]` warning. `/kubejs hand` on a Canned Beef lists
   `creativedelight:cans/servings/3`, `creativedelight:cans/servings` and `creativedelight:cans`.
   Canned Beef holds 3 servings (since 1.0.6, a cooked meat can; `can_servings.json`).
 - [ ] **FO-15 tooltip:** a Canned Beef shows `Servings: 3 / 3` under its name; a Soda shows no servings line.

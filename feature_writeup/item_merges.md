@@ -523,7 +523,7 @@ cooked pair added so a fillet has one furnace result). Ocean's three cooked tail
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): rerun pending (batch fault) SQ-SALT-06, -08.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-SWP-06o, -01, -02, -03, -04, -05, -06, -07, -08, SQ-VTDA-12, SQ-SALT-06, -08.
 
-After a full restart, `logs/latest.log` first: `[itemMerges] 4 pack merges registered` (rocky dirt, azalea flowers, the two Little Logistics components, 2.23) and the two
+After a full restart, `logs/latest.log` first: `[itemMerges] 8 pack merges registered` (rocky dirt, azalea flowers, the two Little Logistics components, goat fur, hoglin hide, icicle, cat bed) and the two
 recipe-event lines of 1.1 (SQ-IMS-01), `[food values] 5 effect swaps` with no
 `effect swap:` warning, no `Error occurred while handling event`
 from `item_merges.js` or `cooking.js`, no `ieMixer` warning, no mixin apply error for `JeiFluidHelperTooltipMixin` or

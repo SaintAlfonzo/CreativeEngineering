@@ -44,8 +44,9 @@ ServerEvents.tags('item', e => {
 	if (has.mod('vinery')) t.add(e, '#vinery:small_flower', mums)
 	if (has.mod('another_furniture')) t.add(e, i.t_planter_box_placeables, mums)
 	if (has.mod('creativecompat')) t.add(e, '#creativecompat:flower_box_plants', mums)
-	// Farmer's Hat XP and the scarecrow's hat slot (N21, N23-18): the pack hats and H&H's (hearth_and_harvest.md Farmer's Hat row).
-	t.add(e, i.t_farmers_hats, [i.farmers_hat, i.farmers_hat_helmet, i.straw_hat, i.farmerbrim, i.summerhat])
+	// Farmer's Hat XP and the scarecrow's hat slot (N21, N23-18): three pack hats and H&H's. The summer hat stays out
+	// (mod-additions #54; hearth_and_harvest.md Farmer's Hat row).
+	t.add(e, i.t_farmers_hats, [i.farmers_hat, i.farmers_hat_helmet, i.straw_hat, i.farmerbrim])
 	t.addTag(e, i.t_seeds_blueberry, i.blueberry_pips)
 })
 

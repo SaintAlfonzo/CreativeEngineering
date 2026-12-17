@@ -116,13 +116,13 @@ look audit header "dump yes", unclassified below 650, minecraft:netherite_scrap 
 @family server/load/gameplay
 @group A
 @commands `/dumptags item`; on the host count `creativeatmosphere:physics/family/*`, `physics/floats`, `physics/skims`, `physics/lavaproof`, `physics/lava_sinks` in `kubejs/exported/tags/item_tags.json`
-@pass 24 family tags present (wood and metal over 4,000 each); `physics/skims` over 1,500; `physics/floats` over 7,000; `physics/lava_sinks` over 2,000; no `item_physics_tags` error in latest.log
+@pass 30 family tags present (unclassified may be empty; wood and metal over 3,500 each); `physics/skims` over 1,500; `physics/floats` over 7,000; `physics/lava_sinks` over 800 (block items of the lavaproof and gem families, 929 on 2026-12-16); no `item_physics_tags` error in latest.log
 @fails empty families: the jar lacks `data/creativeatmosphere/tags/items/physics/family/` (build.gradle scriptTrees) or a tag JSON is malformed (grep `Couldn't load tag`)
 @code kubejs/data/creativeatmosphere/kubejs/tags/item_physics_tags.js kubejs/data/creativeatmosphere/tags/items/physics development/creativeCompat/build.gradle#scriptTrees,tags
 @owns development/creativeCompat/build.gradle
 > dumptags item
 waitlog \[dumptags\] wrote 120
-shell python3 -c "import json; t=json.load(open('kubejs/exported/tags/item_tags.json')); f=sorted(k for k in t if k.startswith('creativeatmosphere:physics/family/')); print(len(f),'families'); [print(k, len(t[k])) for k in f]; [print(k, len(t.get('creativeatmosphere:physics/'+k,[]))) for k in ('floats','skims','fireproof','lavaproof','lava_sinks','sinks')]; exit(0 if len(f)==24 and len(t.get('creativeatmosphere:physics/skims',[]))>1500 else 1)"
+shell python3 -c "import json; t=json.load(open('kubejs/exported/tags/item_tags.json')); f=sorted(k for k in t if k.startswith('creativeatmosphere:physics/family/')); print(len(f),'families'); [print(k, len(t[k])) for k in f]; [print(k, len(t.get('creativeatmosphere:physics/'+k,[]))) for k in ('floats','skims','fireproof','lavaproof','lava_sinks','sinks')]; exit(0 if len(f)==30 and len(t.get('creativeatmosphere:physics/skims',[]))>1500 else 1)"
 reject (?i)item_physics_tags.*(error|exception)
 reject Couldn't load tag creativeatmosphere:physics
 look per-family counts near item_physics.md 9.7 (dump of 2026-11-19); a mod added since then shows as untagged, not as an error

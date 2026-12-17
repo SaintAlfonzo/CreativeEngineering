@@ -110,42 +110,46 @@ look the other 18 rows of barbeques_delight.md 3.7 by tier in kubejs/exported/co
 @pass state `has_campfire=true,lit=false` on placing; lit by flint and steel (light 15); out in rain after `rainOutTicks` (160) on stone; still lit on the coal block; breaking drops the grill and a campfire
 @fails rain rule: grill not in `rain_douses`, or Creative Compat not filling CampfireRainInfo
 @from batches/r1102b/s3_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-16
 # r1120lr batch fault: lane z 500 was not loaded; the row loads its own chunks
+# r1216s BF-FIX: no rain below precipFloorY since 2026-12-13 (temperature #117), and the flat world is at y -60: built at y 70
 > forceload add 208 496 232 506
+# r1216sr: natural rain put the grill out before the state check: clear weather first
+> weather clear 100000
 sleep 3
-> setblock 212 -61 500 minecraft:stone
-> setblock 216 -61 500 minecraft:coal_block
-> setblock 212 -60 500 minecraft:campfire[lit=false]
-> setblock 216 -60 500 minecraft:campfire[lit=false]
-> pbot spawn bbq5 214 -60 503 minecraft:overworld survival
+> fill 208 69 498 220 69 505 minecraft:stone
+> setblock 212 69 500 minecraft:stone
+> setblock 216 69 500 minecraft:coal_block
+> setblock 212 70 500 minecraft:campfire[lit=false]
+> setblock 216 70 500 minecraft:campfire[lit=false]
+> pbot spawn bbq5 214 70 503 minecraft:overworld survival
 > pbot hold bbq5 barbequesdelight:grill
-> pbot use bbq5 212 -60 500 up
+> pbot use bbq5 212 70 500 up
 > pbot hold bbq5 barbequesdelight:grill
-> pbot use bbq5 216 -60 500 up
-> execute if block 212 -60 500 barbequesdelight:grill[has_campfire=true,lit=false] run say BBQ05 grill on campfire 212
-> execute if block 216 -60 500 barbequesdelight:grill[has_campfire=true,lit=false] run say BBQ05 grill on campfire 216
+> pbot use bbq5 216 70 500 up
+> execute if block 212 70 500 barbequesdelight:grill[has_campfire=true,lit=false] run say BBQ05 grill on campfire 212
+> execute if block 216 70 500 barbequesdelight:grill[has_campfire=true,lit=false] run say BBQ05 grill on campfire 216
 > pbot hold bbq5 minecraft:flint_and_steel
-> pbot use bbq5 212 -60 500 up
+> pbot use bbq5 212 70 500 up
 > pbot hold bbq5 minecraft:flint_and_steel
-> pbot use bbq5 216 -60 500 up
-> execute if block 212 -60 500 barbequesdelight:grill[lit=true] run say BBQ05 lit 212
-> execute if block 216 -60 500 barbequesdelight:grill[lit=true] run say BBQ05 lit 216
-> cdevtest state 212 -60 500
+> pbot use bbq5 216 70 500 up
+> execute if block 212 70 500 barbequesdelight:grill[lit=true] run say BBQ05 lit 212
+> execute if block 216 70 500 barbequesdelight:grill[lit=true] run say BBQ05 lit 216
+> cdevtest state 212 70 500
 > weather rain 600
 > cdevtest tickwarp 300
 waitlog verb=tickwarp end=done 60
-> execute if block 212 -60 500 barbequesdelight:grill[lit=false] run say BBQ05 out in rain on stone
-> execute if block 216 -60 500 barbequesdelight:grill[lit=true] run say BBQ05 still lit on coal
+> execute if block 212 70 500 barbequesdelight:grill[lit=false] run say BBQ05 out in rain on stone
+> execute if block 216 70 500 barbequesdelight:grill[lit=true] run say BBQ05 still lit on coal
 > weather clear 100000
-> cdevtest break 212 -60 500
+> cdevtest break 212 70 500
 expect BBQ05 grill on campfire 212
 expect BBQ05 grill on campfire 216
 expect BBQ05 lit 212
 expect BBQ05 lit 216
 expect BBQ05 out in rain on stone
 expect BBQ05 still lit on coal
-expect verb=state pos=212,-60,500 state="?barbequesdelight:grill\[.*lit=true.* light_block=15\b
+expect verb=state pos=212,70,500 state="?barbequesdelight:grill\[.*lit=true.* light_block=15\b
 expect verb=break drops=barbequesdelight:grill:1,minecraft:campfire:1 stacks=2\b
 > pbot remove bbq5
 look if the grill landed one block up (y -59) instead of replacing the campfire, the execute lines are silent: check the cdevtest state line
@@ -307,7 +311,7 @@ reject \[cdevtest\] .*done=0
 > cdevtest rdetail nethersdelight:warped_moldy_meat
 sleep 3
 expect verb=rdetail id=creativedelight:farmersdelightcooking/strider_moss_stew serializer=farmersdelight:cooking result=nethersdelight:strider_moss_stew\*1 ingredients=.*warped_fungus.*crimson_fungus.*crimson_roots.*nether_wart
-expect verb=rdetail id=creativedelight:shapeless/warped_moldy_meat serializer=\S+ result=nethersdelight:warped_moldy_meat\*1 ingredients=\S*warped_roots,\S*warped_roots,\S*hoglin_sirloin,\S*roll_delight:cooked_nether_wart
+expect verb=rdetail id=creativedelight:shapeless/warped_moldy_meat serializer=\S+ result=nethersdelight:warped_moldy_meat\*1\S* ingredients=\S*warped_roots,\S*warped_roots,\S*hoglin_sirloin,\S*roll_delight:cooked_nether_wart
 reject verb=rdetail id=creativedelight:shapeless/warped_moldy_meat .*bowl
 expect verb=rdetail text=nethersdelight:cooking/strider_moss_stew n=0
 expect verb=rdetail text=nethersdelight:warped_moldy_meat n=0

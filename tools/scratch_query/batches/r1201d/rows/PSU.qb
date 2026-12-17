@@ -710,6 +710,9 @@ sleep 3
 > fill {S5H1+37} {S5H2} {S5H3+57} {S5H1+74} {S5H2+3} {S5H3+94} minecraft:air
 > fill {S5H1+39} {S5H2-1} {S5H3+59} {S5H1+72} {S5H2-1} {S5H3+92} vinery:grass_slab
 > fill {S5H1+40} {S5H2-1} {S5H3+60} {S5H1+71} {S5H2-1} {S5H3+91} vinery:dirt_slab
+# r1216s: forceloaded chunks with no player get no random ticks (gotchas.md); bot on the pad, as in SQ-PST-10c
+> pbot spawn s5pl {S5H1+55} {S5H2} {S5H3+75} minecraft:overworld creative
+sleep 2
 > gamerule randomTickSpeed 100
 > season set MID_SPRING
 sleep 2
@@ -733,6 +736,7 @@ end
 waitlog \[cdevtest\] verb=randomtick done= 60
 > execute if block {S5H1+39} {S5H2-1} {S5H3+70} vinery:dirt_slab run say PST09c covered slab turned to dirt slab in winter
 > gamerule randomTickSpeed 3
+> pbot remove s5pl
 shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST09c 0.35 0.85
 expect PST09c covered slab turned to dirt slab in winter
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
@@ -1585,6 +1589,11 @@ sleep 1
 capture S5CG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
 > kill @e[tag=s5cg]
 > cwgspawnbox {S5CR1} {S5CG2} {S5CR3}
+# a tree can stand on the camp, so the surface read is above the 4 block high base plate: step down through it
+> cwgspawnbox {S5CR1} {S5CG2-3} {S5CR3}
+> cwgspawnbox {S5CR1} {S5CG2-6} {S5CR3}
+> cwgspawnbox {S5CR1} {S5CG2-9} {S5CR3}
+> cwgspawnbox {S5CR1} {S5CG2-12} {S5CR3}
 sleep 1
 > summon minecraft:armor_stand {S5CR1} 300 {S5CR3+32} {Tags:["s5cg"],NoGravity:1b,Invisible:1b}
 > spreadplayers {S5CR1} {S5CR3+32} 0 1 false @e[tag=s5cg,limit=1]

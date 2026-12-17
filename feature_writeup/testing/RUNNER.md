@@ -1,12 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-16 07:52
+Updated: 2026-12-16 23:15
 State: free
 Runner: none
-ETA: none
-Phase: none
-Run: none
+ETA: -
+Phase: stopped, resumable
+Run: r1216tr stopped 2026-12-16 23:15 at the owner's wrap-up, 18/20 steps (resumable `qrun.py drive resume r1216tr`): PASS 30, BATCH-FAULT 1; before it r1216s, r1216sr, r1216t; [scratch_run_2026-12-16b.md](scratch_run_2026-12-16b.md)
 Previous: r1216 finished 2026-12-16 07:52: four-plan build (Pets, Oxidation, Atmosphere, scratchpad notes): PASS 97, owner looks 29, FAIL 1 (SQ-ATM-28), not run SQ-OXD-15; [report](scratch_run_2026-12-16.md)
 Previous: r1215p to r1215p5 finished 2026-12-15: pet overhaul safety net, gifts, sleep, mount beds (pets2.qb to pets4.qb, PASS) and client looks CQ-PET-01 to -03 (owner looks, `test_captures/judgement/qrun_pets_look3`); [pets.md](../pets.md)
 Previous: r1215p finished 2026-12-15 19:24: pet bed revival rows SQ-PET-01 to -06, PASS 6; [plan_pet_overhaul.md](../plan_pet_overhaul.md)
