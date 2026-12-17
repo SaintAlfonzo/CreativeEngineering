@@ -159,7 +159,7 @@ public final class TempConfig {
 				"except that from the climate's snowline up it always snows. A cave biome listed in [temperature.underground] caves",
 				"takes the surface season's answer where its column is open to the sky at precipDecisionY, else snows when its value",
 				"is cold. Biomes that declare no precipitation stay dry (dry and tropical still rain in Mid Wet). Snow with thunder",
-				"is a blizzard only in winter where the snow is seasonal (temperate, cold).")
+				"is a blizzard, the same in every biome and season.")
 				.push("precipitation");
 		snowLineTemperate = dbl(b, "snowLineTemperate", "Always snow from this y up: temperate and permanent spring and autumn.", d.snowLineTemperate, -64, 4096);
 		snowLineCold = dbl(b, "snowLineCold", "Always snow from this y up: cold season type.", d.snowLineCold, -64, 4096);

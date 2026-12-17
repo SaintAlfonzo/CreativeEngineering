@@ -733,8 +733,8 @@ def main():
 	  f'column the cave value decides: snow under {edge:g} (cold\'s top edge), rain otherwise, `depth` (temperature by '
 	  f'depth) rain (section 3, cave group).')
 	w('- **Blizzards** (snow with thunder: storm snow piling, Snow! Real Magic\'s falling snow, the blizzard '
-	  'temperature) only in winter where the snow is seasonal (temperate, cold, permanent spring and autumn); elsewhere '
-	  'a thunderstorm that snows is plain snowfall (owner, 2026-12-13). Thunder in winter stays on (CS-127).')
+	  'temperature): every thunderstorm that snows, the same in every biome and season (CA-28, owner, 2026-12-16). '
+	  'Thunder in winter stays on (CS-127).')
 	w(f'- **Height snowline** (`[temperature.precipitation]`): from this y up it always snows, whatever the season: '
 	  f'temperate and permanent spring and autumn y{ep.get("snowLineTemperate", 320):g}, cold '
 	  f'y{ep.get("snowLineCold", 192):g}, frozen, extreme cold and permanent winter '

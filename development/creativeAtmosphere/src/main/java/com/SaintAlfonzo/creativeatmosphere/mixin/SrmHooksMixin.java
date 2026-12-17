@@ -119,8 +119,8 @@ public abstract class SrmHooksMixin {
 	}
 
 	/**
-	 * SRM's storm piling in its snow random tick asks {@code isThundering}: only a blizzard counts (winter, a climate
-	 * whose snow is seasonal; plan_cold_sweat.md 11.19, {@code Precipitation#blizzard}).
+	 * SRM's storm piling in its snow random tick asks {@code isThundering}: only a blizzard counts (thunder while snow
+	 * falls on this column, CA-28; {@code Precipitation#blizzard}).
 	 */
 	@Redirect(method = "randomTick", remap = false, require = 0, at = @At(value = "INVOKE", remap = false,
 			target = "Lnet/minecraft/server/level/ServerLevel;m_46470_()Z"))

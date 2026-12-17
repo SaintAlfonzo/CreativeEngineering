@@ -478,7 +478,7 @@ public final class TempCurvesTest {
 	/**
 	 * CSW-H59 (CS-214, the blizzard and frozen-snow rulings, row temperature #117): Terralith's fungal caves read
 	 * temperate (50, not depth); a cave column open to the sky at precipDecisionY (y48) takes the surface season's
-	 * answer, a covered one does not; blizzards only in winter in climates whose snow is seasonal; the frozen climate
+	 * answer, a covered one does not; snow with thunder is the same blizzard in every climate (CA-28); the frozen climate
 	 * snows in summer (its biomes declare snow in data).
 	 */
 	static void caveSkyAndBlizzard() {
@@ -491,15 +491,10 @@ public final class TempCurvesTest {
 		eq("covered at y49: not open", false, TempCurves.caveOpen(49, 20, q));
 		eq("cave mouth y70 open at its own height", true, TempCurves.caveOpen(70, 70, q));
 		eq("cave under a y90 roof at y70: not open", false, TempCurves.caveOpen(90, 70, q));
-		for (int sub = 0; sub < 12; sub++) {
-			boolean winter = sub >= 9;
-			eq("temperate blizzard sub " + sub, winter, TempCurves.blizzardClimate(TempCurves.Climate.TEMPERATE, sub));
-			eq("cold blizzard sub " + sub, winter, TempCurves.blizzardClimate(TempCurves.Climate.COLD, sub));
-			eq("permanent autumn blizzard sub " + sub, winter, TempCurves.blizzardClimate(TempCurves.Climate.PERMANENT_AUTUMN, sub));
-			eq("frozen never a blizzard sub " + sub, false, TempCurves.blizzardClimate(TempCurves.Climate.FROZEN, sub));
-			eq("extreme cold never a blizzard sub " + sub, false, TempCurves.blizzardClimate(TempCurves.Climate.EXTREME_COLD, sub));
-			eq("permanent winter never a blizzard sub " + sub, false, TempCurves.blizzardClimate(TempCurves.Climate.PERMANENT_WINTER, sub));
-			eq("tropical never a blizzard sub " + sub, false, TempCurves.blizzardClimate(TempCurves.Climate.TROPICAL, sub));
+		for (TempCurves.Climate cl : TempCurves.Climate.values()) {
+			near("blizzard cooling, " + cl, 20, TempCurves.weather(50, cl, 1, 1, Precip.SNOW, P));
+			near("blizzard floor, " + cl, 0, TempCurves.weather(17.5, cl, 1, 1, Precip.SNOW, P));
+			eq("a rain storm is no blizzard, " + cl, true, TempCurves.weather(17.5, cl, 1, 1, Precip.RAIN, P) > 0);
 		}
 		TempCurves.Inputs in = new TempCurves.Inputs();
 		in.climate = TempCurves.Climate.FROZEN;

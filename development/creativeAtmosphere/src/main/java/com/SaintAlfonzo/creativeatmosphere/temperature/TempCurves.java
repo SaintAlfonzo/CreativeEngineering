@@ -31,14 +31,6 @@ public final class TempCurves {
 			};
 		}
 
-		/**
-		 * Snow that comes from the season (blizzard rule, plan_cold_sweat.md 11.19): temperate, cold, and the permanent spring
-		 * and autumn islands that snow in the world's winter.
-		 */
-		public boolean seasonalSnow() {
-			return this == TEMPERATE || this == COLD || this == PERMANENT_SPRING || this == PERMANENT_AUTUMN;
-		}
-
 		/** Warm, arid, dry and tropical biomes: thunder cools them 1 level, even without rain (2.3). */
 		public boolean warmWeather() {
 			return this == TROPICAL || this == DRY || this == ARID || this == PERMANENT_SUMMER;
@@ -352,15 +344,6 @@ public final class TempCurves {
 	}
 
 	/**
-	 * A blizzard (snow with thunder) may happen in climate {@code c} in sub-season {@code sub} (0 = Early Spring .. 11
-	 * = Late Winter): winter only, and only where the snow is seasonal (plan_cold_sweat.md 11.19). Elsewhere thunder snow is
-	 * plain snowfall.
-	 */
-	public static boolean blizzardClimate(Climate c, int sub) {
-		return c.seasonalSnow() && sub >= 9;
-	}
-
-	/**
 	 * A cave column takes the surface season's rain-or-snow answer (CS-214) when it is open to the sky at
 	 * precipDecisionY: its top block {@code top} (motion-blocking heightmap) is at or below that height, or below the
 	 * position itself when higher.
@@ -414,15 +397,16 @@ public final class TempCurves {
 	/**
 	 * Weather, only with sky access (the caller passes 0 levels without it). {@code rain} and {@code thunder} are the
 	 * level's rain and thunder strength (0 to 1, so the change fades in and out with the weather); {@code precip} is what
-	 * actually falls on this column now. The coldest applicable rule wins; they do not add up.
+	 * actually falls on this column now. The coldest applicable rule wins; they do not add up. Thunder with snow is a
+	 * blizzard in every climate, warm ones too (CA-28: snow is asked first).
 	 */
 	public static double weather(double t, Climate c, double rain, double thunder, Precip precip, TempParams p) {
 		double out = t;
 		if (rain > 0 && precip == Precip.RAIN) out = Math.min(out, withFloor(t, p.rain * rain, p.rainFloor));
 		if (rain > 0 && precip == Precip.SNOW) out = Math.min(out, withFloor(t, p.snow * rain, p.snowFloor));
 		if (thunder > 0) {
-			if (c.warmWeather()) out = Math.min(out, t + p.thunderWarm * thunder);
-			else if (precip == Precip.SNOW) out = Math.min(out, withFloor(t, p.blizzard * thunder, p.blizzardFloor));
+			if (precip == Precip.SNOW) out = Math.min(out, withFloor(t, p.blizzard * thunder, p.blizzardFloor));
+			else if (c.warmWeather()) out = Math.min(out, t + p.thunderWarm * thunder);
 			else out = Math.min(out, withFloor(t, p.thunderCold * thunder, p.thunderColdFloor));
 		}
 		return out;

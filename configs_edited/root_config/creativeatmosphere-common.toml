@@ -1684,7 +1684,7 @@
 	#except that from the climate's snowline up it always snows. A cave biome listed in [temperature.underground] caves
 	#takes the surface season's answer where its column is open to the sky at precipDecisionY, else snows when its value
 	#is cold. Biomes that declare no precipitation stay dry (dry and tropical still rain in Mid Wet). Snow with thunder
-	#is a blizzard only in winter where the snow is seasonal (temperate, cold).
+	#is a blizzard, the same in every biome and season.
 	[temperature.precipitation]
 		#Always snow from this y up: frozen, extreme cold and permanent winter.
 		#Range: -64.0 ~ 4096.0

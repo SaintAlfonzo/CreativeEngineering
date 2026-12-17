@@ -36,7 +36,7 @@ import sereneseasons.config.ServerConfig;
  *       the End stay vanilla); biomes with a season type, the extreme cold tag, or a listed cave biome ([temperature.
  *       underground] caves: with sky access at precipDecisionY the surface season's answer, CS-214; covered, its value
  *       decides, depth rains); any other biome keeps Serene Seasons' answer.</li>
- *   <li>{@link #blizzard}: snow with thunder only in winter where the snow is seasonal (plan_cold_sweat.md 11.19).</li>
+ *   <li>{@link #blizzard}: any snowy thunderstorm, the same in every biome and season (CA-28).</li>
  *   <li>The rule itself is {@link TempCurves#precipSnows}: the climate's fixed height snowline, else season value plus
  *       time of day under cold's top edge; below precipDecisionY the answer at precipDecisionY.</li>
  *   <li>{@link #reaches}: nothing falls below precipFloorY (Level.isRainingAt and precipitationAt answer no), and
@@ -184,9 +184,9 @@ public final class Precipitation {
 
 	/**
 	 * A blizzard (snow with thunder: storm peak, SRM's falling snow and storm piling, the blizzard temperature) at
-	 * {@code pos} (plan_cold_sweat.md 11.19): only while thundering, in winter, where the column's climate gets its snow from
-	 * the season ({@link Climate#seasonalSnow}; a cave takes the surface biome above it). Elsewhere a thunderstorm that snows
-	 * snows as plain snowfall. Levels the pack does not decide (the Nether, the End) keep thunder as is.
+	 * {@code pos}: thundering, and snow is what falls on the column now ({@link SeasonTypes#precipitationAt}; a cave takes
+	 * the surface biome above it). The same in every biome and season (CA-28, row temperature #153); a thunderstorm that
+	 * rains is none. Levels the pack does not decide (the Nether, the End) keep thunder as is.
 	 */
 	public static boolean blizzard(Level level, BlockPos pos) {
 		if (!level.isThundering()) return false;
@@ -198,8 +198,7 @@ public final class Precipitation {
 			int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
 			biome = level.getBiome(new BlockPos(x, Math.max(top, pos.getY()), z));
 		}
-		biome = SeasonTypes.resolve(level, biome, pos);
-		return TempCurves.blizzardClimate(climate(level, biome), SeasonHelper.getSeasonState(level).getSubSeason().ordinal());
+		return SeasonTypes.precipitationAt(level, biome, pos) == Biome.Precipitation.SNOW;
 	}
 
 	/** The climate for the rule: extreme cold by tag, else Creative Atmosphere's season type (seasonless when untagged). */
