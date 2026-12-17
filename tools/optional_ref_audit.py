@@ -84,6 +84,9 @@ ALLOW = [
 	("kubejs/data/creativedelight/worldgen/",
 	 "splitWorldgen build source (dev only, never deployed, prep_srv.sh drops it); the build splits it into "
 	 "packs/worldgen/<mod>/ and fails on an unrouted namespace, and the split output is audited instead"),
+	("development/creativeWorldgen/src/main/resources/packs/biomancy+biomesoplenty+creativeflesh/data/creativeworldgen/"
+	 "worldgen/configured_feature/heap_bone_wreck.json",
+	 "template ids: HeapWreckFeature.pick passes over a template that does not exist"),
 ]
 # Namespaces that are not mods: tag-only or id-shaped strings in our data.
 NOT_MODS = {
