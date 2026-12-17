@@ -54,6 +54,9 @@ do {"press": "escape"}
 do {"click_widget": {"class": "BookButton", "n": 0}}
 do {"wait": 5}
 do {"assert_screen": "ChangelogScreen"}
+# ChangelogScreen opens on the newest released version (versions.get(0)); "In development" is the top list entry
+do {"click": {"px": 100, "py": 65}}
+do {"wait": 5}
 shot changelog_reloaded
 do {"click_widget": "Done"}
 do {"press": "escape"}

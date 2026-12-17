@@ -175,7 +175,8 @@ do {"tooltip_text": "moremooblooms:moobloom_spawn_egg", "expect": "Spawn Egg"}
 shot mb71_jei_moobloom_list
 do {"jei_search": "buttercup", "expect": "n 0 "}
 do {"jei_search": ""}
-do {"screen": "jei_recipes:moremooblooms:moobloom_spawn_egg"}
+# the info page belongs to a variant egg (EntityTag.Variant, MoreMoobloomsJeiPlugin addIngredientInfo); the bare egg has none
+do {"screen": "jei_recipes:moremooblooms:moobloom_spawn_egg{EntityTag:{Variant:\"moremooblooms:lilybloom\"}}"}
 shot mb102_egg_info_page
 do {"screen": "close"}
 > summon moremooblooms:moobloom 6468 101 6534 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:lilybloom"}

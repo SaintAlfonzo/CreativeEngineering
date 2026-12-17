@@ -142,10 +142,14 @@ shell grep -Eq "bad_class 0$" jo04.txt
 shell grep -q "JO05 item<fluid True fluid<effect True" jo04.txt
 shell grep -q "JO07 drill hidden_pack" jo04.txt
 shell grep -Eq "JO12 kubejs_fluids [0-9]+ interleaved True" jo04.txt
+# r1217: the shots showed the bare world; the JEI list is drawn only over a container screen
+do {"screen": "inventory"}
+do {"wait": 10}
 do {"jei_search": "@minecraft water"}
 shot jo06_fluids
 do {"jei_search": "speed"}
 shot jo06_effects
+do {"screen": "close"}
 do {"jei_search": ""}
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml jei orderReport false
 > cdevreload compat

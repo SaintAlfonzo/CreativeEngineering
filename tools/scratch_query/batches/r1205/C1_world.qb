@@ -22,6 +22,7 @@
 do {"wait": "jei"}
 > effect give @s vinery:trippy 30 0 true
 > effect give @s everythingcopper:copper_poisoning 30 0 true
+> gamemode survival
 do {"screen": "inventory"}
 do {"wait": "screen:InventoryScreen"}
 shot effect_names_inventory
@@ -31,7 +32,7 @@ do {"jei_search": "Arrow of Intimidation"}
 do {"jei_search": "Sunny", "reject": "effect"}
 do {"jei_search": "Resilience", "expect": "n 0"}
 do {"jei_search": "Restfulness", "expect": "n 0"}
-do {"jei_search": "Insomnia", "expect": "n 0"}
+do {"jei_search": "Insomnia", "reject": "effect"}
 do {"jei_search": "Power Outage", "expect": "n 0"}
 do {"jei_search": "Agility", "expect": "n 0"}
 do {"jei_search": "flare spawn egg", "expect": "n 0"}

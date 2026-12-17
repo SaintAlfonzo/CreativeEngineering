@@ -325,11 +325,11 @@ do {"walk": 40, "keys": "forward use", "after": 5}
 do {"player_pos": true}
 do {"player_motion": true}
 expect CMD /data get entity @s FallFlying -> 1
-shell python3 -c "import re;t=open('logs/latest.log',encoding='utf-8',errors='replace').read().rsplit('bs25 a ',1)[-1];[print('abcd'[k],'ticks',len(m),'sum dy',round(sum(float(x[0]) for x in m),2),'first and last hspeed',m[0][1],m[-1][1],'dy',[round(float(x[0]),2) for x in m][::4]) for k,m in enumerate(re.findall(r'READ move \d+ pos .*? moved \S+ (\S+) \S+ hspeed (\S+)',p) for p in re.split(r'bs25 [bcd] ',t)) if m]"
+shell python3 -c "import re;t=open('logs/latest.log',encoding='utf-8',errors='replace').read().rsplit('bs25 a ',1)[-1];[print('abcd'[k],'ticks',len(m),'sum dy',round(sum(float(x[0]) for x in m),2),'first and last hspeed',m[0][1],m[-1][1],'dy',[round(float(x[0]),2) for x in m][::4]) for k,m in enumerate(re.findall(r'READ move \d+ pos .*? moved \S+ (\S+) \S+ hspeed (\S+)',p) for p in re.split(r'CMD /say bs25 [bcd] ',t)) if m]"
 look C5: the shell line per hold (summed dy, hspeed); rockets present before hold a and absent before b, c and d
+> gamemode creative
 > tp @s 41208.5 101 41210.5
 do {"fly": true}
-> gamemode creative
 > clear @s
 > effect clear @s
 > setblock 41208 300 41210 minecraft:air
@@ -565,6 +565,7 @@ do {"fly": false}
 > time set 13000
 do {"wait": 20}
 shot awake_clock
+> gamerule doDaylightCycle true
 > cdevtest sleep @s 41704 101 41704
 do {"wait": 5}
 do {"screen_info": true}
@@ -597,6 +598,7 @@ do {"wait": 100}
 shot after_sleep
 do {"screen_info": true}
 look TI-31: the daytime numbers beside the faces of the bed clock (top right) and the hotbar clock in asleep_clock_1 to _8
+> cdevtest wake @s
 do {"screen": "close"}
 > cdevtest wake @s
 > gamemode creative

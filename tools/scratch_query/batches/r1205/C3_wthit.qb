@@ -196,13 +196,13 @@ shot pancakes
 do {"look": {"from": "70101 103 7", "at": "70101 101 4"}}
 do {"wait": 20}
 shot cake
-do {"look": {"from": "70103 103 7", "at": "70103 101 4"}}
+do {"look": {"from": "70103.5 103 7", "at": "70103.5 101.15 4.5"}}
 do {"wait": 20}
 shot apple_pie
 do {"look": {"from": "70105 103 7", "at": "70105 101 4"}}
 do {"wait": 20}
 shot cheese
-do {"look": {"from": "70107 103 7", "at": "70107 101 4"}}
+do {"look": {"from": "70107.5 103 7", "at": "70107.5 101.15 4.5"}}
 do {"wait": 20}
 shot hay_nest
 do {"look": {"from": "70109 103 7", "at": "70109 101 4"}}
