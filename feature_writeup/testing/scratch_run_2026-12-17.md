@@ -350,3 +350,28 @@ Client rerun r1220dc (2026-12-17 16:20), Devtools 0feeaff83 (use clicks entities
 | CQ-PET-12 | OWNER | agent's reading: shift+T on an empty slot toggles the trash slot lock ("Trash slot unlocked. Press SHIFT + t to lock it."); on the filled slot the lock state stays; the JEI search box stayed empty (driver focus, check by hand). [empty](../../test_captures/judgement/qrun_r1220a_client_res/CQ-PET-12_empty.png) |
 | CQ-PET-13 | BATCH-FAULT | Engineering ea53976ce needs a Creative Common class (recolor/PaletteSwap) the installed Common lacks: the startup load of the jars' client scripts threw NoClassDefFoundError, so no Creative Common or Compat tooltip ran (pack log: "global.tooltips missing"). Rerun after the Common install |
 | CQ-PET-10 | FAIL, product fix sent | shift+T on the hovered sword shared nothing: ShareKeys reads shift from the live keyboard (KeyModifier.isActive), not from the key event's modifiers, so a driven press (and any press the event carries alone) is ignored. Fix: read the event's modifiers (mod-integration #133) |
+
+## 13. r1221a: Misc (plan 5) server
+
+Judged 2026-12-17. Results in `perf/runs/r1221a/s00_res` to `s05_res`, rows in `tools/scratch_query/batches/r1221a/server.qb`. Jars: Common, Atmosphere, Magic, Flesh, Worldgen, Vibrant Vaults at a223fb58e, Compat 44607fa99, Engineering ea53976ce. Eight rows are batch faults, fixed in the row file and queued for rerun; no product bug found.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| SQ-GT-310 | PASS | 6 checks passed |
+| SQ-NP-20 | BATCH-FAULT | Enchanting Aptitude 0, then 5, 5 after the two frames (the bonus half passes); the bot cannot test death (relog, no clone event), kill step removed, death is a client check |
+| SQ-SWP-20 | BATCH-FAULT | all 18 old-block counts n=0; the regex also counted the new bone_bricks (n=0 in the first box) as 19; regex now excludes it |
+| SQ-SWP-21 | PASS | 4 checks passed |
+| SQ-VH-30 | PASS | bone_block 42, cracked_bone 25 (37 percent of 67); no cracked bone on axis x |
+| SQ-RCL-01 | PASS | 4 checks passed |
+| SQ-VH-31 | BATCH-FAULT | `pbot use` checks the position in the overworld ("That position is not loaded"); row now runs it with `execute in the_nether run` |
+| SQ-VH-32 | BATCH-FAULT | flesh mob health 20 of 20, no Corrosive (passes); the 200 hp cow was gone after 6 s, nothing to read; cow now 1000 hp |
+| SQ-VH-33 | PASS | oak log y -56.26 in Bile and water, iron ingot -60 in both, feather -56.16 in both |
+| SQ-VH-34 | BATCH-FAULT | the 48x16x48 flesh fill (36864) exceeds the 32768 fill limit, so no box and every place feature failed; fills split in two (the Bile block id exists: fills of it in SQ-VH-32 succeeded) |
+| SQ-VH-35 | PASS | 4 checks passed |
+| SQ-FTH-70 | PASS | 4 checks passed |
+| SQ-FTH-71 | BATCH-FAULT | `pbot attack` took the custom name as a player name ("No entity was found"); row now uses `@e[tag=fthmob,limit=1]` |
+| SQ-VBV-01 | PASS | 4 checks passed |
+| SQ-VBV-02 | PASS | second red container names controller 93600; first has Length 3; blue, red vault and undyed Length 1 |
+| SQ-VBV-03 | PASS | 4 checks passed |
+
+Rerun: SQ-NP-20, SQ-SWP-20, SQ-VH-31, SQ-VH-32, SQ-VH-34, SQ-FTH-71.
