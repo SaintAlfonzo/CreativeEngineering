@@ -28,6 +28,15 @@ b.oven = 'creativedelight:oven';                 // Creative Common oven/OvenBlo
 // Oven heat (feature_writeup/oven.md 2.4): non-stove sources below the oven
 b.magma_block = 'minecraft:magma_block';
 b.lava_cauldron = 'minecraft:lava_cauldron';
+// Create spout targets (mod-integration #221, creativeengineering changes/spout_targets.js)
+b.cauldron = 'minecraft:cauldron';
+b.water_cauldron = 'minecraft:water_cauldron';
+b.copper_cauldron = 'creativeoxidation:copper_cauldron';   // Creative Oxidation (blocks/new #16)
+b.farmland = 'minecraft:farmland';
+b.dirt = 'minecraft:dirt';
+b.coarse_dirt = 'minecraft:coarse_dirt';
+b.rooted_dirt = 'minecraft:rooted_dirt';
+b.mud = 'minecraft:mud';
 b.blaze_burner = 'create:blaze_burner';             // counts only with blaze != none (OvenHeat.isActive)
 b.lit_blaze_burner = 'create:lit_blaze_burner';
 b.blaze_lantern = 'quark:blaze_lantern';

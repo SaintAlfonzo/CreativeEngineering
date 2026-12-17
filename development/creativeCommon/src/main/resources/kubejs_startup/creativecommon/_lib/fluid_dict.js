@@ -316,6 +316,10 @@ f.sulfur_trioxide = 'vintageimprovements:sulfur_trioxide';
 f.sulfuric_acid = 'vintageimprovements:sulfuric_acid';
 f.acid = 'powergrid:acid';                              // Power Grid port (development/backportedPowerGrid); read by server_scripts/other/power_grid.js
 
+// Creative Oxidation's spray mixtures (mod-integration #226): no bucket, no block
+f.copper_coating_mixture = 'creativeoxidation:copper_coating_mixture';
+f.oxidizer_mixture = 'creativeoxidation:oxidizer_mixture';
+
 // ############################## Validation ##############################
 
 StartupEvents.postInit(() => {

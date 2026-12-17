@@ -1890,6 +1890,28 @@ global.NCH = {
 	},
 
 	// ========================================================================
+	// Everything Copper
+	// ========================================================================
+
+	// Everything Copper's two grid recipes for copper gear that carries its `state` and `waxed` data (its serializers
+	// keep the item's other data). wax: the item + honeycomb (its waxing_items tag). scrape: the item alone in the grid,
+	// wax off first, then one stage back. Ids <ns>:copperwaxon/<item>, <ns>:copperscrape/<item>.
+	copperGearWaxScrape(item, e, idOverride) {
+		if (!global.has('everythingcopper')) return global.NCH._skip('everythingcopper')
+		if (!e) throw new Error('copperGearWaxScrape called without event object!')
+		var idSuffix = idOverride ?? global.NCH._pathOf(item)
+		var json = () => global.NCH._itemJson(item, { countMode: 'none', context: 'copperGearWaxScrape ' + idSuffix })
+		e.custom({ type: 'everythingcopper:wax_on', item: json(), wax: { tag: 'everythingcopper:waxing_items' } })
+			.id(`${global.NCH.ns()}:copperwaxon/${idSuffix}`)
+		e.custom({ type: 'everythingcopper:scrape', item: json() }).id(`${global.NCH.ns()}:copperscrape/${idSuffix}`)
+	},
+
+	_pathOf(id) {
+		var s = String(id)
+		return s.substring(s.indexOf(':') + 1)
+	},
+
+	// ========================================================================
 	// Create
 	// ========================================================================
 
@@ -2428,7 +2450,9 @@ global.NCH = {
 		.id(`${global.NCH.ns()}:createsaw/${idSuffix}`)
 	},
 
-	createDeploying(output, input, e, idOverride, keepIngredient) {
+	// keepHeldItem (6th argument, true): the deployer's held item is neither used up nor damaged (Create's own recipe
+	// field). keepIngredient (5th) is KubeJS's crafting grid option, which Create's deployer does not read.
+	createDeploying(output, input, e, idOverride, keepIngredient, keepHeldItem) {
 		if (!global.has('create', 'kubejs_create')) return global.NCH._skip('create', 'kubejs_create')
 		if (!e) throw new Error('createDeploying called without event object!')
 		var idSuffix = idOverride ?? global.NCH.toId(output, input, "deploying")
@@ -2443,6 +2467,7 @@ global.NCH = {
 		.id(`${global.NCH.ns()}:createdeploying/${idSuffix}`)
 
 		if (keepIngredient) recipe.keepIngredient(keepIngredient)
+		if (keepHeldItem) recipe.keepHeldItem()
 	},
 
 

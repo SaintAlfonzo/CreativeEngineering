@@ -14981,6 +14981,35 @@ i.ice_crystal                    = 'frostbittenbackport:ice_crystal';
 i.fb_icicle                      = 'frostbittenbackport:icicle';
 i.brittle_ice                    = 'frostbittenbackport:brittle_ice';
 
+// ############################## Creative Oxidation and Create 6 parts (plan_creative_oxidation.md O8) ##############################
+// Creative Oxidation's own items: the cauldron (blocks/new #16) and the two sprays (mod-integration #226).
+i.copper_cauldron                          = 'creativeoxidation:copper_cauldron';
+i.copper_coating                           = 'creativeoxidation:copper_coating';
+i.oxidizer                                 = 'creativeoxidation:oxidizer';
+// Create 6's industrial iron window and pane (#234) and item hatch (#223), registered by Creative Engineering.
+// Create's industrial iron block is i.block_industrial_iron; i.industrial_iron_block is Dustrial Decor's.
+i.industrial_iron_window                   = 'creativeengineering:industrial_iron_window';
+i.industrial_iron_window_pane              = 'creativeengineering:industrial_iron_window_pane';
+i.item_hatch                               = 'creativeengineering:item_hatch';
+// Metal Fences' copper: the aging families (jei-ordering #12); the waxed ids only for hiding them in JEI.
+i.copper_fence                             = 'metalfences:copper_fence';
+i.copper_fence_gate                        = 'metalfences:copper_fence_gate';
+i.exposed_copper_fence                     = 'metalfences:exposed_copper_fence';
+i.exposed_copper_fence_gate                = 'metalfences:exposed_copper_fence_gate';
+i.weathered_copper_fence                   = 'metalfences:weathered_copper_fence';
+i.weathered_copper_fence_gate              = 'metalfences:weathered_copper_fence_gate';
+i.oxidized_copper_fence                    = 'metalfences:oxidized_copper_fence';
+i.oxidized_copper_fence_gate               = 'metalfences:oxidized_copper_fence_gate';
+i.waxed_copper_fence                       = 'metalfences:waxed_copper_fence';
+i.waxed_copper_fence_gate                  = 'metalfences:waxed_copper_fence_gate';
+i.waxed_exposed_copper_fence               = 'metalfences:waxed_exposed_copper_fence';
+i.waxed_exposed_copper_fence_gate          = 'metalfences:waxed_exposed_copper_fence_gate';
+i.waxed_weathered_copper_fence             = 'metalfences:waxed_weathered_copper_fence';
+i.waxed_weathered_copper_fence_gate        = 'metalfences:waxed_weathered_copper_fence_gate';
+i.waxed_oxidized_copper_fence              = 'metalfences:waxed_oxidized_copper_fence';
+i.waxed_oxidized_copper_fence_gate         = 'metalfences:waxed_oxidized_copper_fence_gate';
+i.t_glass_colorless = '#forge:glass/colorless';
+
 // ############################## Validation ##############################
 
 StartupEvents.postInit(() => {
