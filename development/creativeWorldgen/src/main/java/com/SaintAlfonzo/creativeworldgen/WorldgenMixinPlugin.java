@@ -5,6 +5,16 @@ import com.SaintAlfonzo.creativeworldgen.shared.GatedMixinPlugin;
 import java.util.List;
 import java.util.Map;
 
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.LdcInsnNode;
+import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+
 /**
  * Mixin config plugin for creativeworldgen.mixins.json: the table form of the shared {@link GatedMixinPlugin}
  * (development/shared/mixinplugin). A mixin in {@link #NEEDS_MOD} applies only when one of its mods is loaded (each one
@@ -30,6 +40,8 @@ public class WorldgenMixinPlugin extends GatedMixinPlugin {
 			// MCA villager pathing (its own node maker)
 			Map.entry("McaVillagerPathGatesMixin", MCA),
 			Map.entry("McaVillagerPathLaddersMixin", MCA),
+			// distance between structure waystones (worldgen/WaystoneSpacing; the edit is postApply below)
+			Map.entry("WaystoneSpacingMixin", List.of("waystones")),
 			// Wise Oak sleep and anger loop, web lookups off (feature_writeup/wise_oak.md)
 			Map.entry("WiseOakTileMixin", List.of("mysticaloaktree")),
 			Map.entry("TreeLoreManagerMixin", List.of("mysticaloaktree")),
@@ -51,5 +63,32 @@ public class WorldgenMixinPlugin extends GatedMixinPlugin {
 
 	public WorldgenMixinPlugin() {
 		super("[creativeworldgen]", NEEDS_MOD, MOD_RANGE);
+	}
+
+	private static final Logger LOGGER = LoggerFactory.getLogger(WorldgenMixinPlugin.class);
+	private static final String BLOCK_POS = "net/minecraft/core/BlockPos";
+	/** {@code Vec3i#distSqr(Vec3i)}. */
+	private static final String DIST_SQR = "m_123331_";
+	private static final String WAYSTONE_SPACING = "com/SaintAlfonzo/creativeworldgen/worldgen/WaystoneSpacing";
+
+	@Override
+	public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+		if (!mixinClassName.endsWith(".WaystoneSpacingMixin")) return;
+		if (patchWaystoneDistance(targetClass)) LOGGER.info("[creativeworldgen] structure waystones keep [worldgen] waystoneDistance");
+		else LOGGER.warn("[creativeworldgen] Waystones' distance check not found: structure waystones keep its 100 blocks");
+	}
+
+	/** {@code placed.distSqr(pos) < 10000.0} in Waystones' merged handler: the call becomes WaystoneSpacing.distanceSquared. */
+	static boolean patchWaystoneDistance(ClassNode targetClass) {
+		for (MethodNode method : targetClass.methods) {
+			for (AbstractInsnNode insn = method.instructions.getFirst(); insn != null; insn = insn.getNext()) {
+				if (!(insn instanceof MethodInsnNode call) || !DIST_SQR.equals(call.name) || !BLOCK_POS.equals(call.owner)) continue;
+				if (!(call.getNext() instanceof LdcInsnNode limit) || !Double.valueOf(10000.0).equals(limit.cst)) continue;
+				method.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC, WAYSTONE_SPACING, "distanceSquared",
+						"(L" + BLOCK_POS + ";Lnet/minecraft/core/Vec3i;)D", false));
+				return true;
+			}
+		}
+		return false;
 	}
 }

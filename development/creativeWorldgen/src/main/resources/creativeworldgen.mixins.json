@@ -13,6 +13,7 @@
     "LCItemsForMapTradeMixin",
     "CSSellingMapMixin",
     "ForgivingVoidMixin",
+    "WaystoneSpacingMixin",
     "StructureTemplateLootSwapMixin",
     "StructureTemplateGroundMatchMixin",
     "StructureStartGroundMatchMixin",

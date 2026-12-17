@@ -298,6 +298,7 @@ public final class CWGConfig {
 		public final FirstTickWaterCfg firstTickWater;
 		public final SnowDriftsCfg snowDrifts;
 		public final ForgeConfigSpec.BooleanValue sandDunes;
+		public final ForgeConfigSpec.IntValue waystoneDistance;
 
 		private Worldgen(ForgeConfigSpec.Builder b) {
 			b.comment(
@@ -323,6 +324,9 @@ public final class CWGConfig {
 			snowDrifts = new SnowDriftsCfg(b);
 			sandDunes = b.comment("Low, wide sand dunes in deserts and badlands (4 to 16 sand layers; needs Immersive Weathering).")
 					.define("sandDunes", true);
+			waystoneDistance = b.comment("Least distance in blocks between two waystones that generate as part of a structure (villages, waystone",
+							"ruins); the later one is left out. Waystones' own value is 100. Lone waystones follow its frequency setting.")
+					.defineInRange("waystoneDistance", 250, 0, 10000);
 			b.pop(); // worldgen
 		}
 	}

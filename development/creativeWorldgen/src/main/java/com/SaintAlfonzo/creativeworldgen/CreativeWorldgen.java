@@ -116,6 +116,10 @@ public class CreativeWorldgen {
 		MinecraftForge.EVENT_BUS.register(MetaSlots.class);
 		MinecraftForge.EVENT_BUS.register(PlacementPriority.class);
 		MinecraftForge.EVENT_BUS.register(TemplateBlockSwaps.class);
+		// Distance between structure waystones: Waystones' list of placed ones is emptied with the world.
+		if (net.minecraftforge.fml.ModList.get().isLoaded("waystones")) {
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeworldgen.worldgen.WaystoneSpacing.class);
+		}
 		// Spawn boxes on pillager and witch structures and their meta parts (spawn_boxes.json); box evokers drop no totem.
 		MinecraftForge.EVENT_BUS.register(StructureSpawnBoxes.class);
 		// Mob spawn tuning: biome modifier type creativeworldgen:tune_spawns (mob_spawns.json); its change record

@@ -50,7 +50,7 @@ want_nones = {m for c in rules.values() for m in c.get('disable_modifiers', [])}
 ok = len(adds) == sum(1 for c in rules.values() if c.get('features')) and len(nones) == len(want_nones) and not rem
 for d in adds:
     rule = rules[d['biomes'].split('/', 1)[1]]
-    step = 'underground_decoration' if rule.get('mode') == 'cave' else 'vegetal_decoration'
+    step = rule.get('step') or ('underground_decoration' if rule.get('mode') == 'cave' else 'vegetal_decoration')
     ok &= d['step'] == step and d['biomes'].startswith('#creativeworldgen:mushroom_spawns/') and d['features'] == rule['features']
 moved = [k for k, c in cfg['crops'].items() if not c.get('_mushroom') and 'mushroom_colon' in json.dumps(c)]
 print(f'{len(rules)} rule tags match the generator' if not bad else f'{bad} tags differ')
@@ -79,7 +79,9 @@ for key, rule in cfg['crops'].items():
         d = json.load(open(hits[0]))
         n += 1
         types = [m['type'] for m in d['placement']]
-        ok = 'minecraft:rarity_filter' in types and types[-1] == 'minecraft:biome'
+        lush = fid.endswith('lush')   # on the moss of lush caves, in place of its grass and carpet
+        # the lush cave carrots roll every chunk
+        ok = ('minecraft:rarity_filter' in types or fid.endswith('cave_carrots/lush')) and types[-1] == 'minecraft:biome'
         if rule.get('mode') == 'cave':
             byt = {m['type']: m for m in d['placement']}
             top = byt.get('minecraft:height_range', {}).get('height', {}).get('max_inclusive', {}).get('absolute', 999)
@@ -88,7 +90,13 @@ for key, rule in cfg['crops'].items():
             ok &= byt.get('minecraft:environment_scan', {}).get('direction_of_search') == 'down'
             ok &= byt.get('minecraft:surface_relative_threshold_filter', {}).get('max_inclusive', 0) <= -13
             pred = byt.get('minecraft:block_predicate_filter', {}).get('predicate', {})
-            air = ['minecraft:air', 'minecraft:cave_air'] if 'cave_carrots' in fid else ['minecraft:air']  # carrots also fill carver caves
+            # carrots, colonies and rooted dirt also fill carver caves; the single patches do not
+            air = ['minecraft:air'] + (['minecraft:cave_air'] if '_patch_cave' not in fid else []) + (['minecraft:grass', 'minecraft:moss_carpet'] if lush else [])
+            if 'cave_carrots' not in fid and '_patch_cave' not in fid:
+                cf = glob.glob('development/creativeWorldgen/src/main/resources/packs/*/data/creativeworldgen/worldgen/configured_feature/'
+                               + d['feature'].split(':', 1)[1] + '.json')
+                ok &= len(cf) == 1 and 'clay' not in open(cf[0]).read() + json.dumps(d)
+                ok &= (rule.get('step') == 'vegetal_decoration') == lush   # the moss is placed in vegetal_decoration
             ok &= pred.get('type') == 'minecraft:all_of' and pred['predicates'][0] == {'type': 'minecraft:matching_blocks', 'blocks': air}
             if 'cave_carrots' in fid:
                 ok &= byt['minecraft:environment_scan']['allowed_search_condition'] == {'type': 'minecraft:matching_blocks', 'blocks': air}
