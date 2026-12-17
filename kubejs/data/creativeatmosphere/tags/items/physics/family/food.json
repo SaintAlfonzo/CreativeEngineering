@@ -711,6 +711,7 @@
   {"id": "hostiledelight:frozen_flesh", "required": false},
   {"id": "hostiledelight:ghastblood", "required": false},
   {"id": "hostiledelight:ghastbloodicecream", "required": false},
+  {"id": "hostiledelight:ghastbrew", "required": false},
   {"id": "hostiledelight:ghastcookie", "required": false},
   {"id": "hostiledelight:ghastpudding", "required": false},
   {"id": "hostiledelight:ghastroll", "required": false},

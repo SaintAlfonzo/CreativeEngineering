@@ -182,7 +182,6 @@
   {"id": "endersdelight:chorusflame", "required": false},
   {"id": "endersdelight:voidpepper", "required": false},
   {"id": "ends_delight:dried_chorus_flower", "required": false},
-  {"id": "everycomp:hc/create_dd/rose_board", "required": false},
   {"id": "everycomp:hc/quark/blossom_board", "required": false},
   {"id": "fairylights:flower_light", "required": false},
   {"id": "fantasyfurniture:decorations/bone_skeleton_skull_blossoms", "required": false},
