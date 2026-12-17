@@ -245,7 +245,7 @@ rule (`forge:none`); it is skipped without the mod.
 - **Lush caves (built 2026-12-17, R17 of plan_scratch_fixes_1213.md, `wild-crops #22`):** a second placed feature tries 60
   spots for wild cave carrots on the moss of lush caves in every chunk, Y 44 at most. Its rate is an agent default. With 20
   spots 3.0 percent of the open moss floor carried a carrot against 1.1 percent of the stone floors of other caves (r1217b),
-  too little for "much higher"; 60 spots aim at about 9 percent (`MND-32`).
+  too little for "much higher"; with 60 spots it is 5.2 against 1.1 percent (r1217br, `MND-32`).
 - The wild carrots are still the mod's own block: with the 1.1.2 jar the rule works now, and keeps working after the
   port (same block id `miners_delight:wild_cave_carrots`).
 

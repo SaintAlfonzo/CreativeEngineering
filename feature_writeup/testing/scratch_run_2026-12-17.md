@@ -171,3 +171,18 @@ Client block of run r1217b (reruns of section 2 rows; res dirs under `perf/runs/
 | FBB-35 | PASS | bare launch loaded (no crash: creative-split #22 fixed); boot lines "could not get the Minecraft 26.4 assets (offline mode" and "freezing particle uses vanilla sprites"; exactly one chat warning naming `frostbittenbackport_assets` and the retry on the next launch; shot: missing-texture Frostbitten with the vanilla-sprite freezing particles |
 
 Fixes (BF-FIX): CQ-CL-15 scroll to the bottom; CQ-FO-76 wait 80 after the look; CQ-BS-41 cooking guide tooltip instead of the item-less Blaze Stove (`run2_client.qb`). `qrun.py lint --rows` clean (the two stale-row warnings of `seasonings.qb` predate this). Rerun list: `perf/runs/r1217b/client_rerun.txt` (git-ignored). CQ-SH-03b was not run.
+
+## 5. Server rerun r1217br (2026-12-17 04:45 to 08:13, the machine slept 04:58 to 07:52)
+
+| id | verdict | evidence |
+|---|---|---|
+| SQ-ATM-28 | PASS | health 20, 19, 16, 29, 16; the expected 15 for the husk in diving boots was wrong: vanilla leaves out the landing tick (6.59 of 7.5 blocks count, damage 4). Row corrected |
+| SQ-BS-53 | PASS | 3 checks |
+| SQ-FTH-64d | PASS | 5 checks |
+| SQ-SHB-52 | PASS | courier arrives and leaves, invisible courier too; the rabbit trap holds its chicken (`CaughtEntity`). By eye: the walk-in, the sound |
+| CR-119 | PASS (r1217b) | region check of r1217b: 568 cane, 563 in rule biomes, 5 within 7 blocks of one. This run's timeout is the machine's sleep |
+| SQ-FGD-13 | PASS | 8 checks |
+| SQ-BS-41 | PASS | 5.2 percent of open lush moss carries a carrot, 1.1 percent of stone floors in other caves: 4.7 times (2.7 before) |
+| SQ-FTH-42 | PASS | 4 mobs, lf 142.8; after the player left 0 mobs, lf 200 |
+| SQ-FTH-36 | PASS | beef, chicken and feathers with Nether mob loot on (scratch setting only; the pack's setting is decision D1) |
+
