@@ -99,3 +99,6 @@ Taken to keep going; each stands unless the owner says otherwise.
 - **CQ-GR-50, rocket takeoff with elytra** (agent default, 2026-12-17): Quark's Better Elytra Rocket stays on, so any elytra takes off
   from any ground, also from one glass block. Writeup and test now say so; Easy Elytra Takeoff's ground rule only counts for
   gear Forge does not see as an elytra.
+- **C5, air brake (`gear-tuning #10`)** (agent default, 2026-12-17): no change. The climb was measured while the rocket still pushed; a running
+  rocket beats the brake, and after it ends the brake stops the climb (4.5 blocks of momentum). To make the brake win against a rocket, raise
+  `[air_brake] upwardDecelerationPerTick` (0.05).

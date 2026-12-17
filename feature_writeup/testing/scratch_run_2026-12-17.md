@@ -186,3 +186,13 @@ Fixes (BF-FIX): CQ-CL-15 scroll to the bottom; CQ-FO-76 wait 80 after the look; 
 | SQ-FTH-42 | PASS | 4 mobs, lf 142.8; after the player left 0 mobs, lf 200 |
 | SQ-FTH-36 | PASS | beef, chicken and feathers with Nether mob loot on (scratch setting only; the pack's setting is decision D1) |
 
+## 6. Client rerun (2026-12-17 08:14 to 08:20)
+
+| id | verdict | evidence |
+|---|---|---|
+| CQ-EF-01 | PASS, names by hand | the searches for the removed effects find nothing; the effect list is icons only beside the JEI list and the hover step missed them |
+| CQ-CL-15 | PASS | the marker bullet shows at the end of the In development entry after F3+T |
+| CQ-FO-76 | PASS | last: onion, garlic, garlic; first: garlic, onion, salt sparkle; the old popcorn shows both in both sets |
+| CQ-BS-41 | PASS | Deploying page with a deployer over a cutting board; ponder lines on the Copper Pot and the guide |
+| CQ-BS-42 | PASS | two tomatoes give tomato sauce in the guide, no crash. The FAIL was the JEI tab id (`miners_delight:cooking`), corrected; the click on [+] by hand |
+

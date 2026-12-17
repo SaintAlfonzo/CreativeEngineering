@@ -136,7 +136,7 @@ do {"wait": 10}
 shot guide_filled_by_hand
 do {"screen": "jei_recipes:farmersdelight:tomato_sauce"}
 do {"wait": 10}
-do {"jei_tab": "minersdelight:cooking"}
+do {"jei_tab": "miners_delight:cooking"}
 do {"wait": 5}
 shot guide_jei_tomato_sauce
 do {"press": "escape"}
