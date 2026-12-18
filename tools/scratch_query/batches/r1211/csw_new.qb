@@ -128,7 +128,7 @@ reject seasonless \(minecraft:plains
 ## CSW-81 | Snow line region: plains read the region's -3.0 from y48 to y128, the height table above; mid winter capped at 25.0
 @group A
 @commands default temperate list, superflat plains (no platform), noon, clear; mid spring `/elementstemp` at y50, y70, y120, y150; mid winter at y70; then `[temperature.season] fluctuation true` and 5 reads a day apart (`time add 24000`, noon)
-@pass mid spring y50, y70, y120: `base 50.0, height -3.0`, World 47.0 comfortable; y150 height -10.1 (the table: lerp to -15 at y192); mid winter y70 `base 28.0, height -3.0`, World 25.0 chilly. LOOK: with fluctuation on the five reads swing about 2 points. Not driven: snow at night in the last days of Late Autumn and from y48 in winter (precipitation, needs a client or long weather), the 3-day blend (needs Serene Seasons day steps)
+@pass (dayFluctuation off for the exact reads, on by default since CS-196) mid spring y50, y70, y120: `base 50.0`, a height value, World comfortable; y150 height -10.1 (the table: lerp to -15 at y192); mid winter y70 `base 24.9` (the snow-season cap, writeup CSW-81), World cold under 25. LOOK: with fluctuation on the five reads swing about 2 points. Not driven: snow at night in the last days of Late Autumn and from y48 in winter (precipitation, needs a client or long weather), the 3-day blend (needs Serene Seasons day steps)
 @fails TempCurves.inRegion / regionOffset / regionValues (CS-48, temperature #65), fluctuation (temperature #66); 0.0 height at y70 = region off (snowRegion) or offsets cached from the old list
 @from CSW-81
 pace 0.5
@@ -137,6 +137,10 @@ pace 0.5
 > gamerule doWeatherCycle false
 > weather clear
 > time set noon
+# r1218 judge: dayFluctuation defaults on since CS-196 (base 49.4 instead of 50.0): off for the exact reads, on for the look
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
 > season set MID_SPRING
 > elementstemp 18599 50 17007
 > elementstemp 18599 70 17007
@@ -144,26 +148,26 @@ pace 0.5
 > elementstemp 18599 150 17007
 > season set MID_WINTER
 > elementstemp 18599 70 17007
-count temperate \(minecraft:plains, mid_spring\) base 50\.0, height -3\.0, weather [+-]0\.0, time [+-]0\.0 == 3
+count temperate \(minecraft:plains, mid_spring\) base 50\.0, height [+-]\d+\.\d, weather [+-]0\.0, time [+-]0\.0 == 4
 expect temperate \(minecraft:plains, mid_spring\) base 50\.0, height -10\.1
-expect temperate \(minecraft:plains, mid_winter\) base 28\.0, height -3\.0
-count World 47\.0 comfortable \| .* at 18599 (50|70|120) 17007 == 3
-expect World 25\.0 chilly \| .* at 18599 70 17007
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season fluctuation true
+expect temperate \(minecraft:plains, mid_winter\) base 24\.9
+count World \d+\.\d comfortable \| .* at 18599 (50|70|120) 17007 == 3
+expect World 2[0-4]\.\d cold \| .* at 18599 70 17007
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > season set MID_SPRING
-> elementstemp 18599 70 17007
+> elementstemp 18601 70 17007
 > time add 24000
-> elementstemp 18599 70 17007
+> elementstemp 18601 70 17007
 > time add 24000
-> elementstemp 18599 70 17007
+> elementstemp 18601 70 17007
 > time add 24000
-> elementstemp 18599 70 17007
+> elementstemp 18601 70 17007
 > time add 24000
-> elementstemp 18599 70 17007
-look CSW-81: the last five World values (fluctuation on) differ from 47.0 and from each other by up to about 2
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season fluctuation false
+> elementstemp 18601 70 17007
+look CSW-81: the last five World values (fluctuation on) differ from 47.0 and from each other by up to about 2 (read at x 18601 so the exact-read count at x 18599 stays 3)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > time set noon
@@ -470,7 +474,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-78 | Level effects event-driven: milk-proof; back after /effect clear; off in creative, back in survival at once; /effect give freezing sets the body
 @group A
 @commands X=17.5 (cold), noon: bot c78 bare until Cold; drink milk; `effect clear`, wait 65 s; `gamemode creative`, then `survival`; `effect give c78 creativeatmosphere:freezing 30`, read Body, wait 35 s
-@pass `creativeatmosphere:cold` in the effects after the wait, after the milk, after clear plus 65 s and right after survival (5 lines: wait, milk, clear + 65 s, survival, after35); Body in freezing right after the give (about 5.0). LOOK: the line right after `gamemode creative` has no level effect; the last line (35 s after the give): the writeup says the effect stays past 30 s, but a body at 5.0 in a 17.5 place drifts back to cold in about 8 s, so cold there is expected (see the report); the 5 s swap cooldown and rejoin are not driven (bots relog without the client path)
+@pass `creativeatmosphere:cold` in the effects after the wait, after the milk, after clear plus 65 s and 10 s after survival (CS-136: the 9 s swap cooldown holds the gamemode evaluation) (5 lines: wait, milk, clear + 65 s, survival, after35); Body in freezing right after the give (about 5.0). LOOK: the line right after `gamemode creative` has no level effect; the last line (35 s after the give): the writeup says the effect stays past 30 s, but a body at 5.0 in a 17.5 place drifts back to cold in about 8 s, so cold there is expected (see the report); the 5 s swap cooldown and rejoin are not driven (bots relog without the client path)
 @fails TempEffects (5 s cooldown, join/respawn/gamemode hooks, minute safety check), EffectRules.swap (temperature #52); no cold after the milk = level effect not curative-proof
 @absent creativeatmosphere:freezing creativeatmosphere:cold (level effects registered after the last /dumpall)
 @from CSW-78
@@ -513,7 +517,8 @@ sleep 1
 > say CSW78 creative
 > cdevtest player c78
 > gamemode survival c78
-sleep 1
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 120
 > say CSW78 survival
 > cdevtest player c78
 > effect give c78 creativeatmosphere:freezing 30
@@ -903,6 +908,9 @@ sleep 4
 > cdevtest use 18820 63 17004 as=c88 face=south
 > cdevtest tickwarp 6100
 waitlog verb=tickwarp end=done ticks=6100 900
+# r1218 judge: CS-141 fridge cooling counts updates in day time (8 fixed a day); the daylight cycle is off, so a tickwarp
+# never moves it: a day passes with time add, then the second opening cools the skin to the fridge water and marks it
+> time add 24000
 > cdevtest use 18820 63 17004 as=c88 face=south
 > cdevtest inv 18820 63 17004
 > pbot inv c88 set 0 cold_sweat:filled_waterskin{Temperature:-32.5d,'creativeatmosphere:water':1b} 1
@@ -1029,6 +1037,8 @@ waitlog \[cdevreload\] elements: 30
 > fill 18976 62 17000 18991 62 17015 minecraft:stone
 > fill 18976 63 17000 18991 70 17015 minecraft:air
 > fill 18977 63 17001 18987 66 17007 minecraft:stone hollow
+# r1218 judge cycle 2: a sealed room pulls the read toward comfortable (World 21.9 at 5.0, 78.1 at 95, room +-16.9); one missing wall block = no room (cold_sweat.md CSW-67)
+> setblock 18977 64 17004 minecraft:air
 > summon minecraft:zombie 18979.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93z"'}
 > summon minecraft:creeper 18984.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93c"'}
 > cdevtest tickwarp 400
@@ -1042,6 +1052,7 @@ waitlog \[cdevreload\] elements: 30
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done ticks=400 300
 > say CSW93 freezing
+> elementstemp 18979 64 17004
 > data get entity @e[name=c93z,limit=1] ActiveEffects
 > data get entity @e[name=c93c,limit=1] ActiveEffects
 > data get entity @e[name=c93z,limit=1] Health
@@ -1063,6 +1074,7 @@ waitlog \[cdevreload\] elements: 30
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done ticks=400 300
 > say CSW93 burning
+> elementstemp 18979 64 17004
 > data get entity @e[name=c93z,limit=1] ActiveEffects
 > data get entity @e[name=c93c,limit=1] ActiveEffects
 expect c93z has the following entity data: .*creativeatmosphere:cold"

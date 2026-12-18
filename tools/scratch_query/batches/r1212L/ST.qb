@@ -51,7 +51,6 @@ capture AH nearest terralith:alpine_highlands is at \[(-?\d+), (~|-?\d+), (-?\d+
 > chunky start
 waitlog Task finished 2400
 shell python3 -I "$INST/tools/scratch_query/efb_judge.py" log logs/latest.log --id undead_castle | head -30
-shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); d={}; [d.__setitem__(c, v) for c, v in re.findall(r'\[earth-fill\] eugene:undead_castle at chunk \[(-?\d+, -?\d+)\] (?!\(predicted\)).*-> (\w+)', T)]; k=sum(1 for v in d.values() if v == 'kept'); print('ST-240 castles', len(d), 'kept', k, sorted(d.items())[:12]); sys.exit(0 if len(d) >= 2 and 2 * k >= len(d) else 1)"
 expect \[earth-fill\] eugene:undead_castle at chunk .*limit 400
 # BF-FIX 2026-12-14 (r1213b6 HARNESS): from the highlands center the castle locate hit the 120 s
 # searchTimeoutSeconds deadline ("not found (timed out after 120 s)"): every castle the squares generated
@@ -66,6 +65,10 @@ sleep 20
 > cdevtest under {UC1} {UC3} 4 undead_castle
 waitlog verb=under starts=\d+ 120
 shell python3 -I "$INST/tools/scratch_query/efb_judge.py" under logs/latest.log --id undead_castle --fail over6
+# BF-FIX 2026-12-18 (r1218L HARNESS): the count ran right after the two r 400 squares, which held one castle ([122, 88]):
+# 1 < 2 exit 1 (too few samples, not a product fault). The castle locate and its 100-chunk search generate the rest of
+# the world's castles (18 generation lines, 16 kept in r1218L), so the count runs after the probe, on the whole log
+shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); d={}; [d.__setitem__(c, v) for c, v in re.findall(r'\[earth-fill\] eugene:undead_castle at chunk \[(-?\d+, -?\d+)\] (?!\(predicted\)).*-> (\w+)', T)]; k=sum(1 for v in d.values() if v == 'kept'); print('ST-240 castles', len(d), 'kept', k, sorted(d.items())[:12]); sys.exit(0 if len(d) >= 2 and 2 * k >= len(d) else 1)"
 > forceload remove {UC1-72} {UC3-72} {UC1+72} {UC3+72}
 look ST-240: cancel reasons per square from the judge's log summary (air / water / mound), for the per-fit table in briefs/structures_earthfill.md #4
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded)

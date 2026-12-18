@@ -67,8 +67,9 @@ waitlog \[cdevreload\] elements: 30
 waitlog verb=tickwarp end=done ticks=400 300
 > elementstemp 16551 64 16007
 waitlog World \S+ \w+ \| .* at 16551 64 16007: 30
-expect World 50\.0 comfortable \| 0 \| 20\S*C \| 68\S*F \| 293\.2 K at 16551 64 16007: surface$
-expect \b(temperate|seasonless) \(minecraft:plains, mid_spring\) base 50\.0, height [+-]0\.0, weather [+-]0\.0, time [+-]0\.0; surface y
+# judge 2026-12-18: the base is 50 plus the day fluctuation (CS-196, under 4.4 points); cold_sweat.md CSW-17 says about 50, so the expects accept 45 to 54.9
+expect World (4[5-9]|5[0-4])\.\d comfortable \| -?[0-4](\.\d)? \| (19|20|21)(\.\d)?\S*C \| \S+F \| \S+ K at 16551 64 16007: surface$
+expect \b(temperate|seasonless) \(minecraft:plains, mid_spring\) base (4[5-9]|5[0-4])\.\d, height [+-]0\.0, weather [+-]0\.0, time [+-]0\.0; surface y
 > forceload remove 16544 16000 16559 16015
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true
 > cdevreload elements
@@ -166,6 +167,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @fails WorldTemperature.heightSnows / TempCurves.regionSnows / SeasonTypes.applySnowRules (Creative Atmosphere), TempParams heightTemperate; spring snow on y 260 = the old snow line still active. r1211w3b: the row ran with snowRegion false and expected no winter snow at y 112, but under the region Serene Seasons' own winter cooling of temperate biomes (up to 0.8) still snows there; the row now tests the shipped default
 @from CSW-21
 pace 0.5
+# judge 2026-12-18: CS-197 (temperature #117): mid spring is rain below y320, so y260 and y300 both read 0
 # r1211w3b fix F: the shipped snow line region stays on (CS-48): winter snow from y48 up, so both winter tops snow
 > forceload add 16672 16000 16687 16015
 > gamerule doDaylightCycle false
@@ -200,9 +202,9 @@ waitlog verb=tickwarp end=done ticks=12000 1800
 > cdevtest count 16674 261 16009 16679 261 16014 minecraft:snow
 > cdevtest count 16681 301 16009 16686 301 16014 minecraft:snow
 expect verb=count block=minecraft:snow n=0 on=\S+ skipped_columns=0
-count verb=count block=minecraft:snow n=[1-9]\d* >= 3
-count verb=count block=minecraft:snow n=0\b == 1
-look CSW-21: the four count lines in order are >0, >0 (winter: y112, y150), 0, >0 (spring: y260, y300); the rain readouts sit below the dry values (r1211w3b: 25.1, 19.2, 11.9, 7.2); y261 reads cold in rain yet stays bare (snow follows the dry value, about 27)
+count verb=count block=minecraft:snow n=[1-9]\d* >= 2
+count verb=count block=minecraft:snow n=0\b == 2
+look CSW-21: the four count lines in order are >0, >0 (winter: y112, y150), 0, 0 (spring: y260, y300 are rain, snow only from y320 up, cold_sweat.md CSW-21 / CS-197); the spring readouts read cold yet stay bare (height never decides)
 > weather clear
 > gamerule doWeatherCycle true
 > pbot remove c21
@@ -317,7 +319,7 @@ expect Body -?\d\.\d freezing \|
 expect verb=sleep type=minecraft:player \S+ sleeping=false refused=OTHER_PROBLEM
 expect Body (1\d|2[0-4])\.\d cold \|
 expect verb=sleep type=minecraft:player \S+ sleeping=true refused=no
-look CSW-11: after the second sleep the night skips the creative_calendar.md way (single sleeper); the bot gets up by itself
+look CSW-11: the second sleep line reads sleeping=true refused=no with Body cold, and the wake line follows (the time skip is not driven here: the bot is woken 0.5 s later, creative_calendar.md has no sleep rule)
 > cdevtest wake c11
 > pbot remove c11
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"

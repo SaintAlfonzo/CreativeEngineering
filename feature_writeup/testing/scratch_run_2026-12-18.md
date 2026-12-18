@@ -236,6 +236,142 @@ in [steps.csv](../../tools/scratch_query/batches/r1218/steps.csv); its batch fil
   JVMs down. Rest plans for the next drives: `perf/runs/r1218/server_2.plan.rest.json` (51 rows; 7 rehearsal
   batch-fault fixes rerun there: SQ-PET-79, -81, VBV-06, CSW-225, CSW-86, EF-42, SQ-RSP-21),
   `worldgen.plan.rest.json` (21), `long.plan.rest.json` (4). No resource or stall event in any of the three drives.
+- 11:42 runner B: drive r1218s2 started (user unit `r1218s2-drive`; `server_2.plan.rest.json`, 53 rows in 21 steps,
+  driver estimate about 503 min), timer `scratch-check-r1218s2` with `--stall 5`; perf mark `r1218s2` in r1213b; 22 GB
+  free; `game_jvms.sh` empty before the boot. RUNNER.md `Run: r1218s2` (r1218r1 line moved to `Previous:`).
+- 12:32 r1218s2 steps 1 to 11 done (14 rows); judged 12:33 to 12:36 by one scratch-judge (no file edits): PASS 12,
+  OWNER 1 (CMP-55: server half passes, stray bare after the restart; client half is the hand check), BATCH-FAULT 1
+  (PF-43), FAIL 1 (SQ-NE-01). VBV-06 PASS: the rehearsal fix held.
+- PF-43 (`r1211/blockcut.qb`): CRASH at boot 2 reclassified BATCH-FAULT, not simple. The row's `edit` step copies the
+  stale `perf/runs/r1211w2/jars` set over `mods/`; it holds creativecalendar-1.0.0, which Creative Atmosphere's
+  `mods.toml` refuses (`[0,0.0.1)`), so FML stops. Boot 1 is not the old-jar boot either: the installed Common already
+  has the cut (`cdevtest state 232 0 90` air, no block entity), so the four captures stay unset. Needs a fresh
+  old-Common jar set without calendar and re-derived counts (rewrite pass).
+- SQ-NE-01 FAIL (`incubation-nests #1`, product): emu summoned 12:09:38 (PersistenceRequired), gone at the 12:09:41
+  read with no death or damage line; no nest in 12000 ticks. Same symptom as r1209ff; suspects an entity-join or
+  removal path on `alexsmobs:emu` (mob spawns, Atmosphere MobTemperature) or EmuNests / EntityEmuEggLayerMixin; not
+  one clear spot.
+- 13:07 r1218s2 steps 12 to 16 done (22 rows); judged 13:08 to 13:14 by three scratch-judge agents (one per file
+  group: crops/S1_respite/compat_build, `r1206cs/csw.qb`, `r1211/csw_new.qb`). crops 4 PASS; CSW-11, CSW-27, CSW-73,
+  CSW-92 PASS (CSW-11's `look` reworded in csw.qb: the bot is woken 0.5 s after the second sleep, the skip is never
+  read).
+- SQ-RSP-21 FAIL (cycle 2; product, `drinks #23`): rs6 passes now (the jar prints "whie gardening", the regex allows
+  it); rs7 dies "withered away" (`damage-tags msgId='wither' amount=20`) after the evoker fangs, no witherRoots line.
+- SQ-PET-79, SQ-PET-81 BATCH-FAULT, not simple (cycle 2, no third fix: cause unproven): `Summoned new ipga` / `ipt8`,
+  then `@e[name=...]` finds nothing within seconds, no kill, despawn or damage line. Cats with the same NBT live at x
+  44000 (`r1216p/whiskers.qb`, SQ-PET-50 PASS) and x 52010; these rows use x 153020 and 153220. Rewrite pass: move to
+  a proven cat area, select by Tags, read the cat count right after the summon.
+- BF-FIX CSW-17: base read 49.4 = 50 plus the day fluctuation (CS-196) -> expects accept base 45 to 54.9 with matching
+  scale and Celsius; rerun queued.
+- BF-FIX CSW-21: snow 33, 35, 0, 0; cold_sweat.md CSW-21 (CS-197) puts mid spring rain below y320, so y300 is bare ->
+  counts `>0` twice, `0` twice; rerun queued.
+- CSW-26 BATCH-FAULT, not simple: husks lose `/effect give` level effects within about 3 s (MobTemperature.levelEffect,
+  CS-211, sets mobs to their felt level); all four hits equal. Needs a boot-time `[temperature.mobs]` off or an immune
+  mob (rewrite pass).
+- BF-FIX CSW-78: survival read 1 s after `gamemode survival` showed no effect; CS-136 waits out the 9 s swap cooldown ->
+  `tickwarp 200` before the read; rerun queued. Doc: cold_sweat.md CSW-78 still says "returns at once" (stale vs CS-136).
+- BF-FIX CSW-88: fridge cooling counts day time (CS-141) and the row has `doDaylightCycle false` -> `time add 24000`
+  before the second opening; rerun queued.
+- BF-FIX CSW-81: base 49.4 / 24.6 (day fluctuation on by default, CS-196; the row set a dead key `fluctuation`) and old
+  region values -> `dayFluctuation false` for the exact reads, winter base 24.9 per the writeup; rerun queued.
+- CSW-86 BATCH-FAULT, not simple (cycle 2): player half in range again (95, 82.5, 67.5, 82.5); the cod is gone at 40
+  ticks too: the section prep has `spawn-animals=false`, which discards water animals a tick later (gotchas.md). Needs
+  its own section with `spawn-animals=true` (shared prep, rule 11).
+- CSW-85 FAIL (product, suspected; `temperature #73`): c85d stood 40 s in soul fire, no "discovered the floor was lava"
+  and no death; c85 took one hotFloor hit (1.0) in about 4.5 s where CS-140's 1 hp/s gives about 4. Suspect
+  `SoulFire.entityInside` (`tickCount % 20 == 0` gate) against a fake player that may not run `checkInsideBlocks` each
+  tick; confirm bot vs product with a real player.
+- CSW-93 FAIL (open: product or setup; `temperature #78`): zombie reads one level less extreme (cold at 5.0, warm at
+  82.5, hot at 95), creeper chilly at 5.0 where the rule wants cold. Suspects the roofed pen reading under the set
+  value, or UndeadClothes dressing the zombie. Two diagnostic `elementstemp` reads added; rerun queued for evidence.
+- PF-43, CSW-26, CSW-86, SQ-PET-79, -81 left for a rewrite pass. Rerun list `perf/runs/r1218/rerun.txt`: CSW-17, -21,
+  -78, -81, -88, -93.
+- 13:59 r1218s2 finished, 21/21 steps; JVMs down; the drive set RUNNER.md idle, runner B re-claimed it. Steps 17 to 21:
+  SQ-ATM-70, SQ-PET-20, -27 to -30, -32, CSW-225 (rehearsal fix held), CSW-227 PASS.
+- 13:59 runner B: drive r1218L started early (user unit `r1218L-drive`; `long.plan.rest.json`, 4 rows in 2 steps),
+  timer `scratch-check-r1218L --stall 5`, perf mark `r1218L`; 20 GB free. Its files (`r1212L/ST.qb`,
+  `r1201d/rows/EFB.qb`) share nothing with the server_2 fixes, so the server_2 judging runs beside it and the
+  server_2 reruns go after it as `r1218r2` (with any long-drive fixes).
+- 14:00 to 14:07 steps 19 to 21 judged by two scratch-judge agents (`r1218/dated.qb`, `r1218/atmosphere.qb`).
+- EF-42 BATCH-FAULT, not simple (cycle 2): early reads now work (pufferfish bot toxin:0 59 ticks, no poison; cave spider
+  bot poison 127, no toxin; zombie none), but the bee bot shows no poison in 8 reads, the lionfish bot drowned in the
+  2-deep pool (air -14, health 15.3, no mob hit), the rattlesnake bot stays at 20 and the villager has no effect 9 s
+  after its puffed pufferfish (as in r1218reh). No hit is proven, so no third fix. Rewrite pass: reads of the villager's
+  Health, the bee's presence, lionfish and rattlesnake positions, a raised lionfish pool. Open product question:
+  villager Toxin (effects.md EF-42) never seen in two runs.
+- BF-FIX CSW-237: the PLY..SKY captures ran before the `/elementstemp` replies (server 11 s behind) -> a `waitlog` on
+  the readout before each of the 7 captures; rerun queued.
+- BF-FIX CSW-238 (depth part): the andesite locate gave y64, above depthTopY 48 (`TempCurves.overworld`), so the
+  readout says `surface` by design -> probe at y40; rerun queued. Ledge snow part not simple: reads 0 at y41; probable
+  cause `placeSnowInBlockNaturally = true` (SrmSnowfall puts layers into the stone ledge itself), needs a held-layer
+  probe; it will fail again on that part.
+- BF-FIX CSW-228: N6 read 12.44 after 3.7 s of drain at 0.67 a second between N5 and N6 -> N6 range 10 to 15.9; rerun
+  queued.
+- BF-FIX CSW-230: Late Spring day 8 noon 57.3 = 50 + 17.5 x 5/12 (third of 6 gradient days, CS-138); the 1.5-above
+  check belongs to day 6 -> the row also reads day 6 noon; rerun queued. Doc: cold_sweat.md CSW-230 "the day before
+  Early Summer about 1.5 above 50" should say the third day before (the day before reads 7.3 above).
+- BF-FIX CSW-231: the P stage warped 200 ticks (others 900), all six bots still at 35 -> `tickwarp 900`; rerun queued.
+  PC1 (ice shard left it at 35) and PI1 (icicle `state` at y66 read air) may still fail: judge on the rerun.
+- CSW-235 PASS (45.0, 17.5, 82.0, 96.0, 99.0; control natspawn spider n=866, cold none).
+- 14:50 r1218L finished, 2/2 steps; JVMs down; the drive set RUNNER.md idle, runner B re-claimed it. 14:51 rerun drive
+  r1218r2 started (user unit `r1218r2-drive`; `perf/runs/r1218/rerun_r1218r2.plan.json`, list copied to
+  `rerun_r1218r2.txt`: the 11 server_2 fixes, 13 rows with setup rows, 4 steps, driver estimate to 18:58), timer
+  `--stall 5`, perf mark `r1218r2`. `rerun.txt` emptied.
+- 14:52 to 14:54 r1218L judged by one scratch-judge: SQ-EFB-05 PASS (kept over 60:40: 0; kept 50:50 to 60:40: 0;
+  basewater 0, waterbelow 0). SQ-EFB-03, SQ-EFB-04: log halves pass (over6 0; kept mound starts witch_hut [147,-41]
+  2 mound columns, ancient_dungeon [147,-74] 1; ruins ruin_cluster [3,-110], ruin_scatter [5,-96], field_stone_ruins
+  [20,-106]); the side views stay owner looks (client).
+- BF-FIX ST-240: exit 1 from `castles 1 kept 1` read right after the two r 400 squares (only the highlands castle
+  [122,88]); the castle locate generated 17 more later in the row (16 of 18 kept, 89%, doc: at least half) -> count
+  shell moved after the `efb_judge.py under` probe (`r1212L/ST.qb`); rerun queued as r1218r3
+  (`perf/runs/r1218L/rerun.txt`). Look 1 PASS from text: plains square 0 castles, highlands 1 kept (0 air, 0 mound);
+  world-wide 2 CANCELLED, both too wet ([352,354], [513,490]); no cancel on air, so no case for dropping
+  `land/highlands`.
+- 15:36 r1218r2 finished, 4/4 steps (13 rows); JVMs down; RUNNER.md re-claimed. 15:37 drive r1218r3 started (ST-240
+  alone, `perf/runs/r1218/rerun_r1218r3.plan.json`, user unit `r1218r3-drive`, timer `--stall 5`, perf mark). 15:37 to
+  15:40 r1218r2 judged by two scratch-judge agents (cycle 2 for every row).
+- r1218r2 PASS: CSW-17, CSW-21 (snow 34, 34, 0, 0 per CS-197), CSW-78 (creative none; survival cold; after35 cold),
+  CSW-88 (wetness 0.990, 0.986), CSW-230 (Mid Spring day 4 bases 52.0 day, 52.8 night; day 5 9 am new pick 47.7; day 6
+  noon 51.5, day 8 noon 57.3, Early Summer day 4 67.5, Mid Winter 24.9).
+- BF-FIX CSW-81 (cycle 3): the `== 3` count at x 18599 also matched the five later fluctuation reads (3 + 5 = 8) -> the
+  fluctuation reads moved to x 18601 (same plains); queued for r1218r4. Their values (48.7, 46.4, 50.0, 49.6, 49.9)
+  already answer the look.
+- BF-FIX CSW-93 (cycle 3; setup, not product): the diagnostic reads show the sealed pen is a room: World 21.9 at set
+  5.0, 78.1 at set 95 (room pull 16.9 both ways), which explains the zombie one level less extreme and the creeper
+  chilly -> `setblock 18977 64 17004 minecraft:air` after the hollow fill (one open block, no room; cold_sweat.md
+  CSW-67); queued for r1218r4. Not a product finding unless the rerun still differs.
+- CSW-228 FAIL (product; `temperature #102`; owner question): the sprout points drain 9.3 -> 0.8 over 15 s, but the
+  body never moves: O15/O16 read 20.0 (writeup about 30), Q reads 62 to 63.3 (67.5 cap never reached). Each sprout
+  step adds 2 points per 3 s and the 3 s body drift (`BodyTemperature.onPlayerTick`, DRIFT_SECONDS 3) pulls it back
+  before the next step. cold_sweat.md CSW-228 and CS-195 say "10 in all on top of its drift". Suspects
+  `BodyTemperature.soulSproutSecond` (drift ordering), `ClothingRules.soulSproutStep`.
+- CSW-231 BATCH-FAULT, not simple (cycle 2): the hits act as documented (snowball 35 -> 32, ice ball -> 29, stray
+  arrow 20 -> 17.5, Parched arrow 40 -> 46, shield bot held at 35), but three faults remain: the P stage's `time set
+  midnight` adds time -15 (bots settle at 35, not 50), the icicle `setblock` has no state (reads air at once; needs
+  `[vertical_direction=down,thickness=tip]`), and the `alexsmobs:ice_shard` summon left p231c at 35 (probe or
+  product, unproven). Rewrite pass.
+- CSW-237 BATCH-FAULT, not simple (cycle 2): the waitlog fix worked (plains, taiga, desert, badlands, savanna captured);
+  `locate biome` from 0 100 0 finds no `terralith:mountain_steppe` or `terralith:skylands`, so MS/SK cascade. Also the
+  Mid Winter noon expect `base 24\.9,` is too exact (read 24.6; doc: never above 24.9), and savanna Late Winter rain
+  counted 1 snow where 0 is expected (unproven). Rewrite pass.
+- CSW-238 BATCH-FAULT, not simple (cycle 2): troughs, fungal 50.0 and the cave list pass; ledges y40, y32, y20 snow 0
+  (held layers, known); `/elementstemp` at y40 prints `World 32.5 chilly ... : cave` (another listed cave, deep dark
+  is 32.5), not the andesite `: depth`. Rewrite: scan y 30 to 46 for the andesite spot, count held layers.
+- 15:47 r1218r3 STALL event: the boot had failed at 15:37:47 (`Failed to start the minecraft server`,
+  `RuntimeException: Couldn't watch config file`, caused by `IOException: User limit of inotify watches reached`;
+  copy `perf/runs/r1218r3/crash/boot_inotify_latest.log`). The JVM stayed up without a `Done (` line. 15:49 `drive stop
+  r1218r3` (the driver killed its own JVM 3223668; step failed, resumable). Environment fault, not fixable in-run: the
+  user's inotify watches are at 65643 of `max_user_watches` 65536; 11 older Claude editor sessions (not this run's)
+  watch the repo tree at about 5,200 to 5,400 each (development/, kubejs/, tools/, feature_writeup/, config/), and
+  raising the limit needs root. Every later boot (worldgen and client drives too) will fail the same way until
+  watches free up (sessions closed, or `sysctl fs.inotify.max_user_watches` raised by the owner). Watching for 300
+  free watches until 16:15, then deferring ST-240 (r1218r3 resumable) and CSW-81, CSW-93 (`perf/runs/r1218/rerun.txt`).
+- 16:18 inotify watches still at 65643 of 65536 after 25 minutes: ST-240 (drive r1218r3, stopped, `drive resume r1218r3`
+  once watches are free), CSW-81 and CSW-93 (cycle 3 fixes made, in `perf/runs/r1218/rerun.txt`) deferred. TODO
+  write-back for r1218s2, r1218L and r1218r2 done (`tools/scratch_query/batches/r1218/writeback.py`, 46 rows logged);
+  S+ on `blockrunner #33`, `crops #65`, `seasons #4`, `temperature #1`, `mob-and-block-tweaks #7`, `mobs/tweaks #10`,
+  `mod-integration #129`, `#130`, `#131`, `#134`, `#137`, `#244`. Product FAIL evidence logged on `incubation-nests #1`,
+  `drinks #23`, `temperature #73`, `#102`. All JVMs down; RUNNER.md left claimed for the orchestrator.
 
 ## 8. Final verdicts
 
@@ -299,3 +435,213 @@ LOOT-16 are not simple (run notes); CSW-96 is a product finding with its batch p
 
 Counts: PASS 29, BATCH-FAULT 12, OWNER 5, FAIL 3
 
+## 9. Queued after this run: food and farming never-run pass (owner, 2026-12-18)
+
+Owner request 2026-12-18 15:25: queue `performance-and-server #41`
+([plan_scratch_food_farming.md](../plan_scratch_food_farming.md)) at the end of this run's build and test steps. Second
+pass of that plan under its rulings (never-run ids only, server first, client only if the server pass finishes, about
+16 h budget). Starts after section 8's write-back and the r1218 finish commit; own drives `r1219ff*`.
+
+### 9.1 Prepared plans
+
+Prepared offline 2026-12-18 15:30 to 16:10 by a prep agent (nothing booted, built or installed; no r1218 batch file
+edited). Scope per the plan: `qfamily` rows tagged `*/*/food` or `*/*/farming`, newest copy of each id, no result in
+any run doc or verdict file (NEVER), minus r1218's server and client ids (overlap 0). Tools:
+[scope.py](../../tools/scratch_query/batches/r1219ff/scope.py) ->
+[lists.py](../../tools/scratch_query/batches/r1219ff/lists.py) (outputs in `perf/runs/r1219ff/`, copies beside the
+scripts).
+
+**The scope is much smaller than the plan expected: 17 ids, 4 of them runnable.** Of the 2055 live food and farming
+rows, 1772 last read PASS, 164 LOOK, 47 BATCH-FAULT, 43 FAIL, 5 OWNER, 3 NOT-RUN, 4 OPEN, OTHER or INCONCLUSIVE, 17 NEVER; all but NEVER stay out under
+the never-run ruling (owner, 2026-12-09). The 152 old-format server ids deferred on 2026-12-09 are all `@superseded`
+since 2026-12-11 (row rewrite passes `generators-and-tests #63`, `#64`), and every live row they point to has a result.
+The 2026-12-09 client rows it did not reach have results now, except CQ-OV-03 and the 3 r1101 rows below.
+
+| List | Ids | File |
+|---|---|---|
+| server | 0 | [ids_server.txt](../../tools/scratch_query/batches/r1219ff/ids_server.txt) |
+| client | 4 (3 capture, 1 pair) | [ids_client.txt](../../tools/scratch_query/batches/r1219ff/ids_client.txt) |
+| owner | 0 | [ids_owner.txt](../../tools/scratch_query/batches/r1219ff/ids_owner.txt) |
+| deferred | 13 | [ids_deferred.txt](../../tools/scratch_query/batches/r1219ff/ids_deferred.txt) |
+
+Batch work: CQ-MG-20, CQ-CM-33 and CQ-POT-02 lived only in the old-format `r1101/c1_client.qb` as "hand:" looks with
+no steps and r1101 world targets; they are rewritten with capture-driver steps, same ids, in
+[client.qb](../../tools/scratch_query/batches/r1219ff/client.qb) (JEI searches with reject and expect, a tooltip mod-name
+read, five botanist workbenches read by `cdevtest be` before and after F3+T, shots for the looks; values from
+item_merges.md 2.1, storage_delight.md STD-01 and flower_pots.md 3.1 and POT-08). CQ-OV-03
+(`r1205/C2_oven_pair.qb`): stale W cleared after reading the 2026-12-10 oven.md diff (pie counts only; cookies and
+slots unchanged, `@reviewed 2026-12-18`), `@group` names the pair (lint W `pair`).
+
+| Step | Run | Lines | Estimate |
+|---|---|---|---|
+| 0 | preflight (B1): RUNNER.md claim, `check_all.py --fast`, `game_jvms.sh`, `df -h /`, `jarstamp.py pending` | - | 0.3 h |
+| 1 | server drive: none (no runnable server id); no rehearsal plan (`qrehearse.py` takes a server plan) | 0 | 0 |
+| 2 | `client_chunks.py perf/runs/r1219ff/client_list.txt RES -- --xmx 6G` (one capture launch; CQ-POT-02 last and alone: F3+T) | 2 lines, 3 rows | 0.3 h |
+| 3 | `qrun.py pair OUT GAME tools/scratch_query/batches/r1205/C2_oven_pair.qb RES --rows CQ-OV-03` (own server plus client) | 1 line, 1 row | 0.3 h |
+| 4 | judge, write back (B4 to B6) | - | 0.3 h |
+
+Total about 1.2 h of the 16 h budget. The 2026-12-09 client lessons are covered by tooling added since: every
+`qrun.py` client row starts with a `respawn` step (`generators-and-tests #58`), `client_chunks.py` runs the r1210c reset
+batch before each line, and `run_captures.py serve` copies a fresh `flat_creative` world on every launch (the damaged
+capture world is gone). None of the 4 rows goes to survival or can kill the player.
+
+Pre-screen and lint (outputs `perf/runs/r1219ff/prescreen_client.txt`, `prescreen_pair.txt`): 0 likely, 0 risk, 0 stale;
+`qrun.py lint` of both touched batch files 0 E, 0 W; `qrun.py dry`: client.qb 3 rows, 0.9 min of commands.
+
+Deferred (reasons in ids_deferred.txt): SQ-HH-1542 to -1545, -1547 to -1549, -1551, -1552, -1554, -1557, retired
+2026-11-14 (H&H tilled end stone and hops lattice removed; superseded by SQ-HH-1546, -1546b, -1546c and SQ-HOP-07 to
+-11): their live copies in `r1201d/rows/HH.qb` have `## ID (retired ...)` headers with no ` | `, so `qfamily` keys them
+apart and the stale raw copies in `r1111/hh_gear_raw.qb` count as newest. HH.qb is an r1218 batch file, so the header
+fix waits: [deferred_fixes.md](../../perf/runs/r1219ff/deferred_fixes.md). SQ-PO-05 and CSW-53 are `@draft` rows that
+need a new probe or devtools verb (a tool change, not simple under run default 11); CSW-53's file is also r1218's.
+
+## 10. Queued after this run: 1.4.0 bugfixes and stale tests (owner, 2026-12-18)
+
+Owner request 2026-12-18, folded in by the r1218 orchestrator: (A) 1.4.0 bug rows an agent can build without the owner,
+(B) scratch tests that should run again (stale or never passed), (E) batch rows rewritten to the current jars and docs.
+Prepared offline 2026-12-18 by a prep agent (nothing built or booted, nothing committed). Files: `perf/runs/r1219/`;
+tools [scope.py](../../tools/scratch_query/batches/r1219/scope.py) -> [lists.py](../../tools/scratch_query/batches/r1219/lists.py)
+-> `qrerun.py perf/runs/r1219/ids_server.txt --out perf/runs/r1219/server_all.plan.json` ->
+[mkplan.py](../../tools/scratch_query/batches/r1219/mkplan.py) -> `qrehearse.py perf/runs/r1219/server_all.plan.json`
+(rerun all four after a build or a row fix; `qlatest.py r1219 --since 2026-11-01` and `qlatest.py r1219/l1201 --since
+2026-12-01` first: scope.py reads their `@code` change days). Drive names start `r1219q`: `r1219a` to `r1219f` are
+taken by 2026-12-17 runs and `r1219ff` by section 9.
+
+### 10.1 Build list (A)
+
+Rule: `version` 1.4.0, status Bug, Planned or In Progress, `decisions` settled, details and log naming a clear, local
+fix with no owner pick, look, art or approval. Plan rule (narrowest reading of the brief): rows whose `plan` is any plan
+on the TODO notes page (every subsection under "Open plans, dont touch", so the To do plans too) or an r1218 plan are
+out, as are the r1218 touched rows. 232 rows checked; 7 taken, 225 out:
+[build_rows.csv](../../perf/runs/r1219/build_rows.csv), [build_excluded.csv](../../perf/runs/r1219/build_excluded.csv)
+(food and farming plan 128, Pinned 34, read and left out 41, 1.3.1 plan 10, r1218 touched 6, Raspberry Pie plan 4,
+publish readiness 1, finish-off plan 1).
+
+| Code owner | Rows | Effort |
+|---|---|---|
+| Creative Brewing (Vinery member, Java) | `alcohol/vineryport #26` (planting page sized from its text) | S |
+| Creative Common (+ Brewing `potions.js`) | `potions/potions #8` (ruled parts only), `gameplay/misc #2` (signal smoke from the rain-proof fuel tag, fuel block tooltip) | M, M |
+| KubeJS pack scripts | `jei/jei-ordering #8` (knives by dimension), `ui/effects #1` (11 effect descriptions) | S, S |
+| KubeJS pack scripts | `merges/materials #1` (Design n' Decor sheet merged into the cardboard), `merges/materials #2` (rope renames, tooltips, recipe) | M, M |
+
+### 10.2 Test lists (B)
+
+Rule: Testing rows with `version` 1.4.0+ (any plan: the brief's B names no plan exclusion) plus the rows r1218 built,
+with an open S or C tier (1131 rows). Per test id: taken when never run, newest verdict not PASS, or the newest PASS is
+older than the row's newest code-change log entry (verdict lines in the log are not changes) or the newest commit of
+the row's own narrow `@code` mapping. FAIL and LOOK are taken only when code changed after them (else deferred: a rerun
+would repeat them); BATCH-FAULT only when fixed since (qlatest `bf_fixed`, or [fixed.txt](../../perf/runs/r1219/fixed.txt)).
+Left out: ids r1218 runs (its lists, plans and rerun lists), never-run food and farming ids (section 9), current PASSes.
+Order: rows r1218 built, not passed, never run, then stale by age. Reasons per id: [why.csv](../../perf/runs/r1219/why.csv).
+
+| List | Ids | Estimate |
+|---|---|---|
+| [ids_server.txt](../../perf/runs/r1219/ids_server.txt) | 80 (71 stale, 4 HARNESS, 2 FAIL with a later change, 2 never run, 1 fixed batch fault) | 4.3 h with boots |
+| [ids_client.txt](../../perf/runs/r1219/ids_client.txt), [client_list.txt](../../perf/runs/r1219/client_list.txt) | 136 (130 never run) in 56 lines, no pair lines | 4.0 h (cap) |
+| [ids_owner.txt](../../perf/runs/r1219/ids_owner.txt) | 224: 194 writeup tests with no batch row that read as a look, 17 client ids with no row, 12 `@owner` rows, 1 OWNER verdict | owner |
+| [ids_deferred.txt](../../perf/runs/r1219/ids_deferred.txt) | 272: 247 open writeup tests with no batch row (a server row must be written), 9 open LOOKs with no change since (judge the old log), 8 drafts, 6 unfixed batch faults, 2 FAILs with no change since | - |
+| [ids_cut.txt](../../perf/runs/r1219/ids_cut.txt) | 34 client ids past the 4 h cap (never run); the server list is under its 8 h cap | next pass |
+
+### 10.3 Plans (C)
+
+Steps cheapest first, one per file, section and world group; 4 min a boot plus each row's median time
+([steps.csv](../../perf/runs/r1219/steps.csv)).
+
+| Step | Drive or list | Rows | Estimate |
+|---|---|---|---|
+| 1 | `qrun.py drive start r1219qreh --plan-json perf/runs/r1219/server_all.plan.rehearse.json` (SQ-FTH-37, SQ-QN-02, SQ-SY-21, SQ-MS-01, SQ-FGD-22, SQ-IP-49) | 6 in 6 steps | 0.5 h |
+| 2 | judge, fix, `qrehearse.py perf/runs/r1219/server_1.plan.json --rest r1219qreh` | - | 0.2 h |
+| 3 | `r1219q1`: `server_1.plan.rest.json` | 73 in 38 steps | 3.6 h |
+| 4 | `r1219qw`: `worldgen_1.plan.json` (SQ-SPFX-07, CSW-57, -58, -234, CR-119, SQ-TIE-01) | 6 in 4 steps | 0.5 h |
+| 5 | `r1219ql`: `long_1.plan.json` (SQ-EFB-09) | 1 in 1 step | 0.4 h |
+| 6 | `client_chunks.py perf/runs/r1219/client_list.txt RES --chunk 12 -- --xmx 6G --drop "DistantHorizons*"` | 136 in 56 lines | 4.0 h |
+
+Total about 9.2 h of machine time. Pre-screen (`qprescreen.py --plan-json`, outputs `perf/runs/r1219/prescreen_*.txt`):
+5 likely findings on 4 rows, all fixed (SQ-PST-08, SQ-PST-11, SQ-RPI-92 dead `@code` paths after the Atmosphere
+move; SQ-QN-02 leaned on SQ-QN-01's bot and the zqn probe was never copied); now 0 likely, 17 risk, 39 stale, all
+stale ones in r1218 files. Deferred to [deferred_fixes.md](../../perf/runs/r1219/deferred_fixes.md): those 39 stale
+rows, SQ-CMP-40's `creativecompat-1.0.0.jar` shell (r1218 file) and 6 unfixed batch faults.
+
+### 10.4 Rewritten rows (E)
+
+[rewritten_rows.csv](../../perf/runs/r1219/rewritten_rows.csv) (id, file, action, why). Scope: the newest copy of the
+rows in the r1219 lists, in batch files not held by r1218 (`perf/runs/r1219/r1218_files.txt`), the food and farming
+pass (`food_pass_files.txt`) or another session's uncommitted edits (BBQ2, CDJ, FGD, HCS).
+
+- Old versions: no row in those files pins an old jar in a check or a jar step (the old names left are `@@text` history
+  or deliberate old-jar boots such as SQ-RPS's loose Apple Pie jar); 1 deferred (SQ-CMP-40).
+- Stale rows: 30 marked `@reviewed 2026-12-18`, each with a comment naming the source change (doc archive and process
+  edits, the Atmosphere rename, unrelated sections); 1 rewritten (SQ-QN-02: own bot, probe copied in `@@prep`). None
+  needed a product log: no doc and code disagreement found (SQ-CGE-17: the writeup calls the dimension limit history in
+  the pack, Common's mixin is unchanged and the row's set has no Atmosphere).
+- Lint fixes in the same files (`qrun.py lint`: 0 E in every touched file): moved paths in `@code` (PSU, RP, SMK, BRA,
+  RFX, C2_blockrunner), `## ID | (note)` headers (SQ-PSW-02 to -05), `@absent` for the renamed crop season tag
+  (SQ-PST-02, -07).
+- 39 stale rows deferred because r1218 holds their files (FTH 20, CMP 4, csw 4, csw_new 3, snow 2, OR1120 2, CBO, CEQ,
+  S2_fungi_food, r1212fbb 1 each).
+
+### 8.2 Server_2, long and reruns (r1218s2, r1218L, r1218r2; runner B)
+
+Newest verdict of each row across the three drives (`qrun.py table`). Deferred by the inotify limit (run notes 15:47):
+ST-240 (fixed, rerun pending in r1218r3), CSW-81 and CSW-93 (cycle 3 fixes, rerun pending). SQ-EFB-03 and SQ-EFB-04:
+log halves pass, side views are owner looks (client). CMP-55: client half is the owner's hand check.
+
+| ID | Result | Evidence |
+|---|---|---|
+| MT-66 | PASS | 6 checks passed |
+| SQ-FTH-35 | PASS | 16 checks passed |
+| SQ-SRM-05 | PASS | snow readback layers=1 after 60 s; moss fill replies: pad 1 = 1 (center only), pad 2 = 81 (>=3) |
+| CMP-55 | OWNER | server half PASS: stray bare (empty hand/armor, CreativeCompatBare:1b, PersistenceRequired:1b) before and after restart, no NPE/SynchedEntityData trace; client half is the hand check CMP-55 in user_checks.md |
+| SQ-PET-60 | PASS | 9 checks passed |
+| SQ-PET-61 | PASS | 8 checks passed |
+| PF-43 | BATCH-FAULT | CRASH: server crash file(s): crash-reports/crash-2026-12-18_12.04.00-fml.txt (evidence crash/PF-43); reclassified from CRASH: judge 2026-12-18: environment, not product. (1) the row's edit step copies the stale r1211w2 snapshot jars (perf/runs/r1211w2/jars, incl. creativecalendar-1.0.0.jar) over mods/; creativeatmosphere's mods.toml refuses any creativecalendar (versionRange [0,0.0.1)) -> FML 'Mod creativeatmosphere only supports creativecalendar 0 or above, and below 0.0.1' at load, no exception from our code. (2) boot 1 is not 'old jars': the installed Common 1.3.0 already has the cut, cdevtest state 232 0 90 = minecraft:air, inv reads 'no block entity', the four inv captures never set. Not simple: needs a fresh old-Common jar set without calendar and the 613 / 30000 expectations re-derived (rewrite pass); capture RCF: no line matches /verb=inv via=\S+ slots=\d+ filled=(\d+)/; capture RDF: no line matches /verb=inv via=\S+ slots=\d+ filled=(\d+)/; capture DCF: no line matches /verb=inv via=\S+ slots=\d+ filled=(\d+)/; capture BDF: no line matches /verb=inv via=\S+ slots=\d+ filled=(\d+)/; capture RCF, RDF, DCF, BDF unset (its row was skipped or failed); no 'Done (' within 900 s after the restart (srv/logs/latest.log) |
+| SQ-PET-50 | PASS | 9 checks passed |
+| SQ-PET-51 | PASS | 6 checks passed |
+| SQ-NE-01 | FAIL | no line matches /verb=entities n=1 by_type=alexsmobs:emu:1\b/; no line matches /verb=waituntil .*end=ok/; count /verb=entities n=1 by_type=alexsmobs:emu:1\b/ = 0, wanted == 2; no line matches /verb=use .*alexsmobs:emu_egg/; emu summoned 12:09:38 (Summoned new Emu, PersistenceRequired) and gone by the 12:09:41 read (n=0), no death/damage line; no egg nest in 12000 ticks; break drops oak bark (NE-08 half fine). Same as r1209ff; cause unproven, treated as product |
+| SQ-PET-40 | PASS | 5 checks passed |
+| SQ-PET-44 | PASS | 16 probes: lying mean slsit 4.06, slstand 3.88, slaway 3.69 of 8 (3 to 5); slwild 0 of 4 in all 16 |
+| VBV-06 | PASS | 7 checks passed |
+| BR-99 | PASS | movement_speed attribute b99b 0.100078 vs b99a 0.105 = 0.953 (blockrunner.md 0.95x for 2 layers); walk ratios 0.901 / 0.405 / 0.315 within 0.06 of 0.953 / 0.406 / 0.3125 (checks passed); the dump prints only Base and value, no modifier list, so the 0.901 vs 0.953 gap (-0.052, in tolerance) is not explained by a modifier |
+| SRM-05 | PASS | 12 checks passed |
+| CR-112 | PASS | 13 checks passed |
+| CR-117 | PASS | 24 checks passed |
+| CR-118 | PASS | 15 checks passed |
+| WE-37 | PASS | 14 checks passed |
+| SQ-RSP-21 | FAIL | timeout 120 s waiting for /\brs7 (wasn't careful .*whilst fighting/death\.attack\.farmersrespite\.witherRoots\.player)/; judge 2026-12-18 cycle 2: product FAIL (drinks #23). rs6 passed ('rs6 wasn't careful whie gardening', jar typo whie). rs7 after evoker fangs (indirectMagic attacker=evoker) never got witherRoots.player: died 12:42:29 'rs7 withered away' (damage-tags msgId=wither amount=20, no farmersrespite.witherRoots line), generic Wither effect source; waitlog 120 s timed out. |
+| SQ-PET-79 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18 cycle 2: not simple. improved_cat summons (Summoned new ipga/ipgb) are gone within 7 s (data merge/pbot interact: No entity was found; waitcount type=improved_cat seen=0), same with vanilla cat in cycle 1. Cats with the same NBT survive at x 44000 (r1216p/whiskers.qb, SQ-PET-50) and 52010 (S4_drafts); this row/SQ-PET-81 use x 153020/153220. Suspected far coordinates or pen; cause unproven, so no fix. Next: move both rows to a proven cat area (x 44100 / 52100), add Tags and select by tag, add a read of @e[type=cozys-improved-cats:improved_cat] count right after the summon.; no line matches /verb=waitcount .*end=ok/; /(\[cdevtest\] .*(done=0/error=)/Unknown (item/block/block type)/Incorrect argument for command/Unknown or incomplete command/That position is not loaded)/ matched: [18Dec2026 12:46:13.295] [Server thread/INFO] [com.SaintAlfonzo.cdevperfbot.BotTestVerbs/]: [cdevtest] verb=pbot.interact bot=ipg79 error="CommandSyntaxException: No entity was found" |
+| SQ-PET-81 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18 cycle 2: not simple. ipt8 summoned at 153221.5 (Summoned new ipt8) but '@e[name=ipt8]' found nothing 6 s later, same vanishing cat as SQ-PET-79; poppy never moved (waitcount end=timeout seen=1 is the cat-absent result, expect wanted end=ok), diamond/iron/book kept. Suspected far coordinates; unproven. See SQ-PET-79 cause.; no line matches /verb=waitcount .*end=ok/ |
+| CSW-11 | PASS | Body 1.6 freezing -> refused=OTHER_PROBLEM; Body 24.1 cold -> sleeping=true refused=no; wake follows; time skip not driven (woken 0.5 s later), look text corrected |
+| CSW-17 | PASS | 9 checks passed |
+| CSW-21 | PASS | counts 34,34,0,0 match CS-197 (winter snow all heights, mid spring bare at y260 and y300 below y320); spring readouts 11.3 and 10.0 cold |
+| CSW-26 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18: husks given warm/hot/burning/chilly/cold/freezing via /effect lose it again: MobTemperature.levelEffect (CS-211, mobs act at their scale level) removes level effects not matching the husk's felt level on its next reading; attribute get prints nothing, all four hits lose the same health 5.3136. Needs a rewrite (immune mob type or mobs.enabled off before boot), not simple; no line matches /for entity c26wa is 0\.05/; no line matches /for entity c26ho is 0\.1/; no line matches /for entity c26bu is 0\.6/; open look 1: CSW-26: the four Health lines (plain, chilly, cold, freezing): losses in the ratio 1 : 0.95 : 0.90 : 0.40 |
+| CSW-27 | PASS | 9 checks passed |
+| CSW-73 | PASS | cold b-a 11.25 (21.25 vs 10.0); hot b=a 67.05, d=e=50.0: plastic cooling stops at comfortable middle (CS-165), e 50.0 |
+| CSW-78 | PASS | creative effects=-; survival read at once cold; after35 cold with body freezing 4.6 (cold or freezing allowed) |
+| CSW-81 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18 cycle 2: count == 3 also matched the five fluctuation reads at y70 (3 + 5 = 8); fluctuation reads moved to x 18601 in csw_new.qb, rerun; count /World \d+\.\d comfortable \/ .* at 18599 (50/70/120) 17007/ = 8, wanted == 3; open look 1: CSW-81: the last five World values (fluctuation on) differ from 47.0 and from each other by up to about 2 |
+| CSW-85 | FAIL | no line matches /c85d discovered the floor was lava/; open look 1: CSW-85: c85 health below 20 |
+| CSW-86 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18: players a 95, b 82.5, c 67.5, d 82.5 in range; cod gone at 40 ticks too: gotchas.md prep_srv servers run spawn-animals=false and discard every WaterAnimal on the next tick (No entity was found). Needs its own section with @@prep spawn-animals=true (not a simple in-row fix); runner decides; no line matches /c86cod has the following entity data: .*creativeatmosphere:(burning/hot)/; open look 1: CSW-86: a >= 90, b 75 to 90, c 60 to 75, d 75 to 90 |
+| CSW-88 | PASS | wetness c88 0.990, c88b 0.986, both above 0; freezing only on c88 |
+| CSW-92 | PASS | c92s Health 16.0 then 14.0 10 s apart at the burning step; hot at comfortable, burning at 82.5 on all three |
+| CSW-93 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18 cycle 2: sealed pen is a room: World 21.9 at set 5.0 (room +16.9) and 78.1 at 95 (room -16.9), so mobs felt one level less extreme; setup, not product. Added one missing wall block (setblock 18977 64 17004 air, cold_sweat.md CSW-67) to csw_new.qb, rerun; no line matches /c93z has the following entity data: .*creativeatmosphere:freezing"/; no line matches /c93z has the following entity data: .*creativeatmosphere:burning"/; no line matches /c93c has the following entity data: .*creativeatmosphere:cold"/; open look 1: CSW-93: the two c93z Health values at freezing 10 s apart differ by about 2 |
+| SQ-ATM-70 | PASS | 7 checks passed |
+| SQ-PET-20 | PASS | 8 checks passed |
+| SQ-PET-27 | PASS | 5 checks passed |
+| SQ-PET-28 | PASS | 4 checks passed |
+| SQ-PET-29 | PASS | 12 checks passed |
+| SQ-PET-30 | PASS | 3 checks passed |
+| SQ-PET-32 | PASS | 3 checks passed |
+| EF-42 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18 cycle 2: reads now early (pufferfish bot toxin 59 and 18 ticks, cave spider poison 127, zombie none) so the p42a, p42d and zombie halves pass; no hit proven for the bee (p42e only resistance in all 8 reads; bee never seen again), lionfish (p42b bot drowning in the 2-deep pool, air -14, health 15.3, no mob hit) or rattlesnake (p42c health 20); the MCA villager has no ActiveEffects 9 s after its puffed pufferfish (no hurt evidence, same in r1218reh). Mob AI or hit never confirmed, product Toxin.onMobPoison works for the pufferfish bot; not simple: needs Health/presence reads of the bee, lionfish, rattlesnake and villager, then a rerun or client check; no line matches /verb=player name=p42e effects=\S*minecraft:poison:/; no line matches /has the following entity data: \[.*"forge:id": "creativecommon:toxin"[^}]*Duration: (\d\d?/[12]\d\d/300)\b/; open look 1: EF-42: p42b (lionfish) and p42c (rattlesnake) reads show creativecommon:toxin:0 with up to 300 ticks and no minecraft:poison; no read with either = the mob never hit (AI), rerun or check in a client |
+| CSW-237 | BATCH-FAULT | reclassified from HARNESS: judge 2026-12-18 cycle 2, not simple: locate biome terralith:mountain_steppe and terralith:skylands report 'Could not find a biome' from 0 100 0 (rare biomes, none in range), so MS/SK captures unset and 7+7 steps cascade; also (a) plains Mid Winter noon base reads 24.6 so expect 'base 24\.9,' is wrong (docs say never above 24.9), (b) saLW (savanna Late Winter, rain) counted snow 1 where expect says 0, cause unproven. All other 22 checks pass (plains, taiga, desert, badlands, savanna); capture MS: no line matches /The nearest terralith:mountain_steppe is at \[(-?\d+), (~/-?\d+), (-?\d+)\]/; placeholder MS1, MS3, MS1, MS3 unset (no capture in this batch, not in RES/vars.json); placeholder MS1, MS3 unset (no capture in this batch, not in RES/vars.json); timeout 60 s waiting for /\(terralith:mountain_steppe, \w+\) base .*surface y\d+/; capture MSY: no line matches /\S+ \(terralith:mountain_steppe, \w+\) base .*surface y(-?\d+)/; capture MSY, MSY unset (its row was skipped or failed); placeholder MS1, MS3, MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY, MSY unset (its row was skipped or failed); placeholder MS1, MS3, MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY unset (its row was skipped or failed); placeholder MS1, MS3 unset (no capture in this batch, not in RES/vars.json); timeout 30 s waiting for /\[starter-kit\] .* kit given to bms/; capture SK: no line matches /The nearest terralith:skylands is at \[(-?\d+), (~/-?\d+), (-?\d+)\]/; placeholder SK1, SK3, SK1, SK3 unset (no capture in this batch, not in RES/vars.json); placeholder SK1, SK3 unset (no capture in this batch, not in RES/vars.json); timeout 60 s waiting for /\(terralith:skylands, \w+\) base .*surface y\d+/; capture SKY: no line matches /\S+ \(terralith:skylands, \w+\) base .*surface y(-?\d+)/; capture SKY, SKY unset (its row was skipped or failed); placeholder SK1, SK3, SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY, SKY unset (its row was skipped or failed); placeholder SK1, SK3, SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY unset (its row was skipped or failed); placeholder SK1, SK3 unset (no capture in this batch, not in RES/vars.json); timeout 30 s waiting for /\[starter-kit\] .* kit given to bsk/; capture MSY, MSY unset (its row was skipped or failed); placeholder MS1, MS3, MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY unset (its row was skipped or failed); placeholder MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY unset (its row was skipped or failed); placeholder MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY, MSY unset (its row was skipped or failed); placeholder MS1, MS3, MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY unset (its row was skipped or failed); placeholder MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY, MSY unset (its row was skipped or failed); placeholder MS1, MS3, MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY unset (its row was skipped or failed); placeholder MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY unset (its row was skipped or failed); placeholder MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY, MSY unset (its row was skipped or failed); placeholder MS1, MS3, MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture MSY unset (its row was skipped or failed); placeholder MS1, MS3 unset (no capture in this batch, not in RES/vars.json); capture SKY, SKY unset (its row was skipped or failed); placeholder SK1, SK3, SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY unset (its row was skipped or failed); placeholder SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY unset (its row was skipped or failed); placeholder SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY, SKY unset (its row was skipped or failed); placeholder SK1, SK3, SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY unset (its row was skipped or failed); placeholder SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY, SKY unset (its row was skipped or failed); placeholder SK1, SK3, SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY unset (its row was skipped or failed); placeholder SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY unset (its row was skipped or failed); placeholder SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY, SKY unset (its row was skipped or failed); placeholder SK1, SK3, SK1, SK3 unset (no capture in this batch, not in RES/vars.json); capture SKY unset (its row was skipped or failed); placeholder SK1, SK3 unset (no capture in this batch, not in RES/vars.json); placeholder MS1, MS3, MS1, MS3 unset (no capture in this batch, not in RES/vars.json); placeholder SK1, SK3, SK1, SK3 unset (no capture in this batch, not in RES/vars.json); no line matches /\(minecraft:plains, mid_winter\) base 24\.9,/; no line matches /\] CSW237 msMSpnight tank \S+ snow [1-9]\d*$/; no line matches /\] CSW237 skMWnoon tank \S+ snow [1-9]\d*$/; no line matches /\] CSW237 msMSpnoon tank minecraft:water\S* snow 0$/; no line matches /\] CSW237 skMSpnight tank minecraft:water\S* snow 0$/; no line matches /\] CSW237 saLW tank minecraft:water\S* snow 0$/; open look 1: CSW-237: each `/elementstemp` after a check names the biome and sub-season asked for (a locate that landed on a neighbour biome's pad edge reads another biome) |
+| CSW-238 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18 cycle 2, not simple: ledges y40/y32/y20 count snow 0 (probe or product, held layers / placeSnowInBlockNaturally unproven); andesite /elementstemp at -384 40 320 prints 32.5 ': cave' (not ': depth'): the biome at y40 is a listed cave with 32.5, not andesite (locate gave y64, depth applies below y48), needs a y scan; troughs pass (y17 water, y10 empty); fungal 50.0 comfortable and caves n=18 pass; no line matches /\] CSW238 ledge y40 snow 1$/; no line matches /\] CSW238 ledge y32 snow 1$/; no line matches /World \S+ \w+ \/ .* at \S+ \S+ \S+: depth$/; open look 1: CSW-238: the andesite `/elementstemp` (after the andesite mark) is the `: depth` line and the fungal one the 50.0 line; both spots covered (not open to the sky) |
+| CSW-225 | PASS | 5 checks passed |
+| CSW-227 | PASS | 27 checks passed |
+| CSW-228 | FAIL | product: sprout points drain 9.3 -> 0.8 over 15 s (seconds 13 -> 1) and a second sprout gives 11.8, but body never moves: N 93.3-95 (no fall), O15/O16 20.0 not about 30, Q 62-63.3 so the 67.5 cap is never reached; drift (3 s steps, perSecond 1) pulls back the 2 points a 3 s sprout step adds |
+| CSW-230 | PASS | day 52.0/52.0/52.0 vs night 52.8/52.8 (10 pm, 11:30 pm); day 5 9 am base 47.7, a new pick; day 6 noon 51.5, day 8 noon 57.3, day 4 of Early Summer 67.5, Mid Winter 24.9 |
+| CSW-231 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18 cycle 2, not simple: (1) P stage sets 'time set midnight' so time -15 puts the six bots at 35 not 50 (PA0..PS0 35.0; snowball 32, ice ball 29 are -3 and -6 correct); ranges 47/44 unreachable; (2) icicle setblock without [vertical_direction=down,thickness=tip] reads air; (3) alexsmobs:ice_shard left p231c at 35 with no proof whether probe (summon Motion) or product; a second fault after one fix; no line matches /\] CSW231 PA1 p231a (46\.[5-9]/47\.[0-5])\d*d$/; no line matches /\] CSW231 PB1 p231b (43\.[5-9]/44\.[0-5])\d*d$/; no line matches /\] CSW231 PC1 p231c (43\.[5-9]/44\.[0-5])\d*d$/; no line matches /\] CSW231 PI1 p231i (43\.[5-9]/44\.[0-5])\d*d$/; count /p231m has the following entity data: (43\.[5-9]/44\.[0-5])\d*d/ = 0, wanted >= 1; /p231s has the following entity data: (?!(49\.[5-9]/50\.[0-5])\d*d)/ matched: [18Dec2026 15:06:50.985] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: p231s has the following entity data: 35.0d; FAIL: icicle state at y66 read air straight after setblock (default icicle state is vertical_direction up, unsupported), so no icicle hung; shield look otherwise met (p231s hit by a stray, health 16.9, body 35.0 held) |
+| CSW-235 | PASS | elementstemp after each spider reads 45.0, 17.5, 82.0, 96.0, 99.0; control natspawn lists minecraft:spider (n=866), the cold run lists none (1 spider line in all) |
+| ST-240 | BATCH-FAULT | reclassified from HARNESS: judge 2026-12-18: count shell ran right after the two r 400 squares, which held 1 castle ([122, 88], kept): 1 < 2 sample floor, not a product fault; whole log has 18 generation castles, 16 kept, 2 CANCELLED too wet (no air/mound cancel); fixed: count moved after the probe (ST.qb); shell exit 1: ST-240 castles 1 kept 1 [('122, 88', 'kept')]; PASS: log text: castle lines 18 (generation), 16 kept; cancels 2, both water (chunks 352,354: 511 over water, footprint 1723 water/208 ground; 513,490: 719 over water, 1463/472), 0 on air, 0 on mound; highest kept air 775 of 800 at 514,505 (192 mound of 400); in the two squares only [122,88] kept (0 air, 0 mound); probe 130,513 over6 0, air_max 0; one predicted-only line 401,536 cancelled air 1286/800 + mound 434/400 |
+| SQ-EFB-03 | LOOK | open look 1: two kept mound starts (mound columns > 0 in their [earth-fill] line) from the side, client block or a spectator bot: an earth slope, no overhang, no stone pillar |
+| SQ-EFB-04 | LOOK | open look 1: one camp and one ruin from the side: tents and plinths sit on the ground (judge list above: their over6 0) |
+| SQ-EFB-05 | PASS | awk line: kept over 60:40: 0; kept 50:50 to 60:40: 0 (recorded count 0); no kept start over 60:40; probe basewater 0 (+40 excepted), waterbelow 0 (+27 excepted); gone: 5 CANCELLED, contradictions 0 |
+
+Counts: PASS 36, BATCH-FAULT 12, FAIL 4, LOOK 2, OWNER 1

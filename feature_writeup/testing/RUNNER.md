@@ -1,12 +1,16 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-18 11:40
+Updated: 2026-12-18 16:22
 State: running
 Runner: r1218 orchestrator session (unattended build-then-test; run doc scratch_run_2026-12-18.md)
-ETA: 2026-12-19 02:00 (about 13 h of drives left: server_2, worldgen, long, client)
-Phase: server_1 done
-Run: r1218r1 finished 2026-12-18 11:39 (runner A: r1218reh, r1218s1, r1218r1 judged and written back)
+ETA: unknown: every boot fails on the inotify watch limit (65643 of 65536 used; run notes 15:47); worldgen and client drives wait for free watches
+Phase: long done (runner B: server_2, long, r1218r2 judged and written back; ST-240 in r1218r3 and CSW-81, CSW-93 in perf/runs/r1218/rerun.txt deferred by the inotify limit)
+Run: r1218r3 stopped 2026-12-18 15:49: 0/1 steps done (stopped, resumable); qrun.py drive status r1218r3
+Previous: r1218r2 finished 2026-12-18 15:36: 4/4 steps done; qrun.py drive status r1218r2
+Previous: r1218L finished 2026-12-18 14:48: 2/2 steps done; qrun.py drive status r1218L
+Previous: r1218s2 finished 2026-12-18 13:54: 21/21 steps done; qrun.py drive status r1218s2
+Previous: r1218r1 finished 2026-12-18 11:39 (runner A: r1218reh, r1218s1, r1218r1 judged and written back)
 Previous: r1217bf finished 2026-12-18 06:48: batch-fault repair run, drives r1217bfreh, r1217bf, r1217bfr; 36 scope rows: PASS 25, FAIL product 3 (SQ-CAT-07, SQ-WG30-E01, SQ-TER-06), LOOK owner 1 (SQ-WG30-C02), BATCH-FAULT not simple 5, left out 2; [scratch_run_2026-12-17b.md](scratch_run_2026-12-17b.md)
 Previous: r1221oc finished 2026-12-17 21:17: CQ-CMP-70 (villager screen, 20 px button, 4 px more height); qrun.py drive status not used (client chunk)
 Previous: r1216 finished 2026-12-16 07:52: four-plan build (Pets, Oxidation, Atmosphere, scratchpad notes): PASS 97, owner looks 29, FAIL 1 (SQ-ATM-28), not run SQ-OXD-15; [report](scratch_run_2026-12-16.md)

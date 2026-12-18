@@ -31,7 +31,7 @@ DEFER = {
 			  'client update tag); r1206cs/csw.qb is also an r1218 batch file (one owner per file); WTHIT half is CQ-CSW-53b',
 }
 PAIR = ('pair', 'rejoin')
-LAST = {'CQ-POT-02'}   # F3+T: last and alone (r1209ff 2026-12-09)
+LAST = {'CQ-POT-02'}   # F3+T: last and alone (r1209ff)
 OWNER = {}             # @owner rows and hand-only looks: none in scope
 
 

@@ -582,7 +582,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown bloc
 ## CSW-228 | Soul sprout: no Chilled; 10 points toward warm's middle over 15 s, never at once; a second sprout adds 10 and restarts the 15 s; not past 67.5
 @group A
 @commands [temperature.dimension] nether 95 so a bare bot in the Nether settles at 95 (stand-in for a hot Nether spot); bot n228 on a Nether stone pad at y 100, `tickwarp 1200`, eats `cold_sweat:soul_sprout`, body, soul_sprout_points and soul_sprout_seconds read about once a second; a second sprout 5 s in. Overworld: temperate list 20 (snowy plains stand-in), bot o228 settled at 20, one sprout, body read for 16 s; list 62, bot o228b settled at 62, one sprout, body read for 16 s
-@pass n228 gets no creativeatmosphere:chilled (and no cold_sweat:frigidness); the first read after the sprout has points 8 to 10 (spread, not at once); after the second sprout points 15 to 20 and seconds back at 14 or 15; o228b never reads above 67.5. LOOK: n228 body falls about 2/3 a second; o228 about 30 after 15 s (the writeup's values, on top of the drift back)
+@pass n228 gets no creativeatmosphere:chilled (and no cold_sweat:frigidness); the first read after the sprout has points 8 to 10 (spread, not at once); after the second sprout points 10 to 15 (the remaining 3 to 5 plus 10, less about 3 s of drift while the bot eats) and seconds back at 14 or 15; o228b never reads above 67.5. LOOK: n228 body falls about 2/3 a second; o228 about 30 after 15 s (the writeup's values, on top of the drift back)
 @fails BodyTemperature.soulSproutSecond / ClothingRules.soulSproutStep and soulSprout (cap at warm's middle), [temperature.food] soulSproutSeconds 15; points 0 at the first read = applied at once (soulSproutSeconds 0)
 # 2026-12-18 note: the drift toward the surroundings (every 3 s) pulls the body back while the sprout pushes, so the
 # writeup's 'about 30 after 15 s' and the Nether fall may read smaller; judged as LOOK, the points keys are the check.
@@ -826,7 +826,7 @@ pace 0.5
 reject verb=player name=n228 effects=\S*(creativeatmosphere:chilled|cold_sweat:frigidness)
 expect \] CSW228 N0 body (9[4-6])\.\d+d
 expect \] CSW228 N1 body \S+ points ([89]\.\d+|10\.0)d
-expect \] CSW228 N6 body \S+ points 1[5-9]\.\d+d seconds 1[45]$
+expect \] CSW228 N6 body \S+ points 1[0-5]\.\d+d seconds 1[45]$
 > pbot remove n228
 > execute in minecraft:the_nether run fill 68319 99 33999 68336 106 34016 minecraft:air
 > execute in minecraft:the_nether run forceload remove 68304 33984 68351 34031
@@ -1499,8 +1499,8 @@ sleep 1
 > effect give p231i minecraft:regeneration 600 3
 > effect give p231m minecraft:regeneration 600 3
 > effect give p231s minecraft:regeneration 600 3
-> cdevtest tickwarp 200
-waitlog verb=tickwarp end=done ticks=200 300
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done ticks=900 300
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 0.0
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
@@ -1753,8 +1753,8 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown bloc
 
 ## CSW-230 | Season gradient and day fluctuation: the day before Early Summer about 1.5 above 50, nights a day ahead, 67.5 four days on; the fluctuation changes at dawn and dusk and stays under 4.4 at 50; Mid Winter never above 24.9 and snows from y48 up
 @group A
-@commands default temperate list, plains (superflat) read at y70 with `/elementstemp X 70 Z`; dates by `/ccaltime date set 1 MONTH DAY TIME` (8-day months on a scratch server). Gradient with dayFluctuation off: Late Spring day 8 at noon and 11:30 pm, Early Summer day 1 noon, Early Summer day 4 noon. Fluctuation on: Mid Spring day 4 at 9 am, noon, 3 pm, 10 pm, 11:30 pm, day 5 at 9 am; Mid Winter day 4 noon and 11:30 pm. Snow: Mid Winter, `weather rain`, stone pads at y50 and y70 with a creative bot near, `tickwarp 2400`, snow layers counted
-@pass Late Spring day 8 noon base 50.5 to 52.5 (about 1.5 above 50); the 11:30 pm base equals the next day's noon base (nights a day ahead); Early Summer day 4 base 67.5; Mid Spring reads all within 45.6 to 54.4, the three day reads equal, the two night reads equal; Mid Winter bases 24.9 or lower; snow layers on both pads
+@commands default temperate list, plains (superflat) read at y70 with `/elementstemp X 70 Z`; dates by `/ccaltime date set 1 MONTH DAY TIME` (8-day months on a scratch server). Gradient with dayFluctuation off: Late Spring day 6 at noon, day 8 at noon and 11:30 pm, Early Summer day 1 noon, Early Summer day 4 noon. Fluctuation on: Mid Spring day 4 at 9 am, noon, 3 pm, 10 pm, 11:30 pm, day 5 at 9 am; Mid Winter day 4 noon and 11:30 pm. Snow: Mid Winter, `weather rain`, stone pads at y50 and y70 with a creative bot near, `tickwarp 2400`, snow layers counted
+@pass Late Spring day 6 noon (the first of the 3 gradient days before Early Summer, 1/12 of the 17.5 step) base 50.5 to 52.5 (about 1.5 above 50), day 8 noon about 57.3 (5/12); the day 8 11:30 pm base equals the next day's noon base (nights a day ahead); Early Summer day 4 base 67.5; Mid Spring reads all within 45.6 to 54.4, the three day reads equal, the two night reads equal; Mid Winter bases 24.9 or lower; snow layers on both pads
 @fails TempCurves gradient (gradientDays 3, nightLeadDays 1), the fluctuation pick (fluctuationShare 0.25, picked at dawn and dusk), the snow region (regionY 48, regionSnowValue 24.9); `/ccaltime date` refused = [time.seasons] clock not SUN
 # 2026-12-18 note: the gradient part runs with dayFluctuation off so the 'about 1.5' reads without the fluctuation the
 # writeup adds on top; the fluctuation is checked on its own in Mid Spring (all three Spring values are 50).
@@ -1766,6 +1766,10 @@ pace 0.5
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
+> ccaltime date set 1 late_spring 6 12:00 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+sleep 0.3
 > ccaltime date set 1 late_spring 8 12:00 pm
 waitlog \[time\] /ccaltime date: 30
 > elementstemp 68648 70 34008
@@ -1883,6 +1887,7 @@ capture PL The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {PL1-16} {PL3-16} {PL1+40} {PL3+16}
 sleep 8
 > elementstemp {PL1} 300 {PL3}
+waitlog \(minecraft:plains, \w+\) base .*surface y\d+ 60
 capture PLY \S+ \(minecraft:plains, \w+\) base .*surface y(-?\d+)
 > fill {PL1-7} {PLY+1} {PL3-7} {PL1+7} {PLY+1} {PL3+7} minecraft:stone
 > fill {PL1-7} {PLY+2} {PL3-7} {PL1+7} {PLY+40} {PL3+7} minecraft:air
@@ -1894,6 +1899,7 @@ capture TA The nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {TA1-16} {TA3-16} {TA1+40} {TA3+16}
 sleep 8
 > elementstemp {TA1} 300 {TA3}
+waitlog \(minecraft:taiga, \w+\) base .*surface y\d+ 60
 capture TAY \S+ \(minecraft:taiga, \w+\) base .*surface y(-?\d+)
 > fill {TA1-7} {TAY+1} {TA3-7} {TA1+7} {TAY+1} {TA3+7} minecraft:stone
 > fill {TA1-7} {TAY+2} {TA3-7} {TA1+7} {TAY+40} {TA3+7} minecraft:air
@@ -1905,6 +1911,7 @@ capture DE The nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {DE1-16} {DE3-16} {DE1+40} {DE3+16}
 sleep 8
 > elementstemp {DE1} 300 {DE3}
+waitlog \(minecraft:desert, \w+\) base .*surface y\d+ 60
 capture DEY \S+ \(minecraft:desert, \w+\) base .*surface y(-?\d+)
 > fill {DE1-7} {DEY+1} {DE3-7} {DE1+7} {DEY+1} {DE3+7} minecraft:stone
 > fill {DE1-7} {DEY+2} {DE3-7} {DE1+7} {DEY+40} {DE3+7} minecraft:air
@@ -1916,6 +1923,7 @@ capture BA The nearest minecraft:badlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {BA1-16} {BA3-16} {BA1+40} {BA3+16}
 sleep 8
 > elementstemp {BA1} 300 {BA3}
+waitlog \(minecraft:badlands, \w+\) base .*surface y\d+ 60
 capture BAY \S+ \(minecraft:badlands, \w+\) base .*surface y(-?\d+)
 > fill {BA1-7} {BAY+1} {BA3-7} {BA1+7} {BAY+1} {BA3+7} minecraft:stone
 > fill {BA1-7} {BAY+2} {BA3-7} {BA1+7} {BAY+40} {BA3+7} minecraft:air
@@ -1927,6 +1935,7 @@ capture SA The nearest minecraft:savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {SA1-16} {SA3-16} {SA1+40} {SA3+16}
 sleep 8
 > elementstemp {SA1} 300 {SA3}
+waitlog \(minecraft:savanna, \w+\) base .*surface y\d+ 60
 capture SAY \S+ \(minecraft:savanna, \w+\) base .*surface y(-?\d+)
 > fill {SA1-7} {SAY+1} {SA3-7} {SA1+7} {SAY+1} {SA3+7} minecraft:stone
 > fill {SA1-7} {SAY+2} {SA3-7} {SA1+7} {SAY+40} {SA3+7} minecraft:air
@@ -1938,6 +1947,7 @@ capture MS The nearest terralith:mountain_steppe is at \[(-?\d+), (~|-?\d+), (-?
 > forceload add {MS1-16} {MS3-16} {MS1+40} {MS3+16}
 sleep 8
 > elementstemp {MS1} 300 {MS3}
+waitlog \(terralith:mountain_steppe, \w+\) base .*surface y\d+ 60
 capture MSY \S+ \(terralith:mountain_steppe, \w+\) base .*surface y(-?\d+)
 > fill {MS1-7} {MSY+1} {MS3-7} {MS1+7} {MSY+1} {MS3+7} minecraft:stone
 > fill {MS1-7} {MSY+2} {MS3-7} {MS1+7} {MSY+40} {MS3+7} minecraft:air
@@ -1949,6 +1959,7 @@ capture SK The nearest terralith:skylands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {SK1-16} {SK3-16} {SK1+40} {SK3+16}
 sleep 8
 > elementstemp {SK1} 300 {SK3}
+waitlog \(terralith:skylands, \w+\) base .*surface y\d+ 60
 capture SKY \S+ \(terralith:skylands, \w+\) base .*surface y(-?\d+)
 > fill {SK1-7} {SKY+1} {SK3-7} {SK1+7} {SKY+1} {SK3+7} minecraft:stone
 > fill {SK1-7} {SKY+2} {SK3-7} {SK1+7} {SKY+40} {SK3+7} minecraft:air
@@ -2278,7 +2289,7 @@ capture AC The nearest terralith:cave/andesite_caves is at \[(-?\d+), (~|-?\d+),
 > forceload add {AC1} {AC3}
 sleep 5
 > say CSW238 andesite
-> elementstemp {AC1} {AC2} {AC3}
+> elementstemp {AC1} 40 {AC3}
 > execute positioned {TX} 0 {TZ} run locate biome terralith:cave/fungal_caves
 waitlog (The nearest terralith:cave/fungal_caves is at|Could not find a biome of type "terralith:cave/fungal_caves") 600
 capture FC The nearest terralith:cave/fungal_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

@@ -84,3 +84,7 @@ hand over instead of starting a client boot.
 - 2026-12-09 06:12 to 09:05 client pass over 7 launches; ended early: rows that fall-kill the player left later rows
   on a dead player, and the capture world's spawn area is damaged (fresh world needed).
 - 2026-12-09 09:10 judged and written back; totals in the run doc section 8. Finished.
+- 2026-12-18 15:25 queued again by the owner at the end of run r1218 (after its client block and finish): a second
+  pass under the same rulings, ids whose latest result is still NEVER (the 152 deferred old-format server rows and the
+  client rows the 2026-12-09 pass did not reach), fresh capture world for the client pass. Run record:
+  [scratch_run_2026-12-18.md](testing/scratch_run_2026-12-18.md) section 9.
