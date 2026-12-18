@@ -67,7 +67,7 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
   name shows its card on hover; a shared wild mob shows name, type and health. Quark's own item sharing is cut off by
   `QuarkItemSharingMixin` (its module stays on for the chat icons). Shift + T on a filled slot shares, anywhere else it
   locks the trash slot and the food bar as before ([trashslot.md](trashslot.md), [raspberry_pie.md](raspberry_pie.md)).
-  Row `mod-integration #133` is still Testing: the key press did not reach the share code in the first client runs.
+  Row `mod-integration #133`: the share reached chat in r1221dc (CQ-PET-10); the first runs failed on the test driver, not the share code.
 
 ## 5. Cats
 
