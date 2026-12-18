@@ -1,0 +1,62 @@
+[
+ {
+  "id": "SQ-MELT-P2",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-PS15-16c",
+  "file": "tools/scratch_query/batches/r1201d/rows/PS15.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FGD-14",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-B04 **PASS 2026-10-30**: 1 zombie + 3 small dungeons placed and scanned (y 28 to 38): plain lanterns (44) and campfires, coarse dirt, no soul block in them; the only soul blocks in the scanned area are inside a Philip's `lost_soul_city` start (y -53..1)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-C02 **PARTIAL 2026-10-30**: census done (100,616 slot chunks, 2,749 starts, 316 s, 5 false negatives: old refinery x4 and a mineshaft, reason biome); at density 1 the counts are too small to judge evenness (settlements 6 starts in 17 slots); counts in structure_tuning.md 3.27",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-E02 **PASS 2026-10-30**: toml `avoidCoasts = true`; ST-203 all three `not placed, no anchor fits`; ST-204 all three built; driftwood flotilla found 144 blocks out and assembles (15/15, 10/10); square: 35 land metas, all built (diag3 count not recorded, no comparison)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ }
+]

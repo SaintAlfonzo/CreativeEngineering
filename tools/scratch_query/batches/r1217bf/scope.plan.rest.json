@@ -1,0 +1,242 @@
+[
+ {
+  "id": "SQ-VNG-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/FO.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-HT-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/HT.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-IMS-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/IMS.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-P2",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-PS15-16c",
+  "file": "tools/scratch_query/batches/r1201d/rows/PS15.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-PS15B-16",
+  "file": "tools/scratch_query/batches/r1201d/rows/PS15B.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FGD-14",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-14",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FSD-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/FSD.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FSD-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/FSD.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-PSM-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/PSU.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-SCAT-06b",
+  "file": "tools/scratch_query/batches/r1201d/rows/SCAT.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-C01 **PASS 2026-10-30**: summary without TEST OVERRIDES, no ERROR; report: swamp outpost 100, flower house 100, camps 60 (fisher 15), witch wagon 200, cats 19, statues 26, bastille 34, `takesapillage:pillager_camp` 87; no `## Test overrides`",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-E03 **PARTIAL 2026-10-30**: End line `override minecraft:the_end`, no note for either biome; crystal peaks 1361 (0 0) / 1647 (3000 0), void barrens 906 / 1345, so only one find is nearer than 1,064 / 1,086 (other seed); a 20,000-point `getNoiseBiome` sample of the End (r 20,000) gives crystal peaks 5.28 %, void barrens 7.11 % (model 3.95 / 5.41)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-B02 **PASS 2026-10-30**: 0 soul blocks; layer1 12 hanging + 57 standing lanterns (template 12 + 61; the 4 missing stood on air at the template's bottom layer, placed in mid-air), base_l 13 + 1 + wall torch west, parkour wall torches N2 S2 W4, snowy depot E1 S2 W1 (facings as the template); no `no longer hold`",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-B03 **PASS 2026-10-30**: ancient city center 6 soul lanterns (+57 soul sand), bone dungeon start 1 soul lantern",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-B04 **PASS 2026-10-30**: 1 zombie + 3 small dungeons placed and scanned (y 28 to 38): plain lanterns (44) and campfires, coarse dirt, no soul block in them; the only soul blocks in the scanned area are inside a Philip's `lost_soul_city` start (y -53..1)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-C02 **PARTIAL 2026-10-30**: census done (100,616 slot chunks, 2,749 starts, 316 s, 5 false negatives: old refinery x4 and a mineshaft, reason biome); at density 1 the counts are too small to judge evenness (settlements 6 starts in 17 slots); counts in structure_tuning.md 3.27",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-C04 **PASS 2026-10-30**: fortified_ruins 2728 blocks (4 s; fortified village + 3 ruins 64 to 71 out), fortified_camps 2608 (8 s; 2 camps 79 and 81 out), mangrove tower 2254 (9 s), rare ruin 2771 (65 s); bad `biomes` key: one `TEST OVERRIDES REFUSED ... \"biomes\" refused (... 7.4.8 ...)`, report \"None applied: the file was refused\"",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-E01 **PASS 2026-10-30**: every line `surplus limit 0.0`; inland square 359 starts, 15 canceled, 6 too wet (all share-only, ratios 1.76 to inf, none under 1.5); coast r 200: 143 starts, 0 too wet; no kept start with water > ground; the 470 / 425 village is not in this world (weight strip)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-E02 **PASS 2026-10-30**: toml `avoidCoasts = true`; ST-203 all three `not placed, no anchor fits`; ST-204 all three built; driftwood flotilla found 144 blocks out and assembles (15/15, 10/10); square: 35 land metas, all built (diag3 count not recorded, no comparison)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-D02 **PASS 2026-10-30**: 13 placed (7 over deep ocean, 3 on a hillside, 3 on flat land): each one island (bees 207 blocks every time), ocean ones y 100 to 149, land ones above the ground and roofs under them; stop line `placed 22` = 13 + 9 from worldgen. Label note: the hillside and flat blacksmith islands count as `over water` (see TODO terrain #5 note)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-16",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "phase": "long",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-TER-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/TER.qb",
+  "section": 1,
+  "phase": "long",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ }
+]
