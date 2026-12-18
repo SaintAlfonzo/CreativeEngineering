@@ -160,7 +160,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown bloc
 pace 0.5
 > cdevtest tagsof minecraft:white_wool
 > cdevtest tagsof minecraft:leather
-expect verb=tagsof id=minecraft:white_wool item_tags=\S*creativeatmosphere:insulation/wool\b
+expect verb=tagsof id=minecraft:white_wool .*item_tags=\S*creativeatmosphere:insulation/wool\b
 expect verb=tagsof id=minecraft:leather item_tags=\S*creativeatmosphere:insulation/leather\b
 shell python3 -I -c 'import re;t=open("config/creativeatmosphere-common.toml").read();m=re.search(r"insulationKinds\s*=\s*\[(.*?)\]",t,re.S);L=re.findall(r"\"([^\"]*)\"",m.group(1)) if m else [];print("CSW225 insulationKinds kinds=%d with_insulators=%d"%(len(L),sum(1 for x in L if len(x.split("|"))>3 and x.split("|")[3].strip())))' | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
 sleep 2

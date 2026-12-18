@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-18 06:53
-State: idle
-Runner: none
-ETA: -
-Phase: done
-Run: r1217bf finished 2026-12-18 06:48: batch-fault repair run, drives r1217bfreh, r1217bf, r1217bfr; 36 scope rows: PASS 25, FAIL product 3 (SQ-CAT-07, SQ-WG30-E01, SQ-TER-06), LOOK owner 1 (SQ-WG30-C02), BATCH-FAULT not simple 5, left out 2; [scratch_run_2026-12-17b.md](scratch_run_2026-12-17b.md)
+Updated: 2026-12-18 11:40
+State: running
+Runner: r1218 orchestrator session (unattended build-then-test; run doc scratch_run_2026-12-18.md)
+ETA: 2026-12-19 02:00 (about 13 h of drives left: server_2, worldgen, long, client)
+Phase: server_1 done
+Run: r1218r1 finished 2026-12-18 11:39 (runner A: r1218reh, r1218s1, r1218r1 judged and written back)
+Previous: r1217bf finished 2026-12-18 06:48: batch-fault repair run, drives r1217bfreh, r1217bf, r1217bfr; 36 scope rows: PASS 25, FAIL product 3 (SQ-CAT-07, SQ-WG30-E01, SQ-TER-06), LOOK owner 1 (SQ-WG30-C02), BATCH-FAULT not simple 5, left out 2; [scratch_run_2026-12-17b.md](scratch_run_2026-12-17b.md)
 Previous: r1221oc finished 2026-12-17 21:17: CQ-CMP-70 (villager screen, 20 px button, 4 px more height); qrun.py drive status not used (client chunk)
 Previous: r1216 finished 2026-12-16 07:52: four-plan build (Pets, Oxidation, Atmosphere, scratchpad notes): PASS 97, owner looks 29, FAIL 1 (SQ-ATM-28), not run SQ-OXD-15; [report](scratch_run_2026-12-16.md)
 Previous: r1215p to r1215p5 finished 2026-12-15: pet overhaul safety net, gifts, sleep, mount beds (pets2.qb to pets4.qb, PASS) and client looks CQ-PET-01 to -03 (owner looks, `test_captures/judgement/qrun_pets_look3`); [pets.md](../pets.md)

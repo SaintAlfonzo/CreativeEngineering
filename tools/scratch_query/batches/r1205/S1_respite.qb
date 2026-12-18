@@ -196,12 +196,18 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @pass RSP-15 server half: the first death prints the witherRoots message ("wasn't careful whi(l)e gardening": the dedicated server reads the jar's lang, the pack's "while" fix is a client resource); the second prints the `.player` variant (raw key `death.attack.farmersrespite.witherRoots.player` or "whilst fighting"); LOOK on a client for the wording
 @fails the Respite wither roots damage source (kill credit) or the `death.attack.farmersrespite.witherRoots.player` lang entry in kubejs/assets/farmersrespite/lang/en_us.json
 @code kubejs/assets/farmersrespite/lang/en_us.json
-@reviewed 2026-12-04
+@reviewed 2026-12-18
 @from RSP-15
 pace 0.5
 > gamerule showDeathMessages true
 > forceload add 11160 11128 11191 11159
 sleep 1
+# 2026-12-18 (r1218reh FAIL, batch fault): at night a skeleton, zombie and creeper killed the 8-health bot before the roots did
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> kill @e[type=!minecraft:player,x=11176,y=-64,z=11144,distance=..90]
 > fill 11160 -61 11128 11191 -61 11159 minecraft:stone
 > fill 11163 -61 11134 11179 -61 11134 minecraft:dirt
 > fill 11165 -60 11134 11167 -60 11134 farmersrespite:wither_roots

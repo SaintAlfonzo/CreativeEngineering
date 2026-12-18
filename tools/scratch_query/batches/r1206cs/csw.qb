@@ -1436,7 +1436,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-39 | Felsic: a full Felsic set no longer gives Fire Resistance (temperature #90); in the Nether the drift target never passes comfortable; no heat damage when spicy food makes it burning
 @group B-nether
 @commands Nether room at 32 100 0; bot c39 in full felsic_gear armor, regeneration off, vulnerable; tickwarp 600; effects, target; eats the first `#creativeatmosphere:food/spicy`; tickwarp 400; health
-@pass the pre-meal effects line has no `minecraft:fire_resistance` (the chili itself grants it afterward); target_temperature 50 or less; after the spicy food the level is burning (or hot) and health stays 20
+@pass the pre-meal effects line has no `minecraft:fire_resistance` (the chili itself grants it afterward); target_temperature 50 or less; after the spicy food the level is burning (or hot), Spicy burns half a heart per 3 s (CA-16, 5 hearts over 30 s: about 13 of 20 after the 400 ticks) and no heatstroke damage
 @fails Clothing.fullFelsic / felsic clothing rule (EX-13), TempEffects.hurt Felsic block
 @from CSW-39
 pace 0.5
@@ -1477,7 +1477,8 @@ waitlog verb=tickwarp end=done ticks=400 300
 expect name=c39 effects=(?!\S*minecraft:fire_resistance:)\S+
 expect c39 has the following entity data: ([1-4]\d(\.\d+)?|50(\.0+)?)d$
 expect name=c39 effects=\S*creativeatmosphere:spicy:
-reject name=c39 .*\bhealth=1?\d(\.\d+)? max
+expect name=c39 .*\bhealth=1[1-6](\.\d+)? max=20
+reject damage-tags\].*msgId='creativeatmosphere\.heatstroke'
 > gamerule naturalRegeneration true
 > pbot remove c39
 > execute in minecraft:the_nether run forceload remove 32 0 47 15

@@ -780,13 +780,13 @@ waitlog verb=tickwarp end=done ticks=100 120
 > data get entity c86d ForgeData."creativeatmosphere:world_temperature"
 > pbot remove c86a
 > summon minecraft:cod 18754.5 62 17003.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c86cod"'}
-> cdevtest tickwarp 200
-waitlog verb=tickwarp end=done ticks=200 120
-> data get entity @e[type=minecraft:cod,name=c86cod,limit=1] ActiveEffects
+> cdevtest tickwarp 40
+waitlog verb=tickwarp end=done ticks=40 120
+> data get entity @e[type=minecraft:cod,x=18754,y=62,z=17003,distance=..3,limit=1] ActiveEffects
 count (c86a|c86b|c86c|c86d) has the following entity data: -?\d+(\.\d+)?d$ == 4
 expect c86cod has the following entity data: .*creativeatmosphere:(burning|hot)
 look CSW-86: a >= 90, b 75 to 90, c 60 to 75, d 75 to 90
-> kill @e[type=minecraft:cod,name=c86cod]
+> kill @e[type=minecraft:cod,x=18754,y=62,z=17003,distance=..3]
 > pbot remove c86b
 > pbot remove c86c
 > pbot remove c86d
@@ -1276,7 +1276,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-96 | Witch hats: four hats, smithing to the master hats, armor 2, 10% and 25% less magic damage; witches drop the apprentice hat with Looting
 @group A
 @commands `cdevtest makes` and `attrs` of the four hats; bots c96a bare, c96b apprentice hat, c96c diamond hat, vulnerable, `effect give minecraft:instant_damage 1 0` (6 magic damage), health; `cdevtest kill` 100 witches with a Looting III sword
-@pass gold, amethyst and diamond hats each have a `minecraft:smithing` recipe and no crafting one; the apprentice hat `generic.armor amount=2`; c96a health 14 to 14.5, c96b 14.6 to 15, c96c 15.5 to 16 (6 damage cut 0 / 10 / 25 %, plus about 0.3 of saturation regeneration that `naturalRegeneration false` does not stop; r1211w2b read 14.3 / 14.87 / 15.725); LOOK: apprentice hats among the witch drops (chance drop), third-person look and tooltips (client), Witch Mobility hats swapped in an old world (not driven)
+@pass gold, amethyst and diamond hats each have a `minecraft:smithing` recipe and no crafting one; the novice (apprentice id) hat `generic.armor amount=1` (GT-11, 2026-12-17: leather helmet's armor); c96a health 14 to 14.5, c96b 14.6 to 15, c96c 15.5 to 16 (6 damage cut 0 / 10 / 25 %, plus about 0.3 of saturation regeneration that `naturalRegeneration false` does not stop; r1211w2b read 14.3 / 14.87 / 15.725); LOOK: apprentice hats among the witch drops (chance drop), third-person look and tooltips (client), Witch Mobility hats swapped in an old world (not driven)
 @fails Creative Atmosphere witch hats (temperature #81: GeckoLib armor items, magic damage cut 10% / 25%), witch_hats.js (smithing, drops, chest loot); 14 everywhere = the damage cut hook not reached for instant damage
 @absent creativeatmosphere:gold_witch_hat creativeatmosphere:amethyst_witch_hat creativeatmosphere:diamond_witch_hat creativeatmosphere:apprentice_witch_hat (registered 2026-12-11, after the last /dumpall)
 @from CSW-96
@@ -1319,7 +1319,7 @@ expect verb=makes id=\S+ result=creativeatmosphere:gold_witch_hat\*1(\{[^}]*\})?
 expect verb=makes id=\S+ result=creativeatmosphere:amethyst_witch_hat\*1(\{[^}]*\})? serializer=minecraft:smithing
 expect verb=makes id=\S+ result=creativeatmosphere:diamond_witch_hat\*1(\{[^}]*\})? serializer=minecraft:smithing
 reject verb=makes id=\S+ result=creativeatmosphere:(gold|amethyst|diamond)_witch_hat\*\d+ serializer=minecraft:crafting
-expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=2
+expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=1
 expect name=c96a .* health=14(\.[0-4]\d*)? max=20
 expect name=c96b .* health=(14\.[6-9]|15(\.0)?)\d* max=20
 expect name=c96c .* health=15\.[5-9]\d* max=20

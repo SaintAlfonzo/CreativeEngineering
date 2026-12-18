@@ -61,7 +61,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect
 > cdevtest makes design_decor:blue_container
 count verb=makes item=design_decor:(red|green|blue)_container n=0\b == 3
 > cdevtest tagsof design_decor:red_container
-expect verb=tagsof id=design_decor:red_container item_tags=-
+expect verb=tagsof id=design_decor:red_container .*item_tags=-$
 > forceload add 152000 36000 152031 36031
 sleep 2
 > setblock 152010 -60 36010 design_decor:red_container

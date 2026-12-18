@@ -14,8 +14,9 @@
 ## SQ-MCA-10 | MCA armor on and off leaves a villager's own clothes on; armor from the inventory goes over them and they come back
 @group A
 @commands a villager in leather boots, chestplate and cap with an iron chestplate in the MCA inventory; MCA's wearArmor flag set on, then off, 15 s each
-@pass on: iron chestplate, leather boots and cap still worn; off: leather chestplate (its red dye kept), boots and cap worn, the iron chestplate still in the inventory
+@pass on: the iron chestplate in the armor slots, the leather boots, cap and chestplate (red dye kept) still in the clothing slots (`creativecompat:clothes`, design_mca_villager_inventory.md); off: armor slots empty, the iron chestplate back in the inventory, the clothing slots unchanged
 @fails compat/VillagerClothes (own / issued), mixin/McaArmorKeepsClothesMixin not applied
+@reviewed 2026-12-18
 pace 1
 > forceload add 44200 28000 44210 28010
 > gamerule doMobSpawning false
@@ -41,7 +42,7 @@ sleep 15
 > data get entity @e[tag=mcv,limit=1] ArmorItems
 > data get entity @e[tag=mcv,limit=1] Inventory
 > data get entity @e[tag=mcv,limit=1] ForgeData
-shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rfind('MCW before'):]; on=L[L.find('MCW on'):L.find('MCW off')]; off=L[L.find('MCW off'):]; a=lambda s: next(l for l in s.splitlines() if 'entity data' in l); x,y=a(on),a(off); ok=all(i in x for i in ('leather_boots','leather_helmet','iron_chestplate')) and 'leather_chestplate' not in x and all(i in y for i in ('leather_boots','leather_helmet','leather_chestplate','11546150')) and 'iron_chestplate' not in y and 'iron_chestplate' in off; print('SQ-MCA-10', ok, '| on', x[-260:], '| off', y[-260:]); sys.exit(0 if ok else 1)"
+shell python3 -I -c "import sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rfind('MCW before'):]; on=L[L.find('MCW on'):L.find('MCW off')]; off=L[L.find('MCW off'):]; a=lambda s: [l for l in s.splitlines() if 'entity data' in l]; x,y=a(on),a(off); c=('leather_boots','leather_helmet','leather_chestplate','11546150'); ok=len(x)>=2 and len(y)>=3 and 'iron_chestplate' in x[0] and 'leather' not in x[0] and all(i in x[1] for i in c) and 'iron_chestplate' not in y[0] and 'leather' not in y[0] and 'iron_chestplate' in y[1] and all(i in y[2] for i in c); print('SQ-MCA-10', ok, '| on', x[:2], '| off', y[:3]); sys.exit(0 if ok else 1)"
 > kill @e[tag=mcv]
 > pbot remove mcw
 > fill 44200 -60 28000 44206 -57 28006 minecraft:air

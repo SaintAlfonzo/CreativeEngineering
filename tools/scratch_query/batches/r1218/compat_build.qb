@@ -36,8 +36,8 @@ sleep 3
 capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
 > fill 153018 -60 36018 153024 -58 36024 minecraft:glass hollow
 > tp ipg79 153021 -59 36021
-> summon minecraft:cat 153020.5 -59 36022.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipga"}',PersistenceRequired:1b}
-> summon minecraft:cat 153022.5 -59 36022.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipgb"}',PersistenceRequired:1b}
+> summon cozys-improved-cats:improved_cat 153020.5 -59 36022.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipga"}',PersistenceRequired:1b}
+> summon cozys-improved-cats:improved_cat 153022.5 -59 36022.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipgb"}',PersistenceRequired:1b}
 sleep 5
 > data merge entity @e[name=ipga,limit=1] {Sitting:0b,Gender:"FEMALE"}
 > data merge entity @e[name=ipgb,limit=1] {Sitting:0b,Gender:"FEMALE"}
@@ -96,7 +96,7 @@ sleep 3
 > pbot pickup ipt81 off
 > data get entity ipt81 UUID
 capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
-> summon minecraft:cat 153221.5 -60 36021.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipt8"}',PersistenceRequired:1b}
+> summon cozys-improved-cats:improved_cat 153221.5 -60 36021.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipt8"}',PersistenceRequired:1b}
 sleep 5
 > data merge entity @e[name=ipt8,limit=1] {Sitting:0b}
 > summon minecraft:item 153224.5 -60 36020.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:diamond",Count:1b}}
@@ -157,7 +157,6 @@ sleep 8
 > zmisc mca mcvrb mcvr inventory
 sleep 2
 > zmisc standin mcvrb
-> zmisc close mcvrb
 expect verb=entities type=mca:male_villager .*ArmorItems:\[\{Count:1b,.{0,200}?minecraft:iron_boots.{0,40}?\},\{\},\{Count:1b,.{0,200}?minecraft:iron_chestplate.{0,40}?\},\{\}\]
 expect \[zmisc\] worn mcvr head=NONE chest=METAL legs=NONE feet=WARM_CHILLY
 expect \[zmisc\] mca mcvrb mcvr inventory menu=open

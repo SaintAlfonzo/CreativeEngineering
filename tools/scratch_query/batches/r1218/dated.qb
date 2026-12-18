@@ -130,7 +130,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## EF-42 | Toxin from weak mobs: a puffed pufferfish, a lionfish and a rattlesnake give Toxin I 15 s, no Poison; a cave spider and a bee still Poison; a zombie gets neither, a villager Toxin
 @group A
 @commands night, Normal; five survival bots, vulnerable, Resistance V (hits land, no damage), each in its own glass cell: in 1-deep water with a NoAI puffed pufferfish (PuffState 2) on its spot; in a 2-deep pool beside a lionfish; beside a rattlesnake; beside a cave spider; beside a bee angry at it; a NoAI zombie and a villager (movement 0) each in 1-deep water on a puffed pufferfish; effect reads for about 20 s
-@pass EF-42: the pufferfish bot reads creativecommon:toxin:0 with 150 to 300 ticks left and never minecraft:poison; the cave spider bot and the bee bot read minecraft:poison and no Toxin; the zombie has no ActiveEffects; the villager's ActiveEffects hold creativecommon:toxin (Duration up to 300) and no minecraft:poison; LOOK: the lionfish and rattlesnake bots read Toxin, no Poison (both hit only when their AI picks the bot)
+@pass EF-42: the pufferfish bot reads creativecommon:toxin:0 with up to 300 ticks left and never minecraft:poison; the cave spider bot and the bee bot read minecraft:poison and no Toxin; the zombie has no ActiveEffects; the villager's ActiveEffects hold creativecommon:toxin (Duration up to 300) and no minecraft:poison; LOOK: the lionfish and rattlesnake bots read Toxin, no Poison (both hit only when their AI picks the bot)
 @fails Toxin.onMobPoison (MOB_WEAK tag creativecommon:toxin/weak: pufferfish, upgrade_aquatic:lionfish, alexsmobs:rattlesnake; the last attacker within MOB_HIT_WINDOW; MOB_WEAK_TICKS 300); a bot with neither effect: the mob never hit (pufferfish not puffed, spider in daylight, bee anger lost) or the bot was invulnerable
 pace 1
 > gamerule doDaylightCycle false
@@ -196,19 +196,23 @@ capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
 > summon alexsmobs:rattlesnake 150819.5 -60 36005.5 {PersistenceRequired:1b,Tags:["ef42"]}
 > summon minecraft:cave_spider 150827.5 -60 36005.5 {PersistenceRequired:1b,Tags:["ef42"]}
 > summon minecraft:bee 150835.5 -59 36005.5 {PersistenceRequired:1b,Tags:["ef42"],AngerTime:600,AngryAt:[I;{U1},{U2},{U3},{U4}]}
-sleep 4
-repeat 4
+# 2026-12-18 (r1218reh FAIL, batch fault): the reads came 12 to 44 s after the summons, after the 15 s Toxin and the bee's
+# 10 s Poison had run out: the zombie and villager reads now come first, the bot reads every 2 s, the window is "up to 300"
+sleep 3
+> data get entity @e[type=minecraft:zombie,tag=ef42z,limit=1] ActiveEffects
+> data get entity @e[tag=ef42v,limit=1] ActiveEffects
+pace 0.2
+repeat 8
 > cdevtest player p42a
 > cdevtest player p42b
 > cdevtest player p42c
 > cdevtest player p42d
 > cdevtest player p42e
-sleep 3
+sleep 1
 end
-> data get entity @e[type=minecraft:zombie,tag=ef42z,limit=1] ActiveEffects
-> data get entity @e[tag=ef42v,limit=1] ActiveEffects
+pace 1
 sleep 2
-expect verb=player name=p42a effects=\S*creativecommon:toxin:0:(1[5-9]\d|2\d\d|300)\b
+expect verb=player name=p42a effects=\S*creativecommon:toxin:0:(\d\d?|[12]\d\d|300)\b
 reject verb=player name=p42a effects=\S*minecraft:poison:
 expect verb=player name=p42d effects=\S*minecraft:poison:
 reject verb=player name=p42d effects=\S*creativecommon:toxin:
