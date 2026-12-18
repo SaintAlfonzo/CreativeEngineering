@@ -20,7 +20,7 @@
 @group A
 @family server/blocks/gameplay
 @commands winter midnight: the open air, a stone roof on posts, the closed hut, the hut with one lit campfire; a hall of 21 x 5 x 17 = 1785 blocks with one campfire; the same hall 9 high = 3213 blocks; a survival bot in the heated hut
-@pass open < roof < hut < hut with campfire; the 1785 hall with a campfire has the hut's heater share (CA-30: no 200 block cap); the 3213 hall is a room ("Room of 3213", CA-30: big rooms allowed) and its heater share is above 0; the bot's surroundings equal the room value
+@pass open < roof < hut < hut with campfire; the 1785 hall with a campfire has 1000/1785 of the hut's heater share (CA-36, 2026-12-18: full up to 1000 blocks [2000]); the 3213 hall is a room ("Room of 3213", CA-30: big rooms allowed) and its heater share is above 0; the bot's surroundings equal the room value
 @fails RoomRules.spread, HeatParams roomMaxAir / roomFullAir, Rooms.fill; "No room" in the 3213 hall = the cap is still 2000
 @from batches/r1216g/atm_c.qb
 pace 0.3

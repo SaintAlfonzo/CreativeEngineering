@@ -76,8 +76,16 @@ public final class MobRules {
 			return kind == Kind.IMMUNE || range == Range.NONE;
 		}
 
-		/** Animals and bugs do not feel time of day or height (bugs not depth either); water mobs only their water. */
+		/**
+		 * Bugs do not feel time of day or height (not depth either); animals feel height but not time of day (R8, row
+		 * temperature #132); water mobs only their water.
+		 */
 		public boolean noTimeOrHeight() {
+			return kind == Kind.BUG;
+		}
+
+		/** Animals and bugs do not feel time of day. */
+		public boolean noTime() {
 			return kind == Kind.ANIMAL || kind == Kind.BUG;
 		}
 
@@ -103,12 +111,14 @@ public final class MobRules {
 	}
 
 	/**
-	 * As above with the unclamped total: animals drop time and height from the raw sum, so a world clamped at the scale
-	 * end (frozen peaks at night: raw -26, total 0) does not read 30 points warmer for them (CSW-54).
+	 * As above with the unclamped total: animals drop time (bugs time and height) from the raw sum, so a world clamped at
+	 * the scale end (frozen peaks at night: raw -26, total 0) does not read warmer for them (CSW-54). Animals feel height
+	 * since R8 (row temperature #132); their spawn acclimation covers the spawn height.
 	 */
 	public static double reading(Profile pr, double total, double raw, double time, double height, double base, boolean depth) {
 		if (pr.kind == Kind.BUG && depth && !pr.depthAcclimated) return TempScale.clamp(base);
 		if (pr.noTimeOrHeight()) return TempScale.clamp(raw - time - height);
+		if (pr.noTime()) return TempScale.clamp(raw - time);
 		return total;
 	}
 
@@ -151,9 +161,13 @@ public final class MobRules {
 		};
 	}
 
-	/** Signed levels outside the range: negative cold side, positive hot side; animals pulled toward the middle. */
+	/**
+	 * Signed levels outside the range: negative cold side, positive hot side; animals pulled toward the middle. The pull
+	 * no longer caps the cold side (R11, row temperature #132): an animal 3 or more levels too cold is freezing.
+	 */
 	public static int outside(Profile pr, Level felt, MobParams mp) {
 		int off = felt.steps() - pr.range.shift;
+		if (pr.kind == Kind.ANIMAL && off <= -3) return -3;
 		if (pr.kind == Kind.ANIMAL && mp.animalPull > 0) {
 			int n = Math.max(0, Math.abs(off) - mp.animalPull);
 			off = off < 0 ? -n : n;
@@ -296,7 +310,8 @@ public final class MobRules {
 			Level eff = effective(pr, felt, mp);
 			int e = eff.steps();
 			if (e != 0) o.effect = eff;
-			// frost or heat damage at freezing and burning, as for players; never pets, large animals or water mobs
+			// frost or heat damage at freezing and burning, as for players; never pets, large animals or water mobs;
+			// animal frost only in a frozen biome or a frost block (AnimalFrost, R11), checked by the caller
 			boolean hurts = !pet && pr.kind != Kind.WATER && !(pr.kind == Kind.ANIMAL && !pr.small);
 			if (Math.abs(e) >= 3 && hurts) o.hurt(d, every, e < 0);
 		}

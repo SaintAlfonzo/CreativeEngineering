@@ -2,7 +2,6 @@
 package com.SaintAlfonzo.creativeatmosphere.temperature;
 
 import com.SaintAlfonzo.creativeatmosphere.CreativeAtmosphere;
-import com.SaintAlfonzo.creativeatmosphere.temperature.client.TempGauge;
 
 import mcp.mobius.waila.api.IBlockAccessor;
 import mcp.mobius.waila.api.IBlockComponentProvider;
@@ -14,8 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * WTHIT: the wall Thermometer's reading (row temperature #150, CA-Q13): level and number of the surroundings where the
- * player stands, the same number as the gauge beside the hotbar and in its unit and mode.
+ * WTHIT: the wall Thermometer's reading (rows temperature #150, #168; CA-38): level and number of the temperature where
+ * it hangs ({@link ThermometerBlockEntity}), in the hotbar gauge's unit and mode.
  */
 public final class WthitThermometer implements IWailaClientPlugin, IBlockComponentProvider {
 
@@ -28,11 +27,8 @@ public final class WthitThermometer implements IWailaClientPlugin, IBlockCompone
 
 	@Override
 	public void appendBody(ITooltip tooltip, IBlockAccessor accessor, IPluginConfig config) {
-		if (!WorldTemperature.enabled() || !TempClientState.known) return;
-		TempScale.Level at = TempClientState.worldLevel();
-		Component level = Component.translatable("creativeatmosphere.temperature.level." + at.id())
-				.withStyle(s -> s.withColor(TempColors.rgb(at)));
-		tooltip.setLine(LINE, Component.translatable("creativeatmosphere.wthit.thermometer",
-				Component.translatable("creativeatmosphere.wthit.block_heat.value", level, TempGauge.number())));
+		if (!(accessor.getBlockEntity() instanceof ThermometerBlockEntity be)) return;
+		Component value = ThermometerLabel.value(be.temp());
+		if (value != null) tooltip.setLine(LINE, Component.translatable("creativeatmosphere.wthit.thermometer", value));
 	}
 }

@@ -64,8 +64,13 @@ public final class TempGauge {
 
 	/** The surroundings' number in the gauge's unit and mode. */
 	public static String number() {
+		return number(TempClientState.world);
+	}
+
+	/** A temperature (0 to 100) in the gauge's unit and mode (the wall Thermometer, row temperature #168). */
+	public static String number(double world) {
 		boolean distance = TempClientConfig.GAUGE_MODE.get() == TempClientConfig.GaugeMode.DISTANCE;
-		int n = TempScale.gaugeNumber(TempClientState.world, TempClientConfig.GAUGE_UNIT.get().unit, distance, WorldTemperature.params());
+		int n = TempScale.gaugeNumber(world, TempClientConfig.GAUGE_UNIT.get().unit, distance, WorldTemperature.params());
 		return (distance && n > 0 ? "+" : "") + n;
 	}
 

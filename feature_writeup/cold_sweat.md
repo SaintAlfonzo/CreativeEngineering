@@ -616,12 +616,19 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   WTHIT "Temperature: Comfortable (50)" then Warm, then Cold, and "Keg speed" between 75% and 125%; a beer needing
   cold ferments only in the cold. (`temperature #15`)
 - [ ] **CSW-54 Animals and pets:** in a snowy plains at night, `/summon` a chicken, a cow and a tamed wolf (or a tamed
-  cat) and keep them in the cold: the chicken stops breeding, then is slowed, then loses a heart every 10 s only past
-  +3 (a warm-range small animal such as a parrot); the cow only slows and stops breeding at +2; the tamed pet slows but
-  never takes damage. A cow that spawned in the snowy plains (not summoned elsewhere) stays fine (spawn acclimation).
-  (`temperature #9`)
+  cat) and keep them in the cold: the chicken stops breeding, then is slowed; animals feel height (owner R8, 2026-12-14;
+  their spawn acclimation covers the spawn height) and the 1 level pull toward their range no longer stops freezing (3
+  or more levels too cold is freezing, R11); a freezing small animal loses a heart every 10 s only in a frozen biome
+  (`creativeatmosphere:temperature/animal_frost`: frozen oceans and river, ice spikes, frozen and jagged peaks, snowy
+  slopes, Terralith frozen cliffs and glacial chasm) or in or on a frost block (powder snow, permafrost); a parrot freezing
+  in the snowy plains is not hurt, one on permafrost is; the cow only slows and stops breeding at +2; the tamed pet slows
+  but never takes damage. A cow that spawned in the snowy plains (not summoned elsewhere) stays fine (spawn
+  acclimation). Rewritten 2026-12-18 (`temperature #132`). (`temperature #9`)
 - [ ] **CSW-55 Water mobs:** a cod in a frozen ocean and a tropical fish moved into it with a bucket -> the tropical
-  fish carry no `creativeatmosphere:` level effect (water mobs read their range's home value, with no spawn acclimation since 2026-12-14, `temperature #110`, plan_scratch_fixes_1213_decisions.md D5; the earlier Chilly fish came from acclimation), never damaged; heated water still acts (CSW-86); out of the water they read the air. PASS in r1213b2. (`temperature #9`)
+  fish reads the frozen water against its warm ocean spawn water and carries a cold-side `creativeatmosphere:` level
+  effect, the cod in its own water none (owner R18, 2026-12-14, `temperature #110`; built 2026-12-18: a fish saves its
+  spawn water at its first reading in water and a fish bucket carries it); never damaged; heated water still acts
+  (CSW-86); out of the water they read the air. (`temperature #9`)
 - [ ] **CSW-56 Villagers:** a new snowy village -> most villagers wear leather boots, some a leather chestplate or
   leggings; a dressed head is an armor helmet (leather or goat fur) 20% of the time (owner ruling R2, 2026-12-13,
   `temperature #118`), else a hat or hood (Snowy Hood, Snow Fox Hat); other slots keep the CS-176 rates (drawn only with MCA); none take frost damage on a blizzard night. A desert villager moved by

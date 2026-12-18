@@ -274,6 +274,16 @@ public class CreativeAtmosphere {
 					context -> new ThrownItemRenderer<>(context, 1.0F, false));
 			event.registerEntityRenderer(com.SaintAlfonzo.creativeatmosphere.surface.FallingLayerEntities.FALLING_LAYER.get(),
 					net.minecraft.client.renderer.entity.FallingBlockRenderer::new);
+			if (ModList.get().isLoaded("cold_sweat")) {
+				// the wall Thermometer's needle (row temperature #168)
+				event.registerBlockEntityRenderer(com.SaintAlfonzo.creativeatmosphere.temperature.ThermometerBlock.ENTITY.get(),
+						com.SaintAlfonzo.creativeatmosphere.temperature.client.ThermometerRenderer::new);
+			}
+		}
+
+		@SubscribeEvent
+		public static void onRegisterAdditional(net.minecraftforge.client.event.ModelEvent.RegisterAdditional event) {
+			if (ModList.get().isLoaded("cold_sweat")) com.SaintAlfonzo.creativeatmosphere.temperature.client.ThermometerRenderer.onRegisterAdditional(event);
 		}
 	}
 }

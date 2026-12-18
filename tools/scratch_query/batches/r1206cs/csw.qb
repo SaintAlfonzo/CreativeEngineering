@@ -333,6 +333,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @fails Cold Sweat brewing registration, the pack's brewing remove list (Creative Brewing / NCH potion helpers), ColdSweat ice_resistance powder snow handling
 @from CSW-13
 @absent cold_sweat:ice_resistance (registered after the last /dumpall: Cold Sweat and Creative Atmosphere content is new on 2026-12-06)
+@superseded live row in r1218a/server.qb (Frost Immunity replaces Ice Resistance, the soul sprout recipe is gone: CA-7, CA-32, plan 2 of plan_bug_session_1216, generators-and-tests #82, 2026-12-18)
+@reviewed 2026-12-18
 pace 0.5
 > forceload add 16416 16000 16431 16015
 > cdevtest reg potion ice_resistance
@@ -1603,10 +1605,10 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @group B fresh normal world (frozen peaks)
 @commands frozen peaks target, winter midnight, clear; vulnerable bare bot c02 on a stone pad on the surface (spreadplayers), regeneration off; effects about 10 and 12 s of game time after `tag ce_temp_on` (chilly), then at 20, 30, 45 s; health; tickwarp until death
 @pass effects in order `creativeatmosphere:chilly`, `cold`, `freezing`; health below 20 after freezing; `c02 froze to death` (or the raw key) in the log. LOOK: Cold Sweat's own gauges hidden, frozen hearts (client, CQ-CSW-30)
-@fails BodyTemperature drift, TempEffects.hurt (damageInterval 60, damageHearts 1), grace still on (section prep), Ice Resistance on the bot
+@fails BodyTemperature drift, TempEffects.hurt (damageInterval 60, damageHearts 1), grace still on (section prep), Frost Immunity on the bot (it holds the body at mid chilly or warmer; replaced Ice Resistance, CA-7, CA-32)
 @target minecraft:frozen_peaks biome
 @from CSW-02
-@reviewed 2026-12-14
+@reviewed 2026-12-18
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -1873,13 +1875,14 @@ look CSW-07: the season verb types match the climates read; tropical dry/wet map
 > forceload remove {JU1} {JU3} {JU1} {JU3}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-19b | Weather in the desert and the snow: desert thunder -15; snowy plains thunder never below 0
+## CSW-19b | Weather in the desert and the snow: desert thunder -15; snowy plains thunder is a blizzard, never below 0
 @group B fresh normal world (desert, snowy plains)
 @commands desert target and located snowy plains, spring noon; `weather thunder`, fade; `/elementstemp X 120 Z` in both
-@pass desert `weather -15.0`; snowy plains weather share negative and World at least 0 (blizzard floor); LOOK on the snowy total
-@fails TempCurves thunderWarm / blizzard and floors, precipitation by biome
+@pass desert `weather -15.0`; snowy plains in spring thunder is a blizzard (every snowy thunderstorm, any biome and season, CA-28): weather share negative and World at least 0 (blizzard -30, floor 0); LOOK on the snowy total (World 0.0 when the rest is above 0)
+@fails TempCurves.weather: thunderWarm for the desert; snow asked first for the blizzard (`blizzard`, `blizzardFloor` 0); Precipitation by biome (snowy plains must read snow)
 @target minecraft:desert biome
 @from CSW-19
+@reviewed 2026-12-18
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -2717,18 +2720,20 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
 @@table world
 
-## CSW-54 | Animals and pets in the cold: each mob gets the player level effect for its levels outside its range; a small animal is hurt only at freezing, a pet never
+## CSW-54 | Animals and pets in the cold: each mob gets the player level effect for its levels outside its range; animals feel height; a small animal is hurt only at freezing and only in a frozen biome or on a frost block, a pet never
 @group B fresh normal world (snowy plains, frozen peaks)
-@commands (summoned mobs are acclimated to the spawn biome at once, so the pen mobs' acclimation is reset to 0 after the summons: the doc's 'summoned elsewhere') snowy plains target, mid winter midnight, clear; pen 1 on a stone pad at y 120: a chicken, a parrot, a cow (acclimation kept: spawned here) and a tamed wolf (movement speed 0); pen 2 on a pad 6 above the surface of a located frozen peaks: a chicken `c54chick`, a wild parrot `c54wild` and a tamed parrot `c54pet` (both parrots 20 max health so a hurt one lives through the read); a bot at each; tickwarp 200, ActiveEffects and Attributes; tickwarp 1200, Health
-@pass plan 2.8 and CS-74 (row temperature #78): a mob of the animal kind feels its level less the range shift (mob_temperature.csv: chicken temperate, parrot warm, wolf cold, cow temperate), then 1 level of pull toward its range; it gets the player level effect of what is left (2.6: chilly has no Slowness, cold and freezing have it); frost damage only at freezing, never pets or large animals. Snowy plains feels cold (2.3): chicken `creativeatmosphere:chilly` and no `temperature slowness` modifier; parrot `creativeatmosphere:cold` with the `temperature slowness` modifier, Health 6.0 (not hurt at cold); tamed wolf no level effect (comfortable); cow no level effect. Frozen peaks feels freezing (extreme cold): c54chick `creativeatmosphere:cold` with `temperature slowness`; c54wild and c54pet `creativeatmosphere:freezing`; c54wild Health below 20 after 1400 ticks (2 every 10 s), c54pet Health 20.0. LOOK: breeding stop (not driven: no breed reader)
-@fails MobRules.outcome / effective / outside (range shift, animalPull), MobTemperature.pet, LevelEffect slowness, mob_temperature.csv
+@commands (summoned mobs are acclimated to the spawn biome at once, so the pen mobs' acclimation is reset to 0 after the summons: the doc's 'summoned elsewhere') snowy plains target, mid winter midnight, clear; pen 1 on a stone pad at y 120: a chicken, a parrot, a cow (acclimation kept: spawned here) and a tamed wolf (movement speed 0), and a wild parrot `c54perm` (20 max health) on Immersive Weathering permafrost; pen 2 on a pad 6 above the surface of a located frozen peaks: a chicken `c54chick` (20 max health), a wild parrot `c54wild` and a tamed parrot `c54pet` (both parrots 20 max health so a hurt one lives through the read); a bot at each; tickwarp 200, ActiveEffects and Attributes; tickwarp 1200, Health
+@pass plan 2.8, CS-74 (row temperature #78) and owner R8, R11 (2026-12-14, row temperature #132): a mob of the animal kind feels its level (height included, time of day not) less the range shift (mob_temperature.csv: chicken temperate, parrot warm, wolf cold, cow temperate), then 1 level of pull toward its range, except that 3 or more levels too cold stays freezing; it gets the player level effect of what is left (2.6: chilly has no Slowness, cold and freezing have it); frost damage only at freezing, only in a biome of creativeatmosphere:temperature/animal_frost or on a frost block (powder snow, permafrost), never pets or large animals. Snowy plains feels cold (2.3): chicken `creativeatmosphere:chilly` and no `temperature slowness` modifier; parrot `creativeatmosphere:freezing` with the `temperature slowness` modifier and Health 6.0 (snowy plains is no frozen biome); c54perm `creativeatmosphere:freezing` and Health below 20 (on permafrost); tamed wolf no level effect (comfortable); cow no level effect. Frozen peaks feels freezing: c54chick, c54wild and c54pet `creativeatmosphere:freezing`; c54chick and c54wild Health below 20 after 1400 ticks (2 every 10 s), c54pet Health 20.0. LOOK: breeding stop (not driven: no breed reader)
+@fails MobRules.outcome / effective / outside (range shift, animalPull, the cold side past the pull), MobRules.reading (animals keep height), AnimalFrost.hurtsHere and its biome and block tags, MobTemperature.update (the frost gate), MobTemperature.pet, LevelEffect slowness, mob_temperature.csv
 @target minecraft:snowy_plains biome
 @from CSW-54
-@reviewed 2026-12-12
+@reviewed 2026-12-18
 pace 0.5
 # r1212 rewrite: the row expected vanilla minecraft:slowness on the chicken and the wolf and a hurt parrot in the snowy
 # plains; CS-74 (plan 11.4, row temperature #78) replaced the slowed steps with the player level effects, and at cold a
 # warm-range parrot is not hurt. Hurt and pet checks moved to a freezing (frozen peaks) pen, where the plan says they apply
+# 2026-12-18 rewrite (R8, R11, row temperature #132): animals feel height, the pull no longer stops freezing, frost damage
+# only in a frozen biome or on a frost block: the snowy plains parrot reads freezing unhurt, one on permafrost is hurt
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
 > gamerule doMobSpawning false
@@ -2753,7 +2758,9 @@ capture FS surface y(-?\d+), underground below
 > summon minecraft:parrot {TX-2}.5 121 {TZ}.5 {Tags:["c54","c54p"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
 > summon minecraft:cow {TX}.5 121 {TZ}.5 {Tags:["c54","c54o"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:wolf {TX+2}.5 121 {TZ}.5 {Tags:["c54","c54w"],PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> summon minecraft:chicken {FP1-4}.5 {FS+7} {FP3}.5 {Tags:["c54","c54k"],CustomName:'"c54chick"',PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> setblock {TX+4} 120 {TZ} immersive_weathering:permafrost
+> summon minecraft:parrot {TX+4}.5 121 {TZ}.5 {Tags:["c54","c54m"],CustomName:'"c54perm"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
+> summon minecraft:chicken {FP1-4}.5 {FS+7} {FP3}.5 {Tags:["c54","c54k"],CustomName:'"c54chick"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:parrot {FP1}.5 {FS+7} {FP3}.5 {Tags:["c54","c54x"],CustomName:'"c54wild"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
 > summon minecraft:parrot {FP1+4}.5 {FS+7} {FP3}.5 {Tags:["c54","c54t"],CustomName:'"c54pet"',PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
 # r1206cs6: the chicken and parrot were still "No entity was found" 1.5 s after the summons (server 9 s behind): wait longer
@@ -2762,6 +2769,7 @@ sleep 10
 > data modify entity @e[tag=c54p,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
 > data modify entity @e[tag=c54w,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
 > data modify entity @e[tag=c54k,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
+> data modify entity @e[tag=c54m,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
 > data modify entity @e[tag=c54x,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
 > data modify entity @e[tag=c54t,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
 > pbot spawn c54 {TX}.5 121 {TZ+5}.5 minecraft:overworld creative
@@ -2780,20 +2788,25 @@ waitlog verb=tickwarp end=done ticks=200 120
 > data get entity @e[tag=c54k,limit=1] Attributes
 > cdevtest tickwarp 1200
 waitlog verb=tickwarp end=done ticks=1200 600
+> data get entity @e[tag=c54m,limit=1] ActiveEffects
 > data get entity @e[tag=c54x,limit=1] Health
+> data get entity @e[tag=c54k,limit=1] Health
+> data get entity @e[tag=c54m,limit=1] Health
 > data get entity @e[tag=c54t,limit=1] Health
 > data get entity @e[tag=c54p,limit=1] Health
 > cdevtest entities {TX} 121 {TZ} 8 nbt
 > cdevtest entities {FP1} {FS+7} {FP3} 8 nbt
 expect Chicken has the following entity data: \[.*"forge:id": "creativeatmosphere:chilly"
 reject Chicken has the following entity data: .*temperature slowness
-expect Parrot has the following entity data: \[.*"forge:id": "creativeatmosphere:cold"
+expect Parrot has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"
 expect Parrot has the following entity data: .*temperature slowness
 expect Parrot has the following entity data: 6\.0f$
 reject Wolf has the following entity data: \[.*"forge:id": "creativeatmosphere:
 reject Cow has the following entity data: \[.*"forge:id": "creativeatmosphere:
-expect c54chick has the following entity data: \[.*"forge:id": "creativeatmosphere:cold"
-expect c54chick has the following entity data: .*temperature slowness
+expect c54chick has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"
+expect c54chick has the following entity data: (1[0-9]|[0-9])\.\d+f$
+expect c54perm has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"
+expect c54perm has the following entity data: (1[0-9]|[0-9])\.\d+f$
 expect c54wild has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"
 expect c54pet has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"
 expect c54wild has the following entity data: (1[0-9]|[0-9])\.\d+f$
@@ -2806,20 +2819,21 @@ look CSW-54: the entities nbt lines carry each mob's creativeatmosphere acclimat
 > forceload remove {FP1-8} {FP3-8} {FP1+8} {FP3+8}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-55 | Water mobs: a tropical fish brought from a warm ocean into a frozen ocean tank, and a cod there, carry no creativeatmosphere: level effect and no slowness (no spawn acclimation for water mobs); never damaged
+## CSW-55 | Water mobs: a tropical fish brought from a warm ocean into a frozen ocean tank reads the colder water (a cold-side level effect), a cod in its own frozen ocean water none; never damaged
 @group B fresh normal world (frozen ocean)
 @commands frozen ocean target, mid winter; a stone tank of water at y 120 above it; a cod summoned there; a tropical fish summoned at the ocean target (warm ocean) for its first reading, then teleported into the tank; tickwarp 600; ActiveEffects, Health
-@pass CS-74 (plan 11.4, rows temperature #76, #78): water mobs ignore their water's own (biome) temperature and feel only heated water (none here), owner ruling 2026-12-12: chilly is not slowness; decision D5 (plan_scratch_fixes_1213, 2026-12-14): water mobs get no spawn acclimation, so neither the tropical fish nor the cod carries a `creativeatmosphere:` effect or `minecraft:slowness`; tropical fish Health 3.0 (max). Heated water is CSW-86. LOOK: out of the water they read the air (not driven)
-@fails MobRules water kinds, MobTemperature.reading water home value, MobTemperature.init spawn acclimation of water mobs (MobRules.felt subtracts it from the home value)
+@pass Owner R18 (2026-12-14, row temperature #110): a water mob reads its water against its spawn water (ForgeData creativeatmosphere:spawn_water, saved at its first reading in water), so a fish in its own water reads its range's home value (comfortable) and heated water still acts (CS-74, CSW-86). The tropical fish (first reading in the warm ocean) carries a cold-side `creativeatmosphere:` effect (chilly, cold or freezing) in the frozen ocean tank; the cod (frozen ocean) carries none; no `minecraft:slowness`; water mobs are never damaged: tropical fish Health 3.0 (max). LOOK: out of the water they read the air (not driven)
+@fails MobTemperature.reading water branch and spawnWaterDelta, WaterTemp.base(level, pos, biome), the spawn water key not saved at the first reading in water
 @target minecraft:frozen_ocean biome
 @from CSW-55
-@reviewed 2026-12-14
+@reviewed 2026-12-18
 pace 0.5
 # r1212 rewrite: the row expected minecraft:slowness from the frozen water; CS-74 has water mobs ignore the biome water
 # (MobTemperature.reading returns the range's home value), and #78 gives level effects, not vanilla slowness. r1212w6
 # read the fish chilly and the cod hot: both fit the spawn acclimation (warm ocean, frozen ocean) still being
 # subtracted from the home value (MobTemperature.init, MobRules.felt), a product finding.
 # 2026-12-14 (D5 safe default): water mobs carry no acclimation, so neither fish gets a creativeatmosphere: effect
+# 2026-12-18 rewrite (R18, row temperature #110): the fish reads the frozen water against its warm ocean spawn water
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
 > season set MID_WINTER
@@ -2847,9 +2861,12 @@ waitlog verb=tickwarp end=done ticks=600 300
 > data get entity @e[tag=c55t,limit=1] Health
 > cdevtest entities {TX} 120 {TZ} 6 nbt
 reject (Tropical Fish|Cod) has the following entity data: \[.*"forge:id": "minecraft:slowness"
-reject (Tropical Fish|Cod) has the following entity data: \[.*"forge:id": "creativeatmosphere:\w+"
+expect Tropical Fish has the following entity data: \[.*"forge:id": "creativeatmosphere:(chilly|cold|freezing)"
+reject Cod has the following entity data: \[.*"forge:id": "creativeatmosphere:\w+"
 expect Tropical Fish has the following entity data: 3\.0f$
-look CSW-55: the entities nbt lines carry each fish's creativeatmosphere acclimation (ForgeData) for the record
+> data get entity @e[tag=c55t,limit=1] ForgeData."creativeatmosphere:spawn_water"
+expect Tropical Fish has the following entity data: "minecraft:warm_ocean"
+look CSW-55: the entities nbt lines carry each fish's creativeatmosphere:spawn_water (ForgeData) for the record
 > kill @e[tag=c55]
 > pbot remove c55
 > forceload remove {TX-6} {TZ-6} {TX+6} {TZ+6}

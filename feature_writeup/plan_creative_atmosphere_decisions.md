@@ -59,3 +59,31 @@ Smaller choices the brief left open, also (agent default, 2026-12-17):
   old bottles load through the swap list like every other old id.
 - `temperature #130`: "instead of giving Fire Resistance" (CA-15) covers every dish that gives Spicy: each loses its own Fire
   Resistance (Blazing Chili and its can, for example), other effects stay (agent default, 2026-12-17; found by CSW-80).
+
+## Defaults of the r1218 build (agent default, 2026-12-18)
+
+The owner is away; each choice below the rulings left open was taken the conservative way. A different answer changes
+only the rule named.
+
+- `temperature #166` (CA-36): only `[temperature.rooms] fullAir` (campfires, furnaces and the other heaters and coolers)
+  goes 2000 -> 1000; the Hearth (12000), Boiler and Icebox (2000) keep Cold Sweat's own volumes (agent default, 2026-12-18).
+- `temperature #168` (CA-38, CA-42): the gauge reads the temperature where it hangs (the keg's reading: rooms and heat
+  sources included), not where the player stands; this replaces the `#150` default of 2026-12-17 for the WTHIT line
+  too. The needle is linear on each side: horizontal at comfortable's middle, straight up at the top of the scale,
+  straight down at the bottom (90 degrees each way, Create's sweep). The half dial is Create's stressometer face above
+  the hub and its speedometer face mirrored by the model below it (blue toward cold); the housing is the light panel of
+  the same sheet. The hover label is Create's own hover box, so without Create only WTHIT shows the reading. A wall
+  Thermometer hung before this build has no reading until it is broken and hung again (agent default, 2026-12-18).
+- `temperature #110` (R18): both waters are read in the current season, so a fish in its own water is comfortable all
+  year. A fish without a saved spawn water (spawned before the build, or from an older bucket) saves the water of its
+  first reading in water after it. Only fish buckets (cod, salmon, pufferfish, tropical fish) carry the spawn water
+  (agent default, 2026-12-18).
+- `temperature #132` (R8, R11): "the pull no longer caps freezing" is read as: an animal 3 or more levels too cold (before
+  the pull) is freezing; at 1 and 2 levels the 1 level pull stays. Large animals still take no frost damage. Frost
+  blocks are powder snow (in it or on it) and Immersive Weathering permafrost (in, on or under the feet), block tag
+  `creativeatmosphere:temperature/animal_frost`; the biome tag of the same name holds the R11 list (frozen and deep
+  frozen ocean, frozen river, ice spikes, frozen and jagged peaks, snowy slopes, Terralith frozen cliffs and glacial
+  chasm), not snowy plains, snowy taiga, ice marsh or the Terralith caves. Spawn acclimation covers the spawn height for
+  animals that spawn after the build; saved animals keep their old shift (agent default, 2026-12-18).
+- `misc-gameplay #18` (CA-35): Create: Gravity's biome gravity is also gone for items, projectiles, boats and the like
+  outside the End (they followed the same biome list); its oxygen rule stays (agent default, 2026-12-18).

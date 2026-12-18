@@ -23,6 +23,9 @@ import com.SaintAlfonzo.creativeatmosphere.temperature.TempCurves.Climate;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -72,6 +75,11 @@ public final class MobTemperature {
 
 	/** Persistent data flag: spawn acclimation and leather done once. */
 	public static final String INIT_KEY = "creativeatmosphere:mob_temp_init";
+	/**
+	 * Persistent data: the biome of a water mob's spawn water (row temperature #110, R18), set at its first reading in
+	 * water; a fish bucket carries it (FishBucketWaterMixin).
+	 */
+	public static final String SPAWN_WATER_KEY = "creativeatmosphere:spawn_water";
 	private static final String TABLE = "/creativeatmosphere/mob_temperature.csv";
 
 	/** Per mob between readings (lost on unload, rebuilt at the next reading). */
@@ -255,6 +263,14 @@ public final class MobTemperature {
 			climate = WorldTemperature.climate(biome);
 			min = TempCurves.minBase(climate, p);
 			max = MobRules.maxBase(climate, p);
+			if (pr.kind() == Kind.ANIMAL) {
+				// animals feel height (R8, row temperature #132): spawn acclimation covers the spawn height
+				double h = cell(level, pos, level.canSeeSky(pos), mob.isInWater(), mp).height;
+				if (!Double.isNaN(h)) {
+					min += h;
+					max += h;
+				}
+			}
 		}
 		int pieces = 0, cool = 0;
 		if (pr.kind() == Kind.VILLAGER && villager && climate != null && spawnBiome != null) {
@@ -583,6 +599,8 @@ public final class MobTemperature {
 		int size = mob instanceof Slime slime ? slime.getSize() : 0;
 		boolean pet = pet(mob);
 		Outcome o = MobRules.outcome(pr, lv, pet, size, mp);
+		// animal frost damage only in a frozen biome or a frost block (R11, row temperature #132)
+		if (pr.kind() == Kind.ANIMAL && o.cold && o.damageEvery > 0 && !AnimalFrost.hurtsHere(mob)) o.damageEvery = 0;
 		if ((pr.kind() == Kind.SLIME || pr.kind() == Kind.MAGMA_CUBE) && o.jump <= 0) o.slow = Math.max(o.slow, 6);
 		int next = MobRules.nextInterval(o, s.nearSource, mp);
 		s.next = now + next;
@@ -673,10 +691,11 @@ public final class MobTemperature {
 			double hw = WaterTemp.heatedWater(level, pos);
 			if (!Double.isNaN(hw) && hw > water) water = hw;
 			if (!Double.isNaN(hw)) s.nearSource = true;
-			// water mobs ignore their water's own (biome) temperature but feel heated water (CS-74, row temperature #76)
+			// water mobs read their water against their spawn water (R18, row temperature #110) and feel heated water
+			// (CS-74, row temperature #76): in its own water a fish reads its range's home value
 			if (pr.kind() == Kind.WATER) {
 				double home = TempScale.comfortableCenter(WorldTemperature.params()) + pr.range().shift * WorldTemperature.params().levelPoints;
-				return HeatRules.heatedOverride(home, hw);
+				return HeatRules.heatedOverride(home + spawnWaterDelta(mob, level, pos), hw);
 			}
 			// heated water (CS-163): the step value, not a blend with the surroundings
 			if (!Double.isNaN(hw)) return hw;
@@ -693,6 +712,26 @@ public final class MobTemperature {
 			}
 		}
 		return t;
+	}
+
+	/**
+	 * This water's temperature minus the spawn water's, both read here and now (row temperature #110, R18): 0 in its own
+	 * water in every season. The first reading in water without a saved spawn water (new mobs, and ones saved before the
+	 * row) saves this water's biome.
+	 */
+	static double spawnWaterDelta(Mob mob, Level level, BlockPos pos) {
+		CompoundTag data = mob.getPersistentData();
+		Holder<Biome> here = level.getBiome(pos);
+		if (!data.contains(SPAWN_WATER_KEY, Tag.TAG_STRING)) {
+			here.unwrapKey().ifPresent(k -> data.putString(SPAWN_WATER_KEY, k.location().toString()));
+			return 0;
+		}
+		ResourceLocation id = ResourceLocation.tryParse(data.getString(SPAWN_WATER_KEY));
+		if (id == null || here.is(id)) return 0;
+		var spawn = level.registryAccess().registryOrThrow(Registry.BIOME_REGISTRY)
+				.getHolder(ResourceKey.create(Registry.BIOME_REGISTRY, id));
+		if (spawn.isEmpty()) return 0;
+		return WaterTemp.base(level, pos, here) - WaterTemp.base(level, pos, spawn.get());
 	}
 
 	private static Cell cell(Level level, BlockPos pos, boolean sky, boolean water, MobParams mp) {

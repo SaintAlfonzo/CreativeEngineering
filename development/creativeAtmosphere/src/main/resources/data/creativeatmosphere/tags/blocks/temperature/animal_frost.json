@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:powder_snow",
+    {"id": "immersive_weathering:permafrost", "required": false}
+  ]
+}

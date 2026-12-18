@@ -96,10 +96,10 @@ public final class HeatParams {
 	/** Levels toward comfortable under a roof, and in a room. */
 	public double roofLevels = 0.5, roomLevels = 1.25;
 	/**
-	 * Blocks of air one heater or cooler fills with its whole worth; the Hearth, Boiler and Icebox have Cold Sweat's own
-	 * volumes (its config/coldsweat/world.toml).
+	 * Blocks of air one heater or cooler fills with its whole worth (CA-36: 1000); the Hearth, Boiler and Icebox have Cold
+	 * Sweat's own volumes (its config/coldsweat/world.toml).
 	 */
-	public double roomFullAir = 2000, hearthAir = 12000, boilerAir = 2000, iceboxAir = 2000;
+	public double roomFullAir = 1000, hearthAir = 12000, boilerAir = 2000, iceboxAir = 2000;
 	/** Share of the difference to outside that the walls let through. */
 	public double roomExchange = 0.1;
 

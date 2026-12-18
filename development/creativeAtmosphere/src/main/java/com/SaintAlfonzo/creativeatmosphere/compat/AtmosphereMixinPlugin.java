@@ -106,8 +106,7 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			// Create: Gravity low gravity and the dedicated server start fix, from Creative Common (wave 2 carve, W2-4);
 			// the ItemPhysic tie needs Create: Gravity too (NEEDS_ALL)
 			Map.entry("CreateGravityServerStartMixin", GRAVITY),
-			Map.entry("CreateGravityConfigAccessor", GRAVITY),
-			Map.entry("CreateGravityEndMixin", GRAVITY),
+			Map.entry("CreateGravityFallMixin", GRAVITY),
 			Map.entry("LowGravityPullMixin", GRAVITY),
 			Map.entry("LowGravitySlowPullMixin", GRAVITY),
 			Map.entry("LowGravityArrowMixin", GRAVITY),

@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1218 (2026-12-18): server rows of the r1218 build of Creative Atmosphere (rows temperature #166, #168,
+# #110, misc-gameplay #18; rulings CA-35, CA-36, CA-38, CA-42 in feature_writeup/plan_creative_atmosphere.md 16.2).
+# Needs creativeatmosphere 1.0.0+604ca562c.dirty-796960 or newer; every row FAILs on older jars.
+# Group A is the superflat, floors at y 62, areas x 63000 + 64 * n, z 30000 (n 10 to 13 here).
+# Reruns from their own batches, rewritten 2026-12-18: CSW-54 (temperature #132, R8, R11) and CSW-55 (temperature #110,
+# R18), both in batches/r1206cs/csw.qb; SQ-ATM-51 (batches/r1218a/server.qb, pass updated for CA-36).
+
+@@section 1
+@@title r1218 superflat: heater volume 1000, wall Thermometer reading, fish bucket spawn water, no Create: Gravity falls
+@@family server/blocks/gameplay
+@@feature creative_atmosphere cold_sweat
+@@phase server
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_creative_atmosphere.md feature_writeup/creative_atmosphere.md feature_writeup/plan_scratch_fixes_1213.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin
+@@prep difficulty=normal spawn-monsters=false
+
+## SQ-ATM-67 | A campfire fills 1000 blocks of air at full worth: a 500 block room as warm as the hut, a 1785 block hall less
+@group A
+@commands winter midnight: a closed hut (75 blocks) with one lit campfire; a closed room of 10 x 5 x 10 = 500 blocks with one campfire; a hall of 21 x 5 x 17 = 1785 blocks with one campfire, and the same hall without it; `elementstemp room` in each
+@pass CA-36 (owner, 2026-12-17): `[temperature.rooms] fullAir` 1000 [2000]: the hut and the 500 room get the campfire's whole worth (their values within about 2 of each other); the 1785 hall gets 1000/1785 of it, so its value lies between the cold hall and the 500 room; room limit 12000 unchanged (all three are rooms)
+@fails HeatParams.roomFullAir default, RoomRules.spread, Rooms.apply; the 1785 hall as warm as the 500 room = the default is still 2000
+pace 0.3
+> forceload add 63640 30000 63703 30031
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_WINTER
+> time set midnight
+> fill 63640 58 30000 63703 62 30031 minecraft:stone
+> fill 63640 63 30000 63703 75 30031 minecraft:air
+> fill 63642 62 30002 63648 66 30008 minecraft:stone hollow
+> setblock 63643 63 30003 minecraft:campfire[lit=true]
+> fill 63652 62 30002 63663 68 30013 minecraft:stone hollow
+> setblock 63653 63 30003 minecraft:campfire[lit=true]
+> fill 63666 62 30002 63688 68 30020 minecraft:stone hollow
+sleep 3
+> say VAL hall_cold
+> elementstemp room 63677 64 30010
+> setblock 63669 63 30004 minecraft:campfire[lit=true]
+sleep 3
+> say VAL hut
+> elementstemp room 63645 64 30005
+> say VAL room_500
+> elementstemp room 63658 64 30008
+> say VAL hall_1785
+> elementstemp room 63677 64 30010
+expect Room of 75 blocks of air, 1 heaters
+expect Room of 500 blocks of air, 1 heaters
+expect Room of 1785 blocks of air, 1 heaters
+expect Room of 1785 blocks of air, 0 heaters
+look hut and room_500 within about 2 of each other; hall_cold < hall_1785 < room_500
+> fill 63640 63 30000 63703 75 30031 minecraft:air
+> forceload remove 63640 30000 63703 30031
+
+## SQ-ATM-68 | The wall Thermometer reads where it hangs: a block entity with the temperature there, warmer in a heated hut than outside
+@group A
+@commands winter midnight; `cdevtest use` with cold_sweat:thermometer on the north side of a stone pillar outside and on the inside wall of a closed hut with a lit campfire; tickwarp 100; `cdevtest state` and `data get block ... Temp` of both; `elementstemp room` at the hut thermometer
+@pass row temperature #168 (CA-38): each placed thermometer has the block entity `creativeatmosphere:thermometer` and a `Temp` (0 to 100) read within 2 s; the hut one is warmer than the outside one and within about 2 of the hut's room value; the outside one is at or below 25 (cold) on a winter night
+@fails ThermometerBlock.newBlockEntity / getTicker, ThermometerBlockEntity.serverTick (BlockHeat.at), the block entity type registration (only with Cold Sweat)
+@absent cold_sweat:thermometer
+pace 0.5
+> forceload add 63704 30000 63767 30031
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_WINTER
+> time set midnight
+> fill 63704 58 30000 63767 62 30031 minecraft:stone
+> fill 63704 63 30000 63767 75 30031 minecraft:air
+> setblock 63710 64 30010 minecraft:stone
+> fill 63720 62 30002 63726 66 30008 minecraft:stone hollow
+> setblock 63721 63 30003 minecraft:campfire[lit=true]
+> setblock 63723 64 30007 minecraft:stone
+> cdevtest use 63710 64 30010 held=cold_sweat:thermometer face=north stand=63710.5,63,30007.5
+> cdevtest use 63723 64 30007 held=cold_sweat:thermometer face=north stand=63723.5,63,30004.5
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done ticks=100 120
+> cdevtest state 63710 64 30009
+> cdevtest state 63723 64 30006
+expect verb=state pos=63710,64,30009 state="creativeatmosphere:thermometer\[.*be=creativeatmosphere:thermometer
+expect verb=state pos=63723,64,30006 state="creativeatmosphere:thermometer\[.*be=creativeatmosphere:thermometer
+> say VAL outside
+> data get block 63710 64 30009 Temp
+> say VAL hut
+> data get block 63723 64 30006 Temp
+> elementstemp room 63723 64 30006
+expect 63710, 64, 30009 has the following block data: \d+(\.\d+)?f
+expect 63723, 64, 30006 has the following block data: \d+(\.\d+)?f
+look hut Temp > outside Temp; hut Temp within about 2 of the room value; outside Temp at or below 25
+> fill 63704 63 30000 63767 75 30031 minecraft:air
+> forceload remove 63704 30000 63767 30031
+
+## SQ-ATM-69 | A fish bucket carries the spawn water: a dispensed tropical fish keeps its warm ocean water, a summoned one saves the plains water
+@group A
+@commands a 7 x 7 pool of water; a dispenser facing into it holding a tropical fish bucket with `creativeatmosphere:spawn_water` = minecraft:warm_ocean, powered; a tropical fish summoned in the pool without it; tickwarp 200; the ForgeData of both; ActiveEffects and Health
+@pass R18 (row temperature #110): the dispensed fish's ForgeData `creativeatmosphere:spawn_water` is "minecraft:warm_ocean" (FishBucketWaterMixin, loadFromBucketTag); the summoned one's is "minecraft:plains" after its first reading in water; neither is damaged (Health 3.0). LOOK: the dispensed fish's level effect, if any, is on the cold side (plains water against warm ocean water)
+@fails mixin FishBucketWaterMixin (m_142278_ on AbstractFish), MobTemperature.spawnWaterDelta (the key saved at the first reading in water)
+pace 0.5
+> forceload add 63768 30000 63831 30031
+> gamerule doMobSpawning false
+> fill 63768 58 30000 63831 62 30031 minecraft:stone
+> fill 63768 63 30000 63831 70 30031 minecraft:air
+> fill 63777 59 30007 63783 61 30013 minecraft:water
+> setblock 63776 61 30010 minecraft:dispenser[facing=east]
+> item replace block 63776 61 30010 container.0 with minecraft:tropical_fish_bucket{"creativeatmosphere:spawn_water":"minecraft:warm_ocean"}
+> setblock 63775 61 30010 minecraft:redstone_block
+> summon minecraft:tropical_fish 63781.5 60 30011.5 {Tags:["a69","a69s"],PersistenceRequired:1b}
+sleep 2
+> tag @e[type=minecraft:tropical_fish,x=63777,y=59,z=30009,dx=2,dy=3,dz=2,tag=!a69] add a69
+> tag @e[type=minecraft:tropical_fish,tag=a69,tag=!a69s] add a69d
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 120
+> say VAL dispensed
+> data get entity @e[tag=a69d,limit=1] ForgeData."creativeatmosphere:spawn_water"
+> data get entity @e[tag=a69d,limit=1] ActiveEffects
+> data get entity @e[tag=a69d,limit=1] Health
+> say VAL summoned
+> data get entity @e[tag=a69s,limit=1] ForgeData."creativeatmosphere:spawn_water"
+> data get entity @e[tag=a69s,limit=1] Health
+expect Tropical Fish has the following entity data: "minecraft:warm_ocean"
+expect Tropical Fish has the following entity data: "minecraft:plains"
+reject Tropical Fish has the following entity data: [0-2]\.\d+f$
+look the dispensed fish's ActiveEffects: none, or a creativeatmosphere: chilly or colder effect
+> kill @e[tag=a69]
+> fill 63768 58 30000 63831 70 30031 minecraft:air
+> fill 63768 58 30000 63831 62 30031 minecraft:stone
+> forceload remove 63768 30000 63831 30031
+
+## SQ-ATM-70 | Create: Gravity has no falling effect even in a biome it lists: no gravity modifier, a 14 block fall costs the vanilla damage
+@group A
+@commands Create: Gravity's server config gets "minecraft:plains;0;-0.5" in biome_configs (oxygen 0), restart; a zombie (movement 0) on the superflat floor and one dropped from 14 blocks; tickwarp 100; their Attributes and Health; the config put back, restart
+@pass CA-35 (owner, 2026-12-17, row misc-gameplay #18): Create: Gravity's handler gets no biome entry anywhere (mixin CreateGravityFallMixin), so no "Low Gravity Biome" modifier on forge:entity_gravity and no 7.5% a tick cut of the fall: the dropped zombie loses the vanilla 11 for a 14 block fall (Health 9, 8 to 10 with the landing tick); outside the End the pack's own gravity is vanilla
+@fails mixin CreateGravityFallMixin (ForgeEvents.handleGravity, gated on create_gravity in AtmosphereMixinPlugin); LowGravity.pullScale for non-living things
+pace 0.5
+edit L=$(sed -n "s/^level-name=//p" server.properties); T="$L/serverconfig/create_gravity-server.toml"; test -f "$T" && cp "$T" "$T.orig" && sed -i -E 's/^(\s*)biome_configs = .*/\1biome_configs = ["#minecraft:is_end;;", "minecraft:plains;0;-0.5"]/' "$T" && grep -n "biome_configs" "$T"
+restart 180
+> forceload add 63832 30000 63895 30031
+> gamerule doMobSpawning false
+> fill 63832 58 30000 63895 62 30031 minecraft:stone
+> fill 63832 63 30000 63895 90 30031 minecraft:air
+> summon minecraft:zombie 63840.5 63 30010.5 {Tags:["g70","g70f"],PersistenceRequired:1b,NoAI:1b}
+> summon minecraft:zombie 63850.5 77 30010.5 {Tags:["g70","g70d"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done ticks=100 120
+> data get entity @e[tag=g70f,limit=1] Attributes
+> data get entity @e[tag=g70d,limit=1] Health
+reject Zombie has the following entity data: .*Low Gravity Biome
+expect Zombie has the following entity data: ([89]|10)\.\d+f$
+> kill @e[tag=g70]
+> fill 63832 63 30000 63895 90 30031 minecraft:air
+> forceload remove 63832 30000 63895 30031
+edit L=$(sed -n "s/^level-name=//p" server.properties); T="$L/serverconfig/create_gravity-server.toml"; test -f "$T.orig" && mv "$T.orig" "$T" && grep -n "biome_configs" "$T"
+restart 180

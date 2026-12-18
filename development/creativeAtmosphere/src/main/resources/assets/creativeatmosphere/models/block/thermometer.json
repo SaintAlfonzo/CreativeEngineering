@@ -2,27 +2,39 @@
 	"ambientocclusion": false,
 	"render_type": "minecraft:cutout",
 	"textures": {
-		"particle": "creativeatmosphere:block/thermometer",
-		"outline": "creativeatmosphere:block/thermometer",
-		"level": "creativeatmosphere:block/thermometer_level_2"
+		"particle": "creativeatmosphere:block/gauge",
+		"gauge": "creativeatmosphere:block/gauge"
 	},
 	"elements": [
 		{
-			"from": [4, 0, 15.5],
-			"to": [12, 16, 15.5],
-			"shade": false,
+			"name": "Housing",
+			"from": [0, 1, 14.5],
+			"to": [16, 15, 16],
 			"faces": {
-				"north": { "uv": [4, 0, 12, 16], "rotation": 180, "texture": "#outline" },
-				"south": { "uv": [12, 0, 4, 16], "rotation": 180, "texture": "#outline" }
+				"north": { "uv": [0, 0, 8, 7], "texture": "#gauge" },
+				"south": { "uv": [0, 0, 8, 7], "texture": "#gauge", "cullface": "south" },
+				"east": { "uv": [0, 0, 0.75, 7], "texture": "#gauge" },
+				"west": { "uv": [0, 0, 0.75, 7], "texture": "#gauge" },
+				"up": { "uv": [0, 0, 8, 0.75], "texture": "#gauge" },
+				"down": { "uv": [0, 0, 8, 0.75], "texture": "#gauge" }
 			}
 		},
 		{
-			"from": [4, 0, 15.5],
-			"to": [12, 16, 15.5],
+			"name": "DialHot",
+			"from": [4, 8, 14.45],
+			"to": [12, 14.25, 14.45],
 			"shade": false,
 			"faces": {
-				"north": { "uv": [4, 0, 12, 16], "rotation": 180, "texture": "#level" },
-				"south": { "uv": [12, 0, 4, 16], "rotation": 180, "texture": "#level" }
+				"north": { "uv": [12, 0, 16, 3.125], "texture": "#gauge" }
+			}
+		},
+		{
+			"name": "DialCold",
+			"from": [4, 1.75, 14.45],
+			"to": [12, 8, 14.45],
+			"shade": false,
+			"faces": {
+				"north": { "uv": [8, 3.125, 12, 0], "texture": "#gauge" }
 			}
 		}
 	]

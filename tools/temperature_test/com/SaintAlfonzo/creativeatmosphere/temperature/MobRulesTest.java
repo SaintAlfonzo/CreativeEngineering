@@ -63,15 +63,17 @@ public final class MobRulesTest {
 		Profile spider = pr(Kind.BUG, Range.TEMPERATE, false);
 		Profile zombie = pr(Kind.ZOMBIE, Range.TEMPERATE, false);
 		eq("cow at chilly pulled to 0", 0, MobRules.outside(cow, Level.CHILLY, M));
-		eq("cow at freezing -> -2", -2, MobRules.outside(cow, Level.FREEZING, M));
+		eq("cow at freezing -> -3 (R11: the pull no longer caps the cold side)", -3, MobRules.outside(cow, Level.FREEZING, M));
+		eq("cow at cold -> -1", -1, MobRules.outside(cow, Level.COLD, M));
 		eq("cow at burning -> +2", 2, MobRules.outside(cow, Level.BURNING, M));
 		eq("polar bear (cold range) at cold -> 0", 0, MobRules.outside(bear, Level.COLD, M));
 		eq("polar bear at warm -> +1", 1, MobRules.outside(bear, Level.WARM, M));
 		eq("zombie at freezing -> -3 (no pull)", -3, MobRules.outside(zombie, Level.FREEZING, M));
-		near("animals drop time and height", 40, MobRules.reading(cow, 30, -15, 5, 50, false));
+		near("animals drop time, feel height (R8)", 45, MobRules.reading(cow, 30, -15, 5, 50, false));
 		near("zombies feel every factor", 30, MobRules.reading(zombie, 30, -15, 5, 50, false));
-		// CSW-54: frozen peaks at night clamps the world to 0 (raw -25.9); animals drop time and height from the raw sum
-		near("animals at the clamped end: raw less time and height", 4.1, MobRules.reading(cow, 0, -25.9, -15, -15, 4.1, false));
+		// CSW-54: frozen peaks at night clamps the world to 0 (raw -25.9); animals drop time from the raw sum, keep height (R8)
+		near("animals at the clamped end: raw less time", 0, MobRules.reading(cow, 0, -25.9, -15, -15, 4.1, false));
+		near("animals at the clamped end, no height share", 4.1, MobRules.reading(cow, 0, -10.9, -15, 0, 4.1, false));
 		eq("chicken there feels freezing", Level.FREEZING, TempScale.levelOf(MobRules.reading(cow, 0, -25.9, -15, -15, 4.1, false), P));
 		near("zombies keep the clamped total", 0, MobRules.reading(zombie, 0, -25.9, -15, -15, 4.1, false));
 		near("bugs ignore depth: surface base", 50, MobRules.reading(spider, 20, 0, 0, 50, true));
@@ -86,9 +88,13 @@ public final class MobRulesTest {
 		Outcome o = out(Kind.ANIMAL, Range.TEMPERATE, true, Level.COLD); // +1 after the pull
 		eq("small +1: no breeding", true, o.noBreed);
 		eq("small +1: chilly level effect", Level.CHILLY, o.effect);
-		o = out(Kind.ANIMAL, Range.TEMPERATE, true, Level.FREEZING); // +2
-		eq("small +2: cold level effect", Level.COLD, o.effect);
-		eq("small +2: no damage", 0, o.damageEvery);
+		o = out(Kind.ANIMAL, Range.TEMPERATE, true, Level.FREEZING); // 3 too cold: no pull (R11)
+		eq("small freezing: freezing level effect (R11)", Level.FREEZING, o.effect);
+		eq("small freezing: frost damage (the biome check is AnimalFrost's)", 200, o.damageEvery);
+		o = out(Kind.ANIMAL, Range.TEMPERATE, false, Level.FREEZING);
+		eq("large freezing: freezing level, no damage", true, o.effect == Level.FREEZING && o.damageEvery == 0);
+		o = out(Kind.ANIMAL, Range.TEMPERATE, true, Level.BURNING); // heat side unchanged: +2
+		eq("small burning: hot level, no damage (heat unchanged)", true, o.effect == Level.HOT && o.damageEvery == 0);
 		o = out(Kind.ANIMAL, Range.WARM, true, Level.FREEZING); // -4 -> +3
 		eq("small +3: 1 heart every 10 s", 200, o.damageEvery);
 		near("small +3: 2 damage", 2, o.damage);

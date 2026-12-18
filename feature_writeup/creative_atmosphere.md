@@ -36,9 +36,10 @@ through `LowGravity.pullScale`. Fall damage follows through the fall distance it
 `end` of a block, for mobs with their own fall rule such as horses, goats and foxes, for boats and for riders too): at 0.5 the
 height before damage and the height per point of damage are doubled. A standing jump reaches about 2.2 blocks, a crouching one
 1.2 as in the Overworld (`crouchJump = false` turns that rule off). Two exceptions keep Overworld gravity and falls: Create's
-diving boots (`#create_gravity:anti_low_gravity_boots`) and gliding on an elytra. Create: Gravity's own End value and its 7.5 %
-cut of the fall distance each tick are off there (`CreateGravityEndMixin`), so the two never stack; its oxygen rule stays
-([creative_engineering.md](creative_engineering.md) 7.4). Replaces the old "5 more safe blocks, half damage" rule (`endSafeBlocks`,
+diving boots (`#create_gravity:anti_low_gravity_boots`) and gliding on an elytra. Create: Gravity's own biome gravity and its 7.5 %
+cut of the fall distance each tick are off everywhere since 2026-12-18 (`CreateGravityFallMixin`, CA-35, `misc-gameplay #18`;
+in the End only before), whatever its `biome_configs` lists, and items, projectiles and boats follow vanilla gravity outside
+the End; this End rule is the only fall rule. Its oxygen rule stays ([creative_engineering.md](creative_engineering.md) 7.4). Replaces the old "5 more safe blocks, half damage" rule (`endSafeBlocks`,
 `endFactor`, CA-12; both config keys are gone from `[surface.falls]`). The who, falls and jumps readings are agent defaults
 (2026-12-17, [decisions](plan_bug_session_1216_decisions.md)). Run 2: SQ-ATM-28 (husks 5.5, 7.5 and 13.5 blocks: 0, 1 and 4
 damage; a horse 13.5 blocks: 1; a husk in copper diving boots 7.5: 4, as in the Overworld): PASS 2026-12-17.
@@ -80,12 +81,12 @@ and kegs.
   depth. The room pulls it 1.25 levels toward comfortable, adds its heaters and coolers, and lets 10% of the difference
   back in. A roof that is no room pulls 0.5 level (above the underground line only).
 - **Heaters and coolers.** Every source block or machine of `[temperature.sources]` in or around the room adds its distance
-  from comfortable (campfire 32.5, furnace 25), whole in up to 2000 blocks of air (`fullAir`), less in more; together never past the
+  from comfortable (campfire 32.5, furnace 25), whole in up to 1000 blocks of air (`fullAir`; CA-36, 2026-12-18), less in more; together never past the
   hottest one's own temperature. A Hearth, Boiler or Icebox adds its 2.5 levels, whole up to Cold Sweat's own volumes
   (12000, 2000, 2000; `hearthAir`, `boilerAir`, `iceboxAir`; CA-30), never past warm or chilly, and gives no Warmed or Chilled in that room.
 - **Reading it.** `/elementstemp room` (operators) prints size, sources and value and draws the walls in particles; the
   hover text of the temperature icons names "a roof overhead" or "a closed room".
-- **Sizes (CA-30, 2026-12-17).** `[temperature.rooms]` `maxAir` 12000 [2000] (up to 65536), `fullAir` 2000 [200],
+- **Sizes (CA-30, 2026-12-17; CA-36, 2026-12-18).** `[temperature.rooms]` `maxAir` 12000 [2000] (up to 65536), `fullAir` 1000 [2000],
   `hearthAir` 12000, `boilerAir` 2000, `iceboxAir` 2000; `strong` is gone. Over `maxAir` there is no room. Cold Sweat's own
   limits and the cost of a big fill: [design_temperature_rooms.md](design_temperature_rooms.md) D8.
 
@@ -95,9 +96,16 @@ and kegs.
   temperature (built-in pack `resourcepacks/thermometer`, model `cold_sweat:item/thermometer`). The number beside the hotbar
   gauge is the surroundings' temperature.
 - **Wall block.** `creativeatmosphere:thermometer` exists only with Cold Sweat: right-click the side of a block with the
-  Thermometer to hang it flat on the wall (top and bottom faces do nothing; waterloggable); the sprites are exact copies,
-  drawn upside down by the model. Breaking it, or the wall behind it, gives the Thermometer back. Looking at it shows the
-  level and number of the surroundings where you stand (WTHIT; nothing is drawn in the world).
+  Thermometer to hang it flat on the wall (top and bottom faces do nothing; waterloggable). Breaking it, or the wall
+  behind it, gives the Thermometer back.
+- **Gauge (`temperature #168`, CA-38, CA-42; built 2026-12-18).** The wall block is a gauge in Create's gauge art
+  (Create 0.5.1 `gauge.png`, MIT, copied unchanged): a needle on a half dial, Create's stressometer face above the hub
+  and its speedometer face mirrored below. It reads the temperature where it hangs every 2 s (the keg's reading: rooms
+  and heat sources count). The needle is horizontal at comfortable's middle, rises to straight up at the top of the
+  scale and drops to straight down at the bottom (90 degrees each way, as Create's gauges sweep), turning smoothly.
+  Looking at it shows "Temperature: level (number)" in WTHIT and, with Create, Create's hover box by the crosshair with
+  the temperature and the comfort level, goggles or not. Numbers follow the hotbar gauge's unit and mode. A wall
+  Thermometer hung before this build reads nothing until it is hung again.
 - **Both icons.** Client option `bothIcons` in `creativeatmosphere-client.toml` (off): the body icon sits under the
   surroundings icon at all times, also when they match or both are comfortable. The stack also shows while F3 is open.
 
@@ -157,6 +165,14 @@ slots will apply temperature effects like clothing; code to follow. Tests: CMP-7
 - [ ] **ATM-04 Wall Thermometer:** right-click the side of a stone block with a Thermometer -> it hangs flat, upside down
   like the item; top face -> nothing; look at it -> the surroundings' level and number; break it -> the Thermometer drops.
   SQ-ATM-64 PASS 2026-12-17; the look CQ-ATM-09 is the owner's (r1218a). (`temperature #150`)
+- [ ] **ATM-06 Gauge (`temperature #168`):** hang a Thermometer outside on a winter night and one in a heated hut -> the
+  outside needle points down, the hut one near horizontal or up; light a campfire by the outside one -> its needle
+  turns up within a few seconds; WTHIT reads "Temperature: level (number)"; with Create the hover box by the crosshair
+  shows the temperature and the comfort level without goggles. Server half: SQ-ATM-68 (batches r1218).
+- **SQ-ATM-67** heater volume 1000 (`temperature #166`); **SQ-ATM-68** the gauge's reading (`#168`); **SQ-ATM-69** a fish
+  bucket carries the spawn water (`#110`); **SQ-ATM-70** no Create: Gravity falling effect in a biome it lists
+  (`misc-gameplay #18`): batches/r1218/atmosphere_build.qb. CSW-54 (`#132`) and CSW-55 (`#110`) rewritten 2026-12-18 in
+  batches/r1206cs/csw.qb.
 - [ ] **ATM-05 Both icons:** `bothIcons = true` in `creativeatmosphere-client.toml`, comfortable weather -> two icons
   (body under the surroundings); off -> none; off with F3 open -> both. Owner look CQ-ATM-10 (r1218a: off, no icons; on, both icons, body below). (`temperature #160`)
 - The parts keep their own lists: `CAL-`, `CSW-`, `BR-`, `SRM-`, `MELT-`, `IPH-`.

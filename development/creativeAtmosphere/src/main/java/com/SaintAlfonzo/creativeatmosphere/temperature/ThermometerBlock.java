@@ -27,6 +27,11 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.fml.ModList;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -47,27 +52,34 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * The Thermometer on a wall, {@code creativeatmosphere:thermometer} (row temperature #150; CA-33, CA-34): a thin plate with
- * the picture of Cold Sweat's Thermometer, which places it on the side of a block ({@link #place}, called from
- * {@code mixin/ColdSweatThermometerMixin}) and is what it drops. No item of its own; registered only with Cold Sweat.
- * The look-at tooltip shows the surroundings' temperature ({@link WthitThermometer}).
+ * The Thermometer on a wall, {@code creativeatmosphere:thermometer} (rows temperature #150, #168; CA-33, CA-38, CA-42):
+ * a gauge in Create's gauge art, a needle on a half dial, flat on the side of a block. Cold Sweat's Thermometer places it
+ * ({@link #place}, called from {@code mixin/ColdSweatThermometerMixin}) and is what it drops. No item of its own;
+ * registered only with Cold Sweat. The needle, WTHIT ({@link WthitThermometer}) and, with Create, the hover label show the
+ * temperature where it hangs ({@link ThermometerBlockEntity}).
  */
-public class ThermometerBlock extends Block implements SimpleWaterloggedBlock {
+public class ThermometerBlock extends Block implements SimpleWaterloggedBlock, EntityBlock {
 
 	public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, CreativeAtmosphere.MOD_ID);
 	public static final RegistryObject<Block> BLOCK = BLOCKS.register("thermometer", () -> new ThermometerBlock(
 			BlockBehaviour.Properties.of(Material.DECORATION).strength(0.3F).sound(SoundType.METAL).noCollission().noOcclusion().noLootTable()));
 
+	public static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, CreativeAtmosphere.MOD_ID);
+	@SuppressWarnings("DataFlowIssue")
+	public static final RegistryObject<BlockEntityType<ThermometerBlockEntity>> ENTITY = ENTITIES.register("thermometer",
+			() -> BlockEntityType.Builder.of(ThermometerBlock::entity, BLOCK.get()).build(null));
+
 	/** Away from the wall. */
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-	private static final VoxelShape NORTH = Block.box(4, 0, 15, 12, 16, 16), SOUTH = Block.box(4, 0, 0, 12, 16, 1),
-			WEST = Block.box(15, 0, 4, 16, 16, 12), EAST = Block.box(0, 0, 4, 1, 16, 12);
+	private static final VoxelShape NORTH = Block.box(0, 1, 14.5, 16, 15, 16), SOUTH = Block.box(0, 1, 0, 16, 15, 1.5),
+			WEST = Block.box(14.5, 1, 0, 16, 15, 16), EAST = Block.box(0, 1, 0, 1.5, 15, 16);
 
 	/** Only with Cold Sweat: the block, and the item model drawn upside down without the temperature steps (row temperature #160). */
 	public static void register(IEventBus modBus) {
 		BLOCKS.register(modBus);
+		ENTITIES.register(modBus);
 		modBus.addListener((net.minecraftforge.event.AddPackFindersEvent event) ->
 				AtmosphereGlass.builtInPack(event, "thermometer", "Thermometer"));
 	}
@@ -75,6 +87,25 @@ public class ThermometerBlock extends Block implements SimpleWaterloggedBlock {
 	ThermometerBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
+	}
+
+	/** With Create, the block entity that also shows Create's hover label. */
+	private static ThermometerBlockEntity entity(BlockPos pos, BlockState state) {
+		return ModList.get().isLoaded("create") ? com.SaintAlfonzo.creativeatmosphere.compat.ThermometerHover.make(pos, state)
+				: new ThermometerBlockEntity(pos, state);
+	}
+
+	@Override
+	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+		return entity(pos, state);
+	}
+
+	@Override
+	@SuppressWarnings("unchecked")
+	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+		if (type != ENTITY.get()) return null;
+		BlockEntityTicker<ThermometerBlockEntity> ticker = level.isClientSide ? ThermometerBlockEntity::clientTick : ThermometerBlockEntity::serverTick;
+		return (BlockEntityTicker<T>) ticker;
 	}
 
 	private static Item item() {

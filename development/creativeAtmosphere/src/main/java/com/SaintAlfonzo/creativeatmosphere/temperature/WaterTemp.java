@@ -63,9 +63,16 @@ public final class WaterTemp {
 
 	/** The biome's water at {@code pos}: biome and season only (no weather, time, height or sources). */
 	public static double base(Level level, BlockPos pos) {
+		return base(level, pos, level.getBiome(pos));
+	}
+
+	/**
+	 * The water of {@code biome} as if it were at {@code pos} (this season, this height's season type): a water mob's
+	 * spawn water read against the water it swims in now (row temperature #110, R18).
+	 */
+	public static double base(Level level, BlockPos pos, Holder<Biome> biome) {
 		TempParams p = WorldTemperature.params();
 		HeatParams h = BlockHeat.heat();
-		Holder<Biome> biome = level.getBiome(pos);
 		boolean warmWater = biome.unwrapKey().map(ResourceKey::location).map(warm()::contains).orElse(false);
 		double seasonal;
 		if (level.dimension() == Level.NETHER) seasonal = p.nether;
