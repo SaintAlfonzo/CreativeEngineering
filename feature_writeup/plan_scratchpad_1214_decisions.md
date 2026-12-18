@@ -15,7 +15,7 @@ D61, D62, D71 and D87 and the approval of [design_mca_clothes.md](design_mca_clo
 decisions fields of `ports/featureporting #2`, `mod-integration #202`, `biomes #29` and `mod-integration #210`. D97 is
 ruled (R95): the climate-family direction (`sky-structures #3`) replaces it.
 
-Open since 2026-12-17: D100 to D149 (no D109; D142 to D149 found while building `mob-and-block-tweaks #11`), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
+Open since 2026-12-17: D100 to D154 (no D109; D142 to D149 found while building `mob-and-block-tweaks #11`, D150 to D154 while building `mod-integration #212`), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
 a default, marked "(agent default, 2026-12-17)", that a build follows until you answer. D117 to D121 belong to the review you
 asked for in R100: nothing is built from them before your answer.
 
@@ -76,6 +76,11 @@ asked for in R100: nothing is built from them before your answer.
 | D121 review, `mod-integration #230` | Drawing the roads on Xaero's World Map works, without changing Xaero's mod. Before or instead of the drawn terrain? | after the travel map; terrain stays | Xaero layer first, terrain dropped |
 | D123 `mod-integration #213` | What may a trail not touch? | claimed land of others, block entities and what carries them; at most 8 blocks change per tick | no limit in claims |
 | D124 `mod-integration #214` | Snow needs two places in Snow Real Magic, not one | both are hooked, first and further layers; blizzard snow and hand-placed snow are unchanged | first layer only |
+| D150 `mod-integration #212` | Via Romana 2's Charting Map opens a charting screen; without the travel map review there is none to copy | no screen: right click starts a walk, right click again finishes it, sneak and right click cancels; messages above the hotbar. A right click on a sign adds it to the nearest node within 8 blocks, or opens the sign editor when it is linked. Recipe as Via Romana 2: map, ink sac, feather, string (agent default, 2026-12-17) | a charting screen in the donor's art |
+| D151 `mod-integration #212` | D117 (when a sign counts as discovered) waits for your review, but travel needs discovery now | charted to, added, or clicked by the player; passing by does not count until D117 is answered (agent default, 2026-12-17) | also passing within 10 blocks, as D117's default |
+| D152 `mod-integration #212` | How is a linked sign broken, when a left click opens the destination list? | sneak and break it as any block; Via Romana 1.1.3's own left-click listener is off while the addon is on, so 1.1.3 no longer starts its two-sign linking. The node keeps the path and loses the sign (agent default, 2026-12-17) | unlink in the editor first |
+| D153 `mod-integration #212` | A sign read from an old 1.1.3 link has no recorded linker | only operators may edit it; the first operator who saves it becomes its linker (agent default, 2026-12-17) | any player may claim it |
+| D154 `mod-integration #212` | 1.1.3's dimension list in the pack's `via_romana_config.toml` says `minecraft:nether`, not `minecraft:the_nether`, so the Nether is not allowed, in 1.1.3 too | kept: charting and travel follow the list as it is (agent default, 2026-12-17) | correct the id so the Nether is allowed |
 
 ## New blocks
 

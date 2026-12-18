@@ -166,6 +166,9 @@ IN_TREE_MODS = [
 	# Create: Vibrant Vaults 0.2.0 port (briefs/misc_2026-12-17.md section 12, mod-integration #201): colored item vaults
 	# and shipping containers, mod id create_vibrant_vaults; the 101 blocks that need no Create 6 (D122).
 	('backportedVibrantVaults', 'backportedVibrantVaults', True),
+	# Creative Paths (design_via_romana_addon.md, briefs/misc_2026-12-17.md section 13, mod-integration #212): the Via Romana
+	# 1.1.3 addon, mod id creativepaths; reads the Via Romana 2.2.3 donor from upstream/ (never staged: players fetch it).
+	('creativePaths', 'creativePaths', True),
 	# Room For Two 0.2.0 fork (plan_performance.md, rows room-for-two-fork #1 to #5): replaces the third-party
 	# roomfortwo-forge jar (same mod id); the sleeping-villager hitbox without the every-entity hook.
 	('roomForTwo', 'roomForTwo', True),

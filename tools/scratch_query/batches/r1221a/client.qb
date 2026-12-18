@@ -466,7 +466,7 @@ look compare with renders/item_vault_containers/looks.png
 @@reviewed 2026-12-17
 @@jars creativepaths creativecommon creativedevtools
 @@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/design_via_romana_addon.md
-@@code development/build_jars.csv
+@@code development/creativePaths kubejs/data/creativepaths/kubejs tools/paths_test
 
 ## CQ-CPT-01 | The destination list at a sign, in the art of the player's Via Romana file
 @group client

@@ -106,3 +106,8 @@ project(':backportedPowerGrid').projectDir = file('development/backportedPowerGr
 // jar, mod id create_vibrant_vaults; the 101 vault and container blocks.
 include 'backportedVibrantVaults'
 project(':backportedVibrantVaults').projectDir = file('development/backportedVibrantVaults')
+
+// Creative Paths (feature_writeup/design_via_romana_addon.md, briefs/misc_2026-12-17.md section 13, mod-integration #212):
+// the Via Romana 1.1.3 addon, mod id creativepaths; its own jar.
+include 'creativePaths'
+project(':creativePaths').projectDir = file('development/creativePaths')

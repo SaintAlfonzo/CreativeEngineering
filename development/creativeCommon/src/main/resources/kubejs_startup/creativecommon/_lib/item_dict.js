@@ -10209,6 +10209,9 @@ i.green_vertical_basic_shipping_container = 'create_vibrant_vaults:green_vertica
 i.red_vertical_basic_shipping_container = 'create_vibrant_vaults:red_vertical_basic_shipping_container';
 i.black_vertical_basic_shipping_container = 'create_vibrant_vaults:black_vertical_basic_shipping_container';
 
+// ===== creativepaths  -  1 new (Creative Paths, the Via Romana addon; mod-integration #212) =====
+i.charting_map = 'creativepaths:charting_map';
+
 // ===== lightmanscurrency  -  381 new  (399 items, 18 already mapped) =====
 i.armor_display                         = 'lightmanscurrency:armor_display';
 i.atm                                   = 'lightmanscurrency:atm';

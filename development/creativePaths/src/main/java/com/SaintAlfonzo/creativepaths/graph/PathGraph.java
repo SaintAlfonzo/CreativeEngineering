@@ -25,8 +25,14 @@ public final class PathGraph {
 	/** Charted edges follow a walked path; old links come from 1.1.3 sign data and are drawn dashed. */
 	public enum EdgeKind { CHARTED, OLD_LINK }
 
-	/** A sign on a node; access is "public", "network" or "private". */
+	/**
+	 * A sign on a node. {@code access} is one of {@link SignRules#ACCESS}; {@code owner} is the linker's UUID as text,
+	 * empty for a sign read from a 1.1.3 link (operators only may edit it).
+	 */
 	public record Sign(String name, String icon, String access, String owner) {
+		public Sign withName(String n) {
+			return new Sign(n, icon, access, owner);
+		}
 	}
 
 	public static final class Node {
@@ -77,6 +83,31 @@ public final class PathGraph {
 		nodes.put(n.id, n);
 		byChunk.computeIfAbsent(chunkKey(n.x >> 4, n.z >> 4), k -> new ArrayList<>()).add(n.id);
 		return n;
+	}
+
+	/** The node standing exactly at this block, or null. */
+	public Node at(int x, int y, int z) {
+		for (Node n : inChunk(x >> 4, z >> 4)) {
+			if (n.x == x && n.y == y && n.z == z) return n;
+		}
+		return null;
+	}
+
+	/** A network's id: the smallest node id in it, so it stays the same however the network is reached. */
+	public long networkId(long start) {
+		long min = Long.MAX_VALUE;
+		for (long id : network(start)) min = Math.min(min, id);
+		return min == Long.MAX_VALUE ? -1 : min;
+	}
+
+	/** The nodes of {@code start}'s network that carry a sign. */
+	public List<Node> signs(long start) {
+		List<Node> out = new ArrayList<>();
+		for (long id : network(start)) {
+			Node n = nodes.get(id);
+			if (n.sign != null) out.add(n);
+		}
+		return out;
 	}
 
 	public Node get(long id) {

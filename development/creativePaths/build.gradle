@@ -1,15 +1,27 @@
 // creativePaths: Creative Paths (mod id creativepaths), the Via Romana addon (mod-integration #212, design
 // feature_writeup/design_via_romana_addon.md, brief feature_writeup/briefs/misc_2026-12-17.md section 13).
 // Shared Forge setup comes from build-logic/src/main/groovy/ce.forge-mod.gradle.
-// Skeleton: not in settings.gradle yet, so nothing builds it; session 1 adds it there.
+//   - shared sources: upstream (DonorJars, the Via Romana 2.2.3 art donor) and packs (the in-memory resource pack of
+//     that art), compiled in under com.SaintAlfonzo.creativepaths.shared
+//   - the server script tree, authored in the pack folder so /reload picks it up without a rebuild, copied into the
+//     jar at the same resource path: kubejs/data/creativepaths/kubejs/ -> data/creativepaths/kubejs/
+// Build: ./gradlew :creativePaths:build --offline   Install: ./gradlew :creativePaths:installToMods
 plugins {
-	id 'ce.forge-mod-refmap'
-}
-
-repositories {
-	mavenCentral()
+	id 'ce.forge-mod'
 }
 
 dependencies {
-	// Via Romana 1.1.3 is referred to by event, block entity data and resource location only: no compile dependency.
+	// Via Romana 1.1.3 is reached by event, block entity data, resource location and reflection only (its config
+	// lists, its player capability for the fade, its left-click listener): no compile dependency.
+}
+
+def scriptTrees = ['data/creativepaths/kubejs']
+
+tasks.named('processResources', ProcessResources).configure {
+	scriptTrees.each { tree ->
+		from(rootProject.file("kubejs/${tree}")) {
+			into tree
+			exclude '**/*.md'
+		}
+	}
 }
