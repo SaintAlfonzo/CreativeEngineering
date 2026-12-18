@@ -351,7 +351,7 @@ Plan 5 (2026-12-17, [run doc](testing/scratch_run_2026-12-17.md) 13 to 18; rows 
 - [x] **CMP-71 Villager armor and drops:** a villager with an iron chestplate in storage and leather boots as clothes, armor on, killed -> chestplate in the armor slot (marked as armor), boots in the feet clothing slot (data version 3), exactly one chestplate and one pair of boots on the ground. *PASSED by reading (r1221h, SQ-CMP-71).*
 - [ ] **CMP-72 Villager screen:** open a villager's inventory with MCA's button as a creative player -> 27 storage, 4 armor and 4 clothes slots, the villager, its temperature, the armor setting; hover the empty helmet slot and the Clothes plaque for tooltips; the chestplate is drawn on the villager outside. Owner look CQ-CMP-70 (third round r1221oc; [design_mca_villager_inventory.md](design_mca_villager_inventory.md) 7).
 - [ ] **CMP-73 Weather clothing:** a cold villager with a warm piece in storage, and one with it only in a home chest -> it changes within 10 s, one piece at a time, the old piece to storage. Not run.
-- [ ] **CMP-74 Temperature from clothes:** rerun SQ-CSW-247 and CQ-ATM-03 with the clothes-slot rule (D156). Not judged yet; R109 changes the rule again.
+- [ ] **CMP-74 Temperature from clothes:** rerun SQ-CSW-247 and CQ-ATM-03 with the clothes-slot rule (D156). Not judged yet; R109 (owner ruling, confirmed 2026-12-17) changes the rule: armor counts when its clothes slot is empty and shows dimmed there (row `mob-and-block-tweaks #20`, not built).
 
 Frozen corpses (2026-12-06, `biomes #21`): **CMP-53** look: summon or find frozen corpses of each look (CWG-16) ->
 a stray without clothes, frost on the legs only while boots are in it and on the upper arms only while a chestplate is

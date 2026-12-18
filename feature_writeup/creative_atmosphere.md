@@ -123,7 +123,7 @@ tools/test_world/build_temperature_world.sh WORKDIR` saves them as a superflat w
 `tools/test_world/temperature_test_world.zip` (unpack into `saves/`). The plots are written by
 [gen_temperature_plots.py](../tools/test_world/gen_temperature_plots.py).
 
-### 3.3 Villager temperature from the clothes slots (`mob-and-block-tweaks #11`, D156, D159; built 2026-12-17)
+### 3.3 Villager temperature from the clothes slots (`mob-and-block-tweaks #11`, D156, D159; built 2026-12-17; R109 not built, row `mob-and-block-tweaks #20`)
 
 An MCA villager has four clothes slots next to its armor slots ([design_mca_villager_inventory.md](design_mca_villager_inventory.md) 7).
 `temperature/VillagerOutfit` reads the clothes slots when MCA and Creative Compat are loaded, else the armor slots: temperature comes only

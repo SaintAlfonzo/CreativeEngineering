@@ -19,7 +19,7 @@ Code: Creative Compat `villagers/`, `compat/VillagerAccess`, `compat/VillagerClo
 - Clothing lives in four slots saved under `creativecompat:clothes` (data version 3), synced to nearby players; old clothing in the armor slots
   is converted once, before the first equipment task. Zombie villagers take the inventory over on infection (`setInventory`): copy the clothes
   with `Mob.convertTo` both ways.
-- The pack's temperature reads the clothes slots only (D156); armor stats come from the armor slots. R109 will let armor count too.
+- The pack's temperature reads the clothes slots only (D156); armor stats come from the armor slots. R109 (owner ruling, confirmed 2026-12-17) is not built yet: armor counts for a slot whose clothes slot is empty and is drawn dimmed there; row `mob-and-block-tweaks #20`.
 - Drawing: clothes are swapped into the client armor list around `LivingEntityRenderer.render` and `HumanoidArmorLayer` sees armor first, so
   armor wins where both exist; aprons and vests are drawn by their own layer (`WardrobeArmorLayer` reads `getItemBySlot`) and stay.
 
