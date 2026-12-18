@@ -164,10 +164,10 @@
 - **New:** Pet news shows above the hotbar, and hovering a pet's name in chat shows its stats. Tamed cats nap half the time, bring gifts by biome and shed Cat Whiskers, which brew Cat's Grace.
 - **Changed:** Cat care reworked:
   - An empty-hand click on your cat cycles Sit, Follow, Wander and Guard [Sit and Follow only] with a line above the hotbar; a cat without a Pet Bed switches between Sit and Follow.
-  - Cats have genders again [none], any two tame cats breed, and the totem re-roll works only while sneaking.
+  - Any two tame cats breed, and the totem re-roll works only while sneaking.
   - Cats refuse raw pufferfish, lionfish, fugu and flesh, and accept every other raw meat and fish.
   - Fixed Yarn Balls ignored by hungry or napping cats, and favorite foods of Ancient Fish that no longer exist.
-  - Cats carry loose items around and knock them about, never onto lava or the void; the Cat Care Guide has 16 pages of this pack's own text.
+  - Cats carry loose wool, string, glass bottles, dirt, stone, gravel, sand, pebbles, sticks, twigs, saplings and flowers around and knock them about, never onto lava or the void; the Cat Care Guide has 16 pages of this pack's own text.
 - **New:** Shift + T on a hovered item or in view of a mob shares it in chat, with its picture and tooltip on hover [Quark shared items only, trusting the client]; a pet shows its stats card and a wild mob its name, type and health.
 
 ## Copper Tools <!-- icon: minecraft:copper_ingot -->
@@ -273,7 +273,7 @@
 - **Changed:** Armor moves from storage to the armor slots and back [it was copied and stayed in storage]; turning armor off with no room leaves it on. A guard's free armor cannot be taken.
 - **Fixed:** Worn clothes, armor and storage drop once at death [worn clothes were lost]; zombie villagers keep the clothing.
 - **New:** Villagers change into weather-fit clothing from their storage, then from chests and barrels in the building of their bed: any level but comfortable, one piece every 10 seconds.
-- **Changed:** A villager's temperature protection comes from its clothes slots; armor slots give armor only. Leather boots in either row still let it walk on powder snow.
+- **Changed:** A villager's temperature protection comes from its clothes slots, and worn armor counts where a clothes slot is empty, shown faded in that slot [armor only]. Leather boots in either row still let it walk on powder snow.
 
 ## Paths <!-- icon: minecraft:dirt_path -->
 

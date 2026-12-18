@@ -314,14 +314,17 @@ pickup item: in Carry Cats 2.5 pickup is the `B` key while looking at the cat an
 use, so they share no input (note: `B` is also Portable Wardrobe "quick swap 5" in the owner's `options.txt`, and
 Carry Cats refuses a sitting cat).
 
-### 10.1 Gender (off 2026-11-01, on again 2026-12-17)
+### 10.1 Gender (off 2026-11-01, on 2026-12-17, off again 2026-12-18)
 
 Built off on 2026-11-01 (`[toggles] genderSystemEnabled = false`: breeding without an opposite pair, gold names, the
 neutral class table, the "Gender: Unknown" line dropped by `mixin/CozyMessageGenderMixin` and `cats/CozyCats.onTooltip`).
-The owner's later ruling (2026-11-22, [plan_pet_overhaul.md](plan_pet_overhaul.md) PET-58, default D11) wins: the switch is
-on, stats and tooltips show the gender, class odds come from the male and female tables, and any two tame cats breed
+The owner's later ruling (2026-11-22, [plan_pet_overhaul.md](plan_pet_overhaul.md) PET-58, default D11) turned it on for a
+while: the switch was on, stats and tooltips show the gender, class odds come from the male and female tables, and any two tame cats breed
 whatever their genders (`canMate` mixin, D12). The two hiding mixins act only while the switch is off. Genders were rolled
-and saved all along, so cats show mixed ones at once; only cats migrated from old saves are all female. Cozy reads its
+and saved all along, so cats show mixed ones at once; only cats migrated from old saves are all female.
+The owner then ruled gender off for good (PET-60, row `mod-integration #242`): the switch is `false` again in the pack
+config, the hiding mixins drop the "Gender: Unknown" lines, the Cat Care Guide names no gender (stats, kittens and
+re-roll pages), and the `canMate` mixin stays so any two tame cats breed should a world turn gender on. Cozy reads its
 config on both sides without syncing it, so the keys also sit in the client pack's copy.
 
 **Unloaded cats:** an unloaded cat neither gets hungry nor eats: `CatHunger.tick` runs only in the entity's tick, and
@@ -389,7 +392,7 @@ every tick in Stay, Wander and Guard) stopped it or walked it back to the bed. N
 Scratch server: SQ-CAT-01 to -05; client: CQ-CAT-01 to -10 (`scratch_queue.md` (removed 2026-12-01)).
 
 - [ ] **CIC-25:** Raw Cod / Salmon on a wild cat -> tames (about 1 in 2), no ancient fish hint
-- [ ] **CIC-26:** Stats chat (Training String) and Cat Collar tooltip -> a Gender line (gender is on again, 10.1)
+- [ ] **CIC-26:** Stats chat (Training String) and the cat's stats card -> no Gender line (gender is off again, 10.1; PETS-17)
 - [ ] **CIC-27:** Breed two tamed cats -> any pair breeds
 - [ ] **CIC-28:** `/give` Ancient Cod; JEI search "ancient" -> turns into Cod; nothing in JEI
 - [ ] **CIC-29:** Fisherman level 3 -> no ancient fish trades
@@ -399,7 +402,7 @@ Scratch server: SQ-CAT-01 to -05; client: CQ-CAT-01 to -10 (`scratch_queue.md` (
 - [ ] **CIC-33:** Feather cast at a zombie -> sticks; cats attack; buffs after the first hit
 - [ ] **CIC-34:** Reel in while hooked -> no pull; cats stop
 - [ ] **CIC-35:** Feather at cow, wolf, villager, player, own pet -> passes through by default; sticks with the two settings on; never own pets
-- [ ] **CIC-36:** Cat Care Guide pages -> 16 pages, no ancient fish (the guide mentions genders again)
+- [ ] **CIC-36:** Cat Care Guide pages -> 16 pages, no ancient fish, no gender
 
 CIC-05, CIC-14 to CIC-18 and CIC-24 (ancient fish taming, fishing, drops, trades, cooked effects) are superseded by
 CIC-25, CIC-28 and CIC-29. CIC-10 is CIC-30.

@@ -309,8 +309,10 @@ public final class CompatConfig {
 
 			itemPlaySeconds = b.comment(
 					"Seconds between two plays of a tamed cat with an item on the ground, on average (0: never). It knocks the",
-					"item about or carries it 5 to 10 blocks. Never food, a thrown Yarn Ball, an item younger than 10 seconds",
-					"or one of the tag creativecompat:cat_ignored, and only while the gamerule mobGriefing is on."
+					"item about or carries it 5 to 10 blocks. Only items of the tag creativecompat:cat_toys (wool, string, glass",
+					"bottles, earth, sticks and twigs, saplings, flowers; add more there), never food, a thrown Yarn Ball, an item",
+					"younger than 10 seconds or one of the tag creativecompat:cat_ignored, and only while the gamerule",
+					"mobGriefing is on."
 			).defineInRange("itemPlaySeconds", 180, 0, 86400);
 
 			whiskerWanderDays = b.comment(

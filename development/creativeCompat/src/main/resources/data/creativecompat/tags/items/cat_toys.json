@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:wool",
+    {"id": "#forge:string", "required": false},
+    "minecraft:string",
+    "minecraft:glass_bottle",
+    "#minecraft:dirt",
+    {"id": "#forge:stone", "required": false},
+    {"id": "#forge:cobblestone", "required": false},
+    {"id": "#forge:gravel", "required": false},
+    "#minecraft:sand",
+    "minecraft:clay_ball",
+    "minecraft:stick",
+    {"id": "#forge:rods/wooden", "required": false},
+    "#minecraft:saplings",
+    "#minecraft:small_flowers",
+    "#minecraft:tall_flowers"
+  ]
+}

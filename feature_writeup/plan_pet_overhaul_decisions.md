@@ -36,4 +36,18 @@ answer comes first, and all are (agent default, 2026-12-17). None is hard to und
 | D24 | `mob-and-block-tweaks #9`, `#10` | May cats take items a player dropped with Q? Every such item has a thrower, so "no thrower" would leave only mob and block drops | Yes, after 10 s on the ground; items reserved for one player stay theirs. A cat plays near its owner or inside its home, and one in Stay not at all (agent default, 2026-12-17) |
 | D25 | `mod-integration #6` | What does a click do to a cat in Cozy's Stay, which is not in the click cycle? | It follows, as a sitting cat does; Guard goes on to Sit (agent default, 2026-12-17) |
 
+## Agent defaults of the unattended run r1218 (agent default, 2026-12-18)
+
+Taken to build PET-61 (row `mob-and-block-tweaks #17`) without the owner; each stands unless the owner says otherwise.
+
+- **D26** (agent default, 2026-12-18): "bottles" is the empty Glass Bottle only. Potions, drinks, wines, honey and milk
+  bottles are left out (most are food or drink). Alternative: every bottle item.
+- **D27** (agent default, 2026-12-18): "earth items" are the dirt tag (dirt, coarse and rooted dirt, grass block, podzol,
+  mycelium, mud, moss block), the Forge stone, cobblestone and gravel tags, sand, clay balls and the Twigs and Botania
+  pebbles. Flowers are the small and tall flower tags (not flowering azalea or mangrove propagules); sticks and twigs are
+  the stick, the wooden rod tag (Immersive Engineering's treated stick), the Twigs twig and Botania's livingwood and
+  dreamwood twigs.
+- **D28** (agent default, 2026-12-18): the "config tag" is the item tag `creativecompat:cat_toys` itself (datapacks and
+  KubeJS add to it), no new config key; `creativecompat:cat_ignored` still takes items out of it.
+
 Answer:

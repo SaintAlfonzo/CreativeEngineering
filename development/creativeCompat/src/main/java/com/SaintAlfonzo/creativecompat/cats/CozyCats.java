@@ -24,9 +24,10 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  * Cozy's Improved Cats in the pack (feature_writeup/cozy_cats.md section 10). Only loaded when Cozy is.
  *
  * <ul>
- *   <li>Cats have a gender, and any two tame cats breed whatever theirs is ({@code mixin/CozyCatEntityMixin}, D12). With
- *       Cozy's {@code genderSystemEnabled} off, the "Gender: Unknown" line it leaves in the collar tooltip and the
- *       stats chat is dropped ({@link #hidesGender}, {@code mixin/CozyMessageGenderMixin}, {@link #onTooltip}).</li>
+ *   <li>Cat gender is off (Cozy's {@code genderSystemEnabled = false} in the pack config, PET-60, row mod-integration
+ *       #242): the "Gender: Unknown" line Cozy leaves in the collar tooltip and the stats chat is dropped
+ *       ({@link #hidesGender}, {@code mixin/CozyMessageGenderMixin}, {@link #onTooltip}). Any two tame cats breed, also
+ *       when a world turns gender on again ({@code mixin/CozyCatEntityMixin}, D12).</li>
  *   <li>Cozy owns cat modes (decision D2): Domestication Innovation's follow / wander / stay right-click is skipped on
  *       Cozy cats ({@code mixin/CatCozyCommandMixin}), and an owner's click goes through Sit and Cozy's Follow,
  *       Wander and Guard ({@link CatModes}; Stay is in the pet bed's menu). A DI command saved on a cat before that is cleared on

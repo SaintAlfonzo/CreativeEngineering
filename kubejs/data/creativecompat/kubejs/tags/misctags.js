@@ -39,8 +39,12 @@ ServerEvents.tags('item', e => {
 	t.add(e, 'create_gravity:backtanks', '#create:pressurized_air_sources')
 	t.add(e, 'create_gravity:diving_helmets', [i.goggle_diving_helmet, i.goggle_netherite_diving_helmet])
 
-	// What calms a cat a player hit by accident (cats/CatCare; cozy_cats.md 10). Items that cats never play with go in
-	// creativecompat:cat_ignored, which is empty here.
+	// What calms a cat a player hit by accident (cats/CatCare; cozy_cats.md 10).
+	// Cats play only with creativecompat:cat_toys (cats/CatItemPlayGoal, PET-61, row mob-and-block-tweaks #17): the jar
+	// holds wool, string, the glass bottle, earth, sticks, saplings and flowers; more items go in here. The pack's pebbles
+	// and twigs join. creativecompat:cat_ignored (empty here) takes items out again.
+	if (global.has('twigs')) t.add(e, 'creativecompat:cat_toys', [i.twigs_pebble, i.twig])
+	if (global.has('botania')) t.add(e, 'creativecompat:cat_toys', [i.pebble, i.livingwood_twig, i.dreamwood_twig])
 	if (global.has('cozys_improved_cats')) {
 		t.add(e, 'creativecompat:cat_peace', [i.wheat, i.feather, i.feather_on_a_stick, '#cozys-improved-cats:cat_food'])
 	}

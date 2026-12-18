@@ -99,7 +99,7 @@ configVersion = 5
 
 [toggles]
 	teleportSoundEnabled = true
-	genderSystemEnabled = true
+	genderSystemEnabled = false
 	reviveEnabled = true
 	bedRevivalEnabled = false
 	fetchingEnabled = true

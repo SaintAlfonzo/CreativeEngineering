@@ -92,18 +92,21 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
 - **Click modes** (`CatCozyCommandMixin`): an empty hand on your own cat goes Sit, Follow, Wander, Guard, Sit; a cat
   without a usable Pet Bed goes Sit and Follow only, with a hint to link a bed. A hotbar line names the mode. Cozy's Stay
   stays in the bed menu.
-- **Genders and breeding:** gender is on again (stats and tooltips show it) and any two tame cats breed whatever their
-  genders. The totem re-roll (class, health, gender; costs the totem and 50 to 100 % of affinity and bond) is on, only
-  while sneaking.
+- **Genders and breeding:** cat gender is off (PET-60, row `mod-integration #242`; Cozy's `genderSystemEnabled = false`):
+  stats, tooltips and the Cat Care Guide name no gender, and any two tame cats breed. The totem re-roll (class and
+  health; costs the totem and 50 to 100 % of affinity and bond) is on, only while sneaking.
 - **Food:** the cat food tag holds the vanilla foods plus every raw meat and raw fish of the pack, minus fugu slice,
   lionfish, pufferfish, Flesh That Hates flesh and mint chops. A favorite food can no longer be an Ancient Fish. Wheat,
   feathers, Feather on a Stick and cat food (tag `creativecompat:cat_peace`) clear a grudge; with none, the click feeds.
 - **Yarn Ball:** a thrown ball is fetched also by a hungry cat and wakes a napping one within 16 blocks. Animals do not
   eat or get hungry while unloaded.
-- **Items** (`CatItemPlayGoal`, rows `mob-and-block-tweaks #9`, `#10`): a tame, awake, standing cat picks up an inedible loose
-  item about every 3 minutes, carries it 5 to 10 blocks and drops it, or bats it around. Never food, items younger than
-  10 s, items meant for one player, display items or thrown Yarn Balls; never an edge above lava or the void. Off with
-  `mobGriefing` off.
+- **Items** (`CatItemPlayGoal`, rows `mob-and-block-tweaks #9`, `#10`, `#17`): a tame, awake, standing cat picks up a loose
+  toy about every 3 minutes, carries it 5 to 10 blocks and drops it, or bats it around. Toys are only the items of the
+  tag `creativecompat:cat_toys` (PET-61): wool, string, the glass bottle, earth (dirt, stone, cobblestone, gravel, sand,
+  clay balls, the Twigs and Botania pebbles), sticks and twigs, saplings, small and tall flowers; the jar holds the
+  vanilla and Forge tags, the pack's `misctags.js` the pebbles and twigs, and more items go in the same tag. Never food,
+  items of `creativecompat:cat_ignored`, items younger than 10 s, items meant for one player, display items or thrown
+  Yarn Balls; never an edge above lava or the void. Off with `mobGriefing` off.
 - **Cat Care Guide:** 16 pages of the pack's own text; tooltips on the Cat Treat, Yarn Ball and Cat Food Bowl.
 - **Cat's Grace** (Creative Common `effect/CatsGrace`, [effects.md](effects.md) 2.7): Potion of Swiftness II + Cat Whisker,
   90 s; redstone makes it 4 min; no level II.
@@ -136,3 +139,5 @@ owners). In game:
 - [ ] **PETS-14:** Shift + T over a sword in the inventory, then in the world facing a pet and a cow -> one chat line each; hover shows the item tooltip, the pet's card, the cow's name, type and health
 - [ ] **PETS-15:** Click an own cat with an empty hand five times, with and without a linked Pet Bed -> Sit, Follow, Wander, Guard, Sit with a hotbar line each; without a bed Sit and Follow only
 - [ ] **PETS-16:** Drop sticks near a tame cat for a few minutes -> it carries or bats them, none ends on an edge above lava
+- [ ] **PETS-17:** Sneak-use a Training String on your cat, hover the cat's name in a pet news line (its stats card), read the Cat Care Guide, then feed two of your cats a Cat Treat each -> no gender anywhere; a kitten is born (server half SQ-PET-79 in `r1218/compat_build.qb`; look CQ-PET-17)
+- [ ] **PETS-18:** Drop a diamond, an iron ingot, a book and a poppy near a tame cat for a few minutes -> only the poppy is carried or batted (server rows SQ-PET-80, SQ-PET-81 in `r1218/compat_build.qb`)

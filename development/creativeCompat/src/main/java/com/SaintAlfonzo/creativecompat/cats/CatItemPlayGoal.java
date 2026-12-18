@@ -32,7 +32,7 @@ import net.minecraftforge.fml.ModList;
 
 /**
  * A tamed, standing cat plays with an item on the ground now and then ({@code [cats] itemPlaySeconds}; rows
- * mob-and-block-tweaks #9 and #10): it knocks it about, off a ledge when it lies on one, or carries it to another place
+ * mob-and-block-tweaks #9, #10 and #17), only one of the tag {@code creativecompat:cat_toys}: it knocks it about, off a ledge when it lies on one, or carries it to another place
  * 5 to 10 blocks away. The item stays an item entity all the time, held at the cat's mouth, so it can be picked up as
  * ever, is saved as ever, and its time to despawn runs on. {@link ItemSpots} keeps it out of harm.
  *
@@ -41,7 +41,13 @@ import net.minecraftforge.fml.ModList;
  */
 public final class CatItemPlayGoal extends Goal {
 
-	/** Items cats leave alone, for packs and worlds to fill. */
+	/**
+	 * The only items cats play with (PET-61, row mob-and-block-tweaks #17): wool, string, bottles, earth (dirt, stone,
+	 * cobblestone, gravel, sand, clay, pebbles), sticks and twigs, saplings and flowers; packs and worlds add more.
+	 */
+	private static final TagKey<Item> TOYS = TagKey.create(Registry.ITEM_REGISTRY,
+			new ResourceLocation(CreativeCompat.MOD_ID, "cat_toys"));
+	/** Items cats leave alone even when they are in {@link #TOYS}, for packs and worlds to fill. */
 	private static final TagKey<Item> IGNORED = TagKey.create(Registry.ITEM_REGISTRY,
 			new ResourceLocation(CreativeCompat.MOD_ID, "cat_ignored"));
 	private static final TagKey<Item> PROTECTED = TagKey.create(Registry.ITEM_REGISTRY,
@@ -129,7 +135,7 @@ public final class CatItemPlayGoal extends Goal {
 		if (!found.isAlive() || stack.isEmpty() || !found.isOnGround() || found.isInWater() || found.isNoGravity()
 				|| found.hasPickUpDelay() || found.getAge() == -32768 || Math.max(found.getAge(), found.tickCount) < LAIN
 				|| found.getOwner() != null) return false;
-		if (stack.isEdible() || cat.isFood(stack) || stack.is(IGNORED) || stack.is(PROTECTED)) return false;
+		if (!stack.is(TOYS) || stack.isEdible() || cat.isFood(stack) || stack.is(IGNORED) || stack.is(PROTECTED)) return false;
 		if (ModList.get().isLoaded("cozys_improved_cats") && CozyCats.thrownBall(stack)) return false;
 		Claim claim = CLAIMS.get(found);
 		return claim == null || claim.cat == cat.getId() || claim.until < cat.level.getGameTime();

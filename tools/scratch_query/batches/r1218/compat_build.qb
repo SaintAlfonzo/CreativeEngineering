@@ -1,0 +1,170 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1218 (2026-12-18, feature_writeup/testing/scratch_run_2026-12-18.md section 2): server rows of the Creative
+# Compat build rows of that run: cat gender off (mod-integration #242, PET-60; PETS-17), cats play only with their toys
+# (mob-and-block-tweaks #17, PET-61; PETS-18) and a villager's armor standing in for an empty clothes slot
+# (mob-and-block-tweaks #20, R109; CMP-74). Group A superflat (floor top y -61), own area x 153000 to 153600, z 36000.
+# Needs the jars of that build: creativecompat, creativeatmosphere, the pack config (Cozy's genderSystemEnabled false) and
+# the pack scripts (misctags.js adds the pebbles and twigs). /zmisc is misc_probe.js (verbs worn and standin are new).
+# Client looks: CQ-PET-17 and CQ-CMP-71 (feature_writeup/testing/user_checks.md).
+
+@@section 1
+@@title r1218 compat build: cat gender off, cats play only with their toys
+@@family server/entities/mobs
+@@feature pets cozy_cats
+@@phase server
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/pets.md feature_writeup/cozy_cats.md feature_writeup/plan_pet_overhaul.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats development/creativeCompat/src/main/resources/data/creativecompat/tags/items/cat_toys.json kubejs/data/creativecompat/kubejs/tags/misctags.js config/cozys_improved_cats-common.toml
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## SQ-PET-79 | Cat gender is off: the config says so, the Cat Care Guide names no gender, two tame cats of one gender still breed
+@group A
+@commands config and jar lang read by shell; two cats both set FEMALE in a small glass pen, a Cat Treat to each from their owner bot
+@pass genderSystemEnabled = false in the server config; no guide.creativecompat.cats line of the jar's en_us.json says gender; a third cat appears within 60 s
+@fails config/cozys_improved_cats-common.toml (and configs_edited copy) not switched; lang guide.creativecompat.cats.stats / kittens / reroll; breeding: Cozy canMate with gender off, else mixin/CozyCatEntityMixin
+pace 1
+shell grep -n "genderSystemEnabled = false" $INST/config/cozys_improved_cats-common.toml
+shell n=$(unzip -p mods/creativecompat-*.jar assets/creativecompat/lang/en_us.json | grep '"guide.creativecompat.cats' | grep -ci gender); echo "guide lines with gender: $n"; test "$n" = 0
+> forceload add 153000 36000 153047 36047
+sleep 3
+> kill @e[type=!player,x=153000,y=-64,z=36000,dx=48,dy=40,dz=48]
+> pbot spawn ipg79 153020 -60 36020 minecraft:overworld survival
+> pbot pickup ipg79 off
+> data get entity ipg79 UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 153018 -60 36018 153024 -58 36024 minecraft:glass hollow
+> tp ipg79 153021 -59 36021
+> summon minecraft:cat 153020.5 -59 36022.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipga"}',PersistenceRequired:1b}
+> summon minecraft:cat 153022.5 -59 36022.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipgb"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=ipga,limit=1] {Sitting:0b,Gender:"FEMALE"}
+> data merge entity @e[name=ipgb,limit=1] {Sitting:0b,Gender:"FEMALE"}
+> pbot hold ipg79 cozys-improved-cats:cat_treat
+> pbot interact ipg79 @e[name=ipga,limit=1]
+> pbot hold ipg79 cozys-improved-cats:cat_treat
+> pbot interact ipg79 @e[name=ipgb,limit=1]
+> cdevtest waitcount @e[type=cozys-improved-cats:improved_cat,x=153020,y=-59,z=36020,distance=..12] 3 3 1200
+waitlog verb=waitcount .*end=(ok|timeout) 90
+> kill @e[type=cozys-improved-cats:improved_cat,x=153020,y=-59,z=36020,distance=..12]
+> fill 153018 -60 36018 153024 -58 36024 minecraft:air
+> pbot remove ipg79
+> forceload remove 153000 36000 153047 36047
+expect verb=waitcount .*end=ok
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-80 | The cat toy tag holds wool, string, the glass bottle, earth, sticks and twigs, saplings and flowers, and nothing else asked
+@group A
+@commands tagsof for eleven toys (white wool, string, glass bottle, dirt, cobblestone, gravel, the Twigs pebble, stick, the Twigs twig, oak sapling, poppy) and five other items (diamond, iron ingot, bread, feather, book)
+@pass the eleven toys carry creativecompat:cat_toys; diamond, iron ingot, bread, feather and book do not
+@fails the jar tag data/creativecompat/tags/items/cat_toys.json (vanilla and Forge tags), the pebbles and twigs in kubejs/data/creativecompat/kubejs/tags/misctags.js
+> cdevtest tagsof minecraft:white_wool
+> cdevtest tagsof minecraft:string
+> cdevtest tagsof minecraft:glass_bottle
+> cdevtest tagsof minecraft:dirt
+> cdevtest tagsof minecraft:cobblestone
+> cdevtest tagsof minecraft:gravel
+> cdevtest tagsof twigs:pebble
+> cdevtest tagsof minecraft:stick
+> cdevtest tagsof twigs:twig
+> cdevtest tagsof minecraft:oak_sapling
+> cdevtest tagsof minecraft:poppy
+> cdevtest tagsof minecraft:diamond
+> cdevtest tagsof minecraft:iron_ingot
+> cdevtest tagsof minecraft:bread
+> cdevtest tagsof minecraft:feather
+> cdevtest tagsof minecraft:book
+sleep 2
+count verb=tagsof .*creativecompat:cat_toys\b == 11
+reject verb=tagsof id=minecraft:(diamond|iron_ingot|bread|feather|book) .*creativecompat:cat_toys\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PET-81 | A cat leaves a diamond, an iron ingot and a book alone and plays with a poppy
+@group A
+@commands itemPlaySeconds 5; a tame cat beside its owner bot among a diamond, an iron ingot and a book (no toys) and a poppy as the control
+@pass the poppy leaves its place within 200 s; afterwards the diamond, the iron ingot and the book are each within one block of where they were put
+@fails cats/CatItemPlayGoal.toy (the creativecompat:cat_toys check), the tag; poppy never moved: the cat was not free (sitting, Cozy Stay, owner too far) or the tag lacks the small flowers
+pace 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 5
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> forceload add 153200 36000 153247 36047
+sleep 3
+> kill @e[type=!player,x=153200,y=-64,z=36000,dx=48,dy=40,dz=48]
+> pbot spawn ipt81 153220 -60 36020 minecraft:overworld survival
+> pbot pickup ipt81 off
+> data get entity ipt81 UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 153221.5 -60 36021.5 {Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"ipt8"}',PersistenceRequired:1b}
+sleep 5
+> data merge entity @e[name=ipt8,limit=1] {Sitting:0b}
+> summon minecraft:item 153224.5 -60 36020.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:diamond",Count:1b}}
+> summon minecraft:item 153216.5 -60 36020.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:iron_ingot",Count:1b}}
+> summon minecraft:item 153220.5 -60 36024.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:book",Count:1b}}
+> summon minecraft:item 153220.5 -60 36016.5 {PickupDelay:0s,Age:0s,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:poppy",Count:1b}}
+sleep 5
+> cdevtest waitcount @e[type=minecraft:item,x=153220.5,y=-60,z=36016.5,distance=0..2] 0 0 4000
+waitlog verb=waitcount .*end=(ok|timeout) 240
+sleep 40
+> cdevtest items 153224 -60 36020 1 keep
+> cdevtest items 153216 -60 36020 1 keep
+> cdevtest items 153220 -60 36024 1 keep
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats itemPlaySeconds 180
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> kill @e[name=ipt8]
+> kill @e[type=minecraft:item,x=153220,y=-60,z=36020,distance=..30]
+> pbot remove ipt81
+> forceload remove 153200 36000 153247 36047
+expect verb=waitcount .*end=ok
+expect verb=items items=minecraft:diamond:1
+expect verb=items items=minecraft:iron_ingot:1
+expect verb=items items=minecraft:book:1
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 2
+@@title r1218 compat build: a villager's armor stands in for an empty clothes slot
+@@family server/entities/mobs
+@@feature creative_compat
+@@phase server
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/design_mca_villager_inventory.md feature_writeup/creative_compat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/villagers/VillagerInventoryMenu.java
+@@prep difficulty=easy spawn-animals=false spawn-npcs=true spawn-monsters=false
+
+## SQ-CMP-72 | An armor piece counts for temperature where the clothes slot is empty, clothing wins where both are worn; the menu offers it dimmed only there
+@group A
+@commands mild spring noon (no dressing for the weather); a villager (base movement speed 0) with an iron chestplate and iron boots in storage and leather boots in its feet armor slot (moved to the feet clothes slot on conversion) turns armor on; /zmisc worn reads the family each slot counts; a creative bot opens its inventory and /zmisc standin reads the stand-ins
+@pass worn: head NONE, chest METAL (the chestplate stands in), legs NONE, feet WARM_CHILLY (the leather boots win over the iron boots); standin: chest minecraft:iron_chestplate, every other slot '-'
+@fails temperature/Clothing.counted and ClothingRules.counted (R109), villagers/VillagerInventoryMenu.standIn; chest NONE: the clothes-only rule (D156) is still in the jar; feet METAL: armor counted over clothing; missing menu: the access guard or the inventory command
+pace 1
+> forceload add 153400 36000 153447 36047
+> gamerule doMobSpawning false
+> season set MID_SPRING
+> time set 6000
+> weather clear
+sleep 2
+> summon mca:male_villager 153420 -60 36020 {PersistenceRequired:1b,Tags:["mcvr"],Inventory:[{Slot:0b,id:"minecraft:iron_chestplate",Count:1b},{Slot:1b,id:"minecraft:iron_boots",Count:1b}],ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{}],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> pbot spawn mcvrb 153422 -60 36020 minecraft:overworld creative
+sleep 6
+> zmisc mca mcvrb mcvr armor
+sleep 8
+> cdevtest entities 153420 -60 36020 5 type=mca:male_villager nbt
+> zmisc worn mcvr
+> zmisc mca mcvrb mcvr inventory
+sleep 2
+> zmisc standin mcvrb
+> zmisc close mcvrb
+expect verb=entities type=mca:male_villager .*ArmorItems:\[\{Count:1b,.{0,200}?minecraft:iron_boots.{0,40}?\},\{\},\{Count:1b,.{0,200}?minecraft:iron_chestplate.{0,40}?\},\{\}\]
+expect \[zmisc\] worn mcvr head=NONE chest=METAL legs=NONE feet=WARM_CHILLY
+expect \[zmisc\] mca mcvrb mcvr inventory menu=open
+expect \[zmisc\] standin mcvrb head=- chest=minecraft:iron_chestplate legs=- feet=-
+> pbot remove mcvrb
+> kill @e[tag=mcvr]
+> kill @e[type=minecraft:item,x=153420,y=-60,z=36020,distance=..12]
+> forceload remove 153400 36000 153447 36047
+look when the armor never went on (ArmorItems without the chestplate), read the villager's NBT line: MCA's armor task may need longer, or the Inventory key has another form (SQ-CMP-71)
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
