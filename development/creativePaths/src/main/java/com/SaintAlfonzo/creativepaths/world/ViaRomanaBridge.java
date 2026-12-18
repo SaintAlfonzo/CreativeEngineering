@@ -9,6 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
@@ -72,9 +73,12 @@ public final class ViaRomanaBridge {
 		return v instanceof Number n ? Math.max(0, n.intValue()) : 60;
 	}
 
+	/** Via Romana is a mandatory dependency in mods.toml; the check keeps a lookup off the registry should it be absent. */
 	@Nullable
 	public static MobEffect fatigueEffect() {
-		return ForgeRegistries.MOB_EFFECTS.getValue(FATIGUE);
+		if (!ModList.get().isLoaded("via_romana")) return null;
+		MobEffect e = ForgeRegistries.MOB_EFFECTS.getValue(FATIGUE);
+		return e != null && FATIGUE.equals(ForgeRegistries.MOB_EFFECTS.getKey(e)) ? e : null;
 	}
 
 	public static boolean fatigued(Player player) {
