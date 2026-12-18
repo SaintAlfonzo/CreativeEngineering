@@ -187,6 +187,8 @@
   "creativecompat.villager_inventory.armor_always": "Armor: always",
   "creativecompat.villager_inventory.armor_attacked": "Armor: when attacked",
   "creativecompat.villager_inventory.armor_tip": "When this villager wears its armor. Click to switch",
+  "creativecompat.villager_inventory.armor_row_tip": "Armor slots. They give armor points, knockback resistance, toughness, resistances, set bonuses and other armor effects. Leather boots here also let it walk on powder snow.",
+  "creativecompat.villager_inventory.clothes_row_tip": "Clothes slots. They give protection from heat and cold. Other clothing bonuses, such as walking on powder snow in leather boots, work here too.",
   "creativecompat.villager_inventory.busy": "Someone else is looking through this villager's things",
   "creativecompat.villager_inventory.temperature.1": "Freezing",
   "creativecompat.villager_inventory.temperature.2": "Cold",

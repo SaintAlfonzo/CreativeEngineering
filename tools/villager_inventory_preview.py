@@ -30,6 +30,8 @@ OUT = ROOT / 'feature_writeup/renders/villager_inventory'
 MENU = ROOT / 'development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/villagers/VillagerInventoryMenu.java'
 ENGINEERS = ROOT / 'resourcepacks/Engineers_GUIs_1.18.2_v.01.0.zip'
 GENERIC_54 = 'assets/minecraft/textures/gui/container/generic_54.png'
+INVENTORY = 'assets/minecraft/textures/gui/container/inventory.png'
+EMPTY_ICONS = ['assets/minecraft/textures/item/empty_armor_slot_%s.png' % n for n in ('helmet', 'chestplate', 'leggings', 'boots')]
 WIDGETS = 'assets/minecraft/textures/gui/widgets.png'
 
 
@@ -53,8 +55,10 @@ FILL_U, FILL_V, FILL_W, FILL_H, EDGE_V, LEFT_W, RIGHT_X = 78, 5, 91, 12, 21, 7, 
 LABEL_X = 8
 LABEL_MAX = WORN_X - 2 - LABEL_X - 5
 ARMOR_LABEL_Y, CLOTHES_LABEL_Y = ARMOR_Y + 4, CLOTHES_Y + 4
-BUTTON_Y, BUTTON_W, BUTTON_H = CLOTHES_Y + 19, 110, 16
-LEVEL_Y = BUTTON_Y + BUTTON_H + 4
+LEVEL_Y = CLOTHES_Y + 21
+BUTTON_Y, BUTTON_W, BUTTON_H = LEVEL_Y + 12, 110, 16
+BUTTON_TEXT_SCALE = 0.75
+INV_SLOT_U = INV_SLOT_V = 7
 BOX_LEFT, BOX_RIGHT = WORN_X - 1 + 4 * 18 + 2, RIGHT_X
 BOX_TOP, BOX_BOTTOM = PANEL_TOP, PANEL_BOTTOM - 1
 INVENTORY_LABEL_Y = PLAYER_Y - 11
@@ -142,7 +146,7 @@ def text_width(s):
 	return sum(R.glyph(c)[1] for c in s)
 
 
-def compose(tex, widgets, title, level_name, level_color):
+def compose(tex, inv, icons, widgets, title, level_name, level_color):
 	img = Image.new('RGBA', (IMAGE_W, IMAGE_H), (0, 0, 0, 0))
 	parts = []  # (name, x0, y0, x1, y1) exclusive, for the overlap check
 
@@ -159,10 +163,17 @@ def compose(tex, widgets, title, level_name, level_color):
 	worn_only = img.copy()  # the fill before anything is drawn on it, for the plaque check
 	blit(0, PANEL_BOTTOM, 0, 17, IMAGE_W, 54)
 	blit(0, PANEL_BOTTOM + 54, 0, 126, IMAGE_W, 96)
+	# worn slots: the inventory's armor slot (18 px at (7, 7) of inventory.png), the pixel column and row left of and above
+	# the first slot closing the frame, the empty-slot icons over them (what Slot#getNoItemIcon draws)
 	for i in range(4):
 		for row_y, name in ((ARMOR_Y, 'armor'), (CLOTHES_Y, 'clothes')):
-			blit(WORN_X + i * 18 - 1, row_y - 1, 7, 17, 18, 18)
+			blit(WORN_X + i * 18 - 1, row_y - 1, INV_SLOT_U, INV_SLOT_V, 18, 18, inv)
+			img.alpha_composite(icons[i], (WORN_X + i * 18, row_y))
 			parts.append((f'{name} slot {i}', WORN_X + i * 18 - 1, row_y - 1, WORN_X + i * 18 + 17, row_y + 17))
+		blit(WORN_X + i * 18 - 1, ARMOR_Y - 2, INV_SLOT_U, INV_SLOT_V - 1, 18, 1, inv)
+	for row_y in (ARMOR_Y, CLOTHES_Y):
+		blit(WORN_X - 2, row_y - 1, INV_SLOT_U - 1, INV_SLOT_V, 1, 18, inv)
+	blit(WORN_X - 2, ARMOR_Y - 2, INV_SLOT_U - 1, INV_SLOT_V - 1, 1, 1, inv)
 	# villager box: slot frame edges tiled, corners copied, black inside
 	bx, by, bw, bh = BOX_LEFT, BOX_TOP, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - BOX_TOP
 	for dx in range(1, bw - 1, 16):
@@ -209,8 +220,7 @@ def compose(tex, widgets, title, level_name, level_color):
 	img.alpha_composite(widgets.crop((0, 66, half, 66 + BUTTON_H)), (LABEL_X, BUTTON_Y))
 	img.alpha_composite(widgets.crop((200 - half, 66, 200, 66 + BUTTON_H)), (LABEL_X + half, BUTTON_Y))
 	parts.append(('armor button', LABEL_X, BUTTON_Y, LABEL_X + BUTTON_W, BUTTON_Y + BUTTON_H))
-	msg = 'Armor: when attacked'
-	R.draw_text(img, msg, LABEL_X + half - text_width(msg) // 2, BUTTON_Y + (BUTTON_H - 8) // 2, (255, 255, 255), shadow=True)
+	msg = 'Armor: when attacked'  # its label is drawn after the scale-up, see overlay_button_text
 
 	texts = []
 
@@ -229,7 +239,23 @@ def compose(tex, widgets, title, level_name, level_color):
 	text('Armor', LABEL_X, ARMOR_LABEL_Y, gray)
 	text('Clothes', LABEL_X, CLOTHES_LABEL_Y, gray)
 	text(level_name, LABEL_X, LEVEL_Y, level_color)
-	return img, worn_only, parts, plaque_rects, texts, plaque
+	return img, worn_only, parts, plaque_rects, texts, plaque, msg
+
+
+def overlay_button_text(big, msg, scale):
+	"""The button label at BUTTON_TEXT_SCALE (smaller when wider than the button), centered, with the font shadow, onto
+	the already enlarged image; returns the label's pixel box in gui units (x0, y0, x1, y1)."""
+	w = text_width(msg)
+	s = min(BUTTON_TEXT_SCALE, (BUTTON_W - 6) / max(1, w))
+	layer = Image.new('RGBA', (w + 2, 10), (0, 0, 0, 0))
+	R.draw_text(layer, msg, 0, 0, (255, 255, 255), shadow=True)
+	size = (max(1, round((w + 2) * s * scale)), max(1, round(10 * s * scale)))
+	layer = layer.resize(size, Image.NEAREST)
+	cx = LABEL_X + BUTTON_W / 2
+	x0 = cx - w * s / 2
+	y0 = BUTTON_Y + (BUTTON_H - 8 * s) / 2
+	big.alpha_composite(layer, (round(x0 * scale), round(y0 * scale)))
+	return x0, y0, x0 + w * s, y0 + 8 * s
 
 
 def overlaps(a, b):
@@ -263,20 +289,28 @@ def main():
 	args = ap.parse_args()
 	with zipfile.ZipFile(P.vanilla_jar()) as z:
 		van = Image.open(io.BytesIO(z.read(GENERIC_54))).convert('RGBA')
+		van_inv = Image.open(io.BytesIO(z.read(INVENTORY))).convert('RGBA')
+		icons = [Image.open(io.BytesIO(z.read(n))).convert('RGBA') for n in EMPTY_ICONS]
 		van_w = Image.open(io.BytesIO(z.read(WIDGETS))).convert('RGBA')
 	with zipfile.ZipFile(ENGINEERS) as z:
 		eng = Image.open(io.BytesIO(z.read(GENERIC_54))).convert('RGBA')
+		eng_inv = Image.open(io.BytesIO(z.read(INVENTORY))).convert('RGBA')
 		eng_w = Image.open(io.BytesIO(z.read(WIDGETS))).convert('RGBA')
 	OUT.mkdir(parents=True, exist_ok=True)
 	ok = True
 	comfortable = ('Comfortable', (0x40, 0x40, 0x40))
-	for out, tex, widgets, title, level in (
-			('vanilla.png', van, van_w, 'Farmer', comfortable),
-			('engineers.png', eng, eng_w, 'Farmer', comfortable),
-			('engineers_long_name.png', eng, eng_w, 'Bartholomew the Cartographer', ('Burning', (0xC0, 0x20, 0x10)))):
-		img, worn_only, parts, _, texts, plaque = compose(tex, widgets, title, *level)
+	for out, tex, inv, widgets, title, level in (
+			('vanilla.png', van, van_inv, van_w, 'Farmer', comfortable),
+			('engineers.png', eng, eng_inv, eng_w, 'Farmer', comfortable),
+			('engineers_long_name.png', eng, eng_inv, eng_w, 'Bartholomew the Cartographer', ('Burning', (0xC0, 0x20, 0x10)))):
+		img, worn_only, parts, _, texts, plaque, msg = compose(tex, inv, icons, widgets, title, *level)
+		big = img.resize((IMAGE_W * args.scale, IMAGE_H * args.scale), Image.NEAREST)
+		box = overlay_button_text(big, msg, args.scale)
 		ok &= check(out, worn_only, parts, texts, plaque)
-		img.resize((IMAGE_W * args.scale, IMAGE_H * args.scale), Image.NEAREST).save(OUT / out)
+		if not (LABEL_X + 2 <= box[0] and box[2] <= LABEL_X + BUTTON_W - 2 and BUTTON_Y + 2 <= box[1] and box[3] <= BUTTON_Y + BUTTON_H - 2):
+			print(f'  button label outside the button: {box}')
+			ok = False
+		big.save(OUT / out)
 	print('wrote', OUT.relative_to(ROOT))
 	return 0 if ok else 1
 

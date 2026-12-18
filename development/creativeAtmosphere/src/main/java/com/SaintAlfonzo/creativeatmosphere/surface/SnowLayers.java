@@ -144,9 +144,16 @@ public final class SnowLayers {
 		return light(le) || com.SaintAlfonzo.creativeatmosphere.temperature.FrozenMobs.immune(le); // row temperature #140
 	}
 
-	/** Warm footwear in the feet slot (SN-16): freeze immune, or vanilla's powder snow boots. */
+	/**
+	 * Warm footwear in the feet slot (SN-16): freeze immune, or vanilla's powder snow boots. An MCA villager's clothing
+	 * feet slot counts as well as its armor feet slot (mob-and-block-tweaks #11, D156).
+	 */
 	public static boolean warmFeet(LivingEntity le) {
-		net.minecraft.world.item.ItemStack feet = le.getItemBySlot(EquipmentSlot.FEET);
+		return warmBoots(le.getItemBySlot(EquipmentSlot.FEET), le)
+				|| warmBoots(com.SaintAlfonzo.creativeatmosphere.temperature.VillagerOutfit.over(le, EquipmentSlot.FEET), le);
+	}
+
+	private static boolean warmBoots(net.minecraft.world.item.ItemStack feet, LivingEntity le) {
 		if (feet.isEmpty()) return false;
 		return feet.is(ItemTags.FREEZE_IMMUNE_WEARABLES) || feet.canWalkOnPowderedSnow(le);
 	}

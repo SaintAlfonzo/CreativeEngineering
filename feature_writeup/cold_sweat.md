@@ -465,9 +465,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   more than at comfortable; burning sprinting costs the comfortable sprint hunger (jumping still 50% more, CS-217).
 - [ ] **CSW-28 Peaceful and easy:** freezing on peaceful -> no damage; on easy -> damage stops at half a heart; hard ->
   can die.
-- [ ] **CSW-29 Grace:** a new player in a fresh world -> one chat message about the grace hour; freezing does no damage
-  but the effects show; leave and rejoin -> no new message, the inventory hover shows the minutes left; an existing
-  player gets no message and no grace.
+- [ ] **CSW-29 Grace:** a new player in a fresh world -> no chat message (removed, owner, 2026-12-17); freezing does no
+  damage for the grace hour but the effects show; leave and rejoin -> the inventory hover shows the minutes left; an
+  existing player gets no grace.
 - [ ] **CSW-30 Cold Sweat visuals:** cold -> shivering; freezing -> ice overlay at the screen edge; hot -> view sway;
   burning -> heat blur; comfortable -> none; Cold Sweat's body icon, readout and world gauge never show; the hotbar
   layout is vanilla.

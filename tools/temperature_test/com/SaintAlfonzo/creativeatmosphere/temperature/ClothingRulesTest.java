@@ -33,6 +33,7 @@ public final class ClothingRulesTest {
 		sticky();
 		soulSprout();
 		villagerFit();
+		clothesOnly();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
 	}
@@ -48,6 +49,14 @@ public final class ClothingRulesTest {
 		eq("heat: comfortable fits", 2, ClothingRules.villagerFit(Family.COMFORTABLE, false));
 		eq("heat: warm clothing is wrong", 0, ClothingRules.villagerFit(Family.WARM_COLD, false));
 		eq("heat: plain is neither", 1, ClothingRules.villagerFit(Family.PLAIN, false));
+	}
+
+	// CSW-H64b: a villager with clothing slots takes its temperature from them only (D156, replaces D142)
+	static void clothesOnly() {
+		eq("player or plain mob, clothing filled: clothing counts", true, ClothingRules.counted(false, true));
+		eq("player or plain mob, clothing empty: the armor counts", false, ClothingRules.counted(false, false));
+		eq("villager, clothing filled: clothing counts", true, ClothingRules.counted(true, true));
+		eq("villager, clothing empty: the armor does not count", true, ClothingRules.counted(true, false));
 	}
 
 	// CSW-H32: sticky gives the slime effect (CS-71; since CS-164 full sticky = 2 pieces, half = 1, none in the fluid)

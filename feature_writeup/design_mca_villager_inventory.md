@@ -26,7 +26,7 @@ like players. They dress for the weather from what they own, and armor is worn o
 
 ## 3. Constraints
 
-- The pack's mob temperature reads the armor slots. It must read clothing slots too, and count each item once.
+- The pack's mob temperature reads the clothing slots only (owner, 2026-12-17, D156 replaces D142): the armor slots give armor stats and no temperature; other clothing bonuses (powder snow walking in leather boots, freeze immune wearables) count in both slots.
 - Two armor pieces in one slot would be drawn inside each other. Where both exist only the armor is drawn. Aprons, vests
   and the chiton have their own shape and stay visible.
 - Cosmetic Armor works for players only, so villagers need their own four slots.

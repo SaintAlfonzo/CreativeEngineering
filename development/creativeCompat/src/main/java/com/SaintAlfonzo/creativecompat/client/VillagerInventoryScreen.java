@@ -13,6 +13,7 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -41,8 +42,14 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 	/** Widest label (Font.width) that keeps its plaque (pad plus a 4px end-cap) clear of the worn slots. */
 	private static final int LABEL_MAX = VillagerInventoryMenu.WORN_X - 2 - LABEL_X - 5;
 	private static final int ARMOR_LABEL_Y = VillagerInventoryMenu.ARMOR_Y + 4, CLOTHES_LABEL_Y = VillagerInventoryMenu.CLOTHES_Y + 4;
-	private static final int BUTTON_Y = VillagerInventoryMenu.CLOTHES_Y + 19, BUTTON_W = 110, BUTTON_H = 16;
-	private static final int LEVEL_Y = BUTTON_Y + BUTTON_H + 4;
+	/** The level label sits right under the clothes row (its plaque starts 3 px above the text), the armor button under it. */
+	private static final int LEVEL_Y = VillagerInventoryMenu.CLOTHES_Y + 21;
+	private static final int BUTTON_Y = LEVEL_Y + 12, BUTTON_W = 110, BUTTON_H = 16;
+	/** The armor button's label is drawn at this scale, centered. */
+	private static final float BUTTON_TEXT_SCALE = 0.75f;
+	/** Where the slots of the inventory's armor column sit in inventory.png (18 px square, as in InventoryMenu). */
+	private static final ResourceLocation INVENTORY = new ResourceLocation("textures/gui/container/inventory.png");
+	private static final int INV_SLOT_U = 7, INV_SLOT_V = 7;
 	/** The villager's box, right of the worn slots, framed like a slot. */
 	private static final int BOX_LEFT = VillagerInventoryMenu.WORN_X - 1 + 4 * 18 + 2, BOX_RIGHT = RIGHT_X;
 	private static final int BOX_TOP = PANEL_TOP, BOX_BOTTOM = PANEL_BOTTOM - 1;
@@ -60,7 +67,7 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 	@Override
 	protected void init() {
 		super.init();
-		armorButton = addRenderableWidget(new Button(leftPos + LABEL_X, topPos + BUTTON_Y, BUTTON_W, BUTTON_H, armorText(),
+		armorButton = addRenderableWidget(new SmallTextButton(leftPos + LABEL_X, topPos + BUTTON_Y, BUTTON_W, BUTTON_H, armorText(),
 				b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, VillagerInventoryMenu.SWITCH_ARMOR),
 				(b, pose, x, y) -> renderTooltip(pose, Component.translatable("creativecompat.villager_inventory.armor_tip"), x, y)));
 	}
@@ -81,6 +88,33 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 		renderBackground(pose);
 		super.render(pose, mouseX, mouseY, partialTick);
 		renderTooltip(pose, mouseX, mouseY);
+	}
+
+	/** The item's tooltip as usual; on an empty worn slot or on a row's label, what that row does. */
+	@Override
+	protected void renderTooltip(PoseStack pose, int mouseX, int mouseY) {
+		super.renderTooltip(pose, mouseX, mouseY);
+		if (menu.getCarried().isEmpty() && hoveredSlot != null && !hoveredSlot.hasItem()) {
+			int i = hoveredSlot.index;
+			if (i >= VillagerInventoryMenu.ARMOR && i < VillagerInventoryMenu.CLOTHES) rowTooltip(pose, true, mouseX, mouseY);
+			else if (i >= VillagerInventoryMenu.CLOTHES && i < VillagerInventoryMenu.PLAYER) rowTooltip(pose, false, mouseX, mouseY);
+		} else if (hoveredSlot == null && menu.getCarried().isEmpty()) {
+			if (onLabel(mouseX, mouseY, ARMOR_LABEL_Y)) rowTooltip(pose, true, mouseX, mouseY);
+			else if (onLabel(mouseX, mouseY, CLOTHES_LABEL_Y)) rowTooltip(pose, false, mouseX, mouseY);
+		}
+	}
+
+	private void rowTooltip(PoseStack pose, boolean armor, int mouseX, int mouseY) {
+		Component text = Component.translatable(armor ? "creativecompat.villager_inventory.armor_row_tip"
+				: "creativecompat.villager_inventory.clothes_row_tip");
+		renderTooltip(pose, font.split(text, 190), mouseX, mouseY);
+	}
+
+	/** The pointer is on a row's label (the plaque's area: the text with 2 px left, 1 px right and 3 px above and below). */
+	private boolean onLabel(int mouseX, int mouseY, int labelY) {
+		int w = Math.min(LABEL_MAX, Math.max(font.width(armorLabel()), font.width(clothesLabel())));
+		int lx = mouseX - leftPos, ly = mouseY - topPos;
+		return lx >= LABEL_X - 2 && lx < LABEL_X + w + 1 && ly >= labelY - 3 && ly < labelY + 11;
 	}
 
 	private Component levelText() {
@@ -108,10 +142,7 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 		}
 		blit(pose, x, y + PANEL_BOTTOM, 0, 17, imageWidth, 54);
 		blit(pose, x, y + PANEL_BOTTOM + 54, 0, 126, imageWidth, 96);
-		for (int i = 0; i < 4; i++) {
-			blit(pose, x + VillagerInventoryMenu.WORN_X + i * 18 - 1, y + VillagerInventoryMenu.ARMOR_Y - 1, 7, 17, 18, 18);
-			blit(pose, x + VillagerInventoryMenu.WORN_X + i * 18 - 1, y + VillagerInventoryMenu.CLOTHES_Y - 1, 7, 17, 18, 18);
-		}
+		wornSlots(pose, x, y);
 		slotFrame(pose, x + BOX_LEFT, y + BOX_TOP, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - BOX_TOP);
 		fill(pose, x + BOX_LEFT + 1, y + BOX_TOP + 1, x + BOX_RIGHT - 1, y + BOX_BOTTOM - 1, 0xFF000000);
 
@@ -131,6 +162,29 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 			int scale = 26, cx = x + (BOX_LEFT + BOX_RIGHT) / 2, feet = y + BOX_BOTTOM - 4;
 			InventoryScreen.renderEntityInInventory(cx, feet, scale, cx - mouseX, feet - scale * 3 / 2 - mouseY, villager);
 		}
+	}
+
+	/**
+	 * The worn slots look like the armor slots of the player inventory (InventoryMenu draws no frame of its own: they are
+	 * part of inventory.png): each slot is the 18 px square at (7, 7) of that texture, so a GUI pack's own armor slot
+	 * (the Engineers GUIs' gray tile with its gold frame) is used as it is. The texture's pixel column and row just left
+	 * of and above the first slot close the frame on those two sides; the other two sides stay out because vanilla's
+	 * next slot and player box start right there. The empty-slot icons come from the slots ({@code Slot#getNoItemIcon},
+	 * as in the inventory).
+	 */
+	private void wornSlots(PoseStack pose, int x, int y) {
+		RenderSystem.setShaderTexture(0, INVENTORY);
+		int left = x + VillagerInventoryMenu.WORN_X - 1, top = y + VillagerInventoryMenu.ARMOR_Y - 1;
+		int clothes = y + VillagerInventoryMenu.CLOTHES_Y - 1;
+		for (int i = 0; i < 4; i++) {
+			blit(pose, left + i * 18, top, INV_SLOT_U, INV_SLOT_V, 18, 18);
+			blit(pose, left + i * 18, clothes, INV_SLOT_U, INV_SLOT_V, 18, 18);
+			blit(pose, left + i * 18, top - 1, INV_SLOT_U, INV_SLOT_V - 1, 18, 1);
+		}
+		blit(pose, left - 1, top, INV_SLOT_U - 1, INV_SLOT_V, 1, 18);
+		blit(pose, left - 1, clothes, INV_SLOT_U - 1, INV_SLOT_V, 1, 18);
+		blit(pose, left - 1, top - 1, INV_SLOT_U - 1, INV_SLOT_V - 1, 1, 1);
+		RenderSystem.setShaderTexture(0, CHEST);
 	}
 
 	private void plaqueFor(PoseStack pose, Plaque plaque, int textX, int textY, int textW) {
@@ -189,5 +243,34 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 		pose.scale(s, s, 1);
 		font.draw(pose, text, 0, 0, color);
 		pose.popPose();
+	}
+
+	/**
+	 * The armor setting button: the vanilla button, with its label drawn at {@link #BUTTON_TEXT_SCALE} (smaller still
+	 * when a translation is wider than the button), centered.
+	 */
+	private final class SmallTextButton extends Button {
+
+		SmallTextButton(int x, int y, int width, int height, Component message, OnPress onPress, OnTooltip onTooltip) {
+			super(x, y, width, height, message, onPress, onTooltip);
+		}
+
+		@Override
+		public void renderButton(PoseStack pose, int mouseX, int mouseY, float partialTick) {
+			Component text = getMessage();
+			setMessage(Component.empty());
+			try {
+				super.renderButton(pose, mouseX, mouseY, partialTick);
+			} finally {
+				setMessage(text);
+			}
+			float scale = Math.min(BUTTON_TEXT_SCALE, (width - 6) / (float) Math.max(1, font.width(text)));
+			int color = (active ? 0xFFFFFF : 0xA0A0A0) | Mth.ceil(alpha * 255.0f) << 24;
+			pose.pushPose();
+			pose.translate(x + width / 2f, y + (height - 8 * scale) / 2f, 0);
+			pose.scale(scale, scale, 1);
+			font.drawShadow(pose, text, -font.width(text) / 2f, 0, color);
+			pose.popPose();
+		}
 	}
 }

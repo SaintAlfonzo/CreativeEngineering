@@ -40,10 +40,9 @@ final class VillagerDressing {
 		if (!cold) takeOffWarming(mob, storage);
 	}
 
-	/** What counts in the slot now: the clothing piece, else the armor under it. */
+	/** What counts for temperature in the slot now: the clothing piece only; armor gives no temperature (D156). */
 	private static ItemStack counted(Mob mob, EquipmentSlot slot) {
-		ItemStack clothing = VillagerOutfit.get(mob, slot);
-		return clothing.isEmpty() ? mob.getItemBySlot(slot) : clothing;
+		return VillagerOutfit.get(mob, slot);
 	}
 
 	/** The best gain any piece in {@code source} brings in any slot, put on; false when none is better. */
@@ -94,8 +93,8 @@ final class VillagerDressing {
 		for (EquipmentSlot slot : SLOTS) {
 			ItemStack clothing = VillagerOutfit.get(mob, slot);
 			if (clothing.isEmpty() || !Clothing.familyOf(clothing).warming() || !storage.canAddItem(clothing)) continue;
-			// what would count without it: the armor under it
-			if (fit(mob.getItemBySlot(slot), false) <= fit(clothing, false)) continue;
+			// what would count without it: an empty slot, which counts nothing (D156)
+			if (fit(ItemStack.EMPTY, false) <= fit(clothing, false)) continue;
 			storage.addItem(clothing.copy());
 			VillagerOutfit.set(mob, slot, ItemStack.EMPTY);
 			return;

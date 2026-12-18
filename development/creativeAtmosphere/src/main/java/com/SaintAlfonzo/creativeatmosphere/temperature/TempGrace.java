@@ -4,7 +4,6 @@ package com.SaintAlfonzo.creativeatmosphere.temperature;
 import com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.player.Player;
@@ -13,8 +12,8 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 /**
  * Grace for new players (EX-16): a player whose first join of the world comes after this update, with almost no
  * playtime yet, gets {@code [temperature.grace] ticks} of playtime (1 hour, counted only while online, so across
- * leaving and rejoining) without temperature damage. Level effects and the HUD work as normal. On that first join a
- * chat message shown only to that player explains it. Players who had already played get no grace. Kept in the
+ * leaving and rejoining) without temperature damage. Level effects and the HUD work as normal. No chat message is
+ * shown. Players who had already played get no grace. Kept in the
  * player's persisted data (kept through death).
  */
 public final class TempGrace {
@@ -41,8 +40,6 @@ public final class TempGrace {
 		int played = player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME));
 		if (played >= e.graceNewPlayerTicks) return;
 		p.putInt(LEFT, e.graceTicks);
-		player.sendSystemMessage(Component.translatable("creativeatmosphere.temperature.grace",
-				Math.max(1, Math.round(e.graceTicks / 1200f))));
 	}
 
 	/** Counts {@code ticks} of playtime off the grace; returns what is left. */

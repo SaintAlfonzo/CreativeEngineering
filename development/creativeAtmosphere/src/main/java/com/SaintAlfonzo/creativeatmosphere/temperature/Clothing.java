@@ -104,17 +104,27 @@ public final class Clothing {
 	}
 
 	/**
-	 * Head, chest, legs, feet: a filled cosmetic slot overrides the real slot's temperature values (CS-61), and so does a
-	 * filled clothing slot of an MCA villager (VillagerOutfit, mob-and-block-tweaks #11): each slot counts one piece.
+	 * Head, chest, legs, feet: a filled cosmetic slot overrides the real slot's temperature values (CS-61). An MCA villager
+	 * with clothing slots (VillagerOutfit, mob-and-block-tweaks #11) takes its temperature from the clothing slots only:
+	 * its armor slots count nothing here and an empty clothing slot counts nothing (D156). Each slot
+	 * counts one piece.
 	 */
 	public static Family[] worn(LivingEntity entity) {
 		Family[] out = new Family[SLOTS.length];
 		IItemHandler cosmetic = entity instanceof Player p ? cosmetic(p) : null;
 		for (int i = 0; i < SLOTS.length; i++) {
 			ItemStack c = cosmetic != null ? cosmeticStack(cosmetic, SLOTS[i]) : VillagerOutfit.over(entity, SLOTS[i]);
-			out[i] = familyOf(c.isEmpty() ? entity.getItemBySlot(SLOTS[i]) : c);
+			out[i] = familyOf(counted(entity, SLOTS[i], c));
 		}
 		return out;
+	}
+
+	/**
+	 * What counts for temperature in a slot: the cosmetic or clothing piece when filled, else the armor piece, except for
+	 * a mob with clothing slots, whose armor never counts.
+	 */
+	private static ItemStack counted(LivingEntity entity, EquipmentSlot slot, ItemStack clothing) {
+		return ClothingRules.counted(VillagerOutfit.slotted(entity), !clothing.isEmpty()) ? clothing : entity.getItemBySlot(slot);
 	}
 
 	/** Worn pieces and warming clothing pieces of them, for the drift speed (CS-52). */
@@ -166,7 +176,7 @@ public final class Clothing {
 		InsulationKinds.Kind[] kinds = new InsulationKinds.Kind[SLOTS.length];
 		for (int i = 0; i < SLOTS.length; i++) {
 			ItemStack c = cosmetic != null ? cosmeticStack(cosmetic, SLOTS[i]) : VillagerOutfit.over(entity, SLOTS[i]);
-			kinds[i] = com.SaintAlfonzo.creativeatmosphere.temperature.sewing.Sewing.insulation(c.isEmpty() ? entity.getItemBySlot(SLOTS[i]) : c);
+			kinds[i] = com.SaintAlfonzo.creativeatmosphere.temperature.sewing.Sewing.insulation(counted(entity, SLOTS[i], c));
 		}
 		// Curios items never affect temperature (CS-167): Cold Sweat's curio insulation points are not added
 		return InsulationKinds.levels(kinds, p.slotShares);
@@ -192,7 +202,10 @@ public final class Clothing {
 		refreshTags();
 		if (felsic == null) return 0;
 		double s = 0;
-		for (int i = 0; i < SLOTS.length && i < p.slotShares.length; i++) if (entity.getItemBySlot(SLOTS[i]).is(felsic)) s += p.slotShares[i];
+		for (int i = 0; i < SLOTS.length && i < p.slotShares.length; i++) {
+			ItemStack piece = counted(entity, SLOTS[i], VillagerOutfit.over(entity, SLOTS[i]));
+			if (piece.is(felsic)) s += p.slotShares[i];
+		}
 		return s;
 	}
 

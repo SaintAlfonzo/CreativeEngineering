@@ -75,7 +75,6 @@
   "creativeatmosphere.temperature.acclimation.hint": "Acclimation moves the levels toward where you live over a few days. Armor slows the drift; snow, open sky and no armor speed it up",
   "creativeatmosphere.temperature.thermometer_hint": "Carry a Thermometer for exact numbers and acclimation",
   "creativeatmosphere.temperature.grace_left": "New player grace: no temperature damage for %s more minutes of play",
-  "creativeatmosphere.temperature.grace": "Welcome! For your first %s minutes of play, heat and cold will not hurt you. Their other effects still apply, so watch the temperature icon left of your hotbar.",
   "creativeatmosphere.temperature.no_sleep_cold": "You are too cold to sleep",
   "creativeatmosphere.temperature.no_sleep_hot": "You are too hot to sleep",
   "creativeatmosphere.temperature.level.freezing": "Freezing",

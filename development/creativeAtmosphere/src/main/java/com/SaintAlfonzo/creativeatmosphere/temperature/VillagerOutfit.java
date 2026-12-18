@@ -10,8 +10,9 @@ import net.minecraftforge.fml.ModList;
 
 /**
  * Where a mob's clothes go (mob-and-block-tweaks #11): an MCA villager's own clothing slots when MCA and Creative Compat
- * are loaded, else the armor slots. For temperature a filled clothing slot counts in place of the armor slot under it,
- * as a player's cosmetic slot does (CS-61).
+ * are loaded, else the armor slots. Temperature comes only from the clothing slots of such a villager; its armor slots
+ * give armor stats and no temperature (D156). Other clothing bonuses (powder snow walking in leather
+ * boots, freeze immune wearables) count in both slots (surface.SnowLayers#warmFeet, surface.SnowFrost#canFreeze).
  */
 public final class VillagerOutfit {
 
@@ -27,7 +28,7 @@ public final class VillagerOutfit {
 	}
 
 	/** The entity has clothing slots of its own. */
-	static boolean slotted(LivingEntity entity) {
+	public static boolean slotted(LivingEntity entity) {
 		return !(entity instanceof Player) && on() && CompatClothes.has(entity);
 	}
 
@@ -41,8 +42,8 @@ public final class VillagerOutfit {
 		else mob.setItemSlot(slot, stack);
 	}
 
-	/** The clothing piece that counts over the armor slot; empty without clothing slots. */
-	static ItemStack over(LivingEntity entity, EquipmentSlot slot) {
+	/** The clothing piece of that slot; empty without clothing slots. */
+	public static ItemStack over(LivingEntity entity, EquipmentSlot slot) {
 		return slotted(entity) ? CompatClothes.get(entity, slot) : ItemStack.EMPTY;
 	}
 }

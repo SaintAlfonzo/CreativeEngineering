@@ -74,6 +74,7 @@ public final class SnowFrost {
 	public static Boolean canFreeze(LivingEntity e) {
 		if (com.SaintAlfonzo.creativeatmosphere.temperature.FrostImmunity.has(e)) return Boolean.FALSE; // rows temperature #38, #130
 		if (com.SaintAlfonzo.creativeatmosphere.temperature.FrozenMobs.immune(e)) return Boolean.FALSE; // row temperature #140
+		if (clothesFreezeImmune(e)) return Boolean.FALSE; // vanilla's armor check, also for the clothing slots (D156)
 		if (!(e instanceof Player player) || !on() || player.isSpectator()) return null;
 		if (player.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) return null;
 		int pieces = 0;
@@ -89,6 +90,18 @@ public final class SnowFrost {
 		boolean[] warm = new boolean[FEET_UP.length];
 		for (int i = 0; i < FEET_UP.length; i++) warm[i] = player.getItemBySlot(FEET_UP[i]).is(ItemTags.FREEZE_IMMUNE_WEARABLES);
 		return !SnowPileMath.frostProtected(warm, pieces);
+	}
+
+	/**
+	 * Vanilla's LivingEntity#canFreeze is false when any armor slot holds a {@code #minecraft:freeze_immune_wearables}
+	 * piece; an MCA villager's clothing slots count the same (mob-and-block-tweaks #11, D156).
+	 */
+	static boolean clothesFreezeImmune(LivingEntity e) {
+		if (!com.SaintAlfonzo.creativeatmosphere.temperature.VillagerOutfit.slotted(e)) return false;
+		for (EquipmentSlot slot : FEET_UP) {
+			if (com.SaintAlfonzo.creativeatmosphere.temperature.VillagerOutfit.over(e, slot).is(ItemTags.FREEZE_IMMUNE_WEARABLES)) return true;
+		}
+		return false;
 	}
 
 	/** Powder snow blocks from the feet up (0 to 3). */
