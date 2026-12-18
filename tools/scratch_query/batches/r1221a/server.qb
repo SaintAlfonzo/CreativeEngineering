@@ -240,7 +240,7 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item
 @@jars creativeflesh creativeworldgen creativeatmosphere creativedevtools
 @@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/visceral_heap.md feature_writeup/item_physics.md
 @@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/itemphysic development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap
-@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+@@prep difficulty=easy spawn-animals=true spawn-monsters=false
 
 ## SQ-VH-31 | A Bile bucket can be emptied in the Nether; a water bucket still steams away
 @group A
@@ -554,7 +554,7 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item
 > pbot spawn afkthree 92800 -60 28000 minecraft:overworld survival
 sleep 10
 > cdevtest chunk 92880 28000
-count verb=chunk chunk=5805,1750 loaded=true == 1
+expect verb=chunk chunk=5805,1750 loaded=true
 > afktest start afkthree
 sleep 40
 > cdevtest chunk 92880 28000

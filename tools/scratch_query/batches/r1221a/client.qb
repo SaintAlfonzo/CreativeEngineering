@@ -100,9 +100,11 @@ shot off
 do {"look": {"from": "8644 121 8", "at": "8650 122 12"}}
 do {"wait": 10}
 shot side
+# The frame's bottom row stands one block above the floor: a slab step lets the walk climb into the portal (r1221dc stopped at z 11.7).
+> setblock 8650 120 11 minecraft:smooth_stone_slab[type=bottom]
 > tp @s 8650 120 9 0 0
 do [{"fly": false}, {"wait": 10}]
-do {"walk": 30, "keys": "forward", "after": 10}
+do {"walk": 40, "keys": "forward", "after": 10}
 do {"player_pos": true}
 expect player_pos .* dim minecraft:the_nether
 > execute in minecraft:overworld run tp @s 8650 120 2 0 10

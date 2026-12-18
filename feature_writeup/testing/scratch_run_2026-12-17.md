@@ -404,3 +404,15 @@ Judged 2026-12-17. Results in `perf/runs/r1221b/s00_res` to `s05_res`, rows in `
 | SQ-CMP-71 | BATCH-FAULT | the villager (no NoAI) walked 23 blocks from its summon point before the kill, so the drops count box (12 blocks) found nothing, and it had lost its job. Row now summons it with NoAI and prints its NBT before the kill. Clothing slots are session 2: expect the clothing half to fail until that is built |
 
 Rerun next session: SQ-VH-32, SQ-AFK-02, SQ-AFK-03, SQ-CMP-70, SQ-CMP-71 (CMP-71 after villager clothing session 2 is installed). No product bug found.
+
+## 16. r1221c server and r1221dc client (resumed run)
+
+| ID | Verdict | Measured |
+|---|---|---|
+| SQ-CMP-70 | PASS (r1221c) | stranger refused, far command refused, creative bot gets the menu |
+| SQ-AFK-02 | PASS by reading (r1221c) | health 20 with a zombie beside afktwo during the test; the zombie hit afktwo (3.0) 3 s after the answer |
+| SQ-AFK-03 | FAIL -> fixed, rerun | far chunk 5805,1750 unloads in the test and returns (right); the player's own chunk 5800,1750 also unloaded: Immersive Portals adds no ticket for chunks it already sent, and skipPlayer drops the game's player ticket. Compat now holds a radius 1 region ticket while chunks are skipped (misc-gameplay #11). Row's first count made an expect |
+| SQ-VH-32 | BATCH-FAULT, rerun | flesh mob half PASS (20 of 20, no Corrosive). Section 4 ran with `spawn-animals=false`, which discards every summoned cow at once; the section's prep now turns animals on |
+| CQ-PET-10 | OWNER | agent's reading: chat shows "<PerfEval> [Shareblade]" twice with the sword icon; earlier FAILs were the row (the driver lets go of the mouse at the end of each `do` line, so the hover had ended before the press). [line](../../test_captures/judgement/qrun_r1220a_client_res/CQ-PET-10_line.png) |
+| CQ-PET-12 | OWNER | rerun with the hover in the same step as each press; pictures in `qrun_r1220a_client_res/CQ-PET-12_*.png` |
+| CQ-PRT-10 | OWNER for the looks, walk BATCH-FAULT | agent's reading: option off shows purple over the End portal's stars, nothing of the Nether ([off](../../test_captures/judgement/qrun_r1221a_client_res/CQ-PRT-10_off.png)); option on shows the plain purple swirl, no view through yet ([on](../../test_captures/judgement/qrun_r1221a_client_res/CQ-PRT-10_on.png)). The walk stopped at z 11.7 against the frame's bottom row, one block above the floor; the row now puts a slab step there |
