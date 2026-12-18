@@ -107,7 +107,7 @@ look no grass slab around the walls; the large-ruins cluster looks the same (ST-
 @pass `SWAP` (default): no basalt or calcite showing; geodes that reach the floor are mounds of the floor's own sand / gravel, amethyst only in the opening; then set `floorPatch = "CUT"`, restart, a fresh square: geodes cut flush, rim in the floor block; prismarine geodes (Geode Plus) untouched in both (ST-305)
 @fails basalt still showing: `floorPatch` OFF or the RETURN injector failed (mixin error in latest.log); air pocket under water: `patchColumn` water rule
 @from batches/r1031/w3_terrain.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-17
 > execute positioned 0 70 0 run locate biome minecraft:deep_ocean
 waitlog nearest minecraft:deep_ocean is at 300
 capture GO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

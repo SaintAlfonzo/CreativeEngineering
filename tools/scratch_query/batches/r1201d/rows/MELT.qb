@@ -931,11 +931,13 @@ look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `Fo
 @@table
 ## SQ-MELT-P2 | melt tick method (G8) against (a) extra rolls and (b) extra random ticks: ms per tick and melts per minute
 @family server/perf
-@group perf
+@group B perf (normal world: the @target snowy taiga and the frozen ocean need seed 8675309, not the superflat)
 @commands Two fixtures, each forceloaded with 4 perfBot players: a snowy taiga area (snow layers on the ground, spruce) and a frozen ocean area (ice sheet), each with a 16x16 field of magma blocks and a 16x16 field of lanterns placed into the snow and ice. Four 10-minute windows per fixture, fresh copy of the fixture each time: (G8) defaults (`meltTickInterval 200`); (control) `meltTickInterval 0` (random ticks only, the 2026-11-14 method); (a) `meltTickInterval 0`, `meltChance 1.0`, `snowLayerMeltChance 1.0` (stands in for 5 rolls per random tick); (b) `meltTickInterval 0` with `gamerule randomTickSpeed 15` (stands in for 5x random ticks to meltable sections; over-counts, every block ticks more). Record `forge tps` mean tick time, JFR share of `Melting.*`, and melts per minute (count of target blocks changed: `cdevtest count` of snow, ice and water at the start and end of each window)
 @pass G8 within 0.5 ms per tick of the control and below (b); melts per minute of G8 at least 3x the control; JFR `Melting.onScheduledTick` plus `Melting.onRandomTick` under 2 percent of server samples; no `LevelTicks` growth beyond the targets in reach (scheduled tick count steady)
 @fails G8 costs more than (b): raise `meltTickInterval` default or cap scheduling per source tick; report numbers to the owner either way (the G7.1 report)
-@reviewed 2026-12-08
+@reviewed 2026-12-17
+# BF-FIX r1217bf (2026-12-18): `@group perf` ran on world group A (superflat, no seed): @target had no stored place
+# -> INCONCLUSIVE at once; group B gives seed 8675309 (snowy_taiga stored at -64 4352)
 @target minecraft:snowy_taiga biome
 # 2026-12-08 steps written: (a) and (b) are the config stand-ins the @commands name (the melt keys now live in
 # creativeatmosphere-common.toml [melting]: meltTickInterval 100, meltChance 0.4, snowLayerMeltChance 0.8 by default;

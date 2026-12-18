@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-17 21:25
+Updated: 2026-12-18 06:53
 State: idle
 Runner: none
 ETA: -
 Phase: done
-Run: r1221oc finished 2026-12-17 21:17: CQ-CMP-70 (villager screen, 20 px button, 4 px more height); qrun.py drive status not used (client chunk)
+Run: r1217bf finished 2026-12-18 06:48: batch-fault repair run, drives r1217bfreh, r1217bf, r1217bfr; 36 scope rows: PASS 25, FAIL product 3 (SQ-CAT-07, SQ-WG30-E01, SQ-TER-06), LOOK owner 1 (SQ-WG30-C02), BATCH-FAULT not simple 5, left out 2; [scratch_run_2026-12-17b.md](scratch_run_2026-12-17b.md)
+Previous: r1221oc finished 2026-12-17 21:17: CQ-CMP-70 (villager screen, 20 px button, 4 px more height); qrun.py drive status not used (client chunk)
 Previous: r1216 finished 2026-12-16 07:52: four-plan build (Pets, Oxidation, Atmosphere, scratchpad notes): PASS 97, owner looks 29, FAIL 1 (SQ-ATM-28), not run SQ-OXD-15; [report](scratch_run_2026-12-16.md)
 Previous: r1215p to r1215p5 finished 2026-12-15: pet overhaul safety net, gifts, sleep, mount beds (pets2.qb to pets4.qb, PASS) and client looks CQ-PET-01 to -03 (owner looks, `test_captures/judgement/qrun_pets_look3`); [pets.md](../pets.md)
 Previous: r1215p finished 2026-12-15 19:24: pet bed revival rows SQ-PET-01 to -06, PASS 6; [plan_pet_overhaul.md](../plan_pet_overhaul.md)

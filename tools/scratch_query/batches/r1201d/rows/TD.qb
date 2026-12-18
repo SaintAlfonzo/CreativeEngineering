@@ -76,6 +76,7 @@ expect (?i)mid autumn
 @pass the forward step says the wine clock follows (+8.0 days), the backward one that it moved back (-8.0 days); no WARN in latest.log
 @fails VintageClock.add reflection failed (name or signature changed)
 @from batches/r1106spf/b1.qb
+@reviewed 2026-12-17
 # 2026-12-04: a dedicated server prints /wine replies as bare lang keys, so the clock is judged from the date command's console text
 > wine clock set 0 days
 > ccaltime date add 1 month

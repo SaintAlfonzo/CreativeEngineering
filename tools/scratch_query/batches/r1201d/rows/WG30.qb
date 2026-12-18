@@ -170,7 +170,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass plain lanterns, torches or campfires, no soul lantern, soul campfire, soul sand or soul soil
 @fails the YUNG's config line did not reach the server copy of the toml
 @client false
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# BF-FIX r1217bf (2026-12-18): the gate wanted more than 5 plain lights (calibrated on 44 in 2026-10-30, when other worldgen structures lay in the box); the 4 dungeons placed here hold 4 plain lanterns and no soul block -> the pass rule is lights present and no soul block, so the gate is at least 1
 > forceload add 3008 3232 3199 3359
 sleep 5
 > place structure betterdungeons:zombie_dungeon 3072 0 3296
@@ -181,7 +182,7 @@ sleep 2
 > save-all flush
 waitlog Saved the game 300
 shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^minecraft:(soul_)?(lantern|torch|wall_torch|campfire)$|^minecraft:soul_(sand|soil)$' --box 3000 3200 3250 3400 --json wg30b04.json | sed -n 1,12p
-shell python3 -I -c "import json,sys; c=json.load(open('wg30b04.json'))['by_id']; print('B04', c); sys.exit(0 if not any('soul' in k for k in c) and sum(c.values())>5 else 1)"
+shell python3 -I -c "import json,sys; c=json.load(open('wg30b04.json'))['by_id']; print('B04', c); sys.exit(0 if not any('soul' in k for k in c) and sum(c.values())>0 else 1)"
 expect Generated structure
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 
@@ -200,7 +201,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands boot (switch off); `grep '\[structure-tuning\]' latest.log`
 @pass summary line has no `TEST OVERRIDES` and no ERROR line; `structure_tag_report.md` shows weight 100 for stripped members (e.g. `towns_and_towers:pillager_outpost_swamp`, `villager_flower_house:flower_house`), the Campsite camps 60 (fisher 15), witch wagon 200, cats 19, statues 26, bastille 34, camp 87; no `## Test overrides` section (ST-217)
 @fails a member with `tuned` changed: `strip_weights` in `gen_structure_groups.py`; unknown field `tuned`: old `structure_overrides.js`
-@reviewed 2026-11-20
+@reviewed 2026-12-17
 # r1120fix (2026-11-20): the report is the server copy's kubejs/generation_scripts/worldgen/structure_tag_report.md
 # (no feature_writeup/structure_tag_report.md exists)
 bootexpect \[structure-tuning\]
@@ -216,13 +217,14 @@ look structure_tag_report.md: stripped members at weight 100 (swamp outpost, flo
 @pass per group, members that share a biome and have equal frequencies start in about equal numbers (x0.7 to x1.4), e.g. the T&T villages with frequency 1.0 in plains; write the per-member counts into structure_tuning.md 3.27 for TODO #2 (ST-218)
 @fails uneven: check `biome_frequency` and the frequencies (kept on purpose); not a failure of the strip itself
 # 2026-12-05 owner (DF13): census radius 1000 blocks (was 400: 6 settlement starts, too few to judge)
-@reviewed 2026-12-08
+@reviewed 2026-12-18
+# BF-FIX r1217bf (2026-12-18): the toml kept structureDensity 4.0 from the earth-fill rows before it in the step (A03): census 11,031 starts, 4x the 2,749 at density 1 -> the row sets density 1 itself with its edit
 # 2026-12-08 steps written: a fresh switch-off world at density 1 (C03 turns the switch on after it), Chunky r 1000
 # blocks as the DF13 edit says (1536 since TF-14), then the census at radius 96 chunks as written; the census builds structure starts
 # itself (LocateCensus), so its counts do not depend on the pregen
 # 2026-12-08 owner (TF-14): pregen radius 1536 blocks, the census square (96 chunks)
 pace 1
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && sed -i 's/^level-name=.*/level-name=wg30c02/' server.properties
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug structureDensity 1.0 && sed -i 's/^level-name=.*/level-name=wg30c02/' server.properties
 restart 900
 bootreject TEST OVERRIDES ACTIVE
 > chunky cancel
@@ -313,13 +315,15 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass all three are found, none in a beach, shore, river or ocean biome
 @fails `avoidCoasts` false in the server toml, or `MetaStructure` no longer skips the coast tag. `/place structure` ignores the coast rule
 @client false
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# BF-FIX r1217bf (2026-12-18): the RS state answered after the row ended (the chunk load takes 10+ s, the fixed sleep 8 was shorter) so only 2 of 3 biome lines existed -> a waitlog on the state reply after each state, before the forceload is removed
 > execute positioned -64 70 -32 run locate structure creativeworldgen:meta/farmers_camp
 waitlog (nearest creativeworldgen:meta/farmers_camp is at|Could not find|timed out after) 330
 capture FC The nearest creativeworldgen:meta/farmers_camp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute positioned {FC1} 70 {FC3} run forceload add ~ ~
 sleep 8
 > cdevtest state {FC1} 70 {FC3}
+waitlog \[cdevtest\] verb=state done=1 120
 > forceload remove {FC1} {FC3}
 > execute positioned -64 70 -32 run locate structure creativeworldgen:meta/house_camp
 waitlog (nearest creativeworldgen:meta/house_camp is at|Could not find|timed out after) 330
@@ -327,6 +331,7 @@ capture HC The nearest creativeworldgen:meta/house_camp is at \[(-?\d+), (~|-?\d
 > execute positioned {HC1} 70 {HC3} run forceload add ~ ~
 sleep 8
 > cdevtest state {HC1} 70 {HC3}
+waitlog \[cdevtest\] verb=state done=1 120
 > forceload remove {HC1} {HC3}
 > execute positioned -64 70 -32 run locate structure creativeworldgen:meta/ruin_scatter
 waitlog (nearest creativeworldgen:meta/ruin_scatter is at|Could not find|timed out after) 330
@@ -334,6 +339,7 @@ capture RS The nearest creativeworldgen:meta/ruin_scatter is at \[(-?\d+), (~|-?
 > execute positioned {RS1} 70 {RS3} run forceload add ~ ~
 sleep 8
 > cdevtest state {RS1} 70 {RS3}
+waitlog \[cdevtest\] verb=state done=1 120
 > forceload remove {RS1} {RS3}
 count verb=state .*biome= >= 3
 reject verb=state .*biome=\S*(beach|shore|river|ocean)
@@ -344,7 +350,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands boot, check the biome tuner lines in latest.log; `execute in minecraft:the_end run locate biome nullscape:crystal_peaks`, same for `nullscape:void_barrens`, from 0 0 and from 3000 0; optionally `/dumpclimate` in the End and compare the shares
 @pass the End line says `override minecraft:the_end`, no `note` for crystal peaks or void barrens; both biomes found from both points, each nearer than the 1,064 / 1,086 blocks seen on seed -8188900049893920259 at the old multipliers; a dump (if taken) holds both biomes
 @fails not found: the model and the live End disagree (biome_tuning.md F4); raise the multiplier or set `target_pct`, or check whether `ModdedBiomeSource` replaces the layout
-@reviewed 2026-11-16
+@reviewed 2026-12-17
 # 2026-12-04 r1204g1 bf: the shipped solver cache (biome_tuning.md) is a hit on every boot, and a hit logs only `inputs unchanged, reusing the last solve (disk)`, never the `override`/`note` lines this row reads; delete the cache in the scratch copy (the doc's way to force a solve) and boot again
 > execute in minecraft:the_end run forceload add 2992 -8 3008 8
 sleep 2

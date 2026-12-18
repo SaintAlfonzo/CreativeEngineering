@@ -1543,7 +1543,7 @@ look biome monsters (zombie/skeleton/creeper Pos lines) only outside the tower w
 @fails ruin gets illagers: meta box applied to an unboxed part
 @jars creativecommon
 @from batches/r1102b/s5_B.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-17
 @code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/StructureSpawnBoxes.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ChunkGeneratorSpawnBoxesMixin.java kubejs/generation_scripts/worldgen/spawn_boxes.json kubejs/generation_scripts/worldgen/meta_structures.json#pillager_camp_ruin
 > locate structure creativeworldgen:meta/pillager_camp_ruin
 waitlog (The nearest creativeworldgen:meta/pillager_camp_ruin is at|Could not find) 1500

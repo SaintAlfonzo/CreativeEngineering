@@ -121,7 +121,7 @@ expect Test failed
 @pass the courier starts at the spawn point; 16 blocks off; beside the walled bin; stays at the bin; walks off from it
 @fails at_bin or walk_out alone: the config save was not reloaded. The walk timeout is not covered
 @client false
-@reviewed 2026-12-11
+@reviewed 2026-12-17
 # r1209ff: each check ran once about 4 s after the bin was placed, when the courier (about 3 blocks/s) had already
 # walked on. Each check now polls every 0.1 s from the placement (3 s; at_bin 6 s; walk_out_left 8 s)
 > gamerule doMobSpawning false
@@ -347,7 +347,7 @@ expect Test passed
 @fails Catches with a player near counted as unattended; two traps of the cluster both catch; a reloaded cluster always picks the same trap
 @absent farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
 @client false
-@reviewed 2026-12-04
+@reviewed 2026-12-17
 > gamerule doMobSpawning false
 > execute in minecraft:overworld run forceload add -432 400 -400 432
 > execute in minecraft:overworld run forceload add -872 -1384 -856 -1368

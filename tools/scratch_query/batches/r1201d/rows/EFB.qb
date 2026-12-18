@@ -1024,16 +1024,20 @@ shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $
 @commands the nearest castle (`/locate structure eugene:undead_castle`, as in SQ-WGE-03b), force-loaded: `/cdevtest under <x> <z> 4 undead_castle`, `/cdevtest state` at its centre (biome); `efb_judge.py vslog --id undead_castle`
 @pass each kept castle: `over6` columns only where its line logged them (limit 800), max gap recorded; LOOK from the side: earth under the walls, not a floating wall section over a ravine; no castle in a highland biome
 @fails gaps over 6 under the walls look bad: the 800 limit is too loose for the look, give the measured gaps to the owner (ST-240)
-@reviewed 2026-11-20
+@reviewed 2026-12-17
 @absent eugene:undead_castle (structure id: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
 shell grep -cE "nearest eugene:undead_castle is at|Could not find" logs/latest.log > ../efb_loc_uc.n || true
 > execute positioned 0 70 0 run locate structure eugene:undead_castle
 shell n=$(cat ../efb_loc_uc.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest eugene:undead_castle is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest eugene:undead_castle is at|Could not find/ in 600 s"; exit 1
 capture UC nearest eugene:undead_castle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# r1217bf: the 6600-block-away box generates synchronously on the server thread (r1212Lr: no forceload reply, no under line,
+# the server was killed at the step end after a fixed sleep 20); wait for the reply, then for the probe's own line
 > forceload add {UC1-64} {UC3-64} {UC1+64} {UC3+64}
-sleep 20
+waitlog Marked \d+ chunks in minecraft:overworld from 900
 > cdevtest under {UC1} {UC3} 4 undead_castle
+waitlog \[cdevtest\] verb=under id=eugene:undead_castle 300
 > cdevtest state {UC1} 100 {UC3}
+waitlog \[cdevtest\] verb=state 120
 > forceload remove {UC1-64} {UC3-64} {UC1+64} {UC3+64}
 expect \[cdevtest\] verb=under id=eugene:undead_castle
 reject \[cdevtest\] verb=(under|state) .*done=0
@@ -1225,7 +1229,7 @@ shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $
 @commands scratch toml `[worldgen.systems] earthFill = false`, Chunky the lake square at 3904 -960 (chunk 244 -60); `/cdevtest under` tiles
 @pass with earth fill off the probe finds floating or flooded starts the first world canceled (`over6` > 0, `base water` > 0 or water-below over 2, the SQ-EFB-05 limit) and the pruned pieces are back; this shows the probe and the system each catch the real cases
 @fails no difference: the lake square had no hard cases, take a wider square or the coast
-@reviewed 2026-12-04
+@reviewed 2026-12-17
 @boot 2
 # r1120fix (2026-11-20): boot 2 of the step on a fresh world (section `@@prep B: boot=2: fresh` and the earthFill = false toml)
 # r1204 fix (2026-12-04): the river square held no start earth fill touches. Fixed square at chunk 244 -60 (seed 8675309): with earth fill on

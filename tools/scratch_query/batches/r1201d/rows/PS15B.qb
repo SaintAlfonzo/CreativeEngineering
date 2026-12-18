@@ -1057,7 +1057,9 @@ reject (\[cdevtest\] .*error=|Unknown (item|block|block type|entity)|Incorrect a
 @pass jump: plain and snow 5 about 1.25 blocks, snow 6 about 0.63, leaf pile 5 about 1.05, snow 7 with the key at 8 about 1.25; falling inside at most 0.12 (snow) and 0.24 (leaves) per tick
 @fails `LayerJumpMixin` (getJumpPower), `PassResult.addLayer`, `PassThrough.apply` capFall; exempt mobs and players in leather boots on top have no cell
 @client false
-@reviewed 2026-12-12
+@reviewed 2026-12-17
+# BF-FIX r1217bf (2026-12-17): commands land 2 s (40 ticks) apart, so a 15-tick watch ended before `input jump` arrived
+# (every jump read 0); jump watches now 70 ticks. The judge awk read field -1 on a blank latest.log line: NF>1 guard
 @jars creativeatmosphere creativedevtools
 # rewrite 2026-12-12 (r1212 batch faults): [surface.passthrough.layers] moved to creativeatmosphere-common.toml in the
 # 2026-12-06 split (agent_notes/creative-elements-split.md): toml and reload name that file
@@ -1074,7 +1076,7 @@ sleep 3
 > tp jf16 1420.5 -60 1400.5
 sleep 2
 > say JF16 plain
-> zpth watch jf16 15 1
+> zpth watch jf16 70 1
 > zpth input jf16 jump
 sleep 0.2
 > zpth input jf16 none
@@ -1082,7 +1084,7 @@ sleep 2
 > tp jf16 1425.5 -60 1400.5
 sleep 2
 > say JF16 snow5
-> zpth watch jf16 15 1
+> zpth watch jf16 70 1
 > zpth input jf16 jump
 sleep 0.2
 > zpth input jf16 none
@@ -1090,7 +1092,7 @@ sleep 2
 > tp jf16 1431.5 -60 1400.5
 sleep 2
 > say JF16 snow6
-> zpth watch jf16 15 1
+> zpth watch jf16 70 1
 > zpth input jf16 jump
 sleep 0.2
 > zpth input jf16 none
@@ -1098,7 +1100,7 @@ sleep 2
 > tp jf16 1437.5 -60 1400.5
 sleep 2
 > say JF16 leaf5
-> zpth watch jf16 15 1
+> zpth watch jf16 70 1
 > zpth input jf16 jump
 sleep 0.2
 > zpth input jf16 none
@@ -1117,14 +1119,14 @@ sleep 3
 > tp jf16 1443.5 -60 1400.5
 sleep 2
 > say JF16 snow7off
-> zpth watch jf16 15 1
+> zpth watch jf16 70 1
 > zpth input jf16 jump
 sleep 0.2
 > zpth input jf16 none
 sleep 2
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers snowJumpLayers 6
 > cdevreload elements
-shell awk '$(NF-1)=="JF16"{k=$NF; q=99} /w jf16 t=/{match($0,/pos=[^ ]+ [^ ]+/); split(substr($0,RSTART,RLENGTH),p," "); y=p[2]+60; if(!(k in m)||y>m[k])m[k]=y; if(q<top[k]&&q>0.05&&q-y>f[k])f[k]=q-y; q=y} BEGIN{top["fsnow"]=0.87;top["fleaf"]=0.99} END{for(k in m)print k,"highest",m[k],"fastest fall inside",f[k]; ok=m["plain"]>1.1&&m["plain"]<1.35&&m["snow5"]>1.1&&m["snow5"]<1.35&&m["snow6"]>0.5&&m["snow6"]<0.8&&m["leaf5"]>0.95&&m["leaf5"]<1.15&&m["snow7off"]>1.1&&m["snow7off"]<1.35&&f["fsnow"]>0&&f["fsnow"]<=0.13&&f["fleaf"]>0&&f["fleaf"]<=0.26; exit !ok}' logs/latest.log
+shell awk 'NF>1&&$(NF-1)=="JF16"{k=$NF; q=99} /w jf16 t=/{match($0,/pos=[^ ]+ [^ ]+/); split(substr($0,RSTART,RLENGTH),p," "); y=p[2]+60; if(!(k in m)||y>m[k])m[k]=y; if(q<top[k]&&q>0.05&&q-y>f[k])f[k]=q-y; q=y} BEGIN{top["fsnow"]=0.87;top["fleaf"]=0.99} END{for(k in m)print k,"highest",m[k],"fastest fall inside",f[k]; ok=m["plain"]>1.1&&m["plain"]<1.35&&m["snow5"]>1.1&&m["snow5"]<1.35&&m["snow6"]>0.5&&m["snow6"]<0.8&&m["leaf5"]>0.95&&m["leaf5"]<1.15&&m["snow7off"]>1.1&&m["snow7off"]<1.35&&f["fsnow"]>0&&f["fsnow"]<=0.13&&f["fleaf"]>0&&f["fleaf"]<=0.26; exit !ok}' logs/latest.log
 > fill 1420 -60 1399 1452 -60 1401 minecraft:air
 > pbot remove jf16
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

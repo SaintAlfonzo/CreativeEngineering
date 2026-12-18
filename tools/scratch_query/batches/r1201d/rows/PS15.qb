@@ -914,13 +914,15 @@ look tree placed (place feature reply in the log); logs = oak only; leaves = mul
 @fails errors without the mod: the growth files are outside the guarded pack
 @client false
 @jars creativeworldgen
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# BF-FIX r1217bf (2026-12-18): the load line is "mod data packs on: [...]; off (mod not loaded): [...]" (r1217bf s04 boot 2),
+# no "mod data packs off:" line: the off check anchors on the off list
 restart 900
 bootexpect mod data packs on: \[[^]]*immersive_weathering\+upgrade_aquatic
 bootreject ERROR.*(ua_[a-z_]+_coral|upgrade_aquatic:[a-z_]+_coral)
 edit mkdir -p held_ps15 && mv mods/upgrade_aquatic-*.jar mods/alexsabnormalities-*.jar held_ps15/
 restart 900
-bootexpect mod data packs off: \[[^]]*immersive_weathering\+upgrade_aquatic
+bootexpect \[creativeworldgen\] mod data packs on: .*; off \(mod not loaded\): \[[^]]*immersive_weathering\+upgrade_aquatic
 bootreject ERROR.*(ua_[a-z_]+_coral|upgrade_aquatic:[a-z_]+_coral)
 edit mv held_ps15/*.jar mods/
 restart 900

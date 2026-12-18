@@ -161,7 +161,7 @@ look the "cans by serializer" line; any create:mixing / mechanical_crafting / IE
 @pass every `creativedelight:shapeless/canned_*_vinegar` recipe (raw veggie, fruit, meat, fish, salad cans) lists `vintagedelight:vinegar_jar`; the 4 pickling recipes (leather, ochre / verdant / pearlescent froglight) take the vinegar jar and list no secondary output; a leather batch leaves one empty mason jar in the jar's leftover slots (no glass bottle); none lists `vinegar_bottle`; no NCH line (plan_scratch_bugfix_1103 1.1)
 @fails `i.vinegar` not the jar alias (`item_dict.js`), `vintagedelight/recipes.js` still naming the bottle
 @from batches/r1103/sB_2.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-17
 @code development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/vintagedelight
 > cdevtest uses vintagedelight:vinegar_jar
 > cdevtest uses vintagedelight:vinegar_bottle

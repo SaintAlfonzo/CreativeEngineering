@@ -286,18 +286,19 @@ restart
 
 ## SQ-MDP-17 | Miner's member stops startup naming both missing donor jars
 @group A (Boot 3)
-@commands own step (`@modset port_chain chain +creativedevtools-*.jar noupstream=miners_upstream`: the step's server has no `miners_upstream` symlink; a drive step keeps it and reaches `Done`, r1123cd); boot; `grep -n -A6 "reads its textures" logs/latest.log` or the crash report
-@pass Startup stops with `Miner's Delight (Creative Delight) reads its textures, models and recipes from the original Miner's Delight jar, which must be in the folder 'miners_upstream' of the game directory (not in mods/):` followed by both missing jars with their links (MND-04); no other mod named as the cause
+@commands own step (`@modset port_chain chain +creativedevtools-*.jar noupstream=miners_upstream`: the step removes both `miners` jars from `srv/upstream` and sets the nofetch property; a drive step that keeps them reaches `Done`, r1123cd); boot; `grep -n -A6 "reads its textures" logs/latest.log` or the crash report
+@pass Startup stops with `Miner's Delight (Creative Delight) reads its textures, models and recipes from the original Miner's Delight jar, which must be in the folder 'upstream' of the game directory (not in mods/):` followed by both missing jars with their links (MND-04); no other mod named as the cause
 @fails Old wording "(Backport)": the nested Miner's jar is older than `-03`; no stop: `UpstreamJars.verifyOrFail` not reached (member init order)
-@reviewed 2026-12-10
+@reviewed 2026-12-17
 @jars creativedelight creativeworldgen
 @modset port_chain chain +creativedevtools-*.jar noupstream=miners_upstream
 @from batches/r1102/b3_nodonor.qb
-bootexpect Miner's Delight \(Creative Delight\) reads its textures, models and recipes from the original Miner's Delight jar, which must be in the folder 'miners_upstream' of the game directory \(not in mods/\):
-bootexpect missing: .*miners_upstream/miners_delight-1\.20\.1-1\.4\.5-backport\.jar
-bootexpect get it from https://cdn\.modrinth\.com/data/qMxbM4BQ/versions/p0INUam7/miners_delight-1\.20\.1-1\.4\.5-backport\.jar \(Modrinth
-bootexpect missing: .*miners_upstream/miners_delight-1\.19\.2-1\.1\.2\.jar
-bootexpect get it from https://mediafilez\.forgecdn\.net/files/4738/272/miners_delight-1\.19\.2-1\.1\.2\.jar \(CurseForge
+# r1217bf BF-FIX: donor jars sit in one upstream/ folder since 2026-12-13 and a missing jar is downloaded; the wording below is DonorJars.java's (folder 'upstream'; Modrinth jar 'get the exact file from', CurseForge page 'download it from'). The row's modset removes both jars and sets nofetch (qmodset.py). The r1210s1 miss was a boot crash on creativeelements (port_chain modset, fixed 2026-12-10)
+bootexpect Miner's Delight \(Creative Delight\) reads its textures, models and recipes from the original Miner's Delight jar, which must be in the folder 'upstream' of the game directory \(not in mods/\):
+bootexpect missing: \S*upstream/miners_delight-1\.20\.1-1\.4\.5-backport\.jar
+bootexpect get the exact file from https://cdn\.modrinth\.com/data/qMxbM4BQ/versions/p0INUam7/miners_delight-1\.20\.1-1\.4\.5-backport\.jar \(Modrinth
+bootexpect missing: \S*upstream/miners_delight-1\.19\.2-1\.1\.2\.jar
+bootexpect download it from https://www\.curseforge\.com/minecraft/mc-mods/miners-delight/files/4738272 \(CurseForge
 bootreject \(Backport\) reads its textures
 bootreject Done \(
 shell grep -n -A6 "reads its textures" logs/latest.log | head -20

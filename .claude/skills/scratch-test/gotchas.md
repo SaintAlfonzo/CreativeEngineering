@@ -397,10 +397,21 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   (exclude with `^(?!.*Error parsing recipe )`). A new benign line goes into BENIGN_BOOT with its run, never a
   per-row lookahead; offline test PROC-30 in qtests.py.
 - Breaking a JSON fixture by deleting "the first comma" can hit a comma inside a string (`_comment`) and leave valid JSON: truncate the file instead (SQ-RPI-04, r1123rp).
+- log4j rolls `logs/latest.log` at midnight: a row's `shell` step that greps or awks `logs/latest.log` after 00:00
+  sees only the lines written since then (SQ-PS15B-16 read one label of seven, r1217bf). The row's own log
+  (`RES/rows/ID.log`) keeps every line; judge from it, and rerun the row (r1217bf).
+- Paced commands hold a bot input longer than the row's `sleep`: `> zpth input BOT jump`, `sleep 0.2`, `> zpth input BOT
+  none` holds the jump for the 2 s command pace too, so the bot jumps again on landing. A watch shorter than the pace
+  ends before the next command lands (SQ-PS15B-16, r1217bf).
 
 ## World, chunks and ticking
 - (r1210u) TNT set in open air falls when lit: the primed entity drops to the floor and blows up there, so reads at the
   block's height miss the blast (SQ-TN-13). Put the TNT on a support block, or read at the floor.
+- (r1217bf) `execute ... positioned over <heightmap>` is 1.19.4 syntax: 1.19.2 answers `...<--[HERE]` and runs nothing
+  (SQ-MELT-P2's surface marker; also in r1109wo / r1111wo `b7_worldgen.qb` and r1216m `looks_client.qb`). Read a surface
+  height another way (a `cdevtest` read, or a marker summoned high and a `tp` down onto the ground).
+- (r1217bf) A `capture` right after a far `/locate` reads the log before the answer comes: put `waitlog nearest X is at`
+  (with a cap) between them (SQ-MELT-P2, 1946 blocks).
 - (r1218a) A `[temperature.climate]` list of 12 equal values counts as an all-snow season and is capped from y 63 up
   (it broke CSW-80 and the hot half of SQ-ATM-63): give one month a colder value.
 - (r1210u) `/dumpall` skips the worldgen dumps (`dumpbiomes`, `dumpspawns`, `dumpstructures`, climate) unless it is
@@ -735,7 +746,10 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `/place feature` of a feature with a rarity filter (1 in 10) prints "Failed to place feature" most tries: repeat it 40 times, not 10
   (SQ-SALT-04, r1204c).
 - A boot that reads the shipped biome solver cache logs only `inputs unchanged, reusing the last solve (disk)`: no `override` or note
-  lines. Delete the cache in the scratch copy before the boot a row reads them from (SQ-WG30-E03, r1204).
+  lines. Deleting the cache in the scratch copy no longer forces a solve: `WorldgenFiles.readGzipText` falls back to the
+  copy inside the Creative jar when the instance file is missing (r1217bf). The cache key hashes the raw config text, so
+  change the scratch copy's `biome_config.json` instead (an appended newline is enough; the solve takes about 10 s)
+  (SQ-WG30-E03, r1204, r1217bf).
 - New level-name per run = fresh world; any worldgen-registry or biome-layout change needs one. Repeat searches in the
   same world reuse checked chunks: use `execute positioned X 70 Z run locate ...` from a fresh far origin.
 - Rare structures: pregen + offline beats `/locate`: `structureDensity` x4 in the srv toml, Chunky square, then read

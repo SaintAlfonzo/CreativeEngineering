@@ -167,11 +167,12 @@ look all five placed; summed over its four slices each structure has its templat
 @commands `/place structure farmers_structures:cooks` 10 times
 @pass 6 to 10 of the 10 placements log "Generated structure" (a house whose start pool name is un-namespaced upstream fails to generate until `largecontent/mod-additions #30` is fixed; r1126q counted 6; then expect 10: tighten to == 10 after the fix); more varied houses than before; rope fences and gates present; azalea flower piles where pink petals were and Vinery cherry leaves (read on fixed cook_end_1_24, -25, -26 template placements); no air holes in walls
 @fails
-@reviewed 2026-11-30
+@reviewed 2026-12-17
 # r1126q I25 (plan_scratch_fixes_r1126q.md): the 2026-11-26 run waited 90 s for a Generated line after each placement and counted == 10; four placements never log it (cook house pool gap, known), so the waits timed out; the row sleeps 8 s per placement and counts 6 to 10
 @absent farmers_structures:cooks (structures the Farmer's Structures donor pack adds at load, registered after the last /dumpall)
 > forceload add 2000 2385 2800 2445
-# 150 s was too short for the last two of the ten spots
+# 150 s was too short for the last two of the ten spots (r1216t: 8 placed, spots 2680 and 2760 answered 'That position is not loaded';
+# the 204-chunk box loads west to east, about 195 s after the Marked line); r1217bf kept the 330 s
 sleep 330
 > place structure farmers_structures:cooks 2040 70 2415
 sleep 8
@@ -298,9 +299,12 @@ reject \[cdevtest\] verb=\S+ .*error=
 @fails Depends on: donor jar
 @from batches/r1102b/s3_A2.qb
 @boot 2
+@reviewed 2026-12-17
 @absent farmers_structures:cooks (structure id: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
 @code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java#FarmersDonor,donor
 @owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java
+# r1217bf: r1216t failed on the old warning text and an emptied farmers_upstream folder; the steps below carry the current
+# text (FarmersDonor.build) and the section prep removes upstream/FarmersStructures-*.jar with donorjars.nofetch
 # r1120fix (2026-11-20): boot 2 of the step on a fresh world, section @@prep makes srv/farmers_upstream an empty folder
 # (the step booted with the donor in place); the forceload now covers the place spot (it was 96 96 127 127)
 bootexpect Done \(

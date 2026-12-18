@@ -65,7 +65,7 @@ restart
 @commands Same horse; `/execute in minecraft:the_nether run tp @s 0 100 0`, `/forceload add` the horse's chunk first, wait 30 s, come back, `/data get` the horse's `ActiveEffects`
 @pass No Regeneration while away (no player in the overworld); back within 10 s after return
 @fails
-@reviewed 2026-11-16
+@reviewed 2026-12-17
 # same horses and bot as SQ-HT-02; the horse's chunk stays forceloaded
 # self-contained since r1118 (judge-8, 2026-11-18): the driver can run HT-03 in a step without HT-02; build only what is absent
 # 2026-12-04 r1204g1 bf: spawn-animals=false (scratch default) discards the summoned horse (summon ok, then "No entity was found" for every later selector); boot with true as HT-02 does, back to false at the end
@@ -92,7 +92,7 @@ waitlog verb=tickwarp end=done ticks=200 30
 > kill @e[type=minecraft:horse,tag=ht2a]
 > kill @e[type=minecraft:horse,tag=ht2b]
 expect Found no elements matching ActiveEffects
-expect has the following entity data: .*Id: 10b?\b
+expect has the following entity data: .*"minecraft:regeneration".*?Id: 10b?\b
 reject verb=\S+ .*done=0
 look first read (no player in the overworld for 30 s): no Regeneration; second read (10 s after the return): Regeneration back
 edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
