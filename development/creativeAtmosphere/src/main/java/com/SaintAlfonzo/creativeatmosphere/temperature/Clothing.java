@@ -105,9 +105,9 @@ public final class Clothing {
 
 	/**
 	 * Head, chest, legs, feet: a filled cosmetic slot overrides the real slot's temperature values (CS-61). An MCA villager
-	 * with clothing slots (VillagerOutfit, mob-and-block-tweaks #11) takes its temperature from the clothing slots only:
-	 * its armor slots count nothing here and an empty clothing slot counts nothing (D156). Each slot
-	 * counts one piece.
+	 * with clothing slots (VillagerOutfit, mob-and-block-tweaks #11) counts the same way: a filled clothing slot wins,
+	 * an empty one lets the armor piece of that slot count (R109, row mob-and-block-tweaks #20). Each slot counts one
+	 * piece.
 	 */
 	public static Family[] worn(LivingEntity entity) {
 		Family[] out = new Family[SLOTS.length];
@@ -119,12 +119,9 @@ public final class Clothing {
 		return out;
 	}
 
-	/**
-	 * What counts for temperature in a slot: the cosmetic or clothing piece when filled, else the armor piece, except for
-	 * a mob with clothing slots, whose armor never counts.
-	 */
-	private static ItemStack counted(LivingEntity entity, EquipmentSlot slot, ItemStack clothing) {
-		return ClothingRules.counted(VillagerOutfit.slotted(entity), !clothing.isEmpty()) ? clothing : entity.getItemBySlot(slot);
+	/** What counts for temperature in a slot: the cosmetic or clothing piece when filled, else the armor piece (R109). */
+	static ItemStack counted(LivingEntity entity, EquipmentSlot slot, ItemStack clothing) {
+		return ClothingRules.counted(!clothing.isEmpty()) ? clothing : entity.getItemBySlot(slot);
 	}
 
 	/** Worn pieces and warming clothing pieces of them, for the drift speed (CS-52). */

@@ -10,8 +10,8 @@ import net.minecraftforge.fml.ModList;
 
 /**
  * Where a mob's clothes go (mob-and-block-tweaks #11): an MCA villager's own clothing slots when MCA and Creative Compat
- * are loaded, else the armor slots. Temperature comes only from the clothing slots of such a villager; its armor slots
- * give armor stats and no temperature (D156). Other clothing bonuses (powder snow walking in leather
+ * are loaded, else the armor slots. Temperature comes from the clothing slots of such a villager; a worn armor piece
+ * stands in for an empty clothing slot (R109, row mob-and-block-tweaks #20). Other clothing bonuses (powder snow walking in leather
  * boots, freeze immune wearables) count in both slots (surface.SnowLayers#warmFeet, surface.SnowFrost#canFreeze).
  */
 public final class VillagerOutfit {

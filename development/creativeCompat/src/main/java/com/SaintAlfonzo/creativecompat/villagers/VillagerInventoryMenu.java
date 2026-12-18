@@ -211,10 +211,23 @@ public class VillagerInventoryMenu extends AbstractContainerMenu {
 			return mayUse(player);
 		}
 
+		/** No empty-slot icon on a clothes slot whose armor piece stands in: the screen draws that piece dimmed (R109). */
 		@Override
 		public Pair<ResourceLocation, ResourceLocation> getNoItemIcon() {
+			if (!armor && !standIn(getContainerSlot()).isEmpty()) return null;
 			return Pair.of(InventoryMenu.BLOCK_ATLAS, EMPTY_ICONS[getContainerSlot()]);
 		}
+	}
+
+	/**
+	 * The armor piece that stands in for the empty clothes slot {@code index} (head, chest, legs, feet): it counts for
+	 * temperature there and is drawn dimmed in it (owner ruling R109, row mob-and-block-tweaks #20). Empty when the
+	 * clothes slot holds clothing or no armor is worn. It is never an item of the clothes slot: shift-click and placing
+	 * go on as for an empty slot.
+	 */
+	public ItemStack standIn(int index) {
+		if (index < 0 || index >= 4 || slots.size() <= CLOTHES + index || slots.get(CLOTHES + index).hasItem()) return ItemStack.EMPTY;
+		return slots.get(ARMOR + index).getItem();
 	}
 
 	/** Server: the villager's armor slots as a container; what a player puts in counts as real armor. */

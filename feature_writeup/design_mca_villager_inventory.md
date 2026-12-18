@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # MCA villager inventory and armor design (2026-12-16)
 
-**Type:** design doc and writeup ([layout.md](todo/layout.md) type d). Approved 2026-12-16 (R85); sessions 1 and 2 built 2026-12-17 (section 7); R109 and R110 are decided, the code session follows. Row:
+**Type:** design doc and writeup ([layout.md](todo/layout.md) type d). Approved 2026-12-16 (R85); sessions 1 and 2 built 2026-12-17 (section 7); R109 built 2026-12-18 (row `mob-and-block-tweaks #20`); R110 is decided, its code session follows. Row:
 `mob-and-block-tweaks #11`. Plan: [plan_scratchpad_1214.md](plan_scratchpad_1214.md), rulings R10, R12, R22.
 `temperature #124` (the armor overwrite bug) is fixed first. Clothing textures are a separate matter:
 [design_mca_clothes.md](design_mca_clothes.md).
@@ -80,7 +80,7 @@ Decisions D137 to D160 were agent defaults found while building; the owner ruled
 | Screen (D146, D147, D155, D158, D160) | own menu type opened from MCA's Inventory button: 27 storage, 4 armor, 4 clothes, the villager, its level, the armor setting. Shift-click from the player's inventory: armor items to the armor slot, then the clothing slot, then storage. A second player on an open villager is refused with a hotbar line. Every slot asks `VillagerAccess` again; the menu closes beyond 8 blocks or on death. Worn slots use the inventory's gray armor tile with the empty-armor icons; the Armor and Clothes plaques and the level sit on copies of the Engineers GUIs plaque; tooltips on both plaques and on empty slots; the armor button is 20 px high (the vanilla button draws only 16 of its 20 sprite rows) and the panel is 237 px wide |
 | Clothing (D145) | at any level but comfortable, one piece per 10 s, only pieces right for the weather, storage first, then chests, barrels and other containers of the building its bed is in (16 at most, none in homes over 64 blocks); the old piece goes to storage |
 | Drawing (D148) | clothes are drawn under armor by swapping them into the client armor list around `LivingEntityRenderer.render`; `HumanoidArmorLayer` sees armor first, so where both exist the armor shows; aprons and vests have their own layer and stay visible |
-| Temperature (D156 as revised by R109, D159) | BUILT TODAY (clothes only, differs from the ruling): temperature comes only from the clothes slots, an empty clothes slot counts nothing. RULING, NOT BUILT (row `mob-and-block-tweaks #20`): a worn armor piece counts for its slot when the clothes slot is empty, with the dimmed armor copy drawn in the clothes slot; sewn insulation and Felsic pieces follow. Powder snow walking (leather boots) and freeze immune wearables count in both rows. The welcome chat line of the new-player grace is gone (D157), the 60 minute grace stays |
+| Temperature (D156 as revised by R109, D159, D161, D162) | Built 2026-12-18 (row `mob-and-block-tweaks #20`): a filled clothes slot counts; an empty one lets the worn armor piece of that slot count (`Clothing.counted`), and the screen draws that piece faded in the clothes slot (`VillagerInventoryMenu.standIn`, `VillagerInventoryScreen.standIns`; the slot stays empty, so shift-click and placing work as before); sewn insulation and Felsic pieces follow, and dressing for the weather compares with what counts (D162). Powder snow walking (leather boots) and freeze immune wearables count in both rows. The welcome chat line of the new-player grace is gone (D157), the 60 minute grace stays |
 
 **Decided, code to follow (2026-12-17):**
 
@@ -96,6 +96,6 @@ Decisions D137 to D160 were agent defaults found while building; the owner ruled
 
 ## 8. Tests
 
-The tests CMP-70 to CMP-74 (access, armor and drops, the screen, weather clothing, temperature from clothes) are defined in
+The tests CMP-70 to CMP-75 (access, armor and drops, the screen, weather clothing, temperature from clothes and stand-in armor, the dimmed stand-in) are defined in
 [creative_compat.md](creative_compat.md) section 4 (the CMP- prefix is that writeup's). Server rows PASS (SQ-CMP-70, SQ-CMP-71); the screen is the owner's look CQ-CMP-70
 ([user_checks.md](testing/user_checks.md)); previews in [renders/villager_inventory](renders/villager_inventory/engineers.png).

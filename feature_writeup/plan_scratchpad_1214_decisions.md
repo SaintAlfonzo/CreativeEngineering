@@ -27,11 +27,19 @@ No questions are open. This file stays, empty, for reuse by testing and fixes.
 
 Taken to keep going; each stands unless the owner says otherwise.
 
-- **D132, `mod-integration #244`** (agent default, 2026-12-18): "loot" is read as the blocks' own drop, since no chest table
+- **D163, `mod-integration #244`** (agent default, 2026-12-18): "loot" is read as the blocks' own drop, since no chest table
   holds them: a broken Red, Green or Blue Container drops an Item Vault (the block its stonecutting recipe was made from) in
   place of itself, and its items spill as before. Reason: nothing placed is lost, and the removed item does not come back.
   Alternative: no drop at all, or the container itself.
-- **D133, `mod-integration #245`** (agent default, 2026-12-18): what the remaining blocks cannot take goes into the turned
+- **D164, `mod-integration #245`** (agent default, 2026-12-18): what the remaining blocks cannot take goes into the turned
   block itself, which has the same room, so nothing drops; a vault of one block keeps its items in itself.
+- **D161, `mob-and-block-tweaks #20`** (agent default, 2026-12-18): the dimmed armor copy in an empty clothes slot is drawn
+  as the recipe book draws its ghost items (the item with a light wash over it); hovering that slot shows the clothes row
+  tooltip, which now adds "An empty slot uses the armor worn there, shown faded", not the armor's own tooltip.
+  Alternative: a darker wash, or the armor tooltip.
+- **D162, `mob-and-block-tweaks #20`** (agent default, 2026-12-18): dressing for the weather compares a new piece with what
+  counts now, the armor stand-in included: in the heat a villager takes a warming clothing piece off when the armor under
+  it fits the weather better, and in the cold it puts clothing on only when it beats the armor already counted. Reason:
+  R109 makes the armor count, so the dressing follows what counts. Alternative: dressing ignores armor (the old D156 rule).
 
 Answer:

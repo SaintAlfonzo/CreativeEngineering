@@ -63,11 +63,11 @@ public final class ClothingRules {
 
 	/**
 	 * Whether the clothing piece (cosmetic slot, or an MCA villager's clothing slot) counts for temperature instead of
-	 * the armor piece in the same slot: when it is filled, or when the mob wears clothes only (a villager with clothing
-	 * slots, whose armor slots give armor stats and no temperature, D156), where an empty slot counts nothing.
+	 * the armor piece in the same slot: when it is filled. An empty one lets the armor piece stand in, for players and
+	 * villagers alike (owner ruling R109, revises D156; row mob-and-block-tweaks #20).
 	 */
-	public static boolean counted(boolean clothesOnly, boolean clothingFilled) {
-		return clothesOnly || clothingFilled;
+	public static boolean counted(boolean clothingFilled) {
+		return clothingFilled;
 	}
 
 	/** Slots in {@link TempParams#slotShares} order. */

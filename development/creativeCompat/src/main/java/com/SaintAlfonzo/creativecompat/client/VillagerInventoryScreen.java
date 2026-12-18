@@ -16,11 +16,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import org.lwjgl.opengl.GL11;
 
 /**
  * The MCA villager inventory ({@link VillagerInventoryMenu}, mob-and-block-tweaks #11), drawn from the chest texture:
  * name, armor and clothing rows with the villager beside them, the armor setting button, the temperature level,
- * storage, and the player's inventory.
+ * storage, and the player's inventory. An empty clothes slot shows the worn armor piece of that slot dimmed
+ * ({@link #standIns}, R109).
  *
  * <p>The worn area between the title band and storage has no counterpart in the chest texture, so it is filled from
  * regions that are plain in both vanilla and the pack's Engineers GUIs texture (which paints a title plaque at x 2..76,
@@ -143,6 +146,7 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 		blit(pose, x, y + PANEL_BOTTOM, 0, 17, imageWidth, 54);
 		blit(pose, x, y + PANEL_BOTTOM + 54, 0, 126, imageWidth, 96);
 		wornSlots(pose, x, y);
+		standIns(pose, x, y);
 		slotFrame(pose, x + BOX_LEFT, y + BOX_TOP, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - BOX_TOP);
 		fill(pose, x + BOX_LEFT + 1, y + BOX_TOP + 1, x + BOX_RIGHT - 1, y + BOX_BOTTOM - 1, 0xFF000000);
 
@@ -185,6 +189,23 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 		blit(pose, left - 1, clothes, INV_SLOT_U - 1, INV_SLOT_V, 1, 18);
 		blit(pose, left - 1, top - 1, INV_SLOT_U - 1, INV_SLOT_V - 1, 1, 1);
 		RenderSystem.setShaderTexture(0, CHEST);
+	}
+
+	/**
+	 * An empty clothes slot shows the armor piece worn in that slot, dimmed: it stands in for the clothing (R109). Drawn
+	 * as the recipe book draws its ghost items (the item, then a light wash over its own pixels only), under the slot
+	 * layer, so the slot stays empty: hovering, shift-click and placing an item work as on any empty slot.
+	 */
+	private void standIns(PoseStack pose, int x, int y) {
+		for (int i = 0; i < 4; i++) {
+			ItemStack piece = menu.standIn(i);
+			if (piece.isEmpty()) continue;
+			int sx = x + VillagerInventoryMenu.WORN_X + i * 18, sy = y + VillagerInventoryMenu.CLOTHES_Y;
+			itemRenderer.renderAndDecorateFakeItem(piece, sx, sy);
+			RenderSystem.depthFunc(GL11.GL_GREATER);
+			fill(pose, sx, sy, sx + 16, sy + 16, 0x30FFFFFF);
+			RenderSystem.depthFunc(GL11.GL_LEQUAL);
+		}
 	}
 
 	private void plaqueFor(PoseStack pose, Plaque plaque, int textX, int textY, int textW) {
