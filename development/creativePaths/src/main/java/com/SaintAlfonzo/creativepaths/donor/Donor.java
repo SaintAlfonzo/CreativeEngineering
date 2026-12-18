@@ -3,11 +3,8 @@ package com.SaintAlfonzo.creativepaths.donor;
 
 import com.SaintAlfonzo.creativepaths.CreativePaths;
 import com.SaintAlfonzo.creativepaths.shared.DonorJars;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.ClickEvent;
+import com.SaintAlfonzo.creativepaths.shared.DonorWarning;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.Style;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -69,13 +66,9 @@ public final class Donor {
 
 	/**
 	 * The chat line of a missing donor: the file, the folder, and the official address (Modrinth), which opens on a
-	 * click. {@code where} says whose game lacks it ("the server", "this game").
+	 * click. {@code where} says whose game lacks it ("the server", "this game"). Built by the shared DonorWarning.
 	 */
 	public static Component missingLine(String where) {
-		String url = UpstreamJars.VIA_ROMANA_223.url();
-		MutableComponent link = Component.literal(url).withStyle(Style.EMPTY.withColor(ChatFormatting.AQUA).withUnderlined(true)
-				.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, url)));
-		return Component.translatable("message." + CreativePaths.MOD_ID + ".donor_missing", where, UpstreamJars.VIA_ROMANA_223.file(),
-				UpstreamJars.FOLDER, link).withStyle(ChatFormatting.YELLOW);
+		return DonorWarning.line("message." + CreativePaths.MOD_ID + ".donor_missing", where, UpstreamJars.FOLDER, UpstreamJars.VIA_ROMANA_223);
 	}
 }

@@ -110,5 +110,6 @@
   "creativeengineering.train_map.other_train": "For %1$s to leave the track",
   "creativeengineering.train_map.section_taken": "The track ahead is taken",
   "creativeengineering.train_map.section_beyond_taken": "The track past the next signal is taken",
-  "creativeengineering.train_map.fueled": "Fuel boost"
+  "creativeengineering.train_map.fueled": "Fuel boost",
+  "message.creativeengineering.donor_missing": "Creative Engineering keeps the older Create looks in %1$s: the Create 6 looks of the contraption controls, train controls, rope pulley, item hatch and train map need %2$s in the folder %3$s of the game directory. Get it from the official address %4$s and start the game again; Create looks as before until then."
 }

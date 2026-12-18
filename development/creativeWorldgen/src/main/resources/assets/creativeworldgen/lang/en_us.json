@@ -1,3 +1,4 @@
 {
-  "chat.creativeengineering.named_mob.title": "%s the %s"
+  "chat.creativeengineering.named_mob.title": "%s the %s",
+  "message.creativeworldgen.donor_missing": "Creative Worldgen runs on the Farmer's Structures data that ships with the mod in %1$s: the updated structures need %2$s in the folder %3$s of the game directory. Get it from the official address %4$s and start the game again; the structures that ship with the mod stay until then."
 }

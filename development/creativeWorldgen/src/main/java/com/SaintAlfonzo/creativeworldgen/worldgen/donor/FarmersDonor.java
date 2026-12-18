@@ -2,9 +2,12 @@ package com.SaintAlfonzo.creativeworldgen.worldgen.donor;
 
 import com.SaintAlfonzo.creativeworldgen.shared.BuiltInPacks;
 import com.SaintAlfonzo.creativeworldgen.shared.DonorJars;
+import com.SaintAlfonzo.creativeworldgen.shared.DonorWarning;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraftforge.event.AddPackFindersEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.fml.loading.FMLPaths;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -38,6 +41,12 @@ public final class FarmersDonor {
 	/** Sorts before KubeJS's own pack ids, so KubeJS data still wins over this one. */
 	static final String PACK_ID = "farmers_structures_donor";
 
+	/** The chat line of a missing donor jar (missing-upstream-warning.md): once per player per session. */
+	private static final DonorWarning WARNING = new DonorWarning("message." + com.SaintAlfonzo.creativeworldgen.CreativeWorldgen.MOD_ID + ".donor_missing",
+			FOLDER, UpstreamJars.FARMERS_STRUCTURES);
+	/** Set when the data pack was built without the donor (missing, wrong file, or unreadable). */
+	private static volatile boolean jarMissing;
+
 	private static Map<String, byte[]> translated;
 
 	private FarmersDonor() {
@@ -46,6 +55,13 @@ public final class FarmersDonor {
 	public static void onAddPackFinders(AddPackFindersEvent event) {
 		BuiltInPacks.addMemory(event, PackType.SERVER_DATA, PACK_ID, "Farmer's Structures 1.0.6 data, translated in memory from the donor jar",
 				Pack.Position.TOP, FarmersDonor::files);
+	}
+
+	/** On a player's login (the server side of a single-player world too): one yellow chat line when the donor is off. */
+	public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+		if (jarMissing && event.getEntity() instanceof ServerPlayer player) {
+			WARNING.tell(player.getUUID(), DonorWarning.where(player.server.isDedicatedServer()), player::sendSystemMessage);
+		}
 	}
 
 	/** Built once per game start, on the first read (the registries are complete by then). */
@@ -61,6 +77,7 @@ public final class FarmersDonor {
 		// fetches a missing or wrong jar first (plan_update_pipeline.md R10); what is left is a warning, not a stop
 		String problems = DonorJars.fetchMissing(FOLDER, UpstreamJars.FARMERS_STRUCTURES);
 		if (!problems.isEmpty()) {
+			jarMissing = true;
 			LOG.warn("Farmer's Structures runs on its installed 1.0.0 data, the donor jar is not usable:{}", problems);
 			return Map.of();
 		}
@@ -75,6 +92,7 @@ public final class FarmersDonor {
 			}
 			return FarmersTranslator.translate(source);
 		} catch (IOException | RuntimeException e) {
+			jarMissing = true;
 			LOG.error("Could not translate {}: Farmer's Structures runs on its installed 1.0.0 data", jar, e);
 			return Map.of();
 		}

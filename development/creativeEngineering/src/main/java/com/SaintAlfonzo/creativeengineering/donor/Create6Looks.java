@@ -4,6 +4,7 @@ package com.SaintAlfonzo.creativeengineering.donor;
 import com.SaintAlfonzo.creativeengineering.CreativeEngineering;
 import com.SaintAlfonzo.creativeengineering.shared.BuiltInPacks;
 import com.SaintAlfonzo.creativeengineering.shared.DonorJars;
+import com.SaintAlfonzo.creativeengineering.shared.DonorWarning;
 import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -21,6 +22,8 @@ import java.util.concurrent.TimeoutException;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddPackFindersEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
@@ -56,6 +59,12 @@ public final class Create6Looks {
 	/** How long the first resource load waits for the download; it goes on in the background for the next start. */
 	private static final long WAIT_MINUTES = 5;
 
+	/** The chat line of a missing donor jar (missing-upstream-warning.md): once per world joined. */
+	private static final DonorWarning WARNING = new DonorWarning("message." + CreativeEngineering.MODID + ".donor_missing",
+			UpstreamJars.FOLDER, UpstreamJars.CREATE_6);
+	/** Set once the pack was read and the donor jar was not usable (missing, wrong file, still downloading, unreadable). */
+	private static volatile boolean jarMissing;
+
 	private static CompletableFuture<String> jarProblems = CompletableFuture.completedFuture("");
 	@Nullable private static Map<String, byte[]> files;
 	private static volatile boolean windowBorrowed;
@@ -77,6 +86,19 @@ public final class Create6Looks {
 		fetch.setDaemon(true);
 		fetch.start();
 		modBus.addListener(Create6Looks::onAddPackFinders);
+		MinecraftForge.EVENT_BUS.addListener(Create6Looks::onLoggingIn);
+		MinecraftForge.EVENT_BUS.addListener(Create6Looks::onLoggingOut);
+	}
+
+	/** One yellow chat line per world joined when the Create 6 looks are off for want of the donor jar. */
+	private static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+		if (jarMissing && event.getPlayer() != null) {
+			WARNING.tell(event.getPlayer().getUUID(), DonorWarning.where(false), event.getPlayer()::sendSystemMessage);
+		}
+	}
+
+	private static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+		WARNING.reset();
 	}
 
 	private static void onAddPackFinders(AddPackFindersEvent event) {
@@ -104,6 +126,7 @@ public final class Create6Looks {
 			problems = "\n  interrupted";
 		}
 		if (!problems.isEmpty()) {
+			jarMissing = true;
 			LOGGER.warn("[creativeengineering] Create 6 looks are off, Create keeps its own: the donor jar is not usable:{}", problems);
 			borrowWindow(out);
 			return out;
@@ -129,6 +152,7 @@ public final class Create6Looks {
 			LOGGER.info("[creativeengineering] Create 6 looks: {} files from {}", out.size(), UpstreamJars.CREATE_6.file());
 		} catch (IOException | RuntimeException e) {
 			LOGGER.error("[creativeengineering] Create 6 looks are off, {} could not be read", UpstreamJars.CREATE_6.file(), e);
+			jarMissing = true;
 			out.clear();
 			trainMap = false;
 			borrowWindow(out);

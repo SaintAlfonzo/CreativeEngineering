@@ -42,10 +42,45 @@ the game, or the mod's own class loading fails), so the line only shows where th
 
 ## Which mods
 
-A list to be found later: walk `tools/donor_fetch/donors.csv` (column `needed_by`) and each mod's `UpstreamJars`
-(grep `new Jar(` under `development/`), then check per mod whether the mod can still load without the file. Candidates
-seen in the donor list: Creative Delight members (Ender's Delight and others), Creative Brewing (Vinery), Creative
-Tempad, Creative Paths (done). Do not implement it in the other mods until the list exists.
+Found 2026-12-17 from `tools/donor_fetch/donors.csv` (`needed_by`) and `grep -rn "new Jar(" development/`. The deciding
+question is where the mod reads the donor: a mod whose constructor calls `UpstreamJars.verifyOrFail()` cannot load
+without it (the game stops at start with the file list), so the warning is not applicable; a mod that only calls
+`DonorJars.fetchMissing` and carries on does load, and gets the line.
+
+| Mod (donor jar) | Reads donor | Decision |
+|---|---|---|
+| Creative Paths (Via Romana 2.2.3) | `Donor.start()` background fetch | Finished earlier: shared builder, own sending (join and per action) |
+| Creative Engineering (Create 6.0.10) | `Create6Looks`, background fetch, falls back to Create's own looks | Applies: line on joining a world (client), key `message.creativeengineering.donor_missing` |
+| Creative Worldgen (Farmer's Structures 1.0.6) | `FarmersDonor`, `fetchMissing` at first data read, falls back to the Farmer's Structures 1.0.0 data | Applies: line on a player's login (server side, so single-player too), key `message.creativeworldgen.donor_missing` |
+| Creative Brewing, Vinery (two jars) | `verifyOrFail()` in the constructor | Not applicable: cannot load, early stop stays |
+| Creative Delight members Ender's Delight Additions, Golden Food, Miner's Delight (two jars), Oceanic Delight, Roll Delight | `verifyOrFail()` in each constructor | Not applicable: cannot load, early stop stays |
+| Creative Delight Shipping Bin (Farming for Blockheads) | `verifyOrFail()` in `ShippingBin` | Not applicable: cannot load, early stop stays |
+| Backported Tempad (Tempad 3.0.4) | `verifyOrFail()` in `Tempad` | Not applicable: cannot load, early stop stays |
+
+No other jar has a `new Jar(` line (the Ender's Delight copy under `moved_code_backup` is an old backup, not built).
+
+## How it is built
+
+- `development/shared/upstream/ce/shared/DonorWarning.java` (compiled into each jar under its own package, next to
+  `DonorJars`, so every jar consuming the `upstream` module carries it): one instance per mod,
+  `new DonorWarning("message.<modid>.donor_missing", folder, jar)`. `line(where)` is the yellow component with the four
+  arguments and the aqua underlined `OPEN_URL` link; the static `line(key, where, folder, jar)` is for a caller that keeps
+  its own sending (Creative Paths); `where(dedicatedServer)` gives "the server" or "your game"; `tell(uuid, where, send)`
+  sends at most once per player until `reset()` (a client leaving a world).
+- Each mod keeps a `volatile boolean` set when its donor-reading code finds the jar unusable (missing, wrong sha1, still
+  downloading, unreadable), sends the line on login, and keeps its feature off exactly as before (Create's own looks,
+  the Farmer's Structures 1.0.0 data). Nothing else changes.
+- Offline check: `tools/test_donor_warning.sh` (components, link, once-per-player rule).
+
+### Tests (live, owner)
+
+- [ ] **UPW-01 Create 6 donor line:** move `create-1.21.1-6.0.10.jar` out of `upstream/`, start with
+  `-Dcreativeengineering.donorjars.nofetch=true` (or offline) and join a world -> one yellow chat line names the file and
+  folder, the aqua underlined address opens the Modrinth page on a click, the older Create looks show; rejoining a world gives
+  the line once more; with the jar in place there is no line.
+- [ ] **UPW-02 Farmer's Structures donor line:** the same for `FarmersStructures-1.0.6-1.21.1_neoforge.jar` on a single-player
+  world and on a dedicated server ("the server") -> one line per player per session, the structures stay on the 1.0.0 data
+  that ships with the mod.
 
 Row: `publish-readiness #12`.
 See also: [upstream-jar-distribution-policy](upstream-jar-distribution-policy.md).
