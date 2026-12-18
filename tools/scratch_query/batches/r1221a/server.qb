@@ -655,8 +655,9 @@ sleep 6
 > zmisc mca mcvown mcvtwo armor
 sleep 8
 > cdevtest entities 93400 -60 28000 5 type=mca:male_villager nbt
-expect verb=entities type=mca:male_villager .*ArmorItems:\[\{\},\{\},\{Count:1b,id:"minecraft:iron_chestplate"\},\{\}\]
-expect verb=entities type=mca:male_villager .*"creativecompat:clothes":\{chest_armor:"minecraft:iron_chestplate",.*feet:\{Count:1b,id:"minecraft:leather_boots"\}.*version:3
+# NBT quotes come escaped (\") and items carry ForgeCaps (Cold Sweat): match loosely (r1221h)
+expect verb=entities type=mca:male_villager .*ArmorItems:\[\{\},\{\},\{Count:1b,.{0,200}?minecraft:iron_chestplate.{0,40}?\},\{\}\]
+expect verb=entities type=mca:male_villager .*creativecompat:clothes\\?":\{chest_armor:\\?"minecraft:iron_chestplate\\?",feet:\{.{0,200}?minecraft:leather_boots.{0,60}?version:3
 > pbot remove mcvown
 > kill @e[tag=mcvtwo]
 sleep 2
@@ -758,7 +759,7 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item
 @@reviewed 2026-12-17
 @@jars creativepaths creativecommon creativedevtools
 @@sources feature_writeup/briefs/misc_2026-12-17.md feature_writeup/design_via_romana_addon.md feature_writeup/design_desire_paths.md
-@@code development/build_jars.csv
+@@code development/creativePaths kubejs/data/creativepaths/kubejs tools/paths_test
 @@prep difficulty=easy spawn-animals=false spawn-monsters=false allow-flight=true
 
 ## SQ-CPT-01 | An old 1.1.3 link is read once as a dashed edge; broken data is ignored

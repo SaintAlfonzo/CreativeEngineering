@@ -419,3 +419,6 @@ Rerun next session: SQ-VH-32, SQ-AFK-02, SQ-AFK-03, SQ-CMP-70, SQ-CMP-71 (CMP-71
 | SQ-AFK-03 | PASS (r1221e) | Compat 7cf6667ef with the chunk hold: far chunk unloads in the test and returns, the player's own chunk stays loaded |
 | SQ-VH-32 | PASS (r1221e) | cow 1000 -> 976 -> 940 health with Corrosive; flesh mob 20 of 20, no Corrosive |
 | CQ-PRT-10 | OWNER (r1221fc) | the walk now ends in the Nether (1087.5 60 20.5, `minecraft:the_nether`); the looks stay with the owner, pictures in `test_captures/judgement/qrun_r1221a_client_res/CQ-PRT-10_*.png` |
+| SQ-CMP-70 | PASS (r1221g) | session 2 jars 7b171ce90: access rules unchanged |
+| SQ-CMP-71 | PASS by reading (r1221h) | chestplate worn (ArmorItems slot 2), `creativecompat:clothes` holds the chest_armor marker and the leather boots in the feet slot, version 3; drops once at death. r1221g lost the villager (it walked off); r1221h's two expects missed escaped quotes and Cold Sweat ForgeCaps, now loosened |
+| CQ-CMP-70 | FAIL -> layout fix in progress | the screen opens ([open](../../test_captures/judgement/r1221gc/look/CQ-CMP-70_screen_open.png)), but the worn area tiles the chest texture's title band, which in Engineers GUIs holds a plaque: stray plaques behind Armor and Clothes, the temperature level over the title, "Clothes" into the first slot (owner, 2026-12-17) |
