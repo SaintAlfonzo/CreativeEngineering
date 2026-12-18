@@ -977,6 +977,7 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - The capture client needs `serve --xmx 6G --drop "DistantHorizons*"` with the full pack: the 4 GB default runs out of heap while the world opens (2026-12-16); keep Distant Horizons only for rows that test it.
 - `{"use": true}` uses the held item, not the block or entity in view: light a portal or talk to a villager with `{"press": "key.use"}`.
 - Forge 1.19.2 never calls `ForgeHooks.onPickBlock`; pick block runs in `Minecraft.pickBlock`. Hook the latter.
+- The driver lets go of the virtual mouse and held modifiers at the end of every `do` line: a `hover` and the `press`, `click` or `type_into` that needs it go in the same `do` list (CQ-PET-10, 2026-12-17).
 - `summon` with NBT skips the mob's own spawn setup: a Minecraft Comes Alive villager then has no skin (purple and black).
   Summon it plain, then `data merge`.
 

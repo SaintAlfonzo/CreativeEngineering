@@ -42,11 +42,10 @@ do {"wait": "chunks"}
 do {"wait": 20}
 > item replace entity @s hotbar.0 with minecraft:diamond_sword{display:{Name:'{"text":"Shareblade"}'},Enchantments:[{id:"minecraft:sharpness",lvl:5s}]}
 do {"wait": 120}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"slot": 36}}, {"wait": 5}]
-do [{"press": "t", "shift": true}, {"wait": 10}, {"press": "t", "shift": true}, {"wait": 10}]
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"slot": 36}}, {"wait": 5}, {"press": "t", "shift": true}, {"wait": 10}, {"press": "t", "shift": true}, {"wait": 10}]
 do {"assert_screen": "InventoryScreen"}
 do {"wait": 120}
-do [{"press": "t", "shift": true}, {"wait": 10}]
+do [{"hover": {"slot": 36}}, {"wait": 5}, {"press": "t", "shift": true}, {"wait": 10}]
 do [{"screen": "close"}, {"wait": 5}]
 do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}]
 shot line hide=keep_chat
@@ -143,13 +142,13 @@ do {"wait": 20}
 do {"wait": 120}
 do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"slot": 20}}, {"wait": 5}]
 shot before
-do [{"press": "t", "shift": true}, {"wait": 10}]
+do [{"hover": {"slot": 20}}, {"wait": 5}, {"press": "t", "shift": true}, {"wait": 10}]
 shot empty
 do [{"hover": {"slot": 36}}, {"wait": 5}, {"press": "t", "shift": true}, {"wait": 10}]
 shot filled
 do {"wait": 120}
 do [{"widgets": true}, {"jei_search": ""}, {"hover": {"slot": 36}}, {"wait": 5}]
-do {"type_into": null, "text": "T", "clear": false}
+do [{"hover": {"slot": 36}}, {"wait": 5}, {"type_into": null, "text": "T", "clear": false}]
 do {"wait": 10}
 shot search
 do {"jei_search": ""}

@@ -14,6 +14,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -38,6 +40,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -87,6 +90,8 @@ public final class AfkTests {
 
 	private static final Map<UUID, Session> SESSIONS = new HashMap<>();
 	private static final Map<UUID, Activity> ACTIVITY = new HashMap<>();
+	private static final Map<UUID, AfkHold> HOLDS = new HashMap<>();
+	private static final TicketType<ChunkPos> HOLD = TicketType.create("creativecompat_afk", Comparator.comparingLong(ChunkPos::toLong));
 	private static final Random RANDOM = new Random();
 	private static int nextId = 1;
 
@@ -220,9 +225,33 @@ public final class AfkTests {
 		player.refreshTabListName();
 	}
 
-	/** The chunk tracking reads ChunkMap.skipPlayer again (AfkSkipPlayerMixin). */
+	/**
+	 * The chunk tracking reads ChunkMap.skipPlayer again (AfkSkipPlayerMixin), and the 3 x 3 chunks around a player in the
+	 * test get a ticket of their own. Skipping drops the player's own ticket, and Immersive Portals adds none for chunks it
+	 * had already sent as directly loaded (its loader of IPAfkChunkLoaderMixin), so the player's chunk unloaded under
+	 * them (SQ-AFK-03, r1221c).
+	 */
 	private static void chunksChanged(ServerPlayer player) {
+		release(player.getUUID());
+		if (skipChunks(player) && player.level instanceof ServerLevel level) hold(player, level);
 		if (player.level instanceof ServerLevel level) level.getChunkSource().move(player);
+	}
+
+	private static void hold(ServerPlayer player, ServerLevel level) {
+		ChunkPos pos = player.chunkPosition();
+		level.getChunkSource().addRegionTicket(HOLD, pos, AfkHold.RADIUS, pos);
+		HOLDS.put(player.getUUID(), new AfkHold(level, pos));
+	}
+
+	private static void release(UUID player) {
+		AfkHold h = HOLDS.remove(player);
+		if (h != null) h.level().getChunkSource().removeRegionTicket(HOLD, h.pos(), AfkHold.RADIUS, h.pos());
+	}
+
+	/** The held chunks follow a player in the test who is moved, or changes dimension. */
+	private static void followHold(ServerPlayer player) {
+		AfkHold h = HOLDS.get(player.getUUID());
+		if (h != null && !h.at(player.level, player.chunkPosition())) chunksChanged(player);
 	}
 
 	private static void dropTargets(ServerPlayer player) {
@@ -255,6 +284,7 @@ public final class AfkTests {
 			Session s = SESSIONS.get(player.getUUID());
 			if (s != null) {
 				if (s.state == State.TESTING && now - s.started >= ignore) markAfk(player, s);
+				followHold(player);
 			} else if (idle > 0 && now - a.last >= idle && selfTested(player)) {
 				start(player);
 			}
@@ -284,6 +314,7 @@ public final class AfkTests {
 	@SubscribeEvent
 	public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
 		SESSIONS.remove(event.getEntity().getUUID());
+		release(event.getEntity().getUUID());
 		ACTIVITY.remove(event.getEntity().getUUID());
 	}
 
@@ -291,6 +322,7 @@ public final class AfkTests {
 	public static void onStopped(ServerStoppedEvent event) {
 		SESSIONS.clear();
 		ACTIVITY.clear();
+		HOLDS.clear();
 	}
 
 	@SubscribeEvent
