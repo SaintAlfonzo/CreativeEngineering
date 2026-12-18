@@ -17,8 +17,7 @@ D136 in [plan_scratchpad_1214_decisions.md](../../feature_writeup/plan_scratchpa
 - Upstream: Create: Vibrant Vaults 0.2.0+1.20.1 (ZLT), Modrinth version gXaE3F6E. Jar sha1
   8f9bacf3e48b1792cd185048b453c22696312c7a, sources jar sha1 60caa6806ae5738145984f59b186b6943522f285, both in
   `DecompiledMods/create_vibrant_vaults-0.2.0/` (git-ignored; read only, nothing run from them).
-- MIT (mods.toml `license="MIT"`; neither jar has a license file; copyright line "Copyright (c) 2024 ZLT" as the
-  repository shows it, see the [renders README](../../feature_writeup/renders/item_vault_containers/README.md)).
+- MIT (mods.toml `license="MIT"`; neither jar has a license file; upstream's MIT text is the unfilled template, no holder or year named, see the [renders README](../../feature_writeup/renders/item_vault_containers/README.md)).
   `NOTICE-upstream-MIT.txt` keeps the notice; our code is GPL-3.0-only (`LICENSE.txt`); `mod_license=MIT AND GPL-3.0-only`.
 - 0.2.0 is built on Create 0.5.1.j, the pack has 0.5.1.i: every Create class it uses exists in 0.5.1.i with the same
   members (checked by compiling).

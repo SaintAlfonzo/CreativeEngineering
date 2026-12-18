@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Derived from Create: Vibrant Vaults 0.2.0 ct/AbstractItemVaultCTBehaviour, AbstractVerticalItemVaultCTBehaviour and
-// AllSpriteShifts (Copyright (c) 2024 ZLT, MIT; NOTICE-upstream-MIT.txt), themselves Create's ItemVaultCTBehaviour.
+// AllSpriteShifts (by ZLT, MIT; NOTICE-upstream-MIT.txt), themselves Create's ItemVaultCTBehaviour.
 // Port change: one class for every kind, sprite shifts made per kind from VaultKind.sprite (same paths). Client only.
 package net.zlt.create_vibrant_vaults.client;
 

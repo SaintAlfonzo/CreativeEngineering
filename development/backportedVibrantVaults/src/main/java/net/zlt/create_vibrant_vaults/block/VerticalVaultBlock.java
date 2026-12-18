@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Derived from Create: Vibrant Vaults 0.2.0 block/AbstractVerticalItemVaultBlock and the 51 upright blocks (Copyright (c)
-// 2024 ZLT, MIT; NOTICE-upstream-MIT.txt). Port changes: PORT_NOTES.md section 3.
+// Derived from Create: Vibrant Vaults 0.2.0 block/AbstractVerticalItemVaultBlock and the 51 upright blocks (by ZLT,
+// MIT; NOTICE-upstream-MIT.txt). Port changes: PORT_NOTES.md section 3.
 package net.zlt.create_vibrant_vaults.block;
 
 import com.simibubi.create.api.connectivity.ConnectivityHandler;

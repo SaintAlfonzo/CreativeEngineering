@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Derived from Create: Vibrant Vaults 0.2.0 item/AbstractItemVaultItem and AbstractVerticalItemVaultItem (Copyright (c)
-// 2024 ZLT, MIT; NOTICE-upstream-MIT.txt), themselves Create's ItemVaultItem. Port changes: one class for both
+// Derived from Create: Vibrant Vaults 0.2.0 item/AbstractItemVaultItem and AbstractVerticalItemVaultItem (by ZLT,
+// MIT; NOTICE-upstream-MIT.txt), themselves Create's ItemVaultItem. Port changes: one class for both
 // orientations; the container tooltip (R94).
 package net.zlt.create_vibrant_vaults.item;
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Derived from Create: Vibrant Vaults 0.2.0 block/AllBlocks and block/entity/AllBlockEntityTypes (Copyright (c) 2024 ZLT,
+// Derived from Create: Vibrant Vaults 0.2.0 block/AllBlocks and block/entity/AllBlockEntityTypes (by ZLT (upstream MIT text names no holder or year),
 // MIT; NOTICE-upstream-MIT.txt): the same 101 ids and block properties, registered in one loop over VaultKind.ALL.
 package net.zlt.create_vibrant_vaults.block;
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Derived from Create: Vibrant Vaults 0.2.0 block/AbstractItemVaultBlock and the 50 lying per-color blocks (Copyright (c)
-// 2024 ZLT, MIT; NOTICE-upstream-MIT.txt). Port changes (PORT_NOTES.md section 3): extends Create's ItemVaultBlock, so
+// Derived from Create: Vibrant Vaults 0.2.0 block/AbstractItemVaultBlock and the 50 lying per-color blocks (by ZLT,
+// MIT; NOTICE-upstream-MIT.txt). Port changes (PORT_NOTES.md section 3): extends Create's ItemVaultBlock, so
 // Create's movement check (BlockMovementChecks: "instanceof ItemVaultBlock") and drop code cover it without upstream's
 // mixins; one class for every kind.
 package net.zlt.create_vibrant_vaults.block;

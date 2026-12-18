@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Derived from Create: Vibrant Vaults 0.2.0 block/entity/AbstractItemVaultBlockEntity and
-// AbstractVerticalItemVaultBlockEntity (Copyright (c) 2024 ZLT, MIT; NOTICE-upstream-MIT.txt). Port changes
+// AbstractVerticalItemVaultBlockEntity (by ZLT, MIT; NOTICE-upstream-MIT.txt). Port changes
 // (PORT_NOTES.md section 3): extends Create's ItemVaultBlockEntity, so Create's MountedStorage (contraptions, trains)
 // takes it as a vault without upstream's mixin; overrides only what Create ties to its own vault block and type.
 package net.zlt.create_vibrant_vaults.block;

@@ -10,12 +10,13 @@ upstream parts, including the textures, models, blockstates, lang file and loot 
 jar. Every deviation from 0.2.0 is listed in PORT_NOTES.md.
 
 Upstream's license: the 0.2.0 jar declares license="MIT" in META-INF/mods.toml and ships no license file; the
-repository and Modrinth name the MIT License, copyright line "Copyright (c) 2024 ZLT". The MIT License text:
+repository and Modrinth name the MIT License. Its text is the unfilled template (the year and holder are left as
+placeholders, no holder or year is named); the mod authors are ZLT (mods.toml `authors`). The MIT License text as upstream gives it:
 
 -------------------------------------------------------------------------------------------------------
 MIT License
 
-Copyright (c) 2024 ZLT
+Copyright (c) <year> <copyright holders>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

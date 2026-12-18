@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Derived from Create: Vibrant Vaults 0.2.0 mixin/ItemVaultBlockIWrenchableMixin (Copyright (c) 2024 ZLT, MIT;
+// Derived from Create: Vibrant Vaults 0.2.0 mixin/ItemVaultBlockIWrenchableMixin (by ZLT, MIT;
 // NOTICE-upstream-MIT.txt). Port change: a Forge event before the wrench's own use instead of a mixin into Create.
 package net.zlt.create_vibrant_vaults;
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Derived from Create: Vibrant Vaults 0.2.0 CreateVibrantVaults (Copyright (c) 2024 ZLT, MIT; NOTICE-upstream-MIT.txt).
+// Derived from Create: Vibrant Vaults 0.2.0 CreateVibrantVaults (by ZLT, MIT; NOTICE-upstream-MIT.txt).
 // Port changes (PORT_NOTES.md): one registration loop; the built-in "Legacy Vaults" resource pack is not ported (D134);
 // the wrench event replaces upstream's ItemVaultBlock mixin.
 package net.zlt.create_vibrant_vaults;
