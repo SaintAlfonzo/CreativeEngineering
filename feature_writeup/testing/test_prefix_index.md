@@ -71,7 +71,7 @@ same pass as the renames.
 |---|---|---|---|---|
 | `ABD-` | [abnormals_delight.md](../abnormals_delight.md) | CQ-ABD (1), SQ-ABD (5) |  |  |
 | `AE-` | [armor_effects.md](../armor_effects.md) |  | briefs/potions_effects.md |  |
-| `AFK-` | [briefs/misc_2026-12-17.md](../briefs/misc_2026-12-17.md) | CQ-AFK (1), SQ-AFK (4) | move to the AFK test's writeup when built | new 2026-12-17, drafted tests |
+| `AFK-` | [creative_compat.md](../creative_compat.md) | CQ-AFK (1), SQ-AFK (4) | briefs/misc_2026-12-17.md | new 2026-12-17, the AFK test (`misc-gameplay #11`); tests moved into the writeup 2026-12-17 |
 | `AL-` | [alcohol.md](../alcohol.md) |  | briefs/alcohol_brewinport.md |  |
 | `AR-` | [archery.md](../archery.md) |  |  |  |
 | `ATM-` | [creative_atmosphere.md](../creative_atmosphere.md) | SQ-ATM (2) |  | the old-save check of the merge (batches r1216e) |
@@ -99,7 +99,7 @@ same pass as the renames.
 | `CNS-` | [comfort_nourishment.md](../comfort_nourishment.md) | SQ-CNS (3) |  | the Common namespace wave 9 rows that used `SQ-CNS-` are `SQ-CSN-` (section 2) |
 | `CORN-` | [corn_delight.md](../corn_delight.md) | CQ-CORN (1), SQ-CORN (9) |  | new 2026-11-16, was CN- (README only; cans.md owns CN-); queue SQ-CN and CQ-CN become SQ-CORN, CQ-CORN |
 | `CP-` | [can_parity.md](../can_parity.md) | SQ-CP (1) |  |  |
-| `CPT-` | [design_via_romana_addon.md](../design_via_romana_addon.md) | CQ-CPT (2), SQ-CPT (4) | design_desire_paths.md, briefs/misc_2026-12-17.md; move to the Creative Paths writeup when built | new 2026-12-17, drafted tests |
+| `CPT-` | [creative_paths.md](../creative_paths.md) | CQ-CPT (2), SQ-CPT (4) | design_via_romana_addon.md, design_desire_paths.md, briefs/misc_2026-12-17.md | new 2026-12-17, Creative Paths; tests moved into the writeup 2026-12-17 (CPT-04 waits for `mod-integration #213`) |
 | `CR-` | [crops.md](../crops.md) |  | briefs/farming_crops.md, briefs/farming_wild-crops.md |  |
 | `CRN-` | [archive/carnivore.md](../archive/carnivore.md) |  |  |  |
 | `CS-` | [curios_slots.md](../curios_slots.md) | CQ-CS (1), SQ-CS (8) |  |  |
@@ -243,8 +243,9 @@ same pass as the renames.
 | `TX-` | [plan_scratch_testing_expansion.md](../old_plans_need_execute/plan_scratch_testing_expansion.md) | CQ-TX (4), SQ-TX (18) |  | not in the README index yet |
 | `UD-` | [unusual_delight.md](../unusual_delight.md) |  |  |  |
 | `UPG-` | [plan_rowfix_r1118.md](../plans_archive/plan_rowfix_r1118.md) section 4 | SQ-UPG (0) |  | new 2026-11-18: the 1.2.02 upgrade section (a world built on the 1.2.02 jars in `deploy/latest/mods/`, booted on the current jars; owner ruling 1); replaces the dev-jar old-save fixtures |
+| `UPW-` | [missing-upstream-warning.md](../agent_notes/missing-upstream-warning.md) | none |  | new 2026-12-17: missing-donor chat line in every mod that still loads without its upstream jar (publish-readiness #12) |
 | `VB-` | [alcohol_part_b.md](../alcohol_part_b.md) |  | briefs/alcohol_vineryport.md, alcohol.md |  |
-| `VBV-` | [briefs/item_vault_containers.md](../briefs/item_vault_containers.md) | CQ-VBV (1), SQ-VBV (3) | briefs/misc_2026-12-17.md; move to the Vibrant Vaults writeup when built | new 2026-12-17, drafted tests |
+| `VBV-` | [vibrant_vaults.md](../vibrant_vaults.md) | CQ-VBV (1), SQ-VBV (3) | briefs/item_vault_containers.md, briefs/misc_2026-12-17.md | new 2026-12-17, the Vibrant Vaults port; tests moved into the writeup 2026-12-17 |
 | `VD-` | [veggies_delight.md](../veggies_delight.md) |  |  |  |
 | `VH-` | [visceral_heap.md](../visceral_heap.md) | CQ-VH (5), SQ-VH (14) | plan_visceral_heap.md |  |
 | `VJ-` | [vinery_jei.md](../vinery_jei.md) |  |  |  |
@@ -581,3 +582,4 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 - 2026-12-02: `CSW-` added for [cold_sweat.md](../cold_sweat.md) (Cold Sweat integration report).
 - 2026-12-06: plan_cold_sweat.md doc pass: `CSW-H`, `BR-97` to `BR-106` and `SRM-33` to `SRM-38` indexed; `CSW-` and `SRM-` notes updated.
 - 2026-12-16: queue series `SQ-BS-` / `CQ-BS-` added for run 1 of [plan_bug_session_1216.md](../plan_bug_session_1216.md); `BR-98` (surrounded cobwebs) written into [blockrunner.md](../blockrunner.md).
+- 2026-12-17: plan 5 finish: `AFK-`, `VBV-` and `CPT-` owners moved from the brief and design docs to [creative_compat.md](../creative_compat.md), [vibrant_vaults.md](../vibrant_vaults.md) and [creative_paths.md](../creative_paths.md); `CMP-70` to `CMP-74`, `GT-11`, `NP-14`, `NP-15`, `PRT-10`, `SWP-20`, `SWP-21`, `VH-30` to `VH-37`, `FTH-70`, `FTH-71`, `RCL-01` to `RCL-04` defined in their owners.

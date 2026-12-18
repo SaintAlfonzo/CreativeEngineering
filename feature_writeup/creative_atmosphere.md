@@ -123,6 +123,17 @@ tools/test_world/build_temperature_world.sh WORKDIR` saves them as a superflat w
 `tools/test_world/temperature_test_world.zip` (unpack into `saves/`). The plots are written by
 [gen_temperature_plots.py](../tools/test_world/gen_temperature_plots.py).
 
+### 3.3 Villager temperature from the clothes slots (`mob-and-block-tweaks #11`, D156, D159; built 2026-12-17)
+
+An MCA villager has four clothes slots next to its armor slots ([design_mca_villager_inventory.md](design_mca_villager_inventory.md) 7).
+`temperature/VillagerOutfit` reads the clothes slots when MCA and Creative Compat are loaded, else the armor slots: temperature comes only
+from the clothes slots, the armor slot never counts, an empty clothes slot counts nothing; sewn insulation and Felsic pieces follow, and so does
+`MobTemperature.dressVillager`, which puts clothing into the clothes slots instead of the armor slots (Creative Compat's `McaArmorKeepsClothesMixin` is cut down to the armor moves). The
+villager screen's level reads the same value. Players and villagers without clothes slots keep their rule (armor counts, a cosmetic slot
+overrides); an MCA zombie villager follows the villager rule (agent default, 2026-12-17). The warm-feet check (`SnowLayers`) and the freeze
+immune check (`SnowFrost`) count the clothes slots as well as the armor slots (D159). **R109 (2026-12-17) revises this:** armor in the armor
+slots will apply temperature effects like clothing; code to follow. Tests: CMP-74 in [creative_compat.md](creative_compat.md).
+
 ## 4. Tests
 
 - **SQ-ATM-01** Old save: a world made with the two old jars, then loaded with the merged one: season and day count the same;
@@ -152,6 +163,7 @@ tools/test_world/build_temperature_world.sh WORKDIR` saves them as a superflat w
 
 ## 5. History
 
+- 2026-12-17: villager temperature from the clothes slots (3.3, `mob-and-block-tweaks #11`, D156); R109 revises it.
 - 2026-12-17: plan 2 built, tested 2026-12-17 (r1218a, owner looks open): blizzards everywhere it snows (`temperature #153`), rooms to 12000 blocks
   (`#136`), wall Thermometer, upside-down item and `bothIcons` (`#150`, `#160`), Frost Immunity, body limits, Spicy as a
   steady burn, burning hearts, Heat Immunity removed (`#130`); sections 3 to 3.2.

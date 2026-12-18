@@ -548,6 +548,26 @@ save and load).
 | `particles`, `pulseInterval`, `pulseCount`, `dripChance`, `bigDripInterval`, `bigChunkChance`, `ringInterval`, `ringPoints` | true, 40, 12, 0.25, 10, 0.3, 4, 2 | particles |
 | `hoverMin`, `hoverMax`, `wallClearance`, `nudge` | 1, 3, 3, 1.0 | floating |
 
+### 12.1 Colony awareness (`mod-integration #200`, built 2026-12-17)
+
+Design: [plan_flesh_2.md](plan_flesh_2.md) section 7, approved with R84 (D80 to D82) and R104 (D130, D131). Code: `incubator/Awareness`,
+`AwarenessRules`, `InvestigateGoal`, `IncubatorEvents`, `IncubatorSpawning`, `IncubatorCommand`; config `[awareness]` in
+`config/creativeflesh-common.toml` (`CFConfig.AWARENESS`).
+
+| Part | How it works |
+|---|---|
+| Who notices | the main claiming the chunk; outside every claim the nearest main in range. A big main in range silences small ones (R13, D130); when it dies the last small one reacts |
+| Range | `smallRange` 70, `bigRange` 210 blocks (R43) |
+| Trigger | `fleshTouches` 10 different flesh blocks (`#creativeflesh:conversion_ground`) broken or stepped on by one player, or one attack on a flesh mob. Survival players only. Stepped on: the block under a player on the ground, looked at twice a second, so standing still counts once (D131); the check starts only in claimed chunks and each player has their own cooldown (R104, code to follow) |
+| Spot | the 32 x 32 x 32 cube of the last trigger; a hotbar message ("The flesh has noticed you.") and an update only from a different cube |
+| Forgetting | `forgetTicks` 72000, 3 days (R43) |
+| Mobs | loaded flesh mobs in range without a target walk to the spot at `investigateSpeed` 1.0, look around, then return to normal (`mobsInvestigate`); emerging, floating and big mobs are skipped |
+| Spawns | `IncubatorSpawning.findFace` prefers the valid flesh face nearest the spot; while the spot is fresh and a player is near the tries come twice as often, using at most `extraSpawnShare` 0.5 of the tank (D81) |
+| Saving | with the incubator data: per main the spot, time and the player counters |
+| Command | `/cflesh awareness` prints `awareness main=ID ... spot=X,Y,Z|none ... messages=N` per main |
+
+Flesh with no incubator in range, such as most natural flesh of the Heap, does nothing.
+
 ## 13. Tests
 
 | ID | Check | Row |
@@ -567,6 +587,8 @@ save and load).
 | FTH-62 | Sinew merged, Elastic Tendon hidden; recolors, hidden items in JEI and tabs | SQ-FTH-62, CQ-FTH-56 |
 | FTH-63 | Harvesting names, enchanting table (Uncommon), items, Silk Touch, JEED text | CQ-FTH-63 |
 | FTH-64 | Harvesting drops per the matrix; bone rolls; no parts without Harvesting or from flesh mobs; the sickle as level I | SQ-FTH-64, SQ-FTH-64b to SQ-FTH-64e |
+| FTH-70 | Awareness trigger and cube: ten broken flesh blocks are noticed, nine are not; the same cube says it once. PASSED 2026-12-17 (r1221a, SQ-FTH-70) | SQ-FTH-70 |
+| FTH-71 | Awareness by attack: a hit on a flesh mob from a survival player is noticed (the row reads no spot after the first hit and a spot after the second), never from a creative one. PASSED 2026-12-17 (r1221b, SQ-FTH-71) | SQ-FTH-71 |
 | FTH-27 | Flesh mob tag and type on the 12 mobs | SQ-FTH-27 |
 | FTH-28 | Effects as on a player | SQ-FTH-28 |
 | FTH-29 | Smite V +12.5 against a flesh mob; Smite text | SQ-FTH-29, CQ-FTH-50 |

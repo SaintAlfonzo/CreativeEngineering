@@ -236,6 +236,37 @@ Tests: SQ-BS-21 and SQ-BS-55 (siege weapons by hand, after a reload and generate
 (collision wait), CQ-BS-41 and CQ-BS-42 (Central Kitchen pages and the Miner's Cooking Guide), CQ-WL-14 (plate counts). Run 1 passed
 SQ-BS-21b; SQ-BS-04 failed on the door lines before the fix. Run 2 (r1217b, 2026-12-17): SQ-BS-21, SQ-BS-55, SQ-BS-50 PASS (SQ-BS-55: whether the cannon keeps its ball is an owner check); SQ-BS-04 not rerun; the CQ-WL-14 plate counts PASS; STRS-35 retest, CQ-BS-41 and CQ-BS-42 still open.
 
+### 1.2 Plan 5 additions (2026-12-17, [plan_scratchpad_1214.md](plan_scratchpad_1214.md) parts 4, 8 and 9)
+
+| Part | What it does | Row |
+|---|---|---|
+| `afk/AfkTests`, `AfkPuzzle`, `AfkHold`, `client/AfkScreen`, mixins `AfkSkipPlayerMixin`, `IPAfkChunkLoaderMixin`, `AfkSleepStatusMixin` | The AFK test (below) | `misc-gameplay #11` |
+| `portals/NetherPortalView`, `PortalLimits` | The client option `netherPortalView` closes the view through Nether portals ([immersive_portals.md](immersive_portals.md) 2.5) | `tnt-and-portal #42` |
+| `villagers/`, `compat/VillagerAccess`, `compat/VillagerClothes`, `client/VillagerInventoryScreen`, `VillagerClothesRender`, mixins `McaVillagerAccessMixin`, `McaVillagerDropsMixin` | MCA villager inventory, armor and clothes ([design_mca_villager_inventory.md](design_mca_villager_inventory.md)) | `mob-and-block-tweaks #11` |
+| L2 Library attribute line | Enchanting Aptitude text on the Attributes screen ([nether_portal.md](nether_portal.md) 2.4) | `tnt-and-portal #44` |
+
+**AFK test** (D113, D137, D138; R20, R74; server config `[afk]` in `config/creativecompat-common.toml`): `idleMinutes` 10 (0 = off) without
+moving, looking or acting (`getLastActionTime` and keys) gives a survival or adventure player a 3 x 3 grid of vanilla item icons with the
+line "click the boats" (boats of every wood and chest boats, minecarts of five kinds, or the bell), the world behind it blurred (vanilla
+`shaders/post/blur.json`). A right answer ends it; a wrong one starts a new test, and after `maxFailures` 5 the player is let through.
+Left for `ignoreSeconds` 60 the player is AFK: "[AFK]" in the tab list, counted as asleep for the sleep count but only while somebody
+really sleeps (R20 and R74 contradict each other; this meets both), no experience orbs and no fishing catch. A death, a disconnect or a hit
+by a player ends the test.
+
+- **Mobs:** `LivingChangeTargetEvent` cancels new targets and the current ones are dropped once at the start.
+- **Chunks** (`unloadChunks`, default on): while the test is open the chunks around the player unload. Two places, both needed:
+  `ChunkMap.skipPlayer` answers true (`AfkSkipPlayerMixin`), and Immersive Portals' `ChunkVisibility.getBaseChunkLoaders`, which loads by
+  its own list and cancels the game's, returns nothing (`IPAfkChunkLoaderMixin`). Other players' and forced chunks stay. **The player's own chunk
+  stays loaded**: Immersive Portals adds no ticket for chunks it already sent and `skipPlayer` drops the game's player ticket, so
+  `AfkHold` holds a radius 1 region ticket (the player's chunk ticking, the eight around loaded) while chunks are skipped.
+- **Protocol:** `afk` channel; the start message carries id, word, 9 items and seconds left; the answer carries id and 9 bits, at most one a
+  second, only for the open test's id. The right bits never leave the server.
+- **Exempt:** bots and fake players (any subclass of `ServerPlayer`), creative and spectator players, clients without the channel; `/afktest
+  start NAME` still works on anybody. Commands (permission 2): `/afktest start|status|timeout|answer NAME ...`; status prints
+  `[afktest] NAME state=none|testing|afk failures=N`.
+- **Ruled, not built:** R105 (2026-12-17) AFK rules are off in singleplayer; nothing checks for it yet (`misc-gameplay #11`).
+- Captures on a dev client need `idleMinutes = 0`. Not tested: the blur with a shader pack, two real players (sleep with one AFK).
+
 ## 2. Edges to Common and hooks for the jars above (Common never imports Compat)
 
 Compat requires Common; Common names no Compat class. Since 2026-11-23 (PR-CP-12, owner ruling on
@@ -308,6 +339,20 @@ SQ-CMP-17 and CQ-CMP-18 (screenshot look-check), -19, -20.
 Scratch run r1122cc (2026-11-22, [scratch_run_2026-11-22.md](testing/scratch_run_2026-11-22.md) 8, Compat 23c5050d): SQ-CMP-03 to -08, -11 to -13 PASS; SQ-CMP-01 BATCH-FAULT (typed mixin count; fixed 2026-11-22, `cmp_mixin_check.py`); sand-layer recipes without Immersive Weathering FAIL (SQ-CC-03, SQ-CC12-02, SQ-CPP-05, TODO `blockrunner #18`; guarded 2026-11-22, rerun after the Compat rebuild).
 Scratch run r1123cx (2026-11-23, [scratch_run_2026-11-23.md](testing/scratch_run_2026-11-23.md) 10, Compat 2e68d8807, publish gate): 34 rows, PASS 30; SQ-CMP-01 (86 listed, 76 applied, 10 gated), -03 to -08, -11 to -13, -23 to -25, SQ-SMK-18 to -20, SQ-PA-01 to -04, SQ-MT-01, -02, SQ-BPT-01, CQ-BPT-01, -03 PASS; SQ-NS-01 FAIL (nightstand with a hopper below takes nothing, TODO `decor-and-framed-blocks #3`); SQ-SG-02, -03 FAIL (no grass spreads, controls included, TODO `creative-calendar #2`); CQ-TSL-02 shots for the owner.
 
+Plan 5 (2026-12-17, [run doc](testing/scratch_run_2026-12-17.md) 13 to 18; rows `tools/scratch_query/batches/r1221a/`):
+
+- [x] **AFK-01 Answers:** start the test with `/afktest start`, answer right -> no test; four wrong answers -> still testing; the fifth -> none. *2026-12-17 scratch server PASSED (r1221b, SQ-AFK-01).*
+- [x] **AFK-02 Mobs:** a zombie beside a player in the test -> no damage while the test is open, damage within 15 s after it. *PASSED by reading (r1221c, SQ-AFK-02: the zombie hit 3 s after the answer).*
+- [x] **AFK-03 Chunks:** a far chunk is loaded, unloaded in the test, loaded again; the player's own chunk is always loaded. *PASSED (r1221e, SQ-AFK-03, after the chunk hold).*
+- [x] **AFK-04 Sleep:** an AFK player does not hold up the night and cannot end it alone -> still night after the first part, morning after the second. *PASSED (r1221b, SQ-AFK-04).*
+- [ ] **AFK-05 Look:** `/afktest start` on a client, click two items and send, then answer right -> a 3 x 3 grid centered on a blurred world, one line naming one kind of item; still open after the wrong answer; closed after the right one. Owner look CQ-AFK-01 ([user_checks.md](testing/user_checks.md)).
+- [ ] **AFK-06 Singleplayer:** play singleplayer idle for the configured time -> no test (R105; not built).
+- [x] **CMP-70 Villager access:** a stranger's inventory, armor and sethome commands are refused; a creative player beside the villager gets the menu; the far command from a creative bot 40 blocks away is refused. *PASSED (r1221c, r1221g, SQ-CMP-70).*
+- [x] **CMP-71 Villager armor and drops:** a villager with an iron chestplate in storage and leather boots as clothes, armor on, killed -> chestplate in the armor slot (marked as armor), boots in the feet clothing slot (data version 3), exactly one chestplate and one pair of boots on the ground. *PASSED by reading (r1221h, SQ-CMP-71).*
+- [ ] **CMP-72 Villager screen:** open a villager's inventory with MCA's button as a creative player -> 27 storage, 4 armor and 4 clothes slots, the villager, its temperature, the armor setting; hover the empty helmet slot and the Clothes plaque for tooltips; the chestplate is drawn on the villager outside. Owner look CQ-CMP-70 (third round r1221oc; [design_mca_villager_inventory.md](design_mca_villager_inventory.md) 7).
+- [ ] **CMP-73 Weather clothing:** a cold villager with a warm piece in storage, and one with it only in a home chest -> it changes within 10 s, one piece at a time, the old piece to storage. Not run.
+- [ ] **CMP-74 Temperature from clothes:** rerun SQ-CSW-247 and CQ-ATM-03 with the clothes-slot rule (D156). Not judged yet; R109 changes the rule again.
+
 Frozen corpses (2026-12-06, `biomes #21`): **CMP-53** look: summon or find frozen corpses of each look (CWG-16) ->
 a stray without clothes, frost on the legs only while boots are in it and on the upper arms only while a chestplate is
 (taking a piece out takes its frost), a Frostbitten with and without the frost layer, all lying; WTHIT and the name say
@@ -347,6 +392,7 @@ and takes no shock), client looks CQ-MOB-FEATHER-02 and CQ-NB-04 ([user_checks.m
 
 ## 5. History
 
+- 2026-12-17: plan 5: AFK test, closed Nether portal view option, villager inventory screen, access guard, clothes and armor slots (1.2; `misc-gameplay #11`, `tnt-and-portal #42`, `mob-and-block-tweaks #11`).
 - 2026-12-17: siege fuse, bleed-out attacker, Dramatic Doors recipes, ready-chunk skips, Armor Trims and cycling JEI pages (1.1).
 - 2026-12-16: chicken feathers, crows on wires, soapy air, hotbar lines, flowing splashes (section 1, last entry).
 - 2026-12-15: inventory screens and worn items (section 1, last entry; plan_curios_inventory.md steps 3 and 5 to 8).

@@ -254,6 +254,22 @@ Piglins stay neutral and pick the pieces up. The armor takes trims (2.10). Art: 
 run through `palette_swap.py` with MCA Reborn's rose gold ingot palette (owner, 2026-12-16), sticks kept; rows in `sources.csv`,
 [sheet](renders/rose_gold_gear/sheet.png). No horse armor and no shears.
 
+### 2.12 Witch hats: novice and master (`gear-tuning #7`, built 2026-12-17)
+
+Creative Atmosphere (`mobs/witchhat/WitchHatRules`, `WitchHats.Material`). Two tiers (R8, R75, D100): the novice hat (id
+`apprentice_witch_hat`, shown as "Novice Witch Hat", was "Apprentice") and the master hats, gold, amethyst and diamond. Armor follows the
+matching helmet, slightly lower; magic cut, durability and enchantability are unchanged.
+
+| Hat | Armor | Toughness | Magic damage cut |
+|---|---|---|---|
+| Novice (leather helmet value) | 1 [2] | 0 | 10 % |
+| Gold | 2 | 0 | 25 % |
+| Amethyst (between gold and diamond) | 2 | 1 | 25 % |
+| Diamond | 3 | 2 | 25 % |
+
+There is no iron hat (D101), so R75's iron value has no hat to go on. `MobRules` gives witches a hat, so a witch's armor changes with it;
+`tools/temperature_test` `MobRulesTest` holds the numbers. The new high-tier hats (sculk, End, Nether, Botania) are pinned (`gear-tuning #8`).
+
 ## 3. What the pack changes
 
 - **Stats at startup:** `tune_tools.js` / `tune_armor.js` (`func/`, `// priority: -100` so `global.item` exists)
@@ -484,6 +500,7 @@ Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to
   (rose gold 12), damage bonus 1.5, level 1. Mine iron ore, raw copper ore and stone with a copper pickaxe -> they drop; gold ore and
   diamond ore do not, nor does iron ore with a wooden pickaxe. Delightful's copper knife follows. Enchant
   table: copper tools offer 9 enchantability, rose gold 22. *Server half PASSED in run 1 (SQ-BS-05, 23 checks, r1217).*
+- [ ] **GT-11 Witch hats (`gear-tuning #7`, 2026-12-17):** read the armor attributes of the novice, gold, amethyst and diamond hats -> armor 1, 2, 2, 3; toughness 1 on amethyst and 2 on diamond, none on the other two; the novice hat is named "Novice Witch Hat". *Server half PASSED (r1221a, SQ-GT-310).*
 
 ## 8. History
 
@@ -506,6 +523,7 @@ Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to
 - 2026-11-04: `tuneTools` / `tuneArmor`, armor enchantability, the armor cap, the copper tier and the gear scripts moved to Creative Equipment ([creative_equipment.md](creative_equipment.md)); config tables now in `config/creativeequipment-common.toml`. Same behaviour.
 - 2026-11-21: End gear recipes configurable (`gear/tuning #12`, plan_owner_rows_1120.md G4 / D8): `EchoPiece`, `DragonPiece`,
   `FelsicIngot` in `CEQConfig.Crafting`, `end_gear.js` reads them through `R.cfg` (section 3). Creative Equipment jar installed. GR-45.
+- 2026-12-17: witch hats: novice hat has a leather helmet's armor, gold, amethyst and diamond each their own armor and toughness (2.12, `gear-tuning #7`, Creative Atmosphere). SQ-GT-310 PASS (r1221a).
 
 ## Owner ideas (scratchpad 2026-10-26)
 

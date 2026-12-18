@@ -73,6 +73,21 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
 - Use on a block: if the space in front of the clicked face is air, places Dark Fire there and takes 1 durability.
   **Any block, anywhere** (F1). Not on non-air spaces.
 
+### 2.4 Enchanting Aptitude: the first failed light (`tnt-and-portal #44`, built 2026-12-17)
+
+The first failed portal a player lights by hand gives +5 **Enchanting Aptitude** (R53, R73, D102, D103), once, kept through death.
+Creative Magic: attribute `creativemagic:enchanting_aptitude` (default 0, range 0 to 100, synced, added to players); `PortalFailureHandler`
+calls `EnchantingAptitude.onFailedPortal` for the player remembered as the lighter in `PortalFailureEffects` (dispensers and lava
+have no lighter: no bonus; earlier failures do not count). The once flag sits in `Player.PERSISTED_NBT_TAG`
+(`creativemagic:failed_portal_bonus`) and the bonus is a permanent modifier with a fixed UUID; it is put back on `PlayerEvent.Clone`
+and on login when the flag is set and the modifier is missing.
+
+Use: the points add to the item's enchantability inside `EnchantmentHelper.selectEnchantment` (`EnchantmentHelperAptitudeMixin`, a
+redirect of `getEnchantmentValue`, active only while `EnchantmentMenuAptitudeMixin` runs a table pick), so loot and trades read the item's
+own value. Easy Magic's menu calls the same private method, so one wrap serves both. The level costs shown at the table do not change,
+only which enchantments come; the stats text says so. Stats screen: L2 Library `AttributeEntry` after its ten lines (order 11000, behind a
+class-loading guard), text key `creativecompat.attribute.desc.creativemagic.enchanting_aptitude`.
+
 ## 3. What the pack changes
 
 - **One place makes portals:** `PortalFailureHandler` (a Forge event subscriber) is the only code that calls
@@ -178,6 +193,8 @@ Survival, Overworld, a fresh obsidian frame (4 × 5, corners optional) each time
 - [ ] **NP-13 Failure looks:** light a frame with a new flint and steel -> a soul cry and purple dust in the portal's
   shape; half a second later a bang, the frame is crying obsidian, the dust turns white and is gone within a second. You
   take no damage; the flint and steel has 48 of 64 uses left.
+- [ ] **NP-14 Enchanting Aptitude (`tnt-and-portal #44`):** light a new frame with flint and steel as a survival player, then a second frame -> the attribute reads 0, then 5, and 5 after the second failure (no second bonus). *Server half PASSED (r1221a/r1221b, SQ-NP-20; the bot cannot test death).* Die and respawn -> still 5 (owner, in game).
+- [ ] **NP-15 Stats line (`tnt-and-portal #44`):** inventory, Attributes tab, with the attribute at 5 -> a line "Enchanting Aptitude 5"; its description says it helps at the enchanting table and that the level costs stay the same (owner look CQ-NP-20, [user_checks.md](testing/user_checks.md)). Then enchant an item at the table and check the offered enchantments differ from before the bonus.
 
 ## 8. History
 
@@ -190,3 +207,4 @@ Survival, Overworld, a fresh obsidian frame (4 × 5, corners optional) each time
   portal. Built and installed 16:44; scratch SQ-PRT-01, -02 queued.
 - 2026-11-21: lightning on a frame no longer turns it to crying obsidian first (Immersive Weathering growth skipped on
   frame obsidian, section 2.1); SQ-PRT-01 rerun queued.
+- 2026-12-17: the first failed light gives +5 Enchanting Aptitude, once (2.4, `tnt-and-portal #44`; Creative Magic and Compat). SQ-NP-20 PASS, CQ-NP-20 and the death check are the owner's.

@@ -114,7 +114,7 @@
 - **New:** Snowy fences, walls and gates hold 1 to 8 snow layers around the base, snowy slabs 1 to 4 on top. A shovel mines the snow; other tools break the block at 1 to 4 layers and the snow at 5 to 8.
 - **New:** Clothing has insulation kinds; the Sewing Table adds and removes insulation in an anvil-like menu, with a JEI tab.
 - **New:** Temperature icons sit between the health and food bars; the Thermometer shows a gauge.
-- **New:** Pillagers, illagers and witches in cold biomes wear cold-weather gear. Witch hats: Apprentice 10 %, Gold, Amethyst and Diamond 25 % less magic damage, +2 armor.
+- **New:** Pillagers, illagers and witches in cold biomes wear cold-weather gear. Witch hats: Novice [Apprentice] 10 % less magic damage and armor 1 [2]; Gold, Amethyst and Diamond 25 % less, armor 2, 2 and 3, toughness 1 on Amethyst and 2 on Diamond.
 - **New:** Icicles are weapons: 3.5 attack damage, 2 attack speed, with durability; Sharp Icicle is merged into them.
 - **New:** Cold structure chests hold cold-weather clothing; hot ones hold warm-weather clothing and sun hats.
 - **New:** Snow drifts and frozen corpses with cold equipment generate in snowy biomes.
@@ -240,12 +240,55 @@
 - **Changed:** A killed grown chicken throws 2 to 4 feathers in separate directions [0 to 2 in one spot]; Looting adds 1 per level.
 - **New:** Air from a fan or bellows through a wet sponge beside a Soap Block cleans dirty glass and dyed blocks and items.
 - **Changed:** A failing Nether portal shows souls and purple dust, costs 16 flint and steel durability and bursts without damage.
+- **New:** The first Nether portal a player fails to light gives +5 Enchanting Aptitude, once and kept through death: better enchantments at the enchanting table, the level costs stay the same. It shows on the Attributes screen.
+- **New:** A setting closes the view through Nether portals: a purple portal over the End portal's stars, no clicks through it, less loaded on the far side; walking through stays seamless.
+- **Changed:** Philip's Ruins sand bricks, sandstone tiles, soul sand bricks, dark bricks and sculk bone blocks generate as Quark sandstone bricks, Create scorchia bricks and bone blocks; placed ones stay, and the old recipes and loot are gone.
+- **Changed:** Silver, nickel and red electrum ingots and the skull on chiseled bone bricks get new art made while the game loads from the installed Updated Engineering and Philip's Ruins files; without them the old art stays.
+- **New:** 15 rose gold decor blocks (sheet metal, slab, vertical slab, stairs, bars, mesh fence, hull, catwalk, catwalk stairs, ladder, support, cage lamps) with Create Deco and Minecraft Comes Alive; art is made while the game loads from the installed Create Deco file.
 - **Changed:** Floating islands carry the tree of the biome below them and generate a third as often.
 - **Changed:** Philip's Ruins have spawn boxes instead of spawners. Flesh Heaps grow sharp and round teeth.
 - **Changed:** The pause menu has a wrench button for Create's mod config list. The config buttons of Cold Sweat, Create, Create Tweaked Controllers, Quark and Vintage Improvements are gone from the menus.
 - **Changed:** Lines above the hotbar queue by importance [overwrote each other]. Splashes on flowing water stay low.
 - **Changed:** Dreams & Desires' Item Stockpile is named Item Silo.
 - **Fixed:** The Copper Floodlight had no hood, the Portable Wardrobe key crashed the game outside a world, and Distant Horizons drew ungenerated oceans empty.
+
+## Visceral Heap <!-- icon: biomancy:flesh_block -->
+
+- **New:** Bile lakes and falls generate in the Heap. Biomancy's acid is named Bile (bucket "Bile Bucket", the item keeps its name); a bucket of it can be emptied in the Nether, items float or sink in it as in water, flesh mobs of the Heap are immune and everything else takes acid damage.
+- **New:** Bone shipwrecks lie in their own Bile pools, about 1 in 6 chunks: pieces of vanilla and Revamped Shipwrecks ships up to 28 blocks long in bone and Philip's Ruins bone bricks, a third with a chest.
+- **Changed:** About a third of the bone in Heap teeth and bone spines is Cracked Bone, on the same axis as the bone it replaces.
+- **New:** A colony notices damage: 10 different flesh blocks broken or stepped on by one player, or one hit on a flesh mob, within 70 blocks of a small main incubator or 210 of a big one (a big one silences small ones). The hotbar says "The flesh has noticed you."
+- **New:** Flesh mobs without a target walk to the noticed spot, and spawns near it come twice as often while the tank is above half; the spot is forgotten after 3 days.
+
+## AFK Test <!-- icon: minecraft:clock -->
+
+- **New:** After 10 minutes without input survival and adventure players get a 3 x 3 grid of items and the line "click the boats" (or minecarts, or bells) over a blurred world. A right answer ends it; a wrong one starts a new test, and after 5 wrong answers the player is let through.
+- **New:** While the test is open mobs ignore the player and the chunks around them unload (their own chunk stays). Creative and spectator players are never tested.
+- **New:** A test left unanswered for 60 seconds marks the player AFK: "[AFK]" in the tab list, counted as asleep while somebody really sleeps, no experience orbs and no fishing catch.
+
+## Villager Inventory <!-- icon: minecraft:iron_chestplate -->
+
+- **New:** The Inventory button of a villager (Minecraft Comes Alive) opens a screen with 27 storage slots, 4 armor slots, 4 clothes slots, the villager's temperature level and its armor setting [a plain chest].
+- **Changed:** Inventory, armor, job and bed commands need family, a friend (40 hearts), rank Merchant or higher in the village, or creative mode, and a villager within 8 blocks; other players see grayed buttons and the server refuses the commands. A hired mercenary's inventory stays open to everyone.
+- **Changed:** Armor moves from storage to the armor slots and back [it was copied and stayed in storage]; turning armor off with no room leaves it on. A guard's free armor cannot be taken.
+- **Fixed:** Worn clothes, armor and storage drop once at death [worn clothes were lost]; zombie villagers keep the clothing.
+- **New:** Villagers change into weather-fit clothing from their storage, then from chests and barrels in the building of their bed: any level but comfortable, one piece every 10 seconds.
+- **Changed:** A villager's temperature protection comes from its clothes slots; armor slots give armor only. Leather boots in either row still let it walk on powder snow.
+
+## Paths <!-- icon: minecraft:dirt_path -->
+
+- **New:** Creative Paths, an addon for Via Romana 1.1.3 with features of Via Romana 2: the Charting Map charts a path of path blocks into a network. A right click starts a walk, a second one finishes it, sneak and right click cancels.
+- **New:** A right click on a sign with the map adds it to the nearest node of the network.
+- **New:** A left click on a linked sign opens a list of discovered signs on the same network with their distances; picking one travels there with Via Romana's fade and fatigue. A sign is discovered when the player charted to it, added it or clicked it.
+- **New:** Signs have a name of up to 32 characters and an icon, set by their linker or an operator.
+- **Changed:** Via Romana 1.1.3's two-sign linking is off; old links are read once and show dashed until charted again. A linked sign breaks while sneaking.
+- **New:** The addon needs the Via Romana 2.2.3 file, downloaded from Modrinth at the first start; without it the addon stays off and chat names the file once.
+
+## Vaults <!-- icon: create:item_vault -->
+
+- **New:** Create: Vibrant Vaults: 101 blocks, an Item Vault, a Shipping Container and a Basic Shipping Container in 16 colors, lying and upright, plus undyed ones. They work as Create item vaults, also on contraptions and trains, and every container reads "Acts as a Create vault".
+- **Changed:** A vault or container joins only blocks of the same color and type, lying or upright.
+- **New:** Recipes dye each vault and container, turn them upright and back, and convert between types in the Stonecutter.
 
 ## Test Fixes <!-- icon: minecraft:iron_boots -->
 

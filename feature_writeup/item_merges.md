@@ -788,6 +788,39 @@ SQ-SWP-01 to -08 in the scratch queue (section SQ-CDJ6). 2026-11-03: CD `swaps/m
 - [ ] **SWP-07:** Drop a purged stack from an old save (or `/summon item ... {Item:{id:"alexsmobs:banana",Count:3b}}`) -> The item entity holds 3 Neapolitan bananas
 - [ ] **SWP-08:** `onCommand=false`, `/ccswap items` -> Refused with the config key named
 
+### 6.2 Philips Ruins duplicate blocks (`structure-contents #3`, built 2026-12-17)
+
+Philips Ruins has blocks that other mods in the pack already make. Ruled R96 (D67): the duplicates are swapped for their twins while
+templates load; the originals stay registered, so placed blocks in old worlds stay as they are (D104).
+
+| Old (`philipsruins:`) | New | In templates |
+|---|---|---|
+| `sand_stone_brick`, `sandstone_tiles` | Quark sandstone bricks | 14, 7 |
+| `red_sand_stone_brick`, `red_sand_stone_tiles` | Quark red sandstone bricks | 4, 0 |
+| `soul_sand_bricks` | Quark soul sandstone bricks | 0 |
+| `dark_brick`, `mossy_dark_brick` | `create:cut_scorchia_bricks`, `create:small_scorchia_bricks` | 7, 0 |
+| `sculk_bone_block` | `minecraft:bone_block`, same axis | 3 |
+| `sculk_bone_bricks`, slab, stairs, `infested_sculk_bone_bricks` | Philips bone bricks, slab, stairs, bricks | 4, 3, 3, 1 |
+| items `sculk_bone`, `sculk_bone_meal` | `minecraft:bone`, `minecraft:bone_meal` | loot only |
+
+Kept: cracked bone and bone chunk blocks, the obsidian brick set, the bone brick set, the frozen prismarine set.
+
+- **Templates:** `TemplateBlockSwaps` (Creative Worldgen) knew only positions; `kubejs/generation_scripts/worldgen/misc_block_swaps.json`
+  gets a second table, `"byBlock": {"philipsruins:*": {"from": "to"}}`: a template id pattern, then block to block, shared properties carried
+  over, no position lists. The load line `[template-swaps]` counts both tables.
+- **Sculk processor list:** `data/philipsruins/worldgen/processor_list/randomize_sculk_brick.json` runs after the template swap and put
+  sculk bricks back; it is overridden by a KubeJS data file.
+- **Loot:** `chest/sculk_dungeon_loot` named five of the old items; `kubejs/data/creativeloot/kubejs/loot/07_rules.js` removes them.
+- **Recipes and items:** recipes that make an old block are removed and the items hidden through `global.NCH` and dict keys
+  (`kubejs/data/creativeworldgen/kubejs/recipes/philips_blocks.js`). `surface_tags.js` and the item physics families keep the old ids, since
+  placed blocks need them.
+- The Heap's cracked bone ([visceral_heap.md](visceral_heap.md) 8) is a separate row (`structure-contents #6`).
+
+Tests (rows `tools/scratch_query/batches/r1221a/server.qb`):
+
+- [x] **SWP-20 Templates:** place the Philips templates by command -> 0 of each of the 18 old blocks, more than 0 of each new one (Quark sandstone 455, red sandstone 713, scorchia 337, bone bricks above 0). *2026-12-17 scratch server PASSED (r1221b, SQ-SWP-20; the row also places `philipsruins:desert_ruin4`, which has no template, so its line is dead weight).*
+- [x] **SWP-21 Loot and recipes:** roll the sculk dungeon table, list recipes -> no sculk bone item in the rolls; no recipe makes an old block. *2026-12-17 scratch server PASSED (r1221a, SQ-SWP-21).*
+
 ## Owner notes (scratchpad 2026-11-07)
 
 - Swap system: players on unmodified Delight and other mods can swap items to the new variants; a swap for every merge and some removes (owner, lower priority). Row `merges/dishes #16`.

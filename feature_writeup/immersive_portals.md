@@ -150,7 +150,16 @@ BUILT and installed 2026-11-07 16:44 (Magic, Compat, Common), scratch rows SQ-PR
 - The trial must check that the failure mechanic still applies (ordinary fire fails, Dark Fire lights), because
   Immersive Portals replaces how Nether portals are created and linked.
 
-### 2.5 Nether portals without the view, for low-end machines (investigated 2026-12-16, nothing built)
+### 2.5 Nether portals without the view, for low-end machines (investigated 2026-12-16, built 2026-12-17)
+
+**Built (2026-12-17, `tnt-and-portal #42`, R91, D96, D108, D139; Creative Compat `portals/NetherPortalView`, `PortalLimits`):** the option
+`netherPortalView` in `config/creativecompat-common.toml`, section `[immersive_portals]`, default `true` (today's look); each player sets it in
+the file of their own game. `false`: `PortalLimits.skip` answers true for Nether portals, so the far side is not drawn; the End portal's
+stars (vanilla `RenderType.endPortal`) are drawn behind the purple sheet over the same shape, also where shader packs hide the sheet;
+clicks do not reach through (`updatePointedBlock`); the client reports the lowest performance level, so the server loads less of the far
+side for this player (never zero, or crossing would get a loading screen). Walking through, sounds and the limits for other portals stay;
+mirrors and Portal Gun portals are not affected. Tests: PRT-10 below. The investigation follows, unchanged.
+
 
 Row `tnt-and-portal #42` (R37); question D96 in [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_decisions.md). Read
 from Immersive Portals 2.3.7 and Creative Compat's code; nothing was run.
@@ -202,6 +211,10 @@ happens while drawing a portal's area, which the preset skips for Nether portals
 
 Tests to add when built: the frame looks closed from both sides; walking, riding and throwing items through; mirrors and
 gun portals unchanged; FPS next to an open portal with the option on and off; one client with it and one without on a server.
+
+**Nether portal view option (2026-12-17):**
+
+- [ ] **PRT-10 Closed view:** light a Nether portal; look at it from 6 blocks and from the side with `netherPortalView` on and off, then walk through with it off -> on: the Nether is seen through it; off: purple over the End portal's stars, nothing of the Nether, no clicks through; the walk ends in the Nether (position and `minecraft:the_nether` in the log) without a loading screen. Owner look CQ-PRT-10 ([user_checks.md](testing/user_checks.md)); the walk part passed in r1221fc, the pictures are the owner's (agent's reading: off shows purple over the stars, on shows the plain swirl). Also: FPS next to an open portal with the option on and off, a client with it off and one with it on on the same server.
 
 ## 3. Work
 
@@ -259,3 +272,4 @@ TODO `gameplay/tnt-and-portal #27` to `#37`.
 - 2026-11-17: Owner notes renumbered 5 (was 6; plan_rules_fixes.md V-53).
 - 2026-11-18: Tempad fixes (plan_bugfix_1117 A4 to A6, TODO `gameplay/tnt-and-portal #29`, `#31`): two chronometers no longer stop each other (the first charges, extras are ignored); the Timeline app shows the in-world day and clock; the Timedoor Marker screen shows its name and color without a click and its color box follows the picker. Details: `development/backportedTempad/PORT_NOTES.md` 11; SQ-TP-42, CQ-TP-17, CQ-TP-18.
 - 2026-12-16: 2.5 written: closing the view through Nether portals for low-end machines (investigation, `tnt-and-portal #42`, D96).
+- 2026-12-17: 2.5 built: the `netherPortalView` option (`tnt-and-portal #42`, D96, R91). CQ-PRT-10 walk passed, looks are the owner's.

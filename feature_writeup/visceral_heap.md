@@ -146,3 +146,47 @@ end), 4 to 12 blocks long, up to 5 tries a chunk. They start on flesh or porous 
 open in front of the tip. New chunks only.
 
 Open: eyebulb animation slower, held at the still frame, offset per placement (`#13`); do porous flesh and tendons grow tendons (`#14`); broken bone and bone chunk pressing, milling and crushing (`#15`); Slice & Dice heated mixing for meat cultures (`food/types-and-tuning #28`).
+
+## 8. Bile, bone wrecks and cracked bone (plan 5, built 2026-12-17)
+
+Rows `mod-integration #77`, `#196`, `#199`, `structure-contents #6`; build brief [briefs/misc_2026-12-17.md](briefs/misc_2026-12-17.md) sections 7 and 8
+(R71, R101, R104, D105, D110 to D112, D128, D129). Jars: Creative Flesh, Creative Worldgen (`packs/biomancy+biomesoplenty+creativeflesh/`),
+Creative Atmosphere (item physics).
+
+**Bile** is Biomancy's acid fluid, renamed. The fluid and block read "Bile" and the bucket "Bile Bucket"; the item `biomancy:bile` keeps
+its name (D110) until the clash check `mod-integration #243`. The effect and its death messages stay "Corrosive Acid" (D129).
+
+| Part | How |
+|---|---|
+| Damage | Biomancy's `Corrosive` already hurts every entity (2 damage every 8 ticks, ignores hurt immunity, armor loss); kept. Flesh That Hates and Biomancy mobs are immune: entity tag `creativeflesh:bile_immune`, checked where `AcidFluid` applies its effects |
+| Nether | the block is water material, so Forge vaporized the bucket; `isVaporizedOnPlacement` is overridden for the acid type |
+| Items | `ItemSurfaceFloat` and `ItemPhysicServerMixin` (Creative Atmosphere) treat the acid like water for motion, surface and push; acid is not added to `minecraft:water` (mobs would breathe it, farmland and fishing would use it) |
+| Lakes | vanilla `minecraft:lake` with the acid block and a flesh border, 2 tries a chunk inside the caves (height 8 to 118); before teeth and spines in the step order, or teeth hang in the air |
+| Falls | vanilla `minecraft:spring_feature` in Flesh, Porous Flesh and Netherrack, 6 tries; both added to the Heap biome with a modifier like `heap_teeth.json` |
+| Still true | acid weathers copper and dissolves leaves and moss near it, also from a player's bucket in the Overworld (Biomancy's list; `mod-integration #78` would replace it) |
+
+**Bone wrecks** (`creativeworldgen:heap_bone_wreck`, 1 try in 6 chunks): the feature digs its own Bile pool to the hull's size and sets the
+wreck in it, half sunk, so a wreck is never dry (D112). Sources: vanilla `shipwreck/*` and Revamped Shipwrecks hulls up to 28 blocks long
+(a feature may write only one chunk around its own); converted at load from the installed jars with our own processor, no template
+copied (licenses differ, D112). The conversion as briefed (the brief, section 8, is the reference for the exact table): logs and planks become bone blocks (axis kept) or bone bricks, stairs,
+slabs and fences Philips bone brick pieces, wool and sails flesh tendon strands or nothing; doors, trapdoors, signs, jigsaws and water are
+removed. A chest becomes an empty hull with a 1 in 3 chest of the table `heap_wreck`. The swap does not go through `TemplateBlockSwaps`, which
+would change real ocean wrecks.
+
+**Cracked bone** (`structure-contents #6`, D105): `philipsruins:cracked_bone` (with an axis) replaces 35 percent (config value) of the bone
+blocks of Heap teeth (`HeapTeethFeature.place`, picked per block) and of Biomes O' Plenty's bone spines (a mixin on `BoneSpineFeature`, gated
+on both mods), on the same axis as the block it replaces, drawn from the feature's own random so a seed gives the same world.
+
+**Open after R104 (2026-12-17), code not yet changed:** D111 acid inflicts its own acid damage type as lava inflicts fire damage, and Bile is a
+fluid players swim in; D128 wreck chests use Biomancy's own chest loot table (the small `heap_wreck` table goes).
+
+Tests (rows `tools/scratch_query/batches/r1221a/`):
+
+- [x] **VH-30 Cracked bone:** the Heap's teeth by command -> both blocks present, cracked bone between 15 and 60 percent of all, none lying on its side. *2026-12-17 scratch server PASSED (r1221a, SQ-VH-30: bone 42, cracked 25 = 37 percent of 67).*
+- [x] **VH-31 Bucket in the Nether:** use a Bile bucket in the Nether -> Bile stands there; a water bucket still steams away. *PASSED (r1221b, SQ-VH-31).*
+- [x] **VH-32 Damage:** a cow and a flesh mob in Bile -> the cow loses health and has Corrosive; the flesh mob keeps 20 of 20 and none. *PASSED (r1221e, SQ-VH-32: cow 1000 -> 976 -> 940).*
+- [x] **VH-33 Items:** drop an oak log, an iron ingot and a feather in Bile and in water -> each rests within 0.3 blocks of its water height (log -56.26, ingot -60, feather -56.16 in both). *PASSED (r1221a, SQ-VH-33).*
+- [x] **VH-34 Lake and fall:** place the lake and spring features in flesh -> Bile in the box after the lakes; Bile at the hole of a fall. *PASSED (r1221b, SQ-VH-34).*
+- [x] **VH-35 Bone wreck:** place `heap_bone_wreck` -> bone blocks or bricks and Bile present; no planks, logs, wooden stairs, trapdoors, jigsaws or water. *PASSED (r1221a, SQ-VH-35).*
+- [ ] **VH-36 Bile look:** a flesh basin of Bile with a log, a feather and an ingot; hover bucket and item -> the bucket is "Bile Bucket", the item "Bile"; a green yellow fluid; the log and the feather float, the ingot sinks. Owner look CQ-VH-30 ([user_checks.md](testing/user_checks.md)).
+- [ ] **VH-37 Natural chunks:** fly through new Heap chunks -> lakes, falls, wrecks and cracked bone appear at a sensible density, teeth do not hang over lakes. Not run (the rows place the features by command).

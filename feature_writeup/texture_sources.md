@@ -161,9 +161,48 @@ Every owned-tool texture's source, tool and use is in `sources.csv` (families) a
 | Glowing Calamari items (CD) | Rustic calamari, slice, roll; glow ink sac palette; rice layer combined back | `palette_swap.py` (art notice) | Glowing Calamari, Slice, Roll |
 | Cardboard Box and Package items | owner's drafts | by hand | Wares items |
 
+## 7.1 Sprites made while the game loads (`RCL-`, built 2026-12-17)
+
+Rows `metal-and-materials #3`, `#4`, `structure-contents #7` (R33, R92, R98, D106, D125, D126, D127). The sources of these recolors may not
+be shared (Updated Engineering: no license file, Abnormals License; Philips Ruins and Create Deco: All Rights Reserved), so nothing of them is
+in our jars or on disk. Creative Common `recolor/RecolorPack` (modeled on `Create6Looks`, a `MemoryPackResources` pack above the
+player's resource packs through `BuiltInPacks.addOnTop`) reads the shape from the player's own installed file, applies the owner's
+palette with `recolor/PaletteSwap` (the rank mode of `textureswapper/palette_swap.py`, with `--drop-darkest` and `--preserve`) in memory
+and serves the result. Client only. A missing file: the sprite keeps its own look and the log has one line. `tools/test_recolor_pack.sh`
+runs the Python tool and the Java code on the same files and compares every pixel.
+
+| Sprite | Shape from | Palette | Overrides |
+|---|---|---|---|
+| red electrum ingot | Updated Engineering electrum ingot | ProjectRed red ingot | `projectred_core:item/red_ingot` |
+| silver ingot | Updated Engineering silver ingot | 9 listed colors, the darkest 2 dropped | `immersiveengineering:item/metal_ingot_silver` |
+| nickel ingot | Updated Engineering nickel ingot | 9 listed colors, the darkest 2 dropped | `immersiveengineering:item/metal_ingot_nickel` |
+| chiseled bone bricks | Philips Ruins chiseled bone bricks | fractured bone bricks, 25 percent of the original kept | `philipsruins:block/chiseled_bone_bricks` |
+| 14 rose gold decor sprites | the player's Create Deco 1.3.3 gold sprites (sheet metal, catwalks, bars, hull, ladder, support, chain link, cage lamp) | `mca:rose_gold_block` | new ids under `creativeengineering:block/palettes` |
+
+- The pack must lie above the player's resource packs because Updated Engineering is an enabled pack with the same ingot paths. The ingots
+  keep the recolored look even when the player turns Updated Engineering off in the pack screen, as long as its file is in the
+  resource pack folder (D125). Without the file the ingots keep their own look; no fallback shape.
+- **Updated Engineering is All Rights Reserved** (R103, 2026-12-17): every swap that starts from it is to be replaced, 51 baked sprites
+  listed in `sources.csv` plus these three ingots (`texture-tooling #9`). The Philips Ruins source stays on the D106 default until ruled.
+  The load-time work is to be benchmarked (`performance-and-server #51`).
+- No wither version of the chiseled bricks exists; Architect's Palette has its own withered bricks and skull block, unchanged.
+- Rose gold decor blocks: 15 blocks `creativeengineering:rose_gold_*` (sheet metal with slab, vertical slab and stairs, bars, mesh fence,
+  hull, catwalk, catwalk stairs, ladder, support, cage lamp in four colors), registered only with Create Deco and, per R108/D127, only
+  with MCA Reborn loaded; built from Create Deco's public block classes, blockstates and models rewritten from the jar (no copied json),
+  loot, tags, `global.NCH` recipes from `vintageimprovements:rose_gold_sheet` and `mca:rose_gold_ingot`, dict keys, lang. No coin stack (D107)
+  and no panel bars (D126).
+
+Tests:
+
+- [x] **RCL-01 Rose gold decor registry:** list the blocks -> 15 blocks; ten drop themselves; 15 have a recipe. *2026-12-17 scratch server PASSED (r1221a, SQ-RCL-01).*
+- [ ] **RCL-02 Ingots and skull:** red electrum, silver and nickel ingots beside iron, gold and steel (hand bar and tooltips), and a wall of chiseled, fractured and plain bone bricks -> the three ingots have the Updated Engineering shape in red, pale blue gray and brown gray; the skull is faint against the bricks. Owner look CQ-RCL-01 ([user_checks.md](testing/user_checks.md)).
+- [ ] **RCL-03 Rose gold decor look:** every rose gold block in front of its gold twin, a 4 x 4 wall of sheet metal, four lamps -> no purple and black, the same shapes as gold in the rose gold color, the wall joins into one sheet. Owner look CQ-RCL-02.
+- [ ] **RCL-04 Without the files:** remove the Updated Engineering and Create Deco files, start the client -> the old ingot art, no rose gold decor sprites, one log line each, no crash. Not run.
+
 ## 8. History
 
 - 2026-12-01: rows required for every new or altered texture, commit check, backlog backfill and the unknown-source
   list (process slim-down session 4, [report](todo/slimdown_report_4.md)).
 - 2026-11-13: texture rule set by the owner; `tools/texture_provenance.py`, ledger, sources table, sheets. Owner
   flagged the echo tools and the calamari crate: echo tools swap, glowing crate redo, plain crate is upstream.
+- 2026-12-17: 7.1 written: sprites recolored while the game loads (ingots, chiseled bone bricks, rose gold decor); R103 ruled Updated Engineering art may not be used (`texture-tooling #9`).
