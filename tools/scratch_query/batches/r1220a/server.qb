@@ -597,6 +597,8 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zshare\] error|Unknown (item|block|bloc
 
 ## SQ-PET-73 | Gender is on, and two cats of the same gender breed
 @group A
+@superseded by SQ-PET-79 (r1218/compat_build.qb): cat gender off again 2026-12-18 (mod-integration #242, cozy_cats.md 10.1, pets.md PETS-17); same-gender breeding is checked there
+@reviewed 2026-12-18
 @commands two female cats in a small pen, a Cat Treat to each
 @pass both keep Gender FEMALE; a third cat appears within 60 s, with a gender of its own
 @fails ImprovedCatEntity.canMate mixin; genderSystemEnabled not on

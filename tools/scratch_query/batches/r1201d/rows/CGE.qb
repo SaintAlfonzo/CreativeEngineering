@@ -30,13 +30,15 @@ bootreject outside the tested range.*create_gravity
 bootexpect Done \(
 look Done line present; no WARN/ERROR naming either Create Gravity mixin
 
-## SQ-CGE-02
+## SQ-CGE-02 | falling block, item and TNT in the End fall at half the overworld's drop (Creative Atmosphere's End gravity)
 @family server/blocks/tech
 @group A (same boot)
-@commands falling block: `summon falling_block 0 120 0 {BlockState:{Name:"minecraft:sand"},Time:1}` in the End and in the overworld (plains, flat); read `Pos[1]` at 20 and 40 ticks
-@pass End drop is under 40 percent of the overworld drop at both reads (expected about 20 percent); overworld drop equals vanilla with drag (24.57 blocks at 40 ticks)
-@fails method name `m_8119_` on `FallingBlockEntity`, `ServerConfig.getBiomeConfig` returning null for the End (tag `#minecraft:is_end` not resolved), `PULL` constant
-@reviewed 2026-11-23
+@commands `[gravity] end` read from creativeatmosphere-common.toml; `/zgv drop` (falling block, item, TNT) at y 120 in the End and in the overworld; drops at 20 and 40 ticks
+@pass `end = 0.5` (default); every type's End drop at t=40 is 0.45 to 0.55 of the overworld's (exactly 0.5 expected: the End's gravity is Creative Atmosphere's one number, creative_atmosphere.md 1.1, CA-31; was 0.2 from Create: Gravity's factor -0.8 before 2026-12-17); overworld drop vanilla (24.57 blocks at 40 ticks)
+@fails `LowGravityPullMixin` (Atmosphere), `LowGravity.pullScale` / `EndGravity.share` / `inEnd`, `[gravity] end`; a ratio of 0.2 = Create: Gravity's old factor still applied (CreateGravityFallMixin, CA-35)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/resources/creativeatmosphere.mixins.json
+@sources feature_writeup/creative_atmosphere.md feature_writeup/creative_engineering.md
+@reviewed 2026-12-18
 > execute in minecraft:the_end run forceload add 0 0 6 18
 > forceload add 0 0 6 18
 # judge-5, 2026-11-18: the first End summon right after forceload found 0 entities (chunk not loaded yet, r1118 s34/s35)
@@ -47,8 +49,9 @@ waitlog \[zgv\] drop done dim=minecraft:the_end 20
 > zgv drop overworld 0 120 0
 waitlog \[zgv\] drop done dim=minecraft:overworld 20
 reject \[zgv\] error
-shell python3 "$INST/tools/scratch_query/cge_judge.py" logs/latest.log the_end overworld low
-look shell.txt: falling_block (and the item and TNT of SQ-CGE-03) at about 0.2 of the overworld drop at t=20 and t=40; overworld drop 24.57 blocks at t=40 (End 4.914, ratio 0.200)
+shell grep -nA 12 '^\[gravity\]' config/creativeatmosphere-common.toml | grep 'end = 0.5'
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read().split(chr(10)); S=lambda d: max(i for i,l in enumerate(L) if '[zgv] start dim=minecraft:'+d+' ' in l); B=lambda d: [l for l in L[S(d)+1:] if '[zgv] t=40 dim=minecraft:'+d+' ' in l][:9]; D=lambda d: {m.group(1): float(m.group(2)) for m in (re.search(r'type=(\S+) .*drop=(-?[0-9.]+)', l) for l in B(d)) if m}; e,o=D('the_end'),D('overworld'); q={k: round(e[k]/o[k],3) for k in o if k in e and o[k]}; print('End/overworld drop at t=40', q, 'want 0.5 each'); sys.exit(0 if q and len(q)==len(o) and all(0.45<=v<=0.55 for v in q.values()) else 1)"
+look shell.txt: falling_block, item and TNT at 0.5 of the overworld drop at t=20 and t=40; overworld drop 24.57 blocks at t=40 (End about 12.285, ratio 0.500)
 ## SQ-CGE-03 | item and TNT in the End (covered by the drop lines of 02b / 02c: type=item.minecraft.stone, entity.minecraft.tnt)
 @family server/end/load
 @group A (same boot)
@@ -107,6 +110,8 @@ look End t=40 drop 0 (no fall) for all three; the overworld drop stays vanilla 2
 @from batches/r1108cge/b5_cco.qb
 @absent forge:entity_gravity (Forge attribute; the registry dump lists no attributes of Forge)
 @modset none
+@superseded Create: Gravity has no falling effect anywhere since 2026-12-18 (CA-35, misc-gameplay #18) and the End's gravity is Creative Atmosphere's (creative_atmosphere.md 1.1): living things in the End are SQ-ATM-28 (attribute 0.04), the no-effect check SQ-ATM-70 (r1218/atmosphere_build.qb); generators-and-tests #82, 2026-12-18
+@reviewed 2026-12-18
 # r1201d fixer (2026-12-02): since the 2026-11-24 carve Create Gravity's biome list is built only by Compat's
 # CreateGravityServerStartMixin (gotchas "Create Gravity without Compat"); `cc_only full` has no Compat, so the cfg line
 # read config=null and the End fell at vanilla speed. The row moves to the full pack (Compat present, as SQ-CGE-18).
@@ -141,6 +146,7 @@ look End drops about 20 percent of the overworld's (4.9 vs 24.6 at t=40)
 @pass LOOK: they fall slowly and smoothly, no stutter, no rubber-banding; same objects in the overworld fall as before
 @fails `hurtMarked` motion packets every tick
 @superseded the motion-packet design it tests is gone; covered by CQ-CGE-02
+@reviewed 2026-12-18
 
 @@text
 @@text Re-run list for the same jar (rows exist above, nothing new to write): SQ-CPP-01 to -05 (Common alone, Brewing chain without Engineering, full pack; Engineering / Delight / Compat 2026-11-07 builds), SQ-CC-12 and CQ-CC-01 to -06, CQ-CPP-01, CQ-CIF-01, SQ-CMV-04, CQ-CMV-03, CQ-CCO-02/-03 (CQ-CCO-03 now also covers falling blocks, see CQ-CGE-01), CQ-SPFX-02, and CQ-CCB-03 with Common + Compat + `backportedTempad` only (the Tempad split of 2026-11-07 23:10; `mods/` already holds both). Suggested boots: (1) full pack A: SQ-CPP-01 to -03, SQ-CGE-01 to -05, SQ-CMV-04; (2) chain set: SQ-CPP-04, -05; (3) CCO full set: SQ-CGE-06; (4) CreEngServer plus owner client: SQ-CC-12; (5) client rows.
@@ -152,7 +158,7 @@ look End drops about 20 percent of the overworld's (4.9 vs 24.6 at t=40)
 @@date 2026-11-08
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md
-@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/GravityDimensions.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCompat/src/main/java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/kubejs_startup kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js kubejs/data/creativecompat/tags tools/scratch_query/datapack/cge2_drop
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/GravityDimensions.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCompat/src/main/java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/kubejs_startup kubejs/data/creativeatmosphere/kubejs/tags/item_physics_tags.js kubejs/data/creativecompat/tags tools/scratch_query/datapack/cge2_drop
 @@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
 @@prep A: boot=2: run sed -i 's|^biome_configs = .*|biome_configs = ["#minecraft:is_end;;-1", "#minecraft:is_nether;;"]|' "$(sed -n "s/^level-name=//p" server.properties)"/serverconfig/create_gravity-server.toml
 @@prep A: boot=3: toml creativecommon-common.toml perf gravityDimensions ["minecraft:the_end", "minecraft:the_nether"]
@@ -183,13 +189,16 @@ shell grep -q "\[jeiOrder\] defined" logs/kubejs/startup.log && echo "jeiOrder o
 shell test "$(grep -c '\[ERROR\]' logs/kubejs/startup.log)" = 0 && echo "0 startup errors"
 look shell.txt holds the four ok lines (each shell step exits 1 when its check fails)
 
-## SQ-CGE-08 | every fixed-pull type falls at 20 percent of vanilla in the End, overworld vanilla, no /reload
+## SQ-CGE-08 | every fixed-pull type falls at half of vanilla in the End (Creative Atmosphere's End gravity), overworld vanilla, no /reload
 @family server/end/blocks
 @group A b1, no /reload
-@commands `/zgv dropall the_end 0 120 0`, `/zgv dropall overworld 0 120 0`; judge `low`
-@pass 9 entities each; every type about 0.2
-@fails that type's mixin; `LowGravity.serverFactor`; `perf.gravityDimensions`
+@commands `[gravity] end` read from creativeatmosphere-common.toml; `/zgv dropall the_end 0 120 0`, `/zgv dropall overworld 0 120 0`; End/overworld ratio per type at t=40
+@pass `end = 0.5`; 9 entities each; every type 0.45 to 0.55 of its overworld drop (exactly 0.5 expected: items, projectiles and boats take the End's one gravity number through `LowGravity.pullScale`, creative_atmosphere.md 1.1, CA-31; was 0.2 before 2026-12-17)
+@fails that type's `LowGravity*Mixin` (Creative Atmosphere); `LowGravity.pullScale` / `EndGravity.share`; `[gravity] end`; 0.2 = Create: Gravity's old factor still applied (CreateGravityFallMixin, CA-35)
 @from batches/r1108cge2/b1_full.qb
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/resources/creativeatmosphere.mixins.json
+@sources feature_writeup/creative_atmosphere.md feature_writeup/creative_engineering.md
+@reviewed 2026-12-18
 > execute in minecraft:the_end run forceload add 0 0 6 18
 > forceload add 0 0 6 18
 # judge-5, 2026-11-18: the first End summon right after forceload found 0 entities (chunk not loaded yet, r1118 s34/s35)
@@ -201,8 +210,9 @@ waitlog \[zgv\] drop done dim=minecraft:the_end 20
 waitlog \[zgv\] drop done dim=minecraft:overworld 20
 expect \[zgv\] start dim=minecraft:the_end entities=9
 expect \[zgv\] start dim=minecraft:overworld entities=9
-shell python3 "$INST/tools/scratch_query/cge_judge.py" logs/latest.log the_end overworld low
-look shell.txt: 9 types ok (falling_block, item, tnt, experience_orb, arrow, snowball, boat, minecart, llama_spit), ratio about 0.2
+shell grep -nA 12 '^\[gravity\]' config/creativeatmosphere-common.toml | grep 'end = 0.5'
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read().split(chr(10)); S=lambda d: max(i for i,l in enumerate(L) if '[zgv] start dim=minecraft:'+d+' ' in l); B=lambda d: [l for l in L[S(d)+1:] if '[zgv] t=40 dim=minecraft:'+d+' ' in l][:9]; D=lambda d: {m.group(1): float(m.group(2)) for m in (re.search(r'type=(\S+) .*drop=(-?[0-9.]+)', l) for l in B(d)) if m}; e,o=D('the_end'),D('overworld'); q={k: round(e[k]/o[k],3) for k in o if k in e and o[k]}; print('End/overworld drop at t=40', q, 'want 0.5 each'); sys.exit(0 if q and len(q)==len(o) and all(0.45<=v<=0.55 for v in q.values()) else 1)"
+look shell.txt: 9 types (falling_block, item, tnt, experience_orb, arrow, snowball, boat, minecart, llama_spit), ratio 0.5 each (End falling block about 12.285 of 24.570)
 
 ## SQ-CGE-13 | boats in water float at vanilla height in the End (buoyancy untouched)
 @family server/end/entities
@@ -429,6 +439,7 @@ look every type the same in the End and the overworld (no Create Gravity, so no 
 @pass client boot clean, no mixin error
 @fails as SQ-CGE-07
 @from batches/r1108cge2/c1_sp.qb
+@reviewed 2026-12-18
 bootexpect Sound engine started|FIRST_CLIENT_TICK
 bootreject Mixin apply failed|InvalidMixinException|InjectionError|InvalidInjectionException
 bootreject (?i)(LowGravity|CreateGravity)\w*Mixin.*(error|fail|warn)
@@ -441,9 +452,10 @@ shot joined
 @family client/input/tech
 @group client
 @commands camera on glass at y 112 in the End; `/function cge2:drop_end` (datapack `tools/scratch_query/datapack/cge2_drop`) drops seven objects at y 118 in one tick; shots at 0, 1, 3, 6 s
-@pass LOOK: they descend slowly together, no jumps back up; owner: watch once live for stutter
-@fails client side of `LowGravity`
+@pass LOOK: they descend together at half the overworld's speed (the End's gravity 0.5, creative_atmosphere.md 1.1), no jumps back up; owner: watch once live for stutter
+@fails client side of `LowGravity` (Creative Atmosphere; `pullScale` = `EndGravity.share` on the client too)
 @from batches/r1108cge2/c1_sp.qb
+@reviewed 2026-12-18
 # datapack tools/scratch_query/datapack/cge2_drop in the world: one function summons everything in one tick (typed one
 # by one they spread over 35 s); the camera stands on glass (a creative player not flying falls to the ground).
 # No /reload in this row: the commands typed during its hitch were lost (cge2_run.sh installs the datapack before launch).
@@ -466,7 +478,7 @@ sleep 2
 shot end_t3
 sleep 3
 shot end_t6
-look shots: the seven objects descend slowly together (about 1 block in the first second, about 5 by 3 s at most), no jumps back up between shots; owner: watch it live once for stutter or rubber-banding (none expected)
+look shots: the seven objects descend together at half speed (about 3.5 blocks in the first second, vanilla about 7; on the glass by 3 s), no jumps back up between shots; owner: watch it live once for stutter or rubber-banding (none expected)
 
 ## CQ-CGE-02b | client lookup ran: the client parsed Create Gravity's list (single player)
 @group client
@@ -474,6 +486,8 @@ look shots: the seven objects descend slowly together (about 1 block in the firs
 @pass `[low gravity] client biome list: 1 of 1 entries [#minecraft:is_end;;]`
 @fails `CreateGravityConfigAccessor`, the parse
 @from batches/r1108cge2/c1_sp.qb
+@superseded the client parse of Create: Gravity's biome list and CreateGravityConfigAccessor are gone (CA-35, creative_engineering.md 7.4); the client takes the End's gravity from Creative Atmosphere's config (EndGravity), no list line; generators-and-tests #82, 2026-12-18
+@reviewed 2026-12-18
 bootexpect \[low gravity\] client biome list: 1 of 1 entries \[#minecraft:is_end;;\]
 look the line appears once (it is logged on each (re)parse)
 
@@ -483,6 +497,7 @@ look the line appears once (it is logged on each (re)parse)
 @pass LOOK: vanilla fall
 @fails dimension limit on the client
 @superseded covered by SQ-CGE-08 (overworld falls measured at vanilla speed)
+@reviewed 2026-12-18
 
 ## CQ-CGE-04 | End oxygen with a real player: damage without a backtank, none with one
 @group client
@@ -490,6 +505,7 @@ look the line appears once (it is logged on each (re)parse)
 @pass `msgId='out_of_oxygen'` damage or death "ran out of air"
 @fails Create Gravity oxygen damage
 @from batches/r1108cge2/c1_sp.qb
+@reviewed 2026-12-18
 # Create Gravity drains air slowly (about 1 a second measured), damage starts when it reaches -10. No dragon on the long wait.
 # Arrive in creative and let the End chunks load before the platform: the fill fails on unloaded chunks and survival then falls.
 > execute in minecraft:the_end run forceload add 22 -10 38 6
@@ -515,6 +531,7 @@ look the waitlog line appeared (out_of_oxygen damage or death "ran out of air")
 @pass Health 20 past 290 s; at 0 pressure the display swaps to bubbles and they fall
 @fails the tag rows, `full_set`
 @from batches/r1108cge2/c1_sp.qb
+@reviewed 2026-12-18
 > gamemode creative
 > execute in minecraft:the_end run tp @s 32 76 0
 sleep 3
@@ -537,6 +554,7 @@ look with the backtank Health stays 20 past the 290 s no-tank run-out, and the b
 @pass no snapping about once a second (items, blocks; TNT every half second); the client biome list line appears (synced SERVER config)
 @fails client parse of the synced config; Forge config sync
 @superseded hand check in feature_writeup/testing/user_checks.md (CQ-CGE-03)
+@reviewed 2026-12-18
 
 ## CQ-CGE-03c | ridden boat glides down off an End edge (the client moves a steered boat)
 @group client joined
@@ -544,6 +562,7 @@ look with the backtank Health stays 20 past the 290 s no-tank run-out, and the b
 @pass LOOK: the boat sinks slowly, no snapping
 @fails `LowGravityBoatMixin` on the client (the client moves a steered boat)
 @superseded hand check in feature_writeup/testing/user_checks.md (CQ-CGE-03)
+@reviewed 2026-12-18
 
 @@text
 @@text Supersedes the motion-packet design of SQ-CGE-02 to -04 and CQ-CGE-01 (the 00:49 jar's `CreateGravityEntitiesMixin` is gone; its End results, 4.914 vs 24.570 blocks at 40 ticks, stand as the target numbers).
@@ -554,8 +573,8 @@ look with the backtank Health stays 20 past the 290 s no-tank run-out, and the b
 @@feature creative_compat creative_engineering
 @@date 2026-11-24
 @@jars creativecommon creativecompat
-@@sources feature_writeup/creative_engineering.md feature_writeup/creative_compat.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/gravity/LowGravity.java
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/gravity development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityArrowMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityBoatMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityItemPhysicMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityLlamaSpitMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityPullMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravitySlowPullMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityThrowableMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CreateGravityServerStartMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/GravityDimensions.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java
+@@sources feature_writeup/creative_engineering.md feature_writeup/creative_compat.md development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity/LowGravity.java
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityArrowMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityBoatMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityItemPhysicMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityLlamaSpitMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityPullMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravitySlowPullMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityThrowableMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CreateGravityServerStartMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/GravityDimensions.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 @@text Low gravity for items, blocks, projectiles and boats, the ItemPhysic tie and the dedicated-server start fix (`CreateGravityServerStartMixin`) are Compat's, gated on create_gravity [1.2.0,1.3). Common keeps `CreateGravityDimensionMixin` and `[perf] gravityLimitDimensions` / `gravityDimensions` (API `perf/GravityDimensions`). The older SQ-CGE and CQ-CGE rows name their classes as before; rerun SQ-CGE-02, -05, -09, -10, -16 and CQ-CGE-02 with Compat and read `LowGravity` for the old Common class.
 @@table
@@ -622,7 +641,7 @@ look shell.txt: every type the same in the End and the overworld (no Compat, no 
 @fails `LowGravity.dimensionAllowed` asking Common's `GravityDimensions`; `CreateGravityServerStartMixin` target
 @modset none
 @reviewed 2026-11-25
-@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/gravity/LowGravity.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityArrowMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityBoatMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityItemPhysicMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityLlamaSpitMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityPullMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravitySlowPullMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LowGravityThrowableMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CreateGravityServerStartMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/GravityDimensions.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java#gravityDimensions development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java#LowGravity,CreateGravity
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity/LowGravity.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityArrowMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityBoatMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityItemPhysicMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityLlamaSpitMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityPullMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravitySlowPullMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/LowGravityThrowableMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CreateGravityServerStartMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/GravityDimensions.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java#gravityDimensions development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java#LowGravity,CreateGravity
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 # r1124gate (2026-11-24, runner-4): SQ-CGE-02 with dropall (all 9 types, judged `low`) on the full pack's dedicated
 # server, then gravityDimensions = the overworld only (restart): End drops judged `same` as the overworld.

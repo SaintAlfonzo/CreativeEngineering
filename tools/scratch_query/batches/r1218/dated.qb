@@ -1,0 +1,231 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1218 (2026-12-18, feature_writeup/testing/scratch_run_2026-12-18.md): writeup tests of the rows in
+# plan_dated_fixes.md's scope that had no batch row: the Toxin effect (EF-35), Toxin from raw fish (EF-37) and from weak
+# mobs (EF-42), TODO ocean-foods #2. Group A superflat (floor top y -61), own area x 150400 to 150999, z 36000.
+# Not here (rows exist): CR-47 = SQ-W3D-13 (r1204/w3_data.qb), ST-328 = SQ-EFB-00 to -22 (r1201d/rows/EFB.qb),
+# VB-17 = SQ-VB-51 (r1205/S2_vinery_b.qb, fruiting) with SQ-VN-18 (r1210/dated.qb, placed and silk-touched leaves).
+# The client halves (poison-green hearts, no Slowness, Weakness or Nausea icon, the screen warp, `/kubejs hand`) are
+# user_checks.md lines.
+
+@@section 1
+@@title r1218 superflat: Toxin effect, from raw fish and from weak mobs (EF-35, EF-37, EF-42)
+@@family server/player/effects
+@@feature effects
+@@phase server
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/effects.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/resources/data/creativecommon/tags/entity_types/toxin kubejs/data/creativedelight/kubejs/creativedelight/toxin_tags.js
+@@prep difficulty=normal spawn-animals=false spawn-monsters=false
+
+## EF-35 | Toxin: 1 damage every 2 s through armor, Slowness II, Weakness II and Nausea held, kills with "succumbed to toxin"; a zombie takes none
+@group A
+@commands a survival bot, vulnerable, food 6 (no regeneration), full iron armor; `/effect give tx35 creativecommon:toxin 20 0`; effect and attribute reads, health after about 12 s; then Toxin 60 s until it dies (mod set without NuMa Revive, which would down the bot instead); a NoAI zombie at night given Toxin
+@pass EF-35 server half: health 20 before; effects list creativecommon:toxin:0 with minecraft:slowness:1, minecraft:weakness:1 and minecraft:nausea:0; movement speed 0.07 (Slowness II on 0.1), attack damage 0 (Weakness II); health 12 to 16 about 12 s in (6 or 7 hits of 1 through iron armor); the death line "tx35 succumbed to toxin" (or the raw key death.attack.creativecommon.toxin); the zombie: "Unable to apply this effect" and no ActiveEffects. Client half (green hearts, no part icons, screen warp): user_checks.md
+@modset nonumarevive
+@absent creativecommon:toxin (registered after the last effect dump)
+@fails ToxinEffect (40 >> amplifier ticks, Toxin.DAMAGE bypassArmor), HeldEffectParts (toxin parts Slowness 1, Weakness 1, Nausea 0, hidden), the lang key death.attack.creativecommon.toxin, undead immunity (canBeAffected); health 20 after 12 s: the bot is still invulnerable (`pbot vulnerable`)
+pace 1
+> gamerule doDaylightCycle false
+> time set 18000
+> difficulty normal
+> forceload add 150400 36000 150431 36031
+sleep 2
+> fill 150400 -60 36000 150431 -55 36031 minecraft:air
+> pbot spawn tx35 150404 -60 36004 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to tx35 30
+sleep 2
+> clear tx35
+> effect clear tx35
+> pbot vulnerable tx35 on
+> pbot hunger tx35 6 0
+> item replace entity tx35 armor.head with minecraft:iron_helmet
+> item replace entity tx35 armor.chest with minecraft:iron_chestplate
+> item replace entity tx35 armor.legs with minecraft:iron_leggings
+> item replace entity tx35 armor.feet with minecraft:iron_boots
+> cdevtest player tx35
+waitlog verb=player name=tx35 dim=\S+ .*health=20(\.0+)?\s 10
+> effect give tx35 creativecommon:toxin 20 0
+sleep 1
+> cdevtest player tx35
+waitlog verb=player name=tx35 effects=\S*creativecommon:toxin:0: 10
+expect verb=player name=tx35 effects=\S*minecraft:slowness:1:
+expect verb=player name=tx35 effects=\S*minecraft:weakness:1:
+expect verb=player name=tx35 effects=\S*minecraft:nausea:0:
+> attribute tx35 minecraft:generic.movement_speed get
+> attribute tx35 minecraft:generic.attack_damage get
+waitlog Value of attribute .* for entity tx35 is 0(\.0+)?$ 10
+expect Value of attribute .* for entity tx35 is 0\.0(7|69)\d*$
+sleep 8
+> cdevtest player tx35
+waitlog verb=player name=tx35 dim=\S+ .*health=1[2-6](\.\d+)?\s 10
+> effect give tx35 creativecommon:toxin 60 0
+waitlog (tx35 succumbed to toxin|death\.attack\.creativecommon\.toxin) 150
+reject tx35 (was slain|died|withered away)
+> pbot remove tx35
+> summon minecraft:zombie 150420.5 -60 36004.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ef35z"]}
+sleep 1
+> effect give @e[type=minecraft:zombie,tag=ef35z] creativecommon:toxin 20 0
+waitlog Unable to apply this effect 10
+sleep 1
+> data get entity @e[type=minecraft:zombie,tag=ef35z,limit=1] ActiveEffects
+waitlog Found no elements matching ActiveEffects 10
+> kill @e[tag=ef35z]
+> forceload remove 150400 36000 150431 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## EF-37 | Toxin from raw fish: about 1 in 4 raw pufferfish give Toxin 30 s besides their own effects; fugu rolls almost never; the two tags
+@group A
+@commands tag reads (`/cdevtest tagsof`); a bot eats 20 pufferfish (`pbot hunger` 2 then `pbot eat`), effects read and cleared after each; a second bot eats 20 fugu rolls the same way
+@pass EF-37: minecraft:pufferfish carries #creativecommon:toxin/raw and oceansdelight:fugu_roll #creativecommon:toxin/cooked; 20 eats each; of the 20 pufferfish reads at least 1 with creativecommon:toxin:0 at 30 s (25 % each: about 5; LOOK the count) and all 20 with the fish's own Poison; of the 20 fugu roll reads at most 1 with Toxin (0.5 % each)
+@fails Toxin.RAW_CHANCE 0.25 / COOKED_CHANCE 0.005 and FOOD_TICKS 600 (the eat hook), toxin_tags.js (Creative Delight fills the tags); no eat line: the bot's food was full (`pbot hunger`) or the off-hand caught the use (`clear` after the kit)
+@odds 0.25 20
+pace 0.5
+> cdevtest tagsof minecraft:pufferfish
+> cdevtest tagsof oceansdelight:fugu_roll
+waitlog verb=tagsof id=oceansdelight:fugu_roll 10
+expect verb=tagsof id=minecraft:pufferfish item_tags=\S*creativecommon:toxin/raw
+expect verb=tagsof id=oceansdelight:fugu_roll item_tags=\S*creativecommon:toxin/cooked
+> forceload add 150600 36000 150631 36031
+sleep 2
+> fill 150600 -60 36000 150631 -55 36031 minecraft:air
+> pbot spawn tx37r 150604 -60 36004 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to tx37r 30
+> pbot spawn tx37c 150612 -60 36004 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to tx37c 30
+sleep 2
+> clear tx37r
+> clear tx37c
+> effect clear tx37r
+> effect clear tx37c
+repeat 20
+> pbot hunger tx37r 2 0
+> pbot hold tx37r minecraft:pufferfish
+> pbot eat tx37r
+sleep 2.5
+> cdevtest player tx37r
+> effect clear tx37r
+end
+repeat 20
+> pbot hunger tx37c 2 0
+> pbot hold tx37c oceansdelight:fugu_roll
+> pbot eat tx37c
+sleep 2.5
+> cdevtest player tx37c
+> effect clear tx37c
+end
+sleep 2
+count verb=pbot\.useitem bot=tx37r end=finish item=minecraft:pufferfish == 20
+count verb=pbot\.useitem bot=tx37c end=finish item=oceansdelight:fugu_roll == 20
+count verb=player name=tx37r effects=\S*minecraft:poison: == 20
+count verb=player name=tx37r effects=\S*creativecommon:toxin:0:(5\d\d|600)\b >= 1
+count verb=player name=tx37c effects=\S*creativecommon:toxin: <= 1
+look EF-37: the number of tx37r reads with creativecommon:toxin (about 5 of 20)
+> pbot remove tx37r
+> pbot remove tx37c
+> forceload remove 150600 36000 150631 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## EF-42 | Toxin from weak mobs: a puffed pufferfish, a lionfish and a rattlesnake give Toxin I 15 s, no Poison; a cave spider and a bee still Poison; a zombie gets neither, a villager Toxin
+@group A
+@commands night, Normal; five survival bots, vulnerable, Resistance V (hits land, no damage), each in its own glass cell: in 1-deep water with a NoAI puffed pufferfish (PuffState 2) on its spot; in a 2-deep pool beside a lionfish; beside a rattlesnake; beside a cave spider; beside a bee angry at it; a NoAI zombie and a villager (movement 0) each in 1-deep water on a puffed pufferfish; effect reads for about 20 s
+@pass EF-42: the pufferfish bot reads creativecommon:toxin:0 with 150 to 300 ticks left and never minecraft:poison; the cave spider bot and the bee bot read minecraft:poison and no Toxin; the zombie has no ActiveEffects; the villager's ActiveEffects hold creativecommon:toxin (Duration up to 300) and no minecraft:poison; LOOK: the lionfish and rattlesnake bots read Toxin, no Poison (both hit only when their AI picks the bot)
+@fails Toxin.onMobPoison (MOB_WEAK tag creativecommon:toxin/weak: pufferfish, upgrade_aquatic:lionfish, alexsmobs:rattlesnake; the last attacker within MOB_HIT_WINDOW; MOB_WEAK_TICKS 300); a bot with neither effect: the mob never hit (pufferfish not puffed, spider in daylight, bee anger lost) or the bot was invulnerable
+pace 1
+> gamerule doDaylightCycle false
+> gamerule doMobSpawning false
+> time set 18000
+> difficulty normal
+> forceload add 150800 36000 150863 36031
+sleep 2
+> fill 150800 -61 36000 150863 -55 36031 minecraft:air
+> fill 150800 -61 36000 150863 -61 36031 minecraft:stone
+# cells along x every 8 blocks, z 36002 to 36006, glass walls
+> fill 150801 -61 36001 150805 -57 36007 minecraft:glass hollow
+> fill 150809 -61 36001 150813 -57 36007 minecraft:glass hollow
+> fill 150817 -61 36001 150821 -57 36007 minecraft:glass hollow
+> fill 150825 -61 36001 150829 -57 36007 minecraft:glass hollow
+> fill 150833 -61 36001 150837 -57 36007 minecraft:glass hollow
+> fill 150841 -61 36001 150845 -57 36007 minecraft:glass hollow
+> fill 150849 -61 36001 150853 -57 36007 minecraft:glass hollow
+# water: pufferfish bot (150803), lionfish pool 2 deep (150811), zombie (150843), villager (150851)
+> fill 150802 -60 36002 150804 -60 36006 minecraft:water
+> fill 150810 -61 36002 150812 -59 36006 minecraft:water
+> fill 150842 -60 36002 150844 -60 36006 minecraft:water
+> fill 150850 -60 36002 150852 -60 36006 minecraft:water
+> pbot spawn p42a 150803 -60 36004 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to p42a 30
+> pbot spawn p42b 150811 -60 36003 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to p42b 30
+> pbot spawn p42c 150819 -60 36003 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to p42c 30
+> pbot spawn p42d 150827 -60 36003 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to p42d 30
+> pbot spawn p42e 150835 -60 36003 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to p42e 30
+sleep 2
+> data get entity p42e UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> clear p42a
+> clear p42b
+> clear p42c
+> clear p42d
+> clear p42e
+> effect clear p42a
+> effect clear p42b
+> effect clear p42c
+> effect clear p42d
+> effect clear p42e
+> pbot vulnerable p42a on
+> pbot vulnerable p42b on
+> pbot vulnerable p42c on
+> pbot vulnerable p42d on
+> pbot vulnerable p42e on
+> effect give p42a minecraft:resistance 300 4 true
+> effect give p42b minecraft:resistance 300 4 true
+> effect give p42c minecraft:resistance 300 4 true
+> effect give p42d minecraft:resistance 300 4 true
+> effect give p42e minecraft:resistance 300 4 true
+> summon minecraft:zombie 150843.5 -60 36004.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ef42z"]}
+> summon mca:male_villager 150851.5 -60 36004.5 {PersistenceRequired:1b,Tags:["ef42v"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pufferfish 150803.5 -60 36004.5 {NoAI:1b,PuffState:2,PersistenceRequired:1b,Tags:["ef42"]}
+> summon minecraft:pufferfish 150843.5 -60 36004.5 {NoAI:1b,PuffState:2,PersistenceRequired:1b,Tags:["ef42"]}
+> summon minecraft:pufferfish 150851.5 -60 36004.5 {NoAI:1b,PuffState:2,PersistenceRequired:1b,Tags:["ef42"]}
+> summon upgrade_aquatic:lionfish 150811.5 -60 36005.5 {PersistenceRequired:1b,Tags:["ef42"]}
+> summon alexsmobs:rattlesnake 150819.5 -60 36005.5 {PersistenceRequired:1b,Tags:["ef42"]}
+> summon minecraft:cave_spider 150827.5 -60 36005.5 {PersistenceRequired:1b,Tags:["ef42"]}
+> summon minecraft:bee 150835.5 -59 36005.5 {PersistenceRequired:1b,Tags:["ef42"],AngerTime:600,AngryAt:[I;{U1},{U2},{U3},{U4}]}
+sleep 4
+repeat 4
+> cdevtest player p42a
+> cdevtest player p42b
+> cdevtest player p42c
+> cdevtest player p42d
+> cdevtest player p42e
+sleep 3
+end
+> data get entity @e[type=minecraft:zombie,tag=ef42z,limit=1] ActiveEffects
+> data get entity @e[tag=ef42v,limit=1] ActiveEffects
+sleep 2
+expect verb=player name=p42a effects=\S*creativecommon:toxin:0:(1[5-9]\d|2\d\d|300)\b
+reject verb=player name=p42a effects=\S*minecraft:poison:
+expect verb=player name=p42d effects=\S*minecraft:poison:
+reject verb=player name=p42d effects=\S*creativecommon:toxin:
+expect verb=player name=p42e effects=\S*minecraft:poison:
+reject verb=player name=p42e effects=\S*creativecommon:toxin:
+expect Found no elements matching ActiveEffects
+expect has the following entity data: \[.*"forge:id": "creativecommon:toxin"[^}]*Duration: (\d\d?|[12]\d\d|300)\b
+reject has the following entity data: \[.*"forge:id": "minecraft:poison"
+look EF-42: p42b (lionfish) and p42c (rattlesnake) reads show creativecommon:toxin:0 with up to 300 ticks and no minecraft:poison; no read with either = the mob never hit (AI), rerun or check in a client
+> pbot remove p42a
+> pbot remove p42b
+> pbot remove p42c
+> pbot remove p42d
+> pbot remove p42e
+> kill @e[x=150800,y=-62,z=36000,dx=64,dy=8,dz=32,type=!minecraft:player]
+> fill 150800 -61 36000 150863 -55 36031 minecraft:air
+> fill 150800 -61 36000 150863 -61 36031 minecraft:grass_block
+> gamerule doMobSpawning true
+> forceload remove 150800 36000 150863 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Unable to summon entity)

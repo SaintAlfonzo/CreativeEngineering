@@ -181,14 +181,15 @@ look hud_caffeinated and inventory_caffeinated: Caffeinated (with its speed) and
 > forceload remove 41100 41100 41115 41115
 do {"macro": "clean_shot_end"}
 
-## CQ-SH-03b | Armor Trims JEI pages through five JEI rebuilds: no "no recipe category registered" in any
+## CQ-SH-03b | Armor Trims JEI pages through three JEI rebuilds: no "no recipe category registered" in any
 @family client/jei/gear
 @feature shields
 @jars creativecompat
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei
 @sources feature_writeup/shields.md
 @group client
-@commands after the join, four `/reload` and one resource reload, each followed by a wait for JEI; the log; the coast template's uses
+@reviewed 2026-12-18
+@commands on a fresh client, alone on its list line (generators-and-tests #81: each /reload keeps about 430 MB, r1217 lost two clients to it), after the join, two `/reload` and one resource reload, each followed by a wait for JEI; the log; the coast template's uses
 @pass no `no recipe category registered for armor_trims` and no `couldn't fill Armor Trims' JEI pages` line; a `[jei] Armor Trims pages:` line after each rebuild that has the category; LOOK the template's page is filled
 @fails the line in one rebuild: the plugin fills before Armor Trims registers its category (`ArmorTrimsSmithing`, `ArmorTrimsJeiMixin`)
 do {"macro": "clean_shot"}
@@ -201,19 +202,11 @@ do {"wait": 40}
 do {"wait": 200}
 do {"wait": "jei"}
 do {"wait": 40}
-> reload
-do {"wait": 200}
-do {"wait": "jei"}
-do {"wait": 40}
-> reload
-do {"wait": 200}
-do {"wait": "jei"}
-do {"wait": 40}
 do {"reload": true}
 do {"wait": "jei"}
 do {"wait": 40}
 shell grep -E "Armor Trims|armor_trims" logs/latest.log | grep -E "\[jei\]|category" | cut -c1-200 | tail -20
-count \[jei\] Armor Trims pages: \d+ trim recipe >= 4
+count \[jei\] Armor Trims pages: \d+ trim recipe >= 3
 bootreject no recipe category registered for:? ?.*armor_trims|couldn't fill Armor Trims' JEI pages
 do {"screen": "jei_uses:armor_trims:coast_armor_trim_smithing_template"}
 do {"wait": 10}

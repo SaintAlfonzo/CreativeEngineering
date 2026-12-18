@@ -124,7 +124,7 @@ sleep 25
 waitlog HasPetBed: 1b 20
 > kill @e[type=minecraft:wolf,x=28360,y=-59,z=28000,distance=..6,limit=1]
 sleep 4
-> execute in minecraft:the_nether run forceload add 0 0
+> execute in minecraft:the_nether run forceload add -16 -16 15 15
 > execute in minecraft:the_nether run fill -2 100 -2 2 104 2 minecraft:glass hollow
 > execute in minecraft:the_nether run tp petj 0.5 101 0.5
 sleep 3

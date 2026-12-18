@@ -261,6 +261,8 @@ look CQ-CSW-66: jei_uses_nd_hoglin_hide shows both leather ways, crafting hide -
 @pass READ: blazing chili `[Spicy ...: +... body temp, heat burns twice as hard; then Heat Immunity ...]`; after eating `effects creativeatmosphere:spicy amp 0 dur` 500 to 600 and `effects creativeatmosphere:heat_immunity amp 0 dur` 3400 to 3600. LOOK: both in the inventory effect list with JEED text. Fire damage halves are server rows
 @fails FoodTemp (food/spicy tag, SPICY and heatImmunity durations), TempTooltip food line, lang tooltip.creativeatmosphere.temp.spicy
 @from CSW-80
+@superseded live row in r1218a/client.qb (Spicy alone, no Heat Immunity, burning hearts: CA-14 to CA-16, generators-and-tests #82, 2026-12-18)
+@reviewed 2026-12-18
 do {"macro": "clean_shot"}
 do {"tooltip_text": "farmersrespite:blazing_chili", "expect": "\\[Spicy .+: \\+.*body temp, heat burns twice as hard; then Heat Immunity .+\\]"}
 do {"cmd": "execute in minecraft:overworld run tp @s 943 100 3", "allow_fail": true}

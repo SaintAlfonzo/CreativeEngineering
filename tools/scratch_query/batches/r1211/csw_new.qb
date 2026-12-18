@@ -540,6 +540,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @pass c80 effects `creativeatmosphere:spicy:0:` (about 600) and `creativeatmosphere:heat_immunity:0:` (about 3600); LOOK: c80 lost about twice c80b's health in the first fire; after Spicy c80 loses nothing in fire (Heat Immunity) and still has heat_immunity; "burned up from the inside" on a death and the food tooltip are not driven (death message would need a kill; tooltip is client)
 @fails FoodTemp.onAttack (spicyBurn 2), [temperature.food] spicyTicks, heatImmunityTicks (temperature #71); no heat_immunity = food tag or FoodTemp not applied
 @from CSW-80
+@superseded live row in r1218a/server.qb (Spicy a steady burn, Heat Immunity removed, no doubled fire: CA-14 to CA-16, generators-and-tests #82, 2026-12-18)
+@reviewed 2026-12-18
 pace 0.5
 > forceload add 18560 17000 18575 17015
 > gamerule doDaylightCycle false
@@ -674,9 +676,10 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-85 | Soul fire: never sets burning, hurts as a hot floor ("discovered the floor was lava"); Fire Resistance stops it
 @group A
 @commands X=50, noon; soul fire on soul soil; bot c85 (vulnerable) in it 3 s then out: Fire ticks and health; bot c85c (vulnerable, Fire Resistance) in it 3 s: health; bot c85d (vulnerable) left standing in it 40 s: death message
-@pass c85 Fire 0 or below (`c85 has the following entity data: -?\d+s`, not positive); c85c health 20; log `c85d discovered the floor was lava`. LOOK: c85 lost health; Heat Immunity stopping it is CSW-80's fire2 path; the lowered soul fire overlay is client (CQ)
+@pass c85 Fire 0 or below (`c85 has the following entity data: -?\d+s`, not positive); c85c (Fire Resistance, shown as Fire Immunity) health 20; log `c85d discovered the floor was lava`. LOOK: c85 lost health; Heat Immunity is gone (CA-14), Spicy blocking fire is CSW-80's; the lowered soul fire overlay is client (CQ)
 @fails SoulFire (hot floor damage, never ignite, temperature #73); `c85d burned to death` / `went up in flames` = soul fire still sets burning
 @from CSW-85
+@reviewed 2026-12-18
 pace 0.5
 > forceload add 18720 17000 18735 17015
 > gamerule doDaylightCycle false

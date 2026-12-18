@@ -1,0 +1,3 @@
+# r1218 deferred server ids
+SQ-ATM-01  # creative-split #5, #20: needs the old-jar world of r1216e/atm_old.qb (Creative Elements and Calendar jars) then a jar swap; hand-driven two-boot run, not a drive row
+CSW-102  # mod-integration #162: @draft, no mod set drops only rare-ice (a modsets/*.toml manifest is needed)

@@ -106,6 +106,8 @@ look CSW-42b: the READ lines of the stews show "Warming food" when they are in #
 @pass at least four results (potion, splash, lingering, tipped arrow); LOOK: durations 3:00 and 6:00 in the shot, a potion bucket form
 @fails Cold Sweat potion registration, the pack's JEI hiding
 @from CSW-13
+@superseded live row in r1218a/client.qb (Frost Immunity in JEI, mint reagent, no Ice Resistance potions: CA-7, CA-32, generators-and-tests #82, 2026-12-18)
+@reviewed 2026-12-18
 do {"jei_search": "Ice Resistance", "expect": "n ([4-9]|\\d\\d)"}
 do {"screen": "inventory"}
 do {"wait": 10}

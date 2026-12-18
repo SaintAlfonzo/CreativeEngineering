@@ -1,0 +1,3 @@
+tools/scratch_query/batches/r1211/client_pair.qb CQ-CR-112,CQ-WE-38
+tools/scratch_query/batches/r1205/C3_pair.qb CQ-SRM-04
+tools/scratch_query/batches/r1215/rejoin.qb CQ-CMP-56b,CQ-CS-19

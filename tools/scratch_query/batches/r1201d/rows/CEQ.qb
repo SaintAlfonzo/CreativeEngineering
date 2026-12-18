@@ -205,14 +205,14 @@ count felsic_sword_sequenced_assembly part=step\d+ serializer=create:filling .*f
 look count about 167 (r1106 SPF-50); end gear, shields, stepstools, archery, bullets, camera bag, backpack skin recipes present under creativeequipment:
 reject verb=\S+ .*done=0
 
-## SQ-CEQ-05 | needs_copper_tool tier tags; one harvest.js run; a copper pickaxe mines a copper-tier block
+## SQ-CEQ-05 | harvest tiers: needs_copper_tool is gone, its blocks need a stone tool; one harvest.js run; a copper pickaxe mines them
 @family server/player/gear
 @group A
-@commands `/dumptags` block `creativeengineering:needs_copper_tool`, `minecraft:needs_iron_tool` on `creativeengineering:plate_block_iron` and the copper dust pile (the old SQ-CDS-04 check, now Equipment's `harvest.js`); mine an iron plate block with a copper pickaxe (Everything Copper)
-@pass One tier and one tool per listed block, as before; `harvest.js` runs once (one `[tags]` log line, not two); copper pickaxe uses the copper tier
-@fails `harvest.js` in both the CD and Equipment jars; `CopperPickaxeItemMixin` gated off
+@commands `/cdevtest tagsof` the aluminum plate block and the copper dust pile; `/cdevtest tag block creativeequipment:needs_copper_tool`; break an aluminum plate block with a copper pickaxe (Everything Copper) and one with a wooden pickaxe
+@pass the aluminum plate block is in `minecraft:needs_stone_tool` and `minecraft:mineable/pickaxe` and no other tier, the copper dust pile in `needs_stone_tool` and `mineable/shovel`; `creativeequipment:needs_copper_tool` is empty (removed, its 14 blocks need a stone tool: gear_tuning.md 2.11, `gear-tuning #11`, plan_bug_session_1216 B2); `harvest.js` runs once; the copper pickaxe (copper tier, mining level 1 = stone) drops the block, the wooden pickaxe drops nothing
+@fails `harvest.js` (Equipment `kubejs/data/creativeequipment/kubejs/other/harvest.js`, exclusive stone list) or a second copy in another jar; `CopperToolTierMixin` / `CEQTiers.COPPER` gated off; a leftover `copper` level in `tag_helper.js`
 @from batches/r1113/c2_a1.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-18
 @code config/creativeequipment-common.toml development/creativeEquipment/build.gradle development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CreativeEquipment.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/EquipmentMixinPlugin.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin development/creativeEquipment/src/main/resources/META-INF/mods.toml development/creativeEquipment/src/main/resources/creativeequipment.mixins.json development/creativeEquipment/src/main/resources/data/creativeequipment/swaps development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment development/creativeMagic/build.gradle development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/CreativeMagic.java development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/MagicMixinPlugin.java development/creativeMagic/src/main/resources/META-INF/mods.toml development/creativeMagic/src/main/resources/creativemagic.mixins.json development/creativeMagic/src/main/resources/data/creativemagic/swaps development/creativeMagic/src/main/resources/kubejs_startup/creativemagic kubejs/data/creativeequipment/kubejs/other
 > cdevtest tagsof creativeengineering:aluminum_plate_block
 > cdevtest tagsof creativeengineering:copper_dust_pile
@@ -223,11 +223,13 @@ shell grep -cE "\[tags\].*harvest|harvest\.js" logs/kubejs/server.log; grep -nE 
 > cdevtest break 342 -60 300 held=everythingcopper:copper_pickaxe
 > setblock 343 -60 300 creativeengineering:aluminum_plate_block
 > cdevtest break 343 -60 300 held=minecraft:wooden_pickaxe
-expect verb=tag kind=block tag=creativeequipment:needs_copper_tool n=14
+expect ^(?!.*(needs_copper_tool|minecraft:needs_(iron|diamond)_tool)).*verb=tagsof id=creativeengineering:aluminum_plate_block block_tags=\S*minecraft:mineable/pickaxe\S*minecraft:needs_stone_tool
+expect ^(?!.*(needs_copper_tool|minecraft:needs_(iron|diamond)_tool)).*verb=tagsof id=creativeengineering:copper_dust_pile block_tags=\S*minecraft:mineable/shovel\S*minecraft:needs_stone_tool
+expect verb=tag kind=block tag=creativeequipment:needs_copper_tool n=0 ids=-
 count verb=break who=\S+ broken=true == 2
 expect verb=break drops=creativeengineering:aluminum_plate_block:1\b
 expect verb=break drops=-
-look aluminum plate block: one tier tag (needs_copper_tool) and one tool tag (mineable/pickaxe); copper dust pile likewise (row's plate_block_iron does not exist: iron dust pile is the iron-tier member now); harvest.js line once; copper pickaxe break sums 1 aluminum_plate_block, wooden pickaxe sums 0
+look aluminum plate block: one tier tag (minecraft:needs_stone_tool) and one tool tag (mineable/pickaxe); copper dust pile: needs_stone_tool and mineable/shovel; harvest.js line once; copper pickaxe break drops 1 aluminum_plate_block, wooden pickaxe drops nothing
 reject verb=\S+ .*done=0
 
 ## SQ-CEQ-06

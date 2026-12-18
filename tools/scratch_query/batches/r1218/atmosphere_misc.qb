@@ -1,0 +1,247 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1218 (2026-12-18, feature_writeup/testing/scratch_run_2026-12-18.md): writeup tests of the rows in
+# plan_creative_atmosphere.md's scope that had no batch row: clothing in structure chests (LOOT-15, LOOT-16), the D&D
+# freezing fan on snow (SRM-39), the frozen corpse kit (CWG-17) and the Terralith ice cave lining (FBB-39).
+# Section 1: group A superflat (floor top y -61), own area x 150000 to 150400, z 36000. Section 2: group B, a new normal
+# world with single-biome scratch dimensions (zztest:*, the r1206cs / r1217 recipe), chunks around 2700 2500.
+# Judges written for these rows: tools/scratch_query/lootroll_share.py (share of rolls with a tagged item) and
+# tools/scratch_query/corpse_kit_judge.py (kit per corpse). Their shell steps read logs/latest.log: a row that runs
+# across midnight reads a rolled log (gotchas "Regexes and log matching"): rerun it.
+# Not here: EX-10, EX-13, EX-14, EX-16, SN-16, SN-19 of this run's list are rulings of plan_creative_atmosphere.md
+# (sections 1 and 6.3), not the Exposure or sticky-note tests of the same ids.
+
+@@section 1
+@@title r1218 superflat: clothing in structure chests by temperature and difficulty, freezing fan snow (LOOT-15, LOOT-16, SRM-39)
+@@family server/data/loot
+@@feature creative_loot snow_real_magic
+@@phase server
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativeloot creativeatmosphere creativecommon creativedevtools
+@@sources feature_writeup/creative_loot.md feature_writeup/snow_real_magic.md
+@@code kubejs/data/creativeloot/kubejs/loot/07_rules.js development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/DifficultyChanceCondition.java kubejs/data/creativeatmosphere/kubejs/snow_recipes.js tools/scratch_query/lootroll_share.py
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## LOOT-15 | Clothing by temperature: igloo and snowy house chests roll cold clothing, the desert pyramid hot clothing, the plains house none
+@group A
+@commands `/difficulty easy`; `/cdevtest tag` of the three clothing tags; `/cdevtest lootroll` 1000 times each of the igloo, snowy village house, desert pyramid and plains village house chests (the test's 20 raised to 1000 so the share is tight); `lootroll_share.py` per table
+@pass LOOT-15: share of rolls holding a warm piece (#creativeloot:loot/cold_warm_wear): igloo 0.22 to 0.38 (about 6 of 20 = 0.30), snowy house 0.09 to 0.21 (about 3 of 20 = 0.15); share holding a cool clothing piece or a sun hat in the desert pyramid 0.22 to 0.38 (about 6 of 20); the plains house 0 of all three tags (shell exit 0 each, numbers in rows/LOOT-15.shell.txt)
+@fails 07_rules.js coldPool / hotPool (table lists, chances 0.15 and 0.3), DifficultyChanceCondition (easy x1), creativeloot:chests/cold_equipment (one warm piece a roll, LOOT-14); every share 0: the pools did not load (LootJS layer, `/reload`); a tag line with n=0: the tag lost its members
+pace 1
+> difficulty easy
+> cdevtest tag item creativeloot:loot/cold_warm_wear
+> cdevtest tag item creativeatmosphere:clothing/cool
+> cdevtest tag item creativeatmosphere:clothing/sun_hat
+waitlog verb=tag kind=item tag=creativeatmosphere:clothing/sun_hat n=[1-9] 20
+expect verb=tag kind=item tag=creativeloot:loot/cold_warm_wear n=[1-9]
+expect verb=tag kind=item tag=creativeatmosphere:clothing/cool n=[1-9]
+> say L15-igloo
+> cdevtest lootroll minecraft:chests/igloo_chest 1000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=1000 60
+> say L15-snowy
+> cdevtest lootroll minecraft:chests/village/village_snowy_house 1000
+waitlog verb=lootroll table=minecraft:chests/village/village_snowy_house rolls=1000 60
+> say L15-desert
+> cdevtest lootroll minecraft:chests/desert_pyramid 1000
+waitlog verb=lootroll table=minecraft:chests/desert_pyramid rolls=1000 60
+> say L15-plains
+> cdevtest lootroll minecraft:chests/village/village_plains_house 1000
+waitlog verb=lootroll table=minecraft:chests/village/village_plains_house rolls=1000 60
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L15-igloo --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.22 --max 0.38
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L15-snowy --table minecraft:chests/village/village_snowy_house --tags creativeloot:loot/cold_warm_wear --min 0.09 --max 0.21
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L15-desert --table minecraft:chests/desert_pyramid --tags creativeatmosphere:clothing/cool,creativeatmosphere:clothing/sun_hat --min 0.22 --max 0.38
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L15-plains --table minecraft:chests/village/village_plains_house --tags creativeloot:loot/cold_warm_wear,creativeatmosphere:clothing/cool,creativeatmosphere:clothing/sun_hat --min 0 --max 0
+look LOOT-15: hot pieces in the desert pyramid line are worn (set_damage 0.3 to 0.9: not in the lootroll line; the owner sees it in a chest, client)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## LOOT-16 | Clothing by difficulty: igloo chest clothing x1.5 peaceful, x1 easy, x0.75 normal, x0.5 hard
+@group A
+@commands igloo chest `/cdevtest lootroll` 1000 times on each difficulty (the test's 40 raised to 1000), `lootroll_share.py` per difficulty; `/difficulty easy` at the end
+@pass LOOT-16: share of rolls holding a warm piece: peaceful 0.37 to 0.53 (about 18 of 40 = 0.45), easy 0.22 to 0.38 (12 of 40 = 0.30), normal 0.16 to 0.29 (9 of 40 = 0.225), hard 0.09 to 0.21 (6 of 40 = 0.15) (shell exit 0 each); LOOK: the four shares fall in that order. The multiplier has no config key (code constant, DifficultyChanceCondition.MULTIPLIER)
+@fails DifficultyChanceCondition (difficulty read from the loot context's level at roll time; multipliers 1.5, 1, 0.75, 0.5); every share equal: the condition reads a fixed difficulty or the pool's plain chance
+pace 1
+> cdevtest tag item creativeloot:loot/cold_warm_wear
+waitlog verb=tag kind=item tag=creativeloot:loot/cold_warm_wear n=[1-9] 20
+> difficulty peaceful
+> say L16-peaceful
+> cdevtest lootroll minecraft:chests/igloo_chest 1000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=1000 60
+> difficulty easy
+> say L16-easy
+> cdevtest lootroll minecraft:chests/igloo_chest 1000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=1000 60
+> difficulty normal
+> say L16-normal
+> cdevtest lootroll minecraft:chests/igloo_chest 1000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=1000 60
+> difficulty hard
+> say L16-hard
+> cdevtest lootroll minecraft:chests/igloo_chest 1000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=1000 60
+> difficulty easy
+expect \] L16-hard$
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-peaceful --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.37 --max 0.53
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-easy --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.22 --max 0.38
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-normal --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.16 --max 0.29
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-hard --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.09 --max 0.21
+look LOOT-16: rows/LOOT-16.shell.txt shares fall peaceful > easy > normal > hard
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SRM-39 | Freezing fan: 64 snowballs make about 8 snow blocks, 16 snow layers pass unchanged; one snowball recipe at 12.5 %, none for layers
+@group A
+@commands recipe reads (`/cdevtest bytype create_dd:freezing`, `rdetail` of the snowball recipe); two walled lanes, each a creative motor, an encased fan and powder snow (D&D's freezing catalyst, glass over it, randomTickSpeed 0 against the melt) blowing on 64 snowballs (lane 1) and 16 snow layers (lane 2) held in the stream; 60 s; `/cdevtest items` per lane
+@pass SRM-39 server half: a freezing recipe snowball -> snow block whose rdetail result reads `minecraft:snow_block*1@0.125`; no recipe create_dd:freezing/snow or create_dd:freezing/snowball and no freezing recipe with a snow layer result; lane 1 ends with 2 to 16 snow blocks and no snowball (about 8 = 64 / 8); lane 2 still holds minecraft:snow:16 and no snow block. JEI half (12.5 %, no layer recipes): client, user_checks.md
+@fails snow_recipes.js (`R.remove` of D&D's two recipes, `R.ddFreezing` chance 0.125), the NCH ddFreezing helper (chance dropped); lane 1 untouched (snowballs left): the fan did not turn (place the motor first, read its speed) or powder snow is not a catalyst here (try create_dd:freezing_sail); items gone: melted by Creative Atmosphere item physics or a crow
+@absent minecraft:snow (vanilla snow layer item, listed by the dump as a block)
+pace 0.5
+> gamerule randomTickSpeed 0
+> gamerule doDaylightCycle false
+> time set 1000
+> forceload add 150000 36000 150031 36031
+sleep 2
+> fill 150000 -60 36000 150031 -55 36031 minecraft:air
+> cdevtest bytype create_dd:freezing
+waitlog verb=bytype serializer=create_dd:freezing n=\d+ 20
+expect verb=bytype id=\S+ result=minecraft:snow_block\*1
+capture SR verb=bytype id=(\S+) result=minecraft:snow_block\*1
+reject verb=bytype id=create_dd:freezing/(snow|snowball) result=
+reject verb=bytype id=\S+ result=minecraft:snow\*
+> cdevtest rdetail {SR}
+waitlog verb=rdetail id=\S+ part=results value=minecraft:snow_block\*1@0\.125 20
+# lane 1 (z 36004) and lane 2 (z 36012): motor, fan, catalyst under glass, items one block on, stone walls around
+> setblock 150001 -60 36004 create:creative_motor[facing=east]
+> setblock 150001 -60 36012 create:creative_motor[facing=east]
+> setblock 150002 -60 36004 create:encased_fan[facing=east]
+> setblock 150002 -60 36012 create:encased_fan[facing=east]
+> setblock 150003 -60 36004 minecraft:powder_snow
+> setblock 150003 -59 36004 minecraft:glass
+> setblock 150003 -60 36012 minecraft:powder_snow
+> setblock 150003 -59 36012 minecraft:glass
+> fill 150004 -60 36003 150006 -59 36003 minecraft:stone
+> fill 150004 -60 36005 150006 -59 36005 minecraft:stone
+> setblock 150007 -60 36004 minecraft:stone
+> fill 150004 -60 36011 150006 -59 36011 minecraft:stone
+> fill 150004 -60 36013 150006 -59 36013 minecraft:stone
+> setblock 150007 -60 36012 minecraft:stone
+sleep 2
+> summon item 150004.5 -59.8 36004.5 {Item:{id:"minecraft:snowball",Count:64b},PickupDelay:32767s}
+> summon item 150004.5 -59.8 36012.5 {Item:{id:"minecraft:snow",Count:16b},PickupDelay:32767s}
+sleep 60
+> cdevtest items 150005 -60 36004 2
+> cdevtest items 150005 -60 36012 2
+waitlog verb=items items=\S* stacks= 20
+expect verb=items items=(\S*,)?minecraft:snow_block:([2-9]|1[0-6])(,|\s)
+expect verb=items items=(\S*,)?minecraft:snow:16(,|\s)
+reject verb=items items=\S*minecraft:snowball:
+reject verb=items items=(\S*,)?minecraft:snow:16,\S*minecraft:snow_block:
+look SRM-39: the snow block count of lane 1 (about 8); if lane 1 still shows snowballs after 60 s, the fan's processing time (fanProcessingTime x 4 for a 64 stack) ran long: judge from a second items read
+> fill 150000 -60 36000 150031 -55 36031 minecraft:air
+> kill @e[type=item,x=150000,y=-62,z=36000,dx=32,dy=8,dz=32]
+> gamerule randomTickSpeed 3
+> forceload remove 150000 36000 150031 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 2
+@@title r1218 new world: the frozen corpse kit and the ice cave lining (CWG-17, FBB-39)
+@@family server/worldgen/weather
+@@feature creative_worldgen frostbitten_backport creative_loot
+@@phase worldgen
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativeworldgen creativecompat creativeloot frostbittenbackport creativedevtools
+@@sources feature_writeup/creative_worldgen.md feature_writeup/frostbitten_backport.md feature_writeup/creative_loot.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/drift/FrozenCorpse.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/icecave development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/corpse/CorpseHooks.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse tools/scratch_query/corpse_kit_judge.py
+@@prep difficulty=normal spawn-animals=true spawn-monsters=true
+@@prep B: toml creativeworldgen-common.toml worldgen.snow_drifts debugGlass false
+@@prep B: toml creativeworldgen-common.toml worldgen.snow_drifts corpseOneIn 1
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:snowy_slopes minecraft:snowy_plains terralith:cave/ice_caves; do n="${b#*:}"; n="${n#cave/}"; printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${n}.json"; done
+@@table world
+
+## CWG-17 | Frozen corpse kit: food, torches, worn tools, spruce logs and saplings, one supercooled waterskin; opening adds igloo loot; partly emptied stays, emptied rises
+@group B
+@commands Chunky radius 160 at 2700 2500 in zztest:snowy_slopes (corpseOneIn 1); save; offline corpse census; forceload the middle; `/cdevtest entities ... nbt` of the corpses, `corpse_kit_judge.py`; a creative bot opens one corpse (`/pbot interact`), read again; then night, mob spawning off: its main inventory cut to one torch, tickwarp 1300; emptied, tickwarp 1300
+@pass CWG-17: corpses over 0; every corpse read holds 1 to 3 food (bread, potato, beetroot, dried kelp or apple), 2 to 6 torches, 1 to 5 worn wood, stone or copper tools, spruce logs and saplings (snowy slopes has no wood in its name: spruce), exactly one cold_sweat:filled_waterskin (shell exit 0, rows/CWG-17.shell.txt); after the open the corpse has no creativeloot:corpse_loot key (CWG17 ROLLED); no golden apple in any corpse; with one torch left it is still a corpse after 1300 ticks (CWG17 STAYS); emptied it is gone after 1300 ticks (CWG17 GONE) and a stray or Frostbitten stands within 24
+@fails FrozenCorpse.kit (Creative Worldgen; counts, wood from the biome id, waterskin Temperature -32.5), CorpseHooks.onInteract and creativeloot:corpse/frozen (cold equipment plus the igloo pool at 65 %, no golden apple, CS-192), CorpseDecayMixin / FrozenCorpses.riseReady ([corpses] frozenRiseTime 1200; loot rolled, main inventory empty but the held stack); "Supercooled" tooltip is client (user_checks.md)
+@absent frostbittenbackport:frostbitten (registered after the last /dumpall)
+pace 0.5
+> chunky cancel
+> gamerule doDaylightCycle false
+> time set 18000
+> chunky world zztest:snowy_slopes
+> chunky shape square
+> chunky center 2700 2500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:snowy_slopes 1800
+> save-all flush
+waitlog Saved the game 300
+shell W="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest"; python3 -I $INST/tools/scratch_query/region_blocks.py entities "$W/snowy_slopes" '^corpse:corpse$' --box 2540 2340 2860 2660 --json cwg17.json | sed -n 1,6p; python3 -I -c "import json,sys; d=json.load(open('cwg17.json')); n=sum((d.get('by_id') or {}).values()); print('CWG-17 corpses', n); sys.exit(0 if n > 0 else 1)"
+> gamerule doMobSpawning false
+> execute in zztest:snowy_slopes run forceload add 2580 2380 2819 2619
+sleep 20
+> say CWG17 kit
+> cdevtest entities 2700 160 2500 160 type=corpse:corpse nbt dim=zztest:snowy_slopes
+waitlog verb=entities n=\d+ by_type= 60
+expect verb=entities type=corpse:corpse .*cold_sweat:filled_waterskin
+expect verb=entities type=corpse:corpse .*creativeloot:corpse_loot\\":\\"creativeloot:corpse/frozen\\"
+shell python3 -I $INST/tools/scratch_query/corpse_kit_judge.py logs/latest.log --mark 'CWG17 kit' --wood spruce --min 3
+# the log prints NBT quotes escaped (\"); entities takes integer positions (r1206cs5)
+capture CP verb=entities type=corpse:corpse uuid=\S+ x=(-?\d+)(?:\.\d+)? y=(-?\d+)(?:\.\d+)? z=(-?\d+)(?:\.\d+)?
+> pbot spawn c17 {CP1} {CP2} {CP3} zztest:snowy_slopes creative
+sleep 5
+> execute in zztest:snowy_slopes run pbot interact c17 @e[type=corpse:corpse,x={CP1},y={CP2},z={CP3},distance=..2,limit=1]
+waitlog verb=pbot\.interact bot=c17 target=corpse:corpse 120
+> pbot remove c17
+> say CWG17 open
+> cdevtest entities {CP1} {CP2} {CP3} 2 type=corpse:corpse nbt dim=zztest:snowy_slopes
+waitlog verb=entities n=\d+ by_type= 20
+> execute in zztest:snowy_slopes if entity @e[type=corpse:corpse,x={CP1},y={CP2},z={CP3},distance=..2] unless entity @e[type=corpse:corpse,x={CP1},y={CP2},z={CP3},distance=..2,nbt={ForgeData:{"creativeloot:corpse_loot":"creativeloot:corpse/frozen"}}] run say CWG17 ROLLED
+expect \] CWG17 ROLLED$
+> execute in zztest:snowy_slopes run data modify entity @e[type=corpse:corpse,x={CP1},y={CP2},z={CP3},distance=..2,limit=1] Death.MainInventory set value [{Slot:1,id:"minecraft:torch",Count:1b}]
+> cdevtest tickwarp 1300
+waitlog verb=tickwarp end=done 180
+> execute in zztest:snowy_slopes if entity @e[type=corpse:corpse,x={CP1},y={CP2},z={CP3},distance=..2] run say CWG17 STAYS
+expect \] CWG17 STAYS$
+> execute in zztest:snowy_slopes run data modify entity @e[type=corpse:corpse,x={CP1},y={CP2},z={CP3},distance=..2,limit=1] Death.MainInventory set value []
+> cdevtest tickwarp 1300
+waitlog verb=tickwarp end=done 180
+> execute in zztest:snowy_slopes unless entity @e[type=corpse:corpse,x={CP1},y={CP2},z={CP3},distance=..2] run say CWG17 GONE
+expect \] CWG17 GONE$
+> cdevtest entities {CP1} {CP2} {CP3} 24 dim=zztest:snowy_slopes
+waitlog verb=entities n=\d+ by_type= 20
+expect verb=entities type=(minecraft:stray|frostbittenbackport:frostbitten) uuid=
+reject verb=entities type=corpse:corpse .*minecraft:golden_apple
+look CWG-17: rows/CWG-17.shell.txt summary: offhand about 1 in 5 a copper shield (an iron shield about 1 in 7 of those), else torches or food; about half the corpses with a tool in the main hand; the CWG17 open NBT line: cold equipment plus, in about 2 of 3 corpses, 2 to 8 igloo items (apples, coal, gold nuggets, wheat, rotten flesh, a stone axe, rarely an emerald); birch wood in a birch-named biome is not covered (no snowy birch biome grows drifts)
+> gamerule doMobSpawning true
+> execute in zztest:snowy_slopes run forceload remove 2580 2380 2819 2619
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## FBB-39 | Ice cave layout: packed ice lining over a permafrost shell, cryosol, rare ice, ores kept; outside the biome stone; no worldgen errors
+@group B
+@commands Chunky radius 160 at 2700 2500 in zztest:ice_caves (Terralith's ice caves everywhere) and in zztest:snowy_plains (control, outside the biome); save; offline block census (`region_blocks.py`) of the lining blocks, of ores beside packed ice, and of deep packed ice in the control
+@pass FBB-39 server half: in the ice caves packed ice over 0 and more of it than permafrost (walls mostly packed ice), immersive_weathering:permafrost over 0, immersive_weathering:cryosol over 0, packed ice 13 or more blocks under the surface over 0, rare-ice:rare_ice over 0, ores with a packed ice neighbor over 0 (ores stay in the lining); in the snowy plains control no packed ice 13 or more blocks deep (shell exit 0 each); no ERROR line naming creativeworldgen, frostbittenbackport or the ice cave lining
+@fails IceCaveLiningFeature / IceCaveMath (Creative Worldgen worldgen/icecave; headless CWG-H01 `bash tools/test_ice_cave_lining.sh`), feature creativeworldgen:ice_cave_lining in pack frostbittenbackport+immersive_weathering+terralith, biome tag #creativeworldgen:ice_cave/lined, rock tag #creativeworldgen:ice_cave/liner (ores must not be in it); rare ice 0: pack frostbittenbackport+immersive_weathering+rare_ice+terralith not loaded; control packed ice: lining outside the biome tag
+@absent rare-ice:rare_ice (Rare Ice block, may be missing from the item dump)
+pace 0.5
+> chunky cancel
+> chunky world zztest:ice_caves
+> chunky shape square
+> chunky center 2700 2500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:ice_caves 1800
+> chunky world zztest:snowy_plains
+> chunky shape square
+> chunky center 2700 2500
+> chunky radius 160
+> chunky start
+waitlog Task finished for zztest:snowy_plains 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:packed_ice|immersive_weathering:permafrost|immersive_weathering:cryosol|rare-ice:rare_ice|minecraft:ice|minecraft:snow_block)$' --box 2540 2340 2860 2660 --json fb39_lining.json | sed -n 1,8p
+shell python3 -I -c "import json,sys; d=json.load(open('fb39_lining.json')); b=d['by_id']; g=lambda k: b.get(k, 0); pi, pf, cr, ri = g('minecraft:packed_ice'), g('immersive_weathering:permafrost'), g('immersive_weathering:cryosol'), g('rare-ice:rare_ice'); print('FBB-39 packed_ice', pi, 'permafrost', pf, 'cryosol', cr, 'rare_ice', ri, 'depth', d['by_depth']); sys.exit(0 if pi > pf > 0 and cr > 0 and ri > 0 else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^minecraft:packed_ice$' --box 2540 2340 2860 2660 --json fb39_deep.json > /dev/null; python3 -I -c "import json,sys; d=json.load(open('fb39_deep.json')); n=d['by_depth'].get('13+', 0); print('FBB-39 packed ice 13+ deep', n, 'by_y_band', d['by_y_band']); sys.exit(0 if n > 0 else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '_ore$' --near '^minecraft:packed_ice$' --box 2540 2340 2860 2660 --json fb39_ores.json | sed -n 1,4p; python3 -I -c "import json,sys; d=json.load(open('fb39_ores.json')); n=d.get('near_^minecraft:packed_ice\$', 0); print('FBB-39 ores beside packed ice', n, 'of', d['total']); sys.exit(0 if n > 0 else 1)"
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/snowy_plains"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^minecraft:packed_ice$' --box 2540 2340 2860 2660 --json fb39_ctrl.json > /dev/null; python3 -I -c "import json,sys; d=json.load(open('fb39_ctrl.json')); n=d['by_depth'].get('13+', 0); print('FBB-39 control packed ice 13+ deep', n); sys.exit(0 if n == 0 else 1)"
+reject /ERROR\].*(creativeworldgen|frostbittenbackport|IceCave)
+look FBB-39 client half (owner, a client in a new world at `/locate biome terralith:cave/ice_caves`): dig into a wall -> packed ice 3 to 4 blocks, then permafrost to 5 or 6 blocks from the air, then stone; about one wall in five shows the permafrost; floors under 1 to 3 blocks of ice or snow block; cryosol on raised permafrost bumps; rare ice at Rare Ice's density (compare the rare ice count in rows/FBB-39.shell.txt with a plain ice biome)

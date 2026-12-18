@@ -76,6 +76,8 @@ look plain, door, door_open, trapdoor_open, glass, slabs, glass_roof and closed_
 @commands winter midnight: the open air, a stone roof on posts, the closed hut, the hut with one lit campfire; a hall of 1500 blocks with one campfire; a hall over 2000 blocks; a 5 x 5 x 3 room 20 blocks underground; a survival bot in the heated hut
 @pass open 17.5 or less; roof +7.5 and no night chill; hut 16.9 over the outside value it prints; hut with a campfire about 46 over it, under 75; hall with a campfire lower than that; over 2000 blocks: no room; underground the outside value without the snow line's offset; the bot's surroundings equal the room value
 @fails RoomRules, Rooms.sources / apply, BodyTemperature, Surroundings
+@superseded live row in r1218a/server.qb (room values of plan 2: a hall of 1785 blocks as warm as the hut, 3213 blocks still a room; generators-and-tests #82, 2026-12-18)
+@reviewed 2026-12-18
 pace 0.3
 > forceload add 61664 30000 61727 30063
 > weather clear

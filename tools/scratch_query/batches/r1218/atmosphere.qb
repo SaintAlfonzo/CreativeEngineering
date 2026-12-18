@@ -1,0 +1,2457 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1218 (2026-12-18): Creative Atmosphere temperature tests of feature_writeup/cold_sweat.md that had no
+# batch row (CSW-217, -225 to -231, -235, -237, -238, -67, -102, -240, -242; TODO temperature #52, #55, #56, #57, #65,
+# #102 to #104, #106 to #108, #117, mod-integration #162). Written offline by the r1218 batch-prep agent; every check
+# from a reply seen in perf/runs row logs (`data get` ForgeData values, `cdevtest player` effects, `/elementstemp` lines,
+# `cdevtest tagsof`, `count`, `tank`, `natspawn`, `/ccaltime date`).
+# Group A is the superflat, areas at x 68000 + 64 * n, z 34000, stone floors at y 62. Climates are stood in by the
+# temperate list (`qrun.py toml` + `/cdevreload elements`, snowRegion and dayFluctuation off unless the row tests
+# them); every row puts the defaults back at its end. Group B is a normal world; the worldgen section wants a fresh one.
+
+@@section 1
+@@title r1218 superflat: level swap cooldown, insulation tags, comfortable and warm clothing, Hearth and Icebox outside a room, soul sprout, Felsic per piece, projectiles, warm bugs, season gradient
+@@family server/player/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-18
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@prep difficulty=normal spawn-monsters=false
+
+## CSW-217 | Level swap cooldown: after a creative and survival swap the cold effect comes back within 9 s, not at once; the body moves once every 3 s
+@group A
+@commands temperate list 17.5 all year (cold), snowRegion and dayFluctuation off; bot s217 bare on a stone pad, `tickwarp 1200`; `/gamemode creative s217` then `/gamemode survival s217` 1 s apart; `cdevtest player s217` once a second for 11 s (T1 to T11); then the list set to 50 and the body read once a second for 10 s
+@pass before the swap s217 has creativeatmosphere:cold; T1 (1 s after the swap back) has no creativeatmosphere:cold; T11 has it again (9 s cooldown, CS-136). LOOK: the B1 to B10 body values change only every third read, each step about 4.7 (3 x the per-second step x1.56 bare under the sky)
+@fails EffectRules.swap (swapCooldown 180), TempEffects.second (gamemode switch evaluation waits for the cooldown), BodyTemperature.onPlayerTick (DRIFT_SECONDS 3); cold at T1 = the switch applied at once; no cold at T11 = cooldown longer than 9 s or creative left it off
+pace 0.5
+> forceload add 68000 34000 68031 34031
+> fill 68000 62 34000 68031 62 34031 minecraft:stone
+> fill 68000 63 34000 68031 72 34031 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn s217 68004.5 63 34004.5 minecraft:overworld survival
+> tag s217 add ce_temp_on
+waitlog \[starter-kit\] .* kit given to s217 30
+sleep 1
+> clear s217
+> effect clear s217
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest player s217
+expect verb=player name=s217 effects=\S*creativeatmosphere:cold:0:
+pace 0
+> gamemode creative s217
+sleep 1
+> gamemode survival s217
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E1 verb=player name=s217 effects=(\S+)
+> say CSW217 T1 {E1}
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E2 verb=player name=s217 effects=(\S+)
+> say CSW217 T2 {E2}
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E3 verb=player name=s217 effects=(\S+)
+> say CSW217 T3 {E3}
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E4 verb=player name=s217 effects=(\S+)
+> say CSW217 T4 {E4}
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E5 verb=player name=s217 effects=(\S+)
+> say CSW217 T5 {E5}
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E6 verb=player name=s217 effects=(\S+)
+> say CSW217 T6 {E6}
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E7 verb=player name=s217 effects=(\S+)
+> say CSW217 T7 {E7}
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E8 verb=player name=s217 effects=(\S+)
+> say CSW217 T8 {E8}
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E9 verb=player name=s217 effects=(\S+)
+> say CSW217 T9 {E9}
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E10 verb=player name=s217 effects=(\S+)
+> say CSW217 T10 {E10}
+sleep 1
+> cdevtest player s217
+sleep 0.2
+capture E11 verb=player name=s217 effects=(\S+)
+> say CSW217 T11 {E11}
+reject \] CSW217 T1 \S*creativeatmosphere:cold:
+expect \] CSW217 T11 \S*creativeatmosphere:cold:
+pace 0.5
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+pace 0
+sleep 1
+> say CSW217 B1
+> data get entity s217 ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> say CSW217 B2
+> data get entity s217 ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> say CSW217 B3
+> data get entity s217 ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> say CSW217 B4
+> data get entity s217 ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> say CSW217 B5
+> data get entity s217 ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> say CSW217 B6
+> data get entity s217 ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> say CSW217 B7
+> data get entity s217 ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> say CSW217 B8
+> data get entity s217 ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> say CSW217 B9
+> data get entity s217 ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> say CSW217 B10
+> data get entity s217 ForgeData."creativeatmosphere:body_temperature"
+pace 0.5
+look CSW-217: the T lines: cold missing from T1 and back by T9 to T11 (at most 9 s after the swap back); the B1 to B10 body values (the line after each B mark) change on every third read only, by about 4.7 each step, never every second
+> pbot remove s217
+> fill 68000 62 34000 68031 72 34031 minecraft:air
+> forceload remove 68000 34000 68031 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded
+
+## CSW-225 | Insulation kinds are item tags: wool and leather carry creativeatmosphere:insulation/*, insulationKinds names no insulator items
+@group A
+@commands `cdevtest tagsof` white wool and leather (the server side of `/kubejs hand`); the scratch server's `config/creativeatmosphere-common.toml` `insulationKinds` lines parsed, the count with a non-blank fourth field (insulators) said to the console
+@pass white wool lists creativeatmosphere:insulation/wool; leather lists creativeatmosphere:insulation/leather; `insulationKinds kinds=N with_insulators=0` with N above 0. Not driven here: the sewing table (CSW-71) and the JEI sewing tab (CSW-74), their own tests
+@fails item tags creativeatmosphere:insulation/<kind> (item_dict / tag helper), InsulationKinds.DEFAULT_LINES (CS-133: blank insulators); with_insulators above 0 = an old config kept its lines (the shipped defaults changed)
+pace 0.5
+> cdevtest tagsof minecraft:white_wool
+> cdevtest tagsof minecraft:leather
+expect verb=tagsof id=minecraft:white_wool item_tags=\S*creativeatmosphere:insulation/wool\b
+expect verb=tagsof id=minecraft:leather item_tags=\S*creativeatmosphere:insulation/leather\b
+shell python3 -I -c 'import re;t=open("config/creativeatmosphere-common.toml").read();m=re.search(r"insulationKinds\s*=\s*\[(.*?)\]",t,re.S);L=re.findall(r"\"([^\"]*)\"",m.group(1)) if m else [];print("CSW225 insulationKinds kinds=%d with_insulators=%d"%(len(L),sum(1 for x in L if len(x.split("|"))>3 and x.split("|")[3].strip())))' | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 2
+expect \[qshell\] CSW225 insulationKinds kinds=[1-9]\d* with_insulators=0$
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded
+
+## CSW-226 | Comfortable equipment pulls 7.5 toward 50 from both sides, never past it; full leather warms 22.5 in the cold and does not cool in the heat
+@group A
+@commands climate by the temperate list (snowRegion and dayFluctuation off): 20 (snowy plains night stand-in), 85 (desert noon stand-in), 45, 55, 60; bots on a pad: b226n bare, b226c Wardrobe leather apron (chest) + Simple Hats explorer hat (head), b226l full leather, b226k leather helmet + chestplate, b226v Vintage Delight chef's hat + Vinery apron; target_temperature of each after 3 s per climate
+@pass 20: bare 20, comfortable 27.5 (7.5 above), full leather 42.5 (22.5 above), chef's hat + Vinery apron the same as leather helmet + chestplate; 85: bare 85, comfortable 77.5 (7.5 below), full leather 85 (no cooling, CS-194); 45: comfortable 50.0 (not 52.5); 55: comfortable 50.0 (not 47.5); 60: LOOK full leather capped (writeup: never past 67.5, named warm's hot edge, which is 75: see the note). Not driven: the JEI Warm and Cool clothing pages (client)
+@fails ClothingRules.armor (COMFORTABLE pull, WARM_CHILLY up to below(edges[4])), tags creativeatmosphere:clothing/comfortable and clothing/warm_chilly; a comfortable value past 50 = pull not capped; leather below bare at 85 = leather in a cooling family
+# 2026-12-18 note: the writeup's leather cap reads 'never past 67.5 (warm's hot edge)'; warm's hot edge is 75 (CSW-36,
+# ClothingRules below(edges[4]) = 74.99) and 67.5 is warm's middle. The cap read at climate 60 is a LOOK until ruled.
+# Snowy plains and desert are stood in by the temperate list on the superflat (the rule acts on the surroundings value).
+pace 0.5
+> forceload add 68064 34000 68095 34031
+> fill 68064 62 34000 68095 62 34031 minecraft:stone
+> fill 68064 63 34000 68095 72 34031 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn b226n 68066.5 63 34004.5 minecraft:overworld survival
+> tag b226n add ce_temp_on
+waitlog \[starter-kit\] .* kit given to b226n 30
+> pbot spawn b226c 68069.5 63 34004.5 minecraft:overworld survival
+> tag b226c add ce_temp_on
+waitlog \[starter-kit\] .* kit given to b226c 30
+> pbot spawn b226l 68072.5 63 34004.5 minecraft:overworld survival
+> tag b226l add ce_temp_on
+waitlog \[starter-kit\] .* kit given to b226l 30
+> pbot spawn b226k 68075.5 63 34004.5 minecraft:overworld survival
+> tag b226k add ce_temp_on
+waitlog \[starter-kit\] .* kit given to b226k 30
+> pbot spawn b226v 68078.5 63 34004.5 minecraft:overworld survival
+> tag b226v add ce_temp_on
+waitlog \[starter-kit\] .* kit given to b226v 30
+sleep 1
+> clear b226n
+> clear b226c
+> clear b226l
+> clear b226k
+> clear b226v
+> effect clear b226n
+> effect clear b226c
+> effect clear b226l
+> effect clear b226k
+> effect clear b226v
+> item replace entity b226c armor.chest with wardrobe:leather_apron
+> item replace entity b226c armor.head with simplehats:explorerhat
+> item replace entity b226l armor.head with minecraft:leather_helmet
+> item replace entity b226l armor.chest with minecraft:leather_chestplate
+> item replace entity b226l armor.legs with minecraft:leather_leggings
+> item replace entity b226l armor.feet with minecraft:leather_boots
+> item replace entity b226k armor.head with minecraft:leather_helmet
+> item replace entity b226k armor.chest with minecraft:leather_chestplate
+> item replace entity b226v armor.head with vintagedelight:white_chefs_hat
+> item replace entity b226v armor.chest with vinery:vinemaker_apron
+sleep 3
+> data get entity b226n ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226N20 b226n has the following entity data: (\S+)
+> say CSW226 c20 b226n {B226N20}
+> data get entity b226c ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226C20 b226c has the following entity data: (\S+)
+> say CSW226 c20 b226c {B226C20}
+> data get entity b226l ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226L20 b226l has the following entity data: (\S+)
+> say CSW226 c20 b226l {B226L20}
+> data get entity b226k ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226K20 b226k has the following entity data: (\S+)
+> say CSW226 c20 b226k {B226K20}
+> data get entity b226v ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226V20 b226v has the following entity data: (\S+)
+> say CSW226 c20 b226v {B226V20}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+sleep 3
+> data get entity b226n ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226N85 b226n has the following entity data: (\S+)
+> say CSW226 c85 b226n {B226N85}
+> data get entity b226c ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226C85 b226c has the following entity data: (\S+)
+> say CSW226 c85 b226c {B226C85}
+> data get entity b226l ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226L85 b226l has the following entity data: (\S+)
+> say CSW226 c85 b226l {B226L85}
+> data get entity b226k ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226K85 b226k has the following entity data: (\S+)
+> say CSW226 c85 b226k {B226K85}
+> data get entity b226v ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226V85 b226v has the following entity data: (\S+)
+> say CSW226 c85 b226v {B226V85}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+sleep 3
+> data get entity b226n ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226N45 b226n has the following entity data: (\S+)
+> say CSW226 c45 b226n {B226N45}
+> data get entity b226c ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226C45 b226c has the following entity data: (\S+)
+> say CSW226 c45 b226c {B226C45}
+> data get entity b226l ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226L45 b226l has the following entity data: (\S+)
+> say CSW226 c45 b226l {B226L45}
+> data get entity b226k ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226K45 b226k has the following entity data: (\S+)
+> say CSW226 c45 b226k {B226K45}
+> data get entity b226v ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226V45 b226v has the following entity data: (\S+)
+> say CSW226 c45 b226v {B226V45}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+sleep 3
+> data get entity b226n ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226N55 b226n has the following entity data: (\S+)
+> say CSW226 c55 b226n {B226N55}
+> data get entity b226c ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226C55 b226c has the following entity data: (\S+)
+> say CSW226 c55 b226c {B226C55}
+> data get entity b226l ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226L55 b226l has the following entity data: (\S+)
+> say CSW226 c55 b226l {B226L55}
+> data get entity b226k ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226K55 b226k has the following entity data: (\S+)
+> say CSW226 c55 b226k {B226K55}
+> data get entity b226v ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226V55 b226v has the following entity data: (\S+)
+> say CSW226 c55 b226v {B226V55}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+sleep 3
+> data get entity b226n ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226N60 b226n has the following entity data: (\S+)
+> say CSW226 c60 b226n {B226N60}
+> data get entity b226c ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226C60 b226c has the following entity data: (\S+)
+> say CSW226 c60 b226c {B226C60}
+> data get entity b226l ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226L60 b226l has the following entity data: (\S+)
+> say CSW226 c60 b226l {B226L60}
+> data get entity b226k ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226K60 b226k has the following entity data: (\S+)
+> say CSW226 c60 b226k {B226K60}
+> data get entity b226v ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B226V60 b226v has the following entity data: (\S+)
+> say CSW226 c60 b226v {B226V60}
+expect \] CSW226 c20 b226n (19\.[5-9]|20\.[0-5])\d*d$
+expect \] CSW226 c20 b226c (27\.\d|28\.0)\d*d$
+expect \] CSW226 c20 b226l (42\.\d|43\.0)\d*d$
+expect \] CSW226 c85 b226n (84\.[5-9]|85\.[0-5])\d*d$
+expect \] CSW226 c85 b226c (77\.\d|78\.0)\d*d$
+expect \] CSW226 c85 b226l (84\.[5-9]|85\.[0-5])\d*d$
+expect \] CSW226 c45 b226c 50\.0d$
+expect \] CSW226 c55 b226c 50\.0d$
+look CSW-226: c20 b226v equals c20 b226k (chef's hat and Vinery apron act like leather); c60 b226l: the cap (writeup 67.5, code 74.99; owner rules which); every b226c value on the 50 side of its bare value
+> pbot remove b226n
+> pbot remove b226c
+> pbot remove b226l
+> pbot remove b226k
+> pbot remove b226v
+> fill 68064 62 34000 68095 72 34031 minecraft:air
+> forceload remove 68064 34000 68095 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded
+
+## CSW-227 | Warmed II from a Hearth and Chilled II from an Icebox, no Cold Sweat Warmth; a warm meal under the Hearth's Warmed II runs out its 3 minutes
+@group A
+@commands temperate list 17.5 (cold), a 9x6x9 stone shell with one wall block missing (no room) holding a fueled Hearth (top first, then bottom, a coal hopper); bot h227 inside, `tickwarp 1200`; eats the first `#creativeatmosphere:food/warm` item; tp 40 blocks out of range, `tickwarp 600`, then `tickwarp 3600`; list 82.5 (desert stand-in), the shell rebuilt with a smokestack and an Icebox (snowball hopper), bot i227 inside, `tickwarp 1200`
+@pass by the Hearth h227 has creativeatmosphere:warmed:1 and no cold_sweat:warmth; after the meal still warmed:1; out of range for 30 s: warmed:0 (the meal, under 3600 ticks left) and no warmed:1; 3 minutes later no warmed at all; i227 by the Icebox has creativeatmosphere:chilled:1 and no cold_sweat:frigidness
+@fails FoodTemp.onApplicable (Warmth and Frigidness -> Warmed and Chilled II), Rooms.heatedByMachine (a hole must stop the room), HEARTH_AMPLIFIER; no warmed:1 = Hearth not lit (lit=false in `cdevtest be`: top placed after the bottom) or the shell read as a room
+@absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:icebox cold_sweat:smokestack cold_sweat:warmth cold_sweat:frigidness
+pace 0.5
+> forceload add 68128 34000 68191 34031
+> fill 68128 62 34000 68191 62 34031 minecraft:stone
+> fill 68128 63 34000 68191 72 34031 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+> time set midnight
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 68130 62 34002 68138 67 34010 minecraft:stone hollow
+> setblock 68130 63 34006 minecraft:air
+> setblock 68134 64 34006 cold_sweat:hearth_top[facing=north]
+> setblock 68134 63 34006 cold_sweat:hearth_bottom[facing=north]
+> setblock 68135 63 34006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+> cdevtest tag item creativeatmosphere:food/warm
+capture FW verb=tag kind=item tag=creativeatmosphere:food/warm n=[1-9]\d* ids=([^,\s]+)
+> pbot spawn h227 68132.5 63 34004.5 minecraft:overworld survival
+> tag h227 add ce_temp_on
+waitlog \[starter-kit\] .* kit given to h227 30
+sleep 1
+> clear h227
+> effect clear h227
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest be 68134 63 34006
+> cdevtest player h227
+sleep 0.3
+capture W1 verb=player name=h227 effects=(\S+)
+> say CSW227 hearth {W1}
+> pbot hunger h227 10
+> pbot inv h227 set 0 {FW} 1
+> pbot inv h227 select 0
+> pbot eat h227 main
+waitlog verb=pbot\.useitem bot=h227 end=\S+ 30
+sleep 2
+> cdevtest player h227
+sleep 0.3
+capture W2 verb=player name=h227 effects=(\S+)
+> say CSW227 meal {W2}
+> tp h227 68178.5 63 34020.5
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 300
+> cdevtest player h227
+sleep 0.3
+capture W3 verb=player name=h227 effects=(\S+)
+> say CSW227 away {W3}
+> cdevtest tickwarp 3600
+waitlog verb=tickwarp end=done ticks=3600 300
+> cdevtest player h227
+sleep 0.3
+capture W4 verb=player name=h227 effects=(\S+)
+> say CSW227 later {W4}
+expect \] CSW227 hearth \S*creativeatmosphere:warmed:1:
+reject \] CSW227 \w+ \S*cold_sweat:(warmth|frigidness)
+expect \] CSW227 meal \S*creativeatmosphere:warmed:1:
+expect \] CSW227 away \S*creativeatmosphere:warmed:0:([1-9]\d{0,2}|[12]\d{3}|3[0-5]\d\d)\b
+reject \] CSW227 away \S*creativeatmosphere:warmed:1:
+reject \] CSW227 later \S*creativeatmosphere:warmed:
+> pbot remove h227
+> fill 68130 62 34002 68138 67 34010 minecraft:air
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 68130 62 34002 68138 67 34010 minecraft:stone hollow
+> setblock 68130 63 34006 minecraft:air
+> setblock 68134 64 34006 cold_sweat:smokestack
+> setblock 68134 63 34006 cold_sweat:icebox[facing=north]
+> setblock 68135 63 34006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
+> pbot spawn i227 68132.5 63 34004.5 minecraft:overworld survival
+> tag i227 add ce_temp_on
+waitlog \[starter-kit\] .* kit given to i227 30
+sleep 1
+> clear i227
+> effect clear i227
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest be 68134 63 34006
+> cdevtest player i227
+sleep 0.3
+capture C1 verb=player name=i227 effects=(\S+)
+> say CSW227 icebox {C1}
+expect \] CSW227 icebox \S*creativeatmosphere:chilled:1:
+> pbot remove i227
+> fill 68128 62 34000 68191 72 34031 minecraft:air
+> forceload remove 68128 34000 68191 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded
+
+## CSW-67 | Warmth and Frigidness outside a room: the Hearth's Warmed II lifts the target 37.5 but not past warm, the Icebox's Chilled II lowers it 37.5 but not past chilly
+@group A
+@commands as CSW-227 (a 9x6x9 stone shell with one wall block missing, so no room), bare bot w67 inside and bare control w67o 40 blocks off; temperate list 17.5 then 50 (cold, then comfortable); the Hearth taken out, an Icebox (smokestack first) in its place, bot k67 inside and control k67o off, list 82.5 then 50
+@pass list 17.5: w67 has creativeatmosphere:warmed:1, target 55.0 (17.5 + 37.5), w67o target 17.5; list 50: w67 target warm (60 to 74.99), never 75 or more; Icebox at 82.5: k67 has creativeatmosphere:chilled:1, target 45.0 (82.5 - 37.5), k67o 82.5; list 50: k67 target chilly (25 to 39.99), never below 25
+@fails ClothingRules.thermal (thermalLevels 2.5, capped at below(edges[4]) and edges[1]), FoodTemp.onApplicable; no Warmed II = the shell counted as a room (Rooms.heatedByMachine) or the Hearth unlit
+@absent cold_sweat:hearth_bottom cold_sweat:hearth_top cold_sweat:icebox cold_sweat:smokestack
+# 2026-12-18: written from cold_sweat.md CSW-67 (its r1211 row was dropped when rooms came, temperature #136; the
+# writeup now asks for a space that is no room). Biomes stood in by the temperate list on the superflat.
+pace 0.5
+> forceload add 68224 34000 68287 34031
+> fill 68224 62 34000 68287 62 34031 minecraft:stone
+> fill 68224 63 34000 68287 72 34031 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+> time set midnight
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 68226 62 34002 68234 67 34010 minecraft:stone hollow
+> setblock 68226 63 34006 minecraft:air
+> setblock 68230 64 34006 cold_sweat:hearth_top[facing=north]
+> setblock 68230 63 34006 cold_sweat:hearth_bottom[facing=north]
+> setblock 68231 63 34006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:coal",Count:32b}]}
+> pbot spawn w67 68228.5 63 34004.5 minecraft:overworld survival
+> tag w67 add ce_temp_on
+waitlog \[starter-kit\] .* kit given to w67 30
+> pbot spawn w67o 68274.5 63 34020.5 minecraft:overworld survival
+> tag w67o add ce_temp_on
+waitlog \[starter-kit\] .* kit given to w67o 30
+sleep 1
+> clear w67
+> clear w67o
+> effect clear w67
+> effect clear w67o
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest player w67
+> data get entity w67 ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture A1 w67 has the following entity data: (\S+)
+> say CSW67 w67 c17 {A1}
+> data get entity w67o ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture A2 w67o has the following entity data: (\S+)
+> say CSW67 w67o c17 {A2}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 300
+> data get entity w67 ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture A3 w67 has the following entity data: (\S+)
+> say CSW67 w67 c50 {A3}
+expect verb=player name=w67 effects=\S*creativeatmosphere:warmed:1:
+expect \] CSW67 w67 c17 (54\.[5-9]|55\.[0-5])\d*d$
+expect \] CSW67 w67o c17 (17\.[0-9]|18\.0)\d*d$
+expect \] CSW67 w67 c50 (6\d|7[0-4])\.\d+d$
+> pbot remove w67
+> pbot remove w67o
+> fill 68226 62 34002 68234 67 34010 minecraft:air
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5, 82.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 68226 62 34002 68234 67 34010 minecraft:stone hollow
+> setblock 68226 63 34006 minecraft:air
+> setblock 68230 64 34006 cold_sweat:smokestack
+> setblock 68230 63 34006 cold_sweat:icebox[facing=north]
+> setblock 68231 63 34006 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"minecraft:snowball",Count:16b}]}
+> pbot spawn k67 68228.5 63 34004.5 minecraft:overworld survival
+> tag k67 add ce_temp_on
+waitlog \[starter-kit\] .* kit given to k67 30
+> pbot spawn k67o 68274.5 63 34020.5 minecraft:overworld survival
+> tag k67o add ce_temp_on
+waitlog \[starter-kit\] .* kit given to k67o 30
+sleep 1
+> clear k67
+> clear k67o
+> effect clear k67
+> effect clear k67o
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest player k67
+> data get entity k67 ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B1 k67 has the following entity data: (\S+)
+> say CSW67 k67 c82 {B1}
+> data get entity k67o ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B2 k67o has the following entity data: (\S+)
+> say CSW67 k67o c82 {B2}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 300
+> data get entity k67 ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture B3 k67 has the following entity data: (\S+)
+> say CSW67 k67 c50 {B3}
+expect verb=player name=k67 effects=\S*creativeatmosphere:chilled:1:
+expect \] CSW67 k67 c82 (44\.[5-9]|45\.[0-5])\d*d$
+expect \] CSW67 k67o c82 (82\.[0-9]|83\.0)\d*d$
+expect \] CSW67 k67 c50 (2[5-9]|3\d)\.\d+d$
+> pbot remove k67
+> pbot remove k67o
+> fill 68224 62 34000 68287 72 34031 minecraft:air
+> forceload remove 68224 34000 68287 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded
+
+## CSW-228 | Soul sprout: no Chilled; 10 points toward warm's middle over 15 s, never at once; a second sprout adds 10 and restarts the 15 s; not past 67.5
+@group A
+@commands [temperature.dimension] nether 95 so a bare bot in the Nether settles at 95 (stand-in for a hot Nether spot); bot n228 on a Nether stone pad at y 100, `tickwarp 1200`, eats `cold_sweat:soul_sprout`, body, soul_sprout_points and soul_sprout_seconds read about once a second; a second sprout 5 s in. Overworld: temperate list 20 (snowy plains stand-in), bot o228 settled at 20, one sprout, body read for 16 s; list 62, bot o228b settled at 62, one sprout, body read for 16 s
+@pass n228 gets no creativeatmosphere:chilled (and no cold_sweat:frigidness); the first read after the sprout has points 8 to 10 (spread, not at once); after the second sprout points 15 to 20 and seconds back at 14 or 15; o228b never reads above 67.5. LOOK: n228 body falls about 2/3 a second; o228 about 30 after 15 s (the writeup's values, on top of the drift back)
+@fails BodyTemperature.soulSproutSecond / ClothingRules.soulSproutStep and soulSprout (cap at warm's middle), [temperature.food] soulSproutSeconds 15; points 0 at the first read = applied at once (soulSproutSeconds 0)
+# 2026-12-18 note: the drift toward the surroundings (every 3 s) pulls the body back while the sprout pushes, so the
+# writeup's 'about 30 after 15 s' and the Nether fall may read smaller; judged as LOOK, the points keys are the check.
+pace 0.5
+> forceload add 68320 34000 68351 34031
+> fill 68320 62 34000 68351 62 34031 minecraft:stone
+> fill 68320 63 34000 68351 72 34031 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 95.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> execute in minecraft:the_nether run forceload add 68304 33984 68351 34031
+> execute in minecraft:the_nether run fill 68320 99 34000 68335 99 34015 minecraft:stone
+> execute in minecraft:the_nether run fill 68320 100 34000 68335 106 34015 minecraft:air
+> execute in minecraft:the_nether run fill 68319 100 33999 68336 106 33999 minecraft:stone
+> execute in minecraft:the_nether run fill 68319 100 34016 68336 106 34016 minecraft:stone
+> execute in minecraft:the_nether run fill 68319 100 34000 68319 106 34015 minecraft:stone
+> execute in minecraft:the_nether run fill 68336 100 34000 68336 106 34015 minecraft:stone
+> pbot spawn n228 68324.5 100 34004.5 minecraft:the_nether survival
+> tag n228 add ce_temp_on
+waitlog \[starter-kit\] .* kit given to n228 30
+sleep 1
+> clear n228
+> effect clear n228
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N0B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N0P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N0S n228 has the following entity data: (\S+)
+> say CSW228 N0 body {N0B} points {N0P} seconds {N0S}
+> pbot hunger n228 10
+> pbot inv n228 set 0 cold_sweat:soul_sprout 1
+> pbot inv n228 select 0
+> pbot eat n228 main
+waitlog verb=pbot\.useitem bot=n228 end=\S+ 30
+pace 0
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N1B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N1P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N1S n228 has the following entity data: (\S+)
+> say CSW228 N1 body {N1B} points {N1P} seconds {N1S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N2B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N2P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N2S n228 has the following entity data: (\S+)
+> say CSW228 N2 body {N2B} points {N2P} seconds {N2S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N3B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N3P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N3S n228 has the following entity data: (\S+)
+> say CSW228 N3 body {N3B} points {N3P} seconds {N3S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N4B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N4P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N4S n228 has the following entity data: (\S+)
+> say CSW228 N4 body {N4B} points {N4P} seconds {N4S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N5B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N5P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N5S n228 has the following entity data: (\S+)
+> say CSW228 N5 body {N5B} points {N5P} seconds {N5S}
+pace 0.5
+> pbot hunger n228 10
+> pbot inv n228 set 0 cold_sweat:soul_sprout 1
+> pbot inv n228 select 0
+> pbot eat n228 main
+waitlog verb=pbot\.useitem bot=n228 end=\S+ 30
+pace 0
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N6B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N6P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N6S n228 has the following entity data: (\S+)
+> say CSW228 N6 body {N6B} points {N6P} seconds {N6S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N7B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N7P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N7S n228 has the following entity data: (\S+)
+> say CSW228 N7 body {N7B} points {N7P} seconds {N7S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N8B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N8P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N8S n228 has the following entity data: (\S+)
+> say CSW228 N8 body {N8B} points {N8P} seconds {N8S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N9B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N9P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N9S n228 has the following entity data: (\S+)
+> say CSW228 N9 body {N9B} points {N9P} seconds {N9S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N10B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N10P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N10S n228 has the following entity data: (\S+)
+> say CSW228 N10 body {N10B} points {N10P} seconds {N10S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N11B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N11P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N11S n228 has the following entity data: (\S+)
+> say CSW228 N11 body {N11B} points {N11P} seconds {N11S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N12B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N12P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N12S n228 has the following entity data: (\S+)
+> say CSW228 N12 body {N12B} points {N12P} seconds {N12S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N13B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N13P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N13S n228 has the following entity data: (\S+)
+> say CSW228 N13 body {N13B} points {N13P} seconds {N13S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N14B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N14P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N14S n228 has the following entity data: (\S+)
+> say CSW228 N14 body {N14B} points {N14P} seconds {N14S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N15B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N15P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N15S n228 has the following entity data: (\S+)
+> say CSW228 N15 body {N15B} points {N15P} seconds {N15S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N16B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N16P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N16S n228 has the following entity data: (\S+)
+> say CSW228 N16 body {N16B} points {N16P} seconds {N16S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N17B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N17P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N17S n228 has the following entity data: (\S+)
+> say CSW228 N17 body {N17B} points {N17P} seconds {N17S}
+pace 0.5
+> cdevtest player n228
+reject verb=player name=n228 effects=\S*(creativeatmosphere:chilled|cold_sweat:frigidness)
+expect \] CSW228 N0 body (9[4-6])\.\d+d
+expect \] CSW228 N1 body \S+ points ([89]\.\d+|10\.0)d
+expect \] CSW228 N6 body \S+ points 1[5-9]\.\d+d seconds 1[45]$
+> pbot remove n228
+> execute in minecraft:the_nether run fill 68319 99 33999 68336 106 34016 minecraft:air
+> execute in minecraft:the_nether run forceload remove 68304 33984 68351 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn o228 68324.5 63 34004.5 minecraft:overworld survival
+> tag o228 add ce_temp_on
+waitlog \[starter-kit\] .* kit given to o228 30
+sleep 1
+> clear o228
+> effect clear o228
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O0B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O0P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O0S o228 has the following entity data: (\S+)
+> say CSW228 O0 body {O0B} points {O0P} seconds {O0S}
+> pbot hunger o228 10
+> pbot inv o228 set 0 cold_sweat:soul_sprout 1
+> pbot inv o228 select 0
+> pbot eat o228 main
+waitlog verb=pbot\.useitem bot=o228 end=\S+ 30
+pace 0
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O1B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O1P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O1S o228 has the following entity data: (\S+)
+> say CSW228 O1 body {O1B} points {O1P} seconds {O1S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O2B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O2P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O2S o228 has the following entity data: (\S+)
+> say CSW228 O2 body {O2B} points {O2P} seconds {O2S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O3B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O3P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O3S o228 has the following entity data: (\S+)
+> say CSW228 O3 body {O3B} points {O3P} seconds {O3S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O4B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O4P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O4S o228 has the following entity data: (\S+)
+> say CSW228 O4 body {O4B} points {O4P} seconds {O4S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O5B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O5P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O5S o228 has the following entity data: (\S+)
+> say CSW228 O5 body {O5B} points {O5P} seconds {O5S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O6B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O6P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O6S o228 has the following entity data: (\S+)
+> say CSW228 O6 body {O6B} points {O6P} seconds {O6S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O7B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O7P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O7S o228 has the following entity data: (\S+)
+> say CSW228 O7 body {O7B} points {O7P} seconds {O7S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O8B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O8P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O8S o228 has the following entity data: (\S+)
+> say CSW228 O8 body {O8B} points {O8P} seconds {O8S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O9B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O9P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O9S o228 has the following entity data: (\S+)
+> say CSW228 O9 body {O9B} points {O9P} seconds {O9S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O10B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O10P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O10S o228 has the following entity data: (\S+)
+> say CSW228 O10 body {O10B} points {O10P} seconds {O10S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O11B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O11P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O11S o228 has the following entity data: (\S+)
+> say CSW228 O11 body {O11B} points {O11P} seconds {O11S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O12B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O12P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O12S o228 has the following entity data: (\S+)
+> say CSW228 O12 body {O12B} points {O12P} seconds {O12S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O13B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O13P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O13S o228 has the following entity data: (\S+)
+> say CSW228 O13 body {O13B} points {O13P} seconds {O13S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O14B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O14P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O14S o228 has the following entity data: (\S+)
+> say CSW228 O14 body {O14B} points {O14P} seconds {O14S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O15B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O15P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O15S o228 has the following entity data: (\S+)
+> say CSW228 O15 body {O15B} points {O15P} seconds {O15S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O16B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O16P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O16S o228 has the following entity data: (\S+)
+> say CSW228 O16 body {O16B} points {O16P} seconds {O16S}
+pace 0.5
+> pbot remove o228
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn o228b 68328.5 63 34004.5 minecraft:overworld survival
+> tag o228b add ce_temp_on
+waitlog \[starter-kit\] .* kit given to o228b 30
+sleep 1
+> clear o228b
+> effect clear o228b
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q0B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q0P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q0S o228b has the following entity data: (\S+)
+> say CSW228 Q0 body {Q0B} points {Q0P} seconds {Q0S}
+> pbot hunger o228b 10
+> pbot inv o228b set 0 cold_sweat:soul_sprout 1
+> pbot inv o228b select 0
+> pbot eat o228b main
+waitlog verb=pbot\.useitem bot=o228b end=\S+ 30
+pace 0
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q1B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q1P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q1S o228b has the following entity data: (\S+)
+> say CSW228 Q1 body {Q1B} points {Q1P} seconds {Q1S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q2B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q2P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q2S o228b has the following entity data: (\S+)
+> say CSW228 Q2 body {Q2B} points {Q2P} seconds {Q2S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q3B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q3P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q3S o228b has the following entity data: (\S+)
+> say CSW228 Q3 body {Q3B} points {Q3P} seconds {Q3S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q4B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q4P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q4S o228b has the following entity data: (\S+)
+> say CSW228 Q4 body {Q4B} points {Q4P} seconds {Q4S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q5B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q5P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q5S o228b has the following entity data: (\S+)
+> say CSW228 Q5 body {Q5B} points {Q5P} seconds {Q5S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q6B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q6P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q6S o228b has the following entity data: (\S+)
+> say CSW228 Q6 body {Q6B} points {Q6P} seconds {Q6S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q7B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q7P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q7S o228b has the following entity data: (\S+)
+> say CSW228 Q7 body {Q7B} points {Q7P} seconds {Q7S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q8B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q8P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q8S o228b has the following entity data: (\S+)
+> say CSW228 Q8 body {Q8B} points {Q8P} seconds {Q8S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q9B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q9P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q9S o228b has the following entity data: (\S+)
+> say CSW228 Q9 body {Q9B} points {Q9P} seconds {Q9S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q10B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q10P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q10S o228b has the following entity data: (\S+)
+> say CSW228 Q10 body {Q10B} points {Q10P} seconds {Q10S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q11B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q11P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q11S o228b has the following entity data: (\S+)
+> say CSW228 Q11 body {Q11B} points {Q11P} seconds {Q11S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q12B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q12P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q12S o228b has the following entity data: (\S+)
+> say CSW228 Q12 body {Q12B} points {Q12P} seconds {Q12S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q13B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q13P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q13S o228b has the following entity data: (\S+)
+> say CSW228 Q13 body {Q13B} points {Q13P} seconds {Q13S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q14B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q14P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q14S o228b has the following entity data: (\S+)
+> say CSW228 Q14 body {Q14B} points {Q14P} seconds {Q14S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q15B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q15P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q15S o228b has the following entity data: (\S+)
+> say CSW228 Q15 body {Q15B} points {Q15P} seconds {Q15S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q16B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q16P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q16S o228b has the following entity data: (\S+)
+> say CSW228 Q16 body {Q16B} points {Q16P} seconds {Q16S}
+pace 0.5
+expect \] CSW228 O0 body (19\.[5-9]|20\.[0-5])\d*d
+expect \] CSW228 Q0 body (61\.[5-9]|62\.[0-5])\d*d
+reject \] CSW228 Q\d+ body (6[89]|[7-9]\d)\.\d+d
+reject \] CSW228 Q\d+ body 67\.(5\d*[1-9]|[6-9])\d*d
+look CSW-228: N1 to N17 body values fall about 0.67 a second for 15 s (10 in all on top of the drift, never at once); O15 or O16 body about 30; Q values stop at 67.5 at most
+> pbot remove o228b
+> fill 68320 62 34000 68351 72 34031 minecraft:air
+> forceload remove 68320 34000 68351 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded
+
+## CSW-229 | Felsic per piece in the freezing cold: one piece a quarter of the way to 25, two half, four 25 and the body never below 25
+@group A
+@commands temperate list 5 (freezing; snowRegion and dayFluctuation off); bots m229 (Botania manasteel helmet), f229a (Felsic helmet), f229b (Felsic helmet and chestplate), f229d (full Felsic); target_temperature after 3 s; then `tickwarp 1200` and f229d's body
+@pass m229 target 5 (metal does nothing below 10, CSW-219); f229a 10 (a quarter of the 20 from 5 to chilly's cold edge 25); f229b 15 (half); f229d 25.0; f229d body 25.0 after the warp, never below
+@fails ClothingRules.felsic (share x0.75 / 0.5 / 0.25 / 0 of the distance under edges[1]), felsicFloor, tag creativeatmosphere:clothing/felsic; m229 above 5 = metal acting below its floor
+pace 0.5
+> forceload add 68384 34000 68415 34031
+> fill 68384 62 34000 68415 62 34031 minecraft:stone
+> fill 68384 63 34000 68415 72 34031 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn m229 68386.5 63 34004.5 minecraft:overworld survival
+> tag m229 add ce_temp_on
+waitlog \[starter-kit\] .* kit given to m229 30
+> pbot spawn f229a 68389.5 63 34004.5 minecraft:overworld survival
+> tag f229a add ce_temp_on
+waitlog \[starter-kit\] .* kit given to f229a 30
+> pbot spawn f229b 68392.5 63 34004.5 minecraft:overworld survival
+> tag f229b add ce_temp_on
+waitlog \[starter-kit\] .* kit given to f229b 30
+> pbot spawn f229d 68395.5 63 34004.5 minecraft:overworld survival
+> tag f229d add ce_temp_on
+waitlog \[starter-kit\] .* kit given to f229d 30
+sleep 1
+> clear m229
+> clear f229a
+> clear f229b
+> clear f229d
+> effect clear m229
+> effect clear f229a
+> effect clear f229b
+> effect clear f229d
+> item replace entity m229 armor.head with botania:manasteel_helmet
+> item replace entity f229a armor.head with felsic_gear:felsic_helmet
+> item replace entity f229b armor.head with felsic_gear:felsic_helmet
+> item replace entity f229b armor.chest with felsic_gear:felsic_chestplate
+> item replace entity f229d armor.head with felsic_gear:felsic_helmet
+> item replace entity f229d armor.chest with felsic_gear:felsic_chestplate
+> item replace entity f229d armor.legs with felsic_gear:felsic_leggings
+> item replace entity f229d armor.feet with felsic_gear:felsic_boots
+sleep 3
+> data get entity m229 ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture M229 m229 has the following entity data: (\S+)
+> say CSW229 m229 {M229}
+> data get entity f229a ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture F229A f229a has the following entity data: (\S+)
+> say CSW229 f229a {F229A}
+> data get entity f229b ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture F229B f229b has the following entity data: (\S+)
+> say CSW229 f229b {F229B}
+> data get entity f229d ForgeData."creativeatmosphere:target_temperature"
+sleep 0.3
+capture F229D f229d has the following entity data: (\S+)
+> say CSW229 f229d {F229D}
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> data get entity f229d ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture FDB f229d has the following entity data: (\S+)
+> say CSW229 f229d body {FDB}
+expect \] CSW229 m229 ([4]\.[5-9]|5\.[0-5])\d*d$
+expect \] CSW229 f229a (9\.[6-9]|10\.[0-4])\d*d$
+expect \] CSW229 f229b (14\.[6-9]|15\.[0-4])\d*d$
+expect \] CSW229 f229d 25\.0d$
+expect \] CSW229 f229d body 25\.0d$
+> pbot remove m229
+> pbot remove f229a
+> pbot remove f229b
+> pbot remove f229d
+> fill 68384 62 34000 68415 72 34031 minecraft:air
+> forceload remove 68384 34000 68415 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded
+
+## CSW-231 | Projectiles move the body: snowball 3, ice ball and ice shard 6, a stray's arrow and icicle 6 toward 17.5, a Parched's arrow 6 toward 67.5; a shield block stops it
+@group A
+@commands temperate list set per stage (snowRegion and dayFluctuation off), bots `pbot vulnerable on`; each bot settled at its start value, then `[temperature.body] perSecond 0` so only the hit moves the body (reset to 1 at the end): body 5 + snowball; body 20 + an arrow owned by a NoAI stray (UUID-linked); body 40 + an arrow owned by a NoAI Parched; body 50: snowball, `frostbittenbackport:ice_ball`, `alexsmobs:ice_shard` (each summoned 3 above the head, falling), an Immersive Weathering icicle dropped on the head (support block removed), a stray holding an icicle in melee, the same stray kind against a bot raising a shield (`pbot useitem off`)
+@pass snowball 50 -> 47.0; ice ball 50 -> 44.0; ice shard 50 -> 44.0; stray arrow 20 -> 17.5; snowball at 5 stays 5.0; Parched arrow 40 -> 46.0; falling icicle 50 -> 44.0; stray icicle melee 50 -> 44.0 at least once; the shield bot reads 50.0 every time. Not driven: throw cooldowns of 5 and 10 ticks (the hotbar sweep is a client look)
+@fails HeatConfig projectiles list (projectile id=target,points; shooter id>target; mob@held=target), the projectile hit handler (hurt or impact event, shield check CS-209); no change = the hit was cancelled (bot invulnerable, Loading Protection) or the shooter not resolved from Owner
+@absent frostbittenbackport:ice_ball alexsmobs:ice_shard frostbittenbackport:parched immersive_weathering:icicle
+# 2026-12-18 note: [temperature.body] perSecond 0 holds the body between the hit and the read (drift every 3 s would
+# pull it back); the stand-in for 'body at X' is the temperate list value X and a settled bot.
+pace 0.5
+> forceload add 68448 34000 68479 34031
+> fill 68448 62 34000 68479 62 34031 minecraft:stone
+> fill 68448 63 34000 68479 72 34031 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+> difficulty normal
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn p231f 68450.5 63 34002.5 minecraft:overworld survival
+> tag p231f add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231f 30
+sleep 1
+> clear p231f
+> effect clear p231f
+> pbot vulnerable p231f on
+> effect give p231f minecraft:regeneration 600 3
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done ticks=900 300
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 0.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> data get entity p231f ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture F0 p231f has the following entity data: (\S+)
+> say CSW231 F0 p231f {F0}
+> summon minecraft:snowball 68450.5 67 34002.5 {Motion:[0.0,-1.0,0.0]}
+sleep 2
+> data get entity p231f ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture F1 p231f has the following entity data: (\S+)
+> say CSW231 F1 p231f {F1}
+> pbot remove p231f
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn p231r 68454.5 63 34002.5 minecraft:overworld survival
+> tag p231r add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231r 30
+sleep 1
+> clear p231r
+> effect clear p231r
+> pbot vulnerable p231r on
+> effect give p231r minecraft:regeneration 600 3
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done ticks=900 300
+> summon minecraft:stray 68454.5 63 34012.5 {UUID:[I;231,1,231,1],NoAI:1b,PersistenceRequired:1b,CustomName:'"s231r"'}
+> effect give @e[type=minecraft:stray,name=s231r] minecraft:fire_resistance 600 0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 0.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> data get entity p231r ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture R0 p231r has the following entity data: (\S+)
+> say CSW231 R0 p231r {R0}
+> summon minecraft:arrow 68454.5 67 34002.5 {Owner:[I;231,1,231,1],Motion:[0.0,-1.5,0.0],damage:0.5d}
+sleep 2
+> data get entity p231r ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture R1 p231r has the following entity data: (\S+)
+> say CSW231 R1 p231r {R1}
+> kill @e[type=minecraft:stray,name=s231r]
+> pbot remove p231r
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn p231o 68458.5 63 34002.5 minecraft:overworld survival
+> tag p231o add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231o 30
+sleep 1
+> clear p231o
+> effect clear p231o
+> pbot vulnerable p231o on
+> effect give p231o minecraft:regeneration 600 3
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done ticks=900 300
+> summon frostbittenbackport:parched 68458.5 63 34012.5 {UUID:[I;231,2,231,2],NoAI:1b,PersistenceRequired:1b,CustomName:'"s231o"'}
+> effect give @e[type=frostbittenbackport:parched,name=s231o] minecraft:fire_resistance 600 0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 0.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> data get entity p231o ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture O0 p231o has the following entity data: (\S+)
+> say CSW231 O0 p231o {O0}
+> summon minecraft:arrow 68458.5 67 34002.5 {Owner:[I;231,2,231,2],Motion:[0.0,-1.5,0.0],damage:0.5d}
+sleep 2
+> data get entity p231o ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture O1 p231o has the following entity data: (\S+)
+> say CSW231 O1 p231o {O1}
+> kill @e[type=frostbittenbackport:parched,name=s231o]
+> pbot remove p231o
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> time set midnight
+> pbot spawn p231a 68450.5 63 34020.5 minecraft:overworld survival
+> tag p231a add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231a 30
+> pbot spawn p231b 68454.5 63 34020.5 minecraft:overworld survival
+> tag p231b add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231b 30
+> pbot spawn p231c 68458.5 63 34020.5 minecraft:overworld survival
+> tag p231c add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231c 30
+> pbot spawn p231i 68462.5 63 34020.5 minecraft:overworld survival
+> tag p231i add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231i 30
+> pbot spawn p231m 68464.5 63 34004.5 minecraft:overworld survival
+> tag p231m add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231m 30
+> pbot spawn p231s 68476.5 63 34028.5 minecraft:overworld survival
+> tag p231s add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231s 30
+sleep 1
+> clear p231a
+> clear p231b
+> clear p231c
+> clear p231i
+> clear p231m
+> clear p231s
+> effect clear p231a
+> effect clear p231b
+> effect clear p231c
+> effect clear p231i
+> effect clear p231m
+> effect clear p231s
+> pbot vulnerable p231a on
+> pbot vulnerable p231b on
+> pbot vulnerable p231c on
+> pbot vulnerable p231i on
+> pbot vulnerable p231m on
+> pbot vulnerable p231s on
+> effect give p231a minecraft:regeneration 600 3
+> effect give p231b minecraft:regeneration 600 3
+> effect give p231c minecraft:regeneration 600 3
+> effect give p231i minecraft:regeneration 600 3
+> effect give p231m minecraft:regeneration 600 3
+> effect give p231s minecraft:regeneration 600 3
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 300
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 0.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> data get entity p231a ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PA0 p231a has the following entity data: (\S+)
+> say CSW231 PA0 p231a {PA0}
+> data get entity p231b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PB0 p231b has the following entity data: (\S+)
+> say CSW231 PB0 p231b {PB0}
+> data get entity p231c ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PC0 p231c has the following entity data: (\S+)
+> say CSW231 PC0 p231c {PC0}
+> data get entity p231i ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PI0 p231i has the following entity data: (\S+)
+> say CSW231 PI0 p231i {PI0}
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PM0 p231m has the following entity data: (\S+)
+> say CSW231 PM0 p231m {PM0}
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PS0 p231s has the following entity data: (\S+)
+> say CSW231 PS0 p231s {PS0}
+> summon minecraft:snowball 68450.5 67 34020.5 {Motion:[0.0,-1.0,0.0]}
+> summon frostbittenbackport:ice_ball 68454.5 67 34020.5 {Motion:[0.0,-1.0,0.0]}
+> summon alexsmobs:ice_shard 68458.5 67 34020.5 {Motion:[0.0,-1.0,0.0]}
+> setblock 68462 67 34020 minecraft:stone
+> setblock 68462 66 34020 immersive_weathering:icicle
+> cdevtest state 68462 66 34020
+> setblock 68462 67 34020 minecraft:air
+sleep 4
+> data get entity p231a ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PA1 p231a has the following entity data: (\S+)
+> say CSW231 PA1 p231a {PA1}
+> data get entity p231b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PB1 p231b has the following entity data: (\S+)
+> say CSW231 PB1 p231b {PB1}
+> data get entity p231c ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PC1 p231c has the following entity data: (\S+)
+> say CSW231 PC1 p231c {PC1}
+> data get entity p231i ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PI1 p231i has the following entity data: (\S+)
+> say CSW231 PI1 p231i {PI1}
+> summon minecraft:stray 68464.5 63 34006.5 {HandItems:[{id:"immersive_weathering:icicle",Count:1b},{}],PersistenceRequired:1b,CustomName:'"s231m"'}
+> effect give @e[type=minecraft:stray,name=s231m] minecraft:fire_resistance 600 0
+> item replace entity p231s weapon.offhand with minecraft:shield
+> tp p231s 68476.5 63 34028.5 0 0
+> summon minecraft:stray 68476.5 63 34030.5 {HandItems:[{id:"immersive_weathering:icicle",Count:1b},{}],PersistenceRequired:1b,CustomName:'"s231s"'}
+> effect give @e[type=minecraft:stray,name=s231s] minecraft:fire_resistance 600 0
+> pbot useitem p231s off 400
+pace 0
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+pace 0.5
+> cdevtest player p231s
+> kill @e[type=minecraft:stray,name=s231m]
+> kill @e[type=minecraft:stray,name=s231s]
+expect \] CSW231 F1 p231f (4\.[5-9]|5\.[0-5])\d*d$
+expect \] CSW231 R1 p231r 17\.5d$
+expect \] CSW231 O1 p231o (45\.[5-9]|46\.[0-5])\d*d$
+expect \] CSW231 PA1 p231a (46\.[5-9]|47\.[0-5])\d*d$
+expect \] CSW231 PB1 p231b (43\.[5-9]|44\.[0-5])\d*d$
+expect \] CSW231 PC1 p231c (43\.[5-9]|44\.[0-5])\d*d$
+expect \] CSW231 PI1 p231i (43\.[5-9]|44\.[0-5])\d*d$
+count p231m has the following entity data: (43\.[5-9]|44\.[0-5])\d*d >= 1
+reject p231s has the following entity data: (?!(49\.[5-9]|50\.[0-5])\d*d)
+look CSW-231: the stray s231s attacked p231s at least once with the shield up (p231s health or the stray's swing); the icicle `cdevtest state` line shows an icicle that hangs (it fell when the stone went)
+> pbot remove p231a
+> pbot remove p231b
+> pbot remove p231c
+> pbot remove p231i
+> pbot remove p231m
+> pbot remove p231s
+> fill 68448 62 34000 68479 72 34031 minecraft:air
+> forceload remove 68448 34000 68479 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded
+
+## CSW-235 | Warm bugs: Slowness I below comfortable's middle, Slowness II and Weakness I in the cold with no damage; warm at most at 82, hot at 95 to 97, burning and heat damage from 98, never slowed in the heat; no natural spider spawns in the cold; the cave centipede stays acclimated
+@group A
+@commands temperate list per stage (snowRegion and dayFluctuation off) as the bug's reading (bugs ignore time of day): 45, 17.5, 82, 96, 99; a fresh spider s235a..e (movement 0, persistent) on the pad each stage, `tickwarp 400` (20 s), ActiveEffects and Health; natural spawns: night, `doMobSpawning true`, creative bot b235 40 blocks off, `cdevtest natspawn` monster 20000 calls at list 50 (control) and at list 20; a cave centipede on the superflat floor under a stone roof, then lava beside it, ActiveEffects and ForgeData
+@pass 45: Slowness I, no Slowness II, no Weakness; 17.5: Slowness II and Weakness I, Health 16.0; 82: no creativeatmosphere:hot or burning, Health 16.0; 96: creativeatmosphere:hot, no Slowness; 99: creativeatmosphere:burning, Health under 16, no Slowness; natspawn: spiders in the control run only (one spider line in all); centipede: no Slowness before or beside the lava, ForgeData has creativeatmosphere:acclimation. Not driven: breath puffs and sweat (client cues)
+@fails MobRules.bugLevel (BUG_HOT_FROM 95, BUG_BURNING_FROM 98), MobRules.outcome, MobTemperature.onSpawnCheck (bugSpawns), depthAcclimated for alexsmobs:centipede_head; Slowness at 96 or 99 = the CS-217 heat speed rule lost
+@absent alexsmobs:centipede_head
+# 2026-12-18 notes: plains noon, snowy plains night, desert noon and lava or campfire spots are stood in by the
+# temperate list value (the bug reads that value). The writeup's snowy taiga spawn check runs as natspawn on the
+# superflat at list 20; its 'deep underground' centipede stands on the superflat floor under a roof (no depth there).
+pace 0.5
+> forceload add 68512 34000 68623 34031
+> fill 68512 62 34000 68543 62 34031 minecraft:stone
+> fill 68512 63 34000 68543 72 34031 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+> difficulty normal
+> gamerule doMobSpawning false
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> summon minecraft:spider 68516.5 63 34006.5 {PersistenceRequired:1b,CustomName:'"s235a"',Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> data get entity @e[type=minecraft:spider,name=s235a,limit=1] ActiveEffects
+> data get entity @e[type=minecraft:spider,name=s235a,limit=1] Health
+> elementstemp 68516 63 34006
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> summon minecraft:spider 68521.5 63 34006.5 {PersistenceRequired:1b,CustomName:'"s235b"',Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> data get entity @e[type=minecraft:spider,name=s235b,limit=1] ActiveEffects
+> data get entity @e[type=minecraft:spider,name=s235b,limit=1] Health
+> elementstemp 68521 63 34006
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[82.0, 82.0, 82.0, 82.0, 82.0, 82.0, 82.0, 82.0, 82.0, 82.0, 82.0, 82.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> summon minecraft:spider 68526.5 63 34006.5 {PersistenceRequired:1b,CustomName:'"s235c"',Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> data get entity @e[type=minecraft:spider,name=s235c,limit=1] ActiveEffects
+> data get entity @e[type=minecraft:spider,name=s235c,limit=1] Health
+> elementstemp 68526 63 34006
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[96.0, 96.0, 96.0, 96.0, 96.0, 96.0, 96.0, 96.0, 96.0, 96.0, 96.0, 96.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> summon minecraft:spider 68531.5 63 34006.5 {PersistenceRequired:1b,CustomName:'"s235d"',Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> data get entity @e[type=minecraft:spider,name=s235d,limit=1] ActiveEffects
+> data get entity @e[type=minecraft:spider,name=s235d,limit=1] Health
+> elementstemp 68531 63 34006
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> summon minecraft:spider 68536.5 63 34006.5 {PersistenceRequired:1b,CustomName:'"s235e"',Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> data get entity @e[type=minecraft:spider,name=s235e,limit=1] ActiveEffects
+> data get entity @e[type=minecraft:spider,name=s235e,limit=1] Health
+> elementstemp 68536 63 34006
+expect s235a has the following entity data: .*"forge:id": "minecraft:slowness"(?:(?!"forge:id").)*Amplifier: 0b\}
+reject s235a has the following entity data: .*\"forge:id\": \"minecraft:weakness\"
+reject s235a has the following entity data: .*"forge:id": "minecraft:slowness"(?:(?!"forge:id").)*Amplifier: 1b\}
+expect s235b has the following entity data: .*"forge:id": "minecraft:slowness"(?:(?!"forge:id").)*Amplifier: 1b\}
+expect s235b has the following entity data: .*"forge:id": "minecraft:weakness"(?:(?!"forge:id").)*Amplifier: 0b\}
+expect s235b has the following entity data: 16\.0f
+reject s235c has the following entity data: .*creativeatmosphere:(hot|burning)
+expect s235c has the following entity data: 16\.0f
+expect s235d has the following entity data: .*\"forge:id\": \"creativeatmosphere:hot\"
+reject s235d has the following entity data: .*\"forge:id\": \"minecraft:slowness\"
+expect s235e has the following entity data: .*\"forge:id\": \"creativeatmosphere:burning\"
+reject s235e has the following entity data: .*\"forge:id\": \"minecraft:slowness\"
+expect s235e has the following entity data: ([0-9]|1[0-5])\.\d+f
+> kill @e[type=minecraft:spider,name=s235a]
+> kill @e[type=minecraft:spider,name=s235b]
+> kill @e[type=minecraft:spider,name=s235c]
+> kill @e[type=minecraft:spider,name=s235d]
+> kill @e[type=minecraft:spider,name=s235e]
+> time set midnight
+> gamerule doMobSpawning true
+> pbot spawn b235 68562.5 -60 34016.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to b235 30
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> say CSW235 natspawn control
+> cdevtest natspawn 68608 34016 monster calls=20000
+waitlog verb=natspawn calls=20000 .*category=monster 300
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> say CSW235 natspawn cold
+> cdevtest natspawn 68608 34016 monster calls=20000
+waitlog verb=natspawn calls=20000 .*category=monster 300
+count verb=natspawn type=minecraft:spider n=[1-9] == 1
+count verb=natspawn calls=20000 mobs=[1-9]\d* .*category=monster == 2
+> gamerule doMobSpawning false
+> time set noon
+> pbot remove b235
+> fill 68516 -60 34020 68522 -56 34026 minecraft:stone hollow
+> summon alexsmobs:centipede_head 68518.5 -59 34023.5 {PersistenceRequired:1b,CustomName:'"c235"',Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW235 centipede plain
+> data get entity @e[type=alexsmobs:centipede_head,name=c235,limit=1] ActiveEffects
+> data get entity @e[type=alexsmobs:centipede_head,name=c235,limit=1] ForgeData
+> setblock 68520 -59 34023 minecraft:lava
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> say CSW235 centipede lava
+> data get entity @e[type=alexsmobs:centipede_head,name=c235,limit=1] ActiveEffects
+reject c235 has the following entity data: .*\"forge:id\": \"minecraft:slowness\"
+expect c235 has the following entity data: .*creativeatmosphere:acclimation
+look CSW-235: the elementstemp line after each spider reads the stage value (45, 17.5, 82, 96, 99); the control natspawn lists minecraft:spider, the cold one does not
+> kill @e[type=alexsmobs:centipede_head,name=c235]
+> fill 68516 -60 34020 68522 -56 34026 minecraft:air
+> fill 68512 62 34000 68543 72 34031 minecraft:air
+> forceload remove 68512 34000 68623 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded
+
+## CSW-230 | Season gradient and day fluctuation: the day before Early Summer about 1.5 above 50, nights a day ahead, 67.5 four days on; the fluctuation changes at dawn and dusk and stays under 4.4 at 50; Mid Winter never above 24.9 and snows from y48 up
+@group A
+@commands default temperate list, plains (superflat) read at y70 with `/elementstemp X 70 Z`; dates by `/ccaltime date set 1 MONTH DAY TIME` (8-day months on a scratch server). Gradient with dayFluctuation off: Late Spring day 8 at noon and 11:30 pm, Early Summer day 1 noon, Early Summer day 4 noon. Fluctuation on: Mid Spring day 4 at 9 am, noon, 3 pm, 10 pm, 11:30 pm, day 5 at 9 am; Mid Winter day 4 noon and 11:30 pm. Snow: Mid Winter, `weather rain`, stone pads at y50 and y70 with a creative bot near, `tickwarp 2400`, snow layers counted
+@pass Late Spring day 8 noon base 50.5 to 52.5 (about 1.5 above 50); the 11:30 pm base equals the next day's noon base (nights a day ahead); Early Summer day 4 base 67.5; Mid Spring reads all within 45.6 to 54.4, the three day reads equal, the two night reads equal; Mid Winter bases 24.9 or lower; snow layers on both pads
+@fails TempCurves gradient (gradientDays 3, nightLeadDays 1), the fluctuation pick (fluctuationShare 0.25, picked at dawn and dusk), the snow region (regionY 48, regionSnowValue 24.9); `/ccaltime date` refused = [time.seasons] clock not SUN
+# 2026-12-18 note: the gradient part runs with dayFluctuation off so the 'about 1.5' reads without the fluctuation the
+# writeup adds on top; the fluctuation is checked on its own in Mid Spring (all three Spring values are 50).
+pace 0.5
+> forceload add 68640 34000 68671 34031
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> ccaltime date set 1 late_spring 8 12:00 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+sleep 0.3
+capture LSD \(minecraft:plains, late_spring\) base (-?[\d.]+),
+> ccaltime date set 1 late_spring 8 11:30 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+sleep 0.3
+capture LSN \(minecraft:plains, late_spring\) base (-?[\d.]+),
+> ccaltime date set 1 early_summer 1 12:00 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+waitlog \(minecraft:plains, early_summer\) base {LSN}, 10
+> ccaltime date set 1 early_summer 4 12:00 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+sleep 0.3
+expect \(minecraft:plains, late_spring\) base (50\.[5-9]|51\.\d|52\.[0-5]),
+expect \(minecraft:plains, early_summer\) base 67\.5,
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> ccaltime date set 1 mid_spring 4 9:00 am
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+sleep 0.3
+capture MD \(minecraft:plains, mid_spring\) base (-?[\d.]+),
+> ccaltime date set 1 mid_spring 4 12:00 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+waitlog \(minecraft:plains, mid_spring\) base {MD}, 10
+> ccaltime date set 1 mid_spring 4 3:00 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+waitlog \(minecraft:plains, mid_spring\) base {MD}, 10
+> ccaltime date set 1 mid_spring 4 10:00 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+sleep 0.3
+capture MN \(minecraft:plains, mid_spring\) base (-?[\d.]+),
+> ccaltime date set 1 mid_spring 4 11:30 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+waitlog \(minecraft:plains, mid_spring\) base {MN}, 10
+> ccaltime date set 1 mid_spring 5 9:00 am
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+sleep 0.3
+count \(minecraft:plains, mid_spring\) base (45\.[6-9]|4[6-9]\.\d|5[0-3]\.\d|54\.[0-4]), == 6
+> ccaltime date set 1 mid_winter 4 12:00 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+sleep 0.3
+> ccaltime date set 1 mid_winter 4 11:30 pm
+waitlog \[time\] /ccaltime date: 30
+> elementstemp 68648 70 34008
+sleep 0.3
+count \(minecraft:plains, mid_winter\) base ([0-9]|1\d|2[0-3])\.\d+,|\(minecraft:plains, mid_winter\) base 24\.[0-9], == 2
+> fill 68642 50 34002 68652 50 34012 minecraft:stone
+> fill 68642 51 34002 68652 60 34012 minecraft:air
+> fill 68658 70 34018 68668 70 34028 minecraft:stone
+> fill 68658 71 34018 68668 80 34028 minecraft:air
+> weather rain 1000000
+> pbot spawn w230 68652.5 51 34012.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to w230 30
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done ticks=2400 300
+> cdevtest count 68642 51 34002 68652 51 34012 minecraft:snow
+capture SN50 verb=count block=minecraft:snow n=(\d+)
+> say CSW230 snow y51 {SN50}
+> cdevtest count 68658 71 34018 68668 71 34028 minecraft:snow
+capture SN70 verb=count block=minecraft:snow n=(\d+)
+> say CSW230 snow y71 {SN70}
+expect \] CSW230 snow y51 [1-9]\d*$
+expect \] CSW230 snow y71 [1-9]\d*$
+look CSW-230: the Mid Spring day bases (9 am, noon, 3 pm) differ from the night ones (10 pm, 11:30 pm) and the day 5 9 am base is a new pick (dawn and dusk changes)
+> pbot remove w230
+> weather clear
+> ccaltime date reset
+> fill 68640 50 34000 68671 81 34031 minecraft:air
+> forceload remove 68640 34000 68671 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded
+
+@@section 2
+@@title r1218 normal world: rain or snow by biome, season and height; pits and caves
+@@family server/worldgen/weather
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-18
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@prep difficulty=normal spawn-monsters=false
+
+## CSW-237 | Rain or snow is one answer: plains snow in Mid Winter day and night, rain in a Mid Spring night; a taiga snows on a Mid Spring night; snow lines at y192 and y320; deserts and badlands stay dry, a savanna rains in Mid Wet only; mountain steppe like a taiga, skylands like a plains
+@group B
+@commands normal world; `weather rain 1000000`, no daylight or weather cycle; per biome (located from 0 0): a 15x15 stone pad on the chunk's surface (`/elementstemp` surface line) with air above, a Hearth and Harvest trough in the middle, a creative bot at the edge; per check: season and time set, pad snow cleared, trough replaced, `tickwarp 1200`, trough tank and snow layer count, `/elementstemp` above the pad. Plains: Mid Winter noon, Mid Winter midnight, Mid Spring midnight, Mid Summer noon with the pad at y310. Taiga: Mid Spring midnight, Mid Spring noon, Mid Summer noon with pads at y185 and y200. Desert and badlands: Late Winter (Serene Seasons' Mid Wet) and Mid Summer. Savanna: Late Winter and Mid Summer. Mountain steppe: Mid Spring midnight and noon. Skylands: Mid Winter noon and Mid Spring midnight
+@pass snow (layers, trough dry): plains MW noon, MW midnight; taiga MSp midnight; taiga MSu at y200; steppe MSp midnight; skylands MW noon. Rain (trough water, no layers): plains MSp midnight; plains MSu at y310; taiga MSp noon; taiga MSu at y185; steppe MSp noon; skylands MSp midnight; savanna Late Winter. Nothing: desert and badlands in both, savanna Mid Summer. `/elementstemp` over the plains pad at MW noon reads 24.9 cold. Not driven: snow drawn from y320 up (above the build height, client)
+@fails Precipitation (season value + time, snow below cold's top edge, snowLine* by climate), SeasonHooksTypesMixin / SereneSeasonsPrecipitationMixin (dry biomes kept dry in Mid Wet), climate tags of terralith:mountain_steppe (cold) and terralith:skylands (temperate)
+# 2026-12-18 notes: height checks use margins (y310 for 'rain to y319', y185 and y200 around the taiga's y192 line):
+# the exact block the answer is read at (precipitation block or the one above) is not pinned by the writeup. Savanna
+# Mid Wet = Late Winter and Early Spring (weather.md); desert and badlands are checked in that forced-wet season too.
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather rain 1000000
+> execute positioned 0 100 0 run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type \"minecraft:plains\") 600
+capture PL The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {PL1-16} {PL3-16} {PL1+40} {PL3+16}
+sleep 8
+> elementstemp {PL1} 300 {PL3}
+capture PLY \S+ \(minecraft:plains, \w+\) base .*surface y(-?\d+)
+> fill {PL1-7} {PLY+1} {PL3-7} {PL1+7} {PLY+1} {PL3+7} minecraft:stone
+> fill {PL1-7} {PLY+2} {PL3-7} {PL1+7} {PLY+40} {PL3+7} minecraft:air
+> pbot spawn bpl {PL1+7}.5 {PLY+2} {PL3+7}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to bpl 30
+> execute positioned 0 100 0 run locate biome minecraft:taiga
+waitlog (The nearest minecraft:taiga is at|Could not find a biome of type \"minecraft:taiga\") 600
+capture TA The nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {TA1-16} {TA3-16} {TA1+40} {TA3+16}
+sleep 8
+> elementstemp {TA1} 300 {TA3}
+capture TAY \S+ \(minecraft:taiga, \w+\) base .*surface y(-?\d+)
+> fill {TA1-7} {TAY+1} {TA3-7} {TA1+7} {TAY+1} {TA3+7} minecraft:stone
+> fill {TA1-7} {TAY+2} {TA3-7} {TA1+7} {TAY+40} {TA3+7} minecraft:air
+> pbot spawn bta {TA1+7}.5 {TAY+2} {TA3+7}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to bta 30
+> execute positioned 0 100 0 run locate biome minecraft:desert
+waitlog (The nearest minecraft:desert is at|Could not find a biome of type \"minecraft:desert\") 600
+capture DE The nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {DE1-16} {DE3-16} {DE1+40} {DE3+16}
+sleep 8
+> elementstemp {DE1} 300 {DE3}
+capture DEY \S+ \(minecraft:desert, \w+\) base .*surface y(-?\d+)
+> fill {DE1-7} {DEY+1} {DE3-7} {DE1+7} {DEY+1} {DE3+7} minecraft:stone
+> fill {DE1-7} {DEY+2} {DE3-7} {DE1+7} {DEY+40} {DE3+7} minecraft:air
+> pbot spawn bde {DE1+7}.5 {DEY+2} {DE3+7}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to bde 30
+> execute positioned 0 100 0 run locate biome minecraft:badlands
+waitlog (The nearest minecraft:badlands is at|Could not find a biome of type \"minecraft:badlands\") 600
+capture BA The nearest minecraft:badlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {BA1-16} {BA3-16} {BA1+40} {BA3+16}
+sleep 8
+> elementstemp {BA1} 300 {BA3}
+capture BAY \S+ \(minecraft:badlands, \w+\) base .*surface y(-?\d+)
+> fill {BA1-7} {BAY+1} {BA3-7} {BA1+7} {BAY+1} {BA3+7} minecraft:stone
+> fill {BA1-7} {BAY+2} {BA3-7} {BA1+7} {BAY+40} {BA3+7} minecraft:air
+> pbot spawn bba {BA1+7}.5 {BAY+2} {BA3+7}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to bba 30
+> execute positioned 0 100 0 run locate biome minecraft:savanna
+waitlog (The nearest minecraft:savanna is at|Could not find a biome of type \"minecraft:savanna\") 600
+capture SA The nearest minecraft:savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SA1-16} {SA3-16} {SA1+40} {SA3+16}
+sleep 8
+> elementstemp {SA1} 300 {SA3}
+capture SAY \S+ \(minecraft:savanna, \w+\) base .*surface y(-?\d+)
+> fill {SA1-7} {SAY+1} {SA3-7} {SA1+7} {SAY+1} {SA3+7} minecraft:stone
+> fill {SA1-7} {SAY+2} {SA3-7} {SA1+7} {SAY+40} {SA3+7} minecraft:air
+> pbot spawn bsa {SA1+7}.5 {SAY+2} {SA3+7}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to bsa 30
+> execute positioned 0 100 0 run locate biome terralith:mountain_steppe
+waitlog (The nearest terralith:mountain_steppe is at|Could not find a biome of type \"terralith:mountain_steppe\") 600
+capture MS The nearest terralith:mountain_steppe is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MS1-16} {MS3-16} {MS1+40} {MS3+16}
+sleep 8
+> elementstemp {MS1} 300 {MS3}
+capture MSY \S+ \(terralith:mountain_steppe, \w+\) base .*surface y(-?\d+)
+> fill {MS1-7} {MSY+1} {MS3-7} {MS1+7} {MSY+1} {MS3+7} minecraft:stone
+> fill {MS1-7} {MSY+2} {MS3-7} {MS1+7} {MSY+40} {MS3+7} minecraft:air
+> pbot spawn bms {MS1+7}.5 {MSY+2} {MS3+7}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to bms 30
+> execute positioned 0 100 0 run locate biome terralith:skylands
+waitlog (The nearest terralith:skylands is at|Could not find a biome of type \"terralith:skylands\") 600
+capture SK The nearest terralith:skylands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SK1-16} {SK3-16} {SK1+40} {SK3+16}
+sleep 8
+> elementstemp {SK1} 300 {SK3}
+capture SKY \S+ \(terralith:skylands, \w+\) base .*surface y(-?\d+)
+> fill {SK1-7} {SKY+1} {SK3-7} {SK1+7} {SKY+1} {SK3+7} minecraft:stone
+> fill {SK1-7} {SKY+2} {SK3-7} {SK1+7} {SKY+40} {SK3+7} minecraft:air
+> pbot spawn bsk {SK1+7}.5 {SKY+2} {SK3+7}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to bsk 30
+> season set MID_WINTER
+> time set noon
+> fill {PL1-7} {PLY+1} {PL3-7} {PL1+7} {PLY+1} {PL3+7} minecraft:air
+> setblock {PL1} {PLY+1} {PL3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {PL1} {PLY+1} {PL3}
+capture TplMWnoon verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {PL1-7} {PLY+1} {PL3-7} {PL1+7} {PLY+1} {PL3+7} minecraft:snow
+capture SplMWnoon verb=count block=minecraft:snow n=(\d+)
+> say CSW237 plMWnoon tank {TplMWnoon} snow {SplMWnoon}
+> elementstemp {PL1} {PLY+2} {PL3}
+expect \(minecraft:plains, mid_winter\) base 24\.9,
+> season set MID_WINTER
+> time set midnight
+> fill {PL1-7} {PLY+1} {PL3-7} {PL1+7} {PLY+1} {PL3+7} minecraft:air
+> setblock {PL1} {PLY+1} {PL3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {PL1} {PLY+1} {PL3}
+capture TplMWnight verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {PL1-7} {PLY+1} {PL3-7} {PL1+7} {PLY+1} {PL3+7} minecraft:snow
+capture SplMWnight verb=count block=minecraft:snow n=(\d+)
+> say CSW237 plMWnight tank {TplMWnight} snow {SplMWnight}
+> elementstemp {PL1} {PLY+2} {PL3}
+> season set MID_SPRING
+> time set midnight
+> fill {PL1-7} {PLY+1} {PL3-7} {PL1+7} {PLY+1} {PL3+7} minecraft:air
+> setblock {PL1} {PLY+1} {PL3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {PL1} {PLY+1} {PL3}
+capture TplMSpnight verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {PL1-7} {PLY+1} {PL3-7} {PL1+7} {PLY+1} {PL3+7} minecraft:snow
+capture SplMSpnight verb=count block=minecraft:snow n=(\d+)
+> say CSW237 plMSpnight tank {TplMSpnight} snow {SplMSpnight}
+> elementstemp {PL1} {PLY+2} {PL3}
+> fill {PL1+20} 309 {PL3-7} {PL1+34} 309 {PL3+7} minecraft:stone
+> season set MID_SUMMER
+> time set noon
+> fill {PL1+20} 310 {PL3-7} {PL1+34} 310 {PL3+7} minecraft:air
+> setblock {PL1+27} 310 {PL3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {PL1+27} 310 {PL3}
+capture TplMSu310 verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {PL1+20} 310 {PL3-7} {PL1+34} 310 {PL3+7} minecraft:snow
+capture SplMSu310 verb=count block=minecraft:snow n=(\d+)
+> say CSW237 plMSu310 tank {TplMSu310} snow {SplMSu310}
+> elementstemp {PL1+27} 311 {PL3}
+> season set MID_SPRING
+> time set midnight
+> fill {TA1-7} {TAY+1} {TA3-7} {TA1+7} {TAY+1} {TA3+7} minecraft:air
+> setblock {TA1} {TAY+1} {TA3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {TA1} {TAY+1} {TA3}
+capture TtaMSpnight verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {TA1-7} {TAY+1} {TA3-7} {TA1+7} {TAY+1} {TA3+7} minecraft:snow
+capture StaMSpnight verb=count block=minecraft:snow n=(\d+)
+> say CSW237 taMSpnight tank {TtaMSpnight} snow {StaMSpnight}
+> elementstemp {TA1} {TAY+2} {TA3}
+> season set MID_SPRING
+> time set noon
+> fill {TA1-7} {TAY+1} {TA3-7} {TA1+7} {TAY+1} {TA3+7} minecraft:air
+> setblock {TA1} {TAY+1} {TA3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {TA1} {TAY+1} {TA3}
+capture TtaMSpnoon verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {TA1-7} {TAY+1} {TA3-7} {TA1+7} {TAY+1} {TA3+7} minecraft:snow
+capture StaMSpnoon verb=count block=minecraft:snow n=(\d+)
+> say CSW237 taMSpnoon tank {TtaMSpnoon} snow {StaMSpnoon}
+> elementstemp {TA1} {TAY+2} {TA3}
+> fill {TA1+20} 184 {TA3-7} {TA1+34} 184 {TA3+7} minecraft:stone
+> season set MID_SUMMER
+> time set noon
+> fill {TA1+20} 185 {TA3-7} {TA1+34} 185 {TA3+7} minecraft:air
+> setblock {TA1+27} 185 {TA3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {TA1+27} 185 {TA3}
+capture TtaMSu185 verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {TA1+20} 185 {TA3-7} {TA1+34} 185 {TA3+7} minecraft:snow
+capture StaMSu185 verb=count block=minecraft:snow n=(\d+)
+> say CSW237 taMSu185 tank {TtaMSu185} snow {StaMSu185}
+> elementstemp {TA1+27} 186 {TA3}
+> fill {TA1+20} 184 {TA3-7} {TA1+34} 185 {TA3+7} minecraft:air
+> fill {TA1+20} 199 {TA3-7} {TA1+34} 199 {TA3+7} minecraft:stone
+> season set MID_SUMMER
+> time set noon
+> fill {TA1+20} 200 {TA3-7} {TA1+34} 200 {TA3+7} minecraft:air
+> setblock {TA1+27} 200 {TA3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {TA1+27} 200 {TA3}
+capture TtaMSu200 verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {TA1+20} 200 {TA3-7} {TA1+34} 200 {TA3+7} minecraft:snow
+capture StaMSu200 verb=count block=minecraft:snow n=(\d+)
+> say CSW237 taMSu200 tank {TtaMSu200} snow {StaMSu200}
+> elementstemp {TA1+27} 201 {TA3}
+> season set LATE_WINTER
+> time set noon
+> fill {DE1-7} {DEY+1} {DE3-7} {DE1+7} {DEY+1} {DE3+7} minecraft:air
+> setblock {DE1} {DEY+1} {DE3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {DE1} {DEY+1} {DE3}
+capture TdeLW verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {DE1-7} {DEY+1} {DE3-7} {DE1+7} {DEY+1} {DE3+7} minecraft:snow
+capture SdeLW verb=count block=minecraft:snow n=(\d+)
+> say CSW237 deLW tank {TdeLW} snow {SdeLW}
+> elementstemp {DE1} {DEY+2} {DE3}
+> season set MID_SUMMER
+> time set noon
+> fill {DE1-7} {DEY+1} {DE3-7} {DE1+7} {DEY+1} {DE3+7} minecraft:air
+> setblock {DE1} {DEY+1} {DE3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {DE1} {DEY+1} {DE3}
+capture TdeMSu verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {DE1-7} {DEY+1} {DE3-7} {DE1+7} {DEY+1} {DE3+7} minecraft:snow
+capture SdeMSu verb=count block=minecraft:snow n=(\d+)
+> say CSW237 deMSu tank {TdeMSu} snow {SdeMSu}
+> elementstemp {DE1} {DEY+2} {DE3}
+> season set LATE_WINTER
+> time set noon
+> fill {BA1-7} {BAY+1} {BA3-7} {BA1+7} {BAY+1} {BA3+7} minecraft:air
+> setblock {BA1} {BAY+1} {BA3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {BA1} {BAY+1} {BA3}
+capture TbaLW verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {BA1-7} {BAY+1} {BA3-7} {BA1+7} {BAY+1} {BA3+7} minecraft:snow
+capture SbaLW verb=count block=minecraft:snow n=(\d+)
+> say CSW237 baLW tank {TbaLW} snow {SbaLW}
+> elementstemp {BA1} {BAY+2} {BA3}
+> season set MID_SUMMER
+> time set noon
+> fill {BA1-7} {BAY+1} {BA3-7} {BA1+7} {BAY+1} {BA3+7} minecraft:air
+> setblock {BA1} {BAY+1} {BA3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {BA1} {BAY+1} {BA3}
+capture TbaMSu verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {BA1-7} {BAY+1} {BA3-7} {BA1+7} {BAY+1} {BA3+7} minecraft:snow
+capture SbaMSu verb=count block=minecraft:snow n=(\d+)
+> say CSW237 baMSu tank {TbaMSu} snow {SbaMSu}
+> elementstemp {BA1} {BAY+2} {BA3}
+> season set LATE_WINTER
+> time set noon
+> fill {SA1-7} {SAY+1} {SA3-7} {SA1+7} {SAY+1} {SA3+7} minecraft:air
+> setblock {SA1} {SAY+1} {SA3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {SA1} {SAY+1} {SA3}
+capture TsaLW verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {SA1-7} {SAY+1} {SA3-7} {SA1+7} {SAY+1} {SA3+7} minecraft:snow
+capture SsaLW verb=count block=minecraft:snow n=(\d+)
+> say CSW237 saLW tank {TsaLW} snow {SsaLW}
+> elementstemp {SA1} {SAY+2} {SA3}
+> season set MID_SUMMER
+> time set noon
+> fill {SA1-7} {SAY+1} {SA3-7} {SA1+7} {SAY+1} {SA3+7} minecraft:air
+> setblock {SA1} {SAY+1} {SA3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {SA1} {SAY+1} {SA3}
+capture TsaMSu verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {SA1-7} {SAY+1} {SA3-7} {SA1+7} {SAY+1} {SA3+7} minecraft:snow
+capture SsaMSu verb=count block=minecraft:snow n=(\d+)
+> say CSW237 saMSu tank {TsaMSu} snow {SsaMSu}
+> elementstemp {SA1} {SAY+2} {SA3}
+> season set MID_SPRING
+> time set midnight
+> fill {MS1-7} {MSY+1} {MS3-7} {MS1+7} {MSY+1} {MS3+7} minecraft:air
+> setblock {MS1} {MSY+1} {MS3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {MS1} {MSY+1} {MS3}
+capture TmsMSpnight verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {MS1-7} {MSY+1} {MS3-7} {MS1+7} {MSY+1} {MS3+7} minecraft:snow
+capture SmsMSpnight verb=count block=minecraft:snow n=(\d+)
+> say CSW237 msMSpnight tank {TmsMSpnight} snow {SmsMSpnight}
+> elementstemp {MS1} {MSY+2} {MS3}
+> season set MID_SPRING
+> time set noon
+> fill {MS1-7} {MSY+1} {MS3-7} {MS1+7} {MSY+1} {MS3+7} minecraft:air
+> setblock {MS1} {MSY+1} {MS3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {MS1} {MSY+1} {MS3}
+capture TmsMSpnoon verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {MS1-7} {MSY+1} {MS3-7} {MS1+7} {MSY+1} {MS3+7} minecraft:snow
+capture SmsMSpnoon verb=count block=minecraft:snow n=(\d+)
+> say CSW237 msMSpnoon tank {TmsMSpnoon} snow {SmsMSpnoon}
+> elementstemp {MS1} {MSY+2} {MS3}
+> season set MID_WINTER
+> time set noon
+> fill {SK1-7} {SKY+1} {SK3-7} {SK1+7} {SKY+1} {SK3+7} minecraft:air
+> setblock {SK1} {SKY+1} {SK3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {SK1} {SKY+1} {SK3}
+capture TskMWnoon verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {SK1-7} {SKY+1} {SK3-7} {SK1+7} {SKY+1} {SK3+7} minecraft:snow
+capture SskMWnoon verb=count block=minecraft:snow n=(\d+)
+> say CSW237 skMWnoon tank {TskMWnoon} snow {SskMWnoon}
+> elementstemp {SK1} {SKY+2} {SK3}
+> season set MID_SPRING
+> time set midnight
+> fill {SK1-7} {SKY+1} {SK3-7} {SK1+7} {SKY+1} {SK3+7} minecraft:air
+> setblock {SK1} {SKY+1} {SK3} hearthandharvest:trough
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> cdevtest tank {SK1} {SKY+1} {SK3}
+capture TskMSpnight verb=tank tanks=\d+ fluids=0:(\S+)
+> cdevtest count {SK1-7} {SKY+1} {SK3-7} {SK1+7} {SKY+1} {SK3+7} minecraft:snow
+capture SskMSpnight verb=count block=minecraft:snow n=(\d+)
+> say CSW237 skMSpnight tank {TskMSpnight} snow {SskMSpnight}
+> elementstemp {SK1} {SKY+2} {SK3}
+expect \] CSW237 plMWnoon tank \S+ snow [1-9]\d*$
+expect \] CSW237 plMWnight tank \S+ snow [1-9]\d*$
+expect \] CSW237 taMSpnight tank \S+ snow [1-9]\d*$
+expect \] CSW237 taMSu200 tank \S+ snow [1-9]\d*$
+expect \] CSW237 msMSpnight tank \S+ snow [1-9]\d*$
+expect \] CSW237 skMWnoon tank \S+ snow [1-9]\d*$
+expect \] CSW237 plMSpnight tank minecraft:water\S* snow 0$
+expect \] CSW237 plMSu310 tank minecraft:water\S* snow 0$
+expect \] CSW237 taMSpnoon tank minecraft:water\S* snow 0$
+expect \] CSW237 taMSu185 tank minecraft:water\S* snow 0$
+expect \] CSW237 msMSpnoon tank minecraft:water\S* snow 0$
+expect \] CSW237 skMSpnight tank minecraft:water\S* snow 0$
+expect \] CSW237 saLW tank minecraft:water\S* snow 0$
+expect \] CSW237 deLW tank (?!minecraft:water)\S+ snow 0$
+expect \] CSW237 deMSu tank (?!minecraft:water)\S+ snow 0$
+expect \] CSW237 baLW tank (?!minecraft:water)\S+ snow 0$
+expect \] CSW237 baMSu tank (?!minecraft:water)\S+ snow 0$
+expect \] CSW237 saMSu tank (?!minecraft:water)\S+ snow 0$
+look CSW-237: each `/elementstemp` after a check names the biome and sub-season asked for (a locate that landed on a neighbour biome's pad edge reads another biome)
+> pbot remove bpl
+> forceload remove {PL1-16} {PL3-16} {PL1+40} {PL3+16}
+> pbot remove bta
+> forceload remove {TA1-16} {TA3-16} {TA1+40} {TA3+16}
+> pbot remove bde
+> forceload remove {DE1-16} {DE3-16} {DE1+40} {DE3+16}
+> pbot remove bba
+> forceload remove {BA1-16} {BA3-16} {BA1+40} {BA3+16}
+> pbot remove bsa
+> forceload remove {SA1-16} {SA3-16} {SA1+40} {SA3+16}
+> pbot remove bms
+> forceload remove {MS1-16} {MS3-16} {MS1+40} {MS3+16}
+> pbot remove bsk
+> forceload remove {SK1-16} {SK3-16} {SK1+40} {SK3+16}
+> weather clear
+> season set MID_SPRING
+> time set noon
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+
+## CSW-238 | Pits and caves: in a 3x3 shaft snow falls to y16 and settles down to y32 in Mid Winter, rain to y16 in Mid Summer; a covered andesite cave reads by depth, a fungal cave 50; 18 cave biomes listed
+@group B
+@commands the plains target; a 3x3 shaft from the surface to y0 (stone-lined 5x5, so no fluid runs in); single-column ledges inside: stone at y40, y32 and y20, a trough on stone at y17 and one at y10; creative bot at the top; `weather rain`; Mid Winter `tickwarp 24000` (each column gets about 6 precipitation ticks), snow layers on each ledge; ledges cleared, Mid Summer `tickwarp 24000`, both trough tanks; `locate biome` terralith:cave/andesite_caves and terralith:cave/fungal_caves, `/elementstemp` at each spot; the scratch config's `[temperature.underground] caves` list counted
+@pass Mid Winter: snow layers on the y40 and y32 ledges, none on the y20 ledge; Mid Summer: water in the y17 trough, none in the y10 trough (nothing falls below y16); andesite cave line ends `: depth`; fungal cave reads World 50.0 comfortable; caves list 18 entries with terralith:cave/fungal_caves=50.0. Not driven: a ravine open to the sky into a cave biome taking the surface answer (needs a found ravine; owner or a later row)
+@fails Precipitation pit rule (decisionY 48, floorY 16, snowLayerFloorY 32), TempParams.caveLines / [temperature.underground] caves (CS-214)
+@target minecraft:plains biome
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> forceload add {TX-16} {TZ-16} {TX+16} {TZ+16}
+sleep 8
+> elementstemp {TX} 300 {TZ}
+capture PY \S+ \(minecraft:plains, \w+\) base .*surface y(-?\d+)
+> fill {TX-2} 0 {TZ-2} {TX+2} {PY+20} {TZ+2} minecraft:stone
+> fill {TX-1} 1 {TZ-1} {TX+1} {PY+30} {TZ+1} minecraft:air
+> fill {TX-2} {PY+21} {TZ-2} {TX+2} {PY+40} {TZ+2} minecraft:air
+> setblock {TX-1} 40 {TZ-1} minecraft:stone
+> setblock {TX} 32 {TZ-1} minecraft:stone
+> setblock {TX+1} 20 {TZ-1} minecraft:stone
+> setblock {TX-1} 16 {TZ} minecraft:stone
+> setblock {TX-1} 17 {TZ} hearthandharvest:trough
+> setblock {TX} 9 {TZ} minecraft:stone
+> setblock {TX} 10 {TZ} hearthandharvest:trough
+> pbot spawn b238 {TX+4}.5 {PY+21} {TZ+4}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to b238 30
+> weather rain 1000000
+> season set MID_WINTER
+> time set noon
+> cdevtest tickwarp 24000
+waitlog verb=tickwarp end=done ticks=24000 1200
+> cdevtest count {TX-1} 41 {TZ-1} {TX-1} 41 {TZ-1} minecraft:snow
+capture Ly40 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 ledge y40 snow {Ly40}
+> cdevtest count {TX} 33 {TZ-1} {TX} 33 {TZ-1} minecraft:snow
+capture Ly32 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 ledge y32 snow {Ly32}
+> cdevtest count {TX+1} 21 {TZ-1} {TX+1} 21 {TZ-1} minecraft:snow
+capture Ly20 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 ledge y20 snow {Ly20}
+expect \] CSW238 ledge y40 snow 1$
+expect \] CSW238 ledge y32 snow 1$
+expect \] CSW238 ledge y20 snow 0$
+> fill {TX-1} 1 {TZ-1} {TX+1} 60 {TZ+1} minecraft:air replace minecraft:snow
+> setblock {TX-1} 17 {TZ} minecraft:air
+> setblock {TX-1} 17 {TZ} hearthandharvest:trough
+> setblock {TX} 10 {TZ} minecraft:air
+> setblock {TX} 10 {TZ} hearthandharvest:trough
+> season set MID_SUMMER
+> cdevtest tickwarp 24000
+waitlog verb=tickwarp end=done ticks=24000 1200
+> cdevtest tank {TX-1} 17 {TZ}
+capture T17 verb=tank tanks=\d+ fluids=0:(\S+)
+> say CSW238 trough y17 {T17}
+> cdevtest tank {TX} 10 {TZ}
+capture T10 verb=tank tanks=\d+ fluids=0:(\S+)
+> say CSW238 trough y10 {T10}
+expect \] CSW238 trough y17 minecraft:water
+reject \] CSW238 trough y10 minecraft:water
+> execute positioned {TX} 0 {TZ} run locate biome terralith:cave/andesite_caves
+waitlog (The nearest terralith:cave/andesite_caves is at|Could not find a biome of type "terralith:cave/andesite_caves") 600
+capture AC The nearest terralith:cave/andesite_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {AC1} {AC3}
+sleep 5
+> say CSW238 andesite
+> elementstemp {AC1} {AC2} {AC3}
+> execute positioned {TX} 0 {TZ} run locate biome terralith:cave/fungal_caves
+waitlog (The nearest terralith:cave/fungal_caves is at|Could not find a biome of type "terralith:cave/fungal_caves") 600
+capture FC The nearest terralith:cave/fungal_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {FC1} {FC3}
+sleep 5
+> say CSW238 fungal
+> elementstemp {FC1} {FC2} {FC3}
+expect World \S+ \w+ \| .* at \S+ \S+ \S+: depth$
+expect World 50\.0 comfortable \| .* at \S+ \S+ \S+: (?!depth)
+shell python3 -I -c 'import re;t=open("config/creativeatmosphere-common.toml").read();m=re.search(r"\n\s*caves\s*=\s*\[(.*?)\]",t,re.S);L=re.findall(r"\"([^\"]*)\"",m.group(1)) if m else [];print("CSW238 caves n=%d fungal=%s"%(len(L),"terralith:cave/fungal_caves=50.0" in L))' | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 2
+expect \[qshell\] CSW238 caves n=18 fungal=True$
+look CSW-238: the andesite `/elementstemp` (after the andesite mark) is the `: depth` line and the fungal one the 50.0 line; both spots covered (not open to the sky)
+> pbot remove b238
+> weather clear
+> season set MID_SPRING
+> forceload remove {AC1} {AC3}
+> forceload remove {FC1} {FC3}
+> forceload remove {TX-16} {TZ-16} {TX+16} {TZ+16}
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+
+@@section 3
+@@title r1218 fresh normal world: rare ice in the ice caves and not from freezing water; rocky mountains snow
+@@family server/worldgen/weather
+@@feature cold_sweat
+@@phase worldgen
+@@date 2026-12-18
+@@jars creativeatmosphere creativeworldgen creativecompat creativedevtools
+@@sources feature_writeup/cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@prep difficulty=normal spawn-monsters=false
+
+## CSW-240 | Rare ice comes from worldgen in the ice caves, never from freezing water
+@group B
+@commands fresh world: boot log line of Creative Worldgen's mod data packs; Chunky radius 96 in `zztest:ice_caves` (Terralith's ice caves everywhere, the FBB-13 way), save, offline count of `rare-ice:rare_ice` against packed ice and ice (and rare ice beside packed ice); `probabilityOfRareIce=300` in `config/rare-ice.properties`, restart, a 16x16 water pond on a stone pad in the snowy plains target, Mid Winter night, `randomTickSpeed 300`, creative bot beside it, `tickwarp 6000`, ice and rare ice in the pond counted; the value set back to 3, restart
+@pass boot line lists frostbittenbackport+immersive_weathering+rare_ice+terralith as on; the ice cave census has rare ice above 0, most of it beside packed ice (LOOK: its share of all ice about the share Rare Ice's own veins give elsewhere); the pond: minecraft:ice above 0, rare-ice:rare_ice 0
+@fails Creative Worldgen packs/frostbittenbackport+immersive_weathering+rare_ice+terralith (rare ice vein in the cave ice), Compat's RareIceNoInsertMixin and the freeze hook (CS-216); rare ice in the pond = the freezing path still rolls probabilityOfRareIce
+@target minecraft:snowy_plains biome
+@absent rare-ice:rare_ice
+# 2026-12-18 note: the writeup's `/locate biome terralith:cave/ice_caves` and chunk exploring run in the test
+# dimension zztest:ice_caves (all ice caves, as FBB-13), for a census big enough to judge 'now and then'.
+pace 0.5
+bootexpect \[creativeworldgen\] mod data packs on: \[[^\]]*\bfrostbittenbackport\+immersive_weathering\+rare_ice\+terralith\b
+> chunky cancel
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> chunky world zztest:ice_caves
+> chunky shape square
+> chunky center 2700 2500
+> chunky radius 96
+> chunky start
+waitlog Task finished for zztest:ice_caves 1800
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(rare-ice:rare_ice|minecraft:packed_ice|minecraft:ice|minecraft:blue_ice)$' --box 2604 2404 2796 2596 --json csw240_ice.json | sed -n 1,8p
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^rare-ice:rare_ice$' --near '^minecraft:packed_ice$' --box 2604 2404 2796 2596 --json csw240_rare.json | sed -n 1,6p
+shell python3 -I -c 'import json;d=json.load(open("csw240_ice.json"))["by_id"];r=json.load(open("csw240_rare.json"));n=sum(v for k,v in r.items() if k.startswith("near_"));print("CSW240 census "+" ".join("%s=%d"%(k,v) for k,v in sorted(d.items()))+" rare_near_packed=%d"%n)' | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 2
+expect \[qshell\] CSW240 census .*rare-ice:rare_ice=[1-9]
+edit sed -i 's/^probabilityOfRareIce=.*/probabilityOfRareIce=300/' config/rare-ice.properties
+restart
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_WINTER
+> time set midnight
+> gamerule randomTickSpeed 300
+> forceload add {TX-16} {TZ-16} {TX+16} {TZ+16}
+sleep 8
+> elementstemp {TX} 300 {TZ}
+capture SY \S+ \(minecraft:snowy_plains, \w+\) base .*surface y(-?\d+)
+> fill {TX-9} {SY+1} {TZ-9} {TX+8} {SY+2} {TZ+8} minecraft:stone
+> fill {TX-9} {SY+3} {TZ-9} {TX+8} {SY+30} {TZ+8} minecraft:air
+> fill {TX-8} {SY+2} {TZ-8} {TX+7} {SY+2} {TZ+7} minecraft:water
+> pbot spawn b240 {TX+8}.5 {SY+3} {TZ+8}.5 minecraft:overworld creative
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=6000 900
+> cdevtest count {TX-8} {SY+2} {TZ-8} {TX+7} {SY+2} {TZ+7} minecraft:ice
+capture PI verb=count block=minecraft:ice n=(\d+)
+> cdevtest count {TX-8} {SY+2} {TZ-8} {TX+7} {SY+2} {TZ+7} rare-ice:rare_ice
+capture PR verb=count block=rare-ice:rare_ice n=(\d+)
+> say CSW240 pond ice {PI} rare {PR}
+expect \] CSW240 pond ice [1-9]\d* rare 0$
+look CSW-240: the census line: rare ice a small share of the cave ice and mostly beside packed ice (worldgen); the pond froze widely (ice near 256) with no rare ice
+> pbot remove b240
+> gamerule randomTickSpeed 3
+> fill {TX-9} {SY+1} {TZ-9} {TX+8} {SY+30} {TZ+8} minecraft:air
+> forceload remove {TX-16} {TZ-16} {TX+16} {TZ+16}
+edit sed -i 's/^probabilityOfRareIce=.*/probabilityOfRareIce=3/' config/rare-ice.properties
+restart
+shell grep -c '^probabilityOfRareIce=3$' config/rare-ice.properties; true
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+
+## CSW-242 | Rocky mountains snow: snow layers settle in every season; no biome modifier error for creativeworldgen:precipitation
+@group B
+@commands fresh world (biome modifiers apply on world load); boot log checked; `locate biome terralith:rocky_mountains` from 0 0, a 15x15 stone pad on the chunk's surface with air above, creative bot at the edge; `weather rain 1000000`; Mid Spring, Mid Summer, Mid Autumn, Mid Winter at noon: pad snow cleared, `tickwarp 2400`, snow layers counted
+@pass no ERROR or WARN line naming creativeworldgen:precipitation at boot; snow layers on the pad in each of the four seasons. Not driven: snow drawn there (client look)
+@fails Creative Worldgen biome modifier creativeworldgen:precipitation (rocky mountains declared snow), Precipitation (frozen or snowline climate of terralith:rocky_mountains)
+pace 0.5
+bootreject (ERROR|WARN).*creativeworldgen:precipitation|creativeworldgen:precipitation.*(rror|xception|ailed)
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather rain 1000000
+> execute positioned 0 100 0 run locate biome terralith:rocky_mountains
+waitlog (The nearest terralith:rocky_mountains is at|Could not find a biome of type \"terralith:rocky_mountains\") 600
+capture RM The nearest terralith:rocky_mountains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {RM1-16} {RM3-16} {RM1+40} {RM3+16}
+sleep 8
+> elementstemp {RM1} 300 {RM3}
+capture RMY \S+ \(terralith:rocky_mountains, \w+\) base .*surface y(-?\d+)
+> fill {RM1-7} {RMY+1} {RM3-7} {RM1+7} {RMY+1} {RM3+7} minecraft:stone
+> fill {RM1-7} {RMY+2} {RM3-7} {RM1+7} {RMY+40} {RM3+7} minecraft:air
+> pbot spawn brm {RM1+7}.5 {RMY+2} {RM3+7}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to brm 30
+> season set MID_SPRING
+> time set noon
+> fill {RM1-7} {RMY+2} {RM3-7} {RM1+7} {RMY+2} {RM3+7} minecraft:air
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done ticks=2400 300
+> cdevtest count {RM1-7} {RMY+2} {RM3-7} {RM1+7} {RMY+2} {RM3+7} minecraft:snow
+capture Smid_spring verb=count block=minecraft:snow n=(\d+)
+> say CSW242 mid_spring snow {Smid_spring}
+expect \] CSW242 mid_spring snow [1-9]\d*$
+> season set MID_SUMMER
+> time set noon
+> fill {RM1-7} {RMY+2} {RM3-7} {RM1+7} {RMY+2} {RM3+7} minecraft:air
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done ticks=2400 300
+> cdevtest count {RM1-7} {RMY+2} {RM3-7} {RM1+7} {RMY+2} {RM3+7} minecraft:snow
+capture Smid_summer verb=count block=minecraft:snow n=(\d+)
+> say CSW242 mid_summer snow {Smid_summer}
+expect \] CSW242 mid_summer snow [1-9]\d*$
+> season set MID_AUTUMN
+> time set noon
+> fill {RM1-7} {RMY+2} {RM3-7} {RM1+7} {RMY+2} {RM3+7} minecraft:air
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done ticks=2400 300
+> cdevtest count {RM1-7} {RMY+2} {RM3-7} {RM1+7} {RMY+2} {RM3+7} minecraft:snow
+capture Smid_autumn verb=count block=minecraft:snow n=(\d+)
+> say CSW242 mid_autumn snow {Smid_autumn}
+expect \] CSW242 mid_autumn snow [1-9]\d*$
+> season set MID_WINTER
+> time set noon
+> fill {RM1-7} {RMY+2} {RM3-7} {RM1+7} {RMY+2} {RM3+7} minecraft:air
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done ticks=2400 300
+> cdevtest count {RM1-7} {RMY+2} {RM3-7} {RM1+7} {RMY+2} {RM3+7} minecraft:snow
+capture Smid_winter verb=count block=minecraft:snow n=(\d+)
+> say CSW242 mid_winter snow {Smid_winter}
+expect \] CSW242 mid_winter snow [1-9]\d*$
+> elementstemp {RM1} {RMY+3} {RM3}
+look CSW-242: the `/elementstemp` line names terralith:rocky_mountains (the pad stands in the biome)
+> pbot remove brm
+> weather clear
+> season set MID_SPRING
+> forceload remove {RM1-16} {RM3-16} {RM1+40} {RM3+16}
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded
+
+@@section 4
+@@title r1218 jar set without Rare Ice (draft: no mod set yet)
+@@family server/jarsets/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-18
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+
+## CSW-102 | Without Rare Ice: no mixin, tag or loot error naming Rare Ice; with it back a torch beside rare ice melts it like ice and its item drops
+@group A
+@commands boot 1 on the full pack minus `rare-ice-*.jar` (no mod set fits, see the draft line): `bootreject` of mixin, tag and loot errors naming rare-ice / RareIce; boot 2 on the full pack: `setblock` rare ice holding an item, a torch beside it, `cdevtest randomtick` on it, then the block and `cdevtest items` around it
+@pass boot 1: no ERROR or WARN naming rare-ice or RareIce (Compat's RareIceNoInsertMixin and Elements' RareIceLightMeltMixin skipped, melting tags drop the id); boot 2: the rare ice turns to water like ice beside a torch and its item lies as an item entity
+@fails Compat RareIceNoInsertMixin and Atmosphere RareIceLightMeltMixin (mixin plugin skips without the mod), melting tags with `required: false` entries
+@draft needs a modset without rare-ice: `qmodset.py list` has none (nonumarevive and nosrm drop their own jar; a spec like `nonumarevive +numarevive-*.jar -rare-ice-*.jar` drops NumaRevive again). A manifest like modsets/nonumarevive.toml with drop = ["rare-ice-*.jar"] would carry it

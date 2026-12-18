@@ -86,21 +86,21 @@ reject \[cdevtest\] .*done=0
 
 ## SQ-CDS-04 | mining tiers (harvest.js is Creative Equipment's)
 @group A
-@commands `/cdevtest tagsof creativeengineering:copper_dust_pile` (stone tier, shovel), `creativeengineering:iron_dust_pile` and `create_compressed:iron_sheet_block` (copper tier); `/cdevtest tag block creativeequipment:needs_copper_tool`
-@pass One tier and one tool per listed block: the copper dust pile is in `minecraft:needs_stone_tool` and `minecraft:mineable/shovel` and in no other tier; the iron dust pile and iron sheet block are in `creativeequipment:needs_copper_tool` and in no vanilla tier tag; the copper tier tag holds both
-@fails Exclusive mineable ran before a pack add (Creative Equipment `kubejs/data/creativeequipment/kubejs/other/harvest.js`, moved from Delight; the 7.6 row says Equipment owns tool progression)
-@reviewed 2026-11-26
-# rewritten 2026-11-26 (r1126q writer-5): harvest.js lives in Creative Equipment (the old text said CD); the copper tier tag is creativeequipment:needs_copper_tool
+@commands `/cdevtest tagsof creativeengineering:copper_dust_pile` (stone tier, shovel), `creativeengineering:iron_dust_pile` and `create_compressed:iron_sheet_block` (stone tier since the copper tier tag was removed); `/cdevtest tag block creativeequipment:needs_copper_tool`
+@pass One tier and one tool per listed block: the copper dust pile is in `minecraft:needs_stone_tool` and `minecraft:mineable/shovel` and in no other tier; the iron dust pile and iron sheet block are in `minecraft:needs_stone_tool` and in no other tier; `creativeequipment:needs_copper_tool` is empty (removed, its 14 blocks need a stone tool: gear_tuning.md 2.11, `gear-tuning #11`, plan_bug_session_1216 B2)
+@fails Exclusive mineable ran before a pack add, or a block still in the old copper list (Creative Equipment `kubejs/data/creativeequipment/kubejs/other/harvest.js`; Equipment owns tool progression, creative_split.md 7.6)
+@reviewed 2026-12-18
+# rewritten 2026-11-26 (r1126q writer-5): harvest.js lives in Creative Equipment (the old text said CD)
+# rewritten 2026-12-18 (generators-and-tests #82): needs_copper_tool removed 2026-12-17 (gear-tuning #11); its blocks are stone tier
 > cdevtest tagsof creativeengineering:copper_dust_pile
 > cdevtest tagsof creativeengineering:iron_dust_pile
 > cdevtest tagsof create_compressed:iron_sheet_block
 > cdevtest tag block creativeequipment:needs_copper_tool
 expect ^(?!.*needs_(iron|diamond|wood|wooden)_tool).*id=creativeengineering:copper_dust_pile .*block_tags=\S*minecraft:needs_stone_tool
 expect id=creativeengineering:copper_dust_pile .*block_tags=\S*minecraft:mineable/shovel
-expect ^(?!.*minecraft:needs_(stone|iron|diamond)_tool).*id=creativeengineering:iron_dust_pile .*block_tags=\S*creativeequipment:needs_copper_tool
-expect ^(?!.*minecraft:needs_(stone|iron|diamond)_tool).*id=create_compressed:iron_sheet_block .*block_tags=\S*creativeequipment:needs_copper_tool
-expect verb=tag kind=block tag=creativeequipment:needs_copper_tool .*ids=\S*creativeengineering:iron_dust_pile\b
-expect verb=tag kind=block tag=creativeequipment:needs_copper_tool .*ids=\S*create_compressed:iron_sheet_block\b
+expect ^(?!.*(needs_copper_tool|minecraft:needs_(iron|diamond|wood|wooden)_tool)).*id=creativeengineering:iron_dust_pile .*block_tags=\S*minecraft:needs_stone_tool
+expect ^(?!.*(needs_copper_tool|minecraft:needs_(iron|diamond|wood|wooden)_tool)).*id=create_compressed:iron_sheet_block .*block_tags=\S*minecraft:needs_stone_tool
+expect verb=tag kind=block tag=creativeequipment:needs_copper_tool n=0 ids=-
 reject \[cdevtest\] .*done=0
 
 @@text

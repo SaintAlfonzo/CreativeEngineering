@@ -1,0 +1,117 @@
+# r1218 client ids, cheapest first; TODO rows after the id
+YMB-09  # decor-and-framed-blocks #7, mod-integration #29
+CQ-OXD-05  # mod-integration #105
+YMB-05  # mod-integration #29
+CQ-YMB-03  # mod-integration #36
+CQ-CR-112  # crops #65, crops #66, crops #69
+YMB-14  # mod-integration #111, mod-integration #112, mod-integration #113, mod-integration #114, mod-integration #115, mod-integration #116, mod-integration #29, mod-integration #36
+CQ-CMP-36  # storage-and-item-loss #17
+CQ-CMP-37  # storage-and-item-loss #17
+CQ-OXD-10  # mod-integration #33
+CQ-WE-38  # seasons #4
+CQ-OXD-44  # mod-integration #157
+CQ-OXD-36  # mod-integration #157, mod-integration #160
+CMP-53  # biomes #21
+CQ-AFK-01  # misc-gameplay #11
+CQ-ATM-01  # temperature #125, temperature #126, temperature #135
+CQ-ATM-02  # temperature #131, temperature #149, temperature #161
+CQ-ATM-03  # mob-and-block-tweaks #11, temperature #119, temperature #123, wthit #22
+CQ-ATM-04  # temperature #144, temperature #145
+CQ-ATM-05  # item-physics #29, misc-gameplay #17
+CQ-ATM-06  # biomes #30, misc-gameplay #12, temperature #168
+CQ-ATM-07  # temperature #148, temperature #162
+CQ-BUG-01  # mod-integration #205, mod-integration #208
+CQ-BUG-02  # locate #8
+CQ-CEQ-02  # mod-integration #2
+CQ-CMP-56b  # creative-compat-publish #52
+CQ-CMP-58  # creative-compat-publish #36
+CQ-CMP-59  # creative-compat-publish #45
+CQ-CMP-60  # creative-compat-publish #44, creative-compat-publish #46
+CQ-CMP-63  # creative-compat-publish #55
+CQ-CMP-64  # creative-compat-publish #55
+CQ-CMP-65  # creative-compat-publish #55
+CQ-CMP-70  # mob-and-block-tweaks #11
+CQ-CPT-01  # mod-integration #212
+CQ-CPT-02  # mod-integration #212
+CQ-CRP-71  # crops #70
+CQ-CS-03  # creative-compat-publish #40
+CQ-CS-08  # creative-compat-publish #58
+CQ-CS-16  # creative-compat-publish #52, creative-compat-publish #53, creative-compat-publish #54
+CQ-CS-18  # creative-compat-publish #52
+CQ-CS-19  # creative-compat-publish #52
+CQ-CSW-248  # temperature #156
+CQ-CSW-249  # temperature #133
+CQ-CSW-50  # temperature #35
+CQ-CSW-89  # temperature #75
+CQ-CSW-96  # temperature #81
+CQ-CSW-97  # temperature #85
+CQ-CSW-99  # temperature #86
+CQ-DYE-31  # dyeing #10
+CQ-FBB-15  # creative-split #7
+CQ-FBB-35b  # creative-split #21
+CQ-FO-76  # seasoning #36
+CQ-FX-03  # storage-and-item-loss #20
+CQ-GT-10  # gear-tuning #9
+CQ-HH-101  # hearth-and-harvest #20
+CQ-HTD-04  # mod-integration #160, ocean-foods #4, seasoning #35, tooltips #25
+CQ-INT-36  # interface #36, interface #37
+CQ-INT-38  # interface #38
+CQ-JC-02  # jei/jei-coverage #29
+CQ-JC-03  # items/jars #6
+CQ-JT-01  # jei/jei-coverage #8
+CQ-JW-02  # jei/jei-coverage #8
+CQ-NAM-17  # names #17
+CQ-NB-04  # new-blocks #3
+CQ-NP-14  # tnt-and-portal #43, tnt-and-portal #44
+CQ-NP-20  # tnt-and-portal #44
+CQ-OB-01  # food/seasoning #24
+CQ-OB-03  # food/seasoning #24
+CQ-OXD-01  # mod-integration #160, mod-integration #33, ocean-foods #4, seasoning #35, tooltips #25
+CQ-OXD-46  # mod-integration #159
+CQ-OXD-47  # metal-and-materials #2
+CQ-OXD-48  # mod-integration #147
+CQ-OXD-49  # mod-integration #147
+CQ-OXD-50  # mod-integration #147
+CQ-OXD-51  # mod-integration #147
+CQ-OXD-52  # mod-integration #204
+CQ-OXD-53  # mod-integration #203, wthit #19
+CQ-OXD-54  # tooltips #28, ui/tooltips #14
+CQ-PET-01  # mod-integration #138
+CQ-PET-12  # mod-integration #132
+CQ-PET-14  # mod-integration #130
+CQ-PRT-10  # tnt-and-portal #42
+CQ-RCL-01  # metal-and-materials #3, structure-contents #7
+CQ-RCL-02  # metal-and-materials #3, metal-and-materials #4, structure-contents #7
+CQ-RE-01  # textures/art #9
+CQ-SH-03  # jei-coverage #42
+CQ-SH-03b  # jei-coverage #42
+CQ-SRM-04  # mod-integration #16
+CQ-TT-27  # tooltips #27, wthit #21
+CQ-TTP-03  # mod-integration #160, ocean-foods #4, seasoning #35, tooltips #25, ui/tooltips #9
+CQ-VBV-01  # mod-integration #201
+CQ-YMB-09  # decor-and-framed-blocks #7
+CSW-30  # temperature #6
+CSW-31  # temperature #7
+CSW-32  # temperature #7
+CSW-33  # temperature #6
+CSW-35  # temperature #7
+CSW-44  # temperature #28
+CSW-51  # temperature #36
+CSW-53b  # temperature #15
+CSW-71  # temperature #55, temperature #56
+CSW-72  # temperature #55, temperature #56
+CSW-74  # temperature #51, temperature #55, temperature #56
+CSW-75  # temperature #106, temperature #57
+CSW-79  # temperature #53
+CSW-90  # temperature #68
+CSW-91  # temperature #69
+FBB-01b  # temperature #20
+FBB-03b  # temperature #29
+FBB-07b  # temperature #31, temperature #46
+FBB-10b  # temperature #31
+FBB-35  # creative-split #21
+FBB-36  # creative-split #21
+FO-55  # food/seasoning #9
+SQ-MIN-05  # food/seasoning #9, mod-integration #160, ocean-foods #4, seasoning #35, tooltips #25
+CQ-CEN-02  # textures/merges #11
+CQ-OXD-27  # mod-integration #152
