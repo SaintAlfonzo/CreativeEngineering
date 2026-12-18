@@ -389,7 +389,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > fill 8840 119 0 8860 130 20 minecraft:air
 > forceload remove 8840 0 8863 23
 do {"macro": "clean_shot_end"}
-look worn: iron chestplate on the chest, no leather tunic showing through it, leather boots on the feet; screen: slots do not overlap, the Armor and Clothes rows labeled, name, temperature level and "Armor: when attacked" readable, the villager drawn in the black box
+look worn: iron chestplate on the chest, no leather tunic showing through it, leather boots on the feet; screen (237 px tall, layout as feature_writeup/renders/villager_inventory/engineers.png): plain wood between the title and storage with no empty or cut plaques, "Armor" and "Clothes" each on a short plaque left of their four slots (slots start right of the plaques, no text over a slot), the name alone on the title plaque, "Armor: when attacked" button under the clothes row clear of every plaque, the temperature level on its own plaque under the button, the villager in a framed black box right of the slots, slots do not overlap
 
 @@section 3
 @@title r1221a client looks: Vibrant Vaults
