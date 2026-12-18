@@ -10,6 +10,7 @@
 @@jars creativecommon
 @@sources feature_writeup/loading_tips_audit.md
 @@code config/quark-common.toml
+@@prep copy tools/scratch_query/zqn_probe.js kubejs/server_scripts/zz_zqn_probe.js
 @@text
 @@text Config only: `config/quark-common.toml` `[experimental.game_nerfs]` "Nerf Mending" and "Enable Dimension Locked Elytra"
 @@text set to false (copy in `configs_edited/root_config/`). Copy the instance's `config/quark-common.toml` into the scratch
@@ -46,19 +47,22 @@ look Mending repairs 2 durability per point (50 points = 100 durability): the se
 @pass you glide
 @fails the dimension lock still applies
 @from batches/r1115/p8_a0.qb
-@reviewed 2026-11-16
-> item replace entity qn armor.chest with minecraft:elytra
-> item replace entity qn weapon.mainhand with minecraft:air
-> tp qn 105 240 105
+@reviewed 2026-12-18
+# r1219 prescreen (2026-12-18): the row leaned on SQ-QN-01's bot; it spawns its own (qn2) so it stands alone
+> pbot spawn qn2 105 -60 105 minecraft:overworld survival
+sleep 2
+> item replace entity qn2 armor.chest with minecraft:elytra
+> item replace entity qn2 weapon.mainhand with minecraft:air
+> tp qn2 105 240 105
 sleep 1
-> zqn fly qn
+> zqn fly qn2
 waitlog \[zqn\] done 20
-expect \[zqn\] fly qn quarkCanUse true onGround false started true fallFlying true chest minecraft:elytra
-> cdevtest player qn
+expect \[zqn\] fly qn2 quarkCanUse true onGround false started true fallFlying true chest minecraft:elytra
+> cdevtest player qn2
 > cdevtest tickwarp 40
 waitlog \[cdevtest\] verb=tickwarp end=done ticks=40 30
-> cdevtest player qn
-expect \[cdevtest\] verb=player name=qn dim=minecraft:overworld .*fall_flying=true
+> cdevtest player qn2
+expect \[cdevtest\] verb=player name=qn2 dim=minecraft:overworld .*fall_flying=true
 reject \[cdevtest\] .*(done=0|error=)
-> pbot remove qn
+> pbot remove qn2
 look gliding (fall_flying=true in both `verb=player` lines, the second 40 ticks after the start, y lower); the client-side hand check (jump in air) is CQ-style and not run here

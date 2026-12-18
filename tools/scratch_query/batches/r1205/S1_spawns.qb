@@ -18,7 +18,8 @@
 @commands `/dumpall`
 @pass MS-02: the dumpall log names `/dumpspawns`, a `[dumpspawns] N biomes, M mobs -> kubejs/exported/spawns.json` line follows and dumpall ends `all N dumps done`
 @fails dump_spawns.js missing from the dumpall list (DumpAll in Creative Devtools)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): mob_spawns.md since 2026-12-04: disable_modifiers written as creativeworldgen:off; /dumpspawns unchanged
 @from MS-02
 > dumpall
 waitlog \[dumpall\] all \d+ dumps done 300
@@ -32,7 +33,8 @@ reject \[dumpall\] .*\bfail
 @commands add rule `test_cow_plains` (cow x2 in plains) to the scratch mob_spawns.json, restart, `/dumpspawns`, read spawns.json; rule removed and restart
 @pass MS-09: `tuning.biomes["minecraft:plains"].changes` holds `test_cow_plains: scaled x2.0: 8 -> 16` and `before` lists cow 8 (MS-08's log line `1 biomes changed` style is read too)
 @fails mob_spawns.js change record or SpawnDump's tuning block
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): mob_spawns.md since 2026-12-04: disable_modifiers written as creativeworldgen:off; the row checks the change record, not the off modifier
 @from MS-09
 edit cp kubejs/generation_scripts/worldgen/mob_spawns.json s1_mob_spawns.bak && python3 -I -c "import json; p='kubejs/generation_scripts/worldgen/mob_spawns.json'; d=json.load(open(p)); d['rules'].append({'id':'test_cow_plains','mob':'minecraft:cow','action':'scale','factor':2,'add':['minecraft:plains']}); json.dump(d,open(p,'w'),indent=2)"
 restart 900

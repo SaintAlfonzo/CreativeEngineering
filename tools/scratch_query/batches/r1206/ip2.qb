@@ -850,7 +850,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect arg
 @commands summoned items into fire or lava, `cdevtest items` reads
 @pass fire-resistance lava speed under 0.6 x water; Lava Swimmer lava speed over 0.7 x water (shell); both bots at full health
 @fails LavaMovement lavaSpeed (0.25) and the water branch for Lava Swimmer (LivingEntityLavaTravelMixin)
-@reviewed 2026-12-06
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): item_physics.md since 2026-12-06: Atmosphere paths, families, lava walkers widened (P21); lava swim speed unchanged
 @from IP-48 IP-49
 pace 0.3
 > forceload add 13678 12998 13714 13014

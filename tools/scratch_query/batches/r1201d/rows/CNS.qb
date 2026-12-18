@@ -19,7 +19,8 @@
 @@table
 ## SQ-CSN-01 | Creative Common damage tags load from creativecommon (no #creativeengineering: reference)
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_split.md since 2026-11-26: process and generated edits only
 @commands Boot 2: `grep -iE "damage tag\|damage_tags\|creativeengineering:(fire\|magic\|burn_tick)" logs/latest.log`; with `[damage_tags]` logging on, set the bot on fire and hit it with an Instant Damage potion, read the `DamageTagLogger` lines
 @pass Damage tags load from `creativecommon` (32 plus CD's `creativedelight:stoves`), no unknown `#creativeengineering:` reference; the fire hit is tagged `fire`/`burn_tick`, the magic hit `magic`
 @fails A file still naming `#creativeengineering:`: grep `development/*/src/main/resources/data/*/damage_tags`
@@ -34,7 +35,8 @@ look the boot log names no unknown damage tag and no `#creativeengineering:` ref
 ## SQ-CSN-02 | WTHIT and JEI order tag scripts load; glass pane matches wthit/needs_silk_touch
 @family server/blocks/food
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_split.md since 2026-11-26: process and generated edits only
 @commands Same boot: `/execute if block <glass pane> #creativecommon:wthit/needs_silk_touch` on a placed glass pane (plain glass is in `silk_touch_differs`); `grep -iE "jei_order_tags\|wthittags" logs/kubejs/server.log`
 @pass Glass pane matches; both scripts load with no error
 @fails `wthittags.js` TAG strings, `jei_order.js` TAG_ROOT

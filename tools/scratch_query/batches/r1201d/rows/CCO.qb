@@ -321,6 +321,8 @@ look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip 
 @modset cco_sets without_iw
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwServerLevelTickMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwBlockGrowthHandlerMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwBlockGrowthHolderMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IwGrowthFast.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IwGrowthHolder.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#Iw,immersive_weathering development/creativeCommon/src/main/resources/META-INF/mods.toml#immersive_weathering
 @owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_engineering.md since 2026-11-07: Create: Gravity off in the pack (CA-35, Atmosphere), process edits; Common-only sets unchanged
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)
@@ -350,6 +352,8 @@ look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip 
 @modset cco_sets without_quark_gravity_nea
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/QuarkSpiralSpiresTeleportMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NeaWhistleGoalSkipMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/WhistleArrowTracker.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#Quark,quark,CreateGravity,create_gravity,NeaWhistle,nock_enough_arrows development/creativeCommon/src/main/resources/META-INF/mods.toml#quark,create_gravity,nock_enough_arrows
 @owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_engineering.md since 2026-11-07: Create: Gravity off in the pack (CA-35, Atmosphere), process edits; Common-only sets unchanged
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)
@@ -379,6 +383,8 @@ look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip 
 @modset cco_sets without_beacons
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CommonPotions.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/PhantomBaneRules.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CompoundEffects.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/HeldEffectParts.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PhantomSpawnerBaneSkipMixin.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#PhantomSpawnerBaneSkipMixin,better_beacons development/creativeCommon/src/main/resources/META-INF/mods.toml#better_beacons
 @owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_engineering.md since 2026-11-07: Create: Gravity off in the pack (CA-35, Atmosphere), process edits; Common-only sets unchanged
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)
@@ -408,6 +414,8 @@ look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip 
 @modset cco_sets without_portals_heartstone_seasons
 @code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#immersive_portals,heartstone,Heartstone,HEARTSTONE,Portals development/creativeCommon/src/main/resources/META-INF/mods.toml#immersive_portals,heartstone
 @owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_engineering.md since 2026-11-07: Create: Gravity off in the pack (CA-35, Atmosphere), process edits; Common-only sets unchanged
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)
@@ -437,6 +445,8 @@ look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip 
 @modset cco_sets without_trims
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ArmorTrimsLargeItemListsMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/ArmorTrimsItemCache.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java#ArmorTrims development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#ArmorTrims,armor_trims development/creativeCommon/src/main/resources/META-INF/mods.toml#armor_trims
 @owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_engineering.md since 2026-11-07: Create: Gravity off in the pack (CA-35, Atmosphere), process edits; Common-only sets unchanged
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)

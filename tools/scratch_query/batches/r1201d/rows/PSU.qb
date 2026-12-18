@@ -429,12 +429,12 @@ look boards: cdevtest items drops plus s5cb Inventory = 2; the zq uses lines sho
 @group A
 @commands Boot; `grep -E "GrassSpreadSeasonMixin\|IWGrowthSeasonMixin" logs/debug.log`; `grep -iE "mixin.*(GrassSpread\|IWGrowthSeason).*(error\|fail)" logs/latest.log`; `grep "crop-seasons" logs/kubejs/server.log`
 @pass both mixins applied (into `SpreadingSnowyDirtBlock` and IW `ConfigurableBlockGrowth`), no mixin errors; no `[crop-seasons] ... unknown type grass`
-@fails gate in CalendarMixinPlugin, SRG name m_56823_ / m_213898_, or TYPES in cropseasontags.js
+@fails gate in AtmosphereMixinPlugin, SRG name m_56823_ / m_213898_, or TYPES in cropseasontags.js
 @jars creativecommon
 @from batches/r1102b/s5_A.qb passed
 @reviewed 2026-12-10
-@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/GrassSpreadSeasonMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IWGrowthSeasonMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/CalendarMixinPlugin.java#GrassSpreadSeasonMixin,IWGrowthSeasonMixin,SERENE kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
-@owns development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/CalendarMixinPlugin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/GrassSpreadSeasonMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IWGrowthSeasonMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/AtmosphereMixinPlugin.java#GrassSpreadSeasonMixin,IWGrowthSeasonMixin,SERENE kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
+@owns development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/AtmosphereMixinPlugin.java
 shell grep -E 'GrassSpreadSeasonMixin|IWGrowthSeasonMixin' logs/debug.log | head -4
 shell grep -qE 'GrassSpreadSeasonMixin' logs/debug.log && grep -qE 'IWGrowthSeasonMixin' logs/debug.log
 bootreject (?i)mixin.*(GrassSpread|IWGrowthSeason).*(error|fail)
@@ -450,6 +450,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @from batches/r1102b/s5_A.qb passed
 @reviewed 2026-11-20
 @code kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
+@absent creativeatmosphere:crop_seasons/grass
+# r1219 prescreen (2026-12-18): tag renamed from creativecalendar: on 2026-12-16 (Creative Atmosphere); the tag dump of 2026-12-10 predates it
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -480,7 +482,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @fails GrassSpreadSeasonMixin not applied, still the old winter rule (Creative Atmosphere jar older than 2026-11-03), or fertility not off (biome typed cold/frozen or tropical: pick a temperate one)
 @jars creativecommon
 @from batches/r1102b/s5_R_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): plan_food_cooking_batch.md since 2026-11-20: archived and merged, no ruling changed
 @code development/creativeBrewing/src/main/resources/kubejs_startup/vinery development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/resources/kubejs_startup/botania development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/vinery development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen kubejs/assets/creativebrewing/kubejs/vinery kubejs/data/creativebrewing/kubejs/vinery kubejs/data/creativeatmosphere/kubejs/sereneseasons kubejs/data/creativedelight/kubejs/botania kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen/crop_seasons.json kubejs/server_scripts/tags/cropseasontags.js
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
@@ -533,7 +536,7 @@ reject Enum constant must be one of
 @group A
 @commands Boot; `grep "ModdedGrassSpreadSeasonMixin" logs/debug.log`; `grep -iE "mixin.*ModdedGrassSpread.*(error\|fail)" logs/latest.log`
 @pass applied into IW `ModGrassBlock`, Botania `BotaniaGrassBlock`, Vinery `SpreadableGrassSlabBlock`, Vintage `LushGrassBlock`; no mixin errors
-@fails gate in CalendarMixinPlugin, target class names, or injection point `ServerLevel.m_46803_` ordinal 0
+@fails gate in AtmosphereMixinPlugin, target class names, or injection point `ServerLevel.m_46803_` ordinal 0
 @jars creativecommon
 @from batches/r1102b/s5_A.qb
 @superseded ModdedGrassSpreadSeasonMixin was replaced by per-target hooks (crops.md Grasses: Botania and IW mixins, Vinery and Vintage call GrassSeasonHook since 2026-11-17); hooks covered by SQ-PST-08, -09c, -10c, -11, -11b (owner request, 2026-11-20)
@@ -553,6 +556,8 @@ look the debug lines name IW ModGrassBlock, Botania BotaniaGrassBlock, Vinery Sp
 @from batches/r1102b/s5_A.qb passed
 @reviewed 2026-11-20
 @code kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
+@absent creativeatmosphere:crop_seasons/grass
+# r1219 prescreen (2026-12-18): tag renamed from creativecalendar: on 2026-12-16 (Creative Atmosphere); the tag dump of 2026-12-10 predates it
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -588,8 +593,9 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @fails `BotaniaGrassSeasonMixin` (HEAD of `m_213897_`) missing: boot fails with an injection error since require = 1; or the block is untyped
 @jars creativecommon
 @from batches/r1102b/s5_R_A.qb
-@reviewed 2026-12-10
-@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BotaniaGrassSeasonMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/GrassSeasonHook.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/CropSeasons.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java#grassOffPenalty development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/CalendarMixinPlugin.java#BotaniaGrassSeasonMixin kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): @code repointed from the removed CalendarMixinPlugin to AtmosphereMixinPlugin (renamed 2026-12-16)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BotaniaGrassSeasonMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/GrassSeasonHook.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/CropSeasons.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java#grassOffPenalty development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/AtmosphereMixinPlugin.java#BotaniaGrassSeasonMixin kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
 @owns development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
@@ -692,7 +698,8 @@ reject Enum constant must be one of
 @pass winter mean about 50 % of spring (35 to 85 %: pad saturation pulls it up; the shell line's range); the hook-live line present
 @fails no hook-live line: the Vinery port's `SpreadableGrassSlabBlock.randomTick` does not call `GrassSeasonHook.refuse` (Calendar's `VineryGrassSlabSeasonMixin` was deleted 2026-11-17, plan_rules_fixes.md 12f step 1; Creative Brewing and Calendar jars of 2026-11-17 both needed); the covered slab not dying: the hook placed before the survive check
 @jars creativeatmosphere creativebrewing
-@reviewed 2026-11-20
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): plan_food_cooking_batch.md since 2026-11-20: archived and merged, no ruling changed
 @code development/creativeBrewing/src/main/resources/kubejs_startup/vinery development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/resources/kubejs_startup/botania development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/vinery development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen kubejs/assets/creativebrewing/kubejs/vinery kubejs/data/creativebrewing/kubejs/vinery kubejs/data/creativeatmosphere/kubejs/sereneseasons kubejs/data/creativedelight/kubejs/botania kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen/crop_seasons.json kubejs/server_scripts/tags/cropseasontags.js
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
@@ -795,7 +802,8 @@ reject Enum constant must be one of
 @fails no hook-live line: Vintage's `LushGrassBlock.randomTick` does not call `GrassSeasonHook.refuse` (the Calendar mixin was deleted 2026-11-17, plan_rules_fixes.md 12f step 2; Creative Delight and Calendar jars of 2026-11-17 both needed)
 @jars creativeatmosphere creativedelight
 @from batches/r1102b/s5_R_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): plan_food_cooking_batch.md since 2026-11-20: archived and merged, no ruling changed
 @code development/creativeBrewing/src/main/resources/kubejs_startup/vinery development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/resources/kubejs_startup/botania development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/vinery development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen kubejs/assets/creativebrewing/kubejs/vinery kubejs/data/creativebrewing/kubejs/vinery kubejs/data/creativeatmosphere/kubejs/sereneseasons kubejs/data/creativedelight/kubejs/botania kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen/crop_seasons.json kubejs/server_scripts/tags/cropseasontags.js
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
@@ -846,8 +854,9 @@ reject Enum constant must be one of
 @fails `IWGrassSpreadSeasonMixin` (light check in `ModGrassBlock.m_213898_`) missing; vanilla dirt spread is SQ-PST-03
 @jars creativecommon
 @from batches/r1102b/s5_R_A.qb
-@reviewed 2026-11-25
-@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IWGrassSpreadSeasonMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/GrassSeasonHook.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/CropSeasons.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java#grassOffPenalty development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/CalendarMixinPlugin.java#IWGrassSpreadSeasonMixin kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): plan_food_cooking_batch.md since 2026-11-25: archived and merged; @code repointed to AtmosphereMixinPlugin
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IWGrassSpreadSeasonMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/GrassSeasonHook.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/CropSeasons.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java#grassOffPenalty development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/AtmosphereMixinPlugin.java#IWGrassSpreadSeasonMixin kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
 @owns development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
@@ -897,7 +906,8 @@ reject Enum constant must be one of
 @fails `IWGrassSpreadSeasonMixin` missing; a depleted pad (rebuild it)
 @jars creativecommon
 @from batches/r1102b/s5_R_A.qb
-@reviewed 2026-11-28
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): plan_food_cooking_batch.md since 2026-11-28: archived and merged, no ruling changed
 @code development/creativeBrewing/src/main/resources/kubejs_startup/vinery development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CalendarConfig.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/resources/kubejs_startup/botania development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/immersive_weathering development/creativeDelight/src/main/resources/kubejs_startup/vinery development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen kubejs/assets/creativebrewing/kubejs/vinery kubejs/data/creativebrewing/kubejs/vinery kubejs/data/creativeatmosphere/kubejs/sereneseasons kubejs/data/creativedelight/kubejs/botania kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/immersive_weathering kubejs/data/creativedelight/kubejs/vinery kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen/crop_seasons.json kubejs/server_scripts/tags/cropseasontags.js
 # ring and pad rebuilt before each counted run (first run: the pad depleted, 43 to 0)
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
@@ -2632,7 +2642,7 @@ bootreject (?i)(unknown|missing).*(nether/(soul|forest|wastes))
 bootreject standalone.*still lists.*lost_soul
 shell grep -aiE 'biome fit|nether/(soul|forest|wastes)|philipsruins' logs/latest.log | cut -c1-300 | head -20
 
-## SQ-PSW-02 (ST-294)
+## SQ-PSW-02 | (ST-294)
 @family server/worldgen/features
 @feature creative_worldgen
 @phase long
@@ -2688,7 +2698,7 @@ count Could not find a structure of type "?philipsruins:(lost_soul_city|lost_sou
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[cdevtest\] .*(done=0|error=))
 look spectator at each captured Nether position ({PWC1} {PWC3}, {PWD1} {PWD3}, {PWR1} {PWR3}, {PWN1} {PWN3}): city y 5, dungeon y 12, rare ruin and blackstone ruin y 33 (F3); none flooded by lava. The four counts above: the Nether found all four (captures), the Overworld none
 
-## SQ-PSW-03 (ST-295)
+## SQ-PSW-03 | (ST-295)
 @family server/worldgen/features
 @feature creative_worldgen
 @phase worldgen
@@ -2707,7 +2717,7 @@ capture PPC The nearest creativeworldgen:meta/pillager_camp_ruin is at \[(-?\d+)
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[cdevtest\] .*(done=0|error=))
 look tp a spectator to {PRC1} {PRC3} and {PPC1} {PPC3}: the anchor is a level-three ruin, ancient towers or the forgotten church, never a rare ruin
 
-## SQ-PSW-04 (NW-21)
+## SQ-PSW-04 | (NW-21)
 @family server/worldgen/features
 @feature creative_worldgen
 @phase long
@@ -2729,7 +2739,7 @@ shell python3 $INST/tools/block_census.py "$(grep -m1 '^level-name=' server.prop
 waitlog (The nearest gothic_church:church is at|Could not find a structure of type "?gothic_church:church|Unknown|Invalid) 600
 look rows/SQ-PSW-04.shell.txt: glowstone 0 (a hit line gives chunk and y: y 0 and below = D&D layer override missing, inside a structure = a swap or processor); soul fire and soul lantern hits are for the record. Deep cave region: the radius 1000 square covers y -64 up; a gothic church in the area shows yellow corundum (NW-11; the locate above)
 
-## SQ-PSW-05 (ST-335)
+## SQ-PSW-05 | (ST-335)
 @family server/worldgen/features
 @feature creative_worldgen
 @phase long

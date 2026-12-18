@@ -14,7 +14,7 @@
 @@reviewed 2026-12-04
 @@jars creativecompat creativecommon creativedevtools
 @@sources feature_writeup/blockrunner.md
-@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin kubejs/data/creativecompat/kubejs/tags/blocktags.js config/creativeatmosphere-common.toml
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java
 
 ## CQ-BR-01 | Framed double slab keeps the newest camo's speed after the chunk reloads
 @group client
@@ -126,7 +126,7 @@ do {"macro": "clean_shot_end"}
 @pass BR-30: the pig on the wool frame sits as deep as the pig on plain wool; the stone-frame and empty-frame pigs sit on top; the first-person view on the wool frame is lower than on the stone frame; BR-25: the carpet-on-wool and thatch-slab pigs sit on top (no extra sink)
 @fails frame never sinks: `SinkingRender` camo branch (`[surface.sinking] copyCamo`, `FramedCamo`); carpet sinks: the thin-block support check in `SinkingRender.support`
 @from BR-25 BR-30
-@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SinkingRender.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CameraSinkMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EntitySinkRenderMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SinkingRender.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CameraSinkMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/EntitySinkRenderMixin.java
 do {"macro": "clean_shot"}
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml surface.sinking depthPixels 8
 sleep 3
@@ -176,7 +176,7 @@ do {"macro": "clean_shot_end"}
 @pass BR-53: the horizon line is at the same height on slime, at the slime/honey seam and on honey, and the same for wool/mud; on the dirt path it is 1 px lower than on wool, and the seam shot matches the wool one (no pop up); BR-55: the edge shot matches the wool-center shot (still sunk)
 @fails pop at a seam: `SinkingRender.depthAt` corner fallback; edge rises: the `support` top check
 @from BR-53 BR-55
-@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SinkingRender.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CameraSinkMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SinkingRender.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CameraSinkMixin.java
 do {"macro": "clean_shot"}
 > forceload add 22096 22000 22111 22015
 > fill 22096 100 22000 22111 100 22015 minecraft:stone
@@ -310,7 +310,7 @@ do {"macro": "clean_shot_end"}
 @pass BR-58: porous flesh and honey: the READ move lines show the same slow fall (dy about -0.13 per tick once sliding) and Health 20 after; banana slug block the same; plain flesh: free fall (dy grows past -1) and fall damage; standing on top: no slide
 @fails no slide on flesh: `#creativeatmosphere:wall_slide` lacks porous flesh or `InsideBlocksMixin` not applied (latest.log `Mixing InsideBlocksMixin`); slide particles and sound are by hand
 @from BR-58
-@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/WallSlide.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/WallSlide.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/InsideBlocksMixin.java
 do {"macro": "clean_shot"}
 > forceload add 22160 22000 22175 22015
 > fill 22160 100 22000 22175 100 22015 minecraft:stone

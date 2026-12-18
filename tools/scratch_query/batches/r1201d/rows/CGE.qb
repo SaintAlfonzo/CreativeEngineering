@@ -583,7 +583,8 @@ look with the backtank Health stays 20 past the 290 s no-tank run-out, and the b
 @commands boot; dropall End (y 140) and overworld (y 200); judge `same`; the End living-entity check of SQ-CGE-06
 @pass the set has Common and Create Gravity, no Compat; boots with no `LowGravity` or NoClassDefFoundError line; low gravity is absent: all 9 types at vanilla speed in both dimensions; zombie in the End still carries the Low Gravity Biome modifier only inside `gravityDimensions` (Common's dimension limit, W2-4)
 @fails Common must not reference `creativecompat.gravity.LowGravity`; `GravityDimensions` in `perf/`; "No entity was found" for the zombie after the restart: the difficulty went back to peaceful (set it again after each restart)
-@reviewed 2026-11-25
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_engineering.md 7.4 (2026-12-18, CA-35) makes the dimension limit history in the pack, where Atmosphere stops Create: Gravity; this set has no Atmosphere and Common CreateGravityDimensionMixin and GravityDimensions are unchanged since 2026-11-24, so the checks hold
 @absent forge:entity_gravity (Forge attribute; the registry dump lists no attributes of Forge)
 @modset cc_only full
 # r1124gate (2026-11-24, runner-4): cc_only full = Common + Create Gravity and the other tweaked mods, no Compat (the

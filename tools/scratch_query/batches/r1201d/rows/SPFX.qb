@@ -140,6 +140,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass no `Missing/invalid` list from any of the three dicts (or only ids whose mod is loaded and that a writeup expects); 0 `is not validated` lines; one `[block_dict] N tag entries checked after server start` and one `[fluid_dict] ...` info line
 @fails a dict id whose item is gone (remove it, and its uses); the validators' `global.has` / glob skip
 @from batches/r1106spfx/a1.qb
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): scratch_run_2026-11-06.md since 2026-11-06: verdict notes only
 bootreject \[(item|block|fluid)_dict\] Missing
 # judge-12, 2026-11-18: the NCH fluid-tag 'is not validated' warnings are not dict lines (r1106spfx: row text too wide)
 bootreject \[(item|block|fluid)_dict\].*is not validated
@@ -153,7 +155,8 @@ look one [block_dict] and one [fluid_dict] 'tag entries checked' info line, noth
 @commands `> locate structure creativeworldgen:sky_island` (Async Locator: waitlog); tp a creative bot there; `/zq under` is not meaningful (floating): `> execute at qa run zq count ~-40 100 ~-40 ~40 250 ~40 minecraft:grass_block` with literal coordinates from the locate; `shell grep -n "sky_island" kubejs/generation_scripts/worldgen/structure_tag_report.md` after the world load writes it
 @pass locate finds one within about 2000 blocks (group `sky`, 0.22 of its slots); grass blocks at 135-165 above the ground at that spot; the report lists the island in `group/sky`
 @fails `structure_set/sky_island.json` missing from the jar, or `type/sky` tag / `structure_groups.json` member not read (structure_overrides.js log)
-@reviewed 2026-11-16
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): scratch_run_2026-11-06.md since 2026-11-16: verdict notes only
 @absent creativeworldgen:sky_island (a structure id in the jar's worldgen data, not in the registry dump)
 @from batches/r1106spfx/b1.qb
 bootexpect Done \(

@@ -12,14 +12,16 @@
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven
 @@table
 ## CQ-OV-03 | oven on a dedicated server: menu opens, slots sync, a bake shows on the client, JEI Baking page present (OV-14)
-@group client
+@group client + server (pair)
 @commands pair run: the server places an oven over a lit campfire with a cookie bake; the client player opens it, reads the slots, waits for the bake, reads the output; JEI Baking category
 @pass OV-14: `assert_screen OvenScreen`; client slot 0 reads `creativedelight:cookie_dough`, slot 6 `creativedelight:baking_sheet`; after the bake slot 9 reads `minecraft:cookie x12` on the client; the JEI Baking category opens
 @fails no menu on the client: `OvenMenu` client constructor (IForgeMenuType extra data: the position); slots empty on the client: the menu's slot sync; no JEI page: recipes not sent to the client (`creativedelight:baking` serializer missing on the client side)
 @jars creativedelight
 @sources feature_writeup/oven.md
 @from feature_writeup/oven.md OV-14
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219ff prep (2026-12-18): the 2026-12-10 oven.md change (5b9423b14) is pie and apple counts (OV-11, -16, -18, -28); cookies
+# (OV-30: dough + 2 cocoa -> 12 on the baking sheet) and the slot layout (oven.md 2.3: 0-5 in, 6 tool, 9 out) unchanged
 srv> op @a
 srv> gamemode creative @a
 srv> forceload add 7040 6400 7071 6431

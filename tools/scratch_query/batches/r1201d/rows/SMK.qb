@@ -20,6 +20,8 @@
 @commands Boot; grep `logs/latest.log` for the Common setup and `[swaps]` lines; count `from creativecommon.mixins.json` in `logs/debug.log`
 @pass `CreativeCommon setup complete`; `[swaps] load report: every listed id resolved`; `[melting] tags:` and `[damage-tags] loaded` lines; jar found with `{creativecommon}`; at least one mixin applied; no ERROR line or mixin failure naming `creativecommon`
 @fails Jar missing or broken mods.toml, a mixin target renamed, a swap list id that no longer resolves
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): Common changes since 2026-11-20 (item_dict and others); the [melting] line comes from Creative Atmosphere since the carve (full pack still prints it); checks unchanged
 bootexpect Done \(
 bootexpect CreativeCommon setup complete
 bootexpect \[melting\] tags: \d+ meltable
@@ -384,7 +386,7 @@ expect verb=state pos=9030,-60,9010 state="?creativeengineering:weathered_cardbo
 @@reviewed 2026-11-20
 @@sources development/creativeAtmosphere
 @@code development/creativeAtmosphere kubejs/data/creativeatmosphere
-@@owns development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/CalendarMixinPlugin.java development/creativeAtmosphere/src/main/resources/META-INF/mods.toml development/creativeAtmosphere/src/main/resources/creativeatmosphere.mixins.json development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CreativeAtmosphere.java
+@@owns development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/AtmosphereMixinPlugin.java development/creativeAtmosphere/src/main/resources/META-INF/mods.toml development/creativeAtmosphere/src/main/resources/creativeatmosphere.mixins.json development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/CreativeAtmosphere.java
 @@tier T1
 @@archived 2026-12-01
 @@text Creative Atmosphere boots with time, seasons and crop seasons, `/ccaltime` answers, and the season biome tags are filled.

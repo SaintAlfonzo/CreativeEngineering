@@ -22,6 +22,8 @@
 @pass 1 match, ids about 13800; finished within a few seconds of starting (BR-64)
 @fails overlaps: sim (`node tools/blockrunner_tag_sim.js`) shows which; slow: the `auditLeft` except lists in `blocktags.js`
 @from batches/r1111/a1.qb passed
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): blockrunner.md since 2026-11-10: pylon tiers, snow stand, Atmosphere paths; the overlap and timing check is unchanged
 bootexpect BlockRunner tier overlaps checked: \d+ ids, 0 overlap
 shell grep -n "BlockRunner tier overlaps checked\|block tags starting\|block tags finished" logs/latest.log | cut -c1-220
 
@@ -43,7 +45,8 @@ look surface_audit.json: asphalt tier asphalt, soul_sand no tier speedFactor 0.4
 @pass untiered list empty, exit 0 (magma and soul soil tiered natural_rough, every door, small block and Create: Framed glass tiered since TODO blockrunner #20, owner, 2026-11-29); the outlier count line printed (the row prints the list head through it)
 @fails listed blocks: tier them in the `blocktags.js` audit block
 @from batches/r1111/a1.qb
-@reviewed 2026-12-14
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): blockrunner.md since 2026-12-14: pylon tiers and a PASS note; the untiered list must still be empty
 shell python3 $INST/tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json 2>&1 | sed -n '1,/^# outliers/p'; echo "exit=${PIPESTATUS[0]}"
 look untiered list empty (exit=0)
 
@@ -91,7 +94,8 @@ reject \[cdevtest\] .*(done=0|error=)
 @pass -0.015, +0.025, -0.055, no modifier
 @fails wrong tier: `blocktags.js` audit block; crafting table with a modifier: a 1.00 tier with another speed in `[surface.speed]`
 @from batches/r1111/a1.qb passed
-@reviewed 2026-11-30
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): blockrunner.md since 2026-11-30: pylon tiers, snow stand; the four blocks of this set keep their tiers
 # Full blocks (setblock at y -61, flush with the floor): the bot spawns on the surface (y -60), not at -57. A bot has no client, so it never sends the move packet whose doCheckFallDamage re-reads the block on landing; falling onto a full block it enters its last cell while still above the surface, BlockRunner reads air there and the bot read "has no modifier" (r1130pub, TODO blockrunner #19). A real player gets the landing re-read.
 # forceload widened to x 880 (r1124fx runner-1, 2026-11-24): the fill starts at x 890, outside the old box
 > forceload add 880 -40 1100 40
@@ -148,7 +152,7 @@ expect Attribute Speed for entity br918 has no modifier
 @@date 2026-11-11
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/blockrunner.md
-@@code kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#surface config/blockrunner.json config/creativeatmosphere-common.toml#surface development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js
+@@code kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#surface config/blockrunner.json development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java#surface development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
 @@text Gap sweep of `unreleased.md` against the queue: every bullet already had a row except the Walk Speed values below and

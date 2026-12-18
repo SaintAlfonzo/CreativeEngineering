@@ -1,0 +1,5 @@
+# r1219ff client ids (never-run food/farming, newest copy); file after the id
+CQ-MG-20  # tools/scratch_query/batches/r1219ff/client.qb
+CQ-CM-33  # tools/scratch_query/batches/r1219ff/client.qb
+CQ-POT-02  # tools/scratch_query/batches/r1219ff/client.qb
+CQ-OV-03  # tools/scratch_query/batches/r1205/C2_oven_pair.qb

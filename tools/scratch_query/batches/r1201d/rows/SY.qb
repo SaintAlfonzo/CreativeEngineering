@@ -314,7 +314,8 @@ look pearls 1.50 / 2.00
 @fails `setRecipeNumber missing`: old Creative Common jar; Fertile Soil not accepted: recipe `creativecompat:botany_soil/fertile_soil` not loaded; every time at the mod's 1200 / 999 / 960: the recipe scaling reached no loaded recipe (r1118 F12)
 @sources feature_writeup/crop_yields.md feature_writeup/botany_pots.md
 @from batches/r1115/p6_a3.qb
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): crop_yields.md since 2026-12-04: cranberries under water and the fiber rename; pot fill counts unchanged
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1115 p6_a3 P6-reload
 > forceload add 990 990 1070 1060
 > execute unless entity c6t run pbot spawn c6t 1000.5 -60 1050.5 minecraft:overworld survival

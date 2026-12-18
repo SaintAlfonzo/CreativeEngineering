@@ -22,7 +22,8 @@
 @pass `falseNegatives` 0 in total, and 0 for `terralith:underground/old_refinery` and `mining_outpost` (were 4 and 6 at 162,270 / 157,199 / 240,325 and others); their `no.biome` drops by about that many; `built` per structure equal to the baseline (generation unchanged); census time within noise of 424 s; no reflection error
 @fails A false negative still at `biome`: the tie set misses the generated biome (another biome source wraps the multi-noise one, or a mod changes `getNoiseBiome`); at another stage: a new bug, read its row; reflection error: the SRG name of `MultiNoiseBiomeSource.parameters`
 @from batches/r1103w/w_9_B.qb
-@reviewed 2026-11-20
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): locate.md since 2026-11-20: empty distant oceans fix (locate #8); the census is unchanged
 > cwglocate census 96 4000 4000
 waitlog \[(celocate|cwglocate)\] census done 2400
 # 2026-12-02: perf/wgp/wgp_new is another seed (-8188900049893920259) and older worldgen, so its built counts never match; the first run records its own baseline for this seed

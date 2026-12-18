@@ -1,0 +1,747 @@
+id,list,why,todo_rows,file,last_verdict,last_pass,change_day
+AE-24,owner,no batch row; writeup test reads as a look (feature_writeup/armor_effects.md:310),ports/fungiport #1,,,,
+AFK-06,owner,no batch row; writeup test reads as a look (feature_writeup/creative_compat.md:349),misc-gameplay #11,,,,
+AL-41,deferred,no batch row; open writeup test (feature_writeup/alcohol.md:714) needs a server row written,alcohol/brewinport #2,,,,
+AL-77,deferred,no batch row; open writeup test (feature_writeup/alcohol.md:670) needs a server row written,alcohol/brewinport #2,,,,
+AL-78,owner,no batch row; writeup test reads as a look (feature_writeup/alcohol.md:671),alcohol/brewinport #5,,,,
+AL-80,deferred,no batch row; open writeup test (feature_writeup/alcohol.md:673) needs a server row written,alcohol/brewinport #6,,,,
+AL-81,deferred,no batch row; open writeup test (feature_writeup/alcohol.md:674) needs a server row written,alcohol/brewinport #6,,,,
+AL-82,deferred,no batch row; open writeup test (feature_writeup/alcohol.md:675) needs a server row written,alcohol/brewinport #7,,,,
+AL-83,deferred,no batch row; open writeup test (feature_writeup/alcohol.md:676) needs a server row written,alcohol/brewinport #7,,,,
+AL-84,deferred,no batch row; open writeup test (feature_writeup/alcohol.md:677) needs a server row written,"alcohol/brewinport #1, alcohol/brewinport #6",,,,
+AL-85,owner,no batch row; writeup test reads as a look (feature_writeup/alcohol.md:678),alcohol/pack #1,,,,
+AL-90,deferred,no batch row; open writeup test (feature_writeup/alcohol.md:683) needs a server row written,alcohol/pack #1,,,,
+AL-91,deferred,no batch row; open writeup test (feature_writeup/alcohol.md:684) needs a server row written,alcohol/brewinport #8,,,,
+AL-93,owner,no batch row; writeup test reads as a look (feature_writeup/alcohol.md:686),alcohol/brewinport #8,,,,
+AL-96,owner,no batch row; writeup test reads as a look (feature_writeup/alcohol.md:689),alcohol/brewinport #8,,,,
+AR-18,owner,no batch row; writeup test reads as a look (feature_writeup/archery.md:246),tooling/conventions #7,,,,
+BBQ-20,deferred,no batch row; open writeup test (feature_writeup/barbeques_delight.md:816) needs a server row written,"dishes/meals #46, dishes/meals #50, food/seasoning #13",,,,
+BBQ-21,deferred,no batch row; open writeup test (feature_writeup/barbeques_delight.md:817) needs a server row written,"dishes/meals #46, largecontent/mod-additions #37",,,,
+BBQ-22,owner,no batch row; writeup test reads as a look (feature_writeup/barbeques_delight.md:819),food/seasoning #11,,,,
+BBQ-24,deferred,no batch row; open writeup test (feature_writeup/barbeques_delight.md:821) needs a server row written,"dishes/meals #50, food/seasoning #13",,,,
+BP-05,deferred,no batch row; open writeup test (feature_writeup/backpack_skins.md:106) needs a server row written,items/storage-and-item-loss #4,,,,
+BR-48,deferred,no batch row; open writeup test (feature_writeup/blockrunner.md:919) needs a server row written,ui/wthit #14,,,,
+BR-53,deferred,no batch row; open writeup test (feature_writeup/blockrunner.md:896) needs a server row written,gameplay/blockrunner #7,,,,
+BR-57,deferred,no batch row; open writeup test (feature_writeup/blockrunner.md:937) needs a server row written,gameplay/blockrunner #8,,,,
+BR-58,owner,no batch row; writeup test reads as a look (feature_writeup/blockrunner.md:938),gameplay/blockrunner #8,,,,
+BR-59,deferred,no batch row; open writeup test (feature_writeup/blockrunner.md:939) needs a server row written,gameplay/blockrunner #2,,,,
+BR-67,deferred,no batch row; open writeup test (feature_writeup/blockrunner.md:952) needs a server row written,gameplay/blockrunner #10,,,,
+BR-87,owner,no batch row; writeup test reads as a look (feature_writeup/blockrunner.md:972),ui/wthit #14,,,,
+BR-88,owner,no batch row; writeup test reads as a look (feature_writeup/blockrunner.md:973),gameplay/blockrunner #10,,,,
+BR-89,deferred,no batch row; open writeup test (feature_writeup/blockrunner.md:975) needs a server row written,gameplay/blockrunner #13,,,,
+BR-92,deferred,no batch row; open writeup test (feature_writeup/blockrunner.md:978) needs a server row written,gameplay/blockrunner #13,,,,
+CB-08,deferred,no batch row; open writeup test (feature_writeup/camera_bags.md:131) needs a server row written,gear/camera-bags #1,,,,
+CB-10,deferred,no batch row; open writeup test (feature_writeup/camera_bags.md:136) needs a server row written,gear/camera-bags #1,,,,
+CIC-26,deferred,no batch row; open writeup test (feature_writeup/cozy_cats.md:395) needs a server row written,mod-integration #242,,,,
+CIC-36,deferred,no batch row; open writeup test (feature_writeup/cozy_cats.md:405) needs a server row written,mod-integration #242,,,,
+CL-11,owner,no batch row; writeup test reads as a look (feature_writeup/changelog.md:343),ui/changelog #1,,,,
+CM-10,client,never run,farming/composting #3,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-21
+CM-14,owner,no batch row; writeup test reads as a look (feature_writeup/composting.md:201),publish-readiness #6,,,,
+CMP-74,deferred,no batch row; open writeup test (feature_writeup/creative_compat.md:354) needs a server row written,"mob-and-block-tweaks #11, mob-and-block-tweaks #20",,,,
+CMP-75,deferred,no batch row; open writeup test (feature_writeup/creative_compat.md:355) needs a server row written,mob-and-block-tweaks #20,,,,
+CN-06,deferred,no batch row; open writeup test (feature_writeup/cans.md:169) needs a server row written,cans/canning #11,,,,
+CORN-11,deferred,no batch row; open writeup test (feature_writeup/corn_delight.md:124) needs a server row written,largecontent/mod-additions #24,,,,
+CP-15,owner,no batch row; writeup test reads as a look (feature_writeup/can_parity.md:1852),cans/canning #14,,,,
+CP-17,owner,no batch row; writeup test reads as a look (feature_writeup/can_parity.md:1856),generators-and-tests #40,,,,
+CP-18,owner,no batch row; writeup test reads as a look (feature_writeup/can_parity.md:1857),creative-compat-publish #7,,,,
+CP-19,owner,no batch row; writeup test reads as a look (feature_writeup/can_parity.md:1858),cans/canning #12,,,,
+CP-21,owner,no batch row; writeup test reads as a look (feature_writeup/can_parity.md:1864),"cans/canning #14, food/types-and-tuning #2",,,,
+CP-22,owner,no batch row; writeup test reads as a look (feature_writeup/can_parity.md:1868),"cans/canning #14, food/types-and-tuning #2",,,,
+CP-23,deferred,no batch row; open writeup test (feature_writeup/can_parity.md:1870) needs a server row written,cans/canning #6,,,,
+CP-24,owner,no batch row; writeup test reads as a look (feature_writeup/can_parity.md:1872),publish-readiness #6,,,,
+CP-27,deferred,no batch row; open writeup test (feature_writeup/can_parity.md:1879) needs a server row written,"ports/fungiport #1, ports/veggiesport #1",,,,
+CP-30,owner,no batch row; writeup test reads as a look (feature_writeup/can_parity.md:1888),"dishes/ingredients #6, ports/fungiport #1",,,,
+CP-31,deferred,no batch row; open writeup test (feature_writeup/can_parity.md:1890) needs a server row written,ports/fungiport #1,,,,
+CPT-06,owner,no batch row; writeup test reads as a look (feature_writeup/creative_paths.md:95),mod-integration #212,,,,
+CQ-ABD-01,client,never run,largecontent/mod-additions #26,tools/scratch_query/batches/r1201d/rows/FO.qb,,,2026-11-06
+CQ-AL-01,client,never run,alcohol/brewinport #1,tools/scratch_query/batches/r1205/C2_alcohol_client.qb,,,
+CQ-ATC-01,owner,"client id named by the row, no batch row (look)",pack/server #10,,,,
+CQ-ATC-02,owner,"client id named by the row, no batch row (look)",pack/server #10,,,,
+CQ-BBQF-02,owner,"client id named by the row, no batch row (look)",food/seasoning #21,,,,
+CQ-BM-15,client,never run,ports/babymobport #1,tools/scratch_query/batches/r1205/C2_babymobs_client.qb,,,
+CQ-BP-01,client,never run,items/storage-and-item-loss #4,tools/scratch_query/batches/r1205/C1_gear.qb,,,
+CQ-CB-01,client,never run,gear/camera-bags #1,tools/scratch_query/batches/r1205/S3_a_client.qb,,,2026-12-11
+CQ-CBW-01,owner,"client id named by the row, no batch row (look)",cooking/kitchen #38,,,,
+CQ-CC13-02,client,"open LOOK 2026-11-25 01:49 LOOK r1124w7, code changed 2026-12-01",creative-common-publish #22,tools/scratch_query/batches/r1201d/rows/CC13.qb,2026-11-25 01:49 LOOK r1124w7,,2026-12-01
+CQ-CC13-03,owner,@owner row,effects #24,tools/scratch_query/batches/r1201d/rows/CC13.qb,2026-11-25 01:49 LOOK r1124w7,,2026-12-04
+CQ-CC13-05,client,never run,creative-common-publish #24,tools/scratch_query/batches/r1201d/rows/CC13.qb,,,2026-12-16
+CQ-CCB-03,client,never run,creativecompat/publish #1,tools/scratch_query/batches/r1201d/rows/CCB.qb,,,2026-12-13
+CQ-CDFL-03,client,never run,dishes/ingredients #36,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-29
+CQ-CFS-01,owner,"client id named by the row, no batch row (look)",cooking/kitchen #28,,,,
+CQ-CM-42,client,never run,dishes/ocean #4,tools/scratch_query/batches/r1201d/rows/CM.qb,,,2026-12-17
+CQ-CMP-18,owner,@owner row,corpses #4,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-25 01:51 LOOK r1124w7,,2026-11-22
+CQ-CMP-19,owner,@owner row,corpses #4,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-25 01:51 FAIL r1124w7,,2026-11-22
+CQ-CMP-20,owner,@owner row,corpses #4,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-25 01:52 LOOK r1124w7,,2026-11-22
+CQ-CMP-21,owner,@owner row,corpses #4,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-25 01:52 LOOK r1124w7,,2026-11-22
+CQ-CMP-22,owner,@owner row,corpses #4,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-25 01:53 LOOK r1124w7,,2026-11-22
+CQ-CMP-26,owner,@owner row,corpses #4,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-25 01:54 LOOK r1124w7,,2026-11-22
+CQ-CMP-30,client,"BATCH-FAULT 2026-11-25 01:55 BATCH-FAULT r1124w7, row fixed since (qlatest bf_fixed)",creative-compat-publish #7,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-25 01:55 BATCH-FAULT r1124w7,,2026-12-16
+CQ-CMP-31,client,"open LOOK 2026-11-25 01:55 LOOK r1124w7, code changed 2026-12-16",creative-compat-publish #7,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-25 01:55 LOOK r1124w7,,2026-12-16
+CQ-CMP-32,client,"open LOOK 2026-11-25 01:56 LOOK r1124w7, code changed 2026-12-16",creative-compat-publish #7,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-25 01:56 LOOK r1124w7,,2026-12-16
+CQ-CMP-33,client,"FAIL 2026-11-25 01:56 FAIL r1124w7, code changed 2026-12-06","creative-compat-publish #22, creative-compat-publish #7, dishes/pickles-and-ferments #1",tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-25 01:56 FAIL r1124w7,,2026-12-06
+CQ-CMP-41,owner,@owner row,creative-compat-publish #26,tools/scratch_query/batches/r1201d/rows/CMP.qb,,,2026-11-30
+CQ-CMP-71,owner,"client id named by the row, no batch row (look)",mob-and-block-tweaks #20,,,,
+CQ-CN-01,client,never run,cans/canning #11,tools/scratch_query/batches/r1205/C1_gear.qb,,,
+CQ-CPP-01,client,"FAIL 2026-11-25 01:58 FAIL r1124w7, code changed 2026-11-30",effects #24,tools/scratch_query/batches/r1201d/rows/CPP.qb,2026-11-25 01:58 FAIL r1124w7,,2026-11-30
+CQ-CS-07,client,never run,"farming/crops #5, gameplay/misc #19",tools/scratch_query/batches/r1201d/rows/CS.qb,,,2026-11-10
+CQ-CTM-01,owner,"client id named by the row, no batch row (look)",pack/server #16,,,,
+CQ-CUP-01,owner,"client id named by the row, no batch row (look)","dishes/meals #52, dishes/meals #53",,,,
+CQ-DCM-01,client,never run,generators-and-tests #47,tools/scratch_query/batches/r1201d/rows/DCM.qb,,,2026-12-04
+CQ-DRK-01,client,never run,"food/drinks #15, food/drinks #9",tools/scratch_query/batches/r1201d/rows/DRK.qb,,,2026-12-17
+CQ-DRK-02,client,never run,food/drinks #9,tools/scratch_query/batches/r1201d/rows/FO.qb,,,
+CQ-DRK-03,client,never run,food/drinks #1,tools/scratch_query/batches/r1201d/rows/DRK.qb,,,2026-12-17
+CQ-EF-01,client,never run,ui/effects #8,tools/scratch_query/batches/r1205/C1_world.qb,,,
+CQ-EF-06,client,never run,effects #29,tools/scratch_query/batches/r1205/C3_movement.qb,,,2026-12-10
+CQ-ELB-01,client,never run,effects #29,tools/scratch_query/batches/r1206/client.qb,,,2026-12-10
+CQ-ELB-07,client,never run,electrified-blocks #1,tools/scratch_query/batches/r1210/elb_client.qb,,,2026-12-10
+CQ-ELB-16,client,never run,electrified-blocks #2,tools/scratch_query/batches/r1206/client.qb,,,2026-12-04
+CQ-ELB-24,client,never run,electrified-blocks #4,tools/scratch_query/batches/r1210/elb_client.qb,,,2026-12-10
+CQ-ELB-45,client,never run,electrified-blocks #16,tools/scratch_query/batches/r1211/w2b_rows.qb,,,2026-12-13
+CQ-FCB-01,owner,"client id named by the row, no batch row (look)",food/seasoning #16,,,,
+CQ-FCB-02,owner,"client id named by the row, no batch row (look)","cans/canning #18, cooking/kitchen #25, dishes/jams #7, dishes/ocean #7",,,,
+CQ-FCB-07,client,never run,cooking/kitchen #25,tools/scratch_query/batches/r1201d/rows/PSU.qb,,,2026-11-17
+CQ-FDB-01,client,never run,largecontent/mod-additions #18,tools/scratch_query/batches/r1201d/rows/FO.qb,,,2026-12-02
+CQ-FDI-09,client,never run,food/types-and-tuning #16,tools/scratch_query/batches/r1208/client_tail.qb,,,
+CQ-FDI-10,client,never run,food-tuning #7,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FDI-11,client,never run,food-tuning #13,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FDI-12,client,never run,food-tuning #27,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-20
+CQ-FF-09,client,never run,"baking/baked-goods #21, dishes/ingredients #33",tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FF-10,client,never run,dishes/meals #27,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FF-11,client,never run,baking/baked-goods #18,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-22
+CQ-FF-13,client,never run,baking/baked-goods #19,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FF-14,client,never run,dishes/ingredients #18,tools/scratch_query/batches/r1208/client_tail.qb,,,
+CQ-FF-15,client,never run,dishes/ingredients #28,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-28
+CQ-FF-16,client,never run,dishes/meals #23,tools/scratch_query/batches/r1208/client_tail.qb,,,
+CQ-FF-17,client,never run,dishes/meals #44,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FF-18,client,never run,dishes/meals #45,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-22
+CQ-FF-19,client,never run,fruit #3,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FO-61,client,never run,food/seasoning #14,tools/scratch_query/batches/r1201d/rows/FO.qb,,,
+CQ-FO-72,client,never run,seasoning #28,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FO-73,client,never run,dishes/ingredients #10,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FO-74,client,never run,seasoning #25,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FO-75,client,never run,seasoning #27,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-FTH-32,client,never run,mod-integration #38,tools/scratch_query/batches/r1201d/rows/FTH.qb,,,2026-12-02
+CQ-FTH-35,client,never run,mod-integration #40,tools/scratch_query/batches/r1201d/rows/FTH.qb,,,2026-12-09
+CQ-FTH-46,client,never run,mod-integration #41,tools/scratch_query/batches/r1201d/rows/FTH.qb,,,2026-12-17
+CQ-FTH-50,client,never run,mod-integration #39,tools/scratch_query/batches/r1201d/rows/FTH.qb,,,2026-12-17
+CQ-FTH-54,client,never run,mod-integration #47,tools/scratch_query/batches/r1201d/rows/FTH.qb,,,2026-11-30
+CQ-FTH-55,client,never run,mod-integration #47,tools/scratch_query/batches/r1201d/rows/FTH.qb,,,2026-11-30
+CQ-FTH-56,client,never run,"mod-integration #49, mod-integration #52, mod-integration #53, mod-integration #54, mod-integration #55, mod-integration #56",tools/scratch_query/batches/r1201d/rows/FTH.qb,,,2026-11-29
+CQ-FTH-63,client,never run,mod-integration #51,tools/scratch_query/batches/r1201d/rows/FTH.qb,,,2026-12-05
+CQ-FTW-01,owner,"client id named by the row, no batch row (look)",pack/server #14,,,,
+CQ-GF31-01,client,never run,recipes/progression #3,tools/scratch_query/batches/r1201d/rows/GF31.qb,,,2026-12-13
+CQ-GF31-05,client,never run,recipes/progression #3,tools/scratch_query/batches/r1201d/rows/GF31.qb,,,2026-12-13
+CQ-GF31-06,client,never run,recipes/progression #3,tools/scratch_query/batches/r1201d/rows/GF31.qb,,,2026-12-13
+CQ-GLD2-05,client,never run,food/types-and-tuning #23,tools/scratch_query/batches/r1208/client_tail.qb,,,
+CQ-GLD2-06,client,never run,food/types-and-tuning #22,tools/scratch_query/batches/r1208/client_tail.qb,,,
+CQ-HH-204,client,never run,hearth-and-harvest #19,tools/scratch_query/batches/r1201d/rows/HH.qb,,,2026-12-11
+CQ-HH-401,client,never run,blocks/new #19,tools/scratch_query/batches/r1201d/rows/HH.qb,,,2026-12-05
+CQ-IDS-02,client,never run,creativesplit/ids #23,tools/scratch_query/batches/r1201d/rows/IDS.qb,,,2026-12-17
+CQ-IDS-03,client,never run,creativesplit/ids #23,tools/scratch_query/batches/r1201d/rows/IDS.qb,,,2026-12-17
+CQ-IDS-04,client,never run,creativesplit/ids #23,tools/scratch_query/batches/r1201d/rows/IDS.qb,,,2026-12-17
+CQ-IDS-06,client,never run,creativesplit/ids #23,tools/scratch_query/batches/r1201d/rows/IDS.qb,,,
+CQ-IP-62,client,never run,jei-coverage #38,tools/scratch_query/batches/r1210/ip3_client.qb,,,2026-12-10
+CQ-IP-64,client,never run,jei-coverage #39,tools/scratch_query/batches/r1211/w2b_rows.qb,,,2026-12-13
+CQ-JC-06,client,never run,jei/jei-coverage #1,tools/scratch_query/batches/r1205/C2_jei.qb,,,2026-12-17
+CQ-KT-29,client,never run,cooking/kitchen #36,tools/scratch_query/batches/r1201d/rows/KT.qb,,,2026-11-06
+CQ-LCA-01,client,never run,licence/cd #1,tools/scratch_query/batches/r1201d/rows/LCA.qb,,,2026-11-17
+CQ-LCA-02,client,never run,licence/cd #1,tools/scratch_query/batches/r1201d/rows/LCA.qb,,,2026-11-17
+CQ-LCA-03,client,never run,mobs/nests #2,tools/scratch_query/batches/r1201d/rows/LCA.qb,,,2026-11-17
+CQ-LCA-04,client,never run,licence/cd #1,tools/scratch_query/batches/r1201d/rows/LCA.qb,,,2026-11-17
+CQ-LCA-05,client,never run,licence/cd #1,tools/scratch_query/batches/r1201d/rows/LCA.qb,,,2026-11-17
+CQ-LNG-01,owner,"client id named by the row, no batch row (look)",food/seasoning #21,,,,
+CQ-LO-01,deferred,draft row (no steps): write the steps first,locate #1,tools/scratch_query/batches/r1205/C1_crops.qb,,,
+CQ-MB-12,client,never run,mobs/mooblooms #1,tools/scratch_query/batches/r1205/C2_mooblooms.qb,,,2026-11-17
+CQ-MJ-01,client,never run,baking/baked-goods #11,tools/scratch_query/batches/r1205/C2_mixed_jars.qb,,,2026-11-17
+CQ-MRD-01,client,never run,largecontent/mod-additions #25,tools/scratch_query/batches/r1201d/rows/FO.qb,,,
+CQ-MXS-04,client,never run,creativedelight/members #32,tools/scratch_query/batches/r1201d/rows/MXS.qb,,,2026-11-07
+CQ-OAT-01,client,never run,farming/crops #35,tools/scratch_query/batches/r1201d/rows/TSK.qb,,,2026-11-28
+CQ-OB-05,client,never run,dishes/ingredients #43,tools/scratch_query/batches/r1208/client_tail.qb,,,
+CQ-PET-17,owner,"client id named by the row, no batch row (look)",mod-integration #242,,,,
+CQ-PL-03,client,never run,placeable-food #5,tools/scratch_query/batches/r1201d/rows/PL.qb,,,2026-11-30
+CQ-PO-01,client,never run,generators-and-tests #68,tools/scratch_query/batches/r1205/C2_potions.qb,,,2026-12-11
+CQ-POT-01,owner,"client id named by the row, no batch row (look)",blocks/framed-and-decor #6,,,,
+CQ-PRI-02,client,never run,food/seasoning #14,tools/scratch_query/batches/r1201d/rows/PRI.qb,,,2026-11-17
+CQ-PS15-06,client,never run,tooling/scratch-1115-follow-ups #8,tools/scratch_query/batches/r1208/client_tail.qb,,,
+CQ-PT-01,client,never run,ui/tooltips #13,tools/scratch_query/batches/r1201d/rows/PT.qb,,,2026-11-29
+CQ-RB-01,client,never run,"cooking/kitchen #1, ports/fungiport #1",tools/scratch_query/batches/r1205/C1_food.qb,,,
+CQ-RDB-01,client,never run,creativedelight/members #55,tools/scratch_query/batches/r1201d/rows/RDB.qb,,,
+CQ-ROLL-14,client,never run,tooltips #20,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-20
+CQ-RPI-100,client,never run,food-tuning #28,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-20
+CQ-RPI-101,client,never run,food-tuning #32,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-21
+CQ-RPI-102,client,never run,tooltips #19,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-20
+CQ-RPI-103,client,never run,food-tuning #61,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-22
+CQ-RPI-105,client,never run,food-tuning #24,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-20
+CQ-RPI-106,client,never run,food-tuning #4,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-RPI-107,client,never run,food-tuning #5,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-RPI-108,owner,@owner row,food-tuning #6,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-RPI-109,client,never run,food-tuning #9,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-20
+CQ-RPI-110,client,never run,"food-tuning #10, food/types-and-tuning #36",tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-RPI-111,client,never run,food-tuning #11,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-RPI-112,client,never run,"food-tuning #20, food-tuning #21",tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-20
+CQ-RPI-113,client,never run,food-tuning #17,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-19
+CQ-RPI-114,client,never run,"food-tuning #18, food-tuning #47, food-tuning #48, food-tuning #60",tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-22
+CQ-RPI-115,client,never run,"food-tuning #19, food-tuning #26",tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-20
+CQ-RPI-116,owner,@owner row,food-tuning #22,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-20
+CQ-RPI-117,client,never run,food-tuning #44,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-21
+CQ-RPI-118,client,never run,"food/types-and-tuning #32, food/types-and-tuning #37",tools/scratch_query/batches/r1208/client_tail.qb,,,
+CQ-RPI-119,client,never run,food/types-and-tuning #38,tools/scratch_query/batches/r1208/client_tail.qb,,,
+CQ-RPI-120,client,never run,food-tuning #34,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-21
+CQ-RPI-52,client,never run,"food-tuning #59, raspberry-pie-publish #21",tools/scratch_query/batches/r1201d/rows/RP.qb,,,2026-12-01
+CQ-RPI-94,client,never run,raspberry-pie-publish #25,tools/scratch_query/batches/r1201d/rows/RP.qb,,,2026-12-06
+CQ-RPI-99,client,never run,food/types-and-tuning #29,tools/scratch_query/batches/r1208/client_tail.qb,,,
+CQ-RPS-02,client,never run,"food-tuning #46, food/types-and-tuning #34",tools/scratch_query/batches/r1201d/rows/RPS.qb,,,
+CQ-RPS-09,client,never run,food-tuning #39,tools/scratch_query/batches/r1201d/rows/RPS.qb,,,2026-11-21
+CQ-RPS-14,client,never run,raspberry-pie-publish #37,tools/scratch_query/batches/r1201d/rows/RPS.qb,,,2026-11-28
+CQ-RPS-15,client,never run,"raspberry-pie-publish #27, raspberry-pie-publish #28, raspberry-pie-publish #39",tools/scratch_query/batches/r1201d/rows/RPS.qb,,,2026-11-30
+CQ-RPS-16,client,never run,food-tuning #41,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-21
+CQ-RW-23,client,never run,engineering/dreams-and-desires #1,tools/scratch_query/batches/r1201d/rows/RW.qb,,,2026-12-05
+CQ-RW-28,owner,"client id named by the row, no batch row (look)",engineering/dreams-and-desires #4,,,,
+CQ-RW-29,client,never run,"farming/trees #5, farming/trees #7",tools/scratch_query/batches/r1205/C2_recipes_wood.qb,,,
+CQ-SB-09,client,never run,items/storage-and-item-loss #7,tools/scratch_query/batches/r1205/C2_sacks.qb,,,2026-11-17
+CQ-SINK-07,deferred,"FAIL 2026-12-10 14:47 FAIL r1210cs, no code change since: waits on its product fix",gameplay/blockrunner #13,tools/scratch_query/batches/r1201d/rows/SINK.qb,2026-12-10 14:47 FAIL r1210cs,,2026-11-19
+CQ-SPC-01,client,never run,farming/crops #13,tools/scratch_query/batches/r1201d/rows/RW.qb,,,2026-12-05
+CQ-STC-01,owner,"client id named by the row, no batch row (look)",pack/server #24,,,,
+CQ-STL-01,client,never run,cooking/kitchen #17,tools/scratch_query/batches/r1205/C2_stepstool.qb,,,2026-12-14
+CQ-TD-06,client,never run,gameplay/time #7,tools/scratch_query/batches/r1201d/rows/TD.qb,,,2026-12-16
+CQ-TI-01,client,never run,gameplay/time #1,tools/scratch_query/batches/r1205/C1_world.qb,,,
+CQ-TSK-01,client,never run,farming/crops #38,tools/scratch_query/batches/r1201d/rows/TSK.qb,,,2026-11-28
+CQ-TSY-01,client,never run,food/seasoning #21,tools/scratch_query/batches/r1205/C2_tradesync_pair.qb,,,
+CQ-TT-04,client,never run,conventions #20,tools/scratch_query/batches/r1201d/rows/TT.qb,,,2026-12-04
+CQ-TT-05,client,never run,conventions #20,tools/scratch_query/batches/r1201d/rows/TT.qb,,,2026-12-04
+CQ-TT-07,client,never run,tooltips #21,tools/scratch_query/batches/r1201d/rows/TT.qb,,,2026-11-29
+CQ-TTP-02,client,never run,ui/tooltips #8,tools/scratch_query/batches/r1201d/rows/TTP.qb,,,2026-12-14
+CQ-TX-01,client,never run,textures/art #5,tools/scratch_query/batches/r1201d/rows/TX.qb,,,2026-11-17
+CQ-TX-03,client,never run,"cooking/kitchen #6, textures/art #1",tools/scratch_query/batches/r1201d/rows/TX.qb,,,2026-11-17
+CQ-UI-02,client,never run,creativedelight/members #28,tools/scratch_query/batches/r1201d/rows/UI.qb,,,2026-11-06
+CQ-UI-03,client,never run,ui/tooltips #11,tools/scratch_query/batches/r1201d/rows/UI.qb,,,2026-11-06
+CQ-UI-04,cut,client cap (4 h): never run,ui/misc #6,tools/scratch_query/batches/r1201d/rows/UI.qb,,,2026-11-06
+CQ-VH-01,cut,client cap (4 h): never run,gameplay/blockrunner #8,tools/scratch_query/batches/r1201d/rows/VH.qb,,,
+CQ-VH-02,cut,client cap (4 h): never run,gameplay/blockrunner #8,tools/scratch_query/batches/r1201d/rows/VH.qb,,,
+CQ-VH-04,cut,client cap (4 h): never run,gameplay/blockrunner #8,tools/scratch_query/batches/r1201d/rows/VH.qb,,,
+CQ-VH-30,cut,client cap (4 h): never run,mod-integration #77,tools/scratch_query/batches/r1221a/client.qb,,,2026-12-17
+CQ-VTD-02,cut,client cap (4 h): never run,ports/fungiport #1,tools/scratch_query/batches/r1205/C2_vintage_client.qb,,,
+CQ-VTD-03,cut,client cap (4 h): never run,ports/fungiport #1,tools/scratch_query/batches/r1205/C2_vintage_client.qb,,,2026-11-17
+CQ-VTD-04,cut,client cap (4 h): never run,ports/fungiport #1,tools/scratch_query/batches/r1205/C2_vintage_client.qb,,,2026-11-17
+CQ-VTD-05,cut,client cap (4 h): never run,ports/fungiport #1,tools/scratch_query/batches/r1205/C2_vintage_client.qb,,,2026-11-17
+CQ-WC-04,cut,client cap (4 h): never run,farming/crops #8,tools/scratch_query/batches/r1201d/rows/WC.qb,,,2026-11-17
+CQ-WGP-01,owner,"client id named by the row, no batch row (look)",pack/server #13,,,,
+CQ-WL-01,cut,client cap (4 h): never run,ui/wthit #1,tools/scratch_query/batches/r1205/C2_wthit.qb,,,
+CQ-WL-02,deferred,draft row (no steps): write the steps first,ui/names #2,tools/scratch_query/batches/r1205/C2_wthit.qb,,,
+CQ-WL-07,cut,client cap (4 h): never run,ui/wthit #2,tools/scratch_query/batches/r1205/C2_wthit.qb,,,
+CQ-WL-08,cut,client cap (4 h): never run,ui/wthit #2,tools/scratch_query/batches/r1205/C2_wthit.qb,,,
+CQ-WL-09,cut,client cap (4 h): never run,ui/wthit #8,tools/scratch_query/batches/r1205/C2_wthit.qb,,,
+CQ-WL-10,cut,client cap (4 h): never run,ui/wthit #8,tools/scratch_query/batches/r1205/C2_wthit.qb,,,
+CQ-WL-11,cut,client cap (4 h): never run,ui/wthit #3,tools/scratch_query/batches/r1205/C3_wthit.qb,,,2026-12-17
+CQ-WL-15,cut,client cap (4 h): never run,ui/wthit #3,tools/scratch_query/batches/r1205/C3_wthit.qb,,,2026-12-17
+CQ-WL-16,cut,client cap (4 h): never run,ui/wthit #4,tools/scratch_query/batches/r1205/C3_wthit.qb,,,2026-12-17
+CQ-WL-19,cut,client cap (4 h): never run,ui/wthit #4,tools/scratch_query/batches/r1205/C3_wthit.qb,,,2026-12-17
+CQ-WL-20,cut,client cap (4 h): never run,ui/wthit #5,tools/scratch_query/batches/r1205/C3_pair.qb,,,2026-11-17
+CR-103,owner,no batch row; writeup test reads as a look (feature_writeup/crops.md:1663),farming/crops #20,,,,
+CR-108,deferred,no batch row; open writeup test (feature_writeup/crops.md:1848) needs a server row written,watering-and-soil #1,,,,
+CR-111,deferred,no batch row; open writeup test (feature_writeup/crops.md:1858) needs a server row written,farming/crops #5,,,,
+CR-119,server,HARNESS 2026-12-17 07:56 HARNESS r1217br: run again,"crops #65, seasons #4, wild-crops #18",tools/scratch_query/batches/r1211/crops.qb,2026-12-17 07:56 HARNESS r1217br,2026-12-14 20:25,2026-12-13
+CR-76,deferred,no batch row; open writeup test (feature_writeup/crops.md:1778) needs a server row written,farming/crops #5,,,,
+CR-89,deferred,no batch row; open writeup test (feature_writeup/crops.md:1812) needs a server row written,"crops #66, farming/crops #5, ui/tooltips #12",,,,
+CR-92,deferred,no batch row; open writeup test (feature_writeup/crops.md:1824) needs a server row written,farming/crops #5,,,,
+CR-94,deferred,no batch row; open writeup test (feature_writeup/crops.md:1838) needs a server row written,crops #66,,,,
+CR-95,deferred,no batch row; open writeup test (feature_writeup/crops.md:1860) needs a server row written,crops #66,,,,
+CR-96,deferred,no batch row; open writeup test (feature_writeup/crops.md:1862) needs a server row written,crops #66,,,,
+CR-98,deferred,no batch row; open writeup test (feature_writeup/crops.md:1832) needs a server row written,crops #66,,,,
+CR-99,deferred,no batch row; open writeup test (feature_writeup/crops.md:1826) needs a server row written,"farming/crops #5, ui/tooltips #12",,,,
+CS-10,owner,no batch row; writeup test reads as a look (feature_writeup/curios_slots.md:116),gameplay/misc #20,,,,
+CS-11,owner,no batch row; writeup test reads as a look (feature_writeup/curios_slots.md:118),creative-compat-publish #58,,,,
+CS-12,owner,no batch row; writeup test reads as a look (feature_writeup/curios_slots.md:119),creative-compat-publish #58,,,,
+CS-13,deferred,no batch row; open writeup test (feature_writeup/curios_slots.md:120) needs a server row written,creative-compat-publish #52,,,,
+CS-14,deferred,no batch row; open writeup test (feature_writeup/curios_slots.md:121) needs a server row written,creative-compat-publish #52,,,,
+CSW-213,owner,no batch row; writeup test reads as a look (feature_writeup/cold_sweat.md:477),"temperature #26, temperature #7",,,,
+CSW-214,server,"stale: PASS 2026-12-14, change 2026-12-14 (0 days)",temperature #112,tools/scratch_query/batches/r1206cs/csw.qb,2026-12-14 09:49 PASS r1213b5,2026-12-14 09:49,2026-12-14
+CSW-215,owner,no batch row; writeup test reads as a look (feature_writeup/cold_sweat.md:485),temperature #112,,,,
+CSW-223,owner,no batch row; writeup test reads as a look (feature_writeup/cold_sweat.md:505),temperature #53,,,,
+CSW-232,owner,no batch row; writeup test reads as a look (feature_writeup/cold_sweat.md:544),temperature #73,,,,
+CSW-233,owner,no batch row; writeup test reads as a look (feature_writeup/cold_sweat.md:767),temperature #74,,,,
+CSW-234,server,"stale: PASS 2026-12-14, change 2026-12-18 (4 days)","temperature #76, temperature #78",tools/scratch_query/batches/r1206cs/csw.qb,2026-12-14 06:56 PASS r1213b2,2026-12-14 06:56,2026-12-18
+CSW-236,owner,no batch row; writeup test reads as a look (feature_writeup/cold_sweat.md:846),"temperature #79, temperature #80",,,,
+CSW-239,owner,no batch row; writeup test reads as a look (feature_writeup/cold_sweat.md:890),temperature #117,,,,
+CSW-243,owner,no batch row; writeup test reads as a look (feature_writeup/cold_sweat.md:883),temperature #26,,,,
+CSW-244,owner,no batch row; writeup test reads as a look (feature_writeup/cold_sweat.md:887),"temperature #103, temperature #6",,,,
+CSW-57,server,"stale: PASS 2026-12-13, change 2026-12-18 (5 days)","creative-split #7, temperature #48, temperature #82",tools/scratch_query/batches/r1206cs/csw.qb,2026-12-13 08:43 PASS r1212L,2026-12-13 08:43,2026-12-18
+CSW-58,server,"stale: PASS 2026-12-13, change 2026-12-18 (5 days)",temperature #45,tools/scratch_query/batches/r1206cs/csw.qb,2026-12-13 08:44 PASS r1212L,2026-12-13 08:44,2026-12-18
+CSW-77,server,"stale: PASS 2026-12-11, change 2026-12-11 (0 days)",temperature #89,tools/scratch_query/batches/r1211/csw_new.qb,2026-12-11 07:50 PASS r1211w2bs,2026-12-11 07:50,2026-12-11
+CSW-83,server,"stale: PASS 2026-12-11, change 2026-12-11 (0 days)",temperature #72,tools/scratch_query/batches/r1211/csw_new.qb,2026-12-11 09:24 PASS r1211w2bsr,2026-12-11 09:24,2026-12-11
+CSW-84,deferred,draft row (no steps): write the steps first,temperature #91,tools/scratch_query/batches/r1211/csw_new.qb,,,2026-12-11
+CSW-89,deferred,draft row (no steps): write the steps first,temperature #75,tools/scratch_query/batches/r1211/csw_new.qb,,,2026-12-11
+CSW-95,server,"stale: PASS 2026-12-11, change 2026-12-11 (0 days)",temperature #83,tools/scratch_query/batches/r1211/csw_new.qb,2026-12-11 07:48 PASS r1211w2bs,2026-12-11 07:48,2026-12-11
+DDP-11,owner,no batch row; writeup test reads as a look (feature_writeup/display_delight.md:203),ports/fungiport #1,,,,
+DDP-12,deferred,no batch row; open writeup test (feature_writeup/display_delight.md:205) needs a server row written,largecontent/mod-additions #22,,,,
+DDP-13,deferred,no batch row; open writeup test (feature_writeup/display_delight.md:184) needs a server row written,creativedelight/members #35,,,,
+DP-08,deferred,no batch row; open writeup test (feature_writeup/deploy.md:361) needs a server row written,pack/release #6,,,,
+EF-15,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:914),ui/effects #4,,,,
+EF-16,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:923),ui/effects #4,,,,
+EF-17,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:925),ui/effects #2,,,,
+EF-18,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:927),ui/effects #7,,,,
+EF-19,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:930),"ui/effects #5, ui/effects #8",,,,
+EF-20,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/ui_effects.md:103),ui/effects #6,,,,
+EF-21,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/ui_effects.md:196),ui/effects #9,,,,
+EF-22,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/ui_effects.md:226),potions/effects #8,,,,
+EF-23,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/ui_effects.md:260),potions/effects #8,,,,
+EF-24,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:938),potions/effects #10,,,,
+EF-25,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:940),potions/effects #10,,,,
+EF-26,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:942),potions/effects #9,,,,
+EF-27,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:943),potions/effects #9,,,,
+EF-28,deferred,no batch row; open writeup test (feature_writeup/effects.md:945) needs a server row written,potions/effects #10,,,,
+EF-29,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:947),"alcohol/vineryport #27, potions/effects #10",,,,
+EF-33,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:955),effects #24,,,,
+EF-34,owner,no batch row; writeup test reads as a look (feature_writeup/effects.md:958),effect-text #2,,,,
+EN-01,deferred,no batch row; open writeup test (feature_writeup/engineering.md:292) needs a server row written,engineering/sawmill-and-components #1,,,,
+EN-04,owner,no batch row; writeup test reads as a look (feature_writeup/engineering.md:297),engineering/sawmill-and-components #3,,,,
+EN-18,deferred,no batch row; open writeup test (feature_writeup/engineering.md:319) needs a server row written,engineering/sawmill-and-components #1,,,,
+EN-19,deferred,no batch row; open writeup test (feature_writeup/engineering.md:320) needs a server row written,engineering/dreams-and-desires #3,,,,
+EN-20,deferred,no batch row; open writeup test (feature_writeup/engineering.md:322) needs a server row written,engineering/dreams-and-desires #3,,,,
+EN-21,owner,no batch row; writeup test reads as a look (feature_writeup/engineering.md:323),engineering/dreams-and-desires #3,,,,
+FBB-41,server,"stale: PASS 2026-12-14, change 2026-12-14 (0 days)",biomes #26,tools/scratch_query/batches/r1212fbb/server.qb,2026-12-14 19:35 PASS r1214a,2026-12-14 19:35,2026-12-14
+FF-16,cut,client cap (4 h): never run,dishes/meals #12,tools/scratch_query/batches/r1208/client_tail.qb,,,
+FF-18,cut,client cap (4 h): never run,"dishes/ingredients #17, dishes/ingredients #27",tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-22
+FF-20,cut,client cap (4 h): never run,dishes/ingredients #21,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-22
+FGD-37,owner,no batch row; writeup test reads as a look (feature_writeup/fungi_delight.md:584),ports/fungiport #1,,,,
+FGD-39,owner,no batch row; writeup test reads as a look (feature_writeup/fungi_delight.md:586),ports/fungiport #1,,,,
+FGD-40,deferred,no batch row; open writeup test (feature_writeup/fungi_delight.md:587) needs a server row written,ports/fungiport #1,,,,
+FO-28,deferred,no batch row; open writeup test (feature_writeup/food.md:1067) needs a server row written,food/types-and-tuning #11,,,,
+FO-30,deferred,no batch row; open writeup test (feature_writeup/food.md:1073) needs a server row written,"food/seasoning #2, ports/fungiport #1",,,,
+FO-31,deferred,no batch row; open writeup test (feature_writeup/food.md:1078) needs a server row written,"food/seasoning #2, ports/fungiport #1",,,,
+FO-32,deferred,no batch row; open writeup test (feature_writeup/briefs/food_types-and-tuning.md:85) needs a server row written,ports/fungiport #1,,,,
+FO-43,owner,no batch row; writeup test reads as a look (feature_writeup/food.md:1085),ports/fungiport #1,,,,
+FO-49,owner,no batch row; writeup test reads as a look (feature_writeup/food.md:1108),ports/fungiport #1,,,,
+FO-50,owner,no batch row; writeup test reads as a look (feature_writeup/food.md:1114),"dishes/ingredients #16, dishes/ingredients #23",,,,
+FO-52,owner,no batch row; writeup test reads as a look (feature_writeup/food.md:1122),dishes/ingredients #23,,,,
+FO-53,owner,no batch row; writeup test reads as a look (feature_writeup/food.md:1131),dishes/ingredients #16,,,,
+FO-54,owner,no batch row; writeup test reads as a look (feature_writeup/food.md:1133),food/seasoning #8,,,,
+FO-58,owner,no batch row; writeup test reads as a look (feature_writeup/food.md:1127),dishes/ingredients #24,,,,
+FP-05,deferred,no batch row; open writeup test (feature_writeup/feature_porting.md:228) needs a server row written,ports/fungiport #1,,,,
+FP-12,deferred,no batch row; open writeup test (feature_writeup/feature_porting.md:234) needs a server row written,ports/fungiport #1,,,,
+FX-21,deferred,no batch row; open writeup test (feature_writeup/briefs/recipes_magic.md:175) needs a server row written,"ports/fungiport #1, recipes/magic #3",,,,
+FX-23,owner,no batch row; writeup test reads as a look (feature_writeup/fixes_compat.md:500),recipes/magic #3,,,,
+FX-25,owner,no batch row; writeup test reads as a look (feature_writeup/fixes_compat.md:503),ui/misc #3,,,,
+FX-26,owner,no batch row; writeup test reads as a look (feature_writeup/fixes_compat.md:506),gameplay/misc #11,,,,
+FX-27,owner,no batch row; writeup test reads as a look (feature_writeup/fixes_compat.md:508),gameplay/misc #8,,,,
+FX-28,owner,no batch row; writeup test reads as a look (feature_writeup/fixes_compat.md:512),"corpses #4, ui/misc #3",,,,
+FX-43,owner,no batch row; writeup test reads as a look (feature_writeup/fixes_compat.md:552),"gameplay/misc #13, ports/fungiport #1",,,,
+FX-45,owner,no batch row; writeup test reads as a look (feature_writeup/fixes_compat.md:558),"gameplay/misc #13, ports/fungiport #1",,,,
+FX-47,owner,no batch row; writeup test reads as a look (feature_writeup/fixes_compat.md:560),pack/server #6,,,,
+FX-49,owner,no batch row; writeup test reads as a look (feature_writeup/fixes_compat.md:569),items/item-physics #4,,,,
+FX-51,owner,no batch row; writeup test reads as a look (feature_writeup/fixes_compat.md:495),storage-and-item-loss #20,,,,
+GR-02,owner,no batch row; writeup test reads as a look (feature_writeup/gear_tuning.md:424),gear/tuning #2,,,,
+GR-05,deferred,no batch row; open writeup test (feature_writeup/gear_tuning.md:431) needs a server row written,gear/tuning #3,,,,
+GR-28,deferred,no batch row; open writeup test (feature_writeup/gear_tuning.md:476) needs a server row written,"pack/release #4, ports/fungiport #1",,,,
+GR-43,deferred,no batch row; open writeup test (feature_writeup/gear_tuning.md:485) needs a server row written,gear/tuning #14,,,,
+GR-44,deferred,no batch row; open writeup test (feature_writeup/gear_tuning.md:489) needs a server row written,gear/tuning #14,,,,
+GT-11,deferred,no batch row; open writeup test (feature_writeup/gear_tuning.md:503) needs a server row written,temperature #81,,,,
+HNH-48,deferred,no batch row; open writeup test (feature_writeup/old_plans_need_execute/plan_hearth_crow_salt.md:117) needs a server row written,blocks/new #19,,,,
+HNH-68,deferred,no batch row; open writeup test (feature_writeup/old_plans_need_execute/plan_hearth_crow_salt.md:137) needs a server row written,blocks/new #19,,,,
+IP-01,deferred,no batch row; open writeup test (feature_writeup/item_physics.md:344) needs a server row written,items/item-physics #1,,,,
+IP-27,owner,no batch row; writeup test reads as a look (feature_writeup/item_physics.md:375),items/item-physics #6,,,,
+IP-47,owner,no batch row; writeup test reads as a look (feature_writeup/item_physics.md:399),items/item-physics #7,,,,
+IP-48,deferred,no batch row; open writeup test (feature_writeup/item_physics.md:400) needs a server row written,items/item-physics #7,,,,
+IP-55,deferred,no batch row; open writeup test (feature_writeup/item_physics.md:406) needs a server row written,items/item-physics #7,,,,
+IP-57,cut,client cap (4 h): never run,item-physics #21,tools/scratch_query/batches/r1212L/IP.qb,,,2026-12-09
+IP-64,cut,client cap (4 h): never run,jei-coverage #39,tools/scratch_query/batches/r1211/w2b_rows.qb,,,2026-12-13
+JC-20,owner,no batch row; writeup test reads as a look (feature_writeup/jei_coverage.md:594),jei/jei-coverage #1,,,,
+JC-21,owner,no batch row; writeup test reads as a look (feature_writeup/jei_coverage.md:596),jei/jei-coverage #4,,,,
+JC-27,deferred,no batch row; open writeup test (feature_writeup/jei_coverage.md:616) needs a server row written,jei/jei-coverage #4,,,,
+JC-30,deferred,no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:406) needs a server row written,"jei/jei-coverage #24, jei/jei-coverage #8",,,,
+JC-31,deferred,no batch row; open writeup test (feature_writeup/jei_coverage.md:619) needs a server row written,"jei/jei-coverage #7, jei/jei-coverage #8",,,,
+JC-33,owner,no batch row; writeup test reads as a look (feature_writeup/jei_coverage.md:627),jei/jei-coverage #29,,,,
+JC-35,owner,no batch row; writeup test reads as a look (feature_writeup/jei_coverage.md:632),"jei-coverage #46, jei/jei-coverage #8",,,,
+JO-12,deferred,no batch row; open writeup test (feature_writeup/jei_ordering.md:378) needs a server row written,"jei/jei-ordering #1, jei/jei-ordering #5",,,,
+JO-13,deferred,no batch row; open writeup test (feature_writeup/jei_ordering.md:382) needs a server row written,ports/fungiport #1,,,,
+JO-16,deferred,no batch row; open writeup test (feature_writeup/jei_ordering.md:391) needs a server row written,ports/fungiport #1,,,,
+JW-10,deferred,no batch row; open writeup test (feature_writeup/jei_world_tabs.md:150) needs a server row written,jei/jei-coverage #10,,,,
+JW-13,deferred,no batch row; open writeup test (feature_writeup/jei_world_tabs.md:157) needs a server row written,jei/jei-coverage #13,,,,
+JW-19,deferred,no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:175) needs a server row written,"jei/jei-coverage #16, jei/jei-coverage #8",,,,
+JW-20,deferred,no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:206) needs a server row written,"jei/jei-coverage #17, jei/jei-coverage #8",,,,
+JW-21,deferred,no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:238) needs a server row written,"jei/jei-coverage #18, jei/jei-coverage #8",,,,
+JW-22,deferred,no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:273) needs a server row written,"jei/jei-coverage #19, jei/jei-coverage #8",,,,
+JW-23,deferred,no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:356) needs a server row written,"jei/jei-coverage #22, jei/jei-coverage #8",,,,
+JW-24,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/jei_jei-coverage.md:385),"jei/jei-coverage #10, jei/jei-coverage #23",,,,
+JW-25,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/jei_jei-coverage.md:431),jei/jei-coverage #25,,,,
+JW-26,deferred,no batch row; open writeup test (feature_writeup/jei_world_tabs.md:192) needs a server row written,"jei/jei-coverage #11, jei/jei-coverage #20, jei/jei-coverage #21, jei/jei-coverage #26, jei/jei-coverage #8",,,,
+JW-27,deferred,no batch row; open writeup test (feature_writeup/jei_world_tabs.md:195) needs a server row written,jei/jei-coverage #27,,,,
+KT-05,deferred,no batch row; open writeup test (feature_writeup/kitchen.md:465) needs a server row written,cooking/kitchen #8,,,,
+KT-06,owner,no batch row; writeup test reads as a look (feature_writeup/kitchen.md:467),"cooking/kitchen #6, ports/fungiport #1, textures/art #1",,,,
+KT-09,owner,no batch row; writeup test reads as a look (feature_writeup/kitchen.md:474),cooking/kitchen #15,,,,
+KT-12,deferred,no batch row; open writeup test (feature_writeup/kitchen.md:477) needs a server row written,cooking/kitchen #15,,,,
+KT-15,deferred,no batch row; open writeup test (feature_writeup/kitchen.md:481) needs a server row written,cooking/kitchen #20,,,,
+KT-16,deferred,no batch row; open writeup test (feature_writeup/kitchen.md:485) needs a server row written,cooking/kitchen #20,,,,
+KT-17,deferred,no batch row; open writeup test (feature_writeup/kitchen.md:488) needs a server row written,cooking/kitchen #20,,,,
+KT-18,owner,no batch row; writeup test reads as a look (feature_writeup/kitchen.md:491),cooking/kitchen #12,,,,
+KT-19,deferred,no batch row; open writeup test (feature_writeup/kitchen.md:493) needs a server row written,cooking/kitchen #21,,,,
+KT-20,deferred,no batch row; open writeup test (feature_writeup/kitchen.md:511) needs a server row written,cooking/kitchen #21,,,,
+KT-27,deferred,no batch row; open writeup test (feature_writeup/kitchen.md:520) needs a server row written,cooking/kitchen #39,,,,
+KT-28,deferred,no batch row; open writeup test (feature_writeup/kitchen.md:524) needs a server row written,cooking/kitchen #26,,,,
+LB-13,deferred,no batch row; open writeup test (feature_writeup/briefs/gear_camera-bags.md:48) needs a server row written,items/storage-and-item-loss #9,,,,
+LO-03,deferred,no batch row; open writeup test (feature_writeup/locate.md:437) needs a server row written,"locate #1, ports/fungiport #1",,,,
+LO-04,deferred,no batch row; open writeup test (feature_writeup/locate.md:439) needs a server row written,locate #1,,,,
+LO-05,deferred,no batch row; open writeup test (feature_writeup/locate.md:441) needs a server row written,locate #1,,,,
+LO-09,deferred,no batch row; open writeup test (feature_writeup/locate.md:448) needs a server row written,locate #1,,,,
+LO-11,deferred,no batch row; open writeup test (feature_writeup/briefs/structures_terrain.md:226) needs a server row written,"locate #1, structures/terrain #3",,,,
+LO-13,deferred,no batch row; open writeup test (feature_writeup/locate.md:460) needs a server row written,locate #1,,,,
+LO-14,deferred,no batch row; open writeup test (feature_writeup/locate.md:462) needs a server row written,locate #1,,,,
+LO-17,deferred,no batch row; open writeup test (feature_writeup/locate.md:467) needs a server row written,locate #1,,,,
+LO-22,deferred,no batch row; open writeup test (feature_writeup/locate.md:474) needs a server row written,locate #4,,,,
+MB-100,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/mobs_mooblooms.md:311),mobs/mooblooms #2,,,,
+MB-104,deferred,no batch row; open writeup test (feature_writeup/briefs/mobs_mooblooms.md:213) needs a server row written,mobs/mooblooms #2,,,,
+MB-105,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/mobs_mooblooms.md:349),mobs/mooblooms #6,,,,
+MB-53,owner,no batch row; writeup test reads as a look (feature_writeup/mooblooms.md:1123),seasoning #31,,,,
+MB-71,owner,no batch row; writeup test reads as a look (feature_writeup/mooblooms.md:1059),mobs/mooblooms #1,,,,
+MB-97,deferred,no batch row; open writeup test (feature_writeup/briefs/mobs_mooblooms.md:125) needs a server row written,mobs/mooblooms #1,,,,
+MB-98,deferred,no batch row; open writeup test (feature_writeup/mooblooms.md:1116) needs a server row written,mobs/mooblooms #1,,,,
+MG-12,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/dishes_ingredients.md:81),dishes/ingredients #8,,,,
+MG-14,owner,no batch row; writeup test reads as a look (feature_writeup/item_merges.md:545),recipes/materials #3,,,,
+MG-15,owner,no batch row; writeup test reads as a look (feature_writeup/item_merges.md:546),food/drinks #3,,,,
+MG-28,deferred,no batch row; open writeup test (feature_writeup/item_merges.md:559) needs a server row written,food/drinks #3,,,,
+MG-29,owner,no batch row; writeup test reads as a look (feature_writeup/item_merges.md:560),food/seasoning #6,,,,
+MG-35,deferred,no batch row; open writeup test (feature_writeup/item_merges.md:566) needs a server row written,food/seasoning #7,,,,
+MG-38,owner,no batch row; writeup test reads as a look (feature_writeup/item_merges.md:569),food/seasoning #6,,,,
+MG-39,owner,no batch row; writeup test reads as a look (feature_writeup/item_merges.md:570),"merges/fruit #1, textures/merges #7",,,,
+MG-44,owner,no batch row; writeup test reads as a look (feature_writeup/item_merges.md:575),merges/fruit #1,,,,
+MG-47,owner,no batch row; writeup test reads as a look (feature_writeup/item_merges.md:578),"farming/crops #5, merges/fruit #2",,,,
+MG-48,owner,no batch row; writeup test reads as a look (feature_writeup/item_merges.md:581),merges/dishes #1,,,,
+MJ-10,deferred,no batch row; open writeup test (feature_writeup/mixed_jars.md:158) needs a server row written,baking/baked-goods #11,,,,
+MJ-11,owner,no batch row; writeup test reads as a look (feature_writeup/mixed_jars.md:159),"dishes/ingredients #13, ports/fungiport #1",,,,
+MJ-12,owner,no batch row; writeup test reads as a look (feature_writeup/mixed_jars.md:162),"dishes/ingredients #13, ports/fungiport #1",,,,
+MJ-14,owner,no batch row; writeup test reads as a look (feature_writeup/mixed_jars.md:167),"dishes/ingredients #13, food/drinks #9, ports/fungiport #1",,,,
+MJ-19,owner,no batch row; writeup test reads as a look (feature_writeup/mixed_jars.md:260),items/jars #6,,,,
+MJ-20,deferred,no batch row; open writeup test (feature_writeup/mixed_jars.md:262) needs a server row written,items/jars #4,,,,
+MND-05,deferred,no batch row; open writeup test (feature_writeup/miners_delight.md:306) needs a server row written,creativedelight/members #31,,,,
+MND-42,deferred,no batch row; open writeup test (feature_writeup/miners_delight.md:357) needs a server row written,creativedelight/members #51,,,,
+MS-09,deferred,no batch row; open writeup test (feature_writeup/mob_spawns.md:319) needs a server row written,mobs/spawns #1,,,,
+MS-23,deferred,no batch row; open writeup test (feature_writeup/mob_spawns.md:333) needs a server row written,mobs/spawns #1,,,,
+MS-27,server,"stale: PASS 2026-12-13, change 2026-12-14 (1 days)",mob-spawns #1,tools/scratch_query/batches/r1212L/MS.qb,2026-12-13 00:11 PASS r1212Lreh2,2026-12-13 00:11,2026-12-14
+MS-28,server,"stale: PASS 2026-12-14, change 2026-12-14 (0 days)",mob-spawns #1,tools/scratch_query/batches/r1212L/MS.qb,2026-12-14 07:56 PASS r1213b4,2026-12-14 07:56,2026-12-14
+MT-29,deferred,no batch row; open writeup test (feature_writeup/briefs/mobs_tweaks.md:251) needs a server row written,mobs/tweaks #9,,,,
+MT-31,deferred,no batch row; open writeup test (feature_writeup/briefs/mobs_tweaks.md:414) needs a server row written,mobs/tweaks #6,,,,
+MT-32,deferred,no batch row; open writeup test (feature_writeup/briefs/mobs_tweaks.md:416) needs a server row written,ports/fungiport #1,,,,
+MT-33,deferred,no batch row; open writeup test (feature_writeup/briefs/mobs_tweaks.md:418) needs a server row written,mobs/tweaks #6,,,,
+MT-40,deferred,no batch row; open writeup test (feature_writeup/briefs/mobs_tweaks.md:730) needs a server row written,mobs/tweaks #12,,,,
+NE-10,deferred,no batch row; open writeup test (feature_writeup/nests.md:350) needs a server row written,mobs/nests #2,,,,
+NE-13,owner,no batch row; writeup test reads as a look (feature_writeup/nests.md:355),mobs/nests #1,,,,
+NE-14,deferred,no batch row; open writeup test (feature_writeup/nests.md:356) needs a server row written,mobs/nests #1,,,,
+NE-15,deferred,no batch row; open writeup test (feature_writeup/briefs/mobs_nests.md:97) needs a server row written,"mobs/nests #1, ports/fungiport #1",,,,
+NE-16,deferred,no batch row; open writeup test (feature_writeup/briefs/mobs_nests.md:198) needs a server row written,ports/fungiport #1,,,,
+NM-06,deferred,no batch row; open writeup test (feature_writeup/names.md:203) needs a server row written,ui/names #1,,,,
+NM-13,owner,no batch row; writeup test reads as a look (feature_writeup/names.md:897),ui/names #5,,,,
+NM-14,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/ui_names.md:57),"ui/misc #7, ui/names #6",,,,
+NP-05,deferred,no batch row; open writeup test (feature_writeup/nether_portal.md:178) needs a server row written,gameplay/tnt-and-portal #4,,,,
+NP-12,deferred,no batch row; open writeup test (feature_writeup/nether_portal.md:192) needs a server row written,gameplay/tnt-and-portal #4,,,,
+NP-15,deferred,no batch row; open writeup test (feature_writeup/nether_portal.md:197) needs a server row written,tnt-and-portal #44,,,,
+NW-21,deferred,no batch row; open writeup test (feature_writeup/briefs/worldgen_biomes_netherblocks.md:210) needs a server row written,items/item-physics #4,,,,
+OV-11,owner,no batch row; writeup test reads as a look (feature_writeup/oven.md:527),"oven #10, pack/release #4, ports/fungiport #1",,,,
+OV-16,owner,no batch row; writeup test reads as a look (feature_writeup/oven.md:534),oven #10,,,,
+OV-23,deferred,no batch row; open writeup test (feature_writeup/oven.md:546) needs a server row written,cooking/oven #4,,,,
+OV-32,owner,no batch row; writeup test reads as a look (feature_writeup/oven.md:571),"cans/canning #16, ports/fungiport #1",,,,
+OV-33,owner,no batch row; writeup test reads as a look (feature_writeup/oven.md:576),"food/drinks #3, ports/fungiport #1",,,,
+OV-34,owner,no batch row; writeup test reads as a look (feature_writeup/oven.md:578),textures/food #3,,,,
+OV-35,owner,no batch row; writeup test reads as a look (feature_writeup/oven.md:581),"baking/baked-goods #27, textures/food #3",,,,
+OV-38,deferred,no batch row; open writeup test (feature_writeup/briefs/baking_baked-goods.md:205) needs a server row written,baking/baked-goods #39,,,,
+OV-39,deferred,no batch row; open writeup test (feature_writeup/briefs/baking_baked-goods.md:362) needs a server row written,baking/baked-goods #22,,,,
+OV-42,deferred,no batch row; open writeup test (feature_writeup/oven.md:598) needs a server row written,baking/baked-goods #35,,,,
+PA-07,deferred,no batch row; open writeup test (feature_writeup/immersive_paintings.md:163) needs a server row written,gameplay/misc #5,,,,
+PB-20,owner,no batch row; writeup test reads as a look (feature_writeup/potion_buckets.md:221),potions/potion-buckets #1,,,,
+PB-21,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/potions_potion-buckets.md:111),potions/potion-buckets #5,,,,
+PB-22,deferred,no batch row; open writeup test (feature_writeup/briefs/potions_potion-buckets.md:113) needs a server row written,potions/potion-buckets #5,,,,
+PB-23,deferred,no batch row; open writeup test (feature_writeup/briefs/potions_potion-buckets.md:115) needs a server row written,potions/potion-buckets #4,,,,
+PETS-02,deferred,no batch row; open writeup test (feature_writeup/pets.md:127) needs a server row written,mod-integration #134,,,,
+PETS-03,deferred,no batch row; open writeup test (feature_writeup/pets.md:128) needs a server row written,mod-integration #131,,,,
+PETS-04,owner,no batch row; writeup test reads as a look (feature_writeup/pets.md:129),mod-integration #132,,,,
+PETS-08,deferred,no batch row; open writeup test (feature_writeup/pets.md:133) needs a server row written,mob-and-block-tweaks #7,,,,
+PETS-11,owner,no batch row; writeup test reads as a look (feature_writeup/pets.md:136),mobs/tweaks #16,,,,
+PETS-14,owner,no batch row; writeup test reads as a look (feature_writeup/pets.md:139),mod-integration #242,,,,
+PETS-16,deferred,no batch row; open writeup test (feature_writeup/pets.md:141) needs a server row written,mod-integration #242,,,,
+PETS-17,owner,no batch row; writeup test reads as a look (feature_writeup/pets.md:142),mod-integration #242,,,,
+PETS-18,deferred,no batch row; open writeup test (feature_writeup/pets.md:143) needs a server row written,mob-and-block-tweaks #17,,,,
+PL-09,deferred,no batch row; open writeup test (feature_writeup/placeable_food.md:181) needs a server row written,"food/placeable #1, ports/fungiport #1",,,,
+PL-10,cut,client cap (4 h): never run,food/placeable #6,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-11-22
+PL-11,owner,no batch row; writeup test reads as a look (feature_writeup/placeable_food.md:186),placeable-food #5,,,,
+PLU-01,owner,no batch row; writeup test reads as a look (feature_writeup/deploy.md:369),tooling/generators-and-tests #12,,,,
+PO-20,owner,no batch row; writeup test reads as a look (feature_writeup/potions.md:278),generators-and-tests #68,,,,
+PO-27,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/potions_potions.md:82),generators-and-tests #68,,,,
+POT-08,deferred,no batch row; open writeup test (feature_writeup/flower_pots.md:321) needs a server row written,blocks/framed-and-decor #5,,,,
+POT-15,owner,no batch row; writeup test reads as a look (feature_writeup/flower_pots.md:293),blocks/flower-pots #12,,,,
+POT-16,deferred,no batch row; open writeup test (feature_writeup/flower_pots.md:308) needs a server row written,"blocks/flower-pots #11, blocks/flower-pots #13, blocks/flower-pots #15, blocks/flower-pots #16, blocks/flower-pots #4, blocks/flower-pots #5, blocks/flower-pots #7, blocks/flower-pots #8",,,,
+POT-20,deferred,no batch row; open writeup test (feature_writeup/flower_pots.md:302) needs a server row written,blocks/flower-pots #1,,,,
+R4-04,deferred,no batch row; open writeup test (feature_writeup/plans_archive/plan_1.0.4.md:385) needs a server row written,gear/camera-bags #1,,,,
+R4-11,deferred,no batch row; open writeup test (feature_writeup/plans_archive/plan_1.0.4.md:399) needs a server row written,gear/camera-bags #1,,,,
+RB-12,owner,no batch row; writeup test reads as a look (feature_writeup/remainder_buffer.md:395),cooking/kitchen #14,,,,
+RB-14,deferred,no batch row; open writeup test (feature_writeup/remainder_buffer.md:401) needs a server row written,"cooking/kitchen #1, cooking/kitchen #13, ports/fungiport #1",,,,
+RB-15,deferred,no batch row; open writeup test (feature_writeup/remainder_buffer.md:404) needs a server row written,food/drinks #17,,,,
+RB-16,deferred,no batch row; open writeup test (feature_writeup/remainder_buffer.md:409) needs a server row written,food/drinks #17,,,,
+RB-17,deferred,no batch row; open writeup test (feature_writeup/remainder_buffer.md:413) needs a server row written,cooking/kitchen #29,,,,
+RC-15,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:436),"dishes/ingredients #1, dishes/ingredients #14, ports/fungiport #1",,,,
+RC-17,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:440),ports/fungiport #1,,,,
+RC-173,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:543),dishes/jams #4,,,,
+RC-177,deferred,no batch row; open writeup test (feature_writeup/briefs/baking_baked-goods.md:155) needs a server row written,items/jars #9,,,,
+RC-178,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/baking_baked-goods.md:360),items/jars #9,,,,
+RC-179,deferred,no batch row; open writeup test (feature_writeup/briefs/baking_baked-goods.md:411) needs a server row written,items/jars #8,,,,
+RC-180,deferred,no batch row; open writeup test (feature_writeup/briefs/baking_baked-goods.md:412) needs a server row written,dishes/jams #8,,,,
+RC-185,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/baking_baked-goods.md:641),dishes/jams #8,,,,
+RC-192,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:480),dishes/ingredients #36,,,,
+RC-55,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:451),"dishes/meals #1, ports/fungiport #1",,,,
+RC-56,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:453),dishes/meals #2,,,,
+RC-62,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:464),dishes/meals #2,,,,
+RC-63,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:465),dishes/meals #3,,,,
+RC-64,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:468),dishes/meals #3,,,,
+RC-65,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:469),dishes/meals #5,,,,
+RC-66,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:474),dishes/meals #4,,,,
+RC-67,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:477),dishes/meals #4,,,,
+RC-68,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:484),dishes/meals #8,,,,
+RC-69,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:485),"dishes/meals #7, ports/fungiport #1",,,,
+RC-70,deferred,no batch row; open writeup test (feature_writeup/recipes_cooking.md:490) needs a server row written,dishes/meals #9,,,,
+RC-71,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:494),"food/drinks #4, ports/fungiport #1",,,,
+RC-72,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:496),food/drinks #4,,,,
+RC-75,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:504),dishes/ingredients #4,,,,
+RC-76,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:508),dishes/ingredients #5,,,,
+RC-77,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:512),dishes/ingredients #2,,,,
+RC-78,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_cooking.md:516),"dishes/ingredients #2, ports/fungiport #1",,,,
+RCL-03,owner,no batch row; writeup test reads as a look (feature_writeup/texture_sources.md:201),metal-and-materials #4,,,,
+RE-28,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/recipes_engineering.md:339),recipes/engineering #5,,,,
+RE-29,deferred,no batch row; open writeup test (feature_writeup/briefs/recipes_engineering.md:340) needs a server row written,recipes/engineering #5,,,,
+RE-30,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/recipes_engineering.md:444),recipes/engineering #5,,,,
+ROLL-25,deferred,no batch row; open writeup test (feature_writeup/roll_delight.md:552) needs a server row written,"largecontent/mod-additions #39, mod-updates #5",,,,
+ROLL-27,owner,no batch row; writeup test reads as a look (feature_writeup/roll_delight.md:554),mod-updates #3,,,,
+RP-06,deferred,no batch row; open writeup test (feature_writeup/recipe_progression.md:172) needs a server row written,recipes/progression #3,,,,
+RP-11,deferred,no batch row; open writeup test (feature_writeup/briefs/recipes_progression.md:164) needs a server row written,food-tuning #39,,,,
+RW-03,deferred,no batch row; open writeup test (feature_writeup/recipes_wood.md:234) needs a server row written,pack/release #4,,,,
+RW-15,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/recipes_wood.md:382),recipes/wood #3,,,,
+RW-16,deferred,no batch row; open writeup test (feature_writeup/briefs/recipes_wood.md:384) needs a server row written,recipes/wood #3,,,,
+RW-17,deferred,no batch row; open writeup test (feature_writeup/briefs/recipes_wood.md:386) needs a server row written,recipes/wood #3,,,,
+RW-18,deferred,no batch row; open writeup test (feature_writeup/briefs/recipes_wood.md:387) needs a server row written,recipes/wood #3,,,,
+RW-20,owner,no batch row; writeup test reads as a look (feature_writeup/recipes_wood.md:256),recipes/wood #3,,,,
+SH-44,deferred,no batch row; open writeup test (feature_writeup/shields.md:515) needs a server row written,gear/shields #5,,,,
+SHB-19,owner,no batch row; writeup test reads as a look (feature_writeup/farming_for_blockheads.md:527),mod-integration #7,,,,
+SN-11,deferred,no batch row; open writeup test (feature_writeup/sticky_notes.md:704) needs a server row written,tooling/scratch-1115-follow-ups #23,,,,
+SN-48,owner,no batch row; writeup test reads as a look (feature_writeup/sticky_notes.md:796),"cooking/kitchen #5, ports/fungiport #1",,,,
+SN-56,deferred,no batch row; open writeup test (feature_writeup/sticky_notes.md:762) needs a server row written,largecontent/stickynotes #7,,,,
+SN-60,deferred,no batch row; open writeup test (feature_writeup/sticky_notes.md:773) needs a server row written,largecontent/stickynotes #7,,,,
+SN-61,deferred,no batch row; open writeup test (feature_writeup/sticky_notes.md:775) needs a server row written,largecontent/stickynotes #7,,,,
+SQ-AC-04,client,"BATCH-FAULT 2026-11-20 01:29 BATCH-FAULT r1120lr, row fixed since (this pass, step E)",gear/tuning #2,tools/scratch_query/batches/r1201d/rows/AC.qb,2026-11-20 01:29 BATCH-FAULT r1120lr,,2026-12-04
+SQ-BBQ-13,cut,client cap (4 h): never run,dishes/meals #58,tools/scratch_query/batches/r1201d/rows/BBQ.qb,,,2026-11-17
+SQ-BBQ2-04,deferred,"open LOOK 2026-12-12 08:47 LOOK r1212w3, no change since: judge the existing log (scratch-judge), no rerun",largecontent/mod-additions #37,tools/scratch_query/batches/r1201d/rows/BBQ2.qb,2026-12-12 08:47 LOOK r1212w3,2026-12-02 08:29,
+SQ-BRA-01,server,"stale: PASS 2026-12-12, change 2026-12-14 (2 days)",gameplay/blockrunner #2,tools/scratch_query/batches/r1201d/rows/BRA.qb,2026-12-12 04:54 PASS r1212w2,2026-12-12 04:54,2026-12-14
+SQ-BRA-03,server,"stale: PASS 2026-12-14, change 2026-12-14 (0 days)",gameplay/blockrunner #2,tools/scratch_query/batches/r1201d/rows/BRA.qb,2026-12-14 07:47 PASS r1213b4,2026-12-14 07:47,2026-12-14
+SQ-BRA-05,server,"stale: PASS 2026-11-30, change 2026-12-05 (5 days)",blockrunner #19,tools/scratch_query/batches/r1201d/rows/BRA.qb,2026-11-30 05:37 PASS r1130pubr,2026-11-30 05:37,2026-12-05
+SQ-CBO-13,server,"stale: PASS 2026-12-16, change 2026-12-16 (0 days)",mod-integration #138,tools/scratch_query/batches/r1201d/rows/CBO.qb,2026-12-16 18:04 PASS r1216t,2026-12-16 18:04,2026-12-16
+SQ-CCO-12b,server,"stale: PASS 2026-12-01, change 2026-12-09 (8 days)","creative-common-publish #16, wthit #17",tools/scratch_query/batches/r1201d/rows/CCO.qb,2026-12-01 13:04 PASS r1130w2,2026-12-01 13:04,2026-12-09
+SQ-CCO-12c,server,"stale: PASS 2026-12-01, change 2026-12-09 (8 days)","creative-common-publish #16, wthit #17",tools/scratch_query/batches/r1201d/rows/CCO.qb,2026-12-01 13:06 PASS r1130w2,2026-12-01 13:06,2026-12-09
+SQ-CCO-12d,server,"stale: PASS 2026-12-01, change 2026-12-16 (15 days)","creative-common-publish #16, wthit #17",tools/scratch_query/batches/r1201d/rows/CCO.qb,2026-12-01 13:07 PASS r1130w2,2026-12-01 13:07,2026-12-16
+SQ-CCO-12e,server,"stale: PASS 2026-12-01, change 2026-12-09 (8 days)","creative-common-publish #16, wthit #17",tools/scratch_query/batches/r1201d/rows/CCO.qb,2026-12-01 13:09 PASS r1130w2,2026-12-01 13:09,2026-12-09
+SQ-CCO-12f,server,"stale: PASS 2026-12-01, change 2026-12-09 (8 days)","creative-common-publish #16, wthit #17",tools/scratch_query/batches/r1201d/rows/CCO.qb,2026-12-01 13:11 PASS r1130w2,2026-12-01 13:11,2026-12-09
+SQ-CEQ-08,server,"stale: PASS 2026-11-30, change 2026-12-17 (17 days)",gear-tuning #2,tools/scratch_query/batches/r1201d/rows/CEQ.qb,2026-11-30 14:35 PASS r1130w2,2026-11-30 14:35,2026-12-17
+SQ-CGE-17,server,"stale: PASS 2026-11-30, change 2026-12-18 (18 days)",creative-common-publish #16,tools/scratch_query/batches/r1201d/rows/CGE.qb,2026-11-30 08:25 PASS r1130pubr2,2026-11-30 08:25,2026-12-18
+SQ-CMP-29,server,"stale: PASS 2026-12-13, change 2026-12-16 (3 days)",creative-compat-publish #7,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-12-13 05:27 PASS r1212L,2026-12-13 05:27,2026-12-16
+SQ-CMP-40,server,"stale: PASS 2026-11-30, change 2026-11-30 (0 days)",creative-compat-publish #26,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-11-30 02:16 PASS r1130pub,2026-11-30 02:16,2026-11-30
+SQ-CMP-44,server,"stale: PASS 2026-12-13, change 2026-12-17 (4 days)",creative-compat-publish #27,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-12-13 05:50 PASS r1212L,2026-12-13 05:50,2026-12-17
+SQ-CMP-45,server,"stale: PASS 2026-12-13, change 2026-12-17 (4 days)",creative-compat-publish #27,tools/scratch_query/batches/r1201d/rows/CMP.qb,2026-12-13 05:54 PASS r1212L,2026-12-13 05:54,2026-12-17
+SQ-CSN-01,server,"stale: PASS 2026-12-13, change 2026-12-14 (1 days)",creativesplit/namespace #13,tools/scratch_query/batches/r1201d/rows/CNS.qb,2026-12-13 00:31 PASS r1212L,2026-12-13 00:31,2026-12-14
+SQ-CSN-02,server,"stale: PASS 2026-12-13, change 2026-12-14 (1 days)",creativesplit/namespace #13,tools/scratch_query/batches/r1201d/rows/CNS.qb,2026-12-13 00:31 PASS r1212L,2026-12-13 00:31,2026-12-14
+SQ-DA-01,server,"stale: PASS 2026-12-12, change 2026-12-17 (5 days)",dishes/ocean #1,tools/scratch_query/batches/r1201d/rows/OR1120.qb,2026-12-12 07:57 PASS r1212w3,2026-12-12 07:57,2026-12-17
+SQ-DA-03,server,"stale: PASS 2026-12-12, change 2026-12-17 (5 days)",dishes/ocean #1,tools/scratch_query/batches/r1201d/rows/OR1120.qb,2026-12-12 07:58 PASS r1212w3,2026-12-12 07:58,2026-12-17
+SQ-DCM-02,server,"stale: PASS 2026-11-30, change 2026-12-04 (4 days)",generators-and-tests #47,tools/scratch_query/batches/r1201d/rows/DCM.qb,2026-11-30 15:33 PASS r1130w2r3,2026-11-30 15:33,2026-12-04
+SQ-EF-02,deferred,"open LOOK 2026-12-10 16:59 LOOK r1210s1, no change since: judge the existing log (scratch-judge), no rerun",structures/earthfill #16,tools/scratch_query/batches/r1201d/rows/EF.qb,2026-12-10 16:59 LOOK r1210s1,,
+SQ-EF-05,owner,@owner row,"structures/earthfill #17, structures/earthfill #3",tools/scratch_query/batches/r1201d/rows/EF.qb,2026-12-12 11:18 LOOK r1212w4,,
+SQ-EF-08,deferred,"BATCH-FAULT 2026-12-10 12:00 BATCH-FAULT r1210ur, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)",structures/earthfill #16,tools/scratch_query/batches/r1201d/rows/EF.qb,2026-12-10 12:00 BATCH-FAULT r1210ur,,
+SQ-EFB-09,server,HARNESS 2026-12-18 04:00 HARNESS r1217bf: run again,server-stability #2,tools/scratch_query/batches/r1201d/rows/EFB.qb,2026-12-18 04:00 HARNESS r1217bf,2026-12-17 01:23,2026-12-05
+SQ-EFB-10,deferred,"open LOOK 2026-12-18 04:03 LOOK r1217bf, no change since: judge the existing log (scratch-judge), no rerun",server-stability #2,tools/scratch_query/batches/r1201d/rows/EFB.qb,2026-12-18 04:03 LOOK r1217bf,2026-12-12 18:42,2026-12-05
+SQ-EFB-21,deferred,"BATCH-FAULT 2026-12-18 04:30 BATCH-FAULT r1217bf, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)","structures/earthfill #18, structures/earthfill #19",tools/scratch_query/batches/r1201d/rows/EFB.qb,2026-12-18 04:30 BATCH-FAULT r1217bf,2026-12-14 14:35,2026-12-14
+SQ-ELB-06,deferred,draft row (no steps): write the steps first,effects #31,tools/scratch_query/batches/r1206/shock.qb,,,2026-12-04
+SQ-ELB-39,deferred,draft row (no steps): write the steps first,electrified-blocks #8,tools/scratch_query/batches/r1210/elb.qb,,,2026-12-10
+SQ-FF-11,server,"stale: PASS 2026-12-13, change 2026-12-16 (3 days)",dishes/meals #5,tools/scratch_query/batches/r1201d/rows/FF.qb,2026-12-13 01:54 PASS r1212L,2026-12-13 01:54,2026-12-16
+SQ-FF-12,server,"stale: PASS 2026-12-13, change 2026-12-16 (3 days)",dishes/meals #5,tools/scratch_query/batches/r1201d/rows/FF.qb,2026-12-13 01:55 PASS r1212L,2026-12-13 01:55,2026-12-16
+SQ-FF-13,server,"stale: PASS 2026-12-12, change 2026-12-16 (4 days)",baking/baked-goods #25,tools/scratch_query/batches/r1201d/rows/FF.qb,2026-12-12 08:06 PASS r1212w3,2026-12-12 08:06,2026-12-16
+SQ-FGD-12,owner,newest verdict OWNER (2026-12-13 09:35 OWNER r1212L),ports/fungiport #1,tools/scratch_query/batches/r1201d/rows/RD.qb,2026-12-13 09:35 OWNER r1212L,2026-12-01 08:24,
+SQ-FGD-22,server,"BATCH-FAULT 2026-12-09 03:47 BATCH-FAULT r1209ff, row fixed since (qlatest bf_fixed)",ports/fungiport #1,tools/scratch_query/batches/r1205/S2_fungi_food.qb,2026-12-09 03:47 BATCH-FAULT r1209ff,,2026-11-06
+SQ-FN-04,server,"stale: PASS 2026-12-10, change 2026-12-13 (3 days)",dishes/ocean #1,tools/scratch_query/batches/r1201d/rows/RD.qb,2026-12-10 15:30 PASS r1210s1,2026-12-10 15:30,2026-12-13
+SQ-FP-03,deferred,draft row (no steps): write the steps first,ports/fungiport #1,tools/scratch_query/batches/r1205/S4_drafts.qb,,,
+SQ-FTH-27,server,"stale: PASS 2026-12-01, change 2026-12-17 (16 days)",mod-integration #39,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-01 09:47 PASS r1130w2,2026-12-01 09:47,2026-12-17
+SQ-FTH-28,server,"stale: PASS 2026-12-01, change 2026-12-17 (16 days)",mod-integration #39,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-01 09:48 PASS r1130w2,2026-12-01 09:48,2026-12-17
+SQ-FTH-29,server,"stale: PASS 2026-12-01, change 2026-12-17 (16 days)",mod-integration #39,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-01 10:25 PASS r1201w2r2,2026-12-01 10:25,2026-12-17
+SQ-FTH-30,server,"stale: PASS 2026-12-01, change 2026-12-17 (16 days)",mod-integration #39,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-01 09:49 PASS r1130w2,2026-12-01 09:49,2026-12-17
+SQ-FTH-31,server,"stale: PASS 2026-12-01, change 2026-12-17 (16 days)",mod-integration #39,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-01 09:50 PASS r1130w2,2026-12-01 09:50,2026-12-17
+SQ-FTH-32,server,"stale: PASS 2026-12-02, change 2026-12-02 (0 days)",mod-integration #38,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-02 09:19 PASS r1201d,2026-12-02 09:19,2026-12-02
+SQ-FTH-37,server,"FAIL 2026-12-03 13:39 FAIL r1203c, code changed 2026-12-09",mod-integration #40,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-03 13:39 FAIL r1203c,,2026-12-09
+SQ-FTH-39,server,"stale: PASS 2026-12-03, change 2026-12-17 (14 days)",mod-integration #41,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-03 00:32 PASS r1203a,2026-12-03 00:32,2026-12-17
+SQ-FTH-40,server,"stale: PASS 2026-12-03, change 2026-12-17 (14 days)",mod-integration #41,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-03 00:40 PASS r1203a,2026-12-03 00:40,2026-12-17
+SQ-FTH-41,server,"stale: PASS 2026-12-03, change 2026-12-17 (14 days)",mod-integration #41,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-03 00:33 PASS r1203a,2026-12-03 00:33,2026-12-17
+SQ-FTH-43,server,"stale: PASS 2026-12-03, change 2026-12-17 (14 days)",mod-integration #41,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-03 00:35 PASS r1203a,2026-12-03 00:35,2026-12-17
+SQ-FTH-44,server,"stale: PASS 2026-12-03, change 2026-12-17 (14 days)",mod-integration #41,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-03 00:36 PASS r1203a,2026-12-03 00:36,2026-12-17
+SQ-FTH-45,server,"stale: PASS 2026-12-03, change 2026-12-17 (14 days)",mod-integration #41,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-03 00:38 PASS r1203a,2026-12-03 00:38,2026-12-17
+SQ-FTH-50,server,"stale: PASS 2026-12-01, change 2026-12-17 (16 days)",mod-integration #39,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-01 09:51 PASS r1130w2,2026-12-01 09:51,2026-12-17
+SQ-FTH-51,server,"stale: PASS 2026-12-03, change 2026-12-17 (14 days)",mod-integration #39,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-03 00:22 PASS r1203a,2026-12-03 00:22,2026-12-17
+SQ-FTH-53,server,"stale: PASS 2026-12-01, change 2026-12-17 (16 days)",mod-integration #39,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-01 10:25 PASS r1201w2r2,2026-12-01 10:25,2026-12-17
+SQ-FTH-64,server,"stale: PASS 2026-12-02, change 2026-12-05 (3 days)","mod-integration #51, mod-integration #53",tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-02 08:41 PASS r1201d,2026-12-02 08:41,2026-12-05
+SQ-FTH-64b,server,"stale: PASS 2026-12-02, change 2026-12-05 (3 days)",mod-integration #51,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-02 08:41 PASS r1201d,2026-12-02 08:41,2026-12-05
+SQ-FTH-64c,server,"stale: PASS 2026-12-02, change 2026-12-05 (3 days)",mod-integration #51,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-02 08:41 PASS r1201d,2026-12-02 08:41,2026-12-05
+SQ-FTH-64e,server,"stale: PASS 2026-12-02, change 2026-12-05 (3 days)",mod-integration #51,tools/scratch_query/batches/r1201d/rows/FTH.qb,2026-12-02 08:41 PASS r1201d,2026-12-02 08:41,2026-12-05
+SQ-IP-34,deferred,"open LOOK 2026-12-12 18:27 LOOK r1212w6, no change since: judge the existing log (scratch-judge), no rerun",item-physics #16,tools/scratch_query/batches/r1206/ip2.qb,2026-12-12 18:27 LOOK r1212w6,2026-12-06 04:19,2026-12-09
+SQ-IP-49,server,HARNESS 2026-12-12 18:28 HARNESS r1212w6: run again,items/item-physics #7,tools/scratch_query/batches/r1206/ip2.qb,2026-12-12 18:28 HARNESS r1212w6,,2026-12-09
+SQ-IP-50,deferred,"BATCH-FAULT 2026-12-12 18:30 BATCH-FAULT r1212w6, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)",items/item-physics #7,tools/scratch_query/batches/r1206/ip2.qb,2026-12-12 18:30 BATCH-FAULT r1212w6,,2026-12-09
+SQ-MDP-05,server,"stale: PASS 2026-12-02, change 2026-12-02 (0 days)",generators-and-tests #47,tools/scratch_query/batches/r1201d/rows/RD.qb,2026-12-02 08:44 PASS r1201d,2026-12-02 08:44,2026-12-02
+SQ-META31-04,deferred,"open LOOK 2026-12-10 15:59 LOOK r1210s1, no change since: judge the existing log (scratch-judge), no rerun",structures/metas #11,tools/scratch_query/batches/r1201d/rows/META31.qb,2026-12-10 15:59 LOOK r1210s1,,
+SQ-MS-01,server,"FAIL 2026-12-11 17:21 FAIL r1211w3db, code changed 2026-12-14",mobs/spawns #1,tools/scratch_query/batches/r1205/S1_spawns.qb,2026-12-11 17:21 FAIL r1211w3db,,2026-12-14
+SQ-MS-02,server,HARNESS 2026-12-11 17:24 HARNESS r1211w3db: run again,mobs/spawns #1,tools/scratch_query/batches/r1205/S1_spawns.qb,2026-12-11 17:24 HARNESS r1211w3db,,2026-12-14
+SQ-NP-01,deferred,"BATCH-FAULT 2026-12-12 23:50 BATCH-FAULT r1212Lreh, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)",gameplay/tnt-and-portal #4,tools/scratch_query/batches/r1205/S1_portal.qb,2026-12-12 23:50 BATCH-FAULT r1212Lreh,,2026-12-13
+SQ-NW-05,deferred,"BATCH-FAULT 2026-12-10 11:08 BATCH-FAULT r1210u, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)",biomes/netherblocks #1,tools/scratch_query/batches/r1205/S3_b_nether.qb,2026-12-10 11:08 BATCH-FAULT r1210u,,2026-11-10
+SQ-OXD-15,cut,"client cap (4 h): stale: PASS 2026-12-10, change 2026-12-16 (6 days)",mod-integration #28,tools/scratch_query/batches/r1201d/rows/OXD.qb,2026-12-10 05:34 PASS r1210pb,2026-12-10 05:34,2026-12-16
+SQ-OXD-18,deferred,draft row (no steps): write the steps first,mod-integration #28,tools/scratch_query/batches/r1210/oxd.qb,,,2026-11-25
+SQ-PL-01,server,"stale: PASS 2026-12-12, change 2026-12-13 (1 days)",ports/fungiport #1,tools/scratch_query/batches/r1201d/rows/PL.qb,2026-12-12 08:10 PASS r1212w3,2026-12-12 08:10,2026-12-13
+SQ-PRT-01,server,"stale: PASS 2026-12-03, change 2026-12-17 (14 days)",tnt-and-portal #40,tools/scratch_query/batches/r1201d/rows/IP.qb,2026-12-03 00:47 PASS r1203a,2026-12-03 00:47,2026-12-17
+SQ-PST-03,server,"stale: PASS 2026-12-16, change 2026-12-16 (0 days)",creative-calendar #1,tools/scratch_query/batches/r1201d/rows/PSU.qb,2026-12-16 19:34 PASS r1216t,2026-12-16 19:34,2026-12-16
+SQ-PST-08,server,"stale: PASS 2026-12-13, change 2026-12-16 (3 days)",creative-calendar #1,tools/scratch_query/batches/r1201d/rows/PSU.qb,2026-12-13 03:39 PASS r1212L,2026-12-13 03:39,2026-12-16
+SQ-PST-09c,server,"stale: PASS 2026-12-16, change 2026-12-16 (0 days)",conventions #28,tools/scratch_query/batches/r1201d/rows/PSU.qb,2026-12-16 17:03 PASS r1216sr,2026-12-16 17:03,2026-12-16
+SQ-PST-10c,server,"stale: PASS 2026-12-16, change 2026-12-16 (0 days)","conventions #28, creative-calendar #1",tools/scratch_query/batches/r1201d/rows/PSU.qb,2026-12-16 10:31 PASS r1216s,2026-12-16 10:31,2026-12-16
+SQ-PST-11,server,"stale: PASS 2026-12-13, change 2026-12-16 (3 days)",creative-calendar #1,tools/scratch_query/batches/r1201d/rows/PSU.qb,2026-12-13 03:41 PASS r1212L,2026-12-13 03:41,2026-12-16
+SQ-PST-11b,server,"stale: PASS 2026-12-16, change 2026-12-16 (0 days)",creative-calendar #1,tools/scratch_query/batches/r1201d/rows/PSU.qb,2026-12-16 19:36 PASS r1216t,2026-12-16 19:36,2026-12-16
+SQ-QN-02,server,never run,farming/wild-crops #9,tools/scratch_query/batches/r1201d/rows/QN.qb,,,2026-12-16
+SQ-RFX-35,server,"stale: PASS 2026-12-01, change 2026-12-13 (12 days)",publish-readiness #6,tools/scratch_query/batches/r1201d/rows/RFX.qb,2026-12-01 11:18 PASS r1130w2,2026-12-01 11:18,2026-12-13
+SQ-RPI-92,server,"stale: PASS 2026-11-30, change 2026-12-06 (6 days)",raspberry-pie-publish #11,tools/scratch_query/batches/r1201d/rows/RP.qb,2026-11-30 04:45 PASS r1130pub,2026-11-30 04:45,2026-12-06
+SQ-SMK-01,server,"stale: PASS 2026-12-02, change 2026-12-05 (3 days)",generators-and-tests #40,tools/scratch_query/batches/r1201d/rows/SMK.qb,2026-12-02 00:33 PASS r1201d,2026-12-02 00:33,2026-12-05
+SQ-SPFX-06,server,"stale: PASS 2026-12-01, change 2026-12-16 (15 days)",mod-updates #3,tools/scratch_query/batches/r1201d/rows/SPFX.qb,2026-12-01 05:46 PASS r1130w2,2026-12-01 05:46,2026-12-16
+SQ-SPFX-07,server,"stale: PASS 2026-12-12, change 2026-12-16 (4 days)",creativesplit/regression #18,tools/scratch_query/batches/r1201d/rows/SPFX.qb,2026-12-12 08:41 PASS r1212w3,2026-12-12 08:41,2026-12-16
+SQ-STRS-01,deferred,"open LOOK 2026-12-07 00:46 LOOK r1206pr, no change since: judge the existing log (scratch-judge), no rerun","performance-and-server #32, performance-and-server #33",tools/scratch_query/batches/r1206pr/wg.qb,2026-12-07 00:46 LOOK r1206pr,,
+SQ-STRS-04,deferred,"open LOOK 2026-12-07 00:54 LOOK r1206pr, no change since: judge the existing log (scratch-judge), no rerun","performance-and-server #32, performance-and-server #33",tools/scratch_query/batches/r1206pr/wg.qb,2026-12-07 00:54 LOOK r1206pr,,
+SQ-SY-21,server,never run,crops #58,tools/scratch_query/batches/r1201d/rows/SY.qb,,,2026-11-18
+SQ-TER-02,owner,@owner row,structures/earthfill #17,tools/scratch_query/batches/r1201d/rows/TER.qb,2026-12-12 09:30 OWNER r1212w4,,
+SQ-TER-05,deferred,"open LOOK 2026-12-10 11:35 LOOK r1210u, no change since: judge the existing log (scratch-judge), no rerun",structures/earthfill #17,tools/scratch_query/batches/r1201d/rows/TER.qb,2026-12-10 11:35 LOOK r1210u,,
+SQ-TI-00,server,"stale: PASS 2026-12-16, change 2026-12-16 (0 days)",mod-integration #2,tools/scratch_query/batches/r1201d/rows/RD.qb,2026-12-16 20:12 PASS r1216t,2026-12-16 20:12,2026-12-16
+SQ-TIE-01,server,"stale: PASS 2026-12-13, change 2026-12-14 (1 days)",structures/rates-and-groups #13,tools/scratch_query/batches/r1201d/rows/IP.qb,2026-12-13 07:08 PASS r1212L,2026-12-13 07:08,2026-12-14
+SQ-TP-17,cut,client cap (4 h): never run,gameplay/tnt-and-portal #8,tools/scratch_query/batches/r1201d/rows/TP.qb,,,
+SQ-TSY-01,deferred,"BATCH-FAULT 2026-11-27 00:47 BATCH-FAULT r1126q2a, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)","food/seasoning #21, tooling/generators-and-tests #6",tools/scratch_query/batches/r1201d/rows/TSY.qb,2026-11-27 00:47 BATCH-FAULT r1126q2a,,
+SQ-TSY-02,cut,client cap (4 h): never run,food/seasoning #21,tools/scratch_query/batches/r1201d/rows/TSY.qb,,,
+SQ-VH-06c,deferred,"FAIL 2026-12-16 17:22 FAIL r1216sr, no code change since: waits on its product fix",farming/wild-crops #9,tools/scratch_query/batches/r1201d/rows/VH.qb,2026-12-16 17:22 FAIL r1216sr,,2026-11-22
+SQ-WG-01,deferred,"open LOOK 2026-12-10 10:55 LOOK r1210u, no change since: judge the existing log (scratch-judge), no rerun",worldgen/biomes #1,tools/scratch_query/batches/r1205/S4_biome.qb,2026-12-10 10:55 LOOK r1210u,,2026-11-17
+SRM-42,server,"stale: PASS 2026-12-14, change 2026-12-14 (0 days)",mod-integration #163,tools/scratch_query/batches/r1206cs/snow.qb,2026-12-14 05:46 PASS r1213b2,2026-12-14 05:46,2026-12-14
+SRM-43,server,"stale: PASS 2026-12-14, change 2026-12-14 (0 days)",mod-integration #163,tools/scratch_query/batches/r1206cs/snow.qb,2026-12-14 05:48 PASS r1213b2,2026-12-14 05:48,2026-12-14
+SRM-44,owner,no batch row; writeup test reads as a look (feature_writeup/snow_real_magic.md:565),mod-integration #163,,,,
+ST-115,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:3554) needs a server row written,ports/fungiport #1,,,,
+ST-133,deferred,no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:477) needs a server row written,structures/rates-and-groups #7,,,,
+ST-135,deferred,no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:422) needs a server row written,ports/fungiport #1,,,,
+ST-191,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:3686) needs a server row written,structures/testing #2,,,,
+ST-198,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:3709) needs a server row written,structures/testing #2,,,,
+ST-218,deferred,no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:271) needs a server row written,"structures/rates-and-groups #13, structures/rates-and-groups #3",,,,
+ST-225,deferred,no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:561) needs a server row written,structures/testing #2,,,,
+ST-227,deferred,no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:565) needs a server row written,structures/testing #2,,,,
+ST-228,deferred,no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:628) needs a server row written,structures/testing #2,,,,
+ST-234,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:1751) needs a server row written,structures/terrain #7,,,,
+ST-238,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:1891) needs a server row written,structures/earthfill #17,,,,
+ST-294,deferred,no batch row; open writeup test (feature_writeup/briefs/structures_contents.md:466) needs a server row written,items/item-physics #4,,,,
+ST-295,deferred,no batch row; open writeup test (feature_writeup/briefs/structures_contents.md:469) needs a server row written,items/item-physics #4,,,,
+ST-300,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:2017) needs a server row written,structures/terrain #1,,,,
+ST-305,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:2025) needs a server row written,structures/terrain #6,,,,
+ST-306,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:2151) needs a server row written,structures/metas #8,,,,
+ST-307,owner,no batch row; writeup test reads as a look (feature_writeup/structure_tuning.md:2154),"structures/metas #9, structures/sky #2",,,,
+ST-308,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:2156) needs a server row written,structures/metas #9,,,,
+ST-309,owner,no batch row; writeup test reads as a look (feature_writeup/structure_tuning.md:2158),"structures/metas #1, structures/metas #9",,,,
+ST-310,owner,no batch row; writeup test reads as a look (feature_writeup/structure_tuning.md:2160),structures/metas #7,,,,
+ST-312,owner,no batch row; writeup test reads as a look (feature_writeup/structure_tuning.md:2165),structures/metas #9,,,,
+ST-315,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:2182) needs a server row written,structures/metas #8,,,,
+ST-316,owner,no batch row; writeup test reads as a look (feature_writeup/structure_tuning.md:2171),structures/metas #9,,,,
+ST-319,owner,no batch row; writeup test reads as a look (feature_writeup/structure_tuning.md:2176),structures/metas #9,,,,
+ST-320,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:2179) needs a server row written,structures/contents #3,,,,
+ST-327,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:2319) needs a server row written,structures/contents #3,,,,
+ST-328,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:1954) needs a server row written,structures/earthfill #18,,,,
+ST-335,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:2335) needs a server row written,items/item-physics #4,,,,
+ST-65,deferred,no batch row; open writeup test (feature_writeup/structure_tuning.md:3718) needs a server row written,structures/testing #2,,,,
+STL-16,deferred,no batch row; open writeup test (feature_writeup/stepstool.md:96) needs a server row written,cooking/kitchen #17,,,,
+STRS-30,deferred,no batch row; open writeup test (feature_writeup/perf_stress.md:69) needs a server row written,performance-and-server #31,,,,
+STRS-32,deferred,no batch row; open writeup test (feature_writeup/perf_stress.md:73) needs a server row written,performance-and-server #31,,,,
+STRS-35,deferred,no batch row; open writeup test (feature_writeup/perf_stress.md:84) needs a server row written,performance-and-server #37,,,,
+STRS-36,deferred,no batch row; open writeup test (feature_writeup/perf_stress.md:87) needs a server row written,performance-and-server #37,,,,
+STRS-40,deferred,no batch row; open writeup test (feature_writeup/perf_stress.md:88) needs a server row written,performance-and-server #39,,,,
+TI-29,deferred,no batch row; open writeup test (feature_writeup/time.md:666) needs a server row written,gameplay/time #1,,,,
+TI-30,cut,client cap (4 h): never run,gameplay/time #5,tools/scratch_query/batches/r1217/client.qb,,,
+TN-01,deferred,no batch row; open writeup test (feature_writeup/tnt_shrapnel.md:108) needs a server row written,gameplay/tnt-and-portal #1,,,,
+TN-03,deferred,no batch row; open writeup test (feature_writeup/tnt_shrapnel.md:111) needs a server row written,tnt-and-portal #41,,,,
+TN-10,deferred,no batch row; open writeup test (feature_writeup/tnt_shrapnel.md:120) needs a server row written,gameplay/tnt-and-portal #1,,,,
+TT-19,owner,no batch row; writeup test reads as a look (feature_writeup/tooltips.md:336),ui/tooltips #4,,,,
+TT-30,owner,no batch row; writeup test reads as a look (feature_writeup/tooltips.md:347),ui/tooltips #4,,,,
+TT-39,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/ui_tooltips.md:301),ui/tooltips #5,,,,
+TT-40,owner,no batch row; writeup test reads as a look (feature_writeup/tooltips.md:353),ui/tooltips #8,,,,
+TT-41,owner,no batch row; writeup test reads as a look (feature_writeup/tooltips.md:356),ui/tooltips #9,,,,
+TT-42,owner,no batch row; writeup test reads as a look (feature_writeup/tooltips.md:359),gameplay/blockrunner #6,,,,
+TT-43,cut,client cap (4 h): never run,largecontent/mod-additions #35,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-12-05
+TT-44,cut,client cap (4 h): never run,largecontent/mod-additions #35,tools/scratch_query/batches/r1208/client_tail.qb,,,2026-12-05
+UPW-01,deferred,no batch row; open writeup test (feature_writeup/agent_notes/missing-upstream-warning.md:77) needs a server row written,publish-readiness #12,,,,
+UPW-02,deferred,no batch row; open writeup test (feature_writeup/agent_notes/missing-upstream-warning.md:81) needs a server row written,publish-readiness #12,,,,
+VB-01,deferred,no batch row; open writeup test (feature_writeup/alcohol_part_b.md:1335) needs a server row written,alcohol/vineryport #1,,,,
+VB-67,deferred,no batch row; open writeup test (feature_writeup/alcohol_part_b.md:1395) needs a server row written,alcohol/vineryport #10,,,,
+VB-71,owner,no batch row; writeup test reads as a look (feature_writeup/alcohol_part_b.md:1399),alcohol/vineryport #10,,,,
+VB-72,owner,no batch row; writeup test reads as a look (feature_writeup/alcohol_part_b.md:1400),alcohol/vineryport #10,,,,
+VB-75,owner,no batch row; writeup test reads as a look (feature_writeup/alcohol_part_b.md:1403),alcohol/vineryport #10,,,,
+VB-84,owner,no batch row; writeup test reads as a look (feature_writeup/alcohol_part_b.md:1412),alcohol/vineryport #16,,,,
+VB-92,owner,no batch row; writeup test reads as a look (feature_writeup/alcohol_part_b.md:1420),alcohol/vineryport #16,,,,
+VB-93,deferred,no batch row; open writeup test (feature_writeup/alcohol_part_b.md:1421) needs a server row written,alcohol/vineryport #7,,,,
+VB-94,deferred,no batch row; open writeup test (feature_writeup/alcohol_part_b.md:1426) needs a server row written,alcohol/vineryport #7,,,,
+VB-98,deferred,no batch row; open writeup test (feature_writeup/alcohol_part_b.md:1425) needs a server row written,"alcohol/vineryport #1, alcohol/vineryport #14",,,,
+VD-02,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:570) needs a server row written,ports/fungiport #1,,,,
+VD-03,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:571) needs a server row written,ports/fungiport #1,,,,
+VD-06,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:575) needs a server row written,ports/fungiport #1,,,,
+VD-17,owner,no batch row; writeup test reads as a look (feature_writeup/veggies_delight.md:596),ports/fungiport #1,,,,
+VD-21,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:600) needs a server row written,ports/fungiport #1,,,,
+VD-32,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:636) needs a server row written,ports/fungiport #1,,,,
+VD-33,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:637) needs a server row written,ports/fungiport #1,,,,
+VD-40,owner,no batch row; writeup test reads as a look (feature_writeup/veggies_delight.md:643),ports/fungiport #1,,,,
+VD-41,owner,no batch row; writeup test reads as a look (feature_writeup/veggies_delight.md:645),ports/veggiesport #3,,,,
+VD-42,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:580) needs a server row written,ports/veggiesport #4,,,,
+VD-43,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:582) needs a server row written,ports/veggiesport #4,,,,
+VD-47,owner,no batch row; writeup test reads as a look (feature_writeup/veggies_delight.md:612),merges/dishes #1,,,,
+VD-48,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:614) needs a server row written,merges/dishes #2,,,,
+VD-49,owner,no batch row; writeup test reads as a look (feature_writeup/veggies_delight.md:617),merges/dishes #3,,,,
+VD-51,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:621) needs a server row written,creativedelight/members #30,,,,
+VD-54,deferred,no batch row; open writeup test (feature_writeup/veggies_delight.md:630) needs a server row written,creativedelight/members #30,,,,
+VH-36,owner,no batch row; writeup test reads as a look (feature_writeup/visceral_heap.md:191),mod-integration #77,,,,
+VTD-10,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:749) needs a server row written,ports/fungiport #1,,,,
+VTD-24,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:767) needs a server row written,ports/fungiport #1,,,,
+VTD-25,owner,no batch row; writeup test reads as a look (feature_writeup/vintage_delight.md:769),"ports/fungiport #1, tooltips #24",,,,
+VTD-26,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:770) needs a server row written,ports/fungiport #1,,,,
+VTD-32,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:778) needs a server row written,ports/fungiport #1,,,,
+VTD-32a,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:780) needs a server row written,ports/fungiport #1,,,,
+VTD-35,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:782) needs a server row written,ports/fungiport #1,,,,
+VTD-40,owner,no batch row; writeup test reads as a look (feature_writeup/vintage_delight.md:789),ports/fungiport #1,,,,
+VTD-45,owner,no batch row; writeup test reads as a look (feature_writeup/vintage_delight.md:791),ports/fungiport #1,,,,
+VTD-46,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:792) needs a server row written,creativedelight/members #32,,,,
+VTD-47,owner,no batch row; writeup test reads as a look (feature_writeup/vintage_delight.md:742),"ports/fungiport #1, ports/vintageport #11",,,,
+VTD-48,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:797) needs a server row written,"ports/fungiport #1, ports/vintageport #3",,,,
+VTD-52,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:809) needs a server row written,"ports/fungiport #1, ports/vintageport #3",,,,
+VTD-53,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:811) needs a server row written,ports/fungiport #1,,,,
+VTD-55,owner,no batch row; writeup test reads as a look (feature_writeup/vintage_delight.md:857),dishes/pickles-and-ferments #1,,,,
+VTD-65,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/ports_vintageport.md:41),ports/vintageport #11,,,,
+VTD-69,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/ports_vintageport.md:129),ports/vintageport #15,,,,
+VTD-70,deferred,no batch row; open writeup test (feature_writeup/briefs/ports_vintageport.md:153) needs a server row written,ports/vintageport #16,,,,
+VTD-71,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/ports_vintageport.md:172),ports/vintageport #17,,,,
+VTD-77,owner,no batch row; writeup test reads as a look (feature_writeup/vintage_delight.md:839),food/seasoning #7,,,,
+VTD-79,owner,no batch row; writeup test reads as a look (feature_writeup/vintage_delight.md:795),creativedelight/members #32,,,,
+VTD-82,owner,no batch row; writeup test reads as a look (feature_writeup/vintage_delight.md:870),jei/jei-coverage #15,,,,
+VTD-83,owner,no batch row; writeup test reads as a look (feature_writeup/vintage_delight.md:872),"merges/dishes #9, textures/merges #4",,,,
+VTD-84,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:875) needs a server row written,"merges/dishes #7, textures/merges #3",,,,
+VTD-85,deferred,no batch row; open writeup test (feature_writeup/vintage_delight.md:878) needs a server row written,"merges/dishes #7, textures/merges #3",,,,
+VTD-87,cut,client cap (4 h): never run,dishes/pickles-and-ferments #6,tools/scratch_query/batches/r1208/client_tail.qb,,,
+WE-25,owner,no batch row; writeup test reads as a look (feature_writeup/weather.md:583),seasons #2,,,,
+WE-36,owner,no batch row; writeup test reads as a look (feature_writeup/weather.md:604),"seasons #1, seasons #2",,,,
+WG-08,deferred,no batch row; open writeup test (feature_writeup/biome_tuning.md:312) needs a server row written,worldgen/biomes #1,,,,
+WG-09,deferred,no batch row; open writeup test (feature_writeup/biome_tuning.md:314) needs a server row written,worldgen/biomes #1,,,,
+WG-13,deferred,no batch row; open writeup test (feature_writeup/biome_tuning.md:323) needs a server row written,worldgen/biomes #1,,,,
+WL-24,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:464) needs a server row written,ui/wthit #5,,,,
+WL-25,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:470) needs a server row written,ui/wthit #6,,,,
+WL-28,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:479) needs a server row written,ui/wthit #6,,,,
+WL-29,owner,no batch row; writeup test reads as a look (feature_writeup/wthit_lines.md:481),ui/wthit #7,,,,
+WL-30,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:484) needs a server row written,ui/wthit #7,,,,
+WL-31,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:524) needs a server row written,"ports/fungiport #1, ui/wthit #1",,,,
+WL-32,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:488) needs a server row written,"cooking/kitchen #3, ports/fungiport #1",,,,
+WL-33,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:491) needs a server row written,"cooking/kitchen #3, ports/fungiport #1",,,,
+WL-34,owner,no batch row; writeup test reads as a look (feature_writeup/briefs/ui_wthit.md:54),gameplay/misc #6,,,,
+WL-36,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:502) needs a server row written,gameplay/misc #6,,,,
+WL-37,owner,no batch row; writeup test reads as a look (feature_writeup/wthit_lines.md:508),ui/wthit #11,,,,
+WL-38,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:510) needs a server row written,ui/wthit #11,,,,
+WL-39,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:511) needs a server row written,ui/wthit #10,,,,
+WL-40,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:513) needs a server row written,ui/wthit #10,,,,
+WL-41,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:517) needs a server row written,ui/wthit #9,,,,
+WL-42,deferred,no batch row; open writeup test (feature_writeup/wthit_lines.md:519) needs a server row written,ui/wthit #9,,,,
