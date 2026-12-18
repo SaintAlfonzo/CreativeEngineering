@@ -8,11 +8,14 @@ package net.zlt.create_vibrant_vaults.block;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlock;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.zlt.create_vibrant_vaults.VaultKind;
+import net.zlt.create_vibrant_vaults.VaultTurnContents;
 
 import javax.annotation.Nullable;
 
@@ -53,6 +56,26 @@ public class VaultBlock extends ItemVaultBlock {
 				return defaultBlockState().setValue(HORIZONTAL_AXIS, preferred);
 		}
 		return defaultBlockState().setValue(HORIZONTAL_AXIS, context.getHorizontalDirection().getAxis());
+	}
+
+	/**
+	 * Wrench. A turn into another block (lying to upright or back) keeps this block's items: they go into the other
+	 * blocks of the multiblock, the rest into the turned block (VaultTurnContents; mod-integration #245, R108/D133).
+	 * The turn itself is {@link #turn}.
+	 */
+	@Override
+	public final InteractionResult onWrenched(BlockState state, UseOnContext context) {
+		if (getRotatedBlockState(state, context.getClickedFace()).getBlock() == state.getBlock())
+			return turn(state, context);
+		VaultTurnContents.Carried carried = VaultTurnContents.take(context.getLevel(), context.getClickedPos());
+		InteractionResult result = turn(state, context);
+		VaultTurnContents.giveBack(context.getLevel(), context.getClickedPos(), state.getBlock(), carried);
+		return result;
+	}
+
+	/** The wrench turn as Create's vault does it. */
+	protected InteractionResult turn(BlockState state, UseOnContext context) {
+		return super.onWrenched(state, context);
 	}
 
 	/**

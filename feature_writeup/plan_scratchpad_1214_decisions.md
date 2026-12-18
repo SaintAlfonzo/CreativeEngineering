@@ -23,4 +23,15 @@ D155 is ruling R110 in the plan (owner, 2026-12-17).
 
 No questions are open. This file stays, empty, for reuse by testing and fixes.
 
+## Agent defaults of the unattended run r1218 (agent default, 2026-12-18)
+
+Taken to keep going; each stands unless the owner says otherwise.
+
+- **D132, `mod-integration #244`** (agent default, 2026-12-18): "loot" is read as the blocks' own drop, since no chest table
+  holds them: a broken Red, Green or Blue Container drops an Item Vault (the block its stonecutting recipe was made from) in
+  place of itself, and its items spill as before. Reason: nothing placed is lost, and the removed item does not come back.
+  Alternative: no drop at all, or the container itself.
+- **D133, `mod-integration #245`** (agent default, 2026-12-18): what the remaining blocks cannot take goes into the turned
+  block itself, which has the same room, so nothing drops; a vault of one block keeps its items in itself.
+
 Answer:

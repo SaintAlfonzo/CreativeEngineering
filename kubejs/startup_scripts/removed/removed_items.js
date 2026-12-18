@@ -449,4 +449,9 @@ if (Platform.isLoaded('philipsruins')) global.removedItems.push(
 	i.philips_infested_sculk_bone_bricks
 )
 
+// Create: Design n' Decor's Red, Green and Blue Container (mod-integration #244, R108/D132): still registered, so placed
+// ones and their contents stay. Recipes removed in server_scripts/other/misc_mods.js; a broken one drops an Item Vault
+// (kubejs/data/design_decor/loot_tables/blocks/).
+if (Platform.isLoaded('design_decor')) global.removedItems.push(i.red_container, i.green_container, i.blue_container)
+
 console.log(`[jeiRemove] ${global.removedItems.length} removed items registered (pack list added)`)

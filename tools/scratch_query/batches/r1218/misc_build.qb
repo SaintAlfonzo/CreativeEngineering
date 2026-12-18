@@ -1,0 +1,134 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1218 (2026-12-18, feature_writeup/testing/scratch_run_2026-12-18.md section 2): server rows of the misc build
+# rows of that run: Nether mob loot and XP (mob-and-block-tweaks #15, #16; MT-66), Create: Design n' Decor's containers
+# removed (mod-integration #244; VBV-06) and the Vibrant Vaults wrench turn keeping the items (mod-integration #245; VBV-07).
+# Group A superflat (floor top y -61), own area x 152000 to 152400, z 36000; the Nether rows dig their own room at the
+# same x and z. Needs the jars of that build: creativecommon, create_vibrant_vaults (build -02) and the pack scripts.
+# The JEI pages of jei-coverage #46 are client checks (JC-35, user_checks.md), not here.
+
+@@section 1
+@@title r1218 misc build: mobs killed in the Nether drop loot and XP
+@@family server/nether/entities
+@@feature mob_block_tweaks
+@@phase server
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/mob_block_tweaks.md feature_writeup/plan_bug_session_1216.md
+@@code config/pdgamerules-common.toml
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## MT-66 | Mobs a player kills in the Nether drop loot and XP, also after a restart
+@group A
+@commands a room in the Nether; 10 zombified piglins killed by the fake player; restart; 10 more
+@pass both kills report drops and XP above 0 (r1217: drops=- xp=0 with the example config)
+@fails config/pdgamerules-common.toml must hold Nether doMobLoot "true": Kiwi writes Per-Dimension Game Rules' example (Nether loot off) back into a file with no entries, and doMobLoot also gates XP
+> execute in minecraft:the_nether run forceload add 152000 36000 152015 36015
+sleep 2
+> execute in minecraft:the_nether run fill 152002 99 36002 152008 99 36008 minecraft:netherrack
+> execute in minecraft:the_nether run fill 152002 100 36002 152008 104 36008 minecraft:air
+> cdevtest kill 152005 100 36005 minecraft:zombified_piglin n=10 dim=minecraft:the_nether
+expect verb=kill type=minecraft:zombified_piglin n=10 killed=10\b
+expect verb=kill drops=\S+ stacks=[1-9]\d* xp=[1-9]
+restart
+> execute in minecraft:the_nether run forceload add 152000 36000 152015 36015
+sleep 2
+> cdevtest kill 152005 100 36005 minecraft:zombified_piglin n=10 dim=minecraft:the_nether
+count verb=kill drops=\S+ stacks=[1-9]\d* xp=[1-9] == 2
+> execute in minecraft:the_nether run forceload remove 152000 36000 152015 36015
+reject verb=kill drops=- stacks=0
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 2
+@@title r1218 misc build: Design n' Decor containers removed, vault wrench turn keeps the items
+@@family server/blocks/tech
+@@feature vibrant_vaults
+@@phase server
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars create_vibrant_vaults creativecommon creativedevtools
+@@sources feature_writeup/vibrant_vaults.md feature_writeup/plan_scratchpad_1214.md
+@@code development/backportedVibrantVaults kubejs/startup_scripts/removed/removed_items.js kubejs/server_scripts/other/misc_mods.js kubejs/data/design_decor
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## VBV-06 | Design n' Decor's Red, Green and Blue Container: no recipe, no tags; a placed one keeps its items and drops an Item Vault
+@group A
+@commands what makes each container, its item tags; a placed red container with 64 iron, its loot, broken
+@pass no recipe makes any of the three; no item tags; the loot is one create:item_vault; breaking gives 64 iron and an Item Vault
+@fails startup_scripts/removed/removed_items.js (removed list), server_scripts/other/misc_mods.js (recipe removal), kubejs/data/design_decor/loot_tables/blocks/*_container.json (drop)
+> cdevtest makes design_decor:red_container
+> cdevtest makes design_decor:green_container
+> cdevtest makes design_decor:blue_container
+count verb=makes item=design_decor:(red|green|blue)_container n=0\b == 3
+> cdevtest tagsof design_decor:red_container
+expect verb=tagsof id=design_decor:red_container item_tags=-
+> forceload add 152000 36000 152031 36031
+sleep 2
+> setblock 152010 -60 36010 design_decor:red_container
+sleep 2
+> data merge block 152010 -60 36010 {Inventory:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:64b}]}}
+> cdevtest loot 152010 -60 36010 tool=minecraft:iron_pickaxe
+expect verb=loot state=\S*design_decor:red_container\S* .*drops=create:item_vault:1\b
+> cdevtest break 152010 -60 36010 held=minecraft:iron_pickaxe keep
+sleep 2
+> cdevtest items 152010 -60 36010 6
+expect verb=items items=\S*create:item_vault:1\b
+expect verb=items items=\S*minecraft:iron_ingot:64\b
+> forceload remove 152000 36000 152031 36031
+reject verb=items items=\S*design_decor:red_container
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## VBV-07 | A wrench turn keeps the items: lying to upright in a row, upright to lying, Create's own vault
+@group A
+@commands (a) three red containers in a row, 64 iron in the middle one, 64 gold in an end one, wrench on the middle one's long side; (b) two upright red containers stacked, 64 iron in the top one, wrench on its side; (c) Create's vault alone with 64 iron, wrench on its long side; after each turn the ground, then every block broken
+@pass each turn changes the block (upright, lying, undyed upright vault) and drops nothing; after the breaks (a) 64 iron and 64 gold, (b) 64 iron, (c) 64 iron
+@absent create_vibrant_vaults:red_shipping_container create_vibrant_vaults:red_vertical_shipping_container create_vibrant_vaults:vertical_item_vault (blocks of the 2026-12-17 port, after the last /dumpall)
+@fails VaultTurnContents (take before the turn, giveBack after), VaultBlock.onWrenched / turn, VerticalVaultBlock.turn, CreateVaultWrench; Create's ItemVaultBlock.onRemove drops a block's own share when the block changes
+> forceload add 152100 36000 152131 36031
+sleep 2
+> setblock 152110 -60 36010 create_vibrant_vaults:red_shipping_container[axis=x]
+> setblock 152111 -60 36010 create_vibrant_vaults:red_shipping_container[axis=x]
+> setblock 152112 -60 36010 create_vibrant_vaults:red_shipping_container[axis=x]
+sleep 3
+> data merge block 152111 -60 36010 {Inventory:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:64b}]}}
+> data merge block 152112 -60 36010 {Inventory:{Items:[{Slot:0,id:"minecraft:gold_ingot",Count:64b}]}}
+> cdevtest use 152111 -60 36010 held=create:wrench face=north
+expect verb=use main=create:wrench\S* off=\S+ state="?create_vibrant_vaults:red_vertical_shipping_container
+sleep 2
+> cdevtest items 152111 -60 36010 4
+expect verb=items items=- stacks=0
+> cdevtest break 152110 -60 36010 held=minecraft:iron_pickaxe keep
+> cdevtest break 152111 -60 36010 held=minecraft:iron_pickaxe keep
+> cdevtest break 152112 -60 36010 held=minecraft:iron_pickaxe keep
+sleep 2
+> cdevtest items 152111 -60 36010 6
+expect verb=items items=\S*minecraft:gold_ingot:64\b
+expect verb=items items=\S*minecraft:iron_ingot:64\b
+> setblock 152120 -60 36010 create_vibrant_vaults:red_vertical_shipping_container
+> setblock 152120 -59 36010 create_vibrant_vaults:red_vertical_shipping_container
+sleep 3
+> data merge block 152120 -59 36010 {Inventory:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:64b}]}}
+> cdevtest use 152120 -59 36010 held=create:wrench face=north
+expect verb=use main=create:wrench\S* off=\S+ state="?create_vibrant_vaults:red_shipping_container
+sleep 2
+> cdevtest items 152120 -59 36010 4
+expect verb=items items=- stacks=0
+> cdevtest break 152120 -59 36010 held=minecraft:iron_pickaxe keep
+> cdevtest break 152120 -60 36010 held=minecraft:iron_pickaxe keep
+sleep 2
+> cdevtest items 152120 -60 36010 6
+expect verb=items items=\S*minecraft:iron_ingot:64\b
+> setblock 152126 -60 36010 create:item_vault[axis=x]
+sleep 3
+> data merge block 152126 -60 36010 {Inventory:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:64b}]}}
+> cdevtest use 152126 -60 36010 held=create:wrench face=north
+expect verb=use main=create:wrench\S* off=\S+ state="?create_vibrant_vaults:vertical_item_vault
+sleep 2
+> cdevtest items 152126 -60 36010 4
+expect verb=items items=- stacks=0
+> cdevtest break 152126 -60 36010 held=minecraft:iron_pickaxe keep
+sleep 2
+> cdevtest items 152126 -60 36010 6
+expect verb=items items=\S*minecraft:iron_ingot:64\b
+> forceload remove 152100 36000 152131 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

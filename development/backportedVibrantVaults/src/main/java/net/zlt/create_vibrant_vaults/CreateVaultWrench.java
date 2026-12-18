@@ -20,7 +20,7 @@ import net.zlt.create_vibrant_vaults.block.VaultBlocks;
 
 /**
  * Create's wrench on a long side of Create's own item vault turns it into the undyed upright item vault (upstream).
- * Everything else about Create's vault and the wrench stays as Create has it.
+ * Its items stay ({@link VaultTurnContents}). Everything else about Create's vault and the wrench stays as Create has it.
  */
 public final class CreateVaultWrench {
 	static final VaultKind VERTICAL_ITEM_VAULT = new VaultKind(VaultKind.Shape.ITEM_VAULT, null, true);
@@ -47,8 +47,10 @@ public final class CreateVaultWrench {
 			event.setCancellationResult(InteractionResult.PASS);
 			return;
 		}
-		// As IWrenchable.onWrenched: switchToBlockState does nothing on the client
+		// As IWrenchable.onWrenched: switchToBlockState does nothing on the client. The items stay (mod-integration #245).
+		VaultTurnContents.Carried carried = VaultTurnContents.take(level, pos);
 		KineticBlockEntity.switchToBlockState(level, pos, Block.updateFromNeighbourShapes(upright, level, pos));
+		VaultTurnContents.giveBack(level, pos, state.getBlock(), carried);
 		if (level.getBlockState(pos) != state)
 			((IWrenchable) state.getBlock()).playRotateSound(level, pos);
 	}

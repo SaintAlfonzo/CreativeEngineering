@@ -43,10 +43,10 @@ public class VerticalVaultBlock extends VaultBlock {
 
 	/**
 	 * Wrench on a side face: split the multiblock and become the lying block of the same shape and color (axis across
-	 * the clicked face, as upstream). On the top or bottom nothing happens.
+	 * the clicked face, as upstream). On the top or bottom nothing happens. The items stay ({@link VaultBlock#onWrenched}).
 	 */
 	@Override
-	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+	protected InteractionResult turn(BlockState state, UseOnContext context) {
 		if (context.getClickedFace().getAxis().isVertical())
 			return InteractionResult.PASS;
 		if (context.getLevel().getBlockEntity(context.getClickedPos()) instanceof ItemVaultBlockEntity vault) {
@@ -54,7 +54,7 @@ public class VerticalVaultBlock extends VaultBlock {
 			vault.removeController(true);
 		}
 		// ItemVaultBlock.onWrenched only acts on vertical faces, then runs IWrenchable's default with getRotatedBlockState.
-		return super.onWrenched(state.setValue(LARGE, false), context);
+		return super.turn(state.setValue(LARGE, false), context);
 	}
 
 	@Override

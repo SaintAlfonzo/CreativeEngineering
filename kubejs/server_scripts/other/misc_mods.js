@@ -122,6 +122,12 @@ R.bulk('remove', [i.bedroll, i.white_bedroll, i.orange_bedroll, i.magenta_bedrol
 // Enchanted golden apple mechanical craft (blocks/framed-and-decor #9)
 R.remove({ id: 'design_decor:mechanical_crafting/enchanted_golden_apple' }, e)
 
+// Red, Green and Blue Container leave the pack (mod-integration #244, R108/D132 in plan_scratchpad_1214.md): hidden in
+// JEI and stripped of their tags by global.removedItems (startup_scripts/removed/removed_items.js); their stonecutting
+// from an Item Vault is removed here. A broken placed one drops an Item Vault
+// (kubejs/data/design_decor/loot_tables/blocks/<color>_container.json); its contents spill as before.
+R.bulk('remove', [i.red_container, i.green_container, i.blue_container].map(id => [{ output: id }, e]))
+
 // Cardboard merge: Old and Weathered Cardboard Box are only made by washing, Dustrial box -> Old -> Weathered
 R.remove({ output: i.cardboard_box }, e)
 R.remove({ output: i.weathered_cardboard_box }, e)

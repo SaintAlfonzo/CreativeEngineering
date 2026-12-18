@@ -41,6 +41,12 @@ Added for the pack: the tooltip line "Acts as a Create vault" on the 68 containe
 lang key `tooltip.create_vibrant_vaults.acts_as_vault`, gray), so it needs no KubeJS. Color order in the tab is
 vanilla's dye order (upstream: alphabetical); ids are unchanged (D136).
 
+Added for the pack (2026-12-18, `mod-integration #245`, R108/D133): a wrench turn between lying and upright keeps the
+turned block's items. Each block holds its own share (Create's `getInventoryOfBlock`) and Create's `onRemove` drops it
+when the block changes; `VaultTurnContents` takes the share out first and puts it into the other blocks of the
+multiblock, the rest into the turned block. Used by `VaultBlock.onWrenched` (its turn moved to `turn`, which
+`VerticalVaultBlock` overrides) and `CreateVaultWrench`. Build `-02`.
+
 ## 4. The connection rule (R94)
 
 Create's `ConnectivityHandler` joins only block entities of the same `BlockEntityType` and the same main axis. Every
