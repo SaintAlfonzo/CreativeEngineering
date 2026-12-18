@@ -11,8 +11,8 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
 | 1 | [Bugs](../plan_bug_session_1216.md) | done 2026-12-17; D1 waits for the owner |
 | 2 | [Atmosphere](../plan_creative_atmosphere.md) | done 2026-12-17 (looks for the owner): `temperature #130`, `#136` (CA-30), `#150`, `#153` (CA-28), `#160`, `#165`; `misc-gameplay #14` moves to plan 1 step 5 |
 | 3 | [Oxidation](../old_plans_need_execute/plan_creative_oxidation.md) done 2026-12-17 (looks for the owner): phase O8 (R76 to R91), all server rows PASS, `mod-integration #223` (item hatch) stays at Testing for its look rerun |
-| 4 | [Pets](../plan_pet_overhaul.md) | stopped 2026-12-17 at the owner's wrap-up: all server rows PASS (r1220a to r1220d); client CQ-PET-11 to -16 owner looks; CQ-PET-10 (share) still FAIL; docs pass (step G) not done |
-| 5 | [Misc](../plan_scratchpad_1214.md) | stopped 2026-12-17 at the owner's wrap-up: parts 1 to 8, 10 and part 9 session 1 built and installed; r1221a, r1221ac, r1221b run (run doc sections 13 to 15); part 9 session 2, parts 11 and 12 (Creative Paths, skeleton only) not built |
+| 4 | [Pets](../plan_pet_overhaul.md) | done 2026-12-17 (docs f92c7f3e3, share passed r1221dc); looks for the owner in user_checks.md |
+| 5 | [Misc](../plan_scratchpad_1214.md) | parts 1 to 11 built, installed and tested (run doc sections 13 to 17); part 12 (desire paths, `mod-integration #213`, `#214`) not started; plan-finish docs not done |
 
 ## Standing choices
 
@@ -48,3 +48,6 @@ run stands and how to resume. The owner is away: no prompts; defaults go in each
   2. Misc: rerun the row-fixed ids from run doc section 15; client looks of section 14 for the owner; CQ-PRT-10 Nether arrival line;
      part 9 session 2 from the findings in the `mob-and-block-tweaks #11` log (next default D142); Creative Paths sessions (`mod-integration #212`), desire paths last.
   3. Pending jars: `python3 tools/jarstamp.py pending` (Common and PowerGrid are dependency rebuilds with no source change; creativeLoot from 782f5aa91; none of the three has a source change since its installed jar).
+- 2026-12-17 19:30: resumed run. Pets finished. Misc: AFK chunk hold, villager inventory session 2 and its screen layout (Engineers GUIs plaques, D155),
+  Creative Paths parts 11 sessions 1 and 2 (D150 to D154) built and tested; all server rows PASS. Next: part 12 desire paths (needs Atmosphere for `#214`),
+  then plan 5 finish (writeups, user_checks, changelog bullet from the agents' changelog facts in the run doc and reports, rows to Complete, `check_all --docs`).
