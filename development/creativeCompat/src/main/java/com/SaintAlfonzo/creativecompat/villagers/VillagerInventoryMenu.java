@@ -35,8 +35,11 @@ import net.minecraft.world.item.ItemStack;
 public class VillagerInventoryMenu extends AbstractContainerMenu {
 
 	public static final int STORAGE = 27, ARMOR = 27, CLOTHES = 31, PLAYER = 35;
-	/** Slot positions in the screen (VillagerInventoryScreen draws the same). */
-	public static final int WORN_X = 44, ARMOR_Y = 18, CLOTHES_Y = 36, STORAGE_Y = 73, PLAYER_Y = 140;
+	/**
+	 * Slot positions in the screen (VillagerInventoryScreen draws the same). WORN_X leaves room for the "Armor" and
+	 * "Clothes" labels and their plaques; STORAGE_Y leaves a line under the armor button for the temperature level.
+	 */
+	public static final int WORN_X = 52, ARMOR_Y = 18, CLOTHES_Y = 36, STORAGE_Y = 88, PLAYER_Y = STORAGE_Y + 67;
 	/** Data: 0 the temperature level (1 freezing to 7 burning, 0 unknown), 1 the armor setting (1 always). */
 	public static final int TEMPERATURE = 0, ARMOR_ALWAYS = 1;
 	/** Menu button: switch the armor setting. */

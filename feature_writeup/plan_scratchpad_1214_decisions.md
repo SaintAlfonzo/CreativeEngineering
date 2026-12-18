@@ -15,7 +15,7 @@ D61, D62, D71 and D87 and the approval of [design_mca_clothes.md](design_mca_clo
 decisions fields of `ports/featureporting #2`, `mod-integration #202`, `biomes #29` and `mod-integration #210`. D97 is
 ruled (R95): the climate-family direction (`sky-structures #3`) replaces it.
 
-Open since 2026-12-17: D100 to D154 (no D109; D142 to D149 found while building `mob-and-block-tweaks #11`, D150 to D154 while building `mod-integration #212`), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
+Open since 2026-12-17: D100 to D155 (no D109; D142 to D149 and D155 found while building `mob-and-block-tweaks #11`, D150 to D154 while building `mod-integration #212`), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
 a default, marked "(agent default, 2026-12-17)", that a build follows until you answer. D117 to D121 belong to the review you
 asked for in R100: nothing is built from them before your answer.
 
@@ -62,6 +62,7 @@ asked for in R100: nothing is built from them before your answer.
 | D147 `mob-and-block-tweaks #11` | A second player opens a villager inventory that is already open | refused with a line above the hotbar | both share it |
 | D148 `mob-and-block-tweaks #11` | Clothing and armor in one slot: what is drawn? | the armor; an apron, vest or chiton (not an armor item) is drawn too | only the armor |
 | D149 `mob-and-block-tweaks #11` | D140 leaves a mercenary's inventory open to everyone: also its armor and clothing slots in the new screen? | yes, the whole screen; its armor setting follows the trust rule | storage only |
+| D155 `mob-and-block-tweaks #11` | The villager inventory screen (CQ-CMP-70) has no room for the temperature level beside the title, and the Engineers GUIs pack's dark panels swallow plain labels | the screen grows 15 px: the level gets its own line under the armor button; "Armor", "Clothes" and the level each sit on a copy of the pack's title plaque (none in vanilla); the worn slots move right 8 px; the villager box gets a slot-style frame | the level inside the villager box, smaller text, screen height kept |
 
 ## Roads
 

@@ -175,6 +175,40 @@ public final class TitlePlaqueLayout {
 		return new Result(p, blits, maxTextWidth, centered);
 	}
 
+	/** Whether text at {@code textX}, {@code textW} wide (Font.width), fits on {@code p} with the pack's padding. */
+	public static boolean fits(Plaque p, int textX, int textW) {
+		return textX - PAD_LEFT >= p.x0 && textX + textW + PAD_RIGHT <= p.x1;
+	}
+
+	/** Columns a copy from {@link #copyFor} takes right of its text: padding plus the end-cap. */
+	public static int rightReserve(Plaque p) {
+		return PAD_RIGHT + p.capW;
+	}
+
+	/**
+	 * Plans a fresh copy of plaque {@code p} behind a label drawn at ({@code textX}, {@code textY}), {@code textW}
+	 * wide (Font.width), for custom screens that put extra labels on a GUI pack's dark panels. The source plaque
+	 * holds a title drawn at row {@code srcTextY}; the copy keeps that vertical offset, the pack's padding and both
+	 * end-caps, and tiles the plain fill between them. Rows run from the outline above the fill to the outline below
+	 * it, so nothing of the panel around the source plaque comes along. GUI pixels.
+	 */
+	public static List<Blit> copyFor(Plaque p, int srcTextY, int textX, int textY, int textW) {
+		List<Blit> out = new ArrayList<>();
+		int x0 = textX - PAD_LEFT, x1 = textX + textW + PAD_RIGHT;
+		int tileX = p.x0 + EDGE + 1;
+		int tileW = Math.min(MAX_TILE, (p.x1 - EDGE - 1) - tileX);
+		if (tileW <= 0 || x1 - x0 < 2 * EDGE) return out;
+		int srcTop = Math.max(0, p.top - 1);
+		int h = (p.bottom + 1) - srcTop + 1;
+		int dstTop = srcTop + textY - srcTextY;
+		out.add(new Blit(x0 - p.capW, dstTop, p.x0 - p.capW, srcTop, p.capW + EDGE, h));
+		for (int x = x0 + EDGE; x < x1 - EDGE; x += tileW) {
+			out.add(new Blit(x, dstTop, tileX, srcTop, Math.min(tileW, x1 - EDGE - x), h));
+		}
+		out.add(new Blit(x1 - EDGE, dstTop, p.x1 - EDGE, srcTop, EDGE + p.capW, h));
+		return out;
+	}
+
 	/** The plaque the title text sits on: the one it overlaps most (at least a few pixels). */
 	private static Plaque pick(List<Plaque> plaques, int textX, int textW) {
 		Plaque best = null;

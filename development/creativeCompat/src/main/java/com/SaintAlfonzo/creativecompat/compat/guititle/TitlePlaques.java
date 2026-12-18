@@ -155,6 +155,28 @@ public final class TitlePlaques {
 		return label;
 	}
 
+	// ---- for custom screens -------------------------------------------------------------------
+
+	/**
+	 * The plaque a GUI pack painted across GUI row {@code guiRow} of {@code location} that covers column
+	 * {@code guiX}, or null (vanilla's plain panels, or no such texture). For custom screens that draw their own
+	 * labels and want them on the pack's plaques ({@link TitlePlaqueLayout#copyFor}).
+	 */
+	public static Plaque plaqueAt(ResourceLocation location, int guiRow, int guiX) {
+		Texture tex = texture(location);
+		if (tex == null) return null;
+		for (Plaque p : tex.plaquesAt(guiRow)) {
+			if (p.x0() <= guiX && guiX < p.x1()) return p;
+		}
+		return null;
+	}
+
+	/** Draws {@code blits} (GUI pixels, from {@link TitlePlaqueLayout}) from {@code location} at (left, top). */
+	public static void draw(PoseStack pose, int left, int top, ResourceLocation location, List<Blit> blits) {
+		Texture tex = texture(location);
+		if (tex != null && !blits.isEmpty()) draw(pose, left, top, location, tex, blits);
+	}
+
 	private static void draw(PoseStack pose, int left, int top, ResourceLocation location, Texture tex, List<Blit> blits) {
 		RenderSystem.setShader(GameRenderer::getPositionTexShader);
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
