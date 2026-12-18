@@ -366,13 +366,13 @@ do {"macro": "clean_shot"}
 do {"wait": 20}
 > fill 8840 119 0 8860 130 20 minecraft:air
 > fill 8840 119 0 8860 119 20 minecraft:smooth_stone
-> tp @s 8850.5 120 2.5 0 10
+> tp @s 8850.5 120 2.5 0 20
 do {"wait": "chunks"}
 do {"wait": 20}
-> summon mca:male_villager 8850.5 120 5.5 {NoAI:1b,PersistenceRequired:1b,Tags:["cmpv"],Rotation:[180f,0f],ArmorItems:[{},{},{id:"minecraft:iron_chestplate",Count:1b},{}],ForgeData:{"creativecompat:clothes":{version:3,chest_armor:"minecraft:iron_chestplate",chest:{id:"minecraft:leather_chestplate",Count:1b},feet:{id:"minecraft:leather_boots",Count:1b}}},VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> summon mca:male_villager 8850.5 120 5.5 {NoAI:1b,PersistenceRequired:1b,Tags:["cmpv"],Rotation:[180f,0f],ageState:5,gender:1,gene_size:0.5f,gene_width:0.5f,gene_skin:0.5f,gene_melanin:0.5f,gene_hemoglobin:0.3f,gene_face:0.3f,clothes:"mca:skins/clothing/normal/male/farmer/0.png",hair:"mca:skins/hair/male/5.png",ArmorItems:[{},{},{id:"minecraft:iron_chestplate",Count:1b},{}],ForgeData:{"creativecompat:clothes":{version:3,chest_armor:"minecraft:iron_chestplate",chest:{id:"minecraft:leather_chestplate",Count:1b},feet:{id:"minecraft:leather_boots",Count:1b}}},VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
 do {"wait": 40}
 shot worn
-do {"use": true}
+do {"use": "entity"}
 do [{"wait": "screen:InteractScreen"}, {"wait": 10}]
 do {"click_widget": "Inventory"}
 do [{"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]

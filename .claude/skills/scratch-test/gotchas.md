@@ -683,6 +683,13 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   `minecraft:zombie_villager` is replaced on join by an MCA one that has lost its vehicle and `ConversionTime` (-1):
   summon `mca:male_zombie_villager` directly; it converts to `mca:male_villager` (match `type=#zq:villagers`). Tags do
   not survive the conversion (r1114).
+- `summon mca:male_villager ... {NBT}` skips MCA's spawn setup (vanilla runs it only for a summon without NBT): no
+  clothes or hair texture (the body draws magenta and black, log `Failed to load texture: minecraft:`) and ageState 0,
+  a short villager under a level crosshair. In client rows put `ageState:5,gender:1,clothes:"mca:skins/clothing/normal/male/farmer/0.png",hair:"mca:skins/hair/male/5.png"`
+  (plus `gene_*` floats) in the NBT, aim at the legs (pitch 20 at 3 blocks) and right-click with `{"use": "entity"}`,
+  which fails when no entity is targeted (`use: true` falls back to the held item: `item -> PASS`) (r1221gc
+  CQ-CMP-70). A villager with AI walks off in the seconds before a later `effect give` slowness: pin it with
+  `Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]` in the summon (r1221g SQ-CMP-71, 4.7 blocks).
 - Alex's Mobs crows pick up ground items and fly off with them; with `spawn-animals=true` a "missing" dropped item may be
   in a crow's HandItems (find it with `region_ids.py` on `entities/`) (r1111).
 - Serene Seasons melts open-sky ice and snow at any randomTickSpeed (seasonal surface melt), which confounds every melt
