@@ -10106,6 +10106,9 @@ i.zinc_light                     = 'design_decor:zinc_light';
 i.zinc_railing                   = 'design_decor:zinc_railing';
 i.zinc_screw                     = 'design_decor:zinc_screw';
 
+// ===== powergrid (Power Grid port, development/backportedPowerGrid; only ids scripts name) =====
+i.string_light_cord              = 'powergrid:string_light_cord';     // JEI page: creativeengineering/kubejs/engineering/power_grid_jei.js
+
 // ===== create_vibrant_vaults  -  101 new (Create: Vibrant Vaults, backportedVibrantVaults; mod-integration #201) =====
 i.white_item_vault                      = 'create_vibrant_vaults:white_item_vault';
 i.orange_item_vault                     = 'create_vibrant_vaults:orange_item_vault';

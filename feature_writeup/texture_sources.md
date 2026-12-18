@@ -61,7 +61,9 @@ were preview and contact sheets only.
   from the source with `combine_tex.py --rect`; palette pixels that are not copper (steel grays, black, a valve handle, marker pixels) are not sampled. The
   two selections are `COPPER_SOURCE_KEEP` and `COPPER_PALETTE` in `texturetools/core/palette.py`. `texture_rows` FAILs
   a `sources.csv` row under `creativeoxidation/` or a stage folder (`exposed/`, `weathered/`, `oxidized/`) whose tool
-  runs `palette_swap` without `--copper`. Applied backwards: the five Creative Oxidation swap rows (15 textures) were
+  runs `palette_swap` without `--copper`. Not covered (2026-12-18, `texture-tooling #8`): a one-color edit (inline
+  `colors:` with `--keep-source`, no palette sampled, as the pipe interior rows of R60) and a swap whose source art is not
+  copper (vanilla's iron cauldron, R82/R89), which `--copper` would leave unchanged. Applied backwards: the five Creative Oxidation swap rows (15 textures) were
   rebuilt on 2026-12-09 (TODO `mod-integration #141`).
 - Shape rule for art fitted to another layout: the output has exactly the target layout's shape (alpha). Build on
   the palette-swapped target sheet and paste the other art only where it has the same part, cut with

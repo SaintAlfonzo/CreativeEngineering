@@ -105,3 +105,12 @@ Taken to keep going; each stands unless the owner says otherwise.
 - **C10, the player's tick** (agent default, 2026-12-17): while the land at a player's feet is still generating, the server pauses that
   player's tick (hunger, effects, temperature, damage over time) as the client does. Away from that nothing changes. Each part has a switch
   in `creativecompat-common.toml` `[mixins]`.
+
+## Agent defaults of the unattended run r1218 (agent default, 2026-12-18)
+
+Taken to keep going; each stands unless the owner says otherwise.
+
+- **R21, `mob-and-block-tweaks #16`** (agent default, 2026-12-18): `config/pdgamerules-common.toml` keeps one line, Nether
+  `doMobLoot = "true"` (the vanilla value), in place of the example. Reason: Kiwi writes the mod's built-in example (Nether
+  loot off) back into a file without entries, and an empty `[rules]` table is saved as an empty file, so a cleared file brings
+  the example back from the second start on. `doMobLoot` also covers XP from mobs.

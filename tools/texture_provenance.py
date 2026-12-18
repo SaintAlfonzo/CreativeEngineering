@@ -346,12 +346,25 @@ def check_commits(base):
 
 
 COPPER_ROW = re.compile(r'/creativeoxidation/|/textures/[^,]*/(exposed|weathered|oxidized)/')
+COPPER_WORD = re.compile(r'copper|exposed|weathered|oxidi', re.I)
+
+
+def copper_swap(r):
+	"""True when a sources.csv row is a copper oxidation palette swap the copper rule covers. Not covered:
+	a one-color edit (inline `colors:` palette with --keep-source, no palette image sampled, e.g. the pipe interior
+	rows of ruling R60) and a swap whose source art is not copper (e.g. vanilla's iron cauldron recolored to a
+	copper stage, R82/R89), which --copper would leave unchanged."""
+	if not COPPER_ROW.search(r[0]) or 'palette_swap' not in r[3] or '--copper' in r[3]:
+		return False
+	if ' colors:' in r[3] and '--keep-source' in r[3]:
+		return False
+	return bool(COPPER_WORD.search(r[2].split('palette:')[0]))
 
 
 def copper_rule(src):
 	"""Owner rule 2026-12-09: a copper oxidation texture made with palette_swap passes --copper (non-copper colors
 	neither feed the palette nor get recolored). Rows: sources.csv path under creativeoxidation or a stage folder."""
-	bad = [r[0] for r in src if COPPER_ROW.search(r[0]) and 'palette_swap' in r[3] and '--copper' not in r[3]]
+	bad = [r[0] for r in src if copper_swap(r)]
 	for p in bad:
 		print('FAIL %s: copper oxidation palette_swap without --copper (texture_sources.md, copper rule)' % p)
 	print('copper rule: %d copper oxidation swap row(s) without --copper: %s' % (len(bad), 'FAIL' if bad else 'OK'))

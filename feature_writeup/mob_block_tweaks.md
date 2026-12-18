@@ -569,6 +569,9 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
 - [ ] **MT-55 Quark nerfs:** an enderman by a grass field never picks up a block; a creeper blows up blocks; killing a
   sheep drops no wool; a villager with a cure discount loses it when zombified again; an iron golem still drops iron;
   Mending repairs as before; an Elytra works in the Overworld.
+- [ ] **MT-66 Nether mob loot [scratch]:** in the Nether, kill 10 zombified piglins as a player, restart the server, kill 10
+  more -> both times loot and XP drop; `config/pdgamerules-common.toml` still holds only Nether `doMobLoot = "true"`
+  (Per-Dimension Game Rules' example, Nether loot off, is gone: ruling R21, `mob-and-block-tweaks #15`, `#16`).
 
 ## 8. History
 
