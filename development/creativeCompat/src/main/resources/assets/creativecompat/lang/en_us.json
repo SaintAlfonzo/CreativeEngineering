@@ -181,5 +181,18 @@
   "gui.creativecompat.pet_card.jump": "Jump Height: %s blocks",
   "gui.creativecompat.pet_card.deaths": "Deaths: %s",
   "gui.creativecompat.pet_card.at_bed": "Returns to its bed at dawn",
-  "gui.creativecompat.pet_card.at_lantern": "Waiting for a Wayward Lantern"
+  "gui.creativecompat.pet_card.at_lantern": "Waiting for a Wayward Lantern",
+  "creativecompat.villager_inventory.armor": "Armor",
+  "creativecompat.villager_inventory.clothes": "Clothes",
+  "creativecompat.villager_inventory.armor_always": "Armor: always",
+  "creativecompat.villager_inventory.armor_attacked": "Armor: when attacked",
+  "creativecompat.villager_inventory.armor_tip": "When this villager wears its armor. Click to switch",
+  "creativecompat.villager_inventory.busy": "Someone else is looking through this villager's things",
+  "creativecompat.villager_inventory.temperature.1": "Freezing",
+  "creativecompat.villager_inventory.temperature.2": "Cold",
+  "creativecompat.villager_inventory.temperature.3": "Chilly",
+  "creativecompat.villager_inventory.temperature.4": "Comfortable",
+  "creativecompat.villager_inventory.temperature.5": "Warm",
+  "creativecompat.villager_inventory.temperature.6": "Hot",
+  "creativecompat.villager_inventory.temperature.7": "Burning"
 }

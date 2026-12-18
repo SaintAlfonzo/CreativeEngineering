@@ -71,13 +71,15 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("ImmersivePaintingMotiveAliasMixin", List.of("immersive_paintings")),
 			Map.entry("AnotherFurniturePlanterRenderMixin", List.of("another_furniture")),
 			Map.entry("McaCombEyeColourMixin", List.of("mca")),
-			// MCA's armor task leaves a villager's own clothes on (temperature #124)
+			// MCA's armor task moves armor out of storage and back, clothes in their own slots (temperature #124, mob-and-block-tweaks #11)
 			Map.entry("McaArmorKeepsClothesMixin", List.of("mca")),
 			Map.entry("McaButtonAccessMixin", List.of("mca")),
 			Map.entry("McaInteractDataMixin", List.of("mca")),
 			Map.entry("McaInteractReachMixin", List.of("mca")),
 			Map.entry("McaVillagerAccessMixin", List.of("mca")),
 			Map.entry("McaVillagerDropsMixin", List.of("mca")),
+			// clothing goes along when a villager turns into a zombie and back (mob-and-block-tweaks #11)
+			Map.entry("McaConvertClothesMixin", List.of("mca")),
 			// Portable Wardrobe's keys do nothing outside a world (mod-integration #217)
 			Map.entry("PortableWardrobeKeyMixin", List.of("portablewardrobe")),
 			Map.entry("BedspreadsBannerPatternMixin", List.of("bedspreads")),

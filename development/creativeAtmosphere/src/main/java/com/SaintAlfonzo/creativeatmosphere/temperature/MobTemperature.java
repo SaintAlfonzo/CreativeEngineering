@@ -91,6 +91,8 @@ public final class MobTemperature {
 		/** Conversion progress (0 to 1) and its side: 1 cold, -1 hot (CS-76). */
 		double convert;
 		int convertSide;
+		/** Game time an MCA villager last looked at its clothes (VillagerDressing). */
+		long dressed;
 	}
 
 	private static final Map<Mob, State> STATES = new WeakHashMap<>();
@@ -330,13 +332,13 @@ public final class MobTemperature {
 					? MobRules.FLOWER_CROWNS[r.nextInt(MobRules.FLOWER_CROWNS.length)] : pick.item();
 			ItemStack st = item(id);
 			if (st.isEmpty()) continue;
-			mob.setItemSlot(slot, st);
+			VillagerOutfit.set(mob, slot, st);
 			done.add(slot);
 		}
 	}
 
 	private static boolean freeOrLeather(Mob mob, EquipmentSlot slot) {
-		ItemStack old = mob.getItemBySlot(slot);
+		ItemStack old = VillagerOutfit.get(mob, slot);
 		return old.isEmpty() || old.getItem() instanceof net.minecraft.world.item.DyeableLeatherItem;
 	}
 
@@ -360,7 +362,7 @@ public final class MobTemperature {
 			ItemStack stack = new ItemStack(item);
 			int c = colors[switch (slot) { case HEAD -> 0; case CHEST -> 1; case LEGS -> 2; default -> 3; }];
 			stack.getOrCreateTagElement("display").putInt("color", c);
-			mob.setItemSlot(slot, stack);
+			VillagerOutfit.set(mob, slot, stack);
 		}
 	}
 
@@ -408,11 +410,11 @@ public final class MobTemperature {
 		double need = cold ? Math.max(-want, MobRules.coldNeed(pr, min, p)) : want;
 		int k = Math.max(MobRules.villagerPieceCount(need, mp.gearPoints, r.nextDouble()),
 				MobRules.villagerLeastPieces(want, mp.villagerAcclimation, mp.gearPoints));
-		if (!mob.getItemBySlot(EquipmentSlot.FEET).isEmpty()) k--;
+		if (!VillagerOutfit.get(mob, EquipmentSlot.FEET).isEmpty()) k--;
 		for (String slot : MobRules.villagerSlots(4, r.nextDouble())) {
 			if (k <= 0) break;
 			EquipmentSlot es = EquipmentSlot.byName(slot);
-			if (!mob.getItemBySlot(es).isEmpty()) continue;
+			if (!VillagerOutfit.get(mob, es).isEmpty()) continue;
 			ItemStack st = ItemStack.EMPTY;
 			if (!cold && slot.equals("chest") && r.nextDouble() < MobRules.CHITON_CHANCE) {
 				st = wardrobe("chiton");
@@ -445,7 +447,7 @@ public final class MobTemperature {
 		if ((dry || climate == Climate.TROPICAL) && r.nextDouble() < MobRules.EMU_CHANCE) {
 			add(n, replace(mob, EquipmentSlot.LEGS, item("alexsmobs:emu_leggings"), cold));
 		}
-		if (!cold && mob.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && r.nextDouble() < MobRules.FLOWER_CROWN_CHANCE) {
+		if (!cold && VillagerOutfit.get(mob, EquipmentSlot.HEAD).isEmpty() && r.nextDouble() < MobRules.FLOWER_CROWN_CHANCE) {
 			String crown = MobRules.FLOWER_CROWNS[r.nextInt(MobRules.FLOWER_CROWNS.length)];
 			add(n, replace(mob, EquipmentSlot.HEAD, item(crown), cold));
 		}
@@ -453,7 +455,7 @@ public final class MobTemperature {
 			// prismarine in the other slots: only into empty ones, rolled last
 			for (String slot : new String[] {"legs", "chest", "head"}) {
 				EquipmentSlot es = EquipmentSlot.byName(slot);
-				if (!mob.getItemBySlot(es).isEmpty() || r.nextDouble() >= MobRules.PRISMARINE_OTHER) continue;
+				if (!VillagerOutfit.get(mob, es).isEmpty() || r.nextDouble() >= MobRules.PRISMARINE_OTHER) continue;
 				add(n, replace(mob, es, item("immersive_armors:prismarine_" + MobRules.piece(slot)), cold));
 			}
 		}
@@ -475,8 +477,8 @@ public final class MobTemperature {
 	/** Puts {@code stack} in the slot over whatever is there; returns the change to {warm, cool} piece counts and 1 when it was put on. */
 	private static int[] replace(Mob mob, EquipmentSlot slot, ItemStack stack, boolean cold) {
 		if (stack.isEmpty()) return new int[] {0, 0, 0};
-		boolean had = !mob.getItemBySlot(slot).isEmpty();
-		mob.setItemSlot(slot, stack);
+		boolean had = !VillagerOutfit.get(mob, slot).isEmpty();
+		VillagerOutfit.set(mob, slot, stack);
 		boolean warming = Clothing.familyOf(stack).warming();
 		int w = (warming ? 1 : 0) - (had && cold ? 1 : 0);
 		int c = (!warming ? 1 : 0) - (had && !cold ? 1 : 0);
@@ -504,8 +506,8 @@ public final class MobTemperature {
 	}
 
 	private static int wear(Mob mob, EquipmentSlot slot, ItemStack stack) {
-		if (stack.isEmpty() || !mob.getItemBySlot(slot).isEmpty()) return 0;
-		mob.setItemSlot(slot, stack);
+		if (stack.isEmpty() || !VillagerOutfit.get(mob, slot).isEmpty()) return 0;
+		VillagerOutfit.set(mob, slot, stack);
 		return 1;
 	}
 
@@ -552,8 +554,8 @@ public final class MobTemperature {
 		s.last = now;
 		double reading = reading(mob, pr, mp, level, s);
 		int warm = 0, cool = 0;
-		for (ItemStack st : mob.getArmorSlots()) {
-			ClothingRules.Family f = Clothing.familyOf(st);
+		// one family per slot: an MCA villager's clothing counts over its armor (mob-and-block-tweaks #11)
+		for (ClothingRules.Family f : Clothing.worn(mob)) {
 			if (f.warming()) warm++;
 			if (f == ClothingRules.Family.COOL || f == ClothingRules.Family.SUN_HAT || f == ClothingRules.Family.COMFORTABLE) cool++;
 		}
@@ -586,6 +588,11 @@ public final class MobTemperature {
 		s.next = now + next;
 
 		s.level = lv;
+		if (lv != TempScale.Level.COMFORTABLE && now - s.dressed >= VillagerDressing.EVERY && VillagerOutfit.slotted(mob)) {
+			// an MCA villager dresses for the weather from its storage and home chests (mob-and-block-tweaks #11)
+			s.dressed = now;
+			VillagerDressing.adjust(mob, lv.steps() < 0);
+		}
 		TempCues.mob(mob, pr.kind(), MobRules.cueLevel(pr, lv, mp)); // breath and sweat (row temperature #96), comfort span (CS-144)
 		s.jump = o.jump;
 		s.knockback = o.knockback;

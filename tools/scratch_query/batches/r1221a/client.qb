@@ -345,13 +345,13 @@ do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}
 look readable text, items not stretched, the world behind is blurred; nothing off the screen
 
-## CQ-CMP-70 | Villager screen: storage, armor, clothing and hands; armor drawn over clothing
+## CQ-CMP-70 | Villager screen: storage, armor and clothing; armor drawn over clothing
 @group client
 @client true
 @family client/screens/mobs
-@commands a creative player opens the inventory of a villager in a wool coat and an iron chestplate through MCA's button
-@pass 27 storage, 4 armor, 4 clothing and 2 hand slots, the villager and its temperature; outside only the chestplate is drawn on the chest
-@fails the screen, VillagerAccess, the layer rule
+@commands a creative player opens the inventory of a villager wearing a leather tunic and leather boots as clothing and an iron chestplate as armor, through MCA's button
+@pass 27 storage, 4 armor and 4 clothing slots, the villager, its temperature and the armor setting button; outside, the chestplate is drawn on the chest (not the tunic) and the leather boots on the feet
+@fails the screen (villagers/VillagerInventoryMenu, client/VillagerInventoryScreen), VillagerAccess, the drawing (client/VillagerClothesRender), the clothing sync
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 > gamerule doDaylightCycle false
@@ -369,7 +369,7 @@ do {"wait": 20}
 > tp @s 8850.5 120 2.5 0 10
 do {"wait": "chunks"}
 do {"wait": 20}
-> summon mca:male_villager 8850.5 120 5.5 {NoAI:1b,PersistenceRequired:1b,Tags:["cmpv"],Rotation:[180f,0f],ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{id:"minecraft:iron_chestplate",Count:1b},{}],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> summon mca:male_villager 8850.5 120 5.5 {NoAI:1b,PersistenceRequired:1b,Tags:["cmpv"],Rotation:[180f,0f],ArmorItems:[{},{},{id:"minecraft:iron_chestplate",Count:1b},{}],ForgeData:{"creativecompat:clothes":{version:3,chest_armor:"minecraft:iron_chestplate",chest:{id:"minecraft:leather_chestplate",Count:1b},feet:{id:"minecraft:leather_boots",Count:1b}}},VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
 do {"wait": 40}
 shot worn
 do {"use": true}
@@ -378,7 +378,9 @@ do {"click_widget": "Inventory"}
 do [{"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
 shot screen
 do {"widgets": true}
-do {"slot_item": 0}
+do {"slot_item": 28, "expect": "minecraft:iron_chestplate"}
+do {"slot_item": 32, "expect": "minecraft:leather_chestplate"}
+do {"slot_item": 34, "expect": "minecraft:leather_boots"}
 do [{"screen": "close"}, {"wait": 3}]
 > kill @e[type=!player,x=8836,y=110,z=-4,dx=28,dy=30,dz=28]
 > effect clear @s
@@ -387,7 +389,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > fill 8840 119 0 8860 130 20 minecraft:air
 > forceload remove 8840 0 8863 23
 do {"macro": "clean_shot_end"}
-look slots do not overlap, names and the temperature readable; leather boots sit in a clothing slot or an armor slot, not both
+look worn: iron chestplate on the chest, no leather tunic showing through it, leather boots on the feet; screen: slots do not overlap, the Armor and Clothes rows labeled, name, temperature level and "Armor: when attacked" readable, the villager drawn in the black box
 
 @@section 3
 @@title r1221a client looks: Vibrant Vaults

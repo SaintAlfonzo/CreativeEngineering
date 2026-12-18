@@ -18,6 +18,7 @@
 		"McaInteractReachMixin",
 		"McaVillagerAccessMixin",
 		"McaVillagerDropsMixin",
+		"McaConvertClothesMixin",
 		"VillagerGolemCooldownMixin",
 		"HandcraftedItemHoldingSaveMixin",
 		"HandcraftedNightstandStorageMixin",

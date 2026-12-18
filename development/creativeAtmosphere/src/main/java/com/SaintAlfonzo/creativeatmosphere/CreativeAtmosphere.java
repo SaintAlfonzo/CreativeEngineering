@@ -200,6 +200,8 @@ public class CreativeAtmosphere {
 		// creativeatmosphere/mob_temperature.csv), spawn acclimation and cold-biome leather, undead conversions, Nether
 		// families, slimes, creepers, bugs; mixins MobJumpMixin, CreeperKnockbackMixin, SkeletonAimMixin.
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.temperature.MobTemperature::onLivingTick);
+		// the MCA villager inventory screen shows the villager's temperature level (mob-and-block-tweaks #11)
+		if (com.SaintAlfonzo.creativeatmosphere.temperature.VillagerOutfit.on()) com.SaintAlfonzo.creativeatmosphere.temperature.CompatClothes.hook();
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.temperature.FrozenMobs::onEffect);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.temperature.MobTemperature::onBaby);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.temperature.MobTemperature::onCheckSpawn);

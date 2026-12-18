@@ -11,7 +11,8 @@ import com.SaintAlfonzo.creativeatmosphere.temperature.TempScale.Level;
  * temperature #8, #18, #19, blockrunner #29) against the shipped defaults. Run by tools/test_temperature.sh.
  * Test ids: CSW-H01 armor families, H02 insulation, H03 Warmth and Frigidness, H04 acclimation, H05 food, H06 spicy (H27 Spicy itself), H63 Frost Immunity and Fire Resistance limits, H07 deep
  * snow frost pieces, H25 tooltip lines (row temperature #57, CS-117), H41 leather (CS-188, replaced by H49 comfortable equipment, CS-194), H42 Felsic per piece (CS-135),
- * H43 soul sprout (row temperature #102), H49 comfortable equipment (CS-194), H50 timed soul sprout (CS-195), H51 Sticky rules (CS-164).
+ * H43 soul sprout (row temperature #102), H49 comfortable equipment (CS-194), H50 timed soul sprout (CS-195), H51 Sticky rules (CS-164),
+ * H64 an MCA villager's clothing fit (mob-and-block-tweaks #11).
  */
 public final class ClothingRulesTest {
 
@@ -31,8 +32,22 @@ public final class ClothingRulesTest {
 		tooltips();
 		sticky();
 		soulSprout();
+		villagerFit();
 		System.out.println(fails == 0 ? "ALL " + oks + " OK" : fails + " FAILED");
 		System.exit(fails == 0 ? 0 : 1);
+	}
+
+	// CSW-H64: an MCA villager dressing itself takes only clothing right for the weather (mob-and-block-tweaks #11)
+	static void villagerFit() {
+		eq("cold: warm clothing fits", 2, ClothingRules.villagerFit(Family.WARM_COLD, true));
+		eq("cold: leather fits", 2, ClothingRules.villagerFit(Family.WARM_CHILLY, true));
+		eq("cold: sun hat is wrong", 0, ClothingRules.villagerFit(Family.SUN_HAT, true));
+		eq("cold: metal is neither", 1, ClothingRules.villagerFit(Family.METAL, true));
+		eq("cold: nothing is neither", 1, ClothingRules.villagerFit(Family.NONE, true));
+		eq("heat: cool clothing fits", 2, ClothingRules.villagerFit(Family.COOL, false));
+		eq("heat: comfortable fits", 2, ClothingRules.villagerFit(Family.COMFORTABLE, false));
+		eq("heat: warm clothing is wrong", 0, ClothingRules.villagerFit(Family.WARM_COLD, false));
+		eq("heat: plain is neither", 1, ClothingRules.villagerFit(Family.PLAIN, false));
 	}
 
 	// CSW-H32: sticky gives the slime effect (CS-71; since CS-164 full sticky = 2 pieces, half = 1, none in the fluid)

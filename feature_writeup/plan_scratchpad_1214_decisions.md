@@ -15,7 +15,7 @@ D61, D62, D71 and D87 and the approval of [design_mca_clothes.md](design_mca_clo
 decisions fields of `ports/featureporting #2`, `mod-integration #202`, `biomes #29` and `mod-integration #210`. D97 is
 ruled (R95): the climate-family direction (`sky-structures #3`) replaces it.
 
-Open since 2026-12-17: D100 to D141 (no D109), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
+Open since 2026-12-17: D100 to D149 (no D109; D142 to D149 found while building `mob-and-block-tweaks #11`), found while writing the [build brief](briefs/misc_2026-12-17.md) of the misc rows. Each has
 a default, marked "(agent default, 2026-12-17)", that a build follows until you answer. D117 to D121 belong to the review you
 asked for in R100: nothing is built from them before your answer.
 
@@ -54,6 +54,14 @@ asked for in R100: nothing is built from them before your answer.
 | D114 `mob-and-block-tweaks #11` | R85 trusts "any rank in a village". The game gives every newcomer the rank Peasant, so that would open all inventories to everyone | Merchant, the first rank a player earns | Peasant, as written |
 | D140 `mob-and-block-tweaks #11` | MCA shows a hired mercenary's Inventory and Work buttons to every player and does not record who hired it | a mercenary's inventory and work stay open to everyone; its armor and bed buttons follow the trust rule | the trust rule for mercenaries too |
 | D141 `mob-and-block-tweaks #11` | How do the Armor and Locations buttons look to a player the villager does not trust? | grayed out, as MCA shows other buttons a player may not use; the Change Profession command also needs the Monarch rank on the server, as its button does | hidden |
+| D142 `mob-and-block-tweaks #11` | A villager can wear clothing and armor in the same slot; which counts for its temperature? | the clothing piece, as a player's cosmetic slot does (CS-61); each slot counts one piece | the armor, or both |
+| D143 `mob-and-block-tweaks #11` | The design lists two hand slots, but MCA puts the very stack from storage into a hand, or a guard's weapon made from nothing, and empties the hands after a fight | no hand slots: the villager in the screen shows what it holds | hand slots anyway |
+| D144 `mob-and-block-tweaks #11` | A villager that turns into a zombie loses its worn armor (the game destroys it) | its real armor goes into its storage, which the zombie keeps; clothing goes along and back; a zombie's clothing drops when it dies; a guard's free armor is gone | as the game does |
+| D145 `mob-and-block-tweaks #11` | When and how does a villager change clothes? | at any level but comfortable (chilly and warm too), one piece per 10 s, only pieces right for the weather (warming in the cold; cool, sun hat or comfortable in the heat), storage first, then chests, barrels and other loot containers of the building its bed is in (16 at most, none in homes over 64 blocks); in the heat a warming piece also comes off; the old piece goes into storage, else where the new one lay | only when cold or hot |
+| D146 `mob-and-block-tweaks #11` | Shift-click from the player's inventory into the villager screen | armor items (leather too) to the armor slot first, then the clothing slot, then storage | clothing first |
+| D147 `mob-and-block-tweaks #11` | A second player opens a villager inventory that is already open | refused with a line above the hotbar | both share it |
+| D148 `mob-and-block-tweaks #11` | Clothing and armor in one slot: what is drawn? | the armor; an apron, vest or chiton (not an armor item) is drawn too | only the armor |
+| D149 `mob-and-block-tweaks #11` | D140 leaves a mercenary's inventory open to everyone: also its armor and clothing slots in the new screen? | yes, the whole screen; its armor setting follows the trust rule | storage only |
 
 ## Roads
 

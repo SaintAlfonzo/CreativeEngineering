@@ -103,12 +103,15 @@ public final class Clothing {
 		return armorLike(stack) ? Family.PLAIN : Family.NONE;
 	}
 
-	/** Head, chest, legs, feet: a filled cosmetic slot overrides the real slot's temperature values (CS-61). */
+	/**
+	 * Head, chest, legs, feet: a filled cosmetic slot overrides the real slot's temperature values (CS-61), and so does a
+	 * filled clothing slot of an MCA villager (VillagerOutfit, mob-and-block-tweaks #11): each slot counts one piece.
+	 */
 	public static Family[] worn(LivingEntity entity) {
 		Family[] out = new Family[SLOTS.length];
 		IItemHandler cosmetic = entity instanceof Player p ? cosmetic(p) : null;
 		for (int i = 0; i < SLOTS.length; i++) {
-			ItemStack c = cosmetic != null ? cosmeticStack(cosmetic, SLOTS[i]) : ItemStack.EMPTY;
+			ItemStack c = cosmetic != null ? cosmeticStack(cosmetic, SLOTS[i]) : VillagerOutfit.over(entity, SLOTS[i]);
 			out[i] = familyOf(c.isEmpty() ? entity.getItemBySlot(SLOTS[i]) : c);
 		}
 		return out;
@@ -162,7 +165,7 @@ public final class Clothing {
 		IItemHandler cosmetic = entity instanceof Player pl ? cosmetic(pl) : null;
 		InsulationKinds.Kind[] kinds = new InsulationKinds.Kind[SLOTS.length];
 		for (int i = 0; i < SLOTS.length; i++) {
-			ItemStack c = cosmetic != null ? cosmeticStack(cosmetic, SLOTS[i]) : ItemStack.EMPTY;
+			ItemStack c = cosmetic != null ? cosmeticStack(cosmetic, SLOTS[i]) : VillagerOutfit.over(entity, SLOTS[i]);
 			kinds[i] = com.SaintAlfonzo.creativeatmosphere.temperature.sewing.Sewing.insulation(c.isEmpty() ? entity.getItemBySlot(SLOTS[i]) : c);
 		}
 		// Curios items never affect temperature (CS-167): Cold Sweat's curio insulation points are not added

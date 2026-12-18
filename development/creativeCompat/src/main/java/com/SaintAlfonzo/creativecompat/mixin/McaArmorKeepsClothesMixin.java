@@ -21,7 +21,7 @@ import java.util.function.Function;
 /**
  * MCA's armor task copied the best storage armor onto the villager, left it in storage too, and wrote all four slots
  * with nothing where it had no piece, which wiped the clothes a villager spawned in (temperature #124). Armor now moves
- * out of storage and back, and the clothes stay under it ({@link VillagerClothes}, mob-and-block-tweaks #11).
+ * out of storage and back, and clothes live in their own slots ({@link VillagerClothes}, mob-and-block-tweaks #11).
  */
 @Mixin(value = EquipmentTask.class, remap = false)
 public abstract class McaArmorKeepsClothesMixin {
@@ -51,11 +51,6 @@ public abstract class McaArmorKeepsClothesMixin {
 
 	private Function<EquipmentSlot, Item> issues(VillagerEntityMCA villager) {
 		EquipmentSet set = this.equipmentSet.apply(villager);
-		return slot -> set == null ? null : switch (slot) {
-			case HEAD -> set.getHead();
-			case CHEST -> set.getChest();
-			case LEGS -> set.getLegs();
-			default -> set.getFeet();
-		};
+		return slot -> VillagerClothes.piece(set, slot);
 	}
 }

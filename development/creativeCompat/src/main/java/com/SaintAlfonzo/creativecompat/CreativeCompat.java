@@ -193,6 +193,11 @@ public class CreativeCompat {
 		// the AFK test (misc-gameplay #11): its messages; the events are afk.AfkTests's own subscriber
 		com.SaintAlfonzo.creativecompat.afk.AfkTests.register();
 		if (FMLEnvironment.dist == Dist.CLIENT) com.SaintAlfonzo.creativecompat.client.ShareKeys.register(modEventBus);
+		// MCA villagers: own inventory screen with clothing and armor slots, clothing drawn under armor (mob-and-block-tweaks #11)
+		if (ModList.get().isLoaded("mca")) {
+			com.SaintAlfonzo.creativecompat.villagers.VillagerInventoryMenus.register(modEventBus);
+			if (FMLEnvironment.dist == Dist.CLIENT) com.SaintAlfonzo.creativecompat.client.VillagerClothesRender.register(modEventBus);
+		}
 		// tamed cats nap about half their idle time ([cats] sleepShare)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onJoin);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onSound);
@@ -259,6 +264,11 @@ public class CreativeCompat {
 		public static void onClientSetup(FMLClientSetupEvent event) {
 			if (ModList.get().isLoaded("trashslot")) {
 				TrashSlotCompat.register();
+			}
+			if (ModList.get().isLoaded("mca")) {
+				event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(
+						com.SaintAlfonzo.creativecompat.villagers.VillagerInventoryMenus.TYPE.get(),
+						com.SaintAlfonzo.creativecompat.client.VillagerInventoryScreen::new));
 			}
 			if (ModList.get().isLoaded("curios") && ModList.get().isLoaded("domesticationinnovation")) {
 				// a worn Wayward Lantern at the hip (plan_pet_overhaul.md PET-34)

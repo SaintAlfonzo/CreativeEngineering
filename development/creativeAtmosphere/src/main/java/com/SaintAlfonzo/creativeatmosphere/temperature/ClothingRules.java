@@ -50,6 +50,17 @@ public final class ClothingRules {
 				SLIME, WARM_COLD, WARM_CHILLY, COMFORTABLE, COOL, SUN_HAT, CARDBOARD, ELYTRA, HATS};
 	}
 
+	/**
+	 * How well a clothing piece fits the weather for an MCA villager dressing itself (VillagerDressing, mob-and-block-tweaks
+	 * #11): 2 right (warming in the cold; cool, sun hat or comfortable in the heat), 1 neither, 0 wrong.
+	 */
+	public static int villagerFit(Family family, boolean cold) {
+		boolean warming = family.warming();
+		boolean cooling = family == Family.COOL || family == Family.SUN_HAT || family == Family.COMFORTABLE;
+		if (cold) return warming ? 2 : cooling ? 0 : 1;
+		return cooling ? 2 : warming ? 0 : 1;
+	}
+
 	/** Slots in {@link TempParams#slotShares} order. */
 	public static final int HEAD = 0, CHEST = 1, LEGS = 2, FEET = 3;
 
