@@ -434,3 +434,12 @@ Jars: Compat b3e7a85bb (screen layout fix), Common and Creative Paths 5388a9fbe 
 | CQ-CPT-01 | OWNER (r1221jc) | agent's reading: "From Westgate" lists "Eastgate 16 m" with an icon on Via Romana's parchment, at its own size. [list](../../test_captures/judgement/qrun_r1221a_client_res/CQ-CPT-01_list.png). First run BATCH-FAULT: the camera aimed at the sign block's corner and the click hit the floor; now at its center with a target check |
 | CQ-CPT-02 | OWNER (r1221jnd) | without the 2.2.3 file and downloads: one chat line names the file, the folder and the official address; Via Romana works as before. First run's camera stood in the floor (same fix) |
 | SQ-CPT-04 | not run | needs part 12 (`/cpaths track`, `mod-integration #213`) |
+
+## 18. r1221kc and r1221lc: villager screen after the owner's list (2026-12-17)
+
+Compat and Atmosphere 6113aedf1 (slot look, level and button swapped, tooltips, clothes-only temperature D156).
+
+| ID | Verdict | Measured |
+|---|---|---|
+| CQ-CMP-70 | OWNER | agent's reading: the armor and clothes rows use the inventory's gray armor tile with a gold frame and the empty helmet, chestplate, leggings and boots icons; "Comfortable" sits under Clothes, the smaller "Armor: when attacked" button below it; no overlaps. Hover on the first empty armor slot: "Armor slots. They give armor points, knockback resistance, toughness, resistances, set bonuses and other armor effects. Leather boots here also let it walk on powder snow." Hover on the Clothes plaque: "Clothes slots. They give protection from heat and cold. Other clothing bonuses, such as walking on powder snow in leather boots, work here too." [screen](../../test_captures/judgement/qrun_r1221a_client_res/CQ-CMP-70_screen.png), [armor tip](../../test_captures/judgement/qrun_r1221a_client_res/CQ-CMP-70_tip_armor_slot.png), [clothes tip](../../test_captures/judgement/qrun_r1221a_client_res/CQ-CMP-70_tip_clothes_plaque.png) |
+| CQ-CMP-70 earlier fails | BATCH-FAULT | r1221kc: the feet clothing slot held Vinery's vinemaker boots (the farmer's outfit), not the leather boots the check named (now any boots); the hover shots had no pointer because the driver lets go of the mouse at the end of each `do` line (now `shot NAME hover=x,y`) |

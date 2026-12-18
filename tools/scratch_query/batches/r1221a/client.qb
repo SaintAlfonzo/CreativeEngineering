@@ -377,17 +377,13 @@ do [{"wait": "screen:InteractScreen"}, {"wait": 10}]
 do {"click_widget": "Inventory"}
 do [{"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
 shot screen
-do {"hover": {"anchor": "gui", "x": 60, "y": 26}}
-do {"wait": 10}
-shot tip_armor_slot
-do {"hover": {"anchor": "gui", "x": 20, "y": 44}}
-do {"wait": 10}
-shot tip_clothes_plaque
+shot tip_armor_slot hover=451,177
+shot tip_clothes_plaque hover=417,194
 do {"hover": "off"}
 do {"widgets": true}
 do {"slot_item": 28, "expect": "minecraft:iron_chestplate"}
 do {"slot_item": 32, "expect": "minecraft:leather_chestplate"}
-do {"slot_item": 34, "expect": "minecraft:leather_boots"}
+do {"slot_item": 34, "expect": "_boots"}
 do [{"screen": "close"}, {"wait": 3}]
 > kill @e[type=!player,x=8836,y=110,z=-4,dx=28,dy=30,dz=28]
 > effect clear @s
