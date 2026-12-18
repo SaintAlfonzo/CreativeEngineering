@@ -149,7 +149,8 @@ def convert_line(line, limit, lint=False):
 			ambiguous.append((m.group(0), before[-30:].lstrip() + '[' + m.group(0) + ']' + after[:20]))
 			continue
 		# a range such as "10-20 blocks" or "3-12" with a unit after it is not a date
-		if re.match(r'^\s*(blocks?|ticks?|seconds?|minutes?|items?|levels?|%|x\b|times|->|,\s*\d+-\d+)', after) or re.search(r'\b(lines?|lvl|rolls|in|v|u|x)\s*$', before):
+		if re.match(r'^\s*(blocks?|ticks?|seconds?|minutes?|items?|levels?|%|x\b|times|->|,\s*\d+-\d+)', after) or re.search(r'\b(lines?|lvl|rolls|in|v|u|x)\s*$', before) \
+				or re.search(r'\b\d{1,2}-\d{1,2},[^.;]{0,70}$', before):  # a list of ranges ("6-10, ... 12-18")
 			ambiguous.append((m.group(0), 'number range'))
 			continue
 		iso, why = check(month, day, limit)

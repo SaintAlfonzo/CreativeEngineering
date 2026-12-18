@@ -31,7 +31,7 @@ BUILT_TODAY = {'temperature #110', 'temperature #132', 'temperature #166', 'temp
 			   'misc-gameplay #18', 'mob-and-block-tweaks #17', 'mod-integration #242', 'mob-and-block-tweaks #20',
 			   'mob-and-block-tweaks #15', 'mob-and-block-tweaks #16', 'jei-coverage #46', 'mod-integration #244',
 			   'texture-tooling #8', 'mod-integration #245', 'pillagers #11'}
-# writeup tests whose check already lives in an older row (r1218 row-writer agent, 2026-12-18)
+# writeup tests whose check already lives in an older row
 ALIAS = {'CR-47': ['SQ-W3D-13'], 'VB-17': ['SQ-VB-51', 'SQ-VN-18'], 'VB-08': ['SQ-VB-45'], 'CR-34': ['SQ-CR-42'],
 		 'OV-18': ['SQ-OV-02']}
 # plan ruling ids of plan_creative_atmosphere.md that look like exposure.md / sticky_notes.md test ids
