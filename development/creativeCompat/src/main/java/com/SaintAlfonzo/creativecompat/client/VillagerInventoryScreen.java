@@ -43,8 +43,8 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 	private static final int LABEL_MAX = VillagerInventoryMenu.WORN_X - 2 - LABEL_X - 5;
 	private static final int ARMOR_LABEL_Y = VillagerInventoryMenu.ARMOR_Y + 4, CLOTHES_LABEL_Y = VillagerInventoryMenu.CLOTHES_Y + 4;
 	/** The level label sits right under the clothes row (its plaque starts 3 px above the text), the armor button under it. */
-	private static final int LEVEL_Y = VillagerInventoryMenu.CLOTHES_Y + 19;
-	private static final int BUTTON_Y = LEVEL_Y + 11, BUTTON_W = 110, BUTTON_H = 16;
+	private static final int LEVEL_Y = VillagerInventoryMenu.CLOTHES_Y + 23;
+	private static final int BUTTON_Y = LEVEL_Y + 11, BUTTON_W = 110, BUTTON_H = 20;
 	/** The armor button's label is drawn at this scale, centered. */
 	private static final float BUTTON_TEXT_SCALE = 0.75f;
 	/** Where the slots of the inventory's armor column sit in inventory.png (18 px square, as in InventoryMenu). */
@@ -52,7 +52,7 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 	private static final int INV_SLOT_U = 7, INV_SLOT_V = 7;
 	/** The villager's box, right of the worn slots, framed like a slot. */
 	private static final int BOX_LEFT = VillagerInventoryMenu.WORN_X - 1 + 4 * 18 + 2, BOX_RIGHT = RIGHT_X;
-	private static final int BOX_TOP = PANEL_TOP, BOX_BOTTOM = PANEL_BOTTOM - 1;
+	private static final int BOX_TOP = PANEL_TOP, BOX_BOTTOM = BUTTON_Y + BUTTON_H;
 	private static final int[] LEVEL_COLORS = {0x404040, 0x2060C0, 0x3070C0, 0x4080B0, 0x404040, 0xB07020, 0xC05010, 0xC02010};
 
 	private Button armorButton;
