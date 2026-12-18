@@ -501,7 +501,8 @@ do {"wait": 20}
 do {"tooltip": "creativepaths:charting_map"}
 shot map
 do [{"screen": "close"}, {"wait": 5}]
-do {"look": {"from": "8922 120 6", "at": "8922 120 8"}}
+do {"look": {"from": "8922.5 121.62 6.5", "at": "8922.5 120.5 8.5"}}
+do {"target": true, "expect": "sign"}
 do [{"wait": 5}, {"attack": true}]
 do [{"wait": "screen:TravelListScreen"}, {"wait": 10}]
 shot list
@@ -540,7 +541,7 @@ do {"wait": 20}
 do {"wait": "chunks"}
 do {"wait": 20}
 > setblock 8962 120 8 minecraft:oak_sign
-do {"look": {"from": "8962 120 6", "at": "8962 120 8"}}
+do {"look": {"from": "8962.5 121.62 6.5", "at": "8962.5 120.5 8.5"}}
 do [{"wait": 5}, {"attack": true}, {"wait": 20}]
 do {"assert_screen": "none"}
 do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"wait": 5}]

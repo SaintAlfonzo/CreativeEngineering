@@ -422,3 +422,15 @@ Rerun next session: SQ-VH-32, SQ-AFK-02, SQ-AFK-03, SQ-CMP-70, SQ-CMP-71 (CMP-71
 | SQ-CMP-70 | PASS (r1221g) | session 2 jars 7b171ce90: access rules unchanged |
 | SQ-CMP-71 | PASS by reading (r1221h) | chestplate worn (ArmorItems slot 2), `creativecompat:clothes` holds the chest_armor marker and the leather boots in the feet slot, version 3; drops once at death. r1221g lost the villager (it walked off); r1221h's two expects missed escaped quotes and Cold Sweat ForgeCaps, now loosened |
 | CQ-CMP-70 | FAIL -> layout fix in progress | the screen opens ([open](../../test_captures/judgement/r1221gc/look/CQ-CMP-70_screen_open.png)), but the worn area tiles the chest texture's title band, which in Engineers GUIs holds a plaque: stray plaques behind Armor and Clothes, the temperature level over the title, "Clothes" into the first slot (owner, 2026-12-17) |
+
+## 17. Villager screen fix and Creative Paths (r1221i, r1221ic, r1221nd, r1221jc, r1221jnd)
+
+Jars: Compat b3e7a85bb (screen layout fix), Common and Creative Paths 5388a9fbe / f03f39979.
+
+| ID | Verdict | Measured |
+|---|---|---|
+| CQ-CMP-70 | OWNER | agent's reading: Farmer, Armor, Clothes and Comfortable each on their own plaque, no stray plaques, nothing over a slot; chestplate in the armor row, shirt and boots in the clothes row; the villager drawn in its framed box. [screen](../../test_captures/judgement/qrun_r1221a_client_res/CQ-CMP-70_screen.png); previews in `feature_writeup/renders/villager_inventory/` |
+| SQ-CPT-01, -02, -03 | PASS (r1221i) | old 1.1.3 link read once as a dashed edge; charting works on a dirt path and is refused on grass; travel refusals and the working travel |
+| CQ-CPT-01 | OWNER (r1221jc) | agent's reading: "From Westgate" lists "Eastgate 16 m" with an icon on Via Romana's parchment, at its own size. [list](../../test_captures/judgement/qrun_r1221a_client_res/CQ-CPT-01_list.png). First run BATCH-FAULT: the camera aimed at the sign block's corner and the click hit the floor; now at its center with a target check |
+| CQ-CPT-02 | OWNER (r1221jnd) | without the 2.2.3 file and downloads: one chat line names the file, the folder and the official address; Via Romana works as before. First run's camera stood in the floor (same fix) |
+| SQ-CPT-04 | not run | needs part 12 (`/cpaths track`, `mod-integration #213`) |
