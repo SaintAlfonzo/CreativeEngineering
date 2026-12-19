@@ -2697,8 +2697,10 @@ capture FP The nearest minecraft:frozen_peaks is at \[(-?\d+), (~|-?\d+), (-?\d+
 sleep 3
 > elementstemp {FP1} 200 {FP3}
 # r1212L judge (BF-FIX): the capture ran before the async elementstemp reply reached the log (FS unset, every FS fill skipped): wait for the line
-waitlog surface y-?\d+, underground below 30
-capture FS surface y(-?\d+), underground below
+# r1219qw judge (BF-FIX, 2026-12-19): the waitlog and capture matched pen 1's snowy plains reply (y74), so pen 2 was built at
+# y81 inside the frozen peaks (surface y166, underground below y150): match the frozen peaks reply only
+waitlog \(minecraft:frozen_peaks, [^)]*\) .*surface y-?\d+, underground below 30
+capture FS \(minecraft:frozen_peaks, [^)]*\) .*surface y(-?\d+), underground below
 > fill {TX-6} {TS+1} {TZ-6} {TX+6} {TS+1} {TZ+6} minecraft:stone
 > fill {TX-6} {TS+2} {TZ-6} {TX+6} {TS+5} {TZ+6} minecraft:air
 > fill {FP1-6} {FS+6} {FP3-6} {FP1+6} {FS+6} {FP3+6} minecraft:stone
@@ -2957,15 +2959,16 @@ look CSW-57: first entities line set: a stray and a Frostbitten (the zombie conv
 > forceload remove {DE1-6} {DE3-6} {DE1+6} {DE3+6}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-58 | Nether mobs in the cold: blaze and piglin carry the player level effect (freezing) and the blaze is hurt; no Slowness or Weakness; no cold effect in the Nether
+## CSW-58 | Nether mobs in the cold: the blaze (fire family) is very slow and weak and hurt; the piglin (heat family) carries the player level effect; no cold effect in the Nether
 @family server/nether/worldgen
 @group B fresh normal world (snowy plains)
 @commands snowy plains target, mid winter midnight; a blaze and a zombification-immune piglin on a pad at y 140 (movement speed 0, NoGravity blaze); tickwarp 60 ActiveEffects; tickwarp 60 blaze Health (a freezing blaze takes 4 every 50 ticks, EX-10 fire family 2x hard and 2x often, so it is dead by about 250 ticks: temperature #45); the same two in a Nether room at 0 100 0, ActiveEffects. Flesh mob (Creative Flesh): not driven
-@pass CS-211 (plan_cold_sweat.md 11.18; MobRules.family): flesh and heat mobs get the player level effects at their scale level. Snow: blaze and piglin each carry `creativeatmosphere:cold` or `creativeatmosphere:freezing` and neither has `minecraft:slowness` or `minecraft:weakness` (the older plain effects); blaze Health below 20 (frost damage at freezing); Nether room: neither carries a cold-side level effect (chilly, cold, freezing)
-@fails MobRules.family (heat family scale, the player level effect for mobs, temperature #76, #78), mob_temperature.csv; Slowness or Weakness back: the pre-CS-211 mob effects
+@pass cold_sweat.md CSW-58 and EX-10 (fire family, MobRules.fire: chilly, cold and freezing Slowness III and Weakness I, frost damage 2x hard and 2x often) and CS-211 (plan_cold_sweat.md 11.18; MobRules.family, flesh and heat mobs only; mob_temperature.csv: blaze fire, piglin heat). Snow: the blaze carries `minecraft:slowness` and `minecraft:weakness` and Health below 20; the piglin carries `creativeatmosphere:cold` or `creativeatmosphere:freezing` and no `minecraft:slowness` or `minecraft:weakness`; Nether room: neither carries a cold-side level effect (chilly, cold, freezing), Slowness or Weakness
+@fails MobRules.fire (fire family 2.8 table, EX-10), MobRules.family (heat family scale, the player level effect for mobs, temperature #76, #78), mob_temperature.csv
 @target minecraft:snowy_plains biome
 @from CSW-58
 @reviewed 2026-12-18
+# r1219qw judge (BF-FIX, 2026-12-19): the r1219 rewrite expected the level effect on the blaze too, but the blaze is the fire family (mob_temperature.csv), which keeps Slowness III and Weakness I (writeup CSW-58: very slow and weak); only the piglin is heat family (CS-211)
 # r1219 stale review (2026-12-18): cold_sweat.md since 2026-12-14: Atmosphere rename, heater and Warmed, rooms and thermometer, animal height and frost (temperature #132), water mobs (#110); nothing on blaze or piglin cold, the pad is open (no room)
 pace 0.5
 > gamerule doDaylightCycle false
@@ -2997,7 +3000,7 @@ waitlog verb=tickwarp end=done ticks=60 120
 > cdevtest tickwarp 60
 waitlog verb=tickwarp end=done ticks=60 120
 > data get entity @e[tag=c58b,limit=1] Health
-shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rindex('C58 snow'):]; s,n=L.split('C58 nether')[0], L.split('C58 nether')[1].split('C58 end')[0]; ls=[l for l in s.split(chr(10)) if re.search(r'(Blaze|Piglin) has the following entity data|Found no elements', l)]; cold=sum(1 for l in ls if re.search(r'creativeatmosphere:(cold|freezing)', l)); old=re.findall(r'minecraft:(slowness|weakness)', s+n); ncold=re.findall(r'creativeatmosphere:(chilly|cold|freezing)', n); print('CSW-58 snow reads', len(ls), 'with cold/freezing', cold, '| slowness/weakness', old, '| Nether cold-side effects', ncold); sys.exit(0 if cold >= 2 and not old and not ncold else 1)"
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rindex('C58 snow'):]; s,n=L.split('C58 nether')[0], L.split('C58 nether')[1].split('C58 end')[0]; b=[l for l in s.split(chr(10)) if 'Blaze has the following entity data: [' in l]; p=[l for l in s.split(chr(10)) if 'Piglin has the following entity data: [' in l]; bok=bool(b) and 'minecraft:slowness' in b[0] and 'minecraft:weakness' in b[0]; pok=bool(p) and re.search(r'creativeatmosphere:(cold|freezing)', p[0]) is not None and not re.search(r'minecraft:(slowness|weakness)', p[0]); nbad=re.findall(r'creativeatmosphere:(chilly|cold|freezing)|minecraft:(slowness|weakness)', n); print('CSW-58 blaze slowness+weakness', bok, '| piglin cold/freezing, no plain effects', pok, '| Nether bad effects', nbad); sys.exit(0 if bok and pok and not nbad else 1)"
 expect Blaze has the following entity data: (1?\d\.\d+|1?\d)f$
 reject Blaze has the following entity data: 20\.0f$
 look CSW-58: the shell line; the snow level is freezing for both if the body reached it in 60 ticks (cold is accepted on the way)

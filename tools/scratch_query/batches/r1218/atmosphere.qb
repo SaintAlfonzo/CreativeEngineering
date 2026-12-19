@@ -1337,8 +1337,10 @@ capture FDB f229d has the following entity data: (\S+)
 # (3 levels toward comfortable, CSW-39), so m229 read 16.25, not 5. cold_sweat.md CSW-229 compares each Felsic count with the
 # same manasteel pieces: one Felsic piece a quarter closer to 25 than the manasteel one, two half (nothing once the manasteel
 # pair is at or above 25), four never below 25. Values are checked against the manasteel reads, not fixed numbers
-shell python3 -c "import sys; v=lambda x: float(x.rstrip('d')); m1, m2, f1, f2, f4 = v('{M229}'), v('{M229B}'), v('{F229A}'), v('{F229B}'), v('{F229D}'); e1 = m1 + (25 - m1) / 4 if m1 < 25 else m1; e2 = m2 + (25 - m2) / 2 if m2 < 25 else m2; ok = abs(f1 - e1) < 0.2 and abs(f2 - e2) < 0.2 and f4 >= 24.9; print('CSW229 check m1=%s f1=%s want %.3f m2=%s f2=%s want %.3f f4=%s ok=%s' % (m1, f1, e1, m2, f2, e2, f4, ok)); sys.exit(0 if ok else 1)"
-expect CSW229 check .* ok=True
+shell python3 -c "import sys; v=lambda x: float(x.rstrip('d')); m1, m2, f1, f2, f4 = v('{M229}'), v('{M229B}'), v('{F229A}'), v('{F229B}'), v('{F229D}'); e1 = m1 + (25 - m1) / 4 if m1 < 25 else m1; e2 = m2 + (25 - m2) / 2 if m2 < 25 else m2; ok = abs(f1 - e1) < 0.2 and abs(f2 - e2) < 0.2 and f4 >= 24.9; print('CSW229 check m1=%s f1=%s want %.3f m2=%s f2=%s want %.3f f4=%s ok=%s' % (m1, f1, e1, m2, f2, e2, f4, ok)); sys.exit(0 if ok else 1)" | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+# r1219qreh (2026-12-18): the shell output is in ROW.shell.txt, not the server log; it is said into the log like CSW-225
+sleep 2
+expect \[qshell\] CSW229 check .* ok=True
 expect \] CSW229 f229d body (2[5-9]|[3-9]\d|100)(\.\d+)?d$
 look CSW-229: cold_sweat.md says four pieces -> 25; with the epic pull the full set reads higher (r1218: 50.0); owner finding, the row only asserts never below 25
 > pbot remove m229
@@ -1625,7 +1627,8 @@ expect \] CSW231 PA1 p231a (46\.[5-9]|47\.[0-5])\d*d$
 expect \] CSW231 PB1 p231b (43\.[5-9]|44\.[0-5])\d*d$
 expect \] CSW231 PC1 p231c (43\.[5-9]|44\.[0-5])\d*d$
 expect \] CSW231 PI1 p231i (43\.[5-9]|44\.[0-5])\d*d$
-count p231m has the following entity data: (43\.[5-9]|44\.[0-5])\d*d >= 1
+# r1219q1 (2026-12-19): the stray hit p231m three times before the first read (50 -> 32.0, 6 a hit); any 6-step value below 50 shows the hits
+count p231m has the following entity data: (44|38|32|26|20)\.0\d*d >= 1
 reject p231s has the following entity data: (?!(49\.[5-9]|50\.[0-5])\d*d)
 look CSW-231: the stray s231s attacked p231s at least once with the shield up (p231s health or the stray's swing); the icicle `cdevtest state` line shows an icicle that hangs (it fell when the stone went)
 > pbot remove p231a

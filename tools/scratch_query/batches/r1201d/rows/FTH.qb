@@ -1084,14 +1084,17 @@ look three list reads in order: 20.x, 25.x, 25.x (the far piglin adds nothing)
 @pass After 90 s `spawned=` 1 to 4 (cap 4), `lf` below 200 by the summed costs, `spent` equal to that sum; flesh mobs stand inside the cell (none outside the claim); after the bot leaves `spawned=0` and `lf` back up by the despawned mobs' costs, `spent` unchanged
 @fails `incubator/IncubatorSummons.java` (`trySpawn`: player range, cap, pick, `spend`, `recordSpawn`); `incubator/IncubatorSpawning.java` (`findFace`, `findFallback`, `addAt`, emerging); `IncubatorEvents.onLeave` (DISCARDED refund); `[incubators]` `spawnInterval`, `pool`
 @absent flesh_that_hates:small_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+@reviewed 2026-12-19
 > forceload add 1992 2292 2008 2308
 sleep 2
-> forceload add 1984 1984 2015 2015
-sleep 5
+# r1219q2 (2026-12-19): one record stayed again (spawned=1: a Snatcher walked off the open platform to y 190 outside the
+# force-loaded chunks); the closed flesh room in a glass shell of r1217/run2_server.qb (PASS 2026-12-17) is taken over
+> forceload add 1920 1920 2079 2079
+sleep 25
 > cdevtest state 2000 201 2000
+> fill 1985 194 1985 2015 213 2017 minecraft:glass
+> fill 1987 196 1987 2013 211 2015 biomesoplenty:flesh
 > fill 1990 200 1990 2010 208 2012 minecraft:air
-> fill 1990 199 1990 2010 199 2012 biomesoplenty:flesh
-> fill 1990 200 1990 2010 204 1990 biomesoplenty:flesh
 > summon flesh_that_hates:small_scp_6106 2000 200 2000 {CustomName:'"f42i"'}
 sleep 1
 > execute positioned 2000 200 2000 run cflesh incubator lf 200
@@ -1100,7 +1103,7 @@ sleep 90
 > cflesh incubators
 > cdevtest entities 2000 200 2000 24
 > tp f42 2000 200 2300
-sleep 5
+sleep 10
 > cflesh incubators
 sleep 2
 expect cflesh incubator id=\S+ size=small role=main lf=\d+\.\d capacity=200 spent=[1-9]\d* subs=0 counted=0 spawned=[1-4] cap=4 claim=9 pos=2000,200,2000
@@ -1134,7 +1137,8 @@ sleep 1
 expect f43a has the following entity data: .*Id: 5,
 expect f43a has the following entity data: .*Id: 10,
 reject f43a has the following entity data: .*Id: 11,
-reject f43b has the following entity data
+# r1219q2 (2026-12-19): at y 200 Creative Atmosphere gives both Scuttlers its creativeatmosphere:freezing level effect (mob temperature, not a buff); only the buffs count
+reject f43b has the following entity data: .*Id: (5|10),
 look the near Scuttler's effects show `Ambient:1b` and `ShowParticles:0b`, amplifier 0
 
 ## SQ-FTH-44 | promotion: a floating Big Incubator becomes main, claim 5 x 5, the small one its sub

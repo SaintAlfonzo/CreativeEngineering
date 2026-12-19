@@ -47,6 +47,9 @@ look surface_audit.json: asphalt tier asphalt, soul_sand no tier speedFactor 0.4
 @from batches/r1111/a1.qb
 @reviewed 2026-12-18
 # r1219 stale review (2026-12-18): blockrunner.md since 2026-12-14: pylon tiers and a PASS note; the untiered list must still be empty
+# r1219q1 (2026-12-19): the row read the instance's 2026-12-05 dump when SQ-BRA-02 was not in the plan; it dumps for itself now
+> dumpsurface
+waitlog dump written: kubejs/exported/surface_audit\.json 180
 shell python3 $INST/tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json 2>&1 | sed -n '1,/^# outliers/p'; echo "exit=${PIPESTATUS[0]}"
 look untiered list empty (exit=0)
 

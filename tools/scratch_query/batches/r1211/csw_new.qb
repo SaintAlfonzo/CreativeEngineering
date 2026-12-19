@@ -985,7 +985,9 @@ waitlog \[cdevreload\] elements: 30
 > setblock 18977 64 17004 minecraft:air
 # r1219 rewrite (2026-12-18): r1218r4 cycle 3 still read one level short: a roof that is no room pulls 0.5 level (7.5) toward comfortable (creative_atmosphere.md 3; set 5.0 -> World 12.1, set 95 -> 87.1); the roof is taken off, so the pen is open to the sky (no roof term, no room)
 > fill 18978 66 17002 18986 66 17006 minecraft:air
-> summon minecraft:zombie 18979.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93z"'}
+# r1219q1 (2026-12-19): open to the noon sky the zombie burned to death 2 s after the summon; a carved pumpkin on its head
+# stops the sun burn (not clothing: no creativeatmosphere clothing tag holds it)
+> summon minecraft:zombie 18979.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93z"',ArmorItems:[{},{},{},{id:"minecraft:carved_pumpkin",Count:1b}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f]}
 > summon minecraft:creeper 18984.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93c"'}
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done ticks=400 300

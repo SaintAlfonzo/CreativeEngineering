@@ -578,6 +578,65 @@ in [steps.csv](../../tools/scratch_query/batches/r1218/steps.csv); its batch fil
   where every client id passed: `tooltips #28`, `ui/tooltips #14`, `crops #65`, `#66`, `#69`, `names #17`); doc
   finding on `temperature #28` (CSW-44 doc), the ATM-06 gap on `temperature #168`; 21 UI looks added to
   user_checks.md; two gotchas (capture `upstream/` link and own-launch headers; pair memory). Client block done.
+- 2026-12-18 23:14 runner E (r1219 server drives, section 10.3): `game_jvms.sh` empty; 11.8 GB memory available, swap
+  23 %, load 3.2, 20.6 GB free, inotify limit 524288. `jarstamp.py pending`: 4 built, not installed (backportedPowerGrid,
+  creativeAtmosphere, creativeCompat, creativeLoot, all built 22:45 from b88cb28f6; prep_srv.sh swaps them in as
+  usual). Session role left to the orchestrator. RUNNER.md `Run: r1219qreh`. Rehearsal drive r1219qreh started (user
+  unit `r1219qreh-drive`; `perf/runs/r1219/server_all.plan.rehearse.json`, 20 rows in 16 steps, driver estimate 99
+  min), timer `scratch-check-r1219qreh --stall 5`, perf mark `r1219qreh` in r1213b.
+- 23:57 r1219qreh finished, 16/16 steps (43 min); JVMs down; judged by runner E as the steps ended: PASS 16,
+  BATCH-FAULT 4 (8.5.1). All seven r1219 build rows PASS (SQ-CFR-09, SQ-EFX-19 to -21, SQ-JO-01, SQ-MG-66, -67).
+- BF-FIX SQ-FGD-22 (cycle 1): 64 pigs; the expected 31 to 50 ignored the Hearth and Harvest truffle litter
+  (hearth_and_harvest.md J1, J2: 1 to 3 extra on top of Fungi Delight's 0 to 2) -> 40 to 80 (`r1205/S2_fungi_food.qb`);
+  rerun in r1219q1.
+- BF-FIX CSW-229 (cycle 1): the r1218 rewrite's shell check printed `ok=True` only into `CSW-229.shell.txt`; the expect
+  reads the server log -> the shell says its line into the log (`[qshell]`, as CSW-225; `r1218/atmosphere.qb`); rerun
+  in r1219q1. Its look (full set 50 vs cold_sweat.md 25) stays for the owner.
+- BF-FIX SQ-PET-81 (cycle 1, cause from the cat's last position): the cat ended 25 blocks from its owner,
+  CatItemPlayGoal.free() needs 10 -> glass ring 11 x 11 and a cat position read (`r1218/compat_build.qb`); rerun in
+  r1219q2.
+- SQ-MS-01 BATCH-FAULT, not simple (docs and code disagree, as r1210u): plain `/dumpall` skips `/dumpspawns` since
+  2026-11-22; mob_spawns.md MS-02 says it runs. Dropped from `server_1.plan.rest.json` (60 rows). Doc finding logged.
+- 23:59 `qrehearse.py --rest r1219qreh`: server_1 61 of 73 rows (60 after the SQ-MS-01 drop, 32 steps; the four
+  build rows SQ-CFR-09, SQ-JO-01, SQ-MG-66, -67 were in server_1, not server_2), server_2 13 of 17 (3 steps). The
+  rehearsal's rerun list went into the rest plans (copy `perf/runs/r1219/rerun_r1219qreh_folded.txt`). Prescreen of
+  the server_1 rest plan: 0 likely.
+- 2026-12-19 00:01 runner E: drive r1219q1 started (user unit `r1219q1-drive`; `server_1.plan.rest.json`, 60 rows in 38
+  steps), timer `--stall 5`, perf mark `r1219q1`; 20 GB free after `qclean.py --old --apply` (0.9 GB). Judged by runner E
+  step by step. 01:41 finished, 38/38 (1 h 40 min against a 5 h driver estimate); no stall or resource event; JVMs down.
+- Product FAILs: SQ-SPFX-06 (`mod-updates #3`: 13 dict ids of loaded mods missing at boot, Every Compat's Handcrafted
+  Botania set and `quark:soul_compass`), SQ-DA-01 (`dishes/ocean #1`: no prismarine shard from the guardian table).
+- BF-FIX SQ-BRA-03 (cycle 1): the audit read the instance's 2026-12-05 dump -> the row runs `/dumpsurface` itself
+  (`r1201d/rows/BRA.qb`). BF-FIX CSW-93 (r1219 cycle 1): zombie sun-burned with the roof off -> carved pumpkin head
+  (`r1211/csw_new.qb`). BF-FIX SQ-MS-02 (cycle 1): test rule stacks on the pack's cow_plains -> 16 -> 32
+  (`r1205/S1_spawns.qb`; doc note for MS-09 in the runner log). All three queued in `perf/runs/r1219q1/rerun.txt`.
+- CSW-231 not simple: the ice shard and icicle hits are unproven (no damage line); melee count widened in
+  `r1218/atmosphere.qb`; left for a rewrite.
+- 01:47 drive r1219q2 started (user unit `r1219q2-drive`; `server_2.plan.rest.json`, 13 rows in 3 steps, about 44
+  min), timer `--stall 5`, perf mark `r1219q2`; 17 GB free; RUNNER.md `Run: r1219q2`.
+- 02:14 r1219q2 finished, 3/3 steps (32 min); JVMs down. PASS 12, BATCH-FAULT 2
+  (8.5.3); SQ-PET-81 PASS (rehearsal fix held).
+- BF-FIX SQ-FTH-43 (cycle 1): Atmosphere's `freezing` level effect on the far Scuttler at y 200 hit a reject of any
+  effect -> reject the buff ids 5 and 10 only (`r1201d/rows/FTH.qb`). BF-FIX SQ-FTH-42 (cycle 1): the plan took the
+  older copy in `r1201d/rows/FTH.qb` (open platform; a Snatcher walked out of the loaded chunks and kept its record) ->
+  closed room of `r1217/run2_server.qb` ported; the rerun plan takes the r1217 copy (newest).
+- 02:16 rerun drive r1219qr started (user unit `r1219qr-drive`; `perf/runs/r1219/rerun_r1219qr.plan.json`: SQ-BRA-03,
+  SQ-FTH-43, SQ-MS-02, CSW-93, SQ-FTH-42; list `perf/runs/r1219/rerun_r1219qr.txt`), timer `--stall 5`, perf mark.
+- 02:33 r1219qr finished, 5/5 (17 min): SQ-FTH-42, SQ-FTH-43, SQ-MS-02 PASS; SQ-BRA-03 FAIL (product,
+  `gameplay/blockrunner #2`: 104 untiered walkable blocks, 101 of them Create: Vibrant Vaults); CSW-93 FAIL (product or
+  doc, `temperature #78`: mob level effects one level short of the World level with the setup now sound). No third
+  fix cycle on either.
+- 02:35 worldgen drive r1219qw started (user unit `r1219qw-drive`; `worldgen_1.plan.json`, 8 rows in 5 steps, driver
+  estimate 166 min), timer `--stall 5`, perf mark `r1219qw`; 15 GB free; RUNNER.md `Run: r1219qw`.
+- 2026-12-19 03:08 (runner E) r1219qw done: PASS 5, OWNER 1 (FBB-39 client look), BATCH-FAULT 2. BF-FIX CSW-54 (csw.qb: frozen peaks
+  surface capture matched pen 1's reply, pen 2 sat 85 blocks under the peak surface) and CSW-58 (csw.qb: the blaze is fire family,
+  row rewritten to writeup CSW-58). SQ-TIE-01: census baseline (perf/wgp, 2026-12-02) predates the sky island tags; worth a
+  re-baseline after the next worldgen change.
+- 2026-12-19 03:09 (runner E) r1219qwr started (CSW-54, CSW-58; csw.qb section 6).
+- 2026-12-19 03:15 (runner E) r1219qwr done: CSW-54 and CSW-58 PASS (first fix cycle each).
+- 2026-12-19 03:15 (runner E) r1219ql started (long_1: SQ-EFB-09).
+- 2026-12-19 03:38 (runner E) r1219ql done: SQ-EFB-09 OWNER (mechanical half passes; the C8 badlands reading is in 8.5.7).
+  r1219 server drives finished; all runner E JVMs down; totals in 8.5.8.
 
 ## 8. Final verdicts
 
@@ -1073,6 +1132,124 @@ the TODO rows is in [rewrite_log.csv](../../perf/runs/r1219/rewrite_log.csv). In
   were fixed; the stubs got an `r` suffix so they no longer shadow the live rows.
 - Left with cause: CSW-22, EF-42 and CSW-228 (owner answers), PF-43, FBB-35, FBB-36, CQ-FBB-35b, CQ-BUG-02, CQ-CPT-02.
 
+### 8.5 r1219 server drives (runner E)
+
+Section 10.3 steps 1 to 5. Newest verdict per row and drive (`qrun.py table perf/runs/<drive>/s*_res`); fixed batch
+faults rerun in the later drive that holds the row (the rest plans keep them), so their rerun verdicts are in that
+drive's table.
+
+#### 8.5.1 Rehearsal r1219qreh (2026-12-18 23:14 to 23:57)
+
+PASS 16, BATCH-FAULT 4 (3 fixed, rerun in server_1 and server_2; SQ-MS-01 not simple).
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-FTH-37 | PASS | f37 "was torn apart by a SCP-610-3 (Pincher)"; corpse (holds the cobblestone) and Flesh Humanoid both at -31.5 64 2.7; the respawned bot died twice more with a plain "died" (outside the row) |
+| SQ-QN-02 | PASS | FALL_FLYING in both reads, y 117.2 -> 100.4 |
+| SQ-SY-21 | PASS | 8 checks passed |
+| SQ-MS-01 | BATCH-FAULT | not simple, docs and code disagree: plain `/dumpall` runs 22 dumps without `/dumpspawns` (dump_all.js runs the worldgen dumps only under `/dumpall full`, since 2026-11-22); mob_spawns.md and MS-02 say `/dumpall` includes it; dropped from the server_1 rest plan |
+| SQ-FGD-22 | BATCH-FAULT | 64 pigs; the row's 31 to 50 left out the Hearth and Harvest truffle litter (hearth_and_harvest.md J1, J2); range now 40 to 80 from the docs; rerun in server_1 |
+| SQ-IP-49 | PASS | water 0.0953, fire-resistance lava 0.0244 (0.26 x), Lava Swimmer 0.0953 (1.0 x) blocks per tick; both bots at 20 |
+| CSW-26 | PASS | losses 5.904, 5.609, 5.314, 2.323: 1 : 0.95 : 0.90 : 0.39 |
+| CSW-86 | PASS | 95.0, 82.5, 67.5, 82.5; cod effect `creativeatmosphere:burning` |
+| CSW-229 | BATCH-FAULT | the computed check printed `ok=True` into the shell file, the expect read the server log; the line is now said into the log; rerun in server_1 |
+| SQ-ATM-69 | PASS | dispensed fish warm_ocean with `creativeatmosphere:cold`, summoned fish plains, both Health 3.0 |
+| LOOT-16 | PASS | shares 0.430, 0.298, 0.215, 0.143 in their bands, in order |
+| SQ-PET-79 | PASS | 6 checks passed (third cat in 39 ticks) |
+| SQ-PET-81 | BATCH-FAULT | the cat ended 25 blocks from its owner (CatItemPlayGoal needs 10), poppy untouched; a glass ring added; rerun in server_2 |
+| SQ-CFR-09 | PASS | 4 `execute if block` tests passed (three signal fires, stone plain) |
+| SQ-EFX-19 | PASS | 6 checks passed |
+| SQ-EFX-20 | PASS | 3 checks passed |
+| SQ-EFX-21 | PASS | 2 checks passed |
+| SQ-JO-01 | PASS | 5 checks passed |
+| SQ-MG-66 | PASS | 4 checks passed |
+| SQ-MG-67 | PASS | 4 checks passed |
+
+#### 8.5.2 Server_1 r1219q1 (2026-12-19 00:01 to 01:41)
+
+60 rows in 38 steps (`server_1.plan.rest.json`; SQ-MS-01 dropped). PASS 51, FAIL 2, BATCH-FAULT 4, OWNER 2, LOOK 1.
+SQ-FGD-22 (rehearsal fix) PASS with 69 pigs; CSW-229 (rehearsal fix) passes every check, its look is the owner's.
+
+PASS (51, most on their checks; looks judged from the row logs): SQ-CMP-40, SQ-PL-01, CSW-77, SQ-CSN-01, SQ-CSN-02,
+SQ-RFX-35, SQ-CEQ-08, SQ-FTH-32, SQ-DA-03, CSW-214, SQ-FGD-22, MS-27, MS-28, SQ-CMP-29, SQ-FTH-64, -64b, -64c, -64e,
+SQ-FN-04, SQ-TI-00, SQ-CMP-44, SQ-FTH-51, SQ-BRA-01, SQ-BRA-05, SQ-SMK-01, SQ-CBO-13, SQ-FF-11, -12, -13, SQ-PRT-01,
+SQ-DCM-02, SQ-CGE-17, FBB-41, CSW-83, CSW-95, SQ-CCO-12b to -12f, SQ-RPI-92, SQ-FTH-27 to -31, -50, -53, SRM-42, SRM-43,
+SQ-CMP-45. Evidence per row: `qrun.py table perf/runs/r1219q1/s*_res`.
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-SPFX-06 | FAIL | product: the boot prints `[item_dict] Missing/invalid item IDs` with 13 ids of loaded mods: `quark:soul_compass` and 12 `everycomp:hc/botania/*` (dreamwood and livingwood furniture); no Missing list on 2026-12-01 (r1130w2) |
+| SQ-DA-01 | FAIL | product: 5 `/loot` rolls of the guardian table gave 8 prismarine crystals, 3 Guardian Shells and no prismarine shard (row: shards 1 to 4 a roll; r1212w3 9 shards, r1130w2 14) |
+| LOOT-15 | OWNER | text checks pass (igloo 0.319, snowy house 0.117, desert pyramid 0.286, plains house 0); worn hot pieces are a client chest look |
+| CSW-229 | OWNER | every check passes after the fix; cold_sweat.md says four Felsic pieces hold 25, the full set reads 50.0 (epic family pull) |
+| SQ-MDP-05 | LOOK | checks pass (hot_cocoa_cup unknown, 12 other ids given); the registry count 51 is read by SQ-CDJ-09b, not in this run |
+| SQ-BRA-03 | BATCH-FAULT | read the instance's 2026-12-05 surface dump (SQ-BRA-02's `/dumpsurface` not in the plan); row now dumps itself; rerun |
+| CSW-93 | BATCH-FAULT | open to the noon sky (r1219 rewrite) the NoAI zombie burned to death 2 s after its summon; it now wears a carved pumpkin; rerun |
+| SQ-MS-02 | BATCH-FAULT | the pack's `cow_plains` rule doubles plains cows first, so the test rule records 16 -> 32 (MS-09 says 8 -> 16); row follows the rule table; rerun |
+| CSW-231 | BATCH-FAULT | not simple: snowball, ice ball, stray and Parched arrows, shield as documented; the summoned ice shard and the unsupported Immersive Weathering icicle never hit (50.0, no damage line); melee hit 3 times before the first read (50 -> 32), count widened; rewrite pass |
+
+#### 8.5.3 Server_2 r1219q2 (2026-12-19 01:42 to 02:14)
+
+14 rows in 3 steps (`server_2.plan.rest.json`, 13 planned plus a row its section brings along). PASS 12, BATCH-FAULT 2 (both fixed, rerun in r1219qr). SQ-PET-81
+(rehearsal fix, glass ring) PASS.
+
+PASS: SQ-FTH-39, -40, -41, -44, -45, SQ-PET-81, SQ-PST-03 (winter/spring 0.43), SQ-PST-08, -09c, -10c, -11, -11b.
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-FTH-42 | BATCH-FAULT | one record stayed after the bot left (spawned=1, lf 183.3): a Snatcher walked off the open platform to y 190, outside the loaded chunks (kept on purpose, r1217); this older copy lacked r1217's closed room (ported); rerun |
+| SQ-FTH-43 | BATCH-FAULT | near Scuttler: Strength and Regeneration amplifier 0, ambient, no particles; the far one had only Creative Atmosphere's `freezing` level effect (y 200), which the reject counted; reject now names the buff ids; rerun |
+
+#### 8.5.4 Reruns r1219qr (2026-12-19 02:16 to 02:33)
+
+The five server_1 and server_2 batch-fault fixes. PASS 3, FAIL 2 (product).
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-BRA-03 | FAIL | product: with its own `/dumpsurface` the audit lists 104 walkable blocks without a BlockRunner tier: 101 Create: Vibrant Vaults blocks (shipping containers, item vaults; added 2026-12-17) and creativeengineering industrial_iron_window, industrial_iron_window_pane, item_hatch |
+| SQ-FTH-43 | PASS | near Scuttler Strength and Regeneration amplifier 0, ambient, no particles; far one no buff (only Atmosphere's freezing) |
+| SQ-MS-02 | PASS | `test_cow_plains: scaled x2.0: 16 -> 32` after cow_plains; before lists cow weight 8 |
+| CSW-93 | FAIL | product or doc (cycle 2, setup sound): World 4.6 freezing and 94.6 burning at the open pen, but the zombie shows cold, warm, hot (never freezing or burning) and the creeper chilly (never cold): one level short of cold_sweat.md CSW-93 at every stage; Health 20 at both freezing reads |
+| SQ-FTH-42 | PASS | the r1217 closed-room copy: every record refunded after the bot left |
+
+#### 8.5.5 worldgen_1 r1219qw (2026-12-19 02:35 to 03:08)
+
+8 rows in 5 steps. PASS 5, OWNER 1, BATCH-FAULT 2 (both fixed, rerun in 8.5.6).
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-SPFX-07 | PASS | sky_island located 1039 blocks out; 517 grass blocks between y 100 and 250 around it; structure_tag_report.md lists it |
+| FBB-39 | OWNER | server checks pass; the wall layering and density look is the client half |
+| CR-119 | PASS | 22 checks passed |
+| CSW-234 | PASS | 17 checks passed |
+| CSW-54 | BATCH-FAULT | pen 2 was built at y81 inside the frozen peaks (surface y166, underground below y150): the second elementstemp waitlog and capture matched pen 1's snowy plains reply (y74), so the chicken read chilly underground and no frost damage reached c54chick or c54wild; c54perm (permafrost) took it (Health 2.0). Fix: match the frozen peaks reply only |
+| CSW-57 | PASS | snow: a Frostbitten and a stray, no skeleton (the skeleton read freezing first); desert: a husk at 20/20 Health, no zombie |
+| CSW-58 | BATCH-FAULT | the r1219 rewrite expected the player level effect on the blaze, but mob_temperature.csv makes the blaze fire family, which keeps Slowness III and Weakness I (writeup CSW-58: very slow and weak); the run matches the writeup: blaze Slowness III, Weakness I, Health 4.0; piglin freezing; Nether pair clean. Row rewritten to the writeup |
+| SQ-TIE-01 | PASS | census 422 s (baseline 448), 0 false negatives, no locate reflection error; 6 sky structures differ in built count by 1 to 3 (sky temple, sky village, balloons): the baseline is from 2026-12-02, before the 2026-12-16 sky island biome tags; all other structures equal |
+
+#### 8.5.6 Worldgen reruns r1219qwr (2026-12-19 03:09 to 03:15)
+
+The two worldgen batch-fault fixes (csw.qb section 6). PASS 2.
+
+| ID | Result | Evidence |
+|---|---|---|
+| CSW-54 | PASS | 27 checks with pen 2 on the frozen peaks surface: snowy plains chicken chilly, parrot freezing at Health 6.0, wolf and cow no level effect; c54chick, c54wild and c54pet freezing; c54chick and c54wild Health 4.0, c54pet 20.0; c54perm (permafrost) Health 4.0 |
+| CSW-58 | PASS | snow: blaze Slowness III and Weakness I, Health 4.0 (fire family); piglin freezing with no plain effects; Nether pair carries no cold-side effect |
+
+#### 8.5.7 long_1 r1219ql (2026-12-19 03:15 to 03:38)
+
+1 row. OWNER 1.
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-EFB-09 | OWNER | mechanical half passes (26 checks): no foreign earth outside the exempt list in the snowy plains (5 starts), badlands (28) and volcanic peaks (9) squares; gravel and ring-matched dirt excepted. C8 reading, no verdict by design (plan_bug_session_1216.md C8): both badlands starts sit on a bryce canyon and sparse jungle edge (watchtower 7 and 2 chunks, jungle outpost 5 and 11); their rings mix grass, coarse dirt, podzol and leaves with orange terracotta; bases: watchtower grass 182, podzol 42, dirt 1; outpost grass 243, moss 68, dirt 67, coarse dirt 47; earth fill kept both (224 and 137 earth); ground matching reached one template near each and replaced nothing. The grass bases match the jungle side of the ring; whether the outpost's dirt is template base or fill is not separable from these lines |
+
+#### 8.5.8 r1219 server totals (runner E)
+
+Rehearsal 20 rows, server_1 rest 60 and server_2 rest 14 (the 3 rehearsal fixes folded in: 2 and 1), worldgen 8, long 1; reruns 7. Final per id
+(100 ids): PASS 89, FAIL 4 (product: SQ-SPFX-06, SQ-DA-01, SQ-BRA-03, CSW-93), BATCH-FAULT left 2 (not simple: SQ-MS-01,
+CSW-231), OWNER 4 (LOOT-15, CSW-229, FBB-39, SQ-EFB-09), LOOK 1 (SQ-MDP-05).
+
 ## 11. Owner questions (collected at the finish doc pass, 2026-12-18)
 
 Each is a doc and code disagreement or a design choice the runners could not rule; none was fixed by guessing. Answers
@@ -1091,6 +1268,7 @@ go to the plan's decisions file or the row named.
 | CSW-22 | Cave sampling: every y-60 column of the 5 plains samples is a Terralith cave biome and no lush_caves cell is stored; fixed-seed spots, or drop the lush and y-60 checks? | 8.3 row CSW-22 |
 | `pillagers #11` | Spawn box pools (spawn_boxes.json) name only vanilla illagers and the ships' vanilla spawners are filtered; which modded types join which pools? | section 2, Misc build agent bullet |
 | `engineering-recipes #6` | IE crash after `/reload` (`Empty array?`): cause is KubeJS `IngredientTagValueMixin` while `RecipesEventJS.instance` is set; proposed Creative Compat mixin deferring `ArcRecyclingCalculator$1` listeners needs Java and a jar rebuild. Build it? | todo.csv row `engineering-recipes #6` log (2026-12-18 diagnosis) |
+| CSW-229 | cold_sweat.md says four Felsic pieces bring you to 25; Felsic is in the epic family and the code pulls to 50. Fix the doc to 50, or move Felsic out of the epic family? | [rewritten_after_r1218.csv](../../perf/runs/r1219/rewritten_after_r1218.csv) row CSW-229 (found in the r1219 rewrite pass) |
 
 Doc lines corrected to a ruling in this pass (no question): cold_sweat.md CSW-78 (returns after the 9 s swap cooldown,
 CS-136), CSW-230 (third day before Early Summer, CS-138), CSW-44 (netherite and Felsic read "Temperate clothing",

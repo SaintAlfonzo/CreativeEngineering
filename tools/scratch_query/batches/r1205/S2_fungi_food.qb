@@ -320,7 +320,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-FGD-22 | 10 pig pairs bred with truffles: extra piglets in about half the litters
 @group A
 @commands 20 adult pigs in a barrier pen; a bot holding 64 truffles steps to each adult pig not in love and not on breeding cooldown (`nbt={InLove:0,Age:0}`) and interacts; `cdevtest tickwarp 600`; count the pigs
-@pass every interact answers SUCCESS or CONSUME; 31 to 50 pigs after the births (20 parents + 10 litters + extras, expected about 6; 30 = no extras ever) (FGD-10)
+@pass every interact answers SUCCESS or CONSUME; 40 to 80 pigs after the births, about 62 on average (20 parents + 10 litters of 2 to 6: 1 baby, Hearth and Harvest truffle litter 1 to 3 extra (two 0 to 2 rolls, higher kept, +1; hearth_and_harvest.md J1, J2), Fungi Delight 0 to 2 extra (0.4 one, 0.1 two)) (FGD-10, HNH-97)
 @fails `ModEntitiesEvents.onPigInteract` (`FD_TruffleBred` flag) and `onBabySpawn` (0.1 two extras, 0.4 one extra)
 @jars creativedelight
 @sources feature_writeup/fungi_delight.md
@@ -417,8 +417,9 @@ count verb=pbot\.interact bot=fg22 target=minecraft:pig .*result=(SUCCESS|CONSUM
 > cdevtest tickwarp 600
 waitlog verb=tickwarp .*end=done 300
 > cdevtest entities 56168 -60 52008 6 type=minecraft:pig
-expect verb=entities n=(3[1-9]|4\d|50) by_type=minecraft:pig:\d+
-look the pig count: 20 parents + 10 litters + extras (0 to 20; 46 seen in r1209ff); the writeup's "about half" is about 5 litters with an extra (about 6 extra piglets)
+# r1219qreh (2026-12-18): 64 pigs; the old 31 to 50 left out the Hearth and Harvest litter (hearth_and_harvest.md J1, J2: truffle pigs get 1 to 3 extra on top of Fungi Delight's 0 to 2)
+expect verb=entities n=(4\d|[5-7]\d|80) by_type=minecraft:pig:\d+
+look the pig count: 20 parents + 10 litters of 2 to 6 (40 to 80, about 62 on average); Fungi Delight's own extra piglets in about half the litters are not told apart from the Hearth and Harvest litter by a count
 > pbot remove fg22
 > kill @e[type=minecraft:pig,x=56163,y=-61,z=52003,dx=10,dy=4,dz=10]
 > fill 56163 -60 52003 56173 -59 52013 minecraft:air

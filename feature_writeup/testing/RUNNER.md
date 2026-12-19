@@ -1,12 +1,20 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-18 22:38
+Updated: 2026-12-19 03:42
 State: running
-Runner: r1218 orchestrator session (unattended build-then-test; run doc scratch_run_2026-12-18.md)
+Runner: r1218 orchestrator session, runner E (r1219 server drives: rehearsal, server_1, server_2, worldgen_1, long_1; run doc scratch_run_2026-12-18.md 10)
 ETA: -
-Phase: client done (runner D: r1218c client list, own launches, reruns, r1218p pairs judged and written back; verdicts in the run doc 8.4)
-Run: r1218c finished 2026-12-18 22:32: client list 111 ids + 5 pair ids: PASS 10, owner LOOK 103, FAIL 1 (CQ-SRM-04), void 3 (FBB wrong launch); scratch_run_2026-12-18.md 8.4
+Phase: r1219 server done
+Run: r1219 server drives done (runner E): totals in scratch_run_2026-12-18.md 8.5.8; all runner E JVMs down; claim held for the r1218 orchestrator
+Previous: r1219ql finished 2026-12-19 03:38: 1/1 steps: OWNER 1 (SQ-EFB-09, C8 reading); scratch_run_2026-12-18.md 8.5.7
+Previous: r1219qwr finished 2026-12-19 03:15: 1/1 steps: PASS 2 (CSW-54, CSW-58); scratch_run_2026-12-18.md 8.5.6
+Previous: r1219qw finished 2026-12-19 03:08: 5/5 steps: PASS 5, OWNER 1, BATCH-FAULT 2 (CSW-54, CSW-58); scratch_run_2026-12-18.md 8.5.5
+Previous: r1219qr finished 2026-12-19 02:33: 5/5 steps: PASS 3, FAIL 2 (SQ-BRA-03, CSW-93); scratch_run_2026-12-18.md 8.5.4
+Previous: r1219q2 finished 2026-12-19 02:14: 3/3 steps: PASS 12, BATCH-FAULT 2; scratch_run_2026-12-18.md 8.5.3
+Previous: r1219q1 finished 2026-12-19 01:41: 38/38 steps: PASS 51, FAIL 2, BATCH-FAULT 4, OWNER 2, LOOK 1; scratch_run_2026-12-18.md 8.5.2
+Previous: r1219qreh finished 2026-12-18 23:57: 16/16 steps: PASS 16, BATCH-FAULT 4; scratch_run_2026-12-18.md 8.5.1
+Previous: r1218c finished 2026-12-18 22:32: client list 111 ids + 5 pair ids: PASS 10, owner LOOK 103, FAIL 1 (CQ-SRM-04), void 3 (FBB wrong launch); scratch_run_2026-12-18.md 8.4
 Previous: r1218r5 finished 2026-12-18 19:54: 3/3 steps done; qrun.py drive status r1218r5
 Previous: r1218w finished 2026-12-18 19:33: 11/11 steps done; qrun.py drive status r1218w
 Previous: r1218r4 finished 2026-12-18 16:57: 1/1 steps done; qrun.py drive status r1218r4

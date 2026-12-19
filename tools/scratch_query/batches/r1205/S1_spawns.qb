@@ -31,16 +31,17 @@ reject \[dumpall\] .*\bfail
 @family server/jarsets/mobs
 @group A
 @commands add rule `test_cow_plains` (cow x2 in plains) to the scratch mob_spawns.json, restart, `/dumpspawns`, read spawns.json; rule removed and restart
-@pass MS-09: `tuning.biomes["minecraft:plains"].changes` holds `test_cow_plains: scaled x2.0: 8 -> 16` and `before` lists cow 8 (MS-08's log line `1 biomes changed` style is read too)
+@pass MS-09: `tuning.biomes["minecraft:plains"].changes` holds `test_cow_plains: scaled x2.0: 16 -> 32` (after the pack's cow_plains x2) and `before` lists cow 8 (MS-08's log line `1 biomes changed` style is read too)
 @fails mob_spawns.js change record or SpawnDump's tuning block
 @reviewed 2026-12-18
 # r1219 stale review (2026-12-18): mob_spawns.md since 2026-12-04: disable_modifiers written as creativeworldgen:off; the row checks the change record, not the off modifier
 @from MS-09
+# r1219q1 (2026-12-19): the pack's own cow_plains rule (mob_spawns.md 9.3, cow x2 in plains) runs first, so the test rule reads 16 -> 32; MS-09's 8 -> 16 predates it (doc pass)
 edit cp kubejs/generation_scripts/worldgen/mob_spawns.json s1_mob_spawns.bak && python3 -I -c "import json; p='kubejs/generation_scripts/worldgen/mob_spawns.json'; d=json.load(open(p)); d['rules'].append({'id':'test_cow_plains','mob':'minecraft:cow','action':'scale','factor':2,'add':['minecraft:plains']}); json.dump(d,open(p,'w'),indent=2)"
 restart 900
 > dumpspawns
 waitlog \[dumpspawns\] \d+ biomes, \d+ mobs 120
-shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/spawns.json')); b=d['tuning']['biomes']['minecraft:plains']; ch=b.get('changes'); print('MS-09 changes', ch); print('MS-09 before', json.dumps(b.get('before'))[:300]); ok=any('test_cow_plains: scaled x2.0: 8 -> 16' in str(c) for c in (ch if isinstance(ch,list) else [ch])); sys.exit(0 if ok else 1)"
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/exported/spawns.json')); b=d['tuning']['biomes']['minecraft:plains']; ch=b.get('changes'); print('MS-09 changes', ch); print('MS-09 before', json.dumps(b.get('before'))[:300]); ok=any('test_cow_plains: scaled x2.0: 16 -> 32' in str(c) for c in (ch if isinstance(ch,list) else [ch])); sys.exit(0 if ok else 1)"
 look MS-09: `before` lists minecraft:cow with weight 8
 edit mv s1_mob_spawns.bak kubejs/generation_scripts/worldgen/mob_spawns.json
 restart 900

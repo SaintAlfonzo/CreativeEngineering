@@ -95,6 +95,12 @@ waitlog \[cdevreload\] compat 15
 > forceload add 153200 36000 153247 36047
 sleep 3
 > kill @e[type=!player,x=153200,y=-64,z=36000,dx=48,dy=40,dz=48]
+# r1219qreh (2026-12-18): the cat was 25 blocks from its owner at the end (153215.6 36045.7), poppy untouched; CatItemPlayGoal.free()
+# needs the owner within 10 blocks, so a glass ring (11 x 11 inside, no floor) keeps the cat by its owner and the items
+> fill 153214 -60 36014 153226 -58 36014 minecraft:glass
+> fill 153214 -60 36026 153226 -58 36026 minecraft:glass
+> fill 153214 -60 36014 153214 -58 36026 minecraft:glass
+> fill 153226 -60 36014 153226 -58 36026 minecraft:glass
 > pbot spawn ipt81 153220 -60 36020 minecraft:overworld survival
 > pbot pickup ipt81 off
 > data get entity ipt81 UUID
@@ -109,6 +115,7 @@ sleep 5
 sleep 5
 > cdevtest waitcount @e[type=minecraft:item,x=153220.5,y=-60,z=36016.5,distance=0..2] 0 0 4000
 waitlog verb=waitcount .*end=(ok|timeout) 240
+> cdevtest entities 153220 -60 36020 30 type=cozys-improved-cats:improved_cat
 sleep 40
 > cdevtest items 153224 -60 36020 1 keep
 > cdevtest items 153216 -60 36020 1 keep
@@ -119,6 +126,7 @@ waitlog \[cdevreload\] compat 15
 > kill @e[name=ipt8]
 > kill @e[type=minecraft:item,x=153220,y=-60,z=36020,distance=..30]
 > pbot remove ipt81
+> fill 153214 -60 36014 153226 -58 36026 minecraft:air
 > forceload remove 153200 36000 153247 36047
 expect verb=waitcount .*end=ok
 expect verb=items items=minecraft:diamond:1
