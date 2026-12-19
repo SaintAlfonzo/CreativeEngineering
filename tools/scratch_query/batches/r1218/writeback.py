@@ -4,7 +4,7 @@
 drives, and `tests=` with the S tier set to `S+` when every server id of the row (row_map.csv `run_server`) has its
 newest r1218 verdict PASS.
 
-    writeback.py DRIVE [DRIVE ...] [--all-drives D1,D2,...] [--apply]
+    writeback.py DRIVE [DRIVE ...] [--all-drives D1,D2,...] [--runner LABEL] [--apply]
 
 DRIVE: perf/runs/<DRIVE>/s*_res verdicts whose rows get a log line (the drives this runner ran). --all-drives: every
 r1218 drive, oldest first, read for the newest verdict of each id (default: r1218reh,r1218s1,r1218r1 + DRIVE...).
@@ -39,6 +39,11 @@ def main(argv):
 		i = argv.index('--all-drives')
 		alld = argv[i + 1].split(',')
 		del argv[i:i + 2]
+	runner = 'runner B'
+	if '--runner' in argv:
+		i = argv.index('--runner')
+		runner = argv[i + 1]
+		del argv[i:i + 2]
 	mine = argv
 	alld = alld or ['r1218reh', 'r1218s1', 'r1218r1'] + mine
 	newest = {}
@@ -60,7 +65,7 @@ def main(argv):
 			runs = ', '.join('%s %s' % (d, v) for d, v in tested[i])
 			parts.append('%s %s' % (i, runs))
 		allpass = all(newest.get(i, ('', '', ''))[0] == 'PASS' for i in ids)
-		text = 'r1218 (runner B): ' + '; '.join(parts)
+		text = 'r1218 (%s): ' % runner + '; '.join(parts)
 		setcmd = None
 		if allpass:
 			cur = subprocess.run(['python3', 'tools/todo.py', 'show', r['todo_row']], cwd=INST,

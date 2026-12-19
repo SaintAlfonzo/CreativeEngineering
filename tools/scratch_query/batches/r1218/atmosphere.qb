@@ -2333,6 +2333,10 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown bloc
 # dimension zztest:ice_caves (all ice caves, as FBB-13), for a census big enough to judge 'now and then'.
 pace 0.5
 bootexpect \[creativeworldgen\] mod data packs on: \[[^\]]*\bfrostbittenbackport\+immersive_weathering\+rare_ice\+terralith\b
+# 2026-12-18 r1218w BF-FIX: the section's world has no zztest:ice_caves (r1217/server_b.qb writes it in its @@prep);
+# the row writes it and restarts (datapack dimensions merge into an existing world).
+edit mkdir -p kubejs/data/zztest/dimension && printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"terralith:cave/ice_caves"}}}' > kubejs/data/zztest/dimension/ice_caves.json
+restart
 > chunky cancel
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -2350,7 +2354,9 @@ shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_c
 shell python3 -I -c 'import json;d=json.load(open("csw240_ice.json"))["by_id"];r=json.load(open("csw240_rare.json"));n=sum(v for k,v in r.items() if k.startswith("near_"));print("CSW240 census "+" ".join("%s=%d"%(k,v) for k,v in sorted(d.items()))+" rare_near_packed=%d"%n)' | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
 sleep 2
 expect \[qshell\] CSW240 census .*rare-ice:rare_ice=[1-9]
-edit sed -i 's/^probabilityOfRareIce=.*/probabilityOfRareIce=300/' config/rare-ice.properties
+# 2026-12-18 r1218w BF-FIX: 300 (cold_sweat.md) fails the world load: rare-ice's CountPlacement allows at most 256
+# ('Value provider too high: 256 [300-300]', then Unbound values ... placed_feature rare-ice:rare_ice)
+edit sed -i 's/^probabilityOfRareIce=.*/probabilityOfRareIce=256/' config/rare-ice.properties
 restart
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -2401,6 +2407,7 @@ capture RM The nearest terralith:rocky_mountains is at \[(-?\d+), (~|-?\d+), (-?
 > forceload add {RM1-16} {RM3-16} {RM1+40} {RM3+16}
 sleep 8
 > elementstemp {RM1} 300 {RM3}
+waitlog \(terralith:rocky_mountains, \w+\) base .*surface y-?\d+ 120
 capture RMY \S+ \(terralith:rocky_mountains, \w+\) base .*surface y(-?\d+)
 > fill {RM1-7} {RMY+1} {RM3-7} {RM1+7} {RMY+1} {RM3+7} minecraft:stone
 > fill {RM1-7} {RMY+2} {RM3-7} {RM1+7} {RMY+40} {RM3+7} minecraft:air

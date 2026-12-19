@@ -2744,6 +2744,10 @@ pace 0.5
 > season set MID_WINTER
 > time set midnight
 > forceload add {TX-8} {TZ-8} {TX+8} {TZ+8}
+# r1218w judge (BF-FIX): animals feel height and the pen sat at y120-121, far above the snowy plains ground, so the chicken read freezing (chilly expected) and the wolf chilly: build pen 1 at the ground (surface y of the column)
+> elementstemp {TX} 200 {TZ}
+waitlog surface y-?\d+, underground below y-?\d+ 60
+capture TS surface y(-?\d+), underground below
 > execute positioned {TX} 70 {TZ} run locate biome minecraft:frozen_peaks
 waitlog (The nearest minecraft:frozen_peaks is at|Could not find a biome of type "minecraft:frozen_peaks") 900
 capture FP The nearest minecraft:frozen_peaks is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -2753,16 +2757,16 @@ sleep 3
 # r1212L judge (BF-FIX): the capture ran before the async elementstemp reply reached the log (FS unset, every FS fill skipped): wait for the line
 waitlog surface y-?\d+, underground below 30
 capture FS surface y(-?\d+), underground below
-> fill {TX-6} 120 {TZ-6} {TX+6} 120 {TZ+6} minecraft:stone
-> fill {TX-6} 121 {TZ-6} {TX+6} 124 {TZ+6} minecraft:air
+> fill {TX-6} {TS+1} {TZ-6} {TX+6} {TS+1} {TZ+6} minecraft:stone
+> fill {TX-6} {TS+2} {TZ-6} {TX+6} {TS+5} {TZ+6} minecraft:air
 > fill {FP1-6} {FS+6} {FP3-6} {FP1+6} {FS+6} {FP3+6} minecraft:stone
 > fill {FP1-6} {FS+7} {FP3-6} {FP1+6} {FS+10} {FP3+6} minecraft:air
-> summon minecraft:chicken {TX-4}.5 121 {TZ}.5 {Tags:["c54","c54c"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> summon minecraft:parrot {TX-2}.5 121 {TZ}.5 {Tags:["c54","c54p"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
-> summon minecraft:cow {TX}.5 121 {TZ}.5 {Tags:["c54","c54o"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> summon minecraft:wolf {TX+2}.5 121 {TZ}.5 {Tags:["c54","c54w"],PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> setblock {TX+4} 120 {TZ} immersive_weathering:permafrost
-> summon minecraft:parrot {TX+4}.5 121 {TZ}.5 {Tags:["c54","c54m"],CustomName:'"c54perm"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
+> summon minecraft:chicken {TX-4}.5 {TS+2} {TZ}.5 {Tags:["c54","c54c"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:parrot {TX-2}.5 {TS+2} {TZ}.5 {Tags:["c54","c54p"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
+> summon minecraft:cow {TX}.5 {TS+2} {TZ}.5 {Tags:["c54","c54o"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:wolf {TX+2}.5 {TS+2} {TZ}.5 {Tags:["c54","c54w"],PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> setblock {TX+4} {TS+1} {TZ} immersive_weathering:permafrost
+> summon minecraft:parrot {TX+4}.5 {TS+2} {TZ}.5 {Tags:["c54","c54m"],CustomName:'"c54perm"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
 > summon minecraft:chicken {FP1-4}.5 {FS+7} {FP3}.5 {Tags:["c54","c54k"],CustomName:'"c54chick"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:parrot {FP1}.5 {FS+7} {FP3}.5 {Tags:["c54","c54x"],CustomName:'"c54wild"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
 > summon minecraft:parrot {FP1+4}.5 {FS+7} {FP3}.5 {Tags:["c54","c54t"],CustomName:'"c54pet"',PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
@@ -2775,7 +2779,7 @@ sleep 10
 > data modify entity @e[tag=c54m,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
 > data modify entity @e[tag=c54x,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
 > data modify entity @e[tag=c54t,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
-> pbot spawn c54 {TX}.5 121 {TZ+5}.5 minecraft:overworld creative
+> pbot spawn c54 {TX}.5 {TS+2} {TZ+5}.5 minecraft:overworld creative
 > pbot spawn c54f {FP1}.5 {FS+7} {FP3+5}.5 minecraft:overworld creative
 > cdevtest tickwarp 200
 waitlog verb=tickwarp end=done ticks=200 120
@@ -2797,7 +2801,7 @@ waitlog verb=tickwarp end=done ticks=1200 600
 > data get entity @e[tag=c54m,limit=1] Health
 > data get entity @e[tag=c54t,limit=1] Health
 > data get entity @e[tag=c54p,limit=1] Health
-> cdevtest entities {TX} 121 {TZ} 8 nbt
+> cdevtest entities {TX} {TS+2} {TZ} 8 nbt
 > cdevtest entities {FP1} {FS+7} {FP3} 8 nbt
 expect Chicken has the following entity data: \[.*"forge:id": "creativeatmosphere:chilly"
 reject Chicken has the following entity data: .*temperature slowness

@@ -1655,7 +1655,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 ## CSW-98 | Pillager and witch cold gear: in a snowy taiga raiders get dyed leather or robes at the first reading; in plains nothing
 @group B fresh normal world (snowy taiga, plains)
 @commands snowy taiga target, a stone pen; summon pillager, vindicator, evoker, illusioner, witch (NoAI, named), tickwarp 400; `data get ... ArmorItems` each; located plains: a pillager, the same
-@pass pillager ArmorItems: boots color 5188377, leggings 1976874, chestplate 3743262, head empty; vindicator: leggings and chestplate, no boots; evoker and illusioner: `immersive_armors:robe_` leggings and chestplate; witch: leather boots, leggings, chestplate color 3151693, head empty; plains pillager: four empty slots. LOOK: drawn or not (client, user_checks.md CSW-98); 8.5% dyed drops in 30 kills (gear only comes at the first reading 15 s after a spawn, so `cdevtest kill` cannot show it)
+@pass (worn from spawn in every climate, user_checks.md CSW-98, CS-121, CS-175) pillager ArmorItems: boots color 5188377, leggings 1976874, chestplate 3743262, head empty; vindicator: leather boots, leggings, chestplate; evoker and illusioner: `immersive_armors:robe_` (or divine) leggings and chestplate; witch: robe boots, leggings, chestplate color 3151693 and the apprentice witch hat; plains pillager: the same as the taiga pillager. LOOK: drawn or not (client, user_checks.md CSW-98); 8.5% dyed drops in 30 kills (gear only comes at the first reading 15 s after a spawn, so `cdevtest kill` cannot show it)
 @fails MobRules.raiderGear / coldClimate, MobTemperature.init (temperature #80, CS-150)
 @target minecraft:snowy_taiga biome
 @from CSW-98
@@ -1691,11 +1691,11 @@ waitlog verb=tickwarp end=done ticks=400 300
 > data get entity @e[name=c98w,limit=1] ArmorItems
 > data get entity @e[name=c98q,limit=1] ArmorItems
 expect c98p has the following entity data: \[\{.*leather_boots.*color: 5188377.*leather_leggings.*color: 1976874.*leather_chestplate.*color: 3743262.*\}, \{\}\]$
-expect c98v has the following entity data: \[\{\}, \{.*leather_leggings.*\}, \{.*leather_chestplate.*\}, \{\}\]$
+expect c98v has the following entity data: \[\{.*leather_boots.*leather_leggings.*leather_chestplate.*\}, \{\}\]$
 expect c98e has the following entity data: .*immersive_armors:robe_leggings.*immersive_armors:robe_chestplate
 expect c98i has the following entity data: .*immersive_armors:robe_leggings.*immersive_armors:robe_chestplate
-expect c98w has the following entity data: \[\{.*leather_boots.*color: 3151693.*leather_leggings.*color: 3151693.*leather_chestplate.*color: 3151693.*\}, \{\}\]$
-expect c98q has the following entity data: \[\{\}, \{\}, \{\}, \{\}\]$
+expect c98w has the following entity data: .*(robe|divine)_boots.*(robe|divine)_leggings.*(robe|divine)_chestplate.*creativeatmosphere:apprentice_witch_hat
+expect c98q has the following entity data: \[\{.*leather_boots.*color: 5188377.*leather_leggings.*color: 1976874.*leather_chestplate.*color: 3743262.*\}, \{\}\]$
 > kill @e[name=c98p]
 > kill @e[name=c98v]
 > kill @e[name=c98e]

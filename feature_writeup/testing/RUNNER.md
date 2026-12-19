@@ -1,12 +1,15 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-18 16:22
+Updated: 2026-12-18 20:02
 State: running
 Runner: r1218 orchestrator session (unattended build-then-test; run doc scratch_run_2026-12-18.md)
-ETA: unknown: every boot fails on the inotify watch limit (65643 of 65536 used; run notes 15:47); worldgen and client drives wait for free watches
-Phase: long done (runner B: server_2, long, r1218r2 judged and written back; ST-240 in r1218r3 and CSW-81, CSW-93 in perf/runs/r1218/rerun.txt deferred by the inotify limit)
-Run: r1218r3 stopped 2026-12-18 15:49: 0/1 steps done (stopped, resumable); qrun.py drive status r1218r3
+ETA: -
+Phase: worldgen done (runner C: r1218r3, r1218r4, r1218w, r1218r5 judged and written back; verdicts in the run doc 8.3)
+Run: r1218r5 finished 2026-12-18 19:54: 3/3 steps done; qrun.py drive status r1218r5
+Previous: r1218w finished 2026-12-18 19:33: 11/11 steps done; qrun.py drive status r1218w
+Previous: r1218r4 finished 2026-12-18 16:57: 1/1 steps done; qrun.py drive status r1218r4
+Previous: r1218r3 finished 2026-12-18 16:53: 1/1 steps done; qrun.py drive status r1218r3
 Previous: r1218r2 finished 2026-12-18 15:36: 4/4 steps done; qrun.py drive status r1218r2
 Previous: r1218L finished 2026-12-18 14:48: 2/2 steps done; qrun.py drive status r1218L
 Previous: r1218s2 finished 2026-12-18 13:54: 21/21 steps done; qrun.py drive status r1218s2

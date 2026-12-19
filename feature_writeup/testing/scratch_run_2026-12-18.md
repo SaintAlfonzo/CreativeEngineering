@@ -372,6 +372,110 @@ in [steps.csv](../../tools/scratch_query/batches/r1218/steps.csv); its batch fil
   S+ on `blockrunner #33`, `crops #65`, `seasons #4`, `temperature #1`, `mob-and-block-tweaks #7`, `mobs/tweaks #10`,
   `mod-integration #129`, `#130`, `#131`, `#134`, `#137`, `#244`. Product FAIL evidence logged on `incubation-nests #1`,
   `drinks #23`, `temperature #73`, `#102`. All JVMs down; RUNNER.md left claimed for the orchestrator.
+- 2026-12-18 16:35 environment fault cleared: boots failed 15:37 to 16:30 on the user's inotify watch limit (65536; 32 stale
+  editor sessions held about 58,000 watches). The owner raised `fs.inotify.max_user_watches` to 524288 and had the
+  stale sessions closed (owner, 2026-12-18); 7307 watches in use after. Runner C resumes r1218r3, then the CSW-81 and
+  CSW-93 reruns and worldgen.
+- 16:31 runner C: `game_jvms.sh` empty, inotify limit 524288, 17.6 GB free (`qclean.py --old` finds nothing to
+  free). `drive resume r1218r3` (ST-240, cycle 2 of its fix), timer `--stall 5`, perf mark `r1218r3 resume`.
+- 16:35 r1218r3 boot `Done (212.6s)`, no inotify error; ST-240 running.
+- 16:53 r1218r3 finished, 1/1 step; JVMs down; RUNNER.md re-claimed (Run: r1218r4). ST-240 PASS (cycle 2, judged by a
+  scratch-judge): all checks passed with the count after the probe; look from text: plains square 0 castles, highlands
+  square 1 kept ([122,88], 0 air, 0 mound); world-wide 18 castles, 16 kept, 2 CANCELLED both too wet ([352,354],
+  [513,490]), 0 on air or mound; no case for dropping `land/highlands`.
+- 16:55 rerun drive r1218r4 started (user unit `r1218r4-drive`; CSW-81, CSW-93, cycle 3 of each; list copied to
+  `perf/runs/r1218/rerun_r1218r4.txt`, plan `rerun_r1218r4.plan.json`, 3 rows with the setup row); `rerun.txt` emptied;
+  timer `--stall 5`, perf mark `r1218r4`.
+- 16:57 r1218r4 finished, 1/1 step (3 rows); JVMs down. Judged by a scratch-judge (cycle 3, the last):
+  CSW-81 PASS (fluctuation reads at x 18601: 48.7, 46.4, 50.0, 49.6, 49.9; exact-read count at x 18599 = 3).
+  CSW-93 ends at the 3-cycle cap, BATCH-FAULT (not product): the opened block removed the room pull (no room term in
+  `/elementstemp`), but the pen keeps its stone roof and the roof term pulls 7.5 toward comfortable (cold_sweat.md):
+  set 5.0 reads World 12.1 cold (zombie `cold`, creeper `chilly`, never freezing; Health 20.0 both reads), set 95 reads
+  87.1 hot (zombie `hot`, never burning). Rewrite pass: open the pen's top, or set values that stay freezing and
+  burning after the 7.5 roof pull; keep the 17.5 step, which passed. No further rerun this run.
+- 17:01 worldgen drive r1218w started (user unit `r1218w-drive`, `perf/runs/r1218/worldgen.plan.rest.json`, 21 rows in
+  11 steps, fresh world per group), timer `--stall 5`, perf mark `r1218w`; 16 GB free.
+- 17:30 r1218w steps 1 to 4 judged by a scratch-judge (cycle 1): SQ-EFB-00 PASS; CSW-29 PASS (grace_left 71880 ->
+  67020 -> 66900 after the rejoin, not reset); SQ-FTH-36 PASS (cow cell beef 3; player-killed villager left no flesh
+  mob); CSW-55 PASS (spawn_water frozen_ocean on the cod, warm_ocean on the tropical fish).
+- BF-FIX CSW-54: pen 1 sat at y120 to y121, far above the snowy plains ground, so the animals felt the height (R8,
+  cold_sweat.md): chicken `freezing` instead of `chilly`, wolf `chilly` -> the row captures the column's surface y
+  (`TS`, from `/elementstemp`) and builds pad, summons, permafrost, bot and reads at `TS+1` to `TS+5` (`r1206cs/csw.qb`,
+  lint clean); queued in `perf/runs/r1218/rerun.txt` (cycle 2). The frozen peaks pen passed.
+- 17:42 r1218w steps 5 and 6 judged (cycle 1): CSW-82 PASS (ice marsh pad ages 1:35, 2:21, 3:9, 4:2, max 4, not 12
+  to 18; climate cold, season type COLD); CSW-94 PASS (13 villagers health 20 = max, acclimation 2.5; desert clothes);
+  FBB-40 PASS (surface 8.2 to 8.3 crystals per chunk, snowy_plains 0; ice caves 1036 on packed ice, snow block,
+  permafrost; frozen ocean 44: 28 on packed ice, 16 on plain ice; none on logs, leaves, water). Owner question (doc vs
+  code): CSW-94's `acclimation_max` reads 45.0 on villagers (`MobParams` villagerAcclimation 45, Elements toml 45);
+  cold_sweat.md CSW-94 says at most 30.
+- BF-FIX CSW-98: the row expected the old cold-only gear (vindicator without boots, witch in leather, plains pillager
+  empty); `MobRules.HUMANOID_GEAR` and user_checks.md CSW-98 (CS-121, CS-175 rulings) give every piece in every
+  climate, witch robes plus the apprentice hat -> c98v, c98w, c98q expects rewritten to the rulings
+  (`r1211/csw_new.qb`, lint clean); queued (cycle 2). Doc finding: cold_sweat.md CSW-98 still describes the old design.
+- 18:01 r1218w step 7 judged (cycle 1): SQ-EFB-01 PASS (spawn probe 6 starts, `done=1`, skipped 0; spawn not ocean,
+  so no square-tile rerun); SQ-EFB-11 PASS (98 `under` lines, vslog 5 pairs, 0 flagged; only 5 of the asked 20 pairs
+  survive the `--except` filter, most starts being ocean, underground, sky or dungeon: thin sample). Vslog pairs
+  (logged water / air; probe water-below max / over6): aquacultures_common -42 33 0/0, 0/0; forest_ruins ruin_7
+  -14 19 0/0, 0/0; village_plains -25 32 0/0, 0/0; mini_clock_tower -19 9 0/0, 0/0; fresh_watchtower -19 30 0/6, 0/0.
+- 18:17 r1218w step 8: SRM-40 PASS (17 checks). 18:26 STALL event (6 min, step 9): CSW-43 is inside `cdevtest tickwarp
+  72000` (started 18:18:34, row wait cap 3600 s), JVM busy (127 to 190 % CPU): a known quiet operation inside its cap,
+  not a hang; left running.
+- 18:33 the 72000-tick warp ended (879.6 s, 81.9 tps); 24000 ticks 293 s. 18:39 step 9 done; judged (cycle 1):
+  CSW-02, CSW-28 PASS; CSW-24 PASS (Body 37.4 -> 28.1 over about 116 ticks = 1.56 x; drift factors bare 1.56, snow
+  2.34, iron 0.60 as the doc says, leather 0.40; the death reset needs a real client death); CSW-43 PASS (acclimation
+  6.18 after 3 desert days, 6.17 after death, 2.83 after a snow day). CSW-22 BATCH-FAULT, not simple: lush_caves gave
+  0 cells in the 5x5x3 grid (dripstone 31 of 31 read 32.5 chilly cave), and every y-60 column is a Terralith cave
+  biome (deep_caves, mantle_caves), so the `: depth` count at y-60 is 0 (y32, y-16 depth lines present); the row's own
+  note (2026-12-14) already calls it a sampling fault. Owner question: fixed-seed spots, or drop the lush and y-60
+  checks.
+- 18:51 STALL event (9 min, step 10, CSW-240): not a hang. `chunky world zztest:ice_caves` printed the usage line
+  (`chunky world <world> - Set the world target`): the step's world has no `zztest:ice_caves` dimension (section 3's
+  `@@prep` does not write it, unlike `r1217/server_b.qb`), so Chunky ran its 169 chunks in the overworld and the row
+  waits out `waitlog Task finished for zztest:ice_caves 1800` (to about 19:12). Left running so the pond half still
+  runs after the timeout; fix after the step ends (never edit a running step's rows).
+- 19:12 CSW-240's first `restart` (after `probabilityOfRareIce=300`) failed the world load: `Value provider too high:
+  256 [300-300]`, then `Exception reading ./r1218w_s09/level.dat ... Unbound values in registry ... placed_feature:
+  [rare-ice:rare_ice]` (rare-ice builds its placed feature with `CountPlacement.of(probabilityOfRareIce)`, which
+  allows at most 256); the JVM sat without `Done (`. 19:14 `drive stop r1218w`, killed the drive's own idle JVM 3665751
+  (log copied to `perf/runs/r1218w/crash/CSW-240/restart1_latest.log`); the row was cut before a result, so it reruns
+  on resume.
+- BF-FIX CSW-240 (cycle 1, two faults proven from the log): (1) no `zztest:ice_caves` in the world -> the row writes
+  the dimension file (the `r1217/server_b.qb` line) with an `edit` and a `restart` before the Chunky task; (2)
+  `probabilityOfRareIce=300` -> 256, the mod's maximum (`r1218/atmosphere.qb`, lint clean). Doc finding: cold_sweat.md
+  CSW-240 says 300, which no server can load. Scratch `s09/srv/config/rare-ice.properties` set back to 3. 19:15
+  `drive resume r1218w` (user unit `r1218w-resume1`).
+- 19:18 the row's dimension file worked (Chunky 169 chunks in `zztest:ice_caves`), the 256 restart booted (`Done`
+  19:19). 19:27 step 10 done, judged: CSW-240 PASS (census packed_ice 160978, ice 4523, rare_ice 72 = 0.043 % of the
+  cave ice, 57 of 72 beside packed ice, y -40 to -9; pond at 256: ice 244, rare 0; the writeup's "as often as in other
+  ice" against Rare Ice's own veins is not measured). CSW-242 BATCH-FAULT -> BF-FIX CSW-242: capture RMY read the log
+  before the lagged `/elementstemp` reply (server 392 ticks behind after the forceload; the reply came at 19:24:59 and
+  matches) -> a `waitlog` on the reply before the capture (`r1218/atmosphere.qb`, lint clean); queued (cycle 2). The
+  locate worked (rocky_mountains at 1856 164 1920).
+- 19:33 r1218w finished, 11/11 steps (the drive set RUNNER.md idle; re-claimed). 19:38 `qclean.py --old --apply --need
+  15` freed 1.3 GB (13.7 -> 15.0 GB). 19:40 worldgen rerun drive r1218r5 started (user unit `r1218r5-drive`; CSW-54,
+  CSW-98, CSW-242, fresh world each, `perf/runs/r1218/rerun_r1218r5.plan.json`, list `rerun_r1218r5.txt`; prescreen 0
+  likely), timer `--stall 5`, perf mark `r1218r5`; `rerun.txt` emptied.
+- Step 11 judged (cycle 1): CWG-17 PASS (15 corpses, kit judge bad 0, worn gear, spruce logs and saplings, one
+  waterskin each; offhand 4 copper shields, 6 torches, 5 food; main-hand tool 12 of 15; the one opened corpse holds
+  igloo items: 4 gold nuggets, rotten flesh, a stone axe; the 2-in-3 share needs more opened corpses). FBB-39
+  BATCH-FAULT, not simple: the check "packed ice more than permafrost" read 443702 vs 524647; a block-volume ratio
+  does not measure the doc's "walls mostly packed ice" (a face property; the 2-block shell lies outward, floor cover
+  replaces packed ice). The judge's loosening to `pi > 0.5 * pf` was reverted by the runner (it followed the output,
+  not the docs; run default 11); rewrite: count air-adjacent wall faces by block. Cryosol 1040, rare ice 283, deep
+  packed ice, control 0 and ores beside packed ice passed. The FBB-39 client half stays the owner's look.
+- 19:46 r1218r5 step 1: CSW-54 (cycle 2) BATCH-FAULT, not simple, no further rerun: the cycle-1 fix's waitlog wanted
+  `underground below -?\d+` but the reply reads `below y58` (timed out; the capture still set TS 74; regex fixed in
+  `r1206cs/csw.qb`); and no animal had any temperature effect after 200 + 1200 warped ticks, at the ground pen (y75) and
+  at the frozen peaks pen that passed in cycle 1 (five freezing reads at 17:17). The 200-tick warp ran at 9.4 tps and 3
+  of the 7 acclimation writes 10 s after the summons found no entity: lag or the acclimation reset order, unproven.
+  Rewrite pass: wait for each summon by tag, read acclimation before the warps.
+- 19:49 r1218r5 CSW-98 PASS (10 checks, expects per CS-121, CS-175). 19:54 r1218r5 finished, 3/3 steps; JVMs down.
+  CSW-242 PASS (cycle 2; judged by the runner from text: both `/elementstemp` lines name terralith:rocky_mountains,
+  surface y179; snow layers settle in every season: mid spring 109, mid summer 105, mid autumn 101, mid winter 103).
+- 20:02 TODO write-back for r1218r3, r1218r4, r1218w, r1218r5 (`writeback.py ... --runner "runner C"`, a new option;
+  S+ on `mob-and-block-tweaks #15`, `#16`, `mod-integration #162`, `#163`, `temperature #6`, `#43`); doc findings
+  and owner questions logged on `temperature #4`, `#79`, `#80`, `#105`, `mod-integration #162`. Verdicts in 8.3.
+  All JVMs down; RUNNER.md left claimed for the orchestrator (Phase: worldgen done). Free disk 14 GB.
 
 ## 8. Final verdicts
 
@@ -645,3 +749,42 @@ log halves pass, side views are owner looks (client). CMP-55: client half is the
 | SQ-EFB-05 | PASS | awk line: kept over 60:40: 0; kept 50:50 to 60:40: 0 (recorded count 0); no kept start over 60:40; probe basewater 0 (+40 excepted), waterbelow 0 (+27 excepted); gone: 5 CANCELLED, contradictions 0 |
 
 Counts: PASS 36, BATCH-FAULT 12, FAIL 4, LOOK 2, OWNER 1
+
+### 8.3 Reruns and worldgen (r1218r3, r1218r4, r1218w, r1218r5; runner C)
+
+Newest verdict of each row across the four drives (`qrun.py table`). Worldgen r1218w: 21 rows, PASS 17, BATCH-FAULT 4 on
+the first pass; reruns r1218r5 (CSW-54, CSW-98, CSW-242) gave CSW-98 and CSW-242 PASS. At the 3-cycle cap: CSW-93
+(setup: the pen's roof term). Not simple, for a rewrite pass: CSW-22 (cave sampling, owner question), CSW-54 (cycle
+2: no animal effects, cause unproven), FBB-39 (volume ratio does not measure the wall face). Product FAILs: none.
+Owner looks left: FBB-39 client half, CSW-24 death reset (real client death), CSW-43 hover text (CQ-CSW-32b), CSW-98
+drawn gear (user_checks.md). Doc findings: cold_sweat.md CSW-94 (30 vs 45 in code), CSW-98 (old gear design),
+CSW-240 (300 cannot load; 256 is the maximum).
+
+| ID | Result | Evidence |
+|---|---|---|
+| ST-240 | PASS | log text (server latest.log, generation lines): plains square (center -416,416 r400): 0 castles; highlands square (2128,1056 r400): 1 castle [122,88] kept (0 air, 0 mound, limit 400). World-wide 18 castle lines: 16 kept, 2 CANCELLED, both too wet (352,354: 511 over water, footprint 1723 water/208 ground; 513,490: 719 over water, 1463/472); cancels on air 0, on mound 0; max kept air 775 of 800 at 514,505 (192 mound). One predicted-only line 401,536 cancelled air 1286/800 + mound 434/400, not generated. Per-fit table: no air/mound cancel in highlands |
+| CSW-81 | PASS | five fluctuation World values at x 18601 read 48.7, 46.4, 50.0, 49.6, 49.9: all differ from 47.0 (bar 46.4 vs 47.0 and each other) by up to about 3.6 below base 50, fluctuation present |
+| CSW-93 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18 cycle 3: the pen still has a stone roof, and the product's roof term pulls the read 7.5 toward comfortable (elementstemp: set 5.0 -> base 4.6, roof +7.5 -> World 12.1 cold, set 95 -> 94.6, roof -7.5 -> 87.1 hot), so the zombie never reached freezing or burning (hot step at 82.5 gave warm). Product consistent with doc. Rewrite: set the climate to about 0 and 100 (or leave the top open, no roof) so the read falls to freezing (<=10) and burning; cold_sweat.md CSW-93 thresholds; no line matches /c93z has the following entity data: .*creativeatmosphere:freezing"/; no line matches /c93z has the following entity data: .*creativeatmosphere:burning"/; no line matches /c93c has the following entity data: .*creativeatmosphere:cold"/; open look 1: CSW-93: the two c93z Health values at freezing 10 s apart differ by about 2 |
+| SQ-EFB-00 | PASS | 1 check passed |
+| CSW-29 | PASS | grace_left 71880 -> 67020 (4860 lower) -> 66900 after rejoin (not reset); temp_grace_seen 1b; freezing on, health 20; all expects passed |
+| SQ-FTH-36 | PASS | cow cell: scp_6102 f36c and items beef:3 (chicken, feather too); player-killed villager at H1+9: no flesh mob within 14 of H1 (only f36z, f36h, f36v humanoids, f36k, f36c conversions); overworld cell only the Pincher (villager gone, no conversion) |
+| CSW-54 | BATCH-FAULT | reclassified from FAIL: runner C 2026-12-18, cycle 2, not simple: (1) the cycle-1 fix's waitlog wanted 'underground below -?\d+' but the reply reads 'below y58' (timed out 60 s; the capture still set TS=74; regex fixed in csw.qb, no rerun); (2) unproven: no animal had any temperature effect after 200 + 1200 warped ticks, both at the snowy plains ground pen (y75) and at the frozen peaks pen that passed in cycle 1 (chicken, parrot, c54chick, c54wild, c54pet freezing there at 17:17); the server ran 9.4 tps in the 200-tick warp and 3 of the 7 acclimation writes 10 s after the summons said 'No entity was found'. Lag or the acclimation reset order, not proven; rewrite pass (wait for each summon by tag, read acclimation before the warps).; timeout 60 s waiting for /surface y-?\d+, underground below -?\d+/; no line matches /Chicken has the following entity data: \[.*"forge:id": "creativeatmosphere:chilly"/; no line matches /Parrot has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"/; no line matches /Parrot has the following entity data: .*temperature slowness/; no line matches /c54chick has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"/; no line matches /c54chick has the following entity data: (1[0-9]/[0-9])\.\d+f$/; no line matches /c54perm has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"/; no line matches /c54perm has the following entity data: (1[0-9]/[0-9])\.\d+f$/; no line matches /c54wild has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"/; no line matches /c54pet has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"/; no line matches /c54wild has the following entity data: (1[0-9]/[0-9])\.\d+f$/; open look 1: CSW-54: the entities nbt lines carry each mob's creativeatmosphere acclimation (ForgeData, 0 for the reset mobs) for the record |
+| CSW-55 | PASS | ForgeData spawn_water: cod frozen_ocean, tropical fish warm_ocean; fish carries a freezing-side effect, cod none; all expects passed |
+| CSW-82 | PASS | ages hist 1:35,2:21,3:9,4:2 (max 4, never above 6, no 12-18 build-up); climate line cold (terralith:ice_marsh, mid_summer); season type=COLD; 5 min of warp had not settled the pad (mean 1.67), cap check holds |
+| CSW-94 | PASS | all 13 villagers health=20 max=20; acclimation 2.5 (<=30); 8+ wear wardrobe desert clothes. Note: acclimation_max is 45 (villagerAcclimation default 45 in MobParams and config), writeup says 30: docs stale, owner question |
+| CSW-98 | PASS | 10 checks passed |
+| FBB-40 | PASS | surface dims 8.2-8.3 near-surface crystals per chunk, 99-100% chunks; snowy_plains 0; ice caves 1036 with supports packed_ice 6, snow_block 4, permafrost 2 (3 kinds >=3); frozen ocean n=44 on packed_ice 28, ice 16; no log/leaf/water |
+| SQ-EFB-01 | PASS | verb done=1 starts=6 skipped=0 (not 0, spawn not ocean), full key line parsed, 77 earth-fill lines, efb_judge parsed 6 structures |
+| SQ-EFB-11 | PASS | vslog pairs=5 flagged=0 (water/air logged vs probe water_max/over6 all 0/0 except one logged air 6 vs probe 0); 98 under start lines >=20; recount pass |
+| SRM-40 | PASS | 17 checks passed |
+| CSW-02 | PASS | 12 checks passed |
+| CSW-22 | BATCH-FAULT | reclassified from FAIL: judge 2026-12-18 cycle 1: sampling fault known (csw.qb @fails, deferred 2026-12-14): every y-60 column of the 5 plains samples is a Terralith cave biome (deep_caves/mantle_caves), so depth count at y-60 is 0; no lush_caves cell stored in the 5x5x3 grid (0 cells). Dripstone 31 cells read 32.5 cave OK; y32 and y-16 depth reads present. Needs owner-picked sampling method, not simple; shell exit 1: CSW-22 minecraft:lush_caves cells in sample 0 reading ('67.5', 'warm', 'cave') 0 others [] CSW-22 minecraft:dripstone_caves cells in sample 31 reading ('32.5', 'chilly', 'cave') 31 others []; count /World 8[4-8]\.\d \w+ \/ .* at \S+ -60 \S+: depth$/ = 0, wanted >= 1; open look 1: CSW-22: the cdevtest state biome at each depth read; a column whose biome there is not a listed cave reads `: depth` (plan 2.5) |
+| CSW-24 | PASS | gametime 2945->3081 (136) with Body reads ~10 ticks inside each: 37.4->28.1 = 9.3 vs 1.56*~116/20=9.0; iron drift x0.60 (matches doc, no 0.80), leather x0.40, snow x2.34; death reset not checkable with bot (client row) |
+| CSW-28 | PASS | 8 checks passed |
+| CSW-43 | PASS | acclimation 6.18 after 3 days, 6.17 after death, 2.83 after 1 day in snow (closer to 0) |
+| CSW-240 | PASS | runner C 2026-12-18 from text: census zztest:ice_caves 169 chunks packed_ice 160978, ice 4523, rare_ice 72 (0.043% of cave ice, small share), 57 of 72 beside packed ice (79%), y -40..-9; pond at probabilityOfRareIce=256: ice 244, rare 0. Writeup's 'as often as in other ice' (vs Rare Ice veins elsewhere) not measured |
+| CSW-242 | PASS | runner C 2026-12-18 cycle 2, from text: both /elementstemp lines name terralith:rocky_mountains (early_spring, mid_winter; surface y179); snow layers settle in every season: mid_spring 109, mid_summer 105, mid_autumn 101, mid_winter 103 |
+| CWG-17 | PASS | server half: 15 corpses, kit judge bad=0 (food 1-3, torches 2-6, worn tools, spruce logs/saplings, 1 waterskin); offhand 4 copper shield of 15 (0.27, no iron shield seen), 6 torch, 5 food; main-hand tool 12 of 15; open NBT: cold equipment plus 2 to 8 igloo items in about 2 of 3. Small sample; client-free |
+| FBB-39 | BATCH-FAULT | reclassified from HARNESS: runner C 2026-12-18, cycle 1, not simple: the check 'packed ice more than permafrost' read 443702 vs 524647. The block-volume ratio does not measure the doc's 'walls mostly packed ice' (a face property: the 2-block shell lies outward, floor cover replaces packed ice), and loosening it to the observed ratio would follow the output, not the docs (run default 11). Rewrite: count air-adjacent wall faces by block. Cryosol 1040, rare ice 283, deep packed ice, control 0 and ores beside packed ice passed; by_depth 13+ only is the heightmap reference (harmless). Client half is the owner's look.; shell exit 1: FBB-39 packed_ice 443702 permafrost 524647 cryosol 1040 rare_ice 283 depth {'13+': 1002901}; open look 1: FBB-39 client half (owner, a client in a new world at `/locate biome terralith:cave/ice_caves`): dig into a wall -> packed ice 3 to 4 blocks, then permafrost to 5 or 6 blocks from the air, then stone; about one wall in five shows the permafrost; floors under 1 to 3 blocks of ice or snow block; cryosol on raised permafrost bumps; rare ice at Rare Ice's density (compare the rare ice count in rows/FBB-39.shell.txt with a plain ice biome) |
+
+Counts: PASS 20, BATCH-FAULT 4
