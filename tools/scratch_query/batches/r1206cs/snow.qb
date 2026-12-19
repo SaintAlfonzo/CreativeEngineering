@@ -924,7 +924,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass survival: axe on 3 -> a 3-layer snow layer stays, drops 1 oak fence; axe on 6 -> bare minecraft:oak_fence stays, no drops (the axe is not a snow tool); shovel on 3 -> bare oak fence stays, drops the snowballs a plain 3-layer snow layer drops to the shovel (captured reference); creative: the same three end states, every drop list `-`. Not covered: the break particles and sounds (client)
 @fails snow mined at 3 by the axe, or the fence gone at 6: SrmHeldSnow.onBreak (BURIED 5, hasCorrectToolForDrops on snow); no snowballs from the shovel: dropAndWear; creative drops: the isCreative return in dropAndWear; count not 3 or 6 after setblock: SrmLookSaveMixin load (CreativeElementsLayers not read)
 @code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmLookSaveMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmLookOptionsMixin.java
-@reviewed 2026-12-14
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): snow_real_magic.md since 2026-12-14: Calendar and Elements renamed Creative Atmosphere (melting tag namespace, config path), SRM-26 blizzard note; the held-snow rules and the saved key CreativeElementsLayers (SrmHeldSnow.KEY) are unchanged
 pace 0.5
 > forceload add 16344 15000 16391 15031
 sleep 2
@@ -986,7 +987,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass fence: shovel 5 -> 3 and 2 snowballs dropped; sneak hand 3 -> 2 with a snowball in the bot's inventory, then 1 (still a holder, no CreativeElementsLayers), then bare minecraft:oak_fence; Salt Melt fence 5 -> 3 -> 1 -> bare; stairs: shovel 4 -> 2 and 2 snowballs, Salt Melt 4 -> 2 -> bare minecraft:oak_stairs; top slab: shovel 3 -> 1 and 2 snowballs, Salt Melt 3 -> 1 -> bare minecraft:oak_slab[type=top]; torch slab: the watch shows 3 and 2 on the way down, then bare minecraft:oak_slab[type=bottom]; control slab still 4. Not covered: a salt block within range (the spec's alternative, a random roll), the scoop sounds (client)
 @fails 4 left after the shovel: the 2-layer scoop (SrmUseMixin) not reaching SrmHeldLayersMixin.onShovel; all snow gone at once: SrmHeldSnow.shovel / takeOne; salt took 1 or all: Melting.heldMelt (SALT_LAYERS 2); torch melted all at once or nothing: Melting heat path heldMelt(1) or the holder not a melt target (MeltTags); control melted: winter season not set (Serene Seasons melt) or SrmHeldSnow.meltTick
 @code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHeldLayersMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmStairsMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting/Melting.java
-@reviewed 2026-12-14
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): snow_real_magic.md since 2026-12-14: Calendar and Elements renamed Creative Atmosphere (melting tag namespace, config path), SRM-26 blizzard note; the held-snow rules and the saved key CreativeElementsLayers (SrmHeldSnow.KEY) are unchanged
 pace 0.5
 > forceload add 16408 15000 16455 15031
 sleep 2

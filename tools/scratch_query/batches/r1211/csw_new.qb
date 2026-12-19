@@ -618,6 +618,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @pass LOOK: wetness c83b about c83a; c83c below both; surroundings c83b above c83a but below c83c (walled source halved)
 @fails BlockHeat.dryingForPlayer, HeatRules.openOnly (temperature #72); c83b drier than c83a = walls not respected; all equal = furnace heat not read (lit state, MachineHeat lit cooking blocks)
 @from CSW-83
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): cold_sweat.md since 2026-12-11: rooms and thermometer, animals, water mobs; the wall-and-drying rule (CSW-83 text) is unchanged and the bots stand in the open
 pace 0.5
 > forceload add 18656 17000 18671 17015
 > gamerule doDaylightCycle false
@@ -741,65 +743,6 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere
 waitlog \[cdevreload\] elements: 30
 > fill 18720 62 17000 18735 70 17015 minecraft:air
 > forceload remove 18720 17000 18735 17015
-reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
-
-## CSW-86 | Heated water: water touching magma reads burning, one block on hot, 2 to 3 warm; water 1 block over lava hot; a cod there gets the effect
-@group A
-@commands X=50, noon: a water channel 1x7 (2 deep) with a magma block in its end wall; bots c86a touching the magma, c86b one block on, c86c three blocks on; a second pool with 1 stone over lava under its floor, bot c86d in it; surroundings after 5 s; a cod (NoAI) in the burning cell, ActiveEffects after 5 s
-@pass LOOK: c86a 90 or more (burning), c86b 75 to 90 (hot), c86c 60 to 75 (warm), c86d 75 to 90 (hot); the cod's effects name `creativeatmosphere:burning` or `creativeatmosphere:hot` (expect)
-@fails HeatRules.heatedWater, WaterTemp.heatedWater / WaterTemp.at (temperature #77), MobTemperature water kind; all about 50 = heated water not read for players
-@from CSW-86
-pace 0.5
-> forceload add 18752 17000 18767 17015
-> gamerule doDaylightCycle false
-> gamerule doWeatherCycle false
-> gamerule doMobSpawning false
-> weather clear
-> season set MID_SUMMER
-> time set noon
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
-> cdevreload elements
-waitlog \[cdevreload\] elements: 30
-> fill 18752 59 17000 18767 63 17015 minecraft:stone
-> fill 18752 64 17000 18767 70 17015 minecraft:air
-> fill 18754 62 17003 18760 63 17003 minecraft:water
-> setblock 18753 62 17003 minecraft:magma_block
-> setblock 18753 63 17003 minecraft:magma_block
-> setblock 18763 60 17003 minecraft:lava
-> fill 18762 62 17002 18764 63 17004 minecraft:water
-> pbot spawn c86a 18754.5 62 17003.5 minecraft:overworld survival
-> pbot spawn c86b 18755.5 62 17003.5 minecraft:overworld survival
-> pbot spawn c86c 18757.5 62 17003.5 minecraft:overworld survival
-> pbot spawn c86d 18763.5 62 17003.5 minecraft:overworld survival
-sleep 4
-> clear c86a
-> clear c86b
-> clear c86c
-> clear c86d
-> cdevtest tickwarp 100
-waitlog verb=tickwarp end=done ticks=100 120
-> say CSW86 a b c d
-> data get entity c86a ForgeData."creativeatmosphere:world_temperature"
-> data get entity c86b ForgeData."creativeatmosphere:world_temperature"
-> data get entity c86c ForgeData."creativeatmosphere:world_temperature"
-> data get entity c86d ForgeData."creativeatmosphere:world_temperature"
-> pbot remove c86a
-> summon minecraft:cod 18754.5 62 17003.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c86cod"'}
-> cdevtest tickwarp 40
-waitlog verb=tickwarp end=done ticks=40 120
-> data get entity @e[type=minecraft:cod,x=18754,y=62,z=17003,distance=..3,limit=1] ActiveEffects
-count (c86a|c86b|c86c|c86d) has the following entity data: -?\d+(\.\d+)?d$ == 4
-expect c86cod has the following entity data: .*creativeatmosphere:(burning|hot)
-look CSW-86: a >= 90, b 75 to 90, c 60 to 75, d 75 to 90
-> kill @e[type=minecraft:cod,x=18754,y=62,z=17003,distance=..3]
-> pbot remove c86b
-> pbot remove c86c
-> pbot remove c86d
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
-> cdevreload elements
-waitlog \[cdevreload\] elements: 30
-> fill 18752 59 17000 18767 70 17015 minecraft:air
-> forceload remove 18752 17000 18767 17015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-87 | Sticky fluids: feet in honey = slime leggings and boots; eyes in honey = a full slime set; with a full set worn it adds nothing
@@ -1017,10 +960,11 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-93 | Mob level effects: a zombie gets cold, freezing, hot and burning level effects; a creeper acts chilly at cold, cold at freezing, comfortable at burning
 @group A
-@commands roofed pen; NoAI zombie c93z and creeper c93c; [temperature.mobs] convertTicks and convertExtremeTicks 72000 for the row (r1211w2b: the zombie turned into a Frostbitten at freezing, 24 health, frozen kind, no effect; restored to 1200 and 200 after); X=17.5 (cold), 5 (freezing), 82.5 (hot), 95 (burning), 20 s each; ActiveEffects and zombie Health (at freezing twice 10 s apart)
+@commands open-topped pen (no roof, one wall block missing: no room, no roof term); NoAI zombie c93z and creeper c93c; [temperature.mobs] convertTicks and convertExtremeTicks 72000 for the row (r1211w2b: the zombie turned into a Frostbitten at freezing, 24 health, frozen kind, no effect; restored to 1200 and 200 after); X=17.5 (cold), 5 (freezing), 82.5 (hot), 95 (burning), 20 s each; ActiveEffects and zombie Health (at freezing twice 10 s apart)
 @pass zombie: `creativeatmosphere:cold`, `creativeatmosphere:freezing`, `creativeatmosphere:hot`, `creativeatmosphere:burning` each seen; creeper: `creativeatmosphere:chilly` and `creativeatmosphere:cold` seen, never freezing, hot or burning. LOOK: zombie Health falls at freezing (a heart every 10 s); speed, jump and sprint effects are attributes of the effect (CSW-25); no breath particles (client); at burning the zombie may turn into a husk (r1206cs CSW-57), the name stays
 @fails MobRules kinds and effective levels (temperature #78, #79), creeper rule (chilly at cold, cold at freezing, else comfortable)
 @from CSW-93
+@reviewed 2026-12-18
 pace 0.5
 > forceload add 18976 17000 18991 17015
 > gamerule doDaylightCycle false
@@ -1039,6 +983,8 @@ waitlog \[cdevreload\] elements: 30
 > fill 18977 63 17001 18987 66 17007 minecraft:stone hollow
 # r1218 judge cycle 2: a sealed room pulls the read toward comfortable (World 21.9 at 5.0, 78.1 at 95, room +-16.9); one missing wall block = no room (cold_sweat.md CSW-67)
 > setblock 18977 64 17004 minecraft:air
+# r1219 rewrite (2026-12-18): r1218r4 cycle 3 still read one level short: a roof that is no room pulls 0.5 level (7.5) toward comfortable (creative_atmosphere.md 3; set 5.0 -> World 12.1, set 95 -> 87.1); the roof is taken off, so the pen is open to the sky (no roof term, no room)
+> fill 18978 66 17002 18986 66 17006 minecraft:air
 > summon minecraft:zombie 18979.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93z"'}
 > summon minecraft:creeper 18984.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93c"'}
 > cdevtest tickwarp 400
@@ -1098,10 +1044,12 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-95 | Reading interval: a zombie moved from calm comfortable ground to a lava pool's edge gets its new effect within 15 s; near the lava it follows changes within 3 s
 @group A
-@commands X=50 (comfortable), noon: NoAI zombie c95z in a roofed pen 30 s (calm); tp beside a 3x3 lava pool (inside the pen); ActiveEffects once a second for 16 s; then the lava filled with stone and read once a second for 5 s
+@commands X=50 (comfortable), noon: NoAI zombie c95z in a roofed pen with one open wall block (no room) 30 s (calm); tp beside a 3x3 lava pool (inside the pen); ActiveEffects once a second for 16 s; then the lava filled with stone and read once a second for 5 s
 @pass LOOK: a hot or burning level effect appears within 15 reads of the move (calm interval 300 ticks); after the lava goes the effect changes within 3 to 4 reads (near interval 60 ticks); the `data get` lines are all there (count)
 @fails MobTemperature next-reading per mob (intervalCalm 300, intervalNear 60; temperature #83)
 @from CSW-95
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): cold_sweat.md since 2026-12-11: rooms (2026-12-16, creative_atmosphere.md 3) would make the sealed pen a room whose value the lava heats and which is dropped when the lava goes, a second path beside the reading interval; one wall block opened (no room). Interval rules unchanged
 pace 0.5
 > forceload add 19040 17000 19055 17015
 > gamerule doDaylightCycle false
@@ -1117,6 +1065,8 @@ waitlog \[cdevreload\] elements: 30
 > fill 19040 63 17000 19055 70 17015 minecraft:air
 > fill 19041 62 17001 19053 66 17013 minecraft:stone hollow
 > fill 19042 63 17002 19052 65 17012 minecraft:air
+# r1219 (2026-12-18): one open wall block, so the pen is no room (creative_atmosphere.md 3, rooms since 2026-12-16; cold_sweat.md CSW-67) and only the mob reading interval moves the effect; at X=50 the roof pull (0.5 level toward comfortable) changes nothing
+> setblock 19053 64 17007 minecraft:air
 > summon minecraft:zombie 19043.5 63 17003.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c95z"'}
 > cdevtest tickwarp 600
 waitlog verb=tickwarp end=done ticks=600 300
@@ -1269,6 +1219,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @pass a crafting recipe with `result=wardrobe:silk*2`, none with `wardrobe:silk*4`; LOOK: the rdetail ingredients are 6 string; silverfish drops include wardrobe:silk (chance drop: absent in 40 kills is a LOOK, not a FAIL); silkworm tray output and the JEI page: not driven (tray machine, client)
 @fails kubejs server_scripts/other/temperature.js (NCH replace of wardrobe:silk_recipe, temperature #89), item_dict key wardrobe_silk (Creative Common rebuild)
 @from CSW-77
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): cold_sweat.md since 2026-12-11: Atmosphere rename, conversions, rooms, thermometer, animals, water mobs; the silk recipe and silverfish drop are unchanged
 pace 0.5
 > forceload add 18464 17000 18479 17015
 > fill 18464 62 17000 18479 62 17015 minecraft:stone
@@ -1784,4 +1736,81 @@ expect verb=natspawn calls=20000 mobs=[1-9]\d* chunk=\S+ category=monster biome=
 > execute in zztest:desert run kill @e[type=!minecraft:player,x=1560,y=-64,z=1560,dx=96,dy=384,dz=96]
 > time set noon
 > execute in zztest:desert run forceload remove 1600 1600 1615 1615
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+@@section 6
+@@title csw_new A with animals kept: a cod in heated water (own section: prep_srv servers discard water animals unless spawn-animals=true)
+@@family server/blocks/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-11
+@@reviewed 2026-12-18
+@@jars creativeatmosphere creativeatmosphere creativedevtools
+@@sources feature_writeup/cold_sweat.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true
+@@prep toml creativeatmosphere-common.toml temperature.grace enabled false
+@@table world
+
+## CSW-86 | Heated water: water touching magma reads burning, one block on hot, 2 to 3 warm; water 1 block over lava hot; a cod there gets the effect
+@group A
+@commands X=50, noon: a water channel 1x7 (2 deep) with a magma block in its end wall; bots c86a touching the magma, c86b one block on, c86c three blocks on; a second pool with 1 stone over lava under its floor, bot c86d in it; surroundings after 5 s; a cod (NoAI) in the burning cell, ActiveEffects after 5 s
+@pass LOOK: c86a 90 or more (burning), c86b 75 to 90 (hot), c86c 60 to 75 (warm), c86d 75 to 90 (hot); the cod's effects name `creativeatmosphere:burning` or `creativeatmosphere:hot` (expect)
+@fails HeatRules.heatedWater, WaterTemp.heatedWater / WaterTemp.at (temperature #77), MobTemperature water kind; all about 50 = heated water not read for players
+@from CSW-86
+# r1219 rewrite (2026-12-18): r1218 BATCH-FAULT twice, the cod was discarded a tick after the summon (section 1 prep spawn-animals=false, gotchas.md); moved to its own section 6 with spawn-animals=true; fish are never damaged (cold_sweat.md CSW-55, CSW-86), so the cod is read at 40 and again at 100 ticks (after a near reading interval of 60)
+pace 0.5
+> forceload add 18752 17000 18767 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18752 59 17000 18767 63 17015 minecraft:stone
+> fill 18752 64 17000 18767 70 17015 minecraft:air
+> fill 18754 62 17003 18760 63 17003 minecraft:water
+> setblock 18753 62 17003 minecraft:magma_block
+> setblock 18753 63 17003 minecraft:magma_block
+> setblock 18763 60 17003 minecraft:lava
+> fill 18762 62 17002 18764 63 17004 minecraft:water
+> pbot spawn c86a 18754.5 62 17003.5 minecraft:overworld survival
+> pbot spawn c86b 18755.5 62 17003.5 minecraft:overworld survival
+> pbot spawn c86c 18757.5 62 17003.5 minecraft:overworld survival
+> pbot spawn c86d 18763.5 62 17003.5 minecraft:overworld survival
+sleep 4
+> clear c86a
+> clear c86b
+> clear c86c
+> clear c86d
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done ticks=100 120
+> say CSW86 a b c d
+> data get entity c86a ForgeData."creativeatmosphere:world_temperature"
+> data get entity c86b ForgeData."creativeatmosphere:world_temperature"
+> data get entity c86c ForgeData."creativeatmosphere:world_temperature"
+> data get entity c86d ForgeData."creativeatmosphere:world_temperature"
+> pbot remove c86a
+> summon minecraft:cod 18754.5 62 17003.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c86cod"'}
+> cdevtest tickwarp 40
+waitlog verb=tickwarp end=done ticks=40 120
+> data get entity @e[type=minecraft:cod,x=18754,y=62,z=17003,distance=..3,limit=1] ActiveEffects
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done ticks=60 120
+> data get entity @e[type=minecraft:cod,x=18754,y=62,z=17003,distance=..3,limit=1] ActiveEffects
+count (c86a|c86b|c86c|c86d) has the following entity data: -?\d+(\.\d+)?d$ == 4
+expect c86cod has the following entity data: .*creativeatmosphere:(burning|hot)
+look CSW-86: a >= 90, b 75 to 90, c 60 to 75, d 75 to 90
+> kill @e[type=minecraft:cod,x=18754,y=62,z=17003,distance=..3]
+> pbot remove c86b
+> pbot remove c86c
+> pbot remove c86d
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 18752 59 17000 18767 70 17015 minecraft:air
+> forceload remove 18752 17000 18767 17015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded

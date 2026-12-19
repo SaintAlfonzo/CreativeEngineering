@@ -467,65 +467,6 @@ bootexpect Done \(
 > forceload remove 16800 16000 16815 16015
 reject Unknown or incomplete command|Incorrect argument for command|Unknown effect|That position is not loaded
 
-## CSW-26 | Trade-off: speed at warm, hot, burning; damage taken at chilly, cold, freezing 5%, 10%, 60% less
-@family server/player/gameplay
-@group A
-@commands NoAI husks with warm, hot, burning: movement_speed FAST modifier; four husks (none, chilly, cold, freezing) hit once each by bot c26 with an iron sword (charged); health after
-@pass FAST 0.05 / 0.1 / 0.6 (Speed III at burning); health lost by the chilly, cold, freezing husks about 0.95, 0.90, 0.40 of the plain husk's loss (LOOK on the four health lines); frost damage not reduced: CSW-28
-@fails TempEffects.onHurt (resistance shares), EffectRules.speedBonus; a hit that does nothing = Loading Protection (bots are exempt one tick after spawn) or hurt cooldown
-@from CSW-26
-@absent creativeatmosphere:burning creativeatmosphere:chilly creativeatmosphere:cold creativeatmosphere:freezing creativeatmosphere:hot creativeatmosphere:warm (registered after the last /dumpall: Cold Sweat and Creative Atmosphere content is new on 2026-12-06)
-pace 2
-> forceload add 16832 16000 16847 16015
-> gamerule doMobSpawning false
-> time set midnight
-> fill 16833 -61 16001 16846 -61 16014 minecraft:stone
-> fill 16833 -60 16001 16846 -56 16014 minecraft:air
-> summon minecraft:husk 16834.5 -60 16002.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26wa"',Tags:["c26"]}
-> summon minecraft:husk 16836.5 -60 16002.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26ho"',Tags:["c26"]}
-> summon minecraft:husk 16838.5 -60 16002.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26bu"',Tags:["c26"]}
-> effect give @e[type=minecraft:husk,name=c26wa,limit=1] creativeatmosphere:warm 600 0
-> effect give @e[type=minecraft:husk,name=c26ho,limit=1] creativeatmosphere:hot 600 0
-> effect give @e[type=minecraft:husk,name=c26bu,limit=1] creativeatmosphere:burning 600 0
-> execute as @e[type=minecraft:husk,name=c26wa,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102
-> execute as @e[type=minecraft:husk,name=c26ho,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102
-> execute as @e[type=minecraft:husk,name=c26bu,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102
-expect for entity c26wa is 0\.05
-expect for entity c26ho is 0\.1
-expect for entity c26bu is 0\.6
-> summon minecraft:husk 16836.5 -60 16010.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26no"',Tags:["c26","c26n"]}
-> summon minecraft:husk 16839.5 -60 16010.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26ch"',Tags:["c26","c26c"]}
-> summon minecraft:husk 16842.5 -60 16010.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26co"',Tags:["c26","c26o"]}
-> summon minecraft:husk 16845.5 -60 16010.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26fr"',Tags:["c26","c26f"]}
-> effect give @e[tag=c26c,limit=1] creativeatmosphere:chilly 600 0
-> effect give @e[tag=c26o,limit=1] creativeatmosphere:cold 600 0
-> effect give @e[tag=c26f,limit=1] creativeatmosphere:freezing 600 0
-> pbot spawn c26 16836.5 -60 16012.5 minecraft:overworld survival
-> tag c26 add ce_temp_on
-sleep 4
-> clear c26
-> effect clear c26
-> pbot hold c26 minecraft:iron_sword
-> tp c26 16836.5 -60 16012.5
-> pbot attack c26 @e[tag=c26n,limit=1]
-> tp c26 16839.5 -60 16012.5
-> pbot attack c26 @e[tag=c26c,limit=1]
-> tp c26 16842.5 -60 16012.5
-> pbot attack c26 @e[tag=c26o,limit=1]
-> tp c26 16845.5 -60 16012.5
-> pbot attack c26 @e[tag=c26f,limit=1]
-> data get entity @e[tag=c26n,limit=1] Health
-> data get entity @e[tag=c26c,limit=1] Health
-> data get entity @e[tag=c26o,limit=1] Health
-> data get entity @e[tag=c26f,limit=1] Health
-count verb=pbot\.attack bot=c26 \S+ .* >= 4
-look CSW-26: the four Health lines (plain, chilly, cold, freezing): losses in the ratio 1 : 0.95 : 0.90 : 0.40
-> kill @e[tag=c26]
-> pbot remove c26
-> fill 16833 -61 16001 16846 -56 16014 minecraft:air
-> forceload remove 16832 16000 16847 16015
-reject Unknown or incomplete command|Incorrect argument for command|Unknown effect|That position is not loaded
-
 ## CSW-27 | Hunger: two minutes at chilly costs food while standing still
 @family server/player/gameplay
 @group A
@@ -1180,7 +1121,8 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown bloc
 @commands temperate list X=5 (mid summer noon, clear: World 5.0 freezing at y64); bot b214 survival, `pbot vulnerable b214 on`, bare on a stone platform at x 22848; tickwarp 1200 (60 s); `cdevtest player b214` (health, effects) and `/elementstemp` as the bot (body); climate list restored
 @pass World 5.0 freezing (read 4.0 to 6.0: the world line sits a few tenths under the list value); bot vulnerable (invulnerable=false); after 60 s health=20 and no creativeatmosphere: effect on the bot while its body reads below 40 (chilly or colder: a real player there would carry the level effect). Not driven: frost stage, breath and frost particles (client-side only: TempSync frost and cue packets, see CSW-215), and the "real player beside it gets cold" half (no headless real player; perf bots and Forge fake players are all immune)
 @fails TestImmunity.immune (class name prefix com.SaintAlfonzo.cdevperfbot.), TempEffects.second / tick (the immune bypass), PlayerFrost.onTick; a body still at 40 or above is a guard failure (drift too slow for 60 s: lengthen the tickwarp), not an immunity fault
-@reviewed 2026-12-14
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): cold_sweat.md since 2026-12-14: Atmosphere rename, heater, rooms, thermometer, animals, water mobs; TestImmunity for perf bots unchanged
 # 2026-12-13 written from cold_sweat.md CSW-214; climate list edit as SQ-CSW-212 (r1212L/CS.qb); player line fields from
 # real cdevtest player replies (health=20 max=20, effects=- or effects=creativeatmosphere:cold:0:N)
 pace 0.5
@@ -2761,24 +2703,29 @@ capture FS surface y(-?\d+), underground below
 > fill {TX-6} {TS+2} {TZ-6} {TX+6} {TS+5} {TZ+6} minecraft:air
 > fill {FP1-6} {FS+6} {FP3-6} {FP1+6} {FS+6} {FP3+6} minecraft:stone
 > fill {FP1-6} {FS+7} {FP3-6} {FP1+6} {FS+10} {FP3+6} minecraft:air
-> summon minecraft:chicken {TX-4}.5 {TS+2} {TZ}.5 {Tags:["c54","c54c"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> summon minecraft:parrot {TX-2}.5 {TS+2} {TZ}.5 {Tags:["c54","c54p"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
+> summon minecraft:chicken {TX-4}.5 {TS+2} {TZ}.5 {ForgeData:{"creativeatmosphere:mob_temp_init":1b,"creativeatmosphere:acclimation":0d},Tags:["c54","c54c"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:parrot {TX-2}.5 {TS+2} {TZ}.5 {ForgeData:{"creativeatmosphere:mob_temp_init":1b,"creativeatmosphere:acclimation":0d},Tags:["c54","c54p"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
 > summon minecraft:cow {TX}.5 {TS+2} {TZ}.5 {Tags:["c54","c54o"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> summon minecraft:wolf {TX+2}.5 {TS+2} {TZ}.5 {Tags:["c54","c54w"],PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:wolf {TX+2}.5 {TS+2} {TZ}.5 {ForgeData:{"creativeatmosphere:mob_temp_init":1b,"creativeatmosphere:acclimation":0d},Tags:["c54","c54w"],PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > setblock {TX+4} {TS+1} {TZ} immersive_weathering:permafrost
-> summon minecraft:parrot {TX+4}.5 {TS+2} {TZ}.5 {Tags:["c54","c54m"],CustomName:'"c54perm"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
-> summon minecraft:chicken {FP1-4}.5 {FS+7} {FP3}.5 {Tags:["c54","c54k"],CustomName:'"c54chick"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> summon minecraft:parrot {FP1}.5 {FS+7} {FP3}.5 {Tags:["c54","c54x"],CustomName:'"c54wild"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
-> summon minecraft:parrot {FP1+4}.5 {FS+7} {FP3}.5 {Tags:["c54","c54t"],CustomName:'"c54pet"',PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
-# r1206cs6: the chicken and parrot were still "No entity was found" 1.5 s after the summons (server 9 s behind): wait longer
-sleep 10
-> data modify entity @e[tag=c54c,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
-> data modify entity @e[tag=c54p,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
-> data modify entity @e[tag=c54w,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
-> data modify entity @e[tag=c54k,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
-> data modify entity @e[tag=c54m,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
-> data modify entity @e[tag=c54x,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
-> data modify entity @e[tag=c54t,limit=1] ForgeData."creativeatmosphere:acclimation" set value 0d
+> summon minecraft:parrot {TX+4}.5 {TS+2} {TZ}.5 {ForgeData:{"creativeatmosphere:mob_temp_init":1b,"creativeatmosphere:acclimation":0d},Tags:["c54","c54m"],CustomName:'"c54perm"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
+> summon minecraft:chicken {FP1-4}.5 {FS+7} {FP3}.5 {ForgeData:{"creativeatmosphere:mob_temp_init":1b,"creativeatmosphere:acclimation":0d},Tags:["c54","c54k"],CustomName:'"c54chick"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:parrot {FP1}.5 {FS+7} {FP3}.5 {ForgeData:{"creativeatmosphere:mob_temp_init":1b,"creativeatmosphere:acclimation":0d},Tags:["c54","c54x"],CustomName:'"c54wild"',PersistenceRequired:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
+> summon minecraft:parrot {FP1+4}.5 {FS+7} {FP3}.5 {ForgeData:{"creativeatmosphere:mob_temp_init":1b,"creativeatmosphere:acclimation":0d},Tags:["c54","c54t"],CustomName:'"c54pet"',PersistenceRequired:1b,Owner:[I;1,2,3,4],Sitting:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d},{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}]}
+# r1219 rewrite (2026-12-18): r1218r5 cycle 2 saw no animal effect at all and 3 of the 7 acclimation writes 10 s after the
+# summons found no entity; MobTemperature.init sets spawn acclimation at a mob's first reading and skips mobs that carry
+# creativeatmosphere:mob_temp_init, so a write before that first reading was overwritten. The 7 reset mobs are summoned with
+# the init flag and acclimation 0 in ForgeData (the doc's 'summoned elsewhere'; the cow keeps its spawn acclimation), the
+# row waits until all 8 animals exist and reads the acclimation before the warps
+> cdevtest waitcount @e[tag=c54] 8 8 600
+waitlog verb=waitcount end=\w+ 90
+> data get entity @e[tag=c54c,limit=1] ForgeData."creativeatmosphere:acclimation"
+> data get entity @e[tag=c54p,limit=1] ForgeData."creativeatmosphere:acclimation"
+> data get entity @e[tag=c54w,limit=1] ForgeData."creativeatmosphere:acclimation"
+> data get entity @e[tag=c54k,limit=1] ForgeData."creativeatmosphere:acclimation"
+> data get entity @e[tag=c54m,limit=1] ForgeData."creativeatmosphere:acclimation"
+> data get entity @e[tag=c54x,limit=1] ForgeData."creativeatmosphere:acclimation"
+> data get entity @e[tag=c54t,limit=1] ForgeData."creativeatmosphere:acclimation"
 > pbot spawn c54 {TX}.5 {TS+2} {TZ+5}.5 minecraft:overworld creative
 > pbot spawn c54f {FP1}.5 {FS+7} {FP3+5}.5 minecraft:overworld creative
 > cdevtest tickwarp 200
@@ -2818,6 +2765,8 @@ expect c54wild has the following entity data: \[.*"forge:id": "creativeatmospher
 expect c54pet has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"
 expect c54wild has the following entity data: (1[0-9]|[0-9])\.\d+f$
 expect c54pet has the following entity data: 20\.0f$
+expect verb=waitcount end=ok
+count has the following entity data: 0\.0d$ >= 7
 look CSW-54: the entities nbt lines carry each mob's creativeatmosphere acclimation (ForgeData, 0 for the reset mobs) for the record
 > kill @e[tag=c54]
 > pbot remove c54
@@ -2948,13 +2897,15 @@ look CSW-56: head slot (last ArmorItems entry) is a hat, hood, leather or goat f
 > forceload remove {DE1-4} {DE3-4} {DE1+4} {DE3+4}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-57 | Undead: a frozen skeleton turns into a stray; a zombie at burning heat turns into a husk; a frozen zombie stays a zombie
+## CSW-57 | Undead: a frozen skeleton turns into a stray, a frozen zombie into a Frostbitten; a zombie at burning heat turns into a husk
 @group B fresh normal world (snowy plains, desert)
 @commands (gamerule is mobGriefing; summoned mobs take the spawn biome's acclimation, reset to 0 after the summons) snowy plains target, mid winter midnight, `weather thunder` (blizzard): a skeleton and a zombie on a pad at y 140 (movement speed 0), a bot nearby, tickwarp 200 ActiveEffects, tickwarp 800; located desert at noon: a zombie on a pad beside a 3x3 lava pool fenced off with glass, tickwarp 1000; entity types
 @pass skeleton has a cold level effect at the first read (read at 2 s: at 10 s freezing it has already converted and lost its tag; temperature #78 replaced slowness), then a `minecraft:stray` in the pen and no skeleton; the snow zombie became a `frostbittenbackport:frostbitten` (CS-77, with the jar present; r1206cs6 judge: it did); the desert zombie became a `minecraft:husk`, not on fire. LOOK: stray sound, arrow spread (not driven)
 @fails MobTemperature conversion (30 s at the level), frostbitten() without Frostbitten Backport, the zombie fire clear
 @target minecraft:snowy_plains biome
 @from CSW-57
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): cold_sweat.md since 2026-12-06: conversions by time at the level (2026-12-11, CS-76: a frozen zombie turns Frostbitten) already in the steps and pass; title brought in line; later changes (rooms, thermometer, animals feel height, water mobs, Atmosphere rename) do not touch undead on open pads
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -3014,7 +2965,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @fails MobRules.family (heat family scale, the player level effect for mobs, temperature #76, #78), mob_temperature.csv; Slowness or Weakness back: the pre-CS-211 mob effects
 @target minecraft:snowy_plains biome
 @from CSW-58
-@reviewed 2026-12-14
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): cold_sweat.md since 2026-12-14: Atmosphere rename, heater and Warmed, rooms and thermometer, animal height and frost (temperature #132), water mobs (#110); nothing on blaze or piglin cold, the pad is open (no room)
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -3237,7 +3189,8 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @fails MobRules.familyLevel / family (HEAT kind: comfortable at hot and burning, two levels colder below; FLESH one level warmer; CS-201, CS-211), MobTemperature reading interval (intervalCalm 300), mob_temperature.csv rows (biomancy:flesh_blob flesh; piglin heat), [temperature.mobs] damage 2.0 / damageTicks 200
 @target minecraft:snowy_plains biome
 @from CSW-58
-@reviewed 2026-12-13
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): cold_sweat.md since 2026-12-13: Atmosphere rename of the effect ids (steps already creativeatmosphere:), rooms, animals, water mobs; piglin and flesh blob scale rules unchanged. The Nether boxes are closed: if a box reads as a room, note it (rooms pull toward comfortable since 2026-12-17)
 # 2026-12-13 written from cold_sweat.md CSW-234; summon and ActiveEffects reads as CSW-58 (reply "<Name> has the
 # following entity data: [{"forge:id": ...}]" or "Found no elements matching ActiveEffects"); each read follows a
 # say marker so the judge line pairs them. /summon with NBT runs no finalizeSpawn: the piglin has no armor or weapon
@@ -3616,3 +3569,78 @@ waitlog \[cdevreload\] elements: 30
 > forceload remove 23008 16000 23023 16015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found
 reject \[cdevtest\] .*(done=0|error=)
+
+@@section 9
+@@title csw A with mob temperature off: level effect trade-off on husks (own section: MobTemperature would replace the given level effects)
+@@family server/blocks/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-06
+@@reviewed 2026-12-18
+@@jars creativeatmosphere creativeatmosphere creativedevtools
+@@sources feature_writeup/cold_sweat.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@prep difficulty=normal spawn-monsters=false
+@@prep toml creativeatmosphere-common.toml temperature.grace enabled false
+@@prep toml creativeatmosphere-common.toml temperature.mobs enabled false
+@@table world
+
+## CSW-26 | Trade-off: speed at warm, hot, burning; damage taken at chilly, cold, freezing 5%, 10%, 60% less
+@family server/player/gameplay
+@group A
+@commands NoAI husks with warm, hot, burning: movement_speed FAST modifier; four husks (none, chilly, cold, freezing) hit once each by bot c26 with an iron sword (charged); health after
+@pass FAST 0.05 / 0.1 / 0.6 (Speed III at burning); health lost by the chilly, cold, freezing husks about 0.95, 0.90, 0.40 of the plain husk's loss (LOOK on the four health lines); frost damage not reduced: CSW-28
+@fails TempEffects.onHurt (resistance shares), EffectRules.speedBonus; a hit that does nothing = Loading Protection (bots are exempt one tick after spawn) or hurt cooldown
+@from CSW-26
+# r1219 rewrite (2026-12-18): r1218s2 BATCH-FAULT, husks lost the /effect level effects within 3 s (MobTemperature.levelEffect sets each mob to its felt level, CS-211), so all four hits were equal; moved to its own section with [temperature.mobs] enabled = false at boot (mobs ignore temperature; TempEffects.onHurt and the effects' speed modifiers still act on any living entity with a level effect)
+@absent creativeatmosphere:burning creativeatmosphere:chilly creativeatmosphere:cold creativeatmosphere:freezing creativeatmosphere:hot creativeatmosphere:warm (registered after the last /dumpall: Cold Sweat and Creative Atmosphere content is new on 2026-12-06)
+pace 2
+> forceload add 16832 16000 16847 16015
+> gamerule doMobSpawning false
+> time set midnight
+> fill 16833 -61 16001 16846 -61 16014 minecraft:stone
+> fill 16833 -60 16001 16846 -56 16014 minecraft:air
+> summon minecraft:husk 16834.5 -60 16002.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26wa"',Tags:["c26"]}
+> summon minecraft:husk 16836.5 -60 16002.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26ho"',Tags:["c26"]}
+> summon minecraft:husk 16838.5 -60 16002.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26bu"',Tags:["c26"]}
+> effect give @e[type=minecraft:husk,name=c26wa,limit=1] creativeatmosphere:warm 600 0
+> effect give @e[type=minecraft:husk,name=c26ho,limit=1] creativeatmosphere:hot 600 0
+> effect give @e[type=minecraft:husk,name=c26bu,limit=1] creativeatmosphere:burning 600 0
+> execute as @e[type=minecraft:husk,name=c26wa,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102
+> execute as @e[type=minecraft:husk,name=c26ho,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102
+> execute as @e[type=minecraft:husk,name=c26bu,limit=1] run attribute @s minecraft:generic.movement_speed modifier value get 6f0b6a4e-2a0f-4c87-9b2c-1d7c2a3e5102
+expect for entity c26wa is 0\.05
+expect for entity c26ho is 0\.1
+expect for entity c26bu is 0\.6
+> summon minecraft:husk 16836.5 -60 16010.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26no"',Tags:["c26","c26n"]}
+> summon minecraft:husk 16839.5 -60 16010.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26ch"',Tags:["c26","c26c"]}
+> summon minecraft:husk 16842.5 -60 16010.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26co"',Tags:["c26","c26o"]}
+> summon minecraft:husk 16845.5 -60 16010.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:'"c26fr"',Tags:["c26","c26f"]}
+> effect give @e[tag=c26c,limit=1] creativeatmosphere:chilly 600 0
+> effect give @e[tag=c26o,limit=1] creativeatmosphere:cold 600 0
+> effect give @e[tag=c26f,limit=1] creativeatmosphere:freezing 600 0
+> pbot spawn c26 16836.5 -60 16012.5 minecraft:overworld survival
+> tag c26 add ce_temp_on
+sleep 4
+> clear c26
+> effect clear c26
+> pbot hold c26 minecraft:iron_sword
+> tp c26 16836.5 -60 16012.5
+> pbot attack c26 @e[tag=c26n,limit=1]
+> tp c26 16839.5 -60 16012.5
+> pbot attack c26 @e[tag=c26c,limit=1]
+> tp c26 16842.5 -60 16012.5
+> pbot attack c26 @e[tag=c26o,limit=1]
+> tp c26 16845.5 -60 16012.5
+> pbot attack c26 @e[tag=c26f,limit=1]
+> data get entity @e[tag=c26n,limit=1] Health
+> data get entity @e[tag=c26c,limit=1] Health
+> data get entity @e[tag=c26o,limit=1] Health
+> data get entity @e[tag=c26f,limit=1] Health
+count verb=pbot\.attack bot=c26 \S+ .* >= 4
+look CSW-26: the four Health lines (plain, chilly, cold, freezing): losses in the ratio 1 : 0.95 : 0.90 : 0.40
+> kill @e[tag=c26]
+> pbot remove c26
+> fill 16833 -61 16001 16846 -56 16014 minecraft:air
+> forceload remove 16832 16000 16847 16015
+reject Unknown or incomplete command|Incorrect argument for command|Unknown effect|That position is not loaded

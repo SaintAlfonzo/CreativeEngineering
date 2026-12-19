@@ -24,7 +24,7 @@
 
 ## LOOT-15 | Clothing by temperature: igloo and snowy house chests roll cold clothing, the desert pyramid hot clothing, the plains house none
 @group A
-@commands `/difficulty easy`; `/cdevtest tag` of the three clothing tags; `/cdevtest lootroll` 1000 times each of the igloo, snowy village house, desert pyramid and plains village house chests (the test's 20 raised to 1000 so the share is tight); `lootroll_share.py` per table
+@commands `/difficulty easy`; `/cdevtest tag` of the three clothing tags; `/cdevtest lootroll` 3000 times each of the igloo and snowy village house chests at easy and again at hard, 1000 times each of the desert pyramid and plains village house chests (the test's 20 raised so the share is tight); `lootroll_share.py` per table (the two cold tables by the easy minus hard difference, x2)
 @pass LOOT-15: share of rolls holding a warm piece (#creativeloot:loot/cold_warm_wear): igloo 0.22 to 0.38 (about 6 of 20 = 0.30), snowy house 0.09 to 0.21 (about 3 of 20 = 0.15); share holding a cool clothing piece or a sun hat in the desert pyramid 0.22 to 0.38 (about 6 of 20); the plains house 0 of all three tags (shell exit 0 each, numbers in rows/LOOT-15.shell.txt)
 @fails 07_rules.js coldPool / hotPool (table lists, chances 0.15 and 0.3), DifficultyChanceCondition (easy x1), creativeloot:chests/cold_equipment (one warm piece a roll, LOOT-14); every share 0: the pools did not load (LootJS layer, `/reload`); a tag line with n=0: the tag lost its members
 pace 1
@@ -35,20 +35,32 @@ pace 1
 waitlog verb=tag kind=item tag=creativeatmosphere:clothing/sun_hat n=[1-9] 20
 expect verb=tag kind=item tag=creativeloot:loot/cold_warm_wear n=[1-9]
 expect verb=tag kind=item tag=creativeatmosphere:clothing/cool n=[1-9]
+# r1219 rewrite (2026-12-18): r1218reh BATCH-FAULT: the igloo roll line also holds tag pieces from entries outside the cold
+# pool (immersive_armors robes, Wardrobe pieces; about +0.115 a roll, unscaled by difficulty), so the share by tag was not
+# the pool's. The cold tables are rolled 3000 times at easy and again at hard; lootroll_share.py --base-mark takes the
+# difference (foreign part cancels) times 2 (easy x1 against hard x0.5: 1 / (1 - 0.5)) as the pool share at easy
 > say L15-igloo
-> cdevtest lootroll minecraft:chests/igloo_chest 1000
-waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=1000 60
+> cdevtest lootroll minecraft:chests/igloo_chest 3000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=3000 120
 > say L15-snowy
-> cdevtest lootroll minecraft:chests/village/village_snowy_house 1000
-waitlog verb=lootroll table=minecraft:chests/village/village_snowy_house rolls=1000 60
+> cdevtest lootroll minecraft:chests/village/village_snowy_house 3000
+waitlog verb=lootroll table=minecraft:chests/village/village_snowy_house rolls=3000 120
+> difficulty hard
+> say L15-hard-igloo
+> cdevtest lootroll minecraft:chests/igloo_chest 3000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=3000 120
+> say L15-hard-snowy
+> cdevtest lootroll minecraft:chests/village/village_snowy_house 3000
+waitlog verb=lootroll table=minecraft:chests/village/village_snowy_house rolls=3000 120
+> difficulty easy
 > say L15-desert
 > cdevtest lootroll minecraft:chests/desert_pyramid 1000
 waitlog verb=lootroll table=minecraft:chests/desert_pyramid rolls=1000 60
 > say L15-plains
 > cdevtest lootroll minecraft:chests/village/village_plains_house 1000
 waitlog verb=lootroll table=minecraft:chests/village/village_plains_house rolls=1000 60
-shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L15-igloo --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.22 --max 0.38
-shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L15-snowy --table minecraft:chests/village/village_snowy_house --tags creativeloot:loot/cold_warm_wear --min 0.09 --max 0.21
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L15-igloo --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.22 --max 0.38 --base-mark L15-hard-igloo --scale 2
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L15-snowy --table minecraft:chests/village/village_snowy_house --tags creativeloot:loot/cold_warm_wear --min 0.09 --max 0.21 --base-mark L15-hard-snowy --scale 2
 shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L15-desert --table minecraft:chests/desert_pyramid --tags creativeatmosphere:clothing/cool,creativeatmosphere:clothing/sun_hat --min 0.22 --max 0.38
 shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L15-plains --table minecraft:chests/village/village_plains_house --tags creativeloot:loot/cold_warm_wear,creativeatmosphere:clothing/cool,creativeatmosphere:clothing/sun_hat --min 0 --max 0
 look LOOT-15: hot pieces in the desert pyramid line are worn (set_damage 0.3 to 0.9: not in the lootroll line; the owner sees it in a chest, client)
@@ -56,34 +68,38 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect
 
 ## LOOT-16 | Clothing by difficulty: igloo chest clothing x1.5 peaceful, x1 easy, x0.75 normal, x0.5 hard
 @group A
-@commands igloo chest `/cdevtest lootroll` 1000 times on each difficulty (the test's 40 raised to 1000), `lootroll_share.py` per difficulty; `/difficulty easy` at the end
+@commands igloo chest `/cdevtest lootroll` 3000 times on each difficulty (the test's 40 raised to 3000), `lootroll_share.py` per difficulty against the roll with the farthest multiplier (difference check, the foreign tag pieces cancel); `/difficulty easy` at the end
 @pass LOOT-16: share of rolls holding a warm piece: peaceful 0.37 to 0.53 (about 18 of 40 = 0.45), easy 0.22 to 0.38 (12 of 40 = 0.30), normal 0.16 to 0.29 (9 of 40 = 0.225), hard 0.09 to 0.21 (6 of 40 = 0.15) (shell exit 0 each); LOOK: the four shares fall in that order. The multiplier has no config key (code constant, DifficultyChanceCondition.MULTIPLIER)
 @fails DifficultyChanceCondition (difficulty read from the loot context's level at roll time; multipliers 1.5, 1, 0.75, 0.5); every share equal: the condition reads a fixed difficulty or the pool's plain chance
 pace 1
 > cdevtest tag item creativeloot:loot/cold_warm_wear
 waitlog verb=tag kind=item tag=creativeloot:loot/cold_warm_wear n=[1-9] 20
+# r1219 rewrite (2026-12-18): r1218reh BATCH-FAULT: the igloo roll line holds about +0.115 a roll of tag pieces from entries
+# outside the cold pool at every difficulty (peaceful read 0.588 raw), so each share is taken against the roll with the
+# farthest multiplier: lootroll_share.py --base-mark, scale m / (m - m2) (peaceful 1.5 vs hard 0.5: 1.5; easy vs hard: 2;
+# normal 0.75 vs peaceful: -1; hard vs peaceful: -0.5); 3000 rolls each
 > difficulty peaceful
 > say L16-peaceful
-> cdevtest lootroll minecraft:chests/igloo_chest 1000
-waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=1000 60
+> cdevtest lootroll minecraft:chests/igloo_chest 3000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=3000 120
 > difficulty easy
 > say L16-easy
-> cdevtest lootroll minecraft:chests/igloo_chest 1000
-waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=1000 60
+> cdevtest lootroll minecraft:chests/igloo_chest 3000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=3000 120
 > difficulty normal
 > say L16-normal
-> cdevtest lootroll minecraft:chests/igloo_chest 1000
-waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=1000 60
+> cdevtest lootroll minecraft:chests/igloo_chest 3000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=3000 120
 > difficulty hard
 > say L16-hard
-> cdevtest lootroll minecraft:chests/igloo_chest 1000
-waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=1000 60
+> cdevtest lootroll minecraft:chests/igloo_chest 3000
+waitlog verb=lootroll table=minecraft:chests/igloo_chest rolls=3000 120
 > difficulty easy
 expect \] L16-hard$
-shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-peaceful --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.37 --max 0.53
-shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-easy --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.22 --max 0.38
-shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-normal --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.16 --max 0.29
-shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-hard --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.09 --max 0.21
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-peaceful --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.37 --max 0.53 --base-mark L16-hard --scale 1.5
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-easy --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.22 --max 0.38 --base-mark L16-hard --scale 2
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-normal --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.16 --max 0.29 --base-mark L16-peaceful --scale -1
+shell python3 -I $INST/tools/scratch_query/lootroll_share.py logs/latest.log --mark L16-hard --table minecraft:chests/igloo_chest --tags creativeloot:loot/cold_warm_wear --min 0.09 --max 0.21 --base-mark L16-peaceful --scale -0.5
 look LOOT-16: rows/LOOT-16.shell.txt shares fall peaceful > easy > normal > hard
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
@@ -219,7 +235,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect
 ## FBB-39 | Ice cave layout: packed ice lining over a permafrost shell, cryosol, rare ice, ores kept; outside the biome stone; no worldgen errors
 @group B
 @commands Chunky radius 160 at 2700 2500 in zztest:ice_caves (Terralith's ice caves everywhere) and in zztest:snowy_plains (control, outside the biome); save; offline block census (`region_blocks.py`) of the lining blocks, of ores beside packed ice, and of deep packed ice in the control
-@pass FBB-39 server half: in the ice caves packed ice over 0 and more of it than permafrost (walls mostly packed ice), immersive_weathering:permafrost over 0, immersive_weathering:cryosol over 0, packed ice 13 or more blocks under the surface over 0, rare-ice:rare_ice over 0, ores with a packed ice neighbor over 0 (ores stay in the lining); in the snowy plains control no packed ice 13 or more blocks deep (shell exit 0 each); no ERROR line naming creativeworldgen, frostbittenbackport or the ice cave lining
+@pass FBB-39 server half: in the ice caves packed ice over 0, and more packed ice than permafrost blocks with an air neighbor (walls mostly packed ice: the faces you see), immersive_weathering:permafrost over 0, immersive_weathering:cryosol over 0, packed ice 13 or more blocks under the surface over 0, rare-ice:rare_ice over 0, ores with a packed ice neighbor over 0 (ores stay in the lining); in the snowy plains control no packed ice 13 or more blocks deep (shell exit 0 each); no ERROR line naming creativeworldgen, frostbittenbackport or the ice cave lining
 @fails IceCaveLiningFeature / IceCaveMath (Creative Worldgen worldgen/icecave; headless CWG-H01 `bash tools/test_ice_cave_lining.sh`), feature creativeworldgen:ice_cave_lining in pack frostbittenbackport+immersive_weathering+terralith, biome tag #creativeworldgen:ice_cave/lined, rock tag #creativeworldgen:ice_cave/liner (ores must not be in it); rare ice 0: pack frostbittenbackport+immersive_weathering+rare_ice+terralith not loaded; control packed ice: lining outside the biome tag
 @absent rare-ice:rare_ice (Rare Ice block, may be missing from the item dump)
 pace 0.5
@@ -239,7 +255,12 @@ waitlog Task finished for zztest:snowy_plains 1800
 > save-all flush
 waitlog Saved the game 300
 shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^(minecraft:packed_ice|immersive_weathering:permafrost|immersive_weathering:cryosol|rare-ice:rare_ice|minecraft:ice|minecraft:snow_block)$' --box 2540 2340 2860 2660 --json fb39_lining.json | sed -n 1,8p
-shell python3 -I -c "import json,sys; d=json.load(open('fb39_lining.json')); b=d['by_id']; g=lambda k: b.get(k, 0); pi, pf, cr, ri = g('minecraft:packed_ice'), g('immersive_weathering:permafrost'), g('immersive_weathering:cryosol'), g('rare-ice:rare_ice'); print('FBB-39 packed_ice', pi, 'permafrost', pf, 'cryosol', cr, 'rare_ice', ri, 'depth', d['by_depth']); sys.exit(0 if pi > pf > 0 and cr > 0 and ri > 0 else 1)"
+shell python3 -I -c "import json,sys; d=json.load(open('fb39_lining.json')); b=d['by_id']; g=lambda k: b.get(k, 0); pi, pf, cr, ri = g('minecraft:packed_ice'), g('immersive_weathering:permafrost'), g('immersive_weathering:cryosol'), g('rare-ice:rare_ice'); print('FBB-39 packed_ice', pi, 'permafrost', pf, 'cryosol', cr, 'rare_ice', ri, 'depth', d['by_depth']); sys.exit(0 if pi > 0 and pf > 0 and cr > 0 and ri > 0 else 1)"
+# r1219 rewrite (2026-12-18): r1218w BATCH-FAULT: a block-volume ratio (443702 packed ice vs 524647 permafrost) does not
+# measure 'walls mostly packed ice', a face property (the 2-block permafrost shell lies outward, floor cover replaces packed
+# ice); the walls are now the lining blocks with an air neighbor (region_blocks.py --near, same chunk): packed ice must
+# show more air faces than permafrost (frostbitten_backport.md FBB-39, creative_worldgen ice cave lining)
+shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^minecraft:packed_ice$' --near '^minecraft:(cave_)?air$' --box 2540 2340 2860 2660 --json fb39_face_pi.json > /dev/null; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^immersive_weathering:permafrost$' --near '^minecraft:(cave_)?air$' --box 2540 2340 2860 2660 --json fb39_face_pf.json > /dev/null; python3 -I -c "import json,sys; k='near_^minecraft:(cave_)?air$'; a=json.load(open('fb39_face_pi.json')).get(k, 0); b=json.load(open('fb39_face_pf.json')).get(k, 0); print('FBB-39 air faces packed_ice', a, 'permafrost', b, 'ok', a > b); sys.exit(0 if a > b else 1)"
 shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^minecraft:packed_ice$' --box 2540 2340 2860 2660 --json fb39_deep.json > /dev/null; python3 -I -c "import json,sys; d=json.load(open('fb39_deep.json')); n=d['by_depth'].get('13+', 0); print('FBB-39 packed ice 13+ deep', n, 'by_y_band', d['by_y_band']); sys.exit(0 if n > 0 else 1)"
 shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/ice_caves"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '_ore$' --near '^minecraft:packed_ice$' --box 2540 2340 2860 2660 --json fb39_ores.json | sed -n 1,4p; python3 -I -c "import json,sys; d=json.load(open('fb39_ores.json')); n=d.get('near_^minecraft:packed_ice\$', 0); print('FBB-39 ores beside packed ice', n, 'of', d['total']); sys.exit(0 if n > 0 else 1)"
 shell L="$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/snowy_plains"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^minecraft:packed_ice$' --box 2540 2340 2860 2660 --json fb39_ctrl.json > /dev/null; python3 -I -c "import json,sys; d=json.load(open('fb39_ctrl.json')); n=d['by_depth'].get('13+', 0); print('FBB-39 control packed ice 13+ deep', n); sys.exit(0 if n == 0 else 1)"

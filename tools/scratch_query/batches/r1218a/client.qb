@@ -139,6 +139,66 @@ do {"wait": 60}
 do {"macro": "clean_shot_end"}
 look off_comfortable: no icons, gauge number as the World line; off_cold_gauge: the number dropped with the World line; on_comfortable: head icon below, world icon above
 
+## CQ-ATM-11 | Wall Thermometer gauge: hung by hand outside on a winter night and in a heated hut; needle, WTHIT line, Create hover box
+@group client
+@client true
+@commands winter midnight, a Thermometer in the hotbar: right-click the north side of a stone pillar outside and the inside wall of a closed hut with a lit campfire; `target` on each; `data get block ... Temp` and `/elementstemp` at each; shots of each gauge with the crosshair on it (WTHIT line, Create hover box) and without the HUD; then a lit campfire beside the outside gauge, 4 s, read and shot again
+@pass ATM-06 (temperature #168, CA-38, CA-42; creative_atmosphere.md 3.1): each right-click hangs a creativeatmosphere:thermometer (target line) whose block entity has a Temp; the outside Temp at or below 25 on the winter night (as SQ-ATM-68). LOOK (owner; user_checks.md "ATM-06 Wall Thermometer gauge" and "ATM-06 look-at lines"): Create's gauge housing and needle on a half dial (stressometer colors above the hub, speedometer colors mirrored below); the outside needle points down, the hut one near horizontal or up, the hut Temp above the outside one; after the campfire the outside needle has turned up; WTHIT reads "Temperature: level (number)" in the hotbar gauge's unit; Create's hover box by the crosshair shows "Thermometer", "Temperature: number" and "Comfort: level" in the level's color, without goggles
+@fails ThermometerBlock (placement on a block side), ThermometerBlockEntity.serverTick (BlockHeat every 40 ticks), client/ThermometerRenderer (needle angle), WthitThermometer, ThermometerHover and ThermometerLabel (Create hover), lang en_us.json
+@absent creativeatmosphere:thermometer (new in the 2026-12-18 build)
+@reviewed 2026-12-18
+# r1219 (2026-12-18): written for temperature #168 (ATM-06's id is taken by the dunes row CQ-ATM-06, so a run-only CQ- id).
+# The capture driver has no read of the WTHIT overlay or of Create's hover box (Reads.java: tooltip_text, target, screen and
+# slot reads), so the lines are judged from the shots; the numbers they show come from the chat reads of Temp and elementstemp
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_WINTER
+> time set midnight
+> forceload add 7872 0 7895 31
+> fill 7872 119 0 7895 128 31 minecraft:air
+> fill 7872 119 0 7895 119 31 minecraft:smooth_stone
+> fill 7886 120 6 7886 122 6 minecraft:stone
+> fill 7880 120 14 7888 124 22 minecraft:stone hollow
+> setblock 7881 121 21 minecraft:campfire[lit=true]
+> item replace entity @s hotbar.0 with cold_sweat:thermometer 4
+do {"slot": 1}
+do {"look": {"from": "7886.5 121.62 2.8", "at": "7886.5 121.5 5.95"}}
+do {"wait": 10}
+do {"use": "block"}
+do {"wait": 10}
+do {"target": true, "expect": "creativeatmosphere:thermometer"}
+do {"look": {"from": "7884.5 122.62 18.5", "at": "7884.5 122.5 15.05"}}
+do {"wait": 10}
+do {"use": "block"}
+do {"wait": 10}
+do {"target": true, "expect": "creativeatmosphere:thermometer"}
+do {"wait": 100}
+> data get block 7886 121 5 Temp
+> data get block 7884 122 15 Temp
+> elementstemp 7886 121 5
+> elementstemp room 7884 122 15
+do {"wait": 20}
+expect 7886, 121, 5 has the following block data: (1?\d|2[0-5])(\.\d+)?f
+expect 7884, 122, 15 has the following block data: \d+(\.\d+)?f
+shot gauge_hut_look
+shot gauge_hut hide=hud
+do {"look": {"from": "7886.5 121.62 3.2", "at": "7886.5 121.5 5.95"}}
+do {"wait": 20}
+shot gauge_outside_look
+shot gauge_outside hide=hud
+> setblock 7885 120 5 minecraft:campfire[lit=true]
+do {"wait": 80}
+> data get block 7886 121 5 Temp
+do {"wait": 10}
+shot gauge_outside_campfire hide=hud
+shot gauge_outside_campfire_look
+> fill 7872 119 0 7895 128 31 minecraft:air
+> forceload remove 7872 0 7895 31
+do {"macro": "clean_shot_end"}
+look CQ-ATM-11: housing, half dial and needle on every gauge shot; outside needle down, hut needle near horizontal or up, outside needle up after the campfire (third Temp read above the first); the *_look shots: WTHIT "Temperature: level (number)" and Create's hover box "Thermometer", "Temperature: number", "Comfort: level", numbers as the Temp reads
+
 ## CQ-CSW-13 | Frost Immunity in JEI: potion, splash, lingering, tipped arrow with Cold Sweat's Ice Resistance icon; no Ice Resistance potions left; mint is the reagent
 @family client/jei/gameplay
 @group client

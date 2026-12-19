@@ -133,7 +133,8 @@ bootreject Done \(
 @pass blocks 0, items 14, entities 12, effects 1 (`shake`), potions 0; `minecraft:logs` still loads (n 10 or more); `flesh_mob` holds the 12 kept mobs; 3 recipes (Flesh Slice cooking); the allowlist lines `kept 0 of 39` (block), `14 of 55` (item), `12 of 14` (entity), `1 of 3` (effect), `0 of 1` (potion); no stack trace through `net.mcreator.fleshthathates`, no "Couldn't load tag" for a vanilla tag FTH adds to
 @fails `fth/FthAllowlist.java` (kept ids), `mixin/fth/FthDeferredRegisterMixin.java`; a dropped vanilla tag: `fth/FthPackResources.java` `filteredTag` (one missing entry drops the whole tag); a stack trace: the procedure that names a left-out id is missing from `FthCancelProceduresMixin` / `FthFalseProceduresMixin`
 @absent flesh_that_hates:scp_6104 flesh_that_hates:scp_610_spawner flesh_that_hates:flesh_detector flesh_that_hates:flesh_infection flesh_that_hates:call_of_the_hive (left out on purpose: the row checks they are gone)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 bootreject at net\.mcreator\.fleshthathates\.|Registry Object not present|Mixin apply.*failed|InvalidMixinException|Critical injection failure
 bootreject Couldn't load tag (flesh_that_hates|minecraft:(logs|leaves|planks|fences|wooden_fences|climbable|mineable))
 bootexpect \[creativeflesh\] Flesh That Hates: kept 0 of 39 entries in minecraft:block
@@ -445,7 +446,8 @@ look JEI, tabs and textures as in Pass; Cradle tribute message
 @pass Elastic Fibers (about 30 kills x 3.5), Tough Fibers (about 45 x 3.5), Bone Marrow (about 30 x 2.5), a bone item every kill (Bone, Broken Bone, Bone Chunk, Bone Fragments by weight), Bones; no fang, claw, gland or Sinew
 @fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`
 @absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 bootreject Couldn't parse loot table creativeflesh:harvesting|Failed to load loot modifier creativeflesh|Mixin apply.*failed|InvalidMixinException
 > forceload add 5402 5400 5418 5420
 > cdevtest kill 5410 -60 5410 minecraft:cow n=100 held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}
@@ -465,7 +467,8 @@ look RECORD: the drops line; Elastic Fibers about 105, Tough Fibers about 157, B
 @pass Elastic Fibers (about 90 kills), Bile Gland (about 45), Sharp Fang (about 75), Toxin Gland (about 45); no marrow or bone items
 @fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`
 @absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 > forceload add 5422 5400 5438 5420
 > cdevtest kill 5430 -60 5410 minecraft:spider n=100 held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}
 sleep 3
@@ -483,7 +486,8 @@ look RECORD: the drops line
 @pass skeleton: bone items (2 per kill), Bone Marrow (about 60 kills); wither skeleton: bone items, Withered Bone Marrow (about 60 per 100 rolls, capped), no Bone Marrow
 @fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`
 @absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 > forceload add 5440 5400 5480 5420
 > cdevtest kill 5450 -60 5410 minecraft:skeleton n=100 held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}
 sleep 3
@@ -522,7 +526,8 @@ reject verb=kill drops=\S*biomancy:\S*minecraft:(beef|leather)
 @pass parts at the Harvesting I rates: Elastic Fibers about 10 kills, Tough Fibers about 15, Bone Marrow about 10, a bone item about 40
 @fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`; the sickle level: `DespoilingSwordItem.getEnchantmentLevel` (+1) read through `ItemStack.getEnchantmentLevel`
 @absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 > forceload add 5552 5400 5568 5420
 > cdevtest kill 5560 -60 5410 minecraft:cow n=100 held=biomancy:despoil_sickle
 sleep 3
@@ -560,6 +565,8 @@ look names, tooltip, /enchant results, JEED text, table and anvil behavior as in
 @pass the tag lists the 12 kept ids (no `scp_6104`, no `scp_610_spawner`); no mixin apply error for `FthMobTypeMixin` (one inject per entity class); the type itself is read by SQ-FTH-29 (Smite) and SQ-FTH-30 (fire)
 @fails `mixin/fth/FthMobTypeMixin.java` (`m_6336_` in each of the 12 classes); `data/creativeflesh/tags/entity_types/flesh_mobs.json`
 @absent creativeflesh:flesh_mobs (new in D5)
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-11-29: R63 incubator sub counts and promotion cost, R64 Heap items hidden without Creative Flesh (rows already rewritten 2026-11-30), plan links moved, colony awareness 12.1 (needs an incubator main in range plus a survival player's flesh touches or attack; none here); this row's checks are unchanged
 bootreject Mixin apply.*failed|InvalidMixinException|creativeflesh.mixins.json.*(error|failed)
 > cdevtest tag entity creativeflesh:flesh_mobs
 sleep 1
@@ -572,6 +579,8 @@ reject verb=tag kind=entity tag=creativeflesh:flesh_mobs .*(scp_6104|scp_610_spa
 @pass Harming lowers health (about 6), Healing II raises it (about 8), Poison lowers it, Regeneration raises it (the flesh type is not undead)
 @fails `mob/FleshMobs.java` (`FLESH` must not be `MobType.UNDEAD`); `mixin/fth/FthMobTypeMixin.java`
 @absent flesh_that_hates:scp_6109 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-11-29: R63 incubator sub counts and promotion cost, R64 Heap items hidden without Creative Flesh (rows already rewritten 2026-11-30), plan links moved, colony awareness 12.1 (needs an incubator main in range plus a survival player's flesh touches or attack; none here); this row's checks are unchanged
 > forceload add 5600 5610
 > summon flesh_that_hates:scp_6109 5600 -60 5610 {NoAI:1b,Tags:["f28"],Health:20f,PersistenceRequired:1b}
 sleep 1
@@ -599,6 +608,8 @@ look health per read: 20, then lower (Harming), higher (Healing), lower (Poison)
 @pass the Smite V hit takes 12.5 more health than the plain hit (plain iron sword 6: health 24 vs 11.5; a critical or sweep changes both alike)
 @fails `mixin/flesh/SmiteFleshMixin.java` (`DamageEnchantment.m_7335_`, type 1); `smiteBonusPerLevel` in `config/creativeflesh-common.toml`
 @absent flesh_that_hates:scp_6109 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-11-29: R63 incubator sub counts and promotion cost, R64 Heap items hidden without Creative Flesh (rows already rewritten 2026-11-30), plan links moved, colony awareness 12.1 (needs an incubator main in range plus a survival player's flesh touches or attack; none here); this row's checks are unchanged
 > forceload add 5620 5610
 > pbot spawn f29 5620 -60 5610 minecraft:overworld creative
 sleep 3
@@ -626,6 +637,8 @@ look the two health values differ by 12.5 (Smite one lower)
 @pass the Herpad has lost about 15 health in 5 s (vanilla on-fire 1 per second x 3), not 5 and not the upstream 3 to 5 per tick on top; the Big Incubator is still there (no burning explosion)
 @fails `mob/FleshMobEvents.java` (`onHurt`, `fireMultiplier`); `mixin/fth/FthNoExtraFireMixin.java` (upstream per-tick fire); `FthCancelProceduresMixin` (the Big Incubator tick procedure with the explosion)
 @absent flesh_that_hates:scp_6108 flesh_that_hates:big_scp_6106 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-11-29: R63 incubator sub counts and promotion cost, R64 Heap items hidden without Creative Flesh (rows already rewritten 2026-11-30), plan links moved, colony awareness 12.1 (needs an incubator main in range plus a survival player's flesh touches or attack; none here); this row's checks are unchanged
 > forceload add 5640 5610 5660 5610
 > summon flesh_that_hates:scp_6108 5640 -60 5610 {NoAI:1b,Fire:200s,Tags:["f30"],PersistenceRequired:1b}
 > summon flesh_that_hates:big_scp_6106 5656 -60 5610 {NoAI:1b,Fire:200s,Tags:["f30b"],PersistenceRequired:1b}
@@ -646,6 +659,8 @@ look Herpad health about 35 (50 - 3 x 5); RECORD the exact value
 @pass the Pincher is alive with full health (15) on its own side of the strip (x below 5680) or walked around the strip's end; it never stood in lava (no fire damage)
 @fails `mob/FleshMobEvents.java` (`onJoin`: path malus DAMAGE_FIRE 16, DANGER_FIRE 16, LAVA -1; the goal); `mob/AvoidHazardGoal.java`; `hazard*` keys in `config/creativeflesh-common.toml`
 @absent flesh_that_hates:scp_6103 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-11-29: R63 incubator sub counts and promotion cost, R64 Heap items hidden without Creative Flesh (rows already rewritten 2026-11-30), plan links moved, colony awareness 12.1 (needs an incubator main in range plus a survival player's flesh touches or attack; none here); this row's checks are unchanged
 > forceload add 5660 5590 5700 5630
 > fill 5680 -61 5600 5680 -61 5620 minecraft:lava
 > pbot spawn f31 5684 -60 5610 minecraft:overworld survival
@@ -700,6 +715,8 @@ look RECORD: the 15 drops lines in order (12 mobs plain, Herpad and Pincher with
 @pass Entrails in `#creativecompat:blockrunner/very_sticky` (not spongy), `#creativeatmosphere:wall_slide`, `#minecraft:nether_carver_replaceables`, not `#minecraft:mineable/axe`; the item in `#creativeatmosphere:physics/family/organic`; the slab the same apart from the carver tag; a bare-hand break drops the block
 @fails tags: `kubejs/data/creativecompat/kubejs/tags/blocktags.js` (spongy pattern, very sticky, wall slide), `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js` (carver, axe removal), Item Physic family `tools/item_physics_overrides.csv` -> `kubejs/data/creativeatmosphere/tags/items/physics/family/organic.json`
 @absent architects_palette:entrails creativeworldgen:createmixing/visceral_heap/entrails_cultivation (new in D5)
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-11-29: R63 incubator sub counts and promotion cost, R64 Heap items hidden without Creative Flesh (rows already rewritten 2026-11-30), plan links moved, colony awareness 12.1 (needs an incubator main in range plus a survival player's flesh touches or attack; none here); this row's checks are unchanged
 > forceload add 5790 5615
 > cdevtest tagsof architects_palette:entrails
 > cdevtest tagsof architects_palette:entrails_slab
@@ -720,6 +737,8 @@ expect verb=break .*drops=\S*architects_palette:entrails
 @pass Entrails cultivation: Porous Flesh, Flesh Tendons, 250 mB blood -> 2 Entrails, no heat; Entrails blood: Entrails -> 100 mB blood, heated; Porous Flesh cultivation still 2 Flesh Tendons, Flesh, 250 mB blood -> Porous Flesh (no Entrails)
 @fails `kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js` (`// requires: creativeflesh`, the `architects_palette` guard); NCH `createMixing`
 @absent creativeworldgen:createmixing/visceral_heap/entrails_cultivation creativeworldgen:createmixing/visceral_heap/entrails_blood (new in D5)
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-11-29: R63 incubator sub counts and promotion cost, R64 Heap items hidden without Creative Flesh (rows already rewritten 2026-11-30), plan links moved, colony awareness 12.1 (needs an incubator main in range plus a survival player's flesh touches or attack; none here); this row's checks are unchanged
 > cdevtest rdetail creativeworldgen:createmixing/visceral_heap/entrails
 > cdevtest rdetail creativeworldgen:createmixing/visceral_heap/porous_flesh_cultivation
 sleep 2
@@ -736,6 +755,8 @@ look RECORD the three rdetail lines (ingredients, fluid amounts, heat)
 @pass Entrails present (vein lines on floors and ceilings, wall lines, globs inside flesh): about 3 % of the floor and ceiling surface (record); globs never touch air (look in CQ-FTH-50)
 @fails surface rule band and features: `tools/gen_visceral_heap.py` -> `packs/biomesoplenty+creativeflesh/` (`data/minecraft/worldgen/noise_settings/nether.json`, `data/creativeflesh/worldgen/`, `data/creativeflesh/forge/biome_modifier/entrails.json`); the wall feature `entrails/EntrailsVeinFeature.java` (registered as `creativeflesh:entrails_wall_veins`)
 @absent architects_palette:entrails creativeflesh:entrails_wall_veins (new in D5)
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-11-29: R63 incubator sub counts and promotion cost, R64 Heap items hidden without Creative Flesh (rows already rewritten 2026-11-30), plan links moved, colony awareness 12.1 (needs an incubator main in range plus a survival player's flesh touches or attack; none here); this row's checks are unchanged
 bootreject Unbound values in registry|creativeflesh:entrails_(wall_veins|globs).*(error|Unknown)|Failed to (parse|load).*entrails
 > execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
@@ -913,6 +934,8 @@ look the cow cell's drops (leather or beef) in the items line; the player-killed
 @pass The bot died to the Pincher; a `corpse:corpse` lies at the death spot holding the cobblestone (Corpse mod unchanged); a Flesh Humanoid stands at the same spot; the death message names the Pincher
 @fails NuMa Revive downs the bot for 30 s, then kills it with an attacker-less `mob` source (r1201d): no conversion and "was slain by". `conversion/DeathConversion.java` (players are never discarded; spawn at the death position); the Corpse mod's own handling (plan_corpses.md)
 @absent flesh_that_hates:scp_6101 flesh_that_hates:scp_6103 corpse:corpse (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-11-29: R63 incubator sub counts and promotion cost, R64 Heap items hidden without Creative Flesh (rows already rewritten 2026-11-30), plan links moved, colony awareness 12.1 (needs an incubator main in range plus a survival player's flesh touches or attack; none here); this row's checks are unchanged
 > execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
 capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -963,7 +986,8 @@ look the death message names the Pincher; the Flesh Humanoid and the corpse at t
 @pass 8 incubators; the first is `role=main` with `subs=6 counted=5 capacity=700 cap=14 claim=9` (R63); 6 lines `role=sub` naming it as main; the eastern one is `role=main` with `claim=6` (its square overlaps the first claim by 3 chunks); the main's `lf=123`
 @fails `incubator/IncubatorData.java` (`register`, `attach`, `claim`, `countedSubs`, `capacity`); `incubator/IncubatorEvents.java` (`onJoin`); `incubator/IncubatorCommand.java`; `[incubators]` claim radius and sub values
 @absent flesh_that_hates:small_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 > execute in minecraft:the_nether run forceload add -8 -8 8 8
 sleep 2
 bootreject Mixin apply.*failed|InvalidMixinException|creativeflesh.*(Exception|failed)
@@ -1001,7 +1025,8 @@ look 6 `role=sub` lines with the same `main=` id, the first main's id; the easte
 @commands Boot 2 of the SQ-FTH-39 world (its chunks no longer forceloaded); `cflesh incubators` in the Nether without loading the chunks, then forceload them and list again
 @pass Before loading: the same 8 incubators, the main with `lf=1[2-9]x` (123 at the end of SQ-FTH-39 plus the gain while the rest of boot 1 ran, about 0.1 LF per second), `subs=6 counted=5 claim=9`, the eastern main `claim=6`, positions as in boot 1; after loading the chunks: still 8, no new main, same ids
 @fails `incubator/IncubatorData.java` (`save`, `load`; chunk -> claimer rebuilt); `IncubatorEvents.onJoin` (a known UUID only updates its position)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 > execute in minecraft:the_nether run cflesh incubators
 sleep 2
 > execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
@@ -1023,7 +1048,8 @@ look the ids and positions match the boot 1 list of SQ-FTH-39 in both reads
 @pass After the piglin `lf=20.x`; after the Pincher `lf=25.x` (half of 10); the far piglin adds nothing (still 25.x)
 @fails `incubator/IncubatorEvents.java` (`onUnconvertedDeath`: claimer of the death chunk, `lfPerHealth`, `fleshDeathShare`); `conversion/DeathConversion.java` posts `UnconvertedDeathEvent`; `IncubatorPool` costs
 @absent flesh_that_hates:small_scp_6106 flesh_that_hates:scp_6103 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 > forceload add 992 992 1063 1007
 sleep 5
 > fill 994 199 994 1006 199 1006 minecraft:glass
@@ -1091,7 +1117,8 @@ look the second list's `lf` is the first's plus the costs of the mobs that despa
 @pass The near Scuttler has Strength (Id 5) amplifier 0 and Regeneration (Id 10) amplifier 0, ambient, no particles; the far one has no effects
 @fails `incubator/IncubatorEvents.java` (`buffs`: radius from the incubator, `FleshMobs.isFlesh`); `[incubators]` `smallBuffRadius`, `smallStrength`, `smallRegeneration`, `buffInterval`
 @absent flesh_that_hates:small_scp_6106 flesh_that_hates:scp_6109 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 > forceload add 3016 2998 3032 3014
 sleep 2
 > forceload add 2992 2992 3023 3007
@@ -1116,7 +1143,8 @@ look the near Scuttler's effects show `Ambient:1b` and `ShowParticles:0b`, ampli
 @pass 7 incubators: a `size=big role=main` with `lf=200.x capacity=1500 spent=2500 subs=6 counted=5 claim=25` (700 - `promoteCost` 500; 1000 + 5 x 100); the old small main is `role=sub` with the big one as main, the 5 old subs too; the Big Incubator floats (`NoGravity` 1b) with its feet 1 to 3 blocks over the floor (y 201 to 203) and the promotion cloud played
 @fails `incubator/IncubatorSummons.java` (`tryPromote`: fill, counted subs, spent, cost); `IncubatorData.promote`; `IncubatorSpawning.findFloating`; `IncubatorEvents.onJoin` (the PROMOTING path); `[incubators]` `promote*`, `hover*`, `wallClearance`
 @absent flesh_that_hates:small_scp_6106 flesh_that_hates:big_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 > forceload add 3968 3968 4031 4031
 sleep 5
 > fill 3980 199 3980 4020 199 4020 biomesoplenty:flesh
@@ -1147,7 +1175,8 @@ look the Big Incubator stands at least 3 blocks from the cell edge on every side
 @pass Each read moves the Big Incubator by at most 1 block from the previous one, its feet stay 1 to 3 blocks over the floor (y 201 to 203; at least 1 over the floor after a downward nudge), never into the pillar; `NoGravity` stays 1b
 @fails `incubator/IncubatorSummons.java` (`nudge`, `gapBelow`); `IncubatorEvents.onJoin` (`loadedFromDisk` queues a nudge) and `nudges`; `[incubators]` `nudge`, `hoverMin`, `hoverMax`
 @absent flesh_that_hates:small_scp_6106 flesh_that_hates:big_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
-@reviewed 2026-12-04
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_flesh.md since 2026-12-04: plan links moved and colony awareness (12.1, mod-integration #200) added; awareness needs a main in range plus a survival player's flesh touches or flesh-mob attack, which this row does not have; its checks are unchanged
 > forceload add 4968 4968 5031 5031
 sleep 5
 > fill 4980 199 4980 5020 199 5020 biomesoplenty:flesh

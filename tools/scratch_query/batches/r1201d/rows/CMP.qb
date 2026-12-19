@@ -1237,8 +1237,9 @@ look SOLID_VINE_FERTILE_STATE and HOPS_PLACED said; the hops vine line with fert
 @commands Same boot: grep the log for idle random tick rule warnings; place a grown treated-stick tomato and a rope above it with the server running
 @pass no `[perf] idleRandomTickRules: skipped` line for `creativedelight:treated_stick_tomatoes`; the grown vine still climbs a stick placed above it (wake_above) as before
 @fails the rule is missing: `IdleTickRules.addModRule` not called from Creative Delight's constructor, or `IdleRandomTicks` built before it
-@reviewed 2026-12-12
 @boot 1
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_compat.md since 2026-12-12: Atmosphere rename, inventory screens, mob and wash additions, bug session and plan 5 parts (AFK, villagers); nothing on idle random tick rules or Creative Delight tomatoes
 # 2026-11-26 (writer-3): the treated stick is placed above a grown FD vine (TomatoClimbTreatedStickMixin / TreatedSticks.tryClimb); the vine
 # climbs on a block tick as in SQ-FCK-21 (30% per try, 12 tries miss about 1 run in 70: a stick still there is a rerun)
 bootreject idleRandomTickRules: skipped.*treated_stick_tomatoes
@@ -1658,12 +1659,13 @@ look 3 script lines (one each); the jar line prints 0
 @commands Boot 1; list the jar's mixin package and fog class; read `config/creativecompat-common.toml` for `[nether_fog]` and `[immersive_portals.fog.nether]`
 @pass no `mixin/...$...` class in the jar; `com/SaintAlfonzo/creativecompat/corpse/LooseAdditionalItems.class` present; no `NetherFogColour` class; no `[nether_fog]` section in the config after the boot; `[immersive_portals.fog.nether]` present; no `IllegalClassLoadError` in the log
 @fails a nested or anonymous class back in a mixin (agent note mixin-package-helpers); `NetherFogColour` or `[nether_fog]` present: an old Compat jar, or the pack config still carries the section; portal fog section missing: the portal fog config was removed with it
-@reviewed 2026-11-28
 @boot 1
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/LooseAdditionalItems.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#ImmersivePortals,immersive_portals,Fog,fog,nether_fog,NetherFog
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_compat.md since 2026-11-28: surface move to Elements then Atmosphere, Curios screens, mobs, bug session, plan 5; LooseAdditionalItems and the Immersive Portals fog section are unchanged, the Nether fog class still absent; jar name now a glob (the 1.0.0 name read no jar)
 # 2026-11-28 (creative-compat-publish #26, ruling N1): the fog switch is removed, so the row checks it is gone
-shell unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c 'mixin/.*\$'; unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c "corpse/LooseAdditionalItems.class"; unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c "NetherFogColour"; true
+shell unzip -Z1 mods/creativecompat-[0-9]*.jar | grep -c 'mixin/.*\$'; unzip -Z1 mods/creativecompat-[0-9]*.jar | grep -c "corpse/LooseAdditionalItems.class"; unzip -Z1 mods/creativecompat-[0-9]*.jar | grep -c "NetherFogColour"; true
 shell grep -c '^\[nether_fog\]' config/creativecompat-common.toml; grep -c '\[immersive_portals\.fog\.nether\]' config/creativecompat-common.toml; true
 bootreject IllegalClassLoadError
 look the jar lines print 0, 1, 0; the config lines print 0, 1
@@ -1803,9 +1805,10 @@ look each tag line lists the vanilla blocks named in the pass cell
 @commands Boot 1; read all 28 surface tiers and `creativecompat:vein_undo_denied`; compare each count with the last dump (`kubejs/exported/tags/block_tags.json`, taken before the move)
 @pass every tier and the deny tag have the dump's member count, or a difference that a later pack change explains (name it); `t.overlaps` logs no new `BlockRunner tier` overlap; no KubeJS script error
 @fails fewer members: a tag script the moved block read with `except` ran after it in the old order (a pack script that fills a nested tag, for example `forge:concrete`), so a tier lost or gained blocks; an overlap line: one block in two tiers
-@reviewed 2026-12-12
 @jars creativecommon creativecompat creativeatmosphere
 @boot 1
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_compat.md since 2026-12-12: Atmosphere rename (row already names the creativeatmosphere jar), inventory screens, mob additions, bug session, plan 5; no tier tag or vein_undo_denied change
 # written 2026-11-28 (creative-compat-publish #27): the move changes the script order (Compat's datapack script against the pack folder's)
 kjsreject Error occurred while handling event|ReferenceError|TypeError
 > cdevtest tag block blockrunner:surface/asphalt
@@ -1847,8 +1850,9 @@ look each `verb=tag ... n=` count against the dump count printed by the shell st
 @commands `cpp_chain compat +cozys-improved-cats-*`: summon a level 3 fisherman, read its offers once they are made; then the same in the full pack
 @pass without Creative Delight the fisherman offers Cozy's Ancient Cod and Ancient Salmon trades; in the full pack neither is offered
 @fails trades gone standalone: `CozyCats.onTrades` registered without the Creative Delight check (`CreativeCompat`); trades present in the pack: the check reads the wrong mod id
-@reviewed 2026-12-12
 @modset cpp_chain compat +cozys-improved-cats-*
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_compat.md since 2026-12-12: Atmosphere rename, inventory screens, mobs, bug session, plan 5 villager screens; nothing on Cozy fisherman trades
 # steps written 2026-11-28 (r1128g): offers roll when the villager's NBT is first read (AbstractVillager.addAdditionalSaveData calls getOffers), so `execute if data` rolls them, no trade screen needed.
 # r1128g judge: the villagers were summoned at y -60 and "suffocated in a wall" within 2 s (group B is a normal world, gotchas: y -60 is the superflat); summoned at y 120 with NoGravity instead.
 # A level 3 fisherman rolls 2 of the level 3 listings; Cozy adds its 2 ancient fish listings there (fishermanLevelForTrade = 3), so 12 villagers miss both with about 0.3^12.

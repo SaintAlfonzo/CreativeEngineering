@@ -156,6 +156,8 @@ look hand: the four names in JEI
 @commands `/loot` the guardian table 50 times (or kill 20 guardians with a bot), count drops
 @pass drops are only Guardian Shell (count 1 per entry), Prismarine Shard 1-4 and Prismarine Crystals 0-2; no `hostiledelight:guardianfillet`, no `oceansdelight:guardian_tail`; shells per kill 0 to 2 (two rolls), not 1 more from Ocean's modifier; the latest.log line `[loot-drops] ... table rewrites` counts the guardian shell rewrite
 @fails `L.rewrite` skipped (`[skip] guardian shell`: the table has no fillet entry, another override won); Ocean's `farmersdelight:guardian_drop` still listed (repack jar older than ce-19.2-02)
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): hostile_delight.md since 2026-11-20: ghast line out (2026-12-10), Frozen Flesh removed, Dioxide air cap, r1204 results in the test list, rulings 5.2; guardian drops, the shell and Guardian Soup are unchanged
 > loot spawn 0 -59 0 loot minecraft:entities/guardian
 > loot spawn 0 -59 0 loot minecraft:entities/guardian
 > loot spawn 0 -59 0 loot minecraft:entities/guardian
@@ -186,6 +188,8 @@ look the cutting line's four results and chances; the merge log line for both ta
 @commands rdetail `guardian_soup`
 @pass Cooking Pot recipe `creativedelight:farmersdelightcooking/guardian_soup`: Guardian Shell, 2 guardian fillets, `#forge:crops/tomato`, `#forge:crops/onion`, `oceanic_delight:elder_guardian_eye`, bowl container -> `oceansdelight:guardian_soup`; `oceansdelight:cooking/guardian_soup` gone; Slice and Dice's mixer copy follows the new recipe
 @fails Oceanic Delight not loaded (the recipe is skipped and upstream's stays); `i.elder_guardian_eye` unresolved
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): hostile_delight.md since 2026-11-20: ghast line out (2026-12-10), Frozen Flesh removed, Dioxide air cap, r1204 results in the test list, rulings 5.2; guardian drops, the shell and Guardian Soup are unchanged
 > cdevtest rdetail guardian_soup
 waitlog verb=rdetail text=guardian_soup n= 30
 expect verb=rdetail id=creativedelight:farmersdelightcooking/guardian_soup

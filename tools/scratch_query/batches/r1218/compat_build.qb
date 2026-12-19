@@ -17,7 +17,10 @@
 @@jars creativecompat creativecommon creativedevtools
 @@sources feature_writeup/pets.md feature_writeup/cozy_cats.md feature_writeup/plan_pet_overhaul.md
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats development/creativeCompat/src/main/resources/data/creativecompat/tags/items/cat_toys.json kubejs/data/creativecompat/kubejs/tags/misctags.js config/cozys_improved_cats-common.toml
-@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+@@prep difficulty=easy spawn-animals=true spawn-monsters=false
+# r1219 rewrite (2026-12-18): r1218 SQ-PET-79 and -81 BATCH-FAULT twice: the summoned cats (Animals) were gone within seconds, no
+# death line; this section ran spawn-animals=false, and prep_srv servers discard every Animal a tick later then (gotchas.md,
+# Difficulty, spawning and mobs). The cat rows pass at x 44000 under spawn-animals=true (r1216p/whiskers.qb). SQ-PET-80 reads tags only
 
 ## SQ-PET-79 | Cat gender is off: the config says so, the Cat Care Guide names no gender, two tame cats of one gender still breed
 @group A

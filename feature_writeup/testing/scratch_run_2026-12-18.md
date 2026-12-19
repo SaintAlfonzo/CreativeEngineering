@@ -1056,6 +1056,23 @@ looks without a user_checks.md line got one (section "Client block r1218c").
 
 Counts: LOOK 103, PASS 10, BATCH-FAULT 3, FAIL 1
 
+### Rewritten after r1218 (2026-12-18)
+
+The batch rows rewritten before the follow-on passes are in
+[rewritten_after_r1218.csv](../../perf/runs/r1219/rewritten_after_r1218.csv) (id, file, action, why). Their log text for
+the TODO rows is in [rewrite_log.csv](../../perf/runs/r1219/rewrite_log.csv). In short:
+
+- Animals discarded under `spawn-animals=false`: SQ-ATM-69, CSW-86, SQ-PET-79, SQ-PET-81 (sections now run `spawn-animals=true`).
+- Room and roof pull: CSW-93 (roof off), CSW-95 (one wall block off).
+- Config or state the row assumed: CSW-26 (mobs off by toml prep), CSW-54 (mobs summoned with the init flag set).
+- Checks that measured the wrong quantity: CSW-229 (manasteel baseline), LOOT-15 and LOOT-16 (difficulty difference
+  check), FBB-39 (air-facing faces), CSW-231 (noon kept, icicle state).
+- Partial fixes: CSW-237, CSW-238. Text only: CQ-CS-08, CSW-57. Jar glob: SQ-CMP-40.
+- New: CQ-ATM-11, the thermometer gauge client row (`temperature #168`).
+- 38 stale rows were set `@reviewed 2026-12-18` with a reason comment. The HH.qb retired and `(rerun)` stub headers
+  were fixed; the stubs got an `r` suffix so they no longer shadow the live rows.
+- Left with cause: CSW-22, EF-42 and CSW-228 (owner answers), PF-43, FBB-35, FBB-36, CQ-FBB-35b, CQ-BUG-02, CQ-CPT-02.
+
 ## 11. Owner questions (collected at the finish doc pass, 2026-12-18)
 
 Each is a doc and code disagreement or a design choice the runners could not rule; none was fixed by guessing. Answers

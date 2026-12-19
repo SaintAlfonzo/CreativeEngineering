@@ -226,7 +226,8 @@ reject \[cdevtest\] .*done=0
 @pass remaps: `vinery:climbing_effect`, `vinery:teleport`, `alexsmobs:knockback_resistance` in ActiveEffects, the `from` id absent; removed: none of the three in ActiveEffects
 @fails `LivingEntityEffectRemapMixin` (minecraft compartment) or the `[effects] remap` / `removed` defaults in `CBConfig`
 @from batches/r1106cbp/p3_optional.qb passed
-@reviewed 2026-11-26
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_brewing.md since 2026-11-26: Calendar renamed Creative Atmosphere (wine clock), scratch queue removal note; effect remaps and removals unchanged
 # r1123cd (judge-2, 2026-11-23): a fresh srv/config has [effects] remap and removed empty (the pack lists live in the hand-edited
 # config/creativecommon-common.toml); the row sets them from there and restarts so the golem check sees the pack behavior
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml effects remap '["neapolitan:agility=vinery:climbing_effect", "fruitsdelight:chorus=vinery:teleport", "quark:resilience=alexsmobs:knockback_resistance"]'

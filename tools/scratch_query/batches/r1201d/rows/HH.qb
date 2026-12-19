@@ -422,7 +422,7 @@
 @fails `TilledEndStoneBlock` **Superseded by SQ-HH-1542 to -1546.**
 @draft no batch holds this row yet
 @superseded Superseded by SQ-HH-1542 to -1546 (2026-11-17, from the row text)
-## SQ-HH-D09 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-D09 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands lattice on farmland, right-click with hops, bone meal up, harvest, shears, break a ripe one; season tick
 @pass planted; ages 0 to 4; 2 to 4 hops and back to 0; shears give 1 hops and the empty lattice; break gives the lattice and hops; spreads up a lattice column only with farmland below
@@ -11107,25 +11107,25 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > enchant G hearthandharvest:harvesting 1
 look console "Unknown enchantment" (HNH-94, N26-8)
 
-## SQ-HH-1542 (retired 2026-11-14, block removed; superseded by SQ-HH-1546, -1546b, -1546c)
+## SQ-HH-1542 | retired 2026-11-14, block removed; superseded by SQ-HH-1546, -1546b, -1546c
 @group A
 @commands `/setblock 500 -61 510 hearthandharvest:tilled_end_stone[moisture=0]`; `/gamerule randomTickSpeed 3000`; wait 5 s; `/execute if block 500 -61 510 minecraft:end_stone`; `/gamerule randomTickSpeed 3`
 @pass "Test passed": dry reverts to end stone
 @fails `TilledEndStoneBlock.randomTick`
 @superseded SQ-HH-1546, -1546b, -1546c (H&H tilled end stone removed 2026-11-14)
-## SQ-HH-1543 (retired 2026-11-14, block removed; superseded by SQ-HH-1546, -1546b, -1546c)
+## SQ-HH-1543 | retired 2026-11-14, block removed; superseded by SQ-HH-1546, -1546b, -1546c
 @group A
 @commands `/setblock 503 -61 510 hearthandharvest:tilled_end_stone[moisture=0]`; `/setblock 504 -61 510 minecraft:water`; `/gamerule randomTickSpeed 3000`; wait 5 s; `/execute if block 503 -61 510 hearthandharvest:tilled_end_stone[moisture=7]`; `/gamerule randomTickSpeed 3`
 @pass "Test passed"
 @fails `nearWater`
 @superseded SQ-HH-1546, -1546b, -1546c (H&H tilled end stone removed 2026-11-14)
-## SQ-HH-1544 (retired 2026-11-14, block removed; superseded by SQ-HH-1546, -1546b, -1546c)
+## SQ-HH-1544 | retired 2026-11-14, block removed; superseded by SQ-HH-1546, -1546b, -1546c
 @group A
 @commands `/setblock 506 -61 510 hearthandharvest:tilled_end_stone`; `/summon minecraft:cow 506.5 -50 510.5`; wait 3 s; `/execute if block 506 -61 510 minecraft:end_stone`; `/kill @e[type=cow,x=506,y=-61,z=510,distance=..3]`
 @pass "Test passed": trampled to end stone, not dirt
 @fails `fallOn`; `onFarmlandTrample` chance is 1 at this fall
 @superseded SQ-HH-1546, -1546b, -1546c (H&H tilled end stone removed 2026-11-14)
-## SQ-HH-1545 (retired 2026-11-14, block removed; superseded by SQ-HH-1546, -1546b, -1546c)
+## SQ-HH-1545 | retired 2026-11-14, block removed; superseded by SQ-HH-1546, -1546b, -1546c
 @group A
 @commands `/setblock 509 -61 510 hearthandharvest:tilled_end_stone[moisture=7]`; `/pbot hold G minecraft:wheat_seeds 1`; `/pbot use G 509 -61 510 up`; `/execute if block 509 -60 510 minecraft:air`; then with a scratch world datapack holding `tags/blocks/grows_on_tilled_end_stone.json` values `["minecraft:wheat"]` (`shell` into `srv/world/datapacks/`), `/reload`, repeat; `/execute if block 509 -60 510 minecraft:wheat`
 @pass first passes: no plant with the tag empty; second passes after the tag lists wheat
@@ -11159,67 +11159,67 @@ expect verb=loot state="?endercrop:tilled_end_stone\S* tool=minecraft:diamond_pi
 expect HH1546-crop$
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 
-## SQ-HH-1547 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1547 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands `/setblock 500 -61 520 minecraft:farmland`; `/setblock 500 -60 520 vinery:grapevine_lattice[facing=north]`; `/pbot hold G hearthandharvest:hops 2`; `/pbot use G 500 -60 520 north`; `/execute if block 500 -60 520 hearthandharvest:hops[age=0,facing=north]`; `/zhh5 hand G`
 @pass "Test passed"; hand count 1 (HNH-05)
 @fails `HopsLatticeBlock.onRightClickBlock`, `isEmptyLattice` property lookup by name
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
-## SQ-HH-1548 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1548 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands `/setblock 502 -61 520 minecraft:farmland`; `/setblock 502 -60 520 vinery:grapevine_lattice[facing=east]`; hops in hand; `/pbot use G 502 -60 520 east`; `/execute if block 502 -60 520 hearthandharvest:hops[age=0,facing=east]`
 @pass "Test passed": facing kept
 @fails `plantedFrom`
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
-## SQ-HH-1549 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1549 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands `/setblock 504 -61 520 minecraft:farmland`; `/setblock 504 -60 520 vinery:grapevine_lattice[facing=north,age=2,grape=jungle_red]`; hops in hand; `/pbot use G 504 -60 520 north`; `/execute unless block 504 -60 520 hearthandharvest:hops`
 @pass "Test passed": a lattice with grapes is not swapped
 @fails `isEmptyLattice` age test
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
-## SQ-HH-1550 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1550 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands `/setblock 506 -61 520 minecraft:farmland`; `/setblock 506 -60 520 hearthandharvest:hops[age=0,facing=north]`; `/gamerule randomTickSpeed 3000`; wait 10 s; `/execute if block 506 -60 520 hearthandharvest:hops[age=4,facing=north]`; `/gamerule randomTickSpeed 3`
 @pass "Test passed" (HNH-76). In winter a Creative Atmosphere season may stop growth: run at an in-season date (crop season is `autumn_fruit`, J row)
 @fails `randomTick`; `onCropsGrowPre`; `crop_seasons.json`
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
-## SQ-HH-1551 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1551 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands `/setblock 508 -61 520 minecraft:dirt`; `/setblock 508 -60 520 hearthandharvest:hops[age=0,facing=north]`; `/gamerule randomTickSpeed 3000`; wait 10 s; `/execute if block 508 -60 520 hearthandharvest:hops[age=0]`; `qrun.py toml srv/config/hearthandharvest-common.toml farming hopsRequireFarmland false`; wait 12 s; `/execute if block 508 -60 520 hearthandharvest:hops[age=4]`; reset the key; `/gamerule randomTickSpeed 3`
 @pass first "Test passed" (no farmland, no growth); second "Test passed" (HNH-76)
 @fails `columnBase`; `HOPS_REQUIRE_FARMLAND`; Forge live config reload
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
-## SQ-HH-1552 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1552 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands `/setblock 510 -61 520 minecraft:farmland`; `/setblock 510 -60 520 hearthandharvest:hops[age=4]`; `/pbot hold G minecraft:stick 1`; `/pbot use G 510 -60 520 north`; `/execute if block 510 -60 520 hearthandharvest:hops[age=0]`; `/zhh5 items 510 -60 520 3`
 @pass "Test passed"; `hearthandharvest:hops` 2 to 4 (run 3 times: all in range)
 @fails `use` harvest branch
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
-## SQ-HH-1553 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1553 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands `/setblock 512 -61 520 minecraft:farmland`; `/setblock 512 -60 520 hearthandharvest:hops[age=2,facing=east]`; `/pbot hold G minecraft:shears 1`; `/pbot use G 512 -60 520 east`; `/execute if block 512 -60 520 vinery:grapevine_lattice[age=0,facing=east]`; `/zhh5 items 512 -60 520 3`; `/zhh5 hand G`
 @pass "Test passed"; items hops 1; shears `damage=1`
 @fails `emptyLattice`
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
-## SQ-HH-1554 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1554 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands `/setblock 514 -60 520 hearthandharvest:hops[age=4]`; `/pbot hold G minecraft:stick 1`; `/zhh5 break G 514 -60 520`; `/zhh5 items 514 -60 520 6`; repeat with `age=1`
 @pass ripe: `vinery:grapevine_lattice` 1 and hops 2 to 4; young: lattice 1, no hops
 @fails `loot_tables/blocks/hops.json`
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
-## SQ-HH-1555 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1555 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands Column at 516 520: `/setblock 516 -61 520 minecraft:farmland`, `/fill 516 -60 520 516 -54 520 vinery:grapevine_lattice[facing=north]`, `/setblock 516 -60 520 hearthandharvest:hops[age=4,facing=north]`; `/gamerule randomTickSpeed 3000`; wait 40 s; `/gamerule randomTickSpeed 3`; `/zq count 516 -60 520 516 -54 520 hearthandharvest:hops`; `/execute if block 516 -54 520 vinery:grapevine_lattice`
 @pass count 6 (height 0 to 5); "Test passed": the 7th lattice stays empty
 @fails `spread` height limit
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
-## SQ-HH-1556 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1556 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands `/setblock 519 -61 520 minecraft:farmland`; `/setblock 519 -60 520 hearthandharvest:hops[age=4,facing=north]`; `/setblock 520 -60 520 vinery:grapevine_lattice[facing=north]`; `/gamerule randomTickSpeed 3000`; wait 20 s; `/gamerule randomTickSpeed 3`; `/execute if block 520 -60 520 hearthandharvest:hops`
 @pass "Test passed": spreads sideways along an empty lattice
 @fails `spread` side step
 @superseded SQ-HOP-07 to -11 (block removed 2026-11-14)
-## SQ-HH-1557 (retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11)
+## SQ-HH-1557 | retired 2026-11-14, block removed; superseded by SQ-HOP-07 to -11
 @group A
 @commands `/setblock 523 -61 520 minecraft:farmland`; `/setblock 523 -60 520 hearthandharvest:hops[age=2]`; `/pbot hold G minecraft:bone_meal 1`; `/pbot use G 523 -60 520 north`; `/execute if block 523 -60 520 hearthandharvest:hops[age=3]`
 @pass "Test passed": +1 age
@@ -12476,37 +12476,37 @@ expect READ tooltip_text quark:seed_pouch \d+: .*In a dispenser: plants up to 25
 expect READ tooltip_text quark:seed_pouch \d+: .*Facing air: plants on the blocks below; facing soil: plants on top
 expect READ tooltip_text quark:seed_pouch \d+: .*Stays in the dispenser
 expect READ tooltip_text minecraft:bundle \d+: .*In a dispenser: plants its first seed; stays in the dispenser
-## SQ-HH-1574 (rerun)
+## SQ-HH-1574r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-HH-1574)
 @group A
 @commands As SQ-HH-1574 above
 @pass no crash; pass now 20 wheat in the 5x5 under the pouch's dispenser, `itemCount` 0 (empty pouch kept)
 @fails plan 1.1
 @superseded SQ-HH-1574 above (rewritten as this rerun: its steps check 20 wheat and the kept, emptied pouch)
-## SQ-HH-1575 (rerun)
+## SQ-HH-1575r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-HH-1575)
 @group A
 @commands As SQ-HH-1575 above
 @pass its pass text; pouch still in the dispenser
 @fails plan 1.1
 @superseded SQ-HH-1575 above (rewritten as this rerun)
-## SQ-HH-309 (rerun)
+## SQ-HH-309r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-HH-309)
 @group A
 @commands As SQ-HH-309; also `/kubejs dump` or `/dumptags` the block tags `flowerpatch:bonemeal_able_flowers`, `terralith:plants`, `c:ignoredblocks` and item tags `vinery:small_flower`, `another_furniture:planter_box_placeables`, `creativecompat:flower_box_plants`
 @pass all 8 `hearthandharvest:*_mum` in each tag and in `minecraft:small_flowers` (item and block)
 @fails `kubejs/data/creativedelight/kubejs/hearthandharvest/tags.js`
 @superseded SQ-HH-309 above (rewritten as this rerun: all 8 mums in each listed tag)
-## SQ-HH-1593 (rerun)
+## SQ-HH-1593r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-HH-1593)
 @group A
 @commands As SQ-HH-1593 above
 @pass only `creativedelight:shapeless/sugar_from_syrup` (4 sugar); no `rusticdelight:sugar_from_syrup`
 @fails Rustic member baked file (bake_upstream.py `DROPPED_FILES`); clean-build the member
 @superseded SQ-HH-1593 above (rewritten as this rerun)
-## SQ-HH-434 (rerun)
+## SQ-HH-434r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-HH-434)
 @group A
 @commands As SQ-HH-434 above, then check `InLove` of the 5 crows
 @pass its pass text; held count still 16; no crow `InLove` > 0
 @fails `CrowEntity.feed` wild branch
 @superseded SQ-HH-434 above (rewritten as this rerun: corn x16 kept, no crow InLove)
-## SQ-HH-440 (rerun)
+## SQ-HH-440r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-HH-440)
 @group A
 @commands As SQ-HH-440 above
 @pass its pass text; a baby crow appears within 40 s (BreedGoal)
@@ -12556,19 +12556,19 @@ expect \[zhh3\] cfg (crow\.)?cornBreeding = true
 look first InLove pair both > 0; hurt crow Health 2.0 -> 4.0 and InLove 0
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 
-## SQ-HH-1505 (rerun)
+## SQ-HH-1505r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-HH-1505)
 @group A
 @commands As SQ-HH-1505, then read the shod state on the same boot (`/data get entity <horse> ForgeData`)
 @pass `hearthandharvest:horseshoe` present; no cactus or berry bush damage
 @fails `HorseshoeEvents.onAttack` (msgId compare)
 @superseded SQ-HH-1505 above (rewritten as this rerun: ForgeData read on the same boot)
-## SQ-HH-1507 (rerun)
+## SQ-HH-1507r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-HH-1507)
 @group A
 @commands As SQ-HH-1507 (sneak + empty hand), then again with shears and with a horseshoe on a reshod horse
 @pass the shoe goes to the bot inventory each time; the horse inventory screen does not open; `ForgeData` loses the key
 @fails `HorseshoeEvents.onEntityInteract`
 @superseded SQ-HH-1507 above (rewritten as this rerun: empty hand, shears, horseshoe)
-## SQ-HH-482 (rerun)
+## SQ-HH-482r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-HH-482)
 @group A
 @commands As SQ-HH-482 above (cow at 21 blocks)
 @pass its pass text: the cow makes the trip and licks
@@ -12762,13 +12762,13 @@ shot placed
 do {"wait": 5}
 shot held
 look rock salt layers (Salt's raw rock salt texture), 12 / 8 / 4 px, no tint, no missing texture; the held item looks the same height
-## SQ-HH-1534 (rerun)
+## SQ-HH-1534r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-HH-1534)
 @group A
 @commands As SQ-HH-1534 above (INCONCLUSIVE r1112)
 @pass its pass text
 @fails plan 3.7
 @superseded SQ-HH-1534 above (rewritten as this rerun: sneak state printed)
-## SQ-FDI-03 (rerun)
+## SQ-FDI-03r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-FDI-03)
 @group A
 @commands As SQ-FDI-03 with Supplementaries' directional cakes on (pack default): bite a vanilla cake 3 times
 @pass the first bite and every later bite count `farmersdelight:cake_slice` in both books
@@ -12818,14 +12818,14 @@ look state supplementaries:double_cake after the cake use; each bite: applepieEn
 expect verb=state pos=40606,-60,40000 state="?supplementaries:double_cake\b
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 
-## SQ-BBQW-02s (rerun)
+## SQ-BBQW-02sr | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-BBQW-02s)
 @group A
 @commands As SQ-BBQW-02s (fix_c2a1): stick on a warped basin holding one beef, click each slot
 @pass result PASS; the stick stays in the main hand; basin unchanged; two beef plus cabbage still make a skewer (SQ-BBQW-02)
 @fails `StorageBlock.use` tool branch, `BasinBlockEntity.isTool`
 @jars creativedelight
 @superseded SQ-BBQW-02t below (the later fix: CONSUME, stick kept)
-## SQ-DEP-02 (rerun)
+## SQ-DEP-02r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-DEP-02)
 @group A
 @commands As SQ-DEP-02 (c2_nobrew: creativebrewing jar removed)
 @pass `Done (`; no `Can't find block vinery:cherry_leaves`; log line lists no `creativedelight:mods/vinery` pack
@@ -12836,7 +12836,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 bootexpect Done \(
 bootreject Can't find block vinery:cherry_leaves
 bootreject creativedelight:mods/vinery\b
-## SQ-MIN-03 (rerun)
+## SQ-MIN-03r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-MIN-03)
 @family server/jarsets/farming
 @feature creative_delight
 @group A
@@ -12852,14 +12852,14 @@ bootreject Couldn't parse loot table creativedelight:blocks/placed_corn_popsicle
 > cdevtest reg block placed_corn_popsicle
 expect verb=reg kind=block regex=placed_corn_popsicle n=0\b
 reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
-## SQ-CBW-03 (rerun)
+## SQ-CBW-03r | (rerun; id suffixed r 2026-12-18 so it no longer shadows the live SQ-CBW-03)
 @group A
 @commands As SQ-CBW-03 above
 @pass the pumpkin pie goes on the cutting board; no pie block placed
 @fails `FDBackportEvents.onPlacePumpkinPie` board branch
 @jars creativecommon creativedelight
 @superseded SQ-CBW-03 in rows/CBW.qb (rewritten as this rerun: pie on a birch board on a CfB counter)
-## SQ-CDW-02 (rerun, last)
+## SQ-CDW-02r | (rerun, last; id suffixed r 2026-12-18 so it no longer shadows the live SQ-CDW-02)
 @group B (new world)
 @commands As SQ-CDW-02 above
 @pass rubber logs (`myrtrees:rubberwood_log`) in a located jungle box

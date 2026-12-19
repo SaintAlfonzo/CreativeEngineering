@@ -325,9 +325,10 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @jars creativedelight
 @sources feature_writeup/fungi_delight.md
 @code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/event/ModEntitiesEvents.java
-@reviewed 2026-12-11
 @odds 0.5 10
 @from FGD-10
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): fungi_delight.md since 2026-12-11: block count 16, huge mushroom and cave colony rates (R15, R16); truffle breeding (FGD-10) unchanged
 pace 0.3
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false

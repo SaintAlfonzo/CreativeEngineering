@@ -74,12 +74,14 @@ look the basket in the held, dropped, framed and placed shots (no backpack model
 @family client/tooltips/gear
 @feature curios_slots
 @group client
-@commands open the Curios screen; tooltips of a stepstool, a hockey mask, the Falconry Glove and the Cob Pipe; `/curios list`; right-click the Cob Pipe with an empty Face slot; wear the hockey mask in Face, third person
-@pass CS-01 / CS-05 / CS-07: Hands, Eyes and Mouth and Feet (boots icon) slots named "Hands", "Eyes", "Mouth", "Feet", no raw `curios.identifier` key; only stepstools go in Feet; `/curios list` shows feet from the pack; CS-08: one gold "Slot: ..." line each (Feet; Head, Eyes; Hands; the pipe's slots), never two; CS-09: the Cob Pipe line reads Head, Mouth, right-click puts it in Face; CS-10: the hockey mask in Face drawn on the head in third person, hidden with the render button off; a Botania cosmetic mask and the Cob Pipe in Face drawn too
+@commands open the Curios screen; tooltips of a stepstool, a hockey mask, the Falconry Glove and the Cob Pipe; `/curios list`; right-click the Cob Pipe with an empty Mouth slot; wear the hockey mask in Eyes, third person
+@pass CS-01 / CS-05 / CS-07: Hands, Eyes and Mouth and Feet (boots icon) slots named "Hands", "Eyes", "Mouth", "Feet", no raw `curios.identifier` key; only stepstools go in Feet; `/curios list` shows feet from the pack; CS-08: one gold "Slot: ..." line each (Feet; Head, Eyes; Hands; the pipe's slots), never two; CS-09: the Cob Pipe line reads Head, Mouth, right-click puts it in Mouth; CS-10: the hockey mask in Eyes drawn on the head in third person, hidden with the render button off; a Botania cosmetic mask and the Cob Pipe in Mouth drawn too
 @fails CuriosSlots (slot registration, icons), `curios.identifier.*` lang; curiostags.js; the slot-line dedupe (TT-40)
 @sources feature_writeup/curios_slots.md
 @code development/creativeCommon/src/main kubejs/server_scripts/tags/curiostags.js
 @from CS-01 CS-05 CS-07 CS-08 CS-09 CS-10
+@reviewed 2026-12-18
+# r1219 (2026-12-18): curios_slots.md since 2026-12-04: the Face slot became Eyes and Mouth (2026-12-14); the steps already expect Eyes and Mouth, the commands, pass and look text now name them too (r1218c judge: stale look text)
 do {"macro": "clean_shot"}
 do {"tooltip_text": "creativeequipment:red_stepstool", "expect": "Feet"}
 do {"tooltip_text": "simplehats:hockeymask", "expect": "Eyes"}
@@ -103,7 +105,7 @@ do {"wait": 10}
 shot inventory_curios
 do {"screen": "close"}
 do {"macro": "clean_shot_end"}
-look each item prints one gold "Slot:" line (count them in the READ lines; two lines = FAIL); after the pipe use the hand is empty and the curios list shows it in face; Curios screen names and icons (Hands, Face helmet icon, Feet boots icon) and the third-person mask by hand (F5), with the render toggle off hidden; stepstool-only Feet by hand
+look each item prints one gold "Slot:" line (count them in the READ lines; two lines = FAIL); after the pipe use the hand is empty and the curios list shows it in mouth; Curios screen names and icons (Hands, Eyes glasses icon, Mouth darkened pipe icon, Feet boots icon) and the third-person mask by hand (F5), with the render toggle off hidden; stepstool-only Feet by hand
 
 ## CQ-CORN-02 | Cob Pipe: craft, slot order Face then head, armor head slot, drawn on the head
 @family client/world/food

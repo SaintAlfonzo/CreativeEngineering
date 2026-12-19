@@ -1040,7 +1040,8 @@ look FBB-32: the located y is underground (below sea level); the counts are plau
 @pass pillar and over-air: after=minecraft:air, no water within the area 3 s later; pond 1: the mined block is a water source; pond 2: the mined block is air 3 s later, the water under pond 2 all still (level 0 only), no water at the ice level; fall test: the thin ice ends as air (no water) within 20 villager drops; torch: the thin ice beside the torch is air, pond 3's water all still and none at the ice level
 @fails water left over the pillar or in a pond middle: IwThinIceBreakMixin (Level.setBlock m_6933_ ModifyVariable, 2-source count) not applied; pond 1 air: the source count skips open water or counts thin ice; flowing water under or around: IwThinIceNoSpillMixin; thin ice never breaks under villagers: Immersive Weathering ThinIceBlock.fallOn (mobGriefing, 50% crack); torch leaves water: the melt path (IceBlock.melt or Creative Atmosphere Melting heat) bypasses the mixin
 @odds 0.5 20
-@reviewed 2026-12-14
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): frostbitten_backport.md since 2026-12-14: Atmosphere rename, offline asset fallback and the FBB-35 result; broken thin ice rules unchanged
 pace 0.5
 > forceload add 32000 32000 32063 32031
 sleep 2

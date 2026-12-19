@@ -264,9 +264,10 @@ look with amountPerInterval 50 and intervalTicks 200 the helmet goes 200 -> 150 
 @commands `tune_tools` / `tune_armor`: `/data get` attributes of an echo sword, felsic pickaxe, the Dragon Loot armor (helmet, chestplate, upgraded chestplate, leggings, boots) and a wooden knife (More Delight)
 @pass Values as the boilerplate in `func/tune_tools.js` / `tune_armor.js`; dragon armor reads helmet 9, chestplate 12, upgraded chestplate 12, leggings 11, boots 8 (40 points, the Dragon Loot config `dragon_armor_protection_*`, tune_armor.js mirrors it, gear-tuning #2; was 8/13/11/8); echo pickaxe, axe, shovel, hoe and Felsic Scrap exist
 @fails Equipment startup pack not loaded, or loaded before the dicts
-@reviewed 2026-11-23
 @from batches/r1113/c2_a1.qb
 @code config/creativeequipment-common.toml development/creativeEquipment/build.gradle development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CreativeEquipment.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/EquipmentMixinPlugin.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin development/creativeEquipment/src/main/resources development/creativeMagic/build.gradle development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/CreativeMagic.java development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/MagicMixinPlugin.java development/creativeMagic/src/main/resources
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): creative_magic.md since 2026-11-23: mixin list (liquid XP bridge, portal gates) and scratch queue links; tune_tools and tune_armor values unchanged
 > cdevtest attrs create_deep_dark:echo_sword
 > cdevtest attrs creativeequipment:echo_pickaxe
 > cdevtest attrs felsic_gear:felsic_pickaxe
