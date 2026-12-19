@@ -55,7 +55,6 @@ public class GrapePlantingCategory extends PortCategory<GrapePlantingCategory.Di
     private static final int GRAPE_X = X0 + 72, SEED_OUT_X = X0 + 90;
     private static final int TEXT_Y = 28;
     private static final int LINE_HEIGHT = 10;
-    private static final int LINES = 6;
     private static final int TEXT_WIDTH = WIDTH - 4;
     /** Hardcoded light levels in GrapeVineBlock#randomTick and LegacyLatticeStemBlock#randomTick. */
     private static final int VINE_LIGHT = 9, LATTICE_LIGHT = 9;
@@ -75,7 +74,7 @@ public class GrapePlantingCategory extends PortCategory<GrapePlantingCategory.Di
 
     public GrapePlantingCategory(IGuiHelper gui) {
         super(gui, TYPE, Component.translatable(LANG), new ItemStack(ObjectRegistry.RED_GRAPE_SEEDS.get()), WIDTH,
-                TEXT_Y + LINES * LINE_HEIGHT);
+                TEXT_Y + maxLines() * LINE_HEIGHT);
         this.arrow = animatedArrow(200);
     }
 
@@ -188,6 +187,28 @@ public class GrapePlantingCategory extends PortCategory<GrapePlantingCategory.Di
         return out;
     }
 
+    /** One page's text wrapped to the page width. */
+    private static List<FormattedCharSequence> wrapped(Display recipe) {
+        var font = Minecraft.getInstance().font;
+        List<FormattedCharSequence> out = new ArrayList<>();
+        for (Component line : lines(recipe)) {
+            out.addAll(font.split(line, TEXT_WIDTH));
+        }
+        return out;
+    }
+
+    /**
+     * The wrapped line count of the longest page, measured once when the category is made (as WineAgingCategory sizes
+     * its page), so the page is tall enough and no line is dropped (alcohol/vineryport #26).
+     */
+    private static int maxLines() {
+        int max = 1;
+        for (Display recipe : collect()) {
+            max = Math.max(max, wrapped(recipe).size());
+        }
+        return max;
+    }
+
     /** "quickly" from {@link #FAST} of random ticks up, else "slowly". */
     private static Component speed(double chance) {
         return Component.translatable(LANG + (chance >= FAST ? ".fast" : ".slow"));
@@ -200,15 +221,10 @@ public class GrapePlantingCategory extends PortCategory<GrapePlantingCategory.Di
         drawArrow(pose, arrow, ARROW_X, ARROW_Y);
         drawSlot(pose, GRAPE_X, ROW_Y);
         drawSlot(pose, SEED_OUT_X, ROW_Y);
-        var font = Minecraft.getInstance().font;
         int y = TEXT_Y;
-        int drawn = 0;
-        for (Component line : lines(recipe)) {
-            for (FormattedCharSequence part : font.split(line, TEXT_WIDTH)) {
-                if (drawn++ == LINES) return;
-                drawCentered(pose, part, WIDTH / 2, y);
-                y += LINE_HEIGHT;
-            }
+        for (FormattedCharSequence part : wrapped(recipe)) {
+            drawCentered(pose, part, WIDTH / 2, y);
+            y += LINE_HEIGHT;
         }
     }
 }

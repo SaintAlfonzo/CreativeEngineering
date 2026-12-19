@@ -39,6 +39,7 @@ feature are documented with that feature and only pointed to here.
 | 2.31 | Upgrade Aquatic coral grows like vanilla coral (Immersive Weathering growths) | [tools/gen_ua_coral_growths.py](../tools/gen_ua_coral_growths.py), Creative Worldgen `packs/immersive_weathering+upgrade_aquatic/` (was `kubejs/data/immersive_weathering/block_growths/ua_*` until 2026-11-17) | BUILT 2026-10-28; scratch r1031 (2026-10-31): growth files parse (SQ-UC-01), prismarine grows in a cold ocean (SQ-UC-03, weak PASS); acan growth unproven, the setup grew no vanilla coral either (SQ-UC-02 client check pending); FX-48 |
 | 2.32 | Falling blocks (anvil, sand, gravel) splash on entering water via Effective | `mixin/FallingBlockWaterSplashMixin` | BUILT 2026-10-28, untested (FX-49) |
 | 2.33 | Opening chat with / (or T) sometimes typed the key into the box ("//"), MC-122477 | `ChatOpenArmMixin`, `ChatOpenCharDropMixin`, `util.ChatOpenKeyGuard` | BUILT 2026-11-12, in `mods/`; FX-50 PASS (owner observed 2026-11-13) |
+| 2.34 | Campfires: a coal or charcoal block under a campfire gives signal smoke as a hay bale does (`#creativecommon:campfire/rain_proof_fuel`, the same tag that keeps it lit in rain); the fuel blocks' tooltip says so (`gameplay/misc #2`) | Creative Common `mixin/CampfireSignalFuelMixin` (`CampfireBlock#isSmokeSource`, `m_51323_`), `client_scripts/tooltips.js` | BUILT 2026-12-18 (run r1219), not seen in game (FX-52, FX-53; SQ-CFR-09) |
 
 - **Pending:** nothing built and unshipped (2.22 went out with 1.0.8, 2026-10-19). FX-01 to FX-20 are new (the entries pointing elsewhere keep their tests
   there). Findings F1 to F6 (section 4); none needs a decision.
@@ -493,6 +494,12 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
   case itself -> nothing moves. Close and reopen -> contents kept. (Scratch server 2026-10-22: canPlaceItem, slot
   mayPlace and shift-click PASS for every item, the open case refused; the clicks themselves need a client.)
 - [ ] **FX-51 Trinket case key over any slot (2026-12-17):** open the case from the hotbar, hover an inventory slot, a case slot and an empty slot, press the case's own number key each time -> nothing moves, the screen stays, the case stays in the hand; another number key still swaps (CQ-FX-03; run 2 not judged yet).
+- [ ] **FX-52 Signal smoke over fuel blocks:** campfires on a Block of Coal, a Quark Block of Charcoal and a hay bale
+  send up tall signal smoke; one on stone sends short smoke. Quark's elytra boost now also lifts over the coal and
+  charcoal ones (it keys on signal smoke) (SQ-CFR-09).
+- [ ] **FX-53 Fuel block tooltip:** hover a Block of Coal, a Quark Block of Charcoal and an Architect's Palette
+  Charcoal Block -> "A campfire on top stays lit in rain and sends signal smoke"; stone has no such line; the Campfire
+  and Soul Campfire elytra lines name hay bale or a coal or charcoal block (CQ-CFR-02).
 - [ ] **FX-22 Trinket case sort and search:** open the case with mixed items -> Quark's sort button and search bar
   show; sort -> items grouped, none lost; the sort keybind works; search dims non-matching slots; the deposit /
   restock buttons move items in and out. (Scratch server: menu is `IQuarkButtonAllowed`, Quark's transfer handler

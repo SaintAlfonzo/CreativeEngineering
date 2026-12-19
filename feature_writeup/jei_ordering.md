@@ -383,8 +383,9 @@ Equipment family (12.5):
   family the tools come first (sword, pickaxe, axe, shovel, hoe, knife, machete), then armor (helmet to boots, then
   goggle helmet, diving helmet, backtank, diving boots), then the family's shield, shears and horse armor (fishing
   rods and backpacks moved to their own groups 2026-11-16, JO-17).
-- [ ] **JO-14:** After the families: misc vanilla (bow, crossbow, trident, ...), misc modded, knives (the leftover
-  Delightful knives by name, none of the six placed in a family), arrows (Nock Enough Arrows included), guns (Old
+- [ ] **JO-14:** After the families: misc vanilla (bow, crossbow, trident, ...), misc modded, knives (overworld knives
+  first, the leftover Delightful knives by name, none of the six placed in a family; then nether; then End's Delight's,
+  JO-19), arrows (Nock Enough Arrows included), guns (Old
   Guns first, then IE, then PneumaticCraft), then tech, magic and hats last (Simple Hats items unsorted since
   2026-11-16, JO-17).
 - [ ] **JO-15:** `jei_order_catalog.md` section 2 lists no conflicts and no unknown list ids for `equipment/...`.
@@ -398,6 +399,9 @@ Equipment family (12.5):
 Open points for the build:
 
 - [ ] **JO-18:** (12.8, CQ-OXD-58) Exposed, weathered and oxidized Copper Casing, a Grate, a Pipe and Shingles sit side by side behind the clean item; no waxed copper is listed; washing shows. Owner look. SQ-OXD-28 (fan washing, 23 families) PASS 2026-12-17.
+- [ ] **JO-19:** (jei/jei-ordering #8, SQ-JO-01) The knives node runs by dimension: overworld knives (flint, Abnormals
+  Delight silver, then the leftover Delightful knives), then nether (necromium, netherite opal), then End's Delight's
+  end stone, purpur, dragon egg shell and dragon tooth knives last.
 - Whether the definition should also accept item ids with NBT (one enchanted book level placed
   separately). Not needed for the goals; NBT variants follow their item.
 - Reload: a tag change applies on `/reload` (JEI restarts). A definition change needs the startup
@@ -484,7 +488,7 @@ From the 2026-10-26 scratchpad layout. KubeJS only (no Creative Common change): 
   upgrades, PneumaticCraft, AE2, Construction Wands, physics gun, portal guns), `magic` (Botania wands, bows, rods,
   cloaks and charms, MCA staff, Witch Mobility hats, suit and brooms), `hats` (cosmetic heads, conductor caps,
   Botania cosmetics, all of Simple Hats via `@simplehats`).
-- Pattern members: `knives` takes `delightful:*_knife` except the six placed in a family; `arrows` takes
+- Pattern members: `knives/overworld` takes `delightful:*_knife` except the six placed in a family and the nether and end ones (`knives/nether`, `knives/end` are lists); `arrows` takes
   `@nock_enough_arrows`; `guns` takes Old Guns guns, shot, cartridges, cannonballs, shells, rockets and cannon barrels
   by wildcard, except `*_mechanism` / `*_repair_parts`, sorted `mod, name` with node `modOrder` Old Guns, IE,
   PneumaticCraft. `hats` takes `@simplehats`.

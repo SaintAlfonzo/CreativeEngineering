@@ -194,3 +194,6 @@ Tab tweaks (2026-10-26; install the Creative Common jar built 2026-10-26 first):
   read as sentences (a full stop between notes).
 - [ ] **JW-27 Concrete:** place IE liquid concrete on flat ground and time it: it sets after about 30 s (was about
   32 s); the tab says 30 s.
+- [ ] **JW-28 Vinery pages fit their text:** the Grape Planting, Grape Stomping and Wine Aging pages show all their
+  text with no cut-off at the default GUI scale; the Grape Planting page is as tall as its longest page's wrapped text
+  (alcohol/vineryport #26; CQ-JW-03).

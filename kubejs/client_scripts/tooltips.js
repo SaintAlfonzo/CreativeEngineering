@@ -307,6 +307,11 @@ var i = global.item;
 
 	addTooltips(e,
 		[i.hay_bale, ['Reduces fall damage', col.good]],
+		// Rain-proof fuel (#creativecommon:campfire/rain_proof_fuel, blocktags; signal smoke via Creative Common
+		// CampfireSignalFuelMixin; gameplay/misc #2)
+		[i.coal_block, ['A campfire on top stays lit in rain and sends signal smoke', col.norm]],
+		[i.charcoal_block, ['A campfire on top stays lit in rain and sends signal smoke', col.norm]],
+		[i.architects_palette_charcoal_block, ['A campfire on top stays lit in rain and sends signal smoke', col.norm]],
 		[i.crying_obsidian, ['Ignite to light permanent soul fire', col.rare]],
 		[i.chain, ["Ends of chain stick to blocks w/o glue, and sides won't stick to slime blocks", col.uncm]]
 	);
@@ -324,9 +329,13 @@ var i = global.item;
 	addTooltipPattern(e, 'minecraft:*_banner', ['Placeable underneath blocks and rope', col.norm]);
 	addTooltips(e,
 		[i.vine, ['Can be trimmed w/ shears to prevent growth', col.norm]],
-		[i.campfire, ['Boosts elytra users upward when placed on hay bale', col.norm]],
-		[i.soul_campfire, ['Pulls elytra users downward when placed on hay bale', col.norm]],
-		[i.sponge, ['Can be placed on top of water', col.norm]]
+		[i.campfire, ['Boosts elytra users upward when placed on hay bale or a coal or charcoal block', col.norm]],
+		[i.soul_campfire, ['Pulls elytra users downward when placed on hay bale or a coal or charcoal block', col.norm]],
+		[i.sponge, ['Can be placed on top of water', col.norm]],
+		// Ropes keep distinct jobs (merges/materials #2, item_merges.md 5.5); names in namechanges.js
+		[i.fd_rope, ['Climbable, supports the growth of tomato vines. Use again to extend rope lower', col.norm]],
+		[i.supplementaries_rope, ['Climbable, nets and tightwires can be walked across. Use again to extend rope lower. Requires support like scaffolding', col.norm]],
+		[i.beautify_rope, ['Climbable, acts like chain', col.norm]]
 	);
 
 // ############################## Immersive Engineering ##############################

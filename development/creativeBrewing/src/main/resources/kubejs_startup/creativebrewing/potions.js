@@ -40,7 +40,8 @@ const CUSTOM_POTIONS = {
 	absorption:     { base: 'mundane', reagent: global.item.golden_apple },
 	// no haste here: Rustic Delight already registers rusticdelight:haste (see RD_POTION_MIXES)
 	glowing:        { base: 'awkward', reagent: global.item.glow_ink },
-	saturation:     { base: 'thick',   reagent: global.item.golden_carrot },
+	// no saturation: the Saturation brew (thick + golden carrot) is dropped (potions/potions #8);
+	// creativecommon:saturation stays registered so saved bottles keep their potion
 	wither:         { base: 'mundane', reagent: global.item.wither_rose },
 	levitation:     { base: 'awkward', reagent: [global.item.shulker_meat_slice, global.item.shulker_shell] },
 	mining_fatigue: { base: 'awkward', reagent: global.item.prismarine_crystals },

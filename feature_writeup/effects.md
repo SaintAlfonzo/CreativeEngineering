@@ -991,9 +991,21 @@ ingredient type.
   pufferfish (puffed) gets neither. A villager next to a puffed pufferfish gets Toxin, not Poison
   (`/data get entity @e[type=villager,limit=1,sort=nearest] ActiveEffects` lists `creativecommon:toxin`, 300 ticks).
 - [ ] **EF-43 Shocked immunity, holds and lines (R75, R85 to R117):** hold a live LV wire for 4 s (chance 1.0) -> thrown at the maximum, Shocked ends, 3 s of immunity; jump out of a hold early -> a smaller throw, no immunity; lightning and a Tesla coil never start immunity. Walk into a live side face backward -> pushed back along the approach, not the look direction. A fishing line across a live LV wire holds and zaps, breaks after 4 s. Full list: ELB-19 to ELB-44.
+- [ ] **EF-44 Brightening and the Saturation brew gone (potions/potions #8):** `/effect give @s fruitsdelight:brightening`
+  -> no effect (`[effects] removed`); eat a blueberry food -> no Brightening; JEI and JEED list no Brightening; JEI has no
+  brewing recipe thick potion + golden carrot -> Potion of Saturation (SQ-EFX-19).
+- [ ] **EF-45 Oiled and Clinging hold their parts (potions/potions #8):** `/effect give @s alexsmobs:oiled 30` -> Water
+  Walker comes with it, hidden, for the same time, and goes when Oiled is milked off; `/effect give @s
+  alexsmobs:clinging 30` -> Climbing the same; both show the part under "When Applied:" on the potion or food tooltip and
+  in the JEED page (SQ-EFX-20).
+- [ ] **EF-46 JEED descriptions for the 11 placeholders (ui/effects #1):** the JEED pages of Long Reach, Patrol
+  Nullifier, Phantom Bane, Copper Poisoning, Collapsing, Dioxide, Anti-Fire and the four Xaero switches show the 2.1
+  texts (no "TODO", no "From ..." sentence); Copper Poisoning says Poison I for 4 seconds per level (SQ-EFX-21 for the
+  lang file; the page look is a hand check in user_checks.md).
 
 ## 9. History
 
+- 2026-12-18 (run r1219): Brightening removed (`[effects] removed`, JEED hidden), Saturation brew dropped, Oiled holds Water Walker and Clinging holds Climbing (CompoundEffects, HeldEffectParts; `potions/potions #8`); the 11 placeholder JEED descriptions written from 2.1 (`ui/effects #1`). Tests EF-44 to EF-46.
 - 2026-11-23: Magic Resistance JEED provider from the armor effect rows, listing the Felsic and Dragon armor (`effect-text #1`; Equipment `jeed_gear_effects.js`).
 - 2026-11-19: 2.1 reworked: Food column dropped; Fruit, Leveled, Max lv and Level desc added (scaling read from
   the code); Super moved next to Subset; 11 missing effects added (Fungi's Delight, Hearth & Harvest, Hostile

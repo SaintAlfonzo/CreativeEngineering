@@ -45,6 +45,10 @@ R.remove({id: 'botanypots:supplementaries/crop/flax'}, e)
 R.remove({id: 'create:milling/compat/supplementaries/flax'}, e)
 // Doormat (owner ruling, plan_farming_cooking_batch.md): upstream's flax shape, two Farmer's Delight straw in a row
 R.shaped(i.doormat, ['SS'], { S: i.straw }, e, 'doormat_from_straw')
+// Rope Netting (Supplementaries' rope, renamed in namechanges.js; merges/materials #2, item_merges.md 5.5): three
+// Farmer's Delight ropes in a column, in place of the 3 string recipe
+R.remove({id: 'supplementaries:rope_2'}, e)
+R.shaped(Item.of(i.supplementaries_rope, 3), ['R', 'R', 'R'], { R: i.fd_rope }, e, 'rope_netting_from_rope')
 
 // ============================================================
 // Immersive Weathering
@@ -133,6 +137,9 @@ R.remove({ output: i.cardboard_box }, e)
 R.remove({ output: i.weathered_cardboard_box }, e)
 R.createSplashing(i.cardboard_box, i.dustrial_decor_cardboard_box, e)
 R.createSplashing(i.weathered_cardboard_box, i.cardboard_box, e)
+// The cardboard sheet is merged into Dustrial Decor's cardboard (startup_scripts/removed/item_merges.js,
+// merges/materials #1): its own craft goes, recipes that took it take the cardboard
+R.remove({id: 'design_decor:crafting/cardboard_sheet'}, e)
 
 // ============================================================
 // Incubation

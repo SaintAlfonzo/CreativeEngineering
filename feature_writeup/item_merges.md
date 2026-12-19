@@ -588,9 +588,15 @@ from `item_merges.js` or `cooking.js`, no `ieMixer` warning, no mixin apply erro
   a wall and a ceiling: Twigs' flowers are placed and one item is used; break one: Immersive Weathering's flowers drop;
   crafting a flowering azalea gives 6 of them; right-click on a plain azalea (Immersive Weathering shearing on) still
   re-flowers it (2.21). Server half: SQ-MG-23.
-- [ ] **MG-51 Flax [game]:** JEI has no flax, flax seeds, flax bale or wild flax; rope shows 3 string -> 3, sack shows
+- [ ] **MG-51 Flax [game]:** JEI has no flax, flax seeds, flax bale or wild flax; rope (Rope Netting since 2026-12-18, MG-52) shows 3 Farmer's Delight ropes -> 3, sack shows
   wheat and string; no flax in any chest or trade; the doormat is made from 2 straw in a row (owner, 2026-11-17; 2.22).
   Server half: SQ-MG-24, SQ-FCK-19.
+- [ ] **MG-52 Ropes [game]:** Supplementaries' rope is named Rope Netting and Beautify's rope Twine; Farmer's Delight's
+  rope, Rope Netting and Twine each have their own tooltip line (5.5); Rope Netting is crafted from 3 Farmer's Delight
+  ropes in a column -> 3, with no 3 string recipe (`merges/materials #2`; server half SQ-MG-66, client CQ-MG-52).
+- [ ] **MG-53 Cardboard sheet [game]:** JEI has no Design n' Decor cardboard sheet and no recipe for it; a sheet in an
+  inventory turns into Dustrial Decor cardboard; recipes that took the sheet take the cardboard (`merges/materials #1`;
+  SQ-MG-67).
 
 Server half of MG-35 to MG-37 without a player: `tools/salt_probe/salt_probe.js` (`/salttest`, scratch queue SQ-SALT-05
 to -07) calls each block's random tick itself and times a salt-brick tick against a stone one (added 2026-10-27).
@@ -696,6 +702,8 @@ the chef's hat (Wardrobe / Simple Hats hat removed) confirmed working in game 20
   (Create splashing in `misc_mods.js`): Dustrial Decor box -> Old -> Weathered; their other recipes are removed.
   The Wares boxes and packages are recoloured brown (`textureswapper/cardboard/`). Still open: remove Design and
   Decor's cardboard sheet, one cardboard item with recipes and tags through NCH / `global.tags`, a longer crafting chain.
+  BUILT 2026-12-18 (run r1219, `merges/materials #1`): the sheet is merged into `dustrial_decor:cardboard` (pack merge
+  group) and its craft removed; the longer chain is its own row (MG-53).
 - Rope: four ropes stay, with distinct jobs.
   - Farmer's Delight: tooltip "Climbable, supports the growth of tomato vines. Use again to extend rope lower".
     Recipe unchanged for now.
@@ -704,6 +712,9 @@ the chef's hat (Wardrobe / Simple Hats hat removed) confirmed working in game 20
     to extend rope lower. Requires support like scaffolding"; recipe 3 Farmer's Delight ropes vertically.
   - Beautify: rename to Twine; tooltip "Climbable, acts like chain"; rope extension behavior (like Create shafts);
     keep the existing recipe.
+  - BUILT 2026-12-18 (run r1219, `merges/materials #2`): the renames (`namechanges.js`), the three tooltips
+    (`tooltips.js`) and the Rope Netting recipe (3 Farmer's Delight ropes -> 3, the 3 string recipe removed;
+    `misc_mods.js`). Open: which rope the rope arrows take (four ropes stay) and the Twine extension behavior (MG-52).
 - Rotten flesh: Architect's Palette's block becomes the pack's own prepared block with a prepared flesh item. BUILT
   (`merges/materials #3`): the block is `creativeengineering:prepared_flesh_block` (KubeJS `misc_items.js`, hand-authored
   cube_all model, texture `kubejs/assets/creativeengineering/textures/block/prepared_flesh_block.png`); the item keeps

@@ -210,6 +210,9 @@
 - **Changed:** Phantom Bane from Caffeinated is hidden in the inventory effect list as on the HUD, and Caffeinated's tooltip names it.
 - **Changed:** Lingering potions from Lingerification are made in batches of 1000 mB [1500 plus 250].
 - **Fixed:** Restfulness and Insomnia no longer show in JEI.
+- **Changed:** Brightening is removed, and the Saturation potion is no longer brewed [thick potion and golden carrot].
+- **Changed:** Oiled also grants Water Walker, and Clinging also grants Climbing, for as long as they last.
+- **Fixed:** Long Reach, Patrol Nullifier, Phantom Bane, Copper Poisoning, Collapsing, Dioxide, Anti-Fire and the four Xaero's World Map effects have JEI effect descriptions [placeholder text].
 
 ## JEI Pages <!-- icon: minecraft:book -->
 
@@ -218,6 +221,17 @@
 - **Fixed:** Create: Central Kitchen's JEI pages and ponder scenes return; the Miner's Cooking Guide no longer crashes.
 - **Fixed:** Armor Trims pages fill on the second JEI start and later [dropped].
 - **New:** JEI information pages explain the removal of backpack skins and the String Light Cord pattern.
+- **Changed:** JEI lists knives overworld first, then nether, then End [End's Delight knives right after the flint knife].
+- **Fixed:** The Grape Planting page shows all its text [cut off after six lines].
+
+## Campfires <!-- icon: minecraft:campfire -->
+
+- **Changed:** A campfire on a Block of Coal or Block of Charcoal sends signal smoke like one on a hay bale, so Quark's elytra boost works over it too; the fuel blocks' tooltips say so.
+
+## Ropes and Cardboard <!-- icon: farmersdelight:rope -->
+
+- **Changed:** Supplementaries' rope is named Rope Netting and is crafted from 3 Farmer's Delight ropes [3 string]; Beautify's rope is named Twine. Each rope's tooltip says what it does.
+- **Removed:** Design n' Decor's cardboard sheet; recipes that took it take cardboard.
 
 ## Storage <!-- icon: minecraft:chest -->
 

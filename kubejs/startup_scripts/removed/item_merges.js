@@ -27,6 +27,9 @@ global.addItemMerges('pack', [
 	// Cozy's Cat Bed -> Domestication Innovation's pet bed, which is the cat home too (plan_pet_overhaul.md PET-51;
 	// Creative Compat cats/CatHomes). Cat Beds already placed stay homes until broken
 	[i.cat_bed, i.pet_bed_white],
+	// Design n' Decor's cardboard sheet -> Dustrial Decor's cardboard, the one cardboard item (merges/materials #1,
+	// item_merges.md 5.5); the sheet's own craft is removed in misc_mods.js
+	[i.cardboard_sheet, i.cardboard],
 ])
 
 console.log(`[itemMerges] ${global.itemMergeGroups.pack.length} pack merges registered`)

@@ -99,7 +99,8 @@
     "MobLeashLineMixin",
     "ServerGamePacketListenerShockedMixin",
     "CombatTrackerShockMixin",
-    "LivingEntityLavaTravelMixin"
+    "LivingEntityLavaTravelMixin",
+    "CampfireSignalFuelMixin"
   ],
   "client": [
     "KubeJSClientResourceScriptsMixin",

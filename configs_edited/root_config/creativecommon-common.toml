@@ -115,7 +115,7 @@
 	remap = ["neapolitan:agility=vinery:climbing_effect", "fruitsdelight:chorus=vinery:teleport", "quark:resilience=alexsmobs:knockback_resistance", "createaddition:shocking=creativecommon:shocked"]
 	#Effects that are never applied (LivingEntity#addEffect refuses them). Their brews are removed
 	#by KubeJS (the potion scripts). Server side, read live.
-	removed = ["upgrade_aquatic:restfulness", "upgrade_aquatic:insomnia", "alexsmobs:power_down", "alexsmobs:fear"]
+	removed = ["upgrade_aquatic:restfulness", "upgrade_aquatic:insomnia", "alexsmobs:power_down", "alexsmobs:fear", "fruitsdelight:brightening"]
 	#Highest level an effect can have, "namespace:effect=LEVEL" (1 = level I). A higher level from any
 	#source (food, drink, wine, potion, mob, command) is lowered to it when applied, and every tooltip
 	#and the effect list show the capped level. The defaults are the effects that do the same at every

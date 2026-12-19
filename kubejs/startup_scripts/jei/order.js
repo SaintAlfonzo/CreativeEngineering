@@ -231,11 +231,22 @@ global.jeiOrder.define({
 						jeiI.flute, jeiI.altimeter, jeiI.key, jeiI.sup_wrench, jeiI.custom_elytra, jeiI.elytra_wing,
 						jeiI.deflection_shield, jeiI.domesticationinnovation_magnet, jeiI.ice_sickle,
 					] },
-					{ id: 'knives', sort: ['list', 'mod', 'name'],
-						from: ['delightful:*_knife'],
-						except: [jeiI.delightful_copper_knife, jeiI.steel_knife, jeiI.manasteel_knife, jeiI.elementium_knife, jeiI.terra_knife, jeiI.alf_knife], list: [
-						jeiI.flint_knife, jeiI.end_stone_knife, jeiI.purpur_knife, jeiI.dragon_egg_shell_knife,
-						jeiI.dragon_tooth_knife, jeiI.abnormals_delight_silver_knife, jeiI.necromium_knife,
+					// by dimension tier: overworld, then nether, then end (jei/jei-ordering #8)
+					{ id: 'knives', children: [
+						{ id: 'overworld', sort: ['list', 'mod', 'name'],
+							from: ['delightful:*_knife'],
+							except: [jeiI.delightful_copper_knife, jeiI.steel_knife, jeiI.manasteel_knife, jeiI.elementium_knife,
+								jeiI.terra_knife, jeiI.alf_knife, jeiI.netherite_opal_knife, jeiI.gilded_netherite_knife,
+								jeiI.blazing_knife, jeiI.enderite_knife, jeiI.obsidian_infused_enderite_knife], list: [
+							jeiI.flint_knife, jeiI.abnormals_delight_silver_knife,
+						] },
+						{ id: 'nether', sort: ['list'], list: [
+							jeiI.necromium_knife, jeiI.blazing_knife, jeiI.netherite_opal_knife, jeiI.gilded_netherite_knife,
+						] },
+						{ id: 'end', sort: ['list'], list: [
+							jeiI.end_stone_knife, jeiI.purpur_knife, jeiI.dragon_egg_shell_knife, jeiI.dragon_tooth_knife,
+							jeiI.enderite_knife, jeiI.obsidian_infused_enderite_knife,
+						] },
 					] },
 					{ id: 'arrows', sort: ['list', 'mod', 'name'],
 						from: ['@nock_enough_arrows'], list: [

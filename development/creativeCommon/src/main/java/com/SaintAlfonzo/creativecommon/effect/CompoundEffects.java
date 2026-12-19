@@ -22,7 +22,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * listed under "When Applied:" in item tooltips ({@code potion/CompoundEffectTooltip}), the JEI effect hover and the JEED
  * description ({@code mixin/JeedEffectRendererMixin}, {@code mixin/JeedEffectInfoMixin}). Text only, except Caffeinated's
  * Phantom Bane, which {@link PhantomBaneRules} really applies, and the parts {@link HeldEffectParts} really applies
- * (Emptiness's two, Fleet-Footed's Feather Feet). A part is another effect (named, with the compound's level
+ * (Emptiness's two, Fleet-Footed's Feather Feet, Oiled's Water Walker, Clinging's Climbing). A part is another effect (named, with the compound's level
  * when {@code levelled}) or a lang key for behavior no effect covers.
  */
 public final class CompoundEffects {
@@ -69,6 +69,10 @@ public final class CompoundEffects {
 		add("creativecommon:cats_grace", Part.fixed("minecraft:speed", 1), Part.fixed("minecraft:jump_boost", 1),
 				Part.effect("alexsmobs:fleet_footed", false), Part.effect("botania:feather_feet", false),
 				Part.text("still_invisibility"));
+		// Overlap groups (potions/potions #8): Oiled holds Water Walker, Clinging holds Climbing;
+		// HeldEffectParts applies them.
+		add("alexsmobs:oiled", Part.effect("vinery:water_walker", false));
+		add("alexsmobs:clinging", Part.effect("vinery:climbing_effect", false));
 	}
 
 	private CompoundEffects() {}

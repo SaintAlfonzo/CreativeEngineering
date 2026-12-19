@@ -20,7 +20,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Effects that hold other effects as real parts (listed in {@link CompoundEffects}): Botania's Emptiness holds Better
  * Beacons' Patrol Nullifier and Phantom Bane ({@code food-tuning #57}), Alex's Mobs' Fleet-Footed holds Botania's
  * Feather Feet, Toxin holds Slowness II, Weakness II and Nausea ({@code ocean-foods #2}), Cat's Grace holds
- * Speed II, Jump Boost II, Fleet-Footed and Feather Feet ({@link CatsGrace}). Adding the holder adds each part,
+ * Speed II, Jump Boost II, Fleet-Footed and Feather Feet ({@link CatsGrace}); Oiled holds Vinery's Water Walker and
+ * Clinging holds Vinery's Climbing ({@code potions/potions #8}). Adding the holder adds each part,
  * hidden, for the same time and at the part's own level, as Caffeinated does with Phantom Bane. A hidden part takes the
  * holder's curative items, so a cure the holder ignores (milk on Toxin) leaves its parts on too. When the holder is removed early (milk, a cure, the diet ladder taking it away), the hidden parts
  * it added go with it at the end of that tick ({@link #dropLater}). Effects are looked up lazily by id; a missing mod's holder or part is skipped.
@@ -53,6 +54,9 @@ public final class HeldEffectParts {
 		PART_IDS.put(new ResourceLocation("creativecommon", "cats_grace"), List.of(
 				PartId.of("minecraft:speed", 1), PartId.of("minecraft:jump_boost", 1),
 				PartId.of("alexsmobs:fleet_footed"), PartId.of("botania:feather_feet")));
+		// potions/potions #8: Oiled holds Water Walker, Clinging holds Climbing.
+		PART_IDS.put(new ResourceLocation("alexsmobs", "oiled"), List.of(PartId.of("vinery:water_walker")));
+		PART_IDS.put(new ResourceLocation("alexsmobs", "clinging"), List.of(PartId.of("vinery:climbing_effect")));
 	}
 
 	private static final Map<MobEffect, List<Part>> PARTS = new LinkedHashMap<>();

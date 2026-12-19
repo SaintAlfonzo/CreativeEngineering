@@ -4,6 +4,9 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.gold_hand, 'Gold Hand')
 	e.renameItem(global.item.powder_pestle, 'Powder Pestle')
 	e.renameItem(global.item.elder_guardian_roll, 'Elder Guardian Roll')
+	// Four ropes, four jobs (merges/materials #2, item_merges.md 5.5); tooltips in tooltips.js
+	e.renameItem(global.item.supplementaries_rope, 'Rope Netting')
+	e.renameItem(global.item.beautify_rope, 'Twine')
 	e.add('block.salt.salt_lamp', 'Large Salt Lamp')  // The Salt's lamp next to Vintage Delight's (salt merge)
 	// Cold Sweat's chameleon items are Thermoweave (plan_cold_sweat.md section 9, TODO temperature #61); ids stay
 	e.renameItem(global.item.cs_chameleon_molt, 'Thermoweave Fiber')

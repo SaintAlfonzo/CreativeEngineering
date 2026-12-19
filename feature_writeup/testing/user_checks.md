@@ -124,7 +124,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 ## Vinery Port (alcohol)
 
 - **CQ-GAP-02** tooltips (changelog Interface & Tooltips, Botany Pots): hover Botany Pot ("Useful for flowers, not great for crops"), Copper Pot (4 ingredients, cooks some of what a Cooking Pot can), grape seeds that grow on the ground (need a full solid block, not farmland), a seasoning; open the JEI Grape Planting page -> each tooltip reads as written, once, no duplicate line; JEI Grape Planting text fits its box | `alcohol/vineryport #26`
-- **JW-28** (proposed): the Grape Planting, Grape Stomping and Wine Aging pages show all their text with no cut-off at the default GUI scale; no line wraps more than twice. | [alcohol_vineryport.md](../briefs/alcohol_vineryport.md)
+- **JW-28** (CQ-JW-03) JEI: open the Grape Planting pages of a bush grape (taiga too), a jungle vine and a stem grape, then Grape Stomping and Wine Aging -> all text shows, nothing cut off at the default GUI scale; the Grape Planting page is as tall as its longest page's text | `alcohol/vineryport #26`, [jei_world_tabs.md](../jei_world_tabs.md)
 - **SB-01** Scroll: sack with 3 kinds in the inventory. Scroll down over it: the Quark tooltip's first cell becomes the 2nd kind; scroll up returns it. No item moves to another inventory (Mouse Tweaks). | [storage_audit.md](../storage_audit.md)
 - **SB-03** Take stack: empty cursor, right-click the sack: the selected stack is on the cursor, the rest stay. Close and reopen the inventory: same contents (server agrees). | [storage_audit.md](../storage_audit.md)
 - **SB-04** Empty sack: right-click an empty sack: it is picked up. Empty one with SB-03 until empty: it has no contents tooltip and no tag (F3+H advanced tooltip shows no NBT line). | [storage_audit.md](../storage_audit.md)
@@ -782,6 +782,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 
 ## Effect Text (interface_and_jei)
 
+- **EF-46** JEI: open the JEED pages of Long Reach, Patrol Nullifier, Phantom Bane, Copper Poisoning, Collapsing, Dioxide, Anti-Fire and the four Xaero switches -> each shows its effects.md 2.1 text, no "TODO" and no "From ..." sentence; Copper Poisoning says Poison I for 4 seconds per level | `ui/effects #1`, [effects.md](../effects.md)
 - **CQ-JT-08** (also EF-21, EF-21) `/reload`, JEI Regeneration effect page: the three potion bundles show full and colored -> Existing test: EF-21 | `ui/effects #9`
 - **EF-01** Raw names (F1): `/effect give @s vinery:trippy` and `everythingcopper:copper_poisoning` -> the HUD shows the raw `effect.*` key. Search JEI for "Arrow of" -> the Intimidation arrows show a raw key. All three show a name once F1 is fixed. | [effects.md](../effects.md)
 - **EF-02** JEED placeholders (F2): JEI -> Long Reach -> the page reads "TODO: write a description for Long Reach." | [effects.md](../effects.md)
@@ -874,6 +875,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 
 ## JEI Ordering (interface_and_jei)
 
+- **JO-19** JEI: scroll the knives after misc modded -> overworld knives (flint, Abnormals Delight silver, the leftover Delightful knives), then nether (necromium, netherite opal), then end stone, purpur, dragon egg shell and dragon tooth knives last | `jei/jei-ordering #8`, [jei_ordering.md](../jei_ordering.md)
 - **CQ-JO-02** set `orderReport = true` under `[jei]`; restart the client; latest.log `[jeiOrder]` lines; JEI item list from the start; the order report's conflicts and unknown ids -> after the last material family: the vanilla, iron, gold, diamond and netherite fishing rods and the three rod upgrades, then Quark's and Sophisticated Backpacks' backpacks (basic to netherite), then misc; no rod or backpack inside a family; Wardrobe's three backpacks and the Simple Hats items after every category; no conflict or unknown id for `equipment/fishing_rods` or `equipment/backpacks`; no `[item_dict]` missing key for the `jeiI` entries | `jei/jei-ordering #7`
 - **CQ-OXD-04** JEI item list, no search; then search `fluid pipe` and `copper casing`; `[jei] orderReport = true` in the Creative Compat config and rejoin for kubejs/exported/jei_order.json -> latest.log `[creativeoxidation] JEI subtypes on 31 items` and `[jei order] definition: 4 types,...` with no `bad definition`; the plain Fluid Pipe and Copper Casing sit where they sat before (unplaced, Create's own order); at the end of the item list (after every unplaced item, `atEnd`) the Oxidized Copper family: per target item, in the plain items' order, Exposed, Weathered, Oxidized, Waxed, Waxed Exposed, Waxed Weathered, Waxed Oxidized, then the next item; the `fluid pipe` search shows 8 stacks (plain + 7); the Creative Oxidation creative tab lists the same 217 stacks; no copper coin stack variants | `jei-ordering #9`
 - **JO-01** With the ordering on, the first JEI page starts with Equipment > Tools in the defined tier order. | [jei_ordering.md](../jei_ordering.md)
@@ -1120,6 +1122,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 
 ## Misc Gameplay (mechanics)
 
+- **FX-53** (CQ-CFR-02) hover a Block of Coal, a Quark Block of Charcoal and an Architect's Palette Charcoal Block -> "A campfire on top stays lit in rain and sends signal smoke"; the Campfire and Soul Campfire elytra lines name hay bale or a coal or charcoal block | `gameplay/misc #2`, [fixes_compat.md](../fixes_compat.md)
 - **CQ-FBS-01** Launch; grep latest.log for `FallingBlockWaterSplash` and `Mixin` errors -> No mixin error; client reaches the title screen | [fixes_compat.md](../fixes_compat.md)
 - **CQ-PS15-04** Join the scratch server with a client; hover Ice, Packed Ice, Snow, Snow Block, Powder Snow Bucket, Immersive Weathering Cryosol, Blue Ice, IW Permafrost -> a gray "Saltable" line on Ice, Packed Ice, Snow, Snow Block and Cryosol; none on Blue Ice, Permafrost, the Powder Snow Bucket (not a block item) | `tooling/scratch-1115-follow-ups #20`
 - **CQ-PS15-05** Hover a Campfire and a Soul Campfire in the inventory (and a Tinted Campfire if present); then `[campfire] torchLights = false` on the client copy and hover again; then `unlitTooltip = false` -> Campfire: "Requires a spark or flame to light" and "A torch lights it"; Soul Campfire: "Requires a spark or soulflame to light" and "A soul torch lights it"; Tinted Campfires: no line; torch lighting off: only the first line; tooltip off: no lines | `tooling/scratch-1115-follow-ups #22`
@@ -1530,6 +1533,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 
 ## Metal and Materials (recipes_and_materials)
 
+- **MG-52** (CQ-MG-52) hover Farmer's Delight's rope, Supplementaries' rope and Beautify's rope -> names Rope, Rope Netting and Twine; each has its own line (tomato vines / nets and tightwires, needs support / acts like chain) | `merges/materials #2`, [item_merges.md](../item_merges.md)
 - **RM-02** Copper unified: JEI copper nugget -> one item (IE's); a Create recipe that used Create's copper sheet shows the IE copper plate. | [recipes_metal.md](../recipes_metal.md)
 - **RM-07** Plates (F1): JEI aluminium plate -> note which machines make it (expect IE press and hammer, no Create press). | [recipes_metal.md](../recipes_metal.md)
 - **RM-15** Plates everywhere: for aluminium, steel and cast iron: JEI plate -> Create press, IE press, hammer, all pack ids; put an aluminium ingot under a mechanical press -> IE aluminium plate (not a hidden VI sheet). Replaces RM-07. | [recipes_metal.md](../briefs/recipes_metal.md)
