@@ -57,13 +57,17 @@ do {"tooltip_text": "vintagedelight:tropical_pizza_slice", "expect": "Misnomer, 
 > forceload add 13992 13992 14008 14008
 > fill 13996 100 13996 14004 100 14004 minecraft:stone
 > fill 13996 101 13996 14004 105 14004 minecraft:air
-do {"look": {"from": "14000 102.6 14000", "yaw": 0, "pitch": 30}}
+# r1219 runner F BF-FIX cycle 1: a 14000-block teleport; at 10 ticks the client had not loaded the plot (dark shot, `use`
+# found no block), so the row waits 80 ticks after the first look
+# r1219 runner F BF-FIX cycle 2: the pizza look from eye 102.2 put the feet 0.42 into the y 100 floor (top 101); the pizza_placed
+# shot had it in the crosshair, but after `gamemode survival` the `use` found no block -> eye 102.62 (floor top + 1.62)
+do {"look": {"from": "14000 102.62 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
-do {"wait": 10}
+do {"wait": 80}
 > setblock 14000 101 14002 vintagedelight:tropical_pizza
 > cdevtest state 14000 101 14002
 expect verb=state pos=14000,101,14002 state="vintagedelight:tropical_pizza
-do {"look": {"from": "14000 102.2 14000", "at": "14000 101.2 14002"}}
+do {"look": {"from": "14000 102.62 14000", "at": "14000 101.2 14002"}}
 do {"wait": 10}
 shot pizza_placed
 > effect give @s minecraft:hunger 30 255
@@ -160,7 +164,8 @@ do {"macro": "clean_shot_end"}
 do {"macro": "clean_shot"}
 > gamerule sendCommandFeedback true
 do {"cmd": "recipe give @s solapplepie:food_book", "allow_fail": true}
-expect \[CHAT\].*Unknown recipe
+# r1219 runner F BF-FIX cycle 1: the refusal is in the driver's cmd result line, not a [CHAT] line
+expect cmd ok /recipe give @s solapplepie:food_book -> 0 Unknown recipe
 do {"tooltip_text": "solapplepie:food_book", "expect": " 0: .*Diet Log$", "reject": "Food Book"}
 do {"tooltip_text": "solcarrot:food_book", "expect": " 0: .*Food Dictionary$", "reject": "Food Book"}
 > clear @s
@@ -283,7 +288,8 @@ do {"macro": "clean_shot_end"}
 @fails CD salt member overlay (SaltMeltItem, recipe, lang)
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
-do {"tooltip_text": "salt:salt_melt", "expect": " 0: .*Salt Melt$"}
+# r1219 runner F BF-FIX cycle 1: the tooltip has an [ItemModelComponent] first; the name is line 1, padded (gotcha r1211w2b)
+do {"tooltip_text": "salt:salt_melt", "expect": "\\d: *Salt Melt *$"}
 do {"tooltip_text": "salt:salt_melt", "advanced": true, "expect": "Durability: 64( / 64)?$"}
 do {"jei_search": "Salt Melt", "expect": "n [1-9]"}
 do {"jei_search": ""}
@@ -666,15 +672,19 @@ do {"jei_search": ""}
 > forceload add 14088 13992 14104 14008
 > fill 14092 100 13996 14100 100 14004 minecraft:stone
 > fill 14092 101 13996 14100 105 14004 minecraft:air
-do {"look": {"from": "14096 102.6 14000", "yaw": 0, "pitch": 30}}
+# r1219 runner F BF-FIX cycle 1: a 14000-block teleport; at 10 ticks the client had not loaded the plot (dark shot, `use`
+# found no block), so the row waits 80 ticks after the first look
+# r1219 runner F BF-FIX cycle 2: eye 102.6 put the feet 0.02 into the y 100 floor (top 101); the survival `use` found no
+# block -> eye 102.62 (gotcha r1211w3a: floor top + 1.62)
+do {"look": {"from": "14096 102.62 14000", "yaw": 0, "pitch": 30}}
 do {"fly": false}
-do {"wait": 10}
+do {"wait": 80}
 > setblock 14096 101 14002 minecraft:crafting_table
 > clear @s
 > item replace entity @s hotbar.0 with minecraft:spruce_slab 7
 > gamemode survival
 do {"fly": false}
-do {"look": {"from": "14096 102.6 14000", "at": "14096 101 14002"}}
+do {"look": {"from": "14096 102.62 14000", "at": "14096 101 14002"}}
 do {"wait": 5}
 do {"use": "block"}
 do {"wait": "screen:CraftingScreen"}

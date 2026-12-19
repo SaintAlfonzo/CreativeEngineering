@@ -637,6 +637,121 @@ in [steps.csv](../../tools/scratch_query/batches/r1218/steps.csv); its batch fil
 - 2026-12-19 03:15 (runner E) r1219ql started (long_1: SQ-EFB-09).
 - 2026-12-19 03:38 (runner E) r1219ql done: SQ-EFB-09 OWNER (mechanical half passes; the C8 badlands reading is in 8.5.7).
   r1219 server drives finished; all runner E JVMs down; totals in 8.5.8.
+- 2026-12-19 03:49 runner F: client block claimed (RUNNER.md Runner, Run and Phase lines; claim kept for the
+  orchestrator at the end). Preflight: `game_jvms.sh` empty; 11 GB memory available, swap 20 %, load 0.4; 12.8 GB free.
+  `qclean.py --old` dry run: 0 paths (every r1219 run dir is kept as the live run RUNNER.md names; the r1218 dirs are
+  trimmed already), so no `--apply`; free space stays above the 10 GB threshold. `jarstamp.py pending`:
+  backportedPowerGrid, creativeAtmosphere, creativeCompat, creativeLoot built 22:45 (b88cb28f6), not installed; the
+  client gets those builds (copies in `perf/runs/r1219/client_jars/`, `--jar`) as the server drives had them;
+  creativeCommon and creativeBrewing are installed r1219 builds (22:56), so gotcha r1220dc does not apply. 428 jars in
+  `mods/`. Every line of `perf/runs/r1219/client_list.txt` lints 0 E except CQ-CC13-02 (dead `@@code` paths, plan
+  staleness only) and the RPS line (E pair). Launch-note read (gotcha r1218c): planning faults of the list, moved out of
+  the shared client: CQ-TSY-01 (pair batch), CQ-IP-64 (pair half of IP-64), CQ-RPS-02, -09, -14, -15 (isolated pair,
+  RPS.qb @@text), CQ-RPI-94 (own launch with `fleetFootedFov = 0.5`, RP.qb row header), CQ-CCB-03 (own bare launch on
+  Common + Compat without JEI, @modset cpp_chain compat). Main list `perf/runs/r1219/client/main_list.txt` (55 lines, 5
+  launches); runner script `tools/scratch_query/batches/r1219/client_runs.sh` (main, rpi94, ccb03, ff, pairs, ov03, rps,
+  rerun). No perf session, as runner D's client block.
+- 2026-12-19 03:57 runner F: main list started 03:49 (`client_runs.sh SCRATCH main`: `client_chunks.py
+  perf/runs/r1219/client/main_list.txt perf/runs/r1219/client/main --chunk 12 -- --xmx 6G --drop "DistantHorizons*"
+  --jar` x4); watch `client_watch.sh` (owner thresholds, 5-minute hang rule). 03:57 launch 1 (lines 1 to 12) done:
+  CQ-CFR-02, CQ-MG-52 (r1219 build rows), CQ-EF-06 PASS; CQ-AL-01 PASS from text (runner F); owner LOOK (text checks
+  pass, shots open): SQ-AC-04, CQ-JW-03, CQ-CPP-01, CQ-BM-15, CQ-CB-01, CQ-CM-42, CQ-CS-07, CQ-FCB-07. Two batch faults.
+- 2026-12-19 03:57 runner F: BF-FIX CQ-ATM-11 (cycle 1, proven from the log): `item replace ... cold_sweat:thermometer
+  4` was refused ("can only stack up to 1"), hand empty, and the first `use` after the 7886-block teleport found no
+  block at 10 ticks (the second, short look did hit the hut wall) -> count 1, wait 80 ticks and look again before the
+  first use (`r1218a/client.qb`); queued in `perf/runs/r1219/client/rerun_list.txt`. The `/elementstemp` reads ran:
+  outside World 2.7 freezing (-47.3) on the winter night, hut room 64.2 warm.
+- 2026-12-19 03:57 runner F: BF-FIX CQ-DCM-01 (cycle 1): `screen jei_recipes:create:potion` timed out after 601 ticks
+  (no recipe screen for the plain potion fluid); the row's pass names the JEI fluid list -> inventory screen and
+  `jei_search "@create potion"` expecting `create:potion` (`r1201d/rows/DCM.qb`); queued.
+- 2026-12-19 04:14 runner F: 04:03 launch 2 (lines 13 to 24) done: CQ-MB-12, CQ-PL-03, CQ-PT-01 PASS; owner LOOK (text
+  checks pass, shots open): CQ-IP-62, CQ-JC-06, CQ-KT-29, CQ-MJ-01, CQ-MXS-04, CQ-PO-01, CQ-PRI-02, CQ-RB-01, CQ-RDB-01.
+  04:14 launch 3 (lines 25 to 36) done: every row owner LOOK (text checks pass, shots open): CQ-RW-29, CQ-SB-09,
+  CQ-STL-01, CQ-TD-06, CQ-TTP-02, CQ-CC13-02, -05, CQ-CMP-30 to -33, CQ-BP-01, CQ-CN-01, CQ-DRK-01, -03, CQ-EF-01,
+  CQ-TI-01, CQ-ELB-01, -16, -07, -24. No crash, no resource or hang alert.
+- 2026-12-19 04:25 runner F: 04:23 launch 4 (lines 37 to 48) done: CQ-TT-05, -07 PASS; owner LOOK (text checks pass,
+  shots open): CQ-ELB-45, CQ-HH-204, -401, CQ-OAT-01, CQ-TSK-01, CQ-RPI-52, CQ-SPC-01, CQ-RW-23, CQ-TX-01, -03,
+  CQ-UI-02, -03, CQ-GF31-01, -05, -06, CQ-IDS-02, -03, -04, -06, CQ-DRK-02, CQ-FDB-01, CQ-MRD-01, CQ-ABD-01, CQ-LCA-02
+  to -05. CQ-TT-04 BATCH-FAULT, wrong launch (needs `paletteDemo = true`, its @commands; the shared client had false):
+  own launch `tt04` added. CQ-LCA-01 BATCH-FAULT, not simple, as r1210c: the log builds 71 compartment textures, the row
+  and creative_delight.md 40.1 say 68 (doc and code disagree; owner question). BF-FIX CQ-FO-61 (cycle 1): a chest left
+  by an earlier row of the FO line at 0 101 1 took the `target` -> the row clears the cells above its floor
+  (`r1201d/rows/FO.qb`); queued. 04:24 the wrapper shell of the main list was stopped (its script file had been edited
+  under it; client_chunks.py, pid 507088, runs on); the own launches are chained after it from a copy
+  (`perf/runs/r1219/client/client_runs.run.sh tt04 rpi94 ccb03 ff`).
+- 2026-12-19 04:43 runner F: 04:42 launch 5 (lines 49 to 55) done, main list finished: five launches, no client crash,
+  no OutOfMemoryError, no hang or resource alert. CQ-RPI-100, -105, -99, CQ-FDI-09, CQ-FF-09 PASS; CQ-IDS-06 PASS from
+  text (runner F); the rest owner LOOK (text checks pass; shots open, or hand looks: CQ-FTH-32 to -63 sound and feel
+  checks, CQ-GF31-01, -05, CQ-RW-23, CQ-SPC-01, CQ-UI-03). BF-FIX CM-10, CQ-FF-10 (cycle 1, from the dark pizza_placed
+  shot and `use` finding no block): the first look is a 14000-block teleport and the rows waited 10 ticks -> 80 ticks
+  (`r1208/client_tail.qb`). BF-FIX CQ-PS15-06 (cycle 1): the Salt Melt tooltip has an [ItemModelComponent] first, the
+  name is line 1, padded (gotcha r1211w2b) -> `\d: *Salt Melt *$`. BF-FIX CQ-RPS-16 (cycle 1): `Unknown recipe:
+  solapplepie:food_book` is in the driver's cmd result line, not a [CHAT] line -> expect on the cmd line. All four
+  queued. 04:42 own launches started (tt04, rpi94, ccb03, ff).
+- 2026-12-19 04:53 runner F: 04:45 tt04 own launch (`--config
+  config/creativecommon-common.toml:tooltips:paletteDemo=true`): CQ-TT-04 PASS (Legendary and Light Purple lines read).
+  04:48 rpi94 own launch (`--config config/solraspberrypie-client.toml:effects:fleetFootedFov=0.5`): CQ-RPI-94
+  BATCH-FAULT, not simple, doc and code disagree: the row, creative_compat.md (wave 2 carve, Carry-over) and
+  raspberry_pie.md 12.2 say Compat carries the value into creativecompat-common.toml; the code since the Atmosphere
+  split is Creative Atmosphere's `MovedKeys.carryFleetFooted` into creativeatmosphere-common.toml, which returns when
+  that file already has [fleet_footed] (the carried creativeelements-common.toml section gives it in this pack), and no
+  code removes the key from Raspberry Pie's file. Doc finding and owner question. 04:49 ccb03 own bare launch (Common,
+  Compat, Atmosphere, Serene Seasons, KubeJS, Rhino, Architectury, Devtools; 420 `--drop`s, `--bare`): the client boots
+  and serves; CQ-CCB-03 FAIL (product): `creativeatmosphere:kubejs/clothing_tooltips.js#49` and
+  `jei_hidden_technical.js#5` (jar `assets/creativeatmosphere/kubejs/`, the latter generated by
+  tools/item_physics_audit.py) throw `ReferenceError: "JEIEvents" is not defined` without JEI, which Atmosphere's
+  mods.toml marks optional; evidence `perf/runs/r1219/client/ccb03/evidence/jeievents_lines.txt`. The row's pattern also
+  matched the harmless `Loaded script ... jei_order.js` lines: narrowed to errors (`r1201d/rows/CCB.qb`), not rerun (the
+  JEIEvents lines still fail it).
+- 2026-12-19 04:54 runner F: 04:53 ff launch (r1219ff, section 9.1 step 2; `perf/runs/r1219ff/client/`, same serve args
+  as the main list): CQ-MG-20, CQ-CM-33, CQ-POT-02 owner LOOK (every text check passes; shots in
+  `test_captures/judgement/qrun_r1219ff_client_res/`). 04:53 rerun launch of the cycle-1 fixes, then the pair lines
+  (CQ-TSY-01, CQ-IP-64, r1219ff CQ-OV-03, the isolated Raspberry Pie pair) started (`client_runs.run2.sh rerun pairs
+  ov03 rps`); each pair waits for the previous JVMs to exit and for 8 GB available memory, client `CE_PAIR_XMX=5G`.
+- 2026-12-19 05:01 runner F: 04:59 rerun launch (cycle-1 fixes, `perf/runs/r1219/client/rerun/`): CQ-RPS-16 PASS;
+  CQ-FO-61, CQ-PS15-06 text checks pass now, owner LOOK on shots. Still failing: CQ-ATM-11, CM-10, CQ-FF-10, CQ-DCM-01.
+  BF-FIX CQ-ATM-11 (cycle 2, proven: the use hit the right stone face with result PASS): `{"slot": 1}` selects the empty
+  hotbar.1 (the step is 0-based, as `r1215/curios.qb`) -> slot 0 plus a `held` expect. BF-FIX CM-10, CQ-FF-10 (cycle 2;
+  the cycle-1 wait was not the cause: the rerun's pizza_placed shot has the pizza in the crosshair): the look eyes 102.6
+  and 102.2 put the feet into the y 100 floor (top 101), and after `gamemode survival` the `use` found no block -> eye
+  102.62 (gotcha r1211w3a). CQ-DCM-01 BATCH-FAULT, not simple (second fault after one fix): `jei_search "@create
+  potion"` read n 0; whether the search counts fluids is unproven; left for a rewrite. 05:00 pair runner script bug (the
+  pair result folder was not made before its prep log, and `qmodset.py build` got the spec as one word): fixed in
+  `client_runs.sh`, no JVM had started. Rerun 2 (ATM-11, CM-10, FF-10), then the pairs, started from
+  `client_runs.run3.sh`.
+- 2026-12-19 05:09 runner F: 05:05 rerun 2 (cycle-2 fixes): CQ-ATM-11, CM-10, CQ-FF-10 every text check passes now,
+  owner LOOK on shots (ATM-11 reads: outside Temp 2.7 on the winter night, hut 64.2, outside 33.2 after the campfire).
+  05:05 pair tsy (CQ-TSY-01, own group A server pid 585983, client pid 590500 at `CE_PAIR_XMX=5G`). Orchestrator memory
+  alert during it: available RAM fell to 623 MB (swap 4.2 of 16 GB); at 05:09 1.5 GB available, swap 5.4 GB. The running
+  pair finishes; a guard (`tools/scratch_query/batches/r1219/memguard.sh`, log `perf/runs/r1219/client/memguard_tsy.log`) stops only the pair's
+  client by pid if memory stays under 1 GB for 5 minutes with swap still climbing; `client_runs.sh` starts each later
+  pair only with the previous JVMs gone and at least 8 GB available (above the 1.5 GB hold).
+- 2026-12-19 05:19 runner F: 05:09 pair tsy done: CQ-TSY-01 owner LOOK (every text check passes, JER villager shot
+  open). 05:13 pair ip64: CQ-IP-64 BATCH-FAULT, stale row: it expected a non-operator in creative to see no
+  operator-only items; item_physics.md IP-64 and 8 History (2026-12-13, R51 Q6) say creative players see them anywhere,
+  also on a dedicated server, and the run shows exactly that (server: `The player is not an operator`, all four listed
+  in creative). BF-FIX cycle 1: the row follows the doc's order (non-operator survival hidden, creative shown, survival
+  hidden, op shown, deop hidden; `r1211/w2b_rows.qb`, @reviewed 2026-12-19). 05:18 pair ov03 (r1219ff): CQ-OV-03 BF-FIX
+  cycle 1: over the lit campfire the cookie bake ended before the client opened the menu (slot 0 empty, slot 6 baking
+  sheet, slot 9 `minecraft:cookie x12` read later; menu, slot sync and output on the client work) -> campfire placed
+  unlit, lit after the slot reads (`r1205/C2_oven_pair.qb`; OvenHeat counts a lit block only while lit). Both reruns
+  queued as their own pairs after the Raspberry Pie pair (`pair_rerun_list.txt`). Memory during the pairs: 794 to 949 MB
+  available for about a minute each, swap 3.8 to 4.2 GB and flat; the guard never fired.
+- 2026-12-19 05:39 runner F: 05:28 rps pair (`qmodset.py build ... rps only` + Common, Devtools, KubeJS, Rhino,
+  Architectury; the client drops every other jar, `extraWidth = "x"`): CQ-RPS-02 PASS from text (45 checks, 'Unknown
+  recipe: solapplepie:food_book'); CQ-RPS-09, -14, -15 owner LOOK on shots. 05:33 ip64r: CQ-IP-64 PASS from text (46
+  checks: survival non-operator none, creative all four, survival none, op all four, deop none). 05:38 ov03r (r1219ff):
+  CQ-OV-03 text checks pass (client slot 0 cookie dough, 6 baking sheet, 9 `minecraft:cookie x12` after the bake), owner
+  LOOK on the GUI and JEI Baking shots. 05:38 client block done, all runner F JVMs down; verdicts in 8.6; 74 UI looks
+  added to user_checks.md ("Client block r1219"); TODO log lines in `perf/runs/r1219/runner_f_log.csv` (the orchestrator
+  writes them); four gotchas (r1219c). Free disk 11 GB.
+- 2026-12-19 05:45 runner F: 05:44 CQ-CCB-03 rerun after the fix (orchestrator: Creative Atmosphere's
+  clothing_tooltips.js and the generated jei_hidden_technical.js wrap their JEIEvents calls in
+  `Platform.isLoaded('jei')`, generator tools/item_physics_audit.py too; jar 1.0.0+32407b7b6 installed 05:43): own bare
+  launch as before on the installed Atmosphere (md5 of the client copy matches `mods/`), Compat build by `--jar`, 420
+  drops; game_jvms.sh empty before, 9.4 GB available, 11 GB free. PASS: both scripts load, the shell grep for JEIEvents,
+  jei_order errors and NoClassDefFound is empty; the only ERROR line is "Failed to get filter section from pack kubejs"
+  (the emptied bare kubejs pack). Client log `perf/runs/r1219/client/ccb03r/client_latest.log`. JVM down.
 
 ## 8. Final verdicts
 
@@ -1250,6 +1365,249 @@ Rehearsal 20 rows, server_1 rest 60 and server_2 rest 14 (the 3 rehearsal fixes 
 (100 ids): PASS 89, FAIL 4 (product: SQ-SPFX-06, SQ-DA-01, SQ-BRA-03, CSW-93), BATCH-FAULT left 2 (not simple: SQ-MS-01,
 CSW-231), OWNER 4 (LOOT-15, CSW-229, FBB-39, SQ-EFB-09), LOOK 1 (SQ-MDP-05).
 
+### 8.6 r1219 client block (runner F)
+
+Capture client (flat void world, Distant Horizons dropped, 6 GB; the four r1219 builds the server drives swapped in,
+backportedPowerGrid, creativeAtmosphere, creativeCompat, creativeLoot b88cb28f6, passed with `--jar` from
+`perf/runs/r1219/client_jars/`; Common and Brewing are the installed r1219 builds). `perf/runs/r1219/client_list.txt`
+(140 ids, 58 lines): 132 ids in `perf/runs/r1219/client/main_list.txt` (55 lines, five launches of 12, 12, 12, 12, 7),
+the rest moved out as planning faults of the list (section 7): own launches tt04 (`paletteDemo = true`), rpi94
+(`fleetFootedFov = 0.5`), ccb03 (bare, Common + Compat + Atmosphere without JEI), pairs tsy, ip64, rps (isolated Raspberry
+Pie pair, `rps only` + 5 jars). r1219ff (section 9.1): its client list in one launch, CQ-OV-03 as a pair. Runner script
+`tools/scratch_query/batches/r1219/client_runs.sh`; results `perf/runs/r1219/client/` and `perf/runs/r1219ff/client/`,
+`perf/runs/r1219ff/pair/`; shots `test_captures/judgement/qrun_*` (one folder per batch stem; `qrun_tsy`, `qrun_ip64`,
+`qrun_ip64r`, `qrun_rps`, `qrun_ov03`, `qrun_ov03r` for the pairs). Judged by runner F from the row logs: text-only
+looks to PASS where the log proves them; shot looks stay LOOK for the owner; hand looks with no shot are OWNER. No client
+crash, no OutOfMemoryError, no hang. Each pair dipped available memory to 0.8 to 1.0 GB for about a minute (swap flat at
+3.8 to 4.2 GB); the guard never fired. UI looks without a user_checks.md line got one (section "Client block r1219").
+
+#### 8.6.1 Main list (2026-12-19 03:49 to 04:42, five launches)
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-AC-04 | LOOK | open look 1: the HUD armor bar shows 40 (one extra row past 20; Detail Armor Bar style) |
+| CQ-CC13-02 | LOOK | open look 1: ice_tooltip: the gray "Saltable" line under the name; salt_tooltip and salt_melt_tooltip: a gray "Usable on ice and snow" line under the name, no removed-item line on the salt dust |
+| CQ-CC13-05 | LOOK | open look 1: potion_name: "Potion of Health Boost" as the item name, not a raw key |
+| CQ-CMP-30 | LOOK | open look 1: salt_uses_off: no Seasoning page (salt's seasoning crafts on the Crafting / Mixing pages); tipped_arrow_off: no Tipped Arrows page (Crafting / Spout); canning and potion_buckets open; with the empty list the Seasoning and Tipped Arrows pages open too (a jei_category step that fails = page missing) |
+| CQ-CMP-31 | LOOK | open look 1: the WTHIT run speed line on the powdered sugar block shows the 0.43x stuck multiplier (owner, 2026-11-25) (look_at_block; inside_block if WTHIT shows it from inside) |
+| CQ-CMP-32 | LOOK | open look 1: the parts (Jump Boost and the mid-air jump line) listed under "When Applied:" as before |
+| CQ-CMP-33 | LOOK | open look 1: names "Ancient Corpse" / "Ancient Remains" (shots and the entities line); both cookies in one jar (be line); sample_syringe_tab: the world tab shows the syringe as its icon and catalyst, no barrier icon |
+| CQ-CM-42 | LOOK | open look 1: shots: 12 distinct woods next to vanilla's, fill at level 4 and the ready texture at level 8 in each; the WTHIT shot shows the level line |
+| CQ-CPP-01 | LOOK | open look 1: jei_apple_cider: owner hovers or reads the cider fluid's tooltip (effect lines under the fluid name; not automated); descriptions (shell): Common and Engineering texts as in their gradle.properties; tips line counts 3 files; tea_pipe_hud: the Haste icon on the HUD while the open pipe spills tea (tank amount falling in `data get`) |
+| CQ-CS-07 | LOOK | open look 1: WTHIT on the A1 wheat (30 -60 30): the crop's seasons and whether it is fertile or offseason here. hand: hover the three seeds (fertile / offseason seasons; grapes by biome; "Season: Nether") |
+| CQ-DCM-01 | FAIL | screen: timeout after 601 ticks (fluid create:potion); open look 1: pack tooltip lines on the wool (the tooltip_text READ lines), asphalt flavour text stripped; create:potion shows in the JEI fluid list; JEI order unchanged against the last capture |
+| CQ-DRK-01 | LOOK | open look 1: the inventory shot: 14 sprites (mug teas, bottle juices), none purple-black; tooltip READ lines give the names (Turnip Juice is the renamed `turnip_tea`; Sea Pickle Tea, Chorus Fruit Bubble Tea, Ice Berry Matcha and Chorus Tea are other mods' drinks renamed: hover them in JEI if wanted); the drinking shot shows the drink animation and `held` reads the emptied container afterwards |
+| CQ-DRK-03 | LOOK | open look 1: shots: three tinted lemon juice glasses beside the lemon juice; the mixer and Kettle runs stay hand checks (the runner notes each output) |
+| CQ-ABD-01 | LOOK | open look 1: furnace XP 0.35 on the perch and pike slices; Adzuki Curry grid recipe; milk: bucket + 4 bottles -> 4 Milk Bottles and back; driftwood door salvage and the pickerelweed pot recipes by JEI U by hand |
+| CQ-DRK-02 | LOOK | open look 1: JEI shows the Bayberry Juice fluid by that name; fill the jar with a juice bottle by hand if the empty jar shot is all there is (pouring is a use with the bottle: CQ judge) |
+| CQ-FDB-01 | LOOK | open look 1: the ten 1.3.4 icons, no purple squares; a Display Delight plate of Vegetable Soup and a can that borrows one of these icons show the new art (place one by hand if the shots do not include it) |
+| CQ-FO-61 | FAIL | target: target: no line matches /block creativedelight:powdered_sugar/; open look 1: WTHIT reads "Powdered Sugar" with mod Creative Delight (not "Snow Block" / Minecraft); powder snow unchanged |
+| CQ-MRD-01 | LOOK | open look 1: the held line after 30 ticks of use shows one toast gone (fast food: about 16 ticks); Cheese Toast shapeless Toast + Flaxen Cheese Wedge with its own sprite; the other toasts and the knives (2 / 4 mining speed) by hand |
+| CQ-FTH-32 | LOOK | open look 1: JEI and names as in Pass; subtitles on (Options, Music and Sounds, Show Subtitles): flesh mob sounds read "Herpad growls" style |
+| CQ-FTH-35 | LOOK | open look 1: shake, cloud, chunks, sound and model as in Pass |
+| CQ-FTH-46 | LOOK | open look 1: pulse, drips, chunk drips, rings only on mains, emergence as in Pass |
+| CQ-FTH-50 | LOOK | open look 1: feel, sound, drip, map color, Smite text and the Heap veins and globs as in Pass |
+| CQ-FTH-54 | LOOK | open look 1: RECORD: whether the BOP creative tab is listed and its icon without Creative Flesh |
+| CQ-FTH-55 | LOOK | open look 1: main menu reached and a world loaded; Living Flesh shows the owner's art in JEI (only a look: the recolors are D3) |
+| CQ-FTH-56 | LOOK | open look 1: JEI, tabs and textures as in Pass; Cradle tribute message |
+| CQ-FTH-63 | LOOK | open look 1: names, tooltip, /enchant results, JEED text, table and anvil behavior as in Pass |
+| CQ-GF31-01 | LOOK | open look 1: hand: JEI uses of oak slab / stairs / door in the IE Sawmill: 2 / 3 / 4 sticks plus sawdust |
+| CQ-GF31-05 | LOOK | open look 1: hand: hover it: "Points to any structure!" and "Not craftable" |
+| CQ-GF31-06 | LOOK | open look 1: bark sides textured (no purple-black checker) on the log and the filled log (myrtrees has no rubberwood wood block) |
+| CQ-HH-204 | LOOK | open look 1: mismatch shot: action bar "Fluid does not match!" in red; full shot: "Jug is full!" in red; the filled tooltip names the fluid |
+| CQ-HH-401 | LOOK | open look 1: info page "Keeps animals near..." on the four unwaxed stages; scarecrow (hay bale + hat + sticks) and crow nest (straw + sticks) recipes and info pages, lang names (J59, HNH-55, S6) |
+| CQ-IDS-02 | LOOK | open look 1: the 19 World tabs right after Tipped Arrows, the four Delight tabs where they were, Baking unchanged, pages filled (compare with the 2026-11-06 client captures) |
+| CQ-IDS-03 | LOOK | open look 1: the title plaque stretches to fit the name (shot); the overflow file was written now and holds the chest entry |
+| CQ-IDS-04 | LOOK | open look 1: the overflow tint draws over the armor bar (more than 20 points with Detail Armor Bar) |
+| CQ-IDS-06 | PASS | runner F, 2026-12-19, text: the /cdevdumpicons chat line came (waitlog), the shell lists kubejs/exported/wthit_icons.json written within 3 minutes, the -Dcecapture.plan grep printed nothing; the driver loaded the world itself |
+| CQ-KT-29 | LOOK | open look 1: 270/271 and 273/274 joined (no gap, handles in the middle, hinges outside), 276/277 apart; no checker texture |
+| CQ-LCA-01 | BATCH-FAULT | reclassified from FAIL: runner F, 2026-12-19, not simple: the client log reads '[compartment art] 71 textures built from installed mods' (CompartmentArt), row and creative_delight.md 40.1 say 68 (19 x 3 + 11); doc and code disagree, owner question open since r1210c; boot log: no line matches /\[compartment art\] 68 textures built from installed mods/ |
+| CQ-LCA-02 | LOOK | open look 1: textured like the art in textureswapper/rack/ (one row per kind, 10 woods), no purple-black; tool rack hooks grey |
+| CQ-LCA-03 | LOOK | open look 1: nests and crates (top and side) as nests.md 4; eggs in nests: place them by hand once (the egg item per nest), no missing texture |
+| CQ-LCA-04 | LOOK | open look 1: the built textures still drawn after the reload (the two shots match); the kubejs emu_eggs.png override (NE-10) needs a test copy of the owner's art in kubejs/assets: owner step |
+| CQ-LCA-05 | LOOK | open look 1: both icons are the vanilla Resistance icon |
+| CQ-MXS-04 | LOOK | open look 1: icon and name in the JEI shot; the info page is listed |
+| CQ-PL-03 | PASS | 9 checks passed |
+| CQ-PRI-02 | LOOK | open look 1: new texture, no magenta checker, edges tile seamlessly (an "Unknown block" = id differs: hand JEI search) |
+| CQ-FCB-07 | LOOK | open look 1: shots: polished stone on every face of the three, no dark edge line or stretched strip; the carrot sits on the andesite board |
+| CQ-PT-01 | PASS | 15 checks passed |
+| CQ-RDB-01 | LOOK | open look 1: textures and names as before, the six pancake recolours, coaster pancakes (place each flavoured pancake on the coaster by hand) render without a magenta cube; the grep count 0 |
+| CQ-RPI-52 | LOOK | open look 1: gate_overview: one line "5 more unique foods to activate diet" inside the page; ladder_0 / 10 / 50 / 100: five evenly spaced milestones with "..." or "<", a tick at each, icons below the "Highest" line; ladder_50 and ladder_50b: reached permanent buffs show the same icon; milestones: values and texts in one column each, reached unlocks struck through |
+| CQ-RW-23 | LOOK | open look 1: hand: recipes_wood.md RW-23 to RW-26: smoker and a Create fan with a Smoking Sail on oak, spruce, azalea, crimson; spout and IE Bottling Machine creosote fills; JEI shows smoked planks only in the 100 mB recipes; 100 mB with plain oak planks does not work |
+| CQ-SPC-01 | LOOK | open look 1: hand: drop each stack onto the pouch in the inventory: all three accepted (seed ids from the SQ-SPC-01 tag dump if one is unknown) |
+| CQ-TD-06 | LOOK | open look 1: SeasonHUD "Autumn, Day 13/24 7:30 pm", Xaero time line "Day 253, 19:30", the world re-tints once. hand: calendar item tooltip Year 3 |
+| CQ-OAT-01 | LOOK | open look 1: bushy at every stage; ripe two tall (VTD-78); an "Unknown block" or bad property = id or age range differs (record) |
+| CQ-TSK-01 | LOOK | open look 1: textures present (treated_sticks.md TSK-01 to TSK-05) |
+| CQ-TTP-02 | LOOK | open look 1: the Slot line is gold, under the name (stepstool shot); Simple Hats mask, Falconry Glove and Lightman's wallet: hover by hand once (ids not in this row) |
+| CQ-TT-04 | BATCH-FAULT | reclassified from FAIL: runner F, 2026-12-19, wrong launch: the row needs a client with paletteDemo = true (its @commands); the shared client had false (config/creativecommon-common.toml), so only the Cold Sweat wool line showed; rerun on its own launch; no line matches /READ tooltip_text minecraft:white_wool \d+: .*Legendary/; no line matches /READ tooltip_text minecraft:white_concrete \d+: .*Light Purple/ |
+| CQ-TT-05 | PASS | 3 checks passed |
+| CQ-TT-07 | PASS | 8 checks passed |
+| CQ-TX-01 | LOOK | open look 1: the four shots walk the four crops (coffee, bell, pale and dark pepper, two of each) through their stages under a high randomTickSpeed: no purple-black stage, none missing a texture |
+| CQ-TX-03 | LOOK | open look 1: the white box on top has a texture and fills the block (CfB's own fridge_top, fridge_side, fridge_back) |
+| CQ-UI-02 | LOOK | open look 1: WTHIT names, not translation keys, in each shot (an "Unknown block" chat error = crop id differs: read the id from the item_dict). hand: Amberveils, Ethereal Saffron, Chorusflame, Void Pepper Sprout the same way on end stone; hover the Ender's Delight dishes |
+| CQ-UI-03 | LOOK | open look 1: hand: open the inventory, hover slot 1: "Requires a soul soil and the heat of the nether to grow" |
+| CQ-RB-01 | LOOK | open look 1: two slot frames right of the output in both shots, the recipe book button present (open it by hand: GUI shifts); the oven, muffin bake (RB-12), plating flash (RB-14), pickling jar recycle (RB-16) and the dedicated-server half (RB-11, `qrun.py pair`) by hand |
+| CQ-BP-01 | LOOK | open look 1: the basket in the held, dropped, framed and placed shots (no backpack model, no upgrade or tank drawing); the be line keeps CESkin; with allowEquip false (default) the shift-click leaves the chest slot (slot_item 6) empty. Hand half: pick the placed one up (skin kept), the Curios back slot, and allowEquip = true (Equipment toml) then worn in third person |
+| CQ-CN-01 | LOOK | open look 1: the shell count is 0; the creativedelight canned_ reg n is near 202; after one serving the held can's Servings line is one lower than the given can's (READ lines). Golem colors, relog and upstream behavior (CN-04, CN-09) by hand: they need a live golem, dyes and a relog |
+| CQ-EF-01 | LOOK | open look 1: effect_names_inventory shows both effect names (no `effect.` key); the searches for removed effects list nothing; the jeiRemove count is 0; JEED pages (R on each search hit's effect) read as the pass text: Long Reach, Comfort, Absorption, Teleport, Travel Fatigue, Caffeinated, Dolphin's Grace, Shocked, Horse Boost by hand with one shot each |
+| CQ-TI-01 | LOOK | open look 1: the calendar tooltip READ against the first `/ccaltime` reply; the wine tooltip age after +8 days one month more, after +24 days level 1 (READ lines); `next day` moves the date by one day (SeasonHUD in the shot reads day 2); the cellar x2.0 (TI-12, TI-20) needs a dark rack: by hand or a follow-up row with racks under stone |
+| CQ-AL-01 | PASS | runner F, 2026-12-19, text: Heating Cask has the keg heat source, stove and steam lines; Ice Crate the keg cold source line; keg with beer Tipsy (2:00), Intoxication (1:30) = beer tankard's; Aegis Wine Armor (1:30), Intoxication (1:30), Nausea (0:05) in that order |
+| CQ-BM-15 | LOOK | open look 1: BM-16: MCA babies in MCA skins; BM-15: adults as vanilla, spawn egg icons fine |
+| CQ-JC-06 | LOOK | open look 1: each shot as the pass text says; jc22: hover over the fluid is not shot (owner hand check if needed) |
+| CQ-MJ-01 | LOOK | open look 1: MJ-01: three layers bottom to top cookie, lemon cookie, honey cookie; MJ-02: no apple; MJ-07: the same layers in hand, in the inventory and on the replaced jar; MJ-08: WTHIT "Contents: 1 Cookie, 1 Lemon Cookie, 1 Honey Cookie (3 / 12)"; MJ-10: old jar drawn with 5 cookies, WTHIT "Contents: Cookie (5 / 12)" |
+| CQ-MB-12 | PASS | 6 checks passed |
+| CQ-PO-01 | LOOK | open look 1: PO-08, PO-09, PO-11, PO-19, PO-23 as in the pass (PO-20 fluid tooltips are the hand check); PO-27: the Burrowing and Weak Stomach effect icons in the JEI list, a JEED Effect Info tab with the Burrowing description on the potion uses page; a category uid that JEI rejects (step fail) is a batch fault: read the uid from the JEI page title and fix the row |
+| CQ-RW-29 | LOOK | open look 1: RW-19: every WTHIT name and the JEI list read Mulberry, no River |
+| CQ-SB-09 | LOOK | open look 1: judge the shots |
+| CQ-STL-01 | LOOK | open look 1: jei_stepstools: 16 stools in 16 colors; red_stepstool: the red tall stool model; curios_screen: a Feet slot with the boots icon |
+| CQ-EF-06 | PASS | 14 checks passed |
+| CQ-CB-01 | LOOK | open look 1: judge the shots |
+| CQ-ELB-01 | LOOK | open look 1: ELB-01 owner: the zoom grows from I (shocked_one) to III (shocked_three); II also locks looking and the hotbar, III item use (by hand) |
+| CQ-ELB-16 | LOOK | open look 1: ELB-16 owner: gloves on the arm in first person (glove_first_person, chestplate_first_person); the inventory doll shows them in third person (chestplate_inventory) |
+| CM-10 | FAIL | use: use: no block targeted; wait: timeout after 601 ticks; click_slot: click_slot: no screen open; click_slot: click_slot: no screen open; click_slot: click_slot: no screen open; click_slot: click_slot: no screen open; click_slot: click_slot: no screen open; click_slot: click_slot: no screen open; click_slot: click_slot: no screen open; click_slot: click_slot: no screen open; slot_item: slot_item: no line matches /creativedelight:spruce_composter/; open look 1: CM-10: composter_polymorph shows the Polymorph button with Spruce Composter first, then Composter (open its list by hand if collapsed) |
+| CQ-CDFL-03 | LOOK | open look 1: CQ-CDFL-02: jei_bone_broth shows the Bone Broth fluid as a tan soup, not purple-black or missing texture; the basin, the spout filling a bowl and the 250 mB spout and drain pages by hand |
+| CQ-FDI-09 | PASS | 15 checks passed |
+| CQ-FDI-10 | LOOK | open look 1: CQ-FDI-04: dict_page3 is two pages on from dict_page1; dict_back equals dict_page1 (stops at the first page); dietlog_page2 is the Diet Ladder page; page turn sound by hand |
+| CQ-FDI-11 | LOOK | open look 1: CQ-FDI-01: uneaten_mod_name, _name, _easiest, _hardest in that order as @pass |
+| CQ-FDI-12 | LOOK | open look 1: food-tuning #27 (raspberry_pie.md 12.7): eaten_highest_food lists the 5 eaten foods by hunger (bread first), eaten_highest_saturation by saturation points, eaten_highest_diversity by base diversity; the sort button icon differs per shot |
+| CQ-FF-09 | PASS | 10 checks passed |
+| CQ-FF-10 | FAIL | use: use: no block targeted; use: use: no block targeted; open look 1: CQ-FF-03: pizza_placed and pizza_bitten show the cheese pizza art (no missing texture), the bitten state with slices gone |
+| CQ-FF-11 | LOOK | open look 1: baking/baked-goods #18 log: brownie_recipes shows the oven page with 2 beetroot + sugar + egg + dough + cocoa beans in the cake pan, and no crafting page |
+| CQ-FF-13 | LOOK | open look 1: baking/baked-goods #19: quiche shows Brewin' quiche oven recipes, each with 2 filling items |
+| CQ-FF-14 | LOOK | open look 1: dishes/ingredients #18: banana_bunch shows the cutting board page with 6 bananas out |
+| CQ-FF-15 | LOOK | open look 1: CQ-FF-04: no barrier icon on either uses page; note the id of any recipe that still shows one (page through by hand when there is more than one page) |
+| CQ-FF-16 | LOOK | open look 1: dishes/meals #23: fried_egg has the pot batch (oil + 3 eggs -> 3) and smoker / campfire pages, no furnace page; omelette the pot batch (4 fried eggs -> 4) |
+| CQ-FF-17 | LOOK | open look 1: dishes/meals #44: stuffed_pumpkin shows one pot recipe (hover the recipe id by hand if two look alike) |
+| CQ-FF-18 | LOOK | open look 1: dishes/meals #45: broccoli_soup's pot recipe shows cheese, no milk bottle or bucket |
+| CQ-FF-19 | LOOK | open look 1: fruit #3: melon_uses a cutting page with 8 slices; melon_recipes a shapeless 9 slices; pineapple_uses one cutting page with 6 slices + 2 saplings |
+| CQ-FO-72 | LOOK | open look 1: seasoning #28: each page shows a milling recipe giving 2 powder from 1 crop (onion, garlic, ghost pepper); the three sprites differ in color |
+| CQ-FO-73 | LOOK | open look 1: dishes/ingredients #10 log: cooking_oil lists animal fat -> cooking oil and seed -> cooking oil; blubber_uses shows a knife cut to 2 animal fat and soap |
+| CQ-FO-74 | LOOK | open look 1: CQ-FO-62: garlic_uses shows a page titled Flavor; nowhere "Seasoning"; the tooltip lines of a flavored popcorn ("Garlic: +2 saturation, Speed (0:10)") by hand |
+| CQ-FO-75 | LOOK | open look 1: seasoning #27: each shot has a Flavor page with the sauce and a grilled skewer (flip to that tab by hand if another tab opens first) |
+| CQ-GLD2-05 | LOOK | open look 1: CQ-GLD2-04: gilded_apple names the incomplete item "Incomplete Gilded Apple" (hover it by hand if the shot does not show the name) |
+| CQ-GLD2-06 | LOOK | open look 1: food/types-and-tuning #22: golden_carrot shaped carrot + 8 nuggets; gilded_carrot a sequenced assembly with 8 loops, gold ingot and 125 mB |
+| CQ-OB-05 | LOOK | open look 1: dishes/ingredients #43: cave_carrot_uses has a cutting board page with 2 veggie patties as output |
+| CQ-PS15-06 | FAIL | tooltip_text: tooltip_text: no line matches / 0: .*Salt Melt$/; open look 1: salt_melt_recipe: a crafting recipe from 2 salt dust and 2 rock salt (plan_post_scratch_1115.md B6) |
+| CQ-ROLL-14 | LOOK | open look 1: tooltips #20: chopstick_tooltip shows the mod name label once (at the bottom) and the chopsticks line once |
+| CQ-RPI-100 | PASS | 11 checks passed |
+| CQ-RPI-101 | LOOK | open look 1: CQ-RPI-64: dictionary_highest_diversity (first uneaten page) starts with dragon dishes at 9.38; if the shot is still the eaten page, flip by hand. The chocolate coin (no diversity line) and the candy are by hand (ids not in the dumps) |
+| CQ-RPI-102 | LOOK | open look 1: tooltips #19 (plan_diet_books_r2.md ruling 20, 21): beef_tooltip reads name, the AppleSkin row (shanks then saturation icons), "Diversity: X", the Quark saturation word, then the rest; one shank row only |
+| CQ-RPI-103 | LOOK | open look 1: food-tuning #61: bread_stage and bread_inventory are full tooltips (name, separator, shanks, Diversity line); the bug was launch dependent, so one clean launch is weak evidence (CQ-RPI-73 asks for three) |
+| CQ-RPI-105 | PASS | 13 checks passed |
+| CQ-RPI-106 | LOOK | open look 1: food-tuning #4: overview, ladder and effect_screen print 4.99 (never 5 or 5.00); the milestone at 5 is grayed on the ladder |
+| CQ-RPI-107 | LOOK | open look 1: CQ-RPI-49: *_default vs *_edited: the diversity page smaller and further right, the ladder page larger and lower; bar and key hovers by hand |
+| CQ-RPI-109 | LOOK | open look 1: CQ-RPI-53: as @pass; in ladder_low the unlocks reached at 30 keep the purple frame |
+| CQ-RPI-110 | LOOK | open look 1: CQ-RPI-54 / CQ-RPI-31 with the pack gate of 5 (defaultconfigs minFoodsToActivate 5, GATE-1): the counts as @pass |
+| CQ-RPI-111 | LOOK | open look 1: CQ-RPI-55: as @pass; the Change hover "5 foods age out" and the Drop hover matching the panel count by hand (hover targets need widget positions) |
+| CQ-RPI-112 | LOOK | open look 1: food-tuning #20 / #21: as @pass |
+| CQ-RPI-113 | LOOK | open look 1: CQ-RPI-59: grid_after has 5 fewer meals than grid_before, packed from the top left; if change_panel shows no confirm panel, the Change step missed: do it by hand |
+| CQ-RPI-114 | LOOK | open look 1: food-tuning #18 / #47 / #48 / #60: as @pass (pages past the last Milestones page show the food history; ignore them) |
+| CQ-RPI-115 | LOOK | open look 1: food-tuning #19 / #26: icon_fresh shows a fallback item, icon_eaten one of apple, bread, carrot, cookie, melon slice, cooked beef |
+| CQ-RPI-117 | LOOK | open look 1: CQ-RPI-66: bonuses_40 shows the permanent Night Vision icon with a green bar (on); click it twice by hand for off / on |
+| CQ-RPI-118 | LOOK | open look 1: CQ-RPI-44 / CQ-RPI-33: as @pass |
+| CQ-RPI-119 | LOOK | open look 1: CQ-RPI-32: neither shot shows an Apple Pie benefits page |
+| CQ-RPI-120 | LOOK | open look 1: CQ-RPI-65: pepper_meals shows three red slices; hover diversity (the family value) by hand |
+| CQ-RPI-99 | PASS | 4 checks passed |
+| CQ-RPS-16 | FAIL | no line matches /\[CHAT\].*Unknown recipe/ |
+| CQ-ELB-07 | LOOK | open look 1: ELB-07 / ELB-29 owner: wthit_copper shows LV, live, conductivity 1.0 and 32 blocks; wthit_zinc and wthit_brass 1.0 and 32 (not live, no power); wthit_iron and wthit_steel 0.5 and 16 |
+| CQ-ELB-24 | LOOK | open look 1: ELB-12 / ELB-24 owner: a gap under the ninth vertical pylon (pylon_vertical_gap) and before the ninth sideways one (pylon_sideways_gap); the sideways pylon's north and top faces show rubber at the fifth block, the tap connector sits on the seventh (pylon_sideways_rubber) |
+| CQ-IP-62 | LOOK | open look 1: IP-62 owner: jei_yuushya shows Yuushya tools (color picker, history, position and rotation tools, sparking flame), no shape templates; jei_placeholder lists Botania's placeholder (READ jei_search "placeholder" first ids) |
+| CQ-ELB-45 | LOOK | open look 1: CQ-ELB-45: tooltip_hv shows the line in gray; jei_info_hv is the pylons' information page with the HV sentence (owner) |
+| CQ-ATM-11 | FAIL | use: use: no block targeted; target: target: no line matches /creativeatmosphere:thermometer/; target: target: no line matches /creativeatmosphere:thermometer/; no line matches /7886, 121, 5 has the following block data: (1?\d/2[0-5])(\.\d+)?f/; no line matches /7884, 122, 15 has the following block data: \d+(\.\d+)?f/; open look 1: CQ-ATM-11: housing, half dial and needle on every gauge shot; outside needle down, hut needle near horizontal or up, outside needle up after the campfire (third Temp read above the first); the *_look shots: WTHIT "Temperature: level (number)" and Create's hover box "Thermometer", "Temperature: number", "Comfort: level", numbers as the Temp reads |
+| CQ-CFR-02 | PASS | 6 checks passed |
+| CQ-JW-03 | LOOK | open look 1: each Grape Planting page: all lines inside the page box, none cut off, no overlap with the slots |
+| CQ-MG-52 | PASS | 6 checks passed |
+
+#### 8.6.2 Own launches (04:42 to 04:49)
+
+| ID | Result | Evidence |
+|---|---|---|
+| CQ-TT-04 | PASS | 4 checks passed |
+| CQ-RPI-94 | BATCH-FAULT | reclassified from FAIL: runner F, 2026-12-19, not simple (doc and code disagree): the row and creative_compat.md 6 (Carry-over) / raspberry_pie.md say Compat carries fleetFootedFov into creativecompat-common.toml; since the Atmosphere split the carry is Creative Atmosphere's MovedKeys.carryFleetFooted into creativeatmosphere-common.toml, and it skips when that file already has [fleet_footed], which the carried creativeelements-common.toml section always gives in this pack; no code removes the key from Raspberry Pie's file; shell exit 1: ; boot log: no line matches /\[swaps\] config \[effects\] fleetFootedFov = 0\.5 carried over from solraspberrypie-client\.toml to creativecompat-common\.toml \[fleet_footed\] fov/; open look 1: shots: the sprint_jump view is only slightly wider than sprint_ground (fov 0.5 = half the Fleet-Footed shift); the feel is the owner's live check (CQ-RPI-76) |
+| CQ-CCB-03 | FAIL | product: without JEI, creativeatmosphere:kubejs/clothing_tooltips.js#49 and jei_hidden_technical.js#5 throw ReferenceError "JEIEvents" is not defined (Atmosphere marks JEI optional); perf/runs/r1219/client/ccb03/evidence/jeievents_lines.txt |
+
+#### 8.6.3 Pairs (05:05 to 05:28; CQ-OV-03 is r1219ff)
+
+| ID | Result | Evidence |
+|---|---|---|
+| CQ-TSY-01 | LOOK | open look 1: page through the JER villager category (widget from the `widgets` read, or by hand from the shots): Butcher with the six Barbeque's Delight seasonings and 64 salt at level 1; Mechanical Engineer, Hydraulic Engineer, Chef, Cleric as in economy/trades.js; Wandering Trader the pack list |
+| CQ-IP-64 | BATCH-FAULT | reclassified from FAIL: runner F, 2026-12-19, stale row: it expected a non-operator in creative to see no operator items; item_physics.md IP-64 and 8 History (2026-12-13, R51 Q6): creative players see them anywhere, also on a dedicated server; the server deop said 'not an operator' and all four items listed in creative, as documented; rewritten to the doc's order (cycle 1), rerun; jei_search: jei_search: /minecraft:command_block\b/ matched: "command block" n 4 first minecraft:chain_command_block,minecraft:command_block,minecraft:command_block_minecart,minecraft:repeating_command_block; jei_search: jei_search: /minecraft:barrier\b/ matched: "barrier" n 6 first davebuildingmod:stripedblock,davebuildingmod:strippedblock_horizontal,davebuildingmod:stripedblock_middle,ftbquests:barrier,ftbquests:stage_barrier,minecraft:barrier; jei_search: jei_search: /create:creative_motor\b/ matched: "creative motor" n 1 first create:creative_motor; jei_search: jei_search: /minecraft:debug_stick\b/ matched: "debug" n 6 first ae2:debug_card,yuushya:debug_stick_item,powergrid:debug,citadel:debug,immersivepetroleum:debug,minecraft:debug_stick; jei_search: jei_search: /minecraft:command_block\b/ matched: "command block" n 4 first minecraft:chain_command_block,minecraft:command_block,minecraft:command_block_minecart,minecraft:repeating_command_block; jei_search: jei_search: /minecraft:debug_stick\b/ matched: "debug" n 6 first ae2:debug_card,yuushya:debug_stick_item,powergrid:debug,citadel:debug,immersivepetroleum:debug,minecraft:debug_stick; open look 1: CQ-IP-64: creative_not_op and creative_deop list no command blocks, creative_op does |
+| CQ-RPS-02 | PASS | runner F, 2026-12-19, text (45 checks pass, as r1124w7): 'Unknown recipe: solapplepie:food_book' (Apple Pie's book recipe gone); book crafts read Diet Log, Liquid Diet Log and Food Dictionary; Controls entry not read here |
+| CQ-RPS-09 | LOOK | open look 1: pickers: Regeneration I at 5 and 9 (gone from 13, flat Regeneration at 10), Jump Boost I, Luck I (gone from 17.5 up), Night Vision, Water Breathing, Fire Resistance, Jump Boost II as they unlock; Speed, Haste and Strength in no picker shot; nothing_eaten pages: the diversity icon is a vanilla seed (or rotten flesh / spider eye); div50 pages (Overview, Diet Ladder, Milestones): unlock icon an awkward potion, permanent-buff icon a diamond, slot icon an item frame; owner by hand on the div50 Overview page: hovering the Adjustment meal reads "This meal: 50" (its Full meal line the entry's own value), the same as the current diversity (raspberry-pie-publish #35, fixed 2026-11-25) |
+| CQ-RPS-14 | LOOK | open look 1: after_drop3: slots 1 and 2 keep their effects, slot 3 empty and grayed; drop3_confirm lists slot 3 and its effect as lost, counts the lowered Adjustment entry in the foods-age-out line (not 0) and shows it with its icon marked as lowered (owner ruling N2, 2026-11-28); changed pages: the 5 oldest of the 17 foods gone from the Last meals grid and the history, E1 - E2 = what they gave (change1_confirm); death pages: grid and history empty; E3 = apple's full value (0.51; Apple Pie's own 0.52 shown rounded down) (an aged-out food counts in full again) |
+| CQ-RPS-15 | LOOK | open look 1: nothing eaten, so every food is uneaten: hardest pages start with the enchanted golden apple (10), golden apple (4), then the 2s (cooked beef and porkchop before golden carrot: more hunger first), then the 1.0 foods by hunger; easiest pages the reverse by base diversity; diet_log_width: the Diet Log about 25% wider than the plain book (same as before); the grep shows HARDEST after EASIEST in the comment and the allowed values; tasted_page is the Already Tasted page (bread among its foods); tasted_hover shows the first food's tooltip (name, diversity, an Eaten line) like Not Yet Tried does |
+| CQ-OV-03 | FAIL | slot_item: slot_item: no line matches /creativedelight:cookie_dough/; open look 1: OV-14: the GUI shows the slots and the cookies after the bake; the Baking page lists the oven recipes |
+
+#### 8.6.4 r1219ff client launch (04:49 to 04:53)
+
+| ID | Result | Evidence |
+|---|---|---|
+| CQ-CM-33 | LOOK | open look 1: jei_storagedelight: Storage Delight blocks in wood order, oak first, bamboo last, each half cabinet right after its cabinet |
+| CQ-MG-20 | LOOK | open look 1: jei_chimpanzee and jei_neapolitan: no chimpanzee spawn egg or head; the chimpanzee banner pattern is there |
+| CQ-POT-02 | LOOK | open look 1: workbenches_front and workbenches_top: poppy, oak sapling, fern, lilac each in the bench's small pot at about 2/3 size, turned with the bench's facing (north, east, south, west), the fern green; the fifth bench empty; workbenches_after_reload: the same four plants drawn |
+
+#### 8.6.5 Reruns (fix cycles 1 and 2, 04:54 to 05:38)
+
+BF-FIX cycle 1: CQ-ATM-11, CQ-DCM-01, CQ-FO-61, CM-10, CQ-FF-10, CQ-PS15-06, CQ-RPS-16, CQ-IP-64, CQ-OV-03; cycle 2:
+CQ-ATM-11, CM-10, CQ-FF-10 (causes in section 7). Newest verdict per id:
+
+| ID | Result | Evidence |
+|---|---|---|
+| CQ-DCM-01 | BATCH-FAULT | reclassified from FAIL: runner F, 2026-12-19, second fault after one fix, not simple: cycle 1 swapped the timed-out 'screen jei_recipes:create:potion' for jei_search '@create potion', which read n 0 (the empty search n 20808, items first); whether jei_search counts fluid ingredients, and the right search for Creative Brewing's per-potion create:potion stacks (potion_fluid_jei.js), is unproven; wool and asphalt tooltip reads pass; left for a rewrite; jei_search: jei_search: no line matches /create:potion/; open look 1: pack tooltip lines on the wool (the tooltip_text READ lines), asphalt flavour text stripped; create:potion shows in the JEI fluid list; JEI order unchanged against the last capture |
+| CQ-FO-61 | LOOK | open look 1: WTHIT reads "Powdered Sugar" with mod Creative Delight (not "Snow Block" / Minecraft); powder snow unchanged |
+| CM-10 | LOOK | open look 1: CM-10: composter_polymorph shows the Polymorph button with Spruce Composter first, then Composter (open its list by hand if collapsed) |
+| CQ-FF-10 | LOOK | open look 1: CQ-FF-03: pizza_placed and pizza_bitten show the cheese pizza art (no missing texture), the bitten state with slices gone |
+| CQ-PS15-06 | LOOK | open look 1: salt_melt_recipe: a crafting recipe from 2 salt dust and 2 rock salt (plan_post_scratch_1115.md B6) |
+| CQ-RPS-16 | PASS | 36 checks passed |
+| CQ-ATM-11 | LOOK | open look 1: CQ-ATM-11: housing, half dial and needle on every gauge shot; outside needle down, hut needle near horizontal or up, outside needle up after the campfire (third Temp read above the first); the *_look shots: WTHIT "Temperature: level (number)" and Create's hover box "Thermometer", "Temperature: number", "Comfort: level", numbers as the Temp reads |
+| CQ-IP-64 | PASS | runner F, 2026-12-19, text: all 46 checks pass; every jei_search check in the doc's order (item_physics.md IP-64, R51 Q6): non-operator survival none of command block, barrier, creative motor, debug stick; creative all four; survival none; op all four; deop none |
+| CQ-OV-03 | LOOK | open look 1: OV-14: the GUI shows the slots and the cookies after the bake; the Baking page lists the oven recipes |
+| CQ-CCB-03 | PASS | rerun after the fix (05:44, `perf/runs/r1219/client/ccb03r/`): creativeatmosphere 1.0.0+32407b7b6 guards its JEIEvents calls; the bare no-JEI client loads both scripts, no JEIEvents, jei_order or NoClassDefFound error; only ERROR "Failed to get filter section from pack kubejs" (the emptied bare kubejs pack) |
+
+#### 8.6.6 Totals (newest verdict per id)
+
+| List | Ids | PASS | FAIL | BATCH-FAULT | OWNER (hand look) | LOOK (shots, owner) |
+|---|---|---|---|---|---|---|
+| r1219 client_list.txt | 140 | 20 | 0 | 3 (CQ-LCA-01, CQ-RPI-94, CQ-DCM-01) | 13 | 104 |
+| r1219ff client list + pair | 4 | 0 | 0 | 0 | 0 | 4 |
+
+Hand looks (OWNER): CQ-FTH-32, -35, -46, -50, -54, -55, -56, -63, CQ-GF31-01, -05, CQ-RW-23, CQ-SPC-01, CQ-UI-03.
+Batch faults left (not simple): CQ-LCA-01 (71 against 68 compartment textures: doc and code disagree, owner question
+since r1210c), CQ-RPI-94 (the fleetFootedFov carry moved to Creative Atmosphere; creative_compat.md and raspberry_pie.md
+still name Compat, and the carry skips when [fleet_footed] exists), CQ-DCM-01 (second fault after one fix: how to read
+create:potion in JEI's ingredient list). Product FAIL CQ-CCB-03 (Atmosphere's JEI scripts without a JEI guard) fixed by the orchestrator (`Platform.isLoaded('jei')` guards, also in tools/item_physics_audit.py; jar installed 2026-12-19 05:43): rerun PASS.
+
+### 8.7 r1219 summary (finish doc pass, 2026-12-19)
+
+Newest verdict per id of 8.5 and 8.6; `perf/runs/r1219/` and `perf/runs/r1219ff/`.
+
+| Drive | Ids | PASS | FAIL | BATCH-FAULT | OWNER | LOOK |
+|---|---|---|---|---|---|---|
+| r1219 server (8.5.8) | 100 | 89 | 4 (SQ-SPFX-06, SQ-DA-01, SQ-BRA-03, CSW-93) | 2 (SQ-MS-01, CSW-231) | 4 (LOOT-15, CSW-229, FBB-39, SQ-EFB-09) | 1 (SQ-MDP-05) |
+| r1219 client (8.6.6) | 140 | 20 | 0 | 3 (CQ-LCA-01, CQ-RPI-94, CQ-DCM-01) | 13 | 104 |
+| r1219ff client + pair (8.6.4, 8.6.6) | 4 | 0 | 0 | 0 | 0 | 4 (CQ-CM-33, CQ-MG-20, CQ-POT-02, CQ-OV-03) |
+
+Product FAIL CQ-CCB-03 (Atmosphere JEI scripts without a guard) was fixed in-run and passed the rerun (`creative-split #23`).
+
+The seven r1219 build rows ([build_rows.csv](../../perf/runs/r1219/build_rows.csv)) and `creative-split #23`. Tests named
+by a row's `queue` that no r1219 list ran (CQ-GAP-02, SQ-GAP-08, SQ-OM-05, SQ-OM-06, SQ-MG-16, SQ-MG-24) are not counted.
+
+| Row | r1219 result | Status |
+|---|---|---|
+| `alcohol/vineryport #26` (grape planting page sized from its text) | CQ-JW-03 LOOK (owner: lines inside the page box) | Testing |
+| `gameplay/misc #2` (signal smoke from coal and charcoal blocks, tooltip) | SQ-CFR-09 PASS, CQ-CFR-02 PASS; hay bale ruling in section 11 | Testing |
+| `potions/potions #8` (ruled parts only) | SQ-EFX-19 PASS, SQ-EFX-20 PASS; ladder rungs and Stimulation in section 11 | Testing |
+| `jei/jei-ordering #8` (knives by dimension) | SQ-JO-01 PASS | Testing |
+| `ui/effects #1` (11 effect descriptions) | SQ-EFX-21 PASS | Testing |
+| `merges/materials #1` (cardboard sheet merged) | SQ-MG-67 PASS | Testing |
+| `merges/materials #2` (rope renames, tooltips, recipe) | SQ-MG-66 PASS, CQ-MG-52 PASS; rope arrows in section 11 | Testing |
+| `creative-split #23` (Atmosphere JEI guard) | CQ-CCB-03 FAIL, fixed in-run, PASS on the rerun | Complete |
+
+Rows set Complete by the r1219 finish pass (all tiers `+`, every id passed, no open look): `creative-split #23`,
+`temperature #45`, `temperature #110`, `mob-and-block-tweaks #17`, `biomes #26` (each has a log line "r1219 finish
+pass"). Rows with only `+` tiers kept Testing for an open owner look: `temperature #112` (CQ-CMP-14), `mod-integration #195`
+(CQ-VH-23), `mod-integration #199` (R104 D128 not built, pinned).
+
 ## 11. Owner questions (collected at the finish doc pass, 2026-12-18)
 
 Each is a doc and code disagreement or a design choice the runners could not rule; none was fixed by guessing. Answers
@@ -1269,6 +1627,18 @@ go to the plan's decisions file or the row named.
 | `pillagers #11` | Spawn box pools (spawn_boxes.json) name only vanilla illagers and the ships' vanilla spawners are filtered; which modded types join which pools? | section 2, Misc build agent bullet |
 | `engineering-recipes #6` | IE crash after `/reload` (`Empty array?`): cause is KubeJS `IngredientTagValueMixin` while `RecipesEventJS.instance` is set; proposed Creative Compat mixin deferring `ArcRecyclingCalculator$1` listeners needs Java and a jar rebuild. Build it? | todo.csv row `engineering-recipes #6` log (2026-12-18 diagnosis) |
 | CSW-229 | cold_sweat.md says four Felsic pieces bring you to 25; Felsic is in the epic family and the code pulls to 50. Fix the doc to 50, or move Felsic out of the epic family? | [rewritten_after_r1218.csv](../../perf/runs/r1219/rewritten_after_r1218.csv) row CSW-229 (found in the r1219 rewrite pass) |
+| CSW-93 (`temperature #78`, r1219) | Mobs stay one level short of cold_sweat.md CSW-93 at every stage in an open pen (zombie cold, warm, hot, never freezing or burning; creeper chilly, never cold) with World 4.6 and 94.6. Fix the stage thresholds in code or the doc? | 8.5.4 row CSW-93 |
+| SQ-MS-01 (MS-02) | Plain `/dumpall` runs 22 dumps without `/dumpspawns` since 2026-11-22 (it needs `/dumpall full`); mob_spawns.md and MS-02 say it runs. Fix the doc or put `/dumpspawns` back in plain `/dumpall`? | 8.5.1 row SQ-MS-01 |
+| SQ-BRA-03 (`gameplay/blockrunner #2`) | 104 walkable blocks have no BlockRunner tier: 101 Create: Vibrant Vaults (shipping containers, item vaults) plus pack iron window, pane and hatch blocks. Tier them (which tier), or exempt them? | 8.5.4 row SQ-BRA-03 |
+| SQ-SPFX-06 (`mod-updates #3`) | 13 item_dict ids of loaded mods are missing at boot: `quark:soul_compass` and 12 `everycomp:hc/botania/*` (dreamwood, livingwood furniture). Drop them from the dict? | 8.5.2 row SQ-SPFX-06 |
+| SQ-DA-01 (`dishes/ocean #1`) | The guardian table gave no prismarine shard in 5 rolls (8 crystals, 3 shells; r1212w3 had 9 shards). Cause unknown: table edit, mod update or a roll quirk; investigate? | 8.5.2 row SQ-DA-01 |
+| SQ-TIE-01 | Census baseline (perf/wgp, 2026-12-02) predates the 2026-12-16 sky island biome tags; 6 sky structures differ by 1 to 3. Re-baseline now or after the next worldgen change? | 8.5.5 row SQ-TIE-01 |
+| CQ-LCA-01 | The log builds 71 compartment textures, the doc says 68 (open since r1210c). Which is right? | 8.6.6 |
+| CQ-RPI-94 | The `fleetFootedFov` carry moved to Creative Atmosphere; creative_compat.md and raspberry_pie.md still name Compat, and the carry skips when [fleet_footed] exists. Fix the docs or move the code back? | 8.6.6 |
+| CQ-DCM-01 | How to read Creative Brewing's per-potion `create:potion` stacks in JEI (`jei_search '@create potion'` reads 0): rewrite the row with a different probe, or accept an owner look? | 8.6.5 row CQ-DCM-01 |
+| `merges/materials #2` | Rope arrows "take the surviving rope": which of the four ropes that stay (Farmer's Delight, Supplementaries Rope Netting, Beautify Twine, Create) do rope arrows take (item_merges.md, MG-52)? | build_rows.csv row `merges/materials #2` |
+| `gameplay/misc #2` | The hay bale rain check (the row's scope names hay bales as rain-proof fuel) against the 2026-11-02 SIGNAL_FIRE ruling (hay bale kept as the signal-fire base, only coal and charcoal blocks added): should hay bales also be rain-proof fuel? | build_rows.csv row `gameplay/misc #2` |
+| `potions/potions #8` | Ladder rungs and the Stimulation supers stayed open when the ruled parts were built; rule them? | build_rows.csv row `potions/potions #8` |
 
 Doc lines corrected to a ruling in this pass (no question): cold_sweat.md CSW-78 (returns after the 9 s swap cooldown,
 CS-136), CSW-230 (third day before Early Summer, CS-138), CSW-44 (netherite and Felsic read "Temperate clothing",

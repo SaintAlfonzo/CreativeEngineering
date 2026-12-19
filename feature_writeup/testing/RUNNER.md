@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-19 03:42
-State: running
-Runner: r1218 orchestrator session, runner E (r1219 server drives: rehearsal, server_1, server_2, worldgen_1, long_1; run doc scratch_run_2026-12-18.md 10)
+Updated: 2026-12-19 06:30
+State: idle
+Runner: none (r1218, r1219 and r1219ff finished; all JVMs down)
 ETA: -
-Phase: r1219 server done
-Run: r1219 server drives done (runner E): totals in scratch_run_2026-12-18.md 8.5.8; all runner E JVMs down; claim held for the r1218 orchestrator
+Phase: -
+Run: -
+Previous: r1219 client block + r1219ff finished 2026-12-19 05:46 (runner F): r1219 140 ids PASS 20, BATCH-FAULT 3, OWNER 13, LOOK 104; r1219ff 4 ids LOOK 4; CQ-CCB-03 PASS on rerun after the fix; scratch_run_2026-12-18.md 8.6, 8.7
 Previous: r1219ql finished 2026-12-19 03:38: 1/1 steps: OWNER 1 (SQ-EFB-09, C8 reading); scratch_run_2026-12-18.md 8.5.7
 Previous: r1219qwr finished 2026-12-19 03:15: 1/1 steps: PASS 2 (CSW-54, CSW-58); scratch_run_2026-12-18.md 8.5.6
 Previous: r1219qw finished 2026-12-19 03:08: 5/5 steps: PASS 5, OWNER 1, BATCH-FAULT 2 (CSW-54, CSW-58); scratch_run_2026-12-18.md 8.5.5
@@ -73,7 +74,8 @@ Previous: r1129g finished 2026-11-29 03:55: wave 1 gate finish, 8 server rows PA
 Previous: r1126gp finished 2026-11-26 01:07: SQ-CMP-39, -40, SQ-IP-15, CQ-RPS-14, CQ-CMP-37, -41 PASS (scratch_run_2026-11-24.md 10)
 ```
 
-Last run: 2026-12-13 r1212L DONE (unattended runner session, 2026-12-12 22:05 to 2026-12-13 14:46: rehearsals, main drive 137/140 steps, reruns r1212Lr and r1212Lr2 (stopped at the owner's finish-up); 410 rows: PASS 341, product FAIL 27, OWNER 7, BATCH-FAULT 27; UndeadClothes deadlock found and fixed, temperature #113); [scratch_run_2026-12-12b.md](scratch_run_2026-12-12b.md) 6.
+Last run: 2026-12-19 r1218 + r1219 + r1219ff DONE (unattended orchestrator, 2026-12-18 to 2026-12-19: r1218 build then test, r1219 server drives and client block, r1219ff client; verdicts and owner questions in [scratch_run_2026-12-18.md](scratch_run_2026-12-18.md) 8.0, 8.7, 11).
+Run before that: 2026-12-13 r1212L DONE (unattended runner session, 2026-12-12 22:05 to 2026-12-13 14:46: rehearsals, main drive 137/140 steps, reruns r1212Lr and r1212Lr2 (stopped at the owner's finish-up); 410 rows: PASS 341, product FAIL 27, OWNER 7, BATCH-FAULT 27; UndeadClothes deadlock found and fixed, temperature #113); [scratch_run_2026-12-12b.md](scratch_run_2026-12-12b.md) 6.
 Run before that: 2026-12-09 r1209ff DONE (main session, 02:04 to 09:10: plan_scratch_food_farming.md, never-run food and farming rows; server 169 rows + reruns, client 228 rows in 7 launches); [scratch_run_2026-12-09b.md](scratch_run_2026-12-09b.md) 8.
 Run before that: 2026-12-06 r1206cs DONE (main session, 17:12 to 22:06: Cold Sweat plan rows, 6 drives + client block; findings temperature #37 to #48, corpses #10, #11, biomes #23, blockrunner #33, mod-integration #127, #128); [scratch_run_2026-12-06c.md](scratch_run_2026-12-06c.md) 8.
 Run before that: 2026-12-06 r1206ps DONE (session creativeengineering2-68, 06:35 to 14:50, performance stress, plan_performance.md): worldgen and per-mod ramps; findings performance-and-server #33, #34, #35; [scratch_run_2026-12-06b.md](scratch_run_2026-12-06b.md) 8.

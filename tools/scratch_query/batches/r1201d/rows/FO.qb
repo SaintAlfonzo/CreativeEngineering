@@ -448,6 +448,8 @@ look JEI shows the Bayberry Juice fluid by that name; fill the jar with a juice 
 @reviewed 2026-11-16
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight
 > fill -2 100 0 6 100 4 minecraft:stone
+# r1219 runner F BF-FIX cycle 1: a chest an earlier row of the line left at 0 101 1 took the target; clear the cells above
+> fill -2 101 0 6 104 4 minecraft:air
 > setblock 0 101 2 creativedelight:powdered_sugar_block
 > setblock 3 101 2 minecraft:powder_snow
 do {"look": {"from": "0 102.6 0", "at": "0 101.5 2"}}

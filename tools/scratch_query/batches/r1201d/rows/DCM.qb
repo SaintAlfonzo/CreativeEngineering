@@ -74,9 +74,11 @@ do {"tooltip_text": "immersivepetroleum:asphalt"}
 do {"tooltip": "minecraft:white_wool"}
 shot wool_tooltip
 do {"wait": "jei"}
-do {"screen": "jei_recipes:create:potion"}
+# r1219 runner F BF-FIX cycle 1: `screen jei_recipes:create:potion` timed out (no recipe screen for the plain potion fluid);
+# the pass names the JEI fluid list, so the row searches the ingredient list instead
+do [{"screen": "inventory"}, {"jei_search": "@create potion", "expect": "create:potion"}]
 shot jei_potion_fluid
-do {"screen": "close"}
+do [{"jei_search": ""}, {"screen": "close"}]
 look pack tooltip lines on the wool (the tooltip_text READ lines), asphalt flavour text stripped; create:potion shows in the JEI fluid list; JEI order unchanged against the last capture
 ## SQ-CBS-01
 @group B

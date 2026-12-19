@@ -71,5 +71,6 @@ look the JEI list keeps the pack order (Equipment first, by material); no dead p
 @modset cpp_chain compat +"creativedevtools-*.jar"
 @reviewed 2026-12-04
 do {"wait": 40}
-shell ! grep -nE "jei_order|JEIEvents|NoClassDefFound" logs/latest.log
+# r1219 runner F: the old pattern also matched the harmless "Loaded script ... jei_order.js" lines; errors only now
+shell ! grep -nE "ERROR.*(jei_order|JEIEvents)|NoClassDefFound" logs/latest.log
 look the client booted and joined clean on Common + Compat without JEI

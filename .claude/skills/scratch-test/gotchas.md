@@ -1017,3 +1017,13 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - (r1220a) A cat in Follow or Wander leaves the spot between two steps: `tp` it back before each `pbot interact`; Cozy refuses an owner more than 8 blocks off.
 - (r1220dc) A jar built against a newer Creative Common needs that Common installed with it: Engineering with a new Common class (recolor/PaletteSwap) on the old Common broke the startup load of every jar's client scripts (NoClassDefFoundError in latest.log; client.log says "global.tooltips missing"), so all jar tooltips were gone. Before a client run, `jarstamp.py pending` must not list creativeCommon when a member was installed after it.
 - (r1220dc) The driver's `press` with `"shift": true` puts shift in the event's modifiers only; code that reads the live keyboard (`KeyModifier.isActive`, `Screen.hasShiftDown`) sees no shift.
+
+- (r1219c) Never edit a runner shell script while a copy of it runs: bash reads the file as it goes, so an insert shifts
+  its read offset and the rest of the run executes cut-up lines. Run long chains from a copy (`cp X.sh RUNDIR/X.run.sh`;
+  a copy four levels under the instance keeps a `cd "$(dirname "$0")/../../../.."` header working).
+- (r1219c) The capture driver's `{"slot": N}` is 0-based (`hotbar.0` = slot 0): `slot 1` after `item replace ... hotbar.0`
+  leaves the hand empty and `use` returns PASS on the block. Add `{"held": true, "expect": "main ID"}` after it.
+- (r1219c) A row that sets up a timed process before the client reads its start state (an oven over a lit campfire,
+  a furnace) can finish before the menu opens: place the heat source unlit and light it after the start reads.
+- (r1219c) Launch notes hide in more places than headers: a row's own `@commands` (CQ-TT-04 `paletteDemo = true`) and
+  `@modset` (CQ-CCB-03 reduced set) also ask for their own launch; check both before a list runs.

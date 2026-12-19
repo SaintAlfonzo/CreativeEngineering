@@ -179,6 +179,7 @@ slots will apply temperature effects like clothing; code to follow. Tests: CMP-7
 
 ## 5. History
 
+- 2026-12-19: the client JEI scripts (`kubejs/assets/creativeatmosphere/kubejs/clothing_tooltips.js`, `jei_hidden_technical.js`) wrap their `JEIEvents` call in `Platform.isLoaded('jei')` (JEI is optional; `creative-split #23`, CQ-CCB-03, r1219); the generator `tools/item_physics_audit.py` writes the guard too.
 - 2026-12-17: villager temperature from the clothes slots (3.3, `mob-and-block-tweaks #11`, D156); R109 revises it.
 - 2026-12-17: plan 2 built, tested 2026-12-17 (r1218a, owner looks open): blizzards everywhere it snows (`temperature #153`), rooms to 12000 blocks
   (`#136`), wall Thermometer, upside-down item and `bothIcons` (`#150`, `#160`), Frost Immunity, body limits, Spicy as a

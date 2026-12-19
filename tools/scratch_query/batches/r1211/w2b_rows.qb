@@ -157,16 +157,20 @@ do {"screen": "close"}
 do {"macro": "clean_shot_end"}
 look IP-64: the three shots (owner's eyes): survival_no_cheats lists no command blocks, creative_no_cheats and survival_lan_cheats list them
 
-## CQ-IP-64 | Dedicated server: a non-operator in creative sees no operator-only items; /op shows them, /deop hides them again
+## CQ-IP-64 | Dedicated server: a non-operator in survival sees no operator-only items; creative or /op shows them, /deop hides them again
 @group pair
 @client true
-@commands pair run on the run's own server (client not an operator at join): `srv> deop @a`, `srv> gamemode creative @a`, JEI searches; `srv> op @a`, searches; `srv> deop @a`, searches
-@pass non-operator creative: `command block`, `barrier`, `creative motor`, `debug` list none of minecraft:command_block, minecraft:barrier, create:creative_motor, minecraft:debug_stick; after /op all four within 20 ticks; after /deop none again
+@commands pair run on the run's own server (client not an operator at join): `srv> deop @a`, survival, JEI searches; `srv> gamemode creative @a`, searches; survival again, searches; `srv> op @a`, searches; `srv> deop @a`, searches
+@pass item_physics.md IP-64 (R51 Q6, 2026-12-13): non-operator survival: `command block`, `barrier`, `creative motor`, `debug` list none of minecraft:command_block, minecraft:barrier, create:creative_motor, minecraft:debug_stick; `/gamemode creative` from the console -> all four; back to survival -> none; `/op` -> all four; `/deop` -> none again
 @fails OperatorOnlyJEI.allowed (hasPermissions(2); creative counts only on the integrated server), the 10-tick check; the client's permission level comes from the server's entity event on op and deop
 @from IP-64
+@reviewed 2026-12-19
+# r1219 runner F BF-FIX cycle 1: the row expected a non-operator in CREATIVE to see none; since 2026-12-13 (R51 Q6,
+# item_physics.md IP-64 and 8 History) creative players see them anywhere, also on a dedicated server -> the doc's order:
+# non-operator survival hidden, creative shown, survival hidden, op shown, deop hidden
 srv:reject Unknown or incomplete command|Incorrect argument for command
 srv> deop @a
-srv> gamemode creative @a
+srv> gamemode survival @a
 sleep 3
 do {"wait": "jei"}
 do {"screen": "inventory"}
@@ -176,30 +180,57 @@ do {"jei_search": "barrier", "reject": "minecraft:barrier\\b"}
 do {"jei_search": "creative motor", "reject": "create:creative_motor\\b"}
 do {"jei_search": "debug", "reject": "minecraft:debug_stick\\b"}
 do {"jei_search": "command block"}
+shot survival_not_op
+do {"jei_search": ""}
+do {"screen": "close"}
+srv> gamemode creative @a
+sleep 3
+do {"screen": "inventory"}
+do {"wait": 30}
+do {"jei_search": "command block", "expect": "minecraft:command_block\\b"}
+do {"jei_search": "barrier", "expect": "minecraft:barrier\\b"}
+do {"jei_search": "creative motor", "expect": "create:creative_motor\\b"}
+do {"jei_search": "debug", "expect": "minecraft:debug_stick\\b"}
+do {"jei_search": "command block"}
 shot creative_not_op
+do {"jei_search": ""}
+do {"screen": "close"}
+srv> gamemode survival @a
+sleep 3
+do {"screen": "inventory"}
+do {"wait": 30}
+do {"jei_search": "command block", "reject": "minecraft:command_block\\b"}
+do {"jei_search": "barrier", "reject": "minecraft:barrier\\b"}
+do {"jei_search": "creative motor", "reject": "create:creative_motor\\b"}
+do {"jei_search": "debug", "reject": "minecraft:debug_stick\\b"}
 do {"jei_search": ""}
 do {"screen": "close"}
 srv> op @a
 sleep 3
 do {"screen": "inventory"}
-do {"wait": 20}
+do {"wait": 30}
 do {"jei_search": "command block", "expect": "minecraft:command_block\\b"}
 do {"jei_search": "barrier", "expect": "minecraft:barrier\\b"}
 do {"jei_search": "creative motor", "expect": "create:creative_motor\\b"}
 do {"jei_search": "debug", "expect": "minecraft:debug_stick\\b"}
-shot creative_op
+do {"jei_search": "command block"}
+shot survival_op
 do {"jei_search": ""}
 do {"screen": "close"}
 srv> deop @a
 sleep 3
 do {"screen": "inventory"}
-do {"wait": 20}
+do {"wait": 30}
 do {"jei_search": "command block", "reject": "minecraft:command_block\\b"}
+do {"jei_search": "barrier", "reject": "minecraft:barrier\\b"}
+do {"jei_search": "creative motor", "reject": "create:creative_motor\\b"}
 do {"jei_search": "debug", "reject": "minecraft:debug_stick\\b"}
-shot creative_deop
+do {"jei_search": "command block"}
+shot survival_deop
 do {"jei_search": ""}
 do {"screen": "close"}
-look CQ-IP-64: creative_not_op and creative_deop list no command blocks, creative_op does
+srv> gamemode creative @a
+look CQ-IP-64: survival_not_op and survival_deop list no command blocks; creative_not_op and survival_op do
 
 @@section 4
 @@title SQ CR wild sugar cane probe: does minecraft:patch_sugar_cane place cane at all, 2026-12-11 ([crops.md](../../../../feature_writeup/crops.md) CR-119 lead; TODO `wild-crops #19`, probe step 1)

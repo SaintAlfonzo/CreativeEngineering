@@ -162,8 +162,14 @@ do {"macro": "clean_shot"}
 > fill 7886 120 6 7886 122 6 minecraft:stone
 > fill 7880 120 14 7888 124 22 minecraft:stone hollow
 > setblock 7881 121 21 minecraft:campfire[lit=true]
-> item replace entity @s hotbar.0 with cold_sweat:thermometer 4
-do {"slot": 1}
+# r1219 runner F BF-FIX cycle 1: the Thermometer stacks to 1 (a count of 4 was refused, hand empty), and the first look
+# is a 7886-block teleport: wait for the chunks and look again before the use (no block targeted at 10 ticks)
+> item replace entity @s hotbar.0 with cold_sweat:thermometer 1
+# r1219 runner F BF-FIX cycle 2: `slot` is 0-based (hotbar.0 = slot 0, as r1215/curios.qb); slot 1 left the hand empty
+do {"slot": 0}
+do {"held": true, "expect": "main cold_sweat:thermometer"}
+do {"look": {"from": "7886.5 121.62 2.8", "at": "7886.5 121.5 5.95"}}
+do {"wait": 80}
 do {"look": {"from": "7886.5 121.62 2.8", "at": "7886.5 121.5 5.95"}}
 do {"wait": 10}
 do {"use": "block"}
