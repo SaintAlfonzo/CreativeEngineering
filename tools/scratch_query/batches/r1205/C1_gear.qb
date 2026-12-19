@@ -85,7 +85,7 @@ do {"tooltip_text": "creativeequipment:red_stepstool", "expect": "Feet"}
 do {"tooltip_text": "simplehats:hockeymask", "expect": "Eyes"}
 do {"tooltip_text": "alexsmobs:falconry_glove", "expect": "Hands"}
 do {"tooltip_text": "creativedelight:cob_pipe", "expect": "Slot: .*Mouth"}
-do do {"tooltip_text": "simplehats:hockeymask", "reject": "curios\\.identifier"}
+do {"tooltip_text": "simplehats:hockeymask", "reject": "curios\\.identifier"}
 > curios list @s
 > item replace entity @s hotbar.0 with creativedelight:cob_pipe
 do {"slot": 0}

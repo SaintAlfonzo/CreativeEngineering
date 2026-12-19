@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-18 20:02
+Updated: 2026-12-18 22:38
 State: running
 Runner: r1218 orchestrator session (unattended build-then-test; run doc scratch_run_2026-12-18.md)
 ETA: -
-Phase: worldgen done (runner C: r1218r3, r1218r4, r1218w, r1218r5 judged and written back; verdicts in the run doc 8.3)
-Run: r1218r5 finished 2026-12-18 19:54: 3/3 steps done; qrun.py drive status r1218r5
+Phase: client done (runner D: r1218c client list, own launches, reruns, r1218p pairs judged and written back; verdicts in the run doc 8.4)
+Run: r1218c finished 2026-12-18 22:32: client list 111 ids + 5 pair ids: PASS 10, owner LOOK 103, FAIL 1 (CQ-SRM-04), void 3 (FBB wrong launch); scratch_run_2026-12-18.md 8.4
+Previous: r1218r5 finished 2026-12-18 19:54: 3/3 steps done; qrun.py drive status r1218r5
 Previous: r1218w finished 2026-12-18 19:33: 11/11 steps done; qrun.py drive status r1218w
 Previous: r1218r4 finished 2026-12-18 16:57: 1/1 steps done; qrun.py drive status r1218r4
 Previous: r1218r3 finished 2026-12-18 16:53: 1/1 steps done; qrun.py drive status r1218r3

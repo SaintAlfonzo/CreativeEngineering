@@ -476,6 +476,108 @@ in [steps.csv](../../tools/scratch_query/batches/r1218/steps.csv); its batch fil
   S+ on `mob-and-block-tweaks #15`, `#16`, `mod-integration #162`, `#163`, `temperature #6`, `#43`); doc findings
   and owner questions logged on `temperature #4`, `#79`, `#80`, `#105`, `mod-integration #162`. Verdicts in 8.3.
   All JVMs down; RUNNER.md left claimed for the orchestrator (Phase: worldgen done). Free disk 14 GB.
+- 20:04 runner D: client block r1218c claimed (RUNNER.md `Run:` line). Preflight: `game_jvms.sh` empty; 12.5 GB
+  memory available, swap 23 %, load 1, 21 GB free. `jarstamp.py pending` lists creativeCommon (built 09:08, installed
+  08:59 dirty) while Atmosphere and Compat built after it are installed (gotcha r1220dc), and creativeLoot: the client
+  gets the same Common and Loot builds the server drives pinned (`1.3.0+d42141bea.2612180908`, `1.0.0+782f5aa91`),
+  copied to `perf/runs/r1218c/jars/` and passed with `--jar` (throwaway client only). Every client list line lints 0 E.
+  Watch: `tools/scratch_query/client_watch.sh` (new: owner thresholds of this run and the 5-minute hang rule on the
+  client's latest.log and row logs). 20:04 CQ-SH-03b alone on a fresh client (`client_chunks.py
+  perf/runs/r1218c/list_sh.txt perf/runs/r1218c/client --chunk 1 -- --xmx 6G --drop "DistantHorizons*" --jar ...`).
+- 20:10 CQ-SH-03b: the client lived through two `/reload` and one resource reload (no crash, no OutOfMemoryError);
+  three `[jei] Armor Trims pages:` lines, no "no recipe category registered" line; text checks pass, the coast template
+  page shot is the owner's look (`test_captures/judgement/qrun_r1217_client_res/`). 20:11 main list started
+  (`client_chunks.py perf/runs/r1218c/client_list.txt perf/runs/r1218c/client --chunk 12 --from 2 -- ...`, same serve args).
+- 20:19 client launch 1 (list lines 2 to 13) done; judged (scratch-judge): CQ-YMB-03, CQ-HTD-04, CQ-JT-01 PASS; 11 rows
+  owner LOOK (every text check passes, shots open): YMB-05, YMB-09, YMB-14, CQ-CMP-36, -37, CQ-CEQ-02, CQ-HH-101,
+  CQ-JW-02, CQ-OXD-01, CQ-PET-01, CQ-RE-01. No product FAIL.
+- BF-FIX CQ-CS-08 (cycle 1): a `do do {"tooltip_text": ...}` step (`r1205/C1_gear.qb` line 88) failed to parse
+  ("Expecting value: line 1 column 1", the r1215 "harness read error" too) -> extra `do` removed; queued in
+  `perf/runs/r1218c/rerun_list.txt`. Stale look text: it still names the Face slot (Eyes and Mouth since 2026-12-14).
+- 20:34 hang watch fired (5 min without a log write): not a hang. CQ-BUG-02 (`r1216b/bugs_client.qb`) waited out its
+  `waitlog` (the flat capture world has no deep ocean: `locate biome` found none) and now sits in its own `sleep 480`;
+  driver state SERVE, idle, ticking. The row is a planning fault of this list: it tests Distant Horizons on real
+  terrain, and the list drops Distant Horizons on a flat world. Void here; it gets its own launch at the end
+  (`--world-src` a group B server world, Distant Horizons kept).
+- 20:42 client launch 2 (lines 14 to 25) done; judged (scratch-judge): SQ-MIN-05 PASS; owner LOOK (text checks pass,
+  shots or hand looks open): CQ-SH-03, CQ-TTP-03, CQ-YMB-09, CQ-OXD-05, CQ-FX-03, CQ-CEN-02, CQ-BUG-01, CQ-FO-76 (57
+  checks; the r1215 "likely product" is gone), FO-55, CQ-JC-02, CQ-JC-03 (no automated steps), CQ-OB-01, -03, CQ-PET-12,
+  -14. CQ-BUG-02 void (above). CQ-FBB-35b, FBB-35, FBB-36: void, wrong launch (their batch wants a bare
+  Frostbitten-only client in its own game dir with per-launch caches and configs; `creative-split #15` pins that
+  flow until the owner asks; reclassified BATCH-FAULT "wrong launch", not rerun, deferred). Planning fault of the list
+  (`lists.py` takes these batches' launch notes as shared-client rows); also CQ-CPT-02 (`r1221a/client.qb` header:
+  "an OWN LAUNCH ... never in the shared list") is in line 32: void there, own launch at the end
+  (`JAVA_TOOL_OPTIONS=-Dcreativeengineering.donorjars.nofetch=true`, no `upstream/via_romana-2.2.3` in the game dir).
+- 21:26 client launch 3 (lines 26 to 37) done; judged by two scratch-judge agents: CQ-OXD-54, CSW-35 PASS; owner LOOK
+  (text checks pass, shots open): CQ-OXD-10, -27, -36, -44, -46 to -53, CMP-53, FBB-01b, FBB-03b, CQ-ATM-01, CQ-ATM-05,
+  CQ-CMP-70, CQ-NP-20, CQ-PRT-10, CQ-RCL-01 (Updated Engineering is in options.txt at exit; on during the row not
+  proven), CQ-RCL-02, CQ-VBV-01, CQ-CMP-58, -59, -60, -63, -64, -65, CQ-CS-03, -16, -18, CQ-CSW-50, CSW-30, -31,
+  -32, -33, -51, -53b. Void on the flat world (no `snowy_plains` to locate, dunes shots of void): CQ-ATM-02, -03,
+  -04, -06, -07 -> `perf/runs/r1218c/rerun_world_b.txt` (one launch on a copy of a seed 8675309 world). Void launch:
+  CQ-AFK-01 (the batch wants `afk.idleMinutes = 0`, the client had 10), CQ-CPT-01 (needs the Via Romana 2.2.3 donor
+  in `upstream/`), CQ-CPT-02 (own launch). No product FAIL.
+- Brief correction: the ATM-06 of `temperature #168` (Wall Thermometer gauge, creative_atmosphere.md) has no batch
+  row; `lists.py` matched it to CQ-ATM-06 (desert dunes, `r1216g/atm_client.qb`) by id. The gauge stays the owner's
+  look (user_checks.md, "ATM-06 Wall Thermometer gauge" and "ATM-06 look-at lines").
+- BF-FIX FBB-07b (cycle 1): `target` reads missed, the eye stood in the floor (look from y 100, pitch 30) -> eye
+  101.62, `at` on the block; queued.
+- BF-FIX FBB-10b (cycle 3, the last): thin_1 and thin_2 icicle tips 5.6 and 6.3 blocks from the eye, past creative
+  reach -> eye y 104.62 at z 0.5; queued.
+- BF-FIX CSW-44 (cycle 1): netherite boots and the Felsic helmet read "Temperate clothing" (temperature #121, owner
+  2026-12-14, took the pull-to-center families out of the cool tag); the row still expected "Cool clothing" -> those
+  expects follow #121; queued. Doc finding: cold_sweat.md CSW-44 still lists netherite, echo, Felsic and dragon as
+  "Cool clothing".
+- 21:35 correction: CQ-CPT-01 had its donor (the capture game's `upstream/` is a link to the instance's `upstream/`,
+  which holds `via_romana-2.2.3+1.20.1-forge.jar`): owner LOOK, not void. CQ-AFK-01 starts the test by command, so
+  `idleMinutes = 10` mainly risks a stray test in other rows; rerun once with 0 anyway. End launches written to
+  `tools/scratch_query/batches/r1218/client_end.sh` (rerun list, world_b, Distant Horizons, afk, CPT-02 with
+  `JAVA_TOOL_OPTIONS=-Dcreativeengineering.donorjars.nofetch=true` and the game's `upstream` link swapped for a link
+  folder without the donor for that launch only), then `pairs.sh` (two pair lines, then the rejoin own launches).
+- 21:38 client launch 4 (lines 38 to 41) done, main list finished: no client crash, no OutOfMemoryError, no hang in
+  four launches (12, 12, 12, 4 lines). Judged: CQ-NAM-17, CQ-CSW-89 PASS; owner LOOK (text checks pass, shots open):
+  CQ-CRP-71, CQ-CSW-248, -249, CQ-DYE-31, CQ-GT-10, CQ-INT-36, -38, CQ-NB-04, CQ-NP-14, CQ-TT-27, CQ-CSW-96, -99,
+  CQ-FBB-15, CSW-71, -72, -74, -79, -90, -91.
+- BF-FIX CSW-75 (cycle 1): the Felsic tooltip reads `[25% less cold below -25]`, as cold_sweat.md CSW-75 says per
+  piece (CS-135); the row expected `[full set: body never colder than N]` -> regex `\[\d+% less cold below ...\]`;
+  queued.
+- BF-FIX CQ-CSW-97 (cycle 1, cause inferred, not proven): `held` read main empty after a `/give` of 4 sharp icicles
+  -> one `item replace ... weapon.mainhand with frostbittenbackport:sharp_icicle 4`; queued. If the rerun holds the
+  sharp icicle, the swap is the product finding of r1211w2b (cold_sweat.md CSW-97).
+- 21:39 end launches started (`client_end.sh worldb dh afk cpt02 rerun`).
+- 21:47 world_b launch (copy of the r1218r5 s00 world, seed 8675309, Distant Horizons dropped): CQ-ATM-02, -03, -04,
+  -06, -07 owner LOOK (all text checks pass; `snowy_plains` at 4640 3808; shots in
+  `test_captures/judgement/qrun_r1216g_atm_client_res/`). 21:47 Distant Horizons launch for CQ-BUG-02.
+- 21:58 Distant Horizons launch: CQ-BUG-02 owner LOOK (deep ocean at 3000 3000 on the seed 8675309 copy, 8 minutes of
+  far terrain, both text checks pass; shots south and north in `test_captures/judgement/qrun_r1216b_bugs_client_res/`).
+  The Distant Horizons client (6 GB) lived. 21:58 afk launch.
+- 22:01 afk launch (`afk.idleMinutes = 0`): CQ-AFK-01 owner LOOK (16 text checks pass). 22:04 CQ-CPT-02 own launch:
+  the launch log says `Not downloading donor jar via_romana-2.2.3+1.20.1-forge.jar: -Dcreativeengineering.donorjars.nofetch=true`
+  and `[creativepaths] no Via Romana 2.2.3 art: the donor jar is not usable` (copy in
+  `perf/runs/r1218c/client_cpt02/donor_lines.txt`); no screen opened on the sign click; the chat line is the owner's
+  look (shot `qrun_r1221a_client_res/CQ-CPT-02_chat.png`). The game's `upstream` link was restored after it.
+- 22:09 rerun launch (cycle-1 fixes): CQ-CS-08, CSW-44, FBB-07b, FBB-10b, CSW-75: every text check passes now, shots
+  for the owner. CQ-CSW-97 FAIL again: `item replace ... sharp_icicle 4` was refused ("can only stack up to 1"), hand
+  empty. BF-FIX CQ-CSW-97 (cycle 2, proven from the log): count 1 (`r1211/csw_client.qb`), rerun 2 at 22:10, then the
+  pair lines and the rejoin launches (`pairs.sh`).
+- 22:13 rerun 2: CQ-CSW-97 text checks pass (held main `immersive_weathering:icicle` after the one Sharp Icicle):
+  owner LOOK for the tooltip shot. 22:13 pair crwe (`r1211/client_pair.qb` CQ-CR-112, CQ-WE-38; group B server in the
+  scratchpad, client `CE_PAIR_XMX=5G`). 22:17 resource alert: memory available 1.38 GB (server RSS 5.9 GB, client
+  4.9 GB, swap 25 %): the running pair finishes; the next launch waits for both JVMs to exit (memory comes back
+  with them).
+- 22:21 pair crwe done: CQ-CR-112 PASS (19 checks), CQ-WE-38 owner LOOK (7 text checks pass, shots open). Memory
+  back to 12.3 GB available with both JVMs gone before the next prep (orchestrator note: the 22:05 to 22:20 dip under
+  1.5 GB came from the pair's server 5.8 GB plus client 4.9 GB RSS). 22:21 pair srm (`r1205/C3_pair.qb` CQ-SRM-04).
+- 22:26 pair srm: CQ-SRM-04 FAIL from text (judged by the runner): the survival client walking +x stops at x 71065.7
+  y 101 against the 5-layer snow strip (from x 71066) and never reaches the snowy poppy, the same stop as r1211w3b;
+  no rubber-banding line. SRM-07 and SRM-24 say snow is waded (walk-through), so on this reading 5 layers block the
+  client: product, side unproven; logged on `mod-integration #16`. Memory dipped to 1.0 GB available during the pair
+  (server RSS 6.6 GB, client 4.7 GB), back to 6 GB at 22:26 when it ended.
+- 22:29 rejoin launches (`r1215/rejoin.qb`): CQ-CMP-56a setup PASS; save copied, served again with
+  `curios:compass=false`; CQ-CMP-56b, CQ-CS-19 owner LOOK (text checks pass; shots `qrun_b_res/`). 22:32 all JVMs down.
+- 22:38 verdicts in 8.4; TODO write-back (`writeback.py --client`, a new mode: newest verdict per id, tier C closed
+  where every client id passed: `tooltips #28`, `ui/tooltips #14`, `crops #65`, `#66`, `#69`, `names #17`); doc
+  finding on `temperature #28` (CSW-44 doc), the ATM-06 gap on `temperature #168`; 21 UI looks added to
+  user_checks.md; two gotchas (capture `upstream/` link and own-launch headers; pair memory). Client block done.
 
 ## 8. Final verdicts
 
@@ -788,3 +890,141 @@ CSW-240 (300 cannot load; 256 is the maximum).
 | FBB-39 | BATCH-FAULT | reclassified from HARNESS: runner C 2026-12-18, cycle 1, not simple: the check 'packed ice more than permafrost' read 443702 vs 524647. The block-volume ratio does not measure the doc's 'walls mostly packed ice' (a face property: the 2-block shell lies outward, floor cover replaces packed ice), and loosening it to the observed ratio would follow the output, not the docs (run default 11). Rewrite: count air-adjacent wall faces by block. Cryosol 1040, rare ice 283, deep packed ice, control 0 and ores beside packed ice passed; by_depth 13+ only is the heightmap reference (harmless). Client half is the owner's look.; shell exit 1: FBB-39 packed_ice 443702 permafrost 524647 cryosol 1040 rare_ice 283 depth {'13+': 1002901}; open look 1: FBB-39 client half (owner, a client in a new world at `/locate biome terralith:cave/ice_caves`): dig into a wall -> packed ice 3 to 4 blocks, then permafrost to 5 or 6 blocks from the air, then stone; about one wall in five shows the permafrost; floors under 1 to 3 blocks of ice or snow block; cryosol on raised permafrost bumps; rare ice at Rare Ice's density (compare the rare ice count in rows/FBB-39.shell.txt with a plain ice biome) |
 
 Counts: PASS 20, BATCH-FAULT 4
+
+### 8.4 Client block (r1218c, r1218p; runner D)
+
+Capture client (flat void world, Distant Horizons dropped, 6 GB, Common and Loot builds `1.3.0+d42141bea.2612180908`,
+`1.0.0+782f5aa91` as on the server drives): CQ-SH-03b alone, then 40 list lines in four launches (12, 12, 12, 4),
+then own launches (world_b copy of a seed 8675309 world; Distant Horizons kept for CQ-BUG-02; `afk.idleMinutes = 0`;
+CQ-CPT-02 without donor and downloads), the rerun launches and the pair lines (own group A / B server plus client)
+with the two rejoin launches. Results `perf/runs/r1218c/client*/`, `perf/runs/r1218c/pair/`,
+`perf/runs/r1218c/rejoin/`; shots `test_captures/judgement/qrun_*` (one folder per batch stem, `qrun_crwe` for the
+pair). No client crash, no OutOfMemoryError, no hang (one 5-minute alert was CQ-BUG-02's own `sleep 480`).
+
+Counts (117 ids, newest verdict): PASS 10 (one is the setup row CQ-CMP-56a), owner LOOK 103 (every text check passes;
+the shots or hand looks are the owner's), FAIL 1 (CQ-SRM-04, `mod-integration #16`), void 3 (CQ-FBB-35b, FBB-35,
+FBB-36: wrong launch, deferred; recorded as BATCH-FAULT), CRASH 0. BF-FIX: CQ-CS-08, CSW-44, CSW-75, FBB-07b
+(cycle 1), CQ-CSW-97 (cycle 2), FBB-10b (cycle 3, the last); all six pass their text checks after the fix. UI
+looks without a user_checks.md line got one (section "Client block r1218c").
+
+| ID | Result | Evidence |
+|---|---|---|
+| CQ-CEN-02 | LOOK | open look 1: shots: no purple-black anywhere; each face one tile of the sheet (taped top, flap bottom, handles on north and south, labels on east and west, as CQ-CMP-09); the WTHIT overlay on face_north_wthit names We... |
+| CQ-CEQ-02 | LOOK | open look 1: skin in hand and hotbar; then wear and place it by hand and look (third person, placed block) |
+| CQ-CMP-36 | LOOK | open look 1: can_filled: the cobblestone and the apples are in the can's slots; can_reopened: all 27 slots empty; the stick stack held on the cursor at close is back in the inventory (clear line), nothing on the groun... |
+| CQ-CMP-37 | LOOK | open look 1: item_can_sneak: the mod's own filter screen (one item filter slot, whitelist button); ultimate, liquid and energy cans: their usual screens with and without sneak (the screen_info lines in the row log) |
+| CQ-HH-101 | LOOK | open look 1: shots: every stack size shows 1 to 4 waffles and the syrup layer on every size; eating the syrup layer (2 hunger) stays a hand check |
+| CQ-JT-01 | PASS | 5 checks passed |
+| SQ-MIN-05 | PASS | 2 checks passed |
+| CQ-OB-01 | LOOK | open look 1: the Farmer's Delight "Clears 1 Effect" line shows on both (READ tooltip_text lines; shot for the layout) |
+| CQ-OB-03 | LOOK | open look 1: the harvest tooltip lists the hats of #hearthandharvest:farmers_hats, no Summer Hat |
+| CQ-JC-02 | LOOK | open look 1: hand: JEI and creative tab show the five, not escargot or maple cookie |
+| CQ-JC-03 | LOOK | open look 1: hand: the lone-cookie row's note reads "These don't mix: one kind per jar." |
+| CQ-OXD-01 | LOOK | open look 1: each shot: rows from near to far are unaffected, exposed, weathered, oxidized; every block shows the matching copper tint on its copper faces, no purple-black |
+| CQ-RE-01 | LOOK | open look 1: shots: spruce cauldron body, five fluid colors at full height, the empty one shows its inner floor; hotbar: seven distinct bucket sprites and the cauldron item |
+| CQ-TTP-03 | LOOK | open look 1: plain: gray wrapped description, no blue or aqua, no Hold Shift line; with Shift: PNC's aqua text (the two shots); Pressure Gauge Module the same by hand |
+| YMB-05 | LOOK | open look 1: judge the shots |
+| YMB-09 | LOOK | open look 1: the shot of JEI's @yuushya list shows the primitives (cube, cylinder, circle, triangle, chibi, anatomy; 32 in all, yuushya_modelling.md 2.4); the READ jei_search n counts every Yuushya item, not only prim... |
+| CQ-YMB-03 | PASS | 14 checks passed |
+| YMB-14 | LOOK | open look 1: judge the shots |
+| CQ-FX-03 | LOOK | open look 1: case_filled_quark_buttons: Quark's sort button and search bar beside the case grid (READ widgets lists them); sort, the sort keybind, search dimming, deposit / restock (FX-22), a stack clicked onto the ca... |
+| CQ-OXD-05 | LOOK | open look 1: staged rows on the Waxing and Scraping, Lightning and Soap pages (copper_casing_uses); the variant ids from the jei_search first= list, then WTHIT per stage by hand (place each id); OXD-09 memory over 5 m... |
+| CQ-CS-08 | LOOK | open look 1: each item prints one gold "Slot:" line (count them in the READ lines; two lines = FAIL); after the pipe use the hand is empty and the curios list shows it in face; Curios screen names and icons (Hands, Fa... |
+| CQ-SH-03 | LOOK | open look 1: netherite_shield_recipes and netherite_sword_recipes: an Item Upgrading page with the diamond item, the Netherite Upgrade Smithing Template and a netherite ingot, no two-slot Smithing page; iron_shield_us... |
+| CQ-YMB-09 | LOOK | open look 1: the stonecutter shows the cube_0 options (31, scroll to count) |
+| CQ-JW-02 | LOOK | open look 1: jw04: Lightning Conversion, four copper rows and sand -> vitrified sand 40% fulgurite; jw11_ham: Knife and Machete Drops pig row as the pass says; jw11_grass: three Grass Drops rows |
+| CQ-CSW-50 | LOOK | open look 1: CQ-CSW-50: sparkles in glass_dark_a or _b; glass_recipe 8 glass + 1 diamond grit |
+| CSW-30 | LOOK | open look 1: CSW-30: hot_nether sway, cold_end shivering, comfortable none; no Cold Sweat gauges in any shot (owner) |
+| CSW-31 | LOOK | open look 1: CSW-31: hud_comfortable none, hud_cold one icon, hud_two_icons face plus globe (owner) |
+| CSW-32 | LOOK | open look 1: CSW-32: hover the temperature icon (left of the offhand slot) in hover_inventory_open: no hover coordinates are known for the icon yet, so the owner hovers it by hand; the row records the screen |
+| CSW-33 | LOOK | open look 1: CSW-33: breath puffs (End) and sweat drips (Nether) visible in third person (owner) |
+| CSW-35 | PASS | 4 checks passed |
+| CSW-44 | LOOK | open look 1: CSW-44: jei_iron_boots shows the Cool clothing information page |
+| CSW-51 | LOOK | open look 1: CSW-51: soul_fire_row: the soul fire points down, the rest normal (owner) |
+| CSW-53b | LOOK | open look 1: CSW-53b: the five WTHIT shots read as the pass says (owner) |
+| CMP-53 | LOOK | open look 1: CMP-53 owner: frozen_corpses shows the three looks lying; the stray shots lose leg frost, then arm frost; WTHIT names "Frozen Corpse" (a data edit may not resync the corpse look: if the frost stays, take... |
+| FBB-01b | LOOK | open look 1: FBB-01b owner: frostbitten_front and frostbitten_back show the 26.4 frost texture with the outer layer on arms and legs; the baby has the 26.4 baby texture and no frost layer; WTHIT reads "Frostbitten"; s... |
+| FBB-03b | LOOK | open look 1: FBB-03b owner: freezing_overlay shows the full frost overlay; freezing_inventory the 26.4 snowflake icon; jei_freezing the Potion of Frost forms (45 s and 1:30); the JEED text by hand |
+| FBB-07b | LOOK | open look 1: FBB-07b owner: blocks_row shows the 26.4 textures; the WTHIT shots name Snow Bricks and Packed Ice Bricks; jei_* shots list the sets; place and break sounds by hand (26.4 packed ice sounds) |
+| FBB-10b | LOOK | open look 1: FBB-10b owner: wthit_thin_1 and _2 read "Icicle", _3 and _5 "Thin Icicle"; thick columns (placed by hand with Immersive Weathering's icicle item, about half come out thick) read "Icicle" then "Thick Icicl... |
+| CQ-HTD-04 | PASS | 12 checks passed |
+| CQ-OXD-10 | LOOK | open look 1: each copper_casing shot: the four stages tint in order on every face; no missing texture; list any shot with a render fault |
+| CQ-OXD-27 | LOOK | open look 1: each copper_door shot: the four stages tint in order on every face; no missing texture; list any shot with a render fault |
+| CQ-OXD-36 | LOOK | open look 1: each copper_coinstack_block shot: the four stages tint in order on every face; no missing texture; list any shot with a render fault |
+| CQ-OXD-44 | LOOK | open look 1: each items shot: four rows tint in order on every item; no missing texture |
+| CQ-CSW-89 | PASS | 4 checks passed |
+| CQ-CSW-96 | LOOK | open look 1: CQ-CSW-96: tooltip_apprentice_hat shows +2 Armor; jei_gold_hat_recipe is a smithing page; hats_on_stands shows the pointed hat in four colors (owner) |
+| CQ-CSW-97 | LOOK | open look 1: CQ-CSW-97: tooltip_icicle shows 3.5 Attack Damage and 2 Attack Speed (owner) |
+| CQ-CSW-99 | LOOK | open look 1: CQ-CSW-99: inventory_frost_effect says Frost; hud_freezing and inventory_freezing_level say Freezing (owner) |
+| CQ-FBB-15 | LOOK | open look 1: CQ-FBB-15: parched_and_skeleton shows the wrapped 26.4 Parched; wthit_parched reads Parched with 8 hearts (owner) |
+| CSW-71 | LOOK | open look 1: CSW-71: sewing_boots shows the pack menu on Cold Sweat's background with the insulated boots on the right (owner) |
+| CSW-72 | LOOK | open look 1: CSW-72: inventory_after_close holds one pair of leather boots and 2 feather fluff, nothing doubled (owner) |
+| CSW-74 | LOOK | open look 1: CSW-74: the five JEI shots against the pass text (owner) |
+| CSW-75 | LOOK | open look 1: CSW-75: the three tooltip shots read in F with the degree sign (owner) |
+| CSW-79 | LOOK | open look 1: CSW-79: hud_cold has no top-right effect icon; inventory_cold no Cold entry, the pack widget only (owner; the hover by hand) |
+| CSW-90 | LOOK | open look 1: CSW-90: the five HUD shots against the pass text (owner) |
+| CSW-91 | LOOK | open look 1: CSW-91: the nine gauge shots against the pass text (owner) |
+| CQ-OXD-46 | LOOK | open look 1: the inventory shot: ingot, nugget and crushed raw copper in Create 6.0.10 art |
+| CQ-OXD-47 | LOOK | open look 1: the JEI shot: one copper nugget, Create 6 art |
+| CQ-OXD-51 | LOOK | open look 1: the three shots: rows boiler up, boiler north, boiler east, bolt, floodlight (two off, two on), catwalks (singles west, 3 x 3 floor east); columns unaffected, exposed, weathered, oxidized (west to east) |
+| CQ-FBB-35b | BATCH-FAULT | reclassified from FAIL: runner D judge, 2026-12-18, wrong launch: row needs its own bare Frostbitten-only launch (L3 offline / L4 retry / L5 local jar per client.qb header), shared full-pack client logs no Frostbitten... |
+| FBB-35 | BATCH-FAULT | reclassified from FAIL: runner D judge, 2026-12-18, wrong launch: row needs its own bare Frostbitten-only launch (L3 offline / L4 retry / L5 local jar per client.qb header), shared full-pack client logs no Frostbitten... |
+| FBB-36 | BATCH-FAULT | reclassified from FAIL: runner D judge, 2026-12-18, wrong launch: row needs its own bare Frostbitten-only launch (L3 offline / L4 retry / L5 local jar per client.qb header), shared full-pack client logs no Frostbitten... |
+| CQ-OXD-48 | LOOK | open look 1: items_inventory: ladder, bars (flat), valve handle, backtank, shingles, slab, stairs, tiles in Create 6.0.10 art; backtank_worn_front and _back: the worn backtank in Create 6.0.10 art and shape |
+| CQ-OXD-49 | LOOK | open look 1: the four shots: rows 2x2x2 tank (z -10), tank with engine on its north face (z -2), open door (z 5); columns unaffected, exposed, weathered, oxidized (west to east); whistles small, medium, large with ext... |
+| CQ-OXD-50 | LOOK | open look 1: the shots: rows 3x3 catwalk (z -10), sheet metal stack (z -3), open locked door (z 4); columns unaffected, exposed, weathered, oxidized (west to east); clean_doors: copper door closed and open, trapdoor c... |
+| CQ-FO-76 | LOOK | open look 1: CQ-FO-76: last_*: hotbar slots 6 to 8 (A, B, C) show onion, garlic, garlic overlays only; first_*: garlic, onion, the salt sparkle; slot 9 (old popcorn) shows both overlays in both sets; the held item mat... |
+| FO-55 | LOOK | open look 1: FO-55: hotbar slots 1 to 6 (plain, cheese, onion, garlic, salted popcorn, salted beef): none, yellow, tan, pale pink, white, white sparkle in the top-right corner; the ground shot left to right the same;... |
+| CQ-CMP-58 | LOOK | open look 1: judge the shots |
+| CQ-CMP-59 | LOOK | open look 1: judge the shots |
+| CQ-CMP-60 | LOOK | open look 1: judge the shots |
+| CQ-CMP-63 | LOOK | open look 1: judge the shots |
+| CQ-CMP-64 | LOOK | open look 1: judge the shots |
+| CQ-CMP-65 | LOOK | open look 1: judge the shots |
+| CQ-CS-03 | LOOK | open look 1: judge the shots |
+| CQ-CS-16 | LOOK | open look 1: judge the shots |
+| CQ-CS-18 | LOOK | open look 1: judge the shots |
+| CQ-PET-01 | LOOK | open look 1: judge the shots |
+| CQ-BUG-01 | LOOK | open look 1: judge the shots |
+| CQ-BUG-02 | LOOK | open look 1: judge the shots |
+| CQ-ATM-01 | LOOK | open look 1: hover_plain: surroundings above body, influences named without numbers; hover_thermometer: with numbers, warm and cold in the icons' colors; creative_plain: no icons |
+| CQ-ATM-02 | LOOK | open look 1: drops_cold: light blue drops; drops_summer: clear or water colored drops; both far fewer and smaller than a full screen of water |
+| CQ-ATM-03 | LOOK | open look 1: as @pass |
+| CQ-ATM-04 | LOOK | open look 1: breath in one or two of the five shots; the hand moves between a, b and c |
+| CQ-ATM-05 | LOOK | open look 1: as @pass |
+| CQ-ATM-06 | LOOK | open look 1: as @pass |
+| CQ-ATM-07 | LOOK | open look 1: as @pass; name plots that look wrong |
+| CQ-CRP-71 | LOOK | open look 1: judge the shots |
+| CQ-CSW-248 | LOOK | open look 1: judge the shots |
+| CQ-CSW-249 | LOOK | open look 1: judge the shots |
+| CQ-DYE-31 | LOOK | open look 1: judge the shots |
+| CQ-GT-10 | LOOK | open look 1: judge the shots |
+| CQ-INT-36 | LOOK | open look 1: pause: wrench right of the Options row, the book right of it, no other mod button but the one of Dreams & Desires above the wrench (D99); config_list: a list of mods |
+| CQ-INT-38 | LOOK | open look 1: judge the shots |
+| CQ-NAM-17 | PASS | 2 checks passed |
+| CQ-NB-04 | LOOK | open look 1: judge the shots |
+| CQ-NP-14 | LOOK | open look 1: judge the shots |
+| CQ-TT-27 | LOOK | open look 1: judge the shots |
+| CQ-OXD-52 | LOOK | open look 1: the six shots: columns unaffected, exposed, weathered, oxidized (west to east); each pair faces the camera and up |
+| CQ-OXD-53 | LOOK | open look 1: the wthit_icon shot: the panel's item icon is tinted weathered |
+| CQ-OXD-54 | PASS | 19 checks passed |
+| CQ-SH-03b | LOOK | open look 1: coast_template_after_rebuilds: filled Armor Trimming pages |
+| CQ-PET-12 | LOOK | open look 1: before, empty: the lock of the Raspberry Pie bar changes between the two; filled: the same lock state as in empty; search: the letter stands in JEI's search box (if it does not, the driver had no focus th... |
+| CQ-PET-14 | LOOK | open look 1: p1 to p6: page number "of 12" to "of 16"; every page readable with no line cut off at the bottom; modes named Sit, Follow, Wander, Guard |
+| CQ-AFK-01 | LOOK | open look 1: readable text, items not stretched, the world behind is blurred; nothing off the screen |
+| CQ-CMP-70 | LOOK | open look 1: worn: iron chestplate on the chest, no leather tunic showing through it, leather boots on the feet; screen (237 px tall, layout as feature_writeup/renders/villager_inventory/engineers.png): plain wood bet... |
+| CQ-CPT-01 | LOOK | open look 1: names and distance readable; frame not stretched; no purple and black |
+| CQ-CPT-02 | LOOK | open look 1: the line with the file name and the official address is in the chat once |
+| CQ-NP-20 | LOOK | open look 1: the line is there with the value 5; when the hover shot shows another line, move y |
+| CQ-PRT-10 | LOOK | open look 1: off: stars behind a purple sheet, no Nether blocks, no flicker; the walk shows no loading screen (shot side shows no gap at the frame) |
+| CQ-RCL-01 | LOOK | open look 1: compare with caves_and_chasms/ingot_drop_darkest.png and the bottom row of renders/owner_looks_1216.png |
+| CQ-RCL-02 | LOOK | open look 1: compare with renders/rose_gold_decor.png |
+| CQ-VBV-01 | LOOK | open look 1: compare with renders/item_vault_containers/looks.png |
+| CQ-CR-112 | PASS | 19 checks passed |
+| CQ-WE-38 | LOOK | open look 1: hud_* shots: SeasonHUD shows the red mushroom icon and "Fungal" in Autumn's color, day N / year length, in all three seasons; the island grass color does not change between hud_winter and hud_summer |
+| CQ-SRM-04 | FAIL | runner D, 2026-12-18: the client never steps onto the 5-layer snow strip: walk 50 ticks forward stops at x 71065.7 y 101.000 (snow from x 71066, player box edge), so the snowy poppy at 71077 is not reached; same as r1... |
+| CQ-CMP-56a | PASS | 7 checks passed |
+| CQ-CMP-56b | LOOK | open look 1: judge the shots |
+| CQ-CS-19 | LOOK | open look 1: judge the shots |
+
+Counts: LOOK 103, PASS 10, BATCH-FAULT 3, FAIL 1

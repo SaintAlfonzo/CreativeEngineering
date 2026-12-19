@@ -1002,6 +1002,13 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `summon` with NBT skips the mob's own spawn setup: a Minecraft Comes Alive villager then has no skin (purple and black).
   Summon it plain, then `data merge`.
 
+- (r1218c) The capture game's `upstream/` is a link to the instance's `upstream/`, so donor jars there (Via Romana 2.2.3) are in every
+  capture launch; a "without the donor" row needs that link swapped for a folder of links without the file for its launch only
+  (`batches/r1218/client_end.sh cpt02`). A list built from ids (`lists.py`) also took batches whose header asks for their own launch
+  (bare Frostbitten, `--world-src` normal world, Distant Horizons kept, a config value): read each header before the list runs.
+- (r1218c) A pair at `CE_PAIR_XMX=5G` still takes about 10.7 GB RSS (server 5.8 to 6.6 GB, client 4.9 GB): MemAvailable fell under
+  1.5 GB on the 14 GB machine during both pair lines; start each pair only with the previous JVMs gone and memory back.
+
 - (r1219a) A deployer takes its held item from `Inventory:[{Slot:0b,...}]` in the `setblock` data, read once before its first tick; `HeldItem` is only for the client, and a later `data merge` does nothing. Add `Mode:"USE"`: without it the deployer is in punch mode and leaves depots and belts alone (r1219c).
 - (r1219a) `cdevtest use` prints the new `state=` too: a `count state=...` over use and state lines counts each target once more.
 - (r1219a) The server world folder is `level-name` in server.properties (the run name), not `world/`: read it before writing files such as `computercraft/computer/N/startup.lua`.

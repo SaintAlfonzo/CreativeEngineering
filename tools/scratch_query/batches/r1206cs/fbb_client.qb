@@ -103,6 +103,8 @@ look FBB-03b owner: freezing_overlay shows the full frost overlay; freezing_inve
 @fails assets/frostbittenbackport (lang, models, textures); JEI hide list for the merged icicle and brittle ice (Creative Common)
 @absent frostbittenbackport:snow_bricks frostbittenbackport:snow_brick_slab frostbittenbackport:snow_brick_stairs frostbittenbackport:snow_brick_wall frostbittenbackport:packed_ice_bricks frostbittenbackport:packed_ice_brick_slab frostbittenbackport:packed_ice_brick_stairs frostbittenbackport:packed_ice_brick_wall frostbittenbackport:chiseled_packed_ice frostbittenbackport:ice_crystal frostbittenbackport:icicle (registered after the last /dumpall)
 @from FBB-07
+# 2026-12-18 (r1218c, runner D judge): both targets read "target miss": eye y 100 puts the feet in the floor and pitch 30 aims below the
+# row at y 100; eye now 101.62 and `at` the block.
 do {"macro": "clean_shot"}
 do {"cmd": "gamemode creative", "allow_fail": true}
 do {"cmd": "time set noon", "allow_fail": true}
@@ -140,10 +142,10 @@ do {"look": {"from": "65.5 100 -1.5", "yaw": 0, "pitch": 15}}
 do {"fly": true}
 do {"wait": 10}
 shot blocks_row
-do {"look": {"from": "61.5 100 0.5", "yaw": 0, "pitch": 30}}
+do {"look": {"from": "61.5 101.62 0.5", "at": "61 100.5 2"}}
 do {"target": true, "expect": "block frostbittenbackport:snow_bricks"}
 shot wthit_snow_bricks
-do {"look": {"from": "65.5 100 0.5", "yaw": 0, "pitch": 30}}
+do {"look": {"from": "65.5 101.62 0.5", "at": "65 100.5 2"}}
 do {"target": true, "expect": "block frostbittenbackport:packed_ice_bricks"}
 shot wthit_packed_ice_bricks
 do {"cmd": "fill 60 100 -3 72 103 3 minecraft:air", "allow_fail": true}
@@ -160,6 +162,8 @@ look FBB-07b owner: blocks_row shows the 26.4 textures; the WTHIT shots name Sno
 @absent frostbittenbackport:icicle (registered after the last /dumpall)
 @reviewed 2026-12-14
 @from FBB-10
+# 2026-12-18 (r1218c, runner D judge): thin_1 and _2 read "target miss" (out of the 5-block creative reach: eye 101.62 to the tip blocks at
+# y 106.5 and 105.5 is 5.6 and 6.3 blocks); eye now 104.62 at z 0.5, 2 blocks off the column.
 # 2026-12-14 (r1213b8 FAIL, row fault): eye at y 100 (feet in the floor) and a fixed pitch -45 aimed below the icicles
 # (READ target block minecraft:stone at 78 99 -2). Eye now 101.62 and `at` the bottom block of each column; every
 # column gets its target read.
@@ -181,12 +185,12 @@ do {"cmd": "setblock 84 105 2 frostbittenbackport:icicle[vertical_direction=down
 do {"cmd": "setblock 84 104 2 frostbittenbackport:icicle[vertical_direction=down,thickness=middle]"}
 do {"cmd": "setblock 84 103 2 frostbittenbackport:icicle[vertical_direction=down,thickness=frustum]"}
 do {"cmd": "setblock 84 102 2 frostbittenbackport:icicle[vertical_direction=down,thickness=tip]"}
-do {"look": {"from": "78.5 101.62 -1.5", "at": "78 106.5 2"}}
+do {"look": {"from": "78.5 104.62 0.5", "at": "78 106.5 2"}}
 do {"fly": true}
 do {"wait": 10}
 do {"target": true, "expect": "block frostbittenbackport:icicle"}
 shot wthit_thin_1
-do {"look": {"from": "80.5 101.62 -1.5", "at": "80 105.5 2"}}
+do {"look": {"from": "80.5 104.62 0.5", "at": "80 105.5 2"}}
 do {"wait": 10}
 do {"target": true, "expect": "block frostbittenbackport:icicle"}
 shot wthit_thin_2

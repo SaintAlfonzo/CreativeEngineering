@@ -33,16 +33,17 @@ do {"jei_search": "", "allow_fail": true}
 ## CSW-44 | Warm and Cool clothing tooltips; the cosmetic slot line; diamond and sun hats cool
 @group client
 @commands tooltip text of leather boots, iron boots, netherite boots, a Felsic helmet, diamond boots; JEI uses page of iron boots (shot)
-@pass leather "Warm clothing" and "Works in a cosmetic armor slot"; iron, netherite, Felsic, diamond "Cool clothing" and the cosmetic line; diamond not "Warm clothing". LOOK: colors (gold, aqua, dark gray), the JEI Cool clothing page, a straw hat "Cool clothing" (sun hat), echo and dragon pieces
+@pass leather "Warm clothing" and "Works in a cosmetic armor slot"; iron and diamond "Cool clothing", netherite and Felsic "Temperate clothing" (pull-to-center families, temperature #121), all with the cosmetic line; diamond not "Warm clothing". LOOK: colors (gold, aqua, dark gray), the JEI Cool clothing page, a straw hat "Cool clothing" (sun hat), echo and dragon pieces
 @fails kubejs/assets/creativeatmosphere/kubejs/clothing_tooltips.js, tags minecraft:freeze_immune_wearables / creativeatmosphere:cool_clothing
 @from CSW-44
-@reviewed 2026-12-14
+@reviewed 2026-12-18
 # 2026-12-14: diamond armor cools since temperature #54 (2026-12-11, "2 levels cooler") and sun hats are in #creativeatmosphere:cool_clothing, so both read "Cool clothing" (r1213b8 FAIL was this stale pass)
+# 2026-12-18: netherite and Felsic read "Temperate clothing" since temperature #121 (owner, 2026-12-14: pull-to-center families out of the cool tag); r1218c FAIL was this stale pass
 do {"tooltip_text": "minecraft:leather_boots", "expect": "Warm clothing"}
 do {"tooltip_text": "minecraft:leather_boots", "expect": "Works in a cosmetic armor slot"}
 do {"tooltip_text": "minecraft:iron_boots", "expect": "Cool clothing"}
-do {"tooltip_text": "minecraft:netherite_boots", "expect": "Cool clothing"}
-do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "Cool clothing"}
+do {"tooltip_text": "minecraft:netherite_boots", "expect": "Temperate clothing"}
+do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "Temperate clothing"}
 do {"tooltip_text": "minecraft:diamond_boots", "expect": "Cool clothing"}
 do {"tooltip_text": "minecraft:diamond_boots", "reject": "Warm clothing"}
 do {"screen": "jei_uses:minecraft:iron_boots"}

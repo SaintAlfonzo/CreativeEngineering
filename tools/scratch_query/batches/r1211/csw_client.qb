@@ -176,7 +176,7 @@ look CSW-74: the five JEI shots against the pass text (owner)
 @group client
 @client true
 @commands tooltip text of iron helmet, leather boots, netherite chestplate, elytra, a Wardrobe hat, dragon helmet, Felsic helmet, white wool, a warm soup, a cold smoothie; shots of three
-@pass READ: iron helmet `[-N body temp while warmer than N]`; leather boots `[+N body temp while colder than N]`; netherite `[N toward N]`; elytra and the Wardrobe hat `[no temperature effect]`; dragon `[immune to temperature]`; Felsic `[full set: body never colder than N]`; white wool `Sewn into armor, per piece: [+N body temp while colder than N]`; the soup and the smoothie `When eaten: [`. LOOK: degrees in F with the degree sign. The `simple` half (server config, rejoin) is not driven
+@pass READ: iron helmet `[-N body temp while warmer than N]`; leather boots `[+N body temp while colder than N]`; netherite `[N toward N]`; elytra and the Wardrobe hat `[no temperature effect]`; dragon `[immune to temperature]`; Felsic `[25% less cold below N]` (per piece, cold_sweat.md CSW-75, CS-135); white wool `Sewn into armor, per piece: [+N body temp while colder than N]`; the soup and the smoothie `When eaten: [`. LOOK: degrees in F with the degree sign. The `simple` half (server config, rejoin) is not driven
 @fails temperature/TempTooltip.java, TempTooltips.java (lines per family, unit), TempClientState (style from TempSync), lang tooltip.creativeatmosphere.temp.*
 @from CSW-75
 do {"macro": "clean_shot"}
@@ -186,7 +186,7 @@ do {"tooltip_text": "minecraft:netherite_chestplate", "expect": "\\[[\\d.]+\\S* 
 do {"tooltip_text": "minecraft:elytra", "expect": "\\[no temperature effect\\]"}
 do {"tooltip_text": "wardrobe:hat_helmet", "expect": "\\[no temperature effect\\]"}
 do {"tooltip_text": "dragonloot:dragon_helmet", "expect": "\\[immune to temperature\\]"}
-do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "\\[full set: body never colder than [-+]?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "\\[\\d+% less cold below [-+]?[\\d.]+\\S*\\]"}
 do {"tooltip_text": "minecraft:white_wool", "expect": "Sewn into armor, per piece: \\[\\+[\\d.]+\\S* body temp while colder than [-+]?[\\d.]+\\S*\\]"}
 do {"tooltip_text": "brewinandchewin:creamy_onion_soup", "expect": "When eaten: \\["}
 do {"tooltip_text": "creativedelight:cherry_smoothie", "expect": "When eaten: \\["}
@@ -365,8 +365,8 @@ do {"jei_search": "icicle", "expect": "immersive_weathering:icicle", "reject": "
 shot jei_icicle
 do {"jei_search": ""}
 do {"screen": "close"}
-> item replace entity @s weapon.mainhand with minecraft:air
-> give @s frostbittenbackport:sharp_icicle 4
+# 2026-12-18 r1218c: the Sharp Icicle stacks to 1 ("can only stack up to 1" refused the 4), so the hand stayed empty
+> item replace entity @s weapon.mainhand with frostbittenbackport:sharp_icicle 1
 do {"wait": 40}
 do {"held": true, "expect": "main immersive_weathering:icicle"}
 do {"tooltip": "immersive_weathering:icicle"}
