@@ -530,8 +530,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-229 Felsic per piece (server):** in a freezing place (5) with one Felsic helmet -> `/elementstemp` target a
   quarter closer to chilly's cold edge (25) than with a manasteel helmet; two pieces -> half; four -> 25 and the body
   never below 25. (`temperature #57`, `#90`, CS-135)
-- [ ] **CSW-230 Season gradient and day fluctuation (server):** temperate plains at y70, `/time set` to the day
-  before Early Summer (Serene Seasons `/season set`), `/elementstemp` at noon -> base about 1.5 above 50 plus the day
+- [ ] **CSW-230 Season gradient and day fluctuation (server):** temperate plains at y70, `/time set` to the third
+  day before Early Summer (Serene Seasons `/season set`; the day before reads about 7.3 above 50, CS-138),
+  `/elementstemp` at noon -> base about 1.5 above 50 plus the day
   fluctuation; at midnight the base reads the next day's value; step 4 days on -> 67.5 plus fluctuation; the
   fluctuation changes at dawn and at dusk and stays under 4.4 points at 50 (share 0.25, CS-196); in Mid Winter the
   base never reads above 24.9 and it snows from y48 up (`temperature #65`, `#66`, `#107`, `#108`).
@@ -581,7 +582,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-43 Acclimation:** spend 3 in-game days in a desert with a Thermometer -> "Acclimation: +6, used to heat" (about 6: the target is share 0.5 x the distance from the comfort center, capped at 10; `ClothingRules.acclimationTarget`),
   the hot level reads warm; die -> kept; go to a snowy biome -> it moves back. (CS-59, CS-65)
 - [ ] **CSW-44 Warm and Cool clothing tooltips:** hover leather boots -> "Warm clothing" and "Works in a cosmetic armor
-  slot"; iron, netherite, diamond, echo, Felsic and dragon pieces -> "Cool clothing" and the cosmetic line; a straw
+  slot"; iron and diamond pieces -> "Cool clothing" and the cosmetic line; netherite and Felsic pieces -> "Temperate
+  clothing" (`temperature #121`, owner, 2026-12-14; echo and dragon pieces not read in r1218); a straw
   hat (sun hat) -> "Cool clothing"; JEI (U) on iron boots -> the Cool clothing page. (`temperature #28`)
 - [ ] **CSW-45 Deep snow frost:** spawn on top of a 2-block (16-layer) pile and let the player settle before reading.
   No armor -> sinks to depth 8, the powder snow frost overlay grows, then freeze damage; leather boots only -> stands
@@ -724,7 +726,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   drops still give silk. (`temperature #89`)
 - [ ] **CSW-78 Level effects event-driven:** stand in a cold place until Cold; drink milk -> it stays; `/effect clear @s`
   -> back within a minute; walk between chilly and cold spots quickly -> the level swaps at most once every 5 s; switch
-  to creative -> the effect goes at once, back to survival -> it returns at once; rejoin -> same level as before
+  to creative -> the effect goes at once, back to survival -> it returns after the 9 s swap cooldown (CS-136); rejoin -> same level as before
   (body saved); `/effect give @s creativeatmosphere:freezing 30` -> `/elementstemp` body in freezing's middle and the
   effect stays past 30 s. (`temperature #52`, CS-106, CS-136)
 - [ ] **CSW-79 Level effect display:** at Cold, open the inventory -> no Cold entry in the vanilla effect list and no

@@ -581,6 +581,33 @@ in [steps.csv](../../tools/scratch_query/batches/r1218/steps.csv); its batch fil
 
 ## 8. Final verdicts
 
+### 8.0 Summary per plan (finish doc pass)
+
+Newest verdict of every id in 8.1 to 8.4, grouped by the plan of its row in
+[row_map.csv](../../tools/scratch_query/batches/r1218/row_map.csv) (an id shared by rows of two plans counts in both;
+235 ids, one setup row CQ-CMP-56a has no map row). LOOK is an owner look (client shots, hand checks) with every text
+check passed. Deferred ids (never run, 2 in the row map, plus ST-240, CSW-81 and CSW-93 deferred by the inotify limit
+and rerun in r1218r3 or left at the 3-cycle cap) are not counted.
+
+| Plan | PASS | FAIL | BATCH-FAULT | OWNER | LOOK |
+|---|---|---|---|---|---|
+| [plan_finish_off.md](../plan_finish_off.md) | 0 | 0 | 0 | 0 | 0 (no open S or C row in the map; D5 left open by the owner) |
+| [plan_creative_atmosphere.md](../plan_creative_atmosphere.md) | 47 | 4 | 14 | 4 | 34 |
+| [plan_creative_oxidation.md](../old_plans_need_execute/plan_creative_oxidation.md) | 3 | 0 | 0 | 0 | 16 |
+| [plan_pet_overhaul.md](../plan_pet_overhaul.md) | 18 | 0 | 2 | 1 | 3 |
+| [plan_curios_inventory.md](../plan_curios_inventory.md) | 0 | 0 | 0 | 0 | 12 |
+| [plan_scratchpad_1214.md](../plan_scratchpad_1214.md) | 7 | 0 | 0 | 0 | 20 |
+| [plan_bug_session_1216.md](../plan_bug_session_1216.md) | 2 | 0 | 3 | 0 | 3 |
+| [plan_dated_fixes.md](../plan_dated_fixes.md) | 16 | 0 | 2 | 0 | 15 |
+| [plan_scratch_fixes_1213.md](../plan_scratch_fixes_1213.md) | 1 | 0 | 2 | 0 | 0 |
+| [plan_scratch_fixes_1210.md](../plan_scratch_fixes_1210.md) | 4 | 4 | 0 | 1 | 7 |
+
+Product FAILs left open with logged evidence: CSW-87 (`temperature #74`), CSW-228 (`temperature #102`), SQ-NE-08
+(`incubation-nests #1`), SQ-NE-01, SQ-FGD-20 (`fungi-delight-port #1`), CQ-SRM-04 (`mod-integration #16`), and the
+rest of the FAIL rows in 8.1 to 8.4. Rows whose every tier passed were set Complete in the TODO table (14 rows, list in
+the report of the finish doc pass; each has a log line "r1218 finish pass").
+
+
 ### 8.1 Rehearsal and server_1 (r1218reh, r1218s1, r1218r1)
 
 Newest verdict of each row across the three drives (`qrun.py table`). The rehearsal BATCH-FAULT rows CSW-225, CSW-86,
@@ -872,7 +899,7 @@ CSW-240 (300 cannot load; 256 is the maximum).
 | SQ-FTH-36 | PASS | cow cell: scp_6102 f36c and items beef:3 (chicken, feather too); player-killed villager at H1+9: no flesh mob within 14 of H1 (only f36z, f36h, f36v humanoids, f36k, f36c conversions); overworld cell only the Pincher (villager gone, no conversion) |
 | CSW-54 | BATCH-FAULT | reclassified from FAIL: runner C 2026-12-18, cycle 2, not simple: (1) the cycle-1 fix's waitlog wanted 'underground below -?\d+' but the reply reads 'below y58' (timed out 60 s; the capture still set TS=74; regex fixed in csw.qb, no rerun); (2) unproven: no animal had any temperature effect after 200 + 1200 warped ticks, both at the snowy plains ground pen (y75) and at the frozen peaks pen that passed in cycle 1 (chicken, parrot, c54chick, c54wild, c54pet freezing there at 17:17); the server ran 9.4 tps in the 200-tick warp and 3 of the 7 acclimation writes 10 s after the summons said 'No entity was found'. Lag or the acclimation reset order, not proven; rewrite pass (wait for each summon by tag, read acclimation before the warps).; timeout 60 s waiting for /surface y-?\d+, underground below -?\d+/; no line matches /Chicken has the following entity data: \[.*"forge:id": "creativeatmosphere:chilly"/; no line matches /Parrot has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"/; no line matches /Parrot has the following entity data: .*temperature slowness/; no line matches /c54chick has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"/; no line matches /c54chick has the following entity data: (1[0-9]/[0-9])\.\d+f$/; no line matches /c54perm has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"/; no line matches /c54perm has the following entity data: (1[0-9]/[0-9])\.\d+f$/; no line matches /c54wild has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"/; no line matches /c54pet has the following entity data: \[.*"forge:id": "creativeatmosphere:freezing"/; no line matches /c54wild has the following entity data: (1[0-9]/[0-9])\.\d+f$/; open look 1: CSW-54: the entities nbt lines carry each mob's creativeatmosphere acclimation (ForgeData, 0 for the reset mobs) for the record |
 | CSW-55 | PASS | ForgeData spawn_water: cod frozen_ocean, tropical fish warm_ocean; fish carries a freezing-side effect, cod none; all expects passed |
-| CSW-82 | PASS | ages hist 1:35,2:21,3:9,4:2 (max 4, never above 6, no 12-18 build-up); climate line cold (terralith:ice_marsh, mid_summer); season type=COLD; 5 min of warp had not settled the pad (mean 1.67), cap check holds |
+| CSW-82 | PASS | ages hist 1:35,2:21,3:9,4:2 (max 4, never above 6, no build-up to 12 or more); climate line cold (terralith:ice_marsh, mid_summer); season type=COLD; 5 min of warp had not settled the pad (mean 1.67), cap check holds |
 | CSW-94 | PASS | all 13 villagers health=20 max=20; acclimation 2.5 (<=30); 8+ wear wardrobe desert clothes. Note: acclimation_max is 45 (villagerAcclimation default 45 in MobParams and config), writeup says 30: docs stale, owner question |
 | CSW-98 | PASS | 10 checks passed |
 | FBB-40 | PASS | surface dims 8.2-8.3 near-surface crystals per chunk, 99-100% chunks; snowy_plains 0; ice caves 1036 with supports packed_ice 6, snow_block 4, permafrost 2 (3 kinds >=3); frozen ocean n=44 on packed_ice 28, ice 16; no log/leaf/water |
@@ -1028,3 +1055,26 @@ looks without a user_checks.md line got one (section "Client block r1218c").
 | CQ-CS-19 | LOOK | open look 1: judge the shots |
 
 Counts: LOOK 103, PASS 10, BATCH-FAULT 3, FAIL 1
+
+## 11. Owner questions (collected at the finish doc pass, 2026-12-18)
+
+Each is a doc and code disagreement or a design choice the runners could not rule; none was fixed by guessing. Answers
+go to the plan's decisions file or the row named.
+
+| Id | Question | Evidence |
+|---|---|---|
+| CSW-96 (`temperature #81`) | Should witch hats cut Instant Damage? `WitchHats.isTick` (4a80a8053, 2026-12-12) treats `DamageSource.MAGIC` as poison or wither tick damage, so `onHurt` skips a 6-damage `/effect give instant_damage`; c96a, b, c all read health 14 (run notes, CSW-96 bullet; 8.1) | 8.1 row CSW-96 |
+| SQ-OV-02 | oven.md OV-18 says 2 honey bottles in one slot, `baking.js` takes 1 bottle + 1 honeycomb; which is right? Honey cake bottle return also needs a hand check | 8.1 row SQ-OV-02 |
+| CSW-226 | Full leather at 60 reads 74.99 in code, writeup says 67.5 | 8.1 row CSW-226 |
+| CSW-228 (`temperature #102`) | Soul sprout points drain but the body never moves: the 3 s drift pulls back the 2 points a 3 s step adds; cold_sweat.md CSW-228 and CS-195 say "10 in all on top of its drift". Fix the code (drift ordering, `BodyTemperature.soulSproutSecond`) or the doc? | 8.2 row CSW-228 |
+| EF-42 | Villager Toxin after a puffed pufferfish never seen in two runs (effects.md EF-42); product or doc? Bee, lionfish and rattlesnake hits are unproven (rewrite pass) | 8.2 row EF-42 |
+| CSW-94 | `acclimation_max` is 45 on villagers (`villagerAcclimation` 45 in MobParams and the Elements toml), cold_sweat.md says 30 | 8.3 row CSW-94 |
+| CSW-98 | cold_sweat.md CSW-98 still describes the old cold-only gear; code and user_checks.md follow CS-121 and CS-175 (every piece in every biome). Update the doc? | 8.3 note |
+| CSW-240 | cold_sweat.md says `probabilityOfRareIce` 300; the mod's maximum is 256 and 300 fails the world load. Correct the doc to 256? | 8.3 row CSW-240 |
+| CSW-22 | Cave sampling: every y-60 column of the 5 plains samples is a Terralith cave biome and no lush_caves cell is stored; fixed-seed spots, or drop the lush and y-60 checks? | 8.3 row CSW-22 |
+| `pillagers #11` | Spawn box pools (spawn_boxes.json) name only vanilla illagers and the ships' vanilla spawners are filtered; which modded types join which pools? | section 2, Misc build agent bullet |
+| `engineering-recipes #6` | IE crash after `/reload` (`Empty array?`): cause is KubeJS `IngredientTagValueMixin` while `RecipesEventJS.instance` is set; proposed Creative Compat mixin deferring `ArcRecyclingCalculator$1` listeners needs Java and a jar rebuild. Build it? | todo.csv row `engineering-recipes #6` log (2026-12-18 diagnosis) |
+
+Doc lines corrected to a ruling in this pass (no question): cold_sweat.md CSW-78 (returns after the 9 s swap cooldown,
+CS-136), CSW-230 (third day before Early Summer, CS-138), CSW-44 (netherite and Felsic read "Temperate clothing",
+`temperature #121`; echo and dragon pieces were not read).

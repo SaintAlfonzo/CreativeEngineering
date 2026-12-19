@@ -107,13 +107,14 @@
 - **New:** Hearts are drawn burning during Spicy, at the Burning level and while on fire without Fire Immunity.
 - **New:** The Thermometer hangs on a wall: right-click the side of a block; looking at it shows the surroundings' level and number. The Thermometer item is drawn upside down.
 - **New:** A client option stacks the body icon under the surroundings icon at all times; F3 also shows both.
-- **New:** Animals, villagers, undead, Nether mobs, slimes and creepers react to temperature.
+- **New:** Animals, villagers, undead, Nether mobs, slimes and creepers react to temperature. Water mobs feel their water against the water they spawn in, fish buckets keep it, and animals feel height and can freeze; animal frost needs a frozen biome or a frost block.
 - **New:** Covered water freezes slowly and thaws; frozen ocean patches freeze at a quarter of the normal rate.
 - **New:** Soul fire cools what it burns, down to warm; glass next to heat turns dirty; heat-treated glass resists it; Brewin' and Chewin' kegs use the new scale.
 - **New:** Deep snow: storms pile up to about 32 layers [8], depth slows you, falling in and climbing out take time, unprotected players freeze; 8 layers stay snow layers that look and read like a snow block [became a snow block]; layers can sit on ice.
 - **New:** Snowy fences, walls and gates hold 1 to 8 snow layers around the base, snowy slabs 1 to 4 on top. A shovel mines the snow; other tools break the block at 1 to 4 layers and the snow at 5 to 8.
 - **New:** Clothing has insulation kinds; the Sewing Table adds and removes insulation in an anvil-like menu, with a JEI tab.
-- **New:** Temperature icons sit between the health and food bars; the Thermometer shows a gauge.
+- **New:** Temperature icons sit between the health and food bars. The wall Thermometer is a half-dial gauge in Create's gauge art: the needle rises when hot and falls when cold, and looking at it shows the reading.
+- **Changed:** The Chilled and Warmed effect icons are the Chilly and Warm icons.
 - **New:** Pillagers, illagers and witches in cold biomes wear cold-weather gear. Witch hats: Novice [Apprentice] 10 % less magic damage and armor 1 [2]; Gold, Amethyst and Diamond 25 % less, armor 2, 2 and 3, toughness 1 on Amethyst and 2 on Diamond.
 - **New:** Icicles are weapons: 3.5 attack damage, 2 attack speed, with durability; Sharp Icicle is merged into them.
 - **New:** Cold structure chests hold cold-weather clothing; hot ones hold warm-weather clothing and sun hats.
@@ -125,7 +126,7 @@
 - **New:** Temperature effect icons use the new seven-level art.
 - **New:** From Minecraft 26.4: Frostbitten, the Frost effect, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
 - **New:** Closed rooms up to 12000 blocks of air hold their own temperature: heat and cold blocks, a Hearth, Boiler or Icebox warm or cool the room up to 2.5 levels; a roof halves the night's chill and the noon heat. Hearths, Boilers and Iceboxes run by themselves; a redstone signal turns them off.
-- **New:** A campfire or furnace warms a room at full strength up to 2000 blocks of air, a Hearth up to 12000, a Boiler or Icebox up to 2000.
+- **New:** A campfire or furnace warms a room at full strength up to 1000 blocks of air [2000], a Hearth up to 12000, a Boiler or Icebox up to 2000.
 - **New:** Water wets the body 25 % at the feet, 50 % one block deep and fully with the head under; rain wets it 25 % to 50 % over 3 minutes. Magma, fire and hot floors dry it at once.
 - **New:** Magma warms by distance; floors over magma are hot, warm or comfortable with 0, 1 or 2 blocks between. Snow does not lie on them.
 - **New:** A filled waterskin gives 4 drinks or cauldron levels, or turns 4 lava blocks into obsidian or cobblestone, in the Nether too.
@@ -184,6 +185,7 @@
 - **Changed:** The End has half the Overworld's gravity for every creature, item, projectile and boat, creative players and bosses included; Create's diving boots and gliding on an elytra keep Overworld gravity.
 - **Changed:** Falls in the End hurt from twice the height and each point of damage takes twice the blocks, also for horses, goats, foxes and boats [5 safe blocks, half damage].
 - **Changed:** A standing jump in the End reaches about 2.2 blocks; a crouching jump keeps the Overworld height.
+- **Removed:** Create: Gravity's falling effect, in every biome and dimension; the pack's own fall rules apply everywhere.
 
 ## Waystones <!-- icon: minecraft:compass -->
 
@@ -215,6 +217,7 @@
 - **Fixed:** Tipped Arrows and Potion Buckets pages list the Spout, Item Drain and Bottling Machine recipes.
 - **Fixed:** Create: Central Kitchen's JEI pages and ponder scenes return; the Miner's Cooking Guide no longer crashes.
 - **Fixed:** Armor Trims pages fill on the second JEI start and later [dropped].
+- **New:** JEI information pages explain the removal of backpack skins and the String Light Cord pattern.
 
 ## Storage <!-- icon: minecraft:chest -->
 
@@ -288,6 +291,8 @@
 
 - **New:** Create: Vibrant Vaults: 101 blocks, an Item Vault, a Shipping Container and a Basic Shipping Container in 16 colors, lying and upright, plus undyed ones. They work as Create item vaults, also on contraptions and trains, and every container reads "Acts as a Create vault".
 - **Changed:** A vault or container joins only blocks of the same color and type, lying or upright.
+- **Fixed:** Turning a vault or container with a wrench keeps its items [lost them].
+- **Removed:** Design n' Decor's three containers are hidden; use the Vibrant Vaults containers.
 - **New:** Recipes dye each vault and container, turn them upright and back, and convert between types in the Stonecutter.
 
 ## Test Fixes <!-- icon: minecraft:iron_boots -->
@@ -301,6 +306,8 @@
 - **Fixed:** Ghasts no longer drop tentacles. Instant Damage plus Collapsing takes 6 health [9].
 - **Fixed:** Lone villagers spawn naturally [never]. Tree-top crow nests generate in about 1 in 8 forest chunks [1 in 16]. Myrtrees rubber trees no longer generate in the 23 biomes that still had them.
 - **Fixed:** Snow drifts no longer form walls taller than a block or sit on permafrost in shallow piles.
+
+- **Fixed:** Mobs in the Nether drop their loot [dropped nothing].
 
 ## Performance <!-- icon: minecraft:elytra -->
 
