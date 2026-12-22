@@ -210,8 +210,9 @@ before), only when an input changed: the result is cached on the input hashes in
     to `biome_config.json` only when they change. Results are cached on the input files' hashes, so a `/reload` with no
     edit costs a hash. The last clean solve is also kept in `generation_scripts/worldgen/biome_layout_cache.json.gz`
     (ships with the pack; key adds a hash of the solver's class files), so a new launch reads it back instead of
-    solving. Delete the file to force a solve; a changed config, baseline, sample, solver setting or Creative Common solver
-    re-solves on its own and rewrites it. Log line on a hit: `inputs unchanged, reusing the last solve (disk)`.
+    solving. Deleting the instance file does not force a solve: `WorldgenFiles.readGzipText` then reads the copy inside the
+    Creative Common jar. Any edit to `biome_config.json` (the key hashes its raw text) forces one; a changed config,
+    baseline, sample, solver setting or Creative Common solver re-solves on its own and rewrites it. Log line on a hit: `inputs unchanged, reusing the last solve (disk)`.
 - **Applying it:** `biome_overrides.js` calls the tuner in `ServerEvents.highPriorityData` (fires during world load,
   world creation included) and adds the files to KubeJS's top-priority virtual datapack, above Terralith and Nullscape.
   Nothing is written to `kubejs/data`.

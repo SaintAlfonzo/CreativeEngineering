@@ -960,7 +960,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 - **WL-37** Silk Touch tag: after `/reload`, no `[wthit-silk-touch]` error in `logs/latest.log`. Look at glass, ice, a grass block, iron ore and stone -> a Silk Touch book and "Needs Silk Touch"; dirt, oak log, oak leaves and an iron block -> no line. | [wthit_lines.md](../wthit_lines.md)
 - **WL-41** Barriers, operator: as an op (or single player with cheats), `/setblock ~ ~ ~2 minecraft:barrier`, look at it -> WTHIT shows "Barrier". Same for `structure_void`. | [wthit_lines.md](../wthit_lines.md)
 - **SQ-CDQ-07** WTHIT on hemp, a salmonberry bush, a Veggies crop; set `wthitCropLine = false`, restart -> "Growth" line first; gone after. | [creative_delight.md](../creative_delight.md)
-- **CQ-WT-02** Look at wheat in mid spring and mid winter in plains, then under greenhouse glass -> "Fertile: Spring", "Offseason: Winter, Dry"; green "Fertile here" in spring, red "Offseason here" in winter, gone under glass (WL-39, WL-40). | [wthit_lines.md](../wthit_lines.md)
+- **CQ-WT-02** Look at wheat in mid spring and mid winter in plains, then under greenhouse glass -> "Fertile: Spring", "Offseason: Winter, Frozen, Arid" (DF40); green "Fertile here" in spring, red "Offseason here" in winter, gone under glass (WL-39, WL-40). | [wthit_lines.md](../wthit_lines.md)
 - **CQ-WT-01** Look at glass holding a Silk Touch pickaxe, then a plain one -> the Silk Touch line goes, then is back (WL-38). | [wthit_lines.md](../wthit_lines.md)
 - **CQ-WT-03** On a server, look at a barrier and a structure void; `/deop` yourself, then `/op` -> hidden after deop, shown again without a relog (WL-42). | [wthit_lines.md](../wthit_lines.md)
 

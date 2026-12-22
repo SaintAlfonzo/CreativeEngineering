@@ -380,8 +380,8 @@ TreeChop ship WTHIT plugins.
   `WthitRemainderBuffer`, `WthitSheared`, `WthitSilkTouch`, `WthitCropSeasons`, `WthitOperatorBlocks`.
 - Silk Touch list: [tools/gen_silk_touch_blocks.py](../tools/gen_silk_touch_blocks.py) ->
   `kubejs/generation_scripts/wthit/silk_touch_blocks.json` -> [wthittags.js](../kubejs/data/creativecommon/kubejs/tags/wthittags.js).
-- Sheared grass blocks in the ports: [LushGrassBlock.java](../development/backportedVintage/src/main/java/net/ribs/vintagedelight/block/custom/LushGrassBlock.java),
-  [SpreadableGrassSlabBlock.java](../development/backportedVinery/src/main/java/net/satisfy/vinery/core/block/SpreadableGrassSlabBlock.java).
+- Sheared grass blocks in the ports: [LushGrassBlock.java](../development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/LushGrassBlock.java),
+  [SpreadableGrassSlabBlock.java](../development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/SpreadableGrassSlabBlock.java).
 - [state_lines.json](../development/creativeCompat/src/main/resources/assets/creativecompat/state_lines.json).
 - [KegWthit.java](../development/backportedBrewin/src/main/java/umpaz/brewinandchewin/integration/wthit/KegWthit.java).
 - [devtools/WthitIconDump.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/devtools/WthitIconDump.java) -> `kubejs/exported/wthit_icons.json` -> [tools/wthit_icon_audit.py](../tools/wthit_icon_audit.py).
@@ -508,8 +508,8 @@ Line-specific tests elsewhere: BR-44 to BR-47 ([blockrunner.md](blockrunner.md))
 - [ ] **WL-37 Silk Touch tag:** *Tag half: scratch server PASSED r1031 (2026-10-31, SQ-WT-01).* after `/reload`, no `[wthit-silk-touch]` error in `logs/latest.log`. Look at glass, ice, a grass block, iron ore and stone -> a Silk Touch book and
   "Needs Silk Touch"; dirt, oak log, oak leaves and an iron block -> no line.
 - [ ] **WL-38 Silk Touch held:** hold a Silk Touch pickaxe -> the line goes on all five; a plain pickaxe -> it is back.
-- [ ] **WL-39 Seasons line:** wheat -> "Fertile: Spring" and "Offseason: Winter, Dry" under Growth; tobacco -> "Fertile:
-  Summer, Dry" and "Offseason: Winter"; an oak sapling and kelp -> no line.
+- [ ] **WL-39 Seasons line:** wheat -> "Fertile: Spring" and "Offseason: Winter, Frozen, Arid" under Growth; tobacco ->
+  "Fertile: Summer, Dry" and "Offseason: Winter, Frozen" (Frozen and Arid on both lines, DF40); an oak sapling and kelp -> no line.
 - [ ] **WL-40 Here line:** in a temperate plains biome, `/season set early_spring`; the wheat -> green "Fertile here: grows
   faster". `/season set mid_winter` -> red "Offseason here: grows slower"; glass (any `sereneseasons:greenhouse_glass`
   block) a few blocks above -> green "Greenhouse: preventing offseason debuff". `/season set mid_summer` -> no here line. Wheat in a jungle in

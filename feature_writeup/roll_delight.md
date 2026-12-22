@@ -139,8 +139,9 @@ so on), not as a special recipe. The upstream recipe (2 iron + 3 gold ingots + g
   tier in [food.md](food.md), not the upstream 12 / 1.2. Same plating, never-canned and stack rules as the other golden foods.
 - **Values (2026-11-04, plan_meals_rolls_bbq.md B3):** the golden rule of [food.md](food.md) 3.16 on the Rice Roll (14 / 0.6):
   x2 hunger capped at 20, modifier kept, so **20 / 0.6**, applied by the `PAIRS` map of CD `goldenfood/golden_values.js`
-  (the member registers the same numbers). Slice static **10 / 0.5** (half the roll, the Rice Roll's own ratio). No effects,
-  not always edible, stack 64 on both. The Golden Dried Kelp value and effect copy (`roll_delight/food_values.js`) is gone.
+  (the member registers the same numbers). Slice static **10 / 0.5** (half the roll, the Rice Roll's own ratio). Always
+  edible, as all golden food (plan_1.3.1.md R4-2, owner, 2026-12-05); Nourishment from the golden comfort rule (ROLL-25);
+  stack 64 on both. The Golden Dried Kelp value and effect copy (`roll_delight/food_values.js`) is gone.
 - **Slice not gildable:** made only by cutting the Golden Roll; no `goldenGild` / `goldenEnchant` names it (checked 2026-11-04).
 - **No enchanted tier** unless the Golden Food rules create one for every golden food (`goldenEnchant`); nothing added for the roll.
 - Chopsticks row (Night Vision) keeps the slice.

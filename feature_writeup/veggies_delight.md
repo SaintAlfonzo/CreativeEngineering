@@ -618,8 +618,8 @@ Food and recipes
   stuffed bell peppers are unchanged.
 - [ ] **VD-50:** Sweet potato dough gives no bread in a furnace, smoker or campfire; it bakes to bread in the Oven on a
   baking sheet (1, 3, 6).
-- [ ] **VD-51:** Zucchini Quiche (3.3 R4): one shaped recipe on a pie crust (roasted zucchini x3, milk or any cheese, cooked
-  meat), not in the mechanical crafter; the assembly on a pie crust still works. Vegan Pizza (R5): bottom row dough,
+- [ ] **VD-51:** Zucchini Quiche (`merges/dishes #8`, replaces 3.3 R4): a baking recipe in the oven with a pie tin (pie
+  crust, cheese wedge, milk, egg, 2 roasted zucchini), no grid or assembly recipe. Vegan Pizza (R5): bottom row dough,
   tomato sauce, dough with bell pepper, vegetable, onion above (any dough); an assembly on dough makes it.
 - [ ] **VD-52:** Stuffed zucchinis (R6): an assembly on a roasted zucchini makes the boat (cooked meat, 250 mB milk) and the
   bowl (2 roasted zucchini, cooked meat, tomato sauce); the grid and pot recipes are unchanged.
