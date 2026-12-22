@@ -196,13 +196,13 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## SQ-FGD-20 | A tamed wolf fed a truffle walks to buried truffle dirt and barks there (then stops and may wander); the truffle is kept
 @group A
-@commands truffle dirt in the floor 9 blocks from a tamed wolf (any owner id); a bot holding one truffle interacts with the wolf; read the wolf's ForgeData; `cdevtest tickwarp 15` and `cdevtest entities` at the truffle dirt, 10 times (150 ticks)
+@commands truffle dirt in the floor 9 blocks from a wolf tamed to the bot; a bot holding one truffle interacts with the wolf, then waits halfway; read the wolf's ForgeData; `cdevtest tickwarp 15` and `cdevtest entities` at the truffle dirt, 10 times (150 ticks)
 @pass the interact answers SUCCESS or CONSUME with the truffle still held (1); the wolf carries `fungidelight.dog_hunting_timer`; within 150 ticks one read finds the wolf within 2 blocks of the spot above the truffle dirt (it barks 2 s, ends the hunt and may wander off: fungi_delight.md 2.3); the truffle dirt is still there (FGD-08). LOOK (client, CQ): the bark and scratch particles
-@fails `ModEntitiesEvents.onDogInteract` (`fungidelight:truffles` tag), `DogTruffleHuntGoal` (12 x 4 search, goal 6 added on join)
+@fails `ModEntitiesEvents.onDogInteract` (`fungidelight:truffles` tag), `DogTruffleHuntGoal` (12 x 4 search, goal 6 added on join); a sitting wolf = its owner is not online (the sit goal runs, batch)
 @jars creativedelight
 @sources feature_writeup/fungi_delight.md
 @code development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/event/ModEntitiesEvents.java development/creativeDelight/members/fungi/src/main/java/net/mehdinoui/fungidelight/common/entity/ai/wolf/DogTruffleHuntGoal.java
-@reviewed 2026-12-04
+@reviewed 2026-12-22
 @from FGD-08
 pace 0.3
 > gamerule doMobSpawning false
@@ -218,6 +218,10 @@ sleep 5
 > effect clear fg20
 > pbot pickup fg20 off
 > summon minecraft:wolf 56101.5 -60 52016.5 {Owner:[I;1,2,3,4],Sitting:0b,PersistenceRequired:1b,Tags:["fg20w"]}
+# the bot owns the wolf: with an absent owner vanilla SitWhenOrderedToGoal (priority 2) sits it and holds MOVE, so the
+# hunt goal (6) never ran (r1209ff, r1218s1). The bot then waits within 10 blocks of both (no FollowOwnerGoal, also 6)
+> data modify entity @e[type=minecraft:wolf,tag=fg20w,limit=1] Owner set from entity fg20 UUID
+expect Modified entity data of Wolf
 sleep 1
 > pbot inv fg20 clear
 > pbot inv fg20 set 0 fungidelight:truffle 1
@@ -226,7 +230,7 @@ sleep 1
 expect verb=pbot\.interact bot=fg20 target=minecraft:wolf hand=main held_before=fungidelight:truffle\*1 result=(SUCCESS|CONSUME) held_after=fungidelight:truffle\*1\b
 > data get entity @e[type=minecraft:wolf,tag=fg20w,limit=1] ForgeData
 expect has the following entity data: .*dog_hunting_timer
-> tp fg20 56120.5 -60 52028.5
+> tp fg20 56104.5 -60 52012.5
 > cdevtest tickwarp 15
 waitlog verb=tickwarp .*end=done 60
 > cdevtest entities 56108 -60 52008 2 type=minecraft:wolf

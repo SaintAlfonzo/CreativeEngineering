@@ -120,10 +120,11 @@ srv> forceload remove 71032 0 71047 15
 
 ## CQ-SRM-04 | Wading 5 snow layers and standing on a snowy poppy on a dedicated server: no rubber-banding (SRM-24)
 @group client
-@commands pair run, survival: a strip of 5-layer snow and a poppy covered by snow (`/cdevtest use` with snow on the poppy); the client walks across the snow and stops on the poppy
+@commands pair run, survival, inventory cleared (no boots): a strip of 5-layer snow and a poppy covered by snow (`/cdevtest use` with snow on the poppy); the client walks across the snow and stops on the poppy
 @pass no "moved wrongly" or "moved too quickly" on the server; the client's final `player_pos` y matches the snowy poppy's collision top (the server's `cdevtest state` shape top) within 0.01 (LOOK the two numbers)
-@fails Snow! Real Magic's snowy plant collision differs between the sides (client model vs server shape)
+@fails Snow! Real Magic's snowy plant collision differs between the sides (client model vs server shape); a stop at x 71065.7 (the strip's edge) = the client wears warm boots: leather boots stand on the snow's top (5 layers 0.625, over the 0.6 step; snow_real_magic.md, SnowLayers.standsOn), so the walk needs a jump. r1211w3b and r1218c stopped there: the pair client had the starter kit's leather boots (batch, fixed 2026-12-22 with the clear)
 @from SRM-24
+@reviewed 2026-12-22
 @code feature_writeup/snow_real_magic.md
 srv> op @a
 srv> forceload add 71064 0 71079 15
@@ -135,6 +136,8 @@ srv> setblock 71077 101 6 minecraft:poppy
 srv> cdevtest use 71077 101 6 held=minecraft:snow face=up
 srv> cdevtest state 71077 101 6
 srv:expect verb=state .*snowrealmagic
+srv> clear @a
+srv> effect clear @a
 srv> tp @a 71065 101 6 -90 0
 srv> gamemode survival @a
 sleep 3

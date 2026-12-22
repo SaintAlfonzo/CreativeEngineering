@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativedelight.compat.incubation.goldenegg;
 
 import com.SaintAlfonzo.creativedelight.CDConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Mob;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
@@ -71,8 +73,11 @@ public final class GoldenGooseEgg {
 			public boolean standable(int dx, int dy, int dz) {
 				BlockPos feet = base.offset(dx, dy, dz);
 				BlockPos below = feet.below();
-				return free(feet) && free(feet.above())
-						&& !level.getBlockState(below).getCollisionShape(level, below).isEmpty();
+				VoxelShape floor = level.getBlockState(below).getCollisionShape(level, below);
+				// A fence or wall top is no floor: its collision reaches 1.5 up into the cell above, which the
+				// line-of-sight clip never tests (it reads each cell's own block), so a pen's fence top was a
+				// wall-free, reachable spot outside the ring (SQ-NE-08, row incubation-nests #1)
+				return free(feet) && free(feet.above()) && !floor.isEmpty() && floor.max(Direction.Axis.Y) <= 1.0;
 			}
 
 			@Override

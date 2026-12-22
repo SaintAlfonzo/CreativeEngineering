@@ -107,7 +107,7 @@ look no grass slab around the walls; the large-ruins cluster looks the same (ST-
 @pass `SWAP` (default): no basalt or calcite showing; geodes that reach the floor are mounds of the floor's own sand / gravel, amethyst only in the opening; then set `floorPatch = "CUT"`, restart, a fresh square: geodes cut flush, rim in the floor block; prismarine geodes (Geode Plus) untouched in both (ST-305)
 @fails basalt still showing: `floorPatch` OFF or the RETURN injector failed (mixin error in latest.log); air pocket under water: `patchColumn` water rule
 @from batches/r1031/w3_terrain.qb
-@reviewed 2026-12-17
+@reviewed 2026-12-22
 > execute positioned 0 70 0 run locate biome minecraft:deep_ocean
 waitlog nearest minecraft:deep_ocean is at 300
 capture GO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -117,30 +117,36 @@ capture GO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 waitlog Task finished 1800
 > forceload add {GO1-64} {GO3-64} {GO1+63} {GO3+63}
 sleep 20
-# 2026-12-04: the sample held no geode, so its zeros proved nothing: five are placed at the sea floor
+# 2026-12-04: the sample held no geode, so its zeros proved nothing: geodes are placed at y 34 (deep ocean floor)
+# 2026-12-22: r1217bf read 0 amethyst, calcite and basalt in y 20 to 63 after 4 'Placed': an ocean geode moves down until
+# its top is under lowestFloorY - clearance (-8 - 2, origin about -26 to -34: OceanGeodes.placeLowered), and only
+# stayShare 0.1 keeps its height; the sample stopped at y 20. Now: two geodes at the default share, counted in y -64
+# to 19 by #minecraft:crystal_sound_blocks (moved) and y 20 to 63 by amethyst_block; then stayShare 1.0, three more that
+# all keep their height and get the floor patch (the client block flies them)
 > place feature minecraft:amethyst_geode {GO1-40} 34 {GO3-40}
 > place feature minecraft:amethyst_geode {GO1+40} 34 {GO3-40}
+expect Placed "?minecraft:amethyst_geode
+> cdevtest count {GO1-56} -64 {GO3-56} {GO1-25} 19 {GO3-25} #minecraft:crystal_sound_blocks
+> cdevtest count {GO1+24} -64 {GO3-56} {GO1+55} 19 {GO3-25} #minecraft:crystal_sound_blocks
+expect verb=count block=#minecraft:crystal_sound_blocks n=[1-9]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.ocean_geodes stayShare 1.0
+waitlog \[creativecommon\] creativeworldgen-common.toml reloaded 30
 > place feature minecraft:amethyst_geode {GO1-40} 34 {GO3+40}
 > place feature minecraft:amethyst_geode {GO1+40} 34 {GO3+40}
 > place feature minecraft:amethyst_geode {GO1} 34 {GO3}
-expect Placed "?minecraft:amethyst_geode
+> cdevtest count {GO1-56} 20 {GO3+24} {GO1-25} 63 {GO3+55} minecraft:amethyst_block
+> cdevtest count {GO1+24} 20 {GO3+24} {GO1+55} 63 {GO3+55} minecraft:amethyst_block
+> cdevtest count {GO1-16} 20 {GO3-16} {GO1+15} 63 {GO3+15} minecraft:amethyst_block
 expect verb=count block=minecraft:amethyst_block n=[1-9]
-# 128 x 128 sample at the square centre in four 64 x 44 x 64 tiles (the box limit is 262144 blocks)
-> cdevtest count {GO1-64} 20 {GO3-64} {GO1-1} 63 {GO3-1} minecraft:calcite
-> cdevtest count {GO1} 20 {GO3-64} {GO1+63} 63 {GO3-1} minecraft:calcite
-> cdevtest count {GO1-64} 20 {GO3} {GO1-1} 63 {GO3+63} minecraft:calcite
-> cdevtest count {GO1} 20 {GO3} {GO1+63} 63 {GO3+63} minecraft:calcite
-> cdevtest count {GO1-64} 20 {GO3-64} {GO1-1} 63 {GO3-1} minecraft:smooth_basalt
-> cdevtest count {GO1} 20 {GO3-64} {GO1+63} 63 {GO3-1} minecraft:smooth_basalt
-> cdevtest count {GO1-64} 20 {GO3} {GO1-1} 63 {GO3+63} minecraft:smooth_basalt
-> cdevtest count {GO1} 20 {GO3} {GO1+63} 63 {GO3+63} minecraft:smooth_basalt
-> cdevtest count {GO1-64} 20 {GO3-64} {GO1-1} 63 {GO3-1} minecraft:amethyst_block
-> cdevtest count {GO1} 20 {GO3-64} {GO1+63} 63 {GO3-1} minecraft:amethyst_block
-> cdevtest count {GO1-64} 20 {GO3} {GO1-1} 63 {GO3+63} minecraft:amethyst_block
-> cdevtest count {GO1} 20 {GO3} {GO1+63} 63 {GO3+63} minecraft:amethyst_block
+# what shows on the sea floor around the kept geodes (calcite and basalt under the floor stay: the patch only swaps the
+# shell from the old floor up, so these are not zero by design; the look is the client fly)
+> cdevtest count {GO1-56} 20 {GO3+24} {GO1-25} 63 {GO3+55} minecraft:calcite
+> cdevtest count {GO1+24} 20 {GO3+24} {GO1+55} 63 {GO3+55} minecraft:calcite
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.ocean_geodes stayShare 0.1
+waitlog \[creativecommon\] creativeworldgen-common.toml reloaded 30
 > forceload remove {GO1-64} {GO3-64} {GO1+63} {GO3+63}
 reject verb=\S+ .*done=0
-look the verb=count lines give n and on= (what each stands on); calcite and smooth basalt seen from the water (first block below water) should be about 0: fly 5 geode spots in the client block for the look (ST-305); prismarine geodes untouched. count reads loaded chunks only (skipped_columns 0 means the sample was loaded) Chunky while they are still loaded, else forceload the box first
+look moved: a crystal_sound_blocks count of 1 or more under y 20 for the two default-share geodes (1 in 100 that both keep their height: rerun); kept: amethyst_block 1 or more in y 20 to 63 for each placed one (a 'Failed to place feature' spot gives 0); SWAP itself (no basalt or calcite showing from the water, sand or gravel mounds, amethyst only in the opening) is the client fly of the kept spots {GO1-40} {GO3+40}, {GO1+40} {GO3+40}, {GO1} {GO3} (ST-305); count reads loaded chunks only (skipped_columns 0 = loaded)
 
 ## SQ-TER-07 | ported structure datapacks stay in terrain_adaptation/soft and template_trim; absent-mods list drops them
 @phase worldgen

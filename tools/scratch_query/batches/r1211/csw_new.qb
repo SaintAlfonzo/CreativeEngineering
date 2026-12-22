@@ -747,10 +747,11 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-87 | Sticky fluids: feet in honey = slime leggings and boots; eyes in honey = a full slime set; with a full set worn it adds nothing
 @group A
-@commands X=50 (comfortable), noon; bots c87a feet in create:honey, c87b slime leggings and boots on dry stone, c87c in honey 2 deep (eyes in), c87d full slime set dry, c87e full slime set feet in honey; target_temperature after 5 s; then c87a out on stone, read again
-@pass LOOK: c87a = c87b; c87c = c87d; c87e = c87d; c87a's second read back to the bare value (about 50). The recolored dripping overlay is not built (owner art)
+@commands X=50 (comfortable), noon; bots c87a feet in create:honey, c87b slime boots on dry stone, c87c in honey 2 deep (eyes in), c87d full slime set dry, c87e full slime set feet in honey, c87f slime leggings and boots on dry stone; target_temperature after 5 s; then c87a, c87c and c87e out on stone (Sticky I, II, I), read again
+@pass LOOK: in the fluid its own heat applies, no slime share (CS-164): c87c = 67.5, c87a between 50 and 67.5; out: c87a = c87b (Sticky I = slime boots), c87c = c87f (Sticky II = slime leggings and boots), c87e = c87d (a full slime set plus Sticky adds nothing). Fixed 2026-12-22: the r1218 row compared inside the fluid (c87e = c87d), where the fluid's heat warms under the armor; headless values 58.75, 57.5 (f), 65 (d), 76.75 (e in), 53.75 (a out)
 @fails ClothingRules.sticky, Wetness.stickyContact (temperature #74), fluid tag creativeatmosphere:sticky (create:honey in it); all equal = slime family not tagged
 @from CSW-87
+@reviewed 2026-12-22
 pace 0.5
 > forceload add 18784 17000 18799 17015
 > gamerule doDaylightCycle false
@@ -773,14 +774,15 @@ waitlog \[cdevreload\] elements: 30
 > pbot spawn c87c 18792.5 61 17002.5 minecraft:overworld survival
 > pbot spawn c87d 18792.5 63 17008.5 minecraft:overworld survival
 > pbot spawn c87e 18796.5 62 17002.5 minecraft:overworld survival
+> pbot spawn c87f 18795.5 63 17008.5 minecraft:overworld survival
 sleep 4
 > clear c87a
 > clear c87b
 > clear c87c
 > clear c87d
 > clear c87e
+> clear c87f
 > effect give c87c minecraft:water_breathing 120 0 true
-> item replace entity c87b armor.legs with immersive_armors:slime_leggings
 > item replace entity c87b armor.feet with immersive_armors:slime_boots
 > item replace entity c87d armor.head with immersive_armors:slime_helmet
 > item replace entity c87d armor.chest with immersive_armors:slime_chestplate
@@ -790,27 +792,35 @@ sleep 4
 > item replace entity c87e armor.chest with immersive_armors:slime_chestplate
 > item replace entity c87e armor.legs with immersive_armors:slime_leggings
 > item replace entity c87e armor.feet with immersive_armors:slime_boots
+> item replace entity c87f armor.legs with immersive_armors:slime_leggings
+> item replace entity c87f armor.feet with immersive_armors:slime_boots
 > cdevtest tickwarp 100
 waitlog verb=tickwarp end=done ticks=100 120
-> say CSW87 a b c d e
+> say CSW87 a b c d e f
 > data get entity c87a ForgeData."creativeatmosphere:target_temperature"
 > data get entity c87b ForgeData."creativeatmosphere:target_temperature"
 > data get entity c87c ForgeData."creativeatmosphere:target_temperature"
 > data get entity c87d ForgeData."creativeatmosphere:target_temperature"
 > data get entity c87e ForgeData."creativeatmosphere:target_temperature"
+> data get entity c87f ForgeData."creativeatmosphere:target_temperature"
 > tp c87a 18786.5 63 17008.5
+> tp c87c 18786.5 63 17012.5
+> tp c87e 18792.5 63 17012.5
 > cdevtest tickwarp 100
 waitlog verb=tickwarp end=done ticks=100 120
-> say CSW87 a out
+> say CSW87 out a c e
 > data get entity c87a ForgeData."creativeatmosphere:target_temperature"
+> data get entity c87c ForgeData."creativeatmosphere:target_temperature"
+> data get entity c87e ForgeData."creativeatmosphere:target_temperature"
 expect verb=tag kind=fluid tag=creativeatmosphere:sticky n=\d+ ids=\S*create:honey
-count (c87a|c87b|c87c|c87d|c87e) has the following entity data: -?\d+(\.\d+)?d$ == 6
-look CSW-87: a = b; c = d; e = d; a out about 50
+count (c87a|c87b|c87c|c87d|c87e|c87f) has the following entity data: -?\d+(\.\d+)?d$ == 9
+look CSW-87: c = 67.5, a between 50 and 67.5; out: a = b, c = f, e = d
 > pbot remove c87a
 > pbot remove c87b
 > pbot remove c87c
 > pbot remove c87d
 > pbot remove c87e
+> pbot remove c87f
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30

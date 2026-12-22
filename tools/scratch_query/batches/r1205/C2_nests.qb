@@ -10,6 +10,7 @@
 @@jars creativedelight
 @@sources feature_writeup/nests.md
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation development/creativeDelight/src/main/resources/assets/creativedelight
+@@prep spawn-animals=true
 @@table
 ## SQ-NE-01 | an adult emu lays in its nest, not on the ground; a filled nest gives one egg; a hoe breaks it (NE-03, NE-08)
 @group A
@@ -20,7 +21,7 @@
 @jars creativedelight
 @sources feature_writeup/nests.md
 @from feature_writeup/nests.md NE-03 NE-08
-@reviewed 2026-12-11
+@reviewed 2026-12-22
 > gamerule doMobSpawning false
 > forceload add 6848 6400 6879 6431
 sleep 2
@@ -31,6 +32,8 @@ sleep 2
 > fill 6851 -60 6403 6855 -58 6407 minecraft:air
 > setblock 6853 -60 6405 creativedelight:emu_nest
 > summon alexsmobs:emu 6852.5 -60 6404.5 {PersistenceRequired:1b,Age:0,Tags:["ne01e"]}
+# r1209ff, r1212L, r1218s2: the emu was gone 3 s after the summon, no death line: those steps booted with
+# spawn-animals=false, and vanilla ServerLevel discards every Animal on its first tick then (batch; @@prep above)
 sleep 1
 > cdevtest entities 6853 -60 6405 4 type=alexsmobs:emu
 expect verb=entities n=1 by_type=alexsmobs:emu:1\b

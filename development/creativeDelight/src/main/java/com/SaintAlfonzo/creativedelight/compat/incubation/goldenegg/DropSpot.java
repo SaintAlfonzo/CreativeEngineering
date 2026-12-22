@@ -21,7 +21,7 @@ public final class DropSpot {
 
 	/** What the level looks like, by offset from the goose's block. */
 	public interface Probe {
-		/** Feet and head free (no collision, no fluid) and something to land on below. */
+		/** Feet and head free (no collision, no fluid) and something to land on below, at most a block high (no fence or wall top). */
 		boolean standable(int dx, int dy, int dz);
 
 		/** Counts as a wall. */

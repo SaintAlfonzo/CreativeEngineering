@@ -495,6 +495,11 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   once under lag). Superflat plains is `seasonless` (50 all year): rows that need cold set `temperature.climate
   seasonless` per row and reset it. A joining bot gets the starter kit (leather boots) about 5 s later: `sleep 6`
   then `clear` for a bare body (r1206cs).
+- **Tamed mob with an absent owner sits** (r1222 prep, SQ-FGD-20, SQ-CAT-07): vanilla `SitWhenOrderedToGoal.canUse` is
+  true when the owner is not online, so an `Owner:[I;1,2,3,4]` wolf or cat holds MOVE and never runs a lower-priority goal
+  (truffle hunt, breeding). Make a bot the owner (`data modify entity @s Owner set from entity BOT UUID`) and keep it near.
+- **`spawn-animals=false` discards summoned Animals** (r1222 prep, SQ-NE-01, CSW-86): `ServerLevel.shouldDiscardEntity`
+  drops every Animal on its first tick, with no death line. Rows that summon animals need `@@prep spawn-animals=true`.
 
 ## Bots and fake players
 - (r1210u) A fake player cannot pass through an Immersive Portals portal: IP moves a player when its client reports the

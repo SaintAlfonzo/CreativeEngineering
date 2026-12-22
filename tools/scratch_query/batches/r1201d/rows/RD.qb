@@ -8051,15 +8051,16 @@ expect has the following entity data: \[I;
 @family server/entities/mobs
 @feature cozy_cats
 @group A
-@commands Three pens with two tamed Cozy cats in love each, 20 s
-@pass a kitten in each pen (no opposite-gender rule)
-@fails config `genderSystemEnabled`
+@commands Three pens with two tamed Cozy cats in love each, owned by the bot ct7 standing beside them, 20 s
+@pass a kitten in each pen (gender off, any two tamed cats breed: PET-60, cozy_cats.md 10.1)
+@fails config `genderSystemEnabled` (off since 2026-12-18), `CozyCatEntityMixin` canMate. No kitten in r1217bf: the cats' owner was an absent UUID [1,2,3,4], so vanilla SitWhenOrderedToGoal (priority 1, owner null = sit) held MOVE and BreedGoal (10) never ran; the bot is the owner since 2026-12-22 (batch)
 @jars creativecompat
-@reviewed 2026-12-04
+@reviewed 2026-12-22
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin kubejs/data/creativedelight/kubejs/cozys-improved-cats kubejs/data/creativedelight/kubejs/cozys_improved_cats
 > forceload add 41296 41200 41327 41215
 > pbot spawn ct7 41307.5 -60 41210.5 minecraft:overworld survival
 sleep 2
+> clear ct7
 > fill 41300 -60 41203 41303 -59 41206 minecraft:glass
 > fill 41301 -60 41204 41302 -59 41205 minecraft:air
 > summon cozys-improved-cats:improved_cat 41301.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
@@ -8072,6 +8073,8 @@ sleep 2
 > fill 41311 -60 41204 41312 -59 41205 minecraft:air
 > summon cozys-improved-cats:improved_cat 41311.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
 > summon cozys-improved-cats:improved_cat 41312.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
+> execute as @e[type=cozys-improved-cats:improved_cat,tag=ct7] run data modify entity @s Owner set from entity ct7 UUID
+count Modified entity data of == 6
 sleep 20
 > execute positioned 41302 -60 41205 if entity @e[type=cozys-improved-cats:improved_cat,tag=!ct7,distance=..2.5] run say ct7 kitten 1
 > execute positioned 41307 -60 41205 if entity @e[type=cozys-improved-cats:improved_cat,tag=!ct7,distance=..2.5] run say ct7 kitten 2
