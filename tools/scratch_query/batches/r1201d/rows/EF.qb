@@ -157,24 +157,43 @@ look at least half the eugene:undead_castle lines end "-> kept" across both squa
 
 ## SQ-EF-08 | metas inland build with short parts; at the beach not placed; survive a restart
 @group B
-@commands toml `[worldgen.meta_structures] log = true`; `/place structure creativeworldgen:meta/farmers_camp` (then `house_camp`, `ruin_scatter`) about 40 blocks inland from the spawn beach (-80 100 -16), and at the beach itself; then save, stop, start, rejoin a built one
-@pass inland: the meta builds, its log line has `short:` for the part that met the coast; at the beach: `not placed, no anchor fits` as before; any `dropped K of N parts` earth-fill line names satellite ids; after the restart the meta loads with no error and `/locate structure` finds it (ST-241)
+@commands toml `[worldgen.meta_structures] log = true`; locate the beach nearest 1792 -2208, then the plains nearest that beach (inland, next to the coast); forceload both and wait for the replies; `/place structure creativeworldgen:meta/farmers_camp` (then `house_camp`, `ruin_scatter`) on the plains spot and `farmers_camp` on the beach, each reply waited for; then save, stop, start, rejoin a built one
+@pass inland: the meta builds (`Generated structure` reply), its meta log line has `short:` for a part that met the coast (look); at the beach: `not placed, no anchor fits` as before; any `dropped K of N parts` earth-fill line names satellite ids; after the restart the meta loads with no error and `/locate structure` finds it (ST-241)
 @fails meta still `not placed`: `keepShortParts` false in the toml; error on load: `MetaStructure.withParts` index ranges
 @from batches/r1031/w1_earthfill.qb
-# seed 8675309: x -80..-40 z -16..100 is ocean / beach (r1031); inland = plains near 1762 -3249, beach near 1792 -2208
-# r1210u: /place structure needs the chunks loaded (prescreen: unloaded)
-> forceload add 1632 -3296 1888 -3104
-> forceload add 1744 -2256 1840 -2160
-sleep 20
-> execute positioned 1840 100 -3249 run place structure creativeworldgen:meta/farmers_camp
-> execute positioned 1762 100 -3150 run place structure creativeworldgen:meta/house_camp
-> execute positioned 1680 100 -3249 run place structure creativeworldgen:meta/ruin_scatter
-> execute positioned 1792 100 -2208 run place structure creativeworldgen:meta/farmers_camp
-# r1210u: the row ended 34 s in with worldgen still running and no beach result; wait, and accept the keepShort wording
-sleep 60
-bootexpect (?i)\[meta.*short:
+@reviewed 2026-12-22
+# r1222 prep (2026-12-22), third fault rewrite: r1210u and r1210ur (row log perf/runs/r1210ur/s04_res/rows/SQ-EF-08.log)
+# hold no reply to the forceloads and no /place reply: 1107 lines, all Worker-Main chunk generation after the first,
+# the row ended 94 s in. The 192-chunk inland box generates on the server thread (as SQ-EFB-14, SQ-FSD-05), so the
+# fixed sleeps ended before the console reached the commands. Now every forceload and /place waits for its reply.
+# The old inland spots (1762 -3249) were 1000 blocks from the beach, so no part could meet a coast (ST-241 wants about
+# 40 blocks from a beach): the row locates the beach and the plains next to it instead. `short:` is a look (a meta
+# whose parts all fit is no failure); the gates are the replies, a built inland meta and the beach `not placed`.
+> execute positioned 1792 100 -2208 run locate biome minecraft:beach
+waitlog nearest minecraft:beach is at|Could not find 300
+capture BE nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {BE1} 100 {BE3} run locate biome minecraft:plains
+waitlog nearest minecraft:plains is at|Could not find 300
+capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {BE1-64} {BE3-64} {BE1+64} {BE3+64}
+waitlog Marked \d+ chunks in minecraft:overworld from 900
+> forceload add {PL1-128} {PL3-128} {PL1+128} {PL3+128}
+waitlog Marked \d+ chunks in minecraft:overworld from 900
+> execute positioned {PL1} 100 {PL3} run place structure creativeworldgen:meta/farmers_camp
+waitlog Generated structure|Failed to place structure|That position is not loaded 600
+> execute positioned {PL1} 100 {PL3} run place structure creativeworldgen:meta/house_camp
+waitlog Generated structure|Failed to place structure|That position is not loaded 600
+> execute positioned {PL1} 100 {PL3} run place structure creativeworldgen:meta/ruin_scatter
+waitlog Generated structure|Failed to place structure|That position is not loaded 600
+> execute positioned {BE1} 100 {BE3} run place structure creativeworldgen:meta/farmers_camp
+waitlog Generated structure|Failed to place structure|That position is not loaded 600
+> forceload remove {BE1-64} {BE3-64} {BE1+64} {BE3+64}
+> forceload remove {PL1-128} {PL3-128} {PL1+128} {PL3+128}
+reject That position is not loaded
+expect Generated structure "creativeworldgen:meta/(farmers_camp|house_camp|ruin_scatter)"
+expect Failed to place structure
 expect not placed, no (anchor fits|satellite fitted)
-look after this batch: save-all, stop, boot, then "locate structure creativeworldgen:meta/farmers_camp" finds a naturally built one (a /place structure start is never locatable, vanilla) and the boot log has no MetaStructure error (ST-241); any "dropped K of N parts" line names satellite ids
+look the [meta-structures] lines of the three plains /place commands: a part that met the coast is logged `short:` and the meta built anyway (ST-241); after this batch: save-all, stop, boot, then "locate structure creativeworldgen:meta/farmers_camp" finds a naturally built one (a /place structure start is never locatable, vanilla) and the boot log has no MetaStructure error (ST-241); any "dropped K of N parts" line names satellite ids
 
 ## SQ-EF-09 | non-village jigsaws at water lose wet parts only
 @phase long

@@ -521,7 +521,7 @@ do {"macro": "clean_shot_end"}
 look names and distance readable; frame not stretched; no purple and black
 
 ## CQ-CPT-02 | Without the Via Romana 2.2.3 file the addon stays off and says so once
-@group client_nodonor
+@group client_nodonor own launch (downloads off by JAVA_TOOL_OPTIONS, no Via Romana 2.2.3 donor in GAME/upstream; r1218 client_end.sh `cpt02`)
 @client true
 @commands own launch without the donor and without downloads; the chat after joining; a left click on a sign
 @pass one chat line names the file and where to get it; no Creative Paths screen opens; the game does not stop

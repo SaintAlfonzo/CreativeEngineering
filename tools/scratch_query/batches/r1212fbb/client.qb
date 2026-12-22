@@ -111,7 +111,7 @@ bootreject Missing textures in model .*frostbittenbackport|Failed to load textur
 look FBB-34 owner: assets_cache_reuse shows the textured Frostbitten; the launch took no longer than a plain launch (no fetch)
 
 ## FBB-35 | Offline, no cache: the game loads, one chat warning names the cache folder, a log line
-@group client
+@group client own launch L3 (bare Frostbitten serve of the header: cache removed, `[assets] offline = true`; never the shared list)
 @client true
 @commands launch L3 (cache removed, `[assets] offline = true`); boot log reads; the world loads; chat read after 5 s; a Frostbitten summoned and shot
 @reviewed 2026-12-17
@@ -138,7 +138,7 @@ reject \[CHAT\].*frostbittenbackport_assets
 look FBB-35 owner: the chat warning reads plainly (names the folder, says it retries next launch); assets_offline shows the missing-texture Frostbitten
 
 ## CQ-FBB-35b | Offline retry: the next launch with the network allowed fetches again
-@group client
+@group client own launch L4 (bare Frostbitten serve of the header, right after L3, no cache, offline back to false; never the shared list)
 @client true
 @commands launch L4 right after L3 (still no cache; `--bare` puts the client config back to the jar defaults, offline false); boot log reads
 @pass FBB-35 retry part: a `FrostbittenAssets` line names a source and file counts (fetched, not the offline line); no warning chat line this launch
@@ -150,7 +150,7 @@ bootreject \[CHAT\].*frostbittenbackport_assets
 do {"cmd": "time set noon", "allow_fail": true}
 
 ## FBB-36 | Local jar: [assets] localJar names a 26.4 client jar; the cache fills from it without the network
-@group client
+@group client own launch L5 (bare Frostbitten serve of the header: cache removed, a 26.4 client jar as `localJar`, offline; never the shared list)
 @client true
 @commands launch L5 (cache removed, a 26.4 client jar copied to GAME/fbb_localjar/, `offline = true`, `localJar` set to it); boot log reads; a Parched summoned and shot
 @pass FBB-36: a `FrostbittenAssets` line names the local jar as the source with file counts; no download and no offline warning line; LOOK: the Parched is textured; sounds: a client jar holds no sound objects, so the counts show what the jar alone gives (owner judges whether silent sounds are expected here)

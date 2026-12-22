@@ -213,7 +213,7 @@ reject verb=\S+ .*done=0
 @@text
 @@text ### SQ-FO food types, empty cans, fried egg, egg stacks (FO-02 to FO-28 server halves), 2026-11-02 ([food.md](../food.md) section 7, TODO `food/types-and-tuning #11`)
 @@text
-@@text Targets the `mods/` creativedelight-1.0.0 jar (2026-11-02 14:01; type tags, canning and cooking scripts are in the CD tree) and creativeengineering-1.1.07.
+@@text Targets the installed `mods/creativedelight-[0-9]*.jar` (type tags, canning and cooking scripts are in the CD tree) and `mods/creativecommon-[0-9]*.jar`.
 @@text
 @@table
 ## SQ-FO-01 | food types line, no food_types warning, no new item_dict Missing for a food key
@@ -343,7 +343,7 @@ look rows/SQ-CF-02.shell.txt: benefitsUnparsed empty, minFoodsToActivate 5, rese
 @@text
 @@text ### SQ-CNS Comfort / Nourishment on cans, 2026-11-02 ([comfort_nourishment.md](../comfort_nourishment.md) section 7 CNS-08, TODO `food/types-and-tuning #15`)
 @@text
-@@text Targets the `mods/` creativedelight-1.0.0 jar (2026-11-02 14:01; can member scripts from the 2026-11-01 `gen_can_types.py` run). Rerun SQ-CNS-02 beside it with `farmersdelight:beef_stew` (its r1102b batch used a wrong id).
+@@text Targets the installed `mods/creativedelight-[0-9]*.jar` (can member scripts from the 2026-11-01 `gen_can_types.py` run). Rerun SQ-CNS-02 beside it with `farmersdelight:beef_stew` (its r1102b batch used a wrong id).
 @@text
 @@table
 ## SQ-CNS-03 | Comfort / Nourishment on cans match their dishes
@@ -378,7 +378,7 @@ look the canned noodle soup's nourishment ticks are the noodle soup's x 0.75 (48
 @@text
 @@text ### SQ-DRK Bayberry Juice, 2026-11-02 ([creative_delight_drinks.md](../creative_delight_drinks.md) section 8, TODO `food/drinks #9`)
 @@text
-@@text Targets the `mods/` creativedelight-1.0.0 jar (2026-11-02 14:01) and the pack's `kubejs/` (`names.js`, soft fluid json).
+@@text Targets the installed `mods/creativedelight-[0-9]*.jar` and the pack's `kubejs/` (`names.js`, soft fluid json).
 @@text
 @@table
 ## SQ-DRK-07 | Bayberry Juice: drink type, stack 32, canned, no soft fluid or recipe error
@@ -430,7 +430,7 @@ look JEI shows the Bayberry Juice fluid by that name; fill the jar with a juice 
 @@text
 @@text ### CQ-FO seasoned icon corner and powdered sugar in WTHIT, 2026-11-02 ([food.md](../food.md) section 7 FO-60, FO-61; TODO `food/seasoning #15`, `#14`)
 @@text
-@@text Client only; these ids were named only in prose under SQ-RB2 before. Targets the `mods/` creativedelight-1.0.0 jar (2026-11-02 14:01) and the pack's `kubejs/assets`.
+@@text Client only; these ids were named only in prose under SQ-RB2 before. Targets the installed `mods/creativedelight-[0-9]*.jar` and the pack's `kubejs/assets`.
 @@text
 @@table
 ## CQ-FO-60
@@ -461,7 +461,7 @@ look WTHIT reads "Powdered Sugar" with mod Creative Delight (not "Snow Block" / 
 @@text
 @@text ### CQ-LB lunchboxes client half, 2026-11-02 ([lunchboxes.md](../lunchboxes.md) section 7, TODO `items/storage-and-item-loss #9`)
 @@text
-@@text Client only. Targets Creative Common 1.1.07 and the creativedelight-1.0.0 jar in `mods/` (feature shipped 1.1.05).
+@@text Client only. Targets the installed `mods/creativecommon-[0-9]*.jar` and `mods/creativedelight-[0-9]*.jar` (feature shipped 1.1.05).
 @@text
 @@table
 ## CQ-LB-01 | lunchbox names and looks (LB-01, LB-02 tooltip by hand)
@@ -488,7 +488,7 @@ look names Copper Lunchbox, Iron Lunchbox, Netherite Lunchbox with copper / iron
 @@text
 @@text ### SQ-WCT watering can extras, 2026-11-02 ([hearth_and_harvest.md](../hearth_and_harvest.md) section 4.0, TODO `farming/crops #8`)
 @@text
-@@text Targets creativedelight-1.0.0.jar in `mods/` (2026-11-02 14:01, member `backportedHearth` with the tiered can). Needs a bot player.
+@@text Targets the installed `mods/creativedelight-[0-9]*.jar` (member `backportedHearth` with the tiered can). Needs a bot player.
 @@text
 @@table
 ## SQ-WCT-06 | netherite and dragon watering cans survive lava, golden burns (x 176)
@@ -605,7 +605,7 @@ look the two "[cdevtest] verb=useair who=wct8" lines: the first result=SUCCESS /
 @@text
 @@text ### SQ-SGF spout gun farmland, 2026-11-02 ([hearth_and_harvest.md](../hearth_and_harvest.md) section 8 HNH-47, TODO `farming/crops #32`)
 @@text
-@@text Targets creativecompat-1.0.0.jar in `mods/` (2026-11-02 18:41, `compat/SpoutGunFarmland`) with Create: Misc and Things 4.0A.
+@@text Targets the installed `mods/creativecompat-[0-9]*.jar` (`compat/SpoutGunFarmland`) with Create: Misc and Things 4.0A.
 @@text
 @@table
 ## SQ-SGF-01 | Spout Gun water shots wet farmland, wheat kept (x 148..152)
@@ -658,7 +658,7 @@ look valid only if SQ-SGF-01 wet its farmland (same summon path)
 @@text
 @@text ### SQ-VTD9 Vintage Magic Peanut tree without the golden egg, 2026-11-02 ([vintage_delight.md](../vintage_delight.md) VTD-68, TODO `ports/vintageport #14`)
 @@text
-@@text Targets the installed `mods/creativedelight-1.0.0.jar` (2026-11-02 14:01, nested `backportedVintage-0.1.6-ce-19.2-13`; the `VineTrunkPlacer` fix has been in since port `-04`). Only the client row SQ-VTD4-09 covered this before.
+@@text Targets the installed `mods/creativedelight-[0-9]*.jar` (nested `backportedVintage-0.1.6-ce-19.2-13` or later; the `VineTrunkPlacer` fix has been in since port `-04`). Only the client row SQ-VTD4-09 covered this before.
 @@text
 @@table
 ## SQ-VTD9-01 | Magic Peanut trees grow without the golden egg (lane x 0..200 z 1000..1060)

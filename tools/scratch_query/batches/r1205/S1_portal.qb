@@ -16,10 +16,10 @@
 
 ## SQ-NP-01 | Nether portal: through a Dark Fire portal to the Nether and back
 @group A
-@commands a 2 x 3 frame lit with Flint and Terrasteel; a bot walks through it, then back through the portal it arrives at
-@pass NP-05: the bot's dimension reads the_nether after the walk, a portal entity stands within 8 blocks of it there, and after the walk back it reads the overworld
+@commands a 2 x 3 frame lit with Flint and Terrasteel by a bot; the Overworld portal entity names the Nether and a destination; forceload there in the Nether: a portal entity stands at the destination and names the Overworld (walking through is the client half)
+@pass NP-05 server half: 6 portal blocks; the Overworld portal's dimensionTo is minecraft:the_nether; a nether_portal_new entity within 8 blocks of its destination in the Nether, whose dimensionTo is minecraft:overworld; LOOK: travel and return need a client
 @fails Immersive Portals link (IPNetherPortalBridge) or the Nether side not formed for a Dark Fire portal
-@reviewed 2026-12-04
+@reviewed 2026-12-22
 @from NP-05
 pace 0.5
 > gamerule doMobSpawning false
@@ -37,21 +37,30 @@ sleep 5
 sleep 25
 > cdevtest count 11410 -60 11010 11413 -56 11010 imm_ptl_core:nether_portal_block
 expect verb=count block=imm_ptl_core:nether_portal_block n=6\b
-> tp np5 11411.5 -59 11012.5 180 0
-> pbot moveto np5 11411.5 11006 walk 200
-waitlog verb=pbot\.moveto bot=np5 end= 30
+# r1222 prep (2026-12-22), rewrite after r1211w3db and r1212Lreh (same fault twice): the bot walked through the lit
+# portal and stayed in the Overworld (perf/runs/r1212Lreh/s43_res/rows/SQ-NP-01.log: moveto end=reached at z 11006,
+# player dim=minecraft:overworld). Immersive Portals moves a player when its client reports the crossing and a bot
+# has no client (gotchas.md, Bots: "Portal travel rows need a client"). The server half of NP-05 is read from the
+# portal entities instead: the Overworld portal links to the Nether, a portal stands at its destination there and links
+# back. Walking through and back is the client half (NP-05 by hand or a client row). Keys from the Immersive Portals
+# 2.3.7 jar (Portal: dimensionTo; Helper.putVec3d: destinationX / Y / Z).
+> execute as np5 at @s run data get entity @e[type=imm_ptl_core:nether_portal_new,distance=..8,limit=1,sort=nearest] dimensionTo
+expect Nether Portal has the following entity data: "minecraft:the_nether"
+> execute as np5 at @s run data get entity @e[type=imm_ptl_core:nether_portal_new,distance=..8,limit=1,sort=nearest] destinationX
+capture DX Nether Portal has the following entity data: (-?\d+)\.\d+d
+> execute as np5 at @s run data get entity @e[type=imm_ptl_core:nether_portal_new,distance=..8,limit=1,sort=nearest] destinationY
+capture DY Nether Portal has the following entity data: (-?\d+)\.\d+d
+> execute as np5 at @s run data get entity @e[type=imm_ptl_core:nether_portal_new,distance=..8,limit=1,sort=nearest] destinationZ
+capture DZ Nether Portal has the following entity data: (-?\d+)\.\d+d
+> execute in minecraft:the_nether run forceload add {DX-8} {DZ-8} {DX+8} {DZ+8}
+waitlog Marked (\d+ chunks|chunk \[-?\d+, -?\d+\]) in minecraft:the_nether 300
 sleep 5
-> cdevtest player np5
-waitlog verb=player name=np5 dim=minecraft:the_nether 20
-> execute as np5 at @s if entity @e[type=imm_ptl_core:nether_portal_new,distance=..8] run say S1NP NP05NETHERPORTAL
-expect \] S1NP NP05NETHERPORTAL$
-look NP-05 return: the walk back below turns the bot around through the portal it stands beside (its axis is read from the entity; adjust the walk target in rows/ID.log if it missed)
-> execute as np5 at @s run data get entity @e[type=imm_ptl_core:nether_portal_new,distance=..8,limit=1,sort=nearest] Pos
-capture NPP entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> pbot moveto np5 {NPP1}.5 {NPP3}.5 walk 200
-sleep 15
-> cdevtest player np5
-waitlog verb=player name=np5 dim=minecraft:overworld 20
+> execute in minecraft:the_nether positioned {DX} {DY} {DZ} if entity @e[type=imm_ptl_core:nether_portal_new,distance=..8] run say S1NP NP05NETHERSIDE
+expect \] S1NP NP05NETHERSIDE$
+> execute in minecraft:the_nether positioned {DX} {DY} {DZ} run data get entity @e[type=imm_ptl_core:nether_portal_new,distance=..8,limit=1,sort=nearest] dimensionTo
+expect Nether Portal has the following entity data: "minecraft:overworld"
+> execute in minecraft:the_nether run forceload remove {DX-8} {DZ-8} {DX+8} {DZ+8}
+look NP-05 travel half (client only): walk through the Dark Fire portal -> the Nether, back through the portal there -> the Overworld
 > pbot remove np5
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 

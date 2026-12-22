@@ -12277,8 +12277,8 @@ look FD tab holds the pips and the cans (HNH-34); can tier names, "Area: NxN" an
 @@prep toml hearthandharvest-common.toml salt saltAnimalStageChance 1.0
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 @@text
-@@text Targets `mods/creativedelight-1.1.0.jar` built and installed 2026-11-14 (cd-a), with the Creative Common build of the same
-@@text day (3.8 melting) and `kubejs/generation_scripts/food/placed_food_slices.json` of 2026-11-14. Plan ids SQ-HH-483, -486
+@@text Targets the installed `mods/creativedelight-[0-9]*.jar` (written for the 2026-11-14 cd-a build), with the installed
+@@text `mods/creativecommon-[0-9]*.jar` (3.8 melting) and `kubejs/generation_scripts/food/placed_food_slices.json` of 2026-11-14. Plan ids SQ-HH-483, -486
 @@text and -487 were already taken (salt goal rows), so the salt lick rows are SQ-SLK-01 to -04 and CQ-SLK-01. SQ-CDW-02 runs last.
 @@text
 @@table

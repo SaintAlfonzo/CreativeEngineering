@@ -1115,7 +1115,13 @@ reject \[cdevtest\] verb=tag .*done=0
 @pass their lines show earth counts that include the sandstone / terracotta floor (a T&T badlands village logs hundreds of earth, not 0 to 16; size medium or larger); a house over a river or a cliff now logs over water / air and is pruned or the start canceled; kept ones: columns over 6 air within the start's own air limit (`efb_judge.py vslog`: no `air worse`), water-below max 2; foreign base earth (clay, rooted dirt from the native ground) is a note
 @fails earth still near 0: the structure tag did not load (`earth_fill.js`, `/reload`) or `withBases` not reached; check `/zq` that the structure is in `#creativeworldgen:earth_fill/sand_base`
 @absent towns_and_towers:village_badlands (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
-@reviewed 2026-12-11
+@reviewed 2026-12-22
+# r1222 prep (2026-12-22), rewrite after r1217bf s13 (BATCH-FAULT): SQ-EFB-20 before it on boot 1 sends `/reload`, and
+# Chunky registers its commands only at ServerStartingEvent, so every `chunky ...` answered "Unknown or incomplete
+# command" (crash/SQ-EFB-21/latest_0430.log 16034 to 16042) and the 1800-pass Task finished loop ran out. The row is
+# the last of boot 1: it restarts first (world kept, Chunky registered again; the drive preinstalls probes, so no
+# reload follows) and waits for Chunky's `Task started` reply, so a missing command fails in 60 s, not 30 minutes.
+restart 900
 shell grep -cE "nearest terralith:desert_oasis is at|Could not find" logs/latest.log > ../efb_loc_oa.n || true
 > execute positioned 0 70 0 run locate biome terralith:desert_oasis
 shell n=$(cat ../efb_loc_oa.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest terralith:desert_oasis is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest terralith:desert_oasis is at|Could not find/ in 600 s"; exit 1
@@ -1126,6 +1132,7 @@ shell grep -c "Task finished" logs/latest.log > ../efb_ck_oa.n || true
 > chunky center {OA1} {OA3}
 > chunky radius 300
 > chunky start
+waitlog \[Chunky\] Task started in minecraft:overworld 60
 shell n=$(cat ../efb_ck_oa.n 2>/dev/null || echo 0); for i in $(seq 1800); do [ "$(grep -cE "Task finished" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /Task finished/ in 1800 s"; exit 1
 > forceload add {OA1-296} {OA3-296} {OA1-104} {OA3-104}
 sleep 15
@@ -1175,6 +1182,7 @@ shell grep -c "Task finished" logs/latest.log > ../efb_ck_bv.n || true
 > chunky center {BV1} {BV3}
 > chunky radius 300
 > chunky start
+waitlog \[Chunky\] Task started in minecraft:overworld 60
 shell n=$(cat ../efb_ck_bv.n 2>/dev/null || echo 0); for i in $(seq 1800); do [ "$(grep -cE "Task finished" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /Task finished/ in 1800 s"; exit 1
 > forceload add {BV1-296} {BV3-296} {BV1-104} {BV3-104}
 sleep 15

@@ -39,7 +39,7 @@ do [{"wait": 20}]
 shot valves hide=hud,hand,crosshair
 
 ## CQ-BUG-02 | Distant Horizons draws the sea of ocean chunks that were never generated
-@group client
+@group client own launch (Distant Horizons kept, `--world-src` a seed 8675309 normal world; r1218 client_end.sh `dh`)
 @client true
 @commands a far deep ocean, seen from y 180 while Distant Horizons builds its far terrain
 @pass the far ocean is water at sea level out to the edge of the far terrain, no dry basins or stone floor

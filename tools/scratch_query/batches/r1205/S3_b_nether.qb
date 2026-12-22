@@ -166,7 +166,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @jars creativeworldgen creativecommon
 @code tools/gen_nether_worldgen.py kubejs/generation_scripts/worldgen/nether_worldgen_rules.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen
 @sources feature_writeup/nether_worldgen.md
-@reviewed 2026-12-04
+@reviewed 2026-12-22
 @from NW-07
 @absent eugene:red_roof_castle (structure, not in the registry dump)
 pace 0.5
@@ -174,10 +174,15 @@ pace 0.5
 > execute positioned 0 70 0 run locate structure eugene:red_roof_castle
 waitlog (The nearest eugene:red_roof_castle is at|Could not find a structure of type "eugene:red_roof_castle") 900
 capture NE The nearest eugene:red_roof_castle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# r1222 prep (2026-12-22), rewrite after r1210u s26 (perf/runs/r1210u/s26_res/rows/SQ-NW-05.log, 21 lines): after the
+# locate the log holds no reply to the forceload, tickwarp or under: the 4 x 4 chunks 672 blocks out generate on the
+# server thread, and pace 0.5 plus sleep 10 ended the row first (as SQ-EFB-14). Each step now waits for its reply.
 > forceload add {NE1-32} {NE3-32} {NE1+31} {NE3+31}
+waitlog Marked \d+ chunks in minecraft:overworld from 900
 > cdevtest tickwarp 100
-sleep 10
+waitlog \[cdevtest\] verb=tickwarp end= 120
 > cdevtest under {NE1} {NE3} 2 eugene:red_roof_castle
+waitlog \[cdevtest\] verb=under done= 300
 capture NEB id=eugene:red_roof_castle chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
 > cdevtest count {NE1-32} {NEB2+0} {NE3-32} {NE1+31} {NEB2+63} {NE3+31} minecraft:netherrack
 > cdevtest count {NE1-32} {NEB2+0} {NE3-32} {NE1+31} {NEB2+63} {NE3+31} minecraft:magma_block

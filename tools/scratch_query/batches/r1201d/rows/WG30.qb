@@ -348,15 +348,21 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-WG30-E03 **PARTIAL 2026-10-30**: End line `override minecraft:the_end`, no note for either biome; crystal peaks 1361 (0 0) / 1647 (3000 0), void barrens 906 / 1345, so only one find is nearer than 1,064 / 1,086 (other seed); a 20,000-point `getNoiseBiome` sample of the End (r 20,000) gives crystal peaks 5.28 %, void barrens 7.11 % (model 3.95 / 5.41)
 @group B (new world, second seed: 8675309)
 @commands boot, check the biome tuner lines in latest.log; `execute in minecraft:the_end run locate biome nullscape:crystal_peaks`, same for `nullscape:void_barrens`, from 0 0 and from 3000 0; optionally `/dumpclimate` in the End and compare the shares
-@pass the End line says `override minecraft:the_end`, no `note` for crystal peaks or void barrens; both biomes found from both points, each nearer than the 1,064 / 1,086 blocks seen on seed -8188900049893920259 at the old multipliers; a dump (if taken) holds both biomes
+@pass the End line says `override minecraft:the_end`, no `note` for crystal peaks or void barrens; both biomes found from both points (biome_tuning.md F4, 2026-10-30: "clearly findable"; the distances are recorded against the 1,064 / 1,086 blocks of seed -8188900049893920259 at the old multipliers, a comparison across seeds, not a gate); a dump (if taken) holds both biomes
 @fails not found: the model and the live End disagree (biome_tuning.md F4); raise the multiplier or set `target_pct`, or check whether `ModdedBiomeSource` replaces the layout
-@reviewed 2026-12-17
+@reviewed 2026-12-22
 # 2026-12-04 r1204g1 bf: the shipped solver cache (biome_tuning.md) is a hit on every boot, and a hit logs only `inputs unchanged, reusing the last solve (disk)`, never the `override`/`note` lines this row reads; delete the cache in the scratch copy (the doc's way to force a solve) and boot again
 > execute in minecraft:the_end run forceload add 2992 -8 3008 8
 sleep 2
 > execute in minecraft:the_end run forceload add -8 -8 8 8
 sleep 2
-edit rm -f kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz
+# r1222 prep (2026-12-22), second-fault rewrite (r1217bf s11): deleting the scratch cache no longer forces a solve:
+# WorldgenFiles.readGzipText falls back to the copy inside the Creative jar, so the boot logged only `inputs unchanged,
+# reusing the last solve (disk)`. The cache key is a SHA-256 of the raw biome_config.json text (BiomeLayoutTuner
+# fingerprint; biome_tuning.md: "a changed config ... re-solves on its own"), so the edit appends one newline to the
+# scratch copy (kubejs/ is copied by scratch_server.sh setup, not linked); the solve writes the file back pretty.
+# The @pass distance clause and the look disagreed: the steps gate on both biomes found, the distances are a record.
+edit rm -f kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz && printf '\n' >> kubejs/generation_scripts/worldgen/biome_config.json
 restart
 > execute in minecraft:the_end positioned 0 70 0 run locate biome nullscape:crystal_peaks
 waitlog (The nearest nullscape:crystal_peaks is at|Could not find) 600
