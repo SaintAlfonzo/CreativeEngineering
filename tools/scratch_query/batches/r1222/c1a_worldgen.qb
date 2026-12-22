@@ -1,0 +1,307 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1222 prep, split c1a_worldgen (2026-12-22): server rows for open worldgen writeup tests that never had a
+# batch row (perf/runs/r1222/assign_c1a_worldgen.txt). Not run. Every section is a fresh normal world (group B,
+# seed 8675309 as the 2026-10 structure phases); the sections that change a soft structure rule (testOverrides,
+# structureDensity) need that fresh world because the rule is read at world load and reaches new chunks only.
+# The other ids of the split already have rows under other ids, are perf suite steps or owner looks (see the r1222
+# c1a report).
+
+@@section 1
+@@title c1a fortified metas with the test overrides (fresh world: testOverrides read at world load)
+@@family server/worldgen/structures
+@@feature structure_tuning locate
+@@phase worldgen
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/briefs/structures_rates-and-groups.md feature_writeup/structure_tuning.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaStructure.java kubejs/generation_scripts/worldgen/meta_structures.json kubejs/generation_scripts/worldgen/structure_test_overrides.json
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@prep toml creativeworldgen-common.toml worldgen.debug testOverrides true
+@@prep toml creativeworldgen-common.toml worldgen.meta_structures log true
+
+## ST-135 | Fortified metas with the test overrides: both locates answer; 2 to 4 camps, 2 to 6 ruins around the town
+@group B (fresh world)
+@commands boot with `[worldgen.debug] testOverrides = true` (structure_test_overrides.json: both fortified metas share 0.45, Terralith fortified villages weight 400) and `[worldgen.meta_structures] log = true`; `/locate structure creativeworldgen:meta/fortified_camps` and `meta/fortified_ruins` from spawn, each answer forceloaded; the `[meta-structures]` lines read
+@pass `TEST OVERRIDES ACTIVE` in the boot log; both locates answer `The nearest ... is at` (no timeout); a placed `meta/fortified_camps` line has 2 to 4 camps and a placed `meta/fortified_ruins` line 2 to 6 ruins (meta_structures.json counts); LOOK the printed part distances against the docs' 44 to 108 blocks (the log gives part start positions)
+@fails a locate times out: the overrides not read (no ACTIVE line: toml key, or structure_overrides.js), or `searchTimeoutSeconds` back at 120; counts out of range: `MetaStructure` part fitting (`keepShortParts` keeps a short part, so fewer than 2 is a fitting failure)
+pace 1
+bootexpect TEST OVERRIDES ACTIVE
+> forceload add 0 0
+> locate structure creativeworldgen:meta/fortified_camps
+waitlog nearest creativeworldgen:meta/fortified_camps is at|type "?creativeworldgen:meta/fortified_camps|creativeworldgen:meta/fortified_camps.*timed out 660
+capture FC nearest creativeworldgen:meta/fortified_camps is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {FC1-64} {FC3-64} {FC1+64} {FC3+64}
+> locate structure creativeworldgen:meta/fortified_ruins
+waitlog nearest creativeworldgen:meta/fortified_ruins is at|type "?creativeworldgen:meta/fortified_ruins|creativeworldgen:meta/fortified_ruins.*timed out 660
+capture FR nearest creativeworldgen:meta/fortified_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {FR1-64} {FR3-64} {FR1+64} {FR3+64}
+sleep 60
+shell python3 -I -c "import re,math,sys;L=open('logs/latest.log',errors='replace').read().splitlines();ok={};[None for l in L for m in [re.search(r'\[meta-structures\] creativeworldgen:meta/fortified_(camps|ruins) at chunk \[[^]]*\]: anchor (.*)',l)] if m and not 'not placed' in l for p in [re.findall(r'(\S+) at (-?\d+) (-?\d+) (-?\d+)',m.group(2))] if p for a in [p[0]] for d in [[round(math.hypot(int(q[1])-int(a[1]),int(q[3])-int(a[3]))) for q in p[1:]]] if print('ST135',m.group(1),'anchor',a[0],'parts',len(p)-1,'dist',d) or ok.setdefault(m.group(1),[]).append(len(p)-1)];c=ok.get('camps',[]);r=ok.get('ruins',[]);print('ST135 camps',c,'ruins',r);sys.exit(0 if any(2<=n<=4 for n in c) and any(2<=n<=6 for n in r) else 1)"
+expect The nearest creativeworldgen:meta/fortified_camps is at
+expect The nearest creativeworldgen:meta/fortified_ruins is at
+reject creativeworldgen:meta/fortified_(camps|ruins).*timed out
+look the shell lines `ST135 camps|ruins ... dist [...]`: part distances from the anchor near 44 to 108 blocks (meta_structures.json `distance`); a part far outside it names the meta and chunk
+> forceload remove {FC1-64} {FC3-64} {FC1+64} {FC3+64}
+> forceload remove {FR1-64} {FR3-64} {FR1+64} {FR3+64}
+> forceload remove 0 0
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+@@section 2
+@@title c1a earth fill on stone-floored structures outside the stone_base tag
+@@family server/worldgen/structures
+@@feature structure_tuning
+@@phase worldgen
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/structure_tuning.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/EarthFill.java kubejs/data/creativeworldgen/kubejs/worldgen/earth_fill.js kubejs/data/creativeworldgen/kubejs/tags/blocktags.js
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@prep toml creativeworldgen-common.toml worldgen.earth_fill log "ALL"
+
+## ST-198 | Earth fill: a castle and a YUNG's witch hut (not in the stone_base tag) count no stone as earth
+@group B (fresh world)
+@commands boot with `[worldgen.earth_fill] log = "ALL"`; `/locate structure eugene:red_roof_castle` and `betterwitchhuts:witch_hut`, each answer forceloaded; their `[earth-fill]` lines and `tools/earth_base_scan.py` for both ids (bottom layer blocks by class) read
+@pass an `[earth-fill]` line for each id with a size label and an earth count; neither id is in `creativeworldgen:earth_fill/stone_base` (earth_fill.js lists only the drum tower and the End House); LOOK: each logged earth count is the template's earth only, well under earth plus the scan's stone count (stone not counted, ST-198)
+@fails an earth count that includes the stone floor: `EarthFill.withBases` applied to a structure outside STONE_BASE (the structure tag read wrong); no line: the structure not found or the log key not reloaded
+@absent eugene:red_roof_castle betterwitchhuts:witch_hut (structures, not in the registry dump)
+pace 1
+> forceload add 0 0
+> locate structure eugene:red_roof_castle
+waitlog nearest eugene:red_roof_castle is at|type "?eugene:red_roof_castle|eugene:red_roof_castle.*timed out 660
+capture RC nearest eugene:red_roof_castle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {RC1-48} {RC3-48} {RC1+48} {RC3+48}
+> locate structure betterwitchhuts:witch_hut
+waitlog nearest betterwitchhuts:witch_hut is at|type "?betterwitchhuts:witch_hut|betterwitchhuts:witch_hut.*timed out 660
+capture WH nearest betterwitchhuts:witch_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WH1-32} {WH3-32} {WH1+32} {WH3+32}
+sleep 45
+expect \[earth-fill\] eugene:red_roof_castle at chunk .*\((small|medium|large|huge), \w+\): \d+\+? earth
+expect \[earth-fill\] betterwitchhuts:witch_hut at chunk .*\((small|medium|large|huge), \w+\): \d+\+? earth
+shell grep -aoE '\[earth-fill\] (eugene:red_roof_castle|betterwitchhuts:witch_hut) at chunk .*' logs/latest.log | cut -c1-260 | sort | uniq | head -12; python3 "$INST/tools/earth_base_scan.py" eugene:red_roof_castle betterwitchhuts:witch_hut 2>&1 | head -40; grep -A3 "earth_fill/stone_base', \[" "$INST/kubejs/data/creativeworldgen/kubejs/worldgen/earth_fill.js" | grep -cE 'red_roof_castle|betterwitchhuts' | grep -qx 0
+look the castle and witch hut lines' earth counts against the scan's earth and stone columns: the count follows the earth blocks only (as before the stone tag); a count near earth + stone means the stone floor is counted
+> forceload remove {RC1-48} {RC3-48} {RC1+48} {RC3+48}
+> forceload remove {WH1-32} {WH3-32} {WH1+32} {WH3+32}
+> forceload remove 0 0
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+@@section 3
+@@title c1a spawn boxes of meta parts, with the box switch on and off
+@@family server/worldgen/structures
+@@feature structure_tuning
+@@phase worldgen
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/structure_tuning.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/StructureSpawnBoxes.java kubejs/generation_scripts/worldgen/spawn_boxes.json kubejs/generation_scripts/worldgen/meta_structures.json
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@prep toml creativeworldgen-common.toml worldgen.meta_structures log true
+
+## ST-320 | Meta parts keep their own spawn box or overrides: ruin cluster's Philip's ruin, tower siege; same with spawnBoxes off
+@group B (fresh world)
+@commands `/locate structure creativeworldgen:meta/ruin_cluster` and `meta/pillager_tower_siege`; a 8 x 8 x 8 marker grid (16 apart, 112 x 112 around each start) read with `/cwgspawnbox`; `[worldgen.systems] spawnBoxes = false` (live toml), the same grids read again; switch back on
+@pass on: a ruin cluster point reads `box ruins_surface of creativeworldgen:meta/ruin_cluster, part philipsruins:...` and no other part of the cluster reads ruins_surface; the tower siege reads `box meta_tower_siege (part box ...)`; off: no `box ruins_surface` / `box meta_tower_siege`, the Philip's part reads `box spawn_overrides ..., part philipsruins:...` with its zombies, the tower part its own spawn_overrides (ST-320)
+@fails a non-Philip part reads ruins_surface: `StructureSpawnBoxes.inMeta` gives a part's box to the whole meta; off with no spawn_overrides line: the part lookup skipped when the switch is off; no Philip's part in this cluster (the `[meta-structures]` line lists the parts): rerun from another origin
+pace 0.5
+> execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+sleep 3
+> locate structure creativeworldgen:meta/ruin_cluster
+waitlog nearest creativeworldgen:meta/ruin_cluster is at|type "?creativeworldgen:meta/ruin_cluster|creativeworldgen:meta/ruin_cluster.*timed out 660
+capture RU nearest creativeworldgen:meta/ruin_cluster is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {RU1-64} {RU3-64} {RU1+64} {RU3+64}
+> locate structure creativeworldgen:meta/pillager_tower_siege
+waitlog nearest creativeworldgen:meta/pillager_tower_siege is at|type "?creativeworldgen:meta/pillager_tower_siege|creativeworldgen:meta/pillager_tower_siege.*timed out 660
+capture TS nearest creativeworldgen:meta/pillager_tower_siege is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {TS1-64} {TS3-64} {TS1+64} {TS3+64}
+> tp qa {RU1+70} 110 {RU3}
+sleep 40
+> tp qa {TS1+70} 110 {TS3}
+sleep 40
+> kill @e[type=minecraft:marker,tag=st320r]
+> summon minecraft:marker {RU1} 100 {RU3} {Tags:["st320r"]}
+> spreadplayers {RU1} {RU3} 0 6 false @e[type=minecraft:marker,tag=st320r]
+> execute as @e[type=minecraft:marker,tag=st320r] at @s run tp @s {RU1-56} ~-12 {RU3-56}
+> execute at @e[type=minecraft:marker,tag=st320r] run summon minecraft:marker ~ ~4 ~ {Tags:["st320r"]}
+> execute at @e[type=minecraft:marker,tag=st320r] run summon minecraft:marker ~ ~8 ~ {Tags:["st320r"]}
+> execute at @e[type=minecraft:marker,tag=st320r] run summon minecraft:marker ~ ~16 ~ {Tags:["st320r"]}
+> execute at @e[type=minecraft:marker,tag=st320r] run summon minecraft:marker ~16 ~ ~ {Tags:["st320r"]}
+> execute at @e[type=minecraft:marker,tag=st320r] run summon minecraft:marker ~32 ~ ~ {Tags:["st320r"]}
+> execute at @e[type=minecraft:marker,tag=st320r] run summon minecraft:marker ~64 ~ ~ {Tags:["st320r"]}
+> execute at @e[type=minecraft:marker,tag=st320r] run summon minecraft:marker ~ ~ ~16 {Tags:["st320r"]}
+> execute at @e[type=minecraft:marker,tag=st320r] run summon minecraft:marker ~ ~ ~32 {Tags:["st320r"]}
+> execute at @e[type=minecraft:marker,tag=st320r] run summon minecraft:marker ~ ~ ~64 {Tags:["st320r"]}
+> kill @e[type=minecraft:marker,tag=st320t]
+> summon minecraft:marker {TS1} 100 {TS3} {Tags:["st320t"]}
+> spreadplayers {TS1} {TS3} 0 6 false @e[type=minecraft:marker,tag=st320t]
+> execute as @e[type=minecraft:marker,tag=st320t] at @s run tp @s {TS1-56} ~-12 {TS3-56}
+> execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~ ~4 ~ {Tags:["st320t"]}
+> execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~ ~8 ~ {Tags:["st320t"]}
+> execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~ ~16 ~ {Tags:["st320t"]}
+> execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~16 ~ ~ {Tags:["st320t"]}
+> execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~32 ~ ~ {Tags:["st320t"]}
+> execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~64 ~ ~ {Tags:["st320t"]}
+> execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~ ~ ~16 {Tags:["st320t"]}
+> execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~ ~ ~32 {Tags:["st320t"]}
+> execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~ ~ ~64 {Tags:["st320t"]}
+> say ST320 ON begin
+> execute at @e[type=minecraft:marker,tag=st320r] run cwgspawnbox ~ ~ ~
+> execute at @e[type=minecraft:marker,tag=st320t] run cwgspawnbox ~ ~ ~
+sleep 3
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems spawnBoxes false
+waitlog creativeworldgen-common\.toml reloaded 60
+> say ST320 OFF begin
+> execute at @e[type=minecraft:marker,tag=st320r] run cwgspawnbox ~ ~ ~
+> execute at @e[type=minecraft:marker,tag=st320t] run cwgspawnbox ~ ~ ~
+sleep 3
+> say ST320 OFF end
+waitlog ST320 OFF end 60
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems spawnBoxes true
+waitlog creativeworldgen-common\.toml reloaded 60
+expect \[spawn-boxes\] monster at .*: box ruins_surface of creativeworldgen:meta/ruin_cluster, part philipsruins:
+reject \[spawn-boxes\] monster at .*: box ruins_surface of creativeworldgen:meta/ruin_cluster, part (?!philipsruins:)
+expect \[spawn-boxes\] monster at .*: box meta_tower_siege \(part box \w+\) of creativeworldgen:meta/pillager_tower_siege
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();i=max([k for k,l in enumerate(L) if 'ST320 OFF begin' in l]+[0]);j=max([k for k,l in enumerate(L) if 'ST320 OFF end' in l]+[len(L)]);S=[l for l in L[i:j] if '[spawn-boxes]' in l];bx=[l for l in S if re.search(r': box (ruins_surface|meta_tower_siege)',l)];ph=[l for l in S if re.search(r'box spawn_overrides of creativeworldgen:meta/ruin_cluster, part philipsruins:.*minecraft:zombie',l)];tw=[l for l in S if 'box spawn_overrides of creativeworldgen:meta/pillager_tower_siege, part' in l];off=sum('switch off' in l for l in S);print('ST320 OFF lines',len(S),'boxed',len(bx),'philips overrides',len(ph),'tower overrides',len(tw),'no-box switch-off',off);[print(' ',l[-220:]) for l in (ph[:2]+tw[:2]+bx[:2])];sys.exit(0 if S and not bx and ph and tw else 1)"
+look the `[meta-structures] creativeworldgen:meta/ruin_cluster` line names the Philip's part read above; off: the tower part's overrides are its own mod's (pillagers), not the large-tower mix
+> kill @e[type=minecraft:marker,tag=st320r]
+> kill @e[type=minecraft:marker,tag=st320t]
+> forceload remove {RU1-64} {RU3-64} {RU1+64} {RU3+64}
+> forceload remove {TS1-64} {TS3-64} {TS1+64} {TS3+64}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+@@section 4
+@@title c1a ocean geodes: shells reaching the sea floor with the system on and off (zfw geode probe)
+@@family server/worldgen/features
+@@feature structure_tuning
+@@phase worldgen
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/briefs/structures_rates-and-groups.md feature_writeup/structure_tuning.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/OceanGeodes.java tools/farm_worldgen_probe.js
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@prep toml creativeworldgen-common.toml worldgen.ocean_geodes floorPatch "OFF"
+
+## ST-133 | Ocean geodes: shells reaching the floor under a quarter of the off-switch count; land and prismarine geodes unchanged
+@group B (fresh world)
+@commands `[worldgen.ocean_geodes] floorPatch = "OFF"` (so a reaching shell is seen as generated); a deep ocean square forceloaded and `zfw geode 36` (tools/farm_worldgen_probe.js: 36 amethyst and prismarine geodes placed at the floor, each site's top logged); `[worldgen.systems] oceanGeodes = false` (live toml), a second deep ocean square, `zfw geode 36` again; switch back on
+@pass on: probe lines `[zfw] PASS SQ-GE-02 land geodes keep their height` and `SQ-GE-03 prismarine geodes keep their height`; the ocean amethyst sites whose top reaches the floor (top above floor - clearance) are under a quarter of the off half's count (ST-133)
+@fails no deep ocean found, or fewer than 8 ocean sites placed in a half (forceload did not finish: raise the sleep); on as high as off: `GeodeFeatureOceanDepthMixin` not applied (mixin error in the boot log) or the switch not read live
+pace 1
+> execute positioned 3000 70 0 run locate biome minecraft:deep_ocean
+waitlog (The nearest minecraft:deep_ocean is at|Could not find a biome of type "minecraft:deep_ocean") 600
+capture DO The nearest minecraft:deep_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {DO1-112} {DO3-112} {DO1+112} {DO3+112}
+sleep 90
+> say ST133 ON begin
+> execute positioned {DO1} 0 {DO3} run zfw geode 36
+waitlog \[zfw\] geode done 600
+> forceload remove {DO1-112} {DO3-112} {DO1+112} {DO3+112}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems oceanGeodes false
+waitlog creativeworldgen-common\.toml reloaded 60
+> execute positioned -3000 70 0 run locate biome minecraft:deep_ocean
+waitlog (The nearest minecraft:deep_ocean is at|Could not find a biome of type "minecraft:deep_ocean") 600
+capture DF The nearest minecraft:deep_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {DF1-112} {DF3-112} {DF1+112} {DF3+112}
+sleep 90
+> say ST133 OFF begin
+> execute positioned {DF1} 0 {DF3} run zfw geode 36
+waitlog \[zfw\] geode done 600
+> forceload remove {DF1-112} {DF3-112} {DF1+112} {DF3+112}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems oceanGeodes true
+waitlog creativeworldgen-common\.toml reloaded 60
+expect \[zfw\] geode cfg on true
+expect \[zfw\] geode cfg on false
+expect \[zfw\] PASS SQ-GE-02 land geodes keep their height
+expect \[zfw\] PASS SQ-GE-03 prismarine geodes keep their height
+shell python3 -I -c "import re,json,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=max([k for k,l in enumerate(L) if 'ST133 ON begin' in l]+[0]);b=max([k for k,l in enumerate(L) if 'ST133 OFF begin' in l]+[0]);cl=[int(m.group(1)) for l in L[a:] for m in [re.search(r'geode cfg on \w+ lowestFloorY -?\d+ clearance (\d+)',l)] if m];c=cl[0] if cl else 2;f=lambda seg:[json.loads(m.group(1)) for l in seg for m in [re.search(r'\[zfw\] geode site ocean (\{.*\})',l)] if m];on=[r for r in f(L[a:b]) if r.get('top') is not None];off=[r for r in f(L[b:]) if r.get('top') is not None];ron=sum(r['top']>r['floor']-c for r in on);roff=sum(r['top']>r['floor']-c for r in off);print('ST133 on',ron,'of',len(on),'reach; off',roff,'of',len(off),'reach; clearance',c);sys.exit(0 if len(on)>=8 and len(off)>=8 and roff>0 and ron*4<roff else 1)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+@@section 5
+@@title c1a glowstone census of a fresh Overworld at structure density 4 (long: pregen; fresh world: structureDensity read at world load)
+@@family server/worldgen/features
+@@feature nether_worldgen
+@@phase long
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/briefs/worldgen_biomes_netherblocks.md feature_writeup/nether_worldgen.md
+@@code kubejs/generation_scripts/worldgen/nether_swap_rules.json tools/block_census.py tools/nether_worldgen_scan.py
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@prep toml creativeworldgen-common.toml worldgen.debug structureDensity 4.0
+
+## NW-21 | Glowstone census: 0 glowstone in the Overworld region files after a pregen; the gothic church lit by yellow corundum
+@group B (fresh world)
+@commands boot with `[worldgen.debug] structureDensity = 4.0` (soft rule, more structures per area); Chunky square radius 1000 at spawn and radius 256 around a deep cave biome; `/locate structure gothic_church:church`, its area forceloaded and counted (`cdevtest count`); `save-all flush`; `tools/block_census.py <world> minecraft:glowstone --dim overworld`
+@pass the census prints `minecraft:glowstone: 0 in 0 chunks` for the Overworld; the church box counts `quark:yellow_corundum` above 0 and `minecraft:glowstone` 0 (NW-21, NW-11)
+@fails glowstone found: the census hit list names the chunk and y; a structure there: a template or processor list missing a swap (nether_swap_rules.json rule 21, nether_worldgen_scan.md processor pass); no structure: a feature (D&D layer pattern); the church with glowstone: its template not in the swap file
+pace 1
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 0 0
+> chunky radius 1000
+> chunky start
+waitlog Task finished for minecraft:overworld 7200
+> locate biome terralith:cave/deep_caves
+waitlog (The nearest terralith:cave/deep_caves is at|Could not find a biome of type "terralith:cave/deep_caves") 600
+capture DC The nearest terralith:cave/deep_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> chunky center {DC1} {DC3}
+> chunky radius 256
+> chunky start
+waitlog Task finished for minecraft:overworld 2400
+> forceload add 0 0
+> locate structure gothic_church:church
+waitlog nearest gothic_church:church is at|type "?gothic_church:church|gothic_church:church.*timed out 660
+capture GC nearest gothic_church:church is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {GC1-48} {GC3-48} {GC1+48} {GC3+48}
+sleep 45
+> cdevtest count {GC1-48} 50 {GC3-48} {GC1+48} 130 {GC3-17} quark:yellow_corundum
+> cdevtest count {GC1-48} 50 {GC3-16} {GC1+48} 130 {GC3+16} quark:yellow_corundum
+> cdevtest count {GC1-48} 50 {GC3+17} {GC1+48} 130 {GC3+48} quark:yellow_corundum
+> cdevtest count {GC1-48} 50 {GC3-48} {GC1+48} 130 {GC3-17} minecraft:glowstone
+> cdevtest count {GC1-48} 50 {GC3-16} {GC1+48} 130 {GC3+16} minecraft:glowstone
+> cdevtest count {GC1-48} 50 {GC3+17} {GC1+48} 130 {GC3+48} minecraft:glowstone
+sleep 3
+expect \[cdevtest\] verb=count block=quark:yellow_corundum n=[1-9]
+reject \[cdevtest\] verb=count block=minecraft:glowstone n=[1-9]
+> forceload remove {GC1-48} {GC3-48} {GC1+48} {GC3+48}
+> forceload remove 0 0
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/block_census.py" "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" minecraft:glowstone --dim overworld > ../nw21.txt 2>&1; head -30 ../nw21.txt; grep -qE '^  minecraft:glowstone: 0 in 0 chunks' ../nw21.txt
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+@@section 6
+@@title c1a Quark spiral spires in the End: generated, bases over end stone (long: End pregen)
+@@family server/end/worldgen
+@@feature structure_tuning
+@@phase long
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/structure_tuning.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/QuarkSpiralSpireFootprintMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+
+## ST-335 | Quark spiral spires still generate on the End outer islands; no spire base hangs over the void
+@group B (fresh world)
+@commands Chunky the End square radius 512 at 1600 0 (outer islands past 1050); `save-all flush`; `tools/block_census.py <world> quark:dusky_myalite quark:myalite_crystal --dim end --pos`
+@pass no mixin apply error for `QuarkSpiralSpireFootprintMixin` in the boot log; the census counts `quark:dusky_myalite` above 0 in more than one chunk (spikes still generate inland); LOOK (owner, in game or a client shot): at the printed positions every spike base sits on end stone all round, none over the void (ST-335)
+@fails no dusky myalite at all: Quark's `[world.spiral_spires]` off, or the mixin cancels every spike (footprint check reads the wrong y); a base over the void: the mixin not applied (WorldgenMixinPlugin gates it on Quark)
+pace 1
+bootreject Mixin apply failed.*QuarkSpiralSpireFootprintMixin
+bootreject QuarkSpiralSpireFootprintMixin.*(InvalidInjectionException|could not find)
+> chunky cancel
+> chunky world minecraft:the_end
+> chunky shape square
+> chunky center 1600 0
+> chunky radius 512
+> chunky start
+waitlog Task finished for minecraft:the_end 5400
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/block_census.py" "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" quark:dusky_myalite quark:myalite_crystal --dim end --pos > ../st335.txt 2>&1; head -60 ../st335.txt; python3 -I -c "import re,sys;t=open('../st335.txt').read();m=re.search(r'^  quark:dusky_myalite: (\d+) in (\d+) chunks',t,re.M);print('ST335',m.group(0) if m else 'no total line');sys.exit(0 if m and int(m.group(1))>0 and int(m.group(2))>1 else 1)"
+look owner: fly to the `pos quark:dusky_myalite` positions in RES/rows/ST-335.shell.txt; each spike's base disc rests on end stone all round, none hangs over the void; a cluster has several spikes
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

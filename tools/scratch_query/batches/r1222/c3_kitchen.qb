@@ -1,0 +1,627 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1222 prep, split c3_kitchen (2026-12-22): server rows for open writeup tests that never had a batch row
+# (perf/runs/r1222/assign_c3_kitchen.txt, from perf/runs/r1219/ids_deferred.txt). Format: qrun.py and qrows.py
+# docstrings. Group A superflat (floor top y -61), own area x 193000 to 194100, z 47300 to 47331; every row forceloads
+# its own box, spawns its own bots and clears its own blocks. Expected values from the writeups each row names.
+
+@@section 1
+@@title r1222 c3: keg heat, leftovers, slot rules, hoppers and the coaster (alcohol.md 10.13, 10.16, 11, 12)
+@@family server/blocks/food
+@@feature alcohol remainder_buffer
+@@date 2026-12-22
+@@jars creativebrewing creativedelight creativedevtools
+@@sources feature_writeup/alcohol.md feature_writeup/remainder_buffer.md
+@@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/KegBlockEntity.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/CoasterBlockEntity.java kubejs/server_scripts/tags/blocktags.js config/brewinandchewin-common.toml
+
+## AL-41 | Keg heat and cold tags: a lit furnace or a bonfire warms a keg, an unlit furnace does not, polished packed ice chills it
+@group A
+@commands tag reads of #brewinandchewin:heat_sources and #brewinandchewin:freeze_sources; at clear noon five kegs 9 blocks apart: Pale Jane inputs (recipe temperature 4, Warm or Hot) beside a fueled lit furnace, a Decorative Blocks bonfire and an unlit furnace; Glittering Grenadine inputs (temperature 2, Cold or Chilly) beside polished packed ice and with nothing beside it
+@pass heat tag holds minecraft:furnace and decorative_blocks:bonfire, cold tag holds architects_palette:polished_packed_ice; FermentTime above 0 at the lit furnace, the bonfire and the ice; 0 at the unlit furnace and at the bare keg
+@fails kubejs/server_scripts/tags/blocktags.js (t_keg_heat_sources, t_keg_freeze_sources); Brewin `BnCHeatSources` running gate (lit must be true); Creative Atmosphere `[temperature.sources] blocks` (heat_sources=82.5, freeze_sources=17.5, pack heat scale CS-73); a bare keg that ferments Pale Jane means noon ambient already reads Warm. The test's "a snow layer doesn't count" clause is not checked: minecraft:snow is in the cold tag (blocktags.js, alcohol.md 10.13), held for a ruling
+pace 0.3
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 193000 47300 193047 47315
+sleep 2
+> cdevtest tag block brewinandchewin:heat_sources
+> cdevtest tag block brewinandchewin:freeze_sources
+expect verb=tag kind=block tag=brewinandchewin:heat_sources .*minecraft:furnace\b
+expect verb=tag kind=block tag=brewinandchewin:heat_sources .*decorative_blocks:bonfire\b
+expect verb=tag kind=block tag=brewinandchewin:freeze_sources .*architects_palette:polished_packed_ice\b
+> setblock 193004 -60 47304 minecraft:furnace[facing=north,lit=true]{BurnTime:30000s}
+> setblock 193013 -60 47304 decorative_blocks:bonfire
+> setblock 193022 -60 47304 minecraft:furnace[facing=north,lit=false]
+> setblock 193031 -60 47304 architects_palette:polished_packed_ice
+> setblock 193005 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+> setblock 193014 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+> setblock 193023 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+> setblock 193032 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 193041 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+sleep 8
+> execute if block 193004 -60 47304 minecraft:furnace[lit=true] run say C3K AL41 FURNACE_LIT
+> execute if block 193013 -60 47304 decorative_blocks:bonfire run say C3K AL41 BONFIRE_BURNS
+expect \] C3K AL41 FURNACE_LIT$
+expect \] C3K AL41 BONFIRE_BURNS$
+> data get block 193005 -60 47304 FermentTime
+> data get block 193014 -60 47304 FermentTime
+> data get block 193023 -60 47304 FermentTime
+> data get block 193032 -60 47304 FermentTime
+> data get block 193041 -60 47304 FermentTime
+expect 193005, -60, 47304 has the following block data: [1-9]
+expect 193014, -60, 47304 has the following block data: [1-9]
+expect 193023, -60, 47304 has the following block data: 0$
+expect 193032, -60, 47304 has the following block data: [1-9]
+expect 193041, -60, 47304 has the following block data: 0$
+> fill 193000 -60 47300 193047 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## AL-77 | A Farmer's Delight cooking pot on a lit furnace still does not cook (server half of the heat tooltips)
+@group A
+@commands #farmersdelight:heat_sources read; two Cooking Pots with the Adzuki Curry inputs and a bowl, one on a fueled lit furnace, one on a lit campfire (control)
+@pass the FD heat tag has no minecraft:furnace; the pot on the furnace keeps CookTime 0, the pot on the campfire counts up. The tooltip lines of the furnace, brazier, blaze burner, campfire, snow block, ice, permafrost and keg are a client look (user_checks.md), not judged here
+@fails the furnace went into #farmersdelight:heat_sources instead of #brewinandchewin:heat_sources only (blocktags.js, tools/port_resources.py); campfire pot at 0 too: the recipe inputs changed (rdetail abnormals_delight:neapolitan/cooking/adzuki_curry)
+pace 0.3
+> forceload add 193064 47300 193095 47315
+sleep 2
+> cdevtest tag block farmersdelight:heat_sources
+reject verb=tag kind=block tag=farmersdelight:heat_sources .*minecraft:furnace\b
+> setblock 193068 -60 47304 minecraft:furnace[facing=north,lit=true]{BurnTime:30000s}
+> setblock 193076 -60 47304 minecraft:campfire[lit=true]
+> setblock 193068 -59 47304 farmersdelight:cooking_pot{Inventory:{Items:[{Slot:0,id:"neapolitan:adzuki_beans",Count:4b},{Slot:1,id:"neapolitan:banana",Count:4b},{Slot:2,id:"minecraft:carrot",Count:4b},{Slot:3,id:"farmersdelight:pumpkin_slice",Count:4b},{Slot:7,id:"minecraft:bowl",Count:4b}]}}
+> setblock 193076 -59 47304 farmersdelight:cooking_pot{Inventory:{Items:[{Slot:0,id:"neapolitan:adzuki_beans",Count:4b},{Slot:1,id:"neapolitan:banana",Count:4b},{Slot:2,id:"minecraft:carrot",Count:4b},{Slot:3,id:"farmersdelight:pumpkin_slice",Count:4b},{Slot:7,id:"minecraft:bowl",Count:4b}]}}
+sleep 5
+> execute if block 193068 -60 47304 minecraft:furnace[lit=true] run say C3K AL77 FURNACE_LIT
+expect \] C3K AL77 FURNACE_LIT$
+> data get block 193068 -59 47304 CookTime
+> data get block 193076 -59 47304 CookTime
+expect 193068, -59, 47304 has the following block data: 0$
+expect 193076, -59, 47304 has the following block data: [1-9]
+> fill 193064 -60 47300 193095 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## AL-80 | Keg leftovers: overflow into the empty-container slot, stall when nothing fits, throw with stallWhenFull off
+@group A
+@commands three Pale Jane kegs, each beside a lit campfire at clear noon: A with 64 glass bottles in the leftover slot 8; B with 64 glass bottles in slot 8 and a bucket in the empty-container slot 7 (warped with A, then slot 8 emptied and warped again); C as B after `[keg] stallWhenFull = false` (config watcher reload, restored at the end)
+@pass A: the tank turns Pale Jane and slot 7 holds a glass bottle; B: FermentTime still 0 after A finished, then Pale Jane once slot 8 is emptied; C: Pale Jane with slot 8 and 7 unchanged and a glass bottle on the ground
+@fails `KegBlockEntity` REMAINDER_SLOT 8 / FLUID_OUT_SLOT 7 and `canFerment` (stallWhenFull), `BnCConfiguration` [keg]; keg speed under the pack heat scale is 0.75 to 1.25 (SQ-OM-01 warps up to 8000 ticks); C not reloaded: the watcher does not own brewinandchewin-common.toml (OwnConfigLogic stamp)
+pace 0.3
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 193128 47300 193175 47315
+sleep 2
+> setblock 193132 -58 47304 minecraft:stone
+> setblock 193132 -60 47304 minecraft:campfire[lit=true]
+> setblock 193131 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:8,id:"minecraft:glass_bottle",Count:64b}]}}
+> setblock 193142 -58 47304 minecraft:stone
+> setblock 193142 -60 47304 minecraft:campfire[lit=true]
+> setblock 193141 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:7,id:"minecraft:bucket",Count:1b},{Slot:8,id:"minecraft:glass_bottle",Count:64b}]}}
+sleep 3
+> cdevtest watch 193131 -60 47304 8000 400 what=be
+> cdevtest tickwarp 8000
+waitlog verb=watch .*FluidName:\\?"brewinandchewin:pale_jane 300
+> cdevtest tickwarp stop
+> data get block 193131 -60 47304 Inventory
+> data get block 193141 -60 47304 FermentTime
+> data get block 193141 -60 47304 FluidTank
+expect (Slot: 7, id: "minecraft:glass_bottle"|id: "minecraft:glass_bottle"[^}]*Slot: 7)
+expect 193141, -60, 47304 has the following block data: 0$
+expect FluidName: "brewinandchewin:rice_wine"
+> data remove block 193141 -60 47304 Inventory.Items[{Slot:8}]
+sleep 1
+# a full 8000-tick warp (the A watch is still printing, so no second watch): 6400 plus 25 % as SQ-OM-01
+> cdevtest tickwarp 8000
+waitlog verb=tickwarp end=done ticks=8000 300
+> data get block 193141 -60 47304 FluidTank.FluidName
+expect 193141, -60, 47304 has the following block data: "brewinandchewin:pale_jane"
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml keg stallWhenFull false
+waitlog \[creativecommon\] brewinandchewin-common\.toml reloaded 40
+> setblock 193152 -58 47304 minecraft:stone
+> setblock 193152 -60 47304 minecraft:campfire[lit=true]
+> setblock 193151 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:7,id:"minecraft:bucket",Count:1b},{Slot:8,id:"minecraft:glass_bottle",Count:64b}]}}
+sleep 3
+> cdevtest tickwarp 8000
+waitlog verb=tickwarp end=done ticks=8000 300
+> data get block 193151 -60 47304 FluidTank.FluidName
+> data get block 193151 -60 47304 Inventory
+expect 193151, -60, 47304 has the following block data: "brewinandchewin:pale_jane"
+expect 193151, -60, 47304 has the following block data: .*id: "minecraft:glass_bottle", Count: 64b
+> cdevtest items 193151 -60 47304 4 keep
+expect verb=items items=\S*minecraft:glass_bottle:1\b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml keg stallWhenFull true
+waitlog \[creativecommon\] brewinandchewin-common\.toml reloaded 40
+> kill @e[type=minecraft:item,x=193151,y=-60,z=47304,distance=..6]
+> fill 193128 -60 47300 193175 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## AL-82 | Keg slot rules by hopper: dirt stays out of the grid and the container slot, a tankard goes to the container slot
+@group A
+@commands two empty kegs: a hopper on top holding dirt; a hopper beside (facing into the keg) holding dirt and 2 tankards
+@pass both hoppers keep their dirt; the keg has no dirt anywhere; the side keg holds the tankards in the container slot 4. The by-hand and shift-click halves use the same `isItemValidForSlot` and stay a client look (user_checks.md)
+@fails `KegBlockEntity.isItemValidForSlot` (ingredient slots 0-3 only fermenting ingredients, container slot 4 only pouring containers), `SidedKegWrapper`
+pace 0.3
+> forceload add 193192 47300 193223 47315
+sleep 2
+> setblock 193196 -60 47304 brewinandchewin:keg
+> setblock 193196 -59 47304 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:dirt",Count:4b}]}
+> setblock 193206 -60 47304 brewinandchewin:keg
+> setblock 193205 -60 47304 minecraft:hopper[facing=east]{Items:[{Slot:0b,id:"minecraft:dirt",Count:4b},{Slot:1b,id:"brewinandchewin:tankard",Count:2b}]}
+sleep 6
+> data get block 193196 -60 47304 Inventory
+> data get block 193206 -60 47304 Inventory
+> data get block 193196 -59 47304 Items
+> data get block 193205 -60 47304 Items
+reject 19319[6], -60, 47304 has the following block data: .*minecraft:dirt
+reject 193206, -60, 47304 has the following block data: .*minecraft:dirt
+expect 193196, -59, 47304 has the following block data: .*id: "minecraft:dirt", Count: 4b
+expect 193205, -60, 47304 has the following block data: .*id: "minecraft:dirt", Count: 4b
+expect 193206, -60, 47304 has the following block data: .*(Slot: 4, id: "brewinandchewin:tankard"|id: "brewinandchewin:tankard"[^}]*Slot: 4)
+> fill 193192 -60 47300 193223 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## AL-83 | Keg input from every face: wheat to the grid, tankards to the container slot, honey bottles to the fluid slot
+@group A
+@commands three empty kegs: a hopper beside holding wheat, tankards and honey bottles; a dropper under the keg facing up, holding the same, fired three times; a hopper on top holding wheat
+@pass side keg: wheat in a slot 0-3, tankards in slot 4, honey bottles in slot 6; bottom keg: the same three kinds in the same slots; top keg: wheat in the grid
+@fails `SidedKegWrapper` (every face inserts into grid, container and fluid slots; a filled container from a side or the bottom skips the grid); the dropper's push goes through the keg's DOWN-face item handler
+pace 0.3
+> forceload add 193256 47300 193287 47315
+sleep 2
+> setblock 193260 -60 47304 brewinandchewin:keg
+> setblock 193259 -60 47304 minecraft:hopper[facing=east]{Items:[{Slot:0b,id:"minecraft:wheat",Count:2b},{Slot:1b,id:"brewinandchewin:tankard",Count:2b},{Slot:2b,id:"minecraft:honey_bottle",Count:2b}]}
+> setblock 193270 -59 47304 brewinandchewin:keg
+> setblock 193270 -60 47304 minecraft:dropper[facing=up]{Items:[{Slot:0b,id:"minecraft:wheat",Count:1b},{Slot:1b,id:"brewinandchewin:tankard",Count:1b},{Slot:2b,id:"minecraft:honey_bottle",Count:1b}]}
+> setblock 193280 -60 47304 brewinandchewin:keg
+> setblock 193280 -59 47304 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:wheat",Count:2b}]}
+repeat 3
+> setblock 193271 -60 47304 minecraft:redstone_block
+sleep 1
+> setblock 193271 -60 47304 minecraft:air
+sleep 1
+end
+sleep 4
+> data get block 193260 -60 47304 Inventory
+> data get block 193270 -59 47304 Inventory
+> data get block 193280 -60 47304 Inventory
+expect 193260, -60, 47304 has the following block data: .*(Slot: [0-3], id: "minecraft:wheat"|id: "minecraft:wheat"[^}]*Slot: [0-3])
+expect 193260, -60, 47304 has the following block data: .*(Slot: 4, id: "brewinandchewin:tankard"|id: "brewinandchewin:tankard"[^}]*Slot: 4)
+expect 193260, -60, 47304 has the following block data: .*(Slot: 6, id: "minecraft:honey_bottle"|id: "minecraft:honey_bottle"[^}]*Slot: 6)
+expect 193270, -59, 47304 has the following block data: .*(Slot: [0-3], id: "minecraft:wheat"|id: "minecraft:wheat"[^}]*Slot: [0-3])
+expect 193270, -59, 47304 has the following block data: .*(Slot: 4, id: "brewinandchewin:tankard"|id: "brewinandchewin:tankard"[^}]*Slot: 4)
+expect 193270, -59, 47304 has the following block data: .*(Slot: 6, id: "minecraft:honey_bottle"|id: "minecraft:honey_bottle"[^}]*Slot: 6)
+expect 193280, -60, 47304 has the following block data: .*(Slot: [0-3], id: "minecraft:wheat"|id: "minecraft:wheat"[^}]*Slot: [0-3])
+> fill 193256 -60 47300 193287 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## AL-84 | A hopper under the keg pulls the output, the fluid slot's empties and the leftovers, not the ingredients
+@group A
+@commands a keg holding wheat in slot 0, a beer in the output slot 5, a glass bottle in the empty-container slot 7 and a glass bottle in the leftover slot 8, an empty hopper under it
+@pass the hopper holds the beer and 2 glass bottles; the keg keeps its wheat and slots 5, 7, 8 are empty
+@fails `SidedKegWrapper` extraction (sides and bottom pull slots 5, 7 and 8; the top pulls ingredients)
+pace 0.3
+> forceload add 193320 47300 193351 47315
+sleep 2
+> setblock 193324 -60 47304 minecraft:hopper[facing=down]
+> setblock 193324 -59 47304 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:wheat",Count:1b},{Slot:5,id:"brewinandchewin:beer",Count:1b},{Slot:7,id:"minecraft:glass_bottle",Count:1b},{Slot:8,id:"minecraft:glass_bottle",Count:1b}]}}
+sleep 6
+> data get block 193324 -60 47304 Items
+> data get block 193324 -59 47304 Inventory
+expect 193324, -60, 47304 has the following block data: .*brewinandchewin:beer
+expect 193324, -60, 47304 has the following block data: .*id: "minecraft:glass_bottle", Count: 2b
+expect 193324, -59, 47304 has the following block data: .*minecraft:wheat
+reject 193324, -59, 47304 has the following block data: .*(brewinandchewin:beer|minecraft:glass_bottle)
+> fill 193320 -60 47300 193351 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## AL-90 | Drink food values set on every drink at startup, no alcohol warnings
+@family server/load/food
+@group A
+@commands the boot log
+@pass `[alcohol] food values set on N of N drinks` (N was 44 when the test was written, 51 on the 2026-12-10 boots: every drink counts); no WARN or ERROR line naming [alcohol]
+@fails creativebrewing kubejs_startup alcohol_drinks.js (global.alcohol drinks list, item ids)
+bootexpect \[alcohol\] food values set on (\d+) of \1 drinks
+bootreject /(WARN|ERROR)\] \[KubeJS Startup/\]: .*\[alcohol\]
+
+## AL-91 | Coaster takes tagged items only; with taggedItemsOnly off a stick goes on too
+@family server/player/food
+@group A
+@commands #brewinandchewin:placeable_on_coaster read; an empty coaster used with a Red Wine, a Beer, an apple and FD Hot Cocoa; a second coaster with Farmer's Respite green tea, then stone and a stick; `[coaster] taggedItemsOnly = false` (watcher reload, restored), a stick again
+@pass the tag holds the 26 Vinery wines and ciders (count of vinery: ids), apple, hot cocoa, beer and green tea, not the stick; first coaster size=4; second size=1 after the tea, still 1 after stone and stick; size=2 after the stick with the setting off. Each item's model on the coaster is a client look
+@fails `CoasterBlockEntity` taggedItemsOnly check (BnCTags.Items.PLACEABLE_ON_COASTER), creativedelight placeable_tags.js (placeable_on_coaster), `BnCConfiguration` [coaster]
+pace 0.3
+> forceload add 193384 47300 193415 47315
+sleep 2
+> cdevtest tag item brewinandchewin:placeable_on_coaster
+count verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*vinery:red_wine >= 1
+expect verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*minecraft:apple\b
+expect verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*farmersdelight:hot_cocoa\b
+expect verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*farmersrespite:green_tea\b
+reject verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*minecraft:stick\b
+shell n=$(grep "verb=tag kind=item tag=brewinandchewin:placeable_on_coaster" logs/latest.log | tail -1 | grep -oE "vinery:[a-z_]+" | sort -u | wc -l); echo "vinery ids in the coaster tag: $n"; test "$n" -ge 26
+> setblock 193388 -60 47304 brewinandchewin:coaster
+> cdevtest use 193388 -60 47304 held=vinery:red_wine face=up stand=193388,-60,47306
+> cdevtest use 193388 -60 47304 held=brewinandchewin:beer face=up stand=193388,-60,47306
+> cdevtest use 193388 -60 47304 held=minecraft:apple face=up stand=193388,-60,47306
+> cdevtest use 193388 -60 47304 held=farmersdelight:hot_cocoa face=up stand=193388,-60,47306
+> execute if block 193388 -60 47304 brewinandchewin:coaster[size=4] run say C3K AL91 COASTER_4
+expect \] C3K AL91 COASTER_4$
+> setblock 193396 -60 47304 brewinandchewin:coaster
+> cdevtest use 193396 -60 47304 held=farmersrespite:green_tea face=up stand=193396,-60,47306
+> cdevtest use 193396 -60 47304 held=minecraft:stone face=up stand=193396,-60,47306
+> cdevtest use 193396 -60 47304 held=minecraft:stick face=up stand=193396,-60,47306
+> execute if block 193396 -60 47304 brewinandchewin:coaster[size=1] run say C3K AL91 STICK_REFUSED
+expect \] C3K AL91 STICK_REFUSED$
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml coaster taggedItemsOnly false
+waitlog \[creativecommon\] brewinandchewin-common\.toml reloaded 40
+> cdevtest use 193396 -60 47304 held=minecraft:stick face=up stand=193396,-60,47306
+> execute if block 193396 -60 47304 brewinandchewin:coaster[size=2] run say C3K AL91 STICK_TAKEN
+expect \] C3K AL91 STICK_TAKEN$
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml coaster taggedItemsOnly true
+waitlog \[creativecommon\] brewinandchewin-common\.toml reloaded 40
+> fill 193384 -60 47300 193415 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 2
+@@title r1222 c3: what a coaster takes (kitchen.md KT-19, KT-20)
+@@family server/player/food
+@@feature kitchen
+@@date 2026-12-22
+@@jars creativebrewing creativedelight creativedevtools
+@@sources feature_writeup/kitchen.md
+@@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/CoasterBlockEntity.java kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js
+
+## KT-19 | Block-modeled foods go on a coaster: Apple Cider, Hamburger, a tea, Red and Stal Wine, Honey Jar, Enchanted Golden Carrot
+@group A
+@commands #brewinandchewin:placeable_on_coaster read; one coaster used with Apple Cider, Hamburger, green tea and Red Wine; a second with Stal Wine, Honey Jar and Enchanted Golden Carrot
+@pass every one of the seven is in the tag; first coaster size=4, second size=3. The small 3D models, the glint, the fit and the tooltip are a client look (user_checks.md)
+@fails creativedelight placeable_tags.js (placeable_on_coaster from the Display Delight and coaster model lists), `CoasterBlockEntity` taggedItemsOnly
+pace 0.3
+> forceload add 193448 47300 193479 47315
+sleep 2
+> cdevtest tag item brewinandchewin:placeable_on_coaster
+expect verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*farmersdelight:apple_cider\b
+expect verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*farmersdelight:hamburger\b
+expect verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*farmersrespite:green_tea\b
+expect verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*vinery:red_wine\b
+expect verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*vinery:stal_wine\b
+expect verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*vintagedelight:honey_jar\b
+expect verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*goldenfood:enchanted_golden_carrot\b
+> setblock 193452 -60 47304 brewinandchewin:coaster
+> cdevtest use 193452 -60 47304 held=farmersdelight:apple_cider face=up stand=193452,-60,47306
+> cdevtest use 193452 -60 47304 held=farmersdelight:hamburger face=up stand=193452,-60,47306
+> cdevtest use 193452 -60 47304 held=farmersrespite:green_tea face=up stand=193452,-60,47306
+> cdevtest use 193452 -60 47304 held=vinery:red_wine face=up stand=193452,-60,47306
+> setblock 193460 -60 47304 brewinandchewin:coaster
+> cdevtest use 193460 -60 47304 held=vinery:stal_wine face=up stand=193460,-60,47306
+> cdevtest use 193460 -60 47304 held=vintagedelight:honey_jar face=up stand=193460,-60,47306
+> cdevtest use 193460 -60 47304 held=goldenfood:enchanted_golden_carrot face=up stand=193460,-60,47306
+> execute if block 193452 -60 47304 brewinandchewin:coaster[size=4] run say C3K KT19 COASTER_A4
+> execute if block 193460 -60 47304 brewinandchewin:coaster[size=3] run say C3K KT19 COASTER_B3
+expect \] C3K KT19 COASTER_A4$
+expect \] C3K KT19 COASTER_B3$
+> fill 193448 -60 47300 193479 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## KT-20 | Unmodelled items refused by a coaster: a jelly, a Golden Cookie, Cooked Goose; a Beer still taken
+@group A
+@commands an empty coaster used with Fruits Delight apple jelly, Golden Cookie and Cooked Goose, then a Beer
+@pass none of the three is in #brewinandchewin:placeable_on_coaster; the coaster stays size=0 after the three, size=1 after the Beer
+@fails creativedelight placeable_tags.js (an unmodelled item added to placeable_on_coaster), `CoasterBlockEntity` taggedItemsOnly; config/brewinandchewin-common.toml [coaster] taggedItemsOnly must be true
+pace 0.3
+> forceload add 193512 47300 193543 47315
+sleep 2
+> cdevtest tag item brewinandchewin:placeable_on_coaster
+reject verb=tag kind=item tag=brewinandchewin:placeable_on_coaster .*(fruitsdelight:apple_jelly|goldenfood:golden_cookie|untitledduckmod:cooked_goose)\b
+> setblock 193516 -60 47304 brewinandchewin:coaster
+> cdevtest use 193516 -60 47304 held=fruitsdelight:apple_jelly face=up stand=193516,-60,47306
+> cdevtest use 193516 -60 47304 held=goldenfood:golden_cookie face=up stand=193516,-60,47306
+> cdevtest use 193516 -60 47304 held=untitledduckmod:cooked_goose face=up stand=193516,-60,47306
+> execute if block 193516 -60 47304 brewinandchewin:coaster[size=0] run say C3K KT20 REFUSED
+expect \] C3K KT20 REFUSED$
+> cdevtest use 193516 -60 47304 held=brewinandchewin:beer face=up stand=193516,-60,47306
+> execute if block 193516 -60 47304 brewinandchewin:coaster[size=1] run say C3K KT20 BEER_TAKEN
+expect \] C3K KT20 BEER_TAKEN$
+> fill 193512 -60 47300 193543 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 3
+@@title r1222 c3: Barbeque's Delight flavors on raw skewers (barbeques_delight.md 4.5, seasonings.md 7)
+@@family server/data/food
+@@feature barbeques_delight seasonings
+@@date 2026-12-22
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/barbeques_delight.md feature_writeup/seasonings.md
+@@code development/creativeDelight/members/barbeques/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food
+
+## BBQ-20 | A powder goes on a raw skewer by craft, a sauce does not
+@group A
+@commands a bot crafts a raw beef skewer with chili powder, then with honey mustard sauce (tools/scratch_query/c3_probe.js `zc3 craft`); #barbequesdelight:flavorable/honey_mustard read
+@pass chili: a recipe gives a raw beef skewer with Flavors holding barbequesdelight:chili; honey mustard: no recipe, and the sauce tag has no raw skewer
+@fails CD `food/Flavors.java` and the flavor craft (creativedelight:shapeless/flavor/<key>), creativedelight seasoning_tags.js (flavorable/*), O28 in barbeques_delight.md
+pace 0.3
+> forceload add 193576 47300 193607 47315
+sleep 2
+> pbot spawn bq20 193580.5 -60 47304.5 minecraft:overworld survival
+sleep 3
+> cdevtest tag item barbequesdelight:flavorable/honey_mustard
+reject verb=tag kind=item tag=barbequesdelight:flavorable/honey_mustard .*barbequesdelight:raw_[a-z_]+_skewer
+> zc3 craft bq20 barbequesdelight:raw_beef_skewer|barbequesdelight:chili_powder|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> 1 barbequesdelight:raw_beef_skewer nbt .*barbequesdelight:chili
+> zc3 craft bq20 barbequesdelight:raw_beef_skewer|barbequesdelight:honey_mustard_sauce|-|-|-|-|-|-|-
+expect craft: no recipe
+> pbot remove bq20
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BBQ-21 | A raw skewer seasoned by craft keeps its flavor when grilled
+@family server/blocks/food
+@group A
+@commands a bot crafts a chili raw beef skewer; that NBT goes on a lit Grill near its end (Time 180 of 200, flipped)
+@pass the craft gives Flavors with chili; the grilled skewer is barbequesdelight:grilled_beef_skewer with Flavors holding chili and grilled. The name prefix "Chili Flavored" is a client look
+@absent barbequesdelight:chili barbequesdelight:grilled (flavor ids in the item NBT, not registry ids)
+@fails BBQ `GrillBlockEntity` (flavor copy to the cooked skewer), CD `Flavors.java`; SQ-BBQF-06 is the same with cumin
+pace 0.3
+> forceload add 193640 47300 193671 47315
+sleep 2
+> pbot spawn bq21 193644.5 -60 47308.5 minecraft:overworld survival
+sleep 3
+> zc3 craft bq21 barbequesdelight:raw_beef_skewer|barbequesdelight:chili_powder|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> 1 barbequesdelight:raw_beef_skewer nbt .*barbequesdelight:chili
+> setblock 193650 -60 47304 barbequesdelight:grill[has_campfire=true,lit=true]
+> data merge block 193650 -60 47304 {Entries:[{Item:{id:"barbequesdelight:raw_beef_skewer",Count:1b,tag:{Flavors:["barbequesdelight:chili"]}},Time:180,Duration:200,Flipped:1b,Burnt:0b},{}]}
+sleep 3
+> data get block 193650 -60 47304 Entries[0].Item
+expect barbequesdelight:grilled_beef_skewer
+expect Flavors: \[.*"barbequesdelight:chili".*\]
+expect Flavors: \[.*"barbequesdelight:grilled".*\]
+> pbot remove bq21
+> fill 193640 -60 47300 193671 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BBQ-24 | A cumin and grilled skewer adds saturation and does not heal
+@family server/player/food
+@group A
+@commands food reads of a plain grilled beef skewer and one with Flavors [cumin, grilled]; a hurt bot (no natural regeneration) eats the flavored one
+@pass the flavored skewer's saturation is above the plain one's (every flavor +2 saturation points, seasonings.md 7); the bot's health is the same before and after eating. The Cumin and Grilled tooltip lines are a client look
+@absent barbequesdelight:cumin barbequesdelight:grilled (flavor ids in the item NBT, not registry ids)
+@fails CD `Flavors.java` food values (flavor saturation, no heal since 2026-11-19), BBQ `PackFlavors.java`
+pace 0.3
+> gamerule naturalRegeneration false
+> forceload add 193704 47300 193735 47315
+sleep 2
+> cdevtest food barbequesdelight:grilled_beef_skewer
+capture S0 verb=food item=barbequesdelight:grilled_beef_skewer\*1 food=true .* saturation=([0-9.]+)
+> cdevtest food barbequesdelight:grilled_beef_skewer{Flavors:['barbequesdelight:cumin','barbequesdelight:grilled']}
+capture S1 verb=food item=barbequesdelight:grilled_beef_skewer\*1\{.* saturation=([0-9.]+)
+shell python3 -c "import sys; a,b=float('{S0}'),float('{S1}'); print('plain',a,'flavored',b); sys.exit(0 if b>a else 1)"
+> pbot spawn bq24 193708.5 -60 47304.5 minecraft:overworld survival
+sleep 3
+> pbot vulnerable bq24 on
+> pbot hunger bq24 4 0
+> effect give bq24 minecraft:instant_damage 1 0
+sleep 1
+> cdevtest player bq24
+capture H0 verb=player name=bq24 .* health=([0-9.]+)
+> pbot inv bq24 set 0 barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:cumin","barbequesdelight:grilled"]} 1
+> pbot inv bq24 select 0
+> pbot eat bq24 main
+sleep 4
+> cdevtest player bq24
+capture H1 verb=player name=bq24 .* health=([0-9.]+) 
+shell python3 -c "import sys; a,b=float('{H0}'),float('{H1}'); print('health before',a,'after',b); sys.exit(0 if a<20 and a==b else 1)"
+> gamerule naturalRegeneration true
+> pbot remove bq24
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 4
+@@title r1222 c3: food, oven and recipe data (food.md, oven.md, recipes_cooking.md, recipe_progression.md, recipes_wood.md)
+@@family server/data/food
+@@feature food oven recipe_progression recipes_cooking recipes_wood
+@@date 2026-12-22
+@@jars creativecommon creativedelight creativeengineering creativedevtools
+@@sources feature_writeup/food.md feature_writeup/oven.md feature_writeup/briefs/baking_baked-goods.md feature_writeup/recipes_cooking.md feature_writeup/recipe_progression.md feature_writeup/recipes_wood.md
+@@code kubejs/data/creativedelight/kubejs/creativedelight/baking.js
+
+## FO-28 | Eggs stack to 64: hen, Quark parrot and emu eggs; stack sizes set at startup
+@group A
+@commands item reads of minecraft:egg, quark:egg_parrot_blue, alexsmobs:emu_egg; logs/kubejs/startup.log
+@pass max_stack=64 for all three; startup log has `[stack_sizes] set N stack sizes` and no `no item_dict key` line
+@fails Creative Common stack size startup script and tools/gen_stack_sizes.py output (item_dict keys); r1219 boots logged "no item_dict key for: hanging_sign_rose"
+> cdevtest item minecraft:egg
+> cdevtest item quark:egg_parrot_blue
+> cdevtest item alexsmobs:emu_egg
+expect verb=item item=minecraft:egg class=\S+ .*max_stack=64\b
+expect verb=item item=quark:egg_parrot_blue class=\S+ .*max_stack=64\b
+expect verb=item item=alexsmobs:emu_egg class=\S+ .*max_stack=64\b
+shell grep -hoE "\[stack_sizes\] set [0-9]+ stack sizes" logs/kubejs/startup.log | tail -1 | grep .
+shell ! grep -hE "\[stack_sizes\] no item_dict key" logs/kubejs/startup.log
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## FO-31 | Salting still crafts in the grid and in the mixer (server half; the JEI Seasoning tab is a client check)
+@group A
+@commands a bot crafts cooked beef + salt (`zc3 craft`); the Create: The Salt mixing recipe read
+@pass the grid gives a salted cooked beef (a recipe, result cooked beef with its salt tag); create__the_salt:cooked_beef_salted is a create:mixing recipe
+@fails Salt mod crafting recipe or its removal (removed_items.js), Create: The Salt mixing recipes; the `[jei] seasoningCategory` switch only moves pages in JEI
+pace 0.3
+> forceload add 193768 47300 193799 47315
+sleep 2
+> pbot spawn fo31 193772.5 -60 47304.5 minecraft:overworld survival
+sleep 3
+> zc3 craft fo31 minecraft:cooked_beef|salt:salt|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> 1 minecraft:cooked_beef nbt \{.+\}
+> cdevtest rdetail create__the_salt:cooked_beef_salted
+expect verb=rdetail id=create__the_salt:cooked_beef_salted serializer=create:mixing .*minecraft:cooked_beef
+> pbot remove fo31
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
+
+## OV-38 | Every muffin bakes with cornmeal in the flour slot
+@group A
+@commands recipes that use creativeengineering:cornmeal
+@pass the seven oven muffins (blueberry, carrot, cranberry, lemon poppy, orange cranberry, pumpkin, zucchini) each use cornmeal
+@fails baking.js `F.muffinBake` (flour ingredient: flour or cornmeal), the flour tag it reads
+> cdevtest uses creativeengineering:cornmeal
+count verb=uses id=creativedelight:baking/(blueberry|carrot|cranberry|lemon_poppy|orange_cranberry|pumpkin|zucchini)_muffin  == 7
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## OV-42 | Desserts bake on the baking sheet with no grid recipe; hammered dough gives an Uncooked Waffle that smokes into a Waffle
+@group A
+@commands recipes making Strawberry Scones, Adzuki Bun, Strange Eclair, Fig Pudding, Uncooked Waffle and Waffle
+@pass scones and buns 2 per bake, eclair and pudding from creativedelight:baking; none of the four from a crafting-table recipe; the Uncooked Waffle from creativedelight:farmersdelightcutting/uncooked_waffle_hammering; the Waffle from minecraft:smoking. The JEI view is a client check
+@fails baking.js dessert bakes (tool creativedelight:baking_sheet), the removal of the mods' grid recipes, the hammering recipe
+> cdevtest makes neapolitan:strawberry_scones
+> cdevtest makes neapolitan:adzuki_bun
+> cdevtest makes endersdelight:strange_eclair
+> cdevtest makes fruitsdelight:fig_pudding
+> cdevtest makes create_factory:uncooked_waffle
+> cdevtest makes create_factory:waffle
+expect verb=makes id=creativedelight:baking/strawberry_scones result=neapolitan:strawberry_scones\*2 serializer=creativedelight:baking
+expect verb=makes id=creativedelight:baking/adzuki_bun result=neapolitan:adzuki_bun\*2 serializer=creativedelight:baking
+expect verb=makes id=creativedelight:baking/strange_eclair result=endersdelight:strange_eclair\*\d+ serializer=creativedelight:baking
+expect verb=makes id=creativedelight:baking/fig_pudding result=fruitsdelight:fig_pudding\*\d+ serializer=creativedelight:baking
+reject verb=makes id=\S+ result=(neapolitan:strawberry_scones|neapolitan:adzuki_bun|endersdelight:strange_eclair|fruitsdelight:fig_pudding)\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=creativedelight:farmersdelightcutting/uncooked_waffle_hammering result=create_factory:uncooked_waffle\*\d+ serializer=farmersdelight:cutting
+expect verb=makes id=\S+ result=create_factory:waffle\*\d+ serializer=minecraft:smoking
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## RC-70 | Gold food recipes take rose gold as well as gold
+@group A
+@commands recipes using the rose gold nugget, the MCA rose gold ingot and the MCA rose gold block
+@pass the golden carrot grid, mixer and arc recipes and the golden apple mixer and arc recipes use rose gold (nugget or ingot); the enchanted golden apple sequenced assembly uses the rose gold block
+@fails creativedelight gold food recipes (createmixing/golden_*_gilding, iearcfurnace/golden_*_arc_gilding, shaped/golden_carrot, createsequencedassembly/enchanted_golden_apple_sequenced_assembly) and the gold tags they read; tools/golden_food_probe.js was the 2026-10-22 check
+> cdevtest uses creativeengineering:rose_gold_nugget
+> cdevtest uses mca:rose_gold_ingot
+> cdevtest uses mca:rose_gold_block
+expect verb=uses id=creativedelight:shaped/golden_carrot alone=
+expect verb=uses id=creativedelight:createmixing/golden_carrot_gilding alone=
+expect verb=uses id=creativedelight:iearcfurnace/golden_carrot_arc_gilding alone=
+expect verb=uses id=creativedelight:createmixing/golden_apple_gilding alone=
+expect verb=uses id=creativedelight:iearcfurnace/golden_apple_arc_gilding alone=
+expect verb=uses id=creativedelight:createsequencedassembly/enchanted_golden_apple_sequenced_assembly alone=
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## RP-06 | IE sawmill recycles oak slabs into sticks and sawdust
+@group A
+@commands the IE sawmill recipe that takes minecraft:oak_slab
+@pass a sawmill recipe uses oak slabs; it gives 2 sticks and sawdust (recipe_progression.md F3: slabs 2, stairs 3, doors 4)
+@fails the recycle JSONs ported 2026-10-31 (creativeengineering:sawmill/*), IE sawmill serializer
+> cdevtest uses minecraft:oak_slab
+capture SAW verb=uses id=(\S+) alone=\S+ serializer=immersiveengineering:sawmill
+> cdevtest rdetail {SAW}
+expect verb=rdetail id=\S+ serializer=immersiveengineering:sawmill result=minecraft:stick\*2
+expect verb=rdetail id=\S+ .*immersiveengineering:dust_wood
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## RW-03 | IE crusher: an oak log gives 3 sawdust, oak planks are accepted (2)
+@group A
+@commands the pack's two IE crusher wood recipes
+@pass the log recipe takes oak logs and gives 3 sawdust; the planks recipe takes oak planks and gives 2
+@fails creativeengineering iecrushing recipes (minecraft_logs_to_3_dust_wood_by_iecrushing, minecraft_planks_to_2_dust_wood_by_iecrushing), the #minecraft:logs / planks tags
+> cdevtest rdetail creativeengineering:iecrushing/minecraft_logs_to_3_dust_wood_by_iecrushing
+> cdevtest rdetail creativeengineering:iecrushing/minecraft_planks_to_2_dust_wood_by_iecrushing
+> cdevtest uses minecraft:oak_log
+> cdevtest uses minecraft:oak_planks
+expect verb=rdetail id=creativeengineering:iecrushing/minecraft_logs_to_3_dust_wood_by_iecrushing serializer=immersiveengineering:crusher result=immersiveengineering:dust_wood\*3
+expect verb=rdetail id=creativeengineering:iecrushing/minecraft_planks_to_2_dust_wood_by_iecrushing serializer=immersiveengineering:crusher result=immersiveengineering:dust_wood\*2
+expect verb=uses id=creativeengineering:iecrushing/minecraft_logs_to_3_dust_wood_by_iecrushing alone=
+expect verb=uses id=creativeengineering:iecrushing/minecraft_planks_to_2_dust_wood_by_iecrushing alone=
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+@@section 5
+@@title r1222 c3: placeable food dump (placeable_food.md PL-09, display_delight.md DDP-12)
+@@family server/load/food
+@@feature display_delight placeable_food
+@@date 2026-12-22
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/placeable_food.md feature_writeup/display_delight.md
+
+## PL-09 | /dumpplaceable reports 229 Display Delight links
+@group A
+@commands `dumpplaceable` on the console
+@pass `[dumpplaceable] N candidates, 229 Display Delight links` (2026-11-30 dump; the 2026-12 rows read 229). The catalog tool's review section is a desk step after the run
+@fails the Devtools dumpplaceable script, Display Delight block links (displaydelight items placing blocks)
+> dumpplaceable
+waitlog \[dumpplaceable\] \d+ candidates, \d+ Display Delight links 120
+expect \[dumpplaceable\] \d+ candidates, 229 Display Delight links
+reject (Unknown or incomplete command|\[dumpplaceable\].*(error|Error))
+
+## DDP-12 | Display Delight catalog count: 229 links
+@group A
+@commands `dumpplaceable` on the console
+@pass `[dumpplaceable] N candidates, 229 Display Delight links` (display_delight.md: 229, 217 on 2026-10-30). `python3 tools/placeable_catalog.py` and its "Display Delight gaps" section are a desk review of the run's dump, not judged here
+@fails the Devtools dumpplaceable script, Display Delight block links
+> dumpplaceable
+waitlog \[dumpplaceable\] \d+ candidates, \d+ Display Delight links 120
+expect \[dumpplaceable\] \d+ candidates, 229 Display Delight links
+reject (Unknown or incomplete command|\[dumpplaceable\].*(error|Error))
+
+@@section 6
+@@title r1222 c3: river trees grow oak trunks (briefs/recipes_wood.md RW-16 to RW-18)
+@@family server/blocks/tech
+@@feature recipes_wood
+@@date 2026-12-22
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/briefs/recipes_wood.md
+
+## RW-16 | /place feature upgrade_aquatic:river_tree gives an oak trunk with river leaves
+@group A
+@commands grass floor, `place feature upgrade_aquatic:river_tree`, block counts in the box
+@pass at least 3 oak logs and at least 1 river leaves block; no river log. New chunks along a river (the worldgen half) are not checked here
+@absent upgrade_aquatic:river_tree (a configured feature id, not an item or block)
+@fails the Creative Common river tree fix (feature config trunk provider), Upgrade Aquatic's river_tree configured feature
+> forceload add 193832 47300 193863 47331
+sleep 2
+> fill 193832 -61 47300 193863 -61 47331 minecraft:grass_block
+> place feature upgrade_aquatic:river_tree 193840 -60 47310
+sleep 1
+> cdevtest count 193832 -60 47300 193863 -40 47331 minecraft:oak_log
+> cdevtest count 193832 -60 47300 193863 -40 47331 upgrade_aquatic:river_leaves
+> cdevtest count 193832 -60 47300 193863 -40 47331 upgrade_aquatic:river_log
+expect verb=count block=minecraft:oak_log n=([3-9]|\d\d+)\b
+expect verb=count block=upgrade_aquatic:river_leaves n=[1-9]
+expect verb=count block=upgrade_aquatic:river_log n=0\b
+> fill 193832 -60 47300 193863 -40 47331 minecraft:air
+> fill 193832 -61 47300 193863 -61 47331 minecraft:stone
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|feature)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Failed to place)
+
+## RW-17 | A bone-mealed river sapling grows an oak-trunk river tree
+@family server/player/tech
+@group A
+@commands a river sapling on grass, bone meal used on it up to 12 times, block counts
+@pass at least 3 oak logs, no river log, the sapling gone
+@fails the Creative Common river sapling fix (tree grower feature), Upgrade Aquatic's river sapling
+> forceload add 193896 47300 193927 47331
+sleep 2
+> fill 193896 -61 47300 193927 -61 47331 minecraft:grass_block
+> setblock 193908 -60 47312 upgrade_aquatic:river_sapling
+repeat 12
+> cdevtest use 193908 -60 47312 held=minecraft:bone_meal face=up stand=193908,-60,47315
+end
+sleep 1
+> cdevtest count 193896 -60 47300 193927 -40 47331 minecraft:oak_log
+> cdevtest count 193896 -60 47300 193927 -40 47331 upgrade_aquatic:river_log
+> cdevtest count 193896 -60 47300 193927 -40 47331 upgrade_aquatic:river_sapling
+expect verb=count block=minecraft:oak_log n=([3-9]|\d\d+)\b
+expect verb=count block=upgrade_aquatic:river_log n=0\b
+expect verb=count block=upgrade_aquatic:river_sapling n=0\b
+> fill 193896 -60 47300 193927 -40 47331 minecraft:air
+> fill 193896 -61 47300 193927 -61 47331 minecraft:stone
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## RW-18 | An old river log drops an oak log; river planks craft into oak planks
+@group A
+@commands a river log set by command, its loot rolled; a bot crafts a river planks item alone (`zc3 craft`)
+@pass the log drops minecraft:oak_log; the craft gives oak planks
+@fails the river log loot override and the river planks swap recipe (Creative Common river wood fold)
+pace 0.3
+> forceload add 193960 47300 193991 47315
+sleep 2
+> setblock 193964 -60 47304 upgrade_aquatic:river_log
+> cdevtest loot 193964 -60 47304
+expect verb=loot state="?upgrade_aquatic:river_log\S* tool=\S+ rolls=1 drops=minecraft:oak_log:1
+> pbot spawn rw18 193968.5 -60 47308.5 minecraft:overworld survival
+sleep 3
+> zc3 craft rw18 upgrade_aquatic:river_planks|-|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> \d+ minecraft:oak_planks
+> pbot remove rw18
+> fill 193960 -60 47300 193991 -58 47315 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

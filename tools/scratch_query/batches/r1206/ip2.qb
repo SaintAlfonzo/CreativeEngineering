@@ -918,7 +918,8 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect arg
 @commands summoned items into fire or lava, `cdevtest items` reads
 @pass size 0 cube y between -61.2 and -59.6 at 8 s
 @fails LAVA_WALKERS tag, canStandOnFluid mixin
-@reviewed 2026-12-06
+@reviewed 2026-12-22
+# r1222 prep stale review: item_physics.md 2026-12-16 change is the creativecompat -> creativeatmosphere tag namespace rename; magma cube rule unchanged
 # r1206 BF-FIX: on the default Peaceful superflat the cubes despawn at once (no Pos read); own section on Normal
 @from IP-50
 pace 0.3

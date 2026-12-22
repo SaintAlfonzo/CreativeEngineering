@@ -1,0 +1,155 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1222 (2026-12-22), scope C5: server rows for the villager armor stand-in's dressing rule (D162,
+# mob-and-block-tweaks #20) and for the queue ids SQ-OM-05 and SQ-OM-06 that no list ran (alcohol/pack #2,
+# gameplay/misc #2). World group A (superflat, ground at y -61). Coordinates: x 153800 to 153960, z 36000 to 36110;
+# SQ-OM-05 uses the probe's own strip (x 0 to 223, z 80 to 111).
+
+@@section 1
+@@title r1222 server: villagers dress for the weather against what counts, armor stand-in included (D162; creative_compat.md CMP-73 to CMP-75; TODO `mob-and-block-tweaks #20`)
+@@family server/entities/mobs
+@@feature creative_compat
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeatmosphere creativecompat
+@@sources feature_writeup/plan_scratchpad_1214_decisions.md feature_writeup/design_mca_villager_inventory.md feature_writeup/creative_compat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/VillagerDressing.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/Clothing.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/ClothingRules.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/VillagerClothes.java
+
+## SQ-CMP-76 | Dressing compares with the armor stand-in: warm clothing goes on over iron but not over leather armor in the cold; in the heat it comes off over iron, stays over leather
+@group A
+@commands four villagers (base movement speed 0, armor on through a creative bot) set up by NBT (`creativecompat:clothes` version 3, armor marked `<slot>_armor`): C1 iron chestplate armor and a leather tunic in storage, C2 leather chestplate armor and a leather tunic in storage, both inside blue ice walls at Mid Winter midnight; H1 iron boots armor and leather boots as clothing, H2 leather boots armor and leather boots as clothing, both inside magma walls at Mid Summer noon; 900 ticks warped per phase; each villager's NBT and `/zmisc worn` read after
+@pass D162 (plan_scratchpad_1214_decisions.md): C1 wears the tunic as chest clothing (it beats the iron chestplate counted there); C2 has no chest clothing and the tunic is still in storage (it does not beat the leather armor counted); H1 has no feet clothing and the leather boots are in storage, worn feet METAL (the iron boots fit the heat better); H2 keeps the leather boots as clothing (the leather armor under them fits no better)
+@fails VillagerDressing.fromContainer and takeOffWarming compare with Clothing.counted (R109); C2 or H2 changed: the dressing ignores the armor (the old D156 rule); C1 and H1 unchanged: the villagers were never uneasy (read creativeatmosphere:target_temperature and the temperature speed/slowness modifier in the NBT lines), or the armor setting or the access guard stopped the bot
+@needs SQ-CMP-72
+@absent creativecompat:clothes (the villager's saved clothing key in ForgeData, not a registry id)
+pace 1
+> forceload add 153800 36000 153847 36031
+> gamerule doMobSpawning false
+> kill @e[type=!player,x=153800,y=-64,z=36000,dx=48,dy=40,dz=32]
+> season set MID_WINTER
+> time set 18000
+> weather clear
+sleep 2
+> fill 153801 -60 36009 153803 -59 36011 minecraft:blue_ice
+> fill 153802 -60 36010 153802 -59 36010 minecraft:air
+> fill 153805 -60 36009 153807 -59 36011 minecraft:blue_ice
+> fill 153806 -60 36010 153806 -59 36010 minecraft:air
+> summon mca:male_villager 153802.5 -60 36010.5 {PersistenceRequired:1b,Tags:["dsc1"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],Inventory:[{Slot:0b,id:"minecraft:leather_chestplate",Count:1b}],ArmorItems:[{},{},{id:"minecraft:iron_chestplate",Count:1b},{}],ForgeData:{"creativecompat:clothes":{version:3,chest_armor:"minecraft:iron_chestplate"}},VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> summon mca:male_villager 153806.5 -60 36010.5 {PersistenceRequired:1b,Tags:["dsc2"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],Inventory:[{Slot:0b,id:"minecraft:leather_chestplate",Count:1b}],ArmorItems:[{},{},{id:"minecraft:leather_chestplate",Count:1b},{}],ForgeData:{"creativecompat:clothes":{version:3,chest_armor:"minecraft:leather_chestplate"}},VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> pbot spawn dsbc 153804 -60 36007 minecraft:overworld creative
+sleep 4
+> zmisc mca dsbc dsc1 armor
+> zmisc mca dsbc dsc2 armor
+sleep 2
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=\S+ ticks=900 120
+> cdevtest entities 153802 -60 36010 1 type=mca:male_villager nbt
+> cdevtest entities 153806 -60 36010 1 type=mca:male_villager nbt
+> zmisc worn dsc1
+> zmisc worn dsc2
+sleep 2
+expect verb=entities type=mca:male_villager .* x=153802\.5 .*creativecompat:clothes\\":\{chest:\{Count:1b,.{0,200}?id:\\"minecraft:leather_chestplate\\"
+expect verb=entities type=mca:male_villager .* x=153806\.5 .*creativecompat:clothes\\":\{chest_armor:\\"minecraft:leather_chestplate\\",version:3\}
+expect verb=entities type=mca:male_villager .* x=153806\.5 .*Inventory:\[\{Count:1b,.{0,200}?id:\\"minecraft:leather_chestplate\\"
+expect \[zmisc\] worn dsc1 head=NONE chest=WARM_\w+ legs=NONE feet=NONE
+> pbot remove dsbc
+> kill @e[tag=dsc1]
+> kill @e[tag=dsc2]
+> season set MID_SUMMER
+> time set 6000
+sleep 2
+> fill 153821 -60 36009 153823 -59 36011 minecraft:magma_block
+> fill 153822 -60 36010 153822 -59 36010 minecraft:air
+> fill 153825 -60 36009 153827 -59 36011 minecraft:magma_block
+> fill 153826 -60 36010 153826 -59 36010 minecraft:air
+> summon mca:male_villager 153822.5 -60 36010.5 {PersistenceRequired:1b,Tags:["dsh1"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{},{},{}],ForgeData:{"creativecompat:clothes":{version:3,feet_armor:"minecraft:iron_boots",feet:{id:"minecraft:leather_boots",Count:1b}}},VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> summon mca:male_villager 153826.5 -60 36010.5 {PersistenceRequired:1b,Tags:["dsh2"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{}],ForgeData:{"creativecompat:clothes":{version:3,feet_armor:"minecraft:leather_boots",feet:{id:"minecraft:leather_boots",Count:1b}}},VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> pbot spawn dsbh 153824 -60 36007 minecraft:overworld creative
+sleep 4
+> zmisc mca dsbh dsh1 armor
+> zmisc mca dsbh dsh2 armor
+sleep 2
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=\S+ ticks=900 120
+> cdevtest entities 153822 -60 36010 1 type=mca:male_villager nbt
+> cdevtest entities 153826 -60 36010 1 type=mca:male_villager nbt
+> zmisc worn dsh1
+> zmisc worn dsh2
+sleep 2
+expect verb=entities type=mca:male_villager .* x=153822\.5 .*creativecompat:clothes\\":\{feet_armor:\\"minecraft:iron_boots\\",version:3\}
+expect verb=entities type=mca:male_villager .* x=153822\.5 .*Inventory:\[\{Count:1b,.{0,200}?id:\\"minecraft:leather_boots\\"
+expect verb=entities type=mca:male_villager .* x=153826\.5 .*creativecompat:clothes\\":\{feet:\{Count:1b,.{0,200}?id:\\"minecraft:leather_boots\\".{0,200}?feet_armor:\\"minecraft:leather_boots\\"
+expect \[zmisc\] worn dsh1 head=NONE chest=NONE legs=NONE feet=METAL
+> pbot remove dsbh
+> kill @e[tag=dsh1]
+> kill @e[tag=dsh2]
+> kill @e[type=minecraft:item,x=153800,y=-64,z=36000,dx=48,dy=40,dz=32]
+> fill 153800 -60 36008 153830 -58 36012 minecraft:air
+> season set MID_SPRING
+> time set 6000
+> forceload remove 153800 36000 153847 36031
+look when C1 and H1 did not change either: the villagers stayed comfortable (the NBT lines' creativeatmosphere:target_temperature and any "temperature slowness" or "temperature speed" modifier); with them uneasy, C2 or H2 changed = D162 not in the jar
+reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 2
+@@title r1222 server: wine storage kinds and rates, and campfires in rain on fuel blocks (SQ-OM-05, SQ-OM-06 of the 2026-10-22 run; alcohol.md 10.13, VB-76; agent_notes/campfire-rain.md; TODO `alcohol/pack #2`, `gameplay/misc #2`)
+@@family server/blocks/food
+@@feature alcohol
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativebrewing creativedelight creativecompat creativecommon
+@@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md feature_writeup/agent_notes/campfire-rain.md feature_writeup/testing/scratch_run_2026-10-22b.md
+@@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire kubejs/data/creativecompat/kubejs/tags/blocktags.js tools/older_misc_probe.js
+
+## SQ-OM-05 | Wine storage kinds and rates: sunny, cold, warm, cellar and their mixes age at the VB-76 rates
+@group A
+@commands `/omprobe setup` builds six wine spots (open and cellar, each plain, with ice, with a heat block), waits 30 s for light, then `/omprobe wine` reads WineYears.storageKind and the rate per spot
+@pass every probe check passes (12: kind and rate of six spots): kinds open 0, open + ice 2, open + heat 4, cellar 1, cellar + ice 3, cellar + heat 5; rates 100 / 200 / 75 / 200 / 400 / 150 % (alcohol_part_b.md VB-76: sunny x1.0, cold sunny x2.0, warm sunny x0.75, cellar x2.0, cold cellar x4.0, warm cellar x1.5)
+@fails WineYears.storageKind (sky light, Brewin' climate), VintageClock percents from vinery-common.toml / the pack's [time] master; kind 0 everywhere cold or warm: Brewin's BnCHeatSources.climate missing (the INFO line says so); cellar spots kind 0: light not updated yet, run `/omprobe wine` again
+pace 1
+> forceload add 0 80 223 111
+sleep 3
+> omprobe setup
+waitlog \[omprobe\] done: \d+ pass, \d+ fail 60
+sleep 30
+> omprobe wine
+waitlog \[omprobe\] done: \d+ pass, \d+ fail 60
+expect \[omprobe\] done: 12 pass, 0 fail
+reject \[omprobe\] FAIL
+> weather clear
+> fill 37 -60 93 99 -57 99 minecraft:air
+> fill 150 -60 96 162 -60 96 minecraft:air
+> forceload remove 0 80 223 111
+
+## SQ-OM-06 | Rain puts out a campfire on stone; on coal and both charcoal blocks it stays lit; a soul campfire stays lit; Unlit Campfire burns forever
+@group A
+@commands lit campfires on stone, a coal block, a Quark charcoal block and an Architect's Palette charcoal block, a lit soul campfire on stone, all under open sky; `weather rain`, 260 ticks warped; the world's unlitcampfire-server.toml read
+@pass only the campfire on stone is out; the three on fuel blocks (`#creativecommon:campfire/rain_proof_fuel`) and the soul campfire stay lit (agent_notes/campfire-rain.md); `campfireLitTime = 0` in the world's serverconfig (defaultconfigs: burns forever)
+@fails CampfireRain (Creative Delight campfire/) and its rainOutTicks; the fuel tag (blocktags.js `t_campfire_rain_proof_fuel`); a lit-time value other than 0: defaultconfigs/unlitcampfire-server.toml not copied into the world
+pace 1
+> forceload add 153900 36096 153915 36111
+sleep 3
+> fill 153900 -61 36100 153912 -61 36100 minecraft:stone
+> setblock 153903 -61 36100 minecraft:coal_block
+> setblock 153906 -61 36100 quark:charcoal_block
+> setblock 153909 -61 36100 architects_palette:charcoal_block
+> setblock 153900 -60 36100 minecraft:campfire[lit=true]
+> setblock 153903 -60 36100 minecraft:campfire[lit=true]
+> setblock 153906 -60 36100 minecraft:campfire[lit=true]
+> setblock 153909 -60 36100 minecraft:campfire[lit=true]
+> setblock 153912 -60 36100 minecraft:soul_campfire[lit=true]
+> weather rain
+> cdevtest tickwarp 40
+waitlog verb=tickwarp end=\S+ ticks=40 60
+> cdevtest tickwarp 220
+waitlog verb=tickwarp end=\S+ ticks=220 60
+> execute if block 153900 -60 36100 minecraft:campfire[lit=false]
+> execute if block 153903 -60 36100 minecraft:campfire[lit=true]
+> execute if block 153906 -60 36100 minecraft:campfire[lit=true]
+> execute if block 153909 -60 36100 minecraft:campfire[lit=true]
+> execute if block 153912 -60 36100 minecraft:soul_campfire[lit=true]
+count Test passed == 5
+shell L=$(sed -n 's/^level-name=//p' server.properties); f="$L/serverconfig/unlitcampfire-server.toml"; grep -nE "campfireLitTime|soulCampfireLitTime" "$f"; grep -qE "^[[:space:]]*campfireLitTime = 0[[:space:]]*$" "$f"
+> weather clear
+> fill 153900 -61 36100 153912 -60 36100 minecraft:air
+> forceload remove 153900 36096 153915 36111
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|That position is not loaded)

@@ -1,0 +1,1031 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1222 prep, C split c2_crops (2026-12-22): server rows for open writeup tests that never had a batch row
+# (perf/runs/r1222/assign_c2_crops.txt, from perf/runs/r1219/ids_deferred.txt): crop seasons, crops and dandelions,
+# Veggies and Vintage Delight recipes and jars, Corn, Roll, Miner's, nests, mooblooms. Written from the writeups and
+# the code on 2026-12-22, not booted. Group A superflat (floor top y -61), own area x 226000 to 226800, z 52000 to
+# 52031, one 32-block strip per row; group B rows locate their own biomes. Crop season reads: tools/scratch_query/
+# csf_probe.js (`/csf at|item`: fert = the WTHIT here-line, FERTILE green, OFF red, NEUTRAL nothing; open = the same
+# without greenhouse glass). Soft fluid jars: a `/reload` first fills the soft fluid items (SQ-W2FP-11 gotcha).
+
+@@section 1
+@@title r1222 C2: crop season reads, superflat plains (crops.md CR-76, CR-92, CR-99; fungi_delight.md FGD-40)
+@@family server/player/farming
+@@feature crops fungi_delight
+@@date 2026-12-22
+@@jars creativeatmosphere creativedelight creativedevtools
+@@sources feature_writeup/crops.md feature_writeup/fungi_delight.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons kubejs/generation_scripts/worldgen/crop_seasons.json kubejs/data/creativeatmosphere/kubejs/sereneseasons
+
+## CR-76 | Melon stems read offseason in plains winter, fertile in summer (warm wet)
+@group A
+@commands a melon stem and an attached melon stem with its melon on farmland in superflat plains; `/csf at ... keep` in mid_winter and mid_summer
+@pass mid_winter: both stems type=WARM_WET fert=OFF (WTHIT red "Offseason here: grows slower"); mid_summer: both fert=FERTILE. The growth speed half (extra melons slower in winter) is not measured here: CR-91 measured the share on wheat
+@fails crop_seasons.json warm_wet list (minecraft:melon_stem, minecraft:attached_melon_stem), CropSeasons.fertility / typeOf, cropseasontags.js tags
+pace 1
+> weather clear 1000000
+> forceload add 226000 52000 226031 52031
+sleep 3
+> fill 226000 -61 52000 226010 -61 52010 minecraft:farmland[moisture=7]
+> fill 226000 -60 52000 226010 -55 52010 minecraft:air
+> setblock 226002 -60 52002 minecraft:melon_stem[age=7]
+> setblock 226005 -60 52002 minecraft:attached_melon_stem[facing=east]
+> setblock 226006 -60 52002 minecraft:melon
+> cdevtest state 226005 -60 52002
+waitlog verb=state pos=226005,-60,52002 60
+> season set MID_WINTER
+> csf at C76SW 226002 -60 52002 keep
+> csf at C76AW 226005 -60 52002 keep
+> season set MID_SUMMER
+> csf at C76SS 226002 -60 52002 keep
+> csf at C76AS 226005 -60 52002 keep
+> season set MID_SPRING
+expect \[csf\] tag=C76SW .*block=minecraft:melon_stem type=WARM_WET display=WARM_WET fert=OFF\b
+expect \[csf\] tag=C76AW .*block=minecraft:attached_melon_stem type=WARM_WET display=WARM_WET fert=OFF\b
+expect \[csf\] tag=C76SS .*block=minecraft:melon_stem .* fert=FERTILE\b
+expect \[csf\] tag=C76AS .*block=minecraft:attached_melon_stem .* fert=FERTILE\b
+> forceload remove 226000 52000 226031 52031
+reject \[csf\] .*done=0
+reject Enum constant must be one of
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CR-92 | Hemp and tobacco offseason in plains winter; crimson fungus colony off in the overworld, fertile in the Nether
+@group A
+@commands hemp, tobacco and a Nether's Delight crimson fungus colony placed in superflat plains in mid_winter; a crimson fungus colony placed in the Nether at the same x z
+@pass hemp and tobacco fert=OFF in plains mid_winter; the overworld colony type=NETHER fert=OFF; the Nether colony fert=FERTILE
+@fails crop_seasons.json temperate (immersiveengineering:hemp), warm_dry (the_dirty_stuff:tobacco_seeds) and nether (nethersdelight:crimson_fungus_colony) lists; CropSeasons.fertility by dimension
+pace 1
+> weather clear 1000000
+> forceload add 226032 52000 226063 52031
+> execute in minecraft:the_nether run forceload add 226032 52000 226047 52015
+sleep 5
+> fill 226032 -60 52000 226042 -55 52010 minecraft:air
+> cdevtest state 226034 -60 52002
+waitlog verb=state pos=226034,-60,52002 60
+> cdevtest state 226040 100 52004 dim=minecraft:the_nether
+waitlog verb=state pos=226040,100,52004 60
+> season set MID_WINTER
+> csf at C92HEMP 226034 -60 52002 immersiveengineering:hemp
+> csf at C92TOB 226036 -60 52002 the_dirty_stuff:tobacco_seeds
+> csf at C92COLO 226038 -60 52002 nethersdelight:crimson_fungus_colony
+> execute in minecraft:the_nether run csf at C92COLN 226040 100 52004 nethersdelight:crimson_fungus_colony
+> season set MID_SPRING
+expect \[csf\] tag=C92HEMP .*block=immersiveengineering:hemp .* fert=OFF\b
+expect \[csf\] tag=C92TOB .*block=the_dirty_stuff:tobacco_seeds .* fert=OFF\b
+expect \[csf\] tag=C92COLO .*block=nethersdelight:crimson_fungus_colony type=NETHER .* fert=OFF\b
+expect \[csf\] tag=C92COLN .*block=nethersdelight:crimson_fungus_colony type=NETHER .* fert=FERTILE\b
+> execute in minecraft:the_nether run setblock 226040 100 52004 minecraft:air
+> execute in minecraft:the_nether run forceload remove 226032 52000 226047 52015
+> forceload remove 226032 52000 226063 52031
+reject \[csf\] .*done=0
+reject Enum constant must be one of
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CR-99 | Greenhouse glass in the crop's column cancels the season; side glass and a glass-door cabinet do not
+@group A
+@commands wheat in superflat plains; a glass pane 10 above, then one block to the side; mid_winter, mid_spring, mid_summer; one wheat each under IE insulating glass, Security Craft reinforced glass, a Create framed glass door and trapdoor, a Storage Delight cabinet with glass doors; nether wart under glass
+@pass mid_winter open: fert=OFF; pane above: fert=NEUTRAL open=OFF (green "Greenhouse: preventing offseason debuff"); pane to the side: fert=OFF; mid_spring pane above: fert=NEUTRAL open=FERTILE (red "preventing fertile season buff"); mid_summer: fert=NEUTRAL open=NEUTRAL; insulating glass, reinforced glass, glass door, glass trapdoor fert=NEUTRAL open=OFF; cabinet fert=OFF; nether wart under glass fert=OFF
+@fails crop_seasons.json greenhouse_glass add list (#forge:glass_panes, insulating glass, the Security Craft and glass_(door|trapdoor) regexes) and the #sereneseasons:greenhouse_glass tag; CropSeasons greenhouse column scan (16 blocks up)
+pace 1
+> weather clear 1000000
+> forceload add 226064 52000 226095 52031
+sleep 3
+> fill 226064 -61 52000 226080 -61 52010 minecraft:farmland[moisture=7]
+> fill 226064 -60 52000 226080 -45 52010 minecraft:air
+> cdevtest state 226066 -60 52002
+waitlog verb=state pos=226066,-60,52002 60
+> season set MID_WINTER
+> csf at C99OPEN 226066 -60 52002 minecraft:wheat
+> setblock 226066 -50 52002 minecraft:glass_pane
+> csf at C99PANE 226066 -60 52002 keep
+> setblock 226066 -50 52002 minecraft:air
+> setblock 226067 -50 52002 minecraft:glass_pane
+> csf at C99SIDE 226066 -60 52002 keep
+> setblock 226067 -50 52002 minecraft:air
+> setblock 226066 -50 52002 minecraft:glass_pane
+> season set MID_SPRING
+> csf at C99SPR 226066 -60 52002 keep
+> season set MID_SUMMER
+> csf at C99SUM 226066 -60 52002 keep
+> season set MID_WINTER
+> setblock 226068 -50 52002 immersiveengineering:insulating_glass
+> csf at C99INS 226068 -60 52002 minecraft:wheat
+> setblock 226070 -50 52002 securitycraft:reinforced_glass
+> csf at C99SEC 226070 -60 52002 minecraft:wheat
+> setblock 226072 -51 52002 minecraft:stone
+> setblock 226072 -50 52002 create:framed_glass_door[half=lower]
+> setblock 226072 -49 52002 create:framed_glass_door[half=upper]
+> csf at C99DOOR 226072 -60 52002 minecraft:wheat
+> setblock 226074 -50 52002 create:framed_glass_trapdoor
+> csf at C99TRAP 226074 -60 52002 minecraft:wheat
+> setblock 226076 -50 52002 storagedelight:oak_cabinet_with_glass_doors
+> csf at C99CAB 226076 -60 52002 minecraft:wheat
+> setblock 226078 -61 52002 minecraft:soul_sand
+> setblock 226078 -50 52002 minecraft:glass
+> csf at C99WART 226078 -60 52002 minecraft:nether_wart
+> season set MID_SPRING
+expect \[csf\] tag=C99OPEN .*block=minecraft:wheat type=TEMPERATE .* fert=OFF open=OFF\b
+expect \[csf\] tag=C99PANE .* fert=NEUTRAL open=OFF\b
+expect \[csf\] tag=C99SIDE .* fert=OFF open=OFF\b
+expect \[csf\] tag=C99SPR .* fert=NEUTRAL open=FERTILE\b
+expect \[csf\] tag=C99SUM .* fert=NEUTRAL open=NEUTRAL\b
+expect \[csf\] tag=C99INS .* fert=NEUTRAL open=OFF\b
+expect \[csf\] tag=C99SEC .* fert=NEUTRAL open=OFF\b
+expect \[csf\] tag=C99DOOR .* fert=NEUTRAL open=OFF\b
+expect \[csf\] tag=C99TRAP .* fert=NEUTRAL open=OFF\b
+expect \[csf\] tag=C99CAB .* fert=OFF open=OFF\b
+expect \[csf\] tag=C99WART .*block=minecraft:nether_wart type=NETHER .* fert=OFF\b
+> forceload remove 226064 52000 226095 52031
+reject \[csf\] .*done=0
+reject Enum constant must be one of
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FGD-40 | Inky cap and morel colonies and mushrooms follow the brown and red ones in winter
+@group A
+@commands brown, red, inky cap and morel colonies and the four plain mushrooms placed in superflat plains; `/csf at` in mid_winter
+@pass the four colonies type=MUSHROOM fert=OFF in plains mid_winter (mushroom type: winter off); the inky cap and morel mushrooms carry the same type and fert as the brown and red mushroom
+@fails crop_seasons.json mushroom list (fungidelight:inky_cap_mushroom_colony, fungidelight:morel_mushroom_colony); the plain mushrooms typed differently from the vanilla ones
+pace 1
+> weather clear 1000000
+> forceload add 226096 52000 226127 52031
+sleep 3
+> fill 226096 -60 52000 226112 -55 52010 minecraft:air
+> cdevtest state 226098 -60 52002
+waitlog verb=state pos=226098,-60,52002 60
+> season set MID_WINTER
+> csf at F40BC 226098 -60 52002 farmersdelight:brown_mushroom_colony
+> csf at F40RC 226100 -60 52002 farmersdelight:red_mushroom_colony
+> csf at F40IC 226102 -60 52002 fungidelight:inky_cap_mushroom_colony
+> csf at F40MC 226104 -60 52002 fungidelight:morel_mushroom_colony
+> csf at F40BM 226098 -60 52006 minecraft:brown_mushroom
+waitlog \[csf\] tag=F40BM done=1 20
+capture BT \[csf\] tag=F40BM .*block=minecraft:brown_mushroom type=(\S+) display=\S+ fert=(\S+)
+> csf at F40RM 226100 -60 52006 minecraft:red_mushroom
+> csf at F40IM 226102 -60 52006 fungidelight:inky_cap_mushroom
+> csf at F40MM 226104 -60 52006 fungidelight:morel_mushroom
+> season set MID_SPRING
+expect \[csf\] tag=F40BC .* type=MUSHROOM .* fert=OFF\b
+expect \[csf\] tag=F40RC .* type=MUSHROOM .* fert=OFF\b
+expect \[csf\] tag=F40IC .*block=fungidelight:inky_cap_mushroom_colony type=MUSHROOM .* fert=OFF\b
+expect \[csf\] tag=F40MC .*block=fungidelight:morel_mushroom_colony type=MUSHROOM .* fert=OFF\b
+waitlog \[csf\] tag=F40RM .* type={BT1} display=\S+ fert={BT2}\b 20
+waitlog \[csf\] tag=F40IM .*block=fungidelight:inky_cap_mushroom type={BT1} display=\S+ fert={BT2}\b 20
+waitlog \[csf\] tag=F40MM .*block=fungidelight:morel_mushroom type={BT1} display=\S+ fert={BT2}\b 20
+> forceload remove 226096 52000 226127 52031
+reject \[csf\] .*done=0
+reject Enum constant must be one of
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 2
+@@title r1222 C2: weeds, Veggies Delight crops and dandelions, Mixed Seeds (crops.md CR-108; veggies_delight.md VD-02, VD-43; vintage_delight.md VTD-46)
+@@family server/blocks/farming
+@@feature crops veggies_delight vintage_delight
+@@date 2026-12-22
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/crops.md feature_writeup/veggies_delight.md feature_writeup/vintage_delight.md
+
+## CR-108 | Weeds: any harvest removes the weed and drops; breaking drops dandelions and weeds
+@group A
+@commands ripe Immersive Weathering weeds (age 7) on farmland: right click with an empty hand, with an iron hoe; a third broken by a survival fake player
+@pass empty hand and hoe: the weed block is air after the click (not replanted) and items drop; break: drops hold a dandelion and weeds. Not covered: the Create harvester half (needs a moving contraption)
+@fails the pack's weed harvest rule (owner, 2026-12-05: any harvest removes it) over Quark simple harvest; the weeds loot table
+pace 1
+> forceload add 226128 52000 226159 52031
+sleep 3
+> fill 226128 -61 52000 226138 -61 52004 minecraft:farmland[moisture=7]
+> fill 226128 -60 52000 226138 -55 52004 minecraft:air
+> setblock 226130 -60 52002 immersive_weathering:weeds[age=7]
+> setblock 226133 -60 52002 immersive_weathering:weeds[age=7]
+> setblock 226136 -60 52002 immersive_weathering:weeds[age=7]
+> cdevtest use 226130 -60 52002 face=up
+> cdevtest items 226130 -60 52002 3
+> cdevtest use 226133 -60 52002 held=minecraft:iron_hoe face=up
+> cdevtest items 226133 -60 52002 3
+> cdevtest break 226136 -60 52002
+sleep 2
+expect verb=use main=empty off=empty state="?minecraft:air\b
+expect verb=use main=minecraft:iron_hoe\S* off=empty state="?minecraft:air\b
+count verb=items items=\S+ stacks=[1-9] >= 2
+expect verb=break who=fake broken=true .*after=minecraft:air
+expect verb=break drops=\S*minecraft:dandelion:\d
+expect verb=break drops=\S*immersive_weathering:weeds:\d
+> forceload remove 226128 52000 226159 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VD-02 | Ripe Veggies Delight crops: right click harvests and replants; a hoe does a 3x3
+@group A
+@commands ripe broccoli, cauliflower, garlic, sweet potato and turnip crops on farmland, each right clicked with an empty hand; a 3x3 of ripe broccoli right clicked in the middle with an iron hoe
+@pass each clicked crop is back at age 0 and drops produce; the hoe click leaves all 9 broccoli at age 0 (Quark simple harvest, regular hoe radius 2 = 3x3). Zucchini has its own pop rule (VD-25), not run here
+@fails Quark `[tweaks.simple_harvest]` "Do Harvesting Search" (non-vanilla crops), the port's crop blocks (CropBlock age property); `[tweaks.hoe_harvesting]` radius
+pace 1
+> forceload add 226160 52000 226191 52031
+sleep 3
+> fill 226160 -61 52000 226180 -61 52010 minecraft:farmland[moisture=7]
+> fill 226160 -60 52000 226180 -55 52010 minecraft:air
+> setblock 226162 -60 52002 veggiesdelight:broccoli_crop[age=5]
+> setblock 226164 -60 52002 veggiesdelight:cauliflower_crop[age=7]
+> setblock 226166 -60 52002 veggiesdelight:garlic_crop[age=5]
+> setblock 226168 -60 52002 veggiesdelight:sweet_potato_crop[age=5]
+> setblock 226170 -60 52002 veggiesdelight:turnip_crop[age=5]
+> cdevtest use 226162 -60 52002 face=up
+> cdevtest use 226164 -60 52002 face=up
+> cdevtest use 226166 -60 52002 face=up
+> cdevtest use 226168 -60 52002 face=up
+> cdevtest use 226170 -60 52002 face=up
+> cdevtest items 226166 -60 52002 8
+> fill 226171 -60 52006 226173 -60 52008 veggiesdelight:broccoli_crop[age=5]
+> cdevtest use 226172 -60 52007 held=minecraft:iron_hoe face=up
+> cdevtest ages 226171 -60 52006 226173 -60 52008 veggiesdelight:broccoli_crop
+sleep 2
+expect verb=use main=empty off=empty state="veggiesdelight:broccoli_crop\[age=0\]"
+expect verb=use main=empty off=empty state="veggiesdelight:cauliflower_crop\[age=0\]"
+expect verb=use main=empty off=empty state="veggiesdelight:garlic_crop\[age=0\]"
+expect verb=use main=empty off=empty state="veggiesdelight:sweet_potato_crop\[age=0\]"
+expect verb=use main=empty off=empty state="veggiesdelight:turnip_crop\[age=0\]"
+expect verb=items items=\S*veggiesdelight:(broccoli|cauliflower|garlic|sweet_potato|turnip)\b
+expect verb=ages block=veggiesdelight:broccoli_crop prop=age n=9 mean=0(\.0+)? hist=0:9\b
+> forceload remove 226160 52000 226191 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VD-43 | Shears or a knife on a Mature Dandelion: plain dandelion, 2-3 leaves, 1 durability; other items do nothing
+@group A
+@commands 10 Mature Dandelions each right clicked with shears, 10 with an iron knife, one with a stick (fake player, fresh tool each call)
+@pass shears and knife: each click leaves minecraft:dandelion and the tool at Damage 1; every click drops 2 or 3 Dandelion Leaves; a dandelion item in 1 to 19 of the 20 clicks (about half); stick: the block stays a Mature Dandelion
+@fails the port's mature dandelion use (TODO `ports/veggiesport #4`), Creative Common's dandelion revert; the leaf drop count
+@odds 0.5 20
+pace 0.5
+> forceload add 226192 52000 226223 52031
+sleep 3
+> fill 226192 -60 52000 226200 -55 52004 minecraft:air
+repeat 10
+> setblock 226194 -60 52002 veggiesdelight:mature_dandelion
+> cdevtest use 226194 -60 52002 held=minecraft:shears face=up
+> cdevtest items 226194 -60 52002 3
+end
+repeat 10
+> setblock 226194 -60 52002 veggiesdelight:mature_dandelion
+> cdevtest use 226194 -60 52002 held=farmersdelight:iron_knife face=up
+> cdevtest items 226194 -60 52002 3
+end
+> setblock 226197 -60 52002 veggiesdelight:mature_dandelion
+> cdevtest use 226197 -60 52002 held=minecraft:stick face=up
+sleep 2
+count verb=use main=minecraft:shears\*1\{Damage:1\} off=empty state="?minecraft:dandelion\b == 10
+count verb=use main=farmersdelight:iron_knife\*1\{Damage:1\} off=empty state="?minecraft:dandelion\b == 10
+count verb=items items=\S*veggiesdelight:dandelion_leaf:[23]\b == 20
+count verb=items items=\S*minecraft:dandelion:1\b >= 1
+count verb=items items=\S*minecraft:dandelion:1\b <= 19
+expect verb=use main=minecraft:stick\*1 off=empty state="?veggiesdelight:mature_dandelion\b
+> forceload remove 226192 52000 226223 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-46 | Mixed Seeds plant a random one of five crops per use, spend one seed, do nothing on grass or stone
+@group A
+@commands 40 uses of a stack of 20 Mixed Seeds on tilled farmland (the planted block read and cleared after each); one use on a grass block, one on stone
+@pass every farmland use spends one seed (main 19 left) and plants wheat, beetroots, cabbages (Farmer's Delight), a melon stem or a pumpkin stem; all five seen over the 40; on grass and stone nothing is planted and all 20 seeds stay. Not covered here: creative (no seed spent), the JEI page and tooltip (client)
+@fails port class MixedSeedsItem (use on block), tag #vintagedelight:mixed_seeds_plants filled in CD vintagedelight/tags.js
+pace 0.3
+> forceload add 226224 52000 226255 52031
+sleep 3
+> fill 226224 -60 52000 226234 -55 52004 minecraft:air
+> setblock 226226 -61 52002 minecraft:farmland[moisture=7]
+repeat 40
+> cdevtest use 226226 -61 52002 held=vintagedelight:mixed_seeds*20 face=up
+> cdevtest state 226226 -60 52002
+> setblock 226226 -60 52002 minecraft:air
+end
+> setblock 226229 -61 52002 minecraft:grass_block
+> cdevtest use 226229 -61 52002 held=vintagedelight:mixed_seeds*20 face=up
+> setblock 226231 -61 52002 minecraft:stone
+> cdevtest use 226231 -61 52002 held=vintagedelight:mixed_seeds*20 face=up
+sleep 2
+count verb=use main=vintagedelight:mixed_seeds\*19 off=empty state="?minecraft:farmland == 40
+expect verb=state pos=226226,-60,52002 state="?minecraft:wheat\b
+expect verb=state pos=226226,-60,52002 state="?minecraft:beetroots\b
+expect verb=state pos=226226,-60,52002 state="?farmersdelight:cabbages\b
+expect verb=state pos=226226,-60,52002 state="?minecraft:melon_stem\b
+expect verb=state pos=226226,-60,52002 state="?minecraft:pumpkin_stem\b
+reject verb=state pos=226226,-60,52002 state="?minecraft:air\b
+expect verb=use main=vintagedelight:mixed_seeds\*20 off=empty state="?minecraft:grass_block
+expect verb=use main=vintagedelight:mixed_seeds\*20 off=empty state="?minecraft:stone\b
+> forceload remove 226224 52000 226255 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 3
+@@title r1222 C2: wild cantaloupe and mature dandelion worldgen, new chunks (crops.md CR-111; veggies_delight.md VD-06)
+@@family server/worldgen/features
+@@feature crops veggies_delight
+@@phase worldgen
+@@date 2026-12-22
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/crops.md feature_writeup/veggies_delight.md
+
+## CR-111 | Common cantaloupe and mini cantaloupe patches in deserts and badlands
+@group B
+@commands a desert and a badlands located from 4000 4000, 8 x 8 new chunks forceloaded in each (four 64 x 64 x 64 count boxes per biome); `fruitsdelight:hamimelon` (Cantaloupe) and `delightful:cantaloupe` (Mini Cantaloupe) blocks counted
+@pass each kind found (n >= 1) over the 128 chunks: with the common patch (rarity 1/24 beside the 1/64 one) about 7 patches of each kind are expected there, about 2 before; no worldgen error naming the common features. LOOK the counts against the old rate (blocks, not patches, are counted)
+@fails kubejs/data/creativedelight/worldgen/placed_feature/wild/{hamimelon,mini_cantaloupe}_common.json, the biome modifier from wild_crops.json (`hamimelon` features list), farming/wild-crops #5
+@code kubejs/data/creativedelight/worldgen kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json
+pace 1
+> execute positioned 4000 70 4000 run locate biome minecraft:desert
+waitlog (?i)(nearest minecraft:desert is at|could not find (a biome of type .)?minecraft:desert) 400
+capture D nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {D1-64} {D3-64} {D1+63} {D3+63}
+sleep 40
+> cdevtest state {D1} 64 {D3}
+waitlog verb=state pos={D1},64,{D3} 120
+> cdevtest count {D1-64} 55 {D3-64} {D1-1} 118 {D3-1} fruitsdelight:hamimelon
+> cdevtest count {D1} 55 {D3-64} {D1+63} 118 {D3-1} fruitsdelight:hamimelon
+> cdevtest count {D1-64} 55 {D3} {D1-1} 118 {D3+63} fruitsdelight:hamimelon
+> cdevtest count {D1} 55 {D3} {D1+63} 118 {D3+63} fruitsdelight:hamimelon
+> cdevtest count {D1-64} 55 {D3-64} {D1-1} 118 {D3-1} delightful:cantaloupe
+> cdevtest count {D1} 55 {D3-64} {D1+63} 118 {D3-1} delightful:cantaloupe
+> cdevtest count {D1-64} 55 {D3} {D1-1} 118 {D3+63} delightful:cantaloupe
+> cdevtest count {D1} 55 {D3} {D1+63} 118 {D3+63} delightful:cantaloupe
+> forceload remove {D1-64} {D3-64} {D1+63} {D3+63}
+> execute positioned 4000 70 4000 run locate biome minecraft:badlands
+waitlog (?i)(nearest minecraft:badlands is at|could not find (a biome of type .)?minecraft:badlands) 400
+capture BL nearest minecraft:badlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {BL1-64} {BL3-64} {BL1+63} {BL3+63}
+sleep 40
+> cdevtest state {BL1} 64 {BL3}
+waitlog verb=state pos={BL1},64,{BL3} 120
+> cdevtest count {BL1-64} 55 {BL3-64} {BL1-1} 118 {BL3-1} fruitsdelight:hamimelon
+> cdevtest count {BL1} 55 {BL3-64} {BL1+63} 118 {BL3-1} fruitsdelight:hamimelon
+> cdevtest count {BL1-64} 55 {BL3} {BL1-1} 118 {BL3+63} fruitsdelight:hamimelon
+> cdevtest count {BL1} 55 {BL3} {BL1+63} 118 {BL3+63} fruitsdelight:hamimelon
+> cdevtest count {BL1-64} 55 {BL3-64} {BL1-1} 118 {BL3-1} delightful:cantaloupe
+> cdevtest count {BL1} 55 {BL3-64} {BL1+63} 118 {BL3-1} delightful:cantaloupe
+> cdevtest count {BL1-64} 55 {BL3} {BL1-1} 118 {BL3+63} delightful:cantaloupe
+> cdevtest count {BL1} 55 {BL3} {BL1+63} 118 {BL3+63} delightful:cantaloupe
+> forceload remove {BL1-64} {BL3-64} {BL1+63} {BL3+63}
+expect verb=count block=fruitsdelight:hamimelon n=[1-9]
+expect verb=count block=delightful:cantaloupe n=[1-9]
+reject (?i)creativedelight:wild/(hamimelon|mini_cantaloupe)_common.*(error|unknown|missing|not found)
+look the eight hamimelon and eight cantaloupe counts per biome: blocks of about 7 patches of each kind over the 128 chunks (about 2 before the common patch)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VD-06 | Mature dandelions generate where dandelions do, not in deserts or snowy plains
+@group B
+@commands a plains, a desert and a snowy plains located from -4000 4000, 4 x 4 new chunks forceloaded in each; mature dandelions, dandelions and the six Veggies Delight wild crops counted in one 64 x 64 x 64 box
+@pass plains: veggiesdelight:mature_dandelion n >= 1 beside minecraft:dandelion n >= 1, and more mature dandelions than all six wild VD crops together; desert and snowy plains: no mature dandelion (the generator's 61 biomes skip snowy, desert, bare badlands and swamp)
+@fails wild_flowers.json `follows` entry and the generated flower_features.json list (veggies_delight.md 4.4), wild_flowers.js; test_wild_flowers.sh
+@code kubejs/generation_scripts/worldgen kubejs/data/creativedelight/kubejs/_worldgen
+pace 1
+> execute positioned -4000 70 4000 run locate biome minecraft:plains
+waitlog (?i)(nearest minecraft:plains is at|could not find (a biome of type .)?minecraft:plains) 400
+capture P nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {P1-32} {P3-32} {P1+31} {P3+31}
+sleep 30
+> cdevtest state {P1} 64 {P3}
+waitlog verb=state pos={P1},64,{P3} 120
+> cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:mature_dandelion
+> cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} minecraft:dandelion
+> cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_broccoli
+> cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_cauliflowers
+> cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_garlic
+> cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_sweet_potatoes
+> cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_turnips
+> cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_zucchinis
+> forceload remove {P1-32} {P3-32} {P1+31} {P3+31}
+> execute positioned -4000 70 -4000 run locate biome minecraft:desert
+waitlog (?i)(nearest minecraft:desert is at|could not find (a biome of type .)?minecraft:desert) 400
+capture VDD nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VDD1-32} {VDD3-32} {VDD1+31} {VDD3+31}
+sleep 30
+> cdevtest state {VDD1} 64 {VDD3}
+waitlog verb=state pos={VDD1},64,{VDD3} 120
+> cdevtest count {VDD1-32} 50 {VDD3-32} {VDD1+31} 113 {VDD3+31} veggiesdelight:mature_dandelion
+> forceload remove {VDD1-32} {VDD3-32} {VDD1+31} {VDD3+31}
+> execute positioned -4000 70 4000 run locate biome minecraft:snowy_plains
+waitlog (?i)(nearest minecraft:snowy_plains is at|could not find (a biome of type .)?minecraft:snowy_plains) 400
+capture S nearest minecraft:snowy_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S1-32} {S3-32} {S1+31} {S3+31}
+sleep 30
+> cdevtest state {S1} 64 {S3}
+waitlog verb=state pos={S1},64,{S3} 120
+> cdevtest count {S1-32} 50 {S3-32} {S1+31} 113 {S3+31} veggiesdelight:mature_dandelion
+> forceload remove {S1-32} {S3-32} {S1+31} {S3+31}
+expect verb=count block=veggiesdelight:mature_dandelion n=[1-9]
+expect verb=count block=minecraft:dandelion n=[1-9]
+count verb=count block=veggiesdelight:mature_dandelion n=0\b == 2
+look plains: the mature dandelion n is above the six wild crop counts added up
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 4
+@@title r1222 C2: food data and recipes (corn_delight.md CORN-11; veggies_delight.md VD-48, VD-51, VD-54; vintage_delight.md VTD-10, VTD-24, VTD-35, VTD-48, VTD-52, VTD-84, VTD-85; roll_delight.md ROLL-25)
+@@family server/data/food
+@@feature corn_delight veggies_delight vintage_delight roll_delight
+@@date 2026-12-22
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/corn_delight.md feature_writeup/veggies_delight.md feature_writeup/vintage_delight.md feature_writeup/roll_delight.md feature_writeup/plan_1.3.1.md
+@@code kubejs/data/creativedelight/kubejs/veggiesdelight kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/goldenfood kubejs/generation_scripts/food/food_families.json
+
+## CORN-11 | Corn Popsicle is in the frozen/popsicle family
+@group A
+@commands `/cdevtest tagsof creativedelight:corn_popsicle`
+@pass item_tags hold creativedelight:food_family/frozen/popsicle and a creativedelight:food_type/ tag. The can rule (`tools/gen_can_types.py`, corn_delight.md section 5 open item) stays offline
+@fails food_families.json `frozen/popsicle` list, the generated food family tag script; food_catalog.py classification
+pace 0.5
+> cdevtest tagsof creativedelight:corn_popsicle
+waitlog verb=tagsof id=creativedelight:corn_popsicle 30
+expect verb=tagsof id=creativedelight:corn_popsicle item_tags=\S*creativedelight:food_family/frozen/popsicle\b
+expect verb=tagsof id=creativedelight:corn_popsicle item_tags=\S*creativedelight:food_type/
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VD-48 | Mashed Potatoes and Mashed Sweet Potatoes: pot and hand routes, neither takes the other potato
+@group A
+@commands `/cdevtest rdetail` on the two Creative Delight pot recipes and the two hand recipes; `/cdevtest makes` on both dishes
+@pass pot mashed_potatoes: farmersdelight:cooking, 3 slots (2 potato-or-potato-slice slots + milk), no sweet potato; pot mashed_sweet_potatoes: 2 sweet-potato-or-sliced-sweet-potato slots + milk, no plain potato; hand mashed_potatoes_cooked_manual_only: baked potato or baked potato slice, milk, bowl, crafting_shapeless; hand mashed_sweet_potatoes_cooked_manual_only: baked sweet potato, milk, bowl; both dishes made (moredelight:mashed_potatoes, veggiesdelight:mashed_potatoes renamed Mashed Sweet Potatoes)
+@fails veggiesdelight/recipes.js (`mashed_sweet_potatoes` fdCooking), veggiesdelight/cooking.js (hand route), moredelight recipes; item_merges.md 2.13 (VD 5.1 M2)
+pace 0.5
+> cdevtest rdetail creativedelight:farmersdelightcooking/mashed_
+> cdevtest rdetail creativedelight:shapeless/mashed_
+> cdevtest makes moredelight:mashed_potatoes
+> cdevtest makes veggiesdelight:mashed_potatoes
+waitlog verb=makes item=veggiesdelight:mashed_potatoes n= 30
+expect verb=rdetail id=creativedelight:farmersdelightcooking/mashed_potatoes serializer=farmersdelight:cooking result=moredelight:mashed_potatoes\*1 ingredients=(?=\S*minecraft:potato\b)(?=\S*potato_slice)(?=\S*milk)[^,\s]+,[^,\s]+,[^,\s]+(\s|$)
+reject verb=rdetail id=creativedelight:farmersdelightcooking/mashed_potatoes .*ingredients=\S*sweet_potato
+expect verb=rdetail id=creativedelight:farmersdelightcooking/mashed_sweet_potatoes serializer=farmersdelight:cooking result=veggiesdelight:mashed_potatoes\*1 ingredients=(?=\S*sweet_potato)(?=\S*milk)[^,\s]+,[^,\s]+,[^,\s]+(\s|$)
+reject verb=rdetail id=creativedelight:farmersdelightcooking/mashed_sweet_potatoes .*ingredients=\S*minecraft:(baked_)?potato\b
+expect verb=rdetail id=creativedelight:shapeless/mashed_potatoes_cooked_manual_only serializer=minecraft:crafting_shapeless result=moredelight:mashed_potatoes\*1 ingredients=(?=\S*minecraft:baked_potato)(?=\S*milk)(?=\S*minecraft:bowl)
+reject verb=rdetail id=creativedelight:shapeless/mashed_potatoes_cooked_manual_only .*ingredients=\S*sweet_potato
+expect verb=rdetail id=creativedelight:shapeless/mashed_sweet_potatoes_cooked_manual_only serializer=minecraft:crafting_shapeless result=veggiesdelight:mashed_potatoes\*1 ingredients=(?=\S*sweet_potato)(?=\S*milk)(?=\S*minecraft:bowl)
+reject verb=rdetail id=creativedelight:shapeless/mashed_sweet_potatoes_cooked_manual_only .*ingredients=\S*minecraft:baked_potato\b
+expect verb=makes item=moredelight:mashed_potatoes n=[1-9]
+expect verb=makes item=veggiesdelight:mashed_potatoes n=[1-9]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VD-51 | Vegan Pizza: one shaped manual-only recipe on dough and tomato sauce, plus the assembly on dough
+@group A
+@commands `/cdevtest makes veggiesdelight:vegan_pizza`; `/cdevtest rdetail` on the shaped recipe and the sequenced assembly
+@pass one crafting_shaped recipe makes the pizza, id ending `_manual_only` (no mechanical crafter copy), its ingredients hold dough, tomato sauce, a bell pepper, a vegetable and an onion; one create:sequenced_assembly makes it; no other crafting recipe makes the whole pizza except the slices one. The Zucchini Quiche half of VD-51 is stale (now a baking recipe, merges/dishes #8): not run
+@fails veggiesdelight/recipes.js vegan pizza (R.shaped `vegan_pizza_manual_only`, F.assemble on i.any_dough); the pizza family rule (food_families.md pizza/whole)
+pace 0.5
+> cdevtest makes veggiesdelight:vegan_pizza
+> cdevtest rdetail creativedelight:shaped/vegan_pizza_manual_only
+> cdevtest rdetail creativedelight:createsequencedassembly/vegan_pizza_sequenced_assembly
+waitlog verb=rdetail text=creativedelight:createsequencedassembly/vegan_pizza_sequenced_assembly n= 30
+expect verb=rdetail id=creativedelight:shaped/vegan_pizza_manual_only serializer=minecraft:crafting_shaped result=veggiesdelight:vegan_pizza\*1 ingredients=(?=\S*dough)(?=\S*tomato_sauce)(?=\S*bell_pepper)(?=\S*onion)
+expect verb=rdetail id=creativedelight:createsequencedassembly/vegan_pizza_sequenced_assembly serializer=create:sequenced_assembly result=veggiesdelight:vegan_pizza
+count verb=makes id=\S+ result=veggiesdelight:vegan_pizza\*1 serializer=create:sequenced_assembly == 1
+reject verb=makes id=(?!creativedelight:shaped/vegan_pizza_(manual_only|from_slices)\b)\S+ result=veggiesdelight:vegan_pizza\*\d+ serializer=minecraft:crafting_shaped
+reject verb=makes id=\S+ result=veggiesdelight:vegan_pizza\S* serializer=create:mechanical_crafting
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VD-54 | Fermented Garlic Honey is in the preserve/pickle family
+@group A
+@commands `/reload`; `/cdevtest tagsof veggiesdelight:fermented_garlic_honey`
+@pass item_tags hold creativedelight:food_family/preserve/pickle (R8)
+@fails food_families.json preserve/pickle, food_families.py output; the family tag script
+pace 0.5
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 5
+> cdevtest tagsof veggiesdelight:fermented_garlic_honey
+waitlog verb=tagsof id=veggiesdelight:fermented_garlic_honey 30
+expect verb=tagsof id=veggiesdelight:fermented_garlic_honey item_tags=\S*creativedelight:food_family/preserve/pickle\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-10 | Pickling Jar: 5 cucumbers + salt -> 5 pickles; a hopper inserts from the top, one below pulls the output
+@group A
+@commands a Pickling Jar filled by NBT (5 cucumbers, salt dust) over a hopper; `/cdevtest tickwarp 2700` (the recipe is 2400 ticks); a second jar under a hopper holding cucumbers; `/cdevtest rdetail` on the recipe
+@pass rdetail: vintagedelight:fermenting, 5 cucumber slots (zucchini allowed) + salt -> vintagedelight:pickle*5, 2400 ticks; after the warp the hopper below holds vintagedelight:pickle*5 and the jar has no cucumber left; the top hopper's cucumbers moved into the second jar
+@fails CD vintagedelight/recipes.js (`pickle_from_fermenting`, R.vdPickling time 2400); the port's FermentingJarBlockEntity item handler (bottom face extracts outputs, other faces insert by slot rules)
+pace 1
+> forceload add 226256 52000 226287 52031
+sleep 3
+> fill 226256 -60 52000 226266 -55 52006 minecraft:air
+> cdevtest rdetail creativedelight:pickling/pickle_from_fermenting
+> setblock 226258 -60 52002 minecraft:hopper[facing=east]
+> setblock 226258 -59 52002 vintagedelight:fermenting_jar{inventory:{Items:[{Slot:0,id:"vintagedelight:cucumber",Count:1b},{Slot:1,id:"vintagedelight:cucumber",Count:1b},{Slot:2,id:"vintagedelight:cucumber",Count:1b},{Slot:3,id:"vintagedelight:cucumber",Count:1b},{Slot:4,id:"vintagedelight:cucumber",Count:1b},{Slot:5,id:"vintagedelight:salt_dust",Count:1b}]}}
+> setblock 226262 -60 52002 vintagedelight:fermenting_jar
+> setblock 226262 -59 52002 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"vintagedelight:cucumber",Count:3b}]}
+> cdevtest tickwarp 2700
+waitlog verb=tickwarp end=done 300
+> cdevtest inv 226258 -60 52002
+> cdevtest inv 226258 -59 52002
+> cdevtest inv 226262 -60 52002
+> cdevtest inv 226262 -59 52002
+sleep 2
+expect verb=rdetail id=creativedelight:pickling/pickle_from_fermenting serializer=vintagedelight:fermenting result=vintagedelight:pickle\*5 ingredients=(vintagedelight:cucumber(/veggiesdelight:zucchini)?,){5}\S*salt
+expect verb=rdetail id=creativedelight:pickling/pickle_from_fermenting part=numbers value="?\S*=2400\b
+expect verb=inv slot=\d+ item=vintagedelight:pickle\*5\b
+expect verb=inv slot=\d+ item=vintagedelight:cucumber\*[1-3]\b
+> forceload remove 226256 52000 226287 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+look the pickles are in the hopper below the first jar (the first `verb=inv` block), not left in the jar's output slots; the cucumbers sit in the second jar (third block), the top hopper empty
+
+## VTD-24 | Vinegar cans: salad + vinegar + empty can; vinegar elsewhere only where a food rule names it
+@group A
+@commands `/cdevtest rdetail creativedelight:shapeless/canned_cesar_salad_vinegar`; `/cdevtest uses vintagedelight:vinegar_jar`
+@pass the vinegar can recipe is crafting_shapeless with the Cesar Salad, a vinegar jar and an empty can; LOOK every other `verb=uses` id of the vinegar jar is a can (`canned_*_vinegar`) or a recipe a food rule names (pickling, vinegar dishes in recipes_cooking.md), no stray cooking use
+@fails can generator (gen_can_types.py, canned_* vinegar variants), CD vintagedelight/recipes.js vinegar merge (vinegar_bottle into vinegar_jar)
+pace 0.5
+> cdevtest rdetail creativedelight:shapeless/canned_cesar_salad_vinegar
+> cdevtest uses vintagedelight:vinegar_jar
+waitlog verb=uses item=vintagedelight:vinegar_jar alone= 30
+expect verb=rdetail id=creativedelight:shapeless/canned_cesar_salad_vinegar serializer=minecraft:crafting_shapeless result=\S*canned_cesar_salad\S* ingredients=(?=\S*veggiesdelight:cesar_salad)(?=\S*vintagedelight:vinegar_jar)(?=\S*can\b)
+count verb=uses id=creativedelight:shapeless/canned_\S+_vinegar\b >= 10
+look each `verb=uses` id of vintagedelight:vinegar_jar that is not a `canned_*_vinegar` can is a pickling or dish recipe a food rule names (vintage_delight.md vinegar section, recipes_cooking.md)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-35 | Century egg: any egg + coal + salt in the Pickling Jar, 3 hours
+@group A
+@commands `/cdevtest rdetail century_egg_from_fermenting`; `/cdevtest tag item forge:eggs`
+@pass the recipe is vintagedelight:fermenting -> vintagedelight:century_egg*1 from an egg slot that takes a hen egg, coal and salt, processing 216000 ticks (3 hours); #forge:eggs holds minecraft:egg, untitledduckmod:duck_egg, untitledduckmod:goose_egg and alexsmobs:emu_egg
+@fails vintagedelight/recipes/fermenting/century_egg_from_fermenting.json in the member (tag forge:eggs replaces the sniffer egg), the egg tags (duck and goose eggs in #forge:eggs)
+pace 0.5
+> cdevtest rdetail century_egg_from_fermenting
+> cdevtest tag item forge:eggs
+waitlog verb=tag kind=item tag=forge:eggs n= 30
+expect verb=rdetail id=\S*century_egg_from_fermenting serializer=vintagedelight:fermenting result=vintagedelight:century_egg\*1 ingredients=(?=\S*minecraft:egg\b)(?=\S*minecraft:coal\b)(?=\S*salt)
+expect verb=rdetail id=\S*century_egg_from_fermenting part=numbers value="?\S*=216000\b
+expect verb=tag kind=item tag=forge:eggs n=\d+ ids=(?=\S*minecraft:egg\b)(?=\S*untitledduckmod:duck_egg\b)(?=\S*untitledduckmod:goose_egg\b)(?=\S*alexsmobs:emu_egg\b)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-48 | Cheese Burger and Deluxe Burger: shaped manual-only recipes, one assembly each, flaxen wedge gives Delightful's Cheeseburger
+@group A
+@commands `/cdevtest makes` on vintagedelight:cheese_burger, vintagedelight:deluxe_burger, delightful:cheeseburger; `/cdevtest rdetail` on the shaped recipes and the two assemblies
+@pass cheese_burger_manual_only: crafting_shaped, ingredients hold a salad, tomato, onion, a cheese slice, a beef or vegetarian patty, bread; deluxe_burger_manual_only adds bacon and a fried egg; cheeseburger_manual_only (delightful:cheeseburger) takes the flaxen wedge; one sequenced assembly each for the cheese and the deluxe burger; no create:mixing (other than the salting copies) or mechanical_crafting recipe makes either
+@fails CD vintagedelight/cooking.js burgers (R.shaped manual only, F.assemble on bread / on the beef patty), delightful/recipes.js Cheeseburger split
+pace 0.5
+> cdevtest makes vintagedelight:cheese_burger
+> cdevtest makes vintagedelight:deluxe_burger
+> cdevtest makes delightful:cheeseburger
+> cdevtest rdetail creativedelight:shaped/cheese_burger_manual_only
+> cdevtest rdetail creativedelight:shaped/deluxe_burger_manual_only
+> cdevtest rdetail creativedelight:shaped/cheeseburger_manual_only
+waitlog verb=rdetail text=creativedelight:shaped/cheeseburger_manual_only n= 30
+expect verb=rdetail id=creativedelight:shaped/cheese_burger_manual_only serializer=minecraft:crafting_shaped result=vintagedelight:cheese_burger\*1 ingredients=(?=\S*salad|\S*cabbage)(?=\S*tomato)(?=\S*onion)(?=\S*cheese)(?=\S*farmersdelight:beef_patty)(?=\S*vegetarian_patty)(?=\S*bread)
+expect verb=rdetail id=creativedelight:shaped/deluxe_burger_manual_only serializer=minecraft:crafting_shaped result=vintagedelight:deluxe_burger\*1 ingredients=(?=\S*bacon)(?=\S*fried_egg)(?=\S*cheese)(?=\S*patty)(?=\S*bread)
+expect verb=rdetail id=creativedelight:shaped/cheeseburger_manual_only serializer=minecraft:crafting_shaped result=delightful:cheeseburger\*1 ingredients=\S*flaxen
+count verb=makes id=\S+ result=vintagedelight:cheese_burger\*1 serializer=create:sequenced_assembly == 1
+count verb=makes id=\S+ result=vintagedelight:deluxe_burger\*1 serializer=create:sequenced_assembly == 1
+reject verb=makes id=(?!\S*salting/)\S+ result=vintagedelight:(cheese|deluxe)_burger\S* serializer=create:mixing
+reject verb=makes id=\S+ result=vintagedelight:(cheese|deluxe)_burger\S* serializer=create:mechanical_crafting
+reject verb=makes id=(?!\S*_manual_only\b)\S+ result=vintagedelight:(cheese|deluxe)_burger\S* serializer=minecraft:crafting_shap
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-52 | Cesar Salad and Stuffed Zucchini Boat by hand with the cheese alternatives; no dough Chicken Fajitas Wrap
+@group A
+@commands `/cdevtest rdetail` on cesar_salad_manual_only and stuffed_zucchini_boat_cooked_manual_only; `/cdevtest makes` on the three dishes
+@pass Cesar Salad: crafting_shapeless, one slot takes garlic or cheese; Stuffed Zucchini Boat: crafting_shapeless, one slot takes milk or cheese; neither has a crafting recipe without `_manual_only`; no recipe that makes the Chicken Fajitas Wrap takes a dough (tortilla only)
+@fails CD veggiesdelight/cooking.js (QoL-5 manual-only routes, wraps on #forge:tortilla), vintagedelight compat recipes removed from VD
+pace 0.5
+> cdevtest rdetail creativedelight:shapeless/cesar_salad_manual_only
+> cdevtest rdetail creativedelight:shapeless/stuffed_zucchini_boat_cooked_manual_only
+> cdevtest makes veggiesdelight:cesar_salad
+> cdevtest makes veggiesdelight:stuffed_zucchini_boat
+> cdevtest makes veggiesdelight:chicken_fajitas_wrap
+> cdevtest rdetail chicken_fajitas_wrap
+waitlog verb=rdetail text=chicken_fajitas_wrap n= 30
+expect verb=rdetail id=creativedelight:shapeless/cesar_salad_manual_only serializer=minecraft:crafting_shapeless result=veggiesdelight:cesar_salad\*1 ingredients=(?=\S*garlic)(?=\S*cheese)
+expect verb=rdetail id=creativedelight:shapeless/stuffed_zucchini_boat_cooked_manual_only serializer=minecraft:crafting_shapeless result=veggiesdelight:stuffed_zucchini_boat\*1 ingredients=(?=\S*milk)(?=\S*cheese)
+reject verb=makes id=(?!\S*_manual_only\b)\S+ result=veggiesdelight:(cesar_salad|stuffed_zucchini_boat)\*\d+ serializer=minecraft:crafting_shap
+reject verb=rdetail id=\S+ serializer=\S+ result=veggiesdelight:chicken_fajitas_wrap\S* ingredients=\S*dough
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-84 | Nut Mash: 5 nuts + sugar in the pot -> 3 jars in empty mason jars; no nut mash bottle or nut butter recipe
+@group A
+@commands `/cdevtest rdetail creativedelight:farmersdelightcooking/nut_mash_jar`; `/cdevtest makes` on vintagedelight:nut_mash_bottle and delightful:nut_butter_bottle
+@pass farmersdelight:cooking -> vintagedelight:nut_mash_jar*3, 6 slots: 5 nut slots each taking an acorn, roasted acorn, peanut or roasted peanut, and sugar; container an empty mason jar; nothing makes the nut mash bottle or Delightful's nut butter bottle. Not covered: JEI hiding (client), the old-chest swap of a Nut Butter bottle (the merge swap list)
+@fails CD vintagedelight/recipes.js nut mash (NUT list, R.fdCooking with i.empty_mason_jar), delightful/recipes.js removals (merges/dishes #7)
+pace 0.5
+> cdevtest rdetail creativedelight:farmersdelightcooking/nut_mash_jar
+> cdevtest makes vintagedelight:nut_mash_bottle
+> cdevtest makes delightful:nut_butter_bottle
+waitlog verb=makes item=delightful:nut_butter_bottle n= 30
+expect verb=rdetail id=creativedelight:farmersdelightcooking/nut_mash_jar serializer=farmersdelight:cooking result=vintagedelight:nut_mash_jar\*3 ingredients=(?=\S*acorn)(?=\S*vintagedelight:peanut\b)(?=\S*roasted_peanut)(?=\S*sugar)([^,\s]+,){5}[^,\s]+(\s|$)
+expect verb=rdetail id=creativedelight:farmersdelightcooking/nut_mash_jar .*vintagedelight:empty_mason_jar
+expect verb=makes item=vintagedelight:nut_mash_bottle n=0\b
+expect verb=makes item=delightful:nut_butter_bottle n=0\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-85 | Nut Mash and Jam Sandwich from any bread, a Nut Mash and any jam; Pad Thai takes a Nut Mash; no Delightful sandwich recipe
+@group A
+@commands `/cdevtest makes` on vintagedelight:pb_j and delightful:nut_butter_and_jelly_sandwich; `/cdevtest rdetail` on pb_j_manual_only and the Pad Thai recipes
+@pass pb_j_manual_only: crafting_shapeless, bread, vintagedelight:nut_mash_jar, a jam; nothing makes delightful:nut_butter_and_jelly_sandwich; every Pad Thai recipe holds vintagedelight:nut_mash_jar. Not covered: the two empty jars coming back (a crafting remainder, client grid) and JEI (client)
+@fails CD vintagedelight/cooking.js (`pb_j_manual_only`, pad thai), delightful/recipes.js sandwich removals, delightful/tags.js #forge:nut_butter (nut mash)
+pace 0.5
+> cdevtest makes vintagedelight:pb_j
+> cdevtest makes delightful:nut_butter_and_jelly_sandwich
+> cdevtest rdetail pb_j_manual_only
+> cdevtest makes vintagedelight:pad_thai
+> cdevtest rdetail pad_thai
+waitlog verb=rdetail text=pad_thai n= 30
+expect verb=rdetail id=\S*pb_j_manual_only serializer=minecraft:crafting_shapeless result=vintagedelight:pb_j\*1 ingredients=(?=\S*bread)(?=\S*vintagedelight:nut_mash_jar)(?=\S*jam)
+expect verb=makes item=delightful:nut_butter_and_jelly_sandwich n=0\b
+expect verb=rdetail id=\S+ serializer=\S+ result=vintagedelight:pad_thai\S* ingredients=\S*vintagedelight:nut_mash_jar
+reject verb=rdetail id=(?!sliceanddice:)\S+ serializer=(minecraft:crafting_shapeless|farmersdelight:cooking) result=vintagedelight:pad_thai\S* ingredients=(?!\S*nut_mash_jar)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## ROLL-25 | Golden Roll 20 / 0.6 with Nourishment 2:00, slice 10 / 0.5; both eaten at full hunger; stack 64
+@group A
+@commands `/cdevtest food` and `/cdevtest item` on roll_delight:golden_roll and golden_roll_slice; a bot at full hunger eats each
+@pass roll: nutrition=20 modifier=0.6, always=true, effects hold farmersdelight:nourishment for 2400 ticks; slice: nutrition=10 modifier=0.5, always=true; max_stack=64 on both; at food 20 the bot's eat of each answers CONSUME and uses the item (plan_1.3.1.md R4-2: all golden food eaten at full hunger)
+@fails CD goldenfood/golden_values.js PAIRS (golden rule on the Rice Roll), the always-edible golden rule (R4-2), comfort_nourishment.json golden rule; roll_delight.md 2.3 still says "no effects, not always edible" (older than R4-2)
+pace 0.5
+> forceload add 226288 52000 226319 52031
+sleep 3
+> fill 226288 -60 52000 226296 -57 52006 minecraft:air
+> cdevtest food roll_delight:golden_roll
+> cdevtest food roll_delight:golden_roll_slice
+> cdevtest item roll_delight:golden_roll
+> cdevtest item roll_delight:golden_roll_slice
+> pbot spawn r25 226290.5 -60 52002.5 minecraft:overworld survival
+sleep 4
+> effect clear r25
+> pbot hunger r25 20 5
+> pbot inv r25 clear
+> pbot inv r25 set 0 roll_delight:golden_roll 1
+> pbot inv r25 select 0
+> pbot eat r25 main
+sleep 4
+> pbot hunger r25 20 5
+> pbot inv r25 set 0 roll_delight:golden_roll_slice 1
+> pbot inv r25 select 0
+> pbot eat r25 main
+sleep 4
+> pbot remove r25
+expect verb=food item=roll_delight:golden_roll\*1 food=true nutrition=20 modifier=0\.6 .*always=true .*effects=\S*farmersdelight:nourishment:0:2400\b
+expect verb=food item=roll_delight:golden_roll_slice\*1 food=true nutrition=10 modifier=0\.5 .*always=true\b
+expect verb=item item=roll_delight:golden_roll class=\S+ max_damage=0 max_stack=64\b
+expect verb=item item=roll_delight:golden_roll_slice class=\S+ max_damage=0 max_stack=64\b
+expect verb=pbot.eat bot=r25 item=roll_delight:golden_roll\*1 result=CONSUME using=true
+expect verb=pbot.eat bot=r25 item=roll_delight:golden_roll_slice\*1 result=CONSUME using=true
+> forceload remove 226288 52000 226319 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 5
+@@title r1222 C2: Supplementaries jars and compost (veggies_delight.md VD-21; vintage_delight.md VTD-26, VTD-53)
+@@family server/blocks/food
+@@feature veggies_delight vintage_delight
+@@date 2026-12-22
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/veggies_delight.md feature_writeup/vintage_delight.md
+@@code development/creativeDelight/src/main/resources/data/creativedelight/moonlight/soft_fluids development/creativeDelight/members/vintage/src/own/data/vintagedelight/moonlight/soft_fluids development/creativeDelight/src/main/resources/kubejs_startup
+
+## VD-21 | Every Veggies Delight soup and stew fills a Supplementaries jar as its own soft fluid
+@group A
+@commands a `/reload` (fills the soft fluid items), then one jar per dish: broccoli soup, cauliflower soup, garlic chicken stew, turnip beef stew; `/cdevtest use` with the bowl, `/cdevtest be`
+@pass each jar's FluidHolder names that dish's own fluid (creativedelight:broccoli_soup, cauliflower_soup, garlic_chicken_stew, turnip_beef_stew), none moonlight:empty; the four colors differ in the soft fluid files (#adc285 broccoli; LOOK only if a color is the same)
+@fails creativedelight moonlight/soft_fluids/<dish>.json (gen_soup_soft_fluids.py), containers filled = the bowl item
+pace 0.5
+> forceload add 226320 52000 226351 52031
+sleep 3
+> fill 226320 -60 52000 226350 -57 52010 minecraft:air
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 10
+> setblock 226322 -60 52002 supplementaries:jar
+> cdevtest use 226322 -60 52002 held=veggiesdelight:broccoli_soup hand=main
+> cdevtest be 226322 -60 52002
+> setblock 226324 -60 52002 supplementaries:jar
+> cdevtest use 226324 -60 52002 held=veggiesdelight:cauliflower_soup hand=main
+> cdevtest be 226324 -60 52002
+> setblock 226326 -60 52002 supplementaries:jar
+> cdevtest use 226326 -60 52002 held=veggiesdelight:garlic_chicken_stew hand=main
+> cdevtest be 226326 -60 52002
+> setblock 226328 -60 52002 supplementaries:jar
+> cdevtest use 226328 -60 52002 held=veggiesdelight:turnip_beef_stew hand=main
+> cdevtest be 226328 -60 52002
+sleep 2
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:broccoli_soup\b.*x:226322,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:cauliflower_soup\b.*x:226324,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:garlic_chicken_stew\b.*x:226326,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:turnip_beef_stew\b.*x:226328,y:-60,z:52002\b
+reject verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}moonlight:empty
+> forceload remove 226320 52000 226351 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-26 | Every jar liquid the Vintage port adds and nut milk fill a Supplementaries jar
+@group A
+@commands a `/reload`, then one jar per item: the ten jam jars (ancient fruit, banana, cherry, green grape, mulberry, pepper, raspberry, red grape, salmonberry, strawberry), the nut milk jar and the nut milk bottle
+@pass each jar's FluidHolder names that liquid (vintagedelight:<x>_jam, creativedelight:nut_milk), none moonlight:empty. The writeup's "8 jar contents" predates the ten jam soft fluids in the member
+@fails the member soft fluids (members/vintage/src/own/data/vintagedelight/moonlight/soft_fluids), creativedelight nut_milk.json
+pace 0.5
+> forceload add 226352 52000 226383 52031
+sleep 3
+> fill 226352 -60 52000 226382 -57 52010 minecraft:air
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 10
+> setblock 226354 -60 52002 supplementaries:jar
+> cdevtest use 226354 -60 52002 held=vintagedelight:ancient_fruit_jam_jar hand=main
+> cdevtest be 226354 -60 52002
+> setblock 226356 -60 52002 supplementaries:jar
+> cdevtest use 226356 -60 52002 held=vintagedelight:banana_jam_jar hand=main
+> cdevtest be 226356 -60 52002
+> setblock 226358 -60 52002 supplementaries:jar
+> cdevtest use 226358 -60 52002 held=vintagedelight:cherry_jam_jar hand=main
+> cdevtest be 226358 -60 52002
+> setblock 226360 -60 52002 supplementaries:jar
+> cdevtest use 226360 -60 52002 held=vintagedelight:green_grape_jam_jar hand=main
+> cdevtest be 226360 -60 52002
+> setblock 226362 -60 52002 supplementaries:jar
+> cdevtest use 226362 -60 52002 held=vintagedelight:mulberry_jam_jar hand=main
+> cdevtest be 226362 -60 52002
+> setblock 226364 -60 52002 supplementaries:jar
+> cdevtest use 226364 -60 52002 held=vintagedelight:pepper_jam_jar hand=main
+> cdevtest be 226364 -60 52002
+> setblock 226366 -60 52002 supplementaries:jar
+> cdevtest use 226366 -60 52002 held=vintagedelight:raspberry_jam_jar hand=main
+> cdevtest be 226366 -60 52002
+> setblock 226368 -60 52002 supplementaries:jar
+> cdevtest use 226368 -60 52002 held=vintagedelight:red_grape_jam_jar hand=main
+> cdevtest be 226368 -60 52002
+> setblock 226370 -60 52002 supplementaries:jar
+> cdevtest use 226370 -60 52002 held=vintagedelight:salmonberry_jam_jar hand=main
+> cdevtest be 226370 -60 52002
+> setblock 226372 -60 52002 supplementaries:jar
+> cdevtest use 226372 -60 52002 held=vintagedelight:strawberry_jam_jar hand=main
+> cdevtest be 226372 -60 52002
+> setblock 226374 -60 52002 supplementaries:jar
+> cdevtest use 226374 -60 52002 held=vintagedelight:nut_milk_jar hand=main
+> cdevtest be 226374 -60 52002
+> setblock 226376 -60 52002 supplementaries:jar
+> cdevtest use 226376 -60 52002 held=vintagedelight:nut_milk_bottle hand=main
+> cdevtest be 226376 -60 52002
+sleep 2
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}vintagedelight:ancient_fruit_jam\b.*x:226354,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}vintagedelight:banana_jam\b.*x:226356,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}vintagedelight:cherry_jam\b.*x:226358,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}vintagedelight:green_grape_jam\b.*x:226360,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}vintagedelight:mulberry_jam\b.*x:226362,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}vintagedelight:pepper_jam\b.*x:226364,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}vintagedelight:raspberry_jam\b.*x:226366,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}vintagedelight:red_grape_jam\b.*x:226368,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}vintagedelight:salmonberry_jam\b.*x:226370,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}vintagedelight:strawberry_jam\b.*x:226372,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:nut_milk\b.*x:226374,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:nut_milk\b.*x:226376,y:-60,z:52002\b
+reject verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}moonlight:empty
+> forceload remove 226352 52000 226383 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-53 | Vintage and Veggies drinks and soups in Supplementaries jars; pickled egg, century egg and cucumber crate compost
+@group A
+@commands a `/reload`, then one jar each for Pickle Soup, Ghostly Chili, Oatmeal, Carrot Juice, Dandelion Juice, Turnip Water, Fermented Garlic Honey; 20 single uses each of a Pickled Egg, a Century Egg and a Cucumber Crate on a fresh empty composter (`/cdevtest state` after each)
+@pass each jar holds its own fluid (creativedelight:<name>), none moonlight:empty; composter level 1 after the use: Pickled Egg (0.6) in 6 to 19 of 20, Century Egg (0.9) in 14 to 20, Cucumber Crate (1.0) in 20 of 20. Not covered: `/dumpfood` + `food_catalog.py --check` (offline, after a dump), a jar of carrot juice filled from a tank
+@fails soft fluid files (creativedelight moonlight/soft_fluids), CD kubejs_startup/vintagedelight/compost.js rows (crates 1.0) and the compost engine rules (pickled 0.6, century egg 0.9)
+@odds 0.6 20
+pace 0.3
+> forceload add 226384 52000 226415 52031
+sleep 3
+> fill 226384 -60 52000 226414 -57 52012 minecraft:air
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 10
+> setblock 226386 -60 52002 supplementaries:jar
+> cdevtest use 226386 -60 52002 held=vintagedelight:pickle_soup hand=main
+> cdevtest be 226386 -60 52002
+> setblock 226388 -60 52002 supplementaries:jar
+> cdevtest use 226388 -60 52002 held=vintagedelight:ghostly_chili hand=main
+> cdevtest be 226388 -60 52002
+> setblock 226390 -60 52002 supplementaries:jar
+> cdevtest use 226390 -60 52002 held=vintagedelight:oatmeal hand=main
+> cdevtest be 226390 -60 52002
+> setblock 226392 -60 52002 supplementaries:jar
+> cdevtest use 226392 -60 52002 held=veggiesdelight:carrot_juice hand=main
+> cdevtest be 226392 -60 52002
+> setblock 226394 -60 52002 supplementaries:jar
+> cdevtest use 226394 -60 52002 held=veggiesdelight:dandelion_juice hand=main
+> cdevtest be 226394 -60 52002
+> setblock 226396 -60 52002 supplementaries:jar
+> cdevtest use 226396 -60 52002 held=veggiesdelight:turnip_water hand=main
+> cdevtest be 226396 -60 52002
+> setblock 226398 -60 52002 supplementaries:jar
+> cdevtest use 226398 -60 52002 held=veggiesdelight:fermented_garlic_honey hand=main
+> cdevtest be 226398 -60 52002
+repeat 20
+> setblock 226386 -60 52010 minecraft:composter[level=0]
+> cdevtest use 226386 -60 52010 held=vintagedelight:pickled_egg hand=main face=up
+> cdevtest state 226386 -60 52010
+end
+repeat 20
+> setblock 226388 -60 52010 minecraft:composter[level=0]
+> cdevtest use 226388 -60 52010 held=vintagedelight:century_egg hand=main face=up
+> cdevtest state 226388 -60 52010
+end
+repeat 20
+> setblock 226390 -60 52010 minecraft:composter[level=0]
+> cdevtest use 226390 -60 52010 held=vintagedelight:cucumber_crate hand=main face=up
+> cdevtest state 226390 -60 52010
+end
+sleep 2
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:pickle_soup\b.*x:226386,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:ghostly_chili\b.*x:226388,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:oatmeal\b.*x:226390,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:carrot_juice\b.*x:226392,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:dandelion_juice\b.*x:226394,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:turnip_water\b.*x:226396,y:-60,z:52002\b
+expect verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}creativedelight:fermented_garlic_honey\b.*x:226398,y:-60,z:52002\b
+reject verb=be be=supplementaries:jar nbt=.*Fluid:.{1,2}moonlight:empty
+count verb=state pos=226386,-60,52010 state="minecraft:composter\[level=1\]" >= 6
+count verb=state pos=226386,-60,52010 state="minecraft:composter\[level=1\]" <= 19
+count verb=state pos=226388,-60,52010 state="minecraft:composter\[level=1\]" >= 14
+count verb=state pos=226390,-60,52010 state="minecraft:composter\[level=1\]" == 20
+> forceload remove 226384 52000 226415 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 6
+@@title r1222 C2: trades, mob food, mooblooms, Miner's loot, egg crates (veggies_delight.md VD-32, VD-33; briefs/mobs_mooblooms.md MB-97; mooblooms.md MB-98; miners_delight.md MND-42; nests.md NE-14)
+@@family server/entities/mobs
+@@feature veggies_delight mooblooms miners_delight nests
+@@date 2026-12-22
+@@jars creativecommon creativedelight creativeworldgen creativedevtools
+@@sources feature_writeup/veggies_delight.md feature_writeup/briefs/mobs_mooblooms.md feature_writeup/mooblooms.md feature_writeup/miners_delight.md feature_writeup/nests.md
+
+## VD-32 | Farmers buy Veggies Delight produce; wandering traders sell its seeds, clove, sweet potato and leaf
+@group A
+@commands 20 level 1 Minecraft Comes Alive farmers and 20 wandering traders summoned one at a time (NoAI); `/cdevtest trades` on each
+@pass some farmer offer buys veggiesdelight broccoli, cauliflower, garlic, sweet potato, turnip or zucchini (16 or 26) for 1 emerald; some trader offer sells a Veggies Delight seed, garlic clove, sweet potato or dandelion leaf for 1 emerald; 40 offer lists read
+@fails kubejs/data/creativedelight/kubejs/veggiesdelight/trades.js (MoreJS villagerTrades / wandererTrades, `global.CD.on('veggiesdelight')`), economy/trades.js removals running after it
+@code kubejs/data/creativedelight/kubejs/veggiesdelight/trades.js kubejs/server_scripts/economy
+@odds 0.9 20
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 226416 52000 226447 52031
+sleep 3
+> fill 226416 -60 52000 226446 -55 52010 minecraft:air
+repeat 20
+> summon mca:male_villager 226420.5 -60 52004.5 {NoAI:1b,PersistenceRequired:1b,Tags:["vd32f"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> cdevtest trades @e[tag=vd32f,limit=1]
+> kill @e[tag=vd32f]
+> summon minecraft:wandering_trader 226426.5 -60 52004.5 {NoAI:1b,Tags:["vd32w"]}
+> cdevtest trades @e[tag=vd32w,limit=1]
+> kill @e[tag=vd32w]
+end
+sleep 2
+count verb=trades type=\S+ uuid=\S+ offers=\d+ >= 40
+expect verb=trades offer=\d+ a=veggiesdelight:(broccoli|cauliflower|garlic|sweet_potato|turnip|zucchini)\*(16|26) b=empty result=minecraft:emerald\*1
+expect verb=trades offer=\d+ a=minecraft:emerald\*1 b=empty result=veggiesdelight:(broccoli_seeds|cauliflower_seeds|turnip_seeds|zucchini_seeds|garlic_clove|sweet_potato|dandelion_leaf)\*\d+
+> forceload remove 226416 52000 226447 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VD-33 | Pigs and chickens take Veggies Delight food, parrots tame with its seeds, villagers pick up its produce
+@group A
+@commands a bot feeds an adult pig a turnip and an adult chicken broccoli seeds; feeds a parrot up to 40 turnip seeds; a turnip item dropped beside a Minecraft Comes Alive villager
+@pass pig and chicken interacts answer SUCCESS or CONSUME and leave the animal in love (InLove not 0); the parrot has an Owner after the seeds; the turnip item is gone from beside the villager within 20 s
+@fails port ModMobsEvents (Pig.FOOD_ITEMS, Chicken.FOOD_ITEMS compound ingredients, Parrot.TAME_FOOD, Villager.WANTED_ITEMS); MCA villagers may not run the vanilla pickup behavior (then the villager half is a finding for the owner, not a product fault of the port)
+@code development/creativeDelight/members/veggies/src/main/java/net/mehdinoui/veggiesdelight/common/event/ModMobsEvents.java
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 226448 52000 226479 52031
+sleep 3
+> fill 226448 -60 52000 226478 -55 52012 minecraft:air
+> fill 226448 -60 52000 226478 -59 52000 minecraft:barrier
+> summon minecraft:pig 226452.5 -60 52004.5 {PersistenceRequired:1b,Tags:["vd33p"]}
+> summon minecraft:chicken 226456.5 -60 52004.5 {PersistenceRequired:1b,Tags:["vd33c"]}
+> summon minecraft:parrot 226460.5 -60 52004.5 {PersistenceRequired:1b,NoAI:1b,Tags:["vd33pa"]}
+> pbot spawn vd33 226456.5 -60 52006.5 minecraft:overworld survival
+sleep 4
+> pbot pickup vd33 off
+> pbot inv vd33 clear
+> pbot inv vd33 set 0 veggiesdelight:turnip 4
+> pbot inv vd33 set 1 veggiesdelight:broccoli_seeds 4
+> pbot inv vd33 set 2 veggiesdelight:turnip_seeds 64
+> pbot inv vd33 select 0
+> pbot interact vd33 @e[tag=vd33p,limit=1]
+> pbot inv vd33 select 1
+> pbot interact vd33 @e[tag=vd33c,limit=1]
+> execute if entity @e[type=minecraft:pig,tag=vd33p,nbt=!{InLove:0}] run say VD33 pig in love
+> execute if entity @e[type=minecraft:chicken,tag=vd33c,nbt=!{InLove:0}] run say VD33 chicken in love
+> pbot inv vd33 select 2
+repeat 40
+> execute as @e[type=minecraft:parrot,tag=vd33pa] unless data entity @s Owner run pbot interact vd33 @e[tag=vd33pa,limit=1]
+end
+> execute as @e[type=minecraft:parrot,tag=vd33pa] if data entity @s Owner run say VD33 parrot tamed
+> pbot remove vd33
+> summon mca:male_villager 226470.5 -60 52006.5 {PersistenceRequired:1b,Tags:["vd33v"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 3
+> summon minecraft:item 226470.5 -60 52007.2 {Item:{id:"veggiesdelight:turnip",Count:1b},PickupDelay:0s,Tags:["vd33i"]}
+sleep 20
+> execute unless entity @e[type=minecraft:item,tag=vd33i] run say VD33 villager picked up
+expect verb=pbot.interact bot=vd33 target=minecraft:pig hand=main held_before=veggiesdelight:turnip\*4 result=(SUCCESS|CONSUME)
+expect verb=pbot.interact bot=vd33 target=minecraft:chicken hand=main held_before=veggiesdelight:broccoli_seeds\*4 result=(SUCCESS|CONSUME)
+expect \] VD33 pig in love$
+expect \] VD33 chicken in love$
+expect \] VD33 parrot tamed$
+expect \] VD33 villager picked up$
+> kill @e[tag=vd33p]
+> kill @e[tag=vd33c]
+> kill @e[tag=vd33pa]
+> kill @e[tag=vd33v]
+> forceload remove 226448 52000 226479 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## MB-97 | Skylands spring: cows spawn as mooblooms of the 7 spring variants
+@group B
+@commands `terralith:skylands_spring` located from 0 0; `/cdevtest natspawn` 5000 creature calls with keep; the kept cows and mooblooms listed with NBT
+@pass a `type=moremooblooms:moobloom` natspawn line with n above 0 and no `type=minecraft:cow` line with n above 0 (every cow is a moobloom); LOOK the kept mooblooms' `Variant` values: the 7 spring variants of the skylands spring rule (14.28 / 14.29 % each) in roughly equal numbers
+@fails the pack's per-biome spawn rule for skylands spring (mooblooms.md 4.12, MoobloomSpawns), the biome id; skylands are rare (`worldgen/biomes #3`): a failed locate is a setup fault, not a product one
+@code development/creativeWorldgen/members/mooblooms
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 150 0 run locate biome terralith:skylands_spring
+waitlog (The nearest terralith:skylands_spring is at|Could not find a biome of type "terralith:skylands_spring") 400
+capture SK The nearest terralith:skylands_spring is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SK1-48} {SK3-48} {SK1+47} {SK3+47}
+sleep 15
+> pbot spawn mb97 {SK1+40} 250 {SK3} minecraft:overworld spectator
+sleep 5
+> cdevtest natspawn {SK1} {SK3} creature calls=5000 keep
+waitlog verb=natspawn calls=\d+ mobs= 300
+> cdevtest entities {SK1} 160 {SK3} 64 type=moremooblooms:moobloom nbt
+expect verb=natspawn type=moremooblooms:moobloom n=[1-9]
+reject verb=natspawn type=minecraft:cow n=[1-9]
+look the `Variant:` values of the listed mooblooms: 7 spring variants, roughly equal counts
+> execute positioned {SK1} 160 {SK3} run kill @e[type=!minecraft:player,distance=..80]
+> pbot remove mb97
+> forceload remove {SK1-48} {SK3-48} {SK1+47} {SK3+47}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## MB-98 | Azaleablooms in lush caves, in the dark too, never another variant
+@group B
+@commands `minecraft:lush_caves` located from 0 20 0; `/cdevtest natspawn` 5000 creature calls with keep in that chunk; the kept mooblooms within 24 blocks of the cave point listed with NBT
+@pass a `type=moremooblooms:moobloom` natspawn line with n above 0; every listed moobloom has `Variant` azaleabloom; LOOK the block under each listed moobloom is moss (never stone or clay)
+@fails azaleabloom spawn pack (lush caves biome tag, spawns_in_dark_on moss), MoobloomSpawns; the 2026-10-11 member build
+@code development/creativeWorldgen/members/mooblooms
+pace 0.5
+> gamerule doMobSpawning false
+> execute positioned 0 20 0 run locate biome minecraft:lush_caves
+waitlog (The nearest minecraft:lush_caves is at|Could not find a biome of type "minecraft:lush_caves") 400
+capture LC The nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {LC1-48} {LC3-48} {LC1+47} {LC3+47}
+sleep 15
+> pbot spawn mb98 {LC1+40} 120 {LC3} minecraft:overworld spectator
+sleep 5
+> cdevtest natspawn {LC1} {LC3} creature calls=5000 keep
+waitlog verb=natspawn calls=\d+ mobs= 300
+> cdevtest entities {LC1} {LC2} {LC3} 24 type=moremooblooms:moobloom nbt
+expect verb=natspawn type=moremooblooms:moobloom n=[1-9]
+expect verb=entities type=moremooblooms:moobloom
+reject ^(?=.*verb=entities type=moremooblooms:moobloom )(?!.*Variant:\\\"moremooblooms:azaleabloom)
+look each listed moobloom's x y z: the block one below is moss (`/cdevtest state` by hand from the coordinates if unsure)
+> execute positioned {LC1} 64 {LC3} run kill @e[type=!minecraft:player,distance=..80]
+> pbot remove mb98
+> forceload remove {LC1-48} {LC3-48} {LC1+47} {LC3+47}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## MND-42 | Miner's loot in the drop engine: 27 pools, no Miner's drops from bats and spiders without a knife, arthropods with one
+@group A
+@commands `/reload`; `/cdevtest lootroll` 200 rolls of minecraft:entities/bat and minecraft:entities/spider; 10 bats and 10 spiders killed with an empty hand, 10 spiders with an iron knife
+@pass the reload logs `[loot-drops] 27 drop pools and 2 shared entries in N tables`, no `[loot-drops]` warning, no miners_delight loot modifier error; the loot rolls and the empty-hand kills drop nothing from miners_delight; the knife kills drop miners_delight:arthropod
+@fails Creative Loot drop engine (creativeloot loot/09_drops.js, the Miner's pools moved in members #51), miners_delight global loot modifiers left on
+@code kubejs/data/creativedelight/kubejs/miners_delight kubejs/data/creativeloot/kubejs/loot/09_drops.js
+pace 0.5
+> forceload add 226480 52000 226511 52031
+sleep 3
+> fill 226480 -60 52000 226500 -55 52010 minecraft:air
+> reload
+waitlog \[loot-drops\] \d+ drop pools and \d+ shared entries in \d+ tables 300
+sleep 5
+> cdevtest lootroll minecraft:entities/bat 200
+> cdevtest lootroll minecraft:entities/spider 200
+> cdevtest kill 226484 -60 52004 minecraft:bat n=10
+> cdevtest kill 226488 -60 52004 minecraft:spider n=10
+> cdevtest kill 226492 -60 52004 minecraft:spider n=10 held=farmersdelight:iron_knife
+sleep 3
+expect \[loot-drops\] 27 drop pools and 2 shared entries in \d+ tables
+reject (?i)\[loot-drops\].*warn
+reject (?i)miners_delight.*loot.?modifier.*(error|exception|failed)
+reject verb=lootroll table=minecraft:entities/(bat|spider) .*items=\S*miners_delight:
+expect verb=kill type=minecraft:spider n=10 killed=10 who=fake main=farmersdelight:iron_knife
+expect verb=kill drops=\S*miners_delight:arthropod:\d
+count verb=kill drops=\S*miners_delight: == 1
+> forceload remove 226480 52000 226511 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## NE-14 | Duck and goose egg crates: 9 eggs <-> crate, mineable with an axe, drop themselves
+@group A
+@commands `/cdevtest makes` and `uses` on both crates; `/cdevtest tagsof` and `loot` on each crate block
+@pass a crafting recipe makes each crate from 9 of its eggs and one turns the crate back into 9 eggs; both crates are in minecraft:mineable/axe; each crate block's loot is the crate itself. Not covered: the top and side textures with the chicken crate's bottom (client look, user_checks)
+@fails CD incubation crate recipes and tags, the crate loot tables; nests.md egg crate section
+@code development/creativeDelight/src/main/resources/data/creativedelight kubejs/data/creativedelight/kubejs/incubation
+pace 0.5
+> cdevtest makes creativedelight:duck_egg_crate
+> cdevtest makes creativedelight:goose_egg_crate
+> cdevtest uses creativedelight:duck_egg_crate
+> cdevtest uses creativedelight:goose_egg_crate
+> cdevtest rdetail duck_egg_crate
+> cdevtest rdetail goose_egg_crate
+> cdevtest tagsof creativedelight:duck_egg_crate
+> cdevtest tagsof creativedelight:goose_egg_crate
+> forceload add 226512 52000 226543 52031
+sleep 3
+> setblock 226514 -60 52002 creativedelight:duck_egg_crate
+> setblock 226516 -60 52002 creativedelight:goose_egg_crate
+> cdevtest loot 226514 -60 52002
+> cdevtest loot 226516 -60 52002
+sleep 2
+expect verb=rdetail id=\S+ serializer=minecraft:crafting_\S+ result=creativedelight:duck_egg_crate\*1 ingredients=(untitledduckmod:duck_egg,){8}untitledduckmod:duck_egg(\s|$)
+expect verb=rdetail id=\S+ serializer=minecraft:crafting_\S+ result=untitledduckmod:duck_egg\*9 ingredients=creativedelight:duck_egg_crate(\s|$)
+expect verb=rdetail id=\S+ serializer=minecraft:crafting_\S+ result=creativedelight:goose_egg_crate\*1 ingredients=(untitledduckmod:goose_egg,){8}untitledduckmod:goose_egg(\s|$)
+expect verb=rdetail id=\S+ serializer=minecraft:crafting_\S+ result=untitledduckmod:goose_egg\*9 ingredients=creativedelight:goose_egg_crate(\s|$)
+expect verb=tagsof id=creativedelight:duck_egg_crate .*block_tags=\S*minecraft:mineable/axe\b
+expect verb=tagsof id=creativedelight:goose_egg_crate .*block_tags=\S*minecraft:mineable/axe\b
+expect verb=loot state=creativedelight:duck_egg_crate tool=empty rolls=1 drops=creativedelight:duck_egg_crate:1$
+expect verb=loot state=creativedelight:goose_egg_crate tool=empty rolls=1 drops=creativedelight:goose_egg_crate:1$
+> forceload remove 226512 52000 226543 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

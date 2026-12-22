@@ -27,7 +27,8 @@
 @fails Path or namespace wrong: check `kubejs/assets/wares/textures/` and `design_decor/`
 @jars creativecommon creativedelight
 @from batches/r1113/c1_a1.qb
-@reviewed 2026-11-16
+@reviewed 2026-12-22
+# r1222 prep stale review: changelog.md changes since 2026-11-16 are writing rules (current state first), not the merge behavior
 # ids: Old box = design_decor:cardboard_box, Weathered = creativeengineering:weathered_cardboard_box (Common item_dict),
 # Dustrial box = dustrial_decor:cardboard_box
 > cdevtest makes design_decor:cardboard_box

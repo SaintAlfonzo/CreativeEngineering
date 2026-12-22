@@ -1,0 +1,529 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1222 (2026-12-22), split c1b_blocks: server rows for open writeup tests that never had a batch row
+# (perf/runs/r1222/assign_c1b_blocks.txt, from perf/runs/r1219/ids_deferred.txt). Row ids are the writeup test ids.
+# Group A superflat (grass top y -61, air from -60). Each row loads its own strip at x 74000 + 40 * n, z 74000 to 74031,
+# spawns its own bots and puts back any config it changes. Client halves (looks, fog, chat line, F3+T) stay in the
+# writeups and user_checks.md; the rows say which half they leave out.
+
+@@section 1
+@@title r1222 Lava Swimmer: no fire or lava damage, sneaking sinks (IP-48)
+@@family server/player/gameplay
+@@feature item_physics
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/item_physics.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/LavaMovement.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LivingEntityLavaTravelMixin.java
+
+## IP-48 | Lava Swimmer: a vulnerable bot takes no damage in fire or deep lava, a bot without it burns; a sneaking swimmer sinks faster than one at rest
+@group A
+@commands bots sw48 and sk48 with `alexsmobs:lava_vision` (Lava Swimmer), cf48 without; all vulnerable, food 6 saturation 0 (no regeneration); sw48 and cf48 stand in fire 4 s; sw48 at the bottom of a 3 deep lava pool 5 s; sk48 (sneaking) and sw48 (not) start 0.2 below the lava surface, y read 1 s later
+@pass sw48 health 20 after the fire and after the lava; cf48 under 20 after the fire (the control shows the bots can be hurt); sneaking sk48 more than 0.4 lower than sw48 after 1 s (LavaMovement swim: a player sneaks to sink)
+@fails `LavaMovement.onAttack` (fire sources not cancelled for Lava Swimmer), `LavaMovement.swim` (the shift-key sink), `LivingEntityLavaTravelMixin` not applied; effect id `alexsmobs:lava_vision` renamed
+# Not driven: jump rises (no bot jump verb); speed as in water is SQ-IP-49 (r1206/ip2.qb); lava fog stays clear is a client look.
+pace 0.5
+> forceload add 74000 74000 74031 74015
+sleep 2
+> gamerule doFireTick false
+> fill 74000 -64 74000 74031 -55 74015 minecraft:air
+> fill 74000 -64 74000 74031 -61 74015 minecraft:stone
+> fill 74002 -63 74002 74008 -61 74008 minecraft:lava
+> setblock 74012 -61 74003 minecraft:netherrack
+> setblock 74012 -60 74003 minecraft:fire
+> setblock 74012 -61 74007 minecraft:netherrack
+> setblock 74012 -60 74007 minecraft:fire
+> pbot spawn sw48 74016.5 -60 74003.5 minecraft:overworld survival
+> pbot spawn cf48 74016.5 -60 74007.5 minecraft:overworld survival
+> pbot spawn sk48 74016.5 -60 74011.5 minecraft:overworld survival
+sleep 5
+> effect clear sw48
+> effect clear cf48
+> effect clear sk48
+> effect give sw48 alexsmobs:lava_vision 300 0
+> effect give sk48 alexsmobs:lava_vision 300 0
+> pbot hunger sw48 6 0
+> pbot hunger cf48 6 0
+> pbot hunger sk48 6 0
+> pbot vulnerable sw48 on
+> pbot vulnerable cf48 on
+> pbot vulnerable sk48 on
+> say IP48 fire
+> tp sw48 74012.5 -60 74003.5
+> tp cf48 74012.5 -60 74007.5
+sleep 4
+> cdevtest player sw48
+> cdevtest player cf48
+expect verb=player name=sw48 .* health=20 .*invulnerable=false
+expect verb=player name=cf48 .*invulnerable=false
+reject verb=player name=cf48 .* health=20
+> tp cf48 74024.5 -60 74012.5
+> pbot remove cf48
+> say IP48 lava
+> tp sw48 74005.5 -63 74005.5
+sleep 5
+> cdevtest player sw48
+count verb=player name=sw48 .* health=20 >= 2
+> say IP48 sneak
+> tp sw48 74004.5 -61.3 74005.5
+> tp sk48 74006.5 -61.3 74005.5
+> pbot sneak sk48 on
+sleep 1
+> cdevtest player sk48
+> cdevtest player sw48
+capture YK verb=player name=sk48 .* y=(-?[\d.]+)
+capture YW verb=player name=sw48 .* y=(-?[\d.]+)
+shell python3 -c "k,w=float('{YK}'),float('{YW}'); print('IP48 sneaking y',k,'resting y',w); import sys; sys.exit(0 if k < w - 0.4 else 1)"
+> pbot sneak sk48 off
+> pbot remove sw48
+> pbot remove sk48
+> fill 74000 -64 74000 74031 -55 74015 minecraft:air
+> gamerule doFireTick true
+> forceload remove 74000 74000 74031 74015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity|effect)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 2
+@@title r1222 lava walkers: blaze, warped toad and straddler stand on lava (IP-55; Normal difficulty)
+@@family server/entities/gameplay
+@@feature item_physics
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativecommon creativedevtools
+@@prep difficulty=normal spawn-monsters=false
+@@sources feature_writeup/item_physics.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/LavaMovement.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LivingEntityLavaTravelMixin.java
+
+## IP-55 | Lava walkers: a blaze, an Alex's Mobs warped toad and a straddler rest on the lava surface; soul vulture, ghast and zombified piglin read out
+@group A
+@commands a 3 deep lava basin (surface about y -60.11); a blaze, `alexsmobs:warped_toad`, `alexsmobs:straddler`, `alexsmobs:soul_vulture`, a ghast and a zombified piglin summoned 1.5 above it (persistent, walking speed 0); positions and OnGround read 10 s and 14 s later
+@pass blaze, warped toad and straddler each read y -60.45 to -59.45 (on the surface) in at least one of the two reads; LOOK: soul vulture on the surface once it has landed, ghast and zombified piglin swim in the lava (the writeup gives no number for them)
+@fails `creativecommon:lava_walkers` entity tag (members: blaze, magma cube, the Alex's Mobs nether mobs of P21), the `canStandOnFluid` mixin and `LavaMovement.floatUp`
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 74040 74000 74071 74031
+sleep 2
+> fill 74040 -64 74000 74071 -50 74031 minecraft:air
+> fill 74040 -64 74000 74071 -61 74031 minecraft:stone
+> fill 74042 -63 74002 74069 -61 74029 minecraft:lava
+> summon minecraft:blaze 74046.5 -58.5 74006.5 {Tags:["l55bz"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon alexsmobs:warped_toad 74054.5 -58.5 74006.5 {Tags:["l55wt"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon alexsmobs:straddler 74062.5 -58.5 74006.5 {Tags:["l55st"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon alexsmobs:soul_vulture 74046.5 -58.5 74016.5 {Tags:["l55sv"],PersistenceRequired:1b}
+> summon minecraft:ghast 74056.5 -59.5 74022.5 {Tags:["l55gh"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> summon minecraft:zombified_piglin 74064.5 -58.5 74016.5 {Tags:["l55zp"],PersistenceRequired:1b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 10
+> say IPR L55 read 1
+> execute as @e[tag=l55bz] at @s if entity @s[y=-60.45,dy=1.0] run say IPR L55 blaze on top
+> execute as @e[tag=l55wt] at @s if entity @s[y=-60.45,dy=1.0] run say IPR L55 toad on top
+> execute as @e[tag=l55st] at @s if entity @s[y=-60.45,dy=1.0] run say IPR L55 straddler on top
+> data get entity @e[tag=l55bz,limit=1] Pos[1]
+> data get entity @e[tag=l55wt,limit=1] Pos[1]
+> data get entity @e[tag=l55st,limit=1] Pos[1]
+> data get entity @e[tag=l55sv,limit=1] Pos[1]
+> data get entity @e[tag=l55gh,limit=1] Pos[1]
+> data get entity @e[tag=l55zp,limit=1] Pos[1]
+> data get entity @e[tag=l55zp,limit=1] OnGround
+sleep 4
+> say IPR L55 read 2
+> execute as @e[tag=l55bz] at @s if entity @s[y=-60.45,dy=1.0] run say IPR L55 blaze on top
+> execute as @e[tag=l55wt] at @s if entity @s[y=-60.45,dy=1.0] run say IPR L55 toad on top
+> execute as @e[tag=l55st] at @s if entity @s[y=-60.45,dy=1.0] run say IPR L55 straddler on top
+> data get entity @e[tag=l55sv,limit=1] Pos[1]
+> data get entity @e[tag=l55zp,limit=1] Pos[1]
+> data get entity @e[tag=l55gh,limit=1] Pos[1]
+expect \] IPR L55 blaze on top
+expect \] IPR L55 toad on top
+expect \] IPR L55 straddler on top
+look IP-55: the soul vulture's y near -60.1 once it is down (it flies first); the ghast and the zombified piglin stay in the lava (y below -60.11, OnGround 0b), not standing on it
+> kill @e[tag=l55bz]
+> kill @e[tag=l55wt]
+> kill @e[tag=l55st]
+> kill @e[tag=l55sv]
+> kill @e[tag=l55gh]
+> kill @e[tag=l55zp]
+> kill @e[type=minecraft:item,x=74040,y=-66,z=74000,dx=32,dy=20,dz=32]
+> fill 74040 -64 74000 74071 -50 74031 minecraft:air
+> forceload remove 74040 74000 74071 74031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No entity was found)
+
+@@section 3
+@@title r1222 mixed jars: a one-stack jar from before the layers splits into 5 and gives 5 back (MJ-10)
+@@family server/blocks/food
+@@feature mixed_jars
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/mixed_jars.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarTileMixin.java
+
+## MJ-10 | Old jar: a jar saved as one stack of 5 cookies loads as 5 layers and gives 5 cookies back, then is empty
+@group A
+@commands `supplementaries:jar` set with the old NBT (one stack, `Items:[{Slot:0b,id:"minecraft:cookie",Count:5b}]`); `/cdevtest be` and `inv`; `/cdevtest use` with an empty hand 6 times; `inv` again
+@pass after the load the jar holds 5 slots of `minecraft:cookie*1` (load reorders one item per slot, mixed_jars.md 3), no `Count:5b`; the first 5 empty-hand clicks each give `minecraft:cookie*1`, the 6th gives nothing; the jar is empty after
+@fails `SupplementariesJarTileMixin` load and save reorder (the J7 split), `extractItem` (top layer)
+# Client half (the jar shows 5 layers) stays a look in the writeup.
+> forceload add 74080 74000 74095 74015
+sleep 2
+> fill 74080 -60 74000 74095 -56 74015 minecraft:air
+> setblock 74082 -60 74002 supplementaries:jar{Items:[{Slot:0b,id:"minecraft:cookie",Count:5b}]}
+> cdevtest be 74082 -60 74002
+> cdevtest inv 74082 -60 74002
+expect verb=be be=supplementaries:jar nbt=.*Count:1b,Slot:4,id:\\"minecraft:cookie\\"
+reject verb=be be=supplementaries:jar nbt=.*Count:5b
+count verb=inv slot=\d+ item=minecraft:cookie\*1 == 5
+repeat 5
+> cdevtest use 74082 -60 74002 held=none face=up
+end
+> say MJ10 sixth
+> cdevtest use 74082 -60 74002 held=none face=up
+> cdevtest inv 74082 -60 74002
+count verb=use main=minecraft:cookie\*1 == 5
+expect verb=use main=empty off=empty state="?supplementaries:jar
+expect verb=inv via=\S+ slots=\d+ filled=0
+> setblock 74082 -60 74002 minecraft:air
+> kill @e[type=minecraft:item,x=74080,y=-62,z=74000,dx=16,dy=8,dz=16]
+> forceload remove 74080 74000 74095 74015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 4
+@@title r1222 flower pots: botanist workbench as a pot (POT-08), filled silt pot as soil (POT-16)
+@@family server/blocks/farming
+@@feature flower_pots
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/flower_pots.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/BotanistPot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BotanistWorkbenchPotMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SiltPotSoilMixin.java
+
+## POT-08 | Botanist workbench: poppy, oak sapling, fern and lilac each go in and come back; a Botania flower is refused and places beside it; four facings hold a plant; a broken bench drops bench and plant
+@group A
+@commands `beautify:botanist_workbench` facing north; `/cdevtest use` with each plant, `be`, then an empty hand; `botania:white_mystical_flower` on its east face; benches facing east, south, west with a poppy; a fern bench broken by `/cdevtest break`
+@pass each plant gives `Plant:"<plant>"` in the `creativecompat:botanist_pot` block entity and the empty hand gets that plant back; the mystical flower leaves no Plant and stands as a block east of the bench; every facing holds the poppy; the break drops `beautify:botanist_workbench` and `minecraft:fern`
+@fails `BotanistWorkbenchPotMixin` not applied (no block entity), `BotanistPot.use` (vanilla pot map read, empty hand take-back), `onRemove` drop; lilac refused means Quark's potted lilac is off
+# Looks not driven: plant at 2/3 size in the bench's pot, turned with the facing, fern green, F3+T keeps it (user_checks.md);
+# a botanist house in new chunks with a flower needs a fresh-chunk worldgen row.
+> forceload add 74120 74000 74135 74015
+sleep 2
+> fill 74120 -60 74000 74135 -56 74015 minecraft:air
+> setblock 74122 -60 74002 beautify:botanist_workbench[facing=north]
+> cdevtest use 74122 -60 74002 held=minecraft:poppy face=up
+> cdevtest be 74122 -60 74002
+expect verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:poppy\\"
+> cdevtest use 74122 -60 74002 held=none face=up
+expect verb=use main=minecraft:poppy\*1
+> cdevtest use 74122 -60 74002 held=minecraft:oak_sapling face=up
+> cdevtest be 74122 -60 74002
+expect verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:oak_sapling\\"
+> cdevtest use 74122 -60 74002 held=none face=up
+expect verb=use main=minecraft:oak_sapling\*1
+> cdevtest use 74122 -60 74002 held=minecraft:fern face=up
+> cdevtest be 74122 -60 74002
+expect verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:fern\\"
+> cdevtest use 74122 -60 74002 held=none face=up
+expect verb=use main=minecraft:fern\*1
+> cdevtest use 74122 -60 74002 held=minecraft:lilac face=up
+> cdevtest be 74122 -60 74002
+expect verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:lilac\\"
+> cdevtest use 74122 -60 74002 held=none face=up
+expect verb=use main=minecraft:lilac\*1
+> say POT08 mystical
+> cdevtest use 74122 -60 74002 held=botania:white_mystical_flower face=east
+> cdevtest be 74122 -60 74002
+> cdevtest state 74123 -60 74002
+reject verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"botania:
+expect verb=state pos=74123,-60,74002 state="?botania:white_mystical_flower
+> setblock 74126 -60 74002 beautify:botanist_workbench[facing=east]
+> setblock 74128 -60 74002 beautify:botanist_workbench[facing=south]
+> setblock 74130 -60 74002 beautify:botanist_workbench[facing=west]
+> cdevtest use 74126 -60 74002 held=minecraft:poppy face=up
+> cdevtest use 74128 -60 74002 held=minecraft:poppy face=up
+> cdevtest use 74130 -60 74002 held=minecraft:poppy face=up
+> cdevtest be 74126 -60 74002
+> cdevtest be 74128 -60 74002
+> cdevtest be 74130 -60 74002
+count verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:poppy\\" >= 4
+> setblock 74122 -60 74006 beautify:botanist_workbench[facing=north]
+> cdevtest use 74122 -60 74006 held=minecraft:fern face=up
+> cdevtest break 74122 -60 74006 held=minecraft:iron_axe
+expect verb=break .*broken=true
+expect verb=break drops=\S*beautify:botanist_workbench:1
+expect verb=break drops=\S*minecraft:fern:1
+> fill 74120 -60 74000 74135 -56 74015 minecraft:air
+> kill @e[type=minecraft:item,x=74120,y=-62,z=74000,dx=16,dy=8,dz=16]
+> forceload remove 74120 74000 74135 74015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## POT-16 | Silt pot filled with rooted dirt: wheat seeds, oak sapling, sugar cane, cactus and poppy plant on top and stay after a block update; an unfilled silt pot takes none
+@group A
+@commands six `twigs:silt_pot` on the grass; rooted dirt used on five; on each filled pot `/cdevtest use` face up with wheat seeds, an oak sapling, sugar cane, a cactus, a poppy; a structure void set and cleared above each plant (shape update); wheat seeds on the unfilled pot
+@pass the five pots read `filled=true`; each plant stands on its pot (wheat age 0, oak_sapling, sugar_cane, cactus, poppy) before and 2 s after the update; above the unfilled pot stays air
+@fails `SiltPotSoilMixin.canSustainPlant` (UP and `filled` only), the Twigs fill interaction (rooted dirt), Forge's canSustainPlant path in BushBlock / SugarCaneBlock / CactusBlock
+> forceload add 74160 74000 74175 74015
+sleep 2
+> fill 74160 -60 74000 74175 -55 74015 minecraft:air
+> setblock 74162 -60 74002 twigs:silt_pot
+> setblock 74164 -60 74002 twigs:silt_pot
+> setblock 74166 -60 74002 twigs:silt_pot
+> setblock 74168 -60 74002 twigs:silt_pot
+> setblock 74170 -60 74002 twigs:silt_pot
+> setblock 74173 -60 74002 twigs:silt_pot
+> cdevtest use 74162 -60 74002 held=minecraft:rooted_dirt face=up
+> cdevtest use 74164 -60 74002 held=minecraft:rooted_dirt face=up
+> cdevtest use 74166 -60 74002 held=minecraft:rooted_dirt face=up
+> cdevtest use 74168 -60 74002 held=minecraft:rooted_dirt face=up
+> cdevtest use 74170 -60 74002 held=minecraft:rooted_dirt face=up
+count verb=use .*state="?twigs:silt_pot\[[^\]]*filled.true == 5
+> cdevtest use 74162 -60 74002 held=minecraft:wheat_seeds face=up
+> cdevtest use 74164 -60 74002 held=minecraft:oak_sapling face=up
+> cdevtest use 74166 -60 74002 held=minecraft:sugar_cane face=up
+> cdevtest use 74168 -60 74002 held=minecraft:cactus face=up
+> cdevtest use 74170 -60 74002 held=minecraft:poppy face=up
+> cdevtest use 74173 -60 74002 held=minecraft:wheat_seeds face=up
+> say POT16 placed
+> cdevtest state 74162 -59 74002
+> cdevtest state 74164 -59 74002
+> cdevtest state 74166 -59 74002
+> cdevtest state 74168 -59 74002
+> cdevtest state 74170 -59 74002
+> cdevtest state 74173 -59 74002
+expect verb=state pos=74173,-59,74002 state="?minecraft:air
+> fill 74162 -58 74002 74170 -58 74002 minecraft:structure_void
+> fill 74162 -58 74002 74170 -58 74002 minecraft:air
+sleep 2
+> say POT16 after update
+> cdevtest state 74162 -59 74002
+> cdevtest state 74164 -59 74002
+> cdevtest state 74166 -59 74002
+> cdevtest state 74168 -59 74002
+> cdevtest state 74170 -59 74002
+count verb=state pos=74162,-59,74002 state="?minecraft:wheat\[age=0\] == 2
+count verb=state pos=74164,-59,74002 state="?minecraft:oak_sapling == 2
+count verb=state pos=74166,-59,74002 state="?minecraft:sugar_cane == 2
+count verb=state pos=74168,-59,74002 state="?minecraft:cactus == 2
+count verb=state pos=74170,-59,74002 state="?minecraft:poppy\b == 2
+> fill 74160 -60 74000 74175 -55 74015 minecraft:air
+> kill @e[type=minecraft:item,x=74160,y=-62,z=74000,dx=16,dy=8,dz=16]
+> forceload remove 74160 74000 74175 74015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 5
+@@title r1222 remainder buffer: the recycled container shows in the plating slot before the meal is plated (RB-14)
+@@family server/blocks/food
+@@feature remainder_buffer
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/remainder_buffer.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersdelight/CookingPotRemainderMixin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking
+
+## RB-14 | Recycle shows: an FD pot cooking pasta with meatballs (tomato sauce) and hot cocoa (milk bottle), plating slot empty, shows the recycled bowl or bottle in the plating slot, then plates
+@group A
+@commands Farmer's Delight cooking pot on a lit campfire, slots 0-2 `farmersdelight:minced_beef`, `farmersdelight:raw_pasta`, `farmersdelight:tomato_sauce`, plating slot empty; `/cdevtest watch ... what=be` every 2 ticks over 280 ticks; then a second pot with `farmersdelight:milk_bottle`, sugar, 2 cocoa beans the same way; `cdevtest items` around each
+@pass pasta: some lines have the bowl in slot 7 while the meal waits in slot 6, then slot 8 holds the plated meal and the bowl is gone; the bowl shows for 4 to 30 ticks (`[cooking] recycleShowTicks` 10, about half a second); hot cocoa the same with `minecraft:glass_bottle`; nothing on the ground
+@fails `RemainderBuffer.store` / `holdPlating` (no show, plated at once), the HEAD inject on FD's `useStoredContainersOnMeal` (CookingPotRemainderMixin), `recycleShowTicks` in creativedelight-common.toml; a pot that never cooks: compare its inputs with `/cdevtest rdetail` of the recipe
+# Kettle strong green tea (the third case of RB-14) is not driven: the Farmer's Respite kettle inputs are not in the dumps.
+pace 0.5
+> forceload add 74200 74000 74215 74015
+sleep 2
+> weather clear
+> fill 74200 -60 74000 74215 -56 74015 minecraft:air
+> kill @e[type=minecraft:item,x=74200,y=-62,z=74000,dx=16,dy=8,dz=16]
+> setblock 74202 -60 74002 minecraft:campfire[lit=true]
+> setblock 74202 -59 74002 farmersdelight:cooking_pot
+> setblock 74206 -60 74002 minecraft:campfire[lit=true]
+> setblock 74206 -59 74002 farmersdelight:cooking_pot
+> say RB14 pasta
+> data merge block 74202 -59 74002 {Inventory:{Size:9,Items:[{Slot:0b,id:"farmersdelight:minced_beef",Count:1b},{Slot:1b,id:"farmersdelight:raw_pasta",Count:1b},{Slot:2b,id:"farmersdelight:tomato_sauce",Count:1b}]}}
+> cdevtest watch 74202 -59 74002 280 2 what=be
+waitlog verb=watch end=done 60
+> say RB14 cocoa
+> data merge block 74206 -59 74002 {Inventory:{Size:9,Items:[{Slot:0b,id:"farmersdelight:milk_bottle",Count:1b},{Slot:1b,id:"minecraft:sugar",Count:1b},{Slot:2b,id:"minecraft:cocoa_beans",Count:1b},{Slot:3b,id:"minecraft:cocoa_beans",Count:1b}]}}
+> cdevtest watch 74206 -59 74002 280 2 what=be
+waitlog verb=watch end=done 60
+> say RB14 end
+> cdevtest items 74202 -59 74002 2
+> cdevtest items 74206 -59 74002 2
+count verb=items items=- stacks=0 == 2
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('RB14 pasta',1)[-1]; a,b=t.split('RB14 cocoa',1); b=b.split('RB14 end',1)[0]; C=[('pasta',a,'minecraft:bowl','farmersdelight:pasta_with_meatballs'),('cocoa',b,'minecraft:glass_bottle','farmersdelight:hot_cocoa')]; W=lambda sg:[(int(n),x) for n,x in re.findall(r'verb=watch t=(\d+) nbt=(.*)',sg)]; F=lambda L,bx,ml:([n for n,x in L if re.search(r'Slot:7,id:..?'+bx,x) and re.search(r'Slot:6,id:..?'+ml,x)],[n for n,x in L if re.search(r'Slot:8,id:..?'+ml,x)]); O=[(nm,)+F(W(sg),bx,ml) for nm,sg,bx,ml in C]; G=[bool(sh) and bool(pl) and min(pl)>max(sh) and 4<=max(sh)-min(sh)+2<=30 for nm,sh,pl in O]; print('RB14 show/plated ticks',[(nm,sh[:1],sh[-1:],pl[:1]) for nm,sh,pl in O],'pass',G); sys.exit(0 if all(G) else 1)"
+> fill 74200 -60 74000 74215 -56 74015 minecraft:air
+> kill @e[type=minecraft:item,x=74200,y=-62,z=74000,dx=16,dy=8,dz=16]
+> forceload remove 74200 74000 74215 74015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 6
+@@title r1222 camera bag dye: a water cauldron washes a dyed bag; smithing upgrades exist (R4-11)
+@@family server/player/gear
+@@feature camera_bags
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeequipment creativedevtools
+@@sources feature_writeup/plans_archive/plan_1.0.4.md feature_writeup/camera_bags.md
+@@code development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag kubejs/data/creativeequipment/kubejs/equipment/camera_bag.js
+
+## R4-11 | Camera bag dye: a dyed leather bag used on a water cauldron loses its color and lowers the water; leather -> iron -> netherite bags are smithing recipes
+@group A
+@commands bot r411 holds `exposureextras:leather_camera_bag{display:{color:11546150}}`; `/cdevtest use` on a level 3 water cauldron as the bot; `pbot inv get`; `/cdevtest makes exposureextras:iron_camera_bag` and `exposureextras:netherite_camera_bag`
+@pass the cauldron reads level 2 after the click and the bag in slot 0 has no `color` left; each upgrade has a recipe with `serializer=minecraft:smithing` (smithing copies the base item's NBT, so color and contents carry over)
+@fails `CameraBag` cauldron registration (`CauldronInteraction.WATER` put per tier, DYED_ITEM), `CameraBagItem` not a `DyeableLeatherItem`; missing smithing recipe: `camera_bag.js` (`global.has` guard on the three ids)
+# Client half: dyeing in the crafting grid (vanilla armor dye recipe), the smithing result keeping color and contents, and
+# items inside opening normally need a player at the table and the bag screen.
+> forceload add 74240 74000 74255 74015
+sleep 2
+> fill 74240 -60 74000 74255 -56 74015 minecraft:air
+> setblock 74242 -60 74002 minecraft:water_cauldron[level=3]
+> pbot spawn r411 74242.5 -60 74004.5 minecraft:overworld survival
+sleep 4
+> pbot inv r411 clear
+> pbot inv r411 set 0 exposureextras:leather_camera_bag{display:{color:11546150}} 1
+> pbot inv r411 select 0
+> pbot inv r411 get
+expect verb=pbot\.inv bot=r411 slot=0 item=exposureextras:leather_camera_bag\*1\{.*color:11546150
+> say R411 wash
+> cdevtest use 74242 -60 74002 as=r411 face=up
+expect verb=use .*state="?minecraft:water_cauldron\[level=2\]
+> pbot inv r411 get
+count verb=pbot\.inv bot=r411 slot=0 item=exposureextras:leather_camera_bag\*1 >= 2
+count verb=pbot\.inv bot=r411 slot=0 item=exposureextras:leather_camera_bag\*1\{.*color: == 1
+> cdevtest makes exposureextras:iron_camera_bag
+> cdevtest makes exposureextras:netherite_camera_bag
+expect verb=makes id=\S+ result=exposureextras:iron_camera_bag\*1\S* serializer=minecraft:smithing
+expect verb=makes id=\S+ result=exposureextras:netherite_camera_bag\*1\S* serializer=minecraft:smithing
+> pbot remove r411
+> setblock 74242 -60 74002 minecraft:air
+> forceload remove 74240 74000 74255 74015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 7
+@@title r1222 TNT shrapnel hits the player who lit the TNT, and anyone near a redstone-lit TNT (TN-03)
+@@family server/player/gameplay
+@@feature tnt_shrapnel
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/tnt_shrapnel.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/shrapnel
+
+## TN-03 | Owner hurt: the bot that lit the TNT 9 blocks away loses health to shrapnel; a bot 9 blocks from a redstone-lit TNT too
+@group A
+@commands `[shrapnel] count 96`, `verticalAngle 0.0`, `maxNearby 128` (a closed level ring, so a bot at 9 blocks is in its path) and `/cdevreload elements`; obsidian floor; bot tn3o (vulnerable, food 6 saturation 0) 9 blocks east lights a TNT with flint and steel by `/cdevtest use ... as=tn3o`; then bot tn3r 9 blocks west of a TNT lit by a redstone block; health read 5 s after each light; config set back
+@pass tn3o health under 20 after its own TNT (the blast itself reaches 8 blocks, so the loss is shrapnel: tnt_shrapnel.md F1, ruling 2026-12-05); tn3r health under 20 after the redstone TNT
+@fails `ShrapnelEntity.canHitEntity` still exempting the owner (gameplay/tnt-and-portal #41), `TntShrapnelHandler` owner from `Explosion#getSourceMob`; no loss at all: the bot not vulnerable or the ring not level (check `cdevtest entities ... type=creativeatmosphere:shrapnel`)
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 74280 74000 74311 74031
+sleep 2
+shell for kv in "count 96" "verticalAngle 0.0" "maxNearby 128"; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel $kv; done
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 74280 -61 74000 74311 -61 74031 minecraft:obsidian
+> fill 74280 -60 74000 74311 -50 74031 minecraft:air
+> setblock 74295 -60 74015 minecraft:tnt
+> pbot spawn tn3o 74304.5 -60 74015.5 minecraft:overworld survival
+sleep 4
+> effect clear tn3o
+> pbot hunger tn3o 6 0
+> pbot vulnerable tn3o on
+> tp tn3o 74304.5 -60 74015.5
+> say TN03 owner
+> cdevtest use 74295 -60 74015 as=tn3o held=minecraft:flint_and_steel face=up
+sleep 5
+> cdevtest player tn3o
+expect verb=player name=tn3o .*invulnerable=false
+reject verb=player name=tn3o .* health=20
+> pbot remove tn3o
+> fill 74280 -60 74000 74311 -50 74031 minecraft:air
+> setblock 74295 -60 74015 minecraft:tnt
+> pbot spawn tn3r 74286.5 -60 74015.5 minecraft:overworld survival
+sleep 4
+> effect clear tn3r
+> pbot hunger tn3r 6 0
+> pbot vulnerable tn3r on
+> tp tn3r 74286.5 -60 74015.5
+> say TN03 redstone
+> setblock 74295 -60 74016 minecraft:redstone_block
+sleep 5
+> cdevtest player tn3r
+expect verb=player name=tn3r .*invulnerable=false
+reject verb=player name=tn3r .* health=20
+> pbot remove tn3r
+shell for kv in "count 24" "verticalAngle 15.0" "maxNearby 32"; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel $kv; done
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 74280 -61 74000 74311 -50 74031 minecraft:air
+> kill @e[type=minecraft:item,x=74280,y=-62,z=74000,dx=32,dy=12,dz=32]
+> forceload remove 74280 74000 74311 74031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 8
+@@title r1222 time preset picked with the server down: SERVER writes monthsPerLevel 3 at start (TI-29)
+@@family server/load/gameplay
+@@feature time
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/time.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/time/TimePresets.java
+
+## TI-29 | Preset picked offline: with the server stopped, only `preset` set to SERVER; the next start logs `wine.monthsPerLevel 1 -> 3` and no CUSTOM
+@group A
+@commands check the file reads `preset = "SINGLEPLAYER"` and `monthsPerLevel = 1`; `edit` (server down) `[time] preset = "SERVER"` in creativeatmosphere-common.toml; `restart`; read the new boot's log and the file; set `preset` back to SINGLEPLAYER and `/cdevreload elements`
+@pass the new boot logs `[time] wine.monthsPerLevel 1 -> 3`, no `[time] preset ... -> CUSTOM`; the file then reads `preset = "SERVER"` and `monthsPerLevel = 3`
+@fails `TimePresets.reconcile` first-load branch (`lastPreset == null && matched != null`), the `[time]` defaults no longer matching SINGLEPLAYER (the first check fails: the scratch config is CUSTOM)
+shell grep -nE '^\s*preset = "SINGLEPLAYER"' config/creativeatmosphere-common.toml
+shell grep -nE '^\s*monthsPerLevel = 1\s*$' config/creativeatmosphere-common.toml
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time preset '"SERVER"'
+restart
+bootexpect Done \(
+bootexpect \[time\] \S*monthsPerLevel 1 -> 3
+bootreject \[time\] preset \S+ -> CUSTOM
+shell grep -nE '^\s*preset = "SERVER"' config/creativeatmosphere-common.toml
+shell grep -nE '^\s*monthsPerLevel = 3\s*$' config/creativeatmosphere-common.toml
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml time preset '"SINGLEPLAYER"'
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+@@section 9
+@@title r1222 Farmer's Structures donor jar missing on a dedicated server: one warning, the 1.0.0 data kept (UPW-02, server half)
+@@family server/jarsets/worldgen
+@@feature farmers_structures
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeworldgen creativedevtools
+@@prep rm upstream/FarmersStructures-1.0.6-1.21.1_neoforge.jar
+@@prep run echo -Dcreativeengineering.donorjars.nofetch=true >> user_jvm_args.txt
+@@sources feature_writeup/agent_notes/missing-upstream-warning.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor development/shared/upstream/ce/shared/DonorWarning.java
+
+## UPW-02 | Farmer's Structures donor line, server half: without the donor jar (no fetch) the server boots, warns once that it runs on the 1.0.0 data, and two players log in without an error
+@group A
+@commands section prep removes the hard link `upstream/FarmersStructures-1.0.6-1.21.1_neoforge.jar` and adds `-Dcreativeengineering.donorjars.nofetch=true`; boot; bots upw2a and upw2b log in, upw2a logs out and in again; count the warning in latest.log
+@pass the jar is absent and the flag set; `Farmer's Structures runs on its installed 1.0.0 data, the donor jar is not usable` appears exactly once in latest.log after both logins and the relog; no `Could not translate` error and no exception naming FarmersDonor or DonorWarning; LOOK: the yellow chat line with the aqua link, once per player per session, needs a real client (the server logs no player chat)
+@fails `FarmersDonor` (fetchMissing result, the `volatile` off flag), `DonorWarning.tell` (once per player), the hard-linked upstream copy in `scratch_server.sh` (the jar came back)
+> say UPW02 start
+shell test ! -e upstream/FarmersStructures-1.0.6-1.21.1_neoforge.jar && grep -q 'donorjars.nofetch=true' user_jvm_args.txt && echo 'UPW02 jar absent, nofetch set'
+> forceload add 74400 74000 74415 74015
+sleep 2
+> pbot spawn upw2a 74400.5 -60 74000.5 minecraft:overworld survival
+> pbot spawn upw2b 74404.5 -60 74000.5 minecraft:overworld survival
+sleep 6
+> pbot remove upw2a
+sleep 2
+> pbot spawn upw2a 74400.5 -60 74000.5 minecraft:overworld survival
+sleep 6
+shell c=$(grep -c "the donor jar is not usable" logs/latest.log); echo "UPW02 warning lines: $c"; test "$c" -eq 1
+look UPW-02: the chat line itself (yellow, names FarmersStructures-1.0.6-1.21.1_neoforge.jar and the folder upstream, aqua link to the official page) on a client, once per player per session; single-player half the same
+> pbot remove upw2a
+> pbot remove upw2b
+> forceload remove 74400 74000 74415 74015
+bootreject Could not translate .*FarmersStructures
+bootreject (Exception|Error).*(FarmersDonor|DonorWarning)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|no such bot)

@@ -1,0 +1,720 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1222 (2026-12-22), scope C5: client rows for the client ids a TODO row names with no batch row
+# (perf/runs/r1222/assign_c5_client_ids.txt), and the villager armor stand-in look (mob-and-block-tweaks #20, D161).
+# Capture-driver client (qrun.py client, channel transport). Platforms at y 120, x 97000 + 40 * n, z 0 to 23.
+# Section 6 (CQ-FTW-01) is a pair row: it needs its own group B server (normal world; the capture client's own world
+# is one-biome superflat), run with qrun.py pair.
+
+@@section 1
+@@title r1222 client: Armor Trims JEI cache, CTM removal, season tint cache, worldgen seam (perf.md 10.3, 10.5, 10.9, 13.1; TODO `pack/server #10`, `#13`, `#16`, `#24`)
+@@family client/jei/pack
+@@feature perf
+@@phase client
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativecommon creativecompat creativedevtools
+@@sources feature_writeup/perf.md feature_writeup/briefs/gear_tuning.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/SmithingTemplateJEI.java
+
+## CQ-ATC-01 | JEI start with the Armor Trims cache: the trim page line is logged and JEI starts well under the old 77 to 89 s
+@group client
+@client true
+@commands plain launch; the boot log's `[jei] Armor Trims pages` and `Starting JEI took` lines
+@pass `[jei] Armor Trims pages: N trim recipe(s), M template upgrade recipe(s)` with N and M above 0 (N follows the gear tuning list: 288 before it, briefs/gear_tuning.md); `Starting JEI took` under 40 s (perf.md 10.1: about 60 s shorter than 89 s / 77 s; 16 to 19 s on 2026-10-27); no Armor Trims "no recipe category registered" error
+@fails compat/ArmorTrimsItemCache and ArmorTrimsLargeItemListsMixin (perf.md 10.3): the cache not built once the item registry is locked; a slow start with the trim line present: take a JFR of the join and look for LargeItemLists.getAllItems
+do {"wait": "jei"}
+bootexpect \[jei\] Armor Trims pages: [1-9]\d* trim recipe\(s\), [1-9]\d* template upgrade recipe\(s\)
+bootexpect Starting JEI took ([0-9]|[1-3][0-9])(\.\d+)? s
+bootreject (?i)armor.?trims.*no recipe category registered
+
+## CQ-ATC-02 | JEI Armor Trimming pages: every template shows its pages, netherite on Item Upgrading
+@group client
+@client true
+@commands JEI uses of the coast, wild, snout and spire trim templates on the Armor Trimming tab; uses of the Netherite Upgrade template on the Item Upgrading tab
+@pass each trim template opens the armor_trims:armor_trimming tab with at least one page; the Netherite Upgrade template opens armor_trims:item_upgrading; LOOK: the trimming pages cycle armor pieces and trim materials and the result piece shows the trim; the upgrading page shows a diamond piece, the template and a netherite ingot
+@fails SmithingTemplateJEI (Creative Compat compat/jei) fills the pages from the cached lists; an empty tab: the cache returned no trimmable items (ArmorTrimsItemCache)
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:armor_trims:coast_armor_trim_smithing_template"}
+do {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}
+do {"wait": 10}
+shot coast hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_uses:armor_trims:wild_armor_trim_smithing_template"}
+do {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}
+do {"wait": 10}
+shot wild hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_uses:armor_trims:snout_armor_trim_smithing_template"}
+do {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}
+do {"wait": 40}
+shot snout hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_uses:armor_trims:spire_armor_trim_smithing_template"}
+do {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}
+do {"wait": 40}
+shot spire hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_uses:armor_trims:netherite_upgrade_smithing_template"}
+do {"jei_tab": "armor_trims:item_upgrading"}
+do {"wait": 10}
+shot netherite_upgrade hide=hand,crosshair
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look coast, wild, snout, spire: an Armor Trimming page with a template, an armor piece and a trim material, the result trimmed (snout and spire shot 30 ticks later: another armor piece or material in the cycle); netherite_upgrade: diamond piece + template + netherite ingot
+
+## CQ-CTM-01 | Without CTM: the pressure chamber window and the FTB Quests barrier render, no missing-dependency stop
+@group client
+@client true
+@commands plain launch (CTM is in disabledmods/); a 3 x 3 wall of PneumaticCraft pressure chamber glass and a row of FTB Quests barriers in front of the player; shots from the front and at an angle
+@pass the boot has no Forge missing-dependency line for `ctm` and no model error for either block; LOOK: every glass block draws its own frame (no connected texture, no gaps or purple-black squares); the barrier draws its texture
+@fails a jar that still requires ctm (its mods.toml dependency): Forge stops at the dependency screen; a model JSON that reads a CTM-only texture: the block's model in the PneumaticCraft or FTB Quests jar
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 97000 0 97023 23
+do {"wait": 20}
+> fill 97000 119 0 97020 128 20 minecraft:air
+> fill 97000 119 0 97020 119 20 minecraft:smooth_stone
+> fill 97009 120 8 97011 122 8 pneumaticcraft:pressure_chamber_glass
+> fill 97013 120 8 97015 120 8 ftbquests:barrier
+> tp @s 97011.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"look": {"from": "97011.5 121.62 3.0", "at": "97011.5 121.0 8.0"}}
+do {"wait": 20}
+shot front hide=hand
+do {"look": {"from": "97006.5 123.62 4.0", "at": "97012.5 121.0 8.0"}}
+do {"wait": 10}
+shot angle hide=hand
+> fill 97000 119 0 97020 128 20 minecraft:air
+> forceload remove 97000 0 97023 23
+do {"macro": "clean_shot_end"}
+bootreject (?i)(Mod ID: 'ctm'|Missing or unsupported mandatory dependencies)
+bootreject (?i)(Unable to load model|Missing model|missing textures? ).{0,120}(pressure_chamber_glass|ftbquests:barrier)
+look front and angle: each glass block framed on its own, no purple-black squares; the three barriers drawn
+
+## CQ-STC-01 | Season tint after the SeasonTypes cache: grass and leaves change tint with the season, chunks remesh
+@group client
+@client true
+@commands grass blocks, oak and birch leaves and a vine on the platform; `season set` EARLY_SPRING, MID_SUMMER, MID_AUTUMN, MID_WINTER with a shot after each; the JFR half (SeasonTypes#tagged well under the 20% of the Chunk Render Task Executor it had in ov1-client, perf.md 13.1) needs an eval_client.py launch with JFR and is not part of this row
+@pass LOOK: the grass and leaf tint changes with each season as it did before the cache (Serene Seasons colors; the client world is one biome, so one season type); every shot shows the new tint everywhere, no chunk keeps the old one
+@fails SeasonTypes.tagged cache (perf.md 13.1): a tint that never changes or changes only in some chunks: the cache not swapped on tag reload or the biome holder key
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 97040 0 97063 23
+do {"wait": 20}
+> fill 97040 119 0 97060 128 20 minecraft:air
+> fill 97040 119 0 97060 119 20 minecraft:grass_block
+> fill 97046 120 10 97048 122 10 minecraft:oak_leaves[persistent=true]
+> fill 97052 120 10 97054 122 10 minecraft:birch_leaves[persistent=true]
+> setblock 97050 122 10 minecraft:oak_log
+> setblock 97050 122 9 minecraft:vine[north=true]
+> tp @s 97050.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"look": {"from": "97050.5 123.62 2.0", "at": "97050.5 120.5 9.0"}}
+> season set EARLY_SPRING
+do {"wait": 60}
+shot early_spring hide=hand
+> season set MID_SUMMER
+do {"wait": 60}
+shot mid_summer hide=hand
+> season set MID_AUTUMN
+do {"wait": 60}
+shot mid_autumn hide=hand
+> season set MID_WINTER
+do {"wait": 60}
+shot mid_winter hide=hand
+> season set MID_SPRING
+> fill 97040 119 0 97060 128 20 minecraft:air
+> forceload remove 97040 0 97063 23
+do {"macro": "clean_shot_end"}
+look the four shots: grass and leaves differ in tint season by season, the same tint across the whole view in each
+
+## CQ-WGP-01 | Cliffs override seam between old and new chunks
+@group client
+@client true
+@commands open `wgp_cl_seam` (a world pregenerated without the cliffs override, then with it) and fly the radius-200 boundary over mountains
+@pass no step at cliff faces between old and new chunks, or under a block
+@fails -
+@superseded seam of the one-off cliffs switch between two prepared worlds, as its server half SQ-WGP-08 (2026-10-27): the override is pack data since 1.1.04, so no world made now has an old side
+@reviewed 2026-12-22
+
+@@section 2
+@@title r1222 client: Barbeque's Delight seasoned icons, JEI page titles, Flavor names on popcorn (barbeques_delight.md 4.6; TODO `food/seasoning #16`, `#21`)
+@@family client/tooltips/food
+@@feature barbeques_delight seasonings
+@@phase client
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativedelight creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/barbeques_delight.md feature_writeup/old_plans_need_execute/plan_food_cooking_batch.md
+@@code development/creativeDelight/members/barbeques/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei
+
+## CQ-BBQF-02 | Flavored skewers draw the salt sparkle overlay for every Barbeque's Delight flavor; no missing seasoned model
+@group client
+@client true
+@commands Beef Skewers with each of the cumin, pepper, chili, honey mustard, buffalo, barbeque and grilled flavors (`Flavors` tag) in hotbar slots 1 to 7 and a plain one in slot 8; each held in turn for a tooltip read; a hotbar shot and a tooltip shot
+@pass the boot log has no `Unable to load model: 'barbequesdelight:item/seasoned/` line (barbeques_delight.md 4.6: the seven overlay models use Salt's salted overlay); each flavored skewer's tooltip names its flavor; LOOK: the seven flavored skewers show the salt sparkle overlay, the plain one none. WTHIT "Burnt" on a burnt skewer on a Grill stays a hand check (no capture step fills a grill slot)
+@fails overlay models `barbequesdelight:item/seasoned/<id>` in the member's assets; the flavor tooltip (Flavors.java, `flavors.js` BBQ keys)
+do {"macro": "clean_shot"}
+> item replace entity @s hotbar.0 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:cumin"]} 1
+> item replace entity @s hotbar.1 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:pepper"]} 1
+> item replace entity @s hotbar.2 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:chili"]} 1
+> item replace entity @s hotbar.3 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:honey_mustard"]} 1
+> item replace entity @s hotbar.4 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:buffalo"]} 1
+> item replace entity @s hotbar.5 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:barbeque"]} 1
+> item replace entity @s hotbar.6 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:grilled"]} 1
+> item replace entity @s hotbar.7 with barbequesdelight:grilled_beef_skewer 1
+do {"slot": 8}
+do {"wait": 20}
+shot hotbar
+do {"slot": 0}
+do {"tooltip_text": "held", "expect": "(?i)cumin"}
+do {"slot": 1}
+do {"tooltip_text": "held", "expect": "(?i)pepper"}
+do {"slot": 2}
+do {"tooltip_text": "held", "expect": "(?i)chili"}
+do {"slot": 3}
+do {"tooltip_text": "held", "expect": "(?i)honey mustard"}
+do {"slot": 4}
+do {"tooltip_text": "held", "expect": "(?i)buffalo"}
+do {"slot": 5}
+do {"tooltip_text": "held", "expect": "(?i)barbe(que|cue)"}
+do {"slot": 6}
+do {"tooltip_text": "held", "expect": "(?i)grill"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"hover": {"slot": 36}}
+do {"wait": 5}
+shot tooltip_cumin
+do {"hover": "off"}
+do {"screen": "close"}
+> clear @s
+do {"macro": "clean_shot_end"}
+bootreject Unable to load model: 'barbequesdelight:item/seasoned/
+look hotbar: slots 1 to 7 carry the salt sparkle over the skewer, slot 8 (plain) none; tooltip_cumin: the cumin line under the name
+
+## CQ-LNG-01 | JEI page titles and Creative jar strings read as words, never as lang keys
+@group client
+@client true
+@commands JEI categories Flavor (the Seasoning page, renamed with the flavor work), Canning, Using Cans and Feast Plating opened by id; the Tipped Arrows page of a tipped arrow (Creative Brewing); tooltip of the Large White Pet Bed (Creative Compat)
+@pass each category opens on its own tab (READ jei_tab creativedelight:flavor, creativedelight:canning, creativedelight:can_uses, creativedelight:feast_plating); the pet bed's first tooltip line is "Large White Pet Bed"; LOOK: the tab titles read "Flavor", "Canning", "Using Cans", "Feast Plating" and the Brewing page "Tipped Arrows", no `creativeengineering.jei.` or `creativedelight.jei.` key. There is no Creative Calendar jar any more (its strings moved with it), and Creative Worldgen's one string shows only when its donor file is missing (CQ-CPT-02 style own launch)
+@fails lang of the split jars under their own namespace (creative_split.md 3 rule 11): the title key looked up in a jar that does not ship it
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_category:creativedelight:flavor"}
+do {"jei_tab": true, "expect": "creativedelight:flavor"}
+do {"wait": 10}
+shot flavor hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_category:creativedelight:canning"}
+do {"jei_tab": true, "expect": "creativedelight:canning"}
+do {"wait": 10}
+shot canning hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_category:creativedelight:can_uses"}
+do {"jei_tab": true, "expect": "creativedelight:can_uses"}
+do {"wait": 10}
+shot can_uses hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_category:creativedelight:feast_plating"}
+do {"jei_tab": true, "expect": "creativedelight:feast_plating"}
+do {"wait": 10}
+shot feast_plating hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_recipes:minecraft:tipped_arrow"}
+do {"jei_tab": true}
+do {"wait": 10}
+shot tipped_arrows hide=hand,crosshair
+do {"screen": "close"}
+do {"tooltip_text": "creativecompat:large_pet_bed_white", "expect": " 0: Large White Pet Bed$"}
+do {"macro": "clean_shot_end"}
+look flavor, canning, can_uses, feast_plating, tipped_arrows: the tab title over each page is the word, no dotted key
+
+## CQ-FCB-01 | Flavor lines on popcorn name the flavor: "Cheese: +2 saturation", not a lang key
+@group client
+@client true
+@commands Popcorn with the cheese, garlic and onion flavors (`Flavors` tag) held in turn; tooltip reads and a shot
+@pass the cheese popcorn's tooltip has the line "Cheese: +2 saturation" (plan_food_cooking_batch.md, food/seasoning #16); garlic and onion lines start "Garlic:" and "Onion:"; no line holds a `seasoning.` or `flavor.` key
+@fails the flavor definition's name (Flavors.java) used when the lang key is missing; the lang key itself (`flavors.js`)
+do {"macro": "clean_shot"}
+> item replace entity @s hotbar.0 with corn_delight:popcorn{Flavors:["creativedelight:cheese"]} 1
+> item replace entity @s hotbar.1 with corn_delight:popcorn{Flavors:["creativedelight:garlic"]} 1
+> item replace entity @s hotbar.2 with corn_delight:popcorn{Flavors:["creativedelight:onion"]} 1
+do {"slot": 0}
+do {"tooltip_text": "held", "expect": "\\d+: Cheese: \\+2 saturation", "reject": "(seasoning|flavor)\\.[a-z]"}
+do {"slot": 1}
+do {"tooltip_text": "held", "expect": "\\d+: Garlic: ", "reject": "(seasoning|flavor)\\.[a-z]"}
+do {"slot": 2}
+do {"tooltip_text": "held", "expect": "\\d+: Onion: ", "reject": "(seasoning|flavor)\\.[a-z]"}
+do {"slot": 0}
+do {"screen": "inventory"}
+do {"hover": {"slot": 36}}
+do {"wait": 5}
+shot cheese_tooltip
+do {"hover": "off"}
+do {"screen": "close"}
+> clear @s
+do {"macro": "clean_shot_end"}
+
+@@section 3
+@@title r1222 client: wood and stone cutting boards, the CfB oven stove, cup removal, jam jars and dish art (kitchen.md 2.10, 2.11; TODO `cooking/kitchen #25`, `#28`, `#38`, `dishes/meals #52`, `#53`, `cans/canning #18`, `dishes/jams #7`, `dishes/ocean #7`)
+@@family client/world/food
+@@feature kitchen
+@@phase client
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/kitchen.md feature_writeup/miners_delight.md feature_writeup/ocean_delight.md feature_writeup/briefs/dishes_jams.md
+@@code development/creativeDelight/members/farmers/src/main development/creativeDelight/members/miners/src/main development/creativeDelight/members/vintage/src/main/resources/assets/vintagedelight development/creativeDelight/src/main/resources/kubejs_startup
+
+## CQ-CBW-01 | Wood cutting boards: wood colors in every facing, "Spruce Cutting Board", on a counter at worktop height, JEI recipes
+@group client
+@client true
+@commands the 8 wood boards and FD's board in a row facing south, the oak board in all four facings, an oak and a granite board on Cooking for Blockheads counters; shots front and top; FD board tooltip; JEI recipes of the oak board and of FD's board
+@pass FD's board reads "Spruce Cutting Board" (kitchen.md 2.11); LOOK: each board in its wood's colors, rim and handle slot kept, the same art in all four facings; on a counter both boards sit on the worktop like FD's board, not raised to plate height; JEI: the oak board from 2 sticks + 4 oak planks; FD's board's planks list cycles modded planks and never one of the 8 vanilla woods' planks
+@fails models (FD cutting_board parent, texture swapped), CounterToppers.isBoard (class name match), cutting_boards.js and `#creativedelight:cutting_board_planks`
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 97120 0 97143 23
+do {"wait": 20}
+> fill 97120 119 0 97140 128 20 minecraft:air
+> fill 97120 119 0 97140 119 20 minecraft:smooth_stone
+> setblock 97122 120 8 farmersdelight:oak_cutting_board[facing=south]
+> setblock 97124 120 8 farmersdelight:birch_cutting_board[facing=south]
+> setblock 97126 120 8 farmersdelight:jungle_cutting_board[facing=south]
+> setblock 97128 120 8 farmersdelight:acacia_cutting_board[facing=south]
+> setblock 97130 120 8 farmersdelight:dark_oak_cutting_board[facing=south]
+> setblock 97132 120 8 farmersdelight:mangrove_cutting_board[facing=south]
+> setblock 97134 120 8 farmersdelight:crimson_cutting_board[facing=south]
+> setblock 97136 120 8 farmersdelight:warped_cutting_board[facing=south]
+> setblock 97138 120 8 farmersdelight:cutting_board[facing=south]
+> setblock 97124 120 12 farmersdelight:oak_cutting_board[facing=north]
+> setblock 97126 120 12 farmersdelight:oak_cutting_board[facing=east]
+> setblock 97128 120 12 farmersdelight:oak_cutting_board[facing=south]
+> setblock 97130 120 12 farmersdelight:oak_cutting_board[facing=west]
+> setblock 97133 120 12 cookingforblockheads:counter[facing=south]
+> setblock 97133 121 12 farmersdelight:oak_cutting_board[facing=south]
+> setblock 97135 120 12 cookingforblockheads:counter[facing=south]
+> setblock 97135 121 12 farmersdelight:granite_cutting_board[facing=south]
+> setblock 97137 120 12 cookingforblockheads:counter[facing=south]
+> setblock 97137 121 12 farmersdelight:cutting_board[facing=south]
+> tp @s 97130.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"look": {"from": "97130.5 123.62 3.5", "at": "97130.5 120.0 8.5"}}
+do {"wait": 20}
+shot row_front hide=hand
+do {"look": {"from": "97127.5 126.62 10.0", "at": "97127.5 120.0 12.0"}}
+do {"wait": 10}
+shot facings_top hide=hand
+do {"look": {"from": "97135.5 122.62 9.0", "at": "97135.5 121.0 12.5"}}
+do {"wait": 10}
+shot counters hide=hand
+do {"tooltip_text": "farmersdelight:cutting_board", "expect": " 0: Spruce Cutting Board$"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:farmersdelight:oak_cutting_board"}
+do {"wait": 10}
+shot jei_oak hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_recipes:farmersdelight:cutting_board"}
+do {"wait": 10}
+shot jei_spruce_a hide=hand,crosshair
+do {"wait": 40}
+shot jei_spruce_b hide=hand,crosshair
+do {"screen": "close"}
+> fill 97120 119 0 97140 128 20 minecraft:air
+> forceload remove 97120 0 97143 23
+do {"macro": "clean_shot_end"}
+look row_front: nine boards, each its wood's colors (the last FD's spruce); facings_top: the oak board the same in four facings; counters: the oak, granite and FD boards at one height on the worktop; jei_oak: 2 sticks + 4 oak planks; jei_spruce_a/b: planks that are not oak, birch, jungle, acacia, dark oak, mangrove, crimson or warped
+
+## CQ-CFS-01 | The CfB oven as a stove: pot on its cook surface, backsplash, sides, door, outline and held shape
+@group client
+@client true
+@commands a Cooking for Blockheads oven with a Cooking Pot on top, a second oven with a Skillet on top, a third alone; shots front, side, close on the joint and with the crosshair on the bare oven; the oven held and in the hotbar
+@pass LOOK (kitchen.md 2.10): the cook surface meets the pot with no gap; the backsplash reaches 2 px into the block above; the side walls show no seam where the 1 px bottom strip joins; the bottom plate on the floor; the outline box reaches the block top; the held and hotbar oven the same raised shape. Opening the door (no gap above or below, hinge at the floor), the lit front while burning and tools on the four top slots stay a hand check (no capture step fuels the oven or fills its tool slots)
+@fails blockheadsAdditions baked-model and renderer transform, the raised box (16 px)
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 97160 0 97183 23
+do {"wait": 20}
+> fill 97160 119 0 97180 128 20 minecraft:air
+> fill 97160 119 0 97180 119 20 minecraft:smooth_stone
+> setblock 97168 120 8 cookingforblockheads:oven[facing=south]
+> setblock 97168 121 8 farmersdelight:cooking_pot
+> setblock 97171 120 8 cookingforblockheads:oven[facing=south]
+> setblock 97171 121 8 farmersdelight:skillet[facing=south]
+> setblock 97174 120 8 cookingforblockheads:oven[facing=south]
+> tp @s 97171.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"look": {"from": "97171.5 122.12 4.0", "at": "97171.5 120.8 8.5"}}
+do {"wait": 20}
+shot front hide=hand
+do {"look": {"from": "97164.5 121.62 8.5", "at": "97168.5 121.0 8.5"}}
+do {"wait": 10}
+shot side hide=hand
+do {"look": {"from": "97168.5 121.4 6.6", "at": "97168.5 121.0 8.5"}}
+do {"wait": 10}
+shot joint hide=hand
+do {"look": {"from": "97174.5 122.12 5.5", "at": "97174.5 120.5 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "cookingforblockheads:oven"}
+shot outline
+> item replace entity @s hotbar.0 with cookingforblockheads:oven
+do {"slot": 0}
+do {"look": {"from": "97171.5 121.62 2.5", "yaw": 0, "pitch": 10}}
+do {"wait": 10}
+shot held
+> clear @s
+> fill 97160 119 0 97180 128 20 minecraft:air
+> forceload remove 97160 0 97183 23
+do {"macro": "clean_shot_end"}
+look front, side, joint: pot and skillet on the cook surface with no gap, backsplash rising into the block above, no seam in the side walls; outline: the box reaches the top; held: the raised oven in hand and hotbar
+
+## CQ-CUP-01 | No copper cup or cup food anywhere in JEI; the Copper Pot serves beef stew in a bowl and needs only a water bucket
+@group client
+@client true
+@commands JEI searches `copper cup`, `cactus soup` and `cup`; recipes of Beef Stew (Copper Pot tab), of the Copper Pot item; uses of the Supplementaries jar
+@pass `copper cup` finds nothing; no Miner's Delight or Delightful cup id among the first results of `cup` or `cactus soup` (TODO `dishes/meals #53`: every cup and cup food removed); the Beef Stew recipes have the miners_delight:cooking tab; LOOK: the Copper Pot page of Beef Stew shows a bowl as the container; the Copper Pot item's crafting page uses a water bucket only (no water cup alternative); the jar's pages show no cup row
+@fails the Miner's port registry (no cup items) and translator (cup files dropped), pack scripts and dicts, the Copper Pot recipe's water cup alternative
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "copper cup", "expect": " n 0 first"}
+do {"jei_search": "cactus soup", "reject": "first .*(miners_delight|delightful):\\S*cup"}
+do {"jei_search": "cup", "reject": "first .*(miners_delight|delightful):\\S*cup"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot search_cup hide=hand
+do {"screen": "close"}
+do {"jei_search": ""}
+do {"screen": "jei_recipes:farmersdelight:beef_stew"}
+do {"jei_tab": "miners_delight:cooking"}
+do {"wait": 10}
+shot beef_stew_copper_pot hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_recipes:miners_delight:copper_pot"}
+do {"jei_tab": true}
+do {"wait": 10}
+shot copper_pot_recipe hide=hand,crosshair
+do {"screen": "close"}
+do {"screen": "jei_uses:supplementaries:jar"}
+do {"jei_tab": true}
+do {"wait": 10}
+shot jar_uses hide=hand,crosshair
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look search_cup: no copper cup or soup cup in the list; beef_stew_copper_pot: the bowl in the container slot; copper_pot_recipe: copper and a water bucket, no cup cycling; jar_uses: no cup row
+
+## CQ-FCB-02 | Stone cutting boards, salmonberry and raspberry jam jars (1 to 4 placed), Kelp Encrusted Cod and Canned Ratatouille show their art
+@group client
+@client true
+@commands granite, andesite and diorite boards; salmonberry and raspberry jam jars placed with 1, 2, 3 and 4 jars; the two jam jars, Kelp Encrusted Cod and Canned Ratatouille in the hotbar; shots of the placed blocks and of the hotbar
+@pass LOOK: no purple-black texture anywhere; the boards read the polished stone of each (their art half is CQ-FCB-07 since 2026-11-21); each jar count draws that many jars with the jam color; the four items have their own icons
+@fails models and textures in the CD members (vintage jam jar models `<jam>_jam_jar_<n>_jar`, the farmers stone boards), item models of creativedelight:kelp_encrusted_cod and canned_ratatouille
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 97200 0 97223 23
+do {"wait": 20}
+> fill 97200 119 0 97220 128 20 minecraft:air
+> fill 97200 119 0 97220 119 20 minecraft:smooth_stone
+> setblock 97204 120 8 farmersdelight:granite_cutting_board[facing=south]
+> setblock 97206 120 8 farmersdelight:andesite_cutting_board[facing=south]
+> setblock 97208 120 8 farmersdelight:diorite_cutting_board[facing=south]
+> setblock 97204 120 11 vintagedelight:salmonberry_jam_jar[jars=1,facing=south]
+> setblock 97206 120 11 vintagedelight:salmonberry_jam_jar[jars=2,facing=south]
+> setblock 97208 120 11 vintagedelight:salmonberry_jam_jar[jars=3,facing=south]
+> setblock 97210 120 11 vintagedelight:salmonberry_jam_jar[jars=4,facing=south]
+> setblock 97204 120 13 vintagedelight:raspberry_jam_jar[jars=1,facing=south]
+> setblock 97206 120 13 vintagedelight:raspberry_jam_jar[jars=2,facing=south]
+> setblock 97208 120 13 vintagedelight:raspberry_jam_jar[jars=3,facing=south]
+> setblock 97210 120 13 vintagedelight:raspberry_jam_jar[jars=4,facing=south]
+> item replace entity @s hotbar.0 with vintagedelight:salmonberry_jam_jar
+> item replace entity @s hotbar.1 with vintagedelight:raspberry_jam_jar
+> item replace entity @s hotbar.2 with creativedelight:kelp_encrusted_cod
+> item replace entity @s hotbar.3 with creativedelight:canned_ratatouille
+do {"slot": 8}
+> tp @s 97207.5 120 4.5 0 10
+do {"wait": "chunks"}
+do {"look": {"from": "97207.5 123.62 5.0", "at": "97207.5 120.2 10.5"}}
+do {"wait": 20}
+shot placed
+do {"look": {"from": "97207.5 121.4 9.4", "at": "97207.5 120.2 11.5"}}
+do {"wait": 10}
+shot jars_close hide=hand
+> clear @s
+> fill 97200 119 0 97220 128 20 minecraft:air
+> forceload remove 97200 0 97223 23
+do {"macro": "clean_shot_end"}
+look placed: three stone boards, two rows of jam jars counting 1 to 4, hotbar with the two jam jars, the cod and the can, no purple-black anywhere; jars_close: jam color in every jar
+
+@@section 4
+@@title r1222 client: tall flowers in pots, Dreams & Desires woods gone from JEI (flower_pots.md F8, F9; TODO `blocks/framed-and-decor #6`, `engineering/dreams-and-desires #4`)
+@@family client/world/farming
+@@feature flower_pots recipes_wood
+@@phase client
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativecommon creativecompat creativedevtools
+@@sources feature_writeup/flower_pots.md feature_writeup/briefs/engineering_dreams-and-desires.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat kubejs/startup_scripts/removed/removed_woods.js kubejs/server_scripts/wood/removed_woods.js
+
+## CQ-POT-01 | Tall plants in pots: both halves drawn in the Vinery pot, the flower box and the Floral large pot, no render crash
+@group client
+@client true
+@commands a Vinery pot with wild rice, a second with a Botania white double flower, a Supplementaries flower box with a sunflower, a Floral Enchantment large pot with a lilac (each planted with `/cdevtest use`); shots front and from above
+@pass each holder took its plant (block entity or block state read back); the client did not crash; LOOK: both halves of each tall plant drawn (F9: the Vinery pot forces the upper half; check rice and the double flower look whole); how much the Floral large pot's 2-block-high lilac covers the view (F8, known, D4)
+@fails Vinery pot renderer (HALF=UPPER forced, F9); Floral large pot 2-block model in a 1-block box (F8); a crash: the renderer of that holder
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 97240 0 97263 23
+do {"wait": 20}
+> fill 97240 119 0 97260 128 20 minecraft:air
+> fill 97240 119 0 97260 119 20 minecraft:smooth_stone
+> setblock 97245 120 8 vinery:flower_pot
+> setblock 97248 120 8 vinery:flower_pot
+> setblock 97251 120 8 supplementaries:flower_box[facing=south]
+> setblock 97254 120 8 floralench:large_pot
+> cdevtest use 97245 120 8 held=farmersdelight:wild_rice face=up
+> cdevtest use 97248 120 8 held=botania:white_double_flower face=up
+> cdevtest use 97251 120 8 held=minecraft:sunflower face=up
+> cdevtest use 97254 120 8 held=minecraft:lilac face=up
+> cdevtest be 97245 120 8
+expect verb=be be=vinery:flower_pot .*wild_rice
+> cdevtest be 97248 120 8
+expect verb=be be=vinery:flower_pot .*white_double_flower
+> cdevtest be 97251 120 8
+expect verb=be be=supplementaries:flower_box .*sunflower
+> execute if block 97254 120 8 floralench:large_lilac_pot
+expect CMD /execute if block 97254 120 8 floralench:large_lilac_pot -> 1
+> tp @s 97249.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"look": {"from": "97249.5 122.62 3.0", "at": "97249.5 120.8 8.5"}}
+do {"wait": 20}
+shot front hide=hand
+do {"look": {"from": "97249.5 126.62 6.0", "at": "97249.5 120.5 8.5"}}
+do {"wait": 10}
+shot above hide=hand
+> fill 97240 119 0 97260 128 20 minecraft:air
+> forceload remove 97240 0 97263 23
+do {"macro": "clean_shot_end"}
+reject \[cdevtest\] .*(done=0|error=)
+look front, above: rice and the double flower whole in the Vinery pots, sunflower in the box, lilac in the large pot; note how far the large pot's lilac rises (F8)
+
+## CQ-RW-28 | Dreams & Desires rose, rubber and spirit woods gone from JEI; smoked wood still listed
+@group client
+@client true
+@commands JEI searches `rose planks`, `rose log`, `rubber planks`, `rubber log`, `spirit planks`, `spirit door`, `spirit sign`, `rose track` and `smoked planks`
+@pass no Dreams & Desires, Every Compat, Supplementaries, Supplementaries Squared, Immersive Weathering or Steam 'n' Rails id of those three woods among the results (engineering/dreams-and-desires #4: 82 ids each merged into oak, 18 tracks hidden); `smoked planks` lists create_dd:smoked_planks
+@fails removed_woods.js (merge list), the JEI hide of the removed ids, the Railways tracks hide
+@from tools/scratch_query/batches/r1101/c1_client.qb
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "rose planks", "reject": "first .*\\b\\S*rose_(planks|log|wood)"}
+do {"jei_search": "rose log", "reject": "first .*\\b\\S*rose_(planks|log|wood)"}
+do {"jei_search": "rubber planks", "reject": "first .*\\b\\S*rubber_(planks|log|wood)"}
+do {"jei_search": "rubber log", "reject": "first .*\\b\\S*rubber_(planks|log|wood)"}
+do {"jei_search": "spirit planks", "reject": "first .*\\b\\S*spirit_(planks|log|wood)"}
+do {"jei_search": "spirit door", "reject": "first .*spirit_door"}
+do {"jei_search": "spirit sign", "reject": "first .*spirit_sign"}
+do {"jei_search": "rose track", "reject": "first .*(rose|rubber|spirit)"}
+do {"jei_search": "smoked planks", "expect": "create_dd:smoked_planks"}
+do {"screen": "inventory"}
+do {"wait": 10}
+shot smoked_search hide=hand
+do {"screen": "close"}
+do {"jei_search": ""}
+do {"macro": "clean_shot_end"}
+
+@@section 5
+@@title r1222 client: cat gender gone from the stats and the guide, villager armor stand-in drawn faded (pets.md PETS-17; creative_compat.md CMP-75, D161; TODO `mod-integration #242`, `mob-and-block-tweaks #20`)
+@@family client/screens/mobs
+@@feature pets creative_compat
+@@phase client
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/pets.md feature_writeup/creative_compat.md feature_writeup/design_mca_villager_inventory.md feature_writeup/plan_scratchpad_1214_decisions.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/villagers development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/VillagerClothes.java development/creativeCompat/src/main/resources/assets/creativecompat/lang
+
+## CQ-PET-17 | No cat gender: none in the Training String stats, none on the guide's stats, kittens and totem pages
+@group client
+@client true
+@commands an own sitting cat; sneak-use a Training String on it (stats in chat); open the Cat Care Guide and turn to the stats, kittens and re-roll (totem) pages, a shot of each
+@pass no chat line after the Training String names a gender (pets.md PETS-17, R: gender system off); LOOK: the stats chat has no Gender line; the guide's stats page has no gender, the kittens page says any two of your cats can have kittens, the re-roll page names no gender. The stats card on hovering the cat's name in a pet news line stays a hand check (a chat hover has no capture step)
+@fails config/cozys_improved_cats-common.toml genderSystemEnabled; lang guide.creativecompat.cats.stats, kittens, reroll (cats/CatGuide); Cozy's stats message
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule sendCommandFeedback false
+> weather clear
+> time set noon
+> clear @s
+> gamemode creative @s
+> forceload add 97280 0 97303 23
+do {"wait": 20}
+> fill 97280 119 0 97300 128 20 minecraft:air
+> fill 97280 119 0 97300 119 20 minecraft:smooth_stone
+> tp @s 97290.5 120 2.5 0 10
+do {"wait": "chunks"}
+do {"wait": 20}
+> gamerule sendCommandFeedback true
+> data get entity @s UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> gamerule sendCommandFeedback false
+> summon minecraft:cat 97290.5 120 5.0 {NoAI:1b,Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"Statcat"}',PersistenceRequired:1b}
+do {"wait": 60}
+> data merge entity @e[name=Statcat,limit=1] {Sitting:1b}
+> item replace entity @s hotbar.0 with cozys-improved-cats:training_string
+do {"slot": 0}
+do {"look": {"from": "97290.5 121.62 3.0", "at": "97290.5 120.3 5.0"}}
+do {"fly": false}
+do {"wait": 10}
+do {"target": true, "expect": "improved_cat"}
+do {"walk": 2, "keys": "sneak use", "after": 10}
+do {"wait": 20}
+shot stats_chat
+> item replace entity @s hotbar.0 with cozys-improved-cats:cat_guidebook
+do {"look": {"yaw": 0, "pitch": -60}}
+do {"use": "item"}
+do [{"wait": "screen:BookViewScreen"}, {"wait": 5}]
+do {"widgets": true}
+repeat 8
+do {"click_widget": {"class": "PageButton", "n": 0}}
+end
+do {"wait": 5}
+shot guide_stats
+do {"click_widget": {"class": "PageButton", "n": 0}}
+do {"wait": 5}
+shot guide_kittens
+repeat 6
+do {"click_widget": {"class": "PageButton", "n": 0}}
+end
+do {"wait": 5}
+shot guide_reroll
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=97276,y=110,z=-4,dx=28,dy=30,dz=28]
+> clear @s
+> gamemode creative @s
+> fill 97280 119 0 97300 128 20 minecraft:air
+> forceload remove 97280 0 97303 23
+> gamerule sendCommandFeedback true
+do {"macro": "clean_shot_end"}
+reject (?i)\[CHAT\].{0,200}\bgender
+look stats_chat: the cat's stats in chat without a Gender line; guide_stats, guide_kittens ("Any two of your cats can have kittens"), guide_reroll: no gender word on any of them
+
+## CQ-CMP-71 | Villager armor stand-in: the worn chestplate drawn faded in the empty chest clothes slot, the slot stays usable
+@group client
+@client true
+@commands a villager wearing an iron chestplate and iron boots as armor and leather boots as clothing; its inventory through MCA's button as a creative player; hover the faded chest clothes slot; shift-click a leather tunic from the hotbar, then shift-click it back out
+@pass slot 32 (chest clothes) reads empty while the faded chestplate is drawn (VillagerInventoryMenu.standIn, the slot stays empty); slot 34 holds the leather boots, 28 and 30 the iron chestplate and boots; the shift-clicked tunic lands in slot 32 (the chest armor slot is taken), and slot 32 is empty again after it is taken out; LOOK (D161): the chestplate in slot 32 drawn with a light wash like recipe book ghost items, nothing faded in the filled feet slot, head and legs show their empty-slot icons; the hover shows the clothes row tooltip ending "An empty slot uses the armor worn there, shown faded", not the armor's tooltip; after the tunic is taken out the faded chestplate is back
+@absent creativecompat:clothes (the villager's saved clothing key in ForgeData, not a registry id)
+@fails client/VillagerInventoryScreen (the faded draw), VillagerInventoryMenu.standIn and quickMoveStack, lang of the clothes row tooltip (creativecompat en_us.json)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> time set noon
+> effect clear @s
+> clear @s
+> tag @s remove ce_temp_on
+> gamemode creative @s
+> forceload add 97320 0 97343 23
+do {"wait": 20}
+> fill 97320 119 0 97340 130 20 minecraft:air
+> fill 97320 119 0 97340 119 20 minecraft:smooth_stone
+> tp @s 97330.5 120 2.5 0 20
+do {"wait": "chunks"}
+do {"wait": 20}
+> summon mca:male_villager 97330.5 120 5.5 {NoAI:1b,PersistenceRequired:1b,Tags:["cmpsi"],Rotation:[180f,0f],ageState:5,gender:1,gene_size:0.5f,gene_width:0.5f,gene_skin:0.5f,gene_melanin:0.5f,gene_hemoglobin:0.3f,gene_face:0.3f,clothes:"mca:skins/clothing/normal/male/farmer/0.png",hair:"mca:skins/hair/male/5.png",ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{},{id:"minecraft:iron_chestplate",Count:1b},{}],ForgeData:{"creativecompat:clothes":{version:3,chest_armor:"minecraft:iron_chestplate",feet_armor:"minecraft:iron_boots",feet:{id:"minecraft:leather_boots",Count:1b}}},VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+> item replace entity @s hotbar.0 with minecraft:leather_chestplate
+do {"slot": 4}
+do {"wait": 40}
+do {"use": "entity"}
+do [{"wait": "screen:InteractScreen"}, {"wait": 10}]
+do {"click_widget": "Inventory"}
+do [{"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
+do {"slot_item": 28, "expect": "minecraft:iron_chestplate"}
+do {"slot_item": 30, "expect": "minecraft:iron_boots"}
+do {"slot_item": 32, "expect": "(^| )32 empty$"}
+do {"slot_item": 34, "expect": "minecraft:leather_boots"}
+shot standin
+do {"hover": {"slot": 32}}
+do {"wait": 5}
+shot standin_tooltip
+do {"hover": "off"}
+do {"click_slot": 62, "shift": true}
+do {"wait": 5}
+do {"slot_item": 32, "expect": "minecraft:leather_chestplate"}
+shot tunic_in
+do {"click_slot": 32, "shift": true}
+do {"wait": 5}
+do {"slot_item": 32, "expect": "(^| )32 empty$"}
+shot standin_back
+do [{"screen": "close"}, {"wait": 3}]
+> kill @e[type=!player,x=97316,y=110,z=-4,dx=28,dy=30,dz=28]
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> fill 97320 119 0 97340 130 20 minecraft:air
+> forceload remove 97320 0 97343 23
+do {"macro": "clean_shot_end"}
+look standin: the faded chestplate in the chest clothes slot, leather boots in the feet clothes slot, empty icons for head and legs; standin_tooltip: the clothes row tooltip with "An empty slot uses the armor worn there, shown faded"; tunic_in: the tunic drawn normally, no faded copy; standin_back: the faded chestplate again
+
+@@section 6
+@@title r1222 pair: lush caves in new land after the first-tick water fix (perf.md 10.6; TODO `pack/server #14`)
+@@family client/world/worldgen
+@@feature perf
+@@phase client
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/perf.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon
+
+## CQ-FTW-01 | Lush caves in new land: aquifer water flows as before, no washed-out plant items on the cave floor
+@group pair
+@client true
+@commands pair run on an own group B server (normal world): locate a lush cave 3000 blocks from spawn, the player there in spectator; shots after the chunks load and 40 s later; the server counts item entities within 32 blocks
+@pass server: no moss carpet, seed, azalea, glow berry, small dripleaf or spore blossom item entities within 32 blocks after the chunks ticked (perf.md 10.6: generated water flows but drops nothing in the settling window); LOOK: water flows from the aquifer walls as in vanilla
+@fails FirstTickWater and its 3 mixins, `[worldgen.systems] firstTickWater`, `[worldgen.first_tick_water] windowTicks` (600)
+srv> op @a
+srv> gamemode spectator @a
+srv> gamerule doDaylightCycle false
+srv> time set noon
+srv> execute positioned 3000 0 3000 run locate biome minecraft:lush_caves
+srv:waitlog (?i)(nearest minecraft:lush_caves is at|could not find .{0,40}minecraft:lush_caves) 400
+srv:capture LC nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+srv> forceload add {LC1} {LC3}
+srv> tp @a {LC1} {LC2} {LC3}
+sleep 10
+do {"wait": "chunks"}
+do {"look": {"yaw": 0, "pitch": 20}}
+do {"wait": 20}
+shot cave_a hide=hand
+sleep 40
+do {"look": {"yaw": 180, "pitch": 20}}
+do {"wait": 20}
+shot cave_b hide=hand
+srv> cdevtest items {LC1} {LC2} {LC3} 32
+srv:waitlog verb=items 60
+srv:reject verb=items .*(moss_carpet|_seeds|azalea|glow_berries|small_dripleaf|spore_blossom)
+srv> forceload remove {LC1} {LC3}
+srv> gamemode creative @a
+look cave_a, cave_b: water falling from the cave walls where the aquifer meets the cave; no loose plant items on the floor

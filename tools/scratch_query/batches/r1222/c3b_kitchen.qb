@@ -1,0 +1,417 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1222 prep, split c3b_kitchen (2026-12-22): server rows for open writeup tests that never had a batch row
+# (perf/runs/r1222/assign_c3b_kitchen.txt, the ids the c3_kitchen agent left). Format: qrun.py and qrows.py docstrings.
+# Group A superflat (floor top y -61), own area x 194000 to 194800, z 47300 to 47331; every row forceloads its own box,
+# spawns its own bots and clears its own blocks. Expected values from the writeups each row names. Rows with a restart
+# (DDP-13, KT-15, VB-98) leave the configs as they found them.
+
+@@section 1
+@@title r1222 c3b: cans, display config, salt lick, counters, hung skillet (can_parity.md, display_delight.md, plan_hearth_crow_salt.md, kitchen.md)
+@@family server/player/food
+@@feature can_parity display_delight hearth_and_harvest kitchen
+@@date 2026-12-22
+@@jars creativedelight creativebrewing creativedevtools
+@@sources feature_writeup/can_parity.md feature_writeup/display_delight.md feature_writeup/old_plans_need_execute/plan_hearth_crow_salt.md feature_writeup/kitchen.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/MemberConfigMove.java development/creativeDelight/members/display/src/main/java/com/jkvin114/displaydelight/events/InterationManager.java development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/salt development/creativeDelight/members/farmers/src/main/java/com/SaintAlfonzo/creativedelight/farmers/block/HangingSkilletBlock.java
+
+## CP-23 | An opened Canned Apple Pie Filling and a Pie Crust craft nothing; a full can makes an Apple Pie
+@family server/data/food
+@feature can_parity cans
+@group A
+@commands a bot crafts (tools/scratch_query/c3_probe.js `zc3 craft`) a Canned Apple Pie Filling with `CanServings:2` (2 of 4 left) + Pie Crust, then a full can (no NBT) + Pie Crust
+@pass opened can: `craft: no recipe` (or a 0 result); full can: a recipe -> 1 farmersdelight:apple_pie
+@fails NCH `cans { whole }` guard (neoCraftHelper.js about line 1187) and `CanServings.isPartial` (NBT key `CanServings`, max from the `#creativedelight:cans/servings/4` tag); the can + crust pie recipe (creativedelight baking.js / canning)
+pace 0.3
+> forceload add 194000 47300 194015 47315
+sleep 2
+> pbot spawn cp23 194004.5 -60 47304.5 minecraft:overworld survival
+sleep 3
+> zc3 craft cp23 creativedelight:canned_apple_pie_filling{CanServings:2}|farmersdelight:pie_crust|-|-|-|-|-|-|-
+sleep 1
+expect \[c3\] craft: (no recipe|recipe \S+ -> 0 )
+> zc3 craft cp23 creativedelight:canned_apple_pie_filling|farmersdelight:pie_crust|-|-|-|-|-|-|-
+sleep 1
+expect \[c3\] craft: recipe \S+ -> 1 farmersdelight:apple_pie
+> pbot remove cp23
+> forceload remove 194000 47300 194015 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
+
+## DDP-13 | Old Display Delight config carried over at boot: takeAll false takes one cookie, true takes the stack
+@family server/load/food
+@feature display_delight
+@group A
+@commands server down: the `takeAll` line removed from config/creativedelight-common.toml and an old config/displaydelight-common.toml written with `[Features] DisableTakeAllInteratction = true`; restart; the fake player sneak-uses an empty hand on a plated cookie stack of 3; `[display] takeAll = true` (watcher reload), the same on a second stack of 3
+@pass boot log: `config/displaydelight-common.toml carried into config/creativedelight-common.toml (N values) and renamed to displaydelight-common.toml.moved`; the CD file reads `takeAll = false`, the .moved file exists, the old name is gone; takeAll false: the stack goes 3 -> 2; takeAll true: no plated cookie left (an empty plate or air)
+@fails `MemberConfigMove.run` (a key already in the CD file is not overwritten: the edit removes it first), `CDConfig.MEMBER_FILES` (`!display.takeAll` inverted), `InterationManager.tryTakeItemWithBareHand` (`DisplayConfig.DISABLE_TAKE_ALL_INTERACTION`); the server half alone is SQ-DDP-06 (r1201d CDJ.qb). The row ends with takeAll true, the pack default
+pace 0.3
+edit sed -i '/^[[:space:]]*takeAll[[:space:]]*=/d' config/creativedelight-common.toml
+edit python3 -c "open('config/displaydelight-common.toml', 'w').write('[Features]\n\tDisableTakeAllInteratction = true\n')"
+restart
+shell grep -E "\[creativedelight\] config/displaydelight-common\.toml carried into config/creativedelight-common\.toml \([1-9][0-9]* values\) and renamed to displaydelight-common\.toml\.moved" logs/latest.log
+shell grep -qE "^[[:space:]]*takeAll = false" config/creativedelight-common.toml && test -f config/displaydelight-common.toml.moved && test ! -f config/displaydelight-common.toml
+> forceload add 194064 47300 194079 47315
+sleep 2
+> setblock 194068 -60 47304 displaydelight:plated_cookie[stacks=3]
+> cdevtest use 194068 -60 47304 hand=main face=up sneak stand=194068,-60,47306
+> execute if block 194068 -60 47304 displaydelight:plated_cookie[stacks=2] run say C3B DDP13 TOOK_ONE
+expect \] C3B DDP13 TOOK_ONE$
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml display takeAll true
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+> setblock 194072 -60 47304 displaydelight:plated_cookie[stacks=3]
+> cdevtest use 194072 -60 47304 hand=main face=up sneak stand=194072,-60,47306
+> execute unless block 194072 -60 47304 displaydelight:plated_cookie run say C3B DDP13 TOOK_ALL
+expect \] C3B DDP13 TOOK_ALL$
+> fill 194064 -60 47300 194079 -58 47315 minecraft:air
+> kill @e[type=minecraft:item,x=194064,y=-62,z=47300,dx=16,dy=6,dz=16]
+> forceload remove 194064 47300 194079 47315
+reject (\[cdevtest\] .*(done=0|error=)|could not (carry|rename) config/displaydelight|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## HNH-48 | Salt lick by hand: empty-hand licks wear a placed Rock Salt Block through three stages, the last pops 1 salt
+@feature hearth_and_harvest
+@group A
+@commands config read (`[salt] playerLicking`, `saltPlayerLickChance`); The Salt's raw rock salt block set by command (becomes stage 0); `saltPlayerLickChance = 1.0` (watcher reload): four empty-hand licks by the fake player; `0.0`: 40 licks on a fresh block; 0.05 restored
+@pass defaults `playerLicking = true`, `saltPlayerLickChance = 0.05` (the "about 5 % of licks" of the test); the set block reads hearthandharvest:placed_rock_salt_block; at 1.0 the licks give lightly, well, heavily licked, then air with 1 vintagedelight:salt_dust dropped; at 0.0 the block is still stage 0 after 40 licks
+@fails `SaltEvents.onRightClickBlock` (both hands empty, main hand), `SaltLick.wear` (NEXT map; the last stage pops salt_dust, else salt:salt), `SaltEvents.afterPlace` (BlockPlaceLickMixin); stages are separate blocks, not block-state properties (`LickableSaltBlock`, HHSaltRegistry); config `SaltConfig` in hearthandharvest-common.toml
+pace 0.3
+> forceload add 194128 47300 194143 47315
+sleep 2
+shell grep -qE "^[[:space:]]*playerLicking = true" config/hearthandharvest-common.toml && grep -qE "^[[:space:]]*saltPlayerLickChance = 0\.05" config/hearthandharvest-common.toml
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml salt saltPlayerLickChance 1.0
+waitlog \[creativecommon\] hearthandharvest-common\.toml reloaded 40
+> setblock 194132 -60 47304 salt:raw_rock_salt_block
+sleep 1
+> execute if block 194132 -60 47304 hearthandharvest:placed_rock_salt_block run say C3B HNH48 STAGE0
+expect \] C3B HNH48 STAGE0$
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?hearthandharvest:lightly_licked_salt_block\b
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?hearthandharvest:well_licked_salt_block\b
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?hearthandharvest:heavily_licked_salt_block\b
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?minecraft:air\b
+sleep 1
+> cdevtest items 194132 -60 47304 3
+expect verb=items items=\S*vintagedelight:salt_dust:1\b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml salt saltPlayerLickChance 0.0
+waitlog \[creativecommon\] hearthandharvest-common\.toml reloaded 40
+> setblock 194138 -60 47304 salt:raw_rock_salt_block
+sleep 1
+repeat 40
+> cdevtest use 194138 -60 47304 hand=main face=up stand=194138,-60,47306
+end
+> execute if block 194138 -60 47304 hearthandharvest:placed_rock_salt_block run say C3B HNH48 NO_WEAR
+expect \] C3B HNH48 NO_WEAR$
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml salt saltPlayerLickChance 0.05
+waitlog \[creativecommon\] hearthandharvest-common\.toml reloaded 40
+> fill 194128 -60 47300 194143 -58 47315 minecraft:air
+> forceload remove 194128 47300 194143 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## KT-15 | Plates and coasters place on a Kitchen Counter and Corner, stay through a restart; breaking the counter pops the coaster
+@feature kitchen
+@group A
+@commands three counters and two corners; the fake player uses a Food Plate, a Small Food Plate and a Coaster on counter tops and a plate and a coaster on corner tops; a hamburger on the counter plate, a Beer on the counter coaster; restart; a sixth counter with a coaster on it broken by `cdevtest break`
+@pass each topper stands on its counter or corner (counter plate -> displaydelight:plated_hamburger, counter coaster size=1); after the restart all five are still there with the hamburger and the beer; the broken counter takes its coaster with it and a brewinandchewin:coaster item drops
+@fails `compat/CounterToppers` and `BlockStateCounterTopperMixin` (canSurvive RETURN), `#creativedelight:counter_toppers` / `counter_supports` (blocktags.js); the offline half is `/kttest` (KT-15a to d, SQ-KT-25); how they are drawn on the worktop is KT-16, a client look
+pace 0.3
+> forceload add 194192 47300 194215 47315
+sleep 2
+> setblock 194196 -60 47304 cookingforblockheads:counter
+> setblock 194198 -60 47304 cookingforblockheads:counter
+> setblock 194200 -60 47304 cookingforblockheads:counter
+> setblock 194202 -60 47304 cookingforblockheads:corner
+> setblock 194204 -60 47304 cookingforblockheads:corner
+> setblock 194206 -60 47304 cookingforblockheads:counter
+> cdevtest use 194196 -60 47304 held=displaydelight:food_plate face=up stand=194196,-60,47306
+> cdevtest use 194198 -60 47304 held=displaydelight:small_food_plate face=up stand=194198,-60,47306
+> cdevtest use 194200 -60 47304 held=brewinandchewin:coaster face=up stand=194200,-60,47306
+> cdevtest use 194202 -60 47304 held=displaydelight:food_plate face=up stand=194202,-60,47306
+> cdevtest use 194204 -60 47304 held=brewinandchewin:coaster face=up stand=194204,-60,47306
+> cdevtest use 194206 -60 47304 held=brewinandchewin:coaster face=up stand=194206,-60,47306
+> cdevtest use 194196 -59 47304 held=farmersdelight:hamburger face=up stand=194196,-60,47306
+> cdevtest use 194200 -59 47304 held=brewinandchewin:beer face=up stand=194200,-60,47306
+> execute if block 194196 -59 47304 displaydelight:plated_hamburger if block 194198 -59 47304 displaydelight:small_food_plate if block 194200 -59 47304 brewinandchewin:coaster[size=1] run say C3B KT15 ON_COUNTERS
+> execute if block 194202 -59 47304 displaydelight:food_plate if block 194204 -59 47304 brewinandchewin:coaster if block 194206 -59 47304 brewinandchewin:coaster run say C3B KT15 ON_CORNERS
+expect \] C3B KT15 ON_COUNTERS$
+expect \] C3B KT15 ON_CORNERS$
+restart
+> forceload add 194192 47300 194215 47315
+sleep 3
+> execute if block 194196 -59 47304 displaydelight:plated_hamburger if block 194198 -59 47304 displaydelight:small_food_plate if block 194200 -59 47304 brewinandchewin:coaster[size=1] if block 194202 -59 47304 displaydelight:food_plate if block 194204 -59 47304 brewinandchewin:coaster run say C3B KT15 AFTER_RESTART
+expect \] C3B KT15 AFTER_RESTART$
+> cdevtest break 194206 -60 47304
+sleep 1
+> execute unless block 194206 -59 47304 brewinandchewin:coaster run say C3B KT15 COASTER_POPPED
+expect \] C3B KT15 COASTER_POPPED$
+expect verb=break .*brewinandchewin:coaster
+> fill 194192 -60 47300 194215 -58 47315 minecraft:air
+> kill @e[type=minecraft:item,x=194192,y=-62,z=47300,dx=24,dy=6,dz=16]
+> forceload remove 194192 47300 194215 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## KT-27 | Hung skillet: sneak-use on a wall side hangs it, a block above gives the standing skillet; food is not cooked on it; pick-up, break and wall removal give the same skillet
+@feature kitchen
+@group A
+@commands two stone walls, one with stone above the hang spot; the fake player sneak-uses an enchanted, renamed Skillet on each wall's south face; raw beef used on the hung one; an empty-hand use on it; hung again and broken (`cdevtest break ... keep`, the item's NBT read); hung again and the wall broken
+@pass wall A: farmersdelight:hanging_skillet[facing=south] at the spot; wall B: a standing farmersdelight:skillet; the beef stays in the hand; the empty hand gets the skillet with its name and Sharpness; the broken one drops a skillet with the name and Sharpness; breaking the wall drops the skillet too. "Handle up" and the model are a client look (CQ-FCB-06)
+@fails `SkilletHangMixin` (sneak, horizontal face, air above), `HangingSkilletBlock` (canSurvive on the wall, use, loot `copy_skillet`), FD skillet block entity valid blocks; the wall-removal case alone is SQ-FCB-10 (r1201d FCK.qb)
+pace 0.3
+> forceload add 194256 47300 194271 47315
+sleep 2
+> setblock 194260 -60 47304 minecraft:stone
+> setblock 194266 -60 47304 minecraft:stone
+> setblock 194266 -59 47305 minecraft:stone
+> cdevtest use 194260 -60 47304 held=farmersdelight:skillet{Enchantments:[{id:"minecraft:sharpness",lvl:2s}],display:{Name:'{"text":"PanC3B"}'}} face=south sneak stand=194260,-60,47307
+> cdevtest use 194266 -60 47304 held=farmersdelight:skillet face=south sneak stand=194266,-60,47307
+> execute if block 194260 -60 47305 farmersdelight:hanging_skillet[facing=south] run say C3B KT27 HUNG
+> execute if block 194266 -60 47305 farmersdelight:skillet run say C3B KT27 STANDING
+expect \] C3B KT27 HUNG$
+expect \] C3B KT27 STANDING$
+> cdevtest use 194260 -60 47305 held=minecraft:beef face=south stand=194260,-60,47307
+expect verb=use main=minecraft:beef\*1
+> cdevtest use 194260 -60 47305 hand=main face=south stand=194260,-60,47307
+expect verb=use main="?farmersdelight:skillet\*1\{.*PanC3B.*
+> execute unless block 194260 -60 47305 farmersdelight:hanging_skillet run say C3B KT27 PICKED_UP
+expect \] C3B KT27 PICKED_UP$
+> cdevtest use 194260 -60 47304 held=farmersdelight:skillet{Enchantments:[{id:"minecraft:sharpness",lvl:2s}],display:{Name:'{"text":"PanC3B"}'}} face=south sneak stand=194260,-60,47307
+> cdevtest break 194260 -60 47305 keep
+sleep 1
+> execute as @e[type=minecraft:item,x=194260,y=-60,z=47305,distance=..4] run data get entity @s Item
+expect has the following entity data: \{.*id: "farmersdelight:skillet".*PanC3B
+expect has the following entity data: \{.*id: "farmersdelight:skillet".*minecraft:sharpness
+> kill @e[type=minecraft:item,x=194260,y=-60,z=47305,distance=..6]
+> cdevtest use 194260 -60 47304 held=farmersdelight:skillet face=south sneak stand=194260,-60,47307
+> cdevtest break 194260 -60 47304
+sleep 1
+> execute unless block 194260 -60 47305 farmersdelight:hanging_skillet run say C3B KT27 WALL_GONE
+expect \] C3B KT27 WALL_GONE$
+expect verb=break .*farmersdelight:skillet
+> fill 194256 -60 47300 194271 -58 47315 minecraft:air
+> kill @e[type=minecraft:item,x=194256,y=-62,z=47300,dx=16,dy=6,dz=16]
+> forceload remove 194256 47300 194271 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 2
+@@title r1222 c3b: potion buckets and the wooden bucket (briefs/potions_potion-buckets.md, briefs/recipes_engineering.md)
+@@family server/player/food
+@@feature potion_buckets recipes_engineering
+@@date 2026-12-22
+@@jars creativebrewing creativedelight creativedevtools
+@@sources feature_writeup/briefs/potions_potion-buckets.md feature_writeup/briefs/recipes_engineering.md feature_writeup/recipes_engineering.md
+@@code kubejs/data/creativebrewing/kubejs/creativebrewing/potion_buckets.js development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potion_area.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/bucket
+
+## PB-22 | A no-effect (Awkward) potion bucket does nothing on a block and is kept; a bucket with no NBT still bursts Night Vision
+@group A
+@commands a survival bot right-clicks the floor (`cdevtest use ... as= hand=client`) with an Awkward potion bucket, then with a potion bucket without NBT
+@pass Awkward: no area effect cloud within 6, the bucket still in the hand; no NBT: a cloud and the bot gets minecraft:night_vision, an empty bucket in the hand
+@fails potion_buckets.js (`global.potionArea.spawn` returns no rings for a no-effect potion: the bucket is kept), potion_area.js (the Night Vision fallback for a bucket with no Potion tag); the dispenser path is SQ-LE-03
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 194320 47300 194335 47315
+sleep 1
+> pbot spawn pb22 194324.5 -60 47304.5 minecraft:overworld survival
+sleep 5
+> clear pb22
+> effect clear pb22
+> pbot pickup pb22 off
+> tp pb22 194324.5 -60 47304.5 0 90
+> cdevtest use 194324 -61 47304 as=pb22 held=creativebrewing:potion_bucket{Potion:'minecraft:awkward'} face=up hand=client
+sleep 1
+> execute if entity @e[type=minecraft:area_effect_cloud,x=194324.5,y=-60,z=47304.5,distance=..6] run say C3B PB22 AWKWARD_CLOUD
+reject \] C3B PB22 AWKWARD_CLOUD$
+expect verb=use main="?creativebrewing:potion_bucket\*1\{.*awkward
+> clear pb22
+> cdevtest use 194324 -61 47304 as=pb22 held=creativebrewing:potion_bucket face=up hand=client
+sleep 1
+> execute if entity @e[type=minecraft:area_effect_cloud,x=194324.5,y=-60,z=47304.5,distance=..6] run say C3B PB22 BLANK_CLOUD
+expect \] C3B PB22 BLANK_CLOUD$
+sleep 2
+> cdevtest player pb22
+expect name=pb22 .*effects=\S*minecraft:night_vision
+expect verb=use main=minecraft:bucket\*1
+> kill @e[type=minecraft:area_effect_cloud,x=194324.5,y=-60,z=47304.5,distance=..12]
+> pbot remove pb22
+> forceload remove 194320 47300 194335 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
+
+## PB-23 | Survival cooldown: after one Swiftness bucket bursts, a second one switched to within a second does not
+@group A
+@commands a survival bot with Swiftness potion buckets in hotbar slots 0 and 1: right-click the floor with slot 0, select slot 1, right-click again within a second (`pace 0.05`)
+@pass slot 0 holds an empty minecraft:bucket, slot 1 still a creativebrewing:potion_bucket. The white sweep on the slot is a client look
+@fails potion_buckets.js `player.getCooldowns().addCooldown(bucketItem, 20)` (taken before `shrink(1)` empties the stack); the same-slot double click is PB-09 (r1204 w4_play.qb)
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 194384 47300 194399 47315
+sleep 1
+> pbot spawn pb23 194388.5 -60 47304.5 minecraft:overworld survival
+sleep 5
+> clear pb23
+> effect clear pb23
+> pbot pickup pb23 off
+> pbot inv pb23 set 0 creativebrewing:potion_bucket{Potion:"minecraft:swiftness"} 1
+> pbot inv pb23 set 1 creativebrewing:potion_bucket{Potion:"minecraft:swiftness"} 1
+> pbot inv pb23 select 0
+> tp pb23 194388.5 -60 47304.5 0 90
+sleep 1
+pace 0.05
+> cdevtest use 194388 -61 47304 as=pb23 face=up hand=client
+> pbot inv pb23 select 1
+> cdevtest use 194388 -61 47304 as=pb23 face=up hand=client
+pace 0.3
+sleep 1
+> execute if entity @a[name=pb23,nbt={Inventory:[{Slot:0b,id:"minecraft:bucket"}]}] if entity @a[name=pb23,nbt={Inventory:[{Slot:1b,id:"creativebrewing:potion_bucket"}]}] run say C3B PB23 COOLDOWN
+expect \] C3B PB23 COOLDOWN$
+> kill @e[type=minecraft:area_effect_cloud,x=194388.5,y=-60,z=47304.5,distance=..12]
+> pbot remove pb23
+> forceload remove 194384 47300 194399 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
+
+## RE-29 | Wooden bucket: scoops a water source, places it, scoops again; refuses lava; a Create basin and fluid tank take its water
+@group A
+@commands a survival bot looking at a water source (`pbot lookat`) uses a wooden bucket (`cdevtest useair as=`), the water bucket on the empty hole, the empty bucket again; the same at a lava source; the fake player uses a wooden water bucket on a Create basin and a Create fluid tank
+@pass water: main creativedelight:wooden_water_bucket and the source gone, then water back in the hole with an empty wooden bucket, then a full one again; lava: the bucket stays empty and the lava stays; basin and tank each hold minecraft:water 1000 mB and the wooden bucket comes back empty
+@fails `WoodenBucketItem.use` (`getPlayerPOVHitResult` SOURCE_ONLY, the farm fluid list in `WoodenBuckets`), its fluid capability (`initCapabilities`, `canFillFluidType`); the FD cooking pot named in the test has no fluid tank (not checked); crafting and milking are recipes_engineering.md RE-29 / SQ-RE-44
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 194448 47300 194471 47315
+sleep 1
+> setblock 194452 -61 47306 minecraft:water
+> setblock 194456 -61 47306 minecraft:lava
+> setblock 194462 -60 47304 create:basin
+> setblock 194466 -60 47304 create:fluid_tank
+> pbot spawn re29 194452.5 -60 47304.5 minecraft:overworld survival
+sleep 5
+> clear re29
+> pbot pickup re29 off
+> tp re29 194452.5 -60 47304.5
+> pbot lookat re29 194452.5 -60.5 47306.5
+> cdevtest useair as=re29 held=creativedelight:wooden_bucket
+expect verb=useair main=creativedelight:wooden_water_bucket\*1
+> execute if block 194452 -61 47306 minecraft:air run say C3B RE29 SCOOPED
+expect \] C3B RE29 SCOOPED$
+> cdevtest useair as=re29 held=creativedelight:wooden_water_bucket
+expect verb=useair main=creativedelight:wooden_bucket\*1
+> execute if block 194452 -61 47306 minecraft:water[level=0] run say C3B RE29 PLACED
+expect \] C3B RE29 PLACED$
+> cdevtest useair as=re29 held=creativedelight:wooden_bucket
+count verb=useair main=creativedelight:wooden_water_bucket\*1 >= 2
+> tp re29 194456.5 -60 47304.5
+> pbot lookat re29 194456.5 -60.5 47306.5
+> cdevtest useair as=re29 held=creativedelight:wooden_bucket
+> execute if block 194456 -61 47306 minecraft:lava run say C3B RE29 LAVA_STAYS
+expect \] C3B RE29 LAVA_STAYS$
+reject verb=useair main=\S*lava
+> cdevtest use 194462 -60 47304 held=creativedelight:wooden_water_bucket face=up stand=194462,-60,47306
+> cdevtest use 194466 -60 47304 held=creativedelight:wooden_water_bucket face=up stand=194466,-60,47306
+count verb=use main=creativedelight:wooden_bucket\*1 >= 2
+> cdevtest tank 194462 -60 47304
+> cdevtest tank 194466 -60 47304
+count verb=tank tanks=\d+ fluids=\S*minecraft:water\*1000/ >= 2
+> pbot remove re29
+> fill 194448 -61 47300 194471 -58 47315 minecraft:air
+> fill 194448 -61 47300 194471 -61 47315 minecraft:grass_block
+> forceload remove 194448 47300 194471 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
+
+@@section 3
+@@title r1222 c3b: Vinery cask and apple press hoppers, village house settings (alcohol_part_b.md 10.19, 13)
+@@family server/blocks/food
+@@feature alcohol_part_b
+@@date 2026-12-22
+@@jars creativebrewing creativedevtools
+@@sources feature_writeup/alcohol_part_b.md
+@@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/entity/FermentationBarrelBlockEntity.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/entity/ApplePressBlockEntity.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/forge/upstream/VillageHouses.java config/vinery-common.toml
+
+## VB-93 | Cask hoppers: one ingredient slot fills, another recipe's ingredient and a second juice type wait in their hoppers, the wine leaves at the bottom
+@group A
+@commands a cask with a hopper above (4 red grape juice), one on its west side (2 x 64 sugar), one below into a chest; after the juice is in, kelp added to the side hopper and a savanna white juice to the top hopper; 6400 ticks warped
+@pass FluidLevel 100 red_general; sugar in cask slot 1 only (no sugar in slots 2 and 3, sugar left in the side hopper); the kelp stays in the side hopper and the white juice in the top one; the chest gets vinery:red_wine
+@fails `FermentationBarrelBlockEntity.canPlaceItemThroughFace` (`ingredientKeepsWorking`, `juiceKeepsWorking`, `getSlotsForFace`: up juice and bottles, sides ingredients and bottles, down the output); the red wine recipe (red_general x10, sugar, bottle) from the upstream jar; the pour fills slot 4 with the 4 emptied wine bottles; `totalFermentationTime = 6000`
+pace 0.3
+> forceload add 194512 47300 194527 47315
+sleep 2
+> setblock 194516 -60 47304 minecraft:chest
+> setblock 194516 -59 47304 minecraft:hopper[facing=down]
+> setblock 194516 -58 47304 vinery:fermentation_barrel
+> setblock 194516 -57 47304 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"vinery:red_grapejuice_wine_bottle",Count:4b}]}
+> setblock 194515 -58 47304 minecraft:hopper[facing=east]{Items:[{Slot:0b,id:"minecraft:sugar",Count:64b},{Slot:1b,id:"minecraft:sugar",Count:64b}]}
+sleep 8
+> data get block 194516 -58 47304 FluidLevel
+> data get block 194516 -58 47304 JuiceType
+expect 194516, -58, 47304 has the following block data: 100$
+expect 194516, -58, 47304 has the following block data: "red_general"
+> item replace block 194515 -58 47304 container.2 with minecraft:kelp 4
+> item replace block 194516 -57 47304 container.1 with vinery:savanna_white_grapejuice_bottle 1
+sleep 4
+> data get block 194516 -58 47304 Items
+expect Slot: 1b, id: "minecraft:sugar", Count: 64b
+reject Slot: [23]b, id: "minecraft:(sugar|kelp)"
+reject id: "vinery:savanna_white_grapejuice_bottle".*\}\]$
+> execute if block 194515 -58 47304 minecraft:hopper{Items:[{id:"minecraft:kelp"}]} if block 194515 -58 47304 minecraft:hopper{Items:[{id:"minecraft:sugar"}]} run say C3B VB93 SIDE_WAITS
+> execute if block 194516 -57 47304 minecraft:hopper{Items:[{id:"vinery:savanna_white_grapejuice_bottle"}]} run say C3B VB93 WHITE_WAITS
+expect \] C3B VB93 SIDE_WAITS$
+expect \] C3B VB93 WHITE_WAITS$
+> cdevtest tickwarp 6400
+waitlog verb=tickwarp end=done ticks=6400 300
+> execute if block 194516 -60 47304 minecraft:chest{Items:[{id:"vinery:red_wine"}]} run say C3B VB93 WINE_OUT
+expect \] C3B VB93 WINE_OUT$
+> execute if block 194516 -57 47304 minecraft:hopper{Items:[{id:"vinery:savanna_white_grapejuice_bottle"}]} run say C3B VB93 WHITE_STILL
+expect \] C3B VB93 WHITE_STILL$
+> fill 194512 -60 47300 194527 -56 47315 minecraft:air
+> kill @e[type=minecraft:item,x=194512,y=-62,z=47300,dx=16,dy=8,dz=16]
+> forceload remove 194512 47300 194527 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## VB-94 | Apple press hopper: apples and wine bottles go in, honeycomb and glass bottles wait until the apples are done and the output is emptied
+@group A
+@commands the fake player places an Apple Press (vinery:wine_press); a hopper on its west side holds 1 apple, 1 wine bottle, 1 honeycomb, 1 glass bottle; 1600 ticks warped (600 mashing + 800 fermenting); then the press output slot emptied by command
+@pass before the warp the honeycomb and the glass bottle are still in the hopper; after it the press output (slot 3) holds vinery:apple_juice and the honeycomb is still in the hopper; with the output emptied the honeycomb leaves the hopper
+@fails `ApplePressBlockEntity.canPlaceItemThroughFace` / `keepsWorking` / `fermentsHere`; recipes `vinery:apple_press_mashing` and `apple_press_fermenting` (mash + wine bottle -> apple juice, honeycomb + glass bottle -> honey bottle: alcohol_part_b.md 2.3; the test text says "cider", 2.3 says apple juice); `applePressMashingTime = 600`, `applePressFermentationTime = 800`; the block entity on the other half (move the hopper up a block). "By hand honeycomb still goes in" is a GUI check, not here
+pace 0.3
+> forceload add 194576 47300 194591 47315
+sleep 2
+> cdevtest use 194580 -61 47304 held=vinery:wine_press face=up stand=194580,-60,47307
+sleep 1
+> setblock 194579 -60 47304 minecraft:hopper[facing=east]{Items:[{Slot:0b,id:"minecraft:apple",Count:1b},{Slot:1b,id:"vinery:wine_bottle",Count:1b},{Slot:2b,id:"minecraft:honeycomb",Count:1b},{Slot:3b,id:"minecraft:glass_bottle",Count:1b}]}
+sleep 4
+> execute if block 194579 -60 47304 minecraft:hopper{Items:[{id:"minecraft:honeycomb"}]} if block 194579 -60 47304 minecraft:hopper{Items:[{id:"minecraft:glass_bottle"}]} unless block 194579 -60 47304 minecraft:hopper{Items:[{id:"minecraft:apple"}]} run say C3B VB94 QUEUE_WAITS
+expect \] C3B VB94 QUEUE_WAITS$
+> cdevtest tickwarp 1600
+waitlog verb=tickwarp end=done ticks=1600 120
+> data get block 194580 -60 47304 Items
+expect Slot: 3b, id: "vinery:apple_juice"
+> execute if block 194579 -60 47304 minecraft:hopper{Items:[{id:"minecraft:honeycomb"}]} run say C3B VB94 HONEY_WAITS
+expect \] C3B VB94 HONEY_WAITS$
+> item replace block 194580 -60 47304 container.3 with minecraft:air
+sleep 3
+> execute unless block 194579 -60 47304 minecraft:hopper{Items:[{id:"minecraft:honeycomb"}]} run say C3B VB94 HONEY_IN
+expect \] C3B VB94 HONEY_IN$
+> fill 194576 -60 47300 194591 -58 47315 minecraft:air
+> kill @e[type=minecraft:item,x=194576,y=-62,z=47300,dx=16,dy=6,dz=16]
+> forceload remove 194576 47300 194591 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## VB-98 | Village house settings: weight 20 is logged as configured; enabled = false adds no house and the template is gone
+@family server/load/food
+@group A
+@commands server down: `[village_houses] weight = 20`, restart, the boot log; down again: `enabled = false`, restart, the log and `/place template vinery:vinery_plains`; down again: `enabled = true`, `weight = 0` (the pack value), restart
+@pass boot 2: `[vinery-houses] vinery:vinery_plains added to minecraft:village/plains/houses at weight 20 (N pieces, total weight A -> A+20, configured)`; boot 3: no `[vinery-houses]` line, and `There is no template with id "vinery:vinery_plains"`. "The house turns up in most villages" at weight 20 is a worldgen look, not judged here (the 2026-10-22 server half was SQ-OM-14 / SQ-OM-15)
+@fails `VillageHouses` (`VineryConfig.VILLAGE_HOUSES_ENABLED` read in `addStructures` and the pool injection; `configured > 0` picks the suffix), config/vinery-common.toml [village_houses]
+pace 0.3
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml village_houses weight 20
+restart
+shell grep -E "\[vinery-houses\] vinery:vinery_plains added to minecraft:village/plains/houses at weight 20 \([0-9]+ pieces, total weight [0-9]+ -> [0-9]+, configured\)" logs/latest.log
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml village_houses enabled false
+restart
+shell ! grep -q "\[vinery-houses\]" logs/latest.log
+> forceload add 194640 47300 194655 47315
+sleep 2
+> place template vinery:vinery_plains 194644 -60 47304
+expect There is no template with id "vinery:vinery_plains"
+> forceload remove 194640 47300 194655 47315
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml village_houses enabled true
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/vinery-common.toml village_houses weight 0
+restart
+shell grep -qE "\[vinery-houses\] vinery:vinery_plains added to minecraft:village/plains/houses at weight [0-9]+ .*pool average\)" logs/latest.log
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

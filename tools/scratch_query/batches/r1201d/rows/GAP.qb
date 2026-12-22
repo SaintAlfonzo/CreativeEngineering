@@ -253,11 +253,11 @@ look record the unlisted cells (pineapple on grass and dirt, tea on sand and gra
 ## SQ-GAP-08 | Vinery JEI description lines at most 220 characters
 @group A
 @commands Vinery JEI text (TODO `alcohol/vineryport #26`): `grep -rn "where\.\|wine_aging\|support.taiga" development/creativeBrewing/members/vinery/src/main/resources/assets/*/lang/en_us.json \| awk 'length>0' \| awk '{ if (length($0) > 220) print "LONG", $0 }'`
-@pass no description line over 220 characters; the Grape Planting category text sizing is NOT done (brief step 2), so CQ-GAP-02 LOOK is expected to still show tight text
+@pass no description line over 220 characters; the Grape Planting page is sized from its text since 2026-12-18 (`alcohol/vineryport #26`, CQ-JW-03)
 @fails `GrapePlantingCategory` layout, lang lines
 @from batches/r1113/c4_a.qb
 shell cd $INST && grep -rn "where\.\|wine_aging\|support.taiga" development/creativeBrewing/members/vinery/src/main/resources/assets/*/lang/en_us.json | awk 'length>0' | awk '{ if (length($0) > 220) print "LONG", $0 }' | cut -c1-200; echo "long lines: $(grep -rn 'where\.\|wine_aging\|support.taiga' development/creativeBrewing/members/vinery/src/main/resources/assets/*/lang/en_us.json | awk 'length($0) > 220' | wc -l)"
-look "long lines: 0"; the Grape Planting box sizing is still open (CQ-GAP-02)
+look "long lines: 0"
 
 ## SQ-GAP-09 | command renames: new names registered, old names gone
 @family server/blocks/mobs
@@ -286,7 +286,7 @@ look ccaltime date prints the date as SQ-TD-01 describes
 @family client/world/farming
 @group client
 @commands tooltips (changelog Interface & Tooltips, Botany Pots): hover Botany Pot ("Useful for flowers, not great for crops"), Copper Pot (4 ingredients, cooks some of what a Cooking Pot can), grape seeds that grow on the ground (need a full solid block, not farmland), a seasoning; open the JEI Grape Planting page
-@pass each tooltip reads as written, once, no duplicate line; JEI Grape Planting text fits its box (LOOK, expected tight, see SQ-GAP-08)
+@pass each tooltip reads as written, once, no duplicate line; JEI Grape Planting text fits its box (LOOK; page sized from its text since 2026-12-18)
 @fails Compat / Brewing tooltip scripts, placeable-tooltip helper
 @reviewed 2026-11-16
 do {"tooltip_text": "miners_delight:copper_pot", "expect": "(?i)4 ingredients"}
@@ -299,7 +299,7 @@ shot grape_seeds
 do {"screen": "jei_recipes:vinery:red_grape_seeds"}
 shot jei_grape_planting
 do {"screen": "close"}
-look each tooltip line once, no duplicate (shots); a seasoning hovered by hand; JEI Grape Planting text fits its box (expected tight, SQ-GAP-08)
+look each tooltip line once, no duplicate (shots); a seasoning hovered by hand; JEI Grape Planting text fits its box
 ## CQ-GAP-03
 @group client
 @commands Hostile Delight / Delight leftovers: hover Rotten Ham and Cooked Rotten Ham (no raw or cooked meat food-type line), eat one, feed a dog Rotten Flesh and Rotten Ham
