@@ -147,7 +147,7 @@ at plan finish once the run confirms it.
   steps 23 to 26 unrun, DDP-13, KT-15, KT-27, VB-93, VB-98, SQ-OM-06, POT-16). Step 8 (blockcut.qb PF-43, `@@modset
   release_130`) failed its boot: Oceanic Delight, Golden Food and Tempad found no `*_upstream` donor in srv/ (crash
   `perf/runs/r1222s2/s07/srv/crash-reports/crash-2026-12-22_18.12.10-fml.txt`); environment fault, not product, PF-43
-  deferred. Timers stopped, perf session r1222 closed, `perf_session.sh report r1222` run.
+  deferred. Timers stopped, perf session r1222 closed and reported: [summary.md](../../perf/sessions/r1222/summary.md).
 - 19:05 judge r1222s2 (no edits): PASS SQ-GAP-08, SQ-MG-24 (text); OWNER SQ-MG-16 (client half); second faults CR-76
   (attached stem reverts without a melon), VD-43 (regex misses `{Damage:0}`; block stayed mature, product fine), VD-33
   (selector found no mobs), RP-06 (no part=results line); batch faults SQ-MELT-P2, SQ-NE-01 (no egg held), MB-97
