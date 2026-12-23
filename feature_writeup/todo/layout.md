@@ -26,9 +26,14 @@ or elsewhere.
 ## Rows
 
 - Columns: `id`, `family`, `table` (unused), `status`, `priority`, `tests`, `work`, `change`, `details`, `decisions`,
-  `writeup`, `feature`, `plan`, `source`, `queue`, `log`, `updated`, `category`. `category` is the old per-category
+  `writeup`, `feature`, `plan`, `source`, `queue`, `log`, `updated`, `category`, `version`. `category` is the old per-category
   file name (kept in [rows_old/](rows_old/) for one release, with the old TODO layout prose in
   [rows_old/layout.md](rows_old/layout.md)); a family keeps one category.
+- `version` (added 2026-12-17, [plan_finish_off.md](../plan_finish_off.md)): the target the owner set. A pack version
+  (`1.4.0` finish-off work, `1.4.0+` built rows waiting on tests), or an owner-defined plan key (`cave`,
+  `advanced_electricity_mode`) for a future version whose number and order are not set yet. Only the owner assigns
+  later versions and keys; empty means not designated. `todo.py add` never sets it. `todo.py find --version 1.4.0`,
+  `--version none` for rows without one.
 - Status: **Bug**, **Planned**, **Pinned** (held on purpose; the row says until what), **In Progress**, **Testing**
   (built, a test tier still open), **Complete** (every tier in `tests` passed).
 - Tests: tiers `S` scratch, `C` client, `P` play, `T` tuning, each marked `+` passed or `~` partly passed; `none` when

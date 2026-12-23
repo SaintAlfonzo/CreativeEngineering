@@ -4,13 +4,14 @@
 feature_writeup/todo/layout.md).
 
   todo.py show ID                         every field of a row
-  todo.py find TEXT [--status S] [--family F] [--plan P] [--open]
+  todo.py find TEXT [--status S] [--family F] [--plan P] [--version V] [--open]   (--version none = untriaged)
   todo.py add --family F --change TEXT [--category C] [--status Planned] [--tests "S P"] [--work W] [--details D]
               [--decisions D] [--writeup W] [--feature K] [--plan P] [--source S] [--priority high|normal|low]
                                           new row; id = the family slug and its next number (D17). A new family
                                           needs --category (an existing category; `todo.py families` lists them)
   todo.py set ID field=value ...          set fields (status, priority, tests, work, change, details, decisions,
-                                          writeup, feature, plan, source, queue)
+                                          writeup, feature, plan, source, queue, version). `version` is the target
+                                          the owner set: 1.4.0, 1.4.0+, or a key like cave; `add` never sets it
   todo.py log ID TEXT                     add a dated log entry (newest first): what was built, run, installed
   todo.py move ID --family F [--category C]   to another family (the row takes that family's category)
   todo.py families                        every family with its category and row counts
@@ -33,7 +34,7 @@ import table_io  # noqa: E402
 import todo_rows as tr  # noqa: E402
 
 EDITABLE = ('status', 'priority', 'tests', 'work', 'change', 'details', 'decisions', 'writeup', 'feature', 'plan',
-			'source', 'queue', 'table')
+			'source', 'queue', 'table', 'version')
 PROSE_STATUS_RE = re.compile(r'not installed|\binstalled\b|\*\*BUILT|\*\*Built|Status was', re.I)
 
 
@@ -51,6 +52,8 @@ def find_row(rows, rid):
 def check_value(field, value):
 	if field == 'status' and value not in tr.STATUS_ORDER:
 		sys.exit('status must be one of: %s' % ', '.join(tr.STATUS_ORDER))
+	if field == 'version' and not tr.VERSION_RE.match(value):
+		sys.exit('version must be empty, X.Y.Z, X.Y.Z+ or a lower-case key (1.4.0, 1.4.0+, cave)')
 	if field == 'priority' and value not in tr.PRIORITIES:
 		sys.exit('priority must be high, normal or low')
 	if field == 'plan' and value:
@@ -132,7 +135,7 @@ def main(argv):
 	ap.add_argument('cmd', choices=['show', 'find', 'add', 'set', 'log', 'move', 'lint', 'families'])
 	ap.add_argument('args', nargs='*')
 	for f in ('family', 'category', 'change', 'status', 'tests', 'work', 'details', 'decisions', 'writeup', 'feature',
-			  'plan', 'source', 'priority'):
+			  'plan', 'source', 'priority', 'version'):
 		ap.add_argument('--' + f)
 	ap.add_argument('--open', action='store_true')
 	ap.add_argument('--changed', action='store_true')
@@ -163,7 +166,8 @@ def main(argv):
 			if text and text not in blob:
 				continue
 			if (a.status and r['status'] != a.status) or (a.family and r.get('family') != a.family) or \
-					(a.plan and a.plan not in r.get('plan', '')) or (a.open and r['status'] == 'Complete'):
+					(a.plan and a.plan not in r.get('plan', '')) or (a.open and r['status'] == 'Complete') or \
+					(a.version and r.get('version', '') != ('' if a.version == 'none' else a.version)):
 				continue
 			print('%-40s %-11s %-28s %s' % (r['id'], r['status'], (r.get('family') or '-')[:28], r['change'][:70]))
 		return 0

@@ -25,9 +25,12 @@ LAYOUT = TODO_DIR / 'layout.md'
 ARCHIVE_CATEGORY = 'archive'
 
 COLS = ['id', 'family', 'category', 'status', 'feature', 'work', 'change', 'details', 'tests', 'decisions',
-		'writeup', 'source', 'log', 'updated', 'queue', 'plan', 'priority', 'table']
+		'writeup', 'source', 'log', 'updated', 'queue', 'plan', 'priority', 'table', 'version']
 STATUS_ORDER = ('Bug', 'Planned', 'Pinned', 'In Progress', 'Testing', 'Complete')
 PRIORITIES = ('high', 'normal', 'low', '')
+# target version, set only by owner triage (never by `add`): empty, a pack version `1.4.0`, `1.4.0+` (that or later),
+# or an owner-defined plan key such as `cave` (a future version whose number is not set yet)
+VERSION_RE = re.compile(r'^(\d+\.\d+\.\d+\+?|[a-z][a-z0-9_]*)?$')
 ID_RE = re.compile(r'^(.+) #(\d+)([a-z]?)$')
 CATEGORY_RE = re.compile(r'^[a-z0-9_]+$')
 
@@ -97,6 +100,8 @@ def validate(rows):
 			errs.append(where + ('id on %d rows' % ids[r['id']],))
 		if r.get('status') not in STATUS_ORDER:
 			errs.append(where + ('status %r not in the legend' % r.get('status'),))
+		if not VERSION_RE.match(r.get('version', '')):
+			errs.append(where + ('version %r is not empty, X.Y.Z, X.Y.Z+ or a lower-case key' % r.get('version'),))
 		if r.get('priority', '') not in PRIORITIES:
 			errs.append(where + ('priority %r not high / normal / low' % r.get('priority'),))
 		if not CATEGORY_RE.match(r.get('category', '')):
