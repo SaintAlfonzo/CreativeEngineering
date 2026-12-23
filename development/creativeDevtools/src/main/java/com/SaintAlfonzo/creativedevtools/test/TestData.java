@@ -238,9 +238,9 @@ final class TestData {
 	}
 
 	/** Zero-argument number getters rdetail prints when a recipe has them (Botany Pots crop and soil, Farmer's Delight
-	 * cooking pot, Create processing). */
+	 * cooking pot, Create processing, Vintage Delight fermenting and other getProcessingTime recipes, VTD-10). */
 	private static final String[] NUMBER_GETTERS = {"getGrowthTicks", "getGrowthModifier", "getCookTime", "getCookingTime",
-			"getProcessingDuration"};
+			"getProcessingDuration", "getProcessingTime"};
 
 	/**
 	 * Inputs of recipes whose getIngredients() is empty: vanilla smithing ({@code UpgradeRecipe} base and addition,
@@ -298,8 +298,9 @@ final class TestData {
 		return parts.isEmpty() ? null : String.join(",", parts);
 	}
 
-	/** "N id @chance" of each rolled result (Create ProcessingOutput, Farmer's Delight ChanceResult; an IE crusher's or
-	 * sawmill's {@code secondaryOutputs} StackWithChance, SQ-RE-16), or null. */
+	/** "N id @chance" of each rolled result (Create ProcessingOutput, Farmer's Delight ChanceResult; an IE crusher's
+	 * {@code secondaryOutputs} StackWithChance, SQ-RE-16; an IE sawmill's {@code secondaryOutputs} and, prefixed "strip:",
+	 * {@code secondaryStripping}, both lists of Lazy stacks printed "@1", RP-06), or null. */
 	private static String rolls(Recipe<?> r) {
 		Object list = call(r, "getRollableResults");
 		boolean ie = false;
@@ -309,13 +310,25 @@ final class TestData {
 		}
 		if (!(list instanceof Collection<?> outs)) return null;
 		List<String> o = new ArrayList<>();
-		for (Object out : outs) {
-			Object st = call(out, ie ? "stack" : "getStack");
-			if (st instanceof Supplier<?> lazy) st = lazy.get();
-			Object ch = call(out, ie ? "chance" : "getChance");
-			if (st instanceof ItemStack s) o.add(TestCtx.describe(s) + "@" + (ch == null ? 1 : ch));
-		}
+		rollsInto(o, outs, ie, "");
+		if (ie && field(r, "secondaryStripping") instanceof Collection<?> strip) rollsInto(o, strip, true, "strip:");
 		return o.isEmpty() && ie ? null : String.join(",", o);
+	}
+
+	private static void rollsInto(List<String> o, Collection<?> outs, boolean ie, String prefix) {
+		for (Object out : outs) {
+			Object st;
+			Object ch;
+			if (ie && out instanceof Supplier<?> lazy) { // IE sawmill: a Lazy<ItemStack>, always given
+				st = lazy.get();
+				ch = null;
+			} else {
+				st = call(out, ie ? "stack" : "getStack");
+				if (st instanceof Supplier<?> lazy) st = lazy.get();
+				ch = call(out, ie ? "chance" : "getChance");
+			}
+			if (st instanceof ItemStack s) o.add(prefix + TestCtx.describe(s) + "@" + (ch == null ? 1 : ch));
+		}
 	}
 
 	private static Object call(Object o, String name) {
