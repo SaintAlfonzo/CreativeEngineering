@@ -1,0 +1,141 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1223 (2026-12-23), leftovers of r1222: the removed-wood inventory swap (recipes/wood #3), rose gold in the
+# arc furnace recipes (dishes/meals #9) and the lush cave pair row (generators-and-tests #85). Sections 1 and 2: group A
+# superflat (floor top y -61), own area x 227300 to 227331, z 52000 to 52015. Section 3 is a pair row: own group B server
+# (normal world) plus client, run with qrun.py pair as r1222/client_r1222.sh `pair ftw B ... CQ-FTW-01` did.
+# RC-70 and CQ-FTW-01 need the Creative Devtools build of 2026-12-23 or newer (rdetail part=additives, cavespot).
+# Not booted when written.
+
+@@section 1
+@@title r1223: removed woods turn into oak in a player's inventory (recipes_wood.md 2.6, RW-18)
+@@family server/player/tech
+@@feature recipes_wood
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/recipes_wood.md feature_writeup/item_merges.md
+@@code kubejs/startup_scripts/removed/removed_woods.js kubejs/server_scripts/other/item_merges.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_merges.js
+
+## RW-18 | An old river log drops an oak log; river items turn into their oak twins in a player's inventory, not in a chest
+@group A
+@commands a river log set by command, its loot rolled; a bot is given river planks, a stripped river log, river bark and a river cabinet, then picks up a dropped river fence; a chest holding river planks is read after it; `makes upgrade_aquatic:river_planks`
+@pass the log drops minecraft:oak_log. The swap is `PlayerEvents.inventoryChanged` (server_scripts/other/item_merges.js, `global.itemMergeRun.inventory`): KubeJS fires it for each changed, non-empty slot of the player inventory (give, pickup, moving out of a container, and every filled slot at login), so the bot holds 4 oak planks, 1 stripped oak log, 1 oak bark, 1 oak cabinet and 3 oak fences and no river item. A chest keeps its river planks until a player takes them (item_merges.md 5 and 6: the Java world merges carry Creative Delight's lists only). No recipe makes river planks
+@fails no swap: the pack group runner `server_scripts/other/item_merges.js`, the river pairs in `removed_woods.js`, or a script error in logs/kubejs/server.log. Every Compat's river set (`everycomp:hc/upgrade_aquatic/river_chair`) is no longer registered since the block cut (perf.md, block_cuts.json): an old world's stacks are remapped to driftwood at load by Common's SwapRemapper (MissingMappingsEvent), PF-43 covers that
+pace 0.3
+> forceload add 227300 52000 227331 52015
+sleep 2
+> fill 227300 -60 52000 227331 -58 52015 minecraft:air
+> setblock 227304 -60 52004 upgrade_aquatic:river_log
+> cdevtest loot 227304 -60 52004
+expect verb=loot state="?upgrade_aquatic:river_log\S* tool=\S+ rolls=1 drops=minecraft:oak_log:1
+> setblock 227306 -60 52004 minecraft:chest{Items:[{Slot:0b,id:"upgrade_aquatic:river_planks",Count:5b}]}
+> pbot spawn rw18 227312.5 -60 52008.5 minecraft:overworld survival
+sleep 5
+> clear rw18
+> give rw18 upgrade_aquatic:river_planks 4
+> give rw18 upgrade_aquatic:stripped_river_log 1
+> give rw18 immersive_weathering:upgrade_aquatic/river_bark 1
+> give rw18 abnormals_delight:river_cabinet 1
+sleep 2
+> summon minecraft:item 227312.5 -60 52008.5 {Item:{id:"upgrade_aquatic:river_fence",Count:3b}}
+sleep 4
+> data get entity rw18 Inventory
+expect rw18 has the following entity data: (?=.*id: "minecraft:oak_planks", Count: 4b)(?=.*id: "minecraft:stripped_oak_log", Count: 1b)(?=.*id: "immersive_weathering:oak_bark", Count: 1b)(?=.*id: "farmersdelight:oak_cabinet", Count: 1b)(?=.*id: "minecraft:oak_fence", Count: 3b)
+reject rw18 has the following entity data: .*river_
+> data get block 227306 -60 52004 Items
+expect 227306, -60, 52004 has the following block data: .*id: "upgrade_aquatic:river_planks", Count: 5b
+> cdevtest makes upgrade_aquatic:river_planks
+expect verb=makes item=upgrade_aquatic:river_planks n=0\b
+> pbot remove rw18
+> kill @e[type=item,x=227300,y=-61,z=52000,dx=31,dy=6,dz=15]
+> fill 227300 -60 52000 227331 -58 52015 minecraft:air
+> forceload remove 227300 52000 227331 52015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 2
+@@title r1223: gold food takes rose gold, arc furnace additives read (recipes_cooking.md 2.4, RC-70)
+@@family server/data/food
+@@feature recipes_cooking
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativedelight creativeengineering creativedevtools
+@@sources feature_writeup/recipes_cooking.md
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js
+
+## RC-70 | Gold food takes rose gold as well as gold: grid, mixer, arc furnace and the enchanted golden apple assembly
+@group A
+@commands recipes using the rose gold nugget and MCA's rose gold ingot (`uses`: grid and mixer); `rdetail` of the two arc furnace recipes (input and additives; `uses` does not list IE recipes) and of the enchanted golden apple's sequenced assembly
+@pass golden carrot: grid and heated mixer take the rose gold nugget, the arc furnace a carrot + 4 nuggets, each gold or rose gold. Golden apple: heated mixer takes the rose gold ingot, the arc furnace an apple + 4 ingots, each gold or rose gold. The enchanted golden apple assembly deploys an ingot, gold or rose gold (owner, 2026-12-23: the ingot, not the block)
+@fails cd_food.js goldenGild (gold: mixer 6, arc 4) and goldenEnchant, NCH ieArcFurnace (additives), the forge:nuggets/gold and forge:ingots/gold tags; `ingredients=-` and no part=additives line: a Creative Devtools older than 2026-12-23
+> cdevtest uses creativeengineering:rose_gold_nugget
+> cdevtest uses mca:rose_gold_ingot
+> cdevtest rdetail creativedelight:iearcfurnace/golden_carrot_arc_gilding
+> cdevtest rdetail creativedelight:iearcfurnace/golden_apple_arc_gilding
+> cdevtest rdetail creativedelight:createsequencedassembly/enchanted_golden_apple_sequenced_assembly
+expect verb=uses id=creativedelight:shaped/golden_carrot alone=
+expect verb=uses id=creativedelight:createmixing/golden_carrot_gilding alone=
+expect verb=uses id=creativedelight:createmixing/golden_apple_gilding alone=
+expect verb=rdetail id=creativedelight:iearcfurnace/golden_carrot_arc_gilding serializer=immersiveengineering:arc_furnace result=minecraft:golden_carrot\*1 ingredients=input:1xminecraft:carrot\b
+expect verb=rdetail id=creativedelight:iearcfurnace/golden_carrot_arc_gilding part=additives value="?4\*1x(?=\S*minecraft:gold_nugget)(?=\S*creativeengineering:rose_gold_nugget)
+expect verb=rdetail id=creativedelight:iearcfurnace/golden_apple_arc_gilding serializer=immersiveengineering:arc_furnace result=minecraft:golden_apple\*1 ingredients=input:1xminecraft:apple\b
+expect verb=rdetail id=creativedelight:iearcfurnace/golden_apple_arc_gilding part=additives value="?4\*1x(?=\S*minecraft:gold_ingot)(?=\S*mca:rose_gold_ingot)
+expect verb=rdetail id=creativedelight:createsequencedassembly/enchanted_golden_apple_sequenced_assembly part=step0 serializer=create:deploying value=(?=\S*minecraft:gold_ingot)(?=\S*mca:rose_gold_ingot)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+@@section 3
+@@title r1223 pair: lush caves in new land after the first-tick water fix, camera in cave air (perf.md 10.6; TODO `pack/server #14`)
+@@family client/world/worldgen
+@@feature perf
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/perf.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon
+
+## CQ-FTW-01 | Lush caves in new land: aquifer water flows as before, no washed-out plant items on the cave floor
+@group pair
+@client true
+@commands pair run on an own group B server (normal world): locate a lush cave 3000 blocks from spawn, forceload 9 by 9 chunks there; `cdevtest cavespot` picks a camera spot in open cave air with a free line of sight to flowing water (else still water, else cave vines) in the lush cave; the player there in spectator with night vision, a shot after the client drew the chunks, a second from a new spot 40 s later; the server counts item entities within 32 blocks
+@pass server: no moss carpet, seed, azalea, glow berry, small dripleaf or spore blossom item entities within 32 blocks after the chunks ticked (perf.md 10.6: generated water flows but drops nothing in the settling window); the camera is under the surface in cave air (cavespot: 3 x 3 x 3 air, 4 or more under the surface). LOOK: water flows from the aquifer walls as in vanilla
+@fails FirstTickWater and its 3 mixins, `[worldgen.systems] firstTickWater`, `[worldgen.first_tick_water] windowTicks` (600). `no cave spot within 40`: this lush cave has no open room, try another start for `locate` (batch, not product); r1222's camera stood inside deepslate because `locate biome` names a sample point, not cave air
+srv> op @a
+srv> gamemode spectator @a
+srv> gamerule doDaylightCycle false
+srv> time set noon
+srv> effect give @a minecraft:night_vision 1000000 0 true
+srv> execute positioned 3000 0 3000 run locate biome minecraft:lush_caves
+srv:waitlog (?i)(nearest minecraft:lush_caves is at|could not find .{0,40}minecraft:lush_caves) 400
+srv:capture LC nearest minecraft:lush_caves is at \[(-?\d+), (-?\d+), (-?\d+)\]
+srv> forceload add {LC1-64} {LC3-64} {LC1+64} {LC3+64}
+srv:waitlog Marked \d+ chunks in minecraft:overworld .*to be force loaded 400
+sleep 35
+srv> cdevtest cavespot {LC1} {LC2} {LC3} r=40 sees=flowing,minecraft:water,#minecraft:cave_vines biome=minecraft:lush_caves
+srv:waitlog verb=cavespot (done=|error=) 60
+srv:capture CSA verb=cavespot sees=\S+ feet=(-?\d+),(-?\d+),(-?\d+) yaw=(-?\d+) pitch=(-?\d+)
+srv> tp @a {CSA1} {CSA2} {CSA3} {CSA4} {CSA5}
+sleep 20
+do {"player_pos": true}
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"wait": "chunks"}
+shot cave_a hide=hud,hand
+sleep 40
+srv> cdevtest cavespot {LC1} {LC2} {LC3} r=40 sees=flowing,minecraft:water,#minecraft:cave_vines biome=minecraft:lush_caves
+srv:waitlog verb=cavespot (done=|error=) 60
+srv:capture CSB verb=cavespot sees=\S+ feet=(-?\d+),(-?\d+),(-?\d+) yaw=(-?\d+) pitch=(-?\d+)
+srv> tp @a {CSB1} {CSB2} {CSB3} {CSB4} {CSB5}
+sleep 10
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"wait": "chunks"}
+shot cave_b hide=hud,hand
+srv> cdevtest items {CSB1} {CSB2} {CSB3} 32
+srv:waitlog verb=items 60
+srv:expect verb=items items=
+srv:reject verb=items .*(moss_carpet|_seeds|azalea|glow_berries|small_dripleaf|spore_blossom)
+srv:reject \[cdevtest\] .*(done=0|error=)
+srv> forceload remove {LC1-64} {LC3-64} {LC1+64} {LC3+64}
+srv> effect clear @a
+srv> gamemode creative @a
+look cave_a, cave_b: inside a lush cave (no sky, no floating chunks); water falling from the cave walls where the aquifer meets the cave (cavespot's `sees=` says what the camera faces); no loose plant items on the floor

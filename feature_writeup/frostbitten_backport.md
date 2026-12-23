@@ -314,7 +314,7 @@ only; launch order in the file header). Jar defaults apply (empty config: `[iceC
   (needed files only, no jar kept), and the Frostbitten, Parched and blocks are textured, sounds play.
 - [ ] **FBB-34 Cache reuse:** the second launch logs the cache and downloads nothing.
 - [x] **FBB-35 Offline (PASS 2026-12-17, r1217b):** with `[assets] offline = true` and no cache the game still loads, one chat warning names the
-  cache folder and the log says the assets are unavailable; `/particle frostbittenbackport:freezing` shows small puffs; the next launch with the network allowed fetches them.
+  cache folder and the log says the assets are unavailable; `/particle frostbittenbackport:freezing` shows small puffs; the mob is flat magenta and black (missing texture) whether it burns or not; the next launch with the network allowed fetches them.
 - [ ] **FBB-36 Local jar:** `[assets] localJar` naming a 26.4 client jar (offline on) fills the cache from that jar.
 - [ ] **FBB-37 Mob looks:** the Frostbitten with its frost layer; the baby Frostbitten in the 26.1 baby zombie mesh with
   the 26.4 baby texture and no frost layer, drawn by the jar; the Parched; names of both spawn eggs, the ice ball and
@@ -330,3 +330,7 @@ only; launch order in the file header). Jar defaults apply (empty config: `[iceC
   the ice caves biome as data with crevasses and icicle clusters; in the pack one icicle item for both icicles, the
   26.4 palette, worldgen in icy biomes and Terralith's ice caves, recipes for the Immersive Weathering and Architects
   Palette sets. Decisions CS-88 to CS-95.
+- 2026-12-23: the magenta Frostbitten of FBB-35 (`creative-split #21`, owner question) is the missing texture, not the
+  fire: with `offline = true` and no cache there is no `frostbitten.png` (log `Failed to load texture`), and the same
+  mob burning with the assets present is textured (FBB-33 shot, r1212fbb). No code change; the row now shoots the mob
+  not burning and burning.

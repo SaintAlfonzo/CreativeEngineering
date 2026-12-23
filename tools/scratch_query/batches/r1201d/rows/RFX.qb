@@ -361,7 +361,7 @@ look Fertile Soil's villager line green like Rich Farmland's; the rest as before
 # r1124p4 stale review, 2026-11-24: fragment files and entries are not pinned (latest.log 2026-11-23 shows 10 files, 56 entries after the Compat glass shard fragment); the check is 0 gated off
 bootexpect \[GlmMerge\] \d+ entries \(lists: \d+ files, \d+ entries; fragments: \d+ files, \d+ entries, 0 gated off
 bootreject \[GlmMerge\] could not read
-kjsexpect \[loot-drops\] 27 drop pools and 2 shared entries in \d+ tables
+kjsexpect \[loot-drops\] 28 drop pools and 2 shared entries in \d+ tables
 kjsexpect \[loot-drops\] 3 swaps and \d+ table rewrites
 kjsexpect \[loot-drops\] 2 only-drop rules
 bootexpect \[alcohol\] food values set on (\d+) of \1 drinks

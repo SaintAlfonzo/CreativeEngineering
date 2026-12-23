@@ -656,7 +656,7 @@ A cow that a rule under 100% leaves still gets the rare roll (any variant, by `a
 | Biomes | Bloom % | Variants, bloom % split |
 |---|---|---|
 | `old_growth_birch_forest` | 35% | peonybloom 58, lilybloom 18, bluebloom 16, onionbloom 8 |
-| `terralith:skylands_summer` | 50% | sunbloom 75, moobloom 16, oxeyebloom 9 |
+| `terralith:skylands_summer`, `terralith:skylands_autumn` | 100% (2026-11-02, TODO `mooblooms #4`) | even: summer sunbloom, moobloom, oxeyebloom; autumn moobloom, sunbloom, rosebloom |
 | `terralith:orchid_swamp` | 65% | orchidbloom 63, bluebloom 19, moobloom 18 |
 | `terralith:moonlight_valley` | 75% | sunbloom 66, bluebloom 19, lilybloom 9, orchidbloom 6 |
 | `terralith:blooming_plateau`, `terralith:blooming_valley` | 100% | even: 9 variants, every one but wither- and azaleabloom |
@@ -667,7 +667,7 @@ A cow that a rule under 100% leaves still gets the rare roll (any variant, by `a
 | `terralith:alpha_islands_winter` | 35% | rosebloom 50, moobloom 50|
 | `terralith:moonlight_grove` | 65% | bluebloom 50, lilybloom 23, orchidbloom 15, oxeyebloom 12 |
 | `meadow` | 75% | even: 9 variants, every one but wither- and azaleabloom |
-| `terralith:skylands_spring` | 100% (owner, 2026-12-23) | onionbloom 21, rosebloom 16, sunbloom 15, bluebloom 14, lilybloom 14, moobloom 13, peonybloom 7 |
+| `terralith:skylands_spring` | 100% (owner, 2026-12-23) | even: onionbloom, rosebloom, sunbloom, bluebloom, lilybloom, moobloom, peonybloom |
 | `flower_forest` | 100% | even: 9 variants, every one but wither- and azaleabloom |
 | `sunflower_plains` | 100% | sunbloom 75, moobloom 25 |
 
@@ -1105,7 +1105,7 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [ ] **MB-94 Flowery tier:** highlands, birch forest, forested highlands -> about one cow in four is a moobloom; birch forest ones mostly lily- and oxeyeblooms
 - [ ] **MB-95 Some-flowers tier:** count over a large area of plains or taiga (`/execute if entity @e[type=moremooblooms:moobloom]` vs cows) -> a few in 100 cows are mooblooms; taiga ones mostly blue- and lilyblooms, plains mixed
 - [ ] **MB-96 Old growth birch forest:** new chunks -> about a third of the cows are mooblooms, mostly peonyblooms
-- [ ] **MB-97 Skylands spring cows:** `/locate biome terralith:skylands_spring`, new chunks -> every cow is a moobloom (100%, owner, 2026-12-23; the pack adds the cows)
+- [ ] **MB-97 Skylands spring cows:** `/locate biome terralith:skylands_spring`, new chunks -> every cow on the islands is a moobloom (100%, owner, 2026-12-23; the pack adds the cows), the 7 spring variants in equal parts; the ground below is another biome with its own cows. *2026-12-23: the plain cow of scratch run r1222fx was a miscount of `/cdevtest natspawn`: it counted the cow the swap had thrown away; the saved world held the rosebloom in its place and no cow. Verb fixed, retest with the row.*
 - [ ] **MB-37 Rare roll:** set `rareChance` to 1.0, new chunks in a cow biome -> every cow is a moobloom, mixed variants, never witherbloom
 - [ ] **MB-39 Partial rule (format check):** a temporary `kubejs/data` rule of lilybloom 50% somewhere, then count over a large area (`/execute if entity @e[type=...]`) -> about half lilyblooms; remove the rule afterwards
 - [ ] **MB-42 Both spawn paths:** new chunks (chunk generation) and spawns in loaded chunks (natural) both swap

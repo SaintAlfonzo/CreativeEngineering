@@ -722,7 +722,7 @@ bootexpect \[corn-delight\] corn is villager food
 kjsreject corn_delight/.*(Error|error)
 # MND-42 boot half
 # 29 since 2026-12-11 (Cold Sweat goat and hoglin drop pools)
-bootexpect \[loot-drops\] 29 drop pools and 2 shared entries in \d+ tables
+bootexpect \[loot-drops\] 28 drop pools and 2 shared entries in \d+ tables
 bootreject \[loot-drops\] .*(WARN|warning|problem)
 bootreject miners_delight.*loot modifier
 # BN-01

@@ -140,7 +140,8 @@ final class TestJudges {
 	 * lowest box minY to the highest maxY): air_below / air_max / over6 (columns whose first block under the built
 	 * bottom is air, the deepest gap, gaps over 6), water_below / water_max, base_water (water in the bottom 3 layers),
 	 * base_earth (earth tag ids in the bottom 3 layers, top 6), ring (top blocks on a ring 3 out from the box, top 6),
-	 * foreign (base earth ids the ring never shows). Ends with {@code starts=} and {@code skipped_chunks=}.
+	 * foreign (base earth ids the ring never shows), parts (a meta structure's own structures, "-" for any other start:
+	 * /locate answers a structure inside a meta by its own id). Ends with {@code starts=} and {@code skipped_chunks=}.
 	 */
 	@SuppressWarnings("deprecation")
 	private static void under(TestCtx c) {
@@ -236,7 +237,8 @@ final class TestJudges {
 				.kv("air_below", airB).kv("air_max", gapMax).kv("over6", deep)
 				.kv("water_below", watB).kv("water_max", watMax).kv("base_water", baseWat)
 				.map("base_earth", GroundJudge.top(baseEarth, 6)).map("ring", GroundJudge.top(ring, 6))
-				.kv("foreign", GroundJudge.foreign(baseEarth, ring.keySet()));
+				.kv("foreign", GroundJudge.foreign(baseEarth, ring.keySet()))
+				.kv("parts", TestSpots.partIds(level, st));
 	}
 
 	// ---- nbt

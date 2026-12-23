@@ -30,15 +30,23 @@ bootreject (?i)armor.?trims.*no recipe category registered
 ## CQ-ATC-02 | JEI Armor Trimming pages: every template shows its pages, netherite on Item Upgrading
 @group client
 @client true
+@reviewed 2026-12-23
 @commands JEI uses of the coast, wild, snout and spire trim templates on the Armor Trimming tab; uses of the Netherite Upgrade template on the Item Upgrading tab
-@pass each trim template opens the armor_trims:armor_trimming tab with at least one page; the Netherite Upgrade template opens armor_trims:item_upgrading; LOOK: the trimming pages cycle armor pieces and trim materials and the result piece shows the trim; the upgrading page shows a diamond piece, the template and a netherite ingot
-@fails SmithingTemplateJEI (Creative Compat compat/jei) fills the pages from the cached lists; an empty tab: the cache returned no trimmable items (ArmorTrimsItemCache)
+@pass each trim template opens the armor_trims:armor_trimming tab with at least one page; the Netherite Upgrade template opens armor_trims:item_upgrading; LOOK: the trimming pages cycle armor pieces and trim materials and every result slot holds the piece with its trim, never an empty slot (owner, 2026-12-23: armor that takes no trim is not on the page; no diving gear, faraday or cardboard, rose gold is there); the upgrading page shows a diamond piece, the template and a netherite ingot
+@fails ArmorTrimsSmithing.registerTrims (Creative Compat compat/jei) lists armor outside Armor Trims' trimmable list: the result slot is empty; the armor count is not the size of the tag creativecommon:trimmable_armor (54 on 2026-12-23); an empty tab: the cache returned no trimmable items (ArmorTrimsItemCache)
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
+bootexpect \[jei\] Armor Trimming page: 54 armor piece\(s\)
 do {"screen": "jei_uses:armor_trims:coast_armor_trim_smithing_template"}
 do {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}
 do {"wait": 10}
 shot coast hide=hand,crosshair
+do {"wait": 40}
+shot coast_b hide=hand,crosshair
+do {"wait": 40}
+shot coast_c hide=hand,crosshair
+do {"wait": 40}
+shot coast_d hide=hand,crosshair
 do {"screen": "close"}
 do {"screen": "jei_uses:armor_trims:wild_armor_trim_smithing_template"}
 do {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}
@@ -61,7 +69,7 @@ do {"wait": 10}
 shot netherite_upgrade hide=hand,crosshair
 do {"screen": "close"}
 do {"macro": "clean_shot_end"}
-look coast, wild, snout, spire: an Armor Trimming page with a template, an armor piece and a trim material, the result trimmed (snout and spire shot 30 ticks later: another armor piece or material in the cycle); netherite_upgrade: diamond piece + template + netherite ingot
+look coast (four shots 2 s apart), wild, snout, spire: no empty result slot; an Armor Trimming page with a template, an armor piece and a trim material, the result trimmed (snout and spire shot 30 ticks later: another armor piece or material in the cycle); netherite_upgrade: diamond piece + template + netherite ingot
 
 ## CQ-CTM-01 | Without CTM: the pressure chamber window and the FTB Quests barrier render, no missing-dependency stop
 @group client
@@ -276,8 +284,9 @@ do {"macro": "clean_shot_end"}
 ## CQ-CBW-01 | Wood cutting boards: wood colors in every facing, "Spruce Cutting Board", on a counter at worktop height, JEI recipes
 @group client
 @client true
-@commands the 8 wood boards and FD's board in a row facing south, the oak board in all four facings, an oak and a granite board on Cooking for Blockheads counters; shots front and top; FD board tooltip; JEI recipes of the oak board and of FD's board
-@pass FD's board reads "Spruce Cutting Board" (kitchen.md 2.11); LOOK: each board in its wood's colors, rim and handle slot kept, the same art in all four facings; on a counter both boards sit on the worktop like FD's board, not raised to plate height; JEI: the oak board from 2 sticks + 4 oak planks; FD's board's planks list cycles modded planks and never one of the 8 vanilla woods' planks
+@reviewed 2026-12-23
+@commands the 8 wood boards and FD's board in a row facing south, the oak board in all four facings, an oak and a granite board on Cooking for Blockheads counters whose fronts face the camera (kitchen #46); shots front and top; FD board tooltip; JEI recipes of the oak board and of FD's board
+@pass FD's board reads "Spruce Cutting Board" (kitchen.md 2.11); LOOK: each board in its wood's colors, rim and handle slot kept, the same art in all four facings; the counters show their door side; on a counter both boards sit on the worktop like FD's board, not raised to plate height; JEI: the oak board from 2 sticks + 4 oak planks; FD's board's planks list cycles modded planks and never one of the 8 vanilla woods' planks
 @fails models (FD cutting_board parent, texture swapped), CounterToppers.isBoard (class name match), cutting_boards.js and `#creativedelight:cutting_board_planks`
 do {"macro": "clean_shot"}
 > gamerule doDaylightCycle false
@@ -301,12 +310,13 @@ do {"wait": 20}
 > setblock 97126 120 12 farmersdelight:oak_cutting_board[facing=east]
 > setblock 97128 120 12 farmersdelight:oak_cutting_board[facing=south]
 > setblock 97130 120 12 farmersdelight:oak_cutting_board[facing=west]
-> setblock 97133 120 12 cookingforblockheads:counter[facing=south]
-> setblock 97133 121 12 farmersdelight:oak_cutting_board[facing=south]
-> setblock 97135 120 12 cookingforblockheads:counter[facing=south]
-> setblock 97135 121 12 farmersdelight:granite_cutting_board[facing=south]
-> setblock 97137 120 12 cookingforblockheads:counter[facing=south]
-> setblock 97137 121 12 farmersdelight:cutting_board[facing=south]
+# a counter's front is its `facing` side and the camera stands north of the row, so north (r1222 had south: shot from the back)
+> setblock 97133 120 12 cookingforblockheads:counter[facing=north]
+> setblock 97133 121 12 farmersdelight:oak_cutting_board[facing=north]
+> setblock 97135 120 12 cookingforblockheads:counter[facing=north]
+> setblock 97135 121 12 farmersdelight:granite_cutting_board[facing=north]
+> setblock 97137 120 12 cookingforblockheads:counter[facing=north]
+> setblock 97137 121 12 farmersdelight:cutting_board[facing=north]
 > tp @s 97130.5 120 2.5 0 10
 do {"wait": "chunks"}
 do {"look": {"from": "97130.5 123.62 3.5", "at": "97130.5 120.0 8.5"}}
@@ -333,14 +343,15 @@ do {"screen": "close"}
 > fill 97120 119 0 97140 128 20 minecraft:air
 > forceload remove 97120 0 97143 23
 do {"macro": "clean_shot_end"}
-look row_front: nine boards, each its wood's colors (the last FD's spruce); facings_top: the oak board the same in four facings; counters: the oak, granite and FD boards at one height on the worktop; jei_oak: 2 sticks + 4 oak planks; jei_spruce_a/b: planks that are not oak, birch, jungle, acacia, dark oak, mangrove, crimson or warped
+look row_front: nine boards, each its wood's colors (the last FD's spruce); facings_top: the oak board the same in four facings; counters: seen from their door side, the oak, granite and FD boards at one height on the worktop; jei_oak: 2 sticks + 4 oak planks; jei_spruce_a/b: planks that are not oak, birch, jungle, acacia, dark oak, mangrove, crimson or warped
 
 ## CQ-CFS-01 | The CfB oven as a stove: pot on its cook surface, backsplash, sides, door, outline and held shape
 @group client
 @client true
-@commands a Cooking for Blockheads oven with a Cooking Pot on top, a second oven with a Skillet on top, a third alone; shots front, side, close on the joint and with the crosshair on the bare oven; the oven held and in the hotbar
-@pass LOOK (kitchen.md 2.10): the cook surface meets the pot with no gap; the backsplash reaches 2 px into the block above; the side walls show no seam where the 1 px bottom strip joins; the bottom plate on the floor; the outline box reaches the block top; the held and hotbar oven the same raised shape. Opening the door (no gap above or below, hinge at the floor), the lit front while burning and tools on the four top slots stay a hand check (no capture step fuels the oven or fills its tool slots)
-@fails blockheadsAdditions baked-model and renderer transform, the raised box (16 px)
+@reviewed 2026-12-23
+@commands a Cooking for Blockheads oven with a Cooking Pot on top, a second oven with a Skillet on top, a third alone; shots front, side, close on the joint and with the crosshair on the bare oven; the oven held and in the hotbar; then the player looks south at the floor and places an oven and a counter by hand (kitchen #46)
+@pass the hand-placed oven and counter read facing=north, toward the player who looked south; LOOK (kitchen.md 2.10): front shows the oven door and window (not the plain back), placed shows the front of both hand-placed blocks; the cook surface meets the pot with no gap; the backsplash reaches 2 px into the block above; the side walls show no seam where the 1 px bottom strip joins; the bottom plate on the floor; the outline box reaches the block top; the held and hotbar oven the same raised shape. Opening the door (no gap above or below, hinge at the floor), the lit front while burning and tools on the four top slots stay a hand check (no capture step fuels the oven or fills its tool slots)
+@fails blockheadsAdditions baked-model and renderer transform, the raised box (16 px); BlockKitchen.getStateForPlacement (facing = opposite of the player's look) for the hand-placed blocks
 do {"macro": "clean_shot"}
 > gamerule doDaylightCycle false
 > weather clear
@@ -350,11 +361,12 @@ do {"macro": "clean_shot"}
 do {"wait": 20}
 > fill 97160 119 0 97180 128 20 minecraft:air
 > fill 97160 119 0 97180 119 20 minecraft:smooth_stone
-> setblock 97168 120 8 cookingforblockheads:oven[facing=south]
+# an oven's front is its `facing` side and the camera stands north of the row, so north (r1222 had south: shot from the back)
+> setblock 97168 120 8 cookingforblockheads:oven[facing=north]
 > setblock 97168 121 8 farmersdelight:cooking_pot
-> setblock 97171 120 8 cookingforblockheads:oven[facing=south]
-> setblock 97171 121 8 farmersdelight:skillet[facing=south]
-> setblock 97174 120 8 cookingforblockheads:oven[facing=south]
+> setblock 97171 120 8 cookingforblockheads:oven[facing=north]
+> setblock 97171 121 8 farmersdelight:skillet[facing=north]
+> setblock 97174 120 8 cookingforblockheads:oven[facing=north]
 > tp @s 97171.5 120 2.5 0 10
 do {"wait": "chunks"}
 do {"look": {"from": "97171.5 122.12 4.0", "at": "97171.5 120.8 8.5"}}
@@ -375,11 +387,29 @@ do {"slot": 0}
 do {"look": {"from": "97171.5 121.62 2.5", "yaw": 0, "pitch": 10}}
 do {"wait": 10}
 shot held
+# placed by hand: eye at z 11.5 looking south at the floor
+do {"look": {"from": "97164.5 121.62 11.5", "at": "97164.5 120.0 14.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "smooth_stone at 97164 119 14"}
+do {"use": "block"}
+do {"wait": 10}
+> item replace entity @s hotbar.0 with cookingforblockheads:counter
+do {"look": {"from": "97167.5 121.62 11.5", "at": "97167.5 120.0 14.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "smooth_stone at 97167 119 14"}
+do {"use": "block"}
+do {"wait": 10}
+> execute if block 97164 120 14 cookingforblockheads:oven[facing=north]
+> execute if block 97167 120 14 cookingforblockheads:counter[facing=north]
+count Test passed == 2
+do {"look": {"from": "97166.0 122.12 10.5", "at": "97166.0 120.6 14.5"}}
+do {"wait": 10}
+shot placed hide=hand
 > clear @s
 > fill 97160 119 0 97180 128 20 minecraft:air
 > forceload remove 97160 0 97183 23
 do {"macro": "clean_shot_end"}
-look front, side, joint: pot and skillet on the cook surface with no gap, backsplash rising into the block above, no seam in the side walls; outline: the box reaches the top; held: the raised oven in hand and hotbar
+look front: the ovens' door side; placed: the oven and the counter placed by hand show their fronts; front, side, joint: pot and skillet on the cook surface with no gap, backsplash rising into the block above, no seam in the side walls; outline: the box reaches the top; held: the raised oven in hand and hotbar
 
 ## CQ-CUP-01 | No copper cup or cup food anywhere in JEI; the Copper Pot serves beef stew in a bowl and needs only a water bucket
 @group client

@@ -935,7 +935,7 @@ look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `Fo
 @commands Two fixtures, each forceloaded with 4 perfBot players: a snowy taiga area (snow layers on the ground, spruce) and a frozen ocean area (ice sheet), each with a 16x16 field of magma blocks and a 16x16 field of lanterns placed into the snow and ice. Four 10-minute windows per fixture, fresh copy of the fixture each time: (G8) defaults (`meltTickInterval 200`); (control) `meltTickInterval 0` (random ticks only, the 2026-11-14 method); (a) `meltTickInterval 0`, `meltChance 1.0`, `snowLayerMeltChance 1.0` (stands in for 5 rolls per random tick); (b) `meltTickInterval 0` with `gamerule randomTickSpeed 15` (stands in for 5x random ticks to meltable sections; over-counts, every block ticks more). Record `forge tps` mean tick time, JFR share of `Melting.*`, and melts per minute (count of target blocks changed: `cdevtest count` of snow, ice and water at the start and end of each window)
 @pass G8 within 0.5 ms per tick of the control and below (b); melts per minute of G8 at least 3x the control; JFR `Melting.onScheduledTick` plus `Melting.onRandomTick` under 2 percent of server samples; no `LevelTicks` growth beyond the targets in reach (scheduled tick count steady)
 @fails G8 costs more than (b): raise `meltTickInterval` default or cap scheduling per source tick; report numbers to the owner either way (the G7.1 report)
-@reviewed 2026-12-22
+@reviewed 2026-12-23
 # BF-FIX r1217bf (2026-12-18): `@group perf` ran on world group A (superflat, no seed): @target had no stored place
 # -> INCONCLUSIVE at once; group B gives seed 8675309 (snowy_taiga stored at -64 4352)
 @target minecraft:snowy_taiga biome
@@ -949,119 +949,119 @@ pace 1
 > gamerule doWeatherCycle false
 > weather clear
 > time set noon
-# r1222 step 8: lowercase is refused ("Enum constant must be one of"), so the boxes generated out of winter with no snow (101 layers n=0)
+# r1222 step 8: lowercase is refused ("Enum constant must be one of")
 > season set MID_WINTER
-# r1222 prep (2026-12-22), second-fault rewrite (r1217bfr s00, perf/runs/r1217bfr/s00_res/rows/SQ-MELT-P2.log):
-# (1) `capture F` read the log before the far locate answered (frozen ocean 1946 blocks away) -> waitlog first;
-# (2) `positioned over motion_blocking_no_leaves` is 1.19.4 syntax (1.19.2 has no heightmap execute), so SY was never
-# set -> SY is the layer of the taiga box with the most snow standing on ground blocks (not leaves): one
-# `cdevtest count` per layer y 40 to 140 through srv/in.fifo, the reply's `on=` list gives the block under each snow;
-# (3) both forceload boxes are far out and generate on the server thread -> wait for each forceload reply.
+# 2026-12-23 (r1222fx s00, saved world read offline): the snow was there, at y 151 to 173 on a mountain side; the old
+# scan stopped at y 140. Both fixtures are now picked by `/cdevtest spot`: in a loaded area, the 32 x 16 window with the
+# most snow (ice) in the biome inside one band of 17 layers. {SY3} = the band's bottom, {SI..} = the ice window
 > execute positioned 0 70 0 run locate biome minecraft:frozen_ocean
 waitlog nearest minecraft:frozen_ocean is at|Could not find 600
 capture F nearest minecraft:frozen_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {TX-16} {TZ-16} {TX+47} {TZ+79}
+> forceload add {TX-64} {TZ-64} {TX+63} {TZ+127}
 waitlog Marked \d+ chunks in minecraft:overworld from 900
-> forceload add {F1-16} {F3-16} {F1+47} {F3+79}
+> cdevtest spot {TX-56} {TZ-56} {TX+55} {TZ+71} minecraft:snow win=32x16 step=8 span=17 biome=minecraft:snowy_taiga
+waitlog verb=spot block=minecraft:snow .*n=[1-9]\d\d 60
+capture SY verb=spot block=minecraft:snow x=(-?\d+) z=(-?\d+) x2=\S+ z2=\S+ y=(-?\d+)
+> forceload add {F1-64} {F3-64} {F1+63} {F3+127}
 waitlog Marked \d+ chunks in minecraft:overworld from 900
-shell n0=$(grep -c 'verb=count block=minecraft:snow n=' logs/latest.log); for y in $(seq 40 140); do echo "cdevtest count {TX} $y {TZ} {TX+31} $y {TZ+15} minecraft:snow" > in.fifo; sleep 0.05; done; for i in $(seq 120); do [ "$(grep -c 'verb=count block=minecraft:snow n=' logs/latest.log)" -ge $((n0+101)) ] && break; sleep 1; done; grep -oE 'verb=count block=minecraft:snow n=[0-9]+ on=[^ ]*' logs/latest.log | tail -101 | awk '{k=split($4,a,"=|,"); g=0; for(i=2;i<=k;i++){m=split(a[i],b,":"); if(a[i] !~ /leaves/) g+=b[m]}; y=39+NR; if(g>best){best=g; sy=y}} END{print "say MELTP2 SY=" sy " ground_snow=" best}' > in.fifo
-waitlog MELTP2 SY=\d+ ground_snow=[1-9] 60
-capture SY MELTP2 SY=(-?\d+)
-> clone {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} {TX-8} {SY-6} {TZ+40}
-> clone {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} {F1-8} 50 {F3+40}
-> pbot spawn mp1 {TX+4}.5 {SY+2} {TZ+20}.5 minecraft:overworld creative
-> pbot spawn mp2 {TX+28}.5 {SY+2} {TZ+20}.5 minecraft:overworld creative
-> pbot spawn mp3 {TX+4}.5 {SY+2} {TZ-4}.5 minecraft:overworld creative
-> pbot spawn mp4 {TX+28}.5 {SY+2} {TZ-4}.5 minecraft:overworld creative
-> pbot spawn mp5 {F1+4}.5 70 {F3+20}.5 minecraft:overworld creative
-> pbot spawn mp6 {F1+28}.5 70 {F3+20}.5 minecraft:overworld creative
-> pbot spawn mp7 {F1+4}.5 70 {F3-4}.5 minecraft:overworld creative
-> pbot spawn mp8 {F1+28}.5 70 {F3-4}.5 minecraft:overworld creative
+> cdevtest spot {F1-56} {F3-56} {F1+55} {F3+71} minecraft:ice win=32x16 step=8 y=50..66
+waitlog verb=spot block=minecraft:ice .*n=[1-9]\d 60
+capture SI verb=spot block=minecraft:ice x=(-?\d+) z=(-?\d+)
+> clone {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} {SY1-8} {SY3} {SY2+40}
+> clone {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} {SI1-8} 50 {SI2+40}
+> pbot spawn mp1 {SY1+4}.5 {SY3+18} {SY2+20}.5 minecraft:overworld creative
+> pbot spawn mp2 {SY1+28}.5 {SY3+18} {SY2+20}.5 minecraft:overworld creative
+> pbot spawn mp3 {SY1+4}.5 {SY3+18} {SY2-4}.5 minecraft:overworld creative
+> pbot spawn mp4 {SY1+28}.5 {SY3+18} {SY2-4}.5 minecraft:overworld creative
+> pbot spawn mp5 {SI1+4}.5 70 {SI2+20}.5 minecraft:overworld creative
+> pbot spawn mp6 {SI1+28}.5 70 {SI2+20}.5 minecraft:overworld creative
+> pbot spawn mp7 {SI1+4}.5 70 {SI2-4}.5 minecraft:overworld creative
+> pbot spawn mp8 {SI1+28}.5 70 {SI2-4}.5 minecraft:overworld creative
 sleep 5
 # window G8
-> clone {TX-8} {SY-6} {TZ+40} {TX+39} {SY+10} {TZ+71} {TX-8} {SY-6} {TZ-8}
-> clone {F1-8} 50 {F3+40} {F1+39} 66 {F3+71} {F1-8} 50 {F3-8}
-> fill {TX} {SY-6} {TZ} {TX+15} {SY+10} {TZ+15} minecraft:magma_block replace minecraft:snow
-> fill {TX+16} {SY-6} {TZ} {TX+31} {SY+10} {TZ+15} minecraft:lantern replace minecraft:snow
-> fill {F1} 50 {F3} {F1+15} 66 {F3+15} minecraft:magma_block replace minecraft:ice
-> fill {F1+16} 50 {F3} {F1+31} 66 {F3+15} minecraft:lantern replace minecraft:ice
+> clone {SY1-8} {SY3} {SY2+40} {SY1+39} {SY3+16} {SY2+71} {SY1-8} {SY3} {SY2-8}
+> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
+> fill {SY1} {SY3} {SY2} {SY1+15} {SY3+16} {SY2+15} minecraft:magma_block replace minecraft:snow
+> fill {SY1+16} {SY3} {SY2} {SY1+31} {SY3+16} {SY2+15} minecraft:lantern replace minecraft:snow
+> fill {SI1} 50 {SI2} {SI1+15} 66 {SI2+15} minecraft:magma_block replace minecraft:ice
+> fill {SI1+16} 50 {SI2} {SI1+31} 66 {SI2+15} minecraft:lantern replace minecraft:ice
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 100 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 0.8
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 > gamerule randomTickSpeed 3
 > say MELTP2 G8 start
-> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
-> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 G8" || true
 > forge tps
 sleep 600
 > forge tps
 capture TG8 Overall: Mean tick time: ([\d.]+) ms
 > say MELTP2 G8 end
-> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
-> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 # window CTL
-> clone {TX-8} {SY-6} {TZ+40} {TX+39} {SY+10} {TZ+71} {TX-8} {SY-6} {TZ-8}
-> clone {F1-8} 50 {F3+40} {F1+39} 66 {F3+71} {F1-8} 50 {F3-8}
-> fill {TX} {SY-6} {TZ} {TX+15} {SY+10} {TZ+15} minecraft:magma_block replace minecraft:snow
-> fill {TX+16} {SY-6} {TZ} {TX+31} {SY+10} {TZ+15} minecraft:lantern replace minecraft:snow
-> fill {F1} 50 {F3} {F1+15} 66 {F3+15} minecraft:magma_block replace minecraft:ice
-> fill {F1+16} 50 {F3} {F1+31} 66 {F3+15} minecraft:lantern replace minecraft:ice
+> clone {SY1-8} {SY3} {SY2+40} {SY1+39} {SY3+16} {SY2+71} {SY1-8} {SY3} {SY2-8}
+> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
+> fill {SY1} {SY3} {SY2} {SY1+15} {SY3+16} {SY2+15} minecraft:magma_block replace minecraft:snow
+> fill {SY1+16} {SY3} {SY2} {SY1+31} {SY3+16} {SY2+15} minecraft:lantern replace minecraft:snow
+> fill {SI1} 50 {SI2} {SI1+15} 66 {SI2+15} minecraft:magma_block replace minecraft:ice
+> fill {SI1+16} 50 {SI2} {SI1+31} 66 {SI2+15} minecraft:lantern replace minecraft:ice
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 0.8
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 > gamerule randomTickSpeed 3
 > say MELTP2 CTL start
-> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
-> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 CTL" || true
 > forge tps
 sleep 600
 > forge tps
 capture TCTL Overall: Mean tick time: ([\d.]+) ms
 > say MELTP2 CTL end
-> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
-> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 # window A
-> clone {TX-8} {SY-6} {TZ+40} {TX+39} {SY+10} {TZ+71} {TX-8} {SY-6} {TZ-8}
-> clone {F1-8} 50 {F3+40} {F1+39} 66 {F3+71} {F1-8} 50 {F3-8}
-> fill {TX} {SY-6} {TZ} {TX+15} {SY+10} {TZ+15} minecraft:magma_block replace minecraft:snow
-> fill {TX+16} {SY-6} {TZ} {TX+31} {SY+10} {TZ+15} minecraft:lantern replace minecraft:snow
-> fill {F1} 50 {F3} {F1+15} 66 {F3+15} minecraft:magma_block replace minecraft:ice
-> fill {F1+16} 50 {F3} {F1+31} 66 {F3+15} minecraft:lantern replace minecraft:ice
+> clone {SY1-8} {SY3} {SY2+40} {SY1+39} {SY3+16} {SY2+71} {SY1-8} {SY3} {SY2-8}
+> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
+> fill {SY1} {SY3} {SY2} {SY1+15} {SY3+16} {SY2+15} minecraft:magma_block replace minecraft:snow
+> fill {SY1+16} {SY3} {SY2} {SY1+31} {SY3+16} {SY2+15} minecraft:lantern replace minecraft:snow
+> fill {SI1} 50 {SI2} {SI1+15} 66 {SI2+15} minecraft:magma_block replace minecraft:ice
+> fill {SI1+16} 50 {SI2} {SI1+31} 66 {SI2+15} minecraft:lantern replace minecraft:ice
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 1.0
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 > gamerule randomTickSpeed 3
 > say MELTP2 A start
-> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
-> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 A" || true
 > forge tps
 sleep 600
 > forge tps
 capture TA Overall: Mean tick time: ([\d.]+) ms
 > say MELTP2 A end
-> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
-> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 # window B
-> clone {TX-8} {SY-6} {TZ+40} {TX+39} {SY+10} {TZ+71} {TX-8} {SY-6} {TZ-8}
-> clone {F1-8} 50 {F3+40} {F1+39} 66 {F3+71} {F1-8} 50 {F3-8}
-> fill {TX} {SY-6} {TZ} {TX+15} {SY+10} {TZ+15} minecraft:magma_block replace minecraft:snow
-> fill {TX+16} {SY-6} {TZ} {TX+31} {SY+10} {TZ+15} minecraft:lantern replace minecraft:snow
-> fill {F1} 50 {F3} {F1+15} 66 {F3+15} minecraft:magma_block replace minecraft:ice
-> fill {F1+16} 50 {F3} {F1+31} 66 {F3+15} minecraft:lantern replace minecraft:ice
+> clone {SY1-8} {SY3} {SY2+40} {SY1+39} {SY3+16} {SY2+71} {SY1-8} {SY3} {SY2-8}
+> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
+> fill {SY1} {SY3} {SY2} {SY1+15} {SY3+16} {SY2+15} minecraft:magma_block replace minecraft:snow
+> fill {SY1+16} {SY3} {SY2} {SY1+31} {SY3+16} {SY2+15} minecraft:lantern replace minecraft:snow
+> fill {SI1} 50 {SI2} {SI1+15} 66 {SI2+15} minecraft:magma_block replace minecraft:ice
+> fill {SI1+16} 50 {SI2} {SI1+31} 66 {SI2+15} minecraft:lantern replace minecraft:ice
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 0.8
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 > gamerule randomTickSpeed 15
 > say MELTP2 B start
-> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
-> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 B" || true
 > forge tps
 sleep 600
 > forge tps
 capture TB Overall: Mean tick time: ([\d.]+) ms
 > say MELTP2 B end
-> cdevtest count {TX-8} {SY-6} {TZ-8} {TX+39} {SY+10} {TZ+23} minecraft:snow
-> cdevtest count {F1-8} 50 {F3-8} {F1+39} 66 {F3+23} minecraft:ice
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 100 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 0.8
 > gamerule randomTickSpeed 3
 count verb=count .*\bn=[1-9] >= 8
@@ -1075,8 +1075,8 @@ look SQ-MELT-P2: per window, snow and ice lost (count at start minus end, from t
 > pbot remove mp6
 > pbot remove mp7
 > pbot remove mp8
-> forceload remove {TX-16} {TZ-16} {TX+47} {TZ+79}
-> forceload remove {F1-16} {F3-16} {F1+47} {F3+79}
+> forceload remove {TX-64} {TZ-64} {TX+63} {TZ+127}
+> forceload remove {F1-64} {F3-64} {F1+63} {F3+127}
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No entity was found)
 
 @@section 3

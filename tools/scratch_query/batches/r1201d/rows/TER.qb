@@ -103,11 +103,11 @@ look no grass slab around the walls; the large-ruins cluster looks the same (ST-
 ## SQ-TER-06 | ocean geodes covered in the floor block (floorPatch SWAP)
 @phase long
 @group B
-@commands Chunky r 300 over deep ocean; `/locate feature` is not available, so fly the floor (spectator) over 5 geode spots (`/locate biome minecraft:deep_ocean`, look for calcite / basalt)
-@pass `SWAP` (default): no basalt or calcite showing; geodes that reach the floor are mounds of the floor's own sand / gravel, amethyst only in the opening; then set `floorPatch = "CUT"`, restart, a fresh square: geodes cut flush, rim in the floor block; prismarine geodes (Geode Plus) untouched in both (ST-305)
+@commands Chunky r 300 over the deep ocean nearest 0 0; two `/place feature minecraft:amethyst_geode` at the default share, counted under y 20; then stayShare 1.0 and `zfw geode 36` (tools/farm_worldgen_probe.js): each site's geode placed 7 under its own sea floor, so its points stand in rock and its top breaks the floor
+@pass default share: `#minecraft:crystal_sound_blocks` counted under y 20 (moved down); stayShare 1.0: `PASS SQ-GE-04` (at least half of the ocean sites place, all at their own height) and `PASS SQ-GE-05` (no calcite or basalt under the water above the old floor, `SWAP`); LOOK by client fly: mounds of the floor's own sand or gravel, amethyst only in the opening; prismarine geodes (Geode Plus) untouched (ST-305; `CUT` is SQ-TER-06b)
 @fails basalt still showing: `floorPatch` OFF or the RETURN injector failed (mixin error in latest.log); air pocket under water: `patchColumn` water rule
 @from batches/r1031/w3_terrain.qb
-@reviewed 2026-12-22
+@reviewed 2026-12-23
 > execute positioned 0 70 0 run locate biome minecraft:deep_ocean
 waitlog nearest minecraft:deep_ocean is at 300
 capture GO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -131,19 +131,22 @@ expect Placed "?minecraft:amethyst_geode
 expect verb=count block=#minecraft:crystal_sound_blocks n=[1-9]
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.ocean_geodes stayShare 1.0
 waitlog \[creativecommon\] creativeworldgen-common.toml reloaded 30
-# r1222 step 8 (r1222wg: 9 of 9 'Failed to place feature' at y 34 / 28 / 22): the kept half runs on the worldgen probe's
-# grid (tools/farm_worldgen_probe.js `zfw geode`, 36 sites 32 apart, each at its own floor), gated on a placed site
+# 2026-12-23: the kept geodes that "did not place" (r1222wg 9 of 9, r1222fx 26 of 27) were vanilla's own refusal: GeodeFeature
+# gives up when more than one of its points is in water or air, and the points sit 4 to 6 blocks above the origin; the row
+# and the probe put the origin 4 under the floor, so the points were in the sea. The probe now goes 7 under the lowest
+# floor there. Not a product drop: OceanGeodes only hands a kept geode on to vanilla's place
 > forceload add {GO1-112} {GO3-112} {GO1+112} {GO3+112}
 sleep 60
 > execute positioned {GO1} 0 {GO3} run zfw geode 36
 waitlog \[zfw\] geode done 600
 expect \[zfw\] geode cfg on true .*stayShare 1(\.0)? ->
-expect \[zfw\] geode site ocean \{.*"placed":"true","top":[2-9]\d(\.0)?,
+expect \[zfw\] PASS SQ-GE-04 kept ocean geodes place at their own height
+expect \[zfw\] PASS SQ-GE-05 no calcite or basalt seen from the water above the old sea floor \(floorPatch SWAP\)
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.ocean_geodes stayShare 0.1
 waitlog \[creativecommon\] creativeworldgen-common.toml reloaded 30
 > forceload remove {GO1-112} {GO3-112} {GO1+112} {GO3+112}
 reject verb=\S+ .*done=0
-look moved: a crystal_sound_blocks count of 1 or more under y 20 for the two default-share geodes (1 in 100 that both keep their height: rerun); kept: the `[zfw] geode site ocean` lines with "placed":"true" and a top of 20 or more (stayShare 1.0); SWAP itself (no basalt or calcite showing from the water, sand or gravel mounds, amethyst only in the opening) is the client fly of those x z spots (ST-305)
+look SWAP seen by a client fly over the x z of the `[zfw] geode site ocean` lines with "placed":"true" (ST-305): sand or gravel mounds, amethyst only in the opening; a failed crystal_sound_blocks count for the two default-share geodes is a 1 in 100 roll that both kept their height: rerun
 
 ## SQ-TER-07 | ported structure datapacks stay in terrain_adaptation/soft and template_trim; absent-mods list drops them
 @phase worldgen

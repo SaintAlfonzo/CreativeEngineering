@@ -31,7 +31,7 @@ import java.util.regex.Pattern;
  * {"screen_info": true}                                READ screen_info &lt;class&gt; title "&lt;title&gt;"
  * {"slot_item": N}                                     READ slot_item N &lt;id&gt; x&lt;count&gt; [nbt &lt;snbt&gt;] | empty
  *                                                      (slot of the open container, else player inventory index)
- * {"tooltip_text": "&lt;id&gt;" | {"slot": N} | "held",     READ tooltip_text &lt;id&gt; &lt;i&gt;: &lt;line&gt;   one per line
+ * {"tooltip_text": "&lt;id&gt;" | {"slot": N} | "held" | "jei",  READ tooltip_text &lt;id&gt; &lt;i&gt;: &lt;line&gt;   one per line
  *  "shift", "ctrl", "alt", "advanced", "nbt", "count",   (the final lines: after GatherComponents, so Quark's
  *  "gather": false reads the ItemTooltipEvent lines only)  saturation word and render-time edits are in)
  * {"player_pos": true}                                 READ player_pos x y z yaw pitch ground dim
@@ -240,6 +240,12 @@ final class Reads {
 		if (arg.isJsonObject()) return slotStack(mc, arg.getAsJsonObject().get("slot").getAsInt()).copy();
 		String s = arg.getAsString();
 		if (s.equals("held")) return mc.player.getMainHandItem().copy();
+		if (s.equals("jei")) {
+			if (!net.minecraftforge.fml.ModList.get().isLoaded("jei")) throw new Steps.StepFailed("JEI not loaded");
+			ItemStack st = com.SaintAlfonzo.cdevcapture.compat.CaptureJeiPlugin.underMouse();
+			if (st.isEmpty()) throw new Steps.StepFailed("tooltip_text jei: no JEI list entry under the mouse (hover {\"jei\": id} in the same request)");
+			return st.copy();
+		}
 		return Steps.stack(s, count, null);
 	}
 }

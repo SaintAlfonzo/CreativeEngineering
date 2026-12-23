@@ -155,45 +155,50 @@ look at least half the eugene:undead_castle lines end "-> kept" across both squa
 @fails much slower: spans read too many columns; check which structures log footprints under `log = ALL` and narrow `rigid()`
 @superseded perf timing: SQ-WGP-07 runs the same pregen
 
-## SQ-EF-08 | metas inland build with short parts; at the beach not placed; survive a restart
+## SQ-EF-08 | metas near a coast keep their parts off it and keep what fitted; built and reloaded after a restart
 @group B
-@commands toml `[worldgen.meta_structures] log = true`; locate the beach nearest 1792 -2208, then the plains nearest that beach (inland, next to the coast); forceload both and wait for the replies; `/place structure creativeworldgen:meta/farmers_camp` (then `house_camp`, `ruin_scatter`) on the plains spot and `farmers_camp` on the beach, each reply waited for; then save, stop, start, rejoin a built one
-@pass inland: the meta builds (`Generated structure` reply), its meta log line has `short:` for a part that met the coast (look); at the beach: `not placed, no anchor fits` as before; any `dropped K of N parts` earth-fill line names satellite ids; after the restart the meta loads with no error and `/locate structure` finds it (ST-241)
-@fails meta still `not placed`: `keepShortParts` false in the toml; error on load: `MetaStructure.withParts` index ranges
+@commands toml `[worldgen.meta_structures] log = true`; locate the beach nearest 1792 -2208; `/cdevtest metaparts` over 27 x 27 chunks around it (natural starts, no terrain): each meta part against `creativeworldgen:coast_river`; the plains nearest that beach forceloaded, `/place structure` of `creativeworldgen:meta/farmers_camp`, `house_camp` and `ruin_scatter` there; save, restart, `metaparts` again and `/locate structure creativeworldgen:meta/farmers_camp`
+@pass at least one part of a meta outside `meta/coast_ok` with the coast within 96 blocks and hits=0, no such part with hits above 0, a coast meta (beached shipwrecks) with hits above 0 (the reader sees the coast); a `short:` line (a meta short of a part is still built, or falls back when nothing fitted); the three inland metas answer `Generated structure`; after the restart the same number of metas and parts, no MetaStructure error, and locate finds a natural farmers_camp (ST-241)
+@fails hits on a meta outside coast_ok: `avoidCoasts` false in the toml, MetaStructure.reaches; no `short:` line: `keepShortParts` false; other counts or an error after the restart: `MetaStructure.withParts` index ranges, Index load
 @from batches/r1031/w1_earthfill.qb
-@reviewed 2026-12-22
-# r1222 prep (2026-12-22), third fault rewrite: r1210u and r1210ur (row log perf/runs/r1210ur/s04_res/rows/SQ-EF-08.log)
-# hold no reply to the forceloads and no /place reply: 1107 lines, all Worker-Main chunk generation after the first,
-# the row ended 94 s in. The 192-chunk inland box generates on the server thread (as SQ-EFB-14, SQ-FSD-05), so the
-# fixed sleeps ended before the console reached the commands. Now every forceload and /place waits for its reply.
-# The old inland spots (1762 -3249) were 1000 blocks from the beach, so no part could meet a coast (ST-241 wants about
-# 40 blocks from a beach): the row locates the beach and the plains next to it instead. `short:` is a look (a meta
-# whose parts all fit is no failure); the gates are the replies, a built inland meta and the beach `not placed`.
+@reviewed 2026-12-23
+# 2026-12-23 rewrite (r1222fx: the beach /place built too): the coast half cannot be tested with /place. Since 2026-12-02
+# (PlaceCommandMetaMixin, MetaStructure.ANY_BIOME) the command skips the parts' biome lists and the coast rule, like
+# vanilla's own /place ignores biomes. The rule is read on natural starts instead. r1222fx world: shipwreck_graveyard on the
+# beach (chunk 105 -132), witch_coven beside it (115 -125, plains), waystone_ruins (106 -149, 115 -150)
 > execute positioned 1792 100 -2208 run locate biome minecraft:beach
 waitlog nearest minecraft:beach is at|Could not find 300
 capture BE nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> cdevtest metaparts {BE1} {BE3} 13 load
+waitlog verb=metaparts metas=\d+ parts=\d+ bad= 900
+capture MA verb=metaparts metas=(\d+) parts=(\d+) bad=
+expect verb=metaparts meta=\S+ .*exempt=false near=true hits=0
+expect verb=metaparts meta=\S+ .*exempt=true near=true hits=[1-9]
+reject verb=metaparts meta=\S+ .*exempt=false near=\S+ hits=[1-9]
+expect \[meta-structures\] .*short: part
 > execute positioned {BE1} 100 {BE3} run locate biome minecraft:plains
 waitlog nearest minecraft:plains is at|Could not find 300
 capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {BE1-64} {BE3-64} {BE1+64} {BE3+64}
-waitlog Marked \d+ chunks in minecraft:overworld from 900
 > forceload add {PL1-120} {PL3-120} {PL1+119} {PL3+119}
 waitlog Marked \d+ chunks in minecraft:overworld from 900
 > execute positioned {PL1} 100 {PL3} run place structure creativeworldgen:meta/farmers_camp
-waitlog Generated structure|Failed to place structure|That position is not loaded 600
+waitlog Generated structure "creativeworldgen:meta/farmers_camp"|Failed to place structure|That position is not loaded 600
 > execute positioned {PL1} 100 {PL3} run place structure creativeworldgen:meta/house_camp
-waitlog Generated structure|Failed to place structure|That position is not loaded 600
+waitlog Generated structure "creativeworldgen:meta/house_camp"|Failed to place structure|That position is not loaded 600
 > execute positioned {PL1} 100 {PL3} run place structure creativeworldgen:meta/ruin_scatter
-waitlog Generated structure|Failed to place structure|That position is not loaded 600
-> execute positioned {BE1} 100 {BE3} run place structure creativeworldgen:meta/farmers_camp
-waitlog Generated structure|Failed to place structure|That position is not loaded 600
-> forceload remove {BE1-64} {BE3-64} {BE1+64} {BE3+64}
+waitlog Generated structure "creativeworldgen:meta/ruin_scatter"|Failed to place structure|That position is not loaded 600
+count Generated structure "creativeworldgen:meta/(farmers_camp|house_camp|ruin_scatter)" == 3
 > forceload remove {PL1-120} {PL3-120} {PL1+119} {PL3+119}
-reject That position is not loaded
-expect Generated structure "creativeworldgen:meta/(farmers_camp|house_camp|ruin_scatter)"
-expect Failed to place structure
-expect not placed, no (anchor fits|satellite fitted)
-look the [meta-structures] lines of the three plains /place commands: a part that met the coast is logged `short:` and the meta built anyway (ST-241); after this batch: save-all, stop, boot, then "locate structure creativeworldgen:meta/farmers_camp" finds a naturally built one (a /place structure start is never locatable, vanilla) and the boot log has no MetaStructure error (ST-241); any "dropped K of N parts" line names satellite ids
+> save-all flush
+waitlog Saved the game 300
+restart 900
+> cdevtest metaparts {BE1} {BE3} 13 load
+waitlog verb=metaparts metas={MA1} parts={MA2} bad=0 300
+> execute positioned {BE1} 100 {BE3} run locate structure creativeworldgen:meta/farmers_camp
+waitlog The nearest creativeworldgen:meta/farmers_camp is at 900
+bootreject ERROR\].*(MetaStructure|meta-structures|meta_index)
+reject (\[cdevtest\] .*(done=0|error=)|That position is not loaded|Failed to place structure)
+look any "dropped K of N parts" earth-fill line names satellite ids
 
 ## SQ-EF-09 | non-village jigsaws at water lose wet parts only
 @phase long

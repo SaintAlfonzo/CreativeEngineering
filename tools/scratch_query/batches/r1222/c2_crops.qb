@@ -946,60 +946,71 @@ expect \] VD33 villager picked up$
 > forceload remove 226448 52000 226479 52031
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
-## MB-97 | Skylands spring: cows spawn as mooblooms of the 7 spring variants
+## MB-97 | Skylands spring: every cow spawns as a moobloom of the 7 spring variants
 @group B
-@commands `terralith:skylands_spring` located from 0 0; `/cdevtest natspawn` 5000 creature calls with keep; the kept cows and mooblooms listed with NBT
-@pass a `type=moremooblooms:moobloom` natspawn line with n above 0 and no `type=minecraft:cow` line with n above 0 (every cow is a moobloom); LOOK the kept mooblooms' `Variant` values: the 7 spring variants of the skylands spring rule (14.28 / 14.29 % each) in roughly equal numbers
-@fails the pack's per-biome spawn rule for skylands spring (mooblooms.md 4.12, MoobloomSpawns), the biome id; skylands are rare (`worldgen/biomes #3`): a failed locate is a setup fault, not a product one
-@code development/creativeWorldgen/members/mooblooms
+@reviewed 2026-12-23
+@commands `terralith:skylands_spring` located from 0 0; `/cdevtest natspawn` 50000 creature calls in the island layers (y 140 to 256) and 20000 over the whole column, each cow and moobloom listed with position, biome, block and Variant
+@pass moobloom lines in `terralith:skylands_spring` and no `minecraft:cow` line in that biome (100 percent, owner, 2026-12-23); at least 6 of the 7 spring variants among them (14.28 / 14.29 % each). A mob listed in another biome (the ground and caves under the island) is no finding
+@fails the pack's per-biome spawn rule for skylands spring (mooblooms.md 4.9, 4.12, MoobloomSpawns), the biome id; skylands are rare (`worldgen/biomes #3`): a failed locate is a setup fault, not a product one
+@code development/creativeWorldgen/members/mooblooms development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/TestSpawns.java
+# 2026-12-23: the cow of r1222fx never existed. natspawn counted the mob the spawner made, before the swap put a moobloom in
+# its place; the saved world holds a rosebloom at 5290 224 -313, two azaleablooms at y -54 (lush caves below) and no cow.
+# The verb now counts what joined the level (`was=` names a swapped mob) and needs the Devtools jar of 2026-12-23
 pace 0.5
 > gamerule doMobSpawning false
 > execute positioned 0 150 0 run locate biome terralith:skylands_spring
 waitlog (The nearest terralith:skylands_spring is at|Could not find a biome of type "terralith:skylands_spring") 400
 capture SK The nearest terralith:skylands_spring is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {SK1-48} {SK3-48} {SK1+47} {SK3+47}
-sleep 15
+waitlog Marked \d+ chunks in minecraft:overworld from 900
 > setblock {SK1+40} 150 {SK3} minecraft:glass
 > pbot spawn mb97 {SK1+40} 151 {SK3} minecraft:overworld creative
 sleep 5
-> cdevtest natspawn {SK1} {SK3} creature calls=5000 keep
-waitlog verb=natspawn calls=\d+ mobs= 300
-> cdevtest entities {SK1} 160 {SK3} 64 type=moremooblooms:moobloom nbt
-expect verb=natspawn type=moremooblooms:moobloom n=[1-9]
-reject verb=natspawn type=minecraft:cow n=[1-9]
-look the `Variant:` values of the listed mooblooms: 7 spring variants, roughly equal counts
-> execute positioned {SK1} 160 {SK3} run kill @e[type=!minecraft:player,distance=..80]
+# the cows chunk generation made (the other spawn path): every one on the islands should be a moobloom already
+> cdevtest entities {SK1} 224 {SK3} 40 type=minecraft:cow
+> cdevtest natspawn {SK1} {SK3} creature calls=50000 y=140..256 list=minecraft:cow,moremooblooms:moobloom nbt=Variant
+waitlog verb=natspawn calls=50000 mobs= 300
+> cdevtest natspawn {SK1} {SK3} creature calls=20000 list=minecraft:cow,moremooblooms:moobloom nbt=Variant
+waitlog verb=natspawn calls=20000 mobs= 300
+expect verb=natspawn mob=moremooblooms:moobloom pos=\S+ biome=terralith:skylands_spring on=\S+ was=minecraft:cow
+reject verb=natspawn mob=minecraft:cow pos=\S+ biome=terralith:skylands_spring
+shell n=$(grep -oE 'verb=natspawn mob=moremooblooms:moobloom pos=[^ ]+ biome=terralith:skylands_spring .*nbt=[^ ]+' logs/latest.log | grep -oE 'nbt=.*' | sort | uniq -c | tee /dev/stderr | wc -l); [ "$n" -ge 6 ]
+look the variant counts (the `nbt=` values of the skylands_spring lines): 7 spring variants, roughly equal; the `verb=entities` line before the spawner calls: cows from chunk generation, 0 on the islands
 > pbot remove mb97
 > forceload remove {SK1-48} {SK3-48} {SK1+47} {SK3+47}
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## MB-98 | Azaleablooms in lush caves, in the dark too, never another variant
 @group B
-@commands `minecraft:lush_caves` located from 0 20 0; `/cdevtest natspawn` 5000 creature calls with keep in that chunk; the kept mooblooms within 24 blocks of the cave point listed with NBT
-@pass a `type=moremooblooms:moobloom` natspawn line with n above 0; every listed moobloom has `Variant` azaleabloom; LOOK the block under each listed moobloom is moss (never stone or clay)
-@fails azaleabloom spawn pack (lush caves biome tag, spawns_in_dark_on moss), MoobloomSpawns; the 2026-10-11 member build
-@code development/creativeWorldgen/members/mooblooms
+@reviewed 2026-12-23
+@commands `minecraft:lush_caves` located from 0 20 0; `/cdevtest spot` picks the 16 x 16 window with the most open moss floor in that biome; `/cdevtest natspawn` 50000 creature calls in the 10 layers over that floor, each moobloom listed with position, biome, block below and Variant
+@pass mooblooms spawn in `minecraft:lush_caves`, on moss (or, in light, grass), every one an azaleabloom; none on stone, clay or another block
+@fails azaleabloom spawn data (biome modifier azaleabloom_lush_caves, the lush caves rule, spawns_in_dark_on moss), MoobloomSpawns; `spot` n=0: no open moss floor near the located point (setup, take a wider area)
+@code development/creativeWorldgen/members/mooblooms development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/TestSpots.java
+# 2026-12-23: natspawn drew y over the whole column (few hits on a small cave floor) and named the surface biome (ocean); it now
+# takes the layers (y=) and names each mob's own biome. r1222fx world read offline: best chunk -3 -3, 20 moss cells, y -40 to -33
 pace 0.5
 > gamerule doMobSpawning false
 > execute positioned 0 20 0 run locate biome minecraft:lush_caves
 waitlog (The nearest minecraft:lush_caves is at|Could not find a biome of type "minecraft:lush_caves") 400
 capture LC The nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {LC1-48} {LC3-48} {LC1+47} {LC3+47}
-sleep 15
-> fill {LC1+39} {LC2+29} {LC3-1} {LC1+41} {LC2+29} {LC3+1} minecraft:glass
-> fill {LC1+39} {LC2+30} {LC3-1} {LC1+41} {LC2+32} {LC3+1} minecraft:air
-> pbot spawn mb98 {LC1+40} {LC2+30} {LC3} minecraft:overworld creative
+> forceload add {LC1-64} {LC3-64} {LC1+63} {LC3+63}
+waitlog Marked \d+ chunks in minecraft:overworld from 900
+> cdevtest spot {LC1-64} {LC3-64} {LC1+63} {LC3+63} minecraft:moss_block y=-60..50 span=10 air=2 biome=minecraft:lush_caves
+waitlog verb=spot block=minecraft:moss_block .*n=[1-9] 60
+capture MF verb=spot block=minecraft:moss_block x=\S+ z=\S+ x2=\S+ z2=\S+ y=(-?\d+) at=(-?\d+),(-?\d+),(-?\d+)
+# the bot stands 40 above the floor: 24 to 128 blocks from every spawn position
+> fill {MF2-1} {MF3+39} {MF4-1} {MF2+1} {MF3+39} {MF4+1} minecraft:glass
+> fill {MF2-1} {MF3+40} {MF4-1} {MF2+1} {MF3+42} {MF4+1} minecraft:air
+> pbot spawn mb98 {MF2} {MF3+40} {MF4} minecraft:overworld creative
 sleep 5
-> cdevtest natspawn {LC1} {LC3} creature calls=5000 keep
-waitlog verb=natspawn calls=\d+ mobs= 300
-> cdevtest entities {LC1} {LC2} {LC3} 24 type=moremooblooms:moobloom nbt
-expect verb=natspawn type=moremooblooms:moobloom n=[1-9]
-expect verb=entities type=moremooblooms:moobloom
-reject ^(?=.*verb=entities type=moremooblooms:moobloom )(?!.*Variant:\\\"moremooblooms:azaleabloom)
-look each listed moobloom's x y z: the block one below is moss (`/cdevtest state` by hand from the coordinates if unsure)
-> execute positioned {LC1} 64 {LC3} run kill @e[type=!minecraft:player,distance=..80]
+> cdevtest natspawn {MF2} {MF4} creature calls=50000 y={MF1+1}..{MF1+10} list=moremooblooms:moobloom nbt=Variant
+waitlog verb=natspawn calls=50000 mobs= 300
+expect verb=natspawn mob=moremooblooms:moobloom pos=\S+ biome=minecraft:lush_caves on=minecraft:moss_block was=- nbt=moremooblooms:azaleabloom
+reject verb=natspawn mob=moremooblooms:moobloom pos=\S+ biome=minecraft:lush_caves on=(?!minecraft:(moss_block|grass_block) )
+reject verb=natspawn mob=moremooblooms:moobloom pos=\S+ biome=minecraft:lush_caves .*nbt=(?!moremooblooms:azaleabloom)
 > pbot remove mb98
-> forceload remove {LC1-48} {LC3-48} {LC1+47} {LC3+47}
+> forceload remove {LC1-64} {LC3-64} {LC1+63} {LC3+63}
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## MND-42 | Miner's loot in the drop engine: 27 pools, no Miner's drops from bats and spiders without a knife, arthropods with one

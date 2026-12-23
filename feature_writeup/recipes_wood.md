@@ -109,7 +109,8 @@ Dramatic Doors' 2, Supplementaries' 2, Supp Squared's item shelf, Abnormals Deli
 Weathering's bark. Twins: the same shape in oak from the same mod (Every Compat's per mod); bookshelf, ladder,
 beehive, UA's chests -> vanilla; UA boards -> Architect's Palette oak boards; the large and furnace boats -> Boatload's
 oak ones; the item shelf -> Supplementaries' (oak). Every Compat keeps registering the river blocks
-(`config/everycomp-wood_types.toml` unchanged), so worlds that hold them don't lose blocks.
+(`config/everycomp-wood_types.toml` unchanged), so worlds that hold them don't lose blocks. Since the block cut (2026-12,
+perf.md) Every Compat's 57 are no longer registered; old worlds get the driftwood twin (`swaps/block_cuts.json`).
 
 The tree stays and is the **Mulberry tree**: river leaves, sapling, leaf pile, carpet, hedge and Immersive Weathering's
 leaf pile are renamed Mulberry (`namechanges.js`; the potted sapling in `name_rules.json`). Its trunk is oak:
@@ -248,9 +249,12 @@ None.
   mulberry vines; new chunks along a river show the same trees, about 4x as many as before on river banks (8 tries per
   chunk); `zfw rivertrees R` on a river with dry banks places some.
 - [x] **RW-17 Mulberry sapling [scratch server PASSED 2026-10-22, SQ-RW-02, switch off gives river logs]:** bone-meal a Mulberry Sapling -> the oak-trunk tree (Creative Common `MulberrySapling`).
-- [ ] **RW-18 Old river items [block drops: scratch server PASSED 2026-10-22, SQ-RW-03, x5 each / game for the inventory swap]:** `/setblock ~ ~ ~ upgrade_aquatic:river_log` and break it -> an oak log;
-  `/give @s upgrade_aquatic:river_planks 4` -> 4 oak planks in the inventory; same for an Every Compat one
-  (`everycomp:hc/upgrade_aquatic/river_chair` -> Handcrafted oak chair).
+- [ ] **RW-18 Old river items [block drops: scratch server PASSED 2026-10-22, SQ-RW-03, x5 each]:** `/setblock ~ ~ ~ upgrade_aquatic:river_log` and break it -> an oak log;
+  `/give @s upgrade_aquatic:river_planks 4` -> 4 oak planks in the inventory; same for river bark, a river cabinet and a river fence
+  picked up from the ground. Not a grid craft: the swap runs on `PlayerEvents.inventoryChanged` (any filled slot of the player
+  inventory that changes, and every filled slot at login; `server_scripts/other/item_merges.js`). River planks in a chest stay river planks
+  until a player takes them. Every Compat's river items (`everycomp:hc/upgrade_aquatic/river_chair`) are not registered since the
+  block cut ([perf.md](perf.md)): an old world's become the driftwood ones at load (PF-43).
 - [ ] **RW-19 Mulberry names [game]:** the river leaves, sapling, potted sapling, leaf pile, carpet, hedge and the IW
   leaf pile show as Mulberry (Mulberry Leaves, Mulberry Sapling, ...) in hand, JEI and WTHIT; no "River" name left.
 - [ ] **RW-20 Hedge recipe [scratch server PASSED 2026-10-22, SQ-RW-00, one recipe, oak log, x2 / game]:** JEI shows one Mulberry Hedge recipe: Mulberry Leaves over an

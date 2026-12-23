@@ -608,7 +608,8 @@ final class Steps {
 	 * {@code {"slot": N}} (slot index in the open container), {@code {"x": gx, "y": gy}} (GUI coords), {@code {"anchor":
 	 * "gui" | "gui_right" | "center" | "screen", "x": dx, "y": dy}} (offset from that point, whatever the window size),
 	 * {@code {"effect": N}} (the icon of active effect N in an inventory screen's effect column, sorted as drawn; the
-	 * tooltip shows when the column is compact) or {@code "off"}. Math in {@link HoverMath}.
+	 * tooltip shows when the column is compact), {@code {"jei": "<id>"}} (the first entry of that item on the shown page of
+	 * JEI's ingredient list, beside any open screen; search first) or {@code "off"}. Math in {@link HoverMath}.
 	 */
 	static class Hover extends Step {
 		final JsonElement arg;
@@ -621,6 +622,7 @@ final class Steps {
 		@Override
 		boolean tick(CaptureDriver d) {
 			Minecraft mc = d.mc;
+			if (arg.isJsonObject() && arg.getAsJsonObject().has("jei")) return jei(mc, arg.getAsJsonObject().get("jei").getAsString());
 			if (ticks == 0) {
 				if (arg.isJsonPrimitive() && arg.getAsString().equals("off")) {
 					VirtualInput.mouseActive = false;
@@ -671,6 +673,33 @@ final class Steps {
 				note = (note == null || note.isEmpty() ? "" : note + ", ") + "gui " + (int) gx + "," + (int) gy;
 			}
 			return ticks >= 2;
+		}
+
+		/** Tick the JEI entry was found on, -1 before. */
+		private int jeiAt = -1;
+
+		/** Walks the virtual mouse over the window until JEI's own "ingredient under the mouse" is the item; up to 2 s for the list to fill. */
+		private boolean jei(Minecraft mc, String id) {
+			if (jeiAt >= 0) return ticks >= jeiAt + 2;
+			if (!ModList.get().isLoaded("jei")) throw new StepFailed("hover jei: JEI not loaded");
+			if (mc.screen == null) throw new StepFailed("hover jei: no screen open");
+			Window w = mc.getWindow();
+			VirtualInput.mouseActive = true;
+			for (int gy = 4; gy < w.getGuiScaledHeight(); gy += 8) {
+				for (int gx = 4; gx < w.getGuiScaledWidth(); gx += 8) {
+					VirtualInput.mouseX = (gx + 0.5) * w.getScreenWidth() / w.getGuiScaledWidth();
+					VirtualInput.mouseY = (gy + 0.5) * w.getScreenHeight() / w.getGuiScaledHeight();
+					ItemStack st = CaptureJeiPlugin.underMouse();
+					if (st.isEmpty() || !id.equals(String.valueOf(ForgeRegistries.ITEMS.getKey(st.getItem())))) continue;
+					jeiAt = ticks;
+					note = "jei " + id + " at gui " + gx + "," + gy;
+					return false;
+				}
+			}
+			VirtualInput.mouseActive = false;
+			if (ticks >= 40) throw new StepFailed("hover jei: " + id + (CaptureJeiPlugin.listDisplayed()
+					? " is not on the shown page of the JEI list" : ": the JEI list is not shown"));
+			return false;
 		}
 	}
 

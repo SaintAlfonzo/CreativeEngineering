@@ -529,6 +529,9 @@ Not covered offline: anything drawn (board offset, fridge), the corner's GUI on 
   open each door -> each has its own inventory, and the joined edge swings with its door. Stack both to 2-tall -> still
   joined, the top boxes meet. A fridge beside a 2-tall fridge, or two whose handles point away from each other, stay
   apart. Repeat facing another way and with a dyed pair (the joint takes the dye).
+- [ ] **KT-36 Fronts face the player (`kitchen #46`):** place a Cooking for Blockheads counter, cabinet, oven and sink and
+  the Creative Delight oven from all four sides -> doors, handles and oven windows face you, the backsplash is at the
+  far side (SQ-KT-36; CQ-CFS-01 shows a hand-placed oven and counter).
 
 ## 8. History
 
@@ -563,6 +566,9 @@ Not covered offline: anything drawn (board offset, fridge), the corner's GUI on 
   `compartments.json`), config moved to `[cookingforblockheads]`. CD 1.1.0 built, not installed. SQ-CDFO-01 to -03, CQ-CDFO-01.
 - 2026-11-16: double fridges built (2.15, `cooking/kitchen #36`): pairing, mirrored placement, joint pieces; Creative
   Delight built and installed. KT-29, SQ-KT-29, CQ-KT-29.
+- 2026-12-23: counters and ovens looked back to front in the r1222 shots (owner, `kitchen #46`): only the test rows
+  (blocks set facing south, camera on the north side). Placement gives the front to the player in Cooking for
+  Blockheads' code (`BlockKitchen`, facing = opposite of the look) and in Creative Delight's oven. Rows fixed; KT-36.
 
 ## 9. Creative Delight's Cooking for Blockheads compartment (was the blockheadsAdditions member)
 

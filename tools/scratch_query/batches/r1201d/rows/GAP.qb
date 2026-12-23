@@ -282,26 +282,58 @@ look ccaltime date prints the date as SQ-TD-01 describes
 @pass all textured, count unchanged by the sweep; names read Gelatin, Empty Terrarium, Large Flower Box, Smooth Tinted Glass, Salmon Maki Roll Slice, Barbecue Skewer, End Skewer, Improvised Skewer, mod list "Vinery (Creative Brewing)" / "Foundation (Creative Brewing)"; KNOWN: the weathered cardboard box UV is still wrong (generated cube model, scratchpad), record only
 @fails `dust_piles.js` `.textureAll()`, `plate_blocks.js`, `coil_blocks.js`, names.js
 @superseded hand check in feature_writeup/testing/user_checks.md
-## CQ-GAP-02
+## CQ-GAP-02 | JEI hovers: copper pot, botany pot and grape seed lines once each, the seasoning line on a seasoning and none on a seed; Grape Planting text fits
 @family client/world/farming
 @group client
-@commands tooltips (changelog Interface & Tooltips, Botany Pots): hover Botany Pot ("Useful for flowers, not great for crops"), Copper Pot (4 ingredients, cooks some of what a Cooking Pot can), grape seeds that grow on the ground (need a full solid block, not farmland), a seasoning; open the JEI Grape Planting page
-@pass each tooltip reads as written, once, no duplicate line; JEI Grape Planting text fits its box (LOOK; page sized from its text since 2026-12-18)
-@fails Compat / Brewing tooltip scripts, placeable-tooltip helper
-@reviewed 2026-11-16
-do {"tooltip_text": "miners_delight:copper_pot", "expect": "(?i)4 ingredients"}
-do {"tooltip_text": "vinery:red_grape_seeds", "expect": "(?i)full solid block"}
-do {"tooltip_text": "botanypots:black_concrete_botany_pot", "expect": "(?i)Useful for flowers, not great for crops"}
-do {"tooltip": "miners_delight:copper_pot"}
-shot copper_pot
-do {"tooltip": "vinery:red_grape_seeds"}
-shot grape_seeds
+@client true
+@commands survival inventory with JEI beside it (an item search or tooltip is judged only in JEI, never the creative menu; owner, 2026-12-23): search and hover the Copper Pot, the Black Botany Pot, Red Grape Seeds, Cumin Powder and Pepper Powder in JEI's list, the hovered entry's tooltip read as text and shot; open the JEI Grape Planting page
+@pass each hovered entry shows its line, once: Copper Pot "only fits 4 ingredients", botany pot "Useful for flowers, not great for crops", grape seeds "Grows on a full solid block ... not on farmland". Seasoning line: only Barbeque's Delight's six seasonings show one on the item itself (SeasoningItem, PackFlavors.tooltipLine; every other flavor shows only on the flavored food), so Cumin Powder reads "Cumin: +2 saturation", Pepper Powder "Pepper: +2 saturation, ..." and the seeds have none (no seed is a flavor item, flavors.js). LOOK: Grape Planting text fits its box (page sized from its text since 2026-12-18)
+@fails Compat / Brewing tooltip scripts, placeable-tooltip helper; SeasoningItem.appendHoverText and flavors.js for the seasoning line; "hover jei: ... not on the shown page" is the capture driver (needs the Creative Devtools build of 2026-12-23 or newer: hover {"jei": id}, tooltip_text "jei")
+@reviewed 2026-12-23
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+# own floor: the capture world can be a void, and a survival player falls (gotchas.md)
+> gamerule fallDamage false
+> forceload add 97360 0 97375 15
+do {"wait": 20}
+> fill 97360 120 0 97375 124 15 minecraft:air
+> fill 97360 119 0 97375 119 15 minecraft:smooth_stone
+> tp @s 97368.5 120 8.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "copper pot", "expect": "miners_delight:copper_pot"}, {"wait": 10}, {"hover": {"jei": "miners_delight:copper_pot"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "(?i)only fits 4 ingredients"}]
+shot jei_copper_pot hover=jei:miners_delight:copper_pot
+do [{"jei_search": "black botany pot", "expect": "botanypots:black_concrete_botany_pot"}, {"wait": 10}, {"hover": {"jei": "botanypots:black_concrete_botany_pot"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "(?i)Useful for flowers, not great for crops"}]
+shot jei_botany_pot hover=jei:botanypots:black_concrete_botany_pot
+do [{"jei_search": "red grape seeds", "expect": "vinery:red_grape_seeds"}, {"wait": 10}, {"hover": {"jei": "vinery:red_grape_seeds"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "(?i)full solid block.*not on farmland", "reject": ": \\+\\d+ saturation|(seasoning|flavor)\\.[a-z]"}]
+shot jei_grape_seeds hover=jei:vinery:red_grape_seeds
+do [{"jei_search": "cumin powder", "expect": "barbequesdelight:cumin_powder"}, {"wait": 10}, {"hover": {"jei": "barbequesdelight:cumin_powder"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Cumin: \\+2 saturation", "reject": "(seasoning|flavor)\\.[a-z]"}]
+shot jei_cumin hover=jei:barbequesdelight:cumin_powder
+do [{"jei_search": "pepper powder", "expect": "barbequesdelight:pepper_powder"}, {"wait": 10}, {"hover": {"jei": "barbequesdelight:pepper_powder"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pepper: \\+2 saturation", "reject": "(seasoning|flavor)\\.[a-z]"}]
+shot jei_pepper hover=jei:barbequesdelight:pepper_powder
+count READ tooltip_text miners_delight:copper_pot \d+: .*only fits 4 ingredients == 1
+count READ tooltip_text botanypots:black_concrete_botany_pot \d+: .*not great for crops == 1
+count READ tooltip_text vinery:red_grape_seeds \d+: .*full solid block == 1
+count READ tooltip_text barbequesdelight:cumin_powder \d+: Cumin: == 1
+count READ tooltip_text barbequesdelight:pepper_powder \d+: Pepper: == 1
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
 do {"screen": "jei_category:vinery:grape_planting"}
 do {"jei_tab": true, "expect": "vinery:grape_planting"}
 do {"wait": 10}
 shot jei_grape_planting
 do {"screen": "close"}
-look each tooltip line once, no duplicate (shots); a seasoning hovered by hand; JEI Grape Planting text fits its box
+> fill 97360 119 0 97375 119 15 minecraft:air
+> forceload remove 97360 0 97375 15
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look jei_* shots: the tooltip hangs on the JEI list entry, each line once; jei_grape_planting: the text fits its box
 ## CQ-GAP-03
 @group client
 @commands Hostile Delight / Delight leftovers: hover Rotten Ham and Cooked Rotten Ham (no raw or cooked meat food-type line), eat one, feed a dog Rotten Flesh and Rotten Ham

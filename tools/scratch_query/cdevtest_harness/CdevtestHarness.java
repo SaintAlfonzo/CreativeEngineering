@@ -129,6 +129,10 @@ public class CdevtestHarness {
 		eq("tally order", st.rows().keySet(), "[minecraft:dolphin, minecraft:squid]");
 		eq("tally mobs", st.mobs(), 4);
 		eq("tally empty pct", new SpawnTally.Row().pct(), 0.0);
+		eq("band", java.util.Arrays.toString(GroundJudge.bestBand(new int[]{1, 0, 5, 4, 0, 6}, 2)), "[2, 9]");
+		eq("band whole", java.util.Arrays.toString(GroundJudge.bestBand(new int[]{1, 0, 5}, 99)), "[0, 6]");
+		eq("band empty", java.util.Arrays.toString(GroundJudge.bestBand(new int[]{0, 0}, 1)), "[0, 0]");
+		eq("range", java.util.Arrays.toString(GroundJudge.range("y", "-60..20")), "[-60, 20]");
 		System.out.println(fail == 0 ? "PASS " + pass : "FAILED " + fail + " of " + (pass + fail));
 		System.exit(fail == 0 ? 0 : 1);
 	}

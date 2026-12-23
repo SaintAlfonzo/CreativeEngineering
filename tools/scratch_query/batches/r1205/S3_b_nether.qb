@@ -160,31 +160,33 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## SQ-NW-05 | Red roof castle: magma where the netherrack was
 @family server/worldgen/structures
 @group B
-@commands castle located from 0 0; box from `under`; 64 x 64 x 64 from the box floor: netherrack, magma
-@pass NW-07: netherrack n=0, magma_block above 0
-@fails the castle's template swap (netherrack -> magma)
-@jars creativeworldgen creativecommon
+@commands castle located from 0 0; the start that holds it, by `under` (its `parts=` names the castle, on its own or inside a meta structure); 64 x 64 x 64 from that start's floor around the located point: netherrack, magma
+@pass a start whose `id` or `parts` is `eugene:red_roof_castle` where locate pointed; NW-07: netherrack n=0, magma_block above 0
+@fails no such start (`starts=` and the `parts=` of the starts printed say what stands there instead): MetaSlots.locateAt, PlacementPriority; netherrack left: the castle's template swap (netherrack -> magma)
+@jars creativeworldgen creativecommon creativedevtools
 @code tools/gen_nether_worldgen.py kubejs/generation_scripts/worldgen/nether_worldgen_rules.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen
 @sources feature_writeup/nether_worldgen.md
-@reviewed 2026-12-22
+@reviewed 2026-12-23
 @from NW-07
 @absent eugene:red_roof_castle (structure, not in the registry dump)
+# 2026-12-23: locate was right. The r1222fx world, read offline: the castle's 16 pieces are the start
+# creativeworldgen:meta/town_villages at chunk -29 33 (the castle won the slot, the meta took it over as its anchor), with 3
+# magma blocks at -442..-440 110 523 and no netherrack. The row only knew the fortified_ruins and fortified_camps metas;
+# `under` prints a meta's structures since then (Devtools jar of 2026-12-23), so any meta or the bare castle passes
 pace 0.5
 > gamerule doMobSpawning false
 > execute positioned 0 70 0 run locate structure eugene:red_roof_castle
 waitlog (The nearest eugene:red_roof_castle is at|Could not find a structure of type "eugene:red_roof_castle") 900
 capture NE The nearest eugene:red_roof_castle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-# r1222 prep (2026-12-22), rewrite after r1210u s26 (perf/runs/r1210u/s26_res/rows/SQ-NW-05.log, 21 lines): after the
-# locate the log holds no reply to the forceload, tickwarp or under: the 4 x 4 chunks 672 blocks out generate on the
-# server thread, and pace 0.5 plus sleep 10 ended the row first (as SQ-EFB-14). Each step now waits for its reply.
+# the 4 x 4 chunks generate on the server thread: every step waits for its reply (r1210u s26)
 > forceload add {NE1-32} {NE3-32} {NE1+31} {NE3+31}
 waitlog Marked \d+ chunks in minecraft:overworld from 900
 > cdevtest tickwarp 100
 waitlog \[cdevtest\] verb=tickwarp end= 120
-# r1222wg judge 2026-12-23: the located castle is the anchor of creativeworldgen:meta/fortified_ruins (under read starts=0)
 > cdevtest under {NE1} {NE3} 2 -
 waitlog \[cdevtest\] verb=under done= 300
-capture NEB id=(?:eugene:red_roof_castle|creativeworldgen:meta/fortified_(?:ruins|camps)) chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
+expect verb=under id=(eugene:red_roof_castle |\S+ .*parts=\S*eugene:red_roof_castle)
+capture NEB verb=under id=(?:eugene:red_roof_castle|(?=.*parts=\S*eugene:red_roof_castle)\S+) chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
 > cdevtest count {NE1-32} {NEB2+0} {NE3-32} {NE1+31} {NEB2+63} {NE3+31} minecraft:netherrack
 > cdevtest count {NE1-32} {NEB2+0} {NE3-32} {NE1+31} {NEB2+63} {NE3+31} minecraft:magma_block
 reject verb=count block=minecraft:netherrack n=[1-9]

@@ -106,4 +106,27 @@ public final class GroundJudge {
 		if (out.isEmpty()) throw new TestArgs.Bad("missing ids");
 		return out;
 	}
+
+	/** The band of {@code span} layers holding the most: {bottom index, sum}; the lowest band wins a tie. */
+	public static int[] bestBand(int[] perLayer, int span) {
+		int sum = 0, best = 0, at = 0;
+		for (int i = 0; i < perLayer.length; i++) {
+			sum += perLayer[i];
+			if (i >= span) sum -= perLayer[i - span];
+			if (sum > best) {
+				best = sum;
+				at = Math.max(0, i - span + 1);
+			}
+		}
+		return new int[]{at, best};
+	}
+
+	/** "A..B" as {A, B} (A at most B). */
+	public static int[] range(String key, String v) {
+		java.util.regex.Matcher m = java.util.regex.Pattern.compile("(-?\\d{1,4})\\.\\.(-?\\d{1,4})").matcher(v);
+		if (!m.matches()) throw new TestArgs.Bad(key + " needs A..B: " + v);
+		int a = Integer.parseInt(m.group(1)), b = Integer.parseInt(m.group(2));
+		if (a > b) throw new TestArgs.Bad(key + " is empty: " + v);
+		return new int[]{a, b};
+	}
 }

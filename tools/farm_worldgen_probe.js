@@ -373,7 +373,14 @@ function zfwGeode(server, level, src, n) {
 		var floor = level.getHeight(ZFW_Heightmap.OCEAN_FLOOR, sx, sz)
 		var ocean = level.getBiome(zfwPos(sx, floor, sz)).tags().anyMatch(t => t.equals(ZFW_BiomeTags.IS_OCEAN))
 		var kind = ocean ? (prism && tried % 4 == 0 ? 'prism' : 'ocean') : 'land'
-		var origin = zfwPos(sx, floor - (ocean ? 4 : 20), sz)
+		// GeodeFeature gives up when more than invalidBlocksThreshold (1) of its points stands in air or water, and its points
+		// are 4 to 6 blocks up from the origin on every axis (outer_wall_distance): under water the origin must be 7 below the
+		// lowest floor there. floor - 4 puts them in the sea, where vanilla refuses the geode
+		var low = floor
+		for (var ox = 3; ox <= 7; ox++) for (var oz = 3; oz <= 7; oz++) low = Math.min(low, level.getHeight(ZFW_Heightmap.OCEAN_FLOOR, sx + ox, sz + oz))
+		var origin = zfwPos(sx, ocean ? low - 7 : floor - 20, sz)
+		var floors = {}
+		for (var fx = sx - 18; fx <= sx + 18; fx++) for (var fz = sz - 18; fz <= sz + 18; fz++) floors[fx + ',' + fz] = level.getHeight(ZFW_Heightmap.OCEAN_FLOOR, fx, fz)
 		var g = kind == 'prism' ? prism : amethyst
 		var blocks = kind == 'prism' ? [zfwBlock('geode:budding_prismarine'), ZFW_Blocks.CALCITE, ZFW_Blocks.SMOOTH_BASALT] : shell
 		// natural geodes are common in a full-height 36 x 36 column: keep only the blocks this placement added
@@ -381,22 +388,33 @@ function zfwGeode(server, level, src, n) {
 		zfwScan(level, sx - 18, sx + 18, sz - 18, sz + 18, blocks).forEach(b => { before[b.x + ',' + b.y + ',' + b.z] = true })
 		var ok = g.cf.place(level, gen, level.random, origin)
 		var got = zfwScan(level, sx - 18, sx + 18, sz - 18, sz + 18, blocks).filter(b => !before[b.x + ',' + b.y + ',' + b.z])
-		var maxY = -999, water = 0
+		var maxY = -999, water = 0, sticks = 0
 		got.forEach(b => {
 			if (b.y > maxY) maxY = b.y
 			var bp = zfwPos(b.x, b.y, b.z)
-			if (!level.getFluidState(bp.above()).isEmpty()) water++
+			if (level.getFluidState(bp.above()).isEmpty()) return
+			water++
+			// calcite or basalt right under the water, above the old sea floor: what floorPatch SWAP and CUT take away
+			if (b.y >= floors[b.x + ',' + b.z] && zfwIsAny(level.getBlockState(bp), [ZFW_Blocks.CALCITE, ZFW_Blocks.SMOOTH_BASALT])) sticks++
 		})
-		var row = { x: sx, z: sz, floor: floor, origin: origin.getY(), placed: String(ok), top: got.length ? maxY : null, exposed: water > 0 }
+		var row = { x: sx, z: sz, floor: floor, origin: origin.getY(), placed: String(ok), top: got.length ? maxY : null, exposed: water > 0, sticks: sticks }
 		res[kind].push(row)
 		console.info('[zfw] geode site ' + kind + ' ' + JSON.stringify(row))
 	}
 	var oc = res.ocean.filter(r => r.top != null), moved = oc.filter(r => r.top <= top)
-	zfwCheck('SQ-GE-01 ocean amethyst geodes moved under y ' + top, oc.length > 0 && moved.length >= Math.ceil(oc.length * 0.75),
+	if (wg.stayShare.get() >= 1) {
+		// every ocean geode keeps its height: most sites place (caves and aquifers can still refuse one), near the origin
+		var kept = oc.filter(r => r.top >= r.origin)
+		zfwCheck('SQ-GE-04 kept ocean geodes place at their own height', oc.length * 2 >= res.ocean.length && oc.length > 0 && kept.length == oc.length,
+			kept.length + ' of ' + oc.length + ' placed at their height (' + res.ocean.length + ' sites)')
+		var stuck = oc.filter(r => r.sticks > 0)
+		zfwCheck('SQ-GE-05 no calcite or basalt seen from the water above the old sea floor (floorPatch ' + wg.floorPatch.get() + ')', stuck.length == 0,
+			stuck.length + ' of ' + oc.length + ' sites: ' + stuck.map(r => r.x + ' ' + r.origin + ' ' + r.z + ' n=' + r.sticks).join(', '))
+	} else zfwCheck('SQ-GE-01 ocean amethyst geodes moved under y ' + top, oc.length > 0 && moved.length >= Math.ceil(oc.length * 0.75),
 		moved.length + ' of ' + oc.length + ' placed (' + res.ocean.length + ' sites; the rest kept their height: stayShare, or did not place in water)')
 	// water above a shell block is often an aquifer or cave under the ocean, not the sea: the check is the top
 	var reach = moved.filter(r => r.top > r.floor - wg.clearance.get())
-	zfwCheck('SQ-GE-01 moved ocean geodes never reach the sea floor', reach.length == 0,
+	if (wg.stayShare.get() < 1) zfwCheck('SQ-GE-01 moved ocean geodes never reach the sea floor', reach.length == 0,
 		reach.length + ' reach it; ' + moved.filter(r => r.exposed).length + ' touch water (aquifers, caves)')
 	var ld = res.land.filter(r => r.top != null)
 	zfwCheck('SQ-GE-02 land geodes keep their height', ld.every(r => r.top >= r.origin - 8), ld.length + ' land geodes: '

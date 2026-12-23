@@ -32,9 +32,11 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import java.util.function.Supplier;
@@ -177,8 +179,8 @@ final class TestData {
 		c.emit(c.line().kv("text", text).kv("n", n).kv("shown", Math.min(n, max)));
 	}
 
-	/** rdetail TEXT [max=40]: serializer, result, ingredients (smithing base / addition and an IE sawmill input when
-	 * getIngredients is empty); extra "part=" lines for rolled results, fluids with amounts, number getters, a
+	/** rdetail TEXT [max=40]: serializer, result, ingredients (smithing base / addition, an IE sawmill or arc furnace input
+	 * when getIngredients is empty); extra "part=" lines for an arc furnace's additives (every accepted item), rolled results, fluids with amounts, number getters, a
 	 * sequenced assembly's start and steps, and public tool / ingredient / side fields (CD skewering). */
 	private static void rdetail(TestCtx c) {
 		String text = text(c);
@@ -196,6 +198,8 @@ final class TestData {
 			if (ins.isEmpty()) ins.addAll(hiddenIngredients(r));
 			c.emit(c.line().kv("id", id).kv("serializer", serializer(r)).kv("result", result(r))
 					.kv("ingredients", ins.isEmpty() ? "-" : String.join(",", ins)));
+			String additives = additives(r);
+			if (additives != null) c.emit(c.line().kv("id", id).kv("part", "additives").kv("value", additives));
 			String fluids = fluids(r);
 			if (fluids != null) c.emit(c.line().kv("id", id).kv("part", "fluids").kv("value", fluids));
 			List<String> nums = new ArrayList<>();
@@ -244,7 +248,8 @@ final class TestData {
 
 	/**
 	 * Inputs of recipes whose getIngredients() is empty: vanilla smithing ({@code UpgradeRecipe} base and addition,
-	 * private fields read by SRG name), recipes with an {@code input} Ingredient field (IE sawmill) and recipes with an
+	 * private fields read by SRG name), recipes with an {@code input} Ingredient field (IE sawmill; IE arc furnace, whose
+	 * IngredientWithSize prints as "input:NxINGREDIENT") and recipes with an
 	 * {@code inputs} array of counted ingredients (IE blueprint, printed "NxINGREDIENT").
 	 */
 	private static List<String> hiddenIngredients(Recipe<?> r) {
@@ -262,12 +267,31 @@ final class TestData {
 		}
 		Object g = field(r, "input");
 		if (g instanceof Ingredient ing) out.add("input:" + ingredient(ing));
+		else if (g != null && call(g, "getBaseIngredient") instanceof Ingredient base) out.add("input:" + call(g, "getCount") + "x" + ingredient(base));
 		if (field(r, "inputs") instanceof Object[] counted) {
 			for (Object in : counted) {
 				if (call(in, "getBaseIngredient") instanceof Ingredient base) out.add(call(in, "getCount") + "x" + ingredient(base));
 			}
 		}
 		return out;
+	}
+
+	/**
+	 * An IE arc furnace's {@code additives} (IngredientWithSize[]), or null: equal ones summed, "N*COUNTxA/B/C" with every
+	 * accepted item id sorted (RC-70: a tag's modded members have to show, so no "/+N").
+	 */
+	private static String additives(Recipe<?> r) {
+		if (!(field(r, "additives") instanceof Object[] adds) || adds.length == 0) return null;
+		Map<String, Integer> by = new LinkedHashMap<>();
+		for (Object a : adds) {
+			if (!(call(a, "getBaseIngredient") instanceof Ingredient base)) continue;
+			TreeSet<String> ids = new TreeSet<>();
+			for (ItemStack st : base.getItems()) ids.add(TestCtx.key(st.getItem()));
+			by.merge(call(a, "getCount") + "x" + (ids.isEmpty() ? "empty" : String.join("/", ids)), 1, Integer::sum);
+		}
+		List<String> out = new ArrayList<>();
+		by.forEach((k, n) -> out.add(n + "*" + k));
+		return out.isEmpty() ? null : String.join(",", out);
 	}
 
 	/**

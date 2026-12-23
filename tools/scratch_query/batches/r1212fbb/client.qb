@@ -113,9 +113,9 @@ look FBB-34 owner: assets_cache_reuse shows the textured Frostbitten; the launch
 ## FBB-35 | Offline, no cache: the game loads, one chat warning names the cache folder, a log line
 @group client own launch L3 (bare Frostbitten serve of the header: cache removed, `[assets] offline = true`; never the shared list)
 @client true
-@commands launch L3 (cache removed, `[assets] offline = true`); boot log reads; the world loads; chat read after 5 s; a Frostbitten summoned and shot
-@reviewed 2026-12-17
-@pass FBB-35: a `FrostbittenAssets` line reports that the assets are unavailable (offline); the client reaches the world (the driver serves); a chat line naming frostbittenbackport_assets at the world join and no second one during the row (summon, resource use); no crash, the freezing particle spawns with vanilla sprites (creative-split #22); LOOK: the Frostbitten renders with the missing texture and the game is otherwise normal
+@commands launch L3 (cache removed, `[assets] offline = true`); boot log reads; the world loads; chat read after 5 s; a Frostbitten summoned at dusk (not burning) and shot, then shot again burning at noon
+@reviewed 2026-12-23
+@pass FBB-35: a `FrostbittenAssets` line reports that the assets are unavailable (offline); the client reaches the world (the driver serves); a chat line naming frostbittenbackport_assets at the world join and no second one during the row (summon, resource use); no crash, the freezing particle spawns with vanilla sprites (creative-split #22); the mob's Fire tag reads 0 or less at dusk and above 0 at noon; the log names the missing texture file; LOOK: the same flat magenta and black limbs in both shots (the missing texture, no file offline), the noon one with normal fire over them, and the game is otherwise normal. With the assets present the same burning mob is textured (FBB-33 at noon, FBB-37 at night)
 @fails the fetcher's failure path (must not throw out of the resource reload), the one-time warning (ClientPlayerNetworkEvent.LoggingIn or the first world join), FBConfig client spec ([assets] offline)
 bootexpect (?i)FrostbittenAssets.*(offline|unavailable|could not|failed|skipp)
 do {"macro": "clean_shot"}
@@ -124,18 +124,28 @@ bootexpect \[CHAT\].*frostbittenbackport_assets
 do {"wait": 100}
 do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
 do {"cmd": "fill 40 100 -3 50 104 10 minecraft:air", "allow_fail": true}
+# creative-split #21 (owner, 2026-12-23): the magenta is the missing texture, not the fire; both states shot. Time 13000: no sun burn, light enough to see
+do {"cmd": "time set 13000"}
 do {"cmd": "summon frostbittenbackport:frostbitten 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c35\"]}"}
 do {"look": {"from": "45.5 101.62 0", "yaw": 0, "pitch": 10}}
 do {"fly": true}
 do {"wait": 40}
 do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
+do {"cmd": "data get entity @e[tag=c35,limit=1] Fire"}
+expect entity data: (-\d+|0)s
 do {"cmd": "particle frostbittenbackport:freezing 45.5 101.5 3 0.5 0.5 0.2 0 60"}
 do {"wait": 5}
 shot assets_offline
+do {"cmd": "time set noon"}
+do {"wait": 60}
+do {"cmd": "data get entity @e[tag=c35,limit=1] Fire"}
+expect entity data: [1-9]\d*s
+shot assets_offline_burning
+expect Failed to load texture: frostbittenbackport:textures/entity/frostbitten\.png
 do {"cmd": "kill @e[tag=c35]", "allow_fail": true}
 do {"macro": "clean_shot_end"}
 reject \[CHAT\].*frostbittenbackport_assets
-look FBB-35 owner: the chat warning reads plainly (names the folder, says it retries next launch); assets_offline shows the missing-texture Frostbitten
+look FBB-35 owner: the chat warning reads plainly (names the folder, says it retries next launch); assets_offline (dusk) and assets_offline_burning (noon) show the same missing-texture Frostbitten, the second with normal fire over it
 
 ## CQ-FBB-35b | Offline retry: the next launch with the network allowed fetches again
 @group client own launch L4 (bare Frostbitten serve of the header, right after L3, no cache, offline back to false; never the shared list)

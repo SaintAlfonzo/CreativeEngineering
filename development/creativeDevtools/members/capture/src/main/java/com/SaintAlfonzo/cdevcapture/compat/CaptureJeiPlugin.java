@@ -106,6 +106,16 @@ public class CaptureJeiPlugin implements IModPlugin {
 		return r.getIngredientFilter().getFilteredItemStacks();
 	}
 
+	/** The item under the mouse in JEI's ingredient list, or empty (the list must be drawn beside an open screen). */
+	public static ItemStack underMouse() {
+		ItemStack st = require().getIngredientListOverlay().getIngredientUnderMouse(VanillaTypes.ITEM_STACK);
+		return st == null ? ItemStack.EMPTY : st;
+	}
+
+	public static boolean listDisplayed() {
+		return require().getIngredientListOverlay().isListDisplayed();
+	}
+
 	private static IJeiRuntime require() {
 		IJeiRuntime r = runtime;
 		if (r == null) throw new IllegalStateException("JEI runtime not available");

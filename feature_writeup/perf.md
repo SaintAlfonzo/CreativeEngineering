@@ -1429,10 +1429,24 @@ Tests:
   `everycomp`, and no tag or recipe load error naming an `everycomp:` id. `/give @p everycomp:q/create_dd/rose_chest`
   fails with an unknown item, while `/give @p everycomp:q/vinery/cherry_chest` and
   `/give @p everycomp:hc/vinery/cherry_counter` work.
-- [ ] **PF-43 State count:** turn on `[debug.block_state_sync] enabled=true` (creativedevtools-common.toml) and boot
+- [x] **PF-43 State count:** turn on `[debug.block_state_sync] enabled=true` (creativedevtools-common.toml) and boot
   once with the old Creative Common and once with the new one -> sum the state column of
   `logs/cdev_block_state_ranges_server.txt` for both. The new file has 613 fewer `everycomp:` blocks and about 30,000
   fewer states (record the exact drop here).
+  **PASS 2026-12-23** (r1222fx, [run doc](testing/scratch_run_2026-12-22.md) 8; old = the deployed 1.3.0 set, new =
+  the pack of that day):
+
+  | Count | Old (1.3.0) | New | Drop |
+  |---|---|---|---|
+  | All blocks | 15,363 | 15,115 | 248 (515 ids gone, 267 new) |
+  | All states | 775,846 | 763,791 | 12,055 net |
+  | `everycomp:` blocks | 929 | 432 | 497 |
+  | `everycomp:` states | | | 27,490 |
+  | D&D rose blocks (`#44`) | 16 | 0 | 16 (769 states) |
+
+  The Every Compat drop is the cut alone: every one of the 497 ids gone is on the cut list, none of the 613 is left, and
+  no `everycomp:` id was added. The other 116 listed ids (Domum Ornamentum cactus) are in neither set (no Domum
+  Ornamentum blocks), so the drop is 497 and not 613. The net total is smaller than 27,490 because other mods added blocks since 1.3.0.
 - [ ] **PF-44 Save swap:** on a copy of `saves/Workspace` (never the original) with the new jar -> the log's
   `[swaps]` lines show the 9 placed ids remapped, a `dummied id(s) in the save handed back` line (the Domum
   Ornamentum cactus ids, dummies in `Workspace`) and no `survivor is not registered`. After a save,

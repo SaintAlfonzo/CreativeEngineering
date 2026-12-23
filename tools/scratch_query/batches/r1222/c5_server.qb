@@ -102,12 +102,18 @@ reject (\[cdevtest\] .*(done=0|error=)|\[zmisc\] (error|.*missing)|Unknown (item
 
 ## SQ-OM-05 | Wine storage kinds and rates: sunny, cold, warm, cellar and their mixes age at the VB-76 rates
 @group A
-@commands `/omprobe setup` builds six wine spots (open and cellar, each plain, with ice, with a heat block), waits 30 s for light, then `/omprobe wine` reads WineYears.storageKind and the rate per spot
+@commands first day of Early Spring at noon (comfortable, 40.9 to 44.5); `/omprobe setup` builds six wine spots (open and cellar, each plain, with ice, with a heat block), waits 30 s for light, then `/omprobe wine` reads WineYears.storageKind and the rate per spot
 @pass every probe check passes (12: kind and rate of six spots): kinds open 0, open + ice 2, open + heat 4, cellar 1, cellar + ice 3, cellar + heat 5; rates 100 / 200 / 75 / 200 / 400 / 150 % (alcohol_part_b.md VB-76: sunny x1.0, cold sunny x2.0, warm sunny x0.75, cellar x2.0, cold cellar x4.0, warm cellar x1.5)
-@fails WineYears.storageKind (sky light, Brewin' climate), VintageClock percents from vinery-common.toml / the pack's [time] master; kind 0 everywhere cold or warm: Brewin's BnCHeatSources.climate missing (the INFO line says so); cellar spots kind 0: light not updated yet, run `/omprobe wine` again
+@fails WineYears.storageKind (sky light, Brewin' climate), VintageClock percents from vinery-common.toml / the pack's [time] master; kind 0 everywhere cold or warm: Brewin's BnCHeatSources.climate missing (the INFO line says so); open + heat kind 0: `HeatRules.kegHeat` / `BlockHeat.kegAt` (one source beside is enough at a comfortable base); cellar spots kind 0: light not updated yet, run `/omprobe wine` again
+@reviewed 2026-12-23
 pace 1
 > forceload add 0 80 223 111
+# r1223: the season is set, the ambient is read
+> time set noon
+> season set EARLY_SPRING
 sleep 3
+> elementstemp 40 -60 90
+expect World 4\d\.\d comfortable .* at 40 -60 90
 > omprobe setup
 waitlog \[omprobe\] done: \d+ pass, \d+ fail 60
 sleep 30

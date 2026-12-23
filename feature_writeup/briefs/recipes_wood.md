@@ -385,7 +385,7 @@ mulberry vines stay. Every recipe that made or used river wood points at oak.
   some mulberry vines; new chunks along a river show the same trees.
 - [ ] **RW-17 River sapling:** bone-meal a river sapling -> an oak-trunk river tree (the Creative Common fix).
 - [ ] **RW-18 Old logs:** break a river log placed before the change (or `/setblock` one) -> drops an oak log; a river
-  planks item in the grid -> oak planks.
+  planks item given to a player -> oak planks in the inventory (no grid craft; the inventory swap, recipes_wood.md RW-18).
 
 ---
 

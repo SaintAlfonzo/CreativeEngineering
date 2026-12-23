@@ -1898,8 +1898,9 @@ its fits waits for the per-fit measurement (ST-240).
   SQ-EF-06.
 - [ ] **ST-241 Meta parts dropped, not the meta [scratch]:** *PASS r1031 (2026-10-31, SQ-EF-08, after a rerun on a coast).* `avoidCoasts` on, `/place structure
   creativeengineering:meta/farmers_camp` (and `house_camp`, `ruin_scatter`) 40 blocks from a beach: the meta builds with
-  fewer satellites (meta log `short:`) instead of `not placed`; at the spawn beach itself (anchor on the coast) still
-  `no anchor fits`. Earth-fill `dropped K of N parts` lines carry the satellite ids; a saved meta reloads (rejoin, no
+  fewer satellites (meta log `short:`) instead of `not placed`. Since 2026-12-02 `/place structure` skips the coast rule
+  (`PlaceCommandMetaMixin`), so a `/place` on the beach builds too: the coast half is read on natural starts
+  (`/cdevtest metaparts`: no part of a meta outside `meta/coast_ok` in `coast_river`). Earth-fill `dropped K of N parts` lines carry the satellite ids; a saved meta reloads (rejoin, no
   error). SQ-EF-08.
 - [ ] **ST-242 Override fixes [scratch]:** *PASS r1031 (2026-10-31, SQ-EF-01).* overrides `["minecraft:village_plains=-1,-1", "village_savanna=-1,-1,-1"]`,
   `log = "ALL"`: plains villages log the size's mound limit (not -1) and can cancel; savanna villages log limit -1, are
@@ -2024,7 +2025,8 @@ Tests:
   `under built floors`; cancels per family against the sim table above.
 - [ ] **ST-305 Geode floor [scratch]:** `SWAP` (default): ocean geodes that reach the floor are mounds of the floor's
   own block with the crystals showing only in the opening; `CUT`: flush with the floor, rim in the floor's block;
-  prismarine geodes untouched in both.
+  prismarine geodes untouched in both. A geode only places when its points (4 to 6 blocks above its origin) stand in
+  rock (vanilla `GeodeFeature`), so one placed by hand needs its origin 7 or more under the floor (2026-12-23, SQ-TER-06).
 
 ### 3.33 Earth fill: water depth 2, sandstone and terracotta bases (added 2026-11-02, TODO `structures/earthfill #19`)
 

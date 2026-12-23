@@ -44,7 +44,9 @@ public final class TestCommand {
 		TestLayers.register();
 		TestJudges.register();
 		TestSpawns.register();
+		TestSpots.register();
 		TestMobs.register();
+		TestCave.register();
 		add("help", c -> {
 			c.args.end();
 			c.emit(c.line().kv("verbs", String.join(",", VERBS.keySet())));

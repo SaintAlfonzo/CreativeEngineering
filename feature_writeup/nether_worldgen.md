@@ -397,7 +397,10 @@ All in a world created after these changes (new chunks only).
 - [ ] **NW-05 Large biomes:** a world of type Large Biomes -> NW-01 holds there too (the `large_biomes` copy).
 - [ ] **NW-06 Bunker:** find an underground bunker (`/locate structure underground_bunkers:underground_bunker`) -> the
   basalt farm room has no nether wart.
-- [ ] **NW-07 Red roof castle:** `/locate structure eugene:red_roof_castle` -> magma where the netherrack was.
+- [ ] **NW-07 Red roof castle:** `/locate structure eugene:red_roof_castle` -> magma where the netherrack was. The castle
+  can stand inside a meta structure (`creativeworldgen:meta/town_villages`, `fortified_ruins`, `fortified_camps`): locate names the castle, the
+  chunk stores the meta. *2026-12-23: r1222fx world at -442 507 read offline: castle there, 3 magma blocks, no
+  netherrack; the row had missed the meta.*
 - [ ] **NW-08 Moonlight flowers:** NW-03's grove -> patches of cornflowers and blue orchids (with ferns and grass);
   no nether sprouts.
 - [ ] **NW-09 Deep layer:** mine around Y -40 for a while (or spectator through caves) -> granite blobs, no breccia

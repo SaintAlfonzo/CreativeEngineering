@@ -1,0 +1,285 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1223 (2026-12-23), leftovers of r1222: Miner's loot after the owner rulings (creativedelight/members #51) and the
+# facing of counters and ovens placed by a player (kitchen #46). Group A superflat (floor top y -61), own area
+# x 226480 to 227231, z 52000 to 52063. Not booted when written.
+
+@@section 1
+@@title r1223: Miner's loot in the drop engine (miners_delight.md MND-30, MND-42)
+@@family server/entities/mobs
+@@feature miners_delight
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativedelight creativeloot creativeatmosphere creativedevtools
+@@sources feature_writeup/miners_delight.md
+@@code kubejs/data/creativedelight/kubejs/miners_delight/loot.js kubejs/data/creativeloot/kubejs/loot/09_drops.js
+
+## MND-42 | Miner's loot in the drop engine: 28 pools, no Miner's drops from bats and spiders without a knife, arthropods with one
+@group A
+@commands `/reload`; `/cdevtest lootroll` 200 rolls of minecraft:entities/bat and minecraft:entities/spider; 200 bats and 10 spiders killed with an empty hand, 200 burning bats with an empty hand, 10 bats and 10 spiders with an iron knife
+@pass the reload logs `[loot-drops] 28 drop pools and 2 shared entries in N tables` (16 Miner's, 9 Creative Delight, cachalot blubber, Creative Atmosphere's goat fur and hoglin hide), no `[loot-drops]` warning, no miners_delight loot modifier error; the loot rolls and the empty-hand kills drop nothing from miners_delight; the knife kills drop miners_delight:arthropod from spiders and exactly 2 bat wings per bat; no bat wing, raw or smoked, without a knife (owner, 2026-12-23)
+@fails Creative Loot drop engine (creativeloot loot/09_drops.js, the Miner's pools moved in members #51), miners_delight global loot modifiers left on
+@code kubejs/data/creativedelight/kubejs/miners_delight kubejs/data/creativeloot/kubejs/loot/09_drops.js
+pace 0.5
+> forceload add 226480 52000 226511 52031
+sleep 3
+> fill 226480 -60 52000 226500 -55 52010 minecraft:air
+> reload
+waitlog \[loot-drops\] \d+ drop pools and \d+ shared entries in \d+ tables 300
+sleep 5
+> cdevtest lootroll minecraft:entities/bat 200
+> cdevtest lootroll minecraft:entities/spider 200
+> cdevtest kill 226484 -60 52004 minecraft:bat n=200
+> cdevtest kill 226484 -60 52004 minecraft:bat n=200 fire
+> cdevtest kill 226484 -60 52004 minecraft:bat n=10 held=farmersdelight:iron_knife
+> cdevtest kill 226488 -60 52004 minecraft:spider n=10
+> cdevtest kill 226492 -60 52004 minecraft:spider n=10 held=farmersdelight:iron_knife
+sleep 10
+expect \[loot-drops\] 28 drop pools and 2 shared entries in \d+ tables
+reject (?i)\[loot-drops\].*warn
+reject (?i)miners_delight.*loot.?modifier.*(error|exception|failed)
+reject verb=lootroll table=minecraft:entities/(bat|spider) .*items=\S*miners_delight:
+expect verb=kill type=minecraft:spider n=10 killed=10 who=fake main=farmersdelight:iron_knife
+expect verb=kill drops=\S*miners_delight:arthropod:\d
+expect verb=kill drops=\S*miners_delight:bat_wing:20\b
+reject verb=kill drops=\S*miners_delight:smoked_bat_wing
+count verb=kill drops=\S*miners_delight: == 2
+count verb=kill type=minecraft:bat n=200 killed=200\b == 2
+> forceload remove 226480 52000 226511 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 2
+@@title r1223: counters and ovens placed by a player (kitchen.md KT-36)
+@@family server/blocks/food
+@@feature kitchen
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/kitchen.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven/OvenBlock.java
+
+## SQ-KT-36 | Counters and ovens placed by a player show their front to the player, from all four sides
+@group A
+@commands a creative bot stands 2 blocks north, east, south and west of a spot, looks at it and places the block with a real use: Cooking for Blockheads counter, cabinet, oven and sink, Creative Delight's oven, the Handcrafted oven and counter, two Redeco counters and a Fantasy's Furniture counter; `/cdevtest state` of each
+@pass every block reads `facing` toward the bot: north when it stood north, east, south, west (the front of each model is its `facing` side: CfB models have the door at north and the backsplash at south, turned by 180 - facing yaw; the client look is CQ-CFS-01)
+@fails getStateForPlacement of the block (must be the opposite of the player's look direction); a mixin on BlockKitchen placement; `use FAIL` or an air state: the bot's click, not the facing
+pace 0.3
+> forceload add 227200 52000 227231 52063
+sleep 3
+> fill 227200 -60 52000 227231 -56 52063 minecraft:air
+> pbot spawn kf36 227204.5 -60 52002.5 minecraft:overworld creative
+sleep 2
+> pbot hold kf36 cookingforblockheads:counter 4
+> tp kf36 227204.5 -60 52002.5 0 30
+> pbot look kf36 0 30
+> pbot use kf36 227204 -61 52004 up
+> cdevtest state 227204 -60 52004
+> tp kf36 227212.5 -60 52004.5 90 30
+> pbot look kf36 90 30
+> pbot use kf36 227210 -61 52004 up
+> cdevtest state 227210 -60 52004
+> tp kf36 227216.5 -60 52006.5 180 30
+> pbot look kf36 180 30
+> pbot use kf36 227216 -61 52004 up
+> cdevtest state 227216 -60 52004
+> tp kf36 227220.5 -60 52004.5 -90 30
+> pbot look kf36 -90 30
+> pbot use kf36 227222 -61 52004 up
+> cdevtest state 227222 -60 52004
+> pbot hold kf36 cookingforblockheads:cabinet 4
+> tp kf36 227204.5 -60 52008.5 0 30
+> pbot look kf36 0 30
+> pbot use kf36 227204 -61 52010 up
+> cdevtest state 227204 -60 52010
+> tp kf36 227212.5 -60 52010.5 90 30
+> pbot look kf36 90 30
+> pbot use kf36 227210 -61 52010 up
+> cdevtest state 227210 -60 52010
+> tp kf36 227216.5 -60 52012.5 180 30
+> pbot look kf36 180 30
+> pbot use kf36 227216 -61 52010 up
+> cdevtest state 227216 -60 52010
+> tp kf36 227220.5 -60 52010.5 -90 30
+> pbot look kf36 -90 30
+> pbot use kf36 227222 -61 52010 up
+> cdevtest state 227222 -60 52010
+> pbot hold kf36 cookingforblockheads:oven 4
+> tp kf36 227204.5 -60 52014.5 0 30
+> pbot look kf36 0 30
+> pbot use kf36 227204 -61 52016 up
+> cdevtest state 227204 -60 52016
+> tp kf36 227212.5 -60 52016.5 90 30
+> pbot look kf36 90 30
+> pbot use kf36 227210 -61 52016 up
+> cdevtest state 227210 -60 52016
+> tp kf36 227216.5 -60 52018.5 180 30
+> pbot look kf36 180 30
+> pbot use kf36 227216 -61 52016 up
+> cdevtest state 227216 -60 52016
+> tp kf36 227220.5 -60 52016.5 -90 30
+> pbot look kf36 -90 30
+> pbot use kf36 227222 -61 52016 up
+> cdevtest state 227222 -60 52016
+> pbot hold kf36 cookingforblockheads:sink 4
+> tp kf36 227204.5 -60 52020.5 0 30
+> pbot look kf36 0 30
+> pbot use kf36 227204 -61 52022 up
+> cdevtest state 227204 -60 52022
+> tp kf36 227212.5 -60 52022.5 90 30
+> pbot look kf36 90 30
+> pbot use kf36 227210 -61 52022 up
+> cdevtest state 227210 -60 52022
+> tp kf36 227216.5 -60 52024.5 180 30
+> pbot look kf36 180 30
+> pbot use kf36 227216 -61 52022 up
+> cdevtest state 227216 -60 52022
+> tp kf36 227220.5 -60 52022.5 -90 30
+> pbot look kf36 -90 30
+> pbot use kf36 227222 -61 52022 up
+> cdevtest state 227222 -60 52022
+> pbot hold kf36 creativedelight:oven 4
+> tp kf36 227204.5 -60 52026.5 0 30
+> pbot look kf36 0 30
+> pbot use kf36 227204 -61 52028 up
+> cdevtest state 227204 -60 52028
+> tp kf36 227212.5 -60 52028.5 90 30
+> pbot look kf36 90 30
+> pbot use kf36 227210 -61 52028 up
+> cdevtest state 227210 -60 52028
+> tp kf36 227216.5 -60 52030.5 180 30
+> pbot look kf36 180 30
+> pbot use kf36 227216 -61 52028 up
+> cdevtest state 227216 -60 52028
+> tp kf36 227220.5 -60 52028.5 -90 30
+> pbot look kf36 -90 30
+> pbot use kf36 227222 -61 52028 up
+> cdevtest state 227222 -60 52028
+> pbot hold kf36 handcrafted:oven 4
+> tp kf36 227204.5 -60 52032.5 0 30
+> pbot look kf36 0 30
+> pbot use kf36 227204 -61 52034 up
+> cdevtest state 227204 -60 52034
+> tp kf36 227212.5 -60 52034.5 90 30
+> pbot look kf36 90 30
+> pbot use kf36 227210 -61 52034 up
+> cdevtest state 227210 -60 52034
+> tp kf36 227216.5 -60 52036.5 180 30
+> pbot look kf36 180 30
+> pbot use kf36 227216 -61 52034 up
+> cdevtest state 227216 -60 52034
+> tp kf36 227220.5 -60 52034.5 -90 30
+> pbot look kf36 -90 30
+> pbot use kf36 227222 -61 52034 up
+> cdevtest state 227222 -60 52034
+> pbot hold kf36 redeco:oak_counter 4
+> tp kf36 227204.5 -60 52038.5 0 30
+> pbot look kf36 0 30
+> pbot use kf36 227204 -61 52040 up
+> cdevtest state 227204 -60 52040
+> tp kf36 227212.5 -60 52040.5 90 30
+> pbot look kf36 90 30
+> pbot use kf36 227210 -61 52040 up
+> cdevtest state 227210 -60 52040
+> tp kf36 227216.5 -60 52042.5 180 30
+> pbot look kf36 180 30
+> pbot use kf36 227216 -61 52040 up
+> cdevtest state 227216 -60 52040
+> tp kf36 227220.5 -60 52040.5 -90 30
+> pbot look kf36 -90 30
+> pbot use kf36 227222 -61 52040 up
+> cdevtest state 227222 -60 52040
+> pbot hold kf36 redeco:oak_cabinet_counter 4
+> tp kf36 227204.5 -60 52044.5 0 30
+> pbot look kf36 0 30
+> pbot use kf36 227204 -61 52046 up
+> cdevtest state 227204 -60 52046
+> tp kf36 227212.5 -60 52046.5 90 30
+> pbot look kf36 90 30
+> pbot use kf36 227210 -61 52046 up
+> cdevtest state 227210 -60 52046
+> tp kf36 227216.5 -60 52048.5 180 30
+> pbot look kf36 180 30
+> pbot use kf36 227216 -61 52046 up
+> cdevtest state 227216 -60 52046
+> tp kf36 227220.5 -60 52046.5 -90 30
+> pbot look kf36 -90 30
+> pbot use kf36 227222 -61 52046 up
+> cdevtest state 227222 -60 52046
+> pbot hold kf36 fantasyfurniture:dunmer/counter 4
+> tp kf36 227204.5 -60 52050.5 0 30
+> pbot look kf36 0 30
+> pbot use kf36 227204 -61 52052 up
+> cdevtest state 227204 -60 52052
+> tp kf36 227212.5 -60 52052.5 90 30
+> pbot look kf36 90 30
+> pbot use kf36 227210 -61 52052 up
+> cdevtest state 227210 -60 52052
+> tp kf36 227216.5 -60 52054.5 180 30
+> pbot look kf36 180 30
+> pbot use kf36 227216 -61 52052 up
+> cdevtest state 227216 -60 52052
+> tp kf36 227220.5 -60 52052.5 -90 30
+> pbot look kf36 -90 30
+> pbot use kf36 227222 -61 52052 up
+> cdevtest state 227222 -60 52052
+> pbot hold kf36 handcrafted:oak_counter 4
+> tp kf36 227204.5 -60 52056.5 0 30
+> pbot look kf36 0 30
+> pbot use kf36 227204 -61 52058 up
+> cdevtest state 227204 -60 52058
+> tp kf36 227212.5 -60 52058.5 90 30
+> pbot look kf36 90 30
+> pbot use kf36 227210 -61 52058 up
+> cdevtest state 227210 -60 52058
+> tp kf36 227216.5 -60 52060.5 180 30
+> pbot look kf36 180 30
+> pbot use kf36 227216 -61 52058 up
+> cdevtest state 227216 -60 52058
+> tp kf36 227220.5 -60 52058.5 -90 30
+> pbot look kf36 -90 30
+> pbot use kf36 227222 -61 52058 up
+> cdevtest state 227222 -60 52058
+sleep 2
+expect verb=state pos=227204,-60,52004 state="?cookingforblockheads:counter\[\S*facing=north\b
+expect verb=state pos=227210,-60,52004 state="?cookingforblockheads:counter\[\S*facing=east\b
+expect verb=state pos=227216,-60,52004 state="?cookingforblockheads:counter\[\S*facing=south\b
+expect verb=state pos=227222,-60,52004 state="?cookingforblockheads:counter\[\S*facing=west\b
+expect verb=state pos=227204,-60,52010 state="?cookingforblockheads:cabinet\[\S*facing=north\b
+expect verb=state pos=227210,-60,52010 state="?cookingforblockheads:cabinet\[\S*facing=east\b
+expect verb=state pos=227216,-60,52010 state="?cookingforblockheads:cabinet\[\S*facing=south\b
+expect verb=state pos=227222,-60,52010 state="?cookingforblockheads:cabinet\[\S*facing=west\b
+expect verb=state pos=227204,-60,52016 state="?cookingforblockheads:oven\[\S*facing=north\b
+expect verb=state pos=227210,-60,52016 state="?cookingforblockheads:oven\[\S*facing=east\b
+expect verb=state pos=227216,-60,52016 state="?cookingforblockheads:oven\[\S*facing=south\b
+expect verb=state pos=227222,-60,52016 state="?cookingforblockheads:oven\[\S*facing=west\b
+expect verb=state pos=227204,-60,52022 state="?cookingforblockheads:sink\[\S*facing=north\b
+expect verb=state pos=227210,-60,52022 state="?cookingforblockheads:sink\[\S*facing=east\b
+expect verb=state pos=227216,-60,52022 state="?cookingforblockheads:sink\[\S*facing=south\b
+expect verb=state pos=227222,-60,52022 state="?cookingforblockheads:sink\[\S*facing=west\b
+expect verb=state pos=227204,-60,52028 state="?creativedelight:oven\[\S*facing=north\b
+expect verb=state pos=227210,-60,52028 state="?creativedelight:oven\[\S*facing=east\b
+expect verb=state pos=227216,-60,52028 state="?creativedelight:oven\[\S*facing=south\b
+expect verb=state pos=227222,-60,52028 state="?creativedelight:oven\[\S*facing=west\b
+expect verb=state pos=227204,-60,52034 state="?handcrafted:oven\[\S*facing=north\b
+expect verb=state pos=227210,-60,52034 state="?handcrafted:oven\[\S*facing=east\b
+expect verb=state pos=227216,-60,52034 state="?handcrafted:oven\[\S*facing=south\b
+expect verb=state pos=227222,-60,52034 state="?handcrafted:oven\[\S*facing=west\b
+expect verb=state pos=227204,-60,52040 state="?redeco:oak_counter\[\S*facing=north\b
+expect verb=state pos=227210,-60,52040 state="?redeco:oak_counter\[\S*facing=east\b
+expect verb=state pos=227216,-60,52040 state="?redeco:oak_counter\[\S*facing=south\b
+expect verb=state pos=227222,-60,52040 state="?redeco:oak_counter\[\S*facing=west\b
+expect verb=state pos=227204,-60,52046 state="?redeco:oak_cabinet_counter\[\S*facing=north\b
+expect verb=state pos=227210,-60,52046 state="?redeco:oak_cabinet_counter\[\S*facing=east\b
+expect verb=state pos=227216,-60,52046 state="?redeco:oak_cabinet_counter\[\S*facing=south\b
+expect verb=state pos=227222,-60,52046 state="?redeco:oak_cabinet_counter\[\S*facing=west\b
+expect verb=state pos=227204,-60,52052 state="?fantasyfurniture:dunmer/counter\[\S*facing=north\b
+expect verb=state pos=227210,-60,52052 state="?fantasyfurniture:dunmer/counter\[\S*facing=east\b
+expect verb=state pos=227216,-60,52052 state="?fantasyfurniture:dunmer/counter\[\S*facing=south\b
+expect verb=state pos=227222,-60,52052 state="?fantasyfurniture:dunmer/counter\[\S*facing=west\b
+expect verb=state pos=227204,-60,52058 state="?handcrafted:oak_counter\[\S*facing=north\b
+expect verb=state pos=227210,-60,52058 state="?handcrafted:oak_counter\[\S*facing=east\b
+expect verb=state pos=227216,-60,52058 state="?handcrafted:oak_counter\[\S*facing=south\b
+expect verb=state pos=227222,-60,52058 state="?handcrafted:oak_counter\[\S*facing=west\b
+> pbot remove kf36
+> fill 227200 -60 52000 227231 -56 52063 minecraft:air
+> forceload remove 227200 52000 227231 52063
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
