@@ -79,6 +79,29 @@ public final class HeatRules {
 		return TempScale.clamp(base + Math.min(up, warmest - base) - Math.min(down, base - coldest));
 	}
 
+	/** Weight of an open source one block away, edges and corners included: "beside" a keg or wine rack. */
+	private static final double BESIDE = Math.sqrt(3) + 1e-6;
+
+	/**
+	 * A keg's or wine rack's reading outside a room: {@link #applySources}, and at a comfortable base one source beside it
+	 * is enough for the next level (alcohol.md 10.13; VB-76, AL-41): at least warm when the sources
+	 * warm it and an open one of warm or more is beside it, chilly when they cool it and one of chilly or less is. The
+	 * pull alone (0.42 of the way) left a furnace or magma (75) under warm at every base below 49.3.
+	 */
+	public static double kegHeat(double base, double[] temps, double[] weights, int count, boolean nether, boolean end,
+			TempParams p, HeatParams h) {
+		double v = applySources(base, temps, weights, count, nether, end, p, h);
+		double low = p.edges[2], high = p.edges[3];
+		if (v == base || base < low || base >= high) return v;
+		double beside = falloff(BESIDE, h);
+		for (int i = 0; i < count; i++) {
+			if (weights[i] <= 0 || weights[i] < beside) continue;
+			if (v > base && temps[i] >= high) return Math.max(v, high);
+			if (v < base && temps[i] < low) return Math.min(v, Math.nextDown(low));
+		}
+		return v;
+	}
+
 	/** Whether any source could change {@code base} (the scan is skipped otherwise). */
 	public static boolean worthScanning(double base, boolean nether, boolean end, double hottest, double coldest,
 			TempParams p, HeatParams h) {

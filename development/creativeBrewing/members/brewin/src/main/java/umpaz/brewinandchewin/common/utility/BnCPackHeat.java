@@ -31,7 +31,13 @@ public final class BnCPackHeat {
       try {
          Class<?> type = Class.forName(CLASS);
          MethodHandles.Lookup lookup = MethodHandles.publicLookup();
-         MethodHandle a = lookup.findStatic(type, "at", MethodType.methodType(double.class, Level.class, BlockPos.class));
+         MethodType reading = MethodType.methodType(double.class, Level.class, BlockPos.class);
+         MethodHandle a;
+         try {
+            a = lookup.findStatic(type, "kegAt", reading);
+         } catch (NoSuchMethodException e) {
+            a = lookup.findStatic(type, "at", reading); // an older Creative Atmosphere: the plain block heat
+         }
          MethodHandle s = lookup.findStatic(type, "kegStep", MethodType.methodType(int.class, double.class));
          MethodHandle v = lookup.findStatic(type, "kegSpeed", MethodType.methodType(double.class, double.class));
          at = a;
@@ -60,7 +66,7 @@ public final class BnCPackHeat {
       return (int) Math.min(reads - 1, (long) time * reads / total);
    }
 
-   /** The pack's heat at pos, 0 to 100, or NaN when the pack scale is absent, off or failing. */
+   /** The pack's heat for a keg or wine rack at pos (BlockHeat.kegAt), 0 to 100, or NaN when the pack scale is absent, off or failing. */
    public static double at(Level level, BlockPos pos) {
       if (!resolved) {
          resolve();

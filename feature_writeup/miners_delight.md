@@ -344,9 +344,8 @@ Drops and worldgen
 
 - [ ] **MND-30:** (D8 rebuilt, §8.1) With a knife: bat (2 bat wings), spider and cave spider (1-3 arthropods, sometimes a
   cobweb; spiders also spider legs), silverfish (1 arthropod, eggs half the time); kills with Fire Aspect give Smoked
-  Bat Wing, Cooked Arthropod and Baked Spider Leg instead of the raw ones and no cobweb; without a knife a bat gives a
-  wing half the time and a silverfish rarely an egg, nothing else (the knifeless bat wing drop is to be removed, owner,
-  2026-12-23, `creativedelight/members #51`; this line changes when that is built). Squid and glow squid: one squid item each (squid
+  Bat Wing, Cooked Arthropod and Baked Spider Leg instead of the raw ones and no cobweb; without a knife a bat gives
+  nothing (owner, 2026-12-23) and a silverfish rarely an egg, nothing else. Squid and glow squid: one squid item each (squid
   chain, not D8). Infested blocks broken with a pickaxe drop 1-3 silverfish eggs most of the time.
 - [ ] **MND-31:** Fishing can catch a squid (about 1 in 20) and a glow squid (about 1 in 200) item.
 - [ ] **MND-32:** Wild cave carrots (cave rule, §4.3; runs with the 1.1.2 jar now): in new chunks only, carrots appear in caves
@@ -355,8 +354,9 @@ Drops and worldgen
   Y histogram of `wild_cave_carrots` in a loaded area). None on the surface. The mod's own spawn (1 in 3, Y -54 to 48)
   is off: `latest.log` has no error for `miners_delight:cave_carrots`. Cave carrots plant and grow; WTHIT shows growth.
 - [ ] **MND-33:** Abandoned mineshaft chests can hold Miner's loot (now a pool the loot engine adds, `L.addPool`).
-- [ ] **MND-42:** (members #51) `latest.log` / `logs/kubejs/server.log` after a `/reload`: `[loot-drops] 27 drop pools and 2
-  shared entries in N tables` (17 Miner's pools, 9 Creative Delight pools moved into the engine, the cachalot blubber rule), no `[loot-drops]` warning, no `miners_delight` loot modifier error; `/loot spawn ~ ~ ~
+- [ ] **MND-42:** (members #51) `latest.log` / `logs/kubejs/server.log` after a `/reload`: `[loot-drops] 28 drop pools and 2
+  shared entries in N tables` (16 Miner's pools, 9 Creative Delight pools moved into the engine, the cachalot blubber rule,
+  Creative Atmosphere's goat fur and hoglin hide pools), no `[loot-drops]` warning, no `miners_delight` loot modifier error; `/loot spawn ~ ~ ~
   loot minecraft:entities/bat` and `.../entities/spider` give nothing Miner's (no killer, no knife), and
   `/loot spawn ~ ~ ~ kill @e[type=spider,limit=1]` while holding a knife gives arthropods. *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MND-34:** (I5) `/loottuning` (or the log) lists the cave carrot crate pack; `/loot spawn` on a table with cave carrots (Miner's `chests/md_abandoned_mineshaft`) sometimes gives Cave Carrot Crates instead.
@@ -386,8 +386,8 @@ pack's `#forge:tools/knives` (FD's knives are in both).
 | Donor modifier | Upstream | Rule now |
 |---|---|---|
 | `scavenging_bat_wing` | bat, knife: 2 bat wings | same; on fire 2 Smoked Bat Wings |
-| `scavenging_bat_wing_knifeless` | bat, no knife: 50% 1 bat wing (Fortune bonus, never applies to a kill) | 50% 1; on fire Smoked Bat Wing |
-| `scavenging_cooked_bat_wing` (no file) | nothing | the on-fire half of the two rows above |
+| `scavenging_bat_wing_knifeless` | bat, no knife: 50% 1 bat wing (Fortune bonus, never applies to a kill) | none (owner, 2026-12-23): a bat drops wings only to a knife |
+| `scavenging_cooked_bat_wing` (no file) | nothing | the on-fire half of the knife row |
 | `scavenging_spider` | spider, knife: 1-3 arthropod (not on fire since I7) | same, on fire 1-3 Cooked Arthropod |
 | `scavenging_cave_spider` | cave spider, knife: 1-3 arthropod, **also when burning** | 1-3, not burning; on fire 1-3 Cooked Arthropod (the I7 fix carried over) |
 | `scavenging_cooked_spider` | spider or cave spider on fire, knife: 1-3 cooked arthropod | the on-fire half of the two rows above |
@@ -405,7 +405,7 @@ pack's `#forge:tools/knives` (FD's knives are in both).
 | `add_loot_abandoned_mineshaft` | rolls `miners_delight:chests/md_abandoned_mineshaft` into every abandoned mineshaft chest | `L.addPool` of that table (one roll), same |
 
 Player-visible: Fire Aspect (or any burning death) now gives cooked bat wings and cooked arthropods, and cave spiders on
-fire no longer give raw arthropods too. Everything else drops as before. `tools/gen_loot_config.py` no longer reads the
+fire no longer give raw arthropods too. Everything else drops as before, minus the knifeless bat wing (owner, 2026-12-23). `tools/gen_loot_config.py` no longer reads the
 donor's modifiers (the index lost the mineshaft GLM edge; at runtime the `addPool` links it), and
 `members/miners/tools/check_donor.py` mirrors the translator. Needs: Creative Worldgen built with `09_drops.js` and the
 Creative Delight jar with this Miner's member together (`loot.js` logs an error and skips the drops on an older
@@ -520,6 +520,10 @@ Haste: one Creative Engineering effect shared by all sources (`potions/effects #
   the drops are pack loot rules (§8.1) through the new `L.drop` / `L.dropShare` helper (Creative Worldgen
   `loot/09_drops.js`), rates as upstream, cooked drops for every burning death. New test MND-42; MND-30, -31, -33
   rewritten. Queue: SQ-MDL-01 to -05. Haste potions (D7, `potions/effects #17`) not part of it.
+
+- **2026-12-23 (loot, `creativedelight/members #51`):** the knifeless bat wing pool is gone (owner). The two pools over the
+  documented 27 were Creative Atmosphere's goat fur and hoglin hide (`coldsweat_loot.js`, CS-47, 2026-12-11): intended, the
+  doc number was old. The engine now logs 28. MND-30 and MND-42 rewritten.
 
 ## Copper cup family removed (2026-11-02, TODO `dishes/meals #53`; SQ-CUP-01 to -05, CQ-CUP-01)
 

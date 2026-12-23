@@ -92,7 +92,7 @@ One jar since 2026-12-16.
 - **Heat levels** give no movement slowness; burning sprints at the normal hunger cost (CS-217).
 
 Debug command `/elementstemp` prints the world value, the body value and the contributions. Headless checks:
-`tools/test_temperature.sh` (`tools/temperature_test`, ids `CSW-H01` to `CSW-H33`, `CSW-H35` to `CSW-H63`; the list is in [cold_sweat.md](cold_sweat.md)), `tools/test_brewing_heat.sh` (`CSW-H34`, keg and Vinery heat reads, Creative Brewing), `tools/test_passthrough.sh`,
+`tools/test_temperature.sh` (`tools/temperature_test`, ids `CSW-H01` to `CSW-H33`, `CSW-H35` to `CSW-H65`; the list is in [cold_sweat.md](cold_sweat.md)), `tools/test_brewing_heat.sh` (`CSW-H34`, keg and Vinery heat reads, Creative Brewing), `tools/test_passthrough.sh`,
 `tools/test_melting.sh`. The height graph: [temperature_by_height.png](cold_sweat/temperature_by_height.png).
 
 ## 3. Related

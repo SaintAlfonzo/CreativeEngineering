@@ -27,7 +27,7 @@ Cold Sweat's temperature rules is in [creative_elements.md](creative_elements.md
 | Overlap: 2 duplicate items (goat fur, hoglin hide), 1 parallel armor line (Wardrobe), seasons, water freezing, ice melting, ice drops, sleep, mob drops and spawns | section 2 | read |
 | Fold-in, 18 steps | section 4 | planned |
 | Decisions D1-D14 | section 5 | moved to the plan |
-| Tests CSW-01 to CSW-246 (and headless CSW-H01 to CSW-H63, defined in `tools/temperature_test`) | section 8 | snow tests SRM-33 to SRM-45 in snow_real_magic.md |
+| Tests CSW-01 to CSW-246 (and headless CSW-H01 to CSW-H65, defined in `tools/temperature_test`) | section 8 | snow tests SRM-33 to SRM-45 in snow_real_magic.md |
 
 - **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `disabledmods/` since 2026-11-13. Never loaded in this instance: no
   `config/coldsweat/`, no log lines.

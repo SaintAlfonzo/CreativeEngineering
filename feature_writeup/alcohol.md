@@ -711,7 +711,7 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-38 JEI:** Fermenting page shows ferment + pour; Cheese aging page; transfer button fills the keg
 - [ ] ~~**AL-39 Satisfaction remap:**~~ retired 2026-10-27 (old-world conversion removed, pack_hygiene.md finding 9). a 2.0 save with Satisfaction running -> loads with Nourishment, no error
 - [ ] **AL-40 Dedicated server:** boots with the port, client joins, no RecipeBookType or registry desync kick
-- [ ] **AL-41 Heat / cold tags:** after the 2.7 additions, `/dumptags` lists them; a lit furnace or bonfire next to a keg reads Warm, an unlit furnace doesn't count, a polished packed ice block reads Chilly, a snow layer doesn't count
+- [ ] **AL-41 Heat / cold tags:** after the 2.7 additions, `/dumptags` lists them; a lit furnace or bonfire next to a keg in a comfortable place (e.g. temperate spring) reads Warm, an unlit furnace doesn't count, a polished packed ice block reads Chilly, a snow layer doesn't count
 - [ ] **AL-42 Boot log:** client and server boot with the port; no mixin apply errors (including CCK's keg mixin), no recipe parse errors for `brewinandchewin:` *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-43 Recipe book:** in the keg, clicking a beer recipe places wheat, seeds and mushroom; the ghost shows the water gauge and the Normal bar
 - [ ] **AL-44 JEI transfer:** the `+` button on a Fermenting page moves the items into the keg's four slots; the fluid slot doesn't block it
@@ -1342,9 +1342,15 @@ WTHIT shows `cold x2.0`, `cellar x2.0`, `cold cellar x4.0`.
 - **Pack heat scale (since 2026-12-06, plan_cold_sweat.md 2.11):** with Creative Atmosphere's temperature on, the keg
   reads the block heat (`BlockHeat.at`) instead of the count above. Since 2026-12-10 (row brewin-port #2) that scale's
   default `[temperature.sources] blocks` ends with `#brewinandchewin:heat_sources=82.5` and
-  `#brewinandchewin:freeze_sources=17.5`, so every block of both tags still warms or chills a keg (one beside it is
-  enough for Warm or Chilly at a comfortable base); the same running gates (`lit` / `active` / `on` true, a `blaze`
-  heater fueled) apply there. Vinery's wine storage keeps the old count.
+  `#brewinandchewin:freeze_sources=17.5`, so every block of both tags still warms or chills a keg; the same running
+  gates (`lit` / `active` / `on` true, a `blaze` heater fueled) apply there. Vinery's wine storage reads the same scale
+  through `BnCHeatSources.climate` (step 1-2 cold, 4-5 warm).
+- **One source beside is enough:** an outdoor heat source must read warm (owner, 2026-12-23). Outdoors at a comfortable
+  base (40 to 60), one open heat source within one block (corners included) reads at least Warm, one cold source at least
+  Chilly (`BlockHeat.kegAt`, `HeatRules.kegHeat`, headless CSW-H65). The pull alone left a lit furnace or magma block
+  (75) at Normal below 49.3, about half of all spring and autumn days. Outdoors, the keg's own contents no longer count
+  as a source (water in it cooled it by 2 to 5 points, enough to read Chilly in early spring). In a chilly or colder place one source gives Normal; it takes
+  more to reach Warm. Rooms (cellars) keep the room value.
 - **Wine storage (Vinery port, `WineYears.storageKind`):** a storage block is a *cellar* with no sky light and *cold*
   when `BnCHeatSources.isCold` says so: the keg's own count (5x5x5 sources, biome, dimension) at chilly or colder, found
   by reflection, so Vinery runs without Brewin. Bonuses multiply: cellar x2.0, cold x2.0, cold cellar x4.0. The kind

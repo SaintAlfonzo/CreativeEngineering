@@ -5,7 +5,8 @@ package com.SaintAlfonzo.creativeatmosphere.temperature;
  * Headless checks of the phase 5 rules (plan_cold_sweat.md 2.9 to 2.11, 3.9 CSD-2; rows temperature #10 to #16, #36)
  * against the shipped defaults. Run by tools/test_temperature.sh. Test ids: CSW-H08 water by biome and season, H09
  * sources (falloff, walls, under water, skips, caps), H10 fluids and lava, H11 wetness and drying, H12 waterskins and
- * cauldrons, H13 soul fire, H14 keg steps and speed.
+ * cauldrons, H13 soul fire, H14 keg steps and speed,
+ * H65 one source beside a keg or wine rack.
  */
 public final class HeatRulesTest {
 
@@ -23,6 +24,7 @@ public final class HeatRulesTest {
 		skins();
 		soul();
 		kegs();
+		kegBeside();
 		walledDrying();
 		machines();
 		heatedWater();
@@ -203,6 +205,35 @@ public final class HeatRulesTest {
 		near("speed at comfortable's middle", 1.0, HeatRules.kegSpeed(50, P, H));
 		near("speed at comfortable's cold edge", 0.75, HeatRules.kegSpeed(40, P, H));
 		eq("warmer in a step is faster", true, HeatRules.kegSpeed(74, P, H) > HeatRules.kegSpeed(61, P, H));
+	}
+
+	private static double keg(double base, double temp, double dist, int walls) {
+		return HeatRules.kegHeat(base, new double[] {temp}, new double[] {HeatRules.weight(dist, walls, false, H)}, 1, false, false, P, H);
+	}
+
+	// CSW-H65: one source beside a keg or wine rack is warm or chilly at any comfortable base (VB-76, AL-41); other
+	// climates keep the plain pull
+	static void kegBeside() {
+		for (double b = 40; b < 60; b += 0.5) {
+			eq("furnace or magma (75) at " + b, 4, HeatRules.kegStep(keg(b, 75, 1, 0), P));
+			eq("bonfire (82.5) at " + b, 4, HeatRules.kegStep(keg(b, 82.5, 1, 0), P));
+			eq("packed ice at " + b, 2, HeatRules.kegStep(keg(b, 17.5, 1, 0), P));
+			eq("ice (25) at " + b, 2, HeatRules.kegStep(keg(b, 25, 1, 0), P));
+			eq("no source at " + b, 3, HeatRules.kegStep(HeatRules.kegHeat(b, new double[0], new double[0], 0, false, false, P, H), P));
+		}
+		near("a stronger pull is kept", 50 + 32.5 * 0.5 * 5 / 6, keg(50, 82.5, 1, 0));
+		eq("two blocks away: the plain pull", 3, HeatRules.kegStep(keg(42, 75, 2, 0), P));
+		eq("behind a wall: the plain pull", 3, HeatRules.kegStep(keg(50, 75, 1, 1), P));
+		for (double b : new double[] {5, 17.5, 32.5, 67.5, 82.5, 95}) {
+			for (double t : new double[] {17.5, 75}) {
+				double[] ts = {t}, w = {HeatRules.weight(1, 0, false, H)};
+				near("base " + b + ", source " + t + " unchanged", HeatRules.applySources(b, ts, w, 1, false, false, P, H), keg(b, t, 1, 0));
+			}
+		}
+		double one = HeatRules.weight(1, 0, false, H), two = HeatRules.weight(2, 0, false, H);
+		double[] mix = {75, 17.5, 17.5, 17.5}, mw = {one, two, two, two};
+		eq("more cold than heat: not warm", true, HeatRules.kegStep(HeatRules.kegHeat(50, mix, mw, 4, false, false, P, H), P) <= 3);
+		near("the End: nothing", 50, HeatRules.kegHeat(50, new double[] {75}, new double[] {one}, 1, false, true, P, H));
 	}
 
 	// CSW-H29: a walled source warms (halved per wall) but does not dry (CS-68, row temperature #72)

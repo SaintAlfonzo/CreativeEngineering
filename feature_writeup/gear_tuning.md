@@ -211,10 +211,10 @@ only standard armor drawn on the vanilla armor model:
 | Kept (item tag `creativecommon:trimmable_armor`, `server_scripts/tags/equipmenttags.js`) |
 |---|
 | Vanilla leather, chainmail, iron, gold, diamond, netherite (4 pieces each) and the turtle shell |
-| Everything Copper copper, Create: Dreams & Desires echo, Felsic, Dragon Loot dragon (plus the upgraded dragon chestplate) |
+| Everything Copper copper, rose gold, Create: Dreams & Desires echo, Felsic, Dragon Loot dragon (plus the upgraded dragon chestplate) |
 | Immersive Engineering steel, PneumaticCraft compressed iron |
 
-The tag holds 50 items (tag dump 2026-11-19); the cached Armor Trims list is exactly those 50 (SQ-ATC-02, whose
+The tag holds 54 items (50 on 2026-11-19, rose gold added 2026-12-16); the cached Armor Trims list was exactly the 50 (SQ-ATC-02, whose
 ArmorItem reference reports the other sets as missing by design).
 
 Out: Immersive Armors, Wardrobe, Botania, Alex's Mobs, Railways caps, Create Goggles, backtanks and diving gear, hats,
@@ -226,6 +226,11 @@ How: Creative Common `compat/ArmorTrimsItemCache` already caches Armor Trims' `L
 checks (smithing table result), and what the JEI trim and untrimming pages, the untrimming recipe and the trimmed-item
 decorator read, so all of them narrow together and follow `/reload` (the cache resets on every tag load). An empty tag
 means Armor Trims' full list. Trim materials were already cut to 8 (`gear/tuning #18`).
+
+JEI Armor Trimming page (`jei-coverage #35`, 2026-12-23): its base armor came from the config key "Hardcoded JEI List
+(Armor)", which still listed diving gear, faraday and cardboard (empty result slots, `applyTrim` refuses them) and lacked rose
+gold. Creative Compat `compat/jei/ArmorTrimsSmithing` now lists the trimmable armor above instead, less "Untrimmable Items",
+so armor that takes no trim is not on the page (owner, 2026-12-23); the config key no longer changes the page. CQ-ATC-02.
 
 Limits: a piece trimmed before the change keeps its `trim` NBT; whether it still draws the trim or the decorator is
 unknown until checked (GR-44). Appearance of the kept sets was not checked in a client (GR-43).

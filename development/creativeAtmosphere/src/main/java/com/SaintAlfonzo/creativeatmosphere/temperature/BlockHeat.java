@@ -40,8 +40,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  * walked (11 x 11 x 11 at most), and only the nearest {@code maxSources} get a wall ray (at most 2 x reach block reads
  * each). Players reuse their reading while they stay in the same block ({@code cacheTicks}). Loaded chunks only.
  *
- * API: {@link #at} (the block's heat value, the keg's reading), {@link #kegStep}, {@link #kegSpeed} (Brewin' and
- * Chewin' calls these three by reflection, BnCPackHeat), {@link #sourceTemp} (WTHIT), {@link #scan}.
+ * API: {@link #at} (the block's heat value), {@link #kegAt} (the same for a keg or wine rack), {@link #kegStep},
+ * {@link #kegSpeed} (Brewin' and Chewin' calls the last three by reflection, BnCPackHeat), {@link #sourceTemp} (WTHIT),
+ * {@link #scan}.
  */
 public final class BlockHeat {
 
@@ -229,6 +230,11 @@ public final class BlockHeat {
 	 * through blocks at {@code belowWater} times (2.10).
 	 */
 	public static Reading scan(Level level, BlockPos target, boolean water, HeatParams h) {
+		return scan(level, target, water, true, h);
+	}
+
+	/** {@code self} false: the target block itself is no source (a keg is not cooled by the water in it). */
+	private static Reading scan(Level level, BlockPos target, boolean water, boolean self, HeatParams h) {
 		Reading out = new Reading();
 		if (!AtmosphereConfig.TEMPERATURE.heat.sources.get()) return out;
 		int r = h.reach;
@@ -257,7 +263,7 @@ public final class BlockHeat {
 								if (Double.isNaN(t)) continue;
 								double dx = x - target.getX(), dy = y - target.getY(), dz = z - target.getZ();
 								double d2 = dx * dx + dy * dy + dz * dz;
-								if (d2 > reachSq) continue;
+								if (d2 > reachSq || !self && d2 == 0) continue;
 								found.add(new Found(new BlockPos(x, y, z), t, Math.sqrt(d2), 1));
 							}
 						}
@@ -268,7 +274,7 @@ public final class BlockHeat {
 						BlockPos p = be.getBlockPos();
 						double dx = p.getX() - target.getX(), dy = p.getY() - target.getY(), dz = p.getZ() - target.getZ();
 						double d2 = dx * dx + dy * dy + dz * dz;
-						if (d2 > reachSq || be.isRemoved()) continue;
+						if (d2 > reachSq || !self && d2 == 0 || be.isRemoved()) continue;
 						double[] tw = FluidHeat.blockEntity(be, h);
 						if (tw == null) continue;
 						found.add(new Found(p, tw[0], Math.sqrt(d2), tw[1]));
@@ -329,13 +335,30 @@ public final class BlockHeat {
 
 	/**
 	 * The block's heat value (2.11): the world temperature at {@code pos} with every source in reach, 0 to 100, or NaN
-	 * when the pack temperature is off. Server or client thread; loaded chunks only. Brewin' and Chewin's keg reads it
-	 * every 80 ticks.
+	 * when the pack temperature is off. Server or client thread; loaded chunks only.
 	 */
 	public static double at(Level level, BlockPos pos) {
 		if (!WorldTemperature.enabled()) return Double.NaN;
 		WorldTemperature.Reading r = WorldTemperature.felt(level, Rooms.beside(level, pos), false);
 		return r.room != null ? r.total() : withSources(level, pos, r.total(), false);
+	}
+
+	/**
+	 * {@link #at} for a keg or wine rack at {@code pos}: its own contents do not count, and outside a room one source
+	 * beside it is enough for warm or chilly at a comfortable base ({@link HeatRules#kegHeat}). Brewin' and Chewin's keg
+	 * reads it every 80 ticks, Vinery's wine storage through BnCHeatSources.climate.
+	 */
+	public static double kegAt(Level level, BlockPos pos) {
+		if (!WorldTemperature.enabled()) return Double.NaN;
+		WorldTemperature.Reading felt = WorldTemperature.felt(level, Rooms.beside(level, pos), false);
+		double base = felt.total();
+		if (felt.room != null) return base;
+		HeatParams h = heat();
+		TempParams p = WorldTemperature.params();
+		boolean nether = level.dimension() == Level.NETHER, end = level.dimension() == Level.END;
+		if (!HeatRules.worthScanning(base, nether, end, 100, 0, p, h)) return base;
+		Reading r = scan(level, pos, false, false, h);
+		return HeatRules.kegHeat(base, r.temps, r.weights, r.count, nether, end, p, h);
 	}
 
 	/** {@code base} at {@code pos} after the sources in reach (2.11 skips included). */
