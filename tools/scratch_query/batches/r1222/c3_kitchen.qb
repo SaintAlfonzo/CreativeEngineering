@@ -93,9 +93,16 @@ pace 0.3
 sleep 2
 > setblock 193132 -58 47304 minecraft:stone
 > setblock 193132 -60 47304 minecraft:campfire[lit=true]
+# r1222 step 8: one campfire read only Normal at this noon ambient (keg A never started); four campfires
+> setblock 193130 -60 47304 minecraft:campfire[lit=true]
+> setblock 193131 -60 47303 minecraft:campfire[lit=true]
+> setblock 193131 -60 47305 minecraft:campfire[lit=true]
 > setblock 193131 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:8,id:"minecraft:glass_bottle",Count:64b}]}}
 > setblock 193142 -58 47304 minecraft:stone
 > setblock 193142 -60 47304 minecraft:campfire[lit=true]
+> setblock 193140 -60 47304 minecraft:campfire[lit=true]
+> setblock 193141 -60 47303 minecraft:campfire[lit=true]
+> setblock 193141 -60 47305 minecraft:campfire[lit=true]
 > setblock 193141 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:7,id:"minecraft:bucket",Count:1b},{Slot:8,id:"minecraft:glass_bottle",Count:64b}]}}
 sleep 3
 > cdevtest watch 193131 -60 47304 8000 400 what=be
@@ -111,18 +118,21 @@ expect FluidName: "brewinandchewin:rice_wine"
 > data remove block 193141 -60 47304 Inventory.Items[{Slot:8}]
 sleep 1
 # a full 8000-tick warp (the A watch is still printing, so no second watch): 6400 plus 25 % as SQ-OM-01
-> cdevtest tickwarp 8000
-waitlog verb=tickwarp end=done ticks=8000 300
+> cdevtest tickwarp 8001
+waitlog verb=tickwarp end=done ticks=8001 300
 > data get block 193141 -60 47304 FluidTank.FluidName
 expect 193141, -60, 47304 has the following block data: "brewinandchewin:pale_jane"
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml keg stallWhenFull false
 waitlog \[creativecommon\] brewinandchewin-common\.toml reloaded 40
 > setblock 193152 -58 47304 minecraft:stone
 > setblock 193152 -60 47304 minecraft:campfire[lit=true]
+> setblock 193150 -60 47304 minecraft:campfire[lit=true]
+> setblock 193151 -60 47303 minecraft:campfire[lit=true]
+> setblock 193151 -60 47305 minecraft:campfire[lit=true]
 > setblock 193151 -60 47304 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b},{Slot:7,id:"minecraft:bucket",Count:1b},{Slot:8,id:"minecraft:glass_bottle",Count:64b}]}}
 sleep 3
-> cdevtest tickwarp 8000
-waitlog verb=tickwarp end=done ticks=8000 300
+> cdevtest tickwarp 8002
+waitlog verb=tickwarp end=done ticks=8002 300
 > data get block 193151 -60 47304 FluidTank.FluidName
 > data get block 193151 -60 47304 Inventory
 expect 193151, -60, 47304 has the following block data: "brewinandchewin:pale_jane"
@@ -442,7 +452,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
 
 ## FO-31 | Salting still crafts in the grid and in the mixer (server half; the JEI Seasoning tab is a client check)
 @group A
-@commands a bot crafts cooked beef + salt (`zc3 craft`); the Create: The Salt mixing recipe read
+@commands a bot crafts cooked beef + salt dust (`zc3 craft`; salt:salt is merged into it, item_merges.md 2.9); the Create: The Salt mixing recipe read
 @pass the grid gives a salted cooked beef (a recipe, result cooked beef with its salt tag); create__the_salt:cooked_beef_salted is a create:mixing recipe
 @fails Salt mod crafting recipe or its removal (removed_items.js), Create: The Salt mixing recipes; the `[jei] seasoningCategory` switch only moves pages in JEI
 pace 0.3
@@ -450,7 +460,7 @@ pace 0.3
 sleep 2
 > pbot spawn fo31 193772.5 -60 47304.5 minecraft:overworld survival
 sleep 3
-> zc3 craft fo31 minecraft:cooked_beef|salt:salt|-|-|-|-|-|-|-
+> zc3 craft fo31 minecraft:cooked_beef|vintagedelight:salt_dust|-|-|-|-|-|-|-
 expect craft: recipe \S+ -> 1 minecraft:cooked_beef nbt \{.+\}
 > cdevtest rdetail create__the_salt:cooked_beef_salted
 expect verb=rdetail id=create__the_salt:cooked_beef_salted serializer=create:mixing .*minecraft:cooked_beef

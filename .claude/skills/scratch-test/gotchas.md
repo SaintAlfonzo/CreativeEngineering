@@ -110,8 +110,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 
 - A drive's `DROPJARS` / `OVERRIDEJARS` come from the driver's environment at start or resume and cannot change while it runs. To change the jar set between steps without touching the running step, write `perf/runs/RUN/drive/STOP` by hand (no signal: `qrun.py drive stop` also sends SIGTERM and stops after the current row); the driver checks the file at each step start and ends there, then `drive resume` with the new environment. A jar another session installs mid-run (r1129cmr: a Creative Flesh build whose mixin failed every boot at 20:41) makes every later step fail at boot within 3 minutes; drop it with `DROPJARS` and resume (r1129cmr).
 - A `@@modset release_130` boot (blockcut.qb PF-43) failed mod loading: Oceanic Delight, Golden Food (nested in
-  creativedelight) and Tempad found no `*_upstream` donor folder in srv/. The release mod set's prep does not link the
-  donors the full-pack prep links; fix the modset prep before rerunning PF-43 (r1222s2 step 8).
+  creativedelight) and Tempad found no `*_upstream` donor folder in srv/. Those jars read per-mod `NAME_upstream` folders,
+  not the merged `upstream/`: a release manifest from before the merge sets `upstream = "legacy"` (qmodset.py
+  LEGACY_UPSTREAM; release_130 has it since 2026-12-23).
 
 ## Boot and shutdown
 - `run_captures.py serve` returns once the client is up: start it in a `systemd-run --user --scope`, never a service unit, or the unit stops and kills the client with it (r1125pub). A mod-construction crash (`Crash report saved to`) used to hold a drive step for its 600 s cap; qdrive.py now returns at that line and reboots once on the construction-time `ConcurrentModificationException` flake (r1125pub).
@@ -928,6 +929,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   on the next Spice of Life screen. `screen jei_recipes:ID` takes no NBT (ResourceLocationException) (r1211w3a).
 - A setup `tp` in a pair row is followed by server "moved too quickly! 20.2,1.0,-6.0" lines (the full tp delta);
   a sprint reject must allow those: `moved (wrongly|too quickly! -?\d\.\d+,)` (r1211w3a CQ-SRM-04, CQ-BR-12).
+- A capture `do {"hover"}` followed by a separate `shot` loses the hover: use `shot NAME hover=x,y`. In the creative
+  inventory, slot 36 is a grid item, not the hotbar (r1222c CQ-CMP-71).
 
 ## Perf and timing
 
@@ -1045,3 +1048,4 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   a furnace) can finish before the menu opens: place the heat source unlit and light it after the start reads.
 - (r1219c) Launch notes hide in more places than headers: a row's own `@commands` (CQ-TT-04 `paletteDemo = true`) and
   `@modset` (CQ-CCB-03 reduced set) also ask for their own launch; check both before a list runs.
+- `cdevtest state` shape_top is the block's outline shape (getShape), not its collision shape; never compare a player's y with it (r1222 CQ-SRM-04).

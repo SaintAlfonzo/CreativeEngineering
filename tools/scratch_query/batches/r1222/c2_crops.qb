@@ -28,8 +28,8 @@ sleep 3
 > fill 226000 -61 52000 226010 -61 52010 minecraft:farmland[moisture=7]
 > fill 226000 -60 52000 226010 -55 52010 minecraft:air
 > setblock 226002 -60 52002 minecraft:melon_stem[age=7]
-> setblock 226005 -60 52002 minecraft:attached_melon_stem[facing=east,east=true]
 > setblock 226006 -60 52002 minecraft:melon
+> setblock 226005 -60 52002 minecraft:attached_melon_stem[facing=east,east=true]
 > cdevtest state 226005 -60 52002
 waitlog verb=state pos=226005,-60,52002 60
 > season set MID_WINTER
@@ -276,7 +276,7 @@ count verb=use main=farmersdelight:iron_knife\*1\{Damage:1\} off=empty state="?m
 count verb=items items=\S*veggiesdelight:dandelion_leaf:[23]\b == 20
 count verb=items items=\S*minecraft:dandelion:1\b >= 1
 count verb=items items=\S*minecraft:dandelion:1\b <= 19
-expect verb=use main=minecraft:wooden_sword\*1\b off=empty state="?veggiesdelight:mature_dandelion\b
+expect verb=use main=minecraft:wooden_sword\*1(\{[^}]*\})? off=empty state="?veggiesdelight:mature_dandelion\b
 > forceload remove 226192 52000 226223 52031
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
@@ -381,13 +381,34 @@ sleep 30
 > cdevtest state {P1} 64 {P3}
 waitlog verb=state pos={P1},64,{P3} 120
 > cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:mature_dandelion
-> cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} minecraft:dandelion
 > cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_broccoli
 > cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_cauliflowers
 > cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_garlic
 > cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_sweet_potatoes
 > cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_turnips
 > cdevtest count {P1-32} 50 {P3-32} {P1+31} 113 {P3+31} veggiesdelight:wild_zucchinis
+# r1222wg judge 2026-12-23: vanilla dandelion patches are about 1 per 32 chunks (flowers.md), so the 16-chunk box read 0;
+# dandelions are now counted over 240 x 240 around the plains spot
+> forceload add {P1-120} {P3-120} {P1+119} {P3+119}
+waitlog Marked \d+ chunks in minecraft:overworld from 900
+sleep 30
+> cdevtest count {P1-120} 50 {P3-120} {P1-61} 113 {P3-61} minecraft:dandelion
+> cdevtest count {P1-120} 50 {P3-60} {P1-61} 113 {P3-1} minecraft:dandelion
+> cdevtest count {P1-120} 50 {P3} {P1-61} 113 {P3+59} minecraft:dandelion
+> cdevtest count {P1-120} 50 {P3+60} {P1-61} 113 {P3+119} minecraft:dandelion
+> cdevtest count {P1-60} 50 {P3-120} {P1-1} 113 {P3-61} minecraft:dandelion
+> cdevtest count {P1-60} 50 {P3-60} {P1-1} 113 {P3-1} minecraft:dandelion
+> cdevtest count {P1-60} 50 {P3} {P1-1} 113 {P3+59} minecraft:dandelion
+> cdevtest count {P1-60} 50 {P3+60} {P1-1} 113 {P3+119} minecraft:dandelion
+> cdevtest count {P1} 50 {P3-120} {P1+59} 113 {P3-61} minecraft:dandelion
+> cdevtest count {P1} 50 {P3-60} {P1+59} 113 {P3-1} minecraft:dandelion
+> cdevtest count {P1} 50 {P3} {P1+59} 113 {P3+59} minecraft:dandelion
+> cdevtest count {P1} 50 {P3+60} {P1+59} 113 {P3+119} minecraft:dandelion
+> cdevtest count {P1+60} 50 {P3-120} {P1+119} 113 {P3-61} minecraft:dandelion
+> cdevtest count {P1+60} 50 {P3-60} {P1+119} 113 {P3-1} minecraft:dandelion
+> cdevtest count {P1+60} 50 {P3} {P1+119} 113 {P3+59} minecraft:dandelion
+> cdevtest count {P1+60} 50 {P3+60} {P1+119} 113 {P3+119} minecraft:dandelion
+> forceload remove {P1-120} {P3-120} {P1+119} {P3+119}
 > forceload remove {P1-32} {P3-32} {P1+31} {P3+31}
 > execute positioned -4000 70 -4000 run locate biome minecraft:desert
 waitlog (?i)(nearest minecraft:desert is at|could not find (a biome of type .)?minecraft:desert) 400
@@ -837,6 +858,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @@section 6
 @@title r1222 C2: trades, mob food, mooblooms, Miner's loot, egg crates (veggies_delight.md VD-32, VD-33; briefs/mobs_mooblooms.md MB-97; mooblooms.md MB-98; miners_delight.md MND-42; nests.md NE-14)
 @@family server/entities/mobs
+@@prep spawn-animals=true spawn-npcs=true
 @@feature veggies_delight mooblooms miners_delight nests
 @@date 2026-12-22
 @@jars creativecommon creativedelight creativeworldgen creativedevtools
@@ -937,7 +959,8 @@ waitlog (The nearest terralith:skylands_spring is at|Could not find a biome of t
 capture SK The nearest terralith:skylands_spring is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {SK1-48} {SK3-48} {SK1+47} {SK3+47}
 sleep 15
-> pbot spawn mb97 {SK1+40} 250 {SK3} minecraft:overworld spectator
+> setblock {SK1+40} 150 {SK3} minecraft:glass
+> pbot spawn mb97 {SK1+40} 151 {SK3} minecraft:overworld creative
 sleep 5
 > cdevtest natspawn {SK1} {SK3} creature calls=5000 keep
 waitlog verb=natspawn calls=\d+ mobs= 300
@@ -963,7 +986,9 @@ waitlog (The nearest minecraft:lush_caves is at|Could not find a biome of type "
 capture LC The nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {LC1-48} {LC3-48} {LC1+47} {LC3+47}
 sleep 15
-> pbot spawn mb98 {LC1+40} 120 {LC3} minecraft:overworld spectator
+> fill {LC1+39} {LC2+29} {LC3-1} {LC1+41} {LC2+29} {LC3+1} minecraft:glass
+> fill {LC1+39} {LC2+30} {LC3-1} {LC1+41} {LC2+32} {LC3+1} minecraft:air
+> pbot spawn mb98 {LC1+40} {LC2+30} {LC3} minecraft:overworld creative
 sleep 5
 > cdevtest natspawn {LC1} {LC3} creature calls=5000 keep
 waitlog verb=natspawn calls=\d+ mobs= 300

@@ -177,7 +177,7 @@ waitlog nearest minecraft:plains is at|Could not find 300
 capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {BE1-64} {BE3-64} {BE1+64} {BE3+64}
 waitlog Marked \d+ chunks in minecraft:overworld from 900
-> forceload add {PL1-128} {PL3-128} {PL1+128} {PL3+128}
+> forceload add {PL1-120} {PL3-120} {PL1+119} {PL3+119}
 waitlog Marked \d+ chunks in minecraft:overworld from 900
 > execute positioned {PL1} 100 {PL3} run place structure creativeworldgen:meta/farmers_camp
 waitlog Generated structure|Failed to place structure|That position is not loaded 600
@@ -188,7 +188,7 @@ waitlog Generated structure|Failed to place structure|That position is not loade
 > execute positioned {BE1} 100 {BE3} run place structure creativeworldgen:meta/farmers_camp
 waitlog Generated structure|Failed to place structure|That position is not loaded 600
 > forceload remove {BE1-64} {BE3-64} {BE1+64} {BE3+64}
-> forceload remove {PL1-128} {PL3-128} {PL1+128} {PL3+128}
+> forceload remove {PL1-120} {PL3-120} {PL1+119} {PL3+119}
 reject That position is not loaded
 expect Generated structure "creativeworldgen:meta/(farmers_camp|house_camp|ruin_scatter)"
 expect Failed to place structure

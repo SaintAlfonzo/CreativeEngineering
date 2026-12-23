@@ -949,7 +949,8 @@ pace 1
 > gamerule doWeatherCycle false
 > weather clear
 > time set noon
-> season set mid_winter
+# r1222 step 8: lowercase is refused ("Enum constant must be one of"), so the boxes generated out of winter with no snow (101 layers n=0)
+> season set MID_WINTER
 # r1222 prep (2026-12-22), second-fault rewrite (r1217bfr s00, perf/runs/r1217bfr/s00_res/rows/SQ-MELT-P2.log):
 # (1) `capture F` read the log before the far locate answered (frozen ocean 1946 blocks away) -> waitlog first;
 # (2) `positioned over motion_blocking_no_leaves` is 1.19.4 syntax (1.19.2 has no heightmap execute), so SY was never

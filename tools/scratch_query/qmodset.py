@@ -29,7 +29,9 @@ Manifest fields (TOML; every field optional):
     config         pack (default) | source | empty (config/ and defaultconfigs/ empty: every jar writes its defaults) |
                    release (git archive of release_commit)
     release_commit the commit kubejs / config = release read (default 40ed32be, the 1.2.02 release)
-    upstream       pack (default: the pack's *_upstream donor folders) | source | none;  noupstream = ["name", ...]
+    upstream       pack (default: the pack's *_upstream donor folders) | source | none | legacy (the merged upstream/ plus
+                   the per-mod NAME_upstream folders release jars before the merge read, LEGACY_UPSTREAM);
+                   noupstream = ["name", ...]
     copy           [["repo path", "srv path"], ...] copied in after the build
     forbid         ["regex", ...]: a jar name in srv/mods matching one fails the build
     require        ["glob" or "@group", ...]: each must match a jar after the pick, else the build fails (a chain jar
@@ -73,11 +75,20 @@ PREP = Path(os.environ.get('QDRIVE_PREP', HERE / 'prep_srv.sh'))
 SETUP = Path(os.environ.get('QMODSET_SETUP', INST / 'tools/creative_labels_test/scratch_server.sh'))
 PORT = Path(os.environ.get('QMODSET_PORT', INST.parent / 'CEPortTesting'))
 DEPLOY = Path(os.environ.get('QMODSET_DEPLOY', INST / 'deploy/latest'))
+# Per-mod donor folders the jars before the merged upstream/ (releases #5) read, named in their load errors (r1222s2
+# PF-43, deployed 1.3.0): folder -> jar name prefixes in the instance's upstream/.
+LEGACY_UPSTREAM = {
+	'blockheads_upstream': ('farmingforblockheads',), 'enders_upstream': ('endersdelight',),
+	'goldenfood_upstream': ('goldenfood',), 'largemeals_upstream': ('largemeals',), 'miners_upstream': ('miners_delight',),
+	'oceanic_upstream': ('oceanic_delight',), 'roll_upstream': ('roll_delight',), 'tempad_upstream': ('tempad',),
+	'vinery_upstream': ('letsdo-vinery',), 'rustic_upstream': ('rusticdelight',), 'viaromana_upstream': ('via_romana',),
+}
+
 FIELDS = ('description', 'extends', 'source', 'swap', 'group', 'kubejs', 'config', 'release_commit', 'upstream',
 		  'noupstream', 'copy', 'forbid', 'require', 'unlisted_ok', 'dev_keep', 'default', 'groups', 'variants')
 OPTIONS = ('kubejs', 'config', 'upstream', 'noupstream')
 POLICY = {'source': ('pack', 'ceporttesting', 'deploy'), 'kubejs': ('pack', 'source', 'probes', 'release'),
-		  'config': ('pack', 'source', 'empty', 'release'), 'upstream': ('pack', 'source', 'none')}
+		  'config': ('pack', 'source', 'empty', 'release'), 'upstream': ('pack', 'source', 'none', 'legacy')}
 
 
 def manifests():
@@ -443,6 +454,21 @@ def trees(out, m):
 			if m.get('noupstream'):
 				with open(srv / 'user_jvm_args.txt', 'a') as f:
 					f.write('-Dcreativeengineering.donorjars.nofetch=true\n')
+		if up == 'legacy':
+			made = []
+			for name, prefixes in LEGACY_UPSTREAM.items():
+				jars = [j for j in sorted((INST / 'upstream').glob('*.jar')) if j.name.startswith(prefixes)]
+				if not jars:
+					continue
+				d = srv / name
+				if d.is_symlink():
+					d.unlink()
+				d.mkdir(exist_ok=True)
+				for j in jars:
+					if not (d / j.name).exists():
+						(d / j.name).symlink_to(j)
+				made.append(name)
+			log.append('legacy donor folders: %s' % ', '.join(made))
 		log.append('donor folders: %s' % up)
 	for a, b in m.get('copy', []):
 		s, d = INST / a, srv / b

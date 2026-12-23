@@ -227,8 +227,8 @@ do {"jei_tab": true, "expect": "creativedelight:feast_plating"}
 do {"wait": 10}
 shot feast_plating hide=hand,crosshair
 do {"screen": "close"}
-do {"screen": "jei_recipes:minecraft:tipped_arrow"}
-do {"jei_tab": true}
+do {"screen": "jei_category:creativebrewing:tipped_arrows"}
+do {"jei_tab": true, "expect": "creativebrewing:tipped_arrows"}
 do {"wait": 10}
 shot tipped_arrows hide=hand,crosshair
 do {"screen": "close"}
@@ -655,10 +655,8 @@ do {"slot_item": 30, "expect": "minecraft:iron_boots"}
 do {"slot_item": 32, "expect": "(^| )32 empty$"}
 do {"slot_item": 34, "expect": "minecraft:leather_boots"}
 shot standin
-do {"hover": {"slot": 32}}
-do {"wait": 5}
-shot standin_tooltip
-do {"hover": "off"}
+# gui 470,192 = the middle of slot 32 (r1222c hover log); a hover in its own do line is let go before the shot
+shot standin_tooltip hover=470,192
 do {"click_slot": 62, "shift": true}
 do {"wait": 5}
 do {"slot_item": 32, "expect": "minecraft:leather_chestplate"}

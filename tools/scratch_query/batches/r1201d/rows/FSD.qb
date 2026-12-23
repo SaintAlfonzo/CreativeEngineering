@@ -170,7 +170,13 @@ look all five placed; summed over its four slices each structure has its templat
 @reviewed 2026-12-22
 # r1126q I25 (plan_scratch_fixes_r1126q.md): the 2026-11-26 run waited 90 s for a Generated line after each placement and counted == 10; four placements never log it (cook house pool gap, known), so the waits timed out; the row sleeps 8 s per placement and counts 6 to 10
 @absent farmers_structures:cooks (structures the Farmer's Structures donor pack adds at load, registered after the last /dumpall)
-> forceload add 2000 2385 2800 2445
+# r1222wg judge 2026-12-23: spots 2680 and 2760 answered 'not loaded' with the 2000..2800 x 2385..2445 box at
+# skipped_columns=0: /place needs the whole jigsaw box loaded, so three boxes with about 80 blocks of margin
+> forceload add 1952 2336 2255 2495
+waitlog Marked \d+ chunks in minecraft:overworld from 900
+> forceload add 2256 2336 2559 2495
+waitlog Marked \d+ chunks in minecraft:overworld from 900
+> forceload add 2560 2336 2863 2495
 # 150 s was too short for the last two of the ten spots (r1216t: 8 placed, spots 2680 and 2760 answered 'That position is not loaded';
 # the 204-chunk box loads west to east, about 195 s after the Marked line); r1217bf kept the 330 s and still lost
 # spots 2680 and 2760 (the server was 695 ticks behind at the forceload reply; the same boxes counted skipped_columns=0
@@ -178,7 +184,7 @@ look all five placed; summed over its four slices each structure has its templat
 # whole box (801 x 61 columns) through srv/in.fifo, each poll waiting for its own reply, until it reports
 # skipped_columns=0 (at most 180 polls)
 waitlog Marked \d+ chunks in minecraft:overworld from 900
-shell for i in $(seq 180); do n0=$(grep -c 'verb=count block=minecraft:bedrock n=' logs/latest.log); echo "cdevtest count 2000 70 2385 2800 70 2445 minecraft:bedrock" > in.fifo; for w in $(seq 60); do [ "$(grep -c 'verb=count block=minecraft:bedrock n=' logs/latest.log)" -gt "$n0" ] && break; sleep 1; done; sleep 4; l=$(grep -oE 'verb=count block=minecraft:bedrock n=[0-9]+ .*skipped_columns=[0-9]+' logs/latest.log | tail -1); case "$l" in *skipped_columns=0) echo "say FSD05 box loaded poll=$i" > in.fifo; exit 0;; esac; done; echo "say FSD05 box not loaded" > in.fifo; exit 1
+shell for i in $(seq 180); do n0=$(grep -c 'verb=count block=minecraft:bedrock n=' logs/latest.log); echo "cdevtest count 1952 70 2336 2863 70 2495 minecraft:bedrock" > in.fifo; for w in $(seq 60); do [ "$(grep -c 'verb=count block=minecraft:bedrock n=' logs/latest.log)" -gt "$n0" ] && break; sleep 1; done; sleep 4; l=$(grep -oE 'verb=count block=minecraft:bedrock n=[0-9]+ .*skipped_columns=[0-9]+' logs/latest.log | tail -1); case "$l" in *skipped_columns=0) echo "say FSD05 box loaded poll=$i" > in.fifo; exit 0;; esac; done; echo "say FSD05 box not loaded" > in.fifo; exit 1
 waitlog FSD05 box (loaded|not loaded) 60
 expect FSD05 box loaded poll=\d+
 > place structure farmers_structures:cooks 2040 70 2415

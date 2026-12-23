@@ -15,7 +15,7 @@
 ## SQ-NE-01 | an adult emu lays in its nest, not on the ground; a filled nest gives one egg; a hoe breaks it (NE-03, NE-08)
 @group A
 @commands barrier-walled 5 x 5 pen with an emu nest and an adult Alex's Mobs emu; `tickwarp` up to 10 in-game minutes until the nest is `creativedelight:emu_egg_nest`; ground items counted; the filled nest used by an empty hand (`/cdevtest use`); the nest broken with an iron hoe
-@pass NE-03: `waituntil ... end=ok` (an egg nest within 12000 ticks), no `alexsmobs:emu_egg` item entity in the pen; NE-08: the use gives one `alexsmobs:emu_egg` (held after) and the nest goes back to `creativedelight:emu_nest` or keeps fewer eggs; the hoe break drops the nest's loot (oak bark for the emu nest; LOOK whether leftover eggs drop)
+@pass NE-03: `waituntil ... end=ok` (an egg nest within 12000 ticks), no `alexsmobs:emu_egg` item entity in the pen; NE-08: the use pops one `alexsmobs:emu_egg` item (Incubation `BirdNestBlock.use`) and the nest goes back to `creativedelight:emu_nest` or keeps fewer eggs; the hoe break drops the nest's loot (oak bark for the emu nest; LOOK whether leftover eggs drop)
 @fails emu missing after the wait: it left the pen or died (the entities reads); no lay: `EmuNests` goal not added to the emu (Alex's Mobs class name), `LayEggInNestGoalMixin`; egg on the ground: the emu's own lay tick not cancelled near a nest; use gives nothing: Incubation's nest `use` path for the emu egg item
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation
 @jars creativedelight
@@ -45,10 +45,13 @@ expect verb=waituntil .*end=ok
 > cdevtest entities 6853 -60 6405 4 type=alexsmobs:emu
 count verb=entities n=1 by_type=alexsmobs:emu:1\b == 2
 > cdevtest items 6853 -60 6405 4 keep
-reject verb=items .*alexsmobs:emu_egg
+reject verb=items .*alexsmobs:emu_egg.*kept=true
 > cdevtest state 6853 -60 6405
 > cdevtest use 6853 -60 6405 held=none face=up
-expect verb=use .*alexsmobs:emu_egg
+# r1222 step 8: the egg pops as an item, never into the hand (holding an egg would add one to the nest)
+sleep 1
+> cdevtest items 6853 -60 6405 4
+expect verb=items items=alexsmobs:emu_egg:1 stacks=1 .*kept=false
 > cdevtest state 6853 -60 6405
 > cdevtest break 6853 -60 6405 held=minecraft:iron_hoe
 look NE-08: the state lines before and after the use (egg count down or back to emu_nest); the break's drops (bark for the emu nest, and whether leftover eggs drop: note it)

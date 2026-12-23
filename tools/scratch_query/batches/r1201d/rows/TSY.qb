@@ -30,9 +30,10 @@
 @client true
 @phase client
 srv:bootreject (?i)exception.*TradeSync|TradeSync.*exception
-srv:waitlog \[trade sync\] sent \d+ trade list\(s\) to 1 player 180
+# r1222c (batch fault): both lines are written when the client joins, before the row starts, so they are boot lines
+srv:bootexpect \[trade sync\] sent \d+ trade list\(s\) to 1 player
 srv:shell n=$(grep -ac '\[trade sync\] built' logs/latest.log); echo "built lines $n"; grep -aE '\[trade sync\]' logs/latest.log | cut -c1-200 | head -6; [ "$n" = 1 ]
-srv:expect \[trade sync\] built \d+ trade list\(s\), \d+ listing\(s\) sampled
+srv:bootexpect \[trade sync\] built \d+ trade list\(s\), \d+ listing\(s\) sampled
 look N in the built line = professions + 1 (the shell prints the lines); the client reached the world (no login hang)
 ## SQ-TSY-02
 @group client + server (pair)

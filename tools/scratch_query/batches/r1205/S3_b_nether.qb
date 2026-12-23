@@ -181,9 +181,10 @@ capture NE The nearest eugene:red_roof_castle is at \[(-?\d+), (~|-?\d+), (-?\d+
 waitlog Marked \d+ chunks in minecraft:overworld from 900
 > cdevtest tickwarp 100
 waitlog \[cdevtest\] verb=tickwarp end= 120
-> cdevtest under {NE1} {NE3} 2 eugene:red_roof_castle
+# r1222wg judge 2026-12-23: the located castle is the anchor of creativeworldgen:meta/fortified_ruins (under read starts=0)
+> cdevtest under {NE1} {NE3} 2 -
 waitlog \[cdevtest\] verb=under done= 300
-capture NEB id=eugene:red_roof_castle chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
+capture NEB id=(?:eugene:red_roof_castle|creativeworldgen:meta/fortified_(?:ruins|camps)) chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
 > cdevtest count {NE1-32} {NEB2+0} {NE3-32} {NE1+31} {NEB2+63} {NE3+31} minecraft:netherrack
 > cdevtest count {NE1-32} {NEB2+0} {NE3-32} {NE1+31} {NEB2+63} {NE3+31} minecraft:magma_block
 reject verb=count block=minecraft:netherrack n=[1-9]

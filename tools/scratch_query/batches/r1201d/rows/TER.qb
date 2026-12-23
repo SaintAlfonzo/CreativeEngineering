@@ -131,30 +131,19 @@ expect Placed "?minecraft:amethyst_geode
 expect verb=count block=#minecraft:crystal_sound_blocks n=[1-9]
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.ocean_geodes stayShare 1.0
 waitlog \[creativecommon\] creativeworldgen-common.toml reloaded 30
-# 2026-12-22 (r1222long): all three failed ('Failed to place feature': the geode feature fails when its sphere holds water,
-# so a spot whose floor is below about y 44 fails at y 34). Each spot is tried at y 34, 28 and 22 (counted from y 20 up)
-> place feature minecraft:amethyst_geode {GO1-40} 34 {GO3+40}
-> place feature minecraft:amethyst_geode {GO1-40} 28 {GO3+40}
-> place feature minecraft:amethyst_geode {GO1-40} 22 {GO3+40}
-> place feature minecraft:amethyst_geode {GO1+40} 34 {GO3+40}
-> place feature minecraft:amethyst_geode {GO1+40} 28 {GO3+40}
-> place feature minecraft:amethyst_geode {GO1+40} 22 {GO3+40}
-> place feature minecraft:amethyst_geode {GO1} 34 {GO3}
-> place feature minecraft:amethyst_geode {GO1} 28 {GO3}
-> place feature minecraft:amethyst_geode {GO1} 22 {GO3}
-> cdevtest count {GO1-56} 20 {GO3+24} {GO1-25} 63 {GO3+55} minecraft:amethyst_block
-> cdevtest count {GO1+24} 20 {GO3+24} {GO1+55} 63 {GO3+55} minecraft:amethyst_block
-> cdevtest count {GO1-16} 20 {GO3-16} {GO1+15} 63 {GO3+15} minecraft:amethyst_block
-expect verb=count block=minecraft:amethyst_block n=[1-9]
-# what shows on the sea floor around the kept geodes (calcite and basalt under the floor stay: the patch only swaps the
-# shell from the old floor up, so these are not zero by design; the look is the client fly)
-> cdevtest count {GO1-56} 20 {GO3+24} {GO1-25} 63 {GO3+55} minecraft:calcite
-> cdevtest count {GO1+24} 20 {GO3+24} {GO1+55} 63 {GO3+55} minecraft:calcite
+# r1222 step 8 (r1222wg: 9 of 9 'Failed to place feature' at y 34 / 28 / 22): the kept half runs on the worldgen probe's
+# grid (tools/farm_worldgen_probe.js `zfw geode`, 36 sites 32 apart, each at its own floor), gated on a placed site
+> forceload add {GO1-112} {GO3-112} {GO1+112} {GO3+112}
+sleep 60
+> execute positioned {GO1} 0 {GO3} run zfw geode 36
+waitlog \[zfw\] geode done 600
+expect \[zfw\] geode cfg on true .*stayShare 1(\.0)? ->
+expect \[zfw\] geode site ocean \{.*"placed":"true","top":[2-9]\d(\.0)?,
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.ocean_geodes stayShare 0.1
 waitlog \[creativecommon\] creativeworldgen-common.toml reloaded 30
-> forceload remove {GO1-64} {GO3-64} {GO1+63} {GO3+63}
+> forceload remove {GO1-112} {GO3-112} {GO1+112} {GO3+112}
 reject verb=\S+ .*done=0
-look moved: a crystal_sound_blocks count of 1 or more under y 20 for the two default-share geodes (1 in 100 that both keep their height: rerun); kept: amethyst_block 1 or more in y 20 to 63 for each placed one (a 'Failed to place feature' spot gives 0); SWAP itself (no basalt or calcite showing from the water, sand or gravel mounds, amethyst only in the opening) is the client fly of the kept spots {GO1-40} {GO3+40}, {GO1+40} {GO3+40}, {GO1} {GO3} (ST-305); count reads loaded chunks only (skipped_columns 0 = loaded)
+look moved: a crystal_sound_blocks count of 1 or more under y 20 for the two default-share geodes (1 in 100 that both keep their height: rerun); kept: the `[zfw] geode site ocean` lines with "placed":"true" and a top of 20 or more (stayShare 1.0); SWAP itself (no basalt or calcite showing from the water, sand or gravel mounds, amethyst only in the opening) is the client fly of those x z spots (ST-305)
 
 ## SQ-TER-07 | ported structure datapacks stay in terrain_adaptation/soft and template_trim; absent-mods list drops them
 @phase worldgen

@@ -12,3 +12,5 @@
 description = "Deployed 1.3.0 release jars, kubejs and config (pre block cut, pre Creative Atmosphere)"
 extends = "release_1202"
 release_commit = "8ce5436ac"
+# Its jars read per-mod donor folders (oceanic_upstream, tempad_upstream, ...), not the merged upstream/ (r1222s2 PF-43).
+upstream = "legacy"

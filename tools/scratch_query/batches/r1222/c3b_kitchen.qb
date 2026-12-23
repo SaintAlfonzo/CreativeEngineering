@@ -267,10 +267,10 @@ expect \] C3B PB23 COOLDOWN$
 > forceload remove 194384 47300 194399 47315
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
 
-## RE-29 | Wooden bucket: scoops a water source, places it, scoops again; refuses lava; a Create basin and fluid tank take its water
+## RE-29 | Wooden bucket: scoops a water source, places it, scoops again; refuses lava; a Create basin takes its water
 @group A
-@commands a survival bot looking at a water source (`pbot lookat`) uses a wooden bucket (`cdevtest useair as=`), the water bucket on the empty hole, the empty bucket again; the same at a lava source; the fake player uses a wooden water bucket on a Create basin and a Create fluid tank
-@pass water: main creativedelight:wooden_water_bucket and the source gone, then water back in the hole with an empty wooden bucket, then a full one again; lava: the bucket stays empty and the lava stays; basin and tank each hold minecraft:water 1000 mB and the wooden bucket comes back empty
+@commands a survival bot looking at a water source (`pbot lookat`) uses a wooden bucket (`cdevtest useair as=`), the water bucket on the empty hole, the empty bucket again; the same at a lava source; the fake player uses a wooden water bucket on a Create basin (the fluid tank is left out: Create 0.5.1 takes no hand fill from a survival player)
+@pass water: main creativedelight:wooden_water_bucket and the source gone, then water back in the hole with an empty wooden bucket, then a full one again; lava: the bucket stays empty and the lava stays; the basin holds minecraft:water 1000 mB and the wooden bucket comes back empty
 @fails `WoodenBucketItem.use` (`getPlayerPOVHitResult` SOURCE_ONLY, the farm fluid list in `WoodenBuckets`), its fluid capability (`initCapabilities`, `canFillFluidType`); the FD cooking pot named in the test has no fluid tank (not checked); crafting and milking are recipes_engineering.md RE-29 / SQ-RE-44
 pace 0.3
 > gamerule doMobSpawning false
@@ -279,7 +279,6 @@ sleep 1
 > setblock 194452 -61 47306 minecraft:water
 > setblock 194456 -61 47306 minecraft:lava
 > setblock 194462 -60 47304 create:basin
-> setblock 194466 -60 47304 create:fluid_tank
 > pbot spawn re29 194452.5 -60 47304.5 minecraft:overworld survival
 sleep 5
 > clear re29
@@ -303,11 +302,9 @@ count verb=useair main=creativedelight:wooden_water_bucket\*1 >= 2
 expect \] C3B RE29 LAVA_STAYS$
 reject verb=useair main=\S*lava
 > cdevtest use 194462 -60 47304 held=creativedelight:wooden_water_bucket face=up stand=194462,-60,47306
-> cdevtest use 194466 -60 47304 held=creativedelight:wooden_water_bucket face=up stand=194466,-60,47306
-count verb=use main=creativedelight:wooden_bucket\*1 >= 2
+expect verb=use main=creativedelight:wooden_bucket\*1
 > cdevtest tank 194462 -60 47304
-> cdevtest tank 194466 -60 47304
-count verb=tank tanks=\d+ fluids=\S*minecraft:water\*1000/ >= 2
+expect verb=tank tanks=\d+ fluids=\S*minecraft:water\*1000/
 > pbot remove re29
 > fill 194448 -61 47300 194471 -58 47315 minecraft:air
 > fill 194448 -61 47300 194471 -61 47315 minecraft:grass_block

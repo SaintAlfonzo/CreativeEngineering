@@ -296,7 +296,9 @@ do {"tooltip": "miners_delight:copper_pot"}
 shot copper_pot
 do {"tooltip": "vinery:red_grape_seeds"}
 shot grape_seeds
-do {"screen": "jei_recipes:vinery:red_grape_seeds"}
+do {"screen": "jei_category:vinery:grape_planting"}
+do {"jei_tab": true, "expect": "vinery:grape_planting"}
+do {"wait": 10}
 shot jei_grape_planting
 do {"screen": "close"}
 look each tooltip line once, no duplicate (shots); a seasoning hovered by hand; JEI Grape Planting text fits its box

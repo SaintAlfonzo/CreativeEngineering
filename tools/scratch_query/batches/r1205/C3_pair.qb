@@ -121,7 +121,7 @@ srv> forceload remove 71032 0 71047 15
 ## CQ-SRM-04 | Wading 5 snow layers and standing on a snowy poppy on a dedicated server: no rubber-banding (SRM-24)
 @group client
 @commands pair run, survival, inventory cleared (no boots): a strip of 5-layer snow and a poppy covered by snow (`/cdevtest use` with snow on the poppy); the client walks across the snow and stops on the poppy
-@pass no "moved wrongly" or "moved too quickly" on the server; the client's final `player_pos` y matches the snowy poppy's collision top (the server's `cdevtest state` shape top) within 0.01 (LOOK the two numbers)
+@pass no "moved wrongly" or "moved too quickly" on the server; the client's final `player_pos` y is the ground top 101.000 on the 1-layer snowy poppy within 0.01 (no collision for living entities, snow_real_magic.md 2.2; the `cdevtest state` shape_top is the outline shape, not collision)
 @fails Snow! Real Magic's snowy plant collision differs between the sides (client model vs server shape); a stop at x 71065.7 (the strip's edge) = the client wears warm boots: leather boots stand on the snow's top (5 layers 0.625, over the 0.6 step; snow_real_magic.md, SnowLayers.standsOn), so the walk needs a jump. r1211w3b and r1218c stopped there: the pair client had the starter kit's leather boots (batch, fixed 2026-12-22 with the clear)
 @from SRM-24
 @reviewed 2026-12-22
@@ -142,10 +142,11 @@ srv> tp @a 71065 101 6 -90 0
 srv> gamemode survival @a
 sleep 3
 do [{"fly": false}, {"wait": 20}]
-do {"walk": 50, "keys": "forward", "after": 20}
+# r1222c: 50 ticks stopped at x 71074.8, short of the poppy at 71077 (about 0.19 blocks a tick) -> 66
+do {"walk": 66, "keys": "forward", "after": 20}
 do {"player_pos": true}
 srv:reject moved (wrongly|too quickly! -?\d\.\d+,)
-look the client's last pos y against the state line's shape top at the poppy
+look the client's last pos y is 101.000 on the snowy poppy (1 layer: no collision for a living entity)
 srv> gamemode creative @a
 srv> fill 71064 100 0 71079 106 15 minecraft:air
 srv> forceload remove 71064 0 71079 15

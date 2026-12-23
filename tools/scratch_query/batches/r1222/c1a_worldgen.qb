@@ -63,7 +63,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 ## ST-198 | Earth fill: a castle and a YUNG's witch hut (not in the stone_base tag) count no stone as earth
 @group B (fresh world)
 @commands boot with `[worldgen.earth_fill] log = "ALL"`; `/locate structure eugene:red_roof_castle` and `betterwitchhuts:witch_hut`, each answer forceloaded; their `[earth-fill]` lines and `tools/earth_base_scan.py` for both ids (bottom layer blocks by class) read
-@pass an `[earth-fill]` line for each id with a size label and an earth count; neither id is in `creativeworldgen:earth_fill/stone_base` (earth_fill.js lists only the drum tower and the End House); LOOK: each logged earth count is the template's earth only, well under earth plus the scan's stone count (stone not counted, ST-198)
+@pass an `[earth-fill]` line for the castle with a size label and an earth count (the witch hut has no earth blocks, so no line); neither id is in `creativeworldgen:earth_fill/stone_base` (earth_fill.js lists only the drum tower and the End House); LOOK: each logged earth count is the template's earth only, well under earth plus the scan's stone count (stone not counted, ST-198)
 @fails an earth count that includes the stone floor: `EarthFill.withBases` applied to a structure outside STONE_BASE (the structure tag read wrong); no line: the structure not found or the log key not reloaded
 @absent eugene:red_roof_castle betterwitchhuts:witch_hut (structures, not in the registry dump)
 pace 1
@@ -78,9 +78,10 @@ capture WH nearest betterwitchhuts:witch_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)
 > forceload add {WH1-32} {WH3-32} {WH1+32} {WH3+32}
 sleep 45
 expect \[earth-fill\] eugene:red_roof_castle at chunk .*\((small|medium|large|huge), \w+\): \d+\+? earth
-expect \[earth-fill\] betterwitchhuts:witch_hut at chunk .*\((small|medium|large|huge), \w+\): \d+\+? earth
+# r1222wg judge 2026-12-23: the witch hut templates hold no earth and no stone (earth_base_scan: wood 90 %) and it is
+# wet_ok, so EarthFill has no piece to judge and logs no line; the castle is the stone-floored case
 shell grep -aoE '\[earth-fill\] (eugene:red_roof_castle|betterwitchhuts:witch_hut) at chunk .*' logs/latest.log | cut -c1-260 | sort | uniq | head -12; python3 "$INST/tools/earth_base_scan.py" eugene:red_roof_castle betterwitchhuts:witch_hut 2>&1 | head -40; grep -A3 "earth_fill/stone_base', \[" "$INST/kubejs/data/creativeworldgen/kubejs/worldgen/earth_fill.js" | grep -cE 'red_roof_castle|betterwitchhuts' | grep -qx 0
-look the castle and witch hut lines' earth counts against the scan's earth and stone columns: the count follows the earth blocks only (as before the stone tag); a count near earth + stone means the stone floor is counted
+look the castle line's earth count against the scan's earth and stone columns: the count follows the earth blocks only (as before the stone tag); a count near earth + stone means the stone floor is counted
 > forceload remove {RC1-48} {RC3-48} {RC1+48} {RC3+48}
 > forceload remove {WH1-32} {WH3-32} {WH1+32} {WH3+32}
 > forceload remove 0 0
@@ -145,13 +146,18 @@ sleep 40
 > execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~ ~ ~16 {Tags:["st320t"]}
 > execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~ ~ ~32 {Tags:["st320t"]}
 > execute at @e[type=minecraft:marker,tag=st320t] run summon minecraft:marker ~ ~ ~64 {Tags:["st320t"]}
+# r1222wg judge 2026-12-23: the 16-apart grid missed both Philip's ruins; read at the logged part center too
+# r1222fx judge 2026-12-23: the [meta-structures] line is logged at spawn generation, before the row window, so a capture
+# never saw it: the shell reads it from latest.log and reads every Philip's part center
 > say ST320 ON begin
+shell xyz=$(grep -m1 -E 'meta-structures\] creativeworldgen:meta/ruin_cluster at chunk \['"$(({RU1}>>4))"', '"$(({RU3}>>4))"'\]' logs/latest.log | grep -oE 'philipsruins:[a-z_0-9]+ at -?[0-9]+ -?[0-9]+ -?[0-9]+' | awk '{print $3","$4","$5}'); [ -n "$xyz" ] || exit 1; for p in $xyz; do IFS=, read -r x y z <<< "$p"; for d in 1 2 3; do echo "execute positioned $x $((y+d)) $z run cwgspawnbox ~ ~ ~" > in.fifo; sleep 0.2; done; echo "PR $p"; done
 > execute at @e[type=minecraft:marker,tag=st320r] run cwgspawnbox ~ ~ ~
 > execute at @e[type=minecraft:marker,tag=st320t] run cwgspawnbox ~ ~ ~
 sleep 3
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems spawnBoxes false
 waitlog creativeworldgen-common\.toml reloaded 60
 > say ST320 OFF begin
+shell xyz=$(grep -m1 -E 'meta-structures\] creativeworldgen:meta/ruin_cluster at chunk \['"$(({RU1}>>4))"', '"$(({RU3}>>4))"'\]' logs/latest.log | grep -oE 'philipsruins:[a-z_0-9]+ at -?[0-9]+ -?[0-9]+ -?[0-9]+' | awk '{print $3","$4","$5}'); [ -n "$xyz" ] || exit 1; for p in $xyz; do IFS=, read -r x y z <<< "$p"; for d in 1 2 3; do echo "execute positioned $x $((y+d)) $z run cwgspawnbox ~ ~ ~" > in.fifo; sleep 0.2; done; echo "PR $p"; done
 > execute at @e[type=minecraft:marker,tag=st320r] run cwgspawnbox ~ ~ ~
 > execute at @e[type=minecraft:marker,tag=st320t] run cwgspawnbox ~ ~ ~
 sleep 3
@@ -187,7 +193,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @group B (fresh world)
 @commands `[worldgen.ocean_geodes] floorPatch = "OFF"` (so a reaching shell is seen as generated); a deep ocean square forceloaded and `zfw geode 36` (tools/farm_worldgen_probe.js: 36 amethyst and prismarine geodes placed at the floor, each site's top logged); `[worldgen.systems] oceanGeodes = false` (live toml), a second deep ocean square, `zfw geode 36` again; switch back on
 @pass on: probe lines `[zfw] PASS SQ-GE-02 land geodes keep their height` and `SQ-GE-03 prismarine geodes keep their height`; the ocean amethyst sites whose top reaches the floor (top above floor - clearance) are under a quarter of the off half's count (ST-133)
-@fails no deep ocean found, or fewer than 8 ocean sites placed in a half (forceload did not finish: raise the sleep); on as high as off: `GeodeFeatureOceanDepthMixin` not applied (mixin error in the boot log) or the switch not read live
+@fails no deep ocean found, or fewer than 8 ocean sites placed in the on half (forceload did not finish: raise the sleep); the off half places few (a geode left at the floor mostly meets water and is rejected, r1222wg: 3 of 27), so it only has to hold a reaching one; on as high as off: `GeodeFeatureOceanDepthMixin` not applied (mixin error in the boot log) or the switch not read live
 pace 1
 > execute positioned 3000 70 0 run locate biome minecraft:deep_ocean
 waitlog (The nearest minecraft:deep_ocean is at|Could not find a biome of type "minecraft:deep_ocean") 600
@@ -215,7 +221,7 @@ expect \[zfw\] geode cfg on true
 expect \[zfw\] geode cfg on false
 expect \[zfw\] PASS SQ-GE-02 land geodes keep their height
 expect \[zfw\] PASS SQ-GE-03 prismarine geodes keep their height
-shell python3 -I -c "import re,json,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=max([k for k,l in enumerate(L) if 'ST133 ON begin' in l]+[0]);b=max([k for k,l in enumerate(L) if 'ST133 OFF begin' in l]+[0]);cl=[int(m.group(1)) for l in L[a:] for m in [re.search(r'geode cfg on \w+ lowestFloorY -?\d+ clearance (\d+)',l)] if m];c=cl[0] if cl else 2;f=lambda seg:[json.loads(m.group(1)) for l in seg for m in [re.search(r'\[zfw\] geode site ocean (\{.*\})',l)] if m];on=[r for r in f(L[a:b]) if r.get('top') is not None];off=[r for r in f(L[b:]) if r.get('top') is not None];ron=sum(r['top']>r['floor']-c for r in on);roff=sum(r['top']>r['floor']-c for r in off);print('ST133 on',ron,'of',len(on),'reach; off',roff,'of',len(off),'reach; clearance',c);sys.exit(0 if len(on)>=8 and len(off)>=8 and roff>0 and ron*4<roff else 1)"
+shell python3 -I -c "import re,json,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=max([k for k,l in enumerate(L) if 'ST133 ON begin' in l]+[0]);b=max([k for k,l in enumerate(L) if 'ST133 OFF begin' in l]+[0]);cl=[int(m.group(1)) for l in L[a:] for m in [re.search(r'geode cfg on \w+ lowestFloorY -?\d+ clearance (\d+)',l)] if m];c=cl[0] if cl else 2;f=lambda seg:[json.loads(m.group(1)) for l in seg for m in [re.search(r'\[zfw\] geode site ocean (\{.*\})',l)] if m];on=[r for r in f(L[a:b]) if r.get('top') is not None];off=[r for r in f(L[b:]) if r.get('top') is not None];ron=sum(r['top']>r['floor']-c for r in on);roff=sum(r['top']>r['floor']-c for r in off);print('ST133 on',ron,'of',len(on),'reach; off',roff,'of',len(off),'reach; clearance',c);sys.exit(0 if len(on)>=8 and roff>0 and ron*4<roff else 1)"
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
 @@section 5
