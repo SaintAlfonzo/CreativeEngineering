@@ -10,6 +10,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 `git log --diff-filter=D -- feature_writeup/testing/scratch_queue.md`, then `git show <commit>^:<path>`); read both.
 
 ## Server prep, jars and mod sets
+
+- `NAME.refmap.json is not in backportedX.jar` from Gradle after an incremental compile: `./gradlew :backportedX:compileJava --rerun
+  --offline`, then build again (r1223, Vinery and Vintage).
 - A hard-linked srv jar is the same file as the `mods/` jar: an install that overwrites in place (copy2 onto the
   same name) writes into the jar a running scratch server has open, and the next class it loads from it fails with
   NoClassDefFoundError / ClassNotFoundException (r1206ps STRS-18, `performance-and-server #34`, read first as a
@@ -179,6 +182,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   had refused a drive start twice.
 ## Driving the server and processes
 
+- A refused `qrun.py drive start` can leave `perf/runs/RUN/drive/`, and the next start then asks for `resume`: start under a
+  new run name (r1223sr).
 - A running driver keeps the `qrows.py` it started with: a new row or section field added to the parser while it runs
   (r1208fr, 2026-12-08: `@@family`) and then written into a pending step's `.qb` kills the driver at that step start
   ("unknown section field"). Before adding new fields to a live drive's files, `drive stop` it at a row boundary, edit,
@@ -690,6 +695,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 
 ## Mod-specific behavior
 
+- Loose items in new land are not always drops: Terralith's `underground/witchhut_01.nbt` saves 2 moss carpets as item
+  entities. Read `Age` (`data get entity`): thousands of ticks right after the chunk loads means a template (r1223).
 - Immersive Portals builds its own nether portal block, the Nether side first, seconds after the portal attempt line: sleep
   before counting portal blocks, and expect `Broke NetherPortalEntity` lines at cleanup (SQ-W2G-01, r1204).
 - Alex's Mobs trader deadlock: a structure piece adds a wandering trader while its chunk generates, Alex's Mobs may add a trader
@@ -808,6 +815,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `@phase worldgen` rows with `@group A` or `C` get a superflat world from the driver, so `locate` of a structure or biome answers "Could not find" in milliseconds (SQ-PST-12, SQ-TER-01b, SQ-META31-04b in r1129cmr). Such rows need `@group B` (or a fresh normal world) or a `/place` rewrite.
 ## Clients
 
+- The capture driver fails a step whose command returns 0, so `data get ... Fire` reading 0 needs `"allow_fail": true` plus an
+  `expect` on the text (r1223 FBB-35).
 - Item searches and hovers are evaluated only in JEI, never in the creative menu search (owner, 2026-12-23): a row that
   checks a name, a search or a tooltip line searches in JEI and hovers the result there (CQ-GAP-02).
 - (r1218a) `serve --world NAME` without `--world-src` deletes the save of that name and makes a superflat one, so `locate biome` finds

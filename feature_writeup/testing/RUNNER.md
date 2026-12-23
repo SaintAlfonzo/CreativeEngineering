@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-23 04:20
+Updated: 2026-12-23 14:55
 State: idle
-Runner: -
+Runner: session "Scratch run r1222 fixes and retest"
 ETA: -
 Phase: done
 Run: -
+Previous: r1223 finished 2026-12-23 14:55 (drives r1223s, r1223sr2, client r1223c): PASS 13 server ids, 7 owner looks, SQ-MELT-P2 needs a ruling; scratch_run_2026-12-23.md 4
 Previous: r1222 finished 2026-12-23 04:15 (resumed r1222s2, step 3 r1222wg, client r1222c, step 8 fix stage r1222fx, client r1222c2, ST-320 r1222fx2); final verdicts in [scratch_run_2026-12-22.md](scratch_run_2026-12-22.md) 8
 Previous: r1222 stopped 2026-12-22 18:59 at the owner's wrap-up (drives r1222reh, r1222long, r1222s2; resumable `qrun.py drive resume r1222s2`, then step 3 and the client steps): 95 ids PASS 64, BATCH-FAULT 19, FAIL 6, OWNER 5, LOOK 1; [scratch_run_2026-12-22.md](scratch_run_2026-12-22.md) 7, 8
 Previous: r1219 client block + r1219ff finished 2026-12-19 05:46 (runner F): r1219 140 ids PASS 20, BATCH-FAULT 3, OWNER 13, LOOK 104; r1219ff 4 ids LOOK 4; CQ-CCB-03 PASS on rerun after the fix; scratch_run_2026-12-18.md 8.6, 8.7

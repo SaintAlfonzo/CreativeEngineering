@@ -133,7 +133,8 @@ shot cave_b hide=hud,hand
 srv> cdevtest items {CSB1} {CSB2} {CSB3} 32
 srv:waitlog verb=items 60
 srv:expect verb=items items=
-srv:reject verb=items .*(moss_carpet|_seeds|azalea|glow_berries|small_dripleaf|spore_blossom)
+# 2 moss carpets are Terralith's: its underground witch hut template (witchhut_01.nbt) saves them as loose items
+srv:reject verb=items .*(moss_carpet:(?!2\b)|_seeds|azalea|glow_berries|small_dripleaf|spore_blossom)
 srv:reject \[cdevtest\] .*(done=0|error=)
 srv> forceload remove {LC1-64} {LC3-64} {LC1+64} {LC3+64}
 srv> effect clear @a

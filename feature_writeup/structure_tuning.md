@@ -2007,12 +2007,15 @@ each column in its box before it places (`OceanGeodes#beforePlace`, same HEAD ho
 - `SWAP`: the geode keeps its shape; its outer and middle layer blocks from the old floor up become the column's old
   floor block, so it reads as a mound of sea floor; it stops at the inner layer (the opening into the crystals). A sand
   or gravel mound over the cavity holds like any generated sand (GeneratedFallingBlocks) and falls when a player
-  disturbs it, as vanilla sand over a cave does.
+  disturbs it, as vanilla sand over a cave does. Where the shell hangs over open water its lowest block is stone (deepslate
+  under y 0), so the mound stays up.
 - `CUT`: its blocks above the old floor become water (air over the sea level), and at or under the old floor the first
   outer or middle layer block becomes the floor block.
 - Both: air under water becomes water (an opened cavity); an unusable noted floor block (such as an earlier geode's
-  basalt) takes the box's most common floor, else gravel.
-Headless: `OceanGeodesTest` (13 checks, both modes).
+  basalt) takes the box's most common floor, else gravel. A column whose old floor lies below the box (a geode in an
+  undersea cliff) is patched as well (2026-12-23; until then its basalt and calcite showed, r1223s SQ-TER-06); a column
+  whose floor is above the box is buried and left alone.
+Headless: `OceanGeodesTest` (17 checks, both modes).
 
 Tests:
 - [ ] **ST-300 Ponds on a slope [scratch]:** `/place structure` the common and carp ponds and the fisherman house on a

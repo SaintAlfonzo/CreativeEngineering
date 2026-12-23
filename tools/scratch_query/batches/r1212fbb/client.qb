@@ -131,7 +131,8 @@ do {"look": {"from": "45.5 101.62 0", "yaw": 0, "pitch": 10}}
 do {"fly": true}
 do {"wait": 40}
 do {"target": true, "expect": "entity frostbittenbackport:frostbitten"}
-do {"cmd": "data get entity @e[tag=c35,limit=1] Fire"}
+# the driver reads a command result of 0 as a failure, and Fire 0 is the value wanted here (r1223c)
+do {"cmd": "data get entity @e[tag=c35,limit=1] Fire", "allow_fail": true}
 expect entity data: (-\d+|0)s
 do {"cmd": "particle frostbittenbackport:freezing 45.5 101.5 3 0.5 0.5 0.2 0 60"}
 do {"wait": 5}

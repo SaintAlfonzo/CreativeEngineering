@@ -932,7 +932,7 @@ look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `Fo
 ## SQ-MELT-P2 | melt tick method (G8) against (a) extra rolls and (b) extra random ticks: ms per tick and melts per minute
 @family server/perf
 @group B perf (normal world: the @target snowy taiga and the frozen ocean need seed 8675309, not the superflat)
-@commands Two fixtures, each forceloaded with 4 perfBot players: a snowy taiga area (snow layers on the ground, spruce) and a frozen ocean area (ice sheet), each with a 16x16 field of magma blocks and a 16x16 field of lanterns placed into the snow and ice. Four 10-minute windows per fixture, fresh copy of the fixture each time: (G8) defaults (`meltTickInterval 200`); (control) `meltTickInterval 0` (random ticks only, the 2026-11-14 method); (a) `meltTickInterval 0`, `meltChance 1.0`, `snowLayerMeltChance 1.0` (stands in for 5 rolls per random tick); (b) `meltTickInterval 0` with `gamerule randomTickSpeed 15` (stands in for 5x random ticks to meltable sections; over-counts, every block ticks more). Record `forge tps` mean tick time, JFR share of `Melting.*`, and melts per minute (count of target blocks changed: `cdevtest count` of snow, ice and water at the start and end of each window)
+@commands Two fixtures, each forceloaded with 4 perfBot players: a snowy taiga area (snow layers on the ground, spruce) and a frozen ocean area (ice sheet), each with a 16x16 field of magma blocks and a 16x16 field of lanterns placed into the snow and ice. Four 3-minute windows per fixture, counted every 10 s, fresh copy of the fixture each time: (G8) defaults (`meltTickInterval 200`); (control) `meltTickInterval 0` (random ticks only, the 2026-11-14 method); (a) `meltTickInterval 0`, `meltChance 1.0`, `snowLayerMeltChance 1.0` (stands in for 5 rolls per random tick); (b) `meltTickInterval 0` with `gamerule randomTickSpeed 15` (stands in for 5x random ticks to meltable sections; over-counts, every block ticks more). Record `forge tps` mean tick time, JFR share of `Melting.*`, and melts per minute (count of target blocks changed: `cdevtest count` of snow, ice and water at the start and end of each window)
 @pass G8 within 0.5 ms per tick of the control and below (b); melts per minute of G8 at least 3x the control; JFR `Melting.onScheduledTick` plus `Melting.onRandomTick` under 2 percent of server samples; no `LevelTicks` growth beyond the targets in reach (scheduled tick count steady)
 @fails G8 costs more than (b): raise `meltTickInterval` default or cap scheduling per source tick; report numbers to the owner either way (the G7.1 report)
 @reviewed 2026-12-23
@@ -965,7 +965,7 @@ capture SY verb=spot block=minecraft:snow x=(-?\d+) z=(-?\d+) x2=\S+ z2=\S+ y=(-
 > forceload add {F1-64} {F3-64} {F1+63} {F3+127}
 waitlog Marked \d+ chunks in minecraft:overworld from 900
 > cdevtest spot {F1-56} {F3-56} {F1+55} {F3+71} minecraft:ice win=32x16 step=8 y=50..66
-waitlog verb=spot block=minecraft:ice .*n=[1-9]\d 60
+waitlog verb=spot block=minecraft:ice .*n=\d+ 60
 capture SI verb=spot block=minecraft:ice x=(-?\d+) z=(-?\d+)
 > clone {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} {SY1-8} {SY3} {SY2+40}
 > clone {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} {SI1-8} 50 {SI2+40}
@@ -978,95 +978,244 @@ capture SI verb=spot block=minecraft:ice x=(-?\d+) z=(-?\d+)
 > pbot spawn mp7 {SI1+4}.5 70 {SI2-4}.5 minecraft:overworld creative
 > pbot spawn mp8 {SI1+28}.5 70 {SI2-4}.5 minecraft:overworld creative
 sleep 5
+# 2026-12-23 (r1223s): all four windows ran, but only counted at 0 and 10 minutes, when everything in reach had long melted
+# (399, 401, 401, 397 snow left), and window G8 lost 40 s to a reload that never came (its values were the file's own).
+# Now: the interval goes to 0 first so that every window's write is a change; the config is set before the fixture is
+# restored; snow and ice are counted every 10 s from the moment the heat is placed; windows are 3 minutes. The ice fixture is
+# a full sheet at y 62 (the generated ocean held 8 ice and froze over while the row ran)
+> fill {SI1-8} 62 {SI2-8} {SI1+39} 62 {SI2+23} minecraft:ice replace minecraft:water
+> clone {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} {SI1-8} 50 {SI2+40}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 0.8
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 # window G8
-> clone {SY1-8} {SY3} {SY2+40} {SY1+39} {SY3+16} {SY2+71} {SY1-8} {SY3} {SY2-8}
-> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
-> fill {SY1} {SY3} {SY2} {SY1+15} {SY3+16} {SY2+15} minecraft:magma_block replace minecraft:snow
-> fill {SY1+16} {SY3} {SY2} {SY1+31} {SY3+16} {SY2+15} minecraft:lantern replace minecraft:snow
-> fill {SI1} 50 {SI2} {SI1+15} 66 {SI2+15} minecraft:magma_block replace minecraft:ice
-> fill {SI1+16} 50 {SI2} {SI1+31} 66 {SI2+15} minecraft:lantern replace minecraft:ice
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 100 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 0.8
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 > gamerule randomTickSpeed 3
-> say MELTP2 G8 start
-> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
-> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 G8" || true
-> forge tps
-sleep 600
-> forge tps
-capture TG8 Overall: Mean tick time: ([\d.]+) ms
-> say MELTP2 G8 end
-> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
-> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
-# window CTL
+> say MELTP2 G8 start
 > clone {SY1-8} {SY3} {SY2+40} {SY1+39} {SY3+16} {SY2+71} {SY1-8} {SY3} {SY2-8}
-> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
 > fill {SY1} {SY3} {SY2} {SY1+15} {SY3+16} {SY2+15} minecraft:magma_block replace minecraft:snow
 > fill {SY1+16} {SY3} {SY2} {SY1+31} {SY3+16} {SY2+15} minecraft:lantern replace minecraft:snow
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SG8a verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SG8b verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SG8c verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SG8d verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SG8e verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SG8f verb=count block=minecraft:snow n=(\d+)
+> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
 > fill {SI1} 50 {SI2} {SI1+15} 66 {SI2+15} minecraft:magma_block replace minecraft:ice
 > fill {SI1+16} 50 {SI2} {SI1+31} 66 {SI2+15} minecraft:lantern replace minecraft:ice
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IG8a verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IG8b verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IG8c verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IG8d verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IG8e verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IG8f verb=count block=minecraft:ice n=(\d+)
+sleep 15
+> forge tps
+capture TG8a Overall: Mean tick time: ([\d.]+) ms
+sleep 15
+> forge tps
+capture TG8b Overall: Mean tick time: ([\d.]+) ms
+sleep 15
+> forge tps
+capture TG8c Overall: Mean tick time: ([\d.]+) ms
+> say MELTP2 G8 end
+# window CTL
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 0.8
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 > gamerule randomTickSpeed 3
-> say MELTP2 CTL start
-> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
-> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 CTL" || true
-> forge tps
-sleep 600
-> forge tps
-capture TCTL Overall: Mean tick time: ([\d.]+) ms
-> say MELTP2 CTL end
-> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
-> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
-# window A
+> say MELTP2 CTL start
 > clone {SY1-8} {SY3} {SY2+40} {SY1+39} {SY3+16} {SY2+71} {SY1-8} {SY3} {SY2-8}
-> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
 > fill {SY1} {SY3} {SY2} {SY1+15} {SY3+16} {SY2+15} minecraft:magma_block replace minecraft:snow
 > fill {SY1+16} {SY3} {SY2} {SY1+31} {SY3+16} {SY2+15} minecraft:lantern replace minecraft:snow
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SCTLa verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SCTLb verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SCTLc verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SCTLd verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SCTLe verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SCTLf verb=count block=minecraft:snow n=(\d+)
+> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
 > fill {SI1} 50 {SI2} {SI1+15} 66 {SI2+15} minecraft:magma_block replace minecraft:ice
 > fill {SI1+16} 50 {SI2} {SI1+31} 66 {SI2+15} minecraft:lantern replace minecraft:ice
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture ICTLa verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture ICTLb verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture ICTLc verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture ICTLd verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture ICTLe verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture ICTLf verb=count block=minecraft:ice n=(\d+)
+sleep 15
+> forge tps
+capture TCTLa Overall: Mean tick time: ([\d.]+) ms
+sleep 15
+> forge tps
+capture TCTLb Overall: Mean tick time: ([\d.]+) ms
+sleep 15
+> forge tps
+capture TCTLc Overall: Mean tick time: ([\d.]+) ms
+> say MELTP2 CTL end
+# window A
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 1.0
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 > gamerule randomTickSpeed 3
-> say MELTP2 A start
-> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
-> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 A" || true
-> forge tps
-sleep 600
-> forge tps
-capture TA Overall: Mean tick time: ([\d.]+) ms
-> say MELTP2 A end
-> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
-> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
-# window B
+> say MELTP2 A start
 > clone {SY1-8} {SY3} {SY2+40} {SY1+39} {SY3+16} {SY2+71} {SY1-8} {SY3} {SY2-8}
-> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
 > fill {SY1} {SY3} {SY2} {SY1+15} {SY3+16} {SY2+15} minecraft:magma_block replace minecraft:snow
 > fill {SY1+16} {SY3} {SY2} {SY1+31} {SY3+16} {SY2+15} minecraft:lantern replace minecraft:snow
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SAa verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SAb verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SAc verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SAd verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SAe verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SAf verb=count block=minecraft:snow n=(\d+)
+> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
 > fill {SI1} 50 {SI2} {SI1+15} 66 {SI2+15} minecraft:magma_block replace minecraft:ice
 > fill {SI1+16} 50 {SI2} {SI1+31} 66 {SI2+15} minecraft:lantern replace minecraft:ice
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IAa verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IAb verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IAc verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IAd verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IAe verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IAf verb=count block=minecraft:ice n=(\d+)
+sleep 15
+> forge tps
+capture TAa Overall: Mean tick time: ([\d.]+) ms
+sleep 15
+> forge tps
+capture TAb Overall: Mean tick time: ([\d.]+) ms
+sleep 15
+> forge tps
+capture TAc Overall: Mean tick time: ([\d.]+) ms
+> say MELTP2 A end
+# window B
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 0.8
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 > gamerule randomTickSpeed 15
-> say MELTP2 B start
-> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
-> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
 shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P2 B" || true
-> forge tps
-sleep 600
-> forge tps
-capture TB Overall: Mean tick time: ([\d.]+) ms
-> say MELTP2 B end
+> say MELTP2 B start
+> clone {SY1-8} {SY3} {SY2+40} {SY1+39} {SY3+16} {SY2+71} {SY1-8} {SY3} {SY2-8}
+> fill {SY1} {SY3} {SY2} {SY1+15} {SY3+16} {SY2+15} minecraft:magma_block replace minecraft:snow
+> fill {SY1+16} {SY3} {SY2} {SY1+31} {SY3+16} {SY2+15} minecraft:lantern replace minecraft:snow
 > cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SBa verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SBb verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SBc verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SBd verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SBe verb=count block=minecraft:snow n=(\d+)
+sleep 9
+> cdevtest count {SY1-8} {SY3} {SY2-8} {SY1+39} {SY3+16} {SY2+23} minecraft:snow
+capture SBf verb=count block=minecraft:snow n=(\d+)
+> clone {SI1-8} 50 {SI2+40} {SI1+39} 66 {SI2+71} {SI1-8} 50 {SI2-8}
+> fill {SI1} 50 {SI2} {SI1+15} 66 {SI2+15} minecraft:magma_block replace minecraft:ice
+> fill {SI1+16} 50 {SI2} {SI1+31} 66 {SI2+15} minecraft:lantern replace minecraft:ice
 > cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IBa verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IBb verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IBc verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IBd verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IBe verb=count block=minecraft:ice n=(\d+)
+sleep 9
+> cdevtest count {SI1-8} 50 {SI2-8} {SI1+39} 66 {SI2+23} minecraft:ice
+capture IBf verb=count block=minecraft:ice n=(\d+)
+sleep 15
+> forge tps
+capture TBa Overall: Mean tick time: ([\d.]+) ms
+sleep 15
+> forge tps
+capture TBb Overall: Mean tick time: ([\d.]+) ms
+sleep 15
+> forge tps
+capture TBc Overall: Mean tick time: ([\d.]+) ms
+> say MELTP2 B end
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltTickInterval 100 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting meltChance 0.4 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml melting snowLayerMeltChance 0.8
 > gamerule randomTickSpeed 3
 count verb=count .*\bn=[1-9] >= 8
-shell python3 -I -c "import sys; t={k: float(v) for k, v in (('G8','{TG8}'),('CTL','{TCTL}'),('A','{TA}'),('B','{TB}'))}; print('MELTP2 mean tick ms', t); sys.exit(0 if t['G8'] <= t['CTL'] + 0.5 and t['G8'] < t['B'] else 1)"
-look SQ-MELT-P2: per window, snow and ice lost (count at start minus end, from the MELTP2 start / end blocks) per minute: G8 at least 3x the control; the JFR samples per window (perf session marks): `Melting.onScheduledTick` plus `Melting.onRandomTick` under 2 percent; scheduled tick count steady. Report the four windows' numbers to the owner (G7.1)
+shell python3 -I "$INST/tools/scratch_query/batches/r1201d/melt_p2_table.py" G8={SG8a},{SG8b},{SG8c},{SG8d},{SG8e},{SG8f},{IG8a},{IG8b},{IG8c},{IG8d},{IG8e},{IG8f},{TG8a},{TG8b},{TG8c} CTL={SCTLa},{SCTLb},{SCTLc},{SCTLd},{SCTLe},{SCTLf},{ICTLa},{ICTLb},{ICTLc},{ICTLd},{ICTLe},{ICTLf},{TCTLa},{TCTLb},{TCTLc} A={SAa},{SAb},{SAc},{SAd},{SAe},{SAf},{IAa},{IAb},{IAc},{IAd},{IAe},{IAf},{TAa},{TAb},{TAc} B={SBa},{SBb},{SBc},{SBd},{SBe},{SBf},{IBa},{IBb},{IBc},{IBd},{IBe},{IBf},{TBa},{TBb},{TBc}
+look SQ-MELT-P2: per window, snow and ice lost (count at start minus end, from the table the last shell step prints): G8 melts at least 3x as fast as the control; the JFR samples per window (perf session marks): `Melting.onScheduledTick` plus `Melting.onRandomTick` under 2 percent; scheduled tick count steady. Report the four windows' numbers to the owner (G7.1)
 > pbot remove mp1
 > pbot remove mp2
 > pbot remove mp3

@@ -220,6 +220,7 @@
 - **Fixed:** Tipped Arrows and Potion Buckets pages list the Spout, Item Drain and Bottling Machine recipes.
 - **Fixed:** Create: Central Kitchen's JEI pages and ponder scenes return; the Miner's Cooking Guide no longer crashes.
 - **Fixed:** Armor Trims pages fill on the second JEI start and later [dropped].
+- **Fixed:** The Armor Trimming page lists only armor that takes trims, rose gold included [empty results for other armor].
 - **New:** JEI information pages explain the removal of backpack skins and the String Light Cord pattern.
 - **Changed:** JEI lists knives overworld first, then nether, then End [End's Delight knives right after the flint knife].
 - **Fixed:** The Grape Planting page shows all its text [cut off after six lines].
@@ -319,6 +320,7 @@
 - **Fixed:** Mobs sunk in snow stop climbing out when mob climbing is off.
 - **Fixed:** Ghasts no longer drop tentacles. Instant Damage plus Collapsing takes 6 health [9].
 - **Fixed:** Lone villagers spawn naturally [never]. Tree-top crow nests generate in about 1 in 8 forest chunks [1 in 16]. Myrtrees rubber trees no longer generate in the 23 biomes that still had them.
+- **Fixed:** Geodes in undersea cliffs are covered in sea floor blocks on the side over the drop too [bare basalt and calcite]. New chunks only.
 - **Fixed:** Snow drifts no longer form walls taller than a block or sit on permafrost in shallow piles.
 
 - **Fixed:** Mobs in the Nether drop their loot [dropped nothing].
@@ -338,7 +340,8 @@
 - **Fixed:** Seasoned food shows the overlay of the last seasoning added; a setting switches it to the first. Six flavors use the salt overlay.
 - **Fixed:** An empty hand takes back a placed Display Delight dish. Crouch-click picks up any placed dish even with a full hand, a full feast, a full cake or pie, placed piles, coaster drinks and unripe cheese wheels.
 - **Fixed:** A lone grape stem takes seeds, and planted grapes grow leaves. The last grape juice returns its bottle.
-- **Fixed:** Kegs read heat and cold blocks with body temperature on.
+- **Fixed:** Kegs read heat and cold blocks with body temperature on. Outdoors in mild weather one heat block next to a keg or wine rack makes it warm [no effect].
+- **Changed:** Bats drop Bat Wings only to a knife [half the time without one].
 - **Fixed:** Dyed camera bags wash in a water cauldron.
 - **Fixed:** The manasteel hoe tills 3x3 [4x4].
 - **Fixed:** The golden goose egg skips a torch, flower or rail cell.

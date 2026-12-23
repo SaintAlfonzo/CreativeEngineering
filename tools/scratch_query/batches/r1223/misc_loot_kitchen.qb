@@ -275,10 +275,10 @@ expect verb=state pos=227204,-60,52052 state="?fantasyfurniture:dunmer/counter\[
 expect verb=state pos=227210,-60,52052 state="?fantasyfurniture:dunmer/counter\[\S*facing=east\b
 expect verb=state pos=227216,-60,52052 state="?fantasyfurniture:dunmer/counter\[\S*facing=south\b
 expect verb=state pos=227222,-60,52052 state="?fantasyfurniture:dunmer/counter\[\S*facing=west\b
-expect verb=state pos=227204,-60,52058 state="?handcrafted:oak_counter\[\S*facing=north\b
-expect verb=state pos=227210,-60,52058 state="?handcrafted:oak_counter\[\S*facing=east\b
-expect verb=state pos=227216,-60,52058 state="?handcrafted:oak_counter\[\S*facing=south\b
-expect verb=state pos=227222,-60,52058 state="?handcrafted:oak_counter\[\S*facing=west\b
+expect verb=state pos=227204,-60,52058 state="?handcrafted:oak_counter_1\[\S*facing=north\b
+expect verb=state pos=227210,-60,52058 state="?handcrafted:oak_counter_1\[\S*facing=east\b
+expect verb=state pos=227216,-60,52058 state="?handcrafted:oak_counter_1\[\S*facing=south\b
+expect verb=state pos=227222,-60,52058 state="?handcrafted:oak_counter_1\[\S*facing=west\b
 > pbot remove kf36
 > fill 227200 -60 52000 227231 -56 52063 minecraft:air
 > forceload remove 227200 52000 227231 52063

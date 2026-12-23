@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1223 (2026-12-23): the client look of SQ-TER-06 (ST-305) at the two sites where the shell showed. Pair row:
+# own group B server (seed 8675309, creativeworldgen-common.toml stayShare 1.0 set after prep_srv.sh) plus client, run by
+# r1223/client_r1223b.sh. Needs the Creative Worldgen build of 2026-12-23 or newer (OceanGeodes: a floor below the box).
+
+@@section 1
+@@title r1223 pair: ocean geodes on an undersea cliff are covered in the floor block (structure_tuning.md ST-305; TODO `structures/terrain #6`)
+@@family client/world/worldgen
+@@feature creative_worldgen
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/structure_tuning.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/OceanGeodes.java
+
+## CQ-TER-06 | Two ocean geodes on an undersea cliff: sand or gravel mounds, no basalt or calcite seen from the water
+@group pair
+@client true
+@commands stayShare 1.0; `/place feature minecraft:amethyst_geode` at -16 44 48 and 16 18 16 (the sites of r1223s SQ-TER-06 whose shell hung over the drop); a spectator in the water 16 blocks off each, night vision, one shot each
+@pass both geodes place; LOOK: each is a mound of the floor's own block (stone where it hangs over water) with the crystals showing only in the opening, no dark basalt or white calcite on its top or sides
+@fails basalt or calcite on the open side: `OceanGeodes.beforePlace` skips columns whose floor is below the geode's box, or an older jar; gravel piles at the cliff's foot: `OceanGeodes.held`
+srv> op @a
+srv> gamemode spectator @a
+srv> gamerule doDaylightCycle false
+srv> time set noon
+srv> effect give @a minecraft:night_vision 1000000 0 true
+srv> forceload add -64 -32 63 95
+srv:waitlog Marked \d+ chunks in minecraft:overworld .*to be force loaded 400
+sleep 30
+srv> tp @a 4 60 38 60 20
+sleep 10
+srv> place feature minecraft:amethyst_geode -16 44 48
+srv> place feature minecraft:amethyst_geode 16 18 16
+srv:waitlog Placed "?minecraft:amethyst_geode"? at 16, 18, 16 60
+srv:count Placed "?minecraft:amethyst_geode == 2
+sleep 10
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"wait": "chunks"}
+shot geode_a hide=hud,hand
+srv> tp @a 36 30 8 60 20
+sleep 10
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"wait": "chunks"}
+shot geode_b hide=hud,hand
+srv> forceload remove -64 -32 63 95
+srv> effect clear @a
+srv> gamemode creative @a
+look geode_a, geode_b: a mound of sand, gravel or clay (stone at its underside) on the cliff side, amethyst only through an opening, no basalt or calcite faces toward the water
