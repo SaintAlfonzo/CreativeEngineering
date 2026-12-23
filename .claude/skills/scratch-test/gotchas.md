@@ -109,6 +109,10 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - A stub class fixture that must fail a ClassNode member check: rename the member's CONSTANT_Utf8 (declaration and every Fieldref follow) instead of dropping the declaration; a constructor that writes the dropped field throws `NoSuchFieldError` at registry time and the boot dies (`rps_fixture.py stub`, SQ-RPS-08, r1123rp).
 
 - A drive's `DROPJARS` / `OVERRIDEJARS` come from the driver's environment at start or resume and cannot change while it runs. To change the jar set between steps without touching the running step, write `perf/runs/RUN/drive/STOP` by hand (no signal: `qrun.py drive stop` also sends SIGTERM and stops after the current row); the driver checks the file at each step start and ends there, then `drive resume` with the new environment. A jar another session installs mid-run (r1129cmr: a Creative Flesh build whose mixin failed every boot at 20:41) makes every later step fail at boot within 3 minutes; drop it with `DROPJARS` and resume (r1129cmr).
+- A `@@modset release_130` boot (blockcut.qb PF-43) failed mod loading: Oceanic Delight, Golden Food (nested in
+  creativedelight) and Tempad found no `*_upstream` donor folder in srv/. The release mod set's prep does not link the
+  donors the full-pack prep links; fix the modset prep before rerunning PF-43 (r1222s2 step 8).
+
 ## Boot and shutdown
 - `run_captures.py serve` returns once the client is up: start it in a `systemd-run --user --scope`, never a service unit, or the unit stops and kills the client with it (r1125pub). A mod-construction crash (`Crash report saved to`) used to hold a drive step for its 600 s cap; qdrive.py now returns at that line and reboots once on the construction-time `ConcurrentModificationException` flake (r1125pub).
 
@@ -340,6 +344,11 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   not in the row's log segment; lines appended to `logs/latest.log` are overwritten by log4j's random-access appender.
   Send them to the console instead: `... | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done`
   (cwd is OUT/srv), then `sleep 2` and check `\[qshell\] .*key=value` (r1211w2 blockcut.qb).
+- `cdevtest rdetail` truncates long ingredient lists (`+N`), prints no cooking container and no `part=results` for IE
+  sawmill, `ingredients=-` for IE arc recipes, and no `part=numbers` for vintagedelight:fermenting; `cdevtest uses` does
+  not list IE machine recipes (empty `getIngredients`). `TestArgs.tokens` drops double quotes: write held NBT with
+  single quotes (r1222reh).
+- A vanilla composter at level 0 always accepts the first item: start composter chance rows at level 1 (r1222reh VTD-53).
 
 ## Regexes and log matching
 - (r1210u) `cdevtest count` replies `verb=count block=<id> n=N on=...`: write `verb=count .*\bn=N\b`, never
@@ -455,6 +464,10 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - (r1216s) No rain or snow reaches a superflat world's surface: since 2026-12-13 nothing falls below `precipFloorY`
   (Creative Atmosphere, `Precipitation.reaches`, temperature #117) and that world sits at y -60. `weather rain` still says
   it rains. Build rain rows at y 70 (SQ-BBQ-05, SQ-HH-230, -231); an older PASS at y -60 no longer counts.
+- Rain never reaches y -60 on superflat (`precipFloorY`): put rain and campfire-dowse rows on stone at y 69/70
+  (r1222reh SQ-OM-06). Season crop samples at y -60 are under the underground level: sample at y 70 (CR-99).
+- A second `/cdevtest tickwarp` while one is running errors `a warp is running (N left)`: wait for the first to
+  end before starting the next (r1222s2 AL-80).
 
 ## Difficulty, spawning and mobs
 

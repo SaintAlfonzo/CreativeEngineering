@@ -153,7 +153,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## KT-27 | Hung skillet: sneak-use on a wall side hangs it, a block above gives the standing skillet; food is not cooked on it; pick-up, break and wall removal give the same skillet
 @feature kitchen
 @group A
-@commands two stone walls, one with stone above the hang spot; the fake player sneak-uses an enchanted, renamed Skillet on each wall's south face; raw beef used on the hung one; an empty-hand use on it; hung again and broken (`cdevtest break ... keep`, the item's NBT read); hung again and the wall broken
+@commands two stone walls, one with stone above the hang spot; the fake player sneak-uses an enchanted Skillet carrying a display Name tag (cdevtest drops every double quote, so the name is the plain string PanC3B, not a JSON text component) on each wall's south face; raw beef used on the hung one; an empty-hand use on it; hung again and broken (`cdevtest break ... keep`, the item's NBT read); hung again and the wall broken
 @pass wall A: farmersdelight:hanging_skillet[facing=south] at the spot; wall B: a standing farmersdelight:skillet; the beef stays in the hand; the empty hand gets the skillet with its name and Sharpness; the broken one drops a skillet with the name and Sharpness; breaking the wall drops the skillet too. "Handle up" and the model are a client look (CQ-FCB-06)
 @fails `SkilletHangMixin` (sneak, horizontal face, air above), `HangingSkilletBlock` (canSurvive on the wall, use, loot `copy_skillet`), FD skillet block entity valid blocks; the wall-removal case alone is SQ-FCB-10 (r1201d FCK.qb)
 pace 0.3
@@ -162,7 +162,7 @@ sleep 2
 > setblock 194260 -60 47304 minecraft:stone
 > setblock 194266 -60 47304 minecraft:stone
 > setblock 194266 -59 47305 minecraft:stone
-> cdevtest use 194260 -60 47304 held=farmersdelight:skillet{Enchantments:[{id:"minecraft:sharpness",lvl:2s}],display:{Name:'{"text":"PanC3B"}'}} face=south sneak stand=194260,-60,47307
+> cdevtest use 194260 -60 47304 held=farmersdelight:skillet{Enchantments:[{id:'minecraft:sharpness',lvl:2s}],display:{Name:'PanC3B'}} face=south sneak stand=194260,-60,47307
 > cdevtest use 194266 -60 47304 held=farmersdelight:skillet face=south sneak stand=194266,-60,47307
 > execute if block 194260 -60 47305 farmersdelight:hanging_skillet[facing=south] run say C3B KT27 HUNG
 > execute if block 194266 -60 47305 farmersdelight:skillet run say C3B KT27 STANDING
@@ -174,7 +174,7 @@ expect verb=use main=minecraft:beef\*1
 expect verb=use main="?farmersdelight:skillet\*1\{.*PanC3B.*
 > execute unless block 194260 -60 47305 farmersdelight:hanging_skillet run say C3B KT27 PICKED_UP
 expect \] C3B KT27 PICKED_UP$
-> cdevtest use 194260 -60 47304 held=farmersdelight:skillet{Enchantments:[{id:"minecraft:sharpness",lvl:2s}],display:{Name:'{"text":"PanC3B"}'}} face=south sneak stand=194260,-60,47307
+> cdevtest use 194260 -60 47304 held=farmersdelight:skillet{Enchantments:[{id:'minecraft:sharpness',lvl:2s}],display:{Name:'PanC3B'}} face=south sneak stand=194260,-60,47307
 > cdevtest break 194260 -60 47305 keep
 sleep 1
 > execute as @e[type=minecraft:item,x=194260,y=-60,z=47305,distance=..4] run data get entity @s Item
@@ -326,7 +326,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## VB-93 | Cask hoppers: one ingredient slot fills, another recipe's ingredient and a second juice type wait in their hoppers, the wine leaves at the bottom
 @group A
 @commands a cask with a hopper above (4 red grape juice), one on its west side (2 x 64 sugar), one below into a chest; after the juice is in, kelp added to the side hopper and a savanna white juice to the top hopper; 6400 ticks warped
-@pass FluidLevel 100 red_general; sugar in cask slot 1 only (no sugar in slots 2 and 3, sugar left in the side hopper); the kelp stays in the side hopper and the white juice in the top one; the chest gets vinery:red_wine
+@pass FluidLevel 100 red_general; sugar in cask slot 1 only, still filling at one item per 8 ticks so any count 1 to 64 (no sugar in slots 2 and 3, sugar left in the side hopper); the kelp stays in the side hopper and the white juice in the top one; the chest gets vinery:red_wine
 @fails `FermentationBarrelBlockEntity.canPlaceItemThroughFace` (`ingredientKeepsWorking`, `juiceKeepsWorking`, `getSlotsForFace`: up juice and bottles, sides ingredients and bottles, down the output); the red wine recipe (red_general x10, sugar, bottle) from the upstream jar; the pour fills slot 4 with the 4 emptied wine bottles; `totalFermentationTime = 6000`
 pace 0.3
 > forceload add 194512 47300 194527 47315
@@ -345,7 +345,7 @@ expect 194516, -58, 47304 has the following block data: "red_general"
 > item replace block 194516 -57 47304 container.1 with vinery:savanna_white_grapejuice_bottle 1
 sleep 4
 > data get block 194516 -58 47304 Items
-expect Slot: 1b, id: "minecraft:sugar", Count: 64b
+expect Slot: 1b, id: "minecraft:sugar", Count: [1-9][0-9]?b
 reject Slot: [23]b, id: "minecraft:(sugar|kelp)"
 reject id: "vinery:savanna_white_grapejuice_bottle".*\}\]$
 > execute if block 194515 -58 47304 minecraft:hopper{Items:[{id:"minecraft:kelp"}]} if block 194515 -58 47304 minecraft:hopper{Items:[{id:"minecraft:sugar"}]} run say C3B VB93 SIDE_WAITS

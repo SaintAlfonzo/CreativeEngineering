@@ -128,28 +128,29 @@ reject \[omprobe\] FAIL
 pace 1
 > forceload add 153900 36096 153915 36111
 sleep 3
-> fill 153900 -61 36100 153912 -61 36100 minecraft:stone
-> setblock 153903 -61 36100 minecraft:coal_block
-> setblock 153906 -61 36100 quark:charcoal_block
-> setblock 153909 -61 36100 architects_palette:charcoal_block
-> setblock 153900 -60 36100 minecraft:campfire[lit=true]
-> setblock 153903 -60 36100 minecraft:campfire[lit=true]
-> setblock 153906 -60 36100 minecraft:campfire[lit=true]
-> setblock 153909 -60 36100 minecraft:campfire[lit=true]
-> setblock 153912 -60 36100 minecraft:soul_campfire[lit=true]
+# r1222reh BF-FIX: rain never reaches y -60 on a superflat world (gotchas.md, precipFloorY); the pens moved to y 69/70
+> fill 153900 69 36100 153912 69 36100 minecraft:stone
+> setblock 153903 69 36100 minecraft:coal_block
+> setblock 153906 69 36100 quark:charcoal_block
+> setblock 153909 69 36100 architects_palette:charcoal_block
+> setblock 153900 70 36100 minecraft:campfire[lit=true]
+> setblock 153903 70 36100 minecraft:campfire[lit=true]
+> setblock 153906 70 36100 minecraft:campfire[lit=true]
+> setblock 153909 70 36100 minecraft:campfire[lit=true]
+> setblock 153912 70 36100 minecraft:soul_campfire[lit=true]
 > weather rain
 > cdevtest tickwarp 40
 waitlog verb=tickwarp end=\S+ ticks=40 60
 > cdevtest tickwarp 220
 waitlog verb=tickwarp end=\S+ ticks=220 60
-> execute if block 153900 -60 36100 minecraft:campfire[lit=false]
-> execute if block 153903 -60 36100 minecraft:campfire[lit=true]
-> execute if block 153906 -60 36100 minecraft:campfire[lit=true]
-> execute if block 153909 -60 36100 minecraft:campfire[lit=true]
-> execute if block 153912 -60 36100 minecraft:soul_campfire[lit=true]
+> execute if block 153900 70 36100 minecraft:campfire[lit=false]
+> execute if block 153903 70 36100 minecraft:campfire[lit=true]
+> execute if block 153906 70 36100 minecraft:campfire[lit=true]
+> execute if block 153909 70 36100 minecraft:campfire[lit=true]
+> execute if block 153912 70 36100 minecraft:soul_campfire[lit=true]
 count Test passed == 5
 shell L=$(sed -n 's/^level-name=//p' server.properties); f="$L/serverconfig/unlitcampfire-server.toml"; grep -nE "campfireLitTime|soulCampfireLitTime" "$f"; grep -qE "^[[:space:]]*campfireLitTime = 0[[:space:]]*$" "$f"
 > weather clear
-> fill 153900 -61 36100 153912 -60 36100 minecraft:air
+> fill 153900 69 36100 153912 70 36100 minecraft:air
 > forceload remove 153900 36096 153915 36111
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|That position is not loaded)

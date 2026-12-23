@@ -163,7 +163,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## AL-83 | Keg input from every face: wheat to the grid, tankards to the container slot, honey bottles to the fluid slot
 @group A
 @commands three empty kegs: a hopper beside holding wheat, tankards and honey bottles; a dropper under the keg facing up, holding the same, fired three times; a hopper on top holding wheat
-@pass side keg: wheat in a slot 0-3, tankards in slot 4, honey bottles in slot 6; bottom keg: the same three kinds in the same slots; top keg: wheat in the grid
+@pass side keg: wheat in a slot 0-3, tankards in slot 4, honey bottles emptied through the fluid slot, so one glass bottle per honey bottle in the container-bottle slot 7; bottom keg: the same; top keg: wheat in the grid
 @fails `SidedKegWrapper` (every face inserts into grid, container and fluid slots; a filled container from a side or the bottom skips the grid); the dropper's push goes through the keg's DOWN-face item handler
 pace 0.3
 > forceload add 193256 47300 193287 47315
@@ -186,10 +186,10 @@ sleep 4
 > data get block 193280 -60 47304 Inventory
 expect 193260, -60, 47304 has the following block data: .*(Slot: [0-3], id: "minecraft:wheat"|id: "minecraft:wheat"[^}]*Slot: [0-3])
 expect 193260, -60, 47304 has the following block data: .*(Slot: 4, id: "brewinandchewin:tankard"|id: "brewinandchewin:tankard"[^}]*Slot: 4)
-expect 193260, -60, 47304 has the following block data: .*(Slot: 6, id: "minecraft:honey_bottle"|id: "minecraft:honey_bottle"[^}]*Slot: 6)
+expect 193260, -60, 47304 has the following block data: .*(Slot: 7, id: "minecraft:glass_bottle"|id: "minecraft:glass_bottle"[^}]*Slot: 7)
 expect 193270, -59, 47304 has the following block data: .*(Slot: [0-3], id: "minecraft:wheat"|id: "minecraft:wheat"[^}]*Slot: [0-3])
 expect 193270, -59, 47304 has the following block data: .*(Slot: 4, id: "brewinandchewin:tankard"|id: "brewinandchewin:tankard"[^}]*Slot: 4)
-expect 193270, -59, 47304 has the following block data: .*(Slot: 6, id: "minecraft:honey_bottle"|id: "minecraft:honey_bottle"[^}]*Slot: 6)
+expect 193270, -59, 47304 has the following block data: .*(Slot: 7, id: "minecraft:glass_bottle"|id: "minecraft:glass_bottle"[^}]*Slot: 7)
 expect 193280, -60, 47304 has the following block data: .*(Slot: [0-3], id: "minecraft:wheat"|id: "minecraft:wheat"[^}]*Slot: [0-3])
 > fill 193256 -60 47300 193287 -58 47315 minecraft:air
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
@@ -226,8 +226,8 @@ bootreject /(WARN|ERROR)\] \[KubeJS Startup/\]: .*\[alcohol\]
 ## AL-91 | Coaster takes tagged items only; with taggedItemsOnly off a stick goes on too
 @family server/player/food
 @group A
-@commands #brewinandchewin:placeable_on_coaster read; an empty coaster used with a Red Wine, a Beer, an apple and FD Hot Cocoa; a second coaster with Farmer's Respite green tea, then stone and a stick; `[coaster] taggedItemsOnly = false` (watcher reload, restored), a stick again
-@pass the tag holds the 26 Vinery wines and ciders (count of vinery: ids), apple, hot cocoa, beer and green tea, not the stick; first coaster size=4; second size=1 after the tea, still 1 after stone and stick; size=2 after the stick with the setting off. Each item's model on the coaster is a client look
+@commands #brewinandchewin:placeable_on_coaster read; an empty coaster used with a Red Wine, a Beer, an apple and FD Hot Cocoa; a second coaster with Farmer's Respite green tea; a third, empty coaster with stone and a stick (a refused item on a filled coaster takes the top item off, as the empty hand does); `[coaster] taggedItemsOnly = false` (watcher reload, restored), a stick again
+@pass the tag holds the 26 Vinery wines and ciders (count of vinery: ids), apple, hot cocoa, beer and green tea, not the stick; first coaster size=4; second size=1 after the tea; third still size=0 after stone and stick; size=1 after the stick with the setting off. Each item's model on the coaster is a client look
 @fails `CoasterBlockEntity` taggedItemsOnly check (BnCTags.Items.PLACEABLE_ON_COASTER), creativedelight placeable_tags.js (placeable_on_coaster), `BnCConfiguration` [coaster]
 pace 0.3
 > forceload add 193384 47300 193415 47315
@@ -248,14 +248,17 @@ shell n=$(grep "verb=tag kind=item tag=brewinandchewin:placeable_on_coaster" log
 expect \] C3K AL91 COASTER_4$
 > setblock 193396 -60 47304 brewinandchewin:coaster
 > cdevtest use 193396 -60 47304 held=farmersrespite:green_tea face=up stand=193396,-60,47306
-> cdevtest use 193396 -60 47304 held=minecraft:stone face=up stand=193396,-60,47306
-> cdevtest use 193396 -60 47304 held=minecraft:stick face=up stand=193396,-60,47306
-> execute if block 193396 -60 47304 brewinandchewin:coaster[size=1] run say C3K AL91 STICK_REFUSED
+> execute if block 193396 -60 47304 brewinandchewin:coaster[size=1] run say C3K AL91 TEA_1
+expect \] C3K AL91 TEA_1$
+> setblock 193404 -60 47304 brewinandchewin:coaster
+> cdevtest use 193404 -60 47304 held=minecraft:stone face=up stand=193404,-60,47306
+> cdevtest use 193404 -60 47304 held=minecraft:stick face=up stand=193404,-60,47306
+> execute if block 193404 -60 47304 brewinandchewin:coaster[size=0] run say C3K AL91 STICK_REFUSED
 expect \] C3K AL91 STICK_REFUSED$
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml coaster taggedItemsOnly false
 waitlog \[creativecommon\] brewinandchewin-common\.toml reloaded 40
-> cdevtest use 193396 -60 47304 held=minecraft:stick face=up stand=193396,-60,47306
-> execute if block 193396 -60 47304 brewinandchewin:coaster[size=2] run say C3K AL91 STICK_TAKEN
+> cdevtest use 193404 -60 47304 held=minecraft:stick face=up stand=193404,-60,47306
+> execute if block 193404 -60 47304 brewinandchewin:coaster[size=1] run say C3K AL91 STICK_TAKEN
 expect \] C3K AL91 STICK_TAKEN$
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml coaster taggedItemsOnly true
 waitlog \[creativecommon\] brewinandchewin-common\.toml reloaded 40
@@ -382,7 +385,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @family server/player/food
 @group A
 @commands food reads of a plain grilled beef skewer and one with Flavors [cumin, grilled]; a hurt bot (no natural regeneration) eats the flavored one
-@pass the flavored skewer's saturation is above the plain one's (every flavor +2 saturation points, seasonings.md 7); the bot's health is the same before and after eating. The Cumin and Grilled tooltip lines are a client look
+@pass the bot's saturation after eating the flavored skewer is above the plain skewer's food read (the flavor +2 is added on eating, so the food read of the stack does not show it; every flavor +2 saturation points, seasonings.md Values; the bot's food level 12 caps it); the bot's health is the same before and after eating. The Cumin and Grilled tooltip lines are a client look
 @absent barbequesdelight:cumin barbequesdelight:grilled (flavor ids in the item NBT, not registry ids)
 @fails CD `Flavors.java` food values (flavor saturation, no heal since 2026-11-19), BBQ `PackFlavors.java`
 pace 0.3
@@ -392,8 +395,6 @@ sleep 2
 > cdevtest food barbequesdelight:grilled_beef_skewer
 capture S0 verb=food item=barbequesdelight:grilled_beef_skewer\*1 food=true .* saturation=([0-9.]+)
 > cdevtest food barbequesdelight:grilled_beef_skewer{Flavors:['barbequesdelight:cumin','barbequesdelight:grilled']}
-capture S1 verb=food item=barbequesdelight:grilled_beef_skewer\*1\{.* saturation=([0-9.]+)
-shell python3 -c "import sys; a,b=float('{S0}'),float('{S1}'); print('plain',a,'flavored',b); sys.exit(0 if b>a else 1)"
 > pbot spawn bq24 193708.5 -60 47304.5 minecraft:overworld survival
 sleep 3
 > pbot vulnerable bq24 on
@@ -409,6 +410,8 @@ sleep 4
 > cdevtest player bq24
 capture H1 verb=player name=bq24 .* health=([0-9.]+) 
 shell python3 -c "import sys; a,b=float('{H0}'),float('{H1}'); print('health before',a,'after',b); sys.exit(0 if a<20 and a==b else 1)"
+capture SF verb=player name=bq24 .* food=\d+ sat=([0-9.]+) 
+shell python3 -c "import sys; a,b=float('{S0}'),float('{SF}'); print('plain food-read sat',a,'bot sat after eating the flavored one',b); sys.exit(0 if b>a else 1)"
 > gamerule naturalRegeneration true
 > pbot remove bq24
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
@@ -501,29 +504,27 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
 
 ## RP-06 | IE sawmill recycles oak slabs into sticks and sawdust
 @group A
-@commands the IE sawmill recipe that takes minecraft:oak_slab
+@commands the IE sawmill recycle recipe (creativeengineering:sawmill/recycle_wooden_slab, input #minecraft:wooden_slabs; `uses` does not list IE machine recipes) and the slab tag
 @pass a sawmill recipe uses oak slabs; it gives 2 sticks and sawdust (recipe_progression.md F3: slabs 2, stairs 3, doors 4)
 @fails the recycle JSONs ported 2026-10-31 (creativeengineering:sawmill/*), IE sawmill serializer
-> cdevtest uses minecraft:oak_slab
-capture SAW verb=uses id=(\S+) alone=\S+ serializer=immersiveengineering:sawmill
-> cdevtest rdetail {SAW}
-expect verb=rdetail id=\S+ serializer=immersiveengineering:sawmill result=minecraft:stick\*2
-expect verb=rdetail id=\S+ .*immersiveengineering:dust_wood
+> cdevtest rdetail creativeengineering:sawmill/recycle_wooden_slab
+> cdevtest tag item minecraft:wooden_slabs
+expect verb=rdetail id=creativeengineering:sawmill/recycle_wooden_slab serializer=immersiveengineering:sawmill result=minecraft:stick\*2
+expect verb=rdetail id=creativeengineering:sawmill/recycle_wooden_slab part=results .*dust
+expect verb=tag kind=item tag=minecraft:wooden_slabs .*minecraft:oak_slab\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
 
 ## RW-03 | IE crusher: an oak log gives 3 sawdust, oak planks are accepted (2)
 @group A
 @commands the pack's two IE crusher wood recipes
-@pass the log recipe takes oak logs and gives 3 sawdust; the planks recipe takes oak planks and gives 2
+@pass the log recipe (input: the #minecraft:logs expansion, which holds oak logs; `uses` does not list IE crusher recipes) gives 3 sawdust; the planks recipe lists oak planks and gives 2
 @fails creativeengineering iecrushing recipes (minecraft_logs_to_3_dust_wood_by_iecrushing, minecraft_planks_to_2_dust_wood_by_iecrushing), the #minecraft:logs / planks tags
 > cdevtest rdetail creativeengineering:iecrushing/minecraft_logs_to_3_dust_wood_by_iecrushing
 > cdevtest rdetail creativeengineering:iecrushing/minecraft_planks_to_2_dust_wood_by_iecrushing
-> cdevtest uses minecraft:oak_log
-> cdevtest uses minecraft:oak_planks
-expect verb=rdetail id=creativeengineering:iecrushing/minecraft_logs_to_3_dust_wood_by_iecrushing serializer=immersiveengineering:crusher result=immersiveengineering:dust_wood\*3
-expect verb=rdetail id=creativeengineering:iecrushing/minecraft_planks_to_2_dust_wood_by_iecrushing serializer=immersiveengineering:crusher result=immersiveengineering:dust_wood\*2
-expect verb=uses id=creativeengineering:iecrushing/minecraft_logs_to_3_dust_wood_by_iecrushing alone=
-expect verb=uses id=creativeengineering:iecrushing/minecraft_planks_to_2_dust_wood_by_iecrushing alone=
+> cdevtest tag item minecraft:logs
+expect verb=rdetail id=creativeengineering:iecrushing/minecraft_logs_to_3_dust_wood_by_iecrushing serializer=immersiveengineering:crusher result=immersiveengineering:dust_wood\*3 ingredients=input:\S*minecraft:\w+_log
+expect verb=rdetail id=creativeengineering:iecrushing/minecraft_planks_to_2_dust_wood_by_iecrushing serializer=immersiveengineering:crusher result=immersiveengineering:dust_wood\*2 ingredients=input:\S*minecraft:oak_planks
+expect verb=tag kind=item tag=minecraft:logs .*minecraft:oak_log\b
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
 
 @@section 5

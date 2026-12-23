@@ -8053,7 +8053,7 @@ expect has the following entity data: \[I;
 @group A
 @commands Three pens with two tamed Cozy cats in love each, owned by the bot ct7 standing beside them, 20 s
 @pass a kitten in each pen (gender off, any two tamed cats breed: PET-60, cozy_cats.md 10.1)
-@fails config `genderSystemEnabled` (off since 2026-12-18), `CozyCatEntityMixin` canMate. No kitten in r1217bf: the cats' owner was an absent UUID [1,2,3,4], so vanilla SitWhenOrderedToGoal (priority 1, owner null = sit) held MOVE and BreedGoal (10) never ran; the bot is the owner since 2026-12-22 (batch)
+@fails config `genderSystemEnabled` (off since 2026-12-18), `CozyCatEntityMixin` canMate. No kitten in r1217bf: the cats' owner was an absent UUID [1,2,3,4], so vanilla SitWhenOrderedToGoal (priority 1, owner null = sit) held MOVE and BreedGoal (10) never ran; the bot is the owner since 2026-12-22 (batch). r1222reh: summoning with the fake owner then re-owning logged "Pet ... is inert: conflicting or unreadable lifecycle ledger" for all six (no kitten); the cats now spawn ownerless and the bot is set as first owner
 @jars creativecompat
 @reviewed 2026-12-22
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin kubejs/data/creativedelight/kubejs/cozys-improved-cats kubejs/data/creativedelight/kubejs/cozys_improved_cats
@@ -8063,16 +8063,16 @@ sleep 2
 > clear ct7
 > fill 41300 -60 41203 41303 -59 41206 minecraft:glass
 > fill 41301 -60 41204 41302 -59 41205 minecraft:air
-> summon cozys-improved-cats:improved_cat 41301.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
-> summon cozys-improved-cats:improved_cat 41302.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
+> summon cozys-improved-cats:improved_cat 41301.5 -60 41204.5 {PersistenceRequired:1b,InLove:600,Tags:["ct7"]}
+> summon cozys-improved-cats:improved_cat 41302.5 -60 41204.5 {PersistenceRequired:1b,InLove:600,Tags:["ct7"]}
 > fill 41305 -60 41203 41308 -59 41206 minecraft:glass
 > fill 41306 -60 41204 41307 -59 41205 minecraft:air
-> summon cozys-improved-cats:improved_cat 41306.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
-> summon cozys-improved-cats:improved_cat 41307.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
+> summon cozys-improved-cats:improved_cat 41306.5 -60 41204.5 {PersistenceRequired:1b,InLove:600,Tags:["ct7"]}
+> summon cozys-improved-cats:improved_cat 41307.5 -60 41204.5 {PersistenceRequired:1b,InLove:600,Tags:["ct7"]}
 > fill 41310 -60 41203 41313 -59 41206 minecraft:glass
 > fill 41311 -60 41204 41312 -59 41205 minecraft:air
-> summon cozys-improved-cats:improved_cat 41311.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
-> summon cozys-improved-cats:improved_cat 41312.5 -60 41204.5 {PersistenceRequired:1b,Owner:[I;1,2,3,4],InLove:600,Tags:["ct7"]}
+> summon cozys-improved-cats:improved_cat 41311.5 -60 41204.5 {PersistenceRequired:1b,InLove:600,Tags:["ct7"]}
+> summon cozys-improved-cats:improved_cat 41312.5 -60 41204.5 {PersistenceRequired:1b,InLove:600,Tags:["ct7"]}
 > execute as @e[type=cozys-improved-cats:improved_cat,tag=ct7] run data modify entity @s Owner set from entity ct7 UUID
 count Modified entity data of == 6
 sleep 20

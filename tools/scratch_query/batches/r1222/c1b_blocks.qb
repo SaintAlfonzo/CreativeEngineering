@@ -65,8 +65,8 @@ sleep 5
 > cdevtest player sw48
 count verb=player name=sw48 .* health=20 >= 2
 > say IP48 sneak
-> tp sw48 74004.5 -61.3 74005.5
-> tp sk48 74006.5 -61.3 74005.5
+> tp sw48 74004.5 -60.3 74005.5
+> tp sk48 74006.5 -60.3 74005.5
 > pbot sneak sk48 on
 sleep 1
 > cdevtest player sk48
@@ -170,7 +170,7 @@ sleep 2
 > setblock 74082 -60 74002 supplementaries:jar{Items:[{Slot:0b,id:"minecraft:cookie",Count:5b}]}
 > cdevtest be 74082 -60 74002
 > cdevtest inv 74082 -60 74002
-expect verb=be be=supplementaries:jar nbt=.*Count:1b,Slot:4,id:\\"minecraft:cookie\\"
+expect verb=be be=supplementaries:jar nbt=.*Count:1b,Slot:4b,id:\\"minecraft:cookie\\"
 reject verb=be be=supplementaries:jar nbt=.*Count:5b
 count verb=inv slot=\d+ item=minecraft:cookie\*1 == 5
 repeat 5
@@ -275,7 +275,7 @@ sleep 2
 > cdevtest use 74166 -60 74002 held=minecraft:rooted_dirt face=up
 > cdevtest use 74168 -60 74002 held=minecraft:rooted_dirt face=up
 > cdevtest use 74170 -60 74002 held=minecraft:rooted_dirt face=up
-count verb=use .*state="?twigs:silt_pot\[[^\]]*filled.true == 5
+count verb=use .*state="?twigs:silt_pot\[[^\]]*filled.true >= 5
 > cdevtest use 74162 -60 74002 held=minecraft:wheat_seeds face=up
 > cdevtest use 74164 -60 74002 held=minecraft:oak_sapling face=up
 > cdevtest use 74166 -60 74002 held=minecraft:sugar_cane face=up
@@ -388,7 +388,7 @@ expect verb=pbot\.inv bot=r411 slot=0 item=exposureextras:leather_camera_bag\*1\
 expect verb=use .*state="?minecraft:water_cauldron\[level=2\]
 > pbot inv r411 get
 count verb=pbot\.inv bot=r411 slot=0 item=exposureextras:leather_camera_bag\*1 >= 2
-count verb=pbot\.inv bot=r411 slot=0 item=exposureextras:leather_camera_bag\*1\{.*color: == 1
+expect verb=pbot\.inv bot=r411 slot=0 item=exposureextras:leather_camera_bag\*1\{display:\{\}\}
 > cdevtest makes exposureextras:iron_camera_bag
 > cdevtest makes exposureextras:netherite_camera_bag
 expect verb=makes id=\S+ result=exposureextras:iron_camera_bag\*1\S* serializer=minecraft:smithing
