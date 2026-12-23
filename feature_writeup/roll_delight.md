@@ -141,7 +141,7 @@ so on), not as a special recipe. The upstream recipe (2 iron + 3 gold ingots + g
   x2 hunger capped at 20, modifier kept, so **20 / 0.6**, applied by the `PAIRS` map of CD `goldenfood/golden_values.js`
   (the member registers the same numbers). Slice static **10 / 0.5** (half the roll, the Rice Roll's own ratio). Always
   edible, as all golden food (plan_1.3.1.md R4-2, owner, 2026-12-05); Nourishment from the golden comfort rule (ROLL-25);
-  stack 64 on both. The Golden Dried Kelp value and effect copy (`roll_delight/food_values.js`) is gone.
+  stack 16 on both (owner, 2026-12-23). The Golden Dried Kelp value and effect copy (`roll_delight/food_values.js`) is gone.
 - **Slice not gildable:** made only by cutting the Golden Roll; no `goldenGild` / `goldenEnchant` names it (checked 2026-11-04).
 - **No enchanted tier** unless the Golden Food rules create one for every golden food (`goldenEnchant`); nothing added for the roll.
 - Chopsticks row (Night Vision) keeps the slice.
@@ -200,7 +200,7 @@ craft of already-cooked food, output total = input total (ratio 1.0), not the 1.
 | Salmon Maki Roll (4 salmon slice 4 + 2 rice 12 + 3 kelp 3) | 19 | 15 / 0.6, slices 9 | **13 / 0.6**, slices **6 / 0.5** |
 | Mushroom Roll (cabbage 2 + 2 rice 12 + colony 0 + 3 kelp 3) | 17 | 14 / 0.6, slices 8 | **11 / 0.6**, slices **6 / 0.5** |
 | Ancient Roll (ancient fruit 4 + 2 rice 12 + chorus flower 0 + 3 kelp 3) | 19 | 16 / 0.6, slices 10 | **13 / 0.6**, slices **6 / 0.5** |
-| Golden Roll | golden tier ([food.md](food.md)), base Rice Roll | 12 / 1.2, slices 6 | golden rule on the Rice Roll (2.3, 2026-11-04): **20 / 0.6**, no effects, stack 64; slice **10 / 0.5**, no effects, stack 64 (was the Golden Dried Kelp copy: 4 / 1.2, always edible, Regeneration II, Absorption I, Nourishment, stack 16; slice 2 / 1.2) |
+| Golden Roll | golden tier ([food.md](food.md)), base Rice Roll | 12 / 1.2, slices 6 | golden rule on the Rice Roll (2.3, 2026-11-04): **20 / 0.6**, no effects, stack 16; slice **10 / 0.5**, no effects, stack 16 (owner, 2026-12-23) (was the Golden Dried Kelp copy: 4 / 1.2, always edible, Regeneration II, Absorption I, Nourishment, stack 16; slice 2 / 1.2) |
 | Tobiko Roll (3 Rice Roll Slice 21 + frogspawn 0 -> 3) | 21 | 7 / 0.6 | **7 / 0.6** (ratio 1.0: unchanged) |
 | Nether Roll (2 porkchop 6 + cooked nether wart 6 -> 2) | 12 | 7 / 0.7 | **6 / 0.7** (bacon or Prepared Flesh inputs give less raw hunger; the roll stays 6) |
 | Cooked Nether Wart | wart 0 + bowl | 6 / 0.3 | 6 / 0.3 (as Cooked Rice 6 / 0.4; saturation kept) |
@@ -550,7 +550,7 @@ so nothing was eaten; rerun after the off-hand fallback in the probe.
 - [ ] **ROLL-22:** Anvil repair of damaged chopsticks with oak, spruce and a modded plank -> each repairs
 - [ ] **ROLL-23:** JEI uses of Cooked Nether Wart; `/dumptags` item `creativedelight:food_type/cooked/veggie` -> Nether Roll only (and its can); not in the cooked-vegetable tag; the can still crafts
 - [ ] **ROLL-24:** Hover the Salmon Maki slice -> "Salmon Maki Roll Slice"
-- [ ] **ROLL-25:** Eat a Golden Roll and a Golden Roll Slice (AppleSkin) -> 20 / 0.6 and 10 / 0.5, the Nourishment 2:00 effect is expected (the `comfort_nourishment` golden rule), eaten at full hunger too (all golden food: plan_1.3.1.md R4-2), stack 64
+- [ ] **ROLL-25:** Eat a Golden Roll and a Golden Roll Slice (AppleSkin) -> 20 / 0.6 and 10 / 0.5, the Nourishment 2:00 effect is expected (the `comfort_nourishment` golden rule), eaten at full hunger too (all golden food: plan_1.3.1.md R4-2), stack 16
 - [ ] **ROLL-26:** JEI uses of the Golden Roll Slice -> cutting result only; no gilding recipe with the slice as base or result
 - [ ] **ROLL-27:** JEI search "canned" for any roll, slice or medley -> none
 

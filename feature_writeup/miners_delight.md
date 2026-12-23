@@ -345,7 +345,8 @@ Drops and worldgen
 - [ ] **MND-30:** (D8 rebuilt, §8.1) With a knife: bat (2 bat wings), spider and cave spider (1-3 arthropods, sometimes a
   cobweb; spiders also spider legs), silverfish (1 arthropod, eggs half the time); kills with Fire Aspect give Smoked
   Bat Wing, Cooked Arthropod and Baked Spider Leg instead of the raw ones and no cobweb; without a knife a bat gives a
-  wing half the time and a silverfish rarely an egg, nothing else. Squid and glow squid: one squid item each (squid
+  wing half the time and a silverfish rarely an egg, nothing else (the knifeless bat wing drop is to be removed, owner,
+  2026-12-23, `creativedelight/members #51`; this line changes when that is built). Squid and glow squid: one squid item each (squid
   chain, not D8). Infested blocks broken with a pickaxe drop 1-3 silverfish eggs most of the time.
 - [ ] **MND-31:** Fishing can catch a squid (about 1 in 20) and a glow squid (about 1 in 200) item.
 - [ ] **MND-32:** Wild cave carrots (cave rule, §4.3; runs with the 1.1.2 jar now): in new chunks only, carrots appear in caves

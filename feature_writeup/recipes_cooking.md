@@ -489,7 +489,7 @@ None.
   paper in the grid -> Fish and Chips; its tooltip reads "The chips are fries. Don't tell the British."
 - [ ] **RC-70 Gold food in machines:** golden carrot (grid, mixer with 6 nuggets, arc with 4) and golden apple (mixer 6,
   arc 4 ingots; both 5 before 2026-11-16) accept rose gold nuggets / MCA rose gold ingots as well as gold; enchanted golden apple assembly accepts
-  a rose gold block. (Scratch server 2026-10-22, `tools/golden_food_probe.js`: every gold input of these recipes
+  a rose gold ingot (owner, 2026-12-23). (Scratch server 2026-10-22, `tools/golden_food_probe.js`: every gold input of these recipes
   accepts its rose gold twin, 16 of 16; the crafting itself in game.)
 - [ ] **RC-71 Chorus juice fluid:** (recipe ids: scratch server PASSED 2026-10-22, SQ-DR-01; client: JEI, the basin and spout runs) JEI shows the Chorus Juice fluid with an Absorption line. Heated basin: chorus
   fruit + sugar + 250 mB water -> 250 mB; spout fills a bottle, drain empties one, Bottling Machine fills one.

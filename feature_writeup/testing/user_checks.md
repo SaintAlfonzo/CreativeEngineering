@@ -18,6 +18,15 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **Copper cauldron art** (owner) look at the four stages in [copper.png](../renders/opening_1216/copper.png), rows "Cauldron side" and "Cauldron inner" -> pick or name other art; nothing is built yet | `blocks/new #16`
 - **All cannonballs** (owner) creative mode, get and place or fire each: `blocky_siege:cannon_ball_0` to `cannon_ball_7`, `blocky_siege:giant_cannon_ball`, `oldguns:medium_iron_cannonball`, `oldguns:medium_metal_cannonball` -> which stay, merge or go; the result also decides D61 and D62 of plan_scratchpad_1214_decisions.md (owner, 2026-12-16) | `feature-porting #2`, `mod-integration #202`
 
+## Hand checks of the r1222 run (owner, 2026-12-23)
+
+Run doc: [scratch_run_2026-12-22.md](scratch_run_2026-12-22.md) section 8.
+
+- **SQ-MG-16** Client half of the splashing recipes: JEI uses of the Old and Weathered Cardboard Box -> the washing (splashing) recipes show, to a cardboard box and a weathered box | `merges/materials #1`, [item_merges.md](../item_merges.md)
+- **SQ-NP-01** Walk through a player-built Nether portal and back (NP-05 travel half) -> a portal forms in the Nether and the walk back works | `gameplay/tnt-and-portal #4`, [nether_portal.md](../nether_portal.md)
+- **ST-335** End fly-over past 1050 blocks, spire clusters seen from below -> every base sits on end stone, none hangs over the void (positions in `perf/runs/r1222long/s01_res/rows/ST-335.shell.txt`) | `structures/contents #5`, [structure_tuning.md](../structure_tuning.md)
+- **UPW-02** Single player with the Farmer's Structures donor jar missing -> the chat line about the missing jar shows | `publish-readiness #12`, [missing-upstream-warning.md](../agent_notes/missing-upstream-warning.md)
+
 ## Looks of the 2026-12-16 run
 
 Shots of the run ([scratch_run_2026-12-16.md](scratch_run_2026-12-16.md)); nothing here is passed, each wants your eyes.

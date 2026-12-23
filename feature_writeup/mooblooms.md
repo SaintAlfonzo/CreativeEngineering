@@ -667,7 +667,7 @@ A cow that a rule under 100% leaves still gets the rare roll (any variant, by `a
 | `terralith:alpha_islands_winter` | 35% | rosebloom 50, moobloom 50|
 | `terralith:moonlight_grove` | 65% | bluebloom 50, lilybloom 23, orchidbloom 15, oxeyebloom 12 |
 | `meadow` | 75% | even: 9 variants, every one but wither- and azaleabloom |
-| `terralith:skylands_spring` | 75% | onionbloom 21, rosebloom 16, sunbloom 15, bluebloom 14, lilybloom 14, moobloom 13, peonybloom 7 |
+| `terralith:skylands_spring` | 100% (owner, 2026-12-23) | onionbloom 21, rosebloom 16, sunbloom 15, bluebloom 14, lilybloom 14, moobloom 13, peonybloom 7 |
 | `flower_forest` | 100% | even: 9 variants, every one but wither- and azaleabloom |
 | `sunflower_plains` | 100% | sunbloom 75, moobloom 25 |
 
@@ -875,7 +875,7 @@ would mean patching BB.
 | D46 | Regrowth: a fresh roll, or the same three flowers back? | a fresh roll |
 | D47 | How many cows become mooblooms, per biome? | by pool-flower patches per chunk (2.8): 1.0 or more 100%, 0.5 to 1.0 25%, 0.25 to 0.5 2%, otherwise only the rare roll. Mix shares under 5% dropped. Claude's first pass, open to retuning |
 | D48 | Flower forest and sunflower plains fall in the 25% tier by the numbers (0.64, 0.63) | kept at 100% by name: they are the named flower biomes, and sunflower plains is Buzzier Bees' moobloom biome. Old growth birch forest (8.3, the densest) is in, although the old rule left it out |
-| D49 | Flower biomes: all 100%? | no, the user's per-biome bloom % and variant splits (2026-10-08): 100% only in blooming plateau/valley, flower forest and sunflower plains; 25% to 75% elsewhere (4.9 table) |
+| D49 | Flower biomes: all 100%? | no, the user's per-biome bloom % and variant splits (2026-10-08): 100% only in blooming plateau/valley, flower forest and sunflower plains; 25% to 75% elsewhere (4.9 table); skylands spring raised to 100% (owner, 2026-12-23) |
 | R6 | A flower in several pools | random variant by default (`feed_weight` 1 each); dandelion 90% moobloom, 10% sunbloom |
 
 ### 4.14 Implementation notes and troubleshooting
@@ -1105,7 +1105,7 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [ ] **MB-94 Flowery tier:** highlands, birch forest, forested highlands -> about one cow in four is a moobloom; birch forest ones mostly lily- and oxeyeblooms
 - [ ] **MB-95 Some-flowers tier:** count over a large area of plains or taiga (`/execute if entity @e[type=moremooblooms:moobloom]` vs cows) -> a few in 100 cows are mooblooms; taiga ones mostly blue- and lilyblooms, plains mixed
 - [ ] **MB-96 Old growth birch forest:** new chunks -> about a third of the cows are mooblooms, mostly peonyblooms
-- [ ] **MB-97 Skylands spring cows:** `/locate biome terralith:skylands_spring`, new chunks -> about three in four cows are mooblooms (the pack adds the cows)
+- [ ] **MB-97 Skylands spring cows:** `/locate biome terralith:skylands_spring`, new chunks -> every cow is a moobloom (100%, owner, 2026-12-23; the pack adds the cows)
 - [ ] **MB-37 Rare roll:** set `rareChance` to 1.0, new chunks in a cow biome -> every cow is a moobloom, mixed variants, never witherbloom
 - [ ] **MB-39 Partial rule (format check):** a temporary `kubejs/data` rule of lilybloom 50% somewhere, then count over a large area (`/execute if entity @e[type=...]`) -> about half lilyblooms; remove the rule afterwards
 - [ ] **MB-42 Both spawn paths:** new chunks (chunk generation) and spawns in loaded chunks (natural) both swap

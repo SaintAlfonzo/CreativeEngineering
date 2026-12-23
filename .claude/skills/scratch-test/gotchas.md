@@ -808,6 +808,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `@phase worldgen` rows with `@group A` or `C` get a superflat world from the driver, so `locate` of a structure or biome answers "Could not find" in milliseconds (SQ-PST-12, SQ-TER-01b, SQ-META31-04b in r1129cmr). Such rows need `@group B` (or a fresh normal world) or a `/place` rewrite.
 ## Clients
 
+- Item searches and hovers are evaluated only in JEI, never in the creative menu search (owner, 2026-12-23): a row that
+  checks a name, a search or a tooltip line searches in JEI and hovers the result there (CQ-GAP-02).
 - (r1218a) `serve --world NAME` without `--world-src` deletes the save of that name and makes a superflat one, so `locate biome` finds
   nothing and an old world is lost. For real terrain give a new name and `--world-src` a server world (`perf/runs/<run>/sNN/srv/<world>`).
 

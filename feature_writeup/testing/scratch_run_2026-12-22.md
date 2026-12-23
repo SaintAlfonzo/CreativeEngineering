@@ -230,10 +230,12 @@ at plan finish once the run confirms it.
 ## 8. Final verdicts
 
 Drives r1222reh, r1222long, r1222s2, r1222wg, r1222fx (step 8 retest), r1222fx2 and client steps r1222c and r1222c2; a later result
-replaces an earlier one (CQ-R1210C-RESET housekeeping rows not counted). 132 ids: PASS 100, BATCH-FAULT 9, FAIL 4, OWNER 18, LOOK 1.
+replaces an earlier one (CQ-R1210C-RESET housekeeping rows not counted). 132 ids, after the owner's rulings of 2026-12-23: PASS 112, BATCH-FAULT 9, FAIL 3,
+OWNER 7, LOOK 1.
 
 FBB-36 was not run (deferred: no 26.4 client jar). Open batch faults needing probes: SQ-MELT-P2, MB-98, SQ-EF-08,
-SQ-NW-05 (possible product), SQ-TER-06, CQ-FTW-01; SQ-WG30-E03 waits for a ruling; AL-41, RC-70, RW-18 are BATCH-FAULT until ruled.
+SQ-NW-05 (possible product), SQ-TER-06, CQ-FTW-01. AL-41, RC-70 and RW-18 are ruled (below) and stay BATCH-FAULT until rerun.
+The question and look lists below are as asked; the rulings subsection answers them.
 
 ### Owner questions
 
@@ -267,6 +269,32 @@ SQ-NW-05 (possible product), SQ-TER-06, CQ-FTW-01; SQ-WG30-E03 waits for a rulin
 - CQ-GAP-02: hover a seed for the seasoning line by hand (not captured): [seeds](../../test_captures/judgement/qrun_r1222c2/CQ-GAP-02_grape_seeds.png), [copper pot](../../test_captures/judgement/qrun_r1222c2/CQ-GAP-02_copper_pot.png), [Grape Planting](../../test_captures/judgement/qrun_r1222c2/CQ-GAP-02_jei_grape_planting.png).
 - VTD-84: cooking container, read from CD `vintagedelight/recipes.js`.
 
+### Rulings (owner, 2026-12-23)
+
+Item images are linked in the lists above.
+
+| Item | Ruling | Verdict | Follow-up row |
+|---|---|---|---|
+| MB-97 | 100 percent moobloom in skylands spring is right; the one cow seen is a product bug to investigate | OWNER (open until investigated) | `mooblooms #8` |
+| CQ-ATC-02 | Empty JEI trim result slots for modded armor are a bug (trimmed preview, or hide from the page) | FAIL | `jei-coverage #35` |
+| ROLL-25 | Stack 16 is right; doc fixed | PASS | `largecontent/mod-additions #39` |
+| MND-42 | The game is wrong: investigate the two extra drop pools (29 vs 27), remove the knifeless bat wing drop | FAIL | `creativedelight/members #51` |
+| SQ-OM-05 | Bug: an outdoor heat source must read warm sunny x0.75 | FAIL | `alcohol/pack #2` |
+| AL-41 | Investigate as a bug (keg by a lit furnace or bonfire never Warm, never ferments) | BATCH-FAULT | `alcohol/brewinport #2` |
+| RC-70 | Rose gold ingot is right; test line fixed | BATCH-FAULT (arc recipes unread) | `dishes/meals #9` |
+| RW-18 | An agent finds the swap trigger in code and writes a scratch row | BATCH-FAULT | `recipes/wood #3` |
+| SQ-WG30-E03 | The solver shares are acceptable; notes recorded in biome_tuning.md 2.1 | PASS | `worldgen/biomes #8` |
+| SQ-IP-50 | All magma cubes stand on lava, none swim; IP-50 fixed | PASS | `items/item-physics #7` |
+| SQ-MELT-P2, MB-98, SQ-EF-08, SQ-TER-06, CQ-FTW-01 | Probes in the next scratch run | BATCH-FAULT | `generators-and-tests #85` |
+| SQ-NW-05 | Investigate | BATCH-FAULT | `biomes/netherblocks #1` |
+| CQ-BBQF-02, CQ-CTM-01, CQ-CUP-01, CQ-FCB-02, CQ-POT-01, CQ-STC-01, CQ-BUG-02 | Pass | PASS | logged on each row |
+| CQ-CBW-01, CQ-CFS-01 | Pass: "cutting board textures look good. counters and ovens are always facing back instead of front, but no issues seen otherwise" | PASS | `kitchen #46` (facing) |
+| CQ-GAP-02 | Item searches and hovers are judged only in JEI; search and hover there next run | OWNER (next run) | `alcohol/vineryport #26` |
+| FBB-35 | "burning frostbitten seems to cause magenta render": find out whether the magenta is fire on the mob or the missing texture | OWNER (open) | `creative-split #21` |
+| SQ-MG-16, SQ-NP-01, ST-335, UPW-02 | Added to [user_checks.md](user_checks.md) | OWNER | `merges/materials #1`, `gameplay/tnt-and-portal #4`, `structures/contents #5`, `publish-readiness #12` |
+
+A new request from the same session (villager armor screen) is recorded in `mob-and-block-tweaks #21`.
+
 | ID | Result | Evidence |
 |---|---|---|
 | AL-41 | BATCH-FAULT | r1222 runner 2026-12-22: needs owner ruling on keg ambient temperature; FermentTime 0,0,0,174,248 |
@@ -278,29 +306,29 @@ SQ-NW-05 (possible product), SQ-TER-06, CQ-FTW-01; SQ-WG30-E03 waits for a rulin
 | SQ-MELT-P2 | BATCH-FAULT | second fault: snowy taiga box at -64 4352 counted no snow on any layer with MID_WINTER; needs a probe of the spot |
 | SQ-NW-05 | BATCH-FAULT | locate answers eugene:red_roof_castle at -442 507 but no castle start there; cause unproven, possible product, check by hand |
 | SQ-TER-06 | BATCH-FAULT | stayShare 1.0 ocean geodes mostly do not place (moved half passed); needs a probe |
-| MND-42 | FAIL | needs ruling: 29 pools vs doc 27; knifeless bat wings |
-| ROLL-25 | FAIL | needs ruling: stack 16 in code, 64 in roll_delight.md:144 |
-| SQ-OM-05 | FAIL | needs ruling: open warm wine spot reads climate 0 (VB-76) |
-| SQ-WG30-E03 | FAIL | needs ruling: both End biomes findable but the solver notes them (crystal peaks aimed 10.14 % got 7.01 %, void barrens 7.43 % got 7.865 %); biome_tuning.md 2.1 says no note |
-| CQ-ATC-02 | OWNER | Tabs read by text (armor_trimming, item_upgrading). Check: several result slots are EMPTY for modded armor (coast row 3, wild rows 2-3, spire row 1). |
-| CQ-BBQF-02 | OWNER | Cumin tooltip and no missing model pass by text; look at the hotbar sparkle only (the tooltip shot shows a creative-grid item). |
-| CQ-BUG-02 | OWNER | Sea drawn to the north and south in the shots; visual judgement. |
-| CQ-CBW-01 | OWNER | Name check passed; look at board colors, facings, counter height, JEI planks. |
-| CQ-CFS-01 | OWNER | Look at the raised oven; front/joint views are from the back of the oven (facing=south seen from the north). |
-| CQ-CTM-01 | OWNER | No missing model or dependency line; look at glass frames and barriers. |
-| CQ-CUP-01 | OWNER | JEI searches and tabs pass by text; look at the bowl, water bucket only, no cup row. |
-| CQ-FCB-02 | OWNER | Look at jar counts (rear jars can hide in this view), boards, icons. |
+| MND-42 | FAIL | needs ruling: 29 pools vs doc 27; knifeless bat wings; owner ruling 2026-12-23 (above) |
+| SQ-OM-05 | FAIL | needs ruling: open warm wine spot reads climate 0 (VB-76); owner ruling 2026-12-23 (above) |
+| CQ-ATC-02 | FAIL | Tabs read by text (armor_trimming, item_upgrading). Check: several result slots are EMPTY for modded armor (coast row 3, wild rows 2-3, spire row 1).; owner ruling 2026-12-23 (above) |
 | CQ-GAP-02 | OWNER | judge 2026-12-23: copper pot and grape seed lines once each, Grape Planting text fits its box (shots); the seasoning hover by hand is not captured |
-| CQ-POT-01 | OWNER | Block entity and block checks pass; look at both halves drawn and how high the large pot lilac rises (F8). |
-| CQ-STC-01 | OWNER | Look at tint per season. |
 | FBB-35 | OWNER | judge 2026-12-23: all checks pass; chat line matches lang frostbittenbackport.assets.missing (names folder, retry next launch, localJar); shot qrun_l3_res/FBB-35_assets_offline.png shows magenta ... |
 | MB-97 | OWNER | moobloom spawn data sums to 100 percent in terralith:skylands_spring, mooblooms.md 4.9 says 75 |
-| SQ-IP-50 | OWNER | both cubes y -60.0; 'larger one swims' has no check, needs owner rule |
 | SQ-MG-16 | OWNER | server half PASS: both splashing recipes made (cardboard box, weathered box); client half open |
 | SQ-NP-01 | OWNER | client-only portal walk (NP-05 travel half); text checks pass |
 | ST-335 | OWNER | census 10757 dusky_myalite in 13 chunks (checks pass); base-over-void fly-over is the owner look |
 | UPW-02 | OWNER | server checks pass; chat line needs a client |
 | VTD-84 | LOOK | open look 1: the recipe's container is vintagedelight:empty_mason_jar: rdetail does not print a cooking container, so read it from CD vintagedelight/recipes.js (R.fdCooking nut_mash_jar, last ... |
+| ROLL-25 | PASS | needs ruling: stack 16 in code, 64 in roll_delight.md:144; owner ruling 2026-12-23 (above) |
+| SQ-WG30-E03 | PASS | needs ruling: both End biomes findable but the solver notes them (crystal peaks aimed 10.14 % got 7.01 %, void barrens 7.43 % got 7.865 %); biome_tuning.md 2.1 says no note; owner ruling 2026-12-23 (above) |
+| CQ-BBQF-02 | PASS | Cumin tooltip and no missing model pass by text; look at the hotbar sparkle only (the tooltip shot shows a creative-grid item).; owner ruling 2026-12-23 (above) |
+| CQ-BUG-02 | PASS | Sea drawn to the north and south in the shots; visual judgement.; owner ruling 2026-12-23 (above) |
+| CQ-CBW-01 | PASS | Name check passed; look at board colors, facings, counter height, JEI planks.; owner ruling 2026-12-23 (above) |
+| CQ-CFS-01 | PASS | Look at the raised oven; front/joint views are from the back of the oven (facing=south seen from the north).; owner ruling 2026-12-23 (above) |
+| CQ-CTM-01 | PASS | No missing model or dependency line; look at glass frames and barriers.; owner ruling 2026-12-23 (above) |
+| CQ-CUP-01 | PASS | JEI searches and tabs pass by text; look at the bowl, water bucket only, no cup row.; owner ruling 2026-12-23 (above) |
+| CQ-FCB-02 | PASS | Look at jar counts (rear jars can hide in this view), boards, icons.; owner ruling 2026-12-23 (above) |
+| CQ-POT-01 | PASS | Block entity and block checks pass; look at both halves drawn and how high the large pot lilac rises (F8).; owner ruling 2026-12-23 (above) |
+| CQ-STC-01 | PASS | Look at tint per season.; owner ruling 2026-12-23 (above) |
+| SQ-IP-50 | PASS | both cubes y -60.0; 'larger one swims' has no check, needs owner rule; owner ruling 2026-12-23 (above) |
 | AL-77 | PASS | 5 checks passed |
 | AL-80 | PASS | 15 checks passed |
 | AL-82 | PASS | 6 checks passed |
