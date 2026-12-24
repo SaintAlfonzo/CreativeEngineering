@@ -13,6 +13,7 @@
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite kubejs/data/creativedelight/kubejs/farmersrespite/kettle.js
 @@prep difficulty=normal spawn-monsters=true
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml numarevive-common.toml advanced death_time 1
 
 ## SQ-RSP-16 | Kettle: a water bucket fills it to 4, a tea is refused on water, 4 glass bottles take 4 water bottles
 @group A
@@ -192,12 +193,16 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 
 ## SQ-RSP-21 | Wither Roots death: the plain message key, and the player-attacker key after a mob hit
 @group A
-@commands a vulnerable bot at 8 health walks back and forth along a row of Wither Roots on dirt (the roots hurt only a moving entity, and need dirt below) until it dies; a second bot is first hit by evoker fangs owned by a NoAI evoker, then dies walking in the roots
+@commands a vulnerable bot at 8 health with Wither Immunity walks back and forth along a row of Wither Roots on dirt (the roots hurt only a moving entity, and need dirt below) until the roots kill it; a second bot is first hit by evoker fangs owned by a NoAI evoker, then dies the same way
 @pass RSP-15 server half: the first death prints the witherRoots message ("wasn't careful whi(l)e gardening": the dedicated server reads the jar's lang, the pack's "while" fix is a client resource); the second prints the `.player` variant (raw key `death.attack.farmersrespite.witherRoots.player` or "whilst fighting"); LOOK on a client for the wording
-@fails the Respite wither roots damage source (kill credit) or the `death.attack.farmersrespite.witherRoots.player` lang entry in kubejs/assets/farmersrespite/lang/en_us.json
+@fails the Respite wither roots damage source (kill credit) or the `death.attack.farmersrespite.witherRoots.player` lang entry in kubejs/assets/farmersrespite/lang/en_us.json; "withered away" = Wither Immunity did not hold, the effect's own tick was the last hit
 @code kubejs/assets/farmersrespite/lang/en_us.json
-@reviewed 2026-12-18
+@reviewed 2026-12-23
 @from RSP-15
+# 2026-12-23: the roots deal their own 1 damage (WitherRootsBlock.WITHER_ROOTS) and give the Wither effect; either can
+# be the last hit. In r1218s2 rs7's last hit was the effect's tick, and NCS Revive's bleed-out repeats the last hit's type
+# with 20 damage: "withered away". Wither Immunity leaves the roots' own damage, hunger 10 stops the healing, and a
+# 1 s bleed-out keeps the fight with the evoker open (section prep, numarevive death_time)
 pace 0.5
 > gamerule showDeathMessages true
 > forceload add 11160 11128 11191 11159
@@ -213,11 +218,17 @@ sleep 1
 > fill 11165 -60 11134 11167 -60 11134 farmersrespite:wither_roots
 > fill 11175 -60 11134 11177 -60 11134 farmersrespite:wither_roots
 > pbot spawn rs6 11166.5 -60 11134.5 minecraft:overworld survival
-sleep 5
+waitlog \[starter-kit\] .* kit given to rs6 30
 > clear rs6
 > effect clear rs6
+> effect give rs6 creativecommon:wither_immunity 600 0 true
+> pbot hunger rs6 10
 > pbot vulnerable rs6 on
 > effect give rs6 minecraft:instant_damage 1 1
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
 > pbot moveto rs6 11165 11134
 sleep 2
 > pbot moveto rs6 11167 11134
@@ -242,12 +253,15 @@ waitlog \brs6 wasn't careful whi(l)?e gardening 40
 > pbot remove rs6
 > summon minecraft:evoker 11182.5 -60 11140.5 {NoAI:1b,PersistenceRequired:1b,UUID:[I;5,1205,1,16]}
 > pbot spawn rs7 11176.5 -60 11134.5 minecraft:overworld survival
-sleep 5
+waitlog \[starter-kit\] .* kit given to rs7 30
 > clear rs7
 > effect clear rs7
+> effect give rs7 creativecommon:wither_immunity 600 0 true
+> pbot hunger rs7 10
 > pbot vulnerable rs7 on
 > effect give rs7 minecraft:instant_damage 1 0
 > summon minecraft:evoker_fangs 11176.5 -60 11134.5 {Owner:[I;5,1205,1,16]}
+sleep 1
 > pbot moveto rs7 11175 11134
 sleep 2
 > pbot moveto rs7 11177 11134
@@ -268,7 +282,12 @@ sleep 2
 sleep 2
 > pbot moveto rs7 11177 11134
 sleep 2
-waitlog \brs7 (wasn't careful .*whilst fighting|death\.attack\.farmersrespite\.witherRoots\.player) 120
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+# 2026-12-23 (r1224w1): a dedicated server has no text for the .player key and prints the bare key, without the name
+waitlog (\brs7 wasn't careful .*whilst fighting|death\.attack\.farmersrespite\.witherRoots\.player) 120
 look RSP-15 wording ("wasn't careful while gardening", "... whilst fighting Evoker") on a client: the dedicated server prints the jar's text
 > pbot remove rs7
 > kill @e[type=minecraft:evoker,x=11182.5,y=-60,z=11140.5,distance=..3]

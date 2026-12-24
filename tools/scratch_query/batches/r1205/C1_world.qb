@@ -18,7 +18,7 @@
 @fails effect lang keys, jei_potion_descriptions, the JEI effect hide list, removedItems
 @sources feature_writeup/effects.md
 @code development/creativeCommon/src/main kubejs/assets
-@from EF-01 EF-02 EF-11 EF-12 EF-17 EF-19 EF-25 EF-27 EF-34
+@from EF-01 EF-47 EF-11 EF-12 EF-17 EF-19 EF-25 EF-27 EF-34
 do {"wait": "jei"}
 > effect give @s vinery:trippy 30 0 true
 > effect give @s everythingcopper:copper_poisoning 30 0 true

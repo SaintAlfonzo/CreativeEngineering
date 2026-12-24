@@ -29,14 +29,14 @@ pace 2
 > forge tps
 sleep 30
 shell grep -n enableServerGeneration config/DistantHorizons.toml
-shell bash $INST/tools/scratch_query/live_heap.sh . $INST/perf/runs/r1206pr/evidence/histo_boot.txt
+shell bash $INST/tools/scratch_query/live_heap.sh . ../histo_boot.txt
 > chunky world minecraft:overworld
 > chunky center 0 0
 > chunky radius 2000
 > chunky start
 waitlog Task finished for minecraft:overworld 7200
 sleep 5
-shell bash $INST/tools/scratch_query/live_heap.sh . $INST/perf/runs/r1206pr/evidence/histo_after_pregen.txt
+shell bash $INST/tools/scratch_query/live_heap.sh . ../histo_after_pregen.txt
 > forge tps
 > cdevperf dump strs01
 sleep 15
@@ -52,13 +52,13 @@ look STRS-01: DH config line false; live heap boot vs after the pregen (no growt
 @fails region file and save code of mods with big chunk data (the report's save phase)
 @from STRS-04
 sleep 300
-shell bash $INST/tools/scratch_query/live_heap.sh . $INST/perf/runs/r1206pr/evidence/histo_before_restart.txt
+shell bash $INST/tools/scratch_query/live_heap.sh . ../histo_before_restart.txt
 > forge tps
 > save-all flush
 waitlog Saved the game 600
 restart 600
 sleep 60
-shell bash $INST/tools/scratch_query/live_heap.sh . $INST/perf/runs/r1206pr/evidence/histo_after_restart.txt
+shell bash $INST/tools/scratch_query/live_heap.sh . ../histo_after_restart.txt
 > forge tps
 sleep 5
 reject OutOfMemoryError

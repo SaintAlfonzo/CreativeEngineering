@@ -318,7 +318,7 @@ Copper pot and cups
 
 - [ ] **MND-13 The onion soup cup:** a bowl of Brewin' Creamy Onion Soup in the copper pot serves an onion soup cup (D9, P9); the cup drinks and returns the copper cup. No `farmersdelight:onion_soup` row is read.
 - [ ] **MND-14:** Sticky basket collects items; with CCK, its transfer cooldown behaves as before.
-- [ ] **MND-15 On the dedicated server:** the copper pot's recipe book ghost and JEI show cup results (e.g. 2 cave soup
+- [ ] **MND-15 On the dedicated server:** (obsolete 2026-11-02: cups removed) the copper pot's recipe book ghost and JEI show cup results (e.g. 2 cave soup
   cups) and a Copper Cup as container, so the cup table reached the client.
 - [ ] **MND-16 Empty copper cup:** right-click water source = water cup, a cow or goat = milk cup, a fish or axolotl does
   nothing (the fish stays, the cup stays); water cup pours a source; powder snow cup places powder snow.
@@ -326,8 +326,7 @@ Copper pot and cups
   (any FD pot recipe of up to four ingredients) in the Copper Pot: the empty bucket or bottle lands in the slot right of
   the output, not on the floor; it cannot take items by hand; shift-click and a hopper under the pot take it out; with
   the slot full of another item the pot does not start the meal; breaking the pot drops it. A pot placed with `-01` and
-  holding items keeps them after the swap. With `remainderBuffer = false` leftovers fly out as before. Single player:
-  R on a soup cup in JEI opens the Copper Pot recipe that serves it.
+  holding items keeps them after the swap. With `remainderBuffer = false` leftovers fly out as before.
 - [x] **MND-19:** (I7) The Copper Pot cooks on the pack's heat sources the FD pot uses (campfire, lit oven below), and not
   on an unlit oven. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-08).*
 - [ ] **MND-17:** Cups stack to 64 (empty, water, milk, powder snow; soup cups 32 by the pack's stack policy [upstream 16]). With a stack of 5 powder snow cups: place one, the other 4 stay and an empty cup lands in the inventory. A stack of water cups emptied on the ground and filled at a cauldron keeps the rest of the stack. A stack of milk cups drinks one at a time and returns empty cups. The craft: 3 copper ingots (`X X` over ` X `) makes a Copper Cup.

@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 (2026-12-23): Compat and Worldgen rows of the 1.4.0 bugs.
+
+@@section 1
+@@title r1224: Takes a Pillage illagers in the pillager spawn boxes (pillagers #11)
+@@family server/worldgen/structures
+@@feature structure_tuning
+@@phase worldgen
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/structure_tuning.md
+@@code kubejs/generation_scripts/worldgen/spawn_boxes.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/StructureSpawnBoxes.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mobs/TakesAPillagePlacements.java
+@@prep B: difficulty=normal
+@@table
+## SQ-SB-09 | Archer, skirmisher and legioner spawn in pillager structures at their pool's share
+@group B
+@commands night; `/locate structure minecraft:pillager_outpost` (pool `lone_camp`), then `creativeworldgen:meta/pillager_tower_siege` (pool `large_tower`): `/cwgspawnbox` on a grid, `/cdevtest natspawn X Z monster` with 4 x 50000 and 20000 calls, shares by `compat_shares.py`
+@pass both box lines list `takesapillage:archer`, `skirmisher` and `legioner`; next to pillagers each makes 2 to 9 at the outpost and 1 to 4 at the siege (0.5 to 1.7 times that ratio); no `no entity type` warning (ST-337)
+@fails types missing from the box line: `spawn_boxes.json` not read or `takesapillage` not loaded; in the line but far too few: `TakesAPillagePlacements` not registered, or light at the spot (monsters need block light 0, pillagers and these three 8 or less)
+@absent minecraft:pillager_outpost (a structure the dump leaves out; r1212w4 located it)
+> execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+> gamerule doDaylightCycle false
+> time set 18000
+sleep 3
+> locate structure minecraft:pillager_outpost
+waitlog nearest minecraft:pillager_outpost is at|type "?minecraft:pillager_outpost|minecraft:pillager_outpost.*timed out 330
+capture TT nearest minecraft:pillager_outpost is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {TT1-32} {TT3-32} {TT1+40} {TT3+40}
+> tp qa {TT1+50} 110 {TT3}
+sleep 40
+> kill @e[type=minecraft:marker,tag=bx]
+> summon minecraft:marker {TT1} 100 {TT3} {Tags:["bx"]}
+> spreadplayers {TT1} {TT3} 0 6 false @e[type=minecraft:marker,tag=bx]
+> execute as @e[type=minecraft:marker,tag=bx] at @s run tp @s {TT1-28} ~-12 {TT3-28}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~4 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~8 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~16 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~8 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~16 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~32 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~8 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~16 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~32 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
+sleep 3
+> cdevtest natspawn {TT1+0} {TT3+0} monster calls=50000
+waitlog \[cdevtest\] verb=natspawn done= 600
+sleep 1
+> cdevtest natspawn {TT1+0} {TT3+0} monster calls=50000
+waitlog \[cdevtest\] verb=natspawn done= 600
+sleep 1
+> cdevtest natspawn {TT1+0} {TT3+0} monster calls=50000
+waitlog \[cdevtest\] verb=natspawn done= 600
+sleep 1
+> cdevtest natspawn {TT1+0} {TT3+0} monster calls=50000
+waitlog \[cdevtest\] verb=natspawn done= 600
+sleep 1
+shell python3 "$INST/tools/scratch_query/batches/r1224/compat_shares.py" --last 4 minecraft:pillager 9 takesapillage:archer=2 takesapillage:skirmisher=2 takesapillage:legioner=2
+> forceload remove {TT1-32} {TT3-32} {TT1+40} {TT3+40}
+> locate structure creativeworldgen:meta/pillager_tower_siege
+waitlog nearest creativeworldgen:meta/pillager_tower_siege is at|type "?creativeworldgen:meta/pillager_tower_siege|creativeworldgen:meta/pillager_tower_siege.*timed out 330
+capture TS nearest creativeworldgen:meta/pillager_tower_siege is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {TS1-32} {TS3-32} {TS1+40} {TS3+40}
+> tp qa {TS1+50} 110 {TS3}
+sleep 40
+> kill @e[type=minecraft:marker,tag=bx]
+> summon minecraft:marker {TS1} 100 {TS3} {Tags:["bx"]}
+> spreadplayers {TS1} {TS3} 0 6 false @e[type=minecraft:marker,tag=bx]
+> execute as @e[type=minecraft:marker,tag=bx] at @s run tp @s {TS1-28} ~-12 {TS3-28}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~4 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~8 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~16 ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~8 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~16 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~32 ~ ~ {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~8 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~16 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run summon minecraft:marker ~ ~ ~32 {Tags:["bx"]}
+> execute at @e[type=minecraft:marker,tag=bx] run cwgspawnbox ~ ~ ~
+sleep 3
+> cdevtest natspawn {TS1+0} {TS3+0} monster calls=20000
+waitlog \[cdevtest\] verb=natspawn done= 600
+shell python3 "$INST/tools/scratch_query/batches/r1224/compat_shares.py" minecraft:pillager 4 takesapillage:archer=1 takesapillage:skirmisher=1 takesapillage:legioner=1
+> forceload remove {TS1-32} {TS3-32} {TS1+40} {TS3+40}
+expect box towers of minecraft:pillager_outpost -> \[(?=.*minecraft:pillager )(?=.*takesapillage:archer )(?=.*takesapillage:skirmisher )(?=.*takesapillage:legioner )
+expect box meta_tower_siege .*-> \[(?=.*minecraft:pillager )(?=.*takesapillage:archer )(?=.*takesapillage:skirmisher )(?=.*takesapillage:legioner )
+bootreject \[spawn-boxes\].*(no entity type|no pool)
+reject \[cdevtest\] verb=\S+ .*error=
+> kill @e[type=minecraft:marker,tag=bx]
+> gamerule doDaylightCycle true

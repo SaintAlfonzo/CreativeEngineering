@@ -1018,8 +1018,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   ARGS`: a fresh client every N batches, one retry of a batch after a client death.
 - Driver READ values carry no name in front (`player_pos`, `held`, `effects`, `slot_item N`, `target`): an `expect` that starts with the
   verb name never matches.
-- `press` lowercases names, so mixed-case mappings (`key.togglePerspective`) never match. The pack's camera key is Shift+V
-  (`{"press": "v", "shift": true}`), offhand swap `f`, Curios `g`.
+- `press` takes a full mapping name, matched with its case (`key.togglePerspective`), or a physical key name (lowercased).
+  The pack's camera key is Shift+V (`{"press": "v", "shift": true}`), offhand swap `f`, Curios `g`.
 - `look.from` y is the eye: floor top + 1.62. A survival player killed by `/kill` is downed for 30 s by NumaRevive: go creative first. Close any
   screen at the start of a row. `hover anchor gui` needs a container screen. One `wait` or `reload` ends at about 600 ticks.
 - Read the launch notes in a batch's header and its TODO row before adding it to the shared client list: own-launch rows gave void

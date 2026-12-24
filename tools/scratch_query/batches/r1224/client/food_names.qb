@@ -1,0 +1,277 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1224 (2026-12-23), food client rows: JEI names, merges and removed items.
+# One row checks several TODO rows; every checked thing is its own do line, so a failed step names it.
+# Capture-driver client, shared launch. Platforms at y 119, x 98000 + 40 * n.
+
+@@section 1
+@@title r1224 food client: JEI names, merges and removed items
+@@family client/jei/food
+@@feature food
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativedelight creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/food.md feature_writeup/item_merges.md
+@@code kubejs/assets/creativedelight development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data/creativedelight/swaps
+
+## CQ-MG-68 | Renamed and merged meals: Egg Fried Rice, Gnocchi, Veggie Noodles, Cheesy Fish Pasta, the two mashed potatoes, Fish and Chips, Supreme Pizza, one Potato Salad
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass each item is found under its new name and its tooltip name reads exactly that; one Fish and Chips; Potato Salad is Rustic Delight's only (TODO dishes/meals #17, dishes/meals #33, dishes/meals #43, merges/dishes #5, merges/dishes #2, merges/dishes #1, merges/dishes #4, creativedelight/members #20)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"jei_search": "egg fried rice", "expect": "[ ,]farmersdelight:fried_rice(,|$)"}, {"tooltip_text": "farmersdelight:fried_rice", "expect": " 0: *(§.)*Egg Fried Rice *$"}]
+do [{"jei_search": "gnocchi", "expect": "[ ,]veggiesdelight:potato_noodle(,|$)"}, {"tooltip_text": "veggiesdelight:potato_noodle", "expect": " 0: *(§.)*Gnocchi *$"}]
+do [{"jei_search": "creamy gnocchi", "expect": "[ ,]veggiesdelight:potato_noodles(,|$)"}, {"tooltip_text": "veggiesdelight:potato_noodles", "expect": " 0: *(§.)*Creamy Gnocchi *$"}]
+do [{"jei_search": "canned creamy gnocchi", "expect": "[ ,]creativedelight:canned_potato_noodles(,|$)"}, {"tooltip_text": "creativedelight:canned_potato_noodles", "expect": " 0: *(§.)*Canned Creamy Gnocchi *$"}]
+do [{"jei_search": "veggie noodles", "expect": "[ ,]vintagedelight:cucumber_noodles(,|$)"}, {"tooltip_text": "vintagedelight:cucumber_noodles", "expect": " 0: *(§.)*Veggie Noodles *$"}]
+do [{"jei_search": "cheesy fish pasta", "expect": "[ ,]brewinandchewin:cheesy_pasta(,|$)"}, {"tooltip_text": "brewinandchewin:cheesy_pasta", "expect": " 0: *(§.)*Cheesy Fish Pasta *$"}]
+do [{"jei_search": "canned cheesy fish pasta", "expect": "[ ,]creativedelight:canned_cheesy_pasta(,|$)"}, {"tooltip_text": "creativedelight:canned_cheesy_pasta", "expect": " 0: *(§.)*Canned Cheesy Fish Pasta *$"}]
+do [{"jei_search": "mashed potatoes", "expect": "[ ,]moredelight:mashed_potatoes(,|$)"}, {"tooltip_text": "moredelight:mashed_potatoes", "expect": " 0: *(§.)*Mashed Potatoes *$"}]
+do [{"jei_search": "mashed sweet potatoes", "expect": "[ ,]veggiesdelight:mashed_potatoes(,|$)"}, {"tooltip_text": "veggiesdelight:mashed_potatoes", "expect": " 0: *(§.)*Mashed Sweet Potatoes *$"}]
+do {"jei_search": "fish and chips", "expect": " n 1 first veggiesdelight:fish_and_chips$"}
+do {"jei_search": "cod 'n' chips", "expect": " n 0 first"}
+do [{"jei_search": "supreme pizza", "expect": "[ ,]brewinandchewin:pizza(,|$)"}, {"tooltip_text": "brewinandchewin:pizza", "expect": " 0: *(§.)*Supreme Pizza *$"}]
+do {"jei_search": "potato salad", "expect": "(?=.*[ ,]rusticdelight:potato_salad(,|$))"}
+do {"jei_search": "potato salad", "reject": "[ ,](moredelight:potato_salad|oceanic_delight:potato_salad)(,|$)"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-FF-20 | Renamed baked goods: Sponge Pie, Sweet Berry Pie, Coffee Pie, Pancake, Bread with Jam; the scone line and the Baking Dish are listed
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass each item is found under its new name and its tooltip name reads exactly that; the pancake tooltip says it stacks; the seven fruit scones and the raspberry scone, the Plain Donut and the Baking Dish are in JEI (TODO baking/baked-goods #25, cans/canning #16, creativedelight/members #25, merges/baking #4, merges/baking #3, dishes/jams #3, baking/baked-goods #40, baking/baked-goods #39, baking/baked-goods #30)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"jei_search": "sponge pie", "expect": "[ ,]oceanic_delight:sponge_cake(,|$)"}, {"tooltip_text": "oceanic_delight:sponge_cake", "expect": " 0: *(§.)*Sponge Pie *$"}]
+do [{"jei_search": "sponge pie slice", "expect": "[ ,]oceanic_delight:sponge_cake_slice(,|$)"}, {"tooltip_text": "oceanic_delight:sponge_cake_slice", "expect": " 0: *(§.)*Sponge Pie Slice *$"}]
+do [{"jei_search": "sweet berry pie", "expect": "[ ,]farmersdelight:sweet_berry_cheesecake(,|$)"}, {"tooltip_text": "farmersdelight:sweet_berry_cheesecake", "expect": " 0: *(§.)*Sweet Berry Pie *$"}]
+do [{"jei_search": "slice of sweet berry pie", "expect": "[ ,]farmersdelight:sweet_berry_cheesecake_slice(,|$)"}, {"tooltip_text": "farmersdelight:sweet_berry_cheesecake_slice", "expect": " 0: *(§.)*Slice of Sweet Berry Pie *$"}]
+do [{"jei_search": "canned sweet berry pie filling", "expect": "[ ,]creativedelight:canned_sweet_berry_pie_filling(,|$)"}, {"tooltip_text": "creativedelight:canned_sweet_berry_pie_filling", "expect": " 0: *(§.)*Canned Sweet Berry Pie Filling *$"}]
+do [{"jei_search": "coffee pie", "expect": "[ ,]rusticdelight:coffee_cheesecake(,|$)"}, {"tooltip_text": "rusticdelight:coffee_cheesecake", "expect": " 0: *(§.)*Coffee Pie *$"}]
+do [{"jei_search": "slice of coffee pie", "expect": "[ ,]rusticdelight:coffee_cheesecake_slice(,|$)"}, {"tooltip_text": "rusticdelight:coffee_cheesecake_slice", "expect": " 0: *(§.)*Slice of Coffee Pie *$"}]
+do [{"jei_search": "pancake"}, {"tooltip_text": "supplementaries:pancake", "expect": " 0: *Pancake *$"}]
+do {"tooltip_text": "supplementaries:pancake", "expect": "Stackable: place up to 8 on top of each other"}
+do {"jei_search": "stackable pancake", "expect": " n 0 first"}
+do [{"jei_search": "bread with jam", "expect": "[ ,]fruitsdelight:jelly_bread(,|$)"}, {"tooltip_text": "fruitsdelight:jelly_bread", "expect": " 0: *(§.)*Bread with Jam *$"}]
+do {"jei_search": "scone", "expect": "(?=.*[ ,]creativedelight:apple_scone(,|$))(?=.*[ ,]creativedelight:blueberry_scone(,|$))(?=.*[ ,]creativedelight:cherry_scone(,|$))(?=.*[ ,]creativedelight:cranberry_scone(,|$))(?=.*[ ,]creativedelight:lemon_scone(,|$))(?=.*[ ,]creativedelight:orange_scone(,|$))(?=.*[ ,]creativedelight:peach_scone(,|$))(?=.*[ ,]hearthandharvest:raspberry_scone(,|$))"}
+do [{"jei_search": "plain donut", "expect": "[ ,]creativedelight:plain_donut(,|$)"}, {"tooltip_text": "creativedelight:plain_donut", "expect": " 0: *(§.)*Plain Donut *$"}]
+do {"jei_search": "baking dish", "expect": "(?=.*[ ,]creativedelight:baking_dish(,|$))"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-DA-01 | Renamed and new ingredients: the four Caviar names, Gelatin, Corn, tobacco bundles, Glowing Calamari Crate, Sliced Sweet Potato, Pickled Garlic, Cheese Toast, Cornmeal, Veggie Dough Block
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass each item is found under its name and its tooltip name reads exactly that; the old names Salmon Eggs, Refined Gelatin and Maize find nothing; every dough block is in JEI (TODO dishes/ocean #5, dishes/ingredients #30, farming/crops #47, food/drugs #2, creativedelight/members #25, dishes/ingredients #20, pickles-and-ferments #17, dishes/ingredients #26, dishes/ingredients #14, baking/baked-goods #27, food/placeable #4)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+@from ocean_delight.md DA-08
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"jei_search": "caviar", "expect": "[ ,]oceanic_delight:salmon_eggs(,|$)"}, {"tooltip_text": "oceanic_delight:salmon_eggs", "expect": " 0: *(§.)*Caviar *$"}]
+do [{"jei_search": "caviar roll", "expect": "[ ,]oceanic_delight:fish_egg_roll(,|$)"}, {"tooltip_text": "oceanic_delight:fish_egg_roll", "expect": " 0: *(§.)*Caviar Roll *$"}]
+do [{"jei_search": "caviar roll slice", "expect": "[ ,]oceanic_delight:fish_egg_roll_slice(,|$)"}, {"tooltip_text": "oceanic_delight:fish_egg_roll_slice", "expect": " 0: *(§.)*Caviar Roll Slice *$"}]
+do [{"jei_search": "caviar noodle soup", "expect": "[ ,]oceanic_delight:fish_egg_noodle_soup(,|$)"}, {"tooltip_text": "oceanic_delight:fish_egg_noodle_soup", "expect": " 0: *(§.)*Caviar Noodle Soup *$"}]
+do {"jei_search": "salmon eggs", "expect": " n 0 first"}
+do [{"jei_search": "gelatin", "expect": "[ ,]hostiledelight:refinedgelatin(,|$)"}, {"tooltip_text": "hostiledelight:refinedgelatin", "expect": " 0: *(§.)*Gelatin *$"}]
+do {"jei_search": "refined gelatin", "expect": " n 0 first"}
+do {"tooltip_text": "corn_delight:corn", "expect": " 0: *Corn *$"}
+do {"jei_search": "maize", "expect": " n 0 first"}
+do [{"jei_search": "bundle of tobacco leaves", "expect": "[ ,]the_dirty_stuff:tobacco_leafs_package(,|$)"}, {"tooltip_text": "the_dirty_stuff:tobacco_leafs_package", "expect": " 0: *(§.)*Bundle of Tobacco Leaves *$"}]
+do [{"jei_search": "tobacco bundle", "expect": "[ ,]the_dirty_stuff:tobacco_package(,|$)"}, {"tooltip_text": "the_dirty_stuff:tobacco_package", "expect": " 0: *(§.)*Tobacco Bundle *$"}]
+do [{"jei_search": "glowing calamari crate", "expect": "[ ,]rusticdelight:glowing_calamari_crate(,|$)"}, {"tooltip_text": "rusticdelight:glowing_calamari_crate", "expect": " 0: *(§.)*Glowing Calamari Crate *$"}]
+do [{"jei_search": "sliced sweet potato", "expect": "[ ,]creativedelight:sliced_sweet_potato(,|$)"}, {"tooltip_text": "creativedelight:sliced_sweet_potato", "expect": " 0: *(§.)*Sliced Sweet Potato *$"}]
+do [{"jei_search": "pickled garlic", "expect": "[ ,]creativedelight:pickled_garlic(,|$)"}, {"tooltip_text": "creativedelight:pickled_garlic", "expect": " 0: *(§.)*Pickled Garlic *$"}]
+do [{"jei_search": "cheese toast", "expect": "[ ,]creativedelight:cheese_toast(,|$)"}, {"tooltip_text": "creativedelight:cheese_toast", "expect": " 0: *(§.)*Cheese Toast *$"}]
+do [{"jei_search": "cornmeal", "expect": "[ ,]creativedelight:cornmeal(,|$)"}, {"tooltip_text": "creativedelight:cornmeal", "expect": " 0: *(§.)*Cornmeal *$"}]
+do {"jei_search": "dough block", "expect": "(?=.*[ ,]create_compressed:dough_block(,|$))(?=.*[ ,]creativedelight:cookie_dough_block(,|$))(?=.*[ ,]creativedelight:cucumber_dough_block(,|$))(?=.*[ ,]creativedelight:oat_dough_block(,|$))(?=.*[ ,]creativedelight:sweet_potato_dough_block(,|$))(?=.*[ ,]creativedelight:gingerdough_block(,|$))"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-MG-57 | Removed foods are gone from JEI: beignet, mhadjeb, tempura, kebab combos, nut butter and nut dough, VD stuffed peppers, Bowl of Water, Canned Food
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass every search for a removed item finds nothing (or not that id); the survivors Nut Mash, Nut Mash and Jam Sandwich and Rustic Delight's stuffed peppers are listed (TODO dishes/meals #19, dishes/meals #32, merges/dishes #11, skewers #1, merges/dishes #7, merges/dishes #3, dishes/ingredients #11, food/types-and-tuning #2)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "beignet", "expect": " n 0 first"}
+do {"jei_search": "mhadjeb", "expect": " n 0 first"}
+do {"jei_search": "salmon tempura", "expect": " n 0 first"}
+do {"jei_search": "fish tempura", "expect": " n 0 first"}
+do {"jei_search": "kebab", "expect": " n 0 first"}
+do {"jei_search": "bibimbap", "expect": " n 0 first"}
+do {"jei_search": "nut dough", "expect": " n 0 first"}
+do {"jei_search": "nut butter", "reject": "[ ,](delightful:\\S*|vintagedelight:\\S*)(,|$)"}
+do [{"jei_search": "nut mash", "expect": "[ ,]vintagedelight:nut_mash_jar(,|$)"}, {"tooltip_text": "vintagedelight:nut_mash_jar", "expect": " 0: *(§.)*Nut Mash *$"}]
+do [{"jei_search": "nut mash and jam sandwich", "expect": "[ ,]vintagedelight:pb_j(,|$)"}, {"tooltip_text": "vintagedelight:pb_j", "expect": " 0: *(§.)*Nut Mash and Jam Sandwich *$"}]
+do {"jei_search": "stuffed bell pepper", "reject": "[ ,](veggiesdelight:\\S*)(,|$)"}
+do {"jei_search": "stuffed bell pepper", "expect": "(?=.*[ ,]rusticdelight:stuffed_bell_pepper_red(,|$))"}
+do {"jei_search": "bowl of water", "expect": " n 0 first"}
+do {"jei_search": "hot hot hotpot", "expect": " n 0 first"}
+do {"jei_search": "canned food", "reject": "[ ,](canned_goods:canned_food)(,|$)"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-MG-58 | Merged items list one survivor: tentacles, kimchi, salts, cantaloupe, azalea flowers, Farmer's Respite coffee, Caesar Salad
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass no tentacle item of Miner's, Ocean's or Oceanic Delight; one Kimchi plus its can; no Salt Bucket; one cantaloupe slice and popsicle and no Hamimelon; Immersive Weathering's Azalea Flowers only; Rustic's coffee only; the salad reads Caesar Salad (veggies_delight.md VD-40) (TODO creativedelight/members #24, merges/dishes #9, food/seasoning #6, merges/fruit #1, flowers #5, food/drinks #3, creativedelight/members #11, merges/dishes #6)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+@from item_merges.md MG-23 MG-29 MG-39 MG-50, veggies_delight.md VD-40
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "tentacle", "reject": "[ ,](miners_delight:\\S*|oceansdelight:\\S*|oceanic_delight:\\S*)(,|$)"}
+do {"jei_search": "kimchi", "expect": " n 2 first (?=.*vintagedelight:kimchi(,|$))(?=.*creativedelight:canned_kimchi(,|$))"}
+do {"jei_search": "salt bucket", "expect": " n 0 first"}
+do {"jei_search": "salt layer", "expect": "(?=.*[ ,]vintagedelight:salt(,|$))"}
+do {"jei_search": "hamimelon", "expect": " n 0 first"}
+do [{"jei_search": "cantaloupe", "expect": "[ ,]fruitsdelight:hamimelon(,|$)"}, {"tooltip_text": "fruitsdelight:hamimelon", "expect": " 0: *(§.)*Cantaloupe *$"}]
+do [{"jei_search": "mini cantaloupe", "expect": "[ ,]delightful:cantaloupe(,|$)"}, {"tooltip_text": "delightful:cantaloupe", "expect": " 0: *(§.)*Mini Cantaloupe *$"}]
+do {"jei_search": "cantaloupe popsicle", "expect": " n 1 first delightful:cantaloupe_popsicle$"}
+do {"jei_search": "cantaloupe slice", "expect": " n 1 first delightful:cantaloupe_slice$"}
+do {"jei_search": "azalea flowers", "expect": "(?=.*[ ,]immersive_weathering:azalea_flowers(,|$))"}
+do {"jei_search": "azalea flowers", "reject": "[ ,](twigs:azalea_flowers)(,|$)"}
+do {"jei_search": "coffee beans", "reject": "[ ,](farmersrespite:\\S*)(,|$)"}
+do {"jei_search": "coffee beans", "expect": "(?=.*[ ,]rusticdelight:coffee_beans(,|$))"}
+do [{"jei_search": "caesar salad", "expect": "[ ,]veggiesdelight:cesar_salad(,|$)"}, {"tooltip_text": "veggiesdelight:cesar_salad", "expect": " 0: *(§.)*Caesar Salad *$"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-PJL-08 | Jam line names: ten mason jar jams, jam and jello blocks, Nut Milk Jar; the bottled jams are gone
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass the ten jars, the jam and jello block and the Nut Milk Jar are listed with these names; no bottled jam, no Vintage sweet or glow berry jar and no Relish Bottle (TODO dishes/jams #4, dishes/jams #8, dishes/jams #2, dishes/jams #3)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"jei_search": "ancient fruit jam jar", "expect": "[ ,]vintagedelight:ancient_fruit_jam_jar(,|$)"}, {"tooltip_text": "vintagedelight:ancient_fruit_jam_jar", "expect": " 0: *(§.)*Ancient Fruit Jam Jar *$"}]
+do [{"jei_search": "banana jam jar", "expect": "[ ,]vintagedelight:banana_jam_jar(,|$)"}, {"tooltip_text": "vintagedelight:banana_jam_jar", "expect": " 0: *(§.)*Banana Jam Jar *$"}]
+do [{"jei_search": "cherry jam jar", "expect": "[ ,]vintagedelight:cherry_jam_jar(,|$)"}, {"tooltip_text": "vintagedelight:cherry_jam_jar", "expect": " 0: *(§.)*Cherry Jam Jar *$"}]
+do [{"jei_search": "green grape jam jar", "expect": "[ ,]vintagedelight:green_grape_jam_jar(,|$)"}, {"tooltip_text": "vintagedelight:green_grape_jam_jar", "expect": " 0: *(§.)*Green Grape Jam Jar *$"}]
+do [{"jei_search": "mulberry jam jar", "expect": "[ ,]vintagedelight:mulberry_jam_jar(,|$)"}, {"tooltip_text": "vintagedelight:mulberry_jam_jar", "expect": " 0: *(§.)*Mulberry Jam Jar *$"}]
+do [{"jei_search": "pepper jam jar", "expect": "[ ,]vintagedelight:pepper_jam_jar(,|$)"}, {"tooltip_text": "vintagedelight:pepper_jam_jar", "expect": " 0: *(§.)*Pepper Jam Jar *$"}]
+do [{"jei_search": "raspberry jam jar", "expect": "[ ,]vintagedelight:raspberry_jam_jar(,|$)"}, {"tooltip_text": "vintagedelight:raspberry_jam_jar", "expect": " 0: *(§.)*Raspberry Jam Jar *$"}]
+do [{"jei_search": "red grape jam jar", "expect": "[ ,]vintagedelight:red_grape_jam_jar(,|$)"}, {"tooltip_text": "vintagedelight:red_grape_jam_jar", "expect": " 0: *(§.)*Red Grape Jam Jar *$"}]
+do [{"jei_search": "salmonberry jam jar", "expect": "[ ,]vintagedelight:salmonberry_jam_jar(,|$)"}, {"tooltip_text": "vintagedelight:salmonberry_jam_jar", "expect": " 0: *(§.)*Salmonberry Jam Jar *$"}]
+do [{"jei_search": "strawberry jam jar", "expect": "[ ,]vintagedelight:strawberry_jam_jar(,|$)"}, {"tooltip_text": "vintagedelight:strawberry_jam_jar", "expect": " 0: *(§.)*Strawberry Jam Jar *$"}]
+do [{"jei_search": "nut milk jar", "expect": "[ ,]vintagedelight:nut_milk_jar(,|$)"}, {"tooltip_text": "vintagedelight:nut_milk_jar", "expect": " 0: *(§.)*Nut Milk Jar *$"}]
+do {"jei_search": "cherry jam", "expect": "(?=.*[ ,]vintagedelight:cherry_jam_block(,|$))"}
+do {"jei_search": "cherry jello", "expect": "(?=.*[ ,]vintagedelight:cherry_jello_block(,|$))"}
+do {"jei_search": "@delightful jam jar", "expect": " n 0 first"}
+do {"jei_search": "glow berries jam jar", "expect": " n 0 first"}
+do {"jei_search": "sweet berries jam jar", "expect": " n 0 first"}
+do {"jei_search": "relish bottle", "expect": " n 0 first"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-CP-08 | New cans are listed by name: Pears in Rock Sugar, Creamed Corn, Dough, Sweet Berry Pie Filling; serving counts on Canned Dough and Canned Cake
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass the cans are found by name; Canned Dough holds 8 servings (can_parity.md CP-25), the pie filling 4 (CP-26) (TODO cans/canning #12, cans/canning #14, cans/canning #16)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+@from can_parity.md CP-19 CP-25 CP-26
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"jei_search": "canned pears in rock sugar", "expect": "[ ,]creativedelight:canned_pear_with_rock_sugar(,|$)"}, {"tooltip_text": "creativedelight:canned_pear_with_rock_sugar", "expect": " 0: *(§.)*Canned Pears in Rock Sugar *$"}]
+do [{"jei_search": "canned creamed corn", "expect": "[ ,]creativedelight:canned_creamed_corn(,|$)"}, {"tooltip_text": "creativedelight:canned_creamed_corn", "expect": " 0: *(§.)*Canned Creamed Corn *$"}]
+do [{"jei_search": "canned dough", "expect": "[ ,]creativedelight:canned_dough(,|$)"}, {"tooltip_text": "creativedelight:canned_dough", "expect": " 0: *(§.)*Canned Dough *$"}]
+do {"tooltip_text": "creativedelight:canned_dough", "expect": "Servings: 8 / 8"}
+do [{"jei_search": "canned sweet berry pie filling", "expect": "[ ,]creativedelight:canned_sweet_berry_pie_filling(,|$)"}, {"tooltip_text": "creativedelight:canned_sweet_berry_pie_filling", "expect": " 0: *(§.)*Canned Sweet Berry Pie Filling *$"}]
+do {"tooltip_text": "creativedelight:canned_sweet_berry_pie_filling", "expect": "Servings: 4 / 4"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-RPI-123 | Potion names Fire Immunity and Poison Immunity on potion, splash, lingering and arrow; the old names are gone
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass every form is found under the Immunity name, none under Resistance; the effect line and the long arrow name read Fire Immunity; the Steady name is on CQ-RPI-126 (TODO food-tuning #56)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+@from CQ-RPI-81 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "potion of fire immunity", "expect": " n [1-9]\\d* first minecraft:(potion|splash_potion|lingering_potion|tipped_arrow)"}
+do {"jei_search": "splash potion of fire immunity", "expect": " n [1-9]\\d* first minecraft:splash_potion"}
+do {"jei_search": "lingering potion of fire immunity", "expect": " n [1-9]\\d* first minecraft:lingering_potion"}
+do {"jei_search": "arrow of fire immunity", "expect": " n [1-9]\\d* first minecraft:tipped_arrow"}
+do {"jei_search": "potion of poison immunity", "expect": " n [1-9]\\d* first minecraft:(potion|splash_potion|lingering_potion|tipped_arrow)"}
+do {"jei_search": "splash potion of poison immunity", "expect": " n [1-9]\\d* first minecraft:splash_potion"}
+do {"jei_search": "lingering potion of poison immunity", "expect": " n [1-9]\\d* first minecraft:lingering_potion"}
+do {"jei_search": "arrow of poison immunity", "expect": " n [1-9]\\d* first minecraft:tipped_arrow"}
+do {"jei_search": "potion of fire resistance", "expect": " n 0 first"}
+do {"jei_search": "arrow of fire resistance", "expect": " n 0 first"}
+do {"jei_search": "potion of poison resistance", "expect": " n 0 first"}
+do {"jei_search": "arrow of poison resistance", "expect": " n 0 first"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"minecraft:fire_resistance\"}", "expect": " Fire Immunity"}
+do {"tooltip_text": "minecraft:tipped_arrow", "nbt": "{Potion:\"minecraft:long_fire_resistance\"}", "expect": " 0: *Arrow of Fire Immunity *$"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-KT-36 | 20 wood spice racks, tool racks and fruit baskets and no Cooking for Blockheads ones; 90 half cabinets with their names
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass 20 / 20 / 20 racks and baskets, none of them Cooking for Blockheads' own; 90 Storage Delight half cabinets, named "Oak Half Cabinet with Glass Doors" style (TODO cooking/kitchen #22, cooking/kitchen #23, cooking/kitchen #24, kitchen #41)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+@from kitchen.md KT-22, storage_delight.md STD-08, CQ-STD-02 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "spice rack", "expect": " n 20 first"}
+do {"jei_search": "spice rack", "reject": "[ ,](cookingforblockheads:\\S*)(,|$)"}
+do {"jei_search": "tool rack", "expect": " n 20 first"}
+do {"jei_search": "tool rack", "reject": "[ ,](cookingforblockheads:\\S*)(,|$)"}
+do {"jei_search": "fruit basket", "expect": " n 20 first"}
+do {"jei_search": "fruit basket", "reject": "[ ,](cookingforblockheads:\\S*)(,|$)"}
+do {"jei_search": "@storagedelight half", "expect": " n 90 first"}
+do [{"jei_search": "oak half cabinet with glass doors", "expect": "[ ,]storagedelight:oak_half_cabinet_with_glass_doors(,|$)"}, {"tooltip_text": "storagedelight:oak_half_cabinet_with_glass_doors", "expect": " 0: *(§.)*Oak Half Cabinet with Glass Doors *$"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-NE-02 | Nests and egg crates are listed; the Froststone rename holds
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass the three nests and two egg crates are in JEI; Quark's blocks are found as Froststone and none as Permafrost (TODO mobs/nests #1, creativedelight/members #30)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+@from nests.md NE-14, item_merges.md MG-21
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "duck nest", "expect": "(?=.*[ ,]creativedelight:duck_nest(,|$))"}
+do {"jei_search": "goose nest", "expect": "(?=.*[ ,]creativedelight:goose_nest(,|$))"}
+do {"jei_search": "emu nest", "expect": "(?=.*[ ,]creativedelight:emu_nest(,|$))"}
+do {"jei_search": "duck egg crate", "expect": "(?=.*[ ,]creativedelight:duck_egg_crate(,|$))"}
+do {"jei_search": "goose egg crate", "expect": "(?=.*[ ,]creativedelight:goose_egg_crate(,|$))"}
+do {"jei_search": "froststone", "expect": "(?=.*[ ,]quark:permafrost(,|$))(?=.*[ ,]quark:permafrost_bricks(,|$))"}
+do {"jei_search": "permafrost", "reject": "[ ,](quark:\\S*)(,|$)"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}

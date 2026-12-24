@@ -69,7 +69,7 @@ final class TestMobs {
 		return new EntitySelectorParser(new StringReader(sel)).parse().findEntities(c.source);
 	}
 
-	private static Entity one(TestCtx c, String sel) throws CommandSyntaxException {
+	static Entity one(TestCtx c, String sel) throws CommandSyntaxException {
 		List<? extends Entity> found = select(c, sel);
 		if (found.isEmpty()) throw new TestArgs.Bad("no entity " + sel);
 		return found.get(0);

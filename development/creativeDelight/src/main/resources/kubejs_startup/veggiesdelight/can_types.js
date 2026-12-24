@@ -850,7 +850,7 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
   "canned_cesar_salad": {
    "section": "salad",
    "existing": false,
-   "name": "Canned Cesar Salad",
+   "name": "Canned Caesar Salad",
    "servings": 8,
    "hunger": 13,
    "modifier": 0.673,

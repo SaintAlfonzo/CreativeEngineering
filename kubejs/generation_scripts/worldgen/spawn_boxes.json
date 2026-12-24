@@ -7,8 +7,10 @@
     "separately (CEConfig removeSpawners).",
     "",
     "pools: name -> spawn entries {type, weight, minCount, maxCount} (counts default 1-1). One mob type is picked per",
-    "spawn group, so with 1-1 counts the weights are the share of each mob. Only pillagers spawn by day; the other",
-    "illagers, ravagers and witches need darkness (their vanilla spawn rules), so by day a mixed box spawns fewer mobs.",
+    "spawn group, so with 1-1 counts the weights are the share of each mob. Only pillagers spawn in open daylight. Takes a",
+    "Pillage's archers, skirmishers and legioners follow the pillager's rule but need a roof or dusk; the other illagers,",
+    "ravagers and witches need darkness, so by day a mixed box spawns fewer mobs. A type whose mod is not loaded is left",
+    "out of its pool.",
     "",
     "boxes: in order; a structure takes the first box that names it. structures / exclude: ids, #tags or namespace:*.",
     "bounding_box: full (the box around the structure, ground and air included) or piece (only inside its pieces;",
@@ -31,7 +33,10 @@
   ],
   "pools": {
     "large": [
-      {"type": "minecraft:pillager", "weight": 7},
+      {"type": "minecraft:pillager", "weight": 4},
+      {"type": "takesapillage:archer", "weight": 1},
+      {"type": "takesapillage:skirmisher", "weight": 1},
+      {"type": "takesapillage:legioner", "weight": 1},
       {"type": "minecraft:ravager", "weight": 1},
       {"type": "minecraft:vindicator", "weight": 3},
       {"type": "minecraft:evoker", "weight": 3},
@@ -39,36 +44,49 @@
       {"type": "minecraft:witch", "weight": 3}
     ],
     "large_tower": [
-      {"type": "minecraft:pillager", "weight": 7},
+      {"type": "minecraft:pillager", "weight": 4},
+      {"type": "takesapillage:archer", "weight": 1},
+      {"type": "takesapillage:skirmisher", "weight": 1},
+      {"type": "takesapillage:legioner", "weight": 1},
       {"type": "minecraft:vindicator", "weight": 3},
       {"type": "minecraft:evoker", "weight": 3},
       {"type": "minecraft:illusioner", "weight": 3},
       {"type": "minecraft:witch", "weight": 3}
     ],
     "camp_meta": [
-      {"type": "minecraft:pillager", "weight": 9},
+      {"type": "minecraft:pillager", "weight": 6},
+      {"type": "takesapillage:archer", "weight": 1},
+      {"type": "takesapillage:skirmisher", "weight": 1},
+      {"type": "takesapillage:legioner", "weight": 1},
       {"type": "minecraft:vindicator", "weight": 2},
       {"type": "minecraft:witch", "weight": 2},
       {"type": "minecraft:evoker", "weight": 2}
     ],
     "lone_camp": [
-      {"type": "minecraft:pillager", "weight": 15},
+      {"type": "minecraft:pillager", "weight": 9},
+      {"type": "takesapillage:archer", "weight": 2},
+      {"type": "takesapillage:skirmisher", "weight": 2},
+      {"type": "takesapillage:legioner", "weight": 2},
       {"type": "minecraft:vindicator", "weight": 4},
       {"type": "minecraft:witch", "weight": 1}
     ],
     "boat": [
-      {"type": "minecraft:pillager", "weight": 3},
+      {"type": "minecraft:pillager", "weight": 2},
+      {"type": "takesapillage:archer", "weight": 1},
+      {"type": "takesapillage:skirmisher", "weight": 1},
       {"type": "minecraft:vindicator", "weight": 1},
       {"type": "minecraft:evoker", "weight": 1},
       {"type": "minecraft:witch", "weight": 1}
     ],
     "caravan": [
       {"type": "minecraft:pillager", "weight": 1},
+      {"type": "takesapillage:archer", "weight": 1},
       {"type": "minecraft:illusioner", "weight": 1},
       {"type": "minecraft:vindicator", "weight": 1}
     ],
     "vehicle": [
       {"type": "minecraft:pillager", "weight": 1},
+      {"type": "takesapillage:skirmisher", "weight": 1},
       {"type": "minecraft:vindicator", "weight": 1}
     ],
     "witch": [

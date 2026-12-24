@@ -646,11 +646,12 @@ expect verb=rdetail id=\S+ serializer=\S+ result=vintagedelight:pad_thai\S* ingr
 reject verb=rdetail id=(?!sliceanddice:)\S+ serializer=(minecraft:crafting_shapeless|farmersdelight:cooking) result=vintagedelight:pad_thai\S* ingredients=(?!\S*nut_mash_jar)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
-## ROLL-25 | Golden Roll 20 / 0.6 with Nourishment 2:00, slice 10 / 0.5; both eaten at full hunger; stack 64
+## ROLL-25 | Golden Roll 20 / 0.6 with Nourishment 2:00, slice 10 / 0.5; both eaten at full hunger; stack 16
 @group A
+@reviewed 2026-12-23
 @commands `/cdevtest food` and `/cdevtest item` on roll_delight:golden_roll and golden_roll_slice; a bot at full hunger eats each
-@pass roll: nutrition=20 modifier=0.6, always=true, effects hold farmersdelight:nourishment for 2400 ticks; slice: nutrition=10 modifier=0.5, always=true; max_stack=64 on both; at food 20 the bot's eat of each answers CONSUME and uses the item (plan_1.3.1.md R4-2: all golden food eaten at full hunger)
-@fails CD goldenfood/golden_values.js PAIRS (golden rule on the Rice Roll), the always-edible golden rule (R4-2), comfort_nourishment.json golden rule; roll_delight.md 2.3 still says "no effects, not always edible" (older than R4-2)
+@pass roll: nutrition=20 modifier=0.6, always=true, effects hold farmersdelight:nourishment for 2400 ticks; slice: nutrition=10 modifier=0.5, always=true; max_stack=16 on both; at food 20 the bot's eat of each answers CONSUME and uses the item (plan_1.3.1.md R4-2: all golden food eaten at full hunger)
+@fails CD goldenfood/golden_values.js PAIRS (golden rule on the Rice Roll), the always-edible golden rule (R4-2), comfort_nourishment.json golden rule; stack 16 is ruled (owner, 2026-12-23): stack_sizes.json
 pace 0.5
 > forceload add 226288 52000 226319 52031
 sleep 3
@@ -676,8 +677,8 @@ sleep 4
 > pbot remove r25
 expect verb=food item=roll_delight:golden_roll\*1 food=true nutrition=20 modifier=0\.6 .*always=true .*effects=\S*farmersdelight:nourishment:0:2400\b
 expect verb=food item=roll_delight:golden_roll_slice\*1 food=true nutrition=10 modifier=0\.5 .*always=true\b
-expect verb=item item=roll_delight:golden_roll class=\S+ max_damage=0 max_stack=64\b
-expect verb=item item=roll_delight:golden_roll_slice class=\S+ max_damage=0 max_stack=64\b
+expect verb=item item=roll_delight:golden_roll class=\S+ max_damage=0 max_stack=16\b
+expect verb=item item=roll_delight:golden_roll_slice class=\S+ max_damage=0 max_stack=16\b
 expect verb=pbot.eat bot=r25 item=roll_delight:golden_roll\*1 result=CONSUME using=true
 expect verb=pbot.eat bot=r25 item=roll_delight:golden_roll_slice\*1 result=CONSUME using=true
 > forceload remove 226288 52000 226319 52031

@@ -81,8 +81,9 @@ water".
 
 ### 2.3 Cutting board, plates and coasters on a counter
 
-- Creative mode: taking an item off a board puts it in the inventory unless the same stack is there (`cooking/kitchen #35`,
-  `mixin/farmersdelight/CuttingBoardCreativePickupMixin`); Farmer's Delight discarded it.
+- Creative mode: a knife taken off a board always comes back, also when the hotbar still holds the same one
+  (`kitchen #44`); any other item goes in the inventory unless the same stack is there (`cooking/kitchen #35`);
+  `mixin/farmersdelight/CuttingBoardCreativePickupMixin`. Farmer's Delight discarded it.
 - CfB's `CounterBlock.use` returns FAIL for any block item on its top face (and for CfB's cutting board item), which
   lets the item place itself; CfB means boards to sit there. The placed block's `canSurvive` then refused: FD 1.2.4's
   cutting board wants a rigid or center support face below, Display Delight 1.2.0's plates and plated foods
@@ -532,6 +533,9 @@ Not covered offline: anything drawn (board offset, fridge), the corner's GUI on 
 - [ ] **KT-36 Fronts face the player (`kitchen #46`):** place a Cooking for Blockheads counter, cabinet, oven and sink and
   the Creative Delight oven from all four sides -> doors, handles and oven windows face you, the backsplash is at the
   far side (SQ-KT-36; CQ-CFS-01 shows a hand-placed oven and counter).
+- [ ] **KT-37 Creative board pickup (`kitchen #44`):** in creative put a knife on a cutting board and take it off with an
+  empty hand -> one more knife in the inventory, with its damage, name and enchantments, whether or not the hotbar still
+  holds the first; on the plain, wood and stone boards. An apple with the same apple in the hotbar is not added (SQ-KT-37).
 
 ## 8. History
 

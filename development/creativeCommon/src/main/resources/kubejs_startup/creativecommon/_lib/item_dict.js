@@ -9000,15 +9000,7 @@ i.everycomp_twisted_shelf                = 'everycomp:hc/architects_palette/twis
 i.twisted_side_table                     = 'everycomp:hc/architects_palette/twisted_side_table';
 i.everycomp_twisted_table                = 'everycomp:hc/architects_palette/twisted_table';
 i.dreamwood_board                        = 'everycomp:hc/botania/dreamwood_board';
-i.dreamwood_counter                      = 'everycomp:hc/botania/dreamwood_counter';
-i.dreamwood_cupboard                     = 'everycomp:hc/botania/dreamwood_cupboard';
-i.everycomp_dreamwood_drawer             = 'everycomp:hc/botania/dreamwood_drawer';
-i.everycomp_dreamwood_shelf              = 'everycomp:hc/botania/dreamwood_shelf';
 i.livingwood_board                       = 'everycomp:hc/botania/livingwood_board';
-i.livingwood_counter                     = 'everycomp:hc/botania/livingwood_counter';
-i.livingwood_cupboard                    = 'everycomp:hc/botania/livingwood_cupboard';
-i.everycomp_livingwood_drawer            = 'everycomp:hc/botania/livingwood_drawer';
-i.everycomp_livingwood_shelf             = 'everycomp:hc/botania/livingwood_shelf';
 i.everycomp_ancient_bench                = 'everycomp:hc/quark/ancient_bench';
 i.ancient_board                          = 'everycomp:hc/quark/ancient_board';
 i.everycomp_ancient_chair                = 'everycomp:hc/quark/ancient_chair';
@@ -9042,10 +9034,6 @@ i.everycomp_azalea_shelf                 = 'everycomp:hc/quark/azalea_shelf';
 i.azalea_side_table                      = 'everycomp:hc/quark/azalea_side_table';
 i.everycomp_azalea_table                 = 'everycomp:hc/quark/azalea_table';
 i.bamboo_board                           = 'everycomp:hc/quark/bamboo_board';
-i.bamboo_counter                         = 'everycomp:hc/quark/bamboo_counter';
-i.bamboo_cupboard                        = 'everycomp:hc/quark/bamboo_cupboard';
-i.everycomp_bamboo_drawer                = 'everycomp:hc/quark/bamboo_drawer';
-i.everycomp_bamboo_shelf                 = 'everycomp:hc/quark/bamboo_shelf';
 i.everycomp_blossom_bench                = 'everycomp:hc/quark/blossom_bench';
 i.blossom_board                          = 'everycomp:hc/quark/blossom_board';
 i.everycomp_blossom_chair                = 'everycomp:hc/quark/blossom_chair';
@@ -15155,6 +15143,7 @@ i.t_glass_colorless = '#forge:glass/colorless';
 // ############################## Validation ##############################
 
 StartupEvents.postInit(() => {
+	const OPTIONAL = { soul_compass: true };
 	let missing = [];
 	for (let key in i) {
 		let id = i[key];
@@ -15164,7 +15153,8 @@ StartupEvents.postInit(() => {
 		}
 		// Ids of a mod that is not loaded are guarded by global.has where they are used, and a glob such as
 		// 'displaydelight:*plated_*' is a matcher, not an item: neither is a dict error (scratch r1106spf).
-		if (id.indexOf('*') >= 0 || !global.has(id)) continue;
+		// OPTIONAL: ids of an option the pack turns off in a loaded mod; their users check Item.exists.
+		if (id.indexOf('*') >= 0 || !global.has(id) || OPTIONAL[key]) continue;
 		if (id.startsWith('#')) {
 			let tagItems = Ingredient.of(id).itemIds;
 			if (!tagItems || tagItems.length === 0) {

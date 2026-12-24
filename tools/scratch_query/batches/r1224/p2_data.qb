@@ -1,0 +1,469 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 part 2 (2026-12-23): data reads for TODO rows of perf/runs/r1224/part2.csv that had no server row.
+# Written from the writeups and rulings, not booted. Group A superflat; only recipe, tag, loot, registry and food reads,
+# except SQ-VB-64 (one bot drinks two wines). Verb reply forms are from the r1201d to r1223 row logs.
+
+@@section 1
+@@title r1224 part 2: food and farming data (Brewin' leftovers, Vinery decisions, jams, salad, seeds, fungi, rotten ham, nets, pepper seeds)
+@@family server/data/food
+@@feature alcohol
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativebrewing creativedelight creativecommon creativedevtools
+@@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md feature_writeup/composting.md feature_writeup/rustic_delight.md feature_writeup/hostile_delight.md feature_writeup/ends_delight.md
+@@code development/creativeBrewing/members/vinery/src/main development/creativeDelight/src/main kubejs/data/creativedelight/kubejs
+
+## SQ-AL-21 | Brewin' leftovers: compost values, BlockRunner wood tier of the heating cask and ice crate, Canned Kimchi
+@feature alcohol
+@group A
+@commands `/dumpcompost`; `tagsof` the two blocks and the coaster; the two Canned Kimchi recipes; `food` of the can
+@pass kimchi and pickled pickles 0.5, quiche and slice 0.85; both blocks in `blockrunner:surface/wood`, the coaster in no surface tier; Canned Kimchi takes Vintage Delight kimchi and the empty can and gives no effects (alcohol.md 10.16)
+@fails compost.json rows of brewinandchewin; surface_tags.js; creativedelight cans.js canned_kimchi (Brewin's kimchi in place of Vintage's)
+@from alcohol/brewinport #4
+> dumpcompost
+waitlog Dumped compost table 300
+shell python3 -I $INST/tools/scratch_query/dumpq.py compost brewinandchewin:kimchi=0.5 brewinandchewin:pickled_pickles=0.5 brewinandchewin:quiche=0.85 brewinandchewin:quiche_slice=0.85
+> cdevtest tagsof brewinandchewin:heating_cask
+> cdevtest tagsof brewinandchewin:ice_crate
+> cdevtest tagsof brewinandchewin:coaster
+> cdevtest rdetail creativedelight:shapeless/canned_kimchi
+> cdevtest food creativedelight:canned_kimchi
+expect verb=tagsof id=brewinandchewin:heating_cask block_tags=\S*blockrunner:surface/wood\b
+expect verb=tagsof id=brewinandchewin:ice_crate block_tags=\S*blockrunner:surface/wood\b
+reject verb=tagsof id=brewinandchewin:coaster .*blockrunner:surface/
+expect verb=rdetail id=creativedelight:shapeless/canned_kimchi serializer=\S+ result=creativedelight:canned_kimchi\*1 ingredients=canned_goods:empty_can(,vintagedelight:kimchi){6}$
+reject verb=rdetail id=creativedelight:shapeless/canned_kimchi\S* .*brewinandchewin:kimchi
+expect verb=food item=creativedelight:canned_kimchi\S* food=true .*effects=-$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-VB-64 | Vinery decisions D4, D5, D7, D9, D12 as built: wine effects, balance numbers, Foundation bundled, no hanging signs, bamboo racks
+@family server/player/food
+@group A
+@commands config and jar reads; `reg` of the ids; `makes` of the three bamboo racks; a bot drinks a Red Wine and a Praetorian Wine and its effects are read
+@pass D4: Red Wine gives Slow Falling and Praetorian Glowing; D5: 6000 / 100 / 25 / 600 / 800 in `[blocks]`; D7: `doapi` content works with no separate Foundation or doapi jar in mods/; D9: no `vinery:*hanging_sign`; D12: three bamboo racks, each with a recipe from Quark's bamboo planks (the bamboo lattice of D12 went with the wood lattices, alcohol.md 10.10). D8 was reversed on 2026-10-20 and is VB-98
+@fails `[wine] effects` in vinery-common.toml; the Foundation subset in the vinery member; ObjectRegistry; recipes/bamboo_wine_rack_*.json
+@sources feature_writeup/alcohol_part_b.md
+@from alcohol/vineryport #2
+pace 0.5
+shell ls mods | grep -iE '^(letsdo-)?(doapi|foundation|let.s.do)' && exit 1 || echo "no separate doapi or foundation jar"
+shell for kv in "totalFermentationTime = 6000" "maxFluidLevel = 100" "maxFluidIncrease = 25" "applePressMashingTime = 600" "applePressFermentationTime = 800"; do grep -qE "^\s*$kv\s*$" config/vinery-common.toml || { echo "missing: $kv"; exit 1; }; done
+> cdevtest reg item ^vinery:.*hanging_sign$
+expect verb=reg kind=item regex=\S+ n=0\b
+> cdevtest reg item ^vinery:bamboo_wine_rack_(big|mid|small)$
+expect verb=reg kind=item regex=\S+ n=3\b
+> cdevtest rdetail vinery:bamboo_wine_rack
+count verb=rdetail id=vinery:bamboo_wine_rack_(big|mid|small) serializer=\S+ result=vinery:bamboo_wine_rack_(big|mid|small)\*\d+ ingredients=\S*quark:bamboo_planks == 3
+> forceload add 240000 36000 240015 36015
+sleep 2
+> pbot spawn vb64 240008.5 -60 36008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to vb64 30
+sleep 2
+> clear vb64
+> effect clear vb64
+> item replace entity vb64 weapon.mainhand with vinery:red_wine
+> pbot eat vb64 main
+sleep 4
+> cdevtest player vb64
+expect verb=player name=vb64 effects=\S*minecraft:slow_falling
+> effect clear vb64
+> item replace entity vb64 weapon.mainhand with vinery:praetorian_wine
+> pbot eat vb64 main
+sleep 4
+> cdevtest player vb64
+expect verb=player name=vb64 effects=\S*minecraft:glowing
+> pbot remove vb64
+> forceload remove 240000 36000 240015 36015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
+
+## VB-68 | Removed duplicate Vinery blocks and old wine racks are out of the registry; the kept ones are in (also VB-71, registry half)
+@group A
+@commands `reg item` and `reg block` over the removed ids, the lattices, the racks and the kept list
+@pass n=0 for crates, barrel, stove, wood fired oven, kitchen sink, `cherry_chair` / `_table` / `_big_table` / `_shelf`, every wood lattice and `wine_rack_1/2/3/5`; the 10 bags, cherry barrel, cabinet, drawer, the 1.3.10 chair, table, big table, shelf, grapevine lattice and the three cherry racks are there
+@fails the REMOVED / KEEPERS lists of the vinery member (alcohol.md 10.10, 10.11). The "Cherry" names (VB-69) and the rack window (VB-72) need a client: CQ-VB-46
+@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md
+@from VB-68 VB-71
+> cdevtest reg item ^vinery:(\w+_crate|barrel|stove|wood_fired_oven|kitchen_sink|cherry_(chair|table|big_table|shelf)|wine_rack_\d)$
+expect verb=reg kind=item regex=\S+ n=0\b
+> cdevtest reg block ^vinery:(\w+_crate|barrel|stove|wood_fired_oven|kitchen_sink|cherry_(chair|table|big_table|shelf)|wine_rack_\d)$
+expect verb=reg kind=block regex=\S+ n=0\b
+> cdevtest reg item ^vinery:\w+_lattice$
+expect verb=reg kind=item regex=\^vinery:\S+_lattice\$ n=1\b
+expect verb=reg kind=item id=vinery:grapevine_lattice\b
+> cdevtest reg item ^vinery:\w+_bag$
+expect verb=reg kind=item regex=\^vinery:\S+_bag\$ n=10\b
+> cdevtest reg item ^vinery:(cherry_(barrel|cabinet|drawer)|chair|table|big_table|shelf|cherry_wine_rack_(big|mid|small))$
+expect verb=reg kind=item regex=\S+ n=10\b
+bootreject (?i)ERROR.*vinery:(\w+_crate|kitchen_sink|wood_fired_oven|wine_rack_\d)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-FCB-11 | Pack jam pot recipes: 4 fruit, 1 sugar, 1 lemon slice -> 1 jar; every jam and jelly pot recipe cooks 400 ticks
+@group A
+@commands `rdetail` of the 5 jams of dishes/jams #2, of the other pack jams and of Fruits Delight's 22 jellies
+@pass red and green grape, cherry, salmonberry and raspberry: four of the fruit, sugar, `fruitsdelight:lemon_slice`, 1 jar (dishes/jams #5, #7); `getCookTime=400` on the 9 pack jams, the pepper jam and the 22 jellies (dishes/jams #10)
+@fails vintagedelight/jams.js (fruit count, time); the Fruits Delight cooking time override
+@sources feature_writeup/fruits_delight.md
+@from dishes/jams #2 dishes/jams #10
+> cdevtest rdetail creativedelight:farmersdelightcooking/red_grape_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/green_grape_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/cherry_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/salmonberry_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/raspberry_jam_jar
+count verb=rdetail id=creativedelight:farmersdelightcooking/(red_grape|green_grape|cherry|salmonberry|raspberry)_jam_jar serializer=farmersdelight:cooking result=vintagedelight:\w+_jam_jar\*1 ingredients=([^, ]+)(,\2){3},[^, ]*sugar[^, ]*,fruitsdelight:lemon_slice$ == 5
+> cdevtest rdetail creativedelight:farmersdelightcooking/ancient_fruit_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/banana_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/mulberry_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/strawberry_jam_jar
+> cdevtest rdetail vintagedelight:cooking/pepper_jam_jar
+count verb=rdetail id=(creativedelight:farmersdelightcooking|vintagedelight:cooking)/\w+_jam_jar part=numbers value="[^"]*getCookTime=400\b == 10
+> cdevtest rdetail _jelly max=400
+count verb=rdetail id=farmersdelight:cooking/\w+_jelly serializer=farmersdelight:cooking == 22
+count verb=rdetail id=farmersdelight:cooking/\w+_jelly part=numbers value="[^"]*getCookTime=400\b == 22
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-HH-1618 | Hops Salad is a shapeless bowl salad: food type salad, 6 / 0.6
+@group A
+@feature hearth_and_harvest
+@commands `makes`, `tagsof` and `food` of Hops Salad
+@pass one shapeless recipe with a bowl; tag `creativedelight:food_type/salad`; nutrition 6, modifier 0.6
+@fails `F.saladCraft` of the hops salad, food_types.json
+@sources feature_writeup/hearth_and_harvest.md
+@from dishes/meals #65
+> cdevtest rdetail shapeless/hops_salad
+> cdevtest tagsof hearthandharvest:hops_salad
+> cdevtest food hearthandharvest:hops_salad
+expect verb=rdetail id=\S+hops_salad\S* serializer=minecraft:crafting_shapeless result=hearthandharvest:hops_salad\*1 ingredients=hearthandharvest:hops,\S*minecraft:bowl
+expect verb=tagsof id=hearthandharvest:hops_salad .*creativedelight:food_type/salad\b
+expect verb=food item=hearthandharvest:hops_salad\S* food=true nutrition=6 modifier=0\.6\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-CP-07 | Every seed of #forge:seeds and #c:seeds but corn and rice mills to bone meal
+@family server/data/farming
+@group A
+@feature composting can_parity
+@commands the tags `forge:seeds`, `c:seeds` and `creativedelight:millable_seeds` read and compared; the milling recipe
+@pass no member of the two seed tags is missing from `millable_seeds` but corn and rice; the recipe `createmilling/seeds_bone_meal` takes that tag (composting.md)
+@fails compost_tags.js `addMatching` runs before another mod's or script's seed tag entries are in: the shell line names the missing seeds. The dump of 2026-12-10 lacks 7 (cantaloupe, blueberry and raspberry pips, cucumber, ghost pepper, mixed, oat)
+@sources feature_writeup/composting.md
+@from farming/crops #39
+> cdevtest makes minecraft:bone_meal
+expect verb=makes id=creativedelight:createmilling/seeds_bone_meal
+> cdevtest tag item forge:seeds
+> cdevtest tag item c:seeds
+> cdevtest tag item creativedelight:millable_seeds
+expect verb=tag kind=item tag=creativedelight:millable_seeds n=\d+ ids=\S*minecraft:wheat_seeds
+shell python3 -I -c "import re; T=open('logs/latest.log',errors='replace').read(); g=lambda t:set(re.findall(r'verb=tag kind=item tag=%s n=\d+ ids=(\S+)'%t,T)[-1].split(',')); s=(g('forge:seeds')|g('c:seeds'))-g('creativedelight:millable_seeds'); s={x for x in s if x not in ('corn_delight:corn_seeds','farmersdelight:rice','-')}; print('not millable:',sorted(s)); raise SystemExit(1 if s else 0)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## PH-16 | Clean boot log: no script error, missing dict key, broken texture source or failed mixin; the bell pepper table is rewritten
+@family server/data/pack
+@group A
+@feature pack_tooling
+@commands the boot log only
+@pass `Done (`; `[crop-drops] bell peppers: weights 1:1:1` (PH-26); none of the script fault lines; every line that names a mixin fault printed for the LOOK
+@fails the script or mixin the line names; CD rusticdelight/crop_drops.js member switch (PH-26)
+@sources feature_writeup/creative_common.md
+@from PH-16 PH-26 tooling/conventions #9
+bootexpect Done \(
+bootexpect \[crop-drops\] bell peppers: weights 1:1:1
+bootreject (Error occurred while handling event|\[time\] vinery|BlockEntityLegacyIdMixin|Mixin apply (for mod \S+ )?failed|InvalidMixinException|InvalidInjectionException)
+shell grep -nE 'Mixin apply|mixin.*(ERROR|FATAL)|(ERROR|FATAL).*[Mm]ixin|is undefined|\[CE potions\]|is broken' logs/latest.log | cut -c1-240 | head -30; true
+shell awk '/\[item_dict\] Missing/{f=1;next} f&&/^\[/{f=0} f' logs/latest.log | head -60
+look the printed lines: no mixin of an own mod failed, no `is undefined` of an own script, no `[CE potions]` fault. The dict list below may only name absent optional mods' ids (log_warnings.md K2, S17: known noise)
+
+## SQ-WC-06 | Season Skylands wild crop tags: each season Skylands gets exactly its list of the ruling, no other crop names one
+@family server/data/farming
+@group A
+@feature creative_worldgen
+@commands the biome tag `creativedelight:wild_crops/<key>` of every wild crop rule; the shell line collects the keys that hold each season Skylands
+@pass spring adzuki, cabbage, cherry, onion, strawberry; summer banana, bell pepper, mango, melon, mini melon, peach, rice; autumn apple, wild hops, grape, oats, potato; winter fig, sweet berries, blueberry, taiga grape, rooted dirt (plan_dated_fixes.md DF20, DF28; cocoa in summer and pumpkin in autumn come from Terralith's own features, so a `cocoa` rule tag may also name summer). The caves' and the ground's rules under the islands are other biomes
+@fails kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json `add` lists; the `sky_season` exclusion of the tag script
+@sources feature_writeup/plan_dated_fixes.md
+@from wild-crops #16
+pace 0.1
+> cdevtest tag biome creativedelight:wild_crops/cabbage
+> cdevtest tag biome creativedelight:wild_crops/beetroot
+> cdevtest tag biome creativedelight:wild_crops/turnip
+> cdevtest tag biome creativedelight:wild_crops/carrot
+> cdevtest tag biome creativedelight:wild_crops/onion
+> cdevtest tag biome creativedelight:wild_crops/broccoli
+> cdevtest tag biome creativedelight:wild_crops/cauliflower
+> cdevtest tag biome creativedelight:wild_crops/garlic
+> cdevtest tag biome creativedelight:wild_crops/oats
+> cdevtest tag biome creativedelight:wild_crops/peanuts
+> cdevtest tag biome creativedelight:wild_crops/cucumbers
+> cdevtest tag biome creativedelight:wild_crops/sweet_berries
+> cdevtest tag biome creativedelight:wild_crops/pumpkin
+> cdevtest tag biome creativedelight:wild_crops/melon
+> cdevtest tag biome creativedelight:wild_crops/mini_melon
+> cdevtest tag biome creativedelight:wild_crops/cocoa
+> cdevtest tag biome creativedelight:wild_crops/vanilla
+> cdevtest tag biome creativedelight:wild_crops/potato
+> cdevtest tag biome creativedelight:wild_crops/salmonberry
+> cdevtest tag biome creativedelight:wild_crops/raspberry
+> cdevtest tag biome creativedelight:wild_crops/wild_hops
+> cdevtest tag biome creativedelight:wild_crops/blueberry
+> cdevtest tag biome creativedelight:wild_crops/sugar_cane
+> cdevtest tag biome creativedelight:wild_crops/tomato
+> cdevtest tag biome creativedelight:wild_crops/cotton
+> cdevtest tag biome creativedelight:wild_crops/sweet_potato
+> cdevtest tag biome creativedelight:wild_crops/zucchini
+> cdevtest tag biome creativedelight:wild_crops/cantaloupe
+> cdevtest tag biome creativedelight:wild_crops/corn
+> cdevtest tag biome creativedelight:wild_crops/rice
+> cdevtest tag biome creativedelight:wild_crops/bell_pepper
+> cdevtest tag biome creativedelight:wild_crops/giant_bell_pepper
+> cdevtest tag biome creativedelight:wild_crops/coffee
+> cdevtest tag biome creativedelight:wild_crops/tea
+> cdevtest tag biome creativedelight:wild_crops/flax
+> cdevtest tag biome creativedelight:wild_crops/strawberry
+> cdevtest tag biome creativedelight:wild_crops/adzuki
+> cdevtest tag biome creativedelight:wild_crops/mint
+> cdevtest tag biome creativedelight:wild_crops/banana
+> cdevtest tag biome creativedelight:wild_crops/banana_sparse
+> cdevtest tag biome creativedelight:wild_crops/lemon
+> cdevtest tag biome creativedelight:wild_crops/cranberry
+> cdevtest tag biome creativedelight:wild_crops/pineapple
+> cdevtest tag biome creativedelight:wild_crops/hamimelon
+> cdevtest tag biome creativedelight:wild_crops/lychee
+> cdevtest tag biome creativedelight:wild_crops/mango
+> cdevtest tag biome creativedelight:wild_crops/peach
+> cdevtest tag biome creativedelight:wild_crops/orange
+> cdevtest tag biome creativedelight:wild_crops/kiwi
+> cdevtest tag biome creativedelight:wild_crops/bayberry
+> cdevtest tag biome creativedelight:wild_crops/mangosteen
+> cdevtest tag biome creativedelight:wild_crops/durian
+> cdevtest tag biome creativedelight:wild_crops/pear
+> cdevtest tag biome creativedelight:wild_crops/apple
+> cdevtest tag biome creativedelight:wild_crops/grape
+> cdevtest tag biome creativedelight:wild_crops/grape_savanna
+> cdevtest tag biome creativedelight:wild_crops/grape_taiga
+> cdevtest tag biome creativedelight:wild_crops/grape_jungle
+> cdevtest tag biome creativedelight:wild_crops/cherry
+> cdevtest tag biome creativedelight:wild_crops/rubber
+> cdevtest tag biome creativedelight:wild_crops/fig
+> cdevtest tag biome creativedelight:wild_crops/sea_grape
+> cdevtest tag biome creativedelight:wild_crops/hawberry
+> cdevtest tag biome creativedelight:wild_crops/persimmon
+> cdevtest tag biome creativedelight:wild_crops/rooted_dirt
+pace 1
+shell python3 -I -c "import re; T=dict(re.findall(r'verb=tag kind=biome tag=creativedelight:wild_crops/(\w+) n=\d+ ids=(\S+)',open('logs/latest.log',errors='replace').read())); E={'spring':'adzuki cabbage cherry onion strawberry','summer':'banana_sparse bell_pepper mango melon mini_melon peach rice','autumn':'apple wild_hops grape oats potato','winter':'fig sweet_berries blueberry grape_taiga rooted_dirt'}; G={s:{k for k,v in T.items() if 'terralith:skylands_'+s in v.split(',')}-{'cocoa'} for s in E}; D={s:(sorted(set(E[s].split())-G[s]),sorted(G[s]-set(E[s].split()))) for s in E}; print(len(T),'tags read; missing, extra per season:',D); raise SystemExit(1 if len(T)<40 or any(a or b for a,b in D.values()) else 0)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-EDL-31 | The three End's Delight dishes take any cookable fungus
+@group A
+@feature ends_delight
+@commands the tag, then `rdetail` of Assorted Salad, Roasted Dragon Steak and Dragon Leg with Sauce
+@pass `creativedelight:cookable_fungi` = crimson, warped, inky cap, morel, truffle; each recipe has one ingredient that lists the members of that tag (ends_delight.md 5.1), none keeps crimson fungus alone
+@fails ends_delight/recipes.js replaceInput; the tag script
+@sources feature_writeup/ends_delight.md
+@from largecontent/mod-additions #15
+> cdevtest tag item creativedelight:cookable_fungi
+> cdevtest rdetail ends_delight:food/assorted_salad
+> cdevtest rdetail ends_delight:food/roasted_dragon_steak
+> cdevtest rdetail ends_delight:food/dragon_leg_with_sauce_block
+expect verb=tag kind=item tag=creativedelight:cookable_fungi n=5 ids=\S*fungidelight:inky_cap_mushroom,fungidelight:morel_mushroom,fungidelight:truffle,minecraft:crimson_fungus,minecraft:warped_fungus
+count verb=rdetail id=ends_delight:food/(assorted_salad|roasted_dragon_steak|dragon_leg_with_sauce_block) serializer=\S+ result=\S+ ingredients=\S*(fungidelight:\w+|minecraft:(crimson|warped)_fungus)/ == 3
+# crimson, not warped: the dishes keep their own warped fungus input beside the tag
+> cdevtest uses minecraft:crimson_fungus
+> cdevtest uses fungidelight:truffle
+count verb=uses id=ends_delight:food/(assorted_salad|roasted_dragon_steak|dragon_leg_with_sauce_block) alone=false == 6
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-HTD-47 | Rotten Ham and Cooked Rotten Ham: rotten meat tag and food type hazard, out of the meat tags
+@group A
+@feature hostile_delight
+@commands `tagsof` both hams; the tag `forge:rotten_meat`
+@pass `forge:rotten_meat` = rotten flesh and both hams; both hams `creativedelight:food_type/hazard`; neither in a raw or cooked meat tag (hostile_delight.md, TODO row text)
+@fails hostiledelight/tags.js, food_types.json
+@sources feature_writeup/hostile_delight.md
+@from largecontent/mod-additions #47
+> cdevtest tagsof hostiledelight:rottenham
+> cdevtest tagsof hostiledelight:cookedrottenham
+> cdevtest tag item forge:rotten_meat
+expect verb=tagsof id=hostiledelight:rottenham .*creativedelight:food_type/hazard\b\S*,forge:rotten_meat\b
+expect verb=tagsof id=hostiledelight:cookedrottenham .*creativedelight:food_type/hazard\b\S*,forge:rotten_meat\b
+reject verb=tagsof id=hostiledelight:(cooked)?rottenham .*((raw|cooked)[_/]meat|food_type/(raw|cooked|meat))
+expect verb=tag kind=item tag=forge:rotten_meat n=3 ids=hostiledelight:cookedrottenham,hostiledelight:rottenham,minecraft:rotten_flesh
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-CDM-06 | The five fishing net tables load and roll; the net tags are filled
+@family server/data/loot
+@group A
+@feature ocean_delight
+@commands `lootroll` 200 times each of kelp, sea_grass, coral, junk, ocean_treasure; the coral item tag; boot log for parse errors
+@pass every table gives items; `creativedelight:fishing_net/coral` is not empty; no parse error names fishing_net. The in-world nets are DA-09 and DA-11 (PASS r1213b5, r1213b2)
+@fails kubejs/data/creativedelight/loot_tables/gameplay/fishing_net; oceanic_delight/fishing_net_tags.js
+@sources feature_writeup/ocean_delight.md
+@from creativedelight/members #6
+> cdevtest lootroll creativedelight:gameplay/fishing_net/kelp 200
+> cdevtest lootroll creativedelight:gameplay/fishing_net/sea_grass 200
+> cdevtest lootroll creativedelight:gameplay/fishing_net/coral 200
+> cdevtest lootroll creativedelight:gameplay/fishing_net/junk 200
+# 2 % nautilus shell, 0.2 % heart of the sea a roll: 200 rolls come up empty about once in 80 runs
+> cdevtest lootroll creativedelight:gameplay/fishing_net/ocean_treasure 2000
+count verb=lootroll table=creativedelight:gameplay/fishing_net/(kelp|sea_grass|coral|junk|ocean_treasure) rolls=\d+ empty=\d+ items=\w+: == 5
+> cdevtest tag item creativedelight:fishing_net/coral
+> cdevtest tag block creativedelight:fishing_net/kelp
+> cdevtest tag block creativedelight:fishing_net/sea_grass
+count verb=tag kind=(item tag=creativedelight:fishing_net/coral|block tag=creativedelight:fishing_net/(kelp|sea_grass)) n=[1-9]\d* == 3
+bootreject (?i)(couldn.t parse|failed to (load|parse)).*fishing_net
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-RD-34 | Pepper seed loot: dark seeds in the two ancient city tables, pale seeds in the sky village and cloud balloon tables
+@family server/data/loot
+@group A
+@feature rustic_delight
+@odds 0.03 2000
+@commands `lootroll` 2000 times each: ancient_city, ancient_city_ice_box, the 11 sky village house chests, the cloud balloon; a jungle temple as the control
+@pass dark pepper seeds (loose or as the bag) in both ancient city tables, pale seeds in all 12 sky tables, each in about 3 % of rolls (20 to 110 of 2000); none in the jungle temple (rustic_delight.md 5.4)
+@fails rusticdelight/loot.js (table ids, share 0.03); Creative Loot's rule engine did not run the callback
+@sources feature_writeup/rustic_delight.md
+@from creativedelight/members #14
+> cdevtest lootroll minecraft:chests/ancient_city 2000
+> cdevtest lootroll minecraft:chests/ancient_city_ice_box 2000
+count verb=lootroll table=minecraft:chests/ancient_city(_ice_box)? rolls=2000 .*rusticdelight:dark_bell_pepper_seeds\w*: == 2
+> cdevtest lootroll skyvillages:chests/sky_village_armorer 2000
+> cdevtest lootroll skyvillages:chests/sky_village_butcher 2000
+> cdevtest lootroll skyvillages:chests/sky_village_cartographer 2000
+> cdevtest lootroll skyvillages:chests/sky_village_fisher 2000
+> cdevtest lootroll skyvillages:chests/sky_village_fletcher 2000
+> cdevtest lootroll skyvillages:chests/sky_village_mason 2000
+> cdevtest lootroll skyvillages:chests/sky_village_normal_house 2000
+> cdevtest lootroll skyvillages:chests/sky_village_shepherd 2000
+> cdevtest lootroll skyvillages:chests/sky_village_temple 2000
+> cdevtest lootroll skyvillages:chests/sky_village_toolsmith 2000
+> cdevtest lootroll skyvillages:chests/sky_village_weaponsmith 2000
+> cdevtest lootroll cloudstorage:chests/loot_balloon 2000
+count verb=lootroll table=(skyvillages:chests/sky_village_\w+|cloudstorage:chests/loot_balloon) rolls=2000 .*rusticdelight:pale_bell_pepper_seeds\w*: == 12
+> cdevtest lootroll minecraft:chests/jungle_temple 2000
+reject verb=lootroll table=minecraft:chests/jungle_temple .*(pale|dark)_bell_pepper_seeds
+look the seed counts per table: 20 to 110 in 2000 rolls (share 0.03, one seed; a bag counts as its seeds)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+@@section 2
+@@title r1224 part 2: gear, curios, tiers, recipes and pools (dragon and echo tools, curio tags, salt tiers, Create Deco, Little Logistics, flesh block, spawn box pools)
+@@family server/data/gear
+@@feature gear_tuning
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativecompat creativeengineering creativeworldgen creativedevtools
+@@sources feature_writeup/gear_tuning.md feature_writeup/curios_slots.md feature_writeup/creative_compat.md feature_writeup/blockrunner.md feature_writeup/recipes_metal.md feature_writeup/recipes_engineering.md feature_writeup/item_merges.md feature_writeup/structure_tuning.md
+@@code kubejs/startup_scripts kubejs/data/creativeengineering/kubejs kubejs/data/creativecompat/kubejs kubejs/generation_scripts/worldgen/spawn_boxes.json
+
+## SQ-CMP-78 | Curio slot tags: MCA's five rings are rings; glasses and eyepatches eyes, lollipop mouth, scarves necklace; /dumpcurios finds no empty slot; Simple Hats fall at death
+@group A
+@feature curios_slots creative_compat
+@commands `tag item curios:ring / eyes / mouth / necklace`; `/dumpcurios`; the Simple Hats config line
+@pass all five MCA rings in `curios:ring`; the six glasses and eyepatch kinds in `curios:eyes`; `simplehats:stuck_lollipop` in `curios:mouth`; Wardrobe scarves in `curios:necklace`; the dump says "no item: none"; `keepHatOnDeath = false`
+@fails tags/curiostags.js; CuriosDump; simplehats-common.toml. Seen in the client by CQ-CS-20 and CQ-CS-22
+@from creative-compat-publish #37 creative-compat-publish #41 creative-compat-publish #50
+> cdevtest tag item curios:ring
+> cdevtest tag item curios:eyes
+> cdevtest tag item curios:mouth
+> cdevtest tag item curios:necklace
+expect verb=tag kind=item tag=curios:ring .*mca:engagement_ring,mca:engagement_ring_rg,mca:matchmakers_ring,mca:wedding_ring,mca:wedding_ring_rg\b
+expect verb=tag kind=item tag=curios:eyes .*botania:cosmetic_anaglyph_glasses,\S*botania:cosmetic_eyepatch,\S*simplehats:circular_glasses,\S*simplehats:eyepatch\b
+expect verb=tag kind=item tag=curios:mouth .*simplehats:stuck_lollipop\b
+expect verb=tag kind=item tag=curios:necklace .*wardrobe:black_scarf,wardrobe:blue_scarf\b
+> dumpcurios
+waitlog \[dumpcurios\] \d+ slots 60
+expect \[dumpcurios\] \d+ slots, no item: none
+shell grep -E '^\s*keepHatOnDeath\s*=\s*false' config/simplehats-common.toml
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-SALT-09 | BlockRunner tiers: rock salt blocks natural and rough, bales and the salt dust block soft, salt layers dust
+@family server/data/gameplay
+@group A
+@feature blockrunner seasoning
+@commands `tagsof` each block
+@pass `salt:raw_rock_salt_block` and `hearthandharvest:placed_rock_salt_block` natural_rough; the straw, rice and oat bales and `vintagedelight:salt_block` (Salt Dust Block) soft; `vintagedelight:salt` (salt layers) dust (blocks/new #17)
+@fails creativecompat blocktags.js / creativeatmosphere surface_tags.js
+@from blocks/new #17
+> cdevtest tagsof salt:raw_rock_salt_block
+> cdevtest tagsof hearthandharvest:placed_rock_salt_block
+> cdevtest tagsof farmersdelight:straw_bale
+> cdevtest tagsof farmersdelight:rice_bale
+> cdevtest tagsof vintagedelight:oat_bale
+> cdevtest tagsof vintagedelight:salt_block
+> cdevtest tagsof vintagedelight:salt
+count verb=tagsof id=(salt:raw_rock_salt_block|hearthandharvest:placed_rock_salt_block) block_tags=\S*blockrunner:surface/natural_rough\b == 2
+count verb=tagsof id=(farmersdelight:(straw|rice)_bale|vintagedelight:(oat_bale|salt_block)) block_tags=\S*blockrunner:surface/soft\b == 4
+expect verb=tagsof id=vintagedelight:salt block_tags=\S*blockrunner:surface/dust\b
+reject verb=tagsof id=\S+ block_tags=\S*blockrunner:surface/\w+\S*,blockrunner:surface/
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-RM-16 | Every Create Deco item has a recipe but the two removed ones (Zinc Sheet, Netherite Nugget)
+@family server/data/tech
+@group A
+@feature recipes_metal
+@commands `/dumpfood` and `/dumpcraftingaudit` into the server's folder, `/dumpitemsbymod`; each Create Deco item looked up in both recipe files
+@pass the only items without a recipe are `createdeco:zinc_sheet` (recipes_metal.md 2.6: unified into the pack's zinc plate) and `createdeco:netherite_nugget` (removed item since 2026-12, plan131 ruling 13: the canonical nugget is Create Crush Everything's netherite shard)
+@fails a removed recipe with no replacement: the shell line names the item
+@from recipes/materials #5
+> dumpitemsbymod
+sleep 10
+> dumpfood
+waitlog Dumped \d+ foods 600
+> dumpcraftingaudit
+waitlog Audited \d+ crafting recipes 600
+shell python3 -I -c "import json; m=json.load(open('kubejs/exported/items_by_mod/createdeco.json'))['items']; f=open('kubejs/exported/food/recipes.json').read(); a=json.load(open('kubejs/exported/recipes/crafting_audit.json')); R=json.loads(f)['recipes']; out={o['id'] for r in R for o in r.get('out',[]) if isinstance(o,dict) and 'id' in o}; t=json.dumps([r.get('result') for r in a['recipes']]); s=[i for i in m if i not in out and ('\"'+i+'\"') not in t and (i+' ') not in t]; print(len(m),'items, without a recipe:',s); raise SystemExit(0 if set(s)=={'createdeco:zinc_sheet','createdeco:netherite_nugget'} else 1)"
+
+## SQ-RE-48 | Little Logistics' locomotive and tug take the blast furnace that Quark's recipes make; Nether's Delight's is another block
+@family server/data/tech
+@group A
+@feature recipes_engineering
+@commands `makes minecraft:blast_furnace`; `rdetail` of the steam locomotive and the tug; `uses` of both blast furnaces
+@pass no vanilla craft; Quark's deepslate and blackstone recipes make `minecraft:blast_furnace`; both Little Logistics recipes take it (recipes_engineering.md F1). LOOK: whether `nethersdelight:blackstone_blast_furnace` works there too: the TODO row says so, F1 calls it "a different block"
+@fails engineering/transport.js replaceInput; Quark's `variant_furnaces` flag off
+@from recipes/engineering #1
+> cdevtest makes minecraft:blast_furnace
+expect verb=makes id=quark:building/crafting/furnaces/deepslate_blast_furnace result=minecraft:blast_furnace\*1
+expect verb=makes id=quark:building/crafting/furnaces/blackstone_blast_furnace result=minecraft:blast_furnace\*1
+reject verb=makes id=minecraft:blast_furnace\b
+> cdevtest rdetail littlelogistics:steam_locomotive
+> cdevtest rdetail littlelogistics:tug max=200
+expect verb=rdetail id=littlelogistics:steam_locomotive serializer=\S+ result=\S+ ingredients=\S*minecraft:blast_furnace\b
+expect verb=rdetail id=littlelogistics:tug serializer=\S+ result=\S+ ingredients=\S*minecraft:blast_furnace\b
+> cdevtest uses nethersdelight:blackstone_blast_furnace
+look the `uses` lines of nethersdelight:blackstone_blast_furnace: the two Little Logistics recipes are listed, or not (then the TODO row and F1 disagree; report it, no FAIL)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-MG-68 | Prepared flesh block: registered under the pack's id, places and drops itself, 9 to 1 both ways, creosote and smoking recipes
+@family server/blocks/tech
+@group A
+@feature item_merges
+@commands `reg`, `makes` and `rdetail` of the block's recipes; the block placed and broken with a hoe
+@pass `creativeengineering:prepared_flesh_block`: 9 prepared flesh -> 1 and back; creosote filling (Create) and bottling (IE) of Architect's Palette's rotten flesh block; smoking -> `leather_block`; placed it is that block, broken it drops itself (item_merges.md 5). Item half: SQ-JRFTL-01
+@fails misc_items.js registration, engineering/mob_resources.js
+@from merges/materials #3
+> cdevtest makes creativeengineering:prepared_flesh_block
+expect verb=makes id=\S*9_prepared_flesh_to_1_prepared_flesh_block\S* result=creativeengineering:prepared_flesh_block\*1 serializer=minecraft:crafting_shapeless
+expect verb=makes id=\S+ result=creativeengineering:prepared_flesh_block\*1 serializer=create:filling
+> cdevtest rdetail prepared_flesh_block
+expect verb=rdetail id=\S+ serializer=\S+ result=jrftl:prepared_flesh\*9 ingredients=creativeengineering:prepared_flesh_block
+expect verb=rdetail id=\S+ serializer=immersiveengineering:bottling_machine
+expect verb=rdetail id=\S+ serializer=minecraft:smoking result=\S+ ingredients=creativeengineering:prepared_flesh_block
+> forceload add 240032 36000 240047 36015
+sleep 2
+> setblock 240040 -61 36008 minecraft:stone
+> cdevtest use 240040 -61 36008 held=creativeengineering:prepared_flesh_block face=up stand=240038,-60,36008
+> cdevtest state 240040 -60 36008
+expect verb=state pos=240040,-60,36008 state="?creativeengineering:prepared_flesh_block
+> cdevtest break 240040 -60 36008 held=minecraft:iron_hoe
+expect verb=break drops=creativeengineering:prepared_flesh_block:1\b
+> forceload remove 240032 36000 240047 36015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-SB-10 | Spawn box pools: evokers in large, large_tower and camp_meta, illusioners in large and large_tower
+@family server/data/mobs
+@group A
+@feature structure_tuning pillager_structures
+@commands the pools of the server's spawn_boxes.json; the boxes that use them; the boot lines of the spawn box loader
+@pass evoker in all three pools, illusioner in large and large_tower and not in camp_meta; the boxes meta_large, meta_tower_siege, meta_camps, strongholds, mansion, end_tower and large_towers use them; the loader reads the boxes and skips no pool or entity type (which structures they box is SQ-SB-09) (structure_tuning.md 3.32, mobs/pillagers #3)
+@fails spawn_boxes.json; `StructureSpawnBoxes` (pool skipped)
+@from mobs/pillagers #3
+shell python3 -I -c "import json; d=json.load(open('kubejs/generation_scripts/worldgen/spawn_boxes.json')); P={k:{e['type'] for e in d['pools'][k]} for k in ('large','large_tower','camp_meta')}; B={b['id']:b['pool'] for b in d['boxes']}; print(P,B); assert all('minecraft:evoker' in v for v in P.values()); assert 'minecraft:illusioner' in P['large'] and 'minecraft:illusioner' in P['large_tower'] and 'minecraft:illusioner' not in P['camp_meta']; assert (B['meta_large'],B['meta_tower_siege'],B['meta_camps'],B['strongholds'],B['mansion'],B['end_tower'],B['large_towers'])==('large','large_tower','camp_meta','large','large','large_tower','large_tower')"
+bootexpect \[spawn-boxes\] [1-9]\d* box\(es\)
+bootreject \[spawn-boxes\] (pool (large|large_tower|camp_meta): no entity type|box \S+: no pool|could not read)

@@ -2,8 +2,11 @@
 package com.SaintAlfonzo.creativeatmosphere.mobs.witchhat;
 
 import com.SaintAlfonzo.creativeatmosphere.CreativeAtmosphere;
+import com.SaintAlfonzo.creativecommon.shield.EffectTickContext;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorMaterial;
@@ -61,8 +64,11 @@ public final class WitchHats {
 		MinecraftForge.EVENT_BUS.addListener(WitchHats::onAttack);
 	}
 
-	private static boolean isTick(net.minecraft.world.damagesource.DamageSource src) {
-		return src == net.minecraft.world.damagesource.DamageSource.MAGIC || src == net.minecraft.world.damagesource.DamageSource.WITHER;
+	/** A Poison or Wither tick on {@code mob} ({@link WitchHatRules#isTick}; the ticking effect from Creative Common). */
+	private static boolean isTick(DamageSource src, LivingEntity mob) {
+		MobEffect ticking = EffectTickContext.tickingOn(mob);
+		return WitchHatRules.isTick(src == DamageSource.WITHER, src == DamageSource.MAGIC, ticking != null,
+				ticking != null && ticking.isInstantenous());
 	}
 
 	private static final java.util.Map<LivingEntity, float[]> CARRY = new java.util.WeakHashMap<>();
@@ -70,7 +76,7 @@ public final class WitchHats {
 	/** Poison and Wither ticks: a worn hat blocks a share of them (the cut), spread evenly, 1 durability per blocked tick. */
 	static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
 		LivingEntity mob = e.getEntity();
-		if (mob.level.isClientSide || !isTick(e.getSource())) return;
+		if (mob.level.isClientSide || !isTick(e.getSource(), mob)) return;
 		ItemStack head = mob.getItemBySlot(EquipmentSlot.HEAD);
 		if (head.getItem() instanceof WitchHatItem hat
 				&& WitchHatRules.blockTick(CARRY.computeIfAbsent(mob, k -> new float[1]), hat.magicCut())) {
@@ -79,10 +85,10 @@ public final class WitchHats {
 		}
 	}
 
-	/** A worn witch hat cuts one-off magic damage (potions, evoker fangs); tick damage is thinned in {@link #onAttack}. */
+	/** A worn witch hat cuts one-off magic damage (Instant Damage, potions, evoker fangs); tick damage is thinned in {@link #onAttack}. */
 	static void onHurt(LivingHurtEvent e) {
-		if (!e.getSource().isMagic() || isTick(e.getSource())) return;
 		LivingEntity mob = e.getEntity();
+		if (!e.getSource().isMagic() || isTick(e.getSource(), mob)) return;
 		ItemStack head = mob.getItemBySlot(EquipmentSlot.HEAD);
 		if (head.getItem() instanceof WitchHatItem hat) {
 			e.setAmount(WitchHatRules.magicDamage(e.getAmount(), hat.magicCut()));

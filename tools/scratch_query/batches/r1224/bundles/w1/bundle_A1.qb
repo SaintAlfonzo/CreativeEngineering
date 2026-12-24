@@ -1,0 +1,915 @@
+@@section 1
+@@title bundle A1 (run batch, not queue rows): BBQ2.qb BRA.qb GLD.qb MT.qb OR1120.qb RP.qb S1_snow.qb SINK.qb SPF.qb c1b_blocks.qb c2_crops.qb cfg_trims.qb compat_ie_reload.qb food_creative_delight.qb ip2.qb s_world.qb
+@@date 2026-12-23
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-BRA-03 | blockrunner_scan.py --audit
+@family server/load/gameplay
+@feature blockrunner
+@group A
+@commands after 02: `python3 tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json` (BR-60)
+@pass untiered list empty, exit 0 (magma and soul soil tiered natural_rough, every door, small block and Create: Framed glass tiered since TODO blockrunner #20, owner, 2026-11-29); the outlier count line printed (the row prints the list head through it)
+@fails listed blocks: tier them in the `blocktags.js` audit block
+@jars creativecompat creativedevtools
+@sources feature_writeup/blockrunner.md
+@tier T2
+@reviewed 2026-12-23
+@from batches/r1111/a1.qb
+# r1219 stale review (2026-12-18): blockrunner.md since 2026-12-14: pylon tiers and a PASS note; the untiered list must still be empty
+# r1219q1 (2026-12-19): the row read the instance's 2026-12-05 dump when SQ-BRA-02 was not in the plan; it dumps for itself now
+# r1224 (2026-12-23): Vibrant Vaults, the item hatch, the industrial iron window and pane tiered (blockrunner.md 2); Creative Atmosphere jar of 2026-12-23
+> dumpsurface
+waitlog dump written: kubejs/exported/surface_audit\.json 180
+shell python3 $INST/tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json 2>&1 | sed -n '1,/^# outliers/p'; rc=${PIPESTATUS[0]}; echo "exit=$rc"; exit $rc
+
+## SQ-MT-01 | config: [golems] and [boat_friction] written with their defaults; Quark Game Nerfs on with the ruled values; both mixins applied
+@family server/load/mobs
+@feature mob_block_tweaks
+@group A
+@commands boot; read `config/creativecompat-common.toml` `[golems]`, `config/creativeatmosphere-common.toml` `[boat_friction]`; `config/quark-common.toml` `[experimental.game_nerfs]`; grep debug.log for the two mixins
+@pass `[golems]` enabled true, deaths 5, window 12000, cooldown 24000; `[boat_friction]` blocks blue ice 0.98, packed ice 0.96, ice 0.94; no `[boat_friction] skipped`; Quark `"Game Nerfs" = true`, `Disable Iron Farms` false, `Disable Ice Roads` false, `Non Griefing Entities` only the enderman; `VillagerGolemCooldownMixin` and `BoatIceFrictionMixin` applied, no mixin error
+@fails `CompatConfig` spec; Quark config not copied; mixin target names (`m_35397_`, `m_38377_`)
+@jars creativecompat
+@sources feature_writeup/mob_block_tweaks.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/BoatFriction.java configs_edited/root_config/quark-common.toml
+@tier T2
+@reviewed 2026-12-10
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/BoatFriction.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerGolemCooldownMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/BoatIceFrictionMixin.java config/quark-common.toml#Nerfs,Iron_Farms,Farms,Roads,Griefing,Wool development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Golems,golems,GOLEMS,deaths,window,cooldown,BoatFriction,boat_friction,BOAT_FRICTION,_ice
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+bootreject \[boat_friction\] skipped
+bootreject (Mixin apply.*failed|InvalidInjectionException).*(VillagerGolemCooldownMixin|BoatIceFrictionMixin)
+shell grep -A12 '^\[golems\]' config/creativecompat-common.toml | grep -E 'enabled|deaths|window|cooldown'
+# r1210s1 (2026-12-10): [boat_friction] moved to Creative Atmosphere's file in the split (creative-split #1, MovedKeys)
+shell grep -A12 '^\[boat_friction\]' config/creativeatmosphere-common.toml | grep -E 'enabled|blocks'
+shell grep -nE '"Game Nerfs"|"Disable Iron Farms"|"Disable Ice Roads"|"Non Griefing Entities"|"Disable Wool Drops"' config/quark-common.toml
+shell grep -cE 'VillagerGolemCooldownMixin|BoatIceFrictionMixin' logs/debug.log; true
+look the values as in the pass cell; the debug.log count is at least 2
+
+## SQ-SWP-01 | swap lists: merge count, live in the world, swaps toml created
+@family server/load/food
+@feature creative_delight
+@group A
+@commands Boot: `grep -E "\[swaps\]\|item merge" logs/latest.log logs/kubejs/startup.log`; `grep -E "\[itemMerges\] creativedelight" logs/kubejs/server.log`; `ls config/creativecommon-swaps.toml` (the file moved from creativeengineering-swaps.toml; item_merges.md section 6 still names the old name)
+@pass `[swaps] n list file(s): ... N item merge(s)`, `[creativedelight] N item merge(s) from the swap lists` (fewer only if a `requires` mod is absent), `[swaps] N item merge(s) live in the world`, `[itemMerges] creativedelight: N merges, n recipes swapped`, all four with the same N (47 on 2026-11-20; record N in item_merges.md 6.1); no `merged twice`, no `already merged`, no `Error occurred while handling event`; `config/creativecommon-swaps.toml` exists with `[swappers]` and five keys
+@fails `SwapLists.read` (`merges`/`requires` keys), `swap_merges.js` (class filter on `Java.loadClass`, Rhino `keySet().forEach`), `ItemMerges.pairs` (an id not registered)
+@jars creativecommon creativedelight
+@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md
+@tier T2
+@reviewed 2026-11-26
+@from batches/r1103/sA_2.qb
+@feature creative_delight
+bootreject merged twice|already merged
+bootreject Error occurred while handling event
+shell grep -hE "\[swaps\]|item merge" logs/latest.log logs/kubejs/startup.log | head -20
+shell grep -hE "\[itemMerges\] creativedelight" logs/kubejs/server.log logs/latest.log | head -3
+shell ls config/creativecommon-swaps.toml && test "$(grep -cE "^\s*(onWorldLoad|onPlayerDataLoad|onContainerOpen|onCommand|onceWhenUpdated) =" config/creativecommon-swaps.toml)" = 5 && grep -q "^\[swappers\]" config/creativecommon-swaps.toml
+shell cat logs/latest.log logs/kubejs/startup.log logs/kubejs/server.log | python3 -I -c "import re,sys;t=sys.stdin.read();a=set(re.findall(r'\[swaps\] \d+ list file\(s\).*?(\d+) item merge',t));b=set(re.findall(r'\[creativedelight\] (\d+) item merge',t));c=set(re.findall(r'\[swaps\] (\d+) item merge\(s\) live',t));d=set(re.findall(r'\[itemMerges\] creativedelight: (\d+) merges',t));print(a,b,c,d);sys.exit(0 if a and a==c and b==d and len(a)==len(b)==1 and int(min(a))-int(min(b))==1 else 1)"
+look record the logged merge count N (the shell check above fails unless the four counts agree) and put it in item_merges.md 6.1; five keys under [swappers]
+
+## POT-08 | Botanist workbench: poppy, oak sapling, fern and lilac each go in and come back; a Botania flower is refused and places beside it; four facings hold a plant; a broken bench drops bench and plant
+@family server/blocks/farming
+@feature flower_pots
+@group A
+@commands `beautify:botanist_workbench` facing north; `/cdevtest use` with each plant, `be`, then an empty hand; `botania:white_mystical_flower` on its east face; benches facing east, south, west with a poppy; a fern bench broken by `/cdevtest break`
+@pass each plant gives `Plant:"<plant>"` in the `creativecompat:botanist_pot` block entity and the empty hand gets that plant back; the mystical flower leaves no Plant and stands as a block east of the bench; every facing holds the poppy; the break drops `beautify:botanist_workbench` and `minecraft:fern`
+@fails `BotanistWorkbenchPotMixin` not applied (no block entity), `BotanistPot.use` (vanilla pot map read, empty hand take-back), `onRemove` drop; lilac refused means Quark's potted lilac is off
+@jars creativecompat creativedevtools
+@sources feature_writeup/flower_pots.md
+@tier T2
+# Looks not driven: plant at 2/3 size in the bench's pot, turned with the facing, fern green, F3+T keeps it (user_checks.md);
+# a botanist house in new chunks with a flower needs a fresh-chunk worldgen row.
+> forceload add 74120 74000 74135 74015
+sleep 2
+> fill 74120 -60 74000 74135 -56 74015 minecraft:air
+> setblock 74122 -60 74002 beautify:botanist_workbench[facing=north]
+> cdevtest use 74122 -60 74002 held=minecraft:poppy face=up
+> cdevtest be 74122 -60 74002
+expect verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:poppy\\"
+> cdevtest use 74122 -60 74002 held=none face=up
+expect verb=use main=minecraft:poppy\*1
+> cdevtest use 74122 -60 74002 held=minecraft:oak_sapling face=up
+> cdevtest be 74122 -60 74002
+expect verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:oak_sapling\\"
+> cdevtest use 74122 -60 74002 held=none face=up
+expect verb=use main=minecraft:oak_sapling\*1
+> cdevtest use 74122 -60 74002 held=minecraft:fern face=up
+> cdevtest be 74122 -60 74002
+expect verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:fern\\"
+> cdevtest use 74122 -60 74002 held=none face=up
+expect verb=use main=minecraft:fern\*1
+> cdevtest use 74122 -60 74002 held=minecraft:lilac face=up
+> cdevtest be 74122 -60 74002
+expect verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:lilac\\"
+> cdevtest use 74122 -60 74002 held=none face=up
+expect verb=use main=minecraft:lilac\*1
+> say POT08 mystical
+> cdevtest use 74122 -60 74002 held=botania:white_mystical_flower face=east
+> cdevtest be 74122 -60 74002
+> cdevtest state 74123 -60 74002
+reject verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"botania:
+expect verb=state pos=74123,-60,74002 state="?botania:white_mystical_flower
+> setblock 74126 -60 74002 beautify:botanist_workbench[facing=east]
+> setblock 74128 -60 74002 beautify:botanist_workbench[facing=south]
+> setblock 74130 -60 74002 beautify:botanist_workbench[facing=west]
+> cdevtest use 74126 -60 74002 held=minecraft:poppy face=up
+> cdevtest use 74128 -60 74002 held=minecraft:poppy face=up
+> cdevtest use 74130 -60 74002 held=minecraft:poppy face=up
+> cdevtest be 74126 -60 74002
+> cdevtest be 74128 -60 74002
+> cdevtest be 74130 -60 74002
+count verb=be be=creativecompat:botanist_pot nbt=.*Plant:\\"minecraft:poppy\\" >= 4
+> setblock 74122 -60 74006 beautify:botanist_workbench[facing=north]
+> cdevtest use 74122 -60 74006 held=minecraft:fern face=up
+> cdevtest break 74122 -60 74006 held=minecraft:iron_axe
+expect verb=break .*broken=true
+expect verb=break drops=\S*beautify:botanist_workbench:1
+expect verb=break drops=\S*minecraft:fern:1
+> fill 74120 -60 74000 74135 -56 74015 minecraft:air
+> kill @e[type=minecraft:item,x=74120,y=-62,z=74000,dx=16,dy=8,dz=16]
+> forceload remove 74120 74000 74135 74015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-DA-01 | a guardian drops 1 Guardian Shell per fillet roll, never a second from the modifier
+@family server/data/food
+@feature hostile_delight ocean_delight
+@group A
+@commands `/loot` the guardian table 50 times and count the drops (100 picks: Hostile Delight's table is one pool of 2 rolls over three entries of equal weight: shell, shard 1-4, crystals 0-2)
+@pass Guardian Shells 15 to 49 (about 33 expected; Ocean's own modifier would add 50), Prismarine Shards 40 or more (about 83), Prismarine Crystals 10 or more (about 33); no `hostiledelight:guardianfillet`, no `oceansdelight:guardian_tail`; the `[loot-drops] ... table rewrites` line is there
+@fails `L.rewrite` skipped (`[skip] guardian shell`: the table has no fillet entry, another override won); Ocean's `farmersdelight:guardian_drop` still listed (repack jar older than ce-19.2-02)
+@jars creativecommon creativedelight
+@sources feature_writeup/hostile_delight.md feature_writeup/ocean_delight.md development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight/hostile_items.js kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js kubejs/data/creativedelight/kubejs/salt/tags.js kubejs/data/creativedelight/kubejs/oceansdelight/loot.js kubejs/data/creativedelight/kubejs/oceansdelight/recipes.js development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_oceansdelight.json development/creativeDelight/members/oceans/src/main/resources/data/forge/loot_modifiers/global_loot_modifiers.json
+@tier T2
+@reviewed 2026-12-23
+# r1224 (2026-12-23): 5 kills are 10 picks, and no shard among them happens 1.7 % of the time ((2/3)^10): r1219q1's FAIL was that (3 shells, 7 crystal picks). Now 50 kills, checked by count
+> forceload add -16 -16 15 15
+sleep 2
+> kill @e[type=item,x=0,y=-59,z=0,distance=..8]
+pace 0.1
+repeat 50
+> loot spawn 0 -59 0 loot minecraft:entities/guardian
+end
+pace 2
+sleep 2
+> cdevtest items 0 -59 0 4
+waitlog verb=items done=1 30
+expect verb=items .*\boceansdelight:guardian:(1[5-9]|[234]\d)\b
+expect verb=items .*\bminecraft:prismarine_shard:([4-9]\d|1\d\d|200)\b
+expect verb=items .*\bminecraft:prismarine_crystals:([1-9]\d|1\d\d|200)\b
+reject verb=items .*(guardianfillet|guardian_tail)
+shell grep -h 'table rewrites' logs/latest.log | tail -1 | grep .
+> kill @e[type=item,x=0,y=-59,z=0,distance=..8]
+
+## SQ-IP-35 | Potion burst: a splash potion of Swiftness in fire gives the bot beside it Speed; a lingering one leaves a cloud
+@group A
+@commands summoned items into fire or lava, `cdevtest items` reads
+@pass bot has minecraft:speed at 5 s; an area_effect_cloud at the second fire
+@fails splash and lingering burst in ItemFireBurn
+@jars creativecompat creativecommon
+@sources feature_writeup/item_physics.md feature_writeup/plan_item_physics_2.md
+@tier T2
+@reviewed 2026-12-12
+@from IP-35
+@family server/player/gameplay
+pace 0.3
+> forceload add 13278 12998 13314 13014
+sleep 2
+> gamerule doFireTick false
+> fill 13279 -64 12999 13313 -55 13013 minecraft:air
+# REWRITE r1212 (2026-12-12, second fault): the bot did not drift. The floor fill started at y -65, below the world
+# (min y -64), so it failed ("That position is out of this world!") after the air fill had cleared the ground and
+# bedrock down to -64: the bot fell into the void and was read at y 112. Floor from -64; the reject catches a failed fill
+> fill 13279 -64 12999 13313 -61 13013 minecraft:stone
+> setblock 13284 -61 13002 minecraft:netherrack
+> setblock 13284 -60 13002 minecraft:fire
+> setblock 13294 -61 13002 minecraft:netherrack
+> setblock 13294 -60 13002 minecraft:fire
+> pbot spawn pb35 13283.5 -60 13002.5 minecraft:overworld survival
+sleep 5
+> tp pb35 13283.5 -60 13002.5
+sleep 1
+> clear pb35
+> effect clear pb35
+> pbot pickup pb35 off
+> summon minecraft:item 13284.5 -59.9 13002.5 {Tags:["sp"],PickupDelay:32767,Item:{id:"minecraft:splash_potion",Count:1b,tag:{Potion:"minecraft:swiftness"}}}
+> summon minecraft:item 13294.5 -59.9 13002.5 {Tags:["lp"],PickupDelay:32767,Item:{id:"minecraft:lingering_potion",Count:1b,tag:{Potion:"minecraft:swiftness"}}}
+sleep 5
+> cdevtest player pb35
+> cdevtest entities 13294 -60 13002 5 type=minecraft:area_effect_cloud
+expect name=pb35 .*effects=\S*minecraft:speed
+expect \[cdevtest\] verb=entities n=[1-9]
+> pbot remove pb35
+> kill @e[type=minecraft:item,x=13278,y=-66,z=12998,dx=36,dy=12,dz=16]
+> gamerule doFireTick true
+> forceload remove 13278 12998 13314 13014
+reject (\[cdevtest\] .*(done=0|error=)|out of this world|Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## ROLL-25 | Golden Roll 20 / 0.6 with Nourishment 2:00, slice 10 / 0.5; both eaten at full hunger; stack 16
+@family server/data/food
+@feature corn_delight veggies_delight vintage_delight roll_delight
+@group A
+@commands `/cdevtest food` and `/cdevtest item` on roll_delight:golden_roll and golden_roll_slice; a bot at full hunger eats each
+@pass roll: nutrition=20 modifier=0.6, always=true, effects hold farmersdelight:nourishment for 2400 ticks; slice: nutrition=10 modifier=0.5, always=true; max_stack=16 on both; at food 20 the bot's eat of each answers CONSUME and uses the item (plan_1.3.1.md R4-2: all golden food eaten at full hunger)
+@fails CD goldenfood/golden_values.js PAIRS (golden rule on the Rice Roll), the always-edible golden rule (R4-2), comfort_nourishment.json golden rule; stack 16 is ruled (owner, 2026-12-23): stack_sizes.json
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/corn_delight.md feature_writeup/veggies_delight.md feature_writeup/vintage_delight.md feature_writeup/roll_delight.md feature_writeup/plan_1.3.1.md
+@tier T2
+@reviewed 2026-12-23
+pace 0.5
+> forceload add 226288 52000 226319 52031
+sleep 3
+> fill 226288 -60 52000 226296 -57 52006 minecraft:air
+> cdevtest food roll_delight:golden_roll
+> cdevtest food roll_delight:golden_roll_slice
+> cdevtest item roll_delight:golden_roll
+> cdevtest item roll_delight:golden_roll_slice
+> pbot spawn r25 226290.5 -60 52002.5 minecraft:overworld survival
+sleep 4
+> effect clear r25
+> pbot hunger r25 20 5
+> pbot inv r25 clear
+> pbot inv r25 set 0 roll_delight:golden_roll 1
+> pbot inv r25 select 0
+> pbot eat r25 main
+sleep 4
+> pbot hunger r25 20 5
+> pbot inv r25 set 0 roll_delight:golden_roll_slice 1
+> pbot inv r25 select 0
+> pbot eat r25 main
+sleep 4
+> pbot remove r25
+expect verb=food item=roll_delight:golden_roll\*1 food=true nutrition=20 modifier=0\.6 .*always=true .*effects=\S*farmersdelight:nourishment:0:2400\b
+expect verb=food item=roll_delight:golden_roll_slice\*1 food=true nutrition=10 modifier=0\.5 .*always=true\b
+expect verb=item item=roll_delight:golden_roll class=\S+ max_damage=0 max_stack=16\b
+expect verb=item item=roll_delight:golden_roll_slice class=\S+ max_damage=0 max_stack=16\b
+expect verb=pbot.eat bot=r25 item=roll_delight:golden_roll\*1 result=CONSUME using=true
+expect verb=pbot.eat bot=r25 item=roll_delight:golden_roll_slice\*1 result=CONSUME using=true
+> forceload remove 226288 52000 226319 52031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-SPF-51 | Equipment moved in: wooden water bucket place and pick up, fletching recipes
+@group A
+@commands Equipment, moved in 2026-11-06: the bot stands on a 1-block pillar (out of the flowing water) and right clicks the ground, then the source, with `pbot use` (block use, then on PASS it looks at the clicked face and runs the item's own use: the bucket's fluid raytrace from its eye, the real client path); vanilla bucket place and pick up first as the control, then the fixture wooden water bucket; `/zq recipes` arrow fletching; `/zq makes creativedelight:wooden_bucket`
+@pass vanilla control: water placed and picked up (water_bucket); then the wooden bucket places and refills (wooden_water_bucket), keeps its id; fletching and bucket recipes present
+@fails bucket registry now in Equipment but its model or item class still in Engineering; control FAIL = the aim or the harness, not the wooden bucket
+@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
+@sources feature_writeup/creative_split.md
+@tier T2
+@reviewed 2026-12-12
+@from batches/r1106spf/b1.qb
+@family server/player/food
+# r1212 rewrite (BATCH-FAULT x3): the old row used `cdevtest useair` after a fixed tp aim; the placed water flowed into
+# the bot's block and pushed it, so the second raytrace started elsewhere and hit the ground (the vanilla bucket failed
+# the same way). Now: the bot stands on a pillar at y -59 (the water at y -60 cannot reach or push it), is teleported
+# back before every use, and `pbot use` aims the raytrace at the clicked face itself
+> forceload add -16 -48 -4 -36
+sleep 2
+> fill -14 -60 -46 -6 -60 -36 minecraft:air replace minecraft:water
+> setblock -10 -60 -42 minecraft:air
+> setblock -10 -60 -40 minecraft:stone
+> pbot spawn qa -10 -59 -40 minecraft:overworld survival
+sleep 3
+# control 1/2: vanilla water bucket places on the ground block's top face
+> tp qa -9.5 -59 -39.5 180 45
+> pbot hold qa minecraft:water_bucket
+> pbot use qa -10 -61 -42 up
+sleep 1
+> execute if block -10 -60 -42 minecraft:water[level=0] run say SPF51 control placed
+expect SPF51 control placed
+# control 2/2: vanilla empty bucket picks the source up (this must pass before the wooden checks count)
+> tp qa -9.5 -59 -39.5 180 45
+> pbot hold qa minecraft:bucket
+> pbot use qa -10 -60 -42 up
+sleep 1
+> execute if entity @a[name=qa,nbt={SelectedItem:{id:"minecraft:water_bucket"}}] run say SPF51 control refilled
+> execute unless block -10 -60 -42 minecraft:water[level=0] run say SPF51 control source gone
+expect SPF51 control refilled
+expect SPF51 control source gone
+# flowing water left from the control dries before the wooden bucket places
+sleep 4
+# wooden 1/2: the fixture wooden water bucket places and empties
+> tp qa -9.5 -59 -39.5 180 45
+> pbot hold qa creativedelight:wooden_water_bucket
+> pbot use qa -10 -61 -42 up
+sleep 1
+> execute if block -10 -60 -42 minecraft:water[level=0] run say SPF51 water placed
+> execute if entity @a[name=qa,nbt={SelectedItem:{id:"creativedelight:wooden_bucket"}}] run say SPF51 wooden emptied
+expect SPF51 water placed
+expect SPF51 wooden emptied
+# wooden 2/2: the empty wooden bucket refills from the same source
+> tp qa -9.5 -59 -39.5 180 45
+> pbot hold qa creativedelight:wooden_bucket
+> pbot use qa -10 -60 -42 up
+sleep 1
+> data get entity qa SelectedItem
+> execute if entity @a[name=qa,nbt={SelectedItem:{id:"creativedelight:wooden_water_bucket"}}] run say SPF51 wooden refilled
+> execute unless block -10 -60 -42 minecraft:water[level=0] run say SPF51 wooden source gone
+expect SPF51 wooden refilled
+expect SPF51 wooden source gone
+> cdevtest makes creativedelight:wooden_bucket
+> cdevtest recipes fletching
+> pbot remove qa
+> setblock -10 -60 -40 minecraft:air
+> fill -14 -60 -46 -6 -60 -36 minecraft:air replace minecraft:water
+expect verb=makes item=creativedelight:wooden_bucket n=[1-9]
+expect verb=recipes text=fletching n=[1-9]
+reject \[cdevtest\] verb=\S+ .*error=
+reject no such bot
+
+## SQ-ROLL-11 | golden roll +20, slice +10 hunger; edible at full hunger; control eat measures any hunger offset
+@group A
+@commands Bot eats `roll_delight:golden_roll` and `golden_roll_slice` from hunger 4; `startup.log` grep `golden values`
+@pass +20 / +10 hunger, no effects; the `[golden values]` line counts one more food; the Golden Roll is eaten at full hunger (always edible, MR-3 / R4-2; plan_food_farming.md `mod-updates #5`)
+@fails `PAIRS` skipped (mod id)
+@jars creativedelight
+@sources feature_writeup/old_plans_need_execute/plan_meals_rolls_bbq.md
+@tier T2
+@reviewed 2026-12-17
+@from batches/r1113/fix_c2a1.qb
+@family server/player/food
+@feature roll_delight
+> forceload add 300 296
+> pbot spawn c2b 300.5 -60 296.5 minecraft:overworld survival
+sleep 3
+> gamerule naturalRegeneration false
+> effect clear c2b
+> pbot hunger c2b 0
+> pbot hold c2b minecraft:bread 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=minecraft:bread 20
+> effect clear c2b
+> pbot hunger c2b 0
+> pbot hold c2b roll_delight:golden_roll_slice 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll_slice 20
+> effect clear c2b
+> pbot hunger c2b 4
+> pbot hold c2b roll_delight:golden_roll 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll 20
+> cdevtest player c2b
+# r1126q2a (judge-2a1): the useair ate at full hunger with Nourishment (2392 t) still active from the roll eaten before; clear it so the refusal is read without the effect
+> effect clear c2b
+> pbot hunger c2b 20
+> pbot hold c2b roll_delight:golden_roll 1
+> cdevtest useair as=c2b hand=both
+expect verb=pbot.useitem bot=c2b end=finish item=minecraft:bread .*food=5\b
+expect verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll_slice .*food=10\b
+expect verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll .*food=20\b
+# r1208fr (judge): golden food is always edible (plan_food_farming.md mod-updates #5, plan_1.3.1.md R4-2); ROLL-25 text is stale
+expect verb=useair who=c2b hand=main result=CONSUME using=true
+look bread from 0 must read food 5: if it reads 9, the +4 is a pack-wide eat bonus (find its source before judging the rolls) and the slice's 14 is that, not a roll value. Effects: Nourishment 2400t on both is the comfort_nourishment golden rule (120 s), not a fault; useair at full hunger CONSUME (golden food is always edible)
+> effect clear c2b
+> clear c2b
+> gamerule naturalRegeneration true
+reject \[cdevtest\] verb=\S+ .*error=
+
+## CQ-SINK-07 | the same fall damage on sand, ash and salt layers as on stone
+@group A
+@commands BR-92: cows fall 10.5 blocks onto 4 and 8 layers of Immersive Weathering sand, red sand and ash, Supplementaries ash and salt, and onto stone; `data get entity @s Health`
+@pass every cow has 12 of 20 health left (8 damage), on stone too
+@fails a "Named entity ... s07 ... died" line names the cause (the cows are named so a death logs; r1210cs lost all 11, the stone control too); `IwLayerRulesMixin` / `IwSandLayerFallMixin` / `SuppAshRulesMixin` redirect not applied (`require = 0`: check the mixin log); `SurfaceLayers.fallDamage`
+@jars creativecompat creativedelight
+@sources feature_writeup/blockrunner.md
+@tier T2
+@client false
+@reviewed 2026-12-23
+@family server/blocks/gameplay
+# 2026-12-13 (blockrunner #34, lane C): r1210cs lost all 11 cows, the stone control too, so the layer code is not the cause; the read came 10 to 70 s after landing at 2 health (one command per 2 s). Now every block is placed first, then the cows are summoned together with 20 max health (8 damage leaves 12), so a stray hit no longer empties the read; a death still logs its cause (named cows)
+# 2026-12-23 (r1224): the row cleaned up with a void death before its "died" check, which could only fail; the checks come first now
+> forceload add 9000 9650 9050 9670
+sleep 2
+> kill @e[type=minecraft:cow,x=9025,y=-60,z=9660,distance=..40]
+> setblock 9002 -61 9660 minecraft:stone
+> setblock 9002 -60 9660 immersive_weathering:sand_layer_block[layers=4]
+> setblock 9006 -61 9660 minecraft:stone
+> setblock 9006 -60 9660 immersive_weathering:sand_layer_block[layers=8]
+> setblock 9010 -61 9660 minecraft:stone
+> setblock 9010 -60 9660 immersive_weathering:red_sand_layer_block[layers=4]
+> setblock 9014 -61 9660 minecraft:stone
+> setblock 9014 -60 9660 immersive_weathering:red_sand_layer_block[layers=8]
+> setblock 9018 -61 9660 minecraft:stone
+> setblock 9018 -60 9660 immersive_weathering:ash_layer_block[layers=4]
+> setblock 9022 -61 9660 minecraft:stone
+> setblock 9022 -60 9660 immersive_weathering:ash_layer_block[layers=8]
+> setblock 9026 -61 9660 minecraft:stone
+> setblock 9026 -60 9660 supplementaries:ash[layers=4]
+> setblock 9030 -61 9660 minecraft:stone
+> setblock 9030 -60 9660 supplementaries:ash[layers=8]
+> setblock 9034 -61 9660 minecraft:stone
+> setblock 9034 -60 9660 vintagedelight:salt[layers=4]
+> setblock 9038 -61 9660 minecraft:stone
+> setblock 9038 -60 9660 vintagedelight:salt[layers=8]
+> setblock 9042 -61 9660 minecraft:stone
+> summon minecraft:cow 9002.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9006.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9010.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9014.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9018.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9022.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9026.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9030.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9034.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9038.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9042.5 -49.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+sleep 5
+> execute as @e[tag=sink07] run data get entity @s Health
+sleep 1
+count s07 has the following entity data: 12\.0f == 11
+count s07 has the following entity data: == 11
+reject Named entity .*s07.* died
+# last: a cow that falls out of the world logs a named death too
+> tp @e[tag=sink07] 9025 -200 9660
+> forceload remove 9000 9650 9050 9670
+
+## CQ-RPI-85 | /solrp diversity set with the unique-food gate closed (food-tuning #63)
+@group A
+@commands a bot that ate 2 foods: `/solrp diversity set` 50; then 3 more different foods; `cdevtest player` after each
+@pass the reply says 3 more unique foods are missing, no bonus; after the third the bonuses are on
+@fails gate check in the diversity command
+@jars solraspberrypie
+@sources feature_writeup/raspberry_pie.md feature_writeup/old_plans_need_execute/plan_rp_standalone.md
+@tier T2
+@client false
+@reviewed 2026-12-23
+@code development/solRaspberryPie defaultconfigs/solraspberrypie defaultconfigs/solapplepie-server.toml
+@family server/player/food
+# G6b 2026-12-11: server row (pbot), faulted only in the r1209ff client pass; see CQ-RPI-08. The r1209ff client log of CQ-RPI-07 had "An unexpected error occurred" for /solrp diversity set 50 with the gate closed: this row is the server check of that branch
+> forceload add 0 990 40 1010
+> pbot spawn rp85 10 -60 1000 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to rp85 30
+> clear rp85
+> effect clear rp85
+> solrp reset rp85
+> pbot hunger rp85 2
+> pbot inv rp85 set 0 minecraft:apple 1
+> pbot inv rp85 select 0
+> pbot eat rp85
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp85 end=finish item=minecraft:apple 30
+> pbot hunger rp85 2
+> pbot inv rp85 set 0 minecraft:bread 1
+> pbot inv rp85 select 0
+> pbot eat rp85
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp85 end=finish item=minecraft:bread 30
+> solrp diversity set rp85 50
+sleep 1
+> cdevtest player rp85
+sleep 1
+expect rp85: diversity 50\S* stored; bonuses wait for 3 more unique foods|solraspberrypie\.cmd\.diversity_gate
+expect verb=player name=rp85 effects=(?!\S*minecraft:speed)
+> pbot hunger rp85 2
+> pbot inv rp85 set 0 minecraft:carrot 1
+> pbot inv rp85 select 0
+> pbot eat rp85
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp85 end=finish item=minecraft:carrot 30
+> pbot hunger rp85 2
+> pbot inv rp85 set 0 minecraft:cookie 1
+> pbot inv rp85 select 0
+> pbot eat rp85
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp85 end=finish item=minecraft:cookie 30
+> pbot hunger rp85 2
+> pbot inv rp85 set 0 minecraft:melon_slice 1
+> pbot inv rp85 select 0
+> pbot eat rp85
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp85 end=finish item=minecraft:melon_slice 30
+sleep 1
+> cdevtest player rp85
+sleep 1
+expect verb=player name=rp85 effects=\S*minecraft:speed:
+> pbot remove rp85
+reject \[cdevtest\] verb=pbot\.\S+ .*error=
+
+## CSW-84a | Lit cooking blocks of other mods warm the player like the Farmer's Delight stove; unlit they do not (temperature #91)
+@group A
+@commands one bot on a platform in mid winter; two blocks beside it in turn: unlit stove, lit stove, lit Creative Delight oven, Quark deepslate and blackstone furnace, SecurityCraft keypad furnace, Engineer's Decor lab furnace; `world_temperature` of the bot 6 s after each
+@pass every lit block reads at least 1 point above the unlit stove and within 0.5 of the lit stove (all are 75 in HeatConfig.defaultBlocks)
+@fails HeatConfig.defaultBlocks; a value equal to the unlit one: the block went out by itself (its state line shows lit=false). The Immersive Engineering and PneumaticCraft half stays with CSW-84 (draft, multiblock fixtures)
+@jars creativeatmosphere creativedevtools
+@sources feature_writeup/cold_sweat.md
+@tier T2
+@from CSW-84
+pace 0.5
+> forceload add 60400 17000 60415 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_WINTER
+> time set noon
+> fill 60400 61 17000 60415 62 17015 minecraft:stone
+> fill 60400 63 17000 60415 70 17015 minecraft:air
+> pbot spawn c84a 60407.5 63 17007.5 minecraft:overworld survival
+sleep 4
+> setblock 60409 63 17007 farmersdelight:stove[lit=false]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 farmersdelight:stove[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 creativedelight:oven[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 quark:deepslate_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 quark:blackstone_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 securitycraft:keypad_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 engineersdecor:small_lab_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); v=[float(x) for x in re.findall(r'c84a has the following entity data: (-?[0-9.]+)d', L)[-7:]]; print('CSW-84a unlit, stove, oven, deepslate, blackstone, keypad, lab', v); sys.exit(0 if len(v)==7 and all(x >= v[0]+1 and abs(x-v[1]) <= 0.5 for x in v[1:]) else 1)"
+> pbot remove c84a
+> season set MID_SUMMER
+> fill 60400 61 17000 60415 70 17015 minecraft:air
+> forceload remove 60400 17000 60415 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|Unknown block type
+
+## SQ-ATC-05 | A new server world starts with the template rule on and the eight trim materials
+@group A
+@commands Boot a fresh world; read `<world>/serverconfig/armor_trims.toml` (a dedicated server reads this file, a singleplayer game config/armor_trims.toml)
+@pass "Disable Vanilla Netherite Upgrading" = true (shields.md, 2026-10-05: template rule kept) and exactly the eight materials of gear/tuning #18
+@fails defaultconfigs/armor_trims.toml missing or not copied into the world
+@jars creativecommon
+@sources feature_writeup/shields.md
+@tier T2
+@family server/load/pack
+@feature gear_tuning
+shell grep -q '"Disable Vanilla Netherite Upgrading" = true' */serverconfig/armor_trims.toml
+shell test "$(grep -hE '^[[:space:]]*"Armor Trim Materials" = ' */serverconfig/armor_trims.toml | tr ',' '\n' | wc -l)" = 8
+shell grep -E '"Armor Trim Materials" = ' */serverconfig/armor_trims.toml | grep 'felsic_gear:felsic_ingot' | grep 'create_deep_dark:echo_ingot' | grep -q 'dragonloot:dragon_scale'
+
+## SQ-KT-37 | Creative: a knife taken off a cutting board always comes back: plain, damaged, named and enchanted, also with the same knife still in the hotbar; all 12 boards
+@family server/player/food
+@feature kitchen
+@group A
+@commands creative bots put an Iron Knife on a board and take it off with an empty hand: knife gone from the hotbar (plain; Damage 5; named and Sharpness II), the same knife kept in the hotbar (plain; Damage 5 and named), then each of the 12 boards with its own tagged knife; an apple with the same apple kept; a survival bot as control
+@pass KT-37: 1 knife with its NBT back in each of the first three; 2 knives in the two cases that keep one (jars before r1224 give 1: the fault of kitchen #44); every board says "back"; the apple stays 1 (cooking/kitchen #35: only a knife comes back twice); survival 1; every board is empty at the end
+@fails `CuttingBoardCreativePickupMixin`: 0 = the redirect did not apply (upstream drops the item in creative); 1 where 2 is due = the "same stack is there" check still covers knives (`forge:tools/knives`); one board missing = that board's class no longer goes through `CuttingBoardBlock.use`
+@jars creativedelight creativedevtools
+@sources feature_writeup/kitchen.md
+@tier T2
+@from KT-37
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 231000 36000 231031 36031
+sleep 2
+> fill 231000 -61 36000 231031 -61 36031 minecraft:stone
+> fill 231000 -60 36000 231031 -56 36031 minecraft:air
+> kill @e[type=minecraft:item,x=231015,y=-60,z=36015,distance=..30]
+# plain
+> setblock 231002 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37p 231002.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37p 30
+> clear kt37p
+> pbot inv kt37p select 0
+> item replace entity kt37p hotbar.0 with farmersdelight:iron_knife{Damage:0}
+> pbot use kt37p 231002 -60 36004 up
+> data get block 231002 -60 36004
+expect 231002, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> clear kt37p
+> pbot use kt37p 231002 -60 36004 up
+> clear kt37p farmersdelight:iron_knife{Damage:0} 0
+expect Found 1 matching items? on player kt37p\b
+> data get block 231002 -60 36004
+count 231002, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37p
+# damaged
+> setblock 231005 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37d 231005.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37d 30
+> clear kt37d
+> pbot inv kt37d select 0
+> item replace entity kt37d hotbar.0 with farmersdelight:iron_knife{Damage:5}
+> pbot use kt37d 231005 -60 36004 up
+> data get block 231005 -60 36004
+expect 231005, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> clear kt37d
+> pbot use kt37d 231005 -60 36004 up
+> clear kt37d farmersdelight:iron_knife{Damage:5} 0
+expect Found 1 matching items? on player kt37d\b
+> data get block 231005 -60 36004
+count 231005, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37d
+# named and enchanted
+> setblock 231008 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37n 231008.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37n 30
+> clear kt37n
+> pbot inv kt37n select 0
+> item replace entity kt37n hotbar.0 with farmersdelight:iron_knife{Damage:7,display:{Name:'"Board Knife"'},Enchantments:[{id:"minecraft:sharpness",lvl:2s}]}
+> pbot use kt37n 231008 -60 36004 up
+> data get block 231008 -60 36004
+expect 231008, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> clear kt37n
+> pbot use kt37n 231008 -60 36004 up
+> clear kt37n farmersdelight:iron_knife{Damage:7,display:{Name:'"Board Knife"'},Enchantments:[{id:"minecraft:sharpness",lvl:2s}]} 0
+expect Found 1 matching items? on player kt37n\b
+> data get block 231008 -60 36004
+count 231008, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37n
+# the same knife kept in the hotbar
+> setblock 231011 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37s 231011.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37s 30
+> clear kt37s
+> pbot inv kt37s select 0
+> item replace entity kt37s hotbar.0 with farmersdelight:iron_knife{Damage:0}
+> pbot use kt37s 231011 -60 36004 up
+> data get block 231011 -60 36004
+expect 231011, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> pbot inv kt37s select 4
+> pbot use kt37s 231011 -60 36004 up
+> clear kt37s farmersdelight:iron_knife{Damage:0} 0
+expect Found 2 matching items? on player kt37s\b
+> data get block 231011 -60 36004
+count 231011, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37s
+# the same named and enchanted knife kept
+> setblock 231014 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37t 231014.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37t 30
+> clear kt37t
+> pbot inv kt37t select 0
+> item replace entity kt37t hotbar.0 with farmersdelight:iron_knife{Damage:7,display:{Name:'"Board Knife"'},Enchantments:[{id:"minecraft:sharpness",lvl:2s}]}
+> pbot use kt37t 231014 -60 36004 up
+> data get block 231014 -60 36004
+expect 231014, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> pbot inv kt37t select 4
+> pbot use kt37t 231014 -60 36004 up
+> clear kt37t farmersdelight:iron_knife{Damage:7,display:{Name:'"Board Knife"'},Enchantments:[{id:"minecraft:sharpness",lvl:2s}]} 0
+expect Found 2 matching items? on player kt37t\b
+> data get block 231014 -60 36004
+count 231014, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37t
+# an apple, the same kept
+> setblock 231017 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37a 231017.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37a 30
+> clear kt37a
+> pbot inv kt37a select 0
+> item replace entity kt37a hotbar.0 with minecraft:apple
+> pbot use kt37a 231017 -60 36004 up
+> data get block 231017 -60 36004
+expect 231017, -60, 36004 has the following block data: .*id: "minecraft:apple"
+> pbot inv kt37a select 4
+> pbot use kt37a 231017 -60 36004 up
+> clear kt37a minecraft:apple 0
+expect Found 1 matching items? on player kt37a\b
+> data get block 231017 -60 36004
+count 231017, -60, 36004 has the following block data: .*id: "minecraft:apple" == 1
+> pbot remove kt37a
+# survival control
+> setblock 231020 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37v 231020.5 -60 36006.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to kt37v 30
+> clear kt37v
+> pbot inv kt37v select 0
+> item replace entity kt37v hotbar.0 with farmersdelight:iron_knife{Damage:5}
+> pbot use kt37v 231020 -60 36004 up
+> data get block 231020 -60 36004
+expect 231020, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> pbot use kt37v 231020 -60 36004 up
+> clear kt37v farmersdelight:iron_knife{Damage:5} 0
+expect Found 1 matching items? on player kt37v\b
+> data get block 231020 -60 36004
+count 231020, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37v
+# each board of the pack: the knife carries the board's number; the bot stands among them
+> pbot spawn kt37b 231015.5 -60 36020.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37b 30
+> pbot inv kt37b select 0
+> setblock 231010 -60 36018 farmersdelight:cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:1}
+> pbot use kt37b 231010 -60 36018 up
+> execute if data block 231010 -60 36018 Inventory.Items[0] run say KT37 cutting_board holds
+> clear kt37b
+> pbot use kt37b 231010 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:1}}]}] run say KT37 cutting_board back
+expect \] KT37 cutting_board holds$
+expect \] KT37 cutting_board back$
+> setblock 231012 -60 36018 farmersdelight:oak_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:2}
+> pbot use kt37b 231012 -60 36018 up
+> execute if data block 231012 -60 36018 Inventory.Items[0] run say KT37 oak_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231012 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:2}}]}] run say KT37 oak_cutting_board back
+expect \] KT37 oak_cutting_board holds$
+expect \] KT37 oak_cutting_board back$
+> setblock 231014 -60 36018 farmersdelight:birch_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:3}
+> pbot use kt37b 231014 -60 36018 up
+> execute if data block 231014 -60 36018 Inventory.Items[0] run say KT37 birch_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231014 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:3}}]}] run say KT37 birch_cutting_board back
+expect \] KT37 birch_cutting_board holds$
+expect \] KT37 birch_cutting_board back$
+> setblock 231016 -60 36018 farmersdelight:jungle_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:4}
+> pbot use kt37b 231016 -60 36018 up
+> execute if data block 231016 -60 36018 Inventory.Items[0] run say KT37 jungle_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231016 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:4}}]}] run say KT37 jungle_cutting_board back
+expect \] KT37 jungle_cutting_board holds$
+expect \] KT37 jungle_cutting_board back$
+> setblock 231018 -60 36018 farmersdelight:acacia_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:5}
+> pbot use kt37b 231018 -60 36018 up
+> execute if data block 231018 -60 36018 Inventory.Items[0] run say KT37 acacia_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231018 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:5}}]}] run say KT37 acacia_cutting_board back
+expect \] KT37 acacia_cutting_board holds$
+expect \] KT37 acacia_cutting_board back$
+> setblock 231020 -60 36018 farmersdelight:dark_oak_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:6}
+> pbot use kt37b 231020 -60 36018 up
+> execute if data block 231020 -60 36018 Inventory.Items[0] run say KT37 dark_oak_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231020 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:6}}]}] run say KT37 dark_oak_cutting_board back
+expect \] KT37 dark_oak_cutting_board holds$
+expect \] KT37 dark_oak_cutting_board back$
+> setblock 231010 -60 36022 farmersdelight:mangrove_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:7}
+> pbot use kt37b 231010 -60 36022 up
+> execute if data block 231010 -60 36022 Inventory.Items[0] run say KT37 mangrove_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231010 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:7}}]}] run say KT37 mangrove_cutting_board back
+expect \] KT37 mangrove_cutting_board holds$
+expect \] KT37 mangrove_cutting_board back$
+> setblock 231012 -60 36022 farmersdelight:crimson_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:8}
+> pbot use kt37b 231012 -60 36022 up
+> execute if data block 231012 -60 36022 Inventory.Items[0] run say KT37 crimson_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231012 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:8}}]}] run say KT37 crimson_cutting_board back
+expect \] KT37 crimson_cutting_board holds$
+expect \] KT37 crimson_cutting_board back$
+> setblock 231014 -60 36022 farmersdelight:warped_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:9}
+> pbot use kt37b 231014 -60 36022 up
+> execute if data block 231014 -60 36022 Inventory.Items[0] run say KT37 warped_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231014 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:9}}]}] run say KT37 warped_cutting_board back
+expect \] KT37 warped_cutting_board holds$
+expect \] KT37 warped_cutting_board back$
+> setblock 231016 -60 36022 farmersdelight:andesite_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:10}
+> pbot use kt37b 231016 -60 36022 up
+> execute if data block 231016 -60 36022 Inventory.Items[0] run say KT37 andesite_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231016 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:10}}]}] run say KT37 andesite_cutting_board back
+expect \] KT37 andesite_cutting_board holds$
+expect \] KT37 andesite_cutting_board back$
+> setblock 231018 -60 36022 farmersdelight:diorite_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:11}
+> pbot use kt37b 231018 -60 36022 up
+> execute if data block 231018 -60 36022 Inventory.Items[0] run say KT37 diorite_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231018 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:11}}]}] run say KT37 diorite_cutting_board back
+expect \] KT37 diorite_cutting_board holds$
+expect \] KT37 diorite_cutting_board back$
+> setblock 231020 -60 36022 farmersdelight:granite_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:12}
+> pbot use kt37b 231020 -60 36022 up
+> execute if data block 231020 -60 36022 Inventory.Items[0] run say KT37 granite_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231020 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:12}}]}] run say KT37 granite_cutting_board back
+expect \] KT37 granite_cutting_board holds$
+expect \] KT37 granite_cutting_board back$
+> pbot remove kt37b
+> fill 231000 -60 36000 231031 -56 36031 minecraft:air
+> forceload remove 231000 36000 231031 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-SRM-19 | Snow: Calendar's winter grass rule still slows grass spread with Snow! Real Magic in
+@group A
+@commands `grassOffPenalty` set to 1.0 (live reload) so a winter tick never spreads; a 9x9 dirt pad with a grass center in MID_WINTER, randomTickSpeed 1000 for 60 s; the same on a fresh pad in MID_SPRING; penalty restored
+@pass SRM-18: winter pad holds only its center grass (Calendar's GrassSpreadSeasonMixin runs before Creative Atmosphere's whole-tick replacement); spring pad 3 or more grass; LOOK Neapolitan and Vinery grass are unchanged (Vinery slab spread is SQ-SRM-05)
+@fails mixin order on SpreadingSnowyDirtBlock.randomTick (Calendar priority 800, Elements `SrmGrassSpreadMixin` 900, Snow! Real Magic 1000)
+@jars creativeatmosphere creativecompat creativeatmosphere
+@sources feature_writeup/snow_real_magic.md
+@tier T2
+@reviewed 2026-12-12
+@from SRM-18
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/GrassSpreadSeasonMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/CropSeasons.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmGrassSpreadMixin.java
+@family server/blocks/gameplay
+pace 0.5
+> forceload add 11064 11232 11127 11263
+sleep 2
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear
+shell sed -i 's/grassOffPenalty = 0.5/grassOffPenalty = 1.0/' config/creativeatmosphere-common.toml && grep -n 'grassOffPenalty = ' config/creativeatmosphere-common.toml
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 20
+> season set MID_WINTER
+> fill 11067 -61 11235 11077 -61 11245 minecraft:stone
+> fill 11068 -61 11236 11076 -61 11244 minecraft:dirt
+> setblock 11072 -61 11240 minecraft:grass_block
+> fill 11067 -60 11235 11077 -55 11245 minecraft:air
+> pbot spawn s19 11090.5 -60 11250.5 minecraft:overworld creative
+> gamerule randomTickSpeed 1000
+sleep 60
+> gamerule randomTickSpeed 3
+> cdevtest count 11068 -61 11236 11076 -61 11244 minecraft:grass_block
+expect verb=count block=minecraft:grass_block n=1\b
+> season set MID_SPRING
+> fill 11087 -61 11235 11097 -61 11245 minecraft:stone
+> fill 11088 -61 11236 11096 -61 11244 minecraft:dirt
+> setblock 11092 -61 11240 minecraft:grass_block
+> fill 11087 -60 11235 11097 -55 11245 minecraft:air
+> gamerule randomTickSpeed 1000
+sleep 60
+> gamerule randomTickSpeed 3
+> cdevtest count 11088 -61 11236 11096 -61 11244 minecraft:grass_block
+expect verb=count block=minecraft:grass_block n=([3-9]|[1-9]\d)\b
+shell sed -i 's/grassOffPenalty = 1.0/grassOffPenalty = 0.5/' config/creativeatmosphere-common.toml && grep -n 'grassOffPenalty = ' config/creativeatmosphere-common.toml
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 20
+look SRM-18: Neapolitan and Vinery grass behavior is a writeup-level LOOK (their mixins on the same class still fire: boot log has no mixin apply error naming them)
+bootreject (?i)mixin.*(neapolitan|vinery).*(SpreadingSnowyDirt|GrassBlock).*(fail|error)
+> pbot remove s19
+> fill 11067 -61 11235 11097 -61 11245 minecraft:grass_block
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-CMP-77 | /reload while KubeJS shows another one's empty tags: no "Empty array?" crash, arc furnace recycling still works
+@family server/data/tech
+@feature creative_compat
+@group A
+@commands an arc furnace melts an iron plate (`/cdevtest multiblock`); `/cdevtest reloadrace`, then /reload: its datapack sync runs with KubeJS's recipe event open and its tag view empty, as when a second /reload loads its tags at that moment; a second arc furnace melts an iron plate
+@pass the server stays up; the forced sync is logged and restored; no `Empty array?`; `[arc-recycling] a /reload is in progress` once; both furnaces give an iron ingot (CMP-77)
+@fails `Empty array?` with ArcRecyclingCalculator in the trace: `IeArcRecyclingTagsMixin` not applied (jars before r1224: the fault of engineering-recipes #6); no ingot from the first furnace: the machine setup, not the mixin
+@jars creativecompat creativedevtools
+@sources feature_writeup/creative_compat.md
+@tier T2
+# r1224rep: overlapping /reloads over RCON put the first sync inside the second /reload in four rounds without the crash; the
+# empty view must also start between two calls of that sync, and about ten /reloads fill the 6 GB heap. So the state is forced.
+pace 1
+> forceload add 154096 36000 154127 36015
+sleep 3
+> cdevtest multiblock arcfurnace 154097 -60 36004 slot0=immersiveengineering:plate_iron slot23=immersiveengineering:graphite_electrode slot24=immersiveengineering:graphite_electrode slot25=immersiveengineering:graphite_electrode energy=64000
+expect verb=multiblock .*formed=true
+capture FA verb=multiblock master=(-?\d+),(-?\d+),(-?\d+)
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=\S+ ticks=400 120
+> cdevtest mbfill {FA1} {FA2} {FA3}
+sleep 1
+expect verb=mbfill master=.*items=\S*\b(1[6-9]|2[01]):\S*(iron_ingot|ingot_iron)
+> cdevtest reloadrace
+expect verb=reloadrace armed=true
+> reload
+waitlog verb=reloadrace restored=sync 240
+expect verb=reloadrace forced=sync
+count \[arc-recycling\] a /reload is in progress == 1
+sleep 5
+> cdevtest multiblock arcfurnace 154112 -60 36004 slot0=immersiveengineering:plate_iron slot23=immersiveengineering:graphite_electrode slot24=immersiveengineering:graphite_electrode slot25=immersiveengineering:graphite_electrode energy=64000
+sleep 1
+capture FB verb=multiblock master=(1541[12]\d),(-?\d+),(-?\d+)
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=\S+ ticks=400 120
+> cdevtest mbfill {FB1} {FB2} {FB3}
+sleep 1
+expect verb=mbfill master=1541[12]\d,.*items=\S*\b(1[6-9]|2[01]):\S*(iron_ingot|ingot_iron)
+reject Empty array\?
+reject falling back to vanilla
+reject verb=(multiblock|mbfill|tickwarp|reloadrace) .*error=
+> forceload remove 154096 36000 154127 36015

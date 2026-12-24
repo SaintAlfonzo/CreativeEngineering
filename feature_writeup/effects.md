@@ -885,7 +885,7 @@ ingredient type.
 - [ ] **EF-01 Raw names (F1):** `/effect give @s vinery:trippy` and `everythingcopper:copper_poisoning` -> the HUD shows
   the raw `effect.*` key. Search JEI for "Arrow of" -> the Intimidation arrows show a raw key. All three show a name
   once F1 is fixed.
-- [ ] **EF-02 JEED placeholders (F2):** JEI -> Long Reach -> the page reads "TODO: write a description for Long Reach."
+- [ ] **EF-02 JEED placeholders (F2):** JEI -> Long Reach -> the page shows Long Reach's written description, no "TODO: write a description" text (superseded by EF-47, [brief](briefs/ui_effects.md)).
 - [ ] **EF-03 Comfort (F3):** survival, saturation empty (AppleSkin), hurt, no Regeneration, eat Beef Stew -> half a
   heart every 4 s; no Slowness/Hunger/Weakness removal (`/effect give @s slowness` first, it stays).
 - [ ] **EF-04 Soul Cross (F3):** with Soul Cross, kill a cow (10 HP) -> heal 0.5 HP; kill an iron golem (100 HP) -> heal 5.
@@ -911,7 +911,7 @@ ingredient type.
 - [ ] **EF-13 Pack effect potions as fluid:** JEI fluid list -> "Potion of Long Reach", "Potion of Magic Resistance" and
   "Potion of Intimidation" `create:potion` stacks exist.
 - [ ] **EF-14 Heal Aura hits undead:** eat Peach Jam near a zombie -> the zombie takes damage every 3 s. *2026-12-04 scratch server (r1204, SQ-W3G-06): the recipe, tag, data or server half only passed; the rest needs the game.*
-- [ ] **EF-15 JEI item lists:** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-00 the 83 line, no warning after the Xaero skip; SQ-OM-16 no empty ingredient, Health Boost lists the Vinery standard, Solaris and Stal Wine, Sunny none; Cherry Cream Soda still has no recipe, its bug stays open).* check `logs/latest.log` for `jeed_providers.js: 83 effect provider recipes` and no
+- [ ] **EF-15 JEI item lists:** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-00 the 83 line, no warning after the Xaero skip; SQ-OM-16 no empty ingredient, Health Boost lists the Vinery standard, Solaris and Stal Wine, Sunny none; Cherry Cream Soda still has no recipe, its bug stays open).* check `logs/latest.log` for `jeed_providers.js: 88 effect provider recipes` (singleplayer; a dedicated server logs 76, the client-only map switches absent) and no
   `jeedProvider` warnings. Then open these pages in JEI:
   - Rest: four Create Confectionery chocolates.
   - Allure: a brew vial, flask, incense stick and blood pendant, all of Allure.

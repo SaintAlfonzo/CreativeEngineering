@@ -1671,13 +1671,15 @@ reject \[cdevtest\] verb=pbot\.\S+ .*error=
 @fails gate check in the diversity command
 @client false
 @phase server
-@reviewed 2026-12-11
+@reviewed 2026-12-23
 @family server/player/food
 @code development/solRaspberryPie defaultconfigs/solraspberrypie defaultconfigs/solapplepie-server.toml
 # G6b 2026-12-11: server row (pbot), faulted only in the r1209ff client pass; see CQ-RPI-08. The r1209ff client log of CQ-RPI-07 had "An unexpected error occurred" for /solrp diversity set 50 with the gate closed: this row is the server check of that branch
 > forceload add 0 990 40 1010
 > pbot spawn rp85 10 -60 1000 minecraft:overworld survival
-sleep 3
+waitlog \[starter-kit\] .* kit given to rp85 30
+> clear rp85
+> effect clear rp85
 > solrp reset rp85
 > pbot hunger rp85 2
 > pbot inv rp85 set 0 minecraft:apple 1

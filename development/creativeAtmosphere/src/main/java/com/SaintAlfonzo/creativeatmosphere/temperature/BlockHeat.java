@@ -233,7 +233,7 @@ public final class BlockHeat {
 		return scan(level, target, water, true, h);
 	}
 
-	/** {@code self} false: the target block itself is no source (a keg is not cooled by the water in it). */
+	/** {@code self} false: the target block itself is no source (a keg is not warmed by its own contents). */
 	private static Reading scan(Level level, BlockPos target, boolean water, boolean self, HeatParams h) {
 		Reading out = new Reading();
 		if (!AtmosphereConfig.TEMPERATURE.heat.sources.get()) return out;
@@ -345,7 +345,7 @@ public final class BlockHeat {
 
 	/**
 	 * {@link #at} for a keg or wine rack at {@code pos}: its own contents do not count, and outside a room one source
-	 * beside it is enough for warm or chilly at a comfortable base ({@link HeatRules#kegHeat}). Brewin' and Chewin's keg
+	 * beside it is enough for warm at a chilly or comfortable base, or for chilly at a comfortable one ({@link HeatRules#kegHeat}). Brewin' and Chewin's keg
 	 * reads it every 80 ticks, Vinery's wine storage through BnCHeatSources.climate.
 	 */
 	public static double kegAt(Level level, BlockPos pos) {

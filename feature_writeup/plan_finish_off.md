@@ -341,3 +341,8 @@ Triage first, then build by group, closest-to-complete first, then oldest first.
   walk: the rest of plan_raspberry_pie, then the other groups oldest first, including rows another session added on
   2026-12-23 (`generators-and-tests #85`, `seasoning #39`, `kitchen #46`, `mob-and-block-tweaks #21`, `mooblooms #8`,
   a Bug, so 1.4.0 under R7). `seasoning #39` logs a passing retest with no product fault: offer to close it.
+- 2026-12-24: 1.4.0 scratch run r1224, wave 1 (60 server rows, reruns included): 54 PASS, 2 FAIL (SQ-STRS-01, -04: a pregen keeps about one chunk
+  in ten loaded, `performance-and-server #32`, `#33`), 4 rows rerun in wave 2 after a test fault. Fixed on the way: arc furnace and advanced
+  blast furnace heat (`temperature #91`), seven seeds without milling (`farming/crops #39`), armor trim rules on dedicated servers
+  (`gear/tuning #18`), the creative cutting board knife (`kitchen #44`), the reload crash (`engineering-recipes #6`), Takes a Pillage illagers in
+  pillager structures (`pillagers #11`). [Run doc](testing/scratch_run_2026-12-23b.md).

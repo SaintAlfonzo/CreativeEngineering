@@ -492,7 +492,7 @@ cooked pair added so a fillet has one furnace result). Ocean's three cooked tail
 
 ## 3. Known limits
 
-- Merge count (2026-11-23): the scratch baseline `[itemMerges] creativedelight` reads 49 merges on the full pack (SQ-VTDA-12, SQ-CM-01); a changed count means a list edit since. A recount of `data/creativedelight/swaps/merges_*.json` on 2026-11-23 finds 19 files with 46 `merges` entries; the 3 difference is unexplained (SQ-CM-01 says 18 lists), so the baseline rests on the log, not on this sum.
+- Merge count (2026-11-23): the scratch baseline `[itemMerges] creativedelight` reads 49 merges on the full pack (SQ-VTDA-12, SQ-CM-01); a changed count means a list edit since. Current count (2026-12-23, r1224w1 SQ-SWP-01): 50 item merges live, 49 of them Creative Delight's, with 52 recipes swapped by the CD group (`[itemMerges] creativedelight: 49 merges, 52 recipes swapped`). A recount of `data/creativedelight/swaps/merges_*.json` on 2026-11-23 finds 19 files with 46 `merges` entries; the 3 difference is unexplained (SQ-CM-01 says 18 lists), so the baseline rests on the log, not on this sum.
 - A Neapolitan milk bottle can't be poured back into a milk cauldron (only Neapolitan's own bottle fits, and it no
   longer exists in inventories). A bucket still fills it.
 - The inventory swap covers the player inventory, not other containers. A purged item in a chest placed before the

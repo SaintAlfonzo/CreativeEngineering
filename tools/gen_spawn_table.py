@@ -792,7 +792,7 @@ def main():
 	if args.refresh_vanilla_rules:
 		refresh_vanilla_rules()
 		return 0
-	dump = load_json(SPAWNS, 'run /dumpspawns (or /dumpall) in game first')
+	dump = load_json(SPAWNS, 'run /dumpspawns (or /dumpall full) in game first')
 	cfg = load_json(RULES, 'the tuning rules')
 	traits = load_traits()
 	areas = load_areas()

@@ -73,7 +73,7 @@ def index():
 
 
 def main(argv):
-	if not argv:
+	if not argv or argv[0] in ('-h', '--help'):
 		sys.exit(__doc__)
 	if argv[0] == '--add':
 		lst, new = argv[1], argv[2:]

@@ -15,11 +15,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
 import vectorwing.farmersdelight.common.block.entity.CuttingBoardBlockEntity;
+import vectorwing.farmersdelight.common.tag.ForgeTags;
 
 /**
- * Taking the item off a cutting board in creative puts it in the inventory unless the same stack is there already
- * ({@code cooking/kitchen #35}). Farmer's Delight discards it, so a knife put on the board and removed from the hotbar
- * was gone. {@code m_6227_} = use; its third {@code removeItem} call is the creative branch, the first two are survival.
+ * Taking the item off a cutting board in creative puts it in the inventory; Farmer's Delight discards it. A knife always
+ * comes back, also when the hotbar still holds the same one, as placing in creative leaves it there
+ * ({@code kitchen #44}); anything else only when the same stack is not there already ({@code cooking/kitchen #35}).
+ * {@code m_6227_} = use; its third {@code removeItem} call is the creative branch, the first two are survival. The main
+ * hand is empty there, so the inventory has a free slot.
  */
 @Mixin(value = CuttingBoardBlock.class, remap = false)
 public abstract class CuttingBoardCreativePickupMixin {
@@ -31,8 +34,10 @@ public abstract class CuttingBoardCreativePickupMixin {
 		ItemStack taken = board.removeItem();
 		if (taken.isEmpty()) return taken;
 		Inventory inventory = player.getInventory();
-		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-			if (ItemStack.isSameItemSameTags(inventory.getItem(slot), taken)) return taken;
+		if (!taken.is(ForgeTags.TOOLS_KNIVES)) {
+			for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+				if (ItemStack.isSameItemSameTags(inventory.getItem(slot), taken)) return taken;
+			}
 		}
 		inventory.add(taken.copy());
 		return taken;

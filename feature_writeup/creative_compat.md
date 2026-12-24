@@ -243,6 +243,7 @@ SQ-BS-21b; SQ-BS-04 failed on the door lines before the fix. Run 2 (r1217b, 2026
 | `afk/AfkTests`, `AfkPuzzle`, `AfkHold`, `client/AfkScreen`, mixins `AfkSkipPlayerMixin`, `IPAfkChunkLoaderMixin`, `AfkSleepStatusMixin` | The AFK test (below) | `misc-gameplay #11` |
 | `portals/NetherPortalView`, `PortalLimits` | The client option `netherPortalView` closes the view through Nether portals ([immersive_portals.md](immersive_portals.md) 2.5) | `tnt-and-portal #42` |
 | `villagers/`, `compat/VillagerAccess`, `compat/VillagerClothes`, `client/VillagerInventoryScreen`, `VillagerClothesRender`, mixins `McaVillagerAccessMixin`, `McaVillagerDropsMixin` | MCA villager inventory, armor and clothes ([design_mca_villager_inventory.md](design_mca_villager_inventory.md)) | `mob-and-block-tweaks #11` |
+| `McaVillagerSleepPoseMixin` (client) | sleeping Minecraft Comes Alive villagers lie still: arms and legs straight, no baby wobble in bed ([briefs/mobs_tweaks.md](briefs/mobs_tweaks.md)) | `mobs/tweaks #2` |
 | L2 Library attribute line | Enchanting Aptitude text on the Attributes screen ([nether_portal.md](nether_portal.md) 2.4) | `tnt-and-portal #44` |
 
 **AFK test** (D113, D137, D138; R20, R74; server config `[afk]` in `config/creativecompat-common.toml`): `idleMinutes` 10 (0 = off) without
@@ -353,6 +354,7 @@ Plan 5 (2026-12-17, [run doc](testing/scratch_run_2026-12-17.md) 13 to 18; rows 
 - [ ] **CMP-73 Weather clothing:** a cold villager with a warm piece in storage, and one with it only in a home chest -> it changes within 10 s, one piece at a time, the old piece to storage. Not run.
 - [ ] **CMP-74 Temperature from clothes and stand-in armor:** a villager with an iron chestplate and iron boots as armor and leather boots as clothes -> its temperature counts the chestplate for the chest (no clothes there) and the leather boots for the feet (clothing wins); rerun SQ-CSW-247 and CQ-ATM-03 with this rule (R109, row `mob-and-block-tweaks #20`, built 2026-12-18; server row SQ-CMP-72 in `tools/scratch_query/batches/r1218/compat_build.qb`).
 - [ ] **CMP-75 Stand-in armor drawn dimmed:** the same villager's inventory -> the chestplate is drawn faded in the empty chest clothes slot, nothing in the filled feet clothes slot; shift-click and placing a piece into the faded slot work as on an empty slot (look CQ-CMP-71, row `mob-and-block-tweaks #20`).
+- [ ] **CMP-77 /reload during another one:** a /reload whose datapack sync runs while KubeJS shows the empty tags of another one (`/cdevtest reloadrace` forces it) -> no "Empty array?" crash; an arc furnace still recycles an iron plate (SQ-CMP-77). Not run.
 
 Frozen corpses (2026-12-06, `biomes #21`): **CMP-53** look: summon or find frozen corpses of each look (CWG-16) ->
 a stray without clothes, frost on the legs only while boots are in it and on the upper arms only while a chestplate is
@@ -393,6 +395,7 @@ and takes no shock), client looks CQ-MOB-FEATHER-02 and CQ-NB-04 ([user_checks.m
 
 ## 5. History
 
+- 2026-12-23: `IeArcRecyclingTagsMixin`: a /reload started inside another one crashed the server with "Empty array?" (`engineering-recipes #6`). From the start of a /reload to the end of its recipe event KubeJS shows every item tag as empty; the datapack sync of the first /reload, where Immersive Engineering fills its arc recycling recipes from the other recipes' outputs, fell in that time. The calculation now reads the loaded tags. It is not put off: the recipes go to the clients right after the sync, and an unfilled recycling list throws there.
 - 2026-12-17: plan 5: AFK test, closed Nether portal view option, villager inventory screen, access guard, clothes and armor slots (1.2; `misc-gameplay #11`, `tnt-and-portal #42`, `mob-and-block-tweaks #11`).
 - 2026-12-17: siege fuse, bleed-out attacker, Dramatic Doors recipes, ready-chunk skips, Armor Trims and cycling JEI pages (1.1).
 - 2026-12-16: chicken feathers, crows on wires, soapy air, hotbar lines, flowing splashes (section 1, last entry).

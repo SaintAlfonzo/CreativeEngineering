@@ -124,6 +124,10 @@ public final class ProjectileTemp {
 		apply(player, event.getProjectile());
 	}
 
+	/** Immersive Weathering's falling icicle: its damage names no entity, only this message id. */
+	private static final String FALLING_ICICLE = "fallingIcicle";
+	private static final ResourceLocation FALLING_ICICLE_TYPE = new ResourceLocation("immersive_weathering", "falling_icicle");
+
 	/**
 	 * Falling blocks (Immersive Weathering's falling icicle) are no projectiles: they count when they hurt. A mob's
 	 * melee hit counts by the item in its main hand (a stray's icicle, CS-209).
@@ -131,7 +135,11 @@ public final class ProjectileTemp {
 	private static void onHurt(LivingHurtEvent event) {
 		if (!(event.getEntity() instanceof ServerPlayer player)) return;
 		Entity direct = event.getSource().getDirectEntity();
-		if (direct == null || direct instanceof Projectile) return;
+		if (direct == null) {
+			if (FALLING_ICICLE.equals(event.getSource().getMsgId())) apply(player, table().byType.get(FALLING_ICICLE_TYPE));
+			return;
+		}
+		if (direct instanceof Projectile) return;
 		if (direct instanceof net.minecraft.world.entity.LivingEntity mob) {
 			if (event.getSource().isProjectile() || player.isBlocking()) return;
 			apply(player, held(mob));

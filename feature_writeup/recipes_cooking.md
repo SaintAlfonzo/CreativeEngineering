@@ -18,7 +18,7 @@ fixes in [food.md](food.md); the sample syringe in [engineering.md](engineering.
 | Cultivated meat: sample syringe -> culture -> ×3 by mixing -> raw meat on the cutting board | DEPLOYED |
 | Removals: vanilla smoker and cake, Quark crop crates, duplicate pie, egg, bread recipes | DEPLOYED; smoker made by Quark's deepslate / blackstone smoker recipes (F1), cake by the baking overhaul's recipes and slice reassembly (F2); both closed 2026-10-22 |
 | Meals (TODO `dishes/meals` #1 to #3): heatless grid routes from cooked ingredients (rule in 2.3), all `_manual_only`; per-meal fixes (cooked eggs, tortilla wrap, dearer scrambled eggs, fruit tags, shaped burgers, one quiche); assemblies for 8 burgers, mutton wrap, fruit salad, shepherd's pie, horror lasagna, stuffed potato, crispy skewer, crawling sandwich, steak and potatoes | built, scratch server PASSED 2026-10-22 (SQ-OF-07, SQ-OF-08: ids, inputs, removed ids, one grid recipe per burger), DEPLOYED 1.1.01 (2.3); in game RC-55 to RC-64 |
-| Meals (TODO `dishes/meals` #4, #7, #8): grid routes for 8 more pot meals plus dog food; squid ink pasta by two-fluid heated mixing; fish frying in the pot with cooking oil for any whole fish (Fish Tempura, Fries, Fish and Chips), PneumaticCraft's Thermopneumatic frying removed | built, scratch server PASSED 2026-10-22 (SQ-OF-09 to SQ-OF-11), DEPLOYED 1.1.01 (2.3); in game RC-66 to RC-69 |
+| Meals (TODO `dishes/meals` #4, #7, #8): grid routes for 8 more pot meals plus dog food; squid ink pasta by two-fluid heated mixing; Fish and Chips fried in the pot with cooking oil from any whole fish (Fish Tempura and Fries removed since), PneumaticCraft's Thermopneumatic frying removed | built, scratch server PASSED 2026-10-22 (SQ-OF-09 to SQ-OF-11), DEPLOYED 1.1.01 (2.3); in game RC-66 to RC-69 |
 | Drinks (TODO `food/drinks` #4 to #6): chorus juice fluid and its routes; berry matcha latte in the kettle and a grid recipe that keeps its bottle; glass bottles on CfB milk and cow jars | built, scratch server PASSED 2026-10-22 (SQ-DR-00 to SQ-DR-03: load, recipe ids, jar clicks), DEPLOYED 1.1.01 (2.2); in game RC-71 to RC-74 (JEI, kettle screen, sounds) |
 | Bone broth routes and ice cubes (TODO `dishes/ingredients` #4, #5): grid routes for 6 more soups and stews (bone broth) and 7 mod pastas; ice hammered into 4 cubes, IE crusher 3; every ice food takes ice or cubes | built, scratch server PASSED 2026-10-22 (SQ-IN-01, SQ-IN-02), DEPLOYED 1.1.01 (2.3); in game RC-75, RC-76 |
 | Cooking fluids (TODO `dishes/ingredients #2`): egg solution (1 egg + 250 mB milk -> 500 mB) with Create routes for dough, cornbread batter, pancakes, batter, scrambled eggs, vegetable omelet, potato salad, two custards, vanilla pudding and quiche; frosting fluid (mixer, compactor, cake spout) | built, scratch server PASSED 2026-10-22 (SQ-FL-01, SQ-FL-02), DEPLOYED 1.1.01 (2.2); in game RC-77, RC-78. Needs a restart (new fluids) |
@@ -110,8 +110,7 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
   cornmeal / rice -> 5 pancakes, 2 wheat + 2 bowls + 250 -> 2 Rustic batter (row 7 moves batter to flour), bowl + 750
   -> scrambled eggs (the grid takes 3 eggs), cheese + onion + carrot + bowl + 500 -> vegetable omelet, glow berries /
   2 blueberries + sugar + bottle + 250 -> the two custards, dried vanilla pods + sugar + bowl + 250 -> vanilla
-  pudding; quiche assembly with one 500 mB spout step in place of the milk spout and two egg deploys
-  (`quiche_egg_solution_sequenced_assembly`, same incomplete quiche). Not in the oven (it takes no fluids): muffins,
+  pudding (the quiche egg solution assembly left with the quiche assemblies, 2026-11-03). Not in the oven (it takes no fluids): muffins,
   tarts, cake base stay on eggs; pie crust stays without a machine route (oven.md 2.6). Decisions (2026-10-22, the
   user): tank-only, 500 mB per egg.
 - **Frosting fluid** (TODO `dishes/ingredients #2`): `creativeengineering:frosting` (tank-only, `#forge:fluid/frosting`),
@@ -170,7 +169,7 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
 | Stuffed potato | FD's shapeless; assembly on a baked potato (cooked beef, 250 mB milk) |
 | Crispy skewer, crawling sandwich, steak and potatoes | shaped only (were shapeless) plus an assembly each |
 | Scarlet pierogi | Brewin's pot recipe with beetroot in place of nether wart (`R.replaceInput`); the pack's old pot copy and shapeless recipe were removed in 1.0.8 ([alcohol.md](alcohol.md) 8.6) |
-| Pizza, ham and cheese sandwich, quiche (Brewin') | pizza with one dough; sandwich on slices or bread, plus assemblies; quiche: one shaped recipe and one assembly for bacon or mushroom (JEI cycles them), cabbage or a leaf (merged 2026-10-21; [alcohol.md](alcohol.md) 8.6) |
+| Pizza, ham and cheese sandwich, quiche (Brewin') | pizza with one dough; sandwich on slices or bread, plus assemblies; quiche: baking oven with a pie tin only, no grid or assembly recipe (since 2026-11-03; [item_merges.md](item_merges.md) 2.20) |
 | Pancakes ×3 (Supplementaries) | shapeless sugar, egg, milk, flour, cornmeal or rice; heated mixing ×5 with 250 mB milk |
 | Barbecue stick | shapeless or assembly with any cooked meat |
 | Crab bars | shapeless ×2 (cooked), pot ×4 (raw), assembly ×10 |
@@ -178,9 +177,7 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
 | Salmon roll, cod roll | shapeless ×2, assembly ×3 |
 | Kelp roll, rice roll medley, roasted mutton chops | assembly |
 | Fish stew, cabbage rolls, horror lasagna, pasta with mutton (and heated mixing ×4) | shapeless from cooked ingredients |
-| Fish Tempura (PneumaticCraft salmon tempura, renamed) | raw: any whole fish (`#creativedelight:food_type/raw/fish`) + batter (was salmon + sourdough); pot: cooking oil + raw tempura. PneumaticCraft's Thermopneumatic recipe and the pack's plant-oil mixing removed |
-| Fries (PneumaticCraft chips, renamed) | pot: cooking oil + 2 `#forge:sliced_potato` (Rustic Delight slices, More Delight diced potatoes) -> 2. Thermopneumatic chips removed |
-| Fish and Chips (PneumaticCraft cod 'n' chips, renamed) | pot: cooking oil + any whole fish + 2 sliced potatoes, plated on paper; shapeless fries + cooked fish + paper (`_manual_only`). Tooltip: the chips are fries |
+| Fish and Chips (Veggies Delight's; PneumaticCraft's Cod 'n' Chips merged into it, [item_merges.md](item_merges.md) 2.13) | pot: cooking oil + any whole fish (`#creativedelight:food_type/raw/fish`) + 2 `#forge:sliced_potato`, in a bowl; no hand or Thermopneumatic route. PneumaticCraft's Fries and the Fish Tempura items are removed. Tooltip: the chips are fries |
 | Blueberry and cranberry muffins | pot recipes on `#forge:dough` ([oven.md](oven.md)) |
 | Stuffed shulker, ender paella, pearl pasta (Ender's Delight) | shapeless |
 | Vintage Delight (2026-10-23, [vintage_delight.md](vintage_delight.md) step 9) | stuffed burrito on a tortilla (ghost pepper or roasted bell pepper) + assembly; PB & J and cucumber salad `_manual_only`; heatless cheese pasta (pasta + 3 cheese + bowl), pad thai (2 cooked chicken cuts, roasted peanut) and pickle soup (bone broth, 2 pickles, baked potato); no furnace bread from oat dough; oatmeal cookie oven only. No route: oatmeal (no cooked oat), ghostly chili (Nether, as blazing chili) |
@@ -460,7 +457,7 @@ None.
 - [ ] **RC-60 Burgers:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) each burger has only a shaped grid recipe; JEI shows no milk cheeseburger; each assembly on
   bread works (the egg burger on a beef patty); a mechanical crafter with a burger pattern does nothing; CCK's bacon,
   chicken and egg sandwich assemblies still work.
-- [ ] **RC-61 Quiche:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) one shaped recipe in JEI cycling bacon / mushroom; one assembly; mushrooms first works.
+- [ ] **RC-61 Quiche:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) JEI shows three baking oven recipes for Quiche with a pie tin (cooked meat, fungus, leafy greens) and no grid or assembly recipe.
 - [ ] **RC-62 Shepherd's pie:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-08; crafting and JEI: in game) 3 cooked mutton chops + a cheese wedge craft it; milk no longer works.
 - [ ] **RC-63 Meal assemblies:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-08; crafting and JEI: in game) shepherd's pie, horror lasagna (2), stuffed potato, crispy skewer, crawling sandwich and
   steak and potatoes each run on a belt with deployers / spout; a bowl under a spout of tomato sauce still gives tomato
@@ -482,11 +479,9 @@ None.
   potato mixes Beef Stew (no heat). JEI lists the Bone Broth fluid with the soup look.
 - [ ] **RC-190 Cat food:** both recipes craft cat food (dog food sprite, name Cat Food); eating it gives a bowl back; used on a tamed cat it heals fully, gives Speed, Strength and Resistance for 5 minutes and hands back a bowl; an untamed cat is unaffected.
 - [ ] **RC-68 Dog food:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-11; crafting and JEI: in game) rotten flesh + bone meal + 2 cooked meat + cooked rice crafts dog food; not in an unheated basin.
-- [ ] **RC-69 Frying:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-10; crafting and JEI: in game) JEI shows no Thermopneumatic chips or tempura and no plant-oil tempura mixing; names read Fish
-  Tempura, Raw Fish Tempura, Fries, Fish and Chips. Raw tempura from a pufferfish + batter. Pot: cooking oil + raw
-  tempura -> Fish Tempura; cooking oil + 2 potato slices (Rustic) -> 2 Fries, also with diced potatoes; cooking oil +
-  a raw cod + 2 slices with paper in the plate slot -> Fish and Chips; fries + cooked fish +
-  paper in the grid -> Fish and Chips; its tooltip reads "The chips are fries. Don't tell the British."
+- [ ] **RC-69 Frying:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-10; crafting and JEI: in game) JEI shows no Thermopneumatic chips or tempura, no plant-oil tempura mixing, and no Fries or Fish Tempura
+  items. Pot: cooking oil + a raw cod + 2 potato slices (Rustic, also diced potatoes), with a bowl -> Fish and Chips; its
+  tooltip reads "The chips are fries. Don't tell the British."
 - [ ] **RC-70 Gold food in machines:** golden carrot (grid, mixer with 6 nuggets, arc with 4) and golden apple (mixer 6,
   arc 4 ingots; both 5 before 2026-11-16) accept rose gold nuggets / MCA rose gold ingots as well as gold; enchanted golden apple assembly accepts
   a rose gold ingot (owner, 2026-12-23). (Scratch server 2026-10-22, `tools/golden_food_probe.js`: every gold input of these recipes
@@ -511,8 +506,8 @@ None.
   9 cubes still make 1 ice.
 - [ ] **RC-77 Egg solution:** (fluid, tag and ids: scratch server PASSED 2026-10-22, SQ-FL-01; client: JEI, the machine runs) after a restart JEI shows the Egg Solution fluid. Unheated basin: egg + 250 mB milk ->
   500 mB. Unheated: 3 flour + 250 mB -> 6 dough; 2 cornmeal + 250 mB -> 3 cornbread batter. Heated: sugar + flour +
-  250 mB -> 5 pancakes; bowl + 750 mB -> scrambled eggs. Quiche assembly in JEI has a second recipe with one egg
-  solution spout step; run it on a pie crust -> quiche. No KubeJS errors for cooking.js in `logs/kubejs/server.log`.
+  250 mB -> 5 pancakes; bowl + 750 mB -> scrambled eggs. JEI shows no quiche assembly (quiche is oven only).
+  No KubeJS errors for cooking.js in `logs/kubejs/server.log`.
 - [ ] **RC-78 Frosting fluid:** (fluid, tag and ids: scratch server PASSED 2026-10-22, SQ-FL-02; client: the machine runs, JEI) heated basin sugar + 250 mB milk -> 500 mB frosting; compactor over a basin with
   250 mB -> 1 Frosting item; spout 750 mB on a Baked Cake Base -> Cake. JEI lists the Frosting fluid next to the item.
 - [x] **RC-14 Cultivated beef:** cow sample syringe + culture base + slime ball -> beef culture; heated mixer with diluted

@@ -11,7 +11,7 @@
 | Assembly keeps enchantments, name, repair cost, Unbreakable, attribute modifiers (`SequencedAssemblyRecipeMixin`) | DEPLOYED (Creative Common), in-game test pending |
 | Armor enchantability overrides for whole materials (echo 18, felsic 21; `ArmorMaterialEnchantabilityMixin`) | DEPLOYED (Creative Common), in-game test pending |
 | Dragon gear autorepair (`#creativeequipment:dragon_gear`, 50 durability every 10 s while worn or held) | DEPLOYED, in-game test pending |
-| Armor cap 50 (vanilla 30) so the full dragon set's 36 armor counts (`ArmorCapMixin`, `[dragon_gear] armorCap`) | BROKEN: Built 2026-10-30 (Creative Common 1.1.04, installed 2026-10-31 00:44); cap PASSED r1031 (SQ-AC-01, -03), set gives 33 not 36 (SQ-AC-02 FAIL, DragonLoot config overrides the tune) |
+| Armor cap 50 (vanilla 30) so the full dragon set's 40 armor counts (`ArmorCapMixin`, `[dragon_gear] armorCap`) | Built 2026-10-30 (Creative Common 1.1.04); cap PASSED r1031 (SQ-AC-01, -03); SQ-AC-02 failed then (33, DragonLoot config overrode the tune), config fixed since and SQ-AC-02 PASSED r1204. Set is 40 (helmet 9, chestplate 12, leggings 11, boots 8; owner 2026-11-23, gear-tuning #2) |
 | Dragon scale elytra duplication (`creativeequipment:elytra_duplication`) | DEPLOYED; JEI doesn't show it ([jei_coverage.md](jei_coverage.md), JC-02) |
 | Rocket takeoff with the upgraded dragon chestplate (two Easy Elytra Takeoff mixins, `#creativeequipment:elytra_chestplates`) | DEPLOYED (Creative Common), in-game test pending |
 | Air brake (hold-to-use elytra brake, stall; `AirBrakeHandler`) | DEPLOYED; the 2026-09-13 "does nothing" bug was fixed; in-game test pending |
@@ -361,12 +361,12 @@ There is no iron hat (D101), so R75's iron value has no hat to go on. `MobRules`
   (`potionMb`, `hammerBlows`); the helper reads Java field names (`mb`, `blows`). Copying the example would fall back
   to defaults with a warning per field.
 - **F13. The dragon set is over the armor cap.** BUILT 2026-10-30 (Creative Common 1.1.04, TODO `gear/tuning #2`): owner
-  decision 2026-10-29, lift the cap to 50 with a config key. 7 + 12 + 10 + 7 = 36 armor, but vanilla's `generic.armor`
+  decision 2026-10-29, lift the cap to 50 with a config key. 7 + 12 + 10 + 7 = 36 armor (raised to 9 + 12 + 11 + 8 = 40 on 2026-11-23, gear-tuning #2), but vanilla's `generic.armor`
   attribute is clamped to 30 (`RangedAttribute`, max 30, jar-checked). `ArmorCapMixin` overrides
   `RangedAttribute.sanitizeValue` / `getMaxValue` (SRG `m_6740_` / `m_147362_`; no refmap, so the `maxValue` field
   can't be shadowed) for `Attributes.ARMOR` only, using `[dragon_gear] armorCap` (default 50, range 30 to 1024; the
   default applies before the config loads). Damage reduction is unchanged: `CombatRules` still caps effective armor
-  at 20 (80 %); with dragon toughness 18, 36 armor holds that cap for hits up to about 104 damage (30 held it to 65).
+  at 20 (80 %); with dragon toughness 18, 40 armor holds that cap for hits up to about 130 damage (30 held it to 65).
   Toughness (18 of a 20 cap) is fine.
   FIXED 2026-11-01 (config only): scratch r1031 measured 33, because `DragonArmor.getAttributeModifiers` (DragonLoot 1.1.15,
   jar-checked) rebuilds armor, toughness and knockback resistance (toml value / 10) from `dragonloot-common.toml` on every call,
@@ -427,7 +427,7 @@ Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to
 - [x] **GR-01 Tool stats:** hover the echo, felsic and dragon pickaxe and sword -> damage and speed as in 2.2; all epic
   (purple name). `/dumpgear tools` matches the table. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-10).*
 - [ ] **GR-02 Armor stats:** wear a full felsic set -> 24 armor on the HUD; each piece's tooltip shows +4 Armor
-  Toughness. Full dragon set -> 36 armor (F13, cap 50); `/attribute @s minecraft:generic.armor get` gives 36.
+  Toughness. Full dragon set -> 40 armor (F13, cap 50); `/attribute @s minecraft:generic.armor get` gives 40.
   The bar draws extra rows past 20 (armor bar fix, backlog row 10). `/attribute @s minecraft:generic.armor_toughness get`
   gives 18 (4 x 4.5; dragonloot-common.toml, F13).
 - [x] **GR-03 Fireproof:** throw a felsic sword and an echo helmet into lava -> both survive. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-10).*

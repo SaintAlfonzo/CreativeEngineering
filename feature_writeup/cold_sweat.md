@@ -445,7 +445,10 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   summer -> rain below y192, snow from y192 up; desert never anything; a frozen biome snow everywhere. (`temperature
   #117`)
 - [ ] **CSW-22 Underground:** in lush caves -> 67.5 (source cave); dripstone caves -> 32.5; an ordinary cave under
-  plains in spring at y32 -> 32.5, at y-16 -> 40, at y-60 -> about 86 (source depth; read on a column whose biome at that y is not a Terralith cave, e.g. the world origin column is deep_caves and mantle_caves: check `cdevtest state` first); set `[temperature.underground]
+  plains in spring at y32 -> 32.5, at y-16 -> 40, at y-60 -> about 86 (source depth). Terralith fills
+  nearly every column with a cave biome at y-60, and `/locate biome` may name a point that stores another cave: pick a
+  moss or dripstone block with `/cdevtest spot ... biome=`, and read the depth values with `[temperature.underground]
+  caves` cut to one entry (unlisted biomes go by depth); set `[temperature.underground]
   fromSurface = false`, `/cdevreload elements` -> the line reads y48.
 - [ ] **CSW-23 Surface heights:** in a newly generated chunk `/elementstemp` shows a surface y near the ground (not
   the tree tops); restart -> the same value; in a chunk generated before this jar -> a value on first read, kept after a
@@ -514,8 +517,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-226 Comfortable equipment and leather (server):** a Wardrobe leather apron, brewing apron or fishing apron
   plus a Simple Hats explorer hat (or fez, fishing hat, bandana, dyeable bandana) in a snowy plains at night ->
   `/elementstemp` target 7.5 above the bare one (two pieces of a 15-point full set), never past 50; in a desert at noon
-  -> 7.5 below the bare one, never below 50. Full leather in the snowy plains -> 22.5 above the bare one, never past 67.5
-  (warm's hot edge), and in the desert no cooling (leather is warm clothing for chilly weather again, CS-194); a chef's
+  -> 7.5 below the bare one, never below 50. Full leather in the snowy plains -> 22.5 above the bare one, never past warm's
+  hot edge (75, CS-194), and in the desert no cooling (leather is warm clothing for chilly weather again, CS-194); a chef's
   hat and the Vinery apron act like leather. JEI on leather boots -> the "Warm clothing" page lists leather with the
   robes and earmuffs; JEI on a Wardrobe apron -> the "Cool clothing" page names comfortable equipment's pull.
   (`temperature #106`, CS-188, CS-194)
@@ -526,10 +529,12 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   the body falls about two thirds of a point a second for 15 seconds (CS-195), 10 points in all on top of its drift,
   never at once; in a snowy plains with the body at 20 -> about 30
   after 15 s; at 62 -> stops at 67.5 (warm's middle, not past it); a second sprout within the 15 s adds its 10 points
-  and the 15 s start again. (`temperature #102`, CS-137, CS-195)
+  and the 15 s start again (two in a row in the Nether: 95 -> about 75). The surroundings do not take the points back
+  while the pull runs; after it the body drifts home as usual. (`temperature #102`, CS-137, CS-195)
 - [ ] **CSW-229 Felsic per piece (server):** in a freezing place (5) with one Felsic helmet -> `/elementstemp` target a
-  quarter closer to chilly's cold edge (25) than with a manasteel helmet; two pieces -> half; four -> 25 and the body
-  never below 25. (`temperature #57`, `#90`, CS-135)
+  quarter closer to chilly's cold edge (25) than with a manasteel helmet; two pieces -> half; a full set
+  reads 50, the same as netherite (Felsic is in the epic armor family; owner, 2026-12-23), and the body never falls below
+  25. (`temperature #57`, `#90`, CS-135)
 - [ ] **CSW-230 Season gradient and day fluctuation (server):** temperate plains at y70, `/time set` to the third
   day before Early Summer (Serene Seasons `/season set`; the day before reads about 7.3 above 50, CS-138),
   `/elementstemp` at noon -> base about 1.5 above 50 plus the day
@@ -542,6 +547,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   Weathering's) hitting in melee at 50 -> 44, the same stray's hit while the player blocks with a shield -> no change
   (CS-209). Throwing snowballs as fast as possible -> one
   every 5 ticks (the hotbar slot shows the cooldown sweep); ice balls one every 10 ticks (`temperature #104`, CS-198).
+  An ice shard hurts only when a living mob or player threw it: summoned by hand it needs an `Owner`.
 - [ ] **CSW-232 Soul fire overlay (client, user check):** see testing/user_checks.md (`temperature #73`, CS-183).
 - [ ] **CSW-32 Inventory hover:** open the inventory, hover the icon -> body and surroundings levels and the Thermometer
   hint; put Cold Sweat's Thermometer in the inventory or the charm slot -> numbers in the client unit and the
@@ -753,8 +759,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   lit Creative Delight oven, Quark or keypad furnace -> 75. (`temperature #91`, CS-68, CS-139)
 - [ ] **CSW-85 Soul fire:** step into soul fire -> never set burning (no fire left after stepping out), a lowered blue
   soul fire overlay in first person instead of the fire overlay, damage reads as a hot floor ("discovered the floor
-  was lava"), Fire Resistance (shown as Fire Immunity) stops it; the body still cools toward warm. (`temperature #73`, CS-70,
-  CS-140)
+  was lava"), Fire Resistance (shown as Fire Immunity) stops it; the body still cools toward warm. It hurts 1 health a second, half the rate of fire (CS-140): with
+  `naturalRegeneration` off 100 ticks cost about 5 health; at 0 health NumaRevive downs the player for 30 s, then the
+  death message comes. (`temperature #73`, CS-70, CS-140)
 - [ ] **CSW-86 Heated water:** swim beside a magma block -> `/elementstemp` water burning; one block further hot, 2 to 3
   further warm; water with 1 stone block over lava hot, 2 to 3 blocks warm, 4 not heated; a cod in the burning water
   gets hot or burning effects. (`temperature #77`, CS-74)
@@ -797,11 +804,12 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   (read within 10 s, or with `[temperature.mobs] convertExtremeTicks` raised: after that it turns Frostbitten, a frozen
   mob with no effect);
   in a desert at noon -> hot (weaker hits), burning -> heat damage; no breath or sweat particles on mobs. A creeper at
-  cold acts chilly, at freezing cold, at burning comfortable (knockback table unchanged). Headless CSW-H16, CSW-H36.
+  cold acts chilly, at freezing cold, at burning comfortable (knockback table unchanged). The mob must stand in the open: under a roof, or with its feet
+  inside a block, the value is half a level nearer to 50 and the extremes are not reached. Headless CSW-H16, CSW-H36.
   (`temperature #78`, `#79`)
 - [ ] **CSW-94 Mob acclimation and clothes:** a new desert village -> some villagers wear Wardrobe desert boots,
   chestplate or leggings (savanna clothes in a savanna village), none take heat damage at noon; `/data get entity`
-  the acclimation readout shows at most 30 for villagers and 45 for animals. Headless CSW-H20, CSW-H36. (`temperature #79`, CS-75)
+  the acclimation readout shows at most 45 for villagers (CA-22) and for animals. Headless CSW-H20, CSW-H36. (`temperature #79`, CS-75, CA-22)
 - [ ] **CSW-95 Reading interval:** a zombie walked from a calm plains to the edge of a lava pool takes up to 15 s to get
   its new level effect; once beside the lava, on snow or 2 levels out its effect follows changes within 3 s. Headless
   CSW-H37.
@@ -809,8 +817,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-96 Witch hats:** JEI lists the Apprentice, Gold, Amethyst and Diamond Witch Hats (Creative Atmosphere) with
   smithing recipes (apprentice hat + gold ingot, amethyst shard or diamond) and no crafting recipe; worn in third person
   each shows Witch Mobility's pointed hat in its colors; tooltips "10% less magic damage" (apprentice) and "25% less
-  magic damage" (master), armor 2; splash a Potion of Harming on yourself with and without the hat -> less damage with
-  it. Kill witches with Looting III -> an apprentice hat now and then. An old world with Witch Mobility hats in a chest
+  magic damage" (master), armor 1 (apprentice), 2 (gold, amethyst) and 3 (diamond); splash a Potion of Harming on yourself with and without the hat -> less damage with
+  it (Instant Damage 6: 6 bare, 5.4 with the apprentice hat, 4.5 with a master hat); poison and wither ticks are thinned
+  instead, one tick in ten or in four does nothing. A witch drops the hat it wears 5% of the time. An old world with Witch Mobility hats in a chest
   loads them as these hats. Headless: MobRulesTest witchHats (CSW-H36). (`temperature #81`, CS-75, CS-147, CS-148)
 - [ ] **CSW-97 Pack icicle weapon:** JEI search `icicle` shows Immersive Weathering's Icicle, no Sharp Icicle; hover the
   icicle -> "When in Main Hand: 3.5 Attack Damage, 2 Attack Speed" and a durability bar after the first hit; 8 hits on a
@@ -820,13 +829,14 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   registers the sharp icicle, CS-204). Spawn 50 Frostbitten in a snowy plains -> about 20 hold an icicle, about 12 an ice
   ball. Strays naturally spawned in a frozen biome over a night -> about 1 in 20 holds an icicle instead of a bow.
   (`temperature #85`, CS-82, CS-89, CS-149)
-- [ ] **CSW-98 Pillager and witch cold gear:** in a snowy taiga, `/summon` each of pillager, vindicator, evoker,
-  illusioner and witch, wait 15 s for the first reading -> `/data get entity @e[type=pillager,limit=1] ArmorItems` lists
-  leather boots, chestplate and leggings dyed (feet 5188377, chest 3743262, legs 1976874); vindicator chest and legs
-  only; evoker and illusioner Immersive Armors robe chestplate and leggings; witch leather boots, chestplate and
-  leggings dyed 3151693, head empty (or its hat). None of them draw the armor. Kill 30 pillagers -> a dyed piece now
-  and then (8.5% a slot). In a plains biome they get nothing. Headless CSW-H38. Client check: each mob beside its dyed
-  drops (CS-121, user_checks.md CSW-98). (`temperature #80`, CS-75, CS-150)
+- [ ] **CSW-98 Raider and witch gear:** in any biome (a snowy taiga and a plains), `/summon` each of pillager,
+  vindicator, evoker, illusioner and witch, wait 15 s for the first reading -> `/data get entity
+  @e[type=pillager,limit=1] ArmorItems` lists the dyed set of that mob, the same in both biomes (every piece worn from the
+  spawn in every biome, CS-121, CS-175): pillager leather boots, leggings and chestplate (feet 5188377, legs 1976874,
+  chest 3743262), head empty; vindicator leather boots, leggings and chestplate; evoker and illusioner Immersive Armors
+  robe leggings and chestplate; witch robe boots, leggings and chestplate dyed 3151693 and its hat. None of them draw the
+  armor. Kill 30 pillagers -> a dyed piece now and then (8.5% a slot). Headless CSW-H38. Client check: each mob beside its
+  dyed drops (user_checks.md CSW-98). (`temperature #80`, CS-75, CS-121, CS-150, CS-175)
 - [ ] **CSW-234 Flesh and heat scales (CS-201, CS-211):** `/summon` a piglin and a Biomancy flesh blob in a basalt
   deltas biome (hot) and in a Visceral Heap (warm), wait 15 s each (`/effect` list via `/data get entity`): in the
   deltas the piglin has no level effect and shows neither sweat nor breath, the blob the warm level effect
@@ -854,11 +864,14 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   -> snow; Mid Spring midnight -> rain; a taiga (cold) at Mid Spring midnight -> snow, at noon -> rain; `/elementstemp`
   in a plains at Mid Winter noon reads cold (24.9, not chilly) while it snows; flying up over a plains in Mid Summer ->
   rain to y319, snow from y320; over a taiga snow from y192; a desert and a badlands -> nothing in any season; a savanna
-  -> rain only in Mid Wet. `terralith:mountain_steppe` snows like a taiga, `terralith:skylands` like a plains.
+  -> rain only in Mid Wet. Terralith generates neither `terralith:mountain_steppe` nor plain `terralith:skylands`:
+  check their season tags instead (`/cdevtest tag biome creativeatmosphere:seasons/cold` holds the steppe,
+  `seasons/temperate` the skylands).
   Headless CSW-H55. (`temperature #117`)
 - [ ] **CSW-238 Pits and caves (server, CS-197):** dig a 3x3 shaft from y64 to y0 in a plains in Mid Winter rain ->
-  snow falls down to y16 and nothing below; snow layers form on ledges down to y32, none on the y20 ledge; in Mid
-  Summer the same shaft gets rain down to y16. A cave open to the sky at y48 or above (a ravine down into a lush,
+  snow falls down to y16 and nothing below; snow layers form on ledges down to y32, none on the y20 ledge, also where
+  the shaft runs through a cave biome (the usual case: Terralith's deep caves lie under most plains); in Mid Summer the
+  same shaft gets rain down to y16. A cave open to the sky at y48 or above (a ravine down into a lush,
   Terralith ice, andesite or fungal cave) -> what falls is the surface biome's answer (snow in a plains column in Mid
   Winter, rain in Mid Summer), whatever the cave's value (CS-214); `/elementstemp` underground in a covered andesite
   cave reads the depth value, in a fungal cave 50 (comfortable, CS-214). `config/creativeatmosphere-common.toml`
@@ -907,8 +920,8 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 - [ ] **CSW-240 Rare ice in ice caves, not freezing water (server, CS-159, CS-216):** a new world, `/locate biome
   terralith:cave/ice_caves`, explore several ice cave chunks -> now and then a rare ice block (items frozen inside) in
   the packed ice lining or a crevasse's ice, as often as in other ice; `latest.log` lists the pack
-  `frostbittenbackport+immersive_weathering+rare_ice+terralith` as on. Freezing water: set `probabilityOfRareIce=300`
-  in `config/rare-ice.properties`, restart, let a 16x16 pond in a snowy plains freeze (`/gamerule randomTickSpeed
+  `frostbittenbackport+immersive_weathering+rare_ice+terralith` as on. Freezing water: set `probabilityOfRareIce=256`
+  (the most the mod takes; a higher value fails the world load) in `config/rare-ice.properties`, restart, let a 16x16 pond in a snowy plains freeze (`/gamerule randomTickSpeed
   300`) -> every frozen block is plain ice (rare ice comes from worldgen only, CS-216); set the value back to 3.
   (`mod-integration #162`)
 

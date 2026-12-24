@@ -1,0 +1,666 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 part 2 (2026-12-23): players, mobs and TNT for TODO rows of perf/runs/r1224/part2.csv that had no
+# server row, and today's copies of SQ-TN-14, SQ-TN-41, SQ-W2E-10 and SQ-OB-09 (same ids, r1224 wins over the older copy).
+# Written from the writeups, not booted. Group A superflat (floor top y -61), own area x 240512 to 240895, z 36000 to
+# 36031, one strip per row; the copies keep their old areas. SQ-CMP-80 needs a real player death (modset nonumarevive).
+
+@@section 1
+@@title r1224 part 2: gear, curios, effects and mobs (mining level, robes, elytra slot, quiver, Fleet-Footed, undead and villager clothes, rabbits)
+@@family server/player/gear
+@@feature gear_tuning
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativeequipment creativecompat creativecommon creativeatmosphere creativedevtools
+@@sources feature_writeup/gear_tuning.md feature_writeup/creative_compat.md feature_writeup/curios_slots.md feature_writeup/cold_sweat.md
+@@code kubejs/startup_scripts development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-GR-53 | Dragon and echo pickaxes mine every level: obsidian, ancient debris and a block of #forge:needs_netherite_tool; a diamond pickaxe is the control
+@group A
+@commands a test datapack puts sea lanterns into the (empty) `#forge:needs_netherite_tool`; a bot breaks one, an obsidian and an ancient debris with the dragon, the echo and an iron pickaxe
+@pass dragon and echo drop all three blocks; iron drops neither obsidian nor debris (gear_tuning.md F4: dragon level 4, as echo). LOOK: what the iron pickaxe drops of the tagged block (F4: unsorted tiers use vanilla's check)
+@fails tune_tools.js miningLevel of the dragon tools (4) or of the echo tools
+@from GR-05 SQ-GR-46 gear/tuning #3
+pace 0.5
+shell mkdir -p world/datapacks/p2gr53/data/forge/tags/blocks && printf '{"pack":{"pack_format":10,"description":"p2gr53"}}' > world/datapacks/p2gr53/pack.mcmeta && printf '{"values":["minecraft:gilded_blackstone"]}' > world/datapacks/p2gr53/data/forge/tags/blocks/needs_netherite_tool.json
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 5
+> datapack enable "file/p2gr53"
+sleep 25
+> cdevtest tag block forge:needs_netherite_tool
+expect verb=tag kind=block tag=forge:needs_netherite_tool n=[1-9]\d* ids=\S*minecraft:gilded_blackstone
+> forceload add 240512 36000 240543 36031
+sleep 2
+> say GR53 dragon
+> setblock 240520 -60 36008 minecraft:obsidian
+> cdevtest break 240520 -60 36008 held=dragonloot:dragon_pickaxe
+> setblock 240520 -60 36008 minecraft:ancient_debris
+> cdevtest break 240520 -60 36008 held=dragonloot:dragon_pickaxe
+> setblock 240520 -60 36008 minecraft:gilded_blackstone
+> cdevtest break 240520 -60 36008 held=dragonloot:dragon_pickaxe
+> say GR53 echo
+> setblock 240520 -60 36008 minecraft:obsidian
+> cdevtest break 240520 -60 36008 held=creativeequipment:echo_pickaxe
+> setblock 240520 -60 36008 minecraft:ancient_debris
+> cdevtest break 240520 -60 36008 held=creativeequipment:echo_pickaxe
+> setblock 240520 -60 36008 minecraft:gilded_blackstone
+> cdevtest break 240520 -60 36008 held=creativeequipment:echo_pickaxe
+count verb=break drops=minecraft:obsidian:1\b == 2
+count verb=break drops=minecraft:ancient_debris:1\b == 2
+count verb=break drops=minecraft:(gilded_blackstone:1|gold_nugget:\d)\b == 2
+> say GR53 iron
+> setblock 240520 -60 36008 minecraft:obsidian
+> cdevtest break 240520 -60 36008 held=minecraft:iron_pickaxe
+> setblock 240520 -60 36008 minecraft:ancient_debris
+> cdevtest break 240520 -60 36008 held=minecraft:iron_pickaxe
+> setblock 240520 -60 36008 minecraft:gilded_blackstone
+> cdevtest break 240520 -60 36008 held=minecraft:iron_pickaxe
+count verb=break drops=minecraft:(obsidian|ancient_debris):1\b == 4
+look after `GR53 iron`: the drops of the gilded blackstone line (the tag only counts for sorted tiers, F4)
+> datapack disable "file/p2gr53"
+shell rm -rf world/datapacks/p2gr53
+sleep 25
+> setblock 240520 -60 36008 minecraft:air
+> forceload remove 240512 36000 240543 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-CSW-249 | Robe and Divine armor: defense 1/3/2/1 and 2/6/5/2, no toughness; magic damage cut 15 % and 25 % per piece, multiplied
+@family server/player/gear
+@feature cold_sweat gear_tuning
+@group A
+@commands `attrs` of the eight pieces; four survival bots (bare, robe hood, full robe, full Divine) take Instant Damage I (6 magic damage) once
+@pass robe armor 1 / 3 / 2 / 1 and Divine 2 / 6 / 5 / 2 (head, chest, legs, feet), no toughness or knockback resistance; health after the hit 14.0 bare, 14.9 with the hood, about 16.87 in the full robe (48 % off), about 18.10 in full Divine (68 % off) (temperature #92, CS-181). The undead cut and Smite are RobeNumbersTest; tooltips are a client look (CSW-104)
+@fails ImmersiveArmorMaterialMixin, RobeNumbers
+@from CSW-104 temperature #92
+pace 0.5
+> cdevtest attrs immersive_armors:robe_helmet
+> cdevtest attrs immersive_armors:robe_chestplate
+> cdevtest attrs immersive_armors:robe_leggings
+> cdevtest attrs immersive_armors:robe_boots
+count verb=attrs slot=(head|feet) attribute=minecraft:generic.armor op=ADDITION amount=1$ == 2
+expect verb=attrs slot=chest attribute=minecraft:generic.armor op=ADDITION amount=3$
+expect verb=attrs slot=legs attribute=minecraft:generic.armor op=ADDITION amount=2$
+> cdevtest attrs immersive_armors:divine_helmet
+> cdevtest attrs immersive_armors:divine_chestplate
+> cdevtest attrs immersive_armors:divine_leggings
+> cdevtest attrs immersive_armors:divine_boots
+count verb=attrs slot=(head|feet) attribute=minecraft:generic.armor op=ADDITION amount=2$ == 2
+expect verb=attrs slot=chest attribute=minecraft:generic.armor op=ADDITION amount=6$
+expect verb=attrs slot=legs attribute=minecraft:generic.armor op=ADDITION amount=5$
+reject verb=attrs slot=\S+ attribute=minecraft:generic.(armor_toughness|knockback_resistance) op=\S+ amount=(?!0(\.0*)?$)
+> gamerule naturalRegeneration false
+> forceload add 240544 36000 240575 36031
+sleep 2
+> pbot spawn rb0 240550.5 -60 36008.5 minecraft:overworld survival
+> pbot spawn rb1 240554.5 -60 36008.5 minecraft:overworld survival
+> pbot spawn rb4 240558.5 -60 36008.5 minecraft:overworld survival
+> pbot spawn rbd 240562.5 -60 36008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to rbd 30
+sleep 3
+> clear rb0
+> clear rb1
+> clear rb4
+> clear rbd
+> effect clear rb0
+> effect clear rb1
+> effect clear rb4
+> effect clear rbd
+> pbot vulnerable rb0 on
+> pbot vulnerable rb1 on
+> pbot vulnerable rb4 on
+> pbot vulnerable rbd on
+> item replace entity rb1 armor.head with immersive_armors:robe_helmet
+> item replace entity rb4 armor.head with immersive_armors:robe_helmet
+> item replace entity rb4 armor.chest with immersive_armors:robe_chestplate
+> item replace entity rb4 armor.legs with immersive_armors:robe_leggings
+> item replace entity rb4 armor.feet with immersive_armors:robe_boots
+> item replace entity rbd armor.head with immersive_armors:divine_helmet
+> item replace entity rbd armor.chest with immersive_armors:divine_chestplate
+> item replace entity rbd armor.legs with immersive_armors:divine_leggings
+> item replace entity rbd armor.feet with immersive_armors:divine_boots
+sleep 2
+> effect give rb0 minecraft:instant_damage 1 0 true
+> effect give rb1 minecraft:instant_damage 1 0 true
+> effect give rb4 minecraft:instant_damage 1 0 true
+> effect give rbd minecraft:instant_damage 1 0 true
+sleep 1
+> data get entity rb0 Health
+> data get entity rb1 Health
+> data get entity rb4 Health
+> data get entity rbd Health
+expect rb0 has the following entity data: 14\.0f
+expect rb1 has the following entity data: 14\.(89|9)\d*f
+expect rb4 has the following entity data: 16\.8[678]\d*f
+expect rbd has the following entity data: 18\.1\d*f
+look rbd at 20.0 = Divine's charged deflect took the hit (every 30 s): hit it again and judge that read
+> pbot remove rb0
+> pbot remove rb1
+> pbot remove rb4
+> pbot remove rbd
+> gamerule naturalRegeneration true
+> forceload remove 240544 36000 240575 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CMP-79 | An elytra in the back curio slot stays there over a tag reload and a rejoin
+@group A
+@feature creative_compat curios_slots
+@commands a vanilla elytra put in a bot's back slot, `/reload`, the bot taken out and back in; the slot, the inventory and the ground read each time; the same with Customizable Elytra
+@pass the elytra is in the Curios data after both, none in the inventory or on the ground (creative_compat.md: a worn elytra no longer counts itself as a second one). Client twin CQ-CMP-56b
+@fails ElytraSlotCanEquipMixin / CustomizableElytraCanEquipMixin (Curios re-runs canEquip on load and tag reload)
+@from creative-compat-publish #38
+pace 0.5
+> forceload add 240576 36000 240607 36031
+sleep 2
+> pbot spawn elya 240584.5 -60 36008.5 minecraft:overworld survival
+> pbot spawn elyb 240592.5 -60 36008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to elyb 30
+sleep 3
+> clear elya
+> clear elyb
+> curios replace back 0 elya with minecraft:elytra
+> curios replace back 0 elyb with customizableelytra:customizable_elytra
+sleep 2
+> data get entity elya ForgeCaps."curios:inventory"
+> data get entity elyb ForgeCaps."curios:inventory"
+expect elya has the following entity data: .*"?minecraft:elytra"?
+expect elyb has the following entity data: .*"?customizableelytra:customizable_elytra"?
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 5
+> say CMP79 after the reload
+> data get entity elya ForgeCaps."curios:inventory"
+> data get entity elyb ForgeCaps."curios:inventory"
+> pbot remove elya
+> pbot remove elyb
+sleep 4
+> pbot spawn elya 240584.5 -60 36008.5 minecraft:overworld survival
+> pbot spawn elyb 240592.5 -60 36008.5 minecraft:overworld survival
+sleep 6
+> say CMP79 after the rejoin
+> data get entity elya ForgeCaps."curios:inventory"
+> data get entity elyb ForgeCaps."curios:inventory"
+count elya has the following entity data: .*minecraft:elytra == 3
+count elyb has the following entity data: .*customizableelytra:customizable_elytra == 3
+> clear elya minecraft:elytra 0
+> clear elyb customizableelytra:customizable_elytra 0
+count No items were found on player ely[ab] == 2
+> cdevtest items 240588 -60 36008 12
+reject verb=items items=\S*elytra
+> pbot remove elya
+> pbot remove elyb
+> forceload remove 240576 36000 240607 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CS-10 | Quiver slot opens with a belt and gives its quiver back; aprons and the chiton are worn in the body slot and in the chest armor slot; an MCA villager keeps an apron
+@group A
+@feature curios_slots cold_sweat
+@commands `curios list` of a bot without and with a Botania belt; a quiver put in the new slot, the belt taken out; three aprons and the chiton in the body tag and in the chest armor slot; an apron on an MCA villager for 15 s
+@pass no quiver slot without a belt, one with it; the quiver is back in the inventory when the belt goes (CSW-108, CS-180: the fletcher's belt was dropped); aprons and chiton in `curios:body`, each stays in the chest slot (CSW-106); the villager still has the apron and none lies on the ground
+@fails QuiverSlot / QuiverSlotRules; curiostags.js body; the villager clothes code. Shift-click order and drawing need a client: CQ-CSW-106, CQ-CSW-108
+@from CSW-106 CSW-108 temperature #101
+pace 0.5
+> cdevtest tag item curios:body
+expect verb=tag kind=item tag=curios:body .*wardrobe:brewing_apron,\S*wardrobe:chiton,\S*wardrobe:fishing_apron,\S*wardrobe:leather_apron\b
+> forceload add 240608 36000 240639 36031
+sleep 2
+> pbot spawn cs10 240616.5 -60 36008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cs10 30
+sleep 3
+> clear cs10
+> curios clear cs10
+sleep 1
+> say CS10 no belt
+> data get entity cs10 ForgeCaps."curios:inventory"
+> curios replace belt 0 cs10 with botania:travel_belt
+sleep 2
+> say CS10 belt
+> curios replace quiver 0 cs10 with supplementaries:quiver
+sleep 1
+> data get entity cs10 ForgeCaps."curios:inventory"
+expect cs10 has the following entity data: .*supplementaries:quiver
+> curios replace belt 0 cs10 with minecraft:air
+sleep 2
+> say CS10 belt out
+> clear cs10 supplementaries:quiver 0
+expect Found 1 matching items? on player cs10\b
+> data get entity cs10 ForgeCaps."curios:inventory"
+count cs10 has the following entity data: .*supplementaries:quiver == 1
+> item replace entity cs10 armor.chest with wardrobe:leather_apron
+sleep 1
+> data get entity cs10 Inventory[{Slot:102b}].id
+> item replace entity cs10 armor.chest with wardrobe:fishing_apron
+sleep 1
+> data get entity cs10 Inventory[{Slot:102b}].id
+> item replace entity cs10 armor.chest with wardrobe:brewing_apron
+sleep 1
+> data get entity cs10 Inventory[{Slot:102b}].id
+> item replace entity cs10 armor.chest with wardrobe:chiton
+sleep 1
+> data get entity cs10 Inventory[{Slot:102b}].id
+count cs10 has the following entity data: "wardrobe:(leather_apron|fishing_apron|brewing_apron|chiton)" == 4
+> summon mca:male_villager 240628.5 -60 36020.5 {PersistenceRequired:1b,Tags:["cs10v"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 3
+> item replace entity @e[tag=cs10v,limit=1] armor.chest with wardrobe:fishing_apron
+sleep 15
+> cdevtest entities 240628 -60 36020 5 type=mca:male_villager nbt
+expect verb=entities type=mca:male_villager .*wardrobe:fishing_apron
+> cdevtest items 240628 -60 36020 8 keep
+reject verb=items items=\S*wardrobe:fishing_apron
+> kill @e[tag=cs10v]
+> kill @e[type=minecraft:item,x=240628,y=-60,z=36020,distance=..10]
+> pbot remove cs10
+> forceload remove 240608 36000 240639 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-112 | Fleet-Footed holds a hidden Feather Feet, gone when Fleet-Footed ends
+@family server/player/effects
+@feature effects
+@group A
+@commands Fleet-Footed for 60 s on a bot: effects read; Fleet-Footed cleared: read; Fleet-Footed for 3 s left to run out: read
+@pass both effects while it runs, Feather Feet with ShowIcon and ShowParticles 0b; neither after the clear nor after it ran out (food-tuning #65)
+@fails HeldEffectParts PART_IDS alexsmobs:fleet_footed
+@sources feature_writeup/effects.md
+@from food-tuning #65
+pace 0.5
+> forceload add 240640 36000 240655 36015
+sleep 2
+> pbot spawn ff112 240648.5 -60 36008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ff112 30
+sleep 3
+> effect clear ff112
+> effect give ff112 alexsmobs:fleet_footed 60 0
+sleep 1
+> cdevtest player ff112
+> data get entity ff112 ActiveEffects
+expect verb=player name=ff112 effects=\S*alexsmobs:fleet_footed
+expect verb=player name=ff112 effects=\S*botania:feather_feet
+look the ActiveEffects entry of botania:feather_feet has ShowIcon: 0b and ShowParticles: 0b
+> effect clear ff112 alexsmobs:fleet_footed
+sleep 1
+> say RPI112 cleared
+> cdevtest player ff112
+> effect give ff112 alexsmobs:fleet_footed 3 0
+sleep 6
+> cdevtest player ff112
+count verb=player name=ff112 effects=\S*(fleet_footed|feather_feet) == 1
+> pbot remove ff112
+> forceload remove 240640 36000 240655 36015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|effect)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## CSW-107 | Undead clothes: Frostbitten and Parched wear them at the zombies' rates, cosmetics drop one time in four, wither skeletons and zombified piglins wear none
+@family server/entities/mobs
+@feature cold_sweat
+@group A
+@odds 0.03 400
+# the Parched is registered (FBRegistry) but newer than the entity dump, hence `execute ... run summon`
+@commands 400 Frostbitten and 400 Parched, 200 wither skeletons and 200 zombified piglins summoned; heads and chests counted, the drop chance of worn hats read
+@pass Frostbitten and Parched: about 3 % hats and 1 to 2 % chests (4 to 25 of 400 hats each, as SQ-ATM-21 for zombies; the rates of 2026-12-16, user_checks.md still says a quarter); a worn cosmetic hat has ArmorDropChances 0.25; wither skeletons and piglins 0 of either
+@fails UndeadClothes.dress (`undeadDresses` ids from MobParams), MobRules.UNDEAD_*
+@from CSW-107 temperature #97
+pace 0
+> forceload add 240656 36000 240671 36015
+sleep 2
+> gamerule maxEntityCramming 0
+> gamerule doMobSpawning false
+> time set midnight
+> season set MID_WINTER
+repeat 400
+> summon frostbittenbackport:frostbitten 240660.5 -60 36004.5 {Tags:["ucf","uc"],NoAI:1b,PersistenceRequired:1b}
+> execute positioned 240666.5 -60 36004.5 run summon frostbittenbackport:parched ~ ~ ~ {Tags:["ucp","uc"],NoAI:1b,PersistenceRequired:1b}
+end
+repeat 200
+> summon minecraft:wither_skeleton 240660.5 -60 36011.5 {Tags:["ucw","uc"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:zombified_piglin 240666.5 -60 36011.5 {Tags:["ucz","uc"],NoAI:1b,PersistenceRequired:1b}
+end
+sleep 8
+pace 0.5
+> execute as @e[tag=uc] if data entity @s ArmorItems[3].id run tag @s add uchat
+> execute as @e[tag=uc] if data entity @s ArmorItems[2].id run tag @s add ucchest
+> say UC all frostbitten, parched, wither, piglin
+> execute if entity @e[tag=ucf]
+> execute if entity @e[tag=ucp]
+> execute if entity @e[tag=ucw]
+> execute if entity @e[tag=ucz]
+> say UC hats frostbitten, parched
+> execute if entity @e[tag=ucf,tag=uchat]
+> execute if entity @e[tag=ucp,tag=uchat]
+> say UC chests frostbitten, parched
+> execute if entity @e[tag=ucf,tag=ucchest]
+> execute if entity @e[tag=ucp,tag=ucchest]
+> execute if entity @e[tag=ucw,tag=uchat] run say UCNETHERHAT
+> execute if entity @e[tag=ucz,tag=uchat] run say UCNETHERHAT
+> execute if entity @e[tag=ucw,tag=ucchest] run say UCNETHERHAT
+> execute if entity @e[tag=ucz,tag=ucchest] run say UCNETHERHAT
+reject \] UCNETHERHAT$
+> execute as @e[tag=uchat] run data get entity @s ArmorItems[3].id
+> execute as @e[tag=uchat] run data get entity @s ArmorDropChances[3]
+count Test passed, count: (200|400)\b >= 4
+look `UC all` 400, 400, 200, 200; hats 4 to 25 each, chests 1 to 15 each; the hat ids are winter cosmetics (fox hats, frontier cap) with a drop chance of 0.25, vanilla metal helmets (0.085) are the game's own
+> kill @e[tag=uc]
+sleep 2
+> kill @e[type=minecraft:item,x=240664,y=-60,z=36008,distance=..30]
+> gamerule maxEntityCramming 24
+> season set MID_SPRING
+> time set noon
+> forceload remove 240656 36000 240671 36015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## CSW-103 | Villager job clothes: nitwits wear a flower crown about one time in four, fletchers, farmers and butchers their job gear
+@family server/entities/mobs
+@feature cold_sweat
+@group A
+@odds 0.25 60
+@commands 60 nitwits, 30 fletchers and 30 farmers (MCA villagers) summoned in mild weather, 20 s of ticks, their clothes read from the NBT
+@pass 6 to 26 of the 60 nitwits wear a Floral Enchantment crown (25 %, CS-176); some fletchers a fletcher's hat, some farmers a farmer's hat or winemaker piece. The chiton needs a hot biome: desert village row CSW-94; the look of the pieces is CQ-CSW-103
+@fails MobTemperature.init villager clothes, MobRules job gear table (`nitwit` 0.25)
+@from CSW-103 temperature #98
+pace 0
+> season set MID_SPRING
+> time set noon
+> weather clear 1000000
+> gamerule maxEntityCramming 0
+> forceload add 240672 36000 240703 36031
+sleep 2
+repeat 30
+> summon mca:male_villager 240680.5 -60 36008.5 {PersistenceRequired:1b,Tags:["vcn","vc"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],VillagerData:{profession:"minecraft:nitwit",level:1,type:"minecraft:plains"}}
+> summon mca:female_villager 240680.5 -60 36008.5 {PersistenceRequired:1b,Tags:["vcn","vc"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],VillagerData:{profession:"minecraft:nitwit",level:1,type:"minecraft:plains"}}
+> summon mca:male_villager 240690.5 -60 36008.5 {PersistenceRequired:1b,Tags:["vcf","vc"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],VillagerData:{profession:"minecraft:fletcher",level:2,type:"minecraft:plains"},Xp:20}
+> summon mca:male_villager 240680.5 -60 36022.5 {PersistenceRequired:1b,Tags:["vca","vc"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],VillagerData:{profession:"minecraft:farmer",level:2,type:"minecraft:plains"},Xp:20}
+end
+pace 0.5
+sleep 20
+> cdevtest entities 240680 -60 36008 3 type=#zq:villagers nbt
+> cdevtest entities 240690 -60 36008 3 type=#zq:villagers nbt
+> cdevtest entities 240680 -60 36022 3 type=#zq:villagers nbt
+count verb=entities type=mca:\w+_villager .*floralench:\w+_crown >= 6
+count verb=entities type=mca:\w+_villager .*floralench:\w+_crown <= 26
+expect verb=entities type=mca:\w+_villager .*wardrobe:fletchers_hat_helmet
+expect verb=entities type=mca:\w+_villager .*(wardrobe:farmers_hat_helmet|vinery:(straw_hat|vinemaker_\w+))
+> kill @e[tag=vc]
+sleep 1
+> kill @e[type=minecraft:item,x=240686,y=-60,z=36014,distance=..30]
+> gamerule maxEntityCramming 24
+> forceload remove 240672 36000 240703 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-OB-09 | No killer rabbit babies: 25 pairs bred four times, about 100 births
+@family server/entities/mobs
+@feature mob_block_tweaks
+@group A
+@odds 0.05 100
+@commands the config line; 50 grown rabbits in a glass pen put in love four times; births and killer rabbits (RabbitType 99) counted
+@pass `chanceBabyRabbitIsKiller` 0.0; at least 60 babies and no RabbitType 99
+@fails config/breedablekillerrabbit.json5 not read at boot
+@from mobs/tweaks #24
+# r1224: the older copy (group B, one round, about 25 births, the config line never judged) replaced by this one
+pace 0.3
+shell grep -E 'chanceBabyRabbitIsKiller"?\s*:\s*0(\.0+)?\b' config/breedablekillerrabbit.json5
+> gamerule maxEntityCramming 0
+> gamerule doMobSpawning false
+> forceload add 240704 36000 240719 36015
+sleep 2
+> fill 240705 -61 36001 240718 -57 36014 minecraft:glass hollow
+pace 0
+repeat 50
+> summon minecraft:rabbit 240712 -60 36008 {Age:0,RabbitType:0,PersistenceRequired:1b,Tags:["ob9a"]}
+end
+pace 0.5
+repeat 4
+> execute as @e[tag=ob9a] run data merge entity @s {InLove:600,Age:0}
+sleep 25
+end
+> say OB09 babies
+> execute if entity @e[type=minecraft:rabbit,x=240712,y=-59,z=36008,distance=..14,tag=!ob9a]
+expect Test passed, count: ([6-9]\d|1\d\d)\b
+> execute if entity @e[type=minecraft:rabbit,x=240712,y=-59,z=36008,distance=..14,nbt={RabbitType:99}] run say OB09KILLER
+reject \] OB09KILLER$
+> kill @e[type=minecraft:rabbit,x=240712,y=-59,z=36008,distance=..14]
+> fill 240705 -61 36001 240718 -61 36014 minecraft:grass_block
+> fill 240705 -60 36001 240718 -57 36014 minecraft:air
+> gamerule maxEntityCramming 24
+> forceload remove 240704 36000 240719 36015
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 2
+@@title r1224 part 2: TNT shrapnel config and shield, items in lava (copies of older rows for today's config file and rulings)
+@@family server/entities/gameplay
+@@feature tnt_shrapnel
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativeatmosphere creativeequipment creativedevtools
+@@sources feature_writeup/tnt_shrapnel.md feature_writeup/item_physics.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java
+@@prep difficulty=normal spawn-monsters=false
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-TN-14 | Config: count 64, maxDistance 30, item flint gives a denser, longer flint burst; enabled false gives none
+@family server/entities/gameplay
+@group A
+@commands `[shrapnel] count = 64`, `maxDistance = 30`, `item = "minecraft:flint"`, the own config watcher reloads, a primed TNT; then `enabled = false`, reload, another; all set back
+@pass first burst: 64 pieces, some farther than 13 blocks, the item in their NBT is flint; second: no pieces
+@fails `AtmosphereConfig` [shrapnel] read per call (`ShrapnelSpawner`)
+@from TN-08
+# r1224: the section moved from Compat's file to Creative Atmosphere's; `maxNearby` (32) would cut 64 pieces, so it is 0 here
+pace 1
+> gamerule doMobSpawning false
+> forceload add 53040 53000 53103 53063
+sleep 2
+shell for kv in "maxNearby 0" "count 64" "maxDistance 30.0" 'item "minecraft:flint"'; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel $kv; done
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
+> summon minecraft:tnt 53072.5 -40 53032.5 {Fuse:20}
+pace 0
+sleep 3
+> cdevtest entities 53072 -40 53032 40 type=creativeatmosphere:shrapnel nbt
+sleep 5
+> say S4TN08 far
+> cdevtest entities 53072 -40 53032 40 type=creativeatmosphere:shrapnel
+pace 2
+expect verb=entities n=64\b by_type=creativeatmosphere:shrapnel
+look the nbt lines name minecraft:flint; after `S4TN08 far` pieces sit 13 to 30 blocks out (flight past the old 12)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel enabled false
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
+sleep 1
+> summon minecraft:tnt 53056.5 -40 53056.5 {Fuse:20}
+pace 0
+sleep 3
+> say S4TN08 off
+> cdevtest entities 53056 -40 53056 20 type=creativeatmosphere:shrapnel
+pace 2
+expect verb=entities n=0 by_type=-
+shell for kv in "enabled true" "maxNearby 32" "count 24" "maxDistance 12.0" 'item "minecraft:iron_nugget"'; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel $kv; done
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
+> forceload remove 53040 53000 53103 53063
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-TN-41 | Shrapnel against a raised iron shield; TNT item in a campfire
+@family server/blocks/gameplay
+@feature tnt_shrapnel
+@group A
+@commands bot with an iron shield raised facing a TNT; a TNT item thrown into a lit campfire next to a bot
+@pass TN-04: shrapnel blocked with the shield sound, 60 % of each hit gets through (iron physical 40 %); TN-13: the item blast hurts about half as much, same push
+@sources feature_writeup/tnt_shrapnel.md
+@code development/creativeAtmosphere/src/main
+@from TN-04 TN-13
+@reviewed 2026-12-23
+# shrapnel dials: config/creativeatmosphere-common.toml [shrapnel] count (24), maxDistance (12), damage (3),
+# itemBlastDamageFactor (0.5) (AtmosphereConfig.java); the iron shield is minecraft:shield (physical 40 %, shields.md).
+# Raise: off-hand shield + `pbot useitem NAME off 400` (r1204 w3_play.qb SQ-W3G-07). TN-04 runs with count 256 so
+# both bots 10 blocks out (outside the blast, inside the shrapnel reach) take hits; TN-13 with count 0 so only the
+# blast hurts: a TNT item burnt on a lit campfire against a primed TNT, each 5 blocks from a bot
+# r1224: `maxNearby` (32 pieces round a burst) would cut the 256, so it is 0 while the count is raised
+pace 0.5
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel count 256
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel maxNearby 0
+restart
+> gamerule doMobSpawning false
+> forceload add 12064 12640 12111 12687
+sleep 2
+> fill 12064 -61 12640 12111 -61 12687 minecraft:stone
+> fill 12064 -60 12640 12111 -50 12687 minecraft:air
+# TN-04: shielded bot east of the TNT facing it, bare bot west, both 10 blocks out
+> pbot spawn tn41a 12097.5 -60 12663.5 minecraft:overworld survival
+> pbot spawn tn41b 12077.5 -60 12663.5 minecraft:overworld survival
+sleep 3
+> clear tn41a
+> clear tn41b
+> pbot pickup tn41a off
+> pbot pickup tn41b off
+> pbot vulnerable tn41a on
+> pbot vulnerable tn41b on
+> effect give tn41a minecraft:health_boost 120 9 true
+> effect give tn41b minecraft:health_boost 120 9 true
+> effect give tn41a minecraft:instant_health 1 10 true
+> effect give tn41b minecraft:instant_health 1 10 true
+> pbot inv tn41a set 40 minecraft:shield 1
+> pbot lookat tn41a 12087.5 -59 12663.5
+> pbot lookat tn41b 12087.5 -59 12663.5
+> pbot useitem tn41a off 400
+sleep 1
+> cdevtest player tn41a
+> cdevtest player tn41b
+> summon minecraft:tnt 12087.5 -60 12663.5 {Fuse:20}
+sleep 4
+> cdevtest player tn41a
+> cdevtest player tn41b
+> summon minecraft:tnt 12087.5 -60 12663.5 {Fuse:20}
+sleep 4
+> cdevtest player tn41a
+> cdevtest player tn41b
+> data get entity tn41a Inventory[{Slot:-106b}].tag.Damage
+> pbot remove tn41a
+> pbot remove tn41b
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel count 0
+restart
+> forceload add 12064 12640 12111 12687
+sleep 2
+> fill 12064 -60 12640 12111 -50 12687 minecraft:air
+# TN-13: a TNT item burnt on a lit campfire against a primed TNT, each 5 blocks west of its bot
+> setblock 12075 -60 12650 minecraft:campfire[lit=true]
+> pbot spawn tn41c 12080.5 -60 12650.5 minecraft:overworld survival
+> pbot spawn tn41d 12080.5 -60 12676.5 minecraft:overworld survival
+sleep 3
+> clear tn41c
+> clear tn41d
+> pbot pickup tn41c off
+> pbot pickup tn41d off
+> pbot vulnerable tn41c on
+> pbot vulnerable tn41d on
+> effect give tn41c minecraft:health_boost 120 9 true
+> effect give tn41d minecraft:health_boost 120 9 true
+> effect give tn41c minecraft:instant_health 1 10 true
+> effect give tn41d minecraft:instant_health 1 10 true
+sleep 1
+> cdevtest player tn41c
+> cdevtest player tn41d
+> summon minecraft:item 12075.5 -59.9 12650.5 {Item:{id:"minecraft:tnt",Count:1b},PickupDelay:32767}
+> summon minecraft:tnt 12075.5 -60 12676.5 {Fuse:1}
+sleep 8
+> cdevtest player tn41c
+> cdevtest player tn41d
+count verb=player name=tn41[cd] >= 4
+> pbot remove tn41c
+> pbot remove tn41d
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel count 24
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel maxNearby 32
+restart
+look TN-04: tn41a (shield raised) loses less health than tn41b over the two bursts, each of its hits about 60 % of a bare hit (damage 3 -> 1.8), and the shield Damage line is set; TN-13: tn41c (item blast) loses about half the health tn41d (primed TNT) loses, and both are pushed about as far east (x after the blast against 12080.5)
+
+## SQ-W2E-10 | Items in lava and fire: fireproof gear survives, a gold block and planks burn away
+@family server/entities/gear
+@group A
+@commands item entities dropped into one-deep lava
+@pass the survivors and products of the writeups
+@fails the lavaproof tag or the item fire rules
+@jars creativecompat creativeequipment
+@reviewed 2026-12-23
+@from GR-03 SH-31 IP-06 IP-10 IP-14 IP-31
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 5000 5576 5031 5607
+sleep 1
+> fill 5004 -62 5580 5026 -61 5584 minecraft:stone
+> fill 5005 -61 5581 5007 -61 5583 minecraft:lava
+> fill 5013 -61 5581 5015 -61 5583 minecraft:lava
+> fill 5021 -61 5581 5023 -61 5583 minecraft:lava
+> summon minecraft:item 5006.5 -59 5582.5 {Item:{id:"felsic_gear:felsic_sword",Count:1b}}
+> summon minecraft:item 5006.5 -59 5582.5 {Item:{id:"create_deep_dark:echo_armor_helmet",Count:1b}}
+> summon minecraft:item 5006.5 -59 5582.5 {Item:{id:"creativeequipment:netherite_shield",Count:1b}}
+> summon minecraft:item 5006.5 -59 5582.5 {Item:{id:"minecraft:netherite_sword",Count:1b}}
+> summon minecraft:item 5006.5 -59 5582.5 {Item:{id:"creativeequipment:diamond_shield",Count:1b}}
+> summon minecraft:item 5014.5 -59 5582.5 {Item:{id:"minecraft:gold_block",Count:1b}}
+> summon minecraft:item 5022.5 -59 5582.5 {Item:{id:"minecraft:oak_planks",Count:64b}}
+sleep 12
+> cdevtest items 5006 -60 5582 3
+expect verb=items items=\S*felsic_gear:felsic_sword
+expect verb=items items=\S*create_deep_dark:echo_armor_helmet
+expect verb=items items=\S*creativeequipment:netherite_shield
+expect verb=items items=\S*minecraft:netherite_sword
+# SH-31 says a diamond shield burns; the newer item physics rulings R7 and R14 (2026-11-24) make diamond gear lavaproof
+expect verb=items items=\S*creativeequipment:diamond_shield
+# IP-06
+> cdevtest items 5014 -60 5582 3
+reject verb=items items=\S*minecraft:gold_block
+# r1224: IP-08 (ash from planks in lava) and IP-07 (dirty glass from fire) were replaced by IP-28 to IP-31: lava destroys
+# the ash (IP-31); planks and glass in fire are SQ-IP-28 to SQ-IP-31 (PASS r1212w6)
+> cdevtest items 5022 -60 5582 5
+reject verb=items items=\S*(minecraft:oak_planks|supplementaries:ash)
+> fill 5004 -61 5580 5026 -61 5584 minecraft:stone
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 3
+@@title r1224 part 2: a Simple Hats hat in the head slot leaves the player at death (no NumaRevive)
+@@family server/player/gear
+@@feature curios_slots creative_compat
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/creative_compat.md
+@@code config/simplehats-common.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse
+@@modset nonumarevive
+@@prep difficulty=normal spawn-monsters=false
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-CMP-80 | A hat in the head curio slot goes to the corpse at death and is not left on the player
+@group A
+@commands a bot with a Simple Hats top hat in the head slot and a stone in the inventory is killed; the corpse and the returned bot are read
+@pass the corpse (or the ground) holds the top hat; the bot that comes back has no top hat in its slots or inventory (`keepHatOnDeath = false`, creative-compat-publish #37)
+@fails simplehats-common.toml not read; the corpse's curios section
+@from creative-compat-publish #37
+pace 0.5
+> gamerule keepInventory false
+> forceload add 240720 36000 240735 36015
+sleep 2
+> pbot spawn hat80 240728.5 -60 36008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to hat80 30
+sleep 3
+> clear hat80
+> curios replace head 0 hat80 with simplehats:tophat
+> give hat80 minecraft:stone 3
+sleep 1
+> data get entity hat80 ForgeCaps."curios:inventory"
+expect hat80 has the following entity data: .*simplehats:tophat
+> pbot vulnerable hat80 on
+> kill hat80
+sleep 8
+> say CMP80 after the death
+> cdevtest entities 240728 -60 36008 8 type=corpse:corpse nbt
+> cdevtest items 240728 -60 36008 8 keep
+expect (verb=entities type=corpse:corpse .*simplehats:tophat|verb=items items=\S*simplehats:tophat:1\b)
+> data get entity hat80 ForgeCaps."curios:inventory"
+count hat80 has the following entity data: .*simplehats:tophat == 1
+> clear hat80 simplehats:tophat 0
+expect No items were found on player hat80
+> kill @e[type=corpse:corpse,x=240728,y=-60,z=36008,distance=..10]
+> kill @e[type=minecraft:item,x=240728,y=-60,z=36008,distance=..10]
+> pbot remove hat80
+> forceload remove 240720 36000 240735 36015
+look if the bot is gone after the kill (no `has the following entity data` line after `CMP80 after the death`), the player half is unread: spawn it again and read
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

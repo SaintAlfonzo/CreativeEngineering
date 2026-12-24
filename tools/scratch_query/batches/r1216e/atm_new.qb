@@ -13,9 +13,10 @@
 
 ## SQ-ATM-01 | old save under the merged jar: season, effects, entity data, items and blocks carry over; both config files too
 @group A
-@commands the places of SQ-ATM-01A read again; the config file; the boot log
+@commands on the world and config folder SQ-ATM-01A (atm_old.qb) left, booted once more with creativeatmosphere-1.0.0 and today's creativecompat in place of creativeelements-1.0.0, creativecalendar-1.0.0 and the old creativecompat-1.0.0; no creativeatmosphere-common.toml may be there before the boot: the places of SQ-ATM-01A read again; the config file; the boot log
 @pass season Mid Autumn; hat, waterskin, leaves, glass, the villager's acclimation and the Cold effects are creativeatmosphere:; villagerAcclimation 43 (set in the old file between the boots) carried into creativeatmosphere-common.toml with the calendar's sections; no missing registry entry of either old namespace, no script or mixin error naming them
 @fails swaps/atmosphere_merge.json, OldKeys, MovedKeys
+@reviewed 2026-12-23
 @absent creativeatmosphere:gold_witch_hat creativeatmosphere:heat_treated_glass creativeatmosphere:cold creativeatmosphere:bamboo_leaves_full (new namespace, newer than the dump)
 pace 1
 > forceload add 15984 15984 16031 16031

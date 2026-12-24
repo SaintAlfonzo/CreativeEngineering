@@ -13,6 +13,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.commands.arguments.item.ItemArgument;
@@ -20,6 +21,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -235,11 +237,27 @@ final class BotTestVerbs {
 					out.emit(out.line().kv("bot", bot.getGameProfile().getName()).kv("ack", on));
 				})))));
 
+		root.then(Commands.literal("channel").then(name().then(Commands.argument("channel", ResourceLocationArgument.id())
+				.executes(exec.apply("channel").apply((c, bot, out) -> channel(c, bot, out, -1)))
+				.then(Commands.argument("reply", IntegerArgumentType.integer(0, 255))
+						.executes(exec.apply("channel").apply((c, bot, out) ->
+								channel(c, bot, out, IntegerArgumentType.getInteger(c, "reply"))))))));
+
 		root.then(Commands.literal("pickup").then(name().then(Commands.argument("state", StringArgumentType.word())
 				.executes(exec.apply("pickup").apply((c, bot, out) -> {
 					bots.setPickup(bot, onOff(StringArgumentType.getString(c, "state")));
 					out.emit(out.line().kv("bot", bot.getGameProfile().getName()).kv("pickup", bots.pickup(bot.getGameProfile().getName())));
 				})))));
+	}
+
+	/** channel NAME CHANNEL REPLY: the bot answers that mod channel with its message number REPLY (empty message); without
+	 * REPLY, reads how many messages it was sent. */
+	private static void channel(CommandContext<CommandSourceStack> c, BotPlayer bot, Out out, int reply) {
+		if (!(bot.connection.connection instanceof BotConnection line)) throw new IllegalStateException("no bot connection");
+		ResourceLocation id = ResourceLocationArgument.getId(c, "channel");
+		if (reply >= 0) line.answer(bot.connection, id, reply);
+		out.emit(out.line().kv("bot", bot.getGameProfile().getName()).kv("channel", id).kv("reply", reply < 0 ? "-" : String.valueOf(reply))
+				.kv("asked", line.asked()));
 	}
 
 	private static void attack(CommandContext<CommandSourceStack> c, BotPlayer bot, Out out, boolean charged) throws Exception {

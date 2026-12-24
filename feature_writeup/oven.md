@@ -452,7 +452,7 @@ overrides the muffin recipe ids. If muffins still can't be cooked in game, the c
   vodka, sweet gelatine bucket, fried shrimp, turnip cake, nutritional bar.
   Still without an oven recipe (hand craft or furnace; no family rule asks for one yet): Banana, Glow, Garlic, Honey and
   Mulberry Bread, Nether Wart Sourdough, Cornbread and tortilla (furnace trio), Create Factory waffles and rolls,
-  pizzas, lasagna. Quiches follow their own rule (shaped + sequenced assembly). Foods without a family: none baked (Biscuit of Totality is in `dessert/other`).
+  pizzas, lasagna. Quiches are oven only, with a pie tin (item_merges.md 2.20). Foods without a family: none baked (Biscuit of Totality is in `dessert/other`).
 
 ## 5. File map
 
@@ -534,8 +534,8 @@ Needs a Creative Common build in `mods/`.
 - [ ] **OV-16 Counts off (default):** JEI's apple pie shows 6 single slots (crust, 3 apple, 2 sugar-or-honey; pies take 3 fruit since 2026-11-09); it bakes
   with one item per slot and takes exactly those. The KubeJS log has no `over 6 slots, dropped` line (2.6.1). *2026-12-04 scratch server (r1204, SQ-W3D-07): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **OV-18 Counts on:** set `ovenIngredientCounts = true`, `/reload`: apple pie shows 4 slots (crust, 3 apples,
-  sugar, sugar); 1 apple in the slot doesn't start, 3 does and takes exactly 1/3/1/1 (TODO oven #10). Honey cake on 2 honey bottles in one
-  slot gives back 2 bottles (leftover slots).
+  sugar, sugar); 1 apple in the slot doesn't start, 3 does and takes exactly 1/3/1/1 (TODO oven #10). Honey cake (1 honey
+  bottle + 1 honeycomb, TODO baking/baked-goods #26) gives back 1 glass bottle (leftover slots); SQ-OV-02.
 - [x] **OV-19 cooking.md swaps:** superseded by the baking overhaul (OV-25 to OV-31). Still checks: muffins take
   Create wheat flour, not dough; no shepherd's pie in the oven's JEI page. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
 - [x] **OV-17 Hammering:** iron plate on a cutting board + Engineer's Hammer -> baking sheet, the board doesn't turn,

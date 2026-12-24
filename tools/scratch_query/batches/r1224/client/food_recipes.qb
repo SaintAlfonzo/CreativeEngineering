@@ -1,0 +1,165 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1224 (2026-12-23), food client rows: JEI recipe tabs per food.
+# One row checks several TODO rows; every checked thing is its own do line, so a failed step names it.
+# Capture-driver client, shared launch. Platforms at y 119, x 98000 + 40 * n.
+
+@@section 1
+@@title r1224 food client: JEI recipe tabs per food
+@@family client/jei/food
+@@feature food
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativedelight creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/oven.md feature_writeup/recipes_cooking.md feature_writeup/food_families.md
+@@code development/creativeDelight/src/main/resources/data/creativedelight kubejs/data/creativedelight
+
+## CQ-FF-22 | Oven recipes: cookies, scones, donut, pies and gingerbread are on the Baking page; oven cookies have no furnace or press recipe; pie crust has two recipes
+@group client
+@client true
+@commands JEI recipe or use page of each item; its tab list
+@pass each page has the Baking tab; the Chorus Cookie only that one (no crafting, furnace or press); the oven and the glass Baking Dish are crafted; Pie Crust has exactly the pack's two recipes (TODO cooking/oven #1, baking-types-and-bakeware #1, baking/baked-goods #22, baking/baked-goods #23, baking/baked-goods #24, baking/baked-goods #25, baking/baked-goods #35, baking/baked-goods #39, baking/baked-goods #40, dishes/meals #5)
+@fails the JEI category plugin or the recipe itself missing on the client; a tab that must not be there: a mod recipe the pack should have removed
+@from food_families.md FF-11 to FF-13, oven.md OV-03 OV-11
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:ends_delight:chorus_cookie"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))(?!.*minecraft:crafting(,|$))(?!.*minecraft:furnace(,|$))(?!.*create:pressing(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:oatmeal_cookie"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))(?!.*minecraft:furnace(,|$))(?!.*create:pressing(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:creativedelight:oatmeal_raisin_cookie"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))(?!.*minecraft:furnace(,|$))(?!.*create:pressing(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:create_confectionery:gingerbread_block"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))(?=.*minecraft:crafting(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:oceanic_delight:sponge_cake"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:creativedelight:apple_scone"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:neapolitan:strawberry_scones"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:creativedelight:plain_donut"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:creativedelight:oven"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*minecraft:crafting(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:creativedelight:baking_dish"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*minecraft:crafting(,|$))"}]
+> cdevtest makes farmersdelight:pie_crust
+expect verb=makes item=farmersdelight:pie_crust n=2\b
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-RC-02 | New fluids and machine routes in JEI: Egg Solution, Frosting, Chorus Juice, Apple Cider upgrades, powdered sugar bucket, syrup from sap only
+@group client
+@client true
+@commands JEI recipe or use page of each item; its tab list
+@pass each fluid opens with a Mixing tab; Apple Cider's uses have Mixing and no Automatic Brewing or Automated Potion Mixing; no fishing recipe for the Powdered Sugar Bucket; Syrup has an information page and no Cooking Pot recipe (TODO dishes/ingredients #2, food/drinks #4, food/drinks #3, dishes/ingredients #23, dishes/ingredients #41)
+@fails the JEI category plugin or the recipe itself missing on the client; a tab that must not be there: a mod recipe the pack should have removed
+@from recipes_cooking.md RC-71 RC-77 RC-78, item_merges.md MG-15
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:fluid:creativedelight:egg_solution"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*create:mixing(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:fluid:creativedelight:frosting"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*create:mixing(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:fluid:creativedelight:chorus_juice"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*create:mixing(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:fluid:create_central_kitchen:apple_cider"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*create:mixing(,|$))(?!.*create:automatic_brewing(,|$))(?!.*creativebrewing:automated_potion_mixing(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:creativedelight:powdered_sugar_bucket"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?!.*tactical_fishing:fishing(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:rusticdelight:syrup"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jei:information(,|$))(?!.*farmersdelight:cooking(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:hearthandharvest:sap_bucket"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jei:information(,|$))"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-BOT-03 | Botany pot pages: broccoli, garlic, morel colony, chorus succulent and lemon seeds show soils and drops
+@group client
+@client true
+@commands JEI recipe or use page of each item; its tab list
+@pass a recipe page opens for each; LOOK: the Botany Pots page lists soils and drops, the End plant end stone only, the mushroom colony mushroom soils only (TODO farming/crops #36, crops #59, farming/trees #6)
+@fails the JEI category plugin or the recipe itself missing on the client; a tab that must not be there: a mod recipe the pack should have removed
+@from CQ-BOT-01 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "close"}
+do [{"screen": "jei_uses:veggiesdelight:broccoli_seeds"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+shot broccoli hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_uses:veggiesdelight:garlic_clove"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+shot garlic hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_uses:fungidelight:morel_mushroom_colony"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+shot morel_colony hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_uses:ends_delight:chorus_succulent"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+shot chorus_succulent hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_uses:fruitsdelight:lemon_seeds"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+shot lemon_seeds hide=hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look CQ-BOT-01: each shot shows a Botany Pots page (or its tab) with soils and drops; End plant on end stone, colony on mushroom soils, seeds on dirt or farmland
+
+## CQ-MG-60 | Merged cakes, quiche, jams and pickles: the recipe pages show one recipe set each
+@group client
+@client true
+@commands JEI recipe or use page of each item; its tab list
+@pass Chocolate Cake has Baking, crafting and Spout tabs; Quiche a Baking tab; Cherry Jam a Cooking Pot page; LOOK: the jam takes 4 cherries, 1 sugar and a lemon slice; kimchi and vinegar show Pickling Jar recipes (TODO baking/baked-goods #5, merges/dishes #8, dishes/jams #2, merges/dishes #9, dishes/pickles-and-ferments #11)
+@fails the JEI category plugin or the recipe itself missing on the client; a tab that must not be there: a mod recipe the pack should have removed
+@from item_merges.md MG-09, vintage_delight.md VTD-83 VTD-86
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:createaddition:chocolate_cake"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))(?=.*minecraft:crafting(,|$))(?=.*create:spout_filling(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:createaddition:chocolate_cake"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+shot chocolate_cake hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:brewinandchewin:quiche"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:brewinandchewin:quiche"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+shot quiche hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:cherry_jam_jar"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*farmersdelight:cooking(,|$))"}]
+do {"jei_tab": "farmersdelight:cooking"}
+do {"wait": 10}
+shot cherry_jam_pot hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:kimchi"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+shot kimchi hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:vinegar_jar"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+shot vinegar hide=hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look cherry_jam_pot: 4 cherries, 1 sugar, 1 lemon slice, a mason jar; quiche: pie tin with crust, cheese wedge, milk; kimchi: Pickling Jar with 4 cabbage leaves and salt; vinegar: jam or apple mash, no bottle recipe
+
+## CQ-DA-03 | The Nourishment page lists the Oceanic dishes
+@group client
+@client true
+@commands JEI recipe or use page of each item; its tab list
+@pass the Caviar Noodle Soup page has an effect tab; LOOK: it is Nourishment with the Oceanic bowls among its items (TODO dishes/ocean #8)
+@fails the JEI category plugin or the recipe itself missing on the client; a tab that must not be there: a mod recipe the pack should have removed
+@from ocean_delight.md DA-13
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:oceanic_delight:fish_egg_noodle_soup"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jeed:effect_info(,|$))"}]
+do {"jei_tab": "jeed:effect_info"}
+do {"wait": 10}
+shot nourishment hide=hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look the effect page is Nourishment and shows the Caviar Noodle Soup and other Oceanic bowls as sources

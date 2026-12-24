@@ -47,6 +47,13 @@ public final class TestCommand {
 		TestSpots.register();
 		TestMobs.register();
 		TestCave.register();
+		TestBrew.register();
+		TestHits.register();
+		TestFishing.Verbs.register();
+		TestIe.Verbs.register();
+		TestSchematic.Verbs.register();
+		TestReloadRace.Verbs.register();
+		TestTickets.Verbs.register();
 		add("help", c -> {
 			c.args.end();
 			c.emit(c.line().kv("verbs", String.join(",", VERBS.keySet())));

@@ -69,7 +69,7 @@ public final class HeatConfig {
 				.defineInRange("lavaBurningTicks", d.lavaBurningTicks, 0, 1200);
 		fluids = b.comment("Fluid temperatures for someone in the fluid and for tanks and pipes: \"fluid id=points\" or",
 				"\"#tag=points\", first match wins. Other fluids: their own temperature (Forge kelvin through the display",
-				"mapping); water is the water temperature; a fluid left at Forge's default 300 K gives off nothing.")
+				"mapping); water is the water temperature for someone in it, nothing in a tank or pipe; a fluid left at Forge's default 300 K gives off nothing.")
 				.defineListAllowEmpty(List.of("fluids"), () -> List.of("#creativeatmosphere:sticky=67.5", "minecraft:lava=100",
 						"minecraft:flowing_lava=100"), o -> o instanceof String);
 		pipeShare = dbl(b, "pipeShare", "Pull of a tank block full of fluid or a pipe carrying it, as a share of a block source.",
@@ -104,7 +104,7 @@ public final class HeatConfig {
 				"\"id=blaze\" (Create's Blaze Burner by its heat). A block with a lit, active or on property counts only while",
 				"it is true; a block with a blaze property counts only when fueled (not none or smouldering).")
 				.defineListAllowEmpty(List.of("blocks"), HeatConfig::defaultBlocks, o -> o instanceof String);
-		machineHeat = b.comment("Machine sources by block entity type, \"id=points\" (CS-68): the multiblock's master only, while",
+		machineHeat = b.comment("Machine sources by block or block entity type, \"id=points\" (CS-68): the multiblock's master only, while",
 				"it runs (its shouldRenderAsActive, getIsActive or isActive is true). Needs machines = true.")
 				.defineListAllowEmpty(List.of("machineHeat"), HeatConfig::defaultMachines, o -> o instanceof String);
 		pneumaticMinDelta = dbl(b, "pneumaticMinDelta", "PneumaticCraft heat blocks count by their own temperature (hot or cold)"

@@ -377,6 +377,18 @@ public final class ClothingRules {
 		return secondsLeft <= 1 ? r : r / secondsLeft;
 	}
 
+	/**
+	 * The body in a drift step while a soul sprout pulls (CS-195): {@code drifted} is the body without the sprout's points
+	 * after the step, {@code moved} the points the sprout has given so far (signed), put back on top. Those points never
+	 * carry the body past warm's middle; the drift itself may.
+	 */
+	public static double soulSproutOver(double drifted, double moved, TempParams p) {
+		double mid = TempScale.center(TempScale.Level.WARM, p), body = TempScale.clamp(drifted + moved);
+		if (moved < 0) return Math.max(body, Math.min(drifted, mid));
+		if (moved > 0) return Math.min(body, Math.max(drifted, mid));
+		return drifted;
+	}
+
 	/** Cold Sweat body units (its -100 to 100 core) to points. */
 	public static double fromColdSweatBody(double units, TempParams p) {
 		return units * p.coldSweatBodyPoints;

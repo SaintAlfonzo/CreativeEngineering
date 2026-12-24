@@ -682,17 +682,22 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-85 | Soul fire: never sets burning, hurts as a hot floor ("discovered the floor was lava"); Fire Resistance stops it
 @group A
-@commands X=50, noon; soul fire on soul soil; bot c85 (vulnerable) in it 3 s then out: Fire ticks and health; bot c85c (vulnerable, Fire Resistance) in it 3 s: health; bot c85d (vulnerable) left standing in it 40 s: death message
-@pass c85 Fire 0 or below (`c85 has the following entity data: -?\d+s`, not positive); c85c (Fire Resistance, shown as Fire Immunity) health 20; log `c85d discovered the floor was lava`. LOOK: c85 lost health; Heat Immunity is gone (CA-14), Spicy blocking fire is CSW-80's; the lowered soul fire overlay is client (CQ)
+@commands X=50, noon; soul fire on soul soil; natural regeneration off; bot c85 (vulnerable) in it about 4 s then out: Fire ticks and health; bot c85c (vulnerable, Fire Resistance) in it 3 s: health; bot c85d (vulnerable) left standing in it: health lost over 100 ticks, then 1600 ticks: death message (20 s to 0 health, 30 s downed by NumaRevive's death timer, then dead)
+@pass c85 Fire 0 or below (`c85 has the following entity data: -?\d+s`, not positive) and health 14 to 18; c85d loses 0.7 to 1.3 health a second over 100 ticks and more (documented: 1 a second, half the rate of fire, CS-140); c85c (Fire Resistance, shown as Fire Immunity) health 20; log `c85d discovered the floor was lava`. Heat Immunity is gone (CA-14), Spicy blocking fire is CSW-80's; the lowered soul fire overlay is client (CQ)
 @fails SoulFire (hot floor damage, never ignite, temperature #73); `c85d burned to death` / `went up in flames` = soul fire still sets burning
 @from CSW-85
-@reviewed 2026-12-18
+@reviewed 2026-12-23
+# r1224 (2026-12-23): r1223's "one hit in 4.5 s" was the harness. The `[damage-tags] seen` line is logged once per damage
+# type and session, so it counts no hits; the hits (0.1 exhaustion each, 0.4 read) were healed from saturation, so health
+# read 18.8. c85d was downed at 0 health for `death_time` 30 s (config/numarevive) after the 800 ticks ended. Bots do run
+# entityInside (BotPlayer ticks like a player)
 pace 0.5
 > forceload add 18720 17000 18735 17015
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
 > gamerule doMobSpawning false
 > gamerule showDeathMessages true
+> gamerule naturalRegeneration false
 > weather clear
 > season set MID_SUMMER
 > time set noon
@@ -728,13 +733,29 @@ sleep 1
 > data get entity c85 Fire
 > cdevtest player c85
 > cdevtest player c85c
-> cdevtest tickwarp 800
-waitlog verb=tickwarp end=done ticks=800 300
+> cdevtest player c85d
+> cdevtest state 18730 62 17004
+sleep 0.3
+capture DA verb=player .*name=c85d .*health=([\d.]+)
+capture GA verb=state pos=18730,62,17004 .*gametime=(\d+)
+> cdevtest tickwarp 100
+waitlog verb=tickwarp end=done ticks=100 60
+> cdevtest player c85d
+> cdevtest state 18730 62 17004
+sleep 0.3
+capture DB verb=player .*name=c85d .*health=([\d.]+)
+capture GB verb=state pos=18730,62,17004 .*gametime=(\d+)
+# r1224w1 (2026-12-23): the server ticks on between the reads (127 ticks, not 100), so the loss is judged per second
+shell python3 -c "d = {DA} - {DB}; t = ({GB} - {GA}) / 20; print('CSW85 lost %.1f in %.1f s rate %.2f ok=%s' % (d, t, d / t, 0.7 <= d / t <= 1.3))" | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+> cdevtest tickwarp 1600
+waitlog verb=tickwarp end=done ticks=1600 300
 expect c85 has the following entity data: (-\d+|0)s
 expect name=c85c .* health=20 max=20
 expect c85d discovered the floor was lava
 reject c85d (burned to death|went up in flames|was burnt to a crisp)
-look CSW-85: c85 health below 20
+expect name=c85 .* health=1[4-8](\.\d+)? max=20
+expect \[qshell\] CSW85 lost .* ok=True
+> gamerule naturalRegeneration true
 > pbot remove c85
 > pbot remove c85c
 > pbot remove c85d
@@ -970,11 +991,11 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-93 | Mob level effects: a zombie gets cold, freezing, hot and burning level effects; a creeper acts chilly at cold, cold at freezing, comfortable at burning
 @group A
-@commands open-topped pen (no roof, one wall block missing: no room, no roof term); NoAI zombie c93z and creeper c93c; [temperature.mobs] convertTicks and convertExtremeTicks 72000 for the row (r1211w2b: the zombie turned into a Frostbitten at freezing, 24 health, frozen kind, no effect; restored to 1200 and 200 after); X=17.5 (cold), 5 (freezing), 82.5 (hot), 95 (burning), 20 s each; ActiveEffects and zombie Health (at freezing twice 10 s apart)
-@pass zombie: `creativeatmosphere:cold`, `creativeatmosphere:freezing`, `creativeatmosphere:hot`, `creativeatmosphere:burning` each seen; creeper: `creativeatmosphere:chilly` and `creativeatmosphere:cold` seen, never freezing, hot or burning. LOOK: zombie Health falls at freezing (a heart every 10 s); speed, jump and sprint effects are attributes of the effect (CSW-25); no breath particles (client); at burning the zombie may turn into a husk (r1206cs CSW-57), the name stays
+@commands open-topped pen (no roof, one wall block missing: no room, no roof term); NoAI zombie c93z and creeper c93c on its floor (feet at y 64); [temperature.mobs] convertTicks and convertExtremeTicks 72000 for the row (r1211w2b: the zombie turned into a Frostbitten at freezing, 24 health, frozen kind, no effect; restored to 1200 and 200 after); X=17.5 (cold), 5 (freezing), 82.5 (hot), 95 (burning), 20 s each; ActiveEffects and zombie Health (at freezing twice 10 s apart)
+@pass zombie: `creativeatmosphere:cold`, `creativeatmosphere:freezing`, `creativeatmosphere:hot`, `creativeatmosphere:burning` each seen; creeper: `creativeatmosphere:chilly` and `creativeatmosphere:cold` seen, never freezing, hot or burning; zombie Health falls by about a heart in 10 s at freezing (check line). Not driven: speed, jump and sprint effects are attributes of the effect (CSW-25), no breath particles (client); at burning the zombie may turn into a husk (r1206cs CSW-57), the name stays
 @fails MobRules kinds and effective levels (temperature #78, #79), creeper rule (chilly at cold, cold at freezing, else comfortable)
 @from CSW-93
-@reviewed 2026-12-18
+@reviewed 2026-12-23
 pace 0.5
 > forceload add 18976 17000 18991 17015
 > gamerule doDaylightCycle false
@@ -997,8 +1018,11 @@ waitlog \[cdevreload\] elements: 30
 > fill 18978 66 17002 18986 66 17006 minecraft:air
 # r1219q1 (2026-12-19): open to the noon sky the zombie burned to death 2 s after the summon; a carved pumpkin on its head
 # stops the sun burn (not clothing: no creativeatmosphere clothing tag holds it)
-> summon minecraft:zombie 18979.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93z"',ArmorItems:[{},{},{},{id:"minecraft:carved_pumpkin",Count:1b}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f]}
-> summon minecraft:creeper 18984.5 63 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93c"'}
+# r1224 (2026-12-23): the pen's floor is y 63 (`fill ... hollow`) and both mobs were summoned at y 63, inside it. A mob is
+# read at its feet block, which there is under the surface with a stone block around it = under a roof (7.5 toward 50):
+# 4.6 read 12.1 (cold), 94.6 read 87.1 (hot), the creeper stayed chilly. They now stand on the floor, y 64
+> summon minecraft:zombie 18979.5 64 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93z"',ArmorItems:[{},{},{},{id:"minecraft:carved_pumpkin",Count:1b}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f]}
+> summon minecraft:creeper 18984.5 64 17004.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"c93c"'}
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done ticks=400 300
 > say CSW93 cold
@@ -1014,9 +1038,16 @@ waitlog verb=tickwarp end=done ticks=400 300
 > data get entity @e[name=c93z,limit=1] ActiveEffects
 > data get entity @e[name=c93c,limit=1] ActiveEffects
 > data get entity @e[name=c93z,limit=1] Health
+sleep 0.3
+capture ZH c93z has the following entity data: ([\d.]+)f
 > cdevtest tickwarp 200
 waitlog verb=tickwarp end=done ticks=200 120
 > data get entity @e[name=c93z,limit=1] Health
+sleep 0.3
+capture ZI c93z has the following entity data: ([\d.]+)f
+shell python3 -c "d = {ZH} - {ZI}; print('CSW93 health lost %.1f ok=%s' % (d, 1 <= d <= 4))" | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 1
+expect \[qshell\] CSW93 health lost .* ok=True
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 82.5, 82.5, 82.5, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
@@ -1042,7 +1073,6 @@ expect c93z has the following entity data: .*creativeatmosphere:burning"
 expect c93c has the following entity data: .*creativeatmosphere:chilly"
 expect c93c has the following entity data: .*creativeatmosphere:cold"
 reject c93c has the following entity data: .*creativeatmosphere:(freezing|hot|burning)"
-look CSW-93: the two c93z Health values at freezing 10 s apart differ by about 2
 > kill @e[name=c93z]
 > kill @e[name=c93c]
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.mobs convertTicks 1200
@@ -1249,13 +1279,14 @@ look CSW-77: rdetail ingredients 6 x minecraft:string (or #forge:string); the si
 > forceload remove 18464 17000 18479 17015
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-96 | Witch hats: four hats, smithing to the master hats, armor 2, 10% and 25% less magic damage; witches drop the apprentice hat with Looting
+## CSW-96 | Witch hats: four hats, smithing to the master hats, armor, 10% and 25% less magic damage, one-off or ticking
 @group A
-@commands `cdevtest makes` and `attrs` of the four hats; bots c96a bare, c96b apprentice hat, c96c diamond hat, vulnerable, `effect give minecraft:instant_damage 1 0` (6 magic damage), health; `cdevtest kill` 100 witches with a Looting III sword
-@pass gold, amethyst and diamond hats each have a `minecraft:smithing` recipe and no crafting one; the novice (apprentice id) hat `generic.armor amount=1` (GT-11, 2026-12-17: leather helmet's armor); c96a health 14 to 14.5, c96b 14.6 to 15, c96c 15.5 to 16 (6 damage cut 0 / 10 / 25 %, plus about 0.3 of saturation regeneration that `naturalRegeneration false` does not stop; r1211w2b read 14.3 / 14.87 / 15.725); LOOK: apprentice hats among the witch drops (chance drop), third-person look and tooltips (client), Witch Mobility hats swapped in an old world (not driven)
-@fails Creative Atmosphere witch hats (temperature #81: GeckoLib armor items, magic damage cut 10% / 25%), witch_hats.js (smithing, drops, chest loot); 14 everywhere = the damage cut hook not reached for instant damage
+@commands `cdevtest makes` and `attrs` of the four hats; bots c96a bare, c96b apprentice hat, c96c diamond hat, vulnerable, `effect give minecraft:instant_damage 1 0` (6 magic damage), health
+@pass gold, amethyst and diamond hats each have a `minecraft:smithing` recipe and no crafting one; the novice (apprentice id) hat `generic.armor amount=1` (GT-11, 2026-12-17: leather helmet's armor), gold and amethyst 2, diamond 3; c96a health 14 to 14.5, c96b 14.6 to 15, c96c 15.5 to 16 (6 damage cut 0 / 10 / 25 %, plus about 0.3 of saturation regeneration that `naturalRegeneration false` does not stop; r1211w2b read 14.3 / 14.87 / 15.725); Not driven: the 5% drop of a witch's worn hat (owner, 2026-12-11; no loot table entry, `cdevtest kill` cannot show it), third-person look and tooltips (client), Witch Mobility hats swapped in an old world (not driven)
+@fails Creative Atmosphere witch hats (temperature #81: GeckoLib armor items, magic damage cut 10% / 25%), witch_hats.js (smithing, chest loot); 14 everywhere = Instant Damage read as a poison tick again (WitchHats.isTick: only a poison or wither tick is thinned, every other magic hit is cut)
 @absent creativeatmosphere:gold_witch_hat creativeatmosphere:amethyst_witch_hat creativeatmosphere:diamond_witch_hat creativeatmosphere:apprentice_witch_hat (registered 2026-12-11, after the last /dumpall)
 @from CSW-96
+@reviewed 2026-12-23
 pace 0.5
 > forceload add 19072 17000 19087 17015
 > gamerule doMobSpawning false
@@ -1267,6 +1298,9 @@ pace 0.5
 > cdevtest makes creativeatmosphere:diamond_witch_hat
 > cdevtest makes creativeatmosphere:apprentice_witch_hat
 > cdevtest attrs creativeatmosphere:apprentice_witch_hat
+> cdevtest attrs creativeatmosphere:gold_witch_hat
+> cdevtest attrs creativeatmosphere:amethyst_witch_hat
+> cdevtest attrs creativeatmosphere:diamond_witch_hat
 > pbot spawn c96a 19074.5 63 17002.5 minecraft:overworld survival
 > pbot spawn c96b 19077.5 63 17002.5 minecraft:overworld survival
 > pbot spawn c96c 19080.5 63 17002.5 minecraft:overworld survival
@@ -1290,16 +1324,16 @@ sleep 1
 > cdevtest player c96a
 > cdevtest player c96b
 > cdevtest player c96c
-> cdevtest kill 19084 63 17010 minecraft:witch n=100 held=minecraft:diamond_sword{Enchantments:[{id:'minecraft:looting',lvl:3s}]}
 expect verb=makes id=\S+ result=creativeatmosphere:gold_witch_hat\*1(\{[^}]*\})? serializer=minecraft:smithing
 expect verb=makes id=\S+ result=creativeatmosphere:amethyst_witch_hat\*1(\{[^}]*\})? serializer=minecraft:smithing
 expect verb=makes id=\S+ result=creativeatmosphere:diamond_witch_hat\*1(\{[^}]*\})? serializer=minecraft:smithing
 reject verb=makes id=\S+ result=creativeatmosphere:(gold|amethyst|diamond)_witch_hat\*\d+ serializer=minecraft:crafting
-expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=1
+expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=1\b
+count verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=2\b == 2
+expect verb=attrs slot=head attribute=minecraft:generic\.armor op=ADDITION amount=3\b
 expect name=c96a .* health=14(\.[0-4]\d*)? max=20
 expect name=c96b .* health=(14\.[6-9]|15(\.0)?)\d* max=20
 expect name=c96c .* health=15\.[5-9]\d* max=20
-look CSW-96: the witch kill drops line has creativeatmosphere:apprentice_witch_hat (chance)
 > pbot remove c96a
 > pbot remove c96b
 > pbot remove c96c
@@ -1589,13 +1623,14 @@ look CSW-82: the ages hist for minecraft:snow layers: max 6, most cells 3 to 6 (
 > forceload remove {TX-8} {TZ-8} {TX+8} {TZ+8}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-94 | Mob acclimation and clothes: desert village villagers wear Wardrobe desert clothes, take no heat damage at noon; villager acclimation at most 30
+## CSW-94 | Mob acclimation and clothes: desert village villagers wear Wardrobe desert clothes, take no heat damage at noon; villager acclimation at most 45
 @group B fresh normal world (desert village)
 @commands desert village target, mid summer noon, forceload 6x6 chunks, a creative bot in the village, tickwarp 1200; `cdevtest entities` of the villagers with NBT
-@pass at least one villager line with `wardrobe:desert_(boots|chestplate|leggings)`; every villager line health equal to max; LOOK: acclimation in ForgeData (`creativeatmosphere:acclimation`) at most 30 for villagers (animals 45: an animal's line if any); savanna village clothes: not driven
-@fails MobTemperature.init villager clothes (wardrobe(hot + "_boots"), temperature #79), MobRules caps (animals and water 45, villagers and raiders 30)
+@pass at least one villager line with `wardrobe:desert_(boots|chestplate|leggings)`; every villager line health equal to max; LOOK: acclimation in ForgeData (`creativeatmosphere:acclimation`) at most 45 for villagers, as for animals (CA-22); savanna village clothes: not driven
+@fails MobTemperature.init villager clothes (wardrobe(hot + "_boots"), temperature #79), MobRules caps (animals, water mobs and villagers 45, raiders 30)
 @target minecraft:village_desert structure
 @from CSW-94
+@reviewed 2026-12-23
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -1611,18 +1646,19 @@ waitlog verb=tickwarp end=done ticks=1200 600
 > cdevtest entities {TX} 70 {TZ} 64 type=#zq:villagers nbt
 > cdevtest entities {TX} 70 {TZ} 64 type=minecraft:cat nbt
 count verb=entities type=\S+ .*wardrobe:desert_(boots|chestplate|leggings) >= 1
-look CSW-94: villager lines health = max; creativeatmosphere:acclimation at most 30 on villagers (45 on animals)
+look CSW-94: villager lines health = max; creativeatmosphere:acclimation at most 45 on villagers and animals
 > pbot remove c94
 > forceload remove {TX-48} {TZ-48} {TX+47} {TZ+47}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
-## CSW-98 | Pillager and witch cold gear: in a snowy taiga raiders get dyed leather or robes at the first reading; in plains nothing
+## CSW-98 | Raider gear: every listed raider gets its dyed leather or robes at the first reading, in every biome
 @group B fresh normal world (snowy taiga, plains)
 @commands snowy taiga target, a stone pen; summon pillager, vindicator, evoker, illusioner, witch (NoAI, named), tickwarp 400; `data get ... ArmorItems` each; located plains: a pillager, the same
 @pass (worn from spawn in every climate, user_checks.md CSW-98, CS-121, CS-175) pillager ArmorItems: boots color 5188377, leggings 1976874, chestplate 3743262, head empty; vindicator: leather boots, leggings, chestplate; evoker and illusioner: `immersive_armors:robe_` (or divine) leggings and chestplate; witch: robe boots, leggings, chestplate color 3151693 and the apprentice witch hat; plains pillager: the same as the taiga pillager. LOOK: drawn or not (client, user_checks.md CSW-98); 8.5% dyed drops in 30 kills (gear only comes at the first reading 15 s after a spawn, so `cdevtest kill` cannot show it)
-@fails MobRules.raiderGear / coldClimate, MobTemperature.init (temperature #80, CS-150)
+@fails MobRules.raiderGear, MobTemperature.init (temperature #80, CS-150)
 @target minecraft:snowy_taiga biome
 @from CSW-98
+@reviewed 2026-12-23
 pace 0.5
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
@@ -1689,14 +1725,14 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @commands formed and running IE multiblocks (hammer on the built structure, coal and iron fed), a running vortex tube on compressed air, a lit Creative Delight oven and a Quark furnace, each with a bot 2 blocks off; surroundings before and after running
 @pass LOOK: surroundings pulled toward 75 (coke oven), 82.5 (blast furnace, alloy smelter), 90 (arc furnace running), nothing while idle or unformed; vortex tube toward its further-from-ambient side; lit cooking blocks 75
 @fails MachineHeat, HeatConfig.defaultBlocks, [temperature.sources] machineHeat, pneumaticMinDelta (temperature #91)
-@draft multiblock fixtures not written: forming the IE coke oven, blast furnace and arc furnace needs their block layouts (and the arc furnace power and electrodes), the vortex tube an air supply; the next runner writes them from IE's multiblock templates or a `/cdevtest use held=immersiveengineering:hammer` on a structure placed from a template, then the lit Creative Delight oven / Quark furnace part
+@superseded runnable row CSW-84 in r1224/verbs_heat.qb (2026-12-23)
 
 ## CSW-89 | Kegs and Vinery on the new scale: keg speed re-read at progress checkpoints; wine rack rate at the next aging day
 @group A
 @commands a Brewin' and Chewin' keg fermenting a long recipe at comfortable, campfire lit beside it after the start; `kegHeatReads = 1`; a Vinery wine rack in a cold and then a warmed spot
 @pass LOOK: keg speed changes only past a quarter of the ferment (kegHeatReads 4), never with 1; the stored bottle's rate changes at the next aging day
 @fails Creative Brewing keg heat reads ([keg] kegHeatReads), Vinery storage tick (temperature #75)
-@draft the keg speed and heat step are read through WTHIT (client) and the keg block entity fields that hold them are not known yet (`cdevtest be` on a running keg first); the tooltip lines are client; headless coverage is CSW-H34 (tools/test_brewing_heat.sh)
+@superseded runnable row CSW-89 in r1224/verbs_heat.qb (2026-12-23)
 
 @@section 5
 @@title csw_new B: Parched spawns in a fixed-biome desert dimension (r1211w2b fix pass)

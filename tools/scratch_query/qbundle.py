@@ -14,13 +14,17 @@ and writes OUTDIR/bundle.plan.json (the bundle rows, `file` = the bundle file) s
 `qrun.py drive start RUN --plan-json OUTDIR/all.plan.json` (bundle steps first, then the rest, in plan order).
 Row ids stay the queue's, so verdicts land on the queue rows.
 
-    python3 tools/scratch_query/qbundle.py PLAN.json OUTDIR [--chunk 40] [--drop ID,ID] [--no-worldgen]
+    python3 tools/scratch_query/qbundle.py PLAN.json OUTDIR [--chunk 40] [--drop ID,ID] [--no-worldgen] [--props]
 
 --drop leaves rows out entirely (listed in OUTDIR/dropped.txt); --no-worldgen drops worldgen / long rows the same way.
+--props also bundles sections whose @@prep only sets server.properties values (difficulty=normal ...): sections with the
+same group and the same values share a boot, and the bundle carries that @@prep. A prep_srv.sh variable or a toml, copy,
+rm or run action keeps a section out.
 """
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -33,7 +37,7 @@ RELOAD = re.compile(r'^\s*>\s*/?reload\b')
 
 
 def opts(argv):
-	o = {'chunk': 40, 'drop': set(), 'noworld': False, 'args': []}
+	o = {'chunk': 40, 'drop': set(), 'noworld': False, 'props': False, 'args': []}
 	it = iter(argv)
 	for a in it:
 		if a == '--chunk':
@@ -42,6 +46,8 @@ def opts(argv):
 			o['drop'] |= {x.strip() for x in next(it).split(',') if x.strip()}
 		elif a == '--no-worldgen':
 			o['noworld'] = True
+		elif a == '--props':
+			o['props'] = True
 		else:
 			o['args'].append(a)
 	if len(o['args']) != 2:
@@ -53,10 +59,20 @@ def row_text(sec, row):
 	m = qrows.effective(sec, row)
 	out = ['## %s | %s' % (row['id'], row['title'])]
 	for k in qrows.ROW_META:
-		v = row['meta'].get(k) or (m.get(k) if k in ('jars', 'sources', 'tier') else '')
+		v = row['meta'].get(k) or (m.get(k) if k in ('jars', 'sources', 'tier', 'family', 'feature') else '')
 		if v and k not in ('modset', 'boot', 'phase'):
 			out.append('@%s %s' % (k, v))
 	return out + row['steps']
+
+
+def shared_props(sec, group, allowed):
+	"""The server.properties values a section's boot sets, sorted; () for none, None when its @@prep needs its own boot."""
+	prep = qrows.prep_of(sec, group)
+	if not prep['lines']:
+		return ()
+	if not allowed or prep['env'] or prep['actions']:
+		return None
+	return tuple(sorted(prep['props']))
 
 
 def main(argv):
@@ -86,7 +102,7 @@ def main(argv):
 				break
 		m = qrows.effective(sec, row)
 		plain = (e.get('phase') == 'server' and group in 'AB' and not m['modset']
-				 and not qrows.prep_of(sec, group)['lines'] and not any(qrows.prep_of(sec, group, b)['lines'] for b in (2, 3, 4))
+				 and shared_props(sec, group, o['props']) is not None and not any(qrows.prep_of(sec, group, b)['lines'] for b in (2, 3, 4))
 				 and int(row['meta'].get('boot') or 1) == 1 and not any(FAILED_BOOT.match(l) for l in row['steps']))
 		items.append((e, sec, row, group, plain))
 	# a (file, section, group) is bundled only when every selected row of it is plain (row chains stay together)
@@ -95,9 +111,11 @@ def main(argv):
 	rest = [x[:4] for x in items if (x[0]['file'], x[0]['section'], x[3]) in mixed]
 	# chunk per group; keep each (file, section) run of rows in one chunk
 	files, bplan = [], []
-	for g in 'AB':
+	count = {'A': 0, 'B': 0}
+	boots = sorted({(x[3], shared_props(x[1], x[3], o['props'])) for x in bundle})
+	for g, props in boots:
 		runs, cur, key = [], [], None
-		for item in (x for x in bundle if x[3] == g):
+		for item in (x for x in bundle if (x[3], shared_props(x[1], x[3], o['props'])) == (g, props)):
 			k = (item[0]['file'], item[0]['section'])
 			if k != key and cur:
 				runs.append(cur)
@@ -116,13 +134,15 @@ def main(argv):
 			c += r
 		if c:
 			chunks.append(c)
-		for n, c in enumerate(chunks, 1):
+		for c in chunks:
+			count[g] += 1
+			n = count[g]
 			path = outdir / ('bundle_%s%d.qb' % (g, n))
 			srcs = sorted({x[0]['file'].split('/')[-1] for x in c})
 			lines = ['@@section 1', '@@title bundle %s%d (run batch, not queue rows): %s' % (g, n, ' '.join(srcs)),
-					 '@@date 2026-11-21', '@@phase server',
+					 '@@date ' + time.strftime('%Y-%m-%d'), '@@phase server',
 					 '@@text Run-only copy of plan rows that share one group %s boot (qbundle.py); the queue rows stay in rows/*.qb.' % g,
-					 '@@table']
+					 ] + (['@@prep ' + ' '.join(props)] if props else []) + ['@@table']
 			for e, sec, row, _ in c:
 				lines += [''] + row_text(sec, row)
 				bplan.append(dict(e, file=str(path.relative_to(INST)), section=1))

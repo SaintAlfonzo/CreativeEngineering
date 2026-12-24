@@ -119,8 +119,9 @@ look the SQ-VH-06 "[zqh] air" line shows minecraft:cave_air inside the Heap (car
 @group B-nether, fresh world, same boot
 @commands `locate biome` for `minecraft:nether_wastes`, `crimson_forest`, `warped_forest`, `soul_sand_valley`, `basalt_deltas`; same column sample in each
 @pass Each keeps its vanilla blocks (netherrack, nylium, soul sand and soil, basalt and blackstone); no flesh outside the Heap; quartz and gold ores present in nether wastes
-@fails Heap biome condition in the rule
+@fails Heap biome condition in the rule. The flesh rejects FAIL until TODO `biomes #22` is built (Planned; owner, 2026-12-05: flesh that Heap features place in another biome turns to rotten flesh blocks at world generation): r1216sr had 708 in the crimson and 1803 in the warped forest
 @from batches/r1115/p1_b1.qb
+@reviewed 2026-12-23
 > execute in minecraft:the_nether run locate biome minecraft:nether_wastes
 waitlog nearest minecraft:nether_wastes is at|Could not find 120
 capture NW minecraft:nether_wastes is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -154,6 +155,7 @@ waitlog \[zqh\] done 300
 waitlog \[zqh\] done 300
 > execute in minecraft:the_nether run forceload remove all
 reject \[zqh\] error
+expect \[zqh\] blocks minecraft:nether_wastes netherrack \d+, .*quartz_ore [1-9]\d*, gold_ore [1-9]
 reject \[zqh\] blocks minecraft:\S+ netherrack \d+, flesh [1-9]
 reject \[zqh\] blocks minecraft:\S+ netherrack \d+, flesh \d+, porous_flesh [1-9]
 look each biome's blocks line keeps its vanilla blocks (netherrack / nylium / soul sand and soil / basalt and blackstone); flesh 0 outside the Heap; nether_wastes quartz_ore and gold_ore above 0

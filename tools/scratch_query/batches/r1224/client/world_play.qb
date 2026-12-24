@@ -1,0 +1,520 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224: client rows about movement, dust, sticky fluids and portals, for perf/runs/r1224/client_rows_world.csv.
+# Shared launch (full pack, void capture world, no Distant Horizons). Own platforms at x 99040 + 40 * n, y 119, z 0 to 20.
+# Rows that change config/creativecompat-common.toml put the value back in the same row.
+
+@@section 1
+@@title r1224 client world: boots in snow, jello, leaf piles, dust, sheared grass, sticky drips, Portal Gun, mirrors, Nether portal (TODO `blockrunner`, `gameplay/*`, `temperature #74`, `seasons #2`)
+@@family client/world/gameplay
+@@feature blockrunner immersive_portals cold_sweat weather
+@@jars creativecompat creativeatmosphere creativecommon creativedevtools
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+
+## CQ-BR-104 | Warm boots in deep snow: crouch sinks, a held jump climbs back at 0.1176 blocks per tick (blockrunner #28)
+@family client/world/gameplay
+@group client
+@client true
+@from BR-104
+@commands survival, leather boots, a 4 block snow pile (32 layers); y on top, after 3 s of crouching, after 10 ticks of held jump
+@pass blockrunner #28: on top y 124; after the crouch y 122 (bare stand height, two blocks down); 10 ticks of jump lift the player 0.9 to 1.4 blocks (0.1176 a tick), not a full vanilla jump off the snow
+@fails SnowPileMotion.target; on top and crouch heights as server row BR-104 (OWNER only for this climb)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 99040 0 99060 20
+do {"wait": 20}
+> fill 99040 119 0 99060 128 20 minecraft:air
+> fill 99040 119 0 99060 119 20 minecraft:smooth_stone
+> tp @s 99050.5 120 2.5 0 10
+do {"wait": "chunks"}
+> fill 99044 120 4 99056 123 16 minecraft:snow[layers=8]
+> gamemode survival @s
+> item replace entity @s armor.feet with minecraft:leather_boots
+do {"fly": false}
+> tp @s 99050.5 124.3 10.5 0 0
+do {"wait": 30}
+do {"player_pos": true, "expect": " 124(\\.0+)? "}
+do [{"walk": 60, "keys": "sneak"}, {"player_pos": true, "expect": " 12(2(\\.0\\d*)?|1\\.9\\d*) "}, {"walk": 10, "keys": "jump"}, {"player_pos": true}]
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); y=[float(v) for v in re.findall(r'READ player_pos \S+ (\S+) ', L)[-2:]]; d=y[1]-y[0]; print('BR-104 climb in 10 ticks', round(d,3)); sys.exit(0 if 0.9 <= d <= 1.4 else 1)"
+> clear @s
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 99040 119 0 99060 128 20 minecraft:air
+> forceload remove 99040 0 99060 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-13 | Jello blocks: very sticky, and a fall on them still bounces (gameplay/blockrunner #9)
+@family client/world/food
+@group client
+@client true
+@from BR-13
+@commands drop 4 blocks onto an apple jello block and, beside it, onto stone; the fall watched tick by tick; WTHIT shot
+@pass gameplay/blockrunner #9 (owner, 2026-11-29: jello stays bouncy): after the fall on jello the player moves up again (a move read with positive dy), on stone never; LOOK, the WTHIT speed line names the Very Sticky tier
+@fails creativeatmosphere tag surface/very_sticky (blocktags.js); a jump factor on jello would stop the bounce
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 99080 0 99100 20
+do {"wait": 20}
+> fill 99080 119 0 99100 128 20 minecraft:air
+> fill 99080 119 0 99100 119 20 minecraft:smooth_stone
+> tp @s 99090.5 120 2.5 0 10
+do {"wait": "chunks"}
+> fill 99084 120 8 99086 120 10 fruitsdelight:apple_jello_block
+> gamemode survival @s
+do {"fly": false}
+> tp @s 99085.5 125 9.5 0 60
+do [{"wait": 8}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}]
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); y=[float(v) for v in re.findall(r'READ player_pos \S+ (\S+) ', L)[-7:]]; up=max(b-a for a,b in zip(y,y[1:])); print('jello y', y, 'largest rise', round(up,2)); sys.exit(0 if up > 0.15 else 1)"
+do [{"look": {"from": "99085 122.62 6.0", "at": "99085 120.5 8"}}, {"wait": 15}]
+do {"target": true, "expect": "block fruitsdelight:apple_jello_block"}
+shot wthit_jello hide=hand crop=hud:wthit
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 99080 119 0 99100 128 20 minecraft:air
+> forceload remove 99080 0 99100 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look wthit_jello: the speed line with the Very Sticky tier
+
+## CQ-PS15B-05 | Leaf piles and bamboo leaves: see-through at every height, leaves seen from inside, no screen overlay (gameplay/blockrunner #15, #16)
+@family client/world/gameplay
+@group client
+@client true
+@from CQ-PS15B-05
+@commands oak leaf piles of 1, 3, 6 and 8 layers, Twigs bamboo leaves of 4 and 8 layers; one shot from outside, one each from inside an 8-layer pile and bamboo pile
+@pass LOOK gameplay/blockrunner #16: every height is see-through leaves, the 6 and 8 layer piles not solid; #15: from inside, the pile's leaf faces are seen around the head, no powder-snow-like overlay on the screen
+@fails leaf pile client model wrapper, leafTallTexture MEDIUM (Creative Compat); TREE and HEAVY stay the owner's look
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 99120 0 99140 20
+do {"wait": 20}
+> fill 99120 119 0 99140 128 20 minecraft:air
+> fill 99120 119 0 99140 119 20 minecraft:smooth_stone
+> tp @s 99130.5 120 2.5 0 10
+do {"wait": "chunks"}
+> fill 99120 119 0 99140 119 20 minecraft:grass_block
+> setblock 99123 120 9 immersive_weathering:oak_leaf_pile[layers=1]
+> setblock 99126 120 9 immersive_weathering:oak_leaf_pile[layers=3]
+> setblock 99129 120 9 immersive_weathering:oak_leaf_pile[layers=6]
+> setblock 99132 120 9 immersive_weathering:oak_leaf_pile[layers=8]
+> setblock 99135 120 9 twigs:bamboo_leaves[layers=4]
+> setblock 99138 120 9 twigs:bamboo_leaves[layers=8]
+> setblock 99132 121 9 immersive_weathering:oak_leaf_pile[layers=8]
+> setblock 99138 121 9 twigs:bamboo_leaves[layers=8]
+do [{"look": {"from": "99130 123.0 3.0", "at": "99130 120.6 9"}}, {"wait": 15}]
+shot outside hide=hand,crosshair,hud
+> tp @s 99132.5 120 9.5 20 10
+do {"wait": 20}
+shot inside_oak hide=hand
+> tp @s 99138.5 120 9.5 20 10
+do {"wait": 20}
+shot inside_bamboo hide=hand
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 99120 119 0 99140 128 20 minecraft:air
+> forceload remove 99120 0 99140 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look outside (x rising to the left): 1, 3, 6, 8 layers of oak, 4 and 8 of bamboo, all with gaps between the leaves; inside_oak, inside_bamboo: leaf faces around the view, world visible through them, no white or dark full-screen overlay
+
+## CQ-PS15B-06 | Dust in the block's color while walking on sand, ash and powder (gameplay/blockrunner #17)
+@family client/world/gameplay
+@group client
+@client true
+@from CQ-PS15B-06
+@commands third person, survival; walk over red concrete powder, Immersive Weathering ash and an iron dust pile layer, a shot right after each walk; then stand 3 s on the powder and a shot
+@pass LOOK gameplay/blockrunner #17: small puffs at the feet in the block's color (red, gray, iron gray) after each walk; none after standing still
+@fails DustParticles.onClientTick, tag creativeatmosphere:dust_particles
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 99160 0 99180 20
+do {"wait": 20}
+> fill 99160 119 0 99180 128 20 minecraft:air
+> fill 99160 119 0 99180 119 20 minecraft:smooth_stone
+> tp @s 99170.5 120 2.5 0 10
+do {"wait": "chunks"}
+> fill 99162 119 1 99165 119 19 minecraft:red_concrete_powder
+> fill 99162 118 1 99178 118 19 minecraft:stone
+> fill 99168 119 1 99171 119 19 immersive_weathering:ash_block
+> fill 99174 120 1 99177 120 19 creativeengineering:copper_dust_pile[layers=2]
+> gamemode survival @s
+do {"fly": false}
+do [{"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 99164.0 120 2.5 0 25
+do {"wait": 20}
+do {"walk": 30, "keys": "forward"}
+shot walk_red_powder hide=hud,crosshair
+> tp @s 99170.0 120 2.5 0 25
+do {"wait": 20}
+do {"walk": 30, "keys": "forward"}
+shot walk_ash hide=hud,crosshair
+> tp @s 99176.0 120.3 2.5 0 25
+do {"wait": 20}
+do {"walk": 30, "keys": "forward"}
+shot walk_copper_dust hide=hud,crosshair
+> tp @s 99164.0 120 4.5 0 25
+do {"wait": 60}
+shot still hide=hud,crosshair
+do [{"press": "v", "shift": true}, {"press": "v", "shift": true}, {"wait": 5}]
+> fill 99160 118 0 99180 118 20 minecraft:air
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 99160 119 0 99180 128 20 minecraft:air
+> forceload remove 99160 0 99180 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look walk_red_powder: red puffs at the feet; walk_ash: gray; walk_copper_dust: copper colored; still: none
+
+## CQ-WL-36 | WTHIT on sheared grass, mycelium and podzol: "Sheared, prevents spreading" (gameplay/misc #6)
+@family client/world/gameplay
+@group client
+@client true
+@from WL-34 WL-36
+@commands shears used by the player on grass, mycelium and podzol; WTHIT shot of each and of an unsheared grass block
+@pass LOOK gameplay/misc #6: the three sheared blocks show the Sheared line, the plain grass block does not; text: each block reads fertile=false after the shears. The server half is WL-36 (PASS r1222)
+@fails WthitSheared (`[wthit] sheared`); r1222 CQ-WL-08 was a batch fault: it aimed one block too high
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 99200 0 99220 20
+do {"wait": 20}
+> fill 99200 119 0 99220 128 20 minecraft:air
+> fill 99200 119 0 99220 119 20 minecraft:smooth_stone
+> tp @s 99210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> setblock 99204 119 8 minecraft:grass_block
+> setblock 99208 119 8 minecraft:mycelium
+> setblock 99212 119 8 minecraft:podzol
+> setblock 99216 119 8 minecraft:grass_block
+> item replace entity @s hotbar.0 with minecraft:shears
+do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main minecraft:shears"}]
+do [{"look": {"from": "99204 121.62 6.0", "at": "99204 119.95 8"}}, {"wait": 10}]
+do {"target": true, "expect": "block minecraft:grass_block"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 99204 119 8 minecraft:grass_block[fertile=false] run say SHEARED grass_block
+expect \] SHEARED grass_block$
+shot wthit_grass_block crop=hud:wthit
+do [{"look": {"from": "99208 121.62 6.0", "at": "99208 119.95 8"}}, {"wait": 10}]
+do {"target": true, "expect": "block minecraft:mycelium"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 99208 119 8 minecraft:mycelium[fertile=false] run say SHEARED mycelium
+expect \] SHEARED mycelium$
+shot wthit_mycelium crop=hud:wthit
+do [{"look": {"from": "99212 121.62 6.0", "at": "99212 119.95 8"}}, {"wait": 10}]
+do {"target": true, "expect": "block minecraft:podzol"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 99212 119 8 minecraft:podzol[fertile=false] run say SHEARED podzol
+expect \] SHEARED podzol$
+shot wthit_podzol crop=hud:wthit
+do [{"look": {"from": "99216 121.62 6.0", "at": "99216 119.95 8"}}, {"wait": 15}]
+shot wthit_plain crop=hud:wthit
+> clear @s
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 99200 119 0 99220 128 20 minecraft:air
+> forceload remove 99200 0 99220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look wthit_grass_block, wthit_mycelium, wthit_podzol: a line that starts with Sheared, prevents spreading; wthit_plain: no such line
+
+## CQ-CSW-233 | Sticky drips: honey amber, chocolate brown, slime green; murky view inside (temperature #74)
+@family client/world/gameplay
+@group client
+@client true
+@from CSW-233
+@commands survival; stand in a pool of honey and of chocolate and on a slime block, 2 s each, then on stone against a wall; effect read, a shot inside and one after
+@pass temperature #74 (CSW-233): the Sticky effect is on the player after each pool; LOOK, drops in the fluid's color with a trail on the screen after leaving, slime green ones from the slime block (CS-200), a murky view inside each fluid; after the effect ends no drops. Milk is left out: no fluid of #forge:milk has a block to stand in (block dump 2026-10-20)
+@fails TempClient / StickyClient; compare feature_writeup/cold_sweat/cs164/sticky_droplets_preview.png
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 99240 0 99260 20
+do {"wait": 20}
+> fill 99240 119 0 99260 128 20 minecraft:air
+> fill 99240 119 0 99260 119 20 minecraft:smooth_stone
+> tp @s 99250.5 120 2.5 0 10
+do {"wait": "chunks"}
+> fill 99240 119 17 99260 124 17 minecraft:light_blue_concrete
+> fill 99240 119 6 99244 122 10 minecraft:glass
+> fill 99241 120 7 99243 121 9 create:honey
+> fill 99241 122 7 99243 122 9 minecraft:air
+> fill 99247 119 6 99251 122 10 minecraft:glass
+> fill 99248 120 7 99250 121 9 create:chocolate
+> fill 99248 122 7 99250 122 9 minecraft:air
+> fill 99255 119 7 99257 119 9 minecraft:slime_block
+> gamemode survival @s
+> tag @s add ce_temp_on
+do {"fly": false}
+> tp @s 99242.5 120.1 8.5 0 0
+do {"wait": 40}
+do {"effects": true, "expect": "creativeatmosphere:sticky"}
+shot in_honey hide=hand
+> tp @s 99250.5 120 14.5 0 0
+do {"wait": 25}
+shot drips_honey hide=hand
+> effect clear @s
+do {"wait": 40}
+> tp @s 99249.5 120.1 8.5 0 0
+do {"wait": 40}
+do {"effects": true, "expect": "creativeatmosphere:sticky"}
+shot in_chocolate hide=hand
+> tp @s 99250.5 120 14.5 0 0
+do {"wait": 25}
+shot drips_chocolate hide=hand
+> effect clear @s
+do {"wait": 40}
+> tp @s 99256.5 120.1 8.5 0 0
+do {"wait": 40}
+do {"effects": true, "expect": "creativeatmosphere:sticky"}
+shot in_slime hide=hand
+> tp @s 99250.5 120 14.5 0 0
+do {"wait": 25}
+shot drips_slime hide=hand
+> effect clear @s
+do {"wait": 40}
+shot dry hide=hand
+> tag @s remove ce_temp_on
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 99240 119 0 99260 128 20 minecraft:air
+> forceload remove 99240 0 99260 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look drips_honey amber, drips_chocolate brown, drips_slime green drops running down the screen; in_honey and in_chocolate murky in that color; dry: no drops
+
+## CQ-WGE-07a | Cool Rain's sounds follow the season: the hook is applied (seasons #2)
+@family client/world/worldgen
+@group client
+@client true
+@from WE-25
+@commands client log read, no game action
+@pass seasons #2: the log says Cool Rain's rain sounds follow the season and names its handler; no failed injection. Hearing it: CQ-WE-02 (owner)
+@fails AtmosphereMixinPlugin.postApply, CoolRainHooks
+bootexpect Cool Rain's rain sounds follow the season \(handler\$.*tickRain\)
+bootreject (?i)InvalidInjectionException.*coolrain|\[creativeatmosphere\].*WARN.*Cool Rain
+
+## CQ-PG-02 | Hotbar with a Portal Gun in it: no slot faded (gameplay/tnt-and-portal #14)
+@family client/screens/gameplay
+@group client
+@client true
+@from CQ-PG-02
+@commands gun in slot 5, blocks in 1 to 4, flat items in 6 to 9, hotbar shot; the same items in the inventory screen; gun in slots 1 and 9
+@pass LOOK gameplay/tnt-and-portal #14: in all three hotbar shots every item is as bright as in the inventory screen, the gun looks the same in both
+@fails portal gun item renderer leaves the shader color or blend set
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 99320 0 99340 20
+do {"wait": 20}
+> fill 99320 119 0 99340 128 20 minecraft:air
+> fill 99320 119 0 99340 119 20 minecraft:smooth_stone
+> tp @s 99330.5 120 2.5 0 10
+do {"wait": "chunks"}
+> item replace entity @s hotbar.0 with minecraft:stone
+> item replace entity @s hotbar.1 with minecraft:oak_planks
+> item replace entity @s hotbar.2 with minecraft:diamond_block
+> item replace entity @s hotbar.3 with minecraft:bricks
+> item replace entity @s hotbar.4 with portalgun:portal_gun
+> item replace entity @s hotbar.5 with minecraft:red_dye
+> item replace entity @s hotbar.6 with minecraft:stick
+> item replace entity @s hotbar.7 with minecraft:lime_dye
+> item replace entity @s hotbar.8 with minecraft:paper
+do [{"slot": 1}, {"wait": 10}]
+shot gun_slot5 crop=hotbar
+> gamemode survival @s
+do [{"screen": "inventory"}, {"wait": "screen:InventoryScreen"}, {"wait": 5}]
+shot inventory
+do {"screen": "close"}
+> item replace entity @s hotbar.4 with minecraft:lapis_block
+> item replace entity @s hotbar.0 with portalgun:portal_gun
+do {"wait": 10}
+shot gun_slot1 crop=hotbar
+> item replace entity @s hotbar.0 with minecraft:stone
+> item replace entity @s hotbar.8 with portalgun:portal_gun
+do {"wait": 10}
+shot gun_slot9 crop=hotbar
+> clear @s
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 99320 119 0 99340 128 20 minecraft:air
+> forceload remove 99320 0 99340 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look gun_slot5, gun_slot1, gun_slot9 against inventory: no darker, paler or see-through slot
+
+## CQ-PG-03 | Portal Gun: names, walking through wall-to-wall and wall-to-floor pairs, opaque option (gameplay/tnt-and-portal #13, #15, #20)
+@family client/world/gameplay
+@group client
+@client true
+@from CQ-PG-01 CQ-PG-03 CQ-PRT-02
+@absent portalgun:custom_portal
+@commands shoot blue on a wall at the left, orange on it at the right; walk into blue, position read; orange moved to the floor, walk into blue again; `[portalgun] opaquePortals = true` live, shot; portals killed, names in the replies
+@pass #15 (CQ-PG-03): wall to wall ends at the orange side at floor height (y 120, no lift); wall to floor ends on top of the floor (y 120 or more, never inside it); LOOK #20: see-through by default, with the option each portal is a flat disc in its color and walking through it still works; #13: the kill reply says Portal
+@fails IPExitLiftMixin, `[portalgun] opaquePortals`; no portal: the gun needs the creative or survival range, see SQ-PG-01b; server flags: SQ-PG-01a, -01b
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 99360 0 99380 20
+do {"wait": 20}
+> fill 99360 119 0 99380 128 20 minecraft:air
+> fill 99360 119 0 99380 119 20 minecraft:smooth_stone
+> tp @s 99370.5 120 2.5 0 10
+do {"wait": "chunks"}
+> fill 99361 119 14 99379 124 14 minecraft:white_concrete
+> item replace entity @s hotbar.0 with portalgun:portal_gun
+do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main portalgun:portal_gun"}]
+do [{"look": {"from": "99364 121.62 9.0", "at": "99364 121.0 13.5"}}, {"wait": 10}]
+do [{"walk": 2, "keys": "attack"}, {"wait": 30}]
+do [{"look": {"from": "99376 121.62 9.0", "at": "99376 121.0 13.5"}}, {"wait": 10}]
+do [{"walk": 2, "keys": "use"}, {"wait": 30}]
+> execute if entity @e[type=portalgun:custom_portal,distance=..30] run say PORTALS yes
+expect \] PORTALS yes$
+do [{"look": {"from": "99370 122.6 5.0", "at": "99370 121.0 14"}}, {"wait": 30}]
+shot pair hide=hand,crosshair
+> gamemode survival @s
+do {"fly": false}
+> tp @s 99364.5 120 10.5 0 0
+do {"wait": 20}
+do {"walk": 30, "keys": "forward"}
+do {"player_pos": true, "expect": "^99376(\\.\\d+)? 120(\\.0+)? |^99375\\.\\d+ 120(\\.0+)? |^99377\\.\\d+ 120(\\.0+)? "}
+> tp @s 99370.5 120 5.5 0 0
+do [{"look": {"from": "99370 121.62 5.0", "at": "99373 119.99 9.0"}}, {"wait": 10}]
+do [{"walk": 2, "keys": "use"}, {"wait": 30}]
+> tp @s 99364.5 120 10.5 0 0
+do {"wait": 20}
+do [{"walk": 25, "keys": "forward"}, {"player_pos": true}, {"wait": 40}, {"player_pos": true, "expect": "^\\S+ 12[0-3](\\.\\d+)? "}]
+shot after_floor
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml portalgun opaquePortals true
+sleep 3
+> cdevreload compat
+do {"wait": 20}
+do [{"look": {"from": "99369 123.0 4.0", "at": "99369 120.5 12"}}, {"wait": 30}]
+shot opaque hide=hand,crosshair
+> tp @s 99364.5 120 10.5 0 0
+do {"wait": 20}
+do [{"walk": 25, "keys": "forward"}, {"wait": 20}, {"player_pos": true}]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml portalgun opaquePortals false
+sleep 3
+> cdevreload compat
+do {"wait": 20}
+> kill @e[type=portalgun:custom_portal,distance=..30,limit=1]
+expect Killed Portal$
+> kill @e[type=portalgun:custom_portal,distance=..30]
+reject entity\.portalgun
+> clear @s
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 99360 119 0 99380 128 20 minecraft:air
+> forceload remove 99360 0 99380 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look pair: two oval portals on the white wall, the other side seen through both; after_floor: the player standing on the floor, not in it; opaque: a blue and an orange flat disc, nothing seen through
+
+## CQ-PRT-03 | Mirrors: facing pair at most 4 deep, plain glass past 12 blocks, name Mirror (gameplay/tnt-and-portal #22, #13)
+@family client/world/gameplay
+@group client
+@client true
+@from CQ-PG-01 CQ-PRT-03
+@absent imm_ptl_core:breakable_mirror
+@commands two 3x3 glass walls 6 blocks apart, flint and steel on their inner sides; shots from between them, from 5 and from 17 blocks of one mirror; kill reply
+@pass LOOK #22 (CQ-PRT-03): between the mirrors at most 4 reflections inside each other; from 5 blocks the mirror reflects, from 17 blocks it is plain glass; #13: the kill reply says Mirror. Fog of the reflected land needs open land: owner
+@fails `[immersive_portals]` mirrorMaxBounces 4, mirrorRenderDistance 12; forming: SQ-PRT-03
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 99400 0 99420 20
+do {"wait": 20}
+> fill 99400 119 0 99420 128 20 minecraft:air
+> fill 99400 119 0 99420 119 20 minecraft:smooth_stone
+> tp @s 99410.5 120 2.5 0 10
+do {"wait": "chunks"}
+> fill 99408 120 3 99410 122 3 minecraft:glass
+> fill 99408 120 10 99410 122 10 minecraft:glass
+> cdevtest use 99409 121 3 held=minecraft:flint_and_steel face=south
+> cdevtest use 99409 121 10 held=minecraft:flint_and_steel face=north
+do {"wait": 20}
+> execute if entity @e[type=imm_ptl_core:breakable_mirror,distance=..40]
+expect (?i)Test passed.*2
+> setblock 99407 120 6 minecraft:gold_block
+do [{"look": {"from": "99409 121.62 6.0", "at": "99409.4 121.3 10"}}, {"wait": 30}]
+shot between hide=hand,crosshair,hud
+> fill 99408 120 10 99410 122 10 minecraft:air
+> tp @s 99409.5 120 8.5 180 0
+do [{"look": {"from": "99409 121.62 8.0", "at": "99409 121.0 3"}}, {"wait": 30}]
+shot near5 hide=hand,crosshair,hud
+do [{"look": {"from": "99409 121.62 20.0", "at": "99409 121.0 3"}}, {"wait": 30}]
+shot far17 hide=hand,crosshair,hud
+> kill @e[type=imm_ptl_core:breakable_mirror,distance=..40,limit=1]
+expect Killed Mirror$
+reject entity\.imm_ptl_core
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 99400 119 0 99420 128 20 minecraft:air
+> forceload remove 99400 0 99420 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look between: count the nested mirror frames, 4 at most, then plain glass; near5: the wall reflects the gold block and platform; far17: plain see-through glass
+
+## CQ-PRT-01 | View through a Nether portal: purple tint, fog from 8 to 32 blocks, cut at 32 (gameplay/tnt-and-portal #18, #19)
+@family client/world/worldgen
+@group client
+@client true
+@from CQ-PRT-01
+@absent creativemagic:dark_fire (a fire block without an item)
+@commands a 4x5 obsidian frame lit with Dark Fire on a platform; shots from 6 blocks in front and behind; `[immersive_portals.fog.nether] enabled = false` live, shot; restored
+@pass LOOK #19: the portal surface is tinted purple; #18: the far side is clear for about 8 blocks past the portal and fully fogged by 32; with the fog off the view ends in a hard cut about 2 chunks away
+@fails IPPortalFogMixin, netherViewDistance; no portal: Dark Fire did not light the frame (SQ-PRT-02)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 99440 0 99460 20
+do {"wait": 20}
+> fill 99440 119 0 99460 128 20 minecraft:air
+> fill 99440 119 0 99460 119 20 minecraft:smooth_stone
+> tp @s 99450.5 120 2.5 0 10
+do {"wait": "chunks"}
+> execute in minecraft:the_nether run forceload add 12415 -16 12447 16
+> fill 99448 120 10 99451 124 10 minecraft:obsidian
+> fill 99449 121 10 99450 123 10 minecraft:air
+> setblock 99449 121 10 creativemagic:dark_fire
+> tp @s 99450 120 3.5 0 0
+do {"wait": 200}
+do {"wait": "chunks"}
+do [{"look": {"from": "99449.5 122.0 4.0", "at": "99449.5 122.0 10"}}, {"wait": 40}]
+shot front hide=hand,crosshair,hud
+do [{"look": {"from": "99449.5 122.0 16.0", "at": "99449.5 122.0 10"}}, {"wait": 40}]
+shot behind hide=hand,crosshair,hud
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml immersive_portals.fog.nether enabled false
+sleep 3
+> cdevreload compat
+do {"wait": 20}
+do [{"look": {"from": "99449.5 122.0 4.0", "at": "99449.5 122.0 10"}}, {"wait": 40}]
+shot fog_off hide=hand,crosshair,hud
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml immersive_portals.fog.nether enabled true
+sleep 3
+> cdevreload compat
+do {"wait": 20}
+> execute in minecraft:the_nether run forceload remove 12415 -16 12447 16
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 99440 119 0 99460 128 20 minecraft:air
+> forceload remove 99440 0 99460 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look front, behind: the Nether through a purple-tinted sheet, near blocks clear, far ones gone in fog; fog_off: the same view without fog, ending in an edge

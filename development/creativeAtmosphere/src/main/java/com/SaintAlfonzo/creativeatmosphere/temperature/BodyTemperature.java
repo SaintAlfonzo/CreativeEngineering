@@ -62,8 +62,9 @@ public final class BodyTemperature {
 		player.getPersistentData().putDouble(BODY, TempScale.clamp(value));
 	}
 
-	/** A soul sprout pull still running (CS-195): points left and seconds left. */
+	/** A soul sprout pull still running (CS-195): points left, seconds left, and the points it has moved the body so far (signed). */
 	public static final String SPROUT_POINTS = "creativeatmosphere:soul_sprout_points";
+	public static final String SPROUT_MOVED = "creativeatmosphere:soul_sprout_moved";
 	public static final String SPROUT_SECONDS = "creativeatmosphere:soul_sprout_seconds";
 
 	/**
@@ -80,20 +81,29 @@ public final class BodyTemperature {
 		data.putInt(SPROUT_SECONDS, p.soulSproutSeconds);
 	}
 
-	/** One second of a running soul sprout pull (CS-195). */
-	static void soulSproutSecond(Player player, TempParams p) {
+	/**
+	 * One second of a running soul sprout pull (CS-195). Returns the points it has moved the body so far (0 with no pull),
+	 * which this second's drift leaves alone ({@link ClothingRules#soulSproutOver}): the sprout's points come on top of
+	 * the drift.
+	 */
+	static double soulSproutSecond(Player player, TempParams p) {
 		CompoundTag data = player.getPersistentData();
-		if (!data.contains(SPROUT_POINTS)) return;
+		if (!data.contains(SPROUT_POINTS)) return 0;
 		int left = data.getInt(SPROUT_SECONDS);
 		double remaining = data.getDouble(SPROUT_POINTS), step = ClothingRules.soulSproutStep(remaining, left);
-		set(player, ClothingRules.soulSprout(get(player), step, p));
+		double before = get(player), after = ClothingRules.soulSprout(before, step, p);
+		double moved = data.getDouble(SPROUT_MOVED) + after - before;
+		set(player, after);
 		if (left <= 1 || remaining - step <= 1e-9) {
 			data.remove(SPROUT_POINTS);
 			data.remove(SPROUT_SECONDS);
+			data.remove(SPROUT_MOVED);
 		} else {
 			data.putDouble(SPROUT_POINTS, remaining - step);
 			data.putInt(SPROUT_SECONDS, left - 1);
+			data.putDouble(SPROUT_MOVED, moved);
 		}
+		return moved;
 	}
 
 	/** Seconds between two body drift steps (CS-136). */
@@ -123,7 +133,7 @@ public final class BodyTemperature {
 		Clothing.influences(player, around);
 		if (!player.isCreative() && !player.isSpectator()) Acclimation.tick(player, world, 1.0);
 		double factor = factor(player, eyes, p);
-		soulSproutSecond(player, p);
+		double sprout = soulSproutSecond(player, p);
 		// a full Felsic set: the body never falls past chilly (row temperature #90)
 		// the body drifts once every DRIFT_SECONDS at that many steps (CS-136: every 3 s at 3x the step)
 		int spicy = FoodTemp.spicySeconds(player);
@@ -131,8 +141,11 @@ public final class BodyTemperature {
 		boolean frost = FrostImmunity.has(player), fire = spicy == 0 && player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
 		if (player.tickCount % (20 * DRIFT_SECONDS) < 20) {
 			double before = get(player);
-			double after = ClothingRules.felsicFloor(TempCurves.drift(before, target, DRIFT_SECONDS, factor, p),
-					Clothing.felsicShare(player, p), p);
+			double drifted = TempCurves.drift(before - sprout, target, DRIFT_SECONDS, factor, p);
+			double after = ClothingRules.soulSproutOver(drifted, sprout, p);
+			CompoundTag data = player.getPersistentData();
+			if (data.contains(SPROUT_MOVED)) data.putDouble(SPROUT_MOVED, after - drifted);
+			after = ClothingRules.felsicFloor(after, Clothing.felsicShare(player, p), p);
 			if (spicy > 0) after = ClothingRules.spicyHold(before, after, p);
 			set(player, ClothingRules.immunityHold(before, after, frost, fire, p));
 		}

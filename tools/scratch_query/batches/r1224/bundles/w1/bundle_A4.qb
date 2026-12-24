@@ -1,0 +1,43 @@
+@@section 1
+@@title bundle A4 (run batch, not queue rows): RD.qb
+@@date 2026-12-23
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep spawn-animals=true
+@@table
+
+## SQ-VP-13 | goose golden egg: a block on open ground, the item in a closed pen, a goose egg at chance 0
+@group A
+@commands `goldenEggChance` 1 (live edit): a goose on open ground and one in a closed 1x1 pen lay; then chance 0 and a third goose; 1000 again at the end
+@pass a Golden Egg block beside the first goose, the item in the pen, a plain goose egg at chance 0
+@fails `compat/incubation/goldenegg` (`GoldenGooseEgg`, `DropSpot`), `GooseEntityEggLayerMixin`; config edit not reloaded
+@jars creativebrewing creativeatmosphere creativecommon creativecompat creativedelight creativedevtools creativeengineering creativemagic creativeworldgen
+@tier T2
+@reviewed 2026-12-04
+@code config/creativedelight-common.toml development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader development/creativeDelight/members/golden development/creativeDelight/members/veggies/src/main development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation/goldenegg development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/untitledduckmod development/creativeDelight/src/main/resources/kubejs_startup/incubation development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/trader development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/resources/packs/vintagedelight kubejs/data/creativebrewing/kubejs/vinery kubejs/data/creativecompat/kubejs/tags kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/incubation kubejs/data/creativedelight/kubejs/untitledduckmod kubejs/data/creativedelight/kubejs/veggiesdelight kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/worldgen kubejs/data/creativeworldgen/kubejs/tags kubejs/data/creativeworldgen/kubejs/worldgen kubejs/data/minecraft/worldgen kubejs/generation_scripts/worldgen kubejs/server_scripts/cooking kubejs/server_scripts/tags/blocktags.js kubejs/startup_scripts/changes kubejs/startup_scripts/removed
+@family server/entities/food
+> forceload add 41200 41200 41231 41215
+shell sed -i 's/goldenEggChance = .*/goldenEggChance = 1/' config/creativedelight-common.toml
+waitlog creativedelight-common\.toml reloaded 30
+> fill 41216 -60 41204 41218 -57 41206 minecraft:stone
+> fill 41217 -60 41205 41217 -59 41205 minecraft:air
+> summon untitledduckmod:goose 41205.5 -60 41205.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["vp13"]}
+> summon untitledduckmod:goose 41217.5 -60 41205.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["vp13"]}
+sleep 8
+> execute positioned 41217.5 -60 41205.5 if entity @e[type=item,distance=..2,nbt={Item:{id:"vintagedelight:golden_egg"}}] run say vp13 pen egg item
+> fill 41200 -60 41200 41210 -58 41210 minecraft:air replace vintagedelight:golden_egg
+waitlog Successfully filled 1 blocks|No blocks were filled 20
+shell sed -i 's/goldenEggChance = .*/goldenEggChance = 0/' config/creativedelight-common.toml
+sleep 8
+> kill @e[tag=vp13]
+> summon untitledduckmod:goose 41209.5 -60 41209.5 {NoAI:1b,PersistenceRequired:1b,gooseEggLayTime:60,Tags:["vp13"]}
+sleep 8
+> execute positioned 41209.5 -60 41209.5 if entity @e[type=item,distance=..3,nbt={Item:{id:"untitledduckmod:goose_egg"}}] run say vp13 plain egg
+shell sed -i 's/goldenEggChance = .*/goldenEggChance = 1000/' config/creativedelight-common.toml
+> kill @e[tag=vp13]
+> kill @e[type=item,x=41200,y=-64,z=41200,dx=31,dy=20,dz=15]
+> fill 41216 -60 41204 41218 -57 41206 minecraft:air
+> forceload remove 41200 41200 41231 41215
+expect Successfully filled 1 blocks
+expect vp13 pen egg item
+expect vp13 plain egg

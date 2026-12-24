@@ -13,18 +13,21 @@
 @@code kubejs/generation_scripts/worldgen/mob_spawns.json kubejs/data/creativeworldgen/kubejs/worldgen/mob_spawns.js kubejs/data/creativedevtools/kubejs/dump/dump_spawns.js
 @@prep difficulty=normal spawn-animals=true spawn-npcs=true spawn-monsters=true
 
-## SQ-MS-01 | Mob spawns: /dumpall runs /dumpspawns
-@group A
-@commands `/dumpall`
-@pass MS-02: the dumpall log names `/dumpspawns`, a `[dumpspawns] N biomes, M mobs -> kubejs/exported/spawns.json` line follows and dumpall ends `all N dumps done`
-@fails dump_spawns.js missing from the dumpall list (DumpAll in Creative Devtools)
-@reviewed 2026-12-18
+## SQ-MS-01 | Mob spawns: /dumpall full runs /dumpspawns
+@group B
+@commands `/dumpall full` on a normal world
+@pass MS-02: the dumpall log names `/dumpspawns`, a `[dumpspawns] N biomes, M mobs -> kubejs/exported/spawns.json` line follows and dumpall ends `all N dumps done`, none failed
+@fails dump_spawns.js missing from the dumpall list (`ALL_COMMANDS` in Creative Devtools' dump_all.js)
+@reviewed 2026-12-23
 # r1219 stale review (2026-12-18): mob_spawns.md since 2026-12-04: disable_modifiers written as creativeworldgen:off; /dumpspawns unchanged
+# r1224 (2026-12-23): plain /dumpall leaves the worldgen dumps out since 2026-11-22; `full` runs them. Group B: /dumpclimatecaves
+# fails on a superflat Overworld (no multi_noise source). The climate dumps take about 5 minutes in one tick.
 @from MS-02
-> dumpall
-waitlog \[dumpall\] all \d+ dumps done 300
+> dumpall full
+waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ dumps ok) 1200
 expect \[dumpall\] /dumpspawns
 expect \[dumpspawns\] \d+ biomes, \d+ mobs -> kubejs/exported/spawns\.json
+expect \[dumpall\] all \d+ dumps done
 reject \[dumpall\] .*\bfail
 
 ## SQ-MS-02 | Mob spawns: a test rule's change record in spawns.json

@@ -71,6 +71,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("ImmersivePaintingMotiveAliasMixin", List.of("immersive_paintings")),
 			Map.entry("AnotherFurniturePlanterRenderMixin", List.of("another_furniture")),
 			Map.entry("McaCombEyeColourMixin", List.of("mca")),
+			Map.entry("McaVillagerSleepPoseMixin", List.of("mca")),
 			// MCA's armor task moves armor out of storage and back, clothes in their own slots (temperature #124, mob-and-block-tweaks #11)
 			Map.entry("McaArmorKeepsClothesMixin", List.of("mca")),
 			Map.entry("McaButtonAccessMixin", List.of("mca")),
@@ -295,6 +296,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// Polymorph target calling SophisticatedPolymorphCompat (instanceof StorageContainerMenuBase)
 			Map.entry("PolymorphRecipeSelectionPacketMixin", POLYMORPH_SOPHISTICATED),
 			Map.entry("IECraftingTablePolymorphMixin", List.of("polymorph", "immersiveengineering")),
+			// IE's recycling recipes filled while KubeJS holds a /reload's empty tag view (engineering-recipes #6)
+			Map.entry("IeArcRecyclingTagsMixin", List.of("immersiveengineering", "kubejs")),
 			// Skips DI's three-mode click on Cozy cats only; nothing to do without both
 			Map.entry("CatCozyCommandMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// No new Cat Collars: DI's pet beds revive cats

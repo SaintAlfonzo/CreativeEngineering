@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224, a client row that needs a launch of its own (never the shared list): without a donor
+# jar. The Distant Horizons crash rows are CQ-BUG-04 in world_nether_dh.qb.
+
+@@section 1
+@@title r1224 client ui, own launches (performance-and-server #8, publish-readiness #12)
+@@family client/load/pack
+@@feature perf
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativedevtools creativecommon
+@@sources feature_writeup/perf.md
+@@code config/immediatelyfast.json
+
+## UPW-02 | Donor missing: one chat line on join names the Farmer's Structures file (publish-readiness #12)
+@family client/load/pack
+@feature perf
+@group client_nodonor own launch (downloads off by JAVA_TOOL_OPTIONS, no FarmersStructures donor in GAME/upstream; r1218 client_end.sh `cpt02` with that DONOR)
+@client true
+@commands own launch without FarmersStructures-1.0.6-1.21.1_neoforge.jar in GAME/upstream and with downloads off, then join a single-player world
+@pass publish-readiness #12 (UPW-02): exactly one yellow chat line names the file; the game goes on. LOOK: the address is aqua and underlined
+@fails shared DonorWarning, worldgen/donor/FarmersDonor (Creative Worldgen)
+do [{"screen": "close"}, {"wait": 3}]
+bootexpect \[CHAT\].*FarmersStructures-1\.0\.6-1\.21\.1_neoforge\.jar
+shell [ "$(grep -c "\[CHAT\].*FarmersStructures-1.0.6" logs/latest.log)" = 1 ]
+do [{"press": "t"}, {"wait": 10}]
+shot donor_line hide=keep_chat
+do [{"screen": "close"}, {"wait": 3}]
+look donor_line: one yellow line with the file name, its folder and an aqua underlined address

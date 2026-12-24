@@ -1,4 +1,6 @@
 // requires: creativedelight
+// priority: -90
+// Runs after the scripts that fill #forge:seeds: its members are copied below.
 // Mulch tags (what the compost and fertile soil recipes take, Creative Engineering wood/sawdust.js), the compost dirt
 // slot and the seeds the millstone turns into bone meal (../create/seed_milling.js).
 ServerEvents.tags('item', e => {

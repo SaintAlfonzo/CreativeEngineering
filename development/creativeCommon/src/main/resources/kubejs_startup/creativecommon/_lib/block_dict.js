@@ -280,7 +280,7 @@ b.t_melt_hot_biomes = '#creativeatmosphere:melting/hot';           // BIOME tag:
 b.t_biome_seasons_arid = '#creativeatmosphere:seasons/arid';      // BIOME tag, Creative Atmosphere sereneseasons/seasontags.js
 b.t_biome_seasons_tropical = '#creativeatmosphere:seasons/tropical'; // BIOME tag, as above
 b.t_biome_seasons_dry = '#creativeatmosphere:seasons/dry';            // BIOME tag, as above
-// Biomes with the deepest natural snow (12-18 layers, plan_cold_sweat.md 6.2): cold mountains, ice spikes, ice marsh
+// Biomes with the deepest natural snow (12 to 18 layers, plan_cold_sweat.md 6.2): cold mountains, ice spikes, ice marsh
 b.biome_frozen_peaks = 'minecraft:frozen_peaks';
 b.biome_jagged_peaks = 'minecraft:jagged_peaks';
 b.biome_snowy_slopes = 'minecraft:snowy_slopes';
@@ -449,7 +449,8 @@ StartupEvents.postInit(() => {
 		}
 		// A glob ('displaydelight:*plated_*') is a matcher, and ids of a mod that is not loaded are guarded where they
 		// are used: neither is a dict error (scratch r1106spf).
-		if (id.indexOf('*') >= 0 || !global.has(id)) continue;
+		// biome_* keys are biome ids (for biome tags).
+		if (id.indexOf('*') >= 0 || key.startsWith('biome_') || !global.has(id)) continue;
 		if (id.startsWith('#')) {
 			// Tag entries are checked after the server starts (server script _lib/dict_tag_check.js, tooling/dictionaries #2).
 			tagEntries++;

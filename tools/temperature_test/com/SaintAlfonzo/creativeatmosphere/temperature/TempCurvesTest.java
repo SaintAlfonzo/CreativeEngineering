@@ -491,6 +491,9 @@ public final class TempCurvesTest {
 		eq("covered at y49: not open", false, TempCurves.caveOpen(49, 20, q));
 		eq("cave mouth y70 open at its own height", true, TempCurves.caveOpen(70, 70, q));
 		eq("cave under a y90 roof at y70: not open", false, TempCurves.caveOpen(90, 70, q));
+		eq("a pit floor at y41 in a cave biome to y70: the surface biome from y73", 73, TempCurves.surfaceAbove(41, 320, y -> y < 70));
+		eq("a pit floor at y41 above the caves: the biome there", 41, TempCurves.surfaceAbove(41, 320, y -> y < 40));
+		eq("cave biome to the build height: no surface", Integer.MIN_VALUE, TempCurves.surfaceAbove(41, 320, y -> true));
 		for (TempCurves.Climate cl : TempCurves.Climate.values()) {
 			near("blizzard cooling, " + cl, 20, TempCurves.weather(50, cl, 1, 1, Precip.SNOW, P));
 			near("blizzard floor, " + cl, 0, TempCurves.weather(17.5, cl, 1, 1, Precip.SNOW, P));

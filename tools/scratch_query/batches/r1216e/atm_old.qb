@@ -14,7 +14,8 @@
 
 ## SQ-ATM-01A | old jars: season, effects, entity data, items, a block, a falling layer and the config files saved
 @group A
-@commands season Mid Autumn, day 40; a villager with acclimation data, the same villager with the Cold effect, a chest with a witch hat and a waterskin, full bamboo leaves and heat treated glass, a falling layer that cannot fall, a cold bot; save
+@commands season Mid Autumn, day 40; a villager with acclimation data, the same villager with the Cold effect, a chest with a witch hat and a waterskin, full bamboo leaves and heat treated glass, a falling layer that cannot fall, a cold bot; save; then villagerAcclimation 43.0 written into the old creativeelements-common.toml
+@reviewed 2026-12-23
 @pass everything is there before the save; both old config files exist
 @fails the pre-merge jars (no finding for the merge)
 @absent creativeelements:water creativeelements:acclimation creativeelements:gold_witch_hat creativeelements:heat_treated_glass creativeelements:cold creativeelements:freezing creativecompat:bamboo_leaves_full creativecompat:falling_layer (ids of the jars before the merge)
@@ -57,3 +58,6 @@ sleep 2
 > save-all flush
 waitlog Saved the game 300
 shell ls config | grep -c -E "^creative(calendar|elements)-common.toml$" | grep -x 2
+# r1224 (2026-12-23): the step r1216e2 left out. A value of its own in the old file, for SQ-ATM-01 to find in the merged one
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs villagerAcclimation 43.0
+shell grep -n "villagerAcclimation = 43" config/creativeelements-common.toml

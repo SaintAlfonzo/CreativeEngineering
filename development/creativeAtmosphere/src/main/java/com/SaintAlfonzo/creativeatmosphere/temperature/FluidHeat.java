@@ -30,7 +30,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Fluid temperatures (plan_cold_sweat.md 2.10; row temperature #13): the {@code [temperature.water] fluids} table first
  * (chocolate, honey and milk warm, lava burning), water at the water temperature ({@link WaterTemp}), other fluids by
  * their own temperature (Forge kelvin through the display mapping); a fluid left at Forge's default 300 K gives off
- * nothing. Tanks and pipes give off their fluid's temperature ({@link #blockEntity}): Create tanks per block, only the
+ * nothing. Tanks and pipes give off their fluid's temperature ({@link #blockEntity}), stored water nothing
+ * ({@link #stored}): Create tanks per block, only the
  * blocks the fluid level reaches; other tanks by how full they are; Create pipes by the fluid they carry; Power Grid
  * devices by their own heat (ThermalBehaviour, in Celsius).
  */
@@ -110,9 +111,11 @@ public final class FluidHeat {
 		return found;
 	}
 
-	/** A fluid's temperature at a position: water by {@link WaterTemp#at}, others {@link #fixed}. */
-	public static double at(Level level, net.minecraft.core.BlockPos pos, Fluid fluid) {
-		if (fluid.is(FluidTags.WATER)) return WaterTemp.at(level, pos);
+	/**
+	 * What a fluid held in a keg, tank or pipe gives off: its {@link #fixed} temperature, NaN for water. Stored water is
+	 * no source for rooms, players, mobs or kegs; water in the world keeps {@link WaterTemp}.
+	 */
+	static double stored(Fluid fluid) {
 		return fixed(fluid);
 	}
 
@@ -163,7 +166,7 @@ public final class FluidHeat {
 		for (int i = 0; i < handler.getTanks(); i++) {
 			FluidStack fs = handler.getFluidInTank(i);
 			if (fs.isEmpty()) continue;
-			double t = at(level, be.getBlockPos(), fs.getFluid());
+			double t = stored(fs.getFluid());
 			if (Double.isNaN(t)) continue;
 			int cap = handler.getTankCapacity(i);
 			double fill = cap <= 0 ? 1 : Math.min(1, (double) fs.getAmount() / cap);

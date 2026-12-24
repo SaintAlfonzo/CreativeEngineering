@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224, pair rows (qrun.py pair, own group B server each). Section 1: the server is the full pack minus
+# backportedPowerGrid-*.jar, the client keeps it. Section 2: the full pack on both sides.
+
+@@section 1
+@@title r1224 pair: Power Grid only on the client (largecontent/mod-additions #90)
+@@family client/load/pack
+@@feature power_grid
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars powergrid creativedevtools
+@@sources feature_writeup/testing/matrix_specs/txp.json
+@@code development/backportedPowerGrid
+
+## CQ-PWG-69 | A client with Power Grid joins a server without it and does not crash (largecontent/mod-additions #90)
+@family client/load/pack
+@feature power_grid
+@group pair
+@client true
+@commands pair run: the server without `mods/backportedPowerGrid-*.jar`, the client with the full pack; stay 60 s, swing an item, open the inventory
+@pass mod-additions #90: either the join is refused with a mod list line, or the client stays connected 60 s with no "Registry entry not present: powergrid:electrozapper" and no crash. Same case as M01 of matrix_specs/txp.json (which names jar -19; -20 is installed)
+@fails ElectroZapperRenderHandler.appliesTo through Create's ShootableGadgetRenderHandler
+srv> op @a
+do {"wait": "chunks"}
+sleep 60
+do {"attack": true}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"screen": "close"}
+srv> say PWG69 alive
+sleep 2
+cli:expect PWG69 alive
+cli:reject (?i)Registry entry not present: powergrid
+cli:reject (?i)---- Minecraft Crash Report
+
+@@section 2
+@@title r1224 pair: block changes of an explosion reach the client (pack/server #6)
+@@family client/world/pack
+@@feature fixes_compat
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/fixes_compat.md
+@@code development/creativeCommon/src/main
+
+## CQ-FX-28 | No ghost blocks after an explosion among Quark, Every Compat and vanilla blocks (pack/server #6, FX-13, FX-47)
+@family client/world/pack
+@feature fixes_compat
+@group pair
+@client true
+@commands pair run, full pack on both sides: a 5x3x1 wall of quark:limestone, everycomp twisted chairs and stone, a primed TNT in front; the client aims at the wall's center before and after
+@pass pack/server #6: before, the client sees quark:limestone in the center; after, the server reads air there and the client's crosshair no longer meets a wall block; no "Error executing task on Client" in the client log; LOOK: the same hole on the client as an explosion leaves, no floating block without a collision
+@fails the long-shift section encoder (fixes_compat.md FX-47); "FX28 center air" missing = the TNT did not break the wall (batch fault)
+srv> op @a
+srv> forceload add 99880 0 99895 15
+sleep 2
+srv> fill 99880 119 0 99895 119 15 minecraft:obsidian
+srv> fill 99880 120 0 99895 127 15 minecraft:air
+srv> fill 99886 120 9 99890 122 9 minecraft:stone
+srv> fill 99887 120 9 99889 122 9 quark:limestone
+srv> fill 99886 120 10 99890 120 10 everycomp:af/architects_palette/twisted_chair
+srv> gamemode creative @a
+srv> tp @a 99888.5 120 1.5 0 0
+sleep 5
+do {"wait": "chunks"}
+do {"fly": false}
+do {"look": {"from": "99888.5 121.62 5.5", "at": "99888 121 9"}}
+do {"wait": 10}
+do {"target": true, "expect": "quark:limestone"}
+shot wall_before hide=hand
+srv> tp @a 99888.5 120 1.5 0 0
+srv> summon minecraft:tnt 99888.5 121 8.0 {Fuse:20,NoGravity:1b}
+sleep 4
+srv> execute if block 99888 121 9 minecraft:air run say FX28 center air
+srv:waitlog FX28 center air 10
+do {"look": {"from": "99888.5 121.62 5.5", "at": "99888 121 9"}}
+do {"wait": 10}
+do {"target": true, "reject": "at 99888 121 9"}
+shot wall_after hide=hand
+cli:reject Error executing task on Client
+srv> fill 99880 119 0 99895 127 15 minecraft:air
+srv> forceload remove 99880 0 99895 15
+look wall_before, wall_after: the hole of wall_after has the usual crater shape, no single block left hanging that WTHIT does not name

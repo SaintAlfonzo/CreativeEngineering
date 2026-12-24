@@ -211,8 +211,8 @@ public final class HeatRulesTest {
 		return HeatRules.kegHeat(base, new double[] {temp}, new double[] {HeatRules.weight(dist, walls, false, H)}, 1, false, false, P, H);
 	}
 
-	// CSW-H65: one source beside a keg or wine rack is warm or chilly at any comfortable base (VB-76, AL-41); other
-	// climates keep the plain pull
+	// CSW-H65: one source beside a keg or wine rack is warm at any chilly or comfortable base and chilly at any
+	// comfortable one (VB-76, AL-41); other climates keep the plain pull
 	static void kegBeside() {
 		for (double b = 40; b < 60; b += 0.5) {
 			eq("furnace or magma (75) at " + b, 4, HeatRules.kegStep(keg(b, 75, 1, 0), P));
@@ -221,11 +221,21 @@ public final class HeatRulesTest {
 			eq("ice (25) at " + b, 2, HeatRules.kegStep(keg(b, 25, 1, 0), P));
 			eq("no source at " + b, 3, HeatRules.kegStep(HeatRules.kegHeat(b, new double[0], new double[0], 0, false, false, P, H), P));
 		}
+		for (double b = 25; b < 40; b += 0.5) {
+			eq("chilly place, furnace or magma (75) at " + b, 4, HeatRules.kegStep(keg(b, 75, 1, 0), P));
+			eq("chilly place, soul fire (67.5) at " + b, 4, HeatRules.kegStep(keg(b, 67.5, 1, 0), P));
+		}
+		for (double b = 0; b < 25; b += 0.5) near("cold or freezing place keeps the pull at " + b,
+				HeatRules.applySources(b, new double[] {75}, new double[] {HeatRules.weight(1, 0, false, H)}, 1, false, false, P, H), keg(b, 75, 1, 0));
+		eq("cold place (20): not warm", true, HeatRules.kegStep(keg(20, 75, 1, 0), P) < 4);
+		eq("chilly place, furnace two blocks away: the plain pull", 3, HeatRules.kegStep(keg(35, 75, 2, 0), P));
+		eq("chilly place, furnace behind a wall: the plain pull", 2, HeatRules.kegStep(keg(28, 75, 1, 1), P));
 		near("a stronger pull is kept", 50 + 32.5 * 0.5 * 5 / 6, keg(50, 82.5, 1, 0));
 		eq("two blocks away: the plain pull", 3, HeatRules.kegStep(keg(42, 75, 2, 0), P));
 		eq("behind a wall: the plain pull", 3, HeatRules.kegStep(keg(50, 75, 1, 1), P));
 		for (double b : new double[] {5, 17.5, 32.5, 67.5, 82.5, 95}) {
 			for (double t : new double[] {17.5, 75}) {
+				if (b == 32.5 && t == 75) continue; // warm by the one-source rule above
 				double[] ts = {t}, w = {HeatRules.weight(1, 0, false, H)};
 				near("base " + b + ", source " + t + " unchanged", HeatRules.applySources(b, ts, w, 1, false, false, P, H), keg(b, t, 1, 0));
 			}

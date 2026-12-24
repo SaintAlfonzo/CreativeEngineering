@@ -246,7 +246,7 @@ Folds as built 2026-11-01 (CD `veggiesdelight/recipes.js` unless named; tests VD
 |---|---|---|---|
 | R2 | Mature Dandelion | Bushier Flowers Grown Dandelion (`bushierflowers:grown_dandelion`, growth off in the pack); Flower Patch Dandelion Patch | Three "several dandelions" blocks. Only the mature one drops leaves |
 | R3 | Dandelion Juice | Farmer's Respite Dandelion Tea (and its long form) | Same plant, same bottled-drink role; the tea audit (§5.2) covers both |
-| R4 | Zucchini Quiche | Brewin' Quiche (the pack's one recipe cycling bacon / mushroom, [recipes_cooking.md](recipes_cooking.md) RC-61) | Same block type; zucchini could be a third quiche filling instead of its own quiche |
+| R4 | Zucchini Quiche | Brewin' Quiche (oven only, pie tin, meat / fungus / greens recipes, [recipes_cooking.md](recipes_cooking.md) RC-61) | Same block type; zucchini could be a third quiche filling instead of its own quiche |
 | R5 | Vegan Pizza | Brewin' Pizza (feast plating, `dishes/meals #5`) | Same block type, different topping; the pizza work in `meals #5` should cover both |
 | R6 | Stuffed Zucchinis (pot) | Stuffed Zucchini Boat (grid), both VD | Near-duplicate inside VD itself |
 | R7 | Sweet Potato Pancakes | Rustic Vegetable / Honey / Chocolate Pancakes, Supplementaries Pancake | One pancake family across three mods |
@@ -610,7 +610,7 @@ Food and recipes
 - [x] **VD-46:** `/dumptags`: the Sliced Sweet Potato is in `forge:sliced_potato`, `forge:sliced_potatoes`,
   `forge:vegetables/sweet_potato`, `forge:vegetables/potato` and `creativedelight:food_type/raw/veggie/sliced`. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-05).*
 - [ ] **VD-47:** Fish and Chips (5.1 M1, item_merges.md 2.13, MG-48): JEI shows one, Veggies Delight's, with the pot frying
-  route (cooking oil, any raw fish, 2 sliced potatoes, bowl) and Fries + cooked fish + bowl; VD's egg pot recipes gone.
+  route (cooking oil, any raw fish, 2 sliced potatoes, bowl); VD's egg pot recipes gone.
 - [ ] **VD-48:** Mashed family (5.1 M2): Mashed Potatoes from the pot with 2 potatoes or potato slices + milk (bowl) and by
   hand from 3 baked potatoes or baked potato slices + milk + bowl; Mashed Sweet Potatoes (renamed) the same with sweet
   potatoes or sliced sweet potatoes, by hand 3 baked sweet potatoes; neither takes the other type.

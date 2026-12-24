@@ -265,9 +265,11 @@
 - **New:** 15 rose gold decor blocks (sheet metal, slab, vertical slab, stairs, bars, mesh fence, hull, catwalk, catwalk stairs, ladder, support, cage lamps) with Create Deco and Minecraft Comes Alive; art is made while the game loads from the installed Create Deco file.
 - **Changed:** Floating islands carry the tree of the biome below them and generate a third as often.
 - **Changed:** Philip's Ruins have spawn boxes instead of spawners. Flesh Heaps grow sharp and round teeth.
+- **Changed:** Takes a Pillage archers, skirmishers and legioners spawn in pillager structures [never came back once killed]: each makes 5 to 14 % of the spawns, 25 % at caravans (archers) and 33 % at siege weapons (skirmishers); pillagers make 20 to 45 % [33 to 75 %].
 - **Changed:** The pause menu has a wrench button for Create's mod config list. The config buttons of Cold Sweat, Create, Create Tweaked Controllers, Quark and Vintage Improvements are gone from the menus.
 - **Changed:** Lines above the hotbar queue by importance [overwrote each other]. Splashes on flowing water stay low.
 - **Changed:** Dreams & Desires' Item Stockpile is named Item Silo.
+- **Fixed:** On dedicated servers armor trims took other materials than the pack's eight, and netherite upgrades worked without a smithing template.
 - **Fixed:** The Copper Floodlight had no hood, the Portable Wardrobe key crashed the game outside a world, and Distant Horizons drew ungenerated oceans empty.
 
 ## Visceral Heap <!-- icon: biomancy:flesh_block -->
@@ -328,6 +330,7 @@
 ## Performance <!-- icon: minecraft:elytra -->
 
 - **Fixed:** Players moving or flying into land that is still generating no longer stall the server for seconds.
+- **Fixed:** Starting a second /reload before the first was done could crash the server.
 
 ## Food and Farming Fixes <!-- icon: minecraft:cooked_beef -->
 
@@ -340,10 +343,12 @@
 - **Fixed:** Seasoned food shows the overlay of the last seasoning added; a setting switches it to the first. Six flavors use the salt overlay.
 - **Fixed:** An empty hand takes back a placed Display Delight dish. Crouch-click picks up any placed dish even with a full hand, a full feast, a full cake or pie, placed piles, coaster drinks and unripe cheese wheels.
 - **Fixed:** A lone grape stem takes seeds, and planted grapes grow leaves. The last grape juice returns its bottle.
-- **Fixed:** Kegs read heat and cold blocks with body temperature on. Outdoors in mild weather one heat block next to a keg or wine rack makes it warm [no effect].
+- **Fixed:** Kegs read heat and cold blocks with body temperature on. Outdoors in mild or chilly weather one heat block next to a keg or wine rack makes it warm [no effect].
 - **Changed:** Bats drop Bat Wings only to a knife [half the time without one].
 - **Fixed:** Dyed camera bags wash in a water cauldron.
 - **Fixed:** The manasteel hoe tills 3x3 [4x4].
 - **Fixed:** The golden goose egg skips a torch, flower or rail cell.
 - **Fixed:** Quark cut vines stay on walls.
+- **Fixed:** Cantaloupe, cucumber, ghost pepper, oat and mixed seeds and blueberry and raspberry pips mill to bone meal [nothing].
+- **Fixed:** In creative mode a cutting board always gives its knife back [lost when you held the same knife].
 - **Fixed:** Terralith crystal caves, desert caves, ice caves and mountain steppe get wild crops.

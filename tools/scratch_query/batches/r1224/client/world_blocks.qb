@@ -1,0 +1,660 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224: client rows that place or hold something, for perf/runs/r1224/client_rows_world.csv. Shared launch
+# (full pack, void capture world, no Distant Horizons). Own platforms at x 98280 + 40 * n, y 119, z 0 to 20.
+
+@@section 1
+@@title r1224 client world: pots, signs, nightstands, corpses, clothes, Tempad marker, Sky Village houses (TODO `blocks/*`, `items/*`, `corpses`, `temperature`, `skyvillages #1`)
+@@family client/world/gameplay
+@@feature flower_pots furniture_storage creative_loot cold_sweat
+@@jars creativecompat creativecommon creativeloot creativebrewing creativeatmosphere creativedevtools
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+
+## CQ-POT-15 | Plants in flower boxes and pots: planter box against Large Flower Box, Vinery box and pot, silt pot (blocks/flower-pots #11, #12, #13, #15, #16)
+@family client/world/farming
+@group client
+@client true
+@from POT-11 POT-15
+@commands 12 oak planter boxes and 12 Large Flower Boxes with the same plant each, a Vinery flower box with two plants, three Vinery pots, a silt pot with rooted dirt and a poppy; block data read, two rows shot from the front and one from above
+@pass #11, #15, #16: every box took its plant (POT-11: the block data holds it); LOOK: each plant in the planter box (front row) looks like the same plant in the Large Flower Box behind it, no tiny seedling, no missing-model cube, lilac whole, grass green, glow berries and glow lichen small cross plants; #12: the Vinery box draws fern and poppy; #13: the Vinery pots draw oak sapling, cactus and a whole rose bush, the silt pot its poppy on dirt
+@fails box plant lists and models (flower_pots.md 3.2.2, 3.2.3); wheat seeds, saplings and cactus on the silt pot are the known product FAIL of POT-16 (r1222), so only the poppy is placed here
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98280 0 98300 20
+do {"wait": 20}
+> fill 98280 119 0 98300 128 20 minecraft:air
+> fill 98280 119 0 98300 119 20 minecraft:smooth_stone
+> tp @s 98290.5 120 2.5 0 10
+do {"wait": "chunks"}
+> setblock 98281 120 8 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98281 120 8 held=minecraft:beetroot_seeds face=up
+> setblock 98281 122 12 supplementaries:flower_box[facing=north]
+> cdevtest use 98281 122 12 held=minecraft:beetroot_seeds face=up
+> setblock 98282 120 9 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98282 120 9 held=minecraft:cactus face=up
+> setblock 98282 122 13 supplementaries:flower_box[facing=north]
+> cdevtest use 98282 122 13 held=minecraft:cactus face=up
+> setblock 98284 120 8 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98284 120 8 held=minecraft:carrot face=up
+> setblock 98284 122 12 supplementaries:flower_box[facing=north]
+> cdevtest use 98284 122 12 held=minecraft:carrot face=up
+> setblock 98285 120 9 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98285 120 9 held=minecraft:chorus_flower face=up
+> setblock 98285 122 13 supplementaries:flower_box[facing=north]
+> cdevtest use 98285 122 13 held=minecraft:chorus_flower face=up
+> setblock 98287 120 8 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98287 120 8 held=minecraft:cocoa_beans face=up
+> setblock 98287 122 12 supplementaries:flower_box[facing=north]
+> cdevtest use 98287 122 12 held=minecraft:cocoa_beans face=up
+> setblock 98288 120 9 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98288 120 9 held=minecraft:crimson_roots face=up
+> setblock 98288 122 13 supplementaries:flower_box[facing=north]
+> cdevtest use 98288 122 13 held=minecraft:crimson_roots face=up
+> setblock 98290 120 8 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98290 120 8 held=minecraft:dead_bush face=up
+> setblock 98290 122 12 supplementaries:flower_box[facing=north]
+> cdevtest use 98290 122 12 held=minecraft:dead_bush face=up
+> setblock 98291 120 9 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98291 120 9 held=minecraft:grass face=up
+> setblock 98291 122 13 supplementaries:flower_box[facing=north]
+> cdevtest use 98291 122 13 held=minecraft:grass face=up
+> setblock 98293 120 8 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98293 120 8 held=minecraft:lilac face=up
+> setblock 98293 122 12 supplementaries:flower_box[facing=north]
+> cdevtest use 98293 122 12 held=minecraft:lilac face=up
+> setblock 98294 120 9 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98294 120 9 held=minecraft:nether_wart face=up
+> setblock 98294 122 13 supplementaries:flower_box[facing=north]
+> cdevtest use 98294 122 13 held=minecraft:nether_wart face=up
+> setblock 98296 120 8 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98296 120 8 held=minecraft:glow_berries face=up
+> setblock 98296 122 12 supplementaries:flower_box[facing=north]
+> cdevtest use 98296 122 12 held=minecraft:glow_berries face=up
+> setblock 98297 120 9 another_furniture:oak_planter_box[facing=north]
+> cdevtest use 98297 120 9 held=minecraft:glow_lichen face=up
+> setblock 98297 122 13 supplementaries:flower_box[facing=north]
+> cdevtest use 98297 122 13 held=minecraft:glow_lichen face=up
+> setblock 98284 120 4 vinery:flower_box[facing=north]
+> cdevtest use 98284 120 4 held=minecraft:poppy face=up
+> cdevtest use 98284 120 4 held=minecraft:fern face=up hit=0.8,0.9,0.5
+> setblock 98287 120 4 vinery:flower_pot
+> cdevtest use 98287 120 4 held=minecraft:oak_sapling face=up
+> setblock 98289 120 4 vinery:flower_pot
+> cdevtest use 98289 120 4 held=minecraft:cactus face=up
+> setblock 98291 120 4 vinery:flower_pot
+> cdevtest use 98291 120 4 held=minecraft:rose_bush face=up
+> setblock 98294 120 4 twigs:silt_pot
+> cdevtest use 98294 120 4 held=minecraft:rooted_dirt face=up
+> cdevtest use 98294 120 4 held=minecraft:poppy face=up
+> cdevtest be 98281 120 8
+> cdevtest be 98285 120 9
+> cdevtest be 98293 120 8
+> cdevtest be 98296 120 8
+> cdevtest be 98297 120 9
+do [{"look": {"from": "98285 123.0 4.5", "at": "98285 121 10"}}, {"wait": 15}]
+shot boxes_left hide=hand,crosshair
+do [{"look": {"from": "98294 123.0 4.5", "at": "98294 121 10"}}, {"wait": 15}]
+shot boxes_right hide=hand,crosshair
+do [{"look": {"from": "98289 122.5 1.0", "at": "98289 120.4 4"}}, {"wait": 15}]
+shot vinery_silt hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98280 119 0 98300 128 20 minecraft:air
+> forceload remove 98280 0 98300 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look boxes_left and boxes_right: lower row planter boxes, upper row Large Flower Boxes, same plant in each pair (beetroot, cactus, carrot, chorus flower, cocoa, crimson roots, dead bush, grass, lilac, nether wart, glow berries, glow lichen), no cube or empty box; vinery_silt: Vinery box in the middle of its block with poppy and fern, pots with sapling, cactus, rose bush of two halves, the silt pot with its poppy
+
+## CQ-DY-15 | Dye and glow ink on a written canvas sign: text color changes, sign and text stay (blocks/framed-and-decor #4)
+@family client/world/gameplay
+@group client
+@client true
+@commands a Farmer's Delight canvas sign with text; the player uses red dye, then a glow ink sac on it; block and data read after each
+@pass blocks/framed-and-decor #4: after the dye Color is red, Text1 still reads S4 sign and the block is still farmersdelight:canvas_sign; after the glow ink GlowingText is 1b
+@fails SupplementariesDyeBlocksMixin (skip blocks with a block entity)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98320 0 98340 20
+do {"wait": 20}
+> fill 98320 119 0 98340 128 20 minecraft:air
+> fill 98320 119 0 98340 119 20 minecraft:smooth_stone
+> tp @s 98330.5 120 2.5 0 10
+do {"wait": "chunks"}
+> setblock 98330 120 8 farmersdelight:canvas_sign[rotation=8]{Text1:'{"text":"S4 sign"}'}
+> item replace entity @s hotbar.0 with minecraft:red_dye 4
+> item replace entity @s hotbar.1 with minecraft:glow_ink_sac 4
+do [{"look": {"from": "98330 121.62 5.5", "at": "98330 120.7 8"}}, {"wait": 15}]
+do {"target": true, "expect": "block farmersdelight:canvas_sign"}
+do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main minecraft:red_dye"}]
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> data get block 98330 120 8 Color
+expect block data: "red"
+> data get block 98330 120 8 Text1
+expect block data: .*S4 sign
+do [{"slot": 1}, {"wait": 3}, {"held": true, "expect": "main minecraft:glow_ink_sac"}]
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> data get block 98330 120 8 GlowingText
+expect block data: 1b
+do {"target": true, "expect": "block farmersdelight:canvas_sign"}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98320 119 0 98340 128 20 minecraft:air
+> forceload remove 98320 0 98340 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-NS-02 | Nightstand: chest menu, stored item stays, sheet still works (blocks/framed-and-decor #12)
+@family client/screens/gameplay
+@group client
+@client true
+@from NS-01 NS-02 NS-03
+@commands right-click an oak nightstand and an Every Compat azalea nightstand with an empty hand; shift-click a stack in, close, reopen; a sheet on the oak one
+@pass blocks/framed-and-decor #12 (NS-01, NS-02): both open a 27-slot chest screen titled after the block; the 7 apples are in slot 0 after closing and reopening; NS-03: a white sheet in hand changes the block (LOOK) and opens no screen
+@fails HandcraftedNightstandUseMixin, NightstandStorage (Creative Compat); hoppers are SQ-NS-01
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98360 0 98380 20
+do {"wait": 20}
+> fill 98360 119 0 98380 128 20 minecraft:air
+> fill 98360 119 0 98380 119 20 minecraft:smooth_stone
+> tp @s 98370.5 120 2.5 0 10
+do {"wait": "chunks"}
+> setblock 98368 120 8 handcrafted:oak_nightstand[facing=north]
+> setblock 98372 120 8 everycomp:hc/quark/azalea_nightstand[facing=north]
+> gamemode survival @s
+> item replace entity @s hotbar.0 with minecraft:apple 7
+> item replace entity @s hotbar.2 with handcrafted:white_sheet 1
+do {"slot": 1}
+do [{"look": {"from": "98368 121.62 5.8", "at": "98368 120.4 8"}}, {"wait": 15}]
+do {"target": true, "expect": "handcrafted:oak_nightstand"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do [{"screen_info": true, "expect": "title \"Oak Nightstand\""}, {"click_slot": 54, "shift": true}, {"wait": 5}, {"slot_item": 0, "expect": "minecraft:apple x7"}, {"screen": "close"}, {"wait": 5}]
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do [{"slot_item": 0, "expect": "minecraft:apple x7"}, {"slot_item": 26, "expect": "empty"}, {"screen": "close"}, {"wait": 5}]
+do [{"slot": 2}, {"wait": 3}, {"held": true, "expect": "main handcrafted:white_sheet"}]
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do {"assert_screen": "none"}
+shot nightstand_sheet hide=hand
+do {"slot": 1}
+do [{"look": {"from": "98372 121.62 5.8", "at": "98372 120.4 8"}}, {"wait": 15}]
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do [{"screen_info": true, "expect": "title \"Azalea Nightstand\""}, {"screen": "close"}]
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98360 119 0 98380 128 20 minecraft:air
+> forceload remove 98360 0 98380 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look nightstand_sheet: the oak nightstand wears the white sheet, nothing else changed
+
+## CQ-FX-27 | Chalk symbol screen: every symbol selectable for a player with no advancement (gameplay/misc #8)
+@family client/screens/gameplay
+@group client
+@client true
+@from FX-27
+@commands survival, sneak-use white chalk on a stone wall; symbol screen class and shot
+@pass gameplay/misc #8 (FX-27): SymbolSelectScreen opens; LOOK: Skull, Cross, Heart, Check, Pickaxe and House are all offered, none locked or missing; toml: no UnlockAdvancement with a value
+@fails `*UnlockAdvancement = ""` in config/chalk-common.toml; the unlock list per player is server row SQ-GM-06 (2026-10-22)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98400 0 98420 20
+do {"wait": 20}
+> fill 98400 119 0 98420 128 20 minecraft:air
+> fill 98400 119 0 98420 119 20 minecraft:smooth_stone
+> tp @s 98410.5 120 2.5 0 10
+do {"wait": "chunks"}
+> fill 98408 120 7 98412 123 7 minecraft:stone
+> gamemode survival @s
+> item replace entity @s hotbar.0 with chalk:white_chalk 1
+do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main chalk:white_chalk"}]
+do [{"look": {"from": "98410 121.62 4.8", "at": "98410 121.4 7"}}, {"wait": 15}]
+do {"target": true, "expect": "block minecraft:stone"}
+do [{"walk": 4, "keys": "sneak use"}, {"wait": 10}]
+do {"assert_screen": "SymbolSelectScreen"}
+shot symbols
+shell n=$(grep -c 'UnlockAdvancement = "[^"]' config/chalk-common.toml); echo "locked symbols: $n"; [ "$n" = 0 ]
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98400 119 0 98420 128 20 minecraft:air
+> forceload remove 98400 0 98420 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look symbols: Skull, Cross, Heart, Check, Pickaxe and House in the ring, all bright and selectable
+
+## CQ-FX-07 | Creative pick block with a full hotbar: the displaced item survives on the server (items/storage-and-item-loss #3)
+@family client/input/gameplay
+@group client
+@client true
+@commands creative, nine different items in the hotbar, slot 0 selected; pick a placed diamond block; server inventory read; displaced stack put into a chest and read there
+@pass items/storage-and-item-loss #3: the server inventory holds the diamond block and still the 5 bricks that were in the hand (MC-197793 deleted them); after a shift-click into the chest the chest holds the 5 bricks
+@fails CreativePickBlockSyncMixin (client); a pick that does nothing: key.pickItem not bound to the middle mouse button
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98440 0 98460 20
+do {"wait": 20}
+> fill 98440 119 0 98460 128 20 minecraft:air
+> fill 98440 119 0 98460 119 20 minecraft:smooth_stone
+> tp @s 98450.5 120 2.5 0 10
+do {"wait": "chunks"}
+> setblock 98450 120 6 minecraft:diamond_block
+> setblock 98453 120 6 minecraft:chest[facing=north]
+> item replace entity @s hotbar.0 with minecraft:brick 5
+> item replace entity @s hotbar.1 with minecraft:stick
+> item replace entity @s hotbar.2 with minecraft:coal
+> item replace entity @s hotbar.3 with minecraft:flint
+> item replace entity @s hotbar.4 with minecraft:bone
+> item replace entity @s hotbar.5 with minecraft:string
+> item replace entity @s hotbar.6 with minecraft:paper
+> item replace entity @s hotbar.7 with minecraft:book
+> item replace entity @s hotbar.8 with minecraft:bowl
+do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main minecraft:brick"}]
+do [{"look": {"from": "98450 121.62 3.5", "at": "98450 120.5 6"}}, {"wait": 15}]
+do [{"target": true, "expect": "block minecraft:diamond_block"}, {"press": "key.pickItem"}, {"wait": 20}, {"held": true, "expect": "main minecraft:diamond_block"}]
+> execute if data entity @s Inventory[{id:"minecraft:brick",Count:5b}] run say PICKKEEP yes
+expect \] PICKKEEP yes$
+> execute if data entity @s Inventory[{id:"minecraft:diamond_block"}] run say PICKNEW yes
+expect \] PICKNEW yes$
+> data get entity @s Inventory
+> gamemode survival @s
+do [{"look": {"from": "98453 121.62 3.5", "at": "98453 120.4 6"}}, {"wait": 15}]
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do [{"wait": "screen:ContainerScreen"}, {"slot_item": 27, "expect": "minecraft:brick x5"}, {"click_slot": 27, "shift": true}, {"wait": 10}, {"screen": "close"}]
+> data get block 98453 120 6 Items
+expect block data: .*minecraft:brick
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98440 119 0 98460 128 20 minecraft:air
+> forceload remove 98440 0 98460 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-PB-23 | Survival: bursting one potion bucket puts the other on cooldown (potions/potion-buckets #4)
+@family client/world/effects
+@group client
+@client true
+@from PB-23
+@commands survival, two Swiftness potion buckets in slots 0 and 1; burst the first at the floor, switch to the second, shot at once
+@pass potions/potion-buckets #4 (PB-23): Speed is on the player, slot 0 holds the empty bucket; LOOK: the second bucket shows the white cooldown sweep in the hotbar
+@fails potion_buckets.js: item read before stack.shrink(1), addCooldown (Creative Brewing); server side: SQ-W4G-05
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98480 0 98500 20
+do {"wait": 20}
+> fill 98480 119 0 98500 128 20 minecraft:air
+> fill 98480 119 0 98500 119 20 minecraft:smooth_stone
+> tp @s 98490.5 120 2.5 0 10
+do {"wait": "chunks"}
+> gamemode survival @s
+> item replace entity @s hotbar.0 with creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}
+> item replace entity @s hotbar.1 with creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}
+do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main creativebrewing:potion_bucket"}]
+do [{"look": {"from": "98490 121.62 6.0", "at": "98490 119.5 8"}}, {"wait": 15}]
+do [{"walk": 2, "keys": "use"}, {"slot": 1}, {"wait": 2}]
+shot sweep crop=hotbar
+do {"wait": 20}
+do {"effects": true, "expect": "minecraft:speed"}
+do {"slot_item": 0, "expect": "minecraft:bucket"}
+> effect clear @s
+> kill @e[type=minecraft:area_effect_cloud,distance=..20]
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98480 119 0 98500 128 20 minecraft:air
+> forceload remove 98480 0 98500 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look sweep: slot 2 (the full bucket) partly covered by the white cooldown overlay
+
+## CQ-FBB-16 | Thick icicle columns: the frosty collar on an attached hanging and standing column (temperature #87)
+@family client/world/pack
+@group client
+@client true
+@from FBB-16
+@commands thick icicle columns of 4: hanging with and without attached=true, standing with and without; one shot straight on, one close
+@pass temperature #87 (FBB-16): LOOK, only the attached columns show the collar around the thick icicle at the block they grow from, lined up with the block faces, no gap or flicker
+@fails pack blockstate kubejs/assets/immersive_weathering/blockstates/icicle.json; the 1 in 3 share is server row FBB-16
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98520 0 98540 20
+do {"wait": 20}
+> fill 98520 119 0 98540 128 20 minecraft:air
+> fill 98520 119 0 98540 119 20 minecraft:smooth_stone
+> tp @s 98530.5 120 2.5 0 10
+do {"wait": "chunks"}
+> fill 98524 124 10 98536 124 10 minecraft:stone
+> setblock 98525 123 10 immersive_weathering:icicle[vertical_direction=down,thickness=base,attached=true]
+> setblock 98525 122 10 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 98525 121 10 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 98525 120 10 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 98528 123 10 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 98528 122 10 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 98528 121 10 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 98528 120 10 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 98532 120 10 immersive_weathering:icicle[vertical_direction=up,thickness=base,attached=true]
+> setblock 98532 121 10 immersive_weathering:icicle[vertical_direction=up,thickness=middle]
+> setblock 98532 122 10 immersive_weathering:icicle[vertical_direction=up,thickness=frustum]
+> setblock 98532 123 10 immersive_weathering:icicle[vertical_direction=up,thickness=tip]
+> setblock 98535 120 10 immersive_weathering:icicle[vertical_direction=up,thickness=base]
+> setblock 98535 121 10 immersive_weathering:icicle[vertical_direction=up,thickness=middle]
+> setblock 98535 122 10 immersive_weathering:icicle[vertical_direction=up,thickness=frustum]
+> setblock 98535 123 10 immersive_weathering:icicle[vertical_direction=up,thickness=tip]
+do [{"look": {"from": "98530 122.0 4.0", "at": "98530 122.0 10"}}, {"wait": 15}]
+shot columns hide=hand,crosshair
+do [{"look": {"from": "98525 122.8 8.0", "at": "98525 123.4 10"}}, {"wait": 15}]
+shot collar_close hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98520 119 0 98540 128 20 minecraft:air
+> forceload remove 98520 0 98540 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look columns: from left to right (camera faces south, so x falls to the right) standing plain, standing with collar at the floor, hanging plain, hanging with collar at the ceiling; collar_close: the collar flush with the stone above
+
+## CQ-MG-55 | Cardboard boxes in the world, rope coil and placed looks (textures/merges #8, blocks/new #18)
+@family client/world/pack
+@group client
+@client true
+@commands Wares box and package, Dustrial Decor, Old and Weathered cardboard boxes and a rope coil in a row; front and top shots
+@pass textures/merges #8: LOOK, Wares' box and package are cardboard brown like textureswapper/cardboard/preview.png, Dustrial, Old and Weathered boxes look like one box getting older; blocks/new #18: LOOK, the rope coil has its model, no missing texture; no model error in the log
+@fails overrides in kubejs/assets/wares, kubejs/assets/design_decor; rope_coil model in the Hearth member
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98560 0 98580 20
+do {"wait": 20}
+> fill 98560 119 0 98580 128 20 minecraft:air
+> fill 98560 119 0 98580 119 20 minecraft:smooth_stone
+> tp @s 98570.5 120 2.5 0 10
+do {"wait": "chunks"}
+> setblock 98564 120 8 wares:cardboard_box
+> setblock 98566 120 8 wares:package
+> setblock 98568 120 8 dustrial_decor:cardboard_box
+> setblock 98570 120 8 design_decor:cardboard_box
+> setblock 98572 120 8 creativeengineering:weathered_cardboard_box
+> setblock 98574 120 8 hearthandharvest:rope_coil
+do [{"look": {"from": "98569 122.2 4.0", "at": "98569 120.4 8"}}, {"wait": 15}]
+shot front hide=hand,crosshair
+do [{"look": {"from": "98569 125.0 6.5", "at": "98569 120.4 8"}}, {"wait": 15}]
+shot top hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98560 119 0 98580 128 20 minecraft:air
+> forceload remove 98560 0 98580 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+bootreject (?i)(Unable to load model|Missing model|missing textures? ).{0,120}(cardboard|rope_coil|wares:block/package)
+look front and top, x rising to the left: Wares box, Wares package, Dustrial box, Old box, Weathered box, rope coil; no purple-black, the three boxes one family
+
+## CQ-LOOT-10 | Ancient corpse and Ancient Remains: name, worn gear, held tools, breakable remains (corpses #2, #5, #7, #8)
+@family client/world/loot
+@group client
+@client true
+@commands three summoned ancient corpses (armor only; copper sword and torch in the hands; empty) and a Visceral Heap remains in a row; names from the kill reply; shots; the corpse opened by hand
+@pass corpses #2: "Ancient Corpse", opened by a right-click; corpses #5: LOOK, the first skeleton wears the leather boots and copper chestplate; corpses #8: LOOK, the second holds a sword in the right hand and a torch in the left; corpses #7: "Ancient Remains". Generation, loot and roll shares: SQ-LOOT-07, -09, -11
+@fails CorpseHooks (Creative Loot corpse/), corpse renderer in Creative Compat; a summon that draws bare: the Equipment list order, see CMP-53 in r1206cs/fbb_client.qb
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98600 0 98620 20
+do {"wait": 20}
+> fill 98600 119 0 98620 128 20 minecraft:air
+> fill 98600 119 0 98620 119 20 minecraft:smooth_stone
+> tp @s 98610.5 120 2.5 0 10
+do {"wait": "chunks"}
+> summon corpse:corpse 98606.5 120 9.5 {Tags:["l10","l10a"],Death:{PlayerName:"",MainInventory:[],OffHandInventory:[],ArmorInventory:[{Slot:0,id:"minecraft:leather_boots",Count:1b},{Slot:2,id:"everythingcopper:copper_chestplate",Count:1b}],Equipment:[{},{},{id:"minecraft:leather_boots",Count:1b},{},{id:"everythingcopper:copper_chestplate",Count:1b},{}]},"creativecompat:corpse":{Ancient:1b}}
+> summon corpse:corpse 98610.5 120 9.5 {Tags:["l10","l10b"],Death:{PlayerName:"",MainInventory:[],OffHandInventory:[],ArmorInventory:[],Equipment:[{id:"everythingcopper:copper_sword",Count:1b,tag:{state:"oxidized"}},{id:"minecraft:torch",Count:3b},{},{},{},{}]},"creativecompat:corpse":{Ancient:1b}}
+> summon corpse:corpse 98614.5 120 9.5 {Tags:["l10","l10r"],Death:{PlayerName:""},"creativecompat:corpse":{Remains:1b}}
+do [{"look": {"from": "98610 124.0 5.0", "at": "98610 120 9.5"}}, {"wait": 15}]
+shot corpses hide=hand,crosshair
+do [{"look": {"from": "98606 122.4 7.8", "at": "98606 120 9.5"}}, {"wait": 15}]
+shot armor_wthit hide=hand
+do [{"look": {"from": "98610 122.4 7.8", "at": "98610 120 9.5"}}, {"wait": 15}]
+shot hands hide=hand
+do {"target": true, "expect": "entity corpse:corpse"}
+do {"slot": 5}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do {"screen_info": true, "expect": "(?i)corpse"}
+shot open
+do {"screen": "close"}
+> kill @e[tag=l10b]
+expect Killed Ancient Corpse
+> kill @e[tag=l10r]
+expect Killed Ancient Remains
+> kill @e[tag=l10a]
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98600 119 0 98620 128 20 minecraft:air
+> forceload remove 98600 0 98620 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look corpses and armor_wthit: a lying skeleton in leather boots and a copper chestplate, WTHIT "Ancient Corpse"; hands: sword right, torch left; open: the corpse screen with its sections
+
+## CQ-CSW-103 | Hats, clothes and aprons drawn on villagers, zombies and an armor stand; a pillager's leather stays undrawn (temperature #98, #101, #97, #80, #118)
+@family client/world/mobs
+@group client
+@client true
+@from CSW-103 CSW-106 CSW-107
+@commands five MCA villagers in sombrero, Wardrobe snowy, fox hat with goat fur coat, fishing apron, leather apron with straw hat; a zombie and a skeleton in hats and an apron; a pillager in leather; an armor stand with an apron; shots of each group
+@pass temperature #98 (CSW-103): LOOK, each villager hat and clothing piece is drawn on the MCA model; temperature #101 (CSW-106): LOOK, aprons drawn on villagers and the armor stand; temperature #97 (CSW-107): LOOK, the zombie and skeleton show hat and apron; temperature #80 (CSW-98): LOOK, the pillager shows no leather. Rates and drops: CSW-56, CSW-94, CSW-98
+@fails Creative Compat villager layers, Wardrobe armor models; an invisible piece: its armor layer does not run on that renderer; compare feature_writeup/cold_sweat/cs121/villager_clothes.png
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98640 0 98660 20
+do {"wait": 20}
+> fill 98640 119 0 98660 128 20 minecraft:air
+> fill 98640 119 0 98660 119 20 minecraft:smooth_stone
+> tp @s 98650.5 120 2.5 0 10
+do {"wait": "chunks"}
+> gamerule doMobSpawning false
+> time set midnight
+> summon mca:male_villager 98643.5 120 9.5
+> data merge entity @e[type=mca:male_villager,limit=1,sort=nearest,x=98643,y=119,z=8,dx=1,dy=3,dz=2] {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["c103"]}
+> item replace entity @e[type=mca:male_villager,limit=1,x=98643,y=119,z=8,dx=1,dy=3,dz=2] armor.head with alexsmobs:sombrero
+> summon mca:male_villager 98646.5 120 9.5
+> data merge entity @e[type=mca:male_villager,limit=1,sort=nearest,x=98646,y=119,z=8,dx=1,dy=3,dz=2] {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["c103"]}
+> item replace entity @e[type=mca:male_villager,limit=1,x=98646,y=119,z=8,dx=1,dy=3,dz=2] armor.head with wardrobe:fox_hat_helmet
+> item replace entity @e[type=mca:male_villager,limit=1,x=98646,y=119,z=8,dx=1,dy=3,dz=2] armor.chest with cold_sweat:goat_fur_chestplate
+> summon mca:male_villager 98649.5 120 9.5
+> data merge entity @e[type=mca:male_villager,limit=1,sort=nearest,x=98649,y=119,z=8,dx=1,dy=3,dz=2] {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["c103"]}
+> item replace entity @e[type=mca:male_villager,limit=1,x=98649,y=119,z=8,dx=1,dy=3,dz=2] armor.chest with wardrobe:fishing_apron
+> summon mca:male_villager 98652.5 120 9.5
+> data merge entity @e[type=mca:male_villager,limit=1,sort=nearest,x=98652,y=119,z=8,dx=1,dy=3,dz=2] {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["c103"]}
+> item replace entity @e[type=mca:male_villager,limit=1,x=98652,y=119,z=8,dx=1,dy=3,dz=2] armor.head with vinery:straw_hat
+> item replace entity @e[type=mca:male_villager,limit=1,x=98652,y=119,z=8,dx=1,dy=3,dz=2] armor.chest with wardrobe:leather_apron
+> summon mca:male_villager 98655.5 120 9.5
+> data merge entity @e[type=mca:male_villager,limit=1,sort=nearest,x=98655,y=119,z=8,dx=1,dy=3,dz=2] {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["c103"]}
+> item replace entity @e[type=mca:male_villager,limit=1,x=98655,y=119,z=8,dx=1,dy=3,dz=2] armor.head with alexsmobs:frontier_cap
+> summon minecraft:zombie 98644.5 120 15.5
+> data merge entity @e[type=minecraft:zombie,limit=1,sort=nearest,x=98644,y=119,z=14,dx=1,dy=3,dz=2] {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["c103"]}
+> item replace entity @e[type=minecraft:zombie,limit=1,x=98644,y=119,z=14,dx=1,dy=3,dz=2] armor.head with wardrobe:fox_hat_helmet
+> item replace entity @e[type=minecraft:zombie,limit=1,x=98644,y=119,z=14,dx=1,dy=3,dz=2] armor.chest with wardrobe:brewing_apron
+> summon minecraft:skeleton 98647.5 120 15.5
+> data merge entity @e[type=minecraft:skeleton,limit=1,sort=nearest,x=98647,y=119,z=14,dx=1,dy=3,dz=2] {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["c103"]}
+> item replace entity @e[type=minecraft:skeleton,limit=1,x=98647,y=119,z=14,dx=1,dy=3,dz=2] armor.head with simplehats:sombrero
+> summon minecraft:pillager 98650.5 120 15.5
+> data merge entity @e[type=minecraft:pillager,limit=1,sort=nearest,x=98650,y=119,z=14,dx=1,dy=3,dz=2] {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["c103"]}
+> item replace entity @e[type=minecraft:pillager,limit=1,x=98650,y=119,z=14,dx=1,dy=3,dz=2] armor.chest with minecraft:leather_chestplate
+> item replace entity @e[type=minecraft:pillager,limit=1,x=98650,y=119,z=14,dx=1,dy=3,dz=2] armor.legs with minecraft:leather_leggings
+> summon minecraft:armor_stand 98653.5 120 15.5 {Rotation:[180f,0f],Tags:["c103"],ArmorItems:[{},{},{id:"wardrobe:leather_apron",Count:1b},{}]}
+> time set noon
+do {"wait": 40}
+do [{"look": {"from": "98649.5 122.0 4.0", "at": "98649.5 121.0 9.5"}}, {"wait": 15}]
+shot villagers hide=hand,crosshair,hud
+do [{"look": {"from": "98644.5 121.8 6.5", "at": "98644.5 121.2 9.5"}}, {"wait": 15}]
+shot villagers_close_a hide=hand,crosshair,hud
+do [{"look": {"from": "98651 121.8 6.5", "at": "98651 121.2 9.5"}}, {"wait": 15}]
+shot villagers_close_b hide=hand,crosshair,hud
+do [{"look": {"from": "98649 122.0 11.2", "at": "98649 121.0 15.5"}}, {"wait": 15}]
+shot mobs hide=hand,crosshair,hud
+> kill @e[tag=c103]
+> gamerule doMobSpawning true
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98640 119 0 98660 128 20 minecraft:air
+> forceload remove 98640 0 98660 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look villagers and close shots, x rising to the left: sombrero; fox hat and goat fur coat; fishing apron; straw hat and leather apron; frontier cap, all drawn on the villager; mobs: zombie with fox hat and apron, skeleton with sombrero, pillager without visible leather, armor stand with the apron
+
+## CQ-CSW-106 | Aprons and the chiton shift-click into the chest armor slot and draw on the player (temperature #101)
+@family client/world/gear
+@group client
+@client true
+@from CSW-106
+@commands survival; shift-click a fishing apron from the hotbar in the inventory screen, server inventory read; third person shot; the leather apron the same
+@pass temperature #101 (CSW-106): the apron is in armor slot 102 after the shift-click; LOOK, it is drawn on the player from the front. The quiver slot (CSW-108) is CQ-CS-16
+@fails Wardrobe apron wearability mixin (Creative Compat / Equipment); shift-click sends it to Curios body: slot order rule
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98680 0 98700 20
+do {"wait": 20}
+> fill 98680 119 0 98700 128 20 minecraft:air
+> fill 98680 119 0 98700 119 20 minecraft:smooth_stone
+> tp @s 98690.5 120 2.5 0 10
+do {"wait": "chunks"}
+> gamemode survival @s
+> curios clear @s
+> item replace entity @s hotbar.0 with wardrobe:fishing_apron
+> item replace entity @s hotbar.1 with wardrobe:leather_apron
+do [{"screen": "inventory"}, {"wait": "screen:InventoryScreen"}, {"wait": 5}, {"click_slot": 36, "shift": true}, {"wait": 10}, {"screen": "close"}]
+> execute if data entity @s Inventory[{Slot:102b,id:"wardrobe:fishing_apron"}] run say APRON fishing
+expect \] APRON fishing$
+do {"look": {"yaw": 0, "pitch": 5}}
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 20}]
+shot apron_player hide=crosshair,hud
+do [{"press": "v", "shift": true}, {"wait": 5}]
+> item replace entity @s armor.chest with minecraft:air
+do [{"screen": "inventory"}, {"wait": "screen:InventoryScreen"}, {"wait": 5}, {"click_slot": 37, "shift": true}, {"wait": 10}, {"screen": "close"}]
+> execute if data entity @s Inventory[{Slot:102b,id:"wardrobe:leather_apron"}] run say APRON leather
+expect \] APRON leather$
+> clear @s
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98680 119 0 98700 128 20 minecraft:air
+> forceload remove 98680 0 98700 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look apron_player: the player from the front (third person) wearing the fishing apron over the body
+
+## CQ-TP-18 | Timedoor Marker screen keeps name and color; the Tempad fits a Bracelet slot (gameplay/tnt-and-portal #31, #30)
+@family client/screens/gameplay
+@group client
+@client true
+@from CQ-TP-18
+@commands place a marker, open it, type Home, close, reopen and read the widgets before any click; the color picker opened and closed; curios list, the Tempad put in the bracelet slot, worn look
+@pass #31 (CQ-TP-18): on reopen the name box holds Home and the color box a #RRGGBB without a click (READ widgets value, or the shot); after the picker the color box shows the new color; #30: `curios list` names bracelet, `curios replace bracelet 0` accepts the Tempad; LOOK, the Tempad is drawn on the arm
+@fails TextBox scroll after sizing, ColorPicker.input (backportedTempad -01); CuriosCompat.enqueueSlots, client/compat/CuriosRenderer
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98720 0 98740 20
+do {"wait": 20}
+> fill 98720 119 0 98740 128 20 minecraft:air
+> fill 98720 119 0 98740 119 20 minecraft:smooth_stone
+> tp @s 98730.5 120 2.5 0 10
+do {"wait": "chunks"}
+> item replace entity @s hotbar.0 with tempad:timedoor_marker 1
+do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main tempad:timedoor_marker"}]
+do [{"look": {"from": "98730 121.62 5.0", "at": "98730 119.5 8"}}, {"wait": 15}]
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do {"slot": 4}
+do [{"look": {"from": "98730 121.62 5.0", "at": "98730 120.2 8"}}, {"wait": 15}]
+do {"target": true, "expect": "tempad:timedoor_marker"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do [{"assert_screen": "TimedoorMarkerScreen"}, {"widgets": true}, {"type_into": {"class": "TextBox", "n": 0}, "text": "Home", "clear": true}, {"wait": 5}, {"screen": "close"}, {"wait": 10}]
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do [{"assert_screen": "TimedoorMarkerScreen"}, {"wait": 5}, {"widgets": true}]
+shot marker_reopened
+expect READ widgets .*Home
+expect READ widgets .*#[0-9A-Fa-f]{6}
+do {"screen": "close"}
+> data get block 98730 120 8
+expect block data: .*Home
+> curios list @s
+expect (?i)bracelet
+> curios replace bracelet 0 @s with tempad:tempad
+do {"look": {"yaw": 0, "pitch": 5}}
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 20}]
+shot tempad_worn hide=crosshair,hud
+do [{"press": "v", "shift": true}, {"wait": 5}]
+> curios clear @s
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98720 119 0 98740 128 20 minecraft:air
+> forceload remove 98720 0 98740 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look marker_reopened: the name box shows Home and the color box a hex value, no click made; tempad_worn: the Tempad strapped on an arm
+
+## CQ-SVA-01 | Sky Village addon houses: six templates seen whole (skyvillages #1)
+@family client/world/worldgen
+@group client
+@client true
+@commands place template of 2 farms, 2 vinery and 2 brewery houses side by side at y 130; one shot of each from outside
+@pass skyvillages #1 (SVA-03 to SVA-05): each placement answers "Loaded template"; LOOK, whole houses, no holes or missing blocks, farm crops on farmland, chairs facing tables, lattices and grape bushes standing. Placement in a village and the chests: SQ-SVA-03, -04; five villages by day stay the owner's fly-over
+@fails kubejs/data/skyvillages/structures, tools/skyvillage_addon_remap.json
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98760 56 98878 80
+> tp @s 98768 150 40 0 20
+do {"wait": "chunks"}
+> place template skyvillages:farmersdelight/sky_village_farmersdelight_farm_0 98760 130 60
+> place template skyvillages:farmersdelight/sky_village_farmersdelight_farm_2 98780 130 60
+> place template skyvillages:letsdo_vinery/sky_village_letsdo_vinery_0 98800 130 60
+> place template skyvillages:letsdo_vinery/sky_village_letsdo_vinery_2 98820 130 60
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_0 98840 130 60
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_1 98860 130 60
+count Loaded template == 6
+do {"wait": 60}
+do [{"look": {"from": "98767 152 42", "at": "98767 143 67"}}, {"wait": "chunks"}, {"wait": 10}]
+shot house_0 hide=hand,crosshair,hud
+do [{"look": {"from": "98787 152 42", "at": "98787 143 67"}}, {"wait": "chunks"}, {"wait": 10}]
+shot house_1 hide=hand,crosshair,hud
+do [{"look": {"from": "98807 152 42", "at": "98807 143 67"}}, {"wait": "chunks"}, {"wait": 10}]
+shot house_2 hide=hand,crosshair,hud
+do [{"look": {"from": "98827 152 42", "at": "98827 143 67"}}, {"wait": "chunks"}, {"wait": 10}]
+shot house_3 hide=hand,crosshair,hud
+do [{"look": {"from": "98847 152 42", "at": "98847 143 67"}}, {"wait": "chunks"}, {"wait": 10}]
+shot house_4 hide=hand,crosshair,hud
+do [{"look": {"from": "98867 152 42", "at": "98867 143 67"}}, {"wait": "chunks"}, {"wait": 10}]
+shot house_5 hide=hand,crosshair,hud
+> fill 98760 130 60 98775 144 75 minecraft:air
+> fill 98780 130 60 98795 144 75 minecraft:air
+> fill 98800 130 60 98815 144 75 minecraft:air
+> fill 98820 130 60 98835 144 75 minecraft:air
+> fill 98840 130 60 98855 144 75 minecraft:air
+> fill 98860 130 60 98875 144 75 minecraft:air
+> fill 98760 145 60 98775 160 75 minecraft:air
+> fill 98780 145 60 98795 160 75 minecraft:air
+> fill 98800 145 60 98815 160 75 minecraft:air
+> fill 98820 145 60 98835 160 75 minecraft:air
+> fill 98840 145 60 98855 160 75 minecraft:air
+> fill 98860 145 60 98875 160 75 minecraft:air
+> kill @e[type=!minecraft:player,x=98760,y=125,z=55,dx=120,dy=40,dz=30]
+> forceload remove 98760 56 98878 80
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look house_0, 1 farms; house_2, 3 vinery houses; house_4, 5 brewery houses: whole, no purple-black block, furniture and crops as SVA-03 to SVA-05

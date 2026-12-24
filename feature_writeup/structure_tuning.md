@@ -2228,23 +2228,24 @@ other mob alone. The boxes replace the mod's own spawn lists too, which had grou
 No wither skeletons outside the Nether (a few spawners had them in Overworld ruins). The sculk dungeon and the End ruins had no
 spawners and have no box.
 
-The pillager and witch pools use group size 1-1, so the weights are the per-mob shares:
+The pillager and witch pools use group size 1-1, so the weights are the per-mob shares. TaP = each of Takes a Pillage's
+archer, skirmisher and legioner, in every pillager pool since 2026-12-23 (owner, 2026-12-23; TODO `pillagers #11`):
 
 | Box | Structures | Pool | Type |
 |---|---|---|---|
-| `meta_large` | metas `pillager_great_tower_siege`, `pillager_stronghold_siege` | large: pillager 35, ravager 5, vindicator / evoker / illusioner / witch 15 each | parts' own |
-| `meta_tower_siege` | meta `pillager_tower_siege` | large_tower: large without ravagers (pillager 36.8, others 15.8) | parts' own |
-| `meta_camps` | metas `pillager_camp_siege`, `_camp_ruin`, `_camp_ruins`, `_camp_meteorite` | camp_meta: pillager 60, vindicator / witch / evoker 13.3 each | parts' own |
+| `meta_large` | metas `pillager_great_tower_siege`, `pillager_stronghold_siege` | large: pillager 20, TaP 5 each, ravager 5, vindicator / evoker / illusioner / witch 15 each | parts' own |
+| `meta_tower_siege` | meta `pillager_tower_siege` | large_tower: large without ravagers (pillager 21.1, TaP 5.3 each, others 15.8) | parts' own |
+| `meta_camps` | metas `pillager_camp_siege`, `_camp_ruin`, `_camp_ruins`, `_camp_meteorite` | camp_meta: pillager 40, TaP 6.7 each, vindicator / witch / evoker 13.3 each | parts' own |
 | `meta_fleet` | meta `pillager_fleet` | boat | parts' own |
-| `meta_caravan` | meta `pillager_caravan` | caravan: pillager / illusioner / vindicator 33.3 each | parts' own |
+| `meta_caravan` | meta `pillager_caravan` | caravan: pillager / archer / illusioner / vindicator 25 each | parts' own |
 | `strongholds` | `#meta/pillager_strongholds` (T&T forts, Bastille) minus the T&T mushroom fields outpost (no box: no mobs spawn in mushroom fields, owner 2026-10-30) | large | full |
 | `mansion` | `minecraft:mansion` | large | piece |
 | `large_towers` | `#meta/pillager_large_towers` minus the End tower (7 Mysticrift towers) | large_tower | full |
-| `towers` | `#meta/pillager_towers` (vanilla outpost + 14 T&T towers) | lone_camp: pillager 75, vindicator 20, witch 5 | full |
+| `towers` | `#meta/pillager_towers` (vanilla outpost + 14 T&T towers) | lone_camp: pillager 45, TaP 10 each, vindicator 20, witch 5 | full |
 | `camps` | `#meta/pillager_camps` (4 T&T camps, Takes a Pillage camp, C.C.C. camp) | lone_camp | full |
-| `boats` | `#meta/pillager_boats` (T&T ocean outpost, Blocky Siege ship, longship, warship) | boat: pillager 50, vindicator / evoker / witch 16.7 each | piece |
+| `boats` | `#meta/pillager_boats` (T&T ocean outpost, Blocky Siege ship, longship, warship) | boat: pillager 28.6, archer / skirmisher / vindicator / evoker / witch 14.3 each | piece |
 | `unwrecked_pillager_ships` | `unwrecked_ships:ship`, `nether_ship`, only with the pillager layout or pillager sailors | boat | piece |
-| `vehicles` | `#meta/siege_weapons`, `#meta/caravan_carriages` | vehicle: pillager 50, vindicator 50 | full |
+| `vehicles` | `#meta/siege_weapons`, `#meta/caravan_carriages` | vehicle: pillager / skirmisher / vindicator 33.3 each | full |
 | `witch_huts_full` | `minecraft:swamp_hut`, `eugene:witch_wagon` | witch | full |
 | `witch_huts` | YUNG witch hut and circle, Villages & Pillages witch, Terralith underground witch hut | witch | piece |
 
@@ -2258,8 +2259,13 @@ removed on death (`LivingDropsEvent`). Mansion evokers placed at generation and 
 **Limits.** Only pillagers spawn by day (their spawn rule ignores sky light); vindicators, evokers, illusioners,
 ravagers and witches need darkness, so a mixed box makes fewer mobs by day (a pick that fails the light check is a lost
 attempt). Box mobs count toward the monster cap and despawn like any monster. 6% of box pillagers are captains (Bad
-Omen). Takes a Pillage's own illagers (archer, legioner, skirmisher) are not in any pool. Structures already generated
-keep their spawners.
+Omen). Structures already generated keep their spawners.
+
+**Takes a Pillage illagers.** The mod registers no spawn rule for them, so they could spawn in the air and beside torches:
+`TakesAPillagePlacements` (Creative Worldgen, only with the mod) gives them the pillager's (on the ground, block light 8
+or less). Unlike pillagers they still refuse open daylight (the game's own check for a bright spot), so by day they
+spawn only under a roof. A pool entry of a mod that is not installed is left out without a warning; an unknown type of an
+installed mod warns once.
 
 **Box spawn height** (added 2026-11-02, TODO `structures/contents #6`; Creative Common `StructureSpawnBoxes.boxHeight`,
 `NaturalSpawnerBoxHeightMixin` at the return of `NaturalSpawner#getRandomPosWithin`). Vanilla starts each spawn attempt
@@ -2322,6 +2328,8 @@ pillagers (8 in the NBT) despawn at random beyond 32 blocks (qa stood 31-45 off)
 - [ ] **ST-326 Unwrecked crew:** an Unwrecked ship with the pillager layout spawns the boat mix on deck; a villager-crew
   ship spawns biome mobs.
 - [ ] **ST-327 Witch boxes:** a witch wagon and a Terralith underground witch hut at night -> witches only.
+- [ ] **ST-337 Takes a Pillage illagers [scratch]:** a pillager outpost and a `meta/pillager_tower_siege` at night ->
+  archers, skirmishers and legioners spawn, each about 2 to 9 pillagers at the outpost and 1 to 4 at the siege (SQ-SB-09).
 
 ### 3.34 Quark spiral spires: no base over the void (added 2026-11-02, TODO `structures/contents #5`)
 

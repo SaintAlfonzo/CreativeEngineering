@@ -12,9 +12,9 @@
 
 - **Pending:** B1 (2026-11-18) is built, its queue rows not run; TN-01 to TN-10 have never been run. F2 and F3 are
   settled (section 4); F1 is TODO `gameplay/tnt-and-portal #2`.
-- **Files to open:** [shrapnel/](../development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/shrapnel/)
-  (`ShrapnelSpawner`, `ShrapnelEntity`, `TntShrapnelHandler`), `CompatConfig.Shrapnel`, `itemphysic/BurnBlastDamage`.
-- **Knobs:** `config/creativecompat-common.toml` `[shrapnel]`: `maxNearby` 32 (chain cap, 0 = none), `hitsNonLiving`
+- **Files to open:** [shrapnel/](../development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/shrapnel/)
+  (`ShrapnelSpawner`, `ShrapnelEntity`, `TntShrapnelHandler`), `AtmosphereConfig.Shrapnel`, `itemphysic/BurnBlastDamage`.
+- **Knobs:** `config/creativeatmosphere-common.toml` `[shrapnel]`: `maxNearby` 32 (chain cap, 0 = none), `hitsNonLiving`
   false, `itemBlastDamageFactor` 0.5, `enabled` true, `count` 24 (0-512), `speed` 1.4
   blocks/tick, `speedVariance` 0.25, `verticalAngle` 15°, `maxDistance` 12 blocks, `damage` 3, `item`
   `minecraft:iron_nugget` (what the flying piece looks like). Read at each burst; no restart.
@@ -55,14 +55,14 @@ With the defaults: 24 pieces, about 12 blocks, 3 damage each; a mob standing clo
 
 ## 3. What the pack changes
 
-- **Entity:** `ShrapnelEntity extends ThrowableItemProjectile`, registered by `CreativeEngineeringEntities` (0.2 × 0.2,
-  tracking range 32, no save, fire immune); renderer registered client-side in `CreativeEngineering.java`.
-- **Spawner:** `ShrapnelSpawner.burst(level, centre, owner)`, server only, reads `CEConfig.SHRAPNEL` each call. The one
+- **Entity:** `ShrapnelEntity extends ThrowableItemProjectile`, registered by `ShrapnelEntities` (0.2 × 0.2,
+  tracking range 32, no save, fire immune); renderer registered client-side in `CreativeAtmosphere.java`.
+- **Spawner:** `ShrapnelSpawner.burst(level, centre, owner)`, server only, reads `AtmosphereConfig.SHRAPNEL` each call. The one
   entry point for both triggers.
 - **TNT trigger:** `TntShrapnelHandler` listens to Forge's `ExplosionEvent.Detonate` (after the explosion's damage is
   worked out) and fires only when the explosion's direct exploder is a `PrimedTnt` or `MinecartTNT`.
 - **Item trigger:** `global.itemPhysics.burnExplode('minecraft:tnt', 2.0, 1.0, true)` (and the TNT minecart) in
-  [func/item_physics.js](../kubejs/startup_scripts/func/item_physics.js); the last argument opts into shrapnel.
+  [item_physics.js](../development/creativeAtmosphere/src/main/resources/kubejs_startup/creativeatmosphere/item_physics.js); the last argument opts into shrapnel.
 
 ## 4. Limits and decisions
 
@@ -94,8 +94,8 @@ With the defaults: 24 pieces, about 12 blocks, 3 damage each; a mob standing clo
 
 ## 5. File map
 
-- Creative Common [shrapnel/](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/shrapnel/): `CreativeEngineeringEntities` (registration), `ShrapnelEntity`, `ShrapnelSpawner`, `TntShrapnelHandler`; `CEConfig.Shrapnel`; listener and renderer registration in `CreativeEngineering.java`.
-- Item trigger: `itemphysic/ItemBurnTransform`, [func/item_physics.js](../kubejs/startup_scripts/func/item_physics.js).
+- Creative Atmosphere [shrapnel/](../development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/shrapnel/): `ShrapnelEntities` (registration), `ShrapnelEntity`, `ShrapnelSpawner`, `TntShrapnelHandler`; `AtmosphereConfig.Shrapnel`; listener and renderer registration in `CreativeAtmosphere.java`.
+- Item trigger: `itemphysic/ItemBurnTransform`, [item_physics.js](../development/creativeAtmosphere/src/main/resources/kubejs_startup/creativeatmosphere/item_physics.js).
 
 ## 6. Offline checks
 

@@ -312,7 +312,8 @@ bricks and so on).
   thresholds, two snow layers within 2 blocks would make a keg Cold, and every keg in a snowy biome would start Cold before
   the -1 biome bonus is even counted.
 - **Port:** follow 4.5.0 (no snow). The pack can add back `snow_block` and `powder_snow` (full blocks someone placed on
-  purpose) and still leave out snow layers.
+  purpose) and still leave out snow layers. **Overruled:** snow layers are in the cold tag since 2026-10-19 (10.13) and
+  count as cold (owner, 2026-12-23).
 
 **Missing heat sources** (hot blocks in the pack that aren't tagged):
 
@@ -343,7 +344,7 @@ bricks and so on).
 | no | `create_dd:freezing_sail` | Create D&D's freezing catalyst |
 | maybe | `cookingforblockheads:fridge` | a fridge is cold by design; makes kitchen kegs Chilly |
 | maybe | `minecraft:snow_block`, `powder_snow` | see the note above; full blocks only |
-| no | snow layers, `architects_palette:coarse_snow`, `quark:permafrost`, `immersive_weathering:permafrost` / `cryosol` / `frosty_grass` / `frosty_fern` / `snowy_stone`, frozen prismarine | world ground; cold biomes already give -1 |
+| no (snow layers: yes, owner 2026-12-23) | snow layers, `architects_palette:coarse_snow`, `quark:permafrost`, `immersive_weathering:permafrost` / `cryosol` / `frosty_grass` / `frosty_fern` / `snowy_stone`, frozen prismarine | world ground; cold biomes already give -1 |
 | no | `lightmanscurrency:freezer*` (16) | vending machines named "freezer" |
 | no | `securitycraft:reinforced_*` ice and snow | protection blocks; tag them only if the plain ones count |
 
@@ -711,7 +712,7 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-38 JEI:** Fermenting page shows ferment + pour; Cheese aging page; transfer button fills the keg
 - [ ] ~~**AL-39 Satisfaction remap:**~~ retired 2026-10-27 (old-world conversion removed, pack_hygiene.md finding 9). a 2.0 save with Satisfaction running -> loads with Nourishment, no error
 - [ ] **AL-40 Dedicated server:** boots with the port, client joins, no RecipeBookType or registry desync kick
-- [ ] **AL-41 Heat / cold tags:** after the 2.7 additions, `/dumptags` lists them; a lit furnace or bonfire next to a keg in a comfortable place (e.g. temperate spring) reads Warm, an unlit furnace doesn't count, a polished packed ice block reads Chilly, a snow layer doesn't count
+- [ ] **AL-41 Heat / cold tags:** after the 2.7 additions, `/dumptags` lists them; a lit furnace or bonfire next to a keg in a comfortable place (e.g. temperate spring) reads Warm, an unlit furnace doesn't count, a polished packed ice block or a snow layer reads Chilly (snow layers are in the cold tag since 2026-10-19, 10.13; owner, 2026-12-23)
 - [ ] **AL-42 Boot log:** client and server boot with the port; no mixin apply errors (including CCK's keg mixin), no recipe parse errors for `brewinandchewin:` *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-43 Recipe book:** in the keg, clicking a beer recipe places wheat, seeds and mushroom; the ghost shows the water gauge and the Normal bar
 - [ ] **AL-44 JEI transfer:** the `+` button on a Fermenting page moves the items into the keg's four slots; the fluid slot doesn't block it
@@ -1345,11 +1346,12 @@ WTHIT shows `cold x2.0`, `cellar x2.0`, `cold cellar x4.0`.
   `#brewinandchewin:freeze_sources=17.5`, so every block of both tags still warms or chills a keg; the same running
   gates (`lit` / `active` / `on` true, a `blaze` heater fueled) apply there. Vinery's wine storage reads the same scale
   through `BnCHeatSources.climate` (step 1-2 cold, 4-5 warm).
-- **One source beside is enough:** an outdoor heat source must read warm (owner, 2026-12-23). Outdoors at a comfortable
-  base (40 to 60), one open heat source within one block (corners included) reads at least Warm, one cold source at least
-  Chilly (`BlockHeat.kegAt`, `HeatRules.kegHeat`, headless CSW-H65). The pull alone left a lit furnace or magma block
+- **One source beside is enough:** an outdoor heat source must read warm (owner, 2026-12-23). Outdoors at a chilly or
+  comfortable base (25 to 60), one open heat source within one block (corners included) reads at least Warm; at a
+  comfortable base (40 to 60) one cold source reads at least Chilly (`BlockHeat.kegAt`, `HeatRules.kegHeat`, headless CSW-H65). The pull alone left a lit furnace or magma block
   (75) at Normal below 49.3, about half of all spring and autumn days. Outdoors, the keg's own contents no longer count
-  as a source (water in it cooled it by 2 to 5 points, enough to read Chilly in early spring). In a chilly or colder place one source gives Normal; it takes
+  as a source (water in it cooled it by 2 to 5 points, enough to read Chilly in early spring). In a cold or freezing place (under 25) the pull alone
+  counts and one source gives Normal; it takes
   more to reach Warm. Rooms (cellars) keep the room value.
 - **Wine storage (Vinery port, `WineYears.storageKind`):** a storage block is a *cellar* with no sky light and *cold*
   when `BnCHeatSources.isCold` says so: the keg's own count (5x5x5 sources, biome, dimension) at chilly or colder, found

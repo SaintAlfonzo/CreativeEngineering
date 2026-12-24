@@ -1,0 +1,582 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224, client rows of perf/runs/r1224/client_rows_ui.csv that need eyes: placed blocks, WTHIT boxes and
+# screens, with the text checks that are possible. Shared launch (full pack, void capture world, no Distant Horizons).
+# Own platforms at y 119, x from 99400 in steps of 40, z 0 to 15.
+
+@@section 1
+@@title r1224 client ui: WTHIT, placed block and screen looks, one shot per checked thing (TODO ids in each title)
+@@family client/world/pack
+@@feature wthit_lines names snow_real_magic
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativecompat creativedelight creativeengineering creativeatmosphere creativedevtools
+@@sources feature_writeup/wthit_lines.md feature_writeup/names.md feature_writeup/snow_real_magic.md feature_writeup/tooltips.md
+@@code kubejs/client_scripts kubejs/assets development/creativeCompat/src/main development/creativeCommon/src/main
+
+## CQ-WL-21 | WTHIT Silk Touch line: required on glass and ice, "Drops Differently" on grass, none on dirt and oak log, gone while holding Silk Touch (ui/wthit #11, #12)
+@family client/tooltips/pack
+@feature wthit_lines
+@group client
+@client true
+@commands look at glass, ice, a grass block, dirt and an oak log with an empty hand, then at the glass with a Silk Touch pickaxe
+@pass ui/wthit #11, #12 (wthit_lines.md 2.11, rework 2026-10-31); LOOK: "Silk Touch Required: True" in green on glass and ice, "Silk Touch Required: Drops Differently" in yellow on the grass block, no Silk Touch line on dirt and oak log, none on glass_held; no enchanted book icon anywhere
+@fails compat/WthitSilkTouch (Creative Compat), tags creativecommon:wthit/needs_silk_touch and silk_touch_differs
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 99400 0 99415 15
+do {"wait": 20}
+> fill 99400 120 0 99415 127 15 minecraft:air
+> fill 99400 119 0 99415 119 15 minecraft:smooth_stone
+> tp @s 99408.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> setblock 99401 120 8 minecraft:glass
+> setblock 99404 120 8 minecraft:ice
+> setblock 99407 120 8 minecraft:grass_block
+> setblock 99410 120 8 minecraft:dirt
+> setblock 99413 120 8 minecraft:oak_log
+do {"wait": 10}
+do {"look": {"from": "99401.5 121.62 5.5", "at": "99401.5 120.5 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:glass"}
+shot glass hide=hand,crosshair
+do {"look": {"from": "99404.5 121.62 5.5", "at": "99404.5 120.5 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:ice"}
+shot ice hide=hand,crosshair
+do {"look": {"from": "99407.5 121.62 5.5", "at": "99407.5 120.5 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:grass_block"}
+shot grass hide=hand,crosshair
+do {"look": {"from": "99410.5 121.62 5.5", "at": "99410.5 120.5 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:dirt"}
+shot dirt hide=hand,crosshair
+do {"look": {"from": "99413.5 121.62 5.5", "at": "99413.5 120.5 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:oak_log"}
+shot log hide=hand,crosshair
+> item replace entity @s weapon.mainhand with minecraft:iron_pickaxe{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}
+do {"wait": 10}
+do {"look": {"from": "99401.5 121.62 5.5", "at": "99401.5 120.5 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:glass"}
+shot glass_held hide=hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 99400 119 0 99415 127 15 minecraft:air
+> forceload remove 99400 0 99415 15
+do {"macro": "clean_shot_end"}
+look glass, ice: green "Silk Touch Required: True"; grass: yellow "Silk Touch Required: Drops Differently"; dirt, log, glass_held: no Silk Touch line; no book icon in any shot
+
+## CQ-WL-22 | WTHIT names: Mini Cantaloupe Plant, Cantaloupe Stem, Attached Cantaloupe Stem, Potted Mimicarnation, Red Painted Asphalt (ui/names #9, #14, largecontent/mod-additions #16, engineering/dreams-and-desires #6)
+@family client/tooltips/farming
+@feature names
+@group client
+@client true
+@commands place each block, look at it, shoot the WTHIT box
+@pass LOOK, the first WTHIT line of each shot: ui/names #9, #14 "Mini Cantaloupe Plant", "Cantaloupe Stem", "Attached Cantaloupe Stem"; mod-additions #16 "Potted Mimicarnation", its model a flower in a pot; dreams-and-desires #6 "Red Painted Asphalt"
+@fails kubejs/client_scripts/namechanges.js; a "target" FAIL = the plant broke or the ray passed over it (batch fault)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 99440 0 99455 15
+do {"wait": 20}
+> fill 99440 120 0 99455 127 15 minecraft:air
+> fill 99440 119 0 99455 119 15 minecraft:farmland[moisture=7]
+> tp @s 99448.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> setblock 99441 120 8 delightful:cantaloupe_plant
+> setblock 99444 120 8 fruitsdelight:hamimelon_stem[age=7]
+> setblock 99447 120 8 fruitsdelight:attached_hamimelon_stem[facing=east]
+> setblock 99450 120 8 nethersdelight:potted_mimicarnation
+> setblock 99453 120 8 create_dd:red_asphalt_block
+do {"wait": 10}
+do {"look": {"from": "99441.5 121.62 5.5", "at": "99441.5 120.2 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "delightful:cantaloupe_plant"}
+shot mini_plant hide=hand,crosshair
+do {"look": {"from": "99444.5 121.62 5.5", "at": "99444.5 120.2 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "fruitsdelight:hamimelon_stem"}
+shot stem hide=hand,crosshair
+do {"look": {"from": "99447.5 121.62 5.5", "at": "99447.5 120.2 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "fruitsdelight:attached_hamimelon_stem"}
+shot attached hide=hand,crosshair
+do {"look": {"from": "99450.5 121.62 5.5", "at": "99450.5 120.2 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "nethersdelight:potted_mimicarnation"}
+shot potted hide=hand,crosshair
+do {"look": {"from": "99453.5 121.62 5.5", "at": "99453.5 120.5 8.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "create_dd:red_asphalt_block"}
+shot asphalt hide=hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 99440 119 0 99455 127 15 minecraft:air
+> forceload remove 99440 0 99455 15
+do {"macro": "clean_shot_end"}
+look mini_plant "Mini Cantaloupe Plant", stem "Cantaloupe Stem", attached "Attached Cantaloupe Stem", potted "Potted Mimicarnation" (flower drawn in the pot), asphalt "Red Painted Asphalt"
+
+## CQ-EN-29 | Placed looks: grit piles, plate blocks, coil blocks and the prepared flesh block are textured (creativesplit/regression #21, merges/materials #3)
+@family client/world/tech
+@feature engineering
+@group client
+@client true
+@commands 14 dust piles, 11 plate blocks, 10 coil blocks and the prepared flesh block in rows; shots from the front
+@pass LOOK: regression #21: no purple and black block, each in its metal's color, coils with a wound side; materials #3: the prepared flesh block has its own flesh texture (creativeengineering:block/prepared_flesh_block)
+@fails items/dust_piles.js, plate_blocks.js, coil_blocks.js of Creative Engineering (textureAll / texture); "unknown block type" = a stale id in this row
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 99480 0 99495 15
+do {"wait": 20}
+> fill 99480 120 0 99495 127 15 minecraft:air
+> fill 99480 119 0 99495 119 15 minecraft:smooth_stone
+> tp @s 99488.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode creative @s
+do {"wait": 20}
+> setblock 99481 120 6 creativeengineering:aluminum_dust_pile
+> setblock 99482 120 6 creativeengineering:copper_dust_pile
+> setblock 99483 120 6 creativeengineering:gold_dust_pile
+> setblock 99484 120 6 creativeengineering:iron_dust_pile
+> setblock 99485 120 6 creativeengineering:lead_dust_pile
+> setblock 99486 120 6 creativeengineering:nickel_dust_pile
+> setblock 99487 120 6 creativeengineering:silver_dust_pile
+> setblock 99488 120 6 creativeengineering:uranium_dust_pile
+> setblock 99489 120 6 creativeengineering:zinc_dust_pile
+> setblock 99490 120 6 creativeengineering:diamond_dust_pile
+> setblock 99491 120 6 creativeengineering:rose_gold_dust_pile
+> setblock 99492 120 6 creativeengineering:cast_iron_dust_pile
+> setblock 99493 120 6 creativeengineering:electrum_dust_pile
+> setblock 99494 120 6 creativeengineering:steel_dust_pile
+> setblock 99481 120 8 creativeengineering:aluminum_plate_block
+> setblock 99482 120 8 creativeengineering:cast_iron_plate_block
+> setblock 99483 120 8 creativeengineering:constantan_plate_block
+> setblock 99484 120 8 creativeengineering:electrum_plate_block
+> setblock 99485 120 8 creativeengineering:lead_plate_block
+> setblock 99486 120 8 creativeengineering:netherite_plate_block
+> setblock 99487 120 8 creativeengineering:nickel_plate_block
+> setblock 99488 120 8 creativeengineering:silver_plate_block
+> setblock 99489 120 8 creativeengineering:steel_plate_block
+> setblock 99490 120 8 creativeengineering:uranium_plate_block
+> setblock 99491 120 8 creativeengineering:zinc_plate_block
+> setblock 99481 121 10 creativeengineering:coil_aluminum
+> setblock 99482 121 10 creativeengineering:coil_brass
+> setblock 99483 121 10 creativeengineering:coil_constantan
+> setblock 99484 121 10 creativeengineering:coil_gold
+> setblock 99485 121 10 creativeengineering:coil_iron
+> setblock 99486 121 10 creativeengineering:coil_lead
+> setblock 99487 121 10 creativeengineering:coil_nickel
+> setblock 99488 121 10 creativeengineering:coil_silver
+> setblock 99489 121 10 creativeengineering:coil_zinc
+> setblock 99490 121 10 creativeengineering:coil_steel
+reject (?i)unknown block type
+> fill 99481 120 10 99490 120 10 minecraft:smooth_stone
+> setblock 99492 121 10 creativeengineering:prepared_flesh_block
+do {"wait": 20}
+do {"look": {"from": "99484.0 123.5 1.5", "at": "99484.0 120.4 8.0"}}
+do {"wait": 10}
+shot metals_left hide=hud,hand,crosshair
+do {"look": {"from": "99491.0 123.5 1.5", "at": "99491.0 120.4 8.0"}}
+do {"wait": 10}
+shot metals_right hide=hud,hand,crosshair
+do {"look": {"from": "99492.5 122.6 7.0", "at": "99492.5 121.5 10.5"}}
+do {"wait": 5}
+do {"target": true, "expect": "prepared_flesh_block"}
+shot flesh hide=hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 99480 119 0 99495 127 15 minecraft:air
+> forceload remove 99480 0 99495 15
+do {"macro": "clean_shot_end"}
+look metals_left, metals_right: front row grit piles, middle row plate blocks, back row coil blocks, all textured; flesh: the block shows a flesh texture
+
+## CQ-ELB-46 | Insulated blocks placed: block, fence, bars, door, trapdoor, fence gate (electrified-blocks #3)
+@family client/world/tech
+@feature electrified_blocks
+@group client
+@client true
+@commands each block placed beside the others, fence and bars three in a line
+@pass electrified-blocks #3; LOOK: all six show one insulated metal look, fence and bars join, the door has both halves, the gate stands between two fences
+@fails blocks insulated_* of Creative Engineering, blockstates and models in the jar
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 99520 0 99535 15
+do {"wait": 20}
+> fill 99520 120 0 99535 127 15 minecraft:air
+> fill 99520 119 0 99535 119 15 minecraft:smooth_stone
+> tp @s 99528.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode creative @s
+do {"wait": 20}
+> setblock 99521 120 7 creativeengineering:insulated_block
+> fill 99523 120 7 99525 120 7 creativeengineering:insulated_fence
+> setblock 99523 120 7 creativeengineering:insulated_fence[east=true]
+> setblock 99524 120 7 creativeengineering:insulated_fence[east=true,west=true]
+> setblock 99525 120 7 creativeengineering:insulated_fence[east=true,west=true]
+> setblock 99526 120 7 creativeengineering:insulated_fence_gate[facing=south]
+> setblock 99527 120 7 creativeengineering:insulated_fence[west=true]
+> setblock 99529 120 7 creativeengineering:insulated_bars[east=true]
+> setblock 99530 120 7 creativeengineering:insulated_bars[east=true,west=true]
+> setblock 99531 120 7 creativeengineering:insulated_bars[west=true]
+> setblock 99533 120 7 creativeengineering:insulated_door[half=lower,facing=south]
+> setblock 99533 121 7 creativeengineering:insulated_door[half=upper,facing=south]
+> setblock 99535 120 7 creativeengineering:insulated_trapdoor[half=bottom]
+reject (?i)unknown block type
+do {"wait": 10}
+do {"look": {"from": "99524.5 122.0 2.0", "at": "99524.5 120.6 7.5"}}
+do {"wait": 10}
+shot insulated_left hide=hud,hand,crosshair
+do {"look": {"from": "99532.0 122.0 2.0", "at": "99532.0 120.6 7.5"}}
+do {"wait": 10}
+shot insulated_right hide=hud,hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 99520 119 0 99535 127 15 minecraft:air
+> forceload remove 99520 0 99535 15
+do {"macro": "clean_shot_end"}
+look insulated_left: block, three fences, gate, fence; insulated_right: three bars, a two block door, a trapdoor; same insulated look, no missing texture
+
+## SRM-44 | Look: snowlogged fences, wall, gate, slab and stairs hold plain snow layers (mod-integration #163)
+@family client/world/gameplay
+@feature snow_real_magic
+@group client
+@client true
+@commands SRM blocks placed with their layer count: fence, wall and gate at 1, 4, 8; bottom slab at 2, 4; straight stairs at 2, 3, 4; an inner and an outer corner at 4
+@pass mod-integration #163 (SRM-44); LOOK: a plain snow layer of that height around the post or on the slab, no gap or flicker; on stairs the snow fills only the lower step, cut cleanly at the upper one. The second client and the top slab with layers under it are not in this row (owner line SRM-44)
+@fails compat/SrmHeldSnow, SrmHeldLayersMixin, compat/ClippedModel (Creative Atmosphere); NBT key CreativeElementsLayers
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 99560 0 99575 15
+do {"wait": 20}
+> fill 99560 120 0 99575 127 15 minecraft:air
+> fill 99560 119 0 99575 119 15 minecraft:grass_block
+> tp @s 99568.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode creative @s
+do {"wait": 20}
+> setblock 99561 120 9 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:1}
+> setblock 99567 120 9 snowrealmagic:wall{Block:"minecraft:cobblestone_wall",CreativeElementsLayers:1}
+> setblock 99561 120 6 snowrealmagic:fence_gate[facing=south]{Block:"minecraft:oak_fence_gate",CreativeElementsLayers:1}
+> setblock 99563 120 9 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:4}
+> setblock 99569 120 9 snowrealmagic:wall{Block:"minecraft:cobblestone_wall",CreativeElementsLayers:4}
+> setblock 99563 120 6 snowrealmagic:fence_gate[facing=south]{Block:"minecraft:oak_fence_gate",CreativeElementsLayers:4}
+> setblock 99565 120 9 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:8}
+> setblock 99571 120 9 snowrealmagic:wall{Block:"minecraft:cobblestone_wall",CreativeElementsLayers:8}
+> setblock 99565 120 6 snowrealmagic:fence_gate[facing=south]{Block:"minecraft:oak_fence_gate",CreativeElementsLayers:8}
+> setblock 99567 120 6 snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:2}
+> setblock 99569 120 6 snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:4}
+> setblock 99571 120 6 snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:2}
+> setblock 99572 120 6 snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:3}
+> setblock 99573 120 6 snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
+> setblock 99573 120 9 snowrealmagic:stairs[facing=north,half=bottom,shape=inner_left]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
+> setblock 99575 120 9 snowrealmagic:stairs[facing=north,half=bottom,shape=outer_left]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
+reject (?i)unknown block
+do {"wait": 20}
+do {"look": {"from": "99564.0 123.0 2.5", "at": "99564.0 120.4 8.0"}}
+do {"wait": 10}
+shot snow_left hide=hud,hand,crosshair
+do {"look": {"from": "99572.0 123.0 2.5", "at": "99572.0 120.4 8.0"}}
+do {"wait": 10}
+shot snow_right hide=hud,hand,crosshair
+do {"look": {"from": "99572.5 121.8 3.8", "at": "99572.5 120.6 6.5"}}
+do {"wait": 10}
+shot snow_stairs hide=hud,hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 99560 119 0 99575 127 15 minecraft:air
+> forceload remove 99560 0 99575 15
+do {"macro": "clean_shot_end"}
+look snow_left: back row fence 1, 4, 8 then wall 1 layer; front row gate 1, 4, 8, slab 2; snow_right: wall 4, 8, corner stairs behind, slab 4 and stairs 2, 3, 4 in front; snow_stairs: snow only on the lower step, clean cut, no snow in the upper step
+
+## CQ-VD-02 | Carrot cake: the cut face shows the cake inside (ports/veggiesport #3)
+@family client/world/food
+@feature veggies_delight
+@group client
+@client true
+@commands carrot cake at bites 0, 1, 3 and 6 beside a vanilla cake
+@pass ports/veggiesport #3 (VD-41); LOOK: the cut face of bites 1, 3 and 6 shows the crumb texture (veggiesdelight carrot_cake_inner), not the outer side
+@fails port_resources.py, models carrot_cake_slice1 to 6
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 99600 0 99615 15
+do {"wait": 20}
+> fill 99600 120 0 99615 127 15 minecraft:air
+> fill 99600 119 0 99615 119 15 minecraft:smooth_stone
+> tp @s 99608.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode creative @s
+do {"wait": 20}
+> setblock 99604 120 6 veggiesdelight:carrot_cake[bites=0]
+> setblock 99606 120 6 veggiesdelight:carrot_cake[bites=1]
+> setblock 99608 120 6 veggiesdelight:carrot_cake[bites=3]
+> setblock 99610 120 6 veggiesdelight:carrot_cake[bites=6]
+reject (?i)unknown block
+do {"wait": 10}
+do {"look": {"from": "99604.0 122.2 3.8", "at": "99607.5 120.2 6.5"}}
+do {"wait": 10}
+shot carrot_cake hide=hud,hand,crosshair
+do {"look": {"from": "99606.0 121.4 4.8", "at": "99608.5 120.2 6.5"}}
+do {"wait": 10}
+shot carrot_cake_near hide=hud,hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 99600 119 0 99615 127 15 minecraft:air
+> forceload remove 99600 0 99615 15
+do {"macro": "clean_shot_end"}
+look both shots: the west cut face of the bitten cakes shows the inner crumb texture
+
+## CQ-STD-03 | Storage Delight: four new countertops on oak and the bamboo set placed (largecontent/mod-additions #33)
+@family client/world/pack
+@feature storage_delight
+@group client
+@client true
+@commands oak cabinets with polished tuff, blackstone, diorite and stone brick tops; a bamboo cabinet, drawer, half cabinet and bookshelf; two shots
+@pass mod-additions #33 (STD); LOOK: each oak cabinet has the countertop of its stone, the bamboo pieces show bamboo planks, no missing texture
+@fails development/repackedStorage blockstates and models, Quark bamboo and tuff textures
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 99640 0 99655 15
+do {"wait": 20}
+> fill 99640 120 0 99655 127 15 minecraft:air
+> fill 99640 119 0 99655 119 15 minecraft:smooth_stone
+> tp @s 99648.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode creative @s
+do {"wait": 20}
+> setblock 99641 120 7 storagedelight:oak_cabinet_with_polished_tuff_countertop[facing=north]
+> setblock 99642 120 7 storagedelight:oak_cabinet_with_polished_blackstone_countertop[facing=north]
+> setblock 99643 120 7 storagedelight:oak_cabinet_with_polished_diorite_countertop[facing=north]
+> setblock 99644 120 7 storagedelight:oak_cabinet_with_stone_bricks_countertop[facing=north]
+> setblock 99647 120 7 storagedelight:bamboo_cabinet_with_polished_tuff_countertop[facing=north]
+> setblock 99648 120 7 storagedelight:bamboo_drawer[facing=north]
+> setblock 99649 120 7 storagedelight:bamboo_single_door_half_cabinet[facing=north]
+> setblock 99650 120 7 storagedelight:bamboo_bookshelf_with_door[facing=north]
+> setblock 99651 120 7 storagedelight:bamboo_cabinet_with_glass_doors[facing=north]
+reject (?i)unknown block type
+do {"wait": 10}
+do {"look": {"from": "99643.0 122.2 3.5", "at": "99643.0 120.6 7.5"}}
+do {"wait": 10}
+shot countertops hide=hud,hand,crosshair
+do {"look": {"from": "99649.5 122.2 3.5", "at": "99649.5 120.6 7.5"}}
+do {"wait": 10}
+shot bamboo hide=hud,hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 99640 119 0 99655 127 15 minecraft:air
+> forceload remove 99640 0 99655 15
+do {"macro": "clean_shot_end"}
+look countertops: left to right (from the player's right) tuff, blackstone, diorite, stone brick tops on oak; bamboo: five bamboo pieces, doors and drawers toward the player
+
+## CQ-SHB-05 | Shipping bin placed by hand, its slots, JEI value rows and trap tooltip (mod-integration #7, #10; replaces the aim part of CQ-SHB-04)
+@family client/screens/farming
+@feature farming_for_blockheads
+@group client
+@client true
+@commands JEI recipe and shipping_bin category; place the bin on a block top; open it; shift-click wheat; click an output slot with carrots; trap item tooltip plain and with Shift
+@pass mod-integration #7 (SHB-01, -07, -12): the bin has a crafting recipe, the farmingforblockheads:shipping_bin category has a page, the bin places and opens ShippingBinScreen, shift-click puts 5 wheat in input slot 0, output slot 6 refuses the carrots; mod-integration #10 (SHB-26): the trap tooltip has its behavior lines, more with Shift (LOOK in the READ lines); LOOK: bin_gui shows 6 input and 6 output slots, value_rows 12 value rows
+@fails the bin and trap blocks and menu of Creative Delight; menu slots 0-5 inputs, 6-11 outputs, 12-38 inventory, 39-47 hotbar; 5 wheat stay below one load, so nothing sells
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_recipes:farmingforblockheads:shipping_bin"}
+do {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}
+do {"wait": 5}
+shot bin_recipe
+do {"screen": "jei_category:farmingforblockheads:shipping_bin"}
+do {"jei_tab": true, "expect": "farmingforblockheads:shipping_bin"}
+do {"wait": 5}
+shot value_rows
+do [{"screen": "close"}, {"wait": 3}]
+do {"tooltip_text": "farmingforblockheads:rabbit_trap"}
+do {"tooltip_text": "farmingforblockheads:rabbit_trap", "shift": true}
+> gamerule fallDamage false
+> forceload add 99680 0 99695 15
+do {"wait": 20}
+> fill 99680 120 0 99695 127 15 minecraft:air
+> fill 99680 119 0 99695 119 15 minecraft:smooth_stone
+> tp @s 99688.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode creative @s
+do {"wait": 20}
+> item replace entity @s hotbar.0 with farmingforblockheads:shipping_bin
+> item replace entity @s inventory.0 with minecraft:wheat 5
+> item replace entity @s inventory.1 with minecraft:carrot 3
+do {"slot": 0}
+do {"fly": false}
+do {"look": {"from": "99688.5 121.62 3.5", "at": "99688.5 119.95 5.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:smooth_stone"}
+do {"use": "block"}
+do {"wait": 10}
+> execute if block 99688 120 5 farmingforblockheads:shipping_bin run say SHB05 placed
+do {"wait": 5}
+expect SHB05 placed
+> item replace entity @s hotbar.0 with minecraft:air
+do {"look": {"from": "99688.5 121.62 2.5", "at": "99688.5 120.4 5.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "farmingforblockheads:shipping_bin"}
+shot bin_world hide=hand,crosshair
+do {"use": "block"}
+do [{"wait": "screen:ShippingBinScreen"}, {"wait": 5}]
+do [{"click_slot": 12, "shift": true}, {"wait": 5}, {"slot_item": 0, "expect": "minecraft:wheat x5"}]
+do [{"click_slot": 13}, {"click_slot": 6}, {"wait": 5}, {"slot_item": 6, "expect": "empty"}, {"click_slot": 13}]
+shot bin_gui
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 99680 119 0 99695 127 15 minecraft:air
+> forceload remove 99680 0 99695 15
+do {"macro": "clean_shot_end"}
+look bin_recipe: the bin crafted in the 3x3 grid; value_rows: crops with their point values; bin_world: the bin faces the player, WTHIT names it; bin_gui: 6 inputs, 6 outputs, the wheat in the first input; the plain trap READ has three behavior lines, the Shift READ the catch list
+
+## CQ-TT-30 | A tooltip taller than the screen keeps its name at the top (ui/tooltips #5, TT-39)
+@family client/tooltips/pack
+@feature tooltips
+@group client
+@client true
+@commands an item with 70 lore lines in the first inventory slot, the mouse on it; the same with a 3 line item near the bottom of the screen
+@pass ui/tooltips #5 (TT-39): `[tooltips] keepTopOnScreen = true`; LOOK: tall shows "TOPNAME" at the top edge of the screen and the lines run off the bottom; short shows its whole box on the screen
+@fails ScreenTooltipTopMixin (Creative Common); Iceberg's own calculateRect path (feature_writeup/tooltips.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 99720 0 99735 15
+do {"wait": 20}
+> fill 99720 120 0 99735 127 15 minecraft:air
+> fill 99720 119 0 99735 119 15 minecraft:smooth_stone
+> tp @s 99728.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+shell grep -rqE "keepTopOnScreen *= *true" config/creativecommon-*.toml
+> item replace entity @s inventory.0 with minecraft:stone{display:{Name:'{"text":"TOPNAME"}',Lore:['{"text":"line 01"}','{"text":"line 02"}','{"text":"line 03"}','{"text":"line 04"}','{"text":"line 05"}','{"text":"line 06"}','{"text":"line 07"}','{"text":"line 08"}','{"text":"line 09"}','{"text":"line 10"}','{"text":"line 11"}','{"text":"line 12"}','{"text":"line 13"}','{"text":"line 14"}','{"text":"line 15"}','{"text":"line 16"}','{"text":"line 17"}','{"text":"line 18"}','{"text":"line 19"}','{"text":"line 20"}','{"text":"line 21"}','{"text":"line 22"}','{"text":"line 23"}','{"text":"line 24"}','{"text":"line 25"}','{"text":"line 26"}','{"text":"line 27"}','{"text":"line 28"}','{"text":"line 29"}','{"text":"line 30"}','{"text":"line 31"}','{"text":"line 32"}','{"text":"line 33"}','{"text":"line 34"}','{"text":"line 35"}','{"text":"line 36"}','{"text":"line 37"}','{"text":"line 38"}','{"text":"line 39"}','{"text":"line 40"}','{"text":"line 41"}','{"text":"line 42"}','{"text":"line 43"}','{"text":"line 44"}','{"text":"line 45"}','{"text":"line 46"}','{"text":"line 47"}','{"text":"line 48"}','{"text":"line 49"}','{"text":"line 50"}','{"text":"line 51"}','{"text":"line 52"}','{"text":"line 53"}','{"text":"line 54"}','{"text":"line 55"}','{"text":"line 56"}','{"text":"line 57"}','{"text":"line 58"}','{"text":"line 59"}','{"text":"line 60"}','{"text":"line 61"}','{"text":"line 62"}','{"text":"line 63"}','{"text":"line 64"}','{"text":"line 65"}','{"text":"line 66"}','{"text":"line 67"}','{"text":"line 68"}','{"text":"line 69"}','{"text":"line 70"}']}}
+> item replace entity @s hotbar.0 with minecraft:stone{display:{Name:'{"text":"SHORTNAME"}',Lore:['{"text":"a"}','{"text":"b"}']}}
+do {"wait": 10}
+do {"tooltip_text": {"slot": 9}, "expect": "TOPNAME"}
+shot tall hover=408,279
+shot short hover=408,337
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 99720 119 0 99735 127 15 minecraft:air
+> forceload remove 99720 0 99735 15
+do {"macro": "clean_shot_end"}
+look tall: "TOPNAME" readable at the top edge, the tooltip runs off the bottom (window 1920x1080, GUI scale 2; another size: the hover misses the slot = batch fault); short: SHORTNAME with a and b fully on screen
+
+## CQ-CL-16 | The new-version bubble hides while the changelog button is hovered, so "What's New" is readable (ui/changelog #3)
+@family client/screens/pack
+@feature changelog
+@group client
+@client true
+@commands the seen marker deleted, the pause menu opened: one shot with the mouse away, one with the mouse on the book button
+@pass ui/changelog #3 (CL-13): LOOK: bubble shows the "New in ..." bubble beside the book button; hovered shows only the "What's New" tooltip, nothing drawn over it
+@fails ChangelogButtons.java (Creative Common client); the marker is config/creativecommon/changelog_seen.txt and is written again when the changelog is opened
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+shell rm -f config/creativecommon/changelog_seen.txt; true
+do [{"press": "escape"}, {"wait": 10}]
+do {"widgets": true, "expect": "BookButton"}
+shot bubble
+shot hovered hover=596,153
+do [{"press": "escape"}, {"wait": 5}]
+do [{"screen": "close"}, {"wait": 3}]
+look bubble: the bubble is drawn next to the book button (none at all = the seen state is read at launch only: batch fault, delete the file before the launch); hovered: the tooltip "What's New" and no bubble
+
+## CQ-EF-08 | Inventory effect list: gear effects in a second column right of the timed ones (interface #24)
+@family client/screens/pack
+@feature effects
+@group client
+@client true
+@commands survival, a full Felsic armor set worn, Speed and Strength potions for 10 minutes; the inventory open; then the armor off
+@pass interface #24: LOOK: columns shows Speed and Strength with their time in the first column and the armor's effects in a second column to its right; single shows one column with the two potions only
+@fails EffectColumnsMixin and PermanentEffects (Creative Common), gear effect marks sent by Creative Equipment
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 99760 0 99775 15
+do {"wait": 20}
+> fill 99760 120 0 99775 127 15 minecraft:air
+> fill 99760 119 0 99775 119 15 minecraft:smooth_stone
+> tp @s 99768.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> item replace entity @s armor.head with felsic_gear:felsic_helmet
+> item replace entity @s armor.chest with felsic_gear:felsic_chestplate
+> item replace entity @s armor.legs with felsic_gear:felsic_leggings
+> item replace entity @s armor.feet with felsic_gear:felsic_boots
+> effect give @s minecraft:speed 600 0
+> effect give @s minecraft:strength 600 0
+do {"wait": 60}
+do {"effects": true}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 10}]
+shot columns
+do [{"screen": "close"}, {"wait": 3}]
+> item replace entity @s armor.head with minecraft:air
+> item replace entity @s armor.chest with minecraft:air
+> item replace entity @s armor.legs with minecraft:air
+> item replace entity @s armor.feet with minecraft:air
+do {"wait": 400}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 10}]
+shot single
+> effect clear @s
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 99760 119 0 99775 127 15 minecraft:air
+> forceload remove 99760 0 99775 15
+do {"macro": "clean_shot_end"}
+look columns: two columns, timed left, permanent (Felsic) right, no overlap with JEI; single: one column with Speed and Strength

@@ -331,6 +331,10 @@ Copper the shield does not age. Tests SH-45, SH-46 below.
       game the 24 netherite recipes vanished from JEI entirely. Replaced 20:56.
   - Templates come from Armor Trims' bastion loot and its duplication recipe.
   - Decision 2026-10-05: keep the template rule; JEI now matches it (SH-43).
+  - A dedicated server reads the rule and the trim materials from `<world>/serverconfig/armor_trims.toml`, a client
+    (singleplayer too) from `config/armor_trims.toml`. The server file started at the mod's defaults until 2026-12-23: no
+    template needed, 17 materials, an empty Item Upgrading page. `defaultconfigs/armor_trims.toml` now gives new worlds the
+    pack's values, the deploy copies them into an existing one; change both files together. SQ-ATC-05, CQ-ATC-05.
 - **Open TODO in `ShieldTier`:** make the knockback thresholds more reasonable, and add a per-tier disable
   cooldown.
 

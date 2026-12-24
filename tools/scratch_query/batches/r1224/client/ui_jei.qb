@@ -1,0 +1,618 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224, client rows of the TODO rows in perf/runs/r1224/client_rows_ui.csv that text can prove (plus three
+# JEI looks). Shared launch (full pack, void capture world, no Distant Horizons). Items are searched and hovered in JEI
+# only. Own platforms at y 119, x from 98600 in steps of 40, z 0 to 15.
+
+@@section 1
+@@title r1224 client ui: names, removed items, tooltips, JEI providers and boot log that text proves (TODO ids in each title)
+@@family client/tooltips/pack
+@@feature names tooltips jei
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativecompat creativedelight creativebrewing creativeengineering creativedevtools
+@@sources feature_writeup/names.md feature_writeup/tooltips.md feature_writeup/effects.md feature_writeup/namespace_move.md
+@@code kubejs/client_scripts kubejs/assets development/creativeCompat/src/main development/creativeCommon/src/main
+
+## CQ-NM-05 | No raw lang keys on any block, item, effect, enchantment, fluid or potion of the pack's own jars (creativesplit/cdcb #7, creativesplit/ids #24, #25, ui/names #1, #2, largecontent/mod-additions #5, #6, #9, #19)
+@feature names
+@group client
+@client true
+@commands `/dumpnames` on the integrated server, so the client's full language (jars, resource packs, KubeJS) is the one asked; a Python read of `kubejs/exported/names.json`
+@pass no missing name outside the ten mods whose entries were already keyless in the 2026-12-05 dump (armor_trims, cb_microblock, everythingcopper, immersive_portals, immersiveengineering, immersivepetroleum, storagedrawers, biomancy, supplementaries, upgrade_aquatic: they build their names in code or are not obtainable). An id printed by the failing check names its mod: creativedelight / members = cdcb #7, ids #24; other creative* jars = ids #25; oceansdelight, oceanic = mod-additions #5; hostiledelight = #6; rusticdelight = #19
+@fails an id moved to a new namespace without its lang line; the shell step prints nothing to the game log: read rows/CQ-NM-05.shell.txt
+do [{"screen": "close"}, {"wait": 3}]
+shell rm -f kubejs/exported/names.json; true
+> dumpnames
+waitlog \[dumpnames\] missing: 60
+shell python3 -c "import json;d=json.load(open('kubejs/exported/names.json'));m=d['missing'];ok={'armor_trims','cb_microblock','everythingcopper','immersive_portals','immersiveengineering','immersivepetroleum','storagedrawers','biomancy','supplementaries','upgrade_aquatic'};b=[k+' '+x['id'] for k in ('block','item','effect','enchantment','fluid','potion') for x in m.get(k,[]) if x['id'].split(':')[0] not in ok];print(d['totals'],len(b),b[:60]);raise SystemExit(bool(b) or d['dedicated'])"
+
+## CQ-NM-06 | Renamed food, plants, cows and pipes: the JEI search finds the new name and the hover shows it (ui/names #5, #6, #8, #9, #13, #14, #15)
+@feature names
+@group client
+@client true
+@commands survival inventory with JEI beside it: search each name, hover the found item, read its tooltip
+@pass ui/names #6: neapolitan:chocolate_spider_eye reads "Chocolate Night Berries"; ui/names #6: canned_goods:canned_spider_eyes reads "Canned Night Berries"; ui/names #8: oceansdelight:elder_guardian_roll reads "Elder Guardian Roll"; ui/names #9, #14: delightful:cantaloupe_seeds reads "Mini Cantaloupe Seeds"; ui/names #9: delightful:cantaloupe reads "Mini Cantaloupe"; ui/names #15: redeco:jar reads "Empty Terrarium"; ui/names #13: fungidelight:inky_cap_cow_spawn_egg reads "Inky Cap Cow Spawn Egg"; ui/names #13: fungidelight:morel_cow_spawn_egg reads "Morel Cow Spawn Egg"; ui/names #5: prettypipes:pipe reads "Item Pipe"
+@fails kubejs/client_scripts/namechanges.js, the names.js of each jar, the item's own lang file; "not on the shown page" = the search has more hits than one JEI page (batch fault)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 98600 0 98615 15
+do {"wait": 20}
+> fill 98600 120 0 98615 127 15 minecraft:air
+> fill 98600 119 0 98615 119 15 minecraft:smooth_stone
+> tp @s 98608.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "chocolate night berries", "expect": "neapolitan:chocolate_spider_eye"}, {"wait": 6}, {"hover": {"jei": "neapolitan:chocolate_spider_eye"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Chocolate Night Berries"}]
+do [{"jei_search": "canned night berries", "expect": "canned_goods:canned_spider_eyes"}, {"wait": 6}, {"hover": {"jei": "canned_goods:canned_spider_eyes"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Canned Night Berries"}]
+do [{"jei_search": "elder guardian roll", "expect": "oceansdelight:elder_guardian_roll"}, {"wait": 6}, {"hover": {"jei": "oceansdelight:elder_guardian_roll"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Elder Guardian Roll"}]
+do [{"jei_search": "mini cantaloupe seeds", "expect": "delightful:cantaloupe_seeds"}, {"wait": 6}, {"hover": {"jei": "delightful:cantaloupe_seeds"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Mini Cantaloupe Seeds"}]
+do [{"jei_search": "mini cantaloupe", "expect": "delightful:cantaloupe"}, {"wait": 6}, {"hover": {"jei": "delightful:cantaloupe"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Mini Cantaloupe"}]
+do [{"jei_search": "empty terrarium", "expect": "redeco:jar"}, {"wait": 6}, {"hover": {"jei": "redeco:jar"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Empty Terrarium"}]
+do [{"jei_search": "inky cap cow spawn egg", "expect": "fungidelight:inky_cap_cow_spawn_egg"}, {"wait": 6}, {"hover": {"jei": "fungidelight:inky_cap_cow_spawn_egg"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Inky Cap Cow Spawn Egg"}]
+do [{"jei_search": "morel cow spawn egg", "expect": "fungidelight:morel_cow_spawn_egg"}, {"wait": 6}, {"hover": {"jei": "fungidelight:morel_cow_spawn_egg"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Morel Cow Spawn Egg"}]
+do [{"jei_search": "item pipe", "expect": "prettypipes:pipe"}, {"wait": 6}, {"hover": {"jei": "prettypipes:pipe"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Item Pipe"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 98600 119 0 98615 127 15 minecraft:air
+> forceload remove 98600 0 98615 15
+do {"macro": "clean_shot_end"}
+
+## CQ-NM-07 | Renamed blocks and items: Crow Nest, Spool of String, Pebble and Rocky Dirt, Painted Asphalt, Truffle Pie, Hoglin Trophy, Flesh Slice, Insulated blocks (largecontent/mod-additions #16, #60, #62, recipes/materials #3, engineering/dreams-and-desires #6, ports/fungiport #3, mod-integration #48, electrified-blocks #3)
+@feature names
+@group client
+@client true
+@commands survival inventory with JEI beside it: search each name, hover the found item, read its tooltip
+@pass largecontent/mod-additions #60: hearthandharvest:nest reads "Crow Nest"; #62: hearthandharvest:spool reads "Spool of String"; recipes/materials #3: davebuildingmod:rocky_dirt reads "Pebble Dirt"; recipes/materials #3: twigs:rocky_dirt reads "Rocky Dirt"; engineering/dreams-and-desires #6: create_dd:red_asphalt_block reads "Red Painted Asphalt"; ports/fungiport #3: create_central_kitchen:truffle_pie reads "Truffle Pie"; mod-additions #16: nethersdelight:hoglin_mount reads "Hoglin Trophy"; mod-integration #48: flesh_that_hates:cooked_flesh reads "Cooked Flesh Slice"; electrified-blocks #3: creativeengineering:insulated_trapdoor reads "Insulated Trapdoor"; electrified-blocks #3: creativeengineering:insulated_fence_gate reads "Insulated Fence Gate"
+@fails kubejs/client_scripts/namechanges.js, the names.js of each jar, the item's own lang file; "not on the shown page" = the search has more hits than one JEI page (batch fault)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 98640 0 98655 15
+do {"wait": 20}
+> fill 98640 120 0 98655 127 15 minecraft:air
+> fill 98640 119 0 98655 119 15 minecraft:smooth_stone
+> tp @s 98648.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "crow nest", "expect": "hearthandharvest:nest"}, {"wait": 6}, {"hover": {"jei": "hearthandharvest:nest"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Crow Nest"}]
+do [{"jei_search": "spool of string", "expect": "hearthandharvest:spool"}, {"wait": 6}, {"hover": {"jei": "hearthandharvest:spool"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Spool of String"}]
+do [{"jei_search": "pebble dirt", "expect": "davebuildingmod:rocky_dirt"}, {"wait": 6}, {"hover": {"jei": "davebuildingmod:rocky_dirt"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Pebble Dirt"}]
+do [{"jei_search": "rocky dirt", "expect": "twigs:rocky_dirt"}, {"wait": 6}, {"hover": {"jei": "twigs:rocky_dirt"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Rocky Dirt"}]
+do [{"jei_search": "red painted asphalt", "expect": "create_dd:red_asphalt_block"}, {"wait": 6}, {"hover": {"jei": "create_dd:red_asphalt_block"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Red Painted Asphalt"}]
+do [{"jei_search": "truffle pie", "expect": "create_central_kitchen:truffle_pie"}, {"wait": 6}, {"hover": {"jei": "create_central_kitchen:truffle_pie"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Truffle Pie"}]
+do [{"jei_search": "hoglin trophy", "expect": "nethersdelight:hoglin_mount"}, {"wait": 6}, {"hover": {"jei": "nethersdelight:hoglin_mount"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Hoglin Trophy"}]
+do [{"jei_search": "cooked flesh slice", "expect": "flesh_that_hates:cooked_flesh"}, {"wait": 6}, {"hover": {"jei": "flesh_that_hates:cooked_flesh"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Cooked Flesh Slice"}]
+do [{"jei_search": "insulated trapdoor", "expect": "creativeengineering:insulated_trapdoor"}, {"wait": 6}, {"hover": {"jei": "creativeengineering:insulated_trapdoor"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Insulated Trapdoor"}]
+do [{"jei_search": "insulated fence gate", "expect": "creativeengineering:insulated_fence_gate"}, {"wait": 6}, {"hover": {"jei": "creativeengineering:insulated_fence_gate"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Insulated Fence Gate"}]
+do {"jei_search": "rocky dirt", "reject": "decorative_blocks:rocky_dirt|davebuildingmod:rocky_dirt"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 98640 119 0 98655 127 15 minecraft:air
+> forceload remove 98640 0 98655 15
+do {"macro": "clean_shot_end"}
+
+## CQ-NM-08 | New items of the 2026-10-25 food updates are listed in JEI under their names (largecontent/mod-additions #23, #24, #28, #33)
+@feature names
+@group client
+@client true
+@commands survival inventory with JEI beside it: search each name, hover the found item, read its tooltip
+@pass mod-additions #24: creativedelight:corncob reads "Corncob"; #24: creativedelight:corn_popsicle reads "Corn Popsicle"; #24: creativedelight:cob_pipe reads "Cob Pipe"; #23: delightful:baklava reads "Baklava"; #23: delightful:fluix_knife reads "Fluix Knife"; #28: endersdelight:shulker_bowl reads "Shulker Bowl"; #28: endersdelight:crushed_voidpepper reads "Crushed Void Pepper"; #28: endersdelight:amberveil_stew reads "Amberveil Stew"; #33: storagedelight:oak_cabinet_with_polished_tuff_countertop reads "Oak Cabinet with Polished Tuff Countertop"; #33: storagedelight:bamboo_cabinet_with_polished_tuff_countertop reads "Bamboo Cabinet with Polished Tuff Countertop"
+@fails kubejs/client_scripts/namechanges.js, the names.js of each jar, the item's own lang file; "not on the shown page" = the search has more hits than one JEI page (batch fault)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 98680 0 98695 15
+do {"wait": 20}
+> fill 98680 120 0 98695 127 15 minecraft:air
+> fill 98680 119 0 98695 119 15 minecraft:smooth_stone
+> tp @s 98688.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "corncob", "expect": "creativedelight:corncob"}, {"wait": 6}, {"hover": {"jei": "creativedelight:corncob"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Corncob"}]
+do [{"jei_search": "corn popsicle", "expect": "creativedelight:corn_popsicle"}, {"wait": 6}, {"hover": {"jei": "creativedelight:corn_popsicle"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Corn Popsicle"}]
+do [{"jei_search": "cob pipe", "expect": "creativedelight:cob_pipe"}, {"wait": 6}, {"hover": {"jei": "creativedelight:cob_pipe"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Cob Pipe"}]
+do [{"jei_search": "baklava", "expect": "delightful:baklava"}, {"wait": 6}, {"hover": {"jei": "delightful:baklava"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Baklava"}]
+do [{"jei_search": "fluix knife", "expect": "delightful:fluix_knife"}, {"wait": 6}, {"hover": {"jei": "delightful:fluix_knife"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Fluix Knife"}]
+do [{"jei_search": "shulker bowl", "expect": "endersdelight:shulker_bowl"}, {"wait": 6}, {"hover": {"jei": "endersdelight:shulker_bowl"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Shulker Bowl"}]
+do [{"jei_search": "crushed void pepper", "expect": "endersdelight:crushed_voidpepper"}, {"wait": 6}, {"hover": {"jei": "endersdelight:crushed_voidpepper"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Crushed Void Pepper"}]
+do [{"jei_search": "amberveil stew", "expect": "endersdelight:amberveil_stew"}, {"wait": 6}, {"hover": {"jei": "endersdelight:amberveil_stew"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Amberveil Stew"}]
+do [{"jei_search": "oak cabinet with polished tuff countertop", "expect": "storagedelight:oak_cabinet_with_polished_tuff_countertop"}, {"wait": 6}, {"hover": {"jei": "storagedelight:oak_cabinet_with_polished_tuff_countertop"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Oak Cabinet with Polished Tuff Countertop"}]
+do [{"jei_search": "bamboo cabinet with polished tuff countertop", "expect": "storagedelight:bamboo_cabinet_with_polished_tuff_countertop"}, {"wait": 6}, {"hover": {"jei": "storagedelight:bamboo_cabinet_with_polished_tuff_countertop"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Bamboo Cabinet with Polished Tuff Countertop"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 98680 119 0 98695 127 15 minecraft:air
+> forceload remove 98680 0 98695 15
+do {"macro": "clean_shot_end"}
+
+## CQ-NM-09 | Mod name line of each jar in the JEI tooltip (creativebrewing/bundle #2, creativesplit/cdcb #7, creativesplit/ids #24, #25, ui/names #5)
+@feature names
+@group client
+@client true
+@commands survival inventory with JEI beside it: search and hover one item per jar
+@pass creativebrewing/bundle #2: vinery:red_grape_seeds ends with "Vinery (Creative Brewing)"; creativesplit/cdcb #7: miners_delight:copper_pot ends with "Miner's Delight (Creative Delight)"; creativesplit/ids #24: creativedelight:corncob ends with "Creative Delight"; creativesplit/ids #25: creativeequipment:rose_gold_hoe ends with "Creative Equipment"; creativesplit/ids #25: creativelabels:sticky_note ends with "Creative Labels"; creativesplit/ids #25: creativeengineering:insulated_block ends with "Creative Engineering"; ui/names #5: prettypipes:pipe ends with "Pretty Pipes"
+@fails mods.toml displayName of the member or `[mod_names] overrides` (config/creativecommon-common.toml)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 98720 0 98735 15
+do {"wait": 20}
+> fill 98720 120 0 98735 127 15 minecraft:air
+> fill 98720 119 0 98735 119 15 minecraft:smooth_stone
+> tp @s 98728.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "red grape seeds", "expect": "vinery:red_grape_seeds"}, {"wait": 6}, {"hover": {"jei": "vinery:red_grape_seeds"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "\\d+: (§.)*Vinery \\(Creative Brewing\\)"}]
+do [{"jei_search": "copper pot", "expect": "miners_delight:copper_pot"}, {"wait": 6}, {"hover": {"jei": "miners_delight:copper_pot"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "\\d+: (§.)*Miner's Delight \\(Creative Delight\\)"}]
+do [{"jei_search": "corncob", "expect": "creativedelight:corncob"}, {"wait": 6}, {"hover": {"jei": "creativedelight:corncob"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "\\d+: (§.)*Creative Delight"}]
+do [{"jei_search": "rose gold hoe", "expect": "creativeequipment:rose_gold_hoe"}, {"wait": 6}, {"hover": {"jei": "creativeequipment:rose_gold_hoe"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "\\d+: (§.)*Creative Equipment"}]
+do [{"jei_search": "sticky note", "expect": "creativelabels:sticky_note"}, {"wait": 6}, {"hover": {"jei": "creativelabels:sticky_note"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "\\d+: (§.)*Creative Labels"}]
+do [{"jei_search": "insulated block", "expect": "creativeengineering:insulated_block"}, {"wait": 6}, {"hover": {"jei": "creativeengineering:insulated_block"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "\\d+: (§.)*Creative Engineering"}]
+do [{"jei_search": "item pipe", "expect": "prettypipes:pipe"}, {"wait": 6}, {"hover": {"jei": "prettypipes:pipe"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "\\d+: (§.)*Pretty Pipes"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 98720 119 0 98735 127 15 minecraft:air
+> forceload remove 98720 0 98735 15
+do {"macro": "clean_shot_end"}
+
+## CQ-NM-10 | Entity names: Inky Cap Cow, Morel Cow, thrown Cleaver and Pitchfork (ui/names #13, largecontent/mod-additions #56)
+@feature names
+@group client
+@client true
+@commands summon each entity and let it speak: the chat line starts with its display name
+@pass ui/names #13: "[Inky Cap Cow]", "[Morel Cow]"; mod-additions #56: "[Cleaver]", "[Pitchfork]"; no `entity.` key
+@fails lang keys entity.fungidelight.*, entity.hearthandharvest.thrown_*
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 98760 0 98775 15
+do {"wait": 20}
+> fill 98760 120 0 98775 127 15 minecraft:air
+> fill 98760 119 0 98775 119 15 minecraft:smooth_stone
+> tp @s 98768.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode creative @s
+do {"wait": 20}
+> summon fungidelight:inky_cap_cow 98768.5 121.0 8.5 {NoGravity:1b,NoAI:1b,Tags:["nm10"]}
+do {"wait": 3}
+> execute as @e[tag=nm10,limit=1] run say NAMECHECK
+do {"wait": 3}
+expect \[Inky Cap Cow\] NAMECHECK
+> kill @e[tag=nm10]
+do {"wait": 25}
+> summon fungidelight:morel_cow 98768.5 121.0 8.5 {NoGravity:1b,NoAI:1b,Tags:["nm10"]}
+do {"wait": 3}
+> execute as @e[tag=nm10,limit=1] run say NAMECHECK
+do {"wait": 3}
+expect \[Morel Cow\] NAMECHECK
+> kill @e[tag=nm10]
+do {"wait": 25}
+> summon hearthandharvest:thrown_cleaver 98768.5 121.0 8.5 {NoGravity:1b,NoAI:1b,Tags:["nm10"]}
+do {"wait": 3}
+> execute as @e[tag=nm10,limit=1] run say NAMECHECK
+do {"wait": 3}
+expect \[Cleaver\] NAMECHECK
+> kill @e[tag=nm10]
+do {"wait": 25}
+> summon hearthandharvest:thrown_pitchfork 98768.5 121.0 8.5 {NoGravity:1b,NoAI:1b,Tags:["nm10"]}
+do {"wait": 3}
+> execute as @e[tag=nm10,limit=1] run say NAMECHECK
+do {"wait": 3}
+expect \[Pitchfork\] NAMECHECK
+> kill @e[tag=nm10]
+do {"wait": 25}
+reject \[entity\.
+> kill @e[type=minecraft:item,distance=..20]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 98760 119 0 98775 127 15 minecraft:air
+> forceload remove 98760 0 98775 15
+do {"macro": "clean_shot_end"}
+
+## CQ-NM-11 | Removed items and effects are gone from JEI (creative-brewing #1, ui/effects #6, #7, largecontent/mod-additions #5, ports/vintageport #11, mod-updates #3)
+@family client/jei/pack
+@feature jei_ordering
+@group client
+@client true
+@commands survival inventory with JEI beside it: search each removed name; then a control search that must find something
+@pass n 0 for Kippers (creative-brewing #1), Passion Aloe Nectar (ui/effects #6), Cherry Cream Soda (ui/effects #6), Dune Platter (ui/effects #6), Slice of Yucca Gateau (ui/effects #6), Cut Tentacles (mod-additions #5), Tentacle on a Stick (mod-additions #5), Salted Cod (ports/vintageport #11), Salted Salmon (ports/vintageport #11), Canned Legendary Roll Medley (mod-updates #3), Canned Mythical Roll Medley (mod-updates #3), Power Outage (ui/effects #7); the control "legendary roll medley" finds roll_delight:legendary_roll_medley; mod-updates #3: the startup log (its "Missing/invalid item IDs" list) names no legendary or mythical roll medley can
+@fails global.removedItems (each jar's kubejs_startup), JEI hide list; n above 0: the ids after "first" say which mod still has it
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 98800 0 98815 15
+do {"wait": 20}
+> fill 98800 120 0 98815 127 15 minecraft:air
+> fill 98800 119 0 98815 119 15 minecraft:smooth_stone
+> tp @s 98808.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do {"jei_search": "legendary roll medley", "expect": "roll_delight:legendary_roll_medley"}
+do {"jei_search": "kippers", "expect": "n 0\\b"}
+do {"jei_search": "passion aloe nectar", "expect": "n 0\\b"}
+do {"jei_search": "cherry cream soda", "expect": "n 0\\b"}
+do {"jei_search": "dune platter", "expect": "n 0\\b"}
+do {"jei_search": "slice of yucca gateau", "expect": "n 0\\b"}
+do {"jei_search": "cut tentacles", "expect": "n 0\\b"}
+do {"jei_search": "tentacle on a stick", "expect": "n 0\\b"}
+do {"jei_search": "salted cod", "expect": "n 0\\b"}
+do {"jei_search": "salted salmon", "expect": "n 0\\b"}
+do {"jei_search": "canned legendary roll medley", "expect": "n 0\\b"}
+do {"jei_search": "canned mythical roll medley", "expect": "n 0\\b"}
+do {"jei_search": "power outage", "expect": "n 0\\b"}
+shell ! grep -E "canned_(legendary|mythical)_roll_medley" logs/kubejs/startup.log
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 98800 119 0 98815 127 15 minecraft:air
+> forceload remove 98800 0 98815 15
+do {"macro": "clean_shot_end"}
+
+## CQ-TT-28 | Tooltip lines: Rustic coffees, milk bottles, Fluix Knife, Ender's knife drops, Glycerol, Bellini Cocktail (ui/tooltips #6, #10, #15, largecontent/mod-additions #4, #19, #20, #23)
+@feature tooltips
+@group client
+@client true
+@commands survival inventory with JEI beside it: search, hover, read
+@pass ui/tooltips #10: Syrup Coffee "Clears 1 Effect"; ui/tooltips #10: Pumpkin Coffee "Clears 1 Effect"; ui/tooltips #10: Cherry Blossom Coffee "Clears 1 Effect"; mod-additions #19: Chocolate Coffee "Clears 1 Harmful Effect"; ui/tooltips #15: Goat Milk Bottle "Clears 1 Effect"; ui/tooltips #15: Chocolate Milk Bottle "Clears 1 Effect"; mod-additions #23: Fluix Knife "Always has at least Looting"; mod-additions #4: Shulker Mollusk "when killed with a knife"; mod-additions #4: Enderman Sight "when killed with a knife"; ui/tooltips #6: Drop of Glycerol has no "Tastes sweet" (the override was removed again 2026-11-02); mod-additions #20: Bellini Cocktail lists Heal Aura exactly once; no line shows a raw tooltip key
+@fails farmersdelight.tooltip.* lang keys (RusticTranslator, hearth lang), bellini startup script of Creative Delight
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 98840 0 98855 15
+do {"wait": 20}
+> fill 98840 120 0 98855 127 15 minecraft:air
+> fill 98840 119 0 98855 119 15 minecraft:smooth_stone
+> tp @s 98848.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "syrup coffee", "expect": "rusticdelight:syrup_coffee"}, {"wait": 6}, {"hover": {"jei": "rusticdelight:syrup_coffee"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "Clears 1 Effect", "reject": "tooltip\\.(farmersdelight|rusticdelight)|farmersdelight\\.tooltip"}]
+do [{"jei_search": "pumpkin coffee", "expect": "rusticdelight:pumpkin_coffee"}, {"wait": 6}, {"hover": {"jei": "rusticdelight:pumpkin_coffee"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "Clears 1 Effect", "reject": "tooltip\\.(farmersdelight|rusticdelight)|farmersdelight\\.tooltip"}]
+do [{"jei_search": "cherry blossom coffee", "expect": "rusticdelight:cherry_blossom_coffee"}, {"wait": 6}, {"hover": {"jei": "rusticdelight:cherry_blossom_coffee"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "Clears 1 Effect", "reject": "tooltip\\.(farmersdelight|rusticdelight)|farmersdelight\\.tooltip"}]
+do [{"jei_search": "chocolate coffee", "expect": "rusticdelight:chocolate_coffee"}, {"wait": 6}, {"hover": {"jei": "rusticdelight:chocolate_coffee"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "Clears 1 Harmful Effect", "reject": "tooltip\\.(farmersdelight|rusticdelight)|farmersdelight\\.tooltip"}]
+do [{"jei_search": "goat milk bottle", "expect": "hearthandharvest:goat_milk_bottle"}, {"wait": 6}, {"hover": {"jei": "hearthandharvest:goat_milk_bottle"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "Clears 1 Effect", "reject": "tooltip\\.(farmersdelight|rusticdelight)|farmersdelight\\.tooltip"}]
+do [{"jei_search": "chocolate milk bottle", "expect": "hearthandharvest:chocolate_milk_bottle"}, {"wait": 6}, {"hover": {"jei": "hearthandharvest:chocolate_milk_bottle"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "Clears 1 Effect", "reject": "tooltip\\.(farmersdelight|rusticdelight)|farmersdelight\\.tooltip"}]
+do [{"jei_search": "fluix knife", "expect": "delightful:fluix_knife"}, {"wait": 6}, {"hover": {"jei": "delightful:fluix_knife"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "Always has at least Looting", "reject": "tooltip\\.(farmersdelight|rusticdelight)|farmersdelight\\.tooltip"}]
+do [{"jei_search": "shulker mollusk", "expect": "endersdelight:shulker_mollusk"}, {"wait": 6}, {"hover": {"jei": "endersdelight:shulker_mollusk"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "when killed with a knife", "reject": "tooltip\\.(farmersdelight|rusticdelight)|farmersdelight\\.tooltip"}]
+do [{"jei_search": "enderman sight", "expect": "endersdelight:enderman_sight"}, {"wait": 6}, {"hover": {"jei": "endersdelight:enderman_sight"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "when killed with a knife", "reject": "tooltip\\.(farmersdelight|rusticdelight)|farmersdelight\\.tooltip"}]
+do [{"jei_search": "drop of glycerol", "expect": "pneumaticcraft:glycerol"}, {"wait": 6}, {"hover": {"jei": "pneumaticcraft:glycerol"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Drop of Glycerol", "reject": "(?i)tastes sweet"}]
+do [{"jei_search": "bellini cocktail", "expect": "fruitsdelight:bellini_cocktail"}, {"wait": 6}, {"hover": {"jei": "fruitsdelight:bellini_cocktail"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "Heal Aura"}]
+count READ tooltip_text fruitsdelight:bellini_cocktail \d+: .*Heal Aura == 1
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 98840 119 0 98855 127 15 minecraft:air
+> forceload remove 98840 0 98855 15
+do {"macro": "clean_shot_end"}
+
+## CQ-TT-29 | JEI searches tooltip text only behind the $ prefix (ui/misc #3, FX-25)
+@family client/jei/pack
+@feature jei_ordering
+@group client
+@client true
+@commands survival inventory with JEI beside it: "harmful" plain, then "$harmful"; the config key
+@pass ui/misc #3: plain "clears" does not list rusticdelight:syrup_coffee, "$clears" lists more than 0 items; config/jei/jei-client.ini has TooltipSearchMode = REQUIRE_PREFIX
+@fails config/jei/jei-client.ini (configs_edited copy); an ENABLED value finds tooltip words without the prefix
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 98880 0 98895 15
+do {"wait": 20}
+> fill 98880 120 0 98895 127 15 minecraft:air
+> fill 98880 119 0 98895 119 15 minecraft:smooth_stone
+> tp @s 98888.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do {"jei_search": "clears", "expect": "n 0\\b"}
+do {"jei_search": "$clears", "expect": "n [1-9]"}
+shell grep -q "TooltipSearchMode = REQUIRE_PREFIX" config/jei/jei-client.ini
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 98880 119 0 98895 127 15 minecraft:air
+> forceload remove 98880 0 98895 15
+do {"macro": "clean_shot_end"}
+
+## CQ-EF-07 | JEED effect pages have providers: Felsic gear, Weak Stomach foods, Burrowing potion; the two descriptions without "From" (effect-text #1, ui/effects #4, #12)
+@family client/jei/pack
+@feature effects
+@group client
+@client true
+@commands JEI uses of a felsic helmet, felsic boots, an inky cap salad, durian flesh and a Burrowing potion; the lang file; the provider count line of logs/kubejs/server.log
+@pass effect-text #1: the felsic helmet and boots have the jeed:effect_info tab; ui/effects #12: so have fungidelight:inky_caps_salad, fruitsdelight:durian_flesh and the Burrowing potion, and neither description starts with "From"; ui/effects #4: `jeed_providers.js: N effect provider recipes` with N of 80 or more; LOOK: felsic_page shows Magic Resistance with the Felsic pieces among its items, weak_page Weak Stomach with the inky cap and durian foods
+@fails equipment/gear_jeed.js, creativebrewing/jeed_providers.js; a missing tab fails the jei_tab step and names the item
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:felsic_gear:felsic_helmet"}
+do {"jei_tab": "jeed:effect_info", "expect": "jeed:effect_info"}
+do {"wait": 10}
+shot felsic_page
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_uses:felsic_gear:felsic_boots"}
+do {"jei_tab": "jeed:effect_info", "expect": "jeed:effect_info"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_uses:fungidelight:inky_caps_salad"}
+do {"jei_tab": "jeed:effect_info", "expect": "jeed:effect_info"}
+do {"wait": 10}
+shot weak_page
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_uses:fruitsdelight:durian_flesh"}
+do {"jei_tab": "jeed:effect_info", "expect": "jeed:effect_info"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_uses:minecraft:potion{Potion:\"fungidelight:burrowing\"}"}
+do {"jei_tab": "jeed:effect_info", "expect": "jeed:effect_info"}
+do [{"screen": "close"}, {"wait": 3}]
+shell python3 -c "import json;d=json.load(open('kubejs/assets/creativeengineering/lang/en_us.json'));b=d['effect.fungidelight.burrowing.description'];w=d['effect.fungidelight.weak_stomach.description'];print(b,w);raise SystemExit(b.startswith('From') or w.startswith('From') or 'Mining Speed on soil' not in b or 'gives Nausea I, Poison II and Weakness II' not in w)"
+shell grep -Eq "jeed_providers.js: ([89][0-9]|[1-9][0-9]{2}) effect provider recipes" logs/kubejs/server.log
+do {"macro": "clean_shot_end"}
+look felsic_page: the Magic Resistance page lists the four Felsic pieces (the item may have several effect pages: the page counter is in the jei_tab READ); weak_page: Weak Stomach lists the inky cap and durian foods
+
+## CQ-LTP-18 | Loading tips, splash and Diet Log texts in the loaded files (ui/loadingtips #4, #5, ui/misc #7, ui/tooltips #16, raspberry-pie-publish #22, #23)
+@family client/screens/pack
+@feature loading_tips
+@group client
+@client true
+@commands the boot log's Loading tips lines; the splash, tip and Raspberry Pie lang files the client loads
+@pass ui/loadingtips #4: `Loading tips: N tips from 3 files` with 0 unmatched ids; #5: a `Loading tips: bar on <Screen>` line; ui/misc #7: "Stience!" is a line of splashes.txt; ui/tooltips #16: the spyglass and the bell tip read the owner's text (typo fixed: "can be used to zoom in"); raspberry-pie-publish #22: the Astringent tagline reads "No slipping; does not trigger plates, tripwires or dripleaf"; #23: the jar has at least 19 effect taglines, none empty
+@fails LoadingTipBar (Creative Common), kubejs/assets/creativetips, solRaspberryPie lang; a shell FAIL names the file, its text is in rows/CQ-LTP-18.shell.txt
+bootexpect Loading tips: \d+ tips from 3 files \(.*\b0 unmatched ids\)
+bootexpect Loading tips: bar on [A-Z]\w+Screen
+shell grep -qx "Stience!" kubejs/assets/minecraft/texts/splashes.txt
+shell grep -q "Spyglasses, made from amethyst and copper, can be used to zoom in on distant things" kubejs/assets/creativetips/loading_tips/tips.json
+shell grep -q "Ring a bell, by hand or with a projectile, to send villagers indoors and make nearby raiders glow" kubejs/assets/creativetips/loading_tips/tips.json
+shell python3 -c "import glob,json,zipfile;t={};[t.update(json.loads(zipfile.ZipFile(j).read(n))) for j in glob.glob('mods/*.jar') if 'aspberry' in j.lower() for n in zipfile.ZipFile(j).namelist() if n.endswith('solraspberrypie/lang/en_us.json')];g={k:v for k,v in t.items() if k.startswith('solraspberrypie.tagline.')};a=g.get('solraspberrypie.tagline.fruitsdelight.astringent.1');print(len(g),a);raise SystemExit(len(g)<19 or not all(g.values()) or a!='No slipping; does not trigger plates, tripwires or dripleaf')"
+
+## CQ-JC-10 | Boot log of the pack's JEI pages and of the launch fixes (creativesplit/regression #20, #21, jei/jei-ordering #1, #5, jei/jei-coverage #4, #5, #7)
+@family client/load/pack
+@feature jei_ordering
+@group client
+@client true
+@commands the log of the shared launch, from the title screen to JEI ready
+@pass creativesplit/regression #20: Heartstone's LevelRendererMixin is set to priority 999 and no mixin apply error names LevelRenderer; #21: no missing model or texture line names a Creative Engineering dust pile, plate block or coil; jei-ordering #1, #5: `[jei order] sorted N ingredients in M ms`; jei-coverage #5: `[jei_world] N rows in 19 tabs`; #4, #7: Canning, Using Cans, Feast Plating, Flavor and Tipped Arrows pages each log 1 or more
+@fails CEMixinPlugin.orderHeartstoneBeforePortals; each `[jei]` line is printed by its own plugin class: a missing one means that plugin threw (search "Caught an error" above it)
+do {"wait": "jei"}
+bootexpect Heartstone LevelRendererMixin priority 1000 -> 999
+bootreject (?i)mixin apply.*failed.*LevelRenderer
+bootreject (?i)(unable to load model|missing textures in model|missingno).*creativeengineering:.*(dust_pile|plate_block|coil_)
+bootexpect \[jei order\] sorted [1-9]\d* ingredients in \d+ ms
+bootexpect \[jei_world\] [1-9]\d* rows in 19 tabs
+bootexpect \[jei\] Canning: [1-9]\d* recipe\(s\); Using Cans: [1-9]\d* recipe\(s\)
+bootexpect \[jei\] Feast Plating: [1-9]\d* page
+bootexpect \[jei\] Flavor page: [1-9]\d* page
+bootexpect \[jei\] Tipped Arrows: [1-9]\d* page
+
+## CQ-SPF-03 | One JEI category of every split jar opens with at least one page (creativesplit/regression #14)
+@family client/jei/pack
+@feature jei_ordering
+@group client
+@client true
+@commands open 14 JEI categories by uid: Creative Delight 4, Creative Brewing 2, Engineering 1, Compat 2, Vinery, Brewin', Atmosphere, Farming for Blockheads, Power Grid
+@pass creativesplit/regression #14 (client half; gear, GUIs and looks stay the owner lines CQ-SPF-01, -02): every category opens on page 1 of N, N above 0; the failing uid names the jar
+@fails the jar's JEI plugin did not load after the split (class moved, @JeiPlugin in a dropped package) or its recipes are gone
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"screen": "jei_category:creativedelight:baking"}
+do {"jei_tab": true, "expect": "creativedelight:baking page 1/[1-9]"}
+do {"screen": "jei_category:creativedelight:canning"}
+do {"jei_tab": true, "expect": "creativedelight:canning page 1/[1-9]"}
+do {"screen": "jei_category:creativedelight:flavor"}
+do {"jei_tab": true, "expect": "creativedelight:flavor page 1/[1-9]"}
+do {"screen": "jei_category:creativedelight:feast_plating"}
+do {"jei_tab": true, "expect": "creativedelight:feast_plating page 1/[1-9]"}
+do {"screen": "jei_category:creativebrewing:tipped_arrows"}
+do {"jei_tab": true, "expect": "creativebrewing:tipped_arrows page 1/[1-9]"}
+do {"screen": "jei_category:creativebrewing:automated_potion_mixing"}
+do {"jei_tab": true, "expect": "creativebrewing:automated_potion_mixing page 1/[1-9]"}
+do {"screen": "jei_category:creativeengineering:dragon_breathing"}
+do {"jei_tab": true, "expect": "creativeengineering:dragon_breathing page 1/[1-9]"}
+do {"screen": "jei_category:creativecompat:world/lava_generation"}
+do {"jei_tab": true, "expect": "creativecompat:world/lava_generation page 1/[1-9]"}
+do {"screen": "jei_category:creativecompat:world/stripping"}
+do {"jei_tab": true, "expect": "creativecompat:world/stripping page 1/[1-9]"}
+do {"screen": "jei_category:vinery:wine_aging"}
+do {"jei_tab": true, "expect": "vinery:wine_aging page 1/[1-9]"}
+do {"screen": "jei_category:brewinandchewin:fermenting"}
+do {"jei_tab": true, "expect": "brewinandchewin:fermenting page 1/[1-9]"}
+do {"screen": "jei_category:creativeatmosphere:sewing"}
+do {"jei_tab": true, "expect": "creativeatmosphere:sewing page 1/[1-9]"}
+do {"screen": "jei_category:farmingforblockheads:shipping_bin"}
+do {"jei_tab": true, "expect": "farmingforblockheads:shipping_bin page 1/[1-9]"}
+do {"screen": "jei_category:powergrid:magnetizing"}
+do {"jei_tab": true, "expect": "powergrid:magnetizing page 1/[1-9]"}
+do [{"screen": "close"}, {"wait": 3}]
+
+## CQ-MG-56 | JEI recipe tabs: truffle pie, cardboard box, gold component, Dragon Tooth Knife, sawblade and End's drop pages (ports/fungiport #3, merges/materials #1, engineering/sawmill-and-components #1, #3, largecontent/mod-additions #4, #29)
+@family client/jei/pack
+@feature jei_ordering
+@group client
+@client true
+@commands open the JEI recipes or uses of each item and turn to the expected tab
+@pass ports/fungiport #3: Truffle Pie has an oven (baking) recipe; merges/materials #1: Old Cardboard Box washes into another box; sawmill #1 (EN-13): the gold component has crafting and sequenced assembly pages; sawmill #3 (EN-04): sawblade and precision sawblade have an info page; mod-additions #29 (EDL-09): the Dragon Tooth Knife has a smithing recipe and no crafting one; mod-additions #4 (EDL-08): raw dragon meat, dragon leg, dragon tooth and dried endermite meat have an info page
+@fails a missing tab fails the jei_tab step of that item; the READ lists the tabs it does have
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"screen": "jei_recipes:create_central_kitchen:truffle_pie"}
+do {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_uses:design_decor:cardboard_box"}
+do {"jei_tab": "create:fan_washing", "expect": "create:fan_washing"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:creativeengineering:component_gold"}
+do {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:creativeengineering:component_gold"}
+do {"jei_tab": "create:sequenced_assembly", "expect": "create:sequenced_assembly"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:ends_delight:dragon_tooth_knife"}
+do {"jei_tab": "minecraft:smithing", "expect": "minecraft:smithing"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:ends_delight:dragon_tooth_knife"}
+do {"jei_tab": true, "reject": "minecraft:crafting"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:immersiveengineering:sawblade"}
+do {"jei_tab": "jei:information", "expect": "jei:information"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:creativeengineering:precision_sawblade"}
+do {"jei_tab": "jei:information", "expect": "jei:information"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:ends_delight:raw_dragon_meat"}
+do {"jei_tab": "jei:information", "expect": "jei:information"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:ends_delight:dragon_leg"}
+do {"jei_tab": "jei:information", "expect": "jei:information"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:ends_delight:dragon_tooth"}
+do {"jei_tab": "jei:information", "expect": "jei:information"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:ends_delight:dried_endermite_meat"}
+do {"jei_tab": "jei:information", "expect": "jei:information"}
+do [{"screen": "close"}, {"wait": 3}]
+
+## CQ-JO-05 | JEI order report: rods and backpacks in their own groups after the material families, End knives after overworld knives (jei/jei-ordering #7, #8)
+@family client/jei/pack
+@feature jei_ordering
+@group client
+@client true
+@commands `[jei] orderReport = true`, `/reload` so JEI restarts and writes `kubejs/exported/jei_order.json`; a Python read of path and position; the toml set back
+@pass jei/jei-ordering #7 (JO-17): the fishing rod sits in the fishing_rods group, the Sophisticated Backpacks in the backpacks group, order iron sword < rods < backpacks; #8 (JO-19): flint and iron knife before the Dragon Tooth Knife
+@fails kubejs/startup_scripts/jei/order.js; paths and positions are printed in rows/CQ-JO-05.shell.txt; "bad" names the item
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml jei orderReport true
+> cdevreload compat
+shell rm -f kubejs/exported/jei_order.json; true
+> reload
+do {"wait": 200}
+do {"wait": "jei"}
+shell for i in $(seq 1 30); do [ -s kubejs/exported/jei_order.json ] && break; sleep 2; done; [ -s kubejs/exported/jei_order.json ]
+shell python3 -c "import json;d=json.load(open('kubejs/exported/jei_order.json'));E={e['id']:e for v in d.values() if isinstance(v,list) for e in v if isinstance(e,dict) and 'class' in e and 'id' in e};g=lambda i:E.get(i,{});P=lambda i:str(g(i).get('path'));Q=lambda i:g(i).get('position',-1);rod=['minecraft:fishing_rod'];bp=['sophisticatedbackpacks:backpack','sophisticatedbackpacks:iron_backpack','sophisticatedbackpacks:diamond_backpack'];kn=['farmersdelight:flint_knife','farmersdelight:iron_knife'];end=['ends_delight:dragon_tooth_knife'];print({i:(P(i),Q(i)) for i in rod+bp+kn+end+['minecraft:iron_sword']});bad=[i for i in rod if 'fishing_rods' not in P(i)]+[i for i in bp if 'backpacks' not in P(i)]+[i for i in kn if not 0<=Q(i)<Q(end[0])]+([] if 0<=Q('minecraft:iron_sword')<Q(rod[0])<Q(bp[0]) else ['group order']);print('bad',bad);raise SystemExit(bool(bad))"
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml jei orderReport false
+> cdevreload compat
+
+## CQ-JO-06 | Craftable recipes first in JEI from a crafting table (jei/jei-ordering #4, JEI-01, JEI-06)
+@family client/jei/pack
+@feature jei_ordering
+@group client
+@client true
+@commands survival with 16 oak planks and 8 sticks at a crafting table: open the crafting category from the table screen
+@pass jei/jei-ordering #4: the log has `JEI craftable-first sort of N 'minecraft:crafting' recipes took M ms`; LOOK: page 1 shows recipes the planks and sticks can make (their [+] button is active), recipes with missing items come after
+@fails CraftableFirstRecipeLayoutList, `[jei] craftableFirst` (config/creativecompat-common.toml); the line is logged only for a sort over 250 ms
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 98920 0 98935 15
+do {"wait": 20}
+> fill 98920 120 0 98935 127 15 minecraft:air
+> fill 98920 119 0 98935 119 15 minecraft:smooth_stone
+> tp @s 98928.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> setblock 98928 120 5 minecraft:crafting_table
+> give @s minecraft:oak_planks 16
+> give @s minecraft:stick 8
+do {"look": {"from": "98928.5 121.62 3.0", "at": "98928 120 5"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:crafting_table"}
+do {"use": "block"}
+do [{"wait": "screen:CraftingScreen"}, {"wait": 5}]
+do {"screen": "jei_category:minecraft:crafting"}
+do {"wait": 20}
+expect JEI craftable-first sort of \d+ 'minecraft:crafting' recipes took \d+ ms
+shot craftable_first
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 98920 119 0 98935 127 15 minecraft:air
+> forceload remove 98920 0 98935 15
+do {"macro": "clean_shot_end"}
+look craftable_first: page 1 of the crafting category holds recipes made from oak planks and sticks (sticks, crafting table, chest, tools), not recipes with missing items
+
+## CQ-VTD-07 | JEI times on the Pickling Jar page in seconds and minutes (ports/vintageport #15)
+@family client/jei/food
+@feature vintage_delight
+@group client
+@client true
+@commands the vintagedelight:fermenting category
+@pass ports/vintageport #15 (VTD-69): no page reads "0 minute"; a 400 tick recipe shows 20s, 2400 ticks 2min; LOOK
+@fails FermentingCategory (Vintage port)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> forceload add 98960 0 98975 15
+do {"wait": 20}
+> fill 98960 120 0 98975 127 15 minecraft:air
+> fill 98960 119 0 98975 119 15 minecraft:smooth_stone
+> tp @s 98968.5 120 2.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "jei_category:vintagedelight:fermenting"}
+do {"jei_tab": true, "expect": "vintagedelight:fermenting page 1/"}
+do {"wait": 10}
+shot fermenting_1
+do {"jei_tab": true, "page": 2}
+do {"wait": 10}
+shot fermenting_2
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> fill 98960 119 0 98975 127 15 minecraft:air
+> forceload remove 98960 0 98975 15
+do {"macro": "clean_shot_end"}
+look fermenting_1, fermenting_2: every time reads like "20s", "2min" or "1min 30s", none "0 minute"

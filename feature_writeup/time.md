@@ -499,12 +499,13 @@ the Xaero lambda (`lambda$static$14` in 25.3.10) moves after an update (`require
 Left as is: Better Days still wakes players at vanilla morning (dayTime % 24000 == 0), which the pack clock reads as
 7:42 am, 1:42 after the season day changed.
 
-**Bed clock (open, TI-31).** "The clock icon freezes while sleeping." Better Days' bed clock (top right of the bed
+**Bed clock (not reproduced; TI-31 PASS r1217b).** Report: "The clock icon freezes while sleeping." Better Days' bed clock (top right of the bed
 screen) and any hotbar clock share vanilla's `time` item property, which eases toward `getTimeOfDay` once per game
 tick. Read from Better Days 3.3.4.3 (`SleepGui`, `TimeInterpolator`, `TimeService`), vanilla 1.19.2 and the pack's
 mixins, nothing stops it: sleeping runs at 110 units per tick, Better Days sends time every tick, no mod overrides the
-clock model, and no pack code touches client time. No log errors. The cause needs one in-game look (TI-31) to tell
-apart: night not fast-forwarding, client time standing still in bed, or the clock property itself.
+clock model, and no pack code touches client time. No log errors. In TI-31 (r1217b, 2026-12-17) the night was skipped
+and both clocks followed the sleep; only `doDaylightCycle = false` or `enableSleepFeature = false` freeze the clock
+(TODO `gameplay/time #4`, close proposed to the owner).
 
 ### 3.11 Admin date commands (`/ccaltime date`, built 2026-10-30)
 

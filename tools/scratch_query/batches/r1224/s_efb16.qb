@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224: SQ-EFB-16 alone (in r1201d/rows/EFB.qb it is boot 2 and brings 18 long rows of boot 1 along).
+
+@@section 1
+@@title r1224 normal world: earth fill off, the probe finds the starts it cancels (SQ-EFB-16)
+@@family server/worldgen/structures
+@@feature structure_tuning
+@@phase long
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/structure_tuning.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen
+@@prep B: toml creativeworldgen-common.toml worldgen.earth_fill log "ALL"
+@@prep B: toml creativeworldgen-common.toml worldgen.ground_match log true
+@@prep B: toml creativeworldgen-common.toml worldgen.systems earthFill false
+@@table
+## SQ-EFB-16 | (switch off)
+@phase long
+@group B, second fresh world (new level-name)
+@commands scratch toml `[worldgen.systems] earthFill = false`, Chunky the wet square at 2200 -2736 (chunk 137 -171); `/cdevtest under` tiles
+@pass with earth fill off the probe finds floating or flooded starts the first world canceled (`over6` > 0, `base water` > 0 or water-below over 2, the SQ-EFB-05 limit) and a structure stands in at least one of the three chunks where every entry was canceled; this shows the probe and the system each catch the real cases
+@fails no difference: the square lost its hard case (a structure or terrain change since r1223s); take another CANCELLED start with many columns over water from an earth-fill-on log (`log = "ALL"`)
+@reviewed 2026-12-23
+# copy of the r1201d row on a boot of its own: it reads nothing the rows of boot 1 build
+# r1224 (2026-12-23): the lake square at chunk 244 -60 lost its hard cases (r1217bf), and the drum towers at 160 -191 and
+# 155 -192 do not come back with earth fill off (r1224w1: other starts take their place). This square holds three chunks
+# whose set tried up to six entries in turn, every one CANCELLED as too wet in the earth-fill-on logs (r1222fx step 13,
+# seed 8675309): 135 -174 (outposts and camps), 139 -173 (forest ruins), 138 -167 (ruins and a church). With earth fill
+# off the first entry tried has to stand there
+shell grep -nE '^\s*earthFill' config/creativeworldgen-common.toml; grep -qE '^\s*earthFill = false' config/creativeworldgen-common.toml
+shell grep -c "Task finished" logs/latest.log > ../efb_ck_rv.n || true
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky center 2200 -2736
+> chunky radius 300
+> chunky start
+shell n=$(cat ../efb_ck_rv.n 2>/dev/null || echo 0); for i in $(seq 1800); do [ "$(grep -cE "Task finished" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /Task finished/ in 1800 s"; exit 1
+> forceload add 1904 -3032 2096 -2840
+sleep 15
+> cdevtest under 2000 -2936 6 -
+> forceload remove 1904 -3032 2096 -2840
+> forceload add 1904 -2832 2096 -2640
+sleep 15
+> cdevtest under 2000 -2736 6 -
+> forceload remove 1904 -2832 2096 -2640
+> forceload add 1904 -2632 2096 -2440
+sleep 15
+> cdevtest under 2000 -2536 6 -
+> forceload remove 1904 -2632 2096 -2440
+> forceload add 2104 -3032 2296 -2840
+sleep 15
+> cdevtest under 2200 -2936 6 -
+> forceload remove 2104 -3032 2296 -2840
+> forceload add 2104 -2832 2296 -2640
+sleep 15
+> cdevtest under 2200 -2736 6 -
+> forceload remove 2104 -2832 2296 -2640
+> forceload add 2104 -2632 2296 -2440
+sleep 15
+> cdevtest under 2200 -2536 6 -
+> forceload remove 2104 -2632 2296 -2440
+> forceload add 2304 -3032 2496 -2840
+sleep 15
+> cdevtest under 2400 -2936 6 -
+> forceload remove 2304 -3032 2496 -2840
+> forceload add 2304 -2832 2496 -2640
+sleep 15
+> cdevtest under 2400 -2736 6 -
+> forceload remove 2304 -2832 2496 -2640
+> forceload add 2304 -2632 2496 -2440
+sleep 15
+> cdevtest under 2400 -2536 6 -
+> forceload remove 2304 -2632 2496 -2440
+count \[cdevtest\] verb=under done=1 >= 9
+reject \[cdevtest\] verb=under .*done=0
+> save-all flush
+waitlog Saved the game 300
+reject \[earth-fill\] \S+ at chunk
+# a start earth fill cancels stands in the saved world (under a meta's id if it became one's anchor)
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py starts "$L" --box 1896 -3040 2504 -2432 --id 'pillager_outpost|pillager_camp|trader_camp|forest_ruins:|level_three_ruins|forgotten_church|creativeworldgen:meta/' | tee ../efb16_starts.txt; grep -E '^start \S+ chunk (135 -174|139 -173|138 -167) ' ../efb16_starts.txt
+# the probe on the same starts only. deepwater (water-below max over 2) is SQ-EFB-05's limit for kept starts; a piece standing on a lake has no base water
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); for c in over6 basewater deepwater; do python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box 1896 -3040 2504 -2432 --id 'pillager_outpost|pillager_camp|trader_camp|forest_ruins:|level_three_ruins|forgotten_church|creativeworldgen:meta/' --need $c && exit 0; done; exit 1

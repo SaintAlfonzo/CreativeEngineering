@@ -1891,396 +1891,64 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 
 ## CSW-22 | Underground: lush caves 67.5, dripstone caves 32.5 (cave); under plains in spring y32 32.5, y-16 40, y-60 about 86 (depth); fromSurface false puts the line at y48
 @group B fresh normal world (plains, lush caves, dripstone caves)
-@commands plains target plus 4 more plains columns located about 1500 blocks N, S, E and W of it, mid spring: `/elementstemp` and `cdevtest state` at y 32, -16, -60 in each; lush caves (located from y -32) and dripstone caves (from y 0): a 5 x 5 grid 16 apart at three cave depths around each located point, `cdevtest state` (stored 3D biome) and `/elementstemp` at each cell (75 cells each; O11 redesign); `qrun.py toml` [temperature.underground] fromSurface false, `/cdevreload elements`, read at y 60; back to true
-@pass plan 2.5: a listed cave biome sets the value, every other position under a temperate surface goes by depth. At least one plains column reads `32.5 ...: depth` at y32, `40.0 ...: depth` at y-16 and 84 to 88 `: depth` at y-60 (shared part, -48 75 to -64 90); in each grid at least one cell's stored biome is minecraft:lush_caves (resp. minecraft:dripstone_caves) and every such cell reads `67.5 warm ...: cave` (resp. `32.5 chilly ...: cave`; the located point itself may store a Terralith cave biome, r1212L, owner 2026-12-13 O11); after the reload `underground below y48`
-@fails [temperature.underground] caves / depth curve (dipY, joinY, depthShared), WorldTemperature cave lookup. A depth count of 0 with every `cdevtest state` biome a listed cave (terralith:cave/deep_caves, mantle_caves, ...) is not the depth curve failing: no column of the sample is cave-free at that y (LOOK). A grid line `cells in sample 0` means no cell around the located point stores that biome (Terralith's 3D cave biomes win there): a sampling fault, not the cave lookup; a cell of that biome reading another value or `: depth` is the product FAIL. DEFERRED 2026-12-14 (second try, r1213b6; no third redesign): the located lush caves point (-192 -32 576) gives 0 cells storing minecraft:lush_caves in the 5 x 5 x 3 grid (the cells land in other cave biomes and on y -60 cave cells), so the cave value is never read; the owner picks a sampling method or a fixed seed spot. For the owner: the target column at -416 -60 416 (terralith:cave/mantle_caves) read 95.0 burning (+45) as a cave, not the about 86 depth value
+@commands mid spring; lush caves located from 0 20 0 and dripstone caves from the target at y 0; in the loaded 128 x 128 blocks around each, `/cdevtest spot` picks one moss (dripstone) block whose stored biome is that cave, `/elementstemp` there; the plains target column at y 32 with the default cave list, then with `[temperature.underground] caves` cut to lush caves alone (the target's Terralith cave biomes are unlisted then, so they go by depth) at y 32, -16 and -60; `fromSurface = false`, read at y 60; the config put back
+@pass lush spot `World 67.5 warm ...: cave`; dripstone spot `World 32.5 chilly ...: cave`; target column with the default list `32.5 chilly ...: cave` at y32 (deep caves), with the cut list `32.5 ...: depth` at y32, `40.0 ...: depth` at y-16, 84 to 88 `: depth` at y-60 (shared part, -48 75 to -64 90); after fromSurface false `underground below y48`
+@fails [temperature.underground] caves / depth curve (dipY, joinY, depthShared), WorldTemperature cave lookup. `spot ... n=0` = no moss or dripstone block in that biome near the located point (setup: take a wider area), not the lookup
 @target minecraft:plains biome
 @from CSW-22
-@reviewed 2026-12-14
+@reviewed 2026-12-23
 pace 0.5
-# r1212 rewrite: the target column alone (-416 416 on seed 8675309) is terralith:cave/deep_caves at y32 and -16 and
-# mantle_caves at y-60 (r1212w6 s21 state lines), so the depth curve was never read there; 1.19.2 has no /fillbiome,
-# so the row samples 5 plains columns and needs a depth read at each height in at least one. Lush caves located from
-# y0 came back at y64, above the underground line (read as surface); located from y-32 the samples are y-32, 32, 96.
-# The dripstone check matched the target's deep_caves 32.5 cave lines too: now anchored to the located coordinates
+# r1224 (2026-12-23): `/locate biome` names a sample point whose stored biome may be another cave (0 of 75 grid cells were lush
+# caves, r1213b6), and every plains column of the sample is a Terralith cave at y-60, so the depth value was never read.
+# Spots now come from the stored blocks and biomes (`cdevtest spot`, as r1222/c2_crops.qb MB-98), depth from the cut cave list
 > season set MID_SPRING
-> execute positioned {TX} 70 {TZ-1500} run locate biome minecraft:plains
-waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 600
-capture CWA The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute positioned {TX} 70 {TZ+1500} run locate biome minecraft:plains
-waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 600
-capture CWB The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute positioned {TX+1500} 70 {TZ} run locate biome minecraft:plains
-waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 600
-capture CWC The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute positioned {TX-1500} 70 {TZ} run locate biome minecraft:plains
-waitlog (The nearest minecraft:plains is at|Could not find a biome of type "minecraft:plains") 600
-capture CWD The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {CWA1} {CWA3} {CWA1} {CWA3}
-> forceload add {CWB1} {CWB3} {CWB1} {CWB3}
-> forceload add {CWC1} {CWC3} {CWC1} {CWC3}
-> forceload add {CWD1} {CWD3} {CWD1} {CWD3}
-sleep 5
-> elementstemp {TX} 32 {TZ}
-> elementstemp {TX} -16 {TZ}
-> elementstemp {TX} -60 {TZ}
-> cdevtest state {TX} 32 {TZ}
-> cdevtest state {TX} -16 {TZ}
-> cdevtest state {TX} -60 {TZ}
-> elementstemp {CWA1} 32 {CWA3}
-> elementstemp {CWA1} -16 {CWA3}
-> elementstemp {CWA1} -60 {CWA3}
-> cdevtest state {CWA1} 32 {CWA3}
-> cdevtest state {CWA1} -16 {CWA3}
-> cdevtest state {CWA1} -60 {CWA3}
-> elementstemp {CWB1} 32 {CWB3}
-> elementstemp {CWB1} -16 {CWB3}
-> elementstemp {CWB1} -60 {CWB3}
-> cdevtest state {CWB1} 32 {CWB3}
-> cdevtest state {CWB1} -16 {CWB3}
-> cdevtest state {CWB1} -60 {CWB3}
-> elementstemp {CWC1} 32 {CWC3}
-> elementstemp {CWC1} -16 {CWC3}
-> elementstemp {CWC1} -60 {CWC3}
-> cdevtest state {CWC1} 32 {CWC3}
-> cdevtest state {CWC1} -16 {CWC3}
-> cdevtest state {CWC1} -60 {CWC3}
-> elementstemp {CWD1} 32 {CWD3}
-> elementstemp {CWD1} -16 {CWD3}
-> elementstemp {CWD1} -60 {CWD3}
-> cdevtest state {CWD1} 32 {CWD3}
-> cdevtest state {CWD1} -16 {CWD3}
-> cdevtest state {CWD1} -60 {CWD3}
-> execute positioned {TX} -32 {TZ} run locate biome minecraft:lush_caves
+> execute positioned 0 20 0 run locate biome minecraft:lush_caves
 waitlog (The nearest minecraft:lush_caves is at|Could not find a biome of type "minecraft:lush_caves") 600
 capture LC The nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {LC1-64} {LC3-64} {LC1+63} {LC3+63}
+waitlog Marked \d+ chunks in minecraft:overworld from 900
+> cdevtest spot {LC1-64} {LC3-64} {LC1+63} {LC3+63} minecraft:moss_block y=-60..30 biome=minecraft:lush_caves
+waitlog verb=spot block=minecraft:moss_block .*n=[1-9] 60
+capture LM verb=spot block=minecraft:moss_block .* at=(-?\d+),(-?\d+),(-?\d+)
+> cdevtest state {LM1} {LM2} {LM3}
+> elementstemp {LM1} {LM2} {LM3}
+expect World 67\.5 warm \| .*: cave$
 > execute positioned {TX} 0 {TZ} run locate biome minecraft:dripstone_caves
 waitlog (The nearest minecraft:dripstone_caves is at|Could not find a biome of type "minecraft:dripstone_caves") 600
 capture DC The nearest minecraft:dripstone_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {LC1-32} {LC3-32} {LC1+32} {LC3+32}
-sleep 5
-> cdevtest state {LC1-32} -48 {LC3-32}
-> elementstemp {LC1-32} -48 {LC3-32}
-> cdevtest state {LC1-32} -48 {LC3-16}
-> elementstemp {LC1-32} -48 {LC3-16}
-> cdevtest state {LC1-32} -48 {LC3}
-> elementstemp {LC1-32} -48 {LC3}
-> cdevtest state {LC1-32} -48 {LC3+16}
-> elementstemp {LC1-32} -48 {LC3+16}
-> cdevtest state {LC1-32} -48 {LC3+32}
-> elementstemp {LC1-32} -48 {LC3+32}
-> cdevtest state {LC1-16} -48 {LC3-32}
-> elementstemp {LC1-16} -48 {LC3-32}
-> cdevtest state {LC1-16} -48 {LC3-16}
-> elementstemp {LC1-16} -48 {LC3-16}
-> cdevtest state {LC1-16} -48 {LC3}
-> elementstemp {LC1-16} -48 {LC3}
-> cdevtest state {LC1-16} -48 {LC3+16}
-> elementstemp {LC1-16} -48 {LC3+16}
-> cdevtest state {LC1-16} -48 {LC3+32}
-> elementstemp {LC1-16} -48 {LC3+32}
-> cdevtest state {LC1} -48 {LC3-32}
-> elementstemp {LC1} -48 {LC3-32}
-> cdevtest state {LC1} -48 {LC3-16}
-> elementstemp {LC1} -48 {LC3-16}
-> cdevtest state {LC1} -48 {LC3}
-> elementstemp {LC1} -48 {LC3}
-> cdevtest state {LC1} -48 {LC3+16}
-> elementstemp {LC1} -48 {LC3+16}
-> cdevtest state {LC1} -48 {LC3+32}
-> elementstemp {LC1} -48 {LC3+32}
-> cdevtest state {LC1+16} -48 {LC3-32}
-> elementstemp {LC1+16} -48 {LC3-32}
-> cdevtest state {LC1+16} -48 {LC3-16}
-> elementstemp {LC1+16} -48 {LC3-16}
-> cdevtest state {LC1+16} -48 {LC3}
-> elementstemp {LC1+16} -48 {LC3}
-> cdevtest state {LC1+16} -48 {LC3+16}
-> elementstemp {LC1+16} -48 {LC3+16}
-> cdevtest state {LC1+16} -48 {LC3+32}
-> elementstemp {LC1+16} -48 {LC3+32}
-> cdevtest state {LC1+32} -48 {LC3-32}
-> elementstemp {LC1+32} -48 {LC3-32}
-> cdevtest state {LC1+32} -48 {LC3-16}
-> elementstemp {LC1+32} -48 {LC3-16}
-> cdevtest state {LC1+32} -48 {LC3}
-> elementstemp {LC1+32} -48 {LC3}
-> cdevtest state {LC1+32} -48 {LC3+16}
-> elementstemp {LC1+32} -48 {LC3+16}
-> cdevtest state {LC1+32} -48 {LC3+32}
-> elementstemp {LC1+32} -48 {LC3+32}
-> cdevtest state {LC1-32} -32 {LC3-32}
-> elementstemp {LC1-32} -32 {LC3-32}
-> cdevtest state {LC1-32} -32 {LC3-16}
-> elementstemp {LC1-32} -32 {LC3-16}
-> cdevtest state {LC1-32} -32 {LC3}
-> elementstemp {LC1-32} -32 {LC3}
-> cdevtest state {LC1-32} -32 {LC3+16}
-> elementstemp {LC1-32} -32 {LC3+16}
-> cdevtest state {LC1-32} -32 {LC3+32}
-> elementstemp {LC1-32} -32 {LC3+32}
-> cdevtest state {LC1-16} -32 {LC3-32}
-> elementstemp {LC1-16} -32 {LC3-32}
-> cdevtest state {LC1-16} -32 {LC3-16}
-> elementstemp {LC1-16} -32 {LC3-16}
-> cdevtest state {LC1-16} -32 {LC3}
-> elementstemp {LC1-16} -32 {LC3}
-> cdevtest state {LC1-16} -32 {LC3+16}
-> elementstemp {LC1-16} -32 {LC3+16}
-> cdevtest state {LC1-16} -32 {LC3+32}
-> elementstemp {LC1-16} -32 {LC3+32}
-> cdevtest state {LC1} -32 {LC3-32}
-> elementstemp {LC1} -32 {LC3-32}
-> cdevtest state {LC1} -32 {LC3-16}
-> elementstemp {LC1} -32 {LC3-16}
-> cdevtest state {LC1} -32 {LC3}
-> elementstemp {LC1} -32 {LC3}
-> cdevtest state {LC1} -32 {LC3+16}
-> elementstemp {LC1} -32 {LC3+16}
-> cdevtest state {LC1} -32 {LC3+32}
-> elementstemp {LC1} -32 {LC3+32}
-> cdevtest state {LC1+16} -32 {LC3-32}
-> elementstemp {LC1+16} -32 {LC3-32}
-> cdevtest state {LC1+16} -32 {LC3-16}
-> elementstemp {LC1+16} -32 {LC3-16}
-> cdevtest state {LC1+16} -32 {LC3}
-> elementstemp {LC1+16} -32 {LC3}
-> cdevtest state {LC1+16} -32 {LC3+16}
-> elementstemp {LC1+16} -32 {LC3+16}
-> cdevtest state {LC1+16} -32 {LC3+32}
-> elementstemp {LC1+16} -32 {LC3+32}
-> cdevtest state {LC1+32} -32 {LC3-32}
-> elementstemp {LC1+32} -32 {LC3-32}
-> cdevtest state {LC1+32} -32 {LC3-16}
-> elementstemp {LC1+32} -32 {LC3-16}
-> cdevtest state {LC1+32} -32 {LC3}
-> elementstemp {LC1+32} -32 {LC3}
-> cdevtest state {LC1+32} -32 {LC3+16}
-> elementstemp {LC1+32} -32 {LC3+16}
-> cdevtest state {LC1+32} -32 {LC3+32}
-> elementstemp {LC1+32} -32 {LC3+32}
-> cdevtest state {LC1-32} -16 {LC3-32}
-> elementstemp {LC1-32} -16 {LC3-32}
-> cdevtest state {LC1-32} -16 {LC3-16}
-> elementstemp {LC1-32} -16 {LC3-16}
-> cdevtest state {LC1-32} -16 {LC3}
-> elementstemp {LC1-32} -16 {LC3}
-> cdevtest state {LC1-32} -16 {LC3+16}
-> elementstemp {LC1-32} -16 {LC3+16}
-> cdevtest state {LC1-32} -16 {LC3+32}
-> elementstemp {LC1-32} -16 {LC3+32}
-> cdevtest state {LC1-16} -16 {LC3-32}
-> elementstemp {LC1-16} -16 {LC3-32}
-> cdevtest state {LC1-16} -16 {LC3-16}
-> elementstemp {LC1-16} -16 {LC3-16}
-> cdevtest state {LC1-16} -16 {LC3}
-> elementstemp {LC1-16} -16 {LC3}
-> cdevtest state {LC1-16} -16 {LC3+16}
-> elementstemp {LC1-16} -16 {LC3+16}
-> cdevtest state {LC1-16} -16 {LC3+32}
-> elementstemp {LC1-16} -16 {LC3+32}
-> cdevtest state {LC1} -16 {LC3-32}
-> elementstemp {LC1} -16 {LC3-32}
-> cdevtest state {LC1} -16 {LC3-16}
-> elementstemp {LC1} -16 {LC3-16}
-> cdevtest state {LC1} -16 {LC3}
-> elementstemp {LC1} -16 {LC3}
-> cdevtest state {LC1} -16 {LC3+16}
-> elementstemp {LC1} -16 {LC3+16}
-> cdevtest state {LC1} -16 {LC3+32}
-> elementstemp {LC1} -16 {LC3+32}
-> cdevtest state {LC1+16} -16 {LC3-32}
-> elementstemp {LC1+16} -16 {LC3-32}
-> cdevtest state {LC1+16} -16 {LC3-16}
-> elementstemp {LC1+16} -16 {LC3-16}
-> cdevtest state {LC1+16} -16 {LC3}
-> elementstemp {LC1+16} -16 {LC3}
-> cdevtest state {LC1+16} -16 {LC3+16}
-> elementstemp {LC1+16} -16 {LC3+16}
-> cdevtest state {LC1+16} -16 {LC3+32}
-> elementstemp {LC1+16} -16 {LC3+32}
-> cdevtest state {LC1+32} -16 {LC3-32}
-> elementstemp {LC1+32} -16 {LC3-32}
-> cdevtest state {LC1+32} -16 {LC3-16}
-> elementstemp {LC1+32} -16 {LC3-16}
-> cdevtest state {LC1+32} -16 {LC3}
-> elementstemp {LC1+32} -16 {LC3}
-> cdevtest state {LC1+32} -16 {LC3+16}
-> elementstemp {LC1+32} -16 {LC3+16}
-> cdevtest state {LC1+32} -16 {LC3+32}
-> elementstemp {LC1+32} -16 {LC3+32}
-waitlog World [0-9.]+ \w+ \| .* at {LC1+32} -16 {LC3+32}: \w+$ 60
-> forceload add {DC1-32} {DC3-32} {DC1+32} {DC3+32}
-sleep 5
-> cdevtest state {DC1-32} -32 {DC3-32}
-> elementstemp {DC1-32} -32 {DC3-32}
-> cdevtest state {DC1-32} -32 {DC3-16}
-> elementstemp {DC1-32} -32 {DC3-16}
-> cdevtest state {DC1-32} -32 {DC3}
-> elementstemp {DC1-32} -32 {DC3}
-> cdevtest state {DC1-32} -32 {DC3+16}
-> elementstemp {DC1-32} -32 {DC3+16}
-> cdevtest state {DC1-32} -32 {DC3+32}
-> elementstemp {DC1-32} -32 {DC3+32}
-> cdevtest state {DC1-16} -32 {DC3-32}
-> elementstemp {DC1-16} -32 {DC3-32}
-> cdevtest state {DC1-16} -32 {DC3-16}
-> elementstemp {DC1-16} -32 {DC3-16}
-> cdevtest state {DC1-16} -32 {DC3}
-> elementstemp {DC1-16} -32 {DC3}
-> cdevtest state {DC1-16} -32 {DC3+16}
-> elementstemp {DC1-16} -32 {DC3+16}
-> cdevtest state {DC1-16} -32 {DC3+32}
-> elementstemp {DC1-16} -32 {DC3+32}
-> cdevtest state {DC1} -32 {DC3-32}
-> elementstemp {DC1} -32 {DC3-32}
-> cdevtest state {DC1} -32 {DC3-16}
-> elementstemp {DC1} -32 {DC3-16}
-> cdevtest state {DC1} -32 {DC3}
-> elementstemp {DC1} -32 {DC3}
-> cdevtest state {DC1} -32 {DC3+16}
-> elementstemp {DC1} -32 {DC3+16}
-> cdevtest state {DC1} -32 {DC3+32}
-> elementstemp {DC1} -32 {DC3+32}
-> cdevtest state {DC1+16} -32 {DC3-32}
-> elementstemp {DC1+16} -32 {DC3-32}
-> cdevtest state {DC1+16} -32 {DC3-16}
-> elementstemp {DC1+16} -32 {DC3-16}
-> cdevtest state {DC1+16} -32 {DC3}
-> elementstemp {DC1+16} -32 {DC3}
-> cdevtest state {DC1+16} -32 {DC3+16}
-> elementstemp {DC1+16} -32 {DC3+16}
-> cdevtest state {DC1+16} -32 {DC3+32}
-> elementstemp {DC1+16} -32 {DC3+32}
-> cdevtest state {DC1+32} -32 {DC3-32}
-> elementstemp {DC1+32} -32 {DC3-32}
-> cdevtest state {DC1+32} -32 {DC3-16}
-> elementstemp {DC1+32} -32 {DC3-16}
-> cdevtest state {DC1+32} -32 {DC3}
-> elementstemp {DC1+32} -32 {DC3}
-> cdevtest state {DC1+32} -32 {DC3+16}
-> elementstemp {DC1+32} -32 {DC3+16}
-> cdevtest state {DC1+32} -32 {DC3+32}
-> elementstemp {DC1+32} -32 {DC3+32}
-> cdevtest state {DC1-32} -16 {DC3-32}
-> elementstemp {DC1-32} -16 {DC3-32}
-> cdevtest state {DC1-32} -16 {DC3-16}
-> elementstemp {DC1-32} -16 {DC3-16}
-> cdevtest state {DC1-32} -16 {DC3}
-> elementstemp {DC1-32} -16 {DC3}
-> cdevtest state {DC1-32} -16 {DC3+16}
-> elementstemp {DC1-32} -16 {DC3+16}
-> cdevtest state {DC1-32} -16 {DC3+32}
-> elementstemp {DC1-32} -16 {DC3+32}
-> cdevtest state {DC1-16} -16 {DC3-32}
-> elementstemp {DC1-16} -16 {DC3-32}
-> cdevtest state {DC1-16} -16 {DC3-16}
-> elementstemp {DC1-16} -16 {DC3-16}
-> cdevtest state {DC1-16} -16 {DC3}
-> elementstemp {DC1-16} -16 {DC3}
-> cdevtest state {DC1-16} -16 {DC3+16}
-> elementstemp {DC1-16} -16 {DC3+16}
-> cdevtest state {DC1-16} -16 {DC3+32}
-> elementstemp {DC1-16} -16 {DC3+32}
-> cdevtest state {DC1} -16 {DC3-32}
-> elementstemp {DC1} -16 {DC3-32}
-> cdevtest state {DC1} -16 {DC3-16}
-> elementstemp {DC1} -16 {DC3-16}
-> cdevtest state {DC1} -16 {DC3}
-> elementstemp {DC1} -16 {DC3}
-> cdevtest state {DC1} -16 {DC3+16}
-> elementstemp {DC1} -16 {DC3+16}
-> cdevtest state {DC1} -16 {DC3+32}
-> elementstemp {DC1} -16 {DC3+32}
-> cdevtest state {DC1+16} -16 {DC3-32}
-> elementstemp {DC1+16} -16 {DC3-32}
-> cdevtest state {DC1+16} -16 {DC3-16}
-> elementstemp {DC1+16} -16 {DC3-16}
-> cdevtest state {DC1+16} -16 {DC3}
-> elementstemp {DC1+16} -16 {DC3}
-> cdevtest state {DC1+16} -16 {DC3+16}
-> elementstemp {DC1+16} -16 {DC3+16}
-> cdevtest state {DC1+16} -16 {DC3+32}
-> elementstemp {DC1+16} -16 {DC3+32}
-> cdevtest state {DC1+32} -16 {DC3-32}
-> elementstemp {DC1+32} -16 {DC3-32}
-> cdevtest state {DC1+32} -16 {DC3-16}
-> elementstemp {DC1+32} -16 {DC3-16}
-> cdevtest state {DC1+32} -16 {DC3}
-> elementstemp {DC1+32} -16 {DC3}
-> cdevtest state {DC1+32} -16 {DC3+16}
-> elementstemp {DC1+32} -16 {DC3+16}
-> cdevtest state {DC1+32} -16 {DC3+32}
-> elementstemp {DC1+32} -16 {DC3+32}
-> cdevtest state {DC1-32} 0 {DC3-32}
-> elementstemp {DC1-32} 0 {DC3-32}
-> cdevtest state {DC1-32} 0 {DC3-16}
-> elementstemp {DC1-32} 0 {DC3-16}
-> cdevtest state {DC1-32} 0 {DC3}
-> elementstemp {DC1-32} 0 {DC3}
-> cdevtest state {DC1-32} 0 {DC3+16}
-> elementstemp {DC1-32} 0 {DC3+16}
-> cdevtest state {DC1-32} 0 {DC3+32}
-> elementstemp {DC1-32} 0 {DC3+32}
-> cdevtest state {DC1-16} 0 {DC3-32}
-> elementstemp {DC1-16} 0 {DC3-32}
-> cdevtest state {DC1-16} 0 {DC3-16}
-> elementstemp {DC1-16} 0 {DC3-16}
-> cdevtest state {DC1-16} 0 {DC3}
-> elementstemp {DC1-16} 0 {DC3}
-> cdevtest state {DC1-16} 0 {DC3+16}
-> elementstemp {DC1-16} 0 {DC3+16}
-> cdevtest state {DC1-16} 0 {DC3+32}
-> elementstemp {DC1-16} 0 {DC3+32}
-> cdevtest state {DC1} 0 {DC3-32}
-> elementstemp {DC1} 0 {DC3-32}
-> cdevtest state {DC1} 0 {DC3-16}
-> elementstemp {DC1} 0 {DC3-16}
-> cdevtest state {DC1} 0 {DC3}
-> elementstemp {DC1} 0 {DC3}
-> cdevtest state {DC1} 0 {DC3+16}
-> elementstemp {DC1} 0 {DC3+16}
-> cdevtest state {DC1} 0 {DC3+32}
-> elementstemp {DC1} 0 {DC3+32}
-> cdevtest state {DC1+16} 0 {DC3-32}
-> elementstemp {DC1+16} 0 {DC3-32}
-> cdevtest state {DC1+16} 0 {DC3-16}
-> elementstemp {DC1+16} 0 {DC3-16}
-> cdevtest state {DC1+16} 0 {DC3}
-> elementstemp {DC1+16} 0 {DC3}
-> cdevtest state {DC1+16} 0 {DC3+16}
-> elementstemp {DC1+16} 0 {DC3+16}
-> cdevtest state {DC1+16} 0 {DC3+32}
-> elementstemp {DC1+16} 0 {DC3+32}
-> cdevtest state {DC1+32} 0 {DC3-32}
-> elementstemp {DC1+32} 0 {DC3-32}
-> cdevtest state {DC1+32} 0 {DC3-16}
-> elementstemp {DC1+32} 0 {DC3-16}
-> cdevtest state {DC1+32} 0 {DC3}
-> elementstemp {DC1+32} 0 {DC3}
-> cdevtest state {DC1+32} 0 {DC3+16}
-> elementstemp {DC1+32} 0 {DC3+16}
-> cdevtest state {DC1+32} 0 {DC3+32}
-> elementstemp {DC1+32} 0 {DC3+32}
-waitlog World [0-9.]+ \w+ \| .* at {DC1+32} 0 {DC3+32}: \w+$ 60
-shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read().split(chr(10)); B={}; T={}; [B.__setitem__(m.group(1,2,3), m.group(4)) for m in (re.search(r'verb=state pos=(-?\d+),(-?\d+),(-?\d+) .* biome=(\S+)', l) for l in L) if m]; [T.__setitem__(m.group(3,4,5), (m.group(1), m.group(2), m.group(6))) for m in (re.search(r'World ([0-9.]+) (\w+) \|.* at (-?\d+) (-?\d+) (-?\d+): (\w+)$', l) for l in L) if m]; bad=0; exec('for b,want in ((\'minecraft:lush_caves\',(\'67.5\',\'warm\',\'cave\')),(\'minecraft:dripstone_caves\',(\'32.5\',\'chilly\',\'cave\'))):\n P=[p for p in B if B[p]==b and p in T]\n ok=[p for p in P if T[p]==want]\n print(\'CSW-22\', b, \'cells in sample\', len(P), \'reading\', want, len(ok), \'others\', sorted(set(T[p] for p in P if T[p]!=want))[:5])\n bad+= (not P) or len(ok)!=len(P)'); sys.exit(1 if bad else 0)"
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.underground fromSurface false
+> forceload add {DC1-64} {DC3-64} {DC1+63} {DC3+63}
+waitlog Marked \d+ chunks in minecraft:overworld from 900
+> cdevtest spot {DC1-64} {DC3-64} {DC1+63} {DC3+63} minecraft:dripstone_block y=-60..30 air=0 biome=minecraft:dripstone_caves
+waitlog verb=spot block=minecraft:dripstone_block .*n=[1-9] 60
+capture DM verb=spot block=minecraft:dripstone_block .* at=(-?\d+),(-?\d+),(-?\d+)
+> cdevtest state {DM1} {DM2} {DM3}
+> elementstemp {DM1} {DM2} {DM3}
+waitlog World 32\.5 chilly \| .* at {DM1} {DM2} {DM3}: cave$ 20
+> forceload add {TX} {TZ}
+sleep 3
+> cdevtest state {TX} 32 {TZ}
+> elementstemp {TX} 32 {TZ}
+waitlog World 32\.5 chilly \| .* at {TX} 32 {TZ}: cave$ 20
+shell cp config/creativeatmosphere-common.toml csw22_atmosphere.toml && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.underground caves "[\"minecraft:lush_caves=67.5\"]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> elementstemp {TX} 32 {TZ}
+> elementstemp {TX} -16 {TZ}
+> elementstemp {TX} -60 {TZ}
+expect World 32\.5 chilly \| .* at \S+ 32 \S+: depth$
+expect World 40\.0 \w+ \| .* at \S+ -16 \S+: depth$
+expect World 8[4-8]\.\d \w+ \| .* at \S+ -60 \S+: depth$
+shell cp csw22_atmosphere.toml config/creativeatmosphere-common.toml && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.underground fromSurface false
 > cdevreload elements
 waitlog \[cdevreload\] elements: 30
 > elementstemp {TX} 60 {TZ}
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.underground fromSurface true
-> cdevreload elements
-count World 32\.5 chilly \| .* at \S+ 32 \S+: depth$ >= 1
-count World 40\.0 \w+ \| .* at \S+ -16 \S+: depth$ >= 1
-count World 8[4-8]\.\d \w+ \| .* at \S+ -60 \S+: depth$ >= 1
 expect underground below y48$
-look CSW-22: the cdevtest state biome at each depth read; a column whose biome there is not a listed cave reads `: depth` (plan 2.5)
-> forceload remove {CWA1} {CWA3} {CWA1} {CWA3}
-> forceload remove {CWB1} {CWB3} {CWB1} {CWB3}
-> forceload remove {CWC1} {CWC3} {CWC1} {CWC3}
-> forceload remove {CWD1} {CWD3} {CWD1} {CWD3}
-> forceload remove {LC1-32} {LC3-32} {LC1+32} {LC3+32}
-> forceload remove {DC1-32} {DC3-32} {DC1+32} {DC3+32}
+shell cp csw22_atmosphere.toml config/creativeatmosphere-common.toml && rm csw22_atmosphere.toml
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> forceload remove {LC1-64} {LC3-64} {LC1+63} {LC3+63}
+> forceload remove {DC1-64} {DC3-64} {DC1+63} {DC3+63}
+> forceload remove {TX} {TZ}
 reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
 
 ## CSW-36 | Clothing table: drift target with no armor, iron, netherite, leather, Felsic in desert noon heat and snowy night cold
@@ -3465,7 +3133,7 @@ reject \[cdevtest\] .*(done=0|error=)
 @commands a keg in a comfortable room, beside a lit campfire, in a snowy biome
 @pass WTHIT temperature and keg speed (CQ-CSW-53b); a beer needing cold ferments only in the cold
 @fails Brewin' keg temperature hook (temperature #15)
-@draft needs verb: a server reader of the keg's temperature and speed (KegBlockEntity saves Temperature and PackHeat only in the client update tag; `cdevtest be` prints the saved NBT, which has neither); the WTHIT half is CQ-CSW-53b
+@superseded runnable row CSW-53 in r1224/verbs_heat.qb (2026-12-23)
 
 @@section 8
 @@title csw A with a Cold Sweat insulating curio configured: metal floor and curios (2026-12-13)

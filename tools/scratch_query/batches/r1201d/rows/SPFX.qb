@@ -140,13 +140,15 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass no `Missing/invalid` list from any of the three dicts (or only ids whose mod is loaded and that a writeup expects); 0 `is not validated` lines; one `[block_dict] N tag entries checked after server start` and one `[fluid_dict] ...` info line
 @fails a dict id whose item is gone (remove it, and its uses); the validators' `global.has` / glob skip
 @from batches/r1106spfx/a1.qb
-@reviewed 2026-12-18
+@reviewed 2026-12-23
 # r1219 stale review (2026-12-18): scratch_run_2026-11-06.md since 2026-11-06: verdict notes only
+# r1224 (2026-12-23): r1219q1's 13 item ids are out: 12 of the Every Compat block cut (performance-and-server #42), quark:soul_compass exempt (module off); its 10 block_dict biome_* ids are biomes, no longer checked as blocks. Common jar of 2026-12-23
 bootreject \[(item|block|fluid)_dict\] Missing
 # judge-12, 2026-11-18: the NCH fluid-tag 'is not validated' warnings are not dict lines (r1106spfx: row text too wide)
 bootreject \[(item|block|fluid)_dict\].*is not validated
 shell grep -A30 "\[item_dict\] Missing\|\[block_dict\] Missing\|\[fluid_dict\] Missing" logs/latest.log | head -40; echo "notvalidated=$(grep -c 'is not validated' logs/latest.log)"; grep "tag entries checked" logs/latest.log | head
-look one [block_dict] and one [fluid_dict] 'tag entries checked' info line, nothing else
+bootexpect \[block_dict\] \d+ tag entries checked
+bootexpect \[fluid_dict\] \d+ tag entries checked
 
 ## SQ-SPFX-07 | sky island generates
 @family server/worldgen/weather

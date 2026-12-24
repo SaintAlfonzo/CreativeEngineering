@@ -115,7 +115,9 @@ melt ticks (about every 5 s), plus its random ticks.
   path checks that the ticked state is the one in the world, so snowy stone stairs never melt as a full snowy stone.
 - Alternatives (a) extra rolls and (b) extra random ticks per section were not built; the perf comparison is
   SQ-MELT-P2 (measured 2026-12-23, [scratch_run_2026-12-23.md](testing/scratch_run_2026-12-23.md) 5: no extra tick time,
-  but no faster than random ticks on single layers; TODO `performance-and-server #52`).
+  but no faster than random ticks on single layers; TODO `performance-and-server #52`). Ruling (owner, 2026-12-23): the
+  melting stays as it is; SQ-MELT-P2 checks that the mean tick time is at most 5 percent above a window with random ticks
+  only and that melts per minute are at most 5 percent below it.
 - Hook: Compat `mixin/MeltingBlockStateMixin` on `BlockStateBase.randomTick` (`m_222972_`, what `ServerLevel.tickChunk`
   calls) runs before the block's own random tick, and skips it when the block melted. Every block class is covered
   without a mixin per class; other blocks pay one identity-map lookup (`Reference2ByteOpenHashMap` of flags, rebuilt
@@ -340,7 +342,7 @@ Headless: `tools/test_melting.sh` (`tools/melting_test/com/SaintAlfonzo/creative
 salt, snow block to 5 layers, products, shared property copy, melt tick delay range, the melt tick table
 (`MeltTicks`: unknown, early, due, kept due time, purge); part of `check_all.py`).
 Scratch rows for the 2026-11-17 rework: SQ-PS15-17 to -23, CQ-PS15-04 (PS15.qb section 2; -22 superseded by
-SQ-MELT-11); perf SQ-MELT-P2 (MELT.qb section 2). G11 and E1: SQ-MELT-11 to -20,
+SQ-MELT-11); perf SQ-MELT-P2 (`batches/r1224/atm_melt.qb`; the MELT.qb section 2 row has the old limits). G11 and E1: SQ-MELT-11 to -20,
 CQ-MELT-01 (MELT.qb section 3; SQ-PS15-08 superseded). The headless test also covers the new defaults and the
 by-name property copy.
 

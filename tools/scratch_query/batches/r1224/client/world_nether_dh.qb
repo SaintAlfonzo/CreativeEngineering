@@ -1,0 +1,150 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224: performance-and-server #8, the r1126gp Nether teleport crash with Distant Horizons 3.0.2
+# (feature_writeup/briefs/plan131_crashes_upgrade.md section 2). Run this file twice: as shipped, and with
+# "fast_buffer_upload": false in the client copy of config/immediatelyfast.json (one change per launch).
+
+@@section 1
+@@title r1224 client own launch: Nether teleport with Distant Horizons, ImmediatelyFast fast_buffer_upload on and off (TODO `performance-and-server #8`)
+@@family client/world/pack
+@@feature perf
+@@jars creativecommon
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+
+## CQ-BUG-04 | Distant Horizons: ten teleports into the Nether and back do not crash the client (performance-and-server #8)
+@family client/world/pack
+@group own launch, Distant Horizons kept
+@client true
+@commands two launches, one change: A as shipped (`fast_buffer_upload` true in config/immediatelyfast.json), B with it false; in each `/execute in minecraft:the_nether run tp @s 0 70 0` and back, 10 times
+@pass performance-and-server #8: the client lives through all 10 trips (10 `NETHERTRIP n back` lines); the shell line names the launch's fast_buffer_upload value. A crashing and B clean: the setting is the cause; both clean: not reproduced, note the count; both crashing: not the setting
+@fails SIGSEGV in memcpy under GL11C.nglDrawElements, BufferUploader, RenderTarget.blitToScreen (perf/runs/r1126gp/crash_cmp41/hs_err_pid1468957.log); keep hs_err_pid*.log and the count of trips
+shell grep -o '"fast_buffer_upload": *[a-z]*' config/immediatelyfast.json; ls mods | grep -ciE 'DistantHorizons'; ls hs_err_pid*.log 2>/dev/null | wc -l
+do [{"screen": "close"}, {"wait": 3}]
+> execute in minecraft:the_nether run forceload add -8 -8 8 8
+sleep 2
+> gamemode spectator @s
+> execute in minecraft:the_nether run tp @s 0 70 0
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+> say NETHERTRIP 1 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say NETHERTRIP 1 back
+> execute in minecraft:the_nether run tp @s 0 70 0
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+> say NETHERTRIP 2 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say NETHERTRIP 2 back
+> execute in minecraft:the_nether run tp @s 0 70 0
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+> say NETHERTRIP 3 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say NETHERTRIP 3 back
+> execute in minecraft:the_nether run tp @s 0 70 0
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+> say NETHERTRIP 4 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say NETHERTRIP 4 back
+> execute in minecraft:the_nether run tp @s 0 70 0
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+> say NETHERTRIP 5 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say NETHERTRIP 5 back
+> execute in minecraft:the_nether run tp @s 0 70 0
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+> say NETHERTRIP 6 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say NETHERTRIP 6 back
+> execute in minecraft:the_nether run tp @s 0 70 0
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+> say NETHERTRIP 7 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say NETHERTRIP 7 back
+> execute in minecraft:the_nether run tp @s 0 70 0
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+> say NETHERTRIP 8 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say NETHERTRIP 8 back
+> execute in minecraft:the_nether run tp @s 0 70 0
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+> say NETHERTRIP 9 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say NETHERTRIP 9 back
+> execute in minecraft:the_nether run tp @s 0 70 0
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+> say NETHERTRIP 10 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 40}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say NETHERTRIP 10 back
+count \] NETHERTRIP \d+ back$ == 10
+shell ls hs_err_pid*.log 2>/dev/null | wc -l | grep -x 0
+> execute in minecraft:the_nether run forceload remove -8 -8 8 8
+> gamemode creative @s

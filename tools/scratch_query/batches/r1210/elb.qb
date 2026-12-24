@@ -1480,7 +1480,7 @@ reject \[elbq\] .*error
 @fails LineShocks, LineRules
 @family server/player/effects
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
-@draft needs a source holding a set small energy (an IE capacitor filled by NBT, unverified) and per-zap damage reads; SQ-ELB-23 covers the row-side scaling server part
+@superseded runnable row SQ-ELB-39 in r1224/verbs_shock.qb (2026-12-23)
 
 ## SQ-ELB-40 | Fence gates in a row: parallel is part of it, across stops it; open, the far side is cut when only one end is live
 @group A

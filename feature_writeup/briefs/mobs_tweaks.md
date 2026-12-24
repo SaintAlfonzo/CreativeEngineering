@@ -19,7 +19,7 @@ Jars checked (decompiled with vineflower, under `scratchpad/decomp/`): `alexsmob
 | #8 | Merge monkeys | Planned | small once decided: config / data, + JEI hide |
 | #6 | Named mobs | Planned | medium: KubeJS (startup + server), optional Creative Common |
 | #5 | Quark monster boxes | Built | vault rework built 2026-10-30 ([mob_block_tweaks.md](../mob_block_tweaks.md) 2.9); MT-34 to MT-37, MT-47 to MT-50 |
-| #2 | MCA villagers glitch while sleeping | Bug | reported on adults (owner, 2026-10-22), so the baby wobble isn't it; no client or AI cause found in code, MT-38 decides |
+| #2 | MCA villagers glitch while sleeping | Bug | reported on adults (owner, 2026-10-22), so the baby wobble isn't it; no client or AI cause found in code; 2026-12-23: limbs held straight in the model while asleep (`McaVillagerSleepPoseMixin`, Creative Compat), CQ-MT-39 |
 | #12 | MCA villager eye color | Built | Comb eye controls (`McaCombEyeColourMixin`), 2026-10-22; MT-40 |
 
 Build order:

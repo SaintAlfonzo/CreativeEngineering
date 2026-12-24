@@ -1,0 +1,163 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 part 2 (2026-12-23): group B rows (fresh normal world, seed 8675309) for TODO rows of
+# perf/runs/r1224/part2.csv with no server row, and one jar-set row (Large Meals without its old donor jar). Not booted.
+# Every row locates its own spot, loads it and lets it go.
+
+@@section 1
+@@title r1224 part 2, normal world: Skylands summer extras, sunk camps on their ground, the jungle cabin under the sea
+@@family server/worldgen/features
+@@feature creative_worldgen
+@@phase worldgen
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativeworldgen creativedelight creativedevtools
+@@sources feature_writeup/plan_dated_fixes.md feature_writeup/structure_tuning.md
+@@code development/creativeWorldgen/src/main/resources/data/creativeworldgen/forge/biome_modifier/skylands_summer_extras.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/SeabedClearance.java kubejs/data/creativeworldgen/kubejs/worldgen/terrain_adaptation.js kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json
+@@prep difficulty=normal spawn-monsters=false
+
+## SQ-WC-07 | Skylands summer islands: no cactus and no glow berry vines; the summer crops grow
+@group B
+@commands `terralith:skylands_summer` located, 128 x 128 blocks loaded; cactus and cave vines counted in the island layers (y 130 to 257); melon, banana, rice, bell pepper, mango and peach blocks counted
+@pass cactus 0, cave vines 0 (DF28); LOOK: at least two of the summer crops stand there (DF20; rare rules, one island may lack some). The tags of all four seasons: SQ-WC-06
+@fails skylands_summer_extras.json (feature ids, step); a failed locate is a setup fault (skylands are rare)
+@from wild-crops #16
+pace 0.5
+> execute positioned 0 150 0 run locate biome terralith:skylands_summer
+waitlog (The nearest terralith:skylands_summer is at|Could not find a biome of type "terralith:skylands_summer") 400
+capture SM The nearest terralith:skylands_summer is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SM1-64} {SM3-64} {SM1+63} {SM3+63}
+waitlog Marked \d+ chunks in minecraft:overworld from 900
+sleep 20
+> cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} minecraft:grass_block y=130..257 span=16 biome=terralith:skylands_summer
+expect verb=spot .*\bn=[1-9]
+> cdevtest count {SM1-64} 130 {SM3-64} {SM1-1} 193 {SM3-1} minecraft:cactus
+> cdevtest count {SM1} 130 {SM3-64} {SM1+63} 193 {SM3-1} minecraft:cactus
+> cdevtest count {SM1-64} 130 {SM3} {SM1-1} 193 {SM3+63} minecraft:cactus
+> cdevtest count {SM1} 130 {SM3} {SM1+63} 193 {SM3+63} minecraft:cactus
+> cdevtest count {SM1-64} 194 {SM3-64} {SM1-1} 257 {SM3-1} minecraft:cactus
+> cdevtest count {SM1} 194 {SM3-64} {SM1+63} 257 {SM3-1} minecraft:cactus
+> cdevtest count {SM1-64} 194 {SM3} {SM1-1} 257 {SM3+63} minecraft:cactus
+> cdevtest count {SM1} 194 {SM3} {SM1+63} 257 {SM3+63} minecraft:cactus
+count verb=count block=minecraft:cactus n=0\b == 8
+> cdevtest count {SM1-64} 130 {SM3-64} {SM1-1} 193 {SM3-1} #minecraft:cave_vines
+> cdevtest count {SM1} 130 {SM3-64} {SM1+63} 193 {SM3-1} #minecraft:cave_vines
+> cdevtest count {SM1-64} 130 {SM3} {SM1-1} 193 {SM3+63} #minecraft:cave_vines
+> cdevtest count {SM1} 130 {SM3} {SM1+63} 193 {SM3+63} #minecraft:cave_vines
+> cdevtest count {SM1-64} 194 {SM3-64} {SM1-1} 257 {SM3-1} #minecraft:cave_vines
+> cdevtest count {SM1} 194 {SM3-64} {SM1+63} 257 {SM3-1} #minecraft:cave_vines
+> cdevtest count {SM1-64} 194 {SM3} {SM1-1} 257 {SM3+63} #minecraft:cave_vines
+> cdevtest count {SM1} 194 {SM3} {SM1+63} 257 {SM3+63} #minecraft:cave_vines
+count verb=count block=#minecraft:cave_vines n=0\b == 8
+> cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} minecraft:melon win=128x128 y=130..257 span=128
+> cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} fruitsdelight:mango_leaves win=128x128 y=130..257 span=128 air=0
+> cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} fruitsdelight:peach_leaves win=128x128 y=130..257 span=128 air=0
+> cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} farmersdelight:wild_rice win=128x128 y=130..257 span=128 air=0
+look the four last `verb=spot` lines (melon, mango, peach, wild rice): at least two with n above 0
+> forceload remove {SM1-64} {SM3-64} {SM1+63} {SM3+63}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## ST-199 | Sunk-start camps sit flush: no plinth, no gap, none cancelled for air it has not
+@family server/worldgen/structures
+@feature structure_tuning
+@group B
+@commands the butcher, armorer and farmer camps located and loaded; `/cdevtest under` on each; the ground at the camp's rim read
+@pass each camp's start is there; `over6=0` and at most a few columns with air below; the `[earth-fill]` line of a cancelled camp (if any in the log) shows a real gap of 3 or more blocks or water (structures/earthfill #10). LOOK: the grass layer level with the ring around it (the old check at chunk [-7, -9] is void: the weight strip changed that pick)
+@fails `EarthCheck.cancels` (`box.minY() + sink`), terrain_adaptation.js sunk_start (6 camps, start height -4)
+@from ST-199 structures/earthfill #10
+pace 0.5
+bootexpect \[terrain-adaptation\] .*[6-9] sunk starts
+> locate structure campsite_structures:butcher_campsite
+waitlog nearest campsite_structures:butcher_campsite is at|Could not find|timed out 330
+capture CB nearest campsite_structures:butcher_campsite is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> locate structure campsite_structures:armorer_campsite
+waitlog nearest campsite_structures:armorer_campsite is at|Could not find|timed out 330
+capture CA nearest campsite_structures:armorer_campsite is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> locate structure campsite_structures:farmer_campsite
+waitlog nearest campsite_structures:farmer_campsite is at|Could not find|timed out 330
+capture CF nearest campsite_structures:farmer_campsite is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {CB1-40} {CB3-40} {CB1+40} {CB3+40}
+waitlog Marked \d+ chunks in minecraft:overworld from 600
+> forceload add {CA1-40} {CA3-40} {CA1+40} {CA3+40}
+waitlog Marked \d+ chunks in minecraft:overworld from 600
+> forceload add {CF1-40} {CF3-40} {CF1+40} {CF3+40}
+waitlog Marked \d+ chunks in minecraft:overworld from 600
+sleep 20
+> cdevtest under {CB1} {CB3} 2 campsite
+> cdevtest under {CA1} {CA3} 2 campsite
+> cdevtest under {CF1} {CF3} 2 campsite
+count verb=under id=campsite_structures:\w+ .*over6=0\b >= 3
+reject verb=under id=campsite_structures:\w+ .*over6=[1-9]
+shell grep -E '\[earth-fill\].*campsite' logs/latest.log | tail -20; true
+look air_below and air_max of the camp lines small (a few columns, 1 or 2 blocks); base_earth is grass or dirt and ring the ground of the place (no dirt ring round a camp on sand or stone); each printed `[earth-fill]` camp cancel names water or a gap of 3 and more
+> forceload remove {CB1-40} {CB3-40} {CB1+40} {CB3+40}
+> forceload remove {CA1-40} {CA3-40} {CA1+40} {CA3+40}
+> forceload remove {CF1-40} {CF3-40} {CF1+40} {CF3+40}
+reject (\[cdevtest\] .*(done=0|error=)|There is no structure|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## ST-234 | Jungle cabins under the sea keep 8 solid blocks to the seabed: no hole over the cabin
+@family server/worldgen/structures
+@feature structure_tuning
+@group B
+@commands the structure tag; the jungle cabin nearest to an ocean spot located and loaded; its box from `/cdevtest under`; water and open air counted in the 8 layers above the box
+@pass 13 structures tagged (clearance 8, reach 4) and the cabin among them; over the box no water in the 8 layers (0 or only a natural cave's few blocks) while the sea stands above. A flooded cabin under an intact seabed is accepted (owner, plan_worldgen_edit C2)
+@fails SeabedClearance.check, terrain_adaptation.js tag list
+@from ST-234 structures/terrain #7
+pace 0.5
+bootexpect \[seabed-clearance\] world load: 13 structures tagged \(clearance 8, reach 4\)
+> locate biome #minecraft:is_deep_ocean
+waitlog The nearest #minecraft:is_deep_ocean.* is at|Could not find a biome 330
+capture OC The nearest #minecraft:is_deep_ocean.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {OC1} 60 {OC3} run locate structure subterrestrial:jungle_cabin
+waitlog nearest subterrestrial:jungle_cabin is at|Could not find|timed out 330
+capture JC nearest subterrestrial:jungle_cabin is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {JC1-40} {JC3-40} {JC1+40} {JC3+40}
+waitlog Marked \d+ chunks in minecraft:overworld from 600
+sleep 10
+> cdevtest under {JC1} {JC3} 2 jungle_cabin
+capture JB verb=under id=subterrestrial:jungle_cabin chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
+> cdevtest state {JB1} 62 {JB3}
+> cdevtest count {JB1} {JB5+1} {JB3} {JB4} {JB5+8} {JB6} minecraft:water
+> cdevtest count {JB1} {JB5+1} {JB3} {JB4} {JB5+8} {JB6} minecraft:air
+> cdevtest count {JB1} {JB5+1} {JB3} {JB4} {JB5+8} {JB6} minecraft:cave_air
+> cdevtest count {JB1} {JB5+9} {JB3} {JB4} 62 {JB6} minecraft:water
+look the state at y 62: water means the cabin is under the sea and the row proves the clearance; then the first count (water in the 8 layers over the cabin) is 0, or a few blocks of a natural cave; land there means the row is a control only (say so, judge from another cabin near {OC1} {OC3})
+> forceload remove {JC1-40} {JC3-40} {JC1+40} {JC3+40}
+reject (\[cdevtest\] .*(done=0|error=)|There is no structure|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+@@section 2
+@@title r1224 part 2: Large Meals from the Creative Delight jar alone, no largemeals jar in upstream/
+@@family server/jarsets/food
+@@feature large_meals
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/large_meals.md
+@@code development/creativeDelight/src/main
+@@modset nonumarevive noupstream=largemeals
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true
+
+## LGM-25 | No largemeals jar in upstream/: the server starts, all 18 items and 3 feast blocks are there, a sheep still drops the rack
+@group A
+@commands the folder listing; `reg item` and `reg block`; the feast blocks placed; 40 sheep killed with a knife
+@pass no `largemeals*.jar` in upstream/ and none fetched; `Done`; 18 items, 3 blocks; the feast blocks place; mutton racks among the knife drops (large_meals.md LGM-25). Textures and names are the client half
+@fails the member still loads its donor jar (DonorJars), the bundled files missing from the jar
+@from LGM-25 creative-delight-members #8
+shell ls upstream; ! ls upstream | grep -qi largemeals
+bootexpect Done \(
+bootreject (?i)(largemeals.*(missing|not found|could not)|(missing|could not).*largemeals)
+> cdevtest reg item ^largemeals:
+expect verb=reg kind=item regex=\S+ n=18\b
+> cdevtest reg block ^largemeals:
+expect verb=reg kind=block regex=\S+ n=3\b
+> forceload add 240736 36000 240751 36015
+sleep 2
+> setblock 240740 -60 36004 largemeals:omurice_block
+> setblock 240744 -60 36004 largemeals:mushroom_pot_pie_block
+> setblock 240748 -60 36004 largemeals:roasted_mutton_rack_block
+count Changed the block at 2407(40|44|48), -60, 36004 == 3
+> cdevtest kill 240744 -60 36010 minecraft:sheep n=40 held=farmersdelight:iron_knife
+expect verb=kill .*largemeals:\w*rack\w*:\d
+> fill 240740 -60 36004 240748 -60 36004 minecraft:air
+> forceload remove 240736 36000 240751 36015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

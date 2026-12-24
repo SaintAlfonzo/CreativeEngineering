@@ -352,6 +352,15 @@ public final class TempCurves {
 		return top <= Math.max(y, Math.ceil(p.precipDecisionY));
 	}
 
+	/**
+	 * The lowest height from {@code top} up (in biome cells of 4) whose biome is no listed cave: where an open cave
+	 * column takes its surface biome from (CS-214). {@code Integer.MIN_VALUE} when it is cave up to {@code max}.
+	 */
+	public static int surfaceAbove(int top, int max, java.util.function.IntPredicate cave) {
+		for (int y = top; y < max; y += 4) if (!cave.test(y)) return y;
+		return Integer.MIN_VALUE;
+	}
+
 	/** True when rain or snow reaches {@code y} at all (pits: nothing below precipFloorY). */
 	public static boolean precipReaches(double y, TempParams p) {
 		return y >= p.precipFloorY;

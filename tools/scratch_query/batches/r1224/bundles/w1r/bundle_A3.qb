@@ -1,0 +1,152 @@
+@@section 1
+@@title bundle A3 (run batch, not queue rows): verbs_heat.qb verbs_misc.qb
+@@date 2026-12-24
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep difficulty=normal spawn-monsters=false
+@@table
+
+## SQ-OXD-18 | A schematic print keeps stage and wax: a Schematicannon prints waxed exposed pipes and weathered casing (OXD-11, second half)
+@group A
+@commands three waxed exposed Fluid Pipes and two weathered Copper Casings in a row; `/cdevtest schematic save` writes them as an uploaded schematic; a Schematicannon beside a chest with the staged items gets the deployed schematic and gunpowder (`schematic print`), then Play (`schematic play`); 25 s later the printed row is read
+@pass OXD-11: all five printed blocks carry the saved `creativeoxidation_stage` and `creativeoxidation_waxed`; the cannon's status has nothing missing and it took the staged items from the chest
+@fails stage lost on print: the cannon places the item's default state; `missing=` a pipe or casing: it takes only a plain item (the staged item's NBT is not matched); see OxidationItemData and the place restore in the member. state=PAUSED with another status (no fuel, target too far, schematic not placed) = batch fault
+@jars creativeengineering creativedevtools
+@sources feature_writeup/creative_oxidation.md
+@tier T2
+@from OXD-11
+@code development/creativeEngineering/members/creativeoxidation/src
+@family server/blocks/tech
+@feature creative_oxidation
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 232736 36032 232767 36063
+sleep 2
+> fill 232736 -61 36032 232767 -61 36063 minecraft:stone
+> fill 232736 -60 36032 232767 -50 36063 minecraft:air
+> setblock 232744 -60 36040 create:fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true]
+> setblock 232745 -60 36040 create:fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true]
+> setblock 232746 -60 36040 create:fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true]
+> setblock 232748 -60 36040 create:copper_casing[creativeoxidation_stage=weathered]
+> setblock 232749 -60 36040 create:copper_casing[creativeoxidation_stage=weathered]
+sleep 1
+> cdevtest state 232745 -60 36040
+> cdevtest state 232749 -60 36040
+expect (?P<SETUP_source_pipe_is_staged>verb=state pos=232745,-60,36040 state="create:fluid_pipe\[(?=[^"]*creativeoxidation_stage=exposed)(?=[^"]*creativeoxidation_waxed=true))
+> cdevtest schematic save oxd18 232744 -60 36040 232749 -60 36040
+expect verb=schematic file=cdevtest/oxd18\.nbt size=6,1,1 blocks=[56]\b
+> setblock 232743 -60 36048 minecraft:chest{Items:[{Slot:0b,id:"create:fluid_pipe",Count:8b,tag:{CreativeOxidationStage:"exposed",CreativeOxidationWaxed:1b}},{Slot:1b,id:"create:copper_casing",Count:8b,tag:{CreativeOxidationStage:"weathered",CreativeOxidationWaxed:0b}}]}
+> setblock 232744 -60 36048 create:schematicannon
+sleep 1
+> cdevtest schematic print oxd18 232744 -60 36048 anchor=232744,-60,36056
+# the cannon loads the schematic on its next ticks and pauses with "ready"; Play counts only after that
+sleep 2
+> cdevtest schematic play 232744 -60 36048
+sleep 25
+> cdevtest schematic status 232744 -60 36048
+> cdevtest inv 232743 -60 36048
+> cdevtest state 232744 -60 36056
+> cdevtest state 232745 -60 36056
+> cdevtest state 232746 -60 36056
+> cdevtest state 232748 -60 36056
+> cdevtest state 232749 -60 36056
+expect verb=schematic state=\S+ status=\S+ .*missing=- inventories=[1-9]
+expect verb=state pos=232744,-60,36056 state="create:fluid_pipe\[(?=[^"]*creativeoxidation_stage=exposed)(?=[^"]*creativeoxidation_waxed=true)
+expect verb=state pos=232745,-60,36056 state="create:fluid_pipe\[(?=[^"]*creativeoxidation_stage=exposed)(?=[^"]*creativeoxidation_waxed=true)
+expect verb=state pos=232746,-60,36056 state="create:fluid_pipe\[(?=[^"]*creativeoxidation_stage=exposed)(?=[^"]*creativeoxidation_waxed=true)
+expect verb=state pos=232748,-60,36056 state="create:copper_casing\[(?=[^"]*creativeoxidation_stage=weathered)(?=[^"]*creativeoxidation_waxed=false)
+expect verb=state pos=232749,-60,36056 state="create:copper_casing\[(?=[^"]*creativeoxidation_stage=weathered)(?=[^"]*creativeoxidation_waxed=false)
+look the chest after the print: 3 staged pipes and 2 staged casings fewer (5 and 6 left)
+> fill 232736 -60 36032 232767 -50 36063 minecraft:air
+> kill @e[type=minecraft:item,x=232736,y=-64,z=36032,dx=31,dy=20,dz=31]
+> forceload remove 232736 36032 232767 36063
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## CSW-84 | Machine heat: running IE coke oven 75, blast furnace and alloy smelter 82.5, arc furnace 90, none of them idle; a running vortex tube by its further side; a heat sink at ambient nothing; lit cooking blocks 75
+@group A
+@commands `/cdevtest multiblock` forms the four Immersive Engineering machines from the mod's own templates; `/cdevtest heat` 1 block beside each, idle; `mbfill` loads coal, iron and coke, copper and nickel, iron with coke dust and electrodes and power; heat again. A PneumaticCraft vortex tube under a creative compressor (4.5 bar), a heat sink alone; a lit Creative Delight oven, Quark deepslate furnace and keypad furnace
+@pass CSW-84, read from `sources=` (each heat or cold source in reach as temperature@weight): idle n=0 at all four machines; running: only 75 at the coke oven, only 82.5 at the blast furnace and the alloy smelter, only 90 at the arc furnace, and the reading there (`at`) above the surroundings (`world`); vortex tube n=1 after 20 s, none before the air; heat sink n=0; each lit block 75. LOOK: the vortex tube's source is the side further from ambient (0 to 25 or 75 to 100)
+@fails MachineHeat (listed, pneumatic), HeatConfig.defaultBlocks / defaultMachines, [temperature.sources] machineHeat, pneumaticMinDelta (temperature #91); running=false on the arc furnace line or a coke oven without `active=true`: the machine did not start (batch: slots, power), not the heat
+@jars creativeatmosphere creativebrewing creativedevtools
+@sources feature_writeup/cold_sweat.md
+@tier T2
+@from CSW-84
+@family server/blocks/tech
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear 1000000
+> time set noon
+> season set MID_SPRING
+> forceload add 232448 36032 232543 36063
+sleep 3
+> fill 232448 -61 36032 232543 -61 36063 minecraft:stone
+> fill 232448 -60 36032 232543 -54 36063 minecraft:air
+# lowest corners: coke oven 3 x 3 x 3, blast furnace 3 x 3 x 3, alloy smelter 2 x 2 x 2, arc furnace 5 x 5 x 5
+> cdevtest multiblock coke_oven 232452 -60 36040
+> cdevtest multiblock blast_furnace 232468 -60 36040
+> cdevtest multiblock alloy_smelter 232484 -60 36040
+> cdevtest multiblock arcfurnace 232500 -60 36040
+count verb=multiblock name=\S+ formed=true >= 4
+sleep 1
+> cdevtest heat 232451 -59 36041
+> cdevtest heat 232467 -59 36041
+> cdevtest heat 232483 -60 36040
+> cdevtest heat 232499 -58 36042
+expect verb=heat pos=232451,-59,36041 .*n=0 sources=-
+expect verb=heat pos=232467,-59,36041 .*n=0 sources=-
+expect verb=heat pos=232483,-60,36040 .*n=0 sources=-
+expect verb=heat pos=232499,-58,36042 .*n=0 sources=-
+> say CSW84 RUNNING
+> cdevtest mbfill 232453 -59 36041 slot0=minecraft:coal*16
+> cdevtest mbfill 232469 -59 36041 slot0=minecraft:iron_ingot*16 slot1=immersiveengineering:coal_coke*16
+> cdevtest mbfill 232484 -60 36040 slot0=minecraft:copper_ingot*16 slot1=immersiveengineering:ingot_nickel*16 slot2=minecraft:coal*16
+> cdevtest mbfill 232502 -60 36042 slot0=minecraft:iron_ingot*8 slot12=immersiveengineering:dust_coke*8 slot23=immersiveengineering:graphite_electrode slot24=immersiveengineering:graphite_electrode slot25=immersiveengineering:graphite_electrode energy=64000
+sleep 2
+> cdevtest state 232453 -59 36041
+> cdevtest state 232469 -59 36041
+> cdevtest state 232484 -60 36040
+> cdevtest mbfill 232502 -60 36042 energy=64000
+> cdevtest heat 232451 -59 36041
+> cdevtest heat 232467 -59 36041
+> cdevtest heat 232483 -60 36040
+> cdevtest heat 232499 -58 36042
+expect (?P<SETUP_coke_oven_active>verb=state pos=232453,-59,36041 state="immersiveengineering:coke_oven\[[^"]*active.true)
+expect (?P<SETUP_blast_furnace_active>verb=state pos=232469,-59,36041 state="immersiveengineering:blast_furnace\[[^"]*active.true)
+expect (?P<SETUP_alloy_smelter_active>verb=state pos=232484,-60,36040 state="immersiveengineering:alloy_smelter\[[^"]*active.true)
+expect (?P<SETUP_arc_furnace_running>verb=mbfill master=\S+ type=immersiveengineering:arcfurnace_master running=true )
+expect verb=heat pos=232451,-59,36041 .*n=[1-9]\d* sources=75@[\d.]+w?(?:,75@[\d.]+w?)*(?=\s|$)
+expect verb=heat pos=232467,-59,36041 .*n=[1-9]\d* sources=82\.5@[\d.]+w?(?:,82\.5@[\d.]+w?)*(?=\s|$)
+expect verb=heat pos=232483,-60,36040 .*n=[1-9]\d* sources=82\.5@[\d.]+w?(?:,82\.5@[\d.]+w?)*(?=\s|$)
+expect verb=heat pos=232499,-58,36042 .*n=1 sources=90@[\d.]+w?(?=\s|$)
+# PneumaticCraft: the tube faces north, its air side is any but north and south
+> setblock 232516 -60 36040 pneumaticcraft:vortex_tube[facing=north]
+> setblock 232528 -60 36040 pneumaticcraft:heat_sink[facing=down]
+sleep 2
+> cdevtest heat 232515 -60 36040
+expect verb=heat pos=232515,-60,36040 .*n=0 sources=-
+> setblock 232516 -59 36040 pneumaticcraft:creative_compressor{setpoint:4.5f}
+sleep 20
+> cdevtest be 232516 -60 36040
+> cdevtest heat 232515 -60 36040
+> cdevtest heat 232529 -60 36040
+expect verb=heat pos=232515,-60,36040 .*n=1 sources=(?:[01]?\d|2[0-4]|7[5-9]|[89]\d|100)(?:\.\d+)?@[\d.]+w?(?=\s|$)
+expect verb=heat pos=232529,-60,36040 .*n=0 sources=-
+look the vortex tube's `sources=` value against its NBT (`coldHeat` and the hot side): the side further from ambient counts
+# lit cooking blocks, read at once: an oven without fuel may go out on its next tick
+pace 0
+> setblock 232452 -60 36058 creativedelight:oven[lit=true]
+> cdevtest heat 232451 -60 36058
+> setblock 232468 -60 36058 quark:deepslate_furnace[lit=true]
+> cdevtest heat 232467 -60 36058
+> setblock 232484 -60 36058 securitycraft:keypad_furnace[lit=true]
+> cdevtest heat 232483 -60 36058
+pace 0.3
+expect verb=heat pos=232451,-60,36058 .*n=1 sources=75@
+expect verb=heat pos=232467,-60,36058 .*n=1 sources=75@
+expect verb=heat pos=232483,-60,36058 .*n=1 sources=75@
+> fill 232448 -60 36032 232543 -54 36063 minecraft:air
+> kill @e[type=minecraft:item,x=232448,y=-64,z=36032,dx=95,dy=20,dz=31]
+> forceload remove 232448 36032 232543 36063
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

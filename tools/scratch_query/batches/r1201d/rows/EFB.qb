@@ -1234,68 +1234,68 @@ shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $
 ## SQ-EFB-16 | (switch off)
 @phase long
 @group B, second fresh world (new level-name)
-@commands scratch toml `[worldgen.systems] earthFill = false`, Chunky the lake square at 3904 -960 (chunk 244 -60); `/cdevtest under` tiles
-@pass with earth fill off the probe finds floating or flooded starts the first world canceled (`over6` > 0, `base water` > 0 or water-below over 2, the SQ-EFB-05 limit) and the pruned pieces are back; this shows the probe and the system each catch the real cases
-@fails no difference: the lake square had no hard cases, take a wider square or the coast
-@reviewed 2026-12-17
+@commands scratch toml `[worldgen.systems] earthFill = false`, Chunky the coast square at 2560 -3056 (chunk 160 -191); `/cdevtest under` tiles
+@pass with earth fill off the probe finds floating or flooded starts the first world canceled (`over6` > 0, `base water` > 0 or water-below over 2, the SQ-EFB-05 limit) and the canceled drum tower is back; this shows the probe and the system each catch the real cases
+@fails no difference: the square lost its hard case (a structure or terrain change since r1223s); take another CANCELLED start with many columns over water from an earth-fill-on log (`log = "ALL"`)
+@reviewed 2026-12-23
 @boot 2
 # r1120fix (2026-11-20): boot 2 of the step on a fresh world (section `@@prep B: boot=2: fresh` and the earthFill = false toml)
-# r1204 fix (2026-12-04): the river square held no start earth fill touches. Fixed square at chunk 244 -60 (seed 8675309): with earth fill on
-# (r1204d step 6, r1204c step 6) village_plains 245 -62 of meta/village_siege_ring lost 31 of 129 pieces and a siege ram (119 water / 0 ground,
-# no beard) to a lake 4 to 7 deep (101 pieces saved), and eugene:ruined_drum_tower 243 -59 was canceled over water
+# r1224 (2026-12-23): the lake square at chunk 244 -60 lost its hard cases (r1217bf). New square from the earth-fill-on logs of
+# r1222fx step 13 and r1223s step 7 (seed 8675309): eugene:ruined_drum_tower at chunk 160 -191 CANCELLED (1110 columns over water,
+# 140 over air after the beard, footprint 1441 water / 200 ground), the same tower at 155 -192 predicted CANCELLED (1611 over water)
 shell grep -nE '^\s*earthFill' config/creativeworldgen-common.toml; grep -qE '^\s*earthFill = false' config/creativeworldgen-common.toml
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_rv.n || true
 > chunky cancel
 > chunky world minecraft:overworld
-> chunky center 3904 -960
+> chunky center 2560 -3056
 > chunky radius 300
 > chunky start
 shell n=$(cat ../efb_ck_rv.n 2>/dev/null || echo 0); for i in $(seq 1800); do [ "$(grep -cE "Task finished" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /Task finished/ in 1800 s"; exit 1
-> forceload add 3608 -1256 3800 -1064
+> forceload add 2264 -3352 2456 -3160
 sleep 15
-> cdevtest under 3704 -1160 6 -
-> forceload remove 3608 -1256 3800 -1064
-> forceload add 3608 -1056 3800 -864
+> cdevtest under 2360 -3256 6 -
+> forceload remove 2264 -3352 2456 -3160
+> forceload add 2264 -3152 2456 -2960
 sleep 15
-> cdevtest under 3704 -960 6 -
-> forceload remove 3608 -1056 3800 -864
-> forceload add 3608 -856 3800 -664
+> cdevtest under 2360 -3056 6 -
+> forceload remove 2264 -3152 2456 -2960
+> forceload add 2264 -2952 2456 -2760
 sleep 15
-> cdevtest under 3704 -760 6 -
-> forceload remove 3608 -856 3800 -664
-> forceload add 3808 -1256 4000 -1064
+> cdevtest under 2360 -2856 6 -
+> forceload remove 2264 -2952 2456 -2760
+> forceload add 2464 -3352 2656 -3160
 sleep 15
-> cdevtest under 3904 -1160 6 -
-> forceload remove 3808 -1256 4000 -1064
-> forceload add 3808 -1056 4000 -864
+> cdevtest under 2560 -3256 6 -
+> forceload remove 2464 -3352 2656 -3160
+> forceload add 2464 -3152 2656 -2960
 sleep 15
-> cdevtest under 3904 -960 6 -
-> forceload remove 3808 -1056 4000 -864
-> forceload add 3808 -856 4000 -664
+> cdevtest under 2560 -3056 6 -
+> forceload remove 2464 -3152 2656 -2960
+> forceload add 2464 -2952 2656 -2760
 sleep 15
-> cdevtest under 3904 -760 6 -
-> forceload remove 3808 -856 4000 -664
-> forceload add 4008 -1256 4200 -1064
+> cdevtest under 2560 -2856 6 -
+> forceload remove 2464 -2952 2656 -2760
+> forceload add 2664 -3352 2856 -3160
 sleep 15
-> cdevtest under 4104 -1160 6 -
-> forceload remove 4008 -1256 4200 -1064
-> forceload add 4008 -1056 4200 -864
+> cdevtest under 2760 -3256 6 -
+> forceload remove 2664 -3352 2856 -3160
+> forceload add 2664 -3152 2856 -2960
 sleep 15
-> cdevtest under 4104 -960 6 -
-> forceload remove 4008 -1056 4200 -864
-> forceload add 4008 -856 4200 -664
+> cdevtest under 2760 -3056 6 -
+> forceload remove 2664 -3152 2856 -2960
+> forceload add 2664 -2952 2856 -2760
 sleep 15
-> cdevtest under 4104 -760 6 -
-> forceload remove 4008 -856 4200 -664
+> cdevtest under 2760 -2856 6 -
+> forceload remove 2664 -2952 2856 -2760
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
 > save-all flush
 waitlog Saved the game 300
 reject \[earth-fill\] \S+ at chunk
-# the pieces earth fill pruned are back: 101 saved with it on, plus the 31 pruned ones
-shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py starts "$L" --box 3600 -1264 4208 -656 --id 'village_siege_ring|ruined_drum_tower' | tee ../efb16_starts.txt; n=$(sed -nE 's/^start creativeworldgen:meta\/village_siege_ring chunk 245 -62 .*: ([0-9]+) pieces.*/\1/p' ../efb16_starts.txt); echo "pieces ${n:-none}, with earth fill on 101"; [ "${n:-0}" -ge 132 ]
+# a tower earth fill cancels stands in the saved world (under a meta's id if it became one's anchor)
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py starts "$L" --box 2256 -3360 2864 -2752 --id 'ruined_drum_tower|creativeworldgen:meta/' | tee ../efb16_starts.txt; grep -E '^start \S+ chunk (160 -191|155 -192) ' ../efb16_starts.txt
 # the probe on the same starts only. deepwater (water-below max over 2) is SQ-EFB-05's limit for kept starts; a piece standing on a lake has no base water
-shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); for c in over6 basewater deepwater; do python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box 3600 -1264 4208 -656 --id 'village_siege_ring|ruined_drum_tower' --need $c && exit 0; done; exit 1
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); for c in over6 basewater deepwater; do python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box 2256 -3360 2864 -2752 --id 'ruined_drum_tower|creativeworldgen:meta/' --need $c && exit 0; done; exit 1
 ## SQ-EFB-22 | (deserts still work)
 @group B, both worlds of SQ-EFB-19
 @commands in the desert and badlands squares compare the two worlds: census counts of `minecraft:village_desert`, `terralith:fortified_desert_village`, `towns_and_towers:village_badlands`, the desert and badlands outposts, `minecraft:desert_pyramid`, `betterdeserttemples:desert_temple`; `grep -c` CANCELLED per id

@@ -1,0 +1,1012 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1224 (2026-12-23), food client rows: item art sheets and placed foods.
+# One row checks several TODO rows; every checked thing is its own do line, so a failed step names it.
+# Capture-driver client, shared launch. Platforms at y 119, x 98000 + 40 * n.
+
+@@section 1
+@@title r1224 food client: item art sheets and placed foods
+@@family client/world/food
+@@feature food
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativedelight creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/food.md feature_writeup/item_merges.md feature_writeup/kitchen.md
+@@code kubejs/assets development/creativeDelight/src/main/resources/assets development/creativeDelight/members
+
+## CQ-MG-61 | Merged and recolored item art: Potato Salad, Caesar Salad, nut mash sandwich, Kimchi, cantaloupe popsicle, pancakes, Prepared Flesh, Gelatin
+@group client
+@client true
+@commands survival inventory filled with the items, one shot
+@pass every item is in the inventory; LOOK: as the look line says (TODO textures/merges #1, textures/merges #2, textures/merges #3, textures/merges #4, textures/merges #6, textures/merges #7, textures/merges #9, dishes/ingredients #30, flowers #5)
+@fails missing-texture square: the item model or its PNG in `kubejs/assets` or the member jar; the wrong art: the survivor of the merge list or the texture override
+@from CQ-MRGT-01 (user_checks.md), item_merges.md MG-39
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> forceload add 98000 0 98015 15
+do {"wait": 20}
+> fill 98000 120 0 98015 126 15 minecraft:air
+> fill 98000 119 0 98015 119 15 minecraft:smooth_stone
+> tp @s 98008.5 120 8.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> effect clear @s
+> gamemode survival @s
+> item replace entity @s inventory.0 with rusticdelight:potato_salad
+> item replace entity @s inventory.1 with veggiesdelight:cesar_salad
+> item replace entity @s inventory.2 with vintagedelight:pb_j
+> item replace entity @s inventory.3 with vintagedelight:kimchi
+> item replace entity @s inventory.4 with delightful:cantaloupe_popsicle
+> item replace entity @s inventory.5 with delightful:cantaloupe_slice
+> item replace entity @s inventory.6 with jrftl:prepared_flesh
+> item replace entity @s inventory.7 with creativeengineering:prepared_flesh_block
+> item replace entity @s inventory.8 with hostiledelight:refinedgelatin
+> item replace entity @s inventory.9 with supplementaries:pancake
+> item replace entity @s inventory.10 with rusticdelight:honey_pancake
+> item replace entity @s inventory.11 with rusticdelight:chocolate_pancake
+> item replace entity @s inventory.12 with rusticdelight:cherry_blossom_pancake
+> item replace entity @s inventory.13 with rusticdelight:vegetable_pancake
+> item replace entity @s inventory.14 with rusticdelight:pumpkin_pancake
+> item replace entity @s inventory.15 with rusticdelight:coffee_pancake
+> item replace entity @s inventory.16 with fruitsdelight:hamimelon
+> item replace entity @s inventory.17 with delightful:cantaloupe
+> item replace entity @s inventory.18 with immersive_weathering:azalea_flowers
+do {"wait": 20}
+do {"jei_search": ""}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 10}]
+shot merged_art
+do {"slot_item": 9, "expect": " rusticdelight:potato_salad x"}
+do {"slot_item": 27, "expect": " immersive_weathering:azalea_flowers x"}
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> fill 98000 119 0 98015 119 15 minecraft:air
+> forceload remove 98000 0 98015 15
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+reject Unknown item '
+look row 1: Potato Salad (More Delight's art), Caesar Salad (Veggies'), nut mash and jam sandwich (Vintage's), Kimchi (Vintage's), cantaloupe popsicle and slice (Delightful's), Prepared Flesh and its block with their own art, Gelatin; row 2: the plain pancake and six recolored ones in the same shape, one color each; then Cantaloupe, Mini Cantaloupe, Azalea Flowers; no purple-black square
+
+## CQ-FO-78 | New ingredient and baked art: doughs, Frosting, powdered sugar, cornmeal, bakeware, scones, cookies, caviar, calamari
+@group client
+@client true
+@commands survival inventory filled with the items, one shot
+@pass every item is in the inventory; LOOK: as the look line says (TODO textures/food #3, baking/baked-goods #17, dishes/ingredients #16, dishes/ingredients #14, dishes/ingredients #20, baking/baked-goods #30, baking/baked-goods #40, baking/baked-goods #39, baking/baked-goods #23, dishes/ocean #5, creativedelight/members #25, pickles-and-ferments #17, dishes/ingredients #26)
+@fails missing-texture square: the item model or its PNG in `kubejs/assets` or the member jar; the wrong art: the survivor of the merge list or the texture override
+@from oven.md OV-03 OV-34
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> forceload add 98040 0 98055 15
+do {"wait": 20}
+> fill 98040 120 0 98055 126 15 minecraft:air
+> fill 98040 119 0 98055 119 15 minecraft:smooth_stone
+> tp @s 98048.5 120 8.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> effect clear @s
+> gamemode survival @s
+> item replace entity @s inventory.0 with create:dough
+> item replace entity @s inventory.1 with create_confectionery:gingerdough
+> item replace entity @s inventory.2 with creativedelight:cookie_dough
+> item replace entity @s inventory.3 with veggiesdelight:sweet_potato_dough
+> item replace entity @s inventory.4 with vintagedelight:oat_dough
+> item replace entity @s inventory.5 with vintagedelight:cucumber_dough
+> item replace entity @s inventory.6 with creativedelight:potato_dough
+> item replace entity @s inventory.7 with creativedelight:frosting
+> item replace entity @s inventory.8 with rusticdelight:batter
+> item replace entity @s inventory.9 with creativedelight:powdered_sugar
+> item replace entity @s inventory.10 with creativedelight:powdered_sugar_bucket
+> item replace entity @s inventory.11 with creativedelight:cornmeal
+> item replace entity @s inventory.12 with creativedelight:sliced_sweet_potato
+> item replace entity @s inventory.13 with creativedelight:pickled_garlic
+> item replace entity @s inventory.14 with creativedelight:cheese_toast
+> item replace entity @s inventory.15 with creativedelight:baking_sheet
+> item replace entity @s inventory.16 with creativedelight:muffin_tin
+> item replace entity @s inventory.17 with creativedelight:pie_tin
+> item replace entity @s inventory.18 with creativedelight:cake_pan
+> item replace entity @s inventory.19 with creativedelight:baking_dish
+> item replace entity @s inventory.20 with creativedelight:apple_scone
+> item replace entity @s inventory.21 with creativedelight:blueberry_scone
+> item replace entity @s inventory.22 with creativedelight:cherry_scone
+> item replace entity @s inventory.23 with creativedelight:cranberry_scone
+> item replace entity @s inventory.24 with creativedelight:lemon_scone
+> item replace entity @s inventory.25 with creativedelight:orange_scone
+> item replace entity @s inventory.26 with creativedelight:peach_scone
+> item replace entity @s hotbar.0 with hearthandharvest:raspberry_scone
+> item replace entity @s hotbar.1 with creativedelight:plain_donut
+> item replace entity @s hotbar.2 with creativedelight:oatmeal_raisin_cookie
+> item replace entity @s hotbar.3 with ends_delight:chorus_cookie
+> item replace entity @s hotbar.4 with oceanic_delight:salmon_eggs
+> item replace entity @s hotbar.5 with oceanic_delight:fish_egg_roll
+> item replace entity @s hotbar.6 with creativedelight:glowing_calamari
+> item replace entity @s hotbar.7 with rusticdelight:glowing_calamari_crate
+> item replace entity @s hotbar.8 with rusticdelight:syrup
+do {"wait": 20}
+do {"jei_search": ""}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 10}]
+shot ingredient_art
+do {"slot_item": 9, "expect": " create:dough x"}
+do {"slot_item": 44, "expect": " rusticdelight:syrup x"}
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> fill 98040 119 0 98055 119 15 minecraft:air
+> forceload remove 98040 0 98055 15
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+reject Unknown item '
+look no purple-black square; Create Dough looks like Farmer's Delight's wheat dough, Gingerdough is the same shape in ginger color, Cookie Dough the dough shape in oat colors, Frosting its own sprite; the five bakeware items differ (a glass Baking Dish); each scone has its own fruit color; placeholder art where the TODO says so is no fault
+
+## CQ-PJL-09 | Jam line, smoothie, Miner's Delight and corn item art
+@group client
+@client true
+@commands survival inventory filled with the items, one shot
+@pass every item is in the inventory; LOOK: as the look line says (TODO dishes/jams #8, dishes/jams #4, sweets #8, creativedelight/members #31, farming/crops #51)
+@fails missing-texture square: the item model or its PNG in `kubejs/assets` or the member jar; the wrong art: the survivor of the merge list or the texture override
+@from CQ-PJL-06, CQ-PJL-07, CQ-SMO-05, CQ-CORN-01 (user_checks.md), miners_delight.md MND-05
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> forceload add 98080 0 98095 15
+do {"wait": 20}
+> fill 98080 120 0 98095 126 15 minecraft:air
+> fill 98080 119 0 98095 119 15 minecraft:smooth_stone
+> tp @s 98088.5 120 8.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> effect clear @s
+> gamemode survival @s
+> item replace entity @s inventory.0 with vintagedelight:ancient_fruit_jam_jar
+> item replace entity @s inventory.1 with vintagedelight:banana_jam_jar
+> item replace entity @s inventory.2 with vintagedelight:cherry_jam_jar
+> item replace entity @s inventory.3 with vintagedelight:green_grape_jam_jar
+> item replace entity @s inventory.4 with vintagedelight:mulberry_jam_jar
+> item replace entity @s inventory.5 with vintagedelight:pepper_jam_jar
+> item replace entity @s inventory.6 with vintagedelight:raspberry_jam_jar
+> item replace entity @s inventory.7 with vintagedelight:red_grape_jam_jar
+> item replace entity @s inventory.8 with vintagedelight:salmonberry_jam_jar
+> item replace entity @s inventory.9 with vintagedelight:strawberry_jam_jar
+> item replace entity @s inventory.10 with vintagedelight:empty_mason_jar
+> item replace entity @s inventory.11 with vintagedelight:honey_jar
+> item replace entity @s inventory.12 with vintagedelight:nut_mash_jar
+> item replace entity @s inventory.13 with vintagedelight:nut_milk_jar
+> item replace entity @s inventory.14 with vintagedelight:relish_jar
+> item replace entity @s inventory.15 with vintagedelight:vinegar_jar
+> item replace entity @s inventory.16 with vintagedelight:cherry_jam_block
+> item replace entity @s inventory.17 with vintagedelight:cherry_jello_block
+> item replace entity @s inventory.18 with creativedelight:melon_smoothie
+> item replace entity @s inventory.19 with creativedelight:mixed_berry_smoothie
+> item replace entity @s inventory.20 with creativedelight:cherry_smoothie
+> item replace entity @s inventory.21 with creativedelight:chorus_smoothie
+> item replace entity @s inventory.22 with creativedelight:glowberry_smoothie
+> item replace entity @s inventory.23 with creativedelight:pear_smoothie
+> item replace entity @s inventory.24 with creativedelight:orange_mango_smoothie
+> item replace entity @s inventory.25 with creativedelight:hawberry_smoothie
+> item replace entity @s inventory.26 with creativedelight:cran_apple_smoothie
+> item replace entity @s hotbar.0 with miners_delight:sticky_basket
+> item replace entity @s hotbar.1 with miners_delight:baked_cave_carrot
+> item replace entity @s hotbar.2 with corn_delight:corn
+> item replace entity @s hotbar.3 with creativedelight:corn_popsicle
+> item replace entity @s hotbar.4 with creativedelight:cob_pipe
+> item replace entity @s hotbar.5 with creativedelight:duck_egg_crate
+> item replace entity @s hotbar.6 with creativedelight:goose_egg_crate
+> item replace entity @s hotbar.7 with creativedelight:duck_nest
+> item replace entity @s hotbar.8 with creativedelight:emu_nest
+do {"wait": 20}
+do {"jei_search": ""}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 10}]
+shot jam_smoothie_art
+do {"slot_item": 9, "expect": " vintagedelight:ancient_fruit_jam_jar x"}
+do {"slot_item": 44, "expect": " creativedelight:emu_nest x"}
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> fill 98080 119 0 98095 119 15 minecraft:air
+> forceload remove 98080 0 98095 15
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+reject Unknown item '
+look ten jam jars, each in its fruit color, then the older jars in the same mason jar shape; jam block (swirl) and jello block (framed squares) in cherry red; nine smoothies (placeholder sprite allowed); Sticky Basket and Baked Cave Carrot in the older 1.1.2 look; corn items, crates and nests textured; no purple-black square
+
+## CQ-CP-09 | Can art: the cans of the 2026-10 builds and later merges show their sprites
+@group client
+@client true
+@commands survival inventory filled with the items, one shot
+@pass every can is in the inventory; LOOK: as the look line says (TODO cans/canning #12, cans/canning #14, cans/canning #16, food/types-and-tuning #2)
+@fails missing-texture square: the item model or its PNG in `kubejs/assets` or the member jar; the wrong art: the survivor of the merge list or the texture override
+@from can_parity.md CP-19
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> forceload add 98120 0 98135 15
+do {"wait": 20}
+> fill 98120 120 0 98135 126 15 minecraft:air
+> fill 98120 119 0 98135 119 15 minecraft:smooth_stone
+> tp @s 98128.5 120 8.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> effect clear @s
+> gamemode survival @s
+> item replace entity @s inventory.0 with creativedelight:canned_pear_with_rock_sugar
+> item replace entity @s inventory.1 with creativedelight:canned_creamed_corn
+> item replace entity @s inventory.2 with creativedelight:canned_dough
+> item replace entity @s inventory.3 with creativedelight:canned_sweet_berry_pie_filling
+> item replace entity @s inventory.4 with creativedelight:canned_potato_noodles
+> item replace entity @s inventory.5 with creativedelight:canned_cheesy_pasta
+> item replace entity @s inventory.6 with creativedelight:canned_mashed_potatoes
+> item replace entity @s inventory.7 with creativedelight:canned_mashed_sweet_potatoes
+> item replace entity @s inventory.8 with creativedelight:canned_cantaloupe
+> item replace entity @s inventory.9 with creativedelight:canned_pear
+> item replace entity @s inventory.10 with creativedelight:canned_cactus_soup
+> item replace entity @s inventory.11 with creativedelight:canned_beef_stew
+> item replace entity @s inventory.12 with creativedelight:canned_bone_broth
+> item replace entity @s inventory.13 with creativedelight:canned_bayberry_soup
+> item replace entity @s inventory.14 with creativedelight:canned_nachos
+> item replace entity @s inventory.15 with creativedelight:canned_coffee_berries
+> item replace entity @s inventory.16 with creativedelight:canned_golden_cookie
+> item replace entity @s inventory.17 with creativedelight:canned_tortilla_chip
+> item replace entity @s inventory.18 with canned_goods:canned_beef
+> item replace entity @s inventory.19 with canned_goods:canned_cake
+> item replace entity @s inventory.20 with canned_goods:canned_cookies
+> item replace entity @s inventory.21 with canned_goods:canned_golden_apples
+> item replace entity @s inventory.22 with canned_goods:canned_apples
+do {"wait": 20}
+do {"jei_search": ""}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 10}]
+shot can_art
+do {"slot_item": 9, "expect": " creativedelight:canned_pear_with_rock_sugar x"}
+do {"slot_item": 31, "expect": " canned_goods:canned_apples x"}
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> fill 98120 119 0 98135 119 15 minecraft:air
+> forceload remove 98120 0 98135 15
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+reject Unknown item '
+look every can shows a can sprite with its own label or family sprite, no purple-black square
+
+## CQ-FF-23 | Placed food blocks: seven dough blocks, gingerbread, powdered sugar, crates, popcorn boxes, Sweet Potato Pancakes, golden cakes
+@group client
+@client true
+@commands blocks placed on an own platform, shots
+@pass the crosshair is on the placed pancakes; LOOK: as the look line says (TODO baking/baked-goods #27, food/placeable #4, baking-types-and-bakeware #1, dishes/ingredients #16, creativedelight/members #25, mobs/nests #1, creativedelight/members #30, creativedelight/members #50)
+@fails missing or wrong block model: the blockstate or model of that block in `kubejs/assets` or its member jar
+@from oven.md OV-35, CQ-PCK-01, CQ-FF-06, CQ-GLD-01 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98160 0 98183 23
+do {"wait": 20}
+> fill 98160 119 0 98182 129 22 minecraft:air
+> fill 98160 119 0 98182 119 22 minecraft:smooth_stone
+> tp @s 98171 121 3
+do {"wait": "chunks"}
+> setblock 98162 120 11 create_compressed:dough_block
+> setblock 98164 120 11 creativedelight:gingerdough_block
+> setblock 98166 120 11 creativedelight:cookie_dough_block
+> setblock 98168 120 11 creativedelight:sweet_potato_dough_block
+> setblock 98170 120 11 creativedelight:oat_dough_block
+> setblock 98172 120 11 creativedelight:cucumber_dough_block
+> setblock 98174 120 11 creativedelight:sourdough_block
+> setblock 98176 120 11 create_confectionery:gingerbread_block
+> setblock 98178 120 11 creativedelight:powdered_sugar_block
+> setblock 98162 120 7 rusticdelight:calamari_crate
+> setblock 98164 120 7 rusticdelight:glowing_calamari_crate
+> setblock 98166 120 7 creativedelight:duck_egg_crate
+> setblock 98168 120 7 creativedelight:goose_egg_crate
+> setblock 98170 120 7 corn_delight:popcorn_box
+> setblock 98172 120 7 creativedelight:cheese_popcorn_box
+> setblock 98174 120 7 creativedelight:placed_sweet_potato_pancakes
+> setblock 98176 120 7 goldenfood:golden_cake
+> setblock 98178 120 7 goldenfood:enchanted_golden_cake
+do [{"look": {"from": "98167 123 4", "at": "98167 120 8"}}, {"wait": 20}]
+shot blocks_left
+do [{"look": {"from": "98175 123 4", "at": "98175 120 8"}}, {"wait": 20}]
+shot blocks_right
+do [{"look": {"from": "98174 122.4 5.5", "at": "98174 120 7"}}, {"wait": 20}]
+do {"target": true, "expect": "creativedelight:placed_sweet_potato_pancakes"}
+shot wthit_pancakes
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98160,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98160 119 0 98182 129 22 minecraft:air
+> forceload remove 98160 0 98183 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look back row: seven dough blocks, each in its dough's color, the Gingerbread Block and the grainy Powdered Sugar block; front row: two calamari crates (one glowing look), duck and goose egg crates, Corn Delight's popcorn box and the Cheese one in the same shape, the pancakes in a bowl with a pancake-colored top, two golden cakes (the second with glint if the block has one); wthit_pancakes: WTHIT reads "Placed Sweet Potato Pancakes"; no purple-black block
+
+## CQ-PJL-10 | Placed jam line: ten jars at four per block, jam and jello blocks, Fruits Delight jams as mason jars
+@group client
+@client true
+@commands blocks placed on an own platform, shots
+@pass all blocks placed; LOOK: as the look line says (TODO dishes/jams #8, dishes/jams #4)
+@fails missing or wrong block model: the blockstate or model of that block in `kubejs/assets` or its member jar
+@from recipes_cooking.md RC-184, CQ-PJL-06, CQ-PJL-07 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98200 0 98223 23
+do {"wait": 20}
+> fill 98200 119 0 98222 129 22 minecraft:air
+> fill 98200 119 0 98222 119 22 minecraft:smooth_stone
+> tp @s 98211 121 3
+do {"wait": "chunks"}
+> setblock 98201 120 7 vintagedelight:ancient_fruit_jam_jar[jars=4]
+> setblock 98203 120 7 vintagedelight:banana_jam_jar[jars=4]
+> setblock 98205 120 7 vintagedelight:cherry_jam_jar[jars=4]
+> setblock 98207 120 7 vintagedelight:green_grape_jam_jar[jars=4]
+> setblock 98209 120 7 vintagedelight:mulberry_jam_jar[jars=4]
+> setblock 98211 120 7 vintagedelight:pepper_jam_jar[jars=4]
+> setblock 98213 120 7 vintagedelight:raspberry_jam_jar[jars=4]
+> setblock 98215 120 7 vintagedelight:red_grape_jam_jar[jars=4]
+> setblock 98217 120 7 vintagedelight:salmonberry_jam_jar[jars=4]
+> setblock 98219 120 7 vintagedelight:strawberry_jam_jar[jars=4]
+> setblock 98201 120 10 vintagedelight:ancient_fruit_jam_block
+> setblock 98203 120 10 vintagedelight:banana_jam_block
+> setblock 98205 120 10 vintagedelight:cherry_jam_block
+> setblock 98207 120 10 vintagedelight:green_grape_jam_block
+> setblock 98209 120 10 vintagedelight:mulberry_jam_block
+> setblock 98211 120 10 vintagedelight:pepper_jam_block
+> setblock 98213 120 10 vintagedelight:raspberry_jam_block
+> setblock 98215 120 10 vintagedelight:red_grape_jam_block
+> setblock 98217 120 10 vintagedelight:salmonberry_jam_block
+> setblock 98219 120 10 vintagedelight:strawberry_jam_block
+> setblock 98201 122 12 vintagedelight:ancient_fruit_jello_block
+> setblock 98203 122 12 vintagedelight:banana_jello_block
+> setblock 98205 122 12 vintagedelight:cherry_jello_block
+> setblock 98207 122 12 vintagedelight:green_grape_jello_block
+> setblock 98209 122 12 vintagedelight:mulberry_jello_block
+> setblock 98211 122 12 vintagedelight:pepper_jello_block
+> setblock 98213 122 12 vintagedelight:raspberry_jello_block
+> setblock 98215 122 12 vintagedelight:red_grape_jello_block
+> setblock 98217 122 12 vintagedelight:salmonberry_jello_block
+> setblock 98219 122 12 vintagedelight:strawberry_jello_block
+> setblock 98201 120 5 vintagedelight:fd_apple_jam_jar
+> setblock 98203 120 5 vintagedelight:fd_glowberry_jam_jar
+> setblock 98205 120 5 vintagedelight:fd_sweetberry_jam_jar
+> setblock 98207 120 5 vintagedelight:fd_orange_jam_jar
+do [{"look": {"from": "98206 122.6 2", "at": "98206 120.4 8"}}, {"wait": 20}]
+shot jam_left
+do [{"look": {"from": "98215 122.6 2", "at": "98215 120.4 8"}}, {"wait": 20}]
+shot jam_right
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98200,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98200 119 0 98222 129 22 minecraft:air
+> forceload remove 98200 0 98223 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look front: four Fruits Delight jams (apple, glow berry, sweet berry, orange) as mason jars with their jam color; then ten jam kinds, four mason jars each, filled in the fruit's color; behind: jam blocks with a swirl, on top row jello blocks with framed squares, cherry dark red, red grape deep purple, salmonberry orange; no purple-black
+
+## CQ-PSF-02 | Melon, pumpkin and cantaloupe stems bend to the three fruits they grew and not to a hand-placed one
+@group client
+@client true
+@commands blocks placed on an own platform, shots
+@pass the stem states hold east=true, west=false after placement; LOOK: as the look line says (TODO farming/crops #20)
+@fails `kubejs/assets/minecraft/blockstates/attached_*_stem.json` or the cantaloupe one; the state reset on placement: the stem's updateShape rule
+@from CQ-PSF-01 (user_checks.md), crops.md CR-103
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98240 0 98263 23
+do {"wait": 20}
+> fill 98240 119 0 98262 129 22 minecraft:air
+> fill 98240 119 0 98262 119 22 minecraft:smooth_stone
+> tp @s 98251 121 3
+do {"wait": "chunks"}
+> setblock 98244 119 10 minecraft:farmland[moisture=7]
+> setblock 98244 120 9 minecraft:melon
+> setblock 98245 120 10 minecraft:melon
+> setblock 98244 120 11 minecraft:melon
+> setblock 98243 120 10 minecraft:melon
+> setblock 98244 120 10 minecraft:attached_melon_stem[facing=north,north=true,east=true,south=true,west=false]
+> setblock 98250 119 10 minecraft:farmland[moisture=7]
+> setblock 98250 120 9 minecraft:pumpkin
+> setblock 98251 120 10 minecraft:pumpkin
+> setblock 98250 120 11 minecraft:pumpkin
+> setblock 98249 120 10 minecraft:pumpkin
+> setblock 98250 120 10 minecraft:attached_pumpkin_stem[facing=north,north=true,east=true,south=true,west=false]
+> setblock 98256 119 10 minecraft:farmland[moisture=7]
+> setblock 98256 120 9 fruitsdelight:hamimelon
+> setblock 98257 120 10 fruitsdelight:hamimelon
+> setblock 98256 120 11 fruitsdelight:hamimelon
+> setblock 98255 120 10 fruitsdelight:hamimelon
+> setblock 98256 120 10 fruitsdelight:attached_hamimelon_stem[facing=north,north=true,east=true,south=true,west=false]
+> execute if block 98244 120 10 minecraft:attached_melon_stem[east=true,west=false] run say PSF02 melon kept
+> execute if block 98250 120 10 minecraft:attached_pumpkin_stem[east=true,west=false] run say PSF02 pumpkin kept
+> execute if block 98256 120 10 fruitsdelight:attached_hamimelon_stem[east=true,west=false] run say PSF02 cantaloupe kept
+do [{"look": {"from": "98244 124.6 7.6", "at": "98244 120 10"}}, {"wait": 20}]
+shot stem_melon
+do [{"look": {"from": "98250 124.6 7.6", "at": "98250 120 10"}}, {"wait": 20}]
+shot stem_pumpkin
+do [{"look": {"from": "98256 124.6 7.6", "at": "98256 120 10"}}, {"wait": 20}]
+shot stem_cantaloupe
+expect PSF02 melon kept
+expect PSF02 pumpkin kept
+expect PSF02 cantaloupe kept
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98240,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98240 119 0 98262 129 22 minecraft:air
+> forceload remove 98240 0 98263 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look in each shot three bent stems reach the north, east and south fruit, none the west one (left or right in the picture, the side with a gap), no missing-model cube
+
+## CQ-FAU-03 | Faucet touches a jar, a kettle and a cooking pot; a hung skillet sits flush on all four wall faces
+@group client
+@client true
+@commands blocks placed on an own platform, shots
+@pass all blocks placed; LOOK: as the look line says (TODO cooking/kitchen #26, cooking/kitchen #39)
+@fails `FaucetFitModel` not applied; `models/block/hanging_skillet.json`
+@from CQ-FAU-01, CQ-FCB-06 (user_checks.md), kitchen.md KT-28
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98280 0 98303 23
+do {"wait": 20}
+> fill 98280 119 0 98302 129 22 minecraft:air
+> fill 98280 119 0 98302 119 22 minecraft:smooth_stone
+> tp @s 98291 121 3
+do {"wait": "chunks"}
+> setblock 98283 120 9 minecraft:stone
+> setblock 98283 121 9 supplementaries:jar
+> setblock 98283 121 8 supplementaries:faucet[facing=north]
+> setblock 98286 120 9 minecraft:stone
+> setblock 98286 121 9 farmersrespite:kettle[facing=north]
+> setblock 98286 121 8 supplementaries:faucet[facing=north]
+> setblock 98289 120 9 minecraft:stone
+> setblock 98289 121 9 farmersdelight:cooking_pot[facing=north]
+> setblock 98289 121 8 supplementaries:faucet[facing=north]
+> setblock 98292 120 9 minecraft:stone
+> setblock 98292 121 9 minecraft:stone
+> setblock 98292 121 8 supplementaries:faucet[facing=north]
+> fill 98297 120 9 98297 122 9 minecraft:stone
+> setblock 98297 121 8 farmersdelight:hanging_skillet[facing=north]
+> setblock 98297 121 10 farmersdelight:hanging_skillet[facing=south]
+> setblock 98298 121 9 farmersdelight:hanging_skillet[facing=east]
+> setblock 98296 121 9 farmersdelight:hanging_skillet[facing=west]
+do [{"look": {"from": "98287.5 122.4 5", "at": "98287.5 121.4 9"}}, {"wait": 20}]
+shot faucets_front
+do [{"look": {"from": "98281 122 7", "at": "98286 121.4 9"}}, {"wait": 20}]
+shot faucets_side
+do [{"look": {"from": "98295 122.6 6.5", "at": "98297 121.4 9"}}, {"wait": 20}]
+shot skillets_nw
+do [{"look": {"from": "98299 122.6 11.5", "at": "98297 121.4 9"}}, {"wait": 20}]
+shot skillets_se
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98280,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98280 119 0 98302 129 22 minecraft:air
+> forceload remove 98280 0 98303 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look faucets_side: each faucet meets the side of the jar, kettle and pot with no gap (the stone one is the reference); skillets: handle up, pan flush on the wall on all four faces, textured. The stream over a carpet or pot stays on CQ-FAU-02
+
+## CQ-VB-56 | Vinery Grass Slab has the same green as the grass block beside it
+@group client
+@client true
+@commands blocks placed on an own platform, shots
+@pass slabs placed; LOOK: as the look line says (TODO alcohol/vineryport #6)
+@fails `vinery:grass_slab` missing from `#c:blendable_blocks` (`blocktags.js`) or its tint handler
+@from alcohol.md
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98320 0 98343 23
+do {"wait": 20}
+> fill 98320 119 0 98342 129 22 minecraft:air
+> fill 98320 119 0 98342 119 22 minecraft:grass_block
+> tp @s 98331 121 3
+do {"wait": "chunks"}
+> fill 98327 119 8 98330 119 13 vinery:grass_slab[type=double]
+> fill 98332 120 8 98334 120 11 vinery:grass_slab[type=bottom]
+do [{"look": {"from": "98329 124 4", "at": "98330 119 10"}}, {"wait": 20}]
+shot grass_slab
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98320,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98320 119 0 98342 129 22 minecraft:air
+> forceload remove 98320 0 98343 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look the 4 x 6 patch of double slabs cannot be told from the grass around it by its top color, and the bottom slabs on top have the same green
+
+## CQ-STD-13 | Storage Delight half cabinets: placed closed and open, against the wall, side view, item icons
+@group client
+@client true
+@commands blocks placed on an own platform, shots
+@pass all sixteen placed; LOOK: as the look line says (TODO kitchen #41)
+@fails missing or wrong block model: the blockstate or model of that block in `kubejs/assets` or its member jar
+@from CQ-STD-02 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98360 0 98383 23
+do {"wait": 20}
+> fill 98360 119 0 98382 129 22 minecraft:air
+> fill 98360 119 0 98382 119 22 minecraft:smooth_stone
+> tp @s 98371 121 3
+do {"wait": "chunks"}
+> fill 98362 120 11 98378 123 11 minecraft:white_concrete
+> setblock 98363 120 10 storagedelight:oak_half_cabinet_with_glass_doors[facing=north,open=false]
+> setblock 98365 120 10 storagedelight:oak_single_door_half_cabinet[facing=north,open=false]
+> setblock 98367 120 10 storagedelight:oak_half_cabinet_with_polished_blackstone_countertop[facing=north,open=false]
+> setblock 98369 120 10 storagedelight:spruce_half_cabinet_with_polished_tuff_countertop[facing=north,open=false]
+> setblock 98371 120 10 storagedelight:birch_half_cabinet_with_stone_bricks_countertop[facing=north,open=false]
+> setblock 98373 120 10 storagedelight:bamboo_half_cabinet_with_glass_doors[facing=north,open=false]
+> setblock 98375 120 10 storagedelight:bamboo_single_door_half_cabinet[facing=north,open=false]
+> setblock 98377 120 10 storagedelight:crimson_half_cabinet_with_polished_diorite_countertop[facing=north,open=false]
+> setblock 98363 122 10 storagedelight:oak_half_cabinet_with_glass_doors[facing=north,open=true]
+> setblock 98365 122 10 storagedelight:oak_single_door_half_cabinet[facing=north,open=true]
+> setblock 98367 122 10 storagedelight:oak_half_cabinet_with_polished_blackstone_countertop[facing=north,open=true]
+> setblock 98369 122 10 storagedelight:spruce_half_cabinet_with_polished_tuff_countertop[facing=north,open=true]
+> setblock 98371 122 10 storagedelight:birch_half_cabinet_with_stone_bricks_countertop[facing=north,open=true]
+> setblock 98373 122 10 storagedelight:bamboo_half_cabinet_with_glass_doors[facing=north,open=true]
+> setblock 98375 122 10 storagedelight:bamboo_single_door_half_cabinet[facing=north,open=true]
+> setblock 98377 122 10 storagedelight:crimson_half_cabinet_with_polished_diorite_countertop[facing=north,open=true]
+> item replace entity @s hotbar.0 with storagedelight:oak_half_cabinet_with_glass_doors
+> item replace entity @s hotbar.1 with storagedelight:oak_single_door_half_cabinet
+> item replace entity @s hotbar.2 with storagedelight:oak_half_cabinet_with_polished_blackstone_countertop
+> item replace entity @s hotbar.3 with storagedelight:spruce_half_cabinet_with_polished_tuff_countertop
+> item replace entity @s hotbar.4 with storagedelight:birch_half_cabinet_with_stone_bricks_countertop
+> item replace entity @s hotbar.5 with storagedelight:bamboo_half_cabinet_with_glass_doors
+> item replace entity @s hotbar.6 with storagedelight:bamboo_single_door_half_cabinet
+> item replace entity @s hotbar.7 with storagedelight:crimson_half_cabinet_with_polished_diorite_countertop
+do [{"look": {"from": "98370 123 4", "at": "98370 121.5 10"}}, {"wait": 20}]
+shot cabinets_front
+do [{"look": {"from": "98361 122 8", "at": "98365 121 10"}}, {"wait": 20}]
+shot cabinets_side
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98360,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98360 119 0 98382 129 22 minecraft:air
+> forceload remove 98360 0 98383 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look front: closed row below, open row above, each with the whole cabinet front of its wood and countertop; side: each fills only the back half of its block, against the wall; hotbar icons centered; no purple
+
+## CQ-KT-37 | Spice racks and tool racks in all 20 woods on a wall
+@group client
+@client true
+@commands blocks placed on an own platform, shots
+@pass all 40 placed; LOOK: as the look line says (TODO cooking/kitchen #22, cooking/kitchen #23)
+@fails CD cookingforblockheads compartment `RackWoods` textures or generated models
+@from kitchen.md KT-22
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98400 0 98423 23
+do {"wait": 20}
+> fill 98400 119 0 98422 129 22 minecraft:air
+> fill 98400 119 0 98422 119 22 minecraft:smooth_stone
+> tp @s 98411 121 3
+do {"wait": "chunks"}
+> fill 98401 120 11 98421 126 11 minecraft:white_concrete
+> setblock 98401 124 10 creativedelight:oak_spice_rack[facing=north]
+> setblock 98403 124 10 creativedelight:spruce_spice_rack[facing=north]
+> setblock 98405 124 10 creativedelight:birch_spice_rack[facing=north]
+> setblock 98407 124 10 creativedelight:jungle_spice_rack[facing=north]
+> setblock 98409 124 10 creativedelight:acacia_spice_rack[facing=north]
+> setblock 98411 124 10 creativedelight:dark_oak_spice_rack[facing=north]
+> setblock 98413 124 10 creativedelight:mangrove_spice_rack[facing=north]
+> setblock 98415 124 10 creativedelight:crimson_spice_rack[facing=north]
+> setblock 98417 124 10 creativedelight:warped_spice_rack[facing=north]
+> setblock 98419 124 10 creativedelight:twisted_spice_rack[facing=north]
+> setblock 98401 122 10 creativedelight:dreamwood_spice_rack[facing=north]
+> setblock 98403 122 10 creativedelight:livingwood_spice_rack[facing=north]
+> setblock 98405 122 10 creativedelight:smoked_spice_rack[facing=north]
+> setblock 98407 122 10 creativedelight:treated_wood_spice_rack[facing=north]
+> setblock 98409 122 10 creativedelight:vertical_treated_wood_spice_rack[facing=north]
+> setblock 98411 122 10 creativedelight:rubberwood_spice_rack[facing=north]
+> setblock 98413 122 10 creativedelight:ancient_spice_rack[facing=north]
+> setblock 98415 122 10 creativedelight:azalea_spice_rack[facing=north]
+> setblock 98417 122 10 creativedelight:bamboo_spice_rack[facing=north]
+> setblock 98419 122 10 creativedelight:driftwood_spice_rack[facing=north]
+> setblock 98402 124 10 creativedelight:oak_tool_rack[facing=north]
+> setblock 98404 124 10 creativedelight:spruce_tool_rack[facing=north]
+> setblock 98406 124 10 creativedelight:birch_tool_rack[facing=north]
+> setblock 98408 124 10 creativedelight:jungle_tool_rack[facing=north]
+> setblock 98410 124 10 creativedelight:acacia_tool_rack[facing=north]
+> setblock 98412 124 10 creativedelight:dark_oak_tool_rack[facing=north]
+> setblock 98414 124 10 creativedelight:mangrove_tool_rack[facing=north]
+> setblock 98416 124 10 creativedelight:crimson_tool_rack[facing=north]
+> setblock 98418 124 10 creativedelight:warped_tool_rack[facing=north]
+> setblock 98420 124 10 creativedelight:twisted_tool_rack[facing=north]
+> setblock 98402 122 10 creativedelight:dreamwood_tool_rack[facing=north]
+> setblock 98404 122 10 creativedelight:livingwood_tool_rack[facing=north]
+> setblock 98406 122 10 creativedelight:smoked_tool_rack[facing=north]
+> setblock 98408 122 10 creativedelight:treated_wood_tool_rack[facing=north]
+> setblock 98410 122 10 creativedelight:vertical_treated_wood_tool_rack[facing=north]
+> setblock 98412 122 10 creativedelight:rubberwood_tool_rack[facing=north]
+> setblock 98414 122 10 creativedelight:ancient_tool_rack[facing=north]
+> setblock 98416 122 10 creativedelight:azalea_tool_rack[facing=north]
+> setblock 98418 122 10 creativedelight:bamboo_tool_rack[facing=north]
+> setblock 98420 122 10 creativedelight:driftwood_tool_rack[facing=north]
+do [{"look": {"from": "98406 123.5 5", "at": "98406 123 10"}}, {"wait": 20}]
+shot racks_left
+do [{"look": {"from": "98416 123.5 5", "at": "98416 123 10"}}, {"wait": 20}]
+shot racks_right
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98400,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98400 119 0 98422 129 22 minecraft:air
+> forceload remove 98400 0 98423 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look spice rack and tool rack alternate; every pair is in its own wood (top row oak to twisted, right to left as seen; second row dreamwood to driftwood); no purple-black, none flat against the wrong side
+
+## CQ-FO-79 | Whale Oil Lamp: standing and hanging, lit and unlit, waterlogged
+@group client
+@client true
+@commands blocks placed on an own platform, shots
+@pass the lit lamp stays lit; LOOK: as the look line says (TODO dairy-fats-and-batter #1, dairy-fats-and-batter #3)
+@fails `WhaleOilLampBlock` LIT state, light level, models `creativedelight:block/whale_oil_lamp(_hanging)`
+@from CQ-FO-63 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set midnight
+> gamemode creative @s
+> forceload add 98440 0 98463 23
+do {"wait": 20}
+> fill 98440 119 0 98462 129 22 minecraft:air
+> fill 98440 119 0 98462 119 22 minecraft:smooth_stone
+> tp @s 98451 121 3
+do {"wait": "chunks"}
+> fill 98443 123 9 98455 123 9 minecraft:stone
+> setblock 98444 120 9 creativedelight:whale_oil_lamp[hanging=false,lit=false]
+> setblock 98448 120 9 creativedelight:whale_oil_lamp[hanging=false,lit=true]
+> setblock 98452 122 9 creativedelight:whale_oil_lamp[hanging=true,lit=true]
+> setblock 98455 122 9 creativedelight:whale_oil_lamp[hanging=true,lit=false]
+do [{"look": {"from": "98449 122 4", "at": "98449 121 9"}}, {"wait": 20}]
+shot lamps_night
+> execute if block 98448 120 9 creativedelight:whale_oil_lamp[lit=true] run say FO79 lit
+expect FO79 lit
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98440,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98440 119 0 98462 129 22 minecraft:air
+> forceload remove 98440 0 98463 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look night: the second and third lamp light the floor like a lantern, the first and last are dark; stand and chain as a vanilla lantern (texture placeholder allowed)
+
+## CQ-DDP-04 | Display Delight member: plated foods, flames over Blazing Chili, steam over Hot Cocoa
+@group client
+@client true
+@commands blocks placed on an own platform, shots
+@pass the crosshair is on the placed Beef Stew; LOOK: as the look line says (TODO creativedelight/members #35)
+@fails missing or wrong block model: the blockstate or model of that block in `kubejs/assets` or its member jar
+@from display_delight.md DDP-07, CQ-DDP-01 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98480 0 98503 23
+do {"wait": 20}
+> fill 98480 119 0 98502 129 22 minecraft:air
+> fill 98480 119 0 98502 119 22 minecraft:smooth_stone
+> tp @s 98491 121 3
+do {"wait": "chunks"}
+> setblock 98483 120 8 displaydelight:beef_stew
+> setblock 98486 120 8 displaydelight:plated_hamburger
+> setblock 98489 120 8 displaydelight:fr_blazing_chili
+> setblock 98492 120 8 displaydelight:hot_cocoa
+> setblock 98495 120 8 displaydelight:bnc_cheesy_pasta
+do [{"look": {"from": "98489 121.8 5", "at": "98489 120.2 8"}}, {"wait": 20}]
+do {"wait": 60}
+shot plates_a
+do {"wait": 15}
+shot plates_b
+do [{"look": {"from": "98483 121.8 6", "at": "98483 120 8"}}, {"wait": 20}]
+do {"target": true, "expect": "displaydelight:beef_stew"}
+shot wthit_beef_stew
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98480,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98480 119 0 98502 129 22 minecraft:air
+> forceload remove 98480 0 98503 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look Beef Stew bowl, Hamburger on a plate, Blazing Chili with small flames, Hot Cocoa with steam, Cheesy Fish Pasta; particles in at least one of plates_a / plates_b; wthit_beef_stew names "Placed Beef Stew"
+
+## CQ-WL-43 | WTHIT lines: growth on hemp, a berry bush, cabbages and the Cantaloupe Stem; the handle line on kettle and pot; Rock Salt Block and Powdered Sugar names
+@group client
+@client true
+@commands eight blocks, the crosshair on each, a shot of the WTHIT box
+@pass the crosshair is on each named block; LOOK: as the look line says (TODO creativedelight/qol #6, cooking/kitchen #30, merges/fruit #1, tooling/scratch-1115-follow-ups #21, dishes/ingredients #16)
+@fails CD `compat/wthit/WthitCropGrowth`, `WthitCookwareToggle`, lang keys of the block
+@from creative_delight.md CDQ-07, CQ-SALT2-02, CQ-FO-61 (user_checks.md), item_merges.md MG-44
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98520 0 98543 23
+do {"wait": 20}
+> fill 98520 119 0 98542 129 22 minecraft:air
+> fill 98520 119 0 98542 119 22 minecraft:smooth_stone
+> tp @s 98531 121 3
+do {"wait": "chunks"}
+> setblock 98522 119 9 minecraft:farmland[moisture=7]
+> setblock 98522 120 9 immersiveengineering:hemp[growth=bottom0]
+> setblock 98524 119 9 minecraft:grass_block
+> setblock 98524 120 9 minecraft:sweet_berry_bush[age=1]
+> setblock 98526 119 9 minecraft:farmland[moisture=7]
+> setblock 98526 120 9 farmersdelight:cabbages[age=3]
+> setblock 98528 119 9 minecraft:farmland[moisture=7]
+> setblock 98528 120 9 fruitsdelight:hamimelon_stem[age=3]
+> setblock 98530 120 9 farmersrespite:kettle[facing=north]
+> setblock 98532 120 9 farmersdelight:cooking_pot[facing=north]
+> setblock 98534 120 9 hearthandharvest:placed_rock_salt_block
+> setblock 98536 120 9 creativedelight:powdered_sugar_block
+do [{"look": {"from": "98522 121.62 7", "at": "98522 120.2 9"}}, {"wait": 20}]
+do {"target": true, "expect": "immersiveengineering:hemp"}
+shot wthit_hemp
+do [{"look": {"from": "98524 121.62 7", "at": "98524 120.2 9"}}, {"wait": 20}]
+do {"target": true, "expect": "minecraft:sweet_berry_bush"}
+shot wthit_sweet_berries
+do [{"look": {"from": "98526 121.62 7", "at": "98526 120.2 9"}}, {"wait": 20}]
+do {"target": true, "expect": "farmersdelight:cabbages"}
+shot wthit_cabbages
+do [{"look": {"from": "98528 121.62 7", "at": "98528 120.1 9"}}, {"wait": 20}]
+do {"target": true, "expect": "fruitsdelight:hamimelon_stem"}
+shot wthit_cantaloupe_stem
+do [{"look": {"from": "98530 121.62 7", "at": "98530 120.2 9"}}, {"wait": 20}]
+do {"target": true, "expect": "farmersrespite:kettle"}
+shot wthit_kettle
+do [{"look": {"from": "98532 121.62 7", "at": "98532 120.2 9"}}, {"wait": 20}]
+do {"target": true, "expect": "farmersdelight:cooking_pot"}
+shot wthit_cooking_pot
+do [{"look": {"from": "98534 121.62 7", "at": "98534 120.2 9"}}, {"wait": 20}]
+do {"target": true, "expect": "hearthandharvest:placed_rock_salt_block"}
+shot wthit_rock_salt
+do [{"look": {"from": "98536 121.62 7", "at": "98536 120.2 9"}}, {"wait": 20}]
+do {"target": true, "expect": "creativedelight:powdered_sugar_block"}
+shot wthit_powdered_sugar
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98520,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98520 119 0 98542 129 22 minecraft:air
+> forceload remove 98520 0 98543 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look hemp, sweet_berries, cabbages: a "Growth: N%" line; cantaloupe_stem: named Cantaloupe Stem; kettle, cooking_pot: "Punch to toggle handle"; rock_salt: named Rock Salt Block; powdered_sugar: named Powdered Sugar, not Snow
+
+## CQ-BOT-04 | Plants in botany pots: the lemon tree shows its lower half, nothing floats, no missing model
+@group client
+@client true
+@commands four pots filled by real-player uses (soil, then seed); a shot early and after a minute
+@pass each pot holds the seed it was given; LOOK: as the look line says (TODO farming/trees #6, farming/crops #36, crops #59)
+@fails `kubejs/data/*/recipes/botanypots/*.json` display block or property
+@from botany_pots.md BOT-06, CQ-BOT-01 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98560 0 98583 23
+do {"wait": 20}
+> fill 98560 119 0 98582 129 22 minecraft:air
+> fill 98560 119 0 98582 119 22 minecraft:smooth_stone
+> tp @s 98571 121 3
+do {"wait": "chunks"}
+> setblock 98563 120 8 botanypots:terracotta_botany_pot
+> setblock 98566 120 8 botanypots:terracotta_botany_pot
+> setblock 98569 120 8 botanypots:terracotta_botany_pot
+> setblock 98572 120 8 botanypots:terracotta_botany_pot
+do [{"look": {"from": "98563 122 6", "at": "98563 120.2 8"}}, {"wait": 5}]
+> item replace entity @s weapon.mainhand with minecraft:dirt 2
+do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
+> item replace entity @s weapon.mainhand with fruitsdelight:lemon_seeds 2
+do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
+do [{"look": {"from": "98566 122 6", "at": "98566 120.2 8"}}, {"wait": 5}]
+> item replace entity @s weapon.mainhand with minecraft:dirt 2
+do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
+> item replace entity @s weapon.mainhand with veggiesdelight:broccoli_seeds 2
+do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
+do [{"look": {"from": "98569 122 6", "at": "98569 120.2 8"}}, {"wait": 5}]
+> item replace entity @s weapon.mainhand with minecraft:dirt 2
+do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
+> item replace entity @s weapon.mainhand with veggiesdelight:garlic_clove 2
+do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
+do [{"look": {"from": "98572 122 6", "at": "98572 120.2 8"}}, {"wait": 5}]
+> item replace entity @s weapon.mainhand with minecraft:end_stone 2
+do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
+> item replace entity @s weapon.mainhand with ends_delight:chorus_succulent 2
+do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
+> clear @s
+do {"wait": 100}
+do [{"look": {"from": "98567.5 122 5", "at": "98567.5 120.4 8"}}, {"wait": 20}]
+shot pots_young
+do {"wait": 600}
+do {"wait": 600}
+shot pots_later
+> cdevtest be 98563 120 8
+> cdevtest be 98566 120 8
+> cdevtest be 98569 120 8
+> cdevtest be 98572 120 8
+expect verb=be .*fruitsdelight:lemon_seeds
+expect verb=be .*veggiesdelight:broccoli_seeds
+expect verb=be .*veggiesdelight:garlic_clove
+expect verb=be .*ends_delight:chorus_succulent
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98560,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98560 119 0 98582 129 22 minecraft:air
+> forceload remove 98560 0 98583 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look left to right as seen from the north (mirrored): lemon, broccoli, garlic, chorus succulent; each pot shows a plant standing on its soil in both shots; the lemon tree is not cut off or floating; no purple-black
+
+## CQ-VB-57 | The four Vinery village houses load complete
+@group client
+@client true
+@commands `/place template` of each house on the platform, one shot each
+@pass the four templates place; LOOK: as the look line says (TODO alcohol/vineryport #14)
+@fails the donor-jar palette rewrite of the Vinery member (`[vinery-houses]` lines)
+@from alcohol_part_b.md VB-96
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98600 0 98623 23
+do {"wait": 20}
+> fill 98600 119 0 98622 129 22 minecraft:air
+> fill 98600 119 0 98622 119 22 minecraft:smooth_stone
+> tp @s 98611 121 3
+do {"wait": "chunks"}
+> place template vinery:vinery_plains 98604 120 6
+do {"wait": 30}
+do [{"look": {"from": "98601 128 1", "at": "98609 121 11"}}, {"wait": 20}]
+shot house_plains
+> fill 98600 120 0 98622 134 22 minecraft:air
+do {"wait": 10}
+> place template vinery:vinery_taiga 98604 120 6
+do {"wait": 30}
+do [{"look": {"from": "98601 128 1", "at": "98609 121 11"}}, {"wait": 20}]
+shot house_taiga
+> fill 98600 120 0 98622 134 22 minecraft:air
+do {"wait": 10}
+> place template vinery:vinery_savanna 98604 120 6
+do {"wait": 30}
+do [{"look": {"from": "98601 128 1", "at": "98609 121 11"}}, {"wait": 20}]
+shot house_savanna
+> fill 98600 120 0 98622 134 22 minecraft:air
+do {"wait": 10}
+> place template vinery:vinery_desert 98604 120 6
+do {"wait": 30}
+do [{"look": {"from": "98601 128 1", "at": "98609 121 11"}}, {"wait": 20}]
+shot house_desert
+> fill 98600 120 0 98622 134 22 minecraft:air
+do {"wait": 10}
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98600,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98600 119 0 98622 129 22 minecraft:air
+> forceload remove 98600 0 98623 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look house_plains, _taiga, _savanna, _desert: each a whole building (the savanna one a pen) with press, cask, grapevines, cherry furniture and a big wine rack where visible; no purple-black block, no hole in a wall
+
+## CQ-RFX-40 | A Brewin' coaster on a Cooking for Blockheads counter stands on the worktop, with its drinks
+@group client
+@client true
+@commands counter and stone side by side, a coaster with four drinks and an empty one on each, shot from the side and from above
+@pass all blocks placed, no `CoasterRendererOffsetMixin` error in the log; LOOK: as the look line says (the superseded hand check CQ-RFX-04)
+@fails floating 1 px over the counter: Creative Brewing's coaster renderer did not shift (`CoasterBlockEntityRenderer`, `CounterToppers`)
+@from CQ-RFX-04
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99960 0 99975 15
+do {"wait": 20}
+> fill 99960 119 0 99975 127 15 minecraft:air
+> fill 99960 119 0 99975 119 15 minecraft:smooth_stone
+> tp @s 99967 121 5
+do {"wait": "chunks"}
+> setblock 99965 120 8 cookingforblockheads:counter[facing=north]
+> setblock 99966 120 8 cookingforblockheads:counter[facing=north]
+> setblock 99968 120 8 minecraft:stone
+> setblock 99969 120 8 minecraft:stone
+> setblock 99965 121 8 brewinandchewin:coaster[size=2]{Items:[{Slot:0b,id:"brewinandchewin:beer",Count:1b},{Slot:1b,id:"brewinandchewin:mead",Count:1b}]}
+> setblock 99966 121 8 brewinandchewin:coaster
+> setblock 99968 121 8 brewinandchewin:coaster[size=2]{Items:[{Slot:0b,id:"brewinandchewin:beer",Count:1b},{Slot:1b,id:"brewinandchewin:mead",Count:1b}]}
+> setblock 99969 121 8 brewinandchewin:coaster
+count (Changed the block at 9996[5689], 12[01], 8) == 8
+do [{"look": {"from": "99967.5 121.4 5", "at": "99967.5 121.1 8"}}, {"wait": 20}]
+shot coasters_side
+do [{"look": {"from": "99967.5 123.5 6", "at": "99967.5 121 8.5"}}, {"wait": 20}]
+shot coasters_top
+> fill 99960 119 0 99975 127 15 minecraft:air
+> forceload remove 99960 0 99975 15
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type|CoasterRendererOffsetMixin.*(fail|error)
+look right pair on the counter, left pair on stone (seen from the north): the four coasters touch the surface under them, no gap and not sunk in; the two drinks stand on their coaster on both

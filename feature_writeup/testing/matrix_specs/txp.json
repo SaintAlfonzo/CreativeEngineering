@@ -2,10 +2,10 @@
  "hold_secs": 60,
  "cases": [
   {"id": "M01", "title": "Power Grid on the client only: joins, must not crash (TODO #90 crash in ShootableGadgetRenderHandler until fixed)",
-   "cli_jars": ["jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-19.jar"], "expect": "join"},
+   "cli_jars": ["jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar"], "expect": "join"},
   {"id": "M02", "title": "Power Grid on both sides: joins",
-   "srv_env": {"PGJAR": "jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-19.jar"},
-   "cli_jars": ["jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-19.jar"], "expect": "join"},
+   "srv_env": {"PGJAR": "jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar"},
+   "cli_jars": ["jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar"], "expect": "join"},
   {"id": "M03", "title": "Creative Labels missing on the client: Forge refuses the join",
    "cli_drop": ["creativeLabels-*.jar"], "expect": "refuse",
    "refusal": "missing the following mods|mismatched mod (list|channel list)"},

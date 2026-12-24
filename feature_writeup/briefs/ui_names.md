@@ -35,7 +35,7 @@ pack already calls "Canned Night Berries".
 
 ### Build
 Nothing to build. Steps to close it:
-1. In game, check NM-14 below. If it passes, the row is done (the TODO owner sets it Complete or drops it).
+1. In game, check NM-16 below. If it passes, the row is done (the TODO owner sets it Complete or drops it).
 2. If the user saw "Chocolate Spider Eye" somewhere specific, it is a place that doesn't use the item name (a hard-coded
    string, a quest description, a book page). Ask where, then fix that text at its source.
 3. Optional, for consistency: move lines 65 and 66 into
@@ -54,7 +54,7 @@ None.
 - JEI search "spider" no longer finds it; search "night berries" or `@neapolitan`.
 
 ### Tests (NM-)
-- [ ] **NM-14:** JEI and inventory hover on `neapolitan:chocolate_spider_eye` -> "Chocolate Night Berries"; Canned Goods' spider
+- [ ] **NM-16:** JEI and inventory hover on `neapolitan:chocolate_spider_eye` -> "Chocolate Night Berries"; Canned Goods' spider
   eye can -> "Canned Night Berries".
 
 ---

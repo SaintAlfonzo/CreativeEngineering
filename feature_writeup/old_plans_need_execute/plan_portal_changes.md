@@ -1,5 +1,10 @@
 # Plan: Immersive Portals changes (Nether portal, opaque gun portals, mirrors)
 
+**Current values (the owner changed them 2026-11-07; the numbers in the tables and sections below are the first design):**
+Nether portal view 32 blocks, fog 8 to 32 past the portal plane; mirrors rendered within 12 blocks, 4 bounces, 32 blocks
+seen inside; gun portal view 32; mirror and gun portal fog on, 16 to 32 (`config/creativecompat-common.toml`
+`[immersive_portals]`).
+
 Owner notes of 2026-11-07 (scratchpad "portal changes"). Investigation 2026-11-07 (bytecode of
 `immersive-portals-2.3.7-mc1.19.2-forge.jar` and `portalgun-1.19.2-5.0.0.jar`). All decisions answered by the owner 2026-11-07 (section 5).
 **Status: BUILT and installed 2026-11-07 16:44** (Creative Magic, Creative Compat, Creative Common; IP config edited); not booted.

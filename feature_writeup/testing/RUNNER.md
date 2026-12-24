@@ -1,12 +1,15 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-23 14:55
-State: idle
-Runner: session "Scratch run r1222 fixes and retest"
-ETA: -
-Phase: done
-Run: -
+Updated: 2026-12-24 01:18
+State: running
+Runner: session "Fix bugs and scratch test 1.4.0"
+ETA: 09:44 (about 514 min left)
+Phase: step 1/20 bundle_A1.qb section 1 group A (37 rows)
+Run: r1224w2 (qrun.py drive, state perf/runs/r1224w2/drive/state.json)
+Previous: r1224w1r finished 2026-12-24 01:05: 8/8 steps done; qrun.py drive status r1224w1r
+Previous: r1224w1 finished 2026-12-24 00:02: 24/24 steps done; qrun.py drive status r1224w1
+Previous: r1224rep2 finished 2026-12-23 19:28: 1/1 steps done; qrun.py drive status r1224rep2
 Previous: r1223 finished 2026-12-23 14:55 (drives r1223s, r1223sr2, client r1223c): PASS 13 server ids, 7 owner looks, SQ-MELT-P2 needs a ruling; scratch_run_2026-12-23.md 4
 Previous: r1222 finished 2026-12-23 04:15 (resumed r1222s2, step 3 r1222wg, client r1222c, step 8 fix stage r1222fx, client r1222c2, ST-320 r1222fx2); final verdicts in [scratch_run_2026-12-22.md](scratch_run_2026-12-22.md) 8
 Previous: r1222 stopped 2026-12-22 18:59 at the owner's wrap-up (drives r1222reh, r1222long, r1222s2; resumable `qrun.py drive resume r1222s2`, then step 3 and the client steps): 95 ids PASS 64, BATCH-FAULT 19, FAIL 6, OWNER 5, LOOK 1; [scratch_run_2026-12-22.md](scratch_run_2026-12-22.md) 7, 8

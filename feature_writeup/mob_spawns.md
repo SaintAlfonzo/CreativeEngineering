@@ -8,7 +8,7 @@ file that changes spawn weights per biome, adds mobs to biomes and removes them.
 
 | Part | Status |
 |---|---|
-| `/dumpspawns` (KubeJS `kubejs/server_scripts/_lib/dump_spawns.js` -> Creative Common `worldgen/SpawnDump`) | BUILT 2026-10-09, in `/dumpall`; first real dump 2026-10-09 21:58 (`kubejs/exported/spawns.json`) |
+| `/dumpspawns` (KubeJS `kubejs/server_scripts/_lib/dump_spawns.js` -> Creative Common `worldgen/SpawnDump`) | BUILT 2026-10-09, in `/dumpall full` (plain `/dumpall` leaves the worldgen dumps out since 2026-11-22); first real dump 2026-10-09 21:58 (`kubejs/exported/spawns.json`) |
 | `tools/gen_spawn_table.py` -> [spawns_by_biome.md](spawns_by_biome.md) | BUILT; report generated from the real dump 2026-10-09 |
 | Spawn tuning: `mob_spawns.json` -> `worldgen/mob_spawns.js` -> biome modifier `creativeengineering:tune_spawns` (Creative Common `worldgen/SpawnTuning`) | BUILT, offline tests pass; 12 rules for the first block of section 9 (2026-10-09); DEPLOYED with pack 1.0.6 (2026-10-14); single player 2026-10-11 applied them (`12 rules, 94 biomes changed, 286 changes`), spawns not looked at |
 | Spawn conditions (`light_only`, `water_only`; Creative Common `worldgen/SpawnConditions` + `SpawnPlacementsConditionsMixin`) and spawn ground (every dirt in the animal ground tags + `AnimalWalkTargetMixin`, `MushroomCowWalkTargetMixin`) | BUILT 2026-10-09, offline tests pass; in Creative Common 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14); conditions applied in single player (`flying_birds, chicken_shores, waterfowl_ponds`) |
@@ -19,7 +19,7 @@ file that changes spawn weights per biome, adds mobs to biomes and removes them.
 
 - **Jar:** Creative Common's `worldgen/SpawnTuning` (since 1.0.5, first shipped in pack 1.0.6). The scripts load it directly;
   the older-jar fallback was removed 2026-10-27 ([pack_hygiene.md](pack_hygiene.md) finding 4).
-- **Measure:** `/dumpspawns` (or `/dumpall`), then `python3 tools/gen_spawn_table.py` (or `/cdevgen run spawns_by_biome`).
+- **Measure:** `/dumpspawns` (or `/dumpall full`), then `python3 tools/gen_spawn_table.py` (or `/cdevgen run spawns_by_biome`).
 - **Knobs:** `kubejs/generation_scripts/worldgen/mob_spawns.json` (rules, section 3); CEConfig
   `[worldgen.systems] mobSpawns` (off = every mob as its mod ships it). Rejoin to apply.
 - **Preview without the game:** edit the rules, run the generator: it applies them to the last dump's untuned spawners.
@@ -309,7 +309,7 @@ has cow (More Mooblooms' set switches Buzzier Bees' removal off).
 ## 7. In-game test suite
 
 - [x] **MS-01 dump runs:** `/dumpspawns` -> green chat line "Dumped spawns: N biomes, M mobs", `kubejs/exported/spawns.json` written, no errors in latest.log *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
-- [ ] **MS-02 dumpall:** `/dumpall` -> includes `/dumpspawns`, reports ok
+- [ ] **MS-02 dumpall:** `/dumpall full` -> includes `/dumpspawns`, reports ok (plain `/dumpall` does not run it)
 - [x] **MS-03 vanilla spot check:** plains entry in spawns.json matches section 2.3 *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
 - [x] **MS-04 modifiers applied:** sunflower plains lists `minecraft:cow` (Buzzier Bees' removal switched off by More Mooblooms); meadow lists cow 8 (`moobloom_cows.json`) *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
 - [ ] **MS-05 generator:** `python3 tools/gen_spawn_table.py` writes spawns_by_biome.md without errors or WARNING lines

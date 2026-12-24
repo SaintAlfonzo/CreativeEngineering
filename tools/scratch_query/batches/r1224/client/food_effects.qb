@@ -1,0 +1,294 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1224 (2026-12-23), food client rows: diet ladder, effects and brain freeze.
+# One row checks several TODO rows; every checked thing is its own do line, so a failed step names it.
+# Capture-driver client, shared launch. Platforms at y 119, x 98000 + 40 * n.
+
+@@section 1
+@@title r1224 food client: diet ladder, effects and brain freeze
+@@family client/screens/food
+@@feature food
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativedelight creativecompat creativebrewing creativedevtools solraspberrypie
+@@sources feature_writeup/raspberry_pie.md feature_writeup/smoothies.md
+@@code development/solRaspberryPie/src/main development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect kubejs/assets/creativecommon/kubejs/effects
+
+## CQ-RPI-125 | Diet ladder: Clinging replaces a slotted Climbing; a permanent Phantom Bane frees its slot
+@group client
+@client true
+@commands gate open; Climbing slotted at diversity 27 (picker entry 16), then 39; after a reset Phantom Bane slotted at 29 (entry 18), then 41.5; the effect screen with slot 1 hovered
+@pass Climbing is active while slotted at diversity 27 and no longer at 39; Phantom Bane is active once slotted at 29; LOOK: as the look line says (TODO food-tuning #49, food-tuning #50)
+@fails `Ladder.replacedBy`, `Ladder.covered`, `DietEngine.compute`, `EffectScreen` covered state
+@from CQ-RPI-74, CQ-RPI-75 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98640 0 98663 23
+do {"wait": 20}
+> fill 98640 119 0 98662 129 22 minecraft:air
+> fill 98640 119 0 98662 119 22 minecraft:smooth_stone
+> tp @s 98651 121 3
+do {"wait": "chunks"}
+> gamerule fallDamage false
+> tp @s 98651.5 120 8.5 0 20
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}]
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 27
+sleep 1
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}, {"click_widget": "Choose"}, {"wait": 5}, {"click_widget": 16}, {"wait": 10}]
+do [{"screen": "close"}, {"wait": 10}]
+do {"effects": true, "expect": "vinery:climbing_effect"}
+> solrp diversity set @s 39
+sleep 1
+do {"wait": 20}
+do {"effects": true, "reject": "vinery:climbing_effect"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 296, "y": 242}}, {"wait": 5}]
+shot replaced hover=296,242
+do {"screen": "close"}
+> solrp reset @s
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}]
+do {"wait": 10}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 29
+sleep 1
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}, {"click_widget": "Choose"}, {"wait": 5}, {"click_widget": 18}, {"wait": 10}]
+do [{"screen": "close"}, {"wait": 10}]
+do {"effects": true, "expect": "better_beacons:phantom_bane"}
+> solrp diversity set @s 41.5
+sleep 1
+do {"wait": 20}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}]
+shot covered hover=296,242
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98640,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98640 119 0 98662 129 22 minecraft:air
+> forceload remove 98640 0 98663 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look replaced: slot 1 shows Climbing grayed, its hover "Replaced by Clinging" and "Changing this slot is free"; covered: slot 1 shows Phantom Bane grayed, "Covered by a permanent buff" and "Changing this slot is free". If slot 1 holds another effect, the picker index moved (pool order in defaultconfigs/solraspberrypie/ladder.json): batch fault
+
+## CQ-RPI-126 | Effect names and descriptions in the inventory: Steady, Prickly II, Leaf Piercing, Lava Walker, Fire Immunity, Poison Immunity, Emptiness, Fleet-Footed
+@group client
+@client true
+@commands one effect at a time; the inventory with its effect icon hovered
+@pass each effect is on the player; LOOK: as the look line says (TODO food-tuning #51, food-tuning #52, food-tuning #53, food-tuning #54, food-tuning #56, food-tuning #57, food-tuning #65)
+@fails `effects/effect_names.js`, member lang `effect.*.description`, `HeldEffectParts` hidden icons
+@from CQ-RPI-77 to CQ-RPI-82, CQ-RPI-93 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98680 0 98703 23
+do {"wait": 20}
+> fill 98680 119 0 98702 129 22 minecraft:air
+> fill 98680 119 0 98702 119 22 minecraft:smooth_stone
+> tp @s 98691 121 3
+do {"wait": "chunks"}
+> gamerule fallDamage false
+> tp @s 98691.5 120 8.5 0 20
+> gamemode survival @s
+do {"fly": false}
+> effect clear @s
+> effect give @s fruitsdelight:astringent 300 0
+do {"wait": 10}
+do {"effects": true, "expect": "fruitsdelight:astringent"}
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
+shot effect_steady
+do {"screen": "close"}
+> effect clear @s
+> effect give @s hearthandharvest:prickly 300 1
+do {"wait": 10}
+do {"effects": true, "expect": "hearthandharvest:prickly"}
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
+shot effect_prickly
+do {"screen": "close"}
+> effect clear @s
+> effect give @s fruitsdelight:leaf_piercing 300 0
+do {"wait": 10}
+do {"effects": true, "expect": "fruitsdelight:leaf_piercing"}
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
+shot effect_leaf_piercing
+do {"screen": "close"}
+> effect clear @s
+> effect give @s vinery:lava_walker 300 0
+do {"wait": 10}
+do {"effects": true, "expect": "vinery:lava_walker"}
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
+shot effect_lava_walker
+do {"screen": "close"}
+> effect clear @s
+> effect give @s minecraft:fire_resistance 300 0
+do {"wait": 10}
+do {"effects": true, "expect": "minecraft:fire_resistance"}
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
+shot effect_fire_immunity
+do {"screen": "close"}
+> effect clear @s
+> effect give @s alexsmobs:poison_resistance 300 0
+do {"wait": 10}
+do {"effects": true, "expect": "alexsmobs:poison_resistance"}
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
+shot effect_poison_immunity
+do {"screen": "close"}
+> effect clear @s
+> effect give @s botania:emptiness 300 0
+do {"wait": 10}
+do {"effects": true, "expect": "botania:emptiness"}
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
+shot effect_emptiness
+do {"screen": "close"}
+> effect clear @s
+> effect give @s alexsmobs:fleet_footed 300 0
+do {"wait": 10}
+do {"effects": true, "expect": "alexsmobs:fleet_footed"}
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
+shot effect_fleet_footed
+do {"screen": "close"}
+> effect clear @s
+> gamemode creative @s
+> gamerule fallDamage true
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98680,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98680 119 0 98702 129 22 minecraft:air
+> forceload remove 98680 0 98703 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look effect_steady: named Steady; effect_fire_immunity and effect_poison_immunity: those names; every hover with a description names what the TODO row says (Steady: ice, soap, Slippery and Slipping, plates, tripwires, dripleaf; Prickly: what each level spares; Leaf Piercing: the leaf trail); emptiness and fleet_footed: one icon each, no Patrol Nullifier, Phantom Bane or Feather Feet icon beside it
+
+## CQ-SMO-10 | Brain freeze in the client: frost overlay, blue action-bar line, effect icon
+@group client
+@client true
+@commands six Melon Smoothies drunk in survival within a minute, a shot after each; then the effect given by command for the icon
+@pass at the default chances (20% more per cold food within a minute, so certain by the sixth) one of six Melon Smoothies gives Brain Freeze, and it is gone 21 s later; LOOK: as the look line says (TODO sweets #9)
+@fails Common `effect/BrainFreeze` (onFinish, freeze, onLivingTick), lang `message.creativecommon.brain_freeze`
+@from CQ-SMO-08 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 98720 0 98743 23
+do {"wait": 20}
+> fill 98720 119 0 98742 129 22 minecraft:air
+> fill 98720 119 0 98742 119 22 minecraft:smooth_stone
+> tp @s 98731 121 3
+do {"wait": "chunks"}
+> gamerule fallDamage false
+> tp @s 98731.5 120 8.5 0 20
+> clear @s
+> effect clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}]
+> item replace entity @s weapon.mainhand with creativedelight:melon_smoothie 2
+do [{"wait": 10}, {"eat": true}, {"wait": 5}]
+do {"effects": true}
+shot drink_1
+> item replace entity @s weapon.mainhand with creativedelight:melon_smoothie 2
+do [{"wait": 10}, {"eat": true}, {"wait": 5}]
+do {"effects": true}
+shot drink_2
+> item replace entity @s weapon.mainhand with creativedelight:melon_smoothie 2
+do [{"wait": 10}, {"eat": true}, {"wait": 5}]
+do {"effects": true}
+shot drink_3
+> item replace entity @s weapon.mainhand with creativedelight:melon_smoothie 2
+do [{"wait": 10}, {"eat": true}, {"wait": 5}]
+do {"effects": true}
+shot drink_4
+> item replace entity @s weapon.mainhand with creativedelight:melon_smoothie 2
+do [{"wait": 10}, {"eat": true}, {"wait": 5}]
+do {"effects": true}
+shot drink_5
+> item replace entity @s weapon.mainhand with creativedelight:melon_smoothie 2
+do [{"wait": 10}, {"eat": true}, {"wait": 5}]
+do {"effects": true}
+shot drink_6
+expect READ effects creativecommon:brain_freeze amp 0
+do {"wait": 420}
+do {"effects": true, "reject": "creativecommon:brain_freeze"}
+> effect give @s creativecommon:brain_freeze 10 0
+do {"wait": 20}
+do [{"screen": "inventory"}, {"wait": 5}, {"hover": {"effect": 0}}, {"wait": 5}]
+shot freeze_inventory
+do {"screen": "close"}
+> effect clear @s
+> clear @s
+> gamemode creative @s
+> gamerule fallDamage true
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> kill @e[type=minecraft:item,x=98720,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 98720 119 0 98742 129 22 minecraft:air
+> forceload remove 98720 0 98743 23
+> time set noon
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look the first drink_N shot whose effects read names brain_freeze: powder snow frost at the screen edges and "Brain freeze!" in blue above the hotbar; freeze_inventory: the effect with its icon (Slowness placeholder) and its description

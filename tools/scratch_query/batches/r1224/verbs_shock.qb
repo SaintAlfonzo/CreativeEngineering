@@ -1,0 +1,320 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 (2026-12-23): the shocked drafts that needed a test verb: SQ-ELB-06 (`/pbot channel`, was a draft in
+# r1206/shock.qb) and SQ-ELB-39 (`/cdevtest setenergy` and `hurts`, was a draft in r1210/elb.qb). Needs the
+# creativedevtools jar built 2026-12-23. Group A superflat (ground top y -61), own area x 232256-232343, z 36032-36119.
+
+@@section 1
+@@title r1224 shocked: random item use while shocked, line damage by the source's energy
+@@family server/player/effects
+@@feature electrified_blocks
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativeengineering creativedevtools
+@@sources feature_writeup/electrified_blocks.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true
+
+## SQ-ELB-06 | Random item use while shocked (useItemsWhenShocked): off by default; on, the log is stripped, nothing placed or broken
+@group A
+@commands a bot whose connection answers `creativecommon:shocked_use` (`pbot channel ... 1`, the Go message), an iron axe in the main hand and cobblestone in the off hand, facing an oak log 2 blocks off; Shocked III for 10 s with the default config, then `[shocked] useItemsWhenShocked true` and Shocked III for 30 s
+@pass ELB-06: default: the bot is never asked (asked=0) and the log stays; on: it is asked, the log is stripped and still there, no cobblestone placed, all 8 still in the off hand. 2 tries a second, a quarter of them the axe's use, so about 15 in 30 s
+@fails ShockedUse (Ask / Go channel, act, onPlace, onBreak); asked=0 with the setting on: the bot's `minecraft:register` answer did not reach Forge's channel list (BotConnection.answer) or the config was not reloaded; asked above 0 and no strip: the reply number is not Go's index (1)
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/ShockedUse.java
+@from ELB-06
+@absent creativecommon:shocked_use (a network channel, not a registry id)
+pace 0.5
+> gamerule doMobSpawning false
+> time set noon
+> forceload add 232256 36032 232271 36047
+sleep 2
+> fill 232256 -61 36032 232271 -61 36047 minecraft:stone
+> fill 232256 -60 36032 232271 -54 36047 minecraft:air
+> setblock 232263 -59 36042 minecraft:oak_log
+> setblock 232263 -60 36042 minecraft:stone
+> setblock 232263 -58 36042 minecraft:stone
+> pbot spawn elb06 232263.5 -60 36039.5 minecraft:overworld survival
+sleep 5
+> clear elb06
+> effect clear elb06
+> pbot inv elb06 set 0 minecraft:iron_axe 1
+> pbot inv elb06 set 40 minecraft:cobblestone 8
+> pbot inv elb06 select 0
+> pbot look elb06 0 0
+> pbot channel elb06 creativecommon:shocked_use 1
+shell grep -E "^\s*useItemsWhenShocked = false" config/creativecommon-common.toml
+> effect give elb06 creativecommon:shocked 10 2
+sleep 1
+> cdevtest player elb06
+expect name=elb06 effects=\S*creativecommon:shocked:2:
+sleep 9
+> pbot channel elb06 creativecommon:shocked_use
+expect verb=pbot\.channel bot=elb06 .*asked=0\b
+> execute if block 232263 -59 36042 minecraft:oak_log run say ELB06 OFF_LOG_KEPT
+expect \] ELB06 OFF_LOG_KEPT\s*$
+# live edit on purpose: Common's OwnConfigWatcher reloads creativecommon-common.toml 1 s after a save
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml shocked useItemsWhenShocked true
+sleep 4
+> effect clear elb06
+> effect give elb06 creativecommon:shocked 30 2
+sleep 32
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml shocked useItemsWhenShocked false
+> pbot channel elb06 creativecommon:shocked_use
+expect verb=pbot\.channel bot=elb06 .*asked=[1-9]
+> cdevtest state 232263 -59 36042
+> execute if block 232263 -59 36042 minecraft:stripped_oak_log run say ELB06 ON_LOG_STRIPPED
+expect \] ELB06 ON_LOG_STRIPPED\s*$
+> cdevtest count 232256 -60 36032 232271 -54 36047 minecraft:cobblestone
+expect verb=count .*\bn=0\b
+> cdevtest count 232256 -60 36032 232271 -54 36047 minecraft:stone
+expect verb=count .*\bn=2\b
+> pbot inv elb06 get
+expect verb=pbot\.inv bot=elb06 slot=40 item=minecraft:cobblestone\*8
+> pbot remove elb06
+> fill 232256 -60 36032 232271 -54 36047 minecraft:air
+> forceload remove 232256 36032 232271 36047
+sleep 3
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|effect)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-ELB-39 | Line damage scales with the source: LV zap, MV and HV shock with full and with tenth-full sources; a slight shock is Shocked I for 1 s without damage
+@group A
+@commands LV, MV and HV 5-copper rows as in SQ-ELB-31 and -32 (r1210/elb_lines.qb), both ends wired to a creative energy source; three bots cast a fishing rod across them, `/cdevtest hurts` lists each hit; a fourth bot's lead burns out on the LV row; then the creative blocks go, `/cdevtest setenergy` leaves a tenth in each source connector (LV 26 of 256, MV 102 of 1024, HV 410 of 4096) and three new bots cast again
+@pass ELB-39, by R114's formula (source damage LV 16, MV 40, HV 120, times energy delivered over the wire's rate 2048, 8192, 32768; two sources): full LV zaps 4 each (at least 3 of them), MV 10, HV 30 (SQ-ELB-32 read 29.9); a tenth full LV 0.4 (one zap, it empties the source), MV 1, HV 3. The lead holder: Shocked I with at most 20 ticks left, no hit. SETUP and AIM checks as in SQ-ELB-32. LOOK: R125 (owner, 2026-12-14) caps a line across live HV at MV's full damage (40); two sources stay under it, so this row does not show the cap
+@fails LineRules.damage, LineShocks.breakLine, Rows.lineDischarge / WirePower.delivered (the same amount at both fills: the energy is not read; 16, 40 or 120: not scaled); `before=` other than the value set 1 s earlier: the connector's energy flowed off, read the amounts against `before`
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified
+@from ELB-39
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule naturalRegeneration false
+> time set midnight
+> forceload add 232320 36032 232343 36119
+sleep 2
+> kill @e[type=!minecraft:player,x=232320,y=-64,z=36032,dx=23,dy=80,dz=87]
+> fill 232320 -61 36032 232343 -61 36119 minecraft:stone
+> fill 232320 -60 36032 232343 -50 36119 minecraft:air
+> setblock 232327 -59 36102 immersiveengineering:connector_lv[facing=east]
+> fill 232328 -59 36102 232332 -59 36102 minecraft:waxed_copper_block
+> setblock 232333 -59 36102 immersiveengineering:connector_lv[facing=west]
+> setblock 232324 -60 36102 createaddition:creative_energy
+> setblock 232324 -59 36102 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 232327 -59 36102 held=immersiveengineering:wirecoil_copper{linkingPos:{X:232324,Y:-59,Z:36102,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 232336 -60 36102 createaddition:creative_energy
+> setblock 232336 -59 36102 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 232333 -59 36102 held=immersiveengineering:wirecoil_copper{linkingPos:{X:232336,Y:-59,Z:36102,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 232327 -59 36102 held=immersiveengineering:hammer face=west
+> setblock 232327 -59 36038 immersiveengineering:connector_mv[facing=east]
+> fill 232328 -59 36038 232332 -59 36038 minecraft:waxed_copper_block
+> setblock 232333 -59 36038 immersiveengineering:connector_mv[facing=west]
+> setblock 232324 -60 36038 createaddition:creative_energy
+> setblock 232324 -59 36038 immersiveengineering:connector_mv[facing=down]
+> cdevtest use 232327 -59 36038 held=immersiveengineering:wirecoil_electrum{linkingPos:{X:232324,Y:-59,Z:36038,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 232336 -60 36038 createaddition:creative_energy
+> setblock 232336 -59 36038 immersiveengineering:connector_mv[facing=down]
+> cdevtest use 232333 -59 36038 held=immersiveengineering:wirecoil_electrum{linkingPos:{X:232336,Y:-59,Z:36038,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 232327 -59 36038 held=immersiveengineering:hammer face=west
+> setblock 232327 -59 36070 immersiveengineering:connector_hv[facing=east]
+> fill 232328 -59 36070 232332 -59 36070 minecraft:waxed_copper_block
+> setblock 232333 -59 36070 immersiveengineering:connector_hv[facing=west]
+> setblock 232324 -60 36070 createaddition:creative_energy
+> setblock 232324 -59 36070 immersiveengineering:connector_hv[facing=down]
+> cdevtest use 232327 -59 36070 held=immersiveengineering:wirecoil_steel{linkingPos:{X:232324,Y:-59,Z:36070,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 232336 -60 36070 createaddition:creative_energy
+> setblock 232336 -59 36070 immersiveengineering:connector_hv[facing=down]
+> cdevtest use 232333 -59 36070 held=immersiveengineering:wirecoil_steel{linkingPos:{X:232336,Y:-59,Z:36070,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 232327 -59 36070 held=immersiveengineering:hammer face=west
+# landing shelves after the hammers, 1 block gap behind each row (casts land about 9.2 blocks out)
+> fill 232328 -60 36104 232332 -60 36110 minecraft:stone
+> fill 232328 -60 36040 232332 -60 36046 minecraft:stone
+> fill 232328 -60 36072 232332 -60 36078 minecraft:stone
+count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 6
+# full sources
+> pbot spawn b39la 232330.5 -60 36098.5 minecraft:overworld survival
+> pbot spawn b39ma 232330.5 -60 36034.5 minecraft:overworld survival
+> pbot spawn b39ha 232330.5 -60 36066.5 minecraft:overworld survival
+sleep 5
+> clear b39la
+> effect clear b39la
+> pbot vulnerable b39la on
+> pbot pickup b39la off
+> pbot inv b39la set 0 minecraft:fishing_rod 1
+> pbot inv b39la select 0
+> pbot look b39la 0 -15
+> clear b39ma
+> effect clear b39ma
+> pbot vulnerable b39ma on
+> pbot pickup b39ma off
+> pbot inv b39ma set 0 minecraft:fishing_rod 1
+> pbot inv b39ma select 0
+> pbot look b39ma 0 -15
+> clear b39ha
+> effect clear b39ha
+> pbot vulnerable b39ha on
+> pbot pickup b39ha off
+> pbot inv b39ha set 0 minecraft:fishing_rod 1
+> pbot inv b39ha select 0
+> pbot look b39ha 0 -15
+# 60 health: 30 damage would kill a 20-health bot
+> attribute b39ha minecraft:generic.max_health base set 60
+> effect give b39ha minecraft:instant_health 1 4 true
+sleep 1
+pace 0
+> cdevtest hurts b39la 120
+> cdevtest hurts b39ma 120
+> cdevtest hurts b39ha 120
+> pbot useitem b39la main
+> elbq line b39la
+> pbot useitem b39ma main
+> elbq line b39ma
+> pbot useitem b39ha main
+> elbq line b39ha
+sleep 1
+> elbq b39la
+> elbq line b39la
+> elbq b39ma
+> elbq line b39ma
+> elbq b39ha
+> elbq line b39ha
+pace 0.3
+sleep 7
+expect (?P<SETUP_cast_lv_a>\[elbq\] line who=b39la kind=rod end=hook )
+count (?P<AIM_hook_line_misses_lv_row_a>\[elbq\] line who=b39la kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36102=)) == 0
+count verb=hurts who=b39la t=\d+ source=\S+ amount=(?:3\.[89]\d*|4(?:\.0\d*)?)\s >= 3
+reject verb=hurts who=b39la t=\d+ source=\S+ amount=(?!(?:3\.[89]\d*|4(?:\.0\d*)?)\s)
+expect (?P<SETUP_cast_mv_a>\[elbq\] line who=b39ma kind=rod end=hook )
+count (?P<AIM_hook_line_misses_mv_row_a>\[elbq\] line who=b39ma kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36038=)) == 0
+count verb=hurts who=b39ma t=\d+ source=\S+ amount=(?:9\.[7-9]\d*|10(?:\.0\d*)?)\s == 1
+reject verb=hurts who=b39ma t=\d+ source=\S+ amount=(?!(?:9\.[7-9]\d*|10(?:\.0\d*)?)\s)
+expect (?P<SETUP_cast_hv_a>\[elbq\] line who=b39ha kind=rod end=hook )
+count (?P<AIM_hook_line_misses_hv_row_a>\[elbq\] line who=b39ha kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36070=)) == 0
+count verb=hurts who=b39ha t=\d+ source=\S+ amount=(?:29\.[5-9]\d*|30(?:\.0\d*)?)\s == 1
+reject verb=hurts who=b39ha t=\d+ source=\S+ amount=(?!(?:29\.[5-9]\d*|30(?:\.0\d*)?)\s)
+> pbot remove b39la
+> pbot remove b39ma
+> pbot remove b39ha
+sleep 2
+# the slight shock: a lead burns out on the live LV row (SQ-ELB-33), holder b39s, cow on the shelf behind the row
+> pbot spawn b39s 232330.5 -60 36099.5 minecraft:overworld survival
+> summon minecraft:cow 232330.5 -60 36101.0 {PersistenceRequired:1b,Silent:1b,CustomName:'"c39"',Tags:["c39"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+sleep 5
+> clear b39s
+> effect clear b39s
+> pbot vulnerable b39s on
+> pbot pickup b39s off
+> pbot hold b39s minecraft:lead
+> pbot interact b39s @e[tag=c39,limit=1] main
+> elbq line b39s
+expect (?P<SETUP_lead_tied>\[elbq\] line who=b39s kind=lead end=c39 )
+pace 0
+> cdevtest hurts b39s 60
+> tp @e[tag=c39,limit=1] 232330.5 -59 36104.5
+> elbq line b39s
+repeat 6
+> elbq b39s
+> data get entity b39s ActiveEffects
+sleep 0.2
+end
+pace 0.3
+sleep 3
+> elbq b39s
+> elbq line b39s
+expect \[elbq\] who=b39s held=false immune=false shocked=1
+reject \[elbq\] who=b39s .*shocked=[23]
+expect b39s has the following entity data: (?=.*creativecommon:shocked)(?=.*Amplifier: ?0b)(?=.*Duration: ?(?:1?\d|20)\b)
+expect \[elbq\] who=b39s held=false immune=false shocked=0
+count \[elbq\] line who=b39s lines=0$ >= 1
+reject verb=hurts who=b39s t=\d+
+> pbot remove b39s
+> kill @e[tag=c39]
+> kill @e[type=minecraft:item,x=232320,y=-64,z=36032,dx=23,dy=80,dz=87]
+> setblock 232324 -60 36102 minecraft:stone
+> setblock 232336 -60 36102 minecraft:stone
+> setblock 232324 -60 36038 minecraft:stone
+> setblock 232336 -60 36038 minecraft:stone
+> setblock 232324 -60 36070 minecraft:stone
+> setblock 232336 -60 36070 minecraft:stone
+# a tenth in each source: the creative blocks are gone, the connectors hold what setenergy leaves
+> pbot spawn b39lb 232330.5 -60 36098.5 minecraft:overworld survival
+> pbot spawn b39mb 232330.5 -60 36034.5 minecraft:overworld survival
+> pbot spawn b39hb 232330.5 -60 36066.5 minecraft:overworld survival
+sleep 5
+> clear b39lb
+> effect clear b39lb
+> pbot vulnerable b39lb on
+> pbot pickup b39lb off
+> pbot inv b39lb set 0 minecraft:fishing_rod 1
+> pbot inv b39lb select 0
+> pbot look b39lb 0 -15
+> clear b39mb
+> effect clear b39mb
+> pbot vulnerable b39mb on
+> pbot pickup b39mb off
+> pbot inv b39mb set 0 minecraft:fishing_rod 1
+> pbot inv b39mb select 0
+> pbot look b39mb 0 -15
+> clear b39hb
+> effect clear b39hb
+> pbot vulnerable b39hb on
+> pbot pickup b39hb off
+> pbot inv b39hb set 0 minecraft:fishing_rod 1
+> pbot inv b39hb select 0
+> pbot look b39hb 0 -15
+# 60 health: 30 damage would kill a 20-health bot
+> attribute b39hb minecraft:generic.max_health base set 60
+> effect give b39hb minecraft:instant_health 1 4 true
+sleep 1
+> cdevtest setenergy 232324 -59 36102 26 store=storageToNet
+> cdevtest setenergy 232336 -59 36102 26 store=storageToNet
+> cdevtest setenergy 232324 -59 36038 102 store=storageToNet
+> cdevtest setenergy 232336 -59 36038 102 store=storageToNet
+> cdevtest setenergy 232324 -59 36070 410 store=storageToNet
+> cdevtest setenergy 232336 -59 36070 410 store=storageToNet
+sleep 1
+> cdevtest setenergy 232324 -59 36102 26 store=storageToNet
+> cdevtest setenergy 232336 -59 36102 26 store=storageToNet
+> cdevtest setenergy 232324 -59 36038 102 store=storageToNet
+> cdevtest setenergy 232336 -59 36038 102 store=storageToNet
+> cdevtest setenergy 232324 -59 36070 410 store=storageToNet
+> cdevtest setenergy 232336 -59 36070 410 store=storageToNet
+count (?P<SETUP_lv_sources_keep_the_energy_set>verb=setenergy pos=\S+,36102 before=26 energy=26 ) >= 2
+count (?P<SETUP_mv_sources_keep_the_energy_set>verb=setenergy pos=\S+,36038 before=102 energy=102 ) >= 2
+count (?P<SETUP_hv_sources_keep_the_energy_set>verb=setenergy pos=\S+,36070 before=410 energy=410 ) >= 2
+pace 0
+> cdevtest hurts b39lb 120
+> cdevtest hurts b39mb 120
+> cdevtest hurts b39hb 120
+> pbot useitem b39lb main
+> elbq line b39lb
+> pbot useitem b39mb main
+> elbq line b39mb
+> pbot useitem b39hb main
+> elbq line b39hb
+sleep 1
+> elbq b39lb
+> elbq line b39lb
+> elbq b39mb
+> elbq line b39mb
+> elbq b39hb
+> elbq line b39hb
+pace 0.3
+sleep 7
+expect (?P<SETUP_cast_lv_b>\[elbq\] line who=b39lb kind=rod end=hook )
+count (?P<AIM_hook_line_misses_lv_row_b>\[elbq\] line who=b39lb kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36102=)) == 0
+count verb=hurts who=b39lb t=\d+ source=\S+ amount=(?:0\.3[7-9]\d*|0\.4[0-2]?\d*)\s == 1
+reject verb=hurts who=b39lb t=\d+ source=\S+ amount=(?!(?:0\.3[7-9]\d*|0\.4[0-2]?\d*)\s)
+expect (?P<SETUP_cast_mv_b>\[elbq\] line who=b39mb kind=rod end=hook )
+count (?P<AIM_hook_line_misses_mv_row_b>\[elbq\] line who=b39mb kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36038=)) == 0
+count verb=hurts who=b39mb t=\d+ source=\S+ amount=(?:0\.9[5-9]\d*|1(?:\.0\d*)?)\s == 1
+reject verb=hurts who=b39mb t=\d+ source=\S+ amount=(?!(?:0\.9[5-9]\d*|1(?:\.0\d*)?)\s)
+expect (?P<SETUP_cast_hv_b>\[elbq\] line who=b39hb kind=rod end=hook )
+count (?P<AIM_hook_line_misses_hv_row_b>\[elbq\] line who=b39hb kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36070=)) == 0
+count verb=hurts who=b39hb t=\d+ source=\S+ amount=(?:2\.9\d*|3(?:\.0\d*)?)\s == 1
+reject verb=hurts who=b39hb t=\d+ source=\S+ amount=(?!(?:2\.9\d*|3(?:\.0\d*)?)\s)
+> pbot remove b39lb
+> pbot remove b39mb
+> pbot remove b39hb
+sleep 2
+> kill @e[type=!minecraft:player,x=232320,y=-64,z=36032,dx=23,dy=80,dz=87]
+> fill 232320 -60 36032 232343 -50 36119 minecraft:air
+> gamerule naturalRegeneration true
+> forceload remove 232320 36032 232343 36119
+reject (\[cdevtest\] .*(done=0|error=)|\[elbq\] .*error|Unknown (item|block|block type|entity|effect)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

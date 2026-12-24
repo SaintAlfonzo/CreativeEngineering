@@ -367,7 +367,7 @@ Drop items with Q into the hazard.
 - [ ] **IP-23 Water surface (SQ-IP-18):** drop oak leaves, string, oak planks and cobblestone into deep water from 3
   blocks -> leaves and string rest on the surface, planks dip once and rest just below it, cobblestone sinks; none bob.
 - [ ] **IP-24 Lava surface (SQ-IP-19):** a netherite sword, a netherite ingot and crimson planks into lava -> rest on
-  top and survive; oak planks burn. (Text changed 2026-12-04; the 2026-11-26 pass was on the old text.)
+  top and survive; oak planks burn. (Text changed 2026-12-04; SQ-IP-19 PASS since, 2026-12-13, r1212Lr, with a diamond sword, a netherite ingot and crimson planks.)
 - [ ] **IP-25 Snow layers (SQ-IP-20, R23):** oak leaves dropped on a 3-layer snow -> rest on its outline top; oak planks
   sink in to Snow! Real Magic's collision height (1/8 for 3 layers; vanilla 2/8 without it).
 - [ ] **IP-26 Fire (SQ-IP-21):** a firework rocket on a lit campfire -> pops, no block damage; ice burns; an iron ingot

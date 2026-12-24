@@ -1,0 +1,139 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 (2026-12-23): kegs beside one heat source in chilly and cold places, and water stored in tanks and
+# kegs (owner, 2026-12-23: Q2 and Q3 in feature_writeup/testing/scratch_run_2026-12-23b.md section 2). Superflat
+# (minecraft:plains, temperate); the climate is stood in by the temperate list as in r1218/atmosphere.qb, snowRegion and
+# dayFluctuation off; every row puts the defaults back. Areas x 224000 + 64 * n, z 34000, floors at y 62. A keg's level is
+# read from the recipe it runs, as in r1222/c3_kitchen.qb AL-41: Pale Jane inputs (recipe temperature 4) ferment at Warm or
+# Hot only, Glittering Grenadine inputs (2) at Cold or Chilly only.
+
+@@section 1
+@@title r1224 keg heat in chilly and cold places; stored water gives off nothing (alcohol.md 10.13, cold_sweat.md)
+@@family server/blocks/gameplay
+@@feature cold_sweat alcohol
+@@phase server
+@@date 2026-12-23
+@@jars creativeatmosphere creativebrewing creativedevtools
+@@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md feature_writeup/cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/HeatRules.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/BlockHeat.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/FluidHeat.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/CreateFluids.java
+@@prep difficulty=normal spawn-monsters=false
+
+## SQ-ATM-81 | One lit furnace beside a keg gives Warm in a chilly place (32.5), not in a cold one (17.5)
+@group A
+@commands temperate list 32.5 (chilly): Pale Jane keg (runs at Warm or Hot) beside a fueled lit furnace, the same keg with nothing beside it; list 17.5 (cold): a new Pale Jane keg beside a new lit furnace; FermentTime after 10 s each; `/elementstemp` of the open air shows the stage
+@pass chilly stage reads World 32.5 chilly: FermentTime above 0 at the furnace keg, 0 at the bare keg; cold stage reads World 17.5 cold: FermentTime 0 at the furnace keg (owner, 2026-12-23: chilly places reach Warm beside one source, cold and freezing places keep the plain pull)
+@fails temperature/HeatRules.kegHeat (the lower bound of the beside-one-source rule), BlockHeat.kegAt, Brewin's BnCPackHeat; 0 at the chilly furnace keg = the old rule (comfortable bases only) or the furnace went out (FURNACE_LIT line)
+@from SQ-ATM-81
+@reviewed 2026-12-23
+pace 0.4
+> forceload add 224000 34000 224031 34015
+> fill 224000 62 34000 224031 62 34015 minecraft:stone
+> fill 224000 63 34000 224031 70 34015 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[32.5, 32.5, 32.5, 32.5, 32.5, 32.5, 32.5, 32.5, 32.5, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> setblock 224004 63 34004 minecraft:furnace[facing=north,lit=true]{BurnTime:30000s}
+> setblock 224005 63 34004 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+> setblock 224014 63 34004 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+sleep 10
+> elementstemp 224009 64 34012
+expect World 32\.5 chilly .* at 224009 64 34012
+> execute if block 224004 63 34004 minecraft:furnace[lit=true] run say ATM81 CHILLY FURNACE_LIT
+expect \] ATM81 CHILLY FURNACE_LIT$
+> data get block 224005 63 34004 FermentTime
+> data get block 224014 63 34004 FermentTime
+expect 224005, 63, 34004 has the following block data: [1-9]
+expect 224014, 63, 34004 has the following block data: 0$
+> fill 224000 63 34000 224031 70 34015 minecraft:air
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> setblock 224022 63 34004 minecraft:furnace[facing=north,lit=true]{BurnTime:30000s}
+> setblock 224023 63 34004 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+sleep 10
+> elementstemp 224009 64 34012
+expect World 17\.5 cold .* at 224009 64 34012
+> execute if block 224022 63 34004 minecraft:furnace[lit=true] run say ATM81 COLD FURNACE_LIT
+expect \] ATM81 COLD FURNACE_LIT$
+> data get block 224023 63 34004 FermentTime
+expect 224023, 63, 34004 has the following block data: 0$
+> fill 224000 62 34000 224031 70 34015 minecraft:air
+> forceload remove 224000 34000 224031 34015
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-ATM-82 | Water stored in a Create tank and a keg changes nothing: a sealed room reads the same, a keg beside the tank stays Normal; lava in the tank warms the room
+@group A
+@commands temperate list 50 (comfortable); a sealed stone hut (5 x 3 x 5 air) with a Create fluid tank and a keg inside: `/elementstemp room` with both empty, with 8000 mB of water in the tank and 1000 mB in a new keg, then with 8000 mB of lava in the tank; outside a Glittering Grenadine keg (runs at Cold or Chilly) beside a water-filled Create tank and one beside polished packed ice (control), FermentTime after 10 s
+@pass the empty and the water reading are the same number with 0 heaters and coolers; the lava reading is higher, with 1 heater or cooler (owner, 2026-12-23: stored water does nothing, lava and other hot or cold fluids count); FermentTime 0 beside the water tank, above 0 beside the ice
+@fails temperature/FluidHeat.stored (stored water must have no temperature), CreateFluids.tank, Rooms.sources; `1 heaters` in the water reading = water counts as a cooler again; lava equal to empty = tanks no longer read at all (`[temperature.sources] machines`); the TankContent lines must show the fluid, else the tank was never filled
+@from SQ-ATM-82
+@reviewed 2026-12-23
+pace 0.4
+> forceload add 224064 34000 224095 34015
+> fill 224064 62 34000 224095 62 34015 minecraft:stone
+> fill 224064 63 34000 224095 70 34015 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 224066 62 34002 224072 66 34008 minecraft:stone hollow
+> setblock 224067 63 34003 create:fluid_tank
+> setblock 224071 63 34007 brewinandchewin:keg
+sleep 6
+> elementstemp room 224069 64 34005
+capture RE Room of (\d+) blocks of air, (\d+) heaters and coolers: ([\d.]+)
+> say ATM82 empty air {RE1} heaters {RE2} value {RE3}
+> data merge block 224067 63 34003 {TankContent:{FluidName:"minecraft:water",Amount:8000}}
+> setblock 224071 63 34007 minecraft:air
+> setblock 224071 63 34007 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000}}
+sleep 6
+> data get block 224067 63 34003 TankContent
+> data get block 224071 63 34007 FluidTank
+expect 224067, 63, 34003 has the following block data: .*minecraft:water
+expect 224071, 63, 34007 has the following block data: .*minecraft:water
+> elementstemp room 224069 64 34005
+capture RW Room of (\d+) blocks of air, (\d+) heaters and coolers: ([\d.]+)
+> say ATM82 water air {RW1} heaters {RW2} value {RW3}
+> data merge block 224067 63 34003 {TankContent:{FluidName:"minecraft:lava",Amount:8000}}
+sleep 6
+> data get block 224067 63 34003 TankContent
+expect 224067, 63, 34003 has the following block data: .*minecraft:lava
+> elementstemp room 224069 64 34005
+capture RL Room of (\d+) blocks of air, (\d+) heaters and coolers: ([\d.]+)
+> say ATM82 lava air {RL1} heaters {RL2} value {RL3}
+shell python3 -c "e, w, l = {RE3}, {RW3}, {RL3}; print('ATM82 check empty=%s water=%s lava=%s same=%s warmer=%s' % (e, w, l, e == w, l > e + 1))" | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 2
+expect \] ATM82 empty air \d+ heaters 0 value
+expect \] ATM82 water air \d+ heaters 0 value
+expect \] ATM82 lava air \d+ heaters 1 value
+expect \[qshell\] ATM82 check .* same=True warmer=True
+> setblock 224080 63 34004 create:fluid_tank
+sleep 1
+> data merge block 224080 63 34004 {TankContent:{FluidName:"minecraft:water",Amount:8000}}
+> setblock 224081 63 34004 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+> setblock 224090 63 34004 architects_palette:polished_packed_ice
+> setblock 224091 63 34004 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:3b},{Slot:1,id:"minecraft:glowstone_dust",Count:3b},{Slot:2,id:"minecraft:glow_ink_sac",Count:3b}]}}
+sleep 10
+> data get block 224080 63 34004 TankContent
+expect 224080, 63, 34004 has the following block data: .*minecraft:water
+> data get block 224081 63 34004 FermentTime
+> data get block 224091 63 34004 FermentTime
+expect 224081, 63, 34004 has the following block data: 0$
+expect 224091, 63, 34004 has the following block data: [1-9]
+> fill 224064 62 34000 224095 70 34015 minecraft:air
+> forceload remove 224064 34000 224095 34015
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

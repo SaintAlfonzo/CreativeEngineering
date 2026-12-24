@@ -249,7 +249,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @sources feature_writeup/feature_porting.md
 @code kubejs/server_scripts
 @from FP-02
-@draft needs verb: a fishing roll with luck and a player in the context (`lootroll` sets only origin; no bot verb casts and reels on a bite)
+@superseded runnable row SQ-FP-03 in r1224/verbs_misc.qb (2026-12-23)
 
 ## SQ-FX-02 | Lightman's Currency cashier map trade: a "Working..." map, then a real map, no freeze
 @family server/player/gameplay

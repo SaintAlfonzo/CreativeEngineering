@@ -1,0 +1,206 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1224 (2026-12-23), food client rows: tooltip lines read as text.
+# One row checks several TODO rows; every checked thing is its own do line, so a failed step names it.
+# Capture-driver client, shared launch. Platforms at y 119, x 98000 + 40 * n.
+
+@@section 1
+@@title r1224 food client: tooltip lines read as text
+@@family client/tooltips/food
+@@feature food
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativedelight creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/food.md feature_writeup/oven.md feature_writeup/alcohol_part_b.md
+@@code kubejs/assets/creativedelight kubejs/client_scripts/tooltips.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food
+
+## CQ-FF-21 | "Can be eaten when full" on always-edible foods, smoothies included, not on bread
+@group client
+@client true
+@commands tooltip text of the named items
+@pass the line is on the golden apple, the Golden Roll Slice and three smoothies and on neither bread nor steak (TODO food-tuning #62, sweets #8)
+@fails the tooltip script or handler for that item: CD `kubejs/assets/creativedelight/kubejs/<mod>/client.js`, `kubejs/client_scripts/tooltips.js`, the Java tooltip named in the TODO row
+@from CQ-FF-05 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "minecraft:golden_apple", "expect": "Can be eaten when full"}
+do {"tooltip_text": "roll_delight:golden_roll_slice", "expect": "Can be eaten when full"}
+do {"tooltip_text": "creativedelight:cherry_smoothie", "expect": "Can be eaten when full"}
+do {"tooltip_text": "creativedelight:cran_apple_smoothie", "expect": "Can be eaten when full"}
+do {"tooltip_text": "creativedelight:chorus_smoothie", "expect": "Can be eaten when full"}
+do {"tooltip_text": "minecraft:bread", "reject": "Can be eaten when full"}
+do {"tooltip_text": "minecraft:cooked_beef", "reject": "Can be eaten when full"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-SMO-09 | Mixed Berry Smoothie lists the effects stored by its craft; an empty mix reads "No effects"
+@group client
+@client true
+@commands tooltip text of the named items
+@pass the three effects with their times; "No effects" for the empty mix. The craft itself, stacking and the drink sound stay on CQ-SMO-05 (user_checks.md) (TODO sweets #8)
+@fails the tooltip script or handler for that item: CD `kubejs/assets/creativedelight/kubejs/<mod>/client.js`, `kubejs/client_scripts/tooltips.js`, the Java tooltip named in the TODO row
+@from smoothies.md SMO-05
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0;fruitsdelight:brightening|200|0\"}", "expect": "Shrinking \\(1:20\\)"}
+do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0;fruitsdelight:brightening|200|0\"}", "expect": "Night Vision \\(0:10\\)"}
+do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0;fruitsdelight:brightening|200|0\"}", "expect": "Brightening \\(0:10\\)"}
+do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0;fruitsdelight:brightening|200|0\"}", "reject": "No effects"}
+do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"\"}", "expect": "No effects"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-OV-04 | Oven tooltips: the Cooking for Blockheads oven and the seven Fantasy Furniture ovens say what they cook
+@group client
+@client true
+@commands tooltip text of the named items
+@pass the line is on all eight ovens (TODO cooking/oven #4)
+@fails the tooltip script or handler for that item: CD `kubejs/assets/creativedelight/kubejs/<mod>/client.js`, `kubejs/client_scripts/tooltips.js`, the Java tooltip named in the TODO row
+@from oven.md OV-23
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "cookingforblockheads:oven", "expect": "Cooks food like a furnace and a smoker"}
+do {"tooltip_text": "fantasyfurniture:nordic/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:dunmer/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:venthyr/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:necrolord/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:royal/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:bone/skeleton/oven", "expect": "Works like a smoker"}
+do {"tooltip_text": "fantasyfurniture:bone/wither/oven", "expect": "Works like a smoker"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-VB-55 | Wine and rack lines: Jellie Wine's four effects, bottle sizes, rack capacities
+@group client
+@client true
+@commands tooltip text of the named items
+@pass every line as written in alcohol_part_b.md VB-84 and VB-85; Jellie Wine lists all four effects (EF-29) (TODO alcohol/vineryport #27, alcohol/vineryport #16, alcohol/vineryport #10, alcohol/pack #1)
+@fails the tooltip script or handler for that item: CD `kubejs/assets/creativedelight/kubejs/<mod>/client.js`, `kubejs/client_scripts/tooltips.js`, the Java tooltip named in the TODO row
+@from alcohol_part_b.md VB-84 VB-85, effects.md EF-29
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Regeneration \\("}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Absorption \\("}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Resistance \\("}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Fire Immunity \\("}
+do {"tooltip_text": "vinery:jellie_wine", "reject": "TODO"}
+do {"tooltip_text": "vinery:red_wine", "expect": "Intoxicating Drink"}
+do {"tooltip_text": "vinery:red_wine", "expect": "Can be eaten when full"}
+do {"tooltip_text": "vinery:red_wine", "expect": "Small bottle: 3 per placed block"}
+do {"tooltip_text": "vinery:red_wine", "expect": "Fits in Single, Small, and Big Wine Rack, and Wine Box"}
+do {"tooltip_text": "vinery:eiswein", "expect": "Medium bottle: 2 per placed block"}
+do {"tooltip_text": "vinery:eiswein", "expect": "Fits in Single and Small Wine Rack, and Wine Box"}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Large bottle: 1 per placed block"}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Fits in Single Wine Rack"}
+do {"tooltip_text": "vinery:oak_wine_rack_big", "expect": "Holds 9 wines \\(small only\\)"}
+do {"tooltip_text": "vinery:oak_wine_rack_small", "expect": "Holds 4 wines \\(small or medium\\)"}
+do {"tooltip_text": "vinery:oak_wine_rack_mid", "expect": "Holds 1 wine \\(any size\\)"}
+do {"tooltip_text": "vinery:wine_box", "expect": "Holds 1 wine \\(small or medium\\)"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-MG-59 | The three Apple Ciders share the name and show their Absorption tier
+@group client
+@client true
+@commands tooltip text of the named items
+@pass all three read "Apple Cider" with Absorption (1:00), (1:30) and II (0:30); Vinery's reads Hard Cider (TODO food/drinks #3)
+@fails the tooltip script or handler for that item: CD `kubejs/assets/creativedelight/kubejs/<mod>/client.js`, `kubejs/client_scripts/tooltips.js`, the Java tooltip named in the TODO row
+@from item_merges.md MG-17
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "farmersdelight:apple_cider", "expect": " 0: *Apple Cider *$"}
+do {"tooltip_text": "farmersdelight:apple_cider", "expect": "Absorption \\(1:00\\)"}
+do {"tooltip_text": "farmersrespite:long_apple_cider", "expect": " 0: *Apple Cider *$"}
+do {"tooltip_text": "farmersrespite:long_apple_cider", "expect": "Absorption \\(1:30\\)"}
+do {"tooltip_text": "farmersrespite:strong_apple_cider", "expect": " 0: *Apple Cider *$"}
+do {"tooltip_text": "farmersrespite:strong_apple_cider", "expect": "Absorption II \\(0:30\\)"}
+do {"tooltip_text": "vinery:apple_cider", "expect": " 0: *Hard Cider *$"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-DA-02 | Fishing Net tooltip: blocks, drops by biome, ocean treasure
+@group client
+@client true
+@commands tooltip text of the named items
+@pass the three lines are there (TODO dishes/ocean #1)
+@fails the tooltip script or handler for that item: CD `kubejs/assets/creativedelight/kubejs/<mod>/client.js`, `kubejs/client_scripts/tooltips.js`, the Java tooltip named in the TODO row
+@from ocean_delight.md DA-03
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "oceanic_delight:fishing_net", "expect": "Use on kelp, seagrass, sea grapes or pickerelweed to search them"}
+do {"tooltip_text": "oceanic_delight:fishing_net", "expect": "Shrimp in oceans that are not cold, coral in warm oceans, Caviar in rivers"}
+do {"tooltip_text": "oceanic_delight:fishing_net", "expect": "Oceans can give Nautilus Shells, rarely a Heart of the Sea"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-FO-77 | Whale Oil Lamp shows its oil; glycerol no longer reads as a sweetener
+@group client
+@client true
+@commands tooltip text of the named items
+@pass a new lamp reads "Oil: 1000 / 1000 mB"; no sweet or sugar line on Glycerol (TODO dairy-fats-and-batter #3, dishes/ingredients #29)
+@fails the tooltip script or handler for that item: CD `kubejs/assets/creativedelight/kubejs/<mod>/client.js`, `kubejs/client_scripts/tooltips.js`, the Java tooltip named in the TODO row
+@from CQ-FO-64 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "creativedelight:whale_oil_lamp", "expect": " 0: *Whale Oil Lamp *$"}
+do {"tooltip_text": "creativedelight:whale_oil_lamp", "expect": "Oil: 1000 / 1000 mB"}
+do {"tooltip_text": "pneumaticcraft:glycerol", "reject": "(?i)sweet|sugar"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-SALT2-03 | Salt redesign names: Rock Salt line, licked stages, chiseled salt
+@group client
+@client true
+@commands tooltip text of the named items
+@pass the ten names read exactly as in CQ-SALT2-01 (TODO tooling/scratch-1115-follow-ups #21, food/seasoning #6)
+@fails the tooltip script or handler for that item: CD `kubejs/assets/creativedelight/kubejs/<mod>/client.js`, `kubejs/client_scripts/tooltips.js`, the Java tooltip named in the TODO row
+@from CQ-SALT2-01 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "salt:raw_rock_salt", "expect": " 0: *Rock Salt *$"}
+do {"tooltip_text": "salt:raw_rock_salt_block", "expect": " 0: *Rock Salt Block *$"}
+do {"tooltip_text": "salt:salt_block", "expect": " 0: *Salt Dust Block *$"}
+do {"tooltip_text": "salt:rock_salt_ore", "expect": " 0: *Rock Salt Vein *$"}
+do {"tooltip_text": "salt:deepslate_rock_salt_ore", "expect": " 0: *Deepslate Rock Salt Vein *$"}
+do {"tooltip_text": "hearthandharvest:lightly_licked_salt_block", "expect": " 0: *Lightly Licked Rock Salt Block *$"}
+do {"tooltip_text": "hearthandharvest:well_licked_salt_block", "expect": " 0: *Well Licked Rock Salt Block *$"}
+do {"tooltip_text": "hearthandharvest:heavily_licked_salt_block", "expect": " 0: *Heavily Licked Rock Salt Block *$"}
+do {"tooltip_text": "vintagedelight:smooth_salt_block", "expect": " 0: *Chiseled Salt Block *$"}
+do {"tooltip_text": "vintagedelight:salt_bricks", "expect": " 0: *Chiseled Salt Bricks *$"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-RPI-124 | Compound effects name their parts under "When Applied:": Emptiness and Fleet-Footed
+@group client
+@client true
+@commands tooltip text of the named items
+@pass the Emptiness brew lists Patrol Nullifier and Phantom Bane, a Fleet-Footed potion lists Feather Feet (TODO food-tuning #57, food-tuning #65)
+@fails the tooltip script or handler for that item: CD `kubejs/assets/creativedelight/kubejs/<mod>/client.js`, `kubejs/client_scripts/tooltips.js`, the Java tooltip named in the TODO row
+@from CQ-RPI-82, CQ-RPI-93 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "botania:brew_vial", "nbt": "{brewKey:\"botania:emptiness\"}", "expect": "When Applied:"}
+do {"tooltip_text": "botania:brew_vial", "nbt": "{brewKey:\"botania:emptiness\"}", "expect": "Patrol Nullifier"}
+do {"tooltip_text": "botania:brew_vial", "nbt": "{brewKey:\"botania:emptiness\"}", "expect": "Phantom Bane"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{CustomPotionEffects:[{\"forge:id\":\"alexsmobs:fleet_footed\",Id:1b,Amplifier:0b,Duration:600}]}", "expect": "When Applied:"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{CustomPotionEffects:[{\"forge:id\":\"alexsmobs:fleet_footed\",Id:1b,Amplifier:0b,Duration:600}]}", "expect": "Feather Feet"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}

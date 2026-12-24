@@ -3,7 +3,9 @@ package com.SaintAlfonzo.creativeatmosphere.temperature;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -16,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -23,9 +26,10 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Machine heat sources whose running state lives only in the block entity (CS-68 machines, plan_cold_sweat.md 11.9; row
  * temperature #91). Found by reflection, so neither mod is on Elements' compile path; absent or failing, nothing counts.
  *
- * - Machine types listed in [temperature.sources] machineHeat ("block entity type id=value"), such as Immersive
- *   Engineering's arc furnace and advanced blast furnace: the multiblock's master only, while running (its
- *   shouldRenderAsActive, getIsActive or isActive answers true).
+ * - Machines listed in [temperature.sources] machineHeat ("block or block entity type id=value"), such as Immersive
+ *   Engineering's arc furnace and advanced blast furnace (whose types are named apart from the block, one for the
+ *   master and one for the dummies): the multiblock's master only, while running (its shouldRenderAsActive,
+ *   getIsActive or isActive answers true).
  * - PneumaticCraft heat blocks: any block entity with its heat exchanger, by its own temperature (Kelvin through the
  *   display mapping), hot or cold, once it is at least [temperature.sources] pneumaticMinDelta off its ambient; the
  *   side furthest from ambient counts (a vortex tube's cold side when that is the further one).
@@ -70,16 +74,31 @@ final class MachineHeat {
 			int eq = s.lastIndexOf('=');
 			if (eq <= 0) continue;
 			ResourceLocation id = ResourceLocation.tryParse(s.substring(0, eq).trim());
-			BlockEntityType<?> type = id == null ? null : ForgeRegistries.BLOCK_ENTITY_TYPES.getValue(id);
-			if (type == null) continue; // that mod is not loaded
+			if (id == null) continue;
+			double value;
 			try {
-				m.put(type, TempScale.clamp(Double.parseDouble(s.substring(eq + 1).trim())));
+				value = TempScale.clamp(Double.parseDouble(s.substring(eq + 1).trim()));
 			} catch (NumberFormatException e) {
 				CreativeAtmosphere.LOGGER.warn("[creativeatmosphere] [temperature.sources] machineHeat: skipped {}", s);
+				continue;
 			}
+			for (BlockEntityType<?> type : types(id)) m.put(type, value);
 		}
 		listed = m;
 		return m;
+	}
+
+	/** The type of that id, else every type the block of that id can hold; none when that mod is not loaded. */
+	private static List<BlockEntityType<?>> types(ResourceLocation id) {
+		BlockEntityType<?> type = ForgeRegistries.BLOCK_ENTITY_TYPES.getValue(id);
+		if (type != null) return List.of(type);
+		if (!ForgeRegistries.BLOCKS.containsKey(id)) return List.of();
+		BlockState state = ForgeRegistries.BLOCKS.getValue(id).defaultBlockState();
+		List<BlockEntityType<?>> out = new ArrayList<>();
+		for (BlockEntityType<?> t : ForgeRegistries.BLOCK_ENTITY_TYPES) {
+			if (t.isValid(state)) out.add(t);
+		}
+		return out;
 	}
 
 	static byte classify(BlockEntity be) {

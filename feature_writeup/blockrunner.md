@@ -108,13 +108,13 @@ blocks that carry no tags (see 6). Tiers are listed fastest first; `[surface.spe
 | `natural_path` | 1.15 | 135 | Trodden ground | dirt path, coarse dirt, gravel, IE slag gravel, raked gravel, every cobblestone family incl. Botania metamorphic cobble, ballast, rocky dirt, dense grit |
 | `wood` | 1.10 | 863 | Wood | planks, logs, stripped wood, wooden slabs/stairs, wooden fences, fence gates and trapdoors, vanilla scaffolding, IE treated wood, Quark vertical planks/hollow logs/crates, bamboo, Architect's Palette boards, Decorative Blocks beams and palisades, drawer trims, food crates, log piles, timber frames |
 | `natural_smooth` | 1.05 | 657 | Raw rock | stone, deepslate, tuff, calcite, terracotta, every ore (`#forge:ores`), obsidian, amethyst and budding amethyst, bone blocks, bedrock, Quark jasper/limestone/corundum, Create asurine, D&D gabbro, Botania livingrock, AE2 sky stone, Twigs schist/rhyolite/bloodstone, geode crystal blocks |
-| `machinery` | 1.00 | 1178 | Machines, logic and electronics | Create, D&D, Create addons, IE, IP, PneumaticCraft, AE2, ComputerCraft and peripherals, pipes, belts, casings, tanks, gates, SecurityCraft devices, pistons, hoppers, observers, redstone lamp, Quark magnets and pipes, the rest of Power Grid, Biomancy's machines |
+| `machinery` | 1.00 | 1178 | Machines, logic and electronics | Create, D&D, Create addons, IE, IP, PneumaticCraft, AE2, ComputerCraft and peripherals, pipes, belts, casings, tanks, gates, SecurityCraft devices, pistons, hoppers, observers, redstone lamp, Quark magnets and pipes, the rest of Power Grid, Biomancy's machines, the item hatch, Vibrant Vaults' item vaults and shipping containers (like Create's vault) |
 | `functional` | 1.00 | 1473 | Workstations and magic or utility blocks | crafting tables, furnaces, smokers, anvils, cauldrons, stoves, ovens, cooking pots, kegs, Botania apothecaries, pools and spreaders, waystones, Botany Pots, Lightman's Currency traders, Supplementaries, Blocky Siege weapons, beacon, spawner, TNT, campfires, every door not in camouflage or another 1.00 tier (Dramatic Doors, vanilla, Everything is Copper, Biomancy) |
 | `decorative` | 1.00 | 1498 | Decor with no walk material of its own | trim, girders, supports, vents, lamps, statues, headstones, coin piles, Architect's Palette nubs and lamps, davebuildingmod signs and vanta/ultra blocks, bars, chains, ladders, lanterns, candles, glass panes, lightning rod, Everything is Copper buttons, Biomancy's flesh blocks and membranes (no flesh ruling yet), what is left of the decor and food mods |
 | `furniture` | 1.00 | 1980 | Furniture and storage | Handcrafted, Fantasy Furniture, redeco, Another Furniture, Storage Delight, Storage Drawers, cabinets, chests, barrels, shulker boxes, bookshelves, Every Compat furniture, backpacks |
 | `flora` | 1.00 | 92 | Plants you can stand on | cactus, chorus plant, big dripleaf, cocoa, Botania floating flowers, mushroom colonies, Neapolitan fronds and beanstalks, sea pickles |
 | `camouflage` | 1.00* | 169 | Blocks that copy another block's look | all FramedBlocks (minus the framing saw and item frames), all Copycats+, Create copycat panel/step. *Uses the camo's speed instead, see 3.3 |
-| `glass` | 1.00 | 222 | Glass | `#forge:glass`, tinted glass, Quark/Create:Framed framed glass, AE2 quartz glass, IE insulating/slag glass, Crystal Clear glass casings, panzerglass, Create windows, glass trapdoors, sea lantern, crystallized honey, all of Create: Framed (glass doors and panes too) |
+| `glass` | 1.00 | 222 | Glass | `#forge:glass`, tinted glass, Quark/Create:Framed framed glass, AE2 quartz glass, IE insulating/slag glass, Crystal Clear glass casings, panzerglass, Create windows, the industrial iron window and pane, glass trapdoors, sea lantern, crystallized honey, all of Create: Framed (glass doors and panes too) |
 | `dirt` | 1.00 | 26 | Leftover `#minecraft:dirt` (added last) | grass block, dirt, rooted dirt, Botania grasses and enchanted soil, FD rich soil, dirt/grass/loam slabs |
 | `natural_rough` | 0.92 | 98 | Rough, crumbly ground | podzol, mycelium, nylium, netherrack, basalt, coral blocks, raw ore blocks, ancient debris, coal/charcoal/coke blocks, glowstone, mangrove roots, IW and Twigs silt, compost, magma block, soul soil |
 | `soft` | 0.88 | 506 | Soft and fibrous | wool, sponge, hay, target, moss, mushroom blocks, sculk (not vein), every bed, pet beds, froglights, petal blocks, D&D velvet and padded rubber, padded and cardboard blocks, sacks/bags/bales, honeycomb and paraffin wax blocks, thatch |
@@ -949,7 +949,7 @@ Owner ruling R5 ([plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md), `bloc
 the tags) and a restart. `P` = `/attribute @s minecraft:generic.movement_speed modifier value get
 a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 reads -0.25, 0.50 reads -0.5; on a mob use
 `@e[type=...,limit=1,sort=nearest]`).
-- [ ] **BR-67 Wheat field:** plant a 9x9 wheat field on farmland. Freshly planted: no `P`. Bone-meal to half grown: on the edge row `P` -0.25, two rows in -0.5; WTHIT `Neighbors: 5` on the edge, `Neighbors: 8` and `(Dense neighbors)` inside; the walk line reads `Walk Through: 0.50x (Dense neighbors) on Farmland (Tilled)`. Queue: CQ-PTH-01, CQ-PTH-04.
+- [ ] **BR-67 Wheat field:** plant a 9x9 wheat field on farmland. Freshly planted: no `P`. Bone-meal to half grown: on a corner `P` -0.25, along the edge and inside -0.5 (3 or more of 4 neighbors is dense); WTHIT `Neighbors: 2 of 4` on a corner, `3 of 4` on the edge, `4 of 4` inside; inside, the walk line reads `Walk Through: 0.40x (Dense neighbors) on Farmland (Tilled)` (0.50 x the soil's 0.80). Queue: CQ-PTH-01, CQ-PTH-04.
 - [ ] **BR-68 Corn:** corn with the lower block at age 3: no slowdown; at age 4 (the top appears): both blocks slow, the top block's WTHIT names the farmland. Queue: CQ-PTH-01.
 - [ ] **BR-69 Single-tier plants:** half-grown carrots, wild rice, tall grass, a rose bush -> -0.25 each; sugar cane and a propelplant cane -> -0.5. WTHIT shows no Neighbors line on them. Queue: SQ-PTH-20.
 - [ ] **BR-70 Tomatoes and coffee:** a 3x3 block of tomatoes on ropes at age 0 -> center -0.5 (dense, age ignored); budding tomatoes age 1 none, age 2 -0.25; a coffee stem at age 0 -0.25, no Neighbors line. Queue: SQ-PTH-22.
@@ -1100,6 +1100,10 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 - **2026-11-19:** layer rulings (3.11): full fall damage on every surface layer, 9th layer -> sand, red sand, Salt Block (1 sand <-> 9 layers), only snow, leaf piles and bamboo leaves replaceable (up to `replaceMaxLayers` 3); audit corrected (Supplementaries ash cushioned too; mob pathing is the same for all). BR-92..94, CQ-SINK-07..09; ash queued as `gameplay/blockrunner #14`.
 - **2026-11-18:** layer blocks (3.11): surface layers (sand, ash, salt, sawdust, fodder) stand on their visible top, sink visually and walk at their tier at every layer count; salt joins dust; audit table. BR-89..91, CQ-SINK-04..06.
 
+- **2026-12-23:** the 104 walkable blocks SQ-BRA-03 found (r1219qr) get tiers, all 1.00 like their nearest relatives:
+  the 101 Vibrant Vaults blocks and the item hatch `machinery` (Create's own item vault and funnels are there), the
+  industrial iron window and pane `glass` (as Create's windows). Speeds do not change, WTHIT and the audit do.
+
 - **2026-11-30:** last untiered walkable blocks tiered from the owner's ruling (TODO blockrunner #20, owner,
   2026-11-29 and 2026-11-30): doors (Dramatic Doors, vanilla, Everything is Copper, Biomancy) `functional`; Create:
   Framed `glass`; Power Grid copper plating, slab and stairs `metal`, the rest `machinery`; bars, chains, ladders,
@@ -1110,7 +1114,7 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
   open for the owner). Sim against the r1130pub dump: 479 ids added, none moved, 0 overlaps, `--audit` exit 0.
   `blockrunner_tag_sim.js` reads the Compat copy of `blocktags.js` again and takes `BR_TAGS_DIR` / `BR_AUDIT`.
 
-Scratchpad 2026-11-13: jello blocks are in the very sticky tier; they still bounce (SlimeBlock). Honey's jump factor for them is TODO `gameplay/blockrunner #9`.
+Scratchpad 2026-11-13: jello blocks are in the very sticky tier; they still bounce (SlimeBlock) and keep their jump factor (owner, 2026-11-29; TODO `gameplay/blockrunner #9`).
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-BRA-02 PASS (asphalt tier 1.5, soul_sand speedFactor 0.4, carpet collisionTop 0.0625, errors 0); SQ-BRA-03 FAIL, known (346 walkable blocks untiered in 11 mods; TODO blockrunner #20); SQ-BRA-07 FAIL, known (common and English bond "has no modifier"; TODO blockrunner #19).
 

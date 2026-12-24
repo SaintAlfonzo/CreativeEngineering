@@ -37,6 +37,7 @@ public final class MobRulesTest {
 		spawn();
 		witchHats();
 		raiderGear();
+		tickSource();
 		tickBlocking();
 		frozenAndCreepers();
 		interval();
@@ -322,6 +323,14 @@ public final class MobRulesTest {
 				com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.APPRENTICE_MAGIC_CUT));
 		near("master: 8 magic -> 6", 6.0, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.magicDamage(8.0F,
 				com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.MASTER_MAGIC_CUT));
+	}
+
+	/** Which magic hits are ticks (row temperature #81): Poison and Wither; Instant Damage and other magic are one-off. */
+	static void tickSource() {
+		eq("wither", true, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.isTick(true, false, true, false));
+		eq("poison tick", true, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.isTick(false, true, true, false));
+		eq("instant damage", false, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.isTick(false, true, true, true));
+		eq("magic outside an effect", false, com.SaintAlfonzo.creativeatmosphere.mobs.witchhat.WitchHatRules.isTick(false, true, false, false));
 	}
 
 	/** Tick thinning (row temperature #94): a 25% cut blocks 1 of 4 ticks, a 10% cut 1 of 10. */

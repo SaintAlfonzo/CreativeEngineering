@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 (2026-12-23): two drafts that needed a test verb: SQ-FP-03 (`/cdevtest fishroll`, was a draft in
+# r1205/S4_drafts.qb) and SQ-OXD-18 (`/cdevtest schematic`, was a draft in r1210/oxd.qb). Needs the creativedevtools jar
+# built 2026-12-23. Group A superflat (ground top y -61), own area x 232704-232767, z 36032-36063.
+
+@@section 1
+@@title r1224 superflat: book fishing odds, a schematic printed with stage and wax
+@@family server/player/loot
+@@feature feature_porting
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/feature_porting.md
+@@code kubejs/server_scripts
+@@prep difficulty=normal spawn-monsters=false
+
+## SQ-FP-03 | Book Fishing: 5000 catches without luck and 5000 with Luck of the Sea III land on the book ladder
+@group A
+@commands a bot with a fishing rod; `/cdevtest fishroll 5000` with the hook in a 9 x 9 pool 5 deep: the fishing table with the bot, the rod and its luck, then the ItemFishedEvent Book Fishing listens to; books that would drop at the bot are counted. A plain rod, then Luck of the Sea III
+@pass FP-02: the ladder of feature_porting.md section 1 (0.25, 0.5, 1, 2, 4, 8 % enchanted, then 16 % plain, each tried only when the ones before missed; each step +50 % per 3 levels of Luck of the Sea) gives per 5000 catches without luck 747 enchanted and 680 plain books, with Luck III 1092 and 938. Accepted: 4 standard deviations (enchanted 640 to 849 and 970 to 1219, plain 580 to 779 and 820 to 1049). open_water=true and canceled=0 on both. LOOK: `levels=` holds both low and high enchanting levels
+@fails the Book Fishing jar's ItemFishedEvent listener (`part=extra` empty: not loaded or another mod canceled the event); Luck III counts equal to the plain rod's: the luck part; open_water=false: the pool (batch)
+@from FP-02
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 232704 36032 232735 36063
+sleep 2
+> fill 232710 -63 36038 232722 -60 36050 minecraft:stone
+> fill 232710 -59 36038 232722 -57 36050 minecraft:stone
+> fill 232712 -61 36040 232720 -57 36048 minecraft:water
+> fill 232710 -56 36038 232722 -48 36050 minecraft:air
+> pbot spawn fp03 232711.5 -56 36044.5 minecraft:overworld survival
+sleep 5
+> clear fp03
+> effect clear fp03
+> cdevtest fishroll 5000 232716 -57 36044 as=fp03 held=minecraft:fishing_rod detail
+expect (?P<SETUP_plain_rod_open_water>verb=fishroll who=fp03 rolls=5000 luck=0 open_water=true canceled=0 )
+expect verb=fishroll part=extra enchanted=(?:6[4-9]\d|7\d\d|8[0-4]\d) items=\S*minecraft:book:(?:5[89]\d|6\d\d|7[0-7]\d)\b
+> cdevtest fishroll 5000 232716 -57 36044 as=fp03 held=minecraft:fishing_rod{Enchantments:[{id:'minecraft:luck_of_the_sea',lvl:3s}]} detail
+expect (?P<SETUP_luck_rod_open_water>verb=fishroll who=fp03 rolls=5000 luck=3 open_water=true canceled=0 )
+expect verb=fishroll part=extra enchanted=(?:9[7-9]\d|1[01]\d\d|12[01]\d) items=\S*minecraft:book:(?:8[2-9]\d|9\d\d|10[0-4]\d)\b
+count verb=fishroll part=extra >= 2
+look `levels=` of the two part=extra lines: low and high levels both appear, more of both with Luck III
+> pbot remove fp03
+> fill 232710 -63 36038 232722 -61 36050 minecraft:dirt
+> fill 232710 -60 36038 232722 -48 36050 minecraft:air
+> forceload remove 232704 36032 232735 36063
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-OXD-18 | A schematic print keeps stage and wax: a Schematicannon prints waxed exposed pipes and weathered casing (OXD-11, second half)
+@family server/blocks/tech
+@feature creative_oxidation
+@group A
+@commands three waxed exposed Fluid Pipes and two weathered Copper Casings in a row; `/cdevtest schematic save` writes them as an uploaded schematic; a Schematicannon beside a chest with the staged items gets the deployed schematic and gunpowder (`schematic print`), then Play (`schematic play`); 25 s later the printed row is read
+@pass OXD-11: all five printed blocks carry the saved `creativeoxidation_stage` and `creativeoxidation_waxed`; the cannon's status has nothing missing and it took the staged items from the chest
+@fails stage lost on print: the cannon places the item's default state; `missing=` a pipe or casing: it takes only a plain item (the staged item's NBT is not matched); see OxidationItemData and the place restore in the member. state=PAUSED with another status (no fuel, target too far, schematic not placed) = batch fault
+@jars creativeengineering creativedevtools
+@sources feature_writeup/creative_oxidation.md
+@code development/creativeEngineering/members/creativeoxidation/src
+@from OXD-11
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 232736 36032 232767 36063
+sleep 2
+> fill 232736 -61 36032 232767 -61 36063 minecraft:stone
+> fill 232736 -60 36032 232767 -50 36063 minecraft:air
+> setblock 232744 -60 36040 create:fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true]
+> setblock 232745 -60 36040 create:fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true]
+> setblock 232746 -60 36040 create:fluid_pipe[creativeoxidation_stage=exposed,creativeoxidation_waxed=true]
+> setblock 232748 -60 36040 create:copper_casing[creativeoxidation_stage=weathered]
+> setblock 232749 -60 36040 create:copper_casing[creativeoxidation_stage=weathered]
+sleep 1
+> cdevtest state 232745 -60 36040
+> cdevtest state 232749 -60 36040
+expect (?P<SETUP_source_pipe_is_staged>verb=state pos=232745,-60,36040 state="create:fluid_pipe\[(?=[^"]*creativeoxidation_stage=exposed)(?=[^"]*creativeoxidation_waxed=true))
+> cdevtest schematic save oxd18 232744 -60 36040 232749 -60 36040
+expect verb=schematic file=cdevtest/oxd18\.nbt size=6,1,1 blocks=[56]\b
+> setblock 232743 -60 36048 minecraft:chest{Items:[{Slot:0b,id:"create:fluid_pipe",Count:8b,tag:{CreativeOxidationStage:"exposed",CreativeOxidationWaxed:1b}},{Slot:1b,id:"create:copper_casing",Count:8b,tag:{CreativeOxidationStage:"weathered",CreativeOxidationWaxed:0b}}]}
+> setblock 232744 -60 36048 create:schematicannon
+sleep 1
+> cdevtest schematic print oxd18 232744 -60 36048 anchor=232744,-60,36056
+# the cannon loads the schematic on its next ticks and pauses with "ready"; Play counts only after that
+sleep 2
+> cdevtest schematic play 232744 -60 36048
+sleep 25
+> cdevtest schematic status 232744 -60 36048
+> cdevtest inv 232743 -60 36048
+> cdevtest state 232744 -60 36056
+> cdevtest state 232745 -60 36056
+> cdevtest state 232746 -60 36056
+> cdevtest state 232748 -60 36056
+> cdevtest state 232749 -60 36056
+expect verb=schematic state=\S+ status=\S+ .*missing=- inventories=[1-9]
+expect verb=state pos=232744,-60,36056 state="create:fluid_pipe\[(?=[^"]*creativeoxidation_stage=exposed)(?=[^"]*creativeoxidation_waxed=true)
+expect verb=state pos=232745,-60,36056 state="create:fluid_pipe\[(?=[^"]*creativeoxidation_stage=exposed)(?=[^"]*creativeoxidation_waxed=true)
+expect verb=state pos=232746,-60,36056 state="create:fluid_pipe\[(?=[^"]*creativeoxidation_stage=exposed)(?=[^"]*creativeoxidation_waxed=true)
+expect verb=state pos=232748,-60,36056 state="create:copper_casing\[(?=[^"]*creativeoxidation_stage=weathered)(?=[^"]*creativeoxidation_waxed=false)
+expect verb=state pos=232749,-60,36056 state="create:copper_casing\[(?=[^"]*creativeoxidation_stage=weathered)(?=[^"]*creativeoxidation_waxed=false)
+look the chest after the print: 3 staged pipes and 2 staged casings fewer (5 and 6 left)
+> fill 232736 -60 36032 232767 -50 36063 minecraft:air
+> kill @e[type=minecraft:item,x=232736,y=-64,z=36032,dx=31,dy=20,dz=31]
+> forceload remove 232736 36032 232767 36063
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

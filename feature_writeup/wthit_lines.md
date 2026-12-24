@@ -19,7 +19,7 @@ campfire, sheetmetal tank, kitchen station and keg lines, and the coverage audit
 | Campfire: "Burns forever", "Rain: Puts it out / Going out in 6s / Safe (fuel block below)" | BUILT 2026-10-20; burn, douses and safe lines seen in a world | here, 2.6 |
 | Pot, kettle, oven leftover slots: "Holding: 3 Glass Bottle, 1 Bucket", red "Waiting: leftover slots full" | BUILT 2026-10-21 (Creative Common 1.1.01, not deployed); not seen in game | here, 2.9 |
 | Jade-only ports: IE sheetmetal tank contents on every part, Applied Cooking kitchen station | BUILT 2026-10-20 | here, 2.7 |
-| Silk Touch book + "Needs Silk Touch" on the 707 blocks that only drop themselves with it | BUILT 2026-10-28, shipped in 1.1.04 (client 2026-10-29) | here, 2.11 |
+| "Silk Touch Required: True / Drops Differently" on the 703 blocks whose drop depends on Silk Touch | BUILT 2026-10-28, shipped in 1.1.04 (client 2026-10-29) | here, 2.11 |
 | "Fertile Seasons: Spring, Summer" and red "Out of season here" on Serene Seasons crops | BUILT 2026-10-28, shipped in 1.1.04 (client 2026-10-29) | here, 2.12 |
 | Barriers, structure voids, light blocks shown to operators only | BUILT 2026-10-28, shipped in 1.1.04 (client 2026-10-29) | here, 2.13 |
 | Brewin' keg: temperature, "Fermenting: Beer 45%", "Must Be Cold" (in the Brewin' port) | BUILT 2026-10-20 | here, 2.8 |
@@ -64,7 +64,7 @@ nothing under WTHIT; 2.6 to 2.8 port the ones that matter.
 | `creativecompat:kitchen_station` | `compat/WthitKitchenStation` | both | `appliedcooking`, `ae2` | online / offline, 2.7 |
 | `creativecompat:remainder_buffer` | `compat/WthitRemainderBuffer` | both | nothing (pot / kettle parts only with `farmersdelight` / `farmersrespite`) | leftover slots, 2.9 |
 | `creativecompat:sheared` | `compat/WthitSheared` | client | nothing | "Sheared, prevents spreading and converting to dirt", 2.10 |
-| `creativecompat:silk_touch` | `compat/WthitSilkTouch` | client | nothing (the generated block tag) | Silk Touch book + "Needs Silk Touch", 2.11 |
+| `creativecompat:silk_touch` | `compat/WthitSilkTouch` | client | nothing (the generated block tag) | "Silk Touch Required" line, 2.11 |
 | `creativeatmosphere:crop_seasons` | `compat/WthitCropSeasons` | client | `sereneseasons` | "Fertile: ...", "Offseason: ...", "Fertile here" / "Offseason here", 2.12 |
 | `creativecompat:operator_blocks` | `compat/WthitOperatorBlocks` | client | nothing | barriers for operators (a redirect, no line), 2.13 |
 | `brewinandchewin:keg` (Brewin' port) | `integration/wthit/KegWthit` | both | nothing | keg lines, 2.8 |
@@ -222,9 +222,11 @@ face); unchecked in game. `[wthit] remainderBuffer`.
 
 ### 2.11 Silk Touch needed
 
-`compat/WthitSilkTouch` (built 2026-10-28, [TODO](todo/todo.csv) `ui/wthit #11`). A line with a Silk Touch book icon
-and "Needs Silk Touch" on every block that only drops itself with Silk Touch. Hidden while the main-hand tool has
-Silk Touch.
+`compat/WthitSilkTouch` (built 2026-10-28, reworked 2026-10-31; [TODO](todo/todo.csv) `ui/wthit #11`, `ui/wthit #12`).
+One text line, no icon, in three states: "Silk Touch Required: True" (green, tag `wthit/needs_silk_touch`, nothing drops
+without Silk Touch), "Silk Touch Required: Drops Differently" (yellow, tag `wthit/silk_touch_differs`, something else
+drops and Silk Touch gives the block) and "Silk Touch Required: False" (red, every other block, only with
+`[wthit] silkTouchShowFalse`, default off). Hidden while the main-hand tool has Silk Touch.
 
 - **Source:** loot tables are server data and never reach the client, so the list is a block tag,
   `creativecommon:wthit/needs_silk_touch`, synced like every tag. `tools/gen_silk_touch_blocks.py` (`/cdevgen run
@@ -235,18 +237,11 @@ Silk Touch.
   condition naming Silk Touch on the pool, the entry or a parent entry (an `alternative` counts only when all its
   terms are Silk Touch). Leaves with a shears OR Silk Touch path, blocks that never drop themselves (budding
   amethyst, spawners) and blocks that always drop themselves are left out.
-- **Count (dump of 2026-10-26):** 707 blocks: Upgrade Aquatic 157, Create Framed 131, vanilla 111 (glass, panes,
-  ice, grass block, mycelium, stone, deepslate, every ore, bookshelf), Geode 77, Immersive Weathering 45, Create 30,
-  Lightman's coin blocks and piles 24, Fruits Delight's fruit leaves 17 (no shears path).
+- **Count:** 341 blocks in `required`, 362 in `differs` (the lists in `silk_touch_blocks.json`).
 - **Not seen:** global loot modifiers and drops made in code. A mod update needs the generator rerun.
 - `[wthit] silkTouch`.
 
-Reworked 2026-10-31 (TODO `ui/wthit #12`, built, not yet in game): no book icon; one line "Silk Touch Required: ..." in
-three states. True (green) = tag `wthit/needs_silk_touch`, nothing drops without Silk Touch (341 blocks); Drops
-Differently (yellow) = tag `wthit/silk_touch_differs`, something else drops, Silk Touch gives the block (362); False
-(red) = every other block, only with `[wthit] silkTouchShowFalse` (default off). The generator splits the two lists
-(`required` / `differs` in the JSON). Still hidden while the main hand has Silk Touch. Not done: the line sits at
-default body priority, not yet ordered between harvest level and run speed.
+The line sits at default body priority, not ordered between harvest level and run speed.
 - No list file (a Creative Common-only jar set): the script logs `[wthit-silk-touch] no list at ...` and adds no tags
   (`JsonIO.readString` gives null for a missing file; it threw a TypeError at boot and on /reload until 2026-11-20,
   r1120nv SQ-CCO-12a to -12f, TODO `wthit #17`).
@@ -505,8 +500,8 @@ Line-specific tests elsewhere: BR-44 to BR-47 ([blockrunner.md](blockrunner.md))
 
 **Silk Touch, crop seasons, operator blocks** (Creative Common 1.1.03 of 2026-10-28)
 
-- [ ] **WL-37 Silk Touch tag:** *Tag half: scratch server PASSED r1031 (2026-10-31, SQ-WT-01).* after `/reload`, no `[wthit-silk-touch]` error in `logs/latest.log`. Look at glass, ice, a grass block, iron ore and stone -> a Silk Touch book and
-  "Needs Silk Touch"; dirt, oak log, oak leaves and an iron block -> no line.
+- [ ] **WL-37 Silk Touch tag:** *Tag half: scratch server PASSED r1031 (2026-10-31, SQ-WT-01).* after `/reload`, no `[wthit-silk-touch]` error in `logs/latest.log`. Look at glass, ice, a grass block, iron ore and stone -> "Silk Touch Required:
+  Drops Differently" (yellow); dirt, oak log, oak leaves and an iron block -> no line.
 - [ ] **WL-38 Silk Touch held:** hold a Silk Touch pickaxe -> the line goes on all five; a plain pickaxe -> it is back.
 - [ ] **WL-39 Seasons line:** wheat -> "Fertile: Spring" and "Offseason: Winter, Frozen, Arid" under Growth; tobacco ->
   "Fertile: Summer, Dry" and "Offseason: Winter, Frozen" (Frozen and Arid on both lines, DF40); an oak sapling and kelp -> no line.

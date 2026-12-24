@@ -53,4 +53,4 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @commands save a schematic of a waxed exposed Fluid Pipe run and a weathered Copper Casing, load it into a Schematicannon fed with the staged items, print
 @pass printed blocks carry the saved `creativeoxidation_stage` and `creativeoxidation_waxed`
 @fails stage lost on print: the cannon places the item's default state, or takes only a plain item (the staged item NBT not matched); see OxidationItemData and the place restore in the member
-@draft no verb uploads a schematic file or starts a Schematicannon (both go through client packets and the cannon screen); needs a probe that writes schematics/uploaded/<player>/<name>.nbt and sets the cannon running, or the owner's hand check (user_checks.md SQ-OXD-11)
+@superseded runnable row SQ-OXD-18 in r1224/verbs_misc.qb (2026-12-23)

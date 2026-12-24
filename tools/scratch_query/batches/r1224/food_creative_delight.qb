@@ -1,0 +1,274 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 (2026-12-23): Creative Delight rows of the 1.4.0 bugs. Group A superflat (floor top y -61), own area
+# x 231000 to 231031, z 36000 to 36031.
+
+@@section 1
+@@title r1224 superflat: a knife comes back from every cutting board in creative (kitchen #44)
+@@family server/player/food
+@@feature kitchen
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/kitchen.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersdelight development/creativeDelight/members/farmers/src/main/java/com/SaintAlfonzo/creativedelight/farmers
+
+## SQ-KT-37 | Creative: a knife taken off a cutting board always comes back: plain, damaged, named and enchanted, also with the same knife still in the hotbar; all 12 boards
+@group A
+@commands creative bots put an Iron Knife on a board and take it off with an empty hand: knife gone from the hotbar (plain; Damage 5; named and Sharpness II), the same knife kept in the hotbar (plain; Damage 5 and named), then each of the 12 boards with its own tagged knife; an apple with the same apple kept; a survival bot as control
+@pass KT-37: 1 knife with its NBT back in each of the first three; 2 knives in the two cases that keep one (jars before r1224 give 1: the fault of kitchen #44); every board says "back"; the apple stays 1 (cooking/kitchen #35: only a knife comes back twice); survival 1; every board is empty at the end
+@fails `CuttingBoardCreativePickupMixin`: 0 = the redirect did not apply (upstream drops the item in creative); 1 where 2 is due = the "same stack is there" check still covers knives (`forge:tools/knives`); one board missing = that board's class no longer goes through `CuttingBoardBlock.use`
+@from KT-37
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 231000 36000 231031 36031
+sleep 2
+> fill 231000 -61 36000 231031 -61 36031 minecraft:stone
+> fill 231000 -60 36000 231031 -56 36031 minecraft:air
+> kill @e[type=minecraft:item,x=231015,y=-60,z=36015,distance=..30]
+# plain
+> setblock 231002 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37p 231002.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37p 30
+> clear kt37p
+> pbot inv kt37p select 0
+> item replace entity kt37p hotbar.0 with farmersdelight:iron_knife{Damage:0}
+> pbot use kt37p 231002 -60 36004 up
+> data get block 231002 -60 36004
+expect 231002, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> clear kt37p
+> pbot use kt37p 231002 -60 36004 up
+> clear kt37p farmersdelight:iron_knife{Damage:0} 0
+expect Found 1 matching items? on player kt37p\b
+> data get block 231002 -60 36004
+count 231002, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37p
+# damaged
+> setblock 231005 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37d 231005.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37d 30
+> clear kt37d
+> pbot inv kt37d select 0
+> item replace entity kt37d hotbar.0 with farmersdelight:iron_knife{Damage:5}
+> pbot use kt37d 231005 -60 36004 up
+> data get block 231005 -60 36004
+expect 231005, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> clear kt37d
+> pbot use kt37d 231005 -60 36004 up
+> clear kt37d farmersdelight:iron_knife{Damage:5} 0
+expect Found 1 matching items? on player kt37d\b
+> data get block 231005 -60 36004
+count 231005, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37d
+# named and enchanted
+> setblock 231008 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37n 231008.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37n 30
+> clear kt37n
+> pbot inv kt37n select 0
+> item replace entity kt37n hotbar.0 with farmersdelight:iron_knife{Damage:7,display:{Name:'"Board Knife"'},Enchantments:[{id:"minecraft:sharpness",lvl:2s}]}
+> pbot use kt37n 231008 -60 36004 up
+> data get block 231008 -60 36004
+expect 231008, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> clear kt37n
+> pbot use kt37n 231008 -60 36004 up
+> clear kt37n farmersdelight:iron_knife{Damage:7,display:{Name:'"Board Knife"'},Enchantments:[{id:"minecraft:sharpness",lvl:2s}]} 0
+expect Found 1 matching items? on player kt37n\b
+> data get block 231008 -60 36004
+count 231008, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37n
+# the same knife kept in the hotbar
+> setblock 231011 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37s 231011.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37s 30
+> clear kt37s
+> pbot inv kt37s select 0
+> item replace entity kt37s hotbar.0 with farmersdelight:iron_knife{Damage:0}
+> pbot use kt37s 231011 -60 36004 up
+> data get block 231011 -60 36004
+expect 231011, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> pbot inv kt37s select 4
+> pbot use kt37s 231011 -60 36004 up
+> clear kt37s farmersdelight:iron_knife{Damage:0} 0
+expect Found 2 matching items? on player kt37s\b
+> data get block 231011 -60 36004
+count 231011, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37s
+# the same named and enchanted knife kept
+> setblock 231014 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37t 231014.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37t 30
+> clear kt37t
+> pbot inv kt37t select 0
+> item replace entity kt37t hotbar.0 with farmersdelight:iron_knife{Damage:7,display:{Name:'"Board Knife"'},Enchantments:[{id:"minecraft:sharpness",lvl:2s}]}
+> pbot use kt37t 231014 -60 36004 up
+> data get block 231014 -60 36004
+expect 231014, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> pbot inv kt37t select 4
+> pbot use kt37t 231014 -60 36004 up
+> clear kt37t farmersdelight:iron_knife{Damage:7,display:{Name:'"Board Knife"'},Enchantments:[{id:"minecraft:sharpness",lvl:2s}]} 0
+expect Found 2 matching items? on player kt37t\b
+> data get block 231014 -60 36004
+count 231014, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37t
+# an apple, the same kept
+> setblock 231017 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37a 231017.5 -60 36006.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37a 30
+> clear kt37a
+> pbot inv kt37a select 0
+> item replace entity kt37a hotbar.0 with minecraft:apple
+> pbot use kt37a 231017 -60 36004 up
+> data get block 231017 -60 36004
+expect 231017, -60, 36004 has the following block data: .*id: "minecraft:apple"
+> pbot inv kt37a select 4
+> pbot use kt37a 231017 -60 36004 up
+> clear kt37a minecraft:apple 0
+expect Found 1 matching items? on player kt37a\b
+> data get block 231017 -60 36004
+count 231017, -60, 36004 has the following block data: .*id: "minecraft:apple" == 1
+> pbot remove kt37a
+# survival control
+> setblock 231020 -60 36004 farmersdelight:cutting_board
+> pbot spawn kt37v 231020.5 -60 36006.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to kt37v 30
+> clear kt37v
+> pbot inv kt37v select 0
+> item replace entity kt37v hotbar.0 with farmersdelight:iron_knife{Damage:5}
+> pbot use kt37v 231020 -60 36004 up
+> data get block 231020 -60 36004
+expect 231020, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife"
+> pbot use kt37v 231020 -60 36004 up
+> clear kt37v farmersdelight:iron_knife{Damage:5} 0
+expect Found 1 matching items? on player kt37v\b
+> data get block 231020 -60 36004
+count 231020, -60, 36004 has the following block data: .*id: "farmersdelight:iron_knife" == 1
+> pbot remove kt37v
+# each board of the pack: the knife carries the board's number; the bot stands among them
+> pbot spawn kt37b 231015.5 -60 36020.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to kt37b 30
+> pbot inv kt37b select 0
+> setblock 231010 -60 36018 farmersdelight:cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:1}
+> pbot use kt37b 231010 -60 36018 up
+> execute if data block 231010 -60 36018 Inventory.Items[0] run say KT37 cutting_board holds
+> clear kt37b
+> pbot use kt37b 231010 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:1}}]}] run say KT37 cutting_board back
+expect \] KT37 cutting_board holds$
+expect \] KT37 cutting_board back$
+> setblock 231012 -60 36018 farmersdelight:oak_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:2}
+> pbot use kt37b 231012 -60 36018 up
+> execute if data block 231012 -60 36018 Inventory.Items[0] run say KT37 oak_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231012 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:2}}]}] run say KT37 oak_cutting_board back
+expect \] KT37 oak_cutting_board holds$
+expect \] KT37 oak_cutting_board back$
+> setblock 231014 -60 36018 farmersdelight:birch_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:3}
+> pbot use kt37b 231014 -60 36018 up
+> execute if data block 231014 -60 36018 Inventory.Items[0] run say KT37 birch_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231014 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:3}}]}] run say KT37 birch_cutting_board back
+expect \] KT37 birch_cutting_board holds$
+expect \] KT37 birch_cutting_board back$
+> setblock 231016 -60 36018 farmersdelight:jungle_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:4}
+> pbot use kt37b 231016 -60 36018 up
+> execute if data block 231016 -60 36018 Inventory.Items[0] run say KT37 jungle_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231016 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:4}}]}] run say KT37 jungle_cutting_board back
+expect \] KT37 jungle_cutting_board holds$
+expect \] KT37 jungle_cutting_board back$
+> setblock 231018 -60 36018 farmersdelight:acacia_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:5}
+> pbot use kt37b 231018 -60 36018 up
+> execute if data block 231018 -60 36018 Inventory.Items[0] run say KT37 acacia_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231018 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:5}}]}] run say KT37 acacia_cutting_board back
+expect \] KT37 acacia_cutting_board holds$
+expect \] KT37 acacia_cutting_board back$
+> setblock 231020 -60 36018 farmersdelight:dark_oak_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:6}
+> pbot use kt37b 231020 -60 36018 up
+> execute if data block 231020 -60 36018 Inventory.Items[0] run say KT37 dark_oak_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231020 -60 36018 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:6}}]}] run say KT37 dark_oak_cutting_board back
+expect \] KT37 dark_oak_cutting_board holds$
+expect \] KT37 dark_oak_cutting_board back$
+> setblock 231010 -60 36022 farmersdelight:mangrove_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:7}
+> pbot use kt37b 231010 -60 36022 up
+> execute if data block 231010 -60 36022 Inventory.Items[0] run say KT37 mangrove_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231010 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:7}}]}] run say KT37 mangrove_cutting_board back
+expect \] KT37 mangrove_cutting_board holds$
+expect \] KT37 mangrove_cutting_board back$
+> setblock 231012 -60 36022 farmersdelight:crimson_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:8}
+> pbot use kt37b 231012 -60 36022 up
+> execute if data block 231012 -60 36022 Inventory.Items[0] run say KT37 crimson_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231012 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:8}}]}] run say KT37 crimson_cutting_board back
+expect \] KT37 crimson_cutting_board holds$
+expect \] KT37 crimson_cutting_board back$
+> setblock 231014 -60 36022 farmersdelight:warped_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:9}
+> pbot use kt37b 231014 -60 36022 up
+> execute if data block 231014 -60 36022 Inventory.Items[0] run say KT37 warped_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231014 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:9}}]}] run say KT37 warped_cutting_board back
+expect \] KT37 warped_cutting_board holds$
+expect \] KT37 warped_cutting_board back$
+> setblock 231016 -60 36022 farmersdelight:andesite_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:10}
+> pbot use kt37b 231016 -60 36022 up
+> execute if data block 231016 -60 36022 Inventory.Items[0] run say KT37 andesite_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231016 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:10}}]}] run say KT37 andesite_cutting_board back
+expect \] KT37 andesite_cutting_board holds$
+expect \] KT37 andesite_cutting_board back$
+> setblock 231018 -60 36022 farmersdelight:diorite_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:11}
+> pbot use kt37b 231018 -60 36022 up
+> execute if data block 231018 -60 36022 Inventory.Items[0] run say KT37 diorite_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231018 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:11}}]}] run say KT37 diorite_cutting_board back
+expect \] KT37 diorite_cutting_board holds$
+expect \] KT37 diorite_cutting_board back$
+> setblock 231020 -60 36022 farmersdelight:granite_cutting_board
+> clear kt37b
+> item replace entity kt37b hotbar.0 with farmersdelight:iron_knife{ceb:12}
+> pbot use kt37b 231020 -60 36022 up
+> execute if data block 231020 -60 36022 Inventory.Items[0] run say KT37 granite_cutting_board holds
+> clear kt37b
+> pbot use kt37b 231020 -60 36022 up
+> execute if entity @a[name=kt37b,nbt={Inventory:[{id:"farmersdelight:iron_knife",tag:{ceb:12}}]}] run say KT37 granite_cutting_board back
+expect \] KT37 granite_cutting_board holds$
+expect \] KT37 granite_cutting_board back$
+> pbot remove kt37b
+> fill 231000 -60 36000 231031 -56 36031 minecraft:air
+> forceload remove 231000 36000 231031 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

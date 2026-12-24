@@ -17,7 +17,10 @@
 @@jars creativecommon creativedelight creativedevtools
 @@sources feature_writeup/effects.md
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/resources/data/creativecommon/tags/entity_types/toxin kubejs/data/creativedelight/kubejs/creativedelight/toxin_tags.js
-@@prep difficulty=normal spawn-animals=false spawn-monsters=false
+# 2026-12-23: not spawn-animals=false: with it the server discards every animal and water animal each tick
+# (ServerLevel.shouldDiscardEntity), so EF-42's fish, snake and bee were gone right after the summon; the rows switch
+# doMobSpawning off themselves
+@@prep difficulty=normal spawn-animals=true spawn-monsters=false
 
 ## EF-35 | Toxin: 1 damage every 2 s through armor, Slowness II, Weakness II and Nausea held, kills with "succumbed to toxin"; a zombie takes none
 @group A
@@ -129,9 +132,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## EF-42 | Toxin from weak mobs: a puffed pufferfish, a lionfish and a rattlesnake give Toxin I 15 s, no Poison; a cave spider and a bee still Poison; a zombie gets neither, a villager Toxin
 @group A
-@commands night, Normal; five survival bots, vulnerable, Resistance V (hits land, no damage), each in its own glass cell: in 1-deep water with a NoAI puffed pufferfish (PuffState 2) on its spot; in a 2-deep pool beside a lionfish; beside a rattlesnake; beside a cave spider; beside a bee angry at it; a NoAI zombie and a villager (movement 0) each in 1-deep water on a puffed pufferfish; effect reads for about 20 s
-@pass EF-42: the pufferfish bot reads creativecommon:toxin:0 with up to 300 ticks left and never minecraft:poison; the cave spider bot and the bee bot read minecraft:poison and no Toxin; the zombie has no ActiveEffects; the villager's ActiveEffects hold creativecommon:toxin (Duration up to 300) and no minecraft:poison; LOOK: the lionfish and rattlesnake bots read Toxin, no Poison (both hit only when their AI picks the bot)
-@fails Toxin.onMobPoison (MOB_WEAK tag creativecommon:toxin/weak: pufferfish, upgrade_aquatic:lionfish, alexsmobs:rattlesnake; the last attacker within MOB_HIT_WINDOW; MOB_WEAK_TICKS 300); a bot with neither effect: the mob never hit (pufferfish not puffed, spider in daylight, bee anger lost) or the bot was invulnerable
+@commands night, Normal; five survival bots, vulnerable, max health 200 and food 10 (no healing, so a lower health proves the hit), each in its own glass cell: in 1-deep water with a NoAI puffed pufferfish (PuffState 2) on its spot; the same with a NoAI lionfish; beside a rattlesnake, a cave spider and a bee, each hit by the bot first; a NoAI zombie and a NoAI villager (200 health) each in 1-deep water on a puffed pufferfish; effect reads for about 20 s
+@pass EF-42: the pufferfish bot reads creativecommon:toxin:0 with up to 300 ticks left and never minecraft:poison; the cave spider bot and the bee bot read minecraft:poison and no Toxin; the zombie has no ActiveEffects; the villager's ActiveEffects hold creativecommon:toxin (Duration up to 300) and no minecraft:poison; the lionfish and rattlesnake bots read Toxin (up to 300) and no Poison; every victim lost health (the hit landed)
+@fails Toxin.onMobPoison (MOB_WEAK tag creativecommon:toxin/weak: pufferfish, upgrade_aquatic:lionfish, alexsmobs:rattlesnake; the last attacker within MOB_HIT_WINDOW; MOB_WEAK_TICKS 300); a bot at full health: the mob never hit or is gone (`cdevtest entities` lines; server property spawn-animals=false discards animals and fish) = batch fault; health lost but no Toxin = product
 pace 1
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
@@ -149,9 +152,9 @@ sleep 2
 > fill 150833 -61 36001 150837 -57 36007 minecraft:glass hollow
 > fill 150841 -61 36001 150845 -57 36007 minecraft:glass hollow
 > fill 150849 -61 36001 150853 -57 36007 minecraft:glass hollow
-# water: pufferfish bot (150803), lionfish pool 2 deep (150811), zombie (150843), villager (150851)
+# water, 1 deep: pufferfish bot (150803), lionfish bot (150811), zombie (150843), villager (150851)
 > fill 150802 -60 36002 150804 -60 36006 minecraft:water
-> fill 150810 -61 36002 150812 -59 36006 minecraft:water
+> fill 150810 -60 36002 150812 -60 36006 minecraft:water
 > fill 150842 -60 36002 150844 -60 36006 minecraft:water
 > fill 150850 -60 36002 150852 -60 36006 minecraft:water
 > pbot spawn p42a 150803 -60 36004 minecraft:overworld survival
@@ -165,8 +168,6 @@ waitlog \[starter-kit\] .* kit given to p42d 30
 > pbot spawn p42e 150835 -60 36003 minecraft:overworld survival
 waitlog \[starter-kit\] .* kit given to p42e 30
 sleep 2
-> data get entity p42e UUID
-capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
 > clear p42a
 > clear p42b
 > clear p42c
@@ -182,25 +183,48 @@ capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
 > pbot vulnerable p42c on
 > pbot vulnerable p42d on
 > pbot vulnerable p42e on
-> effect give p42a minecraft:resistance 300 4 true
-> effect give p42b minecraft:resistance 300 4 true
-> effect give p42c minecraft:resistance 300 4 true
-> effect give p42d minecraft:resistance 300 4 true
-> effect give p42e minecraft:resistance 300 4 true
-> summon minecraft:zombie 150843.5 -60 36004.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ef42z"]}
-> summon mca:male_villager 150851.5 -60 36004.5 {PersistenceRequired:1b,Tags:["ef42v"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> attribute p42a minecraft:generic.max_health base set 200
+> effect give p42a minecraft:instant_health 1 6 true
+> pbot hunger p42a 10
+> attribute p42b minecraft:generic.max_health base set 200
+> effect give p42b minecraft:instant_health 1 6 true
+> pbot hunger p42b 10
+> attribute p42c minecraft:generic.max_health base set 200
+> effect give p42c minecraft:instant_health 1 6 true
+> pbot hunger p42c 10
+> attribute p42d minecraft:generic.max_health base set 200
+> effect give p42d minecraft:instant_health 1 6 true
+> pbot hunger p42d 10
+> attribute p42e minecraft:generic.max_health base set 200
+> effect give p42e minecraft:instant_health 1 6 true
+> pbot hunger p42e 10
+# quick from here on: the first Toxin runs out 15 s after its last hit
+pace 0.3
+> summon minecraft:zombie 150843.5 -60 36004.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ef42z"],Attributes:[{Name:"minecraft:generic.max_health",Base:200d}],Health:200f}
+> summon mca:male_villager 150851.5 -60 36004.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ef42v"],Attributes:[{Name:"minecraft:generic.max_health",Base:200d}],Health:200f}
 > summon minecraft:pufferfish 150803.5 -60 36004.5 {NoAI:1b,PuffState:2,PersistenceRequired:1b,Tags:["ef42"]}
 > summon minecraft:pufferfish 150843.5 -60 36004.5 {NoAI:1b,PuffState:2,PersistenceRequired:1b,Tags:["ef42"]}
 > summon minecraft:pufferfish 150851.5 -60 36004.5 {NoAI:1b,PuffState:2,PersistenceRequired:1b,Tags:["ef42"]}
-> summon upgrade_aquatic:lionfish 150811.5 -60 36005.5 {PersistenceRequired:1b,Tags:["ef42"]}
-> summon alexsmobs:rattlesnake 150819.5 -60 36005.5 {PersistenceRequired:1b,Tags:["ef42"]}
-> summon minecraft:cave_spider 150827.5 -60 36005.5 {PersistenceRequired:1b,Tags:["ef42"]}
-> summon minecraft:bee 150835.5 -59 36005.5 {PersistenceRequired:1b,Tags:["ef42"],AngerTime:600,AngryAt:[I;{U1},{U2},{U3},{U4}]}
-# 2026-12-18 (r1218reh FAIL, batch fault): the reads came 12 to 44 s after the summons, after the 15 s Toxin and the bee's
-# 10 s Poison had run out: the zombie and villager reads now come first, the bot reads every 2 s, the window is "up to 300"
-sleep 3
+> summon upgrade_aquatic:lionfish 150811.5 -60 36003.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ef42"]}
+> summon alexsmobs:rattlesnake 150819.5 -60 36004.7 {PersistenceRequired:1b,Tags:["ef42","ef42s"]}
+> summon minecraft:cave_spider 150827.5 -60 36004.7 {PersistenceRequired:1b,Tags:["ef42","ef42c"]}
+> summon minecraft:bee 150835.5 -59 36004.7 {PersistenceRequired:1b,Tags:["ef42","ef42b"]}
+# the snake, the spider and the bee bite whoever hit them (HurtByTargetGoal)
+> pbot attack p42c @e[tag=ef42s,limit=1]
+> pbot attack p42d @e[tag=ef42c,limit=1]
+> pbot attack p42e @e[tag=ef42b,limit=1]
+# Toxin from these mobs lasts 15 s, the bee's Poison 10 s: the zombie and villager reads come first, the bot reads every
+# 2 s, the window is "up to 300"
 > data get entity @e[type=minecraft:zombie,tag=ef42z,limit=1] ActiveEffects
 > data get entity @e[tag=ef42v,limit=1] ActiveEffects
+sleep 2
+> cdevtest entities 150811 -60 36004 12
+> cdevtest entities 150843 -60 36004 12
+> scoreboard objectives add ef42 dummy
+> execute store result score zombie ef42 run data get entity @e[tag=ef42z,limit=1] Health 10
+> execute store result score villager ef42 run data get entity @e[tag=ef42v,limit=1] Health 10
+> execute if score zombie ef42 matches 1..1990 run say EF42 zombie hit
+> execute if score villager ef42 matches 1..1990 run say EF42 villager hit
 pace 0.2
 repeat 8
 > cdevtest player p42a
@@ -221,7 +245,19 @@ reject verb=player name=p42e effects=\S*creativecommon:toxin:
 expect Found no elements matching ActiveEffects
 expect has the following entity data: \[.*"forge:id": "creativecommon:toxin"[^}]*Duration: (\d\d?|[12]\d\d|300)\b
 reject has the following entity data: \[.*"forge:id": "minecraft:poison"
-look EF-42: p42b (lionfish) and p42c (rattlesnake) reads show creativecommon:toxin:0 with up to 300 ticks and no minecraft:poison; no read with either = the mob never hit (AI), rerun or check in a client
+expect verb=player name=p42b effects=\S*creativecommon:toxin:0:(\d\d?|[12]\d\d|300)\b
+reject verb=player name=p42b effects=\S*minecraft:poison:
+expect verb=player name=p42c effects=\S*creativecommon:toxin:0:(\d\d?|[12]\d\d|300)\b
+reject verb=player name=p42c effects=\S*minecraft:poison:
+# the hits landed
+expect verb=player name=p42a dim=.* health=1\d\d(\.\d+)? max=200\b
+expect verb=player name=p42b dim=.* health=1\d\d(\.\d+)? max=200\b
+expect verb=player name=p42c dim=.* health=1\d\d(\.\d+)? max=200\b
+expect verb=player name=p42d dim=.* health=1\d\d(\.\d+)? max=200\b
+expect verb=player name=p42e dim=.* health=1\d\d(\.\d+)? max=200\b
+expect \] EF42 zombie hit$
+expect \] EF42 villager hit$
+> scoreboard objectives remove ef42
 > pbot remove p42a
 > pbot remove p42b
 > pbot remove p42c

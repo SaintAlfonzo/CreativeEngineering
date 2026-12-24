@@ -4,6 +4,7 @@ import com.SaintAlfonzo.creativecommon.swap.ConfigRename;
 import com.SaintAlfonzo.creativeworldgen.block.FastLeafDecayPort;
 import com.SaintAlfonzo.creativeworldgen.forgivingvoid.ForgivingVoidBridge;
 import com.SaintAlfonzo.creativeworldgen.mobs.NamedMobs;
+import com.SaintAlfonzo.creativeworldgen.mobs.TakesAPillagePlacements;
 import com.SaintAlfonzo.creativeworldgen.mooshroom.MooshroomFamily;
 import com.SaintAlfonzo.creativeworldgen.worldgen.BeeNests;
 import com.SaintAlfonzo.creativeworldgen.worldgen.DimensionFilter;
@@ -125,6 +126,8 @@ public class CreativeWorldgen {
 		}
 		// Spawn boxes on pillager and witch structures and their meta parts (spawn_boxes.json); box evokers drop no totem.
 		MinecraftForge.EVENT_BUS.register(StructureSpawnBoxes.class);
+		// Takes a Pillage's illagers, in the box pools, get the pillager's spawn placement (the mod registers none).
+		if (ModList.get().isLoaded(TakesAPillagePlacements.MOD)) modEventBus.addListener(TakesAPillagePlacements::onRegister);
 		// Mob spawn tuning: biome modifier type creativeworldgen:tune_spawns (mob_spawns.json); its change record
 		// feeds /dumpspawns and is cleared on stop.
 		SpawnTuning.register(modEventBus);

@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 (2026-12-23): sleeping Minecraft Comes Alive villagers on a client (mobs/tweaks #2), after a client
+# fix. The reading without one is CQ-BS-33 (r1217/client.qb): position fixed, legs still, arms sway.
+
+@@section 1
+@@title r1224 client: sleeping villagers lie still (mobs/tweaks #2)
+@@family client/world/mobs
+@@feature mob_block_tweaks
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/briefs/mobs_tweaks.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+
+## CQ-MT-39 | A sleeping adult and a sleeping baby villager: arms and legs straight and the same in five shots
+@group client
+@commands night; an adult and a baby Minecraft Comes Alive villager put to sleep in two beds; five shots from above, 13 ticks apart
+@pass MT-39: arms and legs of both lie along the body and do not move between the shots
+@fails arms move a few degrees: vanilla's idle sway (`AnimationUtils.bobArms` in `HumanoidModel.setupAnim`) still runs on sleepers, the client fix is not in the installed jar; the baby's legs swing or sit: MCA's baby wobble and riding pose (`VillagerEntityBaseModelMCA`)
+do {"macro": "clean_shot"}
+do {"cmd": "execute in minecraft:overworld run tp @s 41544.5 101 41509.5", "allow_fail": true}
+do {"wait": 20}
+> forceload add 41536 41500 41551 41515
+sleep 2
+> fill 41536 100 41500 41551 100 41515 minecraft:stone
+> fill 41536 101 41500 41551 110 41515 minecraft:air
+> time set 14000
+> gamerule doDaylightCycle false
+> setblock 41543 101 41505 minecraft:red_bed[part=foot,facing=north]
+> setblock 41543 101 41504 minecraft:red_bed[part=head,facing=north]
+> setblock 41546 101 41505 minecraft:red_bed[part=foot,facing=north]
+> setblock 41546 101 41504 minecraft:red_bed[part=head,facing=north]
+> summon mca:male_villager 41543.5 101 41507.5 {Tags:["cmt39a","cmt39"],PersistenceRequired:1b}
+> summon mca:female_villager 41546.5 101 41507.5 {Tags:["cmt39b","cmt39"],PersistenceRequired:1b,Age:-24000}
+> effect give @s minecraft:night_vision 120 0 true
+sleep 2
+> cdevtest sleep @e[tag=cmt39a,limit=1] 41543 101 41504
+> cdevtest sleep @e[tag=cmt39b,limit=1] 41546 101 41504
+count verb=sleep .*sleeping=true == 2
+do {"look": {"from": "41545 104.5 41506.5", "at": "41545.0 101.6 41504.9"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot sleepers_1
+do {"wait": 13}
+shot sleepers_2
+do {"wait": 13}
+shot sleepers_3
+do {"wait": 13}
+shot sleepers_4
+do {"wait": 13}
+shot sleepers_5
+look MT-39: in sleepers_1 to sleepers_5 the arms and legs of the adult (left bed) and the baby (right bed) are straight and at the same place
+> kill @e[tag=cmt39]
+> effect clear @s
+> gamerule doDaylightCycle true
+> time set noon
+> fill 41536 100 41500 41551 110 41515 minecraft:air
+> forceload remove 41536 41500 41551 41515
+do {"macro": "clean_shot_end"}

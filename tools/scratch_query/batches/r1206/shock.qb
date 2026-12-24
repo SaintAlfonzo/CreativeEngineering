@@ -213,7 +213,7 @@ reject Unknown or incomplete command|Incorrect argument for command|Unknown effe
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/ShockedUse.java
 @reviewed 2026-12-06
 @from ELB-06
-@draft needs verb: a perfBot answer on the `creativecommon:shocked_use` channel (ShockedUse acts only on the client's reply, `CHANNEL.isRemotePresent`; BotConnection has no channel), or the test moves to a client row
+@superseded runnable row SQ-ELB-06 in r1224/verbs_shock.qb (2026-12-23)
 
 ## SQ-ELB-12 | Pylons: 8 per pylon, rubber covering, axe drops the rubber, break drops
 @group A

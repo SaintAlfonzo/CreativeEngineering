@@ -1,0 +1,644 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224, client rows of the TODO rows in perf/runs/r1224/client_rows_world.csv: names, tooltips and JEI
+# pages that text proves. Shared launch (full pack, void capture world, no Distant Horizons). Items are searched and
+# hovered in JEI only; a direct `tooltip_text ID` is used where the state exists only as NBT.
+# Platforms at x 98200, y 119, z 0 to 20.
+
+@@section 1
+@@title r1224 client world: names, tooltips and JEI pages (TODO `blocks/flower-pots`, `gear/tuning`, `gear/shields`, `temperature`, `gameplay/tnt-and-portal`, `mobs/tweaks`)
+@@family client/tooltips/gameplay
+@@feature flower_pots shields gear_tuning cold_sweat
+@@jars creativecompat creativeequipment creativeatmosphere creativedevtools
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+
+## CQ-POT-05 | "Pottable" on every plant a flower pot takes, none on seeds, tall flowers and pots (blocks/flower-pots #2)
+@family client/tooltips/farming
+@group client
+@client true
+@commands JEI search and hover, tooltip read: poppy, oak sapling, fern, cactus, glow lichen, white mystical flower; then wheat seeds, sunflower, flower pot, oak planter box
+@pass blocks/flower-pots #2: "Pottable" once on poppy, oak sapling, fern, cactus, glow lichen and the Botania flower; none on wheat seeds, sunflower, flower pot, oak planter box (flower_pots.md 3.5)
+@fails PottableTooltip (Creative Compat compat/): reads the vanilla pot map through BotanistPot.pottedFor; "not on the shown page" = the capture driver found the search result on a later page
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "@minecraft poppy", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:poppy"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
+do [{"jei_search": "@minecraft oak sapling", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:oak_sapling"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
+do [{"jei_search": "@minecraft fern", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:fern"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
+do [{"jei_search": "@minecraft cactus", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:cactus"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
+do [{"jei_search": "@minecraft glow lichen", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:glow_lichen"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
+do [{"jei_search": "mystical white flower", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "botania:white_mystical_flower"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
+do [{"jei_search": "@minecraft wheat seeds", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:wheat_seeds"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "Pottable"}]
+do [{"jei_search": "@minecraft sunflower", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:sunflower"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "Pottable"}]
+do [{"jei_search": "@minecraft flower pot", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:flower_pot"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "Pottable"}]
+do [{"jei_search": "oak flower box", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "another_furniture:oak_planter_box"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "Pottable"}]
+count READ tooltip_text minecraft:poppy \d+: Pottable$ == 1
+count READ tooltip_text minecraft:cactus \d+: Pottable$ == 1
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-POT-14 | Flower pot names, wall lines and the Rich Hanging Pot recipe (blocks/flower-pots #5, #6, #8)
+@family client/tooltips/farming
+@group client
+@client true
+@from POT-13 POT-14
+@commands JEI hover: Rich Hanging Pot, Large Flower Box, Vinery flower box, oak planter box; JEI recipes of the Rich Hanging Pot
+@pass #5: beautify:hanging_pot reads "Rich Hanging Pot" and has a crafting page (POT-13); #6: supplementaries:flower_box reads "Large Flower Box"; #8: "Can be placed on walls" on the Large Flower Box, the Vinery flower box and the oak planter box, no second "Can be placed" line on Vinery's (POT-14)
+@fails names.js (Creative Compat assets), the wall line helper, the rope + flower pot + rich soil recipe (flower_pots.md 3.2)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "rich hanging pot", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "beautify:hanging_pot"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Rich Hanging Pot$"}]
+do [{"jei_search": "large flower box", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "supplementaries:flower_box"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Large Flower Box$"}, {"tooltip_text": "jei", "expect": "Can be placed on walls"}]
+do [{"jei_search": "@vinery flower box", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "vinery:flower_box"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Can be placed on walls"}]
+do [{"jei_search": "oak flower box", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "another_furniture:oak_planter_box"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Can be placed on walls"}]
+count READ tooltip_text vinery:flower_box \d+: .*Can be placed == 1
+do {"jei_search": ""}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:beautify:hanging_pot"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-SH-44 | Shield tooltips: effects gained on block for echo, felsic and dragon, none for netherite (gear/shields #5)
+@family client/tooltips/gear
+@group client
+@client true
+@from SH-44
+@commands JEI hover of the echo, felsic, dragon and netherite shields
+@pass gear/shields #5: under "On block, you gain:" echo "Resistance (2s)", felsic "Resistance 2 (2s)", dragon "Regeneration (5s)" and "Resistance 2 (2s)", its attacker line "Poison (5s)"; netherite has no "On block, you gain:" line (shields.md SH-44)
+@fails ShieldConfig.shielderEffects / ShieldTooltip.effectLines (Creative Equipment); the effects themselves are server row SH-44
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "echo shield", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "creativeequipment:echo_shield"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Resistance \\(2s\\)", "reject": "incomplete"}]
+do [{"jei_search": "felsic shield", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "creativeequipment:felsic_shield"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Resistance 2 \\(2s\\)"}]
+do [{"jei_search": "dragon shield", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "creativeequipment:dragon_shield"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Resistance 2 \\(2s\\)"}, {"tooltip_text": "jei", "expect": "Regeneration \\(5s\\)"}, {"tooltip_text": "jei", "expect": "Poison \\(5s\\)"}]
+do [{"jei_search": "netherite shield", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "creativeequipment:netherite_shield"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Netherite Shield", "reject": "On block, you gain"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-GR-43 | Armor trims: the eight materials and only standard armor on the JEI trimming page (gear/tuning #14, #18)
+@family client/jei/pack
+@group client
+@client true
+@from GR-43 GR-44
+@commands JEI uses of the 8 trim materials and of 7 removed ones; uses of an iron chestplate, an Immersive Armors chestplate, a Wardrobe hat and a Create copper backtank
+@pass gear/tuning #18: copper, iron, gold, diamond, netherite and echo ingots, felsic ingot and dragon scale each open the armor_trims:armor_trimming tab; emerald, amethyst, redstone, lapis, quartz, zinc and rose quartz have no such tab. gear/tuning #14: the iron chestplate has it; the Immersive Armors robe chestplate, the Wardrobe farmer's hat and the backtank have none (gear_tuning.md GR-43)
+@fails `[Armor Trim Materials]` in config/armor_trims.toml; tag creativecommon:trimmable_armor; ArmorTrimsSmithing.registerTrims (Creative Compat)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_uses:minecraft:copper_ingot"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:minecraft:iron_ingot"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:minecraft:gold_ingot"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:minecraft:diamond"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:minecraft:netherite_ingot"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:create_deep_dark:echo_ingot"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:felsic_gear:felsic_ingot"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:dragonloot:dragon_scale"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:minecraft:iron_chestplate"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "page 1/[1-9]"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:minecraft:emerald"}, {"wait": 5}, {"jei_tab": true, "reject": "armor_trims:armor_trimming"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:minecraft:amethyst_shard"}, {"wait": 5}, {"jei_tab": true, "reject": "armor_trims:armor_trimming"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:minecraft:redstone"}, {"wait": 5}, {"jei_tab": true, "reject": "armor_trims:armor_trimming"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:minecraft:lapis_lazuli"}, {"wait": 5}, {"jei_tab": true, "reject": "armor_trims:armor_trimming"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:minecraft:quartz"}, {"wait": 5}, {"jei_tab": true, "reject": "armor_trims:armor_trimming"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:create:zinc_ingot"}, {"wait": 5}, {"jei_tab": true, "reject": "armor_trims:armor_trimming"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:create:rose_quartz"}, {"wait": 5}, {"jei_tab": true, "reject": "armor_trims:armor_trimming"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:immersive_armors:robe_chestplate"}, {"wait": 5}, {"jei_tab": true, "reject": "armor_trims:armor_trimming"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:wardrobe:farmers_hat_helmet"}, {"wait": 5}, {"jei_tab": true, "reject": "armor_trims:armor_trimming"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:create:copper_backtank"}, {"wait": 5}, {"jei_tab": true, "reject": "armor_trims:armor_trimming"}]
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+
+## CQ-PS15-04 | "Saltable" on ice, packed ice, snow and cryosol, none on blue ice and permafrost (tooling/scratch-1115-follow-ups #20)
+@family client/tooltips/gameplay
+@group client
+@client true
+@commands JEI hover of ice, packed ice, snow, snow block, cryosol; blue ice, permafrost, powder snow bucket
+@pass tooling/scratch-1115-follow-ups #20: a "Saltable" line on Ice, Packed Ice, Snow, Snow Block and Immersive Weathering's Cryosol; none on Blue Ice, Permafrost and the Powder Snow Bucket; never the raw key
+@fails tag of saltable blocks and its tooltip handler; lang key creativecompat.tooltip.saltable
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "@minecraft ice", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:ice"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Saltable$", "reject": "tooltip\\.saltable"}]
+do [{"jei_search": "@minecraft packed ice", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:packed_ice"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Saltable$", "reject": "tooltip\\.saltable"}]
+do [{"jei_search": "@minecraft snow", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:snow"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Saltable$", "reject": "tooltip\\.saltable"}]
+do [{"jei_search": "@minecraft snow block", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:snow_block"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Saltable$", "reject": "tooltip\\.saltable"}]
+do [{"jei_search": "cryosol", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_weathering:cryosol"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Saltable$", "reject": "tooltip\\.saltable"}]
+do [{"jei_search": "@minecraft blue ice", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:blue_ice"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "(?i)saltable"}]
+do [{"jei_search": "permafrost", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_weathering:permafrost"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "(?i)saltable"}]
+do [{"jei_search": "@minecraft powder snow bucket", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:powder_snow_bucket"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "(?i)saltable"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-PS15-05 | Campfire tooltips: what lights it (tooling/scratch-1115-follow-ups #22)
+@family client/tooltips/food
+@group client
+@client true
+@commands JEI hover of the Campfire, the Soul Campfire and a Red Campfire (Tinted Campfires)
+@pass tooling/scratch-1115-follow-ups #22: Campfire "Requires a spark or flame to light" and "A torch lights it"; Soul Campfire "Requires a spark or soulflame to light" and "A soul torch lights it"; the tinted campfire has neither line. The two switches ([campfire] torchLights, unlitTooltip) stay an owner line
+@fails CampfireTorch (Creative Delight campfire/), [campfire] switches
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "@minecraft campfire", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:campfire"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Requires a spark or flame to light"}, {"tooltip_text": "jei", "expect": "A torch lights it"}]
+do [{"jei_search": "soul campfire", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:soul_campfire"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Requires a spark or soulflame to light"}, {"tooltip_text": "jei", "expect": "A soul torch lights it"}]
+do [{"jei_search": "red campfire", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "tintedcampfires:red_campfire"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Red Campfire", "reject": "Requires a spark|torch lights it"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-CSW-104 | Robe and Divine armor tooltips: magic and undead cuts, full set lines (temperature #92)
+@family client/tooltips/gear
+@group client
+@client true
+@from CSW-104
+@commands JEI hover of the 4 robe and 4 Divine pieces
+@pass temperature #92 (CSW-104): each robe piece "15% Magic Resistance" (was 20%), "10% less damage from undead", "Full set: Smite II on melee and projectile hits"; each Divine piece "25% Magic Resistance", "15% less damage from undead", "Full set: Smite IV on melee and projectile hits", "Full set: deflects a hit once every 30 seconds"
+@fails RobeArmors.patch / RobeNumbers (Creative Equipment robes/)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "robe helmet", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_armors:robe_helmet"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "15% Magic Resistance", "reject": "20% Magic Resistance"}, {"tooltip_text": "jei", "expect": "10% less damage from undead"}, {"tooltip_text": "jei", "expect": "Full set: Smite II on melee and projectile hits"}]
+do [{"jei_search": "divine helmet", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_armors:divine_helmet"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "25% Magic Resistance", "reject": "once in a minute"}, {"tooltip_text": "jei", "expect": "15% less damage from undead"}, {"tooltip_text": "jei", "expect": "Full set: Smite IV on melee and projectile hits"}, {"tooltip_text": "jei", "expect": "Full set: deflects a hit once every 30 seconds"}]
+do [{"jei_search": "robe chestplate", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_armors:robe_chestplate"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "15% Magic Resistance", "reject": "20% Magic Resistance"}, {"tooltip_text": "jei", "expect": "10% less damage from undead"}, {"tooltip_text": "jei", "expect": "Full set: Smite II on melee and projectile hits"}]
+do [{"jei_search": "divine chestplate", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_armors:divine_chestplate"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "25% Magic Resistance", "reject": "once in a minute"}, {"tooltip_text": "jei", "expect": "15% less damage from undead"}, {"tooltip_text": "jei", "expect": "Full set: Smite IV on melee and projectile hits"}, {"tooltip_text": "jei", "expect": "Full set: deflects a hit once every 30 seconds"}]
+do [{"jei_search": "robe leggings", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_armors:robe_leggings"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "15% Magic Resistance", "reject": "20% Magic Resistance"}, {"tooltip_text": "jei", "expect": "10% less damage from undead"}, {"tooltip_text": "jei", "expect": "Full set: Smite II on melee and projectile hits"}]
+do [{"jei_search": "divine leggings", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_armors:divine_leggings"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "25% Magic Resistance", "reject": "once in a minute"}, {"tooltip_text": "jei", "expect": "15% less damage from undead"}, {"tooltip_text": "jei", "expect": "Full set: Smite IV on melee and projectile hits"}, {"tooltip_text": "jei", "expect": "Full set: deflects a hit once every 30 seconds"}]
+do [{"jei_search": "robe boots", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_armors:robe_boots"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "15% Magic Resistance", "reject": "20% Magic Resistance"}, {"tooltip_text": "jei", "expect": "10% less damage from undead"}, {"tooltip_text": "jei", "expect": "Full set: Smite II on melee and projectile hits"}]
+do [{"jei_search": "divine boots", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_armors:divine_boots"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "25% Magic Resistance", "reject": "once in a minute"}, {"tooltip_text": "jei", "expect": "15% less damage from undead"}, {"tooltip_text": "jei", "expect": "Full set: Smite IV on melee and projectile hits"}, {"tooltip_text": "jei", "expect": "Full set: deflects a hit once every 30 seconds"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-CSW-236 | Sun hats cool in the heat only; explorer hat and fez pull toward comfortable (temperature #79)
+@family client/tooltips/gear
+@group client
+@client true
+@from CSW-236
+@commands JEI hover of 6 sun hats, the explorer hat and the fez
+@pass temperature #79 (CSW-236): each sun hat has a "[-N body temp while warmer than N]" line and no "[no temperature effect]"; the explorer hat and the fez keep the "[N toward N]" line
+@fails clothing family tags sun_hat / comfortable (temperature_tags.js), TempTooltips (Creative Atmosphere)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "sombrero", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "simplehats:sombrero"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\[-.*body temp while warmer than", "reject": "no temperature effect"}]
+do [{"jei_search": "cowboy hat", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "simplehats:cowboy"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\[-.*body temp while warmer than", "reject": "no temperature effect"}]
+do [{"jei_search": "palm tree", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "simplehats:palmtree"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\[-.*body temp while warmer than", "reject": "no temperature effect"}]
+do [{"jei_search": "farmer brim", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "simplehats:farmerbrim"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\[-.*body temp while warmer than", "reject": "no temperature effect"}]
+do [{"jei_search": "farmer's hat", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "hearthandharvest:farmers_hat"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\[-.*body temp while warmer than", "reject": "no temperature effect"}]
+do [{"jei_search": "farmer's hat", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "wardrobe:farmers_hat_helmet"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\[-.*body temp while warmer than", "reject": "no temperature effect"}]
+do [{"jei_search": "explorer hat", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "simplehats:explorerhat"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\[.* toward "}]
+do [{"jei_search": "fez", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "simplehats:fez"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\[.* toward "}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-PRT-04 | Names: Smooth Tinted Glass (Design and Decor), Tinted Framed Glass (Create Framed), Cast Iron Plating, Nether Portal (gameplay/tnt-and-portal #21, #26; gameplay/blockrunner #2)
+@family client/tooltips/gameplay
+@group client
+@client true
+@commands JEI hover of the three Design and Decor glass blocks, Create Framed's, the two cast iron blocks; WTHIT on a Nether portal block
+@pass #21: "Smooth Tinted Glass", "Horizontal Smooth Tinted Glass", "Vertical Smooth Tinted Glass", Create Framed keeps "Tinted Framed Glass"; gameplay/blockrunner #2 (CQ-NCR-01): createdeco "Cast Iron Plating", dustrial_decor "Cast Iron Block"; the portal and mirror entity names (#13) are read in CQ-PG-01; #26: LOOK, WTHIT on a Nether portal block reads "Nether Portal"
+@fails kubejs/assets/creativecompat/kubejs/names.js, client_scripts/namechanges.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "Smooth Tinted Glass", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "design_decor:tinted_framed_glass"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Smooth Tinted Glass$"}]
+do [{"jei_search": "Horizontal Smooth Tinted Glass", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "design_decor:horizontal_tinted_framed_glass"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Horizontal Smooth Tinted Glass$"}]
+do [{"jei_search": "Vertical Smooth Tinted Glass", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "design_decor:vertical_tinted_framed_glass"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Vertical Smooth Tinted Glass$"}]
+do [{"jei_search": "Tinted Framed Glass", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "createframed:tinted_framed_glass"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Tinted Framed Glass$"}]
+do [{"jei_search": "Cast Iron Plating", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "createdeco:cast_iron_block"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Cast Iron Plating$"}]
+do [{"jei_search": "Cast Iron Block", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dustrial_decor:cast_iron_block"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Cast Iron Block$"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98209 120 14 98212 124 14 minecraft:obsidian
+> fill 98210 121 14 98211 123 14 minecraft:nether_portal[axis=x]
+do [{"look": {"from": "98211.0 121.62 11.0", "at": "98211.0 121.5 14.0"}}, {"wait": 15}]
+shot wthit_portal hide=hand crop=hud:wthit
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look wthit_portal: the WTHIT box over the lit frame names "Nether Portal", no raw block. key
+
+## CQ-PG-04 | Portal Gun dyes: tooltip names both sides, JEI dye pages (gameplay/tnt-and-portal #16)
+@family client/jei/pack
+@group client
+@client true
+@commands JEI recipes of the Portal Gun; tooltip of a gun with CustomPortalColors set by the command and by NBT
+@pass #16: the crafting tab opens with several pages (34 dye examples plus the gun's own recipe); after `/customportalcolors` for blue and orange the held gun reads "Blue Portal Color:" and "Orange Portal Color:"; after clear neither line; no raw key
+@fails portalgun/PortalGunDyeJEI, PortalGunDyeRecipe (Creative Compat); the dye craft itself is SQ-PG rows; the command syntax: portalgun ServerCommands
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:portalgun:portal_gun"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "page 1/([5-9]|[1-9]\\d)"}]
+do {"screen": "close"}
+> item replace entity @s hotbar.0 with portalgun:portal_gun{CustomPortalColors:{blue:16711680,orange:65280}} 1
+do {"slot": 0}
+do {"tooltip_text": "held", "expect": "Blue Portal Color: "}
+do {"tooltip_text": "held", "expect": "Orange Portal Color: ", "reject": "item\\.portalgun"}
+> item replace entity @s hotbar.0 with portalgun:portal_gun 1
+do {"tooltip_text": "held", "expect": "Portal Gun", "reject": "Portal Color: "}
+> clear @s
+do {"macro": "clean_shot_end"}
+
+## CQ-PETS-12 | Cat Whisker and Potion of Cat's Grace: names, brewing page, effect parts (mobs/tweaks #16)
+@family client/jei/effects
+@group client
+@client true
+@from PETS-11 PETS-12
+@commands JEI hover of the Cat Whisker; JEI uses of the whisker; tooltip of the Potion of Cat's Grace; the effect after drinking
+@pass mobs/tweaks #16 (PETS-11, PETS-12): the whisker is in JEI and has a brewing page; the potion reads "Potion of Cat's Grace" with Speed II, Jump Boost II, Fleet-Footed, Feather Feet; one effect creativecommon:cats_grace of 90 s (dur 1800 or less) after the drink, then Invisibility after 3 s of standing still
+@fails potions.js (Creative Brewing), effect/CatsGrace (Creative Common), CompoundEffects part list
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "cat whisker", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "creativecompat:cat_whisker"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Cat Whisker$"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do [{"screen": "jei_uses:creativecompat:cat_whisker"}, {"wait": 5}, {"jei_tab": "minecraft:brewing", "expect": "page 1/"}]
+do {"screen": "close"}
+> item replace entity @s hotbar.0 with minecraft:potion{Potion:"creativecommon:cats_grace"} 1
+do {"slot": 0}
+do {"tooltip_text": "held", "expect": "Potion of Cat's Grace"}
+do {"tooltip_text": "held", "expect": "Speed II"}
+do {"tooltip_text": "held", "expect": "Jump Boost II"}
+do {"tooltip_text": "held", "expect": "Fleet-Footed"}
+do {"tooltip_text": "held", "expect": "Feather Feet"}
+do {"eat": true}
+do {"effects": true, "expect": "creativecommon:cats_grace amp 0 dur 1[5-8]\\d\\d"}
+do {"wait": 100}
+do {"effects": true, "expect": "minecraft:invisibility"}
+> effect clear @s
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-OXD-60 | Waxed copper gear: no poisoning line, oxidized unwaxed gear warns (potions/effects #21)
+@family client/tooltips/gear
+@group client
+@client true
+@commands tooltips of a clean, an oxidized and a waxed oxidized copper sword and helmet (states only exist as NBT, so JEI cannot show them)
+@pass potions/effects #21: oxidized sword "Attacks can inflict copper poisoning", oxidized helmet "Can inflict copper poisoning while worn"; the same pieces waxed, and clean ones, have no "copper poisoning" line. The hits themselves: SQ-OXD-23
+@fails CopperPoisoningHandler.stage (waxed tag), CopperPoisoningTooltip (Creative Equipment)
+do {"macro": "clean_shot"}
+do {"tooltip_text": "everythingcopper:copper_sword", "nbt": "{state:\"oxidized\"}", "expect": "Attacks can inflict copper poisoning"}
+do {"tooltip_text": "everythingcopper:copper_sword", "nbt": "{state:\"oxidized\",waxed:1b}", "reject": "copper poisoning"}
+do {"tooltip_text": "everythingcopper:copper_sword", "nbt": "{}", "reject": "copper poisoning"}
+do {"tooltip_text": "everythingcopper:copper_helmet", "nbt": "{state:\"oxidized\"}", "expect": "Can inflict copper poisoning while worn"}
+do {"tooltip_text": "everythingcopper:copper_helmet", "nbt": "{state:\"oxidized\",waxed:1b}", "reject": "copper poisoning"}
+do {"macro": "clean_shot_end"}
+
+## CQ-MG-54 | JEI: rope coil craft and back, cardboard washing chain, bone processing (blocks/new #18, textures/merges #8, worldgen/biomes #15)
+@family client/jei/pack
+@group client
+@client true
+@commands JEI recipes and uses of the rope coil; uses of the three cardboard boxes; recipes of the broken bone, uses of the bone chunk; names
+@pass blocks/new #18: the Rope Coil has a crafting page and its uses a crafting page (back to rope); textures/merges #8: "Old Cardboard Box" and "Weathered Cardboard Box" by name, Dustrial Decor's box and the old one each have a create:fan_washing page, Design and Decor's box no crafting recipe; worldgen/biomes #15: broken bone from create:pressing, broken bone and bone chunk in create:milling and create:crushing
+@fails hearthandharvest/recipes.js (Creative Delight), decor_blocks.js, namechanges.js, broken_bones.js (Creative Worldgen); server halves SQ-HH-1163, SQ-MG-16, SQ-VH-13
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "old cardboard box", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "design_decor:cardboard_box"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Old Cardboard Box$"}]
+do [{"jei_search": "weathered cardboard box", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "creativeengineering:weathered_cardboard_box"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Weathered Cardboard Box$"}]
+do [{"jei_search": "rope coil", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "hearthandharvest:rope_coil"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Rope Coil"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do [{"screen": "jei_recipes:hearthandharvest:rope_coil"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:hearthandharvest:rope_coil"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:dustrial_decor:cardboard_box"}, {"wait": 5}, {"jei_tab": "create:fan_washing", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:design_decor:cardboard_box"}, {"wait": 5}, {"jei_tab": "create:fan_washing", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:design_decor:cardboard_box"}, {"wait": 5}, {"jei_tab": true, "reject": "tabs.*minecraft:crafting"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:philipsruins:broken_bone"}, {"wait": 5}, {"jei_tab": "create:pressing", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:philipsruins:broken_bone"}, {"wait": 5}, {"jei_tab": "create:milling", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:philipsruins:bone_chunk"}, {"wait": 5}, {"jei_tab": "create:milling", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:philipsruins:bone_chunk"}, {"wait": 5}, {"jei_tab": "create:crushing", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-BREED-03 | JEI breeding pages for the animals Just Enough Breeding lacks (mobs/tweaks #14)
+@family client/jei/pack
+@group client
+@client true
+@commands JEI uses of the spawn eggs of duck, goose, grizzly bear, Inky Cap cow and Morel cow; the category itself
+@pass mobs/tweaks #14: the justenoughbreeding:breeding tab opens for each egg (BreedingPagesJEI, breeding_audit.md); the category has 10 or more pages
+@fails BreedingPagesJEI (Creative Compat): "[jei] Just Enough Breeding extra pages skipped" in the log; an egg id that differs: the mod's spawn egg name; live breeding dump is SQ-BREED-01
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_category:justenoughbreeding:breeding"}
+do {"jei_tab": true, "expect": "justenoughbreeding:breeding page 1/\\d\\d"}
+do {"screen": "close"}
+do [{"screen": "jei_uses:untitledduckmod:duck_spawn_egg"}, {"wait": 5}, {"jei_tab": "justenoughbreeding:breeding", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:untitledduckmod:goose_spawn_egg"}, {"wait": 5}, {"jei_tab": "justenoughbreeding:breeding", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:buzzier_bees:grizzly_bear_spawn_egg"}, {"wait": 5}, {"jei_tab": "justenoughbreeding:breeding", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:fungidelight:inky_cap_cow_spawn_egg"}, {"wait": 5}, {"jei_tab": "justenoughbreeding:breeding", "expect": "page 1/"}]
+do {"screen": "close"}
+do [{"screen": "jei_uses:fungidelight:morel_cow_spawn_egg"}, {"wait": 5}, {"jei_tab": "justenoughbreeding:breeding", "expect": "page 1/"}]
+do {"screen": "close"}
+bootreject Just Enough Breeding extra pages skipped
+do {"macro": "clean_shot_end"}
+
+## CQ-TP-15 | Tempad: no raw lang key in any item name or tooltip (gameplay/tnt-and-portal #9)
+@family client/tooltips/gameplay
+@group client
+@client true
+@commands JEI search "Tempad" and "Timedoor"; normal and Shift tooltip of all 21 `tempad:` items
+@pass #9: no line holds a raw `tempad.` or `tempad_static.` key (PORT_NOTES 6.12: missing key and flattened array lines). The five fixes themselves: SQ-TP-21 to -25; the doors at a run (CQ-TP-13) and a comma locale (CQ-TP-14) stay owner lines
+@fails assets/tempad lang of backportedTempad; an unknown id: the item was renamed
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "tempad", "expect": "tempad:tempad"}
+do {"jei_search": "timedoor", "expect": "tempad:timedoor_projector"}
+do {"jei_search": ""}
+do [{"tooltip_text": "tempad:timedoor_projector", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:timedoor_projector", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:timedoor_marker", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:timedoor_marker", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:chronon_cell", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:chronon_cell", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:chronon_generator", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:chronon_generator", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:location_broadcaster", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:location_broadcaster", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:tempad", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:tempad", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:chronomark", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:chronomark", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:chronon_battery", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:chronon_battery", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:chronometer", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:chronometer", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:time_twister", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:time_twister", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:workstation", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:workstation", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:metronome", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:metronome", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:screening_device", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:screening_device", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:creative_chronometer", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:creative_chronometer", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:location_card", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:location_card", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:card_wallet", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:card_wallet", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:time_steel", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:time_steel", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:knowledge_projector", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:knowledge_projector", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:new_location_upgrade", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:new_location_upgrade", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:player_teleport_upgrade", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:player_teleport_upgrade", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do [{"tooltip_text": "tempad:knowledge_repository_upgrade", "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}, {"tooltip_text": "tempad:knowledge_repository_upgrade", "shift": true, "reject": "(tempad|tempad_static|item|block)\\.[a-z_]+[._][a-z_.]+"}]
+do {"macro": "clean_shot_end"}
+
+## CQ-TT-06 | Copycat Framed Block pack: framed blocks keep their Framed Blocks names (blocks/framed-and-decor #2)
+@family client/tooltips/gameplay
+@group client
+@client true
+@commands the pack list in options.txt; JEI hover of a Framed Slab, a Framed Chest and the Framed Hammer; a placed Framed Chest opened
+@pass blocks/framed-and-decor #2: no framed name and no chest title says "Copycat" (names Framed Slab, Framed Chest, Framed Hammer); the shell line says whether the pack `Copycat Framed Block.zip` is on in this client: with it off the row proves only the plain names
+@fails `resourcepacks/Copycat Framed Block.zip` still holds assets/framedblocks/lang/en_us.json (D4), or another pack renames them
+shell grep -m1 "^resourcePacks" options.txt | grep -o "Copycat Framed Block[^\"]*" || echo PACK-OFF
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 98200 0 98220 20
+do {"wait": 20}
+> fill 98200 119 0 98220 128 20 minecraft:air
+> fill 98200 119 0 98220 119 20 minecraft:smooth_stone
+> tp @s 98210.5 120 2.5 0 10
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do {"screen": "inventory"}
+do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
+do [{"jei_search": "Framed Slab", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "framedblocks:framed_slab"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Framed Slab$", "reject": "Copycat"}]
+do [{"jei_search": "Framed Chest", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "framedblocks:framed_chest"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Framed Chest$", "reject": "Copycat"}]
+do [{"jei_search": "Framed Hammer", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "framedblocks:framed_hammer"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": " 0: Framed Hammer$", "reject": "Copycat"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+> setblock 98210 120 6 framedblocks:framed_chest[facing=north]
+do [{"look": {"from": "98210 121.62 3.5", "at": "98210 120.4 6"}}, {"wait": 15}]
+do [{"target": true, "expect": "framedblocks:framed_chest"}, {"walk": 2, "keys": "use"}, {"wait": 10}, {"screen_info": true, "expect": "title \"Framed Chest\"", "reject": "Copycat"}]
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 98200 119 0 98220 128 20 minecraft:air
+> forceload remove 98200 0 98220 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+## CQ-CSW-244 | Hot and Burning effect texts (temperature #103); Warmed and Chilled names (temperature #102)
+@family client/jei/effects
+@group client
+@client true
+@from CSW-243 CSW-244 CSW-227
+@commands JEI searches for the effects; JEED pages of Burning, Hot, Warmed; searches for the removed Warmth and Frigidness
+@pass temperature #103 (CSW-244): LOOK, the Burning page lists no Slowness, says "sprinting allowed at the normal hunger cost" and never "No sprinting"; the Hot page no Slowness and no "No sleeping"; temperature #102 (CSW-227): LOOK, Warmed names level I (a warm meal) and level II (the air of a Hearth or Boiler outside a closed room); no JEI entry "Frigidness"
+@fails effect descriptions in assets/creativeatmosphere/lang/en_us.json; JEED hidden effects list
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "frigidness", "expect": "n 0"}
+do {"jei_search": ""}
+do [{"screen": "jei_recipes:creativeatmosphere:burning"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
+shot jeed_burning hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:creativeatmosphere:hot"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
+shot jeed_hot hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:creativeatmosphere:warmed"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
+shot jeed_warmed hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:creativeatmosphere:chilled"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
+shot jeed_chilled hide=hand,crosshair
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look jeed_burning: "Speed III ... sprinting allowed at the normal hunger cost", no Slowness, no "No sprinting"; jeed_hot: no Slowness, no "No sleeping"; jeed_warmed and jeed_chilled: level I a meal, level II the air of a device outside a closed room; the round level icons on the first two (temperature #26, CSW-243)

@@ -31,6 +31,15 @@ public final class WitchHatRules {
 	}
 
 	/**
+	 * Whether a hit is a Poison or Wither tick: Wither damage, or magic damage dealt by a ticking effect that is not an
+	 * instant one ({@code ticking}, {@code instant}: the effect ticking on the entity now). Poison ticks and Instant Damage
+	 * share vanilla's magic damage source; Instant Damage is one-off magic, cut by percent.
+	 */
+	public static boolean isTick(boolean wither, boolean magic, boolean ticking, boolean instant) {
+		return wither || magic && ticking && !instant;
+	}
+
+	/**
 	 * Magic tick damage (Poison, Wither) is thinned, not reduced: with a cut c a fraction c of the ticks is blocked, spread
 	 * evenly (row temperature #81; a 25% cut passes 3 ticks of every 4). Returns true when this tick is blocked; the hat
 	 * then takes 1 durability. {@code acc} is the entity's one-element carry, 0 at first.

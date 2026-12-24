@@ -272,7 +272,8 @@ ServerEvents.tags('block', e => {
 		// full-block windows, glass trapdoors (top half only), glassy crystal blocks
 		item.sea_lantern, 'create:*_window', 'everycomp:c/*_window', item.framed_glass_trapdoor,
 		'createframed:*_glass_trapdoor', 'create_crystal_clear:*glass_encased*', item.steel_framed_window,
-		item.metro_window, item.window, item.window_block, '/^immersive_weathering:(vitrified_sand|frosty_glass)$/',
+		item.metro_window, item.window, item.window_block, item.industrial_iron_window, item.industrial_iron_window_pane,
+		'/^immersive_weathering:(vitrified_sand|frosty_glass)$/',
 		'/^buzzier_bees:crystallized_(clover_)?honey_block$/', item.crystalized_banana_slug_mucus,
 	])
 
@@ -506,7 +507,8 @@ ServerEvents.tags('block', e => {
 		'@prettypipes', '@ppfluids', '@sculktransporting', '@trashcans', '@creategbd', '@gates', '@bobberdetector',
 		'@brickhopper', '@projectred_core', '@projectred_fabrication', '@projectred_illumination',
 		'/^securitycraft:(?!reinforced_|fake_)(?![a-z_]+_mine$)[a-z_]+$/',   // reinforced blocks and mines: the mirror below
-		'@engineersdecor', '@enderstorage',
+		// Vibrant Vaults' colored item vaults and containers walk like Create's own vault; the item hatch like its funnels
+		'@engineersdecor', '@enderstorage', '@create_vibrant_vaults', item.item_hatch,
 		item.piston, item.sticky_piston, item.observer, item.dispenser, item.dropper,
 		item.hopper, item.daylight_sensor, item.redstone_lamp, item.target,
 		'/^everythingcopper:[a-z_]*copper_hopper$/', item.magnet, item.pipe, item.encased_pipe, item.q_chute,

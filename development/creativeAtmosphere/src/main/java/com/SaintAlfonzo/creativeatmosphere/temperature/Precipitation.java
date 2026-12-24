@@ -167,8 +167,9 @@ public final class Precipitation {
 
 	/**
 	 * The surface biome over a cave position whose column is open to the sky at precipDecisionY (or at the position,
-	 * when higher): the column's top block is at or below that height. Null when the column is covered, its chunk is not
-	 * loaded, or the top is a cave biome too. Rivers and beaches resolve to their land (Creative Atmosphere).
+	 * when higher): the column's top block is at or below that height. A pit's or ravine's floor stores the cave biome
+	 * itself, so the biome is the first one above it that is no listed cave (CS-214). Null when the column is covered, its
+	 * chunk is not loaded, or it is cave to the build height. Rivers and beaches resolve to their land.
 	 */
 	@Nullable
 	private static Holder<Biome> openSurface(Level level, BlockPos pos, TempParams p) {
@@ -176,10 +177,11 @@ public final class Precipitation {
 		if (!level.hasChunk(x >> 4, z >> 4)) return null;
 		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
 		if (!TempCurves.caveOpen(top, pos.getY(), p)) return null;
-		BlockPos at = new BlockPos(x, top, z);
-		Holder<Biome> surface = level.getBiome(at);
-		if (caveValue(surface, p) != null) return null;
-		return SeasonTypes.resolve(level, surface, at);
+		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos(x, top, z);
+		int y = TempCurves.surfaceAbove(top, level.getMaxBuildHeight(), h -> caveValue(level.getBiome(at.setY(h)), p) != null);
+		if (y == Integer.MIN_VALUE) return null;
+		at.setY(y);
+		return SeasonTypes.resolve(level, level.getBiome(at), at.immutable());
 	}
 
 	/**

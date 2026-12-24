@@ -45,13 +45,13 @@ look surface_audit.json: asphalt tier asphalt, soul_sand no tier speedFactor 0.4
 @pass untiered list empty, exit 0 (magma and soul soil tiered natural_rough, every door, small block and Create: Framed glass tiered since TODO blockrunner #20, owner, 2026-11-29); the outlier count line printed (the row prints the list head through it)
 @fails listed blocks: tier them in the `blocktags.js` audit block
 @from batches/r1111/a1.qb
-@reviewed 2026-12-18
+@reviewed 2026-12-23
 # r1219 stale review (2026-12-18): blockrunner.md since 2026-12-14: pylon tiers and a PASS note; the untiered list must still be empty
 # r1219q1 (2026-12-19): the row read the instance's 2026-12-05 dump when SQ-BRA-02 was not in the plan; it dumps for itself now
+# r1224 (2026-12-23): Vibrant Vaults, the item hatch, the industrial iron window and pane tiered (blockrunner.md 2); Creative Atmosphere jar of 2026-12-23
 > dumpsurface
 waitlog dump written: kubejs/exported/surface_audit\.json 180
-shell python3 $INST/tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json 2>&1 | sed -n '1,/^# outliers/p'; echo "exit=${PIPESTATUS[0]}"
-look untiered list empty (exit=0)
+shell python3 $INST/tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json 2>&1 | sed -n '1,/^# outliers/p'; rc=${PIPESTATUS[0]}; echo "exit=$rc"; exit $rc
 
 ## SQ-BRA-04 | tier tag members
 @family server/data/gameplay

@@ -262,6 +262,32 @@ public final class ClothingRulesTest {
 		for (int left = 15; left >= 1; left--) b2 = ClothingRules.soulSprout(b2, ClothingRules.soulSproutStep(20, 15), P);
 		near("timed pull still stops at warm's middle", 67.5, b2);
 		near("last second takes the rest", 3, ClothingRules.soulSproutStep(3, 1));
+		// on top of the drift (every 3 s, 1 point a second): settled places move the whole 10 points
+		near("settled at 95: 85 after 15 s", 85, sproutRun(95, 95, 15, 1));
+		near("settled at 20: 30 after 15 s", 30, sproutRun(20, 20, 15, 1));
+		near("settled at 62: warm's middle", 67.5, sproutRun(62, 62, 15, 1));
+		near("settled at 20, 7 s in", 20 + 7 * 10.0 / 15, sproutRun(20, 20, 7, 1));
+		near("drifting down from 95 toward 80: 10 below the plain drift, at any speed", 82.5 - 10, sproutRun(95, 80, 15, 12.5 / 15));
+		near("drift to 70: the sprout stops at warm's middle", 67.5, sproutRun(95, 70, 15, 5));
+		// 80 to 65 at 3 s (under warm's middle: nothing kept of the pull down), then 12 s of pull up: 50 + 8
+		near("the drift crosses warm by itself: the sprout then pulls up", 58, sproutRun(80, 50, 15, 5));
+	}
+
+	/** The body {@code seconds} after a 10-point sprout in a place it drifts to {@code target} in (BodyTemperature's order). */
+	private static double sproutRun(double body, double target, int seconds, double factor) {
+		double rem = 10, moved = 0;
+		for (int s = 1, left = 15; s <= seconds; s++, left--) {
+			double step = ClothingRules.soulSproutStep(rem, left), b = ClothingRules.soulSprout(body, step, P);
+			moved += b - body;
+			body = b;
+			rem -= step;
+			if (s % 3 == 0) {
+				double drifted = TempCurves.drift(body - moved, target, 3, factor, P);
+				body = ClothingRules.soulSproutOver(drifted, moved, P);
+				moved = body - drifted;
+			}
+		}
+		return body;
 	}
 
 	// CSW-H04 (CS-59)

@@ -1,0 +1,153 @@
+@@section 1
+@@title bundle A1 (run batch, not queue rows): SINK.qb p2_data.qb s_world.qb
+@@date 2026-12-24
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## CQ-SINK-07 | the same fall damage on sand, ash and salt layers as on stone
+@group A
+@commands BR-92: cows fall 10.5 blocks onto 4 and 8 layers of Immersive Weathering sand, red sand and ash, Supplementaries ash and salt, and onto stone; `data get entity @s Health`
+@pass every cow has 12 of 20 health left (8 damage), on stone too
+@fails a "Named entity ... s07 ... died" line names the cause (the cows are named so a death logs; r1210cs lost all 11, the stone control too); `IwLayerRulesMixin` / `IwSandLayerFallMixin` / `SuppAshRulesMixin` redirect not applied (`require = 0`: check the mixin log); `SurfaceLayers.fallDamage`
+@jars creativecompat creativedelight
+@sources feature_writeup/blockrunner.md
+@tier T2
+@client false
+@reviewed 2026-12-23
+@family server/blocks/gameplay
+# 2026-12-23 (r1224w1): spawn-animals=false makes the server discard every animal on its first tick (the section prep sets it true)
+# 2026-12-13 (blockrunner #34, lane C): r1210cs lost all 11 cows, the stone control too, so the layer code is not the cause; the read came 10 to 70 s after landing at 2 health (one command per 2 s). Now every block is placed first, then the cows are summoned together with 20 max health (8 damage leaves 12), so a stray hit no longer empties the read; a death still logs its cause (named cows)
+# 2026-12-23 (r1224): the row cleaned up with a void death before its "died" check, which could only fail; the checks come first now
+> forceload add 9000 9650 9050 9670
+sleep 2
+> kill @e[type=minecraft:cow,x=9025,y=-60,z=9660,distance=..40]
+> setblock 9002 -61 9660 minecraft:stone
+> setblock 9002 -60 9660 immersive_weathering:sand_layer_block[layers=4]
+> setblock 9006 -61 9660 minecraft:stone
+> setblock 9006 -60 9660 immersive_weathering:sand_layer_block[layers=8]
+> setblock 9010 -61 9660 minecraft:stone
+> setblock 9010 -60 9660 immersive_weathering:red_sand_layer_block[layers=4]
+> setblock 9014 -61 9660 minecraft:stone
+> setblock 9014 -60 9660 immersive_weathering:red_sand_layer_block[layers=8]
+> setblock 9018 -61 9660 minecraft:stone
+> setblock 9018 -60 9660 immersive_weathering:ash_layer_block[layers=4]
+> setblock 9022 -61 9660 minecraft:stone
+> setblock 9022 -60 9660 immersive_weathering:ash_layer_block[layers=8]
+> setblock 9026 -61 9660 minecraft:stone
+> setblock 9026 -60 9660 supplementaries:ash[layers=4]
+> setblock 9030 -61 9660 minecraft:stone
+> setblock 9030 -60 9660 supplementaries:ash[layers=8]
+> setblock 9034 -61 9660 minecraft:stone
+> setblock 9034 -60 9660 vintagedelight:salt[layers=4]
+> setblock 9038 -61 9660 minecraft:stone
+> setblock 9038 -60 9660 vintagedelight:salt[layers=8]
+> setblock 9042 -61 9660 minecraft:stone
+> summon minecraft:cow 9002.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9006.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9010.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9014.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9018.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9022.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9026.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9030.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9034.5 -49.0 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9038.5 -48.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+> summon minecraft:cow 9042.5 -49.5 9660.5 {Tags:["sink07"],CustomName:'"s07"',Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0d}]}
+sleep 5
+> execute as @e[tag=sink07] run data get entity @s Health
+sleep 1
+count s07 has the following entity data: 12\.0f == 11
+count s07 has the following entity data: == 11
+reject Named entity .*s07.* died
+# last: a cow that falls out of the world logs a named death too
+> tp @e[tag=sink07] 9025 -200 9660
+> forceload remove 9000 9650 9050 9670
+
+## CSW-84a | Lit cooking blocks of other mods warm the player like the Farmer's Delight stove; unlit they do not (temperature #91)
+@family server/blocks/gameplay
+@feature cold_sweat
+@group A
+@commands one bot on a platform in mid winter; two blocks beside it in turn: unlit stove, lit stove, lit Creative Delight oven, Quark deepslate and blackstone furnace, SecurityCraft keypad furnace, Engineer's Decor lab furnace; `world_temperature` of the bot 6 s after each
+@pass every lit block reads at least 1 point above the unlit stove and within 0.5 of the lit stove (all are 75 in HeatConfig.defaultBlocks)
+@fails HeatConfig.defaultBlocks; a value equal to the unlit one: the block went out by itself (its state line shows lit=false). The Immersive Engineering and PneumaticCraft half stays with CSW-84 (draft, multiblock fixtures)
+@jars creativeatmosphere creativedevtools
+@sources feature_writeup/cold_sweat.md
+@tier T2
+@from CSW-84
+pace 0.5
+> forceload add 60400 17000 60415 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_WINTER
+> time set noon
+> fill 60400 61 17000 60415 62 17015 minecraft:stone
+> fill 60400 63 17000 60415 70 17015 minecraft:air
+# the oven lights only over a heat source (oven.md 3.1): magma under a hopper, there for every block, so the readings compare
+> setblock 60409 62 17007 minecraft:hopper
+> setblock 60409 61 17007 minecraft:magma_block
+> pbot spawn c84a 60407.5 63 17007.5 minecraft:overworld survival
+sleep 4
+> setblock 60409 63 17007 farmersdelight:stove[lit=false]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 farmersdelight:stove[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 creativedelight:oven[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 quark:deepslate_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 quark:blackstone_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 securitycraft:keypad_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 engineersdecor:small_lab_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); v=[float(x) for x in re.findall(r'c84a has the following entity data: (-?[0-9.]+)d', L)[-7:]]; print('CSW-84a unlit, stove, oven, deepslate, blackstone, keypad, lab', v); sys.exit(0 if len(v)==7 and all(x >= v[0]+1 and abs(x-v[1]) <= 0.5 for x in v[1:]) else 1)"
+> pbot remove c84a
+> season set MID_SUMMER
+> fill 60400 61 17000 60415 70 17015 minecraft:air
+> forceload remove 60400 17000 60415 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|Unknown block type
+
+## SQ-CP-07 | Every seed of #forge:seeds and #c:seeds but corn and rice mills to bone meal
+@group A
+@commands the tags `forge:seeds`, `c:seeds` and `creativedelight:millable_seeds` read and compared; the milling recipe
+@pass no member of the two seed tags is missing from `millable_seeds` but corn and rice; the recipe `createmilling/seeds_bone_meal` takes that tag (composting.md)
+@fails compost_tags.js `addMatching` runs before another mod's or script's seed tag entries are in: the shell line names the missing seeds. The dump of 2026-12-10 lacks 7 (cantaloupe, blueberry and raspberry pips, cucumber, ghost pepper, mixed, oat)
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/composting.md
+@tier T2
+@from farming/crops #39
+@family server/data/farming
+@feature composting can_parity
+> cdevtest makes minecraft:bone_meal
+expect verb=makes id=creativedelight:createmilling/seeds_bone_meal
+> cdevtest tag item forge:seeds
+> cdevtest tag item c:seeds
+> cdevtest tag item creativedelight:millable_seeds
+expect verb=tag kind=item tag=creativedelight:millable_seeds n=\d+ ids=\S*minecraft:wheat_seeds
+shell python3 -I -c "import re; T=open('logs/latest.log',errors='replace').read(); g=lambda t:set(re.findall(r'verb=tag kind=item tag=%s n=\d+ ids=(\S+)'%t,T)[-1].split(',')); s=(g('forge:seeds')|g('c:seeds'))-g('creativedelight:millable_seeds'); s={x for x in s if x not in ('corn_delight:corn_seeds','farmersdelight:rice','-')}; print('not millable:',sorted(s)); raise SystemExit(1 if s else 0)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)

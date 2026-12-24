@@ -930,6 +930,7 @@ look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `Fo
 @@text
 @@table
 ## SQ-MELT-P2 | melt tick method (G8) against (a) extra rolls and (b) extra random ticks: ms per tick and melts per minute
+@superseded limits changed (owner, 2026-12-23): the row with the new limits is SQ-MELT-P2 in batches/r1224/atm_melt.qb
 @family server/perf
 @group B perf (normal world: the @target snowy taiga and the frozen ocean need seed 8675309, not the superflat)
 @commands Two fixtures, each forceloaded with 4 perfBot players: a snowy taiga area (snow layers on the ground, spruce) and a frozen ocean area (ice sheet), each with a 16x16 field of magma blocks and a 16x16 field of lanterns placed into the snow and ice. Four 3-minute windows per fixture, counted every 10 s, fresh copy of the fixture each time: (G8) defaults (`meltTickInterval 200`); (control) `meltTickInterval 0` (random ticks only, the 2026-11-14 method); (a) `meltTickInterval 0`, `meltChance 1.0`, `snowLayerMeltChance 1.0` (stands in for 5 rolls per random tick); (b) `meltTickInterval 0` with `gamerule randomTickSpeed 15` (stands in for 5x random ticks to meltable sections; over-counts, every block ticks more). Record `forge tps` mean tick time, JFR share of `Melting.*`, and melts per minute (count of target blocks changed: `cdevtest count` of snow, ice and water at the start and end of each window)

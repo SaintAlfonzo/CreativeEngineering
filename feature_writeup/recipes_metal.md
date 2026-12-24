@@ -100,7 +100,9 @@ removed.
 TODO `recipes/materials #5`. Every Create Deco item in the item dump (`kubejs/exported/items_by_mod/createdeco.json`, 615
 items) checked against the recipe output dump (`kubejs/exported/food/recipes.json`, all recipe types, plus the crafting
 results in `recipes/crafting_audit.json`; dumps of 2026-11-19): 614 have at least one recipe making them, and none of
-those recipes needs a Create Deco item that nothing makes. The one without a recipe, Zinc Sheet (`createdeco:zinc_sheet`),
+those recipes needs a Create Deco item that nothing makes. The second item without a recipe today, Netherite Nugget
+(`createdeco:netherite_nugget`), is a removed item (`removed_items.js`; the netherite nugget used is Create Crush
+Everything's shard). The one the audit found, Zinc Sheet (`createdeco:zinc_sheet`),
 stays uncraftable on purpose: it is unified into Creative Engineering's zinc plate (`removed_items.js`), and Create Deco's
 own recipes take `#forge:plates/zinc`. Pearl bricks need nothing: Create Deco's own recipes (8 bricks around light gray
 dye, 2x2 pearl brick) are live (owner, 2026-11-21, R4 of plan_wood_bucket_batch_1121.md). No recipes added. Rerun after a

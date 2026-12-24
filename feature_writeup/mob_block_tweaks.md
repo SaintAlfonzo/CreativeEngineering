@@ -540,6 +540,7 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
 - [ ] **MT-36 Re-arm:** `[monster_box] cooldownTicks = 200` (game stopped), repeat -> 10 s after the reward the
   flames are back and it growls again.
 - [ ] **MT-37 Off switch:** `vaultMode = false` -> Quark behavior (the box breaks itself after spawning).
+- [ ] **MT-39 Sleeping villagers:** an adult and a baby Minecraft Comes Alive villager asleep in beds -> arms and legs lie straight along the body and do not move (CQ-MT-39).
 - [ ] **MT-47 Single item:** over several waves, each reward is exactly one stack from the reward table; never a
   monster box, TNT or infested block. Wave mobs drop only their normal loot.
 - [ ] **MT-48 Obsidian hardness:** survival, diamond pickaxe -> about 9.4 s, same as obsidian next to it; iron pickaxe
