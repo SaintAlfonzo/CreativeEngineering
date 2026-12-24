@@ -69,7 +69,7 @@ do {"effects": true, "expect": "vinery:climbing_effect"}
 sleep 1
 do {"wait": 20}
 do {"effects": true, "reject": "vinery:climbing_effect"}
-do [{"press": "key.solraspberrypie.open"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 296, "y": 242}}, {"wait": 5}]
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}]
 shot replaced hover=296,242
 do {"screen": "close"}
 > solrp reset @s
@@ -129,7 +129,7 @@ look replaced: slot 1 shows Climbing grayed, its hover "Replaced by Clinging" an
 ## CQ-RPI-126 | Effect names and descriptions in the inventory: Steady, Prickly II, Leaf Piercing, Lava Walker, Fire Immunity, Poison Immunity, Emptiness, Fleet-Footed
 @group client
 @client true
-@commands one effect at a time; the inventory with its effect icon hovered
+@commands one effect at a time; the inventory with its effect icon hovered; the JEED effect pages of Steady, Prickly and Leaf Piercing
 @pass each effect is on the player; LOOK: as the look line says (TODO food-tuning #51, food-tuning #52, food-tuning #53, food-tuning #54, food-tuning #56, food-tuning #57, food-tuning #65)
 @fails `effects/effect_names.js`, member lang `effect.*.description`, `HeldEffectParts` hidden icons
 @from CQ-RPI-77 to CQ-RPI-82, CQ-RPI-93 (user_checks.md)
@@ -154,57 +154,67 @@ do {"fly": false}
 > effect give @s fruitsdelight:astringent 300 0
 do {"wait": 10}
 do {"effects": true, "expect": "fruitsdelight:astringent"}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
-shot effect_steady
+do [{"screen": "inventory"}, {"wait": 10}]
+shot effect_steady hover=effect:0
 do {"screen": "close"}
 > effect clear @s
 > effect give @s hearthandharvest:prickly 300 1
 do {"wait": 10}
 do {"effects": true, "expect": "hearthandharvest:prickly"}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
-shot effect_prickly
+do [{"screen": "inventory"}, {"wait": 10}]
+shot effect_prickly hover=effect:0
 do {"screen": "close"}
 > effect clear @s
 > effect give @s fruitsdelight:leaf_piercing 300 0
 do {"wait": 10}
 do {"effects": true, "expect": "fruitsdelight:leaf_piercing"}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
-shot effect_leaf_piercing
+do [{"screen": "inventory"}, {"wait": 10}]
+shot effect_leaf_piercing hover=effect:0
 do {"screen": "close"}
 > effect clear @s
 > effect give @s vinery:lava_walker 300 0
 do {"wait": 10}
 do {"effects": true, "expect": "vinery:lava_walker"}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
-shot effect_lava_walker
+do [{"screen": "inventory"}, {"wait": 10}]
+shot effect_lava_walker hover=effect:0
 do {"screen": "close"}
 > effect clear @s
 > effect give @s minecraft:fire_resistance 300 0
 do {"wait": 10}
 do {"effects": true, "expect": "minecraft:fire_resistance"}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
-shot effect_fire_immunity
+do [{"screen": "inventory"}, {"wait": 10}]
+shot effect_fire_immunity hover=effect:0
 do {"screen": "close"}
 > effect clear @s
 > effect give @s alexsmobs:poison_resistance 300 0
 do {"wait": 10}
 do {"effects": true, "expect": "alexsmobs:poison_resistance"}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
-shot effect_poison_immunity
+do [{"screen": "inventory"}, {"wait": 10}]
+shot effect_poison_immunity hover=effect:0
 do {"screen": "close"}
 > effect clear @s
 > effect give @s botania:emptiness 300 0
 do {"wait": 10}
 do {"effects": true, "expect": "botania:emptiness"}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
-shot effect_emptiness
+do [{"screen": "inventory"}, {"wait": 10}]
+shot effect_emptiness hover=effect:0
 do {"screen": "close"}
 > effect clear @s
 > effect give @s alexsmobs:fleet_footed 300 0
 do {"wait": 10}
 do {"effects": true, "expect": "alexsmobs:fleet_footed"}
-do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
-shot effect_fleet_footed
+do [{"screen": "inventory"}, {"wait": 10}]
+shot effect_fleet_footed hover=effect:0
+do {"screen": "close"}
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:effect:fruitsdelight:astringent"}, {"wait": 10}]
+shot jeed_steady hover=5,5
+do {"screen": "close"}
+do [{"screen": "jei_recipes:effect:hearthandharvest:prickly"}, {"wait": 10}]
+shot jeed_prickly hover=5,5
+do {"screen": "close"}
+do [{"screen": "jei_recipes:effect:fruitsdelight:leaf_piercing"}, {"wait": 10}]
+shot jeed_leaf_piercing hover=5,5
 do {"screen": "close"}
 > effect clear @s
 > gamemode creative @s
@@ -218,7 +228,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > gamerule randomTickSpeed 3
 do {"macro": "clean_shot_end"}
 reject Unknown (item|block)( type)? '|Unknown block type
-look effect_steady: named Steady; effect_fire_immunity and effect_poison_immunity: those names; every hover with a description names what the TODO row says (Steady: ice, soap, Slippery and Slipping, plates, tripwires, dripleaf; Prickly: what each level spares; Leaf Piercing: the leaf trail); emptiness and fleet_footed: one icon each, no Patrol Nullifier, Phantom Bane or Feather Feet icon beside it
+look effect_steady: named Steady; effect_fire_immunity and effect_poison_immunity: those names; the jeed_ pages (the inventory hover carries no description) name what the TODO row says (Steady: ice, soap, Slippery and Slipping, plates, tripwires, dripleaf; Prickly: what each level spares; Leaf Piercing: the leaf trail); emptiness and fleet_footed: one icon each, no Patrol Nullifier, Phantom Bane or Feather Feet icon beside it
 
 ## CQ-SMO-10 | Brain freeze in the client: frost overlay, blue action-bar line, effect icon
 @group client
@@ -275,8 +285,12 @@ do {"wait": 420}
 do {"effects": true, "reject": "creativecommon:brain_freeze"}
 > effect give @s creativecommon:brain_freeze 10 0
 do {"wait": 20}
-do [{"screen": "inventory"}, {"wait": 5}, {"hover": {"effect": 0}}, {"wait": 5}]
-shot freeze_inventory
+do [{"screen": "inventory"}, {"wait": 5}]
+shot freeze_inventory hover=effect:0
+do {"screen": "close"}
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:effect:creativecommon:brain_freeze"}, {"wait": 10}]
+shot jeed_brain_freeze hover=5,5
 do {"screen": "close"}
 > effect clear @s
 > clear @s
@@ -291,4 +305,4 @@ do [{"screen": "close"}, {"wait": 3}]
 > gamerule randomTickSpeed 3
 do {"macro": "clean_shot_end"}
 reject Unknown (item|block)( type)? '|Unknown block type
-look the first drink_N shot whose effects read names brain_freeze: powder snow frost at the screen edges and "Brain freeze!" in blue above the hotbar; freeze_inventory: the effect with its icon (Slowness placeholder) and its description
+look the first drink_N shot whose effects read names brain_freeze: powder snow frost at the screen edges and "Brain freeze!" in blue above the hotbar; freeze_inventory: the effect with its icon (Slowness placeholder); jeed_brain_freeze: the effect's page with its description

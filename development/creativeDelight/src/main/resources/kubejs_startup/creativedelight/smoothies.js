@@ -48,7 +48,7 @@ global.smoothies = (function () {
 			{ key: 'cherry_lemon_smoothie', name: 'Cherry Lemon Smoothie', a: i.t_fruits_cherry, b: i.lemon_slice,
 				mods: ['vinery', 'fruitsdelight'], effects: [e(ef.haste, 10), e(ef.refreshing, 10)], color: 0xE06070 },
 			{ key: 'blueberry_lemon_smoothie', name: 'Blueberry Lemon Smoothie', a: i.t_fruits_blueberry, b: i.lemon_slice,
-				mods: ['fruitsdelight'], effects: [e(ef.night_vision, 20), e(ef.brightening, 20), e(ef.haste, 10), e(ef.refreshing, 10)],
+				mods: ['fruitsdelight'], effects: [e(ef.night_vision, 20), e(ef.haste, 10), e(ef.refreshing, 10)],
 				color: 0x7A6FC0 },
 			// Pear (owner): the "eat at any hunger" drink
 			{ key: 'pear_smoothie', name: 'Pear Smoothie', a: i.t_fruits_pear, b: i.t_fruits_hawberry, mods: ['fruitsdelight'],
@@ -70,7 +70,7 @@ global.smoothies = (function () {
 			// G5 begin: a lookup by the crafted berry (an absent mod's berry is never in a recipe); effects pass effectOn
 			m[i.cranberry] = [e(ef.shrinking, 40)]
 			m[i.hawberry] = [e(ef.appetizing, 10)]
-			m[i.blueberry] = [e(ef.night_vision, 10), e(ef.brightening, 10)]
+			m[i.blueberry] = [e(ef.night_vision, 10)]
 			m[i.bayberry] = [e(ef.leaf_piercing, 10)]
 			// G5 end
 			return m
@@ -92,7 +92,7 @@ global.smoothies = (function () {
 
 	// Mixed Berry: the effects the craft stored on the drunk stack
 	var storedEffects = (p, stack) => {
-		var tag = stack.getTag()
+		var tag = stack.nbt
 		if (!tag || !tag.contains(S.nbtKey)) return
 		String(tag.getString(S.nbtKey)).split(';').forEach(part => {
 			var v = part.split('|')

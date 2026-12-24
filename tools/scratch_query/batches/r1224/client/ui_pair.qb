@@ -18,12 +18,23 @@
 @feature power_grid
 @group pair
 @client true
-@commands pair run: the server without `mods/backportedPowerGrid-*.jar`, the client with the full pack; stay 60 s, swing an item, open the inventory
+@commands pair run: the server without `mods/backportedPowerGrid-*.jar`, the client with the full pack; stay 60 s, a running fan, a chute and an arm beside the player, use an empty hand, swing an item, open the inventory
 @pass mod-additions #90: either the join is refused with a mod list line, or the client stays connected 60 s with no "Registry entry not present: powergrid:electrozapper" and no crash. Same case as M01 of matrix_specs/txp.json (which names jar -19; -20 is installed)
 @fails ElectroZapperRenderHandler.appliesTo through Create's ShootableGadgetRenderHandler
 srv> op @a
 do {"wait": "chunks"}
 sleep 60
+# the hooks that also run without a Power Grid item: a running fan, a chute, an arm, the use key
+srv> execute at @a run fill ~2 ~ ~2 ~6 ~3 ~2 minecraft:air
+srv> execute at @a run setblock ~2 ~1 ~2 create:creative_motor[facing=east]
+srv> execute at @a run setblock ~3 ~1 ~2 create:encased_fan[facing=east]
+srv> execute at @a run setblock ~5 ~1 ~2 create:chute
+srv> execute at @a run setblock ~6 ~1 ~2 create:mechanical_arm
+sleep 10
+srv> execute at @a if block ~3 ~1 ~2 create:encased_fan if block ~5 ~1 ~2 create:chute if block ~6 ~1 ~2 create:mechanical_arm run say PWG69 blocks
+sleep 2
+cli:expect PWG69 blocks
+do [{"walk": 2, "keys": "use"}, {"wait": 20}]
 do {"attack": true}
 do {"screen": "inventory"}
 do {"wait": 10}

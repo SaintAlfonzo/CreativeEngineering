@@ -301,7 +301,7 @@ do {"wait": "chunks"}
 > item replace entity @s hotbar.0 with creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}
 > item replace entity @s hotbar.1 with creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}
 do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main creativebrewing:potion_bucket"}]
-do [{"look": {"from": "98490 121.62 6.0", "at": "98490 119.5 8"}}, {"wait": 15}]
+do [{"look": {"from": "98490 121.62 6.0", "at": "98490 119.95 6.9"}}, {"wait": 15}]
 do [{"walk": 2, "keys": "use"}, {"slot": 1}, {"wait": 2}]
 shot sweep crop=hotbar
 do {"wait": 20}
@@ -329,6 +329,7 @@ do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 > gamerule fallDamage false
 > gamemode creative @s
+> gamerule randomTickSpeed 0
 > forceload add 98520 0 98540 20
 do {"wait": 20}
 > fill 98520 119 0 98540 128 20 minecraft:air
@@ -336,14 +337,6 @@ do {"wait": 20}
 > tp @s 98530.5 120 2.5 0 10
 do {"wait": "chunks"}
 > fill 98524 124 10 98536 124 10 minecraft:stone
-> setblock 98525 123 10 immersive_weathering:icicle[vertical_direction=down,thickness=base,attached=true]
-> setblock 98525 122 10 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
-> setblock 98525 121 10 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
-> setblock 98525 120 10 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
-> setblock 98528 123 10 immersive_weathering:icicle[vertical_direction=down,thickness=base]
-> setblock 98528 122 10 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
-> setblock 98528 121 10 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
-> setblock 98528 120 10 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
 > setblock 98532 120 10 immersive_weathering:icicle[vertical_direction=up,thickness=base,attached=true]
 > setblock 98532 121 10 immersive_weathering:icicle[vertical_direction=up,thickness=middle]
 > setblock 98532 122 10 immersive_weathering:icicle[vertical_direction=up,thickness=frustum]
@@ -352,6 +345,29 @@ do {"wait": "chunks"}
 > setblock 98535 121 10 immersive_weathering:icicle[vertical_direction=up,thickness=middle]
 > setblock 98535 122 10 immersive_weathering:icicle[vertical_direction=up,thickness=frustum]
 > setblock 98535 123 10 immersive_weathering:icicle[vertical_direction=up,thickness=tip]
+> setblock 98525 123 10 immersive_weathering:icicle[vertical_direction=down,thickness=base,attached=true]
+> setblock 98525 122 10 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 98525 121 10 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 98525 120 10 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> setblock 98528 123 10 immersive_weathering:icicle[vertical_direction=down,thickness=base]
+> setblock 98528 122 10 immersive_weathering:icicle[vertical_direction=down,thickness=middle]
+> setblock 98528 121 10 immersive_weathering:icicle[vertical_direction=down,thickness=frustum]
+> setblock 98528 120 10 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+do {"wait": 10}
+> setblock 98535 120 10 immersive_weathering:icicle[vertical_direction=up,thickness=base,attached=false]
+> setblock 98532 120 10 immersive_weathering:icicle[vertical_direction=up,thickness=base,attached=true]
+> setblock 98528 123 10 immersive_weathering:icicle[vertical_direction=down,thickness=base,attached=false]
+> setblock 98525 123 10 immersive_weathering:icicle[vertical_direction=down,thickness=base,attached=true]
+do {"wait": 20}
+> execute if block 98535 120 10 immersive_weathering:icicle[vertical_direction=up,thickness=base,attached=false] run say FBB16 standing plain
+> execute if block 98532 120 10 immersive_weathering:icicle[vertical_direction=up,thickness=base,attached=true] run say FBB16 standing collar
+> execute if block 98528 123 10 immersive_weathering:icicle[vertical_direction=down,thickness=base,attached=false] run say FBB16 hanging plain
+> execute if block 98525 123 10 immersive_weathering:icicle[vertical_direction=down,thickness=base,attached=true] run say FBB16 hanging collar
+do {"wait": 5}
+expect FBB16 standing plain
+expect FBB16 standing collar
+expect FBB16 hanging plain
+expect FBB16 hanging collar
 do [{"look": {"from": "98530 122.0 4.0", "at": "98530 122.0 10"}}, {"wait": 15}]
 shot columns hide=hand,crosshair
 do [{"look": {"from": "98525 122.8 8.0", "at": "98525 123.4 10"}}, {"wait": 15}]
@@ -361,6 +377,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > fill 98520 119 0 98540 128 20 minecraft:air
 > forceload remove 98520 0 98540 20
 > gamerule fallDamage true
+> gamerule randomTickSpeed 3
 do {"macro": "clean_shot_end"}
 look columns: from left to right (camera faces south, so x falls to the right) standing plain, standing with collar at the floor, hanging plain, hanging with collar at the ceiling; collar_close: the collar flush with the stone above
 
@@ -418,7 +435,7 @@ do {"wait": 20}
 > tp @s 98610.5 120 2.5 0 10
 do {"wait": "chunks"}
 > summon corpse:corpse 98606.5 120 9.5 {Tags:["l10","l10a"],Death:{PlayerName:"",MainInventory:[],OffHandInventory:[],ArmorInventory:[{Slot:0,id:"minecraft:leather_boots",Count:1b},{Slot:2,id:"everythingcopper:copper_chestplate",Count:1b}],Equipment:[{},{},{id:"minecraft:leather_boots",Count:1b},{},{id:"everythingcopper:copper_chestplate",Count:1b},{}]},"creativecompat:corpse":{Ancient:1b}}
-> summon corpse:corpse 98610.5 120 9.5 {Tags:["l10","l10b"],Death:{PlayerName:"",MainInventory:[],OffHandInventory:[],ArmorInventory:[],Equipment:[{id:"everythingcopper:copper_sword",Count:1b,tag:{state:"oxidized"}},{id:"minecraft:torch",Count:3b},{},{},{},{}]},"creativecompat:corpse":{Ancient:1b}}
+> summon corpse:corpse 98610.5 120 9.5 {Tags:["l10","l10b"],Death:{PlayerName:"",MainInventory:[{Slot:0,id:"everythingcopper:copper_sword",Count:1b,tag:{state:"oxidized"}}],OffHandInventory:[{Slot:0,id:"minecraft:torch",Count:3b}],ArmorInventory:[],Equipment:[{id:"everythingcopper:copper_sword",Count:1b,tag:{state:"oxidized"}},{id:"minecraft:torch",Count:3b},{},{},{},{}]},"creativecompat:corpse":{Ancient:1b}}
 > summon corpse:corpse 98614.5 120 9.5 {Tags:["l10","l10r"],Death:{PlayerName:""},"creativecompat:corpse":{Remains:1b}}
 do [{"look": {"from": "98610 124.0 5.0", "at": "98610 120 9.5"}}, {"wait": 15}]
 shot corpses hide=hand,crosshair
@@ -577,19 +594,19 @@ do {"wait": "chunks"}
 > item replace entity @s hotbar.0 with tempad:timedoor_marker 1
 do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main tempad:timedoor_marker"}]
 do [{"look": {"from": "98730 121.62 5.0", "at": "98730 119.5 8"}}, {"wait": 15}]
-do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do [{"press": "key.use"}, {"wait": 10}]
 do {"slot": 4}
-do [{"look": {"from": "98730 121.62 5.0", "at": "98730 120.2 8"}}, {"wait": 15}]
+do [{"look": {"from": "98730 121.62 5.0", "at": "98730 120.1 7"}}, {"wait": 15}]
 do {"target": true, "expect": "tempad:timedoor_marker"}
-do [{"walk": 2, "keys": "use"}, {"wait": 10}]
-do [{"assert_screen": "TimedoorMarkerScreen"}, {"widgets": true}, {"type_into": {"class": "TextBox", "n": 0}, "text": "Home", "clear": true}, {"wait": 5}, {"screen": "close"}, {"wait": 10}]
-do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+do [{"press": "key.use"}, {"wait": 10}]
+do [{"assert_screen": "TimedoorMarkerScreen"}, {"widgets": true}, {"type_into": {"class": "TextBox", "n": 0}, "text": "Home", "clear": true}, {"wait": 5}, {"press": "escape"}, {"wait": 10}]
+do [{"press": "key.use"}, {"wait": 10}]
 do [{"assert_screen": "TimedoorMarkerScreen"}, {"wait": 5}, {"widgets": true}]
 shot marker_reopened
 expect READ widgets .*Home
 expect READ widgets .*#[0-9A-Fa-f]{6}
 do {"screen": "close"}
-> data get block 98730 120 8
+> data get block 98730 120 7
 expect block data: .*Home
 > curios list @s
 expect (?i)bracelet

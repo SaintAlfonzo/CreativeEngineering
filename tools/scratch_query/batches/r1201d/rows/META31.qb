@@ -383,13 +383,22 @@ look guardians respawn inside the monument (first check passes) and none out ove
 
 ## SQ-META31-08 | village sieges: ring and one-side camp
 @group B
-@commands `/locate` `meta/village_siege_ring`, `meta/village_siege_camp` (plains)
+@commands `[worldgen.meta_structures] log = true`, new level; `/locate` `meta/village_siege_ring`, `meta/village_siege_camp`; the part positions of their `[meta-structures]` lines
 @pass ring: 2-6 weapons around, none in the village; camp: grouped on one side (ST-318)
 @fails camp spread all round: `cluster` not in the jar (old Creative Common)
 @from batches/r1031/w2_metas_spawns.qb
+@reviewed 2026-12-24
+# r1224 2026-12-24: the parts are read from the meta log, which is off in the test server: switched on for a new level, back at the end.
+# Limits from meta_structures.json (ring 48 to 104 out; camp: the rest within 40 of the first), 24 blocks of slack: a part starts on a chunk corner
+edit cp -f server.properties m3108_sp.bak && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true && sed -i 's/^level-name=.*/level-name=m3108/' server.properties && rm -rf m3108
+restart
 > locate structure creativeworldgen:meta/village_siege_ring
 waitlog nearest creativeworldgen:meta/village_siege_ring is at|type "?creativeworldgen:meta/village_siege_ring|creativeworldgen:meta/village_siege_ring.*timed out 330
 > locate structure creativeworldgen:meta/village_siege_camp
 waitlog nearest creativeworldgen:meta/village_siege_camp is at|type "?creativeworldgen:meta/village_siege_camp|creativeworldgen:meta/village_siege_camp.*timed out 330
 count nearest .* is at == 2
-look ring: 2-6 weapons around, none in the village; camp: grouped on one side (ST-318), from the meta log part offsets
+shell python3 -I -c "import re,math,sys; ok={}; [(lambda k,P: (lambda A,W: (print(k,'anchor',A[0],'weapons',len(W),'from the village',[round(math.dist(A[1:],w[1:])) for w in W],'from the first',[round(math.dist(W[0][1:],w[1:])) for w in W[1:]]), ok.setdefault(k,[]).append(2<=len(W)<=6 and all(math.dist(A[1:],w[1:])>=24 for w in W) and (k!='camp' or all(math.dist(W[0][1:],w[1:])<=64 for w in W[1:])))))(P[0],P[1:]))(m[1],[(a,int(x),int(z)) for a,x,z in re.findall(r'([a-z0-9_]+:\S+) at (-?\d+) -?\d+ (-?\d+)',m[2])]) for m in re.finditer(r'\[meta-structures\] creativeworldgen:meta/village_siege_(ring|camp) at chunk \[[^\]]*\]: (?!not placed)(.*)',open('logs/latest.log',errors='replace').read())]; print(ok); sys.exit(0 if set(ok)=={'ring','camp'} and all(all(v) for v in ok.values()) else 1)"
+look shell lines: ring weapons spread round the village (2 to 6, none in it), camp weapons grouped on one side of it (ST-318)
+edit mv -f m3108_sp.bak server.properties && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log false; rm -rf m3108
+restart
+

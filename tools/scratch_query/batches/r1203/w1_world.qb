@@ -14,7 +14,8 @@
 @pass no snow within 3 blocks of the magma, snow beyond
 @fails `SrmWorldTickMixin`, `[melting] magmaStopsFreezing`
 @jars creativecompat
-@reviewed 2026-12-03
+@reviewed 2026-12-24
+@superseded covered by SRM-04 (r1206cs/snow.qb, PASS 2026-12-13): this row counted a 7 x 7 square, whose corners lie beyond distance 3; the real leak of its FAIL (blizzard snow) was fixed 2026-12-06
 @from SQ-SRM-07 in r1201d/rows/SRM.qb (draft)
 > gamerule doMobSpawning false
 > execute unless entity snb run pbot spawn snb 0 150 0 minecraft:overworld creative

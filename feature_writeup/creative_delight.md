@@ -2287,18 +2287,18 @@ ARR or non-commercial planks or CfB's shape: `licence/cd #1` and `mobs/nests #2`
 ### 40.1 Compartment art built on the client (2026-11-05)
 
 Owner: the CfB and Incubation recolours are made on the fly, like Creative Brewing's Vinery bottle looks.
-`compat/art/CompartmentArt` builds 68 textures when the client loads resources, from each mod's own jar (vanilla from the
+`compat/art/CompartmentArt` builds 71 textures when the client loads resources, from each mod's own jar (vanilla from the
 vanilla pack), and serves them as the hidden resource pack `creativedelight_compartment_art` at the bottom of the stack
 (added in `CompartmentPacks`; resource packs and kubejs/assets still override). Recipes in `compat/art/ArtRecipes`:
 
-- 19 fruit baskets: the wood's planks as they are.
-- 19 spice racks: CfB's `spicerack.png` palette-swapped with the planks' colors (textureswapper/palette_swap.py's default
-  mode, ported in `Recolour`); 19 tool racks: CfB's `tool_rack.png` the same way, its 6 hook pixels kept.
+- 20 fruit baskets (azalea joined the first 19 on 2026-11-08): the wood's planks as they are.
+- 20 spice racks: CfB's `spicerack.png` palette-swapped with the planks' colors (textureswapper/palette_swap.py's default
+  mode, ported in `Recolour`); 20 tool racks: CfB's `tool_rack.png` the same way, its 6 hook pixels kept.
 - Incubation: duck and goose nests (block, item) = `hay_nest`, duck eggs = `duck_eggs`, goose eggs = `turkey_eggs`; emu
   eggs and the 4 duck / goose crate faces = Incubation's turkey eggs and chicken crate through a fixed color map.
 - A wood whose mod is missing falls back to oak planks; an Incubation row only builds with its mod loaded.
 
-Checked offline: 66 of 68 equal the removed PNGs byte for byte; the two vertical treated wood racks differ in 30 and 20
+Checked offline (the first 68): 66 equal the removed PNGs byte for byte; the two vertical treated wood racks differ in 30 and 20
 pixels between equally bright colors (Python set order broke the tie in the owner's art). The 68 PNGs left the source
 tree; `gen_cfb_racks.py` no longer copies rack art; `textureswapper/rack/` keeps the reference art. Tests CQ-LCA-01 to -04.
 

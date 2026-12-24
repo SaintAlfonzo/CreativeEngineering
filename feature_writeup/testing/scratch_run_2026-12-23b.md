@@ -234,6 +234,61 @@ Built, not installed at the start: `python3 tools/jarstamp.py pending` (9 jars o
 - 2026-12-24 10:23 Wave 2 written back (66 log lines, 11 rows Complete). check_all --fast --changed: 52 run; `guard_check` (the sky village seed rule had
   no guard mark) and `test_lines` (EN-10 line) FAILed and are fixed.
 - 2026-12-24 10:26 `r1224w2u` done: SQ-EFB-16 PASS (four of four starts stand, 72 of 72 floor columns of the dungeon over cave air). Wave 2 closed.
+- 2026-12-24 11:30 Wave 3, client main list `r1224c` done (6 launches, 27 batches, 137 rows): PASS 42, LOOK 51, FAIL 33, HARNESS 11. Triage of the 44: three
+  product bugs, the rest batch faults (aims, screens closed without saving, renamed config files, search words, NBT the row did not give). Launched by
+  `client_chunks.py`; summary by `batches/r1224/client_results.py`.
+- 2026-12-24 11:36 Product fixes, all kubejs or our jars: (1) 15 item, block and page names did not show: a two-argument `e.add` in the lang event writes
+  the `minecraft` namespace, so a mod's own name could win; now `e.add('<owning mod>', key, value)`. (2) Mixed Berry Smoothie: no effect and no effect
+  lines, because `getTag()` reads nothing in a script; now `.nbt`. (3) Botania brews had no "When Applied:" lines: `BotaniaBrewEffects`. From the
+  shots: (4) Vinery's grass slab was tinted by Quark's Greener Grass (added to its block list); (5) mason jars said "Placeable" twice; (6) the rabbit trap's Shift
+  list had "Cat" twice.
+- 2026-12-24 11:40 `r1224w3s`: SQ-SMO-12 FAILed only on Brightening, which the pack never applies (`[effects] removed`, EF-44): Shrinking and Night Vision land.
+  Brightening is taken off the Mixed Berry and Blueberry Lemon smoothies, whose tooltips promised it.
+- 2026-12-24 11:42 to 12:07 `r1224c/rerun` (33 rows): PASS 11, LOOK 17, FAIL 5, all five batch faults (WTHIT now logs "Initializing client plugin"; a coaster set
+  with a drink but `size=0`; JEI's tooltip prefix is `#`, `$` is tags, in `fixes_compat.md` too; smoothie lines carry the pack's level number;
+  a held use key that did not place the marker). Confirmed: names (CQ-MG-68, CQ-NM-06, CQ-POT-14), Botania brews (CQ-RPI-124).
+- 2026-12-24 12:00 About 45 test ids of open C tiers had no runnable steps: two helper agents wrote `batches/r1224/client/rest_food.qb`, `rest_world.qb`,
+  `rest_server.qb` and repaired six older rows. Their code reading found two more bugs, fixed: `build_deploy.py`'s apply scripts skipped the subfolders of
+  `world_serverconfig/` (`ftbchunks/`, `solraspberrypie/ladder.json`), and JEI had a Tipped Arrows page for potions without an effect (PB-21).
+- 2026-12-24 12:12 CQ-WE-39 shot on the seed 8675309 copy; CQ-VH-02 found no Visceral Heap there, rewritten without the biome. 12:15 UPW-02 shot.
+- 2026-12-24 12:15 `r1224w3` started: 14 server rows, 6 steps.
+- 2026-12-24 13:01 `r1224w3` done. PASS: SQ-SMO-12, SQ-OM-14, SQ-OM-17, SQ-OM-18, SQ-DM-01, SQ-DM-02, SQ-DY-02, SQ-META31-08. Batch faults, fixed and queued as
+  `r1224w3r`: SQ-OM-10 (Glowing is capped at I), SQ-OM-11 (a second base tick is needed before `isUnderWater` is true), CQ-FSD-01 (one beetroot serving; the
+  sword stands in a glow item frame), CQ-PWG-66 (24 V turns the motor at 2 RPM, a display board needs 30: now 120 V), CQ-SCAT-09 and -11 (signs end in
+  "N items"; SCAT-09's fixed check passes on the saved world: order right, 421 of 421 signs).
+- 2026-12-24 13:02 to 13:19 `r1224c/rerun2` (25 rows): most are LOOKs, CQ-TT-29 PASS, CQ-PJL-09, CQ-TP-18, CQ-SMO-09 and CQ-WL-01 faulted again on the test side.
+  Fixed with six more found in the shots and queued as `rerun3` (`perf/runs/r1224/rerun3_client.txt`). `nodonor`: CQ-UPW-02 LOOK.
+- 2026-12-24 13:19 `r1224c/rest` started: the rows of the two helper batches; then `norevive`, `dhA`, `dhB`, `rpcarry`.
+- 2026-12-24 13:49 `r1224c/rest` done (31 rows): PASS 1, LOOK 26, FAIL 4; 13:54 `norevive` (ELB-43) FAIL. Two product bugs, fixed in kubejs: apple juice had
+  no "Used to craft Apple Wine and Hard Cider" line since the Vinery port (MG-13), and Fish and Chips was spelled "Fish And Chips". Batch faults, fixed and
+  queued: CQ-RPI-67 (the player starved: hunger given for 60 s), CSW-109 (fell from the platform the row before had cleared), CQ-PB-01 (no step could say "no
+  JEI page": new `jei_none:` in the capture mod), ELB-43 (max health 2 does not lower the health before the first shock, and the shock pushes the player off).
+- 2026-12-24 13:54 to 14:17 `dhA`, `dhB` (CQ-BUG-04, Distant Horizons kept): the client dies on the first trip into the Nether with ImmediatelyFast's
+  `fast_buffer_upload` on and off, so the setting is not the cause and stays on. Both dumps show a 12-byte copy from address 0 under `nglDrawElements`: a quad with
+  no index buffer bound. Fix: Compat's `DhBlitVertexStateMixin` (fixes_compat.md 2.35). 14:33 `dhC` with the fix: ten trips and back, no crash; the row's two last
+  checks were batch faults (each chat line counted twice, old dumps counted) and it runs once more as `dhD`.
+- 2026-12-24 14:00 Judge agent on the `rest` shots: 23 of 26 look right. Two display bugs fixed: the texts of JEI's Grape Stomping page ran out of the panel, and
+  the Diet Log's Milestones cut "(permanent buff)" off. CQ-VH-02 (blocks behind each other) and CQ-RPI-41 (hover on an empty cell) rewritten. 14:20 `rpcarry` LOOK.
+- 2026-12-24 14:35 to 15:10 `rerun3` (21 rows) and `norevive2`: CQ-SMO-09 PASS, most LOOK; batch faults fixed and queued as `rerun4`: CQ-PRT-01 (the log line's
+  text), CQ-AL-06 (the coaster was visible, the hand not empty), CSW-109 (the G key), CQ-PB-01 (one JEI tab before the other), ELB-43 (max health). CQ-MT-39: four
+  sleeping villagers, adults and babies, lie straight and still, so `mobs/tweaks #2` holds. Two product bugs: 11 of the pack's WTHIT plugins had no
+  name in WTHIT's plugin list (CQ-WL-01), and a beer in JEI's keg recipe listed its effects twice (CQ-AL-02).
+- 2026-12-24 15:12 to 15:25 `r1224w3r`: all six rows PASS (CQ-FSD-01, CQ-PWG-66, SQ-OM-10, SQ-OM-11, CQ-SCAT-09, CQ-SCAT-11).
+- 2026-12-24 15:26 Both bugs fixed: the names are in the lang files of Atmosphere, Compat, Delight, Engineering and the Vinery member; the keg page replaces the
+  effect lines Creative Engineering already adds (`BoozeItem.mergeFluidEffectLines`). Capture `press` has `"own": true` for a mapping that shares its
+  key (Curios and Carry Cats both use G). 15:30 `rerun4`, `norevive3` and `dhD` started.
+- 2026-12-24 15:47 `rerun4`, `norevive3`, `dhD` done: PASS CQ-WL-01, ELB-43, CQ-BUG-04 (ten Nether trips with Distant Horizons, no crash); LOOK CQ-PG-03, CQ-PRT-01, CQ-AL-02
+  (the beer lists its effects once), CQ-AL-06, CQ-PB-01; FAIL CSW-109, test side: Curios ignores its key while the window has no focus. Capture `press` now marks
+  the window active.
+- 2026-12-24 15:55 `pairs` nopwg: CQ-PWG-69 crashed the client a tick after the join (`largecontent/mod-additions #90`): "Registry entry not present: powergrid:thermometer".
+  Guards added at each Power Grid client hook that runs without one of its items; retest queued.
+- 2026-12-24 16:07 `pairs` full: CQ-FX-28 LOOK, CQ-ATC-05 PASS; systemd-oomd killed the unit during CQ-TPF-34 (server and client together filled RAM and swap after its
+  `/reload`). The row now has its probe in before the boot, a superflat world and smaller heaps (`pairs.sh tpf`).
+- 2026-12-24 16:11 SQ-ATM-01 first try: the old jars look for their donor jars in `<name>_upstream/`; `batches/r1224/atm_oldsave.sh` links them now.
+- 2026-12-24 16:18 The owner stopped client testing during the retest of CQ-PWG-69. Deferred, never judged after their fixes: CQ-PWG-69 (`pairs.sh nopwg`), CSW-109
+  (`client_end.sh rerun5`), CQ-TPF-34 (`pairs.sh tpf`).
+- 2026-12-24 16:36 `r1224atm`, server only: SQ-ATM-01A and SQ-ATM-01 PASS, two boots on one world (`batches/r1224/atm_oldsave.sh`). BF-FIX SQ-ATM-01A: the season
+  was set in the same lagging tick as the clock and went back to the clock's -> the two set apart; rerun PASS.
 
 ## 8. Final verdicts
 
@@ -381,3 +436,165 @@ Last verdict of each id over `r1224w1`, `r1224w1r`, `r1224w2`, `r1224w2r`, `r122
 | VB-68 | PASS | r1224w2 | Removed duplicate Vinery blocks and old wine racks are out of the registry; the kept ones are in (also VB-71,  |
 | VB-70 | PASS | r1224w2 | Jungle grapes on the grapevine lattice: red and white seeds plant, grow and harvest; loot packs give bags |
 | VB-71 | PASS | r1224w2r | Wine racks: the small oak and cherry racks take a red wine and refuse a juice bottle |
+
+### 8.1b Server rows, wave 3
+
+{'PASS': 14} rows 14
+
+| ID | Result | Drive | Title |
+|---|---|---|---|
+| CQ-FSD-01 | PASS | r1224w3r | Farmer's Structures donor: chests, cooking pots and item frames of the placed huts hold their items (largecont |
+| CQ-PWG-66 | PASS | r1224w3r | A Power Grid electric motor turns Create's display board through a cogwheel; no power, no speed (largecontent/ |
+| CQ-SCAT-09 | PASS | r1224w3r | Structure Catalog: categories in the rule file's order with gaps of 20, level signs at z -8 to -2, a sign two  |
+| CQ-SCAT-11 | PASS | r1224w3r | Structure Catalog: Underwater columns stay dry after 5 minutes of ticks, a village fountain keeps its water |
+| SQ-DM-01 | PASS | r1224w3 | dandelions mature on Rich Soil and Fertile Soil, not on grass |
+| SQ-DM-02 | PASS | r1224w3 | richSoilTicks 0: a Rich Soil dandelion stays plain |
+| SQ-DY-02 | PASS | r1224w3 | Soap on a written, dyed canvas sign: record what it wipes |
+| SQ-META31-08 | PASS | r1224w3 | village sieges: ring and one-side camp |
+| SQ-OM-10 | PASS | r1224w3r | Glowing raiders: a pillager added to a raid wave glows, no particles, no icon (ports/featureporting #3, FP-11) |
+| SQ-OM-11 | PASS | r1224w3r | Bottled air: a glass bottle under water refills air, a lava bucket in the off hand evaporates the water bottle |
+| SQ-OM-14 | PASS | r1224w3 | Glowing raiders off: a raider gets no Glowing (ports/featureporting #3, FP-11) |
+| SQ-OM-17 | PASS | r1224w3 | Release payload: world_serverconfig holds the full set, each file equal to its source, and both README steps n |
+| SQ-OM-18 | PASS | r1224w3 | An existing world takes the pack's server configs from the release payload (pack/release #6, DP-08) |
+| SQ-SMO-12 | PASS | r1224w3 | Drinking a Mixed Berry Smoothie gives the effects stored by its craft (textures/sweets #8, SMO-05) |
+| SQ-ATM-01A | PASS | r1224atm | the old jars: season, effects, entity data, items, a block and the config files saved |
+| SQ-ATM-01 | PASS | r1224atm | the same world with Creative Atmosphere: everything carried over |
+
+### 8.2 Client rows
+
+Newest verdict of each id under `perf/runs/r1224c/` (`batches/r1224/client_table.py`): 173 rows: LOOK 100, PASS 61, HARNESS 9, FAIL 3
+
+| ID | Result | Step | Title |
+|---|---|---|---|
+| CQ-RPS-02 | HARNESS | r1201d_rows_RPS_res | isolated client: names, Apple Pie book and potato recipe gone, book recipes work |
+| CQ-RPS-09 | HARNESS | r1201d_rows_RPS_res | isolated client: default unlocks all slottable, vanilla icons (PR-RP-11, PR-RP-15) |
+| CQ-RPS-14 | HARNESS | r1201d_rows_RPS_res | drop after diversity set keeps the lower slots; respec, drop and death remove aged-out foods (#24, #26) |
+| CQ-RPS-15 | HARNESS | r1201d_rows_RPS_res | Food Dictionary Hardest sort; Diet Log width default 48 (#27, #28) |
+| CQ-SINK-07 | FAIL | r1201d_rows_SINK_res | fall damage on sand, ash and salt layers: the dust share of a fall on stone, the same at 4 and 8 layers |
+| CQ-WL-08 | FAIL | r1205_C2_wthit_res | Sheared grass and mycelium show the Sheared line (WL-34) |
+| CQ-WL-10 | HARNESS | r1205_C2_wthit_res | Barrier hidden after /deop, back after /op without a relog (WL-42) |
+| CSW-109 | FAIL | rerun4 | Curios panel: all slots in columns beside the inventory, slot names, no cosmetic head slot, a belt opens slots |
+| SQ-OXD-15 | HARNESS | r1201d_rows_OXD_res | a client joined to the server sees staged pipes and casings and stays connected (OXD-12) |
+| SQ-TP-17 | HARNESS | r1201d_rows_TP_res |  |
+| SQ-TSY-01 | HARNESS | r1201d_rows_TSY_res |  |
+| SQ-TSY-02 | HARNESS | r1201d_rows_TSY_res |  |
+| CQ-ATC-05 | PASS | pairs | A client on a dedicated server sees the netherite upgrades with their template |
+| CQ-BR-104 | PASS | r1224_client_world_play_res | Warm boots in deep snow: crouch sinks, a held jump climbs back at 0.1176 blocks per tick (blockrunner #28) |
+| CQ-BREED-03 | PASS | rerun | JEI breeding pages for the animals Just Enough Breeding lacks (mobs/tweaks #14) |
+| CQ-BUG-04 | PASS | dhD | Distant Horizons: ten teleports into the Nether and back do not crash the client (performance-and-server #8) |
+| CQ-CP-08 | PASS | r1224_client_food_names_res | New cans are listed by name: Pears in Rock Sugar, Creamed Corn, Dough, Sweet Berry Pie Filling; serving counts |
+| CQ-CSW-104 | PASS | r1224_client_world_jei_res | Robe and Divine armor tooltips: magic and undead cuts, full set lines (temperature #92) |
+| CQ-CSW-236 | PASS | r1224_client_world_jei_res | Sun hats cool in the heat only; explorer hat and fez pull toward comfortable (temperature #79) |
+| CQ-DA-01 | PASS | r1224_client_food_names_res | Renamed and new ingredients: the four Caviar names, Gelatin, Corn, tobacco bundles, Glowing Calamari Crate, Sl |
+| CQ-DA-02 | PASS | r1224_client_food_tooltips_res | Fishing Net tooltip: blocks, drops by biome, ocean treasure |
+| CQ-DY-15 | PASS | r1224_client_world_blocks_res | Dye and glow ink on a written canvas sign: text color changes, sign and text stay (blocks/framed-and-decor #4) |
+| CQ-FF-20 | PASS | r1224_client_food_names_res | Renamed baked goods: Sponge Pie, Sweet Berry Pie, Coffee Pie, Pancake, Bread with Jam; the scone line and the  |
+| CQ-FF-21 | PASS | r1224_client_food_tooltips_res | "Can be eaten when full" on always-edible foods, smoothies included, not on bread |
+| CQ-FF-22 | PASS | r1224_client_food_recipes_res | Oven recipes: cookies, scones, donut, pies and gingerbread are on the Baking page; oven cookies have no furnac |
+| CQ-FO-77 | PASS | r1224_client_food_tooltips_res | Whale Oil Lamp shows its oil; glycerol no longer reads as a sweetener |
+| CQ-FX-07 | PASS | r1224_client_world_blocks_res | Creative pick block with a full hotbar: the displaced item survives on the server (items/storage-and-item-loss |
+| CQ-GR-43 | PASS | r1224_client_world_jei_res | Armor trims: the eight materials and only standard armor on the JEI trimming page (gear/tuning #14, #18) |
+| CQ-JC-10 | PASS | r1224_client_ui_jei_res | Boot log of the pack's JEI pages and of the launch fixes (creativesplit/regression #20, #21, jei/jei-ordering  |
+| CQ-JO-05 | PASS | r1224_client_ui_jei_res | JEI order report: rods and backpacks in their own groups after the material families, End knives after overwor |
+| CQ-KT-36 | PASS | r1224_client_food_names_res | 20 wood spice racks, tool racks and fruit baskets and no Cooking for Blockheads ones; 90 half cabinets with th |
+| CQ-LCA-01 | PASS | rerun |  |
+| CQ-LTP-18 | PASS | r1224_client_ui_jei_res | Loading tips, splash and Diet Log texts in the loaded files (ui/loadingtips #4, #5, ui/misc #7, ui/tooltips #1 |
+| CQ-MB-12 | PASS | r1205_C2_mooblooms_res | Quark restock ignores the moobloom egg (MB-72) |
+| CQ-MG-54 | PASS | r1224_client_world_jei_res | JEI: rope coil craft and back, cardboard washing chain, bone processing (blocks/new #18, textures/merges #8, w |
+| CQ-MG-57 | PASS | r1224_client_food_names_res | Removed foods are gone from JEI: beignet, mhadjeb, tempura, kebab combos, nut butter and nut dough, VD stuffed |
+| CQ-MG-58 | PASS | rerun | Merged items list one survivor: tentacles, kimchi, salts, cantaloupe, azalea flowers, Farmer's Respite coffee, |
+| CQ-MG-59 | PASS | r1224_client_food_tooltips_res | The three Apple Ciders share the name and show their Absorption tier |
+| CQ-MG-68 | PASS | rerun | Renamed and merged meals: Egg Fried Rice, Gnocchi, Veggie Noodles, Cheesy Fish Pasta, the two mashed potatoes, |
+| CQ-NE-02 | PASS | r1224_client_food_names_res | Nests and egg crates are listed; the Froststone rename holds |
+| CQ-NM-05 | PASS | rerun | No raw lang keys on any block, item, effect, enchantment, fluid or potion of the pack's own jars (creativespli |
+| CQ-NM-06 | PASS | rerun | Renamed food, plants, cows and pipes: the JEI search finds the new name and the hover shows it (ui/names #5, # |
+| CQ-NM-07 | PASS | r1224_client_ui_jei_res | Renamed blocks and items: Crow Nest, Spool of String, Pebble and Rocky Dirt, Painted Asphalt, Truffle Pie, Hog |
+| CQ-NM-08 | PASS | rerun | New items of the 2026-10-25 food updates are listed in JEI under their names (largecontent/mod-additions #23,  |
+| CQ-NM-09 | PASS | r1224_client_ui_jei_res | Mod name line of each jar in the JEI tooltip (creativebrewing/bundle #2, creativesplit/cdcb #7, creativesplit/ |
+| CQ-NM-10 | PASS | r1224_client_ui_jei_res | Entity names: Inky Cap Cow, Morel Cow, thrown Cleaver and Pitchfork (ui/names #13, largecontent/mod-additions  |
+| CQ-NM-11 | PASS | r1224_client_ui_jei_res | Removed items and effects are gone from JEI (creative-brewing #1, ui/effects #6, #7, largecontent/mod-addition |
+| CQ-OV-04 | PASS | r1224_client_food_tooltips_res | Oven tooltips: the Cooking for Blockheads oven and the seven Fantasy Furniture ovens say what they cook |
+| CQ-OXD-60 | PASS | r1224_client_world_jei_res | Waxed copper gear: no poisoning line, oxidized unwaxed gear warns (potions/effects #21) |
+| CQ-PETS-12 | PASS | r1224_client_world_jei_res | Cat Whisker and Potion of Cat's Grace: names, brewing page, effect parts (mobs/tweaks #16) |
+| CQ-PG-04 | PASS | r1224_client_world_jei_res | Portal Gun dyes: tooltip names both sides, JEI dye pages (gameplay/tnt-and-portal #16) |
+| CQ-PJL-08 | PASS | r1224_client_food_names_res | Jam line names: ten mason jar jams, jam and jello blocks, Nut Milk Jar; the bottled jams are gone |
+| CQ-POT-05 | PASS | rerun | "Pottable" on every plant a flower pot takes, none on pots and planter boxes (blocks/flower-pots #2) |
+| CQ-POT-14 | PASS | rerun | Flower pot names, wall lines and the Rich Hanging Pot recipe (blocks/flower-pots #5, #6, #8) |
+| CQ-PS15-04 | PASS | rerun | "Saltable" on ice, packed ice, snow and cryosol, none on blue ice and permafrost (tooling/scratch-1115-follow- |
+| CQ-PS15-05 | PASS | r1224_client_world_jei_res | Campfire tooltips: what lights it (tooling/scratch-1115-follow-ups #22) |
+| CQ-RC-02 | PASS | r1224_client_food_recipes_res | New fluids and machine routes in JEI: Egg Solution, Frosting, Chorus Juice, Apple Cider upgrades, powdered sug |
+| CQ-RPI-123 | PASS | r1224_client_food_names_res | Potion names Fire Immunity and Poison Immunity on potion, splash, lingering and arrow; the old names are gone |
+| CQ-RPI-124 | PASS | rerun | Compound effects name their parts under "When Applied:": Emptiness and Fleet-Footed |
+| CQ-SALT2-03 | PASS | r1224_client_food_tooltips_res | Salt redesign names: Rock Salt line, licked stages, chiseled salt |
+| CQ-SH-44 | PASS | r1224_client_world_jei_res | Shield tooltips: effects gained on block for echo, felsic and dragon, none for netherite (gear/shields #5) |
+| CQ-SMO-09 | PASS | rerun3 | Mixed Berry Smoothie lists the effects stored by its craft; an empty mix reads "No effects" |
+| CQ-SPF-03 | PASS | r1224_client_ui_jei_res | One JEI category of every split jar opens with at least one page (creativesplit/regression #14) |
+| CQ-ST-01 | PASS | rest | Client world load: the structure-tuning and frequency lines, no error, the [worldgen] sections in the toml (ST |
+| CQ-TP-15 | PASS | r1224_client_world_jei_res | Tempad: no raw lang key in any item name or tooltip (gameplay/tnt-and-portal #9) |
+| CQ-TT-06 | PASS | r1224_client_world_jei_res | Copycat Framed Block pack: framed blocks keep their Framed Blocks names (blocks/framed-and-decor #2) |
+| CQ-TT-28 | PASS | r1224_client_ui_jei_res | Tooltip lines: Rustic coffees, milk bottles, Fluix Knife, Ender's knife drops, Glycerol, Bellini Cocktail (ui/ |
+| CQ-TT-29 | PASS | rerun2 | JEI searches tooltip text only behind the # prefix (ui/misc #3, FX-25) |
+| CQ-VB-55 | PASS | r1224_client_food_tooltips_res | Wine and rack lines: Jellie Wine's four effects, bottle sizes, rack capacities |
+| CQ-WGE-07a | PASS | r1224_client_world_play_res | Cool Rain's sounds follow the season: the hook is applied (seasons #2) |
+| CQ-WL-01 | PASS | rerun4 | WTHIT plugins load and the plugin list reads their names (WL-01, WL-02) |
+| ELB-43 | PASS | norevive3 | A player's own death on a live row, a pylon and by lightning: the chat line is one of the five pool texts, lig |
+| SN-48 | PASS | rest | A hovered bowl still stacks with fresh bowls |
+
+| Batch | Shots | Rows that wait for a look |
+|---|---|---|
+| full | [folder](../../test_captures/judgement/qrun_full_res/) | CQ-FX-28 |
+| r1201d_rows_DCM | [folder](../../test_captures/judgement/qrun_r1201d_rows_DCM_res/) | CQ-DCM-01 |
+| r1201d_rows_RP | [folder](../../test_captures/judgement/qrun_r1201d_rows_RP_res/) | CQ-RPI-94 |
+| r1201d_rows_VH | [folder](../../test_captures/judgement/qrun_r1201d_rows_VH_res/) | CQ-VH-02 |
+| r1205_C1_compat | [folder](../../test_captures/judgement/qrun_r1205_C1_compat_res/) | CQ-MG-51 |
+| r1205_C1_crops | [folder](../../test_captures/judgement/qrun_r1205_C1_crops_res/) | CQ-CR-05, CQ-VS-10 |
+| r1205_C1_gear | [folder](../../test_captures/judgement/qrun_r1205_C1_gear_res/) | CQ-PB-01 |
+| r1205_C1_vinery | [folder](../../test_captures/judgement/qrun_r1205_C1_vinery_res/) | CQ-VB-43 |
+| r1205_C1_world | [folder](../../test_captures/judgement/qrun_r1205_C1_world_res/) | CQ-EF-03 |
+| r1205_C2_alcohol_client | [folder](../../test_captures/judgement/qrun_r1205_C2_alcohol_client_res/) | CQ-AL-02, CQ-AL-06 |
+| r1205_C2_display | [folder](../../test_captures/judgement/qrun_r1205_C2_display_res/) | CQ-DDP-03 |
+| r1215p_pets_client | [folder](../../test_captures/judgement/qrun_r1215p_pets_client_res/) | CQ-PET-02 |
+| r1217_client | [folder](../../test_captures/judgement/qrun_r1217_client_res/) | TI-30 |
+| r1221a_client | [folder](../../test_captures/judgement/qrun_r1221a_client_res/) | CQ-VH-30 |
+| r1224_client_food_effects | [folder](../../test_captures/judgement/qrun_r1224_client_food_effects_res/) | CQ-RPI-125, CQ-RPI-126, CQ-SMO-10 |
+| r1224_client_food_looks | [folder](../../test_captures/judgement/qrun_r1224_client_food_looks_res/) | CQ-BOT-04, CQ-CP-09, CQ-DDP-04, CQ-FAU-03, CQ-FF-23, CQ-FO-78, CQ-FO-79, CQ-KT-37, CQ-MG-61, CQ-PJL-09, CQ-PJL-10, CQ-PSF-02, CQ-RFX-40, CQ-STD-13, CQ-VB-56, CQ-VB-57, CQ-WL-43 |
+| r1224_client_food_recipes | [folder](../../test_captures/judgement/qrun_r1224_client_food_recipes_res/) | CQ-BOT-03, CQ-DA-03, CQ-MG-60 |
+| r1224_client_rest_food | [folder](../../test_captures/judgement/qrun_r1224_client_rest_food_res/) | AL-78, AL-79, BBQ-14, BBQ-32, CQ-BBQ2-01, CQ-FCK-01, CQ-FO-62, CQ-JT-07, CQ-RPI-41, CQ-RPI-67, CQ-RPI-76, CQ-VTDA-01, FO-30, FO-54, MJ-12, TT-17, WL-32, WL-33 |
+| r1224_client_rest_world | [folder](../../test_captures/judgement/qrun_r1224_client_rest_world_res/) | CQ-EN-19, CQ-HOP-02, RFT-08 |
+| r1224_client_ui_jei | [folder](../../test_captures/judgement/qrun_r1224_client_ui_jei_res/) | CQ-EF-07, CQ-JO-06, CQ-MG-56, CQ-VTD-07 |
+| r1224_client_ui_looks | [folder](../../test_captures/judgement/qrun_r1224_client_ui_looks_res/) | CQ-CL-16, CQ-EF-08, CQ-ELB-46, CQ-EN-29, CQ-SHB-05, CQ-STD-03, CQ-TT-30, CQ-VD-02, CQ-WL-21, CQ-WL-22, SRM-44 |
+| r1224_client_ui_own | [folder](../../test_captures/judgement/qrun_r1224_client_ui_own_res/) | UPW-02 |
+| r1224_client_world_blocks | [folder](../../test_captures/judgement/qrun_r1224_client_world_blocks_res/) | CQ-CSW-103, CQ-CSW-106, CQ-FBB-16, CQ-FX-27, CQ-LOOT-10, CQ-MG-55, CQ-NS-02, CQ-PB-23, CQ-POT-15, CQ-SVA-01, CQ-TP-18 |
+| r1224_client_world_jei | [folder](../../test_captures/judgement/qrun_r1224_client_world_jei_res/) | CQ-CSW-244, CQ-PRT-04 |
+| r1224_client_world_own | [folder](../../test_captures/judgement/qrun_r1224_client_world_own_res/) | CQ-WE-39 |
+| r1224_client_world_play | [folder](../../test_captures/judgement/qrun_r1224_client_world_play_res/) | CQ-BR-13, CQ-CSW-233, CQ-PG-02, CQ-PG-03, CQ-PRT-01, CQ-PRT-03, CQ-PS15B-05, CQ-PS15B-06, CQ-WL-36 |
+| r1224_sleep_villagers | [folder](../../test_captures/judgement/qrun_r1224_sleep_villagers_res/) | CQ-MT-39 |
+
+The HARNESS and FAIL rows: CQ-RPS-02, -09, -14, -15, SQ-OXD-15, SQ-TP-17, SQ-TSY-01, -02 and CQ-WL-10 need a server and a client together (`qrun.py pair`) and did not run; CQ-SINK-07
+passed on the server; CQ-WL-08 is replaced by CQ-WL-36; CSW-109 waits for its retest. CQ-PWG-69 and CQ-TPF-34 have no verdict after their fixes (client testing
+stopped 2026-12-24 16:18).
+
+### 8.3 Open questions for the owner
+
+| # | Row | Question |
+|---|---|---|
+| 1 | `food/drinks #23` | A death by the Wither from Wither Roots shows the plain wither message. Should it name the roots? |
+| 2 | `structures/rates-and-groups #13` | At which structure density is SQ-WG30-C02 judged? |
+| 3 | `gameplay/tnt-and-portal #1` | TN-08 documents 64 shrapnel pieces near a player, the shipped `maxNearby` is 32. Which one holds? |
+| 4 | `recipes/engineering #1` | The row says a Little Logistics recipe uses the Nether's Delight blast furnace; none does. Add it or drop the claim? |
+| 5 | temperature | Should the roof heat pull reach a mob that stands on soul sand or mud in the open? |
+| 6 | temperature | Should a falling icicle of Frostbitten Backport cool the body it hits? |
+| 7 | `gameplay/time #4` | The bed clock bug was not reproduced in two runs. Close the row? |
+| 8 | `creativedelight/members #14` | Pepper seeds drop in 0.03 of loot rolls; the ruling says very rare, 95th to 99th percentile. Is 0.03 right? |
+| 9 | `potions/effects #9` | Plain foods with an effect (banana, Pond Water) and the fixed smoothies list no effects in their tooltip; EF-26 and EF-33 expect them. Should they? |
+| 10 | `interface #24` | With JEI open the effect list never shows two columns, because JEI asks for the compact list. Keep or change? |
+| 11 | `cooking/kitchen #32` | The Copper Pot tooltip reads "Cooks some of what a Cooking Pot can, only fits 4 ingredients"; the ruling says "Small cooking pot, unable to cook larger meals". Which text? |
+| 12 | `ports/featureporting #3` | Bottled Air used with lava takes the older water bottle in the highest slot. Is that the order you want (FP-13)? |
+| 13 | `food/drinks #17` | No pickling recipe returns a container, so RB-16 has nothing to test. Drop the test? |
+| 14 | `interface #35` | Curios' open key and Carry Cats' drop key both default to G. The game gives the press to one mapping only, by its order Curios, so Carry Cats' key does nothing. Move it to a free key? |
+| 15 | `raspberry-pie-publish #25` | The Fleet-Footed share of the view change is applied before the game's own 1.5 limit, so 0.5 looks like 1.0 while sprint-jumping. Limit first? That also changes the shipped 0.25 look. |
+| 16 | `gameplay/blockrunner #16` | Bamboo leaf piles are solid (their texture has no transparent pixels), oak piles have gaps. Fine, or another texture? |
+| 17 | `dishes/ocean #8` | The Nourishment page shows one Oceanic bowl among 14 visible slots. Enough? |
+
+Notes, no answer needed: the published 1.1.01 changelog names `$` as JEI's tooltip prefix, it is `#`; It Takes a Pillage illagers do not spawn in open daylight;
+Steady's hover text says "Harmful".

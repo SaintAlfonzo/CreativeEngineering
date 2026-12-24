@@ -154,6 +154,11 @@ final class Reads {
 				case "jei_search" -> {
 					if (!net.minecraftforge.fml.ModList.get().isLoaded("jei")) throw new Steps.StepFailed("JEI not loaded");
 					String text = o.get("jei_search").getAsString();
+					if (o.has("fluids") && o.get("fluids").getAsBoolean()) {
+						List<String> fluids = com.SaintAlfonzo.cdevcapture.compat.CaptureJeiPlugin.searchFluids(text);
+						lines.add(quote(text) + " fluids n " + fluids.size() + " first " + String.join(",", fluids.subList(0, Math.min(10, fluids.size()))));
+						break;
+					}
 					List<ItemStack> found = com.SaintAlfonzo.cdevcapture.compat.CaptureJeiPlugin.search(text);
 					List<String> ids = new ArrayList<>();
 					for (ItemStack st : found.subList(0, Math.min(10, found.size()))) ids.add(id(st));

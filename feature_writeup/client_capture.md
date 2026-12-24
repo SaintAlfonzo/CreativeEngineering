@@ -132,7 +132,7 @@ through `cmd`.
 | `slot` | Selects a hotbar slot |
 | `use` | Right-clicks as the game does: the targeted entity (`gameMode.interactAt`, then `interact`), else the targeted block, else the held item (`useItemOn` / `useItem`); `"entity"`, `"block"` or `"item"` force one (opens real GUIs: pickling jar, kettle, oven) |
 | `attack` | Left-click on the target (one swing) |
-| `screen` | `inventory`, `creative:<tab>`, `jei_recipes:<item>`, `jei_uses:<item>`, `jei_category:<uid>`, `close`; `jei_recipes:fluid:<id>` / `jei_uses:fluid:<id>` for a fluid (an id with no item but a fluid is taken as the fluid) |
+| `screen` | `inventory`, `creative:<tab>`, `jei_recipes:<item>`, `jei_none:<item>` (passes when no recipe page opens), `jei_uses:<item>`, `jei_category:<uid>`, `close`; `jei_recipes:fluid:<id>` / `jei_uses:fluid:<id>` for a fluid (an id with no item but a fluid is taken as the fluid); `jei_recipes:effect:<id>` / `jei_uses:effect:<id>` for an effect's JEED page (2026-12-24) |
 | `tooltip` | Opens the driver's stage screen: flat `#202020` background, the item at the center, its tooltip drawn by the normal path (so Legendary Tooltips, AppleSkin, KubeJS and our tooltip lines all run). Options: `shift`, `ctrl`, `advanced` (F3+H) | Option `"at": [x, y]` places the item at that share of the screen (0 to 1), for edge cases such as a tooltip that must flip left.
 | `hover` | Puts the virtual mouse at GUI coords or on slot N of the open screen (2.7), for tooltips inside a real GUI. Relative forms (any window size, 2026-11-30): `{"anchor": "gui" \| "gui_right" \| "center" \| "screen", "x": dx, "y": dy}` (offset from the container image's top left / top right, the screen center or 0,0) `{"jei": "<id>"}` (that item's entry on the shown page of JEI's ingredient list, beside any open screen; search first; fails when it is not shown; 2026-12-23) and `{"effect": N}` (the icon of active effect N in an inventory screen's effect column, sorted as drawn; its tooltip shows when the column is compact, under 120 GUI px right of the image; wide, the names print the level). Math in `HoverMath`, harness `tools/client_capture/hover_math_check/run.sh` |
 | `key` | Holds a modifier (`shift`, `ctrl`, `alt`) for the next capture |
@@ -158,7 +158,7 @@ lines to the test's `reads`. Optional `"expect"` / `"reject"` (Java regex, `find
 | `{"effects": true}` | `effects <id> amp a dur d` per effect, or `none` |
 | `{"target": true}` | `target block <id> at x y z`, `target entity <type>`, `target miss` |
 | `{"widgets": true}` | `widgets <i> <class> "<message>" x y w h [value "<text>"] [inactive]` (the index TX-05 uses) |
-| `{"jei_search": "<text>"}` | `jei_search "<text>" n <count> first <id>,...` (the text stays in JEI's search box) |
+| `{"jei_search": "<text>"}` | `jei_search "<text>" n <count> first <id>,...` (the text stays in JEI's search box); with `"fluids": true` the fluids JEI lists: `jei_search "<text>" fluids n <count> first <id>,...` (2026-12-24) |
 | `{"jei_tab": "<category uid>" \| true, "page": N}` | `jei_tab <uid> page <n/m> tabs <uid>,...` of the open JEI recipe screen; a uid selects that category tab first (fails when it has none), `page` turns to page N |
 
 **Movement (TX-04, `Moves.java`).** Keys are held through the game's key mappings (normal input path), counted in
@@ -189,7 +189,7 @@ on what their last frame found under the cursor: Minecraft Comes Alive's comb pa
 | `{"type_into": REF \| null, "text": "...", "clear": true, "enter": false}` | clicks REF (null: keep the focused widget), clears an EditBox, types each character through the screen's `charTyped`; the note has the EditBox value |
 | `{"scroll": d, "at": REF}` or `{"scroll": d, "x": gx, "y": gy}` | `mouseScrolled` there (default screen center) |
 | `{"click": {"x": gx, "y": gy} \| {"px": wx, "py": wy}, "button": 0}` | raw click in GUI coordinates or window pixels |
-| `{"press": "escape" \| "e" \| "enter" \| "key.inventory", "shift": false}` | a key: to the open screen (`keyPressed` / `keyReleased`, with Forge's `ScreenEvent.KeyPressed` / `KeyReleased` Pre and Post around them, so the keys mods listen for there work); with no screen through its key mapping, `escape` opens the pause menu. F3 combinations are not keys here (`reload` covers F3+T) |
+| `{"press": "escape" \| "e" \| "enter" \| "key.inventory", "shift": false, "own": false}` | a key: to the open screen (`keyPressed` / `keyReleased`, with Forge's `ScreenEvent.KeyPressed` / `KeyReleased` Pre and Post around them, so the keys mods listen for there work); with no screen through its key mapping, `escape` opens the pause menu. F3 combinations are not keys here (`reload` covers F3+T); `"own": true` presses a mapping on a spare key, for one whose default key another mapping shares |
 
 ### 2.3 Capture and crop
 

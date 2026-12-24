@@ -7,7 +7,7 @@ ClientEvents.lang('en_us', e => {
 	// Four ropes, four jobs (merges/materials #2, item_merges.md 5.5); tooltips in tooltips.js
 	e.renameItem(global.item.supplementaries_rope, 'Rope Netting')
 	e.renameItem(global.item.beautify_rope, 'Twine')
-	e.add('block.salt.salt_lamp', 'Large Salt Lamp')  // The Salt's lamp next to Vintage Delight's (salt merge)
+	e.add('salt', 'block.salt.salt_lamp', 'Large Salt Lamp')  // The Salt's lamp next to Vintage Delight's (salt merge)
 	// Cold Sweat's chameleon items are Thermoweave (plan_cold_sweat.md section 9, TODO temperature #61); ids stay
 	e.renameItem(global.item.cs_chameleon_molt, 'Thermoweave Fiber')
 	e.renameItem(global.item.cs_chameleon_helmet, 'Thermoweave Helmet')
@@ -25,15 +25,15 @@ ClientEvents.lang('en_us', e => {
 	e.add('frostbittenbackport', 'item.minecraft.tipped_arrow.effect.freezing', 'Arrow of Frost')
 	// Flower pot names: Creative Compat (assets/creativecompat/kubejs/names.js).
 	// JEI info: Salt Dust Blocks do not grow salt (Creative Common block.SaltBlockTicks)
-	e.add('vintagedelight.jei.info.evaporator', 'Place next to water to grow Salt Layers on top. Salt Dust Blocks do not grow salt.')
+	e.add('vintagedelight', 'vintagedelight.jei.info.evaporator', 'Place next to water to grow Salt Layers on top. Salt Dust Blocks do not grow salt.')
 	// Flint and Terrasteel, Dark Fire: Creative Magic (assets/creativemagic/kubejs/names.js).
 
 
 	// Food and Delight-member names (Rustic Delight, Canned Goods, Neapolitan, Delightful, Farmer's Delight, PneumaticCraft
 	// fried food) are Creative Delight's: kubejs/assets/creativedelight/kubejs/<mod>/client.js
 	// Brewin' and Chewin' pizza: the many-topping recipe in cooking/cooking.js
-	e.add('block.brewinandchewin.pizza', 'Supreme Pizza')
-	e.add('item.brewinandchewin.pizza_slice', 'Supreme Pizza Slice')
+	e.add('brewinandchewin', 'block.brewinandchewin.pizza', 'Supreme Pizza')
+	e.add('brewinandchewin', 'item.brewinandchewin.pizza_slice', 'Supreme Pizza Slice')
 
 
 
@@ -179,7 +179,7 @@ ClientEvents.lang('en_us', e => {
 	e.add('desc.immersiveengineering.info.blueprint.disassembly_components', 'Disassembly: Components')
 	e.add('desc.immersiveengineering.info.blueprint.disassembly_springs', 'Disassembly: Springs')
 	e.add('desc.immersiveengineering.info.blueprint.disassembly_small_springs', 'Disassembly: Small Springs')
-	e.add('desc.immersiveengineering.info.blueprint.controlengineering:scope_components', 'Oscilloscope Components')
+	e.add('controlengineering', 'desc.immersiveengineering.info.blueprint.controlengineering:scope_components', 'Oscilloscope Components')
 
 	e.add('entity.minecraft.villager.mechanical_engineer', 'Mechanical Engineer')
 	e.add('entity.minecraft.villager.hydraulic_engineer', 'Hydraulic Engineer')
@@ -233,7 +233,7 @@ ClientEvents.lang('en_us', e => {
 	// Immersive Weathering's nulch is the Nether counterpart of Fertile Soil (crops.md 2.4); the ghost pepper seed
 	// tooltip names it too
 	e.renameItem(global.item.nulch, 'Fertile Soul Soil')
-	e.add('item.vintagedelight.ghost_pepper.planting_soil', 'Requires a soul soil and the heat of the nether to grow')
+	e.add('vintagedelight', 'item.vintagedelight.ghost_pepper.planting_soil', 'Requires a soul soil and the heat of the nether to grow')
 	// Delight dish, crop and fluid names (Oceanic, Fruits, Veggies, Vintage, Ender's, Rustic, Delightful, The Dirty
 	// Stuff, dish renames) and the lunchbox tier names: Creative Delight. Create D&D asphalt is painted Immersive
 	// Petroleum asphalt (server_scripts/engineering/dreams_desires.js)

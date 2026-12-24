@@ -528,7 +528,8 @@ code names them).
 ### 2.7 Compound effects (TODO `potions/effects #10`, built 2026-10-31)
 
 `potion/CompoundEffects` holds the part list; the parts are listed under "When Applied:" in item tooltips
-(`potion/CompoundEffectTooltip`: potions, foods, Vinery wines), the JEED hover (`mixin/JeedEffectRendererMixin`) and the
+(Creative Compat `compat/CompoundEffectTooltip`: potions, foods, Vinery wines, Botania brews through
+`BotaniaBrewEffects`), the JEED hover (`mixin/JeedEffectRendererMixin`) and the
 JEED page text ("Compound of: ...", `mixin/JeedEffectInfoMixin`). Text only, except Caffeinated's Phantom Bane.
 
 | Compound | Parts | Notes |

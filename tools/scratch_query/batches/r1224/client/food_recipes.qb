@@ -89,19 +89,19 @@ do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
 do {"screen": "close"}
-do [{"screen": "jei_uses:veggiesdelight:broccoli_seeds"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+do [{"screen": "jei_uses:veggiesdelight:broccoli_seeds"}, {"wait": 5}, {"jei_tab": "botanypots:crop"}, {"wait": 15}]
 shot broccoli hide=hand,crosshair
 do {"screen": "close"}
-do [{"screen": "jei_uses:veggiesdelight:garlic_clove"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+do [{"screen": "jei_uses:veggiesdelight:garlic_clove"}, {"wait": 5}, {"jei_tab": "botanypots:crop"}, {"wait": 15}]
 shot garlic hide=hand,crosshair
 do {"screen": "close"}
-do [{"screen": "jei_uses:fungidelight:morel_mushroom_colony"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+do [{"screen": "jei_uses:fungidelight:morel_mushroom_colony"}, {"wait": 5}, {"jei_tab": "botanypots:crop"}, {"wait": 15}]
 shot morel_colony hide=hand,crosshair
 do {"screen": "close"}
-do [{"screen": "jei_uses:ends_delight:chorus_succulent"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+do [{"screen": "jei_uses:ends_delight:chorus_succulent"}, {"wait": 5}, {"jei_tab": "botanypots:crop"}, {"wait": 15}]
 shot chorus_succulent hide=hand,crosshair
 do {"screen": "close"}
-do [{"screen": "jei_uses:fruitsdelight:lemon_seeds"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+do [{"screen": "jei_uses:fruitsdelight:lemon_seeds"}, {"wait": 5}, {"jei_tab": "botanypots:crop"}, {"wait": 15}]
 shot lemon_seeds hide=hand,crosshair
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
@@ -126,7 +126,7 @@ shot chocolate_cake hide=hand,crosshair
 do {"screen": "close"}
 do [{"screen": "jei_recipes:brewinandchewin:quiche"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))"}]
 do {"screen": "close"}
-do [{"screen": "jei_recipes:brewinandchewin:quiche"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+do [{"screen": "jei_recipes:brewinandchewin:quiche"}, {"wait": 5}, {"jei_tab": "creativedelight:baking"}, {"wait": 15}]
 shot quiche hide=hand,crosshair
 do {"screen": "close"}
 do [{"screen": "jei_recipes:vintagedelight:cherry_jam_jar"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*farmersdelight:cooking(,|$))"}]
@@ -134,10 +134,10 @@ do {"jei_tab": "farmersdelight:cooking"}
 do {"wait": 10}
 shot cherry_jam_pot hide=hand,crosshair
 do {"screen": "close"}
-do [{"screen": "jei_recipes:vintagedelight:kimchi"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+do [{"screen": "jei_recipes:vintagedelight:kimchi"}, {"wait": 5}, {"jei_tab": "vintagedelight:fermenting"}, {"wait": 15}]
 shot kimchi hide=hand,crosshair
 do {"screen": "close"}
-do [{"screen": "jei_recipes:vintagedelight:vinegar_jar"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+do [{"screen": "jei_recipes:vintagedelight:vinegar_jar"}, {"wait": 5}, {"jei_tab": "vintagedelight:fermenting"}, {"wait": 15}]
 shot vinegar hide=hand,crosshair
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
@@ -148,18 +148,18 @@ look cherry_jam_pot: 4 cherries, 1 sugar, 1 lemon slice, a mason jar; quiche: pi
 @group client
 @client true
 @commands JEI recipe or use page of each item; its tab list
-@pass the Caviar Noodle Soup page has an effect tab; LOOK: it is Nourishment with the Oceanic bowls among its items (TODO dishes/ocean #8)
+@pass the Globular Rice page has an effect tab; LOOK: it is Nourishment with the Oceanic bowls among its items (TODO dishes/ocean #8)
 @fails the JEI category plugin or the recipe itself missing on the client; a tab that must not be there: a mod recipe the pack should have removed
 @from ocean_delight.md DA-13
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
 do {"screen": "close"}
-do [{"screen": "jei_recipes:oceanic_delight:fish_egg_noodle_soup"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jeed:effect_info(,|$))"}]
+do [{"screen": "jei_uses:oceanic_delight:globular_rice"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jeed:effect_info(,|$))"}]
 do {"jei_tab": "jeed:effect_info"}
 do {"wait": 10}
-shot nourishment hide=hand,crosshair
+shot nourishment hide=hand,crosshair hover=5,5
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}
-look the effect page is Nourishment and shows the Caviar Noodle Soup and other Oceanic bowls as sources
+look the effect page is Nourishment and shows Globular Rice and other Oceanic Nourishment bowls (Shrimp Stew, Pasta with Eyeball, Squid and Pickles, Shrimp Rice) as sources

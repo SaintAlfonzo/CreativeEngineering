@@ -12,14 +12,16 @@
 @@sources feature_writeup/alcohol_part_b.md
 @@code development/creativeBrewing/members/vinery/src/main development/creativeBrewing/src/main
 
-## CQ-VB-43 | Grapevine pot: 12 grapes, a 13th refused, 4 stomps -> 4 red juice; sneak empty hand empties the juice
+## CQ-VB-43 | Grapevine pot: 12 grapes, a 13th refused, 4 stomps -> 4 red juice; sneak empty hand empties a Fermentation Barrel
 @family client/input/food
 @group client
-@commands place a grapevine pot, click it with 13 red grapes, jump on it 4 times, fill 4 bottles; refill and sneak-click with an empty hand
-@pass VB-10: the pot takes 12 grapes (storage.12, one grape left in hand), 4 stomps -> 4 red grape juice bottles from 4 glass bottles, pot empty after; the JEI Grape Stomping page says 12 grapes / 4 stomps (shot); VB-06: sneak + empty hand on a pot with juice -> juice level 0 (splash sound by hand)
+@commands place a grapevine pot, click it with 13 red grapes, jump on it 4 times, fill 4 bottles; a Fermentation Barrel with 25 red juice, sneak-click with an empty hand
+@pass VB-10: the pot takes 12 grapes (storage.12, one grape left in hand), 4 stomps -> 4 red grape juice bottles from 4 glass bottles, pot empty after; the JEI Grape Stomping page says 12 grapes / 4 stomps (shot); VB-06: sneak + empty hand on the barrel -> juice level 0 (splash sound by hand)
 @fails GrapevinePotBlock / GrapevinePotBlockEntity (MAX_GRAPES, POINTS_PER_STOMP, grapevinePotStomps); the pot's JEI category in the port's plugin
 @from VB-06 VB-10
-@reviewed 2026-12-11
+@reviewed 2026-12-24
+# 2026-12-24: VB-06 is about the Fermentation Barrel (FermentationBarrelBlock.useWithoutItem), not the pot; the JEI page
+# is picked by its tab.
 # r1209ff: in creative the pot keeps the grapes in hand (no shrink, held x13 matched "x1"), the jump step never left
 # the ground (stomp = fallOn), and juice is taken with vinery:wine_bottle (GrapevinePotBlock.takeJuice), not a glass
 # bottle. Now survival, stomps are four drops from 2 blocks up, juice counted with /clear ... 0.
@@ -62,12 +64,22 @@ expect CMD /clear @s vinery:red_grapejuice_wine_bottle 0 -> 4
 > cdevtest state 12004 101 12006
 expect verb=state pos=12004,101,12006 state="vinery:grapevine_pot\[.*storage.0[],]
 look the be line after the jumps holds 4 bottles' worth of red juice; slot 1 holds red grape juice (4 bottles in all, the inventory shot); the pot reads storage=0 after
-> vinery pot fill 12004 101 12006
 > clear @s
+> setblock 12008 101 12006 vinery:fermentation_barrel{FluidLevel:25,JuiceType:"red_general"}
+> data get block 12008 101 12006 FluidLevel
+expect 12008, 101, 12006 has the following block data: 25
+do {"look": {"from": "12008 102.62 12004", "at": "12008 101.5 12006"}}
+do {"wait": 10}
+do {"target": true, "expect": "vinery:fermentation_barrel"}
+do {"walk": 10, "keys": "sneak"}
 do {"walk": 2, "keys": "sneak use"}
-> cdevtest be 12004 101 12006
-look VB-06: after the sneak click the be line shows no juice (level 0); the splash sound is judged by hand
+do {"wait": 10}
+> data get block 12008 101 12006 FluidLevel
+expect 12008, 101, 12006 has the following block data: 0
+do {"wait": "jei"}
 do {"screen": "jei_recipes:vinery:red_grapejuice_wine_bottle"}
+do {"jei_tab": "vinery:grape_stomping", "expect": "vinery:grape_stomping"}
+do {"wait": 10}
 shot jei_grape_stomping
 do {"screen": "close"}
 do {"macro": "clean_shot_end"}

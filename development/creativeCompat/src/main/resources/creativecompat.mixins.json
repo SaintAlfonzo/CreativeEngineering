@@ -144,6 +144,7 @@
 		"TrashSlotSaveStateAccessor",
 		"TrashCansItemCanUseMixin",
 		"DhCloudHeightMixin",
+		"DhBlitVertexStateMixin",
 		"EffectiveFlowingSplashMixin",
 		"FlowingSplashSpeedMixin",
 		"SimpleHatsFaceSlotMixin",

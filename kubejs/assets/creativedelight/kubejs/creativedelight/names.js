@@ -20,7 +20,7 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.improvised_barbecue_stick, 'Improvised Skewer')
 	// Fruits Delight's bayberry soup is a drink (food/drinks #9): item, its Forge fluid and the can. Ids unchanged.
 	if (global.has('fruitsdelight')) e.renameItem(global.item.bayberry_soup, 'Bayberry Juice')
-	e.add('fluid.fruitsdelight.bayberry_soup', 'Bayberry Juice')
+	e.add('fruitsdelight', 'fluid.fruitsdelight.bayberry_soup', 'Bayberry Juice')
 	e.renameItem(global.item.canned_bayberry_soup, 'Canned Bayberry Juice')
 	// Drink rules (creative_delight_drinks.md 6, food/drinks #15): renames only, ids unchanged. The pack fluids of
 	// Turnip Juice and Ice Berry Matcha are named in CD startup fluids.js; Central Kitchen already names the bubble tea fluid.
@@ -71,12 +71,12 @@ ClientEvents.lang('en_us', e => {
 	// Dish renames (scratchpad). Ids unchanged.
 	if (global.has('brewinandchewin')) e.renameItem(global.item.cheesy_pasta, 'Cheesy Fish Pasta')  // Brewin's; merges/dishes #5
 	e.renameItem(global.item.canned_cheesy_pasta, 'Canned Cheesy Fish Pasta')
-	e.add('block.displaydelight.bnc_cheesy_pasta', 'Placed Cheesy Fish Pasta')
+	e.add('displaydelight', 'block.displaydelight.bnc_cheesy_pasta', 'Placed Cheesy Fish Pasta')
 	e.renameItem(global.item.deluxe_burger, 'Loaded Burger')  // Vintage's "The Burger"; merges/dishes #10
 	e.add('block.supplementaries.pancake', 'Pancake')  // owner (creativedelight/members #15): "Pancake", the tooltip says stackable (supplementaries/client.js)
 	if (global.has('fruitsdelight')) e.renameItem(global.item.jelly_bread, 'Bread with Jam')  // dishes/jams #3
 	e.renameItem(global.item.coffee_cheesecake, 'Coffee Pie')  // creativedelight/members #25
-	e.add('item.rusticdelight.coffee_cheesecake_slice', 'Slice of Coffee Pie')
+	e.add('rusticdelight', 'item.rusticdelight.coffee_cheesecake_slice', 'Slice of Coffee Pie')
 	// The Dirty Stuff: the leaf package and the tobacco package both read "Tobacco Package" (food/drugs #2).
 	// renameItem, not e.add(key, value): the 2-arg add writes the key into the minecraft namespace's lang file, and the
 	// client merges lang files namespace by namespace in hash order, so the_dirty_stuff's own file could load later and
@@ -118,9 +118,9 @@ ClientEvents.lang('en_us', e => {
 
 	// Lunchbox tiers follow their textures (feature_writeup/lunchboxes.md). The container.* keys are the screen titles.
 	if (global.has('solapplepie')) e.renameItem(global.item.copper_lunchbox, 'Copper Lunchbox')
-	e.add('item.solapplepie.container.lunchbox', 'Copper Lunchbox')
+	e.add('solapplepie', 'item.solapplepie.container.lunchbox', 'Copper Lunchbox')
 	if (global.has('solapplepie')) e.renameItem(global.item.iron_lunchbox, 'Iron Lunchbox')
-	e.add('item.solapplepie.container.golden_lunchbox', 'Iron Lunchbox')
+	e.add('solapplepie', 'item.solapplepie.container.golden_lunchbox', 'Iron Lunchbox')
 	e.add('item.creativedelight.netherite_lunchbox', 'Netherite Lunchbox')
 	e.add('item.solapplepie.container.netherite_lunchbox', 'Netherite Lunchbox')
 	// The two food books (Diet Log, Food Dictionary) and the open-book key are named by Raspberry Pie's jar

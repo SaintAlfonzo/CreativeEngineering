@@ -1810,16 +1810,16 @@ look the Updated line, then the one "was edited or predates edit tracking; kept"
 ## CQ-RPI-94 | Fleet-Footed config carry-over: fleetFootedFov moves from Raspberry Pie to Creative Compat (raspberry-pie-publish #25)
 @family client/screens/food
 @group client
-@commands put `tools/scratch_query/fixtures/wave2_carry/old_solraspberrypie-client.toml` (fleetFootedFov 0.5) as `config/solraspberrypie-client.toml` with no `[fleet_footed]` in `config/creativecompat-common.toml`; start the client; read both files and the log; then give Fleet-Footed and sprint-jump
-@pass Compat's toml has `[fleet_footed]` `fov = 0.5`; Raspberry Pie's file no longer has `fleetFootedFov`; log has `[swaps] config [effects] fleetFootedFov = 0.5 carried over`; the view shift matches 0.5
-@fails `MovedKeys` (Compat) and `FleetFootedFov` reading `[fleet_footed] fov`
+@commands put `tools/scratch_query/fixtures/wave2_carry/old_solraspberrypie-client.toml` (fleetFootedFov 0.5) as `config/solraspberrypie-client.toml` with no `[fleet_footed]` in `config/creativeatmosphere-common.toml`; start the client; read both files and the log; then give Fleet-Footed and sprint-jump
+@pass Creative Atmosphere's toml has `[fleet_footed]` `fov = 0.5`; Raspberry Pie's file no longer has `fleetFootedFov`; log has `[swaps] config [effects] fleetFootedFov = 0.5 carried over`; the view shift matches 0.5
+@fails `MovedKeys` (Creative Atmosphere) and `FleetFootedFov` reading `[fleet_footed] fov`
 @reviewed 2026-11-24
 # launch: run_captures.py serve --config solraspberrypie-client.toml:effects:fleetFootedFov=0.5 on a game dir whose
-# config/ is a fresh copy of the instance's (no [fleet_footed] in creativecompat-common.toml, 2026-11-24); a reused game dir
-# where Compat already wrote [fleet_footed] skips the carry (the bootexpect fails: re-run setup)
-bootexpect \[swaps\] config \[effects\] fleetFootedFov = 0\.5 carried over from solraspberrypie-client\.toml to creativecompat-common\.toml \[fleet_footed\] fov
-bootreject \[creativecompat\] (could not carry fleetFootedFov|config/\S+ still has \[effects\] fleetFootedFov)
-shell awk '/^\[fleet_footed\]/{f=1;next} /^\[/{f=0} f' config/creativecompat-common.toml | grep -E '^\s*fov = 0\.5\s*$'
+# config/ is a fresh copy of the instance's (no [fleet_footed] in creativeatmosphere-common.toml, 2026-11-24); a reused game dir
+# where Atmosphere already wrote [fleet_footed] skips the carry (the bootexpect fails: re-run setup)
+bootexpect \[swaps\] config \[effects\] fleetFootedFov = 0\.5 carried over from solraspberrypie-client\.toml to creativeatmosphere-common\.toml \[fleet_footed\] fov
+bootreject \[creativeatmosphere\] (could not carry fleetFootedFov|config/\S+ still has \[effects\] fleetFootedFov)
+shell awk '/^\[fleet_footed\]/{f=1;next} /^\[/{f=0} f' config/creativeatmosphere-common.toml | grep -E '^\s*fov = 0\.5\s*$'
 shell ! grep -n 'fleetFootedFov' config/solraspberrypie-client.toml
 > gamemode survival
 > time set noon

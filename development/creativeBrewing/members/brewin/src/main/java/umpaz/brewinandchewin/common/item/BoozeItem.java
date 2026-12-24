@@ -1,6 +1,7 @@
 package umpaz.brewinandchewin.common.item;
 
 import com.mojang.datafixers.util.Pair;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -173,6 +174,27 @@ public class BoozeItem extends Item {
       BoozeItem drink = forFluid(fluid);
       if (drink != null) {
          addEffectLines(new ItemStack(drink), tooltip);
+      }
+   }
+
+   /**
+    * Port: as {@link #addFluidEffectLines}, for a JEI fluid slot. Creative Engineering already lists a drink fluid's
+    * effects under its name there, so a line that is present is colored in place and only a missing one is added.
+    */
+   public static void mergeFluidEffectLines(Fluid fluid, List<Component> tooltip) {
+      List<Component> lines = new ArrayList<>();
+      addFluidEffectLines(fluid, lines);
+      for (Component line : lines) {
+         String text = line.getString();
+         int at = 0;
+         while (at < tooltip.size() && !tooltip.get(at).getString().equals(text)) {
+            at++;
+         }
+         if (at < tooltip.size()) {
+            tooltip.set(at, line);
+         } else {
+            tooltip.add(line);
+         }
       }
    }
 

@@ -213,6 +213,7 @@
 - **Changed:** Brightening is removed, and the Saturation potion is no longer brewed [thick potion and golden carrot].
 - **Changed:** Oiled also grants Water Walker, and Clinging also grants Climbing, for as long as they last.
 - **Fixed:** Long Reach, Patrol Nullifier, Phantom Bane, Copper Poisoning, Collapsing, Dioxide, Anti-Fire and the four Xaero's World Map effects have JEI effect descriptions [placeholder text].
+- **Fixed:** Botania brews list the parts of compound effects under "When Applied:" [nothing].
 
 ## JEI Pages <!-- icon: minecraft:book -->
 
@@ -224,6 +225,7 @@
 - **New:** JEI information pages explain the removal of backpack skins and the String Light Cord pattern.
 - **Changed:** JEI lists knives overworld first, then nether, then End [End's Delight knives right after the flint knife].
 - **Fixed:** The Grape Planting page shows all its text [cut off after six lines].
+- **Fixed:** Tipped Arrows has no page for potions without an effect, such as Awkward.
 
 ## Campfires <!-- icon: minecraft:campfire -->
 
@@ -354,3 +356,14 @@
 - **Fixed:** Sky village house chests hold Pale Bell Pepper Seeds now and then [never].
 - **Fixed:** In creative mode a cutting board always gives its knife back [lost when you held the same knife].
 - **Fixed:** Terralith crystal caves, desert caves, ice caves and mountain steppe get wild crops.
+- **Fixed:** Mixed Berry Smoothies give the effects of their berries and list them [no effect, no list].
+- **Fixed:** Jars of jam and pickles say "Placeable" once [twice], and the Rabbit Trap's catch list names each animal once.
+- **Fixed:** Vinery's Grass Slab has the color of the grass beside it [grayer].
+- **Fixed:** Pack names that a mod's own name could replace now always show, among them Large Flower Box, Empty Terrarium, Bayberry Juice, Supreme Pizza, Copper Lunchbox and Iron Lunchbox.
+- **Fixed:** Apple Juice says again that it makes Apple Wine and Hard Cider.
+- **Fixed:** Long texts no longer run out of the page on the Diet Log's Milestones and on JEI's Grape Stomping page.
+- **Fixed:** The game no longer crashes on a trip into the Nether with Distant Horizons.
+- **Fixed:** Sleeping villagers keep their arms and legs straight, and sleeping babies lie still.
+- **Fixed:** JEI lists the effects of a drink in a keg recipe once [twice].
+- **Fixed:** WTHIT's plugin list names every line the pack adds [raw text for 11].
+- **Fixed:** A game with Power Grid no longer crashes on a server that runs without it.

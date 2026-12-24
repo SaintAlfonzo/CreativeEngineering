@@ -13,12 +13,12 @@
 @@date 2026-12-23
 @@reviewed 2026-12-23
 
-## CQ-POT-05 | "Pottable" on every plant a flower pot takes, none on seeds, tall flowers and pots (blocks/flower-pots #2)
+## CQ-POT-05 | "Pottable" on every plant a flower pot takes, none on pots and planter boxes (blocks/flower-pots #2)
 @family client/tooltips/farming
 @group client
 @client true
 @commands JEI search and hover, tooltip read: poppy, oak sapling, fern, cactus, glow lichen, white mystical flower; then wheat seeds, sunflower, flower pot, oak planter box
-@pass blocks/flower-pots #2: "Pottable" once on poppy, oak sapling, fern, cactus, glow lichen and the Botania flower; none on wheat seeds, sunflower, flower pot, oak planter box (flower_pots.md 3.5)
+@pass blocks/flower-pots #2: "Pottable" once on poppy, oak sapling, fern, cactus, glow lichen, wheat seeds and sunflower (Quark pots the last two); none on the Botania flower (no vanilla potted form, D1), flower pot, oak planter box (flower_pots.md 3.5)
 @fails PottableTooltip (Creative Compat compat/): reads the vanilla pot map through BotanistPot.pottedFor; "not on the shown page" = the capture driver found the search result on a later page
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
@@ -41,9 +41,9 @@ do [{"jei_search": "@minecraft oak sapling", "expect": "n [1-9]"}, {"wait": 10},
 do [{"jei_search": "@minecraft fern", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:fern"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
 do [{"jei_search": "@minecraft cactus", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:cactus"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
 do [{"jei_search": "@minecraft glow lichen", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:glow_lichen"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
-do [{"jei_search": "mystical white flower", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "botania:white_mystical_flower"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
-do [{"jei_search": "@minecraft wheat seeds", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:wheat_seeds"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "Pottable"}]
-do [{"jei_search": "@minecraft sunflower", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:sunflower"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "Pottable"}]
+do [{"jei_search": "mystical white flower", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "botania:white_mystical_flower"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "Pottable"}]
+do [{"jei_search": "@minecraft wheat seeds", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:wheat_seeds"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
+do [{"jei_search": "@minecraft sunflower", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:sunflower"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Pottable$"}]
 do [{"jei_search": "@minecraft flower pot", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:flower_pot"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "Pottable"}]
 do [{"jei_search": "oak flower box", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "another_furniture:oak_planter_box"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "Pottable"}]
 count READ tooltip_text minecraft:poppy \d+: Pottable$ == 1
@@ -213,7 +213,7 @@ do [{"jei_search": "@minecraft snow block", "expect": "n [1-9]"}, {"wait": 10}, 
 do [{"jei_search": "cryosol", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_weathering:cryosol"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "\\d+: Saltable$", "reject": "tooltip\\.saltable"}]
 do [{"jei_search": "@minecraft blue ice", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:blue_ice"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "(?i)saltable"}]
 do [{"jei_search": "permafrost", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "immersive_weathering:permafrost"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "(?i)saltable"}]
-do [{"jei_search": "@minecraft powder snow bucket", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:powder_snow_bucket"}}, {"wait": 5}, {"tooltip_text": "jei", "reject": "(?i)saltable"}]
+do [{"jei_search": "@minecraft powder snow bucket", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "minecraft:powder_snow_bucket"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "(?i)saltable"}]
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
 > gamemode creative @s
@@ -533,7 +533,7 @@ do [{"screen": "jei_uses:untitledduckmod:duck_spawn_egg"}, {"wait": 5}, {"jei_ta
 do {"screen": "close"}
 do [{"screen": "jei_uses:untitledduckmod:goose_spawn_egg"}, {"wait": 5}, {"jei_tab": "justenoughbreeding:breeding", "expect": "page 1/"}]
 do {"screen": "close"}
-do [{"screen": "jei_uses:buzzier_bees:grizzly_bear_spawn_egg"}, {"wait": 5}, {"jei_tab": "justenoughbreeding:breeding", "expect": "page 1/"}]
+do [{"screen": "jei_uses:alexsmobs:spawn_egg_grizzly_bear"}, {"wait": 5}, {"jei_tab": "justenoughbreeding:breeding", "expect": "page 1/"}]
 do {"screen": "close"}
 do [{"screen": "jei_uses:fungidelight:inky_cap_cow_spawn_egg"}, {"wait": 5}, {"jei_tab": "justenoughbreeding:breeding", "expect": "page 1/"}]
 do {"screen": "close"}
@@ -628,16 +628,16 @@ do {"macro": "clean_shot"}
 do {"wait": "jei"}
 do {"jei_search": "frigidness", "expect": "n 0"}
 do {"jei_search": ""}
-do [{"screen": "jei_recipes:creativeatmosphere:burning"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
+do [{"screen": "jei_uses:effect:creativeatmosphere:burning"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
 shot jeed_burning hide=hand,crosshair
 do {"screen": "close"}
-do [{"screen": "jei_recipes:creativeatmosphere:hot"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
+do [{"screen": "jei_uses:effect:creativeatmosphere:hot"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
 shot jeed_hot hide=hand,crosshair
 do {"screen": "close"}
-do [{"screen": "jei_recipes:creativeatmosphere:warmed"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
+do [{"screen": "jei_uses:effect:creativeatmosphere:warmed"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
 shot jeed_warmed hide=hand,crosshair
 do {"screen": "close"}
-do [{"screen": "jei_recipes:creativeatmosphere:chilled"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
+do [{"screen": "jei_uses:effect:creativeatmosphere:chilled"}, {"wait": 10}, {"jei_tab": true, "expect": "jeed:effect_info"}]
 shot jeed_chilled hide=hand,crosshair
 do {"screen": "close"}
 do {"macro": "clean_shot_end"}

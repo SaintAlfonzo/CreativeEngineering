@@ -19,7 +19,7 @@
 @commands two launches, one change: A as shipped (`fast_buffer_upload` true in config/immediatelyfast.json), B with it false; in each `/execute in minecraft:the_nether run tp @s 0 70 0` and back, 10 times
 @pass performance-and-server #8: the client lives through all 10 trips (10 `NETHERTRIP n back` lines); the shell line names the launch's fast_buffer_upload value. A crashing and B clean: the setting is the cause; both clean: not reproduced, note the count; both crashing: not the setting
 @fails SIGSEGV in memcpy under GL11C.nglDrawElements, BufferUploader, RenderTarget.blitToScreen (perf/runs/r1126gp/crash_cmp41/hs_err_pid1468957.log); keep hs_err_pid*.log and the count of trips
-shell grep -o '"fast_buffer_upload": *[a-z]*' config/immediatelyfast.json; ls mods | grep -ciE 'DistantHorizons'; ls hs_err_pid*.log 2>/dev/null | wc -l
+shell grep -o '"fast_buffer_upload": *[a-z]*' config/immediatelyfast.json; ls mods | grep -ciE 'DistantHorizons'; ls hs_err_pid*.log 2>/dev/null | wc -l | tee logs/hs_err_before.txt
 do [{"screen": "close"}, {"wait": 3}]
 > execute in minecraft:the_nether run forceload add -8 -8 8 8
 sleep 2
@@ -144,7 +144,7 @@ do {"wait": "chunks"}
 do {"wait": 40}
 do {"player_pos": true, "expect": "dim minecraft:overworld"}
 > say NETHERTRIP 10 back
-count \] NETHERTRIP \d+ back$ == 10
-shell ls hs_err_pid*.log 2>/dev/null | wc -l | grep -x 0
+count \[CHAT\].*NETHERTRIP \d+ back$ == 10
+shell ls hs_err_pid*.log 2>/dev/null | wc -l | diff - logs/hs_err_before.txt
 > execute in minecraft:the_nether run forceload remove -8 -8 8 8
 > gamemode creative @s

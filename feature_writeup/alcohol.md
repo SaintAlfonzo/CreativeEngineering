@@ -685,8 +685,8 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-91 Coaster takes modeled items only (12):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-02).* right-click an empty coaster with a Vinery wine (all 26 wines and ciders are in `#brewinandchewin:placeable_on_coaster`), a beer, an apple, FD hot cocoa and a Farmer's Respite tea (owner, 2026-12-16) -> each goes on with its own bottle or item model; with a stone block and a stick -> neither goes on; `[coaster] taggedItemsOnly = false` in `brewinandchewin-common.toml` -> the stick goes on too, drawn flat
 - [ ] **AL-92 Display Delight foods on a coaster (12):** put a Hamburger, Bacon and Eggs, a Cake Slice and a Corn Delight Taco on one coaster (plain right-click) -> each drawn with its Display Delight model, about bowl size, none of them a flat item, none sticking far past the tray
 - [ ] **AL-93 Tooltip follows the tag (12):** "Placeable on a coaster" on the Hamburger and on a beer, on a Vinery wine and on a Farmer's Respite tea, not on a stone block (owner, 2026-12-05: wine is placeable on a coaster; 2026-12-16: teas too)
-- [ ] **AL-94 WTHIT on a coaster (12):** look at a coaster with beer, beer, apple -> body "Coaster: 3 / 4", "2x Beer", "Apple"; sneak-right-click with an empty hand (coaster put away) -> "Coaster: 3 / 4 (put away)"; an empty coaster -> "Coaster: 0 / 4"; `[coaster] wthit = false` in `creativeengineering-common.toml` -> no lines
-- [ ] **AL-95 Old coaster contents (12):** a coaster that already held a Vinery wine before the change keeps it, draws it flat, and gives it back on a right-click
+- [ ] **AL-94 WTHIT on a coaster (12):** look at a coaster with beer, beer, apple -> body "Coaster: 3 / 4", "2x Beer", "Apple"; a coaster put away before 2026-12-11 (`/setblock ... coaster[invisible=true]`; a sneak-click takes every item now, PL-17) -> "Coaster: 3 / 4 (put away)"; an empty coaster -> "Coaster: 0 / 4"; `[coaster] wthit = false` in `creativeengineering-common.toml` -> no lines
+- [ ] **AL-95 Old coaster contents (12):** a coaster that already held a Vinery wine before the change keeps it, draws it with its bottle model (AL-91; corrected 2026-12-24, was "draws it flat"), and gives it back on a right-click
 - [ ] **AL-96 Coaster log (12):** after the restart no "Failed to get model" or "coaster model JSON" errors from Brewin' in `logs/latest.log` *2026-12-04 scratch server (r1204, SQ-W4D-06): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **VB-64 Banner recipe (10.5):** any banner over a nether star, ringed by Jellie, Mojang Noir, Aegis, Apple, Cristel, Lilitu and Chenet wine (any age) -> one Vinery banner; JEI shows the recipe
 - [ ] **VB-65 Stem WTHIT (10.6):** look at a planted grapevine stem -> "Growing: <grape>" plus the growth line; when ripe "Ripe: ready to pick"; a fresh red/white stem shows "Grapevine leaves still to grow" until its leaves appear; an empty lattice -> "Nothing planted"
@@ -779,6 +779,9 @@ rebuild, then the pack changes (8.3, 8.6, 8.7) in one KubeJS pass.
   - Use the same callback for the keg screen's tank tooltip (`KegScreen` / `KegTooltip`) and the keg item's tooltip,
     so all three places agree.
   - Cheese fluids get no effect lines.
+- **One list (2026-12-24, CQ-AL-02):** Creative Engineering later put a drink fluid's effects under its name in every JEI fluid
+  hover, so the result tank showed them twice. `BoozeItem.mergeFluidEffectLines` now colors a line that is there and adds only a
+  missing one.
 - **Test:** AL-49.
 - **Outcome:** `BoozeItem.addFluidEffectLines(fluid, tooltip)` finds the drink by its fluid (every `BoozeItem` knows
   its fluid) and adds the same lines as the tankard. Used by the JEI result tank (visible-tank mode only; with
@@ -1489,7 +1492,9 @@ stays as it is.
 - **Vinery grass slab tint (pack, `alcohol/vineryport #6`):** the slab used the same grass color as grass blocks, but
   Rubidium blends the vanilla grass block's tint per vertex across its neighbors (biome blend above 0) and colors a
   modded block flat, one color per block, so the slab read a shade off. `blocktags.js` puts `vinery:grass_slab` in
-  Rubidium's `#c:blendable_blocks` (`b.t_blendable_blocks`), which opts it into the same blending.
+  Rubidium's `#c:blendable_blocks` (`b.t_blendable_blocks`), which opts it into the same blending. Quark's Greener Grass shifts
+  every tinted block not in its "Block List" (`config/quark-common.toml`), and that list names the grass block, so the
+  slab is in it too (2026-12-24: it had read duller and greyer than the grass beside it, CQ-VB-56).
 - **Tests:** AL-78 to AL-84.
 
 ### 10.17 Wine box looks in Strad's shape, Magnetic inverted, wine texture dump (port) (BUILT 2026-10-19; looks TESTED 2026-10-20, dump untested)
@@ -1661,8 +1666,8 @@ Display Delight models to the coaster; add WTHIT info.
   **Superseded 2026-10-29:** the generator now reads DD 1.7.0 multipart blockstates, Vinery wine bottles and
   Vintage mason jars, and borrows models for same-sprite drinks; the tag is 304. Current state: [kitchen.md](kitchen.md) 2.3.
 - **WTHIT (Creative Common `compat/WthitCoaster`, `waila_plugins.json`, needs `brewinandchewin`):** the header already shows
-  the top item (the coaster's clone stack). The body adds "Coaster: 3 / 4", with "(put away)" once a sneak-use took
-  the coaster itself back, and one line per item in the order they went on, repeats folded ("2x Beer"). It reads the
+  the top item (the coaster's clone stack). The body adds "Coaster: 3 / 4", with "(put away)" on an invisible
+  coaster (only from before 2026-12-11: a sneak-use takes the items now), and one line per item in the order they went on, repeats folded ("2x Beer"). It reads the
   client's synced slots through the block entity's `getItems()` by reflection, so Creative Common doesn't compile against the
   port. CEConfig `[coaster] wthit` (default true).
 - **Not done:** coaster models for the Vinery and Farmer's Respite drinks (they can't go on any more); a

@@ -1,0 +1,419 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224: client rows for open test ids that had no runnable row. Sections 1 and 2: shared launch (full pack,
+# void capture world, no Distant Horizons), own platforms at x 101000 + 40 * n, y 119, z 0 to 23. Section 3: ELB-43 needs
+# its own launch with `--drop "numarevive-*.jar"` (a lethal hit only downs the player with it). Section 4: CQ-TPF-34 is a
+# pair row (`qrun.py pair`, the shipped jars on both sides).
+
+@@section 1
+@@title r1224 client rest: rug crack overlay, sleep positions (TODO `largecontent/mod-additions #63`, `room-for-two-fork #3`)
+@@family client/world/gameplay
+@@feature hearth_and_harvest
+@@jars creativedelight roomfortwo creativedevtools
+@@phase client
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@sources feature_writeup/hearth_and_harvest.md feature_writeup/room_for_two.md
+
+## CQ-HOP-02 | Straw, hay and canvas rug: the breaking crack stays on the block, none on the overhanging fringe (largecontent/mod-additions #63)
+@family client/world/farming
+@group client
+@client true
+@from HNH-102
+@commands three rugs and a stone block, each in front of a mechanical drill on a creative motor at 1 RPM; shots while the crack grows
+@pass HNH-102: LOOK, the crack shows only on the 0 to 1 block box of each rug and none hangs in the air over the fringe; the rug still draws its fringe; the full stone block's crack is unchanged
+@fails BreakOverlayClipMixin / BreakOverlayClip (Creative Delight), tag `#creativedelight:clip_break_overlay`; no crack at all in a shot: the drill did not turn, or the rug broke before the shot (the STILL lines)
+bootreject BreakOverlayClipMixin.*(fail|error|Exception)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 101000 0 101024 23
+do {"wait": 20}
+> fill 101000 119 0 101024 130 23 minecraft:air
+> fill 101000 119 0 101024 119 23 minecraft:smooth_stone
+> tp @s 101012.5 120 2.5 0 10
+do {"wait": "chunks"}
+> weather clear
+> time set noon
+> setblock 101004 120 10 hearthandharvest:straw_rug
+> setblock 101003 120 10 create:mechanical_drill[facing=east]
+> setblock 101010 120 10 hearthandharvest:hay_rug
+> setblock 101009 120 10 create:mechanical_drill[facing=east]
+> setblock 101016 120 10 farmersdelight:canvas_rug
+> setblock 101015 120 10 create:mechanical_drill[facing=east]
+> setblock 101022 120 10 minecraft:stone
+> setblock 101021 120 10 create:mechanical_drill[facing=east]
+do [{"look": {"from": "101010.5 125.5 6", "at": "101010.5 120.1 10.5"}}, {"wait": 20}]
+shot rugs_unmined
+do [{"look": {"from": "101006.0 123 8.2", "at": "101004.6 120.1 10.5"}}, {"wait": 15}]
+> setblock 101002 120 10 create:creative_motor[facing=east]{ScrollValue:1}
+do {"wait": 40}
+shot crack_straw
+> execute if block 101004 120 10 hearthandharvest:straw_rug run say HOP02 STILL straw
+do {"wait": 15}
+shot crack_straw_late
+> setblock 101002 120 10 minecraft:air
+do [{"look": {"from": "101012.0 123 8.2", "at": "101010.6 120.1 10.5"}}, {"wait": 15}]
+> setblock 101008 120 10 create:creative_motor[facing=east]{ScrollValue:1}
+do {"wait": 40}
+shot crack_hay
+> execute if block 101010 120 10 hearthandharvest:hay_rug run say HOP02 STILL hay
+do {"wait": 15}
+shot crack_hay_late
+> setblock 101008 120 10 minecraft:air
+do [{"look": {"from": "101018.0 123 8.2", "at": "101016.6 120.1 10.5"}}, {"wait": 15}]
+> setblock 101014 120 10 create:creative_motor[facing=east]{ScrollValue:1}
+do {"wait": 40}
+shot crack_canvas
+> execute if block 101016 120 10 farmersdelight:canvas_rug run say HOP02 STILL canvas
+do {"wait": 15}
+shot crack_canvas_late
+> setblock 101014 120 10 minecraft:air
+do [{"look": {"from": "101024.0 123 8.2", "at": "101022.6 120.1 10.5"}}, {"wait": 15}]
+> setblock 101020 120 10 create:creative_motor[facing=east]{ScrollValue:1}
+do {"wait": 420}
+shot crack_stone
+> execute if block 101022 120 10 minecraft:stone run say HOP02 STILL stone
+> setblock 101020 120 10 minecraft:air
+expect HOP02 STILL straw
+expect HOP02 STILL hay
+expect HOP02 STILL canvas
+expect HOP02 STILL stone
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 101000 119 0 101024 130 23 minecraft:air
+> forceload remove 101000 0 101024 23
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look rugs_unmined: each of the three rugs draws its fringe past the block edge; crack_straw, crack_hay, crack_canvas (and their _late shots): crack lines on the rug's block only, none on the fringe or in the air beside it; crack_stone: a normal crack over the whole block
+
+## RFT-08 | Sleep positions: villagers and the player lie on the left, the right or face-up in the middle (room-for-two-fork #3)
+@family client/world/pack
+@feature room_for_two
+@group client
+@client true
+@from RFT-08
+@commands 8 Minecraft Comes Alive villagers put to sleep in 8 beds, one shot from above; the player put to sleep alone in a bed 6 times in third person, then twice in first person (`/cdevtest sleep`, night, nobody skips it)
+@pass RFT-08 / PFR-11: LOOK, a lone sleeper lies on the left side, the right side or face-up in the middle at random, drawn on that part of the bed; in first person the camera sits over the player's own half. Both sleepers in one bed, picking and waking the drawn villager: SQ-RFT-02 to -07 (PASS); a second player's click side stays with the owner
+@fails SleepPlanner / BedSlots, LivingEntityRendererMixin (drawn position), GameRendererMixin (camera); `refused=` in a sleep line: OTHER_PROBLEM is Creative Atmosphere's too hot or too cold
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 101040 0 101060 23
+do {"wait": 20}
+> fill 101040 119 0 101060 130 23 minecraft:air
+> fill 101040 119 0 101060 119 23 minecraft:smooth_stone
+> tp @s 101050.5 120 2.5 0 10
+do {"wait": "chunks"}
+> weather clear
+> time set noon
+> gamerule playersSleepingPercentage
+capture PCT Gamerule playersSleepingPercentage is currently set to: (\d+)
+> gamerule playersSleepingPercentage 101
+> gamerule doDaylightCycle false
+> time set 18000
+> setblock 101042 120 8 minecraft:red_bed[part=foot,facing=south]
+> setblock 101042 120 9 minecraft:red_bed[part=head,facing=south]
+> summon mca:male_villager 101042.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft8","rft8_0"]}
+> setblock 101044 120 8 minecraft:red_bed[part=foot,facing=south]
+> setblock 101044 120 9 minecraft:red_bed[part=head,facing=south]
+> summon mca:female_villager 101044.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft8","rft8_1"]}
+> setblock 101046 120 8 minecraft:red_bed[part=foot,facing=south]
+> setblock 101046 120 9 minecraft:red_bed[part=head,facing=south]
+> summon mca:male_villager 101046.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft8","rft8_2"]}
+> setblock 101048 120 8 minecraft:red_bed[part=foot,facing=south]
+> setblock 101048 120 9 minecraft:red_bed[part=head,facing=south]
+> summon mca:female_villager 101048.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft8","rft8_3"]}
+> setblock 101050 120 8 minecraft:red_bed[part=foot,facing=south]
+> setblock 101050 120 9 minecraft:red_bed[part=head,facing=south]
+> summon mca:male_villager 101050.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft8","rft8_4"]}
+> setblock 101052 120 8 minecraft:red_bed[part=foot,facing=south]
+> setblock 101052 120 9 minecraft:red_bed[part=head,facing=south]
+> summon mca:female_villager 101052.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft8","rft8_5"]}
+> setblock 101054 120 8 minecraft:red_bed[part=foot,facing=south]
+> setblock 101054 120 9 minecraft:red_bed[part=head,facing=south]
+> summon mca:male_villager 101054.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft8","rft8_6"]}
+> setblock 101056 120 8 minecraft:red_bed[part=foot,facing=south]
+> setblock 101056 120 9 minecraft:red_bed[part=head,facing=south]
+> summon mca:female_villager 101056.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Tags:["rft8","rft8_7"]}
+do {"wait": 20}
+> cdevtest sleep @e[tag=rft8_0,limit=1] 101042 120 9
+> cdevtest sleep @e[tag=rft8_1,limit=1] 101044 120 9
+> cdevtest sleep @e[tag=rft8_2,limit=1] 101046 120 9
+> cdevtest sleep @e[tag=rft8_3,limit=1] 101048 120 9
+> cdevtest sleep @e[tag=rft8_4,limit=1] 101050 120 9
+> cdevtest sleep @e[tag=rft8_5,limit=1] 101052 120 9
+> cdevtest sleep @e[tag=rft8_6,limit=1] 101054 120 9
+> cdevtest sleep @e[tag=rft8_7,limit=1] 101056 120 9
+> effect give @s minecraft:night_vision 600 0 true
+do [{"look": {"from": "101045.5 125.5 8.8", "at": "101045.5 120.5 9.0"}}, {"wait": 20}]
+shot villagers_west
+do [{"look": {"from": "101053.5 125.5 8.8", "at": "101053.5 120.5 9.0"}}, {"wait": 20}]
+shot villagers_east
+> setblock 101050 120 17 minecraft:blue_bed[part=foot,facing=south]
+> setblock 101050 120 18 minecraft:blue_bed[part=head,facing=south]
+do [{"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 101050.5 120 16.5 0 80
+do {"wait": 10}
+> cdevtest sleep @s 101050 120 18
+do {"wait": 25}
+shot player_1 hide=hud
+> cdevtest wake @s
+do {"wait": 10}
+> tp @s 101050.5 120 16.5 0 80
+do {"wait": 10}
+> cdevtest sleep @s 101050 120 18
+do {"wait": 25}
+shot player_2 hide=hud
+> cdevtest wake @s
+do {"wait": 10}
+> tp @s 101050.5 120 16.5 0 80
+do {"wait": 10}
+> cdevtest sleep @s 101050 120 18
+do {"wait": 25}
+shot player_3 hide=hud
+> cdevtest wake @s
+do {"wait": 10}
+> tp @s 101050.5 120 16.5 0 80
+do {"wait": 10}
+> cdevtest sleep @s 101050 120 18
+do {"wait": 25}
+shot player_4 hide=hud
+> cdevtest wake @s
+do {"wait": 10}
+> tp @s 101050.5 120 16.5 0 80
+do {"wait": 10}
+> cdevtest sleep @s 101050 120 18
+do {"wait": 25}
+shot player_5 hide=hud
+> cdevtest wake @s
+do {"wait": 10}
+> tp @s 101050.5 120 16.5 0 80
+do {"wait": 10}
+> cdevtest sleep @s 101050 120 18
+do {"wait": 25}
+shot player_6 hide=hud
+> cdevtest wake @s
+do {"wait": 10}
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 101050.5 120 16.5 0 0
+do {"wait": 10}
+> cdevtest sleep @s 101050 120 18
+do {"wait": 25}
+shot first_person_7 hide=hud
+> cdevtest wake @s
+do {"wait": 10}
+> tp @s 101050.5 120 16.5 0 0
+do {"wait": 10}
+> cdevtest sleep @s 101050 120 18
+do {"wait": 25}
+shot first_person_8 hide=hud
+> cdevtest wake @s
+do {"wait": 10}
+count verb=sleep .*sleeping=true >= 16
+reject verb=sleep .*(sleeping=false|error=)
+> kill @e[type=!minecraft:player,x=101040,y=119,z=0,dx=20,dy=10,dz=23]
+> effect clear @s
+> gamerule playersSleepingPercentage {PCT1}
+> gamerule doDaylightCycle true
+> time set noon
+> spawnpoint @s 0 101 -6
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 101040 119 0 101060 130 23 minecraft:air
+> forceload remove 101040 0 101060 23
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look villagers_west and _east: each villager lies on one part of its own bed (left side, right side or face-up in the middle), at least two of the three positions among the eight, none beside or above a bed; player_1 to _6: at least two of the three positions; first_person_7, _8: the camera is over the bed, over one half when not face-up
+
+@@section 2
+@@title r1224 client rest: rose quartz sanding page (TODO `engineering/dreams-and-desires #3`)
+@@family client/jei/pack
+@@feature engineering
+@@jars creativeengineering creativedevtools
+@@phase client
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@sources feature_writeup/engineering.md
+
+## CQ-EN-19 | JEI uses of rose quartz: the fan sanding page shows only the pack's 80 % / 20 % recipe (engineering/dreams-and-desires #3)
+@group client
+@client true
+@from EN-21
+@commands JEI uses of `create:rose_quartz`, tab `create_dd:fan_sanding`
+@pass EN-21: the sanding tab has one page with one recipe, 80 % and 20 %, not D&D's 100 % one. The sanding itself (EN-19, EN-20) and the recipe list: rows EN-19 and SQ-EN-21 (PASS)
+@fails D&D's `create_dd:sanding/rose_quartz` not removed; the tab missing: the pack recipe is gone
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do [{"screen": "jei_uses:create:rose_quartz"}, {"wait": 5}, {"jei_tab": "create_dd:fan_sanding", "expect": "create_dd:fan_sanding page 1/1 "}, {"wait": 5}]
+shot rose_quartz_sanding
+do [{"screen": "close"}, {"wait": 3}]
+look rose_quartz_sanding: exactly one recipe on the page, rose quartz in, rough rose quartz 80 % and polished rose quartz 20 % out
+
+@@section 3
+@@title r1224 client own launch without NumaRevive: electric death messages as a player reads them (TODO `electrified-blocks #11`)
+@@family client/world/tech
+@@feature electrified_blocks
+@@jars creativecommon creativeengineering creativedevtools
+@@phase client
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@sources feature_writeup/electrified_blocks.md
+
+## ELB-43 | A player's own death on a live row, a pylon and by lightning: the chat line is one of the five pool texts, lightning keeps vanilla's (electrified-blocks #11)
+@group client own launch (`--drop "numarevive-*.jar"`)
+@client true
+@from ELB-43
+@commands the live copper row and pylon of SQ-ELB-43; the player in survival with 2 health dies on the row twice, on the pylon once, by a lightning bolt once; the client's [CHAT] lines
+@pass ELB-43: row and pylon deaths read "was electrocuted", "discovered the dangers of electricity", "completed the circuit", "acted as a conductor" or "measured their electrical resistance"; lightning reads "was struck by lightning"; no raw `death.creativecommon.electric` key. The variety, wire, lead, rod and fall cases: SQ-ELB-43, SQ-ELB-46 (PASS)
+@fails ShockDeaths; a raw key: Creative Common's en_us.json not loaded by the client; no death line at all: NumaRevive is still in the set
+shell ! ls mods | grep -i numarevive
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 101160 0 101183 23
+do {"wait": 20}
+> fill 101160 119 0 101183 130 23 minecraft:air
+> fill 101160 119 0 101183 119 23 minecraft:smooth_stone
+> tp @s 101171.5 120 2.5 0 10
+do {"wait": "chunks"}
+> weather clear
+> time set noon
+> setblock 101167 120 4 immersiveengineering:connector_lv[facing=east]
+> fill 101168 120 4 101172 120 4 minecraft:waxed_copper_block
+> setblock 101173 120 4 immersiveengineering:connector_lv[facing=west]
+> setblock 101164 120 4 createaddition:creative_energy
+> setblock 101164 121 4 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 101167 120 4 held=immersiveengineering:wirecoil_copper{linkingPos:{X:101164,Y:121,Z:4,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 101176 120 4 createaddition:creative_energy
+> setblock 101176 121 4 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 101173 120 4 held=immersiveengineering:wirecoil_copper{linkingPos:{X:101176,Y:121,Z:4,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 101167 120 4 held=immersiveengineering:hammer face=west
+> cdevtest use 101178 119 10 held=creativeengineering:pylon_lv face=up
+> cdevtest use 101178 120 10 held=creativeengineering:pylon_lv face=up
+> cdevtest use 101178 121 10 held=creativeengineering:pylon_lv face=up
+> setblock 101178 123 10 immersiveengineering:connector_lv[facing=down]
+> setblock 101181 120 10 createaddition:creative_energy
+> setblock 101181 121 10 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 101178 123 10 held=immersiveengineering:wirecoil_copper{linkingPos:{X:101181,Y:121,Z:10,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=up
+count verb=use .*state="immersiveengineering:connector_(lv|mv|hv)\[ >= 4
+> gamerule keepInventory true
+> gamerule naturalRegeneration false
+> clear @s
+> effect clear @s
+> attribute @s minecraft:generic.max_health base set 1
+> gamemode survival @s
+# clamps the health to the new maximum: a shock does about 4, the pylon with its one source about 2, and pushes the player off
+> effect give @s minecraft:instant_health 1 0
+do {"wait": 5}
+> tp @s 101169.5 120 3.7 0 0
+waitlog \[CHAT\] \S+ (was electrocuted|discovered the dangers of electricity|completed the circuit|acted as a conductor|measured their electrical resistance) 40
+do {"wait": 10}
+do {"respawn": true}
+> gamemode creative @s
+> tp @s 101171.5 120 18.5 0 10
+do {"wait": "chunks"}
+> effect clear @s
+> attribute @s minecraft:generic.max_health base set 1
+> gamemode survival @s
+> effect give @s minecraft:instant_health 1 0
+do {"wait": 5}
+> tp @s 101169.5 120 3.7 0 0
+waitlog \[CHAT\] \S+ (was electrocuted|discovered the dangers of electricity|completed the circuit|acted as a conductor|measured their electrical resistance) 40
+do {"wait": 10}
+do {"respawn": true}
+> gamemode creative @s
+> tp @s 101171.5 120 18.5 0 10
+do {"wait": "chunks"}
+> effect clear @s
+> attribute @s minecraft:generic.max_health base set 1
+> gamemode survival @s
+> effect give @s minecraft:instant_health 1 0
+do {"wait": 5}
+> tp @s 101178.5 120 9.7 0 0
+waitlog \[CHAT\] \S+ (was electrocuted|discovered the dangers of electricity|completed the circuit|acted as a conductor|measured their electrical resistance) 40
+do {"wait": 10}
+do {"respawn": true}
+> gamemode creative @s
+> tp @s 101171.5 120 18.5 0 10
+do {"wait": "chunks"}
+> effect clear @s
+> attribute @s minecraft:generic.max_health base set 1
+> gamemode survival @s
+> effect give @s minecraft:instant_health 1 0
+do {"wait": 5}
+> summon minecraft:lightning_bolt 101171.5 120 18.5
+waitlog \[CHAT\] \S+ was struck by lightning 40
+do {"wait": 10}
+do {"respawn": true}
+> gamemode creative @s
+> tp @s 101171.5 120 18.5 0 10
+do {"wait": "chunks"}
+> effect clear @s
+count \[CHAT\] \S+ (was electrocuted|discovered the dangers of electricity|completed the circuit|acted as a conductor|measured their electrical resistance) == 3
+reject \[CHAT\].*death\.creativecommon\.
+> gamerule keepInventory false
+> gamerule naturalRegeneration true
+> kill @e[type=!minecraft:player,x=101160,y=119,z=0,dx=23,dy=11,dz=23]
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> fill 101160 119 0 101183 130 23 minecraft:air
+> forceload remove 101160 0 101183 23
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+
+@@section 4
+@@title r1224 pair: Packet Fixer on both sides, large item NBT and a heavy chunk do not disconnect (TODO `largecontent/mod-additions #80`)
+@@family client/load/pack
+@@feature thirdparty_fixes
+@@jars creativedevtools
+@@phase client
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@sources feature_writeup/thirdparty_fixes.md
+
+## CQ-TPF-34 | Packet Fixer on both sides: a paper with 3 MB of NBT, one with 3000 KB of random text and a 16 MB campfire chunk leave the client connected (largecontent/mod-additions #80)
+@group pair
+@client true
+@from CQ-TPF-34
+@commands pair run, the shipped jars and config/packetfixer.properties on both sides; `/ztpf bignbt PerfEval 1500 plain`, `/ztpf bignbt PerfEval 3000 rand`, `/ztpf heavychunk 4100 4100 64 64`, then the client goes there. The payload half (`ztpf bigpayload`) is left out: KubeJS blocks io.netty for the probe (r1114). The kick without the mod (CQ-TPF-32, -33) needs a jar swap
+@pass CQ-TPF-34: no disconnect; both papers are in the client's inventory; the chunk with the 64 campfires is there on the client
+@fails kicked: a limit in config/packetfixer.properties is too low (the disconnect message names it: NBT quota, chunk buffer, frame, decompressed size)
+# pairs.sh tpf puts the probe in before the boot: a /reload with both games up ran the machine out of memory
+srv:shell ls kubejs/server_scripts/zz_tpf_probe.js; ls mods | grep -i packetfixer
+cli:shell ls mods | grep -i packetfixer
+do {"wait": "chunks"}
+srv> gamemode creative PerfEval
+srv> clear PerfEval
+srv> ztpf bignbt PerfEval 1500 plain
+srv:waitlog \[ztpf\] bignbt PerfEval strings=\d+ 60
+sleep 10
+# tooltip, not slot_item: that read would print the megabytes of NBT
+do [{"slot": 0}, {"wait": 5}, {"tooltip_text": "held", "expect": "0: (§.)*Paper"}]
+srv> clear PerfEval
+srv> ztpf bignbt PerfEval 3000 rand
+srv:waitlog \[ztpf\] bignbt PerfEval strings=1\d\d .*mode=rand 60
+sleep 15
+# tooltip, not slot_item: that read would print the megabytes of NBT
+do [{"slot": 0}, {"wait": 5}, {"tooltip_text": "held", "expect": "0: (§.)*Paper"}]
+srv> clear PerfEval
+srv> forceload add 4096 4080 4111 4111
+sleep 5
+srv> ztpf heavychunk 4100 4100 64 64
+srv:waitlog \[ztpf\] heavychunk placed=64 120
+srv> tp PerfEval 4104.5 -56 4094.5 0 20
+sleep 20
+do {"wait": "chunks"}
+do [{"look": {"from": "4104.5 -57 4094.7", "at": "4104.5 -59.6 4097.5"}}, {"wait": 20}, {"target": true, "expect": "block minecraft:campfire"}]
+shot heavy_chunk
+srv> list
+srv:expect players online: .*PerfEval
+srv:reject PerfEval lost connection
+srv:reject \[ztpf\] (bignbt|heavychunk) error
+cli:reject Tried to read NBT tag that was too big|Badly compressed packet|larger than protocol maximum|Chunk Packet trying to allocate too much memory
+srv> tp PerfEval 0 -60 0
+srv> fill 4096 -60 4096 4111 -58 4111 minecraft:air
+srv> forceload remove 4096 4080 4111 4111
+look heavy_chunk: rows of campfires with their items stand in the chunk, no hole in the ground

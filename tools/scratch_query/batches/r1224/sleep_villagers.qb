@@ -21,23 +21,31 @@
 do {"macro": "clean_shot"}
 do {"cmd": "execute in minecraft:overworld run tp @s 41544.5 101 41509.5", "allow_fail": true}
 do {"wait": 20}
-> forceload add 41536 41500 41551 41515
+> forceload add 41536 41500 41560 41515
 sleep 2
-> fill 41536 100 41500 41551 100 41515 minecraft:stone
-> fill 41536 101 41500 41551 110 41515 minecraft:air
+> fill 41536 100 41500 41560 100 41515 minecraft:stone
+> fill 41536 101 41500 41560 110 41515 minecraft:air
 > time set 14000
 > gamerule doDaylightCycle false
 > setblock 41543 101 41505 minecraft:red_bed[part=foot,facing=north]
 > setblock 41543 101 41504 minecraft:red_bed[part=head,facing=north]
 > setblock 41546 101 41505 minecraft:red_bed[part=foot,facing=north]
 > setblock 41546 101 41504 minecraft:red_bed[part=head,facing=north]
-> summon mca:male_villager 41543.5 101 41507.5 {Tags:["cmt39a","cmt39"],PersistenceRequired:1b}
-> summon mca:female_villager 41546.5 101 41507.5 {Tags:["cmt39b","cmt39"],PersistenceRequired:1b,Age:-24000}
+> setblock 41549 101 41505 minecraft:red_bed[part=foot,facing=north]
+> setblock 41549 101 41504 minecraft:red_bed[part=head,facing=north]
+> setblock 41552 101 41505 minecraft:red_bed[part=foot,facing=north]
+> setblock 41552 101 41504 minecraft:red_bed[part=head,facing=north]
+> summon mca:male_villager 41543.5 101 41507.5 {Tags:["cmt39a","cmt39"],ageState:5,gender:1,clothes:"mca:skins/clothing/normal/male/farmer/0.png",hair:"mca:skins/hair/male/5.png",PersistenceRequired:1b}
+> summon mca:female_villager 41546.5 101 41507.5 {Tags:["cmt39b","cmt39"],ageState:2,gender:2,clothes:"mca:skins/clothing/normal/female/farmer/0.png",hair:"mca:skins/hair/female/5.png",PersistenceRequired:1b,Age:-20000}
+> summon mca:female_villager 41549.5 101 41507.5 {Tags:["cmt39c","cmt39"],ageState:5,gender:2,clothes:"mca:skins/clothing/normal/female/farmer/0.png",hair:"mca:skins/hair/female/5.png",PersistenceRequired:1b}
+> summon mca:male_villager 41552.5 101 41507.5 {Tags:["cmt39d","cmt39"],ageState:2,gender:1,clothes:"mca:skins/clothing/normal/male/farmer/0.png",hair:"mca:skins/hair/male/5.png",PersistenceRequired:1b,Age:-20000}
 > effect give @s minecraft:night_vision 120 0 true
 sleep 2
 > cdevtest sleep @e[tag=cmt39a,limit=1] 41543 101 41504
 > cdevtest sleep @e[tag=cmt39b,limit=1] 41546 101 41504
-count verb=sleep .*sleeping=true == 2
+> cdevtest sleep @e[tag=cmt39c,limit=1] 41549 101 41504
+> cdevtest sleep @e[tag=cmt39d,limit=1] 41552 101 41504
+count Server thread.*verb=sleep .*sleeping=true == 4
 do {"look": {"from": "41545 104.5 41506.5", "at": "41545.0 101.6 41504.9"}}
 do {"wait": "chunks"}
 do {"wait": 20}
@@ -50,11 +58,15 @@ do {"wait": 13}
 shot sleepers_4
 do {"wait": 13}
 shot sleepers_5
-look MT-39: in sleepers_1 to sleepers_5 the arms and legs of the adult (left bed) and the baby (right bed) are straight and at the same place
+do {"look": {"from": "41551 105 41506.5", "at": "41551.0 101.6 41504.9"}}
+do {"wait": 20}
+shot sleepers_more
+> execute as @e[tag=cmt39] run data get entity @s Rotation
+look MT-39: in sleepers_1 to sleepers_5 the arms and legs of the adult (left bed) and the baby (right bed) are straight and at the same place; sleepers_more, a grown woman (left) and a baby boy: on their backs like the grown man, or on their side
 > kill @e[tag=cmt39]
 > effect clear @s
 > gamerule doDaylightCycle true
 > time set noon
-> fill 41536 100 41500 41551 110 41515 minecraft:air
-> forceload remove 41536 41500 41551 41515
+> fill 41536 100 41500 41560 110 41515 minecraft:air
+> forceload remove 41536 41500 41560 41515
 do {"macro": "clean_shot_end"}

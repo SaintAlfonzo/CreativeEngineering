@@ -113,6 +113,8 @@
   "creativeatmosphere.wthit.block_heat.value": "%s (%s)",
   "creativeatmosphere.wthit.block_heat.soul": "Endothermic, toward %s",
   "config.waila.plugin_creativeatmosphere.block_heat": "Block Heat",
+  "config.waila.plugin_creativeatmosphere.mob_temperature": "Mob Temperature",
+  "config.waila.plugin_creativeatmosphere.snowy_name": "Snow-Covered Block Names",
   "creativeatmosphere.wthit.thermometer": "Temperature: %s",
   "creativeatmosphere.thermometer.temperature": "Temperature:",
   "creativeatmosphere.thermometer.comfort": "Comfort:",

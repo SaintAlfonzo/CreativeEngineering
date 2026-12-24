@@ -97,6 +97,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("FlowingSplashSpeedMixin", List.of("effective_fg")),
 			Map.entry("DhCloudHeightMixin", List.of("distanthorizons")),
 			Map.entry("DhNoGenerationMixin", List.of("distanthorizons")),
+			Map.entry("DhBlitVertexStateMixin", List.of("distanthorizons")),
 			Map.entry("XaeroAtlasColourMixin", List.of("xaeroworldmap")),
 			// Hats worn in the pack's Curios Face slot drawn like the head slot (curios_slots.md)
 			Map.entry("SimpleHatsFaceSlotMixin", List.of("simplehats")),

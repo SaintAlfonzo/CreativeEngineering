@@ -606,7 +606,7 @@ Nothing is open in the design. Remaining work is the ladder values (`#12`, set b
 
 ### 12.2 Fleet-Footed fix (decided 2026-11-12)
 
-**Moved to Creative Compat 2026-11-24** (wave 2 carve, TODO `raspberry-pie-publish #25`, W2-3): `FleetFootedMixin`, its member guard and `FleetFootedFov` are Compat's ([creative_compat.md](creative_compat.md) 1), gated on Alex's Mobs and Compat; Raspberry Pie alone has no Fleet-Footed fix (accepted). The text below is the design history; the old `[effects] fleetFootedFov` key is now Compat's `[fleet_footed] fov`, carried over once.
+**Moved to Creative Compat 2026-11-24** (wave 2 carve, TODO `raspberry-pie-publish #25`, W2-3): `FleetFootedMixin` and its member guard are Compat's ([creative_compat.md](creative_compat.md) 1), gated on Alex's Mobs and Compat; `FleetFootedFov` moved on to Creative Atmosphere (2026-12-06, `creative-split #1`); Raspberry Pie alone has no Fleet-Footed fix (accepted). The text below is the design history; the old `[effects] fleetFootedFov` key is now Creative Atmosphere's `[fleet_footed] fov`, carried over once.
 
 The bug: Fleet-Footed (+20% speed only while sprinting and airborne) keeps its state in fields on the single shared
 effect object (the "last duration" it saw), and removes its speed modifier when the duration stops counting down as
@@ -1081,8 +1081,9 @@ Plan: plan_rp_standalone.md section 10 (rulings P5, P6, P8, P9 of 2026-11-22). R
   X" and "Changing this slot is free"; the Change button and picker say Free, the confirm panel ages out no foods. A
   replaced effect in a slot is not applied; a flat-covered one is held by the flat buff. The inventory widget leaves
   covered slots out. Network version 5 (the ladder carries the replacements).
-- **Fleet-Footed view** (moved to Creative Compat 2026-11-24 as `mobs/FleetFootedFov`; the key is Compat's client `[fleet_footed] fov`, 0.25, carried over from `effects.fleetFootedFov`). `ComputeFovModifierEvent` (LOW): when Alex's Mobs' Fleet-Footed speed modifier is on the
-  player, the widening it causes is scaled by client config `effects.fleetFootedFov` (0.25; 1.0 = vanilla).
+- **Fleet-Footed view** (now Creative Atmosphere's `mobs/FleetFootedFov`; the key is `[fleet_footed] fov` in
+  `creativeatmosphere-common.toml`, 0.25, carried over from `effects.fleetFootedFov`). `ComputeFovModifierEvent` (LOW): when Alex's Mobs' Fleet-Footed speed modifier is on the
+  player, the widening it causes is scaled by that key (1.0 = vanilla).
 - **Table loader.** Each `solraspberrypie/diversity/*.json` is read on its own: a wrong shape skips the file (one error
   line), a value that is not a finite number of 0 or more is skipped (one warning count), the table is always assigned.
 - **Others.** Hover debug class deleted; `require = 0` on the HUD and inventory effect-list redirects; Apple Pie

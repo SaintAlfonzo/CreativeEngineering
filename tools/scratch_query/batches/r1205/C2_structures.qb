@@ -21,9 +21,10 @@
 ## CQ-ST-01 | Client world load: the structure-tuning and frequency lines, no error, the [worldgen] sections in the toml (ST-17, ST-33 client half)
 @group client
 @commands the client's latest.log after the world load; the client's config/creativeworldgen-common.toml sections
-@pass `[structure-tuning] N groups, M structure_sets written (K emptied into groups), O original sets; F structure frequencies below 1` and `[structure-frequency] N structure(s) in M set(s) roll a frequency below 1` (numbers have grown since the writeup: 17 groups, 187 sets on r1201d), no `[structure-tuning]` error, no DEBUG or GROUPS OFF; the toml has [worldgen] with systems, debug, pools, biome_solver, ground_match (+ sampling) and mass_place. The Create config screen listing them is a hand check
+@pass `[structure-tuning] N groups, M structure_sets written (K emptied into groups), O original sets; F structure frequencies below 1` and `[structure-frequency] N structure(s) in M set(s) roll a frequency below 1` (numbers have grown since the writeup: 17 groups, 187 sets on r1201d), no `[structure-tuning]` error, no DEBUG or GROUPS OFF; the toml has [worldgen] with systems, debug, pools, biome_solver and ground_match (+ sampling); mass_place is in Creative Devtools' toml since the split. The Create config screen listing them is a hand check
 @fails no line: the applier did not run on the integrated server (creativeworldgen datapack stage); a section missing: Worldgen's config spec
 @from ST-17 ST-33
+@reviewed 2026-12-24
 bootexpect \[structure-tuning\] \d+ groups, \d+ structure_sets written \(\d+ emptied into groups\), \d+ original sets; \d+ structure frequencies below 1
 bootexpect \[structure-frequency\] \d+ structure\(s\) in \d+ set\(s\) roll a frequency below 1
 bootreject \[structure-tuning\].*(ERROR|rror|DEBUG|GROUPS OFF)

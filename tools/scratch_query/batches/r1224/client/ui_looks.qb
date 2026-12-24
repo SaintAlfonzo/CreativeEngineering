@@ -20,7 +20,7 @@
 @group client
 @client true
 @commands look at glass, ice, a grass block, dirt and an oak log with an empty hand, then at the glass with a Silk Touch pickaxe
-@pass ui/wthit #11, #12 (wthit_lines.md 2.11, rework 2026-10-31); LOOK: "Silk Touch Required: True" in green on glass and ice, "Silk Touch Required: Drops Differently" in yellow on the grass block, no Silk Touch line on dirt and oak log, none on glass_held; no enchanted book icon anywhere
+@pass ui/wthit #11, #12 (wthit_lines.md 2.11, rework 2026-10-31); LOOK: "Silk Touch Required: Drops Differently" in yellow on glass, ice and the grass block (wthit_lines.md WL-37), no Silk Touch line on dirt and oak log, none on glass_held; no enchanted book icon anywhere
 @fails compat/WthitSilkTouch (Creative Compat), tags creativecommon:wthit/needs_silk_touch and silk_touch_differs
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
@@ -74,7 +74,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > fill 99400 119 0 99415 127 15 minecraft:air
 > forceload remove 99400 0 99415 15
 do {"macro": "clean_shot_end"}
-look glass, ice: green "Silk Touch Required: True"; grass: yellow "Silk Touch Required: Drops Differently"; dirt, log, glass_held: no Silk Touch line; no book icon in any shot
+look glass, ice, grass: yellow "Silk Touch Required: Drops Differently" (wthit_lines.md WL-37); dirt, log, glass_held: no Silk Touch line; no book icon in any shot
 
 ## CQ-WL-22 | WTHIT names: Mini Cantaloupe Plant, Cantaloupe Stem, Attached Cantaloupe Stem, Potted Mimicarnation, Red Painted Asphalt (ui/names #9, #14, largecontent/mod-additions #16, engineering/dreams-and-desires #6)
 @family client/tooltips/farming
@@ -99,6 +99,7 @@ do {"wait": "chunks"}
 do {"wait": 20}
 > setblock 99441 120 8 delightful:cantaloupe_plant
 > setblock 99444 120 8 fruitsdelight:hamimelon_stem[age=7]
+> setblock 99448 120 8 fruitsdelight:hamimelon
 > setblock 99447 120 8 fruitsdelight:attached_hamimelon_stem[facing=east]
 > setblock 99450 120 8 nethersdelight:potted_mimicarnation
 > setblock 99453 120 8 create_dd:red_asphalt_block
@@ -294,9 +295,9 @@ do {"wait": 20}
 > setblock 99565 120 6 snowrealmagic:fence_gate[facing=south]{Block:"minecraft:oak_fence_gate",CreativeElementsLayers:8}
 > setblock 99567 120 6 snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:2}
 > setblock 99569 120 6 snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:4}
-> setblock 99571 120 6 snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:2}
-> setblock 99572 120 6 snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:3}
-> setblock 99573 120 6 snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
+> setblock 99571 120 6 snowrealmagic:stairs[facing=south,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:2}
+> setblock 99572 120 6 snowrealmagic:stairs[facing=south,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:3}
+> setblock 99573 120 6 snowrealmagic:stairs[facing=south,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
 > setblock 99573 120 9 snowrealmagic:stairs[facing=north,half=bottom,shape=inner_left]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
 > setblock 99575 120 9 snowrealmagic:stairs[facing=north,half=bottom,shape=outer_left]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
 reject (?i)unknown block
@@ -349,9 +350,15 @@ do {"wait": 10}
 do {"look": {"from": "99604.0 122.2 3.8", "at": "99607.5 120.2 6.5"}}
 do {"wait": 10}
 shot carrot_cake hide=hud,hand,crosshair
-do {"look": {"from": "99606.0 121.4 4.8", "at": "99608.5 120.2 6.5"}}
+do {"look": {"from": "99605.05 121.3 6.5", "at": "99606.2 120.25 6.5"}}
 do {"wait": 10}
-shot carrot_cake_near hide=hud,hand,crosshair
+shot bite1 hide=hud,hand,crosshair
+do {"look": {"from": "99607.25 121.3 6.5", "at": "99608.45 120.25 6.5"}}
+do {"wait": 10}
+shot bite3 hide=hud,hand,crosshair
+do {"look": {"from": "99609.65 121.3 6.5", "at": "99610.8 120.25 6.5"}}
+do {"wait": 10}
+shot bite6 hide=hud,hand,crosshair
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
 > gamemode creative @s
@@ -359,7 +366,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > fill 99600 119 0 99615 127 15 minecraft:air
 > forceload remove 99600 0 99615 15
 do {"macro": "clean_shot_end"}
-look both shots: the west cut face of the bitten cakes shows the inner crumb texture
+look bite1, bite3, bite6 (each from the west of that cake): the cut face shows the inner crumb texture, not the outer side
 
 ## CQ-STD-03 | Storage Delight: four new countertops on oak and the bamboo set placed (largecontent/mod-additions #33)
 @family client/world/pack
@@ -430,6 +437,7 @@ shot value_rows
 do [{"screen": "close"}, {"wait": 3}]
 do {"tooltip_text": "farmingforblockheads:rabbit_trap"}
 do {"tooltip_text": "farmingforblockheads:rabbit_trap", "shift": true}
+count tooltip_text farmingforblockheads:rabbit_trap \d+: +Cat$ == 1
 > gamerule fallDamage false
 > forceload add 99680 0 99695 15
 do {"wait": 20}
@@ -495,7 +503,7 @@ do {"wait": "chunks"}
 do {"wait": 20}
 do {"screen": "inventory"}
 do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
-shell grep -rqE "keepTopOnScreen *= *true" config/creativecommon-*.toml
+shell grep -rqE "keepTopOnScreen *= *true" config/creativecompat-*.toml
 > item replace entity @s inventory.0 with minecraft:stone{display:{Name:'{"text":"TOPNAME"}',Lore:['{"text":"line 01"}','{"text":"line 02"}','{"text":"line 03"}','{"text":"line 04"}','{"text":"line 05"}','{"text":"line 06"}','{"text":"line 07"}','{"text":"line 08"}','{"text":"line 09"}','{"text":"line 10"}','{"text":"line 11"}','{"text":"line 12"}','{"text":"line 13"}','{"text":"line 14"}','{"text":"line 15"}','{"text":"line 16"}','{"text":"line 17"}','{"text":"line 18"}','{"text":"line 19"}','{"text":"line 20"}','{"text":"line 21"}','{"text":"line 22"}','{"text":"line 23"}','{"text":"line 24"}','{"text":"line 25"}','{"text":"line 26"}','{"text":"line 27"}','{"text":"line 28"}','{"text":"line 29"}','{"text":"line 30"}','{"text":"line 31"}','{"text":"line 32"}','{"text":"line 33"}','{"text":"line 34"}','{"text":"line 35"}','{"text":"line 36"}','{"text":"line 37"}','{"text":"line 38"}','{"text":"line 39"}','{"text":"line 40"}','{"text":"line 41"}','{"text":"line 42"}','{"text":"line 43"}','{"text":"line 44"}','{"text":"line 45"}','{"text":"line 46"}','{"text":"line 47"}','{"text":"line 48"}','{"text":"line 49"}','{"text":"line 50"}','{"text":"line 51"}','{"text":"line 52"}','{"text":"line 53"}','{"text":"line 54"}','{"text":"line 55"}','{"text":"line 56"}','{"text":"line 57"}','{"text":"line 58"}','{"text":"line 59"}','{"text":"line 60"}','{"text":"line 61"}','{"text":"line 62"}','{"text":"line 63"}','{"text":"line 64"}','{"text":"line 65"}','{"text":"line 66"}','{"text":"line 67"}','{"text":"line 68"}','{"text":"line 69"}','{"text":"line 70"}']}}
 > item replace entity @s hotbar.0 with minecraft:stone{display:{Name:'{"text":"SHORTNAME"}',Lore:['{"text":"a"}','{"text":"b"}']}}
 do {"wait": 10}
@@ -523,9 +531,9 @@ do [{"screen": "close"}, {"wait": 3}]
 do {"wait": "jei"}
 shell rm -f config/creativecommon/changelog_seen.txt; true
 do [{"press": "escape"}, {"wait": 10}]
-do {"widgets": true, "expect": "BookButton"}
+do {"widgets": true, "expect": "BookButton \"\" 606 215 20 20"}
 shot bubble
-shot hovered hover=596,153
+shot hovered hover=616,225
 do [{"press": "escape"}, {"wait": 5}]
 do [{"screen": "close"}, {"wait": 3}]
 look bubble: the bubble is drawn next to the book button (none at all = the seen state is read at launch only: batch fault, delete the file before the launch); hovered: the tooltip "What's New" and no bubble

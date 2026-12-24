@@ -42,7 +42,7 @@ bottle) and jello lengths ([fruit.md](fruit.md) 3.1); first fruit = base, second
 | 8 | Mango Pineapple | Mango | Pineapple Slice | Strength III 20 s + Rage Aura 20 s | Speed 10 s + Sweetening 10 s |
 | 9 | Melon | Melon Slice | Cantaloupe Slice | Regeneration 40 s | Health Boost 10 s |
 | 10 | Cherry Lemon | Cherry | Lemon Slice | none | Haste 10 s + Refreshing 10 s |
-| 11 | Blueberry Lemon | Blueberry | Lemon Slice | Night Vision 20 s + Brightening 20 s | Haste 10 s + Refreshing 10 s |
+| 11 | Blueberry Lemon | Blueberry | Lemon Slice | Night Vision 20 s | Haste 10 s + Refreshing 10 s |
 | 12 | Pear | Pear | Hawberry | Appetizing 5 min + Lozenge 30 s (owner) | |
 | 13 | Cherry | Cherry | Lychee | none | Strength III 5 s |
 | 14 | Raspberry Peach | Raspberry | Peach | none | Heal Aura 5 s |
@@ -72,14 +72,16 @@ Berry has no fluid: a fluid could not keep the effects.
 | red | Cranberry | Shrinking 40 s | Shrinking 80 s |
 | red | Hawberry | Appetizing 10 s | Appetizing 20 s |
 | red | Raspberry, Strawberries, Sweet Berries, Cherry | none | none |
-| blue | Blueberry | Night Vision 10 s + Brightening 10 s | - |
+| blue | Blueberry | Night Vision 10 s | - |
 | purple | Bayberry | Leaf Piercing 10 s | - |
 | purple | Mulberry | none | - |
 
 Every possible effect set (red pair x third berry): any of {none, Shrinking 40 s, Shrinking 80 s, Appetizing 10 s,
-Appetizing 20 s, Shrinking 40 s + Appetizing 10 s} from the red pair, plus one of {Night Vision 10 s + Brightening 10 s,
+Appetizing 20 s, Shrinking 40 s + Appetizing 10 s} from the red pair, plus one of {Night Vision 10 s,
 Leaf Piercing 10 s, none} from the third berry: 18 effect sets, from no effect at all (e.g. 2 raspberry + mulberry) to
-Shrinking 40 s + Appetizing 10 s + Night Vision 10 s + Brightening 10 s (cranberry + hawberry + blueberry).
+Shrinking 40 s + Appetizing 10 s + Night Vision 10 s (cranberry + hawberry + blueberry).
+
+Fruits Delight's Brightening is on none of them: the pack never applies it (`[effects] removed`, effects.md EF-44).
 
 ## 3. Brain freeze
 
@@ -162,7 +164,7 @@ Prefix `SMO-`. Queue rows: `feature_writeup/testing/rows/SMO.qb` (SQ-SMO-01 to -
 | SMO-02 | Cran Apple drinks at full hunger: Shrinking 80 s, Absorption 10 s, the bottle comes back (SQ-SMO-02; PASS r1124nw 2026-11-24) |
 | SMO-03 | Pear: Appetizing 5 min, Lozenge 30 s; Mango Pineapple: Strength III 20 s, Rage Aura 20 s, Speed and Sweetening 10 s (SQ-SMO-03) |
 | SMO-04 | Chorus Smoothie teleports like chorus fruit (SQ-SMO-04) |
-| SMO-05 | Mixed Berry: the tooltip lists the berries' effects (2 cranberry + blueberry: Shrinking 1:20, Night Vision and Brightening 0:10; 2 raspberry + mulberry: No effects), different mixes do not stack, drinking gives them; honey sound; placeholder sprite (CQ-SMO-05) |
+| SMO-05 | Mixed Berry: the tooltip lists the berries' effects (2 cranberry + blueberry: Shrinking 1:20, Night Vision 0:10; 2 raspberry + mulberry: No effects), different mixes do not stack, drinking gives them; honey sound; placeholder sprite (CQ-SMO-05) |
 | SMO-06 | `#creativecommon:brain_freeze` holds smoothies, ice cream, popsicles, the cold milkshakes, the latte and ice cubes, not Frozen Flesh; the effect exists (SQ-SMO-06) |
 | SMO-07 | Two cold foods within a minute with chance step 1.0: Brain Freeze 5 s, frozen ticks at full, then thawing (SQ-SMO-07) |
 | SMO-08 | In a client: frost overlay, freeze damage, blue "Brain freeze!" above the hotbar, HUD icon, JEED page (CQ-SMO-08) |

@@ -145,17 +145,20 @@ look first use: pipe in Face (curios list); second use: armor head slot holds th
 @feature potion_buckets
 @group client
 @commands give each bucket with swiftness, a blank bucket, a strong regeneration lingering bucket; tooltips; JEI recipes of Arrow of Poison, the potion bucket; uses of it; recipes of Arrow of Awkward and Water Potion Bucket
-@pass PB-01: light-blue liquid, untinted body, a blank bucket's liquid white (shot); PB-02: "Regeneration II (0:22)" in blue, a blank bucket gray "No Effects"; PB-20: Arrow of Poison has crafting, Bottling Machine and Spout recipes; the bucket crafting, Spout, Bottling Machine; uses drain and Item Drain; PB-21: Arrow of Awkward and Water Potion Bucket no recipe, Swiftness bucket recipes still there; the `potion bottling done (N recipes)` count
+@pass PB-01: light-blue liquid, untinted body, a blank bucket's liquid white (shot); PB-02: "Regeneration II (0:27)" in blue (0:22 scaled by x1.2, owner 2026-12-13), a blank bucket gray "No Effects"; PB-20 / JC-22 / JC-23: Arrow of Poison opens the Tipped Arrows tab, the potion bucket (recipes and uses) the Potion Buckets tab, neither lists Crafting, Spout Filling, Item Draining or Bottling Machine tabs of its own; the rows on those pages are crafting, Spout, Bottling Machine (bucket: also drain by hand and Item Drain); the `potion bottling done (N recipes)` count. PB-21 (no recipe for Arrow of Awkward and Water Potion Bucket) is not judged here: `jei_recipes` cannot pass on an absent page
 @fails PotionBucketItem colors (item color handler), the potion bottling recipe generator's filter
 @sources feature_writeup/potion_buckets.md
 @code development/creativeBrewing/src/main
 @from PB-01 PB-02 PB-20 PB-21
+@reviewed 2026-12-24
+do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
+# r1224 2026-12-24: 0:22 -> 0:27 (PB-02), the tabs of JC-22 and JC-23 read as text
 # W3c 2026-12-11 (r1211w3c): tooltip_text takes no NBT (ResourceLocationException; only jei_recipes:/jei_uses: read SNBT since generators-and-tests #67): the bucket goes in hotbar.0 and the held tooltip is read
 > item replace entity @s hotbar.0 with creativebrewing:lingering_potion_bucket{Potion:"minecraft:strong_regeneration"}
 do {"slot": 0}
-do {"tooltip_text": "held", "expect": "Regeneration II \\(0:22\\)"}
+do {"tooltip_text": "held", "expect": "Regeneration II \\(0:27\\)"}
 do {"tooltip_text": "creativebrewing:potion_bucket", "expect": "No Effects"}
 > item replace entity @s hotbar.0 with creativebrewing:potion_bucket{Potion:"minecraft:swiftness"}
 > item replace entity @s hotbar.1 with creativebrewing:splash_potion_bucket{Potion:"minecraft:swiftness"}
@@ -163,16 +166,20 @@ do {"tooltip_text": "creativebrewing:potion_bucket", "expect": "No Effects"}
 > item replace entity @s hotbar.3 with creativebrewing:potion_bucket
 do {"screen": "inventory"}
 shot buckets_hotbar
-do {"screen": "jei_recipes:minecraft:tipped_arrow{Potion:\"minecraft:poison\"}"}
+do [{"screen": "jei_recipes:minecraft:tipped_arrow{Potion:\"minecraft:poison\"}"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativebrewing:tipped_arrows(,|$))(?!.*minecraft:crafting(,|$))(?!.*create:spout_filling(,|$))(?!.*immersiveengineering:bottling_machine(,|$))"}]
 shot arrow_of_poison
-do {"screen": "jei_recipes:creativebrewing:potion_bucket{Potion:\"minecraft:swiftness\"}"}
+do [{"screen": "jei_recipes:creativebrewing:potion_bucket{Potion:\"minecraft:swiftness\"}"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativebrewing:potion_buckets(,|$))(?!.*minecraft:crafting(,|$))(?!.*create:spout_filling(,|$))(?!.*create:draining(,|$))(?!.*immersiveengineering:bottling_machine(,|$))"}]
 shot bucket_recipes
-do {"screen": "jei_uses:creativebrewing:potion_bucket{Potion:\"minecraft:swiftness\"}"}
+do [{"screen": "jei_uses:creativebrewing:potion_bucket{Potion:\"minecraft:swiftness\"}"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativebrewing:potion_buckets(,|$))(?!.*minecraft:crafting(,|$))(?!.*create:spout_filling(,|$))(?!.*create:draining(,|$))(?!.*immersiveengineering:bottling_machine(,|$))"}]
+do [{"jei_tab": "creativebrewing:potion_buckets"}, {"wait": 10}]
 shot bucket_uses
+do {"screen": "close"}
+# PB-21: an arrow with no effect has no page
+do [{"wait": 5}, {"screen": "jei_none:minecraft:tipped_arrow{Potion:\"minecraft:awkward\"}"}]
 do {"screen": "close"}
 shell grep -oE "potion bottling done \([0-9]+ recipes\)" logs/latest.log | tail -1; true
 do {"macro": "clean_shot_end"}
-look buckets_hotbar: light-blue liquid, body untinted, the blank one white; arrow_of_poison has crafting, Bottling Machine and Spout pages; bucket recipes crafting, Spout, Bottling Machine; uses drain and Item Drain. PB-21 Arrow of Awkward / Water Potion Bucket: R on them by hand shows no recipe (the driver's jei_recipes takes no potion NBT check); note the bottling count
+look buckets_hotbar: light-blue liquid, body untinted, the blank one white; arrow_of_poison: one page with crafting, Spout and Bottling Machine rows; bucket_recipes and bucket_uses: rows for filling by hand, draining by hand, Spout, Item Drain, Bottling Machine; note the bottling count
 
 ## CQ-CN-01 | Canned goods: generated can in JEI and one serving; repack in the mod list; golem colors and behavior
 @family client/jei/food

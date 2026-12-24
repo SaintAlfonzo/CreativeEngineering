@@ -33,13 +33,14 @@ feature are documented with that feature and only pointed to here.
 | 2.24 | AppleSkin bars missing in cooking/meal slots, keg tank, recipe books, TrashSlot, Pretty Pipes, FTB Quests, Wares, Patchouli, AE2 | `MealSlotTooltip`, `FtbTooltipStacks`, `AeTooltipStacks` + client mixins; Brewin' and Vinery ports | BUILT 2026-10-20, not tested, see [tooltips.md](tooltips.md) (TT-19 to TT-30) |
 | 2.25 | Botania Trinket Case holds any item; Quark sort, transfer and search in its screen | `TrinketCaseRules`, 3 `TrinketCase*Mixin`s, `ItemBackedInventoryAccessor`, `[botania]`, Quark `Allowed Screens` | built, scratch server PASSED 2026-10-22 (rules, slots, shift-click, sort, config off); FX-21 to FX-23 client halves in game |
 | 2.26 | Ore Excavation undo: cooldown, denied blocks, drops into the inventory, XP taken once | `excavation/VeinUndo`, 5 `OreExcavation*Mixin`s, `#creativecompat:vein_undo_denied`, `[vein_undo]`, OE `Auto Pickup = true` | built 2026-10-22, Creative Common 1.1.01 in `mods/`, built, scratch server PASSED 2026-10-22 for the refusal rules, cooldown, Auto Pickup, the offline guard and both config keys (SQ-GM-08, SQ-GM-05); FX-29 to FX-33 in game |
-| 2.27 | Config-only (2026-10-22): JEI tooltip search behind `$`, Breezy wind particles x3, every Chalk symbol unlocked; Cosmetic Armor keep-on-death checked, unchanged | `jei-client.ini`, `breezy-client.toml`, `chalk-common.toml` (all in `configs_edited/root_config/`) | done, not deployed, untested: FX-25, FX-26 client only; FX-27 server half scratch server PASSED 2026-10-22 (SQ-GM-06); FX-28 in game |
+| 2.27 | Config-only (2026-10-22): JEI tooltip search behind `#`, Breezy wind particles x3, every Chalk symbol unlocked; Cosmetic Armor keep-on-death checked, unchanged | `jei-client.ini`, `breezy-client.toml`, `chalk-common.toml` (all in `configs_edited/root_config/`) | done, not deployed, untested: FX-25, FX-26 client only; FX-27 server half scratch server PASSED 2026-10-22 (SQ-GM-06); FX-28 in game |
 | 2.28 | Polymorph recipe choice in the Sophisticated Backpacks crafting upgrade | `compat/SophisticatedPolymorphCompat`, `compat/SophisticatedPolymorphClient`, `SophisticatedCraftingPolymorphMixin`, `SophisticatedUpgradeOpenMixin`, `PolymorphRecipeSelectionPacketMixin` | built 2026-10-22, jar not yet in `mods/`, untested: FX-35 to FX-38 in game |
 | 2.29 | Polymorph recipe choice in the IE Engineer's Crafting Table and the Pretty Pipes Crafting Terminal | `compat/CraftingMenuPolymorphCompat`, `compat/CraftingMenuPolymorphClient`, `IECraftingTablePolymorphMixin`, `PrettyPipesCraftingTerminalPolymorphMixin` | built 2026-10-22, jar not yet in `mods/`, untested: FX-39 to FX-42 in game |
 | 2.31 | Upgrade Aquatic coral grows like vanilla coral (Immersive Weathering growths) | [tools/gen_ua_coral_growths.py](../tools/gen_ua_coral_growths.py), Creative Worldgen `packs/immersive_weathering+upgrade_aquatic/` (was `kubejs/data/immersive_weathering/block_growths/ua_*` until 2026-11-17) | BUILT 2026-10-28; scratch r1031 (2026-10-31): growth files parse (SQ-UC-01), prismarine grows in a cold ocean (SQ-UC-03, weak PASS); acan growth unproven, the setup grew no vanilla coral either (SQ-UC-02 client check pending); FX-48 |
 | 2.32 | Falling blocks (anvil, sand, gravel) splash on entering water via Effective | `mixin/FallingBlockWaterSplashMixin` | BUILT 2026-10-28, untested (FX-49) |
 | 2.33 | Opening chat with / (or T) sometimes typed the key into the box ("//"), MC-122477 | `ChatOpenArmMixin`, `ChatOpenCharDropMixin`, `util.ChatOpenKeyGuard` | BUILT 2026-11-12, in `mods/`; FX-50 PASS (owner observed 2026-11-13) |
 | 2.34 | Campfires: a coal or charcoal block under a campfire gives signal smoke as a hay bale does (`#creativecommon:campfire/rain_proof_fuel`, the same tag that keeps it lit in rain); the fuel blocks' tooltip says so (`gameplay/misc #2`) | Creative Common `mixin/CampfireSignalFuelMixin` (`CampfireBlock#isSmokeSource`, `m_51323_`), `client_scripts/tooltips.js` | BUILT 2026-12-18 (run r1219), not seen in game (FX-52, FX-53; SQ-CFR-09) |
+| 2.35 | Client crash on a trip into the Nether with Distant Horizons 3.0.2 | `DhBlitVertexStateMixin` (Creative Compat, client) | BUILT 2026-12-24, FX-54 |
 
 - **Pending:** nothing built and unshipped (2.22 went out with 1.0.8, 2026-10-19). FX-01 to FX-20 are new (the entries pointing elsewhere keep their tests
   there). Findings F1 to F6 (section 4); none needs a decision.
@@ -275,7 +276,7 @@ Each is documented where it belongs; one line each here.
 ### 2.27 Config-only changes (2026-10-22)
 
 - **JEI tooltip search** (`ui/misc #3`): `jei-client.ini` `TooltipSearchMode = REQUIRE_PREFIX` (was `ENABLED`): a plain
-  search matches names only, tooltip text needs `$`. Every other JEI search mode was already prefix-only. Client.
+  search matches names only, tooltip text needs `#`. Every other JEI search mode was already prefix-only. Client.
 - **Breezy wind particles** (`gameplay/misc #11`): `breezy-client.toml` `low / medium / high_wind_frequency` 0.015 /
   0.03 / 0.045 (was 0.005 / 0.01 / 0.015). Client.
 - **Chalk symbols** (`gameplay/misc #8`): `chalk-common.toml` `Skull / Heart / Pickaxe / House UnlockAdvancement = ""`
@@ -398,6 +399,16 @@ and drops the first character (`charTyped`, `m_90889_`) only if: chat is open, u
 key is still held, and the character is the one that key produces (`glfwGetKeyName`, so any layout and any rebind
 works). Every other character types normally; holding `/` still repeats as in vanilla. Client only, no config.
 
+### 2.35 Distant Horizons Nether crash (`performance-and-server #8`)
+
+- **Before:** `/execute in minecraft:the_nether run tp @s 0 70 0` (any change of dimension can do it) killed the client natively: SIGSEGV
+  under `nglDrawElements`, from the blit of the entity outline target. The crash dumps show a 12-byte copy from address 0: the six
+  indices of one quad, with no index buffer bound. Minecraft remembers the vertex array and index buffer it bound last; Distant
+  Horizons binds its own with plain GL calls while it swaps its render state, so the remembered ones are not the bound ones.
+- **Not the cause:** ImmediatelyFast's `fast_buffer_upload`. The client crashes with it on and off (r1224c `dhA`, `dhB`), so it stays on.
+- **Fix:** before each blit the quad's own vertex array is bound with the shared quad index buffer, and the remembered vertex array is dropped.
+  Two GL binds per blit, no measurable frame cost expected. Only loaded with Distant Horizons.
+
 ## 3. What the pack changes
 
 Every entry above is a Creative Common mixin or class except 2.6 (KubeJS tag script), 2.14 (exposureBackport) and 2.27 (config only). Mixins on
@@ -507,7 +518,7 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
 - [ ] **FX-23 Trinket case equip:** a trinket in the case still quick-equips from its screen; cobblestone doesn't.
 - [x] **FX-24 Config off:** `trinketCaseAnyItem = false`, restart -> only trinkets, rods, mana items and curios
   (shulker boxes, through Shulker Box Slot) fit; the open case still refused. Scratch server PASS 2026-10-22.
-- [ ] **FX-25 JEI tooltip search needs `$`:** (client only) in JEI type `edible`: no items match by tooltip text alone; `$edible`
+- [ ] **FX-25 JEI tooltip search needs `#`:** (client only) in JEI type `edible`: no items match by tooltip text alone; `#edible`
   matches. Name search still works without a prefix. `jei-client.ini TooltipSearchMode = REQUIRE_PREFIX`
   (2026-10-22).
 - [ ] **FX-26 Breezy wind particles:** (client only) above y 83 in the open (sea level + 20), wind particles show about 3 times as
@@ -578,6 +589,8 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
   and fast tapping. Chat always opens with a single `/`. Same with T: always empty. Type `/` again in an open chat:
   a second `/` appears. Hold `/` in an open chat: it repeats. Rebind Command to `.` in Controls: `.` opens chat with
   `/` and no `.`. No error naming `ChatOpen` in `logs/latest.log`.
+- [ ] **FX-54 Nether trips with Distant Horizons:** ten trips into the Nether and back with `/execute in ... run tp` on the full client -> no
+  crash (CQ-BUG-04).
 
 ## 8. History
 

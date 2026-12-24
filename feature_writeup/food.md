@@ -32,7 +32,7 @@ per type, with per-item exceptions, and gives every can the value of what went i
 | Vanilla egg -> `#forge:eggs` migration | list in 3.8 | TODO, not built |
 | Every raw egg stacks to 64 | now a rule of the stack size policy ([stack_sizes.js](../kubejs/startup_scripts/changes/stack_sizes.js), `tools/gen_stack_sizes.py`); `item_properties.js` is removed in 1.0.5 | DEPLOYED with 1.0.6; single player 2026-10-11 logged `[stack_sizes] set 1052 stack sizes`. FO-28 |
 | Glistering Melon Slice edible (Golden Melon Slice values, no effects) | [food_values.js](../kubejs/startup_scripts/cooking/food_values.js), `golden` type in food_types.json | built, scratch server PASSED 2026-10-22 (SQ-OF-12), not run in game (3.10). FO-29 |
-| Seasoning JEI page (salting off the Crafting and Mixing pages) | Creative Common `compat/jei/SeasoningJEI` + `SeasoningCategory`, CEConfig `[jei] seasoningCategory` | BUILT 2026-10-21, deployed with 1.1.01 (3.11). FO-30, FO-31 |
+| Flavor JEI page, was Seasoning (salting off the Crafting and Mixing pages) | Creative Delight `compat/jei/FlavorJEI` + `FlavorCategory`, Creative Compat `[jei] pagesOff` id `seasoning` | BUILT 2026-10-21, deployed with 1.1.01 (3.11). FO-30, FO-31 |
 | Pack seasonings framework (NBT seasonings, combine rules, bonus on eating; test set cheese / onion / garlic on popcorn) | Creative Common `food/Seasonings`, `SeasoningRecipe`, `SeasoningTooltip`; [seasonings.js](../development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/seasonings.js), [seasoning.js](../kubejs/data/creativedelight/kubejs/creativedelight/seasoning.js), NCH `season` | BUILT 2026-10-23, deployed with 1.1.03 (2026-10-26); logic harness 11/11; scratch server PASSED 2026-10-25 (SQ-SN-00, -01) and 2026-10-26 (SQ-SNF-01 to -03, by food family) (3.12). FO-45 to FO-48, FO-56 |
 | Spice of Life pack config (10 foods to activate, reset on death, queue 256; tier bonuses still WIP) | `defaultconfigs/solapplepie-server.toml` = `configs_edited/server_config/solapplepie-server.toml` | Shipped with 1.1.01 through the deploy's `defaultconfigs`; the instance copy added 2026-10-22. New-world values: scratch server PASSED 2026-10-22 (SQ-CF-01). Last milestone `generic.movement_speed` fix shipped with 1.1.05, not run (SQ-CF-02). FO-32 |
 | Bites from placed pies and cakes count for Spice of Life | Creative Common `food/PlacedFoodSol` + `mixin/ServerPlayerGameModePlacedFoodMixin`, [placed_food_slices.json](../kubejs/generation_scripts/food/placed_food_slices.json) | BUILT 2026-10-22, deployed with 1.1.01 (4.2 finding 5); scratch server PASSED 2026-10-22 (SQ-SOL-01: load, 14 map entries, mixin); the bite: FO-43 in game |
@@ -531,23 +531,23 @@ Brewing is unchanged. Note: in this pack `minecraft:golden_carrot` is not effect
 4 / 1.2 with Regeneration II 5 s and Absorption 2 min, the same as the golden apple. Until the next `/dumpfood`,
 `food_catalog.py --check` reports the slice as "no longer edible" (the export predates the change). FO-29.
 
-### 3.11 Seasoning JEI page (BUILT 2026-10-21)
+### 3.11 Flavor JEI page (BUILT 2026-10-21 as Seasoning)
 
 Salt shows its one `salt:salting` special craft as a Crafting-page extension, and Create: The Salt adds 65
-`create:mixing` recipes (food + `#forge:salts` -> the same food with `{Salted:1b}`), one Mixing page each. Creative Common's
-`SeasoningJEI` (a `@JeiPlugin`, client only) moves them onto one **Seasoning** page (`creativedelight:seasoning`,
+`create:mixing` recipes (food + `#forge:salts` -> the same food with `{Salted:1b}`), one Mixing page each. Creative Delight's
+`FlavorJEI` (a `@JeiPlugin`, client only) moves them onto one **Flavor** page (`creativedelight:flavor`,
 icon: salt; catalysts: crafting table, mechanical mixer):
 - the salting craft: one page, machine slot = crafting table, every `#salt:can_be_salted` food + salt -> the salted
   food. Food and output cycle together (a JEI focus link), so "uses of" / "recipes for" a food shows that food only;
 - Create: The Salt's mixes: one page, machine slot = mechanical mixer, the foods those mixes cover. A mix is folded in
   only if its result carries `Salted`, it has exactly two ingredients and one of them matches the result's item;
-- any crafting recipe whose id starts `creativeengineering:shapeless/season/` with 2 or 3 ingredients (the hook for
-  `food/seasoning #3`: name pack seasoning crafts `R.shapeless(..., 'season/<name>')`), a page each.
+- the pack's flavor crafts (`FlavorRecipe`) and crafting recipes whose id starts `creativedelight:shapeless/flavor/`,
+  a page each.
 
 `onRuntimeAvailable` hides exactly the recipes it re-showed (by recipe id) from the Crafting and Mixing pages; if
 building the page throws, nothing is hidden. The crafts themselves are unchanged (the grid and basin still do them).
-Salted items keep Salt's own "Salted: +N nutrition" tooltip, so the page adds none. Off switch: CEConfig
-`[jei] seasoningCategory = false` (next JEI start). Compiles against `development/creativeCommon/libs/salt-1.19.2-1.2.4.1.jar`
+Salted items keep Salt's own "Salted: +N nutrition" tooltip, so the page adds none. Off switch: add `seasoning` to
+`[jei] pagesOff` in `creativecompat-common.toml`. Compiles against `development/creativeCommon/libs/salt-1.19.2-1.2.4.1.jar`
 (git-ignored, copied from `mods/`). FO-30, FO-31.
 
 ### 3.12 Pack seasonings framework (BUILT 2026-10-23)
@@ -583,7 +583,7 @@ Salted items keep Salt's own "Salted: +N nutrition" tooltip, so the page adds no
   `assets/`). From the 2026-10-27 move until 2026-10-31 that script did not load at game start (KubeJS loads resource client
   scripts only on F3+T), so the line showed the raw key; Creative Common `KubeJSClientResourceScriptsMixin` loads them at
   start (creative_delight.md 10.2). FO-59.
-- **JEI:** each seasoning recipe is a page on the Seasoning tab (3.11): food | seasoning item(s) -> seasoned food,
+- **JEI:** each seasoning recipe is a page on the Flavor tab (3.11): food | seasoning item(s) -> seasoned food,
   food and result cycling together.
 
 **Current values (placeholder, owner 2026-12-10, `food-tuning #74`):** every flavor gives +2 saturation points and no
@@ -1070,14 +1070,14 @@ Cooking oil and fried eggs (3.7), after a restart:
 - [ ] **FO-29 glistering melon:** (values, no effects, golden type: scratch server PASSED 2026-10-22, SQ-OF-12; eating and brewing: in game) after a restart, hold a Glistering Melon Slice in survival with a full hunger bar and
   eat it: AppleSkin shows 4 hunger / 4.8 saturation (same as a Golden Melon Slice), no effect is applied. It still
   brews Healing in a brewing stand. `logs/kubejs/startup.log` has `[food values] 2 foods copied` and no warning.
-- [ ] **FO-30 Seasoning page:** after installing the Creative Common jar and restarting, `logs/latest.log` has
-  `[jei] Seasoning page: 2 page(s), moved 1 crafting and 65 mixing recipe(s)` and `[jei] hid 66 seasoning recipe(s)`
-  (counts may differ if Create: The Salt recipes are removed). Press U on Salt: a Seasoning tab with two pages
-  (crafting table, mechanical mixer); the Crafting tab no longer shows the "food + salt" page. R on Cooked Beef: the
-  Mixing tab has no cooked beef + salt mix; the Seasoning pages show only cooked beef -> salted cooked beef.
+- [ ] **FO-30 Flavor page:** after installing the Creative Delight jar and restarting, `logs/latest.log` has
+  `[jei] Flavor page: 21 page(s), moved 20 crafting and 284 mixing recipe(s)` and `[jei] hid 285 flavor recipe(s)`
+  (counts may differ if Create: The Salt recipes are removed). Press U on Salt: a Flavor tab, with two salt pages
+  (crafting table, mechanical mixer) among the flavor pages; the Crafting tab no longer shows the "food + salt" page. R on Cooked Beef: the
+  Mixing tab has no cooked beef + salt mix; the Flavor pages show cooked beef -> salted cooked beef.
 - [ ] **FO-31 still crafts, off switch:** cooked beef + salt in the grid still gives salted cooked beef, and a basin
-  under a mixer still salts it. Set `[jei] seasoningCategory = false` in `config/creativeengineering-common.toml`,
-  rejoin: no Seasoning tab, salting back on the Crafting and Mixing tabs.
+  under a mixer still salts it. Add `seasoning` to `[jei] pagesOff` in `config/creativecompat-common.toml`,
+  rejoin: no Flavor tab, salting back on the Crafting and Mixing tabs.
 - [ ] **FO-32 Spice of Life defaults in a new world** (scratch server PASSED 2026-10-22, SQ-CF-01, with the same
   file through the deploy's `defaultconfigs`; the 2026-10-27 movement speed milestone fix (1.1.05) is SQ-CF-02, not run; left: one single-player world, client): create a new world: its
   `serverconfig/solapplepie-server.toml` has `minFoodsToActivate = 10`, `resetOnDeath = true`, `queueSize = 256`

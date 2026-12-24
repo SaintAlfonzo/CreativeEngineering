@@ -144,7 +144,7 @@ do {"jei_search": "salt layer", "expect": "(?=.*[ ,]vintagedelight:salt(,|$))"}
 do {"jei_search": "hamimelon", "expect": " n 0 first"}
 do [{"jei_search": "cantaloupe", "expect": "[ ,]fruitsdelight:hamimelon(,|$)"}, {"tooltip_text": "fruitsdelight:hamimelon", "expect": " 0: *(§.)*Cantaloupe *$"}]
 do [{"jei_search": "mini cantaloupe", "expect": "[ ,]delightful:cantaloupe(,|$)"}, {"tooltip_text": "delightful:cantaloupe", "expect": " 0: *(§.)*Mini Cantaloupe *$"}]
-do {"jei_search": "cantaloupe popsicle", "expect": " n 1 first delightful:cantaloupe_popsicle$"}
+do {"jei_search": "cantaloupe popsicle", "expect": " n 2 first delightful:cantaloupe_popsicle,displaydelight:df_plated_cantaloupe_popsicle$"}
 do {"jei_search": "cantaloupe slice", "expect": " n 1 first delightful:cantaloupe_slice$"}
 do {"jei_search": "azalea flowers", "expect": "(?=.*[ ,]immersive_weathering:azalea_flowers(,|$))"}
 do {"jei_search": "azalea flowers", "reject": "[ ,](twigs:azalea_flowers)(,|$)"}

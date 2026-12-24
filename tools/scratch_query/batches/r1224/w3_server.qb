@@ -1,0 +1,39 @@
+# r1224 wave 3: server halves of product bugs found by the client wave
+@@section 1
+@@title r1224 wave 3: client wave product fixes, server half
+@@phase server
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/smoothies.md
+@@family server/player/food
+@@feature smoothies
+
+## SQ-SMO-12 | Drinking a Mixed Berry Smoothie gives the effects stored by its craft (textures/sweets #8, SMO-05)
+@group A
+@commands a survival bot drinks a Mixed Berry Smoothie with two stored effects, then one with an empty list
+@pass Shrinking and Night Vision are on the bot after the first; neither after the second; no script error
+@fails `storedEffects` in Creative Delight's smoothies.js reads the stack's tag
+> forceload add 240000 37000 240015 37015
+sleep 2
+> pbot spawn smo12 240008.5 -60 37008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to smo12 30
+sleep 2
+> clear smo12
+> effect clear smo12
+> item replace entity smo12 weapon.mainhand with creativedelight:mixed_berry_smoothie{SmoothieEffects:"fruitsdelight:shrinking|1600|0;minecraft:night_vision|800|0"}
+> pbot eat smo12 main
+sleep 4
+> cdevtest player smo12
+expect verb=player name=smo12 effects=\S*fruitsdelight:shrinking
+expect verb=player name=smo12 effects=\S*minecraft:night_vision
+> effect clear smo12
+> item replace entity smo12 weapon.mainhand with creativedelight:mixed_berry_smoothie{SmoothieEffects:""}
+> pbot eat smo12 main
+sleep 4
+> execute if entity @a[name=smo12,nbt={ActiveEffects:[{"forge:id":"fruitsdelight:shrinking"}]}] run say SMO12 stale effect
+reject SMO12 stale effect
+reject smoothies\.js.*(Error|error)
+> pbot remove smo12
+> forceload remove 240000 37000 240015 37015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)

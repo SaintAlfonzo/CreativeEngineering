@@ -39,7 +39,9 @@ import java.util.Set;
  * {"click": {"x": gx, "y": gy} | {"px": wx, "py": wy}, "button": 0}  raw click, GUI or window pixels
  * {"press": "escape" | "e" | "enter" | "key.inventory" ..., "shift": false}
  *                                                        a key: to the open screen (keyPressed / keyReleased), or with
- *                                                        no screen through the key mapping (escape = pause menu)
+ *                                                        no screen through the key mapping (escape = pause menu);
+ *                                                        "own": true presses a mapping on a key of its own, for one
+ *                                                        whose default key another mapping shares
  * </pre>
  */
 final class Widgets {
@@ -255,7 +257,7 @@ final class Widgets {
 				}
 				case "press" -> {
 					if (ticks == 0) {
-						press(mc, o.get("press").getAsString(), Steps.bool(o, "shift"));
+						press(mc, o.get("press").getAsString(), Steps.bool(o, "shift"), Steps.bool(o, "own"));
 						return false;
 					}
 					return ticks >= 3;
@@ -293,7 +295,9 @@ final class Widgets {
 			}
 		}
 
-		private void press(Minecraft mc, String name, boolean shift) {
+		private void press(Minecraft mc, String name, boolean shift, boolean own) {
+			// Curios drops its key press while the window has no focus, and a capture client mostly has none
+			mc.setWindowActive(true);
 			String n = name.trim().toLowerCase(Locale.ROOT);
 			KeyMapping mapping = null;
 			for (KeyMapping km : mc.options.keyMappings) if (km.getName().equals(name)) mapping = km;
@@ -303,8 +307,8 @@ final class Widgets {
 			} catch (IllegalArgumentException e) {
 				key = InputConstants.UNKNOWN;
 			}
-			if (mapping != null && key == InputConstants.UNKNOWN && mc.screen == null) {
-				pressUnbound(mapping);
+			if (mapping != null && (own || key == InputConstants.UNKNOWN) && mc.screen == null) {
+				pressSpare(mapping);
 				return;
 			}
 			if (key == InputConstants.UNKNOWN) throw new Steps.StepFailed("press: unknown key " + name);
@@ -343,15 +347,16 @@ final class Widgets {
 			ForgeHooksClient.onScreenKeyReleasedPost(s, key, 0, mods);
 		}
 
-		/** A mapping without a key (a mod's unbound default) gets F25 for this one press. */
-		private void pressUnbound(KeyMapping mapping) {
+		/** A mapping without a key (a mod's unbound default), or one that shares its key, gets F25 for this one press. */
+		private void pressSpare(KeyMapping mapping) {
 			InputConstants.Key spare = InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_F25);
+			InputConstants.Key before = mapping.getKey();
 			mapping.setKey(spare);
 			KeyMapping.resetMapping();
 			KeyMapping.click(spare);
-			mapping.setKey(InputConstants.UNKNOWN);
+			mapping.setKey(before);
 			KeyMapping.resetMapping();
-			note = "mapping click " + mapping.getName() + " (unbound)";
+			note = "mapping click " + mapping.getName() + " (spare key)";
 		}
 	}
 }

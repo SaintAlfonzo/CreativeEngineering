@@ -72,27 +72,23 @@ do {"wait": 10}
 do {"screen_info": true}
 shot keg_empty_gui
 do {"widgets": true}
-look AL-78: the container slot (right of the four inputs, under the arrow) shows a gray tankard outline; AL-55: no black and purple anywhere; the READ widgets list has the recipe book button (index for the next run)
-do {"click_widget": {"class": "ImageButton", "n": 0}}
-do {"wait": 5}
-shot keg_recipe_book
+look AL-78: the container slot (right of the four inputs, under the arrow) shows a gray tankard outline; AL-55: no black and purple anywhere
 do {"screen": "close"}
 do {"look": {"from": "3008 101.62 3001", "at": "3008 100 3004"}}
 do {"use": "block"}
 do {"wait": 10}
-do {"hover": {"anchor": "gui", "x": 16, "y": 35}}
-shot keg_beer_tank_tooltip
+shot keg_beer_tank_tooltip hover=525,218
 do {"screen": "close"}
 do {"wait": "jei"}
-do {"screen": "jei_recipes:brewinandchewin:beer"}
+do [{"screen": "jei_recipes:brewinandchewin:beer"}, {"wait": 5}, {"jei_tab": "brewinandchewin:fermenting"}, {"wait": 5}]
 shot jei_beer_fermenting
-do {"hover": {"anchor": "center", "x": 40, "y": 0}}
-shot jei_beer_result_hover
+shot jei_beer_result_hover hover=525,175
 do {"screen": "close"}
-do {"screen": "jei_recipes:brewinandchewin:flaxen_cheese_wheel"}
+do [{"screen": "jei_recipes:brewinandchewin:flaxen_cheese_wheel"}, {"wait": 5}, {"jei_tab": "brewinandchewin:aging"}, {"wait": 5}]
 shot jei_flaxen_cheese
 do {"screen": "close"}
-look AL-43: recipe book shot shows the keg recipes; AL-50: the tank tooltip (hover at the fluid gauge, gui x 16 y 35; move the hover if the shot misses it) lists Tipsy and Intoxication; AL-38 / AL-49: the beer page has ferment and pour parts, the result-tank hover lists Tipsy and Intoxication (move the hover onto the tank if it missed), the cheese page is an aging page with no effect lines; AL-55: no missing texture in any shot
+# no recipe book: the pack removes it (alcohol.md 10.3)
+look AL-50: the tank tooltip lists Tipsy and Intoxication; AL-38 / AL-49: the beer page has ferment and pour parts, the result-tank hover lists Tipsy and Intoxication (move the hover onto the tank if it missed), the cheese page is an aging page with no effect lines; AL-55: no missing texture in any shot
 > fill 3000 99 3000 3015 104 3015 minecraft:air
 > forceload remove 3000 3000 3031 3031
 do {"macro": "clean_shot_end"}
@@ -297,7 +293,7 @@ look AL-71: the AppleSkin food / saturation preview icons are offset differently
 ## CQ-AL-06 | coaster: Display Delight foods drawn as models, WTHIT coaster lines, an old Vinery wine kept
 @group client
 @commands coaster with Hamburger, Bacon and Eggs, Cake Slice, Taco placed by right-clicks (shot); coaster beer, beer, apple (WTHIT shot), sneak-use with an empty hand (put away, WTHIT shot); an empty coaster (WTHIT shot); a coaster set with a Vinery wine in its NBT (shot), right-click it, read the inventory
-@pass AL-92: the four foods drawn with their Display Delight models at about bowl size, none flat, none past the tray. AL-94: WTHIT "Coaster: 3 / 4", "2x Beer", "Apple"; after the sneak-use "Coaster: 3 / 4 (put away)"; empty "Coaster: 0 / 4". AL-95: the old wine stays on the coaster, drawn flat, and a right-click gives it back (inventory holds `vinery:jellie_wine`). AL-52 (sneak half): note what the sneak-use did to a coaster holding a Display Delight food
+@pass AL-92: the four foods drawn with their Display Delight models at about bowl size, none flat, none past the tray. AL-94: WTHIT "Coaster: 3 / 4", "2x Beer", "Apple"; after the sneak-use "Coaster: 3 / 4 (put away)"; empty "Coaster: 0 / 4". AL-95: the old wine stays on the coaster, drawn with its bottle model, and a right-click gives it back (inventory holds `vinery:jellie_wine`). AL-52 (sneak half): note what the sneak-use did to a coaster holding a Display Delight food
 @fails models: `CoasterBlockEntityRenderer.parseModels` and the Display Delight model json list; WTHIT: `WthitCoaster` (Creative Compat), `[coaster] wthit` in creativecompat-common.toml; old contents: `CoasterBlockEntity.canPlace` must not eject existing items
 @from AL-92 AL-94 AL-95 AL-52
 do {"macro": "clean_shot"}
@@ -307,8 +303,8 @@ do {"macro": "clean_shot"}
 > setblock 3260 100 3004 brewinandchewin:coaster
 > setblock 3264 100 3004 brewinandchewin:coaster
 > setblock 3268 100 3004 brewinandchewin:coaster
-> setblock 3260 100 3008 brewinandchewin:coaster{Items:[{Slot:0b,id:"vinery:jellie_wine",Count:1b}]}
-do {"look": {"from": "3260 101.62 3002", "at": "3260 100 3004"}}
+> setblock 3260 100 3008 brewinandchewin:coaster[size=1]{Items:[{Slot:0b,id:"vinery:jellie_wine",Count:1b}]}
+do {"look": {"from": "3260 101.62 3002", "at": "3260 100.03 3004"}}
 do {"wait": "chunks"}
 > item replace entity @s hotbar.0 with farmersdelight:hamburger
 do {"slot": 0}
@@ -324,14 +320,15 @@ do {"wait": 10}
 shot coaster_foods
 look AL-92: four foods with their Display Delight models, bowl size, none flat or sticking past the tray
 > item replace entity @s hotbar.0 with minecraft:air
-do {"key": "shift"}
-do {"use": "block"}
+do [{"look": {"from": "3260 101.62 3003.6", "at": "3260 100.03 3004.65"}}, {"fly": false}, {"wait": 10}]
+do {"walk": 3, "keys": "sneak use", "after": 4}
+do {"look": {"from": "3260 101.62 3002", "at": "3260 100.03 3004"}}
 do {"wait": 10}
 shot coaster_foods_sneak
 > data get block 3260 100 3004
-look AL-52: note what the sneak-use did (coaster put away, or a food taken)
+look AL-52: the sneak-use took all four foods, the empty coaster stands (placeable_food.md, owner 2026-12-11)
 > item replace entity @s hotbar.0 with brewinandchewin:beer
-do {"look": {"from": "3264 101.62 3002", "at": "3264 100 3004"}}
+do {"look": {"from": "3264 101.62 3002", "at": "3264 100.03 3004"}}
 do {"use": "block"}
 > item replace entity @s hotbar.0 with brewinandchewin:beer
 do {"use": "block"}
@@ -340,22 +337,29 @@ do {"use": "block"}
 > item replace entity @s hotbar.0 with minecraft:air
 do {"wait": 10}
 shot wthit_coaster_3
-do {"key": "shift"}
-do {"use": "block"}
+# a sneak-use takes every item since 2026-12-11 (placeable_food.md, PL-17): a put-away coaster only stands in old worlds
+> setblock 3264 100 3004 minecraft:air
+> setblock 3264 100 3004 brewinandchewin:coaster[size=3,invisible=true]{Items:[{Slot:0b,id:"brewinandchewin:beer",Count:1b},{Slot:1b,id:"brewinandchewin:beer",Count:1b},{Slot:2b,id:"minecraft:apple",Count:1b}]}
+do {"wait": 10}
+> execute if block 3264 100 3004 brewinandchewin:coaster[invisible=true] run say AL06 put away
+expect \] AL06 put away$
 do {"wait": 10}
 shot wthit_coaster_put_away
-do {"look": {"from": "3268 101.62 3002", "at": "3268 100 3004"}}
+do {"look": {"from": "3268 101.62 3002", "at": "3268 100.03 3004"}}
 do {"wait": 10}
 shot wthit_coaster_empty
 look AL-94: WTHIT body "Coaster: 3 / 4", "2x Beer", "Apple"; then "Coaster: 3 / 4 (put away)"; the empty one "Coaster: 0 / 4"
-do {"look": {"from": "3260 101.62 3006", "at": "3260 100 3008"}}
+do {"look": {"from": "3260 101.62 3006", "at": "3260 100.03 3008"}}
 do {"wait": 10}
 shot old_wine_on_coaster
-do {"use": "block"}
-do {"wait": 5}
+# creative mode takes the drink without giving it
+> clear @s
+> gamemode survival @s
+do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
 > clear @s vinery:jellie_wine 0
 expect (Found|found) 1 match|1 (item|matching)
-look AL-95: the wine stands on the coaster (flat item) before the click; the clear reply counts one jellie wine in the inventory after it
+look AL-95: the wine stands on the coaster (its bottle model, AL-91) before the click; the clear reply counts one jellie wine in the inventory after it
+> gamemode creative @s
 > clear @s
 > fill 3256 99 3000 3271 104 3015 minecraft:air
 > forceload remove 3256 3000 3287 3031

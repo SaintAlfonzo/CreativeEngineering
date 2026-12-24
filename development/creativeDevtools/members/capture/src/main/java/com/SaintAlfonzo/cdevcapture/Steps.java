@@ -486,9 +486,10 @@ final class Steps {
 	private static Method selectTab;
 
 	/**
-	 * {@code inventory}, {@code creative:<tab>}, {@code jei_recipes:<id>}, {@code jei_uses:<id>}, {@code jei_category:<uid>},
+	 * {@code inventory}, {@code creative:<tab>}, {@code jei_recipes:<id>}, {@code jei_none:<id>} (no recipe page may open for it),
+	 * {@code jei_uses:<id>}, {@code jei_category:<uid>},
 	 * {@code close}. A jei id may be {@code fluid:<id>} (a fluid's recipes or uses); an id with no item but a fluid
-	 * is taken as the fluid; an item id may carry SNBT ({@code jei_recipes:minecraft:potion{Potion:"..."}}). An
+	 * is taken as the fluid; {@code effect:<id>} is an effect's page (JEED); an item id may carry SNBT ({@code jei_recipes:minecraft:potion{Potion:"..."}}). An
 	 * unknown creative tab logs every tab's label and name ({@code READ creative_tab}) before the step fails.
 	 */
 	static class OpenScreen extends Step {
@@ -516,7 +517,7 @@ final class Steps {
 				} else if (what.startsWith("jei_")) {
 					if (!ModList.get().isLoaded("jei")) throw new StepFailed("JEI not loaded");
 					boolean uses = what.startsWith("jei_uses:");
-					if (uses || what.startsWith("jei_recipes:")) {
+					if (uses || what.startsWith("jei_recipes:") || what.startsWith("jei_none:")) {
 						// "fluid:<id>" forces a fluid; an id with no item but a fluid (create:potion) is one too
 						boolean fluid = arg.startsWith("fluid:");
 						String id = fluid ? arg.substring(6) : arg;
@@ -526,6 +527,13 @@ final class Steps {
 						if (brace > 0) {
 							nbt = id.substring(brace);
 							id = id.substring(0, brace);
+						}
+						if (id.startsWith("effect:")) {
+							ResourceLocation eid = new ResourceLocation(id.substring(7));
+							if (!ForgeRegistries.MOB_EFFECTS.containsKey(eid)) throw new StepFailed("no effect " + eid);
+							CaptureJeiPlugin.showEffectRecipes(ForgeRegistries.MOB_EFFECTS.getValue(eid), uses);
+							note = "effect " + eid;
+							return false;
 						}
 						ResourceLocation rl = new ResourceLocation(id);
 						if (!fluid && !ForgeRegistries.ITEMS.containsKey(rl) && ForgeRegistries.FLUIDS.containsKey(rl)) fluid = true;
@@ -545,6 +553,10 @@ final class Steps {
 				return false;
 			}
 			if (what.equals("close")) return mc.screen == null;
+			if (what.startsWith("jei_none:")) {
+				if (screenIs(mc.screen, "mezz.jei.gui.recipes.RecipesGui")) throw new StepFailed("JEI has a recipe page for " + arg);
+				return ticks >= 10;
+			}
 			if (what.startsWith("jei_")) return screenIs(mc.screen, "mezz.jei.gui.recipes.RecipesGui") && ticks >= 3;
 			if (!(mc.screen instanceof AbstractContainerScreen<?>)) return false;
 			if (what.startsWith("creative:") && ticks == 2) {

@@ -1195,3 +1195,6 @@ Gate jar `jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar` (`port_
   without Power Grid the client's registry entry is gone and Create's render tick called `get()`, which threw
   "Registry entry not present: powergrid:electrozapper". Same jar name (`-20`); the handshake refusal is unchanged and
   out of scope. CQ-PWG-67.
+- 2026-12-24 (r1224, CQ-PWG-69): the join still crashed one tick later in `ThermometerItemRenderer.clientTick`. The same
+  guard is now at every pack-wide client hook that reads an entry or the server config: the thermometer tick, the wire
+  cutter check on the use key, Create's arm tick and air current; the chute mixin asks the block's class instead.

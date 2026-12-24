@@ -1,0 +1,1074 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1224 (2026-12-24), client rows for test ids that had none: food, kitchen, diet, JEI pages, Curios panel.
+# Capture-driver client, shared launch, window 1920x1080 at GUI scale 2 (hover points are for that size).
+# Own platforms at y 119, x 102400 + 40 * n, z 0 to 20.
+
+@@section 1
+@@title r1224 client: remaining food, kitchen and screen checks
+@@family client/world/food
+@@feature food
+@@phase client
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@jars creativecommon creativedelight creativecompat creativebrewing creativeatmosphere creativeequipment creativelabels creativedevtools
+@@sources feature_writeup/testing/user_checks.md feature_writeup/mixed_jars.md feature_writeup/wthit_lines.md feature_writeup/barbeques_delight.md feature_writeup/raspberry_pie.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat
+
+## AL-78 | Empty keg: the container slot shows the gray tankard outline
+@family client/screens/food
+@feature alcohol
+@group client
+@client true
+@commands an empty keg opened with an empty hand, shot of its screen
+@pass LOOK: the container slot under the arrow shows a gray tankard outline (alcohol.md 10.16)
+@fails `KegMenu` slot 4 (`createKegContainerSlot`) background sprite not on the block atlas
+@from alcohol.md AL-78, TODO alcohol/brewinport #5
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> gamerule fallDamage false
+> clear @s
+> effect clear @s
+> forceload add 102400 0 102423 23
+do {"wait": 20}
+> fill 102400 119 0 102422 129 22 minecraft:air
+> fill 102400 119 0 102422 119 22 minecraft:smooth_stone
+> tp @s 102411 120 3 0 20
+do {"wait": "chunks"}
+do {"fly": false}
+> setblock 102411 120 8 brewinandchewin:keg[facing=north]
+do {"look": {"from": "102411 121.62 6", "at": "102411 120.4 8"}}
+do {"wait": 10}
+do {"target": true, "expect": "brewinandchewin:keg"}
+do [{"use": "block"}, {"wait": 10}, {"screen_info": true, "expect": "Keg"}]
+do {"slot_item": 4, "expect": "empty"}
+shot keg_empty_gui
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> effect clear @s
+> kill @e[type=minecraft:item,x=102400,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 102400 119 0 102422 129 22 minecraft:air
+> forceload remove 102400 0 102423 23
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look keg_empty_gui: the empty container slot in the middle column shows a gray tankard outline, not a black and purple square
+
+## AL-79 | Keg leftover slot: takes nothing by hand, shift-click empties it to the inventory
+@family client/screens/food
+@feature alcohol
+@group client
+@client true
+@commands a keg with a glass bottle in the leftover slot (block slot 8, menu slot 44); in its screen a dirt block clicked on it, then shift-click
+@pass the bottle is in menu slot 44; a click with dirt leaves it there; shift-click moves it to the inventory; the empty slot refuses the dirt too; LOOK: the slot sits right of the output
+@fails `KegMenu` slot 44 (`REMAINDER_SLOT`, `createKegResultSlot`); the ferment half passed on the server (SQ-OM-01, AL-80)
+@from alcohol.md AL-79, TODO alcohol/brewinport #6
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> gamerule fallDamage false
+> clear @s
+> effect clear @s
+> forceload add 102440 0 102463 23
+do {"wait": 20}
+> fill 102440 119 0 102462 129 22 minecraft:air
+> fill 102440 119 0 102462 119 22 minecraft:smooth_stone
+> tp @s 102451 120 3 0 20
+do {"wait": "chunks"}
+do {"fly": false}
+> setblock 102451 120 8 brewinandchewin:keg[facing=north]{Inventory:{Size:9,Items:[{Slot:8,id:"minecraft:glass_bottle",Count:1b}]}}
+> gamemode survival @s
+> item replace entity @s hotbar.0 with minecraft:dirt 1
+do {"look": {"from": "102451 121.62 6", "at": "102451 120.4 8"}}
+do [{"slot": 5}, {"wait": 10}]
+do {"target": true, "expect": "brewinandchewin:keg"}
+do [{"use": "block"}, {"wait": 10}, {"screen_info": true, "expect": "Keg"}]
+do {"slot_item": 44, "expect": "minecraft:glass_bottle x1"}
+do {"slot_item": 35, "expect": "minecraft:dirt x1"}
+shot leftover_filled
+do [{"click_slot": 35}, {"wait": 3}, {"click_slot": 44}, {"wait": 3}, {"slot_item": 44, "expect": "minecraft:glass_bottle x1"}, {"click_slot": 35}, {"wait": 3}, {"slot_item": 35, "expect": "minecraft:dirt x1"}]
+do [{"click_slot": 44, "shift": true}, {"wait": 5}, {"slot_item": 44, "expect": "empty"}]
+do [{"click_slot": 35}, {"wait": 3}, {"click_slot": 44}, {"wait": 3}, {"slot_item": 44, "expect": "empty"}, {"click_slot": 35}, {"wait": 3}, {"slot_item": 35, "expect": "minecraft:dirt x1"}]
+do {"screen": "close"}
+do {"cmd": "execute if entity @s[nbt={Inventory:[{id:\"minecraft:glass_bottle\",Count:1b}]}]"}
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> effect clear @s
+> kill @e[type=minecraft:item,x=102440,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 102440 119 0 102462 129 22 minecraft:air
+> forceload remove 102440 0 102463 23
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look leftover_filled: the glass bottle sits in a framed slot right of the output slot
+
+## MJ-12 | Every soup and stew in a jar has its own color; corn soup WTHIT line; 12 bayberry bottles fill a jar
+@family client/world/food
+@group client
+@client true
+@commands a full Supplementaries jar of each of the 57 soup soft fluids, ten to a shot; a jar with 2 of 12 corn soup, crosshair on it; 12 Bayberry Soup bottles used on an empty jar
+@pass the 12th bottle fills the jar (12 of Bayberry Soup) and 12 glass bottles come back; LOOK: colors as the look line lists, none black, purple-black or gray; WTHIT "Contents: Corn Soup (2 / 12)" (in and out passed on the server: SQ-MJ-01, SQ-MJ-02)
+@fails the soft fluid file of that soup (`tools/gen_soup_soft_fluids.py`, `COLOR_OVERRIDE`); WTHIT line: `WthitHolderContents`
+@from mixed_jars.md MJ-11 MJ-12 MJ-14; user_checks.md CQ-VP-03 CQ-OLD-03, TODO dishes/ingredients #13
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> gamerule fallDamage false
+> clear @s
+> effect clear @s
+> forceload add 102480 0 102503 23
+do {"wait": 20}
+> fill 102480 119 0 102502 129 22 minecraft:air
+> fill 102480 119 0 102502 119 22 minecraft:smooth_stone
+> tp @s 102491 120 3 0 20
+do {"wait": "chunks"}
+do {"fly": false}
+> fill 102480 119 8 102502 124 8 minecraft:white_concrete
+> fill 102480 120 6 102502 123 7 minecraft:air
+> fill 102486 121 7 102496 121 7 minecraft:white_concrete
+> setblock 102495 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:acacia_blossom_soup",Count:12}}
+> setblock 102493 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:adzuki_stew",Count:12}}
+> setblock 102491 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:bell_pepper_soup",Count:12}}
+> setblock 102489 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:blazing_chili",Count:12}}
+> setblock 102487 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:bone_broth",Count:12}}
+> setblock 102495 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:carrot_soup",Count:12}}
+> setblock 102493 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:cavern_explorer_stew",Count:12}}
+> setblock 102491 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:miso_with_bamboo_sprouts",Count:12}}
+> setblock 102489 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:corn_soup",Count:12}}
+> setblock 102487 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:creamy_onion_soup",Count:12}}
+do [{"look": {"from": "102491 121.62 2", "at": "102491.5 121.5 7.5"}}, {"wait": 15}]
+shot soups_1 hide=hand,crosshair
+> fill 102480 120 6 102502 123 7 minecraft:air
+> fill 102486 121 7 102496 121 7 minecraft:white_concrete
+> setblock 102495 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:fig_chicken_stew",Count:12}}
+> setblock 102493 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:noodle_soup",Count:12}}
+> setblock 102491 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:sinigang",Count:12}}
+> setblock 102489 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:strider_moss_stew",Count:12}}
+> setblock 102487 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:chorus_stew",Count:12}}
+> setblock 102495 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:endermite_stew",Count:12}}
+> setblock 102493 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:bayberry_soup",Count:12}}
+> setblock 102491 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:broccoli_soup",Count:12}}
+> setblock 102489 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:cacciatore",Count:12}}
+> setblock 102487 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:cauliflower_soup",Count:12}}
+do [{"look": {"from": "102491 121.62 2", "at": "102491.5 121.5 7.5"}}, {"wait": 15}]
+shot soups_2 hide=hand,crosshair
+> fill 102480 120 6 102502 123 7 minecraft:air
+> fill 102486 121 7 102496 121 7 minecraft:white_concrete
+> setblock 102495 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:garlic_chicken_stew",Count:12}}
+> setblock 102493 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:turnip_beef_stew",Count:12}}
+> setblock 102491 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:pickle_soup",Count:12}}
+> setblock 102489 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:ghostly_chili",Count:12}}
+> setblock 102487 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:oatmeal",Count:12}}
+> setblock 102495 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:cactus_chili",Count:12}}
+> setblock 102493 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:cactus_soup",Count:12}}
+> setblock 102491 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:calamari_soup",Count:12}}
+> setblock 102489 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:bat_soup",Count:12}}
+> setblock 102487 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:cave_soup",Count:12}}
+do [{"look": {"from": "102491 121.62 2", "at": "102491.5 121.5 7.5"}}, {"wait": 15}]
+shot soups_3 hide=hand,crosshair
+> fill 102480 120 6 102502 123 7 minecraft:air
+> fill 102486 121 7 102496 121 7 minecraft:white_concrete
+> setblock 102495 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:insect_stew",Count:12}}
+> setblock 102493 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:creamy_morel_soup",Count:12}}
+> setblock 102491 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:potato_soup",Count:12}}
+> setblock 102489 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:pufferfish_broth",Count:12}}
+> setblock 102487 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:red_soup",Count:12}}
+> setblock 102495 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:tomato_egg_soup",Count:12}}
+> setblock 102493 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:shrimp_stew",Count:12}}
+> setblock 102491 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:glow_squid_stew",Count:12}}
+> setblock 102489 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:fish_egg_noodle_soup",Count:12}}
+> setblock 102487 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:amberveil_stew",Count:12}}
+do [{"look": {"from": "102491 121.62 2", "at": "102491.5 121.5 7.5"}}, {"wait": 15}]
+shot soups_4 hide=hand,crosshair
+> fill 102480 120 6 102502 123 7 minecraft:air
+> fill 102486 121 7 102496 121 7 minecraft:white_concrete
+> setblock 102495 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:aurorasoup",Count:12}}
+> setblock 102493 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:glimmeringchowder",Count:12}}
+> setblock 102491 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:guardiansoup",Count:12}}
+> setblock 102489 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:slimestew",Count:12}}
+> setblock 102487 122 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:shulker_soup",Count:12}}
+> setblock 102495 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:enderman_gristle_stew",Count:12}}
+> setblock 102493 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:dragon_breath_and_chorus_soup",Count:12}}
+> setblock 102491 120 7 supplementaries:jar{FluidHolder:{Fluid:"supplementaries:baked_cod_stew",Count:12}}
+> setblock 102489 120 7 supplementaries:jar{FluidHolder:{Fluid:"supplementaries:beef_stew",Count:12}}
+> setblock 102487 120 7 supplementaries:jar{FluidHolder:{Fluid:"supplementaries:chicken_soup",Count:12}}
+do [{"look": {"from": "102491 121.62 2", "at": "102491.5 121.5 7.5"}}, {"wait": 15}]
+shot soups_5 hide=hand,crosshair
+> fill 102480 120 6 102502 123 7 minecraft:air
+> fill 102486 121 7 102496 121 7 minecraft:white_concrete
+> setblock 102495 122 7 supplementaries:jar{FluidHolder:{Fluid:"supplementaries:fish_stew",Count:12}}
+> setblock 102493 122 7 supplementaries:jar{FluidHolder:{Fluid:"supplementaries:pumpkin_soup",Count:12}}
+> setblock 102491 122 7 supplementaries:jar{FluidHolder:{Fluid:"supplementaries:sopa_de_macaco",Count:12}}
+> setblock 102489 122 7 supplementaries:jar{FluidHolder:{Fluid:"supplementaries:vegetable_soup",Count:12}}
+> setblock 102487 122 7 supplementaries:jar{FluidHolder:{Fluid:"moonlight:beetroot_soup",Count:12}}
+> setblock 102495 120 7 supplementaries:jar{FluidHolder:{Fluid:"moonlight:mushroom_stew",Count:12}}
+> setblock 102493 120 7 supplementaries:jar{FluidHolder:{Fluid:"moonlight:rabbit_stew",Count:12}}
+do [{"look": {"from": "102491 121.62 2", "at": "102491.5 121.5 7.5"}}, {"wait": 15}]
+shot soups_6 hide=hand,crosshair
+> fill 102480 120 6 102502 123 7 minecraft:air
+> setblock 102491 120 7 supplementaries:jar{FluidHolder:{Fluid:"creativedelight:corn_soup",Count:2}}
+do [{"look": {"from": "102491 121.62 5", "at": "102491 120.2 7"}}, {"wait": 10}, {"target": true, "expect": "supplementaries:jar"}]
+shot wthit_corn
+> setblock 102491 120 7 minecraft:air
+> setblock 102491 120 7 supplementaries:jar
+> gamemode survival @s
+> clear @s
+> item replace entity @s hotbar.0 with fruitsdelight:bayberry_soup 12
+do [{"slot": 0}, {"wait": 10}, {"target": true, "expect": "supplementaries:jar"}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": 5}]
+> data get block 102491 120 7 FluidHolder
+expect has the following block data: (?=.*creativedelight:bayberry_soup)(?=.*Count: 12)
+> clear @s minecraft:glass_bottle 0
+expect CMD /clear @s minecraft:glass_bottle 0 -> 12
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> effect clear @s
+> kill @e[type=minecraft:item,x=102480,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 102480 119 0 102502 129 22 minecraft:air
+> forceload remove 102480 0 102503 23
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look soups_1 top row left to right then bottom row: acacia blossom soup #d6cba0, adzuki stew #862d2f, bell pepper soup #7d200e, blazing chili #9a2c12, bone broth #c8b48a, carrot soup #e58401, cavern explorer stew #2c6c64, miso with bamboo sprouts #648539, corn soup #f1c74d, creamy onion soup #cb8e24; soups_2 top row left to right then bottom row: fig chicken stew #966752, noodle soup #c59333, sinigang #a8763e, strider moss stew #662c32, chorus stew #9a6aa0, endermite stew #4a3a5c, bayberry soup #83183f, broccoli soup #adc285, cacciatore #ba3d00, cauliflower soup #d9bc98; soups_3 top row left to right then bottom row: garlic chicken stew #b97f49, turnip beef stew #4e2719, pickle soup #e3bf74, ghostly chili #4e160c, oatmeal #b29a7c, cactus chili #951418, cactus soup #5b5617, calamari soup #1f4b6a, bat soup #41312f, cave soup #4c3b2a; soups_4 top row left to right then bottom row: insect stew #3f413c, creamy morel soup #504028, potato soup #dd8800, pufferfish broth #bf821f, red soup #a32111, tomato egg soup #dd8811, shrimp stew #b16d3f, glow squid stew #1d6844, fish egg noodle soup #57851e, amberveil stew #1f4434; soups_5 top row left to right then bottom row: aurorasoup #c190ff, glimmeringchowder #673460, guardiansoup #4d6059, slimestew #597747, shulker soup #a14e00, enderman gristle stew #44367c, dragon breath and chorus soup #5d355c, baked cod stew #eccd96, beef stew #713f2d, chicken soup #dea766; soups_6 top row left to right then bottom row: fish stew #b34420, pumpkin soup #e38a1d, sopa de macaco #b6c184, vegetable soup #8a7825, beetroot soup #c93434, mushroom stew #ffad89, rabbit stew #ff904f. Each jar is filled with a liquid close to the hex color listed, none black, purple-black or gray; wthit_corn: WTHIT reads "Contents: Corn Soup (2 / 12)"
+
+## CQ-BBQ2-01 | Skewer names, seasoning lines, plated names, raw skewer pages, Salmon Maki Roll Slice, Large Meals placeable lines
+@family client/tooltips/food
+@group client
+@client true
+@commands tooltip text of the skewers, plated blocks, seasonings, seasoned skewer and Large Meals foods; JEI recipe tabs of the raw and cooked skewers; the 8 raws beside the raw cod skewer in the hotbar
+@pass names and lines as written; every raw has a crafting page and the renamed cooked skewers a Grilling page; LOOK: as the look line says. The combo pages the user check names are gone (combos dropped 2026-11-22)
+@fails names: CD `barbequesdelight` names.js; seasoning lines: `flavors.js`, `FlavorTooltip`; raws: `skewers.js`; placeable line: `placeable_tooltip.js`, `largemeals/placeable.js`
+@from user_checks.md CQ-BBQ2-01, barbeques_delight.md BBQ-34, large_meals.md LGM-21, roll_delight.md ROLL-24, TODO dishes/meals #50
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "farmersdelight:raw_barbecue_stick", "expect": " 0: *Raw Barbecue Skewer *$"}
+do {"tooltip_text": "ends_delight:raw_end_barbecue_stick", "expect": " 0: *Raw End Skewer *$"}
+do {"tooltip_text": "miners_delight:raw_improvised_barbecue_stick", "expect": " 0: *Raw Improvised Skewer *$"}
+do {"tooltip_text": "nethersdelight:raw_nether_skewer", "expect": " 0: *Raw Nether Skewer *$"}
+do {"tooltip_text": "oceanic_delight:raw_seafood_skewer", "expect": " 0: *Raw Seafood Skewer *$"}
+do {"tooltip_text": "veggiesdelight:raw_turnip_mutton_skewer", "expect": " 0: *Raw Turnip Mutton Skewer *$"}
+do {"tooltip_text": "endersdelight:raw_crispy_skewer", "expect": " 0: *Raw Crispy Skewer *$"}
+do {"tooltip_text": "hostiledelight:raw_caveskewer", "expect": " 0: *Raw Cave Skewer *$"}
+do {"tooltip_text": "farmersdelight:barbecue_stick", "expect": " 0: *Barbecue Skewer *$"}
+do {"tooltip_text": "ends_delight:end_barbecue_stick", "expect": " 0: *End Skewer *$"}
+do {"tooltip_text": "miners_delight:improvised_barbecue_stick", "expect": " 0: *Improvised Skewer *$"}
+do {"tooltip_text": "displaydelight:plated_barbecue_stick", "expect": " 0: *Plated Barbecue Skewer *$"}
+do {"tooltip_text": "displaydelight:edd_plated_end_barbecue_stick", "expect": " 0: *Plated End Skewer *$"}
+do {"tooltip_text": "roll_delight:amazing_salmon_roll_slice", "expect": " 0: *Salmon Maki Roll Slice *$"}
+do {"tooltip_text": "barbequesdelight:cumin_powder", "expect": "Cumin: \\+2 saturation"}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:cumin\"]}", "expect": "Cumin: \\+2 saturation"}
+do {"tooltip_text": "barbequesdelight:pepper_powder", "expect": "Pepper: \\+2 saturation, eaten fast"}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:pepper\"]}", "expect": "Pepper: \\+2 saturation, eaten fast"}
+do {"tooltip_text": "barbequesdelight:chili_powder", "expect": "Chili: \\+2 saturation, edible when full, 1 heart of burn damage"}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:chili\"]}", "expect": "Chili: \\+2 saturation, edible when full, 1 heart of burn damage"}
+do {"tooltip_text": "barbequesdelight:honey_mustard_sauce", "expect": "Honey Mustard: \\+2 saturation, effect chance x2, effect duration /2"}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:honey_mustard\"]}", "expect": "Honey Mustard: \\+2 saturation, effect chance x2, effect duration /2"}
+do {"tooltip_text": "barbequesdelight:buffalo_sauce", "expect": "Buffalo: \\+2 saturation, 1 heart of burn damage, effect duration /2, effect level \\+1"}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:buffalo\"]}", "expect": "Buffalo: \\+2 saturation, 1 heart of burn damage, effect duration /2, effect level \\+1"}
+do {"tooltip_text": "barbequesdelight:barbeque_sauce", "expect": "Barbeque: \\+2 saturation, effect duration x2"}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:barbeque\"]}", "expect": "Barbeque: \\+2 saturation, effect duration x2"}
+do {"tooltip_text": "largemeals:chicken_curry", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:cod_deluxe", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:hearty_lunch", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:mushroom_pot_pie", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:omurice", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:pasta_with_mushroom_sauce", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:potato_soup", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:pufferfish_broth", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:red_soup", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:rice_pudding", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:roasted_mutton_rack", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:sweet_berry_custard", "expect": "Placeable"}
+do {"tooltip_text": "largemeals:tomato_egg_soup", "expect": "Placeable"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:farmersdelight:raw_barbecue_stick"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}, {"wait": 15}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:ends_delight:raw_end_barbecue_stick"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}, {"wait": 15}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:miners_delight:raw_improvised_barbecue_stick"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}, {"wait": 15}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:nethersdelight:raw_nether_skewer"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}, {"wait": 15}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:oceanic_delight:raw_seafood_skewer"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}, {"wait": 15}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:veggiesdelight:raw_turnip_mutton_skewer"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}, {"wait": 15}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:endersdelight:raw_crispy_skewer"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}, {"wait": 15}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:hostiledelight:raw_caveskewer"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}, {"wait": 15}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:farmersdelight:barbecue_stick"}, {"wait": 5}, {"jei_tab": "barbequesdelight:grilling", "expect": "barbequesdelight:grilling"}, {"wait": 15}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:ends_delight:end_barbecue_stick"}, {"wait": 5}, {"jei_tab": "barbequesdelight:grilling", "expect": "barbequesdelight:grilling"}, {"wait": 15}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:miners_delight:improvised_barbecue_stick"}, {"wait": 5}, {"jei_tab": "barbequesdelight:grilling", "expect": "barbequesdelight:grilling"}, {"wait": 15}]
+do {"screen": "close"}
+> gamemode survival @s
+> clear @s
+> item replace entity @s hotbar.0 with farmersdelight:raw_barbecue_stick
+> item replace entity @s hotbar.1 with ends_delight:raw_end_barbecue_stick
+> item replace entity @s hotbar.2 with miners_delight:raw_improvised_barbecue_stick
+> item replace entity @s hotbar.3 with nethersdelight:raw_nether_skewer
+> item replace entity @s hotbar.4 with oceanic_delight:raw_seafood_skewer
+> item replace entity @s hotbar.5 with veggiesdelight:raw_turnip_mutton_skewer
+> item replace entity @s hotbar.6 with endersdelight:raw_crispy_skewer
+> item replace entity @s hotbar.7 with hostiledelight:raw_caveskewer
+> item replace entity @s hotbar.8 with barbequesdelight:raw_cod_skewer
+do [{"screen": "inventory"}, {"wait": 10}]
+shot raws_hotbar
+do {"screen": "close"}
+> clear @s
+> gamemode creative @s
+reject Unknown (item|block)( type)? '
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look raws_hotbar: the first eight hotbar items (the raws) all show the same picture as the ninth, the raw cod skewer
+
+## BBQ-14 | JEI Grilling page: time "each side", no mirrored recipes
+@family client/jei/food
+@group client
+@client true
+@commands JEI recipes of `barbequesdelight:grilled_beef_skewer`, tab `barbequesdelight:grilling`, shot
+@pass the tab is there; LOOK: as the look line says
+@fails `BBQJeiPlugin`, the Grilling category class of the barbeques member
+@from barbeques_delight.md BBQ-14, TODO dishes/meals #62
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:barbequesdelight:grilled_beef_skewer"}, {"wait": 5}, {"jei_tab": "barbequesdelight:grilling", "expect": "barbequesdelight:grilling"}, {"wait": 15}]
+shot grilling hide=hand,crosshair
+shot grilling_time hover=514,188
+do {"screen": "close"}
+do [{"screen": "jei_recipes:barbequesdelight:raw_beef_skewer"}, {"wait": 5}, {"jei_tab": "barbequesdelight:skewering", "expect": "barbequesdelight:skewering"}, {"wait": 15}]
+shot skewering hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look grilling: one page for the Beef Skewer, not the same recipe twice; grilling_time: the hovered output slot's tooltip has a line "Grilling time: N seconds each side" (the output slot is near GUI 514,188: no tooltip means the hover missed); skewering: one page for the Raw Beef Skewer
+
+## BBQ-32 | JEI Skewering page: shield icon beside the lower input, slots on their frames
+@family client/jei/food
+@group client
+@client true
+@commands JEI recipes of `barbequesdelight:raw_beef_skewer`, tab `barbequesdelight:skewering`, shot
+@pass the tab is there; LOOK: as the look line says
+@fails `BBQJeiPlugin`, the Skewering category class of the barbeques member
+@from barbeques_delight.md BBQ-32, TODO dishes/meals #62
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:barbequesdelight:raw_beef_skewer"}, {"wait": 5}, {"jei_tab": "barbequesdelight:skewering", "expect": "barbequesdelight:skewering"}, {"wait": 15}]
+shot skewering hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look skewering: a shield icon (off hand) stands left of the lower input slot, and every item sits centered in its slot frame
+
+## CQ-FO-62 | Flavor page title, garlic and onion popcorn lines, the three powder sprites
+@family client/jei/food
+@group client
+@client true
+@commands JEI uses of Onion Powder, tab `creativedelight:flavor`; tooltip text of garlic + onion popcorn; the three powders in the inventory
+@pass the Flavor tab is there; lines "Garlic: +2 saturation, Speed (0:10)", "Onion: +2 saturation", "Onion + Garlic: +1 saturation"; LOOK: as the look line says
+@fails `compat/jei/FlavorJEI`, lang `creativedelight.jei.flavor`; `food/Flavors`, `FlavorTooltip`; powder textures
+@from user_checks.md CQ-FO-62, TODO food/seasoning #3
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "corn_delight:popcorn", "nbt": "{Flavors:[\"creativedelight:garlic\",\"creativedelight:onion\"]}", "expect": "Garlic: \\+2 saturation, Speed \\(0:10\\)"}
+do {"tooltip_text": "corn_delight:popcorn", "nbt": "{Flavors:[\"creativedelight:garlic\",\"creativedelight:onion\"]}", "expect": "Onion: \\+2 saturation"}
+do {"tooltip_text": "corn_delight:popcorn", "nbt": "{Flavors:[\"creativedelight:garlic\",\"creativedelight:onion\"]}", "expect": "Onion \\+ Garlic: \\+1 saturation"}
+do {"screen": "close"}
+do [{"screen": "jei_uses:creativedelight:onion_powder"}, {"wait": 5}, {"jei_tab": "creativedelight:flavor", "expect": "creativedelight:flavor"}, {"wait": 15}]
+shot flavor_page hide=hand,crosshair
+do {"screen": "close"}
+> gamemode survival @s
+> clear @s
+> item replace entity @s hotbar.0 with creativedelight:onion_powder
+> item replace entity @s hotbar.1 with creativedelight:garlic_powder
+> item replace entity @s hotbar.2 with creativedelight:ghost_pepper_powder
+> item replace entity @s hotbar.3 with barbequesdelight:chili_powder
+do [{"screen": "inventory"}, {"wait": 10}]
+shot powders
+do {"screen": "close"}
+> clear @s
+> gamemode creative @s
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look flavor_page: the JEI page is titled "Flavor" with a crafting table in the catalyst column; powders: hotbar slots 1 to 3 (onion, garlic, ghost pepper powder) show the chili powder shape of slot 4, each in its own color, none a purple-black square
+
+## FO-30 | JEI Flavor page holds the salting; no "food + salt" page in Crafting or Mixing
+@family client/jei/food
+@group client
+@client true
+@commands JEI uses of Salt Dust, Flavor tab; recipes of Cooked Beef; the two `[jei]` lines of `logs/latest.log`
+@pass the log has "Flavor page: N page(s), moved N crafting and N mixing recipe(s)" and "hid N flavor recipe(s)"; Salt Dust has a Flavor tab; LOOK: as the look line says. The page was named Seasoning when FO-30 was written
+@fails `compat/jei/FlavorJEI`; Creative Compat `[jei] pagesOff` holding `seasoning`
+@from food.md FO-30, TODO food/seasoning #8
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+shell grep -E "\[jei\] Flavor page: [0-9]+ page\(s\), moved [1-9][0-9]* crafting and [1-9][0-9]* mixing recipe\(s\)" logs/latest.log
+shell grep -E "\[jei\] hid [1-9][0-9]* flavor recipe\(s\)" logs/latest.log
+do {"screen": "close"}
+do [{"screen": "jei_uses:vintagedelight:salt_dust"}, {"wait": 5}, {"jei_tab": "creativedelight:flavor", "expect": "creativedelight:flavor"}, {"wait": 15}]
+shot salt_flavor hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_uses:vintagedelight:salt_dust"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}, {"wait": 15}]
+shot salt_crafting hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:minecraft:cooked_beef"}, {"wait": 5}, {"jei_tab": true}, {"wait": 15}]
+shot cooked_beef_recipes hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look salt_flavor: Flavor pages with a crafting table and a mechanical mixer, a food plus salt giving the salted food; salt_crafting: no "any food + salt" recipe; the tab list of Cooked Beef in the log: when create:mixing is listed, its page must not be cooked beef + salt
+
+## FO-54 | AppleSkin counts salt and flavor: plain, salted, onion, salted onion popcorn
+@family client/tooltips/food
+@group client
+@client true
+@commands the four popcorns in the hotbar, each hovered in the inventory
+@pass each stack is in its slot; LOOK: the food rows grow as the look line says
+@fails `compat/AppleSkinFlavors` (runs after Salt's own handler); Salt's `Salted` tag
+@from food.md FO-54, TODO food/seasoning #8
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode survival @s
+> clear @s
+> item replace entity @s hotbar.0 with corn_delight:popcorn
+> item replace entity @s hotbar.1 with corn_delight:popcorn{Salted:1b}
+> item replace entity @s hotbar.2 with corn_delight:popcorn{Flavors:["creativedelight:onion"]}
+> item replace entity @s hotbar.3 with corn_delight:popcorn{Salted:1b,Flavors:["creativedelight:onion"]}
+do [{"screen": "inventory"}, {"wait": 10}]
+do {"slot_item": 36, "expect": "corn_delight:popcorn x1"}
+do {"slot_item": 37, "expect": "corn_delight:popcorn x1"}
+do {"slot_item": 38, "expect": "corn_delight:popcorn x1"}
+do {"slot_item": 39, "expect": "corn_delight:popcorn x1"}
+shot plain hover=408,337
+shot salted hover=426,337
+shot onion hover=444,337
+shot salted_onion hover=462,337
+do {"screen": "close"}
+> clear @s
+> gamemode creative @s
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look AppleSkin row of each hovered popcorn: salted shows more hunger or saturation than plain; onion shows plain plus 2 saturation (one icon); salted_onion shows salted plus 2 saturation
+
+## CQ-VTDA-01 | Salt layers grown from inside do not lift the player; Salt Layer, Cheese Mold and jar info pages; nut mash names
+@family client/world/food
+@group client
+@client true
+@commands stand in a 2-layer salt patch, use Salt Dust on it six times, `player_pos` before and after; JEI information pages; tooltip names
+@pass the layer reads 8 and the player's y is 120.25 before and after; the information tab is there for all four; names "Nut Mash", "Nut Mash and Jam Sandwich"; LOOK: the page texts
+@fails `SaltLayerBlock.getCollisionShape` (server half: SQ-W2FP-04); `JEIVintagePlugin` info; member lang
+@from user_checks.md CQ-VTDA-01, vintage_delight.md VTD-81 VTD-82, TODO food/seasoning #7
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> gamerule fallDamage false
+> clear @s
+> effect clear @s
+> forceload add 102520 0 102543 23
+do {"wait": 20}
+> fill 102520 119 0 102542 129 22 minecraft:air
+> fill 102520 119 0 102542 119 22 minecraft:smooth_stone
+> tp @s 102531 120 3 0 20
+do {"wait": "chunks"}
+do {"fly": false}
+> fill 102530 120 7 102532 120 9 vintagedelight:salt[layers=2]
+> tp @s 102531.5 120.25 8.5 0 90
+> gamemode survival @s
+> item replace entity @s hotbar.0 with vintagedelight:salt_dust 6
+do [{"slot": 0}, {"wait": 15}, {"player_pos": true, "expect": " 120\\.25\\d* "}, {"target": true, "expect": "vintagedelight:salt at 102531 120 8"}]
+do [{"use": "block"}, {"wait": 8}]
+do [{"use": "block"}, {"wait": 8}]
+do [{"use": "block"}, {"wait": 8}]
+do [{"use": "block"}, {"wait": 8}]
+do [{"use": "block"}, {"wait": 8}]
+do [{"use": "block"}, {"wait": 8}]
+do {"wait": 20}
+do {"player_pos": true, "expect": " 120\\.25\\d* "}
+> cdevtest state 102531 120 8
+expect verb=state pos=102531,120,8 state="?vintagedelight:salt\[[^\]]*layers=8
+do {"held": true, "reject": "salt_dust"}
+> gamemode creative @s
+do {"tooltip_text": "vintagedelight:nut_mash_jar", "expect": " 0: *Nut Mash *$"}
+do {"tooltip_text": "vintagedelight:pb_j", "expect": " 0: *Nut Mash and Jam Sandwich *$"}
+do {"wait": "jei"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:organic_mash"}, {"wait": 5}, {"jei_tab": "jei:information", "expect": "jei:information"}, {"wait": 15}]
+shot info_organic_mash hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:salt"}, {"wait": 5}, {"jei_tab": "jei:information", "expect": "jei:information"}, {"wait": 15}]
+shot info_salt_layer hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:cheese_mold"}, {"wait": 5}, {"jei_tab": "jei:information", "expect": "jei:information"}, {"wait": 15}]
+shot info_cheese_mold hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:honey_jar"}, {"wait": 5}, {"jei_tab": "jei:information", "expect": "jei:information"}, {"wait": 15}]
+shot info_jar hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> effect clear @s
+> kill @e[type=minecraft:item,x=102520,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 102520 119 0 102542 129 22 minecraft:air
+> forceload remove 102520 0 102543 23
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look info_organic_mash: "Fermented organic mash, used as an enhanced fertilizer or to make compost."; info_salt_layer: grows on an Evaporator with water beside it, up to 8 layers; info_cheese_mold: 4 Cheese Curds set into a Cheese Wheel; info_jar: up to 4 of the same jar fit in one block
+
+## WL-32 | WTHIT "Holding" line: a pot after hot cocoa holds the bucket, an oven the glass bottle, an empty pot shows no line
+@family client/world/food
+@feature wthit_lines
+@group client
+@client true
+@commands hot cocoa from a milk bucket in an FD pot over a campfire; pumpkin muffins from a milk bottle in a lit oven; an empty pot; crosshair on each
+@pass the pot's leftover slots hold a bucket, the oven's a glass bottle; LOOK: the WTHIT lines
+@fails Creative Compat `WthitRemainderBuffer` (`[wthit] remainderBuffer`); no leftover stored: `CookingPotRemainderMixin`
+@from wthit_lines.md WL-32, user_checks.md CQ-OLD-03, TODO cooking/kitchen #3
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> gamerule fallDamage false
+> clear @s
+> effect clear @s
+> forceload add 102560 0 102583 23
+do {"wait": 20}
+> fill 102560 119 0 102582 129 22 minecraft:air
+> fill 102560 119 0 102582 119 22 minecraft:smooth_stone
+> tp @s 102571 120 3 0 20
+do {"wait": "chunks"}
+do {"fly": false}
+> setblock 102566 120 8 minecraft:campfire[lit=true]
+> setblock 102576 120 8 minecraft:campfire[lit=true]
+> setblock 102566 121 8 farmersdelight:cooking_pot{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:milk_bucket",Count:1b},{Slot:1,id:"minecraft:sugar",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:3,id:"minecraft:cocoa_beans",Count:1b}]}}
+> setblock 102576 121 8 farmersdelight:cooking_pot
+> setblock 102571 120 8 minecraft:campfire[lit=true]
+> setblock 102571 121 8 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"farmersdelight:pumpkin_slice",Count:1b},{Slot:1,id:"farmersdelight:pumpkin_slice",Count:1b},{Slot:2,id:"create:wheat_flour",Count:1b},{Slot:3,id:"farmersdelight:milk_bottle",Count:1b},{Slot:4,id:"minecraft:egg",Count:1b},{Slot:5,id:"minecraft:sugar",Count:1b},{Slot:6,id:"creativedelight:muffin_tin",Count:1b},{Slot:8,id:"minecraft:paper",Count:8b}]}}
+do {"wait": 200}
+do {"wait": 200}
+do {"wait": 200}
+do {"wait": 200}
+do {"wait": 200}
+> data get block 102566 121 8
+expect 102566, 121, 8 has the following block data: .*remainder_buffer.*minecraft:bucket
+> data get block 102571 121 8
+expect 102571, 121, 8 has the following block data: .*Remainders: \{.*minecraft:glass_bottle
+do [{"look": {"from": "102566 121.62 6", "at": "102566 121.2 8"}}, {"wait": 15}, {"target": true, "expect": "farmersdelight:cooking_pot"}]
+shot pot_holding
+do [{"look": {"from": "102571 121.62 6", "at": "102571 121.2 8"}}, {"wait": 15}, {"target": true, "expect": "creativedelight:oven"}]
+shot oven_holding
+do [{"look": {"from": "102576 121.62 6", "at": "102576 121.2 8"}}, {"wait": 15}, {"target": true, "expect": "farmersdelight:cooking_pot"}]
+shot pot_empty
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> effect clear @s
+> kill @e[type=minecraft:item,x=102560,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 102560 119 0 102582 129 22 minecraft:air
+> forceload remove 102560 0 102583 23
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look pot_holding: WTHIT has the line "Holding: 1 Bucket"; oven_holding: "Holding: 1 Glass Bottle" (note whether WTHIT's own item line lists the bottle as well); pot_empty: no "Holding" line
+
+## WL-33 | WTHIT red "Waiting: leftover slots full" on a stalled pot; one slot freed, the pot cooks
+@family client/world/food
+@feature wthit_lines
+@group client
+@client true
+@commands an FD pot over a campfire with a bowl and a stick in its leftover slots and hot cocoa from a milk bucket loaded; WTHIT; the stick taken out by `/data`; WTHIT again
+@pass after 300 ticks the milk bucket is still in the pot; with a slot free the cocoa cooks and the bucket is stored; LOOK: the red line, then none
+@fails `CookingPotRemainderMixin.canCook` (`[cooking] stallWhenFull`), Creative Compat `WthitRemainderBuffer`
+@from wthit_lines.md WL-33 (single player half), user_checks.md CQ-OLD-03, TODO cooking/kitchen #3
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> gamerule fallDamage false
+> clear @s
+> effect clear @s
+> forceload add 102600 0 102623 23
+do {"wait": 20}
+> fill 102600 119 0 102622 129 22 minecraft:air
+> fill 102600 119 0 102622 119 22 minecraft:smooth_stone
+> tp @s 102611 120 3 0 20
+do {"wait": "chunks"}
+do {"fly": false}
+> setblock 102611 120 8 minecraft:campfire[lit=true]
+> setblock 102611 121 8 farmersdelight:cooking_pot{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:milk_bucket",Count:1b},{Slot:1,id:"minecraft:sugar",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:3,id:"minecraft:cocoa_beans",Count:1b}]},ForgeCaps:{"creativedelight:remainder_buffer":{Size:2,Items:[{Slot:0,id:"minecraft:bowl",Count:1b},{Slot:1,id:"minecraft:stick",Count:1b}]}}}
+do {"wait": 300}
+> data get block 102611 121 8 Inventory
+expect has the following block data: .*minecraft:milk_bucket
+do [{"look": {"from": "102611 121.62 6", "at": "102611 121.2 8"}}, {"wait": 15}, {"target": true, "expect": "farmersdelight:cooking_pot"}]
+shot pot_waiting
+> data remove block 102611 121 8 ForgeCaps."creativedelight:remainder_buffer".Items[1]
+do {"wait": 300}
+> data get block 102611 121 8 ForgeCaps
+expect has the following block data: .*remainder_buffer.*minecraft:bucket
+> execute if data block 102611 121 8 Inventory.Items[{id:"minecraft:milk_bucket"}] run say WL33 MILK STILL THERE
+reject \] WL33 MILK STILL THERE
+do [{"look": {"from": "102611 121.62 6", "at": "102611 121.2 8"}}, {"wait": 15}, {"target": true, "expect": "farmersdelight:cooking_pot"}]
+shot pot_cooked
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> effect clear @s
+> kill @e[type=minecraft:item,x=102600,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 102600 119 0 102622 129 22 minecraft:air
+> forceload remove 102600 0 102623 23
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look pot_waiting: a red line "Waiting: leftover slots full" and "Holding: 1 Bowl, 1 Stick"; pot_cooked: no red line, "Holding: 1 Bowl, 1 Bucket"
+
+## SN-48 | A hovered bowl still stacks with fresh bowls
+@family client/screens/food
+@feature sticky_notes
+@group client
+@client true
+@commands a bowl hovered in the survival inventory, then put on three fresh bowls
+@pass the slot reads 4 bowls with no NBT, the first slot is empty
+@fails Creative Labels writing NBT on a hovered bowl (sticky_notes.md)
+@from sticky_notes.md SN-48, TODO cooking/kitchen #5
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode survival @s
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:bowl 1
+> item replace entity @s hotbar.1 with minecraft:bowl 3
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"slot": 36}}, {"wait": 20}]
+do {"slot_item": 36, "expect": "36 minecraft:bowl x1$"}
+do [{"click_slot": 36}, {"wait": 3}, {"click_slot": 37}, {"wait": 5}, {"slot_item": 37, "expect": "37 minecraft:bowl x4$"}, {"slot_item": 36, "expect": "empty"}]
+do {"screen": "close"}
+> clear @s
+> gamemode creative @s
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-FCK-01 | Copper Pot tooltip; Copper Pot is a station of the bone broth recipe
+@family client/jei/food
+@group client
+@client true
+@commands tooltip text of the Copper Pot; JEI recipes of Bone Broth, tab `miners_delight:cooking`
+@pass the line "Cooks some of what a Cooking Pot can, only fits 4 ingredients"; the Copper Pot tab lists Bone Broth; LOOK: the pot in the catalyst column
+@fails `kubejs/assets/creativedelight/kubejs/miners_delight/client.js`; the member's Copper Pot JEI category
+@from user_checks.md CQ-FCK-01, TODO cooking/kitchen #32
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "miners_delight:copper_pot", "expect": "Cooks some of what a Cooking Pot can, only fits 4 ingredients"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:farmersdelight:bone_broth"}, {"wait": 5}, {"jei_tab": "miners_delight:cooking", "expect": "miners_delight:cooking"}, {"wait": 15}]
+shot bone_broth_copper_pot hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look bone_broth_copper_pot: the page makes Bone Broth and the catalyst column left of it shows the Copper Pot
+
+## CQ-JT-07 | Concrete hardening page says about 30 s
+@family client/jei/pack
+@feature jei_ordering
+@group client
+@client true
+@commands JEI category `creativecompat:world/concrete_hardening`, shot; the page's source file
+@pass the source holds "Sets after about 30 s" and no other time; LOOK: the page shows it. The measured set time passed on the server (JW-27)
+@fails `kubejs/assets/creativecommon/jei_world/concrete_hardening/manual.json`
+@from user_checks.md CQ-JT-07, TODO jei/jei-coverage #27
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+shell python3 -I -c "import re; t=open('$INST/kubejs/assets/creativecommon/jei_world/concrete_hardening/manual.json').read(); s=set(re.findall(r'about (\d+) s',t)); print(s); raise SystemExit(s!={'30'})"
+do [{"screen": "jei_category:creativecompat:world/concrete_hardening"}, {"wait": 20}, {"screen_info": true, "expect": "RecipesGui"}]
+shot concrete hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look concrete: liquid concrete turning into set concrete with the text "Sets after about 30 s"
+
+## TT-17 | AppleSkin bar on the JEI output slot of bread; tooltip on the crafting table catalyst
+@family client/jei/interface
+@feature tooltips
+@group client
+@client true
+@commands JEI recipes of bread, Crafting tab; the output slot and the catalyst hovered
+@pass the Crafting tab is there; LOOK: as the look line says
+@fails Creative Common `JeiRecipeLayoutTooltipMixin`, `JeiRecipesGuiTooltipMixin`
+@from tooltips.md TT-17, TODO ui/tooltips #4 (CQ-TT-13 stays a draft for the keg tank)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:minecraft:bread"}, {"wait": 5}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting"}, {"wait": 15}]
+shot output hover=525,188
+shot catalyst hover=373,125
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look output: the tooltip of the hovered bread has AppleSkin's hunger and saturation icons; catalyst: the hovered crafting table shows its tooltip. No tooltip in the shot means the hover missed the slot: batch fault
+
+## CQ-RPI-67 | Diet Bonuses picker: a gray line under each effect name, none for Poison Immunity
+@family client/screens/food
+@feature raspberry_pie
+@group client
+@client true
+@commands gate open; the picker at diversity 28, 33 and 63; Night Vision, Speed, Water Breathing, Poison Immunity and Prickly II hovered; the filled slot 1 hovered
+@pass Night Vision is on the player once chosen; LOOK: the lines as the look line says (the lang keys ship in the jar: CQ-LTP-18)
+@fails `EffectScreen.addTagline`, `solraspberrypie.tagline.*` lang keys, taglines in ladder.json
+@from user_checks.md CQ-RPI-67, TODO raspberry-pie-publish #23
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> gamerule fallDamage false
+> clear @s
+> effect clear @s
+> forceload add 102640 0 102663 23
+do {"wait": 20}
+> fill 102640 119 0 102662 129 22 minecraft:air
+> fill 102640 119 0 102662 119 22 minecraft:smooth_stone
+> tp @s 102651 120 3 0 20
+do {"wait": "chunks"}
+do {"fly": false}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival @s
+> effect give @s minecraft:regeneration 120 2
+do [{"fly": false}, {"slot": 0}]
+do {"wait": 10}
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 28
+sleep 1
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}, {"click_widget": "Choose"}, {"wait": 10}]
+# picker order = pool order of defaultconfigs/solraspberrypie/ladder.json at that diversity, 11 to a line, 23 px apart
+shot night_vision hover=265,251
+shot speed hover=334,251
+shot water_breathing hover=495,251
+> solrp diversity set @s 33
+sleep 1
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}, {"click_widget": "Choose"}, {"wait": 10}]
+shot poison_immunity hover=449,274
+> solrp diversity set @s 63
+sleep 1
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}, {"click_widget": "Choose"}, {"wait": 10}]
+shot prickly_2 hover=449,251
+> solrp reset @s
+do {"screen": "close"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival @s
+> effect give @s minecraft:regeneration 120 2
+do [{"fly": false}, {"slot": 0}]
+do {"wait": 10}
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 28
+sleep 1
+do {"screen": "close"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}, {"click_widget": "Choose"}, {"wait": 10}]
+do [{"click_widget": 0}, {"wait": 10}, {"screen": "close"}, {"wait": 10}]
+do {"effects": true, "expect": "minecraft:night_vision"}
+do [{"press": "key.solraspberrypie.open"}, {"wait": 10}]
+shot slot_filled hover=296,242
+do {"screen": "close"}
+> solrp reset @s
+> solrp carrot reset @s
+> gamerule sendCommandFeedback false
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> effect clear @s
+> kill @e[type=minecraft:item,x=102640,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 102640 119 0 102662 129 22 minecraft:air
+> forceload remove 102640 0 102663 23
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look gray line under the name: night_vision and slot_filled "See in the dark"; speed "Move faster"; water_breathing "Breathe underwater"; prickly_2 "Touch harms nearby creatures, tamed and passive exempt"; poison_immunity has no such line; no raw "solraspberrypie.tagline" text. A hover on another effect means the pool order moved: batch fault
+
+## CQ-RPI-41 | Diet Log: one enlarged book, hovers and clicks hit what is under the cursor, no doublePage key
+@family client/screens/food
+@feature raspberry_pie
+@group client
+@client true
+@commands gate open at diversity 30; the Diet Log paged with the arrow and the wheel; a meal and a ladder icon hovered; Diet Bonuses clicked
+@pass raw clicks on the drawn arrow and button work: the button opens the effect screen; the client config has no `doublePage`; LOOK: as the look line says. The book is drawn at `bookScale` 1.4 (1.25 when the test was written)
+@fails `FoodBookScreenMixin` (scale and `mouseClicked` unscale), `DietLogPages.bookScale`
+@from user_checks.md CQ-RPI-41, TODO tooling/scratch-1115-follow-ups #24
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> gamerule fallDamage false
+> clear @s
+> effect clear @s
+> forceload add 102680 0 102703 23
+do {"wait": 20}
+> fill 102680 119 0 102702 129 22 minecraft:air
+> fill 102680 119 0 102702 119 22 minecraft:smooth_stone
+> tp @s 102691 120 3 0 20
+do {"wait": "chunks"}
+do {"fly": false}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> clear @s
+> gamemode survival @s
+> effect give @s minecraft:regeneration 120 2
+do [{"fly": false}, {"slot": 0}]
+do {"wait": 10}
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> solrp diversity set @s 30
+sleep 1
+# the command replaces the eaten meals by one Adjustment entry; two meals for the hover
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 4 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}]
+do [{"wait": "screen:FoodBookScreen"}, {"wait": 10}]
+shot overview
+shot meal_hover hover=420,211
+do [{"click": {"x": 566, "y": 358}}, {"wait": 10}]
+shot ladder_by_arrow
+shot ladder_icon_hover hover=427,226
+do [{"scroll": -1}, {"wait": 10}]
+shot page_3
+do [{"scroll": -1}, {"wait": 10}]
+shot page_4
+do [{"scroll": -1}, {"wait": 10}]
+shot page_5
+do [{"scroll": -1}, {"wait": 10}]
+shot page_6
+do {"assert_screen": "FoodBookScreen"}
+do [{"click": {"x": 480, "y": 421}}, {"wait": 10}, {"assert_screen": "EffectScreen"}]
+do {"screen": "close"}
+shell ! grep -n "doublePage" config/solraspberrypie-client.toml
+shell grep -nE "bookScale = 1\.4$" config/solraspberrypie-client.toml
+> solrp reset @s
+> solrp carrot reset @s
+> gamerule sendCommandFeedback false
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> effect clear @s
+> kill @e[type=minecraft:item,x=102680,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 102680 119 0 102702 129 22 minecraft:air
+> forceload remove 102680 0 102703 23
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look page_5 and page_6: no milestone text is cut off (a long one is drawn a little smaller); one book page at a time (never two side by side), text, icons and the button all the same larger scale; meal_hover: the tooltip names the meal under the cursor, the second or third icon of the grid; ladder_by_arrow: the click turned to the Diet Ladder page; ladder_icon_hover: a tooltip of the second milestone; no page has a "Counting foods" or "Older foods" header
+
+## CQ-RPI-76 | Fleet-Footed view widening: small at fov 0.25, full at 1.0 (still comparison)
+@family client/world/gameplay
+@feature raspberry_pie
+@group client
+@client true
+@commands the Fleet-Footed speed modifier put on by `/attribute` (same UUID, +0.2), standing still; shots without it, with `fov` 0.25, with `fov` 1.0; the config put back
+@pass the reload lines come; LOOK: the widening grows from shot to shot. How it feels while sprint-jumping stays with the owner
+@fails Creative Atmosphere `mobs/FleetFootedFov`, `[fleet_footed] fov`
+@from user_checks.md CQ-RPI-76, TODO food-tuning #55
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear
+> time set noon
+> gamemode creative @s
+> gamerule fallDamage false
+> clear @s
+> effect clear @s
+> forceload add 102720 0 102743 23
+do {"wait": 20}
+> fill 102720 119 0 102742 129 22 minecraft:air
+> fill 102720 119 0 102742 119 22 minecraft:smooth_stone
+> tp @s 102731 120 3 0 20
+do {"wait": "chunks"}
+do {"fly": false}
+> fill 102720 119 18 102742 126 18 minecraft:white_concrete
+> fill 102720 120 18 102720 126 18 minecraft:black_concrete
+> fill 102722 120 18 102722 126 18 minecraft:black_concrete
+> fill 102724 120 18 102724 126 18 minecraft:black_concrete
+> fill 102726 120 18 102726 126 18 minecraft:black_concrete
+> fill 102728 120 18 102728 126 18 minecraft:black_concrete
+> fill 102730 120 18 102730 126 18 minecraft:black_concrete
+> fill 102732 120 18 102732 126 18 minecraft:black_concrete
+> fill 102734 120 18 102734 126 18 minecraft:black_concrete
+> fill 102736 120 18 102736 126 18 minecraft:black_concrete
+> fill 102738 120 18 102738 126 18 minecraft:black_concrete
+> fill 102740 120 18 102740 126 18 minecraft:black_concrete
+> fill 102742 120 18 102742 126 18 minecraft:black_concrete
+> attribute @s minecraft:generic.movement_speed modifier remove 7e0292f2-9434-48d5-a29f-9583af7df29a
+do [{"look": {"from": "102731 121.62 3", "at": "102731 122 18"}}, {"wait": 40}]
+shot plain hide=hand,crosshair
+> attribute @s minecraft:generic.movement_speed modifier add 7e0292f2-9434-48d5-a29f-9583af7df29a fleet 0.2 add
+do {"wait": 40}
+shot fov_025 hide=hand,crosshair
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml fleet_footed fov 1.0
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
+do {"wait": 60}
+shot fov_100 hide=hand,crosshair
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml fleet_footed fov 0.25
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
+> attribute @s minecraft:generic.movement_speed modifier remove 7e0292f2-9434-48d5-a29f-9583af7df29a
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> clear @s
+> effect clear @s
+> kill @e[type=minecraft:item,x=102720,y=115,z=0,dx=23,dy=20,dz=23]
+> fill 102720 119 0 102742 129 22 minecraft:air
+> forceload remove 102720 0 102743 23
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look the wider the view, the smaller the striped wall in the picture: fov_025 slightly smaller than plain (factor 1.25), fov_100 clearly smaller than fov_025 (vanilla's cap, 1.5)
+
+## CSW-109 | Curios panel: all slots in columns beside the inventory, slot names, no cosmetic head slot, a belt opens slots in place
+@family client/screens/gameplay
+@feature curios_slots
+@group client
+@client true
+@commands the Curios screen with nothing worn, two slots hovered; a travel belt put in the belt slot with the screen open and taken out again
+@pass a mask goes to slot 47, straight after Head, so there is no cosmetic head slot; the belt goes in slot 58 with the screen open; LOOK: as the look line says
+@fails Creative Equipment `CuriosContainerColumnsMixin`, `CuriosScreenColumnsMixin`, `compat/CuriosColumns`
+@from user_checks.md CSW-109, curios_slots.md section 3, TODO interface #39, interface #40
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+# on the ground: the platform of the row before it is gone, and a fall downs the player
+> gamemode creative @s
+> tp @s 102720.5 -60 40.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+> clear @s
+> curios clear @s
+> item replace entity @s hotbar.0 with botania:travel_belt
+> item replace entity @s hotbar.1 with simplehats:hockeymask
+# Carry Cats' "drop the cats" key has the same default (G); the key itself once, then the mapping on a key of its own
+do [{"press": "g"}, {"wait": 10}]
+shot g_key
+do {"screen": "close"}
+do [{"press": "key.curios.open.desc", "own": true}, {"wait": "screen:CuriosScreen"}, {"wait": 10}]
+shot panel_empty
+shot head_hover hover=377,203
+shot eyes_hover hover=377,221
+do [{"click_slot": 37, "shift": true}, {"wait": 5}, {"slot_item": 47, "expect": "hockeymask"}]
+do [{"click_slot": 36}, {"wait": 3}, {"click_slot": 58}, {"wait": 10}, {"slot_item": 58, "expect": "travel_belt"}]
+shot belt_in
+do [{"click_slot": 58}, {"wait": 3}, {"click_slot": 36}, {"wait": 10}, {"slot_item": 58, "expect": "empty"}, {"slot_item": 36, "expect": "travel_belt"}]
+shot belt_out
+do {"screen": "close"}
+> curios clear @s
+> clear @s
+> gamemode creative @s
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look g_key: the G key alone opened the Curios screen (no screen: Carry Cats took the key); panel_empty: every slot in columns of up to 8 left of the inventory, 18 px apart, thin gold dividers, one joined wood panel, no scroll bar, icons centered in their slots; head_hover "Head", eyes_hover "Eyes"; belt_in: more slots than panel_empty (quiver, spyglass, two charms) with no gap; belt_out: the same layout as panel_empty

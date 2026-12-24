@@ -35,7 +35,8 @@ ItemEvents.tooltip(e => {
 		// Utility
 		[i.stackable_log, ['A campfire: cooks up to 4 foods and burns 10 minutes; rain can put it out', col.norm],
 			['Add logs to refuel; a shovel or a water bottle puts it out', col.norm]],
-		// Wines
+		// Wines. The apple juice line was Vinery's own until the port, which has no juice lines (item_merges.md 2.5)
+		[i.apple_juice, ['Used to craft Apple Wine and Hard Cider', col.norm]],
 		[i.chorus_wine, ['Makes you wake up in strange places', col.strange]]
 	);
 

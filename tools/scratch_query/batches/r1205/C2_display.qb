@@ -67,6 +67,8 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|no
 @pass DDP-07: flames above the chili, steam above the cocoa (shot); DDP-04 visual half: without the plate the burger sits lower; DDP-11: names "Plated Cave Hamburger", "Plated Bison Burger", "Plated Escargot", "Placed Blazing Chili", "Placed Hot Cocoa" in the tooltips, WTHIT and JEI; icons 3D, no purple-black cube
 @fails "... Block" names: the pack lang override in kubejs/assets/displaydelight/lang not loaded (lang priority); purple cube: the item model parent missing in the port
 @from DDP-07 DDP-11
+@reviewed 2026-12-24
+# 2026-12-24: r1209ff looked over the low plates (old look offset, WTHIT read Stone): each WTHIT shot now has a target step
 do {"macro": "clean_shot"}
 > forceload add 22320 22000 22335 22015
 > fill 22320 100 22000 22335 100 22015 minecraft:stone
@@ -85,15 +87,15 @@ shot chili_cocoa_particles
 do {"look": {"from": "22332 102.4 22004", "at": "22332 101.2 22006"}}
 do {"wait": 10}
 shot hamburger_plate_and_no_plate
-do {"look": {"from": "22322 102.62 22004", "at": "22322 101.2 22006"}}
+do [{"look": {"from": "22322 102.62 22004", "at": "22322 101.05 22006"}}, {"wait": 10}, {"target": true, "expect": "displaydelight:fr_blazing_chili"}]
 shot wthit_blazing_chili
-do {"look": {"from": "22324 102.62 22004", "at": "22324 101.2 22006"}}
+do [{"look": {"from": "22324 102.62 22004", "at": "22324 101.05 22006"}}, {"wait": 10}, {"target": true, "expect": "displaydelight:hot_cocoa"}]
 shot wthit_hot_cocoa
-do {"look": {"from": "22326 102.62 22004", "at": "22326 101.2 22006"}}
+do [{"look": {"from": "22326 102.62 22004", "at": "22326 101.05 22006"}}, {"wait": 10}, {"target": true, "expect": "displaydelight:md_plated_cave_hamburger"}]
 shot wthit_cave_hamburger
-do {"look": {"from": "22328 102.62 22004", "at": "22328 101.2 22006"}}
+do [{"look": {"from": "22328 102.62 22004", "at": "22328 101.05 22006"}}, {"wait": 10}, {"target": true, "expect": "displaydelight:ad_plated_bison_burger"}]
 shot wthit_bison_burger
-do {"look": {"from": "22330 102.62 22004", "at": "22330 101.2 22006"}}
+do [{"look": {"from": "22330 102.62 22004", "at": "22330 101.05 22006"}}, {"wait": 10}, {"target": true, "expect": "displaydelight:abd_plated_escargot"}]
 shot wthit_escargot
 do {"tooltip_text": "displaydelight:md_plated_cave_hamburger", "expect": "0: Plated Cave Hamburger$"}
 do {"tooltip_text": "displaydelight:ad_plated_bison_burger", "expect": "0: Plated Bison Burger$"}

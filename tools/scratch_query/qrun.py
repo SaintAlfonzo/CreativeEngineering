@@ -62,7 +62,7 @@ Batch format (one directive per line, '#' comments, blank lines ignored):
     kjsexpect REGEX / kjsreject REGEX   same against the KubeJS log (logs/kubejs/server.log or client.log); /reload
                                   truncates that file, so put these rows before any /reload
     look TEXT                     a human or agent judges this; the row ends LOOK unless a check FAILed
-    shot NAME [hide=hud,...] [hover=x,y|jei:ID]   client: window screenshot RES/shots/ID_NAME.png (server: ignored); driver only:
+    shot NAME [hide=hud,...] [hover=x,y|jei:ID|effect:N]   client: window screenshot RES/shots/ID_NAME.png (server: ignored); driver only:
                                   hide = capture hide list; hover = the mouse at that GUI position for 2 s before and
                                   during the shot (a hover in an earlier `do` is let go when that `do` ends)
     key KEYS                      client: xdotool key KEYS (e.g. "e", "Escape", "F3+t")
@@ -471,8 +471,9 @@ class DriverClient:
 			cap["hide"] = list(self.shot_hide)
 		steps = [{"capture": cap}]
 		if getattr(self, "shot_hover", None):
-			if isinstance(self.shot_hover, str):   # jei:<id>, an entry of JEI's ingredient list
-				hover = {"jei": self.shot_hover[4:]}
+			if isinstance(self.shot_hover, str):   # jei:<id>, an entry of JEI's ingredient list; effect:<n>, an effect icon
+				k, _, v = self.shot_hover.partition(":")
+				hover = {"jei": v} if k == "jei" else {"effect": int(v)}
 			else:
 				hover = {"anchor": "screen", "x": self.shot_hover[0], "y": self.shot_hover[1]}
 			steps = [{"hover": hover}, {"wait": 40}] + steps
@@ -764,12 +765,12 @@ def run_row(t, row, res, checks=None):
 		elif word == "look":
 			looks.append(arg)
 		elif word == "shot":
-			# `shot NAME [hide=hud,hand,crosshair] [hover=x,y|jei:ID]`: hide goes to the driver's capture step (client_capture.md 2.3)
+			# `shot NAME [hide=hud,hand,crosshair] [hover=x,y|jei:ID|effect:N]`: hide goes to the driver's capture step (client_capture.md 2.3)
 			arg, _, opt = arg.partition(" ")
 			opts = dict(o.split("=", 1) for o in opt.split() if "=" in o)
 			t.shot_hide = [h for h in opts.get("hide", "").split(",") if h]
 			hv = opts.get("hover")
-			t.shot_hover = None if not hv else hv if hv.startswith("jei:") else [float(v) for v in hv.split(",")]
+			t.shot_hover = None if not hv else hv if hv.startswith(("jei:", "effect:")) else [float(v) for v in hv.split(",")]
 			p = os.path.join(res, "shots", f"{row['id']}_{arg}.png")
 			os.makedirs(os.path.dirname(p), exist_ok=True)
 			got = t.shot(p)

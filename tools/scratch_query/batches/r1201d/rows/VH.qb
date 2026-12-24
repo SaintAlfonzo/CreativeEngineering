@@ -302,27 +302,30 @@ bootreject Mixin apply.*failed|Couldn't load tag.*biomesoplenty|Failed to load.*
 look main menu was reached and a world loaded (the driver serves); the bootreject covers the SQ-VH-01 grep on the client log
 ## CQ-VH-02
 @family client/world/mobs
-@group client, Heap
-@commands Stand in the Heap: place flesh, porous flesh, pus bubble, eyebulb, hair; pour blood; wait for the music
-@pass LOOK: textured, no purple-black; blood renders and drips; music plays; no missing-sound warnings naming `biomesoplenty`
+@group client
+@commands In the Nether at 640 100 640 (the blocks' look does not depend on the biome): place flesh, porous flesh, pus bubble, eyebulb, hair; pour blood
+@pass LOOK: textured, no purple-black; blood renders and drips; no missing-sound warnings naming `biomesoplenty`
 @fails `HeapPackResources.ASSETS`
 @reviewed 2026-11-16
-> execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
-waitlog (biomesoplenty:visceral_heap is at|Could not find) 120
-capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute in minecraft:the_nether run tp @s {H1} 100 {H3}
+> execute in minecraft:the_nether run forceload add 636 632 655 648
+> execute in minecraft:the_nether run tp @s 640 100 640
 do {"wait": "chunks"}
-> execute in minecraft:the_nether run fill {H1+2} 99 {H3-2} {H1+12} 99 {H3+2} biomesoplenty:flesh
-> execute in minecraft:the_nether run setblock {H1+3} 100 {H3} biomesoplenty:flesh
-> execute in minecraft:the_nether run setblock {H1+5} 100 {H3} biomesoplenty:porous_flesh
-> execute in minecraft:the_nether run setblock {H1+7} 100 {H3} biomesoplenty:pus_bubble
-> execute in minecraft:the_nether run setblock {H1+9} 100 {H3} biomesoplenty:eyebulb
-> execute in minecraft:the_nether run setblock {H1+11} 100 {H3} biomesoplenty:blood
-do {"look": {"yaw": -90, "pitch": 20}}
+> execute in minecraft:the_nether run fill 637 98 636 654 106 644 minecraft:air
+> execute in minecraft:the_nether run fill 637 99 636 647 99 642 biomesoplenty:flesh
+> execute in minecraft:the_nether run tp @s 642.5 100 636.5
+> execute in minecraft:the_nether run setblock 638 100 640 biomesoplenty:flesh
+> execute in minecraft:the_nether run setblock 640 100 640 biomesoplenty:porous_flesh
+> execute in minecraft:the_nether run setblock 642 100 640 biomesoplenty:pus_bubble
+> execute in minecraft:the_nether run setblock 644 100 640 biomesoplenty:eyebulb
+> execute in minecraft:the_nether run setblock 646 100 640 biomesoplenty:blood
+do {"look": {"yaw": 0, "pitch": 25}}
+> effect give @s minecraft:night_vision 60 0 true
 do {"wait": "60"}
 shot heap_blocks
 shell grep -nE "missing.*sound|Unable to play.*biomesoplenty|biomesoplenty.*sound" logs/latest.log | head -5; true
-look flesh, porous flesh, pus bubble, eyebulb and blood textured (no purple-black), blood renders; the shell prints no missing-sound line naming biomesoplenty; the music: owner ear
+> execute in minecraft:the_nether run forceload remove 636 632 655 648
+> execute in minecraft:overworld run tp @s 0 120 0
+look flesh, porous flesh, pus bubble, eyebulb and blood textured (no purple-black), blood renders; the shell prints no missing-sound line naming biomesoplenty
 ## CQ-VH-03
 @group client, Heap
 @commands Fly generated Heap at chunk borders and biome edges

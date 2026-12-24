@@ -1469,7 +1469,7 @@ if [ -d "$here/world_serverconfig" ]; then
     [ -n "$w" ] || continue
     case "$w" in /*) wd=$w ;; *) wd=$dir/$w ;; esac
     if [ ! -f "$wd/level.dat" ]; then echo "no world in $wd (no level.dat): skipped, defaultconfigs/ covers a new one"; continue; fi
-    mkdir -p "$wd/serverconfig" && cp "$here"/world_serverconfig/* "$wd/serverconfig/" &&
+    mkdir -p "$wd/serverconfig" && cp -R "$here"/world_serverconfig/. "$wd/serverconfig/" &&
       echo "copied world_serverconfig/ -> $wd/serverconfig/"
   done
   [ "$target" = client ] && [ -z "$worlds" ] &&
@@ -1584,7 +1584,11 @@ if (Test-Path -LiteralPath $wsc -PathType Container) {
     if (-not (Test-Path -LiteralPath (Join-Path $wd 'level.dat'))) { "no world in $wd (no level.dat): skipped, defaultconfigs\ covers a new one"; continue }
     $sc = Join-Path $wd 'serverconfig'
     [IO.Directory]::CreateDirectory($sc) | Out-Null
-    foreach ($f in Get-ChildItem -LiteralPath $wsc -File) { [IO.File]::Copy($f.FullName, (Join-Path $sc $f.Name), $true) }
+    foreach ($f in Get-ChildItem -LiteralPath $wsc -File -Recurse) {
+      $to = Join-Path $sc $f.FullName.Substring($wsc.Length + 1)
+      [IO.Directory]::CreateDirectory((Split-Path -Parent $to)) | Out-Null
+      [IO.File]::Copy($f.FullName, $to, $true)
+    }
     "copied world_serverconfig\ -> $sc\"
   }
   if ($Target -eq 'client' -and -not $worlds.Count) {

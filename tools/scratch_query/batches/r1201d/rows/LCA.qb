@@ -19,10 +19,10 @@
 ## CQ-LCA-01
 @group client
 @commands `logs/latest.log` after the title screen: grep `[compartment art]`
-@pass one line, "68 textures built from installed mods" (57 CfB + 11 Incubation), no "sources not found" in the full pack
+@pass one line, "71 textures built from installed mods" (60 CfB, 20 woods x 3, + 11 Incubation), no "sources not found" in the full pack
 @fails `CompartmentArt.bytes` (mod file lookup or vanilla pack)
 @reviewed 2026-11-16
-bootexpect \[compartment art\] 68 textures built from installed mods
+bootexpect \[compartment art\] 71 textures built from installed mods
 bootreject \[compartment art\].*sources not found
 shell grep -n "\[compartment art\]" logs/latest.log | cut -c1-240
 ## CQ-LCA-02

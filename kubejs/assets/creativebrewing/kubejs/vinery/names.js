@@ -8,5 +8,4 @@ ClientEvents.lang('en_us', e => {
 	// Doors cherry door names are absent: the port has no cherry wood set, so those doors are not registered. Vinery's
 	// cider is alcoholic; Farmer's Delight's and Farmer's Respite's keep "Apple Cider"
 	e.renameItem(global.item.apple_cider, 'Hard Cider')
-	e.add('item.vinery.juice.tooltip.item.vinery.apple_juice', 'Used to craft Apple Wine and Hard Cider')
 })

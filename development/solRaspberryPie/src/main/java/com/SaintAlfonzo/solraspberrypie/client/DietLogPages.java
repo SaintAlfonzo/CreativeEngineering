@@ -519,11 +519,17 @@ public final class DietLogPages {
 				// (plan_owner_notes_1119.md ruling 6). Every other row: black reached, gray not.
 				boolean struck = r.kind == Rung.Kind.UNLOCK && got;
 				boolean dark = struck ? r.threshold <= ClientState.state.diversity : got;
-				String text = fontRenderer.plainSubstrByWidth(describe(r).getString(), right(frame) - textX);
+				String text = describe(r).getString();
 				fontRenderer.draw(pose, Icons.num(r.threshold), numX, y + 1, dark ? 0x1E6B2A : 0x777777);
 				// Active buffs (reached rungs other than one-time unlocks) in green (owner notes, round 3).
 				int textColor = !dark ? 0x777777 : r.kind != Rung.Kind.UNLOCK ? 0x1E6B2A : 0x000000;
-				fontRenderer.draw(pose, styled(text, struck), textX, y + 1, textColor);
+				// A text wider than the page is drawn smaller, never cut.
+				float fit = Math.min(1f, (right(frame) - textX) / (float) Math.max(1, fontRenderer.width(text)));
+				pose.pushPose();
+				pose.translate(textX, y + 1 + (1f - fit) * 4f, 0);
+				pose.scale(fit, fit, 1f);
+				fontRenderer.draw(pose, styled(text, struck), 0, 0, textColor);
+				pose.popPose();
 				y += 12;
 			}
 			Layout.end();

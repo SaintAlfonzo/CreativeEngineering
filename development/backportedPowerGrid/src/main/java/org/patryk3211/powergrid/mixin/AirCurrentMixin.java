@@ -56,6 +56,9 @@ public abstract class AirCurrentMixin {
 
     @Inject(method = "rebuild()V", at = @At("TAIL"))
     private void powerGrid$rebuildTail(CallbackInfo ci) {
+        // Creative Engineering: fans rebuild on the client too; a server without Power Grid sends no config and no blocks
+        if(!org.patryk3211.powergrid.collections.ModdedBlocks.ELECTRIC_FAN.isPresent())
+            return;
         var world = source.getAirCurrentWorld();
         var start = source.getAirCurrentPos();
 

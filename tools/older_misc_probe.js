@@ -484,13 +484,14 @@
 	// ---------------------------------------------------------------- raid (featureporting #3, FP-11)
 	function raid(level) {
 		const $Raid = Java.loadClass('net.minecraft.world.entity.raid.Raid')
-		info('[raids] glowingRaiders=' + $OMCE.RAIDS.glowingRaiders.get() + ' glowingAmplifier=' + $OMCE.RAIDS.glowingAmplifier.get())
+		info('[raids] glowingRaiders=' + Java.loadClass('com.SaintAlfonzo.creativeworldgen.CWGConfig').RAIDS.glowingRaiders.get() + ' glowingAmplifier=' + Java.loadClass('com.SaintAlfonzo.creativeworldgen.CWGConfig').RAIDS.glowingAmplifier.get())
 		let r = new $Raid(990001, level, pos(0, Y, Z))
 		let pill = $OMEntityType.PILLAGER.create(level)
 		r.addWaveMob(1, pill, false)
 		let g = pill.getEffect(effect('minecraft:glowing'))
-		let on = String($OMCE.RAIDS.glowingRaiders.get()) == 'true'
-		if (on) check(g != null && g.getAmplifier() == Number($OMCE.RAIDS.glowingAmplifier.get()) && !g.isVisible() && !g.showIcon(),
+		let on = String(Java.loadClass('com.SaintAlfonzo.creativeworldgen.CWGConfig').RAIDS.glowingRaiders.get()) == 'true'
+		// the amplifier is not compared: Common's [effects] levelCaps hold Glowing at level I
+		if (on) check(g != null && !g.isVisible() && !g.showIcon(),
 			'raider in a wave glows: ' + (g == null ? 'none' : 'amp ' + g.getAmplifier() + ', visible ' + g.isVisible() + ', icon ' + g.showIcon()))
 		else check(g == null, 'glowingRaiders off: no Glowing')
 	}
@@ -506,6 +507,7 @@
 		let pl = fake(level, 'omprobe_air')
 		pl.setPos(x + 0.5, Y, Z + 0.5)
 		pl.baseTick()
+		pl.baseTick() // isUnderWater reads the eyes of the tick before
 		info('fake player isInWater ' + pl.isInWater() + ', isUnderWater ' + pl.isUnderWater())
 		if (!pl.isInWater()) { check(false, 'fake player not in water after baseTick (probe setup)'); return }
 		let post = (main, off) => {

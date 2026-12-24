@@ -45,11 +45,11 @@ do {"macro": "clean_shot_end"}
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
-do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0;fruitsdelight:brightening|200|0\"}", "expect": "Shrinking \\(1:20\\)"}
-do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0;fruitsdelight:brightening|200|0\"}", "expect": "Night Vision \\(0:10\\)"}
-do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0;fruitsdelight:brightening|200|0\"}", "expect": "Brightening \\(0:10\\)"}
-do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0;fruitsdelight:brightening|200|0\"}", "reject": "No effects"}
+do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0\"}", "expect": "Shrinking 1 \\(1:20\\)"}
+do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0\"}", "expect": "Night Vision 1 \\(0:10\\)"}
+do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"fruitsdelight:shrinking|1600|0;minecraft:night_vision|200|0\"}", "reject": "No effects"}
 do {"tooltip_text": "creativedelight:mixed_berry_smoothie", "nbt": "{SmoothieEffects:\"\"}", "expect": "No effects"}
+do {"tooltip_text": "creativedelight:blueberry_lemon_smoothie", "reject": "Brightening"}
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}

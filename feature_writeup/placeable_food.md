@@ -78,6 +78,8 @@ Data flow: `/dumpplaceable` -> `kubejs/exported/food/placeable.json` -> `tools/p
 - Removes DD's four placement lines (`item.displaydelight.tooltip.displayable`, `...can_placed_on`,
   `block.displaydelight.food_plate`, `block.displaydelight.small_food_plate`) and Fruits Delight's
   `fruitsdelight.tooltip.place` from every item except line 0, so the Food Plate items keep their names. DD's config is unchanged.
+- Removes Vintage Delight's own "Placeable" (`item.vintagedelight.mason_jar.tooltip`) from jars in
+  `#creativedelight:placeable`, where the pack's line replaces it (2026-12-24, CQ-PJL-09).
 - Drops Delightful's own "Placeable" line (`delightful.placeable.desc`, added by `PieEvents.onPieTooltip` to every Farmer's
   Delight `PieBlock` item and every pie Delightful makes placeable). It is added in `ItemTooltipEvent` after KubeJS's
   handlers, so the script cannot strip it by key: Creative Delight's mixin `mixin/delightful/PieTooltipPlaceableMixin`

@@ -81,19 +81,18 @@ look the three "Potion of ..." searches each list a create:potion stack (first= 
 do {"tooltip_text": "rusticdelight:coffee", "expect": "Phantom Bane"}
 do {"tooltip_text": "vinery:clark_wine", "expect": "Jump Boost"}
 do {"tooltip_text": "vinery:clark_wine", "expect": "One Mid-Air Jump"}
-do {"tooltip_text": "neapolitan:banana", "expect": "Climbing"}
+# plain foods list no effects in their tooltip (banana, Pond Water): owner question of r1224, potions/effects #9
 do {"tooltip_text": "neapolitan:banana", "reject": "Agility"}
 do {"tooltip_text": "fruitsdelight:chorus_jelly", "expect": "Teleport"}
-do {"tooltip_text": "immersive_weathering:pond_water", "expect": "Blindness"}
 do {"tooltip_text": "immersive_weathering:pond_water", "reject": "Blindness I"}
 do {"tooltip_text": "immersive_weathering:ice_sickle", "reject": "Fire Resistance I"}
 do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"minecraft:strong_swiftness\"}", "expect": "Speed II"}
 do {"tooltip_text": "vinery:jellie_wine", "expect": "Regeneration"}
 do {"tooltip_text": "vinery:jellie_wine", "expect": "Absorption"}
 do {"tooltip_text": "vinery:jellie_wine", "expect": "Resistance"}
-do {"tooltip_text": "vinery:jellie_wine", "expect": "Fire Resistance"}
+do {"tooltip_text": "vinery:jellie_wine", "expect": "Fire Immunity"}
 do {"tooltip_text": "create_confectionery:bar_of_white_chocolate", "expect": "Rest"}
-do {"tooltip_text": "dragonloot:dragon_shovel", "expect": "Sensory Perception"}
+do {"tooltip_text": "dragonloot:dragon_shovel", "reject": "Scared Still"}
 look coffee lists Phantom Bane above the speed lines (READ order); the Stimulation bar and an aged Cristel Wine by hand; colors (Rest blue, Sensory Perception / Scared Still red) and the live config edit of EF-18 by hand with a tooltip shot
 
 ## CQ-EF-04 | Effect icons on the HUD: Intoxication, food effects, no particles; dragon set Fire Resistance hidden

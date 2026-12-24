@@ -71,7 +71,7 @@ do {"fly": false}
 > tp @s 99085.5 125 9.5 0 60
 do [{"wait": 8}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}, {"wait": 3}, {"player_pos": true}]
 shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); y=[float(v) for v in re.findall(r'READ player_pos \S+ (\S+) ', L)[-7:]]; up=max(b-a for a,b in zip(y,y[1:])); print('jello y', y, 'largest rise', round(up,2)); sys.exit(0 if up > 0.15 else 1)"
-do [{"look": {"from": "99085 122.62 6.0", "at": "99085 120.5 8"}}, {"wait": 15}]
+do [{"look": {"from": "99085 121.62 6.0", "at": "99085 120.6 8"}}, {"wait": 15}]
 do {"target": true, "expect": "block fruitsdelight:apple_jello_block"}
 shot wthit_jello hide=hand crop=hud:wthit
 do [{"screen": "close"}, {"wait": 3}]
@@ -87,6 +87,7 @@ look wthit_jello: the speed line with the Very Sticky tier
 @group client
 @client true
 @from CQ-PS15B-05
+@absent creativeatmosphere:bamboo_leaves_full (moved from creativecompat; the block dump predates the move)
 @commands oak leaf piles of 1, 3, 6 and 8 layers, Twigs bamboo leaves of 4 and 8 layers; one shot from outside, one each from inside an 8-layer pile and bamboo pile
 @pass LOOK gameplay/blockrunner #16: every height is see-through leaves, the 6 and 8 layer piles not solid; #15: from inside, the pile's leaf faces are seen around the head, no powder-snow-like overlay on the screen
 @fails leaf pile client model wrapper, leafTallTexture MEDIUM (Creative Compat); TREE and HEAVY stay the owner's look
@@ -106,9 +107,13 @@ do {"wait": "chunks"}
 > setblock 99129 120 9 immersive_weathering:oak_leaf_pile[layers=6]
 > setblock 99132 120 9 immersive_weathering:oak_leaf_pile[layers=8]
 > setblock 99135 120 9 twigs:bamboo_leaves[layers=4]
-> setblock 99138 120 9 twigs:bamboo_leaves[layers=8]
+> setblock 99138 120 9 creativeatmosphere:bamboo_leaves_full[layers=8]
 > setblock 99132 121 9 immersive_weathering:oak_leaf_pile[layers=8]
-> setblock 99138 121 9 twigs:bamboo_leaves[layers=8]
+> setblock 99138 121 9 creativeatmosphere:bamboo_leaves_full[layers=8]
+> execute if block 99138 120 9 creativeatmosphere:bamboo_leaves_full[layers=8] run say PS15B05 bamboo full
+expect \] PS15B05 bamboo full$
+reject Unknown block type
+reject does not (accept|have)
 do [{"look": {"from": "99130 123.0 3.0", "at": "99130 120.6 9"}}, {"wait": 15}]
 shot outside hide=hand,crosshair,hud
 > tp @s 99132.5 120 9.5 20 10
@@ -130,8 +135,9 @@ look outside (x rising to the left): 1, 3, 6, 8 layers of oak, 4 and 8 of bamboo
 @group client
 @client true
 @from CQ-PS15B-06
-@commands third person, survival; walk over red concrete powder, Immersive Weathering ash and an iron dust pile layer, a shot right after each walk; then stand 3 s on the powder and a shot
-@pass LOOK gameplay/blockrunner #17: small puffs at the feet in the block's color (red, gray, iron gray) after each walk; none after standing still
+@absent creativeengineering:copper_dust_layer (newer than the block dump)
+@commands third person, survival; walk over red concrete powder, Immersive Weathering ash and a copper dust layer, a shot right after each walk; then stand 3 s on the powder and a shot
+@pass LOOK gameplay/blockrunner #17: small puffs at the feet in the block's color (red, gray, copper) after each walk; none after standing still
 @fails DustParticles.onClientTick, tag creativeatmosphere:dust_particles
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
@@ -143,10 +149,16 @@ do {"wait": 20}
 > fill 99160 119 0 99180 119 20 minecraft:smooth_stone
 > tp @s 99170.5 120 2.5 0 10
 do {"wait": "chunks"}
-> fill 99162 119 1 99165 119 19 minecraft:red_concrete_powder
 > fill 99162 118 1 99178 118 19 minecraft:stone
+> fill 99162 119 1 99165 119 19 minecraft:red_concrete_powder
 > fill 99168 119 1 99171 119 19 immersive_weathering:ash_block
-> fill 99174 120 1 99177 120 19 creativeengineering:copper_dust_pile[layers=2]
+> fill 99174 120 1 99177 120 19 creativeengineering:copper_dust_layer[layers=2]
+do {"wait": 20}
+> execute if block 99164 119 5 minecraft:red_concrete_powder run say PS15B06 powder
+> execute if block 99176 120 5 creativeengineering:copper_dust_layer run say PS15B06 copper
+expect PS15B06 powder
+expect PS15B06 copper
+reject does not (accept|have)
 > gamemode survival @s
 do {"fly": false}
 do [{"press": "v", "shift": true}, {"wait": 5}]
@@ -199,25 +211,29 @@ do {"wait": "chunks"}
 > setblock 99216 119 8 minecraft:grass_block
 > item replace entity @s hotbar.0 with minecraft:shears
 do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main minecraft:shears"}]
-do [{"look": {"from": "99204 121.62 6.0", "at": "99204 119.95 8"}}, {"wait": 10}]
+do [{"look": {"from": "99204 121.62 6.5", "at": "99204 119.95 8.8"}}, {"wait": 10}]
+# the shots of r1224c put the camera 1.27 above the floor: read the eye height
+> execute as @s at @s anchored eyes positioned ^ ^ ^ run summon minecraft:marker ~ ~ ~ {Tags:["cq_eye"]}
+> data get entity @e[type=minecraft:marker,tag=cq_eye,limit=1] Pos
+> kill @e[type=minecraft:marker,tag=cq_eye]
 do {"target": true, "expect": "block minecraft:grass_block"}
 do [{"walk": 2, "keys": "use"}, {"wait": 10}]
 > execute if block 99204 119 8 minecraft:grass_block[fertile=false] run say SHEARED grass_block
 expect \] SHEARED grass_block$
 shot wthit_grass_block crop=hud:wthit
-do [{"look": {"from": "99208 121.62 6.0", "at": "99208 119.95 8"}}, {"wait": 10}]
+do [{"look": {"from": "99208 121.62 6.5", "at": "99208 119.95 8.8"}}, {"wait": 10}]
 do {"target": true, "expect": "block minecraft:mycelium"}
 do [{"walk": 2, "keys": "use"}, {"wait": 10}]
 > execute if block 99208 119 8 minecraft:mycelium[fertile=false] run say SHEARED mycelium
 expect \] SHEARED mycelium$
 shot wthit_mycelium crop=hud:wthit
-do [{"look": {"from": "99212 121.62 6.0", "at": "99212 119.95 8"}}, {"wait": 10}]
+do [{"look": {"from": "99212 121.62 6.5", "at": "99212 119.95 8.8"}}, {"wait": 10}]
 do {"target": true, "expect": "block minecraft:podzol"}
 do [{"walk": 2, "keys": "use"}, {"wait": 10}]
 > execute if block 99212 119 8 minecraft:podzol[fertile=false] run say SHEARED podzol
 expect \] SHEARED podzol$
 shot wthit_podzol crop=hud:wthit
-do [{"look": {"from": "99216 121.62 6.0", "at": "99216 119.95 8"}}, {"wait": 15}]
+do [{"look": {"from": "99216 121.62 6.5", "at": "99216 119.95 8.8"}}, {"wait": 15}]
 shot wthit_plain crop=hud:wthit
 > clear @s
 do [{"screen": "close"}, {"wait": 3}]
@@ -378,7 +394,7 @@ do {"wait": "chunks"}
 > item replace entity @s hotbar.0 with portalgun:portal_gun
 do [{"slot": 0}, {"wait": 3}, {"held": true, "expect": "main portalgun:portal_gun"}]
 do [{"look": {"from": "99364 121.62 9.0", "at": "99364 121.0 13.5"}}, {"wait": 10}]
-do [{"walk": 2, "keys": "attack"}, {"wait": 30}]
+do [{"press": "key.attack"}, {"wait": 30}]
 do [{"look": {"from": "99376 121.62 9.0", "at": "99376 121.0 13.5"}}, {"wait": 10}]
 do [{"walk": 2, "keys": "use"}, {"wait": 30}]
 > execute if entity @e[type=portalgun:custom_portal,distance=..30] run say PORTALS yes
@@ -397,6 +413,7 @@ do [{"walk": 2, "keys": "use"}, {"wait": 30}]
 > tp @s 99364.5 120 10.5 0 0
 do {"wait": 20}
 do [{"walk": 25, "keys": "forward"}, {"player_pos": true}, {"wait": 40}, {"player_pos": true, "expect": "^\\S+ 12[0-3](\\.\\d+)? "}]
+do [{"look": {"yaw": 0, "pitch": 55}}, {"wait": 10}]
 shot after_floor
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml portalgun opaquePortals true
 sleep 3
@@ -422,7 +439,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > forceload remove 99360 0 99380 20
 > gamerule fallDamage true
 do {"macro": "clean_shot_end"}
-look pair: two oval portals on the white wall, the other side seen through both; after_floor: the player standing on the floor, not in it; opaque: a blue and an orange flat disc, nothing seen through
+look pair: two oval portals on the white wall, the other side seen through both; after_floor (looking down after the walk through): the player stands on the floor beside or in front of the portal, not sunk into it; opaque: a blue and an orange flat disc, nothing seen through
 
 ## CQ-PRT-03 | Mirrors: facing pair at most 4 deep, plain glass past 12 blocks, name Mirror (gameplay/tnt-and-portal #22, #13)
 @family client/world/gameplay
@@ -476,7 +493,7 @@ look between: count the nested mirror frames, 4 at most, then plain glass; near5
 @client true
 @from CQ-PRT-01
 @absent creativemagic:dark_fire (a fire block without an item)
-@commands a 4x5 obsidian frame lit with Dark Fire on a platform; shots from 6 blocks in front and behind; `[immersive_portals.fog.nether] enabled = false` live, shot; restored
+@commands a lit Nether scene (colored pillars 4, 8, 16, 24 blocks past the portal, a blue wall at 40, both sides, sea lantern floor rows) with a ready empty frame at the linked spot; a 4x5 obsidian frame lit with Dark Fire on a platform; shots from 6 blocks in front and behind; `[immersive_portals.fog.nether] enabled = false` live, shot; restored
 @pass LOOK #19: the portal surface is tinted purple; #18: the far side is clear for about 8 blocks past the portal and fully fogged by 32; with the fog off the view ends in a hard cut about 2 chunks away
 @fails IPPortalFogMixin, netherViewDistance; no portal: Dark Fire did not light the frame (SQ-PRT-02)
 do [{"screen": "close"}, {"wait": 3}]
@@ -489,12 +506,38 @@ do {"wait": 20}
 > fill 99440 119 0 99460 119 20 minecraft:smooth_stone
 > tp @s 99450.5 120 2.5 0 10
 do {"wait": "chunks"}
-> execute in minecraft:the_nether run forceload add 12415 -16 12447 16
+> execute in minecraft:the_nether run forceload add 12416 -48 12447 63
+do {"wait": 200}
+> execute in minecraft:the_nether run fill 12420 101 -47 12443 109 49 minecraft:air
+> execute in minecraft:the_nether run fill 12420 100 -47 12443 100 49 minecraft:smooth_quartz
+> execute in minecraft:the_nether run fill 12420 100 3 12443 100 3 minecraft:sea_lantern
+> execute in minecraft:the_nether run fill 12420 100 -1 12443 100 -1 minecraft:sea_lantern
+> execute in minecraft:the_nether run fill 12420 100 7 12443 100 7 minecraft:sea_lantern
+> execute in minecraft:the_nether run fill 12420 100 -5 12443 100 -5 minecraft:sea_lantern
+> execute in minecraft:the_nether run fill 12420 100 13 12443 100 13 minecraft:sea_lantern
+> execute in minecraft:the_nether run fill 12420 100 -11 12443 100 -11 minecraft:sea_lantern
+> execute in minecraft:the_nether run fill 12420 100 21 12443 100 21 minecraft:sea_lantern
+> execute in minecraft:the_nether run fill 12420 100 -19 12443 100 -19 minecraft:sea_lantern
+> execute in minecraft:the_nether run fill 12420 100 29 12443 100 29 minecraft:sea_lantern
+> execute in minecraft:the_nether run fill 12420 100 -27 12443 100 -27 minecraft:sea_lantern
+> execute in minecraft:the_nether run fill 12432 101 5 12432 101 5 minecraft:red_concrete
+> execute in minecraft:the_nether run fill 12432 101 -3 12432 101 -3 minecraft:red_concrete
+> execute in minecraft:the_nether run fill 12430 101 9 12430 102 9 minecraft:lime_concrete
+> execute in minecraft:the_nether run fill 12430 101 -7 12430 102 -7 minecraft:lime_concrete
+> execute in minecraft:the_nether run fill 12434 101 17 12434 103 17 minecraft:yellow_concrete
+> execute in minecraft:the_nether run fill 12434 101 -15 12434 103 -15 minecraft:yellow_concrete
+> execute in minecraft:the_nether run fill 12437 101 25 12437 105 25 minecraft:orange_concrete
+> execute in minecraft:the_nether run fill 12437 101 -23 12437 105 -23 minecraft:orange_concrete
+> execute in minecraft:the_nether run fill 12426 101 41 12442 108 41 minecraft:blue_concrete
+> execute in minecraft:the_nether run fill 12426 101 -39 12442 108 -39 minecraft:blue_concrete
+> execute in minecraft:the_nether run fill 12430 100 1 12433 104 1 minecraft:obsidian
+> execute in minecraft:the_nether run fill 12431 101 1 12432 103 1 minecraft:air
 > fill 99448 120 10 99451 124 10 minecraft:obsidian
 > fill 99449 121 10 99450 123 10 minecraft:air
 > setblock 99449 121 10 creativemagic:dark_fire
 > tp @s 99450 120 3.5 0 0
-do {"wait": 200}
+waitlog Portal Generation Attempted 60
+do {"wait": 500}
 do {"wait": "chunks"}
 do [{"look": {"from": "99449.5 122.0 4.0", "at": "99449.5 122.0 10"}}, {"wait": 40}]
 shot front hide=hand,crosshair,hud
@@ -510,11 +553,14 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-com
 sleep 3
 > cdevreload compat
 do {"wait": 20}
-> execute in minecraft:the_nether run forceload remove 12415 -16 12447 16
 do [{"screen": "close"}, {"wait": 3}]
 > gamemode creative @s
 > fill 99440 119 0 99460 128 20 minecraft:air
+do {"wait": 40}
+expect NetherPortalEntity.*the_nether 12432\.0 102\.5 1\.5
+> execute in minecraft:the_nether run fill 12430 100 1 12433 104 1 minecraft:air
+> execute in minecraft:the_nether run forceload remove 12416 -48 12447 63
 > forceload remove 99440 0 99460 20
 > gamerule fallDamage true
 do {"macro": "clean_shot_end"}
-look front, behind: the Nether through a purple-tinted sheet, near blocks clear, far ones gone in fog; fog_off: the same view without fog, ending in an edge
+look front, behind: the Nether scene through a purple-tinted sheet: the red (4) and lime (8 blocks) pillars clear, the yellow (16) and orange (24) ones fading into fog, no blue wall (40); fog_off: the same view without fog, ending in an edge

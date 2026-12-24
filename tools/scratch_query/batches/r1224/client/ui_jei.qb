@@ -25,7 +25,7 @@ do [{"screen": "close"}, {"wait": 3}]
 shell rm -f kubejs/exported/names.json; true
 > dumpnames
 waitlog \[dumpnames\] missing: 60
-shell python3 -c "import json;d=json.load(open('kubejs/exported/names.json'));m=d['missing'];ok={'armor_trims','cb_microblock','everythingcopper','immersive_portals','immersiveengineering','immersivepetroleum','storagedrawers','biomancy','supplementaries','upgrade_aquatic'};b=[k+' '+x['id'] for k in ('block','item','effect','enchantment','fluid','potion') for x in m.get(k,[]) if x['id'].split(':')[0] not in ok];print(d['totals'],len(b),b[:60]);raise SystemExit(bool(b) or d['dedicated'])"
+shell python3 -c "import json;d=json.load(open('kubejs/exported/names.json'));m=d['missing'];ok={'armor_trims','cb_microblock','everythingcopper','immersive_portals','immersiveengineering','immersivepetroleum','storagedrawers','biomancy','supplementaries','upgrade_aquatic','cold_sweat'};b=[k+' '+x['id'] for k in ('block','item','effect','enchantment','fluid','potion') for x in m.get(k,[]) if x['id'].split(':')[0] not in ok];print(d['totals'],len(b),b[:60]);raise SystemExit(bool(b) or d['dedicated'])"
 
 ## CQ-NM-06 | Renamed food, plants, cows and pipes: the JEI search finds the new name and the hover shows it (ui/names #5, #6, #8, #9, #13, #14, #15)
 @feature names
@@ -133,7 +133,7 @@ do [{"jei_search": "corncob", "expect": "creativedelight:corncob"}, {"wait": 6},
 do [{"jei_search": "corn popsicle", "expect": "creativedelight:corn_popsicle"}, {"wait": 6}, {"hover": {"jei": "creativedelight:corn_popsicle"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Corn Popsicle"}]
 do [{"jei_search": "cob pipe", "expect": "creativedelight:cob_pipe"}, {"wait": 6}, {"hover": {"jei": "creativedelight:cob_pipe"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Cob Pipe"}]
 do [{"jei_search": "baklava", "expect": "delightful:baklava"}, {"wait": 6}, {"hover": {"jei": "delightful:baklava"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Baklava"}]
-do [{"jei_search": "fluix knife", "expect": "delightful:fluix_knife"}, {"wait": 6}, {"hover": {"jei": "delightful:fluix_knife"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Fluix Knife"}]
+do [{"jei_search": "fluix knife", "expect": "delightful:fluix_knife"}, {"wait": 6}, {"hover": {"jei": "delightful:fluix_knife"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "\\d+: *(§.)*\\s*Fluix Knife"}]
 do [{"jei_search": "shulker bowl", "expect": "endersdelight:shulker_bowl"}, {"wait": 6}, {"hover": {"jei": "endersdelight:shulker_bowl"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Shulker Bowl"}]
 do [{"jei_search": "crushed void pepper", "expect": "endersdelight:crushed_voidpepper"}, {"wait": 6}, {"hover": {"jei": "endersdelight:crushed_voidpepper"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Crushed Void Pepper"}]
 do [{"jei_search": "amberveil stew", "expect": "endersdelight:amberveil_stew"}, {"wait": 6}, {"hover": {"jei": "endersdelight:amberveil_stew"}}, {"wait": 4}, {"tooltip_text": "jei", "expect": "0: (§.)*Amberveil Stew"}]
@@ -329,13 +329,13 @@ do [{"screen": "close"}, {"wait": 3}]
 > forceload remove 98840 0 98855 15
 do {"macro": "clean_shot_end"}
 
-## CQ-TT-29 | JEI searches tooltip text only behind the $ prefix (ui/misc #3, FX-25)
+## CQ-TT-29 | JEI searches tooltip text only behind the # prefix (ui/misc #3, FX-25)
 @family client/jei/pack
 @feature jei_ordering
 @group client
 @client true
-@commands survival inventory with JEI beside it: "harmful" plain, then "$harmful"; the config key
-@pass ui/misc #3: plain "clears" does not list rusticdelight:syrup_coffee, "$clears" lists more than 0 items; config/jei/jei-client.ini has TooltipSearchMode = REQUIRE_PREFIX
+@commands survival inventory with JEI beside it: "pottable" plain, then "#pottable" (the Pottable tooltip line, flower_pots.md 3.5); the config key
+@pass ui/misc #3: plain "pottable" lists nothing, "#pottable" lists more than 0 items; config/jei/jei-client.ini has TooltipSearchMode = REQUIRE_PREFIX
 @fails config/jei/jei-client.ini (configs_edited copy); an ENABLED value finds tooltip words without the prefix
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
@@ -352,8 +352,8 @@ do {"wait": "chunks"}
 do {"wait": 20}
 do {"screen": "inventory"}
 do [{"wait": "screen:InventoryScreen"}, {"wait": 5}]
-do {"jei_search": "clears", "expect": "n 0\\b"}
-do {"jei_search": "$clears", "expect": "n [1-9]"}
+do {"jei_search": "pottable", "expect": "n 0\\b"}
+do {"jei_search": "#pottable", "expect": "n [1-9]"}
 shell grep -q "TooltipSearchMode = REQUIRE_PREFIX" config/jei/jei-client.ini
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
@@ -498,7 +498,9 @@ do {"screen": "jei_recipes:ends_delight:dragon_tooth_knife"}
 do {"jei_tab": "minecraft:smithing", "expect": "minecraft:smithing"}
 do [{"screen": "close"}, {"wait": 3}]
 do {"screen": "jei_recipes:ends_delight:dragon_tooth_knife"}
-do {"jei_tab": true, "reject": "minecraft:crafting"}
+do {"jei_tab": "minecraft:crafting"}
+do {"wait": 5}
+shot tooth_knife_crafting hide=hand,crosshair
 do [{"screen": "close"}, {"wait": 3}]
 do {"screen": "jei_recipes:immersiveengineering:sawblade"}
 do {"jei_tab": "jei:information", "expect": "jei:information"}

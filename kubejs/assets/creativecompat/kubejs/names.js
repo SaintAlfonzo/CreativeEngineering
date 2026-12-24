@@ -3,10 +3,10 @@
 ClientEvents.lang('en_us', e => {
 	// Flower pots (feature_writeup/flower_pots.md 3.4): Supplementaries' 3-plant box; Beautify's hanging pot has rich
 	// soil (recipe in creativecompat/kubejs/other/flowers.js; on the ground WTHIT names it Rich Pot, WthitPotContents)
-	e.add('block.supplementaries.flower_box', 'Large Flower Box')
-	e.add('block.beautify.hanging_pot', 'Rich Hanging Pot')
+	e.add('supplementaries', 'block.supplementaries.flower_box', 'Large Flower Box')
+	e.add('beautify', 'block.beautify.hanging_pot', 'Rich Hanging Pot')
 	// Redeco's jar is a terrarium (TODO ui/names #15)
-	e.add('block.redeco.jar', 'Empty Terrarium')
+	e.add('redeco', 'block.redeco.jar', 'Empty Terrarium')
 
 	// Immersive Portals and the Portal Gun ship no names for these entities (WTHIT, /kill, death messages showed raw
 	// keys; plan_portal_gun.md 1). Lang merges per namespace, so each key is filed under its own.

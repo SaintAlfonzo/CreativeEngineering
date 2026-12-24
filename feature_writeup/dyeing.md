@@ -103,7 +103,7 @@ asked about shulker boxes, banners and presents in the TODO row.
 4. **Rusted iron does not wash, oxidized copper does.** S2 takes exposed and weathered Immersive Weathering iron
    back to clean, but not rusted (11 blocks). Waxed rusted only loses the wax.
 5. **Chalk marks** come off with soap (fixed in `UndyedLook`; before they washed to a white mark).
-6. Canvas signs are both a color set (S1) and a text holder (S3); which one soap runs first is not read (DY-04).
+6. Canvas signs are both a color set (S1) and a text holder (S3); soap takes the color first and keeps the text (DY-04, 2026-12-24).
 7. Create sails: soap gives the white sail; shears already cut any sail back to the sail frame (Create), so no fix needed.
 
 ### 2.6 Neither works, both could
@@ -164,7 +164,7 @@ Not soap cases: Botania mossy apothecary (its own block), sandy waystone (a styl
   Record whether the variant is kept.
 - [ ] **DY-03:** dye a Create belt, then right-click it with a water bucket (W1). Record whether the color clears and the
   bucket stays full.
-- [ ] **DY-04:** write on a dyed canvas sign, use soap. Record whether the text is wiped, the sign turns plain, or both.
+- [x] **DY-04:** write on a dyed canvas sign, use soap. *PASSED 2026-12-24 (SQ-DY-02): the sign turns plain and keeps its text.*
 - [ ] **DY-05:** soap a brown Create toolbox holding items, and a red valve handle. Expected: brown toolbox, contents kept;
   copper valve handle. *2026-12-06 scratch server (r1206, SQ-W2G-09): PASS. The text said white toolbox and valve handle until 2026-12-09; section 3.3 and the code (`UndyedLook`) give brown and copper.*
 - [ ] **DY-06:** shear a Create Deco mossy brick, a Quark mossy cobblestone brick and a SecurityCraft reinforced mossy

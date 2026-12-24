@@ -25,9 +25,12 @@ pace 1
 > gamerule doDaylightCycle false
 # BF-FIX r1216e 2026-12-16: the season follows the clock, so the time comes first; the leaves have layers, not persistent;
 # the cow lost its tag at once, so the villager carries the effect
+# r1224: the two apart, on a server that caught up; in one lagging tick the season went back to the clock's
+sleep 15
 > time set 960000
+sleep 5
 > season set MID_AUTUMN
-sleep 4
+sleep 5
 > pbot spawn osb 16010.5 -60 16010.5 minecraft:overworld survival
 > fill 16000 -60 16000 16004 -60 16000 minecraft:air
 > setblock 16000 -60 16000 minecraft:chest{Items:[{Slot:0b,id:"creativeelements:gold_witch_hat",Count:1b},{Slot:1b,id:"cold_sweat:filled_waterskin",Count:1b,tag:{Temperature:-20.0d,"creativeelements:water":1b}}]}

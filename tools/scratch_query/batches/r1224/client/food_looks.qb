@@ -59,7 +59,7 @@ do {"wait": 20}
 do {"jei_search": ""}
 do {"screen": "inventory"}
 do [{"wait": "screen:InventoryScreen"}, {"wait": 10}]
-shot merged_art
+shot merged_art hover=2,2
 do {"slot_item": 9, "expect": " rusticdelight:potato_salad x"}
 do {"slot_item": 27, "expect": " immersive_weathering:azalea_flowers x"}
 do [{"screen": "close"}, {"wait": 3}]
@@ -134,7 +134,7 @@ do {"wait": 20}
 do {"jei_search": ""}
 do {"screen": "inventory"}
 do [{"wait": "screen:InventoryScreen"}, {"wait": 10}]
-shot ingredient_art
+shot ingredient_art hover=2,2
 do {"slot_item": 9, "expect": " create:dough x"}
 do {"slot_item": 44, "expect": " rusticdelight:syrup x"}
 do [{"screen": "close"}, {"wait": 3}]
@@ -209,7 +209,9 @@ do {"wait": 20}
 do {"jei_search": ""}
 do {"screen": "inventory"}
 do [{"wait": "screen:InventoryScreen"}, {"wait": 10}]
-shot jam_smoothie_art
+shot jam_smoothie_art hover=2,2
+do {"tooltip_text": "vintagedelight:mulberry_jam_jar"}
+count tooltip_text vintagedelight:mulberry_jam_jar \d+: .*Placeable$ == 1
 do {"slot_item": 9, "expect": " vintagedelight:ancient_fruit_jam_jar x"}
 do {"slot_item": 44, "expect": " creativedelight:emu_nest x"}
 do [{"screen": "close"}, {"wait": 3}]
@@ -271,7 +273,7 @@ do {"wait": 20}
 do {"jei_search": ""}
 do {"screen": "inventory"}
 do [{"wait": "screen:InventoryScreen"}, {"wait": 10}]
-shot can_art
+shot can_art hover=2,2
 do {"slot_item": 9, "expect": " creativedelight:canned_pear_with_rock_sugar x"}
 do {"slot_item": 31, "expect": " canned_goods:canned_apples x"}
 do [{"screen": "close"}, {"wait": 3}]
@@ -450,12 +452,15 @@ do {"wait": "chunks"}
 > execute if block 98244 120 10 minecraft:attached_melon_stem[east=true,west=false] run say PSF02 melon kept
 > execute if block 98250 120 10 minecraft:attached_pumpkin_stem[east=true,west=false] run say PSF02 pumpkin kept
 > execute if block 98256 120 10 fruitsdelight:attached_hamimelon_stem[east=true,west=false] run say PSF02 cantaloupe kept
-do [{"look": {"from": "98244 124.6 7.6", "at": "98244 120 10"}}, {"wait": 20}]
-shot stem_melon
-do [{"look": {"from": "98250 124.6 7.6", "at": "98250 120 10"}}, {"wait": 20}]
-shot stem_pumpkin
-do [{"look": {"from": "98256 124.6 7.6", "at": "98256 120 10"}}, {"wait": 20}]
-shot stem_cantaloupe
+> setblock 98243 120 10 minecraft:air
+do [{"look": {"from": "98241.0 123.0 10.5", "at": "98244.5 120.2 10.5"}}, {"wait": 20}]
+shot stem_melon hide=hand,crosshair
+> setblock 98249 120 10 minecraft:air
+do [{"look": {"from": "98247.0 123.0 10.5", "at": "98250.5 120.2 10.5"}}, {"wait": 20}]
+shot stem_pumpkin hide=hand,crosshair
+> setblock 98255 120 10 minecraft:air
+do [{"look": {"from": "98253.0 123.0 10.5", "at": "98256.5 120.2 10.5"}}, {"wait": 20}]
+shot stem_cantaloupe hide=hand,crosshair
 expect PSF02 melon kept
 expect PSF02 pumpkin kept
 expect PSF02 cantaloupe kept
@@ -468,7 +473,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > gamerule randomTickSpeed 3
 do {"macro": "clean_shot_end"}
 reject Unknown (item|block)( type)? '|Unknown block type
-look in each shot three bent stems reach the north, east and south fruit, none the west one (left or right in the picture, the side with a gap), no missing-model cube
+look the hand-placed west fruit is taken away after the state check and each camera looks in from the west: a bent stem reaches the north (left), east (far) and south (right) fruit, none reaches toward the camera, no missing-model cube
 
 ## CQ-FAU-03 | Faucet touches a jar, a kettle and a cooking pot; a hung skillet sits flush on all four wall faces
 @group client
@@ -762,11 +767,18 @@ do {"wait": "chunks"}
 > setblock 98489 120 8 displaydelight:fr_blazing_chili
 > setblock 98492 120 8 displaydelight:hot_cocoa
 > setblock 98495 120 8 displaydelight:bnc_cheesy_pasta
-do [{"look": {"from": "98489 121.8 5", "at": "98489 120.2 8"}}, {"wait": 20}]
-do {"wait": 60}
-shot plates_a
+> fill 98485 120 17 98490 120 20 displaydelight:fr_blazing_chili
+> fill 98492 120 17 98497 120 20 displaydelight:hot_cocoa
+do [{"look": {"from": "98489.5 123.0 2.5", "at": "98489.5 120.2 8.5"}}, {"wait": 20}]
+shot plates hide=hand,crosshair
+do [{"look": {"from": "98488.0 122.0 15.0", "at": "98488.0 120.3 19.0"}}, {"wait": 60}]
+shot chili_a hide=hand,crosshair
 do {"wait": 15}
-shot plates_b
+shot chili_b hide=hand,crosshair
+do [{"look": {"from": "98495.0 122.0 15.0", "at": "98495.0 120.3 19.0"}}, {"wait": 60}]
+shot cocoa_a hide=hand,crosshair
+do {"wait": 15}
+shot cocoa_b hide=hand,crosshair
 do [{"look": {"from": "98483 121.8 6", "at": "98483 120 8"}}, {"wait": 20}]
 do {"target": true, "expect": "displaydelight:beef_stew"}
 shot wthit_beef_stew
@@ -779,7 +791,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > gamerule randomTickSpeed 3
 do {"macro": "clean_shot_end"}
 reject Unknown (item|block)( type)? '|Unknown block type
-look Beef Stew bowl, Hamburger on a plate, Blazing Chili with small flames, Hot Cocoa with steam, Cheesy Fish Pasta; particles in at least one of plates_a / plates_b; wthit_beef_stew names "Placed Beef Stew"
+look plates: Beef Stew bowl, Hamburger on a plate, Blazing Chili, Hot Cocoa, Cheesy Fish Pasta; chili_a / chili_b: small flames over some Blazing Chili plates in at least one shot (the particles are random: a block field); cocoa_a / cocoa_b: steam over some cups in at least one shot; wthit_beef_stew names "Placed Beef Stew"
 
 ## CQ-WL-43 | WTHIT lines: growth on hemp, a berry bush, cabbages and the Cantaloupe Stem; the handle line on kettle and pot; Rock Salt Block and Powdered Sugar names
 @group client
@@ -846,12 +858,12 @@ do [{"screen": "close"}, {"wait": 3}]
 > gamerule randomTickSpeed 3
 do {"macro": "clean_shot_end"}
 reject Unknown (item|block)( type)? '|Unknown block type
-look hemp, sweet_berries, cabbages: a "Growth: N%" line; cantaloupe_stem: named Cantaloupe Stem; kettle, cooking_pot: "Punch to toggle handle"; rock_salt: named Rock Salt Block; powdered_sugar: named Powdered Sugar, not Snow
+look hemp, sweet_berries, cabbages: a "Growth: N%" line; cantaloupe_stem: named Cantaloupe Stem; kettle: "Punch to toggle lid" (kitchen.md: the kettle toggles its lid); cooking_pot: "Punch to toggle handle"; rock_salt: named Rock Salt Block; powdered_sugar: named Powdered Sugar, not Snow
 
 ## CQ-BOT-04 | Plants in botany pots: the lemon tree shows its lower half, nothing floats, no missing model
 @group client
 @client true
-@commands four pots filled by real-player uses (soil, then seed); a shot early and after a minute
+@commands four pots filled with soil and seed; a shot early and after a minute
 @pass each pot holds the seed it was given; LOOK: as the look line says (TODO farming/trees #6, farming/crops #36, crops #59)
 @fails `kubejs/data/*/recipes/botanypots/*.json` display block or property
 @from botany_pots.md BOT-06, CQ-BOT-01 (user_checks.md)
@@ -872,32 +884,19 @@ do {"wait": "chunks"}
 > setblock 98566 120 8 botanypots:terracotta_botany_pot
 > setblock 98569 120 8 botanypots:terracotta_botany_pot
 > setblock 98572 120 8 botanypots:terracotta_botany_pot
-do [{"look": {"from": "98563 122 6", "at": "98563 120.2 8"}}, {"wait": 5}]
-> item replace entity @s weapon.mainhand with minecraft:dirt 2
-do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
-> item replace entity @s weapon.mainhand with fruitsdelight:lemon_seeds 2
-do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
-do [{"look": {"from": "98566 122 6", "at": "98566 120.2 8"}}, {"wait": 5}]
-> item replace entity @s weapon.mainhand with minecraft:dirt 2
-do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
-> item replace entity @s weapon.mainhand with veggiesdelight:broccoli_seeds 2
-do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
-do [{"look": {"from": "98569 122 6", "at": "98569 120.2 8"}}, {"wait": 5}]
-> item replace entity @s weapon.mainhand with minecraft:dirt 2
-do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
-> item replace entity @s weapon.mainhand with veggiesdelight:garlic_clove 2
-do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
-do [{"look": {"from": "98572 122 6", "at": "98572 120.2 8"}}, {"wait": 5}]
-> item replace entity @s weapon.mainhand with minecraft:end_stone 2
-do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
-> item replace entity @s weapon.mainhand with ends_delight:chorus_succulent 2
-do [{"wait": 5}, {"use": "block"}, {"wait": 5}]
+# Botany Pots 9 takes soil and seed through its own screen only: the pots are filled by NBT
+> data merge block 98563 120 8 {Inventory:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b},{Slot:1b,id:"fruitsdelight:lemon_seeds",Count:1b}]}}
+> data merge block 98566 120 8 {Inventory:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b},{Slot:1b,id:"veggiesdelight:broccoli_seeds",Count:1b}]}}
+> data merge block 98569 120 8 {Inventory:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b},{Slot:1b,id:"veggiesdelight:garlic_clove",Count:1b}]}}
+> data merge block 98572 120 8 {Inventory:{Items:[{Slot:0b,id:"minecraft:end_stone",Count:1b},{Slot:1b,id:"ends_delight:chorus_succulent",Count:1b}]}}
 > clear @s
 do {"wait": 100}
-do [{"look": {"from": "98567.5 122 5", "at": "98567.5 120.4 8"}}, {"wait": 20}]
+do [{"look": {"from": "98568.0 123.0 3.0", "at": "98568.0 120.4 8.5"}}, {"wait": 20}]
 shot pots_young
-do {"wait": 600}
-do {"wait": 600}
+do {"wait": 300}
+do {"wait": 300}
+do {"wait": 300}
+do {"wait": 300}
 shot pots_later
 > cdevtest be 98563 120 8
 > cdevtest be 98566 120 8
@@ -916,7 +915,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > gamerule randomTickSpeed 3
 do {"macro": "clean_shot_end"}
 reject Unknown (item|block)( type)? '|Unknown block type
-look left to right as seen from the north (mirrored): lemon, broccoli, garlic, chorus succulent; each pot shows a plant standing on its soil in both shots; the lemon tree is not cut off or floating; no purple-black
+look left to right as seen from the north (mirrored): lemon, broccoli, garlic, chorus succulent; the first three pots show a plant standing on its soil in both shots; the chorus succulent pot shows only its End stone (it grows in the End only, botany_pots.md R11); the lemon tree is not cut off or floating; no purple-black
 
 ## CQ-VB-57 | The four Vinery village houses load complete
 @group client

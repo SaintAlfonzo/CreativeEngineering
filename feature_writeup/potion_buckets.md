@@ -218,8 +218,9 @@ recipes)` with N > 0.
 - [x] **PB-18 Bottler tipping:** Bottling Machine with lingering Poison `create:potion` and arrows -> Arrows of Poison, 20
   mB each. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
 - [x] **PB-19 Spout tipping:** Spout with lingering Poison over arrows -> one tipped arrow per 25 mB. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
-- [ ] **PB-20 JEI:** look up Arrow of Poison -> crafting, Bottling Machine and Spout recipes; look up the potion bucket ->
-  crafting, Spout, Bottling Machine; U on it -> drain and Item Drain.
+- [ ] **PB-20 JEI:** look up Arrow of Poison -> one Tipped Arrows page: by hand, Spout, Bottling Machine; look up the
+  Potion Bucket of Swiftness -> one Potion Buckets page: fill and drain by hand, Spout, Item Drain, Bottling Machine (U on
+  it shows the same page).
 - [ ] **PB-21 No noise:** JEI: Arrow of Awkward and Water Potion Bucket have no recipe; Swiftness bucket recipes are
   still there; the `potion bottling done (N recipes)` log count drops.
 - [ ] **PB-22 No-effect bucket:** `/give @s creativeengineering:potion_bucket{Potion:"minecraft:awkward"}`, right-click

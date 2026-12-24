@@ -70,16 +70,20 @@ look each hoe with an area also prints the right-click / break line in its READ 
 
 ## CQ-CR-05 | Seasons on crop tooltips and WTHIT here lines in plains; greenhouse glass; reload of crop_seasons.json
 @group client
-@commands tooltips of the listed seeds and saplings; wheat on farmland in plains, `/season set mid_spring`, `mid_summer`, `mid_winter`, look; glass 5 and 10 blocks above, one to the side; hemp and tobacco in mid_winter
-@pass CR-89: wheat seeds "Fertile: Spring" / "Offseason: Winter, Dry"; tobacco seeds "Fertile: Summer, Dry" / "Offseason: Winter"; glow berries "Fertile: y<0" / "Offseason: y>128"; red grape seeds "Fertile: Temperate biomes" only; no Serene Seasons "Fertile Seasons" line; CR-90: plains wheat green "Fertile here: grows faster" in mid_spring, none in mid_summer, red "Offseason here: grows slower" in mid_winter, gone with glass 5 above; CR-99: glass 10 above in mid_winter -> green "Greenhouse: preventing offseason debuff", one to the side red again, mid_spring with glass red "Greenhouse: preventing fertile season buff", mid_summer none; CR-92 (plains part): hemp and tobacco red "Offseason here" in mid_winter
+@commands tooltips of the listed seeds and saplings; wheat on farmland in plains, `/season set MID_SPRING`, `MID_SUMMER`, `MID_WINTER`, look; glass 5 and 10 blocks above, one to the side; hemp and tobacco in mid_winter
+@pass CR-89: (values of CR-112, CR-115, CR-116) wheat seeds "Fertile: Spring" / "Offseason: Winter, Frozen, Arid"; glow berries "Fertile: y<0" / "Offseason: y>64"; red grape seeds "Fertile: Temperate biomes" / "Offseason: Frozen biomes, Arid biomes"; no Serene Seasons "Fertile Seasons" line; CR-90: plains wheat green "Fertile here: grows faster" in mid_spring, none in mid_summer, red "Offseason here: grows slower" in mid_winter, gone with glass 5 above; CR-99: glass 10 above in mid_winter -> green "Greenhouse: preventing offseason debuff", one to the side red again, mid_spring with glass red "Greenhouse: preventing fertile season buff", mid_summer none; CR-92 (plains part): hemp and tobacco red "Offseason here" in mid_winter
 @fails crop_seasons.json, the season tooltip handler, the WTHIT season line and greenhouse check (Creative Atmosphere)
-@from CR-89 CR-90 CR-92 CR-99
+@from CR-89 CR-90 CR-92 CR-99 CR-112 CR-115 CR-116
+@reviewed 2026-12-24
+# 2026-12-24: r1209ff looked over the wheat (old look offset, WTHIT read Farmland): the target step now proves the
+# crosshair. `season set` takes capital names only. Tooltip values follow the crops #66 redesign.
 do {"tooltip_text": "minecraft:wheat_seeds", "expect": "Fertile: Spring"}
-do {"tooltip_text": "minecraft:wheat_seeds", "expect": "Offseason: Winter, Dry"}
+do {"tooltip_text": "minecraft:wheat_seeds", "expect": "Offseason: Winter, Frozen, Arid"}
 do {"tooltip_text": "minecraft:wheat_seeds", "reject": "Fertile Seasons"}
 do {"tooltip_text": "minecraft:glow_berries", "expect": "Fertile: y<0"}
-do {"tooltip_text": "minecraft:glow_berries", "expect": "Offseason: y>128"}
+do {"tooltip_text": "minecraft:glow_berries", "expect": "Offseason: y>64"}
 do {"tooltip_text": "vinery:red_grape_seeds", "expect": "Fertile: Temperate biomes"}
+do {"tooltip_text": "vinery:red_grape_seeds", "expect": "Offseason: Frozen biomes, Arid biomes"}
 do {"macro": "clean_shot"}
 do {"look": {"from": "12036 103 12196", "at": "12036 101 12200"}}
 do {"wait": "chunks"}
@@ -88,14 +92,16 @@ do {"wait": "chunks"}
 > fill 12032 101 12192 12047 115 12207 minecraft:air
 > setblock 12034 101 12198 minecraft:wheat[age=2]
 > setblock 12040 101 12198 minecraft:wheat[age=2]
-> season set mid_spring
+> season set MID_SPRING
 do {"wait": 20}
 do {"look": {"from": "12034 102.6 12196", "at": "12034 101.3 12198"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:wheat at 12034 101 12198"}
 shot wheat_mid_spring
-> season set mid_summer
+> season set MID_SUMMER
 do {"wait": 20}
 shot wheat_mid_summer
-> season set mid_winter
+> season set MID_WINTER
 do {"wait": 20}
 shot wheat_mid_winter
 > setblock 12034 106 12198 minecraft:glass
@@ -103,6 +109,8 @@ do {"wait": 20}
 shot wheat_winter_glass5
 > setblock 12040 111 12198 minecraft:glass
 do {"look": {"from": "12040 102.6 12196", "at": "12040 101.3 12198"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:wheat at 12040 101 12198"}
 do {"wait": 20}
 shot wheat_winter_glass10
 > setblock 12040 111 12198 minecraft:air
@@ -111,10 +119,10 @@ do {"wait": 20}
 shot wheat_winter_glass_side
 > setblock 12041 111 12198 minecraft:air
 > setblock 12040 111 12198 minecraft:glass
-> season set mid_spring
+> season set MID_SPRING
 do {"wait": 20}
 shot wheat_spring_glass10
-> season set mid_summer
+> season set MID_SUMMER
 do {"wait": 20}
 shot wheat_summer_glass10
 do {"macro": "clean_shot_end"}
@@ -651,34 +659,95 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @feature vine_shearing
 @group client
 @commands shears on a Floral Enchantment poppy vine 4 long, again on the cut vine; a Botania solid vine; the bottom tip of a weeping vine; `[vine_shearing] trimmedLook = false`, F3+T
-@pass VS-01: shear sound, 1 durability, vines below vanish, the cut block trimmed like Quark's cut vine, WTHIT "Sheared, stops growing"; VS-03: a second shear does nothing; VS-04: Botania solid vine trimmed in tinted green, stops spreading; VS-05: weeping tip crop sound, 1 durability, WTHIT "Stopped growing", no growth at high tick speed, bone meal still adds; VS-10: with trimmedLook false the sheared flower vines draw whole
-@fails VineShearing handler (Creative Common), its blockstate property and the trimmed model
+@pass VS-01: 1 durability, vines below vanish, the cut block trimmed like Quark's cut vine, WTHIT "Sheared, stops growing"; VS-03: a second shear does nothing; VS-04: Botania solid vine trimmed in tinted green, stops spreading; VS-05: weeping tip 1 durability, WTHIT "Stopped growing", no growth at high tick speed, bone meal still adds; VS-10: with trimmedLook false the sheared flower vines draw whole
+@fails VineShearing handler (Creative Compat), its `fertile` property, VineShearingClient (trimmed model), WthitSheared
 @sources feature_writeup/vine_shearing.md
-@code development/creativeCommon/src/main
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block
 @from VS-01 VS-03 VS-04 VS-05 VS-10
+@reviewed 2026-12-24
+# r1224 2026-12-24: rewritten. The r1215 FAIL was the row: no block was loaded where the client aimed. Own platform, waits
+# for chunks, and the vines, second shear and look toggle that were left to the hand. The shear sound is not read here.
+do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
-> forceload add 12064 12192 12079 12207
-do {"look": {"from": "12068 104 12196", "at": "12068 103 12200"}}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 101120 0 101140 20
+do {"wait": 20}
+> fill 101120 119 0 101140 128 20 minecraft:air
+> fill 101120 119 0 101140 119 20 minecraft:smooth_stone
+> tp @s 101130.5 120 2.5 0 10
 do {"wait": "chunks"}
-> fill 12064 100 12192 12079 100 12207 minecraft:stone
-> fill 12064 101 12192 12079 110 12207 minecraft:air
-> fill 12066 101 12201 12072 108 12201 minecraft:stone
-> setblock 12068 107 12200 minecraft:weeping_vines_plant
-> setblock 12068 106 12200 minecraft:weeping_vines
-> setblock 12068 108 12200 minecraft:netherrack
+> fill 101122 120 10 101132 124 10 minecraft:stone
+> fill 101124 120 9 101124 123 9 floralench:poppy_vine[south=true]
+> fill 101128 121 9 101128 122 9 botania:solid_vine[south=true]
+> setblock 101135 124 9 minecraft:netherrack
+> setblock 101135 123 9 minecraft:weeping_vines_plant
+> setblock 101135 122 9 minecraft:weeping_vines[age=0]
+> gamemode survival @s
 > item replace entity @s hotbar.0 with minecraft:shears
-do {"slot": 0}
-do {"look": {"from": "12068 104 12197", "at": "12068 106.9 12200"}}
-do {"use": "block"}
-> cdevtest state 12068 106 12200
-do {"look": {"from": "12068 104 12197", "at": "12068 106.9 12200"}}
-shot weeping_tip_sheared
-> cdevtest randomtick 12068 104 12200 12068 108 12200 200
-> cdevtest state 12068 106 12200
-> cdevtest state 12068 105 12200
-do {"held": true}
+do [{"slot": 0}, {"wait": 5}]
+do [{"look": {"from": "101124.5 121.62 6.8", "at": "101124.5 122.5 9.95"}}, {"wait": 15}]
+do {"target": true, "expect": "block floralench:poppy_vine"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 101124 122 9 floralench:poppy_vine[fertile=false] run say VS10 poppy cut
+> execute if block 101124 121 9 minecraft:air if block 101124 120 9 minecraft:air run say VS10 poppy below gone
+> execute if block 101124 123 9 floralench:poppy_vine[fertile=true] run say VS10 poppy above grows
+> execute if entity @s[nbt={SelectedItem:{id:"minecraft:shears",tag:{Damage:1}}}] run say VS10 damage 1
+shot wthit_poppy crop=hud:wthit
+shot poppy_cut hide=hud,hand,crosshair
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if entity @s[nbt={SelectedItem:{id:"minecraft:shears",tag:{Damage:1}}}] run say VS10 second shear nothing
+do [{"look": {"from": "101128.5 121.62 6.8", "at": "101128.5 122.5 9.95"}}, {"wait": 15}]
+do {"target": true, "expect": "block botania:solid_vine"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 101128 122 9 botania:solid_vine[fertile=false] if block 101128 121 9 minecraft:air run say VS10 solid cut
+> execute if entity @s[nbt={SelectedItem:{id:"minecraft:shears",tag:{Damage:2}}}] run say VS10 damage 2
+shot solid_cut hide=hud,hand,crosshair
+do [{"look": {"from": "101135.5 121.62 6.8", "at": "101135.5 122.8 9.5"}}, {"wait": 15}]
+do {"target": true, "expect": "block minecraft:weeping_vines"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 101135 122 9 minecraft:weeping_vines[age=25] run say VS10 tip capped
+> execute if entity @s[nbt={SelectedItem:{id:"minecraft:shears",tag:{Damage:3}}}] run say VS10 damage 3
+shot wthit_weeping crop=hud:wthit
+# the unsheared vine above would spread too
+> fill 101124 122 9 101124 123 9 minecraft:air
+> cdevtest randomtick 101123 120 9 101135 123 9 200
+waitlog verb=randomtick done= 120
+> execute if block 101135 121 9 minecraft:air if block 101135 122 9 minecraft:weeping_vines run say VS10 tip did not grow
+> execute if block 101128 121 9 minecraft:air if block 101127 122 9 minecraft:air if block 101129 122 9 minecraft:air run say VS10 solid did not spread
+> item replace entity @s hotbar.0 with minecraft:bone_meal 4
+do {"wait": 5}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 101135 122 9 minecraft:weeping_vines_plant unless block 101135 121 9 minecraft:air run say VS10 bone meal grows
+> setblock 101124 122 9 floralench:poppy_vine[south=true,fertile=false]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml vine_shearing trimmedLook false
+sleep 5
+do {"reload": true}
+do [{"look": {"from": "101124.5 121.62 6.8", "at": "101124.5 122.5 9.95"}}, {"wait": 15}]
+shot poppy_toggle_off hide=hud,hand,crosshair
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml vine_shearing trimmedLook true
+sleep 5
+do {"reload": true}
+expect \] VS10 poppy cut$
+expect \] VS10 poppy below gone$
+expect \] VS10 poppy above grows$
+expect \] VS10 damage 1$
+expect \] VS10 second shear nothing$
+expect \] VS10 solid cut$
+expect \] VS10 damage 2$
+expect \] VS10 tip capped$
+expect \] VS10 damage 3$
+expect \] VS10 tip did not grow$
+expect \] VS10 solid did not spread$
+expect \] VS10 bone meal grows$
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> fill 101120 119 0 101140 128 20 minecraft:air
+> forceload remove 101120 0 101140 20
+> gamerule fallDamage true
 do {"macro": "clean_shot_end"}
-look the state after the shear carries the pack's sheared / stopped property; after 200 random ticks no weeping vine at 12068 105 12200; the shears lost 1 durability (held line); WTHIT "Stopped growing" in the shot. The poppy vine, Botania vine and the trimmedLook toggle (VS-01, -03, -04, -10) by hand (Floral Enchantment vine ids from `cdevtest reg block ^floralench:`)
+look wthit_poppy: a line "Sheared, stops growing"; wthit_weeping: a line "Stopped growing"; poppy_cut: the lower vine's bottom is trimmed like Quark's cut vine, flowers kept above the cut; solid_cut: the same trimmed look in tinted green; poppy_toggle_off: the sheared poppy vine is drawn whole, not trimmed
 
 ## CQ-SRM-03 | Snow! Real Magic: wading speeds, snowy plants, snowed stairs, overlay, WTHIT names, Rubidium
 @family client/tooltips/gameplay

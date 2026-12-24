@@ -196,7 +196,7 @@ Tooltip draft (item; Creative Common tooltip helper, [tooltips.md](tooltips.md))
 - "Catches small animals: rabbits, chickens, frogs, cats, ducks, crabs and more."
 - "Lures animals within 8 blocks while you are near; catches local animals while left alone."
 - "Right-click a sprung trap to release the catch. 8 uses."
-- Shift: the full catch list by name (from the tag, so it stays in sync).
+- Shift: the full catch list by name (from the tag, so it stays in sync; types that share a name show once).
 
 **Fishing barrel** (`farmingforblockheads:fishing_barrel`, 26.3 only). Recipe `PSP / PNP / PRP`: planks, string,
 nautilus shell, redstone. A barrel with a rod slot and 8 storage slots; it faces water.

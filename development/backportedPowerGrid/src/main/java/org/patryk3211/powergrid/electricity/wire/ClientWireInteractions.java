@@ -154,7 +154,8 @@ public class ClientWireInteractions {
 
     public static boolean cutClearCheck(Minecraft client) {
         var stack = client.player.getMainHandItem();
-        if(!stack.is(ModdedItems.WIRE_CUTTER.get()))
+        // Creative Engineering: no entry on a server without Power Grid, and this runs on every use key press
+        if(!ModdedItems.WIRE_CUTTER.isPresent() || !stack.is(ModdedItems.WIRE_CUTTER.get()))
             return false;
         if(!client.player.isShiftKeyDown())
             return false;

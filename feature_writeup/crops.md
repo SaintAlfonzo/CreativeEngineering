@@ -1759,7 +1759,7 @@ without it). New world, or unexplored chunks; `/locate biome <id>`.
   colonies on them like the grass around (adzuki is rare, 1 in 128 chunks; `/place feature neapolitan:patch_adzuki_sprouts` on humus works).
 - [ ] **CR-68 Swamps and badlands:** Ice Marsh fluvisol carries cranberry/blueberry/sweet berry bushes, Orchid Swamp fluvisol carries melons and
   orchids, badlands vertisol can carry hamimelon. Permafrost never carries any of them.
-- [ ] **CR-69 Bell pepper split [scratch server PASSED 2026-10-22, SQ-CD-01, each color 0.40 to 0.56 / game]:** `/reload` -> the log has `[crop-drops] rewrote 1 of 1 crop tables`. Harvest 30+ ripe
+- [ ] **CR-69 Bell pepper split [scratch server PASSED 2026-10-22, SQ-CD-01, each color 0.40 to 0.56 / game]:** `/reload` -> the log has `[crop-drops] bell peppers: weights 1:1:1 (red:green:yellow), bonus 0.15 / 0.15 / 0.15`. Harvest 30+ ripe
   bell peppers (or `/setblock ~ ~ ~ rusticdelight:bell_peppers[age=7]` then `/loot spawn ~ ~1 ~ mine ~ ~ ~` repeatedly) ->
   red, green and yellow each about a third, roughly 1.45 peppers per harvest. Unripe plants drop only a seed.
 - [ ] **CR-70 Pepper config [game]:** in `config/creativeengineering-common.toml` `[crop_drops.bell_peppers]` set
@@ -1805,18 +1805,21 @@ Needs Creative Common 1.1.04 built 2026-10-30 after 21:40, backportedVinery `-06
 PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the CR-91 growth comparison; CQ-CS-07
 (tooltips, WTHIT) is the client half: PASSED r1101 (2026-11-01).
 
-Since crops #66 (2026-12-11) the values of CR-89, CR-94, CR-95, CR-96 and CR-98 follow the redesign: retest with
-CR-112 to CR-119 (potato is autumn fruit, glow berries off above y 64, mushroom colonies neutral in plains in spring,
+Since crops #66 (2026-12-11) the values of CR-94, CR-95, CR-96 and CR-98 follow the redesign (CR-89 is rewritten to it):
+retest with CR-112 to CR-119 (potato is autumn fruit, glow berries off above y 64, mushroom colonies neutral in plains in spring,
 potato no longer off in a jungle, grapes on the family chain).
 
-- [ ] **CR-89 Tooltips [game]:** wheat seeds "Fertile: Spring" / "Offseason: Winter, Dry"; potato "Fertile: Winter" /
-  "Offseason: Summer, Wet, Dry" on fig sapling, fig and hawberry; potato as wheat; tobacco seeds "Fertile: Summer, Dry" /
-  "Offseason: Winter"; pineapple sapling and mango "Fertile: Summer, Wet" / "Offseason: Winter"; ghost pepper seeds
-  "Season: Nether"; glow berries "Fertile: y<0" / "Offseason: y>128"; taiga grape seeds "Fertile: Cold biomes" /
-  "Offseason: Warm biomes"; red grape seeds "Fertile: Temperate biomes" only; Vinery apple sapling "Fertile: Autumn" /
-  "Offseason: Winter, Dry", and the apple the same. No Serene Seasons "Fertile Seasons" line on any item.
+- [ ] **CR-89 Tooltips [game]:** wheat seeds "Fertile: Spring" / "Offseason: Winter, Frozen, Arid"; potato "Fertile:
+  Autumn" / "Offseason: Winter, Frozen, Arid"; fig sapling, fig and hawberry "Fertile: Winter, Frozen" / "Offseason:
+  Summer, Wet, Dry, Arid"; tobacco seeds "Fertile: Summer, Dry" / "Offseason: Winter, Frozen"; pineapple sapling and
+  mango "Fertile: Summer, Wet" / "Offseason: Winter, Frozen, Arid"; ghost pepper seeds "Season: Nether"; glow berries
+  "Fertile: y<0" / "Offseason: y>64"; taiga grape seeds "Fertile: Cold biomes" / "Offseason: Warm biomes, Arid biomes";
+  red grape seeds "Fertile: Temperate biomes" / "Offseason: Frozen biomes, Arid biomes"; Vinery apple sapling "Fertile:
+  Autumn" / "Offseason: Winter, Frozen, Arid", and the apple the same. No Serene Seasons "Fertile Seasons" line on any
+  item.
 - [ ] **CR-90 WTHIT here line [game]:** wheat in plains: `/season set mid_spring` green "Fertile here: grows faster";
-  `mid_summer` no here line; `mid_winter` red "Offseason here: grows slower", gone with glass 5 blocks above. In a
+  `mid_summer` no here line; `mid_winter` red "Offseason here: grows slower", with glass 5 blocks above green
+  "Greenhouse: preventing offseason debuff". In a
   jungle the same wheat reads off in the dry season (`/season set mid_summer`) and nothing in the wet.
 - [ ] **CR-91 Speed [game or scratch]:** two 9x9 wheat plots on hydrated farmland in plains, `randomTickSpeed` 100,
   one under glass: in `mid_winter` the open plot ripens visibly later than the glass plot; in `mid_spring` the open

@@ -349,3 +349,8 @@ Triage first, then build by group, closest-to-complete first, then oldest first.
 - 2026-12-24: r1224 wave 2 (77 more server rows, reruns included): every row PASS but SQ-LO-45 (a limit of the baseline locate run) and SQ-DY-03 (tests an
   unbuilt part, `blocks/dyeing #1`). Fixed on the way: unloaded chunks kept in memory on a server without players (`performance-and-server #33`), snow
   melting in open pits (`temperature #117`), no pale bell pepper seeds in sky village chests (`creativedelight/members #14`). 12 rows Complete.
+- 2026-12-24: r1224 wave 3 (client rows, 16 server rows): 173 client rows with a verdict, 61 PASS, 100 with shots that wait for the owner's look; every server
+  row PASS. Fixed: the Distant Horizons crash in the Nether (`performance-and-server #8`), names that a mod's own name replaced, the Mixed Berry Smoothie,
+  Botania brew effect lists, the grass slab color, WTHIT plugin names, double effects in JEI's keg recipe, texts that ran off two pages. Built, not
+  retested: the crash of a Power Grid client on a server without it (`largecontent/mod-additions #90`). The owner stopped client testing at 16:18; CQ-PWG-69,
+  CSW-109 and CQ-TPF-34 are deferred. 75 rows Complete. Open questions: run doc 8.3.

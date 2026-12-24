@@ -49,6 +49,7 @@
   "jei.vinerybackport.grape_planting.seeds.break": "Breaking it: 1-2 at stage 2, 2-3 when ripe (Fortune adds); none before",
   "jei.vinerybackport.grape_planting.seeds.shears": "Shears give the seed back; breaking the block loses it",
   "config.waila.plugin_vinery": "Vinery",
+  "config.waila.plugin_vinery.info": "Vinery Blocks",
   "config.waila.plugin_vinery.grapevine_pot": "Grapevine Pot: grapes, stomps, bottles left",
   "config.waila.plugin_vinery.fermentation_barrel": "Cask: juice, wine in progress, bottles",
   "config.waila.plugin_vinery.apple_press": "Apple Press: mashing and fermenting",

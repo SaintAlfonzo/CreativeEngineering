@@ -68,7 +68,7 @@ script. The recipe swap tool runs twice per recipe event (once per group); no pa
 | 2.10 | `fruitsdelight:hamimelon_slice`, `fruitsdelight:hamimelon_popsicle`, `creativeengineering:canned_hamimelon` | `delightful:cantaloupe_slice`, `delightful:cantaloupe_popsicle`, `creativeengineering:canned_cantaloupe` | See 2.10: hamimelon line renamed Cantaloupe, Delightful's cantaloupe renamed Mini Cantaloupe |
 
 Related rename (not a merge): Vinery's `vinery:apple_cider` is "Hard Cider" (`client_scripts/namechanges.js`), and
-the apple juice tooltip says "Apple Wine and Hard Cider". FD's and Farmer's Respite's ciders keep "Apple Cider".
+the apple juice tooltip says "Used to craft Apple Wine and Hard Cider" (a pack line since the Vinery port, `kubejs/assets/creativebrewing/kubejs/vinery/tooltips.js`). FD's and Farmer's Respite's ciders keep "Apple Cider".
 
 ### 2.6 Apple cider chain (no purge, built, scratch server PASSED: SQ-MG-00 to SQ-MG-03)
 

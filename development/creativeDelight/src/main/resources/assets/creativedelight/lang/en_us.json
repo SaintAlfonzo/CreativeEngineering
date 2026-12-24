@@ -136,5 +136,11 @@
   "jei.farmingforblockheads.rabbit_trap.0": "Place it anywhere. While a player is within 64 blocks, it lures the nearest catchable animal within 8 blocks and snaps shut when the animal steps in.",
   "jei.farmingforblockheads.rabbit_trap.1": "Left alone, it slowly catches an animal that lives in its biome: the longer it is left, the higher the chance (95 % after a full day alone). Only one trap within 8 blocks of another holds such a catch at a time. Tamed animals are never caught.",
   "jei.farmingforblockheads.rabbit_trap.2": "A sprung trap holds its catch. Right-click it to release the animal; the trap pops off as an item and loses one of its 8 uses. Breaking it also releases the catch.",
-  "jei.farmingforblockheads.rabbit_trap.3": "Very rarely a fox gets there first and leaves a Mysterious Note."
+  "jei.farmingforblockheads.rabbit_trap.3": "Very rarely a fox gets there first and leaves a Mysterious Note.",
+  "config.waila.plugin_creativedelight": "Creative Delight",
+  "config.waila.plugin_creativedelight.crop_growth": "Crop Growth",
+  "config.waila.plugin_creativedelight.kettle_tank": "Kettle Contents",
+  "config.waila.plugin_creativedelight.powdered_sugar_name": "Powdered Sugar Name",
+  "config.waila.plugin_creativedelight.cookware_toggle": "Cookware: Punch to Toggle",
+  "config.waila.plugin_creativedelight.shipping_bin": "Shipping Bin"
 }

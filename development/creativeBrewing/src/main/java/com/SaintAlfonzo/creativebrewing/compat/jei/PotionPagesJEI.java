@@ -211,12 +211,12 @@ public class PotionPagesJEI implements IModPlugin {
 		}
 	}
 
-	/** Vanilla's tipped arrow craft for every potion, as row 0 of its page (key as in tipped_arrows.js). */
+	/** Vanilla's tipped arrow craft for every potion with an effect, as row 0 of its page (key as in tipped_arrows.js). */
 	private static void addHandTipping(Map<String, Row[]> rows) {
 		ItemStack table = new ItemStack(Items.CRAFTING_TABLE);
 		for (Potion potion : ForgeRegistries.POTIONS) {
 			ResourceLocation id = ForgeRegistries.POTIONS.getKey(potion);
-			if (potion == Potions.EMPTY || id == null) {
+			if (id == null || potion.getEffects().isEmpty()) {
 				continue;
 			}
 			Row row = RecipeRows.craft(table,
