@@ -316,7 +316,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
 @feature rustic_delight
 @odds 0.03 2000
 @commands `lootroll` 2000 times each: ancient_city, ancient_city_ice_box, the 11 sky village house chests, the cloud balloon; a jungle temple as the control
-@pass dark pepper seeds (loose or as the bag) in both ancient city tables, pale seeds in all 12 sky tables, each in about 3 % of rolls (20 to 110 of 2000); none in the jungle temple (rustic_delight.md 5.4)
+@pass dark pepper seeds (loose or as the bag) in both ancient city tables, pale seeds in all 12 sky tables, each at 3 % of the main pool's rolls (share is per roll, loot/05_tuning.js), so rolls x 0.03 x 2000 a table; none in the jungle temple (rustic_delight.md 5.4)
 @fails rusticdelight/loot.js (table ids, share 0.03); Creative Loot's rule engine did not run the callback
 @sources feature_writeup/rustic_delight.md
 @from creativedelight/members #14
@@ -338,7 +338,7 @@ count verb=lootroll table=minecraft:chests/ancient_city(_ice_box)? rolls=2000 .*
 count verb=lootroll table=(skyvillages:chests/sky_village_\w+|cloudstorage:chests/loot_balloon) rolls=2000 .*rusticdelight:pale_bell_pepper_seeds\w*: == 12
 > cdevtest lootroll minecraft:chests/jungle_temple 2000
 reject verb=lootroll table=minecraft:chests/jungle_temple .*(pale|dark)_bell_pepper_seeds
-look the seed counts per table: 20 to 110 in 2000 rolls (share 0.03, one seed; a bag counts as its seeds)
+look the seed counts per table against the pool's rolls: about 60 in 2000 for a pool of one roll, about 450 for the ancient city's 5 to 10 rolls (loose seeds and bags added)
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
 
 @@section 2

@@ -24,6 +24,13 @@ dimension. Batch: `tools/scratch_query/batches/r1206ps/wg.qb`.
 - [ ] **STRS-04 after the pregen:** 5 min idle, `save-all flush`, then a restart of the same world -> the save
   finishes, the restart reaches `Done`, and the heap floor after the restart is back near the boot's.
 
+Run r1224 (2026-12-24, frozen build jars, STRS-01 and STRS-04): 63001 chunks in 72 min 12 s, no crash, no `OutOfMemoryError`; live heap 2610 MB
+at boot, 3015 after the pregeneration, 3007 after 5 idle minutes, 2276 after the restart; the lowest heap after a collection stays at 3.4 GB for the
+last 40 minutes. Before the fix the same run ended at 3463 MB: with no player online a level does not tick its block entities, so the ticker list
+kept every unloaded chunk that held one. Creative Common's `IdleLevelTickerCleanupMixin` drops removed tickers every 100 ticks in a level without
+players (`#33`). What is left does not grow per chunk (342 MB after a radius 1000 pregeneration, 405 after radius 2000): structure templates and
+Distant Horizons' array pool, which holds soft references.
+
 ## 3. Per-mod ramps (`performance-and-server #30`, PFR-4, PFR-5)
 
 Perf suite plan `stress` (tools/perf/suite/plans/stress.py): one flat-lab site per scene, load doubled each step and

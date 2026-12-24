@@ -12,6 +12,9 @@
 @@jars creativeworldgen
 @@sources feature_writeup/perf_stress.md
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen
+# every GC drops soft references: Distant Horizons keeps its LOD arrays in a pool of them (PhantomArrayListPool), which else count
+# as live heap until the memory runs short
+@@prep run echo '-XX:SoftRefLRUPolicyMSPerMB=0' >> user_jvm_args.txt
 @@table
 ## SQ-STRS-01L | After a radius 600 pregen and 2 idle minutes the chunk count is back near the boot's
 @group B
@@ -40,7 +43,7 @@ reject Exception in server tick loop
 ## SQ-STRS-01M | What keeps chunks loaded after a pregen: tickets and chunk holders before, right after and 2 idle minutes after a radius 1000 pregen
 @group B
 @commands `/cdevtest tickets` at boot, at the end of a Chunky radius 1000 pregen at 0 0 and after 2 idle minutes; live chunk counts after a forced GC
-@pass after the idle the full chunks (`full=`) are within 100 of the boot's and no ticket type but the boot's own has grown
+@pass after the idle the full chunks (`full=`) are within 100 of the boot's and no ticket type but the boot's own has grown; no more live LevelChunk objects than registered chunk holders and 100 (at boot the border holders hold proto chunks, later full ones; IdleLevelTickerCleanupMixin: r1224w2 without it kept 2500)
 @fails the ticket type that grew keeps them (its `chunks=` list says where); no type grew but `unloading` or `unfinished` did: chunk holders that never finish unloading. r1224w1r: 623 more loaded chunks of 5929 after a radius 600 pregen, r1224w1: about 14000 of 63001 after radius 2000
 @from STRS-04
 pace 0.5
@@ -48,6 +51,8 @@ pace 0.5
 > gamerule doWeatherCycle false
 sleep 20
 > cdevtest tickets max=4
+shell bash $INST/tools/scratch_query/batches/r1224/leak_pid.sh count boot | tee ../leakm_boot.txt | head -14
+shell bash $INST/tools/scratch_query/live_heap.sh . ../leakm_histo_boot.txt
 > chunky world minecraft:overworld
 > chunky center 0 0
 > chunky radius 1000
@@ -58,8 +63,10 @@ sleep 5
 sleep 120
 > cdevtest tickets max=60
 sleep 2
-shell bash $INST/tools/scratch_query/batches/r1224/leak_pid.sh count idle | head -14
+shell bash $INST/tools/scratch_query/live_heap.sh . ../leakm_histo_idle.txt
+shell bash $INST/tools/scratch_query/batches/r1224/leak_pid.sh count idle | tee ../leakm_idle.txt | head -14
 shell python3 -I -c "import re; L=open('logs/latest.log',errors='replace').read(); f=[int(x) for x in re.findall(r'verb=tickets holders=\d+ full=(\d+)', L)]; print('full chunks', f); raise SystemExit(0 if len(f) >= 3 and f[-1] - f[0] <= 100 else 1)"
+shell n() { awk "/$1 /{print \$2}" "$2"; }; h=$(n 'level\.ChunkHolder' ../leakm_idle.txt); b=$(n 'chunk\.LevelChunk' ../leakm_idle.txt); echo "idle: LevelChunk objects ${b:-0}, chunk holders ${h:-0}"; [ "${b:-0}" -gt 0 ] && [ "${h:-0}" -gt 0 ] && [ $((b - h)) -le 100 ]
 reject OutOfMemoryError
 reject Exception in server tick loop
 reject verb=tickets .*error=

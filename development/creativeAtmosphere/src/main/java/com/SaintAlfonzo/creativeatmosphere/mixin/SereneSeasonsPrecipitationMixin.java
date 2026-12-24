@@ -19,7 +19,7 @@ import sereneseasons.season.SeasonHooks;
  *       through Creative Atmosphere's precipitationAt, snow layers, ice, melting) takes the pack's one bool. Creative
  *       Calendar's HEAD inject has already swapped a river or beach for its land (the inner call lands here).</li>
  *   <li>{@code isRainingAtHook} (Level.isRainingAt: fire, cauldrons, endermen, lightning) at HEAD: no rain below the pit
- *       floor (precipFloorY).</li>
+ *       floor (precipFloorY); at RETURN: no rain where the pack's bool says snow (a pit through a cave biome).</li>
  * </ul>
  * Replaces Creative Atmosphere's snow line, y80 rule and per-biome snow seasons, and the height snow hook it called.
  */
@@ -38,5 +38,10 @@ public abstract class SereneSeasonsPrecipitationMixin {
 	@Inject(method = "isRainingAtHook", at = @At("HEAD"), cancellable = true, remap = false)
 	private static void creativeatmosphere$pitFloor(Level level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
 		if (!Precipitation.reaches(level, pos)) cir.setReturnValue(false);
+	}
+
+	@Inject(method = "isRainingAtHook", at = @At("RETURN"), cancellable = true, remap = false)
+	private static void creativeatmosphere$snowIsNoRain(Level level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
+		if (cir.getReturnValueZ() && Precipitation.snowsHere(level, pos)) cir.setReturnValue(false);
 	}
 }

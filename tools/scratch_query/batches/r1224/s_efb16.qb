@@ -15,69 +15,53 @@
 @@prep B: toml creativeworldgen-common.toml worldgen.ground_match log true
 @@prep B: toml creativeworldgen-common.toml worldgen.systems earthFill false
 @@table
-## SQ-EFB-16 | (switch off)
+## SQ-EFB-16D | Earth fill off: why the starts it cancels do not come back (census reasons on the watched square)
 @phase long
-@group B, second fresh world (new level-name)
-@commands scratch toml `[worldgen.systems] earthFill = false`, Chunky the wet square at 2200 -2736 (chunk 137 -171); `/cdevtest under` tiles
-@pass with earth fill off the probe finds floating or flooded starts the first world canceled (`over6` > 0, `base water` > 0 or water-below over 2, the SQ-EFB-05 limit) and a structure stands in at least one of the three chunks where every entry was canceled; this shows the probe and the system each catch the real cases
-@fails no difference: the square lost its hard case (a structure or terrain change since r1223s); take another CANCELLED start with many columns over water from an earth-fill-on log (`log = "ALL"`)
-@reviewed 2026-12-23
-# copy of the r1201d row on a boot of its own: it reads nothing the rows of boot 1 build
-# r1224 (2026-12-23): the lake square at chunk 244 -60 lost its hard cases (r1217bf), and the drum towers at 160 -191 and
-# 155 -192 do not come back with earth fill off (r1224w1: other starts take their place). This square holds three chunks
-# whose set tried up to six entries in turn, every one CANCELLED as too wet in the earth-fill-on logs (r1222fx step 13,
-# seed 8675309): 135 -174 (outposts and camps), 139 -173 (forest ruins), 138 -167 (ruins and a church). With earth fill
-# off the first entry tried has to stand there
-shell grep -nE '^\s*earthFill' config/creativeworldgen-common.toml; grep -qE '^\s*earthFill = false' config/creativeworldgen-common.toml
-shell grep -c "Task finished" logs/latest.log > ../efb_ck_rv.n || true
-> chunky cancel
-> chunky world minecraft:overworld
-> chunky center 2200 -2736
-> chunky radius 300
-> chunky start
-shell n=$(cat ../efb_ck_rv.n 2>/dev/null || echo 0); for i in $(seq 1800); do [ "$(grep -cE "Task finished" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /Task finished/ in 1800 s"; exit 1
-> forceload add 1904 -3032 2096 -2840
-sleep 15
-> cdevtest under 2000 -2936 6 -
-> forceload remove 1904 -3032 2096 -2840
-> forceload add 1904 -2832 2096 -2640
-sleep 15
-> cdevtest under 2000 -2736 6 -
-> forceload remove 1904 -2832 2096 -2640
-> forceload add 1904 -2632 2096 -2440
-sleep 15
-> cdevtest under 2000 -2536 6 -
-> forceload remove 1904 -2632 2096 -2440
-> forceload add 2104 -3032 2296 -2840
-sleep 15
-> cdevtest under 2200 -2936 6 -
-> forceload remove 2104 -3032 2296 -2840
-> forceload add 2104 -2832 2296 -2640
-sleep 15
-> cdevtest under 2200 -2736 6 -
-> forceload remove 2104 -2832 2296 -2640
-> forceload add 2104 -2632 2296 -2440
-sleep 15
-> cdevtest under 2200 -2536 6 -
-> forceload remove 2104 -2632 2296 -2440
-> forceload add 2304 -3032 2496 -2840
-sleep 15
-> cdevtest under 2400 -2936 6 -
-> forceload remove 2304 -3032 2496 -2840
-> forceload add 2304 -2832 2496 -2640
-sleep 15
-> cdevtest under 2400 -2736 6 -
-> forceload remove 2304 -2832 2496 -2640
-> forceload add 2304 -2632 2496 -2440
-sleep 15
-> cdevtest under 2400 -2536 6 -
-> forceload remove 2304 -2632 2496 -2440
-count \[cdevtest\] verb=under done=1 >= 9
-reject \[cdevtest\] verb=under .*done=0
+@group B
+@commands earth fill off; `/cwglocate census 24 2200 -2736` on fresh land (it holds chunks 135 -174, 139 -173 and 138 -167); the miss reasons of the outposts, camps and ruins read
+@pass the census ends and lists a reason for every miss of these structures. LOOK: the reason that takes the place of earth fill (surface_check, priority, slot_taken, no_start); SQ-EFB-16's square is then chosen from it
+@fails no reasons in the report: `LocateCensus`
+@reviewed 2026-12-24
+# SQ-EFB-16 found no start in its watched chunks for the third time (r1217bf, r1224w1, r1224w2)
+shell grep -qE '^\s*earthFill = false' config/creativeworldgen-common.toml
+> cwglocate census 24 2200 -2736
+waitlog \[cwglocate\] census done 1800
+reject \[earth-fill\] \S+ at chunk
+shell python3 -I -c "import json; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); s=d['structures']; it=s.items() if isinstance(s,dict) else [(v.get('structure') or v.get('id'),v) for v in s]; keep=('pillager_','trader_camp','forest_ruins:','level_three_ruins','forgotten_church'); [print(k, json.dumps(v)[:400]) for k,v in it if any(w in str(k) for w in keep)]"
+look the reasons of the outposts, camps, forest ruins and the church: which one replaces earth fill
+
+## SQ-EFB-16 | (switch off) Starts that earth fill cancels stand with it off, and the probe sees what it caught
+@phase long
+@group B
+@commands `[worldgen.systems] earthFill = false`; four chunks loaded whose start was CANCELLED with earth fill on (r1224w1 SQ-TER-05, same seed 8675309 and jars): ancient dungeon 130 -150 (72 columns over air), deepslate cabins 121 -151 and 136 -175 (29 and 23 mound columns), taiga cabin 126 -175 (15 mound columns); `/cdevtest under` on each
+@pass at least three of the four starts stand in their chunk and no `[earth-fill]` line cancels anything; the dungeon's floor columns end in cave air under the stone the bury adaptation packs below them (saved blocks, `hanging_floor.py`). So the switch works, and the system catches a real case
+@fails fewer than three starts: the terrain or a set changed since r1224w1; take ids and chunks from the CANCELLED lines of a fresh earth-fill-on log (`log = "ALL"`) and keep those an earth-fill-off `/cwglocate census` world holds
+@reviewed 2026-12-24
+# until r1224w2 the row watched three chunks with every entry CANCELLED as too wet. SQ-EFB-16D shows why nothing came back there: the
+# first entry is valid with earth fill off, then misses its frequency roll, and a miss closes the slot (StructureFrequencies veto)
+shell grep -qE '^\s*earthFill = false' config/creativeworldgen-common.toml
+> forceload add 2032 -2448 2128 -2352
+waitlog Marked \d+ chunks in minecraft:overworld from 600
+> forceload add 1888 -2464 1984 -2368
+waitlog Marked \d+ chunks in minecraft:overworld from 600
+> forceload add 2128 -2848 2224 -2752
+waitlog Marked \d+ chunks in minecraft:overworld from 600
+> forceload add 1968 -2848 2064 -2752
+waitlog Marked \d+ chunks in minecraft:overworld from 600
+sleep 10
+> say EFB16 probe
+> cdevtest under 2088 -2392 1 ancient_dungeon
+> cdevtest under 1944 -2408 1 deepslate_cabin
+> cdevtest under 2184 -2792 1 deepslate_cabin
+> cdevtest under 2024 -2792 1 taiga_cabin
+> forceload remove 2032 -2448 2128 -2352
+> forceload remove 1888 -2464 1984 -2368
+> forceload remove 2128 -2848 2224 -2752
+> forceload remove 1968 -2848 2064 -2752
+shell n=$(grep -oE 'verb=under id=(philipsruins:ancient_dungeon chunk=130,-150|subterrestrial:deepslate_cabin chunk=(121,-151|136,-175)|subterrestrial:taiga_cabin chunk=126,-175) ' logs/latest.log | sort -u | tee /dev/stderr | wc -l); echo "starts standing: $n of 4"; [ "$n" -ge 3 ]
+# r1224w2t: `under` reads the block right below the floor, which is the plug of 9 to 10 stone blocks bury adds; under it are 3 to 4 blocks of cave
 > save-all flush
 waitlog Saved the game 300
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/batches/r1224/hanging_floor.py "$L" 2068 -2419 2100 -2388 -31 minecraft:dirt
 reject \[earth-fill\] \S+ at chunk
-# a start earth fill cancels stands in the saved world (under a meta's id if it became one's anchor)
-shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py starts "$L" --box 1896 -3040 2504 -2432 --id 'pillager_outpost|pillager_camp|trader_camp|forest_ruins:|level_three_ruins|forgotten_church|creativeworldgen:meta/' | tee ../efb16_starts.txt; grep -E '^start \S+ chunk (135 -174|139 -173|138 -167) ' ../efb16_starts.txt
-# the probe on the same starts only. deepwater (water-below max over 2) is SQ-EFB-05's limit for kept starts; a piece standing on a lake has no base water
-shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); for c in over6 basewater deepwater; do python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box 1896 -3040 2504 -2432 --id 'pillager_outpost|pillager_camp|trader_camp|forest_ruins:|level_three_ruins|forgotten_church|creativeworldgen:meta/' --need $c && exit 0; done; exit 1
+reject \[cdevtest\] verb=under .*done=0

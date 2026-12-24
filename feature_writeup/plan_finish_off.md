@@ -346,3 +346,6 @@ Triage first, then build by group, closest-to-complete first, then oldest first.
   blast furnace heat (`temperature #91`), seven seeds without milling (`farming/crops #39`), armor trim rules on dedicated servers
   (`gear/tuning #18`), the creative cutting board knife (`kitchen #44`), the reload crash (`engineering-recipes #6`), Takes a Pillage illagers in
   pillager structures (`pillagers #11`). [Run doc](testing/scratch_run_2026-12-23b.md).
+- 2026-12-24: r1224 wave 2 (77 more server rows, reruns included): every row PASS but SQ-LO-45 (a limit of the baseline locate run) and SQ-DY-03 (tests an
+  unbuilt part, `blocks/dyeing #1`). Fixed on the way: unloaded chunks kept in memory on a server without players (`performance-and-server #33`), snow
+  melting in open pits (`temperature #117`), no pale bell pepper seeds in sky village chests (`creativedelight/members #14`). 12 rows Complete.

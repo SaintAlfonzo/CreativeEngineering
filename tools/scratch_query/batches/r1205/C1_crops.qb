@@ -790,7 +790,7 @@ look note the distance printed (no pass bar: the test only records it)
 @sources feature_writeup/locate.md
 @code development/creativeWorldgen
 @from LO-09
-@reviewed 2026-12-08
+@reviewed 2026-12-24
 # `cdevtest trades` prints each result stack with its NBT (TestCtx.describe), so the explorer map's target is the
 # Decorations x / z of the offered filled_map (made when the offers are first built). Level 2 cartographer: ocean
 # explorer map; level 3: woodland explorer map. The Lightman's Currency map trade needs a trade taken as a player (no
@@ -800,17 +800,38 @@ pace 0.5
 sleep 3
 > fill 12160 199 12448 12175 199 12463 minecraft:stone
 > fill 12160 200 12448 12175 204 12463 minecraft:air
-> summon mca:male_villager 12164.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41a"],VillagerData:{profession:"minecraft:cartographer",level:2,type:"minecraft:plains"}}
-> summon mca:male_villager 12170.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41b"],VillagerData:{profession:"minecraft:cartographer",level:3,type:"minecraft:plains"}}
-sleep 2
+> say LO41 floor
+waitlog \] LO41 floor 300
+# r1224w2r: offers are random (a quill took the ocean map of one) and a map is "locating" until Async Locator answers (120 s at
+# most each), so four level 3 cartographers are read once to start the searches and again when they are over
+> summon mca:male_villager 12162.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41","lo41a"],VillagerData:{profession:"minecraft:cartographer",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 12165.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41","lo41b"],VillagerData:{profession:"minecraft:cartographer",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 12168.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41","lo41c"],VillagerData:{profession:"minecraft:cartographer",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 12171.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41","lo41d"],VillagerData:{profession:"minecraft:cartographer",level:3,type:"minecraft:plains"}}
+> say LO41 summoned
+waitlog \] LO41 summoned 120
+sleep 5
 > cdevtest trades @e[tag=lo41a,limit=1]
-waitlog verb=trades type=mca:male_villager uuid=\S+ offers=\d+ 600
-capture MA verb=trades offer=\d+ .*result=minecraft:filled_map\*1\{.*Decorations:\[\{id:"\+",rot:-?\d+\.\d+d,type:\d+b,x:(-?\d+)\.\d+d,z:(-?\d+)\.\d+d\}\]
+sleep 2
 > cdevtest trades @e[tag=lo41b,limit=1]
-waitlog verb=trades type=mca:male_villager uuid=\S+ offers=\d+ 600
-capture MB verb=trades offer=\d+ .*result=minecraft:filled_map\*1\{.*Decorations:\[\{id:"\+",rot:-?\d+\.\d+d,type:\d+b,x:(-?\d+)\.\d+d,z:(-?\d+)\.\d+d\}\]
-> kill @e[tag=lo41a]
-> kill @e[tag=lo41b]
+sleep 2
+> cdevtest trades @e[tag=lo41c,limit=1]
+sleep 2
+> cdevtest trades @e[tag=lo41d,limit=1]
+sleep 2
+sleep 400
+> say LO41 second read
+> cdevtest trades @e[tag=lo41a,limit=1]
+sleep 2
+> cdevtest trades @e[tag=lo41b,limit=1]
+sleep 2
+> cdevtest trades @e[tag=lo41c,limit=1]
+sleep 2
+> cdevtest trades @e[tag=lo41d,limit=1]
+sleep 2
+capture MA verb=trades offer=\d+ .*result="?minecraft:filled_map\*1\{.*Decorations:\[\{id:\\?"\+\\?",rot:-?\d+\.\d+d,type:9b,x:(-?\d+)\.\d+d,z:(-?\d+)\.\d+d\}\]
+capture MB verb=trades offer=\d+ .*result="?minecraft:filled_map\*1\{.*Decorations:\[\{id:\\?"\+\\?",rot:-?\d+\.\d+d,type:8b,x:(-?\d+)\.\d+d,z:(-?\d+)\.\d+d\}\]
+> kill @e[tag=lo41]
 > forceload add {MA1-32} {MA2-32} {MA1+32} {MA2+32}
 sleep 30
 > cdevtest under {MA1} {MA2} 2

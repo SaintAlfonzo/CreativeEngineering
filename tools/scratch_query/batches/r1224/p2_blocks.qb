@@ -451,7 +451,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 
 ## EN-19 | Rose quartz sand blasting, one pass on a depot: 64 in, exactly 64 out, about 51 rough and 13 polished; left in the stream until none is rough: 64 polished (EN-20)
 @group A
-@commands creative motor, encased fan, sand, a depot under the stream with 64 rose quartz, read after one pass (650 ticks); 64 more as loose items in a second stream, warped until all is polished
+@commands creative motor, encased fan, sand, a depot under the stream with 64 rose quartz, read after one pass (650 ticks); 64 more as loose items in a second stream, the rough ones dropped in again until all is polished
 @pass EN-19: depot total 64, 40 to 62 rough and 2 to 24 polished; EN-20: the loose items end at exactly 64 polished, 0 rough, never more or less than 64 on the way (engineering.md EN-19, EN-20)
 @fails the exclusive result roll (`exclusive_results`), redstone.js ddSanding; nothing changes: the fan does not turn or sand is no sanding catalyst (setup)
 @from EN-19 EN-20 engineering/dreams-and-desires #3
@@ -483,8 +483,12 @@ waitlog verb=tickwarp end=done 120
 > cdevtest inv 240360 -61 36006
 > cdevtest items 240360 -60 36016 5 keep
 shell python3 -I -c "import re; T=open('logs/latest.log',errors='replace').read().rsplit('EN19 one pass',1)[1]; I=re.findall(r'verb=inv slot=\d+ item=create:(polished_)?rose_quartz\*(\d+)',T); p=sum(int(n) for a,n in I if a); r=sum(int(n) for a,n in I if not a); print('rough',r,'polished',p); raise SystemExit(0 if r+p==64 and 40<=r<=62 else 1)"
-repeat 20
-> cdevtest tickwarp 1200
+# Create runs a loose item entity through a fan once; the loop of the docs drops the rough part in again. Clearing the fan's mark
+# (CreateData) is that drop; Age keeps the 5 minute despawn off. 45 passes: 0.8^45 x 64 is far below one item
+repeat 45
+> execute as @e[type=minecraft:item,x=240360,y=-60,z=36016,distance=..6,nbt={Item:{id:"create:rose_quartz"}}] run data remove entity @s ForgeData.CreateData
+> execute as @e[type=minecraft:item,x=240360,y=-60,z=36016,distance=..6] run data merge entity @s {Age:-32768}
+> cdevtest tickwarp 650
 waitlog verb=tickwarp end=done 120
 > cdevtest items 240360 -60 36016 5 keep
 end
@@ -502,7 +506,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @feature cold_sweat
 @group A
 @commands IE's own coke oven and blast furnace templates placed, read unformed, formed with the hammer, read idle, fed through the block entity, read running; a Creative Delight oven and Quark deepslate furnace read unlit and lit
-@pass `/elementstemp` one block off each: unformed = idle = the open air; running higher, the blast furnace above the coke oven; lit oven and furnace higher than unlit (temperature #91, values in `[temperature.sources]`)
+@pass `/cdevtest heat` (`at`: the air with its heat sources; `/elementstemp` leaves them out in the open) beside each: unformed = idle = the open air; running higher, the blast furnace above the coke oven; lit oven (over a lit campfire) higher than that campfire alone, lit furnace higher than unlit; one block warms less than a multiblock, whose blocks add up to the source value (temperature #91, values in `[temperature.sources]`)
 @fails HeatConfig.defaultBlocks, BlockHeat.running (`active` / `lit`); not running: the feed failed (the `active=` state line, setup). Replaces the coke oven, blast furnace and cooking block parts of the CSW-84 draft; the arc furnace and the vortex tube stay draft there
 @from CSW-84 temperature #91
 pace 0.5
@@ -519,10 +523,10 @@ sleep 3
 > setblock 240472 -60 36009 quark:deepslate_furnace
 sleep 1
 > say CSW248 open air
-> elementstemp 240408 -59 36028
+> cdevtest heat 240408 -59 36028
 > say CSW248 unformed coke, blast
-> elementstemp 240393 -59 36012
-> elementstemp 240425 -59 36012
+> cdevtest heat 240393 -59 36012
+> cdevtest heat 240425 -59 36012
 > cdevtest use 240393 -59 36010 held=immersiveengineering:hammer face=south hand=main stand=240393,-60,36012
 > cdevtest use 240425 -59 36010 held=immersiveengineering:hammer face=south hand=main stand=240425,-60,36012
 > cdevtest state 240393 -59 36009
@@ -531,27 +535,34 @@ expect verb=state pos=240393,-59,36009 state="?immersiveengineering:coke_oven\[
 expect verb=state pos=240425,-59,36009 state="?immersiveengineering:blast_furnace\[
 sleep 2
 > say CSW248 idle coke, blast, oven, furnace
-> elementstemp 240393 -59 36012
-> elementstemp 240425 -59 36012
-> elementstemp 240448 -60 36011
-> elementstemp 240472 -60 36011
+> cdevtest heat 240393 -59 36012
+> cdevtest heat 240425 -59 36012
+> cdevtest heat 240448 -60 36011
+> cdevtest heat 240472 -60 36011
 > data merge block 240393 -59 36009 {Items:[{Slot:0b,id:"minecraft:coal",Count:64b}]}
 > data merge block 240425 -59 36009 {Items:[{Slot:0b,id:"minecraft:iron_ingot",Count:64b},{Slot:1b,id:"immersiveengineering:coal_coke",Count:64b}]}
-> setblock 240448 -60 36009 creativedelight:oven[lit=true]
+# r1224w2r: the oven sets its own lit state from the heat under it, so a lit campfire goes there, and is read alone at the end
+> setblock 240448 -61 36009 minecraft:campfire[lit=true]
 > setblock 240472 -60 36009 quark:deepslate_furnace[lit=true]
 sleep 6
 > cdevtest state 240393 -59 36009
 > cdevtest state 240425 -59 36009
 count verb=state pos=(240393|240425),-59,36009 state="?immersiveengineering:\w+\[[^\]]*active=true == 2
 > say CSW248 running coke, blast, oven, furnace
-> elementstemp 240393 -59 36012
-> elementstemp 240425 -59 36012
-> elementstemp 240448 -60 36011
-> elementstemp 240472 -60 36011
-count World .* at 240\d+ -\d+ 360\d+: >= 11
-look the `World` values in the order of the say lines: open air = unformed = idle; running coke oven, oven and furnace higher and alike, the blast furnace highest
-> fill 240384 -60 36000 240440 -56 36031 minecraft:air
+> cdevtest heat 240393 -59 36012
+> cdevtest heat 240425 -59 36012
+> cdevtest heat 240448 -60 36011
+> cdevtest heat 240472 -60 36011
+> cdevtest state 240448 -60 36009
+expect verb=state pos=240448,-60,36009 state="?creativedelight:oven\[[^\]]*lit=true
 > setblock 240448 -60 36009 minecraft:air
+sleep 3
+> say CSW248 campfire alone
+> cdevtest heat 240448 -60 36011
+count verb=heat pos=240\d+,-\d+,360\d+ == 12
+shell python3 -I -c "import re; T=open('logs/latest.log',errors='replace').read().rsplit('CSW248 open air',1)[1]; v=[float(x) for x in re.findall(r'verb=heat pos=\S+ world=\S+ at=([0-9.]+)',T)]; print('open, unformed coke blast, idle coke blast oven furnace, running coke blast oven furnace, campfire alone', v); o=v[0]; raise SystemExit(0 if len(v)==12 and all(abs(x-o)<=0.5 for x in v[1:7]) and all(x>=o+5 for x in v[7:11]) and v[8]>v[7]+1 and v[9]>=v[11]+5 else 1)"
+> fill 240384 -60 36000 240440 -56 36031 minecraft:air
+> setblock 240448 -61 36009 minecraft:grass_block
 > setblock 240472 -60 36009 minecraft:air
 > kill @e[type=minecraft:item,x=240424,y=-60,z=36010,distance=..60]
 > season set MID_SPRING

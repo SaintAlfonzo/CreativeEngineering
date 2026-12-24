@@ -131,6 +131,15 @@ public final class Precipitation {
 		return snow ? Math.min(t, SNOW_MAX) : Math.max(t, RAIN_MIN);
 	}
 
+	/**
+	 * True where the pack decides and snow is what falls at {@code pos}. {@code Level.isRainingAt} asks it: Serene Seasons
+	 * answers for a biome without seasons (every cave biome, so the floor of a pit) by its plain temperature, and that
+	 * called a pit rainy in which snow fell: Immersive Weathering's rain melt took the layers away again (CSW-238).
+	 */
+	public static boolean snowsHere(Level level, BlockPos pos) {
+		return applies(level) && Boolean.TRUE.equals(snows(level, level.getBiome(pos), pos));
+	}
+
 	/** Rain (false) or snow (true) at {@code pos}; null where the pack does not decide (untagged non-cave biomes). */
 	@Nullable
 	public static Boolean snows(Level level, Holder<Biome> biome, BlockPos pos) {

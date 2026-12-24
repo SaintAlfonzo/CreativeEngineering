@@ -205,11 +205,11 @@ count has the following entity data: == 29
 @fails `SurfaceLayers.afterBlockRunner` (BlockRunnerBlockStateMixin), `RunSpeed.at` standable rule; salt not in `blockrunner:surface/dust`
 @owner true
 @superseded hand check in feature_writeup/testing/user_checks.md
-## CQ-SINK-07 | the same fall damage on sand, ash and salt layers as on stone
+## CQ-SINK-07 | fall damage on sand, ash and salt layers: the dust share of a fall on stone, the same at 4 and 8 layers
 @family server/blocks/gameplay
 @group A
 @commands BR-92: cows fall 10.5 blocks onto 4 and 8 layers of Immersive Weathering sand, red sand and ash, Supplementaries ash and salt, and onto stone; `data get entity @s Health`
-@pass every cow has 12 of 20 health left (8 damage), on stone too
+@pass the ten cows on layers lose the same health at 4 and at 8 layers, 65 % of what the stone cow loses (dust tier, `[surface.falls] dust`, gameplay/blockrunner #21; no 0.3x of the mods)
 @fails a "Named entity ... s07 ... died" line names the cause (the cows are named so a death logs; r1210cs lost all 11, the stone control too); `IwLayerRulesMixin` / `IwSandLayerFallMixin` / `SuppAshRulesMixin` redirect not applied (`require = 0`: check the mixin log); `SurfaceLayers.fallDamage`
 @client false
 @phase server
@@ -255,9 +255,9 @@ sleep 2
 sleep 5
 > execute as @e[tag=sink07] run data get entity @s Health
 sleep 1
-count s07 has the following entity data: 12\.0f == 11
+shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); h=[float(x) for x in re.findall(r's07 has the following entity data: ([0-9.]+)f',T)[-11:]]; d=sorted(20-x for x in h); print('damage taken', d); L,s=d[:10],d[-1]; sys.exit(0 if len(d)==11 and 6<=s<=8 and len(set(L))==1 and 0.65*(s-1)<=L[0]<0.65*s+1 else 1)"
 count s07 has the following entity data: == 11
-reject Named entity .*s07.* died
+reject Named entity .*s07.* died: (?!s07 fell out of the world)
 # last: a cow that falls out of the world logs a named death too
 > tp @e[tag=sink07] 9025 -200 9660
 > forceload remove 9000 9650 9050 9670

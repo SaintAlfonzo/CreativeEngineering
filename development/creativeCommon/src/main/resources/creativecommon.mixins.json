@@ -6,6 +6,7 @@
   "plugin": "com.SaintAlfonzo.creativecommon.perf.CommonMixinPlugin",
   "mixins": [
     "IdleRandomTickMixin",
+    "IdleLevelTickerCleanupMixin",
     "SwapCapabilityKeysMixin",
     "SwapReportItemStackMixin",
     "SwapReportChunkMixin",

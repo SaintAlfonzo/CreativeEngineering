@@ -303,7 +303,8 @@ None scripted. The sawmill recipes are written at load (no generated files to di
   end stone; purple particles. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-10).*
 - [ ] **EN-08 Thick potion -> dragon's breath:** throw a thick potion into the stream -> dragon's breath bottle.
 - [ ] **EN-09 Orientation:** rotate the head so it faces sideways to the fan -> no processing.
-- [ ] **EN-10 Over water:** dragon head in a water source in the stream -> still Dragon Breathing, not washing.
+- [ ] ~~**EN-10 Over water:**~~ retired 2026-12-24: a 1.19.2 head holds no water, and Create lets the last catalyst of a stream win, so water
+  behind the head washes (scratch r1224w2r).
 - [ ] **EN-11 Stream damage:** stand in the stream -> about 4 damage at a time, armor doesn't reduce it.
 - [ ] **EN-12 JEI page:** JEI shows "Dragon Breathing" with the fan and dragon head as catalysts, bucket -> shulker shell
   at 25%.

@@ -1,0 +1,103 @@
+@@section 1
+@@title bundle B3 (run batch, not queue rows): S3_b_locate.qb
+@@date 2026-12-24
+@@phase server
+@@text Run-only copy of plan rows that share one group B boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep difficulty=peaceful level-seed=8675309 spawn-animals=false spawn-monsters=false spawn-npcs=false
+@@table
+
+## SQ-LO-42 | Locate switches: logMissesAtLeast 0 logs every search, -1 none; nonBlockingLoads false still answers
+@family server/worldgen/structures
+@feature locate
+@group B
+@commands `logMissesAtLeast` set to 0, a `/locate structure minecraft:village_plains` from 3000 0; set to -1, a pillager outpost locate from -3000 0; `nonBlockingLoads` false, a desert pyramid locate from 0 3000; both put back
+@pass LO-13: at 0 the village search logs a `[locate] minecraft:village_plains from` line; at -1 the outpost answers and logs no `[locate] minecraft:pillager_outpost` line; with nonBlockingLoads false the pyramid locate still answers (`The nearest minecraft:desert_pyramid is at`)
+@fails `LocateStats` close threshold, the config not reloaded live (watcher line missing: edit the toml by hand and `/reload`), `LocateLoads` fallback path
+@jars creativeworldgen creativecommon
+@sources feature_writeup/locate.md
+@tier T2
+@reviewed 2026-12-04
+@from LO-13
+@absent minecraft:village_plains minecraft:pillager_outpost minecraft:desert_pyramid (structures, not in the registry dump)
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateStats.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateLoads.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
+pace 1
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate logMissesAtLeast 0
+waitlog creativeworldgen-common\.toml reloaded 60
+> execute positioned 3000 70 0 run locate structure minecraft:village_plains
+waitlog (The nearest minecraft:village_plains is at|Could not find a structure of type "minecraft:village_plains") 600
+sleep 2
+expect \[locate\] minecraft:village_plains from
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate logMissesAtLeast -1
+waitlog creativeworldgen-common\.toml reloaded 60
+> execute positioned -3000 70 0 run locate structure minecraft:pillager_outpost
+waitlog (The nearest minecraft:pillager_outpost is at|Could not find a structure of type "minecraft:pillager_outpost") 600
+sleep 2
+reject \[locate\] minecraft:pillager_outpost from
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate nonBlockingLoads false
+waitlog creativeworldgen-common\.toml reloaded 60
+> execute positioned 0 70 3000 run locate structure minecraft:desert_pyramid
+waitlog (The nearest minecraft:desert_pyramid is at|Could not find a structure of type "minecraft:desert_pyramid") 900
+expect The nearest minecraft:desert_pyramid is at
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate nonBlockingLoads true
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate logMissesAtLeast 8
+waitlog creativeworldgen-common\.toml reloaded 60
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-LO-43 | /cwglocate stop during a batch labels queued and running rows `stopped`, no CancellationException
+@family server/worldgen/structures
+@feature locate
+@group B
+@commands `/cwglocate batch all`; 30 s later `/cwglocate stop`; the report `kubejs/exported/worldgen/locate_batch.json` read for status values
+@pass LO-17: the batch ends; the report has rows with `"stopped"` and none with `CancellationException`; the server keeps answering (`/cwglocate status`)
+@fails `LocateCommand` batch status mapping (line `item.status = cause instanceof CancellationException ? "stopped"`), the stop path not cancelling queued items
+@jars creativeworldgen creativecommon
+@sources feature_writeup/locate.md
+@tier T2
+@reviewed 2026-12-04
+@from LO-17
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCommand.java
+pace 1
+> cwglocate batch all
+waitlog \[cwglocate\] batch: \d+ structures from 60
+sleep 30
+> cwglocate stop
+waitlog \[cwglocate\] batch done 600
+> cwglocate status
+shell python3 -I -c "import json,collections; d=json.load(open('kubejs/exported/worldgen/locate_batch.json')); rows=d.get('rows', d) if isinstance(d,dict) else d; c=collections.Counter(str(r.get('status')) for r in rows); print('S3LO17', dict(c)); import sys; sys.exit(1 if any('CancellationException' in k for k in c) or c.get('stopped',0)==0 else 0)"
+reject CancellationException
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-LO-44 | Non-blocking loads: a far, miss-heavy locate does not stall the server thread
+@family server/worldgen/structures
+@feature locate
+@group B
+@commands `/cdevtest tickwarp status` before; a `/locate structure minecraft:pillager_outpost` from 20000 20000 with a watch running (`/cdevtest watch` 400 ticks on a forceloaded block every 20 ticks); the same with `nonBlockingLoads` false for the comparison
+@pass LO-05: with nonBlockingLoads true the watch lines keep coming about every second while the search runs (no gap over 2 s between `t=` lines; LOOK the line times); with false LOOK whether gaps show (the phase 5 stall)
+@fails `LocateLoads` (the async thread waits for the chunk itself), Async Locator not installed or not routing `/locate`
+@jars creativeworldgen creativecommon
+@sources feature_writeup/locate.md
+@tier T2
+@reviewed 2026-12-04
+@from LO-05
+@absent minecraft:pillager_outpost (structure, not in the registry dump)
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateLoads.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/AsyncLocatorBridge.java
+pace 0.5
+> forceload add 0 0 15 15
+sleep 5
+> setblock 4 120 4 minecraft:stone
+> cdevtest watch 4 120 4 400 20
+> execute positioned 20000 70 20000 run locate structure minecraft:pillager_outpost
+waitlog (The nearest minecraft:pillager_outpost is at|Could not find a structure of type "minecraft:pillager_outpost") 900
+waitlog verb=watch .*end=done 120
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate nonBlockingLoads false
+waitlog creativeworldgen-common\.toml reloaded 60
+> say SQ-LO-44 blocking half
+> cdevtest watch 4 120 4 400 20
+> execute positioned -20000 70 20000 run locate structure minecraft:pillager_outpost
+waitlog (The nearest minecraft:pillager_outpost is at|Could not find a structure of type "minecraft:pillager_outpost") 900
+waitlog verb=watch .*end=done 900
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate nonBlockingLoads true
+waitlog creativeworldgen-common\.toml reloaded 60
+> forceload remove 0 0 15 15
+look first half: the `verb=watch t=` lines' log times step about 1 s apart while the locate runs (a gap of several seconds = a stall); after `SQ-LO-44 blocking half`: gaps expected (vanilla blocking loads); the `[locate] ... ms` lines give each search's length
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

@@ -10,7 +10,7 @@
 @@reviewed 2026-12-04
 @@jars creativecompat
 @@sources feature_writeup/item_physics.md
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic kubejs/data/creativeatmosphere/tags/items/physics kubejs/data/creativecompat/kubejs
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/itemphysic kubejs/data/creativeatmosphere/tags/items/physics kubejs/data/creativecompat/kubejs
 
 ## SQ-IP-22 | Item physics: a spawn egg (technical family) sinks in water and burns in fire and lava
 @group A
@@ -116,8 +116,9 @@ sleep 20
 @commands the scratch copy of `physics/family/wood.json` without oak planks, `/reload`, planks dropped in water; file restored and `/reload`
 @pass IP-12: `tagsof` no longer lists physics/floats for oak planks; the planks rest at the pool bottom
 @fails the KubeJS physics tag fill not reading the family tags on /reload
-@reviewed 2026-12-04
+@reviewed 2026-12-24
 @from IP-12
+# r1224w2r: the Creative Atmosphere jar holds the same tag file, so the scratch copy replaces the tag
 pace 0.3
 > forceload add 11638 11022 11660 11028
 sleep 2
@@ -129,7 +130,7 @@ sleep 2
 > setblock 11653 -62 11025 minecraft:fire
 > setblock 11656 -63 11025 minecraft:campfire[lit=true]
 sleep 1
-shell cp kubejs/data/creativeatmosphere/tags/items/physics/family/wood.json s1_ip12_wood.bak && python3 -I -c "import json; p='kubejs/data/creativeatmosphere/tags/items/physics/family/wood.json'; d=json.load(open(p)); d['values']=[v for v in d['values'] if v!='minecraft:oak_planks']; json.dump(d,open(p,'w'))"
+shell cp kubejs/data/creativeatmosphere/tags/items/physics/family/wood.json s1_ip12_wood.bak && python3 -I -c "import json; p='kubejs/data/creativeatmosphere/tags/items/physics/family/wood.json'; d=json.load(open(p)); d['values']=[v for v in d['values'] if (v if isinstance(v,str) else v['id'])!='minecraft:oak_planks']; d['replace']=True; json.dump(d,open(p,'w'))"
 > reload
 sleep 20
 > cdevtest tagsof minecraft:oak_planks
@@ -146,36 +147,48 @@ sleep 20
 ## SQ-IP-26 | Item physics: burning TNT items hurt a player on Peaceful
 @family server/player/gameplay
 @group A
-@commands `difficulty peaceful`; a vulnerable bot 2 blocks from the lava; a TNT item dropped into the lava
-@pass IP-11: the bot's health is below 20 after the blast
-@fails the item explosion scaling (vanilla Peaceful explosions do no player damage; the pack's item blast should)
-@reviewed 2026-12-04
+@commands `difficulty peaceful`; shrapnel off; a vulnerable bot beside a fire; a TNT item dropped into the fire; the bot's health every second
+@pass IP-11: the bot's health drops below 20 from the blast alone (`BurnBlastDamage`, item_physics.md 2)
+@fails the item explosion scaling (vanilla Peaceful explosions do no player damage; the pack's item blast should). The blast has power 1: it reaches 2 blocks
+@reviewed 2026-12-24
 @from IP-11
 pace 0.3
 > forceload add 11638 11030 11660 11036
 sleep 2
 > fill 11639 -64 11031 11658 -58 11035 minecraft:stone
 > fill 11640 -63 11032 11657 -58 11034 minecraft:air
-> fill 11640 -63 11032 11642 -61 11034 minecraft:water
-> fill 11646 -63 11032 11648 -61 11034 minecraft:lava
 > setblock 11653 -63 11033 minecraft:netherrack
 > setblock 11653 -62 11033 minecraft:fire
-> setblock 11656 -63 11033 minecraft:campfire[lit=true]
-sleep 1
+# the shrapnel of a TNT item would hurt too: off, so only the blast counts (read live)
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml shrapnel enabled false
+sleep 3
 > difficulty peaceful
 > gamerule naturalRegeneration false
-> pbot spawn ip11 11650.5 -60 11033.5 minecraft:overworld survival
+> pbot spawn ip11 11652.5 -63 11033.5 minecraft:overworld survival
 sleep 5
 > clear ip11
 > effect clear ip11
 > pbot vulnerable ip11 on
 > pbot pickup ip11 off
-> summon minecraft:item 11648.5 -60 11033.5 {Tags:["ip11"],PickupDelay:32767,Item:{id:"minecraft:tnt",Count:1b}}
-sleep 8
+> cdevtest player ip11
+expect verb=player name=ip11 .*health=20(\.0)? max=
+> summon minecraft:item 11653.5 -61.6 11033.5 {Tags:["ip11"],PickupDelay:32767,Item:{id:"minecraft:tnt",Count:1b}}
+sleep 1
+> cdevtest player ip11
+sleep 1
+> cdevtest player ip11
+sleep 1
+> cdevtest player ip11
+sleep 1
+> cdevtest player ip11
+sleep 1
 > cdevtest player ip11
 expect verb=player name=ip11 .*health=(1\d|[0-9])(\.\d+)? max=
+> execute if entity @e[type=minecraft:item,tag=ip11] run say S1IP IP11LEFT
+reject \] S1IP IP11LEFT$
 > difficulty normal
 > gamerule naturalRegeneration true
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml shrapnel enabled true
 > pbot remove ip11
 > kill @e[type=minecraft:item,x=11639,y=-64,z=11031,dx=20,dy=8,dz=4]
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

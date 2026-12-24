@@ -1,0 +1,134 @@
+@@section 1
+@@title bundle B2 (run batch, not queue rows): atmosphere.qb
+@@date 2026-12-24
+@@phase server
+@@text Run-only copy of plan rows that share one group B boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep difficulty=normal spawn-monsters=false
+@@table
+
+## CSW-238 | Pits and caves: in a 3x3 shaft snow falls to y16 and settles down to y32 in Mid Winter, rain to y16 in Mid Summer; a covered andesite cave reads by depth, a fungal cave 50; 18 cave biomes listed
+@family server/worldgen/weather
+@feature cold_sweat
+@group B
+@commands the plains target; a 3x3 shaft from the surface to y0 (stone-lined 5x5, so no fluid runs in); single-column ledges inside: stone at y20, and two more shafts with a 3x3 stone floor at y40 and at y32, a trough on stone at y17 and one at y10; creative bot at the top; `weather rain`; Mid Winter `tickwarp 24000` (each column gets about 6 precipitation ticks), snow layers on each ledge; ledges cleared, Mid Summer `tickwarp 24000`, both trough tanks; `locate biome` terralith:cave/andesite_caves and terralith:cave/fungal_caves, `/elementstemp` at each spot; the scratch config's `[temperature.underground] caves` list counted
+@pass Mid Winter: snow layers on at least 7 of the 9 columns of the y40 floor and of the y32 floor, none on the y20 ledge; Mid Summer: water in the y17 trough, none in the y10 trough (nothing falls below y16); andesite cave line ends `: depth`; fungal cave reads World 50.0 comfortable; caves list 18 entries with terralith:cave/fungal_caves=50.0. Not driven: a ravine open to the sky into a cave biome taking the surface answer (needs a found ravine; owner or a later row)
+@fails Precipitation.openSurface (a pit floor in a cave biome takes the first biome above it that is no listed cave, CS-214), Precipitation pit rule (decisionY 48, floorY 16, snowLayerFloorY 32), TempParams.caveLines / [temperature.underground] caves (CS-214)
+@jars creativeatmosphere creativedevtools
+@sources feature_writeup/cold_sweat.md
+@tier T2
+@reviewed 2026-12-23
+@target minecraft:plains biome
+# r1224 (2026-12-23): the ledges stayed bare in r1218 because the target's shaft runs through terralith:cave/deep_caves, and the
+# weather rule read that cave biome as the surface of its own pit (Precipitation.openSurface). Fixed in the jar of this run
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> forceload add {TX-16} {TZ-16} {TX+16} {TZ+16}
+sleep 8
+> elementstemp {TX} 300 {TZ}
+capture PY \S+ \(minecraft:plains, \w+\) base .*surface y(-?\d+)
+> fill {TX-2} 0 {TZ-2} {TX+2} {PY+20} {TZ+2} minecraft:stone
+> fill {TX-1} 1 {TZ-1} {TX+1} {PY+30} {TZ+1} minecraft:air
+> fill {TX-2} {PY+21} {TZ-2} {TX+2} {PY+40} {TZ+2} minecraft:air
+# r1224w1r (2026-12-24): single ledges gave snow on 1 of 4 at y40 and 3 of 3 at y32, too few to tell. Two more shafts beside
+# the first, their whole 3x3 floor at y40 and at y32: 9 columns each, counted every 6000 ticks
+> fill {TX+6} 30 {TZ-2} {TX+10} {PY+20} {TZ+2} minecraft:stone
+> fill {TX+7} 41 {TZ-1} {TX+9} {PY+30} {TZ+1} minecraft:air
+> fill {TX-10} 30 {TZ-2} {TX-6} {PY+20} {TZ+2} minecraft:stone
+> fill {TX-9} 33 {TZ-1} {TX-7} {PY+30} {TZ+1} minecraft:air
+> fill {TX-10} {PY+21} {TZ-2} {TX+10} {PY+40} {TZ+2} minecraft:air
+> setblock {TX+1} 20 {TZ-1} minecraft:stone
+> setblock {TX-1} 16 {TZ} minecraft:stone
+> setblock {TX-1} 17 {TZ} hearthandharvest:trough
+> setblock {TX} 9 {TZ} minecraft:stone
+> setblock {TX} 10 {TZ} hearthandharvest:trough
+> pbot spawn b238 {TX+4}.5 {PY+21} {TZ+4}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to b238 30
+> weather rain 1000000
+> season set MID_WINTER
+> time set noon
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=6000 600
+> cdevtest count {TX+7} 41 {TZ-1} {TX+9} 41 {TZ+1} minecraft:snow
+capture La1 verb=count block=minecraft:snow n=(\d+)
+> cdevtest count {TX-9} 33 {TZ-1} {TX-7} 33 {TZ+1} minecraft:snow
+capture Lb1 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 floors after 6000: y40 {La1} y32 {Lb1}
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=6000 600
+> cdevtest count {TX+7} 41 {TZ-1} {TX+9} 41 {TZ+1} minecraft:snow
+capture La2 verb=count block=minecraft:snow n=(\d+)
+> cdevtest count {TX-9} 33 {TZ-1} {TX-7} 33 {TZ+1} minecraft:snow
+capture Lb2 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 floors after 12000: y40 {La2} y32 {Lb2}
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=6000 600
+> cdevtest count {TX+7} 41 {TZ-1} {TX+9} 41 {TZ+1} minecraft:snow
+capture La3 verb=count block=minecraft:snow n=(\d+)
+> cdevtest count {TX-9} 33 {TZ-1} {TX-7} 33 {TZ+1} minecraft:snow
+capture Lb3 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 floors after 18000: y40 {La3} y32 {Lb3}
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=6000 600
+> cdevtest count {TX+7} 41 {TZ-1} {TX+9} 41 {TZ+1} minecraft:snow
+capture La4 verb=count block=minecraft:snow n=(\d+)
+> cdevtest count {TX-9} 33 {TZ-1} {TX-7} 33 {TZ+1} minecraft:snow
+capture Lb4 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 floors after 24000: y40 {La4} y32 {Lb4}
+> cdevtest state {TX+8} 41 {TZ}
+> cdevtest state {TX-8} 33 {TZ}
+> elementstemp {TX+8} 41 {TZ}
+> elementstemp {TX-8} 33 {TZ}
+> cdevtest count {TX+1} 21 {TZ-1} {TX+1} 21 {TZ-1} minecraft:snow
+capture Ly20 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 ledge y20 snow {Ly20}
+expect \] CSW238 floors after 24000: y40 [7-9] y32 [7-9]$
+expect \] CSW238 ledge y20 snow 0$
+> fill {TX-1} 1 {TZ-1} {TX+1} 60 {TZ+1} minecraft:air replace minecraft:snow
+> setblock {TX-1} 17 {TZ} minecraft:air
+> setblock {TX-1} 17 {TZ} hearthandharvest:trough
+> setblock {TX} 10 {TZ} minecraft:air
+> setblock {TX} 10 {TZ} hearthandharvest:trough
+> season set MID_SUMMER
+> cdevtest tickwarp 24000
+waitlog verb=tickwarp end=done ticks=24000 1200
+> cdevtest tank {TX-1} 17 {TZ}
+capture T17 verb=tank tanks=\d+ fluids=0:(\S+)
+> say CSW238 trough y17 {T17}
+> cdevtest tank {TX} 10 {TZ}
+capture T10 verb=tank tanks=\d+ fluids=0:(\S+)
+> say CSW238 trough y10 {T10}
+expect \] CSW238 trough y17 minecraft:water
+reject \] CSW238 trough y10 minecraft:water
+# r1219 rewrite (2026-12-18): r1218 located the andesite cell from y0 and got y64, above depthTopY 48 (reads surface by
+# design); the fixed read at y40 hit another listed cave (World 32.5 : cave). The locate now starts at y-32 and the read
+# is at the found cell; a shell step fails the row when that cell is not below y48. The ledge snow part is unchanged
+> execute positioned {TX} -32 {TZ} run locate biome terralith:cave/andesite_caves
+waitlog (The nearest terralith:cave/andesite_caves is at|Could not find a biome of type "terralith:cave/andesite_caves") 600
+capture AC The nearest terralith:cave/andesite_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {AC1} {AC3}
+sleep 5
+shell test "{AC2}" -lt 48 && echo "CSW238 andesite cell y{AC2} below 48" || { echo "CSW238 andesite cell y{AC2} not below depthTopY 48"; exit 1; }
+> say CSW238 andesite
+> elementstemp {AC1} {AC2} {AC3}
+> execute positioned {TX} 0 {TZ} run locate biome terralith:cave/fungal_caves
+waitlog (The nearest terralith:cave/fungal_caves is at|Could not find a biome of type "terralith:cave/fungal_caves") 600
+capture FC The nearest terralith:cave/fungal_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {FC1} {FC3}
+sleep 5
+> say CSW238 fungal
+> elementstemp {FC1} {FC2} {FC3}
+expect World \S+ \w+ \| .* at \S+ \S+ \S+: depth$
+expect World 50\.0 comfortable \| .* at \S+ \S+ \S+: (?!depth)
+shell python3 -I -c 'import re;t=open("config/creativeatmosphere-common.toml").read();m=re.search(r"\n\s*caves\s*=\s*\[(.*?)\]",t,re.S);L=re.findall(r"\"([^\"]*)\"",m.group(1)) if m else [];print("CSW238 caves n=%d fungal=%s"%(len(L),"terralith:cave/fungal_caves=50.0" in L))' | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 2
+expect \[qshell\] CSW238 caves n=18 fungal=True$
+look CSW-238: the andesite `/elementstemp` (after the andesite mark) is the `: depth` line and the fungal one the 50.0 line; both spots covered (not open to the sky)
+> pbot remove b238
+> weather clear
+> season set MID_SPRING
+> forceload remove {AC1} {AC3}
+> forceload remove {FC1} {FC3}
+> forceload remove {TX-16} {TZ-16} {TX+16} {TZ+16}
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded

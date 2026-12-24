@@ -66,7 +66,7 @@ sleep 30
 > cwglocate stop
 waitlog \[cwglocate\] batch done 600
 > cwglocate status
-shell python3 -I -c "import json,collections; d=json.load(open('kubejs/exported/worldgen/locate_batch.json')); rows=d.get('rows', d) if isinstance(d,dict) else d; c=collections.Counter(str(r.get('status')) for r in rows); print('S3LO17', dict(c)); import sys; sys.exit(1 if any('CancellationException' in k for k in c) or c.get('stopped',0)==0 else 0)"
+shell python3 -I -c "import json,collections; d=json.load(open('kubejs/exported/worldgen/locate_batch.json')); rows=d['structures']; c=collections.Counter(str(r.get('status')) for r in rows); print('S3LO17', dict(c)); import sys; sys.exit(1 if any('CancellationException' in k for k in c) or c.get('stopped',0)==0 else 0)"
 reject CancellationException
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 
@@ -131,7 +131,7 @@ shell grep -nE '^\s*fold(Placement|Biomes)' config/creativeworldgen-common.toml;
 > cwglocate batch all
 waitlog \[cwglocate\] batch: \d+ structures from
 waitlog \[cwglocate\] batch done 5400
-shell python3 -I -c "import json,collections; d=json.load(open('kubejs/exported/worldgen/locate_batch.json')); rows=d.get('rows', d) if isinstance(d,dict) else d; c=collections.Counter(str(r.get('status')) for r in rows); print('S3LO01 rows', len(rows), dict(c))"
+shell python3 -I -c "import json,collections; d=json.load(open('kubejs/exported/worldgen/locate_batch.json')); rows=d['structures']; c=collections.Counter(str(r.get('status')) for r in rows); print('S3LO01 rows', len(rows), dict(c), 'timed out', [r['structure'] for r in rows if r.get('status')=='timed_out'])"
 look the shell line `S3LO01 rows N {...}`: N near the live structure count (258 in phase 5), `timed_out` 0 (else name the rows), every row has a misses value
 reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
 

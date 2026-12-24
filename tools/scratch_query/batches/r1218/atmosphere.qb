@@ -2207,6 +2207,7 @@ pace 0.5
 > forceload add {TX-16} {TZ-16} {TX+16} {TZ+16}
 sleep 8
 > elementstemp {TX} 300 {TZ}
+waitlog base .*surface y-?\d+ 120
 capture PY \S+ \(minecraft:plains, \w+\) base .*surface y(-?\d+)
 > fill {TX-2} 0 {TZ-2} {TX+2} {PY+20} {TZ+2} minecraft:stone
 > fill {TX-1} 1 {TZ-1} {TX+1} {PY+30} {TZ+1} minecraft:air

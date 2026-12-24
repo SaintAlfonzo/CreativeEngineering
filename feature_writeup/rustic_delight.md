@@ -177,7 +177,7 @@ saturation [0.8], Chocolate and Vegetable pancake servings 4 / 0.6 [3 / 0.6], ho
 
 ### 5.4 Loot, worldgen, villages, trades, names
 
-- Dark seeds: `minecraft:chests/ancient_city` and `ancient_city_ice_box`, share 0.04, 1-3. Pale seeds: the 11
+- Dark seeds: `minecraft:chests/ancient_city` and `ancient_city_ice_box`, share 0.03, one seed. Pale seeds: the 11
   `skyvillages:chests/sky_village_*` tables and `cloudstorage:chests/loot_balloon`, same share (`rusticdelight/loot.js`;
   marked for the loot overhaul, TODO). Crates and bags of the new colors unpack like the base ones.
 - Rare Wandering Trader offer: Pale or Dark seeds, 1 seed for 48 emeralds (5 until 2026-11-02, 5.11), 3 uses (`rusticdelight/trades.js`). The port keeps

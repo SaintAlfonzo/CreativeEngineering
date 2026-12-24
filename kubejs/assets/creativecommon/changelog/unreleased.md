@@ -331,6 +331,7 @@
 
 - **Fixed:** Players moving or flying into land that is still generating no longer stall the server for seconds.
 - **Fixed:** Starting a second /reload before the first was done could crash the server.
+- **Fixed:** Servers free the memory of unloaded chunks while no player is online [kept it until a player joined].
 
 ## Food and Farming Fixes <!-- icon: minecraft:cooked_beef -->
 
@@ -350,5 +351,6 @@
 - **Fixed:** The golden goose egg skips a torch, flower or rail cell.
 - **Fixed:** Quark cut vines stay on walls.
 - **Fixed:** Cantaloupe, cucumber, ghost pepper, oat and mixed seeds and blueberry and raspberry pips mill to bone meal [nothing].
+- **Fixed:** Sky village house chests hold Pale Bell Pepper Seeds now and then [never].
 - **Fixed:** In creative mode a cutting board always gives its knife back [lost when you held the same knife].
 - **Fixed:** Terralith crystal caves, desert caves, ice caves and mountain steppe get wild crops.

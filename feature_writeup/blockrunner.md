@@ -667,7 +667,8 @@ Rulings 2026-11-19 (owner, on the audit below; TODO `gameplay/blockrunner #13`):
 - **Fall damage:** no surface layer cushions a fall, unless its full block does and that block lies under the layer
   or the pile is over half height (5+ of 8); then the full block's own fall rule applies
   (`SurfaceLayers.fallDamage`). None of the full blocks (sand, red sand, Salt Block) cushions, so every layer takes
-  full damage. Before: IW sand, red sand and ash and Supplementaries ash took 0.3x above 2 layers.
+  full damage. Before: IW sand, red sand and ash and Supplementaries ash took 0.3x above 2 layers. **Since `gameplay/blockrunner #21`** the
+  tier under the feet lowers a fall on top of this (`SoftLanding`): dust 65 %, so sand, ash and salt layers take 65 %.
 - **Full block:** sand, red sand and salt hold 8 layers; a 9th turns a full pile into the block, by hand (sand or red
   sand layer item, salt dust), by dispenser (salt) or by a falling layer landing on it (`SurfaceLayers.settle`;
   Vintage Delight `SaltLayerBlock.settle`, `SaltDustItem`; Salt member `Melting.placeSaltLayer`). 9 layers = 1 block:
@@ -975,7 +976,7 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 - [ ] **BR-89 Surface layer height:** on stone, place 1, 2, 4 and 7 layers each of IW sand, IW ash, Supplementaries ash, salt, sawdust and fodder side by side; `/data get entity @s Pos` standing on each -> the feet are 2 px per layer above the stone for every block at the same count (sawdust 2n-1 px); IW ash on ash holds you. Queue: CQ-SINK-04.
 - [ ] **BR-90 Surface layer sink:** first person, walk across the rows of BR-89 at each count and onto a sand block -> the view sinks the same at every block and count; no pop stepping from a layer onto sand. A dropped item lies on top of each. Queue: CQ-SINK-05.
 - [ ] **BR-91 Surface layer speed:** one layer of salt, sand, ash and sawdust on stone, WTHIT -> "0.85× (Dust)"; one fodder layer -> "0.88× (Soft)"; F3 speed or a timed 20-block walk on a 1-layer sand strip matches a sand block, not the stone. A 1-layer leaf pile and 1 snow layer stay unchanged (no line, walk-through). Queue: CQ-SINK-06.
-- [ ] **BR-92 Layer fall damage:** fall 10 blocks onto 4 and 8 layers each of sand, IW ash, Supplementaries ash and salt, and onto stone -> the same damage every time (no 0.3x). Queue: CQ-SINK-07.
+- [ ] **BR-92 Layer fall damage:** fall 10 blocks onto 4 and 8 layers each of sand, IW ash, Supplementaries ash and salt, and onto stone -> every layer takes the same, 65 % of stone (dust tier, `gameplay/blockrunner #21`; no 0.3x). Queue: CQ-SINK-07.
 - [ ] **BR-93 Ninth layer:** a sand layer item on an 8-layer sand pile -> a sand block, nothing on top; red sand the same; salt dust on 8 salt layers -> a Salt Block; a dispenser with salt facing an 8-layer salt pile -> a Salt Block; a 3-layer sand pile falling onto 8 sand layers -> sand plus 2 layers on top; a 3-layer salt pile falling onto 8 salt -> Salt Block plus 2. Crafting: 1 sand -> 9 sand layers, 9 layers -> 1 sand (red sand too). Queue: CQ-SINK-08.
 - [ ] **BR-94 Replacing layers:** place cobblestone against 1 layer of sand, IW ash, Supplementaries ash, salt, sawdust and fodder -> it goes on top, the layer stays; against 1 and 3 layers of snow, a leaf pile and bamboo leaves -> it replaces them; 4 layers -> on top. `replaceMaxLayers = 0` -> nothing is replaced. More of a layer's own item still adds layers. Queue: CQ-SINK-09.
 

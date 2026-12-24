@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224: SQ-META31-09 on a server that lets monsters spawn. The older copy (r1201d/rows/META31.qb) ran with
+# the scratch default spawn-monsters=false, where no guardian can spawn, and with the bot in the water over the monument.
+
+@@section 1
+@@title Struck monument: guardians in the monument only
+@@family server/worldgen/structures
+@@feature structure_tuning
+@@phase worldgen
+@@date 2026-12-24
+@@jars creativeworldgen
+@@prep difficulty=normal spawn-monsters=true
+
+## SQ-META31-09 | struck monument: guardians in the monument only
+@family server/worldgen/structures
+@feature structure_tuning
+@group B
+@commands `/locate` `meta/struck_monument`; a creative bot on a glass block 29 blocks over the monument; 6000 ticks warped; every guardian's position read
+@pass guardians respawn in the monument (at least one within 40 blocks of its center) but not out over the meteorite's water (ST-319)
+@fails guardians across the meteorite area: the meta's `spawn_overrides` not empty (staged json)
+@from batches/r1201d/rows/META31.qb
+pace 0.5
+> locate structure creativeworldgen:meta/struck_monument
+waitlog nearest creativeworldgen:meta/struck_monument is at|Could not find|timed out 330
+capture SM nearest creativeworldgen:meta/struck_monument is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SM1-80} {SM3-80} {SM1+80} {SM3+80}
+waitlog Marked \d+ chunks in minecraft:overworld from 900
+sleep 20
+> cdevtest under {SM1} {SM3} 3 monument
+> setblock {SM1} 89 {SM3} minecraft:glass
+> pbot spawn qm {SM1} 90 {SM3} minecraft:overworld creative
+sleep 3
+> execute positioned {SM1} 50 {SM3} run kill @e[type=minecraft:guardian,distance=..160]
+> say META31-09 ready
+waitlog META31-09 ready 120
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 600
+> say META31-09 after
+> execute positioned {SM1} 50 {SM3} if entity @e[type=minecraft:guardian,distance=..40]
+expect Test passed, count: [1-9]\d*
+> execute positioned {SM1} 50 {SM3} as @e[type=minecraft:guardian,distance=..160] run data get entity @s Pos
+look every Pos after `META31-09 after` lies in the monument's box (58 x 58 around the monument piece, y 39 to 61); none out over the meteorite's water (ST-319)
+> pbot remove qm
+> setblock {SM1} 89 {SM3} minecraft:air
+> forceload remove {SM1-80} {SM3-80} {SM1+80} {SM3+80}
+reject (\[cdevtest\] .*(done=0|error=)|There is no structure|Incorrect argument for command|Unknown or incomplete command|No player was found)

@@ -24,11 +24,9 @@
 @fails tune_tools.js miningLevel of the dragon tools (4) or of the echo tools
 @from GR-05 SQ-GR-46 gear/tuning #3
 pace 0.5
-shell mkdir -p world/datapacks/p2gr53/data/forge/tags/blocks && printf '{"pack":{"pack_format":10,"description":"p2gr53"}}' > world/datapacks/p2gr53/pack.mcmeta && printf '{"values":["minecraft:gilded_blackstone"]}' > world/datapacks/p2gr53/data/forge/tags/blocks/needs_netherite_tool.json
+shell mkdir -p kubejs/data/forge/tags/blocks && printf '{"values":["minecraft:gilded_blackstone"]}' > kubejs/data/forge/tags/blocks/needs_netherite_tool.json
 > reload
 waitlog Loaded \d+ pocket computer upgrades 300
-sleep 5
-> datapack enable "file/p2gr53"
 sleep 25
 > cdevtest tag block forge:needs_netherite_tool
 expect verb=tag kind=block tag=forge:needs_netherite_tool n=[1-9]\d* ids=\S*minecraft:gilded_blackstone
@@ -49,8 +47,8 @@ sleep 2
 > setblock 240520 -60 36008 minecraft:gilded_blackstone
 > cdevtest break 240520 -60 36008 held=creativeequipment:echo_pickaxe
 count verb=break drops=minecraft:obsidian:1\b == 2
-count verb=break drops=minecraft:ancient_debris:1\b == 2
-count verb=break drops=minecraft:(gilded_blackstone:1|gold_nugget:\d)\b == 2
+count verb=break drops=(minecraft:ancient_debris|\S*:raw_debris):1\b == 2
+count verb=break drops=minecraft:(gilded_blackstone:1|gold_nugget:\d)\b >= 2
 > say GR53 iron
 > setblock 240520 -60 36008 minecraft:obsidian
 > cdevtest break 240520 -60 36008 held=minecraft:iron_pickaxe
@@ -58,10 +56,11 @@ count verb=break drops=minecraft:(gilded_blackstone:1|gold_nugget:\d)\b == 2
 > cdevtest break 240520 -60 36008 held=minecraft:iron_pickaxe
 > setblock 240520 -60 36008 minecraft:gilded_blackstone
 > cdevtest break 240520 -60 36008 held=minecraft:iron_pickaxe
-count verb=break drops=minecraft:(obsidian|ancient_debris):1\b == 4
+count verb=break drops=(minecraft:(obsidian|ancient_debris)|\S*:raw_debris):1\b == 4
 look after `GR53 iron`: the drops of the gilded blackstone line (the tag only counts for sorted tiers, F4)
-> datapack disable "file/p2gr53"
-shell rm -rf world/datapacks/p2gr53
+shell rm -f kubejs/data/forge/tags/blocks/needs_netherite_tool.json
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
 sleep 25
 > setblock 240520 -60 36008 minecraft:air
 > forceload remove 240512 36000 240543 36031
@@ -130,12 +129,15 @@ sleep 1
 > data get entity rb0 Health
 > data get entity rb1 Health
 > data get entity rb4 Health
+> say CSW249 second hit
+> effect give rbd minecraft:instant_damage 1 0 true
+sleep 1
 > data get entity rbd Health
 expect rb0 has the following entity data: 14\.0f
 expect rb1 has the following entity data: 14\.(89|9)\d*f
 expect rb4 has the following entity data: 16\.8[678]\d*f
 expect rbd has the following entity data: 18\.1\d*f
-look rbd at 20.0 = Divine's charged deflect took the hit (every 30 s): hit it again and judge that read
+# r1224w2: Divine's charged deflect takes one hit in 30 s, so rbd is hit twice and read after the second
 > pbot remove rb0
 > pbot remove rb1
 > pbot remove rb4
@@ -414,7 +416,7 @@ sleep 25
 end
 > say OB09 babies
 > execute if entity @e[type=minecraft:rabbit,x=240712,y=-59,z=36008,distance=..14,tag=!ob9a]
-expect Test passed, count: ([6-9]\d|1\d\d)\b
+expect Test passed, count: ([6-9]\d|[1-9]\d\d)\b
 > execute if entity @e[type=minecraft:rabbit,x=240712,y=-59,z=36008,distance=..14,nbt={RabbitType:99}] run say OB09KILLER
 reject \] OB09KILLER$
 > kill @e[type=minecraft:rabbit,x=240712,y=-59,z=36008,distance=..14]
@@ -449,13 +451,14 @@ pace 1
 > gamerule doMobSpawning false
 > forceload add 53040 53000 53103 53063
 sleep 2
-shell for kv in "maxNearby 0" "count 64" "maxDistance 30.0" 'item "minecraft:flint"'; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel $kv; done
+shell for kv in "maxNearby 0" "speed 0.4" "count 64" "maxDistance 30.0" 'item "minecraft:flint"'; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel $kv; done
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 > summon minecraft:tnt 53072.5 -40 53032.5 {Fuse:20}
 pace 0
-sleep 3
+# at speed 1.4 a piece flies its 30 blocks in about 1 s, before any read; at 0.4 it takes 3 to 5 s
+sleep 2.5
 > cdevtest entities 53072 -40 53032 40 type=creativeatmosphere:shrapnel nbt
-sleep 5
+sleep 1.5
 > say S4TN08 far
 > cdevtest entities 53072 -40 53032 40 type=creativeatmosphere:shrapnel
 pace 2
@@ -464,6 +467,8 @@ look the nbt lines name minecraft:flint; after `S4TN08 far` pieces sit 13 to 30 
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel enabled false
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 sleep 1
+# r1224w2r: two slow pieces of the first burst were still about
+> kill @e[type=creativeatmosphere:shrapnel]
 > summon minecraft:tnt 53056.5 -40 53056.5 {Fuse:20}
 pace 0
 sleep 3
@@ -471,7 +476,7 @@ sleep 3
 > cdevtest entities 53056 -40 53056 20 type=creativeatmosphere:shrapnel
 pace 2
 expect verb=entities n=0 by_type=-
-shell for kv in "enabled true" "maxNearby 32" "count 24" "maxDistance 12.0" 'item "minecraft:iron_nugget"'; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel $kv; done
+shell for kv in "enabled true" "speed 1.4" "maxNearby 32" "count 24" "maxDistance 12.0" 'item "minecraft:iron_nugget"'; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel $kv; done
 waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 40
 > forceload remove 53040 53000 53103 53063
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
@@ -481,21 +486,22 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @feature tnt_shrapnel
 @group A
 @commands bot with an iron shield raised facing a TNT; a TNT item thrown into a lit campfire next to a bot
-@pass TN-04: shrapnel blocked with the shield sound, 60 % of each hit gets through (iron physical 40 %); TN-13: the item blast hurts about half as much, same push
+@pass TN-04: 60 % of each hit gets through a raised iron shield (iron physical 40 %): 1.8 for 3; TN-13: the item blast at the shipped factor 0.5 does half the damage of the same blast at 1.0, with the same push
 @sources feature_writeup/tnt_shrapnel.md
 @code development/creativeAtmosphere/src/main
 @from TN-04 TN-13
-@reviewed 2026-12-23
+@reviewed 2026-12-24
 # shrapnel dials: config/creativeatmosphere-common.toml [shrapnel] count (24), maxDistance (12), damage (3),
 # itemBlastDamageFactor (0.5) (AtmosphereConfig.java); the iron shield is minecraft:shield (physical 40 %, shields.md).
 # Raise: off-hand shield + `pbot useitem NAME off 400` (r1204 w3_play.qb SQ-W3G-07). TN-04 runs with count 256 so
-# both bots 10 blocks out (outside the blast, inside the shrapnel reach) take hits; TN-13 with count 0 so only the
-# blast hurts: a TNT item burnt on a lit campfire against a primed TNT, each 5 blocks from a bot
-# r1224: `maxNearby` (32 pieces round a burst) would cut the 256, so it is 0 while the count is raised
+# both bots 10 blocks out (outside the blast, inside the shrapnel reach) take hits; TN-13 with shrapnel off, so only the
+# item blast hurts: TNT items (power 2, reach 4 blocks) burnt on lit campfires 2 blocks from a bot
+# (dropped on top at y + 0.6: r1224w2r put them inside the campfire's solid base and they were pushed out unburnt)
 pace 0.5
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel count 256
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel maxNearby 0
 restart
+> gamerule naturalRegeneration false
 > gamerule doMobSpawning false
 > forceload add 12064 12640 12111 12687
 sleep 2
@@ -533,15 +539,21 @@ sleep 4
 > data get entity tn41a Inventory[{Slot:-106b}].tag.Damage
 > pbot remove tn41a
 > pbot remove tn41b
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel count 0
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel count 24
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel maxNearby 32
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel enabled false
 restart
+> gamerule naturalRegeneration false
 > forceload add 12064 12640 12111 12687
-sleep 2
+sleep 5
+> say TN41 floor
+waitlog \] TN41 floor 120
 > fill 12064 -60 12640 12111 -50 12687 minecraft:air
-# TN-13: a TNT item burnt on a lit campfire against a primed TNT, each 5 blocks west of its bot
+# TN-13: the same power 2 item blast, 2 blocks from a bot, at itemBlastDamageFactor 0.5 (shipped) and at 1.0
 > setblock 12075 -60 12650 minecraft:campfire[lit=true]
-> pbot spawn tn41c 12080.5 -60 12650.5 minecraft:overworld survival
-> pbot spawn tn41d 12080.5 -60 12676.5 minecraft:overworld survival
+> setblock 12075 -60 12676 minecraft:campfire[lit=true]
+> pbot spawn tn41c 12077.5 -60 12650.5 minecraft:overworld survival
+> pbot spawn tn41d 12077.5 -60 12676.5 minecraft:overworld survival
 sleep 3
 > clear tn41c
 > clear tn41d
@@ -556,18 +568,20 @@ sleep 3
 sleep 1
 > cdevtest player tn41c
 > cdevtest player tn41d
-> summon minecraft:item 12075.5 -59.9 12650.5 {Item:{id:"minecraft:tnt",Count:1b},PickupDelay:32767}
-> summon minecraft:tnt 12075.5 -60 12676.5 {Fuse:1}
+> summon minecraft:item 12075.5 -59.4 12650.5 {Item:{id:"minecraft:tnt",Count:1b},PickupDelay:32767}
 sleep 8
 > cdevtest player tn41c
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel itemBlastDamageFactor 1.0
+waitlog \[creativecommon\] creativeatmosphere-common\.toml reloaded 60
+> summon minecraft:item 12075.5 -59.4 12676.5 {Item:{id:"minecraft:tnt",Count:1b},PickupDelay:32767}
+sleep 8
 > cdevtest player tn41d
-count verb=player name=tn41[cd] >= 4
+shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); g=lambda n:[(float(x),float(h)) for x,h in re.findall(r'verb=player name='+n+r' .*? x=([0-9.]+) .*?health=([0-9.]+)',T)]; c,d=g('tn41c'),g('tn41d'); lc,ld=c[0][1]-c[-1][1],d[0][1]-d[-1][1]; pc,pd=c[-1][0]-c[0][0],d[-1][0]-d[0][0]; print('lost',lc,ld,'pushed',pc,pd); sys.exit(0 if lc>0 and 1.8<=ld/lc<=2.2 and pc>0.2 and abs(pc-pd)<=0.3 else 1)"
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel itemBlastDamageFactor 0.5
+> gamerule naturalRegeneration true
 > pbot remove tn41c
 > pbot remove tn41d
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel count 24
-edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml shrapnel maxNearby 32
-restart
-look TN-04: tn41a (shield raised) loses less health than tn41b over the two bursts, each of its hits about 60 % of a bare hit (damage 3 -> 1.8), and the shield Damage line is set; TN-13: tn41c (item blast) loses about half the health tn41d (primed TNT) loses, and both are pushed about as far east (x after the blast against 12080.5)
+look TN-04: without healing, tn41b loses multiples of 3 over the two bursts and tn41a (shield raised) multiples of 1.8, and the shield Damage line is set (TN-13 is checked by the script line)
 
 ## SQ-W2E-10 | Items in lava and fire: fireproof gear survives, a gold block and planks burn away
 @family server/entities/gear

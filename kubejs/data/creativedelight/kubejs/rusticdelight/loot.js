@@ -27,11 +27,11 @@ global.LOOT.rules(function (L) {
 		L.add(table, i.dark_bell_pepper_seeds, { share: 0.03, count: 1 })
 	})
 	// Pale seeds: sky village house chests and the cloud balloon chest
-	var SKY = []
-	if (global.has('skyvillages')) {
-		SKY = ['armorer', 'butcher', 'cartographer', 'fisher', 'fletcher', 'mason', 'normal_house', 'shepherd', 'temple',
-			'toolsmith', 'weaponsmith'].map(function (h) { return 'skyvillages:chests/sky_village_' + h })
-	}
+	// (Sky Villages is a data folder of the pack, kubejs/data/skyvillages, so there is no mod to ask for)
+	// G5 begin: a rule for a loot table nobody provides never fires
+	var SKY = ['armorer', 'butcher', 'cartographer', 'fisher', 'fletcher', 'mason', 'normal_house', 'shepherd', 'temple',
+		'toolsmith', 'weaponsmith'].map(function (h) { return 'skyvillages:chests/sky_village_' + h })
+	// G5 end
 	if (global.has('cloudstorage')) SKY.push('cloudstorage:chests/loot_balloon')
 	SKY.forEach(function (table) {
 		L.add(table, i.pale_bell_pepper_seeds, { share: 0.03, count: 1 })

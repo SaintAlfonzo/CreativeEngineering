@@ -1,12 +1,16 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-24 01:18
-State: running
+Updated: 2026-12-24 10:26
+State: idle
 Runner: session "Fix bugs and scratch test 1.4.0"
-ETA: 09:44 (about 514 min left)
-Phase: step 1/20 bundle_A1.qb section 1 group A (37 rows)
-Run: r1224w2 (qrun.py drive, state perf/runs/r1224w2/drive/state.json)
+ETA: -
+Phase: done
+Run: r1224w2u finished 2026-12-24 10:26: 1/1 steps done; qrun.py drive status r1224w2u
+Previous: r1224w2t finished 2026-12-24 10:16: 2/2 steps done; qrun.py drive status r1224w2t
+Previous: r1224w2s finished 2026-12-24 09:59: 11/11 steps done; qrun.py drive status r1224w2s
+Previous: r1224w2r finished 2026-12-24 07:10: 18/18 steps done; qrun.py drive status r1224w2r
+Previous: r1224w2 finished 2026-12-24 05:15: 20/20 steps done; qrun.py drive status r1224w2
 Previous: r1224w1r finished 2026-12-24 01:05: 8/8 steps done; qrun.py drive status r1224w1r
 Previous: r1224w1 finished 2026-12-24 00:02: 24/24 steps done; qrun.py drive status r1224w1
 Previous: r1224rep2 finished 2026-12-23 19:28: 1/1 steps done; qrun.py drive status r1224rep2

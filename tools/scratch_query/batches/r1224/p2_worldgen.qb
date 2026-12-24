@@ -49,10 +49,13 @@ count verb=count block=minecraft:cactus n=0\b == 8
 > cdevtest count {SM1} 194 {SM3} {SM1+63} 257 {SM3+63} #minecraft:cave_vines
 count verb=count block=#minecraft:cave_vines n=0\b == 8
 > cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} minecraft:melon win=128x128 y=130..257 span=128
+> cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} delightful:mini_melon win=128x128 y=130..257 span=128 air=0
+> cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} neapolitan:banana_stalk win=128x128 y=130..257 span=128 air=0
+> cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} rusticdelight:wild_bell_peppers win=128x128 y=130..257 span=128 air=0
 > cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} fruitsdelight:mango_leaves win=128x128 y=130..257 span=128 air=0
 > cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} fruitsdelight:peach_leaves win=128x128 y=130..257 span=128 air=0
 > cdevtest spot {SM1-64} {SM3-64} {SM1+63} {SM3+63} farmersdelight:wild_rice win=128x128 y=130..257 span=128 air=0
-look the four last `verb=spot` lines (melon, mango, peach, wild rice): at least two with n above 0
+look the seven last `verb=spot` lines (melon, mini melon, banana, bell pepper, mango, peach, wild rice): at least two with n above 0
 > forceload remove {SM1-64} {SM3-64} {SM1+63} {SM3+63}
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
@@ -60,7 +63,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @family server/worldgen/structures
 @feature structure_tuning
 @group B
-@commands the butcher, armorer and farmer camps located and loaded; `/cdevtest under` on each; the ground at the camp's rim read
+@commands the butcher and farmer camps (alone or as a part of a meta camp; r1224w2: the armorer camp has no hit within 120 s of the spawn on this seed) located and loaded; `/cdevtest under` on each; the ground at the camp's rim read
 @pass each camp's start is there; `over6=0` and at most a few columns with air below; the `[earth-fill]` line of a cancelled camp (if any in the log) shows a real gap of 3 or more blocks or water (structures/earthfill #10). LOOK: the grass layer level with the ring around it (the old check at chunk [-7, -9] is void: the weight strip changed that pick)
 @fails `EarthCheck.cancels` (`box.minY() + sink`), terrain_adaptation.js sunk_start (6 camps, start height -4)
 @from ST-199 structures/earthfill #10
@@ -69,29 +72,23 @@ bootexpect \[terrain-adaptation\] .*[6-9] sunk starts
 > locate structure campsite_structures:butcher_campsite
 waitlog nearest campsite_structures:butcher_campsite is at|Could not find|timed out 330
 capture CB nearest campsite_structures:butcher_campsite is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> locate structure campsite_structures:armorer_campsite
-waitlog nearest campsite_structures:armorer_campsite is at|Could not find|timed out 330
-capture CA nearest campsite_structures:armorer_campsite is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > locate structure campsite_structures:farmer_campsite
 waitlog nearest campsite_structures:farmer_campsite is at|Could not find|timed out 330
 capture CF nearest campsite_structures:farmer_campsite is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {CB1-40} {CB3-40} {CB1+40} {CB3+40}
+> forceload add {CB1-112} {CB3-112} {CB1+112} {CB3+112}
 waitlog Marked \d+ chunks in minecraft:overworld from 600
-> forceload add {CA1-40} {CA3-40} {CA1+40} {CA3+40}
-waitlog Marked \d+ chunks in minecraft:overworld from 600
-> forceload add {CF1-40} {CF3-40} {CF1+40} {CF3+40}
+> forceload add {CF1-112} {CF3-112} {CF1+112} {CF3+112}
 waitlog Marked \d+ chunks in minecraft:overworld from 600
 sleep 20
-> cdevtest under {CB1} {CB3} 2 campsite
-> cdevtest under {CA1} {CA3} 2 campsite
-> cdevtest under {CF1} {CF3} 2 campsite
-count verb=under id=campsite_structures:\w+ .*over6=0\b >= 3
-reject verb=under id=campsite_structures:\w+ .*over6=[1-9]
+# r1224w2r: a meta camp starts up to 6 chunks from the part /locate names
+> cdevtest under {CB1} {CB3} 7 camp
+> cdevtest under {CF1} {CF3} 7 camp
+count verb=under id=(campsite_structures:\w+|creativeworldgen:meta/\w*camp\w*) .*over6=0\b >= 2
+reject verb=under id=(campsite_structures:\w+|creativeworldgen:meta/\w*camp\w*) .*over6=[1-9]
 shell grep -E '\[earth-fill\].*campsite' logs/latest.log | tail -20; true
 look air_below and air_max of the camp lines small (a few columns, 1 or 2 blocks); base_earth is grass or dirt and ring the ground of the place (no dirt ring round a camp on sand or stone); each printed `[earth-fill]` camp cancel names water or a gap of 3 and more
-> forceload remove {CB1-40} {CB3-40} {CB1+40} {CB3+40}
-> forceload remove {CA1-40} {CA3-40} {CA1+40} {CA3+40}
-> forceload remove {CF1-40} {CF3-40} {CF1+40} {CF3+40}
+> forceload remove {CB1-112} {CB3-112} {CB1+112} {CB3+112}
+> forceload remove {CF1-112} {CF3-112} {CF1+112} {CF3+112}
 reject (\[cdevtest\] .*(done=0|error=)|There is no structure|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 ## ST-234 | Jungle cabins under the sea keep 8 solid blocks to the seabed: no hole over the cabin
@@ -104,24 +101,63 @@ reject (\[cdevtest\] .*(done=0|error=)|There is no structure|Incorrect argument 
 @from ST-234 structures/terrain #7
 pace 0.5
 bootexpect \[seabed-clearance\] world load: 13 structures tagged \(clearance 8, reach 4\)
-> locate biome #minecraft:is_deep_ocean
+# r1224w2r: the deep ocean nearest to spawn gave a cabin under a beach, its water a cave's (glow lichen, none above y 61). Three
+# spots in the open sea instead
+> execute positioned 4000 60 0 run locate biome #minecraft:is_deep_ocean
 waitlog The nearest #minecraft:is_deep_ocean.* is at|Could not find a biome 330
-capture OC The nearest #minecraft:is_deep_ocean.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute positioned {OC1} 60 {OC3} run locate structure subterrestrial:jungle_cabin
+capture O1X The nearest #minecraft:is_deep_ocean.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {O1X1} 60 {O1X3} run locate structure subterrestrial:jungle_cabin
 waitlog nearest subterrestrial:jungle_cabin is at|Could not find|timed out 330
-capture JC nearest subterrestrial:jungle_cabin is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {JC1-40} {JC3-40} {JC1+40} {JC3+40}
+capture J1C nearest subterrestrial:jungle_cabin is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {J1C1-40} {J1C3-40} {J1C1+40} {J1C3+40}
 waitlog Marked \d+ chunks in minecraft:overworld from 600
 sleep 10
-> cdevtest under {JC1} {JC3} 2 jungle_cabin
-capture JB verb=under id=subterrestrial:jungle_cabin chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
-> cdevtest state {JB1} 62 {JB3}
-> cdevtest count {JB1} {JB5+1} {JB3} {JB4} {JB5+8} {JB6} minecraft:water
-> cdevtest count {JB1} {JB5+1} {JB3} {JB4} {JB5+8} {JB6} minecraft:air
-> cdevtest count {JB1} {JB5+1} {JB3} {JB4} {JB5+8} {JB6} minecraft:cave_air
-> cdevtest count {JB1} {JB5+9} {JB3} {JB4} 62 {JB6} minecraft:water
-look the state at y 62: water means the cabin is under the sea and the row proves the clearance; then the first count (water in the 8 layers over the cabin) is 0, or a few blocks of a natural cave; land there means the row is a control only (say so, judge from another cabin near {OC1} {OC3})
-> forceload remove {JC1-40} {JC3-40} {JC1+40} {JC3+40}
+> say ST234 cabin 1
+> cdevtest under {J1C1} {J1C3} 2 jungle_cabin
+capture J1B verb=under id=subterrestrial:jungle_cabin chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
+> cdevtest state {J1C1} 62 {J1C3}
+> cdevtest state {J1B1} 62 {J1B3}
+> cdevtest state {J1B4} 62 {J1B6}
+> cdevtest count {J1B1} {J1B5+1} {J1B3} {J1B4} {J1B5+8} {J1B6} minecraft:water
+> cdevtest count {J1B1} 60 {J1B3} {J1B4} 62 {J1B6} minecraft:water
+> forceload remove {J1C1-40} {J1C3-40} {J1C1+40} {J1C3+40}
+> execute positioned -3000 60 4000 run locate biome #minecraft:is_deep_ocean
+waitlog The nearest #minecraft:is_deep_ocean.* is at|Could not find a biome 330
+capture O2X The nearest #minecraft:is_deep_ocean.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {O2X1} 60 {O2X3} run locate structure subterrestrial:jungle_cabin
+waitlog nearest subterrestrial:jungle_cabin is at|Could not find|timed out 330
+capture J2C nearest subterrestrial:jungle_cabin is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {J2C1-40} {J2C3-40} {J2C1+40} {J2C3+40}
+waitlog Marked \d+ chunks in minecraft:overworld from 600
+sleep 10
+> say ST234 cabin 2
+> cdevtest under {J2C1} {J2C3} 2 jungle_cabin
+capture J2B verb=under id=subterrestrial:jungle_cabin chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
+> cdevtest state {J2C1} 62 {J2C3}
+> cdevtest state {J2B1} 62 {J2B3}
+> cdevtest state {J2B4} 62 {J2B6}
+> cdevtest count {J2B1} {J2B5+1} {J2B3} {J2B4} {J2B5+8} {J2B6} minecraft:water
+> cdevtest count {J2B1} 60 {J2B3} {J2B4} 62 {J2B6} minecraft:water
+> forceload remove {J2C1-40} {J2C3-40} {J2C1+40} {J2C3+40}
+> execute positioned 0 60 -5000 run locate biome #minecraft:is_deep_ocean
+waitlog The nearest #minecraft:is_deep_ocean.* is at|Could not find a biome 330
+capture O3X The nearest #minecraft:is_deep_ocean.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {O3X1} 60 {O3X3} run locate structure subterrestrial:jungle_cabin
+waitlog nearest subterrestrial:jungle_cabin is at|Could not find|timed out 330
+capture J3C nearest subterrestrial:jungle_cabin is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {J3C1-40} {J3C3-40} {J3C1+40} {J3C3+40}
+waitlog Marked \d+ chunks in minecraft:overworld from 600
+sleep 10
+> say ST234 cabin 3
+> cdevtest under {J3C1} {J3C3} 2 jungle_cabin
+capture J3B verb=under id=subterrestrial:jungle_cabin chunk=\S+ box=(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)
+> cdevtest state {J3C1} 62 {J3C3}
+> cdevtest state {J3B1} 62 {J3B3}
+> cdevtest state {J3B4} 62 {J3B6}
+> cdevtest count {J3B1} {J3B5+1} {J3B3} {J3B4} {J3B5+8} {J3B6} minecraft:water
+> cdevtest count {J3B1} 60 {J3B3} {J3B4} 62 {J3B6} minecraft:water
+> forceload remove {J3C1-40} {J3C3-40} {J3C1+40} {J3C3+40}
+look per cabin: water at y 62 in a state line means the sea is over that part; then the first count (8 layers over the box) is 0 or a cave's few blocks. At least one cabin under the sea, else a control only
 reject (\[cdevtest\] .*(done=0|error=)|There is no structure|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 @@section 2

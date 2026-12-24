@@ -493,8 +493,12 @@ reject \[cdevtest\] .*done=0
 edit cp "$INST/feature_writeup/testing/fridge_sort/zz_scratch_fridgesort.js" kubejs/server_scripts/
 restart
 > forceload add 60432 17000 60447 17015
-sleep 2
+sleep 5
+> say FS01 ready
+# the first ticks after a boot take seconds: every command waits for the server
+waitlog \] FS01 ready 120
 > execute positioned 60436 64 17004 run zfridgesort run
+waitlog \[zfridgesort\] run: 60
 expect \[zfridgesort\] run: PASS .*oversized=0
 sleep 5
 > execute positioned 60436 64 17004 run zfridgesort check
@@ -503,5 +507,4 @@ reject \[zfridgesort\] \w+: FAIL
 reject \[quark-sort\]
 > fill 60438 63 17006 60438 65 17006 minecraft:air
 > forceload remove 60432 17000 60447 17015
-edit rm kubejs/server_scripts/zz_scratch_fridgesort.js
-restart
+# no restart after the checks: they read the log of the last boot; the script leaves with the server folder
