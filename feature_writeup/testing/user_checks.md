@@ -2010,3 +2010,9 @@ passed. "(hand look, no shot)" rows are owner hand checks in a client.
 - **CQ-CM-33** Storage Delight blocks together in wood order in JEI; mod name "Storage Delight (Creative Delight)" ([jei_storagedelight](../../test_captures/judgement/qrun_r1219ff_client_res/CQ-CM-33_jei_storagedelight.png)) -> jei_storagedelight: Storage Delight blocks in wood order, oak first, bamboo last, each half cabinet right after its cabinet
 - **CQ-POT-02** botanist workbench draws its plant: four plants, four facings, green fern, kept through F3+T (POT-08) ([workbenches_front](../../test_captures/judgement/qrun_r1219ff_client_res/CQ-POT-02_workbenches_front.png), [workbenches_top](../../test_captures/judgement/qrun_r1219ff_client_res/CQ-POT-02_workbenches_top.png), [workbenches_after_reload](../../test_captures/judgement/qrun_r1219ff_client_res/CQ-POT-02_workbenches_after_reload.png)) -> workbenches_front and workbenches_top: poppy, oak sapling, fern, lilac each in the bench's small pot at about 2/3 size, turned with the bench's facing (north, east, south, west), the fern green; the fifth bench empty; workbenches_after_reload: the same four plants drawn
 - **CQ-OV-03** oven on a dedicated server: menu opens, slots sync, a bake shows on the client, JEI Baking page present (OV-14) ([ov14_server_oven_gui](../../test_captures/judgement/qrun_ov03r/CQ-OV-03_ov14_server_oven_gui.png), [ov14_server_jei_baking](../../test_captures/judgement/qrun_ov03r/CQ-OV-03_ov14_server_jei_baking.png)) -> OV-14: the GUI shows the slots and the cookies after the bake; the Baking page lists the oven recipes
+
+## Pillager pools in a world (2026-12-24, `pillagers #11`)
+
+- **SQ-SB-09** (by eye): at a fort, tower, camp and boat, note the mix of pillagers, archers, skirmishers and legioners that
+  respawn. Do this before any more spawn notes.
+

@@ -35,7 +35,7 @@ Not taken: Planned and Pinned rows, unbuilt parts of In Progress rows, rows with
 | # | Item | Ruling |
 |---|---|---|
 | Q1 | SQ-MELT-P2, `performance-and-server #52` | Keep the melting as it is; the test's limits change: tick time does not rise, and melting is not slower than random ticks |
-| Q2 | Wine and kegs beside one heat source in a cold place | Chilly places (25 and up) reach Warm too; cold and freezing places keep the pull as now |
+| Q2 | Wine and kegs beside one heat source in a cold place | Chilly places (25 and up) reach Warm too; cold and freezing places keep the pull as now (replaced 2026-12-24, section 8.4) |
 | Q3 | Water in kegs, tanks and pipes | Stored water does nothing: it no longer cools rooms, players or kegs; lava and other hot or cold fluids still count |
 | Q4 | Snow layers beside kegs (AL-41) | Layers count as cold (alcohol.md 10.13 stands); the AL-41 text is corrected |
 | Q5 | `pillagers #11` | Archer, skirmisher and legioner join every pillager pool: large and large_tower pillager 4 + 1 + 1 + 1; camp_meta pillager 6 + 1 + 1 + 1; lone_camp pillager 9 + 2 + 2 + 2; boat pillager 2, archer 1, skirmisher 1; caravan + archer 1; vehicle + skirmisher 1 |
@@ -601,3 +601,19 @@ stopped 2026-12-24 16:18).
 
 Notes, no answer needed: the published 1.1.01 changelog names `$` as JEI's tooltip prefix, it is `#`; It Takes a Pillage illagers do not spawn in open daylight;
 Steady's hover text says "Harmful".
+
+### 8.4 Owner notes after the hand-over (2026-12-24)
+
+Notes only, nothing built.
+
+- **Melting** (`performance-and-server #52`, 1.4.0+): optimization still open. No constant chunk scanning; chunks without meltables are
+  short-circuited. One initial scan finds worldgen meltables; the chunk's data is updated when water freezes or a player places a
+  meltable; the change from winter to spring restarts the scan.
+- **Cold kegs** (`alcohol/pack #2`): a chilly place needs 2 heat sources again to reach Warm (replaces Q2). Assumed: comfortable
+  places keep one source, as before this run. The built Atmosphere jar still has the one-source rule.
+- **Pillagers** (`pillagers #11`): check the distribution in a world before any more spawn notes.
+- **Distant Horizons crash** (`performance-and-server #8`): on a teleport into the Nether, Distant Horizons swaps its render state and
+  vanilla's next screen blit draws a quad with no index buffer bound. The graphics driver reads address 0 and the client dies
+  natively: an `hs_err` file, no crash report. Creative Compat's `DhBlitVertexStateMixin` binds the buffer first
+  ([fixes_compat.md](../fixes_compat.md) 2.35). Not covered by a test: the older End-entry and Immersive Portals crashes with the same
+  stack.

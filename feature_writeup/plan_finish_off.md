@@ -354,3 +354,5 @@ Triage first, then build by group, closest-to-complete first, then oldest first.
   Botania brew effect lists, the grass slab color, WTHIT plugin names, double effects in JEI's keg recipe, texts that ran off two pages. Built, not
   retested: the crash of a Power Grid client on a server without it (`largecontent/mod-additions #90`). The owner stopped client testing at 16:18; CQ-PWG-69,
   CSW-109 and CQ-TPF-34 are deferred. 75 rows Complete. Open questions: run doc 8.3.
+- 2026-12-24: owner notes after r1224 (nothing built): melt scan short-circuit (`performance-and-server #52`), kegs back to 2 sources in chilly places
+  (`alcohol/pack #2`), pillager mix checked in a world before more spawn notes (`pillagers #11`). Run doc 8.4.
