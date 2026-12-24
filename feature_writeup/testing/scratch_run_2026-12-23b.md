@@ -9,6 +9,9 @@ overrides run default 2), never while a drive is running.
 
 Perf session `r1224`, JFR on.
 
+Session `r1224` was closed 2026-12-24 16:40. Its report was stopped at 16:52 because the parse caches filled the disk; the boots parsed by then have a `report.md`, there is no
+`summary.md`. The recordings are kept. To finish: `perf_session.sh report r1224` with about 25 GB free, or a few boots at a time with `qclean.py --old --apply` between them.
+
 ## 1. Scope
 
 Built by [scope.py](../../tools/scratch_query/batches/r1224/scope.py) from `todo.csv`: rows with `version` 1.4.0+, and
