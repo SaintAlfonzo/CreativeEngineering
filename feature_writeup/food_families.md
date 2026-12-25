@@ -232,10 +232,10 @@ Members in line with the family's rows (inherited rows included), as passed/chec
 | Nut `fruit/nut` | 2 | rule 2/2 | rule 0/2 | - | - | none 2 | Cutting Board 1; Slice and Dice 1; no recipe 1 |
 | Fruit slice `fruit/slice` | 7 | rule 7/7 | rule 2/7 | rule 7/7 | - | coaster 2; none 5 | Cutting Board 7; Slice and Dice 7; Mechanical Saw 4; Crafting 2; Metal Press 2 |
 | Dried or baked fruit `fruit/cooked` | 8 | rule 5/5 | rule 2/8 | rule 8/8 | - | Supp. jar 2; none 6 | Campfire / Skillet 8; Furnace 8; Smoker 8; Mixer 1 |
-| Vegetable `veggie` | 105 | rule 55/74 | rule 7/105 | rule 51/53 | - | Food Plate 1; coaster 7; none 98 | Cutting Board 49 (21 raw, 16 raw_cut, 11 cooked_cut, 1 cooked); Slice and Dice 49 (21 raw, 16 raw_cut, 11 cooked_cut, 1 cooked); Campfire / Skillet 33 (21 cooked, 12 cooked_cut); Furnace 33 (21 cooked, 12 cooked_cut); Smoker 33 (21 cooked, 12 cooked_cut); Crafting 15 (14 raw, 1 raw_cut); Mixer 13 (6 cooked, 5 raw, 2 raw_cut); Sequenced assembly 9 (9 raw); Millstone 5 (5 raw); IE Crusher 3 (3 raw); Mana Pool 3 (3 raw); Crushing Wheels 2 (1 cooked, 1 raw); Cooking Pot 1 (1 cooked); creativedelight:lunchbox_skin 1 (1 raw); creativedelight:lunchbox_upgrade 1 (1 raw); no recipe 20 |
+| Vegetable `veggie` | 105 | rule 55/74 | rule 7/105 | rule 51/53 | - | Food Plate 1; coaster 6; none 98 | Cutting Board 49 (21 raw, 16 raw_cut, 11 cooked_cut, 1 cooked); Slice and Dice 49 (21 raw, 16 raw_cut, 11 cooked_cut, 1 cooked); Campfire / Skillet 33 (21 cooked, 12 cooked_cut); Furnace 33 (21 cooked, 12 cooked_cut); Smoker 33 (21 cooked, 12 cooked_cut); Crafting 15 (14 raw, 1 raw_cut); Mixer 13 (6 cooked, 5 raw, 2 raw_cut); Sequenced assembly 9 (9 raw); Millstone 5 (5 raw); IE Crusher 3 (3 raw); Mana Pool 3 (3 raw); Crushing Wheels 2 (1 cooked, 1 raw); Cooking Pot 1 (1 cooked); creativedelight:lunchbox_skin 1 (1 raw); creativedelight:lunchbox_upgrade 1 (1 raw); no recipe 20 |
 | Raw vegetable `veggie/raw` | 52 | rule 32/41 | rule 6/52 | - | - | coaster 6; none 46 | Cutting Board 21; Slice and Dice 21; Crafting 14; Sequenced assembly 9; Millstone 5; Mixer 5; IE Crusher 3; Mana Pool 3; Crushing Wheels 1; creativedelight:lunchbox_skin 1; creativedelight:lunchbox_upgrade 1; no recipe 19 |
 | Cut vegetable `veggie/raw_cut` | 18 | rule 5/15 | rule 0/18 | rule 16/18 | - | none 18 | Cutting Board 16; Slice and Dice 16; Mixer 2; Crafting 1; no recipe 1 |
-| Cooked vegetable `veggie/cooked` | 22 | rule 15/15 | rule 1/22 | rule 22/22 | - | Food Plate 1; coaster 1; none 21 | Campfire / Skillet 21; Furnace 21; Smoker 21; Mixer 6; Cooking Pot 1; Crushing Wheels 1; Cutting Board 1; Slice and Dice 1 |
+| Cooked vegetable `veggie/cooked` | 22 | rule 15/15 | rule 1/22 | rule 22/22 | - | Food Plate 1; none 21 | Campfire / Skillet 21; Furnace 21; Smoker 21; Mixer 6; Cooking Pot 1; Crushing Wheels 1; Cutting Board 1; Slice and Dice 1 |
 | Cooked cut vegetable `veggie/cooked_cut` | 13 | rule 3/3 | rule 0/13 | rule 13/13 | - | none 13 | Campfire / Skillet 12; Furnace 12; Smoker 12; Cutting Board 11; Slice and Dice 11 |
 | Meat `meat` | 87 | rule 50/50 | rule 10/87 | rule 56/57 | - | coaster 10; none 77 | Mixer 42 (26 cooked, 12 cooked_cut, 2 raw, 2 raw_cut); Smoker 38 (25 cooked, 13 cooked_cut); Campfire / Skillet 36 (23 cooked, 13 cooked_cut); Furnace 36 (23 cooked, 13 cooked_cut); Cutting Board 26 (12 raw_cut, 7 raw, 4 cooked_cut, 3 cooked); Slice and Dice 26 (12 raw_cut, 7 raw, 4 cooked_cut, 3 cooked); Crafting 6 (3 raw, 2 cooked, 1 raw_cut); Crushing Wheels 3 (2 raw, 1 raw_cut); Millstone 3 (2 raw, 1 raw_cut); Cooking Pot 2 (1 cooked, 1 raw); Keg 1 (1 cooked); Mechanical Saw 1 (1 raw_cut); Spout 1 (1 cooked); biomancy:decomposing 1 (1 raw_cut); no recipe 18 |
 | Raw meat `meat/raw` | 30 | rule 14/14 | rule 5/30 | - | - | coaster 5; none 25 | Cutting Board 7; Slice and Dice 7; Crafting 3; Crushing Wheels 2; Millstone 2; Mixer 2; Cooking Pot 1; no recipe 17 |
@@ -247,16 +247,16 @@ Members in line with the family's rows (inherited rows included), as passed/chec
 | Raw cut fish `fish/raw_cut` | 13 | rule 7/7 | rule 0/13 | rule 13/13 | - | none 13 | Cutting Board 13; Slice and Dice 13 |
 | Cooked fish `fish/cooked` | 12 | rule 10/10 | rule 2/12 | rule 11/12 | - | coaster 2; none 10 | Mixer 12; Campfire / Skillet 10; Furnace 10; Smoker 10; Cooking Pot 1; Cutting Board 1; Slice and Dice 1; vintagedelight:fermenting 1 |
 | Cooked cut fish `fish/cooked_cut` | 8 | rule 6/6 | rule 0/8 | rule 8/8 | - | none 8 | Campfire / Skillet 8; Furnace 8; Mixer 8; Smoker 8; Cutting Board 5; Slice and Dice 5 |
-| Egg `egg` | 14 | rule 11/11 | rule 10/14 | rule 6/10 | - | DD placed 9; coaster 3; none 4 | Crafting 8 (7 dish, 1 cooked); Mixer 8 (6 dish, 2 cooked); Cooking Pot 7 (5 dish, 2 cooked); Campfire / Skillet 5 (3 cooked, 2 dish); Smoker 5 (3 cooked, 2 dish); Sequenced assembly 1 (1 dish); vintagedelight:fermenting 1 (1 cooked) |
+| Egg `egg` | 14 | rule 11/11 | rule 10/14 | rule 6/10 | - | DD placed 9; coaster 1; none 4 | Crafting 8 (7 dish, 1 cooked); Mixer 8 (6 dish, 2 cooked); Cooking Pot 7 (5 dish, 2 cooked); Campfire / Skillet 5 (3 cooked, 2 dish); Smoker 5 (3 cooked, 2 dish); Sequenced assembly 1 (1 dish); vintagedelight:fermenting 1 (1 cooked) |
 | Cooked egg `egg/cooked` | 5 | rule 4/4 | rule 1/5 | rule 2/5 | - | coaster 1; none 4 | Campfire / Skillet 3; Smoker 3; Cooking Pot 2; Mixer 2; Crafting 1; vintagedelight:fermenting 1 |
-| Egg dish `egg/dish` | 9 | rule 7/7 | rule 9/9 | rule 4/5 | - | DD placed 9; coaster 2 | Crafting 7; Mixer 6; Cooking Pot 5; Campfire / Skillet 2; Smoker 2; Sequenced assembly 1 |
+| Egg dish `egg/dish` | 9 | rule 7/7 | rule 9/9 | rule 4/5 | - | DD placed 9 | Crafting 7; Mixer 6; Cooking Pot 5; Campfire / Skillet 2; Smoker 2; Sequenced assembly 1 |
 | Dairy `dairy` | 4 | rule 3/3 | rule 2/4 | - | - | coaster 2; none 2 | Cutting Board 4; Slice and Dice 4; Mixer 2 |
-| Bread `bread` | 12 | rule 11/12 | - | rule 1/1; decision 4/11 | rule 1/1 | Food Plate 1; coaster 2; Supp. jar 1; none 9 | Mixer 10 (8 loaf, 2 slice); Smoker 6 (4 loaf, 1 flat, 1 slice); Crafting 5 (5 loaf); Furnace 5 (3 loaf, 1 flat, 1 slice); Campfire / Skillet 4 (2 loaf, 1 flat, 1 slice); Oven 4 (4 loaf); Cutting Board 2 (1 loaf, 1 slice); Slice and Dice 2 (1 loaf, 1 slice); Mechanical Saw 1 (1 loaf) |
-| Loaf `bread/loaf` | 9 | rule 8/9 | - | rule 1/1; decision 1/8 | - | Food Plate 1; coaster 2; none 7 | Mixer 8; Crafting 5; Oven 4; Smoker 4; Furnace 3; Campfire / Skillet 2; Cutting Board 1; Mechanical Saw 1; Slice and Dice 1 |
+| Bread `bread` | 12 | rule 11/12 | - | rule 1/1; decision 4/11 | rule 1/1 | Food Plate 1; coaster 1; Supp. jar 1; none 9 | Mixer 10 (8 loaf, 2 slice); Smoker 6 (4 loaf, 1 flat, 1 slice); Crafting 5 (5 loaf); Furnace 5 (3 loaf, 1 flat, 1 slice); Campfire / Skillet 4 (2 loaf, 1 flat, 1 slice); Oven 4 (4 loaf); Cutting Board 2 (1 loaf, 1 slice); Slice and Dice 2 (1 loaf, 1 slice); Mechanical Saw 1 (1 loaf) |
+| Loaf `bread/loaf` | 9 | rule 8/9 | - | rule 1/1; decision 1/8 | - | Food Plate 1; coaster 1; none 7 | Mixer 8; Crafting 5; Oven 4; Smoker 4; Furnace 3; Campfire / Skillet 2; Cutting Board 1; Mechanical Saw 1; Slice and Dice 1 |
 | Bread slice `bread/slice` | 2 | rule 2/2 | - | decision 2/2 | rule 1/1 | Supp. jar 1; none 1 | Mixer 2; Campfire / Skillet 1; Cutting Board 1; Furnace 1; Slice and Dice 1; Smoker 1 |
 | Flatbread `bread/flat` | 1 | rule 1/1 | - | decision 1/1 | - | none 1 | Campfire / Skillet 1; Furnace 1; Smoker 1 |
-| Baked goods `baked` | 18 | - | - | - | - | own block 1; Food Plate 1; coaster 1; none 16 | Oven 14 (14 misc); Crafting 3 (3 misc); Mixer 3 (3 misc); Cooking Pot 2 (2 misc); Spout 1 (1 misc) |
-| Misc baked `baked/misc` | 18 | - | - | - | - | own block 1; Food Plate 1; coaster 1; none 16 | Oven 14; Crafting 3; Mixer 3; Cooking Pot 2; Spout 1 |
+| Baked goods `baked` | 18 | - | - | - | - | own block 1; Food Plate 1; none 16 | Oven 14 (14 misc); Crafting 3 (3 misc); Mixer 3 (3 misc); Cooking Pot 2 (2 misc); Spout 1 (1 misc) |
+| Misc baked `baked/misc` | 18 | - | - | - | - | own block 1; Food Plate 1; none 16 | Oven 14; Crafting 3; Mixer 3; Cooking Pot 2; Spout 1 |
 | Kitchen ingredient `ingredient` | 47 | rule 27/27 | - | rule 1/1 | - | own block 4; coaster 5; Supp. jar 1; none 42 | Crafting 20 (12 dough, 7 other, 1 sauce); Mixer 20 (8 other, 6 dough, 6 sauce); Cooking Pot 13 (6 other, 6 sauce, 1 dough); Cutting Board 6 (4 other, 1 dough, 1 sauce); Slice and Dice 6 (4 other, 1 dough, 1 sauce); Bottling Machine 4 (3 dough, 1 sauce); Smoker 3 (3 other); Campfire / Skillet 2 (2 other); Fan (washing) 2 (2 dough); Furnace 2 (2 other); Spout 2 (2 sauce); Apple Press 1 (1 other); Arc Furnace 1 (1 other); Metal Press 1 (1 other); Press 1 (1 dough); biomancy:digesting 1 (1 other); vintagedelight:fermenting 1 (1 other); no recipe 3 |
 | Dough and batter `ingredient/dough` | 16 | rule 8/8 | - | rule 1/1 | - | none 16 | Crafting 12; Mixer 6; Bottling Machine 3; Fan (washing) 2; Cooking Pot 1; Cutting Board 1; Press 1; Slice and Dice 1; no recipe 1 |
 | Sauce and fat `ingredient/sauce` | 7 | rule 4/4 | - | - | - | own block 1; coaster 2; Supp. jar 1; none 5 | Cooking Pot 6; Mixer 6; Spout 2; Bottling Machine 1; Crafting 1; Cutting Board 1; Slice and Dice 1 |
@@ -266,74 +266,74 @@ Members in line with the family's rows (inherited rows included), as passed/chec
 | Spread `preserve/spread` | 0 | - | - | - | - |  | - |
 | Pickle `preserve/pickle` | 12 | rule 7/9 | - | decision 0/12 | - | Supp. jar 1; none 11 | vintagedelight:fermenting 11; no recipe 1 |
 | Jello `jello` | 34 | rule 23/23 | decision 0/34 | decision 33/34 | - | none 34 | Crafting 33; Spout 32; Cooking Pot 1; Mixer 1 |
-| Pie `pie` | 45 | rule 15/21 | rule 16/16; decision 9/24 | rule 14/19; planned 0/18; decision 15/24 | - | own block 16; Food Plate 2; Small Food Plate 9; coaster 11; none 19 | Oven 21 (16 whole, 5 small); Crafting 15 (15 whole); Cutting Board 15 (15 slice); Slice and Dice 15 (15 slice); Metal Press 3 (3 slice); Cooking Pot 2 (2 small); Mixer 2 (2 small); no recipe 9 |
+| Pie `pie` | 45 | rule 15/21 | rule 16/16; decision 9/24 | rule 14/19; planned 0/18; decision 15/24 | - | own block 16; Food Plate 2; Small Food Plate 9; coaster 1; none 19 | Oven 21 (16 whole, 5 small); Crafting 15 (15 whole); Cutting Board 15 (15 slice); Slice and Dice 15 (15 slice); Metal Press 3 (3 slice); Cooking Pot 2 (2 small); Mixer 2 (2 small); no recipe 9 |
 | Whole pie `pie/whole` | 16 | - | rule 16/16 | rule 11/16; planned 0/16 | - | own block 16; Food Plate 1; coaster 1 | Oven 16; Crafting 15 |
-| Pie slice `pie/slice` | 24 | rule 11/17 | decision 9/24 | decision 15/24 | - | Small Food Plate 9; coaster 9; none 15 | Cutting Board 15; Slice and Dice 15; Metal Press 3; no recipe 9 |
-| Tart and hand pie `pie/small` | 5 | rule 4/4 | - | rule 3/3; planned 0/2 | - | Food Plate 1; coaster 1; none 4 | Oven 5; Cooking Pot 2; Mixer 2 |
-| Cake `cake` | 40 | rule 19/20 | rule 14/14; planned 8/18 | rule 19/22; decision 13/18 | - | own block 13; own block, sneak 1; Small Food Plate 8; coaster 8; none 18 | Oven 21 (13 whole, 8 muffin); Crafting 14 (13 whole, 1 muffin); Cutting Board 13 (13 slice); Slice and Dice 13 (13 slice); Sequenced assembly 8 (8 muffin); Spout 2 (2 whole); Metal Press 1 (1 slice); no recipe 6 |
+| Pie slice `pie/slice` | 24 | rule 11/17 | decision 9/24 | decision 15/24 | - | Small Food Plate 9; none 15 | Cutting Board 15; Slice and Dice 15; Metal Press 3; no recipe 9 |
+| Tart and hand pie `pie/small` | 5 | rule 4/4 | - | rule 3/3; planned 0/2 | - | Food Plate 1; none 4 | Oven 5; Cooking Pot 2; Mixer 2 |
+| Cake `cake` | 40 | rule 19/20 | rule 14/14; planned 8/18 | rule 19/22; decision 13/18 | - | own block 13; own block, sneak 1; Small Food Plate 8; none 18 | Oven 21 (13 whole, 8 muffin); Crafting 14 (13 whole, 1 muffin); Cutting Board 13 (13 slice); Slice and Dice 13 (13 slice); Sequenced assembly 8 (8 muffin); Spout 2 (2 whole); Metal Press 1 (1 slice); no recipe 6 |
 | Whole cake `cake/whole` | 14 | rule 1/1 | rule 14/14 | rule 11/14 | - | own block 13; own block, sneak 1 | Crafting 13; Oven 13; Spout 2; no recipe 1 |
-| Cake slice `cake/slice` | 18 | rule 15/16 | planned 8/18 | decision 13/18 | - | Small Food Plate 8; coaster 8; none 10 | Cutting Board 13; Slice and Dice 13; Metal Press 1; no recipe 5 |
+| Cake slice `cake/slice` | 18 | rule 15/16 | planned 8/18 | decision 13/18 | - | Small Food Plate 8; none 10 | Cutting Board 13; Slice and Dice 13; Metal Press 1; no recipe 5 |
 | Muffin and cupcake `cake/muffin` | 8 | rule 3/3 | - | rule 8/8 | - | none 8 | Oven 8; Sequenced assembly 8; Crafting 1 |
-| Cookie `cookie` | 29 | rule 14/14 | decision 25/29 | rule 26/29 | - | Food Plate 8; coaster 8; Supp. jar 25; none 4 | Oven 28; no recipe 1 |
-| Dessert `dessert` | 33 | rule 22/22 | rule 1/1; decision 4/25 | decision 21/26 | - | own block 2; DD placed 4; coaster 3; Supp. jar 1; none 26 | Mixer 18 (6 roll, 6 waffle, 5 pudding, 1 pancake); Cooking Pot 17 (6 roll, 6 waffle, 4 pudding, 1 pancake); Spout 13 (7 roll, 6 waffle); Crafting 11 (6 pancake, 4 pudding, 1 brownie); Cutting Board 8 (6 pancake, 1 brownie, 1 pudding); Slice and Dice 8 (6 pancake, 1 brownie, 1 pudding); Oven 2 (1 brownie, 1 pudding); Mana Pool 1 (1 other); Smoker 1 (1 waffle); no recipe 1 |
+| Cookie `cookie` | 29 | rule 14/14 | decision 25/29 | rule 26/29 | - | Food Plate 8; coaster 3; Supp. jar 25; none 4 | Oven 28; no recipe 1 |
+| Dessert `dessert` | 33 | rule 22/22 | rule 1/1; decision 4/25 | decision 21/26 | - | own block 2; DD placed 4; coaster 1; Supp. jar 1; none 26 | Mixer 18 (6 roll, 6 waffle, 5 pudding, 1 pancake); Cooking Pot 17 (6 roll, 6 waffle, 4 pudding, 1 pancake); Spout 13 (7 roll, 6 waffle); Crafting 11 (6 pancake, 4 pudding, 1 brownie); Cutting Board 8 (6 pancake, 1 brownie, 1 pudding); Slice and Dice 8 (6 pancake, 1 brownie, 1 pudding); Oven 2 (1 brownie, 1 pudding); Mana Pool 1 (1 other); Smoker 1 (1 waffle); no recipe 1 |
 | Brownie `dessert/brownie` | 2 | rule 1/1 | decision 1/1 | decision 2/2 | - | own block 1; none 1 | Crafting 1; Cutting Board 1; Oven 1; Slice and Dice 1 |
-| Pudding `dessert/pudding` | 9 | rule 5/5 | decision 3/9 | decision 6/9 | - | own block 1; DD placed 3; coaster 3; none 5 | Mixer 5; Cooking Pot 4; Crafting 4; Cutting Board 1; Oven 1; Slice and Dice 1; no recipe 1 |
+| Pudding `dessert/pudding` | 9 | rule 5/5 | decision 3/9 | decision 6/9 | - | own block 1; DD placed 3; coaster 1; none 5 | Mixer 5; Cooking Pot 4; Crafting 4; Cutting Board 1; Oven 1; Slice and Dice 1; no recipe 1 |
 | Pancake `dessert/pancake` | 7 | rule 1/1 | rule 1/1 | - | - | DD placed 1; none 6 | Crafting 6; Cutting Board 6; Slice and Dice 6; Cooking Pot 1; Mixer 1 |
 | Pastry `dessert/pastry` | 0 | - | - | - | - |  | - |
 | Waffle `dessert/waffle` | 7 | rule 7/7 | decision 0/7 | decision 6/7 | - | none 7 | Cooking Pot 6; Mixer 6; Spout 6; Smoker 1 |
 | Sweet roll `dessert/roll` | 7 | rule 7/7 | decision 0/7 | decision 7/7 | - | none 7 | Spout 7; Cooking Pot 6; Mixer 6 |
 | Other dessert `dessert/other` | 1 | rule 1/1 | decision 0/1 | decision 0/1 | - | Supp. jar 1 | Mana Pool 1 |
-| Candy `candy` | 75 | rule 66/66 | decision 51/75 | decision 40/69 | - | Food Plate 2; coaster 2; Supp. jar 51; none 22 | Mixer 42 (21 piece, 13 coated, 5 marshmallow, 3 gummy); Cooking Pot 38 (18 piece, 13 coated, 4 marshmallow, 3 gummy); Spout 37 (17 piece, 14 coated, 4 marshmallow, 2 bar); Crafting 25 (15 piece, 3 gummy, 3 marshmallow, 2 bar, 2 coated); Press + Basin 6 (5 bar, 1 piece); Campfire / Skillet 2 (2 marshmallow); Keg 1 (1 piece); Smoker 1 (1 marshmallow); no recipe 1 |
+| Candy `candy` | 75 | rule 66/66 | decision 51/75 | decision 40/69 | - | Food Plate 2; Supp. jar 51; none 22 | Mixer 42 (21 piece, 13 coated, 5 marshmallow, 3 gummy); Cooking Pot 38 (18 piece, 13 coated, 4 marshmallow, 3 gummy); Spout 37 (17 piece, 14 coated, 4 marshmallow, 2 bar); Crafting 25 (15 piece, 3 gummy, 3 marshmallow, 2 bar, 2 coated); Press + Basin 6 (5 bar, 1 piece); Campfire / Skillet 2 (2 marshmallow); Keg 1 (1 piece); Smoker 1 (1 marshmallow); no recipe 1 |
 | Chocolate bar `candy/bar` | 8 | rule 8/8 | decision 8/8 | decision 5/8 | - | Supp. jar 8 | Press + Basin 5; Crafting 2; Spout 2; no recipe 1 |
 | Candy piece `candy/piece` | 36 | rule 32/32 | decision 24/36 | decision 17/36 | - | Supp. jar 24; none 12 | Mixer 21; Cooking Pot 18; Spout 17; Crafting 15; Keg 1; Press + Basin 1 |
 | Gummy `candy/gummy` | 6 | rule 1/1 | decision 1/6 | - | - | Supp. jar 1; none 5 | Cooking Pot 3; Crafting 3; Mixer 3 |
 | Coated fruit `candy/coated` | 15 | rule 15/15 | decision 13/15 | decision 14/15 | - | Supp. jar 13; none 2 | Spout 14; Cooking Pot 13; Mixer 13; Crafting 2 |
-| Marshmallow `candy/marshmallow` | 10 | rule 10/10 | decision 5/10 | decision 4/10 | - | Food Plate 2; coaster 2; Supp. jar 5; none 3 | Mixer 5; Cooking Pot 4; Spout 4; Crafting 3; Campfire / Skillet 2; Smoker 1 |
-| Frozen dessert `frozen` | 20 | rule 13/13 | decision 6/20 | rule 17/20 | - | DD placed 3; Food Plate 3; coaster 5; none 14 | Crafting 19 (10 ice_cream, 8 popsicle, 1 shaved_ice); Spout 6 (6 ice_cream); Sequenced assembly 1 (1 ice_cream); no recipe 1 |
-| Ice cream `frozen/ice_cream` | 11 | rule 9/9 | decision 2/11 | rule 9/11 | - | DD placed 2; coaster 2; none 9 | Crafting 10; Spout 6; Sequenced assembly 1; no recipe 1 |
-| Popsicle `frozen/popsicle` | 8 | rule 3/3 | decision 4/8 | rule 7/8 | - | DD placed 1; Food Plate 3; coaster 3; none 4 | Crafting 8 |
+| Marshmallow `candy/marshmallow` | 10 | rule 10/10 | decision 5/10 | decision 4/10 | - | Food Plate 2; Supp. jar 5; none 3 | Mixer 5; Cooking Pot 4; Spout 4; Crafting 3; Campfire / Skillet 2; Smoker 1 |
+| Frozen dessert `frozen` | 20 | rule 13/13 | decision 6/20 | rule 17/20 | - | DD placed 3; Food Plate 3; coaster 1; none 14 | Crafting 19 (10 ice_cream, 8 popsicle, 1 shaved_ice); Spout 6 (6 ice_cream); Sequenced assembly 1 (1 ice_cream); no recipe 1 |
+| Ice cream `frozen/ice_cream` | 11 | rule 9/9 | decision 2/11 | rule 9/11 | - | DD placed 2; none 9 | Crafting 10; Spout 6; Sequenced assembly 1; no recipe 1 |
+| Popsicle `frozen/popsicle` | 8 | rule 3/3 | decision 4/8 | rule 7/8 | - | DD placed 1; Food Plate 3; coaster 1; none 4 | Crafting 8 |
 | Shaved ice `frozen/shaved_ice` | 1 | rule 1/1 | decision 0/1 | rule 1/1 | - | none 1 | Crafting 1 |
-| Sandwich `sandwich` | 47 | rule 35/35 | decision 18/47 | rule 11/14; planned 23/40; decision 8/33 | rule 6/6 | Food Plate 18; coaster 18; none 29 | Crafting 46 (14 burger, 12 roll, 7 toast, 7 wrap, 6 square); Mixer 31 (12 burger, 9 roll, 5 wrap, 4 square, 1 toast); Sequenced assembly 19 (11 burger, 3 roll, 3 wrap, 2 square); no recipe 1 |
-| Square sandwich `sandwich/square` | 7 | rule 7/7 | decision 3/7 | planned 6/7; decision 0/7 | - | Food Plate 3; coaster 3; none 4 | Crafting 6; Mixer 4; Sequenced assembly 2; no recipe 1 |
-| Long roll sandwich `sandwich/roll` | 12 | rule 7/7 | decision 4/12 | planned 12/12; decision 1/12 | - | Food Plate 4; coaster 4; none 8 | Crafting 12; Mixer 9; Sequenced assembly 3 |
-| Burger `sandwich/burger` | 14 | rule 11/11 | decision 6/14 | rule 11/14; planned 0/13 | - | Food Plate 6; coaster 6; none 8 | Crafting 14; Mixer 12; Sequenced assembly 11 |
-| Wrap `sandwich/wrap` | 7 | rule 4/4 | decision 4/7 | planned 4/7; decision 0/7 | - | Food Plate 4; coaster 4; none 3 | Crafting 7; Mixer 5; Sequenced assembly 3 |
-| Open toast `sandwich/toast` | 7 | rule 6/6 | decision 1/7 | planned 1/1; decision 7/7 | rule 6/6 | Food Plate 1; coaster 1; none 6 | Crafting 7; Mixer 1 |
-| Skewer `skewer` | 20 | rule 6/6 | decision 5/20 | rule 18/20; decision 3/20 | - | Food Plate 5; coaster 5; none 15 | Campfire / Skillet 18; Crafting 18; Furnace 18; Smoker 18; barbequesdelight:grilling 18; Mixer 9; Sequenced assembly 3; Cooking Pot 2 |
-| Roll and dumpling `roll` | 38 | rule 10/10 | decision 9/38 | decision 23/38 | - | DD placed 2; Food Plate 9; Small Food Plate 6; coaster 11; none 27 | Crafting 23; Mixer 20; Sequenced assembly 12; Cooking Pot 8; Cutting Board 7; Slice and Dice 7; no recipe 2 |
-| Stuffed vegetable `stuffed` | 15 | rule 5/12 | decision 2/15 | decision 4/15 | - | Food Plate 2; Small Food Plate 1; coaster 2; none 13 | Mixer 14; Cooking Pot 10; Crafting 7; Sequenced assembly 4; Campfire / Skillet 1; Furnace 1; Smoker 1 |
+| Sandwich `sandwich` | 47 | rule 35/35 | decision 18/47 | rule 11/14; planned 23/40; decision 8/33 | rule 6/6 | Food Plate 18; none 29 | Crafting 46 (14 burger, 12 roll, 7 toast, 7 wrap, 6 square); Mixer 31 (12 burger, 9 roll, 5 wrap, 4 square, 1 toast); Sequenced assembly 19 (11 burger, 3 roll, 3 wrap, 2 square); no recipe 1 |
+| Square sandwich `sandwich/square` | 7 | rule 7/7 | decision 3/7 | planned 6/7; decision 0/7 | - | Food Plate 3; none 4 | Crafting 6; Mixer 4; Sequenced assembly 2; no recipe 1 |
+| Long roll sandwich `sandwich/roll` | 12 | rule 7/7 | decision 4/12 | planned 12/12; decision 1/12 | - | Food Plate 4; none 8 | Crafting 12; Mixer 9; Sequenced assembly 3 |
+| Burger `sandwich/burger` | 14 | rule 11/11 | decision 6/14 | rule 11/14; planned 0/13 | - | Food Plate 6; none 8 | Crafting 14; Mixer 12; Sequenced assembly 11 |
+| Wrap `sandwich/wrap` | 7 | rule 4/4 | decision 4/7 | planned 4/7; decision 0/7 | - | Food Plate 4; none 3 | Crafting 7; Mixer 5; Sequenced assembly 3 |
+| Open toast `sandwich/toast` | 7 | rule 6/6 | decision 1/7 | planned 1/1; decision 7/7 | rule 6/6 | Food Plate 1; none 6 | Crafting 7; Mixer 1 |
+| Skewer `skewer` | 20 | rule 6/6 | decision 5/20 | rule 18/20; decision 3/20 | - | Food Plate 5; none 15 | Campfire / Skillet 18; Crafting 18; Furnace 18; Smoker 18; barbequesdelight:grilling 18; Mixer 9; Sequenced assembly 3; Cooking Pot 2 |
+| Roll and dumpling `roll` | 38 | rule 10/10 | decision 9/38 | decision 23/38 | - | DD placed 2; Food Plate 9; Small Food Plate 6; coaster 4; none 27 | Crafting 23; Mixer 20; Sequenced assembly 12; Cooking Pot 8; Cutting Board 7; Slice and Dice 7; no recipe 2 |
+| Stuffed vegetable `stuffed` | 15 | rule 5/12 | decision 2/15 | decision 4/15 | - | Food Plate 2; Small Food Plate 1; none 13 | Mixer 14; Cooking Pot 10; Crafting 7; Sequenced assembly 4; Campfire / Skillet 1; Furnace 1; Smoker 1 |
 | Pizza `pizza` | 10 | rule 0/4 | rule 5/5; decision 0/5 | decision 10/10 | - | own block 5; none 5 | Crafting 5 (5 whole); Cutting Board 5 (5 slice); Sequenced assembly 5 (5 whole); Slice and Dice 5 (5 slice); Mixer 1 (1 slice) |
 | Whole pizza `pizza/whole` | 5 | - | rule 5/5 | decision 5/5 | - | own block 5 | Crafting 5; Sequenced assembly 5 |
 | Pizza slice `pizza/slice` | 5 | rule 0/4 | decision 0/5 | decision 5/5 | - | none 5 | Cutting Board 5; Slice and Dice 5; Mixer 1 |
-| Quiche `quiche` | 4 | rule 2/2 | rule 2/2; decision 1/2 | decision 4/4 | - | own block 2; Small Food Plate 1; coaster 1; none 1 | Crafting 2 (2 whole); Cutting Board 2 (2 slice); Oven 2 (2 whole); Slice and Dice 2 (2 slice) |
+| Quiche `quiche` | 4 | rule 2/2 | rule 2/2; decision 1/2 | decision 4/4 | - | own block 2; Small Food Plate 1; none 1 | Crafting 2 (2 whole); Cutting Board 2 (2 slice); Oven 2 (2 whole); Slice and Dice 2 (2 slice) |
 | Whole quiche `quiche/whole` | 2 | - | rule 2/2 | decision 2/2 | - | own block 2 | Crafting 2; Oven 2 |
-| Quiche slice `quiche/slice` | 2 | rule 2/2 | decision 1/2 | decision 2/2 | - | Small Food Plate 1; coaster 1; none 1 | Cutting Board 2; Slice and Dice 2 |
-| Lasagna `lasagna` | 3 | rule 1/2 | rule 1/1 | decision 2/3 | - | own block 1; DD placed 1; coaster 1; none 1 | Cooking Pot 2 (1 serving, 1 whole); Mixer 2 (1 serving, 1 whole); Crafting 1 (1 serving); Sequenced assembly 1 (1 serving); no recipe 1 |
+| Quiche slice `quiche/slice` | 2 | rule 2/2 | decision 1/2 | decision 2/2 | - | Small Food Plate 1; none 1 | Cutting Board 2; Slice and Dice 2 |
+| Lasagna `lasagna` | 3 | rule 1/2 | rule 1/1 | decision 2/3 | - | own block 1; DD placed 1; none 1 | Cooking Pot 2 (1 serving, 1 whole); Mixer 2 (1 serving, 1 whole); Crafting 1 (1 serving); Sequenced assembly 1 (1 serving); no recipe 1 |
 | Lasagna pan `lasagna/whole` | 1 | - | rule 1/1 | decision 1/1 | - | own block 1 | Cooking Pot 1; Mixer 1 |
-| Lasagna serving `lasagna/serving` | 2 | rule 1/2 | - | decision 1/2 | - | DD placed 1; coaster 1; none 1 | Cooking Pot 1; Crafting 1; Mixer 1; Sequenced assembly 1; no recipe 1 |
-| Snack `snack` | 16 | rule 4/4 | - | - | - | own block 8; DD placed 2; coaster 2; none 6 | Crafting 11; Mixer 5; Cooking Pot 4; Campfire / Skillet 1; Cutting Board 1; Furnace 1; Sequenced assembly 1; Slice and Dice 1; Smoker 1; no recipe 1 |
-| Salad `salad` | 25 | rule 15/18 | decision 9/25 | decision 24/25 | - | DD placed 9; coaster 9; none 16 | Crafting 24; Mixer 5; Cooking Pot 1; Sequenced assembly 1; no recipe 1 |
-| Soup `soup` | 58 | rule 35/48 | rule 58/58; decision 31/58 | rule 28/58 | - | DD placed 31; coaster 32; Supp. jar 58 | Mixer 56 (31 soup, 25 stew); Cooking Pot 55 (31 soup, 24 stew); Crafting 42 (24 soup, 18 stew); Spout 2 (2 soup); fungidelight:effect_stew 1 (1 stew) |
-| Soup `soup/soup` | 32 | rule 17/26 | rule 32/32; decision 17/32 | rule 20/32 | - | DD placed 17; coaster 17; Supp. jar 32 | Cooking Pot 31; Mixer 31; Crafting 24; Spout 2 |
-| Stew `soup/stew` | 26 | rule 18/22 | rule 26/26; decision 14/26 | rule 8/26 | - | DD placed 14; coaster 15; Supp. jar 26 | Mixer 25; Cooking Pot 24; Crafting 18; fungidelight:effect_stew 1 |
-| Bowl meal `meal` | 116 | rule 64/68 | decision 45/116 | rule 44/86; decision 86/116 | - | DD placed 45; Food Plate 3; coaster 48; none 68 | Mixer 100 (58 plate, 22 pasta, 12 rice, 8 fried); Cooking Pot 86 (44 plate, 22 pasta, 12 rice, 8 fried); Crafting 64 (38 plate, 18 pasta, 7 rice, 1 fried); Sequenced assembly 3 (3 plate); vintagedelight:fermenting 1 (1 plate); no recipe 9 |
-| Rice dish `meal/rice` | 14 | rule 10/10 | decision 4/14 | rule 6/12; decision 12/14 | - | DD placed 4; Food Plate 1; coaster 5; none 9 | Cooking Pot 12; Mixer 12; Crafting 7; no recipe 1 |
-| Pasta and noodles `meal/pasta` | 22 | rule 15/16 | decision 13/22 | rule 18/22; decision 22/22 | - | DD placed 13; coaster 13; none 9 | Cooking Pot 22; Mixer 22; Crafting 18 |
-| Fried dish `meal/fried` | 10 | rule 6/6 | decision 2/10 | rule 1/8; decision 8/10 | - | DD placed 2; Food Plate 1; coaster 3; none 7 | Cooking Pot 8; Mixer 8; Crafting 1; no recipe 2 |
-| Plated meal `meal/plate` | 70 | rule 33/36 | decision 26/70 | rule 19/44; decision 44/70 | - | DD placed 26; Food Plate 1; coaster 27; none 43 | Mixer 58; Cooking Pot 44; Crafting 38; Sequenced assembly 3; vintagedelight:fermenting 1; no recipe 6 |
-| Feast `feast` | 55 | rule 7/22 | rule 34/34; decision 18/21 | planned 0/34 | - | own block 34; DD placed 18; coaster 18; none 3 | Crafting 21 (21 whole); Mixer 21 (11 whole, 10 serving); Cooking Pot 13 (11 whole, 2 serving); Sequenced assembly 10 (10 whole); Oven 1 (1 whole); no recipe 18 |
+| Lasagna serving `lasagna/serving` | 2 | rule 1/2 | - | decision 1/2 | - | DD placed 1; none 1 | Cooking Pot 1; Crafting 1; Mixer 1; Sequenced assembly 1; no recipe 1 |
+| Snack `snack` | 16 | rule 4/4 | - | - | - | own block 8; DD placed 2; none 6 | Crafting 11; Mixer 5; Cooking Pot 4; Campfire / Skillet 1; Cutting Board 1; Furnace 1; Sequenced assembly 1; Slice and Dice 1; Smoker 1; no recipe 1 |
+| Salad `salad` | 25 | rule 15/18 | decision 9/25 | decision 24/25 | - | DD placed 9; coaster 3; none 16 | Crafting 24; Mixer 5; Cooking Pot 1; Sequenced assembly 1; no recipe 1 |
+| Soup `soup` | 58 | rule 35/48 | rule 58/58; decision 31/58 | rule 28/58 | - | DD placed 31; coaster 13; Supp. jar 58 | Mixer 56 (31 soup, 25 stew); Cooking Pot 55 (31 soup, 24 stew); Crafting 42 (24 soup, 18 stew); Spout 2 (2 soup); fungidelight:effect_stew 1 (1 stew) |
+| Soup `soup/soup` | 32 | rule 17/26 | rule 32/32; decision 17/32 | rule 20/32 | - | DD placed 17; coaster 7; Supp. jar 32 | Cooking Pot 31; Mixer 31; Crafting 24; Spout 2 |
+| Stew `soup/stew` | 26 | rule 18/22 | rule 26/26; decision 14/26 | rule 8/26 | - | DD placed 14; coaster 6; Supp. jar 26 | Mixer 25; Cooking Pot 24; Crafting 18; fungidelight:effect_stew 1 |
+| Bowl meal `meal` | 116 | rule 64/68 | decision 45/116 | rule 44/86; decision 86/116 | - | DD placed 45; Food Plate 3; coaster 3; none 68 | Mixer 100 (58 plate, 22 pasta, 12 rice, 8 fried); Cooking Pot 86 (44 plate, 22 pasta, 12 rice, 8 fried); Crafting 64 (38 plate, 18 pasta, 7 rice, 1 fried); Sequenced assembly 3 (3 plate); vintagedelight:fermenting 1 (1 plate); no recipe 9 |
+| Rice dish `meal/rice` | 14 | rule 10/10 | decision 4/14 | rule 6/12; decision 12/14 | - | DD placed 4; Food Plate 1; coaster 2; none 9 | Cooking Pot 12; Mixer 12; Crafting 7; no recipe 1 |
+| Pasta and noodles `meal/pasta` | 22 | rule 15/16 | decision 13/22 | rule 18/22; decision 22/22 | - | DD placed 13; none 9 | Cooking Pot 22; Mixer 22; Crafting 18 |
+| Fried dish `meal/fried` | 10 | rule 6/6 | decision 2/10 | rule 1/8; decision 8/10 | - | DD placed 2; Food Plate 1; none 7 | Cooking Pot 8; Mixer 8; Crafting 1; no recipe 2 |
+| Plated meal `meal/plate` | 70 | rule 33/36 | decision 26/70 | rule 19/44; decision 44/70 | - | DD placed 26; Food Plate 1; coaster 1; none 43 | Mixer 58; Cooking Pot 44; Crafting 38; Sequenced assembly 3; vintagedelight:fermenting 1; no recipe 6 |
+| Feast `feast` | 55 | rule 7/22 | rule 34/34; decision 18/21 | planned 0/34 | - | own block 34; DD placed 18; coaster 1; none 3 | Crafting 21 (21 whole); Mixer 21 (11 whole, 10 serving); Cooking Pot 13 (11 whole, 2 serving); Sequenced assembly 10 (10 whole); Oven 1 (1 whole); no recipe 18 |
 | Feast block `feast/whole` | 34 | rule 1/1 | rule 34/34 | planned 0/34 | - | own block 34 | Crafting 21; Cooking Pot 11; Mixer 11; Sequenced assembly 10; Oven 1; no recipe 7 |
-| Feast serving `feast/serving` | 21 | rule 6/21 | decision 18/21 | - | - | DD placed 18; coaster 18; none 3 | Mixer 10; Cooking Pot 2; no recipe 11 |
-| Drink `drink` | 125 | rule 65/65 | planned 12/40; decision 7/85 | planned 0/82; decision 14/37 | rule 3/3 | own block 2; DD placed 19; coaster 35; Supp. jar 35; none 64 | Spout 104 (39 juice, 38 tea, 8 coffee, 7 milk, 6 other, 3 soda, 3 warm); Kettle 73 (40 tea, 20 juice, 8 coffee, 3 warm, 2 soda); Cooking Pot 50 (17 juice, 13 tea, 9 coffee, 8 other, 2 warm, 1 milk); Crafting 48 (24 juice, 10 milk, 6 coffee, 4 other, 3 soda, 1 tea); Mixer 32 (10 tea, 9 coffee, 9 other, 2 warm, 1 juice, 1 milk); Bottling Machine 7 (4 juice, 2 soda, 1 warm); Apple Press 6 (5 juice, 1 other); Keg 1 (1 other); Keg (pouring) 1 (1 other); minecraft:blasting 1 (1 soda); no recipe 1 |
-| Juice `drink/juice` | 42 | rule 14/14 | decision 1/42 | planned 0/42 | - | DD placed 1; coaster 1; Supp. jar 19; none 22 | Spout 39; Crafting 24; Kettle 20; Cooking Pot 17; Apple Press 5; Bottling Machine 4; Mixer 1 |
-| Tea `drink/tea` | 40 | rule 27/27 | planned 12/40 | planned 0/40 | - | DD placed 12; coaster 23; Supp. jar 6; none 17 | Kettle 40; Spout 38; Cooking Pot 13; Mixer 10; Crafting 1 |
+| Feast serving `feast/serving` | 21 | rule 6/21 | decision 18/21 | - | - | DD placed 18; coaster 1; none 3 | Mixer 10; Cooking Pot 2; no recipe 11 |
+| Drink `drink` | 125 | rule 65/65 | planned 12/40; decision 7/85 | planned 0/82; decision 14/37 | rule 3/3 | own block 2; DD placed 19; coaster 7; Supp. jar 35; none 75 | Spout 104 (39 juice, 38 tea, 8 coffee, 7 milk, 6 other, 3 soda, 3 warm); Kettle 73 (40 tea, 20 juice, 8 coffee, 3 warm, 2 soda); Cooking Pot 50 (17 juice, 13 tea, 9 coffee, 8 other, 2 warm, 1 milk); Crafting 48 (24 juice, 10 milk, 6 coffee, 4 other, 3 soda, 1 tea); Mixer 32 (10 tea, 9 coffee, 9 other, 2 warm, 1 juice, 1 milk); Bottling Machine 7 (4 juice, 2 soda, 1 warm); Apple Press 6 (5 juice, 1 other); Keg 1 (1 other); Keg (pouring) 1 (1 other); minecraft:blasting 1 (1 soda); no recipe 1 |
+| Juice `drink/juice` | 42 | rule 14/14 | decision 1/42 | planned 0/42 | - | DD placed 1; Supp. jar 19; none 22 | Spout 39; Crafting 24; Kettle 20; Cooking Pot 17; Apple Press 5; Bottling Machine 4; Mixer 1 |
+| Tea `drink/tea` | 40 | rule 27/27 | planned 12/40 | planned 0/40 | - | DD placed 12; Supp. jar 6; none 28 | Kettle 40; Spout 38; Cooking Pot 13; Mixer 10; Crafting 1 |
 | Coffee `drink/coffee` | 9 | rule 6/6 | decision 0/9 | decision 6/9 | - | none 9 | Cooking Pot 9; Mixer 9; Kettle 8; Spout 8; Crafting 6 |
-| Milk drink `drink/milk` | 12 | rule 9/9 | decision 2/12 | decision 6/12 | - | DD placed 2; coaster 2; Supp. jar 6; none 4 | Crafting 10; Spout 7; Cooking Pot 1; Mixer 1 |
-| Soda and cider `drink/soda` | 6 | rule 4/4 | decision 1/6 | - | - | DD placed 1; coaster 3; none 3 | Crafting 3; Spout 3; Bottling Machine 2; Kettle 2; minecraft:blasting 1 |
+| Milk drink `drink/milk` | 12 | rule 9/9 | decision 2/12 | decision 6/12 | - | DD placed 2; Supp. jar 6; none 4 | Crafting 10; Spout 7; Cooking Pot 1; Mixer 1 |
+| Soda and cider `drink/soda` | 6 | rule 4/4 | decision 1/6 | - | - | DD placed 1; coaster 2; none 3 | Crafting 3; Spout 3; Bottling Machine 2; Kettle 2; minecraft:blasting 1 |
 | Warm drink `drink/warm` | 3 | rule 1/1 | decision 2/3 | decision 0/3 | rule 3/3 | DD placed 2; coaster 2; Supp. jar 1; none 1 | Kettle 3; Spout 3; Cooking Pot 2; Mixer 2; Bottling Machine 1 |
-| Other drink `drink/other` | 13 | rule 4/4 | decision 1/13 | decision 2/13 | - | own block 2; DD placed 1; coaster 4; Supp. jar 3; none 8 | Mixer 9; Cooking Pot 8; Spout 6; Crafting 4; Apple Press 1; Keg 1; Keg (pouring) 1; no recipe 1 |
-| Alcohol `alcohol` | 52 | rule 44/44 | rule 25/25; decision 17/20 | decision 47/52 | rule 51/52 | own block, sneak 26; DD placed 1; coaster 43; none 9 | Fermentation Barrel 32 (31 wine, 1 mixed); Spout 25 (8 brew, 7 mixed, 7 wine, 3 spirit); Keg 17 (8 brew, 6 mixed, 3 spirit); Keg (pouring) 16 (7 brew, 6 mixed, 3 spirit); Cooking Pot 2 (1 mixed, 1 wine); Mixer 2 (1 mixed, 1 wine); Bottling Machine 1 (1 spirit) |
-| Wine `alcohol/wine` | 32 | rule 25/25 | rule 25/25 | decision 31/32 | rule 31/32 | own block, sneak 25; DD placed 1; coaster 26; none 6 | Fermentation Barrel 31; Spout 7; Cooking Pot 1; Mixer 1 |
+| Other drink `drink/other` | 13 | rule 4/4 | decision 1/13 | decision 2/13 | - | own block 2; DD placed 1; coaster 3; Supp. jar 3; none 8 | Mixer 9; Cooking Pot 8; Spout 6; Crafting 4; Apple Press 1; Keg 1; Keg (pouring) 1; no recipe 1 |
+| Alcohol `alcohol` | 52 | rule 44/44 | rule 25/25; decision 17/20 | decision 47/52 | rule 51/52 | own block, sneak 26; DD placed 1; coaster 42; none 9 | Fermentation Barrel 32 (31 wine, 1 mixed); Spout 25 (8 brew, 7 mixed, 7 wine, 3 spirit); Keg 17 (8 brew, 6 mixed, 3 spirit); Keg (pouring) 16 (7 brew, 6 mixed, 3 spirit); Cooking Pot 2 (1 mixed, 1 wine); Mixer 2 (1 mixed, 1 wine); Bottling Machine 1 (1 spirit) |
+| Wine `alcohol/wine` | 32 | rule 25/25 | rule 25/25 | decision 31/32 | rule 31/32 | own block, sneak 25; DD placed 1; coaster 25; none 6 | Fermentation Barrel 31; Spout 7; Cooking Pot 1; Mixer 1 |
 | Brew `alcohol/brew` | 8 | rule 7/7 | decision 7/8 | decision 7/8 | rule 8/8 | coaster 7; none 1 | Keg 8; Spout 8; Keg (pouring) 7 |
 | Spirit `alcohol/spirit` | 4 | rule 4/4 | decision 3/4 | decision 3/4 | rule 4/4 | coaster 3; none 1 | Keg 3; Keg (pouring) 3; Spout 3; Bottling Machine 1 |
 | Mixed drink `alcohol/mixed` | 8 | rule 8/8 | decision 7/8 | decision 6/8 | rule 8/8 | own block, sneak 1; coaster 7; none 1 | Spout 7; Keg 6; Keg (pouring) 6; Cooking Pot 1; Fermentation Barrel 1; Mixer 1 |
@@ -368,9 +368,9 @@ Foods no family rule should cover: magic and one-off foods (food type `special`)
 | Moss Clump | `immersive_weathering:moss_clump` | special | - | - | - | no / no |
 | Propelpearl | `nethersdelight:propelpearl` | special | - | - | - | no / no |
 | Rainbow Jelly | `alexsmobs:rainbow_jelly` | special | - | - | - | no / no |
-| Soul Sprout | `cold_sweat:soul_sprout` | special | - | - | - | no row / no |
+| Soul Sprout | `cold_sweat:soul_sprout` | special | - | - | own block | no row / no |
 | Sweet Berry Meatballs | `berry_good:sweet_berry_meatballs` | handheld | skewer | Campfire / Skillet, Furnace, Mixer, Smoker | - | no / no |
-| Twisted Cereal | `endersdelight:twisted_cereal` | meal | meal/plate | Crafting | DD placed, coaster | no / no |
+| Twisted Cereal | `endersdelight:twisted_cereal` | meal | meal/plate | Crafting | DD placed | no / no |
 
 Skipped on purpose (not food for these rules):
 
@@ -696,7 +696,7 @@ No direct members; see the subfamilies.
 | Cooked Inky Cap | `fungidelight:cooked_cleaned_cap` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Furnace, Smoker |
 | Cooked Veggie Patty | `veggiesdelight:cooked_vegetarian_patty` | ok | **no** | ok | no / no | - | Campfire / Skillet, Cutting Board, Furnace, Slice and Dice, Smoker |
 | Dried Kelp | `minecraft:dried_kelp` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Crushing Wheels, Furnace, Smoker |
-| Grilled Corn | `corn_delight:grilled_corn` | ok | ok | ok | yes / yes | Food Plate, coaster | Campfire / Skillet, Furnace, Smoker |
+| Grilled Corn | `corn_delight:grilled_corn` | ok | ok | ok | yes / yes | Food Plate | Campfire / Skillet, Furnace, Smoker |
 | Roasted Adzuki Beans | `neapolitan:roasted_adzuki_beans` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Roasted Black Bell Pepper | `rusticdelight:roasted_bell_pepper_black` | - | **no** | ok | no row / no | - | Campfire / Skillet, Furnace, Smoker |
 | Roasted Blue Bell Pepper | `rusticdelight:roasted_bell_pepper_blue` | - | **no** | ok | no row / no | - | Campfire / Skillet, Furnace, Smoker |
@@ -978,7 +978,7 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Bacon and Eggs | `farmersdelight:bacon_and_eggs` | ok | ok | - | no / no | DD placed, coaster | Crafting, Mixer, Sequenced assembly |
+| Bacon and Eggs | `farmersdelight:bacon_and_eggs` | ok | ok | - | no / no | DD placed | Crafting, Mixer, Sequenced assembly |
 | Cauliflower Kuku | `veggiesdelight:cauliflower_kuku` | ok | ok | ok | no / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Dandelion Greens And Eggs | `veggiesdelight:dandelion_and_eggs` | ok | ok | - | no / no | DD placed | Crafting |
 | Diced Potatoes with Egg and Tomato | `moredelight:diced_potatoes_with_egg_and_tomato` | ok | ok | ok | no / no | DD placed | Cooking Pot, Crafting, Mixer |
@@ -986,7 +986,7 @@ No direct members; see the subfamilies.
 | Omelet | `moredelight:omelette` | ok | ok | **no** | no / no | DD placed | Campfire / Skillet, Cooking Pot, Mixer, Smoker |
 | Shakshouka | `veggiesdelight:shakshouka` | ok | ok | ok | no / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Shulker Omelette | `ends_delight:shulker_omelette` | - | ok | - | no row / no | DD placed | Campfire / Skillet, Smoker |
-| Vegetable Omelet | `brewinandchewin:vegetable_omelet` | ok | ok | ok | no / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Vegetable Omelet | `brewinandchewin:vegetable_omelet` | ok | ok | ok | no / no | DD placed | Cooking Pot, Crafting, Mixer |
 
 #### Dairy (`dairy`)
 
@@ -1015,7 +1015,7 @@ No direct members; see the subfamilies.
 |---|---|---|---|---|---|---|---|
 | Banana Bread | `neapolitan:banana_bread` | ok | - | **no** | yes / yes | - | Crafting, Mixer |
 | Bread | `minecraft:bread` | ok | ok | - | yes / yes | coaster | Campfire / Skillet, Crafting, Cutting Board, Furnace, Mechanical Saw, Mixer, Oven, Slice and Dice, Smoker |
-| Cantaloupe Bread | `delightful:cantaloupe_bread` | **no** | - | **no** | no row / yes | Food Plate, coaster | Crafting, Mixer |
+| Cantaloupe Bread | `delightful:cantaloupe_bread` | **no** | - | **no** | no row / yes | Food Plate | Crafting, Mixer |
 | Cauliflower Bread | `veggiesdelight:cauliflower_bread` | ok | - | **no** | yes / yes | - | Mixer, Oven |
 | Cornbread | `corn_delight:cornbread` | ok | - | ok | yes / yes | - | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Garlic Bread | `veggiesdelight:garlic_bread` | ok | - | **no** | yes / yes | - | Crafting, Mixer |
@@ -1068,7 +1068,7 @@ No direct members; see the subfamilies.
 | Peach Scone | `creativedelight:peach_scone` |  | no row / no | - | Oven |
 | Plain Donut | `creativedelight:plain_donut` |  | no row / no | - | Oven |
 | Raspberry Scone | `hearthandharvest:raspberry_scone` |  | no row / no | - | Oven |
-| Strange Eclair | `endersdelight:strange_eclair` |  | no / no | Food Plate, coaster | Oven |
+| Strange Eclair | `endersdelight:strange_eclair` |  | no / no | Food Plate | Oven |
 | Strawberry Scones | `neapolitan:strawberry_scones` |  | no / no | - | Oven |
 | Waffle | `hearthandharvest:waffle` |  | no row / no | own block | Cooking Pot, Mixer |
 
@@ -1300,15 +1300,15 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Chorus Pie Slice | `endersdelight:chorus_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate, coaster | Cutting Board, Slice and Dice |
+| Chorus Pie Slice | `endersdelight:chorus_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate | Cutting Board, Slice and Dice |
 | Grape Pie Slice | `hearthandharvest:grape_pie_slice` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
 | Raspberry Pie Slice | `hearthandharvest:raspberry_pie_slice` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
-| Rose Hip Pie Slice | `farmersrespite:rose_hip_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate, coaster | Cutting Board, Slice and Dice |
-| Slice of Apple Pie | `farmersdelight:apple_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate, coaster | Cutting Board, Metal Press, Slice and Dice |
+| Rose Hip Pie Slice | `farmersrespite:rose_hip_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate | Cutting Board, Slice and Dice |
+| Slice of Apple Pie | `farmersdelight:apple_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate | Cutting Board, Metal Press, Slice and Dice |
 | Slice of Blueberry Pie | `delightful:blueberry_pie_slice` | **no** | **no** | **no** | yes / no | - | - |
 | Slice of Cherry Pie | `create_central_kitchen:cherry_pie_slice` | **no** | **no** | **no** | yes / no | - | - |
-| Slice of Chocolate Pie | `farmersdelight:chocolate_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate, coaster | Cutting Board, Metal Press, Slice and Dice |
-| Slice of Chorus Fruit Pie | `ends_delight:chorus_fruit_pie_slice` | - | ok | ok | no row / no | Small Food Plate, coaster | Cutting Board, Slice and Dice |
+| Slice of Chocolate Pie | `farmersdelight:chocolate_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate | Cutting Board, Metal Press, Slice and Dice |
+| Slice of Chorus Fruit Pie | `ends_delight:chorus_fruit_pie_slice` | - | ok | ok | no row / no | Small Food Plate | Cutting Board, Slice and Dice |
 | Slice of Coffee Pie | `rusticdelight:coffee_cheesecake_slice` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
 | Slice of Crimson Berry Pie | `delightful:crimson_berry_pie_slice` | **no** | **no** | **no** | yes / no | - | - |
 | Slice of Gloomgourd Pie | `delightful:gloomgourd_pie_slice` | ok | **no** | **no** | no / no | - | - |
@@ -1316,11 +1316,11 @@ No direct members; see the subfamilies.
 | Slice of Mulberry Pie | `create_central_kitchen:mulberry_pie_slice` | ok | **no** | ok | yes / yes | - | Cutting Board, Slice and Dice |
 | Slice of Nightshade Berry Pie | `delightful:nightshade_berry_pie_slice` | **no** | **no** | **no** | yes / no | - | - |
 | Slice of Nut Mash Pie | `hearthandharvest:peanut_butter_pie_slice` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
-| Slice of Pumpkin Pie | `delightful:pumpkin_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate, coaster | Cutting Board, Slice and Dice |
-| Slice of Pumpkin Pie | `farmersdelight:pumpkin_pie_slice` | - | ok | **no** | no row / no | Small Food Plate, coaster | - |
-| Slice of Salmonberry Pie | `delightful:salmonberry_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate, coaster | Cutting Board, Slice and Dice |
+| Slice of Pumpkin Pie | `delightful:pumpkin_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate | Cutting Board, Slice and Dice |
+| Slice of Pumpkin Pie | `farmersdelight:pumpkin_pie_slice` | - | ok | **no** | no row / no | Small Food Plate | - |
+| Slice of Salmonberry Pie | `delightful:salmonberry_pie_slice` | ok | ok | ok | yes / yes | Small Food Plate | Cutting Board, Slice and Dice |
 | Slice of Source Berry Pie | `delightful:source_berry_pie_slice` | ok | **no** | **no** | no / no | - | - |
-| Slice of Sweet Berry Pie | `farmersdelight:sweet_berry_cheesecake_slice` | ok | ok | ok | yes / yes | Small Food Plate, coaster | Cutting Board, Metal Press, Slice and Dice |
+| Slice of Sweet Berry Pie | `farmersdelight:sweet_berry_cheesecake_slice` | ok | ok | ok | yes / yes | Small Food Plate | Cutting Board, Metal Press, Slice and Dice |
 | Slice of Truffle Pie | `create_central_kitchen:truffle_pie_slice` | **no** | **no** | **no** | yes / no | - | - |
 | Sponge Pie Slice | `oceanic_delight:sponge_cake_slice` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
 | Sweet Potato Pie Slice | `veggiesdelight:sweet_potato_pie_slice` | ok | **no** | ok | yes / yes | - | Cutting Board, Slice and Dice |
@@ -1334,7 +1334,7 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | R4 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|---|
-| Chorus Flower Pie | `ends_delight:chorus_flower_pie` | - | - | ok | - | no row / no | Food Plate, coaster | Oven |
+| Chorus Flower Pie | `ends_delight:chorus_flower_pie` | - | - | ok | - | no row / no | Food Plate | Oven |
 | Durian Pie | `fruitsdelight:durian_pie` | ok | - | - | - | yes / yes | - | Oven |
 | Fig Tart | `fruitsdelight:fig_tart` | ok | ok | - | **no** | yes / yes | - | Cooking Pot, Mixer, Oven |
 | Lemon Tart | `fruitsdelight:lemon_tart` | ok | ok | - | **no** | yes / yes | - | Cooking Pot, Mixer, Oven |
@@ -1378,22 +1378,22 @@ No direct members; see the subfamilies.
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
 | Carrot Cake Slice | `veggiesdelight:carrot_cake_slice` | ok | **no** | ok | no / no | - | Cutting Board, Slice and Dice |
-| Slice of Adzuki Cake | `abnormals_delight:adzuki_cake_slice` | ok | ok | ok | no / no | Small Food Plate, coaster | Cutting Board, Slice and Dice |
+| Slice of Adzuki Cake | `abnormals_delight:adzuki_cake_slice` | ok | ok | ok | no / no | Small Food Plate | Cutting Board, Slice and Dice |
 | Slice of Aloe Cake | `create_central_kitchen:aloe_cake_slice` | ok | **no** | **no** | no / no | - | - |
-| Slice of Banana Cake | `abnormals_delight:banana_cake_slice` | ok | ok | ok | no / no | Small Food Plate, coaster | Cutting Board, Slice and Dice |
-| Slice of Cake | `farmersdelight:cake_slice` | **no** | ok | ok | no / yes | Small Food Plate, coaster | Cutting Board, Metal Press, Slice and Dice |
+| Slice of Banana Cake | `abnormals_delight:banana_cake_slice` | ok | ok | ok | no / no | Small Food Plate | Cutting Board, Slice and Dice |
+| Slice of Cake | `farmersdelight:cake_slice` | **no** | ok | ok | no / yes | Small Food Plate | Cutting Board, Metal Press, Slice and Dice |
 | Slice of Cherry Blossom Cheesecake | `rusticdelight:cherry_blossom_cheesecake_slice` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
-| Slice of Chocolate Cake | `abnormals_delight:chocolate_cake_slice` | ok | ok | ok | no / no | Small Food Plate, coaster | Cutting Board, Slice and Dice |
+| Slice of Chocolate Cake | `abnormals_delight:chocolate_cake_slice` | ok | ok | ok | no / no | Small Food Plate | Cutting Board, Slice and Dice |
 | Slice of Chocolate Cake | `create_central_kitchen:chocolate_cake_slice` | ok | **no** | ok | no / no | - | Cutting Board, Slice and Dice |
-| Slice of Coffee Cake | `farmersrespite:coffee_cake_slice` | ok | ok | ok | no / no | Small Food Plate, coaster | Cutting Board, Slice and Dice |
+| Slice of Coffee Cake | `farmersrespite:coffee_cake_slice` | ok | ok | ok | no / no | Small Food Plate | Cutting Board, Slice and Dice |
 | Slice of Honey Cake | `create_central_kitchen:honey_cake_slice` | ok | **no** | ok | no / no | - | Cutting Board, Slice and Dice |
-| Slice of Mint Cake | `abnormals_delight:mint_cake_slice` | ok | ok | ok | no / no | Small Food Plate, coaster | Cutting Board, Slice and Dice |
+| Slice of Mint Cake | `abnormals_delight:mint_cake_slice` | ok | ok | ok | no / no | Small Food Plate | Cutting Board, Slice and Dice |
 | Slice of Passionfruit Cake | `create_central_kitchen:passionfruit_cake_slice` | ok | **no** | **no** | no / no | - | - |
 | Slice of Pumpkin Cake | `create_central_kitchen:pumpkin_cake_slice` | ok | **no** | **no** | no / no | - | - |
-| Slice of Strawberry Cake | `abnormals_delight:strawberry_cake_slice` | ok | ok | ok | no / no | Small Food Plate, coaster | Cutting Board, Slice and Dice |
+| Slice of Strawberry Cake | `abnormals_delight:strawberry_cake_slice` | ok | ok | ok | no / no | Small Food Plate | Cutting Board, Slice and Dice |
 | Slice of Sweet Berry Cake | `create_central_kitchen:sweet_berry_cake_slice` | ok | **no** | **no** | no / no | - | - |
 | Slice of Syrup Cheesecake | `rusticdelight:syrup_cheesecake_slice` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
-| Slice of Vanilla Cake | `abnormals_delight:vanilla_cake_slice` | ok | ok | ok | no / no | Small Food Plate, coaster | Cutting Board, Slice and Dice |
+| Slice of Vanilla Cake | `abnormals_delight:vanilla_cake_slice` | ok | ok | ok | no / no | Small Food Plate | Cutting Board, Slice and Dice |
 | Slice of Yucca Cake | `create_central_kitchen:yucca_cake_slice` | ok | **no** | **no** | no / no | - | - |
 
 #### Muffin and cupcake (`cake/muffin`)
@@ -1424,7 +1424,7 @@ No direct members; see the subfamilies.
 | Bat Cookie | `miners_delight:bat_cookie` | - | ok | ok | ok | no row / no | Supp. jar | Oven |
 | Bayberry Cookie | `fruitsdelight:bayberry_cookie` | ok | ok | ok | ok | yes / yes | Supp. jar | Oven |
 | Cherry Blossom Cookie | `rusticdelight:cherry_blossom_cookie` | - | ok | ok | ok | no row / no | Supp. jar | Oven |
-| Cherry Cookie | `abnormals_delight:cherry_cookie` | ok | ok | ok | ok | yes / yes | Food Plate, coaster, Supp. jar | Oven |
+| Cherry Cookie | `abnormals_delight:cherry_cookie` | ok | ok | ok | ok | yes / yes | Food Plate, Supp. jar | Oven |
 | Chorus Cookie | `ends_delight:chorus_cookie` | - | ok | ok | ok | no row / no | Supp. jar | Oven |
 | Coffee Cookie | `rusticdelight:coffee_cookie` | - | ok | ok | ok | no row / no | Supp. jar | Oven |
 | Cookie | `minecraft:cookie` | ok | ok | ok | ok | yes / yes | Food Plate, coaster, Supp. jar | Oven |
@@ -1433,12 +1433,12 @@ No direct members; see the subfamilies.
 | Emitting Cookie | `hostiledelight:blazecookie` | - | ok | ok | ok | no row / no | Supp. jar | Oven |
 | Gazing cookie | `hostiledelight:guardiancookie` | - | ok | ok | ok | no row / no | Supp. jar | Oven |
 | Gingerbread Man | `create_confectionery:gingerbread_man` | ok | ok | ok | ok | no / no | Supp. jar | Oven |
-| Green Tea Cookie | `farmersrespite:green_tea_cookie` | ok | ok | ok | ok | yes / yes | Food Plate, coaster, Supp. jar | Oven |
+| Green Tea Cookie | `farmersrespite:green_tea_cookie` | ok | ok | ok | ok | yes / yes | Food Plate, Supp. jar | Oven |
 | Honey Cookie | `farmersdelight:honey_cookie` | ok | ok | ok | ok | yes / yes | Food Plate, coaster, Supp. jar | Oven |
 | Lemon Cookie | `fruitsdelight:lemon_cookie` | ok | ok | ok | ok | yes / yes | Supp. jar | Oven |
 | Magical Butter Cookie | `hostiledelight:magicbuttercookie` | - | ok | ok | ok | no row / no | Supp. jar | Oven |
-| Maple Cookie | `abnormals_delight:maple_cookie` | ok | ok | ok | ok | yes / yes | Food Plate, coaster, Supp. jar | Oven |
-| Mulberry Cookie | `abnormals_delight:mulberry_cookie` | ok | ok | ok | ok | yes / yes | Food Plate, coaster, Supp. jar | Oven |
+| Maple Cookie | `abnormals_delight:maple_cookie` | ok | ok | ok | ok | yes / yes | Food Plate, Supp. jar | Oven |
+| Mulberry Cookie | `abnormals_delight:mulberry_cookie` | ok | ok | ok | ok | yes / yes | Food Plate, Supp. jar | Oven |
 | Nut Mash Cookie | `hearthandharvest:peanut_butter_cookie` | - | **no** | ok | ok | no row / no | - | Oven |
 | Oatmeal Cookie | `vintagedelight:oatmeal_cookie` | ok | ok | **no** | ok | yes / yes | Supp. jar | Oven |
 | Oatmeal Raisin Cookie | `creativedelight:oatmeal_raisin_cookie` | - | **no** | **no** | ok | no row / no | - | Oven |
@@ -1448,7 +1448,7 @@ No direct members; see the subfamilies.
 | Swelling cookie | `hostiledelight:ghastcookie` | - | **no** | **no** | **no** | no row / no | - | - |
 | Syrup Cookie | `rusticdelight:syrup_cookie` | - | ok | ok | ok | no row / no | Supp. jar | Oven |
 | Trembling cookie | `hostiledelight:pearlcookie` | - | ok | ok | ok | no row / no | Supp. jar | Oven |
-| Uncanny Cookie | `endersdelight:uncanny_cookies` | ok | ok | ok | ok | yes / yes | Food Plate, coaster, Supp. jar | Oven |
+| Uncanny Cookie | `endersdelight:uncanny_cookies` | ok | ok | ok | ok | yes / yes | Food Plate, Supp. jar | Oven |
 | Vein cookie | `hostiledelight:magmacookie` | - | ok | ok | ok | no row / no | Supp. jar | Oven |
 
 #### Dessert (`dessert`)
@@ -1480,8 +1480,8 @@ No direct members; see the subfamilies.
 | Ghast Pudding | `hostiledelight:ghastpudding` | - | **no** | **no** | no row / no | - | - |
 | Glow Berry Custard | `farmersdelight:glow_berry_custard` | ok | ok | ok | no / no | DD placed, coaster | Cooking Pot, Mixer |
 | Glowgurt | `berry_good:glowgurt` | ok | **no** | **no** | no / no | - | Crafting |
-| Rice Pudding | `largemeals:rice_pudding` | - | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Sweet Berry Custard | `largemeals:sweet_berry_custard` | - | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Rice Pudding | `largemeals:rice_pudding` | - | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
+| Sweet Berry Custard | `largemeals:sweet_berry_custard` | - | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Vanilla Pudding | `neapolitan:vanilla_pudding` | ok | **no** | **no** | no / no | - | Crafting, Mixer |
 
 #### Pancake (`dessert/pancake`)
@@ -1663,9 +1663,9 @@ No direct members; see the subfamilies.
 | Marshmallow | `create_confectionery:marshmallow` | ok | ok | **no** | no / no | Supp. jar | Mixer |
 | Marshmallow on a Stick | `delightful:marshmallow_stick` | ok | **no** | **no** | no / no | - | Crafting |
 | Marshmallows on a Stick | `create_confectionery:marshmallow_on_a_stick` | ok | **no** | **no** | no / no | - | Crafting |
-| Roasted Marshmallow on a Stick | `delightful:cooked_marshmallow_stick` | ok | **no** | **no** | no / no | Food Plate, coaster | Campfire / Skillet |
+| Roasted Marshmallow on a Stick | `delightful:cooked_marshmallow_stick` | ok | **no** | **no** | no / no | Food Plate | Campfire / Skillet |
 | Ruby Chocolate Glazed Marshmallow | `create_confectionery:ruby_chocolate_glazed_marshmallow` | ok | ok | ok | no / no | Supp. jar | Cooking Pot, Mixer, Spout |
-| S'more | `delightful:smore` | ok | **no** | **no** | no / no | Food Plate, coaster | Crafting |
+| S'more | `delightful:smore` | ok | **no** | **no** | no / no | Food Plate | Crafting |
 | White Chocolate Glazed Marshmallow | `create_confectionery:white_chocolate_glazed_marshmallow` | ok | ok | ok | no / no | Supp. jar | Cooking Pot, Mixer, Spout |
 
 #### Frozen dessert (`frozen`)
@@ -1684,10 +1684,10 @@ No direct members; see the subfamilies.
 | Banana Ice Cream | `neapolitan:banana_ice_cream` | ok | **no** | ok | no / no | - | Crafting, Spout |
 | Chocolate Ice Cream | `neapolitan:chocolate_ice_cream` | ok | **no** | ok | no / no | - | Crafting, Spout |
 | Ghastly Ice cream | `hostiledelight:ghastbloodicecream` | - | **no** | **no** | no row / no | - | - |
-| Matcha Ice Cream | `delightful:matcha_ice_cream` | ok | ok | ok | no / no | DD placed, coaster | Crafting |
+| Matcha Ice Cream | `delightful:matcha_ice_cream` | ok | ok | ok | no / no | DD placed | Crafting |
 | Mint Ice Cream | `neapolitan:mint_ice_cream` | ok | **no** | ok | no / no | - | Crafting, Spout |
 | Neapolitan Ice Cream | `neapolitan:neapolitan_ice_cream` | ok | **no** | ok | no / no | - | Crafting, Sequenced assembly |
-| Salmonberry Ice Cream | `delightful:salmonberry_ice_cream` | ok | ok | ok | no / no | DD placed, coaster | Crafting |
+| Salmonberry Ice Cream | `delightful:salmonberry_ice_cream` | ok | ok | ok | no / no | DD placed | Crafting |
 | Strawberry Ice Cream | `neapolitan:strawberry_ice_cream` | ok | **no** | ok | no / no | - | Crafting, Spout |
 | Truffle Ice Cream | `fungidelight:truffle_ice_cream` | - | **no** | **no** | no row / no | - | Crafting |
 | Vanilla Ice Cream | `neapolitan:vanilla_ice_cream` | ok | **no** | ok | no / no | - | Crafting, Spout |
@@ -1700,9 +1700,9 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Cantaloupe Popsicle | `delightful:cantaloupe_popsicle` | - | ok | ok | no row / no | Food Plate, coaster | Crafting |
+| Cantaloupe Popsicle | `delightful:cantaloupe_popsicle` | - | ok | ok | no row / no | Food Plate | Crafting |
 | Chocolate Popsicle | `moredelight:chocolate_popsicle` | ok | **no** | ok | no / no | - | Crafting |
-| Chorus Fruit Popsicle | `ends_delight:chorus_fruit_popsicle` | - | ok | **no** | no row / no | Food Plate, coaster | Crafting |
+| Chorus Fruit Popsicle | `ends_delight:chorus_fruit_popsicle` | - | ok | **no** | no row / no | Food Plate | Crafting |
 | Corn Popsicle | `creativedelight:corn_popsicle` | - | ok | ok | no row / no | DD placed | Crafting |
 | Ender Pearlsicle | `hostiledelight:enderpop` | - | **no** | ok | no row / no | - | Crafting |
 | Kiwi Popsicle | `fruitsdelight:kiwi_popsicle` | ok | **no** | ok | no / no | - | Crafting |
@@ -1732,11 +1732,11 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | R4 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|---|
-| Bacon Sandwich | `farmersdelight:bacon_sandwich` | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
-| Bunfungus Sandwich | `alexsdelight:bunfungus_sandwich` | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer |
+| Bacon Sandwich | `farmersdelight:bacon_sandwich` | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer, Sequenced assembly |
+| Bunfungus Sandwich | `alexsdelight:bunfungus_sandwich` | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer |
 | Chunkwich | `delightful:chunkwich` | ok | **no** | **no** | **no** | no / no | - | - |
 | Egg with Bacon Sandwich | `moredelight:egg_with_bacon_sandwich` | ok | **no** | ok | **no** | no / no | - | Crafting, Mixer |
-| Ham and Cheese Sandwich | `brewinandchewin:ham_and_cheese_sandwich` | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
+| Ham and Cheese Sandwich | `brewinandchewin:ham_and_cheese_sandwich` | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer, Sequenced assembly |
 | Tomato Sandwich | `moredelight:tomato_sandwich` | ok | **no** | ok | **no** | no / no | - | Crafting |
 | Zucchini Sandwich | `veggiesdelight:zucchini_sandwich` | ok | **no** | ok | **no** | no / no | - | Crafting |
 
@@ -1749,15 +1749,15 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | R4 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|---|
-| Chicken Sandwich | `farmersdelight:chicken_sandwich` | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
+| Chicken Sandwich | `farmersdelight:chicken_sandwich` | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer, Sequenced assembly |
 | Chicken Sandwich with Egg and Tomato | `moredelight:chicken_sandwich_with_egg_and_tomato` | ok | **no** | ok | **no** | no / no | - | Crafting, Mixer |
-| Crawling Sandwich | `endersdelight:crawling_sandwich` | ok | ok | ok | ok | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
-| Egg Sandwich | `farmersdelight:egg_sandwich` | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
+| Crawling Sandwich | `endersdelight:crawling_sandwich` | ok | ok | ok | ok | no / no | Food Plate | Crafting, Mixer, Sequenced assembly |
+| Egg Sandwich | `farmersdelight:egg_sandwich` | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer, Sequenced assembly |
 | Guardian Sandwich | `hostiledelight:guardiansandwich` | - | **no** | ok | **no** | no row / no | - | Crafting, Mixer |
 | Insect Sandwich | `miners_delight:insect_sandwich` | - | **no** | ok | **no** | no row / no | - | Crafting, Mixer |
 | Nut Mash and Jam Sandwich | `vintagedelight:pb_j` | ok | **no** | ok | **no** | no / no | - | Crafting |
 | Porkchop Sandwich | `moredelight:porkchop_sandwich` | ok | **no** | ok | **no** | no / no | - | Crafting, Mixer |
-| Squid Sandwich | `miners_delight:squid_sandwich` | - | ok | ok | **no** | no row / no | Food Plate, coaster | Crafting, Mixer |
+| Squid Sandwich | `miners_delight:squid_sandwich` | - | ok | ok | **no** | no row / no | Food Plate | Crafting, Mixer |
 | Steak Sandwich | `moredelight:steak_sandwich` | ok | **no** | ok | **no** | no / no | - | Crafting, Mixer |
 | Syrup Sandwich | `rusticdelight:syrup_sandwich` | - | **no** | ok | **no** | no row / no | - | Crafting |
 | Turtle Egg Sandwich | `hostiledelight:turtleeggsandwich` | - | **no** | ok | **no** | no row / no | - | Crafting |
@@ -1773,19 +1773,19 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | R4 | R5 | R6 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Bison Burger | `alexsdelight:bison_burger` | ok | ok | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
-| Cave Hamburger | `miners_delight:cave_hamburger` | - | ok | **no** | ok | **no** | **no** | no row / no | Food Plate, coaster | Crafting, Mixer |
+| Bison Burger | `alexsdelight:bison_burger` | ok | ok | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer, Sequenced assembly |
+| Cave Hamburger | `miners_delight:cave_hamburger` | - | ok | **no** | ok | **no** | **no** | no row / no | Food Plate | Crafting, Mixer |
 | Cheese Burger | `vintagedelight:cheese_burger` | ok | **no** | ok | ok | ok | **no** | no / no | - | Crafting, Mixer, Sequenced assembly |
-| Cheeseburger | `delightful:cheeseburger` | ok | ok | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
-| Deluxe Cheeseburger | `delightful:deluxe_cheeseburger` | ok | ok | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
+| Cheeseburger | `delightful:cheeseburger` | ok | ok | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer, Sequenced assembly |
+| Deluxe Cheeseburger | `delightful:deluxe_cheeseburger` | ok | ok | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer, Sequenced assembly |
 | Guardian Burger | `hostiledelight:guardianburger` | - | **no** | ok | ok | **no** | **no** | no row / no | - | Crafting, Mixer |
-| Hamburger | `farmersdelight:hamburger` | ok | ok | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
+| Hamburger | `farmersdelight:hamburger` | ok | ok | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer, Sequenced assembly |
 | Hamburger with Egg | `moredelight:hamburger_with_egg` | ok | **no** | ok | ok | ok | **no** | no / no | - | Crafting, Mixer, Sequenced assembly |
 | Kangaroo Burger | `alexsmobs:kangaroo_burger` | ok | **no** | ok | ok | ok | - | no / no | - | Crafting, Mixer, Sequenced assembly |
 | Loaded Burger | `vintagedelight:deluxe_burger` | ok | **no** | ok | ok | ok | **no** | no / no | - | Crafting, Mixer, Sequenced assembly |
 | Loaded Hamburger | `moredelight:loaded_hamburger` | ok | **no** | ok | ok | ok | **no** | no / no | - | Crafting, Mixer, Sequenced assembly |
 | Simple Hamburger | `moredelight:simple_hamburger` | ok | **no** | ok | ok | ok | **no** | no / no | - | Crafting, Mixer, Sequenced assembly |
-| Vegan Hamburger | `miners_delight:vegan_hamburger` | - | ok | **no** | ok | **no** | **no** | no row / no | Food Plate, coaster | Crafting |
+| Vegan Hamburger | `miners_delight:vegan_hamburger` | - | ok | **no** | ok | **no** | **no** | no row / no | Food Plate | Crafting |
 | Vegetarian Burger | `veggiesdelight:vegetarian_burger` | ok | **no** | ok | ok | ok | **no** | no / no | - | Crafting, Sequenced assembly |
 
 #### Wrap (`sandwich/wrap`)
@@ -1799,11 +1799,11 @@ No direct members; see the subfamilies.
 |---|---|---|---|---|---|---|---|---|
 | Chicken Fajitas Wrap | `veggiesdelight:chicken_fajitas_wrap` | ok | **no** | ok | **no** | no / no | - | Crafting, Mixer, Sequenced assembly |
 | Insect Wrap | `miners_delight:insect_wrap` | - | **no** | **no** | **no** | no row / no | - | Crafting, Mixer |
-| Mutton Wrap | `farmersdelight:mutton_wrap` | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
-| Taco | `corn_delight:taco` | ok | ok | ok | **no** | no / no | Food Plate, coaster | Crafting, Mixer |
-| Vegan Wrap | `miners_delight:vegan_wrap` | - | ok | **no** | **no** | no row / no | Food Plate, coaster | Crafting |
+| Mutton Wrap | `farmersdelight:mutton_wrap` | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer, Sequenced assembly |
+| Taco | `corn_delight:taco` | ok | ok | ok | **no** | no / no | Food Plate | Crafting, Mixer |
+| Vegan Wrap | `miners_delight:vegan_wrap` | - | ok | **no** | **no** | no row / no | Food Plate | Crafting |
 | Vegetables Wrap | `veggiesdelight:vegetables_wrap` | ok | **no** | ok | **no** | no / no | - | Crafting, Sequenced assembly |
-| Wrapped Cantaloupe | `delightful:wrapped_cantaloupe` | - | ok | **no** | **no** | no row / no | Food Plate, coaster | Crafting, Mixer |
+| Wrapped Cantaloupe | `delightful:wrapped_cantaloupe` | - | ok | **no** | **no** | no row / no | Food Plate | Crafting, Mixer |
 
 #### Open toast (`sandwich/toast`)
 
@@ -1816,7 +1816,7 @@ No direct members; see the subfamilies.
 | Member | Id | R1 | R2 | R3 | R4 | R5 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|---|---|
 | Caviar Toast | `oceanic_delight:caviar_toast` | - | **no** | ok | - | ok | no row / no | - | Crafting, Mixer |
-| Gongylidia Bruschetta | `alexsdelight:gongylidia_bruschetta` | ok | ok | ok | ok | - | no / no | Food Plate, coaster | Crafting |
+| Gongylidia Bruschetta | `alexsdelight:gongylidia_bruschetta` | ok | ok | ok | ok | - | no / no | Food Plate | Crafting |
 | Toast with Chocolate | `moredelight:toast_with_chocolate` | ok | **no** | ok | - | ok | no / no | - | Crafting |
 | Toast with Egg | `moredelight:toast_with_egg` | ok | **no** | ok | - | ok | no / no | - | Crafting |
 | Toast with Glow Berries | `moredelight:toast_with_glow_berries` | ok | **no** | ok | - | ok | no / no | - | Crafting |
@@ -1832,19 +1832,19 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | R4 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|---|
-| Barbecue Skewer | `farmersdelight:barbecue_stick` | ok | ok | ok | ok | no / no | Food Plate, coaster | Campfire / Skillet, Crafting, Furnace, Mixer, Sequenced assembly, Smoker, barbequesdelight:grilling |
+| Barbecue Skewer | `farmersdelight:barbecue_stick` | ok | ok | ok | ok | no / no | Food Plate | Campfire / Skillet, Crafting, Furnace, Mixer, Sequenced assembly, Smoker, barbequesdelight:grilling |
 | Beef Skewer | `barbequesdelight:grilled_beef_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
 | Cave Skewer | `hostiledelight:caveskewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
 | Chicken Skewer | `barbequesdelight:grilled_chicken_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
-| Classic Corn Dog | `corn_delight:classic_corn_dog` | ok | ok | **no** | **no** | no / no | Food Plate, coaster | Cooking Pot, Crafting, Mixer |
+| Classic Corn Dog | `corn_delight:classic_corn_dog` | ok | ok | **no** | **no** | no / no | Food Plate | Cooking Pot, Crafting, Mixer |
 | Cod Skewer | `barbequesdelight:grilled_cod_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
 | Corn Dog | `corn_delight:corn_dog` | ok | **no** | **no** | **no** | no / no | - | Cooking Pot, Mixer |
-| Crispy Skewer | `endersdelight:crispy_skewer` | ok | ok | ok | ok | no / no | Food Plate, coaster | Campfire / Skillet, Crafting, Furnace, Mixer, Sequenced assembly, Smoker, barbequesdelight:grilling |
-| End Skewer | `ends_delight:end_barbecue_stick` | - | ok | ok | **no** | no row / no | Food Plate, coaster | Campfire / Skillet, Crafting, Furnace, Mixer, Smoker, barbequesdelight:grilling |
+| Crispy Skewer | `endersdelight:crispy_skewer` | ok | ok | ok | ok | no / no | Food Plate | Campfire / Skillet, Crafting, Furnace, Mixer, Sequenced assembly, Smoker, barbequesdelight:grilling |
+| End Skewer | `ends_delight:end_barbecue_stick` | - | ok | ok | **no** | no row / no | Food Plate | Campfire / Skillet, Crafting, Furnace, Mixer, Smoker, barbequesdelight:grilling |
 | Improvised Skewer | `miners_delight:improvised_barbecue_stick` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Mixer, Smoker, barbequesdelight:grilling |
 | Mushroom Skewer | `barbequesdelight:grilled_mushroom_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
 | Mutton Skewer | `barbequesdelight:grilled_lamb_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
-| Nether Skewer | `nethersdelight:nether_skewer` | ok | ok | ok | **no** | no / no | Food Plate, coaster | Campfire / Skillet, Furnace, Mixer, Smoker, barbequesdelight:grilling |
+| Nether Skewer | `nethersdelight:nether_skewer` | ok | ok | ok | **no** | no / no | Food Plate | Campfire / Skillet, Furnace, Mixer, Smoker, barbequesdelight:grilling |
 | Pork Sausage Skewer | `barbequesdelight:grilled_pork_sausage_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
 | Potato Skewer | `barbequesdelight:grilled_potato_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
 | Rabbit Skewer | `barbequesdelight:grilled_rabbit_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
@@ -1864,7 +1864,7 @@ No direct members; see the subfamilies.
 | Ancient Roll | `roll_delight:ancient_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
 | Ancient Roll Slice | `roll_delight:ancient_roll_slice` | - | **no** | **no** | no row / no | - | Cutting Board, Slice and Dice |
 | Bat Rolls | `miners_delight:bat_rolls` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
-| Cabbage Rolls | `farmersdelight:cabbage_rolls` | ok | ok | ok | no / no | Food Plate, Small Food Plate, coaster | Cooking Pot, Crafting, Mixer |
+| Cabbage Rolls | `farmersdelight:cabbage_rolls` | ok | ok | ok | no / no | Food Plate, Small Food Plate | Cooking Pot, Crafting, Mixer |
 | Cabbage Wrapped Elder Guardian | `oceansdelight:cabbage_wrapped_elder_guardian` | - | **no** | ok | no row / no | - | Crafting, Mixer |
 | Calamari Roll | `rusticdelight:calamari_roll` | ok | **no** | ok | no / no | - | Crafting, Mixer, Sequenced assembly |
 | Caviar Roll | `oceanic_delight:fish_egg_roll` | - | **no** | ok | no row / no | - | Crafting, Mixer |
@@ -1872,11 +1872,11 @@ No direct members; see the subfamilies.
 | Cherry Blossom Roll | `rusticdelight:cherry_blossom_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
 | Cod Roll | `farmersdelight:cod_roll` | ok | ok | ok | no / no | Food Plate, Small Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
 | Crab Rangoon | `delightful:crab_rangoon` | ok | **no** | ok | no / no | - | Crafting, Mixer |
-| Dumplings | `farmersdelight:dumplings` | ok | ok | ok | yes / yes | Food Plate, coaster | Cooking Pot, Crafting, Mixer |
+| Dumplings | `farmersdelight:dumplings` | ok | ok | ok | yes / yes | Food Plate | Cooking Pot, Crafting, Mixer |
 | Egg Roll | `oceanic_delight:egg_roll` | - | **no** | ok | no row / no | - | Crafting |
-| Elder Guardian Roll | `oceansdelight:elder_guardian_roll` | - | ok | ok | no row / no | Food Plate, Small Food Plate, coaster | Crafting, Mixer |
+| Elder Guardian Roll | `oceansdelight:elder_guardian_roll` | - | ok | ok | no row / no | Food Plate, Small Food Plate | Crafting, Mixer |
 | Fried Dumplings | `rusticdelight:fried_dumplings` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
-| Fugu Roll | `oceansdelight:fugu_roll` | - | ok | ok | no row / no | Food Plate, Small Food Plate, coaster | Crafting, Mixer |
+| Fugu Roll | `oceansdelight:fugu_roll` | - | ok | ok | no row / no | Food Plate, Small Food Plate | Crafting, Mixer |
 | Ghast Roll | `hostiledelight:ghastroll` | - | **no** | **no** | no row / no | - | - |
 | Glowing Calamari Roll | `creativedelight:glowing_calamari_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
 | Guardian Roll | `hostiledelight:guardianroll` | - | **no** | **no** | no row / no | - | - |
@@ -1890,13 +1890,13 @@ No direct members; see the subfamilies.
 | Salmon Maki Roll | `roll_delight:amazing_salmon_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
 | Salmon Maki Roll Slice | `roll_delight:amazing_salmon_roll_slice` | - | **no** | **no** | no row / no | - | Cutting Board, Slice and Dice |
 | Salmon Roll | `farmersdelight:salmon_roll` | ok | ok | ok | no / no | Food Plate, Small Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
-| Scarlet Pierogi | `brewinandchewin:scarlet_pierogi` | ok | **no** | **no** | no / no | DD placed, coaster | Cooking Pot, Mixer |
+| Scarlet Pierogi | `brewinandchewin:scarlet_pierogi` | ok | **no** | **no** | no / no | DD placed | Cooking Pot, Mixer |
 | Sea Pickle Roll | `oceanic_delight:sea_pickle_roll` | - | **no** | ok | no row / no | - | Crafting |
 | Sea Pickle Roll Slice | `oceanic_delight:sea_pickle_roll_slice` | - | **no** | **no** | no row / no | - | Cutting Board, Slice and Dice |
 | Shrimp Roll | `oceanic_delight:shrimp_roll` | - | **no** | ok | no row / no | - | Crafting, Mixer |
 | Spring Rolls | `rusticdelight:spring_rolls` | ok | **no** | **no** | no / no | - | Cooking Pot, Mixer |
-| Stuffed Rice Cake | `ends_delight:stuffed_rice_cake` | - | ok | ok | no row / no | Food Plate, coaster | Crafting |
-| Takoyaki | `miners_delight:takoyaki` | - | **no** | **no** | no row / no | DD placed, coaster | Cooking Pot, Mixer |
+| Stuffed Rice Cake | `ends_delight:stuffed_rice_cake` | - | ok | ok | no row / no | Food Plate | Crafting |
+| Takoyaki | `miners_delight:takoyaki` | - | **no** | **no** | no row / no | DD placed | Cooking Pot, Mixer |
 | Takoyaki | `oceanic_delight:takoyaki` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
 | Tobiko Roll | `roll_delight:tobiko_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
 
@@ -1908,7 +1908,7 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Cooked Stuffed Cod | `oceansdelight:cooked_stuffed_cod` | - | ok | **no** | no row / no | Food Plate, coaster | Campfire / Skillet, Furnace, Mixer, Smoker |
+| Cooked Stuffed Cod | `oceansdelight:cooked_stuffed_cod` | - | ok | **no** | no row / no | Food Plate | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Garlic Stuffed Mushrooms | `veggiesdelight:garlic_stuffed_mushrooms` | ok | **no** | **no** | no / no | - | Cooking Pot, Crafting, Mixer |
 | Stuffed Blue Bell Pepper | `rusticdelight:stuffed_bell_pepper_blue` | **no** | **no** | **no** | no row / yes | - | Cooking Pot, Mixer |
 | Stuffed Burrito | `vintagedelight:stuffed_burrito` | ok | **no** | ok | no / no | - | Crafting, Mixer, Sequenced assembly |
@@ -1916,7 +1916,7 @@ No direct members; see the subfamilies.
 | Stuffed Green Bell Pepper | `rusticdelight:stuffed_bell_pepper_green` | **no** | **no** | **no** | no / yes | - | Cooking Pot, Mixer |
 | Stuffed Morels | `fungidelight:stuffed_morels` | - | **no** | **no** | no row / no | - | Cooking Pot, Crafting, Mixer |
 | Stuffed Orange Bell Pepper | `rusticdelight:stuffed_bell_pepper_orange` | **no** | **no** | **no** | no row / yes | - | Cooking Pot, Mixer |
-| Stuffed Potato | `farmersdelight:stuffed_potato` | ok | ok | ok | no / no | Food Plate, Small Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
+| Stuffed Potato | `farmersdelight:stuffed_potato` | ok | ok | ok | no / no | Food Plate, Small Food Plate | Crafting, Mixer, Sequenced assembly |
 | Stuffed Purple Bell Pepper | `rusticdelight:stuffed_bell_pepper_purple` | **no** | **no** | **no** | no row / yes | - | Cooking Pot, Mixer |
 | Stuffed Red Bell Pepper | `rusticdelight:stuffed_bell_pepper_red` | **no** | **no** | **no** | no / yes | - | Cooking Pot, Mixer |
 | Stuffed White Bell Pepper | `rusticdelight:stuffed_bell_pepper_white` | **no** | **no** | **no** | no row / yes | - | Cooking Pot, Mixer |
@@ -1979,7 +1979,7 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Quiche Slice | `brewinandchewin:quiche_slice` | ok | ok | ok | no / no | Small Food Plate, coaster | Cutting Board, Slice and Dice |
+| Quiche Slice | `brewinandchewin:quiche_slice` | ok | ok | ok | no / no | Small Food Plate | Cutting Board, Slice and Dice |
 | Zucchini Quiche Slice | `veggiesdelight:zucchini_quiche_slice` | ok | **no** | ok | no / no | - | Cutting Board, Slice and Dice |
 
 #### Lasagna (`lasagna`)
@@ -2003,7 +2003,7 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|
-| Crimson Lasagna | `brewinandchewin:horror_lasagna` | ok | ok | no / no | DD placed, coaster | Cooking Pot, Crafting, Mixer, Sequenced assembly |
+| Crimson Lasagna | `brewinandchewin:horror_lasagna` | ok | ok | no / no | DD placed | Cooking Pot, Crafting, Mixer, Sequenced assembly |
 | Lasagna Slice | `veggiesdelight:lasagna_slice` | **no** | **no** | no / yes | - | - |
 
 #### Snack (`snack`)
@@ -2017,7 +2017,7 @@ No direct members; see the subfamilies.
 | Crunchy Bar | `miners_delight:crunchy_bar` | - | no row / no | - | Crafting |
 | Garlic Popcorn Box | `creativedelight:garlic_popcorn_box` | - | no row / no | own block | Crafting |
 | Ghost Pepper Popcorn Box | `creativedelight:ghost_pepper_popcorn_box` | - | no row / no | own block | Crafting |
-| Nachos | `corn_delight:nachos_bowl` | ok | yes / yes | DD placed, coaster | - |
+| Nachos | `corn_delight:nachos_bowl` | ok | yes / yes | DD placed | - |
 | Nachos | `corn_delight:nachos_block` | - | no row / yes | own block | Cooking Pot, Mixer |
 | Nutritional Bar | `miners_delight:nutritional_bar` | - | no row / no | - | Crafting |
 | Onion Popcorn Box | `creativedelight:onion_popcorn_box` | - | no row / no | own block | Crafting |
@@ -2025,7 +2025,7 @@ No direct members; see the subfamilies.
 | Popcorn | `corn_delight:popcorn` | ok | no / no | - | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Popcorn Bucket | `corn_delight:popcorn_box` | - | no row / yes | own block | Crafting, Sequenced assembly |
 | Shrimp Chips | `oceanic_delight:shrimp_chips` | - | no row / no | - | Cooking Pot, Mixer |
-| Steak with French Fries | `endersdelight:steak_fries` | - | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Steak with French Fries | `endersdelight:steak_fries` | - | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Tortilla Chip | `corn_delight:tortilla_chip` | ok | yes / yes | - | Cutting Board, Slice and Dice |
 | Void Pepper Popcorn Box | `creativedelight:void_pepper_popcorn_box` | - | no row / no | own block | Crafting |
 
@@ -2037,28 +2037,28 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Assorted Salad | `ends_delight:assorted_salad` | - | ok | ok | no row / no | DD placed, coaster | Crafting |
+| Assorted Salad | `ends_delight:assorted_salad` | - | ok | ok | no row / no | DD placed | Crafting |
 | Bowl of Exotic Fruits | `quarkdelight:bowl_of_exotic_fruits` | ok | **no** | ok | yes / yes | - | Crafting |
-| Bowl of Gleaming Salad | `farmersdelight:gleaming_salad` | **no** | ok | **no** | no row / yes | DD placed, coaster | - |
+| Bowl of Gleaming Salad | `farmersdelight:gleaming_salad` | **no** | ok | **no** | no row / yes | DD placed | - |
 | Broccoli Salad | `veggiesdelight:broccoli_salad` | ok | **no** | ok | yes / yes | - | Crafting |
 | Caesar Salad | `veggiesdelight:cesar_salad` | ok | **no** | ok | yes / yes | - | Crafting |
 | Candied Salad | `hostiledelight:candiedsalad` | - | **no** | ok | no row / no | - | Crafting |
 | Chicken Salad | `moredelight:chicken_salad` | ok | **no** | ok | yes / yes | - | Crafting, Mixer |
 | Coleslaw | `veggiesdelight:coleslaw` | ok | **no** | ok | yes / yes | - | Crafting |
 | Cucumber Salad | `vintagedelight:cucumber_salad` | ok | **no** | ok | yes / yes | - | Crafting |
-| End Mixed Salad | `ends_delight:end_mixed_salad` | - | ok | ok | no row / no | DD placed, coaster | Crafting |
-| Field Salad | `delightful:field_salad` | ok | ok | ok | yes / yes | DD placed, coaster | Crafting, Mixer |
+| End Mixed Salad | `ends_delight:end_mixed_salad` | - | ok | ok | no row / no | DD placed | Crafting |
+| Field Salad | `delightful:field_salad` | ok | ok | ok | yes / yes | DD placed | Crafting, Mixer |
 | Fruit Salad | `farmersdelight:fruit_salad` | ok | ok | ok | yes / yes | DD placed, coaster | Crafting, Sequenced assembly |
 | Hops Salad | `hearthandharvest:hops_salad` | - | **no** | ok | no row / no | - | Crafting |
 | Inky Caps Salad | `fungidelight:inky_caps_salad` | **no** | **no** | ok | no row / yes | - | Crafting |
 | Lush Moss Salad | `quarkdelight:lush_moss_salad` | ok | **no** | ok | yes / yes | - | Crafting |
-| Maggot Salad | `alexsdelight:maggot_salad` | ok | ok | ok | no / no | DD placed, coaster | Crafting |
+| Maggot Salad | `alexsdelight:maggot_salad` | ok | ok | ok | no / no | DD placed | Crafting |
 | Mango Salad | `fruitsdelight:mango_salad` | ok | **no** | ok | yes / yes | - | Crafting |
 | Mixed Salad | `farmersdelight:mixed_salad` | ok | ok | ok | yes / yes | DD placed, coaster | Crafting, Mixer |
 | Nether Salad | `farmersdelight:nether_salad` | ok | ok | ok | yes / yes | DD placed, coaster | Crafting, Mixer |
 | Potato Salad | `rusticdelight:potato_salad` | ok | **no** | ok | no / no | - | Cooking Pot, Crafting, Mixer |
 | Sea Salad | `oceanic_delight:sea_salad` | - | **no** | ok | no row / no | - | Crafting |
-| Seagrass Salad | `oceansdelight:seagrass_salad` | - | ok | ok | no row / no | DD placed, coaster | Crafting |
+| Seagrass Salad | `oceansdelight:seagrass_salad` | - | ok | ok | no row / no | DD placed | Crafting |
 | Squid Salad | `oceanic_delight:squid_salad` | - | **no** | ok | no row / no | - | Crafting |
 | Sweet Salad | `rusticdelight:sweet_salad` | **no** | **no** | ok | no row / yes | - | Crafting |
 | Turnip Salad | `veggiesdelight:turnip_salad` | ok | **no** | ok | yes / yes | - | Crafting |
@@ -2077,37 +2077,37 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | R4 | R5 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|---|---|
-| Acacia Blossom Soup | `alexsdelight:acacia_blossom_soup` | ok | ok | ok | ok | ok | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Acacia Blossom Soup | `alexsdelight:acacia_blossom_soup` | ok | ok | ok | ok | ok | yes / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Aurora soup | `hostiledelight:aurorasoup` | - | ok | **no** | ok | **no** | no row / no | Supp. jar | Cooking Pot, Mixer |
 | Bat Soup | `miners_delight:bat_soup` | **no** | ok | **no** | ok | **no** | no row / yes | Supp. jar | Cooking Pot, Mixer |
 | Beetroot Soup | `minecraft:beetroot_soup` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Bell Pepper Soup | `rusticdelight:bell_pepper_soup` | ok | ok | **no** | ok | ok | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
 | Bone Broth | `farmersdelight:bone_broth` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer, Spout |
 | Broccoli Soup | `veggiesdelight:broccoli_soup` | ok | ok | **no** | ok | ok | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
-| Cactus Soup | `delightful:cactus_soup` | **no** | ok | ok | ok | **no** | no row / yes | DD placed, coaster, Supp. jar | Cooking Pot, Mixer |
+| Cactus Soup | `delightful:cactus_soup` | **no** | ok | ok | ok | **no** | no row / yes | DD placed, Supp. jar | Cooking Pot, Mixer |
 | Calamari Soup | `rusticdelight:calamari_soup` | **no** | ok | **no** | ok | ok | no row / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
 | Carrot Soup | `moredelight:carrot_soup` | ok | ok | **no** | ok | ok | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
 | Cauliflower Soup | `veggiesdelight:cauliflower_soup` | ok | ok | **no** | ok | ok | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
-| Cave Soup | `miners_delight:cave_soup` | **no** | ok | ok | ok | **no** | no row / yes | DD placed, coaster, Supp. jar | Cooking Pot, Mixer |
+| Cave Soup | `miners_delight:cave_soup` | **no** | ok | ok | ok | **no** | no row / yes | DD placed, Supp. jar | Cooking Pot, Mixer |
 | Caviar Noodle Soup | `oceanic_delight:fish_egg_noodle_soup` | - | ok | **no** | ok | **no** | no row / no | Supp. jar | Cooking Pot, Mixer |
 | Chicken Soup | `farmersdelight:chicken_soup` | ok | ok | ok | ok | ok | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
-| Corn Soup | `corn_delight:corn_soup` | ok | ok | ok | ok | ok | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer, Spout |
+| Corn Soup | `corn_delight:corn_soup` | ok | ok | ok | ok | ok | yes / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer, Spout |
 | Creamy Morel Soup | `fungidelight:creamy_morel_soup` | **no** | ok | **no** | ok | ok | no row / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
 | Creamy Onion Soup | `brewinandchewin:creamy_onion_soup` | ok | ok | ok | ok | ok | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
-| Dragon's Breath and Chorus Soup | `ends_delight:dragon_breath_and_chorus_soup` | - | ok | ok | ok | **no** | no row / no | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Dragon's Breath and Chorus Soup | `ends_delight:dragon_breath_and_chorus_soup` | - | ok | ok | ok | **no** | no row / no | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Glimmering Chowder | `hostiledelight:glimmeringchowder` | - | ok | **no** | ok | **no** | no row / no | Supp. jar | Cooking Pot, Mixer |
 | Guardian Soup | `hostiledelight:guardiansoup` | - | ok | **no** | ok | **no** | no row / no | Supp. jar | Cooking Pot, Mixer |
 | Miso with Bamboo Sprouts | `quarkdelight:miso_with_bamboo_sprouts` | ok | ok | **no** | ok | ok | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
 | Noodle Soup | `farmersdelight:noodle_soup` | ok | ok | ok | ok | ok | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Oatmeal | `vintagedelight:oatmeal` | ok | ok | **no** | ok | **no** | yes / yes | Supp. jar | Cooking Pot, Mixer |
 | Pickle Soup | `vintagedelight:pickle_soup` | ok | ok | **no** | ok | ok | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
-| Potato Soup | `largemeals:potato_soup` | **no** | ok | ok | ok | ok | no row / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
-| Pufferfish Broth | `largemeals:pufferfish_broth` | **no** | ok | ok | ok | ok | no row / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Potato Soup | `largemeals:potato_soup` | **no** | ok | ok | ok | ok | no row / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Pufferfish Broth | `largemeals:pufferfish_broth` | **no** | ok | ok | ok | ok | no row / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Pumpkin Soup | `farmersdelight:pumpkin_soup` | ok | ok | ok | ok | ok | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
-| Red Soup | `largemeals:red_soup` | **no** | ok | ok | ok | ok | no row / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
-| Shulker Soup | `ends_delight:shulker_soup` | - | ok | ok | ok | ok | no row / no | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Red Soup | `largemeals:red_soup` | **no** | ok | ok | ok | ok | no row / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Shulker Soup | `ends_delight:shulker_soup` | - | ok | ok | ok | ok | no row / no | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Sopa De Macaco | `alexsmobs:sopa_de_macaco` | ok | ok | **no** | **no** | - | yes / yes | Supp. jar | Crafting |
-| Tomato Egg Soup | `largemeals:tomato_egg_soup` | **no** | ok | ok | ok | ok | no row / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Tomato Egg Soup | `largemeals:tomato_egg_soup` | **no** | ok | ok | ok | ok | no row / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Vegetable Soup | `farmersdelight:vegetable_soup` | ok | ok | ok | ok | ok | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
 
 #### Stew (`soup/stew`)
@@ -2121,29 +2121,29 @@ No direct members; see the subfamilies.
 | Member | Id | R1 | R2 | R3 | R4 | R5 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|---|---|
 | Adzuki Stew | `neapolitan:adzuki_stew` | ok | ok | **no** | ok | **no** | yes / yes | Supp. jar | Cooking Pot, Mixer |
-| Amberveil Stew | `endersdelight:amberveil_stew` | **no** | ok | ok | ok | **no** | no row / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Amberveil Stew | `endersdelight:amberveil_stew` | **no** | ok | ok | ok | **no** | no row / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Baked Cod Stew | `farmersdelight:baked_cod_stew` | ok | ok | ok | ok | ok | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Beef Stew | `farmersdelight:beef_stew` | ok | ok | ok | ok | ok | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
-| Blazing Chili | `farmersrespite:blazing_chili` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Mixer |
+| Blazing Chili | `farmersrespite:blazing_chili` | ok | ok | ok | ok | **no** | yes / yes | DD placed, Supp. jar | Cooking Pot, Mixer |
 | Cacciatore | `veggiesdelight:cacciatore` | ok | ok | **no** | ok | **no** | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
-| Cactus Chili | `delightful:cactus_chili` | **no** | ok | ok | ok | **no** | no row / yes | DD placed, coaster, Supp. jar | Cooking Pot, Mixer |
+| Cactus Chili | `delightful:cactus_chili` | **no** | ok | ok | ok | **no** | no row / yes | DD placed, Supp. jar | Cooking Pot, Mixer |
 | Cavern Explorer Stew | `quarkdelight:cavern_explorer_stew` | ok | ok | **no** | ok | ok | no / no | Supp. jar | Cooking Pot, Crafting, Mixer |
-| Chorus Stew | `endersdelight:chorus_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
-| Enderman Gristle Stew | `ends_delight:enderman_gristle_stew` | - | ok | ok | ok | ok | no row / no | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
-| Endermite Stew | `endersdelight:endermite_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Chorus Stew | `endersdelight:chorus_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Enderman Gristle Stew | `ends_delight:enderman_gristle_stew` | - | ok | ok | ok | ok | no row / no | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Endermite Stew | `endersdelight:endermite_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Fig Chicken Stew | `fruitsdelight:fig_chicken_stew` | ok | ok | **no** | ok | ok | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
 | Fish Stew | `farmersdelight:fish_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Garlic Chicken Stew | `veggiesdelight:garlic_chicken_stew` | ok | ok | **no** | ok | ok | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
 | Ghostly Chili | `vintagedelight:ghostly_chili` | ok | ok | **no** | ok | **no** | yes / yes | Supp. jar | Cooking Pot, Mixer |
 | Glow Squid Stew | `oceanic_delight:glow_squid_stew` | - | ok | **no** | ok | **no** | no row / no | Supp. jar | Cooking Pot, Mixer |
 | Insect Stew | `miners_delight:insect_stew` | **no** | ok | **no** | ok | **no** | no row / yes | Supp. jar | Cooking Pot, Mixer |
-| Kangaroo Stew | `alexsdelight:kangaroo_stew` | ok | ok | ok | ok | ok | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Kangaroo Stew | `alexsdelight:kangaroo_stew` | ok | ok | ok | ok | ok | yes / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Mushroom Stew | `minecraft:mushroom_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Rabbit Stew | `minecraft:rabbit_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Shrimp Stew | `oceanic_delight:shrimp_stew` | - | ok | **no** | ok | **no** | no row / no | Supp. jar | Cooking Pot, Mixer |
-| Sinigang | `delightful:sinigang` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Sinigang | `delightful:sinigang` | ok | ok | ok | ok | **no** | yes / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Slime Stew | `hostiledelight:slimestew` | - | ok | **no** | **no** | - | no row / no | Supp. jar | Crafting |
-| Strider Moss Stew | `nethersdelight:strider_moss_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
+| Strider Moss Stew | `nethersdelight:strider_moss_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Suspicious Stew | `minecraft:suspicious_stew` | **no** | ok | **no** | **no** | - | no / yes | coaster, Supp. jar | Mixer, fungidelight:effect_stew |
 | Turnip Beef Stew | `veggiesdelight:turnip_beef_stew` | ok | ok | **no** | ok | ok | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
 
@@ -2166,11 +2166,11 @@ No direct members; see the subfamilies.
 | Cooked Rice with Chicken Cuts | `moredelight:cooked_rice_with_chicken_cuts` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
 | Cooked Rice with Porkchop | `moredelight:cooked_rice_with_porkchop` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
 | Egg Fried Rice | `farmersdelight:fried_rice` | ok | ok | ok | ok | no / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Ender Bamboo Rice | `ends_delight:ender_bamboo_rice` | - | **no** | ok | ok | no row / no | Food Plate, coaster | Cooking Pot, Crafting, Mixer |
-| Ender Paella | `endersdelight:ender_paella` | ok | ok | ok | ok | no / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Ender Bamboo Rice | `ends_delight:ender_bamboo_rice` | - | **no** | ok | ok | no row / no | Food Plate | Cooking Pot, Crafting, Mixer |
+| Ender Paella | `endersdelight:ender_paella` | ok | ok | ok | ok | no / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Garlic Rice With Cauliflower | `veggiesdelight:garlic_rice_with_cauliflower` | ok | **no** | **no** | - | no / no | - | Crafting |
 | Globular Rice | `oceanic_delight:globular_rice` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
-| Mushroom Rice | `farmersdelight:mushroom_rice` | ok | ok | ok | ok | no / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Mushroom Rice | `farmersdelight:mushroom_rice` | ok | ok | ok | ok | no / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Rice And Vegetables | `veggiesdelight:rice_and_vegetables` | ok | **no** | ok | ok | no / no | - | Cooking Pot, Crafting, Mixer |
 | Shrimp Rice | `oceanic_delight:shrimp_rice` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
 | Shrimp-Fried Rice | `alexsmobs:shrimp_fried_rice` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
@@ -2186,26 +2186,26 @@ No direct members; see the subfamilies.
 |---|---|---|---|---|---|---|---|---|
 | Bell Pepper Pasta | `rusticdelight:bell_pepper_pasta` | ok | **no** | ok | ok | yes / yes | - | Cooking Pot, Crafting, Mixer |
 | Cheese Pasta | `vintagedelight:cheese_pasta` | ok | **no** | ok | ok | yes / yes | - | Cooking Pot, Crafting, Mixer |
-| Cheesy Fish Pasta | `brewinandchewin:cheesy_pasta` | ok | ok | ok | ok | yes / yes | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Cheesy Fish Pasta | `brewinandchewin:cheesy_pasta` | ok | ok | ok | ok | yes / yes | DD placed | Cooking Pot, Crafting, Mixer |
 | Crab Pasta | `quarkdelight:crab_pasta` | ok | **no** | ok | ok | yes / yes | - | Cooking Pot, Crafting, Mixer |
 | Creamy Pasta with Chicken Cuts | `moredelight:creamy_pasta_with_chicken_cuts` | ok | **no** | ok | ok | yes / yes | - | Cooking Pot, Crafting, Mixer |
 | Creamy Pasta with Ham | `moredelight:creamy_pasta_with_ham` | ok | **no** | ok | ok | yes / yes | - | Cooking Pot, Crafting, Mixer |
-| Duck Noodles | `abnormals_delight:duck_noodles` | ok | ok | ok | ok | yes / yes | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Ender Noodle | `ends_delight:ender_noodle` | - | ok | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Glow Ink Pasta | `miners_delight:glow_ink_pasta` | - | ok | ok | **no** | no row / no | DD placed, coaster | Cooking Pot, Mixer |
+| Duck Noodles | `abnormals_delight:duck_noodles` | ok | ok | ok | ok | yes / yes | DD placed | Cooking Pot, Crafting, Mixer |
+| Ender Noodle | `ends_delight:ender_noodle` | - | ok | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
+| Glow Ink Pasta | `miners_delight:glow_ink_pasta` | - | ok | ok | **no** | no row / no | DD placed | Cooking Pot, Mixer |
 | Glowing Ink Pasta | `hostiledelight:glowpasta` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
-| Kangaroo Pasta | `alexsdelight:kangaroo_pasta` | ok | ok | ok | ok | yes / yes | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Lobster Pasta | `alexsdelight:lobster_pasta` | ok | ok | ok | ok | yes / yes | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Kangaroo Pasta | `alexsdelight:kangaroo_pasta` | ok | ok | ok | ok | yes / yes | DD placed | Cooking Pot, Crafting, Mixer |
+| Lobster Pasta | `alexsdelight:lobster_pasta` | ok | ok | ok | ok | yes / yes | DD placed | Cooking Pot, Crafting, Mixer |
 | Pasta With Broccoli | `veggiesdelight:pasta_with_broccoli` | ok | **no** | ok | ok | yes / yes | - | Cooking Pot, Crafting, Mixer |
 | Pasta With Eyeball | `oceanic_delight:pasta_with_eyeball` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
-| Pasta With Veggieballs | `miners_delight:pasta_with_veggieballs` | - | ok | ok | **no** | no row / no | DD placed, coaster | Cooking Pot, Mixer |
-| Pasta with Meatballs | `farmersdelight:pasta_with_meatballs` | ok | ok | ok | ok | yes / yes | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Pasta with Mushroom Sauce | `largemeals:pasta_with_mushroom_sauce` | - | ok | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Pasta with Mutton Chop | `farmersdelight:pasta_with_mutton_chop` | ok | ok | ok | ok | yes / yes | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Pearl Pasta | `endersdelight:pearl_pasta` | ok | ok | ok | ok | yes / yes | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Squid Ink Pasta | `farmersdelight:squid_ink_pasta` | ok | ok | ok | ok | yes / yes | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Pasta With Veggieballs | `miners_delight:pasta_with_veggieballs` | - | ok | ok | **no** | no row / no | DD placed | Cooking Pot, Mixer |
+| Pasta with Meatballs | `farmersdelight:pasta_with_meatballs` | ok | ok | ok | ok | yes / yes | DD placed | Cooking Pot, Crafting, Mixer |
+| Pasta with Mushroom Sauce | `largemeals:pasta_with_mushroom_sauce` | - | ok | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
+| Pasta with Mutton Chop | `farmersdelight:pasta_with_mutton_chop` | ok | ok | ok | ok | yes / yes | DD placed | Cooking Pot, Crafting, Mixer |
+| Pearl Pasta | `endersdelight:pearl_pasta` | ok | ok | ok | ok | yes / yes | DD placed | Cooking Pot, Crafting, Mixer |
+| Squid Ink Pasta | `farmersdelight:squid_ink_pasta` | ok | ok | ok | ok | yes / yes | DD placed | Cooking Pot, Crafting, Mixer |
 | Truffle Pasta | `fungidelight:truffle_pasta` | **no** | **no** | ok | ok | no row / yes | - | Cooking Pot, Crafting, Mixer |
-| Vegetable Noodles | `farmersdelight:vegetable_noodles` | ok | ok | ok | ok | yes / yes | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Vegetable Noodles | `farmersdelight:vegetable_noodles` | ok | ok | ok | ok | yes / yes | DD placed | Cooking Pot, Crafting, Mixer |
 
 #### Fried dish (`meal/fried`)
 
@@ -2222,10 +2222,10 @@ No direct members; see the subfamilies.
 | Fried Chicken | `rusticdelight:fried_chicken` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
 | Fried Mushrooms | `rusticdelight:fried_mushrooms` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
 | Fried Shrimp | `oceanic_delight:fried_shrimp` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
-| Honey Fried Kelp | `oceansdelight:honey_fried_kelp` | - | **no** | ok | **no** | no row / no | Food Plate, coaster | Cooking Pot, Mixer |
+| Honey Fried Kelp | `oceansdelight:honey_fried_kelp` | - | **no** | ok | **no** | no row / no | Food Plate | Cooking Pot, Mixer |
 | Salmon Tempura | `pneumaticcraft:salmon_tempura` | ok | **no** | **no** | - | no / no | - | - |
-| Squid Rings | `oceansdelight:squid_rings` | - | ok | ok | **no** | no row / no | DD placed, coaster | Cooking Pot, Mixer |
-| Stir Fried Shulker Meat | `ends_delight:stir_fried_shulker_meat` | - | ok | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Squid Rings | `oceansdelight:squid_rings` | - | ok | ok | **no** | no row / no | DD placed | Cooking Pot, Mixer |
+| Stir Fried Shulker Meat | `ends_delight:stir_fried_shulker_meat` | - | ok | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
 
 #### Plated meal (`meal/plate`)
 
@@ -2237,35 +2237,35 @@ No direct members; see the subfamilies.
 | Member | Id | R1 | R2 | R3 | R4 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|---|
 | Adzuki Curry | `neapolitan:adzuki_curry` | ok | **no** | ok | ok | no / no | - | Cooking Pot, Crafting, Mixer |
-| Amberveiled Curry | `endersdelight:amberveiled_curry` | - | ok | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Amberveiled Curry | `endersdelight:amberveiled_curry` | - | ok | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Biscuits and Gravy | `hearthandharvest:biscuits_and_gravy` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
-| Black Cod | `farmersrespite:black_cod` | ok | ok | **no** | - | no / no | DD placed, coaster | Crafting, Mixer |
-| Bowl of Stuffed Shulker | `endersdelight:stuffed_shulker_bowl` | ok | ok | **no** | - | yes / yes | DD placed, coaster | - |
-| Braised Sea Pickle | `oceansdelight:braised_sea_pickle` | - | ok | ok | **no** | no row / no | DD placed, coaster | Cooking Pot, Mixer |
+| Black Cod | `farmersrespite:black_cod` | ok | ok | **no** | - | no / no | DD placed | Crafting, Mixer |
+| Bowl of Stuffed Shulker | `endersdelight:stuffed_shulker_bowl` | ok | ok | **no** | - | yes / yes | DD placed | - |
+| Braised Sea Pickle | `oceansdelight:braised_sea_pickle` | - | ok | ok | **no** | no row / no | DD placed | Cooking Pot, Mixer |
 | Carrotmite | `hostiledelight:carrotmite` | - | **no** | **no** | - | no row / no | - | Crafting, Mixer |
 | Cheese Toast | `creativedelight:cheese_toast` | - | **no** | **no** | - | no row / no | - | Crafting |
-| Chicken Curry | `largemeals:chicken_curry` | - | ok | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Chicken Curry | `largemeals:chicken_curry` | - | ok | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Coconut Curry | `delightful:coconut_curry` | ok | **no** | **no** | - | no / no | - | - |
-| Cod Deluxe | `largemeals:cod_deluxe` | - | ok | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Cod Deluxe | `largemeals:cod_deluxe` | - | ok | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Coffee-Braised Beef | `rusticdelight:coffee_braised_beef` | ok | **no** | ok | ok | no / no | - | Cooking Pot, Crafting, Mixer |
 | Cooked Whole Crab | `quarkdelight:cooked_whole_crab` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
-| Cornbread Stuffing | `corn_delight:cornbread_stuffing` | ok | ok | ok | **no** | yes / yes | DD placed, coaster | Cooking Pot, Mixer |
-| Creamed Corn | `corn_delight:creamed_corn` | ok | ok | ok | **no** | yes / yes | DD placed, coaster | Cooking Pot, Mixer |
+| Cornbread Stuffing | `corn_delight:cornbread_stuffing` | ok | ok | ok | **no** | yes / yes | DD placed | Cooking Pot, Mixer |
+| Creamed Corn | `corn_delight:creamed_corn` | ok | ok | ok | **no** | yes / yes | DD placed | Cooking Pot, Mixer |
 | Creamy Gnocchi | `veggiesdelight:potato_noodles` | ok | **no** | ok | **no** | yes / yes | - | Cooking Pot, Mixer |
 | Diced Potatoes with Beef | `moredelight:diced_potatoes_with_beef` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
 | Diced Potatoes with Chicken Cuts | `moredelight:diced_potatoes_with_chicken_cuts` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
 | Diced Potatoes with Porkchop | `moredelight:diced_potatoes_with_porkchop` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
-| End Chicken Curry | `endersdelight:chicken_curry` | - | ok | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Ender Congee | `ends_delight:ender_congee` | - | ok | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Escargot | `abnormals_delight:escargot` | ok | **no** | **no** | - | no / no | Food Plate, coaster | Mixer |
+| End Chicken Curry | `endersdelight:chicken_curry` | - | ok | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
+| Ender Congee | `ends_delight:ender_congee` | - | ok | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
+| Escargot | `abnormals_delight:escargot` | ok | **no** | **no** | - | no / no | Food Plate | Mixer |
 | Fiery Fondue | `brewinandchewin:fiery_fondue` | ok | ok | **no** | - | no / no | DD placed, coaster | - |
 | Garlic Baked Cod | `veggiesdelight:garlic_baked_cod` | ok | **no** | **no** | - | no / no | - | Crafting, Mixer |
 | Glazed Carrots | `hearthandharvest:glazed_carrots` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
-| Grilled Salmon | `farmersdelight:grilled_salmon` | ok | ok | **no** | - | no / no | DD placed, coaster | Crafting, Mixer, Sequenced assembly |
-| Grilled Strider | `nethersdelight:grilled_strider` | ok | ok | ok | **no** | no / no | DD placed, coaster | Cooking Pot, Mixer |
+| Grilled Salmon | `farmersdelight:grilled_salmon` | ok | ok | **no** | - | no / no | DD placed | Crafting, Mixer, Sequenced assembly |
+| Grilled Strider | `nethersdelight:grilled_strider` | ok | ok | ok | **no** | no / no | DD placed | Cooking Pot, Mixer |
 | Guardian Ross | `hostiledelight:guardianross` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
 | Guardian Sashimi | `hostiledelight:guardiansashimi` | - | **no** | **no** | - | no row / no | - | Crafting, Mixer |
-| Hearty Lunch | `largemeals:hearty_lunch` | - | ok | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
+| Hearty Lunch | `largemeals:hearty_lunch` | - | ok | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Hot Dog | `hearthandharvest:hot_dog` | - | **no** | **no** | - | no row / no | - | Crafting |
 | Kelp Encrusted Cod | `creativedelight:kelp_encrusted_cod` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
 | Lychee Chicken | `fruitsdelight:lychee_chicken` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
@@ -2279,32 +2279,32 @@ No direct members; see the subfamilies.
 | Orange Marinated Pork | `fruitsdelight:orange_marinated_pork` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
 | Overnight Oats | `vintagedelight:overnight_oats` | ok | **no** | **no** | - | no / no | - | Crafting, vintagedelight:fermenting |
 | Pad Thai | `vintagedelight:pad_thai` | ok | **no** | ok | ok | yes / yes | - | Cooking Pot, Crafting, Mixer |
-| Perch with Mushrooms | `abnormals_delight:perch_with_mushrooms` | ok | ok | ok | **no** | no / no | DD placed, coaster | Cooking Pot, Mixer |
-| Pike with Beetroot | `abnormals_delight:pike_with_beetroot` | ok | ok | ok | **no** | no / no | DD placed, coaster | Cooking Pot, Mixer |
+| Perch with Mushrooms | `abnormals_delight:perch_with_mushrooms` | ok | ok | ok | **no** | no / no | DD placed | Cooking Pot, Mixer |
+| Pike with Beetroot | `abnormals_delight:pike_with_beetroot` | ok | ok | ok | **no** | no / no | DD placed | Cooking Pot, Mixer |
 | Pineapple Marinated Pork | `fruitsdelight:pineapple_marinated_pork` | ok | **no** | ok | **no** | no / no | - | Cooking Pot, Mixer |
 | Plate Of Stuffed Pufferfish | `oceanic_delight:plate_of_stuffed_pufferfish` | - | **no** | **no** | - | no row / no | - | - |
-| Plate of Dragon Leg with Sauce | `ends_delight:dragon_leg_with_sauce` | - | ok | **no** | - | no row / no | DD placed, coaster | - |
+| Plate of Dragon Leg with Sauce | `ends_delight:dragon_leg_with_sauce` | - | ok | **no** | - | no row / no | DD placed | - |
 | Pork Marsala With Mushrooms | `fungidelight:pork_marsala_with_mushrooms` | - | **no** | ok | ok | no row / no | - | Cooking Pot, Crafting, Mixer |
 | Rabbit with Morels | `fungidelight:rabbit_with_morels` | - | **no** | ok | ok | no row / no | - | Cooking Pot, Crafting, Mixer |
-| Ratatouille | `farmersdelight:ratatouille` | **no** | ok | ok | ok | no / yes | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Roasted Dragon Steak | `ends_delight:roasted_dragon_steak` | - | ok | **no** | - | no row / no | DD placed, coaster | Crafting, Mixer |
-| Roasted Mutton Chops | `farmersdelight:roasted_mutton_chops` | ok | ok | **no** | - | no / no | DD placed, coaster | Crafting, Mixer, Sequenced assembly |
+| Ratatouille | `farmersdelight:ratatouille` | **no** | ok | ok | ok | no / yes | DD placed | Cooking Pot, Crafting, Mixer |
+| Roasted Dragon Steak | `ends_delight:roasted_dragon_steak` | - | ok | **no** | - | no row / no | DD placed | Crafting, Mixer |
+| Roasted Mutton Chops | `farmersdelight:roasted_mutton_chops` | ok | ok | **no** | - | no / no | DD placed | Crafting, Mixer, Sequenced assembly |
 | Roasted Vegetables | `veggiesdelight:roasted_vegetables` | ok | **no** | ok | ok | no / no | - | Cooking Pot, Crafting, Mixer |
 | Seasoned Arthropods | `miners_delight:seasoned_arthropods` | - | **no** | **no** | - | no row / no | - | Crafting, Mixer |
-| Slabdish | `abnormals_delight:slabdish` | ok | ok | **no** | - | no / no | DD placed, coaster | - |
+| Slabdish | `abnormals_delight:slabdish` | ok | ok | **no** | - | no / no | DD placed | - |
 | Spiked Tartare | `hostiledelight:guardiantartar` | - | **no** | **no** | - | no row / no | - | Crafting, Mixer |
 | Squid And Pickles | `oceanic_delight:squid_and_pickles` | - | **no** | **no** | - | no row / no | - | Crafting |
 | Steak And Broccoli | `veggiesdelight:steak_and_broccoli` | ok | **no** | **no** | - | no / no | - | Crafting, Mixer |
 | Steak With Mushrooms | `fungidelight:steak_with_mushrooms` | - | **no** | ok | ok | no row / no | - | Cooking Pot, Crafting, Mixer |
-| Steak and Potatoes | `farmersdelight:steak_and_potatoes` | ok | ok | **no** | - | no / no | DD placed, coaster | Crafting, Mixer, Sequenced assembly |
+| Steak and Potatoes | `farmersdelight:steak_and_potatoes` | ok | ok | **no** | - | no / no | DD placed | Crafting, Mixer, Sequenced assembly |
 | Steamed Beef | `oceanic_delight:steamed_beef` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
 | Street Corn | `hearthandharvest:street_corn` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
 | Tamale | `hearthandharvest:tamale` | - | **no** | ok | **no** | no row / no | - | Cooking Pot, Mixer |
-| Tea Curry | `farmersrespite:tea_curry` | ok | ok | ok | **no** | no / no | DD placed, coaster | Cooking Pot, Mixer |
+| Tea Curry | `farmersrespite:tea_curry` | ok | ok | ok | **no** | no / no | DD placed | Cooking Pot, Mixer |
 | Turnip Cake | `veggiesdelight:turnip_cake` | ok | **no** | ok | ok | no / no | - | Cooking Pot, Crafting, Mixer |
-| Vegan Steak And Potatoes | `miners_delight:vegan_steak_and_potatoes` | - | ok | **no** | - | no row / no | DD placed, coaster | Crafting |
-| Veil of Flames Risotto | `endersdelight:veil_of_flames_risotto` | - | ok | ok | ok | no row / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
-| Warped Moldy Meat | `nethersdelight:warped_moldy_meat` | ok | ok | **no** | - | no / no | DD placed, coaster | Crafting, Mixer |
+| Vegan Steak And Potatoes | `miners_delight:vegan_steak_and_potatoes` | - | ok | **no** | - | no row / no | DD placed | Crafting |
+| Veil of Flames Risotto | `endersdelight:veil_of_flames_risotto` | - | ok | ok | ok | no row / no | DD placed | Cooking Pot, Crafting, Mixer |
+| Warped Moldy Meat | `nethersdelight:warped_moldy_meat` | ok | ok | **no** | - | no / no | DD placed | Crafting, Mixer |
 | Weird Caviar | `miners_delight:weird_caviar` | - | **no** | **no** | - | no row / no | - | Crafting, Mixer |
 
 #### Feast (`feast`)
@@ -2363,25 +2363,25 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Bowl Of Stuffed Squid | `miners_delight:bowl_of_stuffed_squid` | **no** | ok | - | no row / yes | DD placed, coaster | Mixer |
-| Bowl of Dragon Meat Stew | `ends_delight:dragon_meat_stew` | **no** | ok | - | no row / yes | DD placed, coaster | - |
-| Bowl of Guardian Soup | `oceansdelight:bowl_of_guardian_soup` | **no** | ok | - | no row / yes | DD placed, coaster | - |
-| Bowl of Mushroom Pot Pie | `largemeals:mushroom_pot_pie` | **no** | ok | - | no row / yes | DD placed, coaster | - |
-| Bowl of Omurice | `largemeals:omurice` | **no** | ok | - | no row / yes | DD placed, coaster | Mixer |
+| Bowl Of Stuffed Squid | `miners_delight:bowl_of_stuffed_squid` | **no** | ok | - | no row / yes | DD placed | Mixer |
+| Bowl of Dragon Meat Stew | `ends_delight:dragon_meat_stew` | **no** | ok | - | no row / yes | DD placed | - |
+| Bowl of Guardian Soup | `oceansdelight:bowl_of_guardian_soup` | **no** | ok | - | no row / yes | DD placed | - |
+| Bowl of Mushroom Pot Pie | `largemeals:mushroom_pot_pie` | **no** | ok | - | no row / yes | DD placed | - |
+| Bowl of Omurice | `largemeals:omurice` | **no** | ok | - | no row / yes | DD placed | Mixer |
 | Bowl of Pineapple Fried Rice | `fruitsdelight:bowl_of_pineapple_fried_rice` | ok | **no** | - | yes / yes | - | - |
-| Bowl of Roasted Rack of Mutton | `largemeals:roasted_mutton_rack` | **no** | ok | - | no row / yes | DD placed, coaster | - |
-| Bowl of Steamed Dragon Egg | `ends_delight:steamed_dragon_egg` | **no** | ok | - | no row / yes | DD placed, coaster | - |
-| Bowl of Stuffed Cantaloupe | `delightful:stuffed_cantaloupe` | **no** | ok | - | no row / yes | DD placed, coaster | - |
+| Bowl of Roasted Rack of Mutton | `largemeals:roasted_mutton_rack` | **no** | ok | - | no row / yes | DD placed | - |
+| Bowl of Steamed Dragon Egg | `ends_delight:steamed_dragon_egg` | **no** | ok | - | no row / yes | DD placed | - |
+| Bowl of Stuffed Cantaloupe | `delightful:stuffed_cantaloupe` | **no** | ok | - | no row / yes | DD placed | - |
 | Bowl of Stuffed Pumpkin | `farmersdelight:stuffed_pumpkin` | ok | ok | - | yes / yes | DD placed, coaster | Mixer |
-| Plate Of Fake Meatloaf | `miners_delight:plate_of_fake_meatloaf` | **no** | ok | - | no row / yes | DD placed, coaster | - |
-| Plate Of Glazed Arachnid Limbs | `miners_delight:plate_of_glazed_arachnid_limbs` | **no** | ok | - | no row / yes | DD placed, coaster | - |
-| Plate of Grilled Shulker | `ends_delight:grilled_shulker` | **no** | ok | - | no row / yes | DD placed, coaster | - |
-| Plate of Honey Glazed Ham | `farmersdelight:honey_glazed_ham` | ok | ok | - | yes / yes | DD placed, coaster | Mixer |
-| Plate of Roast Chicken | `farmersdelight:roast_chicken` | ok | ok | - | yes / yes | DD placed, coaster | Mixer |
-| Plate of Shepherd's Pie | `farmersdelight:shepherds_pie` | ok | ok | - | yes / yes | DD placed, coaster | Mixer |
-| Plate of Stuffed Hoglin Ham | `nethersdelight:plate_of_stuffed_hoglin_ham` | ok | ok | - | yes / yes | DD placed, coaster | Mixer |
-| Plate of Stuffed Hoglin Roast | `nethersdelight:plate_of_stuffed_hoglin_roast` | **no** | ok | - | yes / no | DD placed, coaster | Mixer |
-| Plate of Stuffed Hoglin Snout | `nethersdelight:plate_of_stuffed_hoglin_snout` | **no** | ok | - | yes / no | DD placed, coaster | - |
+| Plate Of Fake Meatloaf | `miners_delight:plate_of_fake_meatloaf` | **no** | ok | - | no row / yes | DD placed | - |
+| Plate Of Glazed Arachnid Limbs | `miners_delight:plate_of_glazed_arachnid_limbs` | **no** | ok | - | no row / yes | DD placed | - |
+| Plate of Grilled Shulker | `ends_delight:grilled_shulker` | **no** | ok | - | no row / yes | DD placed | - |
+| Plate of Honey Glazed Ham | `farmersdelight:honey_glazed_ham` | ok | ok | - | yes / yes | DD placed | Mixer |
+| Plate of Roast Chicken | `farmersdelight:roast_chicken` | ok | ok | - | yes / yes | DD placed | Mixer |
+| Plate of Shepherd's Pie | `farmersdelight:shepherds_pie` | ok | ok | - | yes / yes | DD placed | Mixer |
+| Plate of Stuffed Hoglin Ham | `nethersdelight:plate_of_stuffed_hoglin_ham` | ok | ok | - | yes / yes | DD placed | Mixer |
+| Plate of Stuffed Hoglin Roast | `nethersdelight:plate_of_stuffed_hoglin_roast` | **no** | ok | - | yes / no | DD placed | Mixer |
+| Plate of Stuffed Hoglin Snout | `nethersdelight:plate_of_stuffed_hoglin_snout` | **no** | ok | - | yes / no | DD placed | - |
 | Stuffed Black Bell Pepper | `rusticdelight:stuffed_bell_pepper_black` | **no** | **no** | - | no row / yes | - | Cooking Pot, Mixer |
 | Stuffed Pink Bell Pepper | `rusticdelight:stuffed_bell_pepper_pink` | **no** | **no** | - | no row / yes | - | Cooking Pot, Mixer |
 
@@ -2406,7 +2406,7 @@ No direct members; see the subfamilies.
 | Cherry Juice | `hearthandharvest:cherry_juice` | - | **no** | **no** | no row / no | - | Apple Press, Spout |
 | Cherry Lemon Smoothie | `creativedelight:cherry_lemon_smoothie` | - | **no** | **no** | no row / no | Supp. jar | Crafting, Spout |
 | Cherry Smoothie | `creativedelight:cherry_smoothie` | - | **no** | **no** | no row / no | Supp. jar | Crafting, Spout |
-| Chorus Juice | `endersdelight:chorus_juice` | ok | ok | **no** | no / no | DD placed, coaster | Bottling Machine, Cooking Pot, Crafting, Kettle, Spout |
+| Chorus Juice | `endersdelight:chorus_juice` | ok | ok | **no** | no / no | DD placed | Bottling Machine, Cooking Pot, Crafting, Kettle, Spout |
 | Chorus Smoothie | `creativedelight:chorus_smoothie` | - | **no** | **no** | no row / no | Supp. jar | Crafting, Spout |
 | Cran Apple Smoothie | `creativedelight:cran_apple_smoothie` | - | **no** | **no** | no row / no | Supp. jar | Crafting, Spout |
 | Dandelion Juice | `veggiesdelight:dandelion_juice` | ok | **no** | **no** | no / no | Supp. jar | Bottling Machine, Cooking Pot, Kettle, Spout |
@@ -2450,44 +2450,44 @@ No direct members; see the subfamilies.
 |---|---|---|---|---|---|---|---|
 | Azalea Tea | `delightful:azalea_tea` | ok | **no** | **no** | no / no | - | Cooking Pot, Kettle, Mixer |
 | Bayberry Tea | `creativedelight:bayberry_tea` | - | **no** | **no** | no row / no | - | Kettle, Spout |
-| Black Tea | `farmersrespite:black_tea` | ok | ok | **no** | no / no | DD placed, coaster, Supp. jar | Kettle, Spout |
-| Black Tea | `farmersrespite:long_black_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
-| Black Tea | `farmersrespite:strong_black_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
+| Black Tea | `farmersrespite:black_tea` | ok | ok | **no** | no / no | DD placed, Supp. jar | Kettle, Spout |
+| Black Tea | `farmersrespite:long_black_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
+| Black Tea | `farmersrespite:strong_black_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
 | Cantaloupe Tea | `creativedelight:hamimelon_tea` | - | **no** | **no** | no row / no | - | Kettle, Spout |
 | Carrot Tea | `creativedelight:carrot_tea` | - | **no** | **no** | no row / no | - | Kettle, Spout |
-| Chorus Flower Tea | `ends_delight:chorus_flower_tea` | - | ok | **no** | no row / no | DD placed, coaster | Cooking Pot, Kettle, Mixer, Spout |
-| Chorus Fruit Bubble Tea | `ends_delight:bubble_tea` | - | ok | **no** | no row / no | DD placed, coaster | Cooking Pot, Kettle, Mixer, Spout |
-| Chorus Fruit Milk Tea | `ends_delight:chorus_fruit_milk_tea` | - | ok | **no** | no row / no | DD placed, coaster | Cooking Pot, Kettle, Spout |
-| Chorus Tea | `delightful:ender_nectar` | ok | ok | **no** | no / no | DD placed, coaster | Cooking Pot, Kettle, Spout |
-| Dandelion Tea | `farmersrespite:dandelion_tea` | ok | ok | **no** | no / no | DD placed, coaster, Supp. jar | Kettle, Spout |
-| Dandelion Tea | `farmersrespite:long_dandelion_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
-| Green Tea | `farmersrespite:green_tea` | ok | ok | **no** | no / no | DD placed, coaster, Supp. jar | Kettle, Spout |
-| Green Tea | `farmersrespite:long_green_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
-| Green Tea | `farmersrespite:strong_green_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
+| Chorus Flower Tea | `ends_delight:chorus_flower_tea` | - | ok | **no** | no row / no | DD placed | Cooking Pot, Kettle, Mixer, Spout |
+| Chorus Fruit Bubble Tea | `ends_delight:bubble_tea` | - | ok | **no** | no row / no | DD placed | Cooking Pot, Kettle, Mixer, Spout |
+| Chorus Fruit Milk Tea | `ends_delight:chorus_fruit_milk_tea` | - | ok | **no** | no row / no | DD placed | Cooking Pot, Kettle, Spout |
+| Chorus Tea | `delightful:ender_nectar` | ok | ok | **no** | no / no | DD placed | Cooking Pot, Kettle, Spout |
+| Dandelion Tea | `farmersrespite:dandelion_tea` | ok | ok | **no** | no / no | DD placed, Supp. jar | Kettle, Spout |
+| Dandelion Tea | `farmersrespite:long_dandelion_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
+| Green Tea | `farmersrespite:green_tea` | ok | ok | **no** | no / no | DD placed, Supp. jar | Kettle, Spout |
+| Green Tea | `farmersrespite:long_green_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
+| Green Tea | `farmersrespite:strong_green_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
 | Hawberry Tea | `fruitsdelight:hawberry_tea` | ok | **no** | **no** | no / no | - | Cooking Pot, Kettle, Mixer, Spout |
-| Iced Berry Matcha Latte | `delightful:berry_matcha_latte` | ok | ok | **no** | no / no | DD placed, coaster | Crafting, Kettle, Spout |
+| Iced Berry Matcha Latte | `delightful:berry_matcha_latte` | ok | ok | **no** | no / no | DD placed | Crafting, Kettle, Spout |
 | Kiwi Tea | `creativedelight:kiwi_tea` | - | **no** | **no** | no row / no | - | Kettle, Spout |
 | Lavender Tea | `delightful:lavender_tea` | ok | **no** | **no** | no / no | - | Cooking Pot, Kettle, Spout |
 | Lemon Tea | `creativedelight:lemon_tea` | - | **no** | **no** | no row / no | - | Kettle, Spout |
 | Lychee Cherry Tea | `fruitsdelight:lychee_cherry_tea` | ok | **no** | **no** | no / no | - | Cooking Pot, Kettle, Mixer, Spout |
 | Mango Tea | `fruitsdelight:mango_tea` | ok | **no** | **no** | no / no | - | Cooking Pot, Kettle, Mixer, Spout |
 | Mangosteen Tea | `fruitsdelight:mangosteen_tea` | ok | **no** | **no** | no / no | - | Cooking Pot, Kettle, Mixer, Spout |
-| Matcha Latte | `delightful:matcha_latte` | ok | ok | **no** | no / no | DD placed, coaster | Cooking Pot, Kettle, Mixer, Spout |
+| Matcha Latte | `delightful:matcha_latte` | ok | ok | **no** | no / no | DD placed | Cooking Pot, Kettle, Mixer, Spout |
 | Melon Tea | `creativedelight:melon_tea` | - | **no** | **no** | no row / no | - | Kettle, Spout |
 | Orange Tea | `creativedelight:orange_tea` | - | **no** | **no** | no row / no | - | Kettle, Spout |
 | Peach Tea | `fruitsdelight:peach_tea` | ok | **no** | **no** | no / no | - | Cooking Pot, Kettle, Mixer, Spout |
 | Pear Tea | `creativedelight:pear_tea` | - | **no** | **no** | no row / no | - | Kettle, Spout |
-| Purulent Tea | `farmersrespite:long_purulent_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
-| Purulent Tea | `farmersrespite:purulent_tea` | ok | ok | **no** | no / no | DD placed, coaster, Supp. jar | Kettle, Spout |
-| Purulent Tea | `farmersrespite:strong_purulent_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
-| Rose Hip Tea | `farmersrespite:long_rose_hip_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
-| Rose Hip Tea | `farmersrespite:rose_hip_tea` | ok | ok | **no** | no / no | DD placed, coaster, Supp. jar | Kettle, Spout |
-| Rose Hip Tea | `farmersrespite:strong_rose_hip_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
+| Purulent Tea | `farmersrespite:long_purulent_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
+| Purulent Tea | `farmersrespite:purulent_tea` | ok | ok | **no** | no / no | DD placed, Supp. jar | Kettle, Spout |
+| Purulent Tea | `farmersrespite:strong_purulent_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
+| Rose Hip Tea | `farmersrespite:long_rose_hip_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
+| Rose Hip Tea | `farmersrespite:rose_hip_tea` | ok | ok | **no** | no / no | DD placed, Supp. jar | Kettle, Spout |
+| Rose Hip Tea | `farmersrespite:strong_rose_hip_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
 | Sea Pickle Tea | `hostiledelight:seacucumbertea` | - | **no** | **no** | no row / no | - | Cooking Pot, Kettle, Mixer |
 | Turnip Tea | `creativedelight:turnip_tea` | - | **no** | **no** | no row / no | - | Kettle, Spout |
-| Yellow Tea | `farmersrespite:long_yellow_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
-| Yellow Tea | `farmersrespite:strong_yellow_tea` | ok | **no** | **no** | no / no | coaster | Kettle, Spout |
-| Yellow Tea | `farmersrespite:yellow_tea` | ok | ok | **no** | no / no | DD placed, coaster, Supp. jar | Kettle, Spout |
+| Yellow Tea | `farmersrespite:long_yellow_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
+| Yellow Tea | `farmersrespite:strong_yellow_tea` | ok | **no** | **no** | no / no | - | Kettle, Spout |
+| Yellow Tea | `farmersrespite:yellow_tea` | ok | ok | **no** | no / no | DD placed, Supp. jar | Kettle, Spout |
 
 #### Coffee (`drink/coffee`)
 
@@ -2521,9 +2521,9 @@ No direct members; see the subfamilies.
 | Chocolate Milkshake | `neapolitan:chocolate_milkshake` | ok | **no** | ok | no / no | Supp. jar | Crafting, Spout |
 | Hot Chocolate | `create_confectionery:hot_chocolate_bottle` | ok | **no** | **no** | no / no | - | Spout |
 | Mango Milkshake | `fruitsdelight:mango_milkshake` | ok | **no** | **no** | no / no | - | Cooking Pot, Mixer |
-| Matcha Milkshake | `delightful:matcha_milkshake` | - | ok | **no** | no row / no | DD placed, coaster | Crafting |
+| Matcha Milkshake | `delightful:matcha_milkshake` | - | ok | **no** | no row / no | DD placed | Crafting |
 | Mint Milkshake | `neapolitan:mint_milkshake` | ok | **no** | ok | no / no | Supp. jar | Crafting, Spout |
-| Salmonberry Milkshake | `delightful:salmonberry_milkshake` | - | ok | **no** | no row / no | DD placed, coaster | Crafting |
+| Salmonberry Milkshake | `delightful:salmonberry_milkshake` | - | ok | **no** | no row / no | DD placed | Crafting |
 | Soothing Hot Chocolate | `create_confectionery:soothing_hot_chocolate` | ok | **no** | **no** | no / no | - | Crafting |
 | Strawberry Milkshake | `neapolitan:strawberry_milkshake` | ok | **no** | ok | no / no | Supp. jar | Crafting, Spout |
 | Vanilla Milkshake | `neapolitan:vanilla_milkshake` | ok | **no** | ok | no / no | Supp. jar | Crafting, Spout |
@@ -2537,7 +2537,7 @@ No direct members; see the subfamilies.
 |---|---|---|---|---|---|---|
 | Apple Cider | `farmersrespite:long_apple_cider` | ok | **no** | no / no | coaster | Bottling Machine, Kettle, Spout |
 | Apple Cider | `farmersrespite:strong_apple_cider` | ok | **no** | no / no | coaster | Bottling Machine, Kettle, Spout |
-| Dragon's Breath Soda | `ends_delight:dragon_breath_soda` | - | ok | no row / no | DD placed, coaster | Crafting, Spout |
+| Dragon's Breath Soda | `ends_delight:dragon_breath_soda` | - | ok | no row / no | DD placed | Crafting, Spout |
 | Reef-Cola | `canned_goods:reef_cola` | ok | **no** | no / no | - | Crafting |
 | Soda | `canned_goods:soda` | ok | **no** | no / no | - | Crafting |
 | Soda | `hostiledelight:soda` | - | **no** | no row / no | - | minecraft:blasting |
@@ -2564,7 +2564,7 @@ No direct members; see the subfamilies.
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
 | Blazing Ale | `hostiledelight:blazingale` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
-| Creamy Corn Drink | `corn_delight:creamy_corn_drink` | ok | ok | **no** | no / no | DD placed, coaster | Cooking Pot, Mixer, Spout |
+| Creamy Corn Drink | `corn_delight:creamy_corn_drink` | ok | ok | **no** | no / no | DD placed | Cooking Pot, Mixer, Spout |
 | Dragon Tonic | `hostiledelight:dragontonic` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
 | Ghast Brew | `hostiledelight:ghastbrew` | - | **no** | **no** | no row / no | - | - |
 | Goat Milk Bottle | `hearthandharvest:goat_milk_bottle` | - | **no** | **no** | no row / no | - | Spout |
@@ -2599,7 +2599,7 @@ No direct members; see the subfamilies.
 | Bolvar Wine | `vinery:bolvar_wine` | ok | ok | ok | ok | no / no | own block, sneak, coaster | Fermentation Barrel |
 | Chenet Wine | `vinery:chenet_wine` | ok | ok | ok | ok | no / no | own block, sneak, coaster | Fermentation Barrel |
 | Cherry Wine | `vinery:cherry_wine` | ok | ok | ok | ok | no / no | own block, sneak, coaster | Fermentation Barrel |
-| Chorus Fruit Wine | `ends_delight:chorus_fruit_wine` | - | - | **no** | **no** | no row / no | DD placed, coaster | Cooking Pot, Mixer, Spout |
+| Chorus Fruit Wine | `ends_delight:chorus_fruit_wine` | - | - | **no** | **no** | no row / no | DD placed | Cooking Pot, Mixer, Spout |
 | Chorus Wine | `vinery:chorus_wine` | ok | ok | ok | ok | no / no | own block, sneak, coaster | Fermentation Barrel |
 | Clark Wine | `vinery:clark_wine` | ok | ok | ok | ok | no / no | own block, sneak, coaster | Fermentation Barrel |
 | Cristel Wine | `vinery:cristel_wine` | ok | ok | ok | ok | no / no | own block, sneak, coaster | Fermentation Barrel |
