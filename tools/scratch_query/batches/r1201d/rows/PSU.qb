@@ -2169,6 +2169,8 @@ sleep 2
 > data get entity @e[type=minecraft:marker,tag=s5home,limit=1] Pos
 capture S5H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
 > gamerule doMobSpawning false
+# a vine must not grow between the click and the checks
+> gamerule randomTickSpeed 0
 > gamerule doDaylightCycle false
 > time set noon
 > gamerule doWeatherCycle false
@@ -2197,6 +2199,7 @@ sleep 2
 > pbot use s5tm {S5H1+21} {S5H2} {S5H3+60} up
 > tp s5tm {S5H1+21} {S5H2} {S5H3+54}
 sleep 2
+> cdevtest state {S5H1+21} {S5H2} {S5H3+60}
 # age check per vine (block ids differ per column, so one test per position)
 > execute if block {S5H1+20} {S5H2} {S5H3+60} farmersdelight:tomatoes[age=0] run say PSF02 vine reset x20 y+0
 > execute if block {S5H1+20} {S5H2+1} {S5H3+60} supplementaries:rope_tomatoes[age=0] run say PSF02 vine reset x20 y+1
@@ -2207,6 +2210,7 @@ sleep 2
 > execute if block {S5H1+22} {S5H2} {S5H3+60} farmersdelight:tomatoes[age=0] run say PSF02 vine reset x22 y+0
 > execute if block {S5H1+22} {S5H2+1} {S5H3+60} creativedelight:treated_stick_tomatoes[age=0] run say PSF02 vine reset x22 y+1
 > execute if block {S5H1+22} {S5H2+2} {S5H3+60} creativedelight:treated_stick_tomatoes[age=0] run say PSF02 vine reset x22 y+2
+> gamerule randomTickSpeed 3
 > cdevtest items {S5H1+21} {S5H2+1} {S5H3+60} 2.5 keep
 waitlog \[cdevtest\] verb=items done= 30
 > data get entity s5tm SelectedItem

@@ -444,6 +444,7 @@ look read line: I within 1 % of 12/(10+Rwires), Vr within 1 % of I x 10
 
 ## SQ-PWG-15 | cut the gauge-to-resistor wire: cut 1, I=0, wires=4
 @group A
+@needs SQ-PWG-14
 @commands PWG-02, after SQ-PWG-14: `zpwgg cut 1000 -60 1000`; wait 20 ticks; `zpwgg read 1000 -60 1000`
 @pass `[zpwgg] cut 1` (the probe picks the gauge-to-resistor wire by its endpoints since r1113; the box version also cut the source and voltage gauge wires on a 3-block loop) (fix 2026-11-13, P2 run r1113: rerun on `-04`); read shows `I=0` (abs below 1e-6) and `wires=4`; no ERROR or exception line
 @fails `BaseWireEntity.remove`, island discovery (`scheduleIslandDiscovery`), fix B5 for wires to ground (P1)

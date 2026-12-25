@@ -563,7 +563,7 @@ look each of the four lines: `Unknown item` (console, no player needed for the p
 shell grep -E "bottleMilking|chickenPlucking|litters =|litterMaxExtra|truffleLitterBoost|truffleLitterBonus|manureFromFedAnimals|tapperChance|cornHuskHarvestChance" config/hearthandharvest-common.toml
 shell unzip -l mods/creativedelight-*.jar | grep backportedHearth
 shell python3 -c 'import zipfile,glob,io;z=zipfile.ZipFile(glob.glob("mods/creativedelight-*.jar")[0]);n=zipfile.ZipFile(io.BytesIO(z.read("META-INF/jarjar/backportedHearth-1.4.1-ce-19.2-04.jar")));print(sum("hearthandharvest.ce.mixins" in x for x in n.namelist()))'
-shell grep -n "SheepAteMixin|hearthandharvest.ce.mixins" logs/latest.log | head
+shell grep -nE "SheepAteMixin|hearthandharvest.ce.mixins" logs/latest.log | head
 look toml lists all 9 keys (`litterMaxExtra = 2`, `truffleLitterBoost = true`, `truffleLitterBonus = 1` since the 2026-11-21 litter rework, `tapperChance = 0.5`, `cornHuskHarvestChance = 0.25`, the switches `true`); jar has `backportedHearth-1.4.1-ce-19.2-` (the writeup J23 says -03; the build in `mods/` is -04 per J89); mixin json counted once in the nested jar; no line matching `Mixin apply.*SheepAte|failed.*SheepAte`
 
 ## SQ-HH-1105 | log matches `food hearthandharvest:raisins: nutrition 2, modifier 0\.(
