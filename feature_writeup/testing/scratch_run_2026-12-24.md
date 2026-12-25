@@ -19,6 +19,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225i | Client reruns after the fixes, Distant Horizons list, Packet Fixer pair | see 5; one crash (CQ-BUG-07), fixed and rerun |
 | r1225w | One to three rows of every server test section, 10 boots, installed jars | see 6: 237 PASS, 22 outdated or faulty test rows, no pack fault; one start stopped by a KubeJS race, fixed (`performance-and-server #54`) |
 | r1225j | Client: drink hunger icons and the portal scene without Distant Horizons | CQ-RPI-127 icons as asked (look), CQ-BUG-07 clean without Distant Horizons, see 5 |
+| r1225x | The next rows of every server test section and the 22 reruns, 8 boots | see 7: 201 PASS, 17 outdated or dependent test rows, no pack fault |
 
 ## 2. r1225b verdicts
 
@@ -170,3 +171,30 @@ Notes:
 - Step 10 stopped once at "Failed to load datapacks" and started on the second try: [fixes_compat.md](../fixes_compat.md) 2.36.
 - SQ-FGD-00 expects 9 mushroom rules, the pack has 12; its file holds another session's open edits, so the row is not changed.
 - `any_bricks` in the block dictionary named a tag that does not exist and had no use; removed.
+
+## 7. r1225x verdicts (second wide server run)
+
+218 rows in 8 boots: PASS 201, BATCH-FAULT 17, FAIL 0. The 22 rows corrected after r1225w all pass. The 17 faulty rows are corrected (SQ-RDB-06 is
+retired) and run again in r1225z. All 8 starts were clean (FX-55).
+
+PASS by test group: ABD 2, AR 1, BBQ 2, BBQF 3, BREED 1, CAL 4, CBM 2, CC13 2, CCB 1, CDB 3, CDFL 1, CDFW 3, CDJ4 3, CDNS 1, CDS 1, CDV 1, CEN 1, CEQ 2, CFR 2, CM 9, CMP 4, CNG 2, CPP 1, CS2 2, CSI 1, CSN 2, DA 3, DEP 3, DM 1, DRK 2, EFX 1, ENC 1, EX 1, FCK 3, FDI 1, FF 14, FO 5, FTH 5, GAP 3, GSH 4, HH 2, HOP 4, HR 1, IMS 1, IP 2, JRFTL 1, KT 1, LGM 5, LOOT 1, MELT 2, NCH 1, NDM 2, NSM 2, OB 3, OXD 3, PF 1, PFS 1, PG 1, PJL 1, POT 2, PS15 3, PS15B 1, PTH 2, RCO 2, RE 4, RFX 7, ROLL 2, RPI 2, RW 4, SALT2 3, SHB 2, SMO 1, SPF 2, SRM 2, STK 1, STN 3, SY 3, TP 1, TPF 2, TX 4, VDF 3, VNG 1, VTD7 2, WC 1, WCT 2.
+
+| ID | Test fault |
+|---|---|
+| SQ-CEN-05 | the row read the shrapnel count from the Compat config, it is in the Atmosphere config now; 24 pieces as configured |
+| SQ-CEQ-01 | two tag sizes were from 2026-11-23; dragon_gear has 15 by its script comment, elytra_chestplates has the Tarantula Hawk Elytra |
+| SQ-CM-33 | the JEI order rebuild dropped this tag, Storage Delight is a node of jei/order.js; all 230 blocks exist, the row now counts them |
+| SQ-CNG-02 | 299 cans registered and tags fine; row asks servings NBT on full cans, which by design have none (cans.md); text fixed |
+| SQ-FGD-02 | look-only row reads SQ-FGD-01.log, FGD-01 not in this bundle; @needs added |
+| SQ-FGD-03 | look-only row reads SQ-FGD-01.log, FGD-01 not in this bundle; @needs added |
+| SQ-FGD-04 | look-only row reads SQ-FGD-01.log, FGD-01 not in this bundle; @needs added |
+| SQ-IP-20 | planks -59.75 is right with shipped thinnerBoundingBox=false; row expected -59.875; row fixed |
+| SQ-PS15B-07 | young crops slow by growth stage since ruling S23 (stage 0: 3 percent), the row expected none |
+| SQ-PTH-22 | young crops slow by growth stage since ruling S23 (budding age 1: 0.25 x 1.5/4 = 0.094), the row expected none |
+| SQ-RDB-06 | the folder is gone since releases #5 and nothing reads it, row retired |
+| SQ-RW-28 | rose wood is not registered since 2026-12-11, its id reads as the oak log, whose tags the row saw; the row now reads rubber_log |
+| SQ-SG-03 | ran without SQ-SG-02, which sets up its patches; the next run takes both |
+| SQ-TL-09 | 69 generators; row expected 63, plan_jei_order (3700e0b45) added generators; text fixed |
+| SQ-TPF-12 | its area was not loaded: SQ-TPF-00 loads it and was not in this bundle; the row loads it itself now |
+| SQ-TSK-03 | vines and treated stick come from SB31-01 and TSK-02, neither in this bundle; @needs added |
+| SQ-WCT-04 | counts are read at the end of the row, so == 3 and == 5 cannot both hold; all five checks passed, the row now asks for 5 |
