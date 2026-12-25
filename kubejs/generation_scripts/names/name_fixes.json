@@ -53,7 +53,6 @@
    "entity.minecraft.villager.cloudstorage:balloon_salesman": "Balloon Salesman"
   },
   "cold_sweat": {
-   "Waterskin": "Filled Waterskin",
    "block.cold_sweat.minecart_insulation": "Minecart Insulation",
    "block.cold_sweat.slush": "Slush",
    "block.cold_sweat.soul_stalk": "Soul Stalk"
@@ -349,9 +348,6 @@
    "entity.imm_ptl_core.global_tracked_portal": "Global Tracked Portal",
    "entity.imm_ptl_core.loading_indicator": "Loading Indicator"
   },
-  "immersive_portals": {
-   "": "Command Stick"
-  },
   "immersive_weathering": {
    "block.immersive_weathering.hanging_roots_wall": "Hanging Roots",
    "block.immersive_weathering.sandy_cobblestone_vertical_slab": "Sandy Cobblestone Vertical Slab",
@@ -616,22 +612,6 @@
   }
  },
  "audit": {
-  "": {
-   "name": "Command Stick",
-   "ns": "immersive_portals",
-   "was": "",
-   "why": "raw",
-   "kind": "item",
-   "id": "immersive_portals:command_stick"
-  },
-  "Waterskin": {
-   "name": "Filled Waterskin",
-   "ns": "cold_sweat",
-   "was": "Waterskin",
-   "why": "raw",
-   "kind": "item",
-   "id": "cold_sweat:filled_waterskin"
-  },
   "block.architects_palette.nub_of_ender": {
    "name": "Nub of Ender",
    "ns": "architects_palette",
