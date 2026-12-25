@@ -550,7 +550,8 @@ look rows/SQ-PF-17.shell.txt: the measured stage table, reload listeners, script
 @reviewed 2026-12-04
 > fill -3 100 -4 4 100 100 minecraft:stone
 > fill -3 101 -4 4 104 100 minecraft:air
-> fill 3 101 0 3 103 90 minecraft:chest[facing=west]
+# banners: Flywheel draws chests as instances, outside the block entity renderers
+> fill 3 101 0 3 101 90 minecraft:red_banner[rotation=4]
 > tp @s 0.5 101 0.5 0 0
 do {"wait": "chunks"}
 > cdevperf deep 60
