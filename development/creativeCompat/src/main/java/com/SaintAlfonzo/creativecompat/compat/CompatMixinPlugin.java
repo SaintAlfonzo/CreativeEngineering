@@ -60,6 +60,9 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IeWirePushMixin", List.of("immersiveengineering")),
 			Map.entry("IeWireBurnMixin", List.of("immersiveengineering")),
 			Map.entry("IeFaradaySetMixin", List.of("immersiveengineering")),
+			// JEI's multiblock pages on a client of a server, villager pages without a job site (fixes_compat.md 2.37, 2.38)
+			Map.entry("IeClientTemplateMixin", List.of("immersiveengineering")),
+			Map.entry("JerVillagerNoPoiMixin", List.of("jeresources")),
 			Map.entry("PowerGridWirePushMixin", List.of("powergrid")),
 			// cached villager sleeping flag behind Room For Two's bounding box hook (plan_load_tick_perf.md P3)
 			Map.entry("VillagerSleepCacheMixin", List.of("roomfortwo")),

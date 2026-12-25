@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1225 (2026-12-25, plan_1.4.0_setup.md): item icons after a resource reload, found in r1225y (CQ-CCB-02 picture).
+
+@@section 1
+@@title r1225 client: item icons before and after F3+T
+@@family client/screens/pack
+@@feature jei
+@@jars tempad
+@@phase client
+@@date 2026-12-25
+@@reviewed 2026-12-25
+
+## CQ-BUG-08 | Tempad icons stay drawn after a resource reload
+@client true
+@commands Tempad, Chronometer and Screening Device in the hotbar; inventory with the JEI list; F3+T twice
+@pass the icons look the same in every picture, no black square in the hotbar or the JEI list
+@fails a sprite drawn before its atlas is back after the reload; item overrides lost on reload
+do {"screen": "close"}
+> gamemode creative
+> clear @s
+> give @s tempad:tempad
+> give @s tempad:chronometer
+> give @s tempad:screening_device
+do {"wait": "jei"}
+do [{"screen": "inventory"}, {"wait": 20}]
+shot before
+do {"screen": "close"}
+do {"reload": true}
+do {"wait": "jei"}
+do {"wait": 40}
+do [{"screen": "inventory"}, {"wait": 20}]
+shot after_1
+do {"screen": "close"}
+shot hotbar_after_1
+do {"reload": true}
+do {"wait": "jei"}
+do {"wait": 40}
+do [{"screen": "inventory"}, {"wait": 20}]
+shot after_2
+do {"screen": "close"}
+> clear @s
+look before against after_1 and after_2: the three icons in the hotbar and the orange Tempad in the JEI list are drawn, none is a black square

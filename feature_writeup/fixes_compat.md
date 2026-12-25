@@ -42,6 +42,8 @@ feature are documented with that feature and only pointed to here.
 | 2.34 | Campfires: a coal or charcoal block under a campfire gives signal smoke as a hay bale does (`#creativecommon:campfire/rain_proof_fuel`, the same tag that keeps it lit in rain); the fuel blocks' tooltip says so (`gameplay/misc #2`) | Creative Common `mixin/CampfireSignalFuelMixin` (`CampfireBlock#isSmokeSource`, `m_51323_`), `client_scripts/tooltips.js` | BUILT 2026-12-18 (run r1219), not seen in game (FX-52, FX-53; SQ-CFR-09) |
 | 2.35 | Client crash on a trip into the Nether with Distant Horizons 3.0.2 | `DhBlitVertexStateMixin` (Creative Compat, client) | BUILT 2026-12-24, FX-54 |
 | 2.36 | Server start now and then stopped at "Failed to load datapacks" (KubeJS tag events on several threads) | `KubeJSConsoleSourceLineMixin` (Creative Common) | BUILT 2026-12-25, FX-55 |
+| 2.37 | JEI had no Immersive Engineering and Petroleum multiblock pages on a client that joined a server | `IeClientTemplateMixin`, `client/LocalMultiblockTemplates` (Creative Compat, client) | BUILT 2026-12-25, FX-56 |
+| 2.38 | JEI dropped the trade pages of two villager professions without a job site block | `JerVillagerNoPoiMixin` (Creative Compat, client) | BUILT 2026-12-25, FX-57 |
 
 - **Pending:** nothing built and unshipped (2.22 went out with 1.0.8, 2026-10-19). FX-01 to FX-20 are new (the entries pointing elsewhere keep their tests
   there). Findings F1 to F6 (section 4); none needs a decision.
@@ -435,6 +437,20 @@ works). Every other character types normally; holding `/` still repeats as in va
   (`"frame" is null`, or an array index) and took the whole datapack load down (r1115, r1121, r1225w step 10).
 - **Fix:** the lookup's two exceptions are caught; that message has no script line.
 
+### 2.37 Multiblock pages on a client of a server (`performance-and-server #55`)
+
+- **Before:** all 27 pages of `jeimultiblocks` (21 Immersive Engineering, 6 Immersive Petroleum) were missing in JEI for every player on a
+  server, none in single player ("Found a broken recipe" in every logged join, r1224 and r1225). Immersive Engineering sends its layouts at
+  login (`StaticTemplateManager.onLogin`), JEI builds its pages before that, and `loadStaticTemplate` throws for a layout it does not have yet.
+- **Fix:** without a synced copy the client reads its own file, the pack's `kubejs/data` first and then the mod's jar, the order the server
+  uses. The sync at login still replaces it (`TemplateMultiblock.reset`), so a server with other layouts shows its own when a page is opened.
+
+### 2.38 Villager trade pages without a job site (`performance-and-server #55`)
+
+- **Before:** Just Enough Resources asks for the first job site block of each profession and throws when a profession has none; JEI dropped the
+  page (two professions in the pack, every launch).
+- **Fix:** no match gives an empty set; the page is drawn without a job site block.
+
 ## 3. What the pack changes
 
 Every entry above is a Creative Common mixin or class except 2.6 (KubeJS tag script), 2.14 (exposureBackport) and 2.27 (config only). Mixins on
@@ -633,6 +649,9 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
   crash (CQ-BUG-04).
 - [ ] **FX-55 Server starts:** every scratch server start of a drive reaches `Done (` with no "Failed to load datapacks" and no `rhino_flake` log
   (one start in many failed before; a clean count of 30 starts is the pass).
+- [ ] **FX-56 Multiblock pages on a server:** join a dedicated server, open JEI for the Crusher and the Pumpjack -> both multiblock pages open;
+  no "Found a broken recipe" line in the client log
+- [ ] **FX-57 Villager pages:** open JEI's villager trades -> professions without a job site have a page; no "broken recipe ... VillagerWrapper" line
 
 ## 8. History
 

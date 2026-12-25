@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1225 (2026-12-25, plan_1.4.0_setup.md): one client joined to an own dedicated server (qrun.py pair, full pack).
+
+@@section 1
+@@title r1225 pair: JEI pages after a join, player settings kept on the server
+@@family client/screens/pack
+@@feature fixes_compat
+@@jars creativecompat creativecommon
+@@phase client
+@@date 2026-12-25
+@@reviewed 2026-12-25
+
+## CQ-PLU-05 | First join of a server asks once and saves the settings there
+@client true
+@commands join a dedicated server for the first time, click "Save them here"
+@pass deploy.md PLU-05: the question, the chat line, a zip in the world folder without the last server's address
+@fails playersettings/ packets, client screen
+@from releases #6
+srv> op @a
+do {"wait": "screen:PlayerSettingsScreen"}
+do {"wait": 20}
+do {"screen_info": true, "expect": "Save your settings on this server"}
+shot ask
+do {"click_widget": "Save them here"}
+cli:waitlog Your settings are saved on this server 60
+srv:shell ls -l */creativecommon/player_settings/*.zip | cut -c20-
+srv:shell unzip -p "$(ls */creativecommon/player_settings/*.zip | head -1)" options.txt | grep -q '^key_'
+srv:shell ! unzip -p "$(ls */creativecommon/player_settings/*.zip | head -1)" options.txt | grep -q '^lastServer'
+look ask: the question, one paragraph, two buttons, nothing overlaps
+
+## CQ-PLU-07 | The player's commands: forget, restore without a copy, save
+@client true
+@commands `/playersettings forget`, `restore`, `save`, `restore`
+@pass deploy.md PLU-07: the zip is gone after forget; restore without a copy says so; save makes a new one
+@fails PlayerSettings.command
+@from releases #6
+cli> playersettings forget
+cli:waitlog copy of your settings is deleted 30
+sleep 2
+srv:shell ! ls */creativecommon/player_settings/*.zip 2>/dev/null
+cli> playersettings restore
+cli:waitlog This server has no copy of your settings 30
+sleep 11
+cli> playersettings save
+sleep 5
+srv:shell ls */creativecommon/player_settings/*.zip | wc -l | grep -qx 1
+cli> playersettings restore
+sleep 5
+do {"screen_info": true}
+shot restore
+do {"screen": "close"}
+look restore: the question or the restart screen after restoring an unchanged copy, nothing overlaps
+
+## CQ-JG-04 | JEI keeps the multiblock and villager pages on a client that joined a server
+@client true
+@commands join a server, open JEI for the Crusher and the Pumpjack multiblocks and the villager trades
+@pass fixes_compat.md FX-56, FX-57: no "Found a broken recipe" line; the pages open
+@fails IeClientTemplateMixin, JerVillagerNoPoiMixin
+@from performance-and-server #55
+do {"wait": "jei"}
+cli:shell ! grep -q "Found a broken recipe" logs/latest.log
+cli:shell ! grep -q "Multiblock layout .* could not be read" logs/latest.log
+do {"screen": "jei_category:jeimultiblocks:multiblock"}
+do {"wait": 40}
+shot multiblocks
+do {"screen": "close"}
+do {"screen": "jei_category:jeresources:villager"}
+do {"wait": 20}
+shot villagers
+do {"screen": "close"}
+look multiblocks: a multiblock page with its material list; villagers: a trade page
