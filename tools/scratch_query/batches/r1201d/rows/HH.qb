@@ -7162,7 +7162,7 @@ look mismatch shot: action bar "Fluid does not match!" in red; full shot: "Jug i
 > fill ~-1 ~-1 ~1 ~10 ~-1 ~7 minecraft:grass_block
 > fill ~-1 ~ ~1 ~10 ~3 ~7 minecraft:air
 > fill ~-3 ~-1 ~0 ~3 ~-1 ~6 minecraft:farmland[moisture=0]
-> setblock ~ ~ ~3 hearthandharvest:sprinkler
+> setblock ~ ~0.2 ~3 hearthandharvest:sprinkler
 > clear @s
 > item replace entity @s weapon.mainhand with minecraft:water_bucket
 do {"look": {"yaw": 0, "pitch": 25}}
