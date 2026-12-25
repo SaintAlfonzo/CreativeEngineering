@@ -9,7 +9,8 @@ format (`data/<ns>/curios/slots/*.json`, `curios/entities/*.json`) is silently i
 jar on both sides and a full restart; an existing save picks them up on its next join. A world's
 `serverconfig/curios-server.toml` `curiosSettings` can also define slots; the pack leaves it empty.
 
-Creative Equipment registers the pack's slots (`compat/CuriosSlots`). Their ids, priorities (the order on the screen),
+Creative Equipment registers the pack's slots (`compat/CuriosSlots`) through Creative Compat's one registration function
+(section 5). Their ids, priorities (the order on the screen),
 belt and shift-click rules are plain Java in `compat/PackSlotRules`, checked by `tools/test_pack_slots.sh`; `compat/PackSlots`
 is the Curios half.
 
@@ -17,7 +18,7 @@ is the Curios half.
 |---|---|---|---|
 | Hands | 1, 140 | Curios' hands | Falconry Glove, Faraday Gloves; the Falconry Glove is drawn on the hand (`compat/client/FalconryGloveLayer`) |
 | Eyes | 1, 45 | Advanced Peripherals' glasses slot | Simple Hats' and Botania's masks, glasses and eyepatches, Create's goggles |
-| Mouth | 1, 50 | the Cob Pipe, darkened | Cob Pipe, Simple Hats' smoking pipe, chalk stick and lollipop |
+| Mouth | 1, 50 | the Cob Pipe, darkened (`empty_mouth_slot.png` in the Equipment jar: a copy of the item until the owner's outline replaces it) | Cob Pipe, Simple Hats' smoking pipe, chalk stick and lollipop |
 | Feet | 1, 190 | vanilla's empty boots | the 16 stepstools ([stepstool.md](stepstool.md)) |
 | Quiver | 0, a belt opens 1; 181 | Supplementaries' quiver slot | Supplementaries' quiver (section 2) |
 | Spyglass | 0, a belt opens 1; 182 | a spyglass, darkened | the spyglass; drawn at the hip (`compat/client/SpyglassRenderer`) |
@@ -98,6 +99,28 @@ left of the hotbar, with the distance to its target above it ("85 m", "12.3 km";
 more slot left while the offhand box shows or the player is left-handed. `compat/client/CompassHud` (Forge overlay above the
 hotbar), rules in `compat/CompassHudRules`.
 
+## 5. One registration function and the audit
+
+Row `mod-integration #136` (owner ruling S12, 2026-12-24). Creative Compat `compat/CurioSlots`:
+
+- **Registering:** `CurioSlots.register(SlotTypeMessage)`, called in the mod's `InterModEnqueueEvent`. Every slot of our own goes
+  through it. Creative Equipment already needs Creative Compat, so the call points the allowed way ([creative_split.md](creative_split.md)).
+- **Tempad keeps its own messages** (`CuriosCompat.enqueueSlots`: bracelet, charm x3, belt). It is a standalone port with no
+  dependency on our jars and asks only for Curios' preset slots. The audit covers its slots like any other mod's.
+- **Audit:** once per server start, log only (`[curios-audit]` in `logs/latest.log`); it never changes a slot. Curios merges all
+  requests for one slot (largest size, lowest priority, last icon), so a request can lose without a word. Rules in
+  `compat/CurioSlotRules` (plain Java, `tools/test_curio_slot_audit.sh`).
+
+| Finding | Means |
+|---|---|
+| `slot X of <mod> was changed` | Another mod's request or a mixin won: size, priority or icon differ from what we asked for |
+| `slot X of <mod> does not exist` | A config (`[curios] disabledSlots`) or a mixin removed it |
+| `slot X fits no item` | Empty slot on the screen |
+| `no slot X, but its tag has ...` | Items name a slot nobody registers |
+| `curio items that fit no slot` | An item with a curio capability and no `curios:*` tag |
+
+`/dumpcurios` (section 0) stays the full table; the audit names only what looks wrong.
+
 ## 7. Tests
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): rerun pending (batch fault) SQ-CSI-01.
@@ -127,6 +150,7 @@ hotbar), rules in `compat/CompassHudRules`.
 - [ ] **CS-20:** MCA's five rings (engagement, wedding, matchmaker) go in the ring slots.
 - [ ] **CS-21:** Die with a Simple Hats hat worn: it is in the corpse, not on the respawned player.
 - [ ] **CS-22:** `/dumpcurios` writes its file and says where; it lists every slot type of `/curios list`.
+- [ ] **CS-23 (server, SQ-CSI-02):** the log has one `[curios-audit]` summary line per server start and no finding about a `creativeequipment` slot.
 
 ## 8. History
 
@@ -135,3 +159,4 @@ hotbar), rules in `compat/CompassHudRules`.
 - 2026-12-12: Section 3, Curios screen layout without a scroll bar (interface #35).
 - 2026-12-14: plan [plan_curios_inventory.md](plan_curios_inventory.md): Face split into Eyes and Mouth, Spyglass and Compass slots, sashes add
   charm slots, cosmetic head slot removed, wood panel drawn in code at an 18 px pitch, compass HUD. `QuiverSlot` became `PackSlots`.
+- 2026-12-24: Section 5, one registration function and the slot audit (mod-integration #136); built, not installed.

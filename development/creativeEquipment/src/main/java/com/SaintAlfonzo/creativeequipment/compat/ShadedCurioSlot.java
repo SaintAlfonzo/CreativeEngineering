@@ -19,7 +19,7 @@ public final class ShadedCurioSlot extends CurioSlot {
 
 	/** Slot type -> the item sprite it is shaded from; existing item art in the block atlas. */
 	private static final Map<String, ResourceLocation> SPRITES = Map.of(
-			PackSlotRules.MOUTH, new ResourceLocation("creativedelight", "item/cob_pipe"),
+			PackSlotRules.MOUTH, CuriosSlots.MOUTH_ICON,
 			PackSlotRules.SPYGLASS, new ResourceLocation("minecraft", "item/spyglass"),
 			PackSlotRules.COMPASS, new ResourceLocation("minecraft", "item/compass_16"));
 

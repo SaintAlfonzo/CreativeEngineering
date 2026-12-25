@@ -97,7 +97,7 @@ MoreJSEvents.villagerTrades((e) => {
 	// Butcher: Canned Goods' Canned Food trade (level 2, a Forge BasicItemListing the trade filters don't see); Canned Food
 	// is removed from the pack (startup_scripts/_lib/removed_items.js). BasicItemListing ignores getOffer's arguments.
 	var cannedFood = Ingredient.of(i.canned_food)
-	e.forEachTrades(['minecraft:butcher'], allLevels, listings => {
+	e.forEachTrades([global.profession.butcher], allLevels, listings => {
 		listings.removeIf(listing => {
 			if (String(listing.getClass().getName()) !== 'net.minecraftforge.common.BasicItemListing') return false
 			var offer = listing.getOffer(null, null)

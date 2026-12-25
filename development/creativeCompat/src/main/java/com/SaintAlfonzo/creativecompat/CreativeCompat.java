@@ -136,6 +136,10 @@ public class CreativeCompat {
 			// tagged lines above the hotbar wait for each other (row interface #41)
 			com.SaintAlfonzo.creativecompat.client.HotbarLines.register();
 		}
+		// Every mod's Curios slots checked once per server start, log only (compat/CurioSlots; curios_slots.md 5)
+		if (ModList.get().isLoaded("curios")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.compat.CurioSlots::onServerStarted);
+		}
 		// Cosmetic Curios items worn in cosmetic armor slots or on an armor stand (compat/CosmeticFit)
 		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("curios")) {
 			com.SaintAlfonzo.creativecompat.client.CosmeticFitLayer.register(modEventBus);

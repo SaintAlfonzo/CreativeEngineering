@@ -840,8 +840,9 @@ Owner R12, R19, R22 (plan_food_batch_1119.md wave D). Each part has a `[fats]` s
 | Seed oil (`seedOil`) | `#forge:seeds` joins `#rusticdelight:cooking_oil_ingredients` (Rustic's pot and mixer cooking oil recipes); Spout: bottle + 250 mB Crafts & Additions seed oil -> Cooking Oil |
 | Fish oil (`fishOil`) | `alexsmobs:fish_oil` joins `#rusticdelight:cooking_oil`; 2 raw fish (`#forge:raw_fishes`) + bottle -> 1 fish oil in the pot (its 4-blobfish craft stays). Recipes that took the Cooking Oil item take the tag (fried eggs, cultured meats, cider donut, hops salad) |
 
-The plan's cauldron route for whale oil is the Cooking Pot recipe for now (a cauldron mechanic needs its own block and
-art; `dairy-fats-and-batter #2`). Tests SQ-FO-08 to SQ-FO-11.
+The plan's cauldron route for whale oil is the Cooking Pot recipe for now: `R.cauldronBoiling` (3.23) can write its recipe,
+but the route needs a cauldron block with its own art and numbers nobody ruled (blubber per cauldron, time per level, oil out);
+`dairy-fats-and-batter #2`. Tests SQ-FO-08 to SQ-FO-11.
 
 **Whale Oil Lamp** (`dairy-fats-and-batter #1`, 2026-11-22, plan_unblocked_batch_1121.md R13). `creativedelight:whale_oil_lamp`
 (CD `fats/WhaleOilLamp`, `WhaleOilLampBlock`, a `LanternBlock` with `lit`): stands or hangs and waterlogs like a lantern,
@@ -859,6 +860,18 @@ any fluid container item holding the whale oil fluid gives up to `bucketMb` 1000
 the fluid is `noBucket`). Broken, it keeps its oil (`copy_nbt` Oil -> `BlockEntityTag.Oil` in the loot table); the
 item tooltip reads "Oil: N / 1000 mB". Light is not configurable (block light is fixed per state at registration).
 Tests SQ-FO-17, SQ-FO-18, CQ-FO-63.
+
+### 3.23 Cauldron recipe helpers (`dairy-fats-and-batter #4`, 2026-12-24)
+
+Owner T-OJ2. Two helpers in `neoCraftHelper.js`, one per mechanic; the numbers live in the scripts, not in Java or JSON.
+
+| Helper | What it writes | Used by |
+|---|---|---|
+| `R.cauldronBoiling(output, container, cauldron, stepTicks, e, id)` | A `hearthandharvest:cauldron_boiling` recipe (hearth member `machine/CauldronBoilingRecipe`, synced to clients): over heat the block loses a level per `stepTicks`, at the last level the container item takes the output | Sap: `sap_cauldron`, 480 ticks a level, glass bottle -> 1 syrup (CD `hearthandharvest/recipes.js`; same numbers as before) |
+| `R.cauldronEvaporation(output, [1 level, 2 levels, full], e)` | The Salt's three `cauldron_evaporation` loot tables, in `ServerEvents.highPriorityData` | Salt 3, 5, 8 (CD `creativedelight/salt.js`) |
+
+A new boiling cauldron also needs its block: fill, levels and art are Java (`SapCauldronBlock`). Without a recipe a filled
+cauldron stays as it is. The sap recipe does not depend on the `[recipes]` switch. Tests: SQ-SALT2-02, HNH-69 and its SQ-HH rows.
 
 ## 4. Limits and decisions
 

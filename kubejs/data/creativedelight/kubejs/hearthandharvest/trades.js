@@ -6,7 +6,7 @@
 MoreJSEvents.villagerTrades(e => {
 	if (!global.CD || !global.CD.on('hearthandharvest')) return
 	var i = global.item
-	var farmer = 'minecraft:farmer'
+	var farmer = global.profession.farmer
 
 	// Level 1 - Novice: buys the new crops
 	// Hops only with Vinery (plan_bugfix_1114 3.1)
@@ -17,7 +17,7 @@ MoreJSEvents.villagerTrades(e => {
 	// Botanist (Beautify's villager, when loaded): sells mums
 	if (global.has('beautify')) {
 		;['white', 'red', 'orange', 'yellow', 'light_blue', 'blue', 'purple', 'pink'].forEach(c => {
-			global.trades.villager(e, 'beautify:botanist', 1, { buy: [i.emerald, 1], sell: [i[c + '_mum'], 4], uses: 12, xp: 2, priceMultiplier: 0.05 })
+			global.trades.villager(e, global.profession.botanist, 1, { buy: [i.emerald, 1], sell: [i[c + '_mum'], 4], uses: 12, xp: 2, priceMultiplier: 0.05 })
 		})
 	}
 })

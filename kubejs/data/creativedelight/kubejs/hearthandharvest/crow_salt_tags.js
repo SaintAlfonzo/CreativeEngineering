@@ -43,9 +43,9 @@ ServerEvents.tags('block', e => {
 	t.add(e, 'creativedelight:crow_edible_crops', [
 		// Upstream's list, retargeted to the pack: wheat, stems, berries, Farmer's Delight, raspberry, trellis crops, peanuts, corn
 		i.wheat, 'minecraft:pumpkin_stem', 'minecraft:melon_stem', global.blocks.sweet_berry_bush,
-		global.blocks.cabbages, global.blocks.tomatoes, 'farmersdelight:budding_tomatoes',
-		'hearthandharvest:raspberry_bush', i.blueberry_bush, global.blocks.cranberry_bush,
-		'delightful:salmonberry_bush', global.blocks.strawberry_bush,
+		global.blocks.cabbages, global.blocks.tomatoes, global.blocks.budding_tomatoes,
+		global.blocks.raspberry_bush, i.blueberry_bush, global.blocks.cranberry_bush,
+		global.blocks.salmonberry_bush, global.blocks.strawberry_bush,
 		global.blocks.stick_tomatoes, global.blocks.rope_tomatoes, global.blocks.treated_stick_tomatoes,
 		global.blocks.peanut_crop, global.blocks.corn_crop])
 })
@@ -53,10 +53,11 @@ ServerEvents.tags('block', e => {
 ServerEvents.tags('entity_type', e => {
 	if (!global.CD || !global.CD.on('hearthandharvest')) return
 	var t = global.tags
+	var en = global.entity
 
 	// Allowlist of salt lickers (S4); the AM grazers are the pack's moose, bison and gazelle.
-	t.add(e, 'creativedelight:salt_lickers', ['minecraft:cow', 'minecraft:sheep', 'minecraft:goat', 'minecraft:pig', 'minecraft:horse', 'minecraft:donkey',
-		'minecraft:mule', 'minecraft:llama', 'minecraft:rabbit', 'alexsmobs:moose', 'alexsmobs:bison', 'alexsmobs:gazelle'])
+	t.add(e, 'creativedelight:salt_lickers', [en.cow, en.sheep, en.goat, en.pig, 'minecraft:horse', 'minecraft:donkey',
+		'minecraft:mule', en.llama, en.rabbit, 'alexsmobs:moose', 'alexsmobs:bison', 'alexsmobs:gazelle'])
 
 	t.add(e, 'creativedelight:scary_for_crow', ['minecraft:player', 'minecraft:villager', 'mca:male_villager', 'mca:female_villager'])
 })

@@ -265,7 +265,7 @@ rule (`forge:none`); it is skipped without the mod.
 | `development/creativeDelight/members/miners/.../upstream/` | Donor view: sha1 pin (`UpstreamJars`), translator (nothing upstream in the jar); the jar reading and the in-memory packs are the shared `DonorJars` / `BuiltInPacks` / `MemoryPackResources` ([pack_tooling.md](pack_tooling.md) 2.8), registered in `MinersDelightMod` |
 | `miners_upstream/` | The donor jar (server and client), like `vinery_upstream/` |
 | CD `kubejs/data/creativedelight/kubejs/miners_delight/loot.js`, Creative Worldgen `loot/09_drops.js` | Miner's drops as pack loot rules (D8, §8.1) |
-| `kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json` | Pack-written (GPL-3.0-only) potted gossypium drops: one pool, one `minecraft:group` entry (flower pot + gossypium), survives explosions. Rewritten 2026-11-20 (`licence/cd #4`) because the old file was about 62% the upstream ARR file; the only Miner's loot table in `kubejs/data` (SQ-MND-18) |
+| `development/creativeDelight/src/main/resources/packs/mods/miners_delight/data/miners_delight/loot_tables/blocks/potted_gossypium.json` | Pack-written (GPL-3.0-only) potted gossypium drops: one pool, one `minecraft:group` entry (flower pot + gossypium), survives explosions. Rewritten 2026-11-20 (`licence/cd #4`) because the old file was about 62% the upstream ARR file; in `kubejs/data` until 2026-12-24; `MinersTranslator` leaves the upstream copy (drops air) out (SQ-MND-18) |
 | `settings.gradle` | Include |
 | `kubejs/startup_scripts/_lib/item_dict.js` | Keys |
 | `kubejs/server_scripts/` (via `global.NCH`, `global.tags`) | Recipes and tags the integration needs |

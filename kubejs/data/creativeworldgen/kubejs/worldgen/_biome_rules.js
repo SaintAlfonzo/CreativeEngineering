@@ -162,7 +162,7 @@
 				var rule = c.rules[key]
 				// "requires": a mod id the rule's features need beyond their own namespace (a feature only one build of
 				// that mod has, e.g. Rustic Delight 1.7.0's giant peppers, registered by Creative Delight's port)
-				if (rule.requires && !Platform.isLoaded(rule.requires)) {
+				if (rule.requires && !global.has.mod(rule.requires)) {
 					skipped.push(key + ': needs ' + rule.requires)
 					return
 				}
@@ -268,7 +268,7 @@
 				var removedIds = {}
 				Object.keys(c.rules).forEach(function (key) {
 					var rule = c.rules[key]
-					if (rule.requires && !Platform.isLoaded(rule.requires)) return
+					if (rule.requires && !global.has.mod(rule.requires)) return
 					;(rule.remove_features || []).forEach(function (id) { removedIds[id] = true })
 					var features = (rule.features || []).filter(modLoaded)
 					if (!features.length) return

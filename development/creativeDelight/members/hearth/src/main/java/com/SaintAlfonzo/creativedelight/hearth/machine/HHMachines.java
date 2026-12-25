@@ -63,6 +63,14 @@ public final class HHMachines {
     });
     public static final RegistryObject<RecipeSerializer<StompingRecipe>> STOMPING_SERIALIZER = RECIPE_SERIALIZERS.register("stomping", StompingRecipe.Serializer::new);
 
+    public static final RegistryObject<RecipeType<CauldronBoilingRecipe>> CAULDRON_BOILING_TYPE = RECIPE_TYPES.register("cauldron_boiling", () -> new RecipeType<>() {
+        @Override
+        public String toString() {
+            return HearthAndHarvestMod.MODID + ":cauldron_boiling";
+        }
+    });
+    public static final RegistryObject<RecipeSerializer<CauldronBoilingRecipe>> CAULDRON_BOILING_SERIALIZER = RECIPE_SERIALIZERS.register("cauldron_boiling", CauldronBoilingRecipe.Serializer::new);
+
     private HHMachines() {
     }
 

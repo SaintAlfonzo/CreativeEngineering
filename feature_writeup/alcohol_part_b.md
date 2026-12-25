@@ -294,10 +294,10 @@ Each row is something the port has to handle. The ID is used in 4 and 5.
 | F1 | 1.21 folder names: `recipe/`, `loot_table/`, `advancement/`, `tags/item`, `tags/block` | rename to `recipes/`, `loot_tables/`, `advancements/`, `tags/items`, `tags/blocks` |
 | F2 | Result stacks `{"id": ..., "count": ...}` | `{"item": ..., "count": ...}` |
 | F3 | `c:` tags (`c:grapes`, `c:berries`, `c:seeds`, `c:milk`, stripped logs/wood) | `forge:` equivalents (1.3.10 already shipped both `c:` and `forge:`; keep both) |
-| F4 | Advancement JSON: `"items": ["vinery:x"]` predicates, `inventory_changed`, loot reward table | 1.19.2 predicate shape `{"items": ["vinery:x"]}` inside `conditions.items`; reward loot table moves to `loot_tables/advancements/` |
+| F4 | Advancement JSON: `"items": ["vinery:x"]` predicates, `inventory_changed`, loot reward table | Dropped: the pack has no advancements, so the translator skips the folder (2026-12-24) |
 | F5 | Smithing transform recipe with template (banner) | legacy `minecraft:smithing` (base + addition) |
 | F6 | Block loot tables use `copy_components` for the storage pot / barrel | `copy_nbt` from `BlockEntityTag` |
-| F7 | Worldgen JSON: 1.21 `tree` / `random_patch` configs | mostly the same in 1.19.2. The pack overrides 6 grape-bush configured features in `kubejs/data/vinery/worldgen/configured_feature/`; keep those ids and formats |
+| F7 | Worldgen JSON: 1.21 `tree` / `random_patch` configs | mostly the same in 1.19.2. The pack has its own 6 grape-bush configured features (since 2026-12-24 in `development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature/`); keep those ids and formats |
 | F8 | Village structure NBTs (2.6) | not ported (dead upstream, stale palettes). If wanted later: remap palettes with the 4.1 table and add them through the pack's pool tooling |
 
 ### 3.3 Old worlds and old items
@@ -346,7 +346,7 @@ no code.
 | I16 | `startup_scripts/func/tool_effects.js` | echo "discombobulate" uses `vinery:trippy`, which 1.5.5 removes. D3 |
 | I17 | `kubejs/assets/creativeengineering/lang/en_us.json` | 17 JEED descriptions for old effects (all TODO); rewrite for the 2.5 set |
 | I18 | `generation_scripts/worldgen/wild_crops.json` | names `vinery:tree_apple`, `vinery:tree_cherry`, `add_apple_tree`, `add_cherry_tree`: same ids kept (P15), so no change |
-| I19 | `kubejs/data/vinery/worldgen/configured_feature/*grape_bush.json` (6 overrides) | same ids in 1.5.5. Re-diff against the new defaults |
+| I19 | the 6 `*grape_bush.json` configured features, our own files in `development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature/` since 2026-12-24 | same ids in 1.5.5. Re-diff against the new defaults |
 | I20 | `config/ftbquests/quests/chapters/progression.snbt` | `vinery:flower_pot` (icon + task) and `vinery:flower_box` task: removed upstream. D2 |
 | I21 | Alcohol Part A 2.7 heat audit | `vinery:stove` and `vinery:wood_fired_oven` are FD heat sources today; 1.5.5 removes both and has no `farmersdelight` tag at all. D2. The new fired `stackable_log` is a heat-source candidate |
 | I22 | `config/everycomp-wood_types.toml` | `[types.wood_type.vinery]` / `leaves_type` keys follow D1 |
@@ -401,7 +401,7 @@ Both parts are Copyright (c) 2022 Satisfy.
   - That applies to 1.3.10's resources as well (`/forge/src/main/resources/` is listed).
   - Today the pack ships the official 1.3.10 jar unchanged, which is normal modpack use.
   - Repackaging 1.3.10 textures inside our jar is not normal modpack use.
-- The pack's own existing overrides (`kubejs/data/vinery/worldgen/configured_feature/*.json`, 6 files) are edited
+- The pack's own existing overrides (`development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature/`, 6 files) are edited
   copies of upstream data. Shipping them is the same kind of use the pack already makes of many mods' data. They're
   noted here only so the question isn't forgotten.
 - doapi 1.1.0b declares `license = "ARR"`. The port no longer needs it, so nothing of doapi gets copied.
@@ -612,7 +612,7 @@ Rows shared with Part A 3.1 (data components, codecs, packets, `c:` tags) apply 
 | I16 | no change (D3 keeps trippy) |
 | I17 | the 17 `effect.vinery.*` TODO placeholders removed (they would hide 1.5.5's real descriptions); trippy's description is in the port's lang. `tools/gen_effect_descriptions.py` now also reads the 1.5.5 donor jar and drops placeholders whose effect is gone |
 | I18 | no change (same ids) |
-| I19 | re-diffed: 1.5.5 only lowers `tries` (36 -> 32 or 33) on four bushes; the pack's overrides (soil test) stay as they are |
+| I19 | re-diffed: 1.5.5 only lowers `tries` (36 -> 32 or 33) on four bushes; the pack's overrides (soil test) stay as they are. 2026-12-24 (`creativesplit/deps #27`): rewritten as Creative Brewing's own files, same ids; the port's `UpstreamTranslator` no longer serves these six, since its data pack loads above the Creative Brewing jar's own data (SQ-VN-10, SQ-VN-11) |
 | I20 | no change (D2 keeps the flower pot and box) |
 | I21 | no change: 1.3.10's `farmersdelight:heat_sources` tag still loads with the kept stove and oven. The fired stackable log stays a 2.7 candidate |
 | I22 | no change (D1 keeps the wood ids) |
@@ -780,8 +780,9 @@ read its assets and data from that jar. **Verdict: feasible.** Checked 2026-10-1
 **Design**
 
 - **Packs:** the port adds packs in `AddPackFindersEvent` for `CLIENT_RESOURCES` and `SERVER_DATA`: required, fixed,
-  position bottom. Resource packs, KubeJS (`kubejs/data/vinery/worldgen/configured_feature/*`) and datapacks still
-  override them.
+  position bottom. Resource packs, KubeJS (`kubejs/data/`) and datapacks still
+  override them; another mod jar's own `data/` does not (`mod:<id>` packs load below built-in ones), so a file Creative
+  Brewing owns must be left out of the upstream view.
 - **Layers, top first:**
   1. The port's own files: shims we write (the 20 `cherry_*` -> `dark_cherry_*` blockstates and item models) and any
      data we decide to write ourselves.
@@ -1375,7 +1376,7 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 - [ ] **VB-41 Upstream jar check:** remove `vinery_upstream/letsdo-vinery-fabric-1.5.5.jar` -> client and server both stop with the file name and download page; a renamed or different jar is refused the same way
 - [ ] **VB-42 Missing art sweep:** first boot, grep the log for missing models and textures under `vinery:` and `foundation:` -> only the 21 known upstream dangling references (4.8)
 - [ ] **VB-43 Donor layering:** stove, kitchen sink and flower box show their 1.3.10 art; `cherry_planks` shows the 1.5.5 dark-cherry art; the lang says "Dark Cherry"
-- [ ] **VB-44 Overrides still win:** the pack's `kubejs/data/vinery/worldgen/configured_feature/*` grape-bush configs are the ones in use (`/dumpall` or a locate), not upstream's
+- [ ] **VB-44 Overrides still win:** the pack's `development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature/`* grape-bush configs are the ones in use (`/dumpall` or a locate), not upstream's
 - [ ] **VB-45 Boots:** client and dedicated server start with the port and both mod ids (`vinery`, `foundation`) in the mod list; log has `[vinery-upstream] N data files ...` and no `vinery` / `foundation` errors
 - [ ] **VB-46 Plains advancement:** `fruits_of_the_field` is granted on entering plains, not in other biomes
 - [ ] **VB-47 WTHIT config:** the WTHIT config has a Vinery page with 5 toggles; turning one off hides only its lines; a fresh storage pot in a structure shows nothing and still has its loot when opened

@@ -96,8 +96,6 @@ global.tool = {}
 	// ---- pot
 	t.pot_cooking                       = i.cooking_pot;
 	t.pot_copper                        = i.copper_pot;
-	t.pot_mushroom_pie                  = i.mushroom_pot_pie;
-	t.pot_mushroom_pie_block            = i.mushroom_pot_pie_block;
 
 	// ---- stove
 	t.stove_end                         = i.end_stove;

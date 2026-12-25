@@ -620,7 +620,7 @@ f.veggie_slice_cooked_potato = i.cooked_potato_slices;
 |---|---|---|---|
 | `food` | `f` | everything edible and drinkable | `f.fruit_apple`, `f.veggie_slice_cooked_potato` |
 | `tool` | `t` | bowls, cookware, utensils, stations | `t.bowl_bamboo`, `t.pot_copper` |
-| `misc` | `m` | anything else (seeds, crates, decor) | `m.seed_oat`, `m.crate_morel` |
+| `misc` | `m` | anything else (seeds, crates, decor) | `m.seed_cotton`, `m.crate_morel` |
 
 All three are masks over the general dict. Q9 is decided: one pack-wide `f`, CD reads a member view. Third round: CD scripts read `global.food` and the general dict
 directly (shared `global`), so no generator is needed between the dict and CD. Member item keys stay in `item_dict.js`
@@ -641,7 +641,7 @@ loaded after the pack's dicts, still defined once.
 | File | What |
 |---|---|
 | `kubejs/startup_scripts/_lib/food_grammar.js` (priority 990) | `global.foodGrammar` (categories, forms, states), `global.subdict.parse(key, grammar)` and `global.subdict.check(dict, label, grammar)` |
-| `kubejs/startup_scripts/_lib/food_dict.js` (priority 980) | `global.food`: 1542 keys, one per food, grouped by category; ends by building `global.foodKey` (item id -> key) through the check |
+| `kubejs/startup_scripts/_lib/food_dict.js` (priority 980) | `global.food`: 1777 keys, one per food, grouped by category; ends by building `global.foodKey` (item id -> key) through the check |
 | `tools/food_dict.py` | Lint (`--check`), reverse index `kubejs/generation_scripts/food/food_dict_index.json`, coverage with a proposed line per missing food (`--append` adds them at the end of the file), `--seed` (done once; refuses to overwrite) |
 | `tools/test_food_dict.sh`, `tools/food_dict_test/RhinoRun.java` | Offline: lint, then the three files loaded in the pack's Rhino fork; a second run with three bad lines must throw (CDT-08) |
 
@@ -1141,7 +1141,7 @@ the nested ids. Two offline sims that load `tag_helper.js` from its new path ran
 | CDT-07 | Nested members load, names, stale jar, Oceanic overlay, End's | SQ-CDJ-01 to -04, -06; SQ-FN (setup changed) |
 | CDT-08 | Food dict load check passes; three bad lines (missing general key, key outside the grammar, item named twice) make it throw | `tools/test_food_dict.sh` (PASSED offline 2026-10-25); SQ-FD-01 |
 | CDT-09 | Veggies pilot recipes identical through `f` | PASSED offline 2026-11-02 (119 refs as `fd.<key>`, recipe calls byte-identical; plan_creative_delight.md H E1) |
-| CDT-10 | Coverage: no food without a key | `python3 tools/food_dict.py` (PASSED 2026-10-25: 1542 keys, 0 missing) |
+| CDT-10 | Coverage: no food without a key, new cans aside | `python3 tools/food_dict.py` (2026-12-24: 1777 keys; only 53 cans and the dead `tmted:tomato_sauce` have none) |
 
 Scratch run 2026-10-25 (scratch_queue.md run log): CDT-01 to CDT-04 and CDT-06 PASSED; CDT-05 PASSED apart from the
 client tree (SQ-CDT-07, Round 2); CDT-07 server halves of SQ-CDJ-01, -06, SQ-FN-01, -04 PASSED, **SQ-CDJ-02 FAILED** (a
@@ -1488,8 +1488,12 @@ changelog bullet. Every file returns early without `global.CD` or with the membe
 | Miner's (#5) | Creamy Onion Soup cup conversion | `kubejs/data/creativedelight/cup_conversion/` (new `dataTrees` entry, `build_deploy.py` classes it `dev`) | `kubejs/data/creativeengineering/cup_conversion/` |
 
 **Stays in the pack (decided while moving; the script rows of this list moved later, section 29):**
-- Soft fluids (9 Veggies, 4 Vintage, `data/creativeengineering/moonlight/soft_fluids/`): Moonlight reads any namespace,
-  but the soft fluid id is the file's id and Supplementaries jars store it in world NBT; moving would empty filled jars.
+- Soft fluids: moved after all. The files are `creativedelight:` since 2026-11-10 and old jars keep their fluid since
+  2026-12-24 (`creativedelight/members #2`): `swaps/soft_fluids.json` lists the 50 renamed ids (3 more share
+  `swaps/food_fluids.json`), read by Creative Compat's `SoftFluidRenameMixin`. Moonlight 2.3.7 saves the id as a string
+  (`FluidHolder.Fluid` in jars and goblets, placed or as items) and reads it only through `SoftFluidRegistry.get`; the
+  registry is a datapack registry with saving disabled, so Forge fires no missing mapping for it and its aliases never
+  apply: the swap lists alone do not cover it. Moonlight 1.19.2 has no soft fluid cauldrons. Test: SQ-CDNS-13.
 - Ghost pepper biome modifier: written by the pack's nether worldgen generator (`nether_worldgen_rules.json`), shared machinery.
 - Fungi placed and configured features, `mushroom_spawns.json`, Miner's cave carrot feature (24.1, hard-dependency rule).
 - Rows inside shared rule tables: pie and cookie rows in `baking.js`, the dough block loop (the blocks are pack items),
@@ -2010,6 +2014,12 @@ No script read a juice key (grep 2026-11-01), so only the dict, the lint, the in
 `tools/test_food_dict.sh`: lint 0 problems, Rhino load 1576 keys, bad-key run throws (CDT-08, CDT-10). `tool_dict.js` and
 `misc_dict.js` stay open (not part of this decision).
 
+**Keys caught up 2026-12-24** (framework #4), from the dumps of that day: 234 non-can foods got a key, mostly Hearth and
+Harvest, Rustic Delight and Vintage Delight; the 9 keys of merged and removed foods went. `tools/food_dict.py` now
+puts scones, donuts and croissants under `pastry` and gummies under `candy`. Named by hand, against the tool's proposal: the
+four syrup and cherry blossom cheesecakes and slices are `pie_`, syrup is `spice_` like honey, goat milk is `dairy_`. New cans stay
+without keys; `tmted:tomato_sauce` has none because its recipes are removed.
+
 ### 35.2 Generators write member scripts (framework #7)
 
 Each generator keeps its JSON in `kubejs/generation_scripts/food/` as its **record** (tools read it; `food_types.json`
@@ -2332,8 +2342,8 @@ looks in every in-tree jar's assets for a KubeJS item's sprite. Jar built, not i
 - **Remap:** `data/creativedelight/swaps/food_fluids.json` (66 `replaces` entries: 33 fluids and 33 flowing variants).
   Forge aliases the old ids, so fluid in tanks, basins and pipes of older saves keeps its contents.
 - **Soft fluids:** the 59 Moonlight soft fluids left `kubejs/data/creativeengineering/moonlight/soft_fluids/` for the jar's
-  `data/creativeengineering/moonlight/soft_fluids/`, ids unchanged: Moonlight 2.3.7 `SoftFluidRegistry.get` has no alias
-  (only `selene`/`minecraft` to `moonlight`), so a namespace change would empty filled jars in saves (as found in 27). The three
+  `data/creativeengineering/moonlight/soft_fluids/`, ids unchanged then (moved to `creativedelight:` 2026-11-10, aliases
+  2026-12-24: section 27, "Stays in the pack"). The three
   hand-written drink soft fluids now name `creativedelight:` in `equivalent_fluids`. `tools/gen_soup_soft_fluids.py`
   writes there and ignores its own files when it scans installed jars for coverage. A Forge fluid with the same id as a
   soft fluid must be in that soft fluid's `equivalent_fluids` (the tool's `EQUIVALENT` map): Moonlight registers a soft

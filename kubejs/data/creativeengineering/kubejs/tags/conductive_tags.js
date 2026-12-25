@@ -70,7 +70,7 @@
 		global.tags.add(e, T, rows('insulated_scan.csv').map(r => r.item).filter(id => Item.exists(id) && removed.indexOf(id) < 0))
 		// the Dragon Loot chestplates give the gloves' safe hands on live blocks too (R110); not in
 		// creativecommon:faraday_chestplate, which also draws the Faraday gloves (Creative Equipment FaradayGlove)
-		global.tags.add(e, 'creativeengineering:gloved_chest', ['#creativecommon:faraday_chestplate'].concat(
+		global.tags.add(e, 'creativeengineering:gloved_chest', [global.item.t_faraday_chestplate].concat(
 			has(['dragon_chestplate', 'upgraded_dragon_chestplate'])))
 		Object.keys(shapes).forEach(s => global.tags.addMatching(e, 'creativeengineering:metal_shapes/' + s,
 			re(Object.keys(metals).map(m => shapes[s](name(m, s))))))

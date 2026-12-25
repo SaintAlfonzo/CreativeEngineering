@@ -127,6 +127,13 @@ def in_source(new):
 	return new in _LITERALS or new.split(":", 1)[-1] in _LITERALS
 
 
+def soft_fluid(new):
+	"""True when the target is a Moonlight soft fluid of our jars: a data file, in no registry dump."""
+	ns, path = new.split(":", 1)
+	return any(glob.glob(os.path.join(ROOT, pat, "src/main/resources/data", ns, "moonlight/soft_fluids", path + ".json"))
+			   for pat in ("development/*", "development/*/members/*"))
+
+
 def swaps(now):
 	"""(covered old ids, {old ns: new ns}, problems, unverified targets)."""
 	covered, nsmap, probs, unv = set(), {}, [], []
@@ -141,7 +148,7 @@ def swaps(now):
 		for key in ("replaces", "merges"):
 			for new, olds in j.get(key, {}).items():
 				covered.update(olds)
-				if not every or new in every or (key == "merges" and not active):
+				if not every or new in every or (key == "merges" and not active) or soft_fluid(new):
 					continue
 				if "block" in now:
 					# recipe serializers, features, biome modifiers and the like are in no dump: registered in our Java

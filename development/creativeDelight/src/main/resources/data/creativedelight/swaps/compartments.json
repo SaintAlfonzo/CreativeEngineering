@@ -1,5 +1,5 @@
 {
-  "_comment": "M8 (2026-11-04, plan_cb_publish.md 3b, D6): the Cooking for Blockheads and Incubation compartments folded into Creative Delight's own jar; every block and item they register moved to creativedelight:. Racks and fruit baskets were cookingforblockheads:<wood>_* (the blockheads_additions member registered them under CfB's namespace); nests and crates were incubation_additions:* (and the nests creativeengineering:* in patcherMod up to 1.0.5, formerly remapped by IncubationAdditions). SwapRemapper remaps blocks and items; without the compartment's mod the new ids do not exist and old ones are dropped as for any absent mod. Never prune.",
+  "_comment": "M8 (2026-11-04, plan_cb_publish.md 3b, D6): the Cooking for Blockheads and Incubation compartments folded into Creative Delight's own jar; every block and item they register moved to creativedelight:. Racks and fruit baskets were cookingforblockheads:<wood>_* (the blockheads_additions member registered them under CfB's namespace); nests and crates were incubation_additions:*. The older creativeengineering:* nests (patcherMod up to 1.0.5) are no longer read (owner ruling, plan_1.4.0_setup.md S16). SwapRemapper remaps blocks and items; without the compartment's mod the new ids do not exist and old ones are dropped as for any absent mod. Other entries: feature_writeup/id_remaps.csv.",
   "replaces": {
     "creativedelight:oak_spice_rack": [
       "cookingforblockheads:oak_spice_rack"
@@ -173,28 +173,22 @@
       "cookingforblockheads:driftwood_fruit_basket"
     ],
     "creativedelight:emu_nest": [
-      "incubation_additions:emu_nest",
-      "creativeengineering:emu_nest"
+      "incubation_additions:emu_nest"
     ],
     "creativedelight:emu_egg_nest": [
-      "incubation_additions:emu_egg_nest",
-      "creativeengineering:emu_egg_nest"
+      "incubation_additions:emu_egg_nest"
     ],
     "creativedelight:duck_nest": [
-      "incubation_additions:duck_nest",
-      "creativeengineering:duck_nest"
+      "incubation_additions:duck_nest"
     ],
     "creativedelight:duck_egg_nest": [
-      "incubation_additions:duck_egg_nest",
-      "creativeengineering:duck_egg_nest"
+      "incubation_additions:duck_egg_nest"
     ],
     "creativedelight:goose_nest": [
-      "incubation_additions:goose_nest",
-      "creativeengineering:goose_nest"
+      "incubation_additions:goose_nest"
     ],
     "creativedelight:goose_egg_nest": [
-      "incubation_additions:goose_egg_nest",
-      "creativeengineering:goose_egg_nest"
+      "incubation_additions:goose_egg_nest"
     ],
     "creativedelight:duck_egg_crate": [
       "incubation_additions:duck_egg_crate"

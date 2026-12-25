@@ -32,8 +32,8 @@ import java.util.regex.Pattern;
  * <ul>
  *     <li>{@link #assets()}: 1.3.10 assets, then Foundation's, then 1.5.5's on top. Lang files and sounds.json merge
  *     by key. Port ids whose art is 1.5.5's under another name (D1, B4.1) get that blockstate, item model and name.</li>
- *     <li>{@link #data()}: 1.5.5 and Foundation data converted to 1.19.2 (folder names, result stacks, loot and
- *     advancement predicates, worldgen types), with the B4.1 id map applied; plus the 1.3.10 data of the D2 keepers
+ *     <li>{@link #data()}: 1.5.5 and Foundation data converted to 1.19.2 (folder names, result stacks, loot
+ *     predicates, worldgen types; no advancements), with the B4.1 id map applied; plus the 1.3.10 data of the D2 keepers
  *     and its biome modifiers. Anything that names an item or block this game doesn't have is left out.</li>
  * </ul>
  * Nothing here is written to disk.
@@ -47,7 +47,7 @@ public final class UpstreamTranslator {
 
     /**
      * Ids the port removed on purpose (alcohol.md B7.6 mead, time.md 3.7 calendar, 10.8 King Danis, 10.10 / 10.11 duplicate
-     * storage / furniture / lattices / racks and the deprecated kitchen blocks). Tag entries and advancement criteria naming
+     * storage / furniture / lattices / racks and the deprecated kitchen blocks). Tag entries naming
      * them are dropped; any other file naming them is left out by {@link #keep}.
      */
     static final Set<String> REMOVED = Set.of("vinery:mead", "vinery:calendar", "vinery:king_danis_wine",
@@ -67,6 +67,12 @@ public final class UpstreamTranslator {
             "minecraft:bamboo_slab", "quark:bamboo_planks_slab");
 
     /** 1.21 data folder -> 1.19.2 data folder. */
+    /**
+     * The wild grape bushes Creative Brewing ships itself (data/vinery/worldgen/configured_feature in its jar: soil by tag).
+     * Built-in packs load above every mod's own data, so the upstream copies would win if they were served.
+     */
+    private static final Pattern PACK_OWNED = Pattern.compile("worldgen/configured_feature/(taiga_|savanna_)?(red|white)_grape_bush\\.json");
+
     private static final Map<String, String> FOLDERS = new LinkedHashMap<>();
 
     static {
@@ -331,8 +337,6 @@ public final class UpstreamTranslator {
                     json = convertRecipe(json);
                 } else if (converted.contains("/loot_tables/")) {
                     convertLootTable(json);
-                } else if (converted.contains("/advancements/")) {
-                    json = convertAdvancement(json);
                 } else if (converted.contains("/worldgen/")) {
                     convertWorldgen(json);
                 }
@@ -417,11 +421,14 @@ public final class UpstreamTranslator {
                 break;
             }
         }
+        if (PACK_OWNED.matcher(rest).matches()) {
+            return null;
+        }
         if (rest.startsWith("structures/")) {
             return null; // the village house NBTs aren't json; VillageHouses serves them with rewritten palettes
         }
-        if (rest.equals("advancements/main/vintage_perfection.json")) {
-            return null; // alcohol.md B7: it checks 1.3.10's Year NBT, which the port's wines never carry (owner: drop it)
+        if (rest.startsWith("advancements/")) {
+            return null; // the pack drops every advancement at load
         }
         if (parts[1].equals("vinery") && rest.startsWith("loot_tables/blocks/")) {
             String name = fileName(rest);
@@ -546,142 +553,6 @@ public final class UpstreamTranslator {
                 }
             }
         }
-    }
-
-    private static JsonObject convertAdvancement(JsonObject json) {
-        json.remove("sends_telemetry_event");
-        dropRemovedCriteria(json);
-        if (json.has("display")) {
-            JsonObject display = json.getAsJsonObject("display");
-            if (display.has("icon") && display.get("icon").isJsonObject()) {
-                JsonObject icon = display.getAsJsonObject("icon");
-                if (icon.has("id")) {
-                    icon.add("item", icon.remove("id"));
-                }
-                icon.remove("components");
-            }
-        }
-        if (json.has("criteria")) {
-            for (Map.Entry<String, JsonElement> criterion : json.getAsJsonObject("criteria").entrySet()) {
-                JsonObject c = criterion.getValue().getAsJsonObject();
-                String trigger = c.has("trigger") ? c.get("trigger").getAsString() : "";
-                JsonObject conditions = c.has("conditions") ? c.getAsJsonObject("conditions") : new JsonObject();
-                switch (trigger) {
-                    case "minecraft:inventory_changed" -> {
-                        if (conditions.has("items")) {
-                            conditions.getAsJsonArray("items").forEach(p -> convertItemPredicate(p.getAsJsonObject()));
-                        }
-                    }
-                    case "minecraft:placed_block" -> {
-                        JsonElement location = conditions.remove("location");
-                        String block = firstBlock(location);
-                        if (block == null) {
-                            return null;
-                        }
-                        conditions.addProperty("block", block);
-                    }
-                    case "minecraft:item_used_on_block" -> {
-                        JsonElement location = conditions.remove("location");
-                        if (location != null && location.isJsonArray()) {
-                            for (JsonElement cond : location.getAsJsonArray()) {
-                                JsonObject o = cond.getAsJsonObject();
-                                String type = o.has("condition") ? o.get("condition").getAsString() : "";
-                                if (type.equals("minecraft:location_check") && o.has("predicate")) {
-                                    JsonObject predicate = o.getAsJsonObject("predicate");
-                                    convertLocationPredicate(predicate);
-                                    conditions.add("location", predicate);
-                                } else if (type.equals("minecraft:match_tool") && o.has("predicate")) {
-                                    JsonObject predicate = o.getAsJsonObject("predicate");
-                                    convertItemPredicate(predicate);
-                                    conditions.add("item", predicate);
-                                }
-                            }
-                        }
-                    }
-                    case "minecraft:recipe_unlocked" -> {
-                    }
-                    default -> convertConditions(conditions);
-                }
-            }
-        }
-        return json;
-    }
-
-    /**
-     * Takes {@link #REMOVED} ids out of item lists, and drops a criterion (and its requirement) whose list is then empty:
-     * an empty list matches any item. wine_somelier (the banner) and the_noble_drop list mead among the wines.
-     */
-    private static void dropRemovedCriteria(JsonObject json) {
-        if (!json.has("criteria")) {
-            return;
-        }
-        Set<String> dropped = new HashSet<>();
-        JsonObject criteria = json.getAsJsonObject("criteria");
-        for (Map.Entry<String, JsonElement> criterion : criteria.entrySet()) {
-            if (stripRemoved(criterion.getValue())) {
-                dropped.add(criterion.getKey());
-            }
-        }
-        dropped.forEach(criteria::remove);
-        if (!dropped.isEmpty() && json.has("requirements")) {
-            JsonArray requirements = new JsonArray();
-            for (JsonElement group : json.getAsJsonArray("requirements")) {
-                JsonArray kept = new JsonArray();
-                group.getAsJsonArray().forEach(name -> {
-                    if (!dropped.contains(name.getAsString())) {
-                        kept.add(name);
-                    }
-                });
-                if (!kept.isEmpty()) {
-                    requirements.add(kept);
-                }
-            }
-            json.add("requirements", requirements);
-        }
-    }
-
-    /** Removes {@link #REMOVED} ids from the tree; true if an array that had one is now empty, or a single id went. */
-    private static boolean stripRemoved(JsonElement element) {
-        boolean emptied = false;
-        if (element.isJsonArray()) {
-            JsonArray array = element.getAsJsonArray();
-            boolean had = false;
-            for (int i = array.size() - 1; i >= 0; i--) {
-                JsonElement value = array.get(i);
-                if (value.isJsonPrimitive() && REMOVED.contains(value.getAsString())) {
-                    array.remove(i);
-                    had = true;
-                } else {
-                    emptied |= stripRemoved(value);
-                }
-            }
-            emptied |= had && array.isEmpty();
-        } else if (element.isJsonObject()) {
-            JsonObject object = element.getAsJsonObject();
-            for (String key : Set.copyOf(object.keySet())) {
-                JsonElement value = object.get(key);
-                if (value.isJsonPrimitive() && REMOVED.contains(value.getAsString())) {
-                    object.remove(key); // 1.21's single-id form, "items": "vinery:mead"
-                    emptied = true;
-                } else {
-                    emptied |= stripRemoved(value);
-                }
-            }
-        }
-        return emptied;
-    }
-
-    private static String firstBlock(JsonElement location) {
-        if (location == null || !location.isJsonArray()) {
-            return null;
-        }
-        for (JsonElement cond : location.getAsJsonArray()) {
-            JsonObject o = cond.getAsJsonObject();
-            if (o.has("block")) {
-                return o.get("block").getAsString();
-            }
-        }
-        return null;
     }
 
     /** User decision (B4.8): 1.20+ worldgen types become the nearest 1.19.2 vanilla type; nothing is backported. */

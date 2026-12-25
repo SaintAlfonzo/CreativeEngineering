@@ -247,3 +247,24 @@ reject verb=\S+ .*done=0
 @fails `assets/creativedelight` move, texture paths in blockstates and models
 @superseded hand check in feature_writeup/testing/user_checks.md
 @owner true
+
+## SQ-CDNS-13 | a jar saved with the old soft fluid id keeps its soup
+@family server/blocks/food
+@group A
+@commands place `supplementaries:jar` with a saved `creativeengineering:broccoli_soup` and one with `creativeengineering:carrot_juice`, 4 servings each; read both back; a third with an id no list names
+@pass the first two read back as `creativedelight:` with count 4; the third reads back empty
+@fails Compat `mixin/SoftFluidRenameMixin`, Delight `swaps/soft_fluids.json` or `swaps/food_fluids.json`
+@reviewed 2026-12-24
+> forceload add 40490 40190 40510 40210
+sleep 3
+> setblock 40500 -60 40200 supplementaries:jar{FluidHolder:{Count:4,Fluid:"creativeengineering:broccoli_soup",CachedColor:0}}
+> setblock 40502 -60 40200 supplementaries:jar{FluidHolder:{Count:4,Fluid:"creativeengineering:carrot_juice",CachedColor:0}}
+> setblock 40504 -60 40200 supplementaries:jar{FluidHolder:{Count:4,Fluid:"creativeengineering:no_such_soup",CachedColor:0}}
+sleep 1
+> data get block 40500 -60 40200 FluidHolder
+> data get block 40502 -60 40200 FluidHolder
+> data get block 40504 -60 40200 FluidHolder
+expect 40500, -60, 40200 has the following block data: .*creativedelight:broccoli_soup
+expect 40502, -60, 40200 has the following block data: .*creativedelight:carrot_juice
+expect 40504, -60, 40200 has the following block data: .*moonlight:empty
+reject 4050[02], -60, 40200 has the following block data: .*(moonlight:empty|Count: 0)

@@ -135,7 +135,7 @@ on crushing wheels and the millstone (S6). A Salt Block unpacks to 9.
 
 | Step | Change | Where | Status | Decision |
 |---|---|---|---|---|
-| S1 | Cauldron boiled dry gives 8 salt (full), 5 (two thirds), 3 (one third) [1 + 50 %, 90 %, 75 %] | `kubejs/data/salt/loot_tables/cauldron_evaporation/` (3 tables, `set_count`) | BUILT 2026-11-03, `/reload`; SQ-SALT2-02 | partial levels scaled 8 x 1/3 and 2/3 (owner gave the 8) |
+| S1 | Cauldron boiled dry gives 8 salt (full), 5 (two thirds), 3 (one third) [1 + 50 %, 90 %, 75 %] | `R.cauldronEvaporation` in CD `creativedelight/salt.js` writes The Salt's three tables ([food.md](food.md) 3.23) | BUILT 2026-11-03; SQ-SALT2-02 | partial levels scaled 8 x 1/3 and 2/3 (owner gave the 8) |
 | S2 | Heated basin 1000 mB water -> 2 salt [200 mB -> 60 %] | CD `creativedelight/salt.js` `water_salt` | BUILT 2026-11-03, `/reload`; SQ-SALT2-03 | owner 2026-11-03: 2 per bucket |
 | S3 | Raw Rock Salt Block surface `natural_rough` 0.92x [soft 0.88x]; The Salt's Salt Block stays soft | `kubejs/server_scripts/tags/blocktags.js` | BUILT 2026-11-03, `/reload`; SQ-SALT2-04 | none |
 | S4 | Dict key `i.t_salts = '#forge:salts'` | `kubejs/startup_scripts/_lib/item_dict.js` | BUILT 2026-11-03, restart | none |

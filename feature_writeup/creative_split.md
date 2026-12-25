@@ -913,7 +913,7 @@ Fixed (guard used):
 2. Display Delight dishes: `placed_vegetable_omelet` (Brewin'), `placed_suspicious_bacon_and_eggs` (Hostile Delight),
    `placed_diced_potatoes_with_egg_and_tomato` and `placed_omelette` (More Delight) get `requires` in
    `displaydelight_dishes.json` (no block without the mod, as the corn popsicle) and their loot tables move to
-   `packs/mods/<mod>/`. (`tools/gen_dd_dishes.py` still names the old `creativeengineering/` paths: stale, not run.)
+   `packs/mods/<mod>/`. (`tools/gen_dd_dishes.py` writes these paths since 2026-12-24.)
 3. Hearth and Harvest `four_leaf_clover` block loot (drops Buzzier Bees' clover) to `packs/mods/buzzier_bees/`.
 4. Items from an optional mod inside a shared loot table: the entry becomes a `minecraft:loot_table` reference (same
    weight and functions) to a one-item table `<ns>:mod_items/<mod>/<item>` in `packs/mods/<mod>/`; without the mod it is
@@ -928,11 +928,12 @@ Fixed (guard used):
    `lingerification_list` (IE).
 
 Deferred (TODO `creativesplit/deps #27`): the 53 `java-soft` files (texture and JEI ids, NBT keys, translators,
-defaulted-registry lookups: none can fail a load), the 124 asset files, and the pack's own files that name an
-optional Creative jar (`--pack`: `kubejs/data/vinery/worldgen/configured_feature/*grape_bush.json` x6 name Vinery
-blocks, yet c2_nobrew booted with them; `kubejs/data/salt/loot_tables/cauldron_evaporation/*` x3 and
-`miners_delight/.../potted_gossypium` name CD items). `_biome_rules.js` checks `Platform.isLoaded(ns)`, not
-`global.has.mod`, so a namespace in `_modOf` would read as absent (none in the rules today).
+defaulted-registry lookups: none can fail a load), the 124 asset files, and nothing else: the pack's own
+files that named an optional Creative jar moved into that jar on 2026-12-24. The 6 Vinery `*grape_bush.json` configured
+features are Creative Brewing's own `data/vinery/`; the 3 salt cauldron evaporation tables and Miner's
+`potted_gossypium` are Creative Delight's: its `salt.js` writes the first (`R.cauldronEvaporation`), the second is in
+`packs/mods/miners_delight/`. The Vinery and Miner's ports' upstream packs would still win over the jar files, so their
+translators leave those files out (load order: [pack-layout](agent_notes/pack-layout.md)). `_biome_rules.js` asks `global.has.mod`.
 
 Optional mods behind a guard (the SQ-DEP-09 drop-one set, from `--guarded`): brewinandchewin (CB), buzzier_bees,
 corn_delight, create_factory, fruitsdelight, hostiledelight, moredelight, supplementaries, upgrade_aquatic, vinery (CB),

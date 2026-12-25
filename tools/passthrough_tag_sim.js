@@ -65,7 +65,7 @@ function makeEvent(type) {
 		getClass: () => ({ getSimpleName: () => 'TagEventJS' }),
 		getType: () => 'minecraft:' + type,
 	}
-	event.finish = () => Object.keys(entries).filter(k => k.startsWith('creativecompat:pass')).forEach(k => out[k] = resolve(k).sort())
+	event.finish = () => Object.keys(entries).filter(k => k.startsWith('creativeatmosphere:pass')).forEach(k => out[k] = resolve(k).sort())
 	event.registry = regSet
 	return event
 }
@@ -81,6 +81,7 @@ const blockEvent = makeEvent('block'), entityEvent = makeEvent('entity_type')
 }
 eval(fs.readFileSync(ROOT + LIB + '_lib/item_dict.js', 'utf8'))
 eval(fs.readFileSync(ROOT + LIB + '_lib/block_dict.js', 'utf8'))
+eval(fs.readFileSync(ROOT + LIB + '_lib/entity_dict.js', 'utf8'))
 eval(fs.readFileSync(ROOT + LIB + 'func/tag_helper.js', 'utf8'))
 eval(fs.readFileSync(ROOT + SCRIPT, 'utf8'))
 const logWarn = console.warn

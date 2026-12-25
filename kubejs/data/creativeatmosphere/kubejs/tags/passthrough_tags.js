@@ -127,37 +127,38 @@ ServerEvents.tags('block', e => {
 
 ServerEvents.tags('entity_type', e => {
 	var t = global.tags
+	var en = global.entity
 	var P = 'creativeatmosphere:passthrough/projectile/'
 
 	// Mobs a tier never slows (vanilla and Immersive Weathering rules, kept tier-wide: spiders now pass reinforced and
 	// Fantasy Furniture webs and barbed wire too; barbed wire still hurts them)
 	t.add(e, 'creativeatmosphere:passthrough_exempt/cobweb', ['minecraft:spider', 'minecraft:cave_spider'])
-	t.add(e, 'creativeatmosphere:passthrough_exempt/bush', ['minecraft:fox', 'minecraft:bee'])
+	t.add(e, 'creativeatmosphere:passthrough_exempt/bush', [en.fox, 'minecraft:bee'])
 	// rabbits and cats: G7.14 (exempt from the slowdown and the thorns; the deep-pile path block still applies)
-	t.add(e, 'creativeatmosphere:passthrough_exempt/layers', ['minecraft:rabbit', 'minecraft:cat', 'cozys-improved-cats:improved_cat'])
+	t.add(e, 'creativeatmosphere:passthrough_exempt/layers', [en.rabbit, en.cat, en.improved_cat])
 	// foxes and bees: Immersive Weathering's leaf pile rule, leaf layers only (plan_misc_1117.md 1): they move through
 	// leaf piles and bamboo leaves unslowed but never plan a path through a deep pile (surface/LeafThorns.pathType);
 	// snow layers slow them as any other mob
-	t.add(e, 'creativeatmosphere:passthrough_exempt/leaf_layers', ['minecraft:fox', 'minecraft:bee'])
+	t.add(e, 'creativeatmosphere:passthrough_exempt/leaf_layers', [en.fox, 'minecraft:bee'])
 	// Light mobs stand on top of snow layers whatever their size (plan_post_scratch_1115.md G11; surface/SnowLayers).
 	// Mobs with a hitbox under [surface.passthrough.layers] snowLightVolume count without the tag; vanilla's own
 	// powder snow walkers are listed so they still stand on top with the size rule off (snowLightVolume = 0).
 	// Light mobs stand on snow layers (G11). Owner ruling: cats, spiders, every bird (Alex's Mobs included);
 	// the rest are small modded mobs picked from the entity dump. Mobs of an absent mod are skipped by the helper.
-	t.add(e, 'creativeatmosphere:snow_layer_light', ['minecraft:fox', 'minecraft:rabbit', 'minecraft:endermite',
-		'minecraft:silverfish', 'minecraft:cat', 'cozys-improved-cats:improved_cat', 'minecraft:ocelot',
+	t.add(e, 'creativeatmosphere:snow_layer_light', [en.fox, en.rabbit, 'minecraft:endermite',
+		'minecraft:silverfish', en.cat, en.improved_cat, en.ocelot,
 		'minecraft:spider', 'minecraft:cave_spider',
-		'minecraft:chicken', 'minecraft:parrot', 'minecraft:frog', 'minecraft:bat', 'minecraft:bee', 'minecraft:allay',
+		en.chicken, 'minecraft:parrot', en.frog, 'minecraft:bat', 'minecraft:bee', 'minecraft:allay',
 		'neapolitan:plantain_spider',
 		'alexsmobs:bald_eagle', 'alexsmobs:blue_jay', 'alexsmobs:crow', 'alexsmobs:hummingbird',
-		'alexsmobs:potoo', 'alexsmobs:roadrunner', 'alexsmobs:seagull', 'alexsmobs:soul_vulture',
+		'alexsmobs:potoo', en.roadrunner, 'alexsmobs:seagull', 'alexsmobs:soul_vulture',
 		'alexsmobs:sunbird', 'alexsmobs:toucan',
-		'untitledduckmod:duck', 'untitledduckmod:goose', 'upgrade_aquatic:goose',
-		'alexsmobs:banana_slug', 'alexsmobs:capuchin_monkey', 'alexsmobs:cockroach', 'alexsmobs:crimson_mosquito',
-		'alexsmobs:fly', 'alexsmobs:jerboa', 'alexsmobs:leafcutter_ant', 'alexsmobs:mudskipper', 'alexsmobs:platypus',
-		'alexsmobs:raccoon', 'alexsmobs:rain_frog', 'alexsmobs:rattlesnake', 'alexsmobs:skunk', 'alexsmobs:sugar_glider',
-		'alexsmobs:tarantula_hawk', 'alexsmobs:terrapin', 'alexsmobs:tasmanian_devil',
-		'quark:crab', 'quark:stoneling', 'create_confectionery:little_gingerbread_man'])
+		en.duck, 'untitledduckmod:goose', 'upgrade_aquatic:goose',
+		en.banana_slug, 'alexsmobs:capuchin_monkey', 'alexsmobs:cockroach', 'alexsmobs:crimson_mosquito',
+		'alexsmobs:fly', en.jerboa, 'alexsmobs:leafcutter_ant', en.mudskipper, en.platypus,
+		en.raccoon, en.rain_frog, 'alexsmobs:rattlesnake', en.skunk, 'alexsmobs:sugar_glider',
+		'alexsmobs:tarantula_hawk', 'alexsmobs:terrapin', en.tasmanian_devil,
+		en.crab, 'quark:stoneling', 'create_confectionery:little_gingerbread_man'])
 
 	// Projectile web groups (plan 5.1). Without a tag a projectile runs on its base-class default (surface/PassGroup);
 	// tools/projectile_scan.py lists the ones with no tag. Vanilla rows are listed too, so the tags are the full table.

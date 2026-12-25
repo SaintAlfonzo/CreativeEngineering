@@ -26,7 +26,7 @@ ServerEvents.tags('item', e => {
 	t.add(e, 'creativedelight:eggs/fryable', [i.minecraft_egg, i.duck_egg, i.goose_egg])
 	if (global.CD.on('rusticdelight')) {
 		t.wipeTag(e, 'rusticdelight:raw_cooked_eggs')
-		t.add(e, 'rusticdelight:raw_cooked_eggs', ['#creativedelight:eggs/fryable', i.cooked_eggs])
+		t.add(e, 'rusticdelight:raw_cooked_eggs', [i.t_eggs_fryable, i.cooked_eggs])
 	}
 
 	// cooked meat

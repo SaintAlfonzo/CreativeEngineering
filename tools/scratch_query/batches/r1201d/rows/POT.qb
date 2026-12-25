@@ -87,7 +87,7 @@ count \[pottest\] PASS PP-04: >= 1
 @group A
 @commands Survival: place a flower pot, plant `miners_delight:gossypium`, break it by hand; same with `immersiveengineering:seed` (makes `immersiveengineering:potted_hemp`); also one explosion (`/summon tnt`) next to a third potted one
 @pass Each break drops `minecraft:flower_pot` plus the plant (gossypium, or the IE hemp seed); the explosion drops what survives it, not air
-@fails Nothing drops: the pack tables `kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json` / `kubejs/data/immersiveengineering/loot_tables/blocks/potted_hemp.json` not loaded (`/reload`, check for a datapack error)
+@fails Nothing drops: the pack tables `potted_gossypium.json` (Creative Delight `packs/mods/miners_delight/`) / `kubejs/data/immersiveengineering/loot_tables/blocks/potted_hemp.json` not loaded (check for a datapack error)
 @from batches/r1102b/r_A.qb
 @reviewed 2026-12-04
 > forceload add 288 496 296 508

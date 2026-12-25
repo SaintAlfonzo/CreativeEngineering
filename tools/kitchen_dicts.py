@@ -5,7 +5,7 @@ development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 Both are masks over the general dict like the food dict: one line per item, `t.<key> = i.<general key>;`, key
 `<category>_<name>` with the category from `toolGrammar` / `miscGrammar` in _lib/food_grammar.js (no forms, no states).
   tool  bowls, cups, jars, cookware, knives, stations of the Creative Delight members (t.bowl_bamboo, t.pot_copper)
-  misc  everything else of those mods that is not a food: seeds, crates, wild crops, colonies, decor (m.seed_oat)
+  misc  everything else of those mods that is not a food: seeds, crates, wild crops, colonies, decor (m.seed_cotton)
 Coverage: every general-dict item of the namespaces in NAMESPACES that is not in the food dict, not removed and not
 merged. The files are kept by hand after the seed; the name is the id path less the category word.
 
@@ -229,7 +229,7 @@ global.tool = {}
 // Misc dict: global.misc (alias m), a mask over global.item (creative_delight.md 13.3): every item of the Creative
 // Delight members that is neither a food nor a tool (seeds, crates, wild crops, colonies, decor). The value is always
 // i.<key>, so items stay defined once in item_dict.js. Key: <category>_<name>, category from global.miscGrammar
-// (food_grammar.js), e.g. m.seed_oat; `item_` is the catch-all category.
+// (food_grammar.js), e.g. m.seed_cotton; `item_` is the catch-all category.
 //
 // Kept by hand ({n} keys at the seed). Run tools/kitchen_dicts.py to lint. Check on load as for the food dict;
 // global.miscKey is the reverse index (item id -> misc key).

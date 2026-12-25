@@ -2,7 +2,7 @@
 // Misc dict: global.misc (alias m), a mask over global.item (creative_delight.md 13.3): every item of the Creative
 // Delight members that is neither a food nor a tool (seeds, crates, wild crops, colonies, decor). The value is always
 // i.<key>, so items stay defined once in item_dict.js. Key: <category>_<name>, category from global.miscGrammar
-// (food_grammar.js), e.g. m.seed_oat; `item_` is the catch-all category.
+// (food_grammar.js), e.g. m.seed_cotton; `item_` is the catch-all category.
 //
 // Kept by hand. Run tools/kitchen_dicts.py to lint. Check on load as for the food dict; global.miscKey is the
 // reverse index (item id -> misc key).
@@ -71,8 +71,6 @@ global.misc = {}
 	m.seed_cucumber                    = i.cucumber_seeds;
 	m.seed_dark_bell_pepper            = i.dark_bell_pepper_seeds;
 	m.seed_ghost_pepper                = i.ghost_pepper_seeds;
-	m.seed_mixed                       = i.mixed_seeds;
-	m.seed_oat                         = i.oat_seeds;
 	m.seed_pale_bell_pepper            = i.pale_bell_pepper_seeds;
 	m.seed_raspberry                   = i.raspberry_pips;
 	m.seed_salmonberry                 = i.salmonberry_pips;
@@ -235,7 +233,6 @@ global.misc = {}
 	m.item_blueberry_sack              = i.blueberry_sack;
 	m.item_chopsticks                  = i.chopsticks;
 	m.item_chorusflame                 = i.chorusflame;
-	m.item_cooked_nether_wart          = i.cooked_nether_wart;
 	m.item_cotton_boll                 = i.cotton_boll;
 	m.item_crimson_berry_sack          = i.crimson_berry_sack;
 	m.item_crimson_cabinet             = i.crimson_cabinet;

@@ -48,6 +48,12 @@ public final class MinersTranslator {
 			// The Copper Pot takes a water bucket or a water cup; without cups only the bucket is left (dishes/meals #53).
 			"data/miners_delight/recipes/copper_pot.json", MinersTranslator::withoutRemovedAlternatives);
 
+	/**
+	 * Tables Creative Delight ships itself ({@code packs/mods/miners_delight/} in its jar). This pack is loaded above that
+	 * one (packs of equal position load in id order), so the upstream copy would win if it were served.
+	 */
+	private static final Set<String> PACK_OWNED = Set.of("data/miners_delight/loot_tables/blocks/potted_gossypium.json");
+
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 	private static Map<String, byte[]> assets;
 	private static Map<String, byte[]> data;
@@ -93,7 +99,7 @@ public final class MinersTranslator {
 				if (path.startsWith("data/minersdelight/")) {
 					path = "data/miners_delight/" + path.substring("data/minersdelight/".length());
 				}
-				if (namesRemoved(path) || path.contains("/loot_modifiers/")) {
+				if (namesRemoved(path) || path.contains("/loot_modifiers/") || PACK_OWNED.contains(path)) {
 					return;
 				}
 				byte[] translated = translateData(path, bytes);

@@ -9,5 +9,5 @@ MoreJSEvents.villagerTrades(e => {
 	if (!global.CD) return
 	var i = global.item
 	var SALT = global.CD.on('vintagedelight') ? i.salt_dust : i.salt_item
-	global.trades.villager(e, 'minecraft:butcher', 1, { buy: [i.emerald, 12], sell: [SALT, 64], uses: 4, xp: 4, priceMultiplier: 0.05 })
+	global.trades.villager(e, global.profession.butcher, 1, { buy: [i.emerald, 12], sell: [SALT, 64], uses: 4, xp: 4, priceMultiplier: 0.05 })
 })

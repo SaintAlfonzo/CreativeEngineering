@@ -17,12 +17,12 @@
 @@text Curios 5.1.6.4 ignores. Group A.
 @@text
 @@table
-## SQ-CSI-01 | Curios hands, face, feet slots by IMC (bot at 140)
+## SQ-CSI-01 | Curios hands, eyes, mouth, feet slots by IMC (bot at 140)
 @group A
 @commands Boot; join a bot or player; `/curios list`
-@pass `hands`, `face`, `feet` listed alongside head, back, etc.; no IMC error naming creativeengineering in `logs/latest.log`
+@pass `hands`, `eyes`, `mouth`, `feet` listed, no `face`, alongside head, back, etc.; no IMC error naming creativeengineering in `logs/latest.log`
 @fails listener not added (`CreativeEquipment` curios branch, `compat/CuriosSlots`) or jar stale
-@reviewed 2026-11-20
+@reviewed 2026-12-24
 @from batches/r1102b/s3_A.qb
 # r1120lr batch fault: Curios 1.19.2's /curios list takes no player ('Incorrect argument'); the slot types come from /curios list, the bot's own slots from its ForgeCaps
 bootreject (?i)IMC.*creative(equipment|compat|engineering).*(error|exception)
@@ -32,11 +32,13 @@ sleep 2
 > curios list
 > data get entity csi ForgeCaps."curios:inventory".Curios
 expect \bhands\b
-expect \bface\b
+expect \beyes\b
+expect \bmouth\b
+reject \bface\b
 expect \bfeet\b
 expect has the following entity data: .*Identifier: "hands"
 reject Incorrect argument for command|Unknown or incomplete command|No entity was found
-look rows/SQ-CSI-01.log: the three new slots listed alongside head, back and the rest; the bot's ForgeCaps list hands, face and feet
+look rows/SQ-CSI-01.log: the new slots listed alongside head, back and the rest; the bot's ForgeCaps list hands, eyes, mouth and feet
 
 ## SQ-CSI-02
 @family server/jarsets/gear
@@ -44,7 +46,7 @@ look rows/SQ-CSI-01.log: the three new slots listed alongside head, back and the
 @commands `/curios list <bot>` on a bot that joined an existing world
 @pass the bot has 1 slot each of hands, face, feet
 @fails existing saves not getting new IMC slots (then note in curios_slots.md)
-@reviewed 2026-11-20
+@reviewed 2026-12-24
 @boot 2
 # run on a later boot of the SQ-CSI-01 world (@boot 2: SQ-CSI-01 runs on boot 1 as setup): bot csi rejoins with its saved player data
 # r1120lr batch fault: '/curios list csi' (no player argument in Curios 1.19.2) and the same boot as SQ-CSI-01; the bot's slots are read from its ForgeCaps
@@ -59,3 +61,15 @@ expect has the following entity data: .*Identifier: "face"
 expect has the following entity data: .*Identifier: "feet"
 reject Incorrect argument for command|Unknown or incomplete command|No entity was found
 look the world had SQ-CSI-01's bot csi saved on an earlier boot (else this is a first join and proves nothing): one slot each of hands, face, feet
+
+## SQ-CSI-02 | Curios slot audit in the server log (compat/CurioSlots)
+@group A
+@commands Boot; read the `[curios-audit]` lines of `logs/latest.log`
+@pass One line `[curios-audit] N slots, M asked for by the Creative mods, K finding(s)` with M at least 6; no `stopped` line; no finding names a slot of `creativeequipment`; the findings read as real gaps
+@fails `CurioSlots::onServerStarted` not added in `CreativeCompat`, or Creative Equipment does not register through `CurioSlots.register`
+@reviewed 2026-12-24
+shell grep -F "[curios-audit]" logs/latest.log | cut -c1-400
+expect \[curios-audit\] \d+ slots, ([6-9]|\d\d) asked for by the Creative mods, \d+ finding
+reject \[curios-audit\] stopped
+reject slot \w+ of creativeequipment
+look rows/SQ-CSI-02.log: each finding names a real gap (a slot with no item, a tag with no slot, an item with no slot)

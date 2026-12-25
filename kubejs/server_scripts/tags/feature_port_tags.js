@@ -8,5 +8,5 @@ ServerEvents.tags('item', e => {
 	var t = global.tags
 	var i = global.item
 	t.add(e, 'forge:buckets/water', i.water_bucket)
-	t.add(e, 'ae2:can_remove_color', '#forge:buckets/water')
+	t.add(e, 'ae2:can_remove_color', global.item.t_buckets_water)
 })

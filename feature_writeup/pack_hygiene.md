@@ -9,7 +9,7 @@ version handling between in-tree pieces that always ship together.
 | Part | Status |
 |---|---|
 | Audit (2026-10-27, read-only, whole repo) | DONE: 55 findings in 12 groups |
-| Fixes | 42 of 55 fixed and 24 closed with no change, all BUILT 2026-10-27 and installed in `mods/`, none tested (section 5). Open: 11, 12, 18, 22, 23, 30 to 35, 53 (section 2), fix order in section 3 |
+| Fixes | All 55 fixed or closed: 43 on 2026-10-27, the last 12 (11, 12, 18, 22, 23, 30 to 35, 53) on 2026-12-24 (section 5) |
 | Tests | PH-01 to PH-37 (section 8); server checks also in the scratch queue; each later fix adds its own |
 
 - **Tags on each finding:** **Rule** = breaks a written rule (CLAUDE.md, memory, a writeup). **Reinvent** = a
@@ -41,94 +41,14 @@ data), each finding checked in the code; spot checks of the strongest claims aft
 
 ## 2. Open findings
 
-Paths are repo-relative. Line numbers are from 2026-10-27.
+None (2026-12-24). A new audit adds its findings here; completed and closed ones are in section 5 under the same numbers.
 
-Completed and closed findings moved to section 5 under the same numbers.
-
-### B. Old-version and cross-mod conversions in the ports
-
-The port conversions (9, 10) were removed 2026-10-27 (section 5). This one is left:
-
-11. **Remaps from our own mod splits.** Judgement (same rule's letter, but these move our own ids, not another version's
-    or mod's). `incubationAdditions/.../IncubationAdditions.java:128` (`creativeengineering:` nests, split in Creative Common
-    1.0.5; [nests.md](nests.md) line 347) and `exposureBackport/src/extras/.../ExposureExtras.java:35` (camera bags,
-    Creative Common 1.0.3; [camera_bags.md](camera_bags.md) F3). Several releases old; removing them loses nests and bags in
-    worlds not loaded since.
-
-### C. Advancements
-
-The pack drops every advancement at load (`ServerAdvancementManagerMixin`), so none of these grant anything. No
-advancement is used for a reward or unlock. All Judgement: dead code and data.
-
-12. **Dead advancement code and data.**
-    - `backportedBrewin/.../forge/event/BnCCommonEvents.java:202-243` `checkTemperatureAdvancement`: a scan on every block place and right-click near a keg, for an advancement that no longer exists. Remove both listeners if this is our addition (not confirmed against upstream).
-    - `moreMooblooms/src/main/resources/packs/blueprint/data/moremooblooms/modifiers/advancements/husbandry/bred_all_animals.json` (our own mod).
-    - `kubejs/data/watchtower_building/advancements/watchtower_found.json`.
-    - Upstream advancement JSONs in the ports: Brewin' 49 (44 with rewards), Exposure 29 (16), Vintage 11 (2). Optional strip.
-
-### D. Recipes and tags written beside the helpers
-
-**Rule** (CLAUDE.md: recipes through `global.NCH`, tags through `global.tags`; extend the helper when it does not cover
-a case). Counts: raw `e.custom` 21 calls in 6 files (12 are sequenced-assembly steps, see section 4), raw recipe
-`e.remove` 16 in 3 files, raw tag `event.add/remove` 75 in 6 files. No `e.shaped` / `e.shapeless` / cooking calls anywhere.
-13 to 17 are fixed (section 5). Left from them: the `mechanisms.js` vibrating step (a sequence step, section 4) and the
-literal shape tag ids in `engineeringtags.js` (TODO `tooling/conventions #1`).
-
-18. **Recipe disabling by path override.** Judgement. `creativeCommon/src/main/resources/data/tmted/recipes/crusher/wheat_flour.json`
-    and `wheat_flour_from_bale.json` are `forge:false` overrides (5c06f29), undocumented, where `NCH.remove` exists.
-    Fix: document why, or move to `R.remove`.
-
-### E. Each item defined once
-
-**Rule** (CLAUDE.md: ids live in `global.item` and the block, fluid and food dicts; scripts use the keys).
-
-22. **Literal ids where a key exists.** Rule.
-    - Server: about 242 of 1352 literals. Hotspots: `tags/blocktags.js` (about 115, e.g. :89 `minecraft:stone_bricks`, :301 `minecraft:crying_obsidian`, :385 `minecraft:melon`), `tags/engineeringtags.js:22-26` (26 of 31, `i.vplanks_*`), `tags/item_physics_tags.js` (33), `potion_bottling.js:20-22, 73-93`, `tipped_arrows.js:39-46`; single cases in `transport.js:115, 120`, `potion_buckets.js:50`, `bee_nests.js:40`, `lava_vision.js:24`, CD `minecraft/recipes.js:33`.
-    - Startup and client: 164 in 12 files: `client_scripts/namechanges.js` 84, `startup_scripts/cooking/potions.js` 36, `func/item_physics.js` 12, `items/sample_syringe.js` 7, `client_scripts/tooltips.js` 7, `func/potion_area.js` 5, `items/potion_buckets.js` 5, `client_scripts/potion_buckets.js` 3, `client_scripts/fluid_jei.js` 2, and one each in `items/echo_tools.js:22`, `jeichanges.js:38`, CD `corn_delight/corn_items.js:20`.
-    - Judgement: 68 pack registrations use literals (`e.create('creativeengineering:...')` in components 22, misc_items 18, cultures 14, sample_syringe 8, ...) while CD registers with keys (`e.create(i.frosting)`).
-23. **The effect dict is bypassed.** Rule. `startup_scripts/_lib/effect_dict.js:2-3` says scripts use `global.effect.<key>`.
-    No server script uses it: `other/jeed_providers.js` has about 50 literal effect ids with keys. Startup: 46 in 8 files
-    (`cooking/potions.js` 16, `func/tool_effects.js` 14, `func/armor_effects.js` 7, `cooking/food_values.js` 4,
-    `func/potion_area.js:54`, `cooking/alcohol_drinks.js:50`, CD `vintagedelight/vintage_items.js:20-21`,
-    `rusticdelight/glowing_calamari.js:20`). Only CD `seasonings.js` and `jei/order.js` use the dict.
-
-### G. A second solution beside an existing one (scripts)
-
-30. **Hand-rolled item merges.** Reinvent. CD `kubejs/data/creativedelight/kubejs/create/recipes.js:38-39` swaps
-    `i.out_flour` (in `removedItems`) into `i.in_flour` with `R.replaceOutput` / `R.replaceInput`: recipes only, no
-    loot or inventory. Judgement: `engineering/transport.js:111-122` swaps removed Little Logistics components to
-    `i.redstone_link` in inputs. Fix: `global.addItemMerges`.
-31. **Six private MobEffect resolvers.** Reinvent. `func/armor_effects.js:177` exposes the cached
-    `global.armorEffects._resolveEffect` (tool effects reuse it). Copies: `cooking/food_values.js:22, :53`,
-    `cooking/alcohol_drinks.js:47`, `func/potion_area.js:58`, CD `vintagedelight/vintage_items.js:16`. Fix: one resolver
-    on `global.effect`.
-32. **FoodProperties rebuild copied four times.** Reinvent. CD `creativeengineering/food_value_copies.js:34-39` calls
-    itself "the one applier"; the same rebuild is in CD `delightful/delightful_foods.js:25-48` (with its own
-    `global.delightfulFoodValues` table), CD `fruitsdelight/fruits_foods.js:10-31` and `cooking/alcohol_drinks.js:64`.
-    Fix: absolute-value rows in the one applier.
-33. **Tooltip helpers not shared.** Judgement (cause of finding 5's tooltip case). CD `_qol/placeable_tooltip.js:39-43`
-    re-implements `removeTooltipKey` (`client_scripts/tooltips.js:80`) because pack client helpers are top-level
-    functions the CD asset pack cannot see. Fix: put them on `global`, or ship them in the Creative Common jar.
-34. **Armor and tool tuners.** Judgement. `func/tune_armor.js:57-75` and `func/tune_tools.js:59-84` duplicate the generic
-    half (durability, stack size, fireproof, rarity). Factor out on the next change.
-35. **Direct CEConfig reads.** Judgement, defensible. `magic/armor_effects.js:30-36` and `equipment/dragon_autorepair.js:25`
-    (per-tick reads; `NCH.cfg` logs on each call), `worldgen/mushroom_spawns.js:46-52` (no `WorldgenConfig` getter yet,
-    commented).
-
-### K. Config backups, mod_sides.md, status docs
-
-53. **Status docs.** Judgement. `todo/todo.txt` is "kept as history" (TODO.md:15) but ebb0648 still ticked a box in it;
-    [client_capture.md](client_capture.md) and its README row say nothing is built while `development/clientCapture`
-    has 11 Java files and `jar_archive/cdevcapture-0.1.0.jar`; `development/creativeCommon/changelog.txt` is a Forge MDK
-    leftover (635 lines) missing from TODO row 1's MDK list.
+**Id remaps:** every rename, alias, item merge and carry-over still in our jars and scripts is a row in
+[id_remaps.csv](id_remaps.csv) with its removal point. They are stopgaps, to be removed one by one (owner, 2026-12-24).
 
 ## 3. Suggested fix order
 
-Open:
-
-1. **Owner calls:** 11 (our own split remaps), 12 (dead advancement code), 18 (`forge:false` overrides), 30 to 35, 53.
-2. **Literal ids and the effect dict (22, 23):** mechanical, file by file, with the scratch scanners from the audit.
-   The counts in 22 predate the 2026-10-27 food moves and key unification; re-scan first.
+Nothing open.
 
 Done (details in 9): the no-risk cleanups, the reference pattern (A), helper coverage (13 to 17), the food helper drift
 (29), and the 2026-10-27 owner batch: conversions (9, 10), one key per id (20), the food moves (25 to 28), infrastructure
@@ -150,7 +70,7 @@ Done (details in 9): the no-risk cleanups, the reference pattern (A), helper cov
 - **Game-rewritten configs** (`panorama.json`, `salt-client.toml`, `worldedit.properties`, `rare-ice.properties`) are not
   listed under 51. `salt-client.toml` and `modernfix-mixins.properties` differ from their backups only by pack comments
   the game strips; the backups keep the comments.
-- **Owner decisions 2026-10-27:** remove the port conversions (9, 10), keep our own split remaps (11, open), leave 24,
+- **Owner decisions 2026-10-27:** remove the port conversions (9, 10), keep our own split remaps (11; removed later, S16), leave 24,
   the Vinery port owns its config (39), delete the Java server mods dump (40), live configs are the intended values (51),
   cultivated meat is reserved for a future Creative Cultivation mod (creative_delight.md 3.1 rule 4).
 
@@ -227,6 +147,19 @@ one side changes.
     - `forge/VineryCommonEvents.java:96-108` (map at :34): remaps 1.3.10's `improved_*` effects to vanilla and ignores the old `chair` entity.
     - `core/wine/WineYears.java:71` `convertLegacy` / `hasLegacyYear` (called at :104, :234, :248, :261, `DrinkBlockItem.java:157`, `:225`, `WineCommands.java:222`) with its own config key `VineryConfig.java:157 LEGACY_YEAR_LENGTH_DAYS`.
     - `FermentationBarrelBlockEntity.java:141-148` `convertLegacyLayout`.
+11. **Remaps from our own mod splits.** **REMOVED 2026-12-24** (owner, S16). Both handlers had become swap list entries: the nest ids left `swaps/compartments.json`, the camera bag ids `exposureextras/swaps/owner_namespace.json`. Nests and bags in chunks not loaded since Creative Common 1.0.5 are lost, accepted. Every other remap: [id_remaps.csv](id_remaps.csv). Judgement (same rule's letter, but these move our own ids, not another version's
+    or mod's). `incubationAdditions/.../IncubationAdditions.java:128` (`creativeengineering:` nests, split in Creative Common
+    1.0.5; [nests.md](nests.md) line 347) and `exposureBackport/src/extras/.../ExposureExtras.java:35` (camera bags,
+    Creative Common 1.0.3; [camera_bags.md](camera_bags.md) F3). Several releases old; removing them loses nests and bags in
+    worlds not loaded since.
+
+### C. Advancements
+
+12. **Dead advancement code and data.** **FIXED 2026-12-24.** The listed listeners and files were gone since 2026-11-17. Left then and removed now: the advancement converter in Vinery's `UpstreamTranslator` (it drops `advancements/` paths). Exposure's advancement Java is upstream code and stays.
+    - `backportedBrewin/.../forge/event/BnCCommonEvents.java:202-243` `checkTemperatureAdvancement`: a scan on every block place and right-click near a keg, for an advancement that no longer exists. Remove both listeners if this is our addition (not confirmed against upstream).
+    - `moreMooblooms/src/main/resources/packs/blueprint/data/moremooblooms/modifiers/advancements/husbandry/bred_all_animals.json` (our own mod).
+    - `kubejs/data/watchtower_building/advancements/watchtower_found.json`.
+    - Upstream advancement JSONs in the ports: Brewin' 49 (44 with rewards), Exposure 29 (16), Vintage 11 (2). Optional strip.
 
 ### D. Recipes and tags written beside the helpers
 
@@ -267,6 +200,9 @@ a case). Counts: raw `e.custom` 21 calls in 6 files (12 are sequenced-assembly s
     and base-ingredient counts. Fix: port to `engineering/blueprints.js`, delete the JSONs.
     **FIXED 2026-10-27:** a 12-row loop in `blueprints.js` (ids `blueprint/precision_sawblades/precision_sawblade_<profile>`),
     the shape tags as new `i.any_*` dict keys; JSONs deleted.
+18. **Recipe disabling by path override.** **FIXED** (checked 2026-12-24): no `tmted` override is left; `R.remove` in CD `create/recipes.js` does it. Judgement. `creativeCommon/src/main/resources/data/tmted/recipes/crusher/wheat_flour.json`
+    and `wheat_flour_from_bale.json` are `forge:false` overrides (5c06f29), undocumented, where `NCH.remove` exists.
+    Fix: document why, or move to `R.remove`.
 
 ### E. Each item defined once
 
@@ -286,6 +222,15 @@ a case). Counts: raw `e.custom` 21 calls in 6 files (12 are sequenced-assembly s
     lines; move `any_animal_fat` into the dict.
 24. **Block dict and item dict share 51 ids.** **CLOSED 2026-10-27** (owner: no change). Judgement, probably intended (separate registries; e.g. `b.coaster` /
     `i.coaster`). Alias where block and item ids match, or leave.
+22. **Literal ids where a key exists.** **FIXED 2026-12-24**, re-scanned first: 189 literals matched a dict value. The real uses (entity ids, professions, tags, crop blocks) now read the dicts, about 50 in 12 server scripts. Left on purpose: recipe ids and types, registration ids, potion ids, object keys (this Rhino has no computed keys), loot entry types and generated catalogs. Rule.
+    - Server: about 242 of 1352 literals. Hotspots: `tags/blocktags.js` (about 115, e.g. :89 `minecraft:stone_bricks`, :301 `minecraft:crying_obsidian`, :385 `minecraft:melon`), `tags/engineeringtags.js:22-26` (26 of 31, `i.vplanks_*`), `tags/item_physics_tags.js` (33), `potion_bottling.js:20-22, 73-93`, `tipped_arrows.js:39-46`; single cases in `transport.js:115, 120`, `potion_buckets.js:50`, `bee_nests.js:40`, `lava_vision.js:24`, CD `minecraft/recipes.js:33`.
+    - Startup and client: 164 in 12 files: `client_scripts/namechanges.js` 84, `startup_scripts/cooking/potions.js` 36, `func/item_physics.js` 12, `items/sample_syringe.js` 7, `client_scripts/tooltips.js` 7, `func/potion_area.js` 5, `items/potion_buckets.js` 5, `client_scripts/potion_buckets.js` 3, `client_scripts/fluid_jei.js` 2, and one each in `items/echo_tools.js:22`, `jeichanges.js:38`, CD `corn_delight/corn_items.js:20`.
+    - Judgement: 68 pack registrations use literals (`e.create('creativeengineering:...')` in components 22, misc_items 18, cultures 14, sample_syringe 8, ...) while CD registers with keys (`e.create(i.frosting)`).
+23. **The effect dict is bypassed.** **CLOSED 2026-12-24**: the re-scan found no effect id written out in a script; what matches are potion ids of the same name. Rule. `startup_scripts/_lib/effect_dict.js:2-3` says scripts use `global.effect.<key>`.
+    No server script uses it: `other/jeed_providers.js` has about 50 literal effect ids with keys. Startup: 46 in 8 files
+    (`cooking/potions.js` 16, `func/tool_effects.js` 14, `func/armor_effects.js` 7, `cooking/food_values.js` 4,
+    `func/potion_area.js:54`, `cooking/alcohol_drinks.js:50`, CD `vintagedelight/vintage_items.js:20-21`,
+    `rusticdelight/glowing_calamari.js:20`). Only CD `seasonings.js` and `jei/order.js` use the dict.
 
 ### F. Food code outside the Creative Delight trees
 
@@ -314,6 +259,26 @@ effects reserved for Creative Brewing). The Brewin' / alcohol rows in `cooking/c
     not yet adopted; 10 server files still call `foodFamily`. Values differ: veggie slice count 4
     (`food_family_recipes.js:21`) against 2 (`cd_food.js:38`), fruit cook xp 0.1 against 0.35 (`cd_food.js:43`).
     Migrating as is would change recipes silently. Fix: one table as the source now, then finish the migration.
+30. **Hand-rolled item merges.** **FIXED** (checked 2026-12-24): the flour pair is `swaps/merges_tmted.json`, the Little Logistics parts are in `startup_scripts/removed/item_merges.js`. Reinvent. CD `kubejs/data/creativedelight/kubejs/create/recipes.js:38-39` swaps
+    `i.out_flour` (in `removedItems`) into `i.in_flour` with `R.replaceOutput` / `R.replaceInput`: recipes only, no
+    loot or inventory. Judgement: `engineering/transport.js:111-122` swaps removed Little Logistics components to
+    `i.redstone_link` in inputs. Fix: `global.addItemMerges`.
+31. **Six private MobEffect resolvers.** **FIXED** (checked 2026-12-24): `global.effect.resolve` in `effect_dict.js`. Reinvent. `func/armor_effects.js:177` exposes the cached
+    `global.armorEffects._resolveEffect` (tool effects reuse it). Copies: `cooking/food_values.js:22, :53`,
+    `cooking/alcohol_drinks.js:47`, `func/potion_area.js:58`, CD `vintagedelight/vintage_items.js:16`. Fix: one resolver
+    on `global.effect`.
+32. **FoodProperties rebuild copied four times.** **FIXED** (checked 2026-12-24): absolute rows in `global.foodValueCopies`. Reinvent. CD `creativeengineering/food_value_copies.js:34-39` calls
+    itself "the one applier"; the same rebuild is in CD `delightful/delightful_foods.js:25-48` (with its own
+    `global.delightfulFoodValues` table), CD `fruitsdelight/fruits_foods.js:10-31` and `cooking/alcohol_drinks.js:64`.
+    Fix: absolute-value rows in the one applier.
+33. **Tooltip helpers not shared.** **FIXED** (checked 2026-12-24): Creative Common's asset script `_lib/tooltips.js`. Judgement (cause of finding 5's tooltip case). CD `_qol/placeable_tooltip.js:39-43`
+    re-implements `removeTooltipKey` (`client_scripts/tooltips.js:80`) because pack client helpers are top-level
+    functions the CD asset pack cannot see. Fix: put them on `global`, or ship them in the Creative Common jar.
+34. **Armor and tool tuners.** **FIXED** (checked 2026-12-24): `creativeequipment/func/_tune_base.js`. Judgement. `func/tune_armor.js:57-75` and `func/tune_tools.js:59-84` duplicate the generic
+    half (durability, stack size, fireproof, rarity). Factor out on the next change.
+35. **Direct CEConfig reads.** **CLOSED** (checked 2026-12-24): the reads go through `NCH.cfgClass`; `mushroomSpawnsEnabled` has its getter. Judgement, defensible. `magic/armor_effects.js:30-36` and `equipment/dragon_autorepair.js:25`
+    (per-tick reads; `NCH.cfg` logs on each call), `worldgen/mushroom_spawns.js:46-52` (no `WorldgenConfig` getter yet,
+    commented).
 
 ### H. Copied Java infrastructure across the in-tree mods
 
@@ -393,6 +358,10 @@ effects reserved for Creative Brewing). The Brewin' / alcohol rows in `cooking/c
     them: `delightful` (:121), `farmersdelight` (:150), `rusticdelight` (:257), `ends_delight` (:439),
     `oceanic_delight` (:442), `oceansdelight` (:443); the CD row (:438) still says the member rows go "when it is
     installed", and the row count line needs updating.
+53. **Status docs.** **FIXED** (checked 2026-12-24): `todo.txt` and the MDK changelog are gone, client_capture.md is current. Judgement. `todo/todo.txt` is "kept as history" (TODO.md:15) but ebb0648 still ticked a box in it;
+    [client_capture.md](client_capture.md) and its README row say nothing is built while `development/clientCapture`
+    has 11 Java files and `jar_archive/cdevcapture-0.1.0.jar`; `development/creativeCommon/changelog.txt` is a Forge MDK
+    leftover (635 lines) missing from TODO row 1's MDK list.
 
 ### L. Minor
 
@@ -466,6 +435,9 @@ new Creative Common, CD, Brewin', Vinery, Miner's, Creative Labels, More Moobloo
 | PH-37 | JEI: an incomplete coil (`kubejs:incomplete_coil_iron`); recipes for shields, ender chest, vessel charger, felsic deploying, ink arrow, sawdust | Gray wire-coil sprite; every recipe listed with its inputs |
 
 ## 9. History
+
+- 2026-12-24: the last 12 findings closed (TODO `tooling/conventions #8`). Most had been fixed by later work; done now: 11 (both
+  remaps removed), the rest of 12, and 22. New: [id_remaps.csv](id_remaps.csv), the inventory of every id remap (86 rows).
 
 - 2026-10-27: owner batch. Built, installed in `mods/`, not tested.
   - 9, 10: the Brewin' and Vinery conversions removed (remaps, legacy block entity ids, keg / coaster / barrel legacy

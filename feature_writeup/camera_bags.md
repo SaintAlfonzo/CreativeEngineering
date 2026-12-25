@@ -7,7 +7,7 @@
 | Three bags `exposureextras:{leather,iron,netherite}_camera_bag`, 5 / 9 / 14 slots, only `#exposureextras:camera_equipment` | DEPLOYED (Creative Common in 1.0.3; moved to Exposure Extras in the exposureBackport `-02` jar with 1.0.4); never tested in game |
 | Contents in the bag's NBT (tooltip shows them, smithing upgrades keep them, destroyed bags drop them) | DEPLOYED |
 | Dyeable like leather armor, color kept through upgrades | DEPLOYED with 1.0.4 |
-| Old `creativeengineering:*_camera_bag` items remapped to the new ids | DEPLOYED with 1.0.4; R4-04 never run |
+| Old `creativeengineering:*_camera_bag` items remapped to the new ids | removed 2026-12-24 (owner, plan_1.4.0_setup.md S16): a bag in a save not loaded since 1.0.3 is lost. R4-04 obsolete |
 | Recipes: leather bag crafted; iron and netherite by smithing | DEPLOYED; the netherite step probably needs Armor Trims' template (F1) |
 
 - **Pending:** F4 (flashes in the bag tag, `equipmenttags.js`, `/reload`) built 2026-10-22, DEPLOYED with 1.1.01, scratch server PASSED 2026-10-22
@@ -72,7 +72,7 @@ in containers (shulker boxes). The pack adds `#exposure:flashes` (redstone lamp,
 - **Mod id rename (2026-11-10, namespace_move.md D-EXPO):** `exposure_extras` became `exposureextras` (naming rule).
   The `exposure_extras:` ids move by the swap list `data/exposureextras/swaps/owner_namespace.json` (Creative Common
   remaps and aliases them); `exposure_extras-common.toml` is renamed to `exposureextras-common.toml` on first load.
-  The `creativeengineering:` remap above stays as a permanent read alias. BUILT, not yet installed; test SQ-NSM-10.
+  The `creativeengineering:` remap above was dropped from that list 2026-12-24 (S16); test SQ-NSM-10.
 - **Recipes** in KubeJS (the mod ships none), smithing on purpose so upgrades keep contents, name and colour.
 
 ## 4. Limits and decisions

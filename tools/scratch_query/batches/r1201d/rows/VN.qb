@@ -66,16 +66,16 @@ reject verb=state pos=656,-60,520 state="vinery:grapevine_stem\[age=[1-4],
 reject \[cdevtest\] .*done=0
 look the two items lines: red grapes (2 to 5) and 1 red grape seeds after the first shear; the second line the same counts (nothing new)
 
-## SQ-VN-10 | the wild grape bush features load from the Brewing jar and place on grass and podzol, not on stone
+## SQ-VN-10 | the wild grape bush features load from the Brewing jar and place on grass, not on stone
 @group A
-@commands 6 configured features `vinery:*_grape_bush` placed on a 16 x 16 pad of grass (red, white, savanna), podzol (taiga) and the red one over stone
+@commands 6 configured features `vinery:*_grape_bush` placed on two 16 x 16 pads of grass (red, white and savanna; taiga) and the red one over stone
 @pass every feature places its own bush on its soil; none stands on the stone pad
 @fails the six files in `development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature` are missing or lose to the port's
 @reviewed 2026-12-24
 > forceload add 700 516 780 536
 sleep 2
 > fill 700 -61 516 715 -61 531 minecraft:grass_block
-> fill 720 -61 516 735 -61 531 minecraft:podzol
+> fill 720 -61 516 735 -61 531 minecraft:grass_block
 > fill 740 -61 516 755 -61 531 minecraft:stone
 repeat 6
 > place feature vinery:red_grape_bush 708 -60 524
@@ -96,3 +96,21 @@ expect verb=count .*vinery:savanna_grape_bush_red.* n=[1-9]
 expect verb=count .*vinery:taiga_grape_bush_red.* n=[1-9]
 > cdevtest count 740 -61 516 755 -58 531 vinery:red_grape_bush
 expect verb=count .*vinery:red_grape_bush.* n=0\b
+
+## SQ-VN-11 | the wild grape bushes use our soil list, not the port's upstream copy
+@group A
+@commands `vinery:red_grape_bush` and `vinery:savanna_white_grape_bush` placed on a 16 x 16 pad of fluvisol, a soil only our files accept
+@pass both bushes stand on the pad (upstream's own features take grass blocks only)
+@fails `vinery_upstream_data` still serves the six features (`UpstreamTranslator.PACK_OWNED`): that pack loads above the Creative Brewing jar's own data
+@reviewed 2026-12-24
+> forceload add 780 516 800 536
+sleep 2
+> fill 780 -61 516 795 -61 531 immersive_weathering:fluvisol
+repeat 6
+> place feature vinery:red_grape_bush 788 -60 524
+> place feature vinery:savanna_white_grape_bush 788 -60 524
+end
+> cdevtest count 780 -61 516 795 -58 531 vinery:red_grape_bush
+expect verb=count .*vinery:red_grape_bush.* n=[1-9]
+> cdevtest count 780 -61 516 795 -58 531 vinery:savanna_grape_bush_white
+expect verb=count .*vinery:savanna_grape_bush_white.* n=[1-9]

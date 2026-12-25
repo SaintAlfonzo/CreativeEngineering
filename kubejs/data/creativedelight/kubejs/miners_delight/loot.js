@@ -33,8 +33,8 @@ global.LOOT.rules(function (L) {
 	L.pack(i.cave_carrot_crate, i.cave_carrot)
 
 	// The squid chain (top of this file): one squid item per kill, nothing else
-	L.onlyDrop('minecraft:squid', i.squid, { logName: R.logName('squid_chain/squid') })
-	L.onlyDrop('minecraft:glow_squid', i.glow_squid, { logName: R.logName('squid_chain/glow_squid') })
+	L.onlyDrop(global.entity.squid, i.squid, { logName: R.logName('squid_chain/squid') })
+	L.onlyDrop(global.entity.glow_squid, i.glow_squid, { logName: R.logName('squid_chain/glow_squid') })
 
 	// Abandoned mineshaft chests also roll Miner's own table (cave carrots, copper carrots, ...)
 	L.addPool('minecraft:chests/abandoned_mineshaft',

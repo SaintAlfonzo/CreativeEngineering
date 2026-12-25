@@ -8,6 +8,10 @@ ServerEvents.recipes(e => {
 	var i = global.item
 	var R = global.NCH.forPack('creativedelight')
 
+	// A bucket of sap over heat: a level per 480 ticks, then a bottle takes one syrup (3.1, D4). Outside the [recipes]
+	// switch: without it a filled cauldron never boils.
+	R.cauldronBoiling(i.syrup, i.glass_bottle, global.blocks.sap_cauldron, 480, e, 'syrup')
+
 	global.CD.recipes(() => {
 		// Raspberry Pips, the bush's planting item: 1 Raspberry -> 1 Pips (1.4.1 with Berry Good, shapeless)
 		R.shapeless(i.raspberry_pips, [i.raspberry], e, 'raspberry_pips_from_raspberry')

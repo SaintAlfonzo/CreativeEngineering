@@ -24,3 +24,8 @@ Moved out of CLAUDE.md 2026-12-01 (process slim-down session 1). Read before wor
   contents: [README.md](README.md)).
 - Debugging an in-game symptom: grep `logs/latest.log` first (`Error occurred while handling event`, the mod or
   feature name) before reasoning from code. It is the real log of the owner's play.
+- **Data pack order (Forge 43.3.9, lowest first; read it from `DataPacks` in a world's `level.dat`):** `vanilla`, one
+  `mod:<id>` pack per jar (nested members included) in mod load order, then the built-in packs our jars add, by id
+  (`creativedelight:mods/<mod>`, `miners_upstream_data`, `vinery_upstream_data`), then `kubejs/data`. So a jar's own
+  `data/` never beats a port's `*_upstream_data` pack: a file moved from `kubejs/data` into a jar must also be left out
+  of the port's translator. To beat a member's own copy use Creative Delight's `packs/mods/<member id>/`.

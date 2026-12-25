@@ -5,8 +5,8 @@ Soups are the food_types.json "soup" type, as item_dict keys (the golden and gil
 soft fluid in mods/*.jar (data/<ns>/moonlight/soft_fluids/*.json) already lists it as a filled item;
 those keep the mod's json and colour. Each remaining soup gets
 development/creativeDelight/src/main/resources/data/creativedelight/moonlight/soft_fluids/<name>.json (in the
-Creative Delight jar since 2026-11-06, plan_cb_polish.md 4; the soft fluid ids are creativedelight since plan_cd_namespace.md (2026-11-10; before that creativeengineering,
-kept then because Moonlight has no alias for a renamed soft fluid), Supplementaries' pumpkin soup as the
+Creative Delight jar since 2026-11-06, plan_cb_polish.md 4; the soft fluid ids are creativedelight since plan_cd_namespace.md (2026-11-10; before that creativeengineering:
+a renamed id needs a line in Creative Delight's swaps/soft_fluids.json or filled jars empty), Supplementaries' pumpkin soup as the
 template: its empty container is the item's remainder from kubejs/exported/food/foods.json (/dumpfood;
 bowl when it has none), one jar space for a bowl or a bottle (items/jars #4, 2026-11-21; a bowl was 2), the same
 both ways (a bowl in and a bowl out move the same amount). Items in removed_items.js are left out (Ender's Delight's wooden-bowl stews), so

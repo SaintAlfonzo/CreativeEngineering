@@ -542,7 +542,7 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @group A
 @commands Heated water cauldrons (campfire under) at 3, 2 and 1 levels, `randomTickSpeed 1000`, harvest each salt cauldron
 @pass 8, 5 and 3 salt dust
-@fails `kubejs/data/salt/loot_tables/cauldron_evaporation/`; [salt.md](../salt.md) 6 S1; TODO `food/seasoning #1`
+@fails `R.cauldronEvaporation` in Creative Delight `creativedelight/salt.js` (it writes the cauldron_evaporation tables); [salt.md](../salt.md) 6 S1; TODO `food/seasoning #1`
 @reviewed 2026-11-20
 @from batches/r1113/c1_a1.qb
 @code development/creativeDelight/members/rustic/src/main development/creativeDelight/members/salt development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/loot_tables

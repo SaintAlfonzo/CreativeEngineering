@@ -49,6 +49,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SupplementariesJarItemRendererMixin", SUPPLEMENTARIES),
 			// Moonlight's ItemDisplayTile, used by the jar mixin
 			Map.entry("ItemDisplayTileAccessor", List.of("moonlight")),
+			// renamed soft fluids in saved jars and goblets (swap lists; creativedelight/members #2)
+			Map.entry("SoftFluidRenameMixin", List.of("moonlight")),
 			Map.entry("BotanistWorkbenchPotMixin", List.of("beautify")),
 			// Nether / End crops grow only in their dimension (BotanyPotDimensionMixin, botany_pots.md 3)
 			Map.entry("BotanyPotDimensionMixin", List.of("botanypots")),
@@ -143,6 +145,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SiegeUseFuseMixin", List.of("blocky_siege")),
 			// Sky mobs spawn only in loaded chunks (compat/ReadyChunks, performance-and-server #40)
 			Map.entry("CloudStorageSkySpawnMixin", List.of("cloudstorage")),
+			Map.entry("McaSpawnQueueMixin", List.of("mca")),
 			Map.entry("OreExcavationBlockHistoryMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationCommandUndoMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationHistoryMixin", ORE_EXCAVATION),
@@ -190,6 +193,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("JeiIngredientFilterAccessor", List.of("jei")),
 			Map.entry("JeiIngredientFilterMixin", List.of("jei")),
 			Map.entry("JeiStarterMixin", List.of("jei")),
+			Map.entry("JeiListElementInfoMixin", List.of("jei")),
 			Map.entry("JeiPluginCallerMixin", List.of("jei")),
 			Map.entry("JeiIngredientManagerMixin", List.of("jei")),
 			Map.entry("ArmorTrimsJeiMixin", List.of("armor_trims", "jei")),

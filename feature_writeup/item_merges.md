@@ -179,7 +179,7 @@ bricks and the 17 lamps stay.
   `salt:salt_packing` and `vintagedelight:salt_block_deconstruct` go. The Evaporator and the salt decor recipes take
   The Salt's block (swap). CD `creativedelight/salt.js` makes salt dust directly (raw rock salt -> 4, heated basin).
 - Tags: salt dust joins `#forge:salts` (The Salt's Salting craft), `#forge:dusts`, `#supplementaries:hourglass_dusts`.
-- Loot: cauldron evaporation (`kubejs/data/salt/loot_tables/cauldron_evaporation/salt_{full,level_1,level_2}.json`)
+- Loot: cauldron evaporation (`R.cauldronEvaporation` in CD `creativedelight/salt.js`)
   gives salt dust, same chances. Everything else (butcher trades, mod code) through the loot and inventory swaps.
 - Worldgen: Vintage's beach salt patch lays The Salt's raw rock salt block under its layers (owner, 2026-10-26; was
   The Salt's Salt Block, which dissolved by the sea) (set in the Vintage member's own

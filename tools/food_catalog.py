@@ -80,6 +80,7 @@ EXCLUDE_PREFIX = {
 }
 EXCLUDE = {
 	'solapplepie:lunchbox': 'food container', 'solapplepie:lunchbag': 'food container',
+	'creativedelight:netherite_lunchbox': 'food container',
 	'solapplepie:golden_lunchbox': 'food container',
 	'brewinandchewin:kippers': 'removed (creative-brewing #1)',
 }

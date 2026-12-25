@@ -3,6 +3,14 @@
 // -> salt, the Large Salt Lamp, the Salt Melt. Salt
 // is Vintage Delight's salt dust since the salt merge (food/seasoning #6, vintage_items.js); The Salt's salt only if
 // the Vintage member is off.
+var packSalt = () => global.CD.on('vintagedelight') ? global.item.salt_dust : global.item.salt_item
+
+// A cauldron of water boiled dry: 3 / 5 / 8 salt by its level (salt.md 6 S1)
+ServerEvents.highPriorityData(e => {
+	if (!global.CD) return
+	global.NCH.cauldronEvaporation(packSalt(), [3, 5, 8], e)
+})
+
 ServerEvents.recipes(e => {
 	if (!global.CD) return
 
@@ -12,7 +20,7 @@ ServerEvents.recipes(e => {
 
 	global.CD.recipes(() => {
 
-		var SALT = global.CD.on('vintagedelight') ? i.salt_dust : i.salt_item
+		var SALT = packSalt()
 
 		// ============================================================
 		// Rock salt (the salt crystals, salt:raw_rock_salt) -> salt, 4x
@@ -44,8 +52,7 @@ ServerEvents.recipes(e => {
 		R.shapeless(Item.of(i.raw_rock_salt, 4), [ROCK_SALT_BLOCK], e, 'rock_salt_from_block')
 
 		// Water -> salt, heated basin over a Rock Salt Block (kept): 1000 mB -> 2 salt (G2c, G6-11; was water alone, so
-		// water poured first into any heated basin turned to salt). Cauldron evaporation is a loot table override,
-		// kubejs/data/salt/loot_tables/cauldron_evaporation/: full 8, two thirds 5, one third 3.
+		// water poured first into any heated basin turned to salt). Cauldron evaporation is at the top of this file.
 		R.createMixing([ROCK_SALT_BLOCK, Item.of(SALT, 2)], [ROCK_SALT_BLOCK, Fluid.of(f.water, 1000)], e,
 			'rock_salt_water_salt', 'heated')
 

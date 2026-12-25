@@ -9,7 +9,7 @@
 var i = global.item
 
 ServerEvents.tags('item', e => {
-	global.tags.add(e, 'solraspberrypie:diet_log_excluded', ['#creativedelight:food_type/drink', '#creativedelight:food_type/hazard',
+	global.tags.add(e, 'solraspberrypie:diet_log_excluded', [i.t_food_drink, i.t_food_hazard,
 		'#solraspberrypie:no_diet', i.lunchbag, i.lunchbox, i.golden_lunchbox, i.netherite_lunchbox, i.cat_food, i.nugget_copper_ec,
 		i.incomplete_apple_pie, i.incomplete_bacon_sandwich, i.incomplete_cherry_pie, i.incomplete_chicken_sandwich,
 		i.incomplete_chorus_flower_pie, i.incomplete_chorus_fruit_pie, i.incomplete_egg_sandwich, i.incomplete_hamburger,

@@ -764,6 +764,12 @@ global.NCH = {
 		e.remove(id)
 	},
 
+	// true when an item tag ('#forge:tortilla', a dict key) has items; for recipes on a tag only an optional mod fills.
+	// Tags are loaded before recipes, so call it inside a recipe event.
+	tagFilled(tag) {
+		try { return Ingredient.of(String(tag)).itemIds.length > 0 } catch (err) { return false }
+	},
+
 	// "Empty array?" (plan_cb_polish.md 3, scratch r1106cbo: 77 failures on the cooking set). kubejs-immersive-engineering
 	// reads an IE output that has no "item" key through IngredientWithSize + IEApi.getPreferredStackbyMod, which throws on
 	// a tag with no items. Every output-filtered remove / replaceOutput tests every recipe's outputs, so one such recipe
@@ -781,7 +787,7 @@ global.NCH = {
 		var emptyCache = {}
 		var tagEmpty = function (t) {
 			if (emptyCache[t] === undefined) {
-				try { emptyCache[t] = !(Ingredient.of('#' + t).itemIds.length > 0) } catch (err) { emptyCache[t] = true }
+				emptyCache[t] = !global.NCH.tagFilled('#' + t)
 			}
 			return emptyCache[t]
 		}
@@ -1737,6 +1743,39 @@ global.NCH = {
 		if (fluid) json.result_fluid = { id: String(fluid.id), amount: fluid.amount }
 		if (itemOutput) json.result_item = global.NCH._itemJson(itemOutput, { allowTag: false, context: ctx + ' item output' })
 		e.custom(json).id(`${global.NCH.ns()}:stomping/${idSuffix}`)
+	},
+
+	// Cauldrons (food.md 3.23). Boiling: a filled cauldron block over heat loses one level per stepTicks; at the last level
+	// one container item takes the output. The block (its fill, levels and art) is Java: hearthandharvest:sap_cauldron is
+	// the only one. Id: <ns>:cauldron_boiling/<idOverride>.
+	//   R.cauldronBoiling(i.syrup, i.glass_bottle, global.blocks.sap_cauldron, 480, e, 'syrup')
+	cauldronBoiling(output, container, cauldron, stepTicks, e, idOverride) {
+		if (!global.has('hearthandharvest', output)) return global.NCH._skip('hearthandharvest', global.has.namespace(output))
+		if (!e) throw new Error('cauldronBoiling called without event object!')
+		var idSuffix = idOverride ?? global.NCH.toId(output, container, "boiling")
+		var ctx = 'cauldronBoiling ' + idSuffix
+		e.custom({
+			type: 'hearthandharvest:cauldron_boiling',
+			cauldron: String(cauldron),
+			container: global.NCH._itemJson(container, { countMode: 'none', context: ctx + ' container' }),
+			result: global.NCH._itemJson(output, { allowTag: false, context: ctx + ' result' }),
+			step_ticks: stepTicks
+		}).id(`${global.NCH.ns()}:cauldron_boiling/${idSuffix}`)
+	},
+
+	// Evaporation: what a heated water cauldron leaves behind (The Salt; it rolls one loot table per water level). Written
+	// in ServerEvents.highPriorityData (e = that event), which outranks every jar's tables.
+	// counts: [1 level, 2 levels, full].
+	//   R.cauldronEvaporation(i.salt_dust, [3, 5, 8], e)
+	cauldronEvaporation(output, counts, e) {
+		if (!e || typeof e.add !== 'function') throw new Error('cauldronEvaporation needs the ServerEvents.highPriorityData event')
+		if (!global.has('salt', output)) return global.NCH._skip('salt', global.has.namespace(output))
+		;['salt_level_1', 'salt_level_2', 'salt_full'].forEach((table, n) => {
+			e.add('salt:loot_tables/cauldron_evaporation/' + table + '.json', global.NCH._jsonText({
+				pools: [{ rolls: 1, bonus_rolls: 0, entries: [{ type: 'minecraft:item', name: String(output),
+					functions: [{ 'function': 'minecraft:set_count', count: counts[n] }] }] }]
+			}))
+		})
 	},
 
 	// Barbeque's Delight (Creative Delight member barbequesdelight, barbeques_delight.md 4 step 7). The port ships no recipe
