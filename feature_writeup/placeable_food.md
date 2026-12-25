@@ -219,6 +219,9 @@ Restart the game (new item_dict keys, new client script). Hover items in JEI or 
   such as the corn popsicle) come back as their food on an empty-hand right click, like the plated blocks (Display
   Delight member `InterationManager.tryTakeItemWithBareHand`; row `placeable-food #7`). Test PL-12.
 
+- **2026-12-24:** the flaxen, scarlet and goat cheese wheels are tagged placeable (`INCLUDE`); the review list drops storage blocks, jam cauldrons, hammocks
+  and wheels it caught by name (0 left). Rerun on the 2026-12-24 dump: 480 items, 365 on a coaster.
+
 - **2026-11-30:** Delightful's duplicate "Placeable" line on pies dropped (Creative Delight mixin), found by the judge of
   scratch r1130pub (CQ-TT-07). Test PL-11, queue CQ-PL-03.
 

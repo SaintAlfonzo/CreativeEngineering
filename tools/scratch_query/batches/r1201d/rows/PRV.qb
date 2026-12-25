@@ -44,3 +44,13 @@
 @fails a cached decision: the switch is read once per start, so a restart is needed
 @superseded hand check in feature_writeup/testing/user_checks.md
 
+## SQ-PRV-06 | the server refuses other mods' outside lookups at start
+@family server/load/pack
+@feature privacy
+@group A
+@reviewed 2026-12-24
+@commands boot; `grep "Outside lookups" logs/latest.log`; `grep -i "kubejs.*update\|new version" logs/latest.log`
+@pass one line "Outside lookups of other mods blocked ([privacy] blockModContacts = true)"; no KubeJS update line; Forge logs no version check
+@fails `ModContacts.install` not called from `CommonMixinPlugin`; `versionCheck` true in config/fml.toml
+shell grep -c "Outside lookups of other mods blocked" logs/latest.log
+shell ! grep -qiE "Starting version check|KubeJS.*update available" logs/latest.log

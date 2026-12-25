@@ -260,6 +260,29 @@ palette with `/exposure palette export <id> json <file>`.
 - **Rejected:** shipping each addon as its own resource pack inside the jar. Build-time merging keeps one pack
   and works the same in dev runs.
 
+### Traps when changing the port
+
+- **Client classes from common code:** never touch one, not even as a method argument type. The verifier then loads
+  `LocalPlayer` on servers.
+- **1.20+ behavior the port loses:** look for identity compares on objects built from item data (they are new on every
+  read) and for `force` or extra-overload arguments the port tool dropped.
+- **Widget focus:** 1.19.2's `setFocused` on a screen only stores the field, and `setInitialFocus` then calls
+  `changeFocus(true)`, which toggles a widget's flag off again. Any upstream widget relying on 1.20 focus needs the
+  backport screens' `moveFocus` path. Only `TextBox` is flagged: buttons and photo slots draw highlighted while
+  `isHoveredOrFocused()`, so they would stay lit after a click.
+- **Synced data with a codec over 1.19.2 `serializeToJson`** (predicates, int bounds): strip JSON nulls
+  (`BackportCodecs.withoutNulls`), or converting to NBT for the login packet throws and every player is kicked on
+  join. The stack trace is only in the server log ("Error receiving packet"). Single player and a server boot never
+  encode that packet: test with a real client joining a dedicated server.
+- **Refmaps:** the jar packs each source set's refmap from `build/tmp` and MixinGradle silently skips a missing one;
+  dev runs never show it, clients crash with "could not find any targets". `build.gradle` declares the refmap as a
+  compile output and fails the jar without it. To rebuild one:
+  `./gradlew :exposureBackport:compilePolaroidJava --rerun`.
+- **Subclassing Exposure classes from Creative Common** hits the SRG/Mojang library split; `fg.deobf` for the jar is
+  the likely way round.
+- The `-04` viewfinder fix came from a player's "mouse clicks stopped working" report; it was never proven to be that
+  player's cause.
+
 ## 5. File map
 
 - [../development/exposureBackport/README.md](../development/exposureBackport/README.md): port layout, conventions, backport layer, deviations from upstream, porting tools.

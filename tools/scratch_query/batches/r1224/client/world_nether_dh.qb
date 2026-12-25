@@ -14,7 +14,7 @@
 
 ## CQ-BUG-04 | Distant Horizons: ten teleports into the Nether and back do not crash the client (performance-and-server #8)
 @family client/world/pack
-@group own launch, Distant Horizons kept
+@group own launch, Distant Horizons kept (`serve --dh`)
 @client true
 @commands two launches, one change: A as shipped (`fast_buffer_upload` true in config/immediatelyfast.json), B with it false; in each `/execute in minecraft:the_nether run tp @s 0 70 0` and back, 10 times
 @pass performance-and-server #8: the client lives through all 10 trips (10 `NETHERTRIP n back` lines); the shell line names the launch's fast_buffer_upload value. A crashing and B clean: the setting is the cause; both clean: not reproduced, note the count; both crashing: not the setting

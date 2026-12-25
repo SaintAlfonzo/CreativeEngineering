@@ -30,7 +30,7 @@ feature reader only. Output `[cdevtest] verb=<verb> key=value ...`, every call e
   server plus its own client up together for rows that need both (`eval_client.py launch ... ownsrv=PID`, `qrun.py
   pair`); then the only JVM listed before the client launch is that server. Never kill a JVM you did not start;
   record your pids.
-- **One runner.** Claim [RUNNER.md](../../../feature_writeup/testing/RUNNER.md) before preflight and release it at the
+- **One runner.** Claim [RUNNER.md](../../../feature_writeup/testing/RUNNER.md) (`tools/scratch_query/runner.py claim | phase | release`; a drive does it itself) before preflight and release it at the
   end (B1, B7). If another session holds it, do not run: report that, and offer to wait.
 - **Scripts, probes, batch files live in `tools/`**, never only in the scratchpad (it gets wiped mid-run).
 - Process command lines only with the token redacted (CLAUDE.md). Never `pkill -f` a string in your own command line.
@@ -269,6 +269,8 @@ everything below is the default unless the prompt says otherwise.
   raspberry_pie [--family PATH] [--open] --out IDS` lists the rows across every batch (newest copy; one qrun line per
   file), and `qrerun.py IDS` turns the list into a drive plan. A family path or glob (`server/player`, `*/*/food`)
   groups rows that run alike. A plan doc may name a family or feature instead of listing row ids.
+- **Dumps**: `tools/dump_client.sh RUN --install` boots a client, runs `/dumpall full`, the recipe scan and the client dumps, and copies them to
+  `kubejs/exported` and the comparison baseline (about 12 minutes).
 - **What to run**: the scope the owner names: TODO rows (`python3 tools/todo.py find ...`; open tiers in `tests`,
   test needs in `log`), their writeup test lists, and [user_checks.md](../../../feature_writeup/testing/user_checks.md)
   lines for client rows. Write the batch (part A), `qrun.py lint BATCH` (codes in `qlint.py`; fix every E, read the W)

@@ -42,6 +42,9 @@ R.bulk('remove', [
 	[{ id: 'create_things_and_misc:brass_knife_craft' }, e],
 	[{ id: 'davebuildingmod:rec_steel_block' }, e],
 	[{ id: 'davebuildingmod:rec_steel_ingot' }, e],
+	[{ id: 'cb_microblock:microblock' }, e],
+	// netherite sheets come only from Vintage Improvements' hammering (three blows)
+	[{ id: 'minecraft:pressing/netherite_sheet' }, e],
 ]);
 
 console.log('dead recipe removal finished')

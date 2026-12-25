@@ -207,6 +207,13 @@ final class TestData {
 				if (call(r, g) instanceof Number v) nums.add(g + "=" + v);
 			}
 			if (!nums.isEmpty()) c.emit(c.line().kv("id", id).kv("part", "numbers").kv("value", String.join(",", nums)));
+			// Farmer's Delight cooking pot, Vintage Delight fermenting: the item the meal is served in
+			for (String g : CONTAINER_GETTERS) {
+				if (call(r, g) instanceof ItemStack box && !box.isEmpty()) {
+					c.emit(c.line().kv("id", id).kv("part", "container").kv("value", TestCtx.describe(box)));
+					break;
+				}
+			}
 			String rolls = rolls(r);
 			if (rolls != null) c.emit(c.line().kv("id", id).kv("part", "results").kv("value", rolls));
 			Object start = call(r, "getIngredient");
@@ -245,6 +252,28 @@ final class TestData {
 	 * cooking pot, Create processing, Vintage Delight fermenting and other getProcessingTime recipes, VTD-10). */
 	private static final String[] NUMBER_GETTERS = {"getGrowthTicks", "getGrowthModifier", "getCookTime", "getCookingTime",
 			"getProcessingDuration", "getProcessingTime"};
+	private static final String[] CONTAINER_GETTERS = {"getOutputContainer", "getContainerItemStack"};
+
+	/** getIngredients() plus what {@link #hiddenIngredients} reads: Immersive Engineering machine recipes and smithing
+	 * list nothing there. */
+	private static List<Ingredient> everyIngredient(Recipe<?> r) {
+		List<Ingredient> out = new ArrayList<>(r.getIngredients());
+		if (!out.isEmpty()) return out;
+		if (r instanceof UpgradeRecipe up) {
+			for (String f : new String[]{"f_44518_", "f_44519_"}) {
+				if (ObfuscationReflectionHelper.getPrivateValue(UpgradeRecipe.class, up, f) instanceof Ingredient g) out.add(g);
+			}
+			return out;
+		}
+		for (String f : new String[]{"input", "inputs", "additives"}) {
+			Object v = field(r, f);
+			for (Object g : v instanceof Object[] many ? many : new Object[]{v}) {
+				if (g instanceof Ingredient ing) out.add(ing);
+				else if (g != null && call(g, "getBaseIngredient") instanceof Ingredient base) out.add(base);
+			}
+		}
+		return out;
+	}
 
 	/**
 	 * Inputs of recipes whose getIngredients() is empty: vanilla smithing ({@code UpgradeRecipe} base and addition,
@@ -402,7 +431,7 @@ final class TestData {
 		for (Recipe<?> r : recipeList(c)) {
 			boolean a = false, s = false;
 			try {
-				for (Ingredient g : r.getIngredients()) {
+				for (Ingredient g : everyIngredient(r)) {
 					ItemStack[] st = g.getItems();
 					boolean hit = false;
 					for (ItemStack x : st) if (x.is(item)) hit = true;

@@ -10,7 +10,7 @@
 # worldb:  CQ-WE-39 on a copy of a seed 8675309 world (perf/runs/r1218c/world_b)
 # nodonor: UPW-02, downloads off and no Farmer's Structures donor: GAME/upstream (a link to the instance's upstream/)
 #          becomes a folder of links without that jar for this launch only, then the link is put back
-# dhA/dhB: CQ-BUG-04 with Distant Horizons kept, ImmediatelyFast's fast_buffer_upload as shipped / false
+# dhA/dhB: CQ-BUG-04 with Distant Horizons kept (serve --dh), ImmediatelyFast's fast_buffer_upload as shipped / false
 # norevive: ELB-43 without NumaRevive
 # rpcarry: CQ-RPI-94, old Raspberry Pie value 0.5 and no [fleet_footed] section in the client's copies
 cd "$(dirname "$0")/../../../.." || exit 1
@@ -57,10 +57,10 @@ for s in "${steps[@]}"; do
 			echo "$(date +%H:%M) nodonor: upstream link restored: $([ -L "$G/upstream" ] && echo yes || echo NO)"
 		fi ;;
 	dhA|dhC|dhD) echo "$B/r1224/client/world_nether_dh.qb CQ-BUG-04" > $T/dh.txt
-		chunk "$s" $T/dh.txt ;;
+		chunk "$s" $T/dh.txt --dh ;;
 	dhB) echo "$B/r1224/client/world_nether_dh.qb CQ-BUG-04" > $T/dh.txt
 		sed 's/"fast_buffer_upload": true/"fast_buffer_upload": false/' config/immediatelyfast.json > $T/immediatelyfast.json
-		chunk dhB $T/dh.txt --file "$PWD/$T/immediatelyfast.json=config/immediatelyfast.json" ;;
+		chunk dhB $T/dh.txt --dh --file "$PWD/$T/immediatelyfast.json=config/immediatelyfast.json" ;;
 	rpcarry) echo "$B/r1201d/rows/RP.qb CQ-RPI-94" > $T/rp.txt
 		awk '/^\[/{f=($0 ~ /^\[fleet_footed\]/)} !f' config/creativeelements-common.toml > $T/creativeelements-common.toml
 		chunk rpcarry $T/rp.txt "${NODH[@]}" --config config/solraspberrypie-client.toml:effects:fleetFootedFov=0.5 \

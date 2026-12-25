@@ -81,7 +81,7 @@ config, the Java dump and dev commands, and its jar is built by the root Gradle 
 - **Removed items:** hidden in JEI and given a red "REMOVED ITEM: DO NOT USE" line
   ([jeichanges.js](../kubejs/client_scripts/jeichanges.js)), stripped of every item tag, and every recipe still naming
   one can be listed by [recipe_scan.js](../kubejs/server_scripts/_lib/recipe_scan.js) (`/recipescan`, or once per
-  session at load with CEConfig `[debug.recipe_scan] runAtLoad`; off by default; feeds `todo/recipes_to_remove.txt`). The recipes themselves are removed by hand in the feature scripts.
+  session at load with CEConfig `[debug.recipe_scan] runAtLoad`; off by default). The recipes themselves are removed by hand in the feature scripts.
 
 ### 2.2 Recipe helpers (`global.NCH`, [neoCraftHelper.js](../kubejs/startup_scripts/func/neoCraftHelper.js))
 
@@ -99,6 +99,9 @@ config, the Java dump and dev commands, and its jar is built by the root Gradle 
 - **Amounts as arguments (`gear/tuning #12`):** `echoAssembly(out, base, key, e, potionA, potionB, lavaMb, potionAMb,
   potionBMb, loops)` and `dragonAssembly(out, base, key, e, potion, mb, loops, breathMb)`; each amount left undefined
   keeps the old value (250 mB fills, 1 loop).
+- **Sequence steps:** `R.steps(e, incomplete)` gives the bare steps of a sequenced assembly (press, deploy, fill, cut, vibrate, laser and the rest),
+  each already on the incomplete item; a step of a mod that is not installed is `null`. `registerIncomplete` adds the item's `global.item` key.
+  Test: `nch_test/steps_test.js`.
 - **Types covered:** vanilla (shaped, shapeless with damaged-ingredient and can-servings options, smelting, blasting,
   smoking, campfire, stonecutting, smithing), Farmer's Delight (cooking, cutting), the pack's own (`ceBaking`,
   `dragonBreathing`, `elytraDuplication`, the echo / felsic / dragon assemblies), Nock Enough Arrows fletching, Create
@@ -161,6 +164,10 @@ folders through Creative Common because KubeJS can't).
 | `/dumploot`, `/dumptrades`, `/loottuning` | loot and trades ([loot.md](loot.md), [wandering_trader.md](wandering_trader.md)) |
 | `/dumpbeenests [reset]` | measured nests per biome ([bee_nests.md](bee_nests.md)); **not** in `/dumpall` (a session that generated nothing would overwrite a measurement) |
 | `/dumpall` | runs every dump above except `/dumpbeenests` through the real dispatcher, in order (quick registry dumps first, `/dumpclimate` and `/dumpclimatecaves` last; `/dumpclimate` takes about 4.5 minutes at its 20,000-column default); a failing dump is reported and skipped |
+
+`tools/dump_client.sh RUN [--install]` does all of it on a throwaway client (`/dumpall full`, `/recipescan`, the client's `/cdevdumpnames`,
+`/cdevdumpicons` and `/dumpwinetextures`) and copies the files to `perf/runs/RUN/exported`; `--install` also to `kubejs/exported` and the
+comparison baseline. Its world has one biome, so `/dumpclimatecaves` is reported as failed there and keeps its last file.
 
 [java_guard.js](../kubejs/server_scripts/_lib/java_guard.js) `guardThrowable(fn)` catches `java.lang.Error`s that
 Rhino's `try/catch` can't (a `NoClassDefFoundError` used to kill `/dumprecipes` silently).
@@ -338,8 +345,9 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
   (`NCH.ieBottling` exists; a `createEmptying` helper doesn't), raw tag `e.add` in `equipmenttags.js` (44 lines) and
   literal entity ids in `entitytags.js` (no entity dict). See [potions.md](potions.md) F6, [archery.md](archery.md)
   F4, [mob_block_tweaks.md](mob_block_tweaks.md) F1.
-- **F10.** Open by design ([TODO](todo/todo.csv) `tooling/generators-and-tests #3`). **Removed items don't remove their recipes.** `recipe_scan.js` only lists them; each removal is by hand. Fine
-  as a design, but a removed item's recipe survives until someone acts on the list.
+- **F10.** Fixed (TODO `tooling/generators-and-tests #3`). A removed item does not take its recipes along: `/recipescan` lists them, and each is removed or
+  re-pointed by id in the feature script (`metal/metal_base_materials.js` for metals, `other/dead_recipe_removal.js` for the rest). The scan reports no
+  recipe that makes a removed item (SQ-FCB-01); `tools/dump_client.sh` runs it with every client dump. Recipes that only take one as an input stay.
 
 ### Known limits
 

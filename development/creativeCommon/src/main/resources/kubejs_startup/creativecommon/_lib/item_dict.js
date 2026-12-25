@@ -2574,7 +2574,7 @@ i.t_berries_blue = '#creativedelight:berries/blue';
 i.t_berries_purple = '#creativedelight:berries/purple';
 i.t_berries_blue_or_purple = '#creativedelight:berries/blue_or_purple'; // Mixed Berry Smoothie: the third berry
 i.t_honey_drink_sound = '#creativedelight:honey_drink_sound';           // drunk with the honey bottle sound
-i.t_brain_freeze = '#creativecommon:brain_freeze';                      // cold foods (Creative Common BrainFreeze, sweets #9)
+i.t_brain_freeze = '#creativedelight:brain_freeze';                      // cold foods (Creative Delight BrainFreeze, sweets #9)
 i.t_toxin_raw = '#creativecommon:toxin/raw';                           // raw poisonous fish: Toxin 25% (Creative Common Toxin, ocean-foods #2)
 i.t_toxin_cooked = '#creativecommon:toxin/cooked';                     // cooked or in a dish: Toxin 0.5%
 i.t_food_family_frozen = '#creativedelight:food_family/frozen';         // ice cream, popsicles, shaved ice
@@ -13085,7 +13085,17 @@ i.glowgurt              = 'berry_good:glowgurt';
 i.sweet_berry_meatballs = 'berry_good:sweet_berry_meatballs';
 i.sweet_berry_mince     = 'berry_good:sweet_berry_mince';
 
-// ===== canned_goods (41) =====
+// ===== biomancy (8) =====
+i.bloomberry          = 'biomancy:bloomberry';
+i.mob_gland           = 'biomancy:mob_gland';
+i.mob_marrow          = 'biomancy:mob_marrow';
+i.nutrient_bar        = 'biomancy:nutrient_bar';
+i.nutrient_paste      = 'biomancy:nutrient_paste';
+i.toxin_gland         = 'biomancy:toxin_gland';
+i.volatile_gland      = 'biomancy:volatile_gland';
+i.withered_mob_marrow = 'biomancy:withered_mob_marrow';
+
+// ===== canned_goods (42) =====
 i.canned_apples            = 'canned_goods:canned_apples';
 i.canned_baked_potato      = 'canned_goods:canned_baked_potato';
 i.canned_beef              = 'canned_goods:canned_beef';
@@ -13316,7 +13326,7 @@ i.pineapple_pie                = 'fruitsdelight:pineapple_pie';
 i.sweetberry_jello             = 'fruitsdelight:sweetberry_jello';
 i.sweetberry_jelly             = 'fruitsdelight:sweetberry_jelly';
 
-// ===== goldenfood (39) =====
+// ===== goldenfood (35) =====
 i.enchanted_golden_baked_potato    = 'goldenfood:enchanted_golden_baked_potato';
 i.enchanted_golden_beetroot        = 'goldenfood:enchanted_golden_beetroot';
 i.enchanted_golden_bread           = 'goldenfood:enchanted_golden_bread';

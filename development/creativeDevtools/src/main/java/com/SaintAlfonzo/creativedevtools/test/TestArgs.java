@@ -54,20 +54,31 @@ public final class TestArgs {
 		return false;
 	}
 
+	/** Quotes inside brackets are part of the value ({@code {id:"minecraft:apple"}}); outside them they group words, and
+	 * a backslash keeps a quote as text. */
 	static List<String> tokens(String raw) {
 		List<String> out = new ArrayList<>();
 		StringBuilder cur = new StringBuilder();
 		boolean quoted = false, any = false;
+		int depth = 0;
 		for (int i = 0; i < raw.length(); i++) {
 			char ch = raw.charAt(i);
-			if (ch == '"') {
+			if (ch == '\\' && quoted && i + 1 < raw.length() && raw.charAt(i + 1) == '"') {
+				if (depth > 0) cur.append(ch);
+				cur.append('"');
+				i++;
+			} else if (ch == '"') {
 				quoted = !quoted;
+				if (depth > 0) cur.append(ch);
 				any = true;
 			} else if (Character.isWhitespace(ch) && !quoted) {
 				if (any) out.add(cur.toString());
 				cur.setLength(0);
 				any = false;
+				depth = 0;
 			} else {
+				if (!quoted && (ch == '{' || ch == '[')) depth++;
+				if (!quoted && (ch == '}' || ch == ']') && depth > 0) depth--;
 				cur.append(ch);
 				any = true;
 			}

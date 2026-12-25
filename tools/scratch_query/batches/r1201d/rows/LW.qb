@@ -1,0 +1,23 @@
+# Scratch rows LW: the acknowledged log lines (feature_writeup/log_warnings.md 6). Format: tools/scratch_query/qrows.py docstring.
+
+@@section 1
+@@title LW acknowledged warnings go to their own files ([log_warnings.md](../log_warnings.md) 6)
+@@family server/load/pack
+@@feature log_warnings
+@@date 2026-12-24
+@@jars creativecommon
+@@sources feature_writeup/log_warnings.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/logack development/creativeCommon/src/main/resources/creativecommon_log_ack.txt
+
+## SQ-LW-01 | acknowledged warnings leave the main log
+@group A
+@reviewed 2026-12-24
+@commands boot; compare logs/acknowledged.log with logs/latest.log
+@pass acknowledged.log exists and holds the `for invalid dist DEDICATED_SERVER` and `defineId called for` lines; latest.log has none of the second, and one "Known, see" note for each rule that matched
+@fails `LogAcknowledger.install` too late or not called; the filter not on the root logger's appenders
+shell test -s logs/acknowledged.log && wc -l < logs/acknowledged.log
+shell grep -c "defineId called for: class" logs/acknowledged.log
+shell ! grep "defineId called for: class" logs/latest.log | grep -v "Known, see" | grep -q .
+shell grep -h "Known, see" logs/latest.log | cut -c1-160 | head -20
+shell ! grep -h "Known, see" logs/latest.log | sed -E 's/^.*Known, see/Known, see/' | sort | uniq -d | grep -q .
+look the notes name one rule each; no error or crash line is among them

@@ -235,7 +235,7 @@ look effect_steady: named Steady; effect_fire_immunity and effect_poison_immunit
 @client true
 @commands six Melon Smoothies drunk in survival within a minute, a shot after each; then the effect given by command for the icon
 @pass at the default chances (20% more per cold food within a minute, so certain by the sixth) one of six Melon Smoothies gives Brain Freeze, and it is gone 21 s later; LOOK: as the look line says (TODO sweets #9)
-@fails Common `effect/BrainFreeze` (onFinish, freeze, onLivingTick), lang `message.creativecommon.brain_freeze`
+@fails Creative Delight `food/BrainFreeze` (onFinish, freeze, onLivingTick), lang `message.creativedelight.brain_freeze`
 @from CQ-SMO-08 (user_checks.md)
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
@@ -280,16 +280,16 @@ shot drink_5
 do [{"wait": 10}, {"eat": true}, {"wait": 5}]
 do {"effects": true}
 shot drink_6
-expect READ effects creativecommon:brain_freeze amp 0
+expect READ effects creativedelight:brain_freeze amp 0
 do {"wait": 420}
-do {"effects": true, "reject": "creativecommon:brain_freeze"}
-> effect give @s creativecommon:brain_freeze 10 0
+do {"effects": true, "reject": "creativedelight:brain_freeze"}
+> effect give @s creativedelight:brain_freeze 10 0
 do {"wait": 20}
 do [{"screen": "inventory"}, {"wait": 5}]
 shot freeze_inventory hover=effect:0
 do {"screen": "close"}
 do {"wait": "jei"}
-do [{"screen": "jei_recipes:effect:creativecommon:brain_freeze"}, {"wait": 10}]
+do [{"screen": "jei_recipes:effect:creativedelight:brain_freeze"}, {"wait": 10}]
 shot jeed_brain_freeze hover=5,5
 do {"screen": "close"}
 > effect clear @s

@@ -145,6 +145,14 @@ def main(argv):
 
 	if a.cmd == 'lint':
 		return cmd_lint(a.changed, path)
+	if a.cmd in ('add', 'set', 'log', 'move'):
+		# read, edit and write under one lock, so parallel sessions never drop each other's edits (process #15)
+		with table_io.locked(path):
+			return run(a, path)
+	return run(a, path)
+
+
+def run(a, path):
 	rows = tr.load(path)
 
 	if a.cmd == 'families':

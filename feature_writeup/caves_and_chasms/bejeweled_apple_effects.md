@@ -90,7 +90,7 @@ Written 2026-12-06 for plan_caves_and_chasms.md, decision D19/R36, updated 2026-
 | `brewinandchewin:intoxication` | Intoxication | harmful | no |  |
 | `brewinandchewin:tipsy` | Tipsy | neutral | no |  |
 | `createaddition:shocking` | Shocked | harmful | no | pack-dropped, already excluded (harmful or remapped) |
-| `creativecommon:brain_freeze` | Brain Freeze | harmful | no |  |
+| `creativedelight:brain_freeze` | Brain Freeze | harmful | no |  |
 | `creativecommon:shocked` | Shocked | harmful | no |  |
 | `everythingcopper:copper_poisoning` | Copper Poisoning | harmful | yes |  |
 | `flesh_that_hates:shake` | Shake | neutral | no |  |

@@ -61,6 +61,12 @@ Borderline rows left to the content phase (move here if wanted): `creative-compa
 - A8: `creative-compat-publish #64`: the temp icon is a copy of the Cob Pipe item texture (texture rule: copy only),
   with a `sources.csv` row, left as a file for the owner to trace.
 - A9: `gameplay/blockrunner #8`: CQ-VH-02 is treated as a test fault first; fix the row, then rerun.
+- A10: `privacy #3`: outside lookups with no switch of their own (update checks, supporter lists, address and weather
+  lookups) are refused by a new Creative Common switch, `[privacy] blockModContacts` (default on). Lookups a player
+  starts, skins and Mojang's session servers stay on. List: [privacy.md](privacy.md) 4.2.
+- A11: `tooling/generators-and-tests #11`: foods new since the last dump were typed by hand after their closest
+  neighbors (scones baked; muffins, donut and cookie sweet; Biomancy glands and withered marrow hazard; nutrient bar
+  handheld; tofu and nutrient paste ingredient; soul sprout special).
 
 ## Order
 

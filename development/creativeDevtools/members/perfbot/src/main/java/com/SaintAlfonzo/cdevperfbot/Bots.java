@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
@@ -87,6 +88,10 @@ final class Bots {
 		GameType mode = dead.gameMode.getGameModeForPlayer();
 		remove(name);
 		BotPlayer bot = spawn(server, name, level, x, Math.max(y, level.getMinBuildHeight() + 2), z, mode);
+		// a real death makes a new player that takes over the old one's data: PlayerEvent.Clone (mods copy their
+		// capabilities there) and PlayerRespawnEvent, which a plain login never fires
+		bot.restoreFrom(dead, false);
+		ForgeEventFactory.firePlayerRespawnEvent(bot, false);
 		bot.setHealth(bot.getMaxHealth());
 		if (log != null) log.mark("bot_respawned:" + name);
 	}

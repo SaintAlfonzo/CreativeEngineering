@@ -60,6 +60,9 @@ public class CreativeCommon
 	public CreativeCommon() {
 		// the pack's config rule, if the mixin plugin did not run it already (config/PackConfigApply; R4)
 		com.SaintAlfonzo.creativecommon.config.PackConfigApply.applyOnce();
+		// update checks and other lookups mods make by themselves (privacy.md 4.2); some run in a constructor
+		com.SaintAlfonzo.creativecommon.privacy.ModContacts.install();
+		com.SaintAlfonzo.creativecommon.logack.LogAcknowledger.install();
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modEventBus.addListener(this::commonSetup);
 		// T5 loading stage marks (perf.md 3.9); first, so "mods constructing" is as early as this mod gets
@@ -90,8 +93,6 @@ public class CreativeCommon
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.MagicResistanceEffect.class);
 		// Wither Immunity (the MobEffect is KubeJS, effects/wither_immunity.js; TODO food-tuning #47)
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.WitherImmunityEffect.class);
-		// Brain freeze (the MobEffect is KubeJS, effects/brain_freeze.js; [brain_freeze]; TODO sweets #9)
-		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.BrainFreeze.class);
 		// Shocked (the MobEffect is Java, effect/Shocked; [shocked]; TODO effects #29 to #31)
 		com.SaintAlfonzo.creativecommon.effect.Shocked.register(modEventBus);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.Shocked.class);

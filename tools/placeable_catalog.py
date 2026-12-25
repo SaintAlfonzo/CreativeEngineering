@@ -72,8 +72,14 @@ PACK_COASTER_DIR = INSTANCE / 'development/creativeBrewing/src/main/resources/as
 # Block classes that make a non-edible block item a placed food (same words as dump_food.js FOOD_BLOCK).
 FOOD_BLOCK = re.compile(r'(Cake|Feast|Pie|Pizza|Pudding|Sandwich|Roast|Platter|Food)')
 # Wider net, only used to list non-edible block items for review (dump mode).
-FOOD_BLOCK_WIDE = re.compile(r'(Cheese|Wheel|Bottle|Jelly|Jam|Popcorn|Nachos|Ham|Chicken|Medley|Rice|Bread|Loaf|'
+FOOD_BLOCK_WIDE = re.compile(r'(Cheese|Bottle|Jelly|Jam|Popcorn|Nachos|Ham(?!mock)|Chicken|Medley|Rice|Bread|Loaf|'
 							 r'Tart|Cookie|Wine|Drink|Booze)')
+# Looked at and not placed food: crops, storage blocks, jam and jelly building blocks, filled cauldrons, unripe cheese,
+# torches and wine furniture; and what the live dump lists for a word in its id (hammocks, cog, crushing and water wheels).
+REVIEW_IGNORE = re.compile(r'^(farmersdelight:(rice|rice_bale|wild_rice)|fruitsdelight:\w+_(jelly_block|jello_cauldron|jelly_cauldron)|'
+						   r'upgrade_aquatic:(\w+_jelly_torch|mulberry_jam_block)|vinery:\w*wine_(rack|box)\w*|'
+						   r'architects_palette:bread_block|create_central_kitchen:\w+_jam_bucket|vintagedelight:\w+_(cauldron|jam_block)|'
+						   r'\w+:unripe_\w+_cheese_wheel|comforts:hammock_\w+|\w+:\w*(cog|crushing_|water_)wheel)$')
 PLANT = re.compile(r'(Crop|Bush|Vine|Stem|Sapling|GrowingPlant|Flower|Mushroom|Fungus)')
 
 # Item classes whose place() only runs while sneaking.
@@ -95,6 +101,9 @@ INCLUDE = {
 	'corn_delight:popcorn_box': 'feast-style box, serves caramel popcorn',
 	'corn_delight:nachos_block': 'feast, serves nachos bowls',
 	'vintagedelight:cheese_mold': 'placed to fill with curds and ripen a wheel (VTD-25, tooltips #24)',
+	'brewinandchewin:flaxen_cheese_wheel': 'cheese wheel block, cut with a knife into wedges',
+	'brewinandchewin:scarlet_cheese_wheel': 'cheese wheel block, cut with a knife into wedges',
+	'hearthandharvest:goat_cheese_wheel': 'cheese wheel block, cut with a knife into wedges',
 }
 # Never tagged (id or 'ns:prefix*' -> reason).
 EXCLUDE = {
@@ -323,7 +332,7 @@ def review_candidates(block_items, rows):
 				and not excluded(item_id) and names and not any(FOOD_BLOCK.search(n) for n in names)
 				and not PLANT.search(names[0])):
 			seen.append((item_id, names[0]))
-	return sorted(set(seen))
+	return sorted(s for s in set(seen) if not REVIEW_IGNORE.match(s[0]))
 
 
 def dd_gaps(rows, dd, installed):

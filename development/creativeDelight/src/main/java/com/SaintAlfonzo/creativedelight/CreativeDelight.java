@@ -166,6 +166,8 @@ public class CreativeDelight {
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.compat.CornDelightCompat.class);
 		}
 		// Torches light campfires and the "placed unlit" campfire tooltip ([campfire], plan_post_scratch_1115 G3, G7.8).
+		// Brain freeze (the MobEffect is KubeJS, kubejs_startup/creativedelight/brain_freeze.js; [brain_freeze])
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.BrainFreeze.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.campfire.CampfireTorch.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.campfire.CampfireEnd.class);
 		// Canopy-proof wild crop heightmap ([worldgen] wildCropCanopyProofHeightmap, E2): tag cache cleared on tag reload.

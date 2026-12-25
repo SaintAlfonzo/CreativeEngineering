@@ -186,6 +186,22 @@ when the block takes no action (reply `use <result> item`). **Loading Protection
 every bot is exempt one tick after it spawns: a HIGHEST-priority login listener puts the bot one block above its target
 before that mod records the login spot, so the spawn teleport counts as a move (the mod is not read or patched).
 
+`close NAME` closes the menu a use opened, as Escape does (reply `closed=<menu class>`, or `closed=none`).
+
+**How a bot differs from a real player** (`BotPlayer` extends `ServerPlayer`; checked against the code). A test that
+rests on a row marked "no" needs a real client.
+
+| Behavior | Bot |
+|---|---|
+| Class checks | the same: mods look with `instanceof ServerPlayer` / `Player`. An exact `getClass() == ServerPlayer.class` check misses a bot; only Blueprint's `PredicateAttackGoal` and It Takes a Pillage's `ShieldGoal` have one |
+| Movement, fall damage, item use, attack cooldown | yes, driven by the server tick (`doTick`, `checkFallDamage`, `moveto`, `useitem`) |
+| Death | logged in again at the same spot; its data goes through `restoreFrom`, so `PlayerEvent.Clone` and the respawn event fire. No death screen and no walk back to a bed or anchor |
+| Teleport answers | yes (`ack`, default on) |
+| Menus | opened by a use, closed only by `close` |
+| Mod channels | none, unless told with `channel` |
+| Move packets | no: a mixin on `handleMovePlayer` (the Shocked lock) or an anti-cheat check never sees a bot |
+| Anything client-side (key presses, screens, toasts, sounds, particles, rendering) | no |
+
 **Creative Compat reload** (plan_post_scratch_1115b.md E2; registered only when `creativecompat` is loaded, classes in
 `creativedevtools/compat/`): `/cdevreload compat` (server, permission 3) and `/cdevreloadclient compat` (client
 command, the client's own config; registered on a client only) call `CompatConfigReload.reload()` and print

@@ -44,7 +44,7 @@ public final class CommonConfig {
 	public static final MagicResistance MAGIC_RESISTANCE;
 	public static final Tooltips TOOLTIPS;
 	public static final Privacy PRIVACY;
-	public static final BrainFreezeConfig BRAIN_FREEZE;
+	public static final Logging LOGGING;
 	public static final ShockedConfig SHOCKED;
 	public static final LavaConfig LAVA;
 	public static final ChunkSaveConfig CHUNK_SAVE;
@@ -78,8 +78,8 @@ public final class CommonConfig {
 		TOOLTIPS = new Tooltips(builder);
 		// [privacy]: unsigned chat on a dedicated server (feature_writeup/privacy.md 4.2)
 		PRIVACY = new Privacy(builder);
-		// [brain_freeze]: cold foods eaten close together (effect/BrainFreeze, TODO sweets #9, feature_writeup/smoothies.md 3)
-		BRAIN_FREEZE = new BrainFreezeConfig(builder);
+		// [logging]: known warnings to a file of their own (logack/LogAcknowledger, feature_writeup/log_warnings.md 11)
+		LOGGING = new Logging(builder);
 		// [shocked]: the Shocked effect and its sources (effect/Shocked, TODO effects #29 to #31)
 		SHOCKED = new ShockedConfig(builder);
 		// [lava]: movement in lava, Lava Swimmer (effect/LavaMovement, TODO items/item-physics #7)
@@ -283,18 +283,39 @@ public final class CommonConfig {
 		}
 	}
 
-	/** {@code mixin/DedicatedServerUnsignedChatMixin}: chat signing on a dedicated server (feature_writeup/privacy.md 4.2). */
+	/** Chat signing on a dedicated server ({@code mixin/DedicatedServerUnsignedChatMixin}) and other mods' outside
+	 * lookups ({@code privacy/ModContacts}); feature_writeup/privacy.md 4.2. */
 	public static final class Privacy {
 		public final ForgeConfigSpec.BooleanValue acceptUnsignedChat;
+		public final ForgeConfigSpec.BooleanValue blockModContacts;
 
 		private Privacy(ForgeConfigSpec.Builder b) {
-			b.comment("Chat signing (dedicated server).").push("privacy");
+			b.comment("Chat signing (dedicated server) and outside lookups by other mods.").push("privacy");
 			acceptUnsignedChat = b.comment(
 					"true: the server lets players join without a chat signing key, whatever enforce-secure-profile says in",
 					"server.properties. Needed for the pack's clients, which hold no key ([privacy] blockMojangReporting in",
 					"creativecommon-client.toml). false: server.properties decides. Read at each login."
 			).define("acceptUnsignedChat", true);
+			blockModContacts = b.comment(
+					"true: update checks, supporter lists and IP or weather lookups that other mods make by themselves are",
+					"refused, as if offline. Nothing a player starts (music links, pastes) is blocked. Read at game start."
+			).define("blockModContacts", true);
 			b.pop(); // privacy
+		}
+	}
+
+	/** {@code logack/LogAcknowledger}; read from the file at game start ({@code util/EarlyConfig}). */
+	public static final class Logging {
+		public final ForgeConfigSpec.BooleanValue routeAcknowledged;
+
+		private Logging(ForgeConfigSpec.Builder b) {
+			b.comment("The game log.").push("logging");
+			routeAcknowledged = b.comment(
+					"true: warnings known to be harmless go to logs/acknowledged.log, ones being worked on to",
+					"logs/in_progress.log, and latest.log keeps one note for each. false: everything stays in latest.log.",
+					"Read at game start."
+			).define("routeAcknowledged", true);
+			b.pop(); // logging
 		}
 	}
 
@@ -494,47 +515,6 @@ public final class CommonConfig {
 			).define("negatedEffectTicks", "minecraft:poison, minecraft:wither");
 
 			b.pop(); // magic_resistance
-		}
-	}
-
-	/**
-	 * Brain freeze ({@code effect/BrainFreeze}, TODO sweets #9, feature_writeup/smoothies.md section 3): every cold food
-	 * ({@code #creativecommon:brain_freeze}) eaten within {@code windowSeconds} of the one before rolls; the n-th roll in
-	 * a row hits at n x {@code chanceStep}. A hit gives the Brain Freeze effect for the n-th entry of {@code lengths}
-	 * (the last entry from then on) and resets the count. Read live.
-	 */
-	public static final class BrainFreezeConfig {
-		public final ForgeConfigSpec.BooleanValue enabled;
-		public final ForgeConfigSpec.IntValue windowSeconds;
-		public final ForgeConfigSpec.DoubleValue chanceStep;
-		public final ForgeConfigSpec.ConfigValue<List<? extends Integer>> lengths;
-
-		private BrainFreezeConfig(ForgeConfigSpec.Builder b) {
-			b.comment(
-					"Brain freeze: cold foods (item tag creativecommon:brain_freeze: smoothies, ice cream, popsicles,",
-					"shaved ice, cold milkshakes, ice cubes) eaten close together can freeze the player: the powdered",
-					"snow overlay and freeze damage while the Brain Freeze effect lasts, and a blue line above the hotbar."
-			).push("brain_freeze");
-
-			enabled = b.comment("Roll for brain freeze at all.").define("enabled", true);
-
-			windowSeconds = b.comment(
-					"A cold food eaten within this many seconds of the previous cold food rolls; a longer gap starts",
-					"the count again."
-			).defineInRange("windowSeconds", 60, 1, 3600);
-
-			chanceStep = b.comment(
-					"Chance of the first roll in a row; each further roll in the window adds this much again",
-					"(0.2: 20%, 40%, 60%, 80%, 100%)."
-			).defineInRange("chanceStep", 0.2, 0.0, 1.0);
-
-			lengths = b.comment(
-					"Brain freeze length in seconds by the number of rolls up to and including the hit: the first",
-					"entry for a hit on the first roll, the second for the second roll, and so on; the last entry",
-					"covers every later roll. A hit resets the count."
-			).defineList("lengths", List.of(5, 8, 11, 14, 20), o -> o instanceof Integer n && n > 0 && n <= 3600);
-
-			b.pop(); // brain_freeze
 		}
 	}
 

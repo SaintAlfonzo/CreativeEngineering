@@ -76,6 +76,15 @@ a long javadoc with the investigation; this file summarises.
   hidden client resource pack (Compat `banners/BannerPatternPack`, [creative_compat.md](creative_compat.md) 6.3).
   `BannerPatternAtlasCompat` stitches them into the block atlas; the two mixins use the mod's own texture when it
   exists and the generated one otherwise.
+- **How the two mods look patterns up** (read before touching the mixins):
+  - Bedspreads builds `bedspreads:entity/<pattern namespace>/<path>`; its bundled art is a plain relocation of the
+    banner sprite. Customizable Elytra builds `customizableelytra:entity/elytra_banner(_low)/<path>`, dropping the
+    pattern's namespace (two mods' patterns with one path collide); its 128x64 art is reshaped for the wings, so the
+    mixin substitutes only when the mod's own texture is missing.
+  - Both draw from the block atlas, not `Sheets.BANNER_SHEET`, so a fallback texture resolves only if
+    `BannerPatternAtlasCompat` stitched it.
+  - The build turns the mixin target validator off: a wrong selector or a `static` mismatch on a handler fails only at
+    launch.
 
 ### 2.3 Create: Dreams & Desires drill and saw crash
 
@@ -414,6 +423,20 @@ works). Every other character types normally; holding `/` still repeats as in va
 Every entry above is a Creative Common mixin or class except 2.6 (KubeJS tag script), 2.14 (exposureBackport) and 2.27 (config only). Mixins on
 mod classes use `remap = false` with the mod's own names; mixins on vanilla classes use SRG names (the pack runs
 reobfuscated with no refmap).
+- **Adding or changing armor icons** (`DetailArmorBarCompat.register()`, one line per set):
+  - The color is a plain RGBA tint; alpha is divided by 100, so values above 100 are opaque.
+  - Sheet `armor_bar.png` full-icon x: netherite 9, diamond 27, turtle 45, iron / default 63, chainmail 81, gold 99,
+    leather 117 (dyed); half icons sit 9 px to the left. `recolor()` tints the iron icon.
+  - A custom sheet needs a blank 9x9 tile for the outline offsets: the outline is drawn every frame from the same sheet,
+    so pointing it at a glyph ghosts it. The bespoke sheets are 27x9 with the blank tile at (18, 0), in the jar's
+    `textures/gui/`.
+  - Dyeable sets (Immersive Armors divine and robe, leather goggle helmet) use the dyed path, not a flat color.
+    Everything Copper has no "waxed" armor items despite the lang keys. Create's goggles are not armor.
+  - Mods whose armor uses a real vanilla `ArmorMaterials` value were all covered by a scan of every jar (Create Goggles
+    was the only extra); repeat it only for added or updated mods.
+  - `ArmorOverflowRenderer` listens to the same overlay event as Detail Armor Bar at `LOWEST` with
+    `receiveCanceled = true`, reads its private `getArmorPoints` through an invoker, draws the topmost row first, and
+    duplicates its row 0 Y position (an update can shift it a few pixels, not crash).
 
 ## 4. Limits and decisions
 

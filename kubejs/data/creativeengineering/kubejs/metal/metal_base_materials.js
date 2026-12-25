@@ -64,7 +64,18 @@ R.bulk('remove', [
 	[{ id: 'vintageimprovements:rolling/steel_ingot' }, e],
 	[{ id: 'vintageimprovements:rolling/steel_plate' }, e],
 	[{ id: 'vintageimprovements:rolling/uranium_ingot' }, e],
+	[{ id: 'createaddition:pressing/electrum_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/aluminum_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/cast_iron_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/constantan_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/lead_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/nickel_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/silver_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/uranium_ingot' }, e],
 ]);
+
+// Create's electrum mix gives Immersive Engineering's ingot, the one every other recipe uses
+R.replaceOutput({ id: 'createaddition:mixing/electrum' }, i.electrum_ingot, i.ingot_electrum, e);
 
 // ############################## Copper ##############################
 

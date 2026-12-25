@@ -1,0 +1,27 @@
+# Client dump boot (tools/dump_client.sh): every dump the generators and the move-diff harness read, with English names.
+# The files land in GAME/kubejs/exported; the script copies them.
+# The last three are client commands: typed in the chat screen, since a sent command goes to the server.
+# The capture world has one biome, so /dumpclimatecaves has nothing to sample and counts as failed there; its file
+# comes from a normal world (`--world-src`).
+
+@@section 1
+@@title Dumps on a throwaway client
+@@family client/load/pack
+@@feature pack_tooling
+
+## CQ-DMP-01 | /dumpall full and the client dumps
+@group client
+@commands `/dumpall full`, `/recipescan`, `/cdevdumpnames`, `/cdevdumpicons`, `/dumpwinetextures`
+@pass every server dump ok; the three client dumps report their file
+@fails a dump named in the `failed:` list threw: its line is above it in the log
+> dumpall full
+waitlog \[dumpall\] \d+/\d+ ok in 1500
+> recipescan
+waitlog \[recipe_scan\] Scan complete 120
+do [{"screen": "close"}, {"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"type_into": {"class": "EditBox", "n": 0}, "text": "/cdevdumpnames", "enter": true}, {"wait": "20"}]
+waitlog \[cdevdumpnames\] .*ms\) 300
+do [{"screen": "close"}, {"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"type_into": {"class": "EditBox", "n": 0}, "text": "/cdevdumpicons", "enter": true}, {"wait": "20"}]
+waitlog \[cdevdumpicons\] .*ms\) 600
+do [{"screen": "close"}, {"press": "key.chat"}, {"wait": "screen:ChatScreen"}, {"type_into": {"class": "EditBox", "n": 0}, "text": "/dumpwinetextures", "enter": true}, {"wait": "20"}]
+sleep 5
+look the dumpall line names no failed dump but dumpclimatecaves

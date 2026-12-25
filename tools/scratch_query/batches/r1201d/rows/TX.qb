@@ -574,6 +574,49 @@ expect verb=floating .*done=1
 reject Exception|\tat
 look efb_judge 'under: N starts' matches the verb's starts= and ids; floating hits are real sand/gravel over air
 
+## SQ-TX-24 | a killed bot goes through the clone and respawn events, and a bot can close a menu
+@family server/player/pack
+@reviewed 2026-12-24
+@group A
+@commands `pbot spawn A`; a named item in its inventory with keepInventory off and on; `kill A`; `pbot use A` on a chest, then `pbot close A` twice
+@pass after `kill` the bot is back with full health and, with keepInventory, its item; `pbot close` prints `closed=ChestMenu`, then `closed=none`; the server keeps running
+@fails `Bots.respawn` (restoreFrom, firePlayerRespawnEvent): a mod's Clone handler throws on a bot; `BotTestVerbs` close
+> forceload add 944 896 975 911
+> execute unless entity A run pbot spawn A 960 -60 900 minecraft:overworld survival
+sleep 3
+> gamerule keepInventory true
+> pbot inv A set 0 minecraft:diamond 3
+> kill A
+sleep 5
+> cdevtest player A
+> pbot inv A get
+> setblock 962 -60 900 minecraft:chest
+> pbot use A 962 -60 900
+> pbot close A
+> pbot close A
+> gamerule keepInventory false
+> setblock 962 -60 900 minecraft:air
+expect verb=player name=A .*health=20
+expect verb=pbot.inv .*minecraft:diamond
+expect verb=pbot.close bot=A closed=ChestMenu
+expect verb=pbot.close bot=A closed=none
+reject Exception|\tat
+
+## SQ-TX-25 | cdevtest arguments keep the quotes of an item's data, and recipe details show containers
+@family server/load/pack
+@reviewed 2026-12-24
+@group A
+@commands `cdevtest nbt minecraft:potion{Potion:"minecraft:swiftness"}`; `cdevtest rdetail farmersdelight:cooking/apple_cider part=container`; `cdevtest uses immersiveengineering:ingot_steel`
+@pass `potion=minecraft:swiftness` with double quotes in the item data; the container of a Cooking Pot recipe is a glass bottle; `uses` lists Immersive Engineering machine recipes
+@fails `TestArgs.split` (quotes in brackets); `TestData` container part, `everyIngredient`
+> cdevtest nbt minecraft:potion{Potion:"minecraft:swiftness"}
+> cdevtest rdetail farmersdelight:cooking/apple_cider part=container
+> cdevtest uses immersiveengineering:ingot_steel
+expect verb=nbt item=minecraft:potion .*potion=minecraft:swiftness
+expect verb=rdetail .*container.*minecraft:glass_bottle
+expect verb=uses .*id=immersiveengineering:(metalpress|crusher|arcfurnace|blueprint|bottling)/
+reject Exception|\tat
+
 ## CQ-TXR-01
 @group client
 @commands Devtools build and Compat build in the client's mods (the capture runner's game dir or `eval_client.py`): in chat `/cdevreloadclient compat` after editing the client's `creativecompat-common.toml` `[surface.wthit] passThrough = false` with `sed -i`

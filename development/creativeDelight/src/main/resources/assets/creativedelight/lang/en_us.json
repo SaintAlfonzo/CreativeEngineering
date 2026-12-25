@@ -1,4 +1,7 @@
 {
+  "effect.creativedelight.brain_freeze": "Brain Freeze",
+  "effect.creativedelight.brain_freeze.description": "Frozen as if in powdered snow: the frost overlay, slower movement and freeze damage while it lasts. Cold foods eaten within a minute of each other can cause it; each one raises the chance, and a hit resets it.",
+  "message.creativedelight.brain_freeze": "Brain freeze!",
   "creativedelight.wthit.crop_harvestable": "(Harvestable)",
   "creativedelight.kettle.tank.empty": "Empty",
   "creativedelight.kettle.tank.level": "%s: %s / %s",

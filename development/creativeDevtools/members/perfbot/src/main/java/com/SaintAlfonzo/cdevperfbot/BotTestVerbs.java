@@ -171,6 +171,14 @@ final class BotTestVerbs {
 					out.emit(out.line().kv("bot", bot.getGameProfile().getName()).kv("shift", bot.isShiftKeyDown()));
 				})))));
 
+		// a bot has no client to close a screen, so an opened menu stays its containerMenu
+		root.then(Commands.literal("close").then(name()
+				.executes(exec.apply("close").apply((c, bot, out) -> {
+					String menu = bot.containerMenu == bot.inventoryMenu ? "none" : bot.containerMenu.getClass().getSimpleName();
+					bot.doCloseContainer();
+					out.emit(out.line().kv("bot", bot.getGameProfile().getName()).kv("closed", menu));
+				}))));
+
 		root.then(Commands.literal("look").then(name().then(Commands.argument("yaw", FloatArgumentType.floatArg())
 				.then(Commands.argument("pitch", FloatArgumentType.floatArg(-90f, 90f))
 						.executes(exec.apply("look").apply((c, bot, out) -> {

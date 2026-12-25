@@ -8,7 +8,7 @@
 @@feature fixes_compat
 @@date 2026-10-28
 @@sources feature_writeup/fixes_compat.md
-@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FallingBlockWaterSplashMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java#FallingBlockWaterSplash
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/FallingBlockWaterSplashMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java#FallingBlockWaterSplash
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java
 @@text
 @@text Creative Common 1.1.03 (`FallingBlockWaterSplashMixin`, client list). Client only: a dedicated server cannot show it. Needs the

@@ -103,6 +103,11 @@ old Ice Resistance bottles load as Frost Immunity. Test: CSW-13 ([cold_sweat.md]
 | Fungi Delight (port, 2026-10-23) | truffle + awkward -> Burrowing 3:00; redstone -> 8:00; glowstone -> Burrowing II 1:30. Registered in the port's Java as vanilla `PotionBrewing` mixes, not Forge brewing recipes, so the stand, Create Automatic Brewing, both mixers, bottling, splash / lingering, the potion buckets and tipped arrows all see them. Burrowing: shovel-mineable blocks break 1.5x (I) / 2x (II) faster. Weak Stomach (harmful, from inky caps and durian) has no potion | upstream used `BrewingRecipeRegistry`, which the mixers miss ([fungi_delight.md](fungi_delight.md) 5.1.4) |
 | Buzzier Bees / vanilla | four-leaf clover + awkward -> Luck, redstone -> long; silverfish bottle + awkward -> Unluck, redstone -> long | Luck had no brew. Reagent marked "TODO: better/magic ingredient" (`potions.js` line 86). Out of date: Buzzier Bees already brews Luck from the clover and lengthens Bad Luck, so rows 1, 2 and 4 are duplicates; only silverfish -> Bad Luck is new ([effects.md](effects.md) F6) |
 
+Alex's Mobs was the only mod found whose potions couldn't be modified as splash or lingering (audit of every brew):
+Quark, Buzzier Bees and PuzzlesLib mods use `PotionBrewing` mixes, Geode Plus's `IBrewingRecipe` keeps the bottle type,
+and SecurityCraft, Botania's Brewery and MineColonies potions are not stand brewing. Create's mixer also reads Forge
+recipes, but only `instanceof BrewingRecipe` (Alex's Mobs' are, Geode Plus's are not).
+
 ### 2.4 Machines
 
 | Machine | What it does | Batch | Set up by |
@@ -171,6 +176,28 @@ line 66). Potion buckets and tipped arrows on these machines: [potion_buckets.md
   pulled in by a one-line datapack recipe, so the sub-recipes are real `RefineryRecipe`s the Refinery and JEI see.
 - **JEI categories:** registered in `DragonBreathingJEI` (the pack's JEI plugin); each swaps its IE parent's private
   `type` field by reflection. `JEIHelperMixin` filters the same recipes out of IE's own pages.
+
+### 3.1 Traps when changing these mixins and scripts
+
+- **kubejs-immersive-engineering intercepts every `immersiveengineering:*` recipe,** raw JSON included. A by-id
+  `"fluid"` input throws and the recipe silently fails to register, so KubeJS recipes use fluid tags (the by-id form
+  of `FluidTagInputMixin` is for jar data). Unknown keys and `nbt` sub-keys survive, but the mixer schema strips NBT
+  off a fluid `result`: such recipes are built in Java (the IE Mixer's lava vision). IE reads a fluid result's `tag` as
+  an SNBT string.
+- **`JEIHelperMixin` redirects:** the slice needs `ordinal = 0`, or it also catches IE's later `getFiltered` calls, the
+  cast throws and every IE JEI page after the Refinery disappears. The handler is non-static (like its target) and
+  keeps the `JEIHelper` receiver parameter; otherwise the required mixin config fails and the game crashes at JEI setup.
+- **IE fluid slot tooltips:** the Refinery's two input slots have no `addTooltipCallback`, so that mixin redirects
+  `addIngredients` for them; the other categories redirect `addTooltipCallback`.
+- **IE Refinery inputs** match in either tank order.
+- `immersiveengineering:potion` fluid is neither produced nor consumed; IE's chemthrower potion spray and potion bullets
+  still work (shared fluid tag, items).
+- If the log says `Automatic Brewing: rebuild FAILED` (reflection blocked), the fallback is a Creative Common
+  `@Invoker` on `createRecipes` / `sortRecipesByItem`.
+- **No refmap in Creative Common:** `@Accessor` on a Minecraft field fails the annotation processor; read
+  `POTION_MIXES` / `CONTAINER_MIXES` by reflection with the SRG name.
+- **Rhino in `potions.js`:** a Java class object is `X.__javaObject__`, not `X.class`, and a `const` inside a `try`
+  throws "redeclaration of var" (use a function-scoped `var`). Either one silently kills the whole `postInit` block.
 
 ## 4. Limits and decisions
 

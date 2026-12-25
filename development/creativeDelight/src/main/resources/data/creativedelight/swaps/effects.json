@@ -1,0 +1,8 @@
+{
+  "_comment": "Effects moved here from Creative Common (feature_writeup/smoothies.md 3). Never prune.",
+  "replaces": {
+    "creativedelight:brain_freeze": [
+      "creativecommon:brain_freeze"
+    ]
+  }
+}

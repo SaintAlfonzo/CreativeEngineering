@@ -2,7 +2,6 @@
 # Columns: check, regex matched against the check output, reason, date added (yyyy-mm-dd). Entries older than 30 days warn.
 check,regex,reason,date
 test_crop_growth,UNKNOWN: hearthandharvest:hops_vine,Hops vine has no crop growth rule; tracked as largecontent/mod-additions #64 (WTHIT growth line),2026-11-16
-queue_rows,"SQ-SMK-31: dead id: moremooblooms:moobloom not in the entity dump\n(baseline[^\n]*\n)?qrowlint: \d+ file\(s\), 1 error\(s\)",More Mooblooms renamed to moremooblooms (plan_rules_fixes.md section 14); the entity dump in kubejs/exported is older than the rename. Remove after the next /dumpall,2026-11-17
 tab_indent,tools/scratch_query/cmp_mixin_check\.py: \d+ lines with space indent[^\n]*\ntab_indent: 1 files to convert,Another session's committed scratch probe (84376945); left to its owner. Matches only while it is the sole tab_indent file,2026-11-22
 spelling_docs,todo\.csv:\d+: Initialising -> Initializing,room-for-two-fork #1 log quotes the upstream Room for Two log line verbatim; log field not editable via todo.py,2026-12-07
 optional_ref_audit,\[loot\] creativeLoot: development/creativeLoot/src/main/resources/data/creativeloot/loot_tables/chests/cold_equipment\.json,"cold_equipment.json names items of alexsmobs, cold_sweat, immersive_armors and wardrobe directly (loot-tables #4); needs a one-item-table split into packs/ per mod, which is not done yet. Open follow-up",2026-12-11

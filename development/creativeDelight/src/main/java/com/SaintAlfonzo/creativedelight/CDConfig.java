@@ -90,7 +90,7 @@ public final class CDConfig {
 	 * file when Forge corrects it.
 	 */
 	public static final String COMMON_FILE = "creativecommon-common.toml";
-	public static final List<String> COMMON_SECTIONS = List.of("bees");
+	public static final List<String> COMMON_SECTIONS = List.of("bees", "brain_freeze");
 
 	public static final ForgeConfigSpec SPEC;
 	public static final CropGrowth CROP_GROWTH;
@@ -107,6 +107,7 @@ public final class CDConfig {
 	public static final ForgeConfigSpec.BooleanValue WILD_CROP_CANOPY_PROOF;
 	public static final Cfb CFB;
 	public static final Bees BEES;
+	public static final BrainFreezeConfig BRAIN_FREEZE;
 	public static final ShippingBin SHIPPING_BIN;
 	public static final RabbitTrap RABBIT_TRAP;
 	public static final Incubation INCUBATION;
@@ -203,6 +204,8 @@ public final class CDConfig {
 		INCUBATION = new Incubation(b);
 		// [bees]: from creativecommon-common.toml (wave 2 carve, COMMON_SECTIONS)
 		BEES = new Bees(b);
+		// [brain_freeze]: from creativecommon-common.toml (COMMON_SECTIONS)
+		BRAIN_FREEZE = new BrainFreezeConfig(b);
 		SHIPPING_BIN = new ShippingBin(b);
 		RABBIT_TRAP = new RabbitTrap(b);
 		SPEC = b.build();
@@ -978,6 +981,47 @@ public final class CDConfig {
 							"Does nothing without Untitled Duck Mod and Vintage Delight.")
 					.defineInRange("goldenEggChance", 1000, 0, 1_000_000);
 			b.pop();
+		}
+	}
+
+	/**
+	 * Brain freeze ({@code food/BrainFreeze}, TODO sweets #9, feature_writeup/smoothies.md section 3): every cold food
+	 * ({@code #creativedelight:brain_freeze}) eaten within {@code windowSeconds} of the one before rolls; the n-th roll in
+	 * a row hits at n x {@code chanceStep}. A hit gives the Brain Freeze effect for the n-th entry of {@code lengths}
+	 * (the last entry from then on) and resets the count. Read live.
+	 */
+	public static final class BrainFreezeConfig {
+		public final ForgeConfigSpec.BooleanValue enabled;
+		public final ForgeConfigSpec.IntValue windowSeconds;
+		public final ForgeConfigSpec.DoubleValue chanceStep;
+		public final ForgeConfigSpec.ConfigValue<List<? extends Integer>> lengths;
+
+		private BrainFreezeConfig(ForgeConfigSpec.Builder b) {
+			b.comment(
+					"Brain freeze: cold foods (item tag creativedelight:brain_freeze: smoothies, ice cream, popsicles,",
+					"shaved ice, cold milkshakes, ice cubes) eaten close together can freeze the player: the powdered",
+					"snow overlay and freeze damage while the Brain Freeze effect lasts, and a blue line above the hotbar."
+			).push("brain_freeze");
+
+			enabled = b.comment("Roll for brain freeze at all.").define("enabled", true);
+
+			windowSeconds = b.comment(
+					"A cold food eaten within this many seconds of the previous cold food rolls; a longer gap starts",
+					"the count again."
+			).defineInRange("windowSeconds", 60, 1, 3600);
+
+			chanceStep = b.comment(
+					"Chance of the first roll in a row; each further roll in the window adds this much again",
+					"(0.2: 20%, 40%, 60%, 80%, 100%)."
+			).defineInRange("chanceStep", 0.2, 0.0, 1.0);
+
+			lengths = b.comment(
+					"Brain freeze length in seconds by the number of rolls up to and including the hit: the first",
+					"entry for a hit on the first roll, the second for the second roll, and so on; the last entry",
+					"covers every later roll. A hit resets the count."
+			).defineList("lengths", List.of(5, 8, 11, 14, 20), o -> o instanceof Integer n && n > 0 && n <= 3600);
+
+			b.pop(); // brain_freeze
 		}
 	}
 

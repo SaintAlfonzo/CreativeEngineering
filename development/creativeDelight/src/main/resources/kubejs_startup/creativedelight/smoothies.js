@@ -6,7 +6,7 @@
 // Effects: the first fruit at its Fruits Delight base length (jam, jello), the second at half, amplifiers as Fruits
 // Delight has them. Every smoothie is always edible, drinks with the honey bottle sound
 // (#creativedelight:honey_drink_sound, mixin.minecraft.ItemStackHoneyDrinkMixin), hands the bottle back, stacks to 32
-// and counts as a cold food for brain freeze (#creativecommon:brain_freeze, Creative Common effect/BrainFreeze, sweets
+// and counts as a cold food for brain freeze (#creativedelight:brain_freeze, food/BrainFreeze, sweets
 // #9). Hunger and saturation: the drink values (1, 0.2) until the food tuning pass sets the drink/juice family rule.
 // Mixed Berry: 2 red berries + 1 blue or purple berry; the craft stores the berries' effects on the item (NBT
 // SmoothieEffects, written by the recipe in data creativedelight/kubejs/creativedelight/smoothies.js), the tooltip

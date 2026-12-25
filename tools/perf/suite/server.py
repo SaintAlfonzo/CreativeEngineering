@@ -129,7 +129,9 @@ class Server:
 		# PERF_DROPJARS="DistantHorizons-* x-*.jar" (r1206ps): globs removed from srv/mods, e.g. a third-party jar whose
 		# own fault (performance-and-server #33) would confound the measured scenes; recorded in the setup result
 		dropped = []
-		for pat in os.environ.get("PERF_DROPJARS", "").split():
+		# Distant Horizons is off unless PERF_DH=1 (plan_1.4.0_setup.md S18)
+		dh = [] if os.environ.get("PERF_DH") == "1" else ["DistantHorizons-*.jar"]
+		for pat in os.environ.get("PERF_DROPJARS", "").split() + dh:
 			for old in glob.glob(os.path.join(self.srv, "mods", pat)):
 				dropped.append(os.path.basename(old))
 				os.remove(old)

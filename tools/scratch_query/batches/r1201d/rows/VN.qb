@@ -65,3 +65,34 @@ expect verb=state pos=656,-60,520 state="vinery:grapevine_stem\[age=0,
 reject verb=state pos=656,-60,520 state="vinery:grapevine_stem\[age=[1-4],
 reject \[cdevtest\] .*done=0
 look the two items lines: red grapes (2 to 5) and 1 red grape seeds after the first shear; the second line the same counts (nothing new)
+
+## SQ-VN-10 | the wild grape bush features load from the Brewing jar and place on grass and podzol, not on stone
+@group A
+@commands 6 configured features `vinery:*_grape_bush` placed on a 16 x 16 pad of grass (red, white, savanna), podzol (taiga) and the red one over stone
+@pass every feature places its own bush on its soil; none stands on the stone pad
+@fails the six files in `development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature` are missing or lose to the port's
+@reviewed 2026-12-24
+> forceload add 700 516 780 536
+sleep 2
+> fill 700 -61 516 715 -61 531 minecraft:grass_block
+> fill 720 -61 516 735 -61 531 minecraft:podzol
+> fill 740 -61 516 755 -61 531 minecraft:stone
+repeat 6
+> place feature vinery:red_grape_bush 708 -60 524
+> place feature vinery:white_grape_bush 708 -60 524
+> place feature vinery:savanna_red_grape_bush 708 -60 524
+> place feature vinery:savanna_white_grape_bush 708 -60 524
+> place feature vinery:taiga_red_grape_bush 728 -60 524
+> place feature vinery:taiga_white_grape_bush 728 -60 524
+end
+> place feature vinery:red_grape_bush 748 -60 524
+> cdevtest count 700 -61 516 715 -58 531 vinery:red_grape_bush
+expect verb=count .*vinery:red_grape_bush.* n=[1-9]
+> cdevtest count 700 -61 516 715 -58 531 vinery:white_grape_bush
+expect verb=count .*vinery:white_grape_bush.* n=[1-9]
+> cdevtest count 700 -61 516 715 -58 531 vinery:savanna_grape_bush_red
+expect verb=count .*vinery:savanna_grape_bush_red.* n=[1-9]
+> cdevtest count 720 -61 516 735 -58 531 vinery:taiga_grape_bush_red
+expect verb=count .*vinery:taiga_grape_bush_red.* n=[1-9]
+> cdevtest count 740 -61 516 755 -58 531 vinery:red_grape_bush
+expect verb=count .*vinery:red_grape_bush.* n=0\b

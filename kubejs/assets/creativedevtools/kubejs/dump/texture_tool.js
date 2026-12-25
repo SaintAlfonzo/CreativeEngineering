@@ -26,26 +26,11 @@ function printItemTexture(itemId) {
 global.getItemTextureLocation = getItemTextureLocation;
 global.printItemTexture = printItemTexture;
 
-// The 29 sequenced-assembly outputs currently falling back to i.incomplete
-// (see engineering/redstone.js, transport.js, crystal.js, metal/metal_building.js,
-// metal/misc_metal_crafts.js, cooking/cooking.js). Deduped — daylight_sensor has two
-// recipes but only one output item, so only one texture lookup is needed for it.
-var pendingIncompleteItems = [
-	'redstone_torch', 'daylight_sensor', 'rose_quartz_lamp', 'transmitter',
-	'redstone_link', 'repeater', 'fast_repeater', 'slow_repeater', 'comparator',
-	'redstone_randomizer', 'rain_detector', 'thunder_detector',
-	'rail', 'll_spring',
-	'budding_amethyst', 'echo_shard',
-	'copper_bars', 'iron_bars', 'cast_iron_bars', 'gold_bars', 'zinc_bars', 'brass_bars',
-	'spool', 'chain',
-	'bbq_stick', 'grilled_salmon', 'bacon_and_eggs', 'roasted_mutton_chops'
-];
-
 // Resolves each key's own item texture and prints a ready-to-paste
 // R.createIncompleteItem(...) line for transition_items.js.
 function dumpIncompleteItemTextures(keys) {
 	var i = global.item;
-	(keys || pendingIncompleteItems).forEach(key => {
+	(keys || []).forEach(key => {
 		var id = i[key];
 		if (!id) {
 			console.error('[textureTools] global.item.' + key + ' is not defined — skipping');

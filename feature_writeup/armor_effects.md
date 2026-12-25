@@ -170,6 +170,11 @@ several `onHit()` calls on one item add up; armor `piece()` / `mount()` calls re
 - **Shared JS scope:** every server script shares one top-level scope in this Rhino build, so the tool file names its
   class `$ToolMobEffectInstance` (a second `const $MobEffectInstance` threw and knocked a file out).
 
+- **Adding effects:** tooltips go through client `ItemEvents.tooltip` because the item in `ItemEvents.modification` has
+  no tooltip accessor, and the items may be other mods'. New "on hit" or "while held" effects go through
+  `global.toolEffects`, not a one-off handler; anything worn by a mob goes through `mount()`. A mob whose slot has no
+  public accessor like `getSlot` would need a Creative Common mixin.
+
 ## 4. Limits and decisions
 
 ### Findings (2026-10-18)

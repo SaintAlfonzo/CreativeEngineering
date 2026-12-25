@@ -2471,29 +2471,8 @@ global.NCH = {
 	},
 
 
-	/*
-	Cutting	Mechanical Saw	inline e.recipes.create.cutting(...) (no dedicated NCH wrapper)
-	Deploying	Deployer	neoCraftHelper.js:1033 createDeploying
-	Pressing	Mechanical Press	inline e.recipes.create.pressing(...)
-	Filling	Spout	neoCraftHelper.js:1142 createFilling
-
-	Rolling	Rolling Mill	neoCraftHelper.js:1160 createRolling — helper exists but no recipe currently puts it inside a sequence
-
-	Polishing	Grinder	neoCraftHelper.js:1271 viPolishing — already used as a step (crystal.js:22)
-	Laser Cutting	Laser	neoCraftHelper.js:1239 viLaserCutting — helper exists, not used as a step yet
-	Vibrating	Vibrating Table	neoCraftHelper.js:1218 viVibrating — helper exists, not used as a step yet
-	Turning	Lathe	no NCH helper
-	Vacuumizing	Vacuum Chamber (evacuate)	viVacuumizing (standalone; not used as a step yet)
-	Pressurizing	Vacuum Chamber (pressurize)	no NCH helper
-	Curving	Curving Press	no NCH helper
-	Hammering	Helve Hammer	no NCH helper
-	Coiling	Coiling machine	no NCH helper
-	Centrifugation	Centrifuge	no NCH helper
-
-	To Add:
-	Fan processes
-	Charging
-	*/
+	// Steps for createSequencedAssembly come from steps(e, inc) below, one per process Create accepts in a sequence. Fan
+	// processing and charging (Create Crafts & Additions' Tesla Coil) cannot be steps.
 
 	// NOTE: idOverride sits in the "first optional arg" slot for positional consistency,
 	// but this function still throws if it's missing - it is not truly optional here.
@@ -2639,6 +2618,8 @@ global.NCH = {
 		global.NCH.createIncompleteItem(event, itemName, texture, colorHex)
 		var id = 'kubejs:' + itemName
 		global.NCH.INCOMPLETE[key] = id
+		// dictionary key i.incomplete_<key>, unless item_dict.js already gives that name to a mod's own item
+		if (global.item && !global.item[itemName]) global.item[itemName] = id
 		return id
 	},
 
@@ -2648,6 +2629,42 @@ global.NCH = {
 		var id = global.NCH.INCOMPLETE[key]
 		if (!id) throw new Error(`incomplete('${key}') not registered - add a row to SEQUENCED_ASSEMBLIES in transition_items.js`)
 		return id
+	},
+
+	// Bare step recipes for createSequencedAssembly, one function per process that can be a step. The standalone helpers
+	// (createDeploying, viVibrating, ...) set a recipe id, which a step must not have. inc: the incomplete item id
+	// (R.incomplete('<key>') or i.<key>); every step takes it and gives it back.
+	//   const s = R.steps(e, R.incomplete('chain'))
+	//   R.createSequencedAssembly(out, start, [s.deploying(i.redstone), s.pressing()], ['chain'], e, 'chain', 3)
+	// A process whose mod is absent returns null; createSequencedAssembly gets the rest through .filter(x => x).
+	steps(e, inc) {
+		if (!e || !inc) throw new Error('steps(e, inc) needs the recipe event and an incomplete item')
+		var own = (mod, type, extra) => {
+			if (!global.has(mod)) return null
+			return e.custom(Object.assign({ type: mod + ':' + type, ingredients: [{ item: inc }], results: [{ item: inc }] }, extra || {}))
+		}
+		var vi = (type, extra) => own('vintageimprovements', type, extra)
+		var create = fn => global.has('create', 'kubejs_create') ? fn() : null
+		return {
+			// Create
+			cutting: () => create(() => e.recipes.create.cutting(inc, inc)),                       // Mechanical Saw
+			pressing: () => create(() => e.recipes.create.pressing(inc, inc)),                     // Mechanical Press
+			deploying: item => create(() => e.recipes.create.deploying(inc, [inc, item])),         // Deployer holding item
+			filling: fluid => create(() => e.recipes.create.filling(inc, [inc, fluid])),           // Spout; fluid = Fluid.of(id, mB)
+			// Create Crafts & Additions: Rolling Mill (single input and result, not lists)
+			rolling: () => global.has('createaddition') ? e.custom({ type: 'createaddition:rolling', input: { item: inc }, result: { item: inc } }) : null,
+			// Create: Vintage Improvements
+			polishing: () => global.has('vintageimprovements') ? global.NCH.viPolishing(inc, inc, e) : null,   // Grinder
+			laserCutting: () => vi('laser_cutting'),                                               // Laser
+			vibrating: () => vi('vibrating'),                                                      // Vibrating Table
+			turning: () => vi('turning'),                                                          // Lathe
+			vacuumizing: ticks => vi('vacuumizing', { processingTime: ticks || 100 }),             // Vacuum Chamber, evacuating
+			pressurizing: ticks => vi('pressurizing', { processingTime: ticks || 100 }),           // Vacuum Chamber, pressurizing
+			curving: mode => vi('curving', { mode: mode || 1 }),                                   // Curving Press; mode = head shape
+			hammering: blows => vi('hammering', { hammerBlows: blows || 1 }),                      // Helve Hammer
+			coiling: color => vi('coiling', { springColor: color || '808080' }),                   // Coiling Machine; hex spring color
+			centrifugation: () => vi('centrifugation'),                                            // Centrifuge
+		}
 	},
 
 	createMechanicalCrafting(output, pattern, keys, e, idOverride) {

@@ -281,6 +281,33 @@ is named "Waxed Exposed Copper Shield" (D33). Wax and stage carry over when it i
 counts a carried or worn unwaxed, fully oxidized copper shield like other copper gear; shield hits never poison (D25). Without Everything
 Copper the shield does not age. Tests SH-45, SH-46 below.
 
+### 3.2 Vanilla path and other mods' shield code (read before changing the hooks)
+
+- **Server hit path:** `LivingEntity#hurt` -> `isDamageSourceBlocked` -> `ShieldBlockEvent` -> wear -> the amount minus
+  the blocked part -> `blockUsingShield` (not for projectiles) -> `actuallyHurt`. `LivingHurtEvent` (and KubeJS
+  `EntityEvents.hurt`) fires even at 0 damage, so on-hit tool effects ([armor_effects.md](armor_effects.md) 2.3)
+  probably apply through a full block (read from bytecode, not seen in game).
+- **`ShieldBlockEvent#setBlockedDamage`** clamps to 0..original, so it can only lower a block. No other mod listened
+  to the event at the jar scan.
+- **Identify a shield** by `canPerformAction(SHIELD_BLOCK)` or `ShieldTier.of`, not `instanceof ShieldItem`: the IE
+  shield is an `UpgradeableToolItem`, the Alex's Mobs Shield of the Deep a plain item, the Skelewag sword a sword.
+- **IE shield upgrades** run from `LivingAttackEvent`, before vanilla, with IE's own copy of vanilla's arc test (hits
+  of 3 or more), so widening `isDamageSourceBlocked` doesn't reach them. The shock upgrade discards the projectile and
+  cancels the event: no `ShieldBlockEvent`.
+- **Forge's disable patch:** `Player#disableShield` puts the cooldown on the item in use, and `blockUsingShield` asks
+  the attacker's weapon through `ItemStack#canDisableShield`.
+- **Alex's Mobs:** `SharkToothArrow` overrides `damageShield`; `VoidWormShot` calls `disableShield`.
+- **MineColonies citizens** override `isBlocking` (`instanceof ShieldItem`, no 5-tick delay) and
+  `hurtCurrentlyUsedShield` (health loses at least 0.5, else half the armor-reduced amount; wear is half the amount).
+  Guards only equip `ShieldItem` subclasses.
+- **Other mods in the path:** Responsive Shields changes the 5 in `isBlocking`. Immersive Armors modifies the argument of
+  `actuallyHurt` (what is left after the shield, so it multiplies with the tiers); Vinery injects at the start of
+  `hurt` (fire resistance only). SecurityCraft's Taser and MCA's Grim Reaper only read `isBlocking`.
+- **Knockback:** the attacker's recoil (`blockUsingShield`) and the push on the holder (the attacker's own attack code)
+  both end in `LivingKnockBackEvent`, and the recoil fires first. Filter by the holder's identity, never a shared flag.
+- **New damage category:** add a `ShieldCategory` constant above `OTHER` (declaration order is priority) and reuse a
+  group. A new `ShieldGroup` gets its own config keys, with reduction 0 until `ShieldTier` says otherwise.
+
 ## 4. Limits and decisions
 
 ### Findings (2026-10-05)

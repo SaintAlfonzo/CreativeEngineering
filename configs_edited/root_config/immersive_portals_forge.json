@@ -33,7 +33,7 @@
   "enableClientPerformanceAdjustment": true,
   "enableServerPerformanceAdjustment": true,
   "checkModInfoFromInternet": true,
-  "enableUpdateNotification": true,
+  "enableUpdateNotification": false,
   "netherPortalMode": "normal",
   "endPortalMode": "vanilla"
 }

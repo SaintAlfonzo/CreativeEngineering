@@ -18,6 +18,8 @@
 #   - DROPJARS="glob ...": remove matching jars from srv/mods before the pin (unlisted jars another session added)
 #   - OVERRIDEJARS="path ...": copy each jar into srv/mods over the jar of the same file name (after the swaps), e.g. the
 #     last good build of a non-target own jar whose installed build breaks the boot (r1125pub: Creative Delight)
+#   - DH=1: keep Distant Horizons. Off by default (plan_1.4.0_setup.md S18): its server-side LOD
+#     building fills the heap, and only rows about it need the jar (`@@prep DH=1` on the section)
 #   - Power Grid: the installed mods/ jar is kept (a 'both' mod_sides.md row; a pair client has it, and a
 #     server without it crashes the join with 'Registry entry not present: powergrid:thermometer', r1210pb3).
 #     PGJAR=<path>: that Power Grid jar replaces it (e.g. one in jar_archive/pwg_gate/); PGJAR=1: the newest
@@ -119,6 +121,7 @@ if [ "$GROUP" = B ]; then
   setprop level-type 'minecraft\:normal'; setprop generate-structures true; setprop level-seed 8675309
 fi
 for kv in "$@"; do setprop "${kv%%=*}" "${kv#*=}"; done
+if [ "${DH:-0}" = 1 ]; then echo "distant horizons: kept (DH=1)"; else rm -f mods/DistantHorizons-*.jar; echo "distant horizons: off (DH=1 keeps it)"; fi
 # DROPJARS="glob ...": drop these jars from srv/mods (r1123cc: jars the owner put in mods/ that night, no mod_sides.md
 # row yet, kept the publish run on the known pack instead of adding rows from a runner)
 for g in ${DROPJARS:-}; do for j in mods/$g; do [ -e "$j" ] && { rm -f "$j"; echo "dropjars: removed ${j#mods/}"; }; done; done

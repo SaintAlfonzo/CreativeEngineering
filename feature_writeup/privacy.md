@@ -102,14 +102,22 @@ To turn off chat reporting and the rest:
    and `[privacy] acceptUnsignedChat` in `creativecommon-common.toml` (server, default true). A player who turns the
    client switch off gets vanilla behavior back and can join servers that enforce secure chat; with it on, such
    servers refuse them.
-2. **Outbound contacts by third-party mods (each sends the player's IP to an outside host; TODO `privacy #3`).** These can be set off in
-   the pack's configs (also back up each to `configs_edited/`):
-   - Forge's update check for every mod: `versionCheck = false` in `config/fml.toml`.
-   - Distant Horizons auto-updater: `enableAutoUpdater = false` in `config/DistantHorizons.toml`.
-   - Simple Hats downloads seasonal hats: `allowUpdates = false` in `config/simplehats-common.toml` (players then
-     get only the built-in hats).
-   - Immersive Engineering update news (`showUpdateNews`), Immersive Portals (`enableUpdateNotification`), Xaero's
-     maps (`update_notifications`) show update notices that query their sites.
+2. **Outbound contacts by third-party mods (each sends the player's IP to an outside host; TODO `privacy #3`).**
+   `python3 tools/outbound_scan.py` lists the hosts named in every jar's classes; run it after adding a mod. Three groups:
+   - **Off in the mod's own config** (each also in `configs_edited/root_config/`): Forge's update check for every mod
+     (`versionCheck` in `config/fml.toml`), the Distant Horizons updater (`enableAutoUpdater`), Simple Hats' seasonal
+     downloads (`allowUpdates`; players get only the built-in hats), Immersive Engineering's update news
+     (`showUpdateNews`), the Immersive Portals notice (`enableUpdateNotification`) and both Xaero's maps
+     (`update_notifications`).
+   - **No switch of their own: refused by Creative Common** (`privacy/ModContacts.java`). A `ProxySelector` set at game
+     start sends requests to the listed hosts to a closed local port, so they fail at once and nothing leaves the
+     machine; every other address keeps the selector that was there. Listed: KubeJS' update check, Xaero's data host,
+     Mystical Oak Tree's address, weather and fact lookups, ApexCore's lookup, and the supporter lists several mods
+     fetch. Switch: `[privacy] blockModContacts` in `creativecommon-common.toml` (default true; read straight from the
+     file at game start, so a change needs a restart).
+   - **Left on**: what a player starts themselves (Etched links, KubeJS and WorldEdit pastes), Mojang's session and skin
+     servers, the jar downloads Creative Common's donor assets need, Debugify's bug names, Minecraft Comes Alive's skin
+     library, WTHIT's pet owner names and Carry On cat skins. Not checked: the error reporter inside Not Enough Animations.
 3. **Server side.** Vanilla 1.19.2 logs each login with the player's IP address; server logs and `usercache.json`
    stay on the server and are never sent anywhere (PV-3). `server/perf/report.sh` masks addresses in the reports
    it builds; keep sharing those only privately. Lightman's Discord (server jar) relays chat to Discord when it is
@@ -127,6 +135,8 @@ Queue rows: [rows/PRV.qb](testing/rows/PRV.qb). Headless: `MojangReporting.parse
 - [ ] **PRV-03:** On the pack's server: no "can't be verified" toast, no "Not Secure" bar on chat lines.
 - [ ] **PRV-04:** Social Interactions: Report is unavailable.
 - [ ] **PRV-05:** `blockMojangReporting = false` + restart: key fetched, signed chat, joins an enforcing server.
+- [ ] **PRV-06:** Client and server log at start: one line saying the listed hosts are refused; no KubeJS or Xaero update
+  notice in game; skins and login work.
 
 ## 6. Fixes done 2026-11-22
 

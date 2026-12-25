@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
-package com.SaintAlfonzo.creativecommon.effect;
+package com.SaintAlfonzo.creativedelight.food;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-import com.SaintAlfonzo.creativecommon.CommonConfig;
+import com.SaintAlfonzo.creativedelight.CDConfig;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -27,9 +27,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Brain freeze (TODO sweets #9, feature_writeup/smoothies.md section 3). A player who finishes eating a cold food
- * ({@code #creativecommon:brain_freeze}; Creative Delight fills the tag) rolls through {@link BrainFreezeRoll} with the
- * {@code [brain_freeze]} values of creativecommon-common.toml. A hit gives creativecommon:brain_freeze (the MobEffect is
- * KubeJS, {@code kubejs_startup/creativecommon/effects/brain_freeze.js}) and a blue action-bar line. While the effect
+ * ({@code #creativedelight:brain_freeze}) rolls through {@link BrainFreezeRoll} with the
+ * {@code [brain_freeze]} values of creativedelight-common.toml. A hit gives creativedelight:brain_freeze (the MobEffect is
+ * KubeJS, {@code kubejs_startup/creativedelight/brain_freeze.js}) and a blue action-bar line. While the effect
  * lasts, any living entity's frozen ticks are held just above full, so the vanilla powdered snow overlay draws and the
  * vanilla freeze damage (1 every 2 s, none with leather armor or for freeze-immune mobs) and slowdown apply; when it
  * ends the frost thaws the vanilla way. Fire Resistance does not stop it (vanilla freeze damage ignores it).
@@ -37,9 +37,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  */
 public final class BrainFreeze {
 
-	public static final ResourceLocation ID = new ResourceLocation("creativecommon", "brain_freeze");
-	public static final TagKey<Item> COLD_FOODS = ItemTags.create(new ResourceLocation("creativecommon", "brain_freeze"));
-	public static final String MESSAGE = "message.creativecommon.brain_freeze";
+	public static final ResourceLocation ID = new ResourceLocation("creativedelight", "brain_freeze");
+	public static final TagKey<Item> COLD_FOODS = ItemTags.create(new ResourceLocation("creativedelight", "brain_freeze"));
+	public static final String MESSAGE = "message.creativedelight.brain_freeze";
 
 	private static final Map<UUID, BrainFreezeRoll> ROLLS = new HashMap<>();
 	private static MobEffect effect;
@@ -54,7 +54,7 @@ public final class BrainFreeze {
 	@SubscribeEvent
 	public static void onFinish(LivingEntityUseItemEvent.Finish event) {
 		if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator()) return;
-		CommonConfig.BrainFreezeConfig cfg = CommonConfig.BRAIN_FREEZE;
+		CDConfig.BrainFreezeConfig cfg = CDConfig.BRAIN_FREEZE;
 		if (!cfg.enabled.get()) return;
 		ItemStack stack = event.getItem();
 		if (stack.isEmpty() || !stack.is(COLD_FOODS)) return;

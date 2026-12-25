@@ -61,8 +61,8 @@ ef.cycling = 'fruitsdelight:cycling';
 ef.heal_aura = 'fruitsdelight:heal_aura';
 ef.brightening = 'fruitsdelight:brightening';
 ef.appetizing = 'fruitsdelight:appetizing';
-// Brain freeze (TODO sweets #9): Creative Common's own, registered in effects/brain_freeze.js
-ef.brain_freeze = 'creativecommon:brain_freeze';
+// Brain freeze (TODO sweets #9): Creative Delight's, registered in its brain_freeze.js
+ef.brain_freeze = 'creativedelight:brain_freeze';
 // Shocked (TODO effects #29): Creative Common's own, registered in Java (effect/Shocked)
 ef.shocked = 'creativecommon:shocked';
 // Toxin (TODO ocean-foods #1): Creative Common's own, registered in Java (effect/Toxin)

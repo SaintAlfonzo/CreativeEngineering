@@ -44,7 +44,7 @@ File format (on top of the qrun batch format in qrun.py's docstring; qrun ignore
                               step (rows with `@boot N`), applied to the folder and world boot N-1 left (untagged lines
                               are boot 1's). SPEC is shell-quoted (shlex) and one of:
                                 KEY=VALUE ...           UPPERCASE KEY -> prep_srv.sh environment (NOSWAP, SKIPSWAP,
-                                                        COPYDEV, PGJAR); lowercase key -> server.properties (prep_srv.sh
+                                                        COPYDEV, PGJAR, DH); lowercase key -> server.properties (prep_srv.sh
                                                         prop=value: difficulty, spawn-animals, spawn-monsters, level-seed)
                                 toml FILE SECTION KEY VALUE   qrun.py toml on OUT/srv/FILE after prep (FILE without '/'
                                                         is config/FILE; created when absent); VALUE is the rest of the
@@ -288,7 +288,7 @@ def tiers_of(path):
 	return out
 
 
-PREP_ENV = ('NOSWAP', 'SKIPSWAP', 'COPYDEV', 'PGJAR')
+PREP_ENV = ('NOSWAP', 'SKIPSWAP', 'COPYDEV', 'PGJAR', 'DH')
 PREP_ACTIONS = {'toml': 4, 'copy': 2, 'rm': 1, 'run': 1, 'fresh': 0, 'modset': 1}
 
 

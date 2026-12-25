@@ -7,6 +7,7 @@
 @@family client/load/pack
 @@feature perf
 @@date 2026-11-07
+@@prep DH=1
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DhNoGenerationMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensions.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensionView.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/LogSpamFilter.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java#DhNoGeneration development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonServerConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonColorUtilMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SeasonBiomeConfigMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/SeasonAnswers.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/SeasonTypes.java

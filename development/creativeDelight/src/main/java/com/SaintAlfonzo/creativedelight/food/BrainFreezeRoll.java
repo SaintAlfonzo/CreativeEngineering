@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-package com.SaintAlfonzo.creativecommon.effect;
+package com.SaintAlfonzo.creativedelight.food;
 
 import java.util.List;
 import java.util.function.DoubleSupplier;

@@ -41,6 +41,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 INST = HERE.parent.parent
+sys.path.insert(0, str(INST / 'tools'))
+import table_io  # noqa: E402
 RUNS = INST / 'perf/runs'
 RUNNER = INST / 'feature_writeup/testing/RUNNER.md'
 # overridable for the offline test (tools/test_queue_rows.sh)
@@ -91,6 +93,11 @@ def runner_state():
 
 def runner_write(fields):
 	"""Rewrite the State / Updated / Phase / ETA / Run lines of the claim block, keep everything else."""
+	with table_io.locked(RUNNER):
+		_runner_write(fields)
+
+
+def _runner_write(fields):
 	_, text = runner_state()
 	for k, v in fields.items():
 		line = '%s: %s' % (k, v)
@@ -98,10 +105,16 @@ def runner_write(fields):
 			text = re.sub(r'^%s: .*$' % k, line.replace('\\', '\\\\'), text, count=1, flags=re.M)
 		else:
 			text = re.sub(r'^(Updated: .*)$', lambda m: m.group(1) + '\n' + line, text, count=1, flags=re.M)
-	RUNNER.write_text(text)
+	table_io.replace_text(RUNNER, text)
 
 
 def claim(d):
+	# state read and claim under one lock, so two drives started at once cannot both claim
+	with table_io.locked(RUNNER):
+		_claim(d)
+
+
+def _claim(d):
 	st, text = runner_state()
 	mine = re.search(r'^Run: %s\b' % re.escape(d.run), text, re.M)
 	if st not in (None, 'idle') and not mine:

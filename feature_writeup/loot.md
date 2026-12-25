@@ -526,6 +526,16 @@ by more than 2% (or loose + crates don't add up to the old loose share in pools 
 table still has goldenfood's book, a restored pool or alias is missing, or a tag rule has no members. It reads the
 two mod configs from disk, so a switched-on config shows up as an alarm there too.
 
+### 3.9 Traps when changing the scripts or tools
+
+- `global.LOOT` and `global.lootTuning` live in server scripts: `global` is shared with startup scripts, but `/reload`
+  doesn't re-run those.
+- A `/dumploot` export holds tables as loaded (datapacks and code pools), not what global loot modifiers add.
+- The catalog walk (`loot_breakdown.py`) limits jigsaw expansion to the structure's `size` (otherwise a house with a
+  street jigsaw reaches the whole village), hardcodes vanilla start pools and reads Philip's Ruins' JSON leniently
+  (it has `//` comments). Its template scan is cached in `tools/.cache/template_scan.json`.
+- The generator reads Armor Trims' modifier `chance` as an integer percent.
+
 ## 4. Limits and decisions
 
 ### 4.1 Decisions

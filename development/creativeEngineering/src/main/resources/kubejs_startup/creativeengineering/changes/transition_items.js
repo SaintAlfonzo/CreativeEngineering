@@ -15,15 +15,12 @@
 //              block items (-> '<ns>:block/<name>'), mods using 'items/', a stand-in sprite, etc.
 //   colorHex - tint applied to layer 0, defaults to '#808080'.
 //
-// Registered item id is always 'kubejs:incomplete_<key>'.
+// Registered item id is always 'kubejs:incomplete_<key>'; registerIncomplete also adds it to the item dictionary as
+// i.incomplete_<key>.
 
 StartupEvents.registry('item', e => {
 	const R = global.NCH.forPack('creativeengineering')
 	console.log('transition items starting')
-
-	// TODO
-	// Add "const incComponentSteel = R.incomplete('component_steel')" definitions by file to item dict
-
 
 	// ---- static rows -------------------------------------------------------------------------
 	const SEQUENCED_ASSEMBLIES = [

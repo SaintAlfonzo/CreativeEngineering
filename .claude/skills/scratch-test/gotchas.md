@@ -565,14 +565,15 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Sneaking: `pbot use` is a plain use (on a chest it opens it; r1111). Shift-use needs `p.setShiftKeyDown(true)` (`/ztp
   sneak P on`, r1107tp); since 2026-11-15 perfBot has a `sneak` verb. To place items onto interactive blocks, call the
   item's placement code from KubeJS or write the block entity NBT (r1111).
-- Bots never close a screen: after a block or item use opened a menu, `containerMenu` stays that menu, so inventory
-  clicks go nowhere. Click `p.inventoryMenu` directly (`/ztp click P SLOT BUTTON inv`); `closeContainer` is not callable
-  from Rhino on a BotPlayer (r1107tp).
+- Bots never close a screen themselves: after a block or item use opened a menu, `containerMenu` stays that menu, so inventory
+  clicks go nowhere. `pbot close NAME` closes it (Escape); `closeContainer` is not callable from Rhino on a BotPlayer
+  (r1107tp).
 - Turning bots: Rhino finds no `setYRot` on perfBot's BotPlayer (nor on a FakePlayer, r1113): use `tp <bot> ~ ~ ~ <yaw>
   <pitch>` (r1115 phase 11).
-- perfBot relogs a bot that dies (`/kill`: remove + spawn, no `PlayerEvent.Clone`). Never call `PlayerList.respawn` on a
+- perfBot relogs a bot that dies (`/kill`: remove + spawn, then `PlayerEvent.Clone` and the respawn event, as a real
+  death fires them; no walk back to a bed). Never call `PlayerList.respawn` on a
   bot as well: perfBot keeps ticking the stale object and the server crashes (`DistanceManager` NPE in
-  `Bots.onServerTick`). Clone-path checks need a client death (r1107tp).
+  `Bots.onServerTick`).
 - `pbot spawn` loads the saved player (dimension, inventory, respawn point) and then teleports to the given position;
   read the login dimension with a `PlayerEvents.loggedIn` probe (`nsm_probe.js`). A killed bot respawns by logging in
   again, so a bed-respawn walk cannot be judged with a bot (r1111). A row that restarts a world reloads the bot's saved
@@ -1028,6 +1029,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `qrun.py judge` writes to the folder it is given: with reruns in their own folder, judge the rerun's folder, or the newest verdict stays LOOK.
 - `shot_sheet.py --since "YYYY-MM-DD HH:MM"` keeps shots of earlier runs of the same row out of the sheets.
 - Server boots too can hit the construction-time race (`ConcurrentModificationException`, 2026-12-16 in Create: Dreams & Desires): boot once more before looking for a cause.
+- **Distant Horizons is off by default** in every throwaway server and client (owner ruling S18): keep it only for a row
+  that depends on it, with `@@prep DH=1` (server batch), `serve --dh` (client), `qpair.py --dh` or `PERF_DH=1` (perf suite).
 - The capture client needs `serve --xmx 6G --drop "DistantHorizons*"` with the full pack: the 4 GB default runs out of heap while the world opens (2026-12-16); keep Distant Horizons only for rows that test it.
 - `{"use": true}` uses the held item, not the block or entity in view: light a portal or talk to a villager with `{"press": "key.use"}`.
 - Forge 1.19.2 never calls `ForgeHooks.onPickBlock`; pick block runs in `Minecraft.pickBlock`. Hook the latter.

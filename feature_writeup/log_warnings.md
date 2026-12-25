@@ -11,7 +11,7 @@ Three files work together:
 |---|---|
 | this file | The explanation: every repeated message, its cause, its verdict, the acknowledge options |
 | [log_warnings_lists.md](log_warnings_lists.md) | **Generated**: the full per-mod, per-model lists (which chair, which flag, which plate) for hunting a texture down |
-| [log_warnings_ack.txt](log_warnings_ack.txt) | Your acknowledgements: one line per (category, mod) you have decided to ignore; the generator marks those groups ACKNOWLEDGED |
+| [creativecommon_log_ack.txt](../development/creativeCommon/src/main/resources/creativecommon_log_ack.txt) | The acknowledge list: known messages, one rule per line. The game moves those lines out of `latest.log` (section 11) and the generator marks the groups ACKNOWLEDGED |
 
 Refresh the lists after a launch: `python3 tools/log_warnings_scan.py` (reads `logs/latest.log`, rewrites the lists file).
 
@@ -294,7 +294,7 @@ From least to most change. Pick per class; the default is 1 and 2.
 
 | # | Option | What it does | Cost / risk | Fits | Where |
 |---|---|---|---|---|---|
-| 1 | **Acknowledge in the ack file** | A `category namespace # reason` line in [log_warnings_ack.txt](log_warnings_ack.txt); `tools/log_warnings_scan.py` marks that group ACKNOWLEDGED in the lists. Nothing changes in game | None | Any of classes A to E per mod (you can ack redeco shelves and keep hunting interiors) | repo |
+| 1 | **Acknowledge in the list** | An `ack` or `wip` line in [creativecommon_log_ack.txt](../development/creativeCommon/src/main/resources/creativecommon_log_ack.txt); the game writes the message to its own file (section 11) and `tools/log_warnings_scan.py` marks the group ACKNOWLEDGED | A rebuild of Creative Common | Any of classes A to E per mod (you can ack redeco shelves and keep hunting interiors) | repo |
 | 2 | **Mark a verdict in this file** | Change a row's verdict to "Ignore" / "Fixed" / "Reported" with a date | None | Messages that are not in the categories (items 6 to 31, K-rows) | this file |
 | 3 | **Filter the lines out of the log** | A Log4j2 `RegexFilter` (or `MarkerFilter`) so the lines never reach `latest.log` / console. The game still does the same thing. The launcher passes `-Dlog4j.configurationFile=.../assets/log_configs/client-1.19-debug.xml`; copy that XML into the repo, add filters, and point the Java argument at the copy | Edit the launcher's Java arguments (the instance setting is hand-edited, so back it up under `configs_edited/`); filtering hides a real regression of the same shape; filter by exact message prefix only, never by level | The biggest blocks, A to D (about 5400 lines of the 18000), the `Leaked resource` traces, the refmap lines | launcher setting + a repo copy |
 | 4 | **Fix with a resource override** | Add the missing blockstate / model / texture file in `kubejs/assets/<mod>/...` (or a pack) | Time per mod; you maintain it across updates | Cases that show in play (section 3) | `kubejs/assets/` |
@@ -437,6 +437,29 @@ for `forge/biome_modifier/*.json` containing `forge:none` (none found). The S5 c
 `kubejs/assets/creativecommon/changelog/1.2.00.md`. The server's own `logs/kubejs/*.log` were not included in
 `debug/11_03/`, so section 5 (K-rows) is only re-checked through the KubeJS lines that reach `latest.log`.
 
-## 11. Runtime acknowledger (owner idea, scratchpad 2026-11-09)
+## 11. Runtime acknowledger
 
-Not built. Section 6 covers the scan-time acknowledgement (`log_warnings_ack.txt`). Wanted on top: known or expected warnings and errors are written to an "acknowledged" file, ones being worked on to an "in progress" file, and only the rest to latest.log, with a one-line note in latest.log saying where the event went, so the normal log reads better. TODO `tooling/generators-and-tests #14`.
+`tooling/generators-and-tests #14`. Creative Common's `logack/LogAcknowledger` is a filter on the running log4j
+context, installed before the first resource load. A WARN or ERROR line that matches a rule of
+[creativecommon_log_ack.txt](../development/creativeCommon/src/main/resources/creativecommon_log_ack.txt) goes to a
+file of its own, trace included:
+
+| Rule state | File |
+|---|---|
+| `ack` (known and harmless) | `logs/acknowledged.log` |
+| `wip` (known, being worked on) | `logs/in_progress.log` |
+
+`latest.log` keeps one INFO note per rule at its first line ("Known, see logs/acknowledged.log: ..."). Both files are
+rewritten at each game start and only made when something matches. `debug.log` loses the moved lines too. The format is
+in the list's header. The list holds the groups with the verdict "Ignore" above; the mixed ones (B, E) stay in
+`latest.log` until they are looked at (section 3).
+
+Switch: `[logging] routeAcknowledged` in `creativecommon-common.toml` (default true, read at game start). If a log file
+cannot be written, the lines stay in `latest.log`. Creative Compat's `LogSpamFilter` (two repeating dungeon lines) is
+separate and unchanged.
+
+- [ ] **LW-01:** A client start: `logs/acknowledged.log` holds the redeco and colored water blockstate lines, `latest.log`
+  has none of them and one "Known, see" note for each rule that matched.
+- [ ] **LW-02:** `routeAcknowledged = false` and a restart: no `acknowledged.log` is written, the lines are in `latest.log`.
+
+Offline: `tools/test_log_ack.sh`.

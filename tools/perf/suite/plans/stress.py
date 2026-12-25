@@ -46,7 +46,7 @@ def ramp(start, cap):
 
 # ---------------------------------------------------------------- Creative Common: its effects on many mobs
 
-COMMON_EFFECTS = ["creativecommon:shocked", "creativecommon:brain_freeze", "creativecommon:magic_resistance",
+COMMON_EFFECTS = ["creativecommon:shocked", "creativedelight:brain_freeze", "creativecommon:magic_resistance",
 				  "creativecommon:wither_immunity"]
 
 

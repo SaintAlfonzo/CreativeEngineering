@@ -156,6 +156,12 @@ sleep 1
 sleep 1
 > recipescan
 waitlog \[recipe_scan\] Scan complete 120
+# every removed item's own recipes are gone or give the item that replaced it
+reject recipe_scan\.js#\d+: +\S+ \(output\)
+> cdevtest rdetail createaddition:mixing/electrum part=results
+expect immersiveengineering:ingot_electrum
+> cdevtest makes vintageimprovements:netherite_sheet
+expect verb=makes id=vintageimprovements:hammering/netherite_ingot
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
 look rdetail inputs (taco onion or roasted bell pepper; stuffing baked potato or sweet potato; vinegar 3 apple mash + a mushroom, 3 organic mash, 2400 t; Caesar cabbage, tomato, cheese, bread, bowl); recipescan lists no recipe outputting a removed item; kelp cod xp 0.35 is not printed by zq (data only)
 

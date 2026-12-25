@@ -61,6 +61,11 @@ public class CdevtestHarness {
 		// quotes keep spaces; single-quoted SNBT passes through untouched
 		TestArgs q = TestArgs.parse("\"a b\" held=minecraft:potion{Potion:'minecraft:water'}");
 		eq("quoted", q.word("w"), "a b");
+		// SNBT with double quotes: kept inside brackets, spaces there do not split the word
+		TestArgs br = TestArgs.parse("minecraft:potion{Potion:\"minecraft:swiftness\",a:[\"x y\"]} next");
+		eq("quotes in brackets", br.word("i"), "minecraft:potion{Potion:\"minecraft:swiftness\",a:[\"x y\"]}");
+		eq("word after brackets", br.word("n"), "next");
+		eq("escaped quote", TestArgs.parse("\"say \\\"hi\\\" now\"").word("w"), "say \"hi\" now");
 		eq("snbt", q.opt("held", null), "minecraft:potion{Potion:'minecraft:water'}");
 		// tag ids and stacks with counts
 		eq("tag positional", TestArgs.parse("#minecraft:logs").word("b"), "#minecraft:logs");

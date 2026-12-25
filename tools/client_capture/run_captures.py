@@ -10,7 +10,7 @@ running the cdevcapture driver -> crop.py -> test_captures/judgement/<run>/ for 
     run_captures.py --resume RUN                          continue a run after the runner itself stopped
     run_captures.py --recrop RUN                          refresh run.json from the specs and re-crop raw/ (no game)
     run_captures.py serve [--game DIR] [--join HOST:PORT] [--ownsrv PID] [--jar PATH]... [--world NAME]
-                          [--drop GLOB]... [--config FILE:SECTION:KEY=VALUE]... [--display real|xvfb] [--bare]
+                          [--drop GLOB]... [--config FILE:SECTION:KEY=VALUE]... [--display real|xvfb] [--bare] [--dh]
                           [--world-src DIR] [--option KEY=VALUE]... [--file SRC=RELPATH]...
                                                            --drop: unlink matching jars from GAME/mods; --config: set
                                                            a toml key in GAME (VALUE is raw toml); both per launch;
@@ -22,6 +22,8 @@ running the cdevcapture driver -> crop.py -> test_captures/judgement/<run>/ for 
                                                            pack script for an A/B pass)
                                                            --bare: no pack kubejs/, config/, defaultconfigs/ or
                                                            resourcepacks/ (reduced-set rows, with --drop)
+                                                           --dh: keep Distant Horizons (off by default), for
+                                                           rows that depend on it
                                                            start a client whose driver serves the file channel
                                                            GAME/cdev_channel (qrun.py client drives it), then return
     run_captures.py stop [--game DIR]                     ask the serving driver to quit the client
@@ -538,7 +540,8 @@ def flag(a, name):
 
 def serve(a):
 	bare = "--bare" in a
-	a = [x for x in a if x != "--bare"]
+	keep_dh = "--dh" in a
+	a = [x for x in a if x not in ("--bare", "--dh")]
 	game = os.path.abspath(opt(a, "--game", GAME))
 	join, ownsrv, world = opt(a, "--join"), opt(a, "--ownsrv"), opt(a, "--world", "flat_creative")
 	jars = opts(a, "--jar")
@@ -556,6 +559,10 @@ def serve(a):
 	if bare:
 		make_bare(game)
 	apply_client_changes(game, drops, configs)
+	if not keep_dh:
+		for f in glob.glob(os.path.join(game, "mods", "DistantHorizons-*.jar")):
+			os.unlink(f)
+			print("dropped", os.path.basename(f), "(default; --dh keeps it)")
 	for spec in opts(a, "--file"):
 		src, _, rel = spec.partition("=")
 		os.makedirs(os.path.dirname(os.path.join(game, rel)) or game, exist_ok=True)

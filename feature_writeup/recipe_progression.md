@@ -78,7 +78,6 @@ Nock Enough Arrows' quiver and torch arrow; Quark's dragon scale; IE's potion bu
 
 | File | What |
 |---|---|
-| `recipes_to_remove.txt` | a pasted scan log (undated): 83 removed items still referenced, 178 references across 297 items (the list has grown to 309 since) |
 | `remove_list.txt` | ids still to add; one left (`vintageimprovements:rose_gold_rod`, [TODO](todo/todo.csv) `tooling/conventions #4`) |
 | `create_ie_dict_additions.txt`, `not_in_dict.txt` | dictionary candidates, not recipe work ([TODO](todo/todo.csv) `tooling/dictionaries #3`) |
 

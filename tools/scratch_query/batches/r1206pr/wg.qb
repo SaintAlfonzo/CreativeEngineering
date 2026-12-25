@@ -15,6 +15,7 @@ pace 2
 @@phase worldgen
 @@date 2026-12-06
 @@reviewed 2026-12-06
+@@prep DH=1
 @@sources feature_writeup/perf_stress.md
 
 ## SQ-STRS-01 | Overworld pregen radius 2000 at 0 0: finishes, no crash, no OOM

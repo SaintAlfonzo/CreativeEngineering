@@ -9,6 +9,7 @@
 @@phase long
 @@date 2026-12-24
 @@reviewed 2026-12-24
+@@prep DH=1
 @@jars creativeworldgen
 @@sources feature_writeup/perf_stress.md
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen

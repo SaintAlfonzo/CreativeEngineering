@@ -2,7 +2,7 @@
 """Paired client + own scratch server runs (TX-30) and the registry / config mismatch matrix (TX-31). Called through
 qrun.py:
 
-    qrun.py pair OUT GAME BATCH RES [--jar PATH]... [--drop GLOB]... [--config FILE:SECTION:KEY=VALUE]... [--default srv|cli] [--join-secs N] [run options]
+    qrun.py pair OUT GAME BATCH RES [--jar PATH]... [--drop GLOB]... [--dh] [--config FILE:SECTION:KEY=VALUE]... [--default srv|cli] [--join-secs N] [run options]
     qrun.py matrix SPEC RES [--only ID,ID] [--plan]
 
 Owner decision D2 (plan_scratch_testing_expansion.md 0): a paired launch is valid when ONE driver starts and stops
@@ -182,11 +182,12 @@ class PairTarget:
 class Pair:
 	"""Lifecycle of one paired scratch test: boot server, launch client, wait for the join, stop both."""
 
-	def __init__(self, out, game, res, jars=(), log=print, drop=(), config=()):
+	def __init__(self, out, game, res, jars=(), log=print, drop=(), config=(), dh=False):
 		self.out, self.game, self.res = os.path.abspath(out), os.path.abspath(game), res
 		self.srv_dir = os.path.join(self.out, "srv")
 		self.jars, self.log = list(jars), log
 		self.drop, self.config = list(drop), [list(c) for c in config]
+		self.dh = dh
 		self.launched = None
 		self.srv_pid = self.cli_pid = None
 		self.serve = None
@@ -235,6 +236,7 @@ class Pair:
 	def launch_client(self):
 		jarargs = " ".join("--jar " + shlex.quote(os.path.join(INST, j) if not os.path.isabs(j) else j) for j in self.jars)
 		jarargs += "".join(" --drop " + shlex.quote(g) for g in self.drop)
+		jarargs += " --dh" if self.dh else ""
 		jarargs += "".join(" --config " + shlex.quote(f"{f}:{sec}:{k}={v}") for f, sec, k, v in self.config)
 		# an earlier launch's pid / heartbeat must not be read as this client's (serve also wipes the dir, but only
 		# once its process has started; wait_join polls before that)
@@ -383,7 +385,7 @@ def main_pair(a):
 		sys.exit(__doc__)
 	out, game, batch, res = a[:4]
 	p = Pair(out, game, res, opts(a, "--jar"), drop=opts(a, "--drop"),
-			 config=[re.match(r"([^:]+):([^:]+):([^=]+)=(.*)", x).groups() for x in opts(a, "--config")])
+			 config=[re.match(r"([^:]+):([^:]+):([^=]+)=(.*)", x).groups() for x in opts(a, "--config")], dh="--dh" in a)
 	ok, why = p.boot_server()
 	print("server:", why)
 	if not ok:

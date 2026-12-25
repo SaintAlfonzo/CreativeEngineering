@@ -122,6 +122,10 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 		// the pack's config rule: Mixin creates this plugin before any mod is constructed and before Forge reads client
 		// and common configs (config/PackConfigApply; plan_update_pipeline.md R4)
 		com.SaintAlfonzo.creativecommon.config.PackConfigApply.applyOnce();
+		// update checks and other lookups mods make by themselves (privacy.md 4.2); some run in a constructor
+		com.SaintAlfonzo.creativecommon.privacy.ModContacts.install();
+		// before the first resource load, so its known warnings are routed too
+		com.SaintAlfonzo.creativecommon.logack.LogAcknowledger.install();
 	}
 
 	/** Immersive Portals' mixin config; its MixinChunkMap_C overwrites ChunkMap.playerLoadedChunk (m_183760_) as private. */

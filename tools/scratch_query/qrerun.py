@@ -21,6 +21,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 INST = HERE.parent.parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(INST / 'tools'))
+import table_io  # noqa: E402
 import qrows  # noqa: E402
 
 TAKE = {'bf-fixed', 'prefixed-ran', 'rerun'}
@@ -77,8 +79,8 @@ def main(argv):
 		sys.exit(__doc__)
 	if argv[0] == '--add':
 		lst, new = argv[1], argv[2:]
-		have = set(read_ids(lst))
-		with open(lst, 'a') as f:
+		with table_io.locked(lst), open(lst, 'a') as f:
+			have = set(read_ids(lst))
 			for i in new:
 				if i not in have:
 					f.write(i + '\n')

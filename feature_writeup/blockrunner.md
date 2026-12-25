@@ -718,6 +718,19 @@ Owner ruling R5 ([plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md), `bloc
   smokestack, thermolith, minecart insulation) are `machinery`. Plant-like blocks without collision need no tier here.
   Rerun `SQ-BRA-03` PASS 2026-12-14 (0 walkable blocks without a tier); BR-109 PASS.
 
+### 3.13 Traps when changing tiers
+
+- A KubeJS tag filter by id skips unregistered ids silently (it only throws with `strictTags`, off here).
+- Don't strip `_door` from every tier: framed and copycat doors are in the camouflage tier on purpose. Exclude doors in
+  the specific pattern.
+- `tag_helper.js` and `item_dict.js` are startup scripts: a tier edit that uses a new helper or key needs a restart,
+  not `/reload`.
+- In the `BlockBehaviour` properties, `m_60911_` is friction, `m_60956_` speed factor, `m_60967_` jump factor (javap a
+  mod's registration to check them).
+- Headless config tests: Forge's `ConfigValue` caches `get()`, so call `spec.afterReload()` after `cfg.set`; an
+  out-of-range value clamps to the bound, not the default.
+- `config/blockrunner.json` is read leniently (`//` comments work, trailing commas don't).
+
 ## 4. Limits and decisions
 
 **Limits**

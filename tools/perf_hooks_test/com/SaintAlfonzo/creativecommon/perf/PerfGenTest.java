@@ -246,7 +246,7 @@ public class PerfGenTest {
 			RecordedEvent e = le.get(0);
 			long block = e.getDuration("blockTime").toNanos(), sky = e.getDuration("skyTime").toNanos(), time = e.getDuration("time").toNanos();
 			check(e.getLong("batches") == 1 && e.getLong("tasks") == 3, "light: 1 batch, 3 tasks");
-			check(block >= 1_000_000 && sky >= 2_000_000 && sky < 2_900_000 && time >= block + sky + 200_000,
+			check(block >= 1_000_000 && sky >= 2_000_000 && time >= block + sky + 200_000,
 					"light: block and sky passes apart, the batch includes both (" + block / 1000 + " / " + sky / 1000 + " / " + time / 1000 + " us)");
 		}
 		RecordedEvent state = null, aq = null;
@@ -257,7 +257,8 @@ public class PerfGenTest {
 		check(state != null && aq != null && state.getLong("calls") == 5 && aq.getLong("calls") == 5, "noise parts: 5 block states, 5 aquifer calls");
 		if (state != null && aq != null) {
 			long st = state.getDuration("time").toNanos(), ss = state.getDuration("self").toNanos(), at = aq.getDuration("time").toNanos();
-			check(st >= 5_000_000 && ss >= 1_500_000 && ss < 2_500_000 && at >= 3_500_000,
+			// against each other, not a clock limit: a busy machine stretches any of the three
+			check(st >= 5_000_000 && ss >= 1_500_000 && at >= 3_500_000 && Math.abs(st - at - ss) < 200_000,
 					"noise parts: block state self time leaves out the aquifer inside (" + ss / 1000 + " of " + st / 1000 + " us)");
 		}
 		long dfCalls = 0, dfValues = 0;

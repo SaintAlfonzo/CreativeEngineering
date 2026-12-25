@@ -38,6 +38,8 @@ or elsewhere.
   (built, a test tier still open), **Complete** (every tier in `tests` passed).
 - Tests: tiers `S` scratch, `C` client, `P` play, `T` tuning, each marked `+` passed or `~` partly passed; `none` when
   nothing is tested in game.
+- Several sessions may edit at once: `todo.py`, `tools/table_io.py`, the runner claim and rerun lists take a lock on the file's folder and
+  replace the file in one step (`tools/test_table_lock.sh`). A script that writes such a table goes through `table_io.locked`.
 - Ids never change: a new row takes its family's slug and next number (`todo.py add`).
 - Commands: `todo.py find TEXT [--open]`, `show ID`, `add --family F --change TEXT`, `set ID field=value`,
   `log ID TEXT`, `move ID --family F`, `families`, `lint`.

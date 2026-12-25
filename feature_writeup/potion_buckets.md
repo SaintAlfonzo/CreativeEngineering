@@ -120,6 +120,12 @@ Lingering `create:potion` only; one recipe pair per potion.
   bottling recipe is hand-written JSON, the Spout one goes through `R.createFilling`. Vanilla's
   `crafting_special_tippedarrow` stays.
 
+- **Also:** `AreaEffectCloud.reapplicationDelay` (the re-dose interval) has no public setter, so it is not a knob.
+  `Component.withStyle` is ambiguous in this Rhino: use `.blue()`, `.red()`, `.gray()`. The dispenser handler is
+  passed by a method call (`setHandler`), where Rhino's function-to-interface coercion is reliable. IE's own
+  `immersiveengineering:potion_bucket` is in `global.removedItems`. The Spout tipping recipe matches the potion NBT
+  exactly, so a potion with extra NBT (`CustomPotionColor`) doesn't match.
+
 ## 4. Limits and decisions
 
 ### Findings (2026-10-18)
