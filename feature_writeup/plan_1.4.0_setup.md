@@ -87,9 +87,9 @@ Within a step, finish a shared jar's edits before building it once. One code age
 | 4 | Fixes: world, gameplay, gear, UI: `temperature #169`, `temperature #173`, `earth-fill #3`, `gameplay/time #4`, `mobs/tweaks #2`, `pillagers #11`, `blockrunner #22`, `blockrunner #23`, `gear/tuning #7`, `gameplay/tnt-and-portal #5`, `potions/effects #5`, `creative-compat-publish #64`, `ui/names #10`, `ui/effects #1`, `loot-tables #7` | agent; owner for the icon outline and looks | yes | r1225c, client run | none |
 | 5 | Defects noted 2026-12-24 on 1.4.0+ rows: `alcohol/pack #2`, `alcohol/brewinport #8`, `performance-and-server #52`, `pack/server #33`, `gameplay/tnt-and-portal #38`, `largecontent/mod-additions #90`, `farming/crops #36`, `farming/crops #51`, `gameplay/blockrunner #8` | agent | yes | r1225c, client run | none |
 | 6 | Debugging and performance: `pack/server #8`, `pack/server #21`, `pack/server #38`, `performance-and-server #5`, `performance-and-server #12`, `performance-and-server #13`, `performance-and-server #20`, `performance-and-server #21`, `performance-and-server #23`, `performance-and-server #48`, `performance-and-server #50`, `performance-and-server #51` | agent | yes | r1225c, client run | none |
-| 7 | Player update pipeline (steps 4b, 4c of plan_update_pipeline.md): `releases #5`, `releases #6` | agent | yes | offline checks PASS; PLU-05 to -07 in game | none |
+| 7 | Player update pipeline (steps 4b, 4c of plan_update_pipeline.md): `releases #5`, `releases #6` | agent | yes | PLU-05, -07 and the first half of -06 seen on a joined client (r1225p) | second start with other keybinds: owner |
 | 8 | Audit lists for the owner to mark: `performance-and-server #29`, `mobs/tweaks #17`, `tooling/generators-and-tests #8`, `pack/server #35`, `merges/dishes #15` | agent, then owner | yes | lists written, wait for marks (L1 to L6) | none |
-| 9 | Close-out: integration check rows, scratch run, dumps, docs: `largecontent/mod-additions #9`, `largecontent/mod-additions #36`, `largecontent/mod-additions #73`, `largecontent/mod-additions #80`, `creativedelight/members #53`, `process #11` | agent | partly | code in, runs going | none |
+| 9 | Close-out: integration check rows, scratch run, dumps, docs: `largecontent/mod-additions #9`, `largecontent/mod-additions #36`, `largecontent/mod-additions #73`, `largecontent/mod-additions #80`, `creativedelight/members #53`, `process #11` | agent | partly | code in, third wide server run (r1225z) going, then the final dump | none |
 
 Step notes:
 - Step 0: the baseline dumps and `tools/cd_move_diff.py snapshot` must exist before any step 2 move.
@@ -139,3 +139,9 @@ tests, perf scenarios), the pipe icon to trace, jars not installed, and whether 
 - 2026-12-24: steps 3 to 7 done in code, 11 jars built and installed; step 8 lists in
   [the decisions doc](plan_1.4.0_setup_decisions.md) L1 to L6; server run r1225c started.
 - 2026-12-24: `performance-and-server #5` cannot run as written: the old jar set in `perf/runs/r1120nv/s54/srv/mods` was cleaned up.
+- 2026-12-25: server runs r1225b to r1225x (2 wide runs, 438 rows of every server test section passed), client runs r1225c, h, i, y
+  (165 client rows) and a joined client (r1225p); verdicts in the [run doc](testing/scratch_run_2026-12-24.md) 2 to 8. No failure is
+  open except CQ-RLD-02 (one old load stays in memory once in single player).
+- 2026-12-25: faults the runs found, fixed, installed and rerun: `/reload` memory (three holders), a KubeJS start race
+  (`performance-and-server #54`), JEI multiblock and villager pages on a joined client (`performance-and-server #55`), the portal with
+  Distant Horizons (CQ-BUG-07), the drink label, the Altimeter icon, the restore question's time.
