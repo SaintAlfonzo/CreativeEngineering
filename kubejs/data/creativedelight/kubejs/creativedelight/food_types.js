@@ -20,10 +20,27 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "glowing_calamari_slice"
   ],
   "cooked/veggie": [
+   "pickled_garlic",
    "pickled_sea_pickle"
   ],
+  "baked": [
+   "apple_scone",
+   "blueberry_scone",
+   "cherry_scone",
+   "cranberry_scone",
+   "lemon_scone",
+   "orange_scone",
+   "peach_scone"
+  ],
   "sweet": [
-   "corn_popsicle"
+   "carrot_muffin",
+   "corn_popsicle",
+   "lemon_poppy_muffin",
+   "oatmeal_raisin_cookie",
+   "orange_cranberry_muffin",
+   "plain_donut",
+   "pumpkin_muffin",
+   "zucchini_muffin"
   ],
   "handheld": [
    "cheese_toast",
@@ -66,6 +83,9 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "pink_lemonade",
    "raspberry_peach_smoothie",
    "turnip_tea"
+  ],
+  "ingredient": [
+   "tofu"
   ],
   "canned": [
    "canned_acacia_blossom_soup",

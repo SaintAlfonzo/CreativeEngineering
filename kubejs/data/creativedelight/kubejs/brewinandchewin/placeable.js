@@ -8,9 +8,11 @@ if (global.CD) global.CD.genPut('placeable', 'brewinandchewin', {
   "cheesy_pasta",
   "creamy_onion_soup",
   "fiery_fondue",
+  "flaxen_cheese_wheel",
   "horror_lasagna",
   "pizza",
   "quiche",
+  "scarlet_cheese_wheel",
   "scarlet_pierogi",
   "vegetable_omelet"
  ],

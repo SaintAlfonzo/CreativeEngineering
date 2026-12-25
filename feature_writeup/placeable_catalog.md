@@ -8,13 +8,13 @@ Source: **/dumpplaceable (live)**
 
 | Tag | Tooltip line | Items |
 |---|---|---|
-| `#creativedelight:placeable` | "Placeable" | 293 |
+| `#creativedelight:placeable` | "Placeable" | 297 |
 | `#creativedelight:placeable/sneak` | "(while sneaking)" | 198 |
 | `#creativedelight:placeable_on_plate` | "Placeable on plate" | 55 |
 | `#creativedelight:placeable_on_small_plate` | "Placeable on small plate" | 25 |
 | `#creativedelight:placeable_on_coaster` | "Placeable on a coaster" | 365 |
 
-476 items in total across 35 mods.
+480 items in total across 36 mods.
 
 ## Catalog by mod
 
@@ -53,7 +53,7 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Lobster Pasta | `alexsdelight:lobster_pasta` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster (pack coaster model) |
 | Maggot Salad | `alexsdelight:maggot_salad` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster (pack coaster model) |
 
-### brewinandchewin (29)
+### brewinandchewin (31)
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
@@ -67,12 +67,12 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Egg Grog | `brewinandchewin:egg_grog` |  |  |  |  | C | coaster: right click a coaster |
 | Fiery Fondue | `brewinandchewin:fiery_fondue` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
 | Flaxen Cheese Wedge | `brewinandchewin:flaxen_cheese_wedge` |  |  |  |  | C | coaster: right click a coaster |
+| Flaxen Cheese Wheel | `brewinandchewin:flaxen_cheese_wheel` | P |  |  |  |  | own block (CheeseWheelBlock): right click |
 | Glittering Grenadine | `brewinandchewin:glittering_grenadine` |  |  |  |  | C | coaster: right click a coaster |
 | Ham and Cheese Sandwich | `brewinandchewin:ham_and_cheese_sandwich` |  |  | Pl |  | C | DD: right click an empty Food Plate (sneak to put the whole stack); coaster: right click a coaster (pack coaster model) |
 | Kombucha | `brewinandchewin:kombucha` |  |  |  |  | C | coaster: right click a coaster |
 | Mead | `brewinandchewin:mead` |  |  |  |  | C | coaster: right click a coaster |
 | Pale Jane | `brewinandchewin:pale_jane` |  |  |  |  | C | coaster: right click a coaster |
-| Pizza | `brewinandchewin:pizza` | P |  |  |  |  | own block (PizzaBlock): right click |
 | Quiche | `brewinandchewin:quiche` | P |  |  |  |  | own block (PieBlock): right click |
 | Quiche Slice | `brewinandchewin:quiche_slice` |  |  |  | SP | C | DD: right click an empty Small Food Plate; coaster: right click a coaster (pack coaster model) |
 | Red Rum | `brewinandchewin:red_rum` |  |  |  |  | C | coaster: right click a coaster |
@@ -80,12 +80,20 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Saccharine Rum | `brewinandchewin:saccharine_rum` |  |  |  |  | C | coaster: right click a coaster |
 | Salty Folly | `brewinandchewin:salty_folly` |  |  |  |  | C | coaster: right click a coaster |
 | Scarlet Cheese Wedge | `brewinandchewin:scarlet_cheese_wedge` |  |  |  |  | C | coaster: right click a coaster |
+| Scarlet Cheese Wheel | `brewinandchewin:scarlet_cheese_wheel` | P |  |  |  |  | own block (CheeseWheelBlock): right click |
 | Scarlet Pierogi | `brewinandchewin:scarlet_pierogi` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster (pack coaster model) |
 | Steel-Toe Stout | `brewinandchewin:steel_toe_stout` |  |  |  |  | C | coaster: right click a coaster |
 | Strongroot Ale | `brewinandchewin:strongroot_ale` |  |  |  |  | C | coaster: right click a coaster |
+| Supreme Pizza | `brewinandchewin:pizza` | P |  |  |  |  | own block (PizzaBlock): right click |
 | Vegetable Omelet | `brewinandchewin:vegetable_omelet` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster (pack coaster model) |
 | Vodka | `brewinandchewin:vodka` |  |  |  |  | C | coaster: right click a coaster |
 | Withering Dross | `brewinandchewin:withering_dross` |  |  |  |  | C | coaster: right click a coaster |
+
+### cold_sweat (1)
+
+| Item | Id | P | S | Pl | SP | C | How |
+|---|---|---|---|---|---|---|---|
+| Soul Sprout | `cold_sweat:soul_sprout` | P |  |  |  |  | own block (SoulStalkBlock): right click |
 
 ### corn_delight (10)
 
@@ -414,10 +422,11 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Yellow Bowl | `handcrafted:yellow_bowl` |  |  |  |  | C | coaster: right click a coaster (pack coaster model) |
 | Yellow Cup | `handcrafted:yellow_cup` |  |  |  |  | C | coaster: right click a coaster (pack coaster model) |
 
-### hearthandharvest (4)
+### hearthandharvest (5)
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
+| Goat Cheese Wheel | `hearthandharvest:goat_cheese_wheel` | P |  |  |  |  | own block (CheeseWheelBlock): right click |
 | Grape Pie | `hearthandharvest:grape_pie` | P |  |  |  |  | own block (PieBlock): right click |
 | Nut Mash Pie | `hearthandharvest:peanut_butter_pie` | P |  |  |  |  | own block (PieBlock): right click |
 | Raspberry Pie | `hearthandharvest:raspberry_pie` | P |  |  |  |  | own block (PieBlock): right click |
@@ -427,7 +436,7 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
-| Suspicious Bacon And Eggs | `hostiledelight:suspiciousbaconandaggs` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Green Eggs and Ham | `hostiledelight:suspiciousbaconandaggs` | P | S |  |  |  | DD: sneak + right click the top of a block |
 
 ### largemeals (16)
 
@@ -737,205 +746,4 @@ These place a crop or bush, so they get no "Placeable" line.
 - **Supplementaries item shelf, Quark/Supplementaries pedestals and frames**: generic item display.
 - **Supplementaries cake stacking**: a second vanilla cake can go on top of a placed one; the cake is already tagged.
 - **Supplementaries placeable sticks / gunpowder / books**: not food.
-
-## Review: food-looking block items left out
-
-Matched the wide block-class net but not the food rules. Add real foods to `INCLUDE` in the tool.
-
-| Id | Block class |
-|---|---|
-| `architects_palette:bread_block` | BreadBlock |
-| `brewinandchewin:flaxen_cheese_wheel` | CheeseWheelBlock |
-| `brewinandchewin:scarlet_cheese_wheel` | CheeseWheelBlock |
-| `brewinandchewin:unripe_flaxen_cheese_wheel` | UnripeCheeseWheelBlock |
-| `brewinandchewin:unripe_scarlet_cheese_wheel` | UnripeCheeseWheelBlock |
-| `comforts:hammock_black` | HammockBlock |
-| `comforts:hammock_blue` | HammockBlock |
-| `comforts:hammock_brown` | HammockBlock |
-| `comforts:hammock_cyan` | HammockBlock |
-| `comforts:hammock_gray` | HammockBlock |
-| `comforts:hammock_green` | HammockBlock |
-| `comforts:hammock_light_blue` | HammockBlock |
-| `comforts:hammock_light_gray` | HammockBlock |
-| `comforts:hammock_lime` | HammockBlock |
-| `comforts:hammock_magenta` | HammockBlock |
-| `comforts:hammock_orange` | HammockBlock |
-| `comforts:hammock_pink` | HammockBlock |
-| `comforts:hammock_purple` | HammockBlock |
-| `comforts:hammock_red` | HammockBlock |
-| `comforts:hammock_white` | HammockBlock |
-| `comforts:hammock_yellow` | HammockBlock |
-| `copycats:copycat_cogwheel` | CopycatCogWheelBlock |
-| `copycats:copycat_large_cogwheel` | CopycatCogWheelBlock |
-| `create:cogwheel` | CogWheelBlock |
-| `create:crushing_wheel` | CrushingWheelBlock |
-| `create:large_cogwheel` | CogWheelBlock |
-| `create:large_water_wheel` | LargeWaterWheelBlock |
-| `create:water_wheel` | WaterWheelBlock |
-| `create_central_kitchen:mulberry_jam_bucket` | MulberryJamBlock |
-| `design_decor:asurine_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:calcite_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:crimsite_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:deepslate_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:diorite_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:dripstone_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:granite_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:limestone_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:ochrum_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:scorchia_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:scoria_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:tuff_crushing_wheel` | MmbCrushingWheelBlock |
-| `design_decor:veridium_crushing_wheel` | MmbCrushingWheelBlock |
-| `extendedgears:half_shaft_cogwheel` | HalfShaftCogwheelBlock |
-| `extendedgears:large_half_shaft_cogwheel` | HalfShaftCogwheelBlock |
-| `extendedgears:large_shaftless_cogwheel` | ShaftlessCogwheelBlock |
-| `extendedgears:shaftless_cogwheel` | ShaftlessCogwheelBlock |
-| `farmersdelight:rice` | RiceBlock |
-| `farmersdelight:rice_bale` | RiceBaleBlock |
-| `farmersdelight:wild_rice` | WildRiceBlock |
-| `fruitsdelight:apple_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:apple_jelly_block` | JellyBlock |
-| `fruitsdelight:apple_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:bayberry_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:bayberry_jelly_block` | JellyBlock |
-| `fruitsdelight:bayberry_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:blueberry_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:blueberry_jelly_block` | JellyBlock |
-| `fruitsdelight:blueberry_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:chorus_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:chorus_jelly_block` | JellyBlock |
-| `fruitsdelight:chorus_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:cranberry_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:cranberry_jelly_block` | JellyBlock |
-| `fruitsdelight:cranberry_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:durian_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:durian_jelly_block` | JellyBlock |
-| `fruitsdelight:durian_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:fig_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:fig_jelly_block` | JellyBlock |
-| `fruitsdelight:fig_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:glowberry_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:glowberry_jelly_block` | JellyBlock |
-| `fruitsdelight:glowberry_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:hamimelon_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:hamimelon_jelly_block` | JellyBlock |
-| `fruitsdelight:hamimelon_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:hawberry_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:hawberry_jelly_block` | JellyBlock |
-| `fruitsdelight:hawberry_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:kiwi_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:kiwi_jelly_block` | JellyBlock |
-| `fruitsdelight:kiwi_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:lemon_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:lemon_jelly_block` | JellyBlock |
-| `fruitsdelight:lemon_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:lychee_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:lychee_jelly_block` | JellyBlock |
-| `fruitsdelight:lychee_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:mango_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:mango_jelly_block` | JellyBlock |
-| `fruitsdelight:mango_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:mangosteen_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:mangosteen_jelly_block` | JellyBlock |
-| `fruitsdelight:mangosteen_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:melon_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:melon_jelly_block` | JellyBlock |
-| `fruitsdelight:melon_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:orange_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:orange_jelly_block` | JellyBlock |
-| `fruitsdelight:orange_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:peach_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:peach_jelly_block` | JellyBlock |
-| `fruitsdelight:peach_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:pear_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:pear_jelly_block` | JellyBlock |
-| `fruitsdelight:pear_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:persimmon_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:persimmon_jelly_block` | JellyBlock |
-| `fruitsdelight:persimmon_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:pineapple_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:pineapple_jelly_block` | JellyBlock |
-| `fruitsdelight:pineapple_jelly_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:sweetberry_jello_cauldron` | JellyCauldronBlock |
-| `fruitsdelight:sweetberry_jelly_block` | JellyBlock |
-| `fruitsdelight:sweetberry_jelly_cauldron` | JellyCauldronBlock |
-| `hearthandharvest:goat_cheese_wheel` | CheeseWheelBlock |
-| `hearthandharvest:unripe_goat_cheese_wheel` | UnripeCheeseWheelBlock |
-| `upgrade_aquatic:blue_jelly_torch` | JellyTorchBlock |
-| `upgrade_aquatic:green_jelly_torch` | JellyTorchBlock |
-| `upgrade_aquatic:mulberry_jam_block` | MulberryJamBlock |
-| `upgrade_aquatic:orange_jelly_torch` | JellyTorchBlock |
-| `upgrade_aquatic:pink_jelly_torch` | JellyTorchBlock |
-| `upgrade_aquatic:purple_jelly_torch` | JellyTorchBlock |
-| `upgrade_aquatic:red_jelly_torch` | JellyTorchBlock |
-| `upgrade_aquatic:white_jelly_torch` | JellyTorchBlock |
-| `upgrade_aquatic:yellow_jelly_torch` | JellyTorchBlock |
-| `vinery:acacia_wine_rack_big` | BottleStorageBlock |
-| `vinery:acacia_wine_rack_mid` | BigBottleStorageBlock |
-| `vinery:acacia_wine_rack_small` | BottleStorageBlock |
-| `vinery:bamboo_wine_rack_big` | BottleStorageBlock |
-| `vinery:bamboo_wine_rack_mid` | BigBottleStorageBlock |
-| `vinery:bamboo_wine_rack_small` | BottleStorageBlock |
-| `vinery:birch_wine_rack_big` | BottleStorageBlock |
-| `vinery:birch_wine_rack_mid` | BigBottleStorageBlock |
-| `vinery:birch_wine_rack_small` | BottleStorageBlock |
-| `vinery:cherry_wine_rack_big` | BottleStorageBlock |
-| `vinery:cherry_wine_rack_mid` | BigBottleStorageBlock |
-| `vinery:cherry_wine_rack_small` | BottleStorageBlock |
-| `vinery:dark_oak_wine_rack_big` | BottleStorageBlock |
-| `vinery:dark_oak_wine_rack_mid` | BigBottleStorageBlock |
-| `vinery:dark_oak_wine_rack_small` | BottleStorageBlock |
-| `vinery:jungle_wine_rack_big` | BottleStorageBlock |
-| `vinery:jungle_wine_rack_mid` | BigBottleStorageBlock |
-| `vinery:jungle_wine_rack_small` | BottleStorageBlock |
-| `vinery:mangrove_wine_rack_big` | BottleStorageBlock |
-| `vinery:mangrove_wine_rack_mid` | BigBottleStorageBlock |
-| `vinery:mangrove_wine_rack_small` | BottleStorageBlock |
-| `vinery:oak_wine_rack_big` | BottleStorageBlock |
-| `vinery:oak_wine_rack_mid` | BigBottleStorageBlock |
-| `vinery:oak_wine_rack_small` | BottleStorageBlock |
-| `vinery:spruce_wine_rack_big` | BottleStorageBlock |
-| `vinery:spruce_wine_rack_mid` | BigBottleStorageBlock |
-| `vinery:spruce_wine_rack_small` | BottleStorageBlock |
-| `vinery:wine_box` | WineBoxBlock |
-| `vintagedelight:ancient_fruit_cauldron` | JamCauldrons$FruitCauldron |
-| `vintagedelight:ancient_fruit_jam_block` | JamStorageBlock |
-| `vintagedelight:ancient_fruit_jam_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:ancient_fruit_jello_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:banana_cauldron` | JamCauldrons$FruitCauldron |
-| `vintagedelight:banana_jam_block` | JamStorageBlock |
-| `vintagedelight:banana_jam_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:banana_jello_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:cherry_cauldron` | JamCauldrons$FruitCauldron |
-| `vintagedelight:cherry_jam_block` | JamStorageBlock |
-| `vintagedelight:cherry_jam_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:cherry_jello_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:green_grape_cauldron` | JamCauldrons$FruitCauldron |
-| `vintagedelight:green_grape_jam_block` | JamStorageBlock |
-| `vintagedelight:green_grape_jam_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:green_grape_jello_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:mulberry_cauldron` | JamCauldrons$FruitCauldron |
-| `vintagedelight:mulberry_jam_block` | JamStorageBlock |
-| `vintagedelight:mulberry_jam_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:mulberry_jello_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:pepper_cauldron` | JamCauldrons$FruitCauldron |
-| `vintagedelight:pepper_jam_block` | JamStorageBlock |
-| `vintagedelight:pepper_jam_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:pepper_jello_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:raspberry_cauldron` | JamCauldrons$FruitCauldron |
-| `vintagedelight:raspberry_jam_block` | JamStorageBlock |
-| `vintagedelight:raspberry_jam_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:raspberry_jello_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:red_grape_cauldron` | JamCauldrons$FruitCauldron |
-| `vintagedelight:red_grape_jam_block` | JamStorageBlock |
-| `vintagedelight:red_grape_jam_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:red_grape_jello_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:salmonberry_cauldron` | JamCauldrons$FruitCauldron |
-| `vintagedelight:salmonberry_jam_block` | JamStorageBlock |
-| `vintagedelight:salmonberry_jam_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:salmonberry_jello_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:strawberry_cauldron` | JamCauldrons$FruitCauldron |
-| `vintagedelight:strawberry_jam_block` | JamStorageBlock |
-| `vintagedelight:strawberry_jam_cauldron` | JamCauldrons$LevelCauldron |
-| `vintagedelight:strawberry_jello_cauldron` | JamCauldrons$LevelCauldron |
 
