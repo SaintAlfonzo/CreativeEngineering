@@ -15,7 +15,7 @@
   "creativecommon.player_settings.restore.yes": "Restore the saved settings",
   "creativecommon.player_settings.restore.no": "Keep and save the current ones",
   "creativecommon.player_settings.restart.title": "Restart the game",
-  "creativecommon.player_settings.restart.text": "%s settings files are ready. They are used from the next start of the game.",
+  "creativecommon.player_settings.restart.text": "Settings files ready: %s. They are used from the next start of the game.",
   "creativecommon.player_settings.restart.now": "Close game",
   "creativecommon.player_settings.restart.later": "Later",
   "creativecommon.player_settings.saved": "Your settings are saved on this server.",

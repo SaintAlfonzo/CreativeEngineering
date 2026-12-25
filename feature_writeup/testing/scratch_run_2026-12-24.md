@@ -21,6 +21,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225j | Client: drink hunger icons and the portal scene without Distant Horizons | CQ-RPI-127 icons as asked (look), CQ-BUG-07 clean without Distant Horizons, see 5 |
 | r1225x | The next rows of every server test section and the 22 reruns, 8 boots | see 7: 201 PASS, 17 outdated or dependent test rows, no pack fault |
 | r1225y | Client: the portal with Distant Horizons on, then 151 client rows | CQ-BUG-07 clean, see 5; the wide list see 8 |
+| r1225p | A client joined to a server: player settings questions, JEI pages | 4 rows, no failure, see 8 |
 
 ## 2. r1225b verdicts
 
@@ -199,3 +200,36 @@ PASS by test group: ABD 2, AR 1, BBQ 2, BBQF 3, BREED 1, CAL 4, CBM 2, CC13 2, C
 | SQ-TPF-12 | its area was not loaded: SQ-TPF-00 loads it and was not in this bundle; the row loads it itself now |
 | SQ-TSK-03 | vines and treated stick come from SB31-01 and TSK-02, neither in this bundle; @needs added |
 | SQ-WCT-04 | counts are read at the end of the row, so == 3 and == 5 cannot both hold; all five checks passed, the row now asks for 5 |
+
+## 8. Client rows, wide run (r1225y) and joined client (r1225p)
+
+Lists a (151 rows), b (36 rows on the fixed jars), h, i, j (reruns), then a client joined to a server (4 rows). Latest verdict
+per row, 169 rows: PASS 39, LOOK 125 (no failure in the text checks, pictures wait for the owner), BATCH-FAULT 5, FAIL 0.
+
+Found and fixed in this run, each seen fine in the rerun:
+
+| Row | Fault | Fix |
+|---|---|---|
+| CQ-HH-102, CQ-AL-01 | The Intoxicating Drink label was gone from drinks without saturation | label code runs before the food rows (`brewin-port #4`) |
+| CQ-JG-02, CQ-JG-04 | JEI lost the multiblock and villager pages on a client that joined a server | [fixes_compat.md](../fixes_compat.md) FX-56, FX-57 (`performance-and-server #55`) |
+| CQ-BUG-08 | Altimeter icon black after a resource reload ([before and after](../../test_captures/judgement/qrun_r1225_icon_client_res/CQ-BUG-08_compare.png)) | [fixes_compat.md](../fixes_compat.md) FX-58 |
+| CQ-RPI-07 | "1 foods age out of your diet" | singular text (`raspberry-pie-publish #59`) |
+| CQ-PLU-07 | The restore question had no time for a copy saved in the same session, a button label ran over its edge ([now](../../test_captures/judgement/qrun_full2_res/CQ-PLU-06_restore_time.png)) | `releases #6` |
+
+CQ-LR-03: Distant Horizons with a probe on the level's random source found no caller off its thread (`pack/server #8`).
+
+Owner looks: 24 combined pictures `test_captures/judgement/r1225_looks/looks_01.jpg` to `looks_24.jpg`
+([first](../../test_captures/judgement/r1225_looks/looks_01.jpg), [list of rows, pictures and questions](../../test_captures/judgement/r1225_looks/looks.csv)).
+No picture, to be seen in play: CQ-CDFL-02, CQ-CSR-01, CQ-FTH-32, -35, -46, -50, -54, -55, -56, -63, CQ-GF31-01, -05, CQ-HTD-03, CQ-JC-02, -03, CQ-LTC-01, CQ-RW-23, CQ-SPC-01, CQ-UI-03, -04, CQ-WC-04.
+CQ-FF-01 was not run (needs a normal world).
+
+PASS by test group: AL 1, ATC 1, BBQ 1, BPT 2, BS 1, CC13 1, CGE 1, CMP 3, DCM 1, EFX 1, FBS 1, HH 1, IDS 1, LR 1, LTP 2, MELT 1, MIN 1, NM 1, OB 2, PF 1, PL 1, PNE 1, PSU 1, PT 1, R1210C 1, RFX 1, SPD 1, TT 2, UI 1, VH 2, WE 1, WGE 1.
+LOOK by test group: ABD 1, AC 1, BOT 1, BS 1, BUG 1, CBA 1, CCB 2, CDFL 2, CDFO 1, CEQ 2, CGE 3, CMP 2, CPP 1, CS 1, CSN 1, CSR 1, DRK 1, EX 1, FBS 2, FCB 1, FO 1, FTH 8, GAP 1, GF31 3, HH 21, HOP 1, HR 1, HTD 1, IDS 4, JC 2, JG 3, KT 1, LB 1, LCA 4, LTC 1, MBX 1, MRD 1, MT 1, MXS 1, OAT 1, OXD 1, PLU 3, PRI 4, PS15B 2, PWG 4, RDB 1, RFX 2, RPI 3, RW 1, SINK 2, SPC 1, SY 1, TD 1, TSK 1, TSL 1, TTP 2, TX 3, UI 3, VH 1, WC 1, XAC 1, YMB 1.
+
+| ID | Test fault |
+|---|---|
+| CQ-FBB-33b | needs a bare client with only Frostbitten Backport (its own launch L1/L4), ran on the full pack |
+| CQ-FBB-35b | needs a bare client with only Frostbitten Backport (its own launch L1/L4), ran on the full pack |
+| CQ-HH-104 | the player fell through the test platform (look height is the eye, not the feet); row corrected, rerun with the last client launch |
+| CQ-JG-01 | row is for the port testing instance with another JEI version, not this client |
+| CQ-TT-04 | needs paletteDemo = true before the boot, off in this client |
