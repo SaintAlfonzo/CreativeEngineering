@@ -592,12 +592,19 @@
 			"apply": "F3+T, then rejoin the world (JEI reads the tabs when it starts)"
 		},
 		{
+			"id": "jei_mod_homes",
+			"script": "tools/gen_jei_mod_homes.py",
+			"groups": ["jei"],
+			"outputs": ["kubejs/startup_scripts/jei/mod_homes.js"],
+			"apply": "restart (startup script)"
+		},
+		{
 			"id": "jei_order_report",
 			"script": "tools/jei_order_report.py",
 			"groups": ["reports", "jei"],
 			"outputs": ["feature_writeup/jei_order_catalog.md"],
 			"warnExit": [2],
-			"apply": "report only (reads kubejs/exported/jei_order.json, written at JEI start with creativecommon-common.toml [jei] orderReport = true; exit 2 = skipped, no report yet)"
+			"apply": "report only (reads kubejs/exported/jei_order.json, written at JEI start with creativecompat-common.toml [jei] orderReport = true; exit 2 = skipped, no report yet)"
 		},
 		{
 			"id": "item_physics_audit",

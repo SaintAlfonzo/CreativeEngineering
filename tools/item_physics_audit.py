@@ -794,7 +794,7 @@ def main():
 		_write_tag(os.path.join(TAG_DIR, 'unruled_exclude.json'), excluded)
 		write_leftovers(results)
 		write_jei_hidden(results)
-		write_jei_operator_only(results)
+		write_jei_gated(results)
 	write_md(results, survivors, surv_src, dump is not None, args.list_limit)
 	n_unc = sum(1 for i, r in results.items() if r['family'] == 'unclassified' and i not in excluded)
 	n_def = sum(1 for r in results.values() if r['rung'] == 'mod_default')
@@ -930,10 +930,11 @@ def write_jei_hidden(results):
 	print('jei hidden: %d technical items' % len(ids))
 
 
-# ---- JEI for operators only (R48, jei-coverage #39) --------------------------------------------------------------
+# ---- JEI by permission (R48, jei-coverage #39; split by jei-ordering #16) ----------------------------------------
 # Technical items JEI_HIDE leaves visible, minus the real player items R46 keeps for everyone, plus creative and debug
-# items of any family (by the path word): shown in JEI only to operators and to creative players in single player
-# (Creative Atmosphere compat/jei/OperatorOnlyJEI). The split is plan_item_physics_3_decisions.md Q6.
+# items of any family (by the path word), in two tags Creative Atmosphere's compat/jei/OperatorOnlyJEI reads:
+#   jei_operator_only  technical, admin and debug items: operators and players with cheats
+#   jei_creative_only  creative versions of real items (creative motor, creative cell): also players in creative mode
 JEI_ALWAYS = [
 	r'spawn_egg',                                                   # spawn eggs (R46)
 	r'^ftbquests:lootcrate$',                                       # loot crate (R40, R46)
@@ -941,25 +942,31 @@ JEI_ALWAYS = [
 	r'^yuushya:(?!debug_).*_item$', r'^yuushya:sparking_flame$',    # Yuushya tools (R46 split)
 ]
 JEI_ALWAYS_RX = re.compile('|'.join('(?:%s)' % r for r in JEI_ALWAYS))
-JEI_CREATIVE_RX = re.compile(r':(?:.*_)?(?:creative|debug)(?:_|$)')
+JEI_CREATIVE_RX = re.compile(r':(?:.*_)?creative(?:_|$)')
+JEI_DEBUG_RX = re.compile(r':(?:.*_)?debug(?:_|$)')
 OUT_JEI_OPERATOR = os.path.join(TAG_DIR, 'jei_operator_only.json')
+OUT_JEI_CREATIVE = os.path.join(TAG_DIR, 'jei_creative_only.json')
 
 
-def jei_operator_only(results):
-	out = []
+def jei_gated(results):
+	"""(operator only, creative only): the ids of the two tags; no id is in both."""
+	operator, creative = [], []
 	for i, r in results.items():
 		if JEI_HIDE_RX.search(i):
 			continue
-		if JEI_CREATIVE_RX.search(i) or (r['family'] == 'technical' and not JEI_ALWAYS_RX.search(i)):
-			out.append(i)
-	return sorted(out)
+		if JEI_CREATIVE_RX.search(i):
+			creative.append(i)
+		elif JEI_DEBUG_RX.search(i) or (r['family'] == 'technical' and not JEI_ALWAYS_RX.search(i)):
+			operator.append(i)
+	return sorted(operator), sorted(creative)
 
 
-def write_jei_operator_only(results):
-	"""Item tag creativeatmosphere:physics/jei_operator_only (namespace of the physics tree the Creative Atmosphere jar copies)."""
-	ids = jei_operator_only(results)
-	_write_tag(OUT_JEI_OPERATOR, ids)
-	print('jei operator only: %d items' % len(ids))
+def write_jei_gated(results):
+	"""Item tags creativeatmosphere:physics/jei_operator_only and jei_creative_only (in the physics tree the jar copies)."""
+	operator, creative = jei_gated(results)
+	_write_tag(OUT_JEI_OPERATOR, operator)
+	_write_tag(OUT_JEI_CREATIVE, creative)
+	print('jei operator only: %d items, creative only: %d items' % (len(operator), len(creative)))
 
 
 LEFTOVER_KEEP = ('owner_family', 'proposal_note')

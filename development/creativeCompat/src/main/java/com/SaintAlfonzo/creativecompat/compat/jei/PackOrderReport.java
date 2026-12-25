@@ -1,9 +1,10 @@
 package com.SaintAlfonzo.creativecompat.compat.jei;
 
-import com.SaintAlfonzo.creativecommon.CommonConfig;
-import com.SaintAlfonzo.creativecompat.compat.jei.PackIngredientOrder.Definition;
-import com.SaintAlfonzo.creativecompat.compat.jei.PackIngredientOrder.Placement;
-import com.SaintAlfonzo.creativecompat.compat.jei.PackIngredientOrder.Placements;
+import com.SaintAlfonzo.creativecompat.CompatConfig;
+import com.SaintAlfonzo.creativecompat.compat.jei.PackOrderTree.Definition;
+import com.SaintAlfonzo.creativecompat.compat.jei.PackOrderTree.Placement;
+import com.SaintAlfonzo.creativecompat.compat.jei.PackOrderTree.Placements;
+import com.SaintAlfonzo.creativecompat.compat.jei.PackOrderTree.TypedId;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -40,9 +41,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * kubejs/exported/jei_order.json, written at each JEI start when {@code CommonConfig [jei] orderReport} is on: every
+ * kubejs/exported/jei_order.json, written at each JEI start when {@code CompatConfig [jei] orderReport} is on: every
  * ingredient id of the item, fluid and effect registries plus everything JEI listed, with its place in the pack
- * order and its visibility class, and the definition problems. {@code python3 tools/jei_order_report.py} turns it
+ * order ({@code placedBy}: tag, list, follow, or home for the mod's fallback section) and its visibility class, and the
+ * definition problems. {@code python3 tools/jei_order_report.py} turns it
  * into feature_writeup/jei_order_catalog.md.
  *
  * <p>Visibility classes (feature_writeup/jei_ordering.md section 6), per id (NBT variants of one item together):
@@ -112,13 +114,14 @@ public final class PackOrderReport {
 		Map<String, Map<String, Integer>> summary = new LinkedHashMap<>();
 		JsonArray hiddenButPlaced = new JsonArray();
 		Map<String, Integer> nodeMembers = new HashMap<>();
-		Set<String> seenIds = new HashSet<>();
+		Set<TypedId> seenIds = new HashSet<>();
 
 		for (Map.Entry<String, Map<ResourceLocation, Row>> byType : rows.entrySet()) {
 			String type = byType.getKey();
 			Set<ResourceLocation> packHidden = new HashSet<>(def.packHidden.getOrDefault(type, List.of()));
 			for (Row row : byType.getValue().values()) {
-				seenIds.add(type + ":" + row.id);
+				TypedId typedId = new TypedId(type, row.id);
+				seenIds.add(typedId);
 				Set<String> removedBy = JeiIngredientChanges.removedBy(type, row.id);
 				Set<String> addedBy = JeiIngredientChanges.addedBy(type, row.id);
 				String cls;
@@ -131,7 +134,7 @@ public final class PackOrderReport {
 				else cls = "not_shown";
 				summary.computeIfAbsent(type, k -> new LinkedHashMap<>()).merge(cls, 1, Integer::sum);
 
-				Placement placement = placements.get(type, row.id);
+				Placement placement = placements.placeOf(typedId);
 				JsonObject e = new JsonObject();
 				e.addProperty("type", type);
 				e.addProperty("id", row.id.toString());
@@ -142,8 +145,9 @@ public final class PackOrderReport {
 					e.addProperty("path", placement.pathString());
 					e.addProperty("placedBy", placement.source);
 					if (placement.node == null) e.addProperty("undefinedPath", true);
-					nodeMembers.merge(type + ":" + placement.pathString(), 1, Integer::sum);
-					if (!cls.equals("shown")) {
+					nodeMembers.merge(def.treeOf.get(type) + ":" + placement.pathString(), 1, Integer::sum);
+					// not mistakes: a home takes every id of its mod, a follow map the hidden waxed copper too
+					if (!cls.equals("shown") && (placement.source.equals("tag") || placement.source.equals("list"))) {
 						JsonObject h = new JsonObject();
 						h.addProperty("type", type);
 						h.addProperty("id", row.id.toString());
@@ -176,11 +180,12 @@ public final class PackOrderReport {
 		JsonArray missingListEntries = new JsonArray();
 		def.roots.values().forEach(root -> root.forEach(node -> {
 			if (node.path.isEmpty()) return;
-			boolean hasMembers = nodeMembers.keySet().stream()
-					.anyMatch(k -> k.equals(node.type + ":" + node.pathString()) || k.startsWith(node.type + ":" + node.pathString() + "/"));
-			if (!hasMembers) emptyNodes.add(node.type + ":" + node.pathString());
-			for (ResourceLocation id : node.listIndex.keySet()) {
-				if (!seenIds.contains(node.type + ":" + id)) missingListEntries.add(node.type + ":" + node.pathString() + " -> " + id);
+			String at = node.tree + ":" + node.pathString();
+			// nbt entries place variants, which this report counts under their item
+			boolean hasMembers = !node.nbt.isEmpty() || nodeMembers.keySet().stream().anyMatch(k -> k.equals(at) || k.startsWith(at + "/"));
+			if (!hasMembers) emptyNodes.add(at);
+			for (TypedId id : node.listIndex.keySet()) {
+				if (!seenIds.contains(id)) missingListEntries.add(at + " -> " + id);
 			}
 		}));
 		problems.add("emptyNodes", emptyNodes);
@@ -189,7 +194,7 @@ public final class PackOrderReport {
 
 		JsonObject root = new JsonObject();
 		root.addProperty("generated", LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
-		root.addProperty("packOrder", com.SaintAlfonzo.creativecompat.CompatConfig.JEI.packOrder.get());
+		root.addProperty("packOrder", CompatConfig.JEI.packOrder.get());
 		root.addProperty("definitionLoaded", PackIngredientOrder.hasDefinition());
 		root.add("types", GSON.toJsonTree(def.types));
 		root.add("summary", GSON.toJsonTree(summary));

@@ -1,18 +1,18 @@
-// JEI ingredient order — the pack's definition (helper and shape: startup_scripts/func/jei_order.js,
-// reference + tests: feature_writeup/jei_ordering.md). Order of every array below = the order in JEI.
-// Tags made from this: server_scripts/tags/jei_order_tags.js. Sorting: Creative Common PackIngredientOrder
-// (CEConfig [jei] packOrder). Apply a change: /kubejs reload startup_scripts, /kubejs reload client_scripts,
-// then /reload (tags + JEI restart).
+// JEI ingredient order: the pack's definition (helper and shape: Creative Compat func/jei_order.js; plan and rulings:
+// feature_writeup/plan_jei_order.md; reference and tests: feature_writeup/jei_ordering.md 14). The order of every array
+// below is the order in JEI. Tags made from this: Creative Compat tags/jei_order_tags.js. Sorting: Creative Compat
+// PackIngredientOrder (creativecompat-common.toml [jei] packOrder). Apply a change: /kubejs reload startup_scripts,
+// /kubejs reload client_scripts, then /reload (tags + JEI restart).
 //
-// Items: Equipment first (writeup 12.5): one node per material family (tools, then armor, then that material's
-// copies of misc gear), then misc (vanilla, modded, knives, arrows, guns, then the tech / magic / hats
-// catch-alls), Storage Delight. Aged copper sits beside its clean item (`follow`, `besideParent`). Also the IE
-// multiblocks, vanilla fluids, vanilla beneficial effects. Everything else is unplaced
-// and keeps JEI's own order after the placed entries of its type, until it gets a node.
+// One tree: items, multiblocks, fluids and effects sort together, in the plan's 34 sections. What no node places goes to
+// its mod's home section (jei/mod_homes.js, from feature_writeup/jei_order_mod_homes.csv), after the section's own nodes.
+// First draft for the preview: apart from the equipment lists that existed before, sections hold mod homes only.
 const jeiI = global.item
 const jeiF = global.fluid
 const jeiE = global.effect
 const jeiMb = global.multiblock
+// typed('fluid', [ids]): entries that are not items. A missing dict key stays empty, so the helper warns about it
+const jeiTyped = (type, ids) => ids.map(id => id == null ? null : type + ':' + id)
 
 // Storage Delight (repackedStorage): wood by wood in the vanilla wood order, bamboo last, each wood's pieces in one fixed
 // order (creativedelight/members #23). The ids are the mod's own pattern, so they are built here, not listed in the dict.
@@ -32,7 +32,7 @@ const jeiOxidizedVariants = []
 	if (stage !== 'unaffected' || waxed) jeiOxidizedVariants.push({ CreativeOxidationStage: stage, CreativeOxidationWaxed: waxed })
 }))
 
-// Copper whose stages are separate items (R84, jei-ordering #12): clean item -> its stages, shown right after it
+// Copper whose stages are separate items (R12): clean item -> its stages
 const jeiCopperFollow = {}
 ;(global.copperFamilies || []).forEach(c => { jeiCopperFollow[c.stages[0]] = c.stages.slice(1).concat(c.waxed) })
 
@@ -44,26 +44,112 @@ jeiStorageWoods.forEach(w => jeiStorageKinds.forEach(k => {
 	if (id.indexOf('cabinet') >= 0) jeiStorageList.push('storagedelight:' + id.replace('cabinet', 'half_cabinet'))
 }))
 
+// The 16 colors, light to dark, then around the wheel (the scarf order)
+const jeiColors = ['white', 'light_gray', 'gray', 'black', 'brown', 'red', 'orange', 'yellow', 'lime', 'green', 'cyan',
+	'light_blue', 'blue', 'purple', 'magenta', 'pink']
+
 global.jeiOrder.define({
-	types: ['item', 'multiblock', 'fluid', 'effect'],
+	types: [['item', 'multiblock', 'fluid', 'effect']],
 
-	modOrder: [
-		'minecraft',
-		'create',
-		'immersiveengineering',
-		'pneumaticcraft',
-		'creativeengineering',
-		'farmersdelight',
-		'everythingcopper',
-		'delightful',
-		'create_things_and_misc',
-	],
+	modOrder: global.jeiModHomes.order,
+	modHome: global.jeiModHomes.homes,
+	typeHome: { effect: 'effects' },
 
-	follow: { item: jeiCopperFollow },
+	// read off the id; used by the wood and building_sets sections (R19, R20)
+	facets: {
+		wood_type: jeiStorageWoods.concat(['cherry', 'azalea', 'blossom', 'driftwood', 'ancient', 'twisted', 'charred', 'rubberwood',
+			'rubber', 'smoked', 'spirit', 'livingwood', 'dreamwood', 'shimmerwood']),
+		wood_form: [
+			['planks', '*_planks'], ['stairs', '*_stairs'], ['slab', '*_slab'], ['vertical_slab', '*_vertical_slab'],
+			['fence', '*_fence'], ['fence_gate', '*_fence_gate'], ['door', '*_door'], ['trapdoor', '*_trapdoor'],
+			['pressure_plate', '*_pressure_plate'], ['button', '*_button'], ['sign', '*_sign'],
+			['sapling', '*_sapling', '*_propagule', '*_fungus'],
+			['log', '*_log', '*_stem'], ['stripped_log', 'stripped_*_log', 'stripped_*_stem'],
+			['wood', '*_wood', '*_hyphae'], ['stripped_wood', 'stripped_*_wood', 'stripped_*_hyphae'],
+			['leaves', '*_leaves', '*_wart_block'],
+		],
+		color: jeiColors,
+		material: ['wool', 'carpet', 'terracotta', 'glazed_terracotta', 'concrete', 'concrete_powder', 'stained_glass',
+			'stained_glass_pane'],
+		shape: [['block', '*'], ['stairs', '*_stairs'], ['slab', '*_slab'], ['vertical_slab', '*_vertical_slab'], ['wall', '*_wall']],
+	},
+	// the player's options: creativecompat-client.toml [jei] woodGrouping, colorGrouping; the first is the default
+	groupings: {
+		wood: { form: ['wood_form', 'wood_type'], wood: ['wood_type', 'wood_form'] },
+		color: { color: ['color', 'material', 'shape'], material: ['material', 'color', 'shape'] },
+	},
 
 	trees: {
-		item: [
-			{ id: 'equipment', children: [
+		main: [
+			// one-off equipment first, then the material sets from start to endgame (R9)
+			{ id: 'gear', children: [
+				{ id: 'vanilla', sort: ['list', 'mod', 'creative'], list: [
+					jeiI.bow, jeiI.crossbow, jeiI.trident, jeiI.shield, jeiI.carrot_on_a_stick,
+					jeiI.warped_fungus_on_a_stick, jeiI.flint_and_steel, jeiI.compass, jeiI.recovery_compass, jeiI.clock,
+					jeiI.spyglass, jeiI.bundle, jeiI.lead, jeiI.saddle, jeiI.elytra, jeiI.totem_of_undying,
+				] },
+				{ id: 'modded', sort: ['list', 'mod', 'creative'], list: [
+					jeiI.hammer, jeiI.pickarang, jeiI.trowel, jeiI.abacus, jeiI.forgotten_hat, jeiI.quiver,
+					jeiI.slingshot, jeiI.bomb, jeiI.blue_bomb, jeiI.spiky_bomb, jeiI.spring_launcher, jeiI.bubble_blower,
+					jeiI.flute, jeiI.altimeter, jeiI.key, jeiI.sup_wrench, jeiI.custom_elytra, jeiI.elytra_wing,
+					jeiI.deflection_shield, jeiI.domesticationinnovation_magnet, jeiI.ice_sickle,
+				] },
+				{ id: 'fishing_rods', sort: ['list', 'mod', 'creative'], list: [
+					jeiI.fishing_rod, jeiI.iron_fishing_rod, jeiI.gold_fishing_rod, jeiI.diamond_fishing_rod,
+					jeiI.netherite_fishing_rod, jeiI.iron_fishing_rod_upgrade, jeiI.gold_fishing_rod_upgrade,
+					jeiI.diamond_fishing_rod_upgrade,
+				] },
+				{ id: 'backpacks', sort: ['list', 'mod', 'creative'], list: [
+					jeiI.backpack, jeiI.sophisticatedbackpacks_backpack, jeiI.copper_backpack, jeiI.iron_backpack,
+					jeiI.gold_backpack, jeiI.diamond_backpack, jeiI.netherite_backpack,
+				] },
+				{ id: 'knives', children: [
+					{ id: 'overworld', sort: ['list', 'mod', 'name'],
+						from: ['delightful:*_knife'],
+						except: [jeiI.delightful_copper_knife, jeiI.rose_gold_knife, jeiI.steel_knife, jeiI.manasteel_knife, jeiI.elementium_knife,
+							jeiI.terra_knife, jeiI.alf_knife, jeiI.netherite_opal_knife, jeiI.gilded_netherite_knife,
+							jeiI.blazing_knife, jeiI.enderite_knife, jeiI.obsidian_infused_enderite_knife], list: [
+						jeiI.flint_knife, jeiI.abnormals_delight_silver_knife,
+					] },
+					{ id: 'nether', sort: ['list'], list: [
+						jeiI.necromium_knife, jeiI.blazing_knife, jeiI.netherite_opal_knife, jeiI.gilded_netherite_knife,
+					] },
+					{ id: 'end', sort: ['list'], list: [
+						jeiI.end_stone_knife, jeiI.purpur_knife, jeiI.dragon_egg_shell_knife, jeiI.dragon_tooth_knife,
+						jeiI.enderite_knife, jeiI.obsidian_infused_enderite_knife,
+					] },
+				] },
+				{ id: 'tech', sort: ['list', 'mod', 'creative'], list: [
+					jeiI.wrench, jeiI.goggles, jeiI.extendo_grip, jeiI.wand_of_symmetry, jeiI.handheld_worldshaper,
+					jeiI.potato_cannon, jeiI.linked_controller, jeiI.sand_paper, jeiI.red_sand_paper, jeiI.super_glue,
+					jeiI.minecart_coupling, jeiI.sticky_launcher, jeiI.brass_sticky_launcher, jeiI.spout_gun, jeiI.spout_gun_water,
+					jeiI.spout_gun_lava, jeiI.spout_gun_honey, jeiI.spout_gun_chocolate, jeiI.spout_gun_slime,
+					jeiI.sticky_boots_boots, jeiI.portable_whistle, jeiI.netherite_portable_whistle, jeiI.deforester_saw,
+					jeiI.modular_drill, jeiI.drill_crusher_head,
+					jeiI.drill_enchantable_head, jeiI.drill_smelting_head, jeiI.drill_vein_head, jeiI.visor_helmet, jeiI.jetpack,
+					jeiI.clockwork_crossbow, jeiI.beam_reactor_helmet, jeiI.electrum_amulet, jeiI.ie_hammer, jeiI.wirecutter,
+					jeiI.screwdriver, jeiI.voltmeter, jeiI.survey_tools, jeiI.drill, jeiI.drillhead_iron, jeiI.drillhead_steel,
+					jeiI.toolupgrade_drill_capacity, jeiI.toolupgrade_drill_damage, jeiI.toolupgrade_drill_fortune,
+					jeiI.toolupgrade_drill_lube, jeiI.toolupgrade_drill_waterproof, jeiI.buzzsaw, jeiI.sawblade, jeiI.rockcutter,
+					jeiI.toolupgrade_buzzsaw_spareblades, jeiI.immersiveengineering_shield, jeiI.toolupgrade_shield_flash,
+					jeiI.toolupgrade_shield_magnet, jeiI.toolupgrade_shield_shock, jeiI.skyhook, jeiI.glider, jeiI.earmuffs,
+					jeiI.powerpack, jeiI.toolupgrade_powerpack_antenna, jeiI.toolupgrade_powerpack_induction,
+					jeiI.toolupgrade_powerpack_tesla, jeiI.maintenance_kit, jeiI.pneumatic_wrench, jeiI.manometer,
+					jeiI.logistics_configurator, jeiI.camo_applicator, jeiI.gps_tool, jeiI.gps_area_tool, jeiI.amadron_tablet,
+					jeiI.jackhammer, jeiI.drill_bit_iron, jeiI.drill_bit_compressed_iron, jeiI.drill_bit_diamond,
+					jeiI.drill_bit_netherite, jeiI.air_cannon, jeiI.vortex_cannon, jeiI.elytra_upgrade, jeiI.jet_boots_upgrade_1,
+					jeiI.jet_boots_upgrade_2, jeiI.jet_boots_upgrade_3, jeiI.jet_boots_upgrade_4, jeiI.jet_boots_upgrade_5,
+					jeiI.certus_quartz_wrench, jeiI.nether_quartz_wrench, jeiI.network_tool, jeiI.meteorite_compass,
+					jeiI.charged_staff, jeiI.matter_cannon, jeiI.stone_wand, jeiI.iron_wand, jeiI.diamond_wand, jeiI.infinity_wand,
+				] },
+				{ id: 'magic', sort: ['list', 'mod', 'creative'], list: [
+					jeiI.twig_wand, jeiI.dreamwood_wand, jeiI.livingwood_bow, jeiI.crystal_bow, jeiI.botania_slingshot,
+					jeiI.mana_gun, jeiI.light_launcher, jeiI.mana_bomb, jeiI.divining_rod, jeiI.dirt_rod, jeiI.skydirt_rod,
+					jeiI.cobble_rod, jeiI.rainbow_rod, jeiI.water_rod, jeiI.fire_rod, jeiI.smelt_rod, jeiI.terraform_rod,
+					jeiI.tornado_rod, jeiI.gravity_rod, jeiI.missile_rod, jeiI.exchange_rod, jeiI.magnet_ring,
+					jeiI.magnet_ring_greater, jeiI.balance_cloak, jeiI.holy_cloak, jeiI.unholy_cloak, jeiI.invisibility_cloak,
+					jeiI.diva_charm, jeiI.goddess_charm, jeiI.staff_of_life, jeiI.whistle,
+				] },
 				{ id: 'wood', sort: ['list', 'mod', 'creative'], list: [
 					jeiI.wooden_sword, jeiI.wooden_pickaxe, jeiI.wooden_axe, jeiI.wooden_shovel, jeiI.wooden_hoe, jeiI.wooden_knife,
 					jeiI.ia_wooden_helmet, jeiI.ia_wooden_chestplate, jeiI.ia_wooden_leggings, jeiI.ia_wooden_boots,
@@ -208,149 +294,101 @@ global.jeiOrder.define({
 					jeiI.falconry_glove, jeiI.blood_sprayer, jeiI.hemolymph_blaster, jeiI.stink_ray, jeiI.pocket_sand,
 					jeiI.ancient_dart, jeiI.shattered_dimensional_carver,
 				] },
-				// R10 (jei/jei-ordering #7, plan_small_fixes_1116.md): fishing rods and backpacks are their own groups, not
-				// per material; Wardrobe's backpacks left the ordering (a cosmetic family later)
-				{ id: 'fishing_rods', sort: ['list', 'mod', 'creative'], list: [
-					jeiI.fishing_rod, jeiI.iron_fishing_rod, jeiI.gold_fishing_rod, jeiI.diamond_fishing_rod,
-					jeiI.netherite_fishing_rod, jeiI.iron_fishing_rod_upgrade, jeiI.gold_fishing_rod_upgrade,
-					jeiI.diamond_fishing_rod_upgrade,
-				] },
-				{ id: 'backpacks', sort: ['list', 'mod', 'creative'], list: [
-					jeiI.backpack, jeiI.sophisticatedbackpacks_backpack, jeiI.copper_backpack, jeiI.iron_backpack,
-					jeiI.gold_backpack, jeiI.diamond_backpack, jeiI.netherite_backpack,
-				] },
-				{ id: 'misc', children: [
-					{ id: 'vanilla', sort: ['list', 'mod', 'creative'], list: [
-						jeiI.bow, jeiI.crossbow, jeiI.trident, jeiI.shield, jeiI.carrot_on_a_stick,
-						jeiI.warped_fungus_on_a_stick, jeiI.flint_and_steel, jeiI.compass, jeiI.recovery_compass, jeiI.clock,
-						jeiI.spyglass, jeiI.bundle, jeiI.lead, jeiI.saddle, jeiI.elytra, jeiI.totem_of_undying,
-					] },
-					{ id: 'modded', sort: ['list', 'mod', 'creative'], list: [
-						jeiI.hammer, jeiI.pickarang, jeiI.trowel, jeiI.abacus, jeiI.forgotten_hat, jeiI.quiver,
-						jeiI.slingshot, jeiI.bomb, jeiI.blue_bomb, jeiI.spiky_bomb, jeiI.spring_launcher, jeiI.bubble_blower,
-						jeiI.flute, jeiI.altimeter, jeiI.key, jeiI.sup_wrench, jeiI.custom_elytra, jeiI.elytra_wing,
-						jeiI.deflection_shield, jeiI.domesticationinnovation_magnet, jeiI.ice_sickle,
-					] },
-					// by dimension tier: overworld, then nether, then end (jei/jei-ordering #8)
-					{ id: 'knives', children: [
-						{ id: 'overworld', sort: ['list', 'mod', 'name'],
-							from: ['delightful:*_knife'],
-							except: [jeiI.delightful_copper_knife, jeiI.steel_knife, jeiI.manasteel_knife, jeiI.elementium_knife,
-								jeiI.terra_knife, jeiI.alf_knife, jeiI.netherite_opal_knife, jeiI.gilded_netherite_knife,
-								jeiI.blazing_knife, jeiI.enderite_knife, jeiI.obsidian_infused_enderite_knife], list: [
-							jeiI.flint_knife, jeiI.abnormals_delight_silver_knife,
-						] },
-						{ id: 'nether', sort: ['list'], list: [
-							jeiI.necromium_knife, jeiI.blazing_knife, jeiI.netherite_opal_knife, jeiI.gilded_netherite_knife,
-						] },
-						{ id: 'end', sort: ['list'], list: [
-							jeiI.end_stone_knife, jeiI.purpur_knife, jeiI.dragon_egg_shell_knife, jeiI.dragon_tooth_knife,
-							jeiI.enderite_knife, jeiI.obsidian_infused_enderite_knife,
-						] },
-					] },
-					{ id: 'arrows', sort: ['list', 'mod', 'name'],
-						from: ['@nock_enough_arrows'], list: [
-						jeiI.arrow, jeiI.spectral_arrow, jeiI.tipped_arrow, jeiI.arrow_fletching, jeiI.torch_arrow, jeiI.rope_arrow,
-						jeiI.shark_tooth_arrow, jeiI.balloon_arrow,
-					] },
-					{ id: 'guns', sort: ['mod', 'name'], modOrder: ['oldguns', 'immersiveengineering', 'pneumaticcraft'],
-						from: ['oldguns:matchlock_*', 'oldguns:wheellock_*', 'oldguns:flintlock_*', 'oldguns:caplock_*', 'oldguns:*_musket_ball*', 'oldguns:*shot', 'oldguns:*_cannonball', 'oldguns:*_shell', 'oldguns:*_rocket', 'oldguns:*_cannon_barrel'],
-						except: ['oldguns:*_mechanism', 'oldguns:*_repair_parts'], list: [
-						jeiI.musketeer_hat, jeiI.horsemans_pot_helm, jeiI.powder_horn, jeiI.ram_rod, jeiI.gunners_quadrant,
-						jeiI.bombard, jeiI.medium_naval_cannon, jeiI.revolver, jeiI.speedloader, jeiI.casull, jeiI.armor_piercing,
-						jeiI.buckshot, jeiI.he, jeiI.dragons_breath, jeiI.silver, jeiI.immersiveengineering_potion, jeiI.flare,
-						jeiI.immersiveengineering_firework, jeiI.wolfpack, jeiI.toolupgrade_revolver_bayonet,
-						jeiI.toolupgrade_revolver_magazine, jeiI.toolupgrade_revolver_electro, jeiI.railgun,
-						jeiI.toolupgrade_railgun_scope, jeiI.toolupgrade_railgun_capacitors, jeiI.chemthrower,
-						jeiI.toolupgrade_chemthrower_focus, jeiI.toolupgrade_chemthrower_multitank, jeiI.minigun, jeiI.gun_ammo,
-						jeiI.gun_ammo_ap, jeiI.gun_ammo_explosive, jeiI.gun_ammo_freezing, jeiI.gun_ammo_incendiary,
-						jeiI.gun_ammo_weighted,
-					] },
-					{ id: 'tech', sort: ['list', 'mod', 'creative'], list: [
-						jeiI.wrench, jeiI.goggles, jeiI.extendo_grip, jeiI.wand_of_symmetry, jeiI.handheld_worldshaper,
-						jeiI.potato_cannon, jeiI.linked_controller, jeiI.sand_paper, jeiI.red_sand_paper, jeiI.super_glue,
-						jeiI.minecart_coupling, jeiI.sticky_launcher, jeiI.brass_sticky_launcher, jeiI.spout_gun, jeiI.spout_gun_water,
-						jeiI.spout_gun_lava, jeiI.spout_gun_honey, jeiI.spout_gun_chocolate, jeiI.spout_gun_slime,
-						jeiI.sticky_boots_boots, jeiI.portable_whistle, jeiI.netherite_portable_whistle, jeiI.deforester_saw,
-						jeiI.modular_drill, jeiI.drill_crusher_head,
-						jeiI.drill_enchantable_head, jeiI.drill_smelting_head, jeiI.drill_vein_head, jeiI.visor_helmet, jeiI.jetpack,
-						jeiI.clockwork_crossbow, jeiI.beam_reactor_helmet, jeiI.electrum_amulet, jeiI.ie_hammer, jeiI.wirecutter,
-						jeiI.screwdriver, jeiI.voltmeter, jeiI.survey_tools, jeiI.drill, jeiI.drillhead_iron, jeiI.drillhead_steel,
-						jeiI.toolupgrade_drill_capacity, jeiI.toolupgrade_drill_damage, jeiI.toolupgrade_drill_fortune,
-						jeiI.toolupgrade_drill_lube, jeiI.toolupgrade_drill_waterproof, jeiI.buzzsaw, jeiI.sawblade, jeiI.rockcutter,
-						jeiI.toolupgrade_buzzsaw_spareblades, jeiI.immersiveengineering_shield, jeiI.toolupgrade_shield_flash,
-						jeiI.toolupgrade_shield_magnet, jeiI.toolupgrade_shield_shock, jeiI.skyhook, jeiI.glider, jeiI.earmuffs,
-						jeiI.powerpack, jeiI.toolupgrade_powerpack_antenna, jeiI.toolupgrade_powerpack_induction,
-						jeiI.toolupgrade_powerpack_tesla, jeiI.maintenance_kit, jeiI.pneumatic_wrench, jeiI.manometer,
-						jeiI.logistics_configurator, jeiI.camo_applicator, jeiI.gps_tool, jeiI.gps_area_tool, jeiI.amadron_tablet,
-						jeiI.jackhammer, jeiI.drill_bit_iron, jeiI.drill_bit_compressed_iron, jeiI.drill_bit_diamond,
-						jeiI.drill_bit_netherite, jeiI.air_cannon, jeiI.vortex_cannon, jeiI.elytra_upgrade, jeiI.jet_boots_upgrade_1,
-						jeiI.jet_boots_upgrade_2, jeiI.jet_boots_upgrade_3, jeiI.jet_boots_upgrade_4, jeiI.jet_boots_upgrade_5,
-						jeiI.certus_quartz_wrench, jeiI.nether_quartz_wrench, jeiI.network_tool, jeiI.meteorite_compass,
-						jeiI.charged_staff, jeiI.matter_cannon, jeiI.stone_wand, jeiI.iron_wand, jeiI.diamond_wand, jeiI.infinity_wand,
-						jeiI.physics_gun, jeiI.supercharged_gravity_gun, jeiI.displacer_cannon, jeiI.tool_gun, jeiI.portal_gun,
-						jeiI.golden_portal_gun, jeiI.prime_portal_gun,
-					] },
-					{ id: 'magic', sort: ['list', 'mod', 'creative'], list: [
-						jeiI.twig_wand, jeiI.dreamwood_wand, jeiI.livingwood_bow, jeiI.crystal_bow, jeiI.botania_slingshot,
-						jeiI.mana_gun, jeiI.light_launcher, jeiI.mana_bomb, jeiI.divining_rod, jeiI.dirt_rod, jeiI.skydirt_rod,
-						jeiI.cobble_rod, jeiI.rainbow_rod, jeiI.water_rod, jeiI.fire_rod, jeiI.smelt_rod, jeiI.terraform_rod,
-						jeiI.tornado_rod, jeiI.gravity_rod, jeiI.missile_rod, jeiI.exchange_rod, jeiI.magnet_ring,
-						jeiI.magnet_ring_greater, jeiI.balance_cloak, jeiI.holy_cloak, jeiI.unholy_cloak, jeiI.invisibility_cloak,
-						jeiI.diva_charm, jeiI.goddess_charm, jeiI.staff_of_life, jeiI.whistle, jeiI.apprentice_witch_hat,
-						jeiI.gold_witch_hat, jeiI.diamond_witch_hat, jeiI.amethyst_witch_hat, jeiI.witch_suit, jeiI.basic_broom_item,
-						jeiI.woodshade_broom_item, jeiI.leafshade_broom_item, jeiI.goldenwood_broom_item, jeiI.swiftstick_broom_item,
-						jeiI.snowair_broom_item, jeiI.blue_bottle_broom_item, jeiI.firebolt_broom_item, jeiI.wings_broom_item,
-						jeiI.silver_arrow_broom_item,
-					] },
-					// Simple Hats left the ordering (R10, plan_small_fixes_1116.md); a cosmetic family later
-					{ id: 'hats', sort: ['list', 'mod', 'creative'], list: [
-						jeiI.flower_crown, jeiI.durian_helmet, jeiI.propeller_hat, jeiI.mysterious_beanie_helmet,
-						jeiI.white_conductor_cap, jeiI.light_gray_conductor_cap, jeiI.gray_conductor_cap, jeiI.black_conductor_cap,
-						jeiI.brown_conductor_cap, jeiI.red_conductor_cap, jeiI.orange_conductor_cap, jeiI.yellow_conductor_cap,
-						jeiI.lime_conductor_cap, jeiI.green_conductor_cap, jeiI.cyan_conductor_cap, jeiI.light_blue_conductor_cap,
-						jeiI.blue_conductor_cap, jeiI.purple_conductor_cap, jeiI.magenta_conductor_cap, jeiI.pink_conductor_cap,
-						jeiI.cosmetic_ancient_mask, jeiI.cosmetic_black_bowtie, jeiI.cosmetic_clock_eye, jeiI.cosmetic_eerie_mask,
-						jeiI.cosmetic_engineer_goggles, jeiI.cosmetic_lusitanic_shield, jeiI.cosmetic_polka_dotted_bows,
-						jeiI.cosmetic_puffy_scarf, jeiI.cosmetic_tiny_potato_mask,
-					] },
-				] },
 			] },
-			{ id: 'storage_delight', sort: ['list', 'mod', 'creative'], list: jeiStorageList },
-			// Aged copper (R84, writeup 12.7): Creative Oxidation's stages (item NBT on the plain ids) right after their
-			// plain item, wherever that sits: exposed, weathered, oxidized, then waxed. No ids listed: any item carrying
-			// the stage keys counts, so the target list can grow in the member alone. Stages that are separate items:
-			// `follow` below.
-			{ id: 'oxidized_copper', besideParent: true, nbt: jeiOxidizedVariants },
-		],
-
-		multiblock: [
-			{ id: 'immersiveengineering', children: [
-				{ id: 'stone', sort: ['list'], list: [
+			{ id: 'guns', sort: ['mod', 'name'], modOrder: ['oldguns', 'immersiveengineering', 'pneumaticcraft'],
+				from: ['oldguns:matchlock_*', 'oldguns:wheellock_*', 'oldguns:flintlock_*', 'oldguns:caplock_*', 'oldguns:*_musket_ball*', 'oldguns:*shot', 'oldguns:*_cannonball', 'oldguns:*_shell', 'oldguns:*_rocket', 'oldguns:*_cannon_barrel'],
+				except: ['oldguns:*_mechanism', 'oldguns:*_repair_parts'], list: [
+				jeiI.musketeer_hat, jeiI.horsemans_pot_helm, jeiI.powder_horn, jeiI.ram_rod, jeiI.gunners_quadrant,
+				jeiI.bombard, jeiI.medium_naval_cannon, jeiI.revolver, jeiI.speedloader, jeiI.casull, jeiI.armor_piercing,
+				jeiI.buckshot, jeiI.he, jeiI.dragons_breath, jeiI.silver, jeiI.immersiveengineering_potion, jeiI.flare,
+				jeiI.immersiveengineering_firework, jeiI.wolfpack, jeiI.toolupgrade_revolver_bayonet,
+				jeiI.toolupgrade_revolver_magazine, jeiI.toolupgrade_revolver_electro, jeiI.railgun,
+				jeiI.toolupgrade_railgun_scope, jeiI.toolupgrade_railgun_capacitors, jeiI.chemthrower,
+				jeiI.toolupgrade_chemthrower_focus, jeiI.toolupgrade_chemthrower_multitank, jeiI.minigun, jeiI.gun_ammo,
+				jeiI.gun_ammo_ap, jeiI.gun_ammo_explosive, jeiI.gun_ammo_freezing, jeiI.gun_ammo_incendiary,
+				jeiI.gun_ammo_weighted,
+			] },
+			// tipped arrows are in potions (R13)
+			{ id: 'arrows', sort: ['list', 'mod', 'name'],
+				from: ['@nock_enough_arrows'], list: [
+				jeiI.arrow, jeiI.spectral_arrow, jeiI.arrow_fletching, jeiI.torch_arrow, jeiI.rope_arrow,
+				jeiI.shark_tooth_arrow, jeiI.balloon_arrow,
+			] },
+			{ id: 'wood', sort: ['group:wood', 'mod', 'creative'] },
+			{ id: 'resources', children: [
+				// several in one chain: all buckets, then all fluids (R6)
+				{ id: 'basic_fluids', sort: ['list'], list: [jeiI.water_bucket, jeiI.lava_bucket].concat(jeiTyped('fluid', [jeiF.water, jeiF.lava])) },
+				{ id: 'glass', sort: ['list'], list: [jeiI.heat_treated_glass] },
+			] },
+			{ id: 'metal' },
+			{ id: 'nether_materials' },
+			{ id: 'end_materials' },
+			{ id: 'pets' },
+			{ id: 'music_discs' },
+			{ id: 'exposure' },
+			{ id: 'spawn_eggs' },
+			{ id: 'bubbles' },
+			{ id: 'utility', children: [
+				{ id: 'storage_delight', sort: ['list', 'mod', 'creative'], list: jeiStorageList },
+			] },
+			{ id: 'engineering', children: [
+				{ id: 'redstone' },
+				{ id: 'create' },
+				{ id: 'immersiveengineering' },
+				{ id: 'multiblocks', sort: ['list'], list: jeiTyped('multiblock', [
 					jeiMb.coke_oven, jeiMb.alloy_smelter, jeiMb.blast_furnace, jeiMb.improved_blast_furnace,
-				] },
-				{ id: 'machines', sort: ['list', 'name'], list: [
 					jeiMb.crusher, jeiMb.sawmill, jeiMb.metal_press, jeiMb.assembler, jeiMb.auto_workbench,
 					jeiMb.bottling_machine, jeiMb.squeezer, jeiMb.fermenter, jeiMb.refinery, jeiMb.mixer,
 					jeiMb.arc_furnace, jeiMb.excavator, jeiMb.bucket_wheel,
-				] },
-				{ id: 'power_storage', sort: ['list', 'name'], list: [
 					jeiMb.diesel_generator, jeiMb.lightning_rod, jeiMb.silo, jeiMb.sheetmetal_tank,
+				]) },
+				{ id: 'pneumaticcraft' },
+				{ id: 'computing' },
+			] },
+			{ id: 'farming' },
+			{ id: 'food', children: [
+				// milk is an ingredient (R8)
+				{ id: 'ingredients', sort: ['list'], list: [jeiI.minecraft_milk_bucket].concat(jeiTyped('fluid', [jeiF.milk])) },
+			] },
+			{ id: 'environment' },
+			{ id: 'vegetation' },
+			{ id: 'earth' },
+			{ id: 'nether_earth' },
+			{ id: 'end_earth' },
+			{ id: 'building_sets', sort: ['group:color', 'mod', 'creative'] },
+			{ id: 'decor' },
+			{ id: 'train_decor' },
+			// every aged and waxed state, by its clean item's own place (R12): Creative Oxidation's stages are NBT on the
+			// clean item's id, the others are items of their own. Waxed ones are hidden (creative_oxidation.md, R84)
+			{ id: 'oxidized', nbt: jeiOxidizedVariants, follow: jeiCopperFollow },
+			{ id: 'cosmetics', children: [
+				{ id: 'hats', sort: ['list', 'mod', 'creative'], list: [
+					jeiI.apprentice_witch_hat, jeiI.gold_witch_hat, jeiI.diamond_witch_hat, jeiI.amethyst_witch_hat,
+					jeiI.flower_crown, jeiI.durian_helmet, jeiI.propeller_hat, jeiI.mysterious_beanie_helmet,
+					jeiI.white_conductor_cap, jeiI.light_gray_conductor_cap, jeiI.gray_conductor_cap, jeiI.black_conductor_cap,
+					jeiI.brown_conductor_cap, jeiI.red_conductor_cap, jeiI.orange_conductor_cap, jeiI.yellow_conductor_cap,
+					jeiI.lime_conductor_cap, jeiI.green_conductor_cap, jeiI.cyan_conductor_cap, jeiI.light_blue_conductor_cap,
+					jeiI.blue_conductor_cap, jeiI.purple_conductor_cap, jeiI.magenta_conductor_cap, jeiI.pink_conductor_cap,
+					jeiI.cosmetic_ancient_mask, jeiI.cosmetic_black_bowtie, jeiI.cosmetic_clock_eye, jeiI.cosmetic_eerie_mask,
+					jeiI.cosmetic_engineer_goggles, jeiI.cosmetic_lusitanic_shield, jeiI.cosmetic_polka_dotted_bows,
+					jeiI.cosmetic_puffy_scarf, jeiI.cosmetic_tiny_potato_mask,
 				] },
 			] },
-		],
-
-		fluid: [
-			{ id: 'vanilla', sort: ['list', 'mod', 'creative'], list: [jeiF.water, jeiF.lava, jeiF.milk] },
-		],
-
-		effect: [
-			{ id: 'beneficial', sort: ['list', 'name'], list: [
-				jeiE.speed, jeiE.haste, jeiE.strength, jeiE.jump_boost, jeiE.regeneration, jeiE.resistance,
-				jeiE.fire_resistance, jeiE.water_breathing, jeiE.night_vision, jeiE.invisibility,
-				jeiE.health_boost, jeiE.absorption, jeiE.saturation, jeiE.instant_health, jeiE.luck,
-				jeiE.slow_falling, jeiE.conduit_power, jeiE.dolphins_grace, jeiE.hero_of_the_village,
+			{ id: 'simple_magic' },
+			{ id: 'magic_mods' },
+			{ id: 'botania' },
+			{ id: 'flesh' },
+			{ id: 'potions', sort: ['list'], list: [jeiI.tipped_arrow] },
+			{ id: 'effects', children: [
+				{ id: 'beneficial', sort: ['list', 'name'], list: jeiTyped('effect', [
+					jeiE.speed, jeiE.haste, jeiE.strength, jeiE.jump_boost, jeiE.regeneration,
+					jeiE.resistance, jeiE.fire_resistance, jeiE.water_breathing, jeiE.night_vision, jeiE.invisibility,
+					jeiE.health_boost, jeiE.absorption, jeiE.saturation, jeiE.instant_health, jeiE.luck,
+					jeiE.slow_falling, jeiE.conduit_power, jeiE.dolphins_grace, jeiE.hero_of_the_village,
+				]) },
 			] },
+			// the end of the list, after anything whose mod has no home
+			{ id: 'technical', atEnd: true },
 		],
 	},
 

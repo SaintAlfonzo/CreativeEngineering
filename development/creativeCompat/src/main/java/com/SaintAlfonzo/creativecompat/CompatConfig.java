@@ -560,9 +560,9 @@ public final class CompatConfig {
 
 			packOrder = b.comment(
 					"Order JEI's ingredient list by the pack's definition (kubejs/startup_scripts/jei/order.js) and its",
-					"creativecompat:jei/... tags: by type (items, multiblocks, fluids, effects), then category, then",
-					"each category's own order. Ingredients with no place keep JEI's own order ([sorting] in",
-					"config/jei/jei-client.ini) after the placed ones of their type. Off: JEI's own order only.",
+					"creativecompat:jei/... tags: by section, items with their fluids and multiblocks, then each section's own",
+					"order. An ingredient no section names goes to its mod's section; one without that keeps JEI's own order",
+					"([sorting] in config/jei/jei-client.ini) after the placed ones. Off: JEI's own order only.",
 					"Takes effect the next time JEI starts (rejoin or /reload). Default off (JEI's order); the pack sets true."
 			).define("packOrder", false);
 

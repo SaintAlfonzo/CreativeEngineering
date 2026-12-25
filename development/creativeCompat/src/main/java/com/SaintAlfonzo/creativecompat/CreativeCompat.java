@@ -62,11 +62,16 @@ public class CreativeCompat {
 		// Pie's fleetFootedFov) went to Creative Atmosphere with those sections (creative-split #1, its MovedKeys).
 		JeiPageKeys.carryOver(FILE);
 		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CompatConfig.SPEC, FILE);
+		ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, CompatClientConfig.SPEC, MOD_ID + "-client.toml");
 
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modEventBus.addListener(CreativeCompat::commonSetup);
 		// on-demand reload of this file (/cdevreload compat in Creative Devtools; plan_post_scratch_1115b.md E2)
 		CompatConfigReload.init(modEventBus);
+		// the player's JEI order options (compat/jei/PackIngredientOrder)
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			modEventBus.addListener(com.SaintAlfonzo.creativecompat.compat.jei.JeiOrderBridge::onConfigReload);
+		}
 
 		// Known harmless log lines repeated by the hundred thousand (compat/LogSpamFilter, perf.md 19)
 		com.SaintAlfonzo.creativecompat.compat.LogSpamFilter.install();

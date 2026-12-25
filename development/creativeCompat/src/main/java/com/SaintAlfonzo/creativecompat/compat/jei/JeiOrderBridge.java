@@ -1,6 +1,9 @@
 package com.SaintAlfonzo.creativecompat.compat.jei;
 
+import com.SaintAlfonzo.creativecompat.CompatClientConfig;
 import com.mojang.logging.LogUtils;
+import net.minecraft.client.Minecraft;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
 import org.slf4j.Logger;
 
 /**
@@ -23,5 +26,14 @@ public final class JeiOrderBridge {
 		} catch (RuntimeException | LinkageError e) {
 			LOGGER.warn("[jei order] could not hand the pack's order to the JEI sorter, JEI keeps its own order", e);
 		}
+	}
+
+	/** Client only, mod bus: a changed order option in creativecompat-client.toml sorts the list again. */
+	public static void onConfigReload(ModConfigEvent.Reloading event) {
+		if (event.getConfig().getSpec() != CompatClientConfig.SPEC) {
+			return;
+		}
+		// posted from the config watcher's thread. A lambda, not a method reference: that would load the sorter without JEI
+		Minecraft.getInstance().execute(() -> JeiGate.run("ingredient order options", () -> PackIngredientOrder.onOptionsChanged()));
 	}
 }

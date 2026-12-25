@@ -43,7 +43,7 @@ The sorter orders by ingredient type first and places multiblocks only by id lis
 
 | Change | Design |
 |---|---|
-| Shared tree | One `main` tree for items, fluids and multiblocks; `types` becomes groups: `[[item, fluid, multiblock], effect]`. List entries take a `fluid:` or `multiblock:` prefix; the helper sends each prefix to its own tag registry |
+| Shared tree | One `main` tree for items, fluids, multiblocks and effects (built with effects inside: section 34 comes after section 33); `types` becomes groups: `[[item, multiblock, fluid, effect]]`. List entries take a `fluid:` or `multiblock:` prefix; the helper sends each prefix to its own tag registry |
 | Fluid placement in a chain | A chain node lists its ids in the wanted order, so R6 is written in the list itself, not computed |
 | NBT fluids | `nbt` rules match fluid stacks too (`create:potion` is one id with many NBT stacks) |
 | Potion and book order | New sort modes: potion (effect, then form, then level and long) and enchantment (enchantment, then level). Which NBT each form carries is checked against the dumps first |
@@ -123,9 +123,9 @@ An ingredient that fits two sections takes the first rule that applies.
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1. Sorter: shared tree, fluid and multiblock entries, mod home | `jei-ordering #13`, `#14` | agent | no | not run | none |
-| 2. All 34 sections in order, empty except mod homes; first preview | `jei/jei-ordering #2` | agent, then owner | no | not run | step 1 |
-| 3. Fill gear, wood, resources, metal, nether, end | `jei/jei-ordering #2`, `#6` | agent | no | not run | step 2 |
+| 1. Sorter: shared tree, fluid and multiblock entries, mod home, player options | `jei-ordering #13`, `#14`, `#17` | agent | 2026-12-25 | off-game only | none |
+| 2. All 34 sections in order, empty except mod homes and the older equipment lists; first preview | `jei/jei-ordering #2` | agent, then owner | 2026-12-25 | off-game only | owner preview (JO-20 to JO-22) |
+| 3. Fill gear, wood, resources, metal, nether, end | `jei/jei-ordering #2`, `#6` | agent | no | not run | owner's ruling on the section order |
 | 4. Fill engineering, farming, food, environment, vegetation | `jei/jei-ordering #2` | agent | no | not run | step 2 |
 | 5. Fill earth, building sets, decor, train decor, oxidized, cosmetics | `jei/jei-ordering #2`, `jei-ordering #9` | agent | no | not run | step 2 |
 | 6. Potion and book sort modes; fill magic, potions, effects, bubbles, technical | `jei-ordering #15`, `#11`, `jei/jei-ordering #3` | agent | no | not run | step 1 |
@@ -137,11 +137,12 @@ Each fill step is checked off-game against the item dumps (ids exist, no conflic
 ## Visibility (R18)
 
 `jei-ordering #16`: split the operator-only item tag used by Creative Atmosphere's `OperatorOnlyJEI` into
-technical and admin (permission level 2+) and creative (creative mode or level 2+). Independent of steps 1 to 7.
+technical and admin (permission level 2+) and creative (creative mode or level 2+). Independent of steps 1 to 7. Built
+2026-12-25: 28 and 22 items, [jei_ordering.md](jei_ordering.md) 14.4; test IP-64.
 
 ## Player options (R19, R20)
 
-`jei-ordering #17`: two options in Creative Compat's client config under `[jei]`: `woodGrouping` (`form` default,
+`jei-ordering #17`: two options in Creative Compat's client config (`creativecompat-client.toml`, new) under `[jei]`: `woodGrouping` (`form` default,
 `wood`) and `colorGrouping` (`color` default, `material`). The sorter reads them and orders within the wood and
 building set sections, so tags and section membership do not change. A changed value re-sorts JEI. Built with step 1
 (sort modes) and used in steps 3 and 5.
@@ -152,6 +153,24 @@ building set sections, so tags and section membership do not change. A changed v
 - Lightman's Currency: collapse colored blocks into dyeable block states. SecurityCraft: remove, or do the same.
   Until then both are ordinary bubbles content.
 
+## Placement guesses to review (first preview)
+
+| # | Guess | Why |
+|---|---|---|
+| G1 | The equipment lists from before this plan stay in gear, guns and arrows; one-off groups (vanilla, modded, fishing rods, backpacks, knives, tech, magic) moved before the material sets | R9; dropping them would undo built work |
+| G2 | Engineering's mods are split over redstone, Create, Immersive Engineering, PneumaticCraft and computing | section 2 names these groups; plain mod order would put Project Red near the end |
+| G3 | Applied Kinetics, CC Bridge and Pretty Pipes (with Fluids) in computing; Compressed Creativity and Power Grid in Create | storage and computer addons beside AE2 and CC: Tweaked, other addons beside Create |
+| G4 | Creative Engineering, KubeJS items, Creative Elements and Sculk Transporting end engineering, in no group | mixed content |
+| G5 | 30 installed mods missing from the outline's mod list come after all listed mods, by mod id (empty `order` in the CSV) | no position given |
+| G6 | Sophisticated Core's XP fluid in simple magic | section 2: xp fluids there |
+| G7 | Hats with a use (conductor caps, Botania cosmetics, flower crown, durian helmet) in cosmetics with the witch hats; Wardrobe's armor-slot clothing still in gear | hats: section 27; clothing: older list |
+| G8 | Inside a mod's home block: items, multiblocks, then fluids. Buckets and fluids pair up only where a list names them | R6 is written in lists |
+| G9 | Wood type order: Storage Delight's (vanilla, crimson, warped, bamboo), then modded woods. Color order: white to black, brown, then red to pink | orders already used in the pack |
+
 ## Running changes
+
+- 2026-12-25: steps 1 and 2, the visibility split and the player options built and checked off-game
+  (`tools/test_jei_order.sh`: 21240 ingredients of the dumps, every one placed, no conflicts). 18 listed ids of removed mods
+  (Physics Gun, Rick's Portal Gun, Witch Mobility) left the equipment lists; `rose_gold_knife` was in two groups.
 
 - 2026-12-25: plan written from the outline; nothing built.
