@@ -4652,6 +4652,7 @@ look shots: each shows its recipe with a pack input (`#forge:salts`, FD milk bot
 @pass LOOK: charging slows the walk like a trident (J11, upstream's compensation not ported); 3D pitchfork in hand and in flight, flat in the inventory slot; cleaver has its thrown model; the swing shows no tracker desync
 @fails `PitchforkItemRenderer`, `ThrownPitchforkModel`, `HHEntities` renderers in `HHClient`
 @reviewed 2026-11-20
+do {"screen": "close"}
 > fill 0 100 0 10 100 10 minecraft:stone
 > fill 0 101 0 10 104 10 minecraft:air
 > gamemode survival
@@ -7081,20 +7082,20 @@ look each machine has its model and texture; the crate reads open on top
 @reviewed 2026-11-20
 # setup: client through run_captures.py serve (creative superflat); every position is relative to the player (~), so a row runs wherever the last one left the player
 do {"wait": "jei"}
-do {"screen": "jei_uses:hearthandharvest:stomping_basin"}
+do {"screen": "jei_category:hearthandharvest:stomping"}
 do {"screen_info": true, "expect": "RecipesGui"}
 shot stomping
 do {"screen": "close"}
-do {"screen": "jei_recipes:hearthandharvest:jug"}
+do {"screen": "jei_uses:hearthandharvest:jug"}
 shot info_jug
 do {"screen": "close"}
-do {"screen": "jei_recipes:hearthandharvest:trough"}
+do {"screen": "jei_uses:hearthandharvest:trough"}
 shot info_trough
 do {"screen": "close"}
-do {"screen": "jei_recipes:hearthandharvest:sprinkler"}
+do {"screen": "jei_uses:hearthandharvest:sprinkler"}
 shot info_sprinkler
 do {"screen": "close"}
-do {"screen": "jei_recipes:hearthandharvest:stomping_basin"}
+do {"screen": "jei_uses:hearthandharvest:stomping_basin"}
 shot info_stomping_basin
 do {"screen": "close"}
 look category "Stomping" with 9 recipes (page count), the basin as catalyst, the arrow animating, fluid amounts as SQ-HH-204 (500, 1000, 125 mB); the four information pages show the machine text (J52), no raw lang keys

@@ -33,7 +33,7 @@ look the client reached the world (the driver only runs in game, so the title sc
 > fill ~-3 ~-1 ~2 ~3 ~-4 ~8 minecraft:water
 do {"look": {"yaw": 0, "pitch": 30}}
 > summon minecraft:falling_block ~ ~20 ~5 {BlockState:{Name:"minecraft:anvil"},HurtEntities:1b}
-do {"wait": 22}
+do {"wait": 34}
 shot anvil_splash
 > summon minecraft:falling_block ~2 ~2 ~5 {BlockState:{Name:"minecraft:sand"}}
 do {"wait": 6}
